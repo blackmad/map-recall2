@@ -87,6 +87,17 @@ export const IJ_NOTE_PLACES: readonly (PinnedPlace & { note: string; heading: nu
   { id: 'ij-37069307', note: '37069307', at: [4.888260, 52.383089], heading: -1.0, source: "Haarlemmer Houttuinen arches (\"why these empty block walls?\")" },
 ];
 
+/** David's grey/green mixing and broken-ground notes at their own recorded poses: the rider 21.7 m behind the note's map centre along
+ * its heading, as feedback-pose.ts places it (lane ground-tonight-20261218, T1 and T2). */
+export const MIX_NOTE_PLACES: readonly (PinnedPlace & { note: string; heading: number })[] = [
+  { id: 'mix-ab50459f', note: 'ab50459f', at: [4.847643, 52.361477], heading: -172.0, source: "Rembrandtpark: \"what's up with these shimmery triangles?\"" },
+  { id: 'mix-53b04137', note: '53b04137', at: [4.896596, 52.366222], heading: -91.3, source: "Rembrandtplein: \"what's with the wiggly green patches?\"" },
+  { id: 'mix-0949a52a', note: '0949a52a', at: [4.923870, 52.375131], heading: 27.8, source: "Kadijken: \"what's with the broken ground here?\"" },
+  { id: 'mix-9b6ab131', note: '9b6ab131', at: [4.879440, 52.358439], heading: -35.9, source: "Museumkwartier: \"broken ground\"" },
+  { id: 'mix-worst-noord-garden', note: 'worst1', at: [4.918690, 52.373800], heading: 0, source: 'ground-mix.ts worst tile: garden through park (227 m2 a tile)' },
+  { id: 'mix-worst-lelylaan-land', note: 'worst2', at: [4.843650, 52.356430], heading: 0, source: 'ground-mix.ts worst tile west: land through asphalt (151 m2)' },
+];
+
 /**
  * The seam-tears set (`--set=tears`, lane ground-tears-20261218): one rider pose each (`--rider-only`), before = `seamSkirts=0`.
  * Vossiusstraat is the note's place, framed close on the lawn/pavement seams. Three are the worst tear spots of
@@ -101,6 +112,52 @@ export const TEARS_PLACES: readonly PinnedPlace[] = [
   { id: 't4-worst-oostelijk-havengebied', at: [4.94856, 52.38926], source: 'tears: worst #3 (24.9 m2, cell 3_2)' },
   { id: 't5-random-edge-a', at: [4.91834, 52.38685], source: 'tears: seeded pavement/lawn edge (seed 20261218, cell 1_1)' },
   { id: 't6-random-edge-b', at: [4.89896, 52.4038], source: 'tears: seeded pavement/lawn edge (seed 20261218, cell -1_3)' },
+];
+
+/** The night's blind sheet (`--set=tonight`): the levels set, two class j banks, two ordinary car roads where the smoothing shows, and David's T1 and T2 notes at their poses. */
+export const TONIGHT_PLACES: readonly PinnedPlace[] = [
+  { id: 'j-a10-zuid-bank', at: [4.88986, 52.33844], source: 'undeclared steps class j (paving up an embankment)' },
+  { id: 's-marnixkade', at: [4.880827, 52.382123], source: 'ordinary car road where the smoothing measures (levels-ripple.ts)' },
+  { id: 's-de-ruijterkade', at: [4.903971, 52.378555], source: 'ordinary car road where the smoothing measures (levels-ripple.ts)' },
+  { id: 'j-noord-bank', at: [4.86706, 52.41691], source: 'undeclared steps class j (paving up an embankment)' },
+];
+
+/** The Westerdokskade under the rail deck, default flags both sides (`--set=westerdok --before-bundles=<main's js>`): the wall over the path, the shade under the viaduct. */
+export const WESTERDOK_PLACES: readonly (PinnedPlace & { heading: number })[] = [
+  { id: 'w-path', at: [4.8905, 52.38238], heading: -138, source: 'Westerdokskade cycle path under the rail deck (David, 2026-12-18: an opaque wall he rides through)' },
+  { id: 'w-service', at: [4.89065, 52.38244], heading: -146, source: 'Westerdokskade service road under the rail deck' },
+];
+
+/**
+ * Floored streets under rail bridges (`--set=underrail`, V1 on the default): the Westerdokskade poses and eight more (way id),
+ * looking along the floor from its side; ranked and posed without the relief loaded (underrail2 has the true largest changes). Seeded ones: sha1('under-rail-20261219' + floor id).
+ */
+export const UNDER_RAIL_PLACES: readonly (PinnedPlace & { heading: number })[] = [
+  ...WESTERDOK_PLACES,
+  { id: 'u-186638338', at: [4.93202, 52.401936], heading: 127, source: 'under rail, way 186638338: meant as one of the largest height changes, but ranked without the relief loaded: one of the lowest streets' },
+  { id: 'u-408640599', at: [4.936884, 52.405444], heading: -53, source: 'under rail, way 408640599: meant as one of the largest height changes, but ranked without the relief loaded: one of the lowest streets' },
+  { id: 'u-7378671', at: [4.864523, 52.392705], heading: -108, source: 'under rail, way 7378671: meant as one of the largest height changes, but ranked without the relief loaded: one of the lowest streets' },
+  { id: 'u-66188104', at: [4.891472, 52.336611], heading: 40, source: 'under rail, way 66188104: check:under-rail wrong mesh' },
+  { id: 'u-51202955', at: [4.836489, 52.376649], heading: -77, source: 'under rail, way 51202955: check:under-rail wrong mesh' },
+  { id: 'u-118925030', at: [4.840822, 52.357967], heading: -2, source: 'under rail, way 118925030: seeded' },
+  { id: 'u-117931100', at: [4.937069, 52.323347], heading: 60, source: 'under rail, way 117931100: seeded' },
+  { id: 'u-69074312', at: [4.952695, 52.329371], heading: -29, source: 'under rail, way 69074312: seeded' },
+];
+
+/**
+ * After the generated walls went (`--set=underrail2`): the three streets the first review named, at the same poses, five that had a
+ * wall (sha1('under-rail-2-20261219' + floor id)) and the three largest height changes 100 m apart, 14 m before the highest point.
+ */
+export const UNDER_RAIL_2_PLACES: readonly (PinnedPlace & { heading: number })[] = [
+  ...UNDER_RAIL_PLACES.filter(p => ['u-408640599', 'u-69074312', 'u-51202955'].includes(p.id)),
+  { id: 'u-38751333', at: [4.930365, 52.329092], heading: 60, source: 'under rail, way 38751333: had a generated wall, seeded' },
+  { id: 'u-119160865', at: [4.868395, 52.338453], heading: -4, source: 'under rail, way 119160865: had a generated wall, seeded' },
+  { id: 'u-7045975', at: [4.93169, 52.366004], heading: -93, source: 'under rail, way 7045975: had a generated wall, seeded' },
+  { id: 'u-1163673622', at: [4.850808, 52.389127], heading: -150, source: 'under rail, way 1163673622: had a generated wall, seeded' },
+  { id: 'u-739563858', at: [4.850193, 52.388892], heading: 30, source: 'under rail, way 739563858: had a generated wall, seeded' },
+  { id: 'u-1061085960', at: [4.922205, 52.338391], heading: 63, source: 'under rail, way 1061085960: largest height change, 5.72 m' },
+  { id: 'u-161975536', at: [4.930305, 52.360511], heading: 108, source: 'under rail, way 161975536: largest height change, 5.72 m' },
+  { id: 'u-24341437', at: [4.925997, 52.333816], heading: 61, source: 'under rail, way 24341437: largest height change, 5.66 m' },
 ];
 
 function records(): Map<string, ReturnType<typeof runtimeOf>['records'][number]> {
@@ -136,7 +193,10 @@ export async function pinnedPlaces(set: string): Promise<Place[]> {
   if (set === 'places') return PLACES.map(p => asPlace(p, recs));
   if (set === 'tears') return TEARS_PLACES.map(p => asPlace(p, recs));
   if (set === 'levels') return LEVEL_PLACES.map(p => asPlace(p, recs));
+  if (set === 'tonight') return [...[...LEVEL_PLACES, ...TONIGHT_PLACES].map(p => asPlace(p, recs)), ...MIX_NOTE_PLACES.filter(p => ['ab50459f', '0949a52a'].includes(p.note)).map(p => ({ id: p.id, at: p.at, source: `${p.source} (note ${p.note})`, geometry: { at: p.at }, rider: { at: p.at, heading: p.heading, via: `note ${p.note}` } }))];
+  if (set === 'westerdok') return WESTERDOK_PLACES.map(p => ({ id: p.id, at: p.at, source: p.source, geometry: { at: p.at }, rider: { at: p.at, heading: p.heading, via: 'David\'s pose' } }));
+  if (set === 'underrail' || set === 'underrail2') return (set === 'underrail' ? UNDER_RAIL_PLACES : UNDER_RAIL_2_PLACES).map(p => ({ id: p.id, at: p.at, source: p.source, geometry: { at: p.at }, rider: { at: p.at, heading: p.heading, via: 'under the rail deck' } }));
   if (set === 'ij') return IJ_NOTE_PLACES.map(p => ({ id: p.id, at: p.at, source: `${p.source} (note ${p.note})`, geometry: { at: p.at }, rider: { at: p.at, heading: p.heading, via: `note ${p.note}` } }));
   if (set === 'v2') return v2Places(process.env.GROUND_V2_STAGING ?? 'artifacts/ground-v2/staging').map(p => asPlace(p, recs));
-  throw new Error(`unknown set ${set} (decks, places, levels, tears, v2, ij)`);
+  throw new Error(`unknown set ${set} (decks, places, levels, tears, v2, ij, tonight, westerdok, underrail, underrail2)`);
 }

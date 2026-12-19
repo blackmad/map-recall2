@@ -1,0 +1,18 @@
+{
+ "pair": "u-38751333",
+ "sheet": "artifacts/ground-sheet/under-rail-blind-2",
+ "n": 4,
+ "outcome": "tie",
+ "why": "tie, both broken",
+ "reason": "same geometry, cycle path climbs a hump into the deck in both; 2 only adds beam shading",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "7b4ad55b8d5c14137c321f88b61fcca77503ada8",
+   "after": "897807bcbe706dcf7b7f8e5df08e1a11df14499b"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/urb2-answer.txt"
+}

@@ -141,7 +141,7 @@ interface Carried { pts: Vec2[]; rail: boolean; name?: string; what?: string }
 interface Result { id: string; kind: string; at: [number, number]; roadDeck: boolean; measures: ViaductMeasures; edges: EdgeFaults | null; saddleAt: [number, number] | null; failures: string[]; crossings: { what: string; by?: string; at: [number, number]; top: number | null; low: number | null; ground: number; layers: string }[]; ends: { at: [number, number]; stepM: number | null; from: number; to: number; rail: boolean; what?: string }[]; grounded: [number, number, number][]; deckEnds: DeckEnds }
 
 async function measureState(registered: boolean, records: readonly CrossingRuntime[]): Promise<Result[]> {
-  const store = new GroundStore(read, { parks: true, roads: true, rails: true, ...(registered ? { dryWayDecks: 'registered' as const, ...(process.argv.includes('--levels') ? { levels: true, ...(process.argv.includes('--levels-smooth') ? { levelsSmooth: true } : {}), ...(process.argv.includes('--levels-hold') ? { levelsHold: true } : {}) } : {}) } : {}), ...(process.env.VIADUCT_OPTS ? JSON.parse(process.env.VIADUCT_OPTS) as object : {}) });
+  const store = new GroundStore(read, { parks: true, roads: true, rails: true, ...(registered ? { dryWayDecks: 'registered' as const, ...(process.argv.includes('--levels') ? { levels: true, ...(process.argv.includes('--no-levels-smooth') ? { levelsSmooth: false } : {}), ...(process.argv.includes('--levels-hold') ? { levelsHold: true } : {}) } : {}) } : {}), ...(process.env.VIADUCT_OPTS ? JSON.parse(process.env.VIADUCT_OPTS) as object : {}) });
   await store.init();
   const S = store.surface, datum = store.relief.sceneDatumNAP;
   // The carried ways by the registered rule (registeredDecks.ts carriedVerdict), in both states: what a deck should carry.
@@ -385,20 +385,29 @@ async function main(): Promise<void> {
   const probe = new GroundStore(read, { parks: false, roads: false, rails: false });
   await probe.init();
   const records: CrossingRuntime[] = [];
+  // With --levels the records marked game.levelsOff are drawn by today's default, so the registered limits do not apply:
+  // they are named here with their reasons, not measured (levels/levelsOff.test.ts holds them to the default's drawing).
+  const off = new Set(process.argv.includes('--levels') ? CROSSINGS.filter(r => r.game?.levelsOff).map(r => r.id) : []);
   for (const r of CROSSINGS) {
+    if (off.has(r.id)) { console.log(`left as the default draws it: ${r.id} (${r.game!.levelsOff})`); continue; }
     if (!r.reviewed || r.kind === 'level' || r.kind === 'none' || !r.plan.decks.length || (only && !only.includes(r.id))) continue;
     const centres = r.plan.decks.map(d => { const p = d.ring.map(q => toLocal(q[0], q[1])); return [p.reduce((s, q) => s + q[0], 0) / p.length, p.reduce((s, q) => s + q[1], 0) / p.length] as Vec2; });
     const polys = (await Promise.all([...new Set(centres.map(c => probe.cellAt(c[0], c[1])))].map(k => probe.waterCell(k)))).flatMap(w => w?.polygons ?? []);
     const wet = waterTest(polys as Vec2[][][]);
     if (centres.some(c => !wet(c[0], c[1]))) records.push(r);
   }
+  // --shard=i/n: every nth record, for runs side by side; together the shards check all of them.
+  const shard = arg('shard')?.split('/').map(Number), whole = records.map(r => r.id);
+  if (shard) records.splice(0, records.length, ...records.filter((_, i) => i % shard[1] === shard[0]));
+  const mine = (id: string) => !shard || records.some(r => r.id === id) || (!whole.includes(id) && shard[0] === 0);
   console.log(`${records.length} reviewed records with a dry deck`);
   const after = await measureState(true, records), before = process.argv.includes('--registered-only') ? [] : await measureState(false, records);
   const problems: string[] = [];
   for (const r of after) {
     const known = KNOWN_FAILING[r.id];
     if (r.failures.length && !known) problems.push(`${r.id}: fails (${r.failures.join('; ')}) and is not in check-viaducts.known.json`);
-    if (!r.failures.length && known && !only) problems.push(`${r.id}: passes now: take it off check-viaducts.known.json`);
+    // The known list is the default's: one the level model mends is said, and stays on the list while the default fails it.
+    if (!r.failures.length && known && !only) { if (process.argv.includes('--levels')) console.log(`mended by the level model: ${r.id} (known to fail without it)`); else problems.push(`${r.id}: passes now: take it off check-viaducts.known.json`); }
   }
   // Edge faults: a ratchet on every measured record's reading (check-viaducts.edges.json).
   for (const r of after) {
@@ -408,15 +417,15 @@ async function main(): Promise<void> {
     if (r.edges.total > cap * EDGE_SLACK) problems.push(`${r.id}: edge faults ${r.edges.total} m2 > ${cap} + 5 % (check-viaducts.edges.json): the ground at its deck edges got worse`);
     else if (r.edges.total < cap * 0.8) console.log(`edges ${r.id}: ${r.edges.total} m2, 20 % under its ceiling ${cap}: lower it in check-viaducts.edges.json`);
   }
-  if (!only) for (const id of Object.keys(KNOWN_FAILING)) if (!after.some(r => r.id === id)) problems.push(`${id}: in check-viaducts.known.json but not checked (no such reviewed dry record)`);
+  if (!only) for (const id of Object.keys(KNOWN_FAILING)) if (mine(id) && !off.has(id) && !after.some(r => r.id === id)) problems.push(`${id}: in check-viaducts.known.json but not checked (no such reviewed dry record)`);
   for (const n of NAMED_PLACES) {
     const r = after.find(q => q.id === n.record);
-    if (!r) { if (!only || only.includes(n.record)) problems.push(`${n.record} (${n.name}): named place not measured (no reviewed dry record)`); continue; }
+    if (!r) { if (mine(n.record) && !off.has(n.record) && (!only || only.includes(n.record))) problems.push(`${n.record} (${n.name}): named place not measured (no reviewed dry record)`); continue; }
     console.log(`named ${n.name} (${n.at.join(',')}${n.note ? `; ${n.note}` : ''}): ${r.failures.length ? `fails, ${KNOWN_FAILING[n.record] ? 'known' : 'NOT known'}: ${r.failures.join('; ')}` : 'pass'}${r.edges ? `; edges ${r.edges.total} m2 (ceiling ${EDGE_CEILINGS[n.record] ?? 'none'})` : ''}`);
   }
   for (const [id, pin] of Object.entries(DECK_END_PINS)) {
     const r = after.find(q => q.id === id);
-    if (!r) { if (!only || only.includes(id)) problems.push(`${id}: deck-end pin (${pin.cls}) not measured`); continue; }
+    if (!r) { if (mine(id) && !off.has(id) && (!only || only.includes(id))) problems.push(`${id}: deck-end pin (${pin.cls}) not measured`); continue; }
     const e = r.deckEnds, bad: string[] = [];
     if (pin.teethM !== undefined && e.teethM > pin.teethM) bad.push(`teeth ${e.teethM} m > ${pin.teethM}`);
     if (pin.jointM !== undefined && e.jointM > pin.jointM) bad.push(`joint ${e.jointM} m > ${pin.jointM}`);

@@ -42,7 +42,7 @@ export interface LevelHeightsFile { version: 1; note?: string; records: Record<s
 export function withLevelHeights(records: readonly CrossingRuntime[], file: LevelHeightsFile): CrossingRuntime[] {
   return records.map(r => {
     const h = file.records[r.id];
-    if (!h) return r;
+    if (!h || r.game?.levelsOff) return r;
     const heights = { ...r.heights };
     if (h.streetUnder !== undefined) heights.streetUnder = h.streetUnder;
     if (h.streetsUnder) heights.streetsUnder = h.streetsUnder;
@@ -52,4 +52,37 @@ export function withLevelHeights(records: readonly CrossingRuntime[], file: Leve
     const game = r.game && (r.game.levelsFlat || r.game.levelsHeld) ? { ...r.game, levelsFlat: undefined, levelsHeld: undefined } : r.game;
     return { ...r, heights, ...(game ? { game } : {}) };
   });
+}
+
+/** The records the level model draws: all but those marked `game.levelsOff`, which stay as today's default draws them. */
+export const levelsDrawn = (records: readonly CrossingRuntime[]): CrossingRuntime[] => records.filter(r => !r.game?.levelsOff);
+
+/** A model envelope this near an excluded record's deck rings is left out with it: its floor, 3 m down, tapers up over about this far and would dig under today's drawing (auto-motorway-link-layer-1-3931-1556, envelopes 14-31 m off), metres. */
+export const LEVELS_OFF_REACH_M = 32;
+
+/** The model envelopes clear of every `levelsOff` record's deck rings. `project` gives metres. */
+export function outsideLevelsOff<E extends { ring: readonly LngLat[] }>(envelopes: readonly E[], records: readonly CrossingRuntime[], project: (p: LngLat) => readonly [number, number]): E[] {
+  const off = records.filter(r => r.game?.levelsOff).flatMap(r => r.plan.decks.map(d => d.ring.map(p => project(p))));
+  return off.length ? envelopes.filter(e => { const ring = e.ring.map(p => project(p)); return !off.some(o => ringGap(o, ring) <= LEVELS_OFF_REACH_M); }) : [...envelopes];
+}
+
+type P2 = readonly [number, number];
+const inRing = (ring: readonly P2[], p: P2): boolean => {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const a = ring[i], b = ring[j]; if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < ((b[0] - a[0]) * (p[1] - a[1])) / (b[1] - a[1]) + a[0]) inside = !inside; }
+  return inside;
+};
+const segDist = (p: P2, a: P2, b: P2): number => { const dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(p[0] - a[0] - dx * t, p[1] - a[1] - dy * t); };
+const crossing = (a: P2, b: P2, c: P2, d: P2): boolean => { const s = (p: P2, q: P2, r: P2) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]); return s(a, b, c) * s(a, b, d) < 0 && s(c, d, a) * s(c, d, b) < 0; };
+/** The gap between two rings, 0 where they overlap. */
+export function ringGap(a: readonly P2[], b: readonly P2[]): number {
+  if (!a.length || !b.length) return Infinity;
+  if (inRing(a, b[0]) || inRing(b, a[0])) return 0;
+  let d = Infinity;
+  for (let i = 0; i < a.length; i++) for (let j = 0; j < b.length; j++) {
+    const a0 = a[i], a1 = a[(i + 1) % a.length], b0 = b[j], b1 = b[(j + 1) % b.length];
+    if (crossing(a0, a1, b0, b1)) return 0;
+    d = Math.min(d, segDist(a0, b0, b1), segDist(b0, a0, a1));
+  }
+  return d;
 }

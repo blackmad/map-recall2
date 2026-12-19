@@ -1,0 +1,18 @@
+{
+ "pair": "u-24341437",
+ "sheet": "artifacts/ground-sheet/under-rail-blind-2",
+ "n": 11,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "open level underpass with column rows as in photo; 1 path rises into a solid deck side",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "a371da57bbc6e3ddbb48749e7353f0c69360ec50",
+   "after": "277b57e3af03887d90a821b252587dc0fb033462"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/urb2-answer.txt"
+}

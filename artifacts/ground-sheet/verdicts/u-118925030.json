@@ -1,0 +1,18 @@
+{
+ "pair": "u-118925030",
+ "sheet": "artifacts/ground-sheet/under-rail-blind",
+ "n": 8,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "low deck beam hangs across the view at about head height in 2; 1 has believable clearance",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "deae7c2a6aa380988553ac2cd36ddb587a91ca58",
+   "after": "f310f29d9e0a61cecf8fb47c95641435aeece48f"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/urb-answer.txt"
+}

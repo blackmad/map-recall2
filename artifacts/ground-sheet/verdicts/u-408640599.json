@@ -1,0 +1,18 @@
+{
+ "pair": "u-408640599",
+ "sheet": "artifacts/ground-sheet/under-rail-blind-2",
+ "n": 1,
+ "outcome": "tie",
+ "why": "tie, both broken",
+ "reason": "same geometry, path ramps steeply up towards deck height in both; 2 only adds beam shading",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "e875c70d6310dfddf969dc7cc07b5681d1a0dd0e",
+   "after": "0a77d8ed40f64505e7ad070917f4b59ad487c3fd"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/urb2-answer.txt"
+}

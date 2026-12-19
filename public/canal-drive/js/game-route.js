@@ -2300,6 +2300,18 @@ class GameRouteRuntime {
   }
 
   // ---- Main Loop ----
+
+  /** Hand the road network the rider's level (ownGround/riderLevel.ts) and the ground his way's bridge tag. */
+  _keepRiderLevel(previous) {
+    const track = this.track, vm = this.vectorMap;
+    if (!track || !track.isOpenTrack || !track.getGuardRoad || !vm || !vm.wayOnRiderLevel) return;
+    // Only ways about him: the network is asked about far points too (quiz, pins), where his height says nothing.
+    track.levelTest ??= (x, y, bridge) => Math.hypot(x - this.player.x, y - this.player.y) > 90 || vm.wayOnRiderLevel(x, y, bridge, this.osmLoader);
+    const way = track.getGuardRoad(previous.x, previous.y, this.player.angle);
+    track.riddenSeg = way && way.dist <= way.width ? way.segIdx : track.riddenSeg;
+    const ridden = track.segments[track.riddenSeg];
+    vm.setRiderOnBridge(ridden ? !!ridden.bridge : undefined);
+  }
 }
 
 window.CanalRecallGameModules = window.CanalRecallGameModules || [];

@@ -2,6 +2,24 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-19",
+      "title": "Railway viaducts have shade under them",
+      "text": "The railway bridges and their pillars are no longer one flat grey. The underside is dark, pillars darken where they meet the ground and the deck, and the edge beams catch the light along the top. By the Westerdok the solid piers are brick, as in real life.",
+      "where": [4.8905, 52.38238]
+    },
+    {
+      "date": "2026-12-19",
+      "title": "The wall across the Westerdokskade path is gone",
+      "text": "The cycle path under the railway by the Westerdok now runs level and open, with a brick wall beside the service road. The ground used to rise into the bridge there, so you rode through a solid wall. Many other streets under railway bridges inside the ring had the same rise and now run level; some still have a pillar in the way.",
+      "where": [4.8906, 52.38248]
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Riding under a bridge no longer lifts you onto it",
+      "text": "Turn while you are under a viaduct and you now stay on the path below. Before, you could jump up onto the road overhead, as on the Westerdokskade under the Haarlemmer Houttuinen. Ramps and bridges are climbed as before.",
+      "where": [4.89035, 52.38222]
+    },
+    {
       "date": "2026-12-18",
       "title": "Shop interiors load further ahead",
       "text": "Shop interiors used to appear only when you were almost at the window. They are now requested ahead of you in the direction you ride, about 25 to 30 metres earlier, so they should be in place before you get close."

@@ -1,0 +1,18 @@
+{
+ "pair": "u-51202955",
+ "sheet": "artifacts/ground-sheet/under-rail-blind-2",
+ "n": 2,
+ "outcome": "win",
+ "why": "after closer, both broken",
+ "reason": "low brick wall across the path in both; 1 keeps the path level, 2 tilts it up with a torn near edge",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "56317b25d0b588cf32f04bc7dde4881a823e584c",
+   "after": "33c91c5648c7206bfd72845acfd144020c16f86e"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/urb2-answer.txt"
+}

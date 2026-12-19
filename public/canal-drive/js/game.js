@@ -630,6 +630,8 @@ class Game {
       const guardRoad = (x, y) => (this.track.getGuardRoad
         ? this.track.getGuardRoad(x, y, this.player.angle)
         : this.track.getNearestRoad(x, y, this.player.angle));
+      // The way he is on keeps him until another on his own level takes him (road-network.js _onLevel).
+      this._keepRiderLevel(previousPlayerPosition);
       const road = guardRoad(this.player.x, this.player.y);
       const previousRoad = guardRoad(previousPlayerPosition.x, previousPlayerPosition.y);
       const excessAt = (x, y) => {

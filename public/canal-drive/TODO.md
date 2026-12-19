@@ -15,6 +15,25 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ---
 
+
+## Under rail bridges: what still crosses the rider (2026-12-19)
+
+- `npm run check:under-rail`: 52 of 124 streets still have something drawn in the rider's way: 17 piers on the line, 12 low
+  decks (structure from 1.2 m up) and 23 wrong meshes, to be fixed. It was 49 with the generated walls: ways 1413821200 (two
+  places), 37746966 and 38751333 went back to the old drawing (their banks need a wall), 1112816184 cleared. Lng,lat (way: layers):
+  4.9456,52.3266 (way 37746966: land cycle kerb), 4.9548,52.3299 (way 858175204: land cycle deckBody), 4.8342,52.3521 (way 27715018: paving), 4.9368,52.4055 (way 408640599: land cycle), 4.8506,52.3952 (way 909763528: land cycle deckBody), 4.8905,52.3369 (way 117831958: land cycle deckBody), 4.8904,52.3370 (way 183435999: land paving deckBody), 4.8913,52.3364 (way 1284599850: land paving deckBody), 4.8902,52.3370 (way 183558810: asphalt paving deckBody), 4.8913,52.3365 (way 66188104: cycle deckBody), 4.8572,52.3382 (way 35582942: land cycle paving kerb deckBody), 4.8684,52.3386 (way 119160865: cycle deckBody), 4.8689,52.3387 (way 27557629: cycle kerb deckBody), 4.8364,52.3761 (way 148819396: furniture), 4.8366,52.3766 (way 51202955: furniture), 4.9306,52.3605 (way 161975536: klinker deckBody), 4.8284,52.3385 (way 48798133: asphalt paving deckBody), 4.8814,52.3865 (way 739107380: land cycle paving kerb deckBody), 4.8955,52.3805 (way 1014938186: land paving deckBody), 4.8960,52.3808 (way 526583461: deckBody), 4.9336,52.3260 (way 1413821200: land asphalt), 4.9341,52.3261 (way 1413821200: land asphalt), 4.9307,52.3292 (way 38751333: land cycle).
+- 11 streets wait for a panorama or a better bank (`src/canalRecall/ownGround/underRailBack.json`): drawn as before the floors.
+- Left by the blind review of ten floored streets (2026-12-19, artifacts/ground-sheet/verdicts/u-*, w-*), on main's drawing too:
+  - way 408640599 (4.9369,52.4054): the path climbs from -2.6 to 3.3 m NAP, the deck's level, just past the bridge, and a pale void stands where the water should be.
+  - way 51202955 (4.8365,52.3766): a brick wall straight across the cycle path.
+  - way 66188104 (4.8915,52.3366): a dark gap at the left kerb, slightly larger with the floors.
+- **Blind, 2026-12-19 (`under-rail-blind-2/`): 9 win, 2 tie, 0 loss.** Still broken before and after: path ramps into the deck
+  (u-408640599 52.405444,4.936884; u-38751333 52.329092,4.930365); wall across the path (u-51202955 52.376649,4.836489;
+  u-119160865 52.338453,4.868395; u-161975536 52.360511,4.930305). Sky shows between the deck beams where photos have a solid ceiling.
+- The 12 ways in `stage-under-rail.ts` EXCLUDED have the track itself under 2.5 m up: check their rail levels.
+- Westerdokskade service road: one small pale paving sliver on the road at 4.89062,52.38240 (one attempt to remove it, 2026-12-19).
+- Steel girder spans' wall piers are brick only by the Westerdok (panorama); the other girder bridges' material is unchecked.
+
 ## Decisions waiting to be carried out (2026-12-17)
 
 - **Return wall colour: anchor-only** (David delegated the round 54 call). `FALLBACK_WALL_GAIN` 1.106 is not
@@ -225,6 +244,27 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
 - **Deck verdict corrected:** about 21 of the 26 ties show identical panes (registered changes nothing there, e.g. 20
   solitudolaan-rail); count them as "no change", not ties: 15 win, ~5 tie, 8 loss. Place 18 (a10-changiweg-over-rail):
   registered adds the deck but walls the under-space with grey boxes and a slab where the photo is open.
+- **Ground night (2026-12-18, lane/ground-tonight-20261218, behind `?levels=1`; HISTORY):** open after it:
+  - 8 registered decks that lost the blind review, `auto-motorway-link-layer-1-3931-1556` and `auto-rail-2177-979` are drawn as the default
+    draws them (`game.levelsOff` with the reason in data/crossings): each needs its deck fixed, then the key removed.
+  - Places where one levels rule stands down by name: LAND_CULLED (auto-ringweg-west-3425-3389, auto-ringweg-zuid-3585-3624)
+    and BANKS_KEPT (a5806a8e, auto-ringweg-zuid-133-4020).
+  - `check:ground-spots --levels` fails at Overschiestraat (shards, no slot at the underpass) and Sportparklaan
+    (shards), as it did with levels before this lane.
+  - Three pins got worse with levels on this night and the cause is open: a10-west-jan-van-galenstraat 6,607 -> 7,967 m2,
+    sloterdijk-radarweg-rails 5,592 -> 8,449, oudezijds-voorburgwal-pavement 277 -> 309. Switching off the land kept under
+    decks, the under-rail floors or the paving rule, one at a time, does not bring them back.
+  - `levels-envelope.ts --opts '{"levels":true}' --check` is over its ratchet: 7,501 m2 against 6,628, 43 records (mostly the
+    `levelsOff` ones, which the default draws with solid ground there).
+  - One of two scripted rides with `?levels=1` crashed the page (free-ride-hitches `--route vondel`, 2026-12-19; a renderer
+    peaked near 8 GB on the second; cause not known). Cell builds take a median 21.0 s against 13.8 s (3 cells, Node).
+  - Streets under rail bridges with levels on: the floors stand down at 40 records (FLOORS_OFF in underRail.ts), whose own
+    street level then does not clear the rider. `npm run check:under-rail -- --levels`: 77 of 124 blocked, against 49 without levels (2026-12-19, before the walls went; 52 without levels since). Fix before levels become the default: the records' street
+    levels under the deck have to meet the floor (solitudolaan-rail: the cycle path climbs into the embankment).
+  - Class k (shallow paved slopes) is barely touched, and paving moved off a bank leaves steep land under it.
+  - 34 untagged crossings stay unexplained (29 with approaches 1-2.5 m apart); no rule settles them without guessing.
+  - Raised ways with no span: the Ringweg-West fly-over is fixed and pinned; the others are only classified
+    (`levels-crossing-gate.ts --spans-only`), no deck built.
 - **Level-first road model (plan section 9; David: go, step 1 only, inside the ring, `?levels=1`):** extract fixes (rail
   bridge/tunnel/layer/covered, `bridge:structure`, BGT below-ground surfaces and overbruggingsdeel) plus a typed `levels`
   module and `npm run levels:audit` (lane/levels-step1-20261218). Node passes (lane0-levels-passes-20261218): 434 of
@@ -234,13 +274,14 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
   byte-identical): deck tops from the DSM where cached, else the registered record, else the chain chord; kind rules
   per plan section 11 (portal first; roofed passage only rail over a street; road over a motorway slab/piers; truss and
   arches only by record); stack order (same-level 3, bgt-stack 21, tunnel-layer 3, approach 1, DSM 2, 128 left drawn as
-  today); 8 records fall back to registered heights (data/crossings/levels-fallback.json). Smoothing is off inside
-  `?levels=1` (`?levelsSmooth=1` on): it caused 7 of 12 worse deck edges; report that to David, who picked it.
+  today); 8 records fall back to registered heights (data/crossings/levels-fallback.json). Smoothing is on inside
+  `?levels=1` since 2026-12-18, blended out within 35-65 m of every deck, record ring and envelope (it caused 7 of 12
+  worse deck edges before); `?levelsSmooth=0` turns it off.
   Blind sheet vs registered decks: 2 wins (14, 20), 1 loss (15, since fixed to the record's 4.91 m), 11 identical.
   Open: Ouderkerkerdijk 1.7 m ripple already with dryWayDecks=registered; auto-ringweg-zuid-40-4202 DSM 6.96 vs record
   8.91; step 3a (clear envelope under every lower section, piers outside the road, slab soffit) in progress.
-  Wielingenstraat feedback b1da7fb7 is not a deck fault: all 4 bridge ways have decks and the inUnderStreets heading
-  check doesn't fire, so it's likely the physics corridor leaving the road onto the canal; needs a ride trace.
+  Wielingenstraat feedback b1da7fb7: scripted rides over the bridge, car and bike, show no lift and no wrong way
+  (check:rider-level, 2026-12-18); not reproduced, his own pose is still needed.
   Paused until it lands, since they move into it: structure kit kinds (steel truss for the Centraal rail bridges, 26;
   roofed passage on columns for wide rail viaducts over a street: 22-25, 39 Muiderpoort), grey infill (f, places 03 and
   18), missing A10 deck (h, place 14: roads over the A10 carry no bridge tag, ground filled 1.16 m over it), embankment

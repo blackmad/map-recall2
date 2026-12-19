@@ -1,0 +1,18 @@
+{
+ "pair": "u-69074312",
+ "sheet": "artifacts/ground-sheet/under-rail-blind-2",
+ "n": 3,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "straighter, smoother path and kerb; 1 has a bent kerb and warped verge",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "e0adf923711ec24ce19d4a2a0500dece1ae6f0cc",
+   "after": "12a9806a8f1a2243e3e9f83d24a2ae2a9686f2cf"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/urb2-answer.txt"
+}

@@ -34,6 +34,7 @@ Pins (ceilings are G1's measured values + 5 %, m2 within ${GROUND_SPOT_RADIUS_M}
   FEEDBACK_GROUND_SPOTS, open defects of the 2026-12-17 queue): each place's shard area no more than its reading + 5 %
   (an open place is reported "open", never failed for being broken; it fails only when it gets worse). Exit 1 on a failure.
 
+  --levels          the cells as ?levels=1 builds them (the same pins)
   --feedback-only   only the feedback ground places (their readings, for FEEDBACK_GROUND_SPOTS.shardM2)`;
 if (process.argv.includes('--help')) { console.log(HELP); process.exit(0); }
 
@@ -86,7 +87,7 @@ async function feedbackPlaces(store: GroundStore): Promise<void> {
 }
 
 async function main(): Promise<void> {
-  const store = new GroundStore(read, { parks: true, roads: true, rails: true });
+  const store = new GroundStore(read, { parks: true, roads: true, rails: true, ...(process.argv.includes('--levels') ? { levels: true } : {}) });
   await store.init();
   if (process.argv.includes('--feedback-only')) { await feedbackPlaces(store); console.log(failed ? `${failed} ground spot pin(s) failed` : 'ground spot pins passed'); if (failed) process.exitCode = 1; return; }
   const byCell = new Map<string, typeof GROUND_SPOTS[number][]>();

@@ -60,6 +60,8 @@ export interface RoadSegment {
   bicycleRestricted?: boolean;
   /** OSM `bicycle=*` when restricted (no / dismount / private / …). */
   bicycle?: string;
+  /** Tagged a bridge: the rider's level is read on its deck (ownGround/riderLevel.ts). */
+  bridge?: boolean;
   /** A walk-the-bike link (walkBridges.ts): walking pace, a HUD notice, 3x (6x carried or in a park) route cost. */
   walkBike?: boolean;
   /** Which walk: a level footbridge, steps the bike is carried up, or a park path that bans bikes (walkBridges.ts). */
@@ -224,6 +226,7 @@ function* roadSegmentStages(
       oneway: way.tags.oneway === 'yes',
       name: way.tags.name || '',
       separatedCycleTrack: hasSeparatedCycleTrack(way.tags),
+      ...(way.tags.bridge === 'yes' ? { bridge: true } : {}),
       bicycleRestricted: way.tags.bicycleRestricted === 'yes' || isBicycleRestricted(way.tags),
       bicycle: isBicycleRestricted(way.tags) || way.tags.bicycleRestricted === 'yes'
         ? (way.tags.bicycle || 'no')

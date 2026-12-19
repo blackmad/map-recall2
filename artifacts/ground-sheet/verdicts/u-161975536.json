@@ -1,0 +1,18 @@
+{
+ "pair": "u-161975536",
+ "sheet": "artifacts/ground-sheet/under-rail-blind-2",
+ "n": 10,
+ "outcome": "win",
+ "why": "after closer, both broken",
+ "reason": "street stays level in 2 but ends at a solid wall; 1 climbs steeply into the deck side",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "3a9af973829aca4e9064c8a0b4d9a06bdaae2697",
+   "after": "a9d5a1702adb53a8af2422fadf55477526a0b283"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/urb2-answer.txt"
+}

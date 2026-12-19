@@ -1,0 +1,18 @@
+{
+ "pair": "u-119160865",
+ "sheet": "artifacts/ground-sheet/under-rail-blind-2",
+ "n": 5,
+ "outcome": "win",
+ "why": "after closer, both broken",
+ "reason": "path fully blocked by a blank wall in both; 1 ground is level, 2 ground tilts up to the left",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "eb361120c22811c298170f1e73d9a40a9d73eb80",
+   "after": "a98958fc5b8b14f5650ca1fad58ee9a586045d59"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/urb2-answer.txt"
+}

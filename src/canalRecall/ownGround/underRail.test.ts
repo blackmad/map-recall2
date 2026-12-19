@@ -1,0 +1,54 @@
+// The street under a rail bridge (underRail.ts; David on the Westerdokskade, 2026-12-18: an opaque wall he could ride through).
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { toLocal } from './groundStore.js';
+import { floorsOffRecords, underRailRelief, underRailWalls, type UnderRailFloor } from './underRail.js';
+import FLOORS from './underRailFloors.json' with { type: 'json' };
+import BACK from './underRailBack.json' with { type: 'json' };
+
+const base: [number, number] = [4.89, 52.38], far: [number, number] = [4.8906, 52.38];
+const floor: UnderRailFloor = { id: 't', pts: [base, far], nap: [1, 1], half: 2, l: [8, 8], r: [4.5, 4.5] };
+
+test('a floor lowers the hump over its street, to each side as far as it reaches, and nothing else', () => {
+  const [x0, y0] = toLocal(...base), [x1] = toLocal(...far), xm = (x0 + x1) / 2;
+  const hump = () => 3, z = underRailRelief(hump, 0, [floor]);
+  assert.equal(z(xm, y0), 1);
+  // Local y grows either north or south: the left of an eastward line is the positive side.
+  assert.ok(Math.abs(z(xm, y0 + 7.5) - 1) < 1e-9); assert.equal(z(xm, y0 + 10.5), 3);
+  assert.ok(z(xm, y0 - 5.5) > 1.2); assert.equal(z(xm, y0 - 7), 3);
+  assert.equal(z(x0 - 3, y0), 3, 'past its end the relief is untouched');
+  assert.equal(underRailRelief(() => 0.5, 0, [floor])(xm, y0), 0.5, 'never raised');
+});
+
+test('the Westerdokskade cycle path and service road have a floor, at street level from end to end', () => {
+  const at = (FLOORS as unknown as UnderRailFloor[]).filter(f => f.pts.some(p => Math.abs(p[0] - 4.8906) < 2e-4 && Math.abs(p[1] - 52.38248) < 1e-4));
+  assert.ok(at.length >= 2);
+  for (const f of at) { assert.ok(Math.max(...f.nap) < 1.2, `${f.id} ${Math.max(...f.nap)} m NAP`); assert.equal(f.l.length, f.pts.length); assert.equal(f.r.length, f.pts.length); }
+});
+
+test('a floor stands down near a drawn crossing record\'s zone, whose own street level counts there', () => {
+  const [x, y] = toLocal(...base), square = (dx: number): [number, number][] => [[x + dx, y - 5], [x + dx + 10, y - 5], [x + dx + 10, y + 5], [x + dx, y + 5]];
+  assert.equal(floorsOffRecords([square(-5)], [floor]).length, 0, 'its start lies in the zone');
+  assert.equal(floorsOffRecords([square(-18)], [floor]).length, 0, '8 m off');
+  assert.equal(floorsOffRecords([square(-40)], [floor]).length, 1, '30 m off');
+  assert.equal(floorsOffRecords([square(-5)], [floor], [square(0)]).length, 1, 'kept for a record left as the default draws it');
+});
+
+test('no generated wall outside the streets whose panorama shows one', () => {
+  const list = FLOORS as unknown as UnderRailFloor[], named = [738234410, 388105845];
+  for (const f of list) {
+    const way = Number(/^w(\d+)@/.exec(f.id)![1]);
+    if (f.pano || f.walls) { assert.ok(named.includes(way), `${f.id} has a wall or a panorama but is not on the list`); assert.equal(f.pano, 'Track14_Sphere_00114'); }
+    else assert.ok(f.bl?.length === f.pts.length && f.br?.length === f.pts.length, `${f.id} has no bank`);
+    assert.ok(!(f.id in BACK), `${f.id} is drawn as today`);
+  }
+  assert.ok(underRailWalls(() => true, 0).indices.length > 0, 'the Westerdokskade keeps its wall');
+  assert.equal(underRailWalls(() => true, 0, list.filter(f => !named.some(w => f.id.startsWith(`w${w}@`)))).indices.length, 0);
+  assert.equal(underRailWalls(() => true, 0, [{ ...floor, walls: [{ pts: [base, far], lo: [0, 0], hi: [2, 2] }] }]).indices.length, 0, 'a wall without a panorama is not drawn');
+});
+
+test('a floor with its own banks runs out sideways and past its ends without a cliff', () => {
+  const [x0, y0] = toLocal(...base), [x1] = toLocal(...far), f: UnderRailFloor = { ...floor, bl: [5, 5], br: [5, 5] }, z = underRailRelief(() => 3, 0, [f]);
+  for (let x = x0 - 12; x <= x1 + 12; x += 0.5) for (let y = y0 - 16; y <= y0 + 16; y += 0.5) { assert.ok(Math.abs(z(x + 0.5, y) - z(x, y)) < 0.45 && Math.abs(z(x, y + 0.5) - z(x, y)) < 0.45, `step at ${x - x0},${y - y0}`); }
+  assert.equal(z(x0 - 6, y0), 3); assert.equal(z((x0 + x1) / 2, y0), 1);
+});

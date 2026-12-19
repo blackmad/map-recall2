@@ -45,7 +45,10 @@ import { laneStrips, type StripStats } from './laneStrips.js';
 import { findStopIslands, stopIslandMeshes, type Platform, type StopIslandStats } from './stopIslands.js';
 import { fillPockets, POCKET_LIFT, type PocketCover, type PocketStats, type SurveyGap, SURVEY_GAP_MIN_R } from './pockets.js';
 import { buildRoadSurfaces, deckLevelHeight, RoadIndex, surfaceLayer, type RoadBuildStats } from './roadSurfaces.js';
-import { carriageSmoother } from './levels/carriageSmooth.js';
+import { dropCoveredLand, keepsLandCulled, UnderDeckQuads } from './levels/underDeckLand.js';
+import { isDryOverpass } from './dryOverpasses.js';
+import { underRailWalls, type UnderRailFloor } from './underRail.js';
+import { smoothFade, carriageSmoother } from './levels/carriageSmooth.js';
 import { clearEnvelope, envelopeAt, type ClearStats, type EnvelopeRecord } from './levels/envelopes.js';
 import type { RoadClass, RoadMesh } from './roadCells.js';
 import { coveredTopLayer } from './coveredTop.js';
@@ -62,6 +65,8 @@ import { streetHalfWidth, underTest } from './railBridge.js';
 import { underpassSpans, type RailSpan } from './railSpans.js';
 import { CROSSINGS, crossingIndex } from './crossings.js';
 import { sealTJunctions } from './tjSeal.js';
+import { paveOffBanks } from './levels/slopePaving.js';
+import { gradientNormals, settleLayers, SETTLE_RANK, slopeField } from './levels/settle.js';
 import { seamTears, skirtSeams, type SeamEdge } from './seamTears.js';
 import { V2_SURFACE_LAYERS } from './groundV2Loader.js';
 import type { PhotoEvidence } from './photoEvidence.js';
@@ -155,6 +160,10 @@ export interface CellInput {
   holeStreets?: boolean;
   /** `?dryWayDecks=registered` (lane viaduct-draw 2026-12-17): each ground surface layer's T-junctions sealed after the build (tjSeal.ts); absent: as before. */
   tjSeal?: boolean;
+  /** The level model (groundStore `levels`): open ground settled under the surfaces over it and the drapes lit by the ground's own slope (levels/settle.ts); absent: as before. */
+  settle?: boolean;
+  /** The street floors under rail bridges whose walls are drawn here (underRail.ts); absent: the bundled list. */
+  underRail?: readonly UnderRailFloor[];
   /** Seam skirts (seamTears.ts, lane ground-tears-20261218, Vossiusstraat 0497d907); default on, off: `?seamSkirts=0`. */
   seamSkirts?: boolean;
   flatDecks: readonly Vec2[][];
@@ -194,6 +203,8 @@ export interface CellInput {
   coveredPassages?: boolean;
   /** GroundStore `levels` with `levelsSmooth` (levels step 2): ground-level carriageways on their car way's smoothed long profile (levels/carriageSmooth.ts); absent: as before. */
   levelsSmooth?: boolean;
+  /** Rings the smoothing is blended out round (levels/carriageSmooth.ts smoothFade): the crossing records' decks and the model's envelopes near the cell. */
+  levelsSmoothOff?: Vec2[][];
   /** GroundStore `levels` (levels step 3a): the model records' clear envelopes near the cell (levels/envelopes.ts); absent: as before. */
   levelsEnvelopes?: EnvelopeRecord[];
   /** Street trials the page moved off their defaults (groundFixes.ts GROUND_TRIALS / trialOn, lane street-fixes-20261211); absent: the defaults. */
@@ -436,7 +447,9 @@ export function buildCell(input: CellInput): BuiltCell {
     const win: [number, number, number, number] = [input.rect[0] - 40, input.rect[1] - 40, input.rect[2] + 40, input.rect[3] + 40];
     const idx = new RoadIndex([input.roads, ...(input.roadsAround ?? [])], win);
     const inCarriage = (x: number, y: number) => idx.findAll(x, y).some(k => idx.records[k].h === 0 && idx.drawClass(k) === 'carriage');
-    return carriageSmoother(all, inCarriage, surface.ground, win);
+    // Blended out over every deck's and record's approaches (smoothFade): there the decks were fitted to the relief as it is.
+    const fade = smoothFade([...(input.levelsSmoothOff ?? []), ...surface.decks.map(d => Array.from(d.profile.x, (x, i) => [x, d.profile.y[i]] as Vec2))], win), sm = carriageSmoother(all, inCarriage, surface.ground, win);
+    return { delta: (x: number, y: number) => { const f = fade(x, y); return f > 0 ? f * sm.delta(x, y) : 0; } };
   })() : null;
   const landGround = smoother ? (x: number, y: number) => surface.ground(x, y) + smoother.delta(x, y) : surface.ground;
   const bound = fine && input.floatBound !== false ? floatBoundGrid(landGround, step, FLOAT_BOUND_TOL_M) : null;
@@ -536,7 +549,14 @@ export function buildCell(input: CellInput): BuiltCell {
     for (let k = 0; k < ok.length; k++) ok[k] = (k < roadIndex.own ? !roadSkipped.has(k) : roadIndex.records[k].h === 0 || !!lowDeck?.(k)) ? 1 : 0;
     return (k: number) => ok[k] === 1;
   })() : null;
+  // The level model: under a deck standing UNDER_DECK_LAND_M or more over the ground the survey's polygons are the deck's, so
+  // they hide no land: the ground below it is drawn, where no lower street turns out to cover it (underDeckLand.ts) (the Ringweg-West fly-over stood over a hole).
+  const underDeckQuads = new UnderDeckQuads(step);
+  // A dry overpass stands over an open street in the default drawing too: the Westerdokskade ran into a hole there (the sky showed through).
+  const overpasses = input.settle ? [] : surface.decks.filter(d => isDryOverpass(d.profile.id));
+  const landUnderDeck = (x: number, y: number, h: number) => (input.settle ? surface.decks.length > 0 && !keepsLandCulled(x, y) : overpasses.some(d => surface.streetUnder(d, x, y) && x > d.profile.bbox[0] - h && x < d.profile.bbox[2] + h && y > d.profile.bbox[1] - h && y < d.profile.bbox[3] + h)) && [[0, 0], [-h, -h], [h, -h], [-h, h], [h, h]].some(([dx, dy]) => surface.deckWeight(x + dx, y + dy) >= 1 && surface.height(x + dx, y + dy) - surface.ground(x + dx, y + dy) >= UNDER_DECK_LAND_M);
   const underOwnSurface = (x: number, y: number) => {
+    if (landUnderDeck(x, y, step / 2)) { underDeckQuads.add(x, y); return false; }
     const h = step / 2 + CULL_MARGIN_M;
     if (cover && surveyed) {
       const k = cover.find(x, y);
@@ -575,7 +595,7 @@ export function buildCell(input: CellInput): BuiltCell {
     return false;
   };
   const underGreen = (x: number, y: number) => {
-    if (!greenRings.length) return false;
+    if (!greenRings.length || underDeckQuads.has(x, y)) return false;
     const h = step / 2 + 0.25, probes: Vec2[] = [];
     for (const dx of [-h, 0, h]) for (const dy of [-h, 0, h]) probes.push([x + dx, y + dy]);
     if (cover && probes.some(q => cover!.find(q[0], q[1]) >= 0)) return false;
@@ -622,6 +642,7 @@ export function buildCell(input: CellInput): BuiltCell {
       const ax = p[a], ay = p[a + 1], bx = p[b], by = p[b + 1], cx = p[c], cy = p[c + 1];
       const minX = Math.min(ax, bx, cx) - 0.1, maxX = Math.max(ax, bx, cx) + 0.1;
       const minY = Math.min(ay, by, cy) - 0.1, maxY = Math.max(ay, by, cy) + 0.1;
+      if (underDeckQuads.has((ax + bx + cx) / 3, (ay + by + cy) / 3)) { keep.push(idx[t], idx[t + 1], idx[t + 2]); continue; }
       if (cover && ownPark && cover.every(minX, minY, maxX, maxY, ownPark)) continue;
       if (roadCover && roadDrawn && !overCover((minX + maxX) / 2, (minY + maxY) / 2, Math.max(maxX - minX, maxY - minY) / 2) && roadCover.every(minX, minY, maxX, maxY, roadDrawn)) continue;
       const mx = (ax + bx + cx) / 3, my = (ay + by + cy) / 3;
@@ -1036,6 +1057,7 @@ export function buildCell(input: CellInput): BuiltCell {
     viaducts.push(built.info);
   }
 
+  if (input.rails?.length || input.railsAround?.length) { const w = underRailWalls(inCell, surface.datumNAP, input.underRail); if (w.indices.length) add('deckBody', w, 'deck'); }
   // Tunnel cuts: walls, parapets and portals (deckBody, vertex-coloured), the floor under the bands (asphalt).
   for (const c of cuts) {
     const m = cutMeshes(c, inCell);
@@ -1100,6 +1122,14 @@ export function buildCell(input: CellInput): BuiltCell {
     if (input.tjSeal && !tracing && SEALED_LAYERS.has(layer)) m = sealTJunctions(m);
     built[layer] = m;
   }
+  // The slope field of the level model's ground: the paving off the banks (levels/slopePaving.ts) and the normals below.
+  const slope = input.settle && !tracing ? slopeField(surface.ground) : null;
+  // Under a deck: more than half way from the ground up to it is the deck's own drawing, the rest lies under it (levels/underDeckLand.ts).
+  dropCoveredLand(built, underDeckQuads, (x, y, z) => !(surface.deckWeight(x, y) > 0) || z < (surface.height(x, y) + surface.ground(x, y)) / 2);
+  if (slope && lod === 0 && !input.bakedSurface) paveOffBanks(built, slope, ways.map(w => w.points));
+  // Open ground settled under the surfaces over it (levels/settle.ts), before the skirts so they close what it opens.
+  // Not with tracing (the per-triangle sources follow the unsplit lists), nor on a baked surface (one partition already).
+  if (input.settle && lod === 0 && !tracing && !input.bakedSurface) settleLayers(built, rect);
   // Seam skirts (seamTears.ts, lane ground-tears-20261218, Vossiusstraat 0497d907): a piece standing over its neighbour
   // across a seam with no face between hangs a strip of its own material down to it, so no slit shows the sky.
   // With tracing too (the traced build stays byte-identical): each skirt triangle takes its edge's triangle's source.
@@ -1110,11 +1140,18 @@ export function buildCell(input: CellInput): BuiltCell {
   if (input.seamSkirts !== false && !input.bakedSurface) {
     for (const e of seamTears(built).list) if (V2_SURFACE_LAYERS.has(e.layer)) (skirtsBy.get(e.layer) ?? skirtsBy.set(e.layer, []).get(e.layer)!).push(e);
     for (const [layer, list] of skirtsBy) { built[layer] = skirtSeams(built[layer]!, list); seamSkirts += list.length; }
+    // Settled ground: a second pass closes what the first one's own ends left (the splits under a cover meet unsplit edges).
+    if (input.settle && !tracing) {
+      const rest = new Map<GroundLayer, SeamEdge[]>();
+      for (const e of seamTears(built).list) if (V2_SURFACE_LAYERS.has(e.layer)) (rest.get(e.layer) ?? rest.set(e.layer, []).get(e.layer)!).push(e);
+      for (const [layer, list] of rest) { built[layer] = skirtSeams(built[layer]!, list); seamSkirts += list.length; }
+    }
   }
   for (const layer of GROUND_LAYERS) {
     const m = built[layer];
     if (!m) continue;
     const p = packMesh(m);
+    if (slope && SETTLE_RANK[layer] !== undefined) gradientNormals(p, slope);
     packed[layer] = p;
     if (tracing) {
       const src = triangleSources(parts[layer]!, from[layer] ?? []), skirts = skirtsBy.get(layer);
@@ -1145,6 +1182,9 @@ function flatDeckTest(rings: readonly (readonly Vec2[])[]): (x: number, y: numbe
 
 /** Layers the portal clip leaves alone (tunnels.ts clipMeshAtCuts): structures, water, solid furniture, rails. */
 const NO_PORTAL_CLIP: ReadonlySet<GroundLayer> = new Set<GroundLayer>(['deckBody', 'deckTop', 'water', 'quay', 'bollard', 'furniture', 'hedge', 'track', 'ballast']);
+
+/** A deck this far over the ground hides no land under it, metres. */
+const UNDER_DECK_LAND_M = 1.5;
 
 /** Layers that do not hide the land from above (vertical faces, thin marks on bands, the land itself). */
 const NOT_COVER: ReadonlySet<GroundLayer> = new Set<GroundLayer>(['land', 'kerb', 'bollard', 'furniture', 'hedge', 'deckBody', 'paint', 'tram', 'track']);

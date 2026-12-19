@@ -1,0 +1,18 @@
+{
+ "pair": "u-7045975",
+ "sheet": "artifacts/ground-sheet/under-rail-blind-2",
+ "n": 6,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "street runs level and open under the bridge; 1 road and cycle path heave up into the deck with torn ground",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "c56371a78047bb104a1284d6748d921b1b6a9b78",
+   "after": "4a6e652153ce37de4fa4f20ae819a2b486ceeabc"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/urb2-answer.txt"
+}

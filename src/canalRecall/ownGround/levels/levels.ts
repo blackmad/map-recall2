@@ -446,7 +446,8 @@ export function judgeCrossing(A: LevelWay, B: LevelWay, la: number, lb: number, 
  * Plan section 13: a same-rank pair crossing in plan with no shared node and no BGT stack is never silently flat. The
  * tests, first that decides wins: BGT raised (one way's line runs on a raised surface either side, the other on
  * ground), approach (APPROACH_DIFF_M), DSM (DSM_MATCH_M), same level (approaches within SAME_LEVEL_DZ_M: an at-grade
- * pair the map did not join); else the exception list (rule null).
+ * pair the map did not join), or the DSM on the ground at the crossing (nothing stands there: at grade on a slope); else
+ * the exception list (rule null).
  */
 function judgeUntagged(A: LevelWay, B: LevelWay, x: Vec2, signsAt: (p: Vec2) => ReadonlySet<Sign>, probes: StackProbes): Crossing {
   const order = (aUp: boolean, rule: Exclude<StackRule, 'same-level'>): Crossing => ({ a: A.id, b: B.id, at: x, upper: aUp ? A.id : B.id, lower: aUp ? B.id : A.id, source: 'untagged', angleDeg: 0, rule });
@@ -471,6 +472,9 @@ function judgeUntagged(A: LevelWay, B: LevelWay, x: Vec2, signsAt: (p: Vec2) => 
         if (d === d) { const ma = Math.abs(d - za) <= DSM_MATCH_M, mb = Math.abs(d - zb) <= DSM_MATCH_M; if (ma !== mb && Math.abs(za - zb) > DSM_MATCH_M) return order(ma, 'dsm'); }
       }
       if (Math.abs(za - zb) <= SAME_LEVEL_DZ_M) return { a: A.id, b: B.id, at: x, upper: null, lower: null, source: 'untagged', angleDeg: 0, rule: 'same-level' };
+      // At grade on a slope: the DSM at the crossing lies on the ground there, so nothing stands over it and no way passes over the other.
+      const g = probes.groundAt(x), top = probes.dsmAt?.(x) ?? NaN;
+      if (Math.abs(top - g) <= DSM_MATCH_M) return { a: A.id, b: B.id, at: x, upper: null, lower: null, source: 'untagged', angleDeg: 0, rule: 'same-level' };
       return { a: A.id, b: B.id, at: x, upper: null, lower: null, source: 'untagged', angleDeg: 0, rule: null, why: Math.abs(za - zb) > DSM_MATCH_M && probes.dsmAt && probes.dsmAt(x) === probes.dsmAt(x) ? 'DSM matches neither' : 'approaches 1–2.5 m apart' };
     }
   }

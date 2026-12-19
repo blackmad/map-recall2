@@ -1,0 +1,18 @@
+{
+ "pair": "u-7378671",
+ "sheet": "artifacts/ground-sheet/under-rail-blind",
+ "n": 5,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "camera is at deck level with parapet and slab across the view in 2; 1 has a clear road under the deck",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "ed073b88ed3cfffae9688b462a54e959774558af",
+   "after": "fca09f790f2a7940c48c7979bd7d9cca0a7436ad"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/urb-answer.txt"
+}

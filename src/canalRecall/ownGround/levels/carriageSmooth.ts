@@ -116,3 +116,27 @@ export function carriageSmoother(ways: readonly CarWay[], inCarriage: (x: number
   };
   return out;
 }
+
+/** The smoothing is off within SMOOTH_OFF_M of a deck or a record's ring and full from SMOOTH_FULL_M: deck ends and approaches keep the relief they were fitted to, metres. */
+export const SMOOTH_OFF_M = 35, SMOOTH_FULL_M = 65;
+
+/** 0 near the given lines, 1 away from them, smooth between: how much of the smoothing applies at (x, y). */
+export function smoothFade(lines: readonly (readonly Vec2[])[], window: readonly [number, number, number, number]): (x: number, y: number) => number {
+  const G = 4, pts = new Map<number, Vec2[]>(), B = SMOOTH_FULL_M, key = (i: number, j: number) => (i + 5000) * 20011 + (j + 5000);
+  for (const l of lines) for (let i = 0; i < l.length; i++) {
+    const a = l[i], b = l[Math.min(i + 1, l.length - 1)], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / G));
+    for (let k = 0; k < n; k++) {
+      const p: Vec2 = [a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n];
+      if (p[0] < window[0] - B || p[0] > window[2] + B || p[1] < window[1] - B || p[1] > window[3] + B) continue;
+      const q = key(Math.floor(p[0] / B), Math.floor(p[1] / B)); (pts.get(q) ?? pts.set(q, []).get(q)!).push(p);
+    }
+  }
+  if (!pts.size) return () => 1;
+  return (x, y) => {
+    let d = SMOOTH_FULL_M;
+    const i = Math.floor(x / B), j = Math.floor(y / B);
+    for (let a = i - 1; a <= i + 1; a++) for (let b = j - 1; b <= j + 1; b++) for (const p of pts.get(key(a, b)) ?? []) { const e = Math.hypot(p[0] - x, p[1] - y); if (e < d) { d = e; if (d <= SMOOTH_OFF_M) return 0; } }
+    const t = (d - SMOOTH_OFF_M) / (SMOOTH_FULL_M - SMOOTH_OFF_M);
+    return t * t * (3 - 2 * t);
+  };
+}

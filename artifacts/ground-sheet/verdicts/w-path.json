@@ -1,0 +1,18 @@
+{
+ "pair": "w-path",
+ "sheet": "artifacts/ground-sheet/under-rail-blind",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "grey deck side closes off the path ahead in 2; 1 is open through to the street",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "5693fddd453900c80ab554771d947a63e79cc9b2",
+   "after": "121c2be26dc913eb0c51c1cbd3fce46194231919"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/urb-answer.txt"
+}

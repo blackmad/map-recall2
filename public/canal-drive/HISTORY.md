@@ -1,5 +1,67 @@
 # Canal Recall — what is built
 
+## Rail viaducts have shade and edges (2026-12-19)
+
+- David: "the viaduct really needs some shading/texture". Every deck and pier of `railBridge.ts` was one flat grey.
+- `RAIL_SHADE`, in the vertex colours only (no texture, no new draw call): piers darken at the foot and under the crosshead;
+  the soffit is dark with a lighter rib every other station; edge beams and girders are dark below and light at the lip, each
+  length a little different. Wall piers by the Westerdokskade are brick (panorama Track14_Sphere_00114).
+- Cost: 0 to 4,900 triangles a 1 km cell (under 1 % of it), the same layers.
+
+## Streets under rail bridges are clear to ride; the Westerdokskade wall is gone (2026-12-19)
+
+- David, on the Westerdokskade cycle path under the railway: "an opaque wall I can ride through".
+- Two walls. (1) AHN has no ground under a deck: its interpolation climbed to the embankment, so the path stood on a
+  hump of 2 m and went up into the deck girders. (2) The road bridge BRU0095 was open over its mapped water only, so its
+  body closed both quays.
+- `ownGround/underRail.ts` + `underRailFloors.json` (`npm run stage:under-rail`): 124 streets inside the A10 ring that
+  climbed 0.4 m or more under a rail bridge run on the line between their own levels either side. The floor goes on to the
+  water or the next street, else ends at a brick wall (panorama Track14_Sphere_00114); on the Westerdokskade the wall runs on
+  past the deck. The relief is only lowered.
+- Walls only where a panorama shows one (2026-12-19). The planner had put 103 brick walls on 82 streets from height alone; the blind
+  review of ten streets refused two of them (4 win, 4 tie, 2 loss). Now one is left, the Westerdokskade's, and a floor needs `pano`
+  to draw any (pinned in underRail.test.ts). The other banks slope back to the relief at 45 degrees where there is room (6 m).
+- 11 streets are drawn as before (`underRailBack.json`, each with its reason): ten whose bank would stand over 60 degrees without a
+  wall, and the path at 4.9369,52.4054, which climbs to the deck beside the floor.
+- A dry overpass is open over its whole `under` range, and the land is drawn under it (the sky showed through there).
+- `npm run check:under-rail` clips every drawn triangle to the rider's box (1.2 m wide, 0.4 to 2.5 m up) along each street:
+  blocked 124 before, 52 now: 17 piers on the line, 12 low decks, 23 wrong meshes (TODO). The Westerdokskade is clear under the railway.
+- With the register's decks drawn (`?levels=1`, registered), the floors near 40 named records stand down (FLOORS_OFF): both at
+  once put saddles of up to 2.3 m under those decks or worsened their edges.
+- Levels: the model's clear envelopes cut the Haarlemmer Houttuinen viaduct's (BRU0095) end wall away beside the Westerdokskade;
+  a way a dry overpass replaces takes none now.
+- Left as AHN has them: 12 ways where the track itself is under 2.5 m up (EXCLUDED in the planner).
+
+## The rider keeps his own level under a bridge (2026-12-18)
+
+- David, riding the Westerdokskade path under the viaducts: "it magically elevates me onto the road above".
+- Cause: `GroundSurface.lifted` chose the riding height afresh each frame: the highest deck over the point, less a deck
+  the rider headed across within 60 degrees of square. Turning under the Haarlemmer Houttuinen bridge put him 4.4 m up
+  on it in one step, and the road guard (nearest way in plan) then took him along that road.
+- `ownGround/riderLevel.ts`: a deck is under his wheels or over his head from where he meets it, by the height he comes
+  in at, until he is clear of it. The road network leaves out ways more than 1.5 m off his level (a bridge way is
+  measured on its deck, any other on the ground), except the one he is on.
+- `npm run check:rider-level`: scripted rides there, up the Houttuinen ramp and both ways over the Wielingenstraat bridge, car
+  and bike. `--old` (`?riderLevel=0`) must still show the fault. Driving harness 115 of 120 arrive.
+- The Wielingenstraat report (b1da7fb7) is not reproduced: both rides stay level with or without this.
+
+## The ground under `?levels=1`: one surface on top, smooth shading, less paving on banks (2026-12-18)
+
+- Grey through green: green fills and paving drape the same relief on their own triangulations, so they cross.
+  `levels/settle.ts` orders the layers and lowers the one below; poke-through on 7 cells 10,088 -> 686 m2.
+- Choppy hills: normals now come from the relief's gradient, not each triangle's plane (shade jumps over 4 degrees
+  1.5 -> 0.1 %, near true by construction). Open meadows lose the courtyard grey-green (`MEADOW_TONE`).
+- `levels/slopePaving.ts`: paving draped up an embankment becomes grass from 15 degrees, except on ramps, by decks and
+  by quays. Class j over the ring 25,089 -> 11,645 m2; all ridden classes 268,035 -> 239,754 (grass is not counted, so
+  part of this is by construction).
+- Land is drawn under decks 1.5 m or more up: the survey's deck polygons hid it, and the Ringweg-West fly-over stood
+  over a hole.
+- The car-road smoothing is back on, blended out near every deck (`smoothFade`).
+- Nine records fall back to the default drawing by name (`game.levelsOff`).
+- Everything is in the worker's cell build, and off without `?levels=1` (byte-identical).
+- 2026-12-19: a bank cut off the paving is dropped where a park's grass lies under it; the Cornelis Lelylaan (a5806a8e) keeps its paving
+  as before (`BANKS_KEPT`), and auto-ringweg-zuid-133-4020 keeps its registered heights. Seam slits on 7 cells: 84.6 to 22.8 m2.
+
 ## Shop rooms asked for ahead of the rider (2026-12-18)
 
 David: storefronts "rez in at close distances". The two shop-room tiers (template `rooms:` z18 tiles, wanted within

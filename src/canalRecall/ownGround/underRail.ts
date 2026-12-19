@@ -1,0 +1,134 @@
+// The street under a rail bridge (lane ground-tonight-20261218, V1; David on the Westerdokskade: "it's an opaque wall I can ride through").
+//
+// AHN has no ground under a deck; its interpolation climbs from the street to the railway's embankment beside it, so a
+// street running flat under a wide viaduct stood on a hump of up to 2.7 m that reached into the deck: the deck's girders
+// came down across the rider. Here each such street is brought back to the line between its own levels either side of the
+// deck (underRailFloors.json, planned by scripts/own-ground/stage-under-rail.ts). The relief is only ever lowered, and
+// beside the street it returns to the relief over FLOOR_BLEND_M.
+import FLOORS from './underRailFloors.json' with { type: 'json' };
+import { toLocal } from './groundStore.js';
+import { emptyMesh, vertex, type MeshArrays } from './drape.js';
+import type { Vec2 } from './surface.js';
+
+/** Under a rail bridge: a street standing this far over the line between its ends is a hump, metres. */
+export const HUMP_MIN_M = 0.4;
+/** The floor reaches this far past the street's half-width (a wall stands 1 m inside it), then returns to the relief over FLOOR_BLEND_M. */
+export const FLOOR_PAD_M = 2.5, WALL_PAD_M = 1.5, FLOOR_BLEND_M = 2;
+
+export interface UnderRailFloor { id: string; pts: [number, number][]; /** Metres NAP at each point. */ nap: number[]; half: number;
+  /** How far the floor reaches left and right of each point, metres: past the street's edge, or on to the water or the next street under the same deck. */ l: number[]; r: number[];
+  /** How wide the bank left and right of each point slopes back to the relief, metres (stage-under-rail.ts: 45 degrees where there is room); absent: FLOOR_BLEND_M. */ bl?: number[]; br?: number[];
+  /** The panorama that shows a brick wall where this floor ends at the embankment. Without one no wall is drawn. */ pano?: string;
+  /** Foot and top of those walls, metres NAP. */ walls?: { pts: [number, number][]; lo: number[]; hi: number[] }[] }
+interface Placed { pts: Vec2[]; z: number[]; l: number[]; r: number[]; bl?: number[]; br?: number[]; box: [number, number, number, number] }
+
+const BUCKET = 64, key = (i: number, j: number) => (i + 4096) * 8192 + (j + 4096);
+
+/** With the crossing register's decks drawn (groundStore floorCapsOn), a record sets the street's level under its own deck: a floor this near its zone stands down, metres. */
+export const RECORD_NEAR_M = 10;
+/** Records whose own deck edges or street get worse with a floor beside them (check:viaducts), so the floors near them stand down. */
+export const FLOORS_OFF: ReadonlySet<string> = new Set([
+  'auto-footway-bridge-viaduct-layer-1-3522-4534',
+  'auto-nieuwe-haagseweg-5326-3466',
+  'auto-rail-1116-2460',
+  'auto-rail-1258-1837',
+  'auto-rail-1466-658',
+  'auto-rail-2069-1037',
+  'auto-rail-2079-1063',
+  'auto-rail-2088-977',
+  'auto-rail-2096-734',
+  'auto-rail-2133-978',
+  'auto-rail-2158-978',
+  'auto-rail-2177-979',
+  'auto-rail-2197-222',
+  'auto-rail-2236-260',
+  'auto-rail-2248-53',
+  'auto-rail-2293-4860',
+  'auto-rail-289-823',
+  'auto-rail-308-855',
+  'auto-rail-3094-4786',
+  'auto-rail-3096-4800',
+  'auto-rail-3344-2095',
+  'auto-rail-3730-4441',
+  'auto-rail-3736-4451',
+  'auto-rail-4467-2680',
+  'auto-rail-5326-3477',
+  'auto-rail-5912-3534',
+  'auto-rail-service-4289-2368',
+  'auto-subway-1136-2455',
+  'auto-subway-1294-2906',
+  'auto-subway-2090-4508',
+  'auto-subway-2311-4850',
+  'auto-subway-3519-4528',
+  'auto-subway-3533-4554',
+  'auto-tram-5331-1356',
+  'delflandlaan-under-cornelis-lelylaan',
+  'europaboulevard-ring-decks',
+  'jan-van-galenstraat-ring-rail',
+  'kabelweg-ring-rail',
+  'piet-kranenbergpad-ring-decks',
+  'solitudolaan-rail',
+]);
+/** The floors no record owns (`zones`: the drawn records' zones, scene metres). One in the zone of a record left as the default draws it (`asDefault`, levelsOff) stays. */
+export function floorsOffRecords(zones: readonly (readonly Vec2[])[], floors: readonly UnderRailFloor[] = FLOORS as unknown as UnderRailFloor[], asDefault: readonly (readonly Vec2[])[] = []): UnderRailFloor[] {
+  const near = (zone: readonly Vec2[], [x, y]: Vec2): boolean => {
+    let inside = false;
+    for (let i = 0, j = zone.length - 1; i < zone.length; j = i++) {
+      const [ax, ay] = zone[j], [bx, by] = zone[i], dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1e-9)));
+      if (Math.hypot(ax + dx * t - x, ay + dy * t - y) <= RECORD_NEAR_M) return true;
+      if ((by > y) !== (ay > y) && x < ((ax - bx) * (y - by)) / (ay - by) + bx) inside = !inside;
+    }
+    return inside;
+  };
+  const meets = (f: UnderRailFloor, rings: readonly (readonly Vec2[])[]) => f.pts.some(p => { const q = toLocal(p[0], p[1]) as Vec2; return rings.some(z => near(z, q)); });
+  return floors.filter(f => !meets(f, zones) || meets(f, asDefault));
+}
+
+/** The relief with every floor applied: the same function where none lies. */
+export function underRailRelief(relief: (x: number, y: number) => number, datumNAP: number, floors: readonly UnderRailFloor[] = FLOORS as unknown as UnderRailFloor[]): (x: number, y: number) => number {
+  if (!floors.length) return relief;
+  const buckets = new Map<number, Placed[]>();
+  for (const f of floors) {
+    const pts = f.pts.map(p => toLocal(p[0], p[1]) as Vec2), r = Math.max(...f.l, ...f.r) + Math.max(FLOOR_BLEND_M, ...(f.bl ?? []), ...(f.br ?? [])), xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+    const placed: Placed = { pts, z: f.nap.map(v => v - datumNAP), l: f.l, r: f.r, ...(f.bl && f.br ? { bl: f.bl, br: f.br } : {}), box: [Math.min(...xs) - r, Math.min(...ys) - r, Math.max(...xs) + r, Math.max(...ys) + r] };
+    for (let i = Math.floor(placed.box[0] / BUCKET); i <= Math.floor(placed.box[2] / BUCKET); i++) for (let j = Math.floor(placed.box[1] / BUCKET); j <= Math.floor(placed.box[3] / BUCKET); j++) (buckets.get(key(i, j)) ?? buckets.set(key(i, j), []).get(key(i, j))!).push(placed);
+  }
+  return (x, y) => {
+    const r = relief(x, y), list = buckets.get(key(Math.floor(x / BUCKET), Math.floor(y / BUCKET)));
+    if (!list) return r;
+    let z = r;
+    for (const f of list) {
+      if (x < f.box[0] || x > f.box[2] || y < f.box[1] || y > f.box[3]) continue;
+      let d = Infinity, lz = 0, reach = 0, past = false, blend = FLOOR_BLEND_M, over = 0;
+      for (let i = 0; i + 1 < f.pts.length; i++) {
+        const [ax, ay] = f.pts[i], bx = f.pts[i + 1][0] - ax, by = f.pts[i + 1][1] - ay, t0 = ((x - ax) * bx + (y - ay) * by) / (bx * bx + by * by || 1e-9), t = Math.max(0, Math.min(1, t0));
+        const e = Math.hypot(ax + bx * t - x, ay + by * t - y);
+        if (e < d) { d = e; lz = f.z[i] + (f.z[i + 1] - f.z[i]) * t; const side = bx * (y - ay) - by * (x - ax) >= 0 ? f.l : f.r; reach = side[i] + (side[i + 1] - side[i]) * t; past = (i === 0 && t0 < 0) || (i === f.pts.length - 2 && t0 > 1); if (f.bl && f.br) { const b = side === f.l ? f.bl : f.br; blend = b[i] + (b[i + 1] - b[i]) * t; over = past ? (t0 < 0 ? -t0 : t0 - 1) * Math.hypot(bx, by) : 0; } }
+      }
+      // Its ends are on the relief already; the banks beside them are not, so a floor with its own bank widths runs out over that width.
+      if ((past && !f.bl) || !(r > lz)) continue;
+      const w = Math.max(0, Math.min(1, 1 - (d - reach) / blend)), e = past ? Math.max(0, 1 - over / blend) : 1, v = r + (lz - r) * (w * w * (3 - 2 * w)) * (e * e * (3 - 2 * e));
+      if (v < z) z = v;
+    }
+    return z;
+  };
+}
+
+const BRICK: [number, number, number] = [0.46, 0.25, 0.20], COPING: [number, number, number] = [0.64, 0.62, 0.58];
+/** The walls under the decks whose stretches this cell owns (both faces, with a concrete top course). */
+export function underRailWalls(owns: (x: number, y: number) => boolean, datumNAP: number, floors: readonly UnderRailFloor[] = FLOORS as unknown as UnderRailFloor[]): MeshArrays {
+  const m = emptyMesh(true);
+  for (const f of floors) for (const w of f.pano ? f.walls ?? [] : []) {
+    const p = w.pts.map(q => toLocal(q[0], q[1]) as Vec2);
+    for (let i = 0; i + 1 < p.length; i++) {
+      if (!owns((p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2)) continue;
+      const band = (a0: number, b0: number, a1: number, b1: number, c: [number, number, number]) => {
+        const v = [vertex(m, p[i][0], p[i][1], a0, c), vertex(m, p[i + 1][0], p[i + 1][1], b0, c), vertex(m, p[i + 1][0], p[i + 1][1], b1, c), vertex(m, p[i][0], p[i][1], a1, c)];
+        m.indices.push(v[0], v[1], v[2], v[0], v[2], v[3], v[0], v[2], v[1], v[0], v[3], v[2]);
+      };
+      const [l0, l1, h0, h1] = [w.lo[i] - datumNAP - 0.3, w.lo[i + 1] - datumNAP - 0.3, w.hi[i] - datumNAP, w.hi[i + 1] - datumNAP];
+      band(l0, l1, h0 - 0.25, h1 - 0.25, BRICK); band(h0 - 0.25, h1 - 0.25, h0, h1, COPING);
+    }
+  }
+  return m;
+}

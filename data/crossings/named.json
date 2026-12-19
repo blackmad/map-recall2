@@ -347,6 +347,9 @@
     "by": "lane G3",
     "on": "2026-11-10",
     "verdict": "confirmed"
+   },
+   "game": {
+    "levelsOff": "levels-2026-12-18 lost the blind deck review (drawn worse than the default)"
    }
   },
   {
@@ -9867,6 +9870,9 @@
     "by": "lane G3",
     "on": "2026-11-10",
     "verdict": "confirmed"
+   },
+   "game": {
+    "levelsOff": "levels-2026-12-18 lost the blind deck review (drawn worse than the default)"
    }
   },
   {

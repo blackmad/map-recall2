@@ -34,6 +34,7 @@
 // supplies the camera; `GroundHost` is the thin adapter the page implements
 // (repaint, hiding the basemap's own ground). THREE is injected.
 
+import { RiderLevel, sameLevel } from './riderLevel.js';
 import { groundFixFlags, groundFixOptions, groundTrialFlags, groundTrialOptions, trialOn } from './groundFixes.js';
 import { railLightTone } from './railLight.js';
 import { clampToDrawLimit, currentDrawLimit } from '../engine/drawLimit';
@@ -64,7 +65,7 @@ import { LIFT, routeRibbon } from './streets.js';
 import { disc, emptyMesh, merge, type MeshArrays } from './drape.js';
 import { riderPose as surfaceRiderPose, type HeightFn, type Vec2 } from './surface.js';
 import { poseHeight, type PoseIndex } from './groundV2Pose.js';
-import { gardenTone, GROUND_LOOK_DEFAULT, groundPalette, isRoadLookId, roadLookTones, type GroundLook, type RoadLookId } from './groundLook.js';
+import { gardenTone, MEADOW_TONE, GROUND_LOOK_DEFAULT, groundPalette, isRoadLookId, roadLookTones, type GroundLook, type RoadLookId } from './groundLook.js';
 import { asphaltGrain, herringboneBricks, KLINKER_TONES, klinkerJitter, klinkerToneFlag, klinkerTones } from './streetTextures.js';
 import { paintNoise } from './groundNoise.js';
 import { FLAT_GROUND_GAIN } from './groundLight.js';
@@ -316,11 +317,11 @@ export function levelsHoldFlag(): boolean {
   return /[?&]levelsHold=(1|true|on)\b/.test(g.location?.search ?? '');
 }
 
-/** With `?levels=1`, the smoothed carriageways (groundStore `levelsSmooth`): off (blind v2, coordinator 2026-12-18); `?levelsSmooth=1` turns them on. */
+/** With `?levels=1`, the smoothed carriageways (groundStore `levelsSmooth`): on since they are blended out over the decks' approaches (carriageSmooth.ts smoothFade, 2026-12-18); `?levelsSmooth=0` turns them off. */
 export function levelsSmoothFlag(): boolean {
   const g = globalThis as { __canalRecallLevelsSmooth?: boolean; location?: { search?: string } };
   if (typeof g.__canalRecallLevelsSmooth === 'boolean') return g.__canalRecallLevelsSmooth;
-  return /[?&]levelsSmooth=(1|true|on)\b/.test(g.location?.search ?? '');
+  return !/[?&]levelsSmooth=(0|false|off)\b/.test(g.location?.search ?? '');
 }
 export function coveredPassagesFlag(): boolean {
   const g = globalThis as { __canalRecallCoveredPassages?: boolean; location?: { search?: string } };
@@ -696,7 +697,7 @@ export class OwnGround {
   private startWorkers(root: string, early: boolean, count: number): void {
     this.manifestFollows = early && this.railRetryOn && !!this.opts.rails;
     try {
-      const init = { type: 'init', root, ...(groundParallelInitFlag() ? {} : { parallelInit: false }), planShare: groundPlanShareFlag(), deterministic: groundDeterministicFlag(), parks: this.opts.parks, rails: this.opts.rails, railRetry: this.railRetryOn, ...(this.railRetryOn && this.opts.rails ? (early ? { railManifestFollows: true } : { railManifest: [...this.store.railCells] }) : {}), farRails: farRailFlag(), farRailDrape: farRailDrapeFlag(), roads: this.opts.roads, bridgeGaps: bridgeGapsFlag(), dryWayDecks: dryWayDecksFlag(), bridgeCarry: bridgeCarryFlag(), redDedupe: redDedupeFlag(), portalClip: portalClipFlag(), portalEnds: portalEndsFlag(), rampGaps: rampGapsFlag(), groundFixes: groundFixFlags(), ...(Object.keys(groundTrialFlags()).length ? { groundTrials: groundTrialFlags() } : {}), crossings: crossingsFlag(), ...(coveredPassagesFlag() ? { coveredPassages: true } : {}), ...(levelsFlag() ? { levels: true, ...(levelsSmoothFlag() ? { levelsSmooth: true } : {}), ...(levelsHoldFlag() ? { levelsHold: true } : {}) } : {}), roadSlivers: roadSliversFlag(), openGround: openGroundFlag(), ...(groundV2Flag() ? { groundV2: true, ...(groundV2ZoneFlag() ? { groundV2Zone: groundV2ZoneFlag() } : {}) } : {}), groundExtras: groundExtrasFlag(), motorSigns: motorSignsFlag(), laneAlign: !/[?&]laneAlign=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? ''), berthReach: !/[?&]berthReach=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? ''), railSpans: railSpansFlag(), railDecks: railDecksFlag(), groundLook: this.opts.groundLook, compact: compactFlag(), detail: this.opts.detail, roadLook: roadLookFlag(), tiles: this.opts.tiles, nearTiles: this.opts.nearTiles, tileMin: TILE_MIN_TRIANGLES };
+      const init = { type: 'init', root, ...(groundParallelInitFlag() ? {} : { parallelInit: false }), planShare: groundPlanShareFlag(), deterministic: groundDeterministicFlag(), parks: this.opts.parks, rails: this.opts.rails, railRetry: this.railRetryOn, ...(this.railRetryOn && this.opts.rails ? (early ? { railManifestFollows: true } : { railManifest: [...this.store.railCells] }) : {}), farRails: farRailFlag(), farRailDrape: farRailDrapeFlag(), roads: this.opts.roads, bridgeGaps: bridgeGapsFlag(), dryWayDecks: dryWayDecksFlag(), bridgeCarry: bridgeCarryFlag(), redDedupe: redDedupeFlag(), portalClip: portalClipFlag(), portalEnds: portalEndsFlag(), rampGaps: rampGapsFlag(), groundFixes: groundFixFlags(), ...(Object.keys(groundTrialFlags()).length ? { groundTrials: groundTrialFlags() } : {}), crossings: crossingsFlag(), ...(coveredPassagesFlag() ? { coveredPassages: true } : {}), ...(levelsFlag() ? { levels: true, ...(levelsSmoothFlag() ? {} : { levelsSmooth: false }), ...(levelsHoldFlag() ? { levelsHold: true } : {}) } : {}), roadSlivers: roadSliversFlag(), openGround: openGroundFlag(), ...(groundV2Flag() ? { groundV2: true, ...(groundV2ZoneFlag() ? { groundV2Zone: groundV2ZoneFlag() } : {}) } : {}), groundExtras: groundExtrasFlag(), motorSigns: motorSignsFlag(), laneAlign: !/[?&]laneAlign=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? ''), berthReach: !/[?&]berthReach=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? ''), railSpans: railSpansFlag(), railDecks: railDecksFlag(), groundLook: this.opts.groundLook, compact: compactFlag(), detail: this.opts.detail, roadLook: roadLookFlag(), tiles: this.opts.tiles, nearTiles: this.opts.nearTiles, tileMin: TILE_MIN_TRIANGLES };
       for (let i = 0; i < count; i++) {
         const worker = new Worker(this.opts.workerUrl);
         const wi = i;
@@ -1403,7 +1404,7 @@ export class OwnGround {
       // Parks (parks.ts): textured surfaces, ponds like the canals, one vertex-coloured mesh each for hedges and furniture.
       lawn: std({ map: this.canvasTexture(256, 5, (g, s) => { noise(g, s, G.lawn, 18, 2); stripes(g, s); }), roughness: 1 }),
       // Courtyard green (groundCell COURTYARD_ROAD_M): the muted garden tone, no mowing stripes.
-      garden: std({ map: this.canvasTexture(256, 5, (g, s) => noise(g, s, gardenTone(G.lawn), 18, 2)), roughness: 1 }),
+      garden: std({ map: this.canvasTexture(256, 5, (g, s) => noise(g, s, levelsFlag() ? gardenTone(G.lawn, MEADOW_TONE.grey, MEADOW_TONE.darker) : gardenTone(G.lawn), 18, 2)), roughness: 1 }),
       bed: std({ map: this.canvasTexture(256, 3, (g, s) => { noise(g, s, G.bed.soil, 24, 2); dabs(g, s, G.bed.leaf, 260, 3, 7); }), roughness: 1 }),
       shrub: std({ map: this.canvasTexture(256, 6, (g, s) => { noise(g, s, G.shrub.base, 22, 3); dabs(g, s, G.shrub.leaf, 160, 6, 14); }), roughness: 1 }),
       bark: std({ map: this.canvasTexture(256, 2, (g, s) => noise(g, s, G.bark, 40, 3)), roughness: 1 }),
@@ -1896,6 +1897,18 @@ export class OwnGround {
 
   // CanalElevation-compatible surface for vector-map.js's rider code.
 
+  /** The rider's own level (riderLevel.ts): which decks are over his head. `?riderLevel=0`: the old heading rule. */
+  private readonly riderLevel: RiderLevel | null = /[?&]riderLevel=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? '') ? null : new RiderLevel();
+  /** Whether the way under the rider is tagged a bridge; the game sets it from the road network. */
+  riderOnBridge: boolean | undefined;
+  /** Is a way on the rider's level at a point? A bridge way is measured on its deck, any other on the ground under it. */
+  wayOnRiderLevel(lngLat: LngLat, bridge: boolean): boolean {
+    if (!this.ready || !this.riderLevel) return true;
+    const [x, y] = toLocal(lngLat[0], lngLat[1]), z = this.riderLevel.zNear(x, y);
+    if (z === null || !this.store.hasRelief(x, y)) return true;
+    return sameLevel(bridge ? this.store.surface.height(x, y) : this.store.surface.streetHeight(x, y), z);
+  }
+
   /** Height and pitch for a vehicle with rear/front contacts, facing the game's `angle` (east = 0, clockwise-negative north). */
   riderPose(lngLat: LngLat, angle: number, contacts?: [number, number]): { heightM: number; pitch: number } {
     if (!this.ready) return { heightM: 0, pitch: 0 };
@@ -1904,7 +1917,10 @@ export class OwnGround {
     const wheelbase = contacts ? Math.abs(contacts[1] - contacts[0]) : 1.2;
     const mid = contacts ? (contacts[0] + contacts[1]) / 2 : 0;
     const surface = this.store.surface;
-    let height: HeightFn = (px, py) => surface.heightForHeading(px, py, dir);
+    const h2 = (wheelbase || 1.2) / 2, cx = x + dir[0] * mid, cy = y + dir[1] * mid;
+    let height: HeightFn = this.riderLevel
+      ? this.riderLevel.heightFn(surface, cx, cy, dir, [[cx + dir[0] * h2, cy + dir[1] * h2], [cx - dir[0] * h2, cy - dir[1] * h2]], this.riderOnBridge)
+      : (px, py) => surface.heightForHeading(px, py, dir);
     // Ground v2 G2b: off every deck, cut and pier the rider stands on the drawn baked surface (its pose index); the
     // surface's own height where no index covers the point (water, a cell not baked or not resident at LOD 0).
     if (this.v2Poses.size) {
@@ -1918,7 +1934,8 @@ export class OwnGround {
         return z === z ? z : own(px, py);
       };
     }
-    const pose = surfaceRiderPose(height, x + dir[0] * mid, y + dir[1] * mid, dir, wheelbase || 1.2);
+    const pose = surfaceRiderPose(height, cx, cy, dir, wheelbase || 1.2);
+    this.riderLevel?.settle(cx, cy, pose.z);
     return { heightM: pose.z, pitch: pose.pitch };
   }
 

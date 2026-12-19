@@ -576,6 +576,7 @@ var CanalRecallRoadProjection = (() => {
         oneway: way.tags.oneway === "yes",
         name: way.tags.name || "",
         separatedCycleTrack: hasSeparatedCycleTrack(way.tags),
+        ...way.tags.bridge === "yes" ? { bridge: true } : {},
         bicycleRestricted: way.tags.bicycleRestricted === "yes" || isBicycleRestricted(way.tags),
         bicycle: isBicycleRestricted(way.tags) || way.tags.bicycleRestricted === "yes" ? way.tags.bicycle || "no" : void 0,
         ...walkKindOf(way.tags.walkBike) ? { walkBike: true } : {},
