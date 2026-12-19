@@ -6,7 +6,10 @@
       "title": "Buildings no longer sink into the street",
       "text": "Fifty-one hand-built buildings, such as the long brick row on the Hoofdweg, now stand on their street instead of partly under it.",
       "where": [4.84777, 52.37415],
-      "images": []
+      "images": [
+        {"src": "whats-new/2026-12-19/model-bases-before.png", "guard": {"after": "whats-new/2026-12-19/model-bases-after.png", "target": [0.5, 0, 0.5, 0.55]}, "alt": "The Hoofdweg corner block with its ground floor sunk below the pavement, only the tops of the doors showing", "caption": "Before"},
+        {"src": "whats-new/2026-12-19/model-bases-after.png", "alt": "The same block standing on the street, doors and garage at full height", "caption": "After"}
+      ]
     },
     {
       "date": "2026-12-19",
@@ -27,20 +30,30 @@
       "title": "More viaducts you can ride under",
       "text": "Station platforms no longer drop a wall across the street below, as on the Aletta Jacobslaan, and seven more streets run level under the tracks instead of over a hump.",
       "where": [4.8343, 52.3469],
-      "images": []
+      "images": [
+        {"src": "whats-new/2026-12-19/underpasses-before.png", "guard": {"after": "whats-new/2026-12-19/underpasses-after.png"}, "alt": "The cycle path and road on the Aletta Jacobslaan end at a blank grey wall under the metro", "caption": "Before"},
+        {"src": "whats-new/2026-12-19/underpasses-after.png", "alt": "The same spot: the path and road run on under the viaduct, with the city beyond", "caption": "After"}
+      ]
     },
     {
       "date": "2026-12-19",
       "title": "No more walls across park paths",
       "text": "Walls, fences and hedges now open where a path goes through them, as at both ends of the Geert Geertsenbrug.",
       "where": [4.84973, 52.3741],
-      "images": []
+      "images": [
+        {"src": "whats-new/2026-12-19/footbridge-walls-before.png", "guard": {"after": "whats-new/2026-12-19/footbridge-walls-after.png", "target": [0.42, 0.5, 0.18, 0.16]}, "alt": "The Geert Geertsenbrug from the park path: a brick wall stands across each end of the bridge", "caption": "Before"},
+        {"src": "whats-new/2026-12-19/footbridge-walls-after.png", "alt": "The same bridge: the path runs straight on to the deck", "caption": "After"}
+      ]
     },
     {
       "date": "2026-12-19",
       "title": "Railway viaducts have a ceiling",
       "text": "Ride under a railway bridge and you now see the underside of the deck instead of the sky between the tracks. By the Westerdok the road bridge next to it is closed underneath too, on columns along the quay, and the walls beside the path are concrete, as in real life.",
-      "where": [4.8905, 52.38238]
+      "where": [4.8905, 52.38238],
+      "images": [
+        {"src": "whats-new/2026-12-19/viaduct-ceiling-before.png", "guard": {"after": "whats-new/2026-12-19/viaduct-ceiling-after.png"}, "alt": "Under the railway on the Westerdokskade: sky shows between the tracks overhead, with brown walls beside the path", "caption": "Before"},
+        {"src": "whats-new/2026-12-19/viaduct-ceiling-after.png", "alt": "The same spot: the deck is closed overhead and the walls are concrete", "caption": "After"}
+      ]
     },
     {
       "date": "2026-12-19",
