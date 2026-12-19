@@ -1144,12 +1144,12 @@ export function buildCell(input: CellInput): BuiltCell {
   // Under a deck: more than half way from the ground up to it is the deck's own drawing, the rest lies under it (levels/underDeckLand.ts).
   const wholeLand = built.land, lowUnderDeck = (x: number, y: number, z: number) => !(surface.deckWeight(x, y) > 0) || z < (surface.height(x, y) + surface.ground(x, y)) / 2;
   const noted = (x: number, y: number) => underDeckQuads.has(x, y);
-  // With tracing the per-triangle sources follow the undropped lists; the level model has its own ground there.
+  // With tracing the per-triangle sources follow the undropped lists; the level model settles its own street pieces.
   const sealDecks = !input.settle && underDeckQuads.size > 0, onDeck = (x: number, y: number) => surface.deckWeight(x, y) > 0;
   if (sealDecks && !tracing) { dropCliffs(built, noted); dropSlots(built, noted, lowUnderDeck, onDeck); }
   dropCoveredLand(built, underDeckQuads, lowUnderDeck);
   // The pieces a street only partly covers come back under its edge, or the sky shows along it (underDeckSeal.ts).
-  if (sealDecks) sealUnderDeck(built, wholeLand, noted, lowUnderDeck);
+  if (underDeckQuads.size > 0) sealUnderDeck(built, wholeLand, noted, lowUnderDeck);
   if (sealDecks && !tracing && lod === 0) runOn(built, ways, inCell, noted, lowUnderDeck);
   if (slope && lod === 0 && !input.bakedSurface) paveOffBanks(built, slope, ways.map(w => w.points));
   // Open ground settled under the surfaces over it (levels/settle.ts), before the skirts so they close what it opens.
