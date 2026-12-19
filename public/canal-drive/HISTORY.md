@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Hand-built models stand on their street (2026-12-19)
+
+- David, riding the Hoofdweg (feedback e383d4e5): "building sinking into ground". Van der Mey's row (vdmey-hoofdweg-noord) is
+  129 m long and stood level on its anchor's base while its street slopes, so one end was buried to the window sills.
+- `stage-model-bases.ts` measures the drawn ground along every model's walls inside the A10 ring: of 651 models measured, 145 had over
+  30 % of their walls more than 0.3 m under the ground. 51 are moved in `modelBases.json` (a lift, and for rows the slope of
+  their street); the models, their shop fronts and the Node renderer read the same table (`modelBases.ts`).
+- The other 94 stay as they are. `npm run check:model-bases` checks the table.
 ## Green beds lie level with the paving round them (2026-12-19)
 
 - David, riding the Haarlemmer Houttuinen: "weird green gaps". The small beds beside the kerb lay 11-15 cm under the
