@@ -11,7 +11,7 @@
   higher paving along at least half its border, as a whole to 4.5 cm under that paving, before the skirts. Banks, slopes,
   larger lawns and parks keep their heights. Near cells only.
 - Inside the A10 ring (`scripts/own-ground/measure-green-beds.ts`, green pieces to 2000 m2 enclosed by paving):
-  before, 14,112 of 47,903 lay more than 5 cm under their paving. The city-wide after was not measured (see TODO).
+  before, 14,112 of 47,903 lay more than 5 cm under their paving. After, 6,129 of 47,792 (over 10 cm: 4,081).
 - Pinned at the Houttuinen in greenBeds.test.ts; sheet places `--set=greenbeds`.
 
 ## First-person street names: once in view, held on the street (2026-12-19)
