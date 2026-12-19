@@ -1,5 +1,57 @@
 # Canal Recall — what is built
 
+## Underpasses opened: station platforms, and seven more floors (2026-12-19)
+
+- **Platforms.** `platformMeshes` drew every platform as a block with walls down to the land. At a station on a viaduct those walls
+  ran 8-13 m down and stood across every path below (Aletta Jacobslaan was closed by one). Beside a track on a bridge with 2.5 m
+  of headroom a platform is now a slab as deep as the track's deck, with an underside. Pinned in platformSlab.test.ts.
+- **Floors.** Seven streets that `stage-under-rail.ts` had put back, because their bank could not stand without a wall, got their floor
+  and wall: the city's panoramas show the wall there (PANORAMA in that file, one id each).
+- `check:under-rail`: 51 of 125 streets blocked before, 35 after. `--where` prints what stands where along each.
+- `check:under-rail-edges` judges a faulty street with the cells round it: 90 hole points before, of which 89 were ground the next
+  cell draws.
+
+## Park walls open where a path crosses them (2026-12-19)
+
+- David on the Geert Geertsenbrug (feedback 9f353ddb): "this bridge has issues still (brown wall)". The survey's park wall ran
+  on across both ends of the footbridge, 0.8 m high.
+- `openForPaths` (parks.ts) opens a surveyed wall, fence or hedge by the path's width where a path crosses it, unless the path is
+  a bridge passing well over it or a tunnel. A line beside a path stays whole. Pinned on the real bridge in openForPaths.test.ts.
+- `npm run check:footbridge-ends` is a census of things drawn across foot and cycle bridges in the ring, not a gate: it rides each
+  bridge at the clearest offset, so it misses a wall across part of a deck.
+## Hand-built models stand on their street (2026-12-19)
+
+- David, riding the Hoofdweg (feedback e383d4e5): "building sinking into ground". Van der Mey's row (vdmey-hoofdweg-noord) is
+  129 m long and stood level on its anchor's base while its street slopes, so one end was buried to the window sills.
+- `stage-model-bases.ts` measures the drawn ground along every model's walls inside the A10 ring: of 651 models measured, 145 had over
+  30 % of their walls more than 0.3 m under the ground. 51 are moved in `modelBases.json` (a lift, and for rows the slope of
+  their street); the models, their shop fronts and the Node renderer read the same table (`modelBases.ts`).
+- The other 94 stay as they are. `npm run check:model-bases` checks the table.
+## Green beds lie level with the paving round them (2026-12-19)
+
+- David, riding the Haarlemmer Houttuinen: "weird green gaps". The small beds beside the kerb lay 11-15 cm under the
+  paving, like pits with walls.
+- Cause: the survey's sidewalks, squares and bermen are drawn 14 cm over the relief (SIDEWALK_TOP), every green fill
+  (OSM areas, parks, courtyards, open ground) about 2 cm over it, as the road is. The seam skirts (PR 443) drew the
+  pit's walls but did not make it, and the rail floors (PR 449) are not involved: both off, the same drops.
+- `greenBeds.ts` (default on, `?greenBeds=0` off) lifts a green piece of at most 80 m2, enclosed by paving and with
+  higher paving along at least half its border, as a whole to 4.5 cm under that paving, before the skirts. Banks, slopes,
+  larger lawns and parks keep their heights. Near cells only.
+- Inside the A10 ring (`scripts/own-ground/measure-green-beds.ts`, green pieces to 2000 m2 enclosed by paving):
+  before, 14,112 of 47,903 lay more than 5 cm under their paving. After, 6,129 of 47,792 (over 10 cm: 4,081).
+- Pinned at the Houttuinen in greenBeds.test.ts; sheet places `--set=greenbeds`.
+## Rail viaducts are closed underneath (2026-12-19)
+
+- David under the Westerdokskade viaduct: "still seeing through to the sky". Every rail slab's underside was wound to face up, and the
+  deck material is one-sided, so from below each slab was open, everywhere in the city. It faces down now (railTracks.ts).
+- Between the slabs the deck is closed out to the survey's outline (`railDecks.ts`; `railDeckRings.json`, BGT overbruggingsdeel,
+  `build-rail-decks.ts`). Decks with separate outlines keep their gap.
+- The Haarlemmer Houttuinen's road deck (BRU0095) was cut to the water by the skewed-arch rule: a dark wedge, an open deck end and brick
+  walls. A dry overpass is one flat deck now, concrete, on columns along the quays. The Westerdokskade's bank wall is concrete (panoramas)
+  and meets the road deck's abutment; the pale strip between them is gone.
+- `npm run check:deck-sky`: rays straight up from rider height, before and after: Westerdokskade 13045 -> 253, De Bogen 11528 -> 0,
+  Planciusstraat 9160 -> 0, Muiderpoort 5997 -> 91, metro Amstel 2541 -> 1, the Houttuinen's road deck 2938 -> 0.
+
 ## A terrace with shared bands shares its storey lines (2026-12-19)
 
 - David on the What's New "after" (note 85ec8220): "are the lines supposed to be continuous now? they don't seem to be".
@@ -35,6 +87,15 @@
   read off the drawn grid, as before the floors, so the joins at both stations measure what they did before PR 449.
 - `check:rail-joins` hid both: it printed 40 entries of each list at most, and a listed join could get worse unseen. It prints
   all of them now, and fails when a listed join's step grows by more than 0.1 m. Pin `amstel-metro-beside-floors`.
+
+## Park walls open where a path crosses them (2026-12-19)
+
+- David on the Geert Geertsenbrug (feedback 9f353ddb): "this bridge has issues still (brown wall)". The survey's park wall ran
+  on across both ends of the footbridge, 0.8 m high.
+- `openForPaths` (parks.ts) opens a surveyed wall, fence or hedge by the path's width where a path crosses it, unless the path is
+  a bridge passing well over it or a tunnel. A line beside a path stays whole. Pinned on the real bridge in openForPaths.test.ts.
+- `npm run check:footbridge-ends` is a census of things drawn across foot and cycle bridges in the ring, not a gate: it rides each
+  bridge at the clearest offset, so it misses a wall across part of a deck.
 
 ## First-person street names: once in view, held on the street (2026-12-19)
 

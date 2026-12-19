@@ -3,11 +3,72 @@
   "notes": [
     {
       "date": "2026-12-19",
+      "title": "More viaducts you can ride under",
+      "text": "Station platforms no longer drop a wall across the street below, as on the Aletta Jacobslaan, and seven more streets run level under the tracks instead of over a hump.",
+      "where": [
+        4.8343,
+        52.3469
+      ],
+      "images": []
+    },
+    {
+      "date": "2026-12-19",
+      "title": "No more walls across park paths",
+      "text": "Walls, fences and hedges now open where a path goes through them, as at both ends of the Geert Geertsenbrug.",
+      "where": [
+        4.84973,
+        52.3741
+      ],
+      "images": []
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Buildings no longer sink into the street",
+      "text": "Fifty-one hand-built buildings, such as the long brick row on the Hoofdweg, now stand on their street instead of partly under it.",
+      "where": [
+        4.84777,
+        52.37415
+      ],
+      "images": []
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Grass beds lie level with the pavement",
+      "text": "Small grass and plant beds in the pavement used to sit at the bottom of a shallow pit. They now come up to just under the paving round them, as on the Haarlemmer Houttuinen.",
+      "where": [
+        4.888721,
+        52.383684
+      ],
+      "images": []
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Railway viaducts have a ceiling",
+      "text": "Ride under a railway bridge and you now see the underside of the deck instead of the sky between the tracks. By the Westerdok the road bridge next to it is closed underneath too, on columns along the quay, and the walls beside the path are concrete, as in real life.",
+      "where": [
+        4.8905,
+        52.38238
+      ]
+    },
+    {
+      "date": "2026-12-19",
       "title": "Shops you reported now show the right business",
       "text": "Eleven shops from riders' notes now show the business that's really there, including Fest, Dubble, Aldi with its logo, Ekoplaza on its own corner, Gideon Italiaander in red and Kringloop West. Lingerie shops get their own look, and Gays & Gadgets gets the same leather pride room as Mister B. Bikes parked outside shops no longer overlap and have rounder wheels.",
       "where": [
         4.8495353,
         52.3729654
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-19/shop-tenants-before.jpg",
+          "alt": "Bilderdijkstraat 46-48 before: a blank white shop front and a coffee bar signed Monks Roasters",
+          "caption": "Before: the clothes shop had no name and Dubble showed the old tenant"
+        },
+        {
+          "src": "whats-new/2026-12-19/shop-tenants-after.jpg",
+          "alt": "Bilderdijkstraat 46-48 after: the fronts read BESTSELLER and Dubble",
+          "caption": "After: Bestseller and Dubble, as they are today"
+        }
       ]
     },
     {
@@ -27,7 +88,26 @@
         4.89034,
         52.38244
       ],
-      "images": []
+      "images": [
+        {
+          "src": "whats-new/2026-12-19/fps-labels-before.jpg",
+          "guard": {
+            "target": [
+              0.79,
+              0.47,
+              0.13,
+              0.07
+            ]
+          },
+          "alt": "Korte Prinsengracht in first person: the name drawn on the canal and again on the quay",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-19/fps-labels-after.jpg",
+          "alt": "Korte Prinsengracht in first person: the name drawn once",
+          "caption": "After"
+        }
+      ]
     },
     {
       "date": "2026-12-19",
@@ -69,7 +149,9 @@
       "images": [
         {
           "src": "whats-new/2026-12-19/nassaukade-stripes-before.jpg",
-          "guard": { "after": "whats-new/2026-12-19/nassaukade-stripes-after-v2.jpg" },
+          "guard": {
+            "after": "whats-new/2026-12-19/nassaukade-stripes-after-v2.jpg"
+          },
           "alt": "Nassaukade terrace with bands at different heights and stucco steps",
           "caption": "Before"
         },

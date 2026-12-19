@@ -18,21 +18,21 @@ await store.init();
 type V = [number, number];
 interface Hit { z: number; layer: string }
 /** Every surface over a point of the cell, near `pts`. */
-function columns(c: BuiltCell, box: number[]): (x: number, y: number) => Hit[] {
-  const at = new Map<string, { t: number[]; layer: string }[]>();
-  for (const [layer, m] of Object.entries(c.layers)) {
+function columns(cells: readonly BuiltCell[], box: number[]): (x: number, y: number) => Hit[] {
+  const at = new Map<string, { t: number[]; layer: string; c: BuiltCell }[]>();
+  for (const c of cells) for (const [layer, m] of Object.entries(c.layers)) {
     if (!m?.indices || SKIP.has(layer)) continue;
     const P = m.positions, I = m.indices;
     for (let t = 0; t < I.length; t += 3) {
       const [a, b, d] = [I[t] * 3, I[t + 1] * 3, I[t + 2] * 3], x0 = Math.min(P[a], P[b], P[d]), x1 = Math.max(P[a], P[b], P[d]), y0 = Math.min(P[a + 1], P[b + 1], P[d + 1]), y1 = Math.max(P[a + 1], P[b + 1], P[d + 1]);
       if (x1 < box[0] || x0 > box[2] || y1 < box[1] || y0 > box[3]) continue;
-      const tri = { t: [P[a], P[a + 1], P[a + 2], P[b], P[b + 1], P[b + 2], P[d], P[d + 1], P[d + 2]], layer };
+      const tri = { t: [P[a], P[a + 1], P[a + 2], P[b], P[b + 1], P[b + 2], P[d], P[d + 1], P[d + 2]], layer, c };
       for (let i = Math.floor(Math.max(x0, box[0])); i <= Math.floor(Math.min(x1, box[2])); i++) for (let j = Math.floor(Math.max(y0, box[1])); j <= Math.floor(Math.min(y1, box[3])); j++) (at.get(`${i},${j}`) ?? at.set(`${i},${j}`, []).get(`${i},${j}`)!).push(tri);
     }
   }
   return (x, y) => {
     const out: Hit[] = [];
-    for (const { t: s, layer } of at.get(`${Math.floor(x)},${Math.floor(y)}`) ?? []) {
+    for (const { t: s, layer, c } of at.get(`${Math.floor(x)},${Math.floor(y)}`) ?? []) {
       const d = (s[4] - s[7]) * (s[0] - s[6]) + (s[6] - s[3]) * (s[1] - s[7]);
       if (Math.abs(d) < 1e-9) continue;
       const u = ((s[4] - s[7]) * (x - s[6]) + (s[6] - s[3]) * (y - s[7])) / d, v = ((s[7] - s[1]) * (x - s[6]) + (s[0] - s[6]) * (y - s[7])) / d;
@@ -45,11 +45,18 @@ function columns(c: BuiltCell, box: number[]): (x: number, y: number) => Hit[] {
 const byCell = new Map<string, UnderRailFloor[]>();
 for (const f of floors) { const m = f.pts[f.pts.length >> 1], k = store.cellAt(...(toLocal(m[0], m[1]) as V)); (byCell.get(k) ?? byCell.set(k, []).get(k)!).push(f); }
 const rows: { id: string; holes: number; open: number; steps: number; worst: number; at: string[] }[] = [];
+/** A street polygon is drawn whole by the cell of its centre, so ground near a cell's edge may be the next cell's: a street with a fault is judged again with the cells round it. */
+const NEAR_M = 250, built = new Map<string, BuiltCell>();
+const cellOf = async (k: string): Promise<BuiltCell> => { let c = built.get(k); if (!c) { if (built.size > 12) built.delete(built.keys().next().value!); c = buildCell(await store.cellInput(k, 0)); built.set(k, c); } return c; };
 for (const [k, list] of byCell) {
-  const c = buildCell(await store.cellInput(k, 0)), datum = store.surface.datumNAP;
-  for (const f of list) {
+  const own = await cellOf(k), datum = store.surface.datumNAP;
+  for (const f of list) for (const round of [false, true]) {
+    const near = new Set<string>();
+    if (round) for (const p of f.pts) { const [x, y] = toLocal(p[0], p[1]); for (const dx of [-NEAR_M, 0, NEAR_M]) for (const dy of [-NEAR_M, 0, NEAR_M]) near.add(store.cellAt(x + dx, y + dy)); }
+    near.delete(k);
+    const cells = [own]; for (const q of near) cells.push(await cellOf(q));
     const pts = f.pts.map(p => toLocal(p[0], p[1]) as V), R = Math.max(...f.l, ...f.r) + EDGE_M, xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
-    const col = columns(c, [Math.min(...xs) - R - 1, Math.min(...ys) - R - 1, Math.max(...xs) + R + 1, Math.max(...ys) + R + 1]);
+    const col = columns(cells, [Math.min(...xs) - R - 1, Math.min(...ys) - R - 1, Math.max(...xs) + R + 1, Math.max(...ys) + R + 1]);
     const top = (x: number, y: number, z: number) => { const h = col(x, y).filter(q => q.z < z + ABOVE_M); return { h, up: h.filter(q => q.layer !== 'deckBody').sort((p, q) => q.z - p.z)[0] }; };
     const seen = new Set<string>(), row = { id: f.id, holes: 0, open: 0, steps: 0, worst: 0, at: [] as string[] };
     const where = (what: string, x: number, y: number) => { if (row.at.length < 6) row.at.push(`${what} ${fromLocal(x, y).map(v => v.toFixed(5)).join(',')}`); };
@@ -78,7 +85,8 @@ for (const [k, list] of byCell) {
         }
       }
     }
-    rows.push(row);
+    const fault = row.holes + row.open + row.steps > 0;
+    if (!fault || round) { rows.push(row); break; }
   }
 }
 const sum = (k: 'holes' | 'open' | 'steps') => rows.reduce((s, r) => s + r[k], 0), hurt = rows.filter(r => r.holes || r.open || r.steps).sort((a, b) => b.holes + b.open + b.steps - a.holes - a.open - a.steps);

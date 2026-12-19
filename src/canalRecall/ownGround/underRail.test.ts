@@ -35,10 +35,12 @@ test('a floor stands down near a drawn crossing record\'s zone, whose own street
 });
 
 test('no generated wall outside the streets whose panorama shows one', () => {
-  const list = FLOORS as unknown as UnderRailFloor[], named = [738234410, 388105845];
+  const list = FLOORS as unknown as UnderRailFloor[], 
+    // Each street with the photo its wall was seen in (stage-under-rail.ts PANORAMA).
+    seen = new Map([[738234410, 'Track14_Sphere_00114'], [388105845, 'Track14_Sphere_00114'], [1413821200, 'TMX7316010203-000834_pano_0000_002816'], [37746966, 'TMX7315120208-000110_pano_0000_002906'], [35582942, 'TMX7316010203-002918_pano_0000_000110'], [1014938186, 'b_20241121_1354_Track01_Sphere_00269'], [1284599850, 'TMX7316010203-002473_pano_0005_001110'], [66188104, 'TMX7316010203-002473_pano_0005_001110']]), named = [...seen.keys()];
   for (const f of list) {
     const way = Number(/^w(\d+)@/.exec(f.id)![1]);
-    if (f.pano || f.walls) { assert.ok(named.includes(way), `${f.id} has a wall or a panorama but is not on the list`); assert.equal(f.pano, 'Track14_Sphere_00114'); }
+    if (f.pano || f.walls) { assert.ok(named.includes(way), `${f.id} has a wall or a panorama but is not on the list`); assert.equal(f.pano, seen.get(way)); }
     else assert.ok(f.bl?.length === f.pts.length && f.br?.length === f.pts.length, `${f.id} has no bank`);
     assert.ok(!(f.id in BACK), `${f.id} is drawn as today`);
   }

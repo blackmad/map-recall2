@@ -69,6 +69,7 @@ import { sealTJunctions } from './tjSeal.js';
 import { paveOffBanks } from './levels/slopePaving.js';
 import { gradientNormals, settleLayers, SETTLE_RANK, slopeField } from './levels/settle.js';
 import { seamTears, skirtSeams, type SeamEdge } from './seamTears.js';
+import { raiseGreenBeds } from './greenBeds.js';
 import { V2_SURFACE_LAYERS } from './groundV2Loader.js';
 import type { PhotoEvidence } from './photoEvidence.js';
 import { buildSurveyMarkings, crossingStripPoints, SURVEY_MARKINGS, type SurveyMarkingStats } from './surveyMarkings.js';
@@ -167,6 +168,8 @@ export interface CellInput {
   underRail?: readonly UnderRailFloor[];
   /** Seam skirts (seamTears.ts, lane ground-tears-20261218, Vossiusstraat 0497d907); default on, off: `?seamSkirts=0`. */
   seamSkirts?: boolean;
+  /** Green beds enclosed by paving lifted level with it (greenBeds.ts, lane green-beds-20261219); default on, off: `?greenBeds=0`. */
+  greenBeds?: boolean;
   flatDecks: readonly Vec2[][];
   /** The flat footprints of the cell and its neighbours (bridgeGaps: deck polygons are drawn on them). */
   flatDecksAround?: readonly Vec2[][];
@@ -758,7 +761,7 @@ export function buildCell(input: CellInput): BuiltCell {
   let parkStats: BuiltCell['stats']['parks'] = null;
   if (input.parks) {
     const tp = Date.now();
-    const built = input.parks.version === 2 ? buildParks(input.parks, onStreet, lod, overWater, touch, drapeBound, trialOn(input.trials, 'benchClear') ? { benchClear: true } : {}) : { layers: {}, stats: null };
+    const built = input.parks.version === 2 ? buildParks(input.parks, onStreet, lod, overWater, touch, drapeBound, { ...(trialOn(input.trials, 'benchClear') ? { benchClear: true } : {}), paths: ways.filter(w => w.tags.highway && !(w.tags.tunnel && w.tags.tunnel !== 'no')).map(w => ({ points: w.points, half: w.section.halfWidth, ...(isBridgeWay(w) ? { deck: surface.height } : {}) })) }) : { layers: {}, stats: null };
     for (const [layer, m] of Object.entries(built.layers)) add(layer as GroundLayer, m!, 'park');
     if (built.stats) parkStats = { ...built.stats, ms: Date.now() - tp };
   }
@@ -913,7 +916,7 @@ export function buildCell(input: CellInput): BuiltCell {
     const r = railMeshes({ ways: input.rails, inCell, height: railLand, ...(drop ? { bedLand: levelLand } : {}), ...(deckEnds?.size ? { bridgeEnd: (p: Vec2) => deckEnds.has(`${Math.round(p[0] * 10)},${Math.round(p[1] * 10)}`) } : {}), ...(spans.size ? { spans, ...(spanUnder ? { spanUnder } : {}) } : {}), atGrade: meets, far: lod === 1, ...(under && profile ? { under } : {}), ...(profile ? { levels: profile.levels, ...(measured ? { measured } : {}), ...(input.railPlatforms?.length ? { onPlatform: platformTest(input.railPlatforms, PLATFORM_EDGE_M) } : {}) } : { floor: false }), ...(input.railLegacy ? { legacy: true } : {}), ...(input.railRamps === false ? { ramps: false } : {}) });
     add('ballast', r.ballast); add('track', r.track); add('deckBody', r.slab); add('deckBody', r.structure);
     // Platforms beside heavy-rail track, at the rails' level (railTracks.ts platformMeshes).
-    if (profile && input.railPlatforms?.length) { const pm = platformMeshes(input.railPlatforms, input.rails, profile.levels, railLand, inCell); add('deckBody', pm.mesh); r.stats.platforms = pm.stats; }
+    if (profile && input.railPlatforms?.length) { const pm = platformMeshes(input.railPlatforms, input.rails, profile.levels, railLand, inCell, (w, s) => !!w.bridge || !!spans.get(w)?.some(sp => s >= sp.s0 && s <= sp.s1)); add('deckBody', pm.mesh); r.stats.platforms = pm.stats; }
     railStats = profile ? { ...r.stats, profile: profile.stats } : r.stats;
     // The deck spans' triggers, the cell's own (diagnostics: probe-rails-class.ts, check-rail-street.ts).
     const spanList = [...spans.values()].flat().filter(sp => inCell(sp.at[0], sp.at[1])).map(sp => ({ at: sp.at, clear: sp.clear, length: +(sp.s1 - sp.s0).toFixed(1) }));
@@ -1155,6 +1158,9 @@ export function buildCell(input: CellInput): BuiltCell {
   // Open ground settled under the surfaces over it (levels/settle.ts), before the skirts so they close what it opens.
   // Not with tracing (the per-triangle sources follow the unsplit lists), nor on a baked surface (one partition already).
   if (input.settle && lod === 0 && !tracing && !input.bakedSurface) settleLayers(built, rect);
+  // Green beds in the paving come up level with it (greenBeds.ts), before the skirts so they close what is left; near cells only (12 cm is not seen from afar).
+  const bedsFrom = input.greenBeds !== false && lod === 0 && !touch && !input.bakedSurface ? raiseGreenBeds(built, rect).from : null;
+  const restBy = new Map<GroundLayer, SeamEdge[]>();
   // Seam skirts (seamTears.ts, lane ground-tears-20261218, Vossiusstraat 0497d907): a piece standing over its neighbour
   // across a seam with no face between hangs a strip of its own material down to it, so no slit shows the sky.
   // With tracing too (the traced build stays byte-identical): each skirt triangle takes its edge's triangle's source.
@@ -1165,11 +1171,10 @@ export function buildCell(input: CellInput): BuiltCell {
   if (input.seamSkirts !== false && !input.bakedSurface) {
     for (const e of seamTears(built).list) if (V2_SURFACE_LAYERS.has(e.layer)) (skirtsBy.get(e.layer) ?? skirtsBy.set(e.layer, []).get(e.layer)!).push(e);
     for (const [layer, list] of skirtsBy) { built[layer] = skirtSeams(built[layer]!, list); seamSkirts += list.length; }
-    // Settled ground: a second pass closes what the first one's own ends left (the splits under a cover meet unsplit edges).
-    if (input.settle && !tracing) {
-      const rest = new Map<GroundLayer, SeamEdge[]>();
-      for (const e of seamTears(built).list) if (V2_SURFACE_LAYERS.has(e.layer)) (rest.get(e.layer) ?? rest.set(e.layer, []).get(e.layer)!).push(e);
-      for (const [layer, list] of rest) { built[layer] = skirtSeams(built[layer]!, list); seamSkirts += list.length; }
+    // Settled ground and lifted beds: a second pass closes what the first one's own ends left (the splits under a cover meet unsplit edges).
+    if ((input.settle && !tracing) || bedsFrom?.size) {
+      for (const e of seamTears(built).list) if (V2_SURFACE_LAYERS.has(e.layer)) (restBy.get(e.layer) ?? restBy.set(e.layer, []).get(e.layer)!).push(e);
+      for (const [layer, list] of restBy) { built[layer] = skirtSeams(built[layer]!, list); seamSkirts += list.length; }
     }
   }
   for (const layer of GROUND_LAYERS) {
@@ -1179,8 +1184,9 @@ export function buildCell(input: CellInput): BuiltCell {
     if (slope && SETTLE_RANK[layer] !== undefined) gradientNormals(p, slope);
     packed[layer] = p;
     if (tracing) {
-      const src = triangleSources(parts[layer]!, from[layer] ?? []), skirts = skirtsBy.get(layer);
-      sources[layer] = skirts ? Uint8Array.from([...src, ...skirts.flatMap(e => [src[e.tri], src[e.tri]])]) : src;
+      const laid = triangleSources(parts[layer]!, from[layer] ?? []), moved = bedsFrom?.get(layer), src = moved ? Uint8Array.from(moved, t => laid[t]) : laid, skirts = skirtsBy.get(layer);
+      const hung = skirts ? Uint8Array.from([...src, ...skirts.flatMap(e => [src[e.tri], src[e.tri]])]) : src, rest = restBy.get(layer);
+      sources[layer] = rest ? Uint8Array.from([...hung, ...rest.flatMap(e => [hung[e.tri], hung[e.tri]])]) : hung;
     }
     byLayer[layer] = packedTriangles(p);
     triangles += byLayer[layer];

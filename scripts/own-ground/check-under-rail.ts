@@ -1,7 +1,8 @@
 // The streets under rail bridges are clear to ride (underRail.ts; David on the Westerdokskade, 2026-12-18): along each
 // planned street's line, at rider width (+-0.6 m) and from 0.4 m over its ground to 2.5 m up, no drawn triangle of the deck,
 // its abutments, the ground or the paving crosses it.
-//   npm run check:under-rail [-- --before]     --before: the relief as AHN has it, judged on the same lines
+//   npm run check:under-rail [-- --before] [--where]     --before: the relief as AHN has it, judged on the same lines
+//   --where: the metres along each street where something stands, and how high over the line it starts
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { GroundStore, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
@@ -18,6 +19,8 @@ const store = new GroundStore(read, { parks: true, roads: true, rails: true, ...
 await store.init();
 const cells = new Map<string, { f: UnderRailFloor; pts: [number, number][] }[]>();
 for (const f of floors) { const pts = f.pts.map(p => toLocal(p[0], p[1]) as [number, number]); for (const k of new Set(pts.map(p => store.cellAt(p[0], p[1])))) (cells.get(k) ?? cells.set(k, []).get(k)!).push({ f, pts }); }
+/** For --where: per street and layer, the lowest height over the line in each metre along it. */
+const spans = new Map<string, Map<string, Map<number, number>>>();
 const blocked = new Map<string, Map<string, number>>(), walls = new Map<string, Set<number>>(); // walls: the half metres along a street with structure under 1.2 m up
 for (const [k, list] of cells) {
   const c = buildCell(await store.cellInput(k, 0));
@@ -42,6 +45,7 @@ for (const [k, list] of cells) {
         const b = blocked.get(f.id) ?? blocked.set(f.id, new Map()).get(f.id)!;
         if (layer === 'deckBody') { const low = poly.filter(q => q[2] < 1.2).map(q => q[0]); if (low.length) { const w = walls.get(f.id) ?? walls.set(f.id, new Set()).get(f.id)!; for (let n = Math.floor((s0 + Math.min(...low)) * 2); n <= Math.floor((s0 + Math.max(...low)) * 2); n++) w.add(n); } }
         b.set(layer, Math.min(b.get(layer) ?? 99, ...poly.map(q => q[2])));
+        { const s = poly.map(q => q[0] + s0), z = poly.map(q => q[2]), e = spans.get(f.id) ?? spans.set(f.id, new Map()).get(f.id)!; for (let n = Math.floor(Math.min(...s)); n <= Math.max(...s); n++) { const g = e.get(layer) ?? e.set(layer, new Map()).get(layer)!; g.set(n, Math.min(g.get(n) ?? 99, ...z)); } }
       }
     }
   }
@@ -61,5 +65,6 @@ if (!before) {
   const kinds = new Map<string, string[]>();
   for (const [id, b] of blocked) { const k = kindOf(id, b); (kinds.get(k) ?? kinds.set(k, []).get(k)!).push(`  ${k} ${id}: ${[...b].map(([l, z]) => `${l} from ${z.toFixed(1)} m`).join(', ')}`); }
   console.log([...kinds].map(([k, l]) => `${k} ${l.length}`).join(', '));
-  for (const l of kinds.values()) console.log(l.join('\n'));
+  const where = (l: string) => { const id = l.match(/w\d+@[\d.,]+/)![0]; return [...spans.get(id)!].map(([layer, g]) => { const n = [...g.keys()].sort((p, q) => p - q), runs: string[] = []; for (let i = 0, j = 0; i < n.length; i = j) { for (j = i + 1; j < n.length && n[j] === n[j - 1] + 1;) j++; runs.push(`${n[i]}-${n[j - 1] + 1} m (from ${Math.min(...n.slice(i, j).map(q => g.get(q)!)).toFixed(1)})`); } return `\n      ${layer}: ${runs.join(', ')}`; }).join(''); };
+  for (const l of kinds.values()) console.log(l.map(q => q + (process.argv.includes('--where') ? where(q) : '')).join('\n'));
 }

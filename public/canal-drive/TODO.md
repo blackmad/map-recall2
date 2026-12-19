@@ -16,6 +16,24 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 ---
 
 
+## Footbridge decks that sag between their banks (2026-12-19)
+
+- The Geert Geertsenbrug's thin deck still hangs up to 0.9 m into the canal's hollow. A started fix (commit a829fabaf0 on
+  lane/under-rail-20261219: `fitLightDeck`, `toBankTops`) lifts such decks level from bank to bank; it leaves a small gap behind the
+  quay coping at the deck corners, and has no tests or ring check yet.
+- Still blocked near there (check:footbridge-ends, cell -4_0): ways 168588073, 975251428, 975251430, by a deck or paving.
+## Hand-built models in the ground: what is left (2026-12-19)
+
+- 94 models still have over 30 % of their walls more than 0.3 m under the drawn ground (`stage-model-bases.ts` lists why each is left).
+- 261 models in the ring have no footprint and were not measured.
+- Seen in street frames: the 18 most-moved of the 51, before and after for 15 (not de-ceuvel, prins-hendrikkade-96-107, wittenburgergracht-5-71).
+## Green beds level with the paving: what is left (2026-12-19)
+
+- Beds over 80 m2 stay low: at 100 m2 lifting them fails check:ground-spots at the Spaarndammerstraat mound (its float test
+  counts green over 10 cm above the relief).
+- A bed that touches a lawn already level with its paving counts as one piece with it and stays low: 4 m2 on the Haarlemmer
+  Houttuinen (local -799.1,1378.6) joins a lawn of 408 m2 (named in greenBeds.test.ts). Split pieces at narrow necks.
+- A few small beds behind paving strips under 0.5 m wide are missed by the grid (4.888243,52.382472; 4.889526,52.380163).
 ## Shops in viaduct arches: what is left (2026-12-19) — HISTORY "Shops set in De Bogen's arches"
 
 - 31 of the 80 registered units keep their boxes: the rows on the viaduct's north side and between the tracks (14 m units
@@ -44,11 +62,15 @@ windows. Not started; ground work has the week's budget.
 
 ## Under rail bridges: what still crosses the rider (2026-12-19)
 
-- `npm run check:under-rail`: 52 of 124 streets still have something drawn in the rider's way: 17 piers on the line, 12 low
-  decks (structure from 1.2 m up) and 23 wrong meshes, to be fixed. It was 49 with the generated walls: ways 1413821200 (two
-  places), 37746966 and 38751333 went back to the old drawing (their banks need a wall), 1112816184 cleared. Lng,lat (way: layers):
-  4.9456,52.3266 (way 37746966: land cycle kerb), 4.9548,52.3299 (way 858175204: land cycle deckBody), 4.8342,52.3521 (way 27715018: paving), 4.9368,52.4055 (way 408640599: land cycle), 4.8506,52.3952 (way 909763528: land cycle deckBody), 4.8905,52.3369 (way 117831958: land cycle deckBody), 4.8904,52.3370 (way 183435999: land paving deckBody), 4.8913,52.3364 (way 1284599850: land paving deckBody), 4.8902,52.3370 (way 183558810: asphalt paving deckBody), 4.8913,52.3365 (way 66188104: cycle deckBody), 4.8572,52.3382 (way 35582942: land cycle paving kerb deckBody), 4.8684,52.3386 (way 119160865: cycle deckBody), 4.8689,52.3387 (way 27557629: cycle kerb deckBody), 4.8364,52.3761 (way 148819396: furniture), 4.8366,52.3766 (way 51202955: furniture), 4.9306,52.3605 (way 161975536: klinker deckBody), 4.8284,52.3385 (way 48798133: asphalt paving deckBody), 4.8814,52.3865 (way 739107380: land cycle paving kerb deckBody), 4.8955,52.3805 (way 1014938186: land paving deckBody), 4.8960,52.3808 (way 526583461: deckBody), 4.9336,52.3260 (way 1413821200: land asphalt), 4.9341,52.3261 (way 1413821200: land asphalt), 4.9307,52.3292 (way 38751333: land cycle).
-- 11 streets wait for a panorama or a better bank (`src/canalRecall/ownGround/underRailBack.json`): drawn as before the floors.
+- `npm run check:under-rail -- --where`: 35 of 125 streets still have something in the rider's way (15 wrong meshes, 9 piers, 11 low decks):
+  - a hump of 0.5-1 m in the middle of a floor: ways 117831958 (56-64 m along), 183435999 (20-29 m); up to 6 m: 161975536 (10-20 m).
+  - paving or a path at the old height at a floor's end: 119160865, 27557629, 66188104, 183558810, 739107380, 48798133.
+  - a raised track bed's side wall at a bridge's end across a skew street: 739107380, 30768416 (railTracks.ts: `decked` false, walls to the land).
+  - Centraal's passage wall along the line: 1014938186; not looked at: 526583461, 777304341, 1150459011, 609828090, 83012559.
+  - low decks at the Dijksgracht (1178529647, 738245705, 328849644): check the rail levels.
+- 4 streets wait for a panorama or a better bank (`underRailBack.json`): 38751333 and 909763528 (the photo shows no bank wall), 858175204
+  (no photo within 45 m), 408640599 (the path itself climbs to the deck).
+- The new walls end as free-standing tips where the bank behind falls away (up-1413821200, up-35582942).
 - Left by the blind review of ten floored streets (2026-12-19, artifacts/ground-sheet/verdicts/u-*, w-*), on main's drawing too:
   - way 408640599 (4.9369,52.4054): the path climbs from -2.6 to 3.3 m NAP, the deck's level, just past the bridge, and a pale void stands where the water should be.
   - way 51202955 (4.8365,52.3766): a brick wall straight across the cycle path.
@@ -57,6 +79,13 @@ windows. Not started; ground work has the week's budget.
   (u-408640599 52.405444,4.936884; u-38751333 52.329092,4.930365); wall across the path (u-51202955 52.376649,4.836489;
   u-119160865 52.338453,4.868395; u-161975536 52.360511,4.930305). Sky shows between the deck beams where photos have a solid ceiling.
 - The 12 ways in `stage-under-rail.ts` EXCLUDED have the track itself under 2.5 m up: check their rail levels.
+- Tussen de Bogen (4.8889,52.3829; David at 0.74 km: "this part is weird"): blank boxes in front of the arches and a blue strip in a
+  sunken channel. Not looked into. The boxes may be the arch buildings (lane/arch-units-20261219, PR 458).
+- `npm run check:deck-sky` still finds sky at Westerdokskade (253 rays near local -638,1409), Muiderpoort (91 near 2093,-1050) and metro
+  Amstel (1). Cause not checked. Likely the outline running on past the bridge way's end, where the track has no slab.
+- Haarlemmer Houttuinen west abutment (4.8892,52.3825): the concrete wall stands alone; the photo shows it running on along the ramp.
+- `npm run check:under-rail-edges`: one tall open edge, 1112816184 (4.93662,52.40548, 2.6 m); steps on the line at 27557629, 119160865,
+  161975536, 183558810, 48798133, 66188104; the rest are single grid points.
 - **Viaduct soffit, piece 2 (David's ride on build 32fb98d):** one closed soffit under the rail decks at the Westerdok (panoramas
   show riveted beams, then a concrete slab; we draw separate girders with sky between), the generated wall only where the deck is,
   deck-end edges, and Tussen de Bogen (0.74 km: blank brown boxes, no arches, a blue strip in a sunken channel).

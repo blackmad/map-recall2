@@ -1,0 +1,18 @@
+{
+ "pair": "up-1413821200",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/under/sheet",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "1 has a level street between concrete side walls as in the photo; in 2 the ground is torn, paving shards cut through the road, and banks replace the walls",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "f7983cad48f189af22a9db8d787e5a2c30df32ec",
+   "after": "948b7f11c47eb034b8886d9f0ee83d42ea3234a4"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/under/answer.txt"
+}

@@ -1,0 +1,66 @@
+// Green beds level with the paving round them (greenBeds.ts; David on the Haarlemmer Houttuinen, 2026-12-19: "weird green gaps").
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { gunzipSync } from 'node:zlib';
+import { emptyMesh, vertex, type MeshArrays } from './drape.js';
+import { BED_UNDER_M, raiseGreenBeds } from './greenBeds.js';
+import { buildCell } from './groundCell.js';
+import { GroundStore, toLocal } from './groundStore.js';
+import { greenBeds } from '../../../scripts/own-ground/measure-green-beds.js';
+
+type Z = (x: number, y: number) => number;
+const quad = (m: MeshArrays, x0: number, y0: number, x1: number, y1: number, z: Z): MeshArrays => { const v = ([[x0, y0], [x1, y0], [x1, y1], [x0, y1]] as const).map(([x, y]) => vertex(m, x, y, z(x, y))); m.indices.push(v[0], v[1], v[2], v[0], v[2], v[3]); return m; };
+/** Paving round a 4 x 4 m bed at (8..12, 8..12), in a 20 m square; `open`: the side y < 8 has none. */
+const round = (z: Z, open = false): MeshArrays => { const m = emptyMesh(); if (!open) quad(m, 0, 0, 20, 8, z); quad(m, 0, 12, 20, 20, z); quad(m, 0, 8, 8, 12, z); return quad(m, 12, 8, 20, 12, z); };
+const rect = [0, 0, 20, 20] as const;
+
+test('a bed enclosed by a sidewalk comes up under its level as a whole, and keeps its slope', () => {
+  const layers = { paving: round((x) => 0.14 + x * 0.05), park: quad(emptyMesh(), 8, 8, 12, 12, x => 0.02 + x * 0.05) };
+  assert.equal(raiseGreenBeds(layers, rect).beds, 1);
+  const p = layers.park.positions;
+  for (const i of layers.park.indices) assert.ok(Math.abs(p[i * 3 + 2] - (0.14 - BED_UNDER_M + p[i * 3] * 0.05)) < 0.013, `${p[i * 3 + 2]}`);
+});
+
+test('a bed open on one side, level with its paving, or under a real step keeps its height', () => {
+  for (const [z, open] of [[0.14, true], [0.04, false], [0.6, false]] as const) {
+    const layers = { paving: round(() => z, open), park: quad(emptyMesh(), 8, 8, 12, 12, () => 0.02) };
+    assert.equal(raiseGreenBeds(layers, rect).beds, 0, `${z} ${open}`);
+    assert.ok(layers.park.positions.every((v, i) => i % 3 !== 2 || v === 0.02));
+  }
+});
+
+test('a green slope keeps its height: its next step is green, not paving', () => {
+  // 30 % across, so no two samples of the grid stand level; paving 12 cm over it on every side.
+  const layers = { paving: round(x => 0.14 + x * 0.3), park: quad(emptyMesh(), 8, 8, 12, 12, x => 0.02 + x * 0.3) };
+  assert.equal(raiseGreenBeds(layers, rect).beds, 0);
+});
+
+test('a fill running on under a lower cycle path does not come up through it', () => {
+  const cycle = quad(emptyMesh(), 0, 0, 20, 4, () => 0.035), layers = { cycle, paving: quad(quad(quad(quad(emptyMesh(), 0, 4, 20, 8, () => 0.14), 0, 12, 20, 20, () => 0.14), 0, 8, 8, 12, () => 0.14), 12, 8, 20, 12, () => 0.14), park: quad(emptyMesh(), 8, 0, 12, 12, () => 0.02) };
+  const { beds, from } = raiseGreenBeds(layers, rect);
+  assert.equal(beds, 1);
+  const { positions: p, indices: ix } = layers.park;
+  assert.equal(from.get('park')!.length, ix.length / 3);
+  let area = 0;
+  for (let t = 0; t < ix.length; t += 3) {
+    const [a, b, c] = [ix[t] * 3, ix[t + 1] * 3, ix[t + 2] * 3];
+    area += ((p[b] - p[a]) * (p[c + 1] - p[a + 1]) - (p[b + 1] - p[a + 1]) * (p[c] - p[a])) / 2;
+    if ((p[a + 1] + p[b + 1] + p[c + 1]) / 3 < 3.5) assert.ok(Math.max(p[a + 2], p[b + 2], p[c + 2]) < 0.035);
+  }
+  assert.ok(Math.abs(area - 48) < 1e-6, `no hole: ${area}`);
+});
+
+// David's spot: the grass beds beside the kerb on the housing side (the spot worked out from his HUD, not a recorded pose).
+test('Haarlemmer Houttuinen: no enclosed bed by the kerb lies more than 5 cm under its paving', { timeout: 120_000 }, async () => {
+  const read = async (p: string) => { const b = readFileSync(`public/data/extracts/amsterdam/${p}`); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
+  const store = new GroundStore(read, { parks: true, roads: true, rails: true });
+  await store.init();
+  const at = toLocal(4.888879, 52.382558), input = await store.cellInput(store.cellAt(at[0], at[1]), 0);
+  const near = (on: boolean) => greenBeds(buildCell({ ...input, greenBeds: on })).filter(b => Math.hypot(b.x - at[0], b.y - at[1]) < 45);
+  assert.ok(near(false).some(b => b.drop > 0.12 && b.m2 < 15), 'the bed was a pit');
+
+  // One bed of 4 m2 joins a lawn of 408 m2 that already lies level with its paving: one piece to raiseGreenBeds, over BED_MAX_M2 (TODO).
+  const joined = (b: { x: number; y: number; m2: number }) => b.m2 < 5 && Math.hypot(b.x + 799.1, b.y - 1378.6) < 1;
+  assert.deepEqual(near(true).filter(b => b.drop > 0.05 && !joined(b)), []);
+});

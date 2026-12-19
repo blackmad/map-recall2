@@ -134,6 +134,7 @@ export const WESTERDOK_RIDE_PLACES: readonly (PinnedPlace & { heading: number })
   { id: 'ride-003', at: [4.89025, 52.38215], heading: -138, source: 'Westerdokskade, 0.03 km, toward the Eenhoornsluis: "path still looks broken"' },
   { id: 'ride-007', at: [4.89014, 52.38203], heading: 40, source: 'Westerdokskade, 0.07 km, looking back: "even worse here"' },
   { id: 'ride-030', at: [4.8892, 52.38243], heading: -60, source: 'Haarlemmer Houttuinen, 0.30 km: "bad underneath"' },
+  { id: 'ride-074', at: [4.8889, 52.3829], heading: -60, source: 'Tussen de Bogen, 0.74 km: "this part is weird"' },
 ];
 
 /**
@@ -203,6 +204,13 @@ export const ARCH_UNIT_PLACES: readonly (PinnedPlace & { heading: number })[] = 
   { id: 'arch-houttuinen-east', at: [4.88866, 52.382896], heading: 0, source: 'Haarlemmer Houttuinen, the eastern bays' },
 ];
 
+/** Green beds in the sidewalk (greenBeds.ts, 2026-12-19): David's "weird green gaps" on the Haarlemmer Houttuinen (the spot worked out, not a recorded pose) and two other beds from measure-green-beds.ts. */
+export const GREEN_BED_PLACES: readonly (PinnedPlace & { heading: number })[] = [
+  { id: 'beds-houttuinen', at: [4.888801, 52.382614], heading: 135, source: 'Haarlemmer Houttuinen, beds beside the kerb on the housing side ("weird green gaps")' },
+  { id: 'beds-overtoom', at: [4.876843, 52.363131], heading: 87, source: 'Overtoom, a bed in the sidewalk, seeded' },
+  { id: 'beds-elandsgracht', at: [4.880524, 52.369635], heading: -154, source: 'Elandsgracht, a bed in the sidewalk, seeded' },
+];
+
 export async function pinnedPlaces(set: string): Promise<Place[]> {
   const recs = records();
   if (set === 'places') return PLACES.map(p => asPlace(p, recs));
@@ -213,6 +221,7 @@ export async function pinnedPlaces(set: string): Promise<Place[]> {
   if (set === 'underrail' || set === 'underrail2') return (set === 'underrail' ? UNDER_RAIL_PLACES : UNDER_RAIL_2_PLACES).map(p => ({ id: p.id, at: p.at, source: p.source, geometry: { at: p.at }, rider: { at: p.at, heading: p.heading, via: 'under the rail deck' } }));
   if (set === 'ij') return IJ_NOTE_PLACES.map(p => ({ id: p.id, at: p.at, source: `${p.source} (note ${p.note})`, geometry: { at: p.at }, rider: { at: p.at, heading: p.heading, via: `note ${p.note}` } }));
   if (set === 'arch') return ARCH_UNIT_PLACES.map(p => ({ id: p.id, at: p.at, source: p.source, geometry: { at: p.at }, rider: { at: p.at, heading: p.heading, via: 'riding up the Houttuinen' } }));
+  if (set === 'greenbeds') return GREEN_BED_PLACES.map(p => ({ id: p.id, at: p.at, source: p.source, geometry: { at: p.at }, rider: { at: p.at, heading: p.heading, via: 'riding past the beds' } }));
   if (set === 'v2') return v2Places(process.env.GROUND_V2_STAGING ?? 'artifacts/ground-v2/staging').map(p => asPlace(p, recs));
-  throw new Error(`unknown set ${set} (decks, places, levels, tears, v2, ij, tonight, westerdok, westerdok-ride, underrail, underrail2, arch)`);
+  throw new Error(`unknown set ${set} (decks, places, levels, tears, v2, ij, tonight, westerdok, westerdok-ride, underrail, underrail2, arch, greenbeds)`);
 }

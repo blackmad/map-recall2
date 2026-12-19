@@ -554,6 +554,53 @@ function playPiece(m: MeshArrays, k: ParkPointKind, p: Vec2, a: number, z: numbe
   }
 }
 
+/** A way a park line must open for: its centreline and half width, and for a bridge the deck's height there (a deck well over the line's top passes over it). */
+export interface PathAcross { points: readonly Vec2[]; half: number; deck?: HeightFn }
+/** A park wall stands this far over its ground (`strip` and its cap), metres; the opening reaches this far past the path's half width. */
+export const PARK_WALL_H = 0.75, PATH_GAP_PAD_M = 0.3;
+/** Only where a line crosses the path: it opens this many half widths along from the crossing, so a fence beside a path stays. */
+const PATH_GAP_REACH = 2.5;
+
+/**
+ * A park wall, fence or hedge line opened where a path crosses it (2026-12-19, 9f353ddb Geert Geertsenbrug "brown wall": the BGT park
+ * wall ran on over the deck end of the footbridge). The surveyed line has no gate in it; the path through it is the evidence of one.
+ */
+export function openForPaths(line: readonly Vec2[], paths: readonly PathAcross[], height: HeightFn, top = PARK_WALL_H): Vec2[][] {
+  const gaps: [number, number][] = [];
+  let s0 = 0;
+  for (let i = 1; i < line.length; i++) {
+    const [ax, ay] = line[i - 1], dx = line[i][0] - ax, dy = line[i][1] - ay, l = Math.hypot(dx, dy);
+    if (l > 1e-6) for (const w of paths) for (let j = 1; j < w.points.length; j++) {
+      const [cx, cy] = w.points[j - 1], ex = w.points[j][0] - cx, ey = w.points[j][1] - cy, e = Math.hypot(ex, ey), det = dx * ey - dy * ex;
+      if (Math.abs(det) < 1e-9 * l * e || e < 1e-6) continue;
+      const t = ((cx - ax) * ey - (cy - ay) * ex) / det, u = ((cx - ax) * dy - (cy - ay) * dx) / det;
+      // A line that ends on the path (short of its centreline) stands in the way too.
+      if (t < -w.half / l || t > 1 + w.half / l || u < 0 || u > 1) continue;
+      const x = ax + dx * t, y = ay + dy * t, r = w.half + PATH_GAP_PAD_M;
+      if (w.deck && w.deck(x, y) > height(x, y) + top + 0.3) continue;
+      const reach = Math.min(r * l * e / Math.abs(det), r * PATH_GAP_REACH);
+      gaps.push([s0 + l * t - reach, s0 + l * t + reach]);
+    }
+    s0 += l;
+  }
+  if (!gaps.length) return [line as Vec2[]];
+  gaps.sort((p, q) => p[0] - q[0]);
+  const keep: [number, number][] = [];
+  let at = 0;
+  for (const [a, b] of gaps) { if (a > at) keep.push([at, a]); at = Math.max(at, b); }
+  if (at < s0) keep.push([at, s0]);
+  return keep.filter(([a, b]) => b - a >= 1).map(([a, b]) => {
+    const out: Vec2[] = [];
+    let s = 0;
+    for (let i = 1; i < line.length; i++) {
+      const p = line[i - 1], q = line[i], l = Math.hypot(q[0] - p[0], q[1] - p[1]), on = (v: number): Vec2 => [p[0] + (q[0] - p[0]) * (v - s) / l, p[1] + (q[1] - p[1]) * (v - s) / l];
+      if (l > 1e-6 && s + l > a && s < b) { if (!out.length) out.push(s >= a ? p : on(a)); out.push(s + l <= b ? q : on(b)); }
+      s += l;
+    }
+    return out;
+  });
+}
+
 /** benchClear: the cell's benches near its walls, fences and hedges, moved clear (point index -> place and facing). */
 function benchesClear(cell: ParksCell, lines: readonly { k: ParkLineKind; pts: Vec2[] }[]): Map<number, BenchPoint> {
   const clear: ClearLine[] = [
@@ -575,7 +622,7 @@ function benchesClear(cell: ParksCell, lines: readonly { k: ParkLineKind; pts: V
  * `touch` (a `touch` detail cell, CANAL-RECALL-7) drape the surfaces as `lod` 1
  * does and drop the same objects while keeping the cell's LOD 0 semantics.
  */
-export function buildParks(cell: ParksCell, height: HeightFn, lod: 0 | 1, isWater: (x: number, y: number) => boolean = () => false, touch = false, bound?: DrapeBound, trial: { benchClear?: boolean } = {}): { layers: Partial<Record<ParkLayer | SharedLayer, MeshArrays>>; stats: ParkBuildStats } {
+export function buildParks(cell: ParksCell, height: HeightFn, lod: 0 | 1, isWater: (x: number, y: number) => boolean = () => false, touch = false, bound?: DrapeBound, trial: { benchClear?: boolean; paths?: readonly PathAcross[] } = {}): { layers: Partial<Record<ParkLayer | SharedLayer, MeshArrays>>; stats: ParkBuildStats } {
   const layers: Partial<Record<ParkLayer | SharedLayer, MeshArrays>> = {};
   const fine = lod === 0 && !touch;
   const get = (l: ParkLayer | SharedLayer, colours = false) => (layers[l] ??= emptyMesh(colours));
@@ -597,13 +644,19 @@ export function buildParks(cell: ParksCell, height: HeightFn, lod: 0 | 1, isWate
   for (const h of cell.hedges) hedgeBlock(hedge, h.map(decodeLine), height, 1.05);
   // benchClear (benchClearance.ts, feedback 9a4d3e2c): a line drawn twice (one ring from two sources) is drawn once.
   const lines = cell.lines.map(l => ({ k: l.k, pts: decodeLine(l.g) }));
+  const boxOf = (pts: readonly Vec2[]) => { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (const [x, y] of pts) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); } return [x0, y0, x1, y1] as const; };
+  const pathBoxes = (trial.paths ?? []).map(w => ({ w, b: boxOf(w.points) }));
+  const near = (line: readonly Vec2[]) => { const [x0, y0, x1, y1] = boxOf(line); return pathBoxes.filter(({ b }) => b[0] <= x1 && b[2] >= x0 && b[1] <= y1 && b[3] >= y0).map(p => p.w); };
   const dupLines = trial.benchClear ? duplicateLines(lines) : null;
   for (let li = 0; li < cell.lines.length; li++) {
     if (dupLines?.has(li)) continue;
     const l = cell.lines[li], line = lines[li].pts;
-    if (l.k === 'hedge') stats.hedgeM += strip(hedge, line, height, 0.8, 1.1, C.hedge, C.hedgeTop);
-    else if (fine && l.k === 'fence') stats.fenceM += fence(get('furniture', true), line, height);
-    else if (fine && l.k === 'wall') stats.wallM += strip(get('furniture', true), line, height, 0.3, 0.75, C.wall, C.wallCap);
+    if (l.k !== 'hedge' && !fine) continue;
+    for (const run of trial.paths?.length ? openForPaths(line, near(line), height, l.k === 'wall' ? PARK_WALL_H : 1.2) : [line]) {
+      if (l.k === 'hedge') stats.hedgeM += strip(hedge, run, height, 0.8, 1.1, C.hedge, C.hedgeTop);
+      else if (l.k === 'fence') stats.fenceM += fence(get('furniture', true), run, height);
+      else stats.wallM += strip(get('furniture', true), run, height, 0.3, PARK_WALL_H, C.wall, C.wallCap);
+    }
   }
   // Benches, lamps and play pieces: objects on the ground, not the ground (a `touch` cell leaves them out).
   if (fine) {
