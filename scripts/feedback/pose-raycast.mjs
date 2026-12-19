@@ -62,6 +62,9 @@ await page.evaluate(() => {
     constrainCarToRoad: (...a) => (g.__freePose ? 'on-road' : guard(...a)),
     ...(deadEnd ? { trackDeadEnd: (...a) => (g.__freePose ? false : deadEnd(...a)) } : {}) };
 });
+// --earn 'Name' (repeatable): treat a street/water name as earned, so its label draws (label before/after frames).
+const earn = all('earn');
+if (earn.length) await page.evaluate(names => { const g = canalRecallGame; if (!(g._mapLabelNames instanceof Set)) g._mapLabelNames = new Set(); for (const n of names) g._mapLabelNames.add(n); }, earn);
 for (const pose of poses) {
   const place = () => page.evaluate(p => {
   const g = canalRecallGame, l = g.osmLoader, ppm = (0, eval)('PIXELS_PER_METER'), cam = g.camera;
