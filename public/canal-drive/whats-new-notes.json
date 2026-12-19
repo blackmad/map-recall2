@@ -69,6 +69,7 @@
       "images": [
         {
           "src": "whats-new/2026-12-19/nassaukade-stripes-before.jpg",
+          "guard": { "after": "whats-new/2026-12-19/nassaukade-stripes-after-v2.jpg" },
           "alt": "Nassaukade terrace with bands at different heights and stucco steps",
           "caption": "Before"
         },
