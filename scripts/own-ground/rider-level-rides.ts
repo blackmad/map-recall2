@@ -4,6 +4,8 @@
 //
 //   npm run check:rider-level -- [--base=http://127.0.0.1:5501] [--old] [--only=id,id] [--log=<dir>] [--query='levels=1']
 //
+// A ride with `reach` fails when he misses a waypoint (the Westerdok ones). The westerdok-turn's last two lie over the water under the
+// Houttuinen's deck: he steers for that deck from below and must stay under it, so two of four is the whole of it.
 // --old rides with `?riderLevel=0` (the heading rule it replaced): the rides marked `fault` must fail there.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -11,10 +13,10 @@ import { chromium } from 'playwright';
 import { settle, teleport } from '../ground-sheet/shoot.ts';
 
 type P = [number, number];
-interface Ride { id: string; start: [number, number, number]; way: P[]; /** `under`: he stays on the ground below the decks; `over`: on the highest surface. */ level: 'under' | 'over'; /** He must reach this height over his start, metres. */ climb?: number; fault?: true }
+interface Ride { id: string; start: [number, number, number]; way: P[]; /** `under`: he stays on the ground below the decks; `over`: on the highest surface. */ level: 'under' | 'over'; /** He must reach this height over his start, metres. */ climb?: number; fault?: true; /** He must reach this many of the waypoints, or the ride tested nothing past them. */ reach?: number }
 const RIDES: Ride[] = [
-  { id: 'westerdok-turn', start: [4.89089, 52.382643, -120], way: [[4.890603, 52.382489], [4.89035, 52.38222], [4.8901, 52.38226], [4.8898, 52.3824]], level: 'under', fault: true },
-  { id: 'westerdok-path', start: [4.89089, 52.382643, -120], way: [[4.890603, 52.382489], [4.890126, 52.381983]], level: 'under' },
+  { id: 'westerdok-turn', start: [4.89089, 52.382643, -120], way: [[4.890603, 52.382489], [4.89035, 52.38222], [4.8901, 52.38226], [4.8898, 52.3824]], level: 'under', fault: true, reach: 2 },
+  { id: 'westerdok-path', start: [4.89089, 52.382643, -120], way: [[4.890603, 52.382489], [4.890126, 52.381983]], level: 'under', reach: 2 },
   { id: 'houttuinen-ramp', start: [4.88760, 52.38341, 120], way: [[4.888596, 52.382834], [4.889224, 52.382565], [4.889944, 52.38224], [4.890375, 52.382027], [4.89134, 52.381542]], level: 'over', climb: 2.5 },
   { id: 'wielingen-east', start: [4.8850, 52.344575, 92], way: [[4.885612, 52.344539], [4.88641, 52.344499], [4.887314, 52.344437]], level: 'over' },
   { id: 'wielingen-west', start: [4.887308, 52.344384, -90], way: [[4.88586, 52.344454], [4.885612, 52.344539], [4.8850, 52.344575]], level: 'over' },
@@ -53,6 +55,7 @@ try {
           const at = here(), z = own.riderPose(at, P.angle).heightM;
           if (Number.isNaN(last[0]) || Math.hypot(P.x - last[0], P.y - last[1]) >= ppm / 2) { last = [P.x, P.y]; const c = g.track.getGuardRoad(P.x, P.y, P.angle); out.push({ at, z, ground: own.groundAt(at), top: own.heightAt(at), way: g.track.segments[c?.segIdx]?.name ?? '', bridge: !!g.track.segments[c?.segIdx]?.bridge, seg: c?.segIdx ?? -1, arrived: i, blocked: g._blockedCarFrames }); }
         }
+        if (out.length) out[out.length - 1].arrived = i; // the ride ends on arrival, between two samples
         P.handleInput = () => {}; P.speed = P.vx = P.vy = 0;
         return out;
       }, { start: r.start, way: r.way });
@@ -63,9 +66,11 @@ try {
       if (jump > STEP_M) faults.push(`${jump.toFixed(2)} m of height in a metre ridden`);
       if (ways.length) faults.push(`taken by a bridge way over him: ${ways.join(', ')}`);
       if (r.climb && rise < r.climb) faults.push(`climbed ${rise.toFixed(2)} m of ${r.climb}`);
+      const arrived = rows.at(-1)!.arrived;
+      if (!old && r.reach && arrived < r.reach) faults.push(`reached ${arrived} of the ${r.reach} waypoints he must`);
       const wantFault = old && !!r.fault, ok = wantFault ? faults.length > 0 : old || !faults.length;
       if (!ok) bad++;
-      console.log(`${ok ? 'ok  ' : 'FAIL'} ${travel} ${r.id}: ${rows.length} samples, off ${off.toFixed(2)} m, steepest ${jump.toFixed(2)} m/m, rise ${rise.toFixed(2)} m, waypoints ${rows.at(-1)!.arrived}/${r.way.length}${faults.length ? `; ${faults.join('; ')}` : ''}`);
+      console.log(`${ok ? 'ok  ' : 'FAIL'} ${travel} ${r.id}: ${rows.length} samples, off ${off.toFixed(2)} m, steepest ${jump.toFixed(2)} m/m, rise ${rise.toFixed(2)} m, waypoints ${arrived}/${r.way.length}${faults.length ? `; ${faults.join('; ')}` : ''}`);
       if (log) writeFileSync(join(log, `${travel}-${r.id}${old ? '-old' : ''}.json`), JSON.stringify(rows));
     }
     await page.context().close();

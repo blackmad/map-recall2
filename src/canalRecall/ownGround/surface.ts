@@ -193,6 +193,9 @@ export class GroundSurface {
     return this.field.dataStepRd(rd[0], rd[1]);
   }
 
+  /** How far a street floor under a rail bridge lowers the relief here (underRail.ts), metres; absent: no floors. The tracks keep the relief's own level. */
+  floorDrop?: (x: number, y: number) => number;
+
   /** The measured relief alone (no decks, no tunnel cuts), scene z. */
   relief = (x: number, y: number): number => {
     const rd = applyLocalToRdInto(this.localToRd, x, y, this.rdScratch);

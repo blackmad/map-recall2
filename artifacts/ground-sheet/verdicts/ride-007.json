@@ -1,0 +1,18 @@
+{
+ "pair": "ride-007",
+ "sheet": "artifacts/ground-sheet/soffit-blind",
+ "n": 3,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the path, side road and wall run through under the decks as in the photo in 1; 2 has a huge tilted slab, gaps in the ground and a broken path",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "36558fe03fee127da07b1247cfb8843b5d73aed8",
+   "after": "07d8e6572d95978e04caeb8037f3585b41e2409a"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/quay/answer.txt"
+}

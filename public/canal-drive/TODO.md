@@ -16,6 +16,17 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 ---
 
 
+## Shops in viaduct arches: what is left (2026-12-19) — HISTORY "Shops set in De Bogen's arches"
+
+- 31 of the 80 registered units keep their boxes: the rows on the viaduct's north side and between the tracks (14 m units
+  over 7 m arches) and the five wide western ones (12 to 18 m: 12171512, 12173025, 12173027, 12173028, 12173127). They need
+  one front per arch, not one per unit. Tussen de Bogen is among them; the Oostertoegang has no registered unit.
+- The 49 fronts carry no shop name or interior (the photos show lettering on the glass): letter the glass from the POI.
+- railBridge.ts places no piers on the Houttuinen side for about 150 m and 72 m west of 4.8866 and draws one flat arch over
+  each; the bays hide it except at the western units.
+- After the arches change: `node --import tsx scripts/own-ground/build-arch-units.ts --check`.
+- A pale blue sliver (a hole in the pavement) beside the cycle path at about 4.8887,52.3830: there before and after this change.
+
 ## Prinseneiland warehouses and Montessorischool de Eilanden (P2, parked 2026-12-19 for budget)
 
 David asked (2026-12-19, feedback 5ffc029b of 2026-12-17) for the Prinseneiland
@@ -46,7 +57,13 @@ windows. Not started; ground work has the week's budget.
   (u-408640599 52.405444,4.936884; u-38751333 52.329092,4.930365); wall across the path (u-51202955 52.376649,4.836489;
   u-119160865 52.338453,4.868395; u-161975536 52.360511,4.930305). Sky shows between the deck beams where photos have a solid ceiling.
 - The 12 ways in `stage-under-rail.ts` EXCLUDED have the track itself under 2.5 m up: check their rail levels.
-- Westerdokskade service road: one small pale paving sliver on the road at 4.89062,52.38240 (one attempt to remove it, 2026-12-19).
+- **Viaduct soffit, piece 2 (David's ride on build 32fb98d):** one closed soffit under the rail decks at the Westerdok (panoramas
+  show riveted beams, then a concrete slab; we draw separate girders with sky between), the generated wall only where the deck is,
+  deck-end edges, and Tussen de Bogen (0.74 km: blank brown boxes, no arches, a blue strip in a sunken channel).
+- `npm run check:under-rail-edges`: levelled streets still not closed. None was put back: the old drawing is no better there.
+  Holes: ways 984730110 (4.97059,52.34797) and 27715018 (4.83438,52.35204). Open edge: 1112816184 (4.93662,52.40548). Steps on the
+  line: 27557629, 119160865, 161975536, 183558810, 48798133. The rest are single grid points.
+- Haarlemmer Houttuinen: the lone brick box under the viaduct at 4.8897,52.3822: a real BAG building or a stray? Not checked.
 - Steel girder spans' wall piers are brick only by the Westerdok (panorama); the other girder bridges' material is unchecked.
 
 ## Decisions waiting to be carried out (2026-12-17)

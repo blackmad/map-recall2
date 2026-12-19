@@ -46,6 +46,7 @@ import { findStopIslands, stopIslandMeshes, type Platform, type StopIslandStats 
 import { fillPockets, POCKET_LIFT, type PocketCover, type PocketStats, type SurveyGap, SURVEY_GAP_MIN_R } from './pockets.js';
 import { buildRoadSurfaces, deckLevelHeight, RoadIndex, surfaceLayer, type RoadBuildStats } from './roadSurfaces.js';
 import { dropCoveredLand, keepsLandCulled, UnderDeckQuads } from './levels/underDeckLand.js';
+import { dropCliffs, dropSlots, runOn, sealUnderDeck } from './underDeckSeal.js';
 import { isDryOverpass } from './dryOverpasses.js';
 import { underRailWalls, type UnderRailFloor } from './underRail.js';
 import { smoothFade, carriageSmoother } from './levels/carriageSmooth.js';
@@ -555,8 +556,12 @@ export function buildCell(input: CellInput): BuiltCell {
   // A dry overpass stands over an open street in the default drawing too: the Westerdokskade ran into a hole there (the sky showed through).
   const overpasses = input.settle ? [] : surface.decks.filter(d => isDryOverpass(d.profile.id));
   const landUnderDeck = (x: number, y: number, h: number) => (input.settle ? surface.decks.length > 0 && !keepsLandCulled(x, y) : overpasses.some(d => surface.streetUnder(d, x, y) && x > d.profile.bbox[0] - h && x < d.profile.bbox[2] + h && y > d.profile.bbox[1] - h && y < d.profile.bbox[3] + h)) && [[0, 0], [-h, -h], [h, -h], [-h, h], [h, h]].some(([dx, dy]) => surface.deckWeight(x + dx, y + dy) >= 1 && surface.height(x + dx, y + dy) - surface.ground(x + dx, y + dy) >= UNDER_DECK_LAND_M);
+  // So does the land round such a deck's edge and on a street's floor under a rail bridge: where street and land part by
+  // more than a kerb there, the sky showed through the step (underDeckSeal.ts, lane viaduct-soffit-20261219).
+  const floorDrop = input.settle ? undefined : surface.floorDrop;
+  const landAtStep = (x: number, y: number, h: number) => [[0, 0], [-h, -h], [h, -h], [-h, h], [h, h]].some(([dx, dy]) => (floorDrop && floorDrop(x + dx, y + dy) > 0.05) || (overpasses.length > 0 && overpasses.some(d => x > d.profile.bbox[0] - h && x < d.profile.bbox[2] + h && y > d.profile.bbox[1] - h && y < d.profile.bbox[3] + h) && surface.deckWeight(x + dx, y + dy) > 0));
   const underOwnSurface = (x: number, y: number) => {
-    if (landUnderDeck(x, y, step / 2)) { underDeckQuads.add(x, y); return false; }
+    if (landUnderDeck(x, y, step / 2) || landAtStep(x, y, step / 2 + CULL_MARGIN_M)) { underDeckQuads.add(x, y); return false; }
     const h = step / 2 + CULL_MARGIN_M;
     if (cover && surveyed) {
       const k = cover.find(x, y);
@@ -874,7 +879,18 @@ export function buildCell(input: CellInput): BuiltCell {
       if (cuts.length) { const f = surface.cutFloor(x, y); if (f === f) return f; }
       return landZ(x, y);
     };
-    const profile = input.railLevels === false || input.railLegacy ? null : railLevels(input.rails, input.railsAround ?? [], railLand, [x0 - PROFILE_PAD_M, y0 - PROFILE_PAD_M, x1 + PROFILE_PAD_M, y1 + PROFILE_PAD_M], measured, (x, y) => surface.deckWeight(x, y) > 0.5 && railLand(x, y) === onLand(x, y), input.railPlatforms, { ...(input.railIslands === false ? { islands: false } : {}), ...(input.railAbutments === false ? { abutments: false } : {}), ...(input.railGrades?.length ? { grades: input.railGrades } : {}) });
+    // A street's floor under a rail bridge lowers the land beside it, never the track (the metro by Amstel station stepped 0.5 m).
+    // Read off the drawn land's own grid, as the track read it before the floors.
+    const drop = surface.floorDrop, levelLand = drop ? (() => {
+      const whole = (x: number, y: number) => landGround(x, y) + drop(x, y), bed = bound ? floatBoundGrid(whole, step, FLOAT_BOUND_TOL_M).height : gridHeight(whole, step);
+      return (x: number, y: number) => {
+        const z = railLand(x, y);
+        if (cuts.length) { const f = surface.cutFloor(x, y); if (f === f) return z; }
+        const b = bed(x, y);
+        return b - landZ(x, y) > 1e-3 ? Math.max(z, b) : z;
+      };
+    })() : railLand;
+    const profile = input.railLevels === false || input.railLegacy ? null : railLevels(input.rails, input.railsAround ?? [], levelLand, [x0 - PROFILE_PAD_M, y0 - PROFILE_PAD_M, x1 + PROFILE_PAD_M, y1 + PROFILE_PAD_M], measured, (x, y) => surface.deckWeight(x, y) > 0.5 && railLand(x, y) === onLand(x, y), input.railPlatforms, { ...(input.railIslands === false ? { islands: false } : {}), ...(input.railAbutments === false ? { abutments: false } : {}), ...(input.railGrades?.length ? { grades: input.railGrades } : {}) });
     // Under the bridge decks (railBridge.ts): water, the streets and the tracks at grade, where no pier may stand.
     const streetsUnder = ways.filter(w => w.tags.highway && !isBridgeWay(w) && !(w.tags.tunnel && w.tags.tunnel !== 'no')).map(w => ({ points: w.points, half: streetHalfWidth(w.section.bands) }));
     const under = input.railBridges === false ? undefined : underTest(overWater, streetsUnder, (input.railsAround ?? input.rails).filter(w => !w.bridge).map(w => w.points));
@@ -893,7 +909,8 @@ export function buildCell(input: CellInput): BuiltCell {
     const promoted = new Set([...spans.keys()].map(railWayKey));
     const spanUnder = spans.size && under ? underTest(overWater, streetsUnder, (input.railsAround ?? input.rails).filter(w => !w.bridge && !promoted.has(railWayKey(w))).map(w => w.points)) : undefined;
     const deckEnds = input.railUnderStreets === false ? null : new Set((input.railsAround ?? input.rails).filter(w => w.bridge).flatMap(w => [w.points[0], w.points[w.points.length - 1]]).map(p => `${Math.round(p[0] * 10)},${Math.round(p[1] * 10)}`));
-    const r = railMeshes({ ways: input.rails, inCell, height: railLand, ...(deckEnds?.size ? { bridgeEnd: (p: Vec2) => deckEnds.has(`${Math.round(p[0] * 10)},${Math.round(p[1] * 10)}`) } : {}), ...(spans.size ? { spans, ...(spanUnder ? { spanUnder } : {}) } : {}), atGrade: onStreet ? (a: Vec2, b: Vec2, za?: number, zb?: number) => { const c = crossing(a, b, za, zb), o = onStreet(a, b, za, zb); return c === false ? o : o === false ? c : typeof c === 'number' && typeof o === 'number' ? Math.max(c, o) : true; } : crossing, far: lod === 1, ...(under && profile ? { under } : {}), ...(profile ? { levels: profile.levels, ...(measured ? { measured } : {}), ...(input.railPlatforms?.length ? { onPlatform: platformTest(input.railPlatforms, PLATFORM_EDGE_M) } : {}) } : { floor: false }), ...(input.railLegacy ? { legacy: true } : {}), ...(input.railRamps === false ? { ramps: false } : {}) });
+    const meets = onStreet ? (a: Vec2, b: Vec2, za?: number, zb?: number) => { const c = crossing(a, b, za, zb), o = onStreet(a, b, za, zb); return c === false ? o : o === false ? c : typeof c === 'number' && typeof o === 'number' ? Math.max(c, o) : true; } : crossing;
+    const r = railMeshes({ ways: input.rails, inCell, height: railLand, ...(drop ? { bedLand: levelLand } : {}), ...(deckEnds?.size ? { bridgeEnd: (p: Vec2) => deckEnds.has(`${Math.round(p[0] * 10)},${Math.round(p[1] * 10)}`) } : {}), ...(spans.size ? { spans, ...(spanUnder ? { spanUnder } : {}) } : {}), atGrade: meets, far: lod === 1, ...(under && profile ? { under } : {}), ...(profile ? { levels: profile.levels, ...(measured ? { measured } : {}), ...(input.railPlatforms?.length ? { onPlatform: platformTest(input.railPlatforms, PLATFORM_EDGE_M) } : {}) } : { floor: false }), ...(input.railLegacy ? { legacy: true } : {}), ...(input.railRamps === false ? { ramps: false } : {}) });
     add('ballast', r.ballast); add('track', r.track); add('deckBody', r.slab); add('deckBody', r.structure);
     // Platforms beside heavy-rail track, at the rails' level (railTracks.ts platformMeshes).
     if (profile && input.railPlatforms?.length) { const pm = platformMeshes(input.railPlatforms, input.rails, profile.levels, railLand, inCell); add('deckBody', pm.mesh); r.stats.platforms = pm.stats; }
@@ -1125,7 +1142,15 @@ export function buildCell(input: CellInput): BuiltCell {
   // The slope field of the level model's ground: the paving off the banks (levels/slopePaving.ts) and the normals below.
   const slope = input.settle && !tracing ? slopeField(surface.ground) : null;
   // Under a deck: more than half way from the ground up to it is the deck's own drawing, the rest lies under it (levels/underDeckLand.ts).
-  dropCoveredLand(built, underDeckQuads, (x, y, z) => !(surface.deckWeight(x, y) > 0) || z < (surface.height(x, y) + surface.ground(x, y)) / 2);
+  const wholeLand = built.land, lowUnderDeck = (x: number, y: number, z: number) => !(surface.deckWeight(x, y) > 0) || z < (surface.height(x, y) + surface.ground(x, y)) / 2;
+  const noted = (x: number, y: number) => underDeckQuads.has(x, y);
+  // With tracing the per-triangle sources follow the undropped lists; the level model settles its own street pieces.
+  const sealDecks = !input.settle && underDeckQuads.size > 0, onDeck = (x: number, y: number) => surface.deckWeight(x, y) > 0;
+  if (sealDecks && !tracing) { dropCliffs(built, noted); dropSlots(built, noted, lowUnderDeck, onDeck); }
+  dropCoveredLand(built, underDeckQuads, lowUnderDeck);
+  // The pieces a street only partly covers come back under its edge, or the sky shows along it (underDeckSeal.ts).
+  if (underDeckQuads.size > 0) sealUnderDeck(built, wholeLand, noted, lowUnderDeck);
+  if (sealDecks && !tracing && lod === 0) runOn(built, ways, inCell, noted, lowUnderDeck);
   if (slope && lod === 0 && !input.bakedSurface) paveOffBanks(built, slope, ways.map(w => w.points));
   // Open ground settled under the surfaces over it (levels/settle.ts), before the skirts so they close what it opens.
   // Not with tracing (the per-triangle sources follow the unsplit lists), nor on a baked surface (one partition already).

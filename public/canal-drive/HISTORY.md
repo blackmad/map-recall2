@@ -1,5 +1,41 @@
 # Canal Recall — what is built
 
+## A terrace with shared bands shares its storey lines (2026-12-19)
+
+- David on the What's New "after" (note 85ec8220): "are the lines supposed to be continuous now? they don't seem to be".
+  The bands were on the run's lines, but in `?runDesign=houses` each house still multiplied the run's storey and ground
+  heights by its own factor (houseScaleFactor, 0.1-0.3 m steps), so the windows, sills and lintels stepped and the
+  bands broke round them. A house that takes run bands (no recipe, no row series, `?runBands` on) now uses the run's
+  scales alone; `?runBands=0` gives back the per-house factor. Lintels still differ a little where houses keep their own
+  window design (5.8-6.1 m on the Nassaukade run). runDesign.test.ts pins both.
+## Whole paths under the decks at the Westerdokskade (2026-12-19)
+
+- David's ride on build 32fb98d ("path still looks broken", "even worse here", "bad underneath"). These flaws are older than the
+  floors of PR 449: drawn without any floor, the same slits, floating pieces and draped paving show.
+- **Slits:** `dropCoveredLand` drops every 1 m piece of land a street touches under a raised deck, also the part the street does not
+  cover. `sealUnderDeck` (`underDeckSeal.ts`) puts that land back, tucked 6 cm under the street's edge. Land under a levelled
+  street is kept too.
+- **Draped paving and walls across paths:** street triangles hung from a deck's height to the ground. `dropCliffs` takes such a
+  cliff whole; taking only its tall triangles left a row of teeth in the sky at 4.85344,52.33773. `dropSlots` takes pieces left
+  in the slot between two decks.
+- **The path stopped at the deck** because BGT has only the deck's polygon there. `runOn` draws the cycle path and the road on,
+  as the panoramas show (b_20241211_1256_Track14_Sphere_00119, TMX7316010203-002924_pano_0001_000041).
+- The service road's floor runs on under the Houttuinen's deck (`BESIDE`, stage-under-rail.ts).
+- `npm run check:under-rail-edges` scans every levelled street for holes, open edges and steps. `check:rider-level` now fails
+  when a Westerdok ride misses a waypoint it can reach. westerdok-path did arrive; the count was read before the last step.
+  westerdok-turn's last two waypoints are out of reach from below, so it must reach two.
+
+## The tracks keep their level beside a levelled street (2026-12-19)
+
+- The floors under rail bridges (PR 449) lower the relief, and the tracks read that relief in three places: their levels, the
+  crossing ramps and the lift over the land. The metro by Amstel station (52.3478,4.9168) got steps of
+  0.27-0.51 m; the tracks at Muiderpoort station (52.36108,4.93172) dived up to 3.4 m to the street at the bridge's end.
+- `GroundSurface.floorDrop` says how far a floor lowers the land; the tracks stand on the land without it (`bedLand`,
+  railTracks.ts), while their banks and toes still reach the land as drawn. That land is
+  read off the drawn grid, as before the floors, so the joins at both stations measure what they did before PR 449.
+- `check:rail-joins` hid both: it printed 40 entries of each list at most, and a listed join could get worse unseen. It prints
+  all of them now, and fails when a listed join's step grows by more than 0.1 m. Pin `amstel-metro-beside-floors`.
+
 ## First-person street names: once in view, held on the street (2026-12-19)
 
 - David on Korte Prinsengracht (build 32fb98d): "why is this label here four times", and the labels were "stuttering/moving
@@ -36,7 +72,29 @@
 - db81c580 ("this ornament doesn't look great"): the dice rusticated plinth (cream courses under the ground-floor
   windows) read as a flight of steps. It is now never dice (`p: 0`); a recipe can still force it.
 - Pinned in facadeNoDiceLines.test.ts (one terrace one set of stripes; plinth never dice).
+## The tracks keep their level beside a levelled street (2026-12-19)
 
+- The floors under rail bridges (PR 449) lower the relief, and the tracks read that relief in three places: their levels, the
+  crossing ramps and the lift over the land. The metro by Amstel station (52.3478,4.9168) got steps of
+  0.27-0.51 m; the tracks at Muiderpoort station (52.36108,4.93172) dived up to 3.4 m to the street at the bridge's end.
+- `GroundSurface.floorDrop` says how far a floor lowers the land; the tracks stand on the land without it (`bedLand`,
+  railTracks.ts), while their banks and toes still reach the land as drawn. That land is
+  read off the drawn grid, as before the floors, so the joins at both stations measure what they did before PR 449.
+- `check:rail-joins` hid both: it printed 40 entries of each list at most, and a listed join could get worse unseen. It prints
+  all of them now, and fails when a listed join's step grows by more than 0.1 m. Pin `amstel-metro-beside-floors`.
+
+## Shops set in De Bogen's arches (2026-12-19)
+
+- David, Haarlemmer Houttuinen: "buildings not fitting in arches". BAG's units there were 3.45 m flat-roofed boxes 0.15 to
+  1.6 m in front of the viaduct, the dark vault over them. 49 road-side units now draw one glazed bay each
+  (`archUnits.ts`): brick on the viaduct's face 0.2 m out (the piers stand 0.4 m out), the opening with the vaults' own
+  rise (`archRise`), glass to the curve, doors in the middle, a low plinth, no fascia (panorama
+  recording_2025-07-03_04-36-25_01829); the unit's box steps back 0.6 m behind the face.
+- The bays' places are baked from the drawn vaults: `scripts/own-ground/build-arch-units.ts` (`--check` tells when the
+  arches moved). Each bay carries its whole brick arch, so it also covers the two stretches where the viaduct draws no
+  piers and one flat arch (about 150 m and 72 m long).
+- The glass is a fan from the opening's middle: the building mesh fades thin triangles, and a corner fan's slivers showed
+  as a dashed line. Pinned in archUnits.test.ts. Sheet: `artifacts/ground-sheet/arch-units-blind/` (`--set=arch`).
 ## Undersides for every raised projecting facade part (2026-12-19)
 
 - 6494c6aa (David 2026-12-18, Haarlemmerdijk: "why didn't we fix (systemically) the missing bottom of balconies?"):
