@@ -701,15 +701,34 @@ export function dryWayDeckProfile(w: WayDeckInput, dry: (x: number, y: number) =
   p.family = DRY_WAY_DECK;
   return p;
 }
-/** The stretches of a deck's span (metres along it) whose centre line has `below`: ground surveyed under the deck's own polygon. */
-export function passesUnder(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'deck'>, below: (x: number, y: number) => boolean): [number, number][] {
+/** A dry way deck this far (m) over the relief stands in the air: a street can pass under it (a ramp near the ground is its own road). */
+export const PASS_CLEAR_M = 2;
+/**
+ * The stretches of a dry way deck that stand clear of the ground with a street beneath (DeckProfile.under; station RAI, the
+ * Europaboulevard under the A10). `below`: the survey has a ground polygon under the deck's own polygon at a point, asked
+ * across the deck's width: where deck and street cross at a slant the street lies under the edge before the centre line
+ * reaches it (Ringweg-West 221205617: the cycle path there stayed on the deck, a hole below). A stretch runs on as far as
+ * the deck stays PASS_CLEAR_M over `ground`.
+ */
+export function passesUnder(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'h' | 'halfWidth' | 'deck' | 'voidEnds'>, ground: (x: number, y: number) => number, below: (x: number, y: number) => boolean): [number, number][] {
+  const n = p.s.length - 1, len = p.s[n] - p.s[0], v = p.voidEnds;
+  if (!(len > 0)) return [];
+  // The ends the surface lays the deck between (an end in the void takes the other's level), as dryDeckGrade.
+  let z0 = ground(p.x[0], p.y[0]), z1 = ground(p.x[n], p.y[n]);
+  if (v && v[0] !== v[1]) { if (v[0]) z0 = z1; else z1 = z0; }
   const out: [number, number][] = [];
-  for (let i = 0, open = false; i < p.s.length; i++) {
-    const on = p.s[i] >= p.deck[0] && p.s[i] <= p.deck[1] && below(p.x[i], p.y[i]);
-    if (on && open) out[out.length - 1][1] = p.s[i]; else if (on) out.push([p.s[i], p.s[i]]);
-    open = on;
+  let a = -1, street = false;
+  const close = (i: number) => { if (a >= 0 && street && p.s[i] > p.s[a]) out.push([p.s[a], p.s[i]]); a = -1; street = false; };
+  for (let i = 0; i <= n; i++) {
+    const z = z0 + (z1 - z0) * (p.s[i] - p.s[0]) / len + p.h[i];
+    if (p.s[i] < p.deck[0] || p.s[i] > p.deck[1] || !(z - ground(p.x[i], p.y[i]) >= PASS_CLEAR_M)) { close(i - 1); continue; }
+    if (a < 0) a = i;
+    if (street) continue;
+    const k = Math.max(0, i - 1), m = Math.min(n, i + 1), dx = p.x[m] - p.x[k], dy = p.y[m] - p.y[k], l = Math.hypot(dx, dy) || 1, w = p.halfWidth[i];
+    street = [0, -0.45, 0.45, -0.9, 0.9].some(f => below(p.x[i] - dy / l * f * w, p.y[i] + dx / l * f * w));
   }
-  return out.filter(([a, b]) => b > a);
+  close(n);
+  return out;
 }
 /**
  * A dry way deck's core half-width (lane bridge-gaps-2, 2026-11-09, issue #178): the OSM way's drawn half-width can

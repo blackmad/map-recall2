@@ -1277,7 +1277,7 @@ export class GroundStore {
         // Where the survey has ground under the deck's own polygon (a street, its pavement), that ground passes beneath it: it
         // climbed onto the deck, and a rider under it saw the sky where the street was (station RAI, Ringweg-Zuid 7370137).
         for (const p of dry) if (!p.registered) {
-          const under = passesUnder(p, (x, y) => idx.onDeck(x, y) && idx.onGround(x, y));
+          const under = passesUnder(p, this.deckGround, (x, y) => idx.onDeck(x, y) && idx.onGround(x, y));
           if (under.length) p.under = [...(p.under ?? []), ...under].sort((a, b) => a[0] - b[0]);
         }
         for (const p of dry) if (!p.registered) narrowDryDeck(p);
