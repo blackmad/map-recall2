@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { ARCH_UNIT, ARCH_UNIT_HEX, archUnitIds, archUnitOf, archUnitRing, archUnitShape, archUnitTris, type ArchUnitRow } from './archUnits.ts';
+import { ARCH_UNIT, ARCH_UNIT_HEX, archUnitIds, archUnitOf, archUnitRing, archUnitShape, archUnitTris, nameLines, type ArchUnitRow } from './archUnits.ts';
 import { PIER } from './ownGround/railBridge.ts';
 
 const rows = archUnitIds().map(id => [id, archUnitOf(id)!] as const);
@@ -32,4 +32,21 @@ test('regression: De Bogen\'s shops stand in their arches (David 2026-12-19, "bu
 test('arch unit: the box steps back behind the viaduct\'s face, its back wall stays', () => {
   const r: ArchUnitRow = { a: [0, 0], b: [6, 0], left: null, right: 0.5, proudM: 0.4 };
   assert.deepEqual(archUnitRing(r, [[0, -0.4], [6, -0.4], [6, 9], [0, 9]]).map(p => p.map(v => +v.toFixed(6) + 0)), [[0, 0.6], [6, 0.6], [6, 9], [0, 9]]);
+});
+
+test('arch unit: the shop\'s name stands on clear glass inside the arch', () => {
+  assert.deepEqual(nameLines('ZANGSTUDIO ROEL BAKKUM'), ['ZANGSTUDIO', 'ROEL BAKKUM']);
+  assert.deepEqual([nameLines('KEEN FOLK'), nameLines('AMSTELHOVENIERS'), nameLines(' ')], [['KEEN FOLK'], ['AMSTELHOVENIERS'], []]);
+  for (const [id, r] of rows) for (const name of ['RCLM', 'AMSTELHOVENIERS', 'ZANGSTUDIO ROEL BAKKUM', 'VERY GOODS STUDIO']) {
+    const { len, half, spring, rise } = archUnitShape(r), tris = archUnitTris({ ...r, name, letters: 7 }), letters = tris.filter(t => t.layer === 7).flatMap(t => t.p.map(p => [along(r, p) - len / 2, p[2]]));
+    assert.ok(letters.length, `${id}: ${name} is drawn`);
+    const z0 = Math.min(...letters.map(p => p[1])), z1 = Math.max(...letters.map(p => p[1]));
+    assert.ok(z0 > ARCH_UNIT.transomM && z1 - z0 >= 0.24, `${id}: ${name} ${z0.toFixed(2)} to ${z1.toFixed(2)} m`);
+    for (const [x, z] of letters) assert.ok((x / half) ** 2 + (Math.max(0, z - spring) / rise) ** 2 < 1, `${id}: ${name} inside the arch`);
+    // Each letter's texture stands upright and reads left to right.
+    for (const t of tris) if (t.layer === 7) for (const i of [0, 1, 2]) for (const j of [0, 1, 2]) { const dx = along(r, t.p[j]) - along(r, t.p[i]), dz = t.p[j][2] - t.p[i][2]; if (dx > 0.01) assert.ok(t.uv![j][0] > t.uv![i][0], `${id}: mirrored`); if (dz > 0.01) assert.ok(t.uv![j][1] > t.uv![i][1], `${id}: upside down`); }
+    // No mullion behind the letters.
+    for (const t of tris) if (t.hex === ARCH_UNIT_HEX.frame) { const p = t.p.map(q => [Math.abs(along(r, q) - len / 2), q[2]]), x = Math.max(...p.map(q => q[0])); if (x - Math.min(...p.map(q => q[0])) < 0.1 && x < half * 0.8) assert.ok(Math.max(...p.map(q => q[1])) < z0 || Math.min(...p.map(q => q[1])) > z1, `${id}: a bar crosses ${name}`); }
+  }
+  assert.equal([rows[0][1], { ...rows[0][1], name: 'RCLM' }].some(r => archUnitTris(r).some(t => t.layer !== undefined)), false, 'no name or no letter layer, no letters');
 });

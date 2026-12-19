@@ -113,6 +113,11 @@ Free for Antigravity:
 - 31 of the 80 registered units keep their boxes: the rows on the viaduct's north side and between the tracks (14 m units
   over 7 m arches) and the five wide western ones (12 to 18 m: 12171512, 12173025, 12173027, 12173028, 12173127). They need
   one front per arch, not one per unit. Tussen de Bogen is among them; the Oostertoegang has no registered unit.
+- 26 of the 49 fronts have no shop in our data, so no name, and none has an interior. Tenants move: the 2022 photo shows Het Ei van
+  Ubachs where the data has Unrobe (4.88731,52.38377). The photos
+  show small varied decals low on the side panes; ours are one large white face on a band over the doors, with a bar the photos lack.
+- railBridge.ts places no piers on the Houttuinen side for about 150 m and 72 m west of 4.8866 and draws one flat arch over
+  each; the bays hide it except at the western units.
 - The 49 fronts carry no shop name or interior (the photos show lettering on the glass): letter the glass from the POI.
 - West of the road through the viaduct (4.8850,52.3850) the five wide units are brick boxes with house windows; the photos show square
   concrete frames with glass and shutters, and stepped beams under the deck. The one brick arch just west of the road is not drawn.

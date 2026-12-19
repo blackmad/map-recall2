@@ -3,6 +3,55 @@
   "notes": [
     {
       "date": "2026-12-20",
+      "title": "Names on the shops under De Bogen",
+      "text": "The shops in the railway arches on the Haarlemmer Houttuinen now have their names on the glass above the doors, for the 23 shops we know.",
+      "where": [
+        4.887223,
+        52.383691
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-20/arch-names-unrobe-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-20/arch-names-unrobe-after.png",
+            "target": [
+              0.08,
+              0.2,
+              0.92,
+              0.25
+            ]
+          },
+          "alt": "Shops in the arches of De Bogen with plain glass",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-20/arch-names-unrobe-after.png",
+          "alt": "The same shops with the names Very Goods Studio, Unrobe and Studio W A T on the glass",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-20/arch-names-zang-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-20/arch-names-zang-after.png",
+            "target": [
+              0.33,
+              0.25,
+              0.35,
+              0.25
+            ]
+          },
+          "alt": "An arch with plain glass",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-20/arch-names-zang-after.png",
+          "alt": "The same arch with the name Zangstudio Roel Bakkum",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
       "title": "The road through Tussen de Bogen is clear",
       "text": "Brick pillars stood in the road that passes under the railway at Tussen de Bogen. They are gone, and the bridge over that road is now a flat concrete beam, as in the street photos. The row of brick arches starts just beside it.",
       "where": [

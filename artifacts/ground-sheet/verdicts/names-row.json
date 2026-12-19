@@ -1,0 +1,18 @@
+{
+ "pair": "names-row",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/names/sheet2",
+ "n": 3,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "THERMIEQ reads cleanly and gives the row some shop life; small difference, nearest arch is blank in both and far names are too tiny to read",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "eedabeef29ebb8c2752a1e6cdbb78fd10ea2304e",
+   "after": "2bd8b99496c279ffe4516b8907a3eea0c142c000"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/names/answer2.txt"
+}
