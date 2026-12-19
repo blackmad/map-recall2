@@ -100,6 +100,12 @@ windows. Not started; ground work has the week's budget.
 - The 12 ways in `stage-under-rail.ts` EXCLUDED have the track itself under 2.5 m up: check their rail levels.
 - Tussen de Bogen (4.8889,52.3829; David at 0.74 km: "this part is weird"): blank boxes in front of the arches and a blue strip in a
   sunken channel. Not looked into. The boxes may be the arch buildings (lane/arch-units-20261219, PR 458).
+- Railings that still close in at an end (`npm run check:rail-folds`, 203 bridges): most of those looked at are decks that narrow over
+  the water, where the railing follows the drawn edge. Largest: BRU5034 (5.04203,52.30637, 1.5 m), BRU1936 (4.83482,52.38494), BRU0274
+  (4.91442,52.37109), BRU0307 (4.84649,52.34235). The deck's own outline would have to run straight there.
+  The footway at BRU2210 (4.90758,52.37557, way 1512307767) bends right at its deck's end, so its railing, which now reaches the end over
+  the water, clips the mapped line for 1 m. Two footprint decks got a fold they did not have before the 2026-12-19 fix: 5.01249,52.31211
+  (1.2 m and 0.5 m, at both corners of one end) and 4.90621,52.40329 (0.5 m).
 - `npm run check:deck-sky` still finds sky at Westerdokskade (253 rays near local -638,1409), Muiderpoort (91 near 2093,-1050) and metro
   Amstel (1). Cause not checked. Likely the outline running on past the bridge way's end, where the track has no slab.
 - Haarlemmer Houttuinen west abutment (4.8892,52.3825): the concrete wall stands alone; the photo shows it running on along the ramp.

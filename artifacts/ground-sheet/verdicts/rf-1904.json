@@ -1,0 +1,18 @@
+{
+ "pair": "rf-1904",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/railblind/sheet",
+ "n": 2,
+ "outcome": "tie",
+ "why": "tie",
+ "reason": "both panels look identical: continuous grey railings on both sides, open red cycle path and footway, no visible difference at either end",
+ "valid": false,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "90e165f3b587b0c92252c264885f81cbfd7a01ba",
+   "after": "b082190d3742bb9e76cf49f6640059bf34f335b6"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/railblind/answer.txt"
+}

@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Railings no longer fold in across the path (2026-12-19)
+
+- David on the Geert Geertsenbrug: "why does the gate still fold in here?" The survey cuts the deck's end at a slant. The stations
+  past one side's corner lie on the end's own edge, so that side's railing ran round the end and across the path.
+- `flatSides` (decks.ts) finds each side's corners, and the railing stops there. The strip that carries a deck on to the bank is squared
+  off first, so it is as wide as the deck; the water's cut-out under it (`flatDeckAprons`) follows the same shape.
+- On decks with a surveyed height the edge steps in from the outline to the road's width at the bank, by up to 1.9 m. `railRuns` ends
+  the railing where that step begins, within its last 3 m and only where the deck's middle is off the water.
+- `npm run check:rail-folds` is a census of railing ends over the city: 378 bridges with a folding end before, 203 after. On footprint
+  decks, the Geert Geertsenbrug's kind: 71 before, 9 after. Pinned in railEnds.test.ts (that bridge and three others).
 ## Viaduct pillars keep out of the streets under them (2026-12-19)
 
 - Ganzenhoef: a pillar of the metro viaduct stood in the Strandvlietpad's cycle path. The pier test looked at the deck's two edges

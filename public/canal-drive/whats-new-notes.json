@@ -73,14 +73,124 @@
       "date": "2026-12-19",
       "title": "Underpasses open across the whole city",
       "text": "At station RAI the street under the A10 is back; you looked through a hole in it at the sky. The Oostertoegang by Centraal is a steel bridge on brick piers now, with nothing standing in the road. Outside the ring, paths run level under the viaducts too, as by the ArenA.",
-      "where": [4.8903, 52.33646],
+      "where": [
+        4.8903,
+        52.33646
+      ],
       "images": [
-        {"src": "whats-new/2026-12-19/rai-street-before.png", "guard": {"after": "whats-new/2026-12-19/rai-street-after.png"}, "alt": "Riding to the A10 at station RAI: the street ends at a ledge at deck height, with a piece of sky in the ground", "caption": "Before"},
-        {"src": "whats-new/2026-12-19/rai-street-after.png", "alt": "The same spot: the street runs on between the columns under the A10", "caption": "After"},
-        {"src": "whats-new/2026-12-19/oostertoegang-before.png", "guard": {"after": "whats-new/2026-12-19/oostertoegang-after.png", "target": [0.28, 0.15, 0.6, 0.42]}, "alt": "The Oostertoegang by Centraal: cut-off brick arches and dark slabs stand across the road and cycle path", "caption": "Before"},
-        {"src": "whats-new/2026-12-19/oostertoegang-after.png", "alt": "The same spot: an open road under steel decks on brick piers", "caption": "After"},
-        {"src": "whats-new/2026-12-19/bijlmer-underpass-before.png", "guard": {"after": "whats-new/2026-12-19/bijlmer-underpass-after.png"}, "alt": "The cycle path by the ArenA under the tracks, torn and heaved, with paving and a wall block across it", "caption": "Before"},
-        {"src": "whats-new/2026-12-19/bijlmer-underpass-after.png", "alt": "The same path, level and straight beside a concrete wall", "caption": "After"}
+        {
+          "src": "whats-new/2026-12-19/rai-street-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-19/rai-street-after.png"
+          },
+          "alt": "Riding to the A10 at station RAI: the street ends at a ledge at deck height, with a piece of sky in the ground",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-19/rai-street-after.png",
+          "alt": "The same spot: the street runs on between the columns under the A10",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-19/oostertoegang-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-19/oostertoegang-after.png",
+            "target": [
+              0.28,
+              0.15,
+              0.6,
+              0.42
+            ]
+          },
+          "alt": "The Oostertoegang by Centraal: cut-off brick arches and dark slabs stand across the road and cycle path",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-19/oostertoegang-after.png",
+          "alt": "The same spot: an open road under steel decks on brick piers",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-19/bijlmer-underpass-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-19/bijlmer-underpass-after.png"
+          },
+          "alt": "The cycle path by the ArenA under the tracks, torn and heaved, with paving and a wall block across it",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-19/bijlmer-underpass-after.png",
+          "alt": "The same path, level and straight beside a concrete wall",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Bridge railings no longer fold across the path",
+      "text": "On many bridges the railing turned in at one end, like a gate swinging shut. That happened where a bridge is cut off at a slant or narrows at the bank. The railings now stop at the edge of the bridge.",
+      "where": [
+        4.84969,
+        52.3741
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-19/rails-geertsenbrug-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-19/rails-geertsenbrug-after.png",
+            "target": [
+              0.512,
+              0.445,
+              0.035,
+              0.033
+            ]
+          },
+          "alt": "The Geert Geertsenbrug from the park: at the far end the right-hand railing turns in across the path",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-19/rails-geertsenbrug-after.png",
+          "alt": "The same bridge: both railings run straight to the bank",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-19/rails-drawbridge-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-19/rails-drawbridge-after.png",
+            "target": [
+              0.58,
+              0.5,
+              0.14,
+              0.25
+            ]
+          },
+          "alt": "A drawbridge on Prinseneiland whose white railing zigzags into the road at the near end",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-19/rails-drawbridge-after.png",
+          "alt": "The same drawbridge: the railing runs straight along the deck",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-19/rails-vondelpark-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-19/rails-vondelpark-after.png",
+            "target": [
+              0.4,
+              0.46,
+              0.1,
+              0.08
+            ]
+          },
+          "alt": "A Vondelpark footbridge with its left railing bent across the path at the far end",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-19/rails-vondelpark-after.png",
+          "alt": "The same footbridge with straight railings on both sides",
+          "caption": "After"
+        }
       ]
     },
     {

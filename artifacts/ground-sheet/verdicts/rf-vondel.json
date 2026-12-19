@@ -1,0 +1,18 @@
+{
+ "pair": "rf-vondel",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/railblind/sheet",
+ "n": 4,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "panel 1's left railing bends inward across the path at the far end; panel 2's railings run straight both sides, open like the photo",
+ "valid": false,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "629b16e2431afd60e9816e413f4c4042f5968767",
+   "after": "483c3697fa8b2f9e934da05c702de36ae8b72ca0"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/railblind/answer.txt"
+}
