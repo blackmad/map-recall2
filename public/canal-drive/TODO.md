@@ -325,6 +325,23 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
 
 ## Reported issues, lanes 1–5 and P.C. Hooftstraat: what is left (P1, 2026-12-17) — triage `docs/handoffs/feedback-triage-20261217.md`
 
+Feedback of 2026-12-18 evening (34 notes, build fa3b91d; triage `/mnt/project-files/reported-issues/feedback-20261219-triage.md`,
+the shop notes went to the live-retail lane, the bridge and sinking building to the ground lane). Building notes still
+open, each checked again on main 32fb98d6e (in-game frames at the note poses, `scripts/feedback/pose-raycast.mjs`):
+- **See-through slots beside shop bays (75698eb8, 8caeed2e, Haarlemmerdijk; David: "look systemically").** Between
+  L'Origine (Haarlemmerdijk 39, house-spec model spec-0363100012167804) and no. 41 a slot shows the shop room and a pale
+  wall; between Kinki and Sleutelkoning a whole bay is open onto the next street. Both still show on main. A census
+  is needed: shop bays whose room/back is missing, and pui frames narrower than their wall with no pier filling the rest.
+- **House-spec fronts on Haarlemmerdijk 13-45:** afa819d5 "weird imposing windows" (tall dark glass on no. 41,
+  spec-0363100012177663); 022a833a texture flicker above Evenstars (spec balcony vs wall). The front records do not
+  feed `facadeStyle` yet, so the same houses still take postwar facade extras from a grey wall prior (HISTORY 9d56fb6a).
+- **Da Costabuurt block faces (face-nassau-145-152):** db81c580 stoop ornament looks poor; 85ec8220 the white brick
+  bands do not line up from house to house along the block; bf9e3654 balcony supports too narrow, landing on the white
+  brick.
+- fc2db7f2 a black diagonal line on the Hendrix corner (52.37075, 4.86859; raycast finds no landmark there, so a city chunk).
+- 6fac7be6 a seam where two building styles meet (52.37608, 4.84809, block model hoofdweg-458-576-105724).
+- ef179f82 a windowless building beside Domino's (Jan Evertsenstraat, 52.37293, 4.84945).
+
 All 191 open notes are triaged by screenshot (lane per note, what is visible, lat/lng). Round 1 landed (HISTORY
 "Reported issues round 1"); left, by lane:
 - **Shop data (publish, integrator).** `node --import tsx scripts/retail-ground/stage-shop-fixes.ts` writes the staged
