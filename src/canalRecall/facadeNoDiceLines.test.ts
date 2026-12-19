@@ -159,3 +159,32 @@ test('raised projecting parts get an underside (feedback 6494c6aa)', async () =>
   const full = new ExtraSink(9); full.undersideBase = 0; assert.ok(full.box(f, 1, 3, 0, 1.1, 3.8, 4, '#ffffff'), 'a tight budget keeps the box without its bottom');
   assert.equal(down(full), 0);
 });
+
+// Named regression, feedback 85ec8220 (David 2026-12-18, Nassaukade in the Da Costabuurt, wall run ka8sne of 1902:
+// "do all the buildings on this block really not line up consistently with the white stripes?"): each house rolled its
+// own string courses and floor cornices and fitted them to its own storey pitch, and a full budget dropped them on some.
+// A run member now rolls bands on the run, dresses them first, and draws them at the run's floor lines.
+test('one terrace, one set of stripes (Nassaukade, feedback 85ec8220)', () => {
+  const zs = (c: ExtraContext) => {
+    const s = new ExtraSink(EXTRA_BUDGET.building); const out: number[] = [];
+    const prev = extraUsage.built;
+    try { extraUsage.built = (id, _g, tris) => { if (id === 'string-courses' || id === 'floor-cornices') out.push(...tris.map(t => +Math.min(t.p[0][2], t.p[1][2], t.p[2][2]).toFixed(2))); }; buildingWallExtras([c], s); }
+    finally { extraUsage.built = prev; }
+    return [...new Set(out)].sort((a, b) => a - b);
+  };
+  const bandRun = { seed: 'run:test-terrace', groundM: 3.4, storeyM: 3.07 };
+  let drew = 0;
+  for (let i = 0; i < 40; i++) {
+    const a = wall(`NL.IMBAG.Pand.terraceA${i}`, 'front', 'c19', { top: 14.4, layout: { bays: 3, bayWidthM: 2, groundM: 3.3, storeys: 4, storeyM: 2.75, doorBays: [0] }, bandRun });
+    const b = wall(`NL.IMBAG.Pand.terraceB${i}`, 'front', 'c19', { top: 17.6, layout: { bays: 3, bayWidthM: 2, groundM: 3.5, storeys: 4, storeyM: 3.5, doorBays: [0] }, bandRun });
+    const za = zs(a), zb = zs(b);
+    assert.equal(za.length > 0, zb.length > 0, `${i}: both members draw the run's bands or neither`);
+    if (za.length) { drew++; assert.deepEqual(za.filter(z => z < 14), zb.filter(z => z < 14), `${i}: the stripes meet at the party wall`); }
+  }
+  assert.ok(drew > 0, 'the run rolled bands');
+});
+
+test('the rusticated plinth is never dice (Nassaukade, feedback db81c580)', () => {
+  for (let i = 0; i < 300; i++) assert.ok(!used([wall(`NL.IMBAG.Pand.nassau${i}`, 'front', 'c19')]).includes('rusticated-plinth'));
+  assert.ok(used([wall('NL.IMBAG.Pand.nassau0', 'front', 'c19', { registerForce: ['rusticated-plinth'] })]).includes('rusticated-plinth'), 'a stated plinth draws');
+});

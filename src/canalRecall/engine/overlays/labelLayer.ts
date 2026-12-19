@@ -152,6 +152,8 @@ export class LabelLayer {
   private _fpsCaps: FpsLabelCaps | null = null;
   /** Street and water candidates with the first-person reach, one copy per candidate while the caps hold. */
   private fpsLines = new WeakMap<LabelCandidate, LabelCandidate>();
+  /** First person: where each street/water name's centre stood (world, local metres), so it stays there (holdAt). */
+  private readonly fpsHold = new Map<string, Vec2>();
   /** Calm frame (#161 lever 3, `?labelCalm=1`): at most six POI names, corridor first, none in the top third, shops within 150 m. */
   calm = labelCalmFlag();
   /** Line labels try only centres that can land on screen (ownMap/labels.ts; `?labelClipTries=0` off, lane R3-F #241). */
@@ -474,7 +476,8 @@ export class LabelLayer {
         } else if (c.kind === 'street' || c.kind === 'water') {
           let capped = this.fpsLines.get(c);
           if (!capped) { capped = { ...c, maxDepth: caps.lineDepthM }; this.fpsLines.set(c, capped); }
-          seen.delete(c); seen.add(capped);
+          const hold = fpsHoldOn() ? this.fpsHold.get(c.id) : undefined;
+          seen.delete(c); seen.add(hold ? { ...capped, holdAt: hold } : capped);
         }
       }
       pois.sort((a, b) => a.d - b.d || (a.c.id < b.c.id ? -1 : a.c.id > b.c.id ? 1 : 0));
@@ -484,7 +487,10 @@ export class LabelLayer {
     for (const points of this.extra.values()) for (const p of points) seen.add({ id: p.id, text: p.text, kind: p.kind, priority: 1e6 + p.priority, at: toLocal(p.lngLat[0], p.lngLat[1]), minZoom: p.minZoom ?? 0 });
     const options = {
       project, width: vp.width, height: vp.height, zoom,
-      advance: (ch: string, kind: LabelCandidate['kind']) => this.advance(ch, kind), fontSize, maxDepth: frame.distance * 4, repeatDistance: 260, clipTries: this.clipTries,
+      advance: (ch: string, kind: LabelCandidate['kind']) => this.advance(ch, kind), fontSize, maxDepth: frame.distance * 4,
+      // First person: a name once in view (feedback of 2026-12-19, Korte Prinsengracht drawn four times along one quay,
+      // street and canal). 260 px apart is a map's spacing; at eye level 45 m of quay spans the whole screen.
+      repeatDistance: this._fpsCaps && fpsHoldOn() ? Infinity : 260, clipTries: this.clipTries, centres: !!this._fpsCaps && fpsHoldOn(),
     };
     // Budgeted (aerial, or street-level with inline occlusion): a full placement is started, or a pending one
     // continued, in slices of `placeBudgetMs` while re-projecting previous winners smoothly in between.
@@ -639,6 +645,10 @@ export class LabelLayer {
       this.winners = next;
       this.stats.full++;
     } else this.stats.winnersOnly++;
+    if (this._fpsCaps && fpsHoldOn()) {
+      if (this.fpsHold.size > 400) this.fpsHold.clear();
+      for (const l of this.placed) if ((l.kind === 'street' || l.kind === 'water') && l.centreAt) this.fpsHold.set(l.id, l.centreAt);
+    }
     // The fade (#288): winners ease in, losers ease out where their anchors now project.
     if (this.fade) {
       const anchorOf = (l: PlacedLabel): Vec2 | null => l.anchors?.[1] ?? this.drawAt.get(l.id) ?? original.get(l.id)?.at ?? null;
@@ -653,6 +663,16 @@ export class LabelLayer {
     lap('paint');
     if (this.fade?.active) this.repaint?.();
   }
+}
+
+/**
+ * `?fpsHold=0` (or `window.__canalRecallFpsHold = false`) off: first-person street and water names are drawn once in
+ * view and stay on the world point they were first placed on (feedback of 2026-12-19, Korte Prinsengracht).
+ */
+export function fpsHoldOn(): boolean {
+  const g = globalThis as { __canalRecallFpsHold?: boolean; location?: { search?: string } };
+  if (typeof g.__canalRecallFpsHold === 'boolean') return g.__canalRecallFpsHold;
+  try { return new URLSearchParams(g.location?.search ?? '').get('fpsHold') !== '0'; } catch { return true; }
 }
 
 type PolicyTest = (ctx: LabelContext) => boolean;

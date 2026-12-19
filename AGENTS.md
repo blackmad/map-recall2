@@ -9,6 +9,9 @@ This repository is Ride Amsterdam (the 3D ride, `public/canal-drive/` plus
 2. [`docs/START-HERE-buildings.md`](docs/START-HERE-buildings.md), if you are
    adding or improving buildings: setup, the three kinds of building work,
    the acceptance bar, what you may edit, and how to hand work back.
+   Before modeling any building, also read
+   [`docs/MODELING-GUIDE-antigravity.md`](docs/MODELING-GUIDE-antigravity.md):
+   the fidelity floors and the mistakes that got earlier models rebuilt.
 3. [`docs/README.md`](docs/README.md): the index of living docs, plans and
    dated research.
 4. [`public/canal-drive/TODO.md`](public/canal-drive/TODO.md) for open work,
