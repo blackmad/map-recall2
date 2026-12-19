@@ -134,6 +134,7 @@ export const WESTERDOK_RIDE_PLACES: readonly (PinnedPlace & { heading: number })
   { id: 'ride-003', at: [4.89025, 52.38215], heading: -138, source: 'Westerdokskade, 0.03 km, toward the Eenhoornsluis: "path still looks broken"' },
   { id: 'ride-007', at: [4.89014, 52.38203], heading: 40, source: 'Westerdokskade, 0.07 km, looking back: "even worse here"' },
   { id: 'ride-030', at: [4.8892, 52.38243], heading: -60, source: 'Haarlemmer Houttuinen, 0.30 km: "bad underneath"' },
+  { id: 'ride-074', at: [4.8889, 52.3829], heading: -60, source: 'Tussen de Bogen, 0.74 km: "this part is weird"' },
 ];
 
 /**

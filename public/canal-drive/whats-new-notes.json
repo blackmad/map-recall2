@@ -3,6 +3,15 @@
   "notes": [
     {
       "date": "2026-12-19",
+      "title": "Railway viaducts have a ceiling",
+      "text": "Ride under a railway bridge and you now see the underside of the deck instead of the sky between the tracks. By the Westerdok the road bridge next to it is closed underneath too, on columns along the quay, and the walls beside the path are concrete, as in real life.",
+      "where": [
+        4.8905,
+        52.38238
+      ]
+    },
+    {
+      "date": "2026-12-19",
       "title": "Shops you reported now show the right business",
       "text": "Eleven shops from riders' notes now show the business that's really there, including Fest, Dubble, Aldi with its logo, Ekoplaza on its own corner, Gideon Italiaander in red and Kringloop West. Lingerie shops get their own look, and Gays & Gadgets gets the same leather pride room as Mister B. Bikes parked outside shops no longer overlap and have rounder wheels.",
       "where": [
@@ -69,7 +78,9 @@
       "images": [
         {
           "src": "whats-new/2026-12-19/nassaukade-stripes-before.jpg",
-          "guard": { "after": "whats-new/2026-12-19/nassaukade-stripes-after-v2.jpg" },
+          "guard": {
+            "after": "whats-new/2026-12-19/nassaukade-stripes-after-v2.jpg"
+          },
           "alt": "Nassaukade terrace with bands at different heights and stucco steps",
           "caption": "Before"
         },

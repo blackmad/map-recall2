@@ -31,6 +31,7 @@ import { emptyMesh, vertex, vertexNormals, type MeshArrays } from './drape.js';
 import { ABUTMENT_M, levelAt, RAIL_GRADE, type WayLevel } from './railProfile.js';
 import { inSpan, type RailSpan } from './railSpans.js';
 import { isMasonryViaduct, railBridgeMesh, type RailBridgeStats, type RailDeckStation, type UnderKind } from './railBridge.js';
+import { railDeckFill } from './railDecks.js';
 import type { HeightFn, Vec2 } from './surface.js';
 
 export const RAIL_VERSION = 1 as const;
@@ -222,7 +223,11 @@ export function yardReach(gap: number): number | null {
 }
 
 export interface RailMeshes { ballast: MeshArrays; track: MeshArrays; slab: MeshArrays; /** Piers, girders and railings under and beside the bridge decks (railBridge.ts; empty without `under`). */ structure: MeshArrays; stats: RailBuildStats }
-export interface RailBuildStats { /** Bridge runs split where their pieces change structural style (railBridge.ts MasonryViaductBox.archMaxX). */ styleSplits?: number; ways: number; metres: number; bridgeMetres: number; levelCrossingMetres: number; byKind: Record<string, number>; /** Bridge metres drawn on the relief without a slab (railProfile.ts `plain`: no approach places the deck). */ plainBridgeMetres?: number; /** Metres on a slab off a bridge (the envelope lifted the track over RAISED_M). */ raisedMetres?: number; /** railProfile.ts stats. */ profile?: import('./railProfile.js').RailProfileStats; /** platformMeshes stats. */ platforms?: PlatformBuildStats; /** railBridge.ts stats, summed over the runs. */ structure?: RailBridgeStats; /** railSpans.ts: deck spans over streets on tracks off the bridges, their own metres. */ spans?: number; spanMetres?: number; /** groundCell.ts: the deck spans whose street crossing is the cell's own: where, the street's clearance under the floor, the span's length. */ spanList?: { at: Vec2; clear: number; length: number }[] }
+export interface RailBuildStats {
+  /** The decks' closed area between the slabs and their outline's own edge (railDecks.ts). */
+  deckFillM2?: number;
+  deckEdgeM?: number;
+ /** Bridge runs split where their pieces change structural style (railBridge.ts MasonryViaductBox.archMaxX). */ styleSplits?: number; ways: number; metres: number; bridgeMetres: number; levelCrossingMetres: number; byKind: Record<string, number>; /** Bridge metres drawn on the relief without a slab (railProfile.ts `plain`: no approach places the deck). */ plainBridgeMetres?: number; /** Metres on a slab off a bridge (the envelope lifted the track over RAISED_M). */ raisedMetres?: number; /** railProfile.ts stats. */ profile?: import('./railProfile.js').RailProfileStats; /** platformMeshes stats. */ platforms?: PlatformBuildStats; /** railBridge.ts stats, summed over the runs. */ structure?: RailBridgeStats; /** railSpans.ts: deck spans over streets on tracks off the bridges, their own metres. */ spans?: number; spanMetres?: number; /** groundCell.ts: the deck spans whose street crossing is the cell's own: where, the street's clearance under the floor, the span's length. */ spanList?: { at: Vec2; clear: number; length: number }[] }
 
 export interface RailBuildInput {
   ways: readonly RailWay[];
@@ -291,7 +296,7 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
   const ballast = emptyMesh(), track = emptyMesh(), slab = emptyMesh(true), structure = emptyMesh(true);
   const stats: RailBuildStats = { ways: 0, metres: 0, bridgeMetres: 0, levelCrossingMetres: 0, byKind: {} };
   const drawRails = input.rails !== false && !input.far;
-  const segs = railSegIndex(input.ways);
+  const segs = railSegIndex(input.ways), deckRuns: RailDeckStation[][] = [];
   for (let wi = 0; wi < input.ways.length; wi++) {
     const way = input.ways[wi];
     const coarse = densifyEven(way.points, input.far ? RAIL_STEP_M.far : input.legacy ? RAIL_STEP_V1_M : RAIL_STEP_M.fine);
@@ -495,6 +500,7 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
         const [nx, ny, k] = normals[i], st = top(i) - S.topLift, lr = needed(i) ? bedReach[i][0] : reach(i, 1), rr = needed(i) ? bedReach[i][1] : reach(i, -1);
         deck.push({ p: pts[i], n: [nx, ny], k, s: along[i], top: st, soffit: st - S.slabDepth, left: lr == null ? S.slabHalf : lr + RAIL_MERGE.overlap, right: rr == null ? S.slabHalf : rr + RAIL_MERGE.overlap, sharedL: lr != null, sharedR: rr != null });
       }
+      deckRuns.push(deck);
       const style = pieceStyle(from);
       const b = railBridgeMesh({ stations: deck, own: runOwn, ground: input.height, under, far: !!input.far, style });
       if (b.stats.runs) {
@@ -548,11 +554,13 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
       if (sa.length && sb.length) {
         quad(slab, sa[0], sa[1], sb[1], sb[0]); // left side (faces +normal)
         quad(slab, sa[3], sa[2], sb[2], sb[3]); // right side
-        quad(slab, sa[4], sa[5], sb[5], sb[4]); // soffit (faces down)
+        quad(slab, sa[4], sb[4], sb[5], sa[5]); // soffit: wound to face down (until 2026-12-19 it faced up, and from below the sky showed through every slab)
         quad(slab, sa[7], sb[7], sb[6], sa[6]); // top
       }
     }
   }
+  // The decks closed between the tracks' slabs, out to the surveyed outline (railDecks.ts).
+  if (deckRuns.length && !input.legacy) { const f = railDeckFill(deckRuns, input.inCell, !!input.far); appendMesh(structure, f.mesh); if (f.areaM2) { stats.deckFillM2 = Math.round(f.areaM2); stats.deckEdgeM = Math.round(f.edgeM); } }
   return { ballast, track, slab, structure, stats };
 }
 

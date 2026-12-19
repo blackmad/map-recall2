@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Rail viaducts are closed underneath (2026-12-19)
+
+- David under the Westerdokskade viaduct: "still seeing through to the sky". Every rail slab's underside was wound to face up, and the
+  deck material is one-sided, so from below each slab was open, everywhere in the city. It faces down now (railTracks.ts).
+- Between the slabs the deck is closed out to the survey's outline (`railDecks.ts`; `railDeckRings.json`, BGT overbruggingsdeel,
+  `build-rail-decks.ts`). Decks with separate outlines keep their gap.
+- The Haarlemmer Houttuinen's road deck (BRU0095) was cut to the water by the skewed-arch rule: a dark wedge, an open deck end and brick
+  walls. A dry overpass is one flat deck now, concrete, on columns along the quays. The Westerdokskade's bank wall is concrete (panoramas)
+  and meets the road deck's abutment; the pale strip between them is gone.
+- `npm run check:deck-sky`: rays straight up from rider height, before and after: Westerdokskade 13045 -> 253, De Bogen 11528 -> 0,
+  Planciusstraat 9160 -> 0, Muiderpoort 5997 -> 91, metro Amstel 2541 -> 1, the Houttuinen's road deck 2938 -> 0.
+
 ## A terrace with shared bands shares its storey lines (2026-12-19)
 
 - David on the What's New "after" (note 85ec8220): "are the lines supposed to be continuous now? they don't seem to be".
