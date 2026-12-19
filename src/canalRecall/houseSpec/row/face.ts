@@ -53,12 +53,14 @@ export function faceFronts(face: BlockFaceIntent, pandId: string, spec: HouseSpe
   const limits = (h.rhythm as { schemaLimits?: string[] } | undefined)?.schemaLimits ?? [];
   return fronts.map((f, i) => {
     const e = eaves.find(x => x.front === f.id) ?? (fronts.length === 1 ? eaves[0] : undefined);
-    const shop = f.shopfront as Record<string, any> | undefined;
+    // PR 442 (no business baked into block-face models) turned stated shopfronts into retail slots: the slot's `paint`
+    // is the stated pui colour the row still reads as shopPaint.
+    const shop = (f.shopfront ?? f.retailSlot) as Record<string, any> | undefined;
     const use = hf.groundFloor?.use;
     const ground: RowGround = {
       use: shop ? (use === 'cafe' || use === 'restaurant' ? use : 'shop') : use === 'dwelling' ? 'dwelling' : 'other',
       ...(shop?.residentialDoor?.side ? { doorSide: shop.residentialDoor.side } : {}),
-      ...(shop?.colour ? { shopPaint: String(shop.colour) } : {}),
+      ...(shop?.colour ?? shop?.paint ? { shopPaint: String(shop?.colour ?? shop?.paint) } : {}),
       ...(f.basement ? { basement: f.basement === 'none' ? 'none' : 'souterrain' } : {}),
     };
     const out: FaceFront = {

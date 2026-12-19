@@ -34,6 +34,8 @@ export type GoodsRead = 'grocery' | 'drugstore' | 'wine' | 'snack' | 'burger' | 
  *  on, `y0`/`y1` its band in metres over the pavement (clamped to the glass), `cover` its share of the pane's width. */
 export type ChainVinyl = {
   kind: VinylKind; hex: string; ink: string; panes: readonly number[]; y0: number; y1: number; cover: number;
+  /** `?vinylWords` (note 98e76cf2): the game letters `text` across the sheet in `ink`; absent, the plain sheet. */
+  words?: true;
   /** What it shows: the chain's mark (Kruidvat's ring), a price poster, the word, a sticker tile. */
   mark: 'ring' | 'price' | 'word' | 'tile' | 'photo' | 'plain';
   text?: string;
@@ -126,8 +128,8 @@ export const CHAIN_FRONTS: Readonly<Record<string, ChainFrontStyle>> = {
     glazing: { riserM: 0.32, riserHex: '#18181a', panes: 4, transom: false },
     door: { kind: 'swing', side: 'start', widthM: 0.95 },
     vinyl: [
-      { kind: 'poster', hex: '#d7262e', ink: W, panes: [0], y0: 1.05, y1: 1.75, cover: 0.7, mark: 'price', text: 'ACTIE' },
-      { kind: 'sticker', hex: W, ink: '#d7262e', panes: [2], y0: 1.2, y1: 1.5, cover: 0.42, mark: 'price', text: '2e HALVE PRIJS' },
+      { kind: 'poster', hex: '#d7262e', ink: W, panes: [0], y0: 1.05, y1: 1.75, cover: 0.7, mark: 'price', text: 'ACTIE', words: true },
+      { kind: 'sticker', hex: W, ink: '#d7262e', panes: [2], y0: 1.2, y1: 1.5, cover: 0.42, mark: 'price', text: '2e HALVE PRIJS', words: true },
     ],
     interior: { light: 'warm', goods: 'wine' },
     notes: 'The whole ground floor painted black pier to pier, the white "Gall & Gall sinds 1884" on a black board flush in it, tall panes between black mullions on a black plinth, a black door at one end, red and white price posters on the glass, a warmly lit modern shop with wall racks of bottles and stacked cases (Haarlemmerdijk, Utrechtsestraat, Westerstraat).',
@@ -202,7 +204,7 @@ export const CHAIN_FRONTS: Readonly<Record<string, ChainFrontStyle>> = {
     fascia: { mount: 'flush', heightM: 0.42 },
     glazing: { riserM: 0.42, riserHex: '#f1f0ea', panes: 2, transom: true, arched: true },
     door: { kind: 'recessed', side: 'end', widthM: 1.0, hex: '#f1f0ea' },
-    vinyl: [{ kind: 'nameStrip', hex: '#f6f6f2', ink: '#1c1c1c', panes: [0], y0: 1.9, y1: 2.1, cover: 0.9, mark: 'word', text: 'HET ZWARTE FIETSENPLAN' }],
+    vinyl: [{ kind: 'nameStrip', hex: '#f6f6f2', ink: '#1c1c1c', panes: [0], y0: 1.9, y1: 2.1, cover: 0.9, mark: 'word', text: 'HET ZWARTE FIETSENPLAN', words: true }],
     interior: { light: 'warm', goods: 'bikes' },
     notes: 'A white-painted traditional timber pui with arched transom lights, dark capitals on the white board and on a white strip across the glass, bikes stood in the window and parked on the pavement in front (Spuistraat, Utrechtsestraat, Ceintuurbaan).',
     source: { panos: ['recording_2025-06-16_06-42-40_02609', 'recording_2025-06-19_03-28-47_01615', 'recording_2025-07-31_08-46-40_00157'], pands: ['0363100012179073', '0363100012179806', '0363100012236373'] },
@@ -225,6 +227,23 @@ export function chainFrontsOn(): boolean {
   if (typeof g.__canalRecallChainFronts === 'boolean') return g.__canalRecallChainFronts;
   return (cached ??= !(/[?&]chainFronts=0\b/.test(g.location?.search ?? '') || g.process?.env?.CHAIN_FRONTS === '0'));
 }
+
+/**
+ * Owner note 98e76cf2 (Gall & Gall Van Baerlestraat, 2026-12-18: "flat solid red and white quads in the windows"): a
+ * chain's window vinyl was drawn as its colour alone, the poster's words left off. With `?vinylWords` (default on) a
+ * vinyl marked `words` letters its text in its ink across it (retailFront.ts, the glass-name letters); `?vinylWords=0` /
+ * VINYL_WORDS=0 draws the plain sheets as before.
+ */
+let vinylCached: boolean | undefined;
+export function vinylWordsOn(): boolean {
+  const g = globalThis as { __canalRecallVinylWords?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallVinylWords === 'boolean') return g.__canalRecallVinylWords;
+  return (vinylCached ??= !(/[?&]vinylWords=0\b/.test(g.location?.search ?? '') || g.process?.env?.VINYL_WORDS === '0'));
+}
+/** The vinyl's lettering: its words' height on a sheet `h` tall (m), at most this share and this size. */
+/** The lettering's size. Only a vinyl marked `words` is lettered (Gall & Gall's price posters, Het Zwarte Fietsenplan's
+ *  strip): elsewhere the fascia already names the shop and the letters would cost a goods front its triangle budget. */
+export const VINYL_WORD = { share: 0.42, maxM: 0.2, minM: 0.035, padM: 0.04 } as const;
 
 const byWord = new Map<string, string>();
 for (const k of Object.keys(CHAIN_FRONTS)) { const c = RETAIL_CHAINS[k]; if (c) byWord.set(c.word.toLowerCase(), k); }

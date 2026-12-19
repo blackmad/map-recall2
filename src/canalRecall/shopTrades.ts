@@ -43,7 +43,10 @@ export type TradeTemplate = (typeof TRADE_TEMPLATES)[number];
  * none: null otherwise. `tattoo` is the existing template (retailTemplates.ts), reached here by name for a studio
  * mapped shop=yes or shop=tattoo_supplies.
  */
-export function tradeTemplateForTags(tags: Readonly<Record<string, string>>): TradeTemplate | 'tattoo' | null {
+/** Leather and fetish-gear boutiques OSM tags shop=erotic (lower-case OSM name). */
+export const LEATHER_GEAR = /^(mister ?b|rob)( amsterdam)?$/;
+
+export function tradeTemplateForTags(tags: Readonly<Record<string, string>>): TradeTemplate | 'tattoo' | 'boutique' | null {
   const { shop, craft, office, amenity, healthcare } = tags, name = (tags.name ?? '').toLowerCase();
   if (shop === 'vacant' || tags['disused:shop']) return null;
   if (shop === 'tattoo' || /\btattoo|tatoeage|tattoeage/.test(name) && !!(shop || craft || amenity)) return 'tattoo';
@@ -53,6 +56,9 @@ export function tradeTemplateForTags(tags: Readonly<Record<string, string>>): Tr
   if (shop === 'travel_agency' || shop === 'ticket' || office === 'travel_agent' || shop === 'travel') return 'travelAgency';
   if (shop === 'car_repair' || shop === 'car' || shop === 'tyres' || shop === 'car_parts' || shop === 'motorcycle' || craft === 'car_repair') return 'garage';
   if (shop === 'copyshop' || shop === 'photo' || shop === 'printing' || craft === 'printer') return 'copyShop';
+  // Owner note 34985fbc (2026-12-18): Mister B and ROB are leather and fetish-gear boutiques (a dark, lit clothes shop),
+  // not the pink-lettered, blacked-out sex shop the erotic look draws: they take the boutique front.
+  if ((shop === 'erotic' || shop === 'adult') && LEATHER_GEAR.test(name.trim())) return 'boutique';
   if (shop === 'erotic' || shop === 'adult') return 'erotic';
   // The census's next two (category-census.ts, hosted rows on a family front): a health practice (physiotherapy,
   // alternative medicine, psychology: Fysio Beter, c544841b's neighbour) and an office at street level (companies,

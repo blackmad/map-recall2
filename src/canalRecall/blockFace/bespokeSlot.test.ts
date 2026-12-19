@@ -59,8 +59,10 @@ test('decideBespoke: kept by default; a stale logo or a closed shop over a named
   assert.equal(decideBespoke(lux({sign: {text: 'PRADA', textColour: '#fff'}}), false, [], logo).kind, 'keep');
   // Logo of another business: a retail slot when the front can be one...
   assert.equal(decideBespoke(lux({sign: {text: 'CELINE', textColour: '#fff'}}), false, ['KAREN MILLEN'], logo).kind, 'retail-slot');
-  // ...else kept as it is (arched head, historic ground front).
-  assert.equal(decideBespoke(lux({head: 'round', sign: {text: 'DIOR', textColour: '#fff'}}), false, ['CHANEL'], logo).kind, 'keep');
+  // ...an arched head too since 2026-12-18 (the slot keeps the arch, retailSlot.ts retailFanlight)...
+  assert.equal(decideBespoke(lux({head: 'round', sign: {text: 'DIOR', textColour: '#fff'}}), false, ['CHANEL'], logo).kind, 'retail-slot');
+  // ...else kept as it is (an arched head under a canopy, a historic ground front).
+  assert.equal(decideBespoke(lux({head: 'round', awning: {style: 'rigid', colour: '#333333'}, sign: {text: 'DIOR', textColour: '#fff'}}), false, ['CHANEL'], logo).kind, 'keep');
   assert.equal(decideBespoke(lux({sign: {text: 'DIOR', textColour: '#fff'}}), true, ['CHANEL'], logo).kind, 'keep');
   // A plain text sign (no drawn logo) is not judged.
   assert.equal(decideBespoke(lux({sign: {text: 'BAKKERIJ', textColour: '#fff'}}), false, ['VAN VESSEM'], logo).kind, 'keep');
@@ -69,7 +71,8 @@ test('decideBespoke: kept by default; a stale logo or a closed shop over a named
   const vacant = decideBespoke(lux({evidence: 'strip 2024: black hoarding over the ground floor'}), false, [], logo);
   assert.equal(vacant.kind, 'keep');
   assert.match(vacant.why, /no named live tenant/);
-  assert.equal(decideBespoke(lux({head: 'round', evidence: 'hoarding'}), false, ['IKKS'], logo).kind, 'keep');
+  assert.equal(decideBespoke(lux({head: 'round', evidence: 'hoarding'}), false, ['IKKS'], logo).kind, 'retail-slot');
+  assert.equal(decideBespoke(lux({head: 'round', storeys: 2, evidence: 'hoarding'}), false, ['IKKS'], logo).kind, 'keep');
 });
 
 test('applyBespokeSlots + rewriteShopfrontObjects: only slots are edited, the file keeps its formatting, a hoarding slot carries no paint', () => {

@@ -9,14 +9,14 @@
 
 import type { PropTri, V3 } from '../shopProps/kit.js';
 
-export type FlagDesign = 'nl' | 'amsterdam' | 'rainbow' | 'eu';
-export const FLAG_DESIGNS: readonly FlagDesign[] = ['nl', 'amsterdam', 'rainbow', 'eu'];
+export type FlagDesign = 'nl' | 'amsterdam' | 'rainbow' | 'eu' | 'leather';
+export const FLAG_DESIGNS: readonly FlagDesign[] = ['nl', 'amsterdam', 'rainbow', 'eu', 'leather'];
 
 /** A coloured quad in flag space (four (s, t) corners, counter-clockwise), `layer` 0 the cloth, 1 a charge on it. */
 export type FlagPatch = { c: [[number, number], [number, number], [number, number], [number, number]]; hex: string; layer: 0 | 1 };
 
 /** Proportions (hoist : fly). NL 2:3 (Rijksoverheid), Amsterdam 2:3, rainbow 2:3, EU 2:3. */
-export const FLAG_ASPECT: Readonly<Record<FlagDesign, number>> = { nl: 1.5, amsterdam: 1.5, rainbow: 1.5, eu: 1.5 };
+export const FLAG_ASPECT: Readonly<Record<FlagDesign, number>> = { nl: 1.5, amsterdam: 1.5, rainbow: 1.5, eu: 1.5, leather: 1.5 };
 
 /** Colours. NL: Rijksoverheid's helderrood #AE1C28 and kobaltblauw #21468B. Amsterdam: red #EC0000 (the city's huisstijl
  *  red), black, white saltires. Rainbow: the six-stripe Gilbert Baker flag as drawn on Wikimedia. EU: #003399 / #FFCC00. */
@@ -25,6 +25,7 @@ export const FLAG_HEX = {
   amsRed: '#ec0000', black: '#141414',
   rainbow: ['#e40303', '#ff8c00', '#ffed00', '#008026', '#004dff', '#750787'],
   euBlue: '#003399', euGold: '#ffcc00',
+  leatherBlue: '#1f3fa8', leatherRed: '#d01c24',
 } as const;
 
 const band = (t0: number, t1: number, hex: string): FlagPatch => ({ c: [[0, t0], [1, t0], [1, t1], [0, t1]], hex, layer: 0 });
@@ -62,6 +63,16 @@ export function flagPatches(design: FlagDesign): FlagPatch[] {
       return out;
     }
     case 'rainbow': return FLAG_HEX.rainbow.map((hex, k) => band(1 - (k + 1) / 6, 1 - k / 6, hex));
+    case 'leather': {
+      // The leather pride flag (Tony DeBlase, 1989): nine stripes, black and royal blue alternating with a white middle
+      // stripe, a red heart in the upper hoist corner (drawn as a diamond with two lobes).
+      const k = ['black', 'leatherBlue', 'black', 'leatherBlue', 'white', 'leatherBlue', 'black', 'leatherBlue', 'black'] as const;
+      const out = k.map((c, i) => band(1 - (i + 1) / 9, 1 - i / 9, FLAG_HEX[c]));
+      const cs = 0.17, ct = 0.74, r = 0.13, rs = r / FLAG_ASPECT.leather, red = FLAG_HEX.leatherRed;
+      out.push({ c: [[cs, ct - r], [cs + rs, ct + r * 0.2], [cs, ct + r * 0.45], [cs - rs, ct + r * 0.2]], hex: red, layer: 1 });
+      for (const sx of [-1, 1]) out.push({ c: [[cs + sx * rs * 0.05, ct + r * 0.3], [cs + sx * rs, ct + r * 0.2], [cs + sx * rs * 0.85, ct + r * 0.62], [cs + sx * rs * 0.4, ct + r * 0.72]], hex: red, layer: 1 });
+      return out;
+    }
     case 'eu': {
       const out: FlagPatch[] = [band(0, 1, FLAG_HEX.euBlue)];
       for (let k = 0; k < 12; k++) {

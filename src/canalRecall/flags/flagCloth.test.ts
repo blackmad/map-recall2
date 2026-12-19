@@ -26,7 +26,7 @@ test('cloth: the hoist does not move, the fly ripples', () => {
 test('facade flag: pole out of the wall, cloth hangs below it in the plane square to the wall, both faces', () => {
   for (const d of FLAG_DESIGNS) {
     const tris = facadeFlagTris(d, 0.3);
-    assert.ok(tris.length < 260, `${d}: ${tris.length} tris`);
+    assert.ok(tris.length < (d === 'leather' ? 360 : 260), `${d}: ${tris.length} tris`);
     for (const t of tris) for (const p of t.p) {
       assert.ok(p.every(Number.isFinite));
       assert.ok(p[1] >= -0.35 && p[1] <= 1.8, `${d}: y ${p[1]}`);

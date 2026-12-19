@@ -43,19 +43,11 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "#e8e2cf",
-      "fascia": false,
-      "entrance": "left",
+     "retailSlot": {
+      "paint": "#e8e2cf",
       "residentialDoor": {
        "side": "right",
        "colour": "black"
-      },
-      "glazing": "split",
-      "stallriser": "low",
-      "awning": {
-       "style": "fabric-dutch",
-       "colour": "#d9a559"
       },
       "evidence": "strip.jpg 2024-11-29 pand 1: two orange-and-white striped Dutch awnings over a cafe terrace, no lettering; OSM node amenity=cafe Coffee Room"
      }
@@ -116,38 +108,24 @@
     "modules": [
      {
       "ground": {
-       "shopfront": {
-        "colour": "white",
-        "fascia": false,
-        "name": "Camino Taqueria",
-        "sign": {
-         "text": "CAMINO",
-         "textColour": "#e0302a",
-         "mount": "glazing"
-        },
-        "entrance": "right",
+       "retailSlot": {
+        "paint": "white",
         "residentialDoor": {
          "side": "left",
          "colour": "black"
         },
-        "glazing": "split",
-        "stallriser": "medium",
         "evidence": "strip.jpg pand 2 left module: white pui, red stall riser, red \"CAMINO\" neon in the glass; OSM node amenity=restaurant Camino Taqueria"
        }
       }
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "white",
-        "fascia": false,
-        "entrance": "left",
+       "retailSlot": {
+        "paint": "white",
         "residentialDoor": {
          "side": "right",
          "colour": "black"
         },
-        "glazing": "split",
-        "stallriser": "medium",
         "evidence": "strip.jpg pand 2 right module: the same white pui, centre double door on the module line"
        }
       }
@@ -207,17 +185,12 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "#6f9a7e",
-      "fascia": false,
-      "name": "Indianaweg",
-      "entrance": "right",
+     "retailSlot": {
+      "paint": "#6f9a7e",
       "residentialDoor": {
        "side": "left",
        "colour": "#5a2b26"
       },
-      "glazing": "transom",
-      "stallriser": "low",
       "evidence": "strip.jpg pand 3 (zoom): green pui with a five-light transom over the display window, dark red house door left, small \"INDIANAWEG\" plaque in the window; OSM shop=clothes"
      }
     }
@@ -275,20 +248,8 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": true,
-      "name": "Massage & Acupunctuur",
-      "sign": {
-       "text": "Massage & Acupunctuur",
-       "textColour": "#3c9a46",
-       "mount": "fascia",
-       "background": "#f0eee4",
-       "span": 0.95
-      },
-      "entrance": "right",
-      "glazing": "single",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "white",
       "evidence": "strip.jpg pand 4 (zoom): white pui, green \"Massage & Acupunctuur\" lettering on the fascia, brown louvred panel over the window, glazed door right; no OSM node"
      }
     }
@@ -340,24 +301,12 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "#3a3532",
-      "fascia": true,
-      "name": "Swiss Juwelier",
-      "sign": {
-       "text": "Swiss Juwelier",
-       "textColour": "#c4232a",
-       "mount": "fascia",
-       "background": "#efece2"
-      },
-      "entrance": "left",
+     "retailSlot": {
+      "paint": "#3a3532",
       "residentialDoor": {
        "side": "right",
        "colour": "black"
       },
-      "glazing": "split",
-      "stallriser": "low",
-      "fasciaColour": "#efece2",
       "evidence": "strip.jpg pand 5 (zoom): white fascia with red \"Swiss\" and black \"JUWELIER\", graffiti on the shutter below; no OSM node"
      }
     }
@@ -411,16 +360,12 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "#2c2824",
-      "fascia": false,
-      "entrance": "left",
+     "retailSlot": {
+      "paint": "#2c2824",
       "residentialDoor": {
        "side": "right",
        "colour": "black"
       },
-      "glazing": "split",
-      "stallriser": "low",
       "evidence": "strip.jpg pand 6 (zoom): dark timber pui with pilasters, lit display window, no legible name"
      }
     }
@@ -473,16 +418,12 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": false,
-      "entrance": "left",
+     "retailSlot": {
+      "paint": "white",
       "residentialDoor": {
        "side": "left",
        "colour": "white"
       },
-      "glazing": "split",
-      "stallriser": "low",
       "evidence": "strip.jpg pand 7 (zoom): white pui, dark glass with a red light strip; no lettering legible"
      }
     }
@@ -537,17 +478,12 @@
        }
       },
       "ground": {
-       "shopfront": {
-        "colour": "#6f9a6e",
-        "fascia": true,
-        "name": "SuperBra",
-        "entrance": "right",
+       "retailSlot": {
+        "paint": "#6f9a6e",
         "residentialDoor": {
          "side": "left",
          "colour": "black"
         },
-        "glazing": "split",
-        "stallriser": "low",
         "evidence": "strip.jpg pand 8 left module (94): green pui and deep green fascia with \"BRAFITTING SALON\" and a script logo; OSM shop=clothes SuperBra"
        }
       }
@@ -564,16 +500,12 @@
        }
       },
       "ground": {
-       "shopfront": {
-        "colour": "#6f9a6e",
-        "fascia": true,
-        "entrance": "left",
+       "retailSlot": {
+        "paint": "#6f9a6e",
         "residentialDoor": {
          "side": "right",
          "colour": "black"
         },
-        "glazing": "split",
-        "stallriser": "low",
         "evidence": "strip.jpg pand 8 right module (92): the same green pui, centre double doors on the module line"
        }
       }
@@ -635,23 +567,12 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": true,
-      "name": "E-cigarette store",
-      "sign": {
-       "text": "E-cigarette store",
-       "textColour": "white",
-       "mount": "fascia",
-       "background": "#2e3236"
-      },
-      "entrance": "right",
+     "retailSlot": {
+      "paint": "white",
       "residentialDoor": {
        "side": "left",
        "colour": "white"
       },
-      "glazing": "split",
-      "stallriser": "low",
       "evidence": "strip.jpg pand 9 (zoom): white pui, \"E-cigarette store\" in white and blue over the window, \"Mr-Joy\" painted on the panel below; no OSM node"
      }
     }
@@ -702,24 +623,12 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "#e6d7a6",
-      "fascia": true,
-      "name": "Corner Inn",
-      "sign": {
-       "text": "Corner Inn",
-       "textColour": "white",
-       "mount": "fascia",
-       "background": "#2a2f6e"
-      },
-      "entrance": "left",
+     "retailSlot": {
+      "paint": "#e6d7a6",
       "residentialDoor": {
        "side": "right",
        "colour": "black"
       },
-      "glazing": "transom",
-      "stallriser": "low",
-      "fasciaColour": "#2a2f6e",
       "evidence": "strip.jpg pand 10 (zoom): cream-painted ground storey with a row of small leaded transom lights, dark blue fascia lettered \"...INN\", roller shutter; OSM amenity=fast_food Corner Inn"
      }
     }

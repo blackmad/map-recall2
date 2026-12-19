@@ -77,3 +77,11 @@ test('decorate: trade and full word stamp with the flag, byte-identical without'
     assert.equal(boardWord(TEMPLATE_LOOKS.gelato, 'MIUZ', true), 'MIUZ');
   } finally { delete g.__canalRecallShopTrades; setShopTemplates(null); }
 });
+
+test('leather and fetish-gear boutiques (note 34985fbc): Mister B and ROB take the boutique front, sex shops stay erotic', () => {
+  assert.equal(tradeTemplateForTags({ shop: 'erotic', name: 'Mister B' }), 'boutique');
+  assert.equal(tradeTemplateForTags({ shop: 'erotic', name: 'ROB' }), 'boutique');
+  assert.equal(tradeTemplateForTags({ shop: 'adult', name: 'Mister B Amsterdam' }), 'boutique');
+  assert.equal(tradeTemplateForTags({ shop: 'erotic', name: 'Robbie Sexshop' }), 'erotic');
+  assert.equal(tradeTemplateForTags({ shop: 'erotic', name: 'Condomerie' }), 'erotic');
+});

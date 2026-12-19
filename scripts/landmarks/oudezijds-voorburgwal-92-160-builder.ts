@@ -109,7 +109,7 @@ export function buildOudezijdsVoorburgwal92160(_w: number, _d: number, b: Buildi
         bands: [[5.0, C.charcoal], [99, C.brick]],
         wins: [
           {s: 10.4, w: 1.1, y: [0.2, 3.3], o: DOOR(C.dark, 2.4)},
-          {s: 12.9, w: 3.0, y: [0.9, 4.4], o: SHOP(3, C.dark)},
+          retailBay(12.9, 3.0, [0.9, 4.4]), // the Bulldog's bar window: an open retail bay, raised 0.9 m (2D sweep n, 2026-12-18)
           ...cells([10.65, 12.3, 14.0], 1.2, [[5.3, 7.5], [8.2, 9.95], [10.65, 12.3]], SASH(2, 2)),
           {s: 12.3, w: 1.1, y: [13.2, 14.4], o: SASH(2, 2)},
         ],

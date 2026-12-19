@@ -139,13 +139,7 @@
       "shopfront": {
        "colour": "#1c1c1a",
        "fascia": true,
-       "name": "Pauw",
        "display": "#d8b880",
-       "sign": {
-        "text": "PAUW MANNEN",
-        "textColour": "#c8a860",
-        "span": 0.6
-       },
        "entrance": "right",
        "glazing": "split",
        "displayWindows": 2,
@@ -265,7 +259,6 @@
       "shopfront": {
        "colour": "#e0ded6",
        "fascia": true,
-       "name": "GANT",
        "display": "#d8b078",
        "entrance": "right",
        "glazing": "single",
@@ -376,14 +369,8 @@
       "shopfront": {
        "colour": "#1e2420",
        "fascia": true,
-       "name": "Pearle",
        "display": "#c8c0a0",
        "fasciaColour": "#20b868",
-       "sign": {
-        "text": "Pearle",
-        "textColour": "#f4f4ee",
-        "span": 0.4
-       },
        "entrance": "right",
        "glazing": "split",
        "displayWindows": 2,
@@ -603,7 +590,6 @@
       "shopfront": {
        "colour": "#26282a",
        "fascia": true,
-       "name": "Tempur",
        "display": "#e8dcc0",
        "entrance": "right",
        "glazing": "single",
@@ -730,13 +716,7 @@
       "shopfront": {
        "colour": "#5c605a",
        "fascia": true,
-       "name": "Premsela",
        "display": "#e0c070",
-       "sign": {
-        "text": "boekhandel robert premsela",
-        "textColour": "#e8e8e0",
-        "span": 0.9
-       },
        "entrance": "left",
        "glazing": "split",
        "displayWindows": 3,
@@ -833,15 +813,8 @@
       "shopfront": {
        "colour": "#2c2a28",
        "fascia": true,
-       "name": "iittala",
        "display": "#d8c0a0",
        "fasciaColour": "#3a2c28",
-       "sign": {
-        "text": "iittala",
-        "textColour": "#f0ece4",
-        "span": 0.35,
-        "background": "#b02a2a"
-       },
        "entrance": "right",
        "glazing": "split",
        "displayWindows": 2,
@@ -933,7 +906,6 @@
       "shopfront": {
        "colour": "#2e3032",
        "fascia": true,
-       "name": "Leica",
        "display": "#c09070",
        "entrance": "right",
        "glazing": "split",
@@ -1063,14 +1035,7 @@
       "shopfront": {
        "colour": "#ecebe6",
        "fascia": true,
-       "name": "Pauw",
        "display": "#d8c080",
-       "sign": {
-        "text": "PAUW",
-        "textColour": "#8a8a84",
-        "span": 0.3,
-        "align": "right"
-       },
        "entrance": "right",
        "glazing": "single",
        "evidence": "strip 2024-12-11 x 1913-2193: a white pui, PAUW in grey capitals on the white wall at the right, one tall lit window and a black door",
@@ -1290,15 +1255,8 @@
       "shopfront": {
        "colour": "#e8e6de",
        "fascia": true,
-       "name": "Pauw",
        "display": "#c8a070",
        "fasciaColour": "#e8e6de",
-       "sign": {
-        "text": "PAUW MANNEN",
-        "textColour": "#3a3a38",
-        "span": 0.4,
-        "align": "left"
-       },
        "entrance": "left",
        "glazing": "split",
        "displayWindows": 2,
@@ -1465,7 +1423,6 @@
       "shopfront": {
        "colour": "#4a3e34",
        "fascia": true,
-       "name": "Omoda",
        "display": "#e8c890",
        "entrance": "right",
        "glazing": "split",
@@ -1593,14 +1550,8 @@
       "shopfront": {
        "colour": "#a87a40",
        "fascia": true,
-       "name": "Cigaragua",
        "display": "#806040",
        "fasciaColour": "#e8e6de",
-       "sign": {
-        "text": "CIGARAGUA CIGARS",
-        "textColour": "#c8a050",
-        "span": 0.85
-       },
        "entrance": "centre",
        "glazing": "split",
        "displayWindows": 2,

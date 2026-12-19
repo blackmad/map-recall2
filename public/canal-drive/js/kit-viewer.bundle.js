@@ -16308,7 +16308,7 @@ ${HIGHLIGHT_GLSL}`
   var POSTCARD_SPINNER_TRIS = 24 + 5 * 32;
 
   // src/canalRecall/shopProps/layout.ts
-  var WIDTH = { stylingStation: 0.84, postcardSpinner: 0.62, bike: OMAFIETS_SIZE.lengthM, perpBike: OMAFIETS_SIZE.widthM, windowBike: OMAFIETS_SIZE.lengthM, bakfiets: 2.3, crate: 0.5, bucketTier: 1.2, plant: 0.4, barberStation: 0.8, washBasin: 0.6, counter: 1.1, shelfUnit: 1.4, duckDisplay: 1.8, cheeseRack: 1.8, donerSpit: 1.3, bakeryVitrine: 1.7, bookcase: 1.8, gondolaAisle: 1.8, gondolaAH: 1.9, gondolaJumbo: 1.9, gondolaRed: 1.8, cafeTable: 1.2, garmentRack: 1.6, hemaVitrine: 1.8, feboAutomatiek: 1.8, wokBar: 1.7, ritualsSanctuary: 1.8, pizzaOven: 1.7, fastFoodKiosks: 1.7, pharmacyCross: 1.7, hardwareRack: 1.8, bistroBooth: 1.7, prideFlag: 0.3, cafeBench: 1.15, planterBox: 0.42 };
+  var WIDTH = { stylingStation: 0.84, postcardSpinner: 0.62, bike: OMAFIETS_SIZE.lengthM, perpBike: OMAFIETS_SIZE.widthM, windowBike: OMAFIETS_SIZE.lengthM, bakfiets: 2.3, crate: 0.5, bucketTier: 1.2, plant: 0.4, barberStation: 0.8, washBasin: 0.6, counter: 1.1, shelfUnit: 1.4, duckDisplay: 1.8, cheeseRack: 1.8, donerSpit: 1.3, bakeryVitrine: 1.7, bookcase: 1.8, gondolaAisle: 1.8, gondolaAH: 1.9, gondolaJumbo: 1.9, gondolaRed: 1.8, cafeTable: 1.2, garmentRack: 1.6, hemaVitrine: 1.8, feboAutomatiek: 1.8, wokBar: 1.7, ritualsSanctuary: 1.8, pizzaOven: 1.7, fastFoodKiosks: 1.7, pharmacyCross: 1.7, hardwareRack: 1.8, bistroBooth: 1.7, prideFlag: 0.3, leatherFlag: 0.3, cafeBench: 1.15, planterBox: 0.42 };
   var PRODUCE_ORDER = Object.keys(PRODUCE);
 
   // src/canalRecall/shopProps/archetypes/ir.ts
@@ -16400,8 +16400,8 @@ ${HIGHLIGHT_GLSL}`
       glazing: { riserM: 0.32, riserHex: "#18181a", panes: 4, transom: false },
       door: { kind: "swing", side: "start", widthM: 0.95 },
       vinyl: [
-        { kind: "poster", hex: "#d7262e", ink: W2, panes: [0], y0: 1.05, y1: 1.75, cover: 0.7, mark: "price", text: "ACTIE" },
-        { kind: "sticker", hex: W2, ink: "#d7262e", panes: [2], y0: 1.2, y1: 1.5, cover: 0.42, mark: "price", text: "2e HALVE PRIJS" }
+        { kind: "poster", hex: "#d7262e", ink: W2, panes: [0], y0: 1.05, y1: 1.75, cover: 0.7, mark: "price", text: "ACTIE", words: true },
+        { kind: "sticker", hex: W2, ink: "#d7262e", panes: [2], y0: 1.2, y1: 1.5, cover: 0.42, mark: "price", text: "2e HALVE PRIJS", words: true }
       ],
       interior: { light: "warm", goods: "wine" },
       notes: 'The whole ground floor painted black pier to pier, the white "Gall & Gall sinds 1884" on a black board flush in it, tall panes between black mullions on a black plinth, a black door at one end, red and white price posters on the glass, a warmly lit modern shop with wall racks of bottles and stacked cases (Haarlemmerdijk, Utrechtsestraat, Westerstraat).',
@@ -16476,7 +16476,7 @@ ${HIGHLIGHT_GLSL}`
       fascia: { mount: "flush", heightM: 0.42 },
       glazing: { riserM: 0.42, riserHex: "#f1f0ea", panes: 2, transom: true, arched: true },
       door: { kind: "recessed", side: "end", widthM: 1, hex: "#f1f0ea" },
-      vinyl: [{ kind: "nameStrip", hex: "#f6f6f2", ink: "#1c1c1c", panes: [0], y0: 1.9, y1: 2.1, cover: 0.9, mark: "word", text: "HET ZWARTE FIETSENPLAN" }],
+      vinyl: [{ kind: "nameStrip", hex: "#f6f6f2", ink: "#1c1c1c", panes: [0], y0: 1.9, y1: 2.1, cover: 0.9, mark: "word", text: "HET ZWARTE FIETSENPLAN", words: true }],
       interior: { light: "warm", goods: "bikes" },
       notes: "A white-painted traditional timber pui with arched transom lights, dark capitals on the white board and on a white strip across the glass, bikes stood in the window and parked on the pavement in front (Spuistraat, Utrechtsestraat, Ceintuurbaan).",
       source: { panos: ["recording_2025-06-16_06-42-40_02609", "recording_2025-06-19_03-28-47_01615", "recording_2025-07-31_08-46-40_00157"], pands: ["0363100012179073", "0363100012179806", "0363100012236373"] }

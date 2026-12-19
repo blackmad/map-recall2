@@ -473,7 +473,7 @@ export function mergeSiblingsByMaterial(root: any, THREE: any): { before: number
     if (!g?.attributes?.position || g.morphAttributes && Object.keys(g.morphAttributes).length || g.groups?.length || child.children.length) return;
     if (!parents.has(child.parent)) parents.set(child.parent, parents.size);
     child.updateMatrix();
-    const key = `${parents.get(child.parent)}|${child.material.uuid}|${child.matrix.elements.join(',')}|${child.castShadow}|${child.receiveShadow}|${child.renderOrder}|${child.visible}|${exactLayoutOf(g)}`;
+    const key = `${parents.get(child.parent)}|${child.material.uuid}|${child.matrix.elements.join(',')}|${child.castShadow}|${child.receiveShadow}|${child.renderOrder}|${child.visible}|${exactLayoutOf(g)}${g.userData?.liftOnly ? '|liftOnly' : ''}`;
     let list = groups.get(key);
     if (!list) groups.set(key, list = []);
     list.push(child);
@@ -510,6 +510,8 @@ export function mergeSiblingsByMaterial(root: any, THREE: any): { before: number
     // ground lift and the hover pick read the merged geometry as they read the primitives. Absent on catalogue models.
     const ranges = concatPandRanges(meshes.map(m => ({ ranges: m.geometry.userData?.pandRanges, triangles: (m.geometry.getIndex() ? m.geometry.getIndex().count : m.geometry.getAttribute('position').count) / 3 })));
     if (ranges) geometry.userData.pandRanges = ranges;
+    // Bespoke rooms (kitRetail/bespokeRoomsThree.ts): lifted with their pand, never measured for its ground base.
+    if (meshes.every(m => m.geometry.userData?.liftOnly)) geometry.userData.liftOnly = true;
     const keep = meshes[0];
     const freed = new Set<any>(meshes.map(m => m.geometry));
     keep.geometry = geometry;

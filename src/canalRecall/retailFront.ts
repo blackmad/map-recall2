@@ -2,6 +2,7 @@
 // or the business's lettering, window content just proud of the glass, and what stands on the pavement, built on the
 // street wall nearest the POI. Flat-colour triangles in the sign layer (threeBuildingMesh SignTri), so no texture
 // layer is spent: the atlas has two free layers. Pure (no DOM): runs in the mesh worker and in Node tests.
+import {softGlareOn} from './glassGlare.ts';
 import { historicPuiFront, type HistoricPuiHost } from './retailFit/historicPuiFront.js';
 import { glyphLayout } from './retailLogos.js';
 import { goodsCell, goodsTiles, isGoods2, type GoodsKind } from './retailGoods.js';
@@ -13,6 +14,7 @@ import { retailBrandOn } from './retailPages.js';
 import { brandAccepted, brandLook } from './retailBrandStyles.js';
 import { capShare, titleCase, typeLayout, type TypeFace } from './retailTypeFaces.js';
 import { type BikeClass } from './retailBikes.js';
+import { roomFurnishing } from './barSeating.js';
 import { type PropTri } from './shopProps/kit.js';
 import { BIKE_HEXES } from './shopProps/props.js';
 import { insideProps, outsideProps, SHOP_PROPS, shopPropsFor } from './shopProps/layout.js';
@@ -32,7 +34,7 @@ import { logoTint, wordColours } from './signFlush.js';
 import { encodeShopRoomAccent, roomFamilyForTemplate, roomOverGoods, SHOP_ROOM_WARMTH, shopRoomCell } from './look/shopRoomAtlas.js';
 import { frontCoplanarOn, paneGlassOn, shopUpgradesOn } from './shopProps/flags.js';
 import { separateCoplanar } from './shopProps/coplanar.js';
-import { chainFrontKey, chainFrontStyle } from './retailChainFront.js';
+import { chainFrontKey, chainFrontStyle, VINYL_WORD, vinylWordsOn } from './retailChainFront.js';
 import { frontToneOn, measuredDefaultFrame } from './frontTone.js';
 import { frontFitOn } from './frontFit.js';
 import { glassNameFor } from './glassName.js';
@@ -254,6 +256,22 @@ export class Builder {
       for (const t of this.out.slice(first)) { t.hex = wc.hex; t.accentHex = wc.accentHex; if (!lit) delete t.lit; }
     }
     return [w0, w0 + width * h];
+  }
+  /** Small print (a window poster's words, retailChainFront.ts vinylWordsOn): the bold sans fitted to [a0, a1] at most
+   *  `maxH` tall, under the fascia minimum (MIN_LETTER_H), down to `minH`; nothing when it would be smaller. */
+  smallWord(text: string, a0: number, a1: number, zMid: number, o: number, maxH: number, minH: number, hex: string, ground: string, layer: number | undefined): void {
+    if (this.far || layer === undefined) return;
+    const { quads, width } = glyphLayout(text.trim());
+    if (!quads.length || !(width > 0)) return;
+    const h = Math.min(maxH, (a1 - a0) / width);
+    if (h < minH) return;
+    const w0 = (a0 + a1) / 2 - (width * h) / 2, wc = wordColours(hex, ground);
+    for (const q of quads) {
+      const first = this.out.length, z = (q as { z?: readonly [number, number] }).z;
+      if (z) this.textured(w0 + q.a0 * h, w0 + q.a1 * h, o + 0.003, zMid - h / 2 + z[0] * h, zMid - h / 2 + z[1] * h, layer, q.rect);
+      else this.textured(w0 + q.a0 * h, w0 + q.a1 * h, o, zMid - h / 2, zMid + h / 2, layer, q.rect);
+      for (const t of this.out.slice(first)) { t.hex = wc.hex; t.accentHex = wc.accentHex; delete t.lit; }
+    }
   }
 }
 
@@ -1009,7 +1027,9 @@ function shopRoom3d(b: Builder, input: RetailFrontInput, c0: number, c1: number,
   const wallPull = roomGlassOn() ? ROOM_3D_PULL : ROOM_PULL;
   const propPull = roomGlassOn() ? ROOM_3D_PROP_PULL : ROOM_PROP_PULL;
   b.put(roomTris(input.template, shell?.r0 ?? c0, shell?.r1 ?? c1, base, head, `${input.seed}:bay${bay}`, D, look, shell?.sides), p => [p[0], p[1], p[2]], hex => glassTone(hex, wallPull));
-  const mid = (c0 + c1) / 2, hw = (c1 - c0) / 2, props = interiorTris(arch, hw, 0, head - base, { id, name: input.word }, v);
+  // `?barSeating=0` off (barSeating.ts): a bar's back bar stands in its first room; its other windows show tables.
+  const fu = roomFurnishing(arch, v, bay);
+  const mid = (c0 + c1) / 2, hw = (c1 - c0) / 2, props = interiorTris(fu.arch, hw, 0, head - base, { id, name: input.word }, fu.variant);
   // Every prop behind the glass plane (the near-room machines crossed it, note 06bc9b79).
   let front = -Infinity;
   if (shell) for (const t of props) for (const q of t.p) front = Math.max(front, q[1] * k);
@@ -1035,7 +1055,8 @@ export function roomGlazing(b: Builder, c0: number, c1: number, z0: number, z1: 
   const m = G.beadM;
   b.panel(c0, c1, G.o, z0, z0 + m, beadHex); b.panel(c0, c1, G.o, z1 - m, z1, beadHex);
   b.panel(c0, c0 + m, G.o, z0 + m, z1 - m, beadHex); b.panel(c1 - m, c1, G.o, z0 + m, z1 - m, beadHex);
-  // Two streaks leaning right, the wide one first; each stays inside the bead.
+  // Two streaks leaning right, the wide one first; each stays inside the bead. None with ?softGlare on (glassGlare.ts).
+  if (softGlareOn()) return;
   const lean = Math.min(h * G.lean, w * 0.35), w1 = Math.max(0.05, w * 0.075), w2 = Math.max(0.025, w * 0.03), gap = Math.max(0.04, w * 0.05);
   const room = w - 2 * m - lean - w1 - gap - w2;
   if (room < 0.02) return;
@@ -1082,7 +1103,7 @@ function fillPanes(b: Builder, look: TemplateLook, input: RetailFrontInput, c0: 
   if (!skipBacking && look.content !== 'redGlow') {
     b.panel(c0, c1, FRONT.contentOutM - 0.004, zr, head, ROOM_BACKING_HEX, false, 0.9);
   }
-  const passProps = shopPassOn() && !!shopPropsFor(input.template)?.inside;
+  const passProps = shopPassOn() && !!shopPropsFor(input.template, input.chain?.word ?? input.word)?.inside;
   if (look.window === 'plate' && !(cellPaneGoodsOn() && input.shopRoom !== undefined)) {
     if (cellPaneGoodsOn()) {
       glass(b, { ...look, lit: false }, c0, c1, zr, head, seed);
@@ -1338,7 +1359,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     // Close narrow header strip above the door so raw host brick never shows under the fascia bead.
     b.slab(door.a0, door.a1, 0, FRONT.frameOutM - 0.03, head, puiTop, frame, 'bottom');
   }
-  const props = shopPropsFor(input.template);
+  const props = shopPropsFor(input.template, input.chain?.word ?? input.word);
   const recs: GoodsTileRec[] | undefined = look.goods && input.variety !== undefined && shopVarietyOn() ? [] : undefined;
   let paneAt = 0;
   for (const [bay, [c0, c1]] of segs.entries()) {
@@ -1405,6 +1426,8 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
       if (!v.panes.includes(paneAt % Math.max(1, cf.glazing.panes))) continue;
       const w = pw * v.cover, mid = c0 + (k + 0.5) * pw, y0 = Math.max(zr + 0.02, floor + v.y0), y1 = Math.min(head - 0.02, floor + v.y1);
       if (y1 - y0 > 0.05) b.panel(mid - w / 2, mid + w / 2, FRONT.contentOutM + 0.03, y0, y1, v.hex);
+      // `?vinylWords=0` off: the poster's words in its ink (ACTIE, 2e HALVE PRIJS), not a plain coloured sheet.
+      if (y1 - y0 > 0.05 && v.words && v.text && v.ink !== v.hex && vinylWordsOn()) b.smallWord(v.text, mid - w / 2 + VINYL_WORD.padM, mid + w / 2 - VINYL_WORD.padM, (y0 + y1) / 2, FRONT.contentOutM + 0.033, Math.min(VINYL_WORD.maxM, (y1 - y0) * VINYL_WORD.share), VINYL_WORD.minM, v.ink, v.hex, input.letters);
     }
     // Generic storefront upgrades: noren / café curtains / frosted lower privacy bands behind mullions.
     if (shopUpgradesOn() && !far) drawWindowDressing(b, input.template, c0, c1, zr, head, panes, pw, seed, room3d);
@@ -1693,7 +1716,7 @@ function groundFloorTris(input: RetailFrontInput, gf: GroundFloorDraw, e: WallFr
     for (const p of gf.piers) b.slab(s0 + p.a0 * W - 0.01, s0 + p.a1 * W + 0.01, 0, GF_DEPTH.pierOutStone + 0.03, base, base + h, hex, 'top', true);
   }
   // What fills each opening, set back in it.
-  const back = shifted(e, -recess), bb = new Builder(back), props = shopPropsFor(input.template);
+  const back = shifted(e, -recess), bb = new Builder(back), props = shopPropsFor(input.template, input.chain?.word ?? input.word);
   const shops = ops.map((o, i) => ({ o, i })).filter(x => x.o.kind === 'shop');
   const signIdx = gf.sign.opening !== undefined && ops[gf.sign.opening] ? gf.sign.opening : shops.slice().sort((p, q) => (q.o.a1 - q.o.a0) - (p.o.a1 - p.o.a0))[0]?.i;
   const word = input.chain ? input.chain.word : boardWord(look, input.word, input.ownWord);

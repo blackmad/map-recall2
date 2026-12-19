@@ -1203,7 +1203,7 @@ export const SIGN_MOUNTS = ['fascia', 'wall', 'glazing', 'awning'] as const;
 /** Characters the sign lettering can draw (signage.ts GLYPHS, case-folded). */
 export const SIGN_TEXT = /^[A-Za-z0-9&'.\- ]{1,40}$/;
 const SHOPFRONT_KEYS = ['colour', 'fascia', 'awning', 'name', 'sign', 'entrance', 'glazing', 'displayWindows', 'stallriser', 'stallriserColour', 'fasciaColour', 'residentialDoor', 'shopShare', 'bays', 'storeys', 'display', 'head', 'doorPui', 'bespoke', 'evidence'];
-const RETAIL_SLOT_KEYS = ['paint', 'awning', 'residentialDoor', 'shopShare', 'bays', 'storeys', 'evidence'];
+const RETAIL_SLOT_KEYS = ['paint', 'awning', 'residentialDoor', 'shopShare', 'bays', 'storeys', 'head', 'evidence'];
 
 export interface RetailSlotIntent {
   /** Measured ground-floor pui paint hint (#rrggbb or swatch) for the live storefront when the live extract carries none. */
@@ -1218,6 +1218,13 @@ export interface RetailSlotIntent {
   bays?: [number, number];
   /** 1 (default, ground storey) or 2 (double-height retail bay spanning storeys 0 and 1). */
   storeys?: 1 | 2;
+  /**
+   * Arched shop openings (Jan Pieter Heijestraat 108, 2026-12-18): each bay keeps its `round` or `segmental` head as
+   * architecture, an arched fanlight in the pui paint over a stone transom, and the open bay (the live layer's) stops at
+   * the transom, at least `RETAIL_VOID.archVoidM` tall (retailSlot.ts `retailFanlight`). Not with a rigid canopy or
+   * a two-storey slot. Absent = square bays, byte-identical.
+   */
+  head?: typeof SHOP_HEADS[number];
   evidence?: string;
 }
 const SIGN_KEYS = ['text', 'textColour', 'mount', 'background', 'span', 'align'];
@@ -2428,6 +2435,7 @@ export function validateIntent(input: unknown): CanalHouseIntent {
         }
         if (rs.shopShare !== undefined && !(rs.shopShare >= 0.4 && rs.shopShare <= 1)) problems.push(`${at}.retailSlot.shopShare: 0.4..1`);
         if (rs.shopShare !== undefined && !rs.residentialDoor) problems.push(`${at}.retailSlot.shopShare: only with residentialDoor`);
+        if (rs.head !== undefined) { oneOf(rs.head, SHOP_HEADS, `${at}.retailSlot.head`); if (rs.awning || rs.storeys === 2) problems.push(`${at}.retailSlot.head: not with a canopy or a two-storey slot`); }
         if (rs.awning && rs.awning.style !== 'rigid') problems.push(`${at}.retailSlot.awning: only structural rigid canopies belong on a retailSlot (fabric awnings come from the live storefront)`);
       }
     }

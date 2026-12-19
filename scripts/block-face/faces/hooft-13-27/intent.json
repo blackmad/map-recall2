@@ -690,10 +690,6 @@
        "displayWindows": 2,
        "stallriser": "low",
        "stallriserColour": "#2a2a28",
-       "awning": {
-        "style": "fabric-straight",
-        "colour": "#1c1c1a"
-       },
        "evidence": "strip 2024-12-11 x 1361-1632: a tall lit glass entrance in the centre, black awnings over the side windows, two small brass plaques"
       },
       "windowHeights": [
@@ -897,7 +893,6 @@
        "colour": "#2a3a30",
        "fascia": true,
        "fasciaColour": "#2a3a30",
-       "name": "De Posthoorn",
        "display": "#d09050",
        "entrance": "centre",
        "glazing": "split",

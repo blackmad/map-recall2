@@ -12,10 +12,14 @@ import {compileBuilding} from './compile.ts';
 import {validateIntent, type CanalHouseIntent, type FrontIntent} from './intent.ts';
 
 const FACE = 'baerle-32-50', PAND = '0363100012237282';
+const ACE_DIK = {colour: '#e8e4da', fascia: true, fasciaColour: '#e8e4da', name: 'Ace & Dik', display: '#d8b070', sign: {text: 'ACE & DIK', textColour: '#f0ece4', span: 0.8, mount: 'awning'}, entrance: 'right', glazing: 'split', displayWindows: 4, stallriser: 'low', stallriserColour: '#e8e4da', awning: {style: 'fabric-straight', colour: '#6e665e', extent: {from: 0.8, to: 0.97}}};
 const facts: BuildingFacts = JSON.parse(fs.readFileSync(`scripts/block-face/faces/${FACE}/pands/${PAND}/facts.json`, 'utf8'));
 function house(edit?: (f: FrontIntent) => void): CanalHouseIntent {
   const h = JSON.parse(fs.readFileSync(`scripts/block-face/faces/${FACE}/intent.json`, 'utf8')).houses.find((x: {pandId: string}) => x.pandId === PAND);
   const design = structuredClone(h.design);
+  // The face itself no longer bakes the tenant (blockFace/tenantStrip.ts, 2026-12-18): the kit feature is tested on the
+  // shopfront as the 2024-12-11 strip read it.
+  design.fronts[0].shopfront = structuredClone(ACE_DIK);
   if (edit) design.fronts.forEach(edit);
   return validateIntent({schemaVersion: 1, kind: 'canal-house', id: 'awning-sign-test', pandId: PAND, address: h.address, sources: [{id: 'strip', kind: 'street-panorama', capturedAt: '2024-12-11'}], ...design, notes: []} as CanalHouseIntent);
 }

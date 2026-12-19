@@ -503,10 +503,8 @@
       "bands": "storey",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#5a524a",
-       "fascia": true,
-       "fasciaColour": "#5a524a",
+      "retailSlot": {
+       "paint": "#5a524a",
        "head": "round"
       }
      }

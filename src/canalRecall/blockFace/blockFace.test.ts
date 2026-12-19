@@ -56,7 +56,9 @@ test('cornice groups from the intent snap when 3DBAG agrees and are reported whe
 test('Bilderdijkstraat 122-134 compiles to one chunk: gates, interference and photo storeys', async () => {
   const face = validateBlockFace(load(), order());
   const r = await compileBlockFace(face, facts(face));
-  assert.deepEqual(r.gates.filter(g => !g.pass), []);
+  // The pre-migration fixture bakes its tenants on purpose: the baked-tenant gate (tenantStrip.ts) refuses it; nothing else may fail.
+  assert.ok(r.gates.some(g => g.id === 'baked-tenant' && !g.pass), 'the baked-tenant gate reads the fixture\'s shop signs');
+  assert.deepEqual(r.gates.filter(g => !g.pass && g.id !== 'baked-tenant'), []);
   assert.deepEqual(r.interference.filter(i => !i.pass).map(i => i.left), []);
   // The 1902-03 row: ground + 3 storeys + gable (the per-house recipes had 4 upper storeys).
   for (const p of ['156287', '156286', '155418', '155417']) assert.equal(r.perPand.find(x => x.pand.endsWith(p))!.storeyHeightsM.length, 4, p);
@@ -115,7 +117,9 @@ test('Utrechtsestraat 48-76: 4-front pand, photo-trusted twin gables, front slit
   const face = validateBlockFace(JSON.parse(fs.readFileSync('src/canalRecall/blockFace/fixtures/shopfront-intents/utrechtse-48-76.json', 'utf8')), JSON.parse(fs.readFileSync(path.join(dir, 'discovery.json'), 'utf8')).members);
   const f = new Map(face.houses.map(h => [h.pandId, JSON.parse(fs.readFileSync(path.join(dir, 'pands', h.pandId, 'facts.json'), 'utf8')) as BuildingFacts]));
   const r = await compileBlockFace(face, f);
-  assert.deepEqual(r.gates.filter(g => !g.pass), []);
+  // The pre-migration fixture bakes its tenants on purpose: the baked-tenant gate (tenantStrip.ts) refuses it; nothing else may fail.
+  assert.ok(r.gates.some(g => g.id === 'baked-tenant' && !g.pass), 'the baked-tenant gate reads the fixture\'s shop signs');
+  assert.deepEqual(r.gates.filter(g => !g.pass && g.id !== 'baked-tenant'), []);
   assert.deepEqual(r.interference.filter(i => !i.pass).map(i => i.left), []);
   // 3DBAG puts 169207's eaves 1.7 m under its twin's; the strip shows one line: the photo-trusted group snaps it.
   const twin = r.ground.groups.find(g => g.trust === 'photo')!;

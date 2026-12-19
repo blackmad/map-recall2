@@ -21,6 +21,8 @@ import { setShopfronts, setShopTemplates } from '../../src/canalRecall/shopfront
 import { retailGroundOn } from '../../src/canalRecall/retailTemplates.js';
 import { groundFloorOn, setGroundFloors } from '../../src/canalRecall/groundFloor/extract.js';
 import { setShopAnchors, shopRunOn } from '../../src/canalRecall/shopRun.js';
+import { setRetailBays } from '../../src/canalRecall/retailBays/table.js';
+import { retailBaysOn } from '../../src/canalRecall/retailBays/flag.js';
 import { registerFactsEnabled, registerFactsFromExtract, type RegisterFactsMap } from '../../src/canalRecall/facade/registerRecipe.js';
 import { stampTile } from '../../src/canalRecall/buildingTilesBrowser.js';
 import { gameTileEnricher } from '../../src/canalRecall/gameTileEnricher.js';
@@ -43,7 +45,7 @@ export const COVERS = process.env.COVERS_FILE ? path.resolve(process.env.COVERS_
 // covers.json is NOT here (house line H3): it reaches the world only through each cell's hide list, so each tile hashes
 // its own slice of it (tileCoversHashes below) and an install rebuilds the cells of the tiles it covers, not the city.
 // Lane shop-band-ground: the shop anchors are an input only with SHOP_RUN on (shopRun.ts), so the default hash is unchanged.
-export const GLOBAL_INPUTS = ['monument-gables.json', 'monument-facts.json', 'landmark-buildings.json', 'shopfronts.json', 'rail-infra-buildings.json', 'industrial-buildings.json', ...(shopRunOn() ? ['shop-anchors.json'] : []),
+export const GLOBAL_INPUTS = ['monument-gables.json', 'monument-facts.json', 'landmark-buildings.json', 'shopfronts.json', 'rail-infra-buildings.json', 'industrial-buildings.json', ...(shopRunOn() ? ['shop-anchors.json'] : []), ...(retailBaysOn() ? ['retail-bays.json'] : []),
   // Lane shopfront-feedback-20261123: the shop templates (and the ground floors they carry) the runtime decorator stamps;
   // before this the compiler never installed them, so every baked cell drew plain shopfronts (Leentje's historic pui).
   ...(retailGroundOn() ? ['shop-templates.json', ...(groundFloorOn() ? ['ground-floors.json'] : [])] : [])].map(f => path.join(EXTRACT, f));
@@ -144,6 +146,11 @@ export function gameChain(options: { registerFacts?: RegisterFactsMap | null } =
     const st = path.join(EXTRACT, 'shop-templates.json');
     setShopTemplates(fs.existsSync(st) ? readJson(st) : null);
   }
+  // Live retail bays (retailBays/, default on since 2026-12-17): installed before the templates stamp the city, as
+  // ownWorldView.loadDecorationExtracts does. Without it no baked cell carried `retailBays`, the runtime adopts world-v1
+  // copies without re-decorating, and every custom model's open bay drew as a black lined void on the default world
+  // (Haarlemmerdijk 93-113, 2026-12-18) while `?world=live` drew the fronts.
+  if (retailBaysOn()) { const rb = path.join(EXTRACT, 'retail-bays.json'); setRetailBays(fs.existsSync(rb) ? readJson(rb) : null); }
   // Lane shop-band-ground (SHOP_RUN=1, shopRun.ts): the shops' anchor points; SHOP_ANCHORS_FILE reads a staged file.
   if (shopRunOn()) { const file = process.env.SHOP_ANCHORS_FILE ? path.resolve(process.env.SHOP_ANCHORS_FILE) : path.join(EXTRACT, 'shop-anchors.json'); setShopAnchors(fs.existsSync(file) ? readJson(file) : null); }
   const decorate = gameDecorator({ gables, landmarkIds, listed, registerFacts }) as (f: Feature) => Feature;

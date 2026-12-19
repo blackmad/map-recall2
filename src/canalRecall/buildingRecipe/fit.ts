@@ -31,7 +31,7 @@ import {BELT_FRONT, basementDoorOpening, doorSurroundSlabs, earedFrame, earedSto
 import type {CanalhouseOrnament} from '../canalhouseRecipes.ts';
 import {rosetteOrnaments, rosettesInPlaceOfWindows} from './rosettes.ts';
 import {planStoop, stoopBlocks, type StoopPlan} from './stoop.ts';
-import {RETAIL_VOID, retailSlotShop, retailVoidFit, type RetailVoid} from './retailSlot.ts';
+import {RETAIL_VOID, retailFanlight, retailSlotShop, retailVoidFit, type RetailVoid} from './retailSlot.ts';
 
 /** Projection of a stone-faced tower's facing (`towers[].finish: 'stone'`): two of the kit's 4.5 cm relief steps (window sheets
  *  stand 4.5 / 9 / 13.5 cm proud, geometryAudit floatTol), past the audit's 2-8 cm near-z-fight band and its 3 cm zfight-tight. */
@@ -703,7 +703,13 @@ function layoutFront(f: FrontIntent, width: number, heightTop: number, era: {pre
     else { if (door[0] - left > 0.6) shopSpans.push([left, door[0]]); if (right - door[1] > 0.6) shopSpans.push([door[1], right]); }
     if (slot) {
       // Open retail bays (retailSlot.ts): one lined void per span, no pui, glass or bars; a span too narrow for a unit stays wall.
-      shopSpans.filter(([a, b]) => b - a >= RETAIL_VOID.minWidthM).forEach(([a, b], i) => openings.push({id: `retail-void-${i}`, kind: 'window', leftM: round(a), bottomM: round(bottom), widthM: round(b - a), heightM: round(top - bottom), trimWidthM: RETAIL_VOID.trimM, recessM: RETAIL_VOID.depthM, void: true}));
+      shopSpans.filter(([a, b]) => b - a >= RETAIL_VOID.minWidthM).forEach(([a, b], i) => {
+        // An arched bay (`retailSlot.head`): the arch and its fanlight stay architecture over a stone transom; the void stops under it.
+        const arch = sf.head ? retailFanlight(sf.head, `retail-fan-${i}`, round(a), round(b - a), round(bottom), round(top)) : null;
+        if (sf.head && !arch) warnings.push(`${f.id}: retail-void-${i} has no room for its ${sf.head} head; the bay stays square`);
+        openings.push({id: `retail-void-${i}`, kind: 'window', leftM: round(a), bottomM: round(bottom), widthM: round(b - a), heightM: arch ? arch.voidHeightM : round(top - bottom), trimWidthM: RETAIL_VOID.trimM, recessM: RETAIL_VOID.depthM, void: true});
+        if (arch) { const {riseM, ...o} = arch.fan; const bars = Math.max(0, Math.round(o.widthM / 1.6) - 1); openings.push({...o, kind: 'window', trimWidthM: RETAIL_VOID.fanTrimM, verticalBars: Array.from({length: bars}, (_, k) => round((k + 1) / (bars + 1), 4)), horizontalBars: [], head: 'segmental', headRiseM: riseM, frameSurface: 'shop', barSurface: 'shop'}); }
+      });
       shopSpans.length = 0;
     }
     const glazing = sf.glazing ?? 'split';
@@ -1058,7 +1064,7 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
     const relieving = (o: CanalhouseOpening) => { const span = o.widthM + 2 * outM, rise = relievingRise(span); return {left: o.leftM - outM, top: o.bottomM + o.heightM + (headRing?.springGap ?? 0.04) + rise, w: span, rise}; };
     const ringSegments = front.windowHead?.kind === 'relieving' && !roundRing && !tallRing ? RELIEVING_ARCH.segments : undefined;
     const archOf = (o: CanalhouseOpening) => front.windowHead?.kind === 'relieving' ? relieving(o) : {left: o.leftM, top: o.bottomM + o.heightM, w: o.widthM, rise: o.headRiseM!};
-    const ringedOpenings = () => elevation.openings.value.filter(o => !o.id.includes('shop') && (front.windowHead?.kind === 'relieving' ? o.kind === 'window' && onHeadStorey(o.id) : o.head === 'segmental' && !!o.headRiseM && !(front.doorArch && o.id === 'door')));
+    const ringedOpenings = () => elevation.openings.value.filter(o => !o.id.includes('shop') && !o.id.startsWith('retail-fan-') && (front.windowHead?.kind === 'relieving' ? o.kind === 'window' && onHeadStorey(o.id) : o.head === 'segmental' && !!o.headRiseM && !(front.doorArch && o.id === 'door')));
     // `style: springers` draws no ring (the springer blocks are dressings, below). A `doorArch` portiek is laid in the wall brick: no ring.
     if (ringSurface && headRing?.style !== 'none' && headRing?.style !== 'springers') {
       const ringed = ringedOpenings();

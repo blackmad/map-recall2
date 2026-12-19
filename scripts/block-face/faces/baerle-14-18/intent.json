@@ -216,13 +216,7 @@
        "colour": "#e8e8e2",
        "fascia": true,
        "fasciaColour": "#e8e8e2",
-       "name": "Flaneur",
        "display": "#e0c890",
-       "sign": {
-        "text": "FLANEUR",
-        "textColour": "#b8bcbc",
-        "span": 0.3
-       },
        "entrance": "centre",
        "glazing": "split",
        "displayWindows": 2,
@@ -338,14 +332,7 @@
        "colour": "#28323a",
        "fascia": true,
        "fasciaColour": "#3a4a54",
-       "name": "Piastrelle",
        "display": "#c89858",
-       "sign": {
-        "text": "piastrelle",
-        "textColour": "#b8c8d0",
-        "span": 0.35,
-        "align": "centre"
-       },
        "entrance": "right",
        "glazing": "single",
        "stallriser": "low",

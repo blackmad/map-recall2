@@ -254,12 +254,6 @@
        "shopfront": {
         "colour": "#2b2d2a",
         "fascia": false,
-        "name": "Ai Asian Food",
-        "sign": {
-         "text": "Ai Asian Food",
-         "textColour": "white",
-         "mount": "glazing"
-        },
         "entrance": "left",
         "residentialDoor": {
          "side": "left",
