@@ -59,7 +59,8 @@
   record of the streets under it, so the street climbed onto the deck; the deck then looked "low over the ground" (deckCarry.ts
   measured from the lifted ground) and the street under it was cut away. `passesUnder` (wayDecks.ts) records the stretches where
   the deck stands 2 m or more clear of the relief with surveyed ground under its own polygon, across its width and in the neighbour
-  cells' streets too (the Ringweg-West's cycle path was cut away without them), the rise is measured from the street (`carryLand`), and such a deck has an
+  cells' streets too (the Ringweg-West's cycle path was cut away without them), and where a mapped
+  street crosses beneath (the Johan van Hasseltweg's junction was dented by its own approach without that test), the rise is measured from the street (`carryLand`), and such a deck has an
   underside and edges but no guessed piers or solid ends (`slabOnly`, bridgeKit.ts: a guessed pier stood across the
   Europaboulevard). 45 of the city's 49 such decks have streets under them. Around 4.8903,52.33646: 425 of 1089 points without ground before, 5 after.
 - The Oostertoegang had brick arches with De Bogen's dark shop infill standing across the road. It has no arch: steel decks on

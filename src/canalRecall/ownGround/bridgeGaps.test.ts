@@ -95,10 +95,11 @@ test('passesUnder: a dry way deck standing clear of the ground over a street; a 
   const line = { x: arr(i => i * 3), y: arr(() => 0), s: arr(i => i * 3), h: arr(() => 0), halfWidth: arr(() => 6), deck: [6, 114] as [number, number] };
   // Banks at level 5, open ground at 0 between 30 and 60, a dip of 1 m only at 90..102.
   const ground = (x: number) => (x >= 30 && x <= 60 ? 0 : x >= 90 && x <= 102 ? 4 : 5);
-  assert.deepEqual(passesUnder(line, ground, x => x >= 42 && x <= 48), [[30, 60]], 'runs on as far as the deck is clear');
-  assert.deepEqual(passesUnder(line, ground, (x, y) => x >= 42 && x <= 48 && y > 4), [[30, 60]], 'a street under the edge only');
-  assert.deepEqual(passesUnder(line, ground, x => x >= 90 && x <= 102), [], 'a ramp 1 m over the ground is its own road');
-  assert.deepEqual(passesUnder(line, ground, () => false), [], 'open ground with no street');
+  assert.deepEqual(passesUnder(line, ground, x => x >= 42 && x <= 48, [45]), [[30, 60]], 'runs on as far as the deck is clear');
+  assert.deepEqual(passesUnder(line, ground, (x, y) => x >= 42 && x <= 48 && y > 4, [45]), [[30, 60]], 'a street under the edge only');
+  assert.deepEqual(passesUnder(line, ground, x => x >= 90 && x <= 102, [96]), [], 'a ramp 1 m over the ground is its own road');
+  assert.deepEqual(passesUnder(line, ground, () => false, [45]), [], 'open ground with no street');
+  assert.deepEqual(passesUnder(line, ground, x => x >= 42 && x <= 48, [100]), [], 'the road\'s own approach: no street crosses');
 });
 
 test('a dry way deck over streets is a slab: nothing of it stands in the street, at the spans or past them', async () => {

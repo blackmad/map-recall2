@@ -102,7 +102,7 @@ import { DIP_BLEND_M, DIP_FOOT_REACH_M, DIP_MAX_M, DIP_PAD_M, DIP_STEP_M, emptyD
 import { FLOORS_OFF, floorsOffRecords, underRailRelief, type UnderRailFloor } from './underRail.js';
 import { allFloorCaps, capZ, reliefCapIndex, taperedCapIndex, underFloorCap, type FloorCap } from './groundV2Caps.js';
 import { CARRIED_PROBE_M, carriedStretches, claimSpan, cutWaterDeckAt, ROAD_CARRIES, endLiftFor, END_LIFT_CLASSES, END_LIFT_REACH_M, endLiftEdges, registeredDeckAt, REGISTERED_WATER_MAX_M, waterDeckUnder, nearRegistered, registeredDeckProfile, registeredRoadDecks, slicePolyline, type RegisteredDeck } from './registeredDecks.js';
-import { APPROACH_M, trackHoldStation, joinVoidEnds, passesUnder, OVER_FLAT_REACH_M, wayEndWindows, WAY_DECK_CLEAR_M, WAY_OPENING_REACH_M, bridgeWayBundles, capDeckSides, deckEdgeSides, setDeckSides, ROAD_EDGE_REACH_MAX_M, roadEdgeSides, joinChains, groupWayDecks, wayDeckCrossing, WAY_DECK_GROUP_M, dryWayDeckProfile, narrowDryDeck, isWayDeckFamily, crossesTrack, runOverEndHoles, wayDeckHighway, wayOpeningDeck, type WayDeckInput } from './wayDecks.js';
+import { APPROACH_M, trackHoldStation, joinVoidEnds, deckLines, passesUnder, OVER_FLAT_REACH_M, wayEndWindows, WAY_DECK_CLEAR_M, WAY_OPENING_REACH_M, bridgeWayBundles, capDeckSides, deckEdgeSides, setDeckSides, ROAD_EDGE_REACH_MAX_M, roadEdgeSides, joinChains, groupWayDecks, wayDeckCrossing, WAY_DECK_GROUP_M, dryWayDeckProfile, narrowDryDeck, isWayDeckFamily, crossesTrack, runOverEndHoles, wayDeckHighway, wayOpeningDeck, type WayDeckInput } from './wayDecks.js';
 import { RoadIndex } from './roadSurfaces.js';
 import { DRY_EDGE_M, edgesBox, holeCarry, holeCrossStations, surveyDeckCaps, surveyDeckEdges, surveyDeckEdgesSteps, taperDeckEdges } from './bridgeGaps.js';
 import { landedPlatformRings } from './landedPlatforms.js';
@@ -1276,8 +1276,9 @@ export class GroundStore {
         // Only now (the loop above reads the earlier decks' half-widths as their carriageways): the survey sets the width.
         // Where the survey has ground under the deck's own polygon (a street, its pavement), that ground passes beneath it: it
         // climbed onto the deck, and a rider under it saw the sky where the street was (station RAI, Ringweg-Zuid 7370137).
+        const streets = crossersFinder(osms.flatMap(o => o?.ways ?? []).filter(w => w.tags.highway && !(w.tags.bridge && w.tags.bridge !== 'no') && !(w.tags.tunnel && w.tags.tunnel !== 'no')), toLocal, groundSlicesOn());
         for (const p of dry) if (!p.registered) {
-          const under = passesUnder(p, this.deckGround, (x, y) => idx.onDeck(x, y) && idx.onGround(x, y));
+          const under = passesUnder(p, this.deckGround, (x, y) => idx.onDeck(x, y) && idx.onGround(x, y), deckLines(p).flatMap(l => holeCrossStations(l, streets(p.bbox))));
           if (under.length) p.under = [...(p.under ?? []), ...under].sort((a, b) => a[0] - b[0]);
         }
         for (const p of dry) if (!p.registered) narrowDryDeck(p);
