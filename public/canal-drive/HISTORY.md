@@ -6,6 +6,7 @@
   point by point. Under a deck that bank is AHN's guess, up and down by 2 m from one point to the next.
 - `stage-under-rail-walls.ts` runs after the planner. A street's walls share one top, the deck's underside over them, and step down
   where they leave the deck. The street's level runs on 2 m behind a wall, so the bank's paving no longer comes through its foot.
+  w1413821200 keeps its planned width: there the bank tore open behind the wall.
   Kept as planned: the Westerdokskade (its bank climbs) and w700438205 (its photo shows a low sloping bank).
 - The Oostertoegang had sloping heaps of paving between the columns; its photo shows a wall. It has one now, 4.9 m from the cycle
   path's middle, where the surveyed pavement ends.

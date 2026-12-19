@@ -13,6 +13,8 @@ const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.spli
 const KEEP = new Set([738234410, 700438205]);
 /** Where the survey's pavement ends farther out than the planner's wall: the wall stands there, metres from the street's middle (roads-v1: 4.8 to 4.9 m beside the Oostertoegang's cycle path). */
 const AT_M = new Map([[609828090, 4.9]]);
+/** Streets whose level stays as wide as planned: w1413821200's bank tore open 2 m behind the wall (check:under-rail-edges: 3 hole points, 3 open edges, 2026-12-20). */
+const NARROW = new Set([1413821200]);
 /** Rider's headroom: what hangs lower over a wall is a girder or a lamp, not the deck. */
 const CLEAR_M = 2.2, BEHIND_M = 2, INTO_DECK_M = 0.2;
 const read = async (p: string) => { const b = readFileSync(`public/data/extracts/amsterdam/${p}`); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
@@ -37,7 +39,7 @@ for (const [way, list] of byWay) {
       const p = toLocal(q[0], q[1]) as V; let i = -1, best = 0.7; line.forEach((c, k) => { const d = Math.abs(Math.hypot(c[0] - p[0], c[1] - p[1]) - from); if (d < best) { best = d; i = k; } });
       if (i < 0) return q;
       const a = line[Math.max(0, i - 1)], b = line[Math.min(line.length - 1, i + 1)], left = (b[0] - a[0]) * (p[1] - line[i][1]) - (b[1] - a[1]) * (p[0] - line[i][0]) > 0, at = off ?? from, reach = left ? l : r;
-      reach[i] = +Math.max(reach[i], at + 1 + BEHIND_M).toFixed(1);
+      if (!NARROW.has(way)) reach[i] = +Math.max(reach[i], at + 1 + BEHIND_M).toFixed(1);
       return off === undefined ? q : fromLocal(line[i][0] + (p[0] - line[i][0]) * at / from, line[i][1] + (p[1] - line[i][1]) * at / from).map(v => +v.toFixed(6)) as V;
     });
     f.l = l; f.r = r;
