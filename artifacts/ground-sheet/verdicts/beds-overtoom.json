@@ -1,0 +1,18 @@
+{
+ "pair": "beds-overtoom",
+ "sheet": "artifacts/ground-sheet/green-beds-blind",
+ "n": 2,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the bed meets the paving flush in 2; in 1 a wall shows along the back edge, so it is sunk",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "de06a79f8a7057d7942c4131383a500b5ba21844",
+   "after": "616db059d201aca86e4fedc2a3b7b171c3e6c67a"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/beds/answer.txt"
+}
