@@ -66,7 +66,7 @@
         4.89034,
         52.38244
       ],
-      "images": [{"src": "whats-new/2026-12-19/fps-labels-before.jpg", "alt": "Korte Prinsengracht in first person: the name drawn on the canal and again on the quay", "caption": "Before"}, {"src": "whats-new/2026-12-19/fps-labels-after.jpg", "alt": "Korte Prinsengracht in first person: the name drawn once", "caption": "After"}]
+      "images": [{"src": "whats-new/2026-12-19/fps-labels-before.jpg", "guard": {"target": [0.79, 0.47, 0.13, 0.07]}, "alt": "Korte Prinsengracht in first person: the name drawn on the canal and again on the quay", "caption": "Before"}, {"src": "whats-new/2026-12-19/fps-labels-after.jpg", "alt": "Korte Prinsengracht in first person: the name drawn once", "caption": "After"}]
     },
     {
       "date": "2026-12-19",
