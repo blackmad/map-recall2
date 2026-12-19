@@ -8,6 +8,10 @@
       "where": [
         4.8495353,
         52.3729654
+      ],
+      "images": [
+        {"src": "whats-new/2026-12-19/shop-tenants-before.jpg", "alt": "Bilderdijkstraat 46-48 before: a blank white shop front and a coffee bar signed Monks Roasters", "caption": "Before: the clothes shop had no name and Dubble showed the old tenant"},
+        {"src": "whats-new/2026-12-19/shop-tenants-after.jpg", "alt": "Bilderdijkstraat 46-48 after: the fronts read BESTSELLER and Dubble", "caption": "After: Bestseller and Dubble, as they are today"}
       ]
     },
     {
@@ -95,15 +99,6 @@
       "title": "Balconies and ledges have undersides",
       "text": "Looking up at a balcony, a canopy or a projecting ledge no longer shows a hollow box: every raised part that sticks out from a wall now has a bottom.",
       "images": []
-    },
-    {
-      "date": "2026-12-19",
-      "title": "Shops you reported now show the right business",
-      "text": "Eleven shops from riders' notes now show the business that's really there, including Fest, Dubble, Aldi with its logo, Ekoplaza on its own corner, Gideon Italiaander in red and Kringloop West. Lingerie shops get their own look, and Gays & Gadgets gets the same leather pride room as Mister B. Bikes parked outside shops no longer overlap and have rounder wheels.",
-      "where": [
-        4.8495353,
-        52.3729654
-      ]
     },
     {
       "date": "2026-12-19",
