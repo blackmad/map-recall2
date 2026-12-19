@@ -25,7 +25,7 @@ import type { DeckSurface, HeightFn, Vec2 } from './surface.js';
 import { sideWidths } from '../elevation/bridgeDeck.js';
 import { waterOutside, type CrossingTest } from './railingRuns.js';
 import { dryOverpassFacts, isDryOverpass } from './dryOverpasses.js';
-import { HOLE_M } from './wayDecks.js';
+import { DRY_WAY_DECK, HOLE_M } from './wayDecks.js';
 /** How far outside a way deck's edge over a hole the drop is looked for (past the deck's DECK_BLEND_M). */
 export const HOLE_DROP_PROBE_M = 1.5;
 
@@ -305,7 +305,13 @@ export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater:
   }
   let spans: [number, number][] = p.water ? [[Math.max(p.water[0], rows[0].s), Math.min(p.water[1], rows[rows.length - 1].s)]] : runs;
   let floorZ = waterZ;
-  if (!spans.length && p.under?.length) {
+  // A dry way deck over streets (wayDecks.ts passesUnder): a slab open over its whole length, no guessed piers. A street
+  // may pass under its edge where the centre line is already over land, so a solid end would stand in it.
+  const slabOnly = p.family === DRY_WAY_DECK && !p.registered && !!p.under?.length;
+  if (!spans.length && slabOnly) {
+    spans = [[rows[0].s, rows[rows.length - 1].s]];
+    floorZ = Math.min(...rows.map(r => Math.min(r.gL, r.gR)));
+  } else if (!spans.length && p.under?.length) {
     spans = p.under.map(([a, b]): [number, number] => [Math.max(a, rows[0].s), Math.min(b, rows[rows.length - 1].s)]).filter(([a, b]) => b > a);
     let minG = Infinity;
     for (const r of rows) {
@@ -346,7 +352,7 @@ export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater:
     const l = edge('wL'), r = edge('wR');
     return l === null || r === null ? [] : [[l, r]];
   }) } : undefined;
-  const { mesh, info: k } = buildKit({ id: p.id, kind, material, rows, ...(dry ? { dry } : {}), parapet: [p.deck[0], p.deck[1]], spans, waterZ: floorZ, lod: detail ? 0 : 1, facts, ...(oneSpan ? { oneSpan } : {}), ...(flush ? { flush } : {}), ...(sides ? { parapetSides: sides } : {}), ...(crossing ? { crossing } : {}) });
+  const { mesh, info: k } = buildKit({ id: p.id, kind, material, rows, ...(dry ? { dry } : {}), ...(slabOnly ? { slabOnly } : {}), parapet: [p.deck[0], p.deck[1]], spans, waterZ: floorZ, lod: detail ? 0 : 1, facts, ...(oneSpan ? { oneSpan } : {}), ...(flush ? { flush } : {}), ...(sides ? { parapetSides: sides } : {}), ...(crossing ? { crossing } : {}) });
   info?.push({ id: p.id, kind, triangles: k.triangles, level: k.level, railingPosts: k.railingPosts, piers: k.piers, arches: k.arches, abutments: k.abutments, lamps: k.lamps, topRows: idx.length, ...(mouth ? { mouth } : {}), ...(sides ? { parapetSides: sides } : {}) });
   return mesh;
 }

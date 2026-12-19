@@ -51,6 +51,20 @@
 - `check:rail-joins` hid both: it printed 40 entries of each list at most, and a listed join could get worse unseen. It prints
   all of them now, and fails when a listed join's step grows by more than 0.1 m. Pin `amstel-metro-beside-floors`.
 
+## Under the tracks, the whole city (2026-12-19)
+
+- David: "you gotta do this citywide". 33 stations with a viaduct looked at from the saddle; the scans take every cell with
+  `CANAL_AREA=city`.
+- Station RAI, the Europaboulevard under the A10: a hole with the sky in it. A road deck over a railway (`dry-way-deck`) kept no
+  record of the streets under it, so the street climbed onto the deck; the deck then looked "low over the ground" (deckCarry.ts
+  measured from the lifted ground) and the street under it was cut away. `passesUnder` (wayDecks.ts) records the stretches where
+  the survey has ground under the deck's own polygon, the rise is measured from the street (`carryLand`), and such a deck has an
+  underside and edges but no guessed piers or solid ends (`slabOnly`, bridgeKit.ts: a guessed pier stood across the
+  Europaboulevard). 45 of the city's 49 such decks have streets under them. Around 4.8903,52.33646: 425 of 1089 points without ground before, 5 after.
+- The Oostertoegang had brick arches with De Bogen's dark shop infill standing across the road. It has no arch: steel decks on
+  brick piers with stone caps (panoramas TMX7316010203-002532_pano_0000_001849 and _001584). `brickPiers` in MASONRY_VIADUCT_BOXES.
+- `stage-under-rail.ts` plans the whole city. Walls only where a photo shows one.
+
 ## Park walls open where a path crosses them (2026-12-19)
 
 - David on the Geert Geertsenbrug (feedback 9f353ddb): "this bridge has issues still (brown wall)". The survey's park wall ran

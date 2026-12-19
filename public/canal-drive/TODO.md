@@ -46,8 +46,15 @@ windows. Not started; ground work has the week's budget.
   - a raised track bed's side wall at a bridge's end across a skew street: 739107380, 30768416 (railTracks.ts: `decked` false, walls to the land).
   - Centraal's passage wall along the line: 1014938186; not looked at: 526583461, 777304341, 1150459011, 609828090, 83012559.
   - low decks at the Dijksgracht (1178529647, 738245705, 328849644): check the rail levels.
-- 4 streets wait for a panorama or a better bank (`underRailBack.json`): 38751333 and 909763528 (the photo shows no bank wall), 858175204
-  (no photo within 45 m), 408640599 (the path itself climbs to the deck).
+- Streets still drawn as before under the tracks (`underRailBack.json`, whole city): 38751333 Van der Madeweg and 909763528
+  Isolatorweg (the photos show no wall at the bank), 858175204 Diemen Zuid (no photo within 45 m), 408640599 (the path itself climbs
+  to the deck), and four at Holendrecht (1564763544, 181863416, 222610227, 222610230): the photo
+  recording_2024-10-18_11-02-58_00093 shows a steep tiled slope up to the deck, not a wall. They need a slope steeper than the planner allows.
+- Station sweep of 2026-12-19, not looked into yet: Ganzenhoef (pillar on the Strandvlietpad, 4.97157,52.32557), Sloterdijk (cycle path
+  ends at a parapet, 4.83720,52.38759), RAI (low wall across a cycle path, 4.89087,52.33617), Muiderpoort (Oosterspoorplein heaves up,
+  jagged deck edge, 4.93083,52.36041), strips of sky in the ground at Centraal west (4.89615,52.37995) and Duivendrecht
+  (4.93519,52.32346), Noord (service road, 4.93299,52.40282), a floating roof slab at Gein (4.98821,52.29615). `rail-infra-buildings.json`
+  still lists arch infill for buildings at the Oostertoegang, if there are any: rebuild it when it is next published.
 - The new walls end as free-standing tips where the bank behind falls away (up-1413821200, up-35582942).
 - Left by the blind review of ten floored streets (2026-12-19, artifacts/ground-sheet/verdicts/u-*, w-*), on main's drawing too:
   - way 408640599 (4.9369,52.4054): the path climbs from -2.6 to 3.3 m NAP, the deck's level, just past the bridge, and a pale void stands where the water should be.

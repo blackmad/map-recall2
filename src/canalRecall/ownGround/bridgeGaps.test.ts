@@ -89,6 +89,25 @@ test('a deck polygon half on a deck is drawn, without its triangles over a groun
   assert.equal(deckShare(flat, tris, () => false, () => false), null, 'off every deck: not drawn');
 });
 
+test('passesUnder: the stretches of a dry way deck with surveyed ground under its polygon, inside its span only', async () => {
+  const { passesUnder } = await import('./wayDecks.js');
+  const n = 41, line = { x: Float64Array.from({ length: n }, (_, i) => i * 3), y: new Float64Array(n), s: Float64Array.from({ length: n }, (_, i) => i * 3), deck: [6, 114] as [number, number] };
+  // A street at 30..60, another running out past the deck's end, one lone station at 75.
+  const below = (x: number) => (x >= 30 && x <= 60) || x === 75 || x >= 99;
+  assert.deepEqual(passesUnder(line, below), [[30, 60], [99, 114]]);
+  assert.deepEqual(passesUnder(line, () => false), []);
+});
+
+test('a dry way deck over streets is a slab: nothing of it stands in the street, at the spans or past them', async () => {
+  const { measuredDeckBody } = await import('./decks.js');
+  // 60 m long, 24 m wide, 6 m over flat land; the centre line has a street under it at 10..50 only.
+  const n = 121, arr = (f: (i: number) => number) => Float64Array.from({ length: n }, (_, i) => f(i));
+  const deck = (registered: boolean) => ({ profile: { id: 'OSM1', name: 'motorway', family: 'dry-way-deck', x: arr(i => i / 2), y: arr(() => 0), s: arr(i => i / 2), h: arr(() => 6), halfWidth: arr(() => 12), water: null, deck: [0, 60], bbox: [0, -12, 60, 12], under: [[10, 50]], ...(registered ? { registered } : {}) }, z: arr(() => 6), span: [0, 60], ends: [6, 6] }) as never;
+  const lowest = (registered: boolean) => { const p = measuredDeckBody(deck(registered), () => 0, () => false, -1.77, () => 6).positions; let z = Infinity; for (let i = 2; i < p.length; i += 3) z = Math.min(z, p[i]); return z; };
+  assert.ok(lowest(false) > 3, `the slab's lowest point is ${lowest(false).toFixed(2)} m over the street`);
+  assert.ok(lowest(true) < 0.5, 'a registered deck keeps its piers');
+});
+
 test('dryWayDeckProfile: a deck over the dry run, ends open, no water, a claim inside keeps it off', async () => {
   const { dryWayDeckProfile } = await import('./wayDecks.js');
   const w = { id: 1, name: 'busway', points: [[0, 0], [60, 0]] as [number, number][], halfWidth: 3 };

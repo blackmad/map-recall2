@@ -27,6 +27,10 @@ const PANORAMA = new Map([
   // ... ribbed grey cladding, a pale painted abutment, and the grey panels of the station hall at Zuid.
   [35582942, 'TMX7316010203-002918_pano_0000_000110'], [1014938186, 'b_20241121_1354_Track01_Sphere_00269'],
   [1284599850, 'TMX7316010203-002473_pano_0005_001110'], [66188104, 'TMX7316010203-002473_pano_0005_001110'],
+  // Outside the ring, seen 2026-12-19: pale tiles up to the deck on both sides of the station at Bijlmer, jointed concrete north of it.
+  [1066645308, 'recording_2024-10-24_07-57-43_01983'], [1482305034, 'recording_2024-10-24_07-57-43_01996'], [7051327, 'recording_2024-10-24_07-57-43_01994'],
+  [700438205, 'TMX7316010203-002608_pano_0000_000633'],
+  // Not 38751333 (Van der Madeweg) nor 909763528 (Isolatorweg): the photos show the stations' own rooms set back, no wall at the bank.
 ]);
 /** Streets a floor does not help, drawn as today, each with its reason. */
 const AS_TODAY = new Map([[408640599, 'the cycle path climbs from -2.6 to 3.3 m NAP, the deck, just past the floor: a fault of the path, the floor changes nothing (lost the blind review of 2026-12-19)']]);

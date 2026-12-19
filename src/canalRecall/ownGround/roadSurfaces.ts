@@ -689,6 +689,7 @@ export interface RoadBuildInput {
    * The land bridgeCarry measures a deck polygon's rise over (deckCarry.ts CarryInput.land); absent: `height`. A cell with
    * a registered dry deck (registeredDecks.ts, `?dryWayDecks=registered`) passes `streetHeight`: under the deck's hole
    * windows the street is at its own level, so a deck polygon 6 m over it is no low deck and the street under it stays.
+   * So does a cell with a dry way deck streets pass under (wayDecks.ts passesUnder; the Europaboulevard under the A10 was cut away).
    */
   carryLand?: HeightFn;
   /** The riding surface with the decks (GroundSurface.height), for h ≥ 1 polygons; see `deckLevelHeight`. */

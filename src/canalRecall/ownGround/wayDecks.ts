@@ -701,6 +701,16 @@ export function dryWayDeckProfile(w: WayDeckInput, dry: (x: number, y: number) =
   p.family = DRY_WAY_DECK;
   return p;
 }
+/** The stretches of a deck's span (metres along it) whose centre line has `below`: ground surveyed under the deck's own polygon. */
+export function passesUnder(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'deck'>, below: (x: number, y: number) => boolean): [number, number][] {
+  const out: [number, number][] = [];
+  for (let i = 0, open = false; i < p.s.length; i++) {
+    const on = p.s[i] >= p.deck[0] && p.s[i] <= p.deck[1] && below(p.x[i], p.y[i]);
+    if (on && open) out[out.length - 1][1] = p.s[i]; else if (on) out.push([p.s[i], p.s[i]]);
+    open = on;
+  }
+  return out.filter(([a, b]) => b > a);
+}
 /**
  * A dry way deck's core half-width (lane bridge-gaps-2, 2026-11-09, issue #178): the OSM way's drawn half-width can
  * reach past the survey's deck polygon (Ringweg-Zuid 7381715: 10.1 m, the deck polygon ends near 5 m, a ground-level
