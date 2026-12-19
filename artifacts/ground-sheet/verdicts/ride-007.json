@@ -1,18 +1,18 @@
 {
  "pair": "ride-007",
- "sheet": "artifacts/ground-sheet/soffit-blind",
- "n": 3,
+ "sheet": "artifacts/ground-sheet/viaduct-decks",
+ "n": 2,
  "outcome": "win",
  "why": "after closer",
- "reason": "the path, side road and wall run through under the decks as in the photo in 1; 2 has a huge tilted slab, gaps in the ground and a broken path",
+ "reason": "the dark closed deck, row of columns on the water side and grey concrete wall in 2 match the photo; in 1 the deck is missing behind the edge beam, open sky shows and the wall is red",
  "valid": true,
- "after": 1,
+ "after": 2,
  "pairs": [
   {
    "row": "desktop-under",
-   "before": "36558fe03fee127da07b1247cfb8843b5d73aed8",
-   "after": "07d8e6572d95978e04caeb8037f3585b41e2409a"
+   "before": "758505f14622c0e53cc505ef8aed93eb652123de",
+   "after": "bc216f04ab8617d33f0fad9651bc4e2d5c5146e0"
   }
  ],
- "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/quay/answer.txt"
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/decks/answer.txt"
 }
