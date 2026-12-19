@@ -1,0 +1,18 @@
+{
+ "pair": "ride-030",
+ "sheet": "artifacts/ground-sheet/soffit-blind",
+ "n": 4,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "neither shows the open underpass well, but the ground by the ramp is smooth in 1; in 2 tilted paving slabs and torn spikes stand up at the wall",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "142c52842868df70e63a3b9cf7fe9d1d90bb08d8",
+   "after": "a3ce7c6f102685d649f2f8b68e98cf81e6948992"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/quay/answer.txt"
+}

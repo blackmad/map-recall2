@@ -1,5 +1,45 @@
 # Canal Recall — what is built
 
+## Rail viaducts are closed underneath (2026-12-19)
+
+- David under the Westerdokskade viaduct: "still seeing through to the sky". Every rail slab's underside was wound to face up, and the
+  deck material is one-sided, so from below each slab was open, everywhere in the city. It faces down now (railTracks.ts).
+- Between the slabs the deck is closed out to the survey's outline (`railDecks.ts`; `railDeckRings.json`, BGT overbruggingsdeel,
+  `build-rail-decks.ts`). Decks with separate outlines keep their gap.
+- The Haarlemmer Houttuinen's road deck (BRU0095) was cut to the water by the skewed-arch rule: a dark wedge, an open deck end and brick
+  walls. A dry overpass is one flat deck now, concrete, on columns along the quays. The Westerdokskade's bank wall is concrete (panoramas)
+  and meets the road deck's abutment; the pale strip between them is gone.
+- `npm run check:deck-sky`: rays straight up from rider height, before and after: Westerdokskade 13045 -> 253, De Bogen 11528 -> 0,
+  Planciusstraat 9160 -> 0, Muiderpoort 5997 -> 91, metro Amstel 2541 -> 1, the Houttuinen's road deck 2938 -> 0.
+
+## Whole paths under the decks at the Westerdokskade (2026-12-19)
+
+- David's ride on build 32fb98d ("path still looks broken", "even worse here", "bad underneath"). These flaws are older than the
+  floors of PR 449: drawn without any floor, the same slits, floating pieces and draped paving show.
+- **Slits:** `dropCoveredLand` drops every 1 m piece of land a street touches under a raised deck, also the part the street does not
+  cover. `sealUnderDeck` (`underDeckSeal.ts`) puts that land back, tucked 6 cm under the street's edge. Land under a levelled
+  street is kept too.
+- **Draped paving and walls across paths:** street triangles hung from a deck's height to the ground. `dropCliffs` takes such a
+  cliff whole; taking only its tall triangles left a row of teeth in the sky at 4.85344,52.33773. `dropSlots` takes pieces left
+  in the slot between two decks.
+- **The path stopped at the deck** because BGT has only the deck's polygon there. `runOn` draws the cycle path and the road on,
+  as the panoramas show (b_20241211_1256_Track14_Sphere_00119, TMX7316010203-002924_pano_0001_000041).
+- The service road's floor runs on under the Houttuinen's deck (`BESIDE`, stage-under-rail.ts).
+- `npm run check:under-rail-edges` scans every levelled street for holes, open edges and steps. `check:rider-level` now fails
+  when a Westerdok ride misses a waypoint it can reach. westerdok-path did arrive; the count was read before the last step.
+  westerdok-turn's last two waypoints are out of reach from below, so it must reach two.
+
+## The tracks keep their level beside a levelled street (2026-12-19)
+
+- The floors under rail bridges (PR 449) lower the relief, and the tracks read that relief in three places: their levels, the
+  crossing ramps and the lift over the land. The metro by Amstel station (52.3478,4.9168) got steps of
+  0.27-0.51 m; the tracks at Muiderpoort station (52.36108,4.93172) dived up to 3.4 m to the street at the bridge's end.
+- `GroundSurface.floorDrop` says how far a floor lowers the land; the tracks stand on the land without it (`bedLand`,
+  railTracks.ts), while their banks and toes still reach the land as drawn. That land is
+  read off the drawn grid, as before the floors, so the joins at both stations measure what they did before PR 449.
+- `check:rail-joins` hid both: it printed 40 entries of each list at most, and a listed join could get worse unseen. It prints
+  all of them now, and fails when a listed join's step grows by more than 0.1 m. Pin `amstel-metro-beside-floors`.
+
 ## First-person street names: once in view, held on the street (2026-12-19)
 
 - David on Korte Prinsengracht (build 32fb98d): "why is this label here four times", and the labels were "stuttering/moving

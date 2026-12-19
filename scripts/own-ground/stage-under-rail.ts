@@ -17,7 +17,9 @@ const HALF: Record<string, number> = { primary: 6, secondary: 5.5, tertiary: 4.5
 const EXCLUDED = new Set([1023788384, 1024339129, 1024339130, 604727373, 112515068, 43278123, 532747587, 737950168, 1361458551, 1389653794, 35400277, 35400278]);
 /** Streets whose floor runs on past the deck beside a bank the panorama shows walled (metres): the Westerdokskade service road, on to the bridge BRU0095 (Track14_Sphere_00114). */
 const RUN_ON = new Map([[738234410, 4]]);
-/** Streets whose panorama shows a brick wall at the embankment: the only ones that get one. The rest slope back to the relief. */
+/** Where a street's last wall runs on to, with its top (metres NAP): the Westerdokskade's bank wall meets the road deck BRU0095's abutment; the bank stood as a pale strip in the 1.7 m between them. */
+const WALL_TO = new Map<number, { at: V; hi: number }>([[738234410, { at: [4.890472, 52.382194], hi: 5.47 }]]);
+/** Streets whose panorama shows a wall at the embankment: the only ones that get one. The rest slope back to the relief. */
 const PANORAMA = new Map([[738234410, 'Track14_Sphere_00114'], [388105845, 'Track14_Sphere_00114']]);
 /** Streets a floor does not help, drawn as today, each with its reason. */
 const AS_TODAY = new Map([[408640599, 'the cycle path climbs from -2.6 to 3.3 m NAP, the deck, just past the floor: a fault of the path, the floor changes nothing (lost the blind review of 2026-12-19)']]);
@@ -114,6 +116,8 @@ for (const f of list) {
 const wayOf = (f: { id: string }) => Number(/^w(\d+)@/.exec(f.id)![1]), today = store.surface.relief, back: Record<string, string> = {};
 for (const f of list) {
   const pano = PANORAMA.get(wayOf(f));
+  const to = WALL_TO.get(wayOf(f)), last = f.walls?.[f.walls.length - 1];
+  if (to && last) { last.pts.push(to.at); last.lo.push(last.lo[last.lo.length - 1]); last.hi.push(to.hi); }
   if (pano) { f.pano = pano; continue; }
   delete f.walls; f.bl = []; f.br = [];
   const why = AS_TODAY.get(wayOf(f)); if (why) back[f.id] = why;
@@ -126,6 +130,11 @@ for (const f of list) {
     need.forEach((w, i) => out.push(Math.max(w, need[i - 1] ?? 0, need[i + 1] ?? 0)));
   }
 }
+/**
+ * Floors beside the plan: the Westerdokskade's road goes on from under the tracks to under the Haarlemmer Houttuinen's road deck, where
+ * AHN's fill stood up to 3 m over it (panorama TMX7316010203-002924_pano_0001_000041 shows it level through both). No rail bridge lies over it.
+ */
+const BESIDE: UnderRailFloor[] = [{id: 'w7376066@4.8903,52.3821', pts: [[4.890477, 52.382251], [4.890428, 52.382206], [4.89037, 52.382152], [4.89031, 52.382095], [4.89024, 52.38203], [4.890193, 52.382008]], nap: [0.73, 0.8, 0.95, 1.1, 1.3, 1.42], half: 3.5, l: [6, 6, 6, 6, 6, 6], r: [6, 6, 6, 6, 6, 6], bl: [2, 2, 2, 2, 2, 2], br: [2, 2, 2, 2, 2, 2]}];
 const strip = ({ hump: _h, line: _l, z: _z, runOn: _r, ...f }: (typeof list)[number]): UnderRailFloor => f;
 for (let again = true; again;) {
   again = false;
@@ -147,4 +156,4 @@ console.log(`${Object.keys(back).length} streets back to today's drawing`);
 const all = [...out.values()].filter(f => !back[f.id]).sort((a, b) => (a.id < b.id ? -1 : 1));
 console.log(`${all.length} streets under a rail bridge on a hump of ${HUMP_MIN_M} m or more; highest ${all.slice().sort((a, b) => b.hump - a.hump).slice(0, 8).map(f => `${f.id} ${f.hump.toFixed(1)} m`).join(' | ')}; over 1 m: ${all.filter(f => f.hump >= 1).length}`);
 // BACK keeps their lines: check:under-rail still judges those streets.
-if (!process.argv.includes('--dry')) writeFileSync(OUT, `[\n${all.map(f => `  ${JSON.stringify(strip(f))}`).join(',\n')}\n]\n`), writeFileSync(BACK, `{\n${list.filter(f => back[f.id]).sort((a, b) => (a.id < b.id ? -1 : 1)).map(f => `  ${JSON.stringify(f.id)}: ${JSON.stringify({ why: back[f.id], pts: f.pts, nap: f.nap, half: f.half })}`).join(',\n')}\n}\n`);
+if (!process.argv.includes('--dry')) writeFileSync(OUT, `[\n${[...all.map(strip), ...BESIDE].sort((a, b) => (a.id < b.id ? -1 : 1)).map(f => `  ${JSON.stringify(f)}`).join(',\n')}\n]\n`), writeFileSync(BACK, `{\n${list.filter(f => back[f.id]).sort((a, b) => (a.id < b.id ? -1 : 1)).map(f => `  ${JSON.stringify(f.id)}: ${JSON.stringify({ why: back[f.id], pts: f.pts, nap: f.nap, half: f.half })}`).join(',\n')}\n}\n`);
