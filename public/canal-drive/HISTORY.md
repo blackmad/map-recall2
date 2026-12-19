@@ -36,6 +36,12 @@
   `?extraUndersides=0` / `EXTRA_UNDERSIDES=0` turns it off. The reported Mr Nata deck itself was the dice access
   gallery removed in PR 445; on main the house has none. Pinned in facadeNoDiceLines.test.ts; coplanar audit and
   test:street-appearance pass.
+## CI: ground gets 120 min, rail runs on 2 slots (2026-12-19)
+
+- check:viaducts never finished on CI: the ground job was cancelled at its 60-min cap with viaducts still running
+  (PRs 448, 449), so every ground PR landed with viaducts unchecked on CI. Ground now has 120 min.
+- The rail job died mid-run without a log on PRs 445, 447 and 449 ("the hosted runner lost communication … starves it
+  for CPU/Memory", or a shutdown signal). Rail now runs 2 units at a time (`CHECK_CANAL_JOBS=2`) with a 90-min cap.
 
 ## Rail viaducts have shade and edges (2026-12-19)
 

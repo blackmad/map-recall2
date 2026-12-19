@@ -62,7 +62,7 @@
     "no-building": 21,
     "held-model": 3,
     "recipe-model": 25,
-    "pending": 35
+    "pending": 84
   },
   "destinations": [
     {
@@ -11122,6 +11122,1133 @@
       "taskNote": "Large-tier recipe candidate; see scripts/landmarks/schools.json.",
       "treatment": "review",
       "modelId": "ordinary-0363100012096365"
+    },
+    {
+      "id": "wiki-flesseman",
+      "name": "Flesseman",
+      "lat": 52.37195,
+      "lng": 4.90074,
+      "queueRank": 882,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012183062"
+      ],
+      "wikidata": "Q124477709",
+      "nlwiki": "Flesseman",
+      "zone": "centre",
+      "rideVisibility": {
+        "score": 63044,
+        "routeMetres": 2795,
+        "routes": 33
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Flesseman\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-rokin-plaza",
+      "name": "Rokin Plaza",
+      "lat": 52.3722,
+      "lng": 4.89258,
+      "queueRank": 883,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012165126"
+      ],
+      "wikidata": "Q2237418",
+      "nlwiki": "Rokin Plaza",
+      "zone": "centre",
+      "rideVisibility": {
+        "score": 60467,
+        "routeMetres": 4470,
+        "routes": 91
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Rokin Plaza\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-huis-met-de-kolommen",
+      "name": "Huis met de Kolommen",
+      "lat": 52.36486,
+      "lng": 4.89344,
+      "queueRank": 884,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012179338"
+      ],
+      "wikidata": "Q2433490",
+      "nlwiki": "Huis met de Kolommen",
+      "zone": "centre",
+      "rideVisibility": {
+        "score": 52765,
+        "routeMetres": 3540,
+        "routes": 62
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Huis met de Kolommen\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-hamer-en-bouwershofje",
+      "name": "Hamer en Bouwershofje",
+      "lat": 52.37467,
+      "lng": 4.87691,
+      "queueRank": 885,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012168505"
+      ],
+      "wikidata": "Q32382170",
+      "nlwiki": "Hamer en Bouwershofje",
+      "zone": "centre",
+      "rideVisibility": {
+        "score": 30703,
+        "routeMetres": 1020,
+        "routes": 10
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Hamer en Bouwershofje\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-bloemgrachtkerk",
+      "name": "Bloemgrachtkerk",
+      "lat": 52.37475,
+      "lng": 4.88023,
+      "queueRank": 886,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012168159"
+      ],
+      "wikidata": "Q17302687",
+      "nlwiki": "Bloemgrachtkerk",
+      "zone": "centre",
+      "rideVisibility": {
+        "score": 28788,
+        "routeMetres": 2530,
+        "routes": 22
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Bloemgrachtkerk\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-nassaubioscoop",
+      "name": "Nassaubioscoop",
+      "lat": 52.38049,
+      "lng": 4.88123,
+      "queueRank": 887,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012168624"
+      ],
+      "wikidata": "Q4342649",
+      "nlwiki": "Nassaubioscoop",
+      "zone": "centre",
+      "rideVisibility": {
+        "score": 21912,
+        "routeMetres": 1780,
+        "routes": 20
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Nassaubioscoop\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-doelenzaal",
+      "name": "Doelenzaal",
+      "lat": 52.36925,
+      "lng": 4.89775,
+      "queueRank": 888,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012171184"
+      ],
+      "wikidata": "Q2065999",
+      "nlwiki": "Doelenzaal",
+      "zone": "centre",
+      "rideVisibility": {
+        "score": 17736,
+        "routeMetres": 3385,
+        "routes": 43
+      },
+      "identity": "check-pand",
+      "taskNote": "Confirm the pand first: Article: the hall was housed at Kloveniersburgwal 87-89 (1883); confirm the building stands and is not already drawn by the ordinary models on the neighbouring pands.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-karthuizerhofje-huiszittenweduwenhof",
+      "name": "Karthuizerhofje (Huiszittenweduwenhof)",
+      "lat": 52.37863,
+      "lng": 4.88168,
+      "queueRank": 889,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012169487"
+      ],
+      "wikidata": "Q2856405",
+      "nlwiki": "Huiszittenweduwenhof",
+      "zone": "centre",
+      "rideVisibility": {
+        "score": 9411,
+        "routeMetres": 1180,
+        "routes": 18
+      },
+      "identity": "check-pand",
+      "taskNote": "Confirm the pand first: Hofje of 1650 by Daniel Stalpaert, Karthuizersstraat; the court is several pands around a garden.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-huis-van-brienen",
+      "name": "Huis Van Brienen",
+      "lat": 52.37067,
+      "lng": 4.88653,
+      "queueRank": 890,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012176740"
+      ],
+      "wikidata": "Q17287512",
+      "nlwiki": "Huis Van Brienen",
+      "zone": "centre",
+      "rideVisibility": {
+        "score": 7802,
+        "routeMetres": 1115,
+        "routes": 15
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Huis Van Brienen\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-candida",
+      "name": "Candida",
+      "lat": 52.37524,
+      "lng": 4.89178,
+      "queueRank": 891,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012168537"
+      ],
+      "wikidata": "Q2178408",
+      "nlwiki": "Candida (Amsterdam)",
+      "zone": "centre",
+      "rideVisibility": {
+        "score": 7065,
+        "routeMetres": 890,
+        "routes": 7
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Candida (Amsterdam)\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-armeens-apostolische-kerk",
+      "name": "Armeens-Apostolische Kerk",
+      "lat": 52.37172,
+      "lng": 4.90217,
+      "queueRank": 892,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012182791"
+      ],
+      "wikidata": "Q17308161",
+      "nlwiki": "Armeens-Apostolische Kerk (Amsterdam)",
+      "zone": "centre",
+      "rideVisibility": {
+        "score": 6247,
+        "routeMetres": 230,
+        "routes": 2
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Armeens-Apostolische Kerk (Amsterdam)\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-makelaers-comptoir",
+      "name": "Makelaers Comptoir",
+      "lat": 52.37544,
+      "lng": 4.89281,
+      "queueRank": 893,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012168268"
+      ],
+      "wikidata": "Q2743668",
+      "nlwiki": "Makelaers Comptoir",
+      "zone": "centre",
+      "rideVisibility": {
+        "score": 3204,
+        "routeMetres": 125,
+        "routes": 1
+      },
+      "identity": "check-pand",
+      "taskNote": "Confirm the pand first: Article: small 17th-century guild house at Nieuwezijds Voorburgwal 75 (corner Nieuwe Nieuwstraat), but the matched pand is 1,283 m2 built 1905. Pick the guild-house pand before modelling.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-vredenburgh",
+      "name": "Vredenburgh",
+      "lat": 52.37536,
+      "lng": 4.90042,
+      "queueRank": 894,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012171648"
+      ],
+      "wikidata": "Q11721744",
+      "nlwiki": "Vredenburgh (Amsterdam)",
+      "zone": "centre",
+      "rideVisibility": {
+        "score": 2521,
+        "routeMetres": 105,
+        "routes": 1
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Vredenburgh (Amsterdam)\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-accijnshuis",
+      "name": "Accijnshuis",
+      "lat": 52.37525,
+      "lng": 4.89744,
+      "queueRank": 895,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012172024"
+      ],
+      "wikidata": "Q1837382",
+      "nlwiki": "Accijnshuis (Amsterdam)",
+      "zone": "centre",
+      "rideVisibility": {
+        "score": 2120,
+        "routeMetres": 360,
+        "routes": 5
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Accijnshuis (Amsterdam)\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-de-drie-traancoopers",
+      "name": "De Drie Traancoopers",
+      "lat": 52.37755,
+      "lng": 4.8909,
+      "queueRank": 896,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012179749"
+      ],
+      "wikidata": "Q13571231",
+      "nlwiki": "De Drie Traancoopers",
+      "zone": "centre",
+      "rideVisibility": {
+        "score": 1916,
+        "routeMetres": 195,
+        "routes": 3
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"De Drie Traancoopers\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-het-wapen-van-riga",
+      "name": "Het Wapen van Riga",
+      "lat": 52.37553,
+      "lng": 4.89981,
+      "queueRank": 897,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012178027"
+      ],
+      "wikidata": "Q2605070",
+      "nlwiki": "Het Wapen van Riga",
+      "zone": "centre",
+      "rideVisibility": {
+        "score": 882,
+        "routeMetres": 105,
+        "routes": 1
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Het Wapen van Riga\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-torpedo-theater",
+      "name": "Torpedo Theater",
+      "lat": 52.37139,
+      "lng": 4.89464,
+      "queueRank": 898,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012180141"
+      ],
+      "wikidata": "Q123269493",
+      "nlwiki": "Torpedo Theater",
+      "zone": "centre",
+      "rideVisibility": {
+        "score": 122,
+        "routeMetres": 20,
+        "routes": 2
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Torpedo Theater\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-zon-s-hofje",
+      "name": "Zon's Hofje",
+      "lat": 52.37806,
+      "lng": 4.88722,
+      "queueRank": 899,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012167728"
+      ],
+      "wikidata": "Q14942745",
+      "nlwiki": "Zon's Hofje",
+      "zone": "centre",
+      "rideVisibility": {
+        "score": 0,
+        "routeMetres": 0,
+        "routes": 0
+      },
+      "identity": "check-pand",
+      "taskNote": "Confirm the pand first: Courtyard almshouse behind Prinsengracht; the article point sits 1 m off a 90 m2 pand. Pick the hofje's pands.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-korenmetershuisje",
+      "name": "Korenmetershuisje",
+      "lat": 52.37611,
+      "lng": 4.895,
+      "queueRank": 900,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012179894"
+      ],
+      "wikidata": "Q2146115",
+      "nlwiki": "Korenmetershuisje (Amsterdam)",
+      "zone": "centre",
+      "rideVisibility": {
+        "score": 0,
+        "routeMetres": 0,
+        "routes": 0
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Korenmetershuisje (Amsterdam)\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-hugo-de-vries-laboratorium",
+      "name": "Hugo de Vries-laboratorium",
+      "lat": 52.36711,
+      "lng": 4.90877,
+      "queueRank": 901,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012170497"
+      ],
+      "wikidata": "Q17302597",
+      "nlwiki": "Hugo de Vries-laboratorium",
+      "zone": "ring",
+      "rideVisibility": {
+        "score": 308728,
+        "routeMetres": 5605,
+        "routes": 35
+      },
+      "identity": "check-pand",
+      "taskNote": "Confirm the pand first: Article: 1910-12 building by J.M. van der Mey (Plantage), but the matched pand reports 1650. Confirm the pand.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-admiraliteitslijnbaan",
+      "name": "Admiraliteitslijnbaan",
+      "lat": 52.36794,
+      "lng": 4.92481,
+      "queueRank": 902,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012180773"
+      ],
+      "wikidata": "Q4802138",
+      "nlwiki": "Admiraliteitslijnbaan",
+      "zone": "ring",
+      "rideVisibility": {
+        "score": 115926,
+        "routeMetres": 5975,
+        "routes": 50
+      },
+      "identity": "check-pand",
+      "taskNote": "Confirm the pand first: Article: 1660 front building of the Admiralty ropewalk on the Oostenburgergracht; matched pand reports 1900. Confirm the pand.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-onderstation-westerpark",
+      "name": "Onderstation Westerpark",
+      "lat": 52.38597,
+      "lng": 4.88208,
+      "queueRank": 903,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012078545"
+      ],
+      "wikidata": "Q3335703",
+      "nlwiki": "Onderstation Westerpark",
+      "zone": "ring",
+      "rideVisibility": {
+        "score": 102659,
+        "routeMetres": 3525,
+        "routes": 25
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Onderstation Westerpark\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-remise-koninginneweg",
+      "name": "Remise Koninginneweg",
+      "lat": 52.35484,
+      "lng": 4.86817,
+      "queueRank": 904,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012237162"
+      ],
+      "wikidata": "Q17302114",
+      "nlwiki": "Remise Koninginneweg",
+      "zone": "ring",
+      "rideVisibility": {
+        "score": 64645,
+        "routeMetres": 1990,
+        "routes": 16
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Remise Koninginneweg\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-zuidelijk-ventilatiegebouw-ij-tunnel",
+      "name": "Zuidelijk ventilatiegebouw IJ-tunnel",
+      "lat": 52.37728,
+      "lng": 4.91158,
+      "queueRank": 905,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012101157"
+      ],
+      "wikidata": "Q122225224",
+      "nlwiki": "Zuidelijk ventilatiegebouw IJ-tunnel",
+      "zone": "ring",
+      "rideVisibility": {
+        "score": 44191,
+        "routeMetres": 1990,
+        "routes": 15
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Zuidelijk ventilatiegebouw IJ-tunnel\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-raadhuis-nieuwer-amstel",
+      "name": "Raadhuis Nieuwer-Amstel",
+      "lat": 52.35333,
+      "lng": 4.90694,
+      "queueRank": 906,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012131061"
+      ],
+      "wikidata": "Q2196602",
+      "nlwiki": "Raadhuis van Nieuwer-Amstel",
+      "zone": "ring",
+      "rideVisibility": {
+        "score": 33252,
+        "routeMetres": 965,
+        "routes": 8
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Raadhuis van Nieuwer-Amstel\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-hillehuis",
+      "name": "Hillehuis",
+      "lat": 52.35542,
+      "lng": 4.88318,
+      "queueRank": 907,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012109321"
+      ],
+      "wikidata": "Q24575570",
+      "nlwiki": "Hillehuis",
+      "zone": "ring",
+      "rideVisibility": {
+        "score": 26904,
+        "routeMetres": 1950,
+        "routes": 16
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Hillehuis\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-villa-heineken",
+      "name": "Villa Heineken",
+      "lat": 52.35855,
+      "lng": 4.89305,
+      "queueRank": 908,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012168122"
+      ],
+      "wikidata": "Q17291590",
+      "nlwiki": "Villa Heineken",
+      "zone": "ring",
+      "rideVisibility": {
+        "score": 19515,
+        "routeMetres": 500,
+        "routes": 5
+      },
+      "identity": "check-pand",
+      "taskNote": "Confirm the pand first: Article: villa at Tweede Weteringplantsoen / Nicolaas Witsenkade, but the matched pand is 1,680 m2 built 1970. Confirm the pand.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-singelhoven",
+      "name": "Singelhoven",
+      "lat": 52.35812,
+      "lng": 4.88984,
+      "queueRank": 909,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012159553"
+      ],
+      "wikidata": "Q21336948",
+      "nlwiki": "Singelhoven",
+      "zone": "ring",
+      "rideVisibility": {
+        "score": 3689,
+        "routeMetres": 565,
+        "routes": 5
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Singelhoven\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-cartesius-lyceum",
+      "name": "Cartesius Lyceum",
+      "lat": 52.37802,
+      "lng": 4.87627,
+      "queueRank": 910,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012163104"
+      ],
+      "wikidata": "Q1934121",
+      "nlwiki": "Cartesius Lyceum",
+      "zone": "ring",
+      "rideVisibility": {
+        "score": 1620,
+        "routeMetres": 200,
+        "routes": 8
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Cartesius Lyceum\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-sint-ritakerk",
+      "name": "Sint-Ritakerk",
+      "lat": 52.3881,
+      "lng": 4.91434,
+      "queueRank": 911,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012132809"
+      ],
+      "wikidata": "Q15882050",
+      "nlwiki": "Sint-Ritakerk (Amsterdam)",
+      "zone": "ring",
+      "rideVisibility": {
+        "score": 328,
+        "routeMetres": 25,
+        "routes": 1
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Sint-Ritakerk (Amsterdam)\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-polanentheater",
+      "name": "Polanentheater",
+      "lat": 52.39081,
+      "lng": 4.87661,
+      "queueRank": 912,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012147650"
+      ],
+      "wikidata": "Q118136719",
+      "nlwiki": "Polanentheater",
+      "zone": "ring",
+      "rideVisibility": {
+        "score": 0,
+        "routeMetres": 0,
+        "routes": 0
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Polanentheater\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-witsenhuis",
+      "name": "Witsenhuis",
+      "lat": 52.35958,
+      "lng": 4.92414,
+      "queueRank": 913,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012165367"
+      ],
+      "wikidata": "Q17292023",
+      "nlwiki": "Witsenhuis",
+      "zone": "ring",
+      "rideVisibility": {
+        "score": 0,
+        "routeMetres": 0,
+        "routes": 0
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Witsenhuis\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-de-volharding-artis",
+      "name": "De Volharding (Artis)",
+      "lat": 52.36604,
+      "lng": 4.91877,
+      "queueRank": 914,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012169098"
+      ],
+      "wikidata": "Q17302628",
+      "nlwiki": "De Volharding (Artis)",
+      "zone": "ring",
+      "rideVisibility": {
+        "score": 0,
+        "routeMetres": 0,
+        "routes": 0
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"De Volharding (Artis)\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-nijlpaardenhuis-artis",
+      "name": "Nijlpaardenhuis (Artis)",
+      "lat": 52.36552,
+      "lng": 4.91931,
+      "queueRank": 915,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012169099"
+      ],
+      "wikidata": "Q136564713",
+      "nlwiki": "Nijlpaardenhuis",
+      "zone": "ring",
+      "rideVisibility": {
+        "score": 0,
+        "routeMetres": 0,
+        "routes": 0
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Nijlpaardenhuis\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-oost-indisch-pakhuis-pakhuis-oostenburg",
+      "name": "Oost-Indisch Pakhuis (Pakhuis Oostenburg)",
+      "lat": 52.36964,
+      "lng": 4.92567,
+      "queueRank": 916,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012254087"
+      ],
+      "wikidata": "Q30126180",
+      "nlwiki": "Oost-Indisch Pakhuis (Amsterdam)",
+      "zone": "ring",
+      "rideVisibility": {
+        "score": 0,
+        "routeMetres": 0,
+        "routes": 0
+      },
+      "identity": "check-pand",
+      "taskNote": "Confirm the pand first: Identity: the VOC warehouse on Oostenburgervoorstraat, since 1997 Pakhuis Oostenburg. Not the event venue \"Pakhuis Amsterdam\" on the Oostelijke Handelskade (OSM w157089326).",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-tolhuis",
+      "name": "Tolhuis",
+      "lat": 52.38319,
+      "lng": 4.90477,
+      "queueRank": 917,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012066897"
+      ],
+      "wikidata": "Q17302344",
+      "nlwiki": "Tolhuis (Amsterdam)",
+      "zone": "ring",
+      "rideVisibility": {
+        "score": 0,
+        "routeMetres": 0,
+        "routes": 0
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Tolhuis (Amsterdam)\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-herberg-zeeburg",
+      "name": "Herberg Zeeburg",
+      "lat": 52.3663,
+      "lng": 4.95532,
+      "queueRank": 918,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012096996"
+      ],
+      "wikidata": "Q17308377",
+      "nlwiki": "Herberg Zeeburg",
+      "zone": "outer",
+      "rideVisibility": {
+        "score": 157616,
+        "routeMetres": 8320,
+        "routes": 64
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Herberg Zeeburg\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-renaultgebouw",
+      "name": "Renaultgebouw",
+      "lat": 52.34879,
+      "lng": 4.91713,
+      "queueRank": 919,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012110168"
+      ],
+      "wikidata": "Q66307208",
+      "nlwiki": "Renaultgebouw",
+      "zone": "outer",
+      "rideVisibility": {
+        "score": 72049,
+        "routeMetres": 1480,
+        "routes": 9
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Renaultgebouw\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-rechthuis-watergraafsmeer",
+      "name": "Rechthuis Watergraafsmeer",
+      "lat": 52.35488,
+      "lng": 4.92838,
+      "queueRank": 920,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012152633"
+      ],
+      "wikidata": "Q2683565",
+      "nlwiki": "Rechthuis Watergraafsmeer",
+      "zone": "outer",
+      "rideVisibility": {
+        "score": 40651,
+        "routeMetres": 1830,
+        "routes": 14
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Rechthuis Watergraafsmeer\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-the-curve",
+      "name": "The Curve",
+      "lat": 52.40516,
+      "lng": 4.89237,
+      "queueRank": 921,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012240291"
+      ],
+      "wikidata": "Q124707111",
+      "nlwiki": "The Curve (Amsterdam)",
+      "zone": "outer",
+      "rideVisibility": {
+        "score": 30509,
+        "routeMetres": 695,
+        "routes": 6
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"The Curve (Amsterdam)\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-westereindflat",
+      "name": "Westereindflat",
+      "lat": 52.38415,
+      "lng": 4.83805,
+      "queueRank": 922,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012141846"
+      ],
+      "wikidata": "Q1714860",
+      "nlwiki": "Westereindflat",
+      "zone": "outer",
+      "rideVisibility": {
+        "score": 11892,
+        "routeMetres": 575,
+        "routes": 7
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Westereindflat\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-persmuseum",
+      "name": "Persmuseum",
+      "lat": 52.3692,
+      "lng": 4.94028,
+      "queueRank": 923,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012070696"
+      ],
+      "wikidata": "Q2224691",
+      "nlwiki": "Persmuseum",
+      "zone": "outer",
+      "rideVisibility": {
+        "score": 2954,
+        "routeMetres": 110,
+        "routes": 1
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Persmuseum\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-teslatoren",
+      "name": "Teslatoren",
+      "lat": 52.34779,
+      "lng": 4.94101,
+      "queueRank": 924,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012115528"
+      ],
+      "wikidata": "Q134140690",
+      "nlwiki": "Teslatoren",
+      "zone": "outer",
+      "rideVisibility": {
+        "score": 2568,
+        "routeMetres": 230,
+        "routes": 2
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Teslatoren\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-schellingwouderkerk",
+      "name": "Schellingwouderkerk",
+      "lat": 52.38356,
+      "lng": 4.96539,
+      "queueRank": 925,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012097194"
+      ],
+      "wikidata": "Q13771834",
+      "nlwiki": "Schellingwouderkerk",
+      "zone": "outer",
+      "rideVisibility": {
+        "score": 2130,
+        "routeMetres": 180,
+        "routes": 2
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Schellingwouderkerk\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-grote-en-kleine-verfdoos",
+      "name": "Grote en Kleine Verfdoos",
+      "lat": 52.37736,
+      "lng": 4.81917,
+      "queueRank": 926,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012084488"
+      ],
+      "wikidata": "Q43290827",
+      "nlwiki": "Grote en Kleine Verfdoos",
+      "zone": "outer",
+      "rideVisibility": {
+        "score": 0,
+        "routeMetres": 0,
+        "routes": 0
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Grote en Kleine Verfdoos\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-museumwoning-van-eesteren",
+      "name": "Museumwoning Van Eesteren",
+      "lat": 52.37935,
+      "lng": 4.82882,
+      "queueRank": 927,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012088896"
+      ],
+      "wikidata": "Q18286337",
+      "nlwiki": "Museumwoning Van Eesteren",
+      "zone": "outer",
+      "rideVisibility": {
+        "score": 0,
+        "routeMetres": 0,
+        "routes": 0
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Museumwoning Van Eesteren\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-aula-de-nieuwe-ooster",
+      "name": "Aula De Nieuwe Ooster",
+      "lat": 52.34595,
+      "lng": 4.9395,
+      "queueRank": 928,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012163594"
+      ],
+      "wikidata": "Q17292008",
+      "nlwiki": "Aula De Nieuwe Ooster",
+      "zone": "outer",
+      "rideVisibility": {
+        "score": 0,
+        "routeMetres": 0,
+        "routes": 0
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Aula De Nieuwe Ooster\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-spinnekop",
+      "name": "Spinnekop",
+      "lat": 52.41776,
+      "lng": 4.89098,
+      "queueRank": 929,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012081616"
+      ],
+      "wikidata": "Q107556056",
+      "nlwiki": "Spinnekop (Amsterdam)",
+      "zone": "outer",
+      "rideVisibility": {
+        "score": 0,
+        "routeMetres": 0,
+        "routes": 0
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Spinnekop (Amsterdam)\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
+    },
+    {
+      "id": "wiki-gemaal-zeeburg",
+      "name": "Gemaal Zeeburg",
+      "lat": 52.36697,
+      "lng": 4.95297,
+      "queueRank": 930,
+      "origin": "Wikipedia buildings",
+      "status": "pending",
+      "pandIds": [
+        "0363100012076661"
+      ],
+      "wikidata": "Q42408000",
+      "nlwiki": "Gemaal Zeeburg",
+      "zone": "outer",
+      "rideVisibility": {
+        "score": 0,
+        "routeMetres": 0,
+        "routes": 0
+      },
+      "identity": "confirmed",
+      "taskNote": "Identity confirmed against nl.wikipedia \"Gemaal Zeeburg\" and the BAG pand under its Wikidata point.",
+      "treatment": "review"
     }
   ]
 }
