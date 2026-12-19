@@ -103,6 +103,17 @@
   (PRs 448, 449), so every ground PR landed with viaducts unchecked on CI. Ground now has 120 min.
 - The rail job died mid-run without a log on PRs 445, 447 and 449 ("the hosted runner lost communication … starves it
   for CPU/Memory", or a shutdown signal). Rail now runs 2 units at a time (`CHECK_CANAL_JOBS=2`) with a 90-min cap.
+## Shop tenants from David's 18 Dec ride (2026-12-19)
+
+- 11 note fixes are kept as data in `src/canalRecall/shopNoteFixes.ts` and applied to shop-templates.json by
+  `scripts/retail-ground/apply-note-fixes.ts` (idempotent; `shopNoteFixes.test.ts` checks the extract still carries them).
+  Fixed tenants: Fest, Dubble, Bestseller, Kringloop West, the kids' shop beside Ram's Roti, Nazar as a Turkish bakery,
+  Gideon Italiaander (new row, red), Aldi as its chain row (logo), Ekoplaza owning its corner with Snackcorner kept,
+  Evenstars as lingerie, and Gays & Gadgets.
+- Lingerie is now a generic category: OSM clothes=underwear/lingerie, lingerie-like names and the FSQ "Lingerie Store" label.
+  Gays & Gadgets and Underground Fetish get the leather/pride room that Mister B and ROB have.
+- Bikes outside shops are spaced by their own length, and big wheels are drawn with 12 sides instead of 6.
+- Source: Foursquare had the current tenant in every case where OSM was stale.
 
 ## Rail viaducts have shade and edges (2026-12-19)
 

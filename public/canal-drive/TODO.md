@@ -76,6 +76,34 @@ windows. Not started; ground work has the week's budget.
   AGB (Vektis) / LRZa bulk availability is still unchecked.
 - **`lane/heije-high-streets-20261214`** is fully on main as cherry-picks 970444a1b and e88c58eff; archive it.
 
+## Shop notes left from David's 18 Dec ride (P2, paused 2026-12-19 for the ground budget)
+
+Notes and screenshots: `/mnt/project-files/reported-issues/feedback-20261219/` (triage section "Live retail thread").
+Open: the bike unit "30" on the Ekoplaza pand should letter SHOP 30; row 12179732 beside grapedistrict is Sukha (FSQ,
+Haarlemmerstraat 110); the Mamas & Tapas row 12163129 draws an empty dark bay; the Zizou kiosk 12243802 draws a blank box;
+Kruidvat's red front runs over the bike unit UNLIMITED (pand 12236159, note e83e959d); grapedistrict reads as a saloon;
+the Mr Meat / Bank Hotel names should fit one window or split cleanly; the two Bloemenweelde pands (12132346, 12111602) use
+two colours; bikes sink into the pavement; uneven bay heights and seams on the Ekoplaza block; see-through bays (census,
+notes 8caeed2e, 75698eb8). Not done for this PR: world-v1 recompile, in-game frames, a What's New screenshot.
+
+## Fresher shop tenants (P2, queued by David 2026-12-19)
+
+Plan reviewed with David on 2026-12-19. Only about 3 of the 20 shop notes from his 18 Dec ride were stale tenants. The rest were
+wrong bays or categories (BAG unit matching) and drawing bugs. Order, each step added as an Evidence source in
+`src/canalRecall/retailStaleness.ts`:
+1. Gemeenteblad horeca notices (repository.overheid.nl/sru, public domain, so names may be drawn). "(Nieuw)" exploitatievergunning
+   notices name the business and the exact unit (e.g. Poyito, Kinkerstraat 142-H, 2026-12-18), months before the licence register.
+2. `npm run retail:refresh`, run monthly: newest Overture (operating_status + confidence), FSQ (open + closed), Overpass with meta,
+   ATP chains and horeca licences, then staleness with a diff. Add the FSQ recency rule: a place refreshed in the last 18 months
+   beats OSM. The BAG unit decides the bay, because recency alone can't separate neighbours (Dubble and Monks at Bilderdijkstraat 46
+   were refreshed 5 days apart).
+3. A "this shop is wrong" action on the building card, feeding the Firestore feedback queue with the pand id. Needs a What's New note.
+4. Truth set: David's feedback notes plus one short phone video ride (Kinkerstraat) instead of a 300-front walk. Key it by BAG VBO
+   (address unit) and score every source against it in retailStaleness.test.ts.
+5. Later: KvK API used as a signal only (the terms forbid passing names on). Mainly catches closures. About EUR 6.40/month plus a
+   few hundred euros in profiles, which David is OK with in principle.
+6. Optional: quarterly phone-on-bike survey rides of about 15 high streets, read by the sign reader. Locatus is out of scope.
+
 ## Live retail in custom buildings: leftovers (P1, flip merged 2026-12-17; 2D sweep 2026-12-18)
 
 Goal (David 2026-12-17): no 2D storefront look anywhere. Inventory of ~1,900 flat fronts in 10 kinds:

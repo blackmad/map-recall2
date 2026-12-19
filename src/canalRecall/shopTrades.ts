@@ -44,7 +44,7 @@ export type TradeTemplate = (typeof TRADE_TEMPLATES)[number];
  * mapped shop=yes or shop=tattoo_supplies.
  */
 /** Leather and fetish-gear boutiques OSM tags shop=erotic (lower-case OSM name). */
-export const LEATHER_GEAR = /^(mister ?b|rob)( amsterdam)?$/;
+export const LEATHER_GEAR = /^(mister ?b|rob)( amsterdam)?$|^(gays (& |and )?gadgets|underground fetish)$/;
 
 export function tradeTemplateForTags(tags: Readonly<Record<string, string>>): TradeTemplate | 'tattoo' | 'boutique' | null {
   const { shop, craft, office, amenity, healthcare } = tags, name = (tags.name ?? '').toLowerCase();
