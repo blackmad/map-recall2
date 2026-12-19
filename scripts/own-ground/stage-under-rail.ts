@@ -126,6 +126,11 @@ for (const f of list) {
     need.forEach((w, i) => out.push(Math.max(w, need[i - 1] ?? 0, need[i + 1] ?? 0)));
   }
 }
+/**
+ * Floors beside the plan: the Westerdokskade's road goes on from under the tracks to under the Haarlemmer Houttuinen's road deck, where
+ * AHN's fill stood up to 3 m over it (panorama TMX7316010203-002924_pano_0001_000041 shows it level through both). No rail bridge lies over it.
+ */
+const BESIDE: UnderRailFloor[] = [{id: 'w7376066@4.8903,52.3821', pts: [[4.890477, 52.382251], [4.890428, 52.382206], [4.89037, 52.382152], [4.89031, 52.382095], [4.89024, 52.38203], [4.890193, 52.382008]], nap: [0.73, 0.8, 0.95, 1.1, 1.3, 1.42], half: 3.5, l: [6, 6, 6, 6, 6, 6], r: [6, 6, 6, 6, 6, 6], bl: [2, 2, 2, 2, 2, 2], br: [2, 2, 2, 2, 2, 2]}];
 const strip = ({ hump: _h, line: _l, z: _z, runOn: _r, ...f }: (typeof list)[number]): UnderRailFloor => f;
 for (let again = true; again;) {
   again = false;
@@ -147,4 +152,4 @@ console.log(`${Object.keys(back).length} streets back to today's drawing`);
 const all = [...out.values()].filter(f => !back[f.id]).sort((a, b) => (a.id < b.id ? -1 : 1));
 console.log(`${all.length} streets under a rail bridge on a hump of ${HUMP_MIN_M} m or more; highest ${all.slice().sort((a, b) => b.hump - a.hump).slice(0, 8).map(f => `${f.id} ${f.hump.toFixed(1)} m`).join(' | ')}; over 1 m: ${all.filter(f => f.hump >= 1).length}`);
 // BACK keeps their lines: check:under-rail still judges those streets.
-if (!process.argv.includes('--dry')) writeFileSync(OUT, `[\n${all.map(f => `  ${JSON.stringify(strip(f))}`).join(',\n')}\n]\n`), writeFileSync(BACK, `{\n${list.filter(f => back[f.id]).sort((a, b) => (a.id < b.id ? -1 : 1)).map(f => `  ${JSON.stringify(f.id)}: ${JSON.stringify({ why: back[f.id], pts: f.pts, nap: f.nap, half: f.half })}`).join(',\n')}\n}\n`);
+if (!process.argv.includes('--dry')) writeFileSync(OUT, `[\n${[...all.map(strip), ...BESIDE].sort((a, b) => (a.id < b.id ? -1 : 1)).map(f => `  ${JSON.stringify(f)}`).join(',\n')}\n]\n`), writeFileSync(BACK, `{\n${list.filter(f => back[f.id]).sort((a, b) => (a.id < b.id ? -1 : 1)).map(f => `  ${JSON.stringify(f.id)}: ${JSON.stringify({ why: back[f.id], pts: f.pts, nap: f.nap, half: f.half })}`).join(',\n')}\n}\n`);

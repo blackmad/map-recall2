@@ -1,0 +1,18 @@
+{
+ "pair": "arch-houttuinen-east",
+ "sheet": "artifacts/ground-sheet/arch-units-blind",
+ "n": 3,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "arched white-framed glazing matches the photo in 2; in 1 brick boxes stick out past the arches with dark gaps above",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "fda1c38435191c0eaa4516752dca62c87bde5489",
+   "after": "6974ee193f532d3a06eed9b0aa69563b51874048"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/arch/answer.txt"
+}

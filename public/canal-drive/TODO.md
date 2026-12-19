@@ -16,6 +16,17 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 ---
 
 
+## Shops in viaduct arches: what is left (2026-12-19) — HISTORY "Shops set in De Bogen's arches"
+
+- 31 of the 80 registered units keep their boxes: the rows on the viaduct's north side and between the tracks (14 m units
+  over 7 m arches) and the five wide western ones (12 to 18 m: 12171512, 12173025, 12173027, 12173028, 12173127). They need
+  one front per arch, not one per unit. Tussen de Bogen is among them; the Oostertoegang has no registered unit.
+- The 49 fronts carry no shop name or interior (the photos show lettering on the glass): letter the glass from the POI.
+- railBridge.ts places no piers on the Houttuinen side for about 150 m and 72 m west of 4.8866 and draws one flat arch over
+  each; the bays hide it except at the western units.
+- After the arches change: `node --import tsx scripts/own-ground/build-arch-units.ts --check`.
+- A pale blue sliver (a hole in the pavement) beside the cycle path at about 4.8887,52.3830: there before and after this change.
+
 ## Prinseneiland warehouses and Montessorischool de Eilanden (P2, parked 2026-12-19 for budget)
 
 David asked (2026-12-19, feedback 5ffc029b of 2026-12-17) for the Prinseneiland
@@ -46,7 +57,13 @@ windows. Not started; ground work has the week's budget.
   (u-408640599 52.405444,4.936884; u-38751333 52.329092,4.930365); wall across the path (u-51202955 52.376649,4.836489;
   u-119160865 52.338453,4.868395; u-161975536 52.360511,4.930305). Sky shows between the deck beams where photos have a solid ceiling.
 - The 12 ways in `stage-under-rail.ts` EXCLUDED have the track itself under 2.5 m up: check their rail levels.
-- Westerdokskade service road: one small pale paving sliver on the road at 4.89062,52.38240 (one attempt to remove it, 2026-12-19).
+- **Viaduct soffit, piece 2 (David's ride on build 32fb98d):** one closed soffit under the rail decks at the Westerdok (panoramas
+  show riveted beams, then a concrete slab; we draw separate girders with sky between), the generated wall only where the deck is,
+  deck-end edges, and Tussen de Bogen (0.74 km: blank brown boxes, no arches, a blue strip in a sunken channel).
+- `npm run check:under-rail-edges`: levelled streets still not closed. None was put back: the old drawing is no better there.
+  Holes: ways 984730110 (4.97059,52.34797) and 27715018 (4.83438,52.35204). Open edge: 1112816184 (4.93662,52.40548). Steps on the
+  line: 27557629, 119160865, 161975536, 183558810, 48798133. The rest are single grid points.
+- Haarlemmer Houttuinen: the lone brick box under the viaduct at 4.8897,52.3822: a real BAG building or a stray? Not checked.
 - Steel girder spans' wall piers are brick only by the Westerdok (panorama); the other girder bridges' material is unchecked.
 
 ## Decisions waiting to be carried out (2026-12-17)
@@ -58,6 +75,34 @@ windows. Not started; ground work has the week's budget.
   health places (a union, not BAG-only: BAG files Van Oldenbarneveldtstraat 48A as "overige gebruiksfunctie").
   AGB (Vektis) / LRZa bulk availability is still unchecked.
 - **`lane/heije-high-streets-20261214`** is fully on main as cherry-picks 970444a1b and e88c58eff; archive it.
+
+## Shop notes left from David's 18 Dec ride (P2, paused 2026-12-19 for the ground budget)
+
+Notes and screenshots: `/mnt/project-files/reported-issues/feedback-20261219/` (triage section "Live retail thread").
+Open: the bike unit "30" on the Ekoplaza pand should letter SHOP 30; row 12179732 beside grapedistrict is Sukha (FSQ,
+Haarlemmerstraat 110); the Mamas & Tapas row 12163129 draws an empty dark bay; the Zizou kiosk 12243802 draws a blank box;
+Kruidvat's red front runs over the bike unit UNLIMITED (pand 12236159, note e83e959d); grapedistrict reads as a saloon;
+the Mr Meat / Bank Hotel names should fit one window or split cleanly; the two Bloemenweelde pands (12132346, 12111602) use
+two colours; bikes sink into the pavement; uneven bay heights and seams on the Ekoplaza block; see-through bays (census,
+notes 8caeed2e, 75698eb8). Not done for this PR: world-v1 recompile, in-game frames, a What's New screenshot.
+
+## Fresher shop tenants (P2, queued by David 2026-12-19)
+
+Plan reviewed with David on 2026-12-19. Only about 3 of the 20 shop notes from his 18 Dec ride were stale tenants. The rest were
+wrong bays or categories (BAG unit matching) and drawing bugs. Order, each step added as an Evidence source in
+`src/canalRecall/retailStaleness.ts`:
+1. Gemeenteblad horeca notices (repository.overheid.nl/sru, public domain, so names may be drawn). "(Nieuw)" exploitatievergunning
+   notices name the business and the exact unit (e.g. Poyito, Kinkerstraat 142-H, 2026-12-18), months before the licence register.
+2. `npm run retail:refresh`, run monthly: newest Overture (operating_status + confidence), FSQ (open + closed), Overpass with meta,
+   ATP chains and horeca licences, then staleness with a diff. Add the FSQ recency rule: a place refreshed in the last 18 months
+   beats OSM. The BAG unit decides the bay, because recency alone can't separate neighbours (Dubble and Monks at Bilderdijkstraat 46
+   were refreshed 5 days apart).
+3. A "this shop is wrong" action on the building card, feeding the Firestore feedback queue with the pand id. Needs a What's New note.
+4. Truth set: David's feedback notes plus one short phone video ride (Kinkerstraat) instead of a 300-front walk. Key it by BAG VBO
+   (address unit) and score every source against it in retailStaleness.test.ts.
+5. Later: KvK API used as a signal only (the terms forbid passing names on). Mainly catches closures. About EUR 6.40/month plus a
+   few hundred euros in profiles, which David is OK with in principle.
+6. Optional: quarterly phone-on-bike survey rides of about 15 high streets, read by the sign reader. Locatus is out of scope.
 
 ## Live retail in custom buildings: leftovers (P1, flip merged 2026-12-17; 2D sweep 2026-12-18)
 

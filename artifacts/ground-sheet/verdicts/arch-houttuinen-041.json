@@ -1,0 +1,18 @@
+{
+ "pair": "arch-houttuinen-041",
+ "sheet": "artifacts/ground-sheet/arch-units-blind",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "glazed fronts fill the round arches in 2; in 1 flat box shopfronts cover the arches and cut into the viaduct wall",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "a082c81b05c15f5086128d228f41810424c9e046",
+   "after": "7873374c2e105b50f205140dc362f2e1506029f0"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/arch/answer.txt"
+}

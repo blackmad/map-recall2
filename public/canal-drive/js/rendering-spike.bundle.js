@@ -1,6 +1,6 @@
 "use strict";
 (() => {
-  // ../../map-recall2/node_modules/three/build/three.core.js
+  // node_modules/three/build/three.core.js
   var REVISION = "185";
   var CullFaceNone = 0;
   var CullFaceBack = 1;
@@ -15919,7 +15919,7 @@
     }
   }
 
-  // ../../map-recall2/node_modules/three/build/three.module.js
+  // node_modules/three/build/three.module.js
   function WebGLAnimation() {
     let context = null;
     let isAnimating = false;
@@ -27613,7 +27613,9 @@ void main() {
     "yoga",
     "bags",
     "carpet",
-    "kidsClothes"
+    "kidsClothes",
+    // David 2026-12-19 (note b72d59e7 Evenstars): lingerie is its own generic kind, not a boutique. Appended last.
+    "lingerie"
   ];
   var RETAIL_INDIE_DEFAULT = true;
   function retailIndieEnabled(search, env) {
@@ -27763,7 +27765,10 @@ void main() {
     yoga: { fascia: "#efe9de", letters: "#3c5a4a", word: "name", content: "frosted", lit: true, goods: "beauty", face: "condensed", frame: "#d8cfc0" },
     bags: { fascia: "#202226", letters: "#f2efe8", word: "name", content: "shelves", lit: true, goods: "luggage", face: "condensed", frame: "#1c1e22" },
     carpet: { fascia: "#6e1f22", letters: "#f2e2c4", word: "name", content: "shelves", lit: true, goods: "furnishing", face: "serif", frame: "#2a1e1a" },
-    kidsClothes: { fascia: "#f6f1e6", letters: "#d0533e", word: "name", content: "shelves", lit: true, goods: "clothing", face: "condensed", frame: "#e6dccb" }
+    kidsClothes: { fascia: "#f6f1e6", letters: "#d0533e", word: "name", content: "shelves", lit: true, goods: "clothing", face: "condensed", frame: "#e6dccb" },
+    // Lingerie (Evenstars, Mary-Ann, Salon de Lingerie, Zardonni): a black board, blush script letters, a soft-lit room of
+    // dressed forms (shopProps 'lingerie' archetype).
+    lingerie: { fascia: "#1c181a", letters: "#f2cfd6", word: "name", content: "shelves", lit: true, goods: "lingerie", face: "script", frame: "#1c181a" }
   };
   var INDIE_R2_LOOKS = {
     // Round 2's blind (artifacts/retail-r2, sheets 01-04): the dark front won 4/4, but the name on the glass "reads as
