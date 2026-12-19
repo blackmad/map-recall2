@@ -117,6 +117,8 @@ function triHeight(s: readonly number[], x: number, y: number): number {
   return u < -1e-6 || v < -1e-6 || u + v > 1 + 1e-6 ? NaN : s[2] * u + s[5] * v + s[8] * (1 - u - v);
 }
 
+/** What a dropped cliff leaves of its edge goes with it up to this area (plan), m2. */
+const CRUMB_M2 = 4;
 /** A street triangle rising more than this, metres, and steeper than CLIFF_NZ (its normal's vertical part: 60 degrees) is no street. */
 export const CLIFF_M = 1.2, CLIFF_NZ = 0.5;
 const STREET = ['asphalt', 'klinker', 'brick', 'cycle', 'paving', 'gravel', 'tram', 'kerb', 'parking', 'square'] as const;
@@ -125,16 +127,37 @@ export function dropCliffs(built: Record<string, MeshArrays | undefined>, noted:
   let gone = 0;
   for (const l of STREET) {
     const m = built[l]; if (!m) continue;
-    const p = m.positions, ix = m.indices, keep: number[] = [];
-    for (let t = 0; t < ix.length; t += 3) {
-      const [a, b, c] = [ix[t] * 3, ix[t + 1] * 3, ix[t + 2] * 3], za = p[a + 2], zb = p[b + 2], zc = p[c + 2];
-      if (Math.max(za, zb, zc) - Math.min(za, zb, zc) > CLIFF_M) {
-        const ux = p[b] - p[a], uy = p[b + 1] - p[a + 1], uz = zb - za, vx = p[c] - p[a], vy = p[c + 1] - p[a + 1], vz = zc - za;
-        const nz = ux * vy - uy * vx, nl = Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, nz);
-        if (Math.abs(nz) <= CLIFF_NZ * nl && noted((p[a] + p[b] + p[c]) / 3, (p[a + 1] + p[b + 1] + p[c + 1]) / 3)) { gone++; continue; }
-      }
-      keep.push(ix[t], ix[t + 1], ix[t + 2]);
+    const p = m.positions, ix = m.indices, n = ix.length / 3, steep = new Uint8Array(n), at = new Map<string, number[]>(), seeds: number[] = [];
+    const corner = (i: number) => `${Math.round(p[i * 3] * 100)},${Math.round(p[i * 3 + 1] * 100)},${Math.round(p[i * 3 + 2] * 100)}`;
+    for (let t = 0; t < n; t++) {
+      const [a, b, c] = [ix[t * 3] * 3, ix[t * 3 + 1] * 3, ix[t * 3 + 2] * 3], za = p[a + 2], zb = p[b + 2], zc = p[c + 2];
+      const ux = p[b] - p[a], uy = p[b + 1] - p[a + 1], uz = zb - za, vx = p[c] - p[a], vy = p[c + 1] - p[a + 1], vz = zc - za;
+      const nz = ux * vy - uy * vx, nl = Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, nz);
+      if (!(Math.abs(nz) <= CLIFF_NZ * nl)) continue;
+      steep[t] = 1;
+      for (let k = 0; k < 3; k++) { const q = corner(ix[t * 3 + k]); (at.get(q) ?? at.set(q, []).get(q)!).push(t); }
+      if (Math.max(za, zb, zc) - Math.min(za, zb, zc) > CLIFF_M && noted((p[a] + p[b] + p[c]) / 3, (p[a + 1] + p[b + 1] + p[c + 1]) / 3)) seeds.push(t);
     }
+    // The whole of it: the steep pieces joined to a tall one go too, or the wall is left as a row of teeth.
+    for (const t of seeds) steep[t] = 2;
+    while (seeds.length) { const t = seeds.pop()!; for (let k = 0; k < 3; k++) for (const o of at.get(corner(ix[t * 3 + k]))!) if (steep[o] === 1) { steep[o] = 2; seeds.push(o); } }
+    // And the crumbs: what is left of its edge, joined to nothing else, would float.
+    if (steep.includes(2)) {
+      const all = new Map<string, number[]>(), seen = new Uint8Array(n), torn = new Set<string>();
+      for (let t = 0; t < n; t++) for (let k = 0; k < 3; k++) { const q = corner(ix[t * 3 + k]); if (steep[t] === 2) torn.add(q); else (all.get(q) ?? all.set(q, []).get(q)!).push(t); }
+      for (const q of torn) for (const first of all.get(q) ?? []) {
+        if (seen[first]) continue;
+        const part = [first]; seen[first] = 1; let area = 0;
+        for (let i = 0; i < part.length; i++) {
+          const t = part[i], [a, b, c] = [ix[t * 3] * 3, ix[t * 3 + 1] * 3, ix[t * 3 + 2] * 3];
+          area += Math.abs((p[b] - p[a]) * (p[c + 1] - p[a + 1]) - (p[b + 1] - p[a + 1]) * (p[c] - p[a])) / 2;
+          for (let k = 0; k < 3; k++) for (const o of all.get(corner(ix[t * 3 + k]))!) if (!seen[o]) { seen[o] = 1; part.push(o); }
+        }
+        if (area < CRUMB_M2) for (const t of part) steep[t] = 2;
+      }
+    }
+    const keep: number[] = [];
+    for (let t = 0; t < n; t++) if (steep[t] === 2) gone++; else keep.push(ix[t * 3], ix[t * 3 + 1], ix[t * 3 + 2]);
     if (keep.length < ix.length) built[l] = { ...m, indices: keep };
   }
   return gone;
