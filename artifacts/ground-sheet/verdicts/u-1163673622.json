@@ -1,0 +1,18 @@
+{
+ "pair": "u-1163673622",
+ "sheet": "artifacts/ground-sheet/under-rail-blind-2",
+ "n": 7,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "slightly more headroom, fuller columns and embankment, shaded beams",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "7c8bd5c157006a5cc085534392203666da13996d",
+   "after": "1327000459a246a79e38efb85588493996d9551a"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/urb2-answer.txt"
+}

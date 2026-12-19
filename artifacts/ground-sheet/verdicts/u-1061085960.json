@@ -1,0 +1,18 @@
+{
+ "pair": "u-1061085960",
+ "sheet": "artifacts/ground-sheet/under-rail-blind-2",
+ "n": 9,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "open underpass with road, cycle paths and side slopes as in photo; 1 is up at track level with road scraps among the rails",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "0bcb569b169d3f5a796e059c63257547b16a15c7",
+   "after": "45024783420a08534ce0c51faa8857c9f254d752"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/urb2-answer.txt"
+}

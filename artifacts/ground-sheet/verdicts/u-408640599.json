@@ -1,18 +1,18 @@
 {
  "pair": "u-408640599",
- "sheet": "artifacts/ground-sheet/under-rail-blind",
- "n": 4,
- "outcome": "loss",
- "why": "before looks more like the reference",
- "reason": "1 adds a jagged brick wall cutting into the footway; both have the path ramping steeply up to the deck and a pale void where the water should be",
+ "sheet": "artifacts/ground-sheet/under-rail-blind-2",
+ "n": 1,
+ "outcome": "tie",
+ "why": "tie, both broken",
+ "reason": "same geometry, path ramps steeply up towards deck height in both; 2 only adds beam shading",
  "valid": true,
- "after": 1,
+ "after": 2,
  "pairs": [
   {
    "row": "desktop-under",
-   "before": "de0345ce3eaafe6836b02898b0490d82c256b304",
-   "after": "025d387ce2139e8af227e22bb4d6c9f31087a081"
+   "before": "e875c70d6310dfddf969dc7cc07b5681d1a0dd0e",
+   "after": "0a77d8ed40f64505e7ad070917f4b59ad487c3fd"
   }
  ],
- "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/urb-answer.txt"
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/urb2-answer.txt"
 }

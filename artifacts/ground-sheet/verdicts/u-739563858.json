@@ -1,0 +1,18 @@
+{
+ "pair": "u-739563858",
+ "sheet": "artifacts/ground-sheet/under-rail-blind-2",
+ "n": 8,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "clearer headroom and a paved side slope like the photo; 1 ground rises to the left and buries the columns",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "ac156d7452b7dc1617f18e417a950fda3ad6f4f3",
+   "after": "909cfa03098d78eddbcd0613efd6dfd195cbdcd1"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/urb2-answer.txt"
+}

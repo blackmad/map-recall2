@@ -27,6 +27,9 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
   - way 408640599 (4.9369,52.4054): the path climbs from -2.6 to 3.3 m NAP, the deck's level, just past the bridge, and a pale void stands where the water should be.
   - way 51202955 (4.8365,52.3766): a brick wall straight across the cycle path.
   - way 66188104 (4.8915,52.3366): a dark gap at the left kerb, slightly larger with the floors.
+- **Blind, 2026-12-19 (`under-rail-blind-2/`): 9 win, 2 tie, 0 loss.** Still broken before and after: path ramps into the deck
+  (u-408640599 52.405444,4.936884; u-38751333 52.329092,4.930365); wall across the path (u-51202955 52.376649,4.836489;
+  u-119160865 52.338453,4.868395; u-161975536 52.360511,4.930305). Sky shows between the deck beams where photos have a solid ceiling.
 - The 12 ways in `stage-under-rail.ts` EXCLUDED have the track itself under 2.5 m up: check their rail levels.
 - Westerdokskade service road: one small pale paving sliver on the road at 4.89062,52.38240 (one attempt to remove it, 2026-12-19).
 - Steel girder spans' wall piers are brick only by the Westerdok (panorama); the other girder bridges' material is unchecked.
