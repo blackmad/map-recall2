@@ -197,11 +197,19 @@ export function v2Places(staging: string): PinnedPlace[] {
   return out;
 }
 
+<<<<<<< HEAD
 /** Shops in De Bogen's arches (archUnits.ts, 2026-12-19): David's "buildings not fitting in arches" at 0.41 km into his ride up the Houttuinen (the spot worked out from the HUD's distance, not a recorded pose), and two other bays. */
 export const ARCH_UNIT_PLACES: readonly (PinnedPlace & { heading: number })[] = [
   { id: 'arch-houttuinen-041', at: [4.885653, 52.384545], heading: -42, source: 'Haarlemmer Houttuinen, 0.41 km into the ride ("buildings not fitting in arches")' },
   { id: 'arch-houttuinen-mid', at: [4.886861, 52.383897], heading: -20, source: 'Haarlemmer Houttuinen, the middle bays' },
   { id: 'arch-houttuinen-east', at: [4.88866, 52.382896], heading: 0, source: 'Haarlemmer Houttuinen, the eastern bays' },
+=======
+/** Green beds in the sidewalk (greenBeds.ts, 2026-12-19): David's "weird green gaps" on the Haarlemmer Houttuinen (the spot worked out, not a recorded pose) and two other beds from measure-green-beds.ts. */
+export const GREEN_BED_PLACES: readonly (PinnedPlace & { heading: number })[] = [
+  { id: 'beds-houttuinen', at: [4.888801, 52.382614], heading: 135, source: 'Haarlemmer Houttuinen, beds beside the kerb on the housing side ("weird green gaps")' },
+  { id: 'beds-overtoom', at: [4.876843, 52.363131], heading: 87, source: 'Overtoom, a bed in the sidewalk, seeded' },
+  { id: 'beds-elandsgracht', at: [4.880524, 52.369635], heading: -154, source: 'Elandsgracht, a bed in the sidewalk, seeded' },
+>>>>>>> lane/green-beds-20261219
 ];
 
 export async function pinnedPlaces(set: string): Promise<Place[]> {
@@ -213,6 +221,7 @@ export async function pinnedPlaces(set: string): Promise<Place[]> {
   if (set === 'westerdok' || set === 'westerdok-ride') return (set === 'westerdok' ? WESTERDOK_PLACES : WESTERDOK_RIDE_PLACES).map(p => ({ id: p.id, at: p.at, source: p.source, geometry: { at: p.at }, rider: { at: p.at, heading: p.heading, via: 'David\'s pose' } }));
   if (set === 'underrail' || set === 'underrail2') return (set === 'underrail' ? UNDER_RAIL_PLACES : UNDER_RAIL_2_PLACES).map(p => ({ id: p.id, at: p.at, source: p.source, geometry: { at: p.at }, rider: { at: p.at, heading: p.heading, via: 'under the rail deck' } }));
   if (set === 'ij') return IJ_NOTE_PLACES.map(p => ({ id: p.id, at: p.at, source: `${p.source} (note ${p.note})`, geometry: { at: p.at }, rider: { at: p.at, heading: p.heading, via: `note ${p.note}` } }));
+<<<<<<< HEAD
   if (set === 'arch') return ARCH_UNIT_PLACES.map(p => ({ id: p.id, at: p.at, source: p.source, geometry: { at: p.at }, rider: { at: p.at, heading: p.heading, via: 'riding up the Houttuinen' } }));
   if (set === 'v2') return v2Places(process.env.GROUND_V2_STAGING ?? 'artifacts/ground-v2/staging').map(p => asPlace(p, recs));
 <<<<<<< HEAD
@@ -220,4 +229,9 @@ export async function pinnedPlaces(set: string): Promise<Place[]> {
 =======
   throw new Error(`unknown set ${set} (decks, places, levels, tears, v2, ij, tonight, westerdok, underrail, underrail2, arch)`);
 >>>>>>> lane/arch-units-20261219
+=======
+  if (set === 'greenbeds') return GREEN_BED_PLACES.map(p => ({ id: p.id, at: p.at, source: p.source, geometry: { at: p.at }, rider: { at: p.at, heading: p.heading, via: 'riding past the beds' } }));
+  if (set === 'v2') return v2Places(process.env.GROUND_V2_STAGING ?? 'artifacts/ground-v2/staging').map(p => asPlace(p, recs));
+  throw new Error(`unknown set ${set} (decks, places, levels, tears, v2, ij, tonight, westerdok, underrail, underrail2, greenbeds)`);
+>>>>>>> lane/green-beds-20261219
 }
