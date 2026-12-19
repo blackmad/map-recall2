@@ -1,0 +1,18 @@
+{
+ "pair": "gg-west",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/geert/sheet",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "in 2 a brick wall stands across the path at the near end (another at the far end) with paving poking through it; in 1 the path runs onto the deck, though the join is slightly jagged",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "2cdf90aa97612d1d61f01cc56e905fc52e3c6807",
+   "after": "335c7fa186baf539ca0bc3d98675c78b5ba5f159"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/geert/answer.txt"
+}
