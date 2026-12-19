@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { toLocal } from './groundStore.js';
-import { underRailRelief, type UnderRailFloor } from './underRail.js';
+import { floorsOffRecords, underRailRelief, type UnderRailFloor } from './underRail.js';
 import FLOORS from './underRailFloors.json' with { type: 'json' };
 
 const base: [number, number] = [4.89, 52.38], far: [number, number] = [4.8906, 52.38];
@@ -23,4 +23,11 @@ test('the Westerdokskade cycle path and service road have a floor, at street lev
   const at = (FLOORS as unknown as UnderRailFloor[]).filter(f => f.pts.some(p => Math.abs(p[0] - 4.8906) < 2e-4 && Math.abs(p[1] - 52.38248) < 1e-4));
   assert.ok(at.length >= 2);
   for (const f of at) { assert.ok(Math.max(...f.nap) < 1.2, `${f.id} ${Math.max(...f.nap)} m NAP`); assert.equal(f.l.length, f.pts.length); assert.equal(f.r.length, f.pts.length); }
+});
+
+test('a floor stands down near a drawn crossing record\'s zone, whose own street level counts there', () => {
+  const [x, y] = toLocal(...base), square = (dx: number): [number, number][] => [[x + dx, y - 5], [x + dx + 10, y - 5], [x + dx + 10, y + 5], [x + dx, y + 5]];
+  assert.equal(floorsOffRecords([square(-5)], [floor]).length, 0, 'its start lies in the zone');
+  assert.equal(floorsOffRecords([square(-18)], [floor]).length, 0, '8 m off');
+  assert.equal(floorsOffRecords([square(-40)], [floor]).length, 1, '30 m off');
 });

@@ -99,7 +99,7 @@ const CLOSING_PHASES: ReadonlySet<string> = new Set(['parse:osm', 'parse:parks',
 import { deckReach, flatDeckAprons, footprintAxis, movableApproaches, pointInRing } from './decks.js';
 import { prepareWays, isBridgeWay } from './streets.js';
 import { DIP_BLEND_M, DIP_FOOT_REACH_M, DIP_MAX_M, DIP_PAD_M, DIP_STEP_M, emptyDipStats, loadFill, planStreetDips, STREET_DIPS_EXTRACT, type DipCellFile, type DipCellsManifest, type DipStats, type Fill } from './streetDips.js';
-import { underRailRelief } from './underRail.js';
+import { floorsOffRecords, underRailRelief, type UnderRailFloor } from './underRail.js';
 import { allFloorCaps, capZ, reliefCapIndex, taperedCapIndex, underFloorCap, type FloorCap } from './groundV2Caps.js';
 import { CARRIED_PROBE_M, carriedStretches, claimSpan, cutWaterDeckAt, ROAD_CARRIES, endLiftFor, END_LIFT_CLASSES, END_LIFT_REACH_M, endLiftEdges, registeredDeckAt, REGISTERED_WATER_MAX_M, waterDeckUnder, nearRegistered, registeredDeckProfile, registeredRoadDecks, slicePolyline, type RegisteredDeck } from './registeredDecks.js';
 import { APPROACH_M, trackHoldStation, joinVoidEnds, OVER_FLAT_REACH_M, wayEndWindows, WAY_DECK_CLEAR_M, WAY_OPENING_REACH_M, bridgeWayBundles, capDeckSides, deckEdgeSides, setDeckSides, ROAD_EDGE_REACH_MAX_M, roadEdgeSides, joinChains, groupWayDecks, wayDeckCrossing, WAY_DECK_GROUP_M, dryWayDeckProfile, narrowDryDeck, isWayDeckFamily, crossesTrack, runOverEndHoles, wayDeckHighway, wayOpeningDeck, type WayDeckInput } from './wayDecks.js';
@@ -514,6 +514,13 @@ export class GroundStore {
   /** The floor caps placed in the relief (empty unless floorCapsOn). */
   private floorCapList: FloorCap[] = [];
   /** What the tunnel and street-dip planners read: the relief, or with the caps' taper the plain caps (undefined: surface.relief). */
+  /** The floors whose walls may stand in this cell. */
+  private wallFloors(key: string): UnderRailFloor[] {
+    const [x0, y0, x1, y1] = this.cellRect(key);
+    return (this.underRailFloors ?? []).filter(f => f.walls && f.pts.some(p => { const [x, y] = toLocal(p[0], p[1]); return x > x0 - 60 && x < x1 + 60 && y > y0 - 60 && y < y1 + 60; }));
+  }
+  /** The streets under rail bridges no drawn record owns (underRail.ts floorsOffRecords); undefined: all of them. */
+  private underRailFloors: UnderRailFloor[] | undefined;
   private plannerRelief: ((x: number, y: number) => number) | undefined;
   private registeredList: RegisteredDeck[] | undefined;
   /** The reviewed records' road decks in the local frame (registeredDecks.ts); empty unless `dryWayDecks: 'registered'`. */
@@ -634,7 +641,10 @@ export class GroundStore {
       if (this.registeredOn && this.options.capTaper !== false) { this.surface.relief = taperedCapIndex(raw, this.floorCapList, undefined, undefined, this.options.capAcross !== false); this.plannerRelief = capped; } else this.surface.relief = capped; }
     // Streets under a rail bridge on their own level, not on AHN's climb to the embankment (underRail.ts).
     // The tunnel and street-dip planners keep reading AHN's own (street-dips-v1 was planned on it).
-    if (this.options.underRail !== false) { this.plannerRelief ??= this.surface.relief; this.surface.relief = underRailRelief(this.surface.relief, relief.sceneDatumNAP); }
+    if (this.options.underRail !== false) {
+      if (this.floorCapsOn && this.options.crossings !== false) this.underRailFloors = floorsOffRecords(this.drawnRecords.filter(r => r.reviewed && r.plan.decks.length).map(r => r.zone.map(p => toLocal(p[0], p[1]) as Vec2)));
+      this.plannerRelief ??= this.surface.relief; this.surface.relief = underRailRelief(this.surface.relief, relief.sceneDatumNAP, this.underRailFloors);
+    }
     if (trialOn(this.options.trials, 'deckBisect')) this.surface.bisectStations = true;
     const quant = elevation.quantization.xy, size = elevation.cellSizeM;
     const cellOf = (x: number, y: number) => cellKey(Math.floor(x * quant / size), Math.floor(y * quant / size));
@@ -1796,7 +1806,7 @@ export class GroundStore {
     const input: CellInput = {
       key, lod, detail, rect, surface: this.surface, water,
       waterAround: waterAround.filter((g): g is WaterGeometry => !!g),
-      decks: this.det ? deckOrder(this.decks(key)) : this.decks(key), deckRingsAround, wetGround, ...(this.options.pleinRails === false ? { pleinRails: false } : {}), ...(this.options.deckSideFine === false ? { deckSideFine: false } : {}), ...(this.options.railCentre === false ? { railCentre: false } : {}), ...(this.options.coveredTopTone === false ? { coveredTopTone: false } : {}), ...(this.options.wetHoles === false ? { wetHoles: false } : {}), ...(this.options.seamSkirts === false ? { seamSkirts: false } : {}), ...(this.options.wetFaces === false ? { wetFaces: false } : {}), ...(this.options.holeStreets === false ? { holeStreets: false } : {}), ...(this.registeredOn && this.options.tjSeal !== false ? { tjSeal: true } : {}), ...(this.options.levels === true && this.options.levelsSmooth !== false ? { levelsSmooth: true, levelsSmoothOff: this.smoothOffNear(key) } : {}), ...(this.options.levels === true ? { settle: true } : {}), ...(this.options.levels === true ? (() => { const env = this.envelopesNear(key); return env.length ? { levelsEnvelopes: env } : {}; })() : {}),
+      decks: this.det ? deckOrder(this.decks(key)) : this.decks(key), deckRingsAround, wetGround, ...(this.options.underRail === false ? { underRail: [] } : this.underRailFloors ? { underRail: this.wallFloors(key) } : {}), ...(this.options.pleinRails === false ? { pleinRails: false } : {}), ...(this.options.deckSideFine === false ? { deckSideFine: false } : {}), ...(this.options.railCentre === false ? { railCentre: false } : {}), ...(this.options.coveredTopTone === false ? { coveredTopTone: false } : {}), ...(this.options.wetHoles === false ? { wetHoles: false } : {}), ...(this.options.seamSkirts === false ? { seamSkirts: false } : {}), ...(this.options.wetFaces === false ? { wetFaces: false } : {}), ...(this.options.holeStreets === false ? { holeStreets: false } : {}), ...(this.registeredOn && this.options.tjSeal !== false ? { tjSeal: true } : {}), ...(this.options.levels === true && this.options.levelsSmooth !== false ? { levelsSmooth: true, levelsSmoothOff: this.smoothOffNear(key) } : {}), ...(this.options.levels === true ? { settle: true } : {}), ...(this.options.levels === true ? (() => { const env = this.envelopesNear(key); return env.length ? { levelsEnvelopes: env } : {}; })() : {}),
       cuts: this.det ? this.surface.cuts.filter(c => near(c.bbox)).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : a.bbox[0] - b.bbox[0] || a.bbox[1] - b.bbox[1]) : this.surface.cuts.filter(c => near(c.bbox)),
       flatDecks: [...this.flatDecks(key), ...own.map(a => a.ring)],
       // bridgeGaps: the survey's deck polygons are drawn on the flat footprints around (a polygon's point may lie in a neighbour's).

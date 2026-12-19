@@ -47,7 +47,7 @@ import { fillPockets, POCKET_LIFT, type PocketCover, type PocketStats, type Surv
 import { buildRoadSurfaces, deckLevelHeight, RoadIndex, surfaceLayer, type RoadBuildStats } from './roadSurfaces.js';
 import { dropCoveredLand, UnderDeckQuads } from './levels/underDeckLand.js';
 import { isDryOverpass } from './dryOverpasses.js';
-import { underRailWalls } from './underRail.js';
+import { underRailWalls, type UnderRailFloor } from './underRail.js';
 import { smoothFade, carriageSmoother } from './levels/carriageSmooth.js';
 import { clearEnvelope, envelopeAt, type ClearStats, type EnvelopeRecord } from './levels/envelopes.js';
 import type { RoadClass, RoadMesh } from './roadCells.js';
@@ -162,6 +162,8 @@ export interface CellInput {
   tjSeal?: boolean;
   /** The level model (groundStore `levels`): open ground settled under the surfaces over it and the drapes lit by the ground's own slope (levels/settle.ts); absent: as before. */
   settle?: boolean;
+  /** The street floors under rail bridges whose walls are drawn here (underRail.ts); absent: the bundled list. */
+  underRail?: readonly UnderRailFloor[];
   /** Seam skirts (seamTears.ts, lane ground-tears-20261218, Vossiusstraat 0497d907); default on, off: `?seamSkirts=0`. */
   seamSkirts?: boolean;
   flatDecks: readonly Vec2[][];
@@ -1055,7 +1057,7 @@ export function buildCell(input: CellInput): BuiltCell {
     viaducts.push(built.info);
   }
 
-  if (input.rails?.length || input.railsAround?.length) { const w = underRailWalls(inCell, surface.datumNAP); if (w.indices.length) add('deckBody', w, 'deck'); }
+  if (input.rails?.length || input.railsAround?.length) { const w = underRailWalls(inCell, surface.datumNAP, input.underRail); if (w.indices.length) add('deckBody', w, 'deck'); }
   // Tunnel cuts: walls, parapets and portals (deckBody, vertex-coloured), the floor under the bands (asphalt).
   for (const c of cuts) {
     const m = cutMeshes(c, inCell);

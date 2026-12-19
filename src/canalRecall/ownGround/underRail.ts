@@ -22,6 +22,22 @@ interface Placed { pts: Vec2[]; z: number[]; l: number[]; r: number[]; box: [num
 
 const BUCKET = 64, key = (i: number, j: number) => (i + 4096) * 8192 + (j + 4096);
 
+/** With the crossing register's decks drawn (groundStore floorCapsOn), a record sets the street's level under its own deck: a floor this near its zone stands down, metres. */
+export const RECORD_NEAR_M = 10;
+/** The floors no record owns (`zones`: the drawn records' zones, scene metres). */
+export function floorsOffRecords(zones: readonly (readonly Vec2[])[], floors: readonly UnderRailFloor[] = FLOORS as unknown as UnderRailFloor[]): UnderRailFloor[] {
+  const near = (zone: readonly Vec2[], [x, y]: Vec2): boolean => {
+    let inside = false;
+    for (let i = 0, j = zone.length - 1; i < zone.length; j = i++) {
+      const [ax, ay] = zone[j], [bx, by] = zone[i], dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1e-9)));
+      if (Math.hypot(ax + dx * t - x, ay + dy * t - y) <= RECORD_NEAR_M) return true;
+      if ((by > y) !== (ay > y) && x < ((ax - bx) * (y - by)) / (ay - by) + bx) inside = !inside;
+    }
+    return inside;
+  };
+  return floors.filter(f => !f.pts.some(p => { const q = toLocal(p[0], p[1]) as Vec2; return zones.some(z => near(z, q)); }));
+}
+
 /** The relief with every floor applied: the same function where none lies. */
 export function underRailRelief(relief: (x: number, y: number) => number, datumNAP: number, floors: readonly UnderRailFloor[] = FLOORS as unknown as UnderRailFloor[]): (x: number, y: number) => number {
   if (!floors.length) return relief;
