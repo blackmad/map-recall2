@@ -78,6 +78,11 @@ export type ExtraContext = {
   /** One design per run (`?runDesign=1`, look/runDesign.ts): the run seed the crown-group parts roll on (every other part
    *  rolls on the pand). Absent: as before. */
   crownSeed?: string;
+  /** Run bands (note 85ec8220, Da Costabuurt: "do all the buildings on this block really not line up consistently with
+   *  the white stripes?"): a house in a wall run (`?runDesign=houses`, the default) rolls its floor-line bands on the run
+   *  seed and draws them at the run's nominal floor lines (groundM, storeyM: the style's pitch times the run's scale), cut
+   *  around its own windows, so one builder's terrace has one set of stripes. Absent: per-house dice and lines, as before. */
+  bandRun?: { seed: string; groundM: number; storeyM: number };
   /** Design units (`?designUnits=1`): a segment member's street wall; it takes the row budget so a wide plot dresses every
    *  window as its narrow neighbours do (one design per segment). */
   designMember?: true;

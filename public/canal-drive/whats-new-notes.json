@@ -5,8 +5,71 @@
       "date": "2026-12-19",
       "title": "Grass beds lie level with the pavement",
       "text": "Small grass and plant beds in the pavement used to sit at the bottom of a shallow pit. They now come up to just under the paving round them, as on the Haarlemmer Houttuinen.",
-      "where": [4.888721, 52.383684],
+      "where": [
+        4.888721,
+        52.383684
+      ],
       "images": []
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Street names hold still at eye level",
+      "text": "Riding in first person, a street or canal name is drawn once in view and stays on its spot on the street as you move, instead of repeating along the quay and sliding about.",
+      "where": [
+        4.89034,
+        52.38244
+      ],
+      "images": []
+    },
+    {
+      "date": "2026-12-19",
+      "title": "No dark line across shop signs on corners",
+      "text": "The fascia over café Hendrix on the De Clercqstraat corner had a thin dark line running diagonally across it. Panels that were cut into thin pieces no longer fade those pieces out as if they were tiny details.",
+      "where": [
+        4.86859,
+        52.37075
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-19/hendrix-line-before.jpg",
+          "guard": {
+            "kind": "single",
+            "reason": "the fix removes a one-pixel diagonal line on the fascia; a pair diff of a line that thin stays under the 3 % bar"
+          },
+          "alt": "Café Hendrix corner with a dark diagonal line across the fascia",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-19/hendrix-line-after.jpg",
+          "guard": {
+            "kind": "single",
+            "reason": "after of the hendrix-line pair; see the before entry"
+          },
+          "alt": "Café Hendrix corner, plain brown fascia",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Terraces share their stripes",
+      "text": "A row of houses built as one terrace now draws its white brick bands and ledges at the same heights from house to house, as on the Nassaukade, instead of each house picking its own. The cream stucco courses that looked like steps under the ground-floor windows are gone too.",
+      "where": [
+        4.87387,
+        52.37246
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-19/nassaukade-stripes-before.jpg",
+          "alt": "Nassaukade terrace with bands at different heights and stucco steps",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-19/nassaukade-stripes-after.jpg",
+          "alt": "Nassaukade terrace with aligned white bands",
+          "caption": "After"
+        }
+      ]
     },
     {
       "date": "2026-12-19",
@@ -18,19 +81,28 @@
       "date": "2026-12-19",
       "title": "Railway viaducts have shade under them",
       "text": "The railway bridges and their pillars are no longer one flat grey. The underside is dark, pillars darken where they meet the ground and the deck, and the edge beams catch the light along the top. By the Westerdok the solid piers are brick, as in real life.",
-      "where": [4.8905, 52.38238]
+      "where": [
+        4.8905,
+        52.38238
+      ]
     },
     {
       "date": "2026-12-19",
       "title": "The wall across the Westerdokskade path is gone",
       "text": "The cycle path under the railway by the Westerdok now runs level and open, with a brick wall beside the service road. The ground used to rise into the bridge there, so you rode through a solid wall. Many other streets under railway bridges inside the ring had the same rise and now run level; some still have a pillar in the way.",
-      "where": [4.8906, 52.38248]
+      "where": [
+        4.8906,
+        52.38248
+      ]
     },
     {
       "date": "2026-12-18",
       "title": "Riding under a bridge no longer lifts you onto it",
       "text": "Turn while you are under a viaduct and you now stay on the path below. Before, you could jump up onto the road overhead, as on the Westerdokskade under the Haarlemmer Houttuinen. Ramps and bridges are climbed as before.",
-      "where": [4.89035, 52.38222]
+      "where": [
+        4.89035,
+        52.38222
+      ]
     },
     {
       "date": "2026-12-18",

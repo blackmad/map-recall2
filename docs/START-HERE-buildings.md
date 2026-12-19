@@ -11,7 +11,9 @@ Read these next, in this order:
 
 1. [`CLAUDE.md`](../CLAUDE.md): working agreement, product principles,
    verification rules. Codex, Claude and other agents should all follow it.
-2. This doc.
+2. This doc, then [`MODELING-GUIDE-antigravity.md`](MODELING-GUIDE-antigravity.md)
+   (fidelity floors and the low-poly mistakes of December 2026) if you will
+   build or change a model.
 3. The section of [`buildings-pipeline.md`](buildings-pipeline.md) for your
    kind of work (see §2). Don't read the whole 1,500 lines.
 4. [`LOOK.md`](LOOK.md) "Palette and saturation", if you choose colours.

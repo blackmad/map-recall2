@@ -649,7 +649,10 @@ export class GroundStore {
         const zones = (list: readonly CrossingRuntime[]) => list.filter(r => r.reviewed && r.plan.decks.length).map(r => r.zone.map(p => toLocal(p[0], p[1]) as Vec2));
         this.underRailFloors = floorsOffRecords(zones(this.drawnRecords.filter(r => FLOORS_OFF.has(r.id))), undefined, this.options.levels === true ? zones(this.records.filter(r => r.game?.levelsOff)) : []);
       }
-      this.plannerRelief ??= this.surface.relief; this.surface.relief = underRailRelief(this.surface.relief, relief.sceneDatumNAP, this.underRailFloors);
+      this.plannerRelief ??= this.surface.relief;
+      const unfloored = this.surface.relief, floored = underRailRelief(unfloored, relief.sceneDatumNAP, this.underRailFloors);
+      this.surface.relief = floored;
+      if (floored !== unfloored) this.surface.floorDrop = (x, y) => unfloored(x, y) - floored(x, y);
     }
     if (trialOn(this.options.trials, 'deckBisect')) this.surface.bisectStations = true;
     const quant = elevation.quantization.xy, size = elevation.cellSizeM;

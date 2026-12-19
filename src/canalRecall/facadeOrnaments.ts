@@ -904,6 +904,17 @@ export function fitBandToSpandrel(c: ExtraContext, k: number, z0: number, z1: nu
   return [a0, a0 + h];
 }
 /** Draw a horizontal band across the wall in storey `k`'s spandrel, breaking around any opening it would still intersect. */
+/** A run's floor line k (ExtraContext.bandRun): the run's nominal ground and storey pitch, the same on every member. */
+const runFloorZ = (c: ExtraContext, k: number) => c.base + c.bandRun!.groundM + k * c.bandRun!.storeyM;
+/** A run band at [z0, z1]: across the wall at the run's height, broken around this house's own openings, never refitted to
+ *  its spandrel (that refit is what stepped the stripes at every party wall). Above the wall top or in the ground floor: none. */
+function runBand(c: ExtraContext, s: ExtraSink, z0: number, z1: number, out: number, hex: string): void {
+  if (z1 > c.top - 0.3 || z0 < c.base + c.layout.groundM - 0.5) return;
+  const m = 0.02, holes: Array<readonly [number, number, number, number]> = [];
+  for (const o of wallOpeningRects(c)) if (o.z0 < z1 + 0.01 && o.z1 > z0 - 0.01) holes.push([o.a0 - m, o.a1 + m, o.z0 - m, o.z1 + m]);
+  if (!holes.length) s.strip(c.f, 0, c.f.len, out, z0, z1, hex);
+  else rowBand(c, s, holes, z0, z1, out, hex);
+}
 function drawClearBand(c: ExtraContext, s: ExtraSink, k: number, z0: number, z1: number, out: number, hex: string, minH = 0.035): void {
   const openings = wallOpeningRects(c);
   const fit = fitBandToSpandrel(c, k, z0, z1, minH, openings);
@@ -1442,6 +1453,7 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
     // A white band course at every floor line, aligned strictly inside the spandrel clear of windows.
     const hex = r < 0.7 ? WHITE : STONE;
     if (rowBands(c, s, 'floor-cornices', ROW_BANDS.floorHex)) return;
+    if (c.bandRun && !c.bandM) { for (let k = 0; k < Math.min(6, c.layout.storeys); k++) { const z = runFloorZ(c, k); runBand(c, s, z - 0.03, z + 0.04, 0.08, hex); } return; }
     // A stated band (c.bandM, houseSpec/routeAFields.ts) is centred on the floor line at its height, clamped to the spandrel.
     for (let k = 0; k < Math.min(6, c.layout.storeys); k++) {
       const z = storeyZ(c, k);
@@ -1468,6 +1480,7 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
     // 19th century: a thin proud stone ledge running through the sills of each storey, strictly inside the spandrel.
     if (rowBands(c, s, 'string-courses', CREAM)) return;
     const o = openingsOf(c);
+    if (c.bandRun && !c.bandM) { for (let k = 0; k < Math.min(6, c.layout.storeys); k++) { const z = runFloorZ(c, k) + o.upper.sill * c.bandRun.storeyM; runBand(c, s, z - 0.1, z - 0.04, 0.06, CREAM); } return; }
     for (let k = 0; k < Math.min(6, c.layout.storeys); k++) {
       const z = storeyZ(c, k) + o.upper.sill * c.layout.storeyM;
       drawClearBand(c, s, k, c.bandM ? z - 0.04 - c.bandM : z - 0.1, z - 0.04, 0.06, CREAM);
@@ -1531,7 +1544,10 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
     s.box(c.f, x - 1.38 * k, x + 1.38 * k, 0, 0.56, z1, z1 + 0.14, c.style === 'school' ? '#4f7a6a' : STONE, true);
   } },
   // --- Ground floor -------------------------------------------------------------------------
-  { id: 'rusticated-plinth', styles: CANAL, p: { c19: 0.4, canal: 0.12 }, wide: true, street: true, group: 'plinth', build: (c, s) => {
+  // Never dice (note db81c580, David 2026-12-18, Nassaukade: "this ornament doesn't look great"): four cream courses
+  // 0.22 m apart under the ground-floor sills read as a flight of steps on one house of a plain terrace, its neighbours
+  // bare. Nothing read said it was there; a register or spec that states it still draws it.
+  { id: 'rusticated-plinth', styles: CANAL, p: 0, wide: true, street: true, group: 'plinth', build: (c, s) => {
     // Banded stucco on the ground floor up to the window sills: courses with deep joints.
     if (!c.groundLevel || c.shopfront) return;
     const top = Math.min(c.base + 1.15, (windowSpans(c, -1)[0]?.z0 ?? c.base + 1.2) - 0.05);
