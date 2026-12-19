@@ -92,7 +92,10 @@
         4.88615,
         52.38427
       ],
-      "images": []
+      "images": [
+        {"src": "whats-new/2026-12-19/arch-fronts-before.png", "guard": {"after": "whats-new/2026-12-19/arch-fronts-after.png", "target": [0.5, 0.1, 0.5, 0.55]}, "alt": "Haarlemmer Houttuinen: the shops stand in front of the railway arches as flat-roofed boxes", "caption": "Before"},
+        {"src": "whats-new/2026-12-19/arch-fronts-after.png", "alt": "The same spot: each arch is filled by its own glazed front up to the curve", "caption": "After"}
+      ]
     },
     {
       "date": "2026-12-19",
