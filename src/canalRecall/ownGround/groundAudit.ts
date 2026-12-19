@@ -51,6 +51,14 @@ const RAISED: ReadonlySet<GroundLayer> = new Set<GroundLayer>(['deckTop', 'deckB
 export const RAIL_ON_DECK: ReadonlySet<GroundLayer> = new Set<GroundLayer>(['ballast', 'track']);
 export const railOnDeck = (lo: GroundLayer, hi: GroundLayer): boolean => hi === 'deckTop' && RAIL_ON_DECK.has(lo);
 
+/**
+ * A bridge's plain top under the street on it (2026-12-19, decks.ts sinkCoveredTop): hidden, so neither the street nor the
+ * land under that street pokes through it. Only within STREET_OVER_TOP_M: a street higher up is on another level or off its
+ * deck. The reverse, the grey top over the paving, is what riders saw as torn ground: check:deck-tops counts that.
+ */
+export const STREET_OVER_TOP_M = 0.25;
+const STREET_ON_TOP: ReadonlySet<GroundLayer> = new Set<GroundLayer>(['asphalt', 'klinker', 'brick', 'cycle', 'paving', 'gravel', 'square', 'parking']);
+
 /** A circle; `test`: and only where it holds (a band along a deck's cap ring: check-viaducts.ts edge faults). */
 export interface Window { id: string; x: number; y: number; r: number; test?: (x: number, y: number) => boolean }
 export interface OpenRing { pts: Vec2[]; holes: Vec2[][]; bb: [number, number, number, number] }
@@ -251,7 +259,9 @@ export function auditCell(input: AuditInput): CellAudit {
         }
         if (!covered) { record(narrow[o] ? 'crack' : 'void', 'none', px, py, sample); continue; }
         // Poke and z-fight: every pair of surface layers at the sample.
-        let flagged = false;
+        let flagged = false, top = NaN, street = -Infinity;
+        for (const li of present) { if (rasterLayers[li].layer === 'deckTop') top = bufs[li][o]; else if (STREET_ON_TOP.has(rasterLayers[li].layer)) street = Math.max(street, bufs[li][o]); }
+        const topHidden = street - top > AUDIT.pokeM && street - top <= STREET_OVER_TOP_M;
         for (let a = 0; a < present.length; a++) for (let b = a + 1; b < present.length; b++) {
           const la = rasterLayers[present[a]], lb = rasterLayers[present[b]], za = bufs[present[a]][o], zb = bufs[present[b]][o];
           if (Math.abs(za - zb) <= AUDIT.zfightM) { record('zfight', la.rank <= lb.rank ? la.layer : lb.layer, px, py, sample); pair(la.rank <= lb.rank ? `zfight:${la.layer}<${lb.layer}` : `zfight:${lb.layer}<${la.layer}`, px, py, sample); flagged = true; continue; }
@@ -259,6 +269,7 @@ export function auditCell(input: AuditInput): CellAudit {
           const [lo, hi, zlo, zhi] = la.rank < lb.rank ? [la, lb, za, zb] : [lb, la, zb, za];
           const up = zlo - zhi;
           if (skipRailOnDeck && railOnDeck(lo.layer, hi.layer)) continue;
+          if (topHidden && hi.layer === 'deckTop') continue;
           if (up > AUDIT.pokeM && up <= AUDIT.pokeMaxM) { record('poke', lo.layer, px, py, sample); pair(`poke:${lo.layer}<${hi.layer}`, px, py, sample); if (up > 0.05) record('pokeS', lo.layer, px, py, sample); flagged = true; }
         }
         if (!flagged && !raised) {

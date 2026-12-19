@@ -25,6 +25,18 @@
   lowered the street. `fillOnFloor` (underRail.ts) drops a fill that stands over a lowered street; 4 of the city's 425 did.
 - Blind review: 3 wins of 3 (Oosterspoorplein, Wijttenbachstraat, Westerdokskade). A first round had one loss at the
   Wijttenbachstraat, from a rider standing right at the deck's edge; the two Centraal east views are ties.
+## A bridge's hidden top stays under the paving (2026-12-19)
+
+- David at the Westerdok drawbridge (4.8901,52.3883), on "ground tearing": "I still see it in 'after'". The flat grey was the bridge's
+  own top (`deckTop`). The register's outline runs on over the bank, and the top stood 4 to 14 mm over the bricks there, so they came
+  through in jagged shapes. On measured decks the side strips stood at the deck's level, up to 16 cm over the pavement.
+- `sinkCoveredTop` (decks.ts) puts the top `COVERED_TOP_SINK_M` under the riding surface wherever the survey draws a street, path or
+  pavement within a triangle's edge, and 18 cm under where paving lies on every side (the IJburglaan's road dips by 10 cm itself).
+- The ground audit ranks a deck's top over the roads, so it never counted this, and read a street lying over the hidden top as poke.
+  It now leaves that out up to 25 cm (`STREET_OVER_TOP_M`, groundAudit.ts). No limit moved. Three older pins' "without the fix" arms
+  also switch this off (`coveredTops: false`), since it cures those spots by itself.
+- New count, `npm run check:deck-tops -- --city --compare`: 5,138 m2 of paving under a grey top at 690 spots before, 475 m2 at 103 after.
+  Without `--city` it judges the six places of the blind review, which the new version won 6 of 6.
 
 ## Railings no longer fold in across the path (2026-12-19)
 

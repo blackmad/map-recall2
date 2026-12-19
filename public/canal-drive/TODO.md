@@ -95,6 +95,12 @@ Free for Antigravity:
 - 94 models still have over 30 % of their walls more than 0.3 m under the drawn ground (`stage-model-bases.ts` lists why each is left).
 - 261 models in the ring have no footprint and were not measured.
 - Seen in street frames: the 18 most-moved of the 51, before and after for 15 (not de-ceuvel, prins-hendrikkade-96-107, wittenburgergracht-5-71).
+## Paving still under a bridge's grey top (2026-12-19)
+
+- 475 m2 at 103 spots (`npm run check:deck-tops -- --city`). Looked at: BRU2013 (41 m2, 4.96699,52.35513, cause not found); a path the
+  survey does not have (4.87032,52.38743); a road drawn 10 cm under the riding surface (4.99913,52.35117); the rail bridge BRU0147 over
+  the road at 4.89680,52.38136.
+
 ## Green beds level with the paving: what is left (2026-12-19)
 
 - Beds over 80 m2 stay low: at 100 m2 lifting them fails check:ground-spots at the Spaarndammerstraat mound (its float test

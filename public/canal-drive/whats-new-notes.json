@@ -101,7 +101,12 @@
           "src": "whats-new/2026-12-19/decks-wijttenbachstraat-before.png",
           "guard": {
             "after": "whats-new/2026-12-19/decks-wijttenbachstraat-after.png",
-            "target": [0.12, 0.17, 0.88, 0.13]
+            "target": [
+              0.12,
+              0.17,
+              0.88,
+              0.13
+            ]
           },
           "alt": "The Wijttenbachstraat at the railway bridge: a thin deck that stops short of its real edge",
           "caption": "Before"
@@ -109,6 +114,74 @@
         {
           "src": "whats-new/2026-12-19/decks-wijttenbachstraat-after.png",
           "alt": "The same bridge with its full edge, as deep as the real one",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "title": "No more torn grey patches at bridges",
+      "text": "At the ends of many bridges, flat grey patches with jagged edges lay over the bricks, the road or the cycle path. They were the hidden top of the bridge showing through. It now stays under the paving, all over the city.",
+      "where": [
+        4.890113,
+        52.38829
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-19/paving-drawbridge-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-19/paving-drawbridge-after.png",
+            "target": [
+              0.15,
+              0.7,
+              0.65,
+              0.28
+            ]
+          },
+          "alt": "The brick approach to a white drawbridge near the Westerdok, covered by flat grey patches with jagged edges",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-19/paving-drawbridge-after.png",
+          "alt": "The same approach with whole brick paving up to the bridge",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-19/paving-ijburglaan-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-19/paving-ijburglaan-after.png",
+            "target": [
+              0.35,
+              0.5,
+              0.6,
+              0.48
+            ]
+          },
+          "alt": "The red cycle path on the IJburglaan, mostly hidden under a ragged grey patch",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-19/paving-ijburglaan-after.png",
+          "alt": "The same cycle path, red from edge to edge",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-19/paving-distelweg-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-19/paving-distelweg-after.png",
+            "target": [
+              0.2,
+              0.5,
+              0.7,
+              0.48
+            ]
+          },
+          "alt": "The Distelweg near its bridge, with grey shards across the road and the cycle lane",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-19/paving-distelweg-after.png",
+          "alt": "The same road, whole, with clean edges to the cycle lanes",
           "caption": "After"
         }
       ]

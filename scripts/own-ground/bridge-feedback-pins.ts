@@ -445,7 +445,8 @@ export async function round396Regressions(readExtract: Read, check: Check): Prom
   for (const spot of TOP_LAYER_SPOTS) {
     // alsoOff names a store option or a ground trial (groundFixes.ts GROUND_TRIALS); a trial goes in `trials`, where the store reads it.
     const off = [spot.flag, ...(spot.alsoOff ?? [])], isTrial = (f: string) => (GROUND_TRIALS as readonly string[]).includes(f);
-    const beforeOpts = { ...Object.fromEntries(off.filter(f => !isTrial(f)).map(f => [f, false])), trials: Object.fromEntries(off.filter(isTrial).map(f => [f, false])) };
+    // Without the sunk tops too (decks.ts sinkCoveredTop, 2026-12-19): they cure these spots on their own.
+    const beforeOpts = { coveredTops: false, ...Object.fromEntries(off.filter(f => !isTrial(f)).map(f => [f, false])), trials: Object.fromEntries(off.filter(isTrial).map(f => [f, false])) };
     const n = await topLayerCount(readExtract, {}, spot), was = await topLayerCount(readExtract, beforeOpts as Record<string, boolean>, spot);
     check(n <= spot.max, `${spot.id} (${spot.label}): ${n} samples of ${spot.bad.join('/')} on top (<= ${spot.max})`);
     check(was >= spot.pinMin, `${spot.id}: without ${[spot.flag, ...(spot.alsoOff ?? [])].join('+')} ${was} (>= ${spot.pinMin}, the pin is live)`);
@@ -455,7 +456,7 @@ export async function round396Regressions(readExtract: Read, check: Check): Prom
   check(faces.bare <= f.maxBare, `${f.label}: ${faces.bare} of ${faces.edge} ground/water boundary points with no quay face (<= ${f.maxBare})`);
   check(bare.bare >= f.pinMin, `${f.label}: without wetFaces ${bare.bare} (>= ${f.pinMin}, the pin is live)`);
   // Lane fb-ground2-20261120 (3b8ca68b): no ledge across De Clercqstraat where BRU0108's survey edge narrows.
-  const d = DECLERCQ_SEAM, step = await maxTopStep(readExtract, {}, d.from, d.to), was = await maxTopStep(readExtract, { edgeTaper: false }, d.from, d.to);
+  const d = DECLERCQ_SEAM, step = await maxTopStep(readExtract, {}, d.from, d.to), was = await maxTopStep(readExtract, { edgeTaper: false, coveredTops: false }, d.from, d.to);
   check(step <= d.maxM, `${d.label}: largest top step ${step.toFixed(3)} m (<= ${d.maxM})`);
   check(was >= d.pinMinM, `${d.label}: without edgeTaper ${was.toFixed(3)} m (>= ${d.pinMinM}, the pin is live)`);
 }
