@@ -19,6 +19,7 @@ Other places to look first: `AGENTS.md` (entry point for any coding agent),
 | Doc | Covers |
 | --- | --- |
 | `docs/START-HERE-buildings.md` | entry point for building work: setup, tracks, acceptance bar, hand-back |
+| `docs/MODELING-GUIDE-antigravity.md` | fidelity floors for building models and the low-poly mistakes to avoid (written for Gemini/Antigravity, applies to all) |
 | `docs/buildings-pipeline.md` | intent recipes to GLB, the component library, `kind: large` recipes, gates |
 | `docs/elevation.md` | opt-in canal elevation: water levels, bridges, relief |
 | `docs/LOOK.md` | art direction for the 3D view: one palette, era scheme, one light rig |

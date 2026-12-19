@@ -13564,6 +13564,14 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     const a0 = Math.max(lo, Math.min(z0, hi - h));
     return [a0, a0 + h];
   }
+  var runFloorZ = (c, k) => c.base + c.bandRun.groundM + k * c.bandRun.storeyM;
+  function runBand(c, s, z0, z1, out, hex) {
+    if (z1 > c.top - 0.3 || z0 < c.base + c.layout.groundM - 0.5) return;
+    const m = 0.02, holes = [];
+    for (const o of wallOpeningRects(c)) if (o.z0 < z1 + 0.01 && o.z1 > z0 - 0.01) holes.push([o.a0 - m, o.a1 + m, o.z0 - m, o.z1 + m]);
+    if (!holes.length) s.strip(c.f, 0, c.f.len, out, z0, z1, hex);
+    else rowBand(c, s, holes, z0, z1, out, hex);
+  }
   function drawClearBand(c, s, k, z0, z1, out, hex, minH = 0.035) {
     const openings = wallOpeningRects(c);
     const fit = fitBandToSpandrel(c, k, z0, z1, minH, openings);
@@ -14059,6 +14067,13 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     { id: "floor-cornices", styles: CANAL, p: { canal: 0.3, c19: 0.2 }, wide: true, build: (c, s, r) => {
       const hex = r < 0.7 ? WHITE : STONE;
       if (rowBands(c, s, "floor-cornices", ROW_BANDS.floorHex)) return;
+      if (c.bandRun && !c.bandM) {
+        for (let k = 0; k < Math.min(6, c.layout.storeys); k++) {
+          const z = runFloorZ(c, k);
+          runBand(c, s, z - 0.03, z + 0.04, 0.08, hex);
+        }
+        return;
+      }
       for (let k = 0; k < Math.min(6, c.layout.storeys); k++) {
         const z = storeyZ(c, k);
         drawClearBand(c, s, k, c.bandM ? z - c.bandM / 2 : z - 0.03, c.bandM ? z + c.bandM / 2 : z + 0.04, 0.08, hex);
@@ -14082,6 +14097,13 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     { id: "string-courses", styles: CANAL, p: { c19: 0.45, canal: 0.1 }, wide: true, build: (c, s) => {
       if (rowBands(c, s, "string-courses", CREAM)) return;
       const o = openingsOf(c);
+      if (c.bandRun && !c.bandM) {
+        for (let k = 0; k < Math.min(6, c.layout.storeys); k++) {
+          const z = runFloorZ(c, k) + o.upper.sill * c.bandRun.storeyM;
+          runBand(c, s, z - 0.1, z - 0.04, 0.06, CREAM);
+        }
+        return;
+      }
       for (let k = 0; k < Math.min(6, c.layout.storeys); k++) {
         const z = storeyZ(c, k) + o.upper.sill * c.layout.storeyM;
         drawClearBand(c, s, k, c.bandM ? z - 0.04 - c.bandM : z - 0.1, z - 0.04, 0.06, CREAM);
@@ -14133,7 +14155,10 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       s.box(c.f, x - 1.38 * k, x + 1.38 * k, 0, 0.56, z1, z1 + 0.14, c.style === "school" ? "#4f7a6a" : STONE, true);
     } },
     // --- Ground floor -------------------------------------------------------------------------
-    { id: "rusticated-plinth", styles: CANAL, p: { c19: 0.4, canal: 0.12 }, wide: true, street: true, group: "plinth", build: (c, s) => {
+    // Never dice (note db81c580, David 2026-12-18, Nassaukade: "this ornament doesn't look great"): four cream courses
+    // 0.22 m apart under the ground-floor sills read as a flight of steps on one house of a plain terrace, its neighbours
+    // bare. Nothing read said it was there; a register or spec that states it still draws it.
+    { id: "rusticated-plinth", styles: CANAL, p: 0, wide: true, street: true, group: "plinth", build: (c, s) => {
       if (!c.groundLevel || c.shopfront) return;
       const top = Math.min(c.base + 1.15, (windowSpans(c, -1)[0]?.z0 ?? c.base + 1.2) - 0.05);
       for (let z = c.base; z < top - 0.12; z += 0.27) for (const [a0, a1] of aroundDoor(c, 0, c.f.len)) s.strip(c.f, a0, a1, 0.05, z, Math.min(top, z + 0.22), CREAM);

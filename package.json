@@ -39,7 +39,7 @@
     "test:landmark-residency": "node --import tsx --test src/canalRecall/landmarks/landmarkResidency.test.ts",
     "review:sheet": "node --import tsx scripts/landmarks/review-sheet.ts",
     "test:facade-compare": "node --import tsx --test src/canalRecall/landmarks/facadeCompare.test.ts",
-    "test:own-map": "node --import tsx --test src/canalRecall/ownMap/ownMap.test.ts src/canalRecall/ownMap/railLines.test.ts",
+    "test:own-map": "node --import tsx --test src/canalRecall/ownMap/ownMap.test.ts src/canalRecall/ownMap/railLines.test.ts src/canalRecall/ownMap/labelHold.test.ts",
     "build:own-map": "node --import tsx scripts/own-map/build-own-map.ts",
     "check:own-ground-cells": "node --import tsx scripts/own-ground/check-ground-cells.ts",
     "test:fit-golden": "node --import tsx scripts/building-recipes/fit-golden.ts",

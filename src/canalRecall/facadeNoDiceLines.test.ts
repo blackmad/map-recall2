@@ -144,3 +144,47 @@ test('no access galleries on a shop building (Haarlemmerdijk, feedback 9d56fb6a)
   assert.ok(rolled > 10, `the sample would have drawn galleries without a shop (${rolled})`);
   assert.ok(used([wall('NL.IMBAG.Pand.haarlemmerdijk0', 'front', 'postwar', { shopfront: true, registerForce: ['gallery-walkway'] })]).includes('gallery-walkway'), 'a stated gallery still draws');
 });
+
+// Named regression, feedback 6494c6aa (David 2026-12-18, "why didn't we fix (systemically) the missing bottom of
+// balconies?"): every box that projects 12 cm or more and starts 1.2 m or more over the wall's base gets an underside
+// when the mesher sets the sink's base, whatever the component asked; low or flat parts and a set-aside base do not.
+test('raised projecting parts get an underside (feedback 6494c6aa)', async () => {
+  const f = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1, len: 6 };
+  const down = (s: ExtraSink) => s.tris.filter(t => (t as unknown as { n: number[] }).n[2] < -0.5).length;
+  const draw = (base: number | null, o1: number, z0: number) => { const s = new ExtraSink(400); s.undersideBase = base; s.box(f, 1, 3, 0, o1, z0, z0 + 0.2, '#ffffff'); return down(s); };
+  assert.equal(draw(0, 1.1, 3.8), 2, 'a balcony slab at 3.8 m');
+  assert.equal(draw(0, 0.05, 3.8), 0, 'a 5 cm band stays a plain box');
+  assert.equal(draw(0, 1.1, 0.4), 0, 'a step at the foot needs none');
+  assert.equal(draw(null, 1.1, 3.8), 0, 'no base set: only asked-for bottoms');
+  const full = new ExtraSink(9); full.undersideBase = 0; assert.ok(full.box(f, 1, 3, 0, 1.1, 3.8, 4, '#ffffff'), 'a tight budget keeps the box without its bottom');
+  assert.equal(down(full), 0);
+});
+
+// Named regression, feedback 85ec8220 (David 2026-12-18, Nassaukade in the Da Costabuurt, wall run ka8sne of 1902:
+// "do all the buildings on this block really not line up consistently with the white stripes?"): each house rolled its
+// own string courses and floor cornices and fitted them to its own storey pitch, and a full budget dropped them on some.
+// A run member now rolls bands on the run, dresses them first, and draws them at the run's floor lines.
+test('one terrace, one set of stripes (Nassaukade, feedback 85ec8220)', () => {
+  const zs = (c: ExtraContext) => {
+    const s = new ExtraSink(EXTRA_BUDGET.building); const out: number[] = [];
+    const prev = extraUsage.built;
+    try { extraUsage.built = (id, _g, tris) => { if (id === 'string-courses' || id === 'floor-cornices') out.push(...tris.map(t => +Math.min(t.p[0][2], t.p[1][2], t.p[2][2]).toFixed(2))); }; buildingWallExtras([c], s); }
+    finally { extraUsage.built = prev; }
+    return [...new Set(out)].sort((a, b) => a - b);
+  };
+  const bandRun = { seed: 'run:test-terrace', groundM: 3.4, storeyM: 3.07 };
+  let drew = 0;
+  for (let i = 0; i < 40; i++) {
+    const a = wall(`NL.IMBAG.Pand.terraceA${i}`, 'front', 'c19', { top: 14.4, layout: { bays: 3, bayWidthM: 2, groundM: 3.3, storeys: 4, storeyM: 2.75, doorBays: [0] }, bandRun });
+    const b = wall(`NL.IMBAG.Pand.terraceB${i}`, 'front', 'c19', { top: 17.6, layout: { bays: 3, bayWidthM: 2, groundM: 3.5, storeys: 4, storeyM: 3.5, doorBays: [0] }, bandRun });
+    const za = zs(a), zb = zs(b);
+    assert.equal(za.length > 0, zb.length > 0, `${i}: both members draw the run's bands or neither`);
+    if (za.length) { drew++; assert.deepEqual(za.filter(z => z < 14), zb.filter(z => z < 14), `${i}: the stripes meet at the party wall`); }
+  }
+  assert.ok(drew > 0, 'the run rolled bands');
+});
+
+test('the rusticated plinth is never dice (Nassaukade, feedback db81c580)', () => {
+  for (let i = 0; i < 300; i++) assert.ok(!used([wall(`NL.IMBAG.Pand.nassau${i}`, 'front', 'c19')]).includes('rusticated-plinth'));
+  assert.ok(used([wall('NL.IMBAG.Pand.nassau0', 'front', 'c19', { registerForce: ['rusticated-plinth'] })]).includes('rusticated-plinth'), 'a stated plinth draws');
+});
