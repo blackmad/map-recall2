@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## CI: ground gets 120 min, rail runs on 2 slots (2026-12-19)
+
+- check:viaducts never finished on CI: the ground job was cancelled at its 60-min cap with viaducts still running
+  (PRs 448, 449), so every ground PR landed with viaducts unchecked on CI. Ground now has 120 min.
+- The rail job died mid-run without a log on PRs 445, 447 and 449 ("the hosted runner lost communication … starves it
+  for CPU/Memory", or a shutdown signal). Rail now runs 2 units at a time (`CHECK_CANAL_JOBS=2`) with a 90-min cap.
+
 ## Rail viaducts have shade and edges (2026-12-19)
 
 - David: "the viaduct really needs some shading/texture". Every deck and pier of `railBridge.ts` was one flat grey.
