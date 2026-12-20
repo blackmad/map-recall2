@@ -296635,5 +296635,95 @@
         ]
       ]
     }
+  },
+  {
+    "id": "remise-koninginneweg",
+    "name": "Remise Koninginneweg",
+    "modelUrl": "./models/remise-koninginneweg.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012237162"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.86819201,
+        52.35484636
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 43.5,
+      "widthMetres": 19.7
+    },
+    "surveyed": {
+      "anchor": [
+        4.86819201,
+        52.35484636
+      ],
+      "northOffsetDegrees": 0,
+      "source": "Vertex average of BAG 0363100012237162 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above 3DBAG ground 0.204 m NAP (scripts/landmarks/remise-koninginneweg-footprints.json). Neo-Renaissance former horse-tram depot (built 1893 by A.L. van Gendt, extended 1903, dakruiter reconstructed 2019, Rijksmonument 505644) with symmetric 4-step front trapgevel, stone balustrade parapet and central obelisk pediment, yellow-and-red checkerboard frieze, three semicircular relieving arches with sculpted tympanum reliefs, reconstructed SW rooftop dakruiter cupola and spire, 1903 SW balcony extension, 42.9 m Emmastraat stable hall with glazed carriage bays, skylights and white louvered rooftop plant box, from Gemeente Amsterdam panoramas (2025-07-30, 2024-11-12, CC BY 4.0) and 3DBAG LoD2.2 (CC BY 4.0)."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 18.4,
+    "bagYear": 1893,
+    "materialOverrides": {
+      "brick": "#8c5a4a",
+      "red": "#a45644",
+      "ochre": "#d4b876",
+      "stone": "#cbc3b2",
+      "concrete": "#9c9b95",
+      "frame": "#e6e2d4",
+      "white": "#eeece4",
+      "dark": "#2c2e30",
+      "slate": "#45484c",
+      "bronze": "#54524e",
+      "glass": "#6e8590",
+      "glassShop": "#4a5a62",
+      "voidLining": "#3b3735"
+    },
+    "attribution": {
+      "title": "Remise Koninginneweg, Koninginneweg 29-31 (1893, A.L. van Gendt, Rijksmonument 505644)",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012237162",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on BAG 0363100012237162 footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0) and facade proportions from Gemeente Amsterdam panoramas (CC BY 4.0) and Rijksmonumentenregister 505644 (CC0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [4.86840932, 52.35484324],
+          [4.86838533, 52.35487358],
+          [4.8682552, 52.3550382],
+          [4.8681294, 52.3550026],
+          [4.86812655, 52.355006],
+          [4.86804272, 52.35498033],
+          [4.86804175, 52.35498116],
+          [4.868036, 52.35497955],
+          [4.86805998, 52.35494921],
+          [4.86804547, 52.35494488],
+          [4.86804462, 52.35494594],
+          [4.86803774, 52.35494389],
+          [4.86804036, 52.35494059],
+          [4.8680409, 52.35493992],
+          [4.86804249, 52.3549404],
+          [4.86805851, 52.35492025],
+          [4.86804049, 52.35491489],
+          [4.86806151, 52.35488813],
+          [4.86820791, 52.35470208],
+          [4.86820208, 52.35470038],
+          [4.86820396, 52.35469784],
+          [4.86820503, 52.35469814],
+          [4.86821747, 52.35468219],
+          [4.86827056, 52.35461346],
+          [4.86828112, 52.35461666],
+          [4.86852345, 52.35468915],
+          [4.86852966, 52.354691],
+          [4.86852601, 52.35469561],
+          [4.86850267, 52.35472514],
+          [4.86840932, 52.35484324]
+        ]
+      ]
+    }
   }
 ]

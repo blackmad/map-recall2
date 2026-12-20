@@ -11640,7 +11640,8 @@
       "lng": 4.86817,
       "queueRank": 904,
       "origin": "Wikipedia buildings",
-      "status": "pending",
+      "status": "manual-model",
+      "modelId": "remise-koninginneweg",
       "pandIds": [
         "0363100012237162"
       ],
