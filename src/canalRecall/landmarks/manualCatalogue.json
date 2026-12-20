@@ -297909,5 +297909,80 @@
         ]
       ]
     }
+  },
+  {
+    "id": "hamer-en-bouwershofje",
+    "name": "Hamer en Bouwershofje",
+    "modelUrl": "./models/hamer-en-bouwershofje.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012168505"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.87695999,
+        52.37467172
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 30.04,
+      "widthMetres": 12.31
+    },
+    "surveyed": {
+      "anchor": [
+        4.87695999,
+        52.37467172
+      ],
+      "northOffsetDegrees": 0,
+      "source": "Vertex average of BAG 0363100012168505 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above 3DBAG ground 0.822 m NAP (scripts/landmarks/hamer-en-bouwershofje-footprints.json). Former RCOAK charitable hofje at Marnixstraat 281 / Westerkade 21 (1876-1878, architect J.H. Coelewij, Gemeentelijk monument 204043) with identical symmetric 9-bay dark-brown brick fronts on Marnixstraat and Lijnbaansgracht, three stepped-gable risalits (5-step central trapgevel + twin 3-step outer trapgevels) with pointed-arch spaarvelden, historic alliance coat-of-arms and name/date gable stones, white-hooded hoist beam, cream-white profiled eaves cornice, brick tooth-courses, 16 wrought-iron wall anchors, slate-grey pantile saddle roof with 4 dormers, 8 flush skylights and 4 ridge chimneys, from Gemeente Amsterdam panoramas (2025-06-17, 2024-12-17, 2025-07-03, 2024-12-16, CC BY 4.0) and 3DBAG LoD2.2 (CC BY 4.0)."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 14.8,
+    "bagYear": 1876,
+    "galleryView": {
+      "theta": 3.69,
+      "phi": 1.06
+    },
+    "materialOverrides": {
+      "brick": "#7c5c4b",
+      "bronze": "#65493b",
+      "greyBrick": "#4a433e",
+      "stone": "#cfc8b8",
+      "concrete": "#8e969a",
+      "frame": "#ece9df",
+      "white": "#e6e1d2",
+      "ochre": "#b58d52",
+      "dark": "#252c29",
+      "slate": "#4b5055",
+      "glass": "#687d8a",
+      "glassShop": "#7b94a4",
+      "voidLining": "#3b3835"
+    },
+    "attribution": {
+      "title": "Hamer en Bouwershofje, Marnixstraat 281 / Westerkade 21 (1876-1878, J.H. Coelewij, Gemeentelijk monument 204043)",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012168505",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on BAG 0363100012168505 footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0) and facade proportions from Gemeente Amsterdam panoramas (CC BY 4.0) and Gemeente Amsterdam Monumentenregister 204043 (CC0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [4.8770264, 52.3746696],
+          [4.8770503, 52.3747074],
+          [4.8770891, 52.3747686],
+          [4.877006, 52.3747884],
+          [4.8769211, 52.3748086],
+          [4.8768574, 52.3747089],
+          [4.8767605, 52.3745571],
+          [4.8769297, 52.3745169],
+          [4.8769702, 52.3745809],
+          [4.8769892, 52.3746109],
+          [4.8770264, 52.3746696]
+        ]
+      ]
+    }
   }
 ]
