@@ -1071,6 +1071,36 @@ const CELL_PANE_LIT_MIN = 60;
 
 /** The near-room tier: the dark backing behind a room bay's pane in the walls chunk (closes the wall cut). */
 const ROOM_BACKING_HEX = '#1c1a18';
+/** How far the walls chunk's room backstop stands behind (and beside, above, below) the room it closes (m). */
+export const ROOM_BACKSTOP_GAP_M = 0.04;
+/**
+ * See-through bays (notes 8caeed2e Kinki/Sleutelkoning, 75698eb8 L'Origine; David 2026-12-19 "look systemically";
+ * `?roomBackstop=0` off): a pane whose wall cut is hidden while a room chunk draws must never open onto the hollow shell.
+ * The walls chunk and the rooms / cell-rooms chunks are built from different feature sets, so the ground storey's cells
+ * can be laid out differently in each (the Kinki pand's cell at 9.7-11.7 m was cut in the walls chunk and had no room in
+ * its cell-rooms chunk) and the street showed through the building. The walls chunk now keeps a dark open box behind every
+ * cut that waits on a room: its back, both sides, ceiling and floor, ROOM_BACKSTOP_GAP_M outside the room's own shell, so
+ * a room that arrives covers it and a missing one leaves a dark shop, never a hole.
+ */
+export function roomBackstopOn(): boolean {
+  const g = globalThis as { __canalRecallRoomBackstop?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallRoomBackstop === 'boolean') return g.__canalRecallRoomBackstop;
+  return !/[?&]roomBackstop=0\b/.test(g.location?.search ?? '') && g.process?.env?.ROOM_BACKSTOP !== '0';
+}
+/** The backstop box over the room's shell [r0, r1] along the wall, [z0, z1] high, `depthM` deep, every face turned to the
+ *  opening and painted in the shop's own room theme (an empty shop, not a black hole: David, "lots of black"); a side the
+ *  shell joins to its neighbour's room (roomShell) is left open, as the room leaves it. */
+function roomBackstop(b: Builder, input: RetailFrontInput, r0: number, r1: number, sides: readonly [boolean, boolean], z0: number, z1: number, depthM: number): void {
+  const id = (input.chain?.word ?? input.word ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const theme = roomThemeFor(archetypeFor(input.template, id), Math.floor(hash01(`${input.seed}:room3d`) * 4));
+  const pull = roomGlassOn() ? ROOM_3D_PULL : ROOM_PULL, wall = glassTone(hexOf(theme.wall), pull), floor = glassTone(hexOf(theme.floor), pull);
+  const g = ROOM_BACKSTOP_GAP_M, A0 = r0 - g, A1 = r1 + g, Z0 = z0 - g, Z1 = z1 + g, O = -(depthM + g), P = b.P.bind(b), N = b.N.bind(b);
+  b.panel(A0, A1, O, Z0, Z1, wall, false, 0.9);
+  if (sides[0]) b.face([P(A0, 0, Z0), P(A0, O, Z0), P(A0, O, Z1), P(A0, 0, Z1)], N(1, 0, 0), wall, false, 0.82);
+  if (sides[1]) b.face([P(A1, 0, Z0), P(A1, O, Z0), P(A1, O, Z1), P(A1, 0, Z1)], N(-1, 0, 0), wall, false, 0.82);
+  b.face([P(A0, 0, Z1), P(A1, 0, Z1), P(A1, O, Z1), P(A0, O, Z1)], [0, 0, -1], wall, false, 0.75);
+  b.face([P(A0, 0, Z0), P(A1, 0, Z0), P(A1, O, Z0), P(A0, O, Z0)], [0, 0, 1], floor, false, 0.85);
+}
 
 /** Lane shop-variety: a goods tile as drawn (its triangles in `out`, its span, bay, tile index and uv rect), for
  *  varyPanes to swap once the whole front's tiles and doors are known. */
@@ -1385,7 +1415,8 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
         // (threeBuildingsBrowser.ts roomFadeOn) reads as the interior coming up behind the glass, never as a hole.
         glass(b, look.content === 'redGlow' || look.content === 'papered' ? { ...look, content: 'shelves' } : look, c0, c1, zr, head, seed);
         for (let i = from; i < b.out.length; i++) b.out[i].tag = 'pane';
-        b.panel(c0, c1, -((roomDepthOf(input, c0, c1) ?? ROOM.depthM) + 0.03), zr, head, ROOM_BACKING_HEX, false, 0.9);
+        if (roomBackstopOn()) { const sh = oneRoomOn() ? roomShell(segs, k => !!input.rooms?.includes(k) && (segs[k][1] - segs[k][0]) >= 0.4, bay) : { r0: c0, r1: c1, sides: [true, true] as [boolean, boolean] }; roomBackstop(b, input, sh.r0, sh.r1, sh.sides, floor, head, roomDepthOf(input, sh.r0, sh.r1) ?? ROOM.depthM); }
+        else b.panel(c0, c1, -((roomDepthOf(input, c0, c1) ?? ROOM.depthM) + 0.03), zr, head, ROOM_BACKING_HEX, false, 0.9);
       } else {
         b.panel(c0, c1, 0.006, zr, head, ROOM_BACKING_HEX, false, 0.9);
         const paneFrom = b.out.length;
@@ -1581,6 +1612,8 @@ export function shopCellFillTris(input: RetailFrontInput, e: WallFrame, c0: numb
       }
     } else b.panel(c0, c1, -0.02, z0, z1, glassTone('#2a3036', 0.7), false, 0.95);
     for (const t of b.out) t.tag = 'cellpane';
+    // The backstop stays in the walls chunk while the pane hides (roomBackstopOn): a missing cell room is a dark shop.
+    if (roomBackstopOn()) roomBackstop(b, input, shell?.r0 ?? c0, shell?.r1 ?? c1, shell?.sides ?? [true, true], base, z1, depthM !== undefined && depthM < ROOM.depthM ? Math.max(ROOM_MIN_DEPTH_M, depthM) : ROOM.depthM);
   } else {
     shopRoom3d(b, input, c0, c1, base, z1, 100 + cell, shell, depthM);
     if (roomGlassOn()) roomGlazing(b, c0, c1, z0, z1, `${input.seed}:cell${cell}`, storeCellLook(input).frame);

@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## No more see-through shop bays (2026-12-20)
+
+- 8caeed2e (Haarlemmerdijk, between Kinki and Sleutelkoning, pand 0363100012167796): a whole bay showed the next street.
+  A store's cell glass is cut out of the wall in the walls chunk and hidden while that tile's cell-rooms chunk draws, but
+  the two chunks are built from different feature sets, so the ground storey's cells were laid out differently in each:
+  the walls chunk cut a cell at 9.7-11.7 m that the cell-rooms chunk never built. Pinned offline by replaying the
+  captured worker jobs (the gap appears only with the near tile's 637 features beside the cell tile's 8).
+- `roomBackstop` (retailFront.ts, `?roomBackstop=0` off): every cut that waits on a room (template room bays and cell
+  panes) keeps an open box in the walls chunk, ROOM_BACKSTOP_GAP_M outside the room's shell: back, sides the shell does
+  not join, ceiling and floor, in the shop's own room colours, so a room that arrives covers it and a missing one reads as
+  an empty bit of the same shop. Census of the Haarlemmerdijk near tile (every hidden pane sampled every ~0.3 m, rays in):
+  0.4 % open before (all the Kinki pand), 0 after. roomBackstop.test.ts; shopGlass byte-identity takes the flag off.
+- Not fixed: the layouts still differ, so that cell shows the empty shop instead of the salon's chairs. 75698eb8
+  (L'Origine) did not reproduce frontally; its slot is likely a gap between two house-spec models at an angle.
+
 ## Streets under bridges, the whole city (2026-12-20)
 
 - `scripts/own-ground/check-under-decks.ts` rides every street and path under every rail deck and reviewed road deck both ways at the
