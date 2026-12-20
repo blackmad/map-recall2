@@ -3,6 +3,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { GroundStore, fromLocal, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
+import { RoadIndex } from '../../src/canalRecall/ownGround/roadSurfaces.ts';
+import type { RoadCell } from '../../src/canalRecall/ownGround/roadCells.ts';
 import { BANK_MAX_M, type Embankment } from '../../src/canalRecall/ownGround/embankment.ts';
 
 type V = [number, number];
@@ -16,6 +18,8 @@ const CLEAR_M = 2.5;
 const JOIN_M = 3, MIN_WIDE_M = 3;
 /** The next bridge keeps this much; a strip starts this far behind a path that passes in front of it. */
 const BRIDGE_CLEAR_M = 1.5, FRONT_M = 4;
+/** How far in front of and behind the mapped end of the bridge the surveyed deck's edge is looked for. */
+const EDGE_M = [4, 9] as const, UNDER_DECK_M = 1.5;
 /** A further bridge up to this long and with no deck of its own in the game is passed on the way back (the survey climbs to the embankment under it), unless something runs below. */
 const SHORT_BRIDGE_M = 30;
 const read = async (p: string) => { const b = readFileSync(`public/data/extracts/amsterdam/${p}`); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
@@ -34,6 +38,7 @@ async function main(): Promise<void> {
     for (const k of new Set([cell, ...GroundStore.neighbours(cell)])) { const o = await read(`own-ground-osm-v1/cells/${k}.json.gz`).then(b => JSON.parse(new TextDecoder().decode(b)) as { ways: Way[] }).catch(() => null); for (const w of o?.ways ?? []) if (w.tags.highway) ways.set(w.id, w); }
     // The bridges the game draws a deck for: never passed, they are bridges of their own.
     const decked = new Set(store.surface.decks.map(d => Number(/^OSM(\d+)$/.exec(d.profile.id)?.[1] ?? 0)));
+    const index = await RoadIndex.paced([null, ...await Promise.all(GroundStore.neighbours(cell).map(k => (store as unknown as { roadCell(k: string): Promise<RoadCell | null> }).roadCell(k)))], [cx - 130, cy - 130, cx + 130, cy + 130], async () => {}, false);
     const tracks = (await Promise.all(GroundStore.neighbours(cell).map(k => (store as unknown as { railCell(k: string): Promise<{ bridge?: boolean; points: V[] }[]> }).railCell(k).catch(() => [])))).flat().filter(t => !t.bridge).map(t => t.points);
     const local = (w: Way) => w.g.map(p => toLocal(p[0], p[1]) as V), all = [...ways.values()].map(w => ({ w, p: local(w) }));
     const next = (p: V, u: V, like: Way, used: Set<number>) => { let best: { c: number; w: Way; r: V[] } | null = null; for (const q of all) { if (used.has(q.w.id) || (isBridge(q.w) && (decked.has(q.w.id) || q.p.slice(1).reduce((s, b, i) => s + Math.hypot(b[0] - q.p[i][0], b[1] - q.p[i][1]), 0) > SHORT_BRIDGE_M)) || kind(q.w) !== kind(like)) continue; for (const r of [q.p, [...q.p].reverse()]) { if (Math.hypot(r[0][0] - p[0], r[0][1] - p[1]) > 1) continue; const d: V = [r[1][0] - r[0][0], r[1][1] - r[0][1]], c = (d[0] * u[0] + d[1] * u[1]) / (Math.hypot(...d) || 1); if (c > 0.8 && (!best || c > best.c)) best = { c, w: q.w, r }; } } return best; };
@@ -69,10 +74,15 @@ async function main(): Promise<void> {
         // A path just in front of the bridge's end (where the street passes): the strip starts FRONT_M behind it. The deck's own end lies 6 m back.
         const u0: V = [(st[1][0] - st[0][0]) / STEP_M, (st[1][1] - st[0][1]) / STEP_M]; let back = 0;
         for (const q of all) { if (q.w === w || used.has(q.w.id) || own.has(q.w.id) || isBridge(q.w)) continue; walk(q.p, (x, y) => { const dx = x - node[0], dy = y - node[1], t = dx * u0[0] + dy * u0[1], d = u0[0] * dy - u0[1] * dx; if (t <= 1 && t > -FRONT_M && d < sl + 2 && d > -sr - 2 && relief(x, y) < z[j] - g * j * STEP_M - 1) back = Math.max(back, t + FRONT_M); }); }
-        const cut0 = Math.min(back, 2 * STEP_M, (j - 1) * STEP_M), near0 = Math.round(cut0 / STEP_M) * STEP_M, cut = Math.abs(cut0 - near0) < 0.5 ? near0 : cut0, /* no piece too short to have a direction */ from = Math.floor(cut / STEP_M), part = cut / STEP_M - from, first: V = [st[from][0] + (st[from + 1][0] - st[from][0]) * part, st[from][1] + (st[from + 1][1] - st[from][1]) * part];
-        const strip: Embankment = { id: `w${name}`, pts: [first, ...st.slice(from + 1, j + 1)].map(q => fromLocal(q[0], q[1]).map(v => Number(v.toFixed(6))) as V), nap: z.slice(from, j + 1).map((_, i) => Number((z[j] - g * (j - from - i - (i ? 0 : part)) * STEP_M + datum).toFixed(2))), l: sl, r: sr, ...(bl < BANK_MAX_M ? { bl } : {}), ...(br < BANK_MAX_M ? { br } : {}) };
+        // The edge of the surveyed deck across the strip, as a line: the ground is raised right up to it and not under it.
+        const edge: V[] = []; for (let d = -sr; d <= sl + 1e-6; d += 1) { let e = NaN; for (let a = -EDGE_M[0]; a <= EDGE_M[1]; a += 0.25) if (index.onDeck(node[0] + u0[0] * a - u0[1] * d, node[1] + u0[1] * a + u0[0] * d)) e = a + 0.25; if (Number.isFinite(e) && e < EDGE_M[1]) edge.push([d, e]); }
+        let f0 = 0, k = 0;
+        if (edge.length >= 3) { const md = edge.reduce((s, q) => s + q[0], 0) / edge.length, me = edge.reduce((s, q) => s + q[1], 0) / edge.length, v = edge.reduce((s, q) => s + (q[0] - md) ** 2, 0); k = Math.max(-1, Math.min(1, edge.reduce((s, q) => s + (q[0] - md) * (q[1] - me), 0) / (v || 1))); f0 = me - k * md; }
+        // It starts UNDER_DECK_M inside the deck (the road's triangles reach the edge at full height), never further back than the bridge's end, and clear of a path in front.
+        const start = Math.max(back, Math.min(0, f0 - UNDER_DECK_M));
+        const strip: Embankment = { id: `w${name}`, pts: st.slice(0, j + 1).map(q => fromLocal(q[0], q[1]).map(v => Number(v.toFixed(6))) as V), nap: z.slice(0, j + 1).map((_, i) => Number((z[j] - g * (j - i) * STEP_M + datum).toFixed(2))), l: sl, r: sr, ...(bl < BANK_MAX_M ? { bl } : {}), ...(br < BANK_MAX_M ? { br } : {}), f: [Number(start.toFixed(2)), Number(k.toFixed(3))], ...(edge.length >= 3 ? { e: [Number(f0.toFixed(2)), Number(k.toFixed(3))] as [number, number] } : {}) };
         const thin = sl + sr < MIN_WIDE_M;
-        say.add(`${thin ? 'TOO NARROW, left out' : cross ? 'CROSSED, left out' : 'strip'}  ${name} ${w.tags.highway} ${w.tags.name ?? ''}: ${(j * STEP_M).toFixed(1)} m back, up to ${(strip.nap[0] - datum - z[0]).toFixed(1)} m, sides ${strip.l} ${strip.r} bank ${bl} ${br}${cut ? ` from ${cut.toFixed(1)} m` : ''} | ${z.slice(0, j + run + 1).map(v => v.toFixed(1)).join(' ')}`);
+        say.add(`${thin ? 'TOO NARROW, left out' : cross ? 'CROSSED, left out' : 'strip'}  ${name} ${w.tags.highway} ${w.tags.name ?? ''}: ${(j * STEP_M).toFixed(1)} m back, up to ${(strip.nap[0] - datum - z[0]).toFixed(1)} m, sides ${strip.l} ${strip.r} bank ${bl} ${br} from ${start.toFixed(1)} m, deck to ${f0.toFixed(1)} m slant ${k.toFixed(2)} (${edge.length}) | ${z.slice(0, j + run + 1).map(v => v.toFixed(1)).join(' ')}`);
         if (!cross && !(thin && pass === 2)) { out.set(strip.id, strip); for (const id of used) own.add(id); }
       }
     }

@@ -2,7 +2,7 @@
 //   node --import tsx --test src/canalRecall/ownGround/embankment.test.ts
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BANK_RUN, embankmentRelief, type Embankment } from './embankment';
+import { BANK_RUN, embankmentRelief, UNDER_SINK_M, type Embankment } from './embankment';
 import { fromLocal, toLocal } from './groundStore';
 import STRIPS from './embankments.json' with { type: 'json' };
 
@@ -17,6 +17,12 @@ test('a strip holds the embankment level up to the bridge, falls off beside it, 
   near(z(1, 8), 6 - 3 / BANK_RUN); // the bank on its left
   near(z(1, -5.5), 0.3); // none on its right, where a path runs
   near(z(19, 10), 5.7); // never lowered
+  // The deck's edge at a slant: 2 m behind the first point in the middle, 1 m more for every 2 m to the left.
+  const slant = embankmentRelief(survey, 0, [{ ...strip, f: [2, 0.5] }]);
+  near(slant(1, 0), 0.3); near(slant(2.5, 0), 6); near(slant(3, 4), 0.9); near(slant(4.5, 4), 6); near(slant(0.5, -4), 6);
+  // Under the deck (to 3 m back) the raised ground lies lower than the road on it.
+  const under = embankmentRelief(survey, 0, [{ ...strip, e: [3, 0] }]);
+  near(under(1, 0), 6 - UNDER_SINK_M); near(under(3, 0), 6);
   // Two points on one spot (Ringweg-Oost, 2026-12-20) raised the ground under the next bridge.
   const twice = embankmentRelief(survey, 0, [{ ...strip, pts: [at(0, 0), at(0, 0.05), at(20, 0)], nap: [6, 6, 6] }]);
   near(twice(-9, 0), 0); near(twice(-3, 0), 0);
