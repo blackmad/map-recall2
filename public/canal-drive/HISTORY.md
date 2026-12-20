@@ -8,6 +8,13 @@
 - Defects with levels on: Oudezijds Voorburgwal 309 to 277 m2, A10 at Jan van Galenstraat 6,974 to 6,781 (both inside their limits).
   Five cells: road ripple unchanged (71 mm), 16 % fewer asphalt triangles. Radarweg came back under its limit with #478 (8,449 to 4,548).
 
+## Overschiestraat with `?levels=1`: no pier in the road (2026-12-20)
+
+- The ground-spot check failed there for a missing tunnel slot, but the level model draws the A10 as a deck over a level street, so there
+  is none to cut. With `--levels` it now judges the way through: 60 m or more under a deck 4.2 m up, a level street, nothing across a rider.
+- That test found a pier's end face across the road. The clear envelope dropped the pier's sides but stopped at the surveyed outline, and the
+  face stood 1.5 m outside it. A deck face over a road polygon within 2 m of the outline goes too (`ENVELOPE_EDGE_M`, levels/envelopes.ts).
+
 ## Ground builds 10 % quicker, 12 % with `?levels=1` (2026-12-20)
 
 - Four cells built one at a time with nothing else running (3 rounds each way): 20.6 to 18.6 CPU-s by default, 27.7 to 24.4 with levels.
