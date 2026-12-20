@@ -47,7 +47,7 @@ export function ringsClear(ring: readonly Pt[], others: readonly (readonly Pt[])
 
 /** Properties that make a small pand something other than a utility box (as gardenSheds.isGardenShed; a shed may be one). */
 export function kioskExcluded(p: Record<string, unknown>): boolean {
-  return !!(p.allotmentHouse || p.kitWall || p.kitRoof || p.frontCarrier || p.largeTier || p.monumentGable || p.shopSignature || p.shopChain || p.rowWallOnly || p.gardenRoom || p.shop || p.retailFront)
+  return !!(p.allotmentHouse || p.kitWall || p.kitRoof || p.frontCarrier || p.largeTier || p.monumentGable || p.shopTemplate || p.shopKind || p.shopSignature || p.shopChain || p.rowWallOnly || p.gardenRoom || p.shop || p.retailFront)
     || Number(p.minHeight) > 0.5;
 }
 

@@ -189,7 +189,7 @@ export function roomFamilyForTemplate(template: RetailTemplate | string, goods?:
       return 'brownCafeAmber';
     case 'clothes': case 'shoes': case 'boutique': case 'optician': case 'furnishing': case 'jeweller': case 'gallery': case 'hema': case 'tailor': case 'toyShop': case 'daycare':
     // Lane shopdata-20261217: a calm bright room for a yoga studio (not the gym's), bags, carpets, children's clothing.
-    case 'yoga': case 'bags': case 'carpet': case 'kidsClothes': case 'lingerie':
+    case 'yoga': case 'bags': case 'carpet': case 'kidsClothes': case 'lingerie': case 'shoeShop':
       return 'boutiqueMinimal';
     case 'books': case 'bruna': case 'bestseller': case 'tobacco': case 'souvenir': case 'duck': case 'famShops': case 'recordShop': case 'stationery': case 'musicStore':
       return 'bookshopWood';
@@ -280,12 +280,12 @@ const PALETTES: Readonly<Record<ShopRoomFamily, RoomPalette>> = {
     hasCounter: false, hasRacks: true,
   },
   bookshopWood: {
-    wallTop: '#4a3726', wallBot: '#5a4430', dado: '#342518',
-    sideTop: '#3e2d1f', sideBot: '#4d3927',
-    ceiling: '#5a4b3c', floorA: '#483423', floorB: '#3b2a1c',
-    shelfWood: '#332215', counter: '#4e3926', counterTop: '#7c6044',
-    lampRgb: '255,214,154', lampHex: '#ffe0ad', lampStyle: 'pendant',
-    accentBands: ['#6e322c', '#2e4660', '#8c7648', '#3c5848', '#785032', '#9a8e78'],
+    wallTop: '#c8c0b0', wallBot: '#b8ae9c', dado: '#2c4238',
+    sideTop: '#b4ac9c', sideBot: '#a49a8a',
+    ceiling: '#d6d0c4', floorA: '#7a6248', floorB: '#6a523a',
+    shelfWood: '#9e7e58', counter: '#2c4238', counterTop: '#c4a478',
+    lampRgb: '255,232,184', lampHex: '#ffebbc', lampStyle: 'pendant',
+    accentBands: ['#7c2c30', '#264668', '#c4a458', '#2c5848', '#a05834', '#d8d0bc'],
     hasCounter: false,
   },
   pharmacyClean: {

@@ -1136,7 +1136,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
 
     // Real 3D recessed interior room shell with textured subway/panel/plaster walls, patterned floor, and 2-point depth lighting
     const wallStyle = ['cafe', 'bakery', 'bistro', 'fastCasual', 'butcher', 'fishmonger', 'saladBar', 'wokToWalk', 'febo', 'doner', 'bbrood', 'pizzabakkers', 'nyp', 'dominos'].includes(arch) ? 'subway'
-      : ['brownBar', 'books', 'liquor', 'gallgall', 'grapedistrict', 'cheese', 'henriWillig', 'zuivelhoeve', 'simonLevelt', 'furnishing'].includes(arch) ? 'panel'
+      : ['brownBar', 'cheese', 'henriWillig', 'zuivelhoeve', 'simonLevelt', 'furnishing'].includes(arch) ? 'panel'
       : 'plaster';
     const floorStyle = (arch === 'brownBar' || arch === 'bakery' || arch === 'butcher') ? 'checker'
       : (theme.floorStyle === 'wood' && variant % 2 === 1) ? 'herringbone' : theme.floorStyle;

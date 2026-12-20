@@ -274,7 +274,7 @@ const LOOKS_N: Record<RetailTemplate, TemplateLook> = {
   redLight: { fascia: '#2a0a12', letters: '#2a0a12', content: 'redGlow', lit: true, tube: '#ff2a3a' },
   doner: { fascia: '#d42a1e', letters: '#ffffff', word: 'name', content: 'menu', lit: true },
   toko: { fascia: '#f3e7c9', letters: '#7a1f12', word: 'name', content: 'bainMarie', lit: true },
-  butcher: { fascia: '#b3121b', letters: '#ffffff', word: 'SLAGERIJ', content: 'meat', lit: true },
+  butcher: { fascia: '#7c2026', letters: '#f6f2ea', word: 'SLAGERIJ', content: 'meat', lit: true, frame: '#24352d' },
   greengrocer: { fascia: '#2f6b2a', letters: '#ffffff', word: 'name', content: 'produce', lit: false, awning: '#2f6b2a', pavement: 'crates' },
   // Round 6, from open panoramas (scripts/retail-ground/front-photos.ts, data/retail-ground/template-samples.json):
   // Het Groene Paradijs (green awnings, plant tables), Hugo's (green awnings, plant racks), Sevgi bloemhuis (green and
@@ -297,7 +297,7 @@ const LOOKS_N: Record<RetailTemplate, TemplateLook> = {
   waffle: { fascia: '#ff6fa8', letters: '#ffffff', word: 'name', content: 'waffles', lit: true },
   pancake: { fascia: '#7a1f12', letters: '#f3e7c9', word: 'name', content: 'curtains', lit: true, blade: '#c9a227', paneM: 1.2 },
   souvenir: { fascia: '#c4161c', letters: '#ffffff', word: 'SOUVENIRS', content: 'souvenirs', lit: true, pavement: 'racks' },
-  books: { fascia: '#1f2a24', letters: '#d9b765', word: 'name', content: 'books', lit: true, pavement: 'boards' },
+  books: { fascia: '#1e382e', letters: '#f4ede0', word: 'name', content: 'books', lit: true, frame: '#22362e', pavement: 'boards' },
   tobacco: { fascia: '#6e1216', letters: '#ffd200', word: 'TABAK LOTTO', content: 'placards', lit: true, blade: '#1a3a8f', doorM: 0.8, frame: '#2a2420' },
   phone: { fascia: '#1d1d1b', letters: '#ffdd00', word: 'PHONE', content: 'stickers', lit: true },
   gelato: { fascia: '#f6b6c8', letters: '#5a2340', word: 'GELATO', content: 'counter', lit: true },

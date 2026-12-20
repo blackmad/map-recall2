@@ -125,7 +125,7 @@ export function eavesOf(properties: Record<string, unknown>): number | null {
 export function isGardenShed(feature: ShedFeature, streets: SegmentGrid | null, origin: { lng: number; lat: number }): boolean {
   if (!streets) return false;
   const p = feature.properties;
-  if (p.allotmentHouse || p.kitWall || p.kitRoof || p.frontCarrier || p.largeTier || p.monumentGable || p.shopSignature || p.shopChain) return false;
+  if (p.allotmentHouse || p.kitWall || p.kitRoof || p.frontCarrier || p.largeTier || p.monumentGable || p.shopTemplate || p.shopKind || p.shopSignature || p.shopChain) return false;
   // House rows: a chunk-owned pand's street wall slab (houseLine/rowFront.ts rowWallSlab) is a house front, never a shed.
   if (p.rowWallOnly) return false;
   if (Number(p.minHeight) > 0.5) return false;

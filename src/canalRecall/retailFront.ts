@@ -33,6 +33,7 @@ import { noEmptyBoardOn } from './shopFixFlags.js';
 import { logoTint, wordColours } from './signFlush.js';
 import { encodeShopRoomAccent, roomFamilyForTemplate, roomOverGoods, SHOP_ROOM_WARMTH, shopRoomCell } from './look/shopRoomAtlas.js';
 import { frontCoplanarOn, paneGlassOn, shopUpgradesOn } from './shopProps/flags.js';
+import { bestsellerPaletteFor } from './bestsellerPalette.js';
 import { separateCoplanar } from './shopProps/coplanar.js';
 import { chainFrontKey, chainFrontStyle, VINYL_WORD, vinylWordsOn } from './retailChainFront.js';
 import { frontToneOn, measuredDefaultFrame } from './frontTone.js';
@@ -532,7 +533,7 @@ function pavement(b: Builder, look: TemplateLook, a0: number, a1: number, base: 
   } else if (look.pavement === 'boards' && retailBrandOn()) {
     // Round 7: an A-board: a timber frame round a chalkboard with a few lines of chalk on it.
     for (const a of [a0 + 0.4, a1 - 1.0]) if (a + 0.6 <= a1 && a >= a0) {
-      b.box(a, a + 0.6, 0.34, 0.4, base, base + 0.95, '#6b4e33');
+      b.box(a, a + 0.6, 0.34, 0.4, base, base + 0.95, '#2a342e');
       b.panel(a + 0.05, a + 0.55, 0.405, base + 0.3, base + 0.9, '#2b2f2c');
       for (const [k, w] of [[0, 0.36], [1, 0.28], [2, 0.32], [3, 0.2]] as const) b.panel(a + 0.1, a + 0.1 + w, 0.41, base + 0.78 - k * 0.12, base + 0.805 - k * 0.12, '#e8e4da');
     }
@@ -778,7 +779,7 @@ export function calibrateFasciaHex(hex: string): string {
 
 /** Heritage shopfront templates that use a classic curved Dutch markies awning instead of a straight uitvalscherm. */
 const MARKIES_TEMPLATES = new Set<string>([
-  'brownBar', 'bakery', 'cheese', 'florist', 'boutique', 'books', 'pancake', 'eatery', 'cafe',
+  'brownBar', 'bakery', 'butcher', 'cheese', 'florist', 'boutique', 'books', 'pancake', 'eatery', 'cafe',
   'pizzeria', 'indian', 'wineShop', 'chocolatier', 'deli', 'jeweller',
 ]);
 
@@ -788,7 +789,7 @@ const MENUKAST_TEMPLATES = new Set<string>([
 ]);
 const SCONCE_TEMPLATES = new Set<string>([
   'eatery', 'restaurant', 'pizzeria', 'japanese', 'asian', 'indian', 'steakhouse', 'mexican',
-  'pancake', 'coffeeBar', 'brownBar', 'cocktailBar', 'bakery', 'boutique', 'books', 'jeweller',
+  'pancake', 'coffeeBar', 'brownBar', 'cocktailBar', 'bakery', 'butcher', 'boutique', 'books', 'jeweller',
   'wineShop', 'chocolatier', 'deli', 'hotel',
 ]);
 const CURTAIN_TEMPLATES = new Set<string>(['eatery', 'restaurant', 'cafe', 'coffeeBar', 'brownBar', 'pizzeria', 'indian', 'pancake']);
@@ -902,16 +903,18 @@ function drawWindowDressing(b: Builder, tpl: string, c0: number, c1: number, zr:
   }
 }
 
-/** Glazed ceramic tile stall riser accent on ~35% of classic food & hospitality puis. */
+/** Glazed ceramic tile stall riser accent on classic Dutch food & hospitality puis (always crisp butcher-tile on slagerijen). */
 function drawTiledRiser(b: Builder, tpl: string, c0: number, c1: number, base: number, zr: number, riserOut: number, seed: string): boolean {
-  if (b.far || !TILED_RISER_TEMPLATES.has(tpl) || hash01(`${seed}:tileRiser`) >= 0.35) return false;
-  const tileHex = TILE_RISER_HEXES[Math.floor(hash01(`${seed}:tileHex`) * TILE_RISER_HEXES.length)];
+  if (b.far || !TILED_RISER_TEMPLATES.has(tpl)) return false;
+  const isButcher = tpl === 'butcher';
+  if (!isButcher && hash01(`${seed}:tileRiser`) >= 0.35) return false;
+  const tileHex = isButcher ? '#e4e8e6' : TILE_RISER_HEXES[Math.floor(hash01(`${seed}:tileHex`) * TILE_RISER_HEXES.length)];
   const plinthH = Math.min(0.11, (zr - base) * 0.25);
   b.panel(c0, c1, riserOut, base, base + plinthH, '#2c2a28', false, 0.84);
   b.panel(c0, c1, riserOut, base + plinthH, zr, tileHex, false, 0.92);
   // Subtle grout line mid-riser so the ceramic courses catch the light
   const mid = base + plinthH + (zr - base - plinthH) * 0.5;
-  b.panel(c0, c1, riserOut + 0.004, mid - 0.008, mid + 0.008, shadeHex(tileHex, 0.72), false, 0.8);
+  b.panel(c0, c1, riserOut + 0.004, mid - 0.008, mid + 0.008, shadeHex(tileHex, isButcher ? 0.82 : 0.72), false, 0.8);
   return true;
 }
 
@@ -1170,13 +1173,44 @@ function fillPanes(b: Builder, look: TemplateLook, input: RetailFrontInput, c0: 
 export const GLASS_LETTER_H = 0.5;
 function glassName(b: Builder, look: TemplateLook, input: RetailFrontInput, word: string, segs: ReadonlyArray<readonly [number, number]>, zr: number, head: number): void {
   const g = look.glassWord!;
-  // The widest bay: gilt or film lettering runs across a window's panes, behind its mullions.
+  // The widest bay: fit the name cleanly inside one window pane if possible, or split multi-word names across two
+  // adjacent panes so mullions never cut through letters (note 1c43a774, Mr Meat / Bank Hotel).
   let best: [number, number] | null = null;
   for (const [c0, c1] of segs) if (c1 - c0 >= 0.4 && (!best || c1 - c0 > best[1] - best[0])) best = [c0, c1];
   if (!best) return;
   const face = look.face && input.faces !== undefined ? { face: look.face, layer: input.faces + ['serif', 'condensed', 'script'].indexOf(look.face) } : undefined;
   const text = face?.face === 'script' ? titleCase(word) : word;
-  b.word(text, best[0] + 0.15, best[1] - 0.15, zr + (head - zr) * g.at, FRONT.contentOutM + 0.03, GLASS_LETTER_H, g.ink, g.ground, false, input.letters, face);
+  const zMid = zr + (head - zr) * g.at, o = FRONT.contentOutM + 0.03;
+  const panes = Math.max(1, Math.ceil((best[1] - best[0]) / (look.paneM ?? FRONT.paneMaxM)));
+  const pw = (best[1] - best[0]) / panes, pad = FRONT.mullionM / 2 + 0.08, paneClear = pw - 2 * pad;
+  if (panes > 1 && paneClear >= 0.4) {
+    // 1. Prefer fitting the whole name inside a single central pane.
+    if (fitWord(text, paneClear, GLASS_LETTER_H, face?.face, { keepFullMultiWord: true })) {
+      const k = Math.floor((panes - 1) / 2);
+      b.word(text, best[0] + k * pw + pad, best[0] + (k + 1) * pw - pad, zMid, o, GLASS_LETTER_H, g.ink, g.ground, false, input.letters, face, true);
+      return;
+    }
+    // 2. Otherwise split multi-word names cleanly across two adjacent central panes.
+    const words = text.trim().split(/\s+/).filter(Boolean);
+    if (words.length >= 2) {
+      let bestSplit: [string, string] | null = null, bestMax = Infinity;
+      for (let i = 1; i < words.length; i++) {
+        const l = words.slice(0, i).join(' '), r = words.slice(i).join(' '), m = Math.max(l.length, r.length);
+        if (m < bestMax) { bestMax = m; bestSplit = [l, r]; }
+      }
+      if (bestSplit) {
+        const fL = fitWord(bestSplit[0], paneClear, GLASS_LETTER_H, face?.face, { keepFullMultiWord: true });
+        const fR = fitWord(bestSplit[1], paneClear, GLASS_LETTER_H, face?.face, { keepFullMultiWord: true });
+        if (fL && fR) {
+          const h = Math.min(fL.heightM, fR.heightM), k = Math.floor((panes - 2) / 2);
+          b.word(bestSplit[0], best[0] + k * pw + pad, best[0] + (k + 1) * pw - pad, zMid, o, h, g.ink, g.ground, false, input.letters, face, true);
+          b.word(bestSplit[1], best[0] + (k + 1) * pw + pad, best[0] + (k + 2) * pw - pad, zMid, o, h, g.ink, g.ground, false, input.letters, face, true);
+          return;
+        }
+      }
+    }
+  }
+  b.word(text, best[0] + 0.15, best[1] - 0.15, zMid, o, GLASS_LETTER_H, g.ink, g.ground, false, input.letters, face);
 }
 
 /** Storefronts 2.0: mount blade signs below the cornice cap (`top - 0.15 m`) so nothing pokes above the fascia roofline. */
@@ -1570,10 +1604,18 @@ export const GF_DEPTH = { pierOutStone: 0.08, pierOutPui: 0.04, recessMasonry: 0
 
 /** The template's look under a chain's board and letter colours (lane retail-real), and (lane shopfront-feedback-
  *  20261123) the chain's own goods kind where the template shows goods: Bever's sports gear, Samsonite's cases. */
-export function chainLook(input: Pick<RetailFrontInput, 'template' | 'chain'>): TemplateLook {
+export function chainLook(input: Pick<RetailFrontInput, 'template' | 'chain'> & Partial<Pick<RetailFrontInput, 'seed' | 'neutral'>>): TemplateLook {
   const t = TEMPLATE_LOOKS[input.template];
-  if (!input.chain) return t;
-  return { ...t, fascia: input.chain.fascia, letters: input.chain.letters, cap: undefined, word: undefined, face: undefined, ...(input.chain.goods && t.goods ? { goods: input.chain.goods } : {}) };
+  if (input.chain) {
+    return { ...t, fascia: input.chain.fascia, letters: input.chain.letters, cap: undefined, word: undefined, face: undefined, ...(input.chain.goods && t.goods ? { goods: input.chain.goods } : {}) };
+  }
+  // P1 #10 (lane storefronts-boutique-20261219): vary Bestseller bookshops' palette per shop (stable by id) across
+  // realistic Dutch bookshop colours; gated on frontToneOn() so the legacy template golden stays byte-identical off.
+  if (input.template === 'bestseller' && !input.neutral && input.seed && frontToneOn()) {
+    const p = bestsellerPaletteFor(input.seed);
+    return { ...t, fascia: p.fascia, letters: p.letters, frame: p.frame, ...(p.awning ? { awning: p.awning } : {}) };
+  }
+  return t;
 }
 function frontLook(input: RetailFrontInput): TemplateLook {
   const look0 = chainLook(input);
