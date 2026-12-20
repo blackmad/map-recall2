@@ -205,7 +205,17 @@ export function decorateShopTemplate<T extends GeoFeature>(feature: T): T {
   // A compiled world-v1 cell arrives with its shopTemplate already stamped (scripts/world/pipeline.ts runs this decorator
   // at compile time), so the successor overrides that stamp; without the flag a stamped feature is left as it came.
   const name = row && (feature.properties.shopTemplate === undefined || succ || trade || full) ? succ?.[0] ?? refinedTemplate(tradedTemplate(templates.templates[row[0]], trade), templates.refine?.[id]) : undefined;
-  const stamp = paint && /^#[0-9a-f]{6}$/i.test(paint) && feature.properties.puiPaint === undefined;
+  let spanPaint = paint, spanDark = darkReads.has(id) && !!templates.paint?.[id];
+  if (name && span && spanEvenOn() && templates.spans) {
+    const key = span.join(',');
+    // Note 997f4167 (Bloemenweelde 12111602 + 12132346): unify puiPaint and puiDark across all pands of one shop span
+    // so adjacent buildings of the same business never draw in two different colours.
+    const sibs = Object.entries(templates.spans).filter(([, sp]) => sp.join(',') === key).map(([sid]) => sid).sort();
+    const darkSib = sibs.find(sid => darkReads.has(sid) && templates!.paint?.[sid]);
+    const paintSib = darkSib ?? sibs.find(sid => templates!.paint?.[sid]);
+    if (paintSib) { spanPaint = templates.paint![paintSib]; spanDark = darkReads.has(paintSib); }
+  }
+  const stamp = spanPaint && /^#[0-9a-f]{6}$/i.test(spanPaint) && feature.properties.puiPaint === undefined;
   const bike = name && !succ ? templates.bikes?.[id] : undefined, awning = name ? templates.awnings?.[id] : undefined;
   // Lane retail-r3-20261129: the pand's own board measured on its panorama (retailShopBoard.ts; `?shopBoard=0` ignores it).
   // Lane r25-h: a span member takes the span's one board (and its frame colour) with `?spanEven` on.
@@ -244,7 +254,7 @@ export function decorateShopTemplate<T extends GeoFeature>(feature: T): T {
   // The pand's live units so each business fills its own stretch of a bay. Stamped whether or not the row was stamped at
   // compile time.
   const bayUnits = bays.length && !units?.length ? templates.units?.[id] : undefined;
-  return { ...feature, properties: { ...feature.properties, ...(bays.length ? { retailBays: bays, ...(bayUnits?.length ? { shopUnits: bayUnits.map(u => [templates!.templates[u[0]], u[1], u[2], u[3], u[4], ...(u[5] ? [u[5]] : [])]) } : {}) } : {}), ...(modelFront !== undefined ? { modelFront } : {}), ...(gf ? { groundFloor: gf } : {}), ...(name && span ? { shopSpan: span } : {}), ...(beside && name ? { shopBesideSpec: 1 } : {}), ...(units?.length ? { shopUnits: units } : {}), ...(spanDoor ? { shopSpanDoor: spanDoor } : {}), ...(spanGround ? { shopSpanGround: spanGround } : {}), ...(spanBoard?.[2] ? { shopSpanFrame: spanBoard[2] } : {}), ...((succ || full) && row![3] ? { shopOwnWord: 1 } : {}), ...(name ? { shopTemplate: row![5] ? [name, row![1], row![2], row![3] ?? '', row![4] === 1 ? 1 : 0, row![5]] : [name, row![1], row![2], ...(row![3] || row![4] ? [row![3] ?? ''] : []), ...(row![4] === 1 ? [1] : [])] } : {}), ...(bike ? { bikeShop: bike } : {}), ...(awning ? { shopAwning: awning } : {}), ...(board ? { shopBoard: board } : {}), ...(stamp ? { puiPaint: paint, ...(darkReads.has(id) && templates.paint?.[id] ? { puiDark: 1 } : {}) } : {}) } };
+  return { ...feature, properties: { ...feature.properties, ...(bays.length ? { retailBays: bays, ...(bayUnits?.length ? { shopUnits: bayUnits.map(u => [templates!.templates[u[0]], u[1], u[2], u[3], u[4], ...(u[5] ? [u[5]] : [])]) } : {}) } : {}), ...(modelFront !== undefined ? { modelFront } : {}), ...(gf ? { groundFloor: gf } : {}), ...(name && span ? { shopSpan: span } : {}), ...(beside && name ? { shopBesideSpec: 1 } : {}), ...(units?.length ? { shopUnits: units } : {}), ...(spanDoor ? { shopSpanDoor: spanDoor } : {}), ...(spanGround ? { shopSpanGround: spanGround } : {}), ...(spanBoard?.[2] ? { shopSpanFrame: spanBoard[2] } : {}), ...((succ || full) && row![3] ? { shopOwnWord: 1 } : {}), ...(name ? { shopTemplate: row![5] ? [name, row![1], row![2], row![3] ?? '', row![4] === 1 ? 1 : 0, row![5]] : [name, row![1], row![2], ...(row![3] || row![4] ? [row![3] ?? ''] : []), ...(row![4] === 1 ? [1] : [])] } : {}), ...(bike ? { bikeShop: bike } : {}), ...(awning ? { shopAwning: awning } : {}), ...(board ? { shopBoard: board } : {}), ...(stamp ? { puiPaint: spanPaint, ...(spanDark ? { puiDark: 1 } : {}) } : {}) } };
 }
 
 /** Install the published extract; null removes it (every building falls back to the old random shops). */
