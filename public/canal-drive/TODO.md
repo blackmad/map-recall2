@@ -440,7 +440,7 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
   - `check:ground-spots --levels` fails at Overschiestraat only (`--only=overschiestraat`), 2026-12-20: the footway's paving rises 28 cm at the
     east mouth. The held street level stops at the deck's outline, and the measured relief just outside spreads the bank's foot over the
     street. Tried and dropped: the level carried 6 m out of every mouth and blended into the relief. It moved ground at 716 of 1,196 records;
-    of the 49 measured places 4 got better and 6 worse (+13 m2), and the cycleway failed in place of the footway: the drawn land has a
+    of the 49 measured places 4 got better and 6 worse (+13 m2), 2 of 181 streets under rail came clear (68 to 66 blocked), and the cycleway failed in place of the footway: the drawn land has a
     point every 2.5 to 5 m, so it does not follow so short a correction. Next: split the land grid at the mouths first.
   - `levels-envelope.ts --opts '{"levels":true}' --check` is over its ratchet: 7,501 m2 against 6,628, 43 records (mostly the
     `levelsOff` ones, which the default draws with solid ground there).
