@@ -1400,6 +1400,12 @@ export class GroundStore {
         };
         if (dry.has(profile) && (!profile.registered || !this.registeredOn)) {
           addUnder(passesUnder(profile, this.deckGround, (x, y) => idx.onDeck(x, y) && idx.onGround(x, y), deckLines(profile).flatMap(l => holeCrossStations(l, passCrossersIn(profile.bbox))), (profile.registered || (this.registeredOn && PASS_NO_EXTEND.has(profile.id))) ? PASS_CLEAR_M : undefined));
+        } else if (!dry.has(profile) && profile.banks?.length) {
+          // A way-deck's bank-climb stretch can still clear a crossing street or cycle path (Saskia van Uijlenburgkade
+          // cycleway w667342070 under OSM7382981 at s=21.9, 3.5 m below the deck): mark those high-clearance stretches under.
+          const bankUnder = passesUnder(profile, this.deckGround, (x, y) => idx.onDeck(x, y) && idx.onGround(x, y), deckLines(profile).flatMap(l => holeCrossStations(l, passCrossersIn(profile.bbox))), PASS_CLEAR_M)
+            .flatMap(([a, b]) => profile.banks!.map(([ba, bb]): [number, number] => [Math.max(a, ba), Math.min(b, bb)]).filter(([x, y]) => y > x));
+          addUnder(bankUnder);
         }
         // wayEnds: hole windows where a street crosses under the deck's way-end stretches (wayDecks.ts wayEndWindows).
         // On an overFlat deck (e.g. Haarlemmer Houttuinen 7376117 over BRU0095), the dry way-end stretches are under

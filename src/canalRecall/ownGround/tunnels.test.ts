@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { GroundField, type LocalToRd } from './heightField';
 import { GroundSurface, type Vec2 } from './surface';
-import { BANK_GAP_STATIONS, BANK_SPAN_SCALE, MIN_RISE_M, WALL_REACH_MOTOR_M, bridgeBankGaps, cutMeshes, type SideScan, cutRelief, mergeNeighbours, insideCut, locateCut, planCuts, scanSide, slotCut, splitAtCrossings, tunnelRuns, findPortals, type Cut, type CutWay, planCutsSteps } from './tunnels';
+import { BANK_GAP_STATIONS, BANK_SPAN_SCALE, MIN_RISE_M, WALL_REACH_MOTOR_M, bridgeBankGaps, clipMeshAtCuts, cutMeshes, type SideScan, cutRelief, mergeNeighbours, insideCut, locateCut, planCuts, scanSide, slotCut, splitAtCrossings, tunnelRuns, findPortals, type Cut, type CutWay, planCutsSteps } from './tunnels';
 import { buildCell } from './groundCell';
 
 const IDENTITY: LocalToRd = { cx: 0, cy: 0, r: 1, a: [0, 1, 0, 0, 0, 0], b: [0, 0, 1, 0, 0, 0] };
@@ -371,4 +371,17 @@ test('planCuts rails: a non-tunnel road crossing under a rail embankment spike g
   assert.equal(cuts[0].kind, 'slot');
   assert.ok(cuts[0].floor.every(f => f < 0.5), 'slot floor stays at street level');
   assert.deepEqual(planCuts(ways, () => 0, () => true, new Set(), undefined, { rails }), []);
+});
+
+test('clipMeshAtCuts drops !keepInside triangles wholly inside an open slot even when flat (Overschiestraat w7381205/w224504154)', () => {
+  const ways = [way(7381205, { highway: 'tertiary' }, [[0, -40], [0, 40]])];
+  const embankment = (_x: number, y: number) => (Math.abs(y) < 15 ? 3.5 : 0);
+  const cuts = planCuts(ways, embankment, () => true, new Set(), undefined, { rails: [[[-30, 0], [30, 0]] as [number, number][]] });
+  assert.equal(cuts.length, 1);
+  // A flat land triangle at embankment roof Z=2.0 wholly inside the open slot (span = 0 <= PORTAL_CLIP_SPAN_M).
+  const flatInside = { positions: [-1, -1, 2.0, 1, -1, 2.0, 0, 1, 2.0], uvs: [0, 0, 1, 0, 0, 1], indices: [0, 1, 2] };
+  const stats = { split: 0, pieces: 0, dropped: 0, failed: 0 };
+  const clipped = clipMeshAtCuts(flatInside, cuts, embankment, false, stats, { ends: true });
+  assert.equal(clipped.indices.length, 0, 'wholly inside !keepInside land triangle dropped');
+  assert.equal(stats.dropped, 1);
 });
