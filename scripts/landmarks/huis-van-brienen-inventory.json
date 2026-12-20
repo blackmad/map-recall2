@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "id": "huis-van-brienen",
+  "pand": "0363100012176740",
+  "brief": "scripts/landmarks/huis-van-brienen-brief.md",
+  "signature": [
+    "e-louis-xiv-attic-crest",
+    "e-centre-risalit-cartouche-urns",
+    "e-sandstone-three-bay-sashes",
+    "e-stoep-and-portal",
+    "e-console-cornice-and-mezzanine"
+  ],
+  "walls": [
+    {
+      "tag": "w01-93",
+      "bearing": 93,
+      "lengthM": 8.6,
+      "centre": [
+        4.886599,
+        52.3706885
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-16_04-42-37_01680",
+      "capturedAt": "2025-06-16",
+      "checked": true,
+      "note": "Principal Herengracht 284 facade (8.57 m wide, 3 bays, Louis XIV weathered sandstone, 1720, Rijksmonument 1795). Read from street panoramas recording_2025-06-16_04-42-37_01680 (2025-06-16), TMX7316010203-002990_pano_0002_000090 (2023-03-06), canal panorama TMX7316010203-001975_pano_0000_000472 (2021-01-22), and opposite-bank winter panorama TMX7316010203-002961_pano_0008_000067 (2023-02-06).",
+      "items": [
+        {
+          "id": "e-louis-xiv-attic-crest",
+          "kind": "crest",
+          "where": "attic parapet and roofline (y 16.45-18.55 m), solid paneled sandstone attic parapet over side bays, sculpted central Louis XIV baroque crest/cartouche over centre bay, and four stone urn finials",
+          "approxSizeM": [8.6, 2.1],
+          "plan": "modelled",
+          "how": "Paneled sandstone attic parapet with molded coping, stepped/scrolled central carved Louis XIV crest with raised cartouche relief, and four turned sandstone urns on pedestals",
+          "seenIn": "TMX7316010203-002961_pano_0008_000067"
+        },
+        {
+          "id": "e-console-cornice-and-mezzanine",
+          "kind": "relief",
+          "where": "upper frieze and eaves (y 15.20-16.45 m), three horizontal multi-pane mezzanine windows directly under a deep overhanging bracketed cornice with carved consoles",
+          "approxSizeM": [8.6, 1.3],
+          "plan": "modelled",
+          "how": "Three recessed cut-in 4x1 mezzanine windows beneath a multi-stepped projecting sandstone cornice supported by carved consoles/modillions across all three bays and pilasters",
+          "seenIn": "recording_2025-06-16_04-42-37_01680"
+        },
+        {
+          "id": "e-centre-risalit-cartouche-urns",
+          "kind": "relief",
+          "where": "centre bay (t 2.85-5.72 m, y 1.95-15.85 m), slightly projecting sandstone risalit framed by giant fluted pilasters with floral drops, arched coat-of-arms cartouche over the bel-etage window, flanking stone urns on pedestals at first-floor sill, and projecting upper cornices",
+          "approxSizeM": [2.9, 13.9],
+          "plan": "modelled",
+          "how": "Projecting sandstone pilaster piers with carved vertical drops, molded arched hood with sculpted cartouche relief above the bel-etage window, twin turned stone urns on pedestals, and stepped lintel cornices at the upper floors",
+          "seenIn": "TMX7316010203-002990_pano_0002_000090"
+        },
+        {
+          "id": "e-sandstone-three-bay-sashes",
+          "kind": "window-shape",
+          "where": "bel-etage through third upper floor (y 2.10-15.00 m), 3 bays of tall multi-pane white-framed sash windows diminishing in height upward (4x6 on bel-etage, 4x4 on 1st upper, 4x3 on 2nd and 3rd upper)",
+          "approxSizeM": [8.2, 12.9],
+          "plan": "modelled",
+          "how": "All openings cut 0.22 m deep into the sandstone wall with stone reveals, molded sills, recessed reflective glass, and full white timber sash frames with meeting rails and muntin grids",
+          "seenIn": "TMX7316010203-002961_pano_0008_000067"
+        },
+        {
+          "id": "e-stoep-and-portal",
+          "kind": "other",
+          "where": "south bay and souterrain (t 0.0-4.2 m, y 0.0-5.8 m), projecting hardstone stoop with 7 steps, dark wrought-iron railing, recessed dark slate-blue double paneled entrance door with ornamental 4x3 fanlight, plus souterrain grille window and north bay double souterrain doors",
+          "approxSizeM": [8.6, 5.8],
+          "plan": "modelled",
+          "how": "Projecting hardstone stoop landing on the BAG projection with 7 stepped treads, wrought-iron handrails and newel posts, recessed double paneled Louis XIV door with molded surround and multi-pane fanlight, souterrain iron grille and double paneled basement doors",
+          "seenIn": "TMX7316010203-002990_pano_0002_000090"
+        },
+        {
+          "id": "e-wall-lantern",
+          "kind": "lamp",
+          "where": "pilaster between centre and north bay (t 5.6 m, y 3.2-4.4 m), wrought-iron scrolled bracket supporting a tapered glass wall lantern",
+          "approxSizeM": [0.45, 1.2],
+          "plan": "modelled",
+          "how": "Dark wrought-iron bracket arm and scroll supporting a tapered glazed lantern body with pyramidal cap and finial",
+          "seenIn": "TMX7316010203-002990_pano_0002_000090"
+        }
+      ]
+    },
+    {
+      "tag": "w02-94",
+      "bearing": 94,
+      "lengthM": 5,
+      "centre": [
+        4.88629,
+        52.3707035
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "Internal east-facing courtyard lightwell wall of the achterhuis (not visible from street panoramas; inferred). Modelled in brown-red Amsterdam brick with 3 storeys of cut-in white-framed sash windows.",
+      "items": [
+        {
+          "id": "courtyard-e-windows",
+          "kind": "window-shape",
+          "where": "internal courtyard east-facing wall (y 1.2-11.5 m), 2 bays x 3 storeys",
+          "approxSizeM": [4.9, 10.3],
+          "plan": "modelled",
+          "how": "Cut-in rectangular brick openings with 0.18 m reveals, white sash frames and mullions",
+          "seenIn": "inferred"
+        }
+      ]
+    },
+    {
+      "tag": "w03-274",
+      "bearing": 274,
+      "lengthM": 4.9,
+      "centre": [
+        4.886349,
+        52.370701
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "Internal west-facing courtyard lightwell wall at the rear of the voorhuis (no panorama; inferred). Modelled in brown-red brick with 4 storeys of cut-in white-framed sash windows.",
+      "items": [
+        {
+          "id": "courtyard-w-windows",
+          "kind": "window-shape",
+          "where": "internal courtyard west-facing wall (y 1.2-14.5 m), 2 bays x 4 storeys",
+          "approxSizeM": [4.9, 13.3],
+          "plan": "modelled",
+          "how": "Cut-in rectangular brick openings with 0.18 m reveals, white sash frames and mullions",
+          "seenIn": "inferred"
+        }
+      ]
+    },
+    {
+      "tag": "w04-274",
+      "bearing": 274,
+      "lengthM": 4.8,
+      "centre": [
+        4.886139,
+        52.3706925
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "Private garden-facing west facade of the achterhuis with two projecting 1.9 m corner wings (no panorama; inferred). Modelled in brown-red brick with stone plinth, garden door, cornice, and 4 storeys of cut-in multi-pane sash windows.",
+      "items": [
+        {
+          "id": "garden-w-facade",
+          "kind": "window-shape",
+          "where": "west garden facade centre (4.8 m) and two projecting corner wings (1.9 m each), y 0.2-12.0 m",
+          "approxSizeM": [8.6, 11.8],
+          "plan": "modelled",
+          "how": "Cut-in multi-pane sash windows and garden door with 0.20 m reveals, white sash frames, hardstone plinth, and wooden eaves cornice",
+          "seenIn": "inferred"
+        }
+      ]
+    },
+    {
+      "tag": "w05-4",
+      "bearing": 4,
+      "lengthM": 4,
+      "centre": [
+        4.8863175,
+        52.37068
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "Internal north-facing wall of the middle corridor facing the courtyard lightwell (not visible from street panoramas; inferred). Modelled in brown-red brick with 3 storeys of cut-in white-framed sash windows.",
+      "items": [
+        {
+          "id": "courtyard-n-windows",
+          "kind": "window-shape",
+          "where": "internal courtyard north-facing corridor wall (y 1.2-11.5 m), 2 bays x 3 storeys",
+          "approxSizeM": [4.0, 10.3],
+          "plan": "modelled",
+          "how": "Cut-in rectangular brick openings with 0.18 m reveals and white sash frames",
+          "seenIn": "inferred"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas (2021, 2023, 2025)",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "PDOK BAG WFS (pand 0363100012176740)",
+      "url": "https://service.pdok.nl/lv/bag/wfs/v2_0",
+      "licence": "CC0"
+    },
+    {
+      "name": "3DBAG LoD2.2 (NL.IMBAG.Pand.0363100012176740)",
+      "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012176740",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "Rijksmonumentenregister 1795 / Gemeente Amsterdam Monumenten",
+      "url": "https://api.data.amsterdam.nl/v1/monumenten/monumenten/06ce26af-728b-444d-aa31-bcb583660339?_format=json",
+      "licence": "CC0"
+    },
+    {
+      "name": "Nederlandstalige Wikipedia: Huis Van Brienen",
+      "url": "https://nl.wikipedia.org/wiki/Huis_Van_Brienen",
+      "licence": "CC BY-SA 4.0"
+    }
+  ]
+}

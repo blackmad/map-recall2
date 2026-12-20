@@ -814,6 +814,7 @@ import {buildObaBanne} from './oba-banne-builder';
 import {buildObaGeuzenveld} from './oba-geuzenveld-builder';
 import {buildObaWaterlandplein} from './oba-waterlandplein-builder';
 import {buildDanzigerkade165} from './danzigerkade-165-builder';
+import {buildHuisVanBrienen} from './huis-van-brienen-builder';
 import {buildDanzigerkade15} from './danzigerkade-15-builder';
 import {buildDanzigerkade79} from './danzigerkade-79-builder';
 import {buildDanzigerkade179} from './danzigerkade-179-builder';
@@ -1940,6 +1941,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='danzigerkade-165')buildDanzigerkade165(w,d,helpers);
     else if(id==='danzigerkade-15')buildDanzigerkade15(w,d,helpers);
     else if(id==='danzigerkade-79')buildDanzigerkade79(w,d,helpers);
+    else if(id==='huis-van-brienen')buildHuisVanBrienen(helpers);
     else if(id==='danzigerkade-179')buildDanzigerkade179(w,d,helpers);
     else if(id==='moermanskkade-241')buildMoermanskkade241(w,d,helpers);
     else if(id==='moermanskkade-241b')buildMoermanskkade241b(w,d,helpers);

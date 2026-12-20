@@ -1,5 +1,153 @@
 [
   {
+    "id": "huis-van-brienen",
+    "name": "Huis Van Brienen",
+    "modelUrl": "./models/huis-van-brienen.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012176740"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.88636218,
+        52.37067996
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 34.6,
+      "widthMetres": 10.8
+    },
+    "surveyed": {
+      "anchor": [
+        4.88636218,
+        52.37067996
+      ],
+      "northOffsetDegrees": 0,
+      "source": "Vertex average of BAG 0363100012176740 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above 3DBAG ground 1.00 m NAP (scripts/landmarks/huis-van-brienen-footprints.json, sarphati-plaza-prepare.ts --id=huis-van-brienen --pand=0363100012176740). Principal three-bay Louis XIV weathered sandstone Herengracht 284 facade (stoop, portal, cartouche, urns, wall lantern, diminishing sashes, mezzanine, console cornice, attic parapet and central baroque crest) read from Gemeente Amsterdam panoramas TMX7316010203-002961_pano_0008_000067 (2023-02-06), TMX7316010203-001975_pano_0000_000472 (2021-01-22), TMX7316010203-002990_pano_0002_000090 (2023-03-06), and recording_2025-06-16_04-42-37_01680 (2025-06-16), CC BY 4.0; internal courtyard lightwell and rear garden facade inferred (scripts/landmarks/huis-van-brienen-inventory.json)."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 18.6,
+    "bagYear": 1720,
+    "materialOverrides": {
+      "stone": "#b6af9e",
+      "ochre": "#cbc5b4",
+      "concrete": "#969893",
+      "frame": "#efeee6",
+      "glass": "#5f7889",
+      "blue": "#273542",
+      "bronze": "#25292d",
+      "brick": "#785345",
+      "slate": "#51555a"
+    },
+    "attribution": {
+      "title": "Huis Van Brienen, Herengracht 284 (1720, Rijksmonument 1795)",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012176740",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on BAG 0363100012176740 footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): three-bay Louis XIV sandstone Herengracht facade with hardstone stoop, wrought-iron railing, recessed paneled portal and fanlight, centre risalit pilasters, coat-of-arms cartouche, stone urns, wall lantern, diminishing multi-pane sash windows, mezzanine, console cornice, attic parapet and central baroque crest, plus open courtyard lightwell and inferred brick garden facade; read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.88659873,
+            52.37071209
+          ],
+          [
+            4.88634835,
+            52.37072115
+          ],
+          [
+            4.88634415,
+            52.37067687
+          ],
+          [
+            4.88628532,
+            52.37067896
+          ],
+          [
+            4.88628952,
+            52.37072329
+          ],
+          [
+            4.88628021,
+            52.37072362
+          ],
+          [
+            4.88613648,
+            52.37072883
+          ],
+          [
+            4.88611227,
+            52.3707297
+          ],
+          [
+            4.88611062,
+            52.37071262
+          ],
+          [
+            4.88613845,
+            52.37071162
+          ],
+          [
+            4.88613432,
+            52.37066892
+          ],
+          [
+            4.8861065,
+            52.37066992
+          ],
+          [
+            4.88610485,
+            52.37065283
+          ],
+          [
+            4.8861453,
+            52.37065136
+          ],
+          [
+            4.88659005,
+            52.37063526
+          ],
+          [
+            4.88660898,
+            52.3706346
+          ],
+          [
+            4.88661,
+            52.37063457
+          ],
+          [
+            4.88661029,
+            52.3706376
+          ],
+          [
+            4.88661208,
+            52.3706569
+          ],
+          [
+            4.88661242,
+            52.37066047
+          ],
+          [
+            4.88659394,
+            52.37066113
+          ],
+          [
+            4.88659541,
+            52.37067682
+          ],
+          [
+            4.88659873,
+            52.37071209
+          ]
+        ]
+      ]
+    }
+  },
+  {
     "id": "van-gogh-museum",
     "name": "Van Gogh Museum",
     "landmarkId": "extract_landmarks_2070637412",
