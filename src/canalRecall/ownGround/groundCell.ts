@@ -71,7 +71,7 @@ import { CROSSINGS, crossingIndex } from './crossings.js';
 import { sealTJunctions } from './tjSeal.js';
 import { paveOffBanks } from './levels/slopePaving.js';
 import { gradientNormals, settleLayers, SETTLE_RANK, slopeField } from './levels/settle.js';
-import { seamTears, skirtSeams, type SeamEdge } from './seamTears.js';
+import { seamPasses, skirtSeams, type SeamEdge } from './seamTears.js';
 import { raiseGreenBeds } from './greenBeds.js';
 import { V2_SURFACE_LAYERS } from './groundV2Loader.js';
 import type { PhotoEvidence } from './photoEvidence.js';
@@ -404,6 +404,8 @@ export function buildCell(input: CellInput): BuiltCell {
   const parts: Partial<Record<GroundLayer, MeshArrays[]>> = {};
   const tracing = sourceTracing(), from: Partial<Record<GroundLayer, GroundSource[]>> = {};
   const add = (layer: GroundLayer, m: MeshArrays, src: GroundSource = 'other') => { if (m.indices.length) { (parts[layer] ??= []).push(m); if (tracing) (from[layer] ??= []).push(src); } };
+  /** A step's own layers, handed over: the engine keeps a finished block's variables alive, and with them every piece. */
+  const addAll = (layers: Partial<Record<string, MeshArrays>>, src: GroundSource) => { for (const l of Object.keys(layers)) { if (layers[l]) add(l as GroundLayer, layers[l]!, src); delete layers[l]; } };
   const phases: Record<string, number> = {};
   let tPhase = t0;
   const phase = (name: string) => { const now = Date.now(); phases[name] = (phases[name] ?? 0) + now - tPhase; tPhase = now; };
@@ -538,7 +540,7 @@ export function buildCell(input: CellInput): BuiltCell {
   const holeDeckBoxes = surface.decks.filter(d => d.profile.under?.length).map(d => d.profile.bbox);
   if (roadIndex && input.roads) {
     const built = buildRoadSurfaces(input.roads, roadIndex, { height: onLand, ...(holeStreets ? { streetHeight: onStreet } : {}), ...(holeStreets && (dryOverStreets || input.decks.some(d => d.profile.registered)) ? { carryLand: onStreet } : {}), deckHeight: deckLevelHeight(surface, rect, 60, input.deckLevelReach !== false), ...(coverRings.length ? { covers: { rings: coverRings, floor: surface.coverFloor } } : {}), deckWeight: surface.deckWeight, ...(input.deckSideFine !== false && lod === 0 ? { decksNear: (a: number, b: number, c: number, d: number) => surface.decksIn(a, b, c, d) && !holeDeckBoxes.some(q => q[0] <= c + HOLE_FINE_PAD_M && q[2] >= a - HOLE_FINE_PAD_M && q[1] <= d + HOLE_FINE_PAD_M && q[3] >= b - HOLE_FINE_PAD_M) } : {}), overWater, lod, ...(input.bridgeGaps !== false && input.flatDecksAround?.length ? { onFlatDeck: flatDeckTest(input.flatDecksAround) } : {}), ...(input.bridgeGaps !== false ? { bridgeGaps: true } : {}), ...(input.bridgeGaps !== false && input.bridgeCarry !== false ? { bridgeCarry: true } : {}), ...(input.redDedupe !== false ? { redDedupe: true } : {}), canalSide, dataStep: (x, y) => surface.dataStepAt(x, y), ...(input.roadStrips !== false ? { roadStrips: true } : {}), ...(input.kerbLevels !== false ? { kerbLevels: true } : {}), ...(trialOn(input.trials, 'kerbGutter') ? { kerbGutter: true } : {}), ...(trialOn(input.trials, 'kerbEnds') ? { kerbEnds: true } : {}), ...(trialOn(input.trials, 'drapeSeal') ? { drapeSeal: true } : {}), ...(touch ? { detail: 'touch' as const } : {}), ...(input.drape ?? {}) });
-    for (const [layer, m] of Object.entries(built.layers)) add(layer as GroundLayer, m!, 'bgtCarriage');
+    addAll(built.layers, 'bgtCarriage');
     // stopIslands: tram-stop platforms raised over the survey's pavement with kerb faces and a track-side line (stopIslands.ts).
     if (lod === 0 && trialOn(input.trials, 'stopIslands')) {
       const trams = ways.filter(w => (w.tags.embedded_rails ?? '').split(';').includes('tram')).map(w => w.points);
@@ -773,7 +775,7 @@ export function buildCell(input: CellInput): BuiltCell {
   if (input.parks) {
     const tp = Date.now();
     const built = input.parks.version === 2 ? buildParks(input.parks, onStreet, lod, overWater, touch, drapeBound, { ...(trialOn(input.trials, 'benchClear') ? { benchClear: true } : {}), paths: ways.filter(w => w.tags.highway && !(w.tags.tunnel && w.tags.tunnel !== 'no')).map(w => ({ points: w.points, half: w.section.halfWidth, ...(isBridgeWay(w) ? { deck: surface.height } : {}) })) }) : { layers: {}, stats: null };
-    for (const [layer, m] of Object.entries(built.layers)) add(layer as GroundLayer, m!, 'park');
+    addAll(built.layers, 'park');
     if (built.stats) parkStats = { ...built.stats, ms: Date.now() - tp };
   }
 
@@ -835,7 +837,7 @@ export function buildCell(input: CellInput): BuiltCell {
         }
       : undefined;
     const built = buildGroundExtras(input.extras, onStreet, touch ? 1 : lod, drapeBound, barrierClip); // a touch cell draws the fills only, as its doc says
-    for (const [layer, m] of Object.entries(built.layers)) add(layer as GroundLayer, m!, 'park');
+    addAll(built.layers, 'park');
     extras = built.stats;
   }
   // Roads closed to bikes (feedback 3364e549): the G1 / G3 sign where one begins and guardrails along it, near ring only.
@@ -1166,11 +1168,13 @@ export function buildCell(input: CellInput): BuiltCell {
     // sources follow the unsealed lists).
     if (input.tjSeal && !tracing && SEALED_LAYERS.has(layer)) m = sealTJunctions(m);
     built[layer] = m;
+    // The pieces are merged: a near cell in town holds 150 MB of them, and the page's workers share one 4 GB heap.
+    if (!tracing) { list.length = 0; delete parts[layer]; }
   }
   // The slope field of the level model's ground: the paving off the banks (levels/slopePaving.ts) and the normals below.
   const slope = input.settle && !tracing ? slopeField(surface.ground) : null;
   // Under a deck: more than half way from the ground up to it is the deck's own drawing, the rest lies under it (levels/underDeckLand.ts).
-  const wholeLand = built.land, lowUnderDeck = (x: number, y: number, z: number) => !(surface.deckWeight(x, y) > 0) || z < (surface.height(x, y) + surface.ground(x, y)) / 2;
+  let wholeLand = built.land; const lowUnderDeck = (x: number, y: number, z: number) => !(surface.deckWeight(x, y) > 0) || z < (surface.height(x, y) + surface.ground(x, y)) / 2;
   const noted = (x: number, y: number) => underDeckQuads.has(x, y);
   // With tracing the per-triangle sources follow the undropped lists; the level model settles its own street pieces.
   const sealDecks = !input.settle && underDeckQuads.size > 0, onDeck = (x: number, y: number) => surface.deckWeight(x, y) > 0;
@@ -1178,6 +1182,7 @@ export function buildCell(input: CellInput): BuiltCell {
   dropCoveredLand(built, underDeckQuads, lowUnderDeck);
   // The pieces a street only partly covers come back under its edge, or the sky shows along it (underDeckSeal.ts).
   if (underDeckQuads.size > 0) sealUnderDeck(built, wholeLand, noted, lowUnderDeck);
+  wholeLand = undefined;
   if (sealDecks && !tracing && lod === 0) runOn(built, ways, inCell, noted, lowUnderDeck);
   if (slope && lod === 0 && !input.bakedSurface) paveOffBanks(built, slope, ways.map(w => w.points));
   // Open ground settled under the surfaces over it (levels/settle.ts), before the skirts so they close what it opens.
@@ -1194,11 +1199,12 @@ export function buildCell(input: CellInput): BuiltCell {
   // A surface pass (the bake's layers only): skipped with a baked surface, and never on an overlay layer such as ballast,
   // so every overlay stays byte-identical between the full and the baked-surface build (groundV2Runtime.test G2b).
   if (input.seamSkirts !== false && !input.bakedSurface) {
-    for (const e of seamTears(built).list) if (V2_SURFACE_LAYERS.has(e.layer)) (skirtsBy.get(e.layer) ?? skirtsBy.set(e.layer, []).get(e.layer)!).push(e);
+    const seams = seamPasses(built);
+    for (const e of seams.first.list) if (V2_SURFACE_LAYERS.has(e.layer)) (skirtsBy.get(e.layer) ?? skirtsBy.set(e.layer, []).get(e.layer)!).push(e);
     for (const [layer, list] of skirtsBy) { built[layer] = skirtSeams(built[layer]!, list); seamSkirts += list.length; }
     // Settled ground and lifted beds: a second pass closes what the first one's own ends left (the splits under a cover meet unsplit edges).
     if ((input.settle && !tracing) || bedsFrom?.size) {
-      for (const e of seamTears(built).list) if (V2_SURFACE_LAYERS.has(e.layer)) (restBy.get(e.layer) ?? restBy.set(e.layer, []).get(e.layer)!).push(e);
+      for (const e of seams.after(new Set([...skirtsBy.values()].flat()), built)) if (V2_SURFACE_LAYERS.has(e.layer)) (restBy.get(e.layer) ?? restBy.set(e.layer, []).get(e.layer)!).push(e);
       for (const [layer, list] of restBy) { built[layer] = skirtSeams(built[layer]!, list); seamSkirts += list.length; }
     }
   }
@@ -1206,6 +1212,7 @@ export function buildCell(input: CellInput): BuiltCell {
     const m = built[layer];
     if (!m) continue;
     const p = packMesh(m);
+    delete built[layer];
     if (slope && SETTLE_RANK[layer] !== undefined) gradientNormals(p, slope);
     packed[layer] = p;
     if (tracing) {

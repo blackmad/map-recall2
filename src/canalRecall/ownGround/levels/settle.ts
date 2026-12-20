@@ -12,6 +12,7 @@
 // continuous over triangles, layers and cells. Heights do not change. A vertex whose plane stands more than
 // NORMAL_KEEP_DEG off the field's slope (a skirt, a kerb side, a wall) keeps its own normal.
 import type { MeshArrays } from '../drape.js';
+import { ChunkNodes } from './chunks.js';
 import type { HeightFn } from '../surface.js';
 
 export const SETTLE_RES_M = 0.5, SETTLE_EDGE_M = 0.75, SETTLE_UNDER_M = 0.02, SETTLE_FIGHT_M = 0.004, SETTLE_MAX_M = 1;
@@ -134,19 +135,19 @@ export type SlopeFn = (x: number, y: number) => [number, number, number] | null;
 
 /** The slope of `height` on one world grid of NORMAL_STEP_M, bilinear between nodes: a normal function shared by every cell. */
 export function slopeField(height: HeightFn): SlopeFn {
-  const S = NORMAL_STEP_M, nodes = new Map<number, [number, number, number]>(), heights = new Map<number, number>();
-  const id = (i: number, j: number) => (i + 1e6) * 4e6 + (j + 1e6);
+  const S = NORMAL_STEP_M, nodes = new ChunkNodes(3), heights = new ChunkNodes(1), G = new Float64Array(12);
   // Central differences over the grid's own nodes: one height per node, read by its four neighbours.
-  const at = (i: number, j: number): number => { const k = id(i, j); let z = heights.get(k); if (z === undefined) heights.set(k, z = height(i * S, j * S)); return z; };
-  const node = (i: number, j: number): [number, number, number] => {
-    const k = id(i, j);
-    let g = nodes.get(k);
-    if (!g) nodes.set(k, g = [(at(i + 1, j) - at(i - 1, j)) / (2 * S), (at(i, j + 1) - at(i, j - 1)) / (2 * S), at(i, j)]);
-    return g;
+  const at = (i: number, j: number): number => { if (heights.find(i, j)) return heights.v[heights.o]; const { v, o } = heights; return v[o] = height(i * S, j * S); };
+  /** The node's slope and height into G from `t`. */
+  const node = (i: number, j: number, t: number): void => {
+    const had = nodes.find(i, j), { v, o } = nodes;
+    if (!had) { v[o] = (at(i + 1, j) - at(i - 1, j)) / (2 * S); v[o + 1] = (at(i, j + 1) - at(i, j - 1)) / (2 * S); v[o + 2] = at(i, j); }
+    G[t] = v[o]; G[t + 1] = v[o + 1]; G[t + 2] = v[o + 2];
   };
   return (x, y) => {
-    const i = Math.floor(x / S), j = Math.floor(y / S), u = x / S - i, v = y / S - j, a = node(i, j), b = node(i + 1, j), c = node(i, j + 1), d = node(i + 1, j + 1);
-    const mix = (q: 0 | 1 | 2) => (a[q] * (1 - u) + b[q] * u) * (1 - v) + (c[q] * (1 - u) + d[q] * u) * v, gx = mix(0), gy = mix(1), z = mix(2);
+    const i = Math.floor(x / S), j = Math.floor(y / S), u = x / S - i, v = y / S - j;
+    node(i, j, 0); node(i + 1, j, 3); node(i, j + 1, 6); node(i + 1, j + 1, 9);
+    const gx = (G[0] * (1 - u) + G[3] * u) * (1 - v) + (G[6] * (1 - u) + G[9] * u) * v, gy = (G[1] * (1 - u) + G[4] * u) * (1 - v) + (G[7] * (1 - u) + G[10] * u) * v, z = (G[2] * (1 - u) + G[5] * u) * (1 - v) + (G[8] * (1 - u) + G[11] * u) * v;
     return gx === gx && gy === gy && z === z ? [gx, gy, z] : null;
   };
 }

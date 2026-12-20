@@ -9,6 +9,7 @@
 // (a road on a deck). The slope is the field the normals use (settle.ts slopeField), so the cut is one smooth line.
 import type { MeshArrays } from '../drape.js';
 import type { Vec2 } from '../surface.js';
+import { ChunkSet } from './chunks.js';
 import { NORMAL_NEAR_M, NORMAL_STEP_M, type SlopeFn } from './settle.js';
 
 /** 15 degrees (undeclaredSteps.ts STEPS.rampDeg) over the field's 4 m baseline: a rise of 1.07 m. */
@@ -22,11 +23,17 @@ export const BANK_LAYER = 'garden';
 
 /** Cells of `size` metres within `reach` of the given points. */
 class Near {
-  private readonly set = new Set<number>();
+  private readonly set = new ChunkSet();
+  /** Cell offsets within each reach asked for. */
+  private readonly discs = new Map<number, number[]>();
   constructor(private readonly size: number) {}
-  private k(i: number, j: number) { return (i + 1e6) * 4e6 + (j + 1e6); }
-  add(x: number, y: number, reach: number): void { const s = this.size, r = Math.ceil(reach / s), i = Math.floor(x / s), j = Math.floor(y / s); for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) if (Math.hypot(a, b) * s <= reach + s / 2) this.set.add(this.k(i + a, j + b)); }
-  has(x: number, y: number): boolean { return this.set.has(this.k(Math.floor(x / this.size), Math.floor(y / this.size))); }
+  add(x: number, y: number, reach: number): void {
+    const s = this.size, i = Math.floor(x / s), j = Math.floor(y / s);
+    let d = this.discs.get(reach);
+    if (!d) { this.discs.set(reach, d = []); const r = Math.ceil(reach / s); for (let b = -r; b <= r; b++) for (let a = -r; a <= r; a++) if (Math.hypot(a, b) * s <= reach + s / 2) d.push(a, b); }
+    for (let k = 0; k < d.length; k += 2) this.set.add(i + d[k], j + d[k + 1]);
+  }
+  has(x: number, y: number): boolean { return this.set.has(Math.floor(x / this.size), Math.floor(y / this.size)); }
 }
 
 /** A face this far over the park's own grass adds nothing to it, metres (a kerb's height and a little). */
@@ -65,8 +72,8 @@ export function paveOffBanks(layers: Partial<Record<string, MeshArrays>>, slope:
   const found: [string, number[]][] = [];
   for (const name of BANKED_LAYERS) {
     const m = layers[name]; if (!m) continue;
-    const p = m.positions, ix = m.indices, list: number[] = [], lift = new Map<number, number>();
-    const s = (q: number) => { let v = lift.get(q); if (v === undefined) lift.set(q, v = steep(p[q * 3], p[q * 3 + 1], p[q * 3 + 2])); return v; };
+    const p = m.positions, ix = m.indices, list: number[] = [], lift = new Float64Array(p.length / 3).fill(-1);
+    const s = (q: number) => { let v = lift[q]; if (v === -1) lift[q] = v = steep(p[q * 3], p[q * 3 + 1], p[q * 3 + 2]); return v; };
     for (let t = 0; t < ix.length; t += 3) {
       const a = ix[t], b = ix[t + 1], c = ix[t + 2];
       if (Math.max(s(a), s(b), s(c)) > BANK_GRADE) { list.push(t); continue; }
@@ -84,10 +91,10 @@ export function paveOffBanks(layers: Partial<Record<string, MeshArrays>>, slope:
   const keep = new Near(1);
   for (const [name, reach] of [['deckTop', DECK_REACH_M], ['deckBody', DECK_REACH_M], ['quay', QUAY_REACH_M]] as const) {
     const m = layers[name]; if (!m) continue;
-    const p = m.positions, ix = m.indices, seen = new Set<string>();
+    const p = m.positions, ix = m.indices, seen = new ChunkSet();
     for (let t = 0; t < ix.length; t += 3) for (let e = 0; e < 3; e++) {
       const a = ix[t + e] * 3, b = ix[t + (e + 1) % 3] * 3, n = Math.max(1, Math.ceil(Math.hypot(p[b] - p[a], p[b + 1] - p[a + 1]) / 2));
-      for (let i = 0; i <= n; i++) { const x = p[a] + (p[b] - p[a]) * i / n, y = p[a + 1] + (p[b + 1] - p[a + 1]) * i / n, k = `${Math.round(x / 2)},${Math.round(y / 2)}`; if (!seen.has(k)) { seen.add(k); keep.add(x, y, reach); } }
+      for (let i = 0; i <= n; i++) { const x = p[a] + (p[b] - p[a]) * i / n, y = p[a + 1] + (p[b + 1] - p[a + 1]) * i / n, y2 = Math.round(y / 2); if (seen.add(Math.round(x / 2), y2)) keep.add(x, y, reach); }
     }
   }
   for (const w of ways) for (let i = 1; i < w.length; i++) {
@@ -97,7 +104,9 @@ export function paveOffBanks(layers: Partial<Record<string, MeshArrays>>, slope:
   }
   // Where a park's grass already lies under the bank (the pavement's raised edge reached over it, David's a5806a8e), the cut
   // face is dropped, not laid over the park as a second lawn; a face only partly over it goes under it there.
-  const parkAt = under(layers.park);
+  const park = layers.park;
+  let parkUnder: ReturnType<typeof under> | null = null;
+  const parkAt = (x: number, y: number, z: number): number => (parkUnder ??= under(park))(x, y, z);
   const bank = (layers[BANK_LAYER] ??= { positions: [], uvs: [], indices: [] });
   type V = number[]; // x, y, z, u, v, [r, g, b], f
   for (const [name, list] of found) {
