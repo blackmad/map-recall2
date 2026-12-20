@@ -236,9 +236,8 @@ export const INDIE_LOOKS: Record<IndieTemplate, IndieLook> = {
   drugstore: { fascia: '#231f22', letters: '#f2e6e0', word: 'name', content: 'shelves', lit: true, goods: 'cosmetics', face: 'serif' },
   opticien: { fascia: '#f3f2ee', letters: '#262626', word: 'name', content: 'shelves', lit: true, goods: 'optician', face: 'serif' },
   electronics: { fascia: '#f2f2ef', letters: '#1f4fa0', word: 'name', content: 'shelves', lit: true, goods: 'phones', face: 'condensed' },
-  // Round 4b (the board lost 0-1: Under the Grapevine and Chabrol are board-less dark painted fronts): no board, the
-  // pui's head band in a dark frame colour with the name small on it, dim shelves of bottles.
-  wineShop: { fascia: '#2a2321', letters: '#d9c9a0', word: 'name', content: 'shelves', lit: false, goods: 'liquor', face: 'serif', frame: '#2a2321', board: 'frame', letterM: 0.4 },
+  // Authentic Dutch wijnhandel: grachtengroen painted head band & frame (no saloon brown), warm lit bottle wall inside.
+  wineShop: { fascia: '#1f302a', letters: '#f0e7d6', word: 'name', content: 'shelves', lit: true, goods: 'liquor', face: 'serif', frame: '#1f302a', board: 'frame', letterM: 0.4 },
   gallery: { fascia: '#ebe8e2', letters: '#2a2a2a', word: 'name', content: 'shelves', lit: true, goods: 'gallery', face: 'serif' },
   famFood: { fascia: '#efe7d6', letters: '#5a2e1e', word: 'name', content: 'counter', lit: true, goods: 'deli', face: 'serif' },
   famGoods: { fascia: '#2c2b2d', letters: '#efe6d2', word: 'name', content: 'shelves', lit: true, goods: 'goodsMixed', face: 'serif' },
@@ -248,7 +247,7 @@ export const INDIE_LOOKS: Record<IndieTemplate, IndieLook> = {
   homeShop: { fascia: '#2a2724', letters: '#efe6d2', word: 'name', content: 'shelves', lit: true, goods: 'furnishing', face: 'serif' },
   secondHand: { fascia: '#e9e6e0', letters: '#262626', word: 'name', content: 'shelves', lit: true, goods: 'clothing', face: 'serif' },
   chocolatier: { fascia: '#2a1812', letters: '#e8c268', word: 'name', content: 'counter', lit: true, goods: 'deli', face: 'serif' },
-  deli: { fascia: '#2e3b2e', letters: '#f4ede0', word: 'name', content: 'counter', lit: true, goods: 'deli', face: 'serif' },
+  deli: { fascia: '#293d31', letters: '#f4ebd8', word: 'name', content: 'counter', lit: true, goods: 'deli', face: 'serif', frame: '#25352b' },
   recordShop: { fascia: '#241c20', letters: '#f4ede0', word: 'name', content: 'shelves', lit: true, goods: 'books', face: 'condensed' },
   toyShop: { fascia: '#c8382c', letters: '#fff8ec', word: 'name', content: 'shelves', lit: true, goods: 'ducks', face: 'script' },
   petShop: { fascia: '#264844', letters: '#f4f0e8', word: 'name', content: 'shelves', lit: true, goods: 'goodsMixed', face: 'condensed' },

@@ -217,82 +217,161 @@ export function interiorPart3(c: InteriorCtx): boolean {
     const tx = gx < 0 ? hw * 0.55 : -hw * 0.55;
     box(0.9, 0.95, 0.5, tx, z0 + 0.475, -1.05, black); box(0.94, 0.03, 0.54, tx, z0 + 0.965, -1.05, white);
     box(0.22, 0.16, 0.04, tx + 0.18, z0 + 1.06, -1.1, M(0x2a2c30));
-  } else if (tpl === 'liquor' || tpl === 'wineShop' || tpl === 'grapedistrict') {
-    // WARM AMSTERDAM WINE & LIQUOR SHOP (Gall & Gall, Grapedistrict, Dirck III):
-    // Bright spotlighted oak wine-cellar cubbies with labelled bottles (body + cream/gold label + slender bottle neck + cork!),
-    // foreground oak wine barrel with 2 crystal wine glasses & open bottle, stacked wooden Bordeaux wine crates & wine-region sign!
-    addPendants([-hw * 0.54, 0, hw * 0.54], 0xffe09c, 0xffbe58, 0x5c1c24);
-    const oak = M(0x6e4828), labelCream = M(0xf4ecdc), labelGold = M(0xe2b848), glassClear = M(0xdcf0fa);
-    const wines = [M(0x1f4e28), M(0x5c1820), M(0x285a34), M(0xc88224), M(0x183820)];
-    const addBottle = (x: number, y: number, z: number, col: Mat) => {
-      cyl(0.044, 0.046, 0.22, x, y + 0.11, z, col, 10);
-      cyl(0.046, 0.046, 0.09, x, y + 0.12, z, x > 0 ? labelCream : labelGold, 10); // unmistakable wine label!
-      cyl(0.016, 0.022, 0.11, x, y + 0.26, z, col, 8); // slender bottle neck
-      cyl(0.017, 0.017, 0.03, x, y + 0.32, z, M(0x8c2028), 8); // foil capsule
-    };
-    addBoard(hw * 1.15, 0.34, 0, z1 - 0.36, -1.68, 'WIJN • WHISKY • SPECIAAL', [['BORDEAUX • RIOJA • CHAMPAGNE', 'PROEF']], '#3c1820', '#f6eee0', '#d8a438');
-    // Floor-to-ceiling oak wine-cubby wall with upright labelled bottles
-    for (const px of [-hw * 0.9, -hw * 0.3, hw * 0.3, hw * 0.9]) box(0.05, 1.54, 0.34, px, z0 + 0.77, -1.52, oak);
+  } else if (tpl === 'grapedistrict') {
+    // Modern Dutch Grapedistrict wine boutique (Haarlemmerstraat, Linnaeusstraat, Van Woustraat):
+    // crisp white & pale-birch slatted wall racks with backlit LED strips and signature yellow/slate taste-profile tags,
+    // central birch tasting table with featured bottles, sleek white-and-slate checkout counter — zero saloon barrels!
+    const birch = M(0xd8c29e), slate = M(0x46525a), white = M(0xf4f4f0), yellow = M(0xf4d428), strip = M(0xfff6e0, 0xffeaad, 0.9);
+    const wines = [M(0x1f4e28), M(0x641c26), M(0x2d5e38), M(0xd4a448), M(0x283238), M(0xc85848)];
+    const tagCols = [yellow, white, M(0xe87c58), M(0x5ea882)];
+    for (const x of [-hw * 0.56, 0, hw * 0.56]) for (const z of [-0.62, -1.32]) box(0.14, 0.02, 0.14, x, z1 - 0.01, z, M(0xfff8e8, 0xffefc8, 1));
+    addBoard(hw * 1.12, 0.32, 0, z1 - 0.34, -1.68, 'GRAPEDISTRICT', [['FRIS • SOEPEL • KRACHTIG', 'WIJN']], '#46525a', '#ffffff', '#f4d428');
+    // Back slatted pale-birch wine wall with LED strips & coloured taste-profile shelf rails
+    const back = -1.62, bw = hw * 1.82;
+    for (const px of [-bw / 2, -bw / 6, bw / 6, bw / 2]) box(0.045, 1.52, 0.34, px, z0 + 0.76, back, birch);
     for (let r = 0; r < 3; r++) {
-      const sy = z0 + 0.22 + r * 0.44;
-      box(hw * 1.88, 0.04, 0.34, 0, sy, -1.52, oak);
-      for (let i = 0, x = -hw * 0.8; x <= hw * 0.8; x += 0.16, i++) addBottle(x, sy + 0.02, -1.48, wines[(i + r * 2) % wines.length]);
-    }
-    // Foreground oak wine barrel with iron hoops, open bottle & 2 stemmed wine glasses!
-    cyl(0.28, 0.25, 0.78, -hw * 0.44, z0 + 0.39, -0.6, oak, 14);
-    for (const hy of [0.22, 0.56]) cyl(0.285, 0.285, 0.03, -hw * 0.44, z0 + hy, -0.6, M(0x28282a), 14);
-    addBottle(-hw * 0.48, z0 + 0.78, -0.6, wines[1]);
-    for (const gx of [-hw * 0.34, -hw * 0.24]) {
-      cyl(0.01, 0.01, 0.1, gx, z0 + 0.83, -0.58, glassClear, 8);
-      cyl(0.04, 0.015, 0.08, gx, z0 + 0.91, -0.58, M(0x7c1824), 10);
-    }
-    // Stacked pine Bordeaux wine crates filled with labelled bottles on right!
-    box(0.76, 0.36, 0.46, hw * 0.26, z0 + 0.18, -0.58, M(0xc8a470));
-    box(0.68, 0.32, 0.42, hw * 0.26, z0 + 0.52, -0.58, M(0xb8925c));
-    for (let i = 0; i < 4; i++) addBottle(hw * 0.26 - 0.22 + i * 0.15, z0 + 0.68, -0.58, wines[i % wines.length]);
-  } else if (tpl === 'butcher') {
-    // BUTCHER (Keurslager): readable Keurslagerij board, hanging cured salamis & Parma hams on stainless hook rail,
-    // end-grain oak butcher block with cleaver, stainless prep bench with classic dial scale, & fuller chilled meat case!
-    addPendants([-hw * 0.48, hw * 0.48], 0xfff6e4, 0xffe4b4, 0x8c2424);
-    const steel = M(0xc8ced4), white = M(0xf4efe8), oak = M(0xb88c58), crimson = M(0xb82824);
-    box(hw * 1.92, 0.14, 0.04, 0, z0 + 1.94, -1.72, crimson);
-    addBoard(hw * 1.06, 0.36, 0, z0 + 1.66, -1.68, 'KEURSLAGERIJ', [['OSSENHAAS • BIEFSTUK', 'VERS'], ['ROOKWORST • SALAMI', 'AMBACHT']], '#9c1e20', '#ffffff', '#f4ece0');
-    // Overhead stainless meat-hook rail with hanging cured salamis & dry-cured hams!
-    box(hw * 1.66, 0.03, 0.03, 0, z0 + 1.38, -1.36, steel);
-    const hStem = z1 - (z0 + 1.38);
-    for (const rx of [-hw * 0.68, hw * 0.68]) cyl(0.012, 0.012, hStem, rx, z0 + 1.38 + hStem / 2, -1.36, steel, 6);
-    for (let i = 0, x = -hw * 0.66; x <= hw * 0.66; x += 0.28, i++) {
-      cyl(0.008, 0.008, 0.08, x, z0 + 1.33, -1.36, steel, 6);
-      if (i % 3 === 1) {
-        const ham = sph(0.085, x, z0 + 1.15, -1.36, M(0x7c2c20)); ham.scale.set(0.85, 1.55, 0.72);
-        cyl(0.016, 0.022, 0.08, x, z0 + 1.28, -1.36, M(0xf0e4cc), 6);
-      } else {
-        cyl(0.044, 0.048, 0.28, x, z0 + 1.16, -1.36, i % 2 === 0 ? M(0x8e3828) : M(0xd8c8b8), 8);
+      const sy = z0 + 0.24 + r * 0.44;
+      box(bw - 0.05, 0.035, 0.28, 0, sy, back - 0.01, birch);
+      box(bw - 0.06, 0.024, 0.012, 0, sy - 0.004, back + 0.142, tagCols[r % tagCols.length]);
+      box(bw - 0.06, 0.012, 0.012, 0, sy + 0.36, back + 0.125, strip);
+      for (let i = 0, x = -bw / 2 + 0.1; x < bw / 2 - 0.08; i++) {
+        const col = wines[(i * 5 + r * 3 + vi) % wines.length];
+        box(0.062, 0.26, 0.062, x, sy + 0.15, back + 0.02, col);
+        box(0.052, 0.085, 0.01, x, sy + 0.14, back + 0.06, white);
+        x += 0.14 + (i % 4 === 3 ? 0.1 : 0);
       }
     }
-    // Back-left: thick end-grain oak butcher block with steel cleaver
+    // Side wall display rack (left) running back into the shop
+    for (let r = 0; r < 3; r++) {
+      const sy = z0 + 0.28 + r * 0.42;
+      box(0.26, 0.03, 0.96, -hw * 0.96, sy, -0.96, birch);
+      for (let k = 0; k < 5; k++) box(0.06, 0.24, 0.06, -hw * 0.92, sy + 0.14, -0.58 - k * 0.18, wines[(k + r) % wines.length]);
+    }
+    // Foreground: sleek pale-birch & white tasting/display table with featured bottles & yellow taste cards
+    box(hw * 0.96, 0.045, 0.56, -hw * 0.22, z0 + 0.76, -0.66, white);
+    for (const lx of [-hw * 0.64, hw * 0.2]) {
+      box(0.045, 0.74, 0.045, lx, z0 + 0.37, -0.44, birch);
+      box(0.045, 0.74, 0.045, lx, z0 + 0.37, -0.88, birch);
+    }
+    for (let i = 0; i < 4; i++) {
+      const bx = -hw * 0.54 + i * (hw * 0.22);
+      cyl(0.038, 0.04, 0.26, bx, z0 + 0.91, -0.66, wines[(i + vi) % wines.length], 8);
+      box(0.09, 0.065, 0.012, bx, z0 + 0.82, -0.5, i % 2 === 0 ? yellow : white);
+    }
+    // Right side: crisp slate & white wrapping/checkout counter
+    box(hw * 0.56, 0.86, 0.48, hw * 0.58, z0 + 0.43, -0.78, slate);
+    box(hw * 0.6, 0.04, 0.52, hw * 0.58, z0 + 0.88, -0.78, white);
+    box(0.22, 0.15, 0.03, hw * 0.58, z0 + 0.98, -0.82, M(0x262a2e));
+  } else if (tpl === 'liquor' || tpl === 'wineShop') {
+    // Authentic Dutch wijnhandel (Chabrol, Bilderdijk Wijnhuys, Wijnkoperij Platenburg):
+    // clean architectural wine-rack walls with warm LED shelf lighting, limestone/marble tasting & wrapping counter,
+    // low featured-vintage plinth with printed tasting cards & stemmed glasses — zero Western saloon barrels!
+    const rackCols = [0x26362e, 0x38282c, 0x26323e, 0x303234];
+    const rack = M(rackCols[vi]), oak = M(0xb89668), stone = M(0xf2ede2), labelCream = M(0xf6f0e2), glassClear = M(0xdcf0fa);
+    const strip = M(0xfff0cc, 0xffdfa0, 0.88);
+    const wines = [M(0x1f4e28), M(0x5c1820), M(0x285a34), M(0xc89238), M(0x203424), M(0x782830)];
+    addPendants([-hw * 0.5, hw * 0.5], 0xffecc0, 0xffd280, rackCols[vi]);
+    addBoard(hw * 1.1, 0.32, 0, z1 - 0.34, -1.68, 'WIJNHANDEL • PROEVERIJ', [['WIT • ROOD • MOUSSEREND', 'ADVIES']], '#22302a', '#f6f0e4', '#d4b064');
+    // Architectural wall-to-wall wine shelving with backlit strips and neatly spaced bottles
+    const back = -1.62, bw = hw * 1.84;
+    for (const px of [-bw / 2, -bw / 6, bw / 6, bw / 2]) box(0.045, 1.54, 0.34, px, z0 + 0.77, back, rack);
+    for (let r = 0; r < 3; r++) {
+      const sy = z0 + 0.24 + r * 0.44;
+      box(bw - 0.05, 0.035, 0.28, 0, sy, back - 0.01, r === 0 ? oak : rack);
+      box(bw - 0.06, 0.012, 0.012, 0, sy + 0.36, back + 0.125, strip);
+      for (let i = 0, x = -bw / 2 + 0.1; x < bw / 2 - 0.08; i++) {
+        const col = wines[(i * 7 + r * 3 + vi) % wines.length];
+        box(0.064, 0.27, 0.064, x, sy + 0.155, back + 0.02, col);
+        box(0.054, 0.085, 0.01, x, sy + 0.145, back + 0.062, labelCream);
+        x += 0.145 + (i % 5 === 4 ? 0.11 : 0);
+      }
+    }
+    // Side-wall bottle rack for real room depth
+    for (let r = 0; r < 3; r++) {
+      const sy = z0 + 0.28 + r * 0.42;
+      box(0.26, 0.03, 0.92, hw * 0.96, sy, -0.96, rack);
+      for (let k = 0; k < 5; k++) box(0.06, 0.25, 0.06, hw * 0.92, sy + 0.145, -0.6 - k * 0.17, wines[(k + r * 2) % wines.length]);
+    }
+    // Foreground-left: sleek painted-timber & limestone tasting/wrapping counter with featured bottles & stemmed glasses
+    box(hw * 0.92, 0.82, 0.52, -hw * 0.34, z0 + 0.41, -0.72, rack);
+    box(hw * 0.96, 0.05, 0.56, -hw * 0.34, z0 + 0.845, -0.72, stone);
+    for (const [bi, bx] of [-hw * 0.62, -hw * 0.44].entries()) {
+      cyl(0.038, 0.04, 0.27, bx, z0 + 1.005, -0.72, wines[bi + 1], 8);
+      box(0.08, 0.06, 0.012, bx, z0 + 0.91, -0.56, labelCream);
+    }
+    for (const gx of [-hw * 0.18, -hw * 0.06]) {
+      cyl(0.008, 0.008, 0.1, gx, z0 + 0.92, -0.68, glassClear, 6);
+      cyl(0.036, 0.014, 0.08, gx, z0 + 1.0, -0.68, M(0x7c1824), 8);
+    }
+    // Foreground-right: clean low oak display plinth with featured vintages & tasting notes
+    box(hw * 0.68, 0.48, 0.48, hw * 0.44, z0 + 0.24, -0.64, oak);
+    box(hw * 0.72, 0.04, 0.52, hw * 0.44, z0 + 0.5, -0.64, stone);
+    for (let i = 0; i < 3; i++) {
+      const bx = hw * 0.24 + i * (hw * 0.2);
+      cyl(0.038, 0.04, 0.26, bx, z0 + 0.65, -0.64, wines[(i + 2) % wines.length], 8);
+      box(0.09, 0.065, 0.012, bx, z0 + 0.56, -0.48, labelCream);
+    }
+  } else if (tpl === 'butcher') {
+    // Authentic Dutch slagerij / Keurslagerij: crisp white glazed-tile walls, clean enamel fascia board,
+    // gleaming white & stainless refrigerated display counter with porcelain meat trays, steaks, roasts, Dutch rookworst
+    // & parsley garnishes, thick end-grain oak chopping block with cleaver, classic red-and-chrome meat slicer, & hanging worst!
+    const trimCols = [0x7c2026, 0x264234, 0x203854, 0x34383c];
+    const trimHex = trimCols[vi];
+    const boardBgs = ['#7c2026', '#243b2f', '#1e324a', '#282b2e'];
+    addPendants([-hw * 0.5, 0, hw * 0.5], 0xfffaf0, 0xffecc8, trimHex);
+    const steel = M(0xcfd4d8, 0, 0, 0.22, 0.85), white = M(0xf6f6f2), tile = M(0xe6eae8), oak = M(0xc29864), trim = M(trimHex);
+    // Clean thin ceramic trim frieze (no heavy garish red stripe) + crisp Dutch enamel board
+    box(hw * 1.9, 0.055, 0.03, 0, z0 + 1.88, -1.72, trim);
+    addBoard(hw * 1.08, 0.34, 0, z0 + 1.64, -1.68, 'KEURSLAGERIJ • VERS', [['BIEFSTUK • ROOKWORST', 'AMBACHT'], ['VLEESWAREN • SALADES', 'VERS']], boardBgs[vi], '#f8f6f0', '#d8c498');
+    // Overhead stainless rail with hanging Dutch metworst, dry-cured salamis & hams
+    box(hw * 1.62, 0.028, 0.028, 0, z0 + 1.36, -1.36, steel);
+    const hStem = z1 - (z0 + 1.36);
+    for (const rx of [-hw * 0.66, hw * 0.66]) cyl(0.012, 0.012, hStem, rx, z0 + 1.36 + hStem / 2, -1.36, steel, 6);
+    for (let i = 0, x = -hw * 0.64; x <= hw * 0.64; x += 0.26, i++) {
+      cyl(0.008, 0.008, 0.07, x, z0 + 1.32, -1.36, steel, 6);
+      if (i % 3 === 1) {
+        const ham = sph(0.082, x, z0 + 1.14, -1.36, M(0x823024)); ham.scale.set(0.84, 1.5, 0.72);
+        cyl(0.015, 0.02, 0.07, x, z0 + 1.26, -1.36, M(0xf2e8d4), 6);
+      } else {
+        cyl(0.04, 0.044, 0.26, x, z0 + 1.15, -1.36, i % 2 === 0 ? M(0x8c3426) : M(0xb86842), 8);
+      }
+    }
+    // Back-left: thick end-grain oak chopping block with steel cleaver
     const bx = -hw * 0.64, bz = -1.38;
-    box(0.56, 0.68, 0.44, bx, z0 + 0.34, bz, M(0x9a7244));
-    box(0.6, 0.1, 0.48, bx, z0 + 0.73, bz, oak);
+    box(0.54, 0.68, 0.42, bx, z0 + 0.34, bz, M(0xa67e4e));
+    box(0.58, 0.1, 0.46, bx, z0 + 0.73, bz, oak);
     box(0.14, 0.08, 0.012, bx - 0.04, z0 + 0.82, bz, steel);
-    box(0.11, 0.028, 0.024, bx + 0.08, z0 + 0.84, bz, M(0x5c3c24));
-    // Back-right: stainless prep bench with classic Keurslager dial scale
-    const sx = hw * 0.64;
-    box(0.58, 0.74, 0.44, sx, z0 + 0.37, bz, steel);
-    box(0.24, 0.18, 0.2, sx, z0 + 0.83, bz, white);
-    cyl(0.075, 0.075, 0.02, sx, z0 + 0.84, bz + 0.108, M(0x282c30), 10).rotation.x = Math.PI / 2;
-    box(0.22, 0.025, 0.2, sx, z0 + 0.94, bz, steel);
-    // Foreground: fuller chilled glass meat vitrine with steaks, rolled roasts, sausages & parsley garnish
-    box(hw * 1.72, 0.58, 0.7, 0, z0 + 0.29, -0.62, M(0xe8ecee));
-    box(hw * 1.72 + 0.012, 0.1, 0.716, 0, z0 + 0.14, -0.62, crimson);
-    box(hw * 1.66, 0.08, 0.64, 0, z0 + 0.62, -0.62, white);
-    const vit = new THREE.Mesh(new THREE.BoxGeometry(hw * 1.68, 0.46, 0.64), new THREE.MeshLambertMaterial({ color: 0xdcf0fa, transparent: true, opacity: 0.34 }));
-    vit.position.set(0, z0 + 0.85, -0.62); g.add(vit);
-    const items = [M(0xb83834), M(0xd46a64), M(0x9c2c28), M(0xe2b89c)];
-    for (let i = 0, x = -hw * 0.68; x <= hw * 0.68; x += 0.32, i++) {
-      box(0.26, 0.022, 0.38, x, z0 + 0.672, -0.6, white);
-      const it = sph(0.11, x, z0 + 0.73, -0.6, items[i % items.length]); it.scale.set(1.25, 0.48, 0.9);
-      sph(0.032, x + 0.09, z0 + 0.72, -0.48, M(0x3a8238));
+    box(0.11, 0.026, 0.022, bx + 0.08, z0 + 0.84, bz, M(0x5c3c24));
+    // Back-right: stainless prep bench with classic Dutch red-and-chrome meat slicer (snijmachine) & white dial scale
+    const sx = hw * 0.56;
+    box(0.76, 0.74, 0.44, sx, z0 + 0.37, bz, steel);
+    // Meat slicer (left side of bench)
+    box(0.24, 0.14, 0.22, sx - 0.16, z0 + 0.81, bz, trim);
+    cyl(0.11, 0.11, 0.018, sx - 0.16, z0 + 0.9, bz + 0.02, steel, 12).rotation.x = Math.PI / 2;
+    // Dial scale (right side of bench)
+    box(0.2, 0.16, 0.18, sx + 0.18, z0 + 0.82, bz, white);
+    cyl(0.068, 0.068, 0.018, sx + 0.18, z0 + 0.83, bz + 0.1, M(0x282c30), 10).rotation.x = Math.PI / 2;
+    box(0.2, 0.022, 0.18, sx + 0.18, z0 + 0.92, bz, steel);
+    // Foreground: gleaming white-tile & stainless chilled butcher vitrine with porcelain trays, steaks, rookworst & parsley
+    box(hw * 1.74, 0.6, 0.68, 0, z0 + 0.3, -0.62, white);
+    box(hw * 1.76, 0.08, 0.7, 0, z0 + 0.08, -0.62, trim); // clean coloured tile plinth accent
+    box(hw * 1.72, 0.04, 0.66, 0, z0 + 0.62, -0.62, steel); // stainless counter deck
+    box(hw * 1.66, 0.05, 0.58, 0, z0 + 0.665, -0.62, tile);
+    const vit = new THREE.Mesh(new THREE.BoxGeometry(hw * 1.68, 0.44, 0.6), new THREE.MeshLambertMaterial({ color: 0xe2f4fc, transparent: true, opacity: 0.28 }));
+    vit.position.set(0, z0 + 0.89, -0.62); g.add(vit);
+    // Slim stainless vitrine frame posts (left & right)
+    for (const vx of [-hw * 0.84, hw * 0.84]) box(0.024, 0.44, 0.024, vx, z0 + 0.89, -0.32, steel);
+    const cuts = [M(0xb83430), M(0xd66e68), M(0x982a26), M(0xc86440), M(0xe0b498)];
+    for (let i = 0, x = -hw * 0.68; x <= hw * 0.68; x += 0.3, i++) {
+      box(0.24, 0.02, 0.36, x, z0 + 0.702, -0.6, white);
+      if (i % 3 === 2) {
+        // Dutch rookworst / sausage links on porcelain tray
+        for (const ox of [-0.05, 0.05]) cyl(0.024, 0.024, 0.22, x + ox, z0 + 0.735, -0.6, M(0xa64a2c), 8).rotation.x = Math.PI / 2;
+      } else {
+        const it = sph(0.095, x, z0 + 0.75, -0.6, cuts[i % cuts.length]); it.scale.set(1.22, 0.45, 0.92);
+      }
+      sph(0.03, x + 0.08, z0 + 0.735, -0.46, M(0x3a8438)); // fresh parsley garnish
+      box(0.06, 0.045, 0.01, x - 0.06, z0 + 0.74, -0.42, white); // tiny price card
     }
   } else if (tpl === 'fishmonger') {
     // AUTHENTIC DUTCH VISHANDEL: nautical blue-and-white tile stripe, 'VERSE VIS • HARING • KIBBELING' chalkboard,
@@ -526,49 +605,63 @@ export function interiorPart3(c: InteriorCtx): boolean {
       }
     }
   } else if (tpl === 'books' || tpl === 'bruna' || tpl === 'bestseller') {
-    // COSY AMSTERDAM BOOKSHOP (4 distinct generative layouts for generic bookshops!)
+    // Authentic Amsterdam boekhandel (Athenaeum, Scheltema, Van Rossum, De Kookboekhandel):
+    // bright cream plaster walls, natural birch/oak & painted Dutch-green/cream bookcases, crisp window display tables
+    // with face-out literature & art books — zero dark Western-saloon timber paneling!
     const bkLayout = tpl === 'books' ? vi : 0;
-    addPendants([-hw * 0.5, 0, hw * 0.5], 0xffe0a0, 0xffbe60, 0x3a2818);
-    const oak = M([0x5a3c22, 0x8a643c, 0x4a2a1e, 0x644c34][vi], 0, 0, 0.56, 0.05);
+    const shadeCols = [0x1e382e, 0x24364c, 0x5c222a, 0xd8c8a8];
+    const boardCols = ['#1e382e', '#24364c', '#542028', '#282c30'];
+    addPendants([-hw * 0.5, 0, hw * 0.5], 0xfff2d0, 0xffd888, shadeCols[vi]);
+    const shelfMat = M([0xc8a87c, 0xefe9dc, 0xb89668, 0xd6c2a0][vi], 0, 0, 0.52, 0.04);
+    const trimMat = M([0x223a30, 0x2a3e54, 0x56222a, 0x303438][vi], 0, 0, 0.56, 0.05);
     const spines = [0, 1, 2, 3].map((si) => new THREE.MeshStandardMaterial({ map: makeBookSpineTex(si), roughness: 0.65, metalness: 0.08 }));
-    addBoard(hw * 1.0, 0.3, 0, z1 - 0.32, -1.68, 'BOEKEN • LITERATUUR', [['FICTIE • KUNST • REIZEN', '']], '#1f3828', '#f6efe0', '#c89838');
+    addBoard(hw * 1.04, 0.3, 0, z1 - 0.32, -1.68, 'BOEKHANDEL • LITERATUUR', [['FICTIE • KUNST • REIZEN', '']], boardCols[vi], '#f6f0e4', '#d8b464');
+    // Bright floor-to-ceiling Dutch bookcases with slim painted uprights and natural-oak shelves
+    for (const px of [-hw * 0.92, -hw * 0.3, hw * 0.3, hw * 0.92]) box(0.04, 1.5, 0.36, px, z0 + 0.77, -1.5, trimMat);
     for (let r = 0; r < 4; r++) {
       const sy = z0 + 0.22 + r * 0.34;
-      box(hw * 1.9, 0.04, 0.34, 0, sy, -1.5, oak);
-      for (let i = 0, x = -hw * 0.84; x <= hw * 0.84; x += 0.13, i++) {
+      box(hw * 1.84, 0.036, 0.3, 0, sy, -1.52, shelfMat);
+      for (let i = 0, x = -hw * 0.82; x <= hw * 0.82; x += 0.135, i++) {
         const bh = 0.19 + ((i * 5 + r * 3) % 4) * 0.028;
-        box(0.1, bh, 0.22, x, sy + 0.02 + bh / 2, -1.48, spines[(i + r * 2 + vi) % spines.length]);
+        box(0.098, bh, 0.22, x, sy + 0.02 + bh / 2, -1.48, spines[(i + r * 2 + vi) % spines.length]);
       }
     }
     if (bkLayout === 1) {
-      // Layout B: Cosy reading nook positioned neatly to flanks so center doorway stays completely clear!
-      box(0.64, 0.34, 0.58, -hw * 0.56, z0 + 0.22, -0.72, M(0x7c3e24));
-      box(0.64, 0.48, 0.16, -hw * 0.56, z0 + 0.58, -0.94, M(0x7c3e24));
-      cyl(0.02, 0.02, 1.32, -hw * 0.84, z0 + 0.66, -0.82, M(0xc8a248, 0, 0, 0.22, 0.85), 8);
-      cyl(0.12, 0.18, 0.22, -hw * 0.84, z0 + 1.32, -0.82, M(0xfff0c8, 0xffd280, 0.88), 10);
-      for (let s = 0; s < 5; s++) box(0.28, 0.06, 0.34, hw * 0.58, z0 + 0.04 + s * 0.065, -0.62, spines[(s + 2) % spines.length]);
+      // Layout B: Sunlit Dutch reading corner + neat book display plinth
+      box(0.62, 0.32, 0.54, -hw * 0.56, z0 + 0.2, -0.72, M(0x2e4a5e));
+      box(0.62, 0.46, 0.14, -hw * 0.56, z0 + 0.56, -0.92, M(0x2e4a5e));
+      cyl(0.018, 0.018, 1.32, -hw * 0.84, z0 + 0.66, -0.82, M(0xd8b458, 0, 0, 0.22, 0.85), 8);
+      cyl(0.12, 0.17, 0.22, -hw * 0.84, z0 + 1.32, -0.82, M(0xfff4d6, 0xffdc90, 0.88), 10);
+      box(0.76, 0.52, 0.46, hw * 0.44, z0 + 0.26, -0.64, shelfMat);
+      for (let s = 0; s < 3; s++) box(0.24, 0.055, 0.3, hw * 0.28 + s * 0.18, z0 + 0.55 + (s % 2) * 0.055, -0.62, spines[(s + 2) % spines.length]);
     } else if (bkLayout === 2) {
-      // Layout C: Indie art-book & zine shop with angled face-out cover display bench + print flip bin!
-      box(hw * 1.48, 0.46, 0.54, -hw * 0.06, z0 + 0.23, -0.62, oak);
+      // Layout C: Indie art-book & architecture shop with clean birch angled face-out cover display table
+      box(hw * 1.44, 0.48, 0.54, -hw * 0.06, z0 + 0.24, -0.64, shelfMat);
       for (let i = 0, x = -hw * 0.62; x <= hw * 0.48; x += 0.36, i++) {
-        const cv = box(0.26, 0.34, 0.03, x, z0 + 0.62, -0.62, spines[(i * 2 + 1) % spines.length]);
+        const cv = box(0.26, 0.34, 0.03, x, z0 + 0.64, -0.64, spines[(i * 2 + 1) % spines.length]);
         cv.rotation.x = -0.28;
       }
     } else if (bkLayout === 3) {
-      // Layout D: Antiquarian canal-house bookshop with leaning oak library ladder + towering book stacks!
-      for (const ox of [-0.14, 0.14]) { const rl = box(0.035, 1.66, 0.04, -hw * 0.36 + ox, z0 + 0.82, -1.22, oak); rl.rotation.x = -0.18; }
-      for (let st = 0; st < 5; st++) box(0.3, 0.03, 0.04, -hw * 0.36, z0 + 0.26 + st * 0.3, -1.16 - st * 0.04, oak);
-      for (const [ti, tx] of [hw * 0.18, hw * 0.54].entries()) {
-        for (let s = 0; s < 7 - ti * 2; s++) box(0.26, 0.06, 0.32, tx, z0 + 0.04 + s * 0.065, -0.58, spines[(s + ti * 3) % spines.length]);
+      // Layout D: Classic canal-house bookshop with slim birch library ladder & curated window book table
+      for (const ox of [-0.14, 0.14]) { const rl = box(0.032, 1.62, 0.036, -hw * 0.38 + ox, z0 + 0.82, -1.22, shelfMat); rl.rotation.x = -0.18; }
+      for (let st = 0; st < 5; st++) box(0.28, 0.028, 0.036, -hw * 0.38, z0 + 0.26 + st * 0.3, -1.16 - st * 0.04, shelfMat);
+      box(hw * 0.86, 0.54, 0.52, hw * 0.34, z0 + 0.27, -0.64, shelfMat);
+      for (let i = 0; i < 3; i++) {
+        for (let s = 0; s < 2 + (i % 2); s++) box(0.22, 0.05, 0.3, hw * 0.08 + i * 0.26, z0 + 0.57 + s * 0.055, -0.62, spines[(s + i * 2) % spines.length]);
       }
     } else {
-      box(hw * 1.38, 0.55, 0.65, -hw * 0.08, z0 + 0.28, -0.62, oak);
-      for (let i = 0, x = -hw * 0.54; x <= hw * 0.38; x += 0.3, i++) {
-        for (let s = 0; s < (i % 2 === 0 ? 3 : 2); s++) box(0.24, 0.05, 0.32, x, z0 + 0.58 + s * 0.055, -0.6, spines[(i + s) % spines.length]);
+      // Layout A: Signature Dutch boekhandel display table with stacked & face-out new releases + brass reading lamp
+      box(hw * 1.38, 0.05, 0.62, -hw * 0.08, z0 + 0.68, -0.64, shelfMat);
+      for (const lx of [-hw * 0.7, hw * 0.54]) {
+        box(0.045, 0.66, 0.045, lx, z0 + 0.33, -0.38, trimMat);
+        box(0.045, 0.66, 0.045, lx, z0 + 0.33, -0.9, trimMat);
       }
-      cyl(0.07, 0.08, 0.03, hw * 0.44, z0 + 0.57, -0.62, M(0xc8a248), 10);
-      cyl(0.015, 0.015, 0.28, hw * 0.44, z0 + 0.72, -0.62, M(0xc8a248), 8);
-      box(0.22, 0.09, 0.12, hw * 0.44, z0 + 0.88, -0.62, M(0x247840, 0x30a858, 0.55));
+      for (let i = 0, x = -hw * 0.56; x <= hw * 0.32; x += 0.28, i++) {
+        for (let s = 0; s < (i % 2 === 0 ? 3 : 2); s++) box(0.22, 0.048, 0.3, x, z0 + 0.73 + s * 0.052, -0.62, spines[(i + s) % spines.length]);
+      }
+      cyl(0.065, 0.075, 0.03, hw * 0.44, z0 + 0.72, -0.64, M(0xd8b458), 10);
+      cyl(0.014, 0.014, 0.26, hw * 0.44, z0 + 0.86, -0.64, M(0xd8b458), 8);
+      box(0.2, 0.085, 0.12, hw * 0.44, z0 + 1.0, -0.64, M(0x1f6e44, 0x2e9858, 0.55));
     }
   } else if (tpl === 'souvenir') {
     // ICONIC AMSTERDAM SOUVENIR SHOP (100% distinct from Books!):

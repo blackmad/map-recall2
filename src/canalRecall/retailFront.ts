@@ -532,7 +532,7 @@ function pavement(b: Builder, look: TemplateLook, a0: number, a1: number, base: 
   } else if (look.pavement === 'boards' && retailBrandOn()) {
     // Round 7: an A-board: a timber frame round a chalkboard with a few lines of chalk on it.
     for (const a of [a0 + 0.4, a1 - 1.0]) if (a + 0.6 <= a1 && a >= a0) {
-      b.box(a, a + 0.6, 0.34, 0.4, base, base + 0.95, '#6b4e33');
+      b.box(a, a + 0.6, 0.34, 0.4, base, base + 0.95, '#2a342e');
       b.panel(a + 0.05, a + 0.55, 0.405, base + 0.3, base + 0.9, '#2b2f2c');
       for (const [k, w] of [[0, 0.36], [1, 0.28], [2, 0.32], [3, 0.2]] as const) b.panel(a + 0.1, a + 0.1 + w, 0.41, base + 0.78 - k * 0.12, base + 0.805 - k * 0.12, '#e8e4da');
     }
@@ -778,7 +778,7 @@ export function calibrateFasciaHex(hex: string): string {
 
 /** Heritage shopfront templates that use a classic curved Dutch markies awning instead of a straight uitvalscherm. */
 const MARKIES_TEMPLATES = new Set<string>([
-  'brownBar', 'bakery', 'cheese', 'florist', 'boutique', 'books', 'pancake', 'eatery', 'cafe',
+  'brownBar', 'bakery', 'butcher', 'cheese', 'florist', 'boutique', 'books', 'pancake', 'eatery', 'cafe',
   'pizzeria', 'indian', 'wineShop', 'chocolatier', 'deli', 'jeweller',
 ]);
 
@@ -788,7 +788,7 @@ const MENUKAST_TEMPLATES = new Set<string>([
 ]);
 const SCONCE_TEMPLATES = new Set<string>([
   'eatery', 'restaurant', 'pizzeria', 'japanese', 'asian', 'indian', 'steakhouse', 'mexican',
-  'pancake', 'coffeeBar', 'brownBar', 'cocktailBar', 'bakery', 'boutique', 'books', 'jeweller',
+  'pancake', 'coffeeBar', 'brownBar', 'cocktailBar', 'bakery', 'butcher', 'boutique', 'books', 'jeweller',
   'wineShop', 'chocolatier', 'deli', 'hotel',
 ]);
 const CURTAIN_TEMPLATES = new Set<string>(['eatery', 'restaurant', 'cafe', 'coffeeBar', 'brownBar', 'pizzeria', 'indian', 'pancake']);
@@ -902,16 +902,18 @@ function drawWindowDressing(b: Builder, tpl: string, c0: number, c1: number, zr:
   }
 }
 
-/** Glazed ceramic tile stall riser accent on ~35% of classic food & hospitality puis. */
+/** Glazed ceramic tile stall riser accent on classic Dutch food & hospitality puis (always crisp butcher-tile on slagerijen). */
 function drawTiledRiser(b: Builder, tpl: string, c0: number, c1: number, base: number, zr: number, riserOut: number, seed: string): boolean {
-  if (b.far || !TILED_RISER_TEMPLATES.has(tpl) || hash01(`${seed}:tileRiser`) >= 0.35) return false;
-  const tileHex = TILE_RISER_HEXES[Math.floor(hash01(`${seed}:tileHex`) * TILE_RISER_HEXES.length)];
+  if (b.far || !TILED_RISER_TEMPLATES.has(tpl)) return false;
+  const isButcher = tpl === 'butcher';
+  if (!isButcher && hash01(`${seed}:tileRiser`) >= 0.35) return false;
+  const tileHex = isButcher ? '#e4e8e6' : TILE_RISER_HEXES[Math.floor(hash01(`${seed}:tileHex`) * TILE_RISER_HEXES.length)];
   const plinthH = Math.min(0.11, (zr - base) * 0.25);
   b.panel(c0, c1, riserOut, base, base + plinthH, '#2c2a28', false, 0.84);
   b.panel(c0, c1, riserOut, base + plinthH, zr, tileHex, false, 0.92);
   // Subtle grout line mid-riser so the ceramic courses catch the light
   const mid = base + plinthH + (zr - base - plinthH) * 0.5;
-  b.panel(c0, c1, riserOut + 0.004, mid - 0.008, mid + 0.008, shadeHex(tileHex, 0.72), false, 0.8);
+  b.panel(c0, c1, riserOut + 0.004, mid - 0.008, mid + 0.008, shadeHex(tileHex, isButcher ? 0.82 : 0.72), false, 0.8);
   return true;
 }
 
