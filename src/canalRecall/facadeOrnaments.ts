@@ -1566,62 +1566,118 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
   // front in ten. A warehouse states them: the belt look's pakhuis type (beltLook WAREHOUSE_EXTRAS), a series' extras or a
   // register, all forced (registerForce), so they still draw there.
   { id: 'row-warehouse-bay', styles: ['canal', 'c19', 'school', 'postwar', 'modern'], p: 0, wide: true, street: true, group: 'warehouse-bay', build: (c, s) => {
-    // A converted warehouse's centred loading-door bay (RowDesign.warehouseBay, Prinseneiland pakhuizen): stacked glazed
-    // double loading doors in a white frame on each front's centre axis, with optional paired open wooden shutters
-    // (luiken) + iron strap hinges, optional white surround quoins (Prinseneiland 77) and optional projecting hoist beam.
+    // A converted Amsterdam pakhuis front (RowDesign.warehouseBay, Prinseneiland pakhuizen): drawn on a clean plain-brick
+    // wall (no generic tall canal windows). Per front/sub-front across every storey (~280 tris/front, fits 5-gable pands
+    // inside EXTRA_BUDGET.rowWall):
+    //  - centred arched white-framed glazed double loading door with mullion, transom, upper iron rail & keystone;
+    //  - wide paired open wooden shutters (luiken, ~half-door width each) with quarter-arch curved tops & iron strap hinges;
+    //  - small low round-arched warehouse side windows (boogvensters) flanking the loading bay (1 each side on narrow fronts,
+    //    3 each side on wide fronts like Prinseneiland 23 & 73-75);
+    //  - optional white stone quoins (Prinseneiland 77) and optional projecting hoist beam on straight-cornice fronts.
     const wbs = c.rowDress?.warehouseBays;
     if (!wbs?.length || c.layout.storeys < 2) return;
-    const glassHex = '#1c242b', timberHex = '#3c3027';
+    const glassHex = '#1a2229', timberHex = '#3c3027', archBrick = '#3a2b24';
     const totalRows = c.layout.storeys + (c.groundLevel ? 1 : 0);
+    // Compact small low round-arched warehouse window (boogvenster): dark brick reveal + slim stone sill (no boxy white outline).
+    const boogvenster = (wx: number, whw: number, wz0: number, wz1: number, isDoor = false) => {
+      if (wx - whw < 0.06 || wx + whw > c.f.len - 0.06 || wz1 - wz0 < 0.55) return;
+      const archH = Math.min(whw * 0.72, (wz1 - wz0) * 0.36);
+      const zSp = wz1 - archH;
+      if (!isDoor) s.strip(c.f, wx - whw - 0.04, wx + whw + 0.04, 0.070, wz0 - 0.06, wz0, STONE);
+      s.strip(c.f, wx - whw, wx + whw, 0.052, wz0, zSp, archBrick);
+      s.strip(c.f, wx - whw + 0.045, wx + whw - 0.045, 0.060, wz0 + 0.03, zSp, glassHex);
+      // Stepped round-arch head (dark brick archivolt + recessed dark glass)
+      const hwA = whw * 0.76, hwAg = Math.max(0.04, hwA - 0.045);
+      s.strip(c.f, wx - hwA, wx + hwA, 0.052, zSp, wz1, archBrick);
+      s.strip(c.f, wx - hwAg, wx + hwAg, 0.060, zSp, wz1 - 0.04, glassHex);
+      // Subtle dark glazing bar
+      const mz = isDoor ? wz0 + (wz1 - wz0) * 0.42 : wz0 + (zSp - wz0) * 0.56;
+      s.strip(c.f, wx - whw + 0.045, wx + whw - 0.045, 0.066, mz - 0.018, mz + 0.018, IRON);
+    };
     for (const wb of wbs) {
       const fw = wb.x1 - wb.x0, cx = (wb.x0 + wb.x1) / 2;
       if (fw < 2.2 || cx < 0.25 || cx > c.f.len - 0.25) continue;
-      const hw = Math.max(0.45, Math.min(0.85, fw * 0.14));
-      const sw = Math.max(0.36, Math.min(0.65, hw * 0.78));
+      const sideCount = wb.sideBays ?? (fw >= 9.5 ? 3 : 1);
+      // Loading-door half-width (~1.5-1.75 m wide on a 5.5-7 m warehouse front)
+      const hw = Math.max(0.55, Math.min(0.88, fw * (sideCount >= 3 ? 0.075 : 0.145)));
+      // Wide open wooden shutter leaf (~half the loading-door width, i.e. sw ≈ hw)
+      const sw = Math.max(0.46, Math.min(0.80, hw * 0.92));
       const fx0 = Math.max(0.04, cx - hw), fx1 = Math.min(c.f.len - 0.04, cx + hw);
       if (fx1 - fx0 < 0.5) continue;
       for (let k = 0; k < totalRows; k++) {
         const isGround = k === 0 && c.groundLevel;
         const baseZ = isGround ? c.base : storeyZ(c, k - (c.groundLevel ? 1 : 0));
         const sh = isGround ? c.layout.groundM : c.layout.storeyM;
-        const z0 = baseZ + (isGround ? 0.08 : 0.14);
-        const z1 = Math.min(c.top - 0.14, baseZ + sh * 0.84);
+        const z0 = baseZ + (isGround ? 0.06 : 0.14);
+        const z1 = Math.min(c.top - 0.14, baseZ + sh * 0.85);
         if (z1 - z0 < 0.85) continue;
-        // White outer frame + sill (proud 0.055 m to prevent z-fighting).
+        const archRise = Math.min(0.24, hw * 0.30);
+        const zArch = z1 - archRise;
+
+        // 1. Centred arched loading-door bay: archivolt + keystone + white frame + sill + glazed double door + rail
+        s.strip(c.f, fx0 - 0.06, fx1 + 0.06, 0.046, zArch, Math.min(c.top - 0.04, z1 + 0.07), archBrick);
+        s.strip(c.f, cx - 0.09, cx + 0.09, 0.062, z1 - 0.02, Math.min(c.top - 0.03, z1 + 0.13), CREAM);
         s.strip(c.f, fx0, fx1, 0.055, z0, z1, WHITE);
-        s.box(c.f, Math.max(0.02, fx0 - 0.06), Math.min(c.f.len - 0.02, fx1 + 0.06), 0, 0.10, z0 - 0.08, z0, WHITE);
-        // Recessed dark glazed loading door + white mullion/transom + iron balustrade on upper storeys.
+        s.strip(c.f, Math.max(0.02, fx0 - 0.06), Math.min(c.f.len - 0.02, fx1 + 0.06), 0.072, z0 - 0.08, z0, WHITE);
         const gx0 = fx0 + 0.09, gx1 = fx1 - 0.09, gz0 = z0 + 0.08, gz1 = z1 - 0.09;
         s.strip(c.f, gx0, gx1, 0.062, gz0, gz1, glassHex);
-        s.strip(c.f, cx - 0.025, cx + 0.025, 0.070, gz0, gz1, WHITE);
+        s.strip(c.f, cx - 0.028, cx + 0.028, 0.070, gz0, gz1, WHITE);
         const tz = gz0 + (gz1 - gz0) * 0.72;
         s.strip(c.f, gx0, gx1, 0.070, tz - 0.025, tz + 0.025, WHITE);
         if (!isGround) {
-          const rz = gz0 + (gz1 - gz0) * 0.34;
-          s.strip(c.f, gx0, gx1, 0.076, rz - 0.02, rz + 0.02, IRON);
+          const rz = gz0 + (gz1 - gz0) * 0.36;
+          s.strip(c.f, gx0, gx1, 0.078, rz - 0.025, rz + 0.025, IRON);
         }
-        // Paired open wooden shutters (luiken) folded back against the brick on left & right, with iron strap hinges.
+
+        // 2. Wide paired open wooden shutters (luiken) with quarter-arch curved tops & bold iron strap hinges (4 strips/leaf)
         if (wb.shutterHex) {
-          const l0 = Math.max(0.04, fx0 - 0.04 - sw), l1 = fx0 - 0.04;
-          const r0 = fx1 + 0.04, r1 = Math.min(c.f.len - 0.04, fx1 + 0.04 + sw);
-          for (const [sa, sb] of [[l0, l1], [r0, r1]] as const) {
-            if (sb - sa < 0.22) continue;
-            s.box(c.f, sa, sb, 0.01, 0.075, z0, z1, wb.shutterHex);
-            for (const fz of [0.22, 0.76]) {
-              const hz = z0 + (z1 - z0) * fz;
-              s.strip(c.f, sa + 0.04, sb - 0.04, 0.082, hz - 0.025, hz + 0.025, IRON);
+          const l0 = Math.max(0.04, fx0 - 0.03 - sw), l1 = fx0 - 0.03;
+          const r0 = fx1 + 0.03, r1 = Math.min(c.f.len - 0.04, fx1 + 0.03 + sw);
+          for (const [side, sa, sb] of [['L', l0, l1], ['R', r0, r1]] as const) {
+            const wLeaf = sb - sa;
+            if (wLeaf < 0.25) continue;
+            s.strip(c.f, sa, sb, 0.076, z0, zArch, wb.shutterHex);
+            // Quarter-arch curved top cap
+            const pa = side === 'L' ? sb - wLeaf * 0.74 : sa;
+            const pb = side === 'L' ? sb : sa + wLeaf * 0.74;
+            s.strip(c.f, pa, pb, 0.076, zArch, z1, wb.shutterHex);
+            // 2 bold black iron strap hinges
+            for (const fz of [0.22, 0.78]) {
+              const hz = z0 + (zArch - z0) * fz;
+              s.strip(c.f, sa + 0.03, sb - 0.03, 0.084, hz - 0.032, hz + 0.032, IRON);
             }
           }
         }
-        // Optional white stone quoins flanking the frame + keystone (Prinseneiland 77).
+
+        // 3. Optional white stone quoins flanking the frame (Prinseneiland 77)
         if (wb.quoins) {
-          const qw = 0.16, qh = 0.14;
-          for (const fz of [0.18, 0.55, 0.86]) {
+          const qw = 0.18, qh = 0.15;
+          for (const fz of [0.16, 0.50, 0.82]) {
             const qz = z0 + (z1 - z0) * fz;
-            if (fx0 - qw >= 0.02) s.strip(c.f, fx0 - qw, fx0, 0.064, qz - qh / 2, qz + qh / 2, CREAM);
-            if (fx1 + qw <= c.f.len - 0.02) s.strip(c.f, fx1, fx1 + qw, 0.064, qz - qh / 2, qz + qh / 2, CREAM);
+            if (fx0 - qw >= 0.02) s.strip(c.f, fx0 - qw, fx0, 0.066, qz - qh / 2, qz + qh / 2, CREAM);
+            if (fx1 + qw <= c.f.len - 0.02) s.strip(c.f, fx1, fx1 + qw, 0.066, qz - qh / 2, qz + qh / 2, CREAM);
           }
-          s.strip(c.f, cx - 0.11, cx + 0.11, 0.066, z1, Math.min(c.top - 0.04, z1 + 0.16), CREAM);
+        }
+
+        // 4. Small low round-arched warehouse side windows (boogvensters) flanking the loading bay
+        if (sideCount > 0) {
+          const leftA = wb.x0 + 0.22;
+          const leftB = wb.shutterHex ? Math.max(leftA + 0.72, fx0 - 0.05 - sw * 0.88) : fx0 - 0.16;
+          const rightB = wb.x1 - 0.22;
+          const rightA = wb.shutterHex ? Math.min(rightB - 0.72, fx1 + 0.05 + sw * 0.88) : fx1 + 0.16;
+          const wz0 = isGround ? c.base + sh * 0.24 : baseZ + sh * 0.30;
+          const wz1 = Math.min(c.top - 0.20, baseZ + sh * 0.78);
+          for (const [isRight, za, zb] of [[false, leftA, leftB], [true, rightA, rightB]] as const) {
+            const spanW = zb - za;
+            if (spanW < 0.55) continue;
+            const cellW = spanW / sideCount;
+            const whw = Math.max(0.24, Math.min(0.42, cellW * 0.32));
+            for (let j = 0; j < sideCount; j++) {
+              const wx = za + (j + 0.5) * cellW;
+              const sideDoor = isGround && isRight && j === sideCount - 1 && sideCount === 1;
+              boogvenster(wx, whw, sideDoor ? c.base + 0.04 : wz0, sideDoor ? Math.min(c.top - 0.2, baseZ + sh * 0.82) : wz1, sideDoor);
+            }
+          }
         }
       }
       // Projecting timber hoist beam centred over the loading-door bay when stated (straight-cornice warehouses).

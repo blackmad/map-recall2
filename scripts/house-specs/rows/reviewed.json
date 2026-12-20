@@ -2668,7 +2668,7 @@
       "value": {
         "material": "brick",
         "family": "dark-brown-brick",
-        "hex": "#4a3931"
+        "hex": "#362a24"
       },
       "ref": "Gemeente Amsterdam panorama TMX7316010203-001182_pano_0000_001038 (2019-05-14, CC BY 4.0)",
       "at": "2026-12-19"
@@ -2683,7 +2683,8 @@
       ],
       "field": "warehouseBay",
       "value": {
-        "shutters": "oxblood"
+        "shutters": "oxblood",
+        "sideBays": 1
       },
       "ref": "Gemeente Amsterdam panorama TMX7316010203-001182_pano_0000_001038 (2019-05-14, CC BY 4.0)",
       "at": "2026-12-19"
@@ -2739,7 +2740,8 @@
       ],
       "field": "warehouseBay",
       "value": {
-        "shutters": "charcoal"
+        "shutters": "charcoal",
+        "sideBays": 1
       },
       "ref": "Gemeente Amsterdam panorama TMX7316010203-001899_pano_0000_000743 (2020-08-31, CC BY 4.0)",
       "at": "2026-12-19"
@@ -2795,7 +2797,8 @@
       ],
       "field": "warehouseBay",
       "value": {
-        "shutters": "none"
+        "shutters": "none",
+        "sideBays": 3
       },
       "ref": "Gemeente Amsterdam panorama TMX7316010203-001899_pano_0000_000743 (2020-08-31, CC BY 4.0)",
       "at": "2026-12-19"
@@ -2852,7 +2855,8 @@
       "field": "warehouseBay",
       "value": {
         "shutters": "none",
-        "quoins": true
+        "quoins": true,
+        "sideBays": 1
       },
       "ref": "Gemeente Amsterdam panorama TMX7316010203-002856_pano_0001_000006 (2022-12-14, CC BY 4.0)",
       "at": "2026-12-19"
@@ -2923,7 +2927,8 @@
       ],
       "field": "warehouseBay",
       "value": {
-        "shutters": "red"
+        "shutters": "red",
+        "sideBays": 1
       },
       "ref": "Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0)",
       "at": "2026-12-19"
@@ -3181,7 +3186,8 @@
       ],
       "field": "warehouseBay",
       "value": {
-        "shutters": "green"
+        "shutters": "green",
+        "sideBays": 1
       },
       "ref": "Gemeente Amsterdam panorama b_20241216_0911_Track48_Sphere_00242 (2024-12-16, CC BY 4.0)",
       "at": "2026-12-19"
@@ -3251,7 +3257,8 @@
       "field": "warehouseBay",
       "value": {
         "shutters": "none",
-        "hoist": true
+        "hoist": true,
+        "sideBays": 1
       },
       "ref": "Gemeente Amsterdam panorama b_20241216_0911_Track48_Sphere_00245 (2024-12-16, CC BY 4.0)",
       "at": "2026-12-19"
@@ -3334,7 +3341,8 @@
       ],
       "field": "warehouseBay",
       "value": {
-        "shutters": "red"
+        "shutters": "red",
+        "sideBays": 1
       },
       "ref": "Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00653 (2025-06-17, CC BY 4.0)",
       "at": "2026-12-19"
@@ -3433,7 +3441,8 @@
       ],
       "field": "warehouseBay",
       "value": {
-        "shutters": "oxblood"
+        "shutters": "oxblood",
+        "sideBays": 1
       },
       "ref": "Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00658 (2025-06-17, CC BY 4.0)",
       "at": "2026-12-19"
@@ -3490,8 +3499,8 @@
       "field": "wall",
       "value": {
         "material": "brick",
-        "family": "brown-brick",
-        "hex": "#7d6452"
+        "family": "buff-brick",
+        "hex": "#9f8669"
       },
       "ref": "Gemeente Amsterdam panorama TMX7316010203-001068_pano_0002_000818 (2019-01-18, CC BY 4.0)",
       "at": "2026-12-19"
@@ -3503,7 +3512,8 @@
       "field": "warehouseBay",
       "value": {
         "shutters": "none",
-        "hoist": true
+        "hoist": true,
+        "sideBays": 3
       },
       "ref": "Gemeente Amsterdam panorama TMX7316010203-001068_pano_0002_000818 (2019-01-18, CC BY 4.0)",
       "at": "2026-12-19"
@@ -3574,8 +3584,8 @@
       "field": "wall",
       "value": {
         "material": "brick",
-        "family": "brown-brick",
-        "hex": "#7e634f"
+        "family": "buff-brick",
+        "hex": "#a68b6c"
       },
       "ref": "Gemeente Amsterdam panorama TMX7315120208-000073_pano_0005_001195 (2016-06-09, CC BY 4.0)",
       "at": "2026-12-19"
@@ -3586,7 +3596,8 @@
       ],
       "field": "warehouseBay",
       "value": {
-        "shutters": "none"
+        "shutters": "none",
+        "sideBays": 1
       },
       "ref": "Gemeente Amsterdam panorama TMX7315120208-000073_pano_0005_001195 (2016-06-09, CC BY 4.0)",
       "at": "2026-12-19"

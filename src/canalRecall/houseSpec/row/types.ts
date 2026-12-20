@@ -236,6 +236,8 @@ export interface RowWarehouseBay {
   quoins?: boolean;
   /** Projecting timber hoist beam centred over the loading-door bay (useful on straight-cornice or multi-front pands). */
   hoist?: boolean;
+  /** Number of small low round-arched warehouse side windows (boogvensters) on each side of the loading bay (1 for narrow 3-bay fronts, 3 for wide 7-bay fronts like Prinseneiland 23 & 73-75). */
+  sideBays?: number;
 }
 /** An 1800s timber cornice (RowDesign.corniceDress). Every part is drawn only as stated. */
 export interface RowCorniceDress {

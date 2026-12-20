@@ -158,8 +158,8 @@ export type RowGroundWallDraw = { a0: number; a1: number; hex: string; top: 'pla
 /** A front's basement as drawn (row-basement): its span, the plinth's colour, its doorways' spans (fractions of the pand
  *  front, as seen) and their head. */
 export type RowBasementDraw = { a0: number; a1: number; hex: string; head: 'round' | 'segmental'; doors: Array<[number, number]> };
-/** A warehouse front's centred loading-door bay as drawn (row-warehouse-bay): its span, optional open shutter hex, quoins, hoist. */
-export type RowWarehouseBayDraw = { a0: number; a1: number; shutterHex?: string; quoins?: boolean; hoist?: boolean };
+/** A warehouse front's centred loading-door bay as drawn (row-warehouse-bay): its span, optional open shutter hex, quoins, hoist, sideBays. */
+export type RowWarehouseBayDraw = { a0: number; a1: number; shutterHex?: string; quoins?: boolean; hoist?: boolean; sideBays?: number };
 
 /** One sub-front of a pand (fractions of the span, left to right as seen) with its own measured top and crown. */
 export interface SubFrontRecord { a0: number; a1: number; wallHex?: string; eavesM?: number | null; topM?: number | null; crown?: RowFrontRecord['crown']; fallback?: 'row-line' }

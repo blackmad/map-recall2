@@ -132,7 +132,8 @@ export function warehouseBayOf(w: RowWarehouseBay | undefined): Omit<RowWarehous
   if (!w) return null;
   const raw = typeof w.shutters === 'string' ? w.shutters.trim().toLowerCase() : '';
   const shutterHex = raw && raw !== 'none' ? (/^#[0-9a-f]{6}$/.test(raw) ? raw : WAREHOUSE_SHUTTER_HEX[raw]) : undefined;
-  return { ...(shutterHex ? { shutterHex } : {}), ...(w.quoins ? { quoins: true } : {}), ...(w.hoist ? { hoist: true } : {}) };
+  const sideBays = typeof w.sideBays === 'number' && Number.isInteger(w.sideBays) && w.sideBays >= 0 && w.sideBays <= 4 ? w.sideBays : undefined;
+  return { ...(shutterHex ? { shutterHex } : {}), ...(w.quoins ? { quoins: true } : {}), ...(w.hoist ? { hoist: true } : {}), ...(sideBays !== undefined ? { sideBays } : {}) };
 }
 /** A basement plinth's grey (Herengracht 25-29: a grey hardstone band). */
 export const ROW_BASEMENT_GREY = '#7d7a73';

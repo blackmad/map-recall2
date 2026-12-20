@@ -205,7 +205,7 @@ function rowDressOf(v: unknown): { omitExtras?: string[]; cornice?: string; corn
   // Stated basement fronts (row-basement), each validated.
   const bs = (v as { basements?: unknown }).basements, basements = Array.isArray(bs) ? (bs as RowBasementDraw[]).filter(b => b && Number.isFinite(b.a0) && Number.isFinite(b.a1) && typeof b.hex === 'string' && /^#[0-9a-f]{6}$/i.test(b.hex)).map(b => ({ a0: b.a0, a1: b.a1, hex: b.hex, head: b.head === 'segmental' ? 'segmental' as const : 'round' as const, doors: Array.isArray(b.doors) ? b.doors.filter(d => Array.isArray(d) && d.length === 2 && d.every(Number.isFinite)).map(d => [d[0], d[1]] as [number, number]) : [] })) : [];
   // Stated warehouse loading-door bays (row-warehouse-bay), each validated.
-  const wbs = (v as { warehouseBays?: unknown }).warehouseBays, warehouseBays = Array.isArray(wbs) ? (wbs as RowWarehouseBayDraw[]).filter(w => w && Number.isFinite(w.a0) && Number.isFinite(w.a1) && w.a1 > w.a0).map(w => ({ a0: w.a0, a1: w.a1, ...(typeof w.shutterHex === 'string' && /^#[0-9a-f]{6}$/i.test(w.shutterHex) ? { shutterHex: w.shutterHex } : {}), ...(w.quoins === true ? { quoins: true as const } : {}), ...(w.hoist === true ? { hoist: true as const } : {}) })) : [];
+  const wbs = (v as { warehouseBays?: unknown }).warehouseBays, warehouseBays = Array.isArray(wbs) ? (wbs as RowWarehouseBayDraw[]).filter(w => w && Number.isFinite(w.a0) && Number.isFinite(w.a1) && w.a1 > w.a0).map(w => ({ a0: w.a0, a1: w.a1, ...(typeof w.shutterHex === 'string' && /^#[0-9a-f]{6}$/i.test(w.shutterHex) ? { shutterHex: w.shutterHex } : {}), ...(w.quoins === true ? { quoins: true as const } : {}), ...(w.hoist === true ? { hoist: true as const } : {}), ...(typeof w.sideBays === 'number' && Number.isInteger(w.sideBays) && w.sideBays >= 0 && w.sideBays <= 4 ? { sideBays: w.sideBays } : {}) })) : [];
   const gws = (v as { groundWalls?: unknown }).groundWalls, groundWalls = Array.isArray(gws) ? (gws as RowGroundWallDraw[]).filter(g => g && Number.isFinite(g.a0) && Number.isFinite(g.a1) && typeof g.hex === 'string' && /^#[0-9a-f]{6}$/i.test(g.hex)).map(g => ({ a0: g.a0, a1: g.a1, hex: g.hex, top: g.top === 'plain' || g.top === 'scrolled' ? g.top : 'ledge' as const })) : [];
   const steps = d.stoop && (d.stoop as { steps?: unknown }).steps === false ? { steps: false as const } : {};
   // The flight's form and railing as the ground states them (house rows stoops, Herengracht 130, 148).
@@ -656,13 +656,14 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
       // frieze sits above (Kinkerstraat 100-106: the block course ran under the consoles).
       const band = ROW_CORNICE_BAND_M[String(dress?.cornice ?? 'none')] ?? 0;
       if (band > 0) building.parapetM = band;
-      const ids = [...(dress?.heads?.length ? ['row-heads'] : []), ...(dress?.cornice ? ['row-cornice'] : []), ...(dress?.extras ?? []), ...(dress?.erker ? ['row-erker'] : [])];
+      const isWarehouse = !!dress?.warehouseBays?.length;
+      const ids = [...(!isWarehouse && dress?.heads?.length ? ['row-heads'] : []), ...(dress?.cornice ? ['row-cornice'] : []), ...(dress?.extras ?? []), ...(dress?.erker ? ['row-erker'] : [])];
       const register = Array.isArray(p.registerForce) ? p.registerForce as string[] : [];
       if (dress) building.rowDress = dress;
       building.registerForce = [...register, ...ids];
       building.specFieldsForce = ids;
       delete building.specBandM;
-      building.onlyExtras = [...ROW_FRONT_EXTRAS.filter(id => (!boxed || (id !== 'window-sills' && id !== 'white-window-frames')) && !dress?.omitExtras?.includes(id)), ...register, ...ids, ...(p.rowFrontHoist ? ['hoist-beam'] : [])];
+      building.onlyExtras = [...ROW_FRONT_EXTRAS.filter(id => (!boxed && !isWarehouse || (id !== 'window-sills' && id !== 'white-window-frames' && (!isWarehouse || id !== 'door-surround'))) && !dress?.omitExtras?.includes(id)), ...register, ...ids, ...(p.rowFrontHoist ? ['hoist-beam'] : [])];
     }
     if (building.shopfront || building.shop) {
       // The photo's shopfront colour, muted (the row keeps its variety); none read: the plain dark band.
