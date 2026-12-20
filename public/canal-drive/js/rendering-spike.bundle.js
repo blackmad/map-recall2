@@ -1,6 +1,6 @@
 "use strict";
 (() => {
-  // node_modules/three/build/three.core.js
+  // ../../map-recall2/node_modules/three/build/three.core.js
   var REVISION = "185";
   var CullFaceNone = 0;
   var CullFaceBack = 1;
@@ -15919,7 +15919,7 @@
     }
   }
 
-  // node_modules/three/build/three.module.js
+  // ../../map-recall2/node_modules/three/build/three.module.js
   function WebGLAnimation() {
     let context = null;
     let isAnimating = false;
@@ -27615,7 +27615,9 @@ void main() {
     "carpet",
     "kidsClothes",
     // David 2026-12-19 (note b72d59e7 Evenstars): lingerie is its own generic kind, not a boutique. Appended last.
-    "lingerie"
+    "lingerie",
+    // P1 #7 (lane storefronts-boutique-20261219): independent shoe shops refined out of generic boutique. Appended last.
+    "shoeShop"
   ];
   var RETAIL_INDIE_DEFAULT = true;
   function retailIndieEnabled(search, env) {
@@ -27701,9 +27703,8 @@ void main() {
     drugstore: { fascia: "#231f22", letters: "#f2e6e0", word: "name", content: "shelves", lit: true, goods: "cosmetics", face: "serif" },
     opticien: { fascia: "#f3f2ee", letters: "#262626", word: "name", content: "shelves", lit: true, goods: "optician", face: "serif" },
     electronics: { fascia: "#f2f2ef", letters: "#1f4fa0", word: "name", content: "shelves", lit: true, goods: "phones", face: "condensed" },
-    // Round 4b (the board lost 0-1: Under the Grapevine and Chabrol are board-less dark painted fronts): no board, the
-    // pui's head band in a dark frame colour with the name small on it, dim shelves of bottles.
-    wineShop: { fascia: "#2a2321", letters: "#d9c9a0", word: "name", content: "shelves", lit: false, goods: "liquor", face: "serif", frame: "#2a2321", board: "frame", letterM: 0.4 },
+    // Authentic Dutch wijnhandel: grachtengroen painted head band & frame (no saloon brown), warm lit bottle wall inside.
+    wineShop: { fascia: "#1f302a", letters: "#f0e7d6", word: "name", content: "shelves", lit: true, goods: "liquor", face: "serif", frame: "#1f302a", board: "frame", letterM: 0.4 },
     gallery: { fascia: "#ebe8e2", letters: "#2a2a2a", word: "name", content: "shelves", lit: true, goods: "gallery", face: "serif" },
     famFood: { fascia: "#efe7d6", letters: "#5a2e1e", word: "name", content: "counter", lit: true, goods: "deli", face: "serif" },
     famGoods: { fascia: "#2c2b2d", letters: "#efe6d2", word: "name", content: "shelves", lit: true, goods: "goodsMixed", face: "serif" },
@@ -27713,7 +27714,7 @@ void main() {
     homeShop: { fascia: "#2a2724", letters: "#efe6d2", word: "name", content: "shelves", lit: true, goods: "furnishing", face: "serif" },
     secondHand: { fascia: "#e9e6e0", letters: "#262626", word: "name", content: "shelves", lit: true, goods: "clothing", face: "serif" },
     chocolatier: { fascia: "#2a1812", letters: "#e8c268", word: "name", content: "counter", lit: true, goods: "deli", face: "serif" },
-    deli: { fascia: "#2e3b2e", letters: "#f4ede0", word: "name", content: "counter", lit: true, goods: "deli", face: "serif" },
+    deli: { fascia: "#293d31", letters: "#f4ebd8", word: "name", content: "counter", lit: true, goods: "deli", face: "serif", frame: "#25352b" },
     recordShop: { fascia: "#241c20", letters: "#f4ede0", word: "name", content: "shelves", lit: true, goods: "books", face: "condensed" },
     toyShop: { fascia: "#c8382c", letters: "#fff8ec", word: "name", content: "shelves", lit: true, goods: "ducks", face: "script" },
     petShop: { fascia: "#264844", letters: "#f4f0e8", word: "name", content: "shelves", lit: true, goods: "goodsMixed", face: "condensed" },
@@ -27768,7 +27769,9 @@ void main() {
     kidsClothes: { fascia: "#f6f1e6", letters: "#d0533e", word: "name", content: "shelves", lit: true, goods: "clothing", face: "condensed", frame: "#e6dccb" },
     // Lingerie (Evenstars, Mary-Ann, Salon de Lingerie, Zardonni): a black board, blush script letters, a soft-lit room of
     // dressed forms (shopProps 'lingerie' archetype).
-    lingerie: { fascia: "#1c181a", letters: "#f2cfd6", word: "name", content: "shelves", lit: true, goods: "lingerie", face: "script", frame: "#1c181a" }
+    lingerie: { fascia: "#1c181a", letters: "#f2cfd6", word: "name", content: "shelves", lit: true, goods: "lingerie", face: "script", frame: "#1c181a" },
+    // Independent shoe shops (P1 #7): dark espresso board, warm cream serif letters, shoe display shelves (shopProps 'shoes' archetype).
+    shoeShop: { fascia: "#26211e", letters: "#f2eadc", word: "name", content: "shelves", lit: true, goods: "shoes", face: "serif", frame: "#26211e" }
   };
   var INDIE_R2_LOOKS = {
     // Round 2's blind (artifacts/retail-r2, sheets 01-04): the dark front won 4/4, but the name on the glass "reads as
@@ -28200,7 +28203,7 @@ void main() {
     redLight: { fascia: "#2a0a12", letters: "#2a0a12", content: "redGlow", lit: true, tube: "#ff2a3a" },
     doner: { fascia: "#d42a1e", letters: "#ffffff", word: "name", content: "menu", lit: true },
     toko: { fascia: "#f3e7c9", letters: "#7a1f12", word: "name", content: "bainMarie", lit: true },
-    butcher: { fascia: "#b3121b", letters: "#ffffff", word: "SLAGERIJ", content: "meat", lit: true },
+    butcher: { fascia: "#7c2026", letters: "#f6f2ea", word: "SLAGERIJ", content: "meat", lit: true, frame: "#24352d" },
     greengrocer: { fascia: "#2f6b2a", letters: "#ffffff", word: "name", content: "produce", lit: false, awning: "#2f6b2a", pavement: "crates" },
     // Round 6, from open panoramas (scripts/retail-ground/front-photos.ts, data/retail-ground/template-samples.json):
     // Het Groene Paradijs (green awnings, plant tables), Hugo's (green awnings, plant racks), Sevgi bloemhuis (green and
@@ -28223,7 +28226,7 @@ void main() {
     waffle: { fascia: "#ff6fa8", letters: "#ffffff", word: "name", content: "waffles", lit: true },
     pancake: { fascia: "#7a1f12", letters: "#f3e7c9", word: "name", content: "curtains", lit: true, blade: "#c9a227", paneM: 1.2 },
     souvenir: { fascia: "#c4161c", letters: "#ffffff", word: "SOUVENIRS", content: "souvenirs", lit: true, pavement: "racks" },
-    books: { fascia: "#1f2a24", letters: "#d9b765", word: "name", content: "books", lit: true, pavement: "boards" },
+    books: { fascia: "#1e382e", letters: "#f4ede0", word: "name", content: "books", lit: true, frame: "#22362e", pavement: "boards" },
     tobacco: { fascia: "#6e1216", letters: "#ffd200", word: "TABAK LOTTO", content: "placards", lit: true, blade: "#1a3a8f", doorM: 0.8, frame: "#2a2420" },
     phone: { fascia: "#1d1d1b", letters: "#ffdd00", word: "PHONE", content: "stickers", lit: true },
     gelato: { fascia: "#f6b6c8", letters: "#5a2340", word: "GELATO", content: "counter", lit: true },
