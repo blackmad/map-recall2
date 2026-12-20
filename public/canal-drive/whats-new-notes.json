@@ -3,6 +3,74 @@
   "notes": [
     {
       "date": "2026-12-20",
+      "title": "More streets run level under bridges",
+      "text": "At 50 more places across the city the street, cycle path or footpath under a bridge is now clear. Many of them climbed over a hill that isn't there, as on the Henk Sneevlietweg, the Vlaardingenlaan and the Parnassusweg. About 100 places in the city still have something in the way.",
+      "where": [
+        4.83962,
+        52.34545
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-20/under-decks-henk-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-20/under-decks-henk-after.png",
+            "target": [
+              0.35,
+              0.25,
+              0.35,
+              0.45
+            ]
+          },
+          "alt": "The Henk Sneevlietweg's cycle path and road climb over humps",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-20/under-decks-henk-after.png",
+          "alt": "The same street, level",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-20/under-decks-vlaardingenlaan-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-20/under-decks-vlaardingenlaan-after.png",
+            "target": [
+              0.3,
+              0.2,
+              0.4,
+              0.5
+            ]
+          },
+          "alt": "The Vlaardingenlaan's cycle path climbs a hill and ends at the sky",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-20/under-decks-vlaardingenlaan-after.png",
+          "alt": "The same path, level, with the street visible to its end",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-20/under-decks-parnassusweg-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-20/under-decks-parnassusweg-after.png",
+            "target": [
+              0.3,
+              0.2,
+              0.4,
+              0.4
+            ]
+          },
+          "alt": "The Parnassusweg's cycle path rises into a hump under the bridge",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-20/under-decks-parnassusweg-after.png",
+          "alt": "The same path, level",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
       "title": "Names on the shops under De Bogen",
       "text": "The shops in the railway arches on the Haarlemmer Houttuinen now have their names on the glass above the doors, for the 23 shops we know.",
       "where": [

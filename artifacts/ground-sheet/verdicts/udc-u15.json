@@ -1,0 +1,18 @@
+{
+ "pair": "udc-u15",
+ "sheet": "artifacts/ground-sheet/under-decks-city-blind",
+ "n": 7,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the cycle path runs level through under the viaduct in 1; in 2 it climbs a steep mound beside the viaduct",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "a0aecf409d4ab4832d547840d32695bd7936e2bf",
+   "after": "056db7cb2635d88cf4ace8529e6bc12cec5daa9b"
+  }
+ ],
+ "answer": "blind review 2026-12-20, nine under-deck places"
+}

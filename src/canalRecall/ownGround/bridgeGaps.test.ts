@@ -297,3 +297,72 @@ test('joinVoidEnds: two pieces whose void ends meet stand at the higher solid le
   assert.equal(b.voidJoinZ, 4.2);
   assert.equal(c.voidJoinZ, undefined);
 });
+
+test('passesUnder: hysteresis keeps mid-span dips continuous (Sloterdijk OSM444753000, Hasseltweg OSM474659915), extends to joined void ends (Ringweg-Oost OSM7039970/OSM866749025), and reads widened edges', async () => {
+  const { passesUnder, deckLines } = await import('./wayDecks.js');
+  const n = 41, arr = (f: (i: number) => number) => Float64Array.from({ length: n }, (_, i) => f(i));
+  const base = { x: arr(i => i * 2), y: arr(() => 0), s: arr(i => i * 2), h: arr(() => 0), halfWidth: arr(() => 1.5), deck: [4, 76] as [number, number] };
+  // Mid-span AHN dip: deck at z=3, ground at 0.5 at ends of span and rises to 1.6 in the middle (clearance 1.4 m < PASS_CLEAR_M, >= PASS_EXTEND_M).
+  const dipGround = (x: number) => (x < 6 || x > 74 ? 3 : x >= 30 && x <= 50 ? 1.6 : 0.5);
+  assert.deepEqual(passesUnder(base, dipGround, x => x >= 10 && x <= 70, [20, 60]), [[6, 74]], 'mid-span dip stays one continuous under range');
+  // Joined void end at s=0 (voidJoinZ=4, deck[0]=4 before addDeck extends it): under runs all the way to s=0, and widened edges (12 m) detect a street under the edge.
+  const joined = {
+    ...base,
+    voidEnds: [true, false] as [boolean, boolean],
+    voidJoinZ: 4,
+    edges: { left: arr(() => 12), right: arr(() => 12) },
+  };
+  const joinGround = (x: number) => (x > 74 ? 4 : -1);
+  assert.deepEqual(passesUnder(joined, joinGround, (x, y) => x >= 0 && x <= 40 && y > 8, [20]), [[0, 74]], 'extends to joined void end s=0 and samples widened edges');
+  // deckLines uses widened edges when present.
+  const lines = deckLines(joined);
+  assert.equal(lines[1].y[10], 12);
+  assert.equal(lines[2].y[10], -12);
+});
+
+test('ring-road dry-way-deck ground heave regressions: Ringweg-West, Ringweg-Oost, Klimopbrug, Sloterdijk, Hasseltweg', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { gunzipSync } = await import('node:zlib');
+  const { GroundStore, toLocal } = await import('./groundStore.js');
+  const read = async (p: string) => {
+    const b = readFileSync(`public/data/extracts/amsterdam/${p}`);
+    return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b);
+  };
+  const store = new GroundStore(read, { parks: true, roads: true, rails: true });
+  await store.init();
+
+  const checkDecks = async (lng: number, lat: number, expected: readonly { id: string; maxGapM?: number; startAtZero?: boolean }[]) => {
+    const [x, y] = toLocal(lng, lat);
+    const input = await store.cellInput(store.cellAt(x, y), 0);
+    for (const exp of expected) {
+      const d = input.decks.find(dk => dk.profile.id === exp.id);
+      assert.ok(d, `expected deck ${exp.id} near ${lng},${lat}`);
+      assert.ok(d.profile.under && d.profile.under.length > 0, `${exp.id} must have under ranges`);
+      assert.equal(d.profile.underCarry, undefined, `${exp.id} (non-registered dry deck) must not undo under via holeCarry`);
+      if (exp.startAtZero) assert.equal(d.profile.under[0][0], 0, `${exp.id} joined void end must start under at s=0`);
+      if (exp.maxGapM !== undefined) {
+        const covered = d.profile.under.reduce((sum, [a, b]) => sum + (b - a), 0);
+        const span = d.profile.deck[1] - d.profile.deck[0];
+        assert.ok(span - covered <= exp.maxGapM, `${exp.id} uncovered span ${(span - covered).toFixed(1)} m > ${exp.maxGapM} m`);
+      }
+    }
+  };
+
+  // Ringweg-West (4.85585, 52.40615): OSM293658313 spans railway tracks beside OSM75922269.
+  await checkDecks(4.85585, 52.40615, [{ id: 'OSM293658313', maxGapM: 3 }, { id: 'OSM75922269', maxGapM: 3 }]);
+  // Ringweg-Oost (4.97235, 52.36745): joined void-end pair OSM7039970 / OSM866749025.
+  await checkDecks(4.97235, 52.36745, [{ id: 'OSM7039970', maxGapM: 3 }, { id: 'OSM866749025', startAtZero: true, maxGapM: 3 }]);
+  // Klimopbrug (4.92298, 52.39307): OSM459171056 extends to embankment without a 2 m cliff or holeCarry heave.
+  await checkDecks(4.92298, 52.39307, [{ id: 'OSM459171056', maxGapM: 2 }]);
+  // Sloterdijk (4.83880, 52.38770): OSM444753000 stays under across the full viaduct instead of cutting off at s=40.9 m.
+  await checkDecks(4.83880, 52.38770, [{ id: 'OSM282727041', maxGapM: 4 }, { id: 'OSM444753000', maxGapM: 4 }]);
+  // Johan van Hasseltweg over Nieuwe Leeuwarderweg (4.91975, 52.38945): continuous under across all viaduct decks.
+  await checkDecks(4.91975, 52.38945, [
+    { id: 'OSM1320806632' },
+    { id: 'OSM474659913', maxGapM: 2 },
+    { id: 'OSM474659915', maxGapM: 2 },
+    { id: 'OSM604753320', maxGapM: 2 },
+    { id: 'OSM891804674', maxGapM: 2 },
+    { id: 'OSM891804675', startAtZero: true, maxGapM: 2 },
+  ]);
+});

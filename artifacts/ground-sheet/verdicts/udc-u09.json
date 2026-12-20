@@ -1,0 +1,18 @@
+{
+ "pair": "udc-u09",
+ "sheet": "artifacts/ground-sheet/under-decks-city-blind",
+ "n": 5,
+ "outcome": "win",
+ "why": "after closer, both broken",
+ "reason": "the path runs through more level and open in 2, but both have a steep paved mound where the photo shows an open viaduct on columns",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "cbbd574dad3eb02cb4bd2b78772e80bbd4bca1f6",
+   "after": "ae95b42862ca9f98287d76fee4ec2171ff6eb6cb"
+  }
+ ],
+ "answer": "blind review 2026-12-20, nine under-deck places"
+}

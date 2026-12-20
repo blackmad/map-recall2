@@ -1,0 +1,18 @@
+{
+ "pair": "udc-u11",
+ "sheet": "artifacts/ground-sheet/under-decks-city-blind",
+ "n": 6,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the street and cycle path run straight through at street level in 1; in 2 they climb a steep hump that blocks the view",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "9e5dfa0a2629ab1fb2e089884557ec07671fe969",
+   "after": "d8e766e1bb2b407a9396586b83ac2ded9e435881"
+  }
+ ],
+ "answer": "blind review 2026-12-20, nine under-deck places"
+}

@@ -26,6 +26,7 @@
 // the land sampled every FLOOR_SAMPLE_M along it (centre and both top edges) and both its stations raised by the
 // worst deficit, and each toe stands `toeLift` over the highest land along its edge.
 
+import { toLocal } from './gameFrame.js';
 import earcut from 'earcut';
 import { emptyMesh, vertex, vertexNormals, type MeshArrays } from './drape.js';
 import { ABUTMENT_M, levelAt, RAIL_GRADE, type WayLevel } from './railProfile.js';
@@ -74,6 +75,14 @@ export function encodeRail(ways: readonly RailWay[]): number[] {
   return out;
 }
 
+/**
+ * Tracks OSM has as bridges that lie on flat, dry ground at the level of the street they cross: level crossings. As decks
+ * their slab stood 0.6 m over the road. Named, as a deck over a hole AHN filled looks the same in the relief.
+ */
+const NOT_BRIDGES: readonly { name: string; at: Vec2; reach: number }[] = [
+  // Three harbour sidings over the Contactweg: track -1.1 to -0.6 m over their whole 27 m, the road between them the same.
+  { name: 'Contactweg', at: toLocal(4.85547, 52.39771), reach: 30 },
+];
 export function decodeRail(cell: RailCell): RailWay[] {
   const out: RailWay[] = [], w = cell.w;
   for (let i = 0; i + 1 < w.length;) {
@@ -82,7 +91,7 @@ export function decodeRail(cell: RailCell): RailWay[] {
     for (let j = 0; j < n; j++) points.push([w[i + 2 + 2 * j] / 10, w[i + 3 + 2 * j] / 10]);
     i += 2 + 2 * n;
     const kind = KIND_OF[code & 15];
-    if (kind && points.length >= 2) out.push({ kind, bridge: (code & RAIL_BRIDGE) !== 0, service: (code & RAIL_SERVICE) !== 0, points });
+    if (kind && points.length >= 2) out.push({ kind, bridge: (code & RAIL_BRIDGE) !== 0 && !NOT_BRIDGES.some(b => points.every(p => Math.hypot(p[0] - b.at[0], p[1] - b.at[1]) <= b.reach)), service: (code & RAIL_SERVICE) !== 0, points });
   }
   return out;
 }
@@ -478,9 +487,18 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
       } else railIdx.push([]);
       if (onSlab) {
         // A yard of bridge tracks shares one deck: the slab runs on under the bed's yard run (no water between tracks).
-        // A bridge's slab is slabDepth deep; a raised track's reaches down into the ground beside it.
+        // A bridge's slab is slabDepth deep; a raised track's reaches down into the ground beside it, EXCEPT where a
+        // street, water, or lowered under-rail floor lies underneath (e.g. a skew street at a bridge's end: w739107380,
+        // w30768416), where dropping to `input.height` walls off the underpass.
         const sl = at(i, lr == null ? S.slabHalf : lr + RAIL_MERGE.overlap), sr = at(i, -(rr == null ? S.slabHalf : rr + RAIL_MERGE.overlap)), st = t - S.topLift;
-        const open = [sl, sr].filter(p => !input.beforeWall?.(p[0], p[1])), sb = decked(i) ? st - S.slabDepth : Math.min(st - S.slabDepth, ...open.map(p => input.height(p[0], p[1]))) - 0.2;
+        const openAt = (p: Vec2) => {
+          const u = input.under?.(p[0], p[1]);
+          if (u === 'road' || u === 'water' || input.surveyed?.(p[0], p[1])) return true;
+          return !!input.bedLand && input.bedLand(p[0], p[1]) - input.height(p[0], p[1]) > 0.4;
+        };
+        const openSlab = decked(i) || openAt(pts[i]) || openAt(sl) || openAt(sr);
+        // A side with an under-rail wall before it is that wall's to close, not the slab's.
+        const open = [sl, sr].filter(p => !input.beforeWall?.(p[0], p[1])), sb = openSlab ? st - S.slabDepth : Math.min(st - S.slabDepth, ...open.map(p => input.height(p[0], p[1]))) - 0.2;
         if (open.length < 2) onStreetSide.add(i);
         slabIdx.push([
           v(slab, sl[0], sl[1], st, 0, vv, RAIL_COLOURS.slab), v(slab, sl[0], sl[1], sb, 0, vv, RAIL_COLOURS.foot),

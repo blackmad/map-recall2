@@ -167,6 +167,22 @@ windows. Not started; ground work has the week's budget.
 - The Oostertoegang's left kerb has a corner where the real one curves: the drawn edge is the survey's polygon, checked 2026-12-19.
 - After any run of `stage-under-rail.ts`, run `stage-under-rail-walls.ts`: the planner writes the jagged tops again.
 
+## Streets under bridges, the whole city: what is left (2026-12-20)
+
+- `node --import tsx scripts/own-ground/check-under-decks.ts --out=<file>`: 100 of 1,643 crossings blocked (18 motorway, 24 street,
+  22 cycleway, 36 foot; some ways count under two decks). In 51 only the bridge or the tracks are in the way, in 23 only the ground, in 26 both.
+- Road decks drawn too low: Changiweg (5; drawn at 3.0 m, its record says about 6.5), Overschiestraat (9, seven of them the A10's own lanes),
+  Carrascoplein's bus lanes (5), Saskia van Uijlenburgkade (4), Europaboulevard, Parnassusweg. The road-height model is the real fix.
+- Station decks over footpaths: 4.85706,52.33837 (5), Amstel Julianapassage (3), Duivendrecht Stationsplein (3), 4.95497,52.33012 (3),
+  Sloterdijk 4.83697,52.38755 (2; they clip the deck's lowest metre).
+- Low rail or road decks: Wijttenbachstraat (3), Cruquiuskade (3), 4.98191,52.29631 (3), 4.95495,52.40108 (3), Transformatorweg (2).
+- Tussen de Bogen's footway 165287170 runs through the arches themselves. Centraal's busway 143073718 has a 4.9 m hump: its floor
+  needs a wall, and a wall needs a photo.
+- Riders still lifted onto the deck above: busways 1523586521 and 1534027802 at Kranenbergpad, cycleway 408640599 (it really climbs).
+- Looks: the bank beside the Europaboulevard's path (4.8917,52.3367) is steep and spiky; grey still covers part of the Radarweg's cycle
+  path with a jagged edge (4.83588,52.38803).
+- Oostertoegang: the kerb pieces at the traffic island's tip leave small notches with red showing through (270.9,799.9 local).
+
 ## Under rail bridges: what still crosses the rider (2026-12-19)
 
 - `npm run check:under-rail -- --where`: 35 of 125 streets still have something in the rider's way (15 wrong meshes, 9 piers, 11 low decks):

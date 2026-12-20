@@ -1240,12 +1240,14 @@ export class GroundStore {
     // bridgeGaps step 3 (issue #178): bridge ways over land the survey draws as a deck with no road under it.
     // With step 3 off, only the bridge ways over a railway track (wayDecks.ts crossesTrack, lane rails-uncover): `railDecks`.
     const allDry = this.options.dryWayDecks === true, railDry = !allDry && this.options.railDecks !== false && this.options.rails !== false;
+    let dryTracks: Vec2[][] = [];
     if (this.bridgeGapsOn && (allDry || railDry)) {
       // Piece by piece (not the joined chains): a bus station's platform ways chain into one long line that bends.
       const done = new Set(covered), open = new Set(chained.flatMap((w, i) => crossings[i].p || done.has(w.id) ? [] : joined.members.get(w.id) ?? [w.id]).filter(id => !registeredIds.has(id)));
       let rest = ways.filter(w => open.has(w.id)), tracks: Vec2[][] = [];
       if (railDry && rest.length) {
         tracks = (await this.waited(Promise.all(around.map(k => this.railCell(k).catch(() => [] as RailWay[]))), wait)).flat().filter(t => !t.bridge).map(t => t.points);
+        dryTracks = tracks;
         rest = tracks.length ? rest.filter(w => crossesTrack(w.points, tracks)) : [];
       }
       if (rest.length) {
@@ -1276,13 +1278,6 @@ export class GroundStore {
           await pace('waydecks-dry');
         }
         // Only now (the loop above reads the earlier decks' half-widths as their carriageways): the survey sets the width.
-        // Where the survey has ground under the deck's own polygon (a street, its pavement), that ground passes beneath it: it
-        // climbed onto the deck, and a rider under it saw the sky where the street was (station RAI, Ringweg-Zuid 7370137).
-        const streets = crossersFinder(osms.flatMap(o => o?.ways ?? []).filter(w => w.tags.highway && !(w.tags.bridge && w.tags.bridge !== 'no') && !(w.tags.tunnel && w.tags.tunnel !== 'no')), toLocal, groundSlicesOn());
-        for (const p of dry) if (!p.registered) {
-          const under = passesUnder(p, this.deckGround, (x, y) => idx.onDeck(x, y) && idx.onGround(x, y), deckLines(p).flatMap(l => holeCrossStations(l, streets(p.bbox))));
-          if (under.length) p.under = [...(p.under ?? []), ...under].sort((a, b) => a[0] - b[0]);
-        }
         for (const p of dry) if (!p.registered) narrowDryDeck(p);
         // Pieces of one structure whose void ends meet stand level there (DeckProfile.voidJoinZ).
         if (railDry && this.options.voidEnds !== false) joinVoidEnds([...dry], this.deckGround);
@@ -1354,6 +1349,11 @@ export class GroundStore {
         crossLines ??= crossersFinder(osms.flatMap(o => o?.ways ?? []).filter(w => (w.tags.highway || w.tags.railway) && !(w.tags.bridge && w.tags.bridge !== 'no')), toLocal, groundSlicesOn());
         return crossLines(box);
       };
+      let passStreets: ((box: readonly number[]) => Vec2[][]) | null = null;
+      const passCrossersIn = (box: readonly number[]): Vec2[][] => {
+        passStreets ??= crossersFinder(osms.flatMap(o => o?.ways ?? []).filter(w => w.tags.highway && !(w.tags.bridge && w.tags.bridge !== 'no') && !(w.tags.tunnel && w.tags.tunnel !== 'no')), toLocal, groundSlicesOn());
+        return dryTracks.length ? [...passStreets(box), ...dryTracks] : passStreets(box);
+      };
       const stepSurvey = loadSliceOn('ground') && pageFrameBudget() !== null;
       for (const profile of profiles) {
         // A dry way deck's edge also stops halfway to the next dry way deck (the bus station's lanes share one structure:
@@ -1373,6 +1373,13 @@ export class GroundStore {
         } else edges = surveyDeckEdges(profile, onDeck, offDeck, dry.has(profile) ? DRY_EDGE_M : 0, this.options.medianEdges !== false);
         if (edges) { profile.edges = edges; profile.bbox = edgesBox(profile, edges); }
         if (stepSurvey) await pace('waydecks-survey-edges');
+        // Where a dry way deck stands over ground with a crossing street or railway track beneath it, mark those stretches
+        // `under` after surveyDeckEdges and joinVoidEnds so widened edges and joined void ends are included (station RAI,
+        // Ringweg-West/Oost, Klimopbrug, Sloterdijk, Johan van Hasseltweg).
+        if (dry.has(profile) && !profile.registered) {
+          const under = passesUnder(profile, this.deckGround, (x, y) => idx.onDeck(x, y) && idx.onGround(x, y), deckLines(profile).flatMap(l => holeCrossStations(l, passCrossersIn(profile.bbox))));
+          if (under.length) profile.under = [...(profile.under ?? []), ...under].sort((a, b) => a[0] - b[0]);
+        }
         // wayEnds: hole windows where a street crosses under the deck's way-end stretches (wayDecks.ts wayEndWindows).
         // On an overFlat deck (e.g. Haarlemmer Houttuinen 7376117 over BRU0095), the dry way-end stretches are under
         // so h=0 ground polygons (parking, footways, frontage roads) beneath or beside the viaduct stay on the ground
@@ -1396,7 +1403,7 @@ export class GroundStore {
           const ride = endLiftEdges(profile, (x, y) => END_LIFT_CLASSES.has(idx.classAt(x, y) ?? ''), this.deckGround, (x, y) => !!registeredDeckAt(this.registeredDecks, x, y), (x, y) => !!registeredDeckAt(this.railRings, x, y) || profiles.some(q => q !== profile && !!q.registered && stationDistance(q, x, y) <= Math.max(...q.halfWidth)));
           if (ride) { profile.rideEdges = ride; const b = edgesBox(profile, ride); profile.bbox = [Math.min(profile.bbox[0], b[0]), Math.min(profile.bbox[1], b[1]), Math.max(profile.bbox[2], b[2]), Math.max(profile.bbox[3], b[3])]; }
         }
-        if (profile.under && this.options.holeCarried !== false) { const carry = holeCarry(profile.registered && profile.wayEnds ? { ...profile, deck: profile.wayEnds[0] } : profile, (x, y) => idx.onGround(x, y) && !idx.onDeck(x, y), crossersIn(profile.bbox)); if (carry) profile.underCarry = carry; }
+        if (profile.under && (!dry.has(profile) || profile.registered) && this.options.holeCarried !== false) { const carry = holeCarry(profile.registered && profile.wayEnds ? { ...profile, deck: profile.wayEnds[0] } : profile, (x, y) => idx.onGround(x, y) && !idx.onDeck(x, y), crossersIn(profile.bbox)); if (carry) profile.underCarry = carry; }
         await pace('waydecks-survey');
       }
     }
