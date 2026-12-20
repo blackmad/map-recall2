@@ -50,3 +50,26 @@ test('arch unit: the shop\'s name stands on clear glass inside the arch', () => 
   }
   assert.equal([rows[0][1], { ...rows[0][1], name: 'RCLM' }].some(r => archUnitTris(r).some(t => t.layer !== undefined)), false, 'no name or no letter layer, no letters');
 });
+
+test('regression: De Bogen\'s arch shops keep their rooms (David 2026-12-20, "now we\'ve lost interiors")', async () => {
+  const { archRoomTris } = await import('./retailFront.ts');
+  const { archRoomAt } = await import('./archRoomSpots.ts');
+  const { archRoomHead } = await import('./archUnits.ts');
+  for (const [id, r] of rows) {
+    const s = archUnitShape(r), head = archRoomHead(r), room = { template: 'clothes' as const };
+    // With a room the glass is only the lights over it: nothing opaque in the opening under the room's head.
+    const glass = archUnitTris({ ...r, room }).filter(t => t.hex === ARCH_UNIT_HEX.glass);
+    assert.ok(glass.length, `${id}: dark glass over the room`);
+    assert.ok(Math.min(...glass.flatMap(t => t.p.map(p => p[2]))) >= head - 1e-6, `${id}: glass under the room's head`);
+    assert.ok(head > s.spring - 0.5 && head <= ARCH_UNIT.transomM, `${id}: head ${head.toFixed(2)} m`);
+    // The viaduct leaves its dark infill out of this arch, so the room shows.
+    assert.ok(archRoomAt((r.a[0] + r.b[0]) / 2, (r.a[1] + r.b[1]) / 2), `${id}: infill left out`);
+  }
+  // The room itself: behind the glass line, inside the opening and its jambs (a prop may overhang the room's side), up to its head.
+  const tris = archRoomTris({ template: 'clothes' }, 'x', { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: 1 }, -2.5, 2.5, 2.35);
+  const ps = tris.flatMap(t => t.p);
+  assert.ok(tris.length > 20 && Math.max(...ps.map(p => p[1])) <= 0.001 && Math.max(...ps.map(p => Math.abs(p[0]))) <= 2.5 + ARCH_UNIT.jambM && Math.max(...ps.map(p => p[2])) <= 2.35 + 1e-6);
+  // Off: the glass sheet as before and no infill gap.
+  (globalThis as { __canalRecallArchRooms?: boolean }).__canalRecallArchRooms = false;
+  try { assert.equal(archRoomAt((rows[0][1].a[0] + rows[0][1].b[0]) / 2, (rows[0][1].a[1] + rows[0][1].b[1]) / 2), false); } finally { delete (globalThis as { __canalRecallArchRooms?: boolean }).__canalRecallArchRooms; }
+});

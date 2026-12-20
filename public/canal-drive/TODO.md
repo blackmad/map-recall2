@@ -259,8 +259,7 @@ Open: the bike unit "30" on the Ekoplaza pand should letter SHOP 30; row 1217973
 Haarlemmerstraat 110); the Mamas & Tapas row 12163129 draws an empty dark bay; the Zizou kiosk 12243802 draws a blank box;
 Kruidvat's red front runs over the bike unit UNLIMITED (pand 12236159, note e83e959d); grapedistrict reads as a saloon;
 the Mr Meat / Bank Hotel names should fit one window or split cleanly; the two Bloemenweelde pands (12132346, 12111602) use
-two colours; bikes sink into the pavement; uneven bay heights and seams on the Ekoplaza block; see-through bays (census,
-notes 8caeed2e, 75698eb8). Not done for this PR: world-v1 recompile, in-game frames, a What's New screenshot.
+two colours; bikes sink into the pavement; uneven bay heights and seams on the Ekoplaza block. Not done for this PR: world-v1 recompile, in-game frames, a What's New screenshot.
 
 ## Fresher shop tenants (P2, queued by David 2026-12-19)
 
@@ -562,10 +561,8 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
 Feedback of 2026-12-18 evening (34 notes, build fa3b91d; triage `/mnt/project-files/reported-issues/feedback-20261219-triage.md`,
 the shop notes went to the live-retail lane, the bridge and sinking building to the ground lane). Building notes still
 open, each checked again on main 32fb98d6e (in-game frames at the note poses, `scripts/feedback/pose-raycast.mjs`):
-- **See-through slots beside shop bays (75698eb8, 8caeed2e, Haarlemmerdijk; David: "look systemically").** Between
-  L'Origine (Haarlemmerdijk 39, house-spec model spec-0363100012167804) and no. 41 a slot shows the shop room and a pale
-  wall; between Kinki and Sleutelkoning a whole bay is open onto the next street. Both still show on main. A census
-  is needed: shop bays whose room/back is missing, and pui frames narrower than their wall with no pier filling the rest.
+- **75698eb8** (slot beside L'Origine, house-spec spec-0363100012167804) did not reproduce frontally after the see-through
+  fixes; check it at the note's oblique pose.
 - **House-spec fronts on Haarlemmerdijk 13-45:** afa819d5 "weird imposing windows" (tall dark glass on no. 41,
   spec-0363100012177663). The front records do not
   feed `facadeStyle` yet, so the same houses still take postwar facade extras from a grey wall prior (HISTORY 9d56fb6a).

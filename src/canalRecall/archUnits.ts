@@ -14,7 +14,7 @@ import rows from './archUnits.json' with { type: 'json' };
 type V2 = [number, number];
 type V3 = [number, number, number];
 /** A unit's bay: `a`–`b` the opening's width on the viaduct's face (local metres, left to right from the street); the brick runs on `left`/`right` metres to the next bay (null: a row's end beside a passage). `proudM`: how far BAG's front stood out. */
-export interface ArchUnitRow { a: V2; b: V2; left: number | null; right: number | null; proudM: number; /** The shop's name, lettered on the glass over the doors (setInArch, from its POI). */ name?: string; /** The logo layer its letters come from (retailLogos.ts): none, no letters. */ letters?: number }
+export interface ArchUnitRow { a: V2; b: V2; left: number | null; right: number | null; proudM: number; /** The shop's name, lettered on the glass over the doors (setInArch, from its POI). */ name?: string; /** The logo layer its letters come from (retailLogos.ts): none, no letters. */ letters?: number; /** `?archRooms=0` off (archRoom.ts): the shop's room stands behind the glass, so the glass draws as an opening. */ room?: { template: string; word?: string; chain?: string } }
 export interface ArchTri { p: V3[]; hex: string; n: V3; layer?: number; uv?: V2[]; accentHex?: string }
 
 /** A unit front this wide (metres) is one bay of the row. */
@@ -36,6 +36,9 @@ export const ARCH_UNIT = {
 export const ARCH_UNIT_HEX = { brick: '#64362b', ring: '#764639', coping: '#ada696', plinth: '#34302e', glass: '#36434c', frame: '#d5d8d4', kick: '#5b6468', name: '#f6f4ea' } as const;
 
 const ROWS = rows as unknown as Record<string, ArchUnitRow>;
+export { archRoomsOn } from './archRoomSpots.js';
+/** How high an arch shop's room reaches (m over its ground): the transom, or the springing on a low arch. */
+export const archRoomHead = (r: ArchUnitRow): number => { const { spring, rise } = archUnitShape(r); return Math.min(ARCH_UNIT.transomM, spring + rise - 0.3); };
 export const archUnitIds = (): string[] => Object.keys(ROWS);
 export const archUnitOf = (id: string): ArchUnitRow | undefined => ROWS[id];
 
@@ -94,8 +97,17 @@ export function archUnitTris(r: ArchUnitRow): ArchTri[] {
   for (let i = 0; i < A.segments; i++) { const m = (K[i][0] + K[i + 1][0]) / 2, z = (K[i][1] + K[i + 1][1]) / 2 - spring, l = Math.hypot(m, z) || 1; poly([P(K[i][0], G, K[i][1]), P(K[i + 1][0], G, K[i + 1][1]), P(K[i + 1][0], B, K[i + 1][1]), P(K[i][0], B, K[i][1])], N(-m / l, 0, -z / l), H.brick); }
   // Glass to the curve: a fan from the opening's middle, since the mesh fades thin slivers (threeBuildingMesh.ts `thin`).
   const T = A.transomM, xT = half * Math.sqrt(Math.max(0, 1 - ((T - spring) / rise) ** 2));
-  face(-half, half, 0, spring, G, H.glass);
-  for (let i = 0; i < A.segments; i++) poly([P(0, G, spring), P(K[i + 1][0], G, K[i + 1][1]), P(K[i][0], G, K[i][1])], N(0, 1, 0), H.glass);
+  // A shop with its room (retailFront.ts archRoomTris) is seen through the opening up to the transom; the lights over it
+  // stay dark glass, the name on them.
+  if (!r.room) {
+    face(-half, half, 0, spring, G, H.glass);
+    for (let i = 0; i < A.segments; i++) poly([P(0, G, spring), P(K[i + 1][0], G, K[i + 1][1]), P(K[i][0], G, K[i][1])], N(0, 1, 0), H.glass);
+  } else {
+    const h = archRoomHead(r), xh = half * Math.sqrt(Math.max(0, 1 - ((h - spring) / rise) ** 2));
+    if (h < spring) face(-half, half, h, spring, G, H.glass);
+    const top = [[-Math.min(half, xh), Math.max(h, spring)] as V2, ...K.filter(([, z]) => z > h + 1e-3), [Math.min(half, xh), Math.max(h, spring)] as V2];
+    for (let i = 0; i + 1 < top.length; i++) poly([P(0, G, Math.max(h, spring)), P(top[i + 1][0], G, top[i + 1][1]), P(top[i][0], G, top[i][1])], N(0, 1, 0), H.glass);
+  }
   // Plinth (the doors' is their kick plate), frames: the curve's, the transom, the mullions, the doors' stiles.
   const F = G + A.frameM, d = A.doorHalfM, w = A.barM;
   face(-half, -d, -A.footM, A.plinthM, F, H.plinth); face(d, half, -A.footM, A.plinthM, F, H.plinth); face(-d, d, -A.footM, 0.04, F, H.plinth); face(-d, d, 0.04, 0.28, F - 0.01, H.kick);

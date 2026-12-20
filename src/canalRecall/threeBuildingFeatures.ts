@@ -60,7 +60,7 @@ import { SHED_LID_HEX, eavesOf, isGardenShed, ringAreaM2, shedHeightM, shedWallH
 import { asUtilityKiosk, kioskIds, utilityKioskOn } from './utilityKiosk.js';
 import { SegmentGrid } from './streetFronts.js';
 import { annexesOn, annexHostOf } from './look/annexes.js';
-import { archUnitOf, archUnitRing } from './archUnits.js';
+import { archRoomsOn, archUnitOf, archUnitRing } from './archUnits.js';
 import { fromLocal, toLocal } from './ownGround/groundStore.js';
 import { ccwRing, gardenRoomDesign, gardenRoomGlassHex, gardenRoomLidHex, gardenRoomRule, gardenRoomTriangles, glassEdge, mainHouse, nearestStreetPoint, partyWalls, HOUSE_REACH_M, type Neighbour, type Pt } from './gardenRooms.js';
 import { GARDEN_ROOM_TONES } from './look/palette.js';
@@ -724,8 +724,10 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
 function setInArch(building: MeshBuilding, id: string): void {
   const row = archUnitOf(id);
   if (!row) return;
-  const name = building.retailFront?.word, letters = retailLogoLayer();
-  building.archUnit = { ...row, a: fromLocal(...row.a), b: fromLocal(...row.b), ...(name && letters !== null ? { name, letters } : {}) };
+  const f = building.retailFront, name = f?.word, letters = retailLogoLayer();
+  // `?archRooms=0` off (retailFront.ts archRoomTris): the shop's room stands in the arch, an unnamed unit's a plain shop.
+  const word = f?.chain?.word ?? f?.word, room = archRoomsOn() ? { room: { template: f?.template ?? 'clothes', ...(word ? { word } : {}) } } : {};
+  building.archUnit = { ...row, a: fromLocal(...row.a), b: fromLocal(...row.b), ...(name && letters !== null ? { name, letters } : {}), ...room };
   building.polygons = building.polygons.map(poly => poly.map(ring => archUnitRing(row, ring.map(([lng, lat]) => toLocal(lng, lat))).map(([x, y]) => fromLocal(x, y))));
   // The bay is the whole front: no shopfront, sign or facade relief on the box behind it.
   building.shop = false; building.shopfront = false; building.signature = undefined; building.chain = undefined; building.retailFront = undefined;
@@ -843,6 +845,8 @@ const shellRoofed = (plan: RoofPlan) => plan.kind !== 'parapet';
 export type FeatureChunkOptions = { /** Coarse/touch shells get their planned roof, low-poly (shellRoofPlan). */ shellRoofs?: boolean;
   /** F1 (#380): the record-mode chunk (threeBuildingMesh ChunkOptions); absent, byte-identical. */ facadeRecord?: boolean; specFor?: ChunkOptions['specFor'];
   /** `?cellRoomCells` (shopCellRooms.ts): a cellRooms chunk's z20 tile (ChunkOptions.cellTile). */ cellTile?: string };
+/** roomLayout.ts: a feature added to a rooms / cellRooms list only so its neighbours lay out as in their walls chunk. */
+export const ROOM_LAYOUT_ONLY = 'roomLayoutOnly';
 
 /** Lane r24-d (farFronts.ts, `?farFronts=0` off): a coarse-tier building's shopfront in its far form. */
 export function farFront(b: MeshBuilding, mode: 'walls' | 'extras' | 'coarse' | 'shell' | 'rooms' | 'cellRooms', on = farFrontsOn()): MeshBuilding {
@@ -982,7 +986,8 @@ export function buildFeatureChunk(features: readonly Feature[], look: BuildingLo
   const builtWalls = complexOverrides?.size ? builtRaw.map(b => { const ov = complexOverrides.get(b.id); return ov ? { ...b, wallHex: ov.wallHex, ...(ov.wallRun ? { wallRun: ov.wallRun } : {}) } : b; }) : builtRaw;
   // `shopHost` (groundFloor/unitClear.ts): a unit naming the business a pand nearby draws as its own row is that pand's.
   const built = shopHostOn() && !hostPuiOn() && builtWalls.some(b => (b.retailFront?.units?.length ?? 0) > 1) ? withoutRowedUnits(builtWalls, [...marked, ...contextFeatures]) : builtWalls;
-  const chunk = buildChunk(built.flatMap(b => b.setbackCrown ? withSetbackCrown(b, look) : [b]).map(b => farFront(b, mode)), ORIGIN, mode === 'coarse' ? 'walls' : mode, streets, contextFeatures.map(f=>{const roofed=(mode==='coarse'||mode==='shell')&&!!chunkOptions.shellRoofs&&!f.properties.gardenShed&&!f.properties.kitRoof;const b=meshBuildingFor(f,look,(mode==='coarse'||mode==='shell')&&!roofed);if(b){const binding=surveyedEnvelopes.get(b.id),g=f.geometry as {type?:string;coordinates?:number[][][]};if(binding&&typeof f.properties.rowSeries!=='string'&&binding.nativeParentId===b.id&&g.type==='Polygon'&&binding.installedFootprintFingerprint===envelopeFootprintFingerprint(g as {type:'Polygon';coordinates:number[][][]})&&binding.nativeMetadata.aggregateHeightM===Number(f.properties.height)&&binding.nativeMetadata.constructionYear===Number(f.properties.constructionYear)&&binding.meshOrigin.lng===ORIGIN.lng&&binding.meshOrigin.lat===ORIGIN.lat)b.surveyedEnvelope=binding;}if(b&&(mode==='coarse'||mode==='shell')&&!(roofed&&b.roof&&shellRoofed(b.roof.plan))){b.heightM=f.properties.kitRoof?wallTopHeightM(f.properties):Number(f.properties.height)||b.heightM;b.roof=undefined;}return b;}).filter((b):b is MeshBuilding=>!!b), hostOpenings, chunkOptions.facadeRecord ? { facadeRecord: true, ...(chunkOptions.specFor ? { specFor: chunkOptions.specFor } : {}) } : chunkOptions.cellTile ? { cellTile: chunkOptions.cellTile } : {});
+  const layoutOnly = new Set(mode === 'rooms' || mode === 'cellRooms' ? features.filter(f => f.properties[ROOM_LAYOUT_ONLY] === true).map(f => String(f.properties.id)) : []);
+  const chunk = buildChunk(built.flatMap(b => b.setbackCrown ? withSetbackCrown(b, look) : [b]).map(b => farFront(b, mode)), ORIGIN, mode === 'coarse' ? 'walls' : mode, streets, contextFeatures.map(f=>{const roofed=(mode==='coarse'||mode==='shell')&&!!chunkOptions.shellRoofs&&!f.properties.gardenShed&&!f.properties.kitRoof;const b=meshBuildingFor(f,look,(mode==='coarse'||mode==='shell')&&!roofed);if(b){const binding=surveyedEnvelopes.get(b.id),g=f.geometry as {type?:string;coordinates?:number[][][]};if(binding&&typeof f.properties.rowSeries!=='string'&&binding.nativeParentId===b.id&&g.type==='Polygon'&&binding.installedFootprintFingerprint===envelopeFootprintFingerprint(g as {type:'Polygon';coordinates:number[][][]})&&binding.nativeMetadata.aggregateHeightM===Number(f.properties.height)&&binding.nativeMetadata.constructionYear===Number(f.properties.constructionYear)&&binding.meshOrigin.lng===ORIGIN.lng&&binding.meshOrigin.lat===ORIGIN.lat)b.surveyedEnvelope=binding;}if(b&&(mode==='coarse'||mode==='shell')&&!(roofed&&b.roof&&shellRoofed(b.roof.plan))){b.heightM=f.properties.kitRoof?wallTopHeightM(f.properties):Number(f.properties.height)||b.heightM;b.roof=undefined;}return b;}).filter((b):b is MeshBuilding=>!!b), hostOpenings, chunkOptions.facadeRecord ? { facadeRecord: true, ...(chunkOptions.specFor ? { specFor: chunkOptions.specFor } : {}) } : chunkOptions.cellTile || layoutOnly.size ? { ...(chunkOptions.cellTile ? { cellTile: chunkOptions.cellTile } : {}), ...(layoutOnly.size ? { layoutOnly } : {}) } : {});
   // F1 record mode: allotment houses are appended in the legacy layout only (no record arrays for them yet).
   if (!garden.length || mode === 'extras' || mode === 'rooms' || mode === 'cellRooms' || chunk.record) return chunk;
   const flatLayer = (BAY_LAYER_COUNT) + 3;

@@ -21,6 +21,22 @@
 - **Huis Van Brienen (#505):** added `huis-van-brienen.glb` and manual catalogue/builder entry (`Herengracht 284`, `NL.IMBAG.Pand.0363100012176740`).
 - **Westerdok drawbridge gap (#509):** closed the deck-to-abutment and side-corner gap at Westerdok drawbridge (`BRU0317`) in `groundCell.ts`, `roadSurfaces.ts`, and `water.ts` with regression coverage in `deckTops.test.ts`.
 - **Derived outputs & recompile note:** regenerated LOD1/LOD2 models, `covers.json`, `window-sticker-baseline.json`, buurt pages, `content-stats.json`, and stale browser bundles (`landmark-gallery`, `signature-placement`, `own-ground-worker`). Run `npm run world:compile` to publish the ground cell update into pre-built `public/canal-drive/world/*` cells.
+## Rooms line up with their windows; De Bogen's arch shops get their rooms back (2026-12-20)
+
+- **Room layout** (`src/canalRecall/roomLayout.ts`, `?roomLayout=0` off). A store's ground cells are laid out from the
+  row it stands in, and the walls chunk and the rooms / cell-rooms chunks held different rows, so a cut could wait on a
+  room no chunk built (Kinki, Haarlemmerdijk: the room backstop showed an empty shop). Each room list now carries its
+  members' row neighbours (3 rings of touching footprints from the walls chunk's own list) as layout-only features: they
+  shape the cells and draw nothing (`ROOM_LAYOUT_ONLY`, no range). Haarlemmerdijk tile census: 381 more samples hit a
+  room, 0 open. Kinki shows its salon.
+- **De Bogen arch rooms** (`archRoomSpots.ts` + `retailFront.ts archRoomTris`, `?archRooms=0` off). PR 458 fitted the
+  arch shops into their arches as an opaque glass face, and `setInArch` drops the storefront, so the rooms went (David:
+  "now we've lost interiors"). Each arch now draws the shop's room (its template's theme and furnishing, as a shop bay's)
+  in the walls chunk with the bay, from the glass back 2.4 m and up to the transom (`archRoomHead`); the glass is only the
+  lights over it, the name on them; the unit box's front wall is cut over the opening. Gotcha: the viaduct mesher
+  (`ownGround/railBridge.ts`) drew a dark infill 0.55 m inside every land arch, in front of the room, so the first frames
+  looked unchanged; it now leaves that infill out where an arch shop stands (`archRoomAt`). A worker reads `?archRooms=0`
+  from its own URL, so the flag does not reach it from the page: before frames came from the previous bundles.
 
 ## Integration batch: storefronts, fresher tenants, station underpasses, ferry handover, `?groundSettle=1` (2026-12-20)
 
@@ -30,6 +46,21 @@
 - **Ground patchiness trial (#490):** added `?groundSettle=1` behind a default-off trial flag (byte-identical when off) to settle green/grey ground patchiness independently of `?levels=1`.
 - **Smooth ferry-to-bike landing handover (#489):** added camera glide, roll-off speed, HUD fade, and re-board guard (`src/canalRecall/ferry/handover.ts`) wired into `presentationRuntime.ts` and `camera.js`.
 - **Recompile note:** rebuilt all browser bundles atomically; run `npm run world:compile` to publish the storefront and ground cell updates into pre-built world cells.
+
+## No more see-through shop bays (2026-12-20)
+
+- 8caeed2e (Haarlemmerdijk, between Kinki and Sleutelkoning, pand 0363100012167796): a whole bay showed the next street.
+  A store's cell glass is cut out of the wall in the walls chunk and hidden while that tile's cell-rooms chunk draws, but
+  the two chunks are built from different feature sets, so the ground storey's cells were laid out differently in each:
+  the walls chunk cut a cell at 9.7-11.7 m that the cell-rooms chunk never built. Pinned offline by replaying the
+  captured worker jobs (the gap appears only with the near tile's 637 features beside the cell tile's 8).
+- `roomBackstop` (retailFront.ts, `?roomBackstop=0` off): every cut that waits on a room (template room bays and cell
+  panes) keeps an open box in the walls chunk, ROOM_BACKSTOP_GAP_M outside the room's shell: back, sides the shell does
+  not join, ceiling and floor, in the shop's own room colours, so a room that arrives covers it and a missing one reads as
+  an empty bit of the same shop. Census of the Haarlemmerdijk near tile (every hidden pane sampled every ~0.3 m, rays in):
+  0.4 % open before (all the Kinki pand), 0 after. roomBackstop.test.ts; shopGlass byte-identity takes the flag off.
+- Not fixed: the layouts still differ, so that cell shows the empty shop instead of the salon's chairs. 75698eb8
+  (L'Origine) did not reproduce frontally; its slot is likely a gap between two house-spec models at an angle.
 
 ## Streets under bridges, the whole city (2026-12-20)
 

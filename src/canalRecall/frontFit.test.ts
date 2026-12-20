@@ -130,6 +130,11 @@ test('paneGlass: a room bay in the walls tier shows glass (no flat goods or para
   const on = walls(true), off = walls(false);
   assert.ok(off.some(t => t.tag === 'pane' && t.layer !== undefined), 'before: a flat picture on the pane');
   assert.ok(!on.some(t => t.tag === 'pane' && t.layer !== undefined), 'after: glass only');
-  assert.ok(on.some(t => !t.tag && t.hex === '#1c1a18' && t.p.every(q => q[1] > 2)), 'the dark back behind the room space');
+  // The back behind the room space: the room backstop in the shop's own room colours (roomBackstop, see-through bays
+  // 8caeed2e), or with `?roomBackstop=0` the old dark panel.
+  assert.ok(on.some(t => !t.tag && t.p.every(q => q[1] > 2)), 'a back behind the room space');
+  (g as { __canalRecallRoomBackstop?: boolean }).__canalRecallRoomBackstop = false;
+  assert.ok(walls(true).some(t => !t.tag && t.hex === '#1c1a18' && t.p.every(q => q[1] > 2)), 'the dark back behind the room space (backstop off)');
+  delete (g as { __canalRecallRoomBackstop?: boolean }).__canalRecallRoomBackstop;
   delete g.__canalRecallShop3dInteriors; delete g.__canalRecallPaneGlass;
 });

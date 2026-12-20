@@ -3,6 +3,28 @@
   "notes": [
     {
       "date": "2026-12-20",
+      "title": "De Bogen's arch shops have their rooms back",
+      "text": "The shops in the railway arches at De Bogen showed only dark glass after they were fitted into their arches. Each one now has its room behind the glass again, furnished for what it sells, with its name still on the glass above.",
+      "where": [4.887223, 52.383691],
+      "images": [
+        {"src": "whats-new/2026-12-20/de-bogen-rooms-before.jpg",
+         "guard": { "target": [0.32, 0.38, 0.37, 0.24] }, "alt": "De Bogen: arch shops with dark glass and nothing behind it", "caption": "Before"},
+        {"src": "whats-new/2026-12-20/de-bogen-rooms-after.jpg", "alt": "De Bogen: the same arch shops with rooms, desks and shelves behind the glass", "caption": "After"}
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "No more see-through shop windows",
+      "text": "Some shop windows opened straight through the building onto the next street, like the one between Kinki and Sleutelkoning on the Haarlemmerdijk. Every shop window now has a room behind it, in that shop's own colours, even before its furniture has loaded, and the rooms now line up with their windows, so Kinki's salon fills the gap.",
+      "where": [4.888599, 52.381791],
+      "images": [
+        {"src": "whats-new/2026-12-20/see-through-bay-before.jpg",
+        "guard": { "after": "whats-new/2026-12-20/see-through-bay-salon.jpg", "target": [0.42, 0.34, 0.11, 0.21] }, "alt": "Haarlemmerdijk: between Kinki and Sleutelkoning a shop window shows the next street through the building", "caption": "Before"},
+        {"src": "whats-new/2026-12-20/see-through-bay-salon.jpg", "alt": "Haarlemmerdijk: the same window now shows Kinki's salon chairs and mirrors", "caption": "After"}
+      ]
+    },
+    {
+      "date": "2026-12-20",
       "title": "More streets run level under bridges",
       "text": "At 50 more places across the city the street, cycle path or footpath under a bridge is now clear. Many of them climbed over a hill that isn't there, as on the Henk Sneevlietweg, the Vlaardingenlaan and the Parnassusweg. About 100 places in the city still have something in the way.",
       "where": [
