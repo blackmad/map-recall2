@@ -330,8 +330,8 @@
   "noCell": 0,
   "geometryChangedByDecorator": 0,
   "styledChanged": 350145,
-  "pipelineMs": 22778,
-  "roofMs": 25,
+  "pipelineMs": 22152,
+  "roofMs": 24,
   "hiddenIds": 6358,
   "hiddenPlaced": 6182,
   "against": {
@@ -402,8 +402,8 @@
         "gz": 28363
       },
       "SHEL": {
-        "raw": 303039312,
-        "gz": 93172520
+        "raw": 304219886,
+        "gz": 93238508
       },
       "SHL1": {
         "raw": 6619881,
@@ -416,16 +416,16 @@
     "cells": 604,
     "beyondReach": 40,
     "reachKm": 5,
-    "coarseTriangles": 13044750,
+    "coarseTriangles": 13081704,
     "farPrisms": 271036,
-    "bakeMs": 5542,
-    "farMs": 28943,
+    "bakeMs": 6341,
+    "farMs": 26739,
     "shelGzMedian": 47168,
     "shelGzMax": 2797432,
-    "shelGzTotal": 93181957,
+    "shelGzTotal": 93247951,
     "farGzMedian": 2141,
     "farGzMax": 70670,
     "farGzTotal": 4618362
   },
-  "ms": 816621
+  "ms": 731648
 }
