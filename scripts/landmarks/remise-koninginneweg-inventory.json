@@ -38,7 +38,8 @@
           "description": "Illuminated white TRAINMORE fascia sign above SE carriage door and dark projecting blade sign left of central carriage door",
           "approxSizeM": [2.2, 0.45],
           "seenIn": "recording_2025-07-30_11-08-35_00585",
-          "plan": "modelled"
+          "plan": "simplified",
+          "how": "Modeled as clean pale architectural fascia plaque and dark projecting blade sign housing without pixel-painted lettering (START-HERE §4 signage rule)"
         }
       ]
     },
@@ -137,7 +138,8 @@
           "description": "Three tall semicircular brick-and-stone voussoir relieving arches with sculpted tympanum cartouche reliefs over the main first-floor cross-windows, plus sculpted stone corbel pilaster and wrought-iron wall anchor between the right twin arches",
           "approxSizeM": [16.3, 3.0],
           "seenIn": "recording_2025-07-30_11-08-35_00098",
-          "plan": "modelled"
+          "plan": "simplified",
+          "how": "Continuous 20-segment brick-and-stone voussoir arch rings seated on sandstone imposts over recessed tympana, with carved foliate scrollwork simplified to central stone medallion and flanking scroll bars"
         },
         {
           "id": "nw-ground-entrances",

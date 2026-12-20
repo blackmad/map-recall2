@@ -178,9 +178,10 @@ export function buildRemiseKoninginneweg(_w: number, _d: number, b: BuildingTool
     const yBot = y0 + pad;
     const yTop = y1 - pad;
 
-    // Outer frame rails inside reveal (front at +0.025 m so host wall o=0 always beats back face; 0 buried/poke)
-    slab(f, t - wIn / 2 + fw / 2, yBot, fw, hIn, 0.06, fc, oFront, 0.10);
-    slab(f, t + wIn / 2 - fw / 2, yBot, fw, hIn, 0.06, fc, oFront, 0.10);
+    // Outer frame rails inside reveal (for round-arched heads, jambs stop at arch springing y1 - w/2)
+    const jambH = opts.archHead ? Math.max(0.2, hIn - wIn / 2) : hIn;
+    slab(f, t - wIn / 2 + fw / 2, yBot, fw, jambH, 0.06, fc, oFront, 0.10);
+    slab(f, t + wIn / 2 - fw / 2, yBot, fw, jambH, 0.06, fc, oFront, 0.10);
     if (!opts.archHead) {
       slab(f, t, yTop - fw, wIn - 0.01, fw, 0.06, fc, oFront, 0.10);
     }
@@ -235,44 +236,61 @@ export function buildRemiseKoninginneweg(_w: number, _d: number, b: BuildingTool
     }
   };
 
-  /** Tall semicircular Neo-Renaissance relieving arch with alternating brick/stone voussoirs and sculpted tympanum relief. */
+  /** Tall semicircular Neo-Renaissance relieving arch seated on sandstone imposts at ySpring (continuous voussoir ring + recessed tympanum + sculpted medallion). */
   const neoRenArch = (f: Frame, t: number, ySpring: number, radius: number) => {
-    const segs = 13;
-    const bandH = 0.26;
+    const segs = 20;
+    const bandH = 0.28;
     const innerR = radius;
     const outerR = radius + bandH;
-    // Recessed tympanum fill + sculpted stone cartouche medallion
+    // Sandstone impost blocks at left & right springing points + horizontal sandstone chord lintel across ySpring
+    slab(f, t - innerR - bandH * 0.55, ySpring - 0.14, bandH * 1.35, 0.20, 0.15, 'stone', 0, 0.06);
+    slab(f, t + innerR + bandH * 0.55, ySpring - 0.14, bandH * 1.35, 0.20, 0.15, 'stone', 0, 0.06);
+    slab(f, t, ySpring - 0.02, innerR * 2 + 0.12, 0.14, 0.10, 'stone', 0, 0.06);
+
+    // Recessed semicircular brick tympanum fill (continuous fan at out = +0.05 m, behind the outer ring at +0.10..+0.14 m)
+    for (let i = 0; i < segs; i++) {
+      const a0 = (Math.PI * i) / segs;
+      const a1 = (Math.PI * (i + 1)) / segs;
+      const pC = W3(f, t, ySpring + 0.08, 0.05);
+      const p0 = W3(f, t - Math.cos(a0) * (innerR - 0.02), ySpring + Math.sin(a0) * (innerR - 0.02), 0.05);
+      const p1 = W3(f, t - Math.cos(a1) * (innerR - 0.02), ySpring + Math.sin(a1) * (innerR - 0.02), 0.05);
+      pushTri('brick', pC, p1, p0);
+    }
+
+    // Continuous outer voussoir ring (20 overlapping wedge segments -> ZERO radial gaps!)
     for (let i = 0; i < segs; i++) {
       const a0 = (Math.PI * i) / segs;
       const a1 = (Math.PI * (i + 1)) / segs;
       const am = (a0 + a1) / 2;
-      const isStone = i === 0 || i === segs - 1 || i === Math.floor(segs / 2) || i === 3 || i === segs - 4;
-      const col: Colour = isStone ? 'stone' : 'red';
+      const isKey = i === 9 || i === 10;
+      const isBand = i === 0 || i === 1 || i === segs - 1 || i === segs - 2 || i === 5 || i === segs - 6;
+      const col: Colour = isKey || isBand ? 'stone' : 'red';
       const rMid = (innerR + outerR) / 2;
       const cx = t - Math.cos(am) * rMid;
       const cy = ySpring + Math.sin(am) * rMid;
-      const arcW = (Math.PI * rMid) / segs + 0.03;
-      const thick = isStone ? 0.13 : 0.09;
-      const g = new T.BoxGeometry(arcW, bandH + (isStone ? 0.06 : 0), thick + 0.06)
+      const arcW = (Math.PI * outerR) / segs + 0.045;
+      const thick = isKey ? 0.15 : isBand ? 0.13 : 0.10;
+      const g = new T.BoxGeometry(arcW, bandH + (isKey ? 0.08 : 0.02), thick + 0.06)
         .translate(0, 0, (thick + 0.06) / 2 - 0.06);
       g.rotateZ(am - Math.PI / 2);
       add(place(g, f, cx, cy, 0), col);
     }
-    // Inner stone archivolt ring
-    for (let i = 0; i < 9; i++) {
-      const am = (Math.PI * (i + 0.5)) / 9;
-      const cx = t - Math.cos(am) * (innerR - 0.05);
-      const cy = ySpring + Math.sin(am) * (innerR - 0.05);
-      const g = new T.BoxGeometry((Math.PI * innerR) / 9 + 0.02, 0.10, 0.12).translate(0, 0, 0.01);
+    // Continuous inner stone archivolt ring (16 overlapping segments)
+    for (let i = 0; i < 16; i++) {
+      const am = (Math.PI * (i + 0.5)) / 16;
+      const cx = t - Math.cos(am) * (innerR - 0.04);
+      const cy = ySpring + Math.sin(am) * (innerR - 0.04);
+      const arcW = (Math.PI * innerR) / 16 + 0.04;
+      const g = new T.BoxGeometry(arcW, 0.10, 0.11).translate(0, 0, 0.025);
       g.rotateZ(am - Math.PI / 2);
       add(place(g, f, cx, cy, 0), 'stone');
     }
-    // Sculpted tympanum scrollwork cartouche relief
+    // Sculpted tympanum scrollwork cartouche medallion cleanly mounted on tympanum
     const rMed = Math.min(0.28, radius * 0.30);
     const med = new T.CylinderGeometry(rMed, rMed, 0.12, 12).rotateX(Math.PI / 2);
-    add(place(med, f, t, ySpring + radius * 0.44, 0.04), 'stone');
-    slab(f, t - rMed * 1.45, ySpring + radius * 0.34, rMed * 1.1, 0.14, 0.09, 'stone', 0, 0.05);
-    slab(f, t + rMed * 1.45, ySpring + radius * 0.34, rMed * 1.1, 0.14, 0.09, 'stone', 0, 0.05);
+    add(place(med, f, t, ySpring + radius * 0.48, 0.08), 'stone');
+    slab(f, t - rMed * 1.45, ySpring + radius * 0.38, rMed * 1.15, 0.14, 0.11, 'stone', 0, 0.04);
+    slab(f, t + rMed * 1.45, ySpring + radius * 0.38, rMed * 1.15, 0.14, 0.11, 'stone', 0, 0.04);
   };
 
   /** Yellow-ochre & terracotta-red checkerboard Neo-Renaissance frieze band between projecting stone string courses. */
@@ -312,11 +330,19 @@ export function buildRemiseKoninginneweg(_w: number, _d: number, b: BuildingTool
     }
   };
 
-  /** Stone ball finial on a square plinth (anchored into pier/step). */
-  const ballFinial = (f: Frame, t: number, yBase: number, r = 0.16, out = -0.02) => {
-    slab(f, t, yBase - 0.06, r * 2.1, 0.14, r * 2.1, 'stone', out - r * 1.05, 0);
-    const s = new T.SphereGeometry(r, 10, 8);
-    add(place(s, f, t, yBase + 0.08 + r * 0.85, out), 'stone');
+  /** Stone ball/urn pinnacle finial on a taller moulded plinth (anchored into pier/step). */
+  const ballFinial = (f: Frame, t: number, yBase: number, r = 0.16, out = -0.02, tall = false) => {
+    const plinthH = tall ? 0.28 : 0.16;
+    slab(f, t, yBase - 0.06, r * 2.1, plinthH, r * 2.1, 'stone', out - r * 1.05, 0);
+    if (tall) {
+      const neck = new T.CylinderGeometry(r * 0.55, r * 0.85, 0.24, 8);
+      add(place(neck, f, t, yBase + plinthH + 0.05, out), 'stone');
+      const s = new T.SphereGeometry(r * 1.05, 10, 8);
+      add(place(s, f, t, yBase + plinthH + 0.18 + r * 0.85, out), 'stone');
+    } else {
+      const s = new T.SphereGeometry(r, 10, 8);
+      add(place(s, f, t, yBase + plinthH - 0.04 + r * 0.85, out), 'stone');
+    }
   };
 
   /** Pitched gable roof prism running along v from v0 to v1, spanning u0..u1, eaves yEave, ridge yRidge at uRidge. */
@@ -446,12 +472,12 @@ export function buildRemiseKoninginneweg(_w: number, _d: number, b: BuildingTool
   }
   // Checkerboard frieze between ground & 1st floor
   checkerboardFrieze(fNW_NE, 0, fNW_NE.len, 4.30, 4.72);
-  // Relieving arches
+  // Relieving arches seated directly on sandstone imposts at y = 7.55 m
   segmentalArch(fNW_NE, 1.55, 3.22, 1.32, 0.22);
   segmentalArch(fNW_NE, 7.89, 3.22, 1.32, 0.22);
   segmentalArch(fNW_NE, 1.55, 7.62, 1.28, 0.24);
   segmentalArch(fNW_NE, 7.89, 7.62, 1.28, 0.24);
-  neoRenArch(fNW_NE, 4.72, 7.62, 0.96);
+  neoRenArch(fNW_NE, 4.72, 7.55, 0.92);
   // Top eaves cornice
   slab(fNW_NE, fNW_NE.len / 2, yFrontEave - 0.22, fNW_NE.len + 0.16, 0.24, 0.22, 'stone');
   // Illuminated white TRAINMORE sign above central entrance (4 cm below frieze string course -> zero overlap)
@@ -530,9 +556,9 @@ export function buildRemiseKoninginneweg(_w: number, _d: number, b: BuildingTool
   }
   // Checkerboard frieze continuing across SW wing
   checkerboardFrieze(fNW_SW, 0, fNW_SW.len, 4.30, 4.72);
-  // Twin tall Neo-Renaissance relieving arches + central sculpted corbel & wrought-iron wall anchor
-  neoRenArch(fNW_SW, 1.78, 7.62, 0.98);
-  neoRenArch(fNW_SW, 5.07, 7.62, 0.98);
+  // Twin tall Neo-Renaissance relieving arches seated directly on sandstone imposts at y = 7.55 m
+  neoRenArch(fNW_SW, 1.78, 7.55, 0.94);
+  neoRenArch(fNW_SW, 5.07, 7.55, 0.94);
   // Central sculpted stone pilaster corbel between twin arches
   slab(fNW_SW, 3.425, 5.85, 0.42, 1.75, 0.16, 'stone');
   slab(fNW_SW, 3.425, 7.55, 0.58, 0.24, 0.22, 'stone');
@@ -547,7 +573,7 @@ export function buildRemiseKoninginneweg(_w: number, _d: number, b: BuildingTool
   for (const [sy, sw] of [[9.45, 5.40], [10.45, 4.08], [11.45, 2.76], [12.45, 1.44]] as [number, number][]) {
     slab(fNW_SW, gableCenter, sy - 0.12, sw + 0.16, 0.14, 0.14, 'stone');
   }
-  // Stepped gable copings & symmetric ball finials on every step + apex scroll pediment
+  // Stepped gable copings & taller symmetric corner step pinnacles on every step
   const steps: [number, number, number][] = [
     [3.00, 9.45, 0.62],
     [2.38, 10.45, 0.72],
@@ -557,14 +583,27 @@ export function buildRemiseKoninginneweg(_w: number, _d: number, b: BuildingTool
   for (const [d, sy, sw] of steps) {
     for (const sgn of [-1, 1]) {
       const st = gableCenter + sgn * d;
-      slab(fNW_SW, st, sy - 0.04, sw, 0.14, 0.36, 'stone', -0.18, 0);
-      ballFinial(fNW_SW, st, sy + 0.10, 0.12, 0.0);
+      slab(fNW_SW, st, sy - 0.04, sw, 0.16, 0.38, 'stone', -0.18, 0);
+      ballFinial(fNW_SW, st, sy + 0.12, 0.14, 0.0, true);
     }
   }
-  // Apex pediment cap + crown finial at 13.30..13.85 m
-  slab(fNW_SW, gableCenter, 13.26, 1.52, 0.18, 0.38, 'stone', -0.18, 0);
-  const apexCap = new T.ConeGeometry(0.32, 0.52, 4).rotateY(Math.PI / 4);
-  add(place(apexCap, fNW_SW, gableCenter, 13.66, 0.0), 'stone');
+  // Raised Neo-Renaissance sculpted pediment/aedicule crown (y = 13.28..14.78 m, matching w04-337 50% overlay!)
+  slab(fNW_SW, gableCenter, 13.28, 1.62, 0.18, 0.42, 'stone', -0.20, 0);
+  slab(fNW_SW, gableCenter, 13.46, 1.18, 0.68, 0.38, 'brick', -0.18, 0);
+  // Scrolled side volutes flanking the top aedicule
+  for (const sgn of [-1, 1]) {
+    slab(fNW_SW, gableCenter + sgn * 0.72, 13.46, 0.30, 0.46, 0.34, 'stone', -0.16, 0);
+    const vol = new T.CylinderGeometry(0.16, 0.16, 0.32, 10).rotateX(Math.PI / 2);
+    add(place(vol, fNW_SW, gableCenter + sgn * 0.80, 13.66, -0.02), 'stone');
+  }
+  // Moulded triangular/scrolled pediment cornice + central medallion + tall sculpted apex finial (14.78 m)
+  slab(fNW_SW, gableCenter, 14.12, 1.38, 0.18, 0.46, 'stone', -0.22, 0);
+  const topMed = new T.CylinderGeometry(0.22, 0.22, 0.12, 12).rotateX(Math.PI / 2);
+  add(place(topMed, fNW_SW, gableCenter, 13.80, 0.18), 'stone');
+  const apexBase = new T.CylinderGeometry(0.26, 0.38, 0.28, 8);
+  add(place(apexBase, fNW_SW, gableCenter, 14.38, 0.0), 'stone');
+  const apexCap = new T.ConeGeometry(0.24, 0.46, 6).rotateY(Math.PI / 6);
+  add(place(apexCap, fNW_SW, gableCenter, 14.62, 0.0), 'stone');
 
   // Steep dark charcoal pantile saddle roof behind the SW stepped gable (matches 3DBAG Roof#102/#103 ridge=12.91 m)
   pitchedRoof(-16.29, -9.44, -12.86, 28.00, 43.35, 8.40, 12.91, 'slate', 0.12, 0.06);
@@ -776,14 +815,19 @@ export function buildRemiseKoninginneweg(_w: number, _d: number, b: BuildingTool
 
   // 6c. Front Pavilion SW Side Wall, Arched Stair Porch & Turret Wing (v in [33.64, 43.54])
   // Rear corner turret wing (u in [-19.15, -16.29], v in [33.64, 36.94], y in [0, 8.55])
+  // Paired round-arched upper windows + paired ground window (matching w02-245.thumb.jpg!)
   const fSW_Wing = makeFrame(P2(-19.15, 36.94), P2(-19.15, 33.64)); // len 3.30 m
   const swWingOpenings: CutSpec[] = [
     {t: 1.65, y0: 2.00, y1: 3.35, w: 1.45},
-    {t: 1.65, y0: 5.35, y1: 7.40, w: 1.35},
+    {t: 1.05, y0: 5.40, y1: 7.35, w: 0.72, arch: 0.5},
+    {t: 2.25, y0: 5.40, y1: 7.35, w: 0.72, arch: 0.5},
   ];
   solidCutWall(fSW_Wing, 0, 8.55, swWingOpenings, 'brick', 0.22);
   setInWindow(fSW_Wing, 1.65, 2.00, 3.35, 1.45, 2, 1, {sillCol: 'stone', lintelCol: 'stone', reveal: 0.22});
-  setInWindow(fSW_Wing, 1.65, 5.35, 7.40, 1.35, 2, 2, {sillCol: 'stone', lintelCol: 'stone', reveal: 0.22});
+  setInWindow(fSW_Wing, 1.05, 5.40, 7.35, 0.72, 1, 2, {sillCol: 'stone', archHead: true, reveal: 0.22});
+  setInWindow(fSW_Wing, 2.25, 5.40, 7.35, 0.72, 1, 2, {sillCol: 'stone', archHead: true, reveal: 0.22});
+  segmentalArch(fSW_Wing, 1.05, 7.32, 0.72, 0.20);
+  segmentalArch(fSW_Wing, 2.25, 7.32, 0.72, 0.20);
   checkerboardFrieze(fSW_Wing, 0, fSW_Wing.len, 4.30, 4.72);
   segmentalArch(fSW_Wing, 1.65, 3.40, 1.45, 0.24);
   slab(fSW_Wing, fSW_Wing.len / 2, 8.35, fSW_Wing.len + 0.14, 0.22, 0.18, 'stone');
@@ -827,9 +871,15 @@ export function buildRemiseKoninginneweg(_w: number, _d: number, b: BuildingTool
   // Square pyramidal slate roof base (y = 8.55 -> 12.10 m)
   const dkBase = new T.ConeGeometry(2.05, 3.65, 4).rotateY(Math.PI / 4 + Math.atan2(uAxis[1], uAxis[0]));
   add(dkBase, 'slate', ...P3(dkU, 10.32, dkV));
-  // Small brick dormer on SW slope of dakruiter base
-  uvBox(dkU - 1.45, dkU - 0.55, 8.55, 10.25, dkV - 0.55, dkV + 0.55, 'brick');
-  uvBox(dkU - 1.50, dkU - 0.50, 10.20, 10.42, dkV - 0.62, dkV + 0.62, 'stone');
+  // Brick dormer gablets framing the base of the dakruiter roof (SW & NW faces, matching w02-245.thumb.jpg)
+  // SW brick dormer gablet with stepped brick peak + stone coping + finial
+  uvBox(dkU - 1.48, dkU - 0.55, 8.55, 10.35, dkV - 0.62, dkV + 0.62, 'brick');
+  uvBox(dkU - 1.52, dkU - 0.50, 10.35, 10.55, dkV - 0.68, dkV + 0.68, 'stone');
+  uvBox(dkU - 1.48, dkU - 0.65, 10.55, 11.15, dkV - 0.36, dkV + 0.36, 'brick');
+  uvBox(dkU - 1.52, dkU - 0.60, 11.15, 11.32, dkV - 0.42, dkV + 0.42, 'stone');
+  // SE brick gablet cheek framing the dakruiter base
+  uvBox(dkU - 0.65, dkU + 0.55, 8.55, 10.25, dkV - 1.48, dkV - 0.60, 'brick');
+  uvBox(dkU - 0.70, dkU + 0.60, 10.25, 10.44, dkV - 1.52, dkV - 0.55, 'stone');
   // Octagonal/square lantern pedestal collar (y = 11.85..12.25)
   const dkCollar = new T.CylinderGeometry(0.95, 1.05, 0.42, 8);
   add(dkCollar, 'slate', ...P3(dkU, 12.05, dkV));
