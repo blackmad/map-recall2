@@ -38,11 +38,11 @@ export const FAMILY_ROOMS: Readonly<Record<RoomFamily, RoomSpec>> = {
 /** Each goods kind's room family. Absent (automatiek, redWindow): the front is its own window, no fillers. */
 export const ROOM_FAMILY_OF: Readonly<Partial<Record<GoodsKind, RoomFamily>>> = {
   aisles: 'shop', drugstore: 'shop', pharmacy: 'shop', phones: 'shop', magazines: 'shop', souvenirs: 'shop', optician: 'shop',
-  clothing: 'shop', shoes: 'shop', exchange: 'shop', bikes: 'shop', butcher: 'shop', jars: 'shop', ducks: 'shop',
+  clothing: 'shop', shoes: 'shop', exchange: 'shop', bikes: 'shop', butcher: 'shop', jars: 'shop', ducks: 'shop', liquor: 'shop',
   doner: 'takeaway', frites: 'takeaway', fastfood: 'takeaway', pizza: 'takeaway', bainMarie: 'takeaway', bowls: 'takeaway', deli: 'takeaway',
   gelato: 'sweet', waffles: 'sweet',
   cafe: 'warm', pancakes: 'warm', bread: 'warm', cheese: 'warm', produce: 'warm', flowers: 'warm', books: 'warm',
-  brownBar: 'dark', coffeeshop: 'dark', smartshop: 'dark', tattoo: 'dark', hair: 'dark', cosmetics: 'dark', tobacco: 'dark', liquor: 'dark',
+  brownBar: 'dark', coffeeshop: 'dark', smartshop: 'dark', tattoo: 'dark', hair: 'dark', cosmetics: 'dark', tobacco: 'dark',
   // Lane shopfront-feedback-20261123: the chain goods kinds (sports and luggage chains in the white shop room, Timberland's
   // timber room, Hunkemöller's dark boudoir).
   sports: 'shop', luggage: 'shop', outdoor: 'warm', lingerie: 'dark',
