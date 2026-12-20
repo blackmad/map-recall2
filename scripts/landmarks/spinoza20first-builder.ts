@@ -92,7 +92,7 @@ export function buildSpinoza20first(_w: number, _d: number, b: BuildingTools) {
     for (let t = t0 + step / 2; t < t1 - 0.05; t += step) {
       if (cols.some(c => Math.abs(t - c) < COL / 2 + 0.08)) continue;
       if (kept.some(o => t > o.t0 - 0.06 && t < o.t1 + 0.06 && y1 > o.y0 && y0 < o.y1)) continue;
-      bar(acc, 'frame', f, t - 0.03, t + 0.03, y0, y1, 0, 0.1, {top: true, bottom: false});
+      bar(acc, 'stone', f, t - 0.03, t + 0.03, y0, y1, 0, 0.1, {top: true, bottom: false});
     }
   };
   /** The concrete frame on a face: columns on the grid, a beam centred on every floor line inside the block and one under its
@@ -100,7 +100,7 @@ export function buildSpinoza20first(_w: number, _d: number, b: BuildingTools) {
   /** A bar closed at the back 5 mm inside the wall (no open loop along the wall line). */
   const solid = (acc: Acc, f: Face, t0: number, t1: number, y0: number, y1: number, o1: number) => {
     bar(acc, 'concrete', f, t0, t1, y0, y1, -0.005, o1);
-    faceRect(acc, 'concrete', f, t1, t0, y0, y1, -0.005);
+    faceRect(acc, 'slate', f, t1, t0, y0, y1, -0.005);
   };
   /** Parts [t0, t1] of a face at height y not standing inside another block (sampled every 0.25 m, 0.3 m out). */
   const exposed = (bl: Block, f: Face, y: number): [number, number][] => {
@@ -139,12 +139,12 @@ export function buildSpinoza20first(_w: number, _d: number, b: BuildingTools) {
     const k = kind(bl.id);
     if (bl.id === 'hall') {
       // ribbed grey sports-hall box, no windows on the street (w08-62); small vents
-      return {wall: 'frame', ops: [], extra: (a, ff) => { for (const [r0, r1] of exposed(bl, ff, (bl.base + bl.top) / 2)) { ribs(a, ff, r0, r1, bl.base + 0.05, bl.top - 0.25, [], 0.25); bar(a, 'frame', ff, r0, r1, bl.top - 0.2, bl.top + 0.05, 0, 0.14); } }};
+      return {wall: 'stone', ops: [], extra: (a, ff) => { for (const [r0, r1] of exposed(bl, ff, (bl.base + bl.top) / 2)) { ribs(a, ff, r0, r1, bl.base + 0.05, bl.top - 0.25, [], 0.25); bar(a, 'stone', ff, r0, r1, bl.top - 0.2, bl.top + 0.05, 0, 0.14); } }};
     }
     if (bl.id === 'dark') {
       const n = Math.max(1, Math.round(f.L / PITCH)), p = f.L / n, o: Op[] = [];
       for (let i = 0; i < n; i++) { const t0 = i * p + (p - 1.4) / 2; o.push({t0, t1: t0 + 1.4, y0: F3 + 0.9, y1: DARK_TOP - 0.7, depth: 0.2, back: 'glass', rev: 'dark'}); }
-      return {wall: 'slate', ops: o, extra: (a, ff) => bar(a, 'slate', ff, 0, ff.L, DARK_TOP - 0.25, DARK_TOP, 0, 0.12)};
+      return {wall: 'greyBrick', ops: o, extra: (a, ff) => bar(a, 'slate', ff, 0, ff.L, DARK_TOP - 0.25, DARK_TOP, 0, 0.12)};
     }
     const floors = floorsOf[k], cols = columns(f), ops: Op[] = [];
     const notchBack = bl.id === 'b0' && isFront(f) && Math.abs(uvOf([f.a[0], f.a[1]])[1] + NOTCH_D) < 0.1;
@@ -162,7 +162,7 @@ export function buildSpinoza20first(_w: number, _d: number, b: BuildingTools) {
         ops.push(...bayOps(t0 + (cols[i] === 0 ? COL / 2 : 0), t1 - (cols[i + 1] === f.L ? COL / 2 : 0), fl === 0 ? 0 : fl + BEAM / 2, ceil - BEAM / 2, seed * 13 + i, fl === 0, south));
       }
     }
-    return {wall: 'frame', ops, extra: (a, ff, kept) => {
+    return {wall: 'stone', ops, extra: (a, ff, kept) => {
       for (const fl of floors) {
         const ceil = fl === 0 ? F1 : fl === F1 ? F2 : fl === F2 ? F3 : F4;
         for (const [r0, r1] of exposed(bl, ff, (fl + ceil) / 2)) ribs(a, ff, r0, r1, fl === 0 ? 0.05 : fl + BEAM / 2 + 0.05, ceil - BEAM / 2 - 0.05, kept, 0.3, notchBack ? [] : cols);
@@ -170,7 +170,7 @@ export function buildSpinoza20first(_w: number, _d: number, b: BuildingTools) {
       if (notchBack) return; // the undercroft back wall stands behind the frame line
       frame(a, bl, ff, cols, floors.filter(y => y > bl.base));
     }};
-  }, 'slate', 'frame');
+  }, 'slate', 'stone');
 
   // ---- free-standing frame over the open fronts: the north roof terrace (third floor) and the south play cage (second)
   const freeFrame = (u0: number, u1: number, y0: number, y1: number, startColumn = false) => {
@@ -229,7 +229,7 @@ export function buildSpinoza20first(_w: number, _d: number, b: BuildingTools) {
     const m = new T.Matrix4().makeBasis(new T.Vector3(U[0], 0, U[1]), new T.Vector3(0, 1, 0), new T.Vector3(N[0], 0, N[1]));
     const o = xz(35.5, -NOTCH_D + 0.02);
     g.applyMatrix4(m); g.translate(o[0], 0, o[1]);
-    b.add(g, 'frame');
+    b.add(g, 'stone');
     const l = xz(46.1, -NOTCH_D + 1.13); b.box(l[0], F1 - 0.3, l[1], 3.2, 0.3, 2.2, 'concrete', ang);
     const r = xz(40.0, -NOTCH_D + 2.3); b.box(r[0], F1 + 0.05, r[1], 12.0, 1.0, 0.04, 'canopyGlass', ang);
   }

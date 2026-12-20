@@ -273832,6 +273832,10 @@
           ]
         ]
       ]
+    },
+    "galleryView": {
+      "theta": 0.68,
+      "phi": 1.22
     }
   },
   {
@@ -277852,9 +277856,10 @@
     "measuredOverrides": true,
     "materialOverrides": {
       "concrete": "#cfd1cc",
-      "stone": "#e1e3de",
+      "stone": "#9daaa8",
       "glass": "#4b606e",
-      "slate": "#45494e"
+      "slate": "#45494e",
+      "greyBrick": "#45494e"
     },
     "attribution": {
       "title": "Spinoza20first, H.J.E. Wenckebachweg 44 (2022 secondary school)",
@@ -278368,7 +278373,9 @@
       "stone": "#eff1ee",
       "glass": "#334756",
       "frame": "#262f35",
-      "slate": "#434c52"
+      "slate": "#434c52",
+      "concrete": "#434c52",
+      "white": "#f6f7f5"
     },
     "attribution": {
       "title": "Danzigerkade 165 (PVH Europe / Tommy Hilfiger HQ, 2018)",
@@ -297905,6 +297912,592 @@
           [
             4.8788979,
             52.3728192
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "the-curve",
+    "name": "The Curve",
+    "modelUrl": "./models/the-curve.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012240291"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.89236909,
+        52.40516661
+      ],
+      "headingDegrees": 126,
+      "lengthMetres": 54.3,
+      "widthMetres": 26.2
+    },
+    "surveyed": {
+      "anchor": [
+        4.89236909,
+        52.40516661
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG pand 0363100012240291 (CC0) and 3DBAG LoD2.2 shell (CC BY 4.0; ground -0.82 m NAP, main roof ellipse +25.85 m, rooftop mechanical penthouse +28.80 m) in native east/south metres (scripts/landmarks/the-curve-footprints.json, bag-shell-prepare.ts). Six-storey convex-sloped elliptical glass curtain wall (Ed Veenendaal & OeverZaaijer / OZ Architect, facade by Octatube, 2011-2012) read from 9 Gemeente Amsterdam panoramas (CC BY 4.0): w01-228 (TMX7316010203-002347_pano_0001_000041, 2021-12-24), w02-51 (recording_2025-09-22_09-57-45_02772, 2025-09-22), w04-218 (recording_2024-10-23_07-33-22_01189, 2024-10-23), w05-38 (recording_2025-09-22_09-57-45_02773, 2025-09-22), w06-209 (TMX7316010203-001750_pano_0003_002898, 2020-06-17), w07-199 (TMX7316010203-001071_pano_0001_001149, 2019-01-24), w10-239 (TMX7316010203-001071_pano_0001_001159, 2019-01-24), w11-248 (TMX7316010203-001071_pano_0001_001160, 2019-01-24), w12-62 (recording_2025-09-22_09-57-45_02776, 2025-09-22). Three unphotographed walls (w03-27, w08-15, w09-180) continue the same elliptical curtain wall and are marked inferred in scripts/landmarks/the-curve-inventory.json."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 28.8,
+    "galleryView": {
+      "theta": 2.35,
+      "phi": 1.35
+    },
+    "bagYear": 2011,
+    "partyWallBearings": [],
+    "partyWallNote": "Freestanding elliptical office building (TT Vasumweg 58, Amsterdam-Noord) surrounded by parking and plazas on all sides; zero party walls.",
+    "materialOverrides": {
+      "glass": "#436073",
+      "copper": "#8ec6ca",
+      "slate": "#3d454d",
+      "frame": "#c8d0d4",
+      "sandstone": "#d2dade",
+      "stone": "#f4f6f8",
+      "concrete": "#9fa4a6",
+      "bronze": "#2d343b"
+    },
+    "attribution": {
+      "title": "The Curve, TT Vasumweg 58, Amsterdam-Noord",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-09-22_09-57-45_02772/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the exact BAG polygon (CC0) and 3DBAG LoD2.2 roof profile (CC BY 4.0) of pand 0363100012240291: convex-sloped 6-storey elliptical point-fixed curtain wall with recessed glass panels, structural mullion/transom grid, internal floor-slab spandrels, stainless-steel spider-bolt clamps, slanted silver-framed NE entrance and vertical WSW entrance portals, continuous pale aqua-green glass rooftop windscreen crown with diagonal steel raking struts, recessed rooftop mechanical penthouse, and curved white 'THE CURVE' rooftop lettering, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.8925504,
+            52.4052244
+          ],
+          [
+            4.892544,
+            52.4052281
+          ],
+          [
+            4.8925212,
+            52.4052401
+          ],
+          [
+            4.8925148,
+            52.4052433
+          ],
+          [
+            4.8924917,
+            52.4052547
+          ],
+          [
+            4.8924632,
+            52.4052675
+          ],
+          [
+            4.8924336,
+            52.4052795
+          ],
+          [
+            4.8924035,
+            52.4052907
+          ],
+          [
+            4.8923723,
+            52.405301
+          ],
+          [
+            4.8923405,
+            52.4053104
+          ],
+          [
+            4.8923078,
+            52.4053186
+          ],
+          [
+            4.8922743,
+            52.4053257
+          ],
+          [
+            4.89224,
+            52.4053313
+          ],
+          [
+            4.8922053,
+            52.4053351
+          ],
+          [
+            4.8921697,
+            52.4053366
+          ],
+          [
+            4.8921343,
+            52.405335
+          ],
+          [
+            4.8920998,
+            52.4053291
+          ],
+          [
+            4.8920694,
+            52.4053176
+          ],
+          [
+            4.8920479,
+            52.4053005
+          ],
+          [
+            4.8920377,
+            52.4052792
+          ],
+          [
+            4.8920375,
+            52.4052603
+          ],
+          [
+            4.8920375,
+            52.4052574
+          ],
+          [
+            4.8920443,
+            52.4052361
+          ],
+          [
+            4.8920464,
+            52.4052324
+          ],
+          [
+            4.8920558,
+            52.4052157
+          ],
+          [
+            4.892071,
+            52.405196
+          ],
+          [
+            4.8920889,
+            52.4051772
+          ],
+          [
+            4.8921088,
+            52.4051594
+          ],
+          [
+            4.8921306,
+            52.4051422
+          ],
+          [
+            4.8921539,
+            52.4051259
+          ],
+          [
+            4.8921784,
+            52.4051103
+          ],
+          [
+            4.8922041,
+            52.4050954
+          ],
+          [
+            4.8922307,
+            52.4050812
+          ],
+          [
+            4.8922584,
+            52.4050677
+          ],
+          [
+            4.8922869,
+            52.4050549
+          ],
+          [
+            4.8923164,
+            52.4050429
+          ],
+          [
+            4.8923469,
+            52.4050316
+          ],
+          [
+            4.8923778,
+            52.4050213
+          ],
+          [
+            4.8924099,
+            52.405012
+          ],
+          [
+            4.8924427,
+            52.4050037
+          ],
+          [
+            4.8924761,
+            52.4049965
+          ],
+          [
+            4.8925103,
+            52.4049909
+          ],
+          [
+            4.8925448,
+            52.4049872
+          ],
+          [
+            4.8925804,
+            52.4049857
+          ],
+          [
+            4.8926162,
+            52.4049874
+          ],
+          [
+            4.8926506,
+            52.4049932
+          ],
+          [
+            4.8926811,
+            52.4050047
+          ],
+          [
+            4.8927028,
+            52.4050222
+          ],
+          [
+            4.8927128,
+            52.4050431
+          ],
+          [
+            4.892713,
+            52.4050648
+          ],
+          [
+            4.8927063,
+            52.4050862
+          ],
+          [
+            4.8926944,
+            52.4051067
+          ],
+          [
+            4.8926793,
+            52.4051264
+          ],
+          [
+            4.8926614,
+            52.405145
+          ],
+          [
+            4.8926415,
+            52.4051629
+          ],
+          [
+            4.8926195,
+            52.4051802
+          ],
+          [
+            4.8925965,
+            52.4051964
+          ],
+          [
+            4.8925717,
+            52.4052121
+          ],
+          [
+            4.8925504,
+            52.4052244
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "hamer-en-bouwershofje",
+    "name": "Hamer en Bouwershofje",
+    "modelUrl": "./models/hamer-en-bouwershofje.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012168505"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.87695999,
+        52.37467172
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 30.04,
+      "widthMetres": 12.31
+    },
+    "surveyed": {
+      "anchor": [
+        4.87695999,
+        52.37467172
+      ],
+      "northOffsetDegrees": 0,
+      "source": "Vertex average of BAG 0363100012168505 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above 3DBAG ground 0.822 m NAP (scripts/landmarks/hamer-en-bouwershofje-footprints.json). Former RCOAK charitable hofje at Marnixstraat 281 / Westerkade 21 (1876-1878, architect J.H. Coelewij, Gemeentelijk monument 204043) with identical symmetric 9-bay dark-brown brick fronts on Marnixstraat and Lijnbaansgracht, three stepped-gable risalits (5-step central trapgevel + twin 3-step outer trapgevels) with pointed-arch spaarvelden, historic alliance coat-of-arms and name/date gable stones, white-hooded hoist beam, cream-white profiled eaves cornice, brick tooth-courses, 16 wrought-iron wall anchors, slate-grey pantile saddle roof with 4 dormers, 8 flush skylights and 4 ridge chimneys, from Gemeente Amsterdam panoramas (2025-06-17, 2024-12-17, 2025-07-03, 2024-12-16, CC BY 4.0) and 3DBAG LoD2.2 (CC BY 4.0)."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 14.8,
+    "bagYear": 1876,
+    "galleryView": {
+      "theta": 3.69,
+      "phi": 1.06
+    },
+    "materialOverrides": {
+      "brick": "#7c5c4b",
+      "bronze": "#65493b",
+      "greyBrick": "#4a433e",
+      "stone": "#cfc8b8",
+      "concrete": "#8e969a",
+      "frame": "#ece9df",
+      "white": "#e6e1d2",
+      "ochre": "#b58d52",
+      "dark": "#252c29",
+      "slate": "#4b5055",
+      "glass": "#687d8a",
+      "glassShop": "#7b94a4",
+      "voidLining": "#3b3835"
+    },
+    "attribution": {
+      "title": "Hamer en Bouwershofje, Marnixstraat 281 / Westerkade 21 (1876-1878, J.H. Coelewij, Gemeentelijk monument 204043)",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012168505",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on BAG 0363100012168505 footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0) and facade proportions from Gemeente Amsterdam panoramas (CC BY 4.0) and Gemeente Amsterdam Monumentenregister 204043 (CC0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.8770264,
+            52.3746696
+          ],
+          [
+            4.8770503,
+            52.3747074
+          ],
+          [
+            4.8770891,
+            52.3747686
+          ],
+          [
+            4.877006,
+            52.3747884
+          ],
+          [
+            4.8769211,
+            52.3748086
+          ],
+          [
+            4.8768574,
+            52.3747089
+          ],
+          [
+            4.8767605,
+            52.3745571
+          ],
+          [
+            4.8769297,
+            52.3745169
+          ],
+          [
+            4.8769702,
+            52.3745809
+          ],
+          [
+            4.8769892,
+            52.3746109
+          ],
+          [
+            4.8770264,
+            52.3746696
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "raadhuis-nieuwer-amstel",
+    "name": "Raadhuis Nieuwer-Amstel",
+    "modelUrl": "./models/raadhuis-nieuwer-amstel.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012131061"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.9069503,
+        52.3532593
+      ],
+      "headingDegrees": 54,
+      "lengthMetres": 44.6,
+      "widthMetres": 27.1
+    },
+    "surveyed": {
+      "anchor": [
+        4.90700653,
+        52.35329999
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG pand 0363100012131061 (CC0) and 3DBAG LoD2.2 shell heights (CC BY 4.0; Amsteldijk 67, former Raadhuis van Nieuwer-Amstel by Roelof Kuipers 1889-1892 with 1914 Archiefbewaarplaats rear wing, Rijksmonument 527846) in native east/south metres (scripts/landmarks/raadhuis-nieuwer-amstel-footprints.json). All 11 walls >= 4 m read from Gemeente Amsterdam panoramas (CC BY 4.0): recording_2025-07-14_05-10-02_00295 & recording_2024-09-04_05-35-54_03095 (w04-58 NE front), recording_2025-07-14_05-10-02_00298 (w11-56 NE front right), TMX7316010203-001968_pano_0000_000373 (wide Amstel view of stepped gable and clock tower), TMX7316010203-002912_pano_0005_000100 (w06-327 NW flank & tower), recording_2024-09-04_05-35-54_07872 (w07-146 SE flank), recording_2024-09-04_05-35-54_07868 (w05-146 SE courtyard wing & banded chimney), recording_2024-09-04_05-35-54_07864 (w09-238 SW main rear), TMX7316010203-002112_pano_0001_000841 (w01-325 NW wing & glass atrium), TMX7316010203-002112_pano_0001_000846 (w02-250 W archive wing & atrium), recording_2024-09-04_05-35-54_07865 (w08-158 S archive end gable), recording_2024-09-04_05-35-54_07871 (w03-69 E archive courtyard), recording_2024-09-04_05-35-54_07862 (w10-237 SW courtyard return). Per wall in scripts/landmarks/raadhuis-nieuwer-amstel-inventory.json."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 33.5,
+    "galleryView": {
+      "theta": 1.88,
+      "phi": 1.12
+    },
+    "bagYear": 1892,
+    "partyWallBearings": [],
+    "partyWallNote": "Free-standing monumental complex on BAG pand 0363100012131061 (Amsteldijk 67 / Tolstraat): zero abutting party walls. All 11 perimeter walls >= 4 m face Amsteldijk, the NW pedestrian passage, the Tolstraat/west street, the south square, or the open SE courtyard, and every one has a Gemeente Amsterdam panorama.",
+    "materialOverrides": {
+      "brick": "#7c5646",
+      "greyBrick": "#6a5046",
+      "stone": "#c9beaa",
+      "white": "#eae5d8",
+      "frame": "#edece4",
+      "glass": "#556c7a",
+      "dark": "#2c2e30",
+      "slate": "#4f575f",
+      "red": "#8e4838",
+      "gold": "#c9a236",
+      "bronze": "#4a5256",
+      "concrete": "#9a9b96"
+    },
+    "attribution": {
+      "title": "Raadhuis Nieuwer-Amstel (Amsteldijk 67), Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2024-09-04_05-35-54_03095/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour bespoke geometry on the exact BAG polygon of pand 0363100012131061 (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): Neo-Holland-Renaissance 7-bay Amsteldijk town hall with projecting 3-bay central risalit, double-flight stone bordestrap staircase with balustrades, round-arched portal with sculptural pediment, stepped gable with obelisk finials and crowning statue, steep slate hipped roof with spire dormers and multi-tier octagonal clock tower/belfry, SE/NW side gable dormers, courtyard connecting wing with banded round chimney and glazed conservatory, modern 2-tier glass atrium link, and 1914 5-storey brick Archiefbewaarplaats depot with deeply recessed multi-pane window groups and stepped gables, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.9067753,
+            52.3530642
+          ],
+          [
+            4.9069385,
+            52.3531046
+          ],
+          [
+            4.906843,
+            52.3532549
+          ],
+          [
+            4.9068491,
+            52.3532574
+          ],
+          [
+            4.9069062,
+            52.353205
+          ],
+          [
+            4.9070655,
+            52.3532697
+          ],
+          [
+            4.9070329,
+            52.3532996
+          ],
+          [
+            4.9070625,
+            52.3533113
+          ],
+          [
+            4.9071452,
+            52.3532315
+          ],
+          [
+            4.9072095,
+            52.3532588
+          ],
+          [
+            4.9072087,
+            52.3532596
+          ],
+          [
+            4.9072236,
+            52.3532658
+          ],
+          [
+            4.9072245,
+            52.3532652
+          ],
+          [
+            4.9072955,
+            52.3532939
+          ],
+          [
+            4.9072413,
+            52.3533439
+          ],
+          [
+            4.9072472,
+            52.3533461
+          ],
+          [
+            4.90716,
+            52.3534247
+          ],
+          [
+            4.9071536,
+            52.353422
+          ],
+          [
+            4.9071015,
+            52.3534695
+          ],
+          [
+            4.9070327,
+            52.3534422
+          ],
+          [
+            4.9070323,
+            52.3534426
+          ],
+          [
+            4.9069486,
+            52.353408
+          ],
+          [
+            4.9069521,
+            52.3534049
+          ],
+          [
+            4.9067581,
+            52.3533251
+          ],
+          [
+            4.9067606,
+            52.3533228
+          ],
+          [
+            4.9066469,
+            52.3532752
+          ],
+          [
+            4.9066859,
+            52.353216
+          ],
+          [
+            4.9066822,
+            52.3532151
+          ],
+          [
+            4.9067753,
+            52.3530642
           ]
         ]
       ]

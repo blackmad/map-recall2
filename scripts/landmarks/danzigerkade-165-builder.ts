@@ -134,48 +134,97 @@ export function buildDanzigerkade165(_w: number, _d: number, b: BuildingTools) {
   const towerShape = makeShape(towerRing);
   add(upwardRoofPlane(towerShape, 49.40), 'slate');
 
-  // ---- 3. Sculptural Flared White Boat-Prow Belly & Eleven White Blade Fins, all knife-edged wedges ----
-  // w01-322 / w03-75: every blade is flat on top and tapers to a sharp edge, its underside sloping up from the wall; the
-  // belly flares out the same way. Drawn as wedges (no vertical front), the tower ring inside, the offset ring outside.
+  // ---- 3. Sculptural Flared White Boat-Prow Belly & Eleven White Blade Fins ----
+  // w01-322 / w03-75 / w02-164: bright-white blades with a crisp vertical front fascia (so they read white, not dark
+  // shadow, from street level) and sloped white undersides. On the south facade (edges 4 & 5, w02-164), the eleven
+  // upper floor blades undulate in plan and carry wavy dark balcony bands along their outer edge.
   /** A triangle wound so its normal points along `want`. */
-  const otri = (a: number[], b: number[], c: number[], want: number[]) => {
-    const e1 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], e2 = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+  const otri = (c: 'stone' | 'white' | 'frame', a: number[], b: number[], d: number[], want: number[]) => {
+    const e1 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], e2 = [d[0] - a[0], d[1] - a[1], d[2] - a[2]];
     const n = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
-    if (n[0] * want[0] + n[1] * want[1] + n[2] * want[2] >= 0) acc.tri('stone', a, b, c); else acc.tri('stone', a, c, b);
+    if (n[0] * want[0] + n[1] * want[1] + n[2] * want[2] >= 0) acc.tri(c, a, b, d); else acc.tri(c, a, d, b);
   };
-  /** A wedge round the tower: flat top at yTop out to `reach`, underside from the wall at yWall to the tip at yTop. */
-  const wedge = (reach: number, yWall: number, yTop: number) => {
+  const quadW = (c: 'stone' | 'white' | 'frame', p0: number[], p1: number[], p2: number[], p3: number[], want: number[]) => {
+    otri(c, p0, p1, p2, want);
+    otri(c, p0, p2, p3, want);
+  };
+  // Shared south-facade span and outward normal across edges 4 & 5 (w02-164)
+  const sL4 = Math.hypot(towerRing[5][0] - towerRing[4][0], towerRing[5][1] - towerRing[4][1]);
+  const sL5 = Math.hypot(towerRing[6][0] - towerRing[5][0], towerRing[6][1] - towerRing[5][1]);
+  const sTot = sL4 + sL5;
+  const sN = faceAway(towerRing, towerRing[4], towerRing[5]).n;
+  /** A blade round the tower: flat top at yTop, bright white vertical front fascia (yFront..yTop), sloped white underside. */
+  const wedge = (reach: number, yWall: number, yTop: number, opts?: {fascia?: number; wavyPhase?: number; balustrade?: boolean}) => {
     const out = offsetRing(towerRing, reach), n = towerRing.length;
+    const fascia = Math.min(opts?.fascia ?? 0.28, (yTop - yWall) * 0.65);
+    const yFront = yTop - fascia;
+    const waveAt = (u: number) => {
+      if (opts?.wavyPhase === undefined) return 0;
+      const env = Math.sin(Math.PI * u);
+      return 0.85 * env * Math.sin(u * Math.PI * 3 + opts.wavyPhase);
+    };
     for (let i = 0; i < n; i++) {
       const j = (i + 1) % n, a = towerRing[i], c = towerRing[j], A = out[i], C = out[j];
       const fn = faceAway(towerRing, a, c).n, ox = fn[0], oz = fn[1];
-      const top = [[a[0], yTop, a[1]], [c[0], yTop, c[1]], [C[0], yTop, C[1]], [A[0], yTop, A[1]]];
-      otri(top[0], top[1], top[2], [0, 1, 0]); otri(top[0], top[2], top[3], [0, 1, 0]);
-      const under = [[a[0], yWall, a[1]], [c[0], yWall, c[1]], [C[0], yTop, C[1]], [A[0], yTop, A[1]]];
-      const want = [ox * 0.2, -1, oz * 0.2];
-      otri(under[0], under[1], under[2], want); otri(under[0], under[2], under[3], want);
-      // closed against the wall: the back faces into the tower
-      const back = [[a[0], yWall, a[1]], [c[0], yWall, c[1]], [c[0], yTop, c[1]], [a[0], yTop, a[1]]], inn = [-ox, 0, -oz];
-      otri(back[0], back[1], back[2], inn); otri(back[0], back[2], back[3], inn);
+      const isSouth = opts?.wavyPhase !== undefined && (i === 4 || i === 5);
+      const segs = isSouth ? (i === 4 ? 20 : 6) : 1;
+      const sBase = i === 4 ? 0 : sL4;
+      const sLen = i === 4 ? sL4 : sL5;
+      const ptWall = (k: number): [number, number] => {
+        const t = k / segs;
+        return [a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t];
+      };
+      const ptOut = (k: number, inset = 0): [number, number] => {
+        const t = k / segs;
+        const bx = A[0] + (C[0] - A[0]) * t, bz = A[1] + (C[1] - A[1]) * t;
+        const wOff = isSouth ? waveAt((sBase + sLen * t) / sTot) : 0;
+        const nx = isSouth ? sN[0] : ox, nz = isSouth ? sN[1] : oz;
+        return [bx + nx * (wOff - inset), bz + nz * (wOff - inset)];
+      };
+      for (let k = 0; k < segs; k++) {
+        const w0 = ptWall(k), w1 = ptWall(k + 1), o0 = ptOut(k), o1 = ptOut(k + 1);
+        // top deck
+        quadW('white', [w0[0], yTop, w0[1]], [w1[0], yTop, w1[1]], [o1[0], yTop, o1[1]], [o0[0], yTop, o0[1]], [0, 1, 0]);
+        // bright-white vertical outer fascia (catches horizontal sunlight from street level)
+        const ex = o1[0] - o0[0], ez = o1[1] - o0[1], el = Math.hypot(ex, ez) || 1;
+        let fx = -ez / el, fz = ex / el;
+        if (fx * ox + fz * oz < 0) { fx = -fx; fz = -fz; }
+        quadW('white', [o0[0], yFront, o0[1]], [o1[0], yFront, o1[1]], [o1[0], yTop, o1[1]], [o0[0], yTop, o0[1]], [fx, 0, fz]);
+        // white sloped underside
+        quadW('white', [w0[0], yWall, w0[1]], [w1[0], yWall, w1[1]], [o1[0], yFront, o1[1]], [o0[0], yFront, o0[1]], [fx * 0.25, -1, fz * 0.25]);
+        // back closure against the tower wall
+        quadW('white', [w0[0], yWall, w0[1]], [w1[0], yWall, w1[1]], [w1[0], yTop, w1[1]], [w0[0], yTop, w0[1]], [-ox, 0, -oz]);
+        // wavy dark south balcony balustrade band (w02-164)
+        if (isSouth && opts?.balustrade) {
+          const bo0 = ptOut(k, 0.05), bo1 = ptOut(k + 1, 0.05);
+          const bi0 = ptOut(k, 0.13), bi1 = ptOut(k + 1, 0.13);
+          const yB0 = yTop, yB1 = yTop + 0.92;
+          quadW('frame', [bo0[0], yB0, bo0[1]], [bo1[0], yB0, bo1[1]], [bo1[0], yB1, bo1[1]], [bo0[0], yB1, bo0[1]], [fx, 0, fz]);
+          quadW('frame', [bi0[0], yB0, bi0[1]], [bi1[0], yB0, bi1[1]], [bi1[0], yB1, bi1[1]], [bi0[0], yB1, bi0[1]], [-fx, 0, -fz]);
+          quadW('frame', [bi0[0], yB1, bi0[1]], [bi1[0], yB1, bi1[1]], [bo1[0], yB1, bo1[1]], [bo0[0], yB1, bo0[1]], [0, 1, 0]);
+        }
+      }
     }
   };
   // the belly: a lower flare over the mezzanine ribbon and an upper one over the angled prow ribbon
-  wedge(1.50, 6.95, 8.20);
-  wedge(1.50, 10.50, 11.45);
+  wedge(1.50, 6.95, 8.20, {fascia: 0.42});
+  wedge(1.50, 10.50, 11.45, {fascia: 0.36});
   for (let fl = 0; fl < 11; fl++) {
     const y0 = 14.40 + fl * 3.40;
-    if (y0 + 0.56 <= 49.20) wedge(1.35, y0, y0 + 0.56);
+    if (y0 + 0.56 <= 49.20) wedge(1.35, y0, y0 + 0.56, {fascia: 0.30, wavyPhase: fl * 0.6, balustrade: fl < 10});
   }
   // roof blade (49.40..49.95)
-  wedge(1.35, 49.40, 49.95);
+  wedge(1.35, 49.40, 49.95, {fascia: 0.30, wavyPhase: 11 * 0.6});
 
   // ---- 4. Tower walls cut with their ribbon glazing (dark wall between bays reads as the mullions) ----
+  // Uses 'concrete' (tinted #434c52 in materialOverrides) so the vertical tower walls are classified as walls rather than
+  // roof slate, letting the 0.25 m recessed ribbon openings read as genuine reveals in windowGridAudit.
   const storeys: [number, number][] = [];
   for (let fl = 0; fl < 11; fl++) { const y0 = 11.65 + fl * 3.40; if (y0 + 2.55 <= 49.2) storeys.push([y0, y0 + 2.55]); }
   for (let i = 0; i < towerRing.length; i++) {
     const a = towerRing[i], c = towerRing[(i + 1) % towerRing.length];
     const f = faceAway(towerRing, a, c), L = f.L;
-    if (L < 5.0) { cutWall(acc, f, 4.40, 49.40, 'slate', []); continue; }
+    if (L < 5.0) { cutWall(acc, f, 4.40, 49.40, 'concrete', []); continue; }
     const ops: Op[] = [];
     if (i === 3) {
       // W end (w04-254): recessed loggias with glass at the back and a rail, between white end returns
@@ -185,20 +234,20 @@ export function buildDanzigerkade165(_w: number, _d: number, b: BuildingTools) {
       // the loggia's back wall: sliding glass doors with dark frames between them (w04-254)
       const sub: Face = {...f, L: L - 3.2, P: (t, y, o) => f.P(t + 1.6, y, o - 1.4)};
       for (const [y0, y1] of storeys) {
-        cutWall(acc, sub, y0, y1 + 0.2, 'slate', glazing(0, L - 3.2, y0 + 0.1, y1, 2.3, 0.15, 0.12));
+        cutWall(acc, sub, y0, y1 + 0.2, 'concrete', glazing(0, L - 3.2, y0 + 0.1, y1, 2.3, 0.15, 0.12));
         bar(acc, 'frame', f, 1.6, L - 1.6, y0 + 0.95, y0 + 1.05, -0.9, -0.8);
         quad(acc, 'frame', f.P(L - 1.6, y0 + 0.95, -0.9), f.P(1.6, y0 + 0.95, -0.9), f.P(1.6, y0 + 1.05, -0.9), f.P(L - 1.6, y0 + 1.05, -0.9));
       }
       continue;
     }
-    // ribbons run to within 0.5 m of the corners (w01-322)
-    const margin = 0.50;
+    // ribbons run to within 0.5 m of the corners (w01-322); use 0.2 m on the 7.36 m NE segment so its 2 bays match the 8 main bays
+    const margin = i === 1 ? 0.20 : 0.50;
     // Edge 1 (7.3 m) = 2 bays + Edge 2 (30.2 m) = 8 bays -> 10 bays along the 322 deg NW tower front (w01-322)
     const bays = i === 2 ? 8 : i === 1 ? 2 : Math.max(1, Math.round((L - 2 * margin) / 3.8));
     const bw = (L - 2 * margin) / bays;
     // mezzanine ribbon (5.05..6.90) and prow-belly ribbon (8.35..10.45), then the eleven office storeys
     for (const [y0, y1] of [[5.05, 6.90], [8.35, 10.45], ...storeys] as [number, number][]) ops.push(...glazing(margin, L - margin, y0, y1, bw, 0.25, 0.3));
-    cutWall(acc, f, 4.40, 49.40, 'slate', ops);
+    cutWall(acc, f, 4.40, 49.40, 'concrete', ops);
     // a mullion down the middle of each bay (w01-322: the ribbons run on ~1.5 m mullions)
     for (const o of ops) { const m = (o.t0 + o.t1) / 2; bar(acc, 'frame', f, m - 0.05, m + 0.05, o.y0, o.y1, -0.25, -0.15, {top: false, bottom: false}); }
   }

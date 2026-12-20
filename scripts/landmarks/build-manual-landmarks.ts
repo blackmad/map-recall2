@@ -459,6 +459,8 @@ import {buildEroticMuseum} from './erotic-museum-builder';
 import {buildCondomerie} from './condomerie-builder';
 import {buildDijkmanMuziek} from './dijkman-muziek-builder';
 import {buildRozengracht133} from './rozengracht-133-builder';
+import {buildTheCurve} from './the-curve-builder';
+import {buildRaadhuisNieuwerAmstel} from './raadhuis-nieuwer-amstel-builder';
 import {buildSoundgarden} from './soundgarden-builder';
 import {buildNieuweWaalseKerk} from './nieuwe-waalse-kerk-builder';
 import {buildOlvgWest} from './olvg-west-builder';
@@ -803,6 +805,7 @@ import {buildRechthuisWatergraafsmeer} from './rechthuis-watergraafsmeer-builder
 import {buildHerbergZeeburg} from './herberg-zeeburg-builder';
 import {buildZuidelijkVentilatiegebouwIjTunnel} from './zuidelijk-ventilatiegebouw-ij-tunnel-builder';
 import {buildRemiseKoninginneweg} from './remise-koninginneweg-builder';
+import {buildHamerEnBouwershofje} from './hamer-en-bouwershofje-builder';
 import {buildApollohal} from './apollohal-builder';
 import {buildHuisMetDeKabouters} from './huis-met-de-kabouters-builder';
 import {buildStadsbankVanLening} from './stadsbank-van-lening-builder';
@@ -1679,6 +1682,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='condomerie')buildCondomerie(w,d,helpers);
     else if(id==='dijkman-muziek')buildDijkmanMuziek(w,d,helpers);
     else if(id==='rozengracht-133')buildRozengracht133(w,d,helpers);
+    else if(id==='the-curve')buildTheCurve(helpers);
+    else if(id==='raadhuis-nieuwer-amstel')buildRaadhuisNieuwerAmstel(w,d,helpers);
     else if(id==='soundgarden')buildSoundgarden(w,d,helpers);
     else if(id==='nieuwe-waalse-kerk')buildNieuweWaalseKerk(w,d,helpers);
     else if(id==='food-center-gate')buildFoodCenterGate(w,d,helpers);
@@ -1938,6 +1943,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='herberg-zeeburg')buildHerbergZeeburg(w,d,helpers);
     else if(id==='zuidelijk-ventilatiegebouw-ij-tunnel')buildZuidelijkVentilatiegebouwIjTunnel(w,d,helpers);
     else if(id==='remise-koninginneweg')buildRemiseKoninginneweg(w,d,helpers);
+    else if(id==='hamer-en-bouwershofje')buildHamerEnBouwershofje(w,d,helpers);
     else if(id==='apollohal')buildApollohal(w,d,helpers);
     else if(id==='huis-met-de-kabouters')buildHuisMetDeKabouters(w,d,helpers);
     else if(id==='stadsbank-van-lening')buildStadsbankVanLening(w,d,helpers);

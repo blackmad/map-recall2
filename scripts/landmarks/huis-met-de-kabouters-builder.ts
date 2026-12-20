@@ -183,10 +183,54 @@ export function buildHuisMetDeKabouters(_w: number, _d: number, b: BuildingTools
     dutchWindow(wu, 1.05, w, 2.35, 2);
   }
   dutchWindow(cen.u, 1.05, Math.min(3.0, cen.w - 0.6), 2.35, 3);
-  for (const du of [midW, midE + 0.9, W - 1.72]) {
-    wallBox(du, 0.05, 1.45, 3.30, 0.10, 'dark', 0.08);
-    wallBox(du, 3.35, 1.80, 0.26, 0.22, 'white', 0.06);
+  // Pointed-arch (spitsboog) entrance portals matching Rijksmonument 851 & 2025 street panorama
+  function archArcPoints(halfW: number, ySpring: number, yApex: number, steps = 8): [number, number][] {
+    const pts: [number, number][] = [];
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const x = halfW * Math.cos(t * Math.PI / 2) * (1 - 0.22 * t);
+      const y = ySpring + (yApex - ySpring) * Math.sin(t * Math.PI / 2);
+      pts.push([x, y]);
+    }
+    for (let i = steps - 1; i >= 0; i--) {
+      const t = i / steps;
+      const x = halfW * Math.cos(t * Math.PI / 2) * (1 - 0.22 * t);
+      const y = ySpring + (yApex - ySpring) * Math.sin(t * Math.PI / 2);
+      pts.push([-x, y]);
+    }
+    return pts;
   }
+  function pointedArchPortal(du: number) {
+    const hw = 0.72, yBot = 0.05, ySpring = 2.45, yApex = 3.50;
+    // Recessed dark pointed-arch door leaf + tympanum (proud 0.10 m)
+    const doorShape = new T.Shape();
+    doorShape.moveTo(-hw - 0.02, yBot);
+    doorShape.lineTo(hw + 0.02, yBot);
+    for (const [x, y] of archArcPoints(hw + 0.02, ySpring, yApex)) doorShape.lineTo(x, y);
+    doorShape.closePath();
+    const doorGeo = new T.ExtrudeGeometry(doorShape, {depth: 0.18, bevelEnabled: false});
+    const [dx, dz] = ptF(du, -0.08);
+    add(doorGeo, 'dark', dx, 0, dz, angF);
+    // Projecting pale-stone pointed-arch surround / archivolt (single simple polygon, proud 0.22 m)
+    const frameShape = new T.Shape();
+    const outer = archArcPoints(hw + 0.22, ySpring, yApex + 0.26);
+    const inner = archArcPoints(hw, ySpring, yApex).reverse();
+    frameShape.moveTo(hw, yBot);
+    frameShape.lineTo(hw + 0.22, yBot);
+    for (const [x, y] of outer) frameShape.lineTo(x, y);
+    frameShape.lineTo(-hw - 0.22, yBot);
+    frameShape.lineTo(-hw, yBot);
+    for (const [x, y] of inner) frameShape.lineTo(x, y);
+    frameShape.closePath();
+    const frameGeo = new T.ExtrudeGeometry(frameShape, {depth: 0.28, bevelEnabled: false});
+    const [fx, fz] = ptF(du, -0.06);
+    add(frameGeo, 'white', fx, 0, fz, angF);
+    // Horizontal stone transom at spring height + central door stile + threshold step
+    wallBox(du, ySpring - 0.07, hw * 2 + 0.04, 0.14, 0.16, 'white', 0.06);
+    wallBox(du, yBot, 0.07, ySpring - yBot - 0.07, 0.13, 'ochre', 0.06);
+    wallBox(du, 0, hw * 2 + 0.50, 0.14, 0.26, 'concrete', 0.06);
+  }
+  for (const du of [midW, midE + 0.9, W - 1.72]) pointedArchPortal(du);
 
   // Flanking windows on 1st & 2nd floors (beside the twin erkers and central balcony)
   for (const fy of [4.20, 8.10]) {

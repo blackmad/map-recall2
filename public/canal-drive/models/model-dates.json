@@ -2022,8 +2022,8 @@
       "dateSource": "asset-update"
     },
     "danzigerkade-165": {
-      "updatedAt": "2026-12-17T14:55:55.899Z",
-      "version": "f01a3849eb621a4a",
+      "updatedAt": "2026-12-20T21:00:17.012Z",
+      "version": "27e3d23aebe86607",
       "dateSource": "asset-update"
     },
     "danzigerkade-165.lod1": {
@@ -4131,6 +4131,11 @@
       "version": "ca621ae470ffe1d1",
       "dateSource": "asset-update"
     },
+    "hamer-en-bouwershofje": {
+      "updatedAt": "2026-12-20T21:00:17.087Z",
+      "version": "ee9e2c537f60f39c",
+      "dateSource": "asset-update"
+    },
     "hamers-diamantstraat": {
       "updatedAt": "2026-12-07T22:13:21.554Z",
       "version": "e80c029d863cb96f",
@@ -5667,8 +5672,8 @@
       "dateSource": "asset-update"
     },
     "huis-met-de-kabouters": {
-      "updatedAt": "2026-12-17T14:55:56.611Z",
-      "version": "c85f60bceaf166d9",
+      "updatedAt": "2026-12-20T21:00:16.924Z",
+      "version": "115fa2ca07009907",
       "dateSource": "asset-update"
     },
     "huis-met-de-kabouters.lod1": {
@@ -8137,8 +8142,8 @@
       "dateSource": "asset-update"
     },
     "moermanskkade-241": {
-      "updatedAt": "2026-12-17T14:55:55.903Z",
-      "version": "901b62976cd47968",
+      "updatedAt": "2026-12-20T21:00:17.025Z",
+      "version": "3f21028bdbbd1433",
       "dateSource": "asset-update"
     },
     "moermanskkade-241.lod1": {
@@ -10301,6 +10306,11 @@
       "version": "47c95ce71ab9a848",
       "dateSource": "asset-update"
     },
+    "raadhuis-nieuwer-amstel": {
+      "updatedAt": "2026-12-20T21:00:17.160Z",
+      "version": "177948c713dc3c74",
+      "dateSource": "asset-update"
+    },
     "raadhuisstraat-38-50": {
       "updatedAt": "2026-12-18T00:04:23.249Z",
       "version": "fb1c7ab33846ceda",
@@ -10936,6 +10946,16 @@
       "version": "fe4e89ceeacf65f3",
       "dateSource": "asset-update"
     },
+    "rozengracht-133.lod1": {
+      "updatedAt": "2026-12-20T19:45:46.840Z",
+      "version": "a9bf99522f69130b",
+      "dateSource": "asset-update"
+    },
+    "rozengracht-133.lod2": {
+      "updatedAt": "2026-12-20T19:45:46.842Z",
+      "version": "f48608c4fb6af100",
+      "dateSource": "asset-update"
+    },
     "sameplace": {
       "updatedAt": "2026-12-13T21:53:03.994Z",
       "version": "dd74481ee0b4d680",
@@ -11542,8 +11562,8 @@
       "dateSource": "asset-update"
     },
     "spinoza20first": {
-      "updatedAt": "2026-12-17T14:55:54.955Z",
-      "version": "97e6d69a882dd46a",
+      "updatedAt": "2026-12-20T21:00:16.984Z",
+      "version": "fd1e41212f24ed0a",
       "dateSource": "asset-update"
     },
     "spinoza20first.lod1": {
@@ -12119,6 +12139,11 @@
     "teun-de-jager.lod2": {
       "updatedAt": "2026-11-07T14:08:58.191Z",
       "version": "dc6a5ee9b5981a9e",
+      "dateSource": "asset-update"
+    },
+    "the-curve": {
+      "updatedAt": "2026-12-20T21:00:17.056Z",
+      "version": "311b13114563056c",
       "dateSource": "asset-update"
     },
     "the-edge": {

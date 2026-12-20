@@ -51,16 +51,87 @@ test('a fill running on under a lower cycle path does not come up through it', (
   assert.ok(Math.abs(area - 48) < 1e-6, `no hole: ${area}`);
 });
 
-// David's spot: the grass beds beside the kerb on the housing side (the spot worked out from his HUD, not a recorded pose).
-test('Haarlemmer Houttuinen: no enclosed bed by the kerb lies more than 5 cm under its paving', { timeout: 120_000 }, async () => {
+test('a sunk bed joined to a large level lawn by a narrow neck lifts without lifting the lawn', () => {
+  // 4 x 4 m sunk bed at (2..6, 8..12) joined by a 1 m neck (6..8, 9.5..10.5) to a 12 x 12 m (144 m2 > BED_MAX_M2) lawn at (8..20, 4..16).
+  const paving = emptyMesh();
+  // High paving (0.14) enclosing the small bed and neck; level paving (0.02) enclosing the large lawn.
+  quad(paving, 0, 0, 8, 8, () => 0.14);
+  quad(paving, 0, 12, 8, 20, () => 0.14);
+  quad(paving, 0, 8, 2, 12, () => 0.14);
+  quad(paving, 6, 8, 8, 9.5, () => 0.14);
+  quad(paving, 6, 10.5, 8, 12, () => 0.14);
+  quad(paving, 8, 0, 24, 4, () => 0.02);
+  quad(paving, 8, 16, 24, 20, () => 0.02);
+  quad(paving, 20, 4, 24, 16, () => 0.02);
+  const park = emptyMesh();
+  quad(park, 2, 8, 6, 12, () => 0.02);
+  quad(park, 6, 9.5, 8, 10.5, () => 0.02);
+  quad(park, 8, 4, 20, 16, () => 0.02);
+  const layers = { paving, park };
+  assert.equal(raiseGreenBeds(layers, [0, 0, 24, 20]).beds, 1);
+  const { positions: p, indices: ix } = layers.park;
+  let bedLifted = 0, lawnFlat = 0;
+  for (let t = 0; t < ix.length; t += 3) {
+    const [a, b, c] = [ix[t] * 3, ix[t + 1] * 3, ix[t + 2] * 3];
+    const cx = (p[a] + p[b] + p[c]) / 3, cz = (p[a + 2] + p[b + 2] + p[c + 2]) / 3;
+    if (cx < 5.5) { assert.ok(Math.abs(cz - (0.14 - BED_UNDER_M)) < 0.015, `bed should lift: ${cz}`); bedLifted++; }
+    if (cx > 9) { assert.equal(cz, 0.02, `large lawn must stay flat: ${cz}`); lawnFlat++; }
+  }
+  assert.ok(bedLifted > 0 && lawnFlat > 0);
+});
+
+test('a sunk bed behind a narrow (<0.5 m) paving strip lifts without joining the lawn beyond it', () => {
+  // 4 x 4 m sunk bed at (2..6, 8..12) separated from a 12 x 12 m lawn at (6.2..18.2, 4..16) by a 0.2 m paving strip (6.0..6.2),
+  // which falls strictly between BED_RES_M = 0.5 m sample centers (5.75 and 6.25).
+  const paving = emptyMesh();
+  quad(paving, 0, 0, 6.2, 8, () => 0.14);
+  quad(paving, 0, 12, 6.2, 20, () => 0.14);
+  quad(paving, 0, 8, 2, 12, () => 0.14);
+  quad(paving, 6.0, 8, 6.2, 12, () => 0.14);
+  quad(paving, 6.2, 0, 22, 4, () => 0.02);
+  quad(paving, 6.2, 16, 22, 20, () => 0.02);
+  quad(paving, 18.2, 4, 22, 16, () => 0.02);
+  const park = emptyMesh();
+  quad(park, 2, 8, 6.0, 12, () => 0.02);
+  quad(park, 6.2, 4, 18.2, 16, () => 0.02);
+  const layers = { paving, park };
+  assert.equal(raiseGreenBeds(layers, [0, 0, 22, 20]).beds, 1);
+  const { positions: p, indices: ix } = layers.park;
+  let bedLifted = 0, lawnFlat = 0;
+  for (let t = 0; t < ix.length; t += 3) {
+    const [a, b, c] = [ix[t] * 3, ix[t + 1] * 3, ix[t + 2] * 3];
+    const cx = (p[a] + p[b] + p[c]) / 3, cz = (p[a + 2] + p[b + 2] + p[c + 2]) / 3;
+    if (cx < 5.8) { assert.ok(Math.abs(cz - (0.14 - BED_UNDER_M)) < 0.015, `bed should lift: ${cz}`); bedLifted++; }
+    if (cx > 6.5) { assert.equal(cz, 0.02, `lawn beyond strip must stay flat: ${cz}`); lawnFlat++; }
+  }
+  assert.ok(bedLifted > 0 && lawnFlat > 0);
+});
+
+// David's spot: the grass beds beside the kerb on the housing side (the spot worked out from his HUD, not a recorded pose),
+// plus the two narrow-strip / narrow-neck leftovers on the Haarlemmer Houttuinen (local -799.1,1378.6 = 4.888243,52.382472)
+// and nearby (4.889526,52.380163).
+test('Haarlemmer Houttuinen and narrow-strip beds: no enclosed bed lies more than 5 cm under its paving', { timeout: 120_000 }, async () => {
   const read = async (p: string) => { const b = readFileSync(`public/data/extracts/amsterdam/${p}`); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
   const store = new GroundStore(read, { parks: true, roads: true, rails: true });
   await store.init();
   const at = toLocal(4.888879, 52.382558), input = await store.cellInput(store.cellAt(at[0], at[1]), 0);
-  const near = (on: boolean) => greenBeds(buildCell({ ...input, greenBeds: on })).filter(b => Math.hypot(b.x - at[0], b.y - at[1]) < 45);
-  assert.ok(near(false).some(b => b.drop > 0.12 && b.m2 < 15), 'the bed was a pit');
+  const bedsOff = greenBeds(buildCell({ ...input, greenBeds: false }));
+  const bedsOn = greenBeds(buildCell({ ...input, greenBeds: true }));
+  const near = (beds: typeof bedsOff) => beds.filter(b => Math.hypot(b.x - at[0], b.y - at[1]) < 45);
+  assert.ok(near(bedsOff).some(b => b.drop > 0.12 && b.m2 < 15), 'the bed was a pit');
+  assert.deepEqual(near(bedsOn).filter(b => b.drop > 0.05), []);
 
-  // One bed of 4 m2 joins a lawn of 408 m2 that already lies level with its paving: one piece to raiseGreenBeds, over BED_MAX_M2 (TODO).
-  const joined = (b: { x: number; y: number; m2: number }) => b.m2 < 5 && Math.hypot(b.x + 799.1, b.y - 1378.6) < 1;
-  assert.deepEqual(near(true).filter(b => b.drop > 0.05 && !joined(b)), []);
+  // Named regression 1: 4 m2 bed on Haarlemmer Houttuinen (local -799.1, 1378.6 / 4.888243,52.382472) that joined a 408 m2 lawn.
+  const hh = toLocal(4.888243, 52.382472);
+  const hhOff = bedsOff.find(b => Math.hypot(b.x - hh[0], b.y - hh[1]) < 1.5);
+  const hhOn = bedsOn.find(b => Math.hypot(b.x - hh[0], b.y - hh[1]) < 1.5);
+  assert.ok(hhOff && hhOff.drop > 0.1, `expected pit before at (-799.1,1378.6): ${hhOff?.drop}`);
+  assert.ok(hhOn && hhOn.drop <= 0.05, `expected lifted bed at (-799.1,1378.6): ${hhOn?.drop}`);
+
+  // Named regression 2: small bed behind a <0.5 m strip at 4.889526,52.380163.
+  const s2 = toLocal(4.889526, 52.380163);
+  const s2Off = bedsOff.find(b => Math.hypot(b.x - s2[0], b.y - s2[1]) < 1.5);
+  const s2On = bedsOn.find(b => Math.hypot(b.x - s2[0], b.y - s2[1]) < 1.5);
+  assert.ok(s2Off && s2Off.drop > 0.1, `expected pit before at 4.889526,52.380163: ${s2Off?.drop}`);
+  assert.ok(s2On && s2On.drop <= 0.05, `expected lifted bed at 4.889526,52.380163: ${s2On?.drop}`);
 });

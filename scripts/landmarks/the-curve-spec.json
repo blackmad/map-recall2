@@ -1,0 +1,31 @@
+{
+  "id": "the-curve",
+  "name": "The Curve",
+  "heightMetres": 28.8,
+  "bagYear": 2011,
+  "galleryView": {
+    "theta": 2.35,
+    "phi": 1.35
+  },
+  "partyWallBearings": [],
+  "partyWallNote": "Freestanding elliptical office building (TT Vasumweg 58, Amsterdam-Noord) surrounded by parking and plazas on all sides; zero party walls.",
+  "surveyedSource": "BAG pand 0363100012240291 (CC0) and 3DBAG LoD2.2 shell (CC BY 4.0; ground -0.82 m NAP, main roof ellipse +25.85 m, rooftop mechanical penthouse +28.80 m) in native east/south metres (scripts/landmarks/the-curve-footprints.json, bag-shell-prepare.ts). Six-storey convex-sloped elliptical glass curtain wall (Ed Veenendaal & OeverZaaijer / OZ Architect, facade by Octatube, 2011-2012) read from 9 Gemeente Amsterdam panoramas (CC BY 4.0): w01-228 (TMX7316010203-002347_pano_0001_000041, 2021-12-24), w02-51 (recording_2025-09-22_09-57-45_02772, 2025-09-22), w04-218 (recording_2024-10-23_07-33-22_01189, 2024-10-23), w05-38 (recording_2025-09-22_09-57-45_02773, 2025-09-22), w06-209 (TMX7316010203-001750_pano_0003_002898, 2020-06-17), w07-199 (TMX7316010203-001071_pano_0001_001149, 2019-01-24), w10-239 (TMX7316010203-001071_pano_0001_001159, 2019-01-24), w11-248 (TMX7316010203-001071_pano_0001_001160, 2019-01-24), w12-62 (recording_2025-09-22_09-57-45_02776, 2025-09-22). Three unphotographed walls (w03-27, w08-15, w09-180) continue the same elliptical curtain wall and are marked inferred in scripts/landmarks/the-curve-inventory.json.",
+  "materialOverrides": {
+    "glass": "#436073",
+    "copper": "#8ec6ca",
+    "slate": "#3d454d",
+    "frame": "#c8d0d4",
+    "sandstone": "#d2dade",
+    "stone": "#f4f6f8",
+    "concrete": "#9fa4a6",
+    "bronze": "#2d343b"
+  },
+  "attribution": {
+    "title": "The Curve, TT Vasumweg 58, Amsterdam-Noord",
+    "author": "Map Recall",
+    "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-09-22_09-57-45_02772/",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "Original texture-free flat-colour geometry on the exact BAG polygon (CC0) and 3DBAG LoD2.2 roof profile (CC BY 4.0) of pand 0363100012240291: convex-sloped 6-storey elliptical point-fixed curtain wall with recessed glass panels, structural mullion/transom grid, internal floor-slab spandrels, stainless-steel spider-bolt clamps, slanted silver-framed NE entrance and vertical WSW entrance portals, continuous pale aqua-green glass rooftop windscreen crown with diagonal steel raking struts, recessed rooftop mechanical penthouse, and curved white 'THE CURVE' rooftop lettering, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+  }
+}

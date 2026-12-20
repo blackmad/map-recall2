@@ -1,0 +1,54 @@
+{
+  "id": "the-curve",
+  "countedBy": "lane lane/landmark-the-curve-20261220 from Gemeente Amsterdam panoramas recording_2025-09-22_09-57-45_02773 (NE flank w05-38, 2025-09-22) and recording_2024-10-23_07-33-22_01189 (SW flank w04-218, 2024-10-23) plus aimed views w02-51, w11-248, w12-62. The Curve is a 6-storey continuous point-fixed glass curtain wall separated by 0.42 m dark floor-slab spandrel bands. On each flank, storeys 2-6 read as 1 continuous curved ribbon glazing band across the bearing projection, while the ground floor is split into 3 glazing segments by the recessed entrance portal.",
+  "facades": [
+    {
+      "name": "ne-flank-w05",
+      "bearing": 38,
+      "photo": "artifacts/landmark-briefs/the-curve/w05-38.jpg",
+      "heightM": [0, 25.85],
+      "openings": ["glass"],
+      "rows": [3, 1, 1, 1, 1, 1],
+      "columns": 8,
+      "mixedRows": [
+        {
+          "row": 0,
+          "rowSizes": "mixed",
+          "evidence": "recording_2025-09-22_09-57-45_02773 (w05-38) and recording_2025-09-22_09-57-45_02772 (w02-51): slanted NE entrance splits the ground-floor ribbon",
+          "openings": [
+            {"kind": "ribbon-se", "w": 18.3},
+            {"kind": "ne-entrance", "w": 3.6},
+            {"kind": "ribbon-nw", "w": 30.1}
+          ]
+        }
+      ],
+      "symmetric": false,
+      "gables": 1,
+      "note": "NE curved flank (w05-38, bearing 38 deg), 6 storeys (0-25.85 m main curtain-wall shell). Ground row is split into 3 glazing runs by the slanted brushed-silver NE entrance portal; storeys 2-6 are continuous point-fixed glass ribbon bands separated by 0.42 m dark floor-slab spandrels. The 1 roofline peak in the orthographic silhouette is the recessed rooftop mechanical penthouse rising 2.9 m above the main roof rim (3DBAG RoofSurface 47)."
+    },
+    {
+      "name": "sw-flank-w04",
+      "bearing": 218,
+      "photo": "artifacts/landmark-briefs/the-curve/w04-218.jpg",
+      "heightM": [0, 25.85],
+      "openings": ["glass"],
+      "rows": [3, 1, 1, 1, 1, 1],
+      "columns": 8,
+      "mixedRows": [
+        {
+          "row": 0,
+          "rowSizes": "mixed",
+          "evidence": "TMX7316010203-001071_pano_0001_001160 (w11-248) and TMX7316010203-001071_pano_0001_001159 (w10-239): dark-framed WSW entrance near the NW end splits the ground-floor ribbon",
+          "openings": [
+            {"kind": "ribbon-nw", "w": 2.1},
+            {"kind": "wsw-entrance", "w": 1.5},
+            {"kind": "ribbon-se", "w": 45.7}
+          ]
+        }
+      ],
+      "symmetric": false,
+      "gables": 1,
+      "note": "SW curved flank (w04-218, bearing 218 deg), 6 storeys (0-25.85 m main curtain-wall shell). Ground row is split into 3 glazing runs by the dark-framed WSW entrance portal near the NW vertical end; storeys 2-6 are continuous point-fixed glass ribbon bands separated by 0.42 m dark floor-slab spandrels. The 1 roofline peak in the orthographic silhouette is the recessed rooftop mechanical penthouse rising 2.9 m above the main roof rim (3DBAG RoofSurface 47)."
+    }
+  ]
+}
