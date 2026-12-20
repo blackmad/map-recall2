@@ -1538,17 +1538,21 @@ export function clipMeshAtCuts(m: MeshArrays, cuts: readonly Cut[], outside: (x:
     const xs = v.map(i => p[i * 3]), ys = v.map(i => p[i * 3 + 1]), zs = v.map(i => p[i * 3 + 2]);
     const span = Math.max(...zs) - Math.min(...zs);
     const area2 = Math.abs((xs[1] - xs[0]) * (ys[2] - ys[0]) - (ys[1] - ys[0]) * (xs[2] - xs[0]));
-    if (span <= PORTAL_CLIP_SPAN_M || area2 < 1e-4) { keep.push(...v); continue; }
+    if (area2 < 1e-4) { keep.push(...v); continue; }
+    const tb = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+    const local = rings.filter(r => !(r.bbox[2] < tb[0] || r.bbox[0] > tb[2] || r.bbox[3] < tb[1] || r.bbox[1] > tb[3])).map(r => r.ring);
+    if (!local.length || (keepInside && span <= PORTAL_CLIP_SPAN_M)) { keep.push(...v); continue; }
     const side = v.map((_, j) => cutMargin(cuts, xs[j], ys[j], opts));
     const ins = side.filter(s => s.margin > PORTAL_CLIP_EPS_M).length, outs = side.filter(s => s.margin < -PORTAL_CLIP_EPS_M).length;
+    // A !keepInside layer (land, park fills: masked out inside open tunnel slots anyway) whose triangle lies entirely
+    // inside an open slot is dropped instead of hanging above the lowered road (Overschiestraat w7381205, w224504154).
+    if (!keepInside && ins === 3 && !outs) { out ??= { positions: m.positions.slice(), uvs: m.uvs.slice(), indices: [], ...(m.colors ? { colors: m.colors.slice() } : {}) }; st.dropped++; continue; }
     // Only across a wall: an open side (a merged neighbour's strip, the ramp's top, a portal) has no face to close the step.
     // With `ends` (#269): a triangle whose outside vertices all lie over a mouth's lid crosses only the end line (the
     // headwall closes it), however near an open side its inside vertices are.
     const lid = ends ? v.map((_, j) => (side[j].margin < -PORTAL_CLIP_EPS_M ? mouthLid(cuts, xs[j], ys[j]) : NaN)) : null;
     const overLid = !!lid && side.every((q, j) => !(q.margin < -PORTAL_CLIP_EPS_M) || lid[j] === lid[j]);
     if (!ins || !outs || (!overLid && side.some(q => !q.walled && Math.abs(q.margin) < 6))) { keep.push(...v); continue; }
-    const tb = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
-    const local = rings.filter(r => !(r.bbox[2] < tb[0] || r.bbox[0] > tb[2] || r.bbox[3] < tb[1] || r.bbox[1] > tb[3])).map(r => r.ring);
     const tri: Polygon = [[[xs[0], ys[0]], [xs[1], ys[1]], [xs[2], ys[2]], [xs[0], ys[0]]]];
     let outer: MultiPolygon, inner: MultiPolygon;
     try { outer = polygonClipping.difference(tri, ...local); inner = keepInside ? polygonClipping.difference(tri, outer) : []; } catch { st.failed++; keep.push(...v); continue; }

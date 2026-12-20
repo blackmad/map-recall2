@@ -452,6 +452,25 @@ test('measuredDeckBody: a registered dry deck with under is slab-only (no guesse
   }
 });
 
+test('measuredDeckBody: a way-deck over both water and street under-spans stays open and pier-free over under (Saskia van Uijlenburgkade OSM7382983)', () => {
+  const surface = new GroundSurface(null as never, null as never, 0);
+  surface.relief = () => -2.5;
+  const n = 41, x = Float64Array.from({ length: n }, (_, i) => i * 2), y = new Float64Array(n), s = Float64Array.from(x);
+  const d = surface.addDeck({
+    id: 'OSM7382983', name: 'A10 slip', family: 'way-deck', x, y, s, h: new Float64Array(n).fill(6.0),
+    halfWidth: new Float64Array(n).fill(4.5), water: [30, 44], deck: [6, 78], bbox: [-5, -5, 85, 5],
+    under: [[44, 78]],
+  });
+  const info: { piers: number; abutments: number }[] = [];
+  const body = measuredDeckBody(d, () => -2.5, (px) => px >= 30 && px <= 44, -1.8, () => d.z[20], info as never);
+  assert.equal(info[0].piers, 0, 'no guessed piers across under-span streets');
+  // Across the middle of the under-span (x in 46..68, before the approach ease), no deckBody vertex drops below +1.0 m.
+  for (let i = 0; i < body.positions.length; i += 3) {
+    const px = body.positions[i], pz = body.positions[i + 2];
+    if (px >= 46 && px <= 68) assert.ok(pz > 1.0, `no abutment wall in under-span at x=${px.toFixed(1)}: z=${pz.toFixed(2)}`);
+  }
+});
+
 test('GroundStore default mode: Overschiestraat (w115607423) and Vlaardingenlaan (w120416725, w125607506) have overhead viaduct decks and clear headroom', { skip: !haveCells, timeout: 300_000 }, async () => {
   const { GroundStore, toLocal } = await import('./groundStore');
   const { buildCell } = await import('./groundCell');

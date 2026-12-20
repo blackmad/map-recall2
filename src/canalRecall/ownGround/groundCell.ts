@@ -636,7 +636,7 @@ export function buildCell(input: CellInput): BuiltCell {
     if (probes.every(([px, py]) => inGreenUnion(px, py))) { greenCulled++; return true; }
     return false;
   };
-  const keepLand = (x: number, y: number) => inCell(x, y) && (!mask || maskDistance(mask, x, y) > -(step * 0.71 + 0.2)) && !underOwnSurface(x, y) && !underGreen(x, y);
+  const keepLand = (x: number, y: number) => inCell(x, y) && (!mask || maskDistance(mask, x, y) > -(step * 0.71 + 0.2)) && (!cutMask || maskDistance(cutMask, x, y) > -(step * 0.71 + 0.2)) && !underOwnSurface(x, y) && !underGreen(x, y);
   // Ground v2 (groundV2Keep.ts): only the quads near where the worker keeps its own surface.
   const v2Keep = typeof input.bakedSurface === 'object' ? input.bakedSurface : null;
   /**
@@ -860,8 +860,15 @@ export function buildCell(input: CellInput): BuiltCell {
     const onCarriage = roadIndex ? (x: number, y: number) => roadIndex.findAll(x, y).some(k => roadIndex.drawClass(k) === 'carriage') : undefined;
     const signs = motorEntrySigns(local, own), rails = motorRails(local, own, onCarriage);
     const m = emptyMesh(true);
-    for (const sign of signs) drawMotorSign(m, sign, onStreet);
-    for (const rail of rails) motorRailM += drawMotorRail(m, rail, onStreet);
+    // Motorway signs and guardrails belong on the above-ground carriageway, never dropped onto a tunnel cut floor below (Overschiestraat w93467504, w224504154).
+    const onMotor: HeightFn = !cuts.length ? onStreet : (x, y) => {
+      const w = surface.deckWeight(x, y);
+      if (w <= 0) return landZ(x, y);
+      const h = surface.height(x, y);
+      return w >= 1 ? h : h * w + (landZ(x, y) + h - surface.ground(x, y)) * (1 - w);
+    };
+    for (const sign of signs) drawMotorSign(m, sign, onMotor);
+    for (const rail of rails) motorRailM += drawMotorRail(m, rail, onMotor);
     add('furniture', m, 'park');
     motorSigns = signs.length;
   }

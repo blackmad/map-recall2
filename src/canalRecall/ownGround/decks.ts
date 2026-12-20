@@ -309,8 +309,9 @@ export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater:
   // over its whole length, no guessed piers or solid ends. A street may pass under its edge where the centre line is
   // already over land or beside a ditch/canal, so a solid end or guessed pier would stand in it (Vlaardingenlaan
   // w125607506/w738596215, Overschiestraat w32011213, Haarlemmerweg w7379489, Gulden Kruispad w898580149).
-  const slabOnly = p.family === DRY_WAY_DECK && !!p.under?.length;
-  if (slabOnly) {
+  const drySlabOnly = p.family === DRY_WAY_DECK && !!p.under?.length;
+  const slabOnly = drySlabOnly || (p.family === 'way-deck' && !!p.under?.length);
+  if (drySlabOnly) {
     spans = [[rows[0].s, rows[rows.length - 1].s]];
     floorZ = Math.min(waterZ, ...rows.map(r => Math.min(r.gL, r.gR)));
   } else if (!spans.length && p.under?.length) {
@@ -321,11 +322,17 @@ export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater:
     }
     if (Number.isFinite(minG)) floorZ = minG;
   }
-  // A dry overpass is open over its quays too, not over the mapped water alone: its body stood as a wall across the
-  // Westerdokskade cycle path and the Korte Prinsengracht's west quay under BRU0095 (David, 2026-12-18: "an opaque wall I can ride through").
-  else if (spans.length && p.under?.length && isDryOverpass(p.id)) {
+  // A dry overpass or way-deck over both water and streets is open over its under-spans too, not over the mapped water
+  // alone: without this, its body stood as a solid abutment wall across the Westerdokskade cycle path (BRU0095) and
+  // across Saskia van Uijlenburgkade and its cycle paths (OSM7382983: w7382879, w738608552, w667342070, w129929534).
+  else if (spans.length && p.under?.length && (isDryOverpass(p.id) || p.family === 'way-deck')) {
     const r0 = rows[0].s, r1 = rows[rows.length - 1].s, all = [...spans, ...p.under.map(([a, b]): [number, number] => [Math.max(a, r0), Math.min(b, r1)])].filter(([a, b]) => b > a).sort((a, b) => a[0] - b[0]);
     spans = []; for (const q of all) { const l = spans[spans.length - 1]; if (l && q[0] <= l[1]) l[1] = Math.max(l[1], q[1]); else spans.push([q[0], q[1]]); }
+    let minG = floorZ;
+    for (const r of rows) {
+      if (p.under.some(([a, b]) => r.s >= a - 1 && r.s <= b + 1)) minG = Math.min(minG, r.gL, r.gR, ground(r.c[0], r.c[1]));
+    }
+    if (Number.isFinite(minG)) floorZ = minG;
   }
   const hint = registerHint(p.id);
   const onSpan = idx.filter(i => p.s[i] >= p.deck[0] && p.s[i] <= p.deck[1]);
