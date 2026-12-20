@@ -296665,6 +296665,10 @@
     "facingOffsetDegrees": 0,
     "heightMetres": 18.2,
     "bagYear": 1777,
+    "galleryView": {
+      "theta": 2.9,
+      "phi": 1.05
+    },
     "materialOverrides": {
       "greyBrick": "#3c4144",
       "ochre": "#eceae2",

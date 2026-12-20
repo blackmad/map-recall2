@@ -536,12 +536,20 @@ export function buildRechthuisWatergraafsmeer(_w: number, _d: number, b: Buildin
     sashDress(fRis, bayTs[1] - 0.82, bayTs[1] + 0.82, 0.72, 3.65, 3, 4);
     for (const tb of bayTs) sashDress(fRis, tb - 0.82, tb + 0.82, 4.55, 8.15, 4, 6);
 
-    // Bay 5 recessed doorway dress: stone threshold, inner white frame + glazed door, iron transom grille
+    // Bay 5 recessed doorway dress: stone threshold, inner white frame, dark glazed door stiles/rails, iron transom grille
     const dt = bayTs[2];
     slab(fRis, dt, 0.02, 1.66, 0.12, 0.68, 'stone', -0.70, 0);
     slab(fRis, dt - 0.68, 0.14, 0.14, 2.52, 0.08, 'ochre', -0.70, 0);
     slab(fRis, dt + 0.68, 0.14, 0.14, 2.52, 0.08, 'ochre', -0.70, 0);
     slab(fRis, dt, 2.66, 1.66, 0.10, 0.09, 'ochre', -0.70, 0);
+    // Dark bronze door leaf: solid lower kick panel + vertical stiles + glazing rails (matches w02-321.alt.jpg)
+    slab(fRis, dt, 0.14, 1.24, 0.88, 0.06, 'bronze', -0.66, 0);
+    slab(fRis, dt - 0.56, 0.14, 0.14, 2.52, 0.06, 'bronze', -0.66, 0);
+    slab(fRis, dt + 0.56, 0.14, 0.14, 2.52, 0.06, 'bronze', -0.66, 0);
+    slab(fRis, dt, 1.02, 0.06, 1.64, 0.05, 'bronze', -0.66, 0);
+    slab(fRis, dt, 1.56, 1.12, 0.05, 0.05, 'bronze', -0.66, 0);
+    slab(fRis, dt, 2.10, 1.12, 0.05, 0.05, 'bronze', -0.66, 0);
+    slab(fRis, dt, 2.58, 1.24, 0.08, 0.06, 'bronze', -0.66, 0);
     // Decorative iron transom grille near outer reveal
     slab(fRis, dt, 2.75, 1.68, 0.05, 0.05, 'bronze', -0.14, 0);
     for (let k = -2; k <= 2; k++) {
@@ -698,6 +706,18 @@ export function buildRechthuisWatergraafsmeer(_w: number, _d: number, b: Buildin
       pier.rotateY(-a);
       pier.translate(Math.cos(a) * pierR, 15.72, Math.sin(a) * pierR);
       placeCupCol(pier, 'ochre');
+      // Arched spandrel haunches between adjacent piers forming 8 arched belfry heads
+      const aMid = (i * Math.PI) / 4;
+      const spandrelL = new T.BoxGeometry(0.18, 0.24, 0.20);
+      spandrelL.rotateZ(0.45);
+      spandrelL.rotateY(-aMid + Math.PI / 2);
+      spandrelL.translate(Math.cos(aMid - 0.18) * pierR, 16.06, Math.sin(aMid - 0.18) * pierR);
+      placeCupCol(spandrelL, 'ochre');
+      const spandrelR = new T.BoxGeometry(0.18, 0.24, 0.20);
+      spandrelR.rotateZ(-0.45);
+      spandrelR.rotateY(-aMid + Math.PI / 2);
+      spandrelR.translate(Math.cos(aMid + 0.18) * pierR, 16.06, Math.sin(aMid + 0.18) * pierR);
+      placeCupCol(spandrelR, 'ochre');
     }
     const bellFloor = new T.CylinderGeometry(0.84, 0.84, 0.12, 8);
     bellFloor.translate(0, 15.12, 0);
@@ -717,12 +737,13 @@ export function buildRechthuisWatergraafsmeer(_w: number, _d: number, b: Buildin
     const bCorn = new T.CylinderGeometry(1.30, 1.18, 0.14, 8);
     bCorn.translate(0, 16.53, 0);
     placeCupCol(bCorn, 'ochre');
+    // Weathered grey lead/zinc ogee dome (matches ref-ne.jpg; verdigris copper stays on chimney caps)
     const dome1 = new T.CylinderGeometry(0.88, 1.22, 0.44, 8, 1, true);
     dome1.translate(0, 16.82, 0);
-    placeCupCol(dome1, 'copper');
+    placeCupCol(dome1, 'slate');
     const dome2 = new T.CylinderGeometry(0.08, 0.88, 0.42, 8, 1, true);
     dome2.translate(0, 17.25, 0);
-    placeCupCol(dome2, 'copper');
+    placeCupCol(dome2, 'slate');
     const finialBall = new T.SphereGeometry(0.14, 12, 8);
     finialBall.translate(0, 17.48, 0);
     placeCupCol(finialBall, 'ochre');
