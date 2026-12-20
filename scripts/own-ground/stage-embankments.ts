@@ -72,14 +72,14 @@ async function main(): Promise<void> {
         };
         const wide = (f: 1 | -1) => { const s = side(f), free = room(f), l = Math.max(0, Math.min(s, free)); return [Number(l.toFixed(1)), Number(Math.max(0, Math.min(BANK_MAX_M, free - l)).toFixed(1))]; }, [sl, bl] = wide(1), [sr, br] = wide(-1);
         // A path just in front of the bridge's end (where the street passes): the strip starts FRONT_M behind it. The deck's own end lies 6 m back.
-        const u0: V = [(st[1][0] - st[0][0]) / STEP_M, (st[1][1] - st[0][1]) / STEP_M]; let back = 0;
+        const u0: V = [(st[1][0] - st[0][0]) / STEP_M, (st[1][1] - st[0][1]) / STEP_M]; let back = -Infinity;
         for (const q of all) { if (q.w === w || used.has(q.w.id) || own.has(q.w.id) || isBridge(q.w)) continue; walk(q.p, (x, y) => { const dx = x - node[0], dy = y - node[1], t = dx * u0[0] + dy * u0[1], d = u0[0] * dy - u0[1] * dx; if (t <= 1 && t > -FRONT_M && d < sl + 2 && d > -sr - 2 && relief(x, y) < z[j] - g * j * STEP_M - 1) back = Math.max(back, t + FRONT_M); }); }
         // The edge of the surveyed deck across the strip, as a line: the ground is raised right up to it and not under it.
         const edge: V[] = []; for (let d = -sr; d <= sl + 1e-6; d += 1) { let e = NaN; for (let a = -EDGE_M[0]; a <= EDGE_M[1]; a += 0.25) if (index.onDeck(node[0] + u0[0] * a - u0[1] * d, node[1] + u0[1] * a + u0[0] * d)) e = a + 0.25; if (Number.isFinite(e) && e < EDGE_M[1]) edge.push([d, e]); }
         let f0 = 0, k = 0;
         if (edge.length >= 3) { const md = edge.reduce((s, q) => s + q[0], 0) / edge.length, me = edge.reduce((s, q) => s + q[1], 0) / edge.length, v = edge.reduce((s, q) => s + (q[0] - md) ** 2, 0); k = Math.max(-1, Math.min(1, edge.reduce((s, q) => s + (q[0] - md) * (q[1] - me), 0) / (v || 1))); f0 = me - k * md; }
         // It starts UNDER_DECK_M inside the deck (the road's triangles reach the edge at full height), never further back than the bridge's end, and clear of a path in front.
-        const start = Math.max(back, Math.min(0, f0 - UNDER_DECK_M));
+        const start = Math.max(back, edge.length >= 3 ? Math.min(0, f0 - UNDER_DECK_M) : 0);
         const strip: Embankment = { id: `w${name}`, pts: st.slice(0, j + 1).map(q => fromLocal(q[0], q[1]).map(v => Number(v.toFixed(6))) as V), nap: z.slice(0, j + 1).map((_, i) => Number((z[j] - g * (j - i) * STEP_M + datum).toFixed(2))), l: sl, r: sr, ...(bl < BANK_MAX_M ? { bl } : {}), ...(br < BANK_MAX_M ? { br } : {}), f: [Number(start.toFixed(2)), Number(k.toFixed(3))], ...(edge.length >= 3 ? { e: [Number(f0.toFixed(2)), Number(k.toFixed(3))] as [number, number] } : {}) };
         const thin = sl + sr < MIN_WIDE_M;
         say.add(`${thin ? 'TOO NARROW, left out' : cross ? 'CROSSED, left out' : 'strip'}  ${name} ${w.tags.highway} ${w.tags.name ?? ''}: ${(j * STEP_M).toFixed(1)} m back, up to ${(strip.nap[0] - datum - z[0]).toFixed(1)} m, sides ${strip.l} ${strip.r} bank ${bl} ${br} from ${start.toFixed(1)} m, deck to ${f0.toFixed(1)} m slant ${k.toFixed(2)} (${edge.length}) | ${z.slice(0, j + run + 1).map(v => v.toFixed(1)).join(' ')}`);
