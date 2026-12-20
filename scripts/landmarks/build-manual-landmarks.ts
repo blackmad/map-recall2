@@ -792,6 +792,7 @@ import {buildJungleSwindenstraat} from './jungle-swindenstraat-builder';
 import {buildDeWalvis} from './de-walvis-builder';
 import {buildHotelArena} from './hotel-arena-builder';
 import {buildAstoria} from './astoria-builder';
+import {buildHuisMetDeKolommen} from './huis-met-de-kolommen-builder';
 import {buildOnzeLieveVrouwekerk} from './onze-lieve-vrouwekerk-builder';
 import {buildApollohal} from './apollohal-builder';
 import {buildHuisMetDeKabouters} from './huis-met-de-kabouters-builder';
@@ -1915,6 +1916,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='raadhuisstraat-38-50')buildRaadhuisstraat3850(w,d,helpers);
     else if(id==='keizersgracht-181-183')buildKeizersgracht181183(w,d,helpers);
     else if(id==='astoria')buildAstoria(w,d,helpers);
+    else if(id==='huis-met-de-kolommen')buildHuisMetDeKolommen(w,d,helpers);
     else if(id==='onze-lieve-vrouwekerk')buildOnzeLieveVrouwekerk(w,d,helpers);
     else if(id==='apollohal')buildApollohal(w,d,helpers);
     else if(id==='huis-met-de-kabouters')buildHuisMetDeKabouters(w,d,helpers);
