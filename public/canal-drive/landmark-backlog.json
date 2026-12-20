@@ -11616,7 +11616,8 @@
       "lng": 4.88208,
       "queueRank": 903,
       "origin": "Wikipedia buildings",
-      "status": "pending",
+      "status": "manual-model",
+      "modelId": "onderstation-westerpark",
       "pandIds": [
         "0363100012078545"
       ],
