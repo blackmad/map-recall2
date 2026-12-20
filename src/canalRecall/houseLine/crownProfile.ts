@@ -98,6 +98,12 @@ export interface RowCrown {
   stone?: { copingM?: number; claws?: boolean | 'carved'; crest?: 'pediment' | 'segmental' | 'crest'; hood?: 'dark' | string; neck?: 'panel' | 'cartouche' | 'oculus'; cap?: 'shell' | 'carved'; festoon?: boolean; shoulders?: 'oval' };
   /** `belt`: the canal belt's gable dress (BELT_GABLE). Absent: the kit's stock outlines and trim, byte-identical. */
   dress?: 'belt';
+  /** Warehouse spout gable coping: 'dark' (slim dark brick/slate) or hex; absent: white edge trim as before. */
+  coping?: string;
+  /** Warehouse spout gable attic loading-door open shutter colour (hex). */
+  shutterHex?: string;
+  /** Small arched attic side windows flanking the centre shaft in a wide warehouse gable (Prinseneiland 73-75). */
+  atticSideLights?: number;
 }
 /**
  * The canal belt's gable outlines (lane D, 2026-11-15; David on #391: "Gables still look pretty bad"), from the Herengracht
@@ -244,11 +250,11 @@ function spanAt(prof: readonly V2[], y: number): [number, number] | null {
 }
 
 /** An arch `hw` half-wide rising `rise` over the springing z (a half ellipse), filled, on the end at u = f. */
-function arch(s: RoofSink, f: number, e: number, hw: number, rise: number, z: number, hex: string, proud: number): void {
+function arch(s: RoofSink, f: number, e: number, hw: number, rise: number, z: number, hex: string, proud: number, cx = 0): void {
   const u = f + e * proud, n = 12;
   for (let i = 0; i < n; i++) {
     const a0 = Math.PI * i / n, a1 = Math.PI * (i + 1) / n;
-    s.tri([u, 0, z], [u, hw * Math.cos(a0), z + rise * Math.sin(a0)], [u, hw * Math.cos(a1), z + rise * Math.sin(a1)], [0, 0], [0, 0], [0, 0], 'decal', [e, 0, 0], hex);
+    s.tri([u, cx, z], [u, cx + hw * Math.cos(a0), z + rise * Math.sin(a0)], [u, cx + hw * Math.cos(a1), z + rise * Math.sin(a1)], [0, 0], [0, 0], [0, 0], 'decal', [e, 0, 0], hex);
   }
 }
 /** Stone finials (a post and a ball cap) standing on a crown: each step's outer top corner, or the shoulders' tops beside
@@ -616,7 +622,9 @@ export function rowCrownAccents(s: RoofSink, c: RowCrown, prof: readonly V2[], f
   const slope = (x: number) => R * (1 - Math.abs(x) / d.half);
   const y0 = foot < d.half - 0.01 ? slope(-foot) + 0.04 : 0;
   const stone = rowCrownStone(c);
-  if (stone) stoneCrown(s, c, stone, prof, f, e, d, y0, trimHex, openingZ(c, d, y0));
+  const copingHex = c.coping === 'dark' ? '#362e29' : (typeof c.coping === 'string' && /^#[0-9a-f]{6}$/i.test(c.coping) ? c.coping : null);
+  if (copingHex) edgeBand(s, prof, f, e, 0.07, foot, copingHex);
+  else if (stone) stoneCrown(s, c, stone, prof, f, e, d, y0, trimHex, openingZ(c, d, y0));
   else edgeBand(s, prof, f, e, c.shape === 'point' ? 0.2 : 0.15, foot, trimHex);
   if (c.shape === 'neck' && !stone) {
     // Scroll pieces: a broad white stone band along each claw (the brick shows inside it) ending in a volute at the
@@ -679,6 +687,64 @@ export function rowCrownAccents(s: RoofSink, c: RowCrown, prof: readonly V2[], f
       rect(s, f, e, -0.025, 0.025, z0, zs, trimHex, PROUD_HI + 0.004);
       return;
     }
+  }
+  // Warehouse spout gable hoist beam (hijsbalk): real 3D projecting beam + pale collar cap + iron hook near apex.
+  if (c.hoist && c.shape === 'spout') {
+    const bz = T - Math.min(0.45, spoutTop(c) * 0.45);
+    rect(s, f, e, -0.17, 0.17, bz - 0.12, bz + 0.12, '#dcd6cb', PROUD_HI + 0.004);
+    prism(s, [[-0.08, bz - 0.08], [0.08, bz - 0.08], [0.08, bz + 0.08], [-0.08, bz + 0.08]], f, e, 0.92, 0.04, '#24201c');
+    rect(s, f, e, -0.025, 0.025, bz - 0.42, bz - 0.08, '#1a1c1e', 0.86);
+  }
+  // Wide warehouse gable small arched attic side windows (Prinseneiland 73-75)
+  if (c.atticSideLights && c.atticSideLights > 0 && c.shape === 'spout') {
+    const sideZ0 = y0 + 0.35, sideZ1 = Math.min(T - 0.85, sideZ0 + 0.95);
+    const spSide = spanAt(prof, sideZ1);
+    const maxX = spSide ? Math.min(-spSide[0], spSide[1]) - 0.3 : foot * 0.65;
+    if (sideZ1 - sideZ0 >= 0.5 && maxX > 1.3) {
+      const n = c.atticSideLights;
+      for (const sg of [-1, 1]) {
+        for (let j = 0; j < n; j++) {
+          const cx = sg * (1.05 + (j + 0.5) / n * (maxX - 1.05));
+          const whw = Math.min(0.32, (maxX - 1.05) / n * 0.3);
+          const zs = sideZ1 - whw * 0.7;
+          rect(s, f, e, cx - whw, cx + whw, sideZ0, zs, GLASS, PROUD_HI);
+          arch(s, f, e, whw, whw * 0.7, zs, GLASS, PROUD_HI, cx);
+          rect(s, f, e, cx - whw - 0.04, cx + whw + 0.04, sideZ0 - 0.06, sideZ0, '#cfc6b4', PROUD_HI);
+        }
+      }
+    }
+  }
+  if (c.hoist && (c.shape === 'spout' || c.shutterHex)) {
+    // Full-sized arched warehouse attic loading door with iron railing + optional paired open shutters.
+    const rise = Math.min(hw * 0.65, (z1 - z0) * 0.32), zs = z1 - rise;
+    const fHex = copingHex && !c.shutterHex && c.attic === 0 ? '#242628' : trimHex;
+    rect(s, f, e, -hw - fr, hw + fr, z0 - fr, zs, fHex);
+    arch(s, f, e, hw + fr, rise + fr * 0.5, zs, fHex, PROUD);
+    rect(s, f, e, -hw, hw, z0, zs, GLASS, PROUD_HI);
+    arch(s, f, e, hw, rise, zs, GLASS, PROUD_HI);
+    rect(s, f, e, -hw - fr - 0.05, hw + fr + 0.05, z0 - fr - 0.06, z0 - fr, fHex, PROUD_HI);
+    rect(s, f, e, -0.025, 0.025, z0, zs, fHex, PROUD_HI + 0.004);
+    // Iron safety rail across lower third
+    const rz = z0 + (zs - z0) * 0.42;
+    rect(s, f, e, -hw, hw, rz - 0.02, rz + 0.02, '#1a1c1e', PROUD_HI + 0.006);
+    if (c.shutterHex && /^#[0-9a-f]{6}$/i.test(c.shutterHex)) {
+      const sw = Math.min(hw * 0.88, Math.max(0.28, inner - hw - 0.08));
+      if (sw >= 0.24) {
+        for (const sg of [-1, 1]) {
+          const sa = sg < 0 ? -hw - fr - 0.02 - sw : hw + fr + 0.02;
+          const sb = sg < 0 ? -hw - fr - 0.02 : hw + fr + 0.02 + sw;
+          rect(s, f, e, sa, sb, z0, zs, c.shutterHex, PROUD_HI + 0.004);
+          // Curved shutter top cap
+          const ca = sg < 0 ? sb - sw * 0.72 : sa, cb = sg < 0 ? sb : sa + sw * 0.72;
+          rect(s, f, e, ca, cb, zs, z1, c.shutterHex, PROUD_HI + 0.004);
+          for (const fz of [0.24, 0.76]) {
+            const hz = z0 + (zs - z0) * fz;
+            rect(s, f, e, sa + 0.02, sb - 0.02, hz - 0.025, hz + 0.025, '#1a1c1e', PROUD_HI + 0.008);
+          }
+        }
+      }
+    }
+    return;
   }
   rect(s, f, e, -hw - fr, hw + fr, z0 - fr, z1 + fr, trimHex);
   rect(s, f, e, -hw, hw, z0, z1, GLASS, PROUD_HI);

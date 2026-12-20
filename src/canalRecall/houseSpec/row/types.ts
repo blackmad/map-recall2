@@ -223,6 +223,39 @@ export interface RowDesign {
    *  balustrade): its rise over the cornice line (m), its top's kind as the crown piece draws it, and its width. Drawn
    *  through rowFront's crown.piece. Absent: none. */
   crownPiece?: RowField<{ riseM: number; kind: string; widthM?: number }>;
+  /** A warehouse front's centred loading-door bay (Prinseneiland pakhuizen): white-framed glazed loading doors stacked up
+   *  the centre axis across every storey, with optional paired open wooden shutters and white surround quoins. Absent: none. */
+  warehouseBay?: RowField<RowWarehouseBay>;
+}
+/** A converted warehouse's centred loading-door bay (RowDesign.warehouseBay). Every part is drawn only as stated. */
+export interface RowWarehouseBay {
+  /** Open flanking shutter colour: a hex or named colour ('red' | 'oxblood' | 'green' | 'charcoal' | 'dark' | 'none').
+   *  Absent or 'none': white-framed loading-door bay with no shutters (e.g. Prinseneiland 23, 75, 77). */
+  shutters?: string;
+  /** Whether the ground storey has shutters (default true when shutters is set; false on 79-81 & 83-85). */
+  groundShutters?: boolean;
+  /** Explicit storey indices (0 = ground, 1 = 1st upper, ...) that carry shutters; absent = all storeys (respecting groundShutters). */
+  shutterStoreys?: number[];
+  /** White stone quoins/blocks flanking the loading-door frame. */
+  quoins?: boolean;
+  /** Subtle white arched headers and impost blocks on loading doors (Prinseneiland 77). */
+  archedImposts?: boolean;
+  /** Projecting timber hoist beam centred over the loading-door bay (useful on straight-cornice fronts). */
+  hoist?: boolean;
+  /** Number of small low round-arched warehouse side windows (boogvensters) on each side of the loading bay (1 for narrow 3-bay fronts, 3 for wide 7-bay fronts like Prinseneiland 23 & 73-75). */
+  sideBays?: number;
+  /** Ground-storey door paint hex (e.g. '#efece4' white on 77 & 79-81, '#1e2022' black on 25). */
+  groundDoorHex?: string;
+  /** Loading-door / window frame colour hex (default white; e.g. '#202224' dark on Prinseneiland 25). */
+  frameHex?: string;
+  /** Side-window frame colour hex (default dark brick reveal; e.g. '#efece4' white on 17-21 upper storeys). */
+  sideFrameHex?: string;
+  /** Side-window shape: 'arch' (default boogvensters) or 'square' (2x2 square side windows on Prinseneiland 25). */
+  sideShape?: 'arch' | 'square';
+  /** Continuous vertical white-framed glazed central loading shaft from double-height ground portal to cornice/gable (Prinseneiland 73-75 & 23). */
+  continuousShaft?: boolean;
+  /** Facade variant: 'pakhuis' (default) or 'modern-split' (asymmetric modern conversion on Prinseneiland 7-9). */
+  variant?: 'pakhuis' | 'modern-split';
 }
 /** An 1800s timber cornice (RowDesign.corniceDress). Every part is drawn only as stated. */
 export interface RowCorniceDress {
@@ -257,7 +290,13 @@ export interface RowGlazing {
 }
 /** A gabled crown's outline (RowDesign.gable): symmetric, standing on the series line. */
 export interface RowGable {
-  riseM: number; steps?: number; attic?: number; neckWidthM?: number;
+  riseM: number; steps?: number; attic?: number; neckWidthM?: number; hoist?: boolean;
+  /** Warehouse spout gable coping: 'dark' (slim dark brick/slate coping instead of thick cream-white) or hex. */
+  coping?: string;
+  /** Open shutter colour for the attic loading door in a warehouse spout gable (named or hex). */
+  shutterHex?: string;
+  /** Small arched attic side windows flanking the centre shaft in a wide warehouse gable (Prinseneiland 73-75). */
+  atticSideLights?: number;
   /** Neck or bell: the neck's cap as read (a curved pediment is `segmental`; absent: the kit's stock). */
   cap?: 'pediment' | 'segmental' | 'rounded' | 'flat';
   /** White stone finials on the steps' corners (step) or the shoulders' feet (neck, bell, spout). */
