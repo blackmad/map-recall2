@@ -273832,6 +273832,10 @@
           ]
         ]
       ]
+    },
+    "galleryView": {
+      "theta": 0.68,
+      "phi": 1.22
     }
   },
   {
@@ -277852,9 +277856,10 @@
     "measuredOverrides": true,
     "materialOverrides": {
       "concrete": "#cfd1cc",
-      "stone": "#e1e3de",
+      "stone": "#9daaa8",
       "glass": "#4b606e",
-      "slate": "#45494e"
+      "slate": "#45494e",
+      "greyBrick": "#45494e"
     },
     "attribution": {
       "title": "Spinoza20first, H.J.E. Wenckebachweg 44 (2022 secondary school)",
@@ -278368,7 +278373,9 @@
       "stone": "#eff1ee",
       "glass": "#334756",
       "frame": "#262f35",
-      "slate": "#434c52"
+      "slate": "#434c52",
+      "concrete": "#434c52",
+      "white": "#f6f7f5"
     },
     "attribution": {
       "title": "Danzigerkade 165 (PVH Europe / Tommy Hilfiger HQ, 2018)",
