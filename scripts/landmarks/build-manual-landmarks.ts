@@ -795,6 +795,7 @@ import {buildAstoria} from './astoria-builder';
 import {buildHuisMetDeKolommen} from './huis-met-de-kolommen-builder';
 import {buildFlesseman} from './flesseman-builder';
 import {buildRokinPlaza} from './rokin-plaza-builder';
+import {buildRenaultgebouw} from './renaultgebouw-builder';
 import {buildOnzeLieveVrouwekerk} from './onze-lieve-vrouwekerk-builder';
 import {buildBloemgrachtkerk} from './bloemgrachtkerk-builder';
 import {buildHerbergZeeburg} from './herberg-zeeburg-builder';
@@ -1925,6 +1926,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='huis-met-de-kolommen')buildHuisMetDeKolommen(w,d,helpers);
     else if(id==='flesseman')buildFlesseman(w,d,helpers);
     else if(id==='rokin-plaza')buildRokinPlaza(w,d,helpers);
+    else if(id==='renaultgebouw')buildRenaultgebouw(w,d,helpers);
     else if(id==='onze-lieve-vrouwekerk')buildOnzeLieveVrouwekerk(w,d,helpers);
     else if(id==='bloemgrachtkerk')buildBloemgrachtkerk(w,d,helpers);
     else if(id==='herberg-zeeburg')buildHerbergZeeburg(w,d,helpers);

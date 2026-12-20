@@ -296534,5 +296534,106 @@
         ]
       ]
     }
+  },
+  {
+    "id": "renaultgebouw",
+    "name": "Renaultgebouw",
+    "modelUrl": "./models/renaultgebouw.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012110168",
+      "w496986960"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.91711089,
+        52.3486341
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 106,
+      "widthMetres": 64.1
+    },
+    "surveyed": {
+      "anchor": [
+        4.91711089,
+        52.3486341
+      ],
+      "northOffsetDegrees": 0,
+      "source": "Vertex average of BAG 0363100012110168 outer ring (RD, PDOK BAG / Gemeente Amsterdam, CC0) in native east/south metres above 3DBAG ground 0.523 m NAP (scripts/landmarks/renaultgebouw-footprints.json). Cantilevered silver-white aluminum ribbon facade, pilotis colonnade, Wibautstraat & railway curtain walls, parking garage, SportCity recessed plinth and stone pier, and rooftop glazed lantern measured from 2025-06-20 Gemeente Amsterdam panoramas recording_2025-06-20_12-01-53_01172 / _01196 / _01211 / _01277 / _01288 / _01300 / _02009 (CC BY 4.0)."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 27.5,
+    "bagYear": 1960,
+    "materialOverrides": {
+      "white": "#d6dde2",
+      "stone": "#b4c0c4",
+      "concrete": "#8e9599",
+      "frame": "#c8d2d8",
+      "glass": "#4b6478",
+      "blue": "#9db4c0",
+      "dark": "#3d454c",
+      "brick": "#8a7968",
+      "slate": "#51555a"
+    },
+    "attribution": {
+      "title": "Renaultgebouw, Wibautstraat 224 / Prins Bernhardplein (1960, W.S. van de Erve & R. van der Heijden)",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012110168",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on BAG 0363100012110168 footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): trapezoidal cantilevered silver-white aluminum landmark on round concrete pilotis columns, two-band SE horizontal ribbon windows, NE and SW full-height silver-mullioned glass curtain walls, SW parking garage entrance/exit and louver band, NW recessed SportCity glazed plinth and natural-stone pier, NW rooftop glazed deck, and iconic SE-central rooftop glazed lantern/penthouse; read from 2025-06-20 Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.91699247,
+            52.34832784
+          ],
+          [
+            4.91706865,
+            52.34822609
+          ],
+          [
+            4.9170909,
+            52.34823594
+          ],
+          [
+            4.91782873,
+            52.34856598
+          ],
+          [
+            4.91778291,
+            52.3486042
+          ],
+          [
+            4.91711296,
+            52.34916801
+          ],
+          [
+            4.91693365,
+            52.34932084
+          ],
+          [
+            4.91642109,
+            52.34909226
+          ],
+          [
+            4.9168896,
+            52.34846584
+          ],
+          [
+            4.91698787,
+            52.34833401
+          ],
+          [
+            4.91699247,
+            52.34832784
+          ]
+        ]
+      ]
+    }
   }
 ]
