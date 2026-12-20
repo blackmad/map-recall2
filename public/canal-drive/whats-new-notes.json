@@ -3,6 +3,70 @@
   "notes": [
     {
       "date": "2026-12-20",
+      "title": "Boom Chicago rebuilt on Rozengracht",
+      "text": "Rebuilt the Rozentheater at Rozengracht 117 next to PESCA with its recessed curved church-nave upper hall and paired stained-glass lancets, cut-in stone entrance arcade arches, carved buff-stone reliefs, right-corner theater marquee, and the tall vertical red BOOM CHICAGO and COMEDY THEATER banners.",
+      "where": [4.8791, 52.3727],
+      "images": [
+        {
+          "src": "whats-new/2026-12-20-boom-chicago-before-front-desktop.jpg",
+          "guard": { "target": [0.55, 0.0, 0.16, 0.48] },
+          "alt": "Rozengracht 117 before the redo, missing the recessed curved upper hall and vertical red banners",
+          "caption": "Rozengracht front — Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-boom-chicago-after-front-desktop.jpg",
+          "alt": "Rebuilt Boom Chicago on Rozengracht with the curved inset upper hall, arched stone arcade and vertical red banners",
+          "caption": "Rozengracht front — After"
+        },
+        {
+          "src": "whats-new/2026-12-20-boom-chicago-before-oblique-desktop.jpg",
+          "guard": { "target": [0.23, 0.0, 0.34, 0.60] },
+          "alt": "Oblique view of Boom Chicago beside PESCA before the redo",
+          "caption": "Beside PESCA — Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-boom-chicago-after-oblique-desktop.jpg",
+          "alt": "Oblique view of rebuilt Boom Chicago beside PESCA showing the curved nave, brick towers and hanging banners",
+          "caption": "Beside PESCA — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Green beds level with the paving",
+      "text": "Planted beds separated by narrow paths now split cleanly at narrow necks and sub-cell paving barriers so turf no longer sinks into pits along Haarlemmer Houttuinen and nearby squares.",
+      "where": [4.8882, 52.3825],
+      "images": [
+        {
+          "src": "whats-new/2026-12-20-green-beds-houttuinen-desktop-after.jpg",
+          "alt": "Haarlemmer Houttuinen green bed sitting flush with the surrounding paving",
+          "caption": "Haarlemmer Houttuinen green bed level with paving",
+          "guard": { "kind": "single", "reason": "After-only view of the Haarlemmer Houttuinen green bed sitting flush with the paving (before/after difference is under 1% of frame)" }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Window reveals and facade fixes on Danzigerkade, Spinoza20First and Huis met de Kabouters",
+      "text": "Replaced flat window stickers with recessed openings on Danzigerkade 165, Moermanskkade 241 and Spinoza20First, added the white blade undersides and wavy south balcony bands on Danzigerkade 165, and added pointed-arch doors on Huis met de Kabouters.",
+      "where": [4.8755, 52.4021],
+      "images": [
+        {
+          "src": "whats-new/2026-12-20-low-poly-fixes-danzigerkade-165.jpg",
+          "alt": "Danzigerkade 165 with recessed window reveals, white blade undersides and wavy south balcony bands",
+          "caption": "Danzigerkade 165",
+          "guard": { "kind": "single", "reason": "After-only showcase of the repaired Danzigerkade 165 facade" }
+        },
+        {
+          "src": "whats-new/2026-12-20-low-poly-fixes-kabouters.jpg",
+          "alt": "Huis met de Kabouters showing its pointed-arch entrance doors",
+          "caption": "Huis met de Kabouters",
+          "guard": { "kind": "single", "reason": "After-only showcase of the pointed-arch doors on Huis met de Kabouters" }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
       "title": "Prinseneiland warehouses",
       "text": "The historic warehouses along Prinseneiland 5–25 and 63–83 now show their spout gables, projecting hoist beams, curved wooden shutters with iron hinges, Juliet railings and low round-arched side windows (boogvensters) instead of generic canal-house windows.",
       "where": [4.8886, 52.3854],

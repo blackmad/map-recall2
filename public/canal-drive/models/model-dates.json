@@ -1192,8 +1192,8 @@
       "dateSource": "asset-update"
     },
     "boom-chicago": {
-      "updatedAt": "2026-10-20T10:12:36.543Z",
-      "version": "07d521812305b3fa",
+      "updatedAt": "2026-12-20T23:14:22.721Z",
+      "version": "dfbe41b3359a82e0",
       "dateSource": "asset-update"
     },
     "boom-chicago.lod1": {
@@ -2027,13 +2027,13 @@
       "dateSource": "asset-update"
     },
     "danzigerkade-165.lod1": {
-      "updatedAt": "2026-12-17T15:01:45.051Z",
-      "version": "350564eade461051",
+      "updatedAt": "2026-12-20T21:05:23.690Z",
+      "version": "f9f6d148ec1ac494",
       "dateSource": "asset-update"
     },
     "danzigerkade-165.lod2": {
-      "updatedAt": "2026-12-17T15:04:38.611Z",
-      "version": "a307c84ea25e287e",
+      "updatedAt": "2026-12-20T21:05:23.690Z",
+      "version": "6c459558111868bb",
       "dateSource": "asset-update"
     },
     "danzigerkade-179": {
@@ -4136,6 +4136,16 @@
       "version": "ee9e2c537f60f39c",
       "dateSource": "asset-update"
     },
+    "hamer-en-bouwershofje.lod1": {
+      "updatedAt": "2026-12-20T21:05:23.698Z",
+      "version": "9e841fc209fac95d",
+      "dateSource": "asset-update"
+    },
+    "hamer-en-bouwershofje.lod2": {
+      "updatedAt": "2026-12-20T21:05:23.698Z",
+      "version": "6819b447514c642e",
+      "dateSource": "asset-update"
+    },
     "hamers-diamantstraat": {
       "updatedAt": "2026-12-07T22:13:21.554Z",
       "version": "e80c029d863cb96f",
@@ -5677,13 +5687,13 @@
       "dateSource": "asset-update"
     },
     "huis-met-de-kabouters.lod1": {
-      "updatedAt": "2026-12-17T15:01:44.031Z",
-      "version": "608085bc0025aadf",
+      "updatedAt": "2026-12-20T21:05:23.700Z",
+      "version": "4edb3be7f29f72d4",
       "dateSource": "asset-update"
     },
     "huis-met-de-kabouters.lod2": {
-      "updatedAt": "2026-12-17T15:04:33.319Z",
-      "version": "a3aa211cc7fee12b",
+      "updatedAt": "2026-12-20T21:05:23.701Z",
+      "version": "e270e0e547f31a83",
       "dateSource": "asset-update"
     },
     "huis-met-de-kolommen": {
@@ -8147,13 +8157,13 @@
       "dateSource": "asset-update"
     },
     "moermanskkade-241.lod1": {
-      "updatedAt": "2026-12-17T15:01:45.127Z",
-      "version": "958636f4546bf94d",
+      "updatedAt": "2026-12-20T21:05:23.702Z",
+      "version": "5bb47f781817ddf2",
       "dateSource": "asset-update"
     },
     "moermanskkade-241.lod2": {
-      "updatedAt": "2026-12-17T15:01:57.795Z",
-      "version": "b70ebe8a6fc7c049",
+      "updatedAt": "2026-12-20T21:05:23.702Z",
+      "version": "e88d21fdb78a08b5",
       "dateSource": "asset-update"
     },
     "moermanskkade-241b": {
@@ -10311,6 +10321,16 @@
       "version": "177948c713dc3c74",
       "dateSource": "asset-update"
     },
+    "raadhuis-nieuwer-amstel.lod1": {
+      "updatedAt": "2026-12-20T21:05:23.705Z",
+      "version": "41033f9e2abde5f1",
+      "dateSource": "asset-update"
+    },
+    "raadhuis-nieuwer-amstel.lod2": {
+      "updatedAt": "2026-12-20T21:05:23.706Z",
+      "version": "aba786c9030d1797",
+      "dateSource": "asset-update"
+    },
     "raadhuisstraat-38-50": {
       "updatedAt": "2026-12-18T00:04:23.249Z",
       "version": "fb1c7ab33846ceda",
@@ -11567,13 +11587,13 @@
       "dateSource": "asset-update"
     },
     "spinoza20first.lod1": {
-      "updatedAt": "2026-12-17T15:01:44.743Z",
-      "version": "e92aa577d2d988ab",
+      "updatedAt": "2026-12-20T21:05:23.729Z",
+      "version": "924049ebf300cf3d",
       "dateSource": "asset-update"
     },
     "spinoza20first.lod2": {
-      "updatedAt": "2026-12-17T15:04:37.539Z",
-      "version": "8dc4ca77828c30ab",
+      "updatedAt": "2026-12-20T21:05:23.729Z",
+      "version": "b01229a7ecb7de34",
       "dateSource": "asset-update"
     },
     "splendor": {
@@ -12144,6 +12164,16 @@
     "the-curve": {
       "updatedAt": "2026-12-20T21:00:17.056Z",
       "version": "311b13114563056c",
+      "dateSource": "asset-update"
+    },
+    "the-curve.lod1": {
+      "updatedAt": "2026-12-20T21:05:23.730Z",
+      "version": "743b712c8449a7fc",
+      "dateSource": "asset-update"
+    },
+    "the-curve.lod2": {
+      "updatedAt": "2026-12-20T21:05:23.730Z",
+      "version": "1fa3696d936717e9",
       "dateSource": "asset-update"
     },
     "the-edge": {

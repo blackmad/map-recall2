@@ -1244,15 +1244,15 @@
   }
  },
  "boom-chicago": {
-  "sourceHash": "07d521812305b3fa",
+  "sourceHash": "dfbe41b3359a82e0",
   "buildVersion": 2,
-  "bytes": 24656,
-  "triangles": 809,
+  "bytes": 38040,
+  "triangles": 1496,
   "lod2": {
-   "sourceHash": "07d521812305b3fa",
+   "sourceHash": "dfbe41b3359a82e0",
    "buildVersion": 6,
-   "bytes": 5440,
-   "triangles": 98
+   "bytes": 6952,
+   "triangles": 199
   }
  },
  "foam": {

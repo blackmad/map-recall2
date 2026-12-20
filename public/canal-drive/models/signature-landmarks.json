@@ -8111,6 +8111,30 @@
         "northOffsetDegrees": 158,
         "source": "Current PDOK BAG individual building contours with named street frontage orientation; precise native metre geometry preserves courtyards and neighbors."
       },
+      "galleryView": {
+        "theta": 0,
+        "phi": 1.25
+      },
+      "partyWallBearings": [
+        89,
+        268,
+        269,
+        270
+      ],
+      "partyWallNote": "Model-local bearings: 268-269 deg (west flank, +X) abuts Rozengracht 133 / PESCA (BAG 0363100012175002); 89 deg (east flank, -X) abuts Rozengracht 115 / Dijkman (BAG 0363100012175000) and rear neighbors (BAG 0363100012174998). Only the Rozengracht street front and the recessed rear courtyard elevation are exposed.",
+      "materialOverrides": {
+        "brick": "#6d4237",
+        "stone": "#c2b69d",
+        "white": "#e8e3d6",
+        "red": "#b82924",
+        "dark": "#2c2e30",
+        "frame": "#7a807e",
+        "glass": "#4b646f",
+        "bronze": "#5e574e",
+        "slate": "#454b52",
+        "concrete": "#9fa8ad",
+        "gold": "#c49e46"
+      },
       "attribution": {
         "title": "Boom Chicago / Rozentheater",
         "author": "Map Recall",
@@ -8124,13 +8148,13 @@
       "bounds": {
         "min": [
           -9.267677307128906,
-          -2.670288097306184e-7,
-          -21.71483039855957
+          -3.0517577442878974e-7,
+          -21.850000381469727
         ],
         "max": [
-          9.267973899841309,
-          14.470000267028809,
-          21.98468589782715
+          9.323318481445312,
+          14.619999885559082,
+          22.133747100830078
         ]
       },
       "placement": {
@@ -8138,31 +8162,31 @@
           4.879140883714867,
           52.372669186374516
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -3.0517577442878974e-7,
         "modelRotationDegrees": 248,
         "facadeBearingDegrees": 338,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 43.69951629638672,
-        "heightMetres": 14.470000534057618,
-        "depthMetres": 18.535651206970215,
-        "depthCoverage": 1.0360764546363057
+        "widthMetres": 43.983747482299805,
+        "heightMetres": 14.620000190734856,
+        "depthMetres": 18.59099578857422,
+        "depthCoverage": 1.0391700183450383
       },
-      "triangles": 3920,
-      "bytes": 50944,
+      "triangles": 8451,
+      "bytes": 106696,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "07d521812305b3fa",
+        "sourceHash": "dfbe41b3359a82e0",
         "buildVersion": 2,
-        "bytes": 24656,
-        "triangles": 809
+        "bytes": 38040,
+        "triangles": 1496
       },
       "lod2": {
-        "sourceHash": "07d521812305b3fa",
+        "sourceHash": "dfbe41b3359a82e0",
         "buildVersion": 6,
-        "bytes": 5440,
-        "triangles": 98
+        "bytes": 6952,
+        "triangles": 199
       }
     },
     "foam": {
