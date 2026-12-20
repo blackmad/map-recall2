@@ -296311,7 +296311,7 @@
     "heightMetres": 17.4,
     "bagYear": 1919,
     "materialOverrides": {
-      "brick": "#8c5642",
+      "brick": "#7b5042",
       "greyBrick": "#6a5547",
       "blue": "#147ba8",
       "green": "#284d68",
@@ -296320,7 +296320,7 @@
       "white": "#eceae2",
       "frame": "#e4e2d8",
       "red": "#9e2c26",
-      "ochre": "#6e4438",
+      "ochre": "#5c3d34",
       "slate": "#4c4c4a",
       "bronze": "#3e4a49",
       "dark": "#333538",

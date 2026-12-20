@@ -386,9 +386,8 @@ export function buildOnderstationWesterpark(_w: number, _d: number, b: BuildingT
       bar(acc, CONC, fc, -0.05, fc.L + 0.05, 5.65, 6.08, 0.0, 0.095);
       bar(acc, CONC, fc, -0.05, fc.L + 0.05, 1.25, 1.55, 0.0, 0.095);
     } else {
-      // Transition facet e17 (4.15 m): clean brick + one high-level recessed vent + downpipe
-      cutWall(acc, fc, 0, Y_PAV, BRICK, [{t0: 1.40, t1: 2.75, y0: 1.55, y1: 5.65, depth: 0.24, back: GLASS}]);
-      addWindowFrame(fc, 1.40, 2.75, 1.55, 5.65, 0.24, 1, 3, FRAME, 0.07, 0.05, CONC, CONC);
+      // Transition facet e17 (4.15 m): solid reddish-brown brick + downpipe (matches curved-sw.jpg & w04-273.thumb.jpg)
+      cutWall(acc, fc, 0, Y_PAV, BRICK, []);
       addDownpipe(fc, fc.L - 0.25, 0.0, Y_PAV - 0.20);
     }
     addPlinth(fc, CONC, 0.95);
@@ -545,12 +544,17 @@ export function buildOnderstationWesterpark(_w: number, _d: number, b: BuildingT
     addPlinth(fSchSW, BRICK, 1.00, [[0, 4.50], [7.50, fSchSW.L]], STONE);
     addBlueBands(fSchSW, [[0, 0.80], [3.20, 4.50], [7.50, 8.80], [11.20, fSchSW.L]], [1.85, 3.35]);
 
-    // Ground floor left & right segmental-arched twin windows: white mullions + stone sills + springers
+    // Ground floor left & right segmental-arched twin windows: white outer jamb/sill/head frames + mullions + stone sills & keystones
     for (const [t0, t1] of [[0.85, 3.15], [8.85, 11.15]] as [number, number][]) {
       const tm = (t0 + t1) / 2;
-      bar(acc, FRAME, fSchSW, tm - 0.055, tm + 0.055, 1.35, 4.65, -0.275, -0.20);
-      bar(acc, FRAME, fSchSW, t0 + 0.05, t1 - 0.05, 2.55, 2.64, -0.275, -0.20);
-      bar(acc, FRAME, fSchSW, t0 + 0.05, t1 - 0.05, 3.75, 3.83, -0.275, -0.20);
+      // Outer perimeter jambs & bottom sill bar (welded at -0.275..-0.23, wider than deep)
+      bar(acc, FRAME, fSchSW, t0, t1, 1.35, 1.425, -0.275, -0.23);
+      bar(acc, FRAME, fSchSW, t0, t0 + 0.075, 1.425, 4.22, -0.275, -0.23);
+      bar(acc, FRAME, fSchSW, t1 - 0.075, t1, 1.425, 4.22, -0.275, -0.23);
+      // Inner center mullion & horizontal transoms
+      bar(acc, FRAME, fSchSW, tm - 0.055, tm + 0.055, 1.425, 4.65, -0.275, -0.23);
+      bar(acc, FRAME, fSchSW, t0 + 0.075, t1 - 0.075, 2.55, 2.63, -0.275, -0.23);
+      bar(acc, FRAME, fSchSW, t0 + 0.075, t1 - 0.075, 3.75, 3.83, -0.275, -0.23);
       bar(acc, STONE, fSchSW, t0 - 0.08, t1 + 0.08, 1.15, 1.35, 0.0, 0.10);
       bar(acc, STONE, fSchSW, tm - 0.14, tm + 0.14, 4.68, 5.00, 0.0, 0.095); // keystone
     }
@@ -789,9 +793,11 @@ export function buildOnderstationWesterpark(_w: number, _d: number, b: BuildingT
     cutArchWall(fW07, 0, Y_VILLA_EAVES, VBRICK, ops);
     addPlinth(fW07, VBRICK, 1.00, [[0, fW07.L]], STONE);
     addBlueBands(fW07, [[0, 0.65], [4.10, fW07.L]], [1.55, 2.45]);
-    // Ground sill & mullions
+    // Ground sill & white outer perimeter frames + mullions on all three arched lights
     bar(acc, STONE, fW07, 0.62, 4.13, 1.08, 1.25, 0.0, 0.095);
-    addWindowFrame(fW07, 1.65, 3.10, 1.25, 3.00, 0.22, 2, 2, FRAME, 0.05, 0.04, null, null);
+    addWindowFrame(fW07, 0.70, 1.40, 1.25, 2.88, 0.22, 1, 2, FRAME, 0.06, 0.04, null, null);
+    addWindowFrame(fW07, 1.65, 3.10, 1.25, 3.00, 0.22, 2, 2, FRAME, 0.06, 0.04, null, null);
+    addWindowFrame(fW07, 3.35, 4.05, 1.25, 2.88, 0.22, 1, 2, FRAME, 0.06, 0.04, null, null);
     // 1st floor 4 tall windows
     for (const t0 of [0.55, 1.55, 2.55, 3.55]) {
       addWindowFrame(fW07, t0, t0 + 0.80, 4.65, 7.55, 0.22, 1, 2, FRAME, 0.055, 0.04, null, null);
