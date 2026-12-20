@@ -1,0 +1,6 @@
+{
+  "id": "rokin-plaza",
+  "pand": "0363100012165126",
+  "partyWallBearings": [0, 2, 180, 181],
+  "partyWallEvidence": "Rokin Plaza (BAG 0363100012165126) is a mid-block complex spanning Rokin (E) to Kalverstraat (W) and wrapping around historic neighbouring buildings on both north and south flanks (rokin-plaza-footprints.json neighbours): north flank (bearing 2 deg) abuts Rokin 8 / Dam 25 (NL.IMBAG.Pand.0363100012175381, h=17.54 m) and Kalverstraat north neighbour (NL.IMBAG.Pand.0363100012175385, h=15.52 m); south flank (bearing 180-181 deg) abuts Rokin 26 / Dilbar (NL.IMBAG.Pand.0363100012175344, h=14.58 m), Kalverstraat south neighbours (NL.IMBAG.Pand.0363100012175342, h=10.04 m; NL.IMBAG.Pand.0363100012175310, h=23.65 m), and interior courtyard abutters (NL.IMBAG.Pand.0363100012175386, h=20.35 m; NL.IMBAG.Pand.0363100012167575, h=21.76 m). All exposed alley walls (Papenbroekssteeg w06-181 and w07-0) and all six enclosed interior courtyard walls (w02-270, w03-270, w04-0, w05-181, w08-90, w13-180) carry full cut-in recessed openings and are not left blank."
+}

@@ -57,12 +57,12 @@
     }
   ],
   "counts": {
-    "manual-model": 795,
+    "manual-model": 796,
     "procedural-kit": 3,
     "no-building": 21,
     "held-model": 3,
     "recipe-model": 25,
-    "pending": 84
+    "pending": 83
   },
   "destinations": [
     {
@@ -11130,7 +11130,8 @@
       "lng": 4.90074,
       "queueRank": 882,
       "origin": "Wikipedia buildings",
-      "status": "pending",
+      "status": "manual-model",
+      "modelId": "flesseman",
       "pandIds": [
         "0363100012183062"
       ],
@@ -11153,7 +11154,7 @@
       "lng": 4.89258,
       "queueRank": 883,
       "origin": "Wikipedia buildings",
-      "status": "pending",
+      "status": "manual-model",
       "pandIds": [
         "0363100012165126"
       ],
@@ -11167,7 +11168,8 @@
       },
       "identity": "confirmed",
       "taskNote": "Identity confirmed against nl.wikipedia \"Rokin Plaza\" and the BAG pand under its Wikidata point.",
-      "treatment": "review"
+      "treatment": "review",
+      "modelId": "rokin-plaza"
     },
     {
       "id": "wiki-huis-met-de-kolommen",
@@ -11222,7 +11224,7 @@
       "lng": 4.88023,
       "queueRank": 886,
       "origin": "Wikipedia buildings",
-      "status": "pending",
+      "status": "manual-model",
       "pandIds": [
         "0363100012168159"
       ],
@@ -11236,7 +11238,8 @@
       },
       "identity": "confirmed",
       "taskNote": "Identity confirmed against nl.wikipedia \"Bloemgrachtkerk\" and the BAG pand under its Wikidata point.",
-      "treatment": "review"
+      "treatment": "review",
+      "modelId": "bloemgrachtkerk"
     },
     {
       "id": "wiki-nassaubioscoop",

@@ -1,0 +1,18 @@
+{
+  "id": "bloemgrachtkerk",
+  "countedBy": "counted from Gemeente Amsterdam panoramas recording_2025-07-03_08-35-58_00675 (2025-07-03) and b_20241216_0911_Track09_Sphere_00057 (2024)",
+  "facades": [
+    {
+      "name": "Bloemgracht 98 Willem II Neo-Gothic front (S)",
+      "bearing": 160,
+      "photo": "artifacts/landmark-briefs/bloemgrachtkerk/w02-160.jpg",
+      "alongM": [0.5, 10.9],
+      "heightM": [0.2, 13.0],
+      "rows": [3, 3],
+      "columns": 3,
+      "symmetric": true,
+      "gables": 1,
+      "note": "Three symmetric bays between four plastered stone pilasters: ground floor has 3 round-arched doors (central classical columned portico + 2 side doors with fanlights) and upper facade has 3 tall round-arched Gothic tracery windows (central monumental rosette window + 2 flanking 2-light windows)."
+    }
+  ]
+}

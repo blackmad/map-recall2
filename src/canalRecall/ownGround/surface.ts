@@ -195,6 +195,8 @@ export class GroundSurface {
 
   /** How far a street floor under a rail bridge lowers the relief here (underRail.ts), metres; absent: no floors. The tracks keep the relief's own level. */
   floorDrop?: (x: number, y: number) => number;
+  /** Beside the step where an embankment raised to its bridge ends (embankment.ts embankmentFront). */
+  nearFront?: (x: number, y: number) => boolean;
 
   /** The measured relief alone (no decks, no tunnel cuts), scene z. */
   relief = (x: number, y: number): number => {
@@ -438,6 +440,8 @@ export class GroundSurface {
     const holdEnd = joinV === 1 || (!!profile.registered && span[1] >= profile.s[n - 1] - 1e-6 && profile.h[n - 1] > 0.5);
     if (holdStart) ease[0] = 1e-6;
     if (holdEnd) ease[1] = 1e-6;
+    // Nor where an embankment is raised to the bridge (embankment.ts): the ground under the last metres of the deck is the street below.
+    if (this.nearFront && profile.family === 'dry-way-deck' && !profile.registered) for (const i of [0, 1] as const) { const p = GroundSurface.at(profile, span[i]); if (this.nearFront(p.x, p.y)) ease[i] = 1e-6; }
     for (let i = 0; i < n; i++) {
       const s = profile.s[i];
       if ((holdStart && i === 0) || (holdEnd && i === n - 1)) { z[i] = GroundSurface.deckZ(profile, ends, s); continue; }
