@@ -1,5 +1,5 @@
 {
-  "toolchain": "79f0a4f851b58081c43d0df90918c346a30829b24552bc35265a4d86102cf123",
+  "toolchain": "bcda963cb73024c0682e0f772d785227c661caeaf25fce6dcbe9862d7d3f17d2",
   "models": {
     "abn-amro-hoofdkantoor": "7c4d295be5942aea3f67bb7e27173678ee012e79581cd7a1435885812e58482d",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -324,7 +324,7 @@
     "heinekenplein-block": "98ab001416559d21247abea0c6ffca5cd075ba95d03a2d7d829dd583c0715758",
     "hemp-gallery": "772a46da8f6a91a3e43b28dd2626ff8d0660f56511dfc3b900e33b2004216a4d",
     "henrick-de-keijser-buurtgebouw": "fa6dce169aae9947025eaf590698fd914dd0b2411aa37688a01b2829e9376b45",
-    "herberg-zeeburg": "6ca30f482acccb6d3e9d5f4e28e6a62e512726159eb0608d13c195042eaf95d9",
+    "herberg-zeeburg": "7ccf9d42aa2c742ca27ee647227a2b39c8aaff214cf72b5760b2effebf634e03",
     "herengracht-141-147": "6c86e6581e58042ba04f25cf0ca08c768e2e028f0f308e3b6e98146d378d130c",
     "herengracht-155-165": "c4b418d753ed9102a3961bc527aed6f7f379fd5eb1895e6887d8d7d9f0cf5b31",
     "herengracht-169-177": "3b05f833fe81fcff54a202310a6fe2fa0060b68399e1714dcea01bf25206fa69",
@@ -646,7 +646,7 @@
     "olvg-west": "30596e3fc8a279093f93667c698bcb8979a91063631d9413ca5bc28e724cc732",
     "olympisch-stadion": "6dd57e5da608ad5759dd96dcce70bc077d1001917f531f35b2d8eb0b7ec5d45d",
     "olympus-hygieaplein": "fb2b3eaf6ac4e115e4c63fbdff51ec074b1a128adffcc213bf1de424869408ad",
-    "onderstation-westerpark": "0108cefca2b843258c62a06b2baa5438826816fd9fbb3ab59c4dafe97b5b17ee",
+    "onderstation-westerpark": "8f78e1267cfad08f14140b19b590b8943c4cb3bafdbc6f1d32f4885d9fdf215c",
     "ons-lieve-heer-op-solder": "8e82a4b9277893dae84c268fae12803d60720240389ab6c3bb45f71e1347d4c7",
     "onze-lieve-vrouwekerk": "494c08d6d492c29d28f2a9f1d0cc0aad7e7e5c3fc708062065c487871a2e5256",
     "oost-indisch-huis": "92afd8080c10f25c499df9dc42226a2a8ae18de4c4fc8169381c05ae0da843f0",
@@ -734,7 +734,7 @@
     "rembrandt-house": "b9974f10344fda2613e09269c195bc7efa163f40269c96425417527835be41bb",
     "rembrandt-tower": "b861894b75d11ddefb62686b056f88010f1fb35f1946d9e90b984ab58bbd1c81",
     "rembrandtmonument": "274ac5ced6f1ed183417befc675e48af2b0f19abe241aade06e354237c35f91c",
-    "renaultgebouw": "7a5cb84014ad65e5ad3bd4fbdbae369d91ad8581fbce1a9a411ef813d3915041",
+    "renaultgebouw": "d643eed8cbf5c284fb9660fd17a637f1a6eb52de2181f5419472a539990f7d75",
     "republica": "65fcae6ffbe3efb2f0903f3fc393aa20126f683e4b8892cc4df073327b265778",
     "revaleiland-121": "aa6f2a9bee7ce0d0b2f404e115ba8118538d6e90d3c39eee41b84272895ccbeb",
     "rialto": "1c84a495931152bb92eb1f7b81a0daeaa5963a80c17add2ff057ae51329442f4",

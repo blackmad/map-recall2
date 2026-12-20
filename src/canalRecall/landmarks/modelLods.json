@@ -12032,5 +12032,42 @@
    "bytes": 12500,
    "triangles": 527
   }
+ },
+ "herberg-zeeburg": {
+  "sourceHash": "6795b3bf5bdf1f4d",
+  "buildVersion": 2,
+  "bytes": 42868,
+  "triangles": 1796,
+  "lod2": {
+   "sourceHash": "6795b3bf5bdf1f4d",
+   "buildVersion": 6,
+   "bytes": 6372,
+   "triangles": 159
+  }
+ },
+ "onderstation-westerpark": {
+  "sourceHash": "0de81d4aa4332b6e",
+  "buildVersion": 2,
+  "bytes": 55612,
+  "triangles": 2485,
+  "lod2": {
+   "sourceHash": "0de81d4aa4332b6e",
+   "buildVersion": 6,
+   "bytes": 11836,
+   "triangles": 440
+  }
+ },
+ "renaultgebouw": {
+  "sourceHash": "30bb5a919973ffae",
+  "buildVersion": 3,
+  "bytes": 111296,
+  "triangles": 7105,
+  "far": true,
+  "lod2": {
+   "sourceHash": "30bb5a919973ffae",
+   "buildVersion": 6,
+   "bytes": 15812,
+   "triangles": 676
+  }
  }
 }

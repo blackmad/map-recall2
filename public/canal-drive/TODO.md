@@ -107,12 +107,10 @@ Free for Antigravity:
     kit fix, "still unlike the photo" list).
 
 
-## Footbridge decks that sag between their banks (2026-12-19)
+## Footbridge decks that sag between their banks (2026-12-19, updated 2026-12-20)
 
-- The Geert Geertsenbrug's thin deck still hangs up to 0.9 m into the canal's hollow. A started fix (commit a829fabaf0 on
-  lane/under-rail-20261219: `fitLightDeck`, `toBankTops`) lifts such decks level from bank to bank; it leaves a small gap behind the
-  quay coping at the deck corners, and has no tests or ring check yet.
-- Still blocked near there (check:footbridge-ends, cell -4_0): ways 168588073, 975251428, 975251430, by a deck or paving.
+- Fixed in #523 (Wave 7): Geert Geertsenbrug's deck sag reduced `0.90 → 0.26 m` (`fitLightDeck` / `toBankTops` + low-bank polder piers), the quay-coping corner gap is sealed via back-skirt, and ways `975251428` / `975251430` in cell `-4_0` are cleared.
+- Remaining in cell `-4_0`: way `168588073` under the A10 viaduct still needs clearance.
 
 
 ## Hand-built models in the ground: what is left (2026-12-19)
