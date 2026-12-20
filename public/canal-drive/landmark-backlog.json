@@ -57,7 +57,7 @@
     }
   ],
   "counts": {
-    "manual-model": 794,
+    "manual-model": 795,
     "procedural-kit": 3,
     "no-building": 21,
     "held-model": 3,
@@ -12249,6 +12249,23 @@
       "identity": "confirmed",
       "taskNote": "Identity confirmed against nl.wikipedia \"Gemaal Zeeburg\" and the BAG pand under its Wikidata point.",
       "treatment": "review"
+    },
+    {
+      "id": "montessorischool-de-eilanden",
+      "name": "Montessorischool de Eilanden",
+      "lat": 52.38675518,
+      "lng": 4.89007987,
+      "queueRank": 931,
+      "origin": "Schools",
+      "status": "manual-model",
+      "modelId": "montessorischool-de-eilanden",
+      "publicBuilding": "school",
+      "pandIds": [
+        "0363100012167589"
+      ],
+      "osm": "way/269303550",
+      "address": "Grote Bickersstraat 102, Amsterdam",
+      "taskNote": "User-requested bespoke landmark (feedback 5ffc029b, 2026-12-17): cantilevered red-brown slatted school on pilotis by the Westerdok bridge."
     }
   ]
 }
