@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Blocked underpasses part 3: Saskia van Uijlenburgkade, Overschiestraat, Zeeburgerdijk & citywide humps (#528, 2026-12-20)
+
+- **Way-deck under-spans & bank climbs (`decks.ts`, `groundStore.ts`):** merged `p.under` into spans and suppressed guessed piers (`slabOnly`) on mixed water/street way-decks, and enabled `passesUnder` on high-clearance way-deck bank climbs (`>= PASS_CLEAR_M`), clearing Saskia van Uijlenburgkade (`w7382879`, `w738608552`, `w667342070`, `w129929534`).
+- **Above-tunnel motorway furniture & open-slot land culling (`groundCell.ts`, `tunnels.ts`):** draped non-tunnel motorway signs and guardrails on above-cut surface height rather than `cutFloor`, skipped land quads inside `cutMask`, and dropped wholly-inside `!keepInside` triangles in `clipMeshAtCuts`, clearing Overschiestraat (`w7381205`, `w224504154`, `w93467504`).
+- **Under-rail/road floors (`underRailFloors.json`):** added sloped-bank floors for Zeeburgerdijk cycleway (`w737950168`), Ringweg-Noord cycleway (`w404740726`), and service road (`w392182805`), and lowered Bijlmer footway (`w1066645308`) to `-2.59..-2.87 NAP` (also clearing Transformatorweg `w35400278` and Isolatorweg `w909763528`; 15-way check reduced to `2/25` remaining, `0/14` inside A10 ring). Added unit coverage in `registeredDecks.test.ts`, `tunnels.test.ts`, and `underRail.test.ts`.
+- **Derived outputs & recompile note:** rebuilt stale browser bundles (`own-ground-game.bundle.js`, `own-ground-worker.bundle.js`; `npm run check:bundles-fresh` green). Run `npm run world:compile` to publish these ground updates into pre-built `public/canal-drive/world/*` cells.
+
 ## Integration batch: Wave 7 — 3 landmarks (Herberg Zeeburg, Onderstation Westerpark, Renaultgebouw) + sagging footbridge decks (2026-12-20)
 
 - **Herberg Zeeburg (#522):** added bespoke landmark model `herberg-zeeburg.glb` and manual catalogue/builder entry (`Zeeburgerdijk 633–641`, `NL.IMBAG.Pand.0363100012096996`).

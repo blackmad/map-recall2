@@ -171,3 +171,17 @@ test('underRailWalls builds a solid retaining wall (top cap, closed end returns,
   assert.ok(w377, 'w37746966 floor exists');
   assert.ok(Math.max(...w377.r) <= w377.half + WALL_PAD_M + 2.05, `w37746966 right reach ${Math.max(...w377.r)} stays within wall depth`);
 });
+
+test('Underpasses part 3 floors (w737950168, w404740726, w392182805, w1066645308) stay at street/footway level end to end', () => {
+  const list = FLOORS as unknown as UnderRailFloor[];
+  for (const [id, maxNap] of [
+    ['w737950168@4.9335,52.3708', 1.5],
+    ['w404740726@4.8737,52.4218', -0.6],
+    ['w392182805@4.9739,52.3435', 0.45],
+    ['w1066645308@4.9481,52.3108', -2.5],
+  ] as const) {
+    const f = list.find(x => x.id === id);
+    assert.ok(f, `expected floor ${id}`);
+    assert.ok(Math.max(...f.nap) <= maxNap, `${id} peaks at ${Math.max(...f.nap)} m NAP (> ${maxNap})`);
+  }
+});
