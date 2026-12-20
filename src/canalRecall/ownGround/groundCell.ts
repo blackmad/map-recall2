@@ -31,7 +31,7 @@ import { insideRings, liftLandInRings, wetGroundShores } from './wetGroundEdges.
 import { WET_CLEAR_M } from './wetGround.js';
 import { drapeTriangles, emptyMesh, floatBoundGrid, gridHeight, merge, reliefGrid, type MeshArrays } from './drape.js';
 import { buildStreets, isBridgeWay, prepareWays, resolvePriorSidewalks, LIFT, ROAD_MARK_LIFT, type LocalWay } from './streets.js';
-import { bandCorridor, capWidths, COVERED_TOP_SINK_M, DECK_REACH_MAX_M, deckReach, deckWidths, flatDeckBody, floatingEnds, footprintAxis, measuredDeckBody, measuredDeckTop, movableFrame, movableLeaves, pointInRing, bareBeside, sinkCoveredTop, TOP_KEPT, underDeck, type DeckBuildInfo, type WaterTest } from './decks.js';
+import { bandCorridor, capWidths, COVERED_TOP_SINK_M, DECK_REACH_MAX_M, deckReach, deckWidths, drawnOver, flatDeckBody, floatingEnds, footprintAxis, measuredDeckBody, measuredDeckTop, movableFrame, movableLeaves, pointInRing, bareBeside, sinkCoveredTop, TOP_KEPT, underDeck, type DeckBuildInfo, type WaterTest } from './decks.js';
 import { crossingWays } from './railingRuns.js';
 import { inLandedPlatform } from './landedPlatforms.js';
 import { pierBankZ, pierMesh, pierOverWater, type PlacedPier } from './piers.js';
@@ -1074,6 +1074,15 @@ export function buildCell(input: CellInput): BuiltCell {
   const plein: WaterTest | undefined = roadIndex && input.pleinRails !== false ? (x, y) => roadIndex.findAll(x, y).length > 0 : undefined;
   // Where the survey draws a street, path or pavement: a bridge's plain top goes under it (decks.ts sinkCoveredTop).
   const streetOn = roadIndex && input.coveredTops !== false ? (x: number, y: number) => roadIndex.findAll(x, y).length > 0 : undefined;
+  // Drawn street surfaces (including OSM bands and park paths not in the survey) over the cell's decks, so deckTop
+  // sinks under them and below roads drawn slightly under the riding surface.
+  let drawnStreet: ((x: number, y: number) => number) | undefined;
+  if (input.coveredTops !== false && (input.decks.length || input.flatDecks.length)) {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const d of input.decks) { const b = d.profile.bbox; x0 = Math.min(x0, b[0]); y0 = Math.min(y0, b[1]); x1 = Math.max(x1, b[2]); y1 = Math.max(y1, b[3]); }
+    for (const ring of input.flatDecks) for (const [px, py] of ring) { x0 = Math.min(x0, px); y0 = Math.min(y0, py); x1 = Math.max(x1, px); y1 = Math.max(y1, py); }
+    if (x0 <= x1) drawnStreet = drawnOver(STREET_TOPS.filter(l => l !== 'kerb').flatMap(l => parts[l] ?? []), [x0 - 15, y0 - 15, x1 + 15, y1 + 15]);
+  }
   // Where no street is drawn beside the ones on the dry way decks (decks.ts sinkCoveredTop `bare`).
   const dryBoxes = streetOn ? input.decks.filter(d => d.profile.family === DRY_WAY_DECK).map(d => d.profile.bbox) : [];
   const bare = dryBoxes.length ? bareBeside(STREET_TOPS.flatMap(l => parts[l] ?? []), [0, 1, 2, 3].map(k => (k < 2 ? Math.min(...dryBoxes.map(b => b[k])) - 5 : Math.max(...dryBoxes.map(b => b[k])) + 5)), surface.height) : undefined;
@@ -1102,7 +1111,7 @@ export function buildCell(input: CellInput): BuiltCell {
     // coveredTopTone (coveredTop.ts, lane fb-bridges-20261119): a covered top in the material the survey draws at the deck's
     // edges. Not on a deck with streets under its hole ranges (a viaduct: its top in a road layer counts as a street over the relief).
     const topLayer = covered && !bespoke && !deck.profile.under && roadIndex && topWidths && input.coveredTopTone !== false ? (coveredTopLayer(deck.profile, topWidths, roadIndex, (c, m) => surfaceLayer(c as RoadClass, m as RoadMesh)) as GroundLayer | null) : null;
-    if (streetOn && !TOP_KEPT.has(deck.profile.id)) sinkCoveredTop(top, streetOn, surface.height, deck.profile.family === DRY_WAY_DECK ? bare : undefined);
+    if ((streetOn || drawnStreet) && !TOP_KEPT.has(deck.profile.id)) sinkCoveredTop(top, streetOn ?? (() => false), surface.height, deck.profile.family === DRY_WAY_DECK ? bare : undefined, drawnStreet);
     if (top.indices.length) { add(topLayer ?? 'deckTop', topLayer ? { positions: top.positions, uvs: top.uvs, indices: top.indices } : top, 'deck'); bridges.tops++; if (topLayer) (bridges.toned ??= []).push(`${deck.profile.id}:${topLayer}`); }
   }
   for (const d of bridges.decks) { bridges.railingPosts += d.railingPosts; bridges.piers += d.piers; bridges.arches += d.arches; bridges.abutments += d.abutments; if (d.railingPosts) bridges.railed++; }
@@ -1113,7 +1122,7 @@ export function buildCell(input: CellInput): BuiltCell {
   input.flatDecks.forEach((ring, k) => {
     const through = bridgeLines.filter(l => l.some(q => pointInRing(ring, q[0], q[1])) || l.some((q, i) => i > 0 && pointInRing(ring, (q[0] + l[i - 1][0]) / 2, (q[1] + l[i - 1][1]) / 2)));
     const axis = footprintAxis(ring, through).u, movingThrough = movableLines.filter(l => through.includes(l));
-    const { top, body, railingPosts, floating } = flatDeckBody(ring, surface.height, overWater, 0.02, 0.45, { railings: lod === 0, axis, movableWays: movingThrough, crossing, ...(plein ? { plein } : {}), ...(streetOn ? { covered: streetOn } : {}) });
+    const { top, body, railingPosts, floating } = flatDeckBody(ring, surface.height, overWater, 0.02, 0.45, { railings: lod === 0, axis, movableWays: movingThrough, crossing, ...(plein ? { plein } : {}), ...(streetOn ? { covered: streetOn } : {}), ...(drawnStreet ? { drawn: drawnStreet } : {}) });
     if (floating) bridges.floating.push(`${input.flatDeckMeta?.[k]?.id ?? 'flat'}:${floating} end(s) over water past ${DECK_REACH_MAX_M} m`);
     const bespoke = bespokeBridge(input.flatDeckMeta?.[k]?.id);
     if (bespoke) (bridges.bespoke ??= []).push(input.flatDeckMeta![k].id);

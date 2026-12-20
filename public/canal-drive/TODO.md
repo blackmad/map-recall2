@@ -118,11 +118,9 @@ Free for Antigravity:
 - 78 models still have over 30 % of their walls more than 0.3 m under the drawn ground (down from 94/95 after #530 in Wave 8; 68 models moved, up from 51; `stage-model-bases.ts` lists why each is left).
 - 261 models in the ring have no footprint and were not measured.
 - Seen in street frames: the 18 most-moved of the initial 51, before and after for 15 (not de-ceuvel, prins-hendrikkade-96-107, wittenburgergracht-5-71), plus #530's 17 newly moved bases.
-## Paving still under a bridge's grey top (2026-12-19)
+## Paving still under a bridge's grey top (updated 2026-12-20)
 
-- 475 m2 at 103 spots (`npm run check:deck-tops -- --city`). Looked at: BRU2013 (41 m2, 4.96699,52.35513, cause not found); a path the
-  survey does not have (4.87032,52.38743); a road drawn 10 cm under the riding surface (4.99913,52.35117); the rail bridge BRU0147 over
-  the road at 4.89680,52.38136.
+- 504 m² at 110 spots citywide (`npm run check:deck-tops -- --city`, down from 827 m² / 179 spots after #537; pinned 6-spot `npm run check:deck-tops` down from 10 m² / 5 spots to 1 m² / 0 spots). Previously flagged locations `BRU2373` (4.87032,52.38743), `OSM7039534` (4.99913,52.35117), `BRU0147` (4.89680,52.38136), `BRU0245` (4.94577,52.34431), and `BRU2013` (4.96699,52.35513) are all now 0.0 m².
 
 ## Green beds level with the paving: what is left (2026-12-19)
 

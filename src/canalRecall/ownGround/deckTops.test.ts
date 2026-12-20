@@ -99,3 +99,72 @@ test('Westerdok drawbridge (BRU0317, 4.8901,52.3883): abutment meets brick flush
     assert.ok(d > 0, `BRU0317 ${label} (${x},${y}) clipped by water mask (sdfStreets=${d.toFixed(3)})`);
   }
 });
+
+test('drawn street not in survey and street drawn 12 cm below riding surface still sink deckTop', () => {
+  // No survey coverage (`covered: () => false`), but a drawn OSM path sits 12 cm below the riding surface.
+  const { top } = flatDeckBody(RING, street, water, 0.02, 0.45, { covered: () => false, drawn: () => -0.12 });
+  assert.ok(highest(top, () => true) < -0.17, `expected top sunk below drawn street (-0.12), got ${highest(top, () => true).toFixed(3)}`);
+});
+
+test('wide flatDeckBody apron subdivides across its width so interior paving stays above it', () => {
+  // 20 m wide flat deck whose south end sits over water and reaches onto a bank with a 15 cm concave dip in the middle.
+  const wideRing: Vec2[] = [[-10, 0], [10, 0], [10, 12], [-10, 12]];
+  const canal = (_x: number, y: number) => y > -2 && y < 10;
+  const concave = (x: number, y: number) => (y < 0 ? (Math.abs(x) < 4 ? -0.15 : 0) : 0);
+  const { top } = flatDeckBody(wideRing, concave, canal, 0.02, 0.45, { axis: [0, 1], covered: (_x, y) => y < 0 });
+  // Sample the apron at (0, -2.5): without cross-subdivision, a 20 m chord between (-10,-2.5) and (10,-2.5) sits at -0.06, above -0.15.
+  const P = top.positions, I = top.indices;
+  let z = -Infinity;
+  for (let t = 0; t < I.length; t += 3) {
+    const [a, b, c] = [I[t] * 3, I[t + 1] * 3, I[t + 2] * 3], d = (P[b] - P[a]) * (P[c + 1] - P[a + 1]) - (P[c] - P[a]) * (P[b + 1] - P[a + 1]);
+    if (Math.abs(d) < 1e-9) continue;
+    const u = ((0 - P[a]) * (P[c + 1] - P[a + 1]) - (P[c] - P[a]) * (-2.5 - P[a + 1])) / d, v = ((P[b] - P[a]) * (-2.5 - P[a + 1]) - (0 - P[a]) * (P[b + 1] - P[a + 1])) / d;
+    if (u >= -1e-6 && v >= -1e-6 && u + v <= 1 + 1e-6) z = Math.max(z, P[a + 2] + (P[b + 2] - P[a + 2]) * u + (P[c + 2] - P[a + 2]) * v);
+  }
+  assert.ok(Number.isFinite(z) && z < -0.20, `expected subdivided apron under concave paving (-0.15), got ${z.toFixed(3)}`);
+});
+
+test('named deck-top leftovers stay under paving (BRU2373 path, OSM7039534 low road, BRU0147 rail bridge)', { skip: !haveCells, timeout: 120_000 }, async () => {
+  const { GroundStore, toLocal } = await import('./groundStore');
+  const { buildCell } = await import('./groundCell');
+  const read = async (p: string) => { const b = readFileSync(EXTRACT + p); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
+  const store = new GroundStore(read, { parks: true, roads: true, rails: true });
+  await store.init();
+  const STREET = ['asphalt', 'klinker', 'brick', 'cycle', 'paving', 'gravel', 'square', 'parking'] as const;
+  const sampleAt = (m: { positions: ArrayLike<number>; indices: ArrayLike<number> } | undefined, x: number, y: number): number => {
+    if (!m?.indices?.length) return -Infinity;
+    const P = m.positions, I = m.indices;
+    let best = -Infinity;
+    for (let t = 0; t < I.length; t += 3) {
+      const a = I[t] * 3, b = I[t + 1] * 3, c = I[t + 2] * 3;
+      const ax = P[a], ay = P[a + 1], bx = P[b], by = P[b + 1], cx = P[c], cy = P[c + 1];
+      if (x < Math.min(ax, bx, cx) - 1e-6 || x > Math.max(ax, bx, cx) + 1e-6 || y < Math.min(ay, by, cy) - 1e-6 || y > Math.max(ay, by, cy) + 1e-6) continue;
+      const det = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay);
+      if (Math.abs(det) < 1e-9) continue;
+      const u = ((x - ax) * (cy - ay) - (cx - ax) * (y - ay)) / det, v = ((bx - ax) * (y - ay) - (x - ax) * (by - ay)) / det;
+      if (u >= 0 && v >= 0 && u + v <= 1) best = Math.max(best, P[a + 2] + (P[b + 2] - P[a + 2]) * u + (P[c + 2] - P[a + 2]) * v);
+    }
+    return best;
+  };
+  const SPOTS: [string, number, number][] = [
+    ['BRU2373 path not in survey', 4.870317, 52.387425],
+    ['OSM7039534 road under riding surface', 4.999131, 52.351181],
+    ['BRU0147 rail bridge over road', 4.896798, 52.381356],
+  ];
+  for (const [label, lon, lat] of SPOTS) {
+    const [cx, cy] = toLocal(lon, lat);
+    const input = await store.cellInput(store.cellAt(cx, cy), 0);
+    input.piers = [];
+    const cell = buildCell(input);
+    let coveredM2 = 0;
+    for (let dy = -8; dy <= 8; dy += 0.5) for (let dx = -8; dx <= 8; dx += 0.5) {
+      if (dx * dx + dy * dy > 64) continue;
+      const x = cx + dx, y = cy + dy, tz = sampleAt(cell.layers.deckTop, x, y);
+      if (tz === -Infinity) continue;
+      let best = -Infinity;
+      for (const l of STREET) best = Math.max(best, sampleAt(cell.layers[l], x, y));
+      if (tz > best && tz - best < 0.1) coveredM2 += 0.25;
+    }
+    assert.ok(coveredM2 < 2.0, `${label}: expected < 2.0 m² of paving under deckTop within 8 m, got ${coveredM2.toFixed(2)} m²`);
+  }
+});
