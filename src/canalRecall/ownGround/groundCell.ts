@@ -952,7 +952,11 @@ export function buildCell(input: CellInput): BuiltCell {
     const r = railMeshes({ ways: input.rails, /* nothing inside a plaza over the railway */ inCell: (x, y) => inCell(x, y) && !underRailLid(x, y), height: railLand, ...(drop ? { bedLand: levelLand } : {}), beforeWall: beforeWalls(input.underRail), ...(deckEnds?.size ? { bridgeEnd: (p: Vec2) => deckEnds.has(`${Math.round(p[0] * 10)},${Math.round(p[1] * 10)}`) } : {}), ...(spans.size ? { spans, ...(spanUnder ? { spanUnder } : {}) } : {}), atGrade: meets, far: lod === 1, ...(under && profile ? { under, ...(surveyed ? { surveyed } : {}) } : {}), ...(profile ? { levels: profile.levels, ...(measured ? { measured } : {}), ...(input.railPlatforms?.length ? { onPlatform: platformTest(input.railPlatforms, PLATFORM_EDGE_M) } : {}) } : { floor: false }), ...(input.railLegacy ? { legacy: true } : {}), ...(input.railRamps === false ? { ramps: false } : {}) });
     add('ballast', r.ballast); add('track', r.track); add('deckBody', r.slab); add('deckBody', r.structure);
     // Platforms beside heavy-rail track, at the rails' level (railTracks.ts platformMeshes).
-    if (profile && input.railPlatforms?.length) { const pm = platformMeshes(input.railPlatforms, input.rails, profile.levels, railLand, inCell, (w, s) => !!w.bridge || !!spans.get(w)?.some(sp => s >= sp.s0 && s <= sp.s1)); add('deckBody', pm.mesh); r.stats.platforms = pm.stats; }
+    if (profile && input.railPlatforms?.length) {
+      const openUnder = under ? (x: number, y: number) => { const u = under(x, y); return u === 'road' || u === 'water' || !!surveyed?.(x, y); } : undefined;
+      const pm = platformMeshes(input.railPlatforms, input.rails, profile.levels, railLand, inCell, (w, s) => !!w.bridge || !!spans.get(w)?.some(sp => s >= sp.s0 && s <= sp.s1), { skip: underRailLid, ...(openUnder ? { openUnder } : {}) });
+      add('deckBody', pm.mesh); r.stats.platforms = pm.stats;
+    }
     railStats = profile ? { ...r.stats, profile: profile.stats } : r.stats;
     // The deck spans' triggers, the cell's own (diagnostics: probe-rails-class.ts, check-rail-street.ts).
     const spanList = [...spans.values()].flat().filter(sp => inCell(sp.at[0], sp.at[1])).map(sp => ({ at: sp.at, clear: sp.clear, length: +(sp.s1 - sp.s0).toFixed(1) }));

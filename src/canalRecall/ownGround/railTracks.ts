@@ -411,8 +411,9 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
     const needed = (i: number) => (i > 0 && own[i - 1]) || (i < n - 1 && own[i]);
     const raise = new Float64Array(n), toeL = new Float64Array(n - 1).fill(-Infinity), toeR = new Float64Array(n - 1).fill(-Infinity);
     const zb = (i: number) => (flat[i] ? flatZ[i] : z[i]);
+    const isHeavy = way.kind === 'rail' || way.kind === 'subway' || way.kind === 'narrow_gauge';
     if (input.floor !== false && !input.legacy) for (let i = 0; i + 1 < n; i++) {
-      if ((!needed(i) && !needed(i + 1)) || input.measured?.(pts[i][0], pts[i][1]) || input.measured?.(pts[i + 1][0], pts[i + 1][1])) continue;
+      if ((!needed(i) && !needed(i + 1)) || (!isHeavy && (input.measured?.(pts[i][0], pts[i][1]) || input.measured?.(pts[i + 1][0], pts[i + 1][1])))) continue;
       const [ax, ay] = pts[i], [bx, by] = pts[i + 1], len = along[i + 1] - along[i], nx = -(by - ay) / (len || 1), ny = (bx - ax) / (len || 1);
       const k = Math.max(1, Math.ceil(len / FLOOR_SAMPLE_M));
       let deficit = 0;
@@ -718,9 +719,24 @@ export const PLATFORM_OPEN_M = 2.5;
  * Beside a track on a bridge (`onDeck`) with PLATFORM_OPEN_M of headroom it is a slab as deep as the track's deck, with an underside:
  * its walls ran down to the street, 8 to 13 m, and stood across every path under a station (check:under-rail, 2026-12-19).
  */
-export function platformMeshes(platforms: readonly RailPlatform[], ways: readonly RailWay[], levels: ReadonlyMap<RailWay, WayLevel>, height: HeightFn, inCell: (x: number, y: number) => boolean, onDeck: (way: RailWay, s: number) => boolean = w => !!w.bridge): { mesh: MeshArrays; stats: PlatformBuildStats } {
+export function platformMeshes(
+  platforms: readonly RailPlatform[],
+  ways: readonly RailWay[],
+  levels: ReadonlyMap<RailWay, WayLevel>,
+  height: HeightFn,
+  inCell: (x: number, y: number) => boolean,
+  onDeck: (way: RailWay, s: number) => boolean = w => !!w.bridge,
+  opts: {
+    /** Skip platform faces inside a plaza lid over the railway (railProfile.ts underRailLid). */
+    skip?: (x: number, y: number) => boolean;
+    /** Open under-platform spaces (streets, footpaths, water): never drop a solid curtain wall to the ground across them. */
+    openUnder?: (x: number, y: number) => boolean;
+  } = {},
+): { mesh: MeshArrays; stats: PlatformBuildStats } {
   const mesh = emptyMesh(true), stats: PlatformBuildStats = { platforms: 0, skipped: 0 };
-  const heavy = ways.filter(w => (w.kind === 'rail' || w.kind === 'narrow_gauge') && levels.has(w));
+  const isHeavyRail = (w: RailWay) => w.kind === 'rail' || w.kind === 'narrow_gauge';
+  const heavy = ways.filter(w => isHeavyRail(w) && levels.has(w));
+  const nonHeavy = ways.filter(w => !isHeavyRail(w) && levels.has(w));
   const rise = RAIL_SECTION.topLift + RAIL_SECTION.railHeight + PLATFORM_HEIGHT_M;
   // The nearest heavy-rail track's rail level at p, or null.
   const trackTop = (p: Vec2): { z: number; d: number; deck: boolean } | null => {
@@ -734,6 +750,19 @@ export function platformMeshes(platforms: readonly RailPlatform[], ways: readonl
           if (d <= PLATFORM_TRACK_M && (!best || d < best.d)) best = { z: levelAt(levels.get(w)!, acc + t * l) + rise, d, deck: onDeck(w, acc + t * l) };
         }
         acc += l;
+      }
+    }
+    return best;
+  };
+  const nearestOtherDist = (p: Vec2): number => {
+    let best = Infinity;
+    for (const w of nonHeavy) {
+      for (let i = 0; i + 1 < w.points.length; i++) {
+        const a = w.points[i], b = w.points[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy;
+        if (l2 > 0 && Math.min(a[0], b[0]) - PLATFORM_TRACK_M <= p[0] && p[0] <= Math.max(a[0], b[0]) + PLATFORM_TRACK_M && Math.min(a[1], b[1]) - PLATFORM_TRACK_M <= p[1] && p[1] <= Math.max(a[1], b[1]) + PLATFORM_TRACK_M) {
+          const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l2)), d = Math.hypot(a[0] + dx * t - p[0], a[1] + dy * t - p[1]);
+          if (d <= PLATFORM_TRACK_M && d < best) best = d;
+        }
       }
     }
     return best;
@@ -758,7 +787,15 @@ export function platformMeshes(platforms: readonly RailPlatform[], ways: readonl
       for (let k = 0; k < n; k++) ring.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]);
     }
     const tops = ring.map(trackTop);
-    if (!tops.some(Boolean)) { stats.skipped++; continue; }
+    // A metro or tram platform that merely crosses over a heavy-rail track at one point (Sloterdijk metro viaduct over
+    // the low Haarlem/Zaandam line) must not be drawn at the lower heavy-rail track's height.
+    let heavyNear = 0, otherNear = 0;
+    for (let i = 0; i < ring.length; i++) {
+      const td = tops[i]?.d ?? Infinity, od = nearestOtherDist(ring[i]);
+      if (td <= PLATFORM_TRACK_M && td <= od) heavyNear++;
+      else if (od <= PLATFORM_TRACK_M) otherNear++;
+    }
+    if (!tops.some(Boolean) || heavyNear * 2 < otherNear) { stats.skipped++; continue; }
     // A point with no track near takes its nearest neighbour's along the outline.
     const z = tops.map((t, i) => {
       if (t) return t.z;
@@ -770,17 +807,20 @@ export function platformMeshes(platforms: readonly RailPlatform[], ways: readonl
     const tris = earcut(ring.flat());
     for (let t = 0; t < tris.length; t += 3) {
       const [a, b, c] = [tris[t], tris[t + 1], tris[t + 2]], [pa, pb, pc] = [ring[a], ring[b], ring[c]];
+      if (opts.skip?.((pa[0] + pb[0] + pc[0]) / 3, (pa[1] + pb[1] + pc[1]) / 3)) continue;
       const ccw = (pb[0] - pa[0]) * (pc[1] - pa[1]) - (pb[1] - pa[1]) * (pc[0] - pa[0]) > 0;
       mesh.indices.push(top[a], ccw ? top[b] : top[c], ccw ? top[c] : top[b]);
     }
     // The slab's underside, where any of the platform is open below: in the ground elsewhere.
-    const depth = rise + RAIL_SECTION.slabDepth, open = (q: Vec2, zq: number) => zq - depth - height(q[0], q[1]) >= PLATFORM_OPEN_M && (!!trackTop(q)?.deck || byBridge(q));
+    const depth = rise + RAIL_SECTION.slabDepth;
+    const open = (q: Vec2, zq: number) => (!!trackTop(q)?.deck || byBridge(q)) && (zq - depth - height(q[0], q[1]) >= PLATFORM_OPEN_M || !!opts.openUnder?.(q[0], q[1]));
     const opens = ring.map((q, i) => open(q, z[i])), raised = opens.some(Boolean);
     if (raised) {
       stats.open = (stats.open ?? 0) + 1;
       const under = ring.map((q, i) => vertex(mesh, q[0], q[1], z[i] - depth, PLATFORM_COLOURS.wall));
       for (let t = 0; t < tris.length; t += 3) {
         const [a, b, c] = [tris[t], tris[t + 1], tris[t + 2]], [pa, pb, pc] = [ring[a], ring[b], ring[c]];
+        if (opts.skip?.((pa[0] + pb[0] + pc[0]) / 3, (pa[1] + pb[1] + pc[1]) / 3)) continue;
         const ccw = (pb[0] - pa[0]) * (pc[1] - pa[1]) - (pb[1] - pa[1]) * (pc[0] - pa[0]) > 0;
         mesh.indices.push(under[a], ccw ? under[c] : under[b], ccw ? under[b] : under[c]);
       }
@@ -792,8 +832,10 @@ export function platformMeshes(platforms: readonly RailPlatform[], ways: readonl
       const j = (i + 1) % ring.length, [a, b] = [ring[i], ring[j]], n = raised ? Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]))) : 1;
       for (let k = 0; k < n; k++) {
         const mix = (f: number): Vec2 => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f], f0 = k / n, f1 = (k + 1) / n, za = z[i] + (z[j] - z[i]) * f0, zb = z[i] + (z[j] - z[i]) * f1;
-        const slab = raised && open(mix((f0 + f1) / 2), (za + zb) / 2), last = wall[wall.length - 1];
-        if (k && last.slab === slab) { last.b = mix(f1); last.zb = zb; } else wall.push({ a: mix(f0), b: mix(f1), za, zb, slab });
+        const mid = mix((f0 + f1) / 2);
+        if (opts.skip?.(mid[0], mid[1])) continue;
+        const slab = raised && open(mid, (za + zb) / 2), last = wall[wall.length - 1];
+        if (k && last && last.slab === slab && last.b[0] === mix(f0)[0] && last.b[1] === mix(f0)[1]) { last.b = mix(f1); last.zb = zb; } else wall.push({ a: mix(f0), b: mix(f1), za, zb, slab });
       }
     }
     for (const { a, b, za, zb, slab } of wall) {
