@@ -16,14 +16,14 @@ const AT_M = new Map([[609828090, 4.9]]);
 /** Streets whose level stays as wide as planned: w1413821200's bank tore open 2 m behind the wall (check:under-rail-edges: 3 hole points, 3 open edges, 2026-12-20). */
 const NARROW = new Set([1413821200]);
 /** Rider's headroom: what hangs lower over a wall is a girder or a lamp, not the deck. */
-const CLEAR_M = 2.2, BEHIND_M = 2, INTO_DECK_M = 0.2;
+const CLEAR_M = 2.2, INTO_DECK_M = 0.2;
 const read = async (p: string) => { const b = readFileSync(`public/data/extracts/amsterdam/${p}`); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
 const store = new GroundStore(read, { parks: true, roads: true, rails: true }); await store.init();
 const datum = store.surface.datumNAP, floors = JSON.parse(readFileSync(`${IN}/underRailFloors.json`, 'utf8')) as UnderRailFloor[], wayOf = (f: UnderRailFloor) => Number(/^w(\d+)@/.exec(f.id)![1]);
 const bodies = new Map<string, { positions: ArrayLike<number>; indices: ArrayLike<number> } | undefined>();
 /** The lowest structure over a point above `z`, scene metres; null: open sky. */
 const over = async (x: number, y: number, z: number): Promise<number | null> => {
-  const key = store.cellAt(x, y); if (!bodies.has(key)) bodies.set(key, buildCell(await store.cellInput(key, 0)).layers.deckBody);
+  const key = store.cellAt(x, y); if (!bodies.has(key)) bodies.set(key, buildCell({ ...(await store.cellInput(key, 0)), underRail: [] }).layers.deckBody);
   const m = bodies.get(key); let best = Infinity; if (!m) return null;
   for (let t = 0; t < m.indices.length; t += 3) { const [a, b, c] = [m.indices[t] * 3, m.indices[t + 1] * 3, m.indices[t + 2] * 3], P = m.positions, det = (P[b] - P[a]) * (P[c + 1] - P[a + 1]) - (P[c] - P[a]) * (P[b + 1] - P[a + 1]); if (Math.abs(det) < 1e-6) continue;
     const u = ((x - P[a]) * (P[c + 1] - P[a + 1]) - (P[c] - P[a]) * (y - P[a + 1])) / det, v = ((P[b] - P[a]) * (y - P[a + 1]) - (x - P[a]) * (P[b + 1] - P[a + 1])) / det; if (u < 0 || v < 0 || u + v > 1) continue;
@@ -39,7 +39,8 @@ for (const [way, list] of byWay) {
       const p = toLocal(q[0], q[1]) as V; let i = -1, best = 0.7; line.forEach((c, k) => { const d = Math.abs(Math.hypot(c[0] - p[0], c[1] - p[1]) - from); if (d < best) { best = d; i = k; } });
       if (i < 0) return q;
       const a = line[Math.max(0, i - 1)], b = line[Math.min(line.length - 1, i + 1)], left = (b[0] - a[0]) * (p[1] - line[i][1]) - (b[1] - a[1]) * (p[0] - line[i][0]) > 0, at = off ?? from, reach = left ? l : r;
-      if (!NARROW.has(way)) reach[i] = +Math.max(reach[i], at + 1 + BEHIND_M).toFixed(1);
+      // Keep 2 m of flat floor behind the wall's face (1 m for NARROW) so coarse paving triangles never poke through its foot, while staying within the solid retaining wall's depth.
+      reach[i] = +(at + (NARROW.has(way) ? 1 : 2)).toFixed(1);
       return off === undefined ? q : fromLocal(line[i][0] + (p[0] - line[i][0]) * at / from, line[i][1] + (p[1] - line[i][1]) * at / from).map(v => +v.toFixed(6)) as V;
     });
     f.l = l; f.r = r;

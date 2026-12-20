@@ -1,5 +1,26 @@
 # Canal Recall — what is built
 
+## Prinseneiland warehouses house-row type & rows (#481, 2026-12-20)
+
+- **Reusable warehouse house-row component (`row-warehouse-bay`):** added typed, byte-identical-when-absent `RowDesign.warehouseBay` / `RowSeriesDraw.warehouseBays` in `facadeOrnaments.ts`, `threeBuildingMesh.ts`, and `threeBuildingFeatures.ts` using edge-clipped `wallQuad` multi-edge projection, smooth round arches (`archCap`), curved-top paired shutters (`luiken`) with iron strap hinges, iron Juliet railings, recessed `boogvensters`, flank-wall gating (`runTakesSteps`), and suppression of stray 3DBAG flat-roof boxes on `warehouseBays` pands.
+- **Spout-gable hoist assemblies & dark coping:** wired `RowGable.hoist`, `coping`, `shutterHex`, and `atticSideLights` through `emit.ts` → `rowFront.ts` (`rowGableCrown()`) → `crownProfile.ts` to draw projecting 3D timber hoist beams (`hijsbalk`), apex collars, iron hooks, shuttered attic loading doors, and slim dark brick coping.
+- **Prinseneiland rows:** surveyed from Gemeente Amsterdam panoramas and registered `prinseneiland-63-83` and `prinseneiland-5-25` (11 pands / 19 fronts) in `scripts/house-specs/rows/`, with per-member wall bearing overrides and unit coverage in `rowSeries.test.ts`.
+- **Derived outputs & recompile note:** rebuilt all stale browser bundles atomically (`npm run check:bundles-fresh` green). Run `npm run world:compile` to publish Prinseneiland warehouse rows into pre-built `public/canal-drive/world/*` cells.
+
+## Integration batch: P0 ground — missing motorway decks, station underpasses part 2, wall-bank gaps (2026-12-20)
+
+- **Missing motorway decks over lowered streets (#512, P0 #0a):** added `decksOverFloors` in `registeredDecks.ts` / `groundStore.ts`, fixed `slabOnly` and mid-air deck ends in `decks.ts` / `surface.ts` so lowered streets (`Overschiestraat` `w115607423`, `Vlaardingenlaan` `w120416725`/`w125607506`, `Henk Sneevlietweg`, `Europaboulevard`, `A10 Basisweg`) get their overhead viaduct decks; global `--registered` switch remains off (David's decision; citywide blocked count reduced `339 → 230`).
+- **Station underpasses part 2 (#513, P0 #4):** added `building_passage` / `openUnder` handling, `tightSoffit` trimming for tight station concourses, and 3 new station floors in `underRailFloors.json`, clearing all 10 target ways (`0.0 m` blocked) at Duivendrecht (`w181251825`, `w186822109`, `w186822113`), Amstel Julianapassage (`w422954807`, `w398813090`, `w398813089`), and Cruquiuskade/Zeeburgerpad (`w124840798`, `w115708744`, `w115708745`, `w501057682`).
+- **Wall-bank gaps & sky strips (#514, P0 #0b):** rebuilt `underRailWalls` as solid retaining walls (top cap, closed end returns, buried foot, `+2 m` wall-floor backing at `w37746966`), extended raised-track `openSlab` soffits across embankment transitions (`railTracks.ts`, `railDecks.ts`), and cleared the Muiderpoort sky ray (`1 → 0`).
+- **Derived outputs & recompile note:** rebuilt all stale browser bundles atomically (`npm run check:bundles-fresh` green). Run `npm run world:compile` to publish these ground updates into pre-built `public/canal-drive/world/*` cells.
+
+## Integration batch: 3 canal-ring landmarks + Westerdok drawbridge gap (2026-12-20)
+
+- **Museum of Bags and Purses / Tassenmuseum (#503):** rebuilt `museum-of-bags-and-purses.glb` with recessed multi-pane sash windows and full facade detail (`window-stickers` baseline ratcheted `0.305 → 0.033`).
+- **Huis met de Kolommen (#504):** added `huis-met-de-kolommen.glb` and manual catalogue/builder entry (`Herengracht 502`, `NL.IMBAG.Pand.0363100012179338`).
+- **Huis Van Brienen (#505):** added `huis-van-brienen.glb` and manual catalogue/builder entry (`Herengracht 284`, `NL.IMBAG.Pand.0363100012176740`).
+- **Westerdok drawbridge gap (#509):** closed the deck-to-abutment and side-corner gap at Westerdok drawbridge (`BRU0317`) in `groundCell.ts`, `roadSurfaces.ts`, and `water.ts` with regression coverage in `deckTops.test.ts`.
+- **Derived outputs & recompile note:** regenerated LOD1/LOD2 models, `covers.json`, `window-sticker-baseline.json`, buurt pages, `content-stats.json`, and stale browser bundles (`landmark-gallery`, `signature-placement`, `own-ground-worker`). Run `npm run world:compile` to publish the ground cell update into pre-built `public/canal-drive/world/*` cells.
 ## Rooms line up with their windows; De Bogen's arch shops get their rooms back (2026-12-20)
 
 - **Room layout** (`src/canalRecall/roomLayout.ts`, `?roomLayout=0` off). A store's ground cells are laid out from the

@@ -43,3 +43,59 @@ test('a dry way deck keeps its top at the road: it shows where the surveyed road
   const under = store.surface.height(x, y) - top;
   assert.ok(under < 0.05, `the top lies ${under.toFixed(2)} m under the road`);
 });
+
+test('buildWaterMask does not clip bridge deck corners where deck ends meet land or approach rings', async () => {
+  const { buildWaterMask, maskDistance } = await import('./water');
+  // Canal runs east-west for y in [0, 12]; bridge deck crosses y in [0, 12], x in [-2.3, 2.3],
+  // meeting an approach ring on land y in [-6, 0].
+  const geo: { polygons: Vec2[][][]; shores: Vec2[][] } = {
+    polygons: [[[[ -20, 0 ], [ 20, 0 ], [ 20, 12 ], [ -20, 12 ]]]],
+    shores: [[[ -20, 0 ], [ 20, 0 ]], [[ 20, 12 ], [ -20, 12 ]]],
+  };
+  const deck: Vec2[] = [[-2.3, 0], [2.3, 0], [2.3, 12], [-2.3, 12]];
+  const approach: Vec2[] = [[-2.3, -6], [2.3, -6], [2.3, 0], [-2.3, 0]];
+  const mask = buildWaterMask(geo, -10, -8, 10, 16, 1, 4, [deck, approach]);
+  const streetSdf = (x: number, y: number) => maskDistance({ ...mask, sdf: mask.sdfStreets }, x, y);
+  for (const [label, x, y] of [
+    ['SW corner', -2.15, 0.15],
+    ['SE corner', 2.15, 0.15],
+    ['NW corner', -2.15, 11.85],
+    ['NE corner', 2.15, 11.85],
+  ] as const) {
+    const d = streetSdf(x, y);
+    assert.ok(d > 0, `${label} (${x},${y}) should stay unclipped in sdfStreets (got ${d.toFixed(3)})`);
+  }
+});
+
+test('Westerdok drawbridge (BRU0317, 4.8901,52.3883): abutment meets brick flush and deck corners stay unclipped', { skip: !haveCells, timeout: 120_000 }, async () => {
+  const { GroundStore, toLocal } = await import('./groundStore');
+  const { buildCell, MASK_RANGE_M } = await import('./groundCell');
+  const { seamTears } = await import('./seamTears');
+  const read = async (p: string) => { const b = readFileSync(EXTRACT + p); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
+  const store = new GroundStore(read, { parks: true, roads: true, rails: true });
+  await store.init();
+  const [tx, ty] = toLocal(4.890116, 52.388302);
+  const input = await store.cellInput(store.cellAt(tx, ty), 0);
+  // 1) Deck-to-brick abutment seam: no vertical step between h=1 asphalt deck and h=0 klinker approach even without skirts.
+  const noSkirt = buildCell({ ...input, seamSkirts: false });
+  const tears = seamTears(noSkirt.layers).list.filter(e => e.x >= -675 && e.x <= -668 && e.y >= 2024 && e.y <= 2028);
+  assert.equal(tears.length, 0, `expected 0 abutment seam tears at BRU0317, got ${tears.length}: ${JSON.stringify(tears.map(t => [t.layer, t.x.toFixed(2), t.y.toFixed(2), t.depth.toFixed(3)]))}`);
+  // 2) Water mask G channel (sdfStreets) must not discard any of the four deck corners inside BRU0317.
+  const m = noSkirt.mask!;
+  const streetSdf = (x: number, y: number) => {
+    const gx = (x - m.x0) / m.res - 0.5, gy = (y - m.y0) / m.res - 0.5;
+    const i = Math.max(0, Math.min(m.width - 2, Math.floor(gx))), j = Math.max(0, Math.min(m.height - 2, Math.floor(gy)));
+    const u = Math.max(0, Math.min(1, gx - i)), v = Math.max(0, Math.min(1, gy - j));
+    const at = (ii: number, jj: number) => (m.texels[(jj * m.width + ii) * 2 + 1] / 255 * 2 - 1) * MASK_RANGE_M;
+    return (at(i, j) * (1 - u) + at(i + 1, j) * u) * (1 - v) + (at(i, j + 1) * (1 - u) + at(i + 1, j + 1) * u) * v;
+  };
+  for (const [label, x, y] of [
+    ['SW corner', -673.9, 2026.55],
+    ['SE corner', -669.4, 2026.20],
+    ['NW corner', -672.8, 2037.80],
+    ['NE corner', -668.4, 2037.65],
+  ] as const) {
+    const d = streetSdf(x, y);
+    assert.ok(d > 0, `BRU0317 ${label} (${x},${y}) clipped by water mask (sdfStreets=${d.toFixed(3)})`);
+  }
+});

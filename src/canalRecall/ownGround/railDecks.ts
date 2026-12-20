@@ -103,7 +103,10 @@ export function railDeckFill(runs: readonly (readonly RailDeckStation[])[], inCe
       if (poly.length < 3) return;
       const order = ccw ? poly : [...poly].reverse();
       for (let i = 1; i + 1 < order.length; i++) out.areaM2 += Math.abs((order[i].p[0] - order[0].p[0]) * (order[i + 1].p[1] - order[0].p[1]) - (order[i].p[1] - order[0].p[1]) * (order[i + 1].p[0] - order[0].p[0])) / 2;
-      const lo = order.map(r => vertex(mesh, r.p[0], r.p[1], r.s + IN_SOFFIT_M, SOFFIT)), hi = order.map(r => vertex(mesh, r.p[0], r.p[1], r.t - IN_TOP_M, TOP));
+      // Nudge each polygon corner 3 mm outward from its centroid so Float32 vertex quantization (~0.12 mm at x=2000) never opens a hairline seam on the ring boundary (Muiderpoort 2127,-984).
+      const cx = order.reduce((s, r) => s + r.p[0], 0) / order.length, cy = order.reduce((s, r) => s + r.p[1], 0) / order.length;
+      const pad = (p: Vec2): Vec2 => { const dx = p[0] - cx, dy = p[1] - cy, l = Math.hypot(dx, dy); return l > 1e-6 ? [p[0] + dx / l * 0.003, p[1] + dy / l * 0.003] : p; };
+      const lo = order.map(r => { const u = pad(r.p); return vertex(mesh, u[0], u[1], r.s + IN_SOFFIT_M, SOFFIT); }), hi = order.map(r => vertex(mesh, r.p[0], r.p[1], r.t - IN_TOP_M, TOP));
       for (let i = 1; i + 1 < order.length; i++) mesh.indices.push(lo[0], lo[i + 1], lo[i], hi[0], hi[i], hi[i + 1]);
       const ends = order.filter(r => r.cut);
       if (ends.length === 2) side(ends[0].p, ends[1].p, ends[0].s, ends[1].s, ends[0].t, ends[1].t);

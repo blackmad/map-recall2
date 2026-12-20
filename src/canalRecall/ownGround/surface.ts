@@ -432,10 +432,15 @@ export class GroundSurface {
     const ease: [number, number] = [easeAt(span[0]), easeAt(span[1])];
     if (v && hold !== undefined) { const k = v[0] ? 0 : 1; ease[k] = Math.max(DECK_EASE_M, Math.min(ease[k], Math.abs(hold - span[k]))); }
     // No ease down to the ground at a joined end: the other piece carries on at the same level.
-    if (joinV !== null) ease[joinV] = 1e-6;
+    // Same for a registered deck whose end lies inside a ring over a lowered street (h > 0.5 at the line end):
+    // easing it down to ground drops the deck into the street below (Europaboulevard OSM495530119).
+    const holdStart = joinV === 0 || (!!profile.registered && span[0] <= 1e-6 && profile.h[0] > 0.5);
+    const holdEnd = joinV === 1 || (!!profile.registered && span[1] >= profile.s[n - 1] - 1e-6 && profile.h[n - 1] > 0.5);
+    if (holdStart) ease[0] = 1e-6;
+    if (holdEnd) ease[1] = 1e-6;
     for (let i = 0; i < n; i++) {
       const s = profile.s[i];
-      if ((joinV === 0 && i === 0) || (joinV === 1 && i === n - 1)) { z[i] = GroundSurface.deckZ(profile, ends, s); continue; }
+      if ((holdStart && i === 0) || (holdEnd && i === n - 1)) { z[i] = GroundSurface.deckZ(profile, ends, s); continue; }
       if (s <= span[0] || s >= span[1]) { z[i] = ground(profile.x[i], profile.y[i]); continue; }
       const w = GroundSurface.easeWeight(s, span, ease);
       const g = ground(profile.x[i], profile.y[i]);

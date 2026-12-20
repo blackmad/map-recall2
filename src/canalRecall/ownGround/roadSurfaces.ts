@@ -763,11 +763,11 @@ export interface RoadBuildInput {
  * the road's half-width GroundSurface.height falls back to the relief, which under a bridge is the canal; a
  * voetpad polygon at the parapet would drape into the water). The decks whose box meets `rect` ± `pad`.
  */
-export function deckLevelHeight(surface: GroundSurface, rect: readonly [number, number, number, number], pad = 60, /** 0725b9c62b: a point more than P off a deck's half-width never takes its level; false only for a regression's before. */ reachBound = true): HeightFn {
+export function deckLevelHeight(surface: GroundSurface, rect: readonly [number, number, number, number], pad = 60, /** 0725b9c62b: a point more than P off a deck's half-width never takes its level; false only for a regression's before. */ reachBound = true, /** Base riding surface off measured decks (groundCell passes `onLand` so flat-deck h≥1 polygons meet h=0 abutment paving flush on the land grid). */ baseHeight: HeightFn = surface.height): HeightFn {
   const decks = surface.decks.filter(d => { const [x0, y0, x1, y1] = d.profile.bbox; return !(x1 < rect[0] - pad || x0 > rect[2] + pad || y1 < rect[1] - pad || y0 > rect[3] + pad); });
   const P = 15;
   return (x, y) => {
-    let z = surface.height(x, y), inside = false, plain = -Infinity, banked = -Infinity, g = NaN;
+    let z = baseHeight(x, y), inside = false, plain = -Infinity, banked = -Infinity, g = NaN;
     for (const d of decks) {
       const [x0, y0, x1, y1] = d.profile.bbox;
       if (x < x0 - P || x > x1 + P || y < y0 - P || y > y1 + P) continue;
