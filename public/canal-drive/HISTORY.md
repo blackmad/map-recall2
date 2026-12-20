@@ -1,5 +1,10 @@
 # Canal Recall — what is built
 
+## Rozengracht 133 — Roothaan house, PESCA (#534, superseding #525, 2026-12-20)
+
+- **Rozengracht 133 (`rozengracht-133`, `NL.IMBAG.Pand.0363100012175002`):** added bespoke landmark model `rozengracht-133.glb` and manual catalogue/builder entry (`rozengracht-133-builder.ts`, `rozengracht-133-lettering.ts`, `set-in-parts.ts`) featuring the PESCA shopfront with upright gold `PESCA` channel letters, dark-brown brick polygonal oriel (`erker`) with loggia railing, round-arch side entrance with red door, Rozenstraat rear facade, and recessed window reveals (`check:window-stickers` `0.137`).
+- **Derived outputs & recompile note:** regenerated `signature-landmarks.json`, `model-dates.json`, `modelAssetVersions.json`, `modelSourceHashes.json`, LOD1/LOD2 models, `covers.json`, buurt pages, `content-stats.json`, and `signature-placement.bundle.js` (`npm run check:bundles-fresh` green). Run `npm run world:compile` to publish this building update into pre-built `public/canal-drive/world/*` cells.
+
 ## Integration batch: Wave 8 — 3 landmarks (Zuidelijk ventilatiegebouw IJ-tunnel, Remise Koninginneweg, Rechthuis Watergraafsmeer) + hand-built model bases (2026-12-20)
 
 - **Hand-built models in the ground (#530):** updated `stage-model-bases.ts` and `modelBases.json` (with regression coverage in `groundFixes.test.ts`), moving 17 more buried hand-built models (`51 → 68` moved; buried leftovers reduced `95/94 → 78`).

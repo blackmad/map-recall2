@@ -12105,5 +12105,17 @@
    "bytes": 8500,
    "triangles": 280
   }
+ },
+ "rozengracht-133": {
+  "sourceHash": "fe4e89ceeacf65f3",
+  "buildVersion": 2,
+  "bytes": 42044,
+  "triangles": 1653,
+  "lod2": {
+   "sourceHash": "fe4e89ceeacf65f3",
+   "buildVersion": 6,
+   "bytes": 11964,
+   "triangles": 520
+  }
  }
 }

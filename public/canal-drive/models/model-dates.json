@@ -10466,6 +10466,16 @@
       "version": "d9a7292848c9fef1",
       "dateSource": "asset-update"
     },
+    "rechthuis-watergraafsmeer.lod1": {
+      "updatedAt": "2026-12-20T19:13:07.116Z",
+      "version": "7b17b1f7b24e7dbe",
+      "dateSource": "asset-update"
+    },
+    "rechthuis-watergraafsmeer.lod2": {
+      "updatedAt": "2026-12-20T19:13:07.116Z",
+      "version": "cc0b10f8d8e90228",
+      "dateSource": "asset-update"
+    },
     "red-light-secrets": {
       "updatedAt": "2026-11-21T15:50:24.048Z",
       "version": "39f7ff7622fd2b92",
@@ -10559,6 +10569,16 @@
     "remise-koninginneweg": {
       "updatedAt": "2026-12-20T19:09:17.909Z",
       "version": "dcf2c180731df7e1",
+      "dateSource": "asset-update"
+    },
+    "remise-koninginneweg.lod1": {
+      "updatedAt": "2026-12-20T19:13:07.118Z",
+      "version": "eb7a1eba42ffa554",
+      "dateSource": "asset-update"
+    },
+    "remise-koninginneweg.lod2": {
+      "updatedAt": "2026-12-20T19:13:07.118Z",
+      "version": "560a39350897629e",
       "dateSource": "asset-update"
     },
     "renaultgebouw": {
@@ -10909,6 +10929,11 @@
     "royal-theater-carre.lod2": {
       "updatedAt": "2026-12-13T22:09:02.857Z",
       "version": "147072f4723376d0",
+      "dateSource": "asset-update"
+    },
+    "rozengracht-133": {
+      "updatedAt": "2026-12-20T19:14:19.032Z",
+      "version": "fe4e89ceeacf65f3",
       "dateSource": "asset-update"
     },
     "sameplace": {
@@ -13974,6 +13999,16 @@
     "zuidelijk-ventilatiegebouw-ij-tunnel": {
       "updatedAt": "2026-12-20T19:09:17.863Z",
       "version": "6e08cec446808a68",
+      "dateSource": "asset-update"
+    },
+    "zuidelijk-ventilatiegebouw-ij-tunnel.lod1": {
+      "updatedAt": "2026-12-20T19:13:07.149Z",
+      "version": "132025b43a2cdfd0",
+      "dateSource": "asset-update"
+    },
+    "zuidelijk-ventilatiegebouw-ij-tunnel.lod2": {
+      "updatedAt": "2026-12-20T19:13:07.149Z",
+      "version": "c0121bde8006906b",
       "dateSource": "asset-update"
     },
     "zuiderbad": {
