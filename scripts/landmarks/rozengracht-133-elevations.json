@@ -1,0 +1,35 @@
+{
+  "id": "rozengracht-133",
+  "countedBy": "lane antigravity-queue-20261220 (Mistral Vibe) from the rectified Gemeente Amsterdam panoramas recording_2025-07-03_08-35-58_01399 (front, 2025-07-03) and TMX7316010203-001675_pano_0000_004648 (rear, 2020-04-24) plus the aimed/pitched/night views of the front panorama, before comparing with the model. Openings count glass only: dark is the arch and garage interiors, the sign band, pilasters and louver backs; the arch entrance and vehicle entrance are door openings in dark/red/concrete and are not counted as glazing.",
+  "facades": [
+    {
+      "name": "rozengracht-front",
+      "bearing": 337,
+      "photo": "artifacts/landmark-briefs/rozengracht-133/w02-337.jpg",
+      "openings": ["glass"],
+      "rows": [4, 4, 5, 5, 5, 5, 5],
+      "columns": 5,
+      "mixedRows": [
+        {"row": 2, "rowSizes": "mixed", "evidence": "recording_2025-07-03_08-35-58_01399 aimed view (w02-337.alt.jpg)", "openings": [{"kind": "oriel", "w": 0.8}, {"kind": "wall", "w": 1.15}, {"kind": "wall", "w": 1.15}, {"kind": "wall", "w": 1.15}, {"kind": "wall", "w": 1.15}]},
+        {"row": 3, "rowSizes": "mixed", "evidence": "recording_2025-07-03_08-35-58_01399 aimed view (w02-337.alt.jpg)", "openings": [{"kind": "oriel", "w": 0.8}, {"kind": "wall", "w": 1.15}, {"kind": "wall", "w": 1.15}, {"kind": "wall", "w": 1.15}, {"kind": "wall", "w": 1.15}]},
+        {"row": 4, "rowSizes": "mixed", "evidence": "recording_2025-07-03_08-35-58_01399 aimed view (w02-337.alt.jpg)", "openings": [{"kind": "oriel", "w": 0.8}, {"kind": "wall", "w": 1.15}, {"kind": "wall", "w": 1.15}, {"kind": "wall", "w": 1.15}, {"kind": "wall", "w": 1.15}]},
+        {"row": 5, "rowSizes": "mixed", "evidence": "recording_2025-07-03_08-35-58_01399 aimed view (w02-337.alt.jpg)", "openings": [{"kind": "oriel", "w": 0.8}, {"kind": "wall", "w": 1.15}, {"kind": "wall", "w": 1.15}, {"kind": "wall", "w": 1.15}, {"kind": "wall", "w": 1.15}]},
+        {"row": 6, "rowSizes": "mixed", "evidence": "recording_2025-07-03_08-35-58_01399 aimed view (w02-337.alt.jpg)", "openings": [{"kind": "oriel", "w": 0.8}, {"kind": "wall", "w": 1.0}, {"kind": "wall", "w": 1.0}, {"kind": "wall", "w": 1.0}, {"kind": "wall", "w": 1.0}]}
+      ],
+      "symmetric": false,
+      "gables": 0,
+      "note": "Rows bottom to top, glass only: (1) four small basement lights in the plinth (0.5-1.25 m); (2) four PESCA display windows (2.1-5.4 m; the arch entrance is a door, not glazing); (3-6) four wall sash windows plus the oriel front-face window per storey (F1 6.5-8.8, F2 10.1-12.2, F3 13.4-15.3, F4 16.8-18.2 m); (7) the small top row under the eaves (F5 20.2-21.1 m, inferred above the crop top) — four wall windows plus the oriel window. Columns: the display windows and the upper windows share four vertical axes (within 0.2 m in the photo), plus the oriel axis = 5 distinct axes. Rows 3-7 are declared in mixedRows: the oriel front-face window (0.8 m) is deliberately narrower than the four wall windows (1.15 m; 1.0 m in the top row). Not mirror-symmetric: arch and oriel on the left, shopfront right. Level cornice, no gables."
+    },
+    {
+      "name": "rozenstraat-rear",
+      "bearing": 157,
+      "photo": "artifacts/landmark-briefs/rozengracht-133/w01-157.jpg",
+      "openings": ["glass"],
+      "rows": [4, 4],
+      "columns": 4,
+      "symmetric": false,
+      "gables": 0,
+      "note": "Glass rows on the vertical rear wall (top 12.33 m per the 3DBAG shell): two storeys of four sash windows (F1 sills 7.3 m read off the crop, F2 sills 10.2 m inferred — the 2020 crop is sun-washed). The ground row has no glazing (the vehicle entrance and service door are doors, counted as dark/concrete, not glass). The mansard slope above the eaves carries a further window row; it is a 3DBAG roof surface, not part of this vertical facade, and its windows are not modelled (tilted-frame gap, see hand-back). Four window axes. Not mirror-symmetric: the vehicle entrance occupies the ENE end. Level cornice, no gables."
+    }
+  ]
+}

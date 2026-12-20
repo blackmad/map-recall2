@@ -1,0 +1,41 @@
+{
+  "id": "rozengracht-133",
+  "name": "Rozengracht 133 (Roothaan house, PESCA)",
+  "heightMetres": 21.4,
+  "bagYear": 1930,
+  "galleryView": {
+    "theta": 4.0,
+    "phi": 1.2
+  },
+  "partyWallBearings": [
+    68,
+    245,
+    247,
+    248,
+    338
+  ],
+  "partyWallNote": "68: the long ENE side against BAG 0363100012174999 (1913); 245-248: the long WSW side and notch jogs against BAG 0363100012174902 (1984), 0363100012173496 (1894) and 0363100012175006 (1928); 338: the 9.4 m notch wall (ring edge 4, y 0-5.2 m) against BAG 0363100012174074 (1928) for part of its length, the rest facing the open lightwell between the blocks. All verified by BAG contains-queries on points outside each wall (2026-12-20). Only the Rozengracht front (337) and the Rozenstraat rear (157) are exposed street walls.",
+  "surveyedSource": "3DBAG LoD2.2 shell of BAG pand 0363100012175002 (3DBAG CC BY 4.0, BAG CC0; Rozengracht 133 / Rozenstraat 144 / Tweede Rozendwarsstraat 5, the Roothaan house, H.W. Valk 1928/29, gemeentelijk monument 215011) in native east/south metres (scripts/landmarks/rozengracht-133-footprints.json, bag-shell-prepare.ts); the Rozengracht front (facade ring edge 0, 11.0 m, faces 337 deg) read from the Gemeente Amsterdam panorama recording_2025-07-03_08-35-58_01399 (2025-07-03) with its night alt b_20241216_0911_Track02_Sphere_00064 and aimed/pitched views, the Rozenstraat rear (edge 14, 12.3 m, faces 157 deg) from TMX7316010203-001675_pano_0000_004648 (2020-04-24) and close views recording_2025-07-03_08-35-58_01260 / b_20241216_0911_Track19_Sphere_00054, CC BY 4.0. Per wall in scripts/landmarks/rozengracht-133-inventory.json.",
+  "materialOverrides": {
+    "brick": "#57463f",
+    "greyBrick": "#6b4a3e",
+    "stone": "#8f8d86",
+    "frame": "#f1f1ec",
+    "white": "#efe9db",
+    "glass": "#2e3a44",
+    "dark": "#2a2825",
+    "gold": "#c9a227",
+    "red": "#6e2f2a",
+    "bronze": "#4a4948",
+    "concrete": "#a9aeb0",
+    "slate": "#4d4c4a"
+  },
+  "attribution": {
+    "title": "Rozengracht 133 (Roothaan house, PESCA), Amsterdam",
+    "author": "Map Recall",
+    "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-07-03_08-35-58_01399/",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012175002 (CC0): the dark-brown-brick Rozengracht front with the PESCA shopfront (rusticated stone plinth, four tall display windows, gold ball finials, gold PESCA channel letters), the round-arch side entrance with voussoirs and red door, the canted brick oriel with its loggia railing rising above the eaves, five storeys of white sash windows under a stone cornice, and the redder-brick Rozenstraat rear with four window axes, louvered upper panels, the wide vehicle entrance, stone plaque and wall anchor, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+  }
+}
