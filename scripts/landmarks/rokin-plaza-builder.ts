@@ -226,8 +226,8 @@ export function buildRokinPlaza(_w: number, _d: number, b: BuildingTools) {
       bar(acc, 'bronze', fRokinSouth, t0 + 0.02, t1 - 0.02, 2.75, 3.45, -0.18, -0.05);
       bar(acc, 'gold', fRokinSouth, t0 + 0.45, t1 - 0.45, 3.02, 3.20, -0.05, 0.02);
       bar(acc, 'copper', fRokinSouth, tm - 0.04, tm + 0.04, 0.08, 2.75, -0.18, -0.06);
-      // Upper white signage panel above Effectory lobby (y=3.9..6.15 m, proud 0.07 m)
-      bar(acc, 'white', fRokinSouth, t0 + 0.06, t1 - 0.06, 3.92, 6.18, 0.0, 0.07);
+      // Upper white signage panel above Effectory lobby (y=3.9..6.15 m, proud 0.10 m)
+      bar(acc, 'white', fRokinSouth, t0 + 0.06, t1 - 0.06, 3.92, 6.18, 0.0, 0.10);
     } else {
       // Slim interior perimeter frame
       bar(acc, 'copper', fRokinSouth, t0, t0 + 0.06, 0.05, 6.32, -0.18, -0.05);
@@ -237,7 +237,7 @@ export function buildRokinPlaza(_w: number, _d: number, b: BuildingTools) {
       if (i === 4) {
         // Bay 5: Pull&Bear main entrance with double doors & dark fascia + crisp white signage bar
         bar(acc, 'bronze', fRokinSouth, t0 + 0.04, t1 - 0.04, 3.45, 4.35, -0.16, 0.04);
-        bar(acc, 'white', fRokinSouth, t0 + 0.30, t1 - 0.30, 3.74, 4.06, 0.04, 0.10);
+        bar(acc, 'white', fRokinSouth, t0 + 0.30, t1 - 0.30, 3.74, 4.06, 0.04, 0.13);
         bar(acc, 'copper', fRokinSouth, t0 + 0.55, t0 + 0.63, 0.08, 3.45, -0.18, -0.06);
         bar(acc, 'copper', fRokinSouth, t1 - 0.63, t1 - 0.55, 0.08, 3.45, -0.18, -0.06);
         bar(acc, 'copper', fRokinSouth, tm - 0.035, tm + 0.035, 0.08, 3.45, -0.18, -0.06);
@@ -347,17 +347,17 @@ export function buildRokinPlaza(_w: number, _d: number, b: BuildingTools) {
   // Seen clearly in w06-181, w09-97, w10-90, w14-92!
   const cubeT0 = fAlleyNorth.L - 1.70;
   const cubeT1 = fAlleyNorth.L - 0.35;
-  // Upper cube
-  solidBar(fAlleyNorth, 'red', cubeT0, cubeT1, 10.35, 11.75, 0.06, 1.15);
+  // Upper cube (anchored flush at o0=0.0 so zero detached-part gap)
+  solidBar(fAlleyNorth, 'red', cubeT0, cubeT1, 10.35, 11.75, 0.0, 1.15);
   // White lettering bands on east/south faces of upper cube
-  bar(acc, 'white', fAlleyNorth, cubeT0 + 0.22, cubeT1 - 0.22, 10.65, 10.90, 1.15, 1.21);
-  bar(acc, 'white', fAlleyNorth, cubeT0 + 0.22, cubeT1 - 0.22, 11.15, 11.40, 1.15, 1.21);
-  // Lower cube
-  solidBar(fAlleyNorth, 'red', cubeT0, cubeT1, 8.65, 10.05, 0.06, 1.15);
-  bar(acc, 'white', fAlleyNorth, cubeT0 + 0.22, cubeT1 - 0.22, 8.95, 9.20, 1.15, 1.21);
-  bar(acc, 'white', fAlleyNorth, cubeT0 + 0.22, cubeT1 - 0.22, 9.45, 9.70, 1.15, 1.21);
-  // Lower smaller red UNIQLO blade sign near ground entrance (y=4.1..5.1 m)
-  solidBar(fAlleyNorth, 'red', fAlleyNorth.L - 0.90, fAlleyNorth.L - 0.15, 4.15, 5.10, 0.06, 0.65);
+  bar(acc, 'white', fAlleyNorth, cubeT0 + 0.22, cubeT1 - 0.22, 10.65, 10.90, 1.15, 1.24);
+  bar(acc, 'white', fAlleyNorth, cubeT0 + 0.22, cubeT1 - 0.22, 11.15, 11.40, 1.15, 1.24);
+  // Lower cube (anchored flush at o0=0.0)
+  solidBar(fAlleyNorth, 'red', cubeT0, cubeT1, 8.65, 10.05, 0.0, 1.15);
+  bar(acc, 'white', fAlleyNorth, cubeT0 + 0.22, cubeT1 - 0.22, 8.95, 9.20, 1.15, 1.24);
+  bar(acc, 'white', fAlleyNorth, cubeT0 + 0.22, cubeT1 - 0.22, 9.45, 9.70, 1.15, 1.24);
+  // Lower smaller red UNIQLO blade sign near ground entrance (y=4.1..5.1 m, anchored at o0=0.0)
+  solidBar(fAlleyNorth, 'red', fAlleyNorth.L - 0.90, fAlleyNorth.L - 0.15, 4.15, 5.10, 0.0, 0.65);
 
   // 2C. Recessed back wall of alley slot (x = 7.3, faces E) + Upper Glazed Skybridge (y = 7.0 .. 17.6 m, x = 7.3 .. 12.2)
   const fAlleyBack = outFace(ALLEY_SW, ALLEY_NW); // L = 2.40 m, faces E
@@ -402,7 +402,7 @@ export function buildRokinPlaza(_w: number, _d: number, b: BuildingTools) {
     for (let i = 0; i < 6; i++) {
       const t0 = rnSidePier + i * rnBayW + rnFinW / 2;
       const t1 = rnSidePier + (i + 1) * rnBayW - rnFinW / 2;
-      rnOps.push({t0, t1, y0: fy0, y1: fy1, depth: 0.28, back: 'glass'});
+      rnOps.push({t0, t1, y0: fy0, y1: fy1, depth: 0.16, back: 'glass'});
     }
   }
 
@@ -425,42 +425,51 @@ export function buildRokinPlaza(_w: number, _d: number, b: BuildingTools) {
     bar(acc, 'white', fRokinNorth, tm + 0.28, tm + 0.72, 4.18, 4.38, 0.04, 0.08);
   }
 
-  // Upper 6-bay granite-fin blue-grey spandrels at base of floor 2 (glass at -0.28)
+  // Upper 6-bay granite-fin blue-grey spandrels at base of floor 2 (glass at -0.16)
   for (let fi = 0; fi < rnUpperFloors.length; fi++) {
     const [fy0] = rnUpperFloors[fi];
     if (fi === 0) {
       for (let i = 0; i < 6; i++) {
         const t0 = rnSidePier + i * rnBayW + rnFinW / 2;
         const t1 = rnSidePier + (i + 1) * rnBayW - rnFinW / 2;
-        bar(acc, 'blue', fRokinNorth, t0 + 0.03, t1 - 0.03, fy0 + 0.03, fy0 + 1.05, -0.18, -0.08);
+        bar(acc, 'blue', fRokinNorth, t0 + 0.03, t1 - 0.03, fy0 + 0.03, fy0 + 1.05, -0.10, -0.02);
       }
     }
   }
-  // 5 projecting pale cool-grey granite vertical fins + 2 wider outer piers (proud 0.24 m)
+  // 5 projecting pale cool-grey granite vertical fins + 2 wider outer piers (proud 0.12 m, sleek profile matching w07-0/w09-97)
   for (let i = 1; i < 6; i++) {
     const tc = rnSidePier + i * rnBayW;
-    bar(acc, 'stone', fRokinNorth, tc - 0.11, tc + 0.11, 6.65, Y_ROKIN_MAIN, 0.0, 0.24);
+    bar(acc, 'stone', fRokinNorth, tc - 0.09, tc + 0.09, 6.65, Y_ROKIN_MAIN, 0.0, 0.12);
   }
-  bar(acc, 'stone', fRokinNorth, 0, rnSidePier, 0, Y_ROKIN_MAIN, 0.0, 0.12);
-  bar(acc, 'stone', fRokinNorth, fRokinNorth.L - rnSidePier, fRokinNorth.L, 0, Y_ROKIN_MAIN, 0.0, 0.12);
+  bar(acc, 'stone', fRokinNorth, 0, rnSidePier, 0, Y_ROKIN_MAIN, 0.0, 0.10);
+  bar(acc, 'stone', fRokinNorth, fRokinNorth.L - rnSidePier, fRokinNorth.L, 0, Y_ROKIN_MAIN, 0.0, 0.10);
   // Granite horizontal floor bands & parapet coping
-  bar(acc, 'stone', fRokinNorth, 0, fRokinNorth.L, 6.45, 6.88, 0.0, 0.20);
-  bar(acc, 'stone', fRokinNorth, 0, fRokinNorth.L, 11.82, 12.28, 0.0, 0.20);
-  bar(acc, 'stone', fRokinNorth, 0, fRokinNorth.L, 17.18, Y_ROKIN_MAIN + 0.06, 0.0, 0.22);
+  bar(acc, 'stone', fRokinNorth, 0, fRokinNorth.L, 6.45, 6.88, 0.0, 0.12);
+  bar(acc, 'stone', fRokinNorth, 0, fRokinNorth.L, 11.82, 12.28, 0.0, 0.12);
+  bar(acc, 'stone', fRokinNorth, 0, fRokinNorth.L, 17.18, Y_ROKIN_MAIN + 0.06, 0.0, 0.14);
 
-  // Recessed penthouse tier behind Rokin North Wing (x ≈ 10.3..13.8, z = -9.4..-1.1, y = 17.6..20.85 m)
-  const RN_PENT_SE: P2 = [13.5, -1.15];
+  // Recessed penthouse tier behind Rokin North Wing + bridge span across Papenbroekssteeg (z = -9.35..+1.22)
+  // so it meets the Rokin South Wing cleanly with no sky notch over the alley (matching w10-90 / w14-92 panoramas)
+  const RN_PENT_MID: P2 = [13.5, -1.15];
+  const RN_PENT_SE: P2 = [13.5, 1.22];
   const RN_PENT_NE: P2 = [14.2, -9.35];
-  const fRokinNorthPent = outFace(RN_PENT_SE, RN_PENT_NE);
+  const fRokinNorthPent = outFace(RN_PENT_MID, RN_PENT_NE);
   const rnPentOps: Op[] = [];
   for (let i = 0; i < 5; i++) {
     const pw = (fRokinNorthPent.L - 0.8) / 5;
     rnPentOps.push({t0: 0.4 + i * pw + 0.10, t1: 0.4 + (i + 1) * pw - 0.10, y0: Y_ROKIN_MAIN + 0.25, y1: Y_COURT_MID - 0.35, depth: 0.20});
   }
   buildCutGridWall(fRokinNorthPent, Y_ROKIN_MAIN, Y_COURT_MID, 'stone', rnPentOps, {frameC: 'concrete', depth: 0.20});
-  // South return of penthouse above Papenbroekssteeg (visible in w14-92.thumb.jpg!)
-  const fRNPentS = outFace([10.3, -1.18], RN_PENT_SE);
-  buildCutGridWall(fRNPentS, Y_ROKIN_MAIN, Y_COURT_MID, 'stone', [{t0: 0.35, t1: fRNPentS.L - 0.45, y0: Y_ROKIN_MAIN + 0.25, y1: Y_COURT_MID - 0.35, depth: 0.20}], {frameC: 'concrete', depth: 0.20});
+  // Bridge span closing the sky notch over Papenbroekssteeg (z = -1.15..+1.22, y = 17.6..20.85 m)
+  const fAlleyPent = outFace(RN_PENT_SE, RN_PENT_MID);
+  buildCutGridWall(fAlleyPent, Y_ROKIN_MAIN, Y_COURT_MID, 'stone', [
+    {t0: 0.45, t1: fAlleyPent.L - 0.45, y0: Y_ROKIN_MAIN + 0.35, y1: Y_COURT_MID - 0.40, depth: 0.16},
+  ], {frameC: 'concrete', depth: 0.16});
+  // South return closing the penthouse at the Rokin South Wing junction (z = 1.22, x = 11.2..13.5)
+  const fRNPentS = outFace([11.2, 1.22], RN_PENT_SE);
+  rect(acc, 'stone', fRNPentS, 0, fRNPentS.L, Y_ROKIN_MAIN, Y_COURT_MID, 0);
+  // Underside soffit of the overhanging bridge penthouse at y = 17.60 m (x = 12.15..13.5, z = -1.15..1.22)
+  quad(acc, 'concrete', [BRIDGE_S[0], Y_ROKIN_MAIN, BRIDGE_S[1]], [BRIDGE_N[0], Y_ROKIN_MAIN, BRIDGE_N[1]], [RN_PENT_MID[0], Y_ROKIN_MAIN, RN_PENT_MID[1]], [RN_PENT_SE[0], Y_ROKIN_MAIN, RN_PENT_SE[1]]);
 
   // =========================================================================
   // 4. WEST KALVERSTRAAT NORTH WING — UNIQLO GRANITE FACADE (z = -17.47 .. -1.68)
@@ -566,8 +575,8 @@ export function buildRokinPlaza(_w: number, _d: number, b: BuildingTools) {
     }
     bar(acc, 'bronze', fKalverSouth, t0 + 0.03, t1 - 0.03, 3.25, 4.00, -0.14, 0.04);
     bar(acc, 'white', fKalverSouth, t0 + 0.25, t0 + 2.1, 3.48, 3.78, 0.04, 0.09);
-    // Projecting pale PULL&BEAR blade sign at south corner pier (y=5.6..6.1 m, seen in w12-273 & w05-181!)
-    solidBar(fKalverSouth, 'stone', fKalverSouth.L - 0.24, fKalverSouth.L - 0.08, 5.55, 6.08, 0.05, 0.72);
+    // Projecting pale PULL&BEAR blade sign at south corner pier (y=5.6..6.1 m, anchored flush at o0=0.0)
+    solidBar(fKalverSouth, 'stone', fKalverSouth.L - 0.24, fKalverSouth.L - 0.08, 5.55, 6.08, 0.0, 0.72);
   }
   for (let i = 0; i < 5; i++) {
     const t0 = ksSide + i * ksBayW + 0.17;
@@ -728,17 +737,18 @@ export function buildRokinPlaza(_w: number, _d: number, b: BuildingTools) {
   const RS_CORE_NE: P2 = [11.2, 1.22];
   addFlatRoof([ROK_S_SE, ROK_S_NE, RS_CORE_NE, ROK_S_CORE_S], Y_ROKIN_MAIN, 'slate');
 
-  // East face of the 24.0 m South-Central Core rising behind the Rokin South Wing sawtooth (x=11.0..11.2, y=17.6..24.0 m)
+  // East face of the 24.0 m South-Central Core rising behind the Rokin South Wing sawtooth (pale cool-grey concrete matching panoramas)
   const fSouthCoreE = outFace(ROK_S_CORE_S, RS_CORE_NE);
-  buildCourtyardOfficeWall(fSouthCoreE, Y_ROKIN_MAIN, Y_CORE_TOP, 10, 'bronze');
-  // North face of the 24.0 m South-Central Core facing the alley slot above the skybridge (z=1.22, x=7.3..11.2)
+  buildCourtyardOfficeWall(fSouthCoreE, Y_ROKIN_MAIN, Y_CORE_TOP, 10, 'concrete');
+  // North face of the 24.0 m South-Central Core facing the alley slot above the skybridge (z=1.22, x=7.3..11.2, y=17.6..24.0 m)
   const fSouthCoreN = outFace(RS_CORE_NE, ALLEY_SW);
-  buildCourtyardOfficeWall(fSouthCoreN, Y_ROKIN_MAIN, Y_CORE_TOP, 2, 'bronze');
+  buildCourtyardOfficeWall(fSouthCoreN, Y_ROKIN_MAIN, Y_CORE_TOP, 2, 'concrete');
 
   // 8B. Rokin North Wing front terrace roof (x = 13.5..16.3, z = -9.2..-1.1, y = 17.60 m)
-  addFlatRoof([ROK_N_SE, ROK_N_NE, RN_PENT_NE, RN_PENT_SE], Y_ROKIN_MAIN, 'slate');
-  // Rokin North Wing penthouse roof (x = 10.3..14.2, z = -9.5..-1.1, y = 20.85 m)
-  addFlatRoof([RN_PENT_SE, RN_PENT_NE, ROK_N_CORE_N, [10.3, -1.18]], Y_COURT_MID, 'slate');
+  addFlatRoof([ROK_N_SE, ROK_N_NE, RN_PENT_NE, RN_PENT_MID], Y_ROKIN_MAIN, 'slate');
+  // Rokin North Wing + Papenbroekssteeg bridge penthouse roof (x = 10.3..14.2, z = -9.5..+1.22, y = 20.85 m)
+  addFlatRoof([RN_PENT_MID, RN_PENT_NE, ROK_N_CORE_N, [10.3, -1.18]], Y_COURT_MID, 'slate');
+  addFlatRoof([RN_PENT_SE, RN_PENT_MID, [10.3, -1.18], [11.2, 1.22]], Y_COURT_MID, 'slate');
   // East face of 24.0 m North-Central Core rising at x = 10.3 (y = 20.85 .. 24.00 m)
   const fNorthCoreE = outFace([10.3, -1.18], ROK_N_CORE_N);
   buildCourtyardOfficeWall(fNorthCoreE, Y_COURT_MID, Y_CORE_TOP, 4, 'concrete');

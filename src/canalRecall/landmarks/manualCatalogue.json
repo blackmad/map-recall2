@@ -295618,7 +295618,8 @@
     "name": "Rokin Plaza",
     "modelUrl": "./models/rokin-plaza.glb",
     "suppressOsmIds": [
-      "NL.IMBAG.Pand.0363100012165126"
+      "NL.IMBAG.Pand.0363100012165126",
+      "w266904014"
     ],
     "spatialSuppression": false,
     "footprint": {
@@ -295646,11 +295647,11 @@
       "dark": "#3d4044",
       "bronze": "#43464a",
       "copper": "#52565c",
-      "stone": "#b4b8bc",
-      "concrete": "#9da2a7",
-      "white": "#e6e8ea",
-      "glass": "#7ea2b8",
-      "blue": "#647482",
+      "stone": "#c4c8cc",
+      "concrete": "#a4a9ae",
+      "white": "#e8eaec",
+      "glass": "#5c788c",
+      "blue": "#526474",
       "red": "#d83834",
       "gold": "#e2be34",
       "slate": "#52555a"
