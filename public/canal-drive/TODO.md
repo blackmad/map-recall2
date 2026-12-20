@@ -113,11 +113,11 @@ Free for Antigravity:
 - Remaining in cell `-4_0`: way `168588073` under the A10 viaduct still needs clearance.
 
 
-## Hand-built models in the ground: what is left (2026-12-19)
+## Hand-built models in the ground: what is left (updated 2026-12-20)
 
-- 94 models still have over 30 % of their walls more than 0.3 m under the drawn ground (`stage-model-bases.ts` lists why each is left).
+- 78 models still have over 30 % of their walls more than 0.3 m under the drawn ground (down from 94/95 after #530 in Wave 8; 68 models moved, up from 51; `stage-model-bases.ts` lists why each is left).
 - 261 models in the ring have no footprint and were not measured.
-- Seen in street frames: the 18 most-moved of the 51, before and after for 15 (not de-ceuvel, prins-hendrikkade-96-107, wittenburgergracht-5-71).
+- Seen in street frames: the 18 most-moved of the initial 51, before and after for 15 (not de-ceuvel, prins-hendrikkade-96-107, wittenburgergracht-5-71), plus #530's 17 newly moved bases.
 ## Paving still under a bridge's grey top (2026-12-19)
 
 - 475 m2 at 103 spots (`npm run check:deck-tops -- --city`). Looked at: BRU2013 (41 m2, 4.96699,52.35513, cause not found); a path the

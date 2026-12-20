@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Integration batch: Wave 8 — 3 landmarks (Zuidelijk ventilatiegebouw IJ-tunnel, Remise Koninginneweg, Rechthuis Watergraafsmeer) + hand-built model bases (2026-12-20)
+
+- **Hand-built models in the ground (#530):** updated `stage-model-bases.ts` and `modelBases.json` (with regression coverage in `groundFixes.test.ts`), moving 17 more buried hand-built models (`51 → 68` moved; buried leftovers reduced `95/94 → 78`).
+- **Zuidelijk ventilatiegebouw IJ-tunnel (#531):** added bespoke landmark model `zuidelijk-ventilatiegebouw-ij-tunnel.glb` and manual catalogue/builder entry (`zuidelijk-ventilatiegebouw-ij-tunnel`).
+- **Remise Koninginneweg (#532):** added bespoke landmark model `remise-koninginneweg.glb` and manual catalogue/builder entry (`remise-koninginneweg`).
+- **Rechthuis Watergraafsmeer (#533):** added bespoke landmark model `rechthuis-watergraafsmeer.glb` and manual catalogue/builder entry (`rechthuis-watergraafsmeer`).
+- **Derived outputs & recompile note:** regenerated `signature-landmarks.json`, `model-dates.json`, `modelAssetVersions.json`, `modelSourceHashes.json`, LOD1/LOD2 models, `covers.json`, buurt pages, `content-stats.json`, and all stale browser bundles (`signature-placement.bundle.js`, `own-ground-game.bundle.js`; `npm run check:bundles-fresh` green). Run `npm run world:compile` to publish these ground/building updates into pre-built `public/canal-drive/world/*` cells.
+
 ## Blocked underpasses part 3: Saskia van Uijlenburgkade, Overschiestraat, Zeeburgerdijk & citywide humps (#528, 2026-12-20)
 
 - **Way-deck under-spans & bank climbs (`decks.ts`, `groundStore.ts`):** merged `p.under` into spans and suppressed guessed piers (`slabOnly`) on mixed water/street way-decks, and enabled `passesUnder` on high-clearance way-deck bank climbs (`>= PASS_CLEAR_M`), clearing Saskia van Uijlenburgkade (`w7382879`, `w738608552`, `w667342070`, `w129929534`).
