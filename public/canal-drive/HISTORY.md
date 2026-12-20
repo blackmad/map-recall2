@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Integration batch: Wave 9 — 3 landmarks (The Curve, Hamer en Bouwershofje, Raadhuis Nieuwer-Amstel), low-poly stickers & facade fixes, green-bed splitting (2026-12-20)
+
+- **Low-poly landmark stickers & facade fixes (#539):** eliminated window stickers (`0.000` in `window-sticker-baseline.json`) on `danzigerkade-165`, `moermanskkade-241`, and `spinoza20first`; added white blade undersides and wavy south balcony bands on `danzigerkade-165`; added pointed-arch doors and a street-facing `galleryView` on `huis-met-de-kabouters`.
+- **Green beds narrow-neck splitting & sub-cell barriers (#542):** updated `greenBeds.ts` (with regression coverage in `greenBeds.test.ts`) to split green beds at narrow necks and detect `<0.5 m` sub-cell paving barriers, lifting Haarlemmer Houttuinen (`-799.1, 1378.6`), `4.888243,52.382472`, and `4.889526,52.380163`.
+- **The Curve (#541):** added bespoke landmark model `the-curve.glb` and manual catalogue/builder entry (`the-curve`, `NL.IMBAG.Pand.0363100012240291`).
+- **Hamer en Bouwershofje (#543):** added bespoke landmark model `hamer-en-bouwershofje.glb` and manual catalogue/builder entry (`hamer-en-bouwershofje`, `NL.IMBAG.Pand.0363100012168505`).
+- **Raadhuis Nieuwer-Amstel (#544):** added bespoke landmark model `raadhuis-nieuwer-amstel.glb` and manual catalogue/builder entry (`raadhuis-nieuwer-amstel`).
+- **Derived outputs & recompile note:** regenerated `signature-landmarks.json`, `model-dates.json`, `modelAssetVersions.json`, `modelSourceHashes.json`, LOD1/LOD2 models, `covers.json`, buurt pages, `content-stats.json`, and all stale browser bundles (`npm run check:bundles-fresh` green). Run `npm run world:compile` to publish these ground/building updates into live pre-built `public/canal-drive/world/*` cells.
+
 ## Keep bridge deck tops under drawn streets and concave slopes (#537, 2026-12-20)
 
 - **Bridge `deckTop` coverage (`decks.ts`, `groundCell.ts`):** fixed four systemic causes of paving lying under a bridge's grey `deckTop` — passing a cell-wide `drawnOver()` lookup of `STREET_TOPS` (excluding `kerb`) into `sinkCoveredTop` for OSM streets/park paths (`BRU2373`: `23.5 → 0.0 m²`), tracking drawn-street deficit below `surface.height` and capping kept `dry-way-deck` corners at `RING_SINK_M` (`OSM7039534`: `26.4 → 0.0 m²`), subdividing wide `flatDeckBody` aprons across width at `FLAT_TOP_EDGE_M` (`BRU0245`: `16.3 → 0.0 m²`), and capping LOD 0 `measuredDeckTop` column widths at `3 m` and side-strip steps at `1.5 m` (`BRU0147`: `9.8 → 0.0 m²`). Added unit and named regressions in `deckTops.test.ts`.

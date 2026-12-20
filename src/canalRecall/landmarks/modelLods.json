@@ -10881,14 +10881,14 @@
   }
  },
  "huis-met-de-kabouters": {
-  "sourceHash": "c85f60bceaf166d9",
+  "sourceHash": "115fa2ca07009907",
   "buildVersion": 2,
-  "bytes": 44648,
-  "triangles": 2062,
+  "bytes": 46348,
+  "triangles": 2147,
   "lod2": {
-   "sourceHash": "c85f60bceaf166d9",
+   "sourceHash": "115fa2ca07009907",
    "buildVersion": 6,
-   "bytes": 13356,
+   "bytes": 13336,
    "triangles": 500,
    "cap": 500
   }
@@ -11049,15 +11049,15 @@
   }
  },
  "spinoza20first": {
-  "sourceHash": "97e6d69a882dd46a",
+  "sourceHash": "fd1e41212f24ed0a",
   "buildVersion": 3,
-  "bytes": 120620,
-  "triangles": 8240,
+  "bytes": 122516,
+  "triangles": 8220,
   "far": true,
   "lod2": {
-   "sourceHash": "97e6d69a882dd46a",
+   "sourceHash": "fd1e41212f24ed0a",
    "buildVersion": 6,
-   "bytes": 10088,
+   "bytes": 10824,
    "triangles": 450,
    "cap": 450
   }
@@ -11101,15 +11101,15 @@
   }
  },
  "danzigerkade-165": {
-  "sourceHash": "f01a3849eb621a4a",
+  "sourceHash": "27e3d23aebe86607",
   "buildVersion": 2,
-  "bytes": 94444,
-  "triangles": 6247,
+  "bytes": 106596,
+  "triangles": 6706,
   "lod2": {
-   "sourceHash": "f01a3849eb621a4a",
+   "sourceHash": "27e3d23aebe86607",
    "buildVersion": 6,
-   "bytes": 11620,
-   "triangles": 500,
+   "bytes": 12408,
+   "triangles": 492,
    "cap": 500
   }
  },
@@ -11150,15 +11150,15 @@
   }
  },
  "moermanskkade-241": {
-  "sourceHash": "901b62976cd47968",
+  "sourceHash": "3f21028bdbbd1433",
   "buildVersion": 2,
-  "bytes": 31408,
-  "triangles": 1302,
+  "bytes": 31400,
+  "triangles": 1306,
   "lod2": {
-   "sourceHash": "901b62976cd47968",
+   "sourceHash": "3f21028bdbbd1433",
    "buildVersion": 6,
-   "bytes": 7652,
-   "triangles": 245
+   "bytes": 7868,
+   "triangles": 257
   }
  },
  "moermanskkade-241b": {
@@ -12116,6 +12116,43 @@
    "buildVersion": 6,
    "bytes": 11964,
    "triangles": 520
+  }
+ },
+ "the-curve": {
+  "sourceHash": "311b13114563056c",
+  "buildVersion": 2,
+  "bytes": 128408,
+  "triangles": 6078,
+  "lod2": {
+   "sourceHash": "311b13114563056c",
+   "buildVersion": 6,
+   "bytes": 15596,
+   "triangles": 528
+  }
+ },
+ "hamer-en-bouwershofje": {
+  "sourceHash": "ee9e2c537f60f39c",
+  "buildVersion": 2,
+  "bytes": 65004,
+  "triangles": 2764,
+  "lod2": {
+   "sourceHash": "ee9e2c537f60f39c",
+   "buildVersion": 6,
+   "bytes": 8660,
+   "triangles": 266
+  }
+ },
+ "raadhuis-nieuwer-amstel": {
+  "sourceHash": "177948c713dc3c74",
+  "buildVersion": 3,
+  "bytes": 168600,
+  "triangles": 9508,
+  "far": true,
+  "lod2": {
+   "sourceHash": "177948c713dc3c74",
+   "buildVersion": 6,
+   "bytes": 22520,
+   "triangles": 960
   }
  }
 }

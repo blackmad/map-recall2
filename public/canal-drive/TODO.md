@@ -122,13 +122,11 @@ Free for Antigravity:
 
 - 504 m² at 110 spots citywide (`npm run check:deck-tops -- --city`, down from 827 m² / 179 spots after #537; pinned 6-spot `npm run check:deck-tops` down from 10 m² / 5 spots to 1 m² / 0 spots). Previously flagged locations `BRU2373` (4.87032,52.38743), `OSM7039534` (4.99913,52.35117), `BRU0147` (4.89680,52.38136), `BRU0245` (4.94577,52.34431), and `BRU2013` (4.96699,52.35513) are all now 0.0 m².
 
-## Green beds level with the paving: what is left (2026-12-19)
+## Green beds level with the paving: what is left (2026-12-19, updated 2026-12-20)
 
 - Beds over 80 m2 stay low: at 100 m2 lifting them fails check:ground-spots at the Spaarndammerstraat mound (its float test
   counts green over 10 cm above the relief).
-- A bed that touches a lawn already level with its paving counts as one piece with it and stays low: 4 m2 on the Haarlemmer
-  Houttuinen (local -799.1,1378.6) joins a lawn of 408 m2 (named in greenBeds.test.ts). Split pieces at narrow necks.
-- A few small beds behind paving strips under 0.5 m wide are missed by the grid (4.888243,52.382472; 4.889526,52.380163).
+- **Landed in #542 (Wave 9):** narrow-neck splitting and `<0.5 m` sub-cell barrier support in `greenBeds.ts` (with regressions in `greenBeds.test.ts`), lifting Haarlemmer Houttuinen (`local -799.1, 1378.6`) as well as the small beds behind narrow paving strips at `4.888243,52.382472` and `4.889526,52.380163`.
 ## Shops in viaduct arches: what is left (2026-12-19) — HISTORY "Shops set in De Bogen's arches"
 
 - 31 of the 80 registered units keep their boxes: the rows on the viaduct's north side and between the tracks (14 m units
@@ -313,7 +311,7 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - **Kinkerstraat 392** has a live shop and no bay.
 - Models with a baked sign label lose their lod2 on rebuild (galerij, NZV 159-177 and 20 others).
 - **Wall exposure**: the pilot faces' and the migrated faces' chunkWallExposureData entries need the strip archive to regenerate.
-## Low-poly landmark upgrade: what is left (2026-12-17)
+## Low-poly landmark upgrade: what is left (2026-12-17, updated 2026-12-20)
 
 The 26 models are on main (HISTORY "Low-poly Antigravity landmarks upgraded"). Left:
 
@@ -324,16 +322,10 @@ The 26 models are on main (HISTORY "Low-poly Antigravity landmarks upgraded"). L
   first; re-export those two after it.
 - **Still unlike the photo** (P3, per the lane hand-backs): hva-wibauthuis reads red brick under 2024-25 scaffolding (2016 views
   used) and keeps four ~115 m2 blank-wall warnings on corner facets (an audit clustering artefact, would fail as a new
-  export); OLV-kerk front aisle bays still blind panels and its great window the old proud glass; kabouters doors are flat
-  boxes (photo: pointed arches) and its gallery card still looks at the garden side; danzigerkade-165 blade undersides
-  dark (photo white), wavy south balcony bands drawn straight; koivistokade-24 pavilion roof edge not curved;
+  export); OLV-kerk front aisle bays still blind panels and its great window the old proud glass; koivistokade-24 pavilion roof edge not curved;
   stadsloket-nieuw-west curved stone wall (w05) and AVL curved w29 wall drawn straight; astoria upper side walls in front
-  stone, probably brick; oba-bijlmerplein plinth stands forward of the slab.
-- **Window stickers on four upgraded models** (P3): danzigerkade-165 (0.961), moermanskkade-241 (1, a single pane),
-  spinoza20first (1) and museum-of-bags-and-purses (0.305) were recorded in `window-sticker-baseline.json` at their
-  share after the upgrade. The set-in pass can't reach them (danzigerkade ribbons "noWall", spinoza20first panes "edge",
-  bags' panes shaped or blocked): either the builders' own reveals need to read as set-in to `windowGridAudit`, or
-  the panes need moving; lower the entries as they come down.
+  stone, probably brick; oba-bijlmerplein plinth stands forward of the slab. *(Landed in #539, Wave 9: `huis-met-de-kabouters` pointed-arch doors and street-facing `galleryView`, plus `danzigerkade-165` white blade undersides and wavy south balcony bands.)*
+- **Window stickers on four upgraded models** (P3): **landed** — `museum-of-bags-and-purses` ratcheted `0.305 → 0.033` in #503, and `danzigerkade-165` (`0.961 → 0.000`), `moermanskkade-241` (`1 → 0.000`), and `spinoza20first` (`1 → 0.000`) were eliminated in #539 (Wave 9).
 - **Houseboats** (P3): `houseboat-kit.ts` `addBowWindlassAndAnchors` hangs straight anchor boxes into curved bows.
   Nessy's skylight triangulates ~6 m ENE of OSM w268452907's centre: check whether that way is the neighbour boat.
 - **Pre-existing gate failures seen on origin/main** (not from this work): check:manual-landmarks stops on
