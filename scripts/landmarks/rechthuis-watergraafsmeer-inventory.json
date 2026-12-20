@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "id": "rechthuis-watergraafsmeer",
+  "pand": "0363100012152633",
+  "brief": "scripts/landmarks/rechthuis-watergraafsmeer-brief.md",
+  "signature": [
+    "cupola-koepeltorentje",
+    "ne-pediment-clock",
+    "ne-tuscan-portico-balcony",
+    "ne-balcony-surround-garlands",
+    "nw-pediment-cartouche",
+    "corner-rusticated-pilasters-cornice",
+    "copper-capped-chimneys",
+    "se-wing-polygonal-erkers"
+  ],
+  "walls": [
+    {
+      "tag": "w01-50",
+      "bearing": 50,
+      "lengthM": 22.8,
+      "centre": [4.928533, 52.3549315],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-20_08-09-45_02517",
+      "capturedAt": "2025-06-20",
+      "checked": true,
+      "items": [
+        {
+          "id": "cupola-koepeltorentje",
+          "kind": "tower",
+          "where": "Octagonal open white-painted bell-turret (koepeltorentje) atop a steep hipped slate roof pavilion (dakuitbouw) with a small 3-pane horizontal dormer, flared slate skirt, 8 arched openings with hanging bronze bell inside, moulded white cornice, lead/zinc ogee dome, and white finial spire.",
+          "approxSizeM": [2.8, 4.2],
+          "seenIn": "recording_2025-06-20_08-09-45_02517",
+          "plan": "modelled"
+        },
+        {
+          "id": "ne-pediment-clock",
+          "kind": "clock",
+          "where": "Triangular white-framed pediment (fronton) crowning the central projecting risalit, containing a round black-and-gold Roman-numeral clock with gold rim and hands.",
+          "approxSizeM": [5.5, 1.65],
+          "seenIn": "recording_2025-06-20_08-09-45_02517",
+          "plan": "modelled"
+        },
+        {
+          "id": "ne-tuscan-portico-balcony",
+          "kind": "colonnade",
+          "where": "Entrance portico with two round cream-white Tuscan columns on plinths supporting a heavy moulded white entablature and a black wrought-iron balcony railing; recessed double dark doors with lower light panels and oval-lattice fanlight.",
+          "approxSizeM": [3.8, 5.4],
+          "seenIn": "recording_2025-06-20_08-09-45_02517",
+          "plan": "modelled"
+        },
+        {
+          "id": "ne-balcony-surround-garlands",
+          "kind": "relief",
+          "where": "Grand moulded white surround (vensteromlijsting) framing the upper French doors and 15-pane transom onto the balcony, flanked by two vertical carved white relief garlands/festoons on the risalit piers.",
+          "approxSizeM": [3.6, 4.0],
+          "seenIn": "recording_2025-06-20_08-09-45_02517",
+          "plan": "modelled"
+        },
+        {
+          "id": "corner-rusticated-pilasters-cornice",
+          "kind": "other",
+          "where": "Rusticated dark-brick corner pilasters (geblokte hoeklisenen) and continuous white frieze with bracketed modillion cornice (klossen) wrapping the 1777 Rechthuis block.",
+          "approxSizeM": [16.0, 9.5],
+          "seenIn": "recording_2025-06-20_08-09-45_02517",
+          "plan": "modelled"
+        },
+        {
+          "id": "copper-capped-chimneys",
+          "kind": "other",
+          "where": "Two brick chimneys flanking the roof pavilion, each with flared dark cornice, verdigris-green copper pyramid cap, and finial.",
+          "approxSizeM": [1.1, 2.5],
+          "seenIn": "recording_2025-06-20_08-09-45_02517",
+          "plan": "modelled"
+        },
+        {
+          "id": "ne-link-pavilion",
+          "kind": "other",
+          "where": "1-storey dark-brick flat-roofed link (TRIB3 entrance) set back along Middenweg with moulded 3-panel parapet, central dark glazed door, and two flanking shopfront windows with stone sills.",
+          "approxSizeM": [6.9, 4.95],
+          "seenIn": "recording_2025-06-20_08-09-45_02517",
+          "plan": "modelled"
+        },
+        {
+          "id": "se-wing-polygonal-erkers",
+          "kind": "other",
+          "where": "1911 SE wing (Middenweg 6-10) within BAG pand 0363100012152633: pale rough-stone ground-floor arcade with two wide segmental-arched shopfronts and black blade sign, dark charcoal-brick upper facade with twin 2-storey white-painted 3-sided polygonal bay windows (erkers), 3rd-floor iron-railed balconies, dentil brackets, and light-plastered NW flank rising above the 1-storey link.",
+          "approxSizeM": [10.1, 15.0],
+          "seenIn": "recording_2025-06-19_10-17-35_01042",
+          "plan": "modelled"
+        }
+      ]
+    },
+    {
+      "tag": "w02-321",
+      "bearing": 321,
+      "lengthM": 21.5,
+      "centre": [4.928303, 52.3549485],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-20_08-09-45_02655",
+      "capturedAt": "2025-06-20",
+      "checked": true,
+      "items": [
+        {
+          "id": "nw-pediment-cartouche",
+          "kind": "relief",
+          "where": "Triangular white pediment (fronton) over the 3-bay central risalit on Ringdijk, ornamented with a carved white oval cartouche/wreath and flanking floral scroll reliefs.",
+          "approxSizeM": [8.8, 1.95],
+          "seenIn": "recording_2025-06-20_08-09-45_02655",
+          "plan": "modelled"
+        },
+        {
+          "id": "nw-gable-stone",
+          "kind": "gable-stone",
+          "where": "White carved relief gable stone (gevelsteen / coat-of-arms with swan) mounted above the leftmost ground-floor window on Ringdijk.",
+          "approxSizeM": [0.65, 0.7],
+          "seenIn": "recording_2024-10-02_12-17-27_01393",
+          "plan": "modelled"
+        },
+        {
+          "id": "nw-recessed-doorway",
+          "kind": "other",
+          "where": "Deeply recessed Ringdijk entrance doorway in bay 5 (right bay of risalit) with dark glazed door and decorative wrought-iron transom grille.",
+          "approxSizeM": [1.7, 3.7],
+          "seenIn": "recording_2024-10-02_12-17-27_01393",
+          "plan": "modelled"
+        },
+        {
+          "id": "nw-twin-dormers",
+          "kind": "window-shape",
+          "where": "Two white-framed 2-light roof dormers with moulded cornice caps flanking the central pediment on the NW hipped roof slope.",
+          "approxSizeM": [1.75, 1.55],
+          "seenIn": "recording_2024-10-02_12-17-27_01393",
+          "plan": "modelled"
+        }
+      ]
+    },
+    {
+      "tag": "w03-228",
+      "bearing": 228,
+      "lengthM": 11.8,
+      "centre": [4.928497, 52.354725],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": []
+    },
+    {
+      "tag": "w04-228",
+      "bearing": 228,
+      "lengthM": 5.7,
+      "centre": [4.928419, 52.354788],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": []
+    },
+    {
+      "tag": "w05-141",
+      "bearing": 141,
+      "lengthM": 5.1,
+      "centre": [4.928362, 52.3547925],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": []
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas (w01-50: recording_2025-06-20_08-09-45_02517, 2025-06-20; recording_2024-09-16_12-05-31_01324, 2024-09-16; w02-321: recording_2025-06-20_08-09-45_02655, 2025-06-20; recording_2024-10-02_12-17-27_01393, 2024-10-02; 1911 SE wing: recording_2025-06-19_10-17-35_01042 & _01043, 2025-06-19)",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "Rijksmonument 6776 — Rechthuis Watergraafsmeer",
+      "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/6776",
+      "licence": "CC0"
+    },
+    {
+      "name": "PDOK BAG pand 0363100012152633 & 3DBAG LoD2.2",
+      "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012152633",
+      "licence": "CC BY 4.0"
+    }
+  ]
+}

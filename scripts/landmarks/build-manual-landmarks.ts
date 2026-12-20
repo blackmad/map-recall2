@@ -798,6 +798,7 @@ import {buildRokinPlaza} from './rokin-plaza-builder';
 import {buildRenaultgebouw} from './renaultgebouw-builder';
 import {buildOnzeLieveVrouwekerk} from './onze-lieve-vrouwekerk-builder';
 import {buildBloemgrachtkerk} from './bloemgrachtkerk-builder';
+import {buildRechthuisWatergraafsmeer} from './rechthuis-watergraafsmeer-builder';
 import {buildHerbergZeeburg} from './herberg-zeeburg-builder';
 import {buildZuidelijkVentilatiegebouwIjTunnel} from './zuidelijk-ventilatiegebouw-ij-tunnel-builder';
 import {buildRemiseKoninginneweg} from './remise-koninginneweg-builder';
@@ -1931,6 +1932,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='renaultgebouw')buildRenaultgebouw(w,d,helpers);
     else if(id==='onze-lieve-vrouwekerk')buildOnzeLieveVrouwekerk(w,d,helpers);
     else if(id==='bloemgrachtkerk')buildBloemgrachtkerk(w,d,helpers);
+    else if(id==='rechthuis-watergraafsmeer')buildRechthuisWatergraafsmeer(w,d,helpers);
     else if(id==='herberg-zeeburg')buildHerbergZeeburg(w,d,helpers);
     else if(id==='zuidelijk-ventilatiegebouw-ij-tunnel')buildZuidelijkVentilatiegebouwIjTunnel(w,d,helpers);
     else if(id==='remise-koninginneweg')buildRemiseKoninginneweg(w,d,helpers);
