@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { toLocal } from './groundStore.js';
-import { fillOnFloor, floorsOffRecords, underRailRelief, underRailWalls, type UnderRailFloor } from './underRail.js';
+import { fillOnFloor, floorsOffRecords, planUnderRailRuns, underRailRelief, underRailWalls, type UnderRailFloor } from './underRail.js';
 import FLOORS from './underRailFloors.json' with { type: 'json' };
 import BACK from './underRailBack.json' with { type: 'json' };
 
@@ -63,4 +63,25 @@ test('a dip\'s fill planned on the embankment goes where the street under it was
   assert.equal(fillOnFloor({ pts: [[5, 0], [15, 0]], z: [4.9, 4.9], depth: 0.43 }, relief, drop), true);
   assert.equal(fillOnFloor({ pts: [[2, 0], [8, 0]], z: [4.9, 4.9], depth: 0.43 }, relief, drop), false, 'not over a floor');
   assert.equal(fillOnFloor({ pts: [[12, 0], [18, 0]], z: [-0.7, -0.7], depth: 0.33 }, relief, drop), false, 'a dip in the lowered street itself');
+});
+
+test('planUnderRailRuns follows a wide hump flank past 15 m and merges parallel bridges over an unbroken hump', () => {
+  // Wide flank extending 24 m past the rail bridge (Dijksgracht w1178529647/w328849644, RAI w183558810).
+  const wideZ = Array.from({ length: 80 }, (_, i) => (i < 15 ? 1 : i <= 35 ? 1 + (i - 15) * 0.25 : i <= 45 ? 6 : i <= 65 ? 6 - (i - 45) * 0.25 : 1));
+  const wideUnder = Array.from({ length: 80 }, (_, i) => i >= 38 && i <= 42);
+  assert.deepEqual(planUnderRailRuns(wideZ, wideUnder), [[15, 65]]);
+
+  // Two parallel bridges 16 m apart whose gap stays at +5.2 m (Frans de Wollantstraat w738245705).
+  const twinZ = Array.from({ length: 90 }, (_, i) => (i < 15 ? 1.2 : i <= 25 ? 1.2 + (i - 15) * 0.4 : i <= 55 ? 5.2 : i < 65 ? 5.2 - (i - 55) * 0.4 : 1.2));
+  const twinUnder = Array.from({ length: 90 }, (_, i) => (i >= 20 && i <= 30) || (i >= 46 && i <= 56));
+  assert.deepEqual(planUnderRailRuns(twinZ, twinUnder), [[15, 65]]);
+});
+
+test('Dijksgracht (w1178529647, w328849644, w738245705) and RAI footway (w183558810) floors stay at street level end to end', () => {
+  const list = FLOORS as unknown as UnderRailFloor[];
+  for (const [way, maxNap] of [[1178529647, 1.6], [328849644, 1.6], [738245705, 1.6], [183558810, 0.8]] as const) {
+    const matching = list.filter(f => f.id.startsWith(`w${way}@`));
+    assert.ok(matching.length >= 1, `expected laid floor for w${way}`);
+    for (const f of matching) assert.ok(Math.max(...f.nap) <= maxNap, `${f.id} peaks at ${Math.max(...f.nap)} m NAP`);
+  }
 });
