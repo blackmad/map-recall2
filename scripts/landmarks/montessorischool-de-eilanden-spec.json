@@ -1,0 +1,33 @@
+{
+ "id": "montessorischool-de-eilanden",
+ "name": "Montessorischool de Eilanden",
+ "heightMetres": 17.4,
+ "bagYear": 2002,
+ "galleryView": {
+  "yawDeg": 325,
+  "pitchDeg": 16
+ },
+ "surveyedSource": "BAG pand 0363100012167589 (CC0, built 2002; Grote Bickersstraat 102, 1013 KS Amsterdam, OSM w269303550) and 3DBAG LoD2.2 shell (CC BY 4.0; scripts/landmarks/montessorischool-de-eilanden-footprints.json, bag-shell-prepare.ts). All four elevations read from Gemeente Amsterdam panoramas (CC BY 4.0): north-west street & west conservatories/wings from recording_2025-06-17_11-17-15_00355, _00357, _00359, _00361, _00363, _00365 (2025-06-17) and _00338 (2025-06-17, SW); north/east/south canal elevations from TMX7316010203-001973_pano_0000_000280, _000282, _000285, _000289, _000291 (2021-01-21). Per wall in scripts/landmarks/montessorischool-de-eilanden-inventory.json.",
+ "materialOverrides": {
+  "brick": "#8c473b",
+  "red": "#733930",
+  "greyBrick": "#424447",
+  "pink": "#e4e7e6",
+  "white": "#e4e7e6",
+  "concrete": "#aeb7bc",
+  "blue": "#66737d",
+  "stone": "#c8cdd0",
+  "frame": "#9aa3a8",
+  "dark": "#2f3235",
+  "glass": "#5c717d",
+  "slate": "#4e5052"
+ },
+ "attribution": {
+  "title": "Montessorischool de Eilanden, Grote Bickersstraat 102, Amsterdam",
+  "author": "Map Recall",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-06-17_11-17-15_00363/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the surveyed BAG pand 0363100012167589 footprint (CC0) and 3DBAG LoD2.2 roof elevations (CC BY 4.0): twin cantilevered red-brown horizontal-slatted upper blocks on blue-grey round pilotis columns over dark-charcoal brick bases and recessed glazed first-floor bands, projecting vertical window fins and top-floor clerestory sun-hoods, cantilevered bowed two-storey west glazed conservatory and twin three-storey east glazed conservatories in pale grey aluminum framing with interior white railings, tall dark-charcoal stair core, all-glass ground entrance vestibule with exterior glazed diagonal stair bridge, cantilevered white SW box with wrap-around corner strip window, west perforated-metal exterior stair, and SE exterior stair, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+ }
+}

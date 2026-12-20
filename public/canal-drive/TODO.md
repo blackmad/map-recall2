@@ -76,6 +76,26 @@ Free for Antigravity:
 12. **Prinseneiland warehouse type** (spout gables, hoist beams, shuttered loading-door bays) as a house type/row,
     not one landmark each. See "Prinseneiland warehouses" below.
 13. **Montessorischool de Eilanden**, Grote Bickersstraat 102: add to `landmark-backlog.json` and model it.
+    Modelled in PR 482 (passed review 2026-12-20); drop this item once it lands.
+15. **Next landmark models from the queue**: `public/canal-drive/landmark-backlog.json` (how to pick and build:
+    `docs/START-HERE-buildings.md`), pending entries first, ordered by ride visibility
+    (`scripts/building-recipes/ride-visibility.ts`). Includes the 49 Wikipedia buildings from PR 453; 8 of them are
+    "check-pand" (article right, pand wrong): fix the pand before modelling. One model per PR, each with a street frame
+    beside its photo. LODs and cell recompiles are the integrator's.
+    Lesson from the Montessorischool trial (PR 482, passed review): the self-check over-claimed. It reported no guessed
+    walls while its own sheet marked 3, and its "street-level" frames were aerial. Every model PR needs real
+    street-level frames (rider's eye height, in the game) beside the photos, and colour and glass likeness is part
+    of the bar (there: ground-floor glass too dark, red brick too orange).
+16. **Low-poly leftovers** on existing models: see "Low-poly landmark upgrade: what is left" (Lane K Kinkerstraat
+    kit fix, "still unlike the photo" list).
+
+### P2 retail locations (David said go 2026-12-20; plan in "Fresher shop tenants" below)
+17. **Fresher shop tenants**, in this order: (a) Gemeenteblad horeca "(Nieuw)" exploitatievergunning notices as a new
+    evidence source in `src/canalRecall/retailStaleness.ts`; (b) monthly `npm run retail:refresh` plus the FSQ recency
+    rule (refreshed in the last 18 months beats OSM; the BAG unit still decides the bay).
+    Guardrails: run on David's Mac, where the shop caches live (`~/Code/map-recall2/.cache`). NEVER re-run
+    `build-shop-refine.ts --publish`: it overwrites the whole refine map (~600 entries). Add entries to `refine` only.
+    Check every changed shop by its address. Shop changes only show live after the cells are recompiled.
 
 ### P2 other
 14. **Ferry-to-bike transition feels awkward** (David): when the ferry lands and the ride switches back to the bike.
@@ -113,9 +133,15 @@ Free for Antigravity:
 - 31 of the 80 registered units keep their boxes: the rows on the viaduct's north side and between the tracks (14 m units
   over 7 m arches) and the five wide western ones (12 to 18 m: 12171512, 12173025, 12173027, 12173028, 12173127). They need
   one front per arch, not one per unit. Tussen de Bogen is among them; the Oostertoegang has no registered unit.
-- The 49 fronts carry no shop name or interior (the photos show lettering on the glass): letter the glass from the POI.
+- 26 of the 49 fronts have no shop in our data, so no name, and none has an interior. Tenants move: the 2022 photo shows Het Ei van
+  Ubachs where the data has Unrobe (4.88731,52.38377). The photos
+  show small varied decals low on the side panes; ours are one large white face on a band over the doors, with a bar the photos lack.
 - railBridge.ts places no piers on the Houttuinen side for about 150 m and 72 m west of 4.8866 and draws one flat arch over
   each; the bays hide it except at the western units.
+- The 49 fronts carry no shop name or interior (the photos show lettering on the glass): letter the glass from the POI.
+- West of the road through the viaduct (4.8850,52.3850) the five wide units are brick boxes with house windows; the photos show square
+  concrete frames with glass and shutters, and stepped beams under the deck. The one brick arch just west of the road is not drawn.
+- The brick is redder than in the photos, and the tall pale parapet over the arches is missing.
 - After the arches change: `node --import tsx scripts/own-ground/build-arch-units.ts --check`.
 - A pale blue sliver (a hole in the pavement) beside the cycle path at about 4.8887,52.3830: there before and after this change.
 
@@ -133,6 +159,13 @@ windows. Not started; ground work has the week's budget.
 - Montessorischool de Eilanden, Grote Bickersstraat 102 (red-brick block by the
   Westerdok bridge): not in any landmark list or backlog. Add it to
   `landmark-backlog.json` and model it in the same lane.
+
+## Walls beside the streets under rail bridges: what is left (2026-12-20)
+
+- Where a wall leaves the deck it steps down to a free-standing peak or fin, with the paved bank behind it (w35582942, w37746966, the
+  Oostertoegang's near end). Small paving slivers at the foot of w1413821200's left wall (4.93382,52.32604).
+- The Oostertoegang's left kerb has a corner where the real one curves: the drawn edge is the survey's polygon, checked 2026-12-19.
+- After any run of `stage-under-rail.ts`, run `stage-under-rail-walls.ts`: the planner writes the jagged tops again.
 
 ## Under rail bridges: what still crosses the rider (2026-12-19)
 
@@ -169,8 +202,7 @@ windows. Not started; ground work has the week's budget.
   (u-408640599 52.405444,4.936884; u-38751333 52.329092,4.930365); wall across the path (u-51202955 52.376649,4.836489;
   u-119160865 52.338453,4.868395; u-161975536 52.360511,4.930305). Sky shows between the deck beams where photos have a solid ceiling.
 - The 12 ways in `stage-under-rail.ts` EXCLUDED have the track itself under 2.5 m up: check their rail levels.
-- Tussen de Bogen (4.8889,52.3829; David at 0.74 km: "this part is weird"): blank boxes in front of the arches and a blue strip in a
-  sunken channel. Not looked into. The boxes may be the arch buildings (lane/arch-units-20261219, PR 458).
+- Tussen de Bogen (4.8889,52.3829): a blue strip in a sunken channel, not looked into. The road and the arches' end: HISTORY 2026-12-20.
 - Railings that still close in at an end (`npm run check:rail-folds`, 203 bridges): most of those looked at are decks that narrow over
   the water, where the railing follows the drawn edge. Largest: BRU5034 (5.04203,52.30637, 1.5 m), BRU1936 (4.83482,52.38494), BRU0274
   (4.91442,52.37109), BRU0307 (4.84649,52.34235). The deck's own outline would have to run straight there.
@@ -434,15 +466,13 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
     draws them (`game.levelsOff` with the reason in data/crossings): each needs its deck fixed, then the key removed.
   - Places where one levels rule stands down by name: LAND_CULLED (auto-ringweg-west-3425-3389, auto-ringweg-zuid-3585-3624)
     and BANKS_KEPT (a5806a8e, auto-ringweg-zuid-133-4020).
-  - `check:ground-spots --levels` fails at Overschiestraat (shards, no slot at the underpass) and Sportparklaan
-    (shards), as it did with levels before this lane.
-  - Three pins got worse with levels on this night and the cause is open: a10-west-jan-van-galenstraat 6,607 -> 7,967 m2,
-    sloterdijk-radarweg-rails 5,592 -> 8,449, oudezijds-voorburgwal-pavement 277 -> 309. Switching off the land kept under
-    decks, the under-rail floors or the paving rule, one at a time, does not bring them back.
+  - Build time with levels is 1.31 times the default's (24.4 against 18.6 CPU-s over 4 cells, 2026-12-20; target 1.15). What is left is
+    spread out: settling 1.5 s, the slope field and its normals about 0.6 s, the road smoothing 0.7 s, the paving off banks 0.5 s.
+  - `check:ground-spots --levels` fails at Overschiestraat only (`--only=overschiestraat`), 2026-12-20: the footway's paving rises 28 cm at the
+    east mouth. The held street level stops at the deck's outline, and the measured relief just outside spreads the bank's foot over the
+    street. Fix: hold the level a few metres past every record's mouths, over road polygons; moves ground at many records, so re-check citywide.
   - `levels-envelope.ts --opts '{"levels":true}' --check` is over its ratchet: 7,501 m2 against 6,628, 43 records (mostly the
     `levelsOff` ones, which the default draws with solid ground there).
-  - One of two scripted rides with `?levels=1` crashed the page (free-ride-hitches `--route vondel`, 2026-12-19; a renderer
-    peaked near 8 GB on the second; cause not known). Cell builds take a median 21.0 s against 13.8 s (3 cells, Node).
   - Streets under rail bridges with levels on: the floors stand down at 40 records (FLOORS_OFF in underRail.ts), whose own
     street level then does not clear the rider. `npm run check:under-rail -- --levels`: 77 of 124 blocked, against 49 without levels (2026-12-19, before the walls went; 52 without levels since). Fix before levels become the default: the records' street
     levels under the deck have to meet the floor (solitudolaan-rail: the cycle path climbs into the embankment).

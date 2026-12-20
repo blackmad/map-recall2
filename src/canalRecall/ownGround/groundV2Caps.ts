@@ -112,7 +112,7 @@ export function underFloorCap(points: readonly Vec2[], caps: readonly FloorCap[]
 function pointInRingCap(ring: readonly Vec2[], x: number, y: number): boolean {
   let inside = false;
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [xi, yi] = ring[i], [xj, yj] = ring[j];
+    const p = ring[i], q = ring[j], xi = p[0], yi = p[1], xj = q[0], yj = q[1];
     if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
   }
   return inside;

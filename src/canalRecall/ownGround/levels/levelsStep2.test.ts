@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { carriageSmoother, isGroundCarWay, KERB_CAP_M, profileStations, rippleRms, smoothProfile } from './carriageSmooth.ts';
+import { BESIDE_CAP_M, carriageSmoother, isGroundCarWay, KERB_CAP_M, profileStations, rippleRms, smoothProfile } from './carriageSmooth.ts';
 import { LEVELS_HEIGHTS_PATH, withLevelHeights, type LevelHeightsFile } from './levelHeights.ts';
 import { capZ, cappedRelief, type FloorCap } from '../groundV2Caps.ts';
 import { CROSSINGS } from '../crossings.ts';
@@ -67,6 +67,12 @@ test('pin: the ripple RMS on a carriageway drops with the smoothing, the kerb ca
   // The junction ends keep the relief's level; off the carriageway nothing moves.
   assert.equal(sm.delta(0, 0.5), 0);
   assert.equal(sm.delta(100, 10), 0);
+  // Regression (Oudezijds Voorburgwal, 2026-12-20): the land just beside it follows, within its own cap, so the surface does not bend along the kerb.
+  const beside = Array.from({ length: 160 }, (_, i) => sm.delta(20 + i, 6));
+  assert.ok(beside.some(d => Math.abs(d) > 0.02), 'the land 2 m off the carriageway is smoothed');
+  assert.ok(beside.every(d => Math.abs(d) <= BESIDE_CAP_M + 1e-9), 'and stays by the relief');
+  assert.ok(beside.every((d, i) => Math.abs(d) < 1e-12 || Math.sign(d) === Math.sign(sm.delta(20 + i, 3))), 'the same way as the road');
+  assert.equal(sm.delta(100, 6.6), 0);
   assert.ok(sm.over > 0, 'the spike is more than the kerb can take: counted');
   assert.equal(isGroundCarWay({ highway: 'secondary', bridge: 'yes' }), false);
   assert.equal(isGroundCarWay({ highway: 'cycleway' }), false);

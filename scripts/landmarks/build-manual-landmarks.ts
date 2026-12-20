@@ -470,6 +470,7 @@ import {buildPentagon} from './pentagon-builder';
 import {buildKramatplantsoen} from './kramatplantsoen-builder';
 import {buildMagnaPlaza} from './magna-plaza-builder';
 import {buildKramatplantsoen203} from './kramatplantsoen-203-builder';
+import {buildMontessorischoolDeEilanden} from './montessorischool-de-eilanden-builder';
 import {buildValkenburgerstraat69} from './valkenburgerstraat-69-builder';
 import {buildRapenburgerstraat220} from './rapenburgerstraat-220-builder';
 import {buildWesterdoksdijk215} from './westerdoksdijk-215-builder';
@@ -1676,6 +1677,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='kramatplantsoen')buildKramatplantsoen(w,d,helpers);
     else if(id==='magna-plaza')buildMagnaPlaza(w,d,helpers);
     else if(id==='kramatplantsoen-203')buildKramatplantsoen203(w,d,helpers);
+    else if(id==='montessorischool-de-eilanden')buildMontessorischoolDeEilanden(w,d,helpers);
     else if(id==='valkenburgerstraat-69')buildValkenburgerstraat69(w,d,helpers);
     else if(id==='rapenburgerstraat-220')buildRapenburgerstraat220(w,d,helpers);
     else if(id==='westerdoksdijk-215')buildWesterdoksdijk215(w,d,helpers);

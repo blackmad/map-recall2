@@ -1,0 +1,18 @@
+{
+ "pair": "uw-w1413821200",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/wallblind/sheet5",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer, both broken",
+ "reason": "2's right wall drops far below the deck, leaving a big open gap with sky, floating dark strips and a paved bank, where the photo shows a full-height concrete wall; 1 closes it up to the deck, but both have small jagged slivers along the left wall's foot and a ragged deck edge at upper left",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "621d9a4fbfba02b563de5b0d014d2c98af22c77a",
+   "after": "2ded23ed4f1c68664b85b5c29ecf30bcc67e4db8"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/wallblind/answer5.txt"
+}

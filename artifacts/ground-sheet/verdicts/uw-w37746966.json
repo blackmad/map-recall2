@@ -1,0 +1,18 @@
+{
+ "pair": "uw-w37746966",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/wallblind/sheet4",
+ "n": 5,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the right wall is straight and full height in 1 as in the photo; in 2 it is cut low and paving and grass shards cut through its foot",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "d5b3c444aa639fa5407b8386830959638fac3ae3",
+   "after": "352083b0836f5282d368ceba86fb5e44097023b3"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/wallblind/answer4.txt"
+}

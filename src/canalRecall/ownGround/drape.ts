@@ -6,6 +6,7 @@
 // exactly as the land does. UVs are world metres (tiled textures stay put).
 
 import type { HeightFn, Vec2 } from './surface.js';
+import { ChunkNodes } from './levels/chunks.js';
 
 export interface MeshArrays { positions: number[]; uvs: number[]; indices: number[]; colors?: number[] }
 export const emptyMesh = (colors = false): MeshArrays => ({ positions: [], uvs: [], indices: [], ...(colors ? { colors: [] } : {}) });
@@ -291,18 +292,20 @@ export function gridHeight(height: HeightFn, step: number): HeightFn {
   };
 }
 
-/** Concatenate meshes. */
+/** Concatenate meshes, into arrays of the final size (growing ones hold up to half as much again). */
 export function merge(meshes: readonly MeshArrays[]): MeshArrays {
-  const out = emptyMesh(meshes.some(m => m.colors));
+  const total = (of: (m: MeshArrays) => number) => new Array<number>(meshes.reduce((n, m) => n + of(m), 0));
+  const positions = total(m => m.positions.length), uvs = total(m => m.uvs.length), indices = total(m => m.indices.length);
+  const colors = meshes.some(m => m.colors) ? total(m => m.colors ? m.colors.length : m.positions.length) : null;
+  let p = 0, u = 0, c = 0, t = 0;
   for (const m of meshes) {
-    // Element-wise: spreading a few hundred thousand numbers into push() overflows the stack.
-    const base = out.positions.length / 3;
-    for (const v of m.positions) out.positions.push(v);
-    for (const v of m.uvs) out.uvs.push(v);
-    if (out.colors) { if (m.colors) for (const v of m.colors) out.colors.push(v); else for (let k = 0; k < m.positions.length; k++) out.colors.push(1); }
-    for (const i of m.indices) out.indices.push(i + base);
+    const base = p / 3;
+    for (const v of m.positions) positions[p++] = v;
+    for (const v of m.uvs) uvs[u++] = v;
+    if (colors) { if (m.colors) for (const v of m.colors) colors[c++] = v; else for (let k = 0; k < m.positions.length; k++) colors[c++] = 1; }
+    for (const i of m.indices) indices[t++] = i + base;
   }
-  return out;
+  return { positions, uvs, indices, ...(colors ? { colors } : {}) };
 }
 
 /**
@@ -318,13 +321,12 @@ export function merge(meshes: readonly MeshArrays[]): MeshArrays {
 export interface FloatBoundGrid { height: HeightFn; mesh: (x0: number, y0: number, x1: number, y1: number, keep?: (x: number, y: number) => boolean) => MeshArrays; splits: () => number }
 export function floatBoundGrid(height: HeightFn, step: number, tol: number): FloatBoundGrid {
   const h2 = step / 2;
-  const node = new Map<number, number>();
+  const node = new ChunkNodes(1);
   /** Height at half-step node (I, J) (global, in half steps). */
   const at2 = (I: number, J: number): number => {
-    const k = I * 2_097_152 + J;
-    let z = node.get(k);
-    if (z === undefined) { z = height(I * h2, J * h2); node.set(k, z); }
-    return z;
+    if (node.find(I, J)) return node.v[node.o];
+    const { v, o } = node;
+    return v[o] = height(I * h2, J * h2);
   };
   const coarse = (i: number, j: number, u: number, v: number): number => {
     const za = at2(2 * i, 2 * j), zb = at2(2 * i + 2, 2 * j), zc = at2(2 * i + 2, 2 * j + 2), zd = at2(2 * i, 2 * j + 2);
@@ -342,37 +344,47 @@ export function floatBoundGrid(height: HeightFn, step: number, tol: number): Flo
     }
     return s;
   };
-  /** The quad's triangles as half-step node triples [I, J] (null: the plain a-b-c, a-c-d quad). */
-  const tris = (i: number, j: number): [number, number][][] | null => {
+  /** The quad's triangles as half-step nodes, six numbers (aI, aJ, bI, bJ, cI, cJ) each (null: the plain a-b-c, a-c-d quad). */
+  const triangles = (i: number, j: number): number[] | null => {
     const I = 2 * i, J = 2 * j;
     if (split(i, j)) {
-      const out: [number, number][][] = [];
-      for (const [di, dj] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { const a: [number, number] = [I + di, J + dj], b: [number, number] = [I + di + 1, J + dj], c: [number, number] = [I + di + 1, J + dj + 1], d: [number, number] = [I + di, J + dj + 1]; out.push([a, b, c], [a, c, d]); }
+      const out: number[] = [];
+      for (let q = 0; q < 4; q++) { const a = I + (q & 1), b = J + (q >> 1); out.push(a, b, a + 1, b, a + 1, b + 1, a, b, a + 1, b + 1, a, b + 1); }
       return out;
     }
     const s = split(i, j - 1), e = split(i + 1, j), n = split(i, j + 1), w = split(i - 1, j);
     if (!s && !e && !n && !w) return null;
     // Transition: the ring a, (s), b, (e), c, (n), d, (w), fanned from the centre.
-    const ring: [number, number][] = [[I, J]];
-    if (s) ring.push([I + 1, J]);
-    ring.push([I + 2, J]);
-    if (e) ring.push([I + 2, J + 1]);
-    ring.push([I + 2, J + 2]);
-    if (n) ring.push([I + 1, J + 2]);
-    ring.push([I, J + 2]);
-    if (w) ring.push([I, J + 1]);
-    const c: [number, number] = [I + 1, J + 1];
-    return ring.map((p, k) => [c, p, ring[(k + 1) % ring.length]]);
+    const ring: number[] = [I, J];
+    if (s) ring.push(I + 1, J);
+    ring.push(I + 2, J);
+    if (e) ring.push(I + 2, J + 1);
+    ring.push(I + 2, J + 2);
+    if (n) ring.push(I + 1, J + 2);
+    ring.push(I, J + 2);
+    if (w) ring.push(I, J + 1);
+    const out: number[] = [];
+    for (let k = 0; k < ring.length; k += 2) { const l = (k + 2) % ring.length; out.push(I + 1, J + 1, ring[k], ring[k + 1], ring[l], ring[l + 1]); }
+    return out;
+  };
+  /** Kept per quad: every point draped on the land asks for its quad's. */
+  const trisMemo = new Map<number, number[] | null>();
+  const tris = (i: number, j: number): number[] | null => {
+    const k = i * 1_048_576 + j;
+    let t = trisMemo.get(k);
+    if (t === undefined) trisMemo.set(k, t = triangles(i, j));
+    return t;
   };
   const h = (x: number, y: number): number => {
     const fi = x / step, fj = y / step, i = Math.floor(fi), j = Math.floor(fj), u = fi - i, v = fj - j;
     const t = tris(i, j);
     if (!t) return coarse(i, j, u, v);
     const X = x / h2, Y = y / h2;
-    for (const [a, b, c] of t) {
-      const det = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1]);
-      const l1 = ((b[1] - c[1]) * (X - c[0]) + (c[0] - b[0]) * (Y - c[1])) / det, l2 = ((c[1] - a[1]) * (X - c[0]) + (a[0] - c[0]) * (Y - c[1])) / det, l3 = 1 - l1 - l2;
-      if (l1 >= -1e-9 && l2 >= -1e-9 && l3 >= -1e-9) return l1 * at2(a[0], a[1]) + l2 * at2(b[0], b[1]) + l3 * at2(c[0], c[1]);
+    for (let q = 0; q < t.length; q += 6) {
+      const a0 = t[q], a1 = t[q + 1], b0 = t[q + 2], b1 = t[q + 3], c0 = t[q + 4], c1 = t[q + 5];
+      const det = (b1 - c1) * (a0 - c0) + (c0 - b0) * (a1 - c1);
+      const l1 = ((b1 - c1) * (X - c0) + (c0 - b0) * (Y - c1)) / det, l2 = ((c1 - a1) * (X - c0) + (a0 - c0) * (Y - c1)) / det, l3 = 1 - l1 - l2;
+      if (l1 >= -1e-9 && l2 >= -1e-9 && l3 >= -1e-9) return l1 * at2(a0, a1) + l2 * at2(b0, b1) + l3 * at2(c0, c1);
     }
     return coarse(i, j, u, v);
   };
@@ -385,7 +397,7 @@ export function floatBoundGrid(height: HeightFn, step: number, tol: number): Flo
       if (!keep(x0 + (i + 0.5) * step, y0 + (j + 0.5) * step)) continue;
       const gi = i0 + i, gj = j0 + j, t = tris(gi, gj);
       if (!t) { const a = vid(2 * gi, 2 * gj), b = vid(2 * gi + 2, 2 * gj), c = vid(2 * gi + 2, 2 * gj + 2), d = vid(2 * gi, 2 * gj + 2); m.indices.push(a, b, c, a, c, d); continue; }
-      for (const [a, b, c] of t) m.indices.push(vid(a[0], a[1]), vid(b[0], b[1]), vid(c[0], c[1]));
+      for (let q = 0; q < t.length; q += 2) m.indices.push(vid(t[q], t[q + 1]));
     }
     return m;
   };

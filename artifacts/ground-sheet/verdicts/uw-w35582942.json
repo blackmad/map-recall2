@@ -1,0 +1,18 @@
+{
+ "pair": "uw-w35582942",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/wallblind/sheet4",
+ "n": 4,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "small difference: the left wall's top and foot are straighter and the bank more even in 1; in 2 paving laps over the wall's foot and the bank is patchy",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "f6878fad055cd2b36bd5cb53f53e2e1250fc6c35",
+   "after": "99961fd222e32212ff88c37d1046567bc17a802d"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/wallblind/answer4.txt"
+}

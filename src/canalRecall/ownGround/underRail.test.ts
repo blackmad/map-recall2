@@ -1,8 +1,8 @@
 // The street under a rail bridge (underRail.ts; David on the Westerdokskade, 2026-12-18: an opaque wall he could ride through).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { toLocal } from './groundStore.js';
-import { fillOnFloor, floorsOffRecords, underRailRelief, underRailWalls, type UnderRailFloor } from './underRail.js';
+import { fromLocal, toLocal } from './groundStore.js';
+import { beforeWalls, fillOnFloor, floorsOffRecords, underRailRelief, underRailWalls, type UnderRailFloor } from './underRail.js';
 import FLOORS from './underRailFloors.json' with { type: 'json' };
 import BACK from './underRailBack.json' with { type: 'json' };
 
@@ -34,12 +34,25 @@ test('a floor stands down near a drawn crossing record\'s zone, whose own street
   assert.equal(floorsOffRecords([square(-5)], [floor], [square(0)]).length, 1, 'kept for a record left as the default draws it');
 });
 
+test('beforeWalls: between the street and its wall, not behind it, past its end or across the street', () => {
+  const at = (x: number, y: number) => fromLocal(x, y) as [number, number], f = { id: 'w1@0,0', pano: 'p', pts: [at(0, 0), at(20, 0)], nap: [0, 0], half: 1.5, l: [6, 6], r: [4, 4], walls: [{ pts: [at(0, 3), at(20, 3)], lo: [0, 0], hi: [4, 4] }] } as unknown as UnderRailFloor, t = beforeWalls([f]);
+  assert.deepEqual([t(10, 2), t(10, 4), t(25, 2), t(10, -2)], [true, false, false, false]);
+});
+
+test('a wall has no sawtooth top: from its highest point on either side it only goes down (stage-under-rail-walls.ts)', () => {
+  // The Westerdokskade's bank climbs and w700438205's is a low slope: both as their photos show them, point by point.
+  for (const f of FLOORS as unknown as UnderRailFloor[]) if (!/^w(738234410|700438205)@/.test(f.id)) for (const w of f.walls ?? []) {
+    const top = w.hi.indexOf(Math.max(...w.hi));
+    w.hi.forEach((h, i) => assert.ok(i === 0 || (i <= top ? h >= w.hi[i - 1] : h <= w.hi[i - 1]), `${f.id}: ${w.hi.join(' ')}`));
+  }
+});
+
 test('no generated wall outside the streets whose panorama shows one', () => {
   const list = FLOORS as unknown as UnderRailFloor[], 
     // Each street with the photo its wall was seen in (stage-under-rail.ts PANORAMA).
     seen = new Map([[738234410, 'Track14_Sphere_00114'], [388105845, 'Track14_Sphere_00114'], [1413821200, 'TMX7316010203-000834_pano_0000_002816'], [37746966, 'TMX7315120208-000110_pano_0000_002906'], [35582942, 'TMX7316010203-002918_pano_0000_000110'], [1014938186, 'b_20241121_1354_Track01_Sphere_00269'], [1284599850, 'TMX7316010203-002473_pano_0005_001110'], [66188104, 'TMX7316010203-002473_pano_0005_001110'],
       // Outside the ring (2026-12-19).
-      [1066645308, 'recording_2024-10-24_07-57-43_01983'], [1482305034, 'recording_2024-10-24_07-57-43_01996'], [7051327, 'recording_2024-10-24_07-57-43_01994'], [700438205, 'TMX7316010203-002608_pano_0000_000633']]), named = [...seen.keys()];
+      [1066645308, 'recording_2024-10-24_07-57-43_01983'], [1482305034, 'recording_2024-10-24_07-57-43_01996'], [609828090, 'recording_2025-06-16_08-26-12_00083'], [7051327, 'recording_2024-10-24_07-57-43_01994'], [700438205, 'TMX7316010203-002608_pano_0000_000633']]), named = [...seen.keys()];
   for (const f of list) {
     const way = Number(/^w(\d+)@/.exec(f.id)![1]);
     if (f.pano || f.walls) { assert.ok(named.includes(way), `${f.id} has a wall or a panorama but is not on the list`); assert.equal(f.pano, seen.get(way)); }

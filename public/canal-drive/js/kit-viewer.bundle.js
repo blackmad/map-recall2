@@ -19395,6 +19395,10 @@ ${HIGHLIGHT_GLSL}`
   var FRONT_SNAP_M = 6;
   var NEAREST_STREET_M = FRONT_SNAP_M + 2;
 
+  // src/canalRecall/ownGround/levels/chunks.ts
+  var SIDE = 64;
+  var AREA = SIDE * SIDE;
+
   // src/canalRecall/ownGround/bridgeKit.ts
   var hex = (h) => {
     const v = parseInt(h.slice(1), 16);

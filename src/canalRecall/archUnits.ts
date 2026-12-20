@@ -6,14 +6,16 @@
 // front filling each arch up to its curve: slim pale frames, double doors in the middle, a low dark plinth, no fascia.
 // A listed unit (archUnits.json, from the drawn vaults: scripts/own-ground/build-arch-units.ts) draws that: a brick bay
 // on the viaduct's face with the vault's own rise (railBridge.ts archRise), glazed inside; its box steps back behind it.
+import { glyphLayout } from './retailLogos.js';
+import { wordColours } from './signFlush.js';
 import { archRise } from './ownGround/railBridge.js';
 import rows from './archUnits.json' with { type: 'json' };
 
 type V2 = [number, number];
 type V3 = [number, number, number];
 /** A unit's bay: `a`–`b` the opening's width on the viaduct's face (local metres, left to right from the street); the brick runs on `left`/`right` metres to the next bay (null: a row's end beside a passage). `proudM`: how far BAG's front stood out. */
-export interface ArchUnitRow { a: V2; b: V2; left: number | null; right: number | null; proudM: number }
-export interface ArchTri { p: V3[]; hex: string; n: V3 }
+export interface ArchUnitRow { a: V2; b: V2; left: number | null; right: number | null; proudM: number; /** The shop's name, lettered on the glass over the doors (setInArch, from its POI). */ name?: string; /** The logo layer its letters come from (retailLogos.ts): none, no letters. */ letters?: number }
+export interface ArchTri { p: V3[]; hex: string; n: V3; layer?: number; uv?: V2[]; accentHex?: string }
 
 /** A unit front this wide (metres) is one bay of the row. */
 export const ARCH_UNIT_SPAN_M: readonly [number, number] = [4.5, 8.5];
@@ -28,14 +30,23 @@ export const ARCH_UNIT = {
   brickOutM: 0.2, glassOutM: 0.05, frameM: 0.06,
   /** The unit's own box and a row end's return stand back this far behind the face. */
   backM: 0.6,
-  plinthM: 0.35, transomM: 2.35, barM: 0.08, curveBarM: 0.1, doorHalfM: 0.95, ringM: 0.3, segments: 16,
+  plinthM: 0.35, transomM: 2.35, barM: 0.08, curveBarM: 0.1, doorHalfM: 0.95, /** The name: its letter quads' height at most (the caps are 0.725 of it), the clear glass round them, the least height still worth drawing. */ nameM: 0.5, namePadM: 0.06, nameMinM: 0.24, ringM: 0.3, segments: 16,
 } as const;
 /** Brick and trim as the viaduct's own (RAIL_BRIDGE_COLOURS.brick and archTrim), the rest from the panorama. */
-export const ARCH_UNIT_HEX = { brick: '#64362b', ring: '#764639', coping: '#ada696', plinth: '#34302e', glass: '#36434c', frame: '#d5d8d4', kick: '#5b6468' } as const;
+export const ARCH_UNIT_HEX = { brick: '#64362b', ring: '#764639', coping: '#ada696', plinth: '#34302e', glass: '#36434c', frame: '#d5d8d4', kick: '#5b6468', name: '#f6f4ea' } as const;
 
 const ROWS = rows as unknown as Record<string, ArchUnitRow>;
 export const archUnitIds = (): string[] => Object.keys(ROWS);
 export const archUnitOf = (id: string): ArchUnitRow | undefined => ROWS[id];
+
+/** A name as one line or, when long, two of about the same length. */
+export function nameLines(name: string): string[] {
+  const words = name.trim().split(/\s+/).filter(Boolean), all = words.join(' ');
+  if (all.length <= 14 || words.length < 2) return all ? [all] : [];
+  let best = [all], least = Infinity;
+  for (let i = 1; i < words.length; i++) { const l = [words.slice(0, i).join(' '), words.slice(i).join(' ')], m = Math.max(l[0].length, l[1].length); if (m < least) { least = m; best = l; } }
+  return best;
+}
 
 /** The bay's frame: origin `a`, `u` along the wall, `n` to the street, the opening's half width, springing and rise. */
 export function archUnitShape(r: ArchUnitRow) {
@@ -92,8 +103,33 @@ export function archUnitTris(r: ArchUnitRow): ArchTri[] {
   for (let i = 0; i < A.segments; i++) poly([P(inner[i][0], F, inner[i][1]), P(inner[i + 1][0], F, inner[i + 1][1]), P(K[i + 1][0], F, K[i + 1][1]), P(K[i][0], F, K[i][1])], N(0, 1, 0), H.frame);
   for (const s of [-1, 1]) face(Math.min(s * half, s * (half - A.curveBarM)), Math.max(s * half, s * (half - A.curveBarM)), A.plinthM, spring, F, H.frame);
   face(-xT, xT, T - w / 2, T + w / 2, F, H.frame);
+  // The name stands on clear glass over the transom: the mullions stop under it and go on over a second bar.
+  const lines = r.name && r.letters !== undefined ? nameLines(r.name).map(glyphLayout).filter(l => l.quads.length) : [], z0 = T + w / 2 + A.namePadM;
+  const chord = (z: number) => half * Math.sqrt(Math.max(0, 1 - (Math.max(0, z - spring) / rise) ** 2));
+  let h = lines.length ? A.nameM : 0;
+  // The letters' size and the arch's width at their top settle in a few rounds.
+  for (let k = 0; k < 6 && h; k++) h = Math.min(h, 2 * (chord(z0 + lines.length * h + A.namePadM) - A.curveBarM - A.namePadM) / Math.max(...lines.map(l => l.width)));
+  if (h < A.nameMinM) h = 0;
+  const z1 = z0 + lines.length * h, over = h ? z1 + A.namePadM : T;
+  if (h) {
+    const ink = wordColours(H.name, H.glass);
+    lines.forEach((l, k) => {
+      const foot = z1 - (k + 1) * h, left = -l.width * h / 2;
+      for (const q of l.quads) {
+        const [m0, m1] = q.z ?? [0, 1], x0 = left + q.a0 * h, x1 = left + q.a1 * h, y0 = foot + m0 * h, y1 = foot + m1 * h, o = F + (q.z ? 0.007 : 0.004), [u0, v0, u1, v1] = q.rect;
+        const at: V3[] = [P(x0, o, y0), P(x1, o, y0), P(x1, o, y1), P(x0, o, y1)], uv: V2[] = [[u0, v0], [u1, v0], [u1, v1], [u0, v1]], first = out.length;
+        poly(at, N(0, 1, 0), ink.hex);
+        for (const t of out.slice(first)) { t.layer = r.letters; t.accentHex = ink.accentHex; t.uv = t.p.map(p => uv[at.indexOf(p)]); }
+      }
+    });
+    face(-chord(over), chord(over), over, over + w, F, H.frame);
+  }
   const side = (half + d) / 2;
-  for (const x of [-side, -d, d, side]) { const top = headAt(Math.abs(x) + w / 2); face(x - w / 2, x + w / 2, Math.abs(x) === d ? 0.04 : A.plinthM, top, F + 0.002, H.frame); }
+  for (const x of [-side, -d, d, side]) {
+    const top = headAt(Math.abs(x) + w / 2), foot = Math.abs(x) === d ? 0.04 : A.plinthM;
+    if (!h) face(x - w / 2, x + w / 2, foot, top, F + 0.002, H.frame);
+    else { face(x - w / 2, x + w / 2, foot, T, F + 0.002, H.frame); if (top > over + w) face(x - w / 2, x + w / 2, over, top, F + 0.002, H.frame); }
+  }
   face(-w / 2, w / 2, 0.04, T, F + 0.002, H.frame);
   return out;
 }

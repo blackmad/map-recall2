@@ -30,6 +30,8 @@ const PANORAMA = new Map([
   // Outside the ring, seen 2026-12-19: pale tiles up to the deck on both sides of the station at Bijlmer, jointed concrete north of it.
   [1066645308, 'recording_2024-10-24_07-57-43_01983'], [1482305034, 'recording_2024-10-24_07-57-43_01996'], [7051327, 'recording_2024-10-24_07-57-43_01994'],
   [700438205, 'TMX7316010203-002608_pano_0000_000633'],
+  // The Oostertoegang: a dark brick wall straight beside the cycle path, seen 2026-12-19.
+  [609828090, 'recording_2025-06-16_08-26-12_00083'],
   // Not 38751333 (Van der Madeweg) nor 909763528 (Isolatorweg): the photos show the stations' own rooms set back, no wall at the bank.
 ]);
 /** Streets a floor does not help, drawn as today, each with its reason. */

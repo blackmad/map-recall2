@@ -1,0 +1,18 @@
+{
+ "pair": "names-zang",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/names/sheet2",
+ "n": 4,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "ZANGSTUDIO ROEL BAKKUM is crisp and clear of the bars; 1 is blank; the two lines fill the band tightly and a tree hides the start of the next name",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "c81111a25489f116d7d46b865f75793b6571a0a1",
+   "after": "577ac4679eaec8754bb0696521f397ea11ddf5e2"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/names/answer2.txt"
+}

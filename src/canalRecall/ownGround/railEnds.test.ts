@@ -16,6 +16,15 @@ test('a deck cut at a slant: each side runs to its own corner, not round the end
   assert.deepEqual(right!.s.map(x), [0, 10]);
 });
 
+test('a curved/L-shaped deck keeps both sides along the arm instead of clipping it as an end cut', () => {
+  // Constant-width arm angled ~30 deg off global u=[1, 0] from x=2 to x=10, then a slanted end cut.
+  const ring: Vec2[] = [[0, 0], [2, 0], [10, 5], [9.5, 6.2], [2, 1.5], [0, 1.5]];
+  const [left, right] = flatSides(ring, [1, 0]);
+  const cx = ring.reduce((a, p) => a + p[0], 0) / ring.length;
+  assert.ok(right!.s[1] + cx > 9.9, `right side runs to end of curved arm, got ${right!.s[1] + cx}`);
+  assert.ok(left!.s[1] + cx > 9.4, `left side runs to end of curved arm, got ${left!.s[1] + cx}`);
+});
+
 // A deck 2 m to its edge over the water that steps in to 1 m on the bank, the last 2 m of its railing.
 const rows = (wetTo: number) => Array.from({ length: 21 }, (_, s) => {
   const w = s <= 18 ? 2 : 1, n: Vec2 = [0, 1];
@@ -29,6 +38,8 @@ const PINS: [string, number, number][] = [
   ['footprint deck BRU1904', 4.92273, 52.37008],
   ['footprint deck at 4.91399,52.36393', 4.91399, 52.36393],
   ['BRU0229', 4.89921, 52.36802],
+  ['notched footprint deck at 5.01249,52.31211', 5.01249, 52.31211],
+  ['L-shaped footprint deck at 4.90621,52.40329', 4.90621, 52.40329],
 ];
 test('no railing folds in across the path at its end', { timeout: 240_000 }, async t => {
   const read = async (p: string) => { const b = readFileSync(`public/data/extracts/amsterdam/${p}`); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };

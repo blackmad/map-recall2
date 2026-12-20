@@ -84,6 +84,8 @@ export const PIER = { halfLen: 0.45, masonryHalfLen: 0.62, margin: 0.6, column: 
  */
 export const PIER_WALL_UNDER_M = 2.5;
 export const PIER_PASSAGE_M = 3;
+/** A street at a masonry deck's edge this far both ways along the track runs beside the viaduct, not under it (metres). */
+export const PIER_ALONG_M = 7;
 /** Through plate girder: its top over the slab top, its bottom under the soffit, its half thickness, metres. */
 export const GIRDER = { rise: 1.25, drop: 0.45, half: 0.22 } as const;
 /** Edge railing: height over the slab top, rail and post half sections, post step, metres. */
@@ -155,6 +157,9 @@ function at(st: readonly RailDeckStation[], s: number): RailDeckStation {
 export function pierSites(input: RailBridgeInput, step = 1): { s: number; ground: number; clear: boolean }[] {
   const st = input.stations, out: { s: number; ground: number; clear: boolean }[] = [];
   if (st.length < 2) return out;
+  // A pavement beside a brick viaduct touches its edge for its whole length (Tussen de Bogen: 150 m without one pier). It runs
+  // along the face, so the piers stand beside it; a street that crosses is met at the deck's middle as well.
+  const runsAlong = (x: number, y: number, t: Vec2): boolean => [-PIER_ALONG_M, PIER_ALONG_M].every(o => input.under(x + t[0] * o, y + t[1] * o) === 'road');
   const s0 = st[0].s, s1 = st[st.length - 1].s;
   for (let s = s0 + PIER.halfLen + PIER.margin; s <= s1 - PIER.halfLen - PIER.margin + 1e-9; s += step) {
     const c = at(st, s), j = st.findIndex((q, i) => i + 1 < st.length && st[i + 1].s >= s);
@@ -163,7 +168,8 @@ export function pierSites(input: RailBridgeInput, step = 1): { s: number; ground
     for (const along of [-(PIER.halfLen + PIER.margin), 0, PIER.halfLen + PIER.margin]) {
       for (const off of [c.left - 0.3, 0, -(c.right - 0.3)]) {
         const x = c.p[0] + c.n[0] * off * c.k + t[0] * along, y = c.p[1] + c.n[1] * off * c.k + t[1] * along;
-        if (input.under(x, y) !== 'land') { ok = false; break; }
+        const kind = input.under(x, y);
+        if (kind !== 'land' && !(kind === 'road' && off && input.style === 'masonry' && runsAlong(x, y, t))) { ok = false; break; }
         low = Math.min(low, input.ground(x, y));
       }
       if (!ok) break;
@@ -217,6 +223,8 @@ export interface MasonryViaductBox {
    * and drew brick arch pieces hanging over the cycle path, a wall beside it and arches over the water.
    */
   archMaxX?: number;
+  /** The brick arches begin at this line (local metres, across the tracks, south end first; default minX): west of it the deck is drawn as the city's other rail decks. */
+  archWest?: readonly [Vec2, Vec2];
   /** The decks stand on brick piers with a stone cap right across them, not on concrete columns under a crosshead. */
   brickPiers?: boolean;
 }
@@ -230,7 +238,11 @@ export const MASONRY_VIADUCT_BOXES: readonly MasonryViaductBox[] = [
   // DE_BOGEN_PIER_HINTS bay (x <= -753.7) keeps the full floor.
   { id: 'haarlemmer-houttuinen-bogen', label: 'Haarlemmer Houttuinen brick-arch rail viaduct (De Bogen)', minX: -1088, maxX: -630, minY: 1300, maxY: 1747, eastTaperM: 80,
     // The Westerdok's west bank under the tracks (the water mask, x -710 at 4.88955, 52.38289): the arches end there.
-    archMaxX: -710 },
+    archMaxX: -710,
+    // Tussen de Bogen's west end: the road through the viaduct (OSM way 7378459) passes under a flat concrete beam, and the
+    // shops west of it stand in square concrete frames (street photos at 4.88485, 52.38495, 2022). The line runs 6 m east of
+    // the road's middle.
+    archWest: [[-1001.6, 1646], [-985.6, 1670]] },
   // Oostertoegang, east of Centraal (4.9015..4.9065, 52.3770..52.3792): steel decks on brick piers with stone caps and no
   // arch anywhere (panoramas TMX7316010203-002532_pano_0000_001849 and _001584, 2022). Drawn as arches until 2026-12-19,
   // with the shops' dark infill of De Bogen standing across the road.
@@ -287,8 +299,18 @@ const brickPierAt = (p: Vec2): boolean => MASONRY_VIADUCT_BOXES.some(b => b.arch
 /** Whether the pier at `p` is one of a box's brick piers (MasonryViaductBox.brickPiers). */
 const brickPierBox = (p: Vec2): boolean => MASONRY_VIADUCT_BOXES.some(b => b.brickPiers && p[0] >= b.minX && p[0] <= b.maxX && p[1] >= b.minY && p[1] <= b.maxY);
 
+/** The pier at an arch row's beginning stands within this of the row's end, metres. */
+const ARCH_END_PIER_M = 10;
+/** Whether an arch row begins at `p` (MasonryViaductBox.archWest). A run splits at a station, up to a piece's length from the line. */
+const atArchWest = (p: Vec2): boolean => MASONRY_VIADUCT_BOXES.some(b => {
+  if (!b.archWest) return false;
+  const [[ax, ay], [cx, cy]] = b.archWest, dx = cx - ax, dy = cy - ay, t = Math.max(0, Math.min(1, ((p[0] - ax) * dx + (p[1] - ay) * dy) / (dx * dx + dy * dy)));
+  return Math.hypot(ax + dx * t - p[0], ay + dy * t - p[1]) < 6;
+});
+
 export function isMasonryViaduct(x: number, y: number): boolean {
-  return MASONRY_VIADUCT_BOXES.some(b => x >= b.minX && x <= Math.min(b.maxX, b.archMaxX ?? b.maxX) && y >= b.minY && y <= b.maxY);
+  const west = (l: readonly [Vec2, Vec2]) => (l[1][0] - l[0][0]) * (y - l[0][1]) - (l[1][1] - l[0][1]) * (x - l[0][0]) > 0;
+  return MASONRY_VIADUCT_BOXES.some(b => !(b.archWest && west(b.archWest)) && x >= b.minX && x <= Math.min(b.maxX, b.archMaxX ?? b.maxX) && y >= b.minY && y <= b.maxY);
 }
 
 /**
@@ -334,9 +356,13 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
   const span = concreteGirder ? RAIL_PIER_SPAN_M.girder : isMasonry ? RAIL_PIER_SPAN_M.masonry : RAIL_PIER_SPAN_M.viaduct;
   const abut = (q: RailDeckStation) => q.soffit - input.ground(q.p[0], q.p[1]) < MIN_CLEAR_M;
   const first = st[0], last = st[st.length - 1];
-  const startS = abut(first) ? first.s : first.s - span / 2;
-  const endS = abut(last) ? last.s : last.s + span / 2;
-  const piers = isMasonry ? placeMasonryPiers(sites, st, startS, endS, span) : placePiers(sites, startS, endS, span);
+  // Where the arches begin beside a road through the viaduct, a pier carries the first one: without it half an arch hung there.
+  const opens = isMasonry && atArchWest(first.p) ? sites.find(q => q.s <= first.s + ARCH_END_PIER_M)?.s : undefined;
+  const closes = isMasonry && atArchWest(last.p) ? sites.filter(q => q.s >= last.s - ARCH_END_PIER_M).pop()?.s : undefined;
+  const startS = opens ?? (abut(first) ? first.s : first.s - span / 2);
+  const endS = closes ?? (abut(last) ? last.s : last.s + span / 2);
+  const between = isMasonry ? placeMasonryPiers(sites, st, startS, endS, span) : placePiers(sites, startS, endS, span);
+  const piers = [...(opens === undefined ? [] : [opens]), ...between, ...(closes === undefined ? [] : [closes])];
   // A street or path passes under the deck beside this pier (within PIER_PASSAGE_M along the track, on either side).
   const besidePassage = (q: RailDeckStation) => [1, -1].some(d => { const o = d * (PIER.halfLen + PIER_PASSAGE_M); return input.under(q.p[0] - q.n[1] * o, q.p[1] + q.n[0] * o) === 'road'; });
   for (const s of piers) {
@@ -391,7 +417,8 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
   // Masonry arch spandrels between consecutive piers on outer sides.
   if (isMasonry && !input.far) {
     const N = 6;
-    const archBounds = [first.s, ...piers, last.s];
+    // Between the road and the pier at the row's beginning the deck is a flat beam.
+    const archBounds = [...(opens === undefined ? [first.s] : []), ...piers, ...(closes === undefined ? [last.s] : [])];
     for (let k = 0; k + 1 < archBounds.length; k++) {
       const s0 = archBounds[k] + PIER.masonryHalfLen, s1 = archBounds[k + 1] - PIER.masonryHalfLen;
       if (s1 - s0 < 1.5) continue;
@@ -490,9 +517,31 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
   return { mesh, stats };
 }
 
+/**
+ * Whether a street runs at grade, so that a deck over it must leave it clear. A tunnel does not, but a carriageway's
+ * `building_passage` is the street itself under the viaduct (Tussen de Bogen's west end, OSM way 7378459: a pier stood in it).
+ * A walkway's is not counted: De Bogen's arcade (165287170) runs lengthwise through openings in every pier.
+ */
+export function passesAtGrade(tags: Readonly<Record<string, string | undefined>>): boolean {
+  if (!tags.tunnel || tags.tunnel === 'no') return true;
+  return tags.tunnel === 'building_passage' && !/^(pedestrian|footway|corridor|steps)$/.test(tags.highway ?? '');
+}
+
 /** Half widths (metres) of a street way's footprint for the pier test, from its cross-section's bands. */
 export function streetHalfWidth(bands: readonly { offset: number; width: number }[]): number {
   return bands.reduce((m, b) => Math.max(m, Math.abs(b.offset) + b.width / 2), 0);
+}
+
+/**
+ * Does this mapped OSM way carry traffic under a rail/metro viaduct where no pier column may stand?
+ * Includes at-grade streets and lower-level road/footway bridges (layer <= 1, e.g. station concourses at Sloterdijk,
+ * Duivendrecht, Spaklerweg, Diemen Zuid and the Strawinskylaan viaduct) while excluding tunnels and overhead overpasses (layer >= 2).
+ */
+export function isStreetUnderRail(tags: Record<string, string>): boolean {
+  if (!tags.highway) return false;
+  if (tags.tunnel && tags.tunnel !== 'no') return false;
+  const bridge = !!tags.bridge && tags.bridge !== 'no';
+  return !bridge || Number(tags.layer ?? 0) <= 1;
 }
 
 /**

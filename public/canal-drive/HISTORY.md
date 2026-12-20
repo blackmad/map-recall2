@@ -1,5 +1,64 @@
 # Canal Recall — what is built
 
+## Smoothed roads take the land beside them along (2026-12-20, behind `?levels=1`)
+
+- The car-road smoothing moved only the land grid's nodes inside a carriageway, so the surface bent along the kerb between a smoothed
+  node and a raw one and split the road and pavement into slivers. Land within 2.5 m of a carriageway now follows it, at most 5 cm off
+  the relief (`SMOOTH_BESIDE_M`, `BESIDE_CAP_M`, levels/carriageSmooth.ts). A 5 m reach without the cap was worse (land floating).
+- Defects with levels on: Oudezijds Voorburgwal 309 to 277 m2, A10 at Jan van Galenstraat 6,974 to 6,781 (both inside their limits).
+  Five cells: road ripple unchanged (71 mm), 16 % fewer asphalt triangles. Radarweg came back under its limit with #478 (8,449 to 4,548).
+
+## Overschiestraat with `?levels=1`: no pier in the road (2026-12-20)
+
+- The ground-spot check failed there for a missing tunnel slot, but the level model draws the A10 as a deck over a level street, so there
+  is none to cut. With `--levels` it now judges the way through: 60 m or more under a deck 4.2 m up, a level street, nothing across a rider.
+- That test found a pier's end face across the road. The clear envelope dropped the pier's sides but stopped at the surveyed outline, and the
+  face stood 1.5 m outside it. A deck face over a road polygon within 2 m of the outline goes too (`ENVELOPE_EDGE_M`, levels/envelopes.ts).
+
+## Ground builds 10 % quicker, 12 % with `?levels=1` (2026-12-20)
+
+- Four cells built one at a time with nothing else running (3 rounds each way): 20.6 to 18.6 CPU-s by default, 27.7 to 24.4 with levels.
+  The land grid keeps each quad's triangles (drape.ts `triangles`), the road smoothing is kept at its grid nodes and its road lookup stops at
+  the first carriageway (`someAt`), and `settleLayers` skips samples that cannot count and no longer records cover under the lowest layer.
+- Same output: 10 cell builds each way hash the same as before (default against main, levels against the build before the speed-up).
+
+## A ground build holds its triangles once (2026-12-20)
+
+- One of two rides with `?levels=1` crashed the page (2 of 5 repeated): V8 ran out of heap. Chrome gives a page and all its workers one
+  heap of about 4 GB, and the three ground workers reserved 0.7 to 1.25 GB each (3.7 GB in all with levels on, 3.25 GB off).
+- `buildCell` held the raw pieces, the merged layers and a third copy through the seam pass until it returned. Each is now let go once
+  used (`addAll`, the merge loop, `wholeLand`, the pack loop), `merge` and `skirtSeams` fill arrays of the final size, and the seam
+  pass keeps its edges in columns (`EdgeTable`, seamTears.ts). Live heap at the peak of the heaviest cell (-6_-6, Node, after
+  collection): 772 to 464 MB with levels, 693 to 377 MB without. 16 cell builds, levels on and off and traced, are byte-identical.
+  In the running game the heaps reserve 2.9 GB at the peak with levels and 2.8 GB without, and eight rides did not crash.
+## De Bogen's shops carry their names (2026-12-20)
+
+- `setInArch` (threeBuildingFeatures.ts) dropped a shop's name with its signboard. The name now stays on the bay, and `archUnitTris`
+  (archUnits.ts) letters it on the glass over the doors, in one line or two, between the transom and a second bar. The letters
+  come from the shop boards' own lettering texture (retailLogos.ts `glyphLayout`); block letters broke into specks from about 25 m and
+  lost a first blind review at one place of four. No signboard: the street photos show none. Second blind
+  review: better at 4 of 4. 23 of the 49 fronts have a shop in shop-templates.json; the others stay plain.
+## Tussen de Bogen: the road through the viaduct is clear, and the arches begin beside it (2026-12-20)
+
+- David at the Westerdok: "this part is weird". Brick piers stood in the road through the viaduct (OSM way 7378459). The pier test
+  skipped every way tagged `tunnel`, and this one is a `building_passage`. `passesAtGrade` (railBridge.ts) counts a carriageway's passage.
+- The photos show a flat concrete beam over that road, and square concrete shop fronts west of it. The brick arches now begin at the
+  road's east side (`archWest`), on a pier of their own (`ARCH_END_PIER_M`).
+- 150 m of the row had no piers: the pavement touches the deck's edge all along. A street that runs along the face no longer rules a pier out.
+- Blind review: 3 wins and 1 tie of 4. A first round lost two: the arches' end was set 20 m too far west, across the shop fronts.
+## Walls beside the streets under rail bridges have straight tops (2026-12-20)
+
+- David on the Bijlmerdreef: "what's with the zig-zagging of this wall?" The planner gave each wall the height of the bank behind it,
+  point by point. Under a deck that bank is AHN's guess, up and down by 2 m from one point to the next.
+- `stage-under-rail-walls.ts` runs after the planner. A street's walls share one top, the deck's underside over them, and step down
+  where they leave the deck. The street's level runs on 2 m behind a wall, so the bank's paving no longer comes through its foot.
+  w1413821200 keeps its planned width: there the bank tore open behind the wall.
+  Kept as planned: the Westerdokskade (its bank climbs) and w700438205 (its photo shows a low sloping bank).
+- The Oostertoegang had sloping heaps of paving between the columns; its photo shows a wall. It has one now, 4.9 m from the cycle
+  path's middle, where the surveyed pavement ends.
+- A raised track's side ran down to the street where track meets bridge, and slanted across the wall's face. In front of a wall it
+  now ends at the deck's depth (`beforeWalls`, underRail.ts).
+
 ## Railway decks run to their real edge (2026-12-19)
 
 - Muiderpoort: the closed deck between the tracks' slabs and the surveyed outline ended in a sawtooth with sky between its teeth.

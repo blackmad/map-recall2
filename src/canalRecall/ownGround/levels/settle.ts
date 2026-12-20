@@ -12,6 +12,7 @@
 // continuous over triangles, layers and cells. Heights do not change. A vertex whose plane stands more than
 // NORMAL_KEEP_DEG off the field's slope (a skirt, a kerb side, a wall) keeps its own normal.
 import type { MeshArrays } from '../drape.js';
+import { ChunkNodes } from './chunks.js';
 import type { HeightFn } from '../surface.js';
 
 export const SETTLE_RES_M = 0.5, SETTLE_EDGE_M = 0.75, SETTLE_UNDER_M = 0.02, SETTLE_FIGHT_M = 0.004, SETTLE_MAX_M = 1;
@@ -38,15 +39,33 @@ export function settleLayers(layers: Partial<Record<string, MeshArrays>>, rect: 
   const fixed = new Uint8Array(w * h);
   const ranks = [...new Set(Object.values(SETTLE_RANK))].sort((a, b) => b - a);
   let split = 0;
-  /** Calls f(sample, z) at every sample centre inside the triangle. */
-  const scan = (ax: number, ay: number, az: number, bx: number, by: number, bz: number, cx: number, cy: number, cz: number, f: (k: number, z: number) => void) => {
+  /** Calls f(sample, z) at every sample centre inside the triangle: all of them, or only those with a cover (1) or without one (2). */
+  const scan = (ax: number, ay: number, az: number, bx: number, by: number, bz: number, cx: number, cy: number, cz: number, f: (k: number, z: number) => void, only: 0 | 1 | 2 = 0) => {
     const det = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy);
     if (Math.abs(det) < 1e-9) return;
     const i0 = Math.max(0, Math.ceil((Math.min(ax, bx, cx) - x0) / R - 0.5)), i1 = Math.min(w - 1, Math.floor((Math.max(ax, bx, cx) - x0) / R - 0.5));
     const j0 = Math.max(0, Math.ceil((Math.min(ay, by, cy) - y0) / R - 0.5)), j1 = Math.min(h - 1, Math.floor((Math.max(ay, by, cy) - y0) / R - 0.5));
-    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
-      const x = x0 + (i + 0.5) * R, y = y0 + (j + 0.5) * R, u = ((by - cy) * (x - cx) + (cx - bx) * (y - cy)) / det, v = ((cy - ay) * (x - cx) + (ax - cx) * (y - cy)) / det;
-      if (u >= -1e-6 && v >= -1e-6 && u + v <= 1 + 1e-6) f(j * w + i, u * az + v * bz + (1 - u - v) * cz);
+    const ux = by - cy, vx = cy - ay;
+    for (let j = j0; j <= j1; j++) {
+      const y = y0 + (j + 0.5) * R, uy = (cx - bx) * (y - cy), vy = (ax - cx) * (y - cy), row = j * w;
+      let from = i0, to = i1;
+      // A wide triangle fills half its box: the row's ends from its edges, a sample wider each way; the test below decides.
+      if (i1 - i0 > 5) {
+        let lo = Infinity, hi = -Infinity;
+        for (let e = 0; e < 3; e++) {
+          const px = e === 0 ? ax : e === 1 ? bx : cx, py = e === 0 ? ay : e === 1 ? by : cy, qx = e === 0 ? bx : e === 1 ? cx : ax, qy = e === 0 ? by : e === 1 ? cy : ay;
+          const l = Math.min(py, qy), g = Math.max(py, qy);
+          if (y < l - R || y > g + R) continue;
+          const s = g - l < 1e-9 ? NaN : Math.max(0, Math.min(1, (y - py) / (qy - py))), x = px + (qx - px) * s;
+          if (s === s) { lo = Math.min(lo, x); hi = Math.max(hi, x); } else { lo = Math.min(lo, px, qx); hi = Math.max(hi, px, qx); }
+        }
+        if (hi >= lo) { from = Math.max(i0, Math.floor((lo - x0) / R - 0.5) - 1); to = Math.min(i1, Math.ceil((hi - x0) / R - 0.5) + 1); }
+      }
+      for (let i = from; i <= to; i++) {
+        if (only && (cov[row + i] === cov[row + i]) !== (only === 1)) continue;
+        const x = x0 + (i + 0.5) * R, u = (ux * (x - cx) + uy) / det, v = (vx * (x - cx) + vy) / det;
+        if (u >= -1e-6 && v >= -1e-6 && u + v <= 1 + 1e-6) f(row + i, u * az + v * bz + (1 - u - v) * cz);
+      }
     }
   };
   for (const name of SETTLE_BESIDE) {
@@ -66,13 +85,13 @@ export function settleLayers(layers: Partial<Record<string, MeshArrays>>, rect: 
     for (const name of names) {
       if (!SETTLE_MOVES.has(name)) continue;
       const m = layers[name]!, p = m.positions, hit = new Uint8Array(w * h), ix = m.indices;
-      const tri = (t: number, f: (k: number, z: number) => void) => { const a = ix[t] * 3, b = ix[t + 1] * 3, c = ix[t + 2] * 3; scan(p[a], p[a + 1], p[a + 2], p[b], p[b + 1], p[b + 2], p[c], p[c + 1], p[c + 2], f); };
+      const tri = (t: number, f: (k: number, z: number) => void) => { const a = ix[t] * 3, b = ix[t + 1] * 3, c = ix[t + 2] * 3; scan(p[a], p[a + 1], p[a + 2], p[b], p[b + 1], p[b + 2], p[c], p[c + 1], p[c + 2], f, 1); };
       let any = false;
       // The samples where this layer comes through (or lies within a depth step of) its cover, with their neighbours.
       for (let t = 0; t < ix.length; t += 3) tri(t, (k, z) => { const d = z - cov[k]; if (d > -SETTLE_FIGHT_M && d <= SETTLE_MAX_M) { any = true; const i = k % w; for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) { const q = k + dj * w + di; if (q >= 0 && q < hit.length && i + di >= 0 && i + di < w) hit[q] = 1; } } });
       if (!any) continue;
-      const touches = (v: readonly number[]): boolean => {
-        const i0 = Math.max(0, Math.floor((Math.min(v[0], v[3], v[6]) - x0) / R)), i1 = Math.min(w - 1, Math.floor((Math.max(v[0], v[3], v[6]) - x0) / R)), j0 = Math.max(0, Math.floor((Math.min(v[1], v[4], v[7]) - y0) / R)), j1 = Math.min(h - 1, Math.floor((Math.max(v[1], v[4], v[7]) - y0) / R));
+      const touches = (ax: number, ay: number, bx: number, by: number, cx: number, cy: number): boolean => {
+        const i0 = Math.max(0, Math.floor((Math.min(ax, bx, cx) - x0) / R)), i1 = Math.min(w - 1, Math.floor((Math.max(ax, bx, cx) - x0) / R)), j0 = Math.max(0, Math.floor((Math.min(ay, by, cy) - y0) / R)), j1 = Math.min(h - 1, Math.floor((Math.max(ay, by, cy) - y0) / R));
         for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) if (hit[j * w + i]) return true;
         return false;
       };
@@ -85,23 +104,23 @@ export function settleLayers(layers: Partial<Record<string, MeshArrays>>, rect: 
         const v = [q, r, s].map(p0 => { const d = p0.slice(); d[2] = Math.min(d[2], coverAt(d[0], d[1], d[2]) - SETTLE_UNDER_M); return d; });
         if (v.some(d => d[2] !== d[2])) return null;
         let ok = true;
-        scan(v[0][0], v[0][1], v[0][2], v[1][0], v[1][1], v[1][2], v[2][0], v[2][1], v[2][2], (k, zz) => { if (zz > cov[k] - SETTLE_FIGHT_M) ok = false; });
+        scan(v[0][0], v[0][1], v[0][2], v[1][0], v[1][1], v[1][2], v[2][0], v[2][1], v[2][2], (k, zz) => { if (zz > cov[k] - SETTLE_FIGHT_M) ok = false; }, 1);
         return ok ? v : null;
       };
       const keep: number[] = [], uv = m.uvs, col = m.colors, width = 5 + (col ? 3 : 0);
       const at = (q: number): number[] => [p[q * 3], p[q * 3 + 1], p[q * 3 + 2], uv[q * 2], uv[q * 2 + 1], ...(col ? [col[q * 3], col[q * 3 + 1], col[q * 3 + 2]] : [])];
-      const mid = (a: readonly number[], b: readonly number[]) => Array.from({ length: width }, (_, i) => (a[i] + b[i]) / 2);
+      const mid = (a: readonly number[], b: readonly number[]): number[] => { const m: number[] = []; for (let i = 0; i < width; i++) m.push((a[i] + b[i]) / 2); return m; };
       const emit = (v: readonly number[]): number => { p.push(v[0], v[1], v[2]); uv.push(v[3], v[4]); if (col) col.push(v[5], v[6], v[7]); return p.length / 3 - 1; };
       const n = ix.length;
       for (let t = 0; t < n; t += 3) {
-        const a = at(ix[t]), b = at(ix[t + 1]), c = at(ix[t + 2]);
-        const flat = Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) < 1e-6;
-        if (flat || !touches([a[0], a[1], 0, b[0], b[1], 0, c[0], c[1], 0])) { keep.push(ix[t], ix[t + 1], ix[t + 2]); continue; }
-        const stack = [[a, b, c]], out: number[][][] = [];
+        const ia = ix[t] * 3, ib = ix[t + 1] * 3, ic = ix[t + 2] * 3, ax = p[ia], ay = p[ia + 1], bx = p[ib], by = p[ib + 1], cx = p[ic], cy = p[ic + 1];
+        const flat = Math.abs((bx - ax) * (cy - ay) - (by - ay) * (cx - ax)) < 1e-6;
+        if (flat || !touches(ax, ay, bx, by, cx, cy)) { keep.push(ix[t], ix[t + 1], ix[t + 2]); continue; }
+        const stack = [[at(ix[t]), at(ix[t + 1]), at(ix[t + 2])]], out: number[][][] = [];
         let moved = false;
         while (stack.length) {
           const [q, r, s] = stack.pop()!;
-          if (touches([q[0], q[1], 0, r[0], r[1], 0, s[0], s[1], 0])) {
+          if (touches(q[0], q[1], r[0], r[1], s[0], s[1])) {
             const e1 = Math.hypot(r[0] - q[0], r[1] - q[1]), e2 = Math.hypot(s[0] - r[0], s[1] - r[1]), e3 = Math.hypot(q[0] - s[0], q[1] - s[1]), e = Math.max(e1, e2, e3);
             const whole = e > SETTLE_EDGE_M ? lowered(q, r, s) : null;
             if (whole) { moved = true; out.push(whole); continue; }
@@ -120,10 +139,11 @@ export function settleLayers(layers: Partial<Record<string, MeshArrays>>, rect: 
       }
       layers[name] = { ...m, indices: keep };
     }
-    // This rank covers the lower ones (the highest rank at a sample rules).
+    // This rank covers the lower ones (the highest rank at a sample rules); nothing lies under the last.
+    if (rank === ranks[ranks.length - 1]) break;
     for (const name of names) {
       const { positions: p, indices: ix } = layers[name]!;
-      for (let t = 0; t < ix.length; t += 3) { const a = ix[t] * 3, b = ix[t + 1] * 3, c = ix[t + 2] * 3; scan(p[a], p[a + 1], p[a + 2], p[b], p[b + 1], p[b + 2], p[c], p[c + 1], p[c + 2], (k, z) => { if (cov[k] !== cov[k] && !fixed[k]) cov[k] = z; }); }
+      for (let t = 0; t < ix.length; t += 3) { const a = ix[t] * 3, b = ix[t + 1] * 3, c = ix[t + 2] * 3; scan(p[a], p[a + 1], p[a + 2], p[b], p[b + 1], p[b + 2], p[c], p[c + 1], p[c + 2], (k, z) => { if (cov[k] !== cov[k] && !fixed[k]) cov[k] = z; }, 2); }
     }
   }
   return split;
@@ -134,19 +154,19 @@ export type SlopeFn = (x: number, y: number) => [number, number, number] | null;
 
 /** The slope of `height` on one world grid of NORMAL_STEP_M, bilinear between nodes: a normal function shared by every cell. */
 export function slopeField(height: HeightFn): SlopeFn {
-  const S = NORMAL_STEP_M, nodes = new Map<number, [number, number, number]>(), heights = new Map<number, number>();
-  const id = (i: number, j: number) => (i + 1e6) * 4e6 + (j + 1e6);
+  const S = NORMAL_STEP_M, nodes = new ChunkNodes(3), heights = new ChunkNodes(1), G = new Float64Array(12);
   // Central differences over the grid's own nodes: one height per node, read by its four neighbours.
-  const at = (i: number, j: number): number => { const k = id(i, j); let z = heights.get(k); if (z === undefined) heights.set(k, z = height(i * S, j * S)); return z; };
-  const node = (i: number, j: number): [number, number, number] => {
-    const k = id(i, j);
-    let g = nodes.get(k);
-    if (!g) nodes.set(k, g = [(at(i + 1, j) - at(i - 1, j)) / (2 * S), (at(i, j + 1) - at(i, j - 1)) / (2 * S), at(i, j)]);
-    return g;
+  const at = (i: number, j: number): number => { if (heights.find(i, j)) return heights.v[heights.o]; const { v, o } = heights; return v[o] = height(i * S, j * S); };
+  /** The node's slope and height into G from `t`. */
+  const node = (i: number, j: number, t: number): void => {
+    const had = nodes.find(i, j), { v, o } = nodes;
+    if (!had) { v[o] = (at(i + 1, j) - at(i - 1, j)) / (2 * S); v[o + 1] = (at(i, j + 1) - at(i, j - 1)) / (2 * S); v[o + 2] = at(i, j); }
+    G[t] = v[o]; G[t + 1] = v[o + 1]; G[t + 2] = v[o + 2];
   };
   return (x, y) => {
-    const i = Math.floor(x / S), j = Math.floor(y / S), u = x / S - i, v = y / S - j, a = node(i, j), b = node(i + 1, j), c = node(i, j + 1), d = node(i + 1, j + 1);
-    const mix = (q: 0 | 1 | 2) => (a[q] * (1 - u) + b[q] * u) * (1 - v) + (c[q] * (1 - u) + d[q] * u) * v, gx = mix(0), gy = mix(1), z = mix(2);
+    const i = Math.floor(x / S), j = Math.floor(y / S), u = x / S - i, v = y / S - j;
+    node(i, j, 0); node(i + 1, j, 3); node(i, j + 1, 6); node(i + 1, j + 1, 9);
+    const gx = (G[0] * (1 - u) + G[3] * u) * (1 - v) + (G[6] * (1 - u) + G[9] * u) * v, gy = (G[1] * (1 - u) + G[4] * u) * (1 - v) + (G[7] * (1 - u) + G[10] * u) * v, z = (G[2] * (1 - u) + G[5] * u) * (1 - v) + (G[8] * (1 - u) + G[11] * u) * v;
     return gx === gx && gy === gy && z === z ? [gx, gy, z] : null;
   };
 }

@@ -1,0 +1,46 @@
+{
+ "id": "montessorischool-de-eilanden",
+ "countedBy": "Antigravity (Gemini) from Gemeente Amsterdam panoramas TMX7316010203-001973_pano_0000_000280/_000282/_000285/_000289/_000291 (2021-01-21) and recording_2025-06-17_11-17-15_00355/_00359/_00361/_00363/_00365/_00338 (2025-06-17), CC BY 4.0.",
+ "facades": [
+  {
+   "name": "East block north upper facade (slatted red-brown)",
+   "bearing": 5,
+   "photo": "artifacts/landmark-briefs/montessorischool-de-eilanden/w02-5.thumb.jpg",
+   "alongM": [0.0, 19.2],
+   "heightM": [7.2, 16.0],
+   "openings": ["glass"],
+   "rows": [4, 4, 4],
+   "note": "Storeys 2 and 3 have 4 recessed window bays (1 east + 3 west); storey 4 has 4 hooded clerestory openings (2 paired east + 2 west)."
+  },
+  {
+   "name": "West block north-west upper facade (slatted red-brown)",
+   "bearing": 356,
+   "photo": "artifacts/landmark-briefs/montessorischool-de-eilanden/extra/nw-363.jpg",
+   "alongM": [21.2, 36.2],
+   "heightM": [7.2, 13.2],
+   "openings": ["glass"],
+   "rows": [3, 3],
+   "note": "Two upper storeys with 3 wide recessed window bays flanked by vertical slatted fins."
+  },
+  {
+   "name": "East block south upper facade (slatted red-brown)",
+   "bearing": 177,
+   "photo": "artifacts/landmark-briefs/montessorischool-de-eilanden/extra/se-291.jpg",
+   "alongM": [29.5, 48.0],
+   "heightM": [7.2, 16.0],
+   "openings": ["glass"],
+   "rows": [4, 4, 4],
+   "note": "Mirror of the north east-block elevation: 3+1 window bays on storeys 2-3 and 4 hooded clerestory openings (2 west + 2 paired east) on storey 4."
+  },
+  {
+   "name": "West block south upper facade (slatted red-brown)",
+   "bearing": 178,
+   "photo": "artifacts/landmark-briefs/montessorischool-de-eilanden/extra/sw-338.jpg",
+   "alongM": [6.0, 27.0],
+   "heightM": [7.2, 13.2],
+   "openings": ["glass"],
+   "rows": [5, 5],
+   "note": "Two upper storeys of red-brown slatted cladding with 5 bays of recessed windows with vertical fins."
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 // Ground pins for the named places (lane G1 of the Ground v2 plan, issue #376): every G0 named place
 // (groundRegressions.ts GROUND_SPOTS) keeps its shard area under the ceiling G1 measured (+5 %), the Kranenbergpad
-// window keeps its ground (float and > 5 cm poke) bounded, Overschiestraat's three tunnel ways stay one slot, and no
+// window keeps its ground (float and > 5 cm poke) bounded, Overschiestraat's three tunnel ways stay one slot (--levels: clear to ride under the deck), and no
 // closed tunnel mouth stands without a tunnel way ahead in G0's cells (portal sanity). Node only, the worker's build path
 // (GroundStore.cellInput + buildCell, production defaults), about two minutes.
 //
@@ -12,12 +12,14 @@ import { gunzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { GroundStore, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
 import { buildCell } from '../../src/canalRecall/ownGround/groundCell.ts';
+import { acrossRider } from './ride-clear.ts';
 import { auditCell } from '../../src/canalRecall/ownGround/groundAudit.ts';
 import { FEEDBACK_GROUND_SPOTS, GROUND_SPOTS, GROUND_SPOT_RADIUS_M } from '../../src/canalRecall/ownGround/groundRegressions.ts';
 import { R2_GROUND_PROBES, R2_GROUND_SPOTS, R2_ROAD_PROBES, R2_ZFIGHT_M2 } from '../../src/canalRecall/ownGround/r2GroundRegressions.ts';
 import { OPEN_GROUND_LAYER } from '../../src/canalRecall/ownGround/groundSurface.ts';
 import { layersAt } from '../../src/canalRecall/ownGround/groundCell.ts';
 import { bridgeFeedbackRegressions } from './bridge-feedback-pins.ts';
+import { CROSSINGS } from '../../src/canalRecall/ownGround/crossings.ts';
 import { pointInRing } from '../../src/canalRecall/ownGround/decks.ts';
 import { seamTears } from '../../src/canalRecall/ownGround/seamTears.ts';
 import { SEAM_TEAR_SPOTS } from '../../src/canalRecall/ownGround/seamTearRegressions.ts';
@@ -86,12 +88,32 @@ async function feedbackPlaces(store: GroundStore): Promise<void> {
   }
 }
 
+/** The Overschiestraat with `--levels`: its road, cycleway and footway run level under the A10's deck, 10 m past both mouths, with nothing drawn across the rider. */
+async function overschiestraatUnderDeck(store: GroundStore): Promise<void> {
+  const rec = CROSSINGS.find(r => r.id === 'overschiestraat-underpass')!, over = rec.heights.deckTop! - rec.heights.streetUnder!;
+  const cells = [buildCell(await store.cellInput('-5_-3', 0)), buildCell(await store.cellInput('-4_-3', 0))];
+  const osm = JSON.parse(new TextDecoder().decode(await read('own-ground-osm-v1/cells/-5_-3.json.gz'))) as { ways: { id: number; g: [number, number][] }[] };
+  for (const [id, what] of [[7381205, 'road'], [93467504, 'cycleway'], [224504154, 'footway']] as const) {
+    const g = osm.ways.find(w => w.id === id)!.g, [ax, ay] = toLocal(...g[0]), [bx, by] = toLocal(...g[g.length - 1]), l = Math.hypot(bx - ax, by - ay);
+    const line: [number, number, number][] = [];
+    for (let s = -10; s <= l + 10; s += 2) { const x = ax + (bx - ax) * s / l, y = ay + (by - ay) * s / l; line.push([x, y, store.surface.ground(x, y)]); }
+    const under = line.filter(p => store.surface.deckWeight(p[0], p[1]) === 1), head = Math.min(...under.map(p => store.surface.height(p[0], p[1]) - p[2])), z = under.map(p => p[2]);
+    check(under.length * 2 >= 60 && head > over - 0.25, `overschiestraat ${what}: ${under.length * 2} m under the A10's deck (>= 60), its top ${head.toFixed(2)} m over the street (> ${(over - 0.25).toFixed(2)})`);
+    check(Math.max(...z) - Math.min(...z) < 0.3, `overschiestraat ${what}: the street is level under it, ${(Math.max(...z) - Math.min(...z)).toFixed(2)} m between its lowest and highest (< 0.3)`);
+    const across = acrossRider(cells, line);
+    check(across.size === 0, `overschiestraat ${what}: ${across.size ? [...across].map(([k, h]) => `${k} from ${h.toFixed(1)} m`).join(', ') : 'nothing'} across the rider`);
+  }
+}
+
 async function main(): Promise<void> {
   const store = new GroundStore(read, { parks: true, roads: true, rails: true, ...(process.argv.includes('--levels') ? { levels: true } : {}) });
   await store.init();
   if (process.argv.includes('--feedback-only')) { await feedbackPlaces(store); console.log(failed ? `${failed} ground spot pin(s) failed` : 'ground spot pins passed'); if (failed) process.exitCode = 1; return; }
   const byCell = new Map<string, typeof GROUND_SPOTS[number][]>();
-  for (const s of GROUND_SPOTS) { const [x, y] = toLocal(s.lng, s.lat), k = store.cellAt(x, y); (byCell.get(k) ?? byCell.set(k, []).get(k)!).push(s); }
+  // --only=<spot id>: just that named place.
+  const only = process.argv.find(a => a.startsWith('--only='))?.slice(7);
+  if (only && !GROUND_SPOTS.some(s => s.id === only)) throw new Error(`no ground spot ${only}`);
+  for (const s of GROUND_SPOTS) { if (only && s.id !== only) continue; const [x, y] = toLocal(s.lng, s.lat), k = store.cellAt(x, y); (byCell.get(k) ?? byCell.set(k, []).get(k)!).push(s); }
   for (const [key, spots] of byCell) {
     const input = await store.cellInput(key, 0), cell = buildCell(input);
     const audit = auditCell({ cell, dtm: store.surface.relief, windows: spots.map(s => { const [x, y] = toLocal(s.lng, s.lat); return { id: s.id, x, y, r: GROUND_SPOT_RADIUS_M }; }), noTJunctions: true });
@@ -103,8 +125,10 @@ async function main(): Promise<void> {
         check(d.pokeSevereM2 <= KRANENBERG.pokeSevereM2, `piet-kranenbergpad: poke > 5 cm ${d.pokeSevereM2.toFixed(0)} m2 <= ${KRANENBERG.pokeSevereM2}`);
       }
     }
-    // Overschiestraat: one slot over the road, cycleway and footway tunnels.
-    if (spots.some(s => s.id === 'overschiestraat')) {
+    // Overschiestraat: one slot over the road, cycleway and footway tunnels. The level model draws the A10 as a deck over
+    // the street instead (record overschiestraat-underpass), so there is no bank to cut: there the way through itself is judged.
+    if (spots.some(s => s.id === 'overschiestraat') && process.argv.includes('--levels')) await overschiestraatUnderDeck(store);
+    else if (spots.some(s => s.id === 'overschiestraat')) {
       const [x, y] = toLocal(4.841, 52.34335);
       const slots = (input.cuts ?? []).filter(c => c.kind === 'slot' && Math.min(...c.x.map((cx, i) => Math.hypot(cx - x, c.y[i] - y))) < 15);
       check(slots.length === 1, `overschiestraat: ${slots.length} slot(s) at the underpass (one: portal sanity merges the parallel tunnel ways)`);
@@ -112,6 +136,7 @@ async function main(): Promise<void> {
     }
     store.forgetCells(new Set(GroundStore.neighbours(key)));
   }
+  if (only) { console.log(failed ? `${failed} ground spot pin(s) failed` : 'ground spot pins passed'); if (failed) process.exitCode = 1; return; }
   // Portal sanity: no dark mouth without a tunnel way ahead (G0: cells 2_3 and -4_-4, the Jachthavenweg ramp).
   for (const key of ['2_3', '-4_-4']) {
     const input = await store.cellInput(key, 0), pts: [number, number][] = [];
