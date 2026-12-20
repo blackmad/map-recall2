@@ -30,3 +30,14 @@ test('clearEnvelope: a pier face in the road goes, the deck slab and a pier outs
   const far: MeshArrays = { positions: [30, 30, 1, 31, 30, 1, 30, 31, 1], uvs: [], indices: [0, 1, 2] };
   assert.equal(clearEnvelope(far, 'land', at, s), far);
 });
+
+test('regression (Overschiestraat, 2026-12-20): a pier end face in the road just outside the deck ring goes too, a wall beside the road and one farther out stay', () => {
+  const face = (x: number, y: number): number[] => [x - 0.6, y, -1, x + 0.6, y, -1, x, y, 5];
+  const body: MeshArrays = { positions: [...face(10, 21.5), ...face(2, 21.5), ...face(10, 23)], uvs: [], indices: [0, 1, 2, 3, 4, 5, 6, 7, 8] };
+  const s: ClearStats = { dropped: 0, lowered: 0 };
+  assert.deepEqual(clearEnvelope(body, 'deckBody', at, s).indices, [3, 4, 5, 6, 7, 8]);
+  assert.equal(s.dropped, 1);
+  // Only the deck's own faces: the ground and everything else past the ring keep to the ring.
+  assert.equal(at(10, 21.5), null);
+  assert.equal(clearEnvelope(body, 'furniture', at, s), body);
+});

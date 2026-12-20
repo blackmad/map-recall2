@@ -436,7 +436,9 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
     and BANKS_KEPT (a5806a8e, auto-ringweg-zuid-133-4020).
   - Build time with levels is 1.31 times the default's (24.4 against 18.6 CPU-s over 4 cells, 2026-12-20; target 1.15). What is left is
     spread out: settling 1.5 s, the slope field and its normals about 0.6 s, the road smoothing 0.7 s, the paving off banks 0.5 s.
-  - `check:ground-spots --levels` fails at Overschiestraat only (no slot at the underpass: 0 where one is expected), 2026-12-20.
+  - `check:ground-spots --levels` fails at Overschiestraat only (`--only=overschiestraat`), 2026-12-20: the footway's paving rises 28 cm at the
+    east mouth. The held street level stops at the deck's outline, and the measured relief just outside spreads the bank's foot over the
+    street. Fix: hold the level a few metres past every record's mouths, over road polygons; moves ground at many records, so re-check citywide.
   - `levels-envelope.ts --opts '{"levels":true}' --check` is over its ratchet: 7,501 m2 against 6,628, 43 records (mostly the
     `levelsOff` ones, which the default draws with solid ground there).
   - Streets under rail bridges with levels on: the floors stand down at 40 records (FLOORS_OFF in underRail.ts), whose own
