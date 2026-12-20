@@ -388,11 +388,14 @@ export function measuredDeckTop(deck: DeckSurface, height: HeightFn, across = 4,
   const W = (i: number): [number, number] => (widths ? [widths.left[i], widths.right[i]] : sideWidths(p, i));
   const sideMax = !widths ? (p.sides ? [Math.max(0, p.sides[0] - Math.max(...idx.map(i => p.halfWidth[i]))), Math.max(0, p.sides[1] - Math.max(...idx.map(i => p.halfWidth[i])))] : [0, 0])
     : [0, 1].map(k => Math.max(0, ...idx.map(i => W(i)[k] - p.halfWidth[i])));
-  const extra = sideMax.map(w => (w > 0.01 ? Math.ceil(w / 4) : 0));
-  const J = Math.max(2, across) + extra[0] + extra[1], base = m.positions.length / 3;
+  const maxRoadW = Math.max(...idx.map(i => { const [hl, hr] = W(i), hw = p.halfWidth[i]; return Math.min(hw, hl) + Math.min(hw, hr); }));
+  const A = Math.max(2, across, across >= 4 ? Math.ceil(maxRoadW / FLAT_TOP_EDGE_M) : 0);
+  const stepExtra = across >= 4 ? FLAT_TOP_EDGE_M / 2 : 4;
+  const extra = sideMax.map(w => (w > 0.01 ? Math.ceil(w / stepExtra) : 0));
+  const J = A + extra[0] + extra[1], base = m.positions.length / 3;
   for (const i of idx) {
     const [dx, dy] = axisAt(p, i), l = Math.hypot(dx, dy) || 1;
-    const nx = -dy / l, ny = dx / l, hw = p.halfWidth[i], [hl, hr] = W(i), A = Math.max(2, across);
+    const nx = -dy / l, ny = dx / l, hw = p.halfWidth[i], [hl, hr] = W(i);
     // The road's part, clipped where deckWidths (with the street bands) draws narrower than the road's half-width.
     const cl = Math.min(hw, hl), cr = Math.min(hw, hr);
     for (let j = 0; j <= J; j++) {
@@ -744,24 +747,55 @@ const COVERED_DEEP_M = 0.18;
  */
 export const TOP_KEPT: ReadonlySet<string> = new Set(['OSM7377715']);
 type CrossTest = (x: number, y: number) => boolean;
+/** A drawn street within this far under the riding surface lies on the deck (not in an underpass below it). */
+const DRAWN_STREET_M = 0.25;
+/** Maximum extra sink when a drawn street lies below the riding surface, keeping total sink under STREET_OVER_TOP_M (0.25 m). */
+const MAX_DEFICIT_M = 0.15;
 /**
  * A bridge's plain top under the surveyed streets on it. The register's outline runs on over the bank, and the top stood
  * 4 to 14 mm over the paving there (a measured deck's side strips, at the deck's own level, up to 16 cm): flat grey
  * patches with the bricks coming through in jagged shapes wherever the two crossed (David 2026-12-19 on the Westerdok
- * drawbridge at 4.8901,52.3883). A corner goes COVERED_TOP_SINK_M under the riding surface where a surveyed street lies
- * within a triangle's edge of it, so no triangle that reaches paving keeps a corner over it. Where paving lies on every
- * side it goes COVERED_DEEP_M down: the road's own chords dip up to 10 cm under the surface (IJburglaan, 4.97571,52.36573).
+ * drawbridge at 4.8901,52.3883). A corner goes COVERED_TOP_SINK_M under the riding surface where a surveyed street (or a
+ * drawn street band/path via `drawn`) lies within a triangle's edge of it, so no triangle that reaches paving keeps a
+ * corner over it. Where paving lies on every side it goes COVERED_DEEP_M down, and where `drawn` shows the street itself
+ * sits lower than the riding surface it sinks further by that deficit (up to MAX_DEFICIT_M).
  */
-export function sinkCoveredTop(top: MeshArrays, covered: CrossTest, height: HeightFn, bare?: BareStreets): number {
+export function sinkCoveredTop(top: MeshArrays, covered: CrossTest, height: HeightFn, bare?: BareStreets, drawn?: HeightFn): number {
   let n = 0;
   const keep = bare?.points.length ? levelCorners(top, bare.points, bare.drawn) : undefined;
   for (let v = 0; v < top.positions.length; v += 3) {
-    const x = top.positions[v], y = top.positions[v + 1];
+    const x = top.positions[v], y = top.positions[v + 1], hz = height(x, y);
     const up = keep?.get(v / 3);
-    if (up !== undefined) { if (up) top.positions[v + 2] = Math.min(top.positions[v + 2], height(top.positions[v], top.positions[v + 1]) - up); continue; }
-    let hits = covered(x, y) ? 1 : 0;
-    for (const r of [FLAT_TOP_EDGE_M / 2, FLAT_TOP_EDGE_M]) for (let a = 0; a < 8; a++) if (covered(x + Math.cos(a * Math.PI / 4) * r, y + Math.sin(a * Math.PI / 4) * r)) hits++;
-    if (hits) { top.positions[v + 2] = Math.min(top.positions[v + 2], height(x, y) - (hits === 17 ? (bare ? DRY_DEEP_M : COVERED_DEEP_M) : COVERED_TOP_SINK_M)); n++; }
+    if (up !== undefined) {
+      if (up) top.positions[v + 2] = Math.min(top.positions[v + 2], hz - up);
+      // Stay just under a drawn street on a kept dry-way-deck corner, capped at 0.03 m below hz so deck-end steps stay <= 0.05 m.
+      if (drawn) { const sz = drawn(x, y); if (sz >= hz - DRAWN_STREET_M) top.positions[v + 2] = Math.min(top.positions[v + 2], Math.max(hz - RING_SINK_M, sz - 0.01)); }
+      continue;
+    }
+    let hits = 0, maxDeficit = 0;
+    const probe = (px: number, py: number) => {
+      let hit = covered(px, py);
+      if (drawn) {
+        const sz = drawn(px, py);
+        if (sz > -Infinity) {
+          const ph = px === x && py === y ? hz : height(px, py);
+          if (sz >= ph - DRAWN_STREET_M) {
+            hit = true;
+            const def = ph - sz;
+            if (def > maxDeficit) maxDeficit = Math.min(MAX_DEFICIT_M, def);
+          }
+        }
+      }
+      if (hit) hits++;
+    };
+    probe(x, y);
+    for (const r of [FLAT_TOP_EDGE_M / 2, FLAT_TOP_EDGE_M]) for (let a = 0; a < 8; a++) probe(x + Math.cos(a * Math.PI / 4) * r, y + Math.sin(a * Math.PI / 4) * r);
+    if (hits) {
+      const base = hits === 17 ? (bare ? DRY_DEEP_M : COVERED_DEEP_M) : COVERED_TOP_SINK_M;
+      const sink = Math.max(base, COVERED_TOP_SINK_M + maxDeficit);
+      top.positions[v + 2] = Math.min(top.positions[v + 2], hz - sink);
+      n++;
+    }
   }
   return n;
 }
@@ -860,7 +894,7 @@ export function bareBeside(meshes: readonly MeshArrays[], box: readonly number[]
 const DRAWN_NEAR_M = 0.15;
 
 /** The highest of these meshes at a point in the box, -Infinity where none lies. Their triangles are binned, so a long deck costs no raster. */
-function drawnOver(meshes: readonly MeshArrays[], [x0, y0, x1, y1]: readonly number[]): HeightFn {
+export function drawnOver(meshes: readonly MeshArrays[], [x0, y0, x1, y1]: readonly number[]): HeightFn {
   const B = 4, bins = new Map<number, number[]>(), T: number[] = [], key = (i: number, j: number) => (i + 8192) * 16384 + j + 8192;
   for (const { positions: P, indices: I } of meshes) for (let t = 0; t < I.length; t += 3) {
     const a = I[t] * 3, b = I[t + 1] * 3, c = I[t + 2] * 3, xa = Math.min(P[a], P[b], P[c]), xb = Math.max(P[a], P[b], P[c]), ya = Math.min(P[a + 1], P[b + 1], P[c + 1]), yb = Math.max(P[a + 1], P[b + 1], P[c + 1]);
@@ -887,7 +921,7 @@ function drawnOver(meshes: readonly MeshArrays[], [x0, y0, x1, y1]: readonly num
  * axis). Masonry footprints (the Torensluis) get arches, movable ones the
  * bascule leaf, narrow ones the footbridge, the rest a girder.
  */
-export function flatDeckBody(ring: readonly Vec2[], height: HeightFn, overWater: WaterTest, topLift = 0.02, thickness = 0.45, opts: { /** Where the survey draws a surface of its own (a road, a path, a pavement): the hidden top sinks under it. */ covered?: CrossTest; railings?: boolean; axis?: Vec2; movableWays?: readonly (readonly Vec2[])[]; crossing?: CrossingTest; /** Mapped water under a surveyed surface (a plein over a canal): no railing beside it (railingRuns.ts waterOutside `plein`). */ plein?: WaterTest } = {}): { top: MeshArrays; body: MeshArrays; railingPosts: number; kind: BridgeKind | null; triangles: number; level: number; floating: number } {
+export function flatDeckBody(ring: readonly Vec2[], height: HeightFn, overWater: WaterTest, topLift = 0.02, thickness = 0.45, opts: { /** Where the survey draws a surface of its own (a road, a path, a pavement): the hidden top sinks under it. */ covered?: CrossTest; /** Drawn street surface height at (x, y) (including OSM bands and park paths not in the survey), -Infinity where none. */ drawn?: HeightFn; railings?: boolean; axis?: Vec2; movableWays?: readonly (readonly Vec2[])[]; crossing?: CrossingTest; /** Mapped water under a surveyed surface (a plein over a canal): no railing beside it (railingRuns.ts waterOutside `plein`). */ plein?: WaterTest } = {}): { top: MeshArrays; body: MeshArrays; railingPosts: number; kind: BridgeKind | null; triangles: number; level: number; floating: number } {
   const top = emptyMesh(true);
   const flat = ring.flatMap(p => [p[0], p[1]]);
   drapeTriangles(top, flat, earcut(flat), height, topLift, FLAT_TOP_EDGE_M, DECK_TOP);
@@ -923,17 +957,28 @@ export function flatDeckBody(ring: readonly Vec2[], height: HeightFn, overWater:
     const apron: KitRow[] = [];
     for (let d = 1; d < land + ABUTMENT_DEPTH_M; d += 1) apron.push(at(d));
     apron.push(at(land + ABUTMENT_DEPTH_M));
-    // The apron's top: quads from the end row out, at the deck's level until the bank.
+    // The apron's top: quads from the end row out, subdivided across so wide aprons follow the surface and sink under paving.
     const seq = [...(end === 0 ? all.slice(0, inner + 1).reverse() : all.slice(inner)), ...apron];
+    const maxApronW = Math.max(...seq.map(q => Math.hypot(q.L[0] - q.R[0], q.L[1] - q.R[1])));
+    const cols = Math.max(1, Math.ceil(maxApronW / FLAT_TOP_EDGE_M));
+    const apronBase = top.positions.length / 3;
+    for (const q of seq) {
+      for (let c = 0; c <= cols; c++) {
+        const f = c / cols, x = q.L[0] + (q.R[0] - q.L[0]) * f, y = q.L[1] + (q.R[1] - q.L[1]) * f;
+        const z = c === 0 ? q.zL : c === cols ? q.zR : Math.max(q.zL + (q.zR - q.zL) * f, height(x, y) + topLift);
+        vertex(top, x, y, z, DECK_TOP);
+      }
+    }
     for (let k = 0; k + 1 < seq.length; k++) {
-      const a = seq[k], b = seq[k + 1], i0 = vertex(top, a.L[0], a.L[1], a.zL, DECK_TOP), i1 = vertex(top, a.R[0], a.R[1], a.zR, DECK_TOP), i2 = vertex(top, b.R[0], b.R[1], b.zR, DECK_TOP), i3 = vertex(top, b.L[0], b.L[1], b.zL, DECK_TOP);
-      // Counter-clockwise from above: L→R across, then outward along ±u.
-      const cross = (a.R[0] - a.L[0]) * (b.L[1] - a.L[1]) - (a.R[1] - a.L[1]) * (b.L[0] - a.L[0]);
-      if (cross > 0) top.indices.push(i0, i1, i2, i0, i2, i3); else top.indices.push(i0, i2, i1, i0, i3, i2);
+      const a = seq[k], b = seq[k + 1], flip = (a.R[0] - a.L[0]) * (b.L[1] - a.L[1]) - (a.R[1] - a.L[1]) * (b.L[0] - a.L[0]) <= 0;
+      for (let c = 0; c < cols; c++) {
+        const i0 = apronBase + k * (cols + 1) + c, i1 = i0 + 1, i2 = i0 + cols + 2, i3 = i0 + cols + 1;
+        if (!flip) top.indices.push(i0, i1, i2, i0, i2, i3); else top.indices.push(i0, i2, i1, i0, i3, i2);
+      }
     }
     if (end === 0) all.unshift(...apron.reverse()); else all.push(...apron);
   }
-  if (opts.covered) sinkCoveredTop(top, opts.covered, height);
+  if (opts.covered || opts.drawn) sinkCoveredTop(top, opts.covered ?? (() => false), height, undefined, opts.drawn);
   const first = all.findIndex(r => r.water), last = all.length - 1 - [...all].reverse().findIndex(r => r.water);
   if (first < 0) return { top, body: emptyMesh(true), railingPosts: 0, kind: null, triangles: 0, level: 0, floating };
   const rows = all.slice(Math.max(0, first - 1), Math.min(all.length, last + 2));
