@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Prinseneiland warehouses house-row type & rows (#481, 2026-12-20)
+
+- **Reusable warehouse house-row component (`row-warehouse-bay`):** added typed, byte-identical-when-absent `RowDesign.warehouseBay` / `RowSeriesDraw.warehouseBays` in `facadeOrnaments.ts`, `threeBuildingMesh.ts`, and `threeBuildingFeatures.ts` using edge-clipped `wallQuad` multi-edge projection, smooth round arches (`archCap`), curved-top paired shutters (`luiken`) with iron strap hinges, iron Juliet railings, recessed `boogvensters`, flank-wall gating (`runTakesSteps`), and suppression of stray 3DBAG flat-roof boxes on `warehouseBays` pands.
+- **Spout-gable hoist assemblies & dark coping:** wired `RowGable.hoist`, `coping`, `shutterHex`, and `atticSideLights` through `emit.ts` → `rowFront.ts` (`rowGableCrown()`) → `crownProfile.ts` to draw projecting 3D timber hoist beams (`hijsbalk`), apex collars, iron hooks, shuttered attic loading doors, and slim dark brick coping.
+- **Prinseneiland rows:** surveyed from Gemeente Amsterdam panoramas and registered `prinseneiland-63-83` and `prinseneiland-5-25` (11 pands / 19 fronts) in `scripts/house-specs/rows/`, with per-member wall bearing overrides and unit coverage in `rowSeries.test.ts`.
+- **Derived outputs & recompile note:** rebuilt all stale browser bundles atomically (`npm run check:bundles-fresh` green). Run `npm run world:compile` to publish Prinseneiland warehouse rows into pre-built `public/canal-drive/world/*` cells.
+
 ## Integration batch: P0 ground — missing motorway decks, station underpasses part 2, wall-bank gaps (2026-12-20)
 
 - **Missing motorway decks over lowered streets (#512, P0 #0a):** added `decksOverFloors` in `registeredDecks.ts` / `groundStore.ts`, fixed `slabOnly` and mid-air deck ends in `decks.ts` / `surface.ts` so lowered streets (`Overschiestraat` `w115607423`, `Vlaardingenlaan` `w120416725`/`w125607506`, `Henk Sneevlietweg`, `Europaboulevard`, `A10 Basisweg`) get their overhead viaduct decks; global `--registered` switch remains off (David's decision; citywide blocked count reduced `339 → 230`).
