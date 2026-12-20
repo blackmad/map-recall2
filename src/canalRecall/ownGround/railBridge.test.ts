@@ -2,7 +2,7 @@
 // no piers, girders or parapets").
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { surveyedStreets, DE_BOGEN_PIER_HINTS, MASONRY_VIADUCT_BOXES, masonryViaductFloor, MIN_CLEAR_M, PIER, placePiers, pierSites, RAIL_PIER_SPAN_M, railBridgeMesh, underTest, type RailDeckStation, type UnderKind } from './railBridge.ts';
+import { isStreetUnderRail, surveyedStreets, DE_BOGEN_PIER_HINTS, MASONRY_VIADUCT_BOXES, masonryViaductFloor, MIN_CLEAR_M, PIER, placePiers, pierSites, RAIL_PIER_SPAN_M, railBridgeMesh, underTest, type RailDeckStation, type UnderKind } from './railBridge.ts';
 import { railMeshes, type RailWay } from './railTracks.ts';
 
 /** A straight deck along x from 0 to `len`, top at `top`, stations every 2 m. */
@@ -285,4 +285,16 @@ test('rail bridge: the surveyed roadway keeps pillars out, the tram\'s gravel be
   const cell = { version: 3, key: '0_0', kerbs: [], coverWays: [], surfaces: [{ k: 'asphalt', c: 'carriage', h: 0, r: square(0) }, { k: 'gravel', c: 'carriage', h: 0, r: square(20) }, { k: 'asphalt', c: 'cycle', h: 0, r: square(40) }, { k: 'asphalt', c: 'carriage', h: 1, r: square(60) }] } as unknown as Parameters<typeof surveyedStreets>[0][number];
   const at = surveyedStreets([cell], [[[0, 5], [80, 5]]])!;
   assert.deepEqual([5, 25, 45, 65].map(x => at(x, 5)), [true, false, true, false]);
+});
+
+test('rail bridge: lower-level road/footway bridges (layer <= 1) keep viaduct columns out; overhead bridges (layer >= 2), tunnels and tramways stay excluded', () => {
+  assert.equal(isStreetUnderRail({ highway: 'cycleway' }), true);
+  // Sloterdijk / Duivendrecht / Spaklerweg concourses (bridge=yes, layer=1) and Strawinskylaan (bridge=viaduct, layer=1)
+  assert.equal(isStreetUnderRail({ highway: 'footway', bridge: 'yes', layer: '1', level: '1' }), true);
+  assert.equal(isStreetUnderRail({ highway: 'tertiary', bridge: 'viaduct', layer: '1', name: 'Strawinskylaan' }), true);
+  // Overhead highway/pedestrian overpass above a rail viaduct stays excluded
+  assert.equal(isStreetUnderRail({ highway: 'footway', bridge: 'yes', layer: '2' }), false);
+  // Tunnels and tram-only ways stay excluded
+  assert.equal(isStreetUnderRail({ highway: 'tertiary', tunnel: 'yes' }), false);
+  assert.equal(isStreetUnderRail({ railway: 'tram' }), false);
 });

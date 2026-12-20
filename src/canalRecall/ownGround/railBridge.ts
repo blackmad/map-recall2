@@ -533,6 +533,18 @@ export function streetHalfWidth(bands: readonly { offset: number; width: number 
 }
 
 /**
+ * Does this mapped OSM way carry traffic under a rail/metro viaduct where no pier column may stand?
+ * Includes at-grade streets and lower-level road/footway bridges (layer <= 1, e.g. station concourses at Sloterdijk,
+ * Duivendrecht, Spaklerweg, Diemen Zuid and the Strawinskylaan viaduct) while excluding tunnels and overhead overpasses (layer >= 2).
+ */
+export function isStreetUnderRail(tags: Record<string, string>): boolean {
+  if (!tags.highway) return false;
+  if (tags.tunnel && tags.tunnel !== 'no') return false;
+  const bridge = !!tags.bridge && tags.bridge !== 'no';
+  return !bridge || Number(tags.layer ?? 0) <= 1;
+}
+
+/**
  * The `under` test for a cell: water (the water mask), a street (within its half width + 0.5 m of a way at grade),
  * another track at grade (within RAIL_UNDER_M), else land. Segments are bucketed on a 32 m grid.
  */
