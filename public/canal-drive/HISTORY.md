@@ -12,6 +12,18 @@
 - Registered decks citywide (`--registered`) block 361 crossings: 36 cleared, 247 new. They stay off.
 - Oostertoegang, where Oosterdoksstraat joins: two rows of give-way triangles crossed each other over the through lane. On a one-way
   arm the row (and a stop line) now ends half a lane short of the other road's centre line (`reachLane`, surveyMarkings.ts).
+## The streets let down under bridges, with the bridge records on (2026-12-20)
+
+- #498 (streets under bridges citywide) and #499 (deck ends) each looked right alone. Together 32 of the 208 records failed
+  `check:viaducts`, 31 of them with a dip of 0.15 to 1.47 m in the road under the deck: the floors were cut into the relief after the
+  records' slope (`taperedCapIndex`), and left its ground standing as a hump behind them. Now the floors come first. Only with
+  `dryWayDecks: 'registered'`, which the game does not use yet.
+- `FLOORS_OFF` + the Hederabrug, Nieuwe Leeuwarderweg 2827-4392, Ringweg-Noord 4895-1427 and Van der Madeweg 2717-4506: their
+  deck edges, and the Hederabrug's own road, were worse with the floors.
+- `PASS_NO_EXTEND`: under two paths at the Carrascoplein the street ran on where the record's slope leaves 0.4 to 1.8 m (registered only).
+- Vlaardingenlaan under the A10 and its west slip pass now: off the known-failure list. Ringweg-Oost 4914-289 is under its edge
+  ceiling again (226.7 m², was 247) with #498 in. Its excess was strips of asphalt and grass at the deck's edge, not the cycle path.
+
 ## No slot across the road at a highway deck's end (2026-12-20)
 
 - `check:viaducts` failed at 50 registered decks with a step of 0.06 to 0.21 m at the deck's end (4 more are known failures).

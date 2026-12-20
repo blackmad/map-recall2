@@ -84,6 +84,8 @@ export const RECORD_NEAR_M = 10;
 export const FLOORS_OFF: ReadonlySet<string> = new Set([
   // The street's floor lowers the ground at the zone's edge, where the record's slope down starts (2026-12-20, after #472).
   'auto-rail-5501-2163', 'auto-rail-service-6385-2701',
+  // With the citywide floors (#498): their deck edges, and the Hederabrug's own road, got worse.
+  'auto-hederabrug-1496-2394', 'auto-nieuwe-leeuwarderweg-2827-4392', 'auto-ringweg-noord-4895-1427', 'auto-van-der-madeweg-2717-4506',
   'auto-footway-bridge-viaduct-layer-1-3522-4534',
   'auto-nieuwe-haagseweg-5326-3466',
   'auto-rail-1116-2460',

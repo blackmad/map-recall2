@@ -299,12 +299,13 @@ test('joinVoidEnds: two pieces whose void ends meet stand at the higher solid le
 });
 
 test('passesUnder: hysteresis keeps mid-span dips continuous (Sloterdijk OSM444753000, Hasseltweg OSM474659915), extends to joined void ends (Ringweg-Oost OSM7039970/OSM866749025), and reads widened edges', async () => {
-  const { passesUnder, deckLines } = await import('./wayDecks.js');
+  const { passesUnder, deckLines, PASS_CLEAR_M } = await import('./wayDecks.js');
   const n = 41, arr = (f: (i: number) => number) => Float64Array.from({ length: n }, (_, i) => f(i));
   const base = { x: arr(i => i * 2), y: arr(() => 0), s: arr(i => i * 2), h: arr(() => 0), halfWidth: arr(() => 1.5), deck: [4, 76] as [number, number] };
   // Mid-span AHN dip: deck at z=3, ground at 0.5 at ends of span and rises to 1.6 in the middle (clearance 1.4 m < PASS_CLEAR_M, >= PASS_EXTEND_M).
   const dipGround = (x: number) => (x < 6 || x > 74 ? 3 : x >= 30 && x <= 50 ? 1.6 : 0.5);
   assert.deepEqual(passesUnder(base, dipGround, x => x >= 10 && x <= 70, [20, 60]), [[6, 74]], 'mid-span dip stays one continuous under range');
+  assert.ok(passesUnder(base, dipGround, x => x >= 10 && x <= 70, [20, 60], PASS_CLEAR_M).every(([a, b]) => b - a < 68), 'a deck in PASS_NO_EXTEND stops where it is too low to pass under');
   // Joined void end at s=0 (voidJoinZ=4, deck[0]=4 before addDeck extends it): under runs all the way to s=0, and widened edges (12 m) detect a street under the edge.
   const joined = {
     ...base,

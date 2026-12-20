@@ -705,6 +705,10 @@ export function dryWayDeckProfile(w: WayDeckInput, dry: (x: number, y: number) =
 export const PASS_CLEAR_M = 1.8;
 /** Once a stretch reaches PASS_CLEAR_M, it extends outward while the deck stays at least this far over the relief, avoiding 2 m vertical cliffs at abutments or mid-span AHN dips. */
 export const PASS_EXTEND_M = 0.4;
+/** Registered decks only (`dryWayDecks: 'registered'`): decks whose stretch stops where it is no longer PASS_CLEAR_M over the relief.
+ *  There the Carrascoplein record's own slope raises the ground under its two paths to 0.4 to 1.8 m below them, and the street was
+ *  drawn on along 60 m of that (check:viaducts, 2026-12-20). Without the records they stand clear nearly end to end, and run on. */
+export const PASS_NO_EXTEND: ReadonlySet<string> = new Set(['OSM282727041', 'OSM444753000']);
 /** A deck's centre line and its two edges, as lines of the same stations (the crossings are looked for along all three). */
 export function deckLines(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | 'edges'>): Pick<DeckProfile, 'x' | 'y' | 's'>[] {
   const n = p.s.length;
@@ -728,7 +732,7 @@ export function deckLines(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | '
  * its peak clearance reaches PASS_CLEAR_M and one of `crossings` lies in it (the stations where a mapped ground-level
  * street or track crosses the deck, bridgeGaps.ts holeCrossStations): a ramp near the ground stays its own road.
  */
-export function passesUnder(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'h' | 'halfWidth' | 'deck' | 'voidEnds' | 'voidJoinZ' | 'edges'>, ground: (x: number, y: number) => number, below: (x: number, y: number) => boolean, crossings: readonly number[]): [number, number][] {
+export function passesUnder(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'h' | 'halfWidth' | 'deck' | 'voidEnds' | 'voidJoinZ' | 'edges'>, ground: (x: number, y: number) => number, below: (x: number, y: number) => boolean, crossings: readonly number[], extend = PASS_EXTEND_M): [number, number][] {
   const n = p.s.length - 1, len = p.s[n] - p.s[0], v = p.voidEnds;
   if (!(len > 0)) return [];
   // The ends the surface lays the deck between (matching GroundSurface.addDeck for voidEnds / voidJoinZ).
@@ -746,7 +750,7 @@ export function passesUnder(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'h' | 'halfWi
   for (let i = 0; i <= n; i++) {
     const z = z0 + (z1 - z0) * (p.s[i] - p.s[0]) / len + p.h[i];
     const clear = z - ground(p.x[i], p.y[i]);
-    if (p.s[i] < d0 || p.s[i] > d1 || !(clear >= PASS_EXTEND_M)) { close(i - 1); continue; }
+    if (p.s[i] < d0 || p.s[i] > d1 || !(clear >= extend)) { close(i - 1); continue; }
     if (a < 0) a = i;
     if (clear > peak) peak = clear;
     if (street) continue;
