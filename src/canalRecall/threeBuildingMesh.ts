@@ -323,7 +323,7 @@ export type Chunk = {
  * kept as kind 7, gable plates and dormer faces as the crown field (kind 6). `specFor` hands the packer a pand's resolved
  * spec (the extract's d/x/s). Absent, buildChunk is byte-identical to before F1.
  */
-export type ChunkOptions = { facadeRecord?: boolean; specFor?: (id: string) => FacadeSpecInput | undefined; /** `?cellRoomCells` (shopCellRooms.ts): a cellRooms chunk builds only the cells whose glass centre is in this z20 tile. */ cellTile?: string };
+export type ChunkOptions = { facadeRecord?: boolean; specFor?: (id: string) => FacadeSpecInput | undefined; /** `?cellRoomCells` (shopCellRooms.ts): a cellRooms chunk builds only the cells whose glass centre is in this z20 tile. */ cellTile?: string; /** Rooms / cellRooms chunks (roomLayout.ts): buildings present only so the stores' facades lay out as in their walls chunk; they draw nothing and own no range. */ layoutOnly?: ReadonlySet<string> };
 /**
  * F1 S6d: the record's wall finish when the spec states none (the spec's palette.wallMaterial still wins in the packer):
  * the register's finish (registerRecipe.ts: plaster/stone/painted read 'light', brick 'brick') at Src 1, else unset (brick).
@@ -2142,6 +2142,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     // The rooms mode keeps only the rooms (no walls, roof, lid, frontage or extras).
     // The cellRooms mode keeps only a store's cell rooms (shopCellRooms.ts, the nearer cell-room tier).
     if (mode === 'rooms' || mode === 'cellRooms') { const keep = mode === 'rooms' ? 'room' : 'cellroom', kept = sign.filter(t => t.tag === keep); sign.length = 0; sign.push(...kept); extraTris = 0; }
+    if ((mode === 'rooms' || mode === 'cellRooms') && options.layoutOnly?.has(b.id)) { sign.length = 0; extraTris = 0; }
     signTotal += sign.length;
     extrasTotal += extraTris;
     // The own ground drapes the wall feet after the build and their v follows (placement.ts drapeRange); a painted cell
@@ -2529,7 +2530,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     // A part drawn right after its owner (withSetbackCrown) extends the owner's range; anywhere else it keeps its own.
     const last = ranges[ranges.length - 1];
     if (b.rangeOwner && last?.id === b.rangeOwner && last.start + last.count === start) last.count += v - start;
-    else ranges.push({ id: b.id, start, count: v - start });
+    else if (!(v === start && (mode === 'rooms' || mode === 'cellRooms') && options.layoutOnly?.has(b.id))) ranges.push({ id: b.id, start, count: v - start });
     if (panes.length) { const paneStart = v; for (const t of panes) emitSign(t, 0); ranges.push({ id: `${b.id}${PANE_SUFFIX}`, start: paneStart, count: v - paneStart }); }
     if (cellPanes.length && cellPanes[0].paneTile !== undefined) {
       // `?cellRoomCells` (shopCellRooms.ts): one range per z20 tile, hidden as that tile's cellrooms chunk draws.

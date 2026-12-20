@@ -96,6 +96,7 @@ import { finishTiles, type PlannedTile } from './ownGround/cellTiles.js';
 import { MotionEstimate, aheadRank, lookAheadEnabled } from './streamingLookAhead.js';
 import { activeViewPriority, viewRank } from './engine/viewPriority.js';
 import { nearRoomTiles, nearRoomsOn, ledPoint, roomLeadOn, ROOM_LEAD_M, CELL_ROOM_LEAD_M, PANE_SUFFIX, paneIdsOf, ROOM_TILE_ZOOM, roomTileOfFeature, ROOMS_PREFIX } from './nearRooms.js';
+import { layoutOnly, roomLayoutOn, TouchIndex } from './roomLayout.js';
 import { CELL_PANE_SUFFIX, CELL_ROOM_TILE_ZOOM, CELL_ROOMS_PREFIX, cellPaneIdsOf, cellRoomTileOfFeature, nearCellRoomTiles, shopCellRoomsOn, cellRoomCellsOn, cellRoomTilesOfFeature, cellPaneBase, cellPaneTileId } from './shopCellRooms.js';
 import { MODEL_FRONT_SUFFIX, modelFrontBase as boardBase } from './modelFronts.js';
 import { RETAIL_BAY_SUFFIX, retailBayBase } from './retailBays/mesh.js';
@@ -159,8 +160,30 @@ function withRoomGroups(groups: Map<string, Feature[]>, tiles: ReadonlySet<strin
     }
   }
   if (!rooms.size) return groups;
+  // roomLayout.ts: each room list also carries its stores' row neighbours from the same `near:` list (layout only), so
+  // the stores' cells are cut in the walls chunk where the rooms chunk builds them.
+  if (roomLayoutOn()) {
+    const home = new Map<Feature, Feature[]>();
+    for (const [key, list] of groups) if (key.startsWith('near:')) for (const f of list) home.set(f, list);
+    const indexes = new Map<Feature[], TouchIndex>();
+    for (const [k, l] of rooms) {
+      const extra: Feature[] = [];
+      for (const [list, members] of groupBy(l, f => home.get(f))) {
+        if (!list) continue;
+        let index = indexes.get(list);
+        if (!index) indexes.set(list, index = new TouchIndex(list));
+        for (const g of index.around(members)) extra.push(layoutOnly(g));
+      }
+      if (extra.length) rooms.set(k, [...l, ...extra]);
+    }
+  }
   const out = new Map(groups);
   for (const [k, l] of rooms) out.set(k, l);
+  return out;
+}
+function groupBy<T, K>(items: readonly T[], key: (t: T) => K): Map<K, T[]> {
+  const out = new Map<K, T[]>();
+  for (const t of items) { const k = key(t), l = out.get(k); if (l) l.push(t); else out.set(k, [t]); }
   return out;
 }
 /** A near-room tier chunk: a shop's template rooms (`rooms:`) or a store's cell rooms (`cellrooms:`). */
