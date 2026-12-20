@@ -338647,6 +338647,148 @@
         "bytes": 11348,
         "triangles": 399
       }
+    },
+    "huis-met-de-kolommen": {
+      "id": "huis-met-de-kolommen",
+      "name": "Huis met de Kolommen",
+      "modelUrl": "./models/huis-met-de-kolommen.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012179338",
+        "w268283557"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.89337503,
+          52.36472598
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 21.3,
+        "widthMetres": 33.3
+      },
+      "surveyed": {
+        "anchor": [
+          4.89337503,
+          52.36472598
+        ],
+        "northOffsetDegrees": 0,
+        "source": "Vertex average of BAG 0363100012179338 outer ring (RD, PDOK BAG / Gemeente Amsterdam, CC0) in native east/south metres above 3DBAG ground 0.48 m NAP (scripts/landmarks/huis-met-de-kolommen-footprints.json). Facade bays, rusticated sandstone ground floor, twin Tuscan columns, balustraded balcony, central bel-etage stone surround, modillion cornice, arched roof dormers and chimneys measured from Gemeente Amsterdam panoramas b_20241203_0939_Track01_Sphere_00955 (2024-12-03), TMX7316010203-002537_pano_0002_000765 (2022), TMX7316010203-002925_pano_0002_000260 (2023-01-11 winter across-canal) and recording_2025-06-19_03-28-47_01796 (2025-06-19 sunlit across-canal) (CC BY 4.0)."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 22.2,
+      "bagYear": 1672,
+      "materialOverrides": {
+        "brick": "#7b6d61",
+        "stone": "#b6b4ae",
+        "concrete": "#e1dfd7",
+        "white": "#e2e0d8",
+        "green": "#29352e",
+        "dark": "#242926",
+        "bronze": "#252a27",
+        "glass": "#758996",
+        "slate": "#4b525c",
+        "gold": "#e0bc62"
+      },
+      "attribution": {
+        "title": "Huis met de Kolommen / Deutzhuis, Herengracht 502 (Paulus Godin, 1672; official residence of the Mayor of Amsterdam since 1927; Rijksmonument 1871)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012179338",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on BAG 0363100012179338 footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0) and facade proportions from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.89353809,
+              52.36487398
+            ],
+            [
+              4.89345624,
+              52.36488464
+            ],
+            [
+              4.89342198,
+              52.36488911
+            ],
+            [
+              4.89332411,
+              52.36490187
+            ],
+            [
+              4.89324696,
+              52.3646865
+            ],
+            [
+              4.8932278,
+              52.36463292
+            ],
+            [
+              4.89325631,
+              52.36462909
+            ],
+            [
+              4.89327936,
+              52.36469343
+            ],
+            [
+              4.89343732,
+              52.36467264
+            ],
+            [
+              4.89341437,
+              52.36460732
+            ],
+            [
+              4.89344307,
+              52.36460353
+            ],
+            [
+              4.89345474,
+              52.36463676
+            ],
+            [
+              4.89353809,
+              52.36487398
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -10.11666488647461,
+          0,
+          -20.998193740844727
+        ],
+        "max": [
+          11.373136520385742,
+          22.549999237060547,
+          13.73309326171875
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.89337503,
+          52.36472598
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 34.73128700256348,
+        "heightMetres": 22.549999237060547,
+        "depthMetres": 21.48980140686035,
+        "depthCoverage": 0.645339381587398
+      },
+      "triangles": 12886,
+      "bytes": 202032,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
 }

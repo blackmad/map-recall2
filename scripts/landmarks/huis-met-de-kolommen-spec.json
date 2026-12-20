@@ -1,0 +1,6 @@
+{
+  "id": "huis-met-de-kolommen",
+  "pand": "0363100012179338",
+  "partyWallBearings": [103, 283],
+  "partyWallEvidence": "The outer east wall (bearing 103, 30.78 m) abuts Herengracht 504 (NL.IMBAG.Pand.0363100012179334, 3DBAG 70p height 17.23 m above ground, max 19.78 m), and the outer west wall (bearing 283, 30.63 m) abuts Herengracht 500 (NL.IMBAG.Pand.0363100012167974, 3DBAG 70p height 19.25 m above ground, max 21.99 m). Both are continuous party walls shared with abutting canal houses (huis-met-de-kolommen-footprints.json neighbours). The inward-facing courtyard walls of the two low 1-storey rear garden wings (w03-282 and w04-103) and the main rear garden facade (w02-192) all carry cut-in recessed openings and are marked inferred (no street panorama reaches the private garden)."
+}
