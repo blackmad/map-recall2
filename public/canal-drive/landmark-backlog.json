@@ -11663,7 +11663,7 @@
       "lng": 4.91158,
       "queueRank": 905,
       "origin": "Wikipedia buildings",
-      "status": "pending",
+      "status": "manual-model",
       "pandIds": [
         "0363100012101157"
       ],
