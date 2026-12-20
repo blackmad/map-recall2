@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## Keep bridge deck tops under drawn streets and concave slopes (#537, 2026-12-20)
+
+- **Bridge `deckTop` coverage (`decks.ts`, `groundCell.ts`):** fixed four systemic causes of paving lying under a bridge's grey `deckTop` — passing a cell-wide `drawnOver()` lookup of `STREET_TOPS` (excluding `kerb`) into `sinkCoveredTop` for OSM streets/park paths (`BRU2373`: `23.5 → 0.0 m²`), tracking drawn-street deficit below `surface.height` and capping kept `dry-way-deck` corners at `RING_SINK_M` (`OSM7039534`: `26.4 → 0.0 m²`), subdividing wide `flatDeckBody` aprons across width at `FLAT_TOP_EDGE_M` (`BRU0245`: `16.3 → 0.0 m²`), and capping LOD 0 `measuredDeckTop` column widths at `3 m` and side-strip steps at `1.5 m` (`BRU0147`: `9.8 → 0.0 m²`). Added unit and named regressions in `deckTops.test.ts`.
+- **Metrics:** citywide `check:deck-tops -- --city` reduced `827 → 504 m²` (`179 → 110` spots); pinned 6-spot `check:deck-tops` reduced `10 → 1 m²` (`5 → 0` spots, `0.0 m²` at `BRU2373`, `OSM7039534`, `BRU0147`, `BRU0245`, and `BRU2013`).
+- **Derived outputs & recompile note:** rebuilt all 7 stale browser bundles atomically (`npm run check:bundles-fresh` green). Run `npm run world:compile` to publish these ground updates into live pre-built `public/canal-drive/world/*` cells.
+
 ## Rozengracht 133 — Roothaan house, PESCA (#534, superseding #525, 2026-12-20)
 
 - **Rozengracht 133 (`rozengracht-133`, `NL.IMBAG.Pand.0363100012175002`):** added bespoke landmark model `rozengracht-133.glb` and manual catalogue/builder entry (`rozengracht-133-builder.ts`, `rozengracht-133-lettering.ts`, `set-in-parts.ts`) featuring the PESCA shopfront with upright gold `PESCA` channel letters, dark-brown brick polygonal oriel (`erker`) with loggia railing, round-arch side entrance with red door, Rozenstraat rear facade, and recessed window reveals (`check:window-stickers` `0.137`).
