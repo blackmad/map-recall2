@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18",
+ "generated": "2026-12-20",
  "note": "Sticker share per model (windowGridAudit stickerFrac, 3 dp). Ratchet: lowered by --write only; a new model may ship at most 0.2. scripts/landmarks/check-window-stickers.ts",
  "models": {
   "abn-amro-hoofdkantoor": 0,
@@ -394,6 +394,8 @@
   "huis-marseille": 0.634,
   "huis-met-de-hoofden": 1,
   "huis-met-de-kabouters": 0.333,
+  "huis-met-de-kolommen": 0,
+  "huis-van-brienen": 0,
   "huize-frankendael": 0.971,
   "huize-lydia": 0.912,
   "hva-rhijnspoorplein-2": 1,
@@ -569,6 +571,7 @@
   "mondriaan-tower": 1,
   "monk-amsterdam": 0,
   "montelbaanstoren-amsterdam": 0,
+  "montessorischool-de-eilanden": 0,
   "monument-indie-nederland": 0,
   "morgan-mees": 0.056,
   "motorkade-1": 0,
@@ -583,7 +586,7 @@
   "munttoren-amsterdam": 0,
   "museum-amsterdam-noord": 1,
   "museum-geelvinck-hinlopen": 0.5,
-  "museum-of-bags-and-purses": 0.305,
+  "museum-of-bags-and-purses": 0.033,
   "museum-van-loon": 0.933,
   "muziekgebouw-bimhuis": 0,
   "muziekschool-jacob-van-campen": 1,

@@ -5636,6 +5636,16 @@
       "version": "a3aa211cc7fee12b",
       "dateSource": "asset-update"
     },
+    "huis-met-de-kolommen": {
+      "updatedAt": "2026-12-20T09:16:17.504Z",
+      "version": "1e3ae7d1077b08c0",
+      "dateSource": "asset-update"
+    },
+    "huis-van-brienen": {
+      "updatedAt": "2026-12-20T09:19:09.901Z",
+      "version": "0deb9160f539f377",
+      "dateSource": "asset-update"
+    },
     "huize-frankendael": {
       "updatedAt": "2026-10-20T10:15:50.108Z",
       "version": "7030412c2dd4963a",
@@ -8357,8 +8367,8 @@
       "dateSource": "asset-update"
     },
     "museum-of-bags-and-purses": {
-      "updatedAt": "2026-12-17T16:38:18.109Z",
-      "version": "64505ec183e03bf0",
+      "updatedAt": "2026-12-20T09:11:55.183Z",
+      "version": "1c9ebad4f0cb98d4",
       "dateSource": "asset-update"
     },
     "museum-of-bags-and-purses.lod1": {

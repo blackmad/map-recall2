@@ -106,12 +106,7 @@ Free for Antigravity:
 - Not yet: the level model (`?levels=1`). It stays off and needs David's yes; don't build on lane/levels-default-on-20261218.
 
 ### P1 bridges
-6a. **Small gap at the Westerdok drawbridge** (4.8901,52.3883; David on the second frame of "No more torn grey patches at bridges",
-   `whats-new/2026-12-19/paving-drawbridge-after.png`: "still a small gap here"). Riding onto the bridge, a thin pale strip runs across the full width
-   where the asphalt deck meets the herringbone brick. At both near corners the deck is narrower than the opening in the quay, so slivers of pale
-   ground and water show beside it, under the timber kerbs. Likely causes, not traced: the deck's end is not joined to the paving on the
-   abutment, and the deck's width does not match the opening. See also the 103 leftover spots under "Paving still under a bridge's grey top".
-   Check: `npm run check:deck-tops`, plus a frame from the same spot; the check measures grey tops over paving and may miss a gap.
+- **6a. Small gap at the Westerdok drawbridge (BRU0317):** landed in #509 (integrated 2026-12-20).
 
 ### P1 storefronts (code: `src/canalRecall/shopTrades.ts`, `shopGenericRefine.ts`, `scripts/kit-retail/`)
 11. **Per-trade templates for the remaining unknown shops** (list: `generic-shops/unknown-shops-20261218.csv`

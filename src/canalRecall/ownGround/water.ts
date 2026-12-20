@@ -114,26 +114,40 @@ export function buildWaterMask(geo: WaterGeometry, x0: number, y0: number, x1: n
     // One raster, each deck its own polygon: rasterInside pairs crossings per polygon, so overlapping footprints
     // union instead of cancelling under even-odd (one pass over the rows for hundreds of rings, not one raster each).
     const onDeck = rasterInside({ polygons: decks.map(ring => [ring as Vec2[]]), shores: [] }, x0, y0, res, width, height);
-    const d2 = dist.slice();
-    segmentDistances(d2, decks, true, x0, y0, res, width, height, range);
+    const wet = new Uint8Array(sdf.length);
+    for (let k = 0; k < sdf.length; k++) wet[k] = inside[k] && !onDeck[k] ? 1 : 0;
+    const d2 = new Float32Array(width * height).fill(range);
+    // For !wet texels (land or on-deck), ignore non-boundary segments (deck ends on land, shared edges between
+    // adjacent deck/approach rings, shores under a deck) so they do not crush +d2 near zero and bite corners
+    // out of bridge decks via bilinear interpolation (Westerdok drawbridge BRU0317, 4.8901,52.3883).
+    segmentDistances(d2, geo.shores, false, x0, y0, res, width, height, range, wet);
+    segmentDistances(d2, decks, true, x0, y0, res, width, height, range, wet);
     sdfStreets = new Float32Array(width * height);
-    for (let k = 0; k < sdf.length; k++) sdfStreets[k] = inside[k] && !onDeck[k] ? -d2[k] : d2[k];
+    for (let k = 0; k < sdf.length; k++) sdfStreets[k] = wet[k] ? -d2[k] : d2[k];
   }
   return { x0, y0, res, width, height, sdf, sdfStreets, range };
 }
 
-/** Exact distance (clamped to `range`) from texel centres to polyline segments, min-accumulated into `dist`. */
-export function segmentDistances(dist: Float32Array, lines: readonly (readonly Vec2[])[], closed: boolean, x0: number, y0: number, res: number, width: number, height: number, range: number): void {
+/** Exact distance (clamped to `range`) from texel centres to polyline segments, min-accumulated into `dist`.
+ *  When `wet` is provided, `!wet` texels only accept distances from segment points that border a `wet` texel. */
+export function segmentDistances(dist: Float32Array, lines: readonly (readonly Vec2[])[], closed: boolean, x0: number, y0: number, res: number, width: number, height: number, range: number, wet?: Uint8Array): void {
+  const eps = 0.5 * res;
+  const isWet = wet ? (x: number, y: number) => {
+    const i = Math.floor((x - x0) / res), j = Math.floor((y - y0) / res);
+    return i >= 0 && j >= 0 && i < width && j < height && wet[j * width + i] === 1;
+  } : null;
   for (const line of lines) for (let s = 0; s + 1 < line.length + (closed ? 1 : 0); s++) {
     const [ax, ay] = line[s], [bx, by] = line[(s + 1) % line.length], dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy || 1e-9;
+    const l = isWet ? Math.sqrt(l2) : 1, nx = (-dy / l) * eps, ny = (dx / l) * eps;
     const i0 = Math.max(0, Math.floor((Math.min(ax, bx) - range - x0) / res)), i1 = Math.min(width - 1, Math.ceil((Math.max(ax, bx) + range - x0) / res));
     const j0 = Math.max(0, Math.floor((Math.min(ay, by) - range - y0) / res)), j1 = Math.min(height - 1, Math.ceil((Math.max(ay, by) + range - y0) / res));
     for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
       const px = x0 + (i + 0.5) * res, py = y0 + (j + 0.5) * res;
       const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / l2));
-      const d = Math.hypot(ax + dx * t - px, ay + dy * t - py);
+      const qx = ax + dx * t, qy = ay + dy * t;
+      const d = Math.hypot(qx - px, qy - py);
       const k = j * width + i;
-      if (d < dist[k]) dist[k] = d;
+      if (d < dist[k] && (!isWet || wet![k] || isWet(qx + nx, qy + ny) || isWet(qx - nx, qy - ny))) dist[k] = d;
     }
   }
 }
