@@ -1,0 +1,54 @@
+{
+  "id": "zuidelijk-ventilatiegebouw-ij-tunnel",
+  "countedBy": "counted from Gemeente Amsterdam panoramas recording_2025-06-17_09-10-34_01486 (N), recording_2025-06-16_08-26-12_00287 (E), TMX7316010203-001982_pano_0000_000021 (W), and TMX7316010203-001982_pano_0000_000020 (SW/S)",
+  "facades": [
+    {
+      "name": "North service box facade (Piet Heinkade, w01-352)",
+      "bearing": 352,
+      "photo": "artifacts/landmark-briefs/zuidelijk-ventilatiegebouw-ij-tunnel/w01-352.jpg",
+      "alongM": [0.2, 12.6],
+      "heightM": [5.0, 18.0],
+      "rows": [2, 4, 1, 2],
+      "columns": 6,
+      "symmetric": false,
+      "gables": 0,
+      "note": "Brick plinth with diamond-grille window + glazed entrance door (2), mid-height row of 4 cut-in circular portholes above double service door, lower-NW ribbon below red stripe (1), and 2-bay upper-NW ribbon above red stripe (2)."
+    },
+    {
+      "name": "South service box facade (Oosterdoksdoorgang, w02-171)",
+      "bearing": 171,
+      "photo": "artifacts/landmark-briefs/zuidelijk-ventilatiegebouw-ij-tunnel/south-sw-0020.jpg",
+      "alongM": [0.2, 10.6],
+      "heightM": [2.0, 18.0],
+      "rows": [3, 3, 4, 1, 1],
+      "columns": 7,
+      "symmetric": false,
+      "gables": 0,
+      "note": "Lower brick plinth with 3 slatted louver grilles, 3-bay recessed glazed mezzanine behind wraparound balcony, mid-height row of 4 cut-in circular portholes, lower-SW ribbon below red stripe (1), and upper-SW ribbon above red stripe (1)."
+    },
+    {
+      "name": "West service box facade (Oosterdoksdoorgang quay, w03-262)",
+      "bearing": 262,
+      "photo": "artifacts/landmark-briefs/zuidelijk-ventilatiegebouw-ij-tunnel/w03-262.jpg",
+      "alongM": [7.8, 14.8],
+      "heightM": [5.5, 18.0],
+      "rows": [2, 1, 1, 1],
+      "columns": 4,
+      "symmetric": false,
+      "gables": 0,
+      "note": "2-bay recessed glazed mezzanine behind wraparound balcony, 1 mid-height cut-in circular porthole, wide lower ribbon below red stripe (1), and 2-bay upper ribbon above red stripe (1)."
+    },
+    {
+      "name": "East service box facade (Piet Heinkade, w04-82)",
+      "bearing": 82,
+      "photo": "artifacts/landmark-briefs/zuidelijk-ventilatiegebouw-ij-tunnel/w04-82.jpg",
+      "alongM": [7.8, 14.5],
+      "heightM": [8.4, 18.0],
+      "rows": [1],
+      "columns": 1,
+      "symmetric": false,
+      "gables": 0,
+      "note": "Single centered cut-in circular porthole in the cantilevered white horizontal-panelled box above the recessed dark brick plinth and covered NE corner alcove."
+    }
+  ]
+}

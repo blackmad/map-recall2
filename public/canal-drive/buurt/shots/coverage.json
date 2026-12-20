@@ -388,7 +388,7 @@
  },
  {
   "slug": "marineterrein",
-  "buildings": 9,
+  "buildings": 10,
   "kits": 0,
   "facts": 40,
   "origins": 14,
@@ -498,7 +498,7 @@
  },
  {
   "slug": "oostelijke-eilanden",
-  "buildings": 25,
+  "buildings": 26,
   "kits": 0,
   "facts": 67,
   "origins": 98,
@@ -531,7 +531,7 @@
  },
  {
   "slug": "oud-zuid",
-  "buildings": 116,
+  "buildings": 117,
   "kits": 0,
   "facts": 158,
   "origins": 286,
@@ -920,7 +920,7 @@
  },
  {
   "slug": "willemspark",
-  "buildings": 9,
+  "buildings": 10,
   "kits": 0,
   "facts": 8,
   "origins": 30,

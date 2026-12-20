@@ -12069,5 +12069,41 @@
    "bytes": 15812,
    "triangles": 676
   }
+ },
+ "zuidelijk-ventilatiegebouw-ij-tunnel": {
+  "sourceHash": "6e08cec446808a68",
+  "buildVersion": 2,
+  "bytes": 43052,
+  "triangles": 1732,
+  "lod2": {
+   "sourceHash": "6e08cec446808a68",
+   "buildVersion": 6,
+   "bytes": 14744,
+   "triangles": 631
+  }
+ },
+ "remise-koninginneweg": {
+  "sourceHash": "dcf2c180731df7e1",
+  "buildVersion": 2,
+  "bytes": 60284,
+  "triangles": 2604,
+  "lod2": {
+   "sourceHash": "dcf2c180731df7e1",
+   "buildVersion": 6,
+   "bytes": 9340,
+   "triangles": 293
+  }
+ },
+ "rechthuis-watergraafsmeer": {
+  "sourceHash": "d9a7292848c9fef1",
+  "buildVersion": 2,
+  "bytes": 53072,
+  "triangles": 2549,
+  "lod2": {
+   "sourceHash": "d9a7292848c9fef1",
+   "buildVersion": 6,
+   "bytes": 8500,
+   "triangles": 280
+  }
  }
 }

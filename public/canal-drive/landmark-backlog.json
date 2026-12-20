@@ -11640,7 +11640,8 @@
       "lng": 4.86817,
       "queueRank": 904,
       "origin": "Wikipedia buildings",
-      "status": "pending",
+      "status": "manual-model",
+      "modelId": "remise-koninginneweg",
       "pandIds": [
         "0363100012237162"
       ],
@@ -11663,7 +11664,7 @@
       "lng": 4.91158,
       "queueRank": 905,
       "origin": "Wikipedia buildings",
-      "status": "pending",
+      "status": "manual-model",
       "pandIds": [
         "0363100012101157"
       ],
@@ -12010,7 +12011,7 @@
       "lng": 4.92838,
       "queueRank": 920,
       "origin": "Wikipedia buildings",
-      "status": "pending",
+      "status": "done",
       "pandIds": [
         "0363100012152633"
       ],
@@ -12024,7 +12025,8 @@
       },
       "identity": "confirmed",
       "taskNote": "Identity confirmed against nl.wikipedia \"Rechthuis Watergraafsmeer\" and the BAG pand under its Wikidata point.",
-      "treatment": "review"
+      "treatment": "building",
+      "modelId": "rechthuis-watergraafsmeer"
     },
     {
       "id": "wiki-the-curve",

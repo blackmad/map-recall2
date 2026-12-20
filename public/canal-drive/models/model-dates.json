@@ -4621,6 +4621,16 @@
       "version": "6795b3bf5bdf1f4d",
       "dateSource": "asset-update"
     },
+    "herberg-zeeburg.lod1": {
+      "updatedAt": "2026-12-20T16:21:57.852Z",
+      "version": "e4d5368195a7ec14",
+      "dateSource": "asset-update"
+    },
+    "herberg-zeeburg.lod2": {
+      "updatedAt": "2026-12-20T16:21:57.858Z",
+      "version": "fd6c6ee17ab7f19c",
+      "dateSource": "asset-update"
+    },
     "herengracht-141-147": {
       "updatedAt": "2026-12-12T11:39:55.278Z",
       "version": "8a394f13bf0ecf78",
@@ -9261,6 +9271,16 @@
       "version": "0de81d4aa4332b6e",
       "dateSource": "asset-update"
     },
+    "onderstation-westerpark.lod1": {
+      "updatedAt": "2026-12-20T16:21:57.863Z",
+      "version": "0395dc462888304b",
+      "dateSource": "asset-update"
+    },
+    "onderstation-westerpark.lod2": {
+      "updatedAt": "2026-12-20T16:21:57.863Z",
+      "version": "074034bb186f8b97",
+      "dateSource": "asset-update"
+    },
     "ons-lieve-heer-op-solder": {
       "updatedAt": "2026-12-05T17:30:47.981Z",
       "version": "25a348bec1fd023e",
@@ -10441,6 +10461,11 @@
       "version": "d5f99b23d3d20e47",
       "dateSource": "asset-update"
     },
+    "rechthuis-watergraafsmeer": {
+      "updatedAt": "2026-12-20T19:09:17.942Z",
+      "version": "d9a7292848c9fef1",
+      "dateSource": "asset-update"
+    },
     "red-light-secrets": {
       "updatedAt": "2026-11-21T15:50:24.048Z",
       "version": "39f7ff7622fd2b92",
@@ -10531,9 +10556,24 @@
       "version": "21a619b2d9750317",
       "dateSource": "asset-update"
     },
+    "remise-koninginneweg": {
+      "updatedAt": "2026-12-20T19:09:17.909Z",
+      "version": "dcf2c180731df7e1",
+      "dateSource": "asset-update"
+    },
     "renaultgebouw": {
       "updatedAt": "2026-12-20T15:33:48.967Z",
       "version": "30bb5a919973ffae",
+      "dateSource": "asset-update"
+    },
+    "renaultgebouw.lod1": {
+      "updatedAt": "2026-12-20T16:21:57.866Z",
+      "version": "f8123f165176b265",
+      "dateSource": "asset-update"
+    },
+    "renaultgebouw.lod2": {
+      "updatedAt": "2026-12-20T16:21:57.866Z",
+      "version": "e6d615dbf02ed59d",
       "dateSource": "asset-update"
     },
     "republica": {
@@ -13929,6 +13969,11 @@
     "zonnehuis.lod2": {
       "updatedAt": "2026-12-13T22:09:16.271Z",
       "version": "a052c2d221135322",
+      "dateSource": "asset-update"
+    },
+    "zuidelijk-ventilatiegebouw-ij-tunnel": {
+      "updatedAt": "2026-12-20T19:09:17.863Z",
+      "version": "6e08cec446808a68",
       "dateSource": "asset-update"
     },
     "zuiderbad": {

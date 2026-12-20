@@ -340281,6 +340281,1241 @@
         "bytes": 15812,
         "triangles": 676
       }
+    },
+    "zuidelijk-ventilatiegebouw-ij-tunnel": {
+      "id": "zuidelijk-ventilatiegebouw-ij-tunnel",
+      "name": "Zuidelijk ventilatiegebouw IJ-tunnel",
+      "modelUrl": "./models/zuidelijk-ventilatiegebouw-ij-tunnel.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012101157"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.91157168,
+          52.37727246
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 18.1,
+        "widthMetres": 15.3
+      },
+      "surveyed": {
+        "anchor": [
+          4.91157168,
+          52.37727246
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG bbox centre [122612.563, 487817.451] RD of BAG pand 0363100012101157 (PDOK BAG / Gemeente Amsterdam, CC0) in native east/south metres above 3DBAG ground 0.767 m NAP (scripts/landmarks/zuidelijk-ventilatiegebouw-ij-tunnel-footprints.json). Twin flaring brutalist concrete ventilation towers (27.75 m), cantilevered white horizontal-panelled service box (18.30 m) with continuous red stripe and 10 cut-in circular portholes, wraparound W/S balcony with teal-green railing and recessed glazed mezzanine, and recessed dark brown brick plinth read from Gemeente Amsterdam panoramas recording_2025-06-17_09-10-34_01486 (N), recording_2025-06-16_08-26-12_00287 (E), TMX7316010203-001982_pano_0000_000021 (W), and TMX7316010203-001982_pano_0000_000020 (SW/S) (CC BY 4.0)."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 27.75,
+      "bagYear": 1973,
+      "materialOverrides": {
+        "white": "#e6e9e8",
+        "concrete": "#a5a298",
+        "stone": "#77746b",
+        "brick": "#664a40",
+        "red": "#bc3d36",
+        "copper": "#3f7370",
+        "frame": "#d9dcdb",
+        "glass": "#567282",
+        "slate": "#4b4e52",
+        "dark": "#363b3f"
+      },
+      "attribution": {
+        "title": "Zuidelijk ventilatiegebouw IJ-tunnel, Piet Heinkade 2 (1968, Enrico Hartsuyker / Dienst der Publieke Werken)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012101157",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on BAG 0363100012101157 footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): diagonally placed NW and SE flaring twin-shaft concrete ventilation towers with 7 formwork tiers and recessed exhaust crowns, cantilevered white horizontal-panelled central service box with continuous red stripe, 10 cut-in circular portholes, double service door and upper corner ribbon windows, recessed W/S glazed mezzanine behind wraparound concrete balcony and teal-green guardrail, and recessed dark brown brick plinth with NE alcove, entrance and S ventilation louvers; read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.91167707,
+              52.37731985
+            ],
+            [
+              4.91167161,
+              52.37734163
+            ],
+            [
+              4.91149096,
+              52.37732463
+            ],
+            [
+              4.91149012,
+              52.37732799
+            ],
+            [
+              4.91149004,
+              52.37732818
+            ],
+            [
+              4.91148995,
+              52.37732837
+            ],
+            [
+              4.91148982,
+              52.37732855
+            ],
+            [
+              4.91148967,
+              52.37732872
+            ],
+            [
+              4.91148949,
+              52.37732888
+            ],
+            [
+              4.91148929,
+              52.37732902
+            ],
+            [
+              4.91148906,
+              52.37732917
+            ],
+            [
+              4.91148883,
+              52.37732929
+            ],
+            [
+              4.91148858,
+              52.3773294
+            ],
+            [
+              4.91148831,
+              52.3773295
+            ],
+            [
+              4.91148803,
+              52.37732958
+            ],
+            [
+              4.91148775,
+              52.37732964
+            ],
+            [
+              4.91148643,
+              52.37732965
+            ],
+            [
+              4.91144123,
+              52.37732541
+            ],
+            [
+              4.9114396,
+              52.37732524
+            ],
+            [
+              4.91143855,
+              52.3773242
+            ],
+            [
+              4.91143835,
+              52.37732376
+            ],
+            [
+              4.91143831,
+              52.37732324
+            ],
+            [
+              4.91143888,
+              52.377321
+            ],
+            [
+              4.91144548,
+              52.37729472
+            ],
+            [
+              4.91144554,
+              52.37729443
+            ],
+            [
+              4.91144566,
+              52.37729414
+            ],
+            [
+              4.91144588,
+              52.37729384
+            ],
+            [
+              4.91144617,
+              52.37729357
+            ],
+            [
+              4.91144654,
+              52.37729333
+            ],
+            [
+              4.91144695,
+              52.37729313
+            ],
+            [
+              4.91144742,
+              52.37729297
+            ],
+            [
+              4.91144791,
+              52.37729286
+            ],
+            [
+              4.91144841,
+              52.3772928
+            ],
+            [
+              4.91144888,
+              52.37729278
+            ],
+            [
+              4.91144957,
+              52.37729284
+            ],
+            [
+              4.91145112,
+              52.37728666
+            ],
+            [
+              4.91145041,
+              52.37728659
+            ],
+            [
+              4.91145,
+              52.3772865
+            ],
+            [
+              4.91144959,
+              52.37728637
+            ],
+            [
+              4.91144921,
+              52.3772862
+            ],
+            [
+              4.91144886,
+              52.37728599
+            ],
+            [
+              4.91144857,
+              52.37728575
+            ],
+            [
+              4.91144834,
+              52.37728548
+            ],
+            [
+              4.91144816,
+              52.37728521
+            ],
+            [
+              4.91144807,
+              52.37728493
+            ],
+            [
+              4.91144804,
+              52.37728465
+            ],
+            [
+              4.91144807,
+              52.37728438
+            ],
+            [
+              4.9114552,
+              52.37725607
+            ],
+            [
+              4.91145544,
+              52.37725585
+            ],
+            [
+              4.91145572,
+              52.37725566
+            ],
+            [
+              4.91145602,
+              52.37725548
+            ],
+            [
+              4.91145634,
+              52.37725531
+            ],
+            [
+              4.91145667,
+              52.37725517
+            ],
+            [
+              4.91145701,
+              52.37725505
+            ],
+            [
+              4.91145736,
+              52.37725494
+            ],
+            [
+              4.91145773,
+              52.37725486
+            ],
+            [
+              4.91145874,
+              52.37725495
+            ],
+            [
+              4.91146305,
+              52.37723882
+            ],
+            [
+              4.91146549,
+              52.3772295
+            ],
+            [
+              4.91146776,
+              52.37722063
+            ],
+            [
+              4.91147206,
+              52.37720329
+            ],
+            [
+              4.91162377,
+              52.37721756
+            ],
+            [
+              4.911621,
+              52.37722897
+            ],
+            [
+              4.91165121,
+              52.3772317
+            ],
+            [
+              4.91165229,
+              52.37722748
+            ],
+            [
+              4.91165259,
+              52.37722702
+            ],
+            [
+              4.91165263,
+              52.37722674
+            ],
+            [
+              4.91165287,
+              52.37722661
+            ],
+            [
+              4.91165311,
+              52.37722649
+            ],
+            [
+              4.91165337,
+              52.37722639
+            ],
+            [
+              4.91165365,
+              52.3772263
+            ],
+            [
+              4.91165393,
+              52.37722622
+            ],
+            [
+              4.91165424,
+              52.37722615
+            ],
+            [
+              4.91165456,
+              52.3772261
+            ],
+            [
+              4.91165487,
+              52.37722606
+            ],
+            [
+              4.91165521,
+              52.37722604
+            ],
+            [
+              4.91165553,
+              52.37722604
+            ],
+            [
+              4.91167841,
+              52.37722821
+            ],
+            [
+              4.9117016,
+              52.37723039
+            ],
+            [
+              4.91170189,
+              52.3772304
+            ],
+            [
+              4.91170217,
+              52.37723042
+            ],
+            [
+              4.91170245,
+              52.37723046
+            ],
+            [
+              4.91170273,
+              52.3772305
+            ],
+            [
+              4.91170299,
+              52.37723057
+            ],
+            [
+              4.91170324,
+              52.37723065
+            ],
+            [
+              4.91170349,
+              52.37723074
+            ],
+            [
+              4.91170373,
+              52.37723085
+            ],
+            [
+              4.91170393,
+              52.37723097
+            ],
+            [
+              4.91170413,
+              52.37723109
+            ],
+            [
+              4.91170431,
+              52.37723123
+            ],
+            [
+              4.91170447,
+              52.37723137
+            ],
+            [
+              4.9117046,
+              52.37723153
+            ],
+            [
+              4.91170471,
+              52.37723168
+            ],
+            [
+              4.9117048,
+              52.37723185
+            ],
+            [
+              4.91170487,
+              52.37723201
+            ],
+            [
+              4.91170492,
+              52.37723218
+            ],
+            [
+              4.91170493,
+              52.37723236
+            ],
+            [
+              4.91170493,
+              52.37723253
+            ],
+            [
+              4.91170489,
+              52.3772327
+            ],
+            [
+              4.91169784,
+              52.37726079
+            ],
+            [
+              4.91169778,
+              52.37726095
+            ],
+            [
+              4.9116977,
+              52.37726111
+            ],
+            [
+              4.91169761,
+              52.37726127
+            ],
+            [
+              4.91169749,
+              52.37726143
+            ],
+            [
+              4.91169735,
+              52.37726157
+            ],
+            [
+              4.91169718,
+              52.3772617
+            ],
+            [
+              4.911697,
+              52.37726184
+            ],
+            [
+              4.91169681,
+              52.37726195
+            ],
+            [
+              4.91169661,
+              52.37726206
+            ],
+            [
+              4.91169637,
+              52.37726216
+            ],
+            [
+              4.91169613,
+              52.37726224
+            ],
+            [
+              4.91169587,
+              52.37726231
+            ],
+            [
+              4.91169559,
+              52.37726237
+            ],
+            [
+              4.91169531,
+              52.37726242
+            ],
+            [
+              4.91169502,
+              52.37726245
+            ],
+            [
+              4.91169474,
+              52.37726246
+            ],
+            [
+              4.91169444,
+              52.37726246
+            ],
+            [
+              4.91169415,
+              52.37726244
+            ],
+            [
+              4.91169157,
+              52.37726219
+            ],
+            [
+              4.91169002,
+              52.37726833
+            ],
+            [
+              4.91169261,
+              52.37726857
+            ],
+            [
+              4.91169289,
+              52.37726861
+            ],
+            [
+              4.91169316,
+              52.37726865
+            ],
+            [
+              4.91169342,
+              52.37726872
+            ],
+            [
+              4.91169368,
+              52.37726879
+            ],
+            [
+              4.91169392,
+              52.37726888
+            ],
+            [
+              4.91169415,
+              52.37726899
+            ],
+            [
+              4.91169436,
+              52.3772691
+            ],
+            [
+              4.91169456,
+              52.37726923
+            ],
+            [
+              4.91169474,
+              52.37726936
+            ],
+            [
+              4.9116949,
+              52.37726951
+            ],
+            [
+              4.91169503,
+              52.37726966
+            ],
+            [
+              4.91169514,
+              52.37726981
+            ],
+            [
+              4.91169523,
+              52.37726997
+            ],
+            [
+              4.9116953,
+              52.37727015
+            ],
+            [
+              4.91169534,
+              52.37727032
+            ],
+            [
+              4.91169536,
+              52.37727049
+            ],
+            [
+              4.91169535,
+              52.37727066
+            ],
+            [
+              4.91169532,
+              52.37727083
+            ],
+            [
+              4.9116882,
+              52.37729916
+            ],
+            [
+              4.91168814,
+              52.37729933
+            ],
+            [
+              4.91168807,
+              52.37729949
+            ],
+            [
+              4.91168798,
+              52.37729965
+            ],
+            [
+              4.91168784,
+              52.37729981
+            ],
+            [
+              4.9116877,
+              52.37729995
+            ],
+            [
+              4.91168753,
+              52.3773001
+            ],
+            [
+              4.91168736,
+              52.37730022
+            ],
+            [
+              4.91168715,
+              52.37730035
+            ],
+            [
+              4.91168693,
+              52.37730045
+            ],
+            [
+              4.91168669,
+              52.37730055
+            ],
+            [
+              4.91168644,
+              52.37730063
+            ],
+            [
+              4.91168619,
+              52.3773007
+            ],
+            [
+              4.91168591,
+              52.37730076
+            ],
+            [
+              4.91168565,
+              52.3773008
+            ],
+            [
+              4.91168537,
+              52.37730083
+            ],
+            [
+              4.91168507,
+              52.37730083
+            ],
+            [
+              4.91168479,
+              52.37730083
+            ],
+            [
+              4.91168451,
+              52.37730081
+            ],
+            [
+              4.91168192,
+              52.37730057
+            ],
+            [
+              4.91167707,
+              52.37731985
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -10.177221298217773,
+          0,
+          -7.7190842628479
+        ],
+        "max": [
+          10.177576065063477,
+          27.75,
+          7.7201313972473145
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.91157168,
+          52.37727246
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 20.35479736328125,
+        "heightMetres": 27.75,
+        "depthMetres": 15.439215660095215,
+        "depthCoverage": 1.0090990627513212
+      },
+      "triangles": 9032,
+      "bytes": 135744,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "6e08cec446808a68",
+        "buildVersion": 2,
+        "bytes": 43052,
+        "triangles": 1732
+      },
+      "lod2": {
+        "sourceHash": "6e08cec446808a68",
+        "buildVersion": 6,
+        "bytes": 14744,
+        "triangles": 631
+      }
+    },
+    "remise-koninginneweg": {
+      "id": "remise-koninginneweg",
+      "name": "Remise Koninginneweg",
+      "modelUrl": "./models/remise-koninginneweg.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012237162"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.86819201,
+          52.35484636
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 43.5,
+        "widthMetres": 19.7
+      },
+      "surveyed": {
+        "anchor": [
+          4.86819201,
+          52.35484636
+        ],
+        "northOffsetDegrees": 0,
+        "source": "Vertex average of BAG 0363100012237162 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above 3DBAG ground 0.204 m NAP (scripts/landmarks/remise-koninginneweg-footprints.json). Neo-Renaissance former horse-tram depot (built 1893 by A.L. van Gendt, extended 1903, dakruiter reconstructed 2019, Rijksmonument 505644) with symmetric 4-step front trapgevel, stone balustrade parapet and central obelisk pediment, yellow-and-red checkerboard frieze, three semicircular relieving arches with sculpted tympanum reliefs, reconstructed SW rooftop dakruiter cupola and spire, 1903 SW balcony extension, 42.9 m Emmastraat stable hall with glazed carriage bays, skylights and white louvered rooftop plant box, from Gemeente Amsterdam panoramas (2025-07-30, 2024-11-12, CC BY 4.0) and 3DBAG LoD2.2 (CC BY 4.0)."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18.4,
+      "bagYear": 1893,
+      "materialOverrides": {
+        "brick": "#70564c",
+        "red": "#864d42",
+        "ochre": "#d4b876",
+        "stone": "#cbc3b2",
+        "concrete": "#9c9b95",
+        "frame": "#e6e2d4",
+        "white": "#eeece4",
+        "dark": "#2c2e30",
+        "slate": "#45484c",
+        "bronze": "#54524e",
+        "glass": "#6e8590",
+        "glassShop": "#4a5a62",
+        "voidLining": "#3b3735"
+      },
+      "attribution": {
+        "title": "Remise Koninginneweg, Koninginneweg 29-31 (1893, A.L. van Gendt, Rijksmonument 505644)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012237162",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on BAG 0363100012237162 footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0) and facade proportions from Gemeente Amsterdam panoramas (CC BY 4.0) and Rijksmonumentenregister 505644 (CC0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.86840932,
+              52.35484324
+            ],
+            [
+              4.86838533,
+              52.35487358
+            ],
+            [
+              4.8682552,
+              52.3550382
+            ],
+            [
+              4.8681294,
+              52.3550026
+            ],
+            [
+              4.86812655,
+              52.355006
+            ],
+            [
+              4.86804272,
+              52.35498033
+            ],
+            [
+              4.86804175,
+              52.35498116
+            ],
+            [
+              4.868036,
+              52.35497955
+            ],
+            [
+              4.86805998,
+              52.35494921
+            ],
+            [
+              4.86804547,
+              52.35494488
+            ],
+            [
+              4.86804462,
+              52.35494594
+            ],
+            [
+              4.86803774,
+              52.35494389
+            ],
+            [
+              4.86804036,
+              52.35494059
+            ],
+            [
+              4.8680409,
+              52.35493992
+            ],
+            [
+              4.86804249,
+              52.3549404
+            ],
+            [
+              4.86805851,
+              52.35492025
+            ],
+            [
+              4.86804049,
+              52.35491489
+            ],
+            [
+              4.86806151,
+              52.35488813
+            ],
+            [
+              4.86820791,
+              52.35470208
+            ],
+            [
+              4.86820208,
+              52.35470038
+            ],
+            [
+              4.86820396,
+              52.35469784
+            ],
+            [
+              4.86820503,
+              52.35469814
+            ],
+            [
+              4.86821747,
+              52.35468219
+            ],
+            [
+              4.86827056,
+              52.35461346
+            ],
+            [
+              4.86828112,
+              52.35461666
+            ],
+            [
+              4.86852345,
+              52.35468915
+            ],
+            [
+              4.86852966,
+              52.354691
+            ],
+            [
+              4.86852601,
+              52.35469561
+            ],
+            [
+              4.86850267,
+              52.35472514
+            ],
+            [
+              4.86840932,
+              52.35484324
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -10.710369110107422,
+          -1.9073486612342094e-7,
+          -21.548919677734375
+        ],
+        "max": [
+          23.099164962768555,
+          18.375,
+          26.049074172973633
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.86819201,
+          52.35484636
+        ],
+        "altitudeMetres": -1.9073486612342094e-7,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 47.59799385070801,
+        "heightMetres": 18.375000190734866,
+        "depthMetres": 33.80953407287598,
+        "depthCoverage": 1.7162200036992883
+      },
+      "triangles": 14686,
+      "bytes": 196908,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "dcf2c180731df7e1",
+        "buildVersion": 2,
+        "bytes": 60284,
+        "triangles": 2604
+      },
+      "lod2": {
+        "sourceHash": "dcf2c180731df7e1",
+        "buildVersion": 6,
+        "bytes": 9340,
+        "triangles": 293
+      }
+    },
+    "rechthuis-watergraafsmeer": {
+      "id": "rechthuis-watergraafsmeer",
+      "name": "Rechthuis Watergraafsmeer",
+      "modelUrl": "./models/rechthuis-watergraafsmeer.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012152633"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.92848319,
+          52.35488527
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 38.2,
+        "widthMetres": 36.1
+      },
+      "surveyed": {
+        "anchor": [
+          4.92848319,
+          52.35488527
+        ],
+        "northOffsetDegrees": 0,
+        "source": "Vertex average of BAG 0363100012152633 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above 3DBAG ground -1.405 m NAP (scripts/landmarks/rechthuis-watergraafsmeer-footprints.json). 1777 Rechthuis Watergraafsmeer (Rijksmonument 6776: dark charcoal-brick facades, rusticated corner pilasters, bracketed white modillion cornice, NE Tuscan-column entrance portico with wrought-iron balcony, grand upper surround & relief garlands, clock pediment, NW 7-bay cartouche pediment with gable stone & twin dormers, hipped slate roof, open octagonal cupola/bell-turret koepeltorentje & twin verdigris-copper-capped brick chimneys) plus attached 1-storey TRIB3 link and 1911 SE wing (Middenweg 6-10: rough natural-stone segmental-arch shopfronts, twin 2-storey white polygonal bay windows erkers & 3rd-floor iron-railed balconies) measured from Gemeente Amsterdam panoramas recording_2025-06-20_08-09-45_02517 (2025-06-20), recording_2024-09-16_12-05-31_01324 (2024-09-16), recording_2025-06-20_08-09-45_02655 (2025-06-20), recording_2024-10-02_12-17-27_01393 (2024-10-02), and recording_2025-06-19_10-17-35_01042/_01043 (2025-06-19, CC BY 4.0) and 3DBAG LoD2.2 (CC BY 4.0)."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18.2,
+      "bagYear": 1777,
+      "galleryView": {
+        "theta": 2.9,
+        "phi": 1.05
+      },
+      "materialOverrides": {
+        "greyBrick": "#3c4144",
+        "ochre": "#eceae2",
+        "frame": "#f2f1ea",
+        "stone": "#a4a39b",
+        "concrete": "#dddcd5",
+        "slate": "#4e5358",
+        "glass": "#637c8e",
+        "brick": "#825b4d",
+        "copper": "#6e9185",
+        "bronze": "#2d3033",
+        "gold": "#cfa952"
+      },
+      "attribution": {
+        "title": "Rechthuis Watergraafsmeer, Middenweg 4 / Ringdijk (1777, Rijksmonument 6776, with 1911 SE wing)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012152633",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on BAG 0363100012152633 footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0) and facade proportions from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.92865359,
+              52.35484963
+            ],
+            [
+              4.92863875,
+              52.35485129
+            ],
+            [
+              4.92857001,
+              52.35489699
+            ],
+            [
+              4.92857483,
+              52.35489961
+            ],
+            [
+              4.92852397,
+              52.35493617
+            ],
+            [
+              4.92852495,
+              52.35493671
+            ],
+            [
+              4.92851372,
+              52.3549446
+            ],
+            [
+              4.92851567,
+              52.35494571
+            ],
+            [
+              4.92851111,
+              52.35494888
+            ],
+            [
+              4.92850908,
+              52.35494788
+            ],
+            [
+              4.92849001,
+              52.35496142
+            ],
+            [
+              4.92849171,
+              52.35496243
+            ],
+            [
+              4.92848685,
+              52.35496584
+            ],
+            [
+              4.92848496,
+              52.35496494
+            ],
+            [
+              4.92847359,
+              52.35497297
+            ],
+            [
+              4.92847267,
+              52.35497245
+            ],
+            [
+              4.92842823,
+              52.35500306
+            ],
+            [
+              4.92842867,
+              52.35500329
+            ],
+            [
+              4.92842193,
+              52.35500803
+            ],
+            [
+              4.92834245,
+              52.35496778
+            ],
+            [
+              4.92834165,
+              52.35496839
+            ],
+            [
+              4.92825496,
+              52.35492437
+            ],
+            [
+              4.92825569,
+              52.35492379
+            ],
+            [
+              4.92818418,
+              52.35488748
+            ],
+            [
+              4.9281836,
+              52.3548879
+            ],
+            [
+              4.92817805,
+              52.3548853
+            ],
+            [
+              4.92830417,
+              52.35479428
+            ],
+            [
+              4.92833015,
+              52.35477573
+            ],
+            [
+              4.92838803,
+              52.35480461
+            ],
+            [
+              4.92844453,
+              52.35476664
+            ],
+            [
+              4.92843532,
+              52.3547617
+            ],
+            [
+              4.92849413,
+              52.35472302
+            ],
+            [
+              4.92855293,
+              52.35468434
+            ],
+            [
+              4.9287394,
+              52.35478439
+            ],
+            [
+              4.92872365,
+              52.35479486
+            ],
+            [
+              4.92872208,
+              52.35480431
+            ],
+            [
+              4.92870742,
+              52.35481401
+            ],
+            [
+              4.92869265,
+              52.35481546
+            ],
+            [
+              4.92866979,
+              52.35483067
+            ],
+            [
+              4.92866826,
+              52.35483994
+            ],
+            [
+              4.92865359,
+              52.35484963
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -21.166181564331055,
+          -1,
+          -14.108585357666016
+        ],
+        "max": [
+          17.68667221069336,
+          18.219999313354492,
+          22.386999130249023
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.92848319,
+          52.35488527
+        ],
+        "altitudeMetres": -1,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 38.852853775024414,
+        "heightMetres": 19.219999313354492,
+        "depthMetres": 36.49558448791504,
+        "depthCoverage": 1.0109580190558183
+      },
+      "triangles": 13096,
+      "bytes": 163700,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "d9a7292848c9fef1",
+        "buildVersion": 2,
+        "bytes": 53072,
+        "triangles": 2549
+      },
+      "lod2": {
+        "sourceHash": "d9a7292848c9fef1",
+        "buildVersion": 6,
+        "bytes": 8500,
+        "triangles": 280
+      }
     }
   }
 }

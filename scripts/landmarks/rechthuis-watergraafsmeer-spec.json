@@ -1,0 +1,6 @@
+{
+  "partyWallBearings": [139, 230],
+  "partyWallEvidence": "SE (139 deg, 16.89 m): full-height party wall of the 1911 SE wing (Middenweg 6-10) abutting BAG 0363100012161043 (18.95 m). SW (230 deg, 13.27 m): party wall of the 1777 Rechthuis SW flank abutting BAG 0363100012167192 (9.70 m, Ringdijk 3).",
+  "belowGroundMetres": -1.05,
+  "belowGroundEvidence": "Watergraafsmeer polder-dike relief drops from -1.530 m NAP (N corner on Middenweg) to -2.494 m NAP (W corner at Ringdijk 3) and -2.971 m NAP (SW corner); solid -1.0..0.0 m foundation skirt seals the dike-foot slope while signaturePlacement.ts preserves the surveyed y = 0 datum."
+}

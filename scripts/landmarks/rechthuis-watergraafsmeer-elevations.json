@@ -1,0 +1,30 @@
+{
+  "id": "rechthuis-watergraafsmeer",
+  "countedBy": "counted from Gemeente Amsterdam panoramas recording_2025-06-20_08-09-45_02517 (w01-50 NE Middenweg front), recording_2025-06-20_08-09-45_02655 & recording_2024-10-02_12-17-27_01393 (w02-321 NW Ringdijk front), and recording_2025-06-19_10-17-35_01042 (1911 SE wing Middenweg 6-10)",
+  "facades": [
+    {
+      "name": "Rechthuis NE Middenweg front (1777)",
+      "bearing": 49,
+      "photo": "artifacts/landmark-briefs/rechthuis-watergraafsmeer/w01-50.jpg",
+      "alongM": [17.0, 33.4],
+      "heightM": [0.2, 8.8],
+      "rows": [5, 5],
+      "columns": 5,
+      "symmetric": true,
+      "gables": 0,
+      "note": "5 symmetric bays across the 1777 Rechthuis NE front: 2 left 12-pane/24-pane sash windows, central projecting risalit with Tuscan-column entrance portico + balcony + grand moulded upper surround, and 2 right 12-pane/24-pane sash windows; crowned by triangular clock pediment beneath hipped roof."
+    },
+    {
+      "name": "Rechthuis NW Ringdijk front (1777)",
+      "bearing": 321,
+      "photo": "artifacts/landmark-briefs/rechthuis-watergraafsmeer/w02-321.jpg",
+      "alongM": [1.8, 23.3],
+      "heightM": [0.6, 8.8],
+      "rows": [7, 7],
+      "columns": 7,
+      "symmetric": true,
+      "gables": 0,
+      "note": "7 symmetric bays (2 + 3-bay central risalit + 2): 6 ground-floor 12-pane sash windows + recessed doorway in bay 5; 7 upper-floor tall 24-pane sash windows; crowned by triangular cartouche pediment and flanked by 2 roof dormers."
+    }
+  ]
+}
