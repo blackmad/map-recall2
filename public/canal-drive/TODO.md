@@ -64,13 +64,13 @@ Free for Antigravity:
    - **Amstel** Julianapassage (4.91753,52.34650): footpaths 422954807, 398813090, 398813089 cleared in #513 (integrated 2026-12-20; `0.0 m` blocked).
    - **Cruquiuskade / Zeeburgerpad** (4.93257,52.36749): 124840798, 115708744, 115708745, 501057682 cleared in #513 (integrated 2026-12-20; `0.0 m` blocked).
    - **Changiweg** (4.84440,52.38881): 739567704, 122394040, 1448199666, 739569481, 492623148 cleared in #519 (integrated 2026-12-20; `0 of 9` blocked, including Kranenbergpad busways, Europaboulevard, Carrascoplein 437363914, and slip 48748729).
-   - **Overschiestraat** (4.84099,52.34335): 7381205 (1.5), 224504154 (3.5), 93467504 (0.5), and the A10's own lanes above it (6 ways, 4 to 11).
-   - **Saskia van Uijlenburgkade** (4.84305,52.35632): 7382879 and 738608552 (0.5 each), cycle paths 667342070 (2), 129929534 (1).
+   - **Overschiestraat** (4.84099,52.34335): 7381205, 224504154, 93467504 cleared in #528 (integrated 2026-12-20); the A10's own lanes above it (6 ways, 4 to 11) remain.
+   - **Saskia van Uijlenburgkade** (4.84305,52.35632): 7382879, 738608552, and cycle paths 667342070, 129929534 cleared in #528 (integrated 2026-12-20).
    - **Centraal busway** 143073718 (4.90370,52.37776; 41): a 4.9 m hump. Its floor needs a wall, and a wall needs a photo first.
-   - Others over 5 m: 1066645308 (4.94796,52.31077), 737950168 (4.93347,52.37082), 392182805 (4.97387,52.34345), 677481964 and 677481966
-     (4.86885,52.32926), 408640599 (4.93680,52.40548; it really climbs), Transformatorweg 35400278 (4.86482,52.39269), 404740726 (4.87374,52.42178),
+   - Others over 5 m: Bijlmer 1066645308, Zeeburgerdijk 737950168, 392182805, Transformatorweg 35400278, and Ringweg-Noord 404740726 cleared in #528 (integrated 2026-12-20). Still open: 677481964 and 677481966
+     (4.86885,52.32926), 408640599 (4.93680,52.40548; it really climbs),
      Tussen de Bogen 165287170 (the path runs through the arches), motorway slips 7047888 and 761458301 (4.928,52.332).
-   - Still from the 2026-12-19 station sweep, not looked into: Centraal west, Noord service road, Gein floating slab, Isolatorweg 909763528.
+   - Still from the 2026-12-19 station sweep, not looked into: Centraal west, Noord service road, Gein floating slab. (Isolatorweg 909763528 cleared in #528, integrated 2026-12-20.)
    **Commands.** `node --import tsx scripts/own-ground/check-under-decks.ts --ways=<id,id> --out=<file>` tests named streets; without `--ways`, the whole
    city (`--shard=0/3` and so on to split it). `npm run check:under-rail -- --where` gives the metres along each lowered street, `npm run check:viaducts`
    tests every recorded bridge.
