@@ -1,5 +1,5 @@
 {
-  "toolchain": "bcda963cb73024c0682e0f772d785227c661caeaf25fce6dcbe9862d7d3f17d2",
+  "toolchain": "389166f8cb980819e3f310dfcef659e4e4305914fc9f286148107b1199de2ec3",
   "models": {
     "abn-amro-hoofdkantoor": "7c4d295be5942aea3f67bb7e27173678ee012e79581cd7a1435885812e58482d",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -728,6 +728,7 @@
     "rasphuispoort": "45ed8cc9d831efd6ec0b0b7f887cb6b1bf247a753b1a038851caa64b57c34ba6",
     "reade-overtoom-283": "065d41e513246e4baefaa5312615a96b80c1a8b72b2a62d4704aeb4ac9676494",
     "rechtbank-amsterdam": "42215d3cbdccdad1796ab5c80476f05619f6a73b60ad91838c7dd79c46505894",
+    "rechthuis-watergraafsmeer": "b150f0a04454c9376792742e5e5305ef74fa2dd0e26a25b9b84f66985587a276",
     "red-light-secrets": "194f29956d3a9f20cab05203aafa78fb479ed268c0d8f1e5c2fa15df0ffc28e6",
     "reinwardt-academie": "cb8730bb9f3164149e417c55685735502e10d89774cc065a187ee058da6ba22c",
     "rem-eiland": "6999f72e1d775e604e3104f3a539ba9ea45fa31310aade1e032718acc4702aab",

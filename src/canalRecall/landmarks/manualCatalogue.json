@@ -296635,5 +296635,227 @@
         ]
       ]
     }
+  },
+  {
+    "id": "rechthuis-watergraafsmeer",
+    "name": "Rechthuis Watergraafsmeer",
+    "modelUrl": "./models/rechthuis-watergraafsmeer.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012152633"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.92848319,
+        52.35488527
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 38.2,
+      "widthMetres": 36.1
+    },
+    "surveyed": {
+      "anchor": [
+        4.92848319,
+        52.35488527
+      ],
+      "northOffsetDegrees": 0,
+      "source": "Vertex average of BAG 0363100012152633 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above 3DBAG ground -1.405 m NAP (scripts/landmarks/rechthuis-watergraafsmeer-footprints.json). 1777 Rechthuis Watergraafsmeer (Rijksmonument 6776: dark charcoal-brick facades, rusticated corner pilasters, bracketed white modillion cornice, NE Tuscan-column entrance portico with wrought-iron balcony, grand upper surround & relief garlands, clock pediment, NW 7-bay cartouche pediment with gable stone & twin dormers, hipped slate roof, open octagonal cupola/bell-turret koepeltorentje & twin verdigris-copper-capped brick chimneys) plus attached 1-storey TRIB3 link and 1911 SE wing (Middenweg 6-10: rough natural-stone segmental-arch shopfronts, twin 2-storey white polygonal bay windows erkers & 3rd-floor iron-railed balconies) measured from Gemeente Amsterdam panoramas recording_2025-06-20_08-09-45_02517 (2025-06-20), recording_2024-09-16_12-05-31_01324 (2024-09-16), recording_2025-06-20_08-09-45_02655 (2025-06-20), recording_2024-10-02_12-17-27_01393 (2024-10-02), and recording_2025-06-19_10-17-35_01042/_01043 (2025-06-19, CC BY 4.0) and 3DBAG LoD2.2 (CC BY 4.0)."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 18.2,
+    "bagYear": 1777,
+    "materialOverrides": {
+      "greyBrick": "#3c4144",
+      "ochre": "#eceae2",
+      "frame": "#f2f1ea",
+      "stone": "#a4a39b",
+      "concrete": "#dddcd5",
+      "slate": "#4e5358",
+      "glass": "#637c8e",
+      "brick": "#825b4d",
+      "copper": "#6e9185",
+      "bronze": "#2d3033",
+      "gold": "#cfa952"
+    },
+    "attribution": {
+      "title": "Rechthuis Watergraafsmeer, Middenweg 4 / Ringdijk (1777, Rijksmonument 6776, with 1911 SE wing)",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012152633",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on BAG 0363100012152633 footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0) and facade proportions from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.92865359,
+            52.35484963
+          ],
+          [
+            4.92863875,
+            52.35485129
+          ],
+          [
+            4.92857001,
+            52.35489699
+          ],
+          [
+            4.92857483,
+            52.35489961
+          ],
+          [
+            4.92852397,
+            52.35493617
+          ],
+          [
+            4.92852495,
+            52.35493671
+          ],
+          [
+            4.92851372,
+            52.3549446
+          ],
+          [
+            4.92851567,
+            52.35494571
+          ],
+          [
+            4.92851111,
+            52.35494888
+          ],
+          [
+            4.92850908,
+            52.35494788
+          ],
+          [
+            4.92849001,
+            52.35496142
+          ],
+          [
+            4.92849171,
+            52.35496243
+          ],
+          [
+            4.92848685,
+            52.35496584
+          ],
+          [
+            4.92848496,
+            52.35496494
+          ],
+          [
+            4.92847359,
+            52.35497297
+          ],
+          [
+            4.92847267,
+            52.35497245
+          ],
+          [
+            4.92842823,
+            52.35500306
+          ],
+          [
+            4.92842867,
+            52.35500329
+          ],
+          [
+            4.92842193,
+            52.35500803
+          ],
+          [
+            4.92834245,
+            52.35496778
+          ],
+          [
+            4.92834165,
+            52.35496839
+          ],
+          [
+            4.92825496,
+            52.35492437
+          ],
+          [
+            4.92825569,
+            52.35492379
+          ],
+          [
+            4.92818418,
+            52.35488748
+          ],
+          [
+            4.9281836,
+            52.3548879
+          ],
+          [
+            4.92817805,
+            52.3548853
+          ],
+          [
+            4.92830417,
+            52.35479428
+          ],
+          [
+            4.92833015,
+            52.35477573
+          ],
+          [
+            4.92838803,
+            52.35480461
+          ],
+          [
+            4.92844453,
+            52.35476664
+          ],
+          [
+            4.92843532,
+            52.3547617
+          ],
+          [
+            4.92849413,
+            52.35472302
+          ],
+          [
+            4.92855293,
+            52.35468434
+          ],
+          [
+            4.9287394,
+            52.35478439
+          ],
+          [
+            4.92872365,
+            52.35479486
+          ],
+          [
+            4.92872208,
+            52.35480431
+          ],
+          [
+            4.92870742,
+            52.35481401
+          ],
+          [
+            4.92869265,
+            52.35481546
+          ],
+          [
+            4.92866979,
+            52.35483067
+          ],
+          [
+            4.92866826,
+            52.35483994
+          ],
+          [
+            4.92865359,
+            52.35484963
+          ]
+        ]
+      ]
+    }
   }
 ]
