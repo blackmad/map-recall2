@@ -2849,6 +2849,30 @@
       "northOffsetDegrees": 158,
       "source": "Current PDOK BAG individual building contours with named street frontage orientation; precise native metre geometry preserves courtyards and neighbors."
     },
+    "galleryView": {
+      "theta": 0.0,
+      "phi": 1.25
+    },
+    "partyWallBearings": [
+      89,
+      268,
+      269,
+      270
+    ],
+    "partyWallNote": "Model-local bearings: 268-269 deg (west flank, +X) abuts Rozengracht 133 / PESCA (BAG 0363100012175002); 89 deg (east flank, -X) abuts Rozengracht 115 / Dijkman (BAG 0363100012175000) and rear neighbors (BAG 0363100012174998). Only the Rozengracht street front and the recessed rear courtyard elevation are exposed.",
+    "materialOverrides": {
+      "brick": "#6d4237",
+      "stone": "#c2b69d",
+      "white": "#e8e3d6",
+      "red": "#b82924",
+      "dark": "#2c2e30",
+      "frame": "#7a807e",
+      "glass": "#4b646f",
+      "bronze": "#5e574e",
+      "slate": "#454b52",
+      "concrete": "#9fa8ad",
+      "gold": "#c49e46"
+    },
     "attribution": {
       "title": "Boom Chicago / Rozentheater",
       "author": "Map Recall",
