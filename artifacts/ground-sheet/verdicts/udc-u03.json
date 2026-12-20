@@ -1,0 +1,18 @@
+{
+ "pair": "udc-u03",
+ "sheet": "artifacts/ground-sheet/under-decks-city-blind",
+ "n": 2,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the street and cycle paths run level through the underpass in 1 (though the decks are missing); in 2 they heave up over humps and ridges",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "99a7581c0a3f0d3375abb943364c38307b5705dc",
+   "after": "e6e7a6eb44f00ac2f9efaeaa15f4d1f13482fb6e"
+  }
+ ],
+ "answer": "blind review 2026-12-20, nine under-deck places"
+}

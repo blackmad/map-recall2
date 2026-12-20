@@ -112,6 +112,26 @@ test('unsignalised junction (guessed paint on): the side arms give way with teet
   assert.ok(centre.length > 0 && centre.every(c => Math.abs(c[1]) > 4 + CENTRE_CUT_M - 0.5), 'no centre dash at the junction');
 });
 
+test('a one-way arm merging into a road gives way up to that road\'s lane, not across it (Oostertoegang)', () => {
+  // Both run north on one 8 m carriageway: the arm 3 m right of the through road, joining it at y = -5.
+  const ways = prepareWays([
+    { id: 1, tags: { highway: 'secondary', oneway: 'yes' }, g: [[0, -50], [0, 50]] },
+    { id: 2, tags: { highway: 'unclassified', oneway: 'yes' }, g: [[3, -40], [3, -20], [0, -5]] },
+  ], p => p as Vec2);
+  const { paint, stats } = build([{ p: [3, -24], kind: 'giveWay', signalised: false, dir: 1 }], ways);
+  assert.equal(stats.giveWays, 1);
+  const x = centroids(paint).map(c => c[0]);
+  assert.ok(Math.min(...x) > 1.4, `teeth in the through lane at x = ${Math.min(...x).toFixed(2)}`);
+  assert.ok(Math.max(...x) > 2.5, 'teeth reach the arm\'s own kerb');
+  // The same road cut into two ways end to end keeps its whole width.
+  const split = prepareWays([
+    { id: 1, tags: { highway: 'secondary', oneway: 'yes' }, g: [[0, -50], [0, -24]] },
+    { id: 2, tags: { highway: 'secondary', oneway: 'yes' }, g: [[0, -24], [0, 50]] },
+  ], p => p as Vec2);
+  const whole = centroids(build([{ p: [0, -24.5], kind: 'giveWay', signalised: false, dir: 1 }], split).paint).map(c => c[0]);
+  assert.ok(Math.min(...whole) < -2.5 && Math.max(...whole) > 2.5, 'whole width');
+});
+
 test('signals: a stop line on the inbound half before a signalised zebra, and no teeth', () => {
   const { paint, stats } = build([{ p: [0, 20], kind: 'zebra', signalised: true, dir: 0 }]);
   assert.equal(stats.giveWays, 0, 'a signalised junction has no teeth');

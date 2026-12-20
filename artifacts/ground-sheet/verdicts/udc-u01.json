@@ -1,0 +1,18 @@
+{
+ "pair": "udc-u01",
+ "sheet": "artifacts/ground-sheet/under-decks-city-blind",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the street runs through under the deck at street level in 2; in 1 it climbs a wall into the deck",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "45d29514d93f247dd00bc6a2a5164a10be594b58",
+   "after": "aa5582f656cf91030c94a15c1e49048a58d4c9be"
+  }
+ ],
+ "answer": "blind review 2026-12-20, nine under-deck places"
+}

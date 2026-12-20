@@ -1,0 +1,18 @@
+{
+ "pair": "udc-u04",
+ "sheet": "artifacts/ground-sheet/under-decks-city-blind",
+ "n": 3,
+ "outcome": "win",
+ "why": "after closer, both broken",
+ "reason": "the cycle path, verge and road are visible in 1 though a grey plate cuts raggedly over the path; in 2 the plate buries the whole street",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "4872c6fc42b75d4a03c109cb0b177a6f9a67458a",
+   "after": "d3623ee946bbf95574d8c8be5567872103bb0d13"
+  }
+ ],
+ "answer": "blind review 2026-12-20, nine under-deck places"
+}

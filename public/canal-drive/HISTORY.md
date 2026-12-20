@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Streets under bridges, the whole city (2026-12-20)
+
+- `scripts/own-ground/check-under-decks.ts` rides every street and path under every rail deck and reviewed road deck both ways at the
+  game's rider height and reports what crosses the rider. 150 of 1,643 crossings were blocked; now 100, with none new and none worse.
+- The height survey invents hills under decks. `stage-under-rail.ts` knew only streets within 2.6 m of a rail line; it now knows
+  busways and everything inside a deck's outline. New floors in `underRailFloors.json`; seven planned ones made things worse and are out.
+- Sloterdijk: the tracks under Orlyplein were lifted onto the plaza (`RAIL_LIDS`, railProfile.ts). Contactweg: a level crossing tagged
+  as a bridge got a deck (`NOT_BRIDGES`, railTracks.ts).
+- Blind review of the nine places that changed: 9 wins of 9 (two, Radarweg and Europaboulevard, with broken ground in both).
+- Registered decks citywide (`--registered`) block 361 crossings: 36 cleared, 247 new. They stay off.
+- Oostertoegang, where Oosterdoksstraat joins: two rows of give-way triangles crossed each other over the through lane. On a one-way
+  arm the row (and a stop line) now ends half a lane short of the other road's centre line (`reachLane`, surveyMarkings.ts).
 ## No slot across the road at a highway deck's end (2026-12-20)
 
 - `check:viaducts` failed at 50 registered decks with a step of 0.06 to 0.21 m at the deck's end (4 more are known failures).

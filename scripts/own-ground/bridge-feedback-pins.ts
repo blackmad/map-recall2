@@ -325,7 +325,8 @@ export const BANK_DIPS: readonly { way: number; label: string; at: [number, numb
   { way: 7376117, label: 'Haarlemmer Houttuinen viaduct under BRU0095', at: [4.89017, 52.38213], maxDipM: 0.3, pinMinM: 2.5, off: { wayEnds: false, underRail: false } },
   // 150 m flyovers over the polder: the dual carriageway's deck runs on to its way's end nodes.
   { way: 424283770, label: 'Amsterdamse Baan link (bundle with 424283771)', at: [4.7565, 52.34344], maxDipM: 0.3, pinMinM: 2.3, off: { wayEnds: false } },
-  { way: 1251743255, label: 'Van der Madeweg (bundle with 1339616201)', at: [4.93744, 52.32953], maxDipM: 0.3, pinMinM: 1.2, off: { wayEnds: false } },
+  // The Van der Madeweg's before is also without the floors: the street's own (underRailFloors.json, 2026-12-20) takes the dip away.
+  { way: 1251743255, label: 'Van der Madeweg (bundle with 1339616201)', at: [4.93744, 52.32953], maxDipM: 0.3, pinMinM: 1.2, off: { wayEnds: false, underRail: false } },
   // The Kabouterbrug (BRU0360, flat): the relief over the water lies at the canal bed; the overFlat deck spans the water.
   { way: 38282903, label: 'Schinkelhavenstraat cycleway, Kabouterbrug BRU0360', at: [4.85372, 52.35476], maxDipM: 0.45, pinMinM: 1, off: { wayEnds: false } },
 ];

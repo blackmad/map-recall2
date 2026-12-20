@@ -44,6 +44,7 @@
 import type { HeightFn, Vec2 } from './surface.js';
 import type { RailKind, RailPlatform, RailWay } from './railTracks.js';
 import { masonryViaductFloor } from './railBridge.js';
+import { toLocal } from './gameFrame.js';
 
 /** Minimum slab-top elevation (metres above scene datum) for 19th-century brick-arch viaducts (`railBridge.ts` MASONRY_VIADUCT_BOXES) so soffits clear under-viaduct retail and street underpasses. */
 export const MASONRY_VIADUCT_MIN_Z = 6.5;
@@ -53,6 +54,20 @@ export const MASONRY_VIADUCT_MIN_Z = 6.5;
  * lifted: main lines 2.5 % in ProRail practice (3 % here), metro 4 % (5 %), tram 6-7 % (8 %).
  */
 export const RAIL_GRADE: Record<RailKind, number> = { rail: 0.03, narrow_gauge: 0.04, light_rail: 0.06, subway: 0.05, tram: 0.08 };
+/**
+ * Plazas built over the railway: the survey's ground there is the plaza, not land under the track, so a bridge way keeps the level of
+ * the decks either side (it is never lifted to the plaza) and nothing of it is drawn inside. Each a box about the tracks, named with its reason.
+ * Every other place where the ground climbs over 3 m along a track is an embankment the track runs on (scan of 2026-12-20, 39 places).
+ */
+export const RAIL_LIDS: readonly { name: string; from: readonly [number, number]; to: readonly [number, number]; half: number }[] = [
+  // The Radarweg and the Orlyplein at Sloterdijk stand at +6.4 m NAP over the line to Haarlem, which passes below at about +1.5: lifted, it lay across the road.
+  { name: 'Orlyplein, Sloterdijk', from: [4.83545, 52.38830], to: [4.83738, 52.38714], half: 20 },
+];
+const LIDS = RAIL_LIDS.map(l => ({ a: toLocal(l.from[0], l.from[1]), b: toLocal(l.to[0], l.to[1]), half: l.half }));
+/** Under a plaza over the railway (RAIL_LIDS)? */
+export function underRailLid(x: number, y: number): boolean {
+  return LIDS.some(({ a, b, half }) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy), s = ((x - a[0]) * dx + (y - a[1]) * dy) / l; return s >= 0 && s <= l && Math.abs((x - a[0]) * dy - (y - a[1]) * dx) / l <= half; });
+}
 /** Graph spacing along a way, metres: the envelope and the deck lines are solved on these points. */
 export const PROFILE_STEP_M = 4;
 /** A bridge way's dead end this close to a track off the bridges joins it, metres. */
@@ -191,6 +206,7 @@ export function railLevels(ways: readonly RailWay[], graph: readonly RailWay[], 
     if (fixed[i] || !onGround[i]) continue;
     for (const g of opts.grades) if (Math.hypot(pos[i][0] - g.at[0], pos[i][1] - g.at[1]) <= RAIL_GRADE_REACH_M) h0[i] = Math.max(h0[i], g.z);
   }
+  const lid = pos.map((p, i) => !!onBridge[i] && underRailLid(p[0], p[1]));
   // The brick-arch viaduct floor (railBridge.ts masonryViaductFloor: tapered at a box's east end) for heavy-rail bridge nodes.
   const masonryFloor = (i: number) => masonryViaductFloor(pos[i][0], pos[i][1], MASONRY_VIADUCT_MIN_Z, RAIL_GRADE.rail);
   const env = new Float64Array(N).fill(-Infinity), heap = new Heap();
@@ -236,7 +252,7 @@ export function railLevels(ways: readonly RailWay[], graph: readonly RailWay[], 
       }
       for (let j = 0; j < members.length; j++) if (d[j] < Infinity) { const w = 1 / Math.max(d[j], 1e-3); wsum[j] += w; zsum[j] += w * z[a]; }
     }
-    const floorZ = (i: number) => (onRailBridge[i] ? Math.max(h0[i], masonryFloor(i)) : h0[i]);
+    const floorZ = (i: number) => (lid[i] ? -Infinity : onRailBridge[i] ? Math.max(h0[i], masonryFloor(i)) : h0[i]);
     const free = members.filter(i => !isAnchor.has(i));
     for (const i of free) { const j = local.get(i)!; z[i] = Math.max(floorZ(i), wsum[j] > 0 ? zsum[j] / wsum[j] : h0[i]); }
     for (let it = 0; it < HARMONIC_ITERATIONS; it++) {

@@ -1,0 +1,18 @@
+{
+ "pair": "udc-u05",
+ "sheet": "artifacts/ground-sheet/under-decks-city-blind",
+ "n": 4,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the street runs flat under the footbridge in 1; in 2 the roadway ramps up into the deck with torn, tilted ground behind",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "077cce7fd3cf1030e5be9d9f53f9d5a71348317c",
+   "after": "cff782cd14f4259c0a2b6d51e4f47af384e506ff"
+  }
+ ],
+ "answer": "blind review 2026-12-20, nine under-deck places"
+}

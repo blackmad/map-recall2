@@ -701,45 +701,58 @@ export function dryWayDeckProfile(w: WayDeckInput, dry: (x: number, y: number) =
   p.family = DRY_WAY_DECK;
   return p;
 }
-/** A dry way deck this far (m) over the relief stands in the air: a street can pass under it (a ramp near the ground is its own road). */
-export const PASS_CLEAR_M = 2;
+/** A dry way deck this far (m) over the relief at its peak stands in the air: a street or track can pass under it (a ramp near the ground is its own road). */
+export const PASS_CLEAR_M = 1.8;
+/** Once a stretch reaches PASS_CLEAR_M, it extends outward while the deck stays at least this far over the relief, avoiding 2 m vertical cliffs at abutments or mid-span AHN dips. */
+export const PASS_EXTEND_M = 0.4;
 /** A deck's centre line and its two edges, as lines of the same stations (the crossings are looked for along all three). */
-export function deckLines(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth'>): Pick<DeckProfile, 'x' | 'y' | 's'>[] {
+export function deckLines(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | 'edges'>): Pick<DeckProfile, 'x' | 'y' | 's'>[] {
   const n = p.s.length;
   return [0, 1, -1].map(f => {
     const x = new Float64Array(n), y = new Float64Array(n);
     for (let i = 0; i < n; i++) {
       const k = Math.max(0, i - 1), m = Math.min(n - 1, i + 1), dx = p.x[m] - p.x[k], dy = p.y[m] - p.y[k], l = Math.hypot(dx, dy) || 1;
-      x[i] = p.x[i] - dy / l * f * p.halfWidth[i]; y[i] = p.y[i] + dx / l * f * p.halfWidth[i];
+      const w = f > 0 ? (p.edges ? p.edges.left[i] : p.halfWidth[i]) : f < 0 ? (p.edges ? p.edges.right[i] : p.halfWidth[i]) : 0;
+      x[i] = p.x[i] - dy / l * f * w; y[i] = p.y[i] + dx / l * f * w;
     }
     return { x, y, s: p.s };
   });
 }
 /**
- * The stretches of a dry way deck that stand clear of the ground with a street beneath (DeckProfile.under; station RAI, the
- * Europaboulevard under the A10). `below`: the survey has a ground polygon under the deck's own polygon at a point, asked
- * across the deck's width: where deck and street cross at a slant the street lies under the edge before the centre line
- * reaches it (Ringweg-West 221205617: the cycle path there stayed on the deck, a hole below). A stretch runs on as far as
- * the deck stays PASS_CLEAR_M over `ground`. It counts only with one of `crossings` in it, the stations where a mapped
- * ground-level street crosses the deck (bridgeGaps.ts holeCrossStations): the ground polygon under the Johan van
- * Hasseltweg's decks is that road's own approach, and letting it down tore the junction.
+ * The stretches of a dry way deck that stand clear of the ground with a street or railway beneath (DeckProfile.under;
+ * station RAI, the Europaboulevard under the A10, Ringweg-West/Oost, Sloterdijk, Hasseltweg). `below`: the survey has a
+ * ground polygon under the deck's own polygon at a point, asked across the deck's width (using widened `edges` when
+ * available): where deck and street cross at a slant the street lies under the edge before the centre line reaches it
+ * (Ringweg-West 221205617: the cycle path there stayed on the deck, a hole below). A candidate stretch runs on as far as
+ * the deck stays PASS_EXTEND_M over `ground` (extending to a joined void end when `voidJoinZ` is set), and counts when
+ * its peak clearance reaches PASS_CLEAR_M and one of `crossings` lies in it (the stations where a mapped ground-level
+ * street or track crosses the deck, bridgeGaps.ts holeCrossStations): a ramp near the ground stays its own road.
  */
-export function passesUnder(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'h' | 'halfWidth' | 'deck' | 'voidEnds'>, ground: (x: number, y: number) => number, below: (x: number, y: number) => boolean, crossings: readonly number[]): [number, number][] {
+export function passesUnder(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'h' | 'halfWidth' | 'deck' | 'voidEnds' | 'voidJoinZ' | 'edges'>, ground: (x: number, y: number) => number, below: (x: number, y: number) => boolean, crossings: readonly number[]): [number, number][] {
   const n = p.s.length - 1, len = p.s[n] - p.s[0], v = p.voidEnds;
   if (!(len > 0)) return [];
-  // The ends the surface lays the deck between (an end in the void takes the other's level), as dryDeckGrade.
+  // The ends the surface lays the deck between (matching GroundSurface.addDeck for voidEnds / voidJoinZ).
+  const joinV = p.voidJoinZ !== undefined && v && v[0] !== v[1] ? (v[0] ? 0 : 1) : null;
   let z0 = ground(p.x[0], p.y[0]), z1 = ground(p.x[n], p.y[n]);
-  if (v && v[0] !== v[1]) { if (v[0]) z0 = z1; else z1 = z0; }
+  if (joinV !== null) { if (joinV === 0) z0 = p.voidJoinZ!; else z1 = p.voidJoinZ!; }
+  else if (v && v[0] !== v[1]) { if (v[0]) z0 = z1; else z1 = z0; }
+  const d0 = joinV === 0 ? p.s[0] : p.deck[0], d1 = joinV === 1 ? p.s[n] : p.deck[1];
   const out: [number, number][] = [];
-  let a = -1, street = false;
-  const close = (i: number) => { if (a >= 0 && street && p.s[i] > p.s[a] && crossings.some(s => s >= p.s[a] && s <= p.s[i])) out.push([p.s[a], p.s[i]]); a = -1; street = false; };
+  let a = -1, street = false, peak = -Infinity;
+  const close = (i: number) => {
+    if (a >= 0 && street && peak >= PASS_CLEAR_M && p.s[i] > p.s[a] && crossings.some(s => s >= p.s[a] && s <= p.s[i])) out.push([p.s[a], p.s[i]]);
+    a = -1; street = false; peak = -Infinity;
+  };
   for (let i = 0; i <= n; i++) {
     const z = z0 + (z1 - z0) * (p.s[i] - p.s[0]) / len + p.h[i];
-    if (p.s[i] < p.deck[0] || p.s[i] > p.deck[1] || !(z - ground(p.x[i], p.y[i]) >= PASS_CLEAR_M)) { close(i - 1); continue; }
+    const clear = z - ground(p.x[i], p.y[i]);
+    if (p.s[i] < d0 || p.s[i] > d1 || !(clear >= PASS_EXTEND_M)) { close(i - 1); continue; }
     if (a < 0) a = i;
+    if (clear > peak) peak = clear;
     if (street) continue;
-    const k = Math.max(0, i - 1), m = Math.min(n, i + 1), dx = p.x[m] - p.x[k], dy = p.y[m] - p.y[k], l = Math.hypot(dx, dy) || 1, w = p.halfWidth[i];
-    street = [0, -0.45, 0.45, -0.9, 0.9].some(f => below(p.x[i] - dy / l * f * w, p.y[i] + dx / l * f * w));
+    const k = Math.max(0, i - 1), m = Math.min(n, i + 1), dx = p.x[m] - p.x[k], dy = p.y[m] - p.y[k], l = Math.hypot(dx, dy) || 1;
+    const lw = p.edges ? p.edges.left[i] : p.halfWidth[i], rw = p.edges ? p.edges.right[i] : p.halfWidth[i];
+    street = [0, -0.45 * rw, 0.45 * lw, -0.9 * rw, 0.9 * lw].some(t => below(p.x[i] - dy / l * t, p.y[i] + dx / l * t));
   }
   close(n);
   return out;

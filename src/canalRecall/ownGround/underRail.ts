@@ -12,6 +12,60 @@ import type { Vec2 } from './surface.js';
 
 /** Under a rail bridge: a street standing this far over the line between its ends is a hump, metres. */
 export const HUMP_MIN_M = 0.4;
+/** Joining gap between rail-covered stretches along a street (metres), default rim search window, max descending rim extension, and minimum slope (m/m) that counts as still descending an AHN hump flank. */
+export const UNDER_RAIL_JOIN_M = 12, UNDER_RAIL_RIM_M = 15, UNDER_RAIL_RIM_MAX_M = 40, UNDER_RAIL_RIM_SLOPE = 0.05;
+
+/**
+ * Plans the [i0, i1] rim index spans along a 1 m-sampled street relief `z` with rail-bridge cover `under`.
+ * Extends a rim past `UNDER_RAIL_RIM_M` while `z` is still descending steeply down an AHN hump flank (wide viaducts
+ * or an adjacent motorway bridge such as Ringweg-Zuid on w183558810 or Dijksgracht on w1178529647/w328849644), and
+ * merges consecutive runs whose rim windows meet on an unbroken hump (parallel bridges on w738245705).
+ */
+export function planUnderRailRuns(z: readonly number[], under: readonly boolean[]): [number, number][] {
+  const n = z.length;
+  const raw: [number, number][] = [];
+  for (let i = 0; i < n; i++) if (under[i]) { const l = raw[raw.length - 1]; if (l && i - l[1] <= UNDER_RAIL_JOIN_M) l[1] = i; else raw.push([i, i]); }
+  const findRims = (a: number, b: number): [number, number] => {
+    let i0 = a, i1 = b;
+    for (let i = a; i >= Math.max(0, a - UNDER_RAIL_RIM_M); i--) if (z[i] < z[i0]) i0 = i;
+    for (let i = b; i <= Math.min(n - 1, b + UNDER_RAIL_RIM_M); i++) if (z[i] < z[i1]) i1 = i;
+    const min0 = Math.max(0, a - UNDER_RAIL_RIM_MAX_M), max1 = Math.min(n - 1, b + UNDER_RAIL_RIM_MAX_M);
+    while (i0 > min0 && !under[i0 - 1]) {
+      let best = -1;
+      for (let k = 1; k <= 3 && i0 - k >= min0 && !under[i0 - k]; k++) {
+        if (z[i0 - k] < z[i0] - UNDER_RAIL_RIM_SLOPE * k && (best < 0 || z[i0 - k] < z[best])) best = i0 - k;
+      }
+      if (best < 0) break;
+      i0 = best;
+    }
+    while (i1 < max1 && !under[i1 + 1]) {
+      let best = -1;
+      for (let k = 1; k <= 3 && i1 + k <= max1 && !under[i1 + k]; k++) {
+        if (z[i1 + k] < z[i1] - UNDER_RAIL_RIM_SLOPE * k && (best < 0 || z[i1 + k] < z[best])) best = i1 + k;
+      }
+      if (best < 0) break;
+      i1 = best;
+    }
+    return [i0, i1];
+  };
+  const spans = raw.map(([a, b]) => { const [i0, i1] = findRims(a, b); return { a, b, i0, i1 }; });
+  const merged: typeof spans = [];
+  for (const cur of spans) {
+    const prev = merged[merged.length - 1];
+    if (prev && (prev.i1 >= cur.i0 || cur.a - prev.b <= UNDER_RAIL_RIM_M * 2)) {
+      let minGap = Infinity;
+      for (let i = prev.b; i <= cur.a; i++) if (z[i] < minGap) minGap = z[i];
+      if (minGap > Math.max(z[prev.i0], z[cur.i1]) + HUMP_MIN_M) {
+        prev.b = cur.b;
+        const [i0, i1] = findRims(prev.a, prev.b);
+        prev.i0 = i0; prev.i1 = i1;
+        continue;
+      }
+    }
+    merged.push(cur);
+  }
+  return merged.filter(s => !(s.i0 === s.a && s.a === 0 || s.i1 === s.b && s.b === n - 1 || s.i1 - s.i0 < 3)).map(s => [s.i0, s.i1]);
+}
 /** The floor reaches this far past the street's half-width (a wall stands 1 m inside it), then returns to the relief over FLOOR_BLEND_M. */
 export const FLOOR_PAD_M = 2.5, WALL_PAD_M = 1.5, FLOOR_BLEND_M = 2;
 
@@ -122,7 +176,12 @@ export function underRailRelief(relief: (x: number, y: number) => number, datumN
  * under the tracks (2026-12-19). `drop`: how far the floors lowered the relief at a point (surface.ts floorDrop).
  */
 export function fillOnFloor(f: { pts: readonly Vec2[]; z: readonly number[]; depth: number }, relief: (x: number, y: number) => number, drop: (x: number, y: number) => number): boolean {
-  return f.pts.some(([x, y], i) => drop(x, y) > HUMP_MIN_M && f.z[i] - relief(x, y) > f.depth + HUMP_MIN_M);
+  return f.pts.some(([x, y], i) => {
+    const d = drop(x, y), over = f.z[i] - relief(x, y);
+    if (d > HUMP_MIN_M && over > f.depth + HUMP_MIN_M) return true;
+    // A fill whose endpoint stood on the embankment hump now floats above the lowered floor (w739107380, w161975536).
+    return (i === 0 || i === f.pts.length - 1) && d > 0.35 && over > f.depth;
+  });
 }
 
 /** Whether a point lies between a street and a wall drawn beside it (underRailWalls). */

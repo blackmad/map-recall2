@@ -76,6 +76,8 @@ const CYCLE_CROSS_WIDTH_M = 2.0;
 /** A cycle crossing passes no carriageway junction node closer than this (it crosses an arm, not the middle). */
 export const CYCLE_CROSS_JUNCTION_M = 5;
 const MAX_HALF_M = 14;
+/** A one-way arm's line ends this far from another road's centre line: half a lane, metres. */
+const OTHER_LANE_M = 1.5;
 /** A crossing node draws a zebra only on a carriageway way it lies on (a vertex of it, within this): the nodes of the
  *  same crossing on the cycle path, the tram track or the footway beside it are not on the road (Magna Plaza: five
  *  nodes of one crossing each drew a zebra on the nearest road, 1.3 m apart and at different angles). */
@@ -342,6 +344,21 @@ export class SurveyMarker {
   /** Distance from p along dir to the carriageway's edge (MAX_HALF_M when it does not end there), 0.25 m steps. */
   reach(p: Vec2, dir: Vec2, max = MAX_HALF_M): number {
     for (let s = 0.25; s <= max; s += 0.25) if (!this.onCarriage(p[0] + dir[0] * s, p[1] + dir[1] * s)) return s - 0.125;
+    return max;
+  }
+
+  /**
+   * `max`, or less where the line from p along dir comes within OTHER_LANE_M of another road's centre line. Only when it
+   * gets nearer to it: the same road's next way, met end to end, gets farther away.
+   */
+  reachLane(p: Vec2, dir: Vec2, max: number, own: LocalWay): number {
+    for (let s = 0; s <= max; s += 0.25) {
+      const q = add(p, dir, s);
+      for (const o of this.carriage.near(q)) {
+        const d = o.item === own ? Infinity : segDist(q, o.a, o.b);
+        if (d < OTHER_LANE_M && d < segDist(p, o.a, o.b)) return s;
+      }
+    }
     return max;
   }
 
@@ -806,8 +823,10 @@ export function buildSurveyMarkings(input: SurveyMarkingInput): { paint: MeshArr
   const inbound = (q: Vec2, t: Vec2, road: RoadHit): [number, number] | null => {
     const ow = oneway(road.way);
     if (ow && (ow === 1) !== (dot(road.dir, t) > 0)) return null; // one-way the other way: no inbound lanes
-    const r = rightOf(t), toR = mk.reach(q, r), toL = mk.reach(q, neg(r));
-    if (toR >= MAX_HALF_M || toL >= MAX_HALF_M) return null;
+    const r = rightOf(t), kerbR = mk.reach(q, r), kerbL = mk.reach(q, neg(r));
+    if (kerbR >= MAX_HALF_M || kerbL >= MAX_HALF_M) return null;
+    // A one-way arm's whole width, but not the lane of a road it runs into: where two merge the asphalt is one piece.
+    const toR = ow ? mk.reachLane(q, r, kerbR, road.way) : kerbR, toL = ow ? mk.reachLane(q, neg(r), kerbL, road.way) : kerbL;
     const from = ow ? -toL : (toR - toL) / 2;
     return toR - from >= 1.2 ? [from + 0.15, toR - 0.15] : null;
   };
