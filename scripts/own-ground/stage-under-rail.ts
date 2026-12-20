@@ -6,12 +6,12 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { GroundStore, fromLocal, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
-import { FLOOR_BLEND_M, FLOOR_PAD_M, HUMP_MIN_M, WALL_PAD_M, underRailRelief, type UnderRailFloor } from '../../src/canalRecall/ownGround/underRail.ts';
+import { FLOOR_BLEND_M, FLOOR_PAD_M, HUMP_MIN_M, WALL_PAD_M, planUnderRailRuns, underRailRelief, type UnderRailFloor } from '../../src/canalRecall/ownGround/underRail.ts';
 import { inPolygon } from '../../src/canalRecall/ownGround/levels/levels.ts';
 import { ringCells } from './levels/ringCells.ts';
 
 type V = [number, number];
-const ROOT = 'public/data/extracts/amsterdam', RAIL_HALF_M = 2.6, JOIN_M = 12, RIM_M = 15, TO = process.argv.find(a => a.startsWith('--to='))?.slice(5) ?? 'src/canalRecall/ownGround', OUT = `${TO}/underRailFloors.json`;
+const ROOT = 'public/data/extracts/amsterdam', RAIL_HALF_M = 2.6, TO = process.argv.find(a => a.startsWith('--to='))?.slice(5) ?? 'src/canalRecall/ownGround', OUT = `${TO}/underRailFloors.json`;
 const HALF: Record<string, number> = { primary: 6, secondary: 5.5, tertiary: 4.5, residential: 3.5, unclassified: 3.5, living_street: 3, service: 2.5, pedestrian: 3, cycleway: 2, footway: 1.5, path: 1.5 };
 /** Streets left as AHN has them: on their floor the check still finds the track itself under 2.5 m up, so the rails' level there is not over a street (a yard, a ramp or a rail way wrongly tagged a bridge); check:under-rail, 2026-12-19. */
 const EXCLUDED = new Set([1023788384, 1024339129, 1024339130, 604727373, 112515068, 43278123, 532747587, 737950168, 1361458551, 1389653794, 35400277, 35400278]);
@@ -41,7 +41,7 @@ const AS_TODAY = new Map([[408640599, 'the cycle path climbs from -2.6 to 3.3 m 
  * BANK_CLIFF (60 degrees) the street cannot close without a wall and is drawn as today (BACK, with the reason). The blind
  * review of 2026-12-19 took an unwalled bank of 1.3 m/m and tied ones of 1.5 to 1.7; the two it refused stood at 2.0 and 2.4.
  */
-const BANK_SLOPE = 1, BANK_CLIFF = 1.7, BANK_MAX_M = 6, BACK = `${TO}/underRailBack.json`;
+const BANK_SLOPE = 1, BANK_CLIFF = 1.7, BANK_MAX_M = 8, BACK = `${TO}/underRailBack.json`;
 /** A floor stops this far short of the next street's edge, so the step between the two levels lies on the pavement, not on the road. */
 const STEP_ROOM_M = 1.2;
 const read = async (p: string) => { const b = readFileSync(`${ROOT}/${p}`); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
@@ -76,13 +76,8 @@ for (const key of ringCells()) {
     const st: V[] = [];
     for (let i = 0; i + 1 < line.length; i++) { const [a, b] = [line[i], line[i + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(l)); for (let k = 0; k < n; k++) st.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); }
     st.push(line[line.length - 1]);
-    const z = st.map(p => store.surface.relief(p[0], p[1])), under = st.map(p => underRail(p[0], p[1])), runs: [number, number][] = [];
-    for (let i = 0; i < st.length; i++) if (under[i]) { const l = runs[runs.length - 1]; if (l && i - l[1] <= JOIN_M) l[1] = i; else runs.push([i, i]); }
-    for (const [a, b] of runs) {
-      let i0 = a, i1 = b;
-      for (let i = a; i >= Math.max(0, a - RIM_M); i--) if (z[i] < z[i0]) i0 = i;
-      for (let i = b; i <= Math.min(st.length - 1, b + RIM_M); i++) if (z[i] < z[i1]) i1 = i;
-      if (i0 === a && a === 0 || i1 === b && b === st.length - 1 || i1 - i0 < 3) continue;
+    const z = st.map(p => store.surface.relief(p[0], p[1])), under = st.map(p => underRail(p[0], p[1]));
+    for (let [i0, i1] of planUnderRailRuns(z, under)) {
       const end0 = i1, at = (i: number) => z[i0] + (z[end0] - z[i0]) * (i - i0) / (end0 - i0);
       const level = (i: number) => (i <= end0 ? at(i) : z[i]);
       let hump = 0; for (let i = i0; i <= i1; i++) hump = Math.max(hump, z[i] - at(i));
