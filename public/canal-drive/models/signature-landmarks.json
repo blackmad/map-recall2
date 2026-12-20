@@ -313926,13 +313926,13 @@
       "bagYear": 1665,
       "measuredOverrides": true,
       "materialOverrides": {
-        "brick": "#4a3730",
-        "stone": "#d6d1c6",
-        "white": "#eae6dc",
-        "frame": "#223029",
-        "glass": "#4b5e68",
-        "slate": "#3c4148",
-        "bronze": "#2b2b29"
+        "brick": "#654c40",
+        "stone": "#d8d2c6",
+        "white": "#ece8de",
+        "frame": "#24312a",
+        "glass": "#687d87",
+        "slate": "#464544",
+        "bronze": "#2d2d2b"
       },
       "attribution": {
         "title": "Museum of Bags and Purses (Tassenmuseum Hendrikje), Herengracht 571-573 (1665 double mansion)",
@@ -314116,13 +314116,13 @@
       "bounds": {
         "min": [
           -14.410788536071777,
-          -4.7683716530855236e-8,
+          -5.9604643443123e-10,
           -16.378860473632812
         ],
         "max": [
-          19.296207427978516,
-          16.25,
-          13.358439445495605
+          19.345293045043945,
+          17.270000457763672,
+          13.434142112731934
         ]
       },
       "placement": {
@@ -314130,19 +314130,19 @@
           4.89670714,
           52.36523347
         ],
-        "altitudeMetres": -4.7683716530855236e-8,
+        "altitudeMetres": -5.9604643443123e-10,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 33.70699596405029,
-        "heightMetres": 16.250000047683717,
-        "depthMetres": 29.737299919128418,
-        "depthCoverage": 1.0254241351423592
+        "widthMetres": 33.75608158111572,
+        "heightMetres": 17.270000458359718,
+        "depthMetres": 29.813002586364746,
+        "depthCoverage": 1.028034571943612
       },
-      "triangles": 5352,
-      "bytes": 84128,
+      "triangles": 9036,
+      "bytes": 134284,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "64505ec183e03bf0",
