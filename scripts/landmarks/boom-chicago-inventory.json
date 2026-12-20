@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "id": "boom-chicago",
+  "pand": "0363100012174999",
+  "brief": "scripts/landmarks/boom-chicago-research.json",
+  "signature": [
+    "s-curved-nave",
+    "s-garland-frieze",
+    "s-banners",
+    "s-parapet-signs",
+    "s-stone-arcade"
+  ],
+  "walls": [
+    {
+      "tag": "w01-338",
+      "bearing": 338,
+      "lengthM": 13.7,
+      "centre": [4.879010, 52.372845],
+      "evidence": "photo",
+      "panoId": "b_20250120_0926_Track14_Sphere_00050",
+      "capturedAt": "2025-01-20",
+      "checked": true,
+      "note": "Rozengracht 117 street front (Rozentheater / Boom Chicago, 1913, RCE 518326). Read from leafless winter panoramas b_20250120_0926_Track14_Sphere_00050/00052 (2025-01-20) and sunlit summer panoramas recording_2025-07-03_08-35-58_01402/01403/01398/01407 (2025-07-03), plus PDOK HR aerial and 3DBAG LoD2.2.",
+      "items": [
+        {
+          "id": "s-curved-nave",
+          "kind": "window-shape",
+          "where": "Inset curved church-nave-like central upper hall, y 4.72-11.45 m, recessed 1.55 m at flanking towers and bowing convexly forward to 0.50 m behind street parapet",
+          "approxSizeM": [8.0, 6.7],
+          "plan": "modelled",
+          "how": "3 faceted curved bays along circular apse arc R=8.15 m with 6 cut-in paired stained-glass lancets (holedWall, 0.18 m reveals), stone mullions, leaded transoms and warm-gold medallions",
+          "seenIn": "b_20250120_0926_Track14_Sphere_00050 and recording_2025-07-03_08-35-58_01398"
+        },
+        {
+          "id": "s-garland-frieze",
+          "kind": "relief",
+          "where": "Curved buff-stone garland frieze and cornice capping the 3 curved stained-glass bays, y 10.18-11.44 m",
+          "approxSizeM": [8.0, 1.3],
+          "plan": "modelled",
+          "how": "Buff-stone curved frieze panels with carved moldings, festoon garland torus swags and sweeping curved cornice under dark lead barrel roof",
+          "seenIn": "b_20250120_0926_Track14_Sphere_00050"
+        },
+        {
+          "id": "s-banners",
+          "kind": "lettering",
+          "where": "Two tall vertical red hanging banners on the flanking brick towers: BOOM CHICAGO on East (Dijkman) tower, COMEDY THEATER on West (PESCA) tower, y 4.42-10.12 m",
+          "approxSizeM": [0.62, 5.7],
+          "plan": "modelled",
+          "how": "Solid vivid red vertical banner panels on dark-iron wall brackets with native extruded white 3D vertical lettering (boomChicagoBannerText)",
+          "seenIn": "b_20250120_0926_Track14_Sphere_00050 and recording_2025-07-03_08-35-58_01398"
+        },
+        {
+          "id": "s-parapet-signs",
+          "kind": "lettering",
+          "where": "Separate black parapet sign panels carrying red BOOM (left) and CHICAGO (right) lettering above the three stone entrance arches, y 4.04-4.59 m, plus projecting right-corner white theater marquee",
+          "approxSizeM": [8.0, 0.6],
+          "plan": "modelled",
+          "how": "Native extruded red BOOM logo and bold sans CHICAGO glyphs (boomChicagoSignage) on separate dark panels, 3 downward wall sconces, and white framed right-corner marquee",
+          "seenIn": "recording_2025-07-03_08-35-58_01402 and recording_2025-07-03_08-35-58_01398"
+        },
+        {
+          "id": "s-stone-arcade",
+          "kind": "other",
+          "where": "Central ground-floor natural-stone arcade with 3 semicircular arched glazed entrances, flanked by stone tower bases with recessed double poster doors and carved vertical relief plaques, y 0-4.72 m",
+          "approxSizeM": [13.7, 4.7],
+          "plan": "modelled",
+          "how": "archOpeningWall cutting 3 semicircular arches (0.38 m reveals) with recessed charcoal glazed double doors and fanlight mullions; holedWall tower doors with poster frames and stone reliefs",
+          "seenIn": "b_20250120_0926_Track14_Sphere_00050"
+        },
+        {
+          "id": "s-tower-slits",
+          "kind": "window-shape",
+          "where": "Tall narrow paired vertical slit windows on East and West brick towers with stone sills and top shoulder lintel blocks, plus small recessed return windows on the inward tower cheeks facing the curved nave",
+          "approxSizeM": [1.08, 5.6],
+          "plan": "modelled",
+          "how": "holedWall cut-in 5.60 m slit windows (0.26 m reveals) with central stone mullions and transoms, plus holedWall cut-in return windows on both inward cheeks",
+          "seenIn": "b_20250120_0926_Track14_Sphere_00050 and recording_2025-07-03_08-35-58_01398"
+        }
+      ]
+    },
+    {
+      "tag": "w02-158",
+      "bearing": 158,
+      "lengthM": 6.1,
+      "centre": [4.879240, 52.372490],
+      "evidence": "inferred",
+      "checked": true,
+      "note": "Rear courtyard elevation behind Rozenstraat houses (no public street panorama).",
+      "items": [
+        {
+          "id": "s-rear-windows",
+          "kind": "window-shape",
+          "where": "2 rows of 3 cut-in backstage windows on the exposed rear courtyard wall, y 3.1-8.4 m",
+          "approxSizeM": [1.05, 1.8],
+          "plan": "modelled",
+          "how": "holedWall 0.20 m cut-in openings with stone sills and frames",
+          "seenIn": "inferred (rear courtyard)"
+        }
+      ]
+    }
+  ]
+}

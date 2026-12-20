@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## Boom Chicago / Rozentheater redo (#546, 2026-12-20)
+
+- **Boom Chicago / Rozentheater (`boom-chicago`, Rozengracht 117, `NL.IMBAG.Pand.0363100012174999`, RCE 518326):** rebuilt in `scripts/landmarks/boom-chicago-builder.ts` and `boom-chicago-signage.ts` with the recessed curved church-nave upper hall (`R = 8.15 m` apse arc, 6 cut-in paired stained-glass lancets with `0.18 m` reveals, curved buff-stone garland frieze & cornice, curved lead barrel roof), two tall vertical red hanging banners with extruded white 3D lettering (`BOOM CHICAGO` and `COMEDY THEATER`) plus the projecting right-corner theater marquee, 3 cut-in semicircular stone arcade arches (`0.38 m` reveals), weathered buff-stone center parapet panel and Art Nouveau door reliefs, watertight auditorium gable roof & rear courtyard windows (`8,451` tris, `106.7 KB`, `check:window-stickers` `1.0 → 0.188`), synced `partyWallBearings: [89, 268, 269, 270]`, `galleryView`, and sunlit panorama `materialOverrides`.
+- **What's New notes:** added `2026-12-20` entries in `public/canal-drive/whats-new-notes.json` for Boom Chicago (#546), green beds level with the paving (#542), and window reveals & facade fixes on Danzigerkade 165, Spinoza20First & Huis met de Kabouters (#539).
+- **Derived outputs & recompile note:** regenerated `signature-landmarks.json`, `model-dates.json`, `modelAssetVersions.json`, `modelSourceHashes.json`, LOD1/LOD2 models, `covers.json`, buurt pages, `content-stats.json`, and `signature-placement.bundle.js` (`npm run check:bundles-fresh` green). Run `npm run world:compile` to publish this building update into live pre-built `public/canal-drive/world/*` cells.
+
 ## Integration batch: Wave 9 — 3 landmarks (The Curve, Hamer en Bouwershofje, Raadhuis Nieuwer-Amstel), low-poly stickers & facade fixes, green-bed splitting (2026-12-20)
 
 - **Low-poly landmark stickers & facade fixes (#539):** eliminated window stickers (`0.000` in `window-sticker-baseline.json`) on `danzigerkade-165`, `moermanskkade-241`, and `spinoza20first`; added white blade undersides and wavy south balcony bands on `danzigerkade-165`; added pointed-arch doors and a street-facing `galleryView` on `huis-met-de-kabouters`.
