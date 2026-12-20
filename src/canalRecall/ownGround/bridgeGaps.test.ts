@@ -109,7 +109,7 @@ test('a dry way deck over streets is a slab: nothing of it stands in the street,
   const deck = (registered: boolean) => ({ profile: { id: 'OSM1', name: 'motorway', family: 'dry-way-deck', x: arr(i => i / 2), y: arr(() => 0), s: arr(i => i / 2), h: arr(() => 6), halfWidth: arr(() => 12), water: null, deck: [0, 60], bbox: [0, -12, 60, 12], under: [[10, 50]], ...(registered ? { registered } : {}) }, z: arr(() => 6), span: [0, 60], ends: [6, 6] }) as never;
   const lowest = (registered: boolean) => { const p = measuredDeckBody(deck(registered), () => 0, () => false, -1.77, () => 6).positions; let z = Infinity; for (let i = 2; i < p.length; i += 3) z = Math.min(z, p[i]); return z; };
   assert.ok(lowest(false) > 3, `the slab's lowest point is ${lowest(false).toFixed(2)} m over the street`);
-  assert.ok(lowest(true) < 0.5, 'a registered deck keeps its piers');
+  assert.ok(lowest(true) > 3, `a registered dry deck over streets is a slab too: ${lowest(true).toFixed(2)} m`);
 });
 
 test('dryWayDeckProfile: a deck over the dry run, ends open, no water, a claim inside keeps it off', async () => {
@@ -343,7 +343,8 @@ test('ring-road dry-way-deck ground heave regressions: Ringweg-West, Ringweg-Oos
       if (exp.startAtZero) assert.equal(d.profile.under[0][0], 0, `${exp.id} joined void end must start under at s=0`);
       if (exp.maxGapM !== undefined) {
         const covered = d.profile.under.reduce((sum, [a, b]) => sum + (b - a), 0);
-        const span = d.profile.deck[1] - d.profile.deck[0];
+        const spanRange = d.profile.registered && d.profile.wayEnds?.length ? d.profile.wayEnds[0] : d.profile.deck;
+        const span = spanRange[1] - spanRange[0];
         assert.ok(span - covered <= exp.maxGapM, `${exp.id} uncovered span ${(span - covered).toFixed(1)} m > ${exp.maxGapM} m`);
       }
     }
@@ -351,8 +352,8 @@ test('ring-road dry-way-deck ground heave regressions: Ringweg-West, Ringweg-Oos
 
   // Ringweg-West (4.85585, 52.40615): OSM293658313 spans railway tracks beside OSM75922269.
   await checkDecks(4.85585, 52.40615, [{ id: 'OSM293658313', maxGapM: 3 }, { id: 'OSM75922269', maxGapM: 3 }]);
-  // Ringweg-Oost (4.97235, 52.36745): joined void-end pair OSM7039970 / OSM866749025.
-  await checkDecks(4.97235, 52.36745, [{ id: 'OSM7039970', maxGapM: 3 }, { id: 'OSM866749025', startAtZero: true, maxGapM: 3 }]);
+  // Ringweg-Oost (4.97235, 52.36745): auto-ringweg-oost-4914-289 registered deck OSM7039970 (covers 7039970 + 866749025 via decksOverFloors).
+  await checkDecks(4.97235, 52.36745, [{ id: 'OSM7039970', maxGapM: 3 }]);
   // Klimopbrug (4.92298, 52.39307): OSM459171056 extends to embankment without a 2 m cliff or holeCarry heave.
   await checkDecks(4.92298, 52.39307, [{ id: 'OSM459171056', maxGapM: 2 }]);
   // Sloterdijk (4.83880, 52.38770): OSM444753000 stays under across the full viaduct instead of cutting off at s=40.9 m.
@@ -366,4 +367,44 @@ test('ring-road dry-way-deck ground heave regressions: Ringweg-West, Ringweg-Oos
     { id: 'OSM891804674', maxGapM: 2 },
     { id: 'OSM891804675', startAtZero: true, maxGapM: 2 },
   ]);
+});
+
+test('embankmentRelief: holds the embankment level up to the bridge, falls off beside it, sinks under the deck, and only ever raises', async () => {
+  const { BANK_RUN, embankmentRelief, UNDER_SINK_M } = await import('./embankment.js');
+  const { fromLocal } = await import('./groundStore.js');
+  const at = (x: number, y: number) => fromLocal(x, y) as [number, number];
+  // The survey climbs from 0 m at the bridge's end (x = 0) to 6 m at x = 20.
+  const survey = (x: number) => Math.max(0, Math.min(6, x * 0.3));
+  const strip = { id: 'a', pts: [at(0, 0), at(20, 0)], nap: [6, 6], l: 5, r: 5, br: 0 };
+  const z = embankmentRelief(survey, 0, [strip]), near = (a: number, b: number) => assert.ok(Math.abs(a - b) < 0.02, `${a} ~ ${b}`);
+  near(z(1, 0), 6); near(z(1, 4.9), 6);
+  near(z(-1, 0), 0); // in front of it: the street under the bridge
+  near(z(1, 8), 6 - 3 / BANK_RUN); // the bank on its left
+  near(z(1, -5.5), 0.3); // none on its right, where a path runs
+  near(z(19, 10), 5.7); // never lowered
+  // The deck's edge at a slant: 2 m behind the first point in the middle, 1 m more for every 2 m to the left.
+  const slant = embankmentRelief(survey, 0, [{ ...strip, f: [2, 0.5] }]);
+  near(slant(1, 0), 0.3); near(slant(2.5, 0), 6); near(slant(3, 4), 0.9); near(slant(4.5, 4), 6); near(slant(0.5, -4), 6);
+  // Under the deck (to 3 m back) the raised ground lies lower than the road on it.
+  const under = embankmentRelief(survey, 0, [{ ...strip, e: [3, 0] }]);
+  near(under(1, 0), 6 - UNDER_SINK_M); near(under(3, 0), 6);
+  // Two points on one spot (Ringweg-Oost, 2026-12-20) raised the ground under the next bridge.
+  const twice = embankmentRelief(survey, 0, [{ ...strip, pts: [at(0, 0), at(0, 0.05), at(20, 0)], nap: [6, 6, 6] }]);
+  near(twice(-9, 0), 0); near(twice(-3, 0), 0);
+});
+
+test('embankments.json: every planned strip is well-formed, gentle, and keeps Carrascoplein w437363914 clear', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { toLocal } = await import('./groundStore.js');
+  const strips = JSON.parse(readFileSync('src/canalRecall/ownGround/embankments.json', 'utf8')) as { id: string; pts: [number, number][]; nap: number[]; l: number; r: number; f?: [number, number] }[];
+  assert.ok(strips.length > 10);
+  for (const s of strips) {
+    assert.equal(s.pts.length, s.nap.length, s.id);
+    assert.ok(s.pts.slice(1).every((q, i) => Math.hypot(...toLocal(q[0], q[1]).map((v, k) => v - toLocal(s.pts[i][0], s.pts[i][1])[k]) as [number, number]) > 0.3), `${s.id} has two points on one spot`);
+    assert.ok(s.l + s.r >= 3, `${s.id} ${s.l} ${s.r}`);
+    const p = s.pts.map(q => toLocal(q[0], q[1]));
+    for (let i = 1; i < p.length; i++) assert.ok(Math.abs(s.nap[i] - s.nap[i - 1]) <= 0.06 * Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]) + 0.02, `${s.id} is steep`);
+  }
+  const carrasco = strips.find(s => s.id.startsWith('w353497752@'));
+  assert.ok(!carrasco || (carrasco.f?.[0] ?? 0) >= 1, 'w353497752 strip must stay behind Carrascoplein footpath 437363914');
 });
