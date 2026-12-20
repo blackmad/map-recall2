@@ -804,6 +804,7 @@ import {buildYabYumSingel} from './yab-yum-singel-builder';
 import {buildMuseumGeelvinckHinlopen} from './museum-geelvinck-hinlopen-builder';
 import {buildNetherlandsMediaArtInstitute} from './netherlands-media-art-institute-builder';
 import {buildSpinozaLyceum} from './spinoza-lyceum-builder';
+import {buildOnderstationWesterpark} from './onderstation-westerpark-builder';
 import {buildMuseumOfBagsAndPurses} from './museum-of-bags-and-purses-builder';
 import {buildMetisMontessoriLyceum} from './metis-montessori-lyceum-builder';
 import {buildObaIjburg} from './oba-ijburg-builder';
@@ -1932,6 +1933,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='museum-geelvinck-hinlopen')buildMuseumGeelvinckHinlopen(w,d,helpers);
     else if(id==='netherlands-media-art-institute')buildNetherlandsMediaArtInstitute(w,d,helpers);
     else if(id==='spinoza-lyceum')buildSpinozaLyceum(w,d,helpers);
+    else if(id==='onderstation-westerpark')buildOnderstationWesterpark(w,d,helpers);
     else if(id==='museum-of-bags-and-purses')buildMuseumOfBagsAndPurses(w,d,helpers);
     else if(id==='metis-montessori-lyceum')buildMetisMontessoriLyceum(w,d,helpers);
     else if(id==='oba-ijburg')buildObaIjburg(w,d,helpers);

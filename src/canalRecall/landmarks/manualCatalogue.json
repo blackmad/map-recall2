@@ -296280,5 +296280,158 @@
         ]
       ]
     }
+  },
+  {
+    "id": "onderstation-westerpark",
+    "name": "Onderstation Westerpark",
+    "modelUrl": "./models/onderstation-westerpark.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012078545"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.88199145,
+        52.3860032
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 33.9,
+      "widthMetres": 39.5
+    },
+    "surveyed": {
+      "anchor": [
+        4.88199145,
+        52.3860032
+      ],
+      "northOffsetDegrees": 0,
+      "source": "Vertex average of BAG 0363100012078545 outer ring (RD, PDOK BAG / Gemeente Amsterdam, CC0) in native east/south metres above 3DBAG ground 1.25 m NAP (scripts/landmarks/onderstation-westerpark-footprints.json). Four-part municipal monument complex (Houtmankade 330-336, Gemeentelijk monument 200771, Dienst der Publieke Werken 1915/1926-28/1939): curved west gelijkrichtersgebouw pavilion with blue double doors and 4 curved-corner windows, VOLTA reactantieruimte hall with semicircular arched entrance and 6 tall upper windows, schakelgebouw with bright-blue folding steel doors, cantilevered balcony on 8 stone corbels, twin blue-shuttered erkers and tubular steel roof railing, and ingenieurswoning villa with double blue glazed brick bands, sunburst timber gables, recessed loggia and white timber erker, measured from Gemeente Amsterdam panoramas 2025_10_02_08_47_34_00156 (2025-10-02), 2025_09_29_05_45_16_00781 (2025-09-29), 2025_10_02_08_47_34_00159 (2025-10-02), recording_2025-06-17_10-48-55_00769/770/771 (2025-06-17), b_20241121_0951_Track22_Sphere_00129/130/131 (2024-11-21) and TMX7316010203-002054_pano_0000_000171 (2021-03-22) (CC BY 4.0)."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 17.4,
+    "bagYear": 1919,
+    "materialOverrides": {
+      "brick": "#8c5642",
+      "greyBrick": "#6a5547",
+      "blue": "#147ba8",
+      "green": "#284d68",
+      "stone": "#c8c1b2",
+      "concrete": "#aba79e",
+      "white": "#eceae2",
+      "frame": "#e4e2d8",
+      "red": "#9e2c26",
+      "ochre": "#6e4438",
+      "slate": "#4c4c4a",
+      "bronze": "#3e4a49",
+      "dark": "#333538",
+      "glass": "#607c92"
+    },
+    "attribution": {
+      "title": "Onderstation Westerpark, Houtmankade 330-336, Amsterdam (BAG 0363100012078545; Gemeentelijk monument 200771; nl.wikipedia Onderstation Westerpark)",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012078545",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on BAG 0363100012078545 footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0) and facade proportions from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.8819031,
+            52.38595899
+          ],
+          [
+            4.88190075,
+            52.38595639
+          ],
+          [
+            4.88216821,
+            52.38586593
+          ],
+          [
+            4.88218278,
+            52.38588205
+          ],
+          [
+            4.88227071,
+            52.38585231
+          ],
+          [
+            4.88230461,
+            52.38588986
+          ],
+          [
+            4.88235103,
+            52.38587415
+          ],
+          [
+            4.88238435,
+            52.38591078
+          ],
+          [
+            4.88236613,
+            52.38591695
+          ],
+          [
+            4.88240027,
+            52.38595435
+          ],
+          [
+            4.88235547,
+            52.38596954
+          ],
+          [
+            4.88236026,
+            52.38597482
+          ],
+          [
+            4.8822207,
+            52.38602214
+          ],
+          [
+            4.88223077,
+            52.38603326
+          ],
+          [
+            4.88203612,
+            52.38609927
+          ],
+          [
+            4.88202585,
+            52.38608794
+          ],
+          [
+            4.88182677,
+            52.38615548
+          ],
+          [
+            4.88181863,
+            52.38605868
+          ],
+          [
+            4.88182487,
+            52.3860216
+          ],
+          [
+            4.88183686,
+            52.38599934
+          ],
+          [
+            4.88185379,
+            52.38598197
+          ],
+          [
+            4.88187766,
+            52.38596816
+          ],
+          [
+            4.8819031,
+            52.38595899
+          ]
+        ]
+      ]
+    }
   }
 ]
