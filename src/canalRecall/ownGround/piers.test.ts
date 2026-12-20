@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { PIER_FREEBOARD_M, PIER_LINE_WIDTH_M, bufferLine, pierMesh, pierOverWater, pierTopAt, placePiers, type PiersExtract } from './piers';
+import { PIER_FREEBOARD_M, PIER_LINE_WIDTH_M, bufferLine, pierBankZ, pierDeckZ, pierMesh, pierOverWater, pierTopAt, placePiers, type PiersExtract } from './piers';
 import type { Vec2 } from './surface';
 import type { WaterGeometry } from './water';
 
@@ -70,4 +70,15 @@ test('pin ee2b30: the Haparandasteiger lamps stand on a drawn pier (piers-v1)', 
     assert.ok(pierTopAt(piers, x, y, () => true, () => -1.77) !== undefined, `lamp at ${at} on a pier`);
   }
   assert.ok(ex.piers.some(p => p.id === 171610575), 'the Haparandasteiger is in the extract');
+});
+
+test('low-bank polder piers clamp to their bank height instead of standing as a wall above boardwalks', () => {
+  // Low polder bank at -3.20 over water at -3.47: clamped near bank (-3.15), not -3.47 + 0.90 = -2.57.
+  assert.ok(Math.abs(pierDeckZ(false, -3.47, -3.20) - (-3.15)) < 1e-6);
+  // High canal quay at -0.30 over water at -1.77: keeps full PIER_FREEBOARD_M.fixed (-0.87).
+  assert.ok(Math.abs(pierDeckZ(false, -1.77, -0.30) - (-1.77 + PIER_FREEBOARD_M.fixed)) < 1e-6);
+  // pierBankZ prefers dry ring vertices over wet ones.
+  const ring: Vec2[] = [[-1, 0], [-1, 2], [4, 2], [4, 0]];
+  const bz = pierBankZ(ring, x => (x < 0 ? -3.18 : -3.47), x => x >= 0);
+  assert.equal(bz, -3.18);
 });

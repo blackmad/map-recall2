@@ -1136,6 +1136,16 @@
       "version": "1a8dc30a5913be61",
       "dateSource": "asset-update"
     },
+    "bloemgrachtkerk.lod1": {
+      "updatedAt": "2026-12-20T14:29:29.629Z",
+      "version": "2642b5cdf5478fb3",
+      "dateSource": "asset-update"
+    },
+    "bloemgrachtkerk.lod2": {
+      "updatedAt": "2026-12-20T14:29:29.629Z",
+      "version": "62df4e7d40ed44b5",
+      "dateSource": "asset-update"
+    },
     "blok0-ij4you": {
       "updatedAt": "2026-11-14T03:45:48.553Z",
       "version": "21f09645ab843ca1",
@@ -3566,6 +3576,16 @@
       "version": "a6723f0d365a709d",
       "dateSource": "asset-update"
     },
+    "flesseman.lod1": {
+      "updatedAt": "2026-12-20T14:29:29.631Z",
+      "version": "cd217bc6557c7765",
+      "dateSource": "asset-update"
+    },
+    "flesseman.lod2": {
+      "updatedAt": "2026-12-20T14:29:29.631Z",
+      "version": "f47449211dc6af44",
+      "dateSource": "asset-update"
+    },
     "flevoparkbad": {
       "updatedAt": "2026-11-16T04:15:55.509Z",
       "version": "67b2b1f5ac4a8453",
@@ -4594,6 +4614,11 @@
     "henrick-de-keijser-buurtgebouw.lod2": {
       "updatedAt": "2026-11-22T19:54:00.870Z",
       "version": "d192f84ad45a9ec1",
+      "dateSource": "asset-update"
+    },
+    "herberg-zeeburg": {
+      "updatedAt": "2026-12-20T15:33:48.871Z",
+      "version": "6795b3bf5bdf1f4d",
       "dateSource": "asset-update"
     },
     "herengracht-141-147": {
@@ -9231,6 +9256,11 @@
       "version": "55d3a9737779821b",
       "dateSource": "asset-update"
     },
+    "onderstation-westerpark": {
+      "updatedAt": "2026-12-20T15:33:48.911Z",
+      "version": "0de81d4aa4332b6e",
+      "dateSource": "asset-update"
+    },
     "ons-lieve-heer-op-solder": {
       "updatedAt": "2026-12-05T17:30:47.981Z",
       "version": "25a348bec1fd023e",
@@ -10501,6 +10531,11 @@
       "version": "21a619b2d9750317",
       "dateSource": "asset-update"
     },
+    "renaultgebouw": {
+      "updatedAt": "2026-12-20T15:33:48.967Z",
+      "version": "30bb5a919973ffae",
+      "dateSource": "asset-update"
+    },
     "republica": {
       "updatedAt": "2026-12-06T17:22:06.815Z",
       "version": "051827c27bc2a2ff",
@@ -10664,6 +10699,16 @@
     "rokin-plaza": {
       "updatedAt": "2026-12-20T14:14:21.125Z",
       "version": "3480342ee99f3f8d",
+      "dateSource": "asset-update"
+    },
+    "rokin-plaza.lod1": {
+      "updatedAt": "2026-12-20T14:29:29.632Z",
+      "version": "16e194acab944c5c",
+      "dateSource": "asset-update"
+    },
+    "rokin-plaza.lod2": {
+      "updatedAt": "2026-12-20T14:29:29.633Z",
+      "version": "8777d3080d86f020",
       "dateSource": "asset-update"
     },
     "ronde-lutherse-kerk": {

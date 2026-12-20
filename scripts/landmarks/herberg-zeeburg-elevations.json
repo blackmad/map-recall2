@@ -1,0 +1,90 @@
+{
+  "id": "herberg-zeeburg",
+  "countedBy": "counted from Gemeente Amsterdam panoramas recording_2025-09-26_12-26-58_02306/02308, recording_2025-09-26_13-32-36_00316, recording_2024-10-16_11-00-38_02539, leaf-off 2017-04-04 TMX7316010203-000243_pano_0001_001614/001615 and Wikimedia Commons Category:Herberg Zeeburg",
+  "facades": [
+    {
+      "name": "South entrance portico (Zeeburgerdijk 633-641)",
+      "bearing": 181,
+      "photo": "artifacts/landmark-briefs/herberg-zeeburg/w04-181.jpg",
+      "alongM": [6.0, 8.95],
+      "heightM": [0.1, 4.5],
+      "rows": [1],
+      "columns": 1,
+      "symmetric": false,
+      "gables": 0,
+      "note": "Central projecting classical entrance portico with double Monumentengroen glazed doors, 5x2 rectangular transom light framed by pilasters, wall lantern and house number plaque on left cheek."
+    },
+    {
+      "name": "South main facade (west bay, w05-181)",
+      "bearing": 181,
+      "photo": "artifacts/landmark-briefs/herberg-zeeburg/w05-181.jpg",
+      "alongM": [0.5, 5.5],
+      "heightM": [0.1, 4.5],
+      "rows": [1, 1],
+      "columns": 1,
+      "symmetric": false,
+      "gables": 0,
+      "note": "West bay of south main facade: 1 wide 5x4 multi-pane main-floor sash window above 1 souterrain window, SW corner downspout."
+    },
+    {
+      "name": "South main facade (east bay, w04-181)",
+      "bearing": 181,
+      "photo": "artifacts/landmark-briefs/herberg-zeeburg/w04-181.jpg",
+      "alongM": [9.2, 14.2],
+      "heightM": [0.1, 4.5],
+      "rows": [1, 1],
+      "columns": 1,
+      "symmetric": false,
+      "gables": 0,
+      "note": "East bay of south main facade: 1 wide 5x4 multi-pane main-floor sash window above 1 souterrain window, SE corner downspout."
+    },
+    {
+      "name": "West double-wing facade (south wing)",
+      "bearing": 272,
+      "photo": "artifacts/landmark-briefs/herberg-zeeburg/w02-272.jpg",
+      "alongM": [5.8, 12.6],
+      "heightM": [0.1, 4.5],
+      "rows": [2, 2],
+      "columns": 2,
+      "symmetric": true,
+      "gables": 0,
+      "note": "Wider south wing of west facade: 2 wide 5x4 multi-pane main-floor windows above 2 souterrain windows."
+    },
+    {
+      "name": "West double-wing facade (north wing)",
+      "bearing": 272,
+      "photo": "artifacts/landmark-briefs/herberg-zeeburg/w02-272.jpg",
+      "alongM": [0.4, 5.2],
+      "heightM": [0.1, 4.5],
+      "rows": [1, 2],
+      "columns": 2,
+      "symmetric": false,
+      "gables": 0,
+      "note": "Narrower north wing of west facade: 2 narrower 4x4 multi-pane main-floor windows above 1 souterrain window."
+    },
+    {
+      "name": "East double-wing facade (south wing)",
+      "bearing": 92,
+      "photo": "artifacts/landmark-briefs/herberg-zeeburg/w03-92.jpg",
+      "alongM": [4.2, 11.0],
+      "heightM": [0.1, 4.5],
+      "rows": [2, 2],
+      "columns": 2,
+      "symmetric": true,
+      "gables": 0,
+      "note": "Wider south wing of east facade (starting behind the 3.15 m projecting south portico): 2 wide 5x4 multi-pane main-floor windows above 2 souterrain windows."
+    },
+    {
+      "name": "East double-wing facade (north wing)",
+      "bearing": 92,
+      "photo": "artifacts/landmark-briefs/herberg-zeeburg/w03-92.jpg",
+      "alongM": [11.2, 16.0],
+      "heightM": [0.1, 4.5],
+      "rows": [1, 2],
+      "columns": 2,
+      "symmetric": false,
+      "gables": 0,
+      "note": "Narrower north wing of east facade mirroring west: 2 narrower 4x4 multi-pane main-floor windows above 1 souterrain window."
+    }
+  ]
+}

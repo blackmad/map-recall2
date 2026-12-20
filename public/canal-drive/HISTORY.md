@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Integration batch: Wave 7 — 3 landmarks (Herberg Zeeburg, Onderstation Westerpark, Renaultgebouw) + sagging footbridge decks (2026-12-20)
+
+- **Herberg Zeeburg (#522):** added bespoke landmark model `herberg-zeeburg.glb` and manual catalogue/builder entry (`Zeeburgerdijk 633–641`, `NL.IMBAG.Pand.0363100012096996`).
+- **Onderstation Westerpark (#524):** added bespoke landmark model `onderstation-westerpark.glb` and manual catalogue/builder entry (`Houtmankade 330–336`, `NL.IMBAG.Pand.0363100012078545`).
+- **Renaultgebouw (#526):** added bespoke landmark model `renaultgebouw.glb` and manual catalogue/builder entry (`Wibautstraat 224 / Prins Bernhardplein`, `NL.IMBAG.Pand.0363100012110168`).
+- **Sagging footbridge decks (#523):** lifted sagging footbridge decks bank-to-bank (`Geert Geertsenbrug` sag `0.90 → 0.26 m`), added low-bank polder piers and quay-coping back-skirt (`wayDecks.ts`, `piers.ts`, `water.ts`, `groundCell.ts`, `groundStore.ts`, `bridgeDeck.ts`), cleared ways `975251428` and `975251430` in cell `-4_0`, and added unit coverage in `openForPaths.test.ts` and `piers.test.ts`.
+- **Derived outputs & recompile note:** regenerated `signature-landmarks.json`, `model-dates.json`, `modelAssetVersions.json`, `modelSourceHashes.json`, LOD1/LOD2 models, `covers.json`, buurt pages, `content-stats.json`, and all stale browser bundles (`npm run check:bundles-fresh` green). Run `npm run world:compile` to publish these ground/building updates into pre-built `public/canal-drive/world/*` cells.
+
 ## Integration batch: Wave 6 — 3 landmarks (Flesseman, Bloemgrachtkerk, Rokin Plaza) + Changiweg embankments (2026-12-20)
 
 - **Flesseman (#517):** added bespoke landmark model `flesseman.glb` and manual catalogue/builder entry (`Nieuwmarkt 75–249`, `NL.IMBAG.Pand.0363100012183062`).

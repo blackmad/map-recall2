@@ -57,12 +57,12 @@
     }
   ],
   "counts": {
-    "manual-model": 796,
+    "manual-model": 797,
     "procedural-kit": 3,
     "no-building": 21,
     "held-model": 3,
     "recipe-model": 25,
-    "pending": 83
+    "pending": 82
   },
   "destinations": [
     {
@@ -11616,7 +11616,8 @@
       "lng": 4.88208,
       "queueRank": 903,
       "origin": "Wikipedia buildings",
-      "status": "pending",
+      "status": "manual-model",
+      "modelId": "onderstation-westerpark",
       "pandIds": [
         "0363100012078545"
       ],
@@ -11961,7 +11962,7 @@
       "lng": 4.95532,
       "queueRank": 918,
       "origin": "Wikipedia buildings",
-      "status": "pending",
+      "status": "manual-model",
       "pandIds": [
         "0363100012096996"
       ],
@@ -11975,7 +11976,8 @@
       },
       "identity": "confirmed",
       "taskNote": "Identity confirmed against nl.wikipedia \"Herberg Zeeburg\" and the BAG pand under its Wikidata point.",
-      "treatment": "review"
+      "treatment": "review",
+      "modelId": "herberg-zeeburg"
     },
     {
       "id": "wiki-renaultgebouw",
@@ -11984,7 +11986,7 @@
       "lng": 4.91713,
       "queueRank": 919,
       "origin": "Wikipedia buildings",
-      "status": "pending",
+      "status": "manual-model",
       "pandIds": [
         "0363100012110168"
       ],
@@ -11998,7 +12000,8 @@
       },
       "identity": "confirmed",
       "taskNote": "Identity confirmed against nl.wikipedia \"Renaultgebouw\" and the BAG pand under its Wikidata point.",
-      "treatment": "review"
+      "treatment": "building",
+      "modelId": "renaultgebouw"
     },
     {
       "id": "wiki-rechthuis-watergraafsmeer",
