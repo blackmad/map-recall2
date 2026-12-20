@@ -53,6 +53,8 @@ export const INDIE_BREAKOUT_TEMPLATES = [
   'yoga', 'bags', 'carpet', 'kidsClothes',
   // David 2026-12-19 (note b72d59e7 Evenstars): lingerie is its own generic kind, not a boutique. Appended last.
   'lingerie',
+  // P1 #7 (lane storefronts-boutique-20261219): independent shoe shops refined out of generic boutique. Appended last.
+  'shoeShop',
 ] as const;
 export type IndieTemplate = (typeof INDIE_TEMPLATES)[number] | (typeof INDIE_BREAKOUT_TEMPLATES)[number];
 
@@ -304,6 +306,8 @@ export const INDIE_LOOKS: Record<IndieTemplate, IndieLook> = {
   // Lingerie (Evenstars, Mary-Ann, Salon de Lingerie, Zardonni): a black board, blush script letters, a soft-lit room of
   // dressed forms (shopProps 'lingerie' archetype).
   lingerie: { fascia: '#1c181a', letters: '#f2cfd6', word: 'name', content: 'shelves', lit: true, goods: 'lingerie', face: 'script', frame: '#1c181a' },
+  // Independent shoe shops (P1 #7): dark espresso board, warm cream serif letters, shoe display shelves (shopProps 'shoes' archetype).
+  shoeShop: { fascia: '#26211e', letters: '#f2eadc', word: 'name', content: 'shelves', lit: true, goods: 'shoes', face: 'serif', frame: '#26211e' },
 };
 
 /**

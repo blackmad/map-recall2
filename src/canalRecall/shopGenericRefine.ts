@@ -8,7 +8,8 @@
 //                   fabric, esoteric, growshop ...). The rules below give the long tail an existing template.
 //
 // The result rides the extract's `refine` map (shopKinds2.ts, `?shopKinds2=0` off), so every row's template index is
-// unchanged. Pure: scripts/retail-ground/build-generic-refine.ts imports it.
+// unchanged. Pure: scripts/retail-ground/build-generic-refine.ts and build-boutique-refine.ts import it.
+import { LEATHER_GEAR } from './shopTrades.js';
 
 /** OSM shop values the published rules leave on the generic goods front, and the existing template each one reads as. */
 export const GOODS_TAIL: Readonly<Record<string, string>> = {
@@ -74,9 +75,13 @@ export function tagsForOvertureCategory(cat: string, name = ''): Record<string, 
   const OV: Record<string, [string, string, Record<string, string>?]> = {
     clothing_store: ['shop', 'clothes'], womens_clothing_store: ['shop', 'clothes'], mens_clothing_store: ['shop', 'clothes'],
     fashion_boutique: ['shop', 'clothes'], fashion_and_apparel_store: ['shop', 'clothes'], designer_clothing: ['shop', 'clothes'],
-    lingerie_store: ['shop', 'clothes'], fashion_accessories_store: ['shop', 'fashion_accessories'], shoe_store: ['shop', 'shoes'],
+    lingerie_store: ['shop', 'clothes', { clothes: 'lingerie' }], swimwear_store: ['shop', 'clothes', { clothes: 'lingerie' }],
+    fashion_accessories_store: ['shop', 'fashion_accessories'], shoe_store: ['shop', 'shoes'],
+    handbag_store: ['shop', 'bag'], leather_goods_store: ['shop', 'bag'],
     childrens_clothing_store: ['shop', 'clothes', { clothes: 'children' }], second_hand_store: ['shop', 'second_hand'],
-    vintage_store: ['shop', 'second_hand'], thrift_store: ['shop', 'second_hand'], antique_store: ['shop', 'antiques'],
+    second_hand_clothing_store: ['shop', 'second_hand'], vintage_store: ['shop', 'second_hand'], thrift_store: ['shop', 'second_hand'], antique_store: ['shop', 'antiques'],
+    sportswear_store: ['shop', 'sports'], bridal_shop: ['shop', 'tailor'], sunglasses_store: ['shop', 'optician'],
+    perfume_store: ['shop', 'cosmetics'], adult_store: ['shop', 'erotic'],
     hair_salon: ['shop', 'hairdresser'], hair_stylist: ['shop', 'hairdresser'], barber: ['shop', 'hairdresser'],
     beauty_salon: ['shop', 'beauty'], nail_salon: ['shop', 'beauty', { beauty: 'nails' }], spa: ['shop', 'beauty'],
     massage_therapy: ['shop', 'massage'], massage: ['shop', 'massage'], skin_care_and_makeup: ['shop', 'beauty'], tanning_salon: ['shop', 'beauty'],
@@ -192,6 +197,65 @@ export const INFERRED_TRADES: Readonly<Record<string, readonly [string, string]>
   'NL.IMBAG.Pand.0363100012076072': ['brownBar', 'Het uitvak: sports café'],
   'NL.IMBAG.Pand.0363100012178391': ['erotic', 'Red Rose: Wallen shop'],
   'NL.IMBAG.Pand.0363100012178227': ['recordShop', 'Lonely Girls: record store'],
-  'NL.IMBAG.Pand.0363100012178793': ['boutique', 'Shabbies: shoes'],
+  'NL.IMBAG.Pand.0363100012178793': ['shoeShop', 'Shabbies: shoes'],
   'NL.IMBAG.Pand.0363100012116184': ['hardware', 'BMN: building materials'],
 };
+
+/**
+ * P1 #7 (lane storefronts-boutique-20261219): curated Amsterdam trade and brand patterns that split the generic
+ * `boutique` catch-all (~803 rows) into specific trades. Order matters: shoe repair (`locksmith`) before `shoeShop`,
+ * kids' clothing before general `shoeShop`, explicit specialty trades before broader ones.
+ */
+const BOUTIQUE_NAME_TRADES: ReadonlyArray<[RegExp, string]> = [
+  [/\b(schoenmaker\w*|sleutel\w*|hakkenbar|locksmith|mister ?minit)\b/i, 'locksmith'],
+  [/\b(kids?|kinder\w*|baby|babies|bambini|enfant\w*|petit bateau|gray label|mini rodini|bobo choses|jacadi|bonpoint|prenatal|noppies)\b/i, 'kidsClothes'],
+  [/\b(lingerie|corset\w*|ondergoed|badmode|swimwear|bikini|bodyline|hunkem[oö]ller|livera|intimissimi|oysho|marlies dekkers|love stories|chantelle|aubade|superbra|evenstars|calzedonia|tezenis|agent provocateur|wolford|falke|beenmode)\b/i, 'lingerie'],
+  [/\b(schoen\w*|shoes?|sneakers?|boots?|laars\w*|footwear|clarks|camper|birkenstock|dr\.? ?martens|timberland|vans|converse|geox|ecco|shabbies|bally|jimmy choo|reinhard frans|floris van bommel|van lier|santoni|mascolori|toms|veja|baskets|shoebaloo|caland schoen|allbirds|havaianas|crocs|mephisto|wolky|durea|fred de la bretoni[eè]re|toral|miista|vagabond|magnanni|greve|van bommel|trippen|paul warmer|workshoes)\b/i, 'shoeShop'],
+  [/\b(tassen|bags?|luggage|koffer\w*|lederwaren|rucksack|backpack|handbag\w*|longchamp|freitag|nortvi|samsonite|rimowa|kipling|eastpak|tumi|o my bag|susan bijl|herschel|rains|mandarina duck|cowboysbag|bric'?s|delsey|secrid|myomy|mag bag|grote tas)\b/i, 'bags'],
+  [/(?:^|\b)(vintage|2nd|second ?hand|tweedehands|thrift|kringloop|preloved|relove|re-?love|re-?wear|zipper|marbles|laura dols|rumors|we are vintage|episode|ij-?hallen|mood indigo|penny ?lane|open closet|just2nd\w*|consignment|swap)\b/i, 'secondHand'],
+  [/\b(juwel\w*|jewel\w*|sieraden|bijou\w*|goudsmid|edelsmid|diamond\w*|watch\w*|horloge\w*|anna ?\+ ?nina|my jewellery|cluse|rosefield|swarovski|pandora|tiffany|cartier|bulgari|bvlgari|chopard|omega|rolex|tag heuer|breitling|jaeger|montblanc|fossil|swatch|pdpaola|a beautiful story|lyppens|bonebakker|gassan)\b/i, 'jeweller'],
+  [/\b(sport\w*|outdoor|surf\w*|skate\w*|running|cycling|golf|tennis|ski\w*|snowboard\w*|activewear|patagonia|north face|arc'?teryx|lululemon|adidas|nike|puma|asics|new balance|rapha|napapijri|columbia|kathmandu|salomon|helly hansen|peak performance|fj[aä]llr[aä]ven|under armour|reebok|fila|quiksilver|billabong|roxy|volcom|carhartt|gymshark)\b/i, 'sportsShop'],
+  [/\b(kleermak\w*|kledingreparat\w*|tailor\w*|bespoke|maatpak\w*|bridal|bruids\w*|trouwpak\w*|trouwjurk\w*|togamak\w*|naai\w*|stoffen|alterat\w*|suit ?supply|suitsupply|new tailor|smoking huren|atelier maja)\b/i, 'tailor'],
+  [/\b(optiek|optic\w*|bril\w*|eyewear|sunglass\w*|zonnebril\w*|ace ?& ?tate|polette|ray-?ban|persol|dick moby|moscot|oliver peoples|specsavers|pearle|hans anders|eyewish|sunny cords)\b/i, 'opticien'],
+  [/\b(parfumerie|perfum\w*|cosmetic\w*|skincare|sephora|douglas|ici paris|rituals|aesop|lush|kiehl'?s|mac cosmetics|skins cosmetics)\b/i, 'drugstore'],
+  [/\b(hemp\w*|cannabis|smartshop)\b/i, 'smartshop'],
+  [/\b(souvenir\w*)\b/i, 'souvenir'],
+  [/\b(gift\w*|cadeau\w*|kado\w*|stationery|papierwaren|kaarten|feest\w*|party)\b/i, 'stationery'],
+  [/\b(homeware|wonen|woonwinkel|interieur|bedtextiel|linnen|keramiek|ceramic\w*|kaarsen|candles|meubel\w*|furniture)\b/i, 'homeShop'],
+];
+
+/**
+ * Refine a generic `boutique` row into a specific trade from its OSM tags or name/brand, or null when it is a genuine
+ * clothing/fashion boutique (or one of the leather-gear boutiques that explicitly keep `boutique`).
+ */
+export function boutiqueRefineTemplate(tags: Readonly<Record<string, string>>): string | null {
+  const name = (tags.name ?? tags.brand ?? '').trim();
+  const lower = name.toLowerCase();
+  // Owner rulings (shopTrades.ts): Mister B, ROB, Gays & Gadgets, Underground Fetish keep `boutique` (leather room).
+  if (LEATHER_GEAR.test(lower)) return null;
+  const shop = (tags.shop ?? '').split(';')[0].trim().toLowerCase();
+  const clothes = (tags.clothes ?? '').toLowerCase();
+  const secondHand = (tags.second_hand ?? '').toLowerCase();
+
+  // Explicit OSM tags first.
+  if (shop === 'second_hand' || shop === 'charity' || secondHand === 'yes' || secondHand === 'only' || /second_hand/.test(tags.shop ?? '')) return 'secondHand';
+  if (shop === 'baby_goods' || /\b(children|babies|baby|kids)\b/.test(clothes)) return 'kidsClothes';
+  if (/\b(underwear|lingerie|swimwear)\b/.test(clothes)) return 'lingerie';
+  if (shop === 'shoes') return 'shoeShop';
+  if (shop === 'bag' || shop === 'luggage' || shop === 'leather') return 'bags';
+  if (shop === 'jewelry' || shop === 'watches') return 'jeweller';
+  if (shop === 'sunglasses' || shop === 'optician') return 'opticien';
+  if (shop === 'sports' || shop === 'outdoor' || /\b(sports|outdoor|workwear)\b/.test(clothes)) return 'sportsShop';
+  if (shop === 'tailor' || tags.craft === 'tailor' || /\b(wedding|suits)\b/.test(clothes)) return 'tailor';
+  if (shop === 'shoe_repair' || tags.craft === 'shoemaker' || shop === 'locksmith') return 'locksmith';
+  if (shop === 'gift' || shop === 'stationery' || shop === 'craft' || shop === 'party') return 'stationery';
+  if (shop === 'souvenir') return 'souvenir';
+  if (shop === 'houseware' || shop === 'interior_decoration' || shop === 'bed' || shop === 'antiques' || shop === 'curtain') return 'homeShop';
+  if (shop === 'perfumery' || shop === 'cosmetics' || shop === 'chemist') return 'drugstore';
+
+  // Name / brand rules for shops tagged generically (shop=clothes, shop=boutique, shop=fashion_accessories, or name-only).
+  for (const [re, tpl] of BOUTIQUE_NAME_TRADES) {
+    if (re.test(name)) return tpl;
+  }
+  return null;
+}

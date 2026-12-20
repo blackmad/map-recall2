@@ -36,6 +36,7 @@ export function archetypeFor(tpl: string, id = ''): string {
   if (tpl === 'vape') return 'vape';
   // Lane shopdata-20261217: bag shops take the luggage room (Freitag, Nortvi); yoga, carpet and kids' clothing their own.
   if (tpl === 'bags') return 'luggage';
+  if (tpl === 'shoeShop') return 'shoes';
   if (tpl === 'yoga' || tpl === 'carpet' || tpl === 'kidsClothes') return tpl;
   if (tpl === 'musicStore' || /\b(piano|vleugel|clavis|cristofori|keymusic)\b/.test(k)) return 'musicStore';
   if (tpl === 'coffeeBar') return 'coffeeBar';
