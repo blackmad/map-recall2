@@ -5,14 +5,16 @@ import type { BuiltCell } from '../../src/canalRecall/ownGround/groundCell.ts';
 export const RIDER_HALF_M = 0.6, RIDER_LOW_M = 0.4, RIDER_HIGH_M = 2.5;
 
 /** What stands across the rider along `line` (x, y, street z): layer -> the lowest height over the street, metres. */
-export function acrossRider(cells: readonly BuiltCell[], line: readonly (readonly [number, number, number])[]): Map<string, number> {
+export function acrossRider(cells: readonly BuiltCell[], line: readonly (readonly [number, number, number])[], /** Filled with the half metres along the line where each layer stands. */ where?: Map<string, Set<number>>): Map<string, number> {
   const found = new Map<string, number>();
   for (const c of cells) for (const [layer, m] of Object.entries(c.layers)) {
     if (!m?.indices) continue;
     const P = m.positions, I = m.indices;
+    let run = 0;
     for (let i = 0; i + 1 < line.length; i++) {
       const [ax, ay, z0] = line[i], [bx, by, z1] = line[i + 1], L = Math.hypot(bx - ax, by - ay);
       if (L < 1e-6) continue;
+      const s0 = run; run += L;
       const ux = (bx - ax) / L, uy = (by - ay) / L;
       for (let t = 0; t < I.length; t += 3) {
         // The triangle clipped to the rider's box: (along, across, height over the street's own line).
@@ -24,7 +26,9 @@ export function acrossRider(cells: readonly BuiltCell[], line: readonly (readonl
           for (let q = 0; q < poly.length; q++) { const A = poly[q], B = poly[(q + 1) % poly.length], da = (A[a] - lim) * sign, db = (B[a] - lim) * sign; if (da > 1e-6) out.push(A); if ((da > 1e-6) !== (db > 1e-6)) { const w = da / (da - db); out.push(A.map((v, n) => v + (B[n] - v) * w)); } }
           poly = out;
         }
-        if (poly.length >= 3) found.set(layer, Math.min(found.get(layer) ?? 99, ...poly.map(q => q[2])));
+        if (poly.length < 3) continue;
+        found.set(layer, Math.min(found.get(layer) ?? 99, ...poly.map(q => q[2])));
+        if (where) { const at = where.get(layer) ?? where.set(layer, new Set()).get(layer)!, s = poly.map(q => q[0] + s0); for (let n = Math.floor(Math.min(...s) * 2); n <= Math.floor(Math.max(...s) * 2); n++) at.add(n); }
       }
     }
   }

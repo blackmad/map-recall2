@@ -12,7 +12,7 @@ import { ringCells } from './levels/ringCells.ts';
 
 type V = [number, number];
 const ROOT = 'public/data/extracts/amsterdam', RAIL_HALF_M = 2.6, TO = process.argv.find(a => a.startsWith('--to='))?.slice(5) ?? 'src/canalRecall/ownGround', OUT = `${TO}/underRailFloors.json`;
-const HALF: Record<string, number> = { primary: 6, secondary: 5.5, tertiary: 4.5, residential: 3.5, unclassified: 3.5, living_street: 3, service: 2.5, pedestrian: 3, cycleway: 2, footway: 1.5, path: 1.5 };
+const HALF: Record<string, number> = { primary: 6, secondary: 5.5, tertiary: 4.5, residential: 3.5, unclassified: 3.5, living_street: 3, service: 2.5, busway: 3.5, pedestrian: 3, cycleway: 2, footway: 1.5, path: 1.5 };
 /** Streets left as AHN has them: on their floor the check still finds the track itself under 2.5 m up, so the rails' level there is not over a street (a yard, a ramp or a rail way wrongly tagged a bridge); check:under-rail, 2026-12-19. */
 const EXCLUDED = new Set([1023788384, 1024339129, 1024339130, 604727373, 112515068, 43278123, 532747587, 737950168, 1361458551, 1389653794, 35400277, 35400278]);
 /** Streets whose floor runs on past the deck beside a bank the panorama shows walled (metres): the Westerdokskade service road, on to the bridge BRU0095 (Track14_Sphere_00114). */
@@ -48,15 +48,26 @@ const read = async (p: string) => { const b = readFileSync(`${ROOT}/${p}`); retu
 const store = new GroundStore(read, { parks: true, roads: true, rails: true, underRail: false });
 await store.init();
 const datum = store.surface.datumNAP;
+/**
+ * The decks themselves, rail (railDeckRings.json) and the reviewed road crossings' (data/crossings/runtime.json): AHN has no ground under
+ * any of them, and a station's deck runs metres past its outer track (check-under-decks.ts, 2026-12-20: 132 streets and paths under a deck
+ * had something across the rider, most of them climbing such a hump that no rail line's own width reached).
+ */
+type Deck = { ring: V[]; box: readonly [number, number, number, number] };
+const deckOf = (geo: V[]): Deck => { const ring = geo.map(p => toLocal(p[0], p[1]) as V), xs = ring.map(p => p[0]), ys = ring.map(p => p[1]); return { ring, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] }; };
+const crossings = JSON.parse(readFileSync('data/crossings/runtime.json', 'utf8')), records = (Array.isArray(crossings) ? crossings : crossings.records) as { reviewed?: boolean; plan: { decks: { ring: V[] }[] } }[];
+const DECKS: Deck[] = [...(JSON.parse(readFileSync('src/canalRecall/ownGround/railDeckRings.json', 'utf8')) as { ring: V[] }[]).map(d => deckOf(d.ring)), ...records.filter(r => r.reviewed).flatMap(r => r.plan.decks.map(d => deckOf(d.ring)))];
+const inDeck = (d: Deck, x: number, y: number) => x >= d.box[0] && x <= d.box[2] && y >= d.box[1] && y <= d.box[3] && inPolygon([x, y], [d.ring]);
 const out = new Map<string, UnderRailFloor & { hump: number; line: V[]; z: number[]; runOn?: boolean[] }>(), allRails: V[][] = [], streets = new Map<number, { half: number; pts: V[] }>(), waters: ((x: number, y: number) => boolean)[] = [];
 for (const key of ringCells()) {
   const input = await store.cellInput(key, 0), rails = [...(input.rails ?? []), ...(input.railsAround ?? [])].filter(r => r.bridge).map(r => r.points as V[]);
-  if (!rails.length) continue;
+  const around = new Set([key, ...GroundStore.neighbours(key)]), decks = DECKS.filter(d => d.ring.some(p => around.has(store.cellAt(p[0], p[1]))));
+  if (!rails.length && !decks.length) continue;
   allRails.push(...rails);
   const polys = input.waterAround.flatMap(w => w.polygons);
   const boxes = polys.map(r => { const xs = r[0].map(q => q[0]), ys = r[0].map(q => q[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; });
   waters.push((x, y) => polys.some((r, i) => x >= boxes[i][0] && x <= boxes[i][2] && y >= boxes[i][1] && y <= boxes[i][3] && inPolygon([x, y], r as readonly (readonly V[])[])));
-  const underRail = (x: number, y: number) => rails.some(p => p.some((a, i) => { const b = p[i + 1]; if (!b) return false; const dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1e-9))); return Math.hypot(a[0] + dx * t - x, a[1] + dy * t - y) <= RAIL_HALF_M; }));
+  const underRail = (x: number, y: number) => decks.some(d => inDeck(d, x, y)) || rails.some(p => p.some((a, i) => { const b = p[i + 1]; if (!b) return false; const dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1e-9))); return Math.hypot(a[0] + dx * t - x, a[1] + dy * t - y) <= RAIL_HALF_M; }));
   // Ways of one street joined end to end, so a rim may lie on the next way.
   const ways = [input.osm, ...(input.osmAround ?? [])].flatMap(o => o?.ways ?? []).filter(w => HALF[w.tags.highway] && !(w.tags.bridge && w.tags.bridge !== 'no') && !(w.tags.tunnel && w.tags.tunnel !== 'no')).map(w => ({ id: w.id, tags: w.tags, half: HALF[w.tags.highway], pts: w.g.map(p => toLocal(p[0], p[1]) as V) }));
   for (const w of ways) streets.set(w.id, w);
@@ -107,7 +118,7 @@ for (const f of list) {
       const at = (d: number): V => [p[0] + n[0] * d, p[1] + n[1] * d], pad = f.half + FLOOR_PAD_M;
       let to = 0;
       const on = !!f.runOn?.[i];
-      if (near(allRails, p, 6)) for (let d = f.half + 0.5; d <= REACH_M && !to; d += 0.5) {
+      if (near(allRails, p, 6) || DECKS.some(d => inDeck(d, p[0], p[1]))) for (let d = f.half + 0.5; d <= REACH_M && !to; d += 0.5) {
         const q = at(d);
         if (waters.some(w => w(q[0], q[1]))) to = d; else if (list.some(o => o !== f && o.line.some((c, k) => { const e = o.line[k + 1]; if (!e) return false; const h = toSeg(q, c, e); return h.d < o.half && Math.abs(o.z[k] + (o.z[k + 1] - o.z[k]) * h.t - f.z[i]) < SAME_LEVEL_M; }))) to = Math.max(0.1, d - STEP_ROOM_M);
       }

@@ -26,6 +26,7 @@
 // the land sampled every FLOOR_SAMPLE_M along it (centre and both top edges) and both its stations raised by the
 // worst deficit, and each toe stands `toeLift` over the highest land along its edge.
 
+import { toLocal } from './gameFrame.js';
 import earcut from 'earcut';
 import { emptyMesh, vertex, vertexNormals, type MeshArrays } from './drape.js';
 import { ABUTMENT_M, levelAt, RAIL_GRADE, type WayLevel } from './railProfile.js';
@@ -74,6 +75,14 @@ export function encodeRail(ways: readonly RailWay[]): number[] {
   return out;
 }
 
+/**
+ * Tracks OSM has as bridges that lie on flat, dry ground at the level of the street they cross: level crossings. As decks
+ * their slab stood 0.6 m over the road. Named, as a deck over a hole AHN filled looks the same in the relief.
+ */
+const NOT_BRIDGES: readonly { name: string; at: Vec2; reach: number }[] = [
+  // Three harbour sidings over the Contactweg: track -1.1 to -0.6 m over their whole 27 m, the road between them the same.
+  { name: 'Contactweg', at: toLocal(4.85547, 52.39771), reach: 30 },
+];
 export function decodeRail(cell: RailCell): RailWay[] {
   const out: RailWay[] = [], w = cell.w;
   for (let i = 0; i + 1 < w.length;) {
@@ -82,7 +91,7 @@ export function decodeRail(cell: RailCell): RailWay[] {
     for (let j = 0; j < n; j++) points.push([w[i + 2 + 2 * j] / 10, w[i + 3 + 2 * j] / 10]);
     i += 2 + 2 * n;
     const kind = KIND_OF[code & 15];
-    if (kind && points.length >= 2) out.push({ kind, bridge: (code & RAIL_BRIDGE) !== 0, service: (code & RAIL_SERVICE) !== 0, points });
+    if (kind && points.length >= 2) out.push({ kind, bridge: (code & RAIL_BRIDGE) !== 0 && !NOT_BRIDGES.some(b => points.every(p => Math.hypot(p[0] - b.at[0], p[1] - b.at[1]) <= b.reach)), service: (code & RAIL_SERVICE) !== 0, points });
   }
   return out;
 }
