@@ -47,7 +47,7 @@
       "panoId": "recording_2025-09-26_13-32-36_00316",
       "capturedAt": "2025-09-26",
       "checked": true,
-      "note": "West double-wing facade documented in 2025-09-26 panorama and Wikimedia Commons Zeeburgerdijk 633.jpg (CC BY-SA 3.0) and pic1 (Public Domain): two parallel hipped roofs (wider/taller south wing + lower north wing), 2 white-cheeked hip dormers, small brick valley chimney, 4 multi-pane sash windows (2 wide 6x4 + 2 narrower 4x4), basement windows, valley & corner downspouts, and wrought-iron wall anchors.",
+      "note": "West double-wing facade documented in 2025-09-26 panorama and Wikimedia Commons Zeeburgerdijk 633.jpg (CC BY-SA 3.0) and pic1 (Public Domain): two parallel hipped roofs (wider/taller south wing + lower north wing), 2 white-cheeked hip dormers, small brick valley chimney, 4 multi-pane sash windows (2 wide 5x4 + 2 narrower 4x4), basement windows, valley & corner downspouts, and wrought-iron wall anchors.",
       "items": [
         {
           "id": "double-parallel-hipped-roofs",
@@ -73,7 +73,7 @@
           "where": "west facade main floor (y 2.0-3.5 m) and souterrain (y 0.1-0.8 m)",
           "approxSizeM": [13.1, 4.6],
           "plan": "modelled",
-          "how": "four cut-in multi-pane sash windows (2 wide 6x4 bays on south wing, 2 narrower 4x4 bays on north wing) with white frames, stone sills, 3 basement windows, profiled eaves cornice, valley & corner downspouts and wrought-iron wall anchors",
+          "how": "four cut-in multi-pane sash windows (2 wide 5x4 bays on south wing, 2 narrower 4x4 bays on north wing) with white frames, stone sills, 3 basement windows, profiled eaves cornice, valley & corner downspouts and wrought-iron wall anchors",
           "seenIn": "recording_2025-09-26_13-32-36_00316 (2025-09-26) and Wikimedia Commons Zeeburgerdijk 633.jpg (2011, CC BY-SA 3.0)"
         }
       ]
@@ -141,7 +141,7 @@
           "where": "south east wing main floor (y 2.0-3.5 m), souterrain (y 0.1-0.9 m) and south roof slope",
           "approxSizeM": [5.72, 4.6],
           "plan": "modelled",
-          "how": "wide cut-in 6x4 multi-pane sash window with stone sill above a low 4x2 souterrain window, wrought-iron wall anchors, profiled eaves cornice, SE corner downspout and sloped roof skylight",
+          "how": "wide cut-in 5x4 multi-pane sash window with stone sill above a low 4x2 souterrain window, wrought-iron wall anchors, profiled eaves cornice, SE corner downspout and sloped roof skylight",
           "seenIn": "recording_2025-09-26_12-26-58_02306 (2025-09-26), TMX7316010203-000243_pano_0001_001615 (2017-04-04), and Wikimedia Commons pic3 (Public Domain)"
         }
       ]
@@ -166,7 +166,7 @@
           "where": "south west wing main floor (y 2.0-3.5 m), souterrain (y 0.1-0.9 m) and south roof slope",
           "approxSizeM": [5.73, 4.6],
           "plan": "modelled",
-          "how": "symmetric wide cut-in 6x4 multi-pane sash window with stone sill above a low 4x2 souterrain window, wrought-iron wall anchors, profiled eaves cornice, SW corner downspout and sloped roof skylight",
+          "how": "symmetric wide cut-in 5x4 multi-pane sash window with stone sill above a low 4x2 souterrain window, wrought-iron wall anchors, profiled eaves cornice, SW corner downspout and sloped roof skylight",
           "seenIn": "recording_2025-09-26_12-26-58_02308 (2025-09-26), TMX7316010203-000243_pano_0001_001615 (2017-04-04), and Wikimedia Commons pic1 (Public Domain)"
         }
       ]

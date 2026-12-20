@@ -257,7 +257,7 @@ export function buildHerbergZeeburg(_w: number, _d: number, b: BuildingTools) {
       {t0: cx - 0.73, t1: cx + 0.73, y0: 0.08, y1: 0.88, depth: 0.16, arch: 0}, // souterrain window
     ];
     solidCutWall(fSouthW, 0, yEave, cuts, 'concrete', ['concrete', 'concrete'], ['glass', 'glass']);
-    dressMultiPaneWindow(fSouthW, cx, 2.02, 1.58, 1.50, 0.18, 6, 4, {transomRatio: 0.62});
+    dressMultiPaneWindow(fSouthW, cx, 2.02, 1.58, 1.50, 0.18, 5, 4, {transomRatio: 0.62});
     dressMultiPaneWindow(fSouthW, cx, 0.08, 1.46, 0.80, 0.16, 4, 2, {sill: false, frameThick: 0.05});
     addPlinth(fSouthW, [[cx - 0.80, cx + 0.80]]);
     addEavesCornice(fSouthW, yEave, 0.18, 0.0);
@@ -273,7 +273,7 @@ export function buildHerbergZeeburg(_w: number, _d: number, b: BuildingTools) {
       {t0: cx - 0.73, t1: cx + 0.73, y0: 0.08, y1: 0.88, depth: 0.16, arch: 0},
     ];
     solidCutWall(fSouthE, 0, yEave, cuts, 'concrete', ['concrete', 'concrete'], ['glass', 'glass']);
-    dressMultiPaneWindow(fSouthE, cx, 2.02, 1.58, 1.50, 0.18, 6, 4, {transomRatio: 0.62});
+    dressMultiPaneWindow(fSouthE, cx, 2.02, 1.58, 1.50, 0.18, 5, 4, {transomRatio: 0.62});
     dressMultiPaneWindow(fSouthE, cx, 0.08, 1.46, 0.80, 0.16, 4, 2, {sill: false, frameThick: 0.05});
     addPlinth(fSouthE, [[cx - 0.80, cx + 0.80]]);
     addEavesCornice(fSouthE, yEave, 0.0, 0.18);
@@ -428,8 +428,8 @@ export function buildHerbergZeeburg(_w: number, _d: number, b: BuildingTools) {
     solidCutWall(fWest, 0, yEave, cuts, 'concrete', Array(cuts.length).fill('concrete'), Array(cuts.length).fill('glass'));
     dressMultiPaneWindow(fWest, 1.57, 2.02, 1.34, 1.44, 0.18, 4, 4, {transomRatio: 0.62});
     dressMultiPaneWindow(fWest, 3.82, 2.02, 1.34, 1.44, 0.18, 4, 4, {transomRatio: 0.62});
-    dressMultiPaneWindow(fWest, 7.34, 2.02, 1.72, 1.44, 0.18, 6, 4, {transomRatio: 0.62});
-    dressMultiPaneWindow(fWest, 10.61, 2.02, 1.72, 1.44, 0.18, 6, 4, {transomRatio: 0.62});
+    dressMultiPaneWindow(fWest, 7.34, 2.02, 1.72, 1.44, 0.18, 5, 4, {transomRatio: 0.62});
+    dressMultiPaneWindow(fWest, 10.61, 2.02, 1.72, 1.44, 0.18, 5, 4, {transomRatio: 0.62});
     dressMultiPaneWindow(fWest, 3.82, 0.08, 1.14, 0.70, 0.16, 4, 2, {sill: false, frameThick: 0.05});
     dressMultiPaneWindow(fWest, 7.34, 0.08, 1.38, 0.70, 0.16, 4, 2, {sill: false, frameThick: 0.05});
     dressMultiPaneWindow(fWest, 10.61, 0.08, 1.38, 0.70, 0.16, 4, 2, {sill: false, frameThick: 0.05});
@@ -459,8 +459,8 @@ export function buildHerbergZeeburg(_w: number, _d: number, b: BuildingTools) {
       {t0: 8.71, t1: 9.85, y0: 0.08, y1: 0.78, depth: 0.16, arch: 0},
     ];
     solidCutWall(fEast, 0, yEave, cuts, 'concrete', Array(cuts.length).fill('concrete'), Array(cuts.length).fill('glass'));
-    dressMultiPaneWindow(fEast, 2.49, 2.02, 1.72, 1.44, 0.18, 6, 4, {transomRatio: 0.62});
-    dressMultiPaneWindow(fEast, 5.76, 2.02, 1.72, 1.44, 0.18, 6, 4, {transomRatio: 0.62});
+    dressMultiPaneWindow(fEast, 2.49, 2.02, 1.72, 1.44, 0.18, 5, 4, {transomRatio: 0.62});
+    dressMultiPaneWindow(fEast, 5.76, 2.02, 1.72, 1.44, 0.18, 5, 4, {transomRatio: 0.62});
     dressMultiPaneWindow(fEast, 9.28, 2.02, 1.34, 1.44, 0.18, 4, 4, {transomRatio: 0.62});
     dressMultiPaneWindow(fEast, 11.53, 2.02, 1.34, 1.44, 0.18, 4, 4, {transomRatio: 0.62});
     dressMultiPaneWindow(fEast, 2.49, 0.08, 1.38, 0.70, 0.16, 4, 2, {sill: false, frameThick: 0.05});

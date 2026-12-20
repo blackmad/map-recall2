@@ -24,7 +24,7 @@
       "columns": 1,
       "symmetric": false,
       "gables": 0,
-      "note": "West bay of south main facade: 1 wide 6x4 multi-pane main-floor sash window above 1 souterrain window, SW corner downspout."
+      "note": "West bay of south main facade: 1 wide 5x4 multi-pane main-floor sash window above 1 souterrain window, SW corner downspout."
     },
     {
       "name": "South main facade (east bay, w04-181)",
@@ -36,7 +36,7 @@
       "columns": 1,
       "symmetric": false,
       "gables": 0,
-      "note": "East bay of south main facade: 1 wide 6x4 multi-pane main-floor sash window above 1 souterrain window, SE corner downspout."
+      "note": "East bay of south main facade: 1 wide 5x4 multi-pane main-floor sash window above 1 souterrain window, SE corner downspout."
     },
     {
       "name": "West double-wing facade (south wing)",
@@ -48,7 +48,7 @@
       "columns": 2,
       "symmetric": true,
       "gables": 0,
-      "note": "Wider south wing of west facade: 2 wide 6x4 multi-pane main-floor windows above 2 souterrain windows."
+      "note": "Wider south wing of west facade: 2 wide 5x4 multi-pane main-floor windows above 2 souterrain windows."
     },
     {
       "name": "West double-wing facade (north wing)",
@@ -72,7 +72,7 @@
       "columns": 2,
       "symmetric": true,
       "gables": 0,
-      "note": "Wider south wing of east facade (starting behind the 3.15 m projecting south portico): 2 wide 6x4 multi-pane main-floor windows above 2 souterrain windows."
+      "note": "Wider south wing of east facade (starting behind the 3.15 m projecting south portico): 2 wide 5x4 multi-pane main-floor windows above 2 souterrain windows."
     },
     {
       "name": "East double-wing facade (north wing)",
