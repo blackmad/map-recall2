@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "id": "herberg-zeeburg",
+  "pand": "0363100012096996",
+  "brief": "scripts/landmarks/herberg-zeeburg-brief.md",
+  "signature": [
+    "south-entrance-portico-pediment",
+    "double-parallel-hipped-roofs",
+    "se-brick-chimney-pots",
+    "hip-dormers-four-sides"
+  ],
+  "walls": [
+    {
+      "tag": "w01-2",
+      "bearing": 2,
+      "lengthM": 14.4,
+      "centre": [
+        4.955327,
+        52.3663725
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "North garden facade facing away from Zeeburgerdijk (no panorama within 35 m). Modelled in the same white-plastered 18th-century system as the documented south/west/east elevations.",
+      "items": [
+        {
+          "id": "north-windows-inferred",
+          "kind": "window-shape",
+          "where": "north garden facade, 4 main-floor bays (y 2.0-3.5 m) and 2 souterrain bays (y 0.1-0.8 m)",
+          "approxSizeM": [14.4, 4.6],
+          "plan": "simplified",
+          "how": "symmetric 4-bay cut-in multi-pane sash windows with white frames/mullions, stone sills, 2 basement windows, continuous eaves cornice, downspouts and wrought-iron wall anchors; inferred",
+          "seenIn": "inferred: no panorama within 35 m; system of photographed west/east/south facades (recording_2025-09-26_12-26-58_02306, recording_2025-09-26_13-32-36_00316)"
+        }
+      ]
+    },
+    {
+      "tag": "w02-272",
+      "bearing": 272,
+      "lengthM": 13.1,
+      "centre": [
+        4.955219,
+        52.366315
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-26_13-32-36_00316",
+      "capturedAt": "2025-09-26",
+      "checked": true,
+      "note": "West double-wing facade documented in 2025-09-26 panorama and Wikimedia Commons Zeeburgerdijk 633.jpg (CC BY-SA 3.0) and pic1 (Public Domain): two parallel hipped roofs (wider/taller south wing + lower north wing), 2 white-cheeked hip dormers, small brick valley chimney, 4 multi-pane sash windows (2 wide 6x4 + 2 narrower 4x4), basement windows, valley & corner downspouts, and wrought-iron wall anchors.",
+      "items": [
+        {
+          "id": "double-parallel-hipped-roofs",
+          "kind": "other",
+          "where": "main roofs spanning both parallel wings, y 4.6-8.9 m",
+          "approxSizeM": [14.4, 4.3],
+          "plan": "modelled",
+          "how": "two parallel dark charcoal Dutch pantile hipped roofs (south ridge 8.90 m, north ridge 7.58 m) meeting at a central east-west valley with ridge caps, hip ribs and west valley brick chimney",
+          "seenIn": "recording_2025-09-26_13-32-36_00316 (2025-09-26) and Wikimedia Commons Zeeburgerdijk 633.jpg (2011, CC BY-SA 3.0)"
+        },
+        {
+          "id": "hip-dormers-four-sides",
+          "kind": "window-shape",
+          "where": "west and east hip slopes of both south and north roofs, y 4.86-6.75 m",
+          "approxSizeM": [1.38, 1.85],
+          "plan": "modelled",
+          "how": "four flat-roofed white-cheeked dormers (dakkapellen) with cut-in double casement windows, white mullions, projecting moulded cornice lids and lead flashing aprons",
+          "seenIn": "recording_2025-09-26_13-32-36_00316 (2025-09-26), recording_2024-10-16_11-00-38_02539 (2024-10-16), and Wikimedia Commons Zeeburgerdijk 633.jpg / pic3"
+        },
+        {
+          "id": "west-multipane-sash-windows",
+          "kind": "window-shape",
+          "where": "west facade main floor (y 2.0-3.5 m) and souterrain (y 0.1-0.8 m)",
+          "approxSizeM": [13.1, 4.6],
+          "plan": "modelled",
+          "how": "four cut-in multi-pane sash windows (2 wide 6x4 bays on south wing, 2 narrower 4x4 bays on north wing) with white frames, stone sills, 3 basement windows, profiled eaves cornice, valley & corner downspouts and wrought-iron wall anchors",
+          "seenIn": "recording_2025-09-26_13-32-36_00316 (2025-09-26) and Wikimedia Commons Zeeburgerdijk 633.jpg (2011, CC BY-SA 3.0)"
+        }
+      ]
+    },
+    {
+      "tag": "w03-92",
+      "bearing": 92,
+      "lengthM": 13,
+      "centre": [
+        4.9554305,
+        52.3663125
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2024-10-16_11-00-38_02539",
+      "capturedAt": "2024-10-16",
+      "checked": true,
+      "note": "East double-wing facade documented in 2024-10-16 panorama (showing north hip dormer) and Wikimedia Commons pic3 (showing SE corner window, eaves cornice, downspout and south hip dormer).",
+      "items": [
+        {
+          "id": "east-dormers-and-windows",
+          "kind": "window-shape",
+          "where": "east facade main floor (y 2.0-3.5 m), souterrain (y 0.1-0.8 m) and east roof hips (y 4.86-6.75 m)",
+          "approxSizeM": [13.0, 6.7],
+          "plan": "modelled",
+          "how": "mirrors the west facade with 4 cut-in multi-pane sash windows across the two wings, 3 basement windows, profiled eaves cornice, valley & SE corner downspouts, wall anchors and 2 flat-roofed hip dormers",
+          "seenIn": "recording_2024-10-16_11-00-38_02539 (2024-10-16) and Wikimedia Commons Herberg Zeeburg pic3 (2016, Public Domain)"
+        }
+      ]
+    },
+    {
+      "tag": "w04-181",
+      "bearing": 181,
+      "lengthM": 5.7,
+      "centre": [
+        4.955386,
+        52.3662545
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-26_12-26-58_02306",
+      "capturedAt": "2025-09-26",
+      "checked": true,
+      "note": "South entrance facade (Zeeburgerdijk 633-641), east half plus projecting central classical entrance portico, documented in 2025-09-26 panorama, leaf-off 2017/2020 panoramas, and Wikimedia Commons pic2/pic3.",
+      "items": [
+        {
+          "id": "south-entrance-portico-pediment",
+          "kind": "canopy",
+          "where": "central projecting south entrance portico (2.92 m x 3.15 m), y 0.0-6.72 m",
+          "approxSizeM": [2.92, 6.72],
+          "plan": "modelled",
+          "how": "projecting white-plastered classical entrance portico with flanking pilasters, triangular pediment with raking cornice, pitched pantile gable roof, dark Monumentengroen double glazed doors, 5x2 rectangular transom light, wall lantern, house number plaque and large 4x5 multi-pane windows on both side walls",
+          "seenIn": "recording_2025-09-26_12-26-58_02306 (2025-09-26), TMX7316010203-000243_pano_0001_001614 (2017-04-04), and Wikimedia Commons pic1-3 (Public Domain)"
+        },
+        {
+          "id": "se-brick-chimney-pots",
+          "kind": "other",
+          "where": "south roof slope directly east of entrance portico, y 4.55-9.50 m",
+          "approxSizeM": [0.96, 4.95],
+          "plan": "modelled",
+          "how": "tall dark-brick chimney stack with stepped corbelled crown and 4 terracotta chimney pots",
+          "seenIn": "recording_2025-09-26_12-26-58_02306 (2025-09-26), TMX7316010203-001670_pano_0000_004062 (2020-04-22), and Wikimedia Commons pic2 (Public Domain)"
+        },
+        {
+          "id": "south-east-bay-and-skylight",
+          "kind": "window-shape",
+          "where": "south east wing main floor (y 2.0-3.5 m), souterrain (y 0.1-0.9 m) and south roof slope",
+          "approxSizeM": [5.72, 4.6],
+          "plan": "modelled",
+          "how": "wide cut-in 6x4 multi-pane sash window with stone sill above a low 4x2 souterrain window, wrought-iron wall anchors, profiled eaves cornice, SE corner downspout and sloped roof skylight",
+          "seenIn": "recording_2025-09-26_12-26-58_02306 (2025-09-26), TMX7316010203-000243_pano_0001_001615 (2017-04-04), and Wikimedia Commons pic3 (Public Domain)"
+        }
+      ]
+    },
+    {
+      "tag": "w05-181",
+      "bearing": 181,
+      "lengthM": 5.7,
+      "centre": [
+        4.955259,
+        52.3662555
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-26_12-26-58_02308",
+      "capturedAt": "2025-09-26",
+      "checked": true,
+      "note": "South entrance facade, west half, symmetric to east half, documented in 2025-09-26 panorama, leaf-off 2017-04-04 panorama and Wikimedia Commons pic1.",
+      "items": [
+        {
+          "id": "south-west-bay-and-skylight",
+          "kind": "window-shape",
+          "where": "south west wing main floor (y 2.0-3.5 m), souterrain (y 0.1-0.9 m) and south roof slope",
+          "approxSizeM": [5.73, 4.6],
+          "plan": "modelled",
+          "how": "symmetric wide cut-in 6x4 multi-pane sash window with stone sill above a low 4x2 souterrain window, wrought-iron wall anchors, profiled eaves cornice, SW corner downspout and sloped roof skylight",
+          "seenIn": "recording_2025-09-26_12-26-58_02308 (2025-09-26), TMX7316010203-000243_pano_0001_001615 (2017-04-04), and Wikimedia Commons pic1 (Public Domain)"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas (2025-09-26, 2024-10-16, 2020-04-22, 2017-04-04)",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "BAG & 3DBAG LoD2.2 (pand 0363100012096996)",
+      "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012096996",
+      "licence": "CC0 / CC BY 4.0"
+    },
+    {
+      "name": "Wikimedia Commons Category:Herberg Zeeburg (pic1-3 Public Domain, Zeeburgerdijk 633.jpg CC BY-SA 3.0)",
+      "url": "https://commons.wikimedia.org/wiki/Category:Herberg_Zeeburg",
+      "licence": "Public Domain / CC BY-SA 3.0"
+    },
+    {
+      "name": "Rijksmonument 6499 / nl.wikipedia Herberg Zeeburg",
+      "url": "https://nl.wikipedia.org/wiki/Herberg_Zeeburg",
+      "licence": "CC BY-SA 4.0"
+    }
+  ]
+}
