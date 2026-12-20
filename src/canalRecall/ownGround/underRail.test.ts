@@ -121,3 +121,12 @@ test('Dijksgracht (w1178529647, w328849644, w738245705) and RAI footway (w183558
     for (const f of matching) assert.ok(Math.max(...f.nap) <= maxNap, `${f.id} peaks at ${Math.max(...f.nap)} m NAP`);
   }
 });
+
+test('Duivendrecht (w181251825, w186822109) and Amstel Julianapassage (w422954807) floors stay at street/concourse level end to end', () => {
+  const list = FLOORS as unknown as UnderRailFloor[];
+  for (const [way, maxNap] of [[181251825, -0.9], [186822109, 0.0], [422954807, 2.45]] as const) {
+    const matching = list.filter(f => f.id.startsWith(`w${way}@`));
+    assert.ok(matching.length >= 1, `expected laid floor for w${way}`);
+    for (const f of matching) assert.ok(Math.max(...f.nap) <= maxNap, `${f.id} peaks at ${Math.max(...f.nap)} m NAP`);
+  }
+});

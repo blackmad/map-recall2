@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import './railBridge.test.ts';
 import './railSpans.test.ts';
 import '../railInfraBuildings.test.ts';
-import { hasEmbeddedTramTag, isTramCoveredByEmbeddedStreet, PLATFORM_HEIGHT_M, platformMeshes, RAIL_MERGE, RAIL_SECTION, RAIL_STRIPE, railMeshes, railSegIndex, railStripes, sideGap, yardReach, type RailPlatform, type RailWay } from './railTracks.ts';
+import { hasEmbeddedTramTag, isTramCoveredByEmbeddedStreet, MIN_SLAB_DEPTH_M, PLATFORM_HEIGHT_M, platformMeshes, RAIL_MERGE, RAIL_SECTION, RAIL_STRIPE, railMeshes, railSegIndex, railStripes, sideGap, SLAB_CLEAR_TARGET_M, tightSoffit, yardReach, type RailPlatform, type RailWay } from './railTracks.ts';
 
 const track = (y: number, extra: Partial<RailWay> = {}): RailWay => ({ kind: 'rail', bridge: false, service: false, points: [[0, y], [60, y]], ...extra });
 const topAt = (m: { positions: number[] }, x: number, y: number, tol = 0.3) => {
@@ -204,4 +204,15 @@ test('platformMeshes skips metro platforms crossing over heavy rail, clips under
     if (x >= 11 && x <= 19) minWallZ = Math.min(minWallZ, withOpen.mesh.positions[i + 2]);
   }
   assert.ok(minWallZ >= soffitZ - 0.05, `platform wall dropped to z=${minWallZ.toFixed(2)} across underpass (expected >= ${soffitZ.toFixed(2)})`);
+});
+
+test('tightSoffit trims tight station-concourse slabs to clear riders while keeping normal bridges byte-identical (Amstel Julianapassage w422954807, w398813089)', () => {
+  // Normal bridge (5.0 m over z=0): unchanged at st - slabDepth (3.9 m).
+  assert.equal(tightSoffit(5.0, 0), 5.0 - RAIL_SECTION.slabDepth);
+  // Tight concourse (Amstel: rail bed 4.53 m over floor 1.00 m): trimmed to floor + SLAB_CLEAR_TARGET_M while keeping >= MIN_SLAB_DEPTH_M.
+  const amstelSoffit = tightSoffit(4.53, 1.0);
+  assert.ok(amstelSoffit >= 1.0 + SLAB_CLEAR_TARGET_M - 1e-9, `Amstel soffit ${amstelSoffit.toFixed(2)} clears target`);
+  assert.ok(4.53 - amstelSoffit >= MIN_SLAB_DEPTH_M - 1e-9, 'keeps structural slab thickness');
+  // Too low to clear even with MIN_SLAB_DEPTH_M (e.g. unfloored hump): left at default slabDepth.
+  assert.equal(tightSoffit(3.0, 0), 3.0 - RAIL_SECTION.slabDepth);
 });
