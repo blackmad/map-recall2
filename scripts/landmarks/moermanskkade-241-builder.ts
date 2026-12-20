@@ -17,7 +17,7 @@ import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import source from './moermanskkade-241-footprints.json';
 import {Acc, type C} from './tier-kit';
-import {bar, buildBlocks, rect, type Block, type Face, type FaceDesign, type Op} from './block-massing-kit';
+import {bar, buildBlocks, cutWall, rect, type Block, type Face, type FaceDesign, type Op} from './block-massing-kit';
 import type {PlanPoint} from '../../src/canalRecall/landmarks/roofTiers';
 
 /** Levels measured on w03-251 (m above ground). */
@@ -90,20 +90,28 @@ export function buildMoermanskkade241(_w: number, _d: number, b: BuildingTools) 
     // west front (measured) and the long sides (inferred): undercroft, two ribbons, bands
     const west = near(br, 251);
     const ops: Op[] = [
-      {t0: 0.9, t1: L - 0.9, y0: 0, y1: BARTS.under, depth: 2.5, back: 'concrete', rev: 'stone'},
+      {t0: 0.9, t1: L - 0.9, y0: 0, y1: BARTS.under, depth: 2.5, back: west ? null : 'concrete', rev: 'stone'},
       glass(0.9, L - 0.9, BARTS.f1[0], BARTS.f1[1], 1.5, [1.82, 3]),
       glass(0.9, L - 0.9, BARTS.f2[0], BARTS.f2[1], 0.25, [1.82, 3.5]),
     ];
     return {wall: 'stone', ops, extra: (a, ff) => {
       grids(a, ff, ops.filter(o => o.back === 'glass'));
+      if (west) {
+        // West undercroft back wall: cut the glazed entrance into the concrete back wall (0.20 m reveal, not a proud sticker)
+        const backF: Face = {...ff, L: ff.L - 1.8, P: (t, y, o) => ff.P(t + 0.9, y, o - 2.5)};
+        cutWall(a, backF, 0, BARTS.under, 'concrete', [
+          {t0: 17.8 - 0.9, t1: 22.0 - 0.9, y0: 0.05, y1: 3.9, depth: 0.2, back: 'glass', rev: 'frame'},
+        ]);
+        for (let t = 17.85; t < 22.1; t += 0.7) bar(a, 'frame', ff, t - 0.05, t + 0.05, 0.05, 3.9, -2.7, -2.55);
+        bar(a, 'frame', ff, 17.8, 22.0, 3.9, 4.0, -2.5, -2.28);
+      }
       // undercroft piers at the face, about every 11 m (w03-251: at 1.9, 14.2, 22.8 and 32.7 m on the west front)
       const np = Math.max(2, Math.round((ff.L - 1.8) / 11) + 1);
       const piers = west ? [1.9, 14.2, 22.8, 32.7] : Array.from({length: np}, (_, k) => 1.5 + k * (ff.L - 3) / (np - 1));
       for (const t of piers) bar(a, 'stone', ff, t - 0.45, t + 0.45, 0, BARTS.under, -2.5, -0.3);
-      // dock doors and the glazed entrance on the undercroft's back wall
+      // dock doors on the undercroft's back wall
       const docks = west ? [8.3, 10.8, 23.5, 25.9] : piers.slice(0, -1).map((p, k) => (p + piers[k + 1]) / 2);
       for (const t of docks) { rect(a, 'dark', ff, t - 1.05, t + 1.05, 1.3, 3.4, -2.38); bar(a, 'frame', ff, t - 1.25, t + 1.25, 0, 1.3, -2.5, -2.2); bar(a, 'frame', ff, t - 1.15, t - 1.05, 1.3, 3.4, -2.5, -2.28); bar(a, 'frame', ff, t + 1.05, t + 1.15, 1.3, 3.4, -2.5, -2.28); }
-      if (west) { rect(a, 'glass', ff, 17.8, 22.0, 0.05, 3.9, -2.38); for (let t = 17.85; t < 22.1; t += 0.7) bar(a, 'frame', ff, t - 0.05, t + 0.05, 0.05, 3.9, -2.5, -2.28); bar(a, 'frame', ff, 17.8, 22.0, 3.9, 4.0, -2.5, -2.28); }
       // first-floor balcony rail (handrail and a bottom rail) and the roof-terrace rail
       // (posts stand on the balcony floor, the handrail spans the recess from reveal to reveal)
       shut(a, 'frame', ff, 0.9, ff.L - 0.9, BARTS.f1[0] + 1.0, BARTS.f1[0] + 1.06, -0.15, -0.05);
