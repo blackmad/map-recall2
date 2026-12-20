@@ -432,6 +432,12 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
     if (girder) stats.girderMetres += len; else stats.viaductMetres += len;
     for (const side of [1, -1] as const) {
       if (side > 0 ? a.sharedL || b.sharedL : a.sharedR || b.sharedR) continue;
+      // A bridge track passing under a higher plaza or street (e.g. Sloterdijk Orlyplein cycleway 4.83720,52.38759) has
+      // its deck buried at or below the ground surface; omit its girder/parapet/railing there so it never walls off the path.
+      const epA = edgePoint(a, side, 0), epB = edgePoint(b, side, 0), epM: Vec2 = [(epA[0] + epB[0]) / 2, (epA[1] + epB[1]) / 2];
+      const gA = input.ground(epA[0], epA[1]), gB = input.ground(epB[0], epB[1]), gM = input.ground(epM[0], epM[1]);
+      const buried = a.top <= gA + 0.35 && b.top <= gB + 0.35 && a.soffit < gA && b.soffit < gB && (a.top + b.top) / 2 <= gM + 0.35;
+      if (buried && (input.under(epM[0], epM[1]) === 'road' || input.surveyed?.(epM[0], epM[1]) || input.surveyed?.(epA[0], epA[1]) || input.surveyed?.(epB[0], epB[1]))) continue;
       const out: V3 = [a.n[0] * side, a.n[1] * side, 0];
       // Lower edge in shade, upper edge catching the light, each length its own tone.
       const pk = panelTone(a.p), lit = (c: RGB): RGB[] => { const lo = tone(c, pk * RAIL_SHADE.under), hi = tone(c, pk * RAIL_SHADE.lip); return [lo, lo, hi, hi]; };

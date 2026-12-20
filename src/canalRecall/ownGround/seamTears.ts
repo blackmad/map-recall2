@@ -35,6 +35,8 @@ export const SEAM_FACE_LAYERS: readonly GroundLayer[] = ['kerb', 'quay', 'deckBo
 const MAX_EDGE_M = 2000;
 /** A face this close (plan) to a seam point closes it. */
 const FACE_NEAR_M = 0.06;
+/** Vertical tolerance (m) for a face's z span to overlap a ground seam (rejects overhead viaduct walls metres above). */
+const FACE_Z_PAD_M = 0.05;
 
 export interface SeamEdge { layer: GroundLayer; /** Mesh vertex indices, u → v with the piece on the left. */ u: number; v: number; /** The triangle (index / 3) the edge belongs to. */ tri: number; /** Deepest slit under the edge, m. */ depth: number; m2: number; x: number; y: number }
 export interface SeamTears {
@@ -95,8 +97,8 @@ export function seamTears(layers: Layers, surface: readonly GroundLayer[] = SEAM
       }
     }
   }
-  // Faces already standing on seams: near-vertical triangles of the face layers, as plan segments.
-  const faces: [number, number, number, number][] = [], fgrid = new Map<number, number[]>();
+  // Faces already standing on seams: near-vertical triangles of the face layers, as plan segments with their [zMin, zMax] span.
+  const faces: [number, number, number, number, number, number][] = [], fgrid = new Map<number, number[]>();
   for (const layer of SEAM_FACE_LAYERS) {
     const m = layers[layer]; if (!m) continue;
     const p = m.positions, ix = m.indices;
@@ -110,13 +112,20 @@ export function seamTears(layers: Layers, surface: readonly GroundLayer[] = SEAM
       let best = [0, 1], bd = -1;
       for (const [i, j] of [[0, 1], [1, 2], [2, 0]]) { const d = (xs[i] - xs[j]) ** 2 + (ys[i] - ys[j]) ** 2; if (d > bd) { bd = d; best = [i, j]; } }
       if (!(bd <= MAX_EDGE_M * MAX_EDGE_M)) continue;
+      const zMin = Math.min(p[a + 2], p[b + 2], p[c + 2]), zMax = Math.max(p[a + 2], p[b + 2], p[c + 2]);
       const f = faces.length;
-      faces.push([xs[best[0]], ys[best[0]], xs[best[1]], ys[best[1]]]);
+      faces.push([xs[best[0]], ys[best[0]], xs[best[1]], ys[best[1]], zMin, zMax]);
       bucketSeg(fgrid, xs[best[0]], ys[best[0]], xs[best[1]], ys[best[1]], f);
     }
   }
   const segDist = (x: number, y: number, ax: number, ay: number, bx: number, by: number) => { const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy; const t = l2 > 0 ? Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / l2)) : 0; return Math.hypot(ax + dx * t - x, ay + dy * t - y); };
-  const faced = (x: number, y: number) => { for (const f of fgrid.get(gkey(Math.floor(x / B), Math.floor(y / B))) ?? []) { const s = faces[f]; if (segDist(x, y, s[0], s[1], s[2], s[3]) <= FACE_NEAR_M) return true; } return false; };
+  const faced = (x: number, y: number, zLo: number, zHi: number) => {
+    for (const f of fgrid.get(gkey(Math.floor(x / B), Math.floor(y / B))) ?? []) {
+      const s = faces[f];
+      if (s[4] <= zHi + FACE_Z_PAD_M && s[5] >= zLo - FACE_Z_PAD_M && segDist(x, y, s[0], s[1], s[2], s[3]) <= FACE_NEAR_M) return true;
+    }
+    return false;
+  };
   // The neighbour across at a point of edge i: the highest opposite-running boundary edge through it.
   const opp: number[] = [];
   const across = (x: number, y: number): number => {
@@ -171,7 +180,7 @@ export function seamTears(layers: Layers, surface: readonly GroundLayer[] = SEAM
       if (t === prevT) continue;
       const x = E.ax + E.dx * t, y = E.ay + E.dy * t, ze = E.az + (E.bz - E.az) * t, zo = across(x, y);
       let d = zo === zo ? ze - zo : 0;
-      if (d < SEAM_MIN_DZ_M || d > SEAM_MAX_DZ_M || faced(x, y)) d = 0;
+      if (d < SEAM_MIN_DZ_M || d > SEAM_MAX_DZ_M || faced(x, y, zo, ze)) d = 0;
       if (prevT >= 0) area += 0.5 * (prevD + d) * (t - prevT) * E.len;
       if (d > depth) depth = d;
       prevT = t; prevD = d;
