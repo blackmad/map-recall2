@@ -127,8 +127,9 @@ export const FLOORS_OFF: ReadonlySet<string> = new Set([
   'piet-kranenbergpad-ring-decks',
   'solitudolaan-rail',
 ]);
+export const UNDER_RAIL_FLOORS: readonly UnderRailFloor[] = FLOORS as unknown as UnderRailFloor[];
 /** The floors no record owns (`zones`: the drawn records' zones, scene metres). One in the zone of a record left as the default draws it (`asDefault`, levelsOff) stays. */
-export function floorsOffRecords(zones: readonly (readonly Vec2[])[], floors: readonly UnderRailFloor[] = FLOORS as unknown as UnderRailFloor[], asDefault: readonly (readonly Vec2[])[] = []): UnderRailFloor[] {
+export function floorsOffRecords(zones: readonly (readonly Vec2[])[], floors: readonly UnderRailFloor[] = UNDER_RAIL_FLOORS, asDefault: readonly (readonly Vec2[])[] = []): UnderRailFloor[] {
   const near = (zone: readonly Vec2[], [x, y]: Vec2): boolean => {
     let inside = false;
     for (let i = 0, j = zone.length - 1; i < zone.length; j = i++) {
