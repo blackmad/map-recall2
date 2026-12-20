@@ -79,10 +79,10 @@ function signLine(b: BuildingTools, f: Frame, text: string, t: number, y: number
   if (!line) throw new Error(`no lettering outline for "${text}" (run rozengracht-133-lettering.ts)`);
   const p = new T.ShapePath();
   for (const c of line.commands) {
-    if (c.type === 'M') p.moveTo(c.x!, -c.y!);
-    else if (c.type === 'L') p.lineTo(c.x!, -c.y!);
-    else if (c.type === 'Q') p.quadraticCurveTo(c.x1!, -c.y1!, c.x!, -c.y!);
-    else if (c.type === 'C') p.bezierCurveTo(c.x1!, -c.y1!, c.x2!, -c.y2!, c.x!, -c.y!);
+    if (c.type === 'M') p.moveTo(c.x!, c.y!);
+    else if (c.type === 'L') p.lineTo(c.x!, c.y!);
+    else if (c.type === 'Q') p.quadraticCurveTo(c.x1!, c.y1!, c.x!, c.y!);
+    else if (c.type === 'C') p.bezierCurveTo(c.x1!, c.y1!, c.x2!, c.y2!, c.x!, c.y!);
     else if (c.type === 'Z') p.currentPath?.closePath();
   }
   const outlines = p.toShapes(false).map(s => s.extractPoints(3));
@@ -215,14 +215,32 @@ function stoneArchSection(b: BuildingTools, f: Frame) {
 }
 
 /**
- * The canted white oriel over the arch (t 1.35-3.25): a recessed dark loggia with an iron railing at 4.6-5.9 m,
- * a dark hood at 5.9-6.5 m, then the bay 6.5 m up — a front face 55 cm out with two 45-degree cheek faces back to
- * the wall — with a white sash window on each face at every storey. Above the main eaves the bay keeps rising
- * (to ~22.6 m, 3DBAG left-zone top 23.5 m) with the top-storey window and a stone cap; that upper part is
- * inferred from the aimed view. Cheek frames are turned 45 degrees about the vertical at the bay's front corners.
+ * The canted brick oriel (erker) over the arch (t 1.35-3.25): a recessed dark loggia with an iron railing at 4.6-5.9 m,
+ * a dark/brick polygonal corbel hood at 5.9-6.5 m, then the solid half-hexagonal brick bay 6.5 m up — a front face
+ * 60 cm out with two 45-degree cheek faces back to the wall — with a white sash window on each face at every storey.
+ * Above the main eaves the brick bay keeps rising (to ~22.6 m, 3DBAG left-zone top 23.5 m) with the top-storey window
+ * and a polygonal stone coping cap; that upper part is inferred from the aimed view.
  */
+function orielPrism(b: BuildingTools, f: Frame, c: number, halfWall: number, halfFront: number, out: number, y0: number, h: number, colour: string, extra = 0) {
+  const hw = halfWall + extra, hf = halfFront + extra, od = out + extra;
+  const back = 0.10 + extra * 0.5; // slightly varied bury depth so back faces never overlap
+  const sh2 = new T.Shape();
+  sh2.moveTo(c - hw, back);
+  sh2.lineTo(c - hw, 0);
+  sh2.lineTo(c - hf, -od);
+  sh2.lineTo(c + hf, -od);
+  sh2.lineTo(c + hw, 0);
+  sh2.lineTo(c + hw, back);
+  sh2.closePath();
+  const g2 = new T.ExtrudeGeometry(sh2, {depth: h, bevelEnabled: false});
+  g2.rotateX(-Math.PI / 2);
+  g2.rotateY(Math.atan2(f.n[0], f.n[1]));
+  g2.translate(f.origin[0], y0, f.origin[1]);
+  b.add(g2, colour);
+}
+
 function oriel(b: BuildingTools, f: Frame) {
-  const c = 2.3, halfFront = 0.55, halfWall = 0.95, out = 0.55;
+  const c = 2.3, halfFront = 0.55, halfWall = 0.95, out = 0.60;
   // recessed loggia under the bay: dark face, five railing bars and a top rail (no sink on the dark face)
   const s0 = getSink();
   setSink(0);
@@ -230,30 +248,26 @@ function oriel(b: BuildingTools, f: Frame) {
   setSink(s0, true);
   for (let k = -2; k <= 2; k++) slab(b, f, c + k * 0.42, 4.6, 0.05, 1.25, 0.05, 'bronze', 0.10);
   slab(b, f, c, 5.8, halfWall * 2, 0.06, 0.06, 'bronze', 0.10);
-  // hood under the bay
-  box(b, f, c, 5.9, halfWall * 2, 0.6, 0.75, -0.2, 'dark');
-  // bay faces: front slab and two cheek slabs (white frame material), 6.5 m up to the cap
+  // polygonal corbel soffit under the bay + solid half-hexagonal brick bay rising from 6.08 m up to 22.62 m
   const top = 22.6;
-  slab(b, frameAt(f, out - 0.05), c, 6.5, halfFront * 2, top - 6.5, 0.10, 'stone', 0);
-  for (const s of [-1, 1]) {
-    const cf = cheekFrame(f, c, s, halfWall, halfFront, out);
-    slab(b, cf, 0, 6.5, 0.72, top - 6.5, 0.10, 'stone', -0.05);
-  }
+  orielPrism(b, f, c, halfWall, halfFront, out, 5.9, 0.20, 'dark', 0.02);
+  orielPrism(b, f, c, halfWall, halfFront, out, 6.08, top - 6.06, 'brick', 0);
+  // stone string course wrapping the oriel at F4/F5 (18.3 m) and stone coping cap at the top
+  orielPrism(b, f, c, halfWall, halfFront, out, 18.3, 0.15, 'stone', 0.05);
+  orielPrism(b, f, c, halfWall, halfFront, out, top, 0.25, 'stone', 0.06);
   // windows on the three faces at every storey (front face wide, cheeks narrow); no sink, so each window's back
-  // touches its bay face plane exactly (a sunk frame would bury half its depth in the bay body)
-  const ff = frameAt(f, out + 0.05);
+  // touches its bay face plane exactly (setInWindows then cuts reveals into the brick faces)
+  const ff = frameAt(f, out);
   const sOriel = getSink();
   setSink(0);
   for (const [y0, h] of [...ROWS, F5]) {
     timberWindow(b, ff, c, y0, halfFront * 2 - 0.3, h, {cols: 2, rows: 2, frame: 'frame', sill: 'stone', fw: 0.06});
     for (const s of [-1, 1]) {
       const cf = cheekFrame(f, c, s, halfWall, halfFront, out);
-      timberWindow(b, frameAt(cf, 0.05), 0, y0, 0.5, h, {cols: 1, rows: 2, frame: 'frame', sill: null, fw: 0.05});
+      timberWindow(b, cf, 0, y0, 0.5, h, {cols: 1, rows: 2, frame: 'frame', sill: null, fw: 0.05});
     }
   }
   setSink(sOriel, true);
-  // stone cap
-  slab(b, ff, c, top, halfFront * 2 + 0.3, 0.3, 0.20, 'stone', 0.02);
 }
 
 /** The frame of an oriel cheek: turned 45 degrees about the vertical, centred on the cheek's midpoint. */
@@ -283,7 +297,7 @@ function cheekFrame(f: Frame, c: number, s: number, halfWall: number, halfFront:
  */
 function pescaShopfront(b: BuildingTools, f: Frame, len: number) {
   const t0 = 3.3;
-  slab(b, f, (t0 + len - 0.06) / 2, 0, len - t0 - 0.06, 2.1, 0.06, 'stone', 0.02); // plinth, inset from the wall end
+  slab(b, f, (t0 + len - 0.06) / 2, 0, len - t0 - 0.06, 2.06, 0.06, 'stone', 0.02); // plinth, inset from the wall end
   for (let y = 0.35; y < 2.1; y += 0.35) slab(b, f, (t0 + len - 0.06) / 2, y, len - t0 - 0.06, 0.03, 0.02, 'bronze', 0.10); // rustication joints
   const axes = [4.8, 6.4, 8.0, 9.6];
   for (const t of axes) {
@@ -300,13 +314,15 @@ function pescaShopfront(b: BuildingTools, f: Frame, len: number) {
     disc(b, f, t, 3.38, 0.09, 0.12, 'gold', 0.10);
     slab(b, f, t, 3.3, 0.12, 2.1, 0.06, 'frame', 0.06);
   }
-  // PESCA sign: dark band with gold channel letters
-  slab(b, f, 7.2, 5.5, 3.6, 0.8, 0.05, 'dark', 0.03);
-  signLine(b, f, 'PESCA', 7.2, 5.62, 0.10, {width: 3.0, height: 0.55, d: 0.06, colour: 'gold'});
+  // PESCA sign: gold channel letters mounted directly on the dark-brown brick wall above the shopfront
+  signLine(b, f, 'PESCA', 7.2, 5.62, -0.02, {width: 3.1, height: 0.58, d: 0.12, colour: 'gold'});
 }
 
 /** Five storeys of white sash windows on the front wall on four shared axes (F5 inferred above the crop top). */
 function upperWindows(b: BuildingTools, f: Frame) {
+  // No sink: sills and frames sit flush on the wall plane so setInWindows can cut brick reveals without zfight against sunk sills.
+  const s0 = getSink();
+  setSink(0);
   for (const t of WALL_AXES) {
     for (const [y0, h] of [F1, F2, F3]) {
       timberWindow(b, f, t, y0, 1.15, h, {cols: 2, rows: 3, frame: 'frame', sill: 'stone', fw: 0.07});
@@ -318,6 +334,7 @@ function upperWindows(b: BuildingTools, f: Frame) {
     timberWindow(b, f, t, F4[0], 1.15, F4[1], {cols: 2, rows: 2, frame: 'frame', sill: 'stone', fw: 0.07});
     timberWindow(b, f, t, F5[0], 1.0, F5[1], {cols: 2, rows: 1, frame: 'frame', sill: 'stone', fw: 0.06});
   }
+  setSink(s0, true);
 }
 
 /**
@@ -374,7 +391,7 @@ function vehicleEntrance(b: BuildingTools, f: Frame) {
   const s0 = getSink();
   setSink(0);
   slab(b, f, c, 0, w, 3.9, 0.02, 'dark', 0.03);
-  slab(b, f, 8.55, 0, 2.9, 1.3, 0.03, 'concrete', 0.06); // roller shutter part-way down
+  slab(b, f, 8.55, 0, 2.9, 1.3, 0.03, 'concrete', 0.12); // roller shutter part-way down
   setSink(s0, true);
   slab(b, f, c, 3.7, w, 0.25, 0.15, 'dark', 0.08); // lintel, kept inside the wall ends
   slab(b, f, t0 + 0.075, 0, 0.15, 3.7, 0.15, 'dark', 0.08); // posts

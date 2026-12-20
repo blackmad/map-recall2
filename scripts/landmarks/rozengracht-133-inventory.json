@@ -26,10 +26,10 @@
         {
           "id": "s-pesca-sign",
           "kind": "lettering",
-          "where": "PESCA in gold channel letters on a dark band over the shopfront, t 5.4-9.0, 5.5-6.3 m",
+          "where": "PESCA in gold channel letters mounted on the brick wall over the shopfront, t 5.4-9.0, 5.5-6.3 m",
           "approxSizeM": [3.6, 0.8],
           "plan": "modelled",
-          "how": "dark backing band plus signText gold capitals",
+          "how": "signLine gold channel-letter capitals mounted on the brick wall",
           "seenIn": "recording_2025-07-03_08-35-58_01399 and night alt b_20241216_0911_Track02_Sphere_00064"
         },
         {
@@ -62,10 +62,10 @@
         {
           "id": "s-oriel",
           "kind": "window-shape",
-          "where": "canted white oriel over the arch, t 1.35-3.25: recessed dark loggia with iron railing 4.6-5.9 m, dark hood 5.9-6.5 m, bay 6.5 m up with a front face 55 cm out and two 45-degree cheeks, a white sash window on each face at every storey, rising above the main eaves to ~22.6 m with a stone cap",
+          "where": "canted brick oriel (erker) over the arch, t 1.35-3.25: recessed dark loggia with iron railing 4.6-5.9 m, polygonal corbel hood 5.9-6.5 m, solid half-hexagonal brick bay 6.5 m up with a front face 60 cm out and two 45-degree cheeks, a white sash window on each face at every storey, rising above the main eaves to ~22.6 m with a stone string course and coping cap",
           "approxSizeM": [1.9, 16.1],
           "plan": "modelled",
-          "how": "loggia dark slab with bronze railing bars, dark hood box, front and cheek slabs in turned cheek frames, timberWindow on each face per storey, stone cap; upper part above the eaves inferred from the aimed view and 3DBAG left-zone top (23.5 m); foot height approximate +-0.5 m (bay parallax in the rectified crop)",
+          "how": "loggia dark slab with bronze railing bars, polygonal dark/brick corbel hood, solid extruded half-hexagonal brick bay prism, timberWindow on each face per storey, stone string course and coping cap; upper part above the eaves inferred from the aimed view and 3DBAG left-zone top (23.5 m); foot height approximate +-0.5 m (bay parallax in the rectified crop)",
           "seenIn": "recording_2025-07-03_08-35-58_01399, aimed view and pitched view of the same panorama"
         },
         {

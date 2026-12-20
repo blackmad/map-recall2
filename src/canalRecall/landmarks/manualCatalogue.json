@@ -296635,5 +296635,176 @@
         ]
       ]
     }
+  },
+  {
+    "id": "rozengracht-133",
+    "name": "Rozengracht 133 (Roothaan house, PESCA)",
+    "modelUrl": "./models/rozengracht-133.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012175002"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.8789194,
+        52.3725482
+      ],
+      "headingDegrees": 158,
+      "lengthMetres": 56.9,
+      "widthMetres": 20.4
+    },
+    "surveyed": {
+      "anchor": [
+        4.87886821,
+        52.37258016
+      ],
+      "northOffsetDegrees": 0,
+      "source": "3DBAG LoD2.2 shell of BAG pand 0363100012175002 (3DBAG CC BY 4.0, BAG CC0; Rozengracht 133 / Rozenstraat 144 / Tweede Rozendwarsstraat 5, the Roothaan house, H.W. Valk 1928/29, gemeentelijk monument 215011) in native east/south metres (scripts/landmarks/rozengracht-133-footprints.json, bag-shell-prepare.ts); the Rozengracht front (facade ring edge 0, 11.0 m, faces 337 deg) read from the Gemeente Amsterdam panorama recording_2025-07-03_08-35-58_01399 (2025-07-03) with its night alt b_20241216_0911_Track02_Sphere_00064 and aimed/pitched views, the Rozenstraat rear (edge 14, 12.3 m, faces 157 deg) from TMX7316010203-001675_pano_0000_004648 (2020-04-24) and close views recording_2025-07-03_08-35-58_01260 / b_20241216_0911_Track19_Sphere_00054, CC BY 4.0. Per wall in scripts/landmarks/rozengracht-133-inventory.json."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 21.4,
+    "galleryView": {
+      "theta": 4,
+      "phi": 1.2
+    },
+    "bagYear": 1930,
+    "partyWallBearings": [
+      68,
+      245,
+      247,
+      248,
+      338
+    ],
+    "partyWallNote": "68: the long ENE side against BAG 0363100012174999 (1913); 245-248: the long WSW side and notch jogs against BAG 0363100012174902 (1984), 0363100012173496 (1894) and 0363100012175006 (1928); 338: the 9.4 m notch wall (ring edge 4, y 0-5.2 m) against BAG 0363100012174074 (1928) for part of its length, the rest facing the open lightwell between the blocks. All verified by BAG contains-queries on points outside each wall (2026-12-20). Only the Rozengracht front (337) and the Rozenstraat rear (157) are exposed street walls.",
+    "materialOverrides": {
+      "brick": "#57463f",
+      "greyBrick": "#6b4a3e",
+      "stone": "#8f8d86",
+      "frame": "#f1f1ec",
+      "white": "#efe9db",
+      "glass": "#2e3a44",
+      "dark": "#2a2825",
+      "gold": "#c9a227",
+      "red": "#6e2f2a",
+      "bronze": "#4a4948",
+      "concrete": "#a9aeb0",
+      "slate": "#4d4c4a"
+    },
+    "attribution": {
+      "title": "Rozengracht 133 (Roothaan house, PESCA), Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-07-03_08-35-58_01399/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012175002 (CC0): the dark-brown-brick Rozengracht front with the PESCA shopfront (rusticated stone plinth, four tall display windows, gold ball finials, gold PESCA channel letters), the round-arch side entrance with voussoirs and red door, the canted brick oriel with its loggia railing rising above the eaves, five storeys of white sash windows under a stone cornice, and the redder-brick Rozenstraat rear with four window axes, louvered upper panels, the wide vehicle entrance, stone plaque and wall anchor, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.8788979,
+            52.3728192
+          ],
+          [
+            4.8787485,
+            52.37278
+          ],
+          [
+            4.8787906,
+            52.3727228
+          ],
+          [
+            4.8787921,
+            52.3727232
+          ],
+          [
+            4.878814,
+            52.3726934
+          ],
+          [
+            4.8788114,
+            52.3726927
+          ],
+          [
+            4.8788335,
+            52.3726588
+          ],
+          [
+            4.8788068,
+            52.3726523
+          ],
+          [
+            4.8787693,
+            52.3726432
+          ],
+          [
+            4.8787321,
+            52.3726341
+          ],
+          [
+            4.8787044,
+            52.3726273
+          ],
+          [
+            4.878725,
+            52.3725956
+          ],
+          [
+            4.8787445,
+            52.3726005
+          ],
+          [
+            4.8787524,
+            52.3725888
+          ],
+          [
+            4.8787755,
+            52.3725947
+          ],
+          [
+            4.8787987,
+            52.3725607
+          ],
+          [
+            4.8788551,
+            52.372575
+          ],
+          [
+            4.8789689,
+            52.3724079
+          ],
+          [
+            4.8789875,
+            52.3723809
+          ],
+          [
+            4.8789954,
+            52.372383
+          ],
+          [
+            4.8790492,
+            52.3723045
+          ],
+          [
+            4.8792159,
+            52.3723476
+          ],
+          [
+            4.8791532,
+            52.3724406
+          ],
+          [
+            4.8791151,
+            52.3724971
+          ],
+          [
+            4.8788979,
+            52.3728192
+          ]
+        ]
+      ]
+    }
   }
 ]
