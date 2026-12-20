@@ -1,0 +1,56 @@
+{
+  "id": "raadhuis-nieuwer-amstel",
+  "countedBy": "Antigravity (Gemini) from Gemeente Amsterdam rectified panoramas (2021-2025): w04-58.alt.jpg (recording_2024-09-04_05-35-54_03095) + w11-56.jpg (recording_2025-07-14_05-10-02_00298) for the 7-bay Amsteldijk front. The SE/S/W/NW elevations of this multi-wing complex overlap in orthographic projection along shared bearings (146 vs 158 deg, 238 vs 249 deg, 326 vs 327 deg), so only the unobstructed Amsteldijk front (bearing 56 deg) is declared for orthographic facade-compare.",
+  "facades": [
+    {
+      "name": "amsteldijk-front",
+      "bearing": 56,
+      "photo": "artifacts/landmark-briefs/raadhuis-nieuwer-amstel/w04-58.alt.jpg",
+      "openings": ["glass"],
+      "rows": [6, 7, 7, 3, 2],
+      "columns": 9,
+      "mixedRows": [
+        {
+          "row": 0,
+          "rowSizes": "mixed",
+          "evidence": "recording_2024-09-04_05-35-54_03095 (w04-58.alt.jpg) & recording_2025-07-14_05-10-02_00298 (w11-56.jpg)",
+          "openings": [
+            {"kind": "wing-arch", "w": 1.56},
+            {"kind": "wing-arch", "w": 1.56},
+            {"kind": "risalit-flank-arch", "w": 0.80},
+            {"kind": "risalit-flank-arch", "w": 0.80},
+            {"kind": "wing-arch", "w": 1.56},
+            {"kind": "wing-arch", "w": 1.56}
+          ]
+        },
+        {
+          "row": 1,
+          "rowSizes": "mixed",
+          "evidence": "recording_2024-09-04_05-35-54_03095 (w04-58.alt.jpg)",
+          "openings": [
+            {"kind": "cross-window", "w": 1.64},
+            {"kind": "cross-window", "w": 1.64},
+            {"kind": "cross-window", "w": 1.64},
+            {"kind": "portal-fanlight", "w": 1.44},
+            {"kind": "cross-window", "w": 1.64},
+            {"kind": "cross-window", "w": 1.64},
+            {"kind": "cross-window", "w": 1.64}
+          ]
+        },
+        {
+          "row": 3,
+          "rowSizes": "mixed",
+          "evidence": "recording_2024-09-04_05-35-54_03095 (w04-58.alt.jpg) & TMX7316010203-001968_pano_0000_000373 (wide-front-tower.jpg)",
+          "openings": [
+            {"kind": "spire-dormer", "w": 0.74},
+            {"kind": "gable-attic-window", "w": 1.60},
+            {"kind": "spire-dormer", "w": 0.74}
+          ]
+        }
+      ],
+      "symmetric": true,
+      "gables": 3,
+      "note": "7-bay symmetric Neo-Renaissance front along Amsteldijk (edges 10 + 12 + 14): 6 round-arched basement lights (4 wide wing arches + 2 narrower arches flanking the bordestrap), 7 bel-etage openings (6 tall cross-windows + central portal glazed fanlight), 7 tall upper cross-windows, and 1 central attic cross-window in the stepped gable. Orthographic silhouette shows 3 peaks (central stepped gable/tower plus the two flanking spire dormers/obelisk pinnacles)."
+    }
+  ]
+}

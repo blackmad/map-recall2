@@ -1,0 +1,36 @@
+{
+  "id": "raadhuis-nieuwer-amstel",
+  "name": "Raadhuis Nieuwer-Amstel",
+  "heightMetres": 33.5,
+  "belowGroundMetres": -1.05,
+  "bagYear": 1892,
+  "galleryView": {
+    "theta": 1.88,
+    "phi": 1.12
+  },
+  "partyWallBearings": [],
+  "partyWallNote": "Free-standing monumental complex on BAG pand 0363100012131061 (Amsteldijk 67 / Tolstraat): zero abutting party walls. All 11 perimeter walls >= 4 m face Amsteldijk, the NW pedestrian passage, the Tolstraat/west street, the south square, or the open SE courtyard, and every one has a Gemeente Amsterdam panorama.",
+  "surveyedSource": "BAG pand 0363100012131061 (CC0) and 3DBAG LoD2.2 shell heights (CC BY 4.0; Amsteldijk 67, former Raadhuis van Nieuwer-Amstel by Roelof Kuipers 1889-1892 with 1914 Archiefbewaarplaats rear wing, Rijksmonument 527846) in native east/south metres (scripts/landmarks/raadhuis-nieuwer-amstel-footprints.json). All 11 walls >= 4 m read from Gemeente Amsterdam panoramas (CC BY 4.0): recording_2025-07-14_05-10-02_00295 & recording_2024-09-04_05-35-54_03095 (w04-58 NE front), recording_2025-07-14_05-10-02_00298 (w11-56 NE front right), TMX7316010203-001968_pano_0000_000373 (wide Amstel view of stepped gable and clock tower), TMX7316010203-002912_pano_0005_000100 (w06-327 NW flank & tower), recording_2024-09-04_05-35-54_07872 (w07-146 SE flank), recording_2024-09-04_05-35-54_07868 (w05-146 SE courtyard wing & banded chimney), recording_2024-09-04_05-35-54_07864 (w09-238 SW main rear), TMX7316010203-002112_pano_0001_000841 (w01-325 NW wing & glass atrium), TMX7316010203-002112_pano_0001_000846 (w02-250 W archive wing & atrium), recording_2024-09-04_05-35-54_07865 (w08-158 S archive end gable), recording_2024-09-04_05-35-54_07871 (w03-69 E archive courtyard), recording_2024-09-04_05-35-54_07862 (w10-237 SW courtyard return). Per wall in scripts/landmarks/raadhuis-nieuwer-amstel-inventory.json.",
+  "materialOverrides": {
+    "brick": "#7c5646",
+    "greyBrick": "#6a5046",
+    "stone": "#c9beaa",
+    "white": "#eae5d8",
+    "frame": "#edece4",
+    "glass": "#556c7a",
+    "dark": "#2c2e30",
+    "slate": "#4f575f",
+    "red": "#8e4838",
+    "gold": "#c9a236",
+    "bronze": "#4a5256",
+    "concrete": "#9a9b96"
+  },
+  "attribution": {
+    "title": "Raadhuis Nieuwer-Amstel (Amsteldijk 67), Amsterdam",
+    "author": "Map Recall",
+    "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2024-09-04_05-35-54_03095/",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "Original texture-free flat-colour bespoke geometry on the exact BAG polygon of pand 0363100012131061 (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): Neo-Holland-Renaissance 7-bay Amsteldijk town hall with projecting 3-bay central risalit, double-flight stone bordestrap staircase with balustrades, round-arched portal with sculptural pediment, stepped gable with obelisk finials and crowning statue, steep slate hipped roof with spire dormers and multi-tier octagonal clock tower/belfry, SE/NW side gable dormers, courtyard connecting wing with banded round chimney and glazed conservatory, modern 2-tier glass atrium link, and 1914 5-storey brick Archiefbewaarplaats depot with deeply recessed multi-pane window groups and stepped gables, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+  }
+}

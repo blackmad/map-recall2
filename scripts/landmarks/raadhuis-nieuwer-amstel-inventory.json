@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 1,
+  "id": "raadhuis-nieuwer-amstel",
+  "pand": "0363100012131061",
+  "brief": "scripts/landmarks/raadhuis-nieuwer-amstel-brief.md",
+  "signature": [
+    "amsteldijk-risalit-stepped-gable",
+    "octagonal-clock-tower-belfry",
+    "double-flight-bordestrap-staircase",
+    "side-gable-dormers",
+    "archive-wing-stepped-gables-and-recessed-bays",
+    "courtyard-banded-chimney",
+    "glass-atrium-link"
+  ],
+  "walls": [
+    {
+      "tag": "w04-58",
+      "bearing": 58,
+      "lengthM": 17.3,
+      "centre": [
+        4.9072295,
+        52.3533625
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2024-09-04_05-35-54_03095",
+      "capturedAt": "2024-09-04",
+      "checked": true,
+      "items": [
+        {
+          "id": "amsteldijk-risalit-stepped-gable",
+          "kind": "other",
+          "description": "3-bay projecting central risalit (10.56 m wide, 0.5 m projection) with rusticated sandstone pilasters, 4-step Neo-Renaissance stepped gable (trapgevel), attic cross-window, corner obelisk finials and crowning allegorical statue on pedestal",
+          "approxSizeM": [
+            10.6,
+            23
+          ],
+          "plan": "modelled",
+          "seenIn": "recording_2024-09-04_05-35-54_03095",
+          "where": "w04-58 (bearing 58 deg)"
+        },
+        {
+          "id": "double-flight-bordestrap-staircase",
+          "kind": "other",
+          "description": "Symmetric double-flight stone bordestrap staircase rising to the bel-etage landing (~3.1 m) with stone balustrades, corner newel piers and central round-arched basement iron gate underneath",
+          "approxSizeM": [
+            9.4,
+            3.8
+          ],
+          "plan": "modelled",
+          "seenIn": "recording_2024-09-04_05-35-54_03095",
+          "where": "w04-58 (bearing 58 deg)"
+        },
+        {
+          "id": "main-portal-and-pediment",
+          "kind": "sculpture",
+          "description": "Round-arched main entrance portal framed by sandstone columns, entablature, sculptural reclining figures & crest pediment above, flanked by two wall-mounted heritage lanterns",
+          "approxSizeM": [
+            3.2,
+            4.6
+          ],
+          "plan": "simplified",
+          "how": "Columns, entablature, round-arched doorway with fanlight, stepped sculptural crest/reclining-figure massing above the cornice, and two flanking bracketed lanterns",
+          "seenIn": "recording_2024-09-04_05-35-54_03095",
+          "where": "w04-58 (bearing 58 deg)"
+        },
+        {
+          "id": "octagonal-clock-tower-belfry",
+          "kind": "tower",
+          "description": "Multi-tier octagonal Neo-Renaissance clock tower (dakruiter) rising from the main slate roof ridge to ~33.5 m: slate drum, white balustraded gallery, clock stage with 4 gilded clock faces, flared bell cornice, slate onion cupola, open lantern and gilded spire/weathervane",
+          "approxSizeM": [
+            4.4,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "TMX7316010203-001968_pano_0000_000373",
+          "where": "w04-58 (bearing 58 deg)"
+        },
+        {
+          "id": "front-roof-spire-dormers",
+          "kind": "other",
+          "description": "Two tiers of small hipped/pointed-spire slate dormers with white frames and finials flanking the central stepped gable on the front slate roof",
+          "approxSizeM": [
+            1.4,
+            2.8
+          ],
+          "plan": "modelled",
+          "seenIn": "recording_2024-09-04_05-35-54_03095",
+          "where": "w04-58 (bearing 58 deg)"
+        }
+      ]
+    },
+    {
+      "tag": "w11-56",
+      "bearing": 56,
+      "lengthM": 6.4,
+      "centre": [
+        4.9071285,
+        52.3534485
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-14_05-10-02_00298",
+      "capturedAt": "2025-07-14",
+      "checked": true,
+      "items": [
+        {
+          "id": "front-nw-wing-bays",
+          "kind": "window-shape",
+          "description": "Symmetric 2-bay NW wing of the Amsteldijk front: 2 round-arched basement windows, 2 tall bel-etage cross-windows with segmental relieving arches, 2 tall upper cross-windows with flat-arch voussoirs, sandstone speklagen, corner quoins, bracketed white cornice and corner obelisk finial",
+          "approxSizeM": [
+            6.4,
+            15
+          ],
+          "plan": "modelled",
+          "seenIn": "recording_2025-07-14_05-10-02_00298",
+          "where": "w11-56 (bearing 56 deg)"
+        }
+      ]
+    },
+    {
+      "tag": "w07-146",
+      "bearing": 146,
+      "lengthM": 12.4,
+      "centre": [
+        4.907223,
+        52.3532655
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2024-09-04_05-35-54_07872",
+      "capturedAt": "2024-09-04",
+      "checked": true,
+      "items": [
+        {
+          "id": "side-gable-dormers",
+          "kind": "other",
+          "description": "3-bay SE flank of the main town hall: basement round-arch window + central recessed black door + right stone panel, 3 bel-etage cross-windows with segmental brick/stone arches, 3 upper cross-windows with stone voussoirs, heavy white bracketed cornice, and central Neo-Renaissance stepped/scroll roof gable dormer with attic cross-window",
+          "approxSizeM": [
+            12.4,
+            21
+          ],
+          "plan": "modelled",
+          "seenIn": "recording_2024-09-04_05-35-54_07872",
+          "where": "w07-146 (bearing 146 deg)"
+        }
+      ]
+    },
+    {
+      "tag": "w06-327",
+      "bearing": 327,
+      "lengthM": 12.4,
+      "centre": [
+        4.907026,
+        52.353441
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002912_pano_0005_000100",
+      "capturedAt": "2023-01-03",
+      "checked": true,
+      "items": [
+        {
+          "id": "nw-flank-gable-dormer",
+          "kind": "other",
+          "description": "3-bay NW flank of the main town hall matching SE flank: stone panel + recessed door + arched basement light, 3 bel-etage cross-windows, 3 upper cross-windows, speklagen, corner quoins, bracketed white cornice and central Neo-Renaissance roof gable dormer",
+          "approxSizeM": [
+            12.4,
+            21
+          ],
+          "plan": "modelled",
+          "seenIn": "TMX7316010203-002912_pano_0005_000100",
+          "where": "w06-327 (bearing 327 deg)"
+        }
+      ]
+    },
+    {
+      "tag": "w09-238",
+      "bearing": 238,
+      "lengthM": 10.5,
+      "centre": [
+        4.9071065,
+        52.353274
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2024-09-04_05-35-54_07864",
+      "capturedAt": "2024-09-04",
+      "checked": true,
+      "items": [
+        {
+          "id": "main-rear-courtyard-wall",
+          "kind": "window-shape",
+          "description": "Courtyard-facing SW rear of main town hall with sandstone speklagen, tall cross-windows, bracketed white cornice and 3 small spire dormers on the rear slate roof slope",
+          "approxSizeM": [
+            10.5,
+            14.8
+          ],
+          "plan": "modelled",
+          "seenIn": "recording_2024-09-04_05-35-54_07864",
+          "where": "w09-238 (bearing 238 deg)"
+        }
+      ]
+    },
+    {
+      "tag": "w05-146",
+      "bearing": 146,
+      "lengthM": 13,
+      "centre": [
+        4.906989,
+        52.3532395
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2024-09-04_05-35-54_07868",
+      "capturedAt": "2024-09-04",
+      "checked": true,
+      "items": [
+        {
+          "id": "courtyard-banded-chimney",
+          "kind": "other",
+          "description": "Tall cylindrical brick chimney with alternating horizontal sandstone bands rising cleanly above the courtyard eaves (~17.5 m)",
+          "approxSizeM": [
+            1.3,
+            17.5
+          ],
+          "plan": "modelled",
+          "seenIn": "recording_2024-09-04_05-35-54_07868",
+          "where": "w05-146 (bearing 146 deg)"
+        },
+        {
+          "id": "courtyard-conservatory-and-terrace",
+          "kind": "other",
+          "description": "Dark-framed glazed ground-floor courtyard conservatory (y 0..3.4 m) projecting in front of the 3-bay brick connecting wing, with dark iron balustrade along the right flat terrace roof",
+          "approxSizeM": [
+            13,
+            3.4
+          ],
+          "plan": "modelled",
+          "seenIn": "recording_2024-09-04_05-35-54_07868",
+          "where": "w05-146 (bearing 146 deg)"
+        }
+      ]
+    },
+    {
+      "tag": "w01-325",
+      "bearing": 325,
+      "lengthM": 25.3,
+      "centre": [
+        4.9068025,
+        52.3533415
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002112_pano_0001_000841",
+      "capturedAt": "2021-04-21",
+      "checked": true,
+      "items": [
+        {
+          "id": "nw-connecting-wing",
+          "kind": "window-shape",
+          "description": "15.9 m brick 3-storey connecting wing with 6 basement lights, 3 bel-etage double/triple cross-windows with relieving arches, 3 upper window groups, speklagen, stone cornice, stepped SW parapet end and small spire dormers",
+          "approxSizeM": [
+            15.9,
+            13.8
+          ],
+          "plan": "modelled",
+          "seenIn": "TMX7316010203-002112_pano_0001_000841",
+          "where": "w01-325 (bearing 325 deg)"
+        },
+        {
+          "id": "glass-atrium-link",
+          "kind": "other",
+          "description": "Modern two-tier dark-framed glass curtain-wall atrium connecting the brick wing to the 1914 archive depot (lower tier 0..9.0 m, recessed upper clerestory 9.0..17.0 m)",
+          "approxSizeM": [
+            9.4,
+            17
+          ],
+          "plan": "modelled",
+          "seenIn": "TMX7316010203-002112_pano_0001_000841",
+          "where": "w01-325 (bearing 325 deg)"
+        }
+      ]
+    },
+    {
+      "tag": "w02-250",
+      "bearing": 250,
+      "lengthM": 25.1,
+      "centre": [
+        4.906716,
+        52.3531705
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002112_pano_0001_000846",
+      "capturedAt": "2021-04-21",
+      "checked": true,
+      "items": [
+        {
+          "id": "archive-wing-stepped-gables-and-recessed-bays",
+          "kind": "window-shape",
+          "description": "1914 Archiefbewaarplaats 5-storey brick facade (18.0 m) plus 7.1 m glass atrium link on left: 11 deeply recessed narrow window axes grouped 1+3+3+3+1 across 4 upper tiers separated by a heavy sandstone belt course, terracotta spandrel panels with stone cartouches, white bracketed eaves cornice, corner crow-step finials and central 5-step brick stepped gable",
+          "approxSizeM": [
+            18,
+            18.3
+          ],
+          "plan": "modelled",
+          "seenIn": "TMX7316010203-002112_pano_0001_000846",
+          "where": "w02-250 (bearing 250 deg)"
+        }
+      ]
+    },
+    {
+      "tag": "w08-158",
+      "bearing": 158,
+      "lengthM": 11.9,
+      "centre": [
+        4.906862,
+        52.3530855
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2024-09-04_05-35-54_07865",
+      "capturedAt": "2024-09-04",
+      "checked": true,
+      "items": [
+        {
+          "id": "south-archive-stepped-gable",
+          "kind": "window-shape",
+          "description": "Symmetric 6-axis (3 paired bays) S end of the 1914 archive depot: basement with 2 central dark-framed doors and 4 recessed brick niches under striped voussoirs, 4 upper tiers of deeply recessed multi-pane windows with stone speklagen and spandrel plaques, heavy white bracketed cornice and central 5-step stepped gable with twin attic windows",
+          "approxSizeM": [
+            11.9,
+            18.3
+          ],
+          "plan": "modelled",
+          "seenIn": "recording_2024-09-04_05-35-54_07865",
+          "where": "w08-158 (bearing 158 deg)"
+        }
+      ]
+    },
+    {
+      "tag": "w03-69",
+      "bearing": 69,
+      "lengthM": 17.9,
+      "centre": [
+        4.906895,
+        52.353181
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2024-09-04_05-35-54_07871",
+      "capturedAt": "2024-09-04",
+      "checked": true,
+      "items": [
+        {
+          "id": "east-archive-courtyard-facade",
+          "kind": "window-shape",
+          "description": "Courtyard-facing E flank of the 1914 archive depot matching the west elevation (1+3+3+3+1 recessed window bays, belt course, bracketed cornice, hipped slate roof with skylight, small spire dormer and central stepped gable)",
+          "approxSizeM": [
+            17.9,
+            18.1
+          ],
+          "plan": "modelled",
+          "seenIn": "recording_2024-09-04_05-35-54_07871",
+          "where": "w03-69 (bearing 69 deg)"
+        }
+      ]
+    },
+    {
+      "tag": "w10-237",
+      "bearing": 237,
+      "lengthM": 7,
+      "centre": [
+        4.9068815,
+        52.353233
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2024-09-04_05-35-54_07862",
+      "capturedAt": "2024-09-04",
+      "checked": true,
+      "items": [
+        {
+          "id": "courtyard-corner-return",
+          "kind": "window-shape",
+          "description": "7.0 m SW courtyard return linking archive depot and connecting wing with sandstone quoins, speklagen, belt course and 2-column archive-style recessed windows",
+          "approxSizeM": [
+            7,
+            14.2
+          ],
+          "plan": "modelled",
+          "seenIn": "recording_2024-09-04_05-35-54_07862",
+          "where": "w10-237 (bearing 237 deg)"
+        }
+      ]
+    }
+  ]
+}
