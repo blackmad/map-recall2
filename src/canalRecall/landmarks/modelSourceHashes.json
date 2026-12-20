@@ -1,5 +1,5 @@
 {
-  "toolchain": "830e493e481d1e4194907b2158de3acdd0cf554bd7b7e8e29af8233d8f429690",
+  "toolchain": "292df358b5bf0b31b810948dc8cdc94d38810d2ecd879453d4217ac8e9d13c42",
   "models": {
     "abn-amro-hoofdkantoor": "7c4d295be5942aea3f67bb7e27173678ee012e79581cd7a1435885812e58482d",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -393,6 +393,7 @@
     "huis-marseille": "ba1efbcd03bb20df0221bc6bbb8a2ac82ddd5090e13474a2239cbffb1b6cfaab",
     "huis-met-de-hoofden": "13dca3152d1d0c082cf1057388c44b45915d786e54739b5bd156a79c483b1eff",
     "huis-met-de-kabouters": "f0c69b354fdd9ffe5a5a7afd689a0b811c9c83faa6c919c184c238f84cd83077",
+    "huis-van-brienen": "64cfb7c4225e54d7f39e516e305f95175054d7ce4eab4738b814d293fca77f33",
     "huize-frankendael": "756217653ec9f0ad342bfaa33fa8b071366df4b78be3aeb320f3a88e7b5bfd53",
     "huize-lydia": "a105bdbdada5c0e46e2e8462b9c650ab53450b5fa229f88e03d206245756447a",
     "hva-rhijnspoorplein-2": "3ea6198f436c71922cbb2c0635e97fd6bc872e7e450775c59306ac422820fcf7",
