@@ -1,5 +1,5 @@
 {
-  "toolchain": "09f0eeddfb48ae33b974eef0a3af0e28e37964da2c9815948db2e22fdf0d83ab",
+  "toolchain": "799b79d421366c64a2b683124e33b6f4ec261c6df649a9d1c5869a90dd71380f",
   "models": {
     "abn-amro-hoofdkantoor": "7c4d295be5942aea3f67bb7e27173678ee012e79581cd7a1435885812e58482d",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -250,6 +250,7 @@
     "fire-station-weesp": "31450b413622383920c4f032d0d96b1e7a451ee996fb8ac223218df65d232bb9",
     "fire-station-willem": "7edfe499ca935569bcd63a082e11c99af53eab25029287859349431fe4c9c9b6",
     "fire-station-zebra": "d3a3bfc5020d051c799ffbf645b6a251e2a5e1a774c34b4c89b1976802139dea",
+    "flesseman": "d0004689490a2371cc247ed063ddc3384ba95ef02f3c8e65a2807edd3071baaa",
     "flevoparkbad": "aea400a6790032f95b10ecfed6e4db609eebea30effac87ae0bb9678dc9ebaf9",
     "foam": "e138c5eef784e1771204c28f94f82629f303e071c9410074b4c21b149116f1d7",
     "food-center-gate": "73034e755a6b55d6bd039a7193e0107e7694cae55ba7389c06243ab9b97b6a09",
