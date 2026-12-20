@@ -7,8 +7,9 @@
 //   fsq        Foursquare OS Places, open, with date_refreshed
 //   fsqClosed  Foursquare OS Places with date_closed (fsq-places.py --closed)
 //   overture   Overture Maps places (status, confidence, the datasets behind it)
-//   horeca     Amsterdam's horeca licence register (status, begin, end)
-//   read       a sign read off a dated street panorama (sign-reads.json)
+//   horeca       Amsterdam's horeca licence register (status, begin, end)
+//   gemeenteblad Amsterdam Gemeenteblad "(Nieuw)" exploitatievergunning notices (public domain)
+//   read         a sign read off a dated street panorama (sign-reads.json)
 // Signals raise the score (the shop is gone, or another business holds its address); confirmations lower it (a
 // same-name record at its address refreshed since, an OSM check_date, a valid licence, a panorama read). A record
 // confirms only a row whose address it shares (or, with no address, one within CONFIRM_M), so a chain branch round
@@ -17,16 +18,16 @@
 import { sameName, MATCH_M } from './retailSources.js';
 import { signWord } from './retailTemplates.js';
 
-export type StaleSource = 'fsq' | 'fsqClosed' | 'overture' | 'horeca' | 'read';
+export type StaleSource = 'fsq' | 'fsqClosed' | 'overture' | 'horeca' | 'gemeenteblad' | 'read';
 export type Evidence = {
   source: StaleSource; id: string; name: string; d: number;
   /** "Street 12-H" as the source writes it. */
   addr?: string | null;
-  /** fsq: date_refreshed; fsqClosed: date_closed; horeca: begin; read: the panorama's date. */
+  /** fsq: date_refreshed; fsqClosed: date_closed; horeca: begin; gemeenteblad: publication date; read: the panorama's date. */
   date?: string | null;
   /** horeca: licence end. */
   end?: string | null;
-  /** overture: open / permanently_closed / null; horeca: Verleend / ...; read: its verdict. */
+  /** overture: open / permanently_closed / null; horeca: Verleend / ...; gemeenteblad: Verleend / Aanvraag / ...; read: its verdict. */
   status?: string | null;
   /** overture: confidence; read: conf. */
   conf?: number;
@@ -34,11 +35,19 @@ export type Evidence = {
   via?: readonly string[];
   /** Whether the record is a business that keeps a street-level shopfront (the caller's category test). */
   front?: boolean;
-  /** OSM-style tags for a successor (fsqTags, the licence category, the read's tag). */
+  /** OSM-style tags for a successor (fsqTags, the licence category, the notice category, the read's tag). */
   tags?: Record<string, string>;
+  /** Normalized BAG unit key ("street|nr|letter") when resolved against BAG units. */
+  unitKey?: string | null;
+  /** BAG 16-digit pand IDs (no prefix) holding this record's BAG unit, when resolved. */
+  pands?: readonly string[];
 };
 export type StaleRow = {
   name: string; street?: string; housenumber?: string;
+  /** BAG 16-digit pand ID (with or without NL.IMBAG.Pand. prefix) for BAG-unit bay matching. */
+  pand?: string;
+  /** Normalized BAG unit key ("street|nr|letter") for this row's bay, when resolved. */
+  unitKey?: string | null;
   /** OSM check_date (or check_date:opening_hours / survey:date, the newest). */
   checkDate?: string;
   /** OSM node's last edit (Overpass `out meta`), YYYY-MM-DD. */
@@ -53,7 +62,7 @@ export type StaleRow = {
 };
 export type SignalKind =
   | 'osmDeleted' | 'fsqClosed' | 'overtureClosed' | 'superseded' | 'moved' | 'licenceEnded' | 'readOther' | 'noSource' | 'fsqOld' | 'osmOld' | 'duplicate'
-  | 'fsqFresh' | 'overtureOpen' | 'licenceValid' | 'readMatch' | 'osmChecked' | 'osmEdited';
+  | 'fsqFresh' | 'overtureOpen' | 'licenceValid' | 'gemeentebladValid' | 'readMatch' | 'osmChecked' | 'osmEdited';
 export type Signal = { kind: SignalKind; w: number; ref?: string; date?: string };
 export type StaleVerdict = 'stale' | 'check' | 'ok';
 export type StaleScore = { score: number; verdict: StaleVerdict; signals: Signal[]; successor?: Evidence };
@@ -67,13 +76,57 @@ export const CONFIRM_M = 15;
 /** A record of another business at the row's address counts only this close (m): addresses repeat across the city,
  *  and a record further off with this address has a wrong address or point (Gall & Gall 'at 95', 37 m away). */
 export const ADDRESS_M = 25;
-/** Fresh: refreshed / begun / checked on or after this date. */
+/** Fresh: fallback cutoff when no rolling date is supplied; OSM checks/edits use this floor. */
 export const FRESH_FROM = '2025-01-01';
+/** FSQ recency rule: a place refreshed within the last 18 months beats OSM (when the BAG unit matches). */
+export const FSQ_RECENCY_MONTHS = 18;
+/** Two fresh FSQ records refreshed within this many days of each other are treated as co-existing neighbours
+ *  (e.g. Dubble and Monks at Bilderdijkstraat 46, refreshed 5 days apart) rather than one superseding the other. */
+export const FSQ_COEXIST_DAYS = 90;
 /** Old: an FSQ refresh or OSM edit before this, with nothing newer. */
 export const OLD_BEFORE = '2022-01-01';
 /** Overture records count from this confidence; records only from business registers (BrightQuery) say where a company
  *  is registered, not that it keeps a shopfront, so they never supersede. */
 export const OVERTURE_CONF = 0.8;
+
+/** Return ISO YYYY-MM-DD `months` calendar months before `today` (clamping month-end days). */
+export function monthsBefore(today: string, months: number): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(today);
+  if (!m) return FRESH_FROM;
+  const y = Number(m[1]), mo = Number(m[2]) - 1 - months, d = Number(m[3]);
+  const targetY = y + Math.floor(mo / 12), targetMo = ((mo % 12) + 12) % 12;
+  const lastDay = new Date(Date.UTC(targetY, targetMo + 1, 0)).getUTCDate();
+  return new Date(Date.UTC(targetY, targetMo, Math.min(d, lastDay))).toISOString().slice(0, 10);
+}
+
+/** Whether an FSQ `date_refreshed` falls within the last FSQ_RECENCY_MONTHS (18 months) of `today`. */
+export function isFsqRecent(date: string | null | undefined, today: string): boolean {
+  return !!date && date >= monthsBefore(today, FSQ_RECENCY_MONTHS);
+}
+
+/** Days elapsed from ISO date `a` to ISO date `b` (positive when `b` is later than `a`). */
+function daysBetween(a: string, b: string): number {
+  return (Date.parse(b) - Date.parse(a)) / 864e5;
+}
+
+const stripPandPrefix = (p: string) => p.replace(/^NL\.IMBAG\.Pand\./, '');
+
+/**
+ * Whether `e` can occupy `row`'s BAG bay:
+ * - If both carry a normalized `unitKey`, they must match.
+ * - If `row.pand` and `e.pands` (non-empty) are both known, `e.pands` must include `row.pand`.
+ * When BAG unit metadata is absent on either side, returns true (address matching still applies).
+ */
+export function sameBagBay(row: Pick<StaleRow, 'pand' | 'unitKey'>, e: Pick<Evidence, 'pands' | 'unitKey'>): boolean {
+  if (row.unitKey && e.unitKey && row.unitKey !== e.unitKey) return false;
+  if (row.pand && e.pands?.length) {
+    const rp = stripPandPrefix(row.pand);
+    if (!e.pands.some(p => stripPandPrefix(p) === rp)) return false;
+  }
+  return true;
+}
+
+const isGemeentebladActive = (e: Evidence) => e.source === 'gemeenteblad' && /^(Verleend|Aanvraag)$/i.test(e.status ?? '');
 
 const streetNorm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\b(eerste)\b/, '1e').replace(/\b(tweede)\b/, '2e').replace(/\b(derde)\b/, '3e').replace(/[^a-z0-9]/g, '');
 export type GroundAddress = { street: string; nr: number; letter: string; upper: boolean };
@@ -150,13 +203,14 @@ export function successorWord(name: string): string {
 }
 
 const newest = (...ds: Array<string | null | undefined>) => ds.filter((d): d is string => !!d).sort().pop();
-const SUCCESSOR_RANK: Record<StaleSource, number> = { read: 0, horeca: 1, fsq: 2, overture: 3, fsqClosed: 9 };
+const SUCCESSOR_RANK: Record<StaleSource, number> = { read: 0, gemeenteblad: 1, horeca: 2, fsq: 3, overture: 4, fsqClosed: 9 };
 
 /**
- * The row's staleness. `today` is the licence-end comparison (YYYY-MM-DD).
+ * The row's staleness. `today` is the licence-end and 18-month FSQ recency comparison (YYYY-MM-DD).
  */
 export function scoreStaleness(row: StaleRow, today: string): StaleScore {
   const own = parseGroundAddress(row.street, row.housenumber);
+  const fsqCutoff = monthsBefore(today, FSQ_RECENCY_MONTHS);
   const signals: Signal[] = [];
   const add = (kind: SignalKind, w: number, e?: Evidence, date?: string | null) => signals.push({ kind, w, ...(e ? { ref: `${e.source}:${e.id}` } : {}), ...(date ? { date } : {}) });
   const near = row.near.filter(e => e.d <= MATCH_M);
@@ -170,11 +224,14 @@ export function scoreStaleness(row: StaleRow, today: string): StaleScore {
   // Confirmations: the newest evidence that this business is at this front.
   const fsqHere = sameHere.filter(e => e.source === 'fsq');
   const fsqNew = newest(...fsqHere.map(e => e.date));
-  if (fsqNew && fsqNew >= FRESH_FROM) add('fsqFresh', -2, fsqHere.find(e => e.date === fsqNew), fsqNew);
+  if (fsqNew && fsqNew >= fsqCutoff) add('fsqFresh', -2, fsqHere.find(e => e.date === fsqNew), fsqNew);
   const lic = sameHere.filter(e => e.source === 'horeca');
   const licValid = lic.find(e => /^(Deels )?verleend$/i.test(e.status ?? '') && (!e.end || e.end >= today));
   if (licValid) add('licenceValid', -2, licValid, licValid.date);
   else if (row.horeca && lic.length && lic.every(e => e.end && e.end < today)) add('licenceEnded', 2, lic[0], lic[0].end);
+  const gmbHere = sameHere.filter(isGemeentebladActive);
+  const gmbValid = gmbHere.sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))[0];
+  if (gmbValid) add('gemeentebladValid', -2, gmbValid, gmbValid.date);
   const ovOpen = sameHere.find(e => e.source === 'overture' && e.status === 'open' && (e.conf ?? 0) >= 0.9 && e.via?.some(v => v !== 'BrightQuery' && v !== 'Overture'));
   if (ovOpen) add('overtureOpen', -1, ovOpen);
   const read = row.near.find(e => e.source === 'read');
@@ -182,7 +239,7 @@ export function scoreStaleness(row: StaleRow, today: string): StaleScore {
   if (read && /^(other|vacant|noShop)$/.test(read.status ?? '') && (read.conf ?? 0) >= 0.6) add('readOther', 3, read, read.date);
   if (row.checkDate && row.checkDate >= FRESH_FROM) add('osmChecked', -2, undefined, row.checkDate);
   else if (row.edited && row.edited >= FRESH_FROM) add('osmEdited', -1, undefined, row.edited);
-  const confirmedOn = newest(fsqNew, licValid?.date, read?.status === 'match' ? read.date : undefined, row.checkDate, row.edited && row.edited >= FRESH_FROM ? row.edited : undefined);
+  const confirmedOn = newest(fsqNew, licValid?.date, gmbValid?.date, read?.status === 'match' ? read.date : undefined, row.checkDate, row.edited && row.edited >= FRESH_FROM ? row.edited : undefined);
 
   if (row.deleted) add('osmDeleted', 3);
   // Closed: FSQ's closed record at this front, newer than every confirmation.
@@ -191,18 +248,26 @@ export function scoreStaleness(row: StaleRow, today: string): StaleScore {
   const ovSame = same.filter(e => e.source === 'overture');
   if (ovSame.length && ovSame.every(e => e.status === 'permanently_closed') && !(row.checkDate && row.checkDate >= FRESH_FROM)) add('overtureClosed', 2, ovSame[0]);
 
-  // Superseded: another business that keeps a shopfront holds this ground-floor address, seen after every confirmation.
+  // Superseded: another business that keeps a shopfront holds this ground-floor address (and BAG bay), seen after every confirmation.
   let successor: Evidence | undefined;
   if (own && !own.upper) {
+    // Two live neighbours refreshed in the same FSQ crawl (e.g. Dubble & Monks at Bilderdijkstraat 46, 5 days apart)
+    // do not supersede each other on FSQ recency alone.
+    const fsqCoexists = (d: string) => !!fsqNew && fsqNew >= fsqCutoff && daysBetween(fsqNew, d) <= FSQ_COEXIST_DAYS;
     const rivals = row.near.filter(e => e.d <= ADDRESS_M && e.front !== false && e.source !== 'fsqClosed' && e.source !== 'read' && !looseSameName(row.name, e.name))
-      .filter(e => { const a = e.addr ? parseGroundAddress(e.addr) : null; return !!a && !a.upper && sameGroundAddress(own, a, true); })
-      .filter(e => e.source === 'fsq' ? !!e.date && e.date >= FRESH_FROM && (!confirmedOn || e.date > confirmedOn)
-        // A licence granted before OLD_BEFORE with no end is the old operator's (Pieter Kors Cafébedrijf, 2009, is 't Helletje's).
-        : e.source === 'horeca' ? /^(Deels )?verleend$/i.test(e.status ?? '') && (!e.end || e.end >= today) && !!e.date && e.date >= OLD_BEFORE && (!confirmedOn || e.date > confirmedOn)
-          : e.status !== 'permanently_closed' && (e.conf ?? 0) >= OVERTURE_CONF && !!e.via?.some(v => v !== 'BrightQuery' && v !== 'Overture'));
-    // Overture gives the address but no date: a rival it places here that FSQ or the register saw near by after every
-    // confirmation (the FSQ record may lack the address) is dated by that sighting.
-    const sighted = (u: Evidence) => row.near.find(e => (e.source === 'fsq' || e.source === 'horeca') && e.d <= MATCH_M && sameName(u.name, e.name) && !!e.date && e.date >= FRESH_FROM && (!confirmedOn || e.date > confirmedOn));
+      .filter(e => { const a = e.addr ? parseGroundAddress(e.addr) : null; return !!a && !a.upper && sameGroundAddress(own, a, true) && sameBagBay(row, e); })
+      .filter(e => e.source === 'fsq' ? !!e.date && e.date >= fsqCutoff && (!confirmedOn || e.date > confirmedOn) && !fsqCoexists(e.date)
+        : e.source === 'gemeenteblad' ? isGemeentebladActive(e) && !!e.date && e.date >= OLD_BEFORE && (!confirmedOn || e.date > confirmedOn)
+          // A licence granted before OLD_BEFORE with no end is the old operator's (Pieter Kors Cafébedrijf, 2009, is 't Helletje's).
+          : e.source === 'horeca' ? /^(Deels )?verleend$/i.test(e.status ?? '') && (!e.end || e.end >= today) && !!e.date && e.date >= OLD_BEFORE && (!confirmedOn || e.date > confirmedOn)
+            : e.status !== 'permanently_closed' && (e.conf ?? 0) >= OVERTURE_CONF && !!e.via?.some(v => v !== 'BrightQuery' && v !== 'Overture'));
+    // Overture gives the address but no date: a rival it places here that FSQ, Gemeenteblad or the register saw near by
+    // after every confirmation (the FSQ record may lack the address) is dated by that sighting.
+    const sighted = (u: Evidence) => row.near.find(e =>
+      ((e.source === 'fsq' && !!e.date && e.date >= fsqCutoff && !fsqCoexists(e.date))
+        || (e.source === 'horeca' && !!e.date && e.date >= FRESH_FROM)
+        || (isGemeentebladActive(e) && !!e.date && e.date >= FRESH_FROM))
+      && e.d <= MATCH_M && sameName(u.name, e.name) && (!confirmedOn || e.date! > confirmedOn));
     // A building many businesses share one address with (a hotel's restaurants, a mall) says nothing about this one.
     // Names count once per business (looseSameName: "Second Cheech and Chong's" is "Cheech & Chong's 2e").
     const businesses: string[] = [];
@@ -226,9 +291,9 @@ export function scoreStaleness(row: StaleRow, today: string): StaleScore {
   // A panorama read that names another business with its kind is the best successor there is (it was seen there).
   const readSucc = read && read.status === 'other' && (read.conf ?? 0) >= 0.6 && read.tags && read.name.trim() ? { ...read, name: read.name.replace(/\s*\(.*\)\s*$/, '') } : undefined;
   if (readSucc) successor = readSucc;
-  // A licence says only café / restaurant / bar: the same business in FSQ or Overture says what it serves (Maijard
-  // Smashburgers is licensed as a café; Pita Queen as alcohol-free).
-  if (successor?.source === 'horeca') {
+  // A licence or Gemeenteblad notice says only café / restaurant / bar / fastfood: the same business in FSQ or Overture
+  // may carry a richer cuisine tag (Maijard Smashburgers is licensed as a café; Pita Queen as alcohol-free).
+  if (successor?.source === 'horeca' || successor?.source === 'gemeenteblad') {
     // Same name, at this front (Bordello A Parigi, a record shop 40 m off, is not Bordello Aperitivo).
     const richer = row.near.find(e => (e.source === 'fsq' || e.source === 'overture') && e.tags && e.d <= ADDRESS_M && sameName(e.name, successor!.name));
     if (richer?.tags) successor = { ...successor, tags: { ...richer.tags, name: successor.name } };
@@ -245,11 +310,11 @@ export function scoreStaleness(row: StaleRow, today: string): StaleScore {
   // Moved: the same business is listed (fresh) at another address near by, and nowhere at this one.
   if (own && !sameHere.some(e => e.source !== 'fsqClosed')) {
     const elsewhere = same.find(e => e.source !== 'fsqClosed' && e.source !== 'read' && e.addr && parseGroundAddress(e.addr) && !here(e)
-      && (e.source === 'fsq' ? (e.date ?? '') >= FRESH_FROM : e.source === 'horeca' ? /^(Deels )?verleend$/i.test(e.status ?? '') : e.status !== 'permanently_closed' && (e.conf ?? 0) >= OVERTURE_CONF));
+      && (e.source === 'fsq' ? (e.date ?? '') >= fsqCutoff : e.source === 'gemeenteblad' ? isGemeentebladActive(e) : e.source === 'horeca' ? /^(Deels )?verleend$/i.test(e.status ?? '') : e.status !== 'permanently_closed' && (e.conf ?? 0) >= OVERTURE_CONF));
     if (elsewhere) add('moved', 2, elsewhere, elsewhere.date);
   }
   // No open source lists it at all (weak: independents are missing from every source).
-  const listed = same.some(e => e.source === 'fsq' || e.source === 'horeca' || (e.source === 'overture' && e.status !== 'permanently_closed'));
+  const listed = same.some(e => e.source === 'fsq' || e.source === 'horeca' || isGemeentebladActive(e) || (e.source === 'overture' && e.status !== 'permanently_closed'));
   if (!listed && !row.chain) add('noSource', 1);
   // FSQ lists it here, but nobody has refreshed that record in years.
   if (fsqHere.length && fsqNew && fsqNew < OLD_BEFORE && !confirmedOn) add('fsqOld', 1, fsqHere[0], fsqNew);
@@ -295,8 +360,9 @@ export const GAP_FSQ_FROM = '2024-01-01';
 export function gapTenant(near: readonly Evidence[], taken: (name: string) => boolean, today: string): Evidence | undefined {
   const ok = (e: Evidence) => e.d <= GAP_M && e.front !== false && !!e.tags && !taken(e.name) && (
     e.source === 'fsq' ? !!e.date && e.date >= GAP_FSQ_FROM
-      : e.source === 'horeca' ? /^(Deels )?verleend$/i.test(e.status ?? '') && (!e.end || e.end >= today)
-        : e.source === 'overture' ? e.status !== 'permanently_closed' && (e.conf ?? 0) >= OVERTURE_CONF && !!e.via?.some(v => v !== 'BrightQuery' && v !== 'Overture') : false);
+      : e.source === 'gemeenteblad' ? isGemeentebladActive(e)
+        : e.source === 'horeca' ? /^(Deels )?verleend$/i.test(e.status ?? '') && (!e.end || e.end >= today)
+          : e.source === 'overture' ? e.status !== 'permanently_closed' && (e.conf ?? 0) >= OVERTURE_CONF && !!e.via?.some(v => v !== 'BrightQuery' && v !== 'Overture') : false);
   return near.filter(ok).sort((a, b) => a.d - b.d || SUCCESSOR_RANK[a.source] - SUCCESSOR_RANK[b.source])[0];
 }
 
@@ -376,23 +442,31 @@ export function shopStaleAllows(id: string, sure: ReadonlySet<string>): boolean 
 /** A licence from this date on can stand for the successor in the default tier. */
 export const SURE_LICENCE_FROM = '2022-01-01';
 /**
- * The default-on tier (`staleSure`): a successor resting on evidence someone could check at the door: a panorama read
- * naming it; a licence granted since SURE_LICENCE_FROM at the row's own address, letter for letter; or an FSQ sighting
- * from FRESH_FROM on that Overture places (open, same name) at the row's own address, letter for letter.
+ * The default-on tier (`staleSure`): a successor resting on evidence someone could check at the door:
+ * - a panorama read naming it;
+ * - an active Gemeenteblad "(Nieuw)" exploitatievergunning notice since SURE_LICENCE_FROM at the row's own address & BAG bay;
+ * - a horeca licence granted since SURE_LICENCE_FROM at the row's own address & BAG bay, letter for letter;
+ * - an FSQ place refreshed within the last 18 months (FSQ recency rule) at the row's own address & BAG bay;
+ * - or an FSQ sighting within 18 months that Overture places (open, same name) at the row's own address, letter for letter.
  * Everything else stays on the review list (`?shopStale=all`).
  */
-export function sureSuccessor(row: StaleRow, s: StaleScore): boolean {
+export function sureSuccessor(row: StaleRow, s: StaleScore, today?: string): boolean {
   const su = s.successor;
   if (!su || s.verdict !== 'stale') return false;
   if (su.source === 'read') return true;
   const own = parseGroundAddress(row.street, row.housenumber);
   if (!own || own.upper) return false;
+  if (!sameBagBay(row, su)) return false;
   const at = (addr?: string | null) => { const a = addr ? parseGroundAddress(addr) : null; return !!a && !a.upper && sameGroundAddress(own, a, true); };
+  if (su.source === 'gemeenteblad') return isGemeentebladActive(su) && !!su.date && su.date >= SURE_LICENCE_FROM && at(su.addr);
   if (su.source === 'horeca') return !!su.date && su.date >= SURE_LICENCE_FROM && at(su.addr);
-  // FSQ and Overture together: whichever was picked, a fresh FSQ sighting and an open Overture place at this address agree.
+  const fsqCutoff = today ? monthsBefore(today, FSQ_RECENCY_MONTHS) : FRESH_FROM;
+  // FSQ recency rule: a place refreshed in the last 18 months at this exact ground-floor address & BAG bay beats OSM.
+  if (su.source === 'fsq' && !!su.date && su.date >= fsqCutoff && at(su.addr)) return true;
+  // FSQ (even without its own address) and Overture together: an open Overture place at this address backed by a fresh FSQ sighting.
   if (su.source === 'fsq' || su.source === 'overture') {
-    const fsqSeen = row.near.some(e => e.source === 'fsq' && e.d <= MATCH_M && !!e.date && e.date >= FRESH_FROM && sameName(e.name, su.name));
-    const ovHere = row.near.some(e => e.source === 'overture' && e.status !== 'permanently_closed' && sameName(e.name, su.name) && at(e.addr));
+    const fsqSeen = row.near.some(e => e.source === 'fsq' && e.d <= MATCH_M && !!e.date && e.date >= fsqCutoff && sameName(e.name, su.name));
+    const ovHere = row.near.some(e => e.source === 'overture' && e.status !== 'permanently_closed' && sameName(e.name, su.name) && at(e.addr) && sameBagBay(row, e));
     return fsqSeen && ovHere;
   }
   return false;
