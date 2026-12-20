@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "id": "rozengracht-133",
+  "pand": "0363100012175002",
+  "brief": "scripts/landmarks/rozengracht-133-brief.md",
+  "signature": [
+    "s-pesca-sign",
+    "s-shopfront",
+    "s-arch",
+    "s-oriel",
+    "s-windows",
+    "s-cornice"
+  ],
+  "walls": [
+    {
+      "tag": "w02-337",
+      "bearing": 337,
+      "lengthM": 11.0,
+      "centre": [4.8788235, 52.3728015],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-03_08-35-58_01399",
+      "capturedAt": "2025-07-03",
+      "checked": true,
+      "note": "The Rozengracht front (PESCA). Rectified crop 50 px/m, bottom = pavement, top 20.1 m; the top storey and eaves (above 20.1 m) read from the aimed and pitched views of the same panorama and the 3DBAG shell top (21.31 m). Night alt view b_20241216_0911_Track02_Sphere_00064 for the sign and shopfront layout.",
+      "items": [
+        {
+          "id": "s-pesca-sign",
+          "kind": "lettering",
+          "where": "PESCA in gold channel letters on a dark band over the shopfront, t 5.4-9.0, 5.5-6.3 m",
+          "approxSizeM": [3.6, 0.8],
+          "plan": "modelled",
+          "how": "dark backing band plus signText gold capitals",
+          "seenIn": "recording_2025-07-03_08-35-58_01399 and night alt b_20241216_0911_Track02_Sphere_00064"
+        },
+        {
+          "id": "s-shopfront",
+          "kind": "other",
+          "where": "PESCA shopfront t 3.3-11.04: rusticated grey stone plinth 0-2.1 m, four tall white-framed display windows 2.1-5.4 m (axes 4.95/6.85/8.75/10.6) with a transom at 3.3 m, dark fluted pilasters with gold ball finials at 3.3 m between them",
+          "approxSizeM": [7.7, 5.4],
+          "plan": "modelled",
+          "how": "stone plinth slab with bronze joint lines, timberWindow display units, dark pilaster slabs, gold discs, white divider strips",
+          "seenIn": "recording_2025-07-03_08-35-58_01399 and night alt b_20241216_0911_Track02_Sphere_00064"
+        },
+        {
+          "id": "s-basement-lights",
+          "kind": "window-shape",
+          "where": "four small white-framed basement lights in the stone plinth, t ~4.4-10.0, 0.5-1.25 m",
+          "approxSizeM": [0.5, 0.75],
+          "plan": "modelled",
+          "how": "timberWindow 0.5x0.75 single-pane on the plinth face under each display unit (axes 4.7, 6.25, 8.0, 9.75)",
+          "seenIn": "b_20241216_0911_Track02_Sphere_00064"
+        },
+        {
+          "id": "s-arch",
+          "kind": "other",
+          "where": "round-arch side entrance in the grey stone section t 0.6-3.3: opening t 1.15-3.3, springing 2.1 m, crown 3.25 m, radiating voussoirs with keystone, dark reveal with the red varnished door deep inside, stone band with foundation inscription over it at 4.2-4.45 m",
+          "approxSizeM": [2.7, 4.45],
+          "plan": "modelled",
+          "how": "stone face poly with arch hole, voussoir ring poly 20 cm forward, keystone slab, dark interior poly and red door slab without sink; inscription band modelled plain (text not legible)",
+          "seenIn": "recording_2025-07-03_08-35-58_01399 and pitched view of the same panorama"
+        },
+        {
+          "id": "s-oriel",
+          "kind": "window-shape",
+          "where": "canted white oriel over the arch, t 1.35-3.25: recessed dark loggia with iron railing 4.6-5.9 m, dark hood 5.9-6.5 m, bay 6.5 m up with a front face 55 cm out and two 45-degree cheeks, a white sash window on each face at every storey, rising above the main eaves to ~22.6 m with a stone cap",
+          "approxSizeM": [1.9, 16.1],
+          "plan": "modelled",
+          "how": "loggia dark slab with bronze railing bars, dark hood box, front and cheek slabs in turned cheek frames, timberWindow on each face per storey, stone cap; upper part above the eaves inferred from the aimed view and 3DBAG left-zone top (23.5 m); foot height approximate +-0.5 m (bay parallax in the rectified crop)",
+          "seenIn": "recording_2025-07-03_08-35-58_01399, aimed view and pitched view of the same panorama"
+        },
+        {
+          "id": "s-windows",
+          "kind": "window-shape",
+          "where": "five storeys of white sash windows on the front wall: F1 6.5-8.8, F2 10.1-12.2, F3 13.4-15.3 (open top vents), F4 16.8-18.2 on axes 4.95/6.45/7.95/9.45 (F4 slightly wider axes), and the small top row F5 20.2-21.1 m under the eaves",
+          "approxSizeM": [1.15, 2.3],
+          "plan": "modelled",
+          "how": "timberWindow white frames with stone sills per storey; F3's open top-hung vents drawn closed (simplified); F5 inferred above the crop top from the aimed view and shell top",
+          "seenIn": "recording_2025-07-03_08-35-58_01399 (F1-F4) and aimed view (F5)"
+        },
+        {
+          "id": "s-cornice",
+          "kind": "other",
+          "where": "stone string course at 18.3-18.45 m between F4 and the top storey, and the projecting stone cornice at the eaves ~21.05-21.33 m across the whole front",
+          "approxSizeM": [11.0, 0.3],
+          "plan": "modelled",
+          "how": "two stone slabs stepping forward of the wall; eaves height from the 3DBAG shell top (21.31 m) and roof max (21.96 m NAP)",
+          "seenIn": "recording_2025-07-03_08-35-58_01399 (string course) and aimed view (cornice)"
+        },
+        {
+          "id": "s-sign-box",
+          "kind": "sign",
+          "where": "white projecting sign box on the stone pier left of the arch, t 0.8-1.3, 3.0-4.0 m",
+          "approxSizeM": [0.5, 1.0],
+          "plan": "simplified",
+          "how": "plain white box; the sign face artwork not copied",
+          "seenIn": "pitched view of recording_2025-07-03_08-35-58_01399"
+        },
+        {
+          "id": "s-blade-bracket",
+          "kind": "sign",
+          "where": "dark blade-sign bracket on the left pier, t 0.75-1.35, 3.35-4.25 m (the lit red neon seen at night at the frame edge belongs to the neighbouring Comedy Theater)",
+          "approxSizeM": [0.6, 0.9],
+          "plan": "simplified",
+          "how": "plain dark box bracket; no sign face",
+          "seenIn": "recording_2025-07-03_08-35-58_01399 and night alt"
+        }
+      ]
+    },
+    {
+      "tag": "w01-157",
+      "bearing": 157,
+      "lengthM": 12.3,
+      "centre": [4.879138, 52.372329],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-001675_pano_0000_004648",
+      "capturedAt": "2020-04-24",
+      "checked": true,
+      "note": "The Rozenstraat rear. The 2020 rectified crop is sun-washed; storey lines follow the front's floor system (same building) and are marked inferred. Ground floor and window system read from close perspective views recording_2025-07-03_08-35-58_01260 (2025-07-03) and b_20241216_0911_Track19_Sphere_00054 (2024-12-16). Redder brick than the front.",
+      "items": [
+        {
+          "id": "r-windows",
+          "kind": "window-shape",
+          "where": "four axes (t 0.85/4.2/8.15/11.1 from the SSW end) of large white sash windows with louvered upper panels, two storeys on the vertical rear wall (F1 sills 7.3 m read off the crop, F2 sills 10.2 m inferred; rear wall top 12.33 m per the 3DBAG shell)",
+          "approxSizeM": [1.4, 2.3],
+          "plan": "modelled",
+          "how": "timberWindow lower sash (fw 0.09) plus four white louver slats over a dark back per storey; the mansard slope above the eaves carries a further window row that is not modelled (tilted-frame gap)",
+          "seenIn": "TMX7316010203-001675_pano_0000_004648 and recording_2025-07-03_08-35-58_01260"
+        },
+        {
+          "id": "r-garage",
+          "kind": "other",
+          "where": "wide vehicle entrance at the ENE end, t 6.5-12.3, head 3.9 m: dark interior, black steel lintel and posts, grey roller shutter part-way down (t 7.1-10.0, 0-1.3 m), no-parking signs and graffiti (temporary, not drawn)",
+          "approxSizeM": [5.8, 3.9],
+          "plan": "modelled",
+          "how": "dark interior slab without sink, dark lintel and post slabs stepping forward, concrete roller shutter slab",
+          "seenIn": "recording_2025-07-03_08-35-58_01260 and b_20241216_0911_Track19_Sphere_00054"
+        },
+        {
+          "id": "r-service-door",
+          "kind": "other",
+          "where": "small dark service door at the SSW end, t ~0.3-1.2, 0-2.3 m (the rectified crop edge cuts it)",
+          "approxSizeM": [0.9, 2.3],
+          "plan": "simplified",
+          "how": "dark slab with a stone frameRing; position inferred from the crop edge",
+          "seenIn": "TMX7316010203-001675_pano_0000_004648"
+        },
+        {
+          "id": "r-plaque",
+          "kind": "relief",
+          "where": "white stone plaque on the rear wall, t 9.1-11.0, 4.9-5.5 m (foundation stone; lettering not legible in the crops)",
+          "approxSizeM": [1.9, 0.6],
+          "plan": "simplified",
+          "how": "plain white slab; lettering not copied",
+          "seenIn": "recording_2025-07-03_08-35-58_01260 and b_20241216_0911_Track19_Sphere_00054"
+        },
+        {
+          "id": "r-anchor",
+          "kind": "relief",
+          "where": "ornate iron wall anchor (tie plate) high on the rear wall, t ~9.8-10.4, 13.6-14.5 m",
+          "approxSizeM": [0.9, 0.9],
+          "plan": "simplified",
+          "how": "bronze disc with a cross of four spokes",
+          "seenIn": "TMX7316010203-001675_pano_0000_004648 and recording_2025-07-03_08-35-58_01260"
+        },
+        {
+          "id": "r-cornice",
+          "kind": "other",
+          "where": "stone cornice slab at the rear eaves 12.05 m across the rear (the 3DBAG shell puts the vertical rear wall top at 12.33 m; the tall front block and its 18.3 m string course / 20.95 m cornice rise behind, not on this facade)",
+          "approxSizeM": [12.3, 0.3],
+          "plan": "modelled",
+          "how": "one stone slab stepping forward of the wall; height from the 3DBAG shell rear wall top",
+          "seenIn": "inferred from the 3DBAG shell"
+        }
+      ]
+    }
+  ],
+  "partyWalls": {
+    "note": "All walls except w02-337 (front) and w01-157 (rear) are party walls against neighbouring pands: the long ENE side (bearing 68) against BAG 0363100012174999 (1913), the long WSW side (bearings 245-248) against BAG 0363100012174902 (1984), 0363100012173496 (1894) and 0363100012175006 (1928) at the notch. Verified by BAG contains-queries on points 3 m outside each side (2026-12-20)."
+  },
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "BAG via api.data.amsterdam.nl and PDOK BAG WFS",
+      "url": "https://api.data.amsterdam.nl/v1/bag/",
+      "licence": "CC0"
+    },
+    {
+      "name": "3DBAG LoD2.2",
+      "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012175002",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "Gemeentelijk monument 215011 register text (Roothaan house, H.W. Valk 1928/29)",
+      "url": "https://api.data.amsterdam.nl/v1/monumenten/monumenten/38d40172-e75a-4055-8e50-844bfcdf8ed9",
+      "licence": "CC0"
+    }
+  ]
+}
