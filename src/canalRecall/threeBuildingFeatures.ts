@@ -144,8 +144,9 @@ function applyFlatRoof(building: MeshBuilding, p: Record<string, unknown>, look:
   if (!flatRoofSurfaceEnabled()) return;
   const surfaceLayer = flatRoofSurfaceLayer();
   if (surfaceLayer !== null) building.lid = { ...building.lid, surfaceLayer };
-  // A design-unit member's flat top sits behind its cornice with nothing wall-coloured over the eaves line (no lip, no box).
-  building.flatRoof = { lip: areaM2 >= lipMinAreaM2(LIP_MIN_M2) && !designUnitOf(p), box: areaM2 >= BOX_MIN_M2 && !building.measuredRoof?.furniture.length && !designUnitOf(p), areaM2 };
+  // A design-unit member or stated warehouse row sits behind its cornice/gable with no guessed generic roof box.
+  const noRoofBox = !!designUnitOf(p) || !!(p.rowDress as { warehouseBays?: unknown[] } | undefined)?.warehouseBays?.length;
+  building.flatRoof = { lip: areaM2 >= lipMinAreaM2(LIP_MIN_M2) && !noRoofBox, box: areaM2 >= BOX_MIN_M2 && !building.measuredRoof?.furniture.length && !noRoofBox, areaM2 };
 }
 
 /**
@@ -205,7 +206,23 @@ function rowDressOf(v: unknown): { omitExtras?: string[]; cornice?: string; corn
   // Stated basement fronts (row-basement), each validated.
   const bs = (v as { basements?: unknown }).basements, basements = Array.isArray(bs) ? (bs as RowBasementDraw[]).filter(b => b && Number.isFinite(b.a0) && Number.isFinite(b.a1) && typeof b.hex === 'string' && /^#[0-9a-f]{6}$/i.test(b.hex)).map(b => ({ a0: b.a0, a1: b.a1, hex: b.hex, head: b.head === 'segmental' ? 'segmental' as const : 'round' as const, doors: Array.isArray(b.doors) ? b.doors.filter(d => Array.isArray(d) && d.length === 2 && d.every(Number.isFinite)).map(d => [d[0], d[1]] as [number, number]) : [] })) : [];
   // Stated warehouse loading-door bays (row-warehouse-bay), each validated.
-  const wbs = (v as { warehouseBays?: unknown }).warehouseBays, warehouseBays = Array.isArray(wbs) ? (wbs as RowWarehouseBayDraw[]).filter(w => w && Number.isFinite(w.a0) && Number.isFinite(w.a1) && w.a1 > w.a0).map(w => ({ a0: w.a0, a1: w.a1, ...(typeof w.shutterHex === 'string' && /^#[0-9a-f]{6}$/i.test(w.shutterHex) ? { shutterHex: w.shutterHex } : {}), ...(w.quoins === true ? { quoins: true as const } : {}), ...(w.hoist === true ? { hoist: true as const } : {}), ...(typeof w.sideBays === 'number' && Number.isInteger(w.sideBays) && w.sideBays >= 0 && w.sideBays <= 4 ? { sideBays: w.sideBays } : {}) })) : [];
+  const hexOk = (s: unknown) => typeof s === 'string' && /^#[0-9a-f]{6}$/i.test(s) ? s.toLowerCase() : undefined;
+  const wbs = (v as { warehouseBays?: unknown }).warehouseBays, warehouseBays = Array.isArray(wbs) ? (wbs as RowWarehouseBayDraw[]).filter(w => w && Number.isFinite(w.a0) && Number.isFinite(w.a1) && w.a1 > w.a0).map(w => ({
+    a0: w.a0, a1: w.a1,
+    ...(hexOk(w.shutterHex) ? { shutterHex: hexOk(w.shutterHex) } : {}),
+    ...(w.groundShutters === false ? { groundShutters: false } : {}),
+    ...(Array.isArray(w.shutterStoreys) && w.shutterStoreys.every(k => Number.isInteger(k) && k >= 0) ? { shutterStoreys: w.shutterStoreys } : {}),
+    ...(w.quoins === true ? { quoins: true as const } : {}),
+    ...(w.archedImposts === true ? { archedImposts: true as const } : {}),
+    ...(w.hoist === true ? { hoist: true as const } : {}),
+    ...(typeof w.sideBays === 'number' && Number.isInteger(w.sideBays) && w.sideBays >= 0 && w.sideBays <= 4 ? { sideBays: w.sideBays } : {}),
+    ...(hexOk(w.groundDoorHex) ? { groundDoorHex: hexOk(w.groundDoorHex) } : {}),
+    ...(hexOk(w.frameHex) ? { frameHex: hexOk(w.frameHex) } : {}),
+    ...(hexOk(w.sideFrameHex) ? { sideFrameHex: hexOk(w.sideFrameHex) } : {}),
+    ...(w.sideShape === 'square' ? { sideShape: 'square' as const } : {}),
+    ...(w.continuousShaft === true ? { continuousShaft: true as const } : {}),
+    ...(w.variant === 'modern-split' ? { variant: 'modern-split' as const } : {}),
+  })) : [];
   const gws = (v as { groundWalls?: unknown }).groundWalls, groundWalls = Array.isArray(gws) ? (gws as RowGroundWallDraw[]).filter(g => g && Number.isFinite(g.a0) && Number.isFinite(g.a1) && typeof g.hex === 'string' && /^#[0-9a-f]{6}$/i.test(g.hex)).map(g => ({ a0: g.a0, a1: g.a1, hex: g.hex, top: g.top === 'plain' || g.top === 'scrolled' ? g.top : 'ledge' as const })) : [];
   const steps = d.stoop && (d.stoop as { steps?: unknown }).steps === false ? { steps: false as const } : {};
   // The flight's form and railing as the ground states them (house rows stoops, Herengracht 130, 148).

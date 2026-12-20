@@ -3606,6 +3606,7 @@
           "label": "83-85",
           "widthM": 10.5,
           "widthSource": "BAG west frontage",
+          "wall": "270deg",
           "numbers": [
             83,
             85

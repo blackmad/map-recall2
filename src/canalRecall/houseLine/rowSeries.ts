@@ -133,7 +133,26 @@ export function warehouseBayOf(w: RowWarehouseBay | undefined): Omit<RowWarehous
   const raw = typeof w.shutters === 'string' ? w.shutters.trim().toLowerCase() : '';
   const shutterHex = raw && raw !== 'none' ? (/^#[0-9a-f]{6}$/.test(raw) ? raw : WAREHOUSE_SHUTTER_HEX[raw]) : undefined;
   const sideBays = typeof w.sideBays === 'number' && Number.isInteger(w.sideBays) && w.sideBays >= 0 && w.sideBays <= 4 ? w.sideBays : undefined;
-  return { ...(shutterHex ? { shutterHex } : {}), ...(w.quoins ? { quoins: true } : {}), ...(w.hoist ? { hoist: true } : {}), ...(sideBays !== undefined ? { sideBays } : {}) };
+  const hexOf = (s: unknown) => typeof s === 'string' && /^#[0-9a-f]{6}$/i.test(s) ? s.toLowerCase() : undefined;
+  const groundDoorHex = hexOf(w.groundDoorHex);
+  const frameHex = hexOf(w.frameHex);
+  const sideFrameHex = hexOf(w.sideFrameHex);
+  const shutterStoreys = Array.isArray(w.shutterStoreys) && w.shutterStoreys.every(k => Number.isInteger(k) && k >= 0) ? w.shutterStoreys : undefined;
+  return {
+    ...(shutterHex ? { shutterHex } : {}),
+    ...(w.groundShutters === false ? { groundShutters: false } : {}),
+    ...(shutterStoreys ? { shutterStoreys } : {}),
+    ...(w.quoins ? { quoins: true } : {}),
+    ...(w.archedImposts ? { archedImposts: true } : {}),
+    ...(w.hoist ? { hoist: true } : {}),
+    ...(sideBays !== undefined ? { sideBays } : {}),
+    ...(groundDoorHex ? { groundDoorHex } : {}),
+    ...(frameHex ? { frameHex } : {}),
+    ...(sideFrameHex ? { sideFrameHex } : {}),
+    ...(w.sideShape === 'square' ? { sideShape: 'square' as const } : {}),
+    ...(w.continuousShaft ? { continuousShaft: true } : {}),
+    ...(w.variant === 'modern-split' ? { variant: 'modern-split' as const } : {}),
+  };
 }
 /** A basement plinth's grey (Herengracht 25-29: a grey hardstone band). */
 export const ROW_BASEMENT_GREY = '#7d7a73';

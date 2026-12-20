@@ -33,7 +33,7 @@ export interface RowFrontRecord {
   topM: number | null;
   /** Where the crown starts (m): a cornice front's top (= topM), a gable's foot. */
   eavesM: number | null;
-  crown: { family: RowCrownFamily; riseM?: number; widthM?: number; neckWidthM?: number; atticWindows?: number; hoist?: boolean;
+  crown: { family: RowCrownFamily; riseM?: number; widthM?: number; neckWidthM?: number; atticWindows?: number; hoist?: boolean; coping?: string; shutterHex?: string; atticSideLights?: number;
     /** A step gable's treads up each side (house rows: RowDesign.gable.steps). */
     steps?: number;
     /** House rows' stated gable (RowDesign.gable): the neck's cap, finials, the neck's height over the shoulders, the attic light's head. */
@@ -158,8 +158,13 @@ export type RowGroundWallDraw = { a0: number; a1: number; hex: string; top: 'pla
 /** A front's basement as drawn (row-basement): its span, the plinth's colour, its doorways' spans (fractions of the pand
  *  front, as seen) and their head. */
 export type RowBasementDraw = { a0: number; a1: number; hex: string; head: 'round' | 'segmental'; doors: Array<[number, number]> };
-/** A warehouse front's centred loading-door bay as drawn (row-warehouse-bay): its span, optional open shutter hex, quoins, hoist, sideBays. */
-export type RowWarehouseBayDraw = { a0: number; a1: number; shutterHex?: string; quoins?: boolean; hoist?: boolean; sideBays?: number };
+/** A warehouse front's centred loading-door bay as drawn (row-warehouse-bay). */
+export type RowWarehouseBayDraw = {
+  a0: number; a1: number; shutterHex?: string; groundShutters?: boolean; shutterStoreys?: number[];
+  quoins?: boolean; archedImposts?: boolean; hoist?: boolean; sideBays?: number;
+  groundDoorHex?: string; frameHex?: string; sideFrameHex?: string; sideShape?: 'arch' | 'square';
+  continuousShaft?: boolean; variant?: 'pakhuis' | 'modern-split';
+};
 
 /** One sub-front of a pand (fractions of the span, left to right as seen) with its own measured top and crown. */
 export interface SubFrontRecord { a0: number; a1: number; wallHex?: string; eavesM?: number | null; topM?: number | null; crown?: RowFrontRecord['crown']; fallback?: 'row-line' }
@@ -531,6 +536,10 @@ export function rowGableCrown(c: RowFrontRecord['crown'], rise: number): { crown
   if (c.steps) crown.steps = c.steps;
   if (c.atticWindows !== undefined) crown.attic = c.atticWindows;
   if (c.neckWidthM) crown.neckW = c.neckWidthM;
+  if (c.hoist) crown.hoist = true;
+  if (c.coping) crown.coping = c.coping;
+  if (c.shutterHex) crown.shutterHex = c.shutterHex;
+  if (c.atticSideLights) crown.atticSideLights = c.atticSideLights;
   const necked = shape === 'neck' || shape === 'bell';
   if (necked && c.cap) crown.cap = c.cap;
   // The neck over the shoulders: the shoulders end that far under the top (kit crownShoulderRise, a share of the rise).
