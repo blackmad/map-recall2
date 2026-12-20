@@ -319,3 +319,32 @@ test('rail bridge: lower-level road/footway bridges (layer <= 1) keep viaduct co
   assert.equal(isStreetUnderRail({ highway: 'tertiary', tunnel: 'yes' }), false);
   assert.equal(isStreetUnderRail({ railway: 'tram' }), false);
 });
+
+test('rail bridge: tight-clearance edge beam stops flush at soffit over roads (Cruquiuskade/Zeeburgerpad w124840798, w501057682)', () => {
+  const mkStations = (top: number) => [0, 10, 20].map((x, i) => ({
+    p: [x, 0] as [number, number], n: [0, 1] as [number, number], k: 1, s: i * 10,
+    top, soffit: top - 1.1, left: 2.45, right: 2.45, sharedL: false, sharedR: false,
+  }));
+  // Tight bridge: soffit at 2.55 m over road at z=0 -> fascia must stop at soffit (2.55), not dip to 2.40.
+  const tight = railBridgeMesh({ stations: mkStations(3.65), own: [true, true], ground: () => 0, under: () => 'road', far: false });
+  let minZ = Infinity;
+  for (let i = 0; i < tight.mesh.positions.length; i += 3) minZ = Math.min(minZ, tight.mesh.positions[i + 2]);
+  assert.ok(minZ >= 2.54, `tight edge beam dipped to z=${minZ.toFixed(2)} (expected >= 2.55)`);
+  // Normal bridge: soffit at 3.90 m over road at z=0 -> fascia keeps its 0.15 m drop (3.75).
+  const normal = railBridgeMesh({ stations: mkStations(5.0), own: [true, true], ground: () => 0, under: () => 'road', far: false });
+  let normMinZ = Infinity;
+  for (let i = 0; i < normal.mesh.positions.length; i += 3) normMinZ = Math.min(normMinZ, normal.mesh.positions[i + 2]);
+  assert.ok(normMinZ <= 3.76 && normMinZ >= 3.74, `normal edge beam minZ=${normMinZ.toFixed(2)} (expected 3.75)`);
+});
+
+test('rail bridge: openUnder keeps concrete piers out of pedestrian building passages (Amstel Julianapassage w422954807) without affecting masonry arcades', () => {
+  const stations = [0, 10, 20, 30, 40].map((x, i) => ({
+    p: [x, 0] as [number, number], n: [0, 1] as [number, number], k: 1, s: i * 10,
+    top: 4.5, soffit: 3.4, left: 2.45, right: 2.45, sharedL: false, sharedR: false,
+  }));
+  const inPassage = (x: number) => x >= 15 && x <= 25;
+  const concreteSites = pierSites({ stations, own: [true, true, true, true], ground: () => 0, under: () => 'land', openUnder: inPassage, far: false, style: 'concrete' });
+  assert.equal(concreteSites.some(s => s.s >= 15 && s.s <= 25), false, 'no concrete pier site inside building_passage');
+  const masonrySites = pierSites({ stations, own: [true, true, true, true], ground: () => 0, under: () => 'land', openUnder: inPassage, far: false, style: 'masonry' });
+  assert.ok(masonrySites.some(s => s.s >= 15 && s.s <= 25), 'masonry viaduct keeps its piers');
+});
