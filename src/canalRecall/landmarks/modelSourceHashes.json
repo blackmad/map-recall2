@@ -1,5 +1,5 @@
 {
-  "toolchain": "09f0eeddfb48ae33b974eef0a3af0e28e37964da2c9815948db2e22fdf0d83ab",
+  "toolchain": "c09e43fbb757d5e857d730f2298fb57a9b5a1dc5ee1fec7a578058bc87fae223",
   "models": {
     "abn-amro-hoofdkantoor": "7c4d295be5942aea3f67bb7e27173678ee012e79581cd7a1435885812e58482d",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -752,6 +752,7 @@
     "roodenburgh-vespuccistraat-zuid": "39c117c27f95191415f17d9a3a3a07a7e49a1ddd60f3c1180fe5cfecd4d7f040",
     "room-mate-aitana": "0443de7857f874daf9fce41c24d2d420f0138a62506fbc2a7fd1c9434d5c7701",
     "royal-theater-carre": "e96f51a55828ed46741f41c6fdff073a17a60887812c612f57e4bc0d8bc0a701",
+    "rozengracht-133": "9cf58f774f7131bd8589191c412d33b653ba6e32cad67c8d2aa94700bc431bda",
     "sameplace": "7a7600f9664de3f0f4b781f4bfcb359408f7b7c9efe11905e38842ccf81355e5",
     "sarphati-plaza": "740f8371cfe173d0933ec272297de94cee32664bcb36b9206e830d2e2438bf66",
     "sarphatimonument": "6d376600796ed0ed29039196b57dcf1661c443b0a4f1c1e1c29d2688b23975a3",
