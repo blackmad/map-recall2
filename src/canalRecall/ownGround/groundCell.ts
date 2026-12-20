@@ -34,7 +34,7 @@ import { buildStreets, isBridgeWay, prepareWays, resolvePriorSidewalks, LIFT, RO
 import { bandCorridor, capWidths, COVERED_TOP_SINK_M, DECK_REACH_MAX_M, deckReach, deckWidths, flatDeckBody, floatingEnds, footprintAxis, measuredDeckBody, measuredDeckTop, movableFrame, movableLeaves, pointInRing, bareBeside, sinkCoveredTop, TOP_KEPT, underDeck, type DeckBuildInfo, type WaterTest } from './decks.js';
 import { crossingWays } from './railingRuns.js';
 import { inLandedPlatform } from './landedPlatforms.js';
-import { pierMesh, pierOverWater, type PlacedPier } from './piers.js';
+import { pierBankZ, pierMesh, pierOverWater, type PlacedPier } from './piers.js';
 import { pavedAreaSurface, type OsmGroundExtract } from './osmGround.js';
 import { BARRIER_BLOCKED_ROAD_CLASSES, buildGroundExtras, drawMotorRail, drawMotorSign, motorEntrySigns, motorRails, wayBarrierBlocker, type ExtraLineKind, type GroundExtrasCell, type GroundExtrasStats } from './groundExtras.js';
 import { buildParks, cullCovered, decodeLine, drapeBisect, flatten, CULL_MARGIN_M, CULL_RES_M, CLEARANCE_M, CLEARANCE_FAR_M, PARK_LIFT, SURFACE_LAYER, SurfaceIndex, type ParkBuildStats, type ParksCell, type SurfaceRaster } from './parks.js';
@@ -1036,7 +1036,10 @@ export function buildCell(input: CellInput): BuiltCell {
   }
   // Piers and pontoons over the water (piers.ts, feedback ee2b30): only their parts over the cell's own water.
   if (input.water && input.piers?.length) {
-    const parts = input.piers.flatMap(p => pierOverWater(p, [input.water!], CANAL_WATER_Z, input.rect).map(q => ({ ...q, floating: p.floating })));
+    const parts = input.piers.flatMap(p => {
+      const bankZ = pierBankZ(p.ring, surface.height, overWater);
+      return pierOverWater(p, [input.water!], CANAL_WATER_Z, input.rect).map(q => ({ ...q, floating: p.floating, bankZ }));
+    });
     if (parts.length) { const m = pierMesh(parts); add('deckTop', m.top, 'deck'); add('deckBody', m.body, 'deck'); }
   }
   const bridges: BridgeStats = { tops: 0, railed: 0, railingPosts: 0, piers: 0, arches: 0, abutments: 0, frames: 0, decks: [], flat: [], floating: [] };

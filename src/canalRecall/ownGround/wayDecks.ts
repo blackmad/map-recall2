@@ -90,6 +90,14 @@ function bankDip(at: (k: number) => Vec2, ground: (x: number, y: number) => numb
  * the Kabouterbrug, Schinkelhavenstraat 38282903): `overFlat`, the footprint keeps drawing the bridge (kit, top) on the
  * lifted surface, the way deck only lifts it, at the footprint's width. `ends: false` (`?wayEnds=0`) is the before.
  */
+/**
+ * A foot or cycle bridge no measured deck carries: its flat footprint is held level from this dip on (the Geert
+ * Geertsenbrug, feedback 9f353ddb: its thin deck hung 0.9 m into the canal's hollow between its banks).
+ */
+export const LIGHT_DIP_M = 0.25;
+/** Its lift reaches this far past the footprint's sides: the path running on to it is often the wider one, and tore where the lift stopped. */
+export const LIGHT_SIDE_M = 1.2;
+export const LIGHT_HIGHWAY: ReadonlySet<string> = new Set(['footway', 'cycleway', 'path', 'pedestrian']);
 export const WAY_END_DIP_M = 1, WAY_END_MAX_M = 160, WAY_END_WINDOW_M = 10;
 /** The hole windows (`under`) for a deck's way-end stretches: WAY_END_WINDOW_M either side of each crossing station, within the stretch, merged. */
 export function wayEndWindows(stretches: readonly [number, number][], crossS: readonly number[]): [number, number][] {
@@ -108,7 +116,7 @@ export const OVER_FLAT_REACH_M = 30;
  * from the way's end nodes (WAY_END_DIP_M); `hard`: the claim without the flat footprints (a flat-only claim may take an
  * `overFlat` deck).
  */
-export type WayDeckClimb = boolean | { hole: boolean; bank: boolean; ends?: boolean; hard?: (x: number, y: number) => boolean; /** Skip the crossing-dip gate (a bundle member dips: groupWayDecks). */ endsForce?: boolean };
+export type WayDeckClimb = boolean | { hole: boolean; bank: boolean; ends?: boolean; hard?: (x: number, y: number) => boolean; /** Skip the crossing-dip gate (a bundle member dips: groupWayDecks). */ endsForce?: boolean; /** The dip that counts, metres (default WAY_END_DIP_M). */ dip?: number };
 
 /** Highway kinds that get a deck (not steps, not a platform or proposed way). */
 export const wayDeckHighway = (h: string | undefined): boolean => !!h && !/^(steps|platform|proposed|construction|corridor|elevator)$/.test(h);
@@ -164,6 +172,45 @@ export function crossingDipOn(points: readonly Vec2[], wet: (x: number, y: numbe
 }
 
 /**
+ * A light lifting deck as wide as the survey's footprint under it plus LIGHT_SIDE_M, measured across the line at every station (the
+ * map's line often lies beside the bridge): the bank beside the path stays on its own relief.
+ */
+export function fitLightDeck(p: DeckProfile, inFlat: (x: number, y: number) => boolean): void {
+  const n = p.x.length, L: number[] = [], R: number[] = [];
+  for (let i = 1; i + 1 < n; i++) {
+    const dx = p.x[i + 1] - p.x[i - 1], dy = p.y[i + 1] - p.y[i - 1], l = Math.hypot(dx, dy) || 1, hit: number[] = [];
+    for (let t = -5; t <= 5; t += 0.25) if (inFlat(p.x[i] - dy / l * t, p.y[i] + dx / l * t)) hit.push(t);
+    if (hit.length) { L.push(hit[hit.length - 1]); R.push(-hit[0]); }
+  }
+  if (!L.length) return;
+  const mid = (v: number[]) => [...v].sort((a, b) => a - b)[v.length >> 1], l = Math.max(0.5, mid(L) + LIGHT_SIDE_M), r = Math.max(0.5, mid(R) + LIGHT_SIDE_M);
+  p.halfWidth.fill(Math.min(l, r));
+  setDeckSides(p, [l, r]);
+}
+
+/** How far past a light bridge's own ends its bank tops are looked for, metres. */
+export const LIGHT_BANK_M = 8;
+/**
+ * A short bridge way's line run on, straight, to the top of the bank at both ends: past the survey's water (which reaches the ends of
+ * many footbridges) and up the slope the elevation model draws down to it. Null: no bank within LIGHT_BANK_M.
+ */
+export function toBankTops(points: readonly Vec2[], wet: (x: number, y: number) => boolean, ground: (x: number, y: number) => number): Vec2[] | null {
+  const out = [...points];
+  for (const end of [0, 1] as const) {
+    const b = end ? out[out.length - 1] : out[0], a = end ? out[out.length - 2] : out[1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const at = (d: number): Vec2 => [b[0] + (b[0] - a[0]) / l * d, b[1] + (b[1] - a[1]) / l * d];
+    let d = 0;
+    while (d < LIGHT_BANK_M && wet(...at(d))) d += 0.5;
+    if (d >= LIGHT_BANK_M) return null;
+    // Two dry samples at least: the crossing is measured between dry stations.
+    d += 2;
+    while (d < LIGHT_BANK_M && ground(...at(d + 0.5)) - ground(...at(d)) > BANK_CLIMB_GRADE * 0.5) d += 0.5;
+    if (end) out.push(at(d)); else out.unshift(at(d));
+  }
+  return out;
+}
+
+/**
  * wayDeckProfile, with the way-end gate (WAY_END_DIP_M): way-end stretches and overFlat decks only where the crossing's
  * riding surface without them dips more than WAY_END_DIP_M under its bank tops (crossingDipOn); everywhere else the
  * deck is the one without `ends`, byte for byte (the first, ungated cut changed 150 decks city-wide and sank road at 28
@@ -173,13 +220,24 @@ export function wayDeckProfile(id: string, name: string, points: readonly Vec2[]
   const c = typeof climbs === 'object' ? climbs : null;
   if (!c?.ends || !ground || c.endsForce) return wayDeckProfileRaw(id, name, points, halfWidth, wet, claimed, ground, openEnds, climbs);
   const base = wayDeckProfileRaw(id, name, points, halfWidth, wet, claimed, ground, openEnds, { ...c, ends: false });
-  if (crossingDipOn(points, wet, ground, base) <= WAY_END_DIP_M) return base;
+  const dip = crossingDipOn(points, wet, ground, base);
+  if (dip <= WAY_END_DIP_M) {
+    // A light bridge on a flat footprint alone (LIGHT_DIP_M): only ever a deck that lifts the footprint's surface.
+    if (base || c.dip === undefined) return base;
+    const line = toBankTops(points, wet, ground);
+    if (!line || crossingDipOn(line, wet, ground, null) <= c.dip) return base;
+    const lift = wayDeckProfileRaw(id, name, line, halfWidth, wet, claimed, ground, openEnds, climbs);
+    if (!lift?.overFlat || !lift.water) return base;
+    // On the bank its sides run out at the bank climb's grade: over the 0.75 m beside a deck the lawn tore from the quay's coping.
+    return { ...lift, light: true, banks: [[lift.deck[0], lift.water[0] + ABUTMENT_M], [lift.water[1] - ABUTMENT_M, lift.deck[1]]] };
+  }
   return wayDeckProfileRaw(id, name, points, halfWidth, wet, claimed, ground, openEnds, climbs) ?? base;
 }
 
 function wayDeckProfileRaw(id: string, name: string, points: readonly Vec2[], halfWidth: number, wet: (x: number, y: number) => boolean, claimed: (x: number, y: number) => boolean, ground?: (x: number, y: number) => number, openEnds = false, climbs: WayDeckClimb = true): DeckProfile | null {
   const climb = typeof climbs === 'boolean' ? climbs : climbs.hole, bankClimb = typeof climbs === 'object' && climbs.bank;
   const ends = typeof climbs === 'object' && !!climbs.ends && !!ground, hard = typeof climbs === 'object' ? climbs.hard : undefined;
+  const endDip = (typeof climbs === 'object' ? climbs.dip : undefined) ?? WAY_END_DIP_M;
   const no = (reason: string): null => { wayDeckWhy.fn?.(id, reason); return null; };
   if (points.length < 2) return no('fewer than 2 points');
   // A coarse pass first (every 2 m): most bridge ways in a cell cross no water the extract leaves undecked.
@@ -254,10 +312,10 @@ function wayDeckProfileRaw(id: string, name: string, points: readonly Vec2[], ha
         else if (k > last + m) d1 = Math.max(d1, dipAt(k));
         else if (overFlat) dw = Math.max(dw, dipAt(k));
       }
-      end0 = d0 > WAY_END_DIP_M && first - w0 <= maxEnd;
-      end1 = d1 > WAY_END_DIP_M && w1 - last <= maxEnd;
+      end0 = d0 > endDip && first - w0 <= maxEnd;
+      end1 = d1 > endDip && w1 - last <= maxEnd;
       // A dip only over the water under a flat footprint: the deck spans the water (and its abutments) as any way deck.
-      if (overFlat && !end0 && !end1 && dw <= WAY_END_DIP_M) return no('claimed by a flat footprint, no dip under the way\'s ends');
+      if (overFlat && !end0 && !end1 && dw <= endDip) return no('claimed by a flat footprint, no dip under the way\'s ends');
       for (let k = end0 ? w0 : first; k <= (end1 ? w1 : last); k++) if (claimedNow(...all[k])) return no(`claimed at way-end station ${k - w0}`);
     } else if (overFlat) return no('claimed by a flat footprint');
     const holeAt = (k: number, level: number) => ground(...at(k)) < level - HOLE_M;
@@ -334,7 +392,7 @@ function wayDeckProfileRaw(id: string, name: string, points: readonly Vec2[], ha
 }
 
 /** One bridge way for wayDeckGroups: id, name, centreline, drawn half-width. */
-export interface WayDeckInput { id: number; name: string; points: Vec2[]; halfWidth: number }
+export interface WayDeckInput { id: number; name: string; points: Vec2[]; halfWidth: number; /** A foot or cycle bridge: its flat footprint is lifted from LIGHT_DIP_M on. */ light?: boolean }
 
 /**
  * A bridge mapped as consecutive ways (the Satellietbaan over the Gaasp, OSM 24343390 + 1252138995; the Zuiderzeeweg's
@@ -464,7 +522,7 @@ export function wayDeckGroups(ways: readonly WayDeckInput[], wet: (x: number, y:
 
 /** One way's deck profile for wayDeckGroups (null: it crosses no water, or a measured deck carries it). */
 export function wayDeckCrossing(w: WayDeckInput, wet: (x: number, y: number) => boolean, claimed: (x: number, y: number) => boolean, ground?: (x: number, y: number) => number, climb: WayDeckClimb = true): { w: WayDeckInput; p: DeckProfile | null } {
-  return { w, p: wayDeckProfile(`OSM${w.id}`, w.name, w.points, w.halfWidth, wet, claimed, ground, false, climb) };
+  return { w, p: wayDeckProfile(`OSM${w.id}`, w.name, w.points, w.halfWidth, wet, claimed, ground, false, w.light && typeof climb === 'object' && climb.ends ? { ...climb, dip: LIGHT_DIP_M } : climb) };
 }
 
 /**

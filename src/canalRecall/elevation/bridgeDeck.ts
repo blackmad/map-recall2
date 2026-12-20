@@ -96,6 +96,8 @@ export interface DeckProfile {
    * the footprint draws the bridge (kit, top) on it, so the deck draws neither.
    */
   overFlat?: boolean;
+  /** With `overFlat`: a foot or cycle bridge (wayDecks.ts LIGHT_DIP_M): the lift reaches LIGHT_SIDE_M past the footprint, over the path that runs on from it. */
+  light?: boolean;
   /**
    * Way decks only (ownGround/wayDecks.ts WAY_END_DIP_M): the stretches past the water the deck runs on to the way's own
    * end nodes over a sag. Lifted whole; hole windows (`under`) open only where a street crosses under them.

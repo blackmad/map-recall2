@@ -102,11 +102,33 @@ export function pierOverWater(pier: PlacedPier, water: readonly WaterGeometry[],
   return out;
 }
 
+/** Bank height where a pier meets shore (median of dry ring vertices, else all ring vertices); undefined when none are finite. */
+export function pierBankZ(ring: readonly Vec2[], ground: (x: number, y: number) => number, overWater?: (x: number, y: number) => boolean): number | undefined {
+  const dry: number[] = [], all: number[] = [];
+  for (const [x, y] of ring) {
+    const z = ground(x, y);
+    if (!Number.isFinite(z)) continue;
+    all.push(z);
+    if (!overWater || !overWater(x, y)) dry.push(z);
+  }
+  const zs = dry.length ? dry : all;
+  if (!zs.length) return undefined;
+  zs.sort((a, b) => a - b);
+  return zs[zs.length >> 1];
+}
+
+/** Top height of a pier over `waterZ`, never standing higher than the low bank it attaches to (`bankZ`). */
+export function pierDeckZ(floating: boolean, waterZ: number, bankZ?: number): number {
+  const free = waterZ + (floating ? PIER_FREEBOARD_M.floating : PIER_FREEBOARD_M.fixed);
+  if (bankZ === undefined || !Number.isFinite(bankZ)) return free;
+  return Math.max(waterZ + 0.15, Math.min(free, bankZ + 0.05));
+}
+
 /** A pier part's top (earcut, facing up) and sides (each ring edge, outward, down to PIER_SKIRT_M under the water). */
-export function pierMesh(parts: readonly { poly: Vec2[][]; floating: boolean; waterZ: number }[]): { top: MeshArrays; body: MeshArrays } {
+export function pierMesh(parts: readonly { poly: Vec2[][]; floating: boolean; waterZ: number; bankZ?: number }[]): { top: MeshArrays; body: MeshArrays } {
   const top = emptyMesh(true), body = emptyMesh(true), C = PIER_COLOURS;
-  for (const { poly, floating, waterZ } of parts) {
-    const z = waterZ + (floating ? PIER_FREEBOARD_M.floating : PIER_FREEBOARD_M.fixed), zb = waterZ - PIER_SKIRT_M;
+  for (const { poly, floating, waterZ, bankZ } of parts) {
+    const z = pierDeckZ(floating, waterZ, bankZ), zb = waterZ - PIER_SKIRT_M;
     const flat: number[] = [], holes: number[] = [];
     for (const r of poly) { if (flat.length) holes.push(flat.length / 2); for (const p of r) flat.push(p[0], p[1]); }
     const tri = earcut(flat, holes.length ? holes : undefined, 2);
@@ -135,13 +157,13 @@ export function pierMesh(parts: readonly { poly: Vec2[][]; floating: boolean; wa
 }
 
 /** The pier deck's top at (x, y) when a pier stands there over water (`wet`), else undefined. */
-export function pierTopAt(piers: readonly PlacedPier[], x: number, y: number, wet: (x: number, y: number) => boolean, waterZ: (x: number, y: number) => number): number | undefined {
+export function pierTopAt(piers: readonly PlacedPier[], x: number, y: number, wet: (x: number, y: number) => boolean, waterZ: (x: number, y: number) => number, ground?: (x: number, y: number) => number): number | undefined {
   for (const p of piers) {
     if (x < p.bbox[0] || x > p.bbox[2] || y < p.bbox[1] || y > p.bbox[3]) continue;
     let inside = false;
     const r = p.ring;
     for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) inside = !inside;
-    if (inside && wet(x, y)) return waterZ(x, y) + (p.floating ? PIER_FREEBOARD_M.floating : PIER_FREEBOARD_M.fixed);
+    if (inside && wet(x, y)) return pierDeckZ(p.floating, waterZ(x, y), ground ? pierBankZ(p.ring, ground, wet) : undefined);
   }
   return undefined;
 }
