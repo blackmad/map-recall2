@@ -435,6 +435,8 @@ export class GroundSurface {
     if (v && hold !== undefined) { const k = v[0] ? 0 : 1; ease[k] = Math.max(DECK_EASE_M, Math.min(ease[k], Math.abs(hold - span[k]))); }
     // No ease down to the ground at a joined end: the other piece carries on at the same level.
     if (joinV !== null) ease[joinV] = 1e-6;
+    // Nor where an embankment is raised to the bridge (embankment.ts): the ground under the last metres of the deck is the street below.
+    if (this.nearFront && profile.family === 'dry-way-deck' && !profile.registered) for (const i of [0, 1] as const) { const p = GroundSurface.at(profile, span[i]); if (this.nearFront(p.x, p.y)) ease[i] = 1e-6; }
     for (let i = 0; i < n; i++) {
       const s = profile.s[i];
       if ((joinV === 0 && i === 0) || (joinV === 1 && i === n - 1)) { z[i] = GroundSurface.deckZ(profile, ends, s); continue; }
