@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "id": "renaultgebouw",
+  "pand": "0363100012110168",
+  "brief": "scripts/landmarks/renaultgebouw-brief.md",
+  "signature": [
+    "se-cantilevered-silver-ribbon-front",
+    "se-pilotis-colonnade",
+    "rooftop-glazed-lantern-penthouse",
+    "ne-wibautstraat-curtain-wall",
+    "sw-curved-curtain-wall-and-garage",
+    "nw-recessed-glazed-plinth-and-stone-pier"
+  ],
+  "walls": [
+    {
+      "tag": "w01-54",
+      "bearing": 54,
+      "lengthM": 98.5,
+      "centre": [4.9173575, 52.3489625],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-20_12-01-53_01172",
+      "capturedAt": "2025-06-20",
+      "checked": true,
+      "items": [
+        {
+          "id": "ne-wibautstraat-curtain-wall",
+          "kind": "window-shape",
+          "where": "Wibautstraat NE cantilevered upper facade (y=5.6..15.9 m, full 98.5 m run)",
+          "approxSizeM": [98.5, 10.3],
+          "seenIn": "recording_2025-06-20_12-01-53_01172",
+          "plan": "modelled",
+          "note": "Cantilevered silver-white aluminum bottom fascia (y=5.6..7.2 m) supporting a 2-storey full-height silver-mullioned curtain wall (40 cut-in bays: lower pale cool silver-blue translucent spandrel/vision zone and upper deep blue-grey vision glass zone) topped by a crisp silver coping."
+        },
+        {
+          "id": "ne-recessed-showroom-glazing",
+          "kind": "colonnade",
+          "where": "Wibautstraat NE ground floor under overhang (y=0..5.6 m)",
+          "approxSizeM": [98.5, 5.6],
+          "seenIn": "recording_2024-10-02_08-12-25_01159",
+          "plan": "modelled",
+          "note": "Recessed double-height glazed showroom/gym frontage (SportCity & FD Mediagroep) with thin silver mullions, recessed double entrance doors, and round concrete pilotis columns at the SE corner."
+        }
+      ]
+    },
+    {
+      "tag": "w02-246",
+      "bearing": 246,
+      "lengthM": 93.5,
+      "centre": [4.916706, 52.34871],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-20_12-01-53_01211",
+      "capturedAt": "2025-06-20",
+      "checked": true,
+      "items": [
+        {
+          "id": "sw-curved-curtain-wall-and-garage",
+          "kind": "window-shape",
+          "where": "SW railway/cycle-path facade (y=0..15.9 m, 93.5 m run)",
+          "approxSizeM": [93.5, 15.9],
+          "seenIn": "recording_2025-06-20_12-01-53_01211",
+          "plan": "modelled",
+          "note": "Ground floor with recessed parking garage entrance portal (INGANG PARKEERGARAGE), gridded glazed exit door (UITRIT PARKEERGARAGE), pale sage-grey aluminum cladding, dark horizontal ventilation louver band (y=4.2..5.5 m), and tall continuous ground glazing; upper 2 storeys (y=7.6..15.5 m) in full-height blue-grey glass curtain wall with crisp silver mullions above a projecting silver spandrel band."
+        }
+      ]
+    },
+    {
+      "tag": "w03-144",
+      "bearing": 144,
+      "lengthM": 62.3,
+      "centre": [4.917459, 52.348401],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-20_12-01-53_01288",
+      "capturedAt": "2025-06-20",
+      "checked": true,
+      "items": [
+        {
+          "id": "se-cantilevered-silver-ribbon-front",
+          "kind": "window-shape",
+          "where": "Prins Bernhardplein SE cantilevered upper facade (y=5.6..15.9 m, 62.3 m)",
+          "approxSizeM": [62.3, 10.3],
+          "seenIn": "recording_2025-06-20_12-01-53_01288",
+          "plan": "modelled",
+          "note": "Iconic cantilevered light silver-white aluminum panel facade with panel-grid joints and two long continuous recessed horizontal ribbon window bands (24 cut-in bays per storey, dark blue-grey glass, silver mullions, and subtle tilted awning casements)."
+        },
+        {
+          "id": "se-pilotis-colonnade",
+          "kind": "colonnade",
+          "where": "Prins Bernhardplein SE deep overhanging colonnade (y=0..5.6 m)",
+          "approxSizeM": [62.3, 5.6],
+          "seenIn": "recording_2025-06-20_12-01-53_01288",
+          "plan": "modelled",
+          "note": "Deeply recessed double-height glazed ground floor (Cafe-Restaurant Dauphine and Het Financieele Dagblad / BNR Nieuwsradio) sheltered by a 6 m cantilever soffit supported on 6 thick round grey concrete pilotis columns."
+        },
+        {
+          "id": "rooftop-glazed-lantern-penthouse",
+          "kind": "tower",
+          "where": "SE-central rooftop glazed penthouse/lantern (y=15.9..26.3 m) + NW rooftop deck (y=15.9..20.2 m)",
+          "approxSizeM": [30.0, 10.4],
+          "seenIn": "recording_2025-06-20_12-01-53_02009",
+          "plan": "modelled",
+          "note": "Prominent setback glazed rooftop pavilion rising to 26.3 m (3DBAG R25) with crisp vertical silver aluminum mullions, pale frosted lower/upper bands, and dark blue-grey central vision ribbon, paired with the 20.2 m NW rooftop glazed deck (3DBAG R24)."
+        }
+      ]
+    },
+    {
+      "tag": "w04-324",
+      "bearing": 324,
+      "lengthM": 43.3,
+      "centre": [4.9166765, 52.3492065],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-20_12-01-53_01196",
+      "capturedAt": "2025-06-20",
+      "checked": true,
+      "items": [
+        {
+          "id": "nw-recessed-glazed-plinth-and-stone-pier",
+          "kind": "colonnade",
+          "where": "NW end recessed ground+mezzanine facade (y=0..5.6 m) and cantilevered silver upper block (y=5.6..15.9 m)",
+          "approxSizeM": [43.3, 15.9],
+          "seenIn": "recording_2025-06-20_12-01-53_01196",
+          "plan": "modelled",
+          "note": "Recessed two-level glazed ground+mezzanine facade (SportCity/Fysioluton) with dark charcoal plinth, pale sage-grey mid-spandrel, narrow vertical upper window bays, and rough natural-stone vertical corner pier at the NE corner; cantilevered light silver aluminum upper wall with two wide recessed horizontal slot openings (lower dark louvered slot, upper glazed slot) plus SW-side ribbon return."
+        }
+      ]
+    },
+    {
+      "tag": "w05-246",
+      "bearing": 246,
+      "lengthM": 12.5,
+      "centre": [4.91703, 52.348277],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-20_12-01-53_01300",
+      "capturedAt": "2025-06-20",
+      "checked": true,
+      "items": [
+        {
+          "id": "sw-south-corner-colonnade-transition",
+          "kind": "colonnade",
+          "where": "SW south corner transition (y=0..15.9 m, 12.5 m)",
+          "approxSizeM": [12.5, 15.9],
+          "seenIn": "recording_2025-06-20_12-01-53_01300",
+          "plan": "modelled",
+          "note": "Continuity of the SW upper glazed curtain wall and silver fascia over the recessed south corner pilotis colonnade beside Cafe-Restaurant Dauphine."
+        }
+      ]
+    },
+    {
+      "tag": "w06-54",
+      "bearing": 54,
+      "lengthM": 5.3,
+      "centre": [4.917805, 52.348585],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-20_12-01-53_01277",
+      "capturedAt": "2025-06-20",
+      "checked": true,
+      "items": [
+        {
+          "id": "ne-se-corner-cantilever-and-flagpoles",
+          "kind": "other",
+          "where": "NE-SE corner overhang (y=0..15.9 m, 5.3 m) and rooftop flagpoles",
+          "approxSizeM": [5.3, 15.9],
+          "seenIn": "recording_2025-06-20_12-01-53_01277",
+          "plan": "modelled",
+          "note": "Dramatic cantilevered corner wrapping from Prins Bernhardplein onto Wibautstraat over round concrete pilotis columns, with continuous silver-mullioned curtain wall above and twin rooftop flagpoles."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "PDOK BAG / 3DBAG LoD2.2 (NL.IMBAG.Pand.0363100012110168)",
+      "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012110168",
+      "licence": "CC BY 4.0"
+    }
+  ]
+}
