@@ -9,8 +9,8 @@
     "s-ten-bay-double-mansion"
   ],
   "budget": {
-    "target": 3200,
-    "notes": "Exact BAG footprint for Herengracht 571-573 (26.9 m double mansion) with sandstone souterrain, 573 central rusticated sandstone risalit & curved pediment with finial, 571 triangular classical pediment, 10 axes of cross-mullion windows, roof dormers, and watertight hipped slate roof."
+    "target": 9000,
+    "notes": "Exact BAG footprint for Herengracht 571-573 (26.9 m double mansion) with cut-in souterrain openings (rectangular on 571, segmental-arched sandstone voussoirs + keystones on 573), 573 central rusticated sandstone risalit with curved hood pediment & lanterns, 571 triangular classical pediment with tympanum relief, 10 axes of cut-in two-tone transom windows with leaded upper muntins, modillion/dentil cornice, 3 cut-in arched roof dormers, 3 party-wall brick chimneys, and watertight hipped roof."
   },
   "walls": [
     {
@@ -62,7 +62,7 @@
         {
           "id": "s-ten-bay-double-mansion",
           "kind": "window-shape",
-          "description": "Ten regular vertical axes of tall piano-nobile and shorter upper-storey cream-framed cross-mullion windows in dark brown brick",
+          "description": "Ten regular vertical axes of tall piano-nobile and shorter upper-storey deeply recessed windows (white outer case, dark green sash, horizontal transom with fine upper muntins) in warm brown brick",
           "plan": "modelled",
           "seenIn": "w01-163",
           "approxSizeM": [

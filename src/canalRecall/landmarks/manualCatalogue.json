@@ -274641,13 +274641,13 @@
     "bagYear": 1665,
     "measuredOverrides": true,
     "materialOverrides": {
-      "brick": "#4a3730",
-      "stone": "#d6d1c6",
-      "white": "#eae6dc",
-      "frame": "#223029",
-      "glass": "#4b5e68",
-      "slate": "#3c4148",
-      "bronze": "#2b2b29"
+      "brick": "#654c40",
+      "stone": "#d8d2c6",
+      "white": "#ece8de",
+      "frame": "#24312a",
+      "glass": "#687d87",
+      "slate": "#464544",
+      "bronze": "#2d2d2b"
     },
     "attribution": {
       "title": "Museum of Bags and Purses (Tassenmuseum Hendrikje), Herengracht 571-573 (1665 double mansion)",
