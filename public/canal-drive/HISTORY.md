@@ -2,7 +2,7 @@
 
 ## No slot across the road at a highway deck's end (2026-12-20)
 
-- `check:viaducts` failed at 52 registered decks with a step of 0.06 to 0.21 m at the deck's end (two more are known failures).
+- `check:viaducts` failed at 50 registered decks with a step of 0.06 to 0.21 m at the deck's end (4 more are known failures).
   Cause: #478. `sinkCoveredTop` puts a top with paving on every side 18 cm under the road. A dry way deck's top shows in the gaps
   between the road's surveyed pieces, so each gap became a slot.
 - The gaps are not in the survey: they are strips of 2 cm to a few decimetres where no street is drawn. `bareBeside` looks for them
