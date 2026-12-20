@@ -1,5 +1,5 @@
 {
-  "toolchain": "7248c619ca0e7a42f428601aa6ef6a40e0dc38ff7f2e011430da74f6829247ac",
+  "toolchain": "79f0a4f851b58081c43d0df90918c346a30829b24552bc35265a4d86102cf123",
   "models": {
     "abn-amro-hoofdkantoor": "7c4d295be5942aea3f67bb7e27173678ee012e79581cd7a1435885812e58482d",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -324,6 +324,7 @@
     "heinekenplein-block": "98ab001416559d21247abea0c6ffca5cd075ba95d03a2d7d829dd583c0715758",
     "hemp-gallery": "772a46da8f6a91a3e43b28dd2626ff8d0660f56511dfc3b900e33b2004216a4d",
     "henrick-de-keijser-buurtgebouw": "fa6dce169aae9947025eaf590698fd914dd0b2411aa37688a01b2829e9376b45",
+    "herberg-zeeburg": "6ca30f482acccb6d3e9d5f4e28e6a62e512726159eb0608d13c195042eaf95d9",
     "herengracht-141-147": "6c86e6581e58042ba04f25cf0ca08c768e2e028f0f308e3b6e98146d378d130c",
     "herengracht-155-165": "c4b418d753ed9102a3961bc527aed6f7f379fd5eb1895e6887d8d7d9f0cf5b31",
     "herengracht-169-177": "3b05f833fe81fcff54a202310a6fe2fa0060b68399e1714dcea01bf25206fa69",

@@ -296280,5 +296280,106 @@
         ]
       ]
     }
+  },
+  {
+    "id": "herberg-zeeburg",
+    "name": "Herberg Zeeburg",
+    "modelUrl": "./models/herberg-zeeburg.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012096996"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.95532031,
+        52.36626508
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 16.5,
+      "widthMetres": 14.5
+    },
+    "surveyed": {
+      "anchor": [
+        4.95532031,
+        52.36626508
+      ],
+      "northOffsetDegrees": 0,
+      "source": "Vertex average of BAG 0363100012096996 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above 3DBAG ground 1.216 m NAP (scripts/landmarks/herberg-zeeburg-footprints.json). White-plastered 18th-century double-wing inn (built 1675, reconfigured 1766, restored 2021-2022, Rijksmonument 6499) with projecting classical pedimented south entrance portico, dark Monumentengroen double glazed doors + 5x2 transom, two parallel dark pantile hipped roofs (south ridge 8.90 m, north ridge 7.58 m), four flat-roofed hip dormers, two roof skylights, tall SE dark-brick chimney with 4 terracotta pots and west valley chimney, from Gemeente Amsterdam panoramas (2025-09-26, 2024-10-16, 2020-04-22, 2017-04-04, CC BY 4.0), Wikimedia Commons Category:Herberg Zeeburg (Public Domain / CC BY-SA 3.0) and 3DBAG LoD2.2 (CC BY 4.0)."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 9.5,
+    "bagYear": 1675,
+    "materialOverrides": {
+      "concrete": "#eceae1",
+      "sandstone": "#f4f3ec",
+      "frame": "#f4f3ec",
+      "stone": "#a8a7a0",
+      "slate": "#42403f",
+      "brick": "#4a3e3a",
+      "red": "#7e4b3a",
+      "green": "#283730",
+      "glass": "#6f8a92",
+      "bronze": "#2c2d2c"
+    },
+    "attribution": {
+      "title": "Herberg Zeeburg, Zeeburgerdijk 633-641 (1675 / 1766, Rijksmonument 6499)",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012096996",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on BAG 0363100012096996 footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0) and facade proportions from Gemeente Amsterdam panoramas (CC BY 4.0) and Wikimedia Commons (Public Domain / CC BY-SA 3.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.95529808,
+            52.36625315
+          ],
+          [
+            4.95529702,
+            52.36622483
+          ],
+          [
+            4.95529785,
+            52.36622481
+          ],
+          [
+            4.95533925,
+            52.36622423
+          ],
+          [
+            4.95534072,
+            52.36622437
+          ],
+          [
+            4.95534176,
+            52.36625254
+          ],
+          [
+            4.95542574,
+            52.36625137
+          ],
+          [
+            4.95543015,
+            52.3663691
+          ],
+          [
+            4.95521849,
+            52.36637205
+          ],
+          [
+            4.955214,
+            52.36625433
+          ],
+          [
+            4.95529808,
+            52.36625315
+          ]
+        ]
+      ]
+    }
   }
 ]
