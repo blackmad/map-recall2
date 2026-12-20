@@ -305,12 +305,14 @@ export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater:
   }
   let spans: [number, number][] = p.water ? [[Math.max(p.water[0], rows[0].s), Math.min(p.water[1], rows[rows.length - 1].s)]] : runs;
   let floorZ = waterZ;
-  // A dry way deck over streets (wayDecks.ts passesUnder): a slab open over its whole length, no guessed piers. A street
-  // may pass under its edge where the centre line is already over land, so a solid end would stand in it.
-  const slabOnly = p.family === DRY_WAY_DECK && !p.registered && !!p.under?.length;
-  if (!spans.length && slabOnly) {
+  // A dry way deck over streets (wayDecks.ts passesUnder, or a registered road deck over lowered streets): a slab open
+  // over its whole length, no guessed piers or solid ends. A street may pass under its edge where the centre line is
+  // already over land or beside a ditch/canal, so a solid end or guessed pier would stand in it (Vlaardingenlaan
+  // w125607506/w738596215, Overschiestraat w32011213, Haarlemmerweg w7379489, Gulden Kruispad w898580149).
+  const slabOnly = p.family === DRY_WAY_DECK && !!p.under?.length;
+  if (slabOnly) {
     spans = [[rows[0].s, rows[rows.length - 1].s]];
-    floorZ = Math.min(...rows.map(r => Math.min(r.gL, r.gR)));
+    floorZ = Math.min(waterZ, ...rows.map(r => Math.min(r.gL, r.gR)));
   } else if (!spans.length && p.under?.length) {
     spans = p.under.map(([a, b]): [number, number] => [Math.max(a, rows[0].s), Math.min(b, rows[rows.length - 1].s)]).filter(([a, b]) => b > a);
     let minG = Infinity;
