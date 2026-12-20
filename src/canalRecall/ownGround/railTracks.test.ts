@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import './railBridge.test.ts';
 import './railSpans.test.ts';
 import '../railInfraBuildings.test.ts';
-import { hasEmbeddedTramTag, isTramCoveredByEmbeddedStreet, RAIL_MERGE, RAIL_SECTION, RAIL_STRIPE, railMeshes, railSegIndex, railStripes, sideGap, yardReach, type RailWay } from './railTracks.ts';
+import { hasEmbeddedTramTag, isTramCoveredByEmbeddedStreet, PLATFORM_HEIGHT_M, platformMeshes, RAIL_MERGE, RAIL_SECTION, RAIL_STRIPE, railMeshes, railSegIndex, railStripes, sideGap, yardReach, type RailPlatform, type RailWay } from './railTracks.ts';
 
 const track = (y: number, extra: Partial<RailWay> = {}): RailWay => ({ kind: 'rail', bridge: false, service: false, points: [[0, y], [60, y]], ...extra });
 const topAt = (m: { positions: number[] }, x: number, y: number, tol = 0.3) => {
@@ -148,4 +148,60 @@ test('raised track slab stays open over roads and lowered under-rail floors (w73
   const soffit = 4 - RAIL_SECTION.slabDepth;
   assert.ok(Math.abs(minSlabZ(overSkewStreet, 0, 12) - soffit) < 0.05, 'open slab over road and lowered floor');
   assert.ok(minSlabZ(overSkewStreet, 18, 30) < 0, 'still walls down to natural land past the underpass');
+});
+
+test('platformMeshes skips metro platforms crossing over heavy rail, clips under plaza lids, and stays open over underpass streets (Sloterdijk w138353844/w780624212 @ 4.83888,52.38853, w164192851/w184283607 @ 4.83697,52.38755, Diemen Zuid w777304341 @ 4.95497,52.33012)', () => {
+  // 1. Metro viaduct platform flanked along its 80 m length by subway tracks at z=6.6, crossing one perpendicular low heavy-rail track at z=-1.1.
+  const metroPlat: RailPlatform = { ring: [[0, -4], [80, -4], [80, 4], [0, 4]] };
+  const subwayN: RailWay = { kind: 'subway', bridge: true, service: false, points: [[-10, 5.5], [90, 5.5]] };
+  const subwayS: RailWay = { kind: 'subway', bridge: true, service: false, points: [[-10, -5.5], [90, -5.5]] };
+  const lowRail: RailWay = { kind: 'rail', bridge: false, service: false, points: [[40, -30], [40, 30]] };
+  const metroLevels = new Map<RailWay, { s: number[]; z: number[] }>([
+    [subwayN, { s: [0, 100], z: [6.6, 6.6] }],
+    [subwayS, { s: [0, 100], z: [6.6, 6.6] }],
+    [lowRail, { s: [0, 60], z: [-1.1, -1.1] }],
+  ]);
+  const skipped = platformMeshes([metroPlat], [subwayN, subwayS, lowRail], metroLevels, () => -0.4, () => true);
+  assert.equal(skipped.stats.platforms, 0, 'metro platform crossing over heavy rail must not be drawn at heavy-rail height');
+  assert.equal(skipped.stats.skipped, 1);
+
+  // Shared heavy-rail + metro island platform (heavy rail on one side, subway on the other) is still drawn.
+  const sharedRail: RailWay = { kind: 'rail', bridge: true, service: false, points: [[-10, 5.5], [90, 5.5]] };
+  const sharedLevels = new Map<RailWay, { s: number[]; z: number[] }>([
+    [sharedRail, { s: [0, 100], z: [5.0, 5.0] }],
+    [subwayS, { s: [0, 100], z: [5.0, 5.0] }],
+  ]);
+  const shared = platformMeshes([metroPlat], [sharedRail, subwayS], sharedLevels, () => 0, () => true);
+  assert.equal(shared.stats.platforms, 1, 'shared rail+metro island platform stays drawn');
+
+  // 2. Platform clipped by `skip` (underRailLid at Orlyplein, Sloterdijk) emits no triangles inside the lid.
+  const railPlat: RailPlatform = { ring: [[0, -3], [40, -3], [40, 3], [0, 3]] };
+  const railBridge: RailWay = { kind: 'rail', bridge: true, service: false, points: [[-10, 4.5], [50, 4.5]] };
+  const railLevelsMap = new Map([[railBridge, { s: [0, 60], z: [5.0, 5.0] }]]);
+  const clipped = platformMeshes([railPlat], [railBridge], railLevelsMap, () => 4.8, () => true, w => !!w.bridge, { skip: (x) => x > 20 });
+  for (let t = 0; t < clipped.mesh.indices.length; t += 3) {
+    const P = clipped.mesh.positions;
+    const cx = (P[clipped.mesh.indices[t] * 3] + P[clipped.mesh.indices[t + 1] * 3] + P[clipped.mesh.indices[t + 2] * 3]) / 3;
+    assert.ok(cx <= 20.5, `platform triangle leaked into plaza lid at x=${cx.toFixed(1)}`);
+  }
+
+  // 3. Raised bridge platform keeps its wall open at slab depth over an underpass street (`openUnder`), even where AHN hump reduces headroom below 2.5 m.
+  const rise = RAIL_SECTION.topLift + RAIL_SECTION.railHeight + PLATFORM_HEIGHT_M;
+  const soffitZ = 5.0 + rise - (rise + RAIL_SECTION.slabDepth); // 5.0 - slabDepth = 3.9
+  const withOpen = platformMeshes(
+    [railPlat],
+    [railBridge],
+    railLevelsMap,
+    // Bank/hump at z=2.0 (headroom 1.9 m < 2.5 m) at x=10..20, low ground z=0 elsewhere.
+    (x) => (x >= 10 && x <= 20 ? 2.0 : 0),
+    () => true,
+    w => !!w.bridge,
+    { openUnder: (x) => x >= 10 && x <= 20 },
+  );
+  let minWallZ = Infinity;
+  for (let i = 0; i < withOpen.mesh.positions.length; i += 3) {
+    const x = withOpen.mesh.positions[i];
+    if (x >= 11 && x <= 19) minWallZ = Math.min(minWallZ, withOpen.mesh.positions[i + 2]);
+  }
+  assert.ok(minWallZ >= soffitZ - 0.05, `platform wall dropped to z=${minWallZ.toFixed(2)} across underpass (expected >= ${soffitZ.toFixed(2)})`);
 });
