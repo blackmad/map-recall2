@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { fromLocal, toLocal } from './groundStore.js';
-import { beforeWalls, fillOnFloor, floorsOffRecords, planUnderRailRuns, underRailRelief, underRailWalls, type UnderRailFloor } from './underRail.js';
+import { beforeWalls, fillOnFloor, floorsOffRecords, planUnderRailRuns, underRailRelief, underRailWalls, WALL_DEPTH_M, WALL_PAD_M, type UnderRailFloor } from './underRail.js';
 import FLOORS from './underRailFloors.json' with { type: 'json' };
 import BACK from './underRailBack.json' with { type: 'json' };
 
@@ -120,4 +120,45 @@ test('Dijksgracht (w1178529647, w328849644, w738245705) and RAI footway (w183558
     assert.ok(matching.length >= 1, `expected laid floor for w${way}`);
     for (const f of matching) assert.ok(Math.max(...f.nap) <= maxNap, `${f.id} peaks at ${Math.max(...f.nap)} m NAP`);
   }
+});
+
+test('underRailWalls builds a solid retaining wall (top cap, closed end returns, buried foot) and w37746966 keeps no 3 m trench', () => {
+  const at = (x: number, y: number) => fromLocal(x, y) as [number, number];
+  const f: UnderRailFloor = {
+    id: 'w999@0,0',
+    pano: 'test-pano',
+    pts: [at(0, 0), at(20, 0)],
+    nap: [0, 0],
+    half: 2,
+    l: [5.5, 5.5],
+    r: [4.5, 4.5],
+    walls: [{ pts: [at(0, 3.5), at(20, 3.5)], lo: [0, 0], hi: [4, 4] }],
+  };
+  const m = underRailWalls(() => true, 0, [f]);
+  // Check top cap (upward normal nz > 0.9), front face (towards street, ny < -0.9), and closed end returns (nx < -0.9 and nx > 0.9).
+  let up = 0, front = 0, nearEnd = 0, farEnd = 0, minZ = Infinity, maxY = -Infinity;
+  for (let i = 0; i < m.positions.length; i += 3) {
+    minZ = Math.min(minZ, m.positions[i + 2]);
+    maxY = Math.max(maxY, m.positions[i + 1]);
+  }
+  for (let t = 0; t < m.indices.length; t += 3) {
+    const [a, b, c] = [m.indices[t] * 3, m.indices[t + 1] * 3, m.indices[t + 2] * 3], P = m.positions;
+    const e1 = [P[b] - P[a], P[b + 1] - P[a + 1], P[b + 2] - P[a + 2]];
+    const e2 = [P[c] - P[a], P[c + 1] - P[a + 1], P[c + 2] - P[a + 2]];
+    const nx = e1[1] * e2[2] - e1[2] * e2[1], ny = e1[2] * e2[0] - e1[0] * e2[2], nz = e1[0] * e2[1] - e1[1] * e2[0];
+    const l = Math.hypot(nx, ny, nz) || 1;
+    if (nz / l > 0.9) up++;
+    if (ny / l < -0.9) front++;
+    if (nx / l < -0.9) nearEnd++;
+    if (nx / l > 0.9) farEnd++;
+  }
+  assert.ok(up >= 2, 'top coping cap faces upward');
+  assert.ok(front >= 4, 'front face faces street');
+  assert.ok(nearEnd >= 4 && farEnd >= 4, 'both ends have closed return walls into the bank');
+  assert.ok(maxY >= 3.5 + WALL_DEPTH_M - 0.05, 'wall extends WALL_DEPTH_M back into the embankment');
+  assert.ok(minZ <= -0.75, 'wall foot is buried cleanly below street level');
+
+  const w377 = (FLOORS as unknown as UnderRailFloor[]).find(x => x.id.startsWith('w37746966@'));
+  assert.ok(w377, 'w37746966 floor exists');
+  assert.ok(Math.max(...w377.r) <= w377.half + WALL_PAD_M + 2.05, `w37746966 right reach ${Math.max(...w377.r)} stays within wall depth`);
 });

@@ -149,3 +149,25 @@ test('raised track slab stays open over roads and lowered under-rail floors (w73
   assert.ok(Math.abs(minSlabZ(overSkewStreet, 0, 12) - soffit) < 0.05, 'open slab over road and lowered floor');
   assert.ok(minSlabZ(overSkewStreet, 18, 30) < 0, 'still walls down to natural land past the underpass');
 });
+
+test('raised track transitioning onto an embankment keeps a continuous deck-depth soffit across the transition segment (w37746966)', () => {
+  const way: RailWay = { kind: 'rail', bridge: false, service: false, points: [[0, 0], [6, 0], [12, 0], [18, 0]] };
+  const levels = new Map([[way, { s: [0, 18], z: [5, 5] }]]) as never;
+  // Ground climbs from 0 m at x=0 (under viaduct edge) to 4.5 m at x>=6 (solid embankment).
+  const m = railMeshes({ ways: [way], inCell: () => true, height: (x) => (x < 4 ? 0 : 4.5), levels, under: () => 'land' });
+  // Segment [0, 6] crosses from rawSlab[0]=true to rawSlab[1]=false; its soffit must still be emitted across x=3 at deck depth (5 - slabDepth).
+  let hasTransitionSoffit = false;
+  let minTransitionZ = Infinity;
+  const P = m.slab.positions, I = m.slab.indices;
+  for (let t = 0; t < I.length; t += 3) {
+    const [a, b, c] = [I[t] * 3, I[t + 1] * 3, I[t + 2] * 3];
+    const x0 = Math.min(P[a], P[b], P[c]), x1 = Math.max(P[a], P[b], P[c]);
+    if (x0 <= 3 && x1 >= 3) {
+      const nz = (P[b] - P[a]) * (P[c + 1] - P[a + 1]) - (P[b + 1] - P[a + 1]) * (P[c] - P[a]);
+      if (nz < 0) hasTransitionSoffit = true;
+    }
+    if (P[a] >= 5.5 && P[a] <= 6.5) minTransitionZ = Math.min(minTransitionZ, P[a + 2]);
+  }
+  assert.ok(hasTransitionSoffit, 'downward-facing soffit spans the bridge-to-embankment transition');
+  assert.ok(minTransitionZ >= 5 - RAIL_SECTION.slabDepth - 0.05, `transition station stays at deck depth (${minTransitionZ.toFixed(2)} m)`);
+});
