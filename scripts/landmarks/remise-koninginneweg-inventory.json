@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "id": "remise-koninginneweg",
+  "pand": "0363100012237162",
+  "brief": "scripts/landmarks/remise-koninginneweg-brief.md",
+  "signature": [
+    "nw-stepped-gable",
+    "sw-dakruiter-turret",
+    "nw-balustrade-pediment",
+    "nw-checkerboard-frieze",
+    "nw-relieving-arches",
+    "ne-carriage-bays-plantbox"
+  ],
+  "walls": [
+    {
+      "tag": "w01-65",
+      "bearing": 65,
+      "lengthM": 42.9,
+      "centre": [4.868395, 52.3548665],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-30_11-08-35_00585",
+      "capturedAt": "2025-07-30",
+      "checked": true,
+      "items": [
+        {
+          "id": "ne-carriage-bays-plantbox",
+          "kind": "other",
+          "where": "Full 42.9 m NE Emmastraat elevation (w01-65, y=0..9.6 m)",
+          "description": "42.9 m NE Emmastraat wall: two wide glazed black steel-framed former carriage doors with pale stone lintels, recessed brick pilaster bays, dentil brick frieze, two paired arched stable windows, grey service door with paired transom, white rooftop louvered plant box, 3 roof skylights, 1903 middle 2-storey extension, and Neo-Renaissance front pavilion side with speklagen bands, balustrade parapet and ball finials",
+          "approxSizeM": [42.9, 9.6],
+          "seenIn": "recording_2025-07-30_11-08-35_00585",
+          "plan": "modelled"
+        },
+        {
+          "id": "ne-trainmore-signs",
+          "kind": "sign",
+          "where": "Above SE carriage door (y=3.85 m) and left of central carriage door (y=3.85 m) on w01-65",
+          "description": "Illuminated white TRAINMORE fascia sign above SE carriage door and dark projecting blade sign left of central carriage door",
+          "approxSizeM": [2.2, 0.45],
+          "seenIn": "recording_2025-07-30_11-08-35_00585",
+          "plan": "simplified",
+          "how": "Modeled as clean pale architectural fascia plaque and dark projecting blade sign housing without pixel-painted lettering (START-HERE §4 signage rule)"
+        }
+      ]
+    },
+    {
+      "tag": "w02-245",
+      "bearing": 245,
+      "lengthM": 37,
+      "centre": [4.868158, 52.3547665],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-30_12-07-02_00345",
+      "capturedAt": "2025-07-30",
+      "checked": true,
+      "items": [
+        {
+          "id": "sw-dakruiter-turret",
+          "kind": "tower",
+          "where": "SW corner of front head building roof (u=-17.65, v=35.30, y=8.55..18.4 m)",
+          "description": "Reconstructed 2019 Neo-Renaissance rooftop dakruiter (turret/cupola) on SW corner of front head building: hipped slate base, open white-framed octagonal/square lantern, ogee cap, slender dark spire, and iron weathervane finial",
+          "approxSizeM": [2.2, 8.8],
+          "seenIn": "recording_2025-07-30_12-07-02_00345",
+          "plan": "modelled"
+        },
+        {
+          "id": "sw-balcony-extension",
+          "kind": "balcony-ironwork",
+          "where": "Northern 26.3 m of SW Koninginneweg elevation (w02-245, y=0..9.5 m)",
+          "description": "1903 two-storey SW extension with long white timber-railed balcony terrace, 3 upper openings (narrow window, French doors, wider multi-pane window), 2 barred ground windows, and Neo-Renaissance front pavilion SW side with arched stair porch and paired arched windows",
+          "approxSizeM": [26.3, 9.5],
+          "seenIn": "recording_2025-07-30_12-07-02_00345",
+          "plan": "modelled"
+        }
+      ]
+    },
+    {
+      "tag": "w03-155",
+      "bearing": 155,
+      "lengthM": 19.6,
+      "centre": [4.8684025, 52.3546545],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-30_11-08-35_00607",
+      "capturedAt": "2025-07-30",
+      "checked": true,
+      "items": [
+        {
+          "id": "se-blank-brick-gables",
+          "kind": "other",
+          "where": "SE rear elevation (w03-155, v=0, y=0..10.08 m)",
+          "description": "Two parallel blank red-brown brick gable ends of the rear stable hall (East ridge 10.08 m with grey verge bargeboards, West ridge 8.18 m behind close concrete neighbour 0363100012083217)",
+          "approxSizeM": [19.6, 10.1],
+          "seenIn": "recording_2025-07-30_11-08-35_00607",
+          "plan": "modelled"
+        }
+      ]
+    },
+    {
+      "tag": "w04-337",
+      "bearing": 337,
+      "lengthM": 16.3,
+      "centre": [4.8681485, 52.355011],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-30_11-08-35_00098",
+      "capturedAt": "2025-07-30",
+      "checked": true,
+      "items": [
+        {
+          "id": "nw-stepped-gable",
+          "kind": "other",
+          "where": "Right/SW 2-bay wing of NW front facade (w04-337, y=8.60..13.85 m)",
+          "description": "Symmetric 4-step Neo-Renaissance stepped gable (trapgevel) over right/SW 2-bay wing with stone copings, step ball finials, central arched attic window in sculpted surround, and apex scroll pediment",
+          "approxSizeM": [6.85, 5.2],
+          "seenIn": "recording_2025-07-30_11-08-35_00098",
+          "plan": "modelled"
+        },
+        {
+          "id": "nw-balustrade-pediment",
+          "kind": "crest",
+          "where": "Left/NE 3-bay wing roofline of NW front facade (w04-337, y=8.60..11.45 m)",
+          "description": "Open pale-stone classical balustrade parapet across left/NE 3-bay wing with banded brick piers, ball finials, and central stepped pediment/attic with round medallion and obelisk spire finial",
+          "approxSizeM": [9.44, 2.8],
+          "seenIn": "recording_2025-07-30_11-08-35_00098",
+          "plan": "modelled"
+        },
+        {
+          "id": "nw-checkerboard-frieze",
+          "kind": "relief",
+          "where": "Between ground and first floors across full NW front facade (w04-337, y=4.30..4.72 m)",
+          "description": "Continuous yellow-ochre and terracotta-red checkered mosaic/brick frieze framed by projecting sandstone string courses between ground and first floors",
+          "approxSizeM": [16.3, 0.5],
+          "seenIn": "recording_2025-07-30_11-08-35_00098",
+          "plan": "modelled"
+        },
+        {
+          "id": "nw-relieving-arches",
+          "kind": "relief",
+          "where": "First-floor window heads across NW front facade (w04-337, y=5.85..9.0 m)",
+          "description": "Three tall semicircular brick-and-stone voussoir relieving arches with sculpted tympanum cartouche reliefs over the main first-floor cross-windows, plus sculpted stone corbel pilaster and wrought-iron wall anchor between the right twin arches",
+          "approxSizeM": [16.3, 3.0],
+          "seenIn": "recording_2025-07-30_11-08-35_00098",
+          "plan": "simplified",
+          "how": "Continuous 20-segment brick-and-stone voussoir arch rings seated on sandstone imposts over recessed tympana, with carved foliate scrollwork simplified to central stone medallion and flanking scroll bars"
+        },
+        {
+          "id": "nw-ground-entrances",
+          "kind": "sign",
+          "where": "Ground floor of NW front facade (w04-337, y=0..4.2 m)",
+          "description": "Two wide black steel-framed glazed former carriage/tramway openings (left main entrance with illuminated white TRAINMORE lettering above, right 4-bay glazed opening), flanked by paired small ground windows",
+          "approxSizeM": [16.3, 4.0],
+          "seenIn": "recording_2025-07-30_11-08-35_00098",
+          "plan": "modelled"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "Rijksmonumentenregister 505644",
+      "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/505644",
+      "licence": "CC0"
+    },
+    {
+      "name": "BAG & 3DBAG LoD2.2 (pand 0363100012237162)",
+      "url": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012237162",
+      "licence": "CC0 / CC BY 4.0"
+    }
+  ]
+}
