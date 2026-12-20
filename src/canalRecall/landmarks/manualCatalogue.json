@@ -298526,5 +298526,109 @@
         ]
       ]
     }
+  },
+  {
+    "id": "hillehuis",
+    "name": "Hillehuis",
+    "modelUrl": "./models/hillehuis.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012109321"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.88319646,
+        52.35546482
+      ],
+      "headingDegrees": 70,
+      "lengthMetres": 14.96,
+      "widthMetres": 6.19
+    },
+    "surveyed": {
+      "anchor": [
+        4.88319646,
+        52.35546482
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG pand 0363100012109321 (CC0) and 3DBAG LoD2.2 (CC BY 4.0; ground +0.453 m NAP, eaves +17.80 m, ridge +19.51 m, max +20.29 m) in native east/south metres (scripts/landmarks/hillehuis-footprints.json). Michel de Klerk's 1911-1912 early Amsterdam School residential corner block (Rijksmonument) at Johannes Vermeerplein / Nicolaas Maesstraat 32, read from Gemeente Amsterdam panoramas (CC BY 4.0): w01-70 (recording_2025-07-30_09-59-09_00137, 2025-07-30; b_20241211_0838_Track27_Sphere_00127, 2024-12-11) and w02-160 (recording_2025-07-30_09-59-09_00179, 2025-07-30; b_20241211_0838_Track27_Sphere_00022, 2024-12-11). West (250 deg) and North (340 deg) walls are party walls abutting BAG 0363100012113999 and 0363100012087993."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 20.3,
+    "galleryView": {
+      "theta": 1.48,
+      "phi": 1.24
+    },
+    "bagYear": 1912,
+    "partyWallBearings": [
+      250,
+      340
+    ],
+    "partyWallNote": "Native-north bearings: 250 deg (WSW flank, 14.91 m) abuts Nicolaas Maesstraat neighbour BAG 0363100012113999 (h=19.20 m); 340 deg (NNW flank, 6.14 m) abuts the northern Hillehuis block BAG 0363100012087993 (h=19.88 m). Only the East Johannes Vermeerplein front (70 deg) and South Nicolaas Maesstraat front (160 deg) are exposed.",
+    "materialOverrides": {
+      "brick": "#826d5e",
+      "greyBrick": "#675548",
+      "stone": "#dcd5c2",
+      "concrete": "#c8c1b0",
+      "frame": "#eceae2",
+      "glass": "#5a7386",
+      "red": "#7e4729",
+      "dark": "#333940",
+      "bronze": "#8a7352",
+      "ochre": "#c45d3b",
+      "copper": "#5c7168",
+      "slate": "#4e4c4a"
+    },
+    "attribution": {
+      "title": "Hillehuis, Johannes Vermeerplein / Nicolaas Maesstraat 32, Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-07-30_09-59-09_00137/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the exact BAG polygon (CC0) and 3DBAG LoD2.2 height profile (CC BY 4.0) of pand 0363100012109321: 4-storey Amsterdam School brick corner block by Michel de Klerk (1911-1912) with 3-storey cream-stone corner bay and dentilled sloped hood, continuous wrap-around 1st-floor checkerboard-brick balcony on stone corbels, diamond-corbelled attic windows with arched brows, Nicolaas Maesstraat 32 recessed twin-door stone entrance portico, fluted vertical brick aprons, terracotta pantile mansard roof with ridge cap, skylights and brick chimney. Read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.8831862,
+            52.355534
+          ],
+          [
+            4.8831019,
+            52.3555145
+          ],
+          [
+            4.883177,
+            52.3553886
+          ],
+          [
+            4.8832077,
+            52.3553956
+          ],
+          [
+            4.8832622,
+            52.3554079
+          ],
+          [
+            4.8832238,
+            52.3554717
+          ],
+          [
+            4.8832252,
+            52.355472
+          ],
+          [
+            4.8831876,
+            52.3555343
+          ],
+          [
+            4.8831862,
+            52.355534
+          ]
+        ]
+      ]
+    }
   }
 ]
