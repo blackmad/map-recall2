@@ -789,6 +789,16 @@ export class SurfaceIndex<S extends { r: EncodedLine[] } = ParksCell['surfaces']
   }
   contains(x: number, y: number): boolean { return this.find(x, y) >= 0; }
   /** Every surface containing (x, y) (stacked bridge decks over a street). */
+  /** Does a surface under the point pass `want`? (Its class is asked before its outline, and the first one found ends it.) */
+  someAt(x: number, y: number, want: (k: number) => boolean): boolean {
+    const G = SurfaceIndex.G, list = this.grid.get(gridKey(Math.floor(x / G), Math.floor(y / G)));
+    if (list) for (const k of list) {
+      const { rings, box } = this.polys[k];
+      if (x < box[0] || x > box[2] || y < box[1] || y > box[3]) continue;
+      if (want(k) && inRings(rings, x, y)) return true;
+    }
+    return false;
+  }
   findAll(x: number, y: number): number[] {
     const G = SurfaceIndex.G, out: number[] = [];
     for (const k of this.grid.get(gridKey(Math.floor(x / G), Math.floor(y / G))) ?? []) {

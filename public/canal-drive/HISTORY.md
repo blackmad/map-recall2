@@ -5,8 +5,15 @@
 - The car-road smoothing moved only the land grid's nodes inside a carriageway, so the surface bent along the kerb between a smoothed
   node and a raw one and split the road and pavement into slivers. Land within 2.5 m of a carriageway now follows it, at most 5 cm off
   the relief (`SMOOTH_BESIDE_M`, `BESIDE_CAP_M`, levels/carriageSmooth.ts). A 5 m reach without the cap was worse (land floating).
-- Defects with levels on: Oudezijds Voorburgwal 309 to 282 m2, A10 at Jan van Galenstraat 6,974 to 6,770 (both inside their limits).
+- Defects with levels on: Oudezijds Voorburgwal 309 to 277 m2, A10 at Jan van Galenstraat 6,974 to 6,781 (both inside their limits).
   Five cells: road ripple unchanged (71 mm), 16 % fewer asphalt triangles. Radarweg came back under its limit with #478 (8,449 to 4,548).
+
+## Ground builds 10 % quicker, 12 % with `?levels=1` (2026-12-20)
+
+- Four cells built one at a time with nothing else running (3 rounds each way): 20.6 to 18.6 CPU-s by default, 27.7 to 24.4 with levels.
+  The land grid keeps each quad's triangles (drape.ts `triangles`), the road smoothing is kept at its grid nodes and its road lookup stops at
+  the first carriageway (`someAt`), and `settleLayers` skips samples that cannot count and no longer records cover under the lowest layer.
+- Same output: 10 cell builds each way hash the same as before (default against main, levels against the build before the speed-up).
 
 ## A ground build holds its triangles once (2026-12-20)
 

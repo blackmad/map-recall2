@@ -434,11 +434,11 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
     draws them (`game.levelsOff` with the reason in data/crossings): each needs its deck fixed, then the key removed.
   - Places where one levels rule stands down by name: LAND_CULLED (auto-ringweg-west-3425-3389, auto-ringweg-zuid-3585-3624)
     and BANKS_KEPT (a5806a8e, auto-ringweg-zuid-133-4020).
-  - `check:ground-spots --levels` fails at Overschiestraat (shards, no slot at the underpass) and Sportparklaan
-    (shards), as it did with levels before this lane.
+  - Build time with levels is 1.31 times the default's (24.4 against 18.6 CPU-s over 4 cells, 2026-12-20; target 1.15). What is left is
+    spread out: settling 1.5 s, the slope field and its normals about 0.6 s, the road smoothing 0.7 s, the paving off banks 0.5 s.
+  - `check:ground-spots --levels` fails at Overschiestraat only (no slot at the underpass: 0 where one is expected), 2026-12-20.
   - `levels-envelope.ts --opts '{"levels":true}' --check` is over its ratchet: 7,501 m2 against 6,628, 43 records (mostly the
     `levelsOff` ones, which the default draws with solid ground there).
-  - Cell builds take a median 21.0 s against 13.8 s (3 cells, Node).
   - Streets under rail bridges with levels on: the floors stand down at 40 records (FLOORS_OFF in underRail.ts), whose own
     street level then does not clear the rider. `npm run check:under-rail -- --levels`: 77 of 124 blocked, against 49 without levels (2026-12-19, before the walls went; 52 without levels since). Fix before levels become the default: the records' street
     levels under the deck have to meet the floor (solitudolaan-rail: the cycle path climbs into the embankment).

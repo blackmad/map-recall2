@@ -50,6 +50,7 @@ import { dropCliffs, dropSlots, runOn, sealUnderDeck } from './underDeckSeal.js'
 import { isDryOverpass } from './dryOverpasses.js';
 import { underRailWalls, type UnderRailFloor } from './underRail.js';
 import { smoothFade, carriageSmoother } from './levels/carriageSmooth.js';
+import { ChunkNodes } from './levels/chunks.js';
 import { clearEnvelope, envelopeAt, type ClearStats, type EnvelopeRecord } from './levels/envelopes.js';
 import type { RoadClass, RoadMesh } from './roadCells.js';
 import { coveredTopLayer } from './coveredTop.js';
@@ -457,10 +458,19 @@ export function buildCell(input: CellInput): BuiltCell {
   const smoother = input.levelsSmooth && lod === 0 && (input.roads?.surfaces.length || input.roadsAround?.some(r => r?.surfaces.length)) ? (() => {
     const win: [number, number, number, number] = [input.rect[0] - 40, input.rect[1] - 40, input.rect[2] + 40, input.rect[3] + 40];
     const idx = new RoadIndex([input.roads, ...(input.roadsAround ?? [])], win);
-    const inCarriage = (x: number, y: number) => idx.findAll(x, y).some(k => idx.records[k].h === 0 && idx.drawClass(k) === 'carriage');
+    const carriage = (k: number) => idx.records[k].h === 0 && idx.drawClass(k) === 'carriage', inCarriage = (x: number, y: number) => idx.someAt(x, y, carriage);
     // Blended out over every deck's and record's approaches (smoothFade): there the decks were fitted to the relief as it is.
     const fade = smoothFade([...(input.levelsSmoothOff ?? []), ...surface.decks.map(d => Array.from(d.profile.x, (x, i) => [x, d.profile.y[i]] as Vec2))], win), sm = carriageSmoother(all, inCarriage, surface.ground, win);
-    return { delta: (x: number, y: number) => { const f = fade(x, y); return f > 0 ? f * sm.delta(x, y) : 0; } };
+    const at = (x: number, y: number): number => { const f = fade(x, y); return f > 0 ? f * sm.delta(x, y) : 0; };
+    // Kept at the split land grid's nodes: the plain land and the land under decks both ask there.
+    const S = step / 2, kept = new ChunkNodes(1);
+    return { delta: (x: number, y: number): number => {
+      const i = Math.round(x / S), j = Math.round(y / S);
+      if (i * S !== x || j * S !== y) return at(x, y);
+      if (kept.find(i, j)) return kept.v[kept.o];
+      const { v, o } = kept;
+      return v[o] = at(x, y);
+    } };
   })() : null;
   const landGround = smoother ? (x: number, y: number) => surface.ground(x, y) + smoother.delta(x, y) : surface.ground;
   const bound = fine && input.floatBound !== false ? floatBoundGrid(landGround, step, FLOAT_BOUND_TOL_M) : null;

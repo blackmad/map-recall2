@@ -9,6 +9,7 @@
 // and everything else keep the relief. The kerb absorbs the difference up to KERB_CAP_M: the delta is clamped there,
 // and `over` counts where the profile and the relief part by more (reported by levels-ripple.ts).
 import type { Vec2 } from './levels.js';
+import { ChunkNodes } from './chunks.js';
 
 export const SMOOTH_RADIUS_M = 12;
 export const SMOOTH_STEP_M = 2;
@@ -22,7 +23,8 @@ export const CAR_WAY_REACH_M = 25;
  * a raw one, and the road and pavement on it were split into slivers (Oudezijds Voorburgwal, 2026-12-20).
  */
 export const SMOOTH_BESIDE_M = 2.5, BESIDE_CAP_M = 0.05;
-const RING: readonly Vec2[] = Array.from({ length: 8 }, (_, i) => [Math.cos(i * Math.PI / 4) * SMOOTH_BESIDE_M, Math.sin(i * Math.PI / 4) * SMOOTH_BESIDE_M]);
+/** Its eight neighbours on the land's finest grid (the smoother is asked at the land grid's nodes, so each answer is kept and asked once). */
+const RING: readonly Vec2[] = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
 /** highway values whose carriageways are smoothed. */
 export const CAR_HIGHWAYS: ReadonlySet<string> = new Set(['motorway', 'motorway_link', 'trunk', 'trunk_link', 'primary', 'primary_link', 'secondary', 'secondary_link', 'tertiary', 'tertiary_link', 'unclassified', 'residential', 'living_street', 'service', 'busway']);
 
@@ -102,6 +104,9 @@ export function carriageSmoother(ways: readonly CarWay[], inCarriage: (x: number
         }
     }
   }
+  const S = SMOOTH_BESIDE_M, asked = new ChunkNodes(1);
+  const onNode = (i: number, j: number): boolean => { if (asked.find(i, j)) return asked.v[asked.o] === 1; const { v, o } = asked, on = inCarriage(i * S, j * S); v[o] = on ? 1 : 0; return on; };
+  const onRoad = (x: number, y: number): boolean => { const i = Math.round(x / S), j = Math.round(y / S); return i * S === x && j * S === y ? onNode(i, j) : inCarriage(x, y); };
   const out: CarriageSmoother = {
     over: 0, queries: 0,
     delta(x, y) {
@@ -109,13 +114,15 @@ export function carriageSmoother(ways: readonly CarWay[], inCarriage: (x: number
       let best = CAR_WAY_REACH_M, zp = NaN;
       for (const { pr, i } of grid.get(Math.floor(x / CELL) * 100003 + Math.floor(y / CELL)) ?? []) {
         const P = profs[pr], a = P.pts[i], b = P.pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy || 1e-9;
-        const t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / l2)), d = Math.hypot(a[0] + dx * t - x, a[1] + dy * t - y);
+        const t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / l2)), ex = a[0] + dx * t - x, ey = a[1] + dy * t - y;
+        if (ex * ex + ey * ey > best * best * 1.000001) continue; // hypot is the slow part
+        const d = Math.hypot(ex, ey);
         if (d < best) { const z = P.z[i] + (P.z[i + 1] - P.z[i]) * t; if (z === z) { best = d; zp = z; } }
       }
       if (zp !== zp) return 0;
       // Asked after the way's reach: most land is near no car way.
-      const on = inCarriage(x, y);
-      if (!on && !RING.some(([dx, dy]) => inCarriage(x + dx, y + dy))) return 0;
+      const on = onRoad(x, y);
+      if (!on && !RING.some(([i, j]) => onRoad(x + i * S, y + j * S))) return 0;
       const g = ground(x, y);
       if (g !== g) return 0;
       out.queries++;
