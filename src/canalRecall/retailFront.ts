@@ -1102,6 +1102,18 @@ function roomBackstop(b: Builder, input: RetailFrontInput, r0: number, r1: numbe
   b.face([P(A0, 0, Z0), P(A1, 0, Z0), P(A1, O, Z0), P(A0, O, Z0)], [0, 0, 1], floor, false, 0.85);
 }
 
+/**
+ * De Bogen (David 2026-12-20, "now we've lost interiors"; `?archRooms=0` off): a shop set into a viaduct arch
+ * (archUnits.ts) lost its storefront and so its room. Its room now stands in the arch: over the opening [c0, c1] along
+ * the frame `e` (x along the bay, y out of it, z over the ground), from the glass line back `depthM`, the shop's own room
+ * theme and furnishing as any shop bay's, drawn in the walls chunk with the bay itself (no room tier to wait on).
+ */
+export function archRoomTris(room: { template: string; word?: string }, seed: string, e: WallFrame, c0: number, c1: number, head: number, depthM: number = ROOM.depthM): FrontTri[] {
+  const b = new Builder(e), input = { template: room.template, seed, ...(room.word ? { word: room.word } : {}) } as RetailFrontInput;
+  shopRoom3d(b, input, c0, c1, 0, head, 0, { r0: c0, r1: c1, sides: [true, true] }, depthM);
+  return b.out;
+}
+
 /** Lane shop-variety: a goods tile as drawn (its triangles in `out`, its span, bay, tile index and uv rect), for
  *  varyPanes to swap once the whole front's tiles and doors are known. */
 type GoodsTileRec = { out: FrontTri[]; first: number; end: number; a0: number; a1: number; bay: number; tile: number; rect: [number, number, number, number] };

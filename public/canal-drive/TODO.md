@@ -561,14 +561,8 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
 Feedback of 2026-12-18 evening (34 notes, build fa3b91d; triage `/mnt/project-files/reported-issues/feedback-20261219-triage.md`,
 the shop notes went to the live-retail lane, the bridge and sinking building to the ground lane). Building notes still
 open, each checked again on main 32fb98d6e (in-game frames at the note poses, `scripts/feedback/pose-raycast.mjs`):
-- **Cell layouts differ between the walls and cell-rooms chunks (follow-up to the see-through fix, 2026-12-20).** The
-  room backstop closes the hole, but a store's ground cells are laid out from the chunk's feature set, so a cut can wait
-  on a room no chunk builds (Kinki, Haarlemmerdijk, pand 0363100012167796: cell 9.7-11.7 m shows an empty shop). Make the
-  cell spans independent of the chunk (or let the cell-rooms chunk read the walls chunk's spans). 75698eb8 (slot beside
-  L'Origine, house-spec spec-0363100012167804) did not reproduce frontally; check it at the note's oblique pose.
-- **De Bogen arch shops lost their interiors (David 2026-12-20).** `archUnits.ts` (PR 458) draws each arch's glass as an
-  opaque face with no room behind it, where the old flat-roofed units had shopfronts with rooms. Needs a room per arch
-  behind the curved glass (near-room tier, pane hidden while it draws) at least for the 23 named shops.
+- **75698eb8** (slot beside L'Origine, house-spec spec-0363100012167804) did not reproduce frontally after the see-through
+  fixes; check it at the note's oblique pose.
 - **House-spec fronts on Haarlemmerdijk 13-45:** afa819d5 "weird imposing windows" (tall dark glass on no. 41,
   spec-0363100012177663). The front records do not
   feed `facadeStyle` yet, so the same houses still take postwar facade extras from a grey wall prior (HISTORY 9d56fb6a).

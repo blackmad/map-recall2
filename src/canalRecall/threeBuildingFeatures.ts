@@ -60,7 +60,7 @@ import { SHED_LID_HEX, eavesOf, isGardenShed, ringAreaM2, shedHeightM, shedWallH
 import { asUtilityKiosk, kioskIds, utilityKioskOn } from './utilityKiosk.js';
 import { SegmentGrid } from './streetFronts.js';
 import { annexesOn, annexHostOf } from './look/annexes.js';
-import { archUnitOf, archUnitRing } from './archUnits.js';
+import { archRoomsOn, archUnitOf, archUnitRing } from './archUnits.js';
 import { fromLocal, toLocal } from './ownGround/groundStore.js';
 import { ccwRing, gardenRoomDesign, gardenRoomGlassHex, gardenRoomLidHex, gardenRoomRule, gardenRoomTriangles, glassEdge, mainHouse, nearestStreetPoint, partyWalls, HOUSE_REACH_M, type Neighbour, type Pt } from './gardenRooms.js';
 import { GARDEN_ROOM_TONES } from './look/palette.js';
@@ -702,8 +702,10 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
 function setInArch(building: MeshBuilding, id: string): void {
   const row = archUnitOf(id);
   if (!row) return;
-  const name = building.retailFront?.word, letters = retailLogoLayer();
-  building.archUnit = { ...row, a: fromLocal(...row.a), b: fromLocal(...row.b), ...(name && letters !== null ? { name, letters } : {}) };
+  const f = building.retailFront, name = f?.word, letters = retailLogoLayer();
+  // `?archRooms=0` off (retailFront.ts archRoomTris): the shop's room stands in the arch, an unnamed unit's a plain shop.
+  const word = f?.chain?.word ?? f?.word, room = archRoomsOn() ? { room: { template: f?.template ?? 'clothes', ...(word ? { word } : {}) } } : {};
+  building.archUnit = { ...row, a: fromLocal(...row.a), b: fromLocal(...row.b), ...(name && letters !== null ? { name, letters } : {}), ...room };
   building.polygons = building.polygons.map(poly => poly.map(ring => archUnitRing(row, ring.map(([lng, lat]) => toLocal(lng, lat))).map(([x, y]) => fromLocal(x, y))));
   // The bay is the whole front: no shopfront, sign or facade relief on the box behind it.
   building.shop = false; building.shopfront = false; building.signature = undefined; building.chain = undefined; building.retailFront = undefined;

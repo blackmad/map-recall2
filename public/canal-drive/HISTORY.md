@@ -1,5 +1,22 @@
 # Canal Recall — what is built
 
+## Rooms line up with their windows; De Bogen's arch shops get their rooms back (2026-12-20)
+
+- **Room layout** (`src/canalRecall/roomLayout.ts`, `?roomLayout=0` off). A store's ground cells are laid out from the
+  row it stands in, and the walls chunk and the rooms / cell-rooms chunks held different rows, so a cut could wait on a
+  room no chunk built (Kinki, Haarlemmerdijk: the room backstop showed an empty shop). Each room list now carries its
+  members' row neighbours (3 rings of touching footprints from the walls chunk's own list) as layout-only features: they
+  shape the cells and draw nothing (`ROOM_LAYOUT_ONLY`, no range). Haarlemmerdijk tile census: 381 more samples hit a
+  room, 0 open. Kinki shows its salon.
+- **De Bogen arch rooms** (`archRoomSpots.ts` + `retailFront.ts archRoomTris`, `?archRooms=0` off). PR 458 fitted the
+  arch shops into their arches as an opaque glass face, and `setInArch` drops the storefront, so the rooms went (David:
+  "now we've lost interiors"). Each arch now draws the shop's room (its template's theme and furnishing, as a shop bay's)
+  in the walls chunk with the bay, from the glass back 2.4 m and up to the transom (`archRoomHead`); the glass is only the
+  lights over it, the name on them; the unit box's front wall is cut over the opening. Gotcha: the viaduct mesher
+  (`ownGround/railBridge.ts`) drew a dark infill 0.55 m inside every land arch, in front of the room, so the first frames
+  looked unchanged; it now leaves that infill out where an arch shop stands (`archRoomAt`). A worker reads `?archRooms=0`
+  from its own URL, so the flag does not reach it from the page: before frames came from the previous bundles.
+
 ## No more see-through shop bays (2026-12-20)
 
 - 8caeed2e (Haarlemmerdijk, between Kinki and Sleutelkoning, pand 0363100012167796): a whole bay showed the next street.

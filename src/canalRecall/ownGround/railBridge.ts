@@ -22,6 +22,7 @@
 // A side that shares its slab with a neighbouring track (a yard on one deck, railTracks RAIL_MERGE) has no railing
 // and no girder on that side; each track draws the piers under its own half.
 
+import { archRoomAt } from '../archRoomSpots.js';
 import { box, face, type RGB } from './bridgeKit.js';
 import { pointInRing } from './decks.js';
 import { emptyMesh, type MeshArrays } from './drape.js';
@@ -489,7 +490,8 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
         face(mesh, [[ai[0], ai[1], a.top], [bi[0], bi[1], b.top], [bi[0], bi[1], bc], [ai[0], ai[1], ac]], C.brick, [-out[0], -out[1], 0]);
         // The arches' infill over land (recessed, dark: the shops' glazing seen through the openings), while roads/water stay open.
         const mx = (ao[0] + bo[0]) / 2, my = (ao[1] + bo[1]) / 2;
-        if (!input.far && input.under(mx, my) === 'land') {
+        // An arch shop's own room stands in the opening (archRoomSpots.ts): the infill would stand in front of it.
+        if (!input.far && input.under(mx, my) === 'land' && !archRoomAt(mx, my)) {
           const gA = input.ground(ao[0], ao[1]), gB = input.ground(bo[0], bo[1]);
           if (a.soffit - gA >= MIN_CLEAR_M && b.soffit - gB >= MIN_CLEAR_M) {
             const ab0 = edgePoint(a, side, 0.55), bb0 = edgePoint(b, side, 0.55);
