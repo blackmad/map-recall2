@@ -76,6 +76,7 @@ Free for Antigravity:
 12. **Prinseneiland warehouse type** (spout gables, hoist beams, shuttered loading-door bays) as a house type/row,
     not one landmark each. See "Prinseneiland warehouses" below.
 13. **Montessorischool de Eilanden**, Grote Bickersstraat 102: add to `landmark-backlog.json` and model it.
+    Modelled in PR 482 (passed review 2026-12-20); drop this item once it lands.
 15. **Next landmark models from the queue**: `public/canal-drive/landmark-backlog.json` (how to pick and build:
     `docs/START-HERE-buildings.md`), pending entries first, ordered by ride visibility
     (`scripts/building-recipes/ride-visibility.ts`). Includes the 49 Wikipedia buildings from PR 453; 8 of them are
