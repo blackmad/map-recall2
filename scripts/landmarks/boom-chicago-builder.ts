@@ -15,7 +15,7 @@ type C = Parameters<BuildingTools['add']>[1];
  *   entablature parapet carrying separate black panels with red extruded BOOM and CHICAGO lettering + corner marquee.
  * - Upper central hall: INSET curved (convex apse/church-nave-like) facade recessed 1.55 m at the flanking towers and
  *   bowing forward to 0.50 m behind the street parapet, with 3 faceted bays of tall paired leaded stained-glass lancets
- *   (6 cut-in openings with real 0.26 m reveals), curved stone garland frieze, curved stone cornice, and curved lead barrel roof.
+ *   (6 cut-in openings with real 0.18 m reveals), curved stone garland frieze, curved stone cornice, and curved lead barrel roof.
  * - Flanking East & West brick towers: stone ground floors with recessed double poster doors & carved stone reliefs,
  *   tall narrow paired vertical slit windows with stone sills & shoulder lintel blocks, inward-facing brick return walls
  *   with small recessed return windows, four-sided hipped lead roofs, and the two iconic tall vertical red hanging banners
@@ -317,9 +317,9 @@ export function buildBoomChicago(ring: T.Vector2[], b: BuildingTools) {
     // Dark granite plinth on either side of door (embedded into wall, proud 0.07 m)
     facadeBox(x0 + doorT0 / 2, 0, doorT0 - 0.02, 0.56, 0.14, 'bronze', 0.01);
     facadeBox(x1 - doorT0 / 2, 0, doorT0 - 0.02, 0.56, 0.14, 'bronze', 0.01);
-    // Carved vertical stone relief plaques flanking the tower door (Art Nouveau detail from panoramas)
+    // Carved vertical limestone relief plaques flanking the tower door (Art Nouveau detail from panoramas)
     for (const s of [-1, 1]) {
-      facadeBox(tCx + s * (doorW / 2 + 0.34), 1.55, 0.34, 1.35, 0.12, 'white', 0.01);
+      facadeBox(tCx + s * (doorW / 2 + 0.34), 1.55, 0.34, 1.35, 0.12, 'stone', 0.01);
     }
     // Recessed double exit/poster door details inside the 0.28 m reveal (using dark/frame/red, no sticker glass)
     facadeBox(tCx, 0.08, 0.08, 2.48, 0.08, 'frame', -0.18); // center meeting stile
@@ -464,8 +464,13 @@ export function buildBoomChicago(ring: T.Vector2[], b: BuildingTools) {
   for (const sx of [cx - 2.60, cx + 2.60]) {
     facadeBox(sx, 4.04, 2.55, 0.55, 0.14, 'dark', 0.07);
   }
-  // Subtle framed center stone panel between BOOM and CHICAGO
-  facadeBox(cx, 4.04, 1.85, 0.55, 0.10, 'white', 0.06);
+  // Subtle weathered limestone center panel between BOOM and CHICAGO with thin red border frame (from ref-front.jpg)
+  facadeBox(cx, 4.04, 1.85, 0.55, 0.10, 'stone', 0.05);
+  facadeBox(cx, 4.55, 1.76, 0.04, 0.04, 'red', 0.11);
+  facadeBox(cx, 4.05, 1.76, 0.04, 0.04, 'red', 0.11);
+  for (const s of [-1, 1]) {
+    facadeBox(cx + s * 0.86, 4.09, 0.04, 0.46, 0.04, 'red', 0.11);
+  }
   // 3 small downward dark-metal wall sconces below the sign parapet (visible in both panoramas)
   for (const lx of [cx - 2.60, cx, cx + 2.60]) {
     facadeBox(lx, 3.68, 0.28, 0.14, 0.26, 'dark', 0.14);

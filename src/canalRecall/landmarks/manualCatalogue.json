@@ -2856,7 +2856,8 @@
     "partyWallBearings": [
       89,
       268,
-      269
+      269,
+      270
     ],
     "partyWallNote": "Model-local bearings: 268-269 deg (west flank, +X) abuts Rozengracht 133 / PESCA (BAG 0363100012175002); 89 deg (east flank, -X) abuts Rozengracht 115 / Dijkman (BAG 0363100012175000) and rear neighbors (BAG 0363100012174998). Only the Rozengracht street front and the recessed rear courtyard elevation are exposed.",
     "materialOverrides": {
