@@ -103,7 +103,7 @@ import { DIP_BLEND_M, DIP_FOOT_REACH_M, DIP_MAX_M, DIP_PAD_M, DIP_STEP_M, emptyD
 import { FLOORS_OFF, UNDER_RAIL_FLOORS, fillOnFloor, floorsOffRecords, underRailRelief, type UnderRailFloor } from './underRail.js';
 import { allFloorCaps, capZ, reliefCapIndex, taperedCapIndex, underFloorCap, type FloorCap } from './groundV2Caps.js';
 import { CARRIED_PROBE_M, carriedStretches, claimSpan, cutWaterDeckAt, decksOverFloors, ROAD_CARRIES, endLiftFor, END_LIFT_CLASSES, END_LIFT_REACH_M, endLiftEdges, registeredDeckAt, REGISTERED_WATER_MAX_M, waterDeckUnder, nearRegistered, registeredDeckProfile, registeredRoadDecks, slicePolyline, type RegisteredDeck } from './registeredDecks.js';
-import { APPROACH_M, trackHoldStation, joinVoidEnds, deckLines, passesUnder, PASS_CLEAR_M, PASS_NO_EXTEND, OVER_FLAT_REACH_M, wayEndWindows, WAY_DECK_CLEAR_M, WAY_OPENING_REACH_M, bridgeWayBundles, capDeckSides, deckEdgeSides, setDeckSides, ROAD_EDGE_REACH_MAX_M, roadEdgeSides, joinChains, groupWayDecks, wayDeckCrossing, WAY_DECK_GROUP_M, dryWayDeckProfile, narrowDryDeck, isWayDeckFamily, crossesTrack, runOverEndHoles, wayDeckHighway, wayOpeningDeck, type WayDeckInput } from './wayDecks.js';
+import { LIGHT_HIGHWAY, fitLightDeck, APPROACH_M, trackHoldStation, joinVoidEnds, deckLines, passesUnder, PASS_CLEAR_M, PASS_NO_EXTEND, OVER_FLAT_REACH_M, wayEndWindows, WAY_DECK_CLEAR_M, WAY_OPENING_REACH_M, bridgeWayBundles, capDeckSides, deckEdgeSides, setDeckSides, ROAD_EDGE_REACH_MAX_M, roadEdgeSides, joinChains, groupWayDecks, wayDeckCrossing, WAY_DECK_GROUP_M, dryWayDeckProfile, narrowDryDeck, isWayDeckFamily, crossesTrack, runOverEndHoles, wayDeckHighway, wayOpeningDeck, type WayDeckInput } from './wayDecks.js';
 import { RoadIndex } from './roadSurfaces.js';
 import { DRY_EDGE_M, edgesBox, holeCarry, holeCrossStations, surveyDeckCaps, surveyDeckEdges, surveyDeckEdgesSteps, taperDeckEdges } from './bridgeGaps.js';
 import { landedPlatformRings } from './landedPlatforms.js';
@@ -145,7 +145,7 @@ export function bridgeWayInputs(osms: readonly (OsmGroundExtract | null)[], skip
     if (skip(w.id) || ways.some(q => q.id === w.id) || !isBridgeWay(w) || !wayDeckHighway(w.tags.highway)) continue;
     const xs = w.points.map(p => p[0]), ys = w.points.map(p => p[1]);
     if (Math.min(...xs) < box[0] || Math.max(...xs) > box[2] || Math.min(...ys) < box[1] || Math.max(...ys) > box[3]) continue;
-    ways.push({ id: w.id, name: w.tags.name ?? '', points: w.points, halfWidth: w.section.halfWidth });
+    ways.push({ id: w.id, name: w.tags.name ?? '', points: w.points, halfWidth: w.section.halfWidth, ...(LIGHT_HIGHWAY.has(w.tags.highway) ? { light: true } : {}) });
   }
   return ways;
 }
@@ -706,7 +706,7 @@ export class GroundStore {
     if (!piers?.length || !geo) return undefined;
     let wet = this.wetTests.get(geo);
     if (!wet) { wet = waterTest(geo.polygons, true); this.wetTests.set(geo, wet); }
-    return pierTopAt(piers, x, y, wet, (px, py) => this.waterZ(px, py));
+    return pierTopAt(piers, x, y, wet, (px, py) => this.waterZ(px, py), this.surface.height);
   }
 
   /** Is a game-frame point over resident water (the cell's water polygons)? Undefined where its cell's water is not resident. */
@@ -1178,6 +1178,7 @@ export class GroundStore {
       const flats = around.flatMap(k => this.flatDecks(k)), inFlat = (x: number, y: number) => flats.some(r => pointInRing(r, x, y));
       for (const p of profiles) {
         if (!p.overFlat) continue;
+        if (p.light) { fitLightDeck(p, inFlat); continue; }
         const hw = Math.max(...p.halfWidth), e = deckEdgeSides(p, inFlat, hw + OVER_FLAT_REACH_M);
         if (e[0] !== undefined || e[1] !== undefined) setDeckSides(p, [Math.max(hw, e[0] ?? hw), Math.max(hw, e[1] ?? hw)]);
       }
@@ -1413,7 +1414,8 @@ export class GroundStore {
           // Only with a measured street level (heights.streetUnder): without one there is no cap to lay that ground at,
           // and the whole-stretch hole only doubled the carried road on its deck top (A10 Coen junction, its levels held:
           // asphalt/deckTop z-fight 36 m2, edge faults 381 → 423); the windows stay.
-          if (profile.overFlat || (profile.registered && this.registeredDecks.some(d => d.id === profile.registered && d.streetZ !== undefined))) addUnder(profile.wayEnds);
+          // A light bridge's end stretch (wayDecks.ts LIGHT_DIP_M) is the path itself: nothing passes under it.
+          if ((profile.overFlat && !profile.light) || (profile.registered && this.registeredDecks.some(d => d.id === profile.registered && d.streetZ !== undefined))) addUnder(profile.wayEnds);
           else addUnder(wayEndWindows(profile.wayEnds, holeCrossStations(profile, crossersIn(profile.bbox))));
         }
         if (stepSurvey) await pace('waydecks-survey-ends');

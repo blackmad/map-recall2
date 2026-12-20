@@ -198,15 +198,31 @@ export const QUAY = { coping: [0.64, 0.61, 0.56] as [number, number, number], br
 /** `skip(x, y)`: leave out a shore segment whose middle lies there (under a bridge deck, decks.ts underDeck). */
 export function quayWallMesh(geo: WaterGeometry, ground: HeightFn, defaultWaterZ: number, step = 2, capM = 0, skip?: (x: number, y: number) => boolean): MeshArrays {
   const m = emptyMesh(true);
+  const topAt = (p: Vec2, nx: number, ny: number) => Math.max(ground(p[0] + nx * 0.5, p[1] + ny * 0.5), ground(p[0], p[1]));
   for (let li = 0; li < geo.shores.length; li++) {
     const line = geo.shores[li], waterZ = geo.shoreLevels?.[li] ?? defaultWaterZ;
-    const pts = densify(line, step);
+    const coarse = densify(line, step);
+    // Where the bank height curves sharply (e.g. beside a lifted footbridge deck's corner), a coarse 4 m shore segment
+    // cuts a chord above or below the sloped lawn behind it; subdivide such segments down to 0.5 m so wall and coping hug the bank.
+    const pts: Vec2[] = coarse.length ? [coarse[0]] : [];
+    for (let i = 0; i + 1 < coarse.length; i++) {
+      const a = coarse[i], b = coarse[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+      if (len > 0.6) {
+        const nx = dy / len, ny = -dx / len, ta = topAt(a, nx, ny), tb = topAt(b, nx, ny);
+        const mid: Vec2 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], tm = topAt(mid, nx, ny);
+        if (Math.abs(ta - tb) > 0.08 || Math.abs(tm - (ta + tb) / 2) > 0.03) {
+          const n = Math.ceil(len / 0.5);
+          for (let k = 1; k < n; k++) pts.push([a[0] + dx * k / n, a[1] + dy * k / n]);
+        }
+      }
+      pts.push(b);
+    }
     for (let i = 0; i + 1 < pts.length; i++) {
       const a = pts[i], b = pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
       if (len < 1e-3 || skip?.((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)) continue;
       // Sample the bank half a metre inland (right of a→b), so a filled canal never lowers the top.
       const nx = dy / len, ny = -dx / len;
-      const ta = Math.max(ground(a[0] + nx * 0.5, a[1] + ny * 0.5), ground(a[0], a[1])), tb = Math.max(ground(b[0] + nx * 0.5, b[1] + ny * 0.5), ground(b[0], b[1]));
+      const ta = topAt(a, nx, ny), tb = topAt(b, nx, ny);
       if (Math.max(ta, tb) < waterZ + 0.15) continue;
       const rows = (t: number) => {
         const coping = Math.max(t - 0.25, waterZ + 0.36), algae = waterZ + 0.35;
@@ -219,11 +235,21 @@ export function quayWallMesh(geo: WaterGeometry, ground: HeightFn, defaultWaterZ
       // the cap covers that seam with real geometry, smooth at any zoom.
       if (capM > 0) {
         const ia: Vec2 = [a[0] + nx * capM, a[1] + ny * capM], ib: Vec2 = [b[0] + nx * capM, b[1] + ny * capM];
-        const za = Math.max(ta, ground(ia[0], ia[1])) + 0.012, zb = Math.max(tb, ground(ib[0], ib[1])) + 0.012;
+        const gia = ground(ia[0], ia[1]), gib = ground(ib[0], ib[1]);
+        const za = Math.max(ta, gia) + 0.012, zb = Math.max(tb, gib) + 0.012;
         const c0 = vertex(m, a[0], a[1], ta + 0.012, QUAY.coping), c1 = vertex(m, b[0], b[1], tb + 0.012, QUAY.coping);
         const c2 = vertex(m, ib[0], ib[1], zb, QUAY.coping), c3 = vertex(m, ia[0], ia[1], za, QUAY.coping);
         // Facing up: land (and the cap) lies right of a→b, so a, b, ib, ia runs clockwise from above.
         m.indices.push(c0, c2, c1, c0, c3, c2);
+        // Where the bank slopes down away from the coping (e.g. beside a lifted deck corner), close the inland edge
+        // down into the ground so no sky slit opens behind the coping.
+        if (za - gia > 0.02 || zb - gib > 0.02) {
+          const ba = Math.min(gia, ta) - 0.15, bb = Math.min(gib, tb) - 0.15;
+          const s0 = vertex(m, ia[0], ia[1], za, QUAY.coping), s1 = vertex(m, ib[0], ib[1], zb, QUAY.coping);
+          const s2 = vertex(m, ib[0], ib[1], bb, QUAY.coping), s3 = vertex(m, ia[0], ia[1], ba, QUAY.coping);
+          // Facing inland (right of a→b).
+          m.indices.push(s0, s1, s2, s0, s2, s3);
+        }
       }
       const ra = rows(ta + (capM > 0 ? 0.012 : 0)), rb = rows(tb + (capM > 0 ? 0.012 : 0)), colours = [QUAY.coping, QUAY.brick, QUAY.algae];
       for (let r = 0; r < 3; r++) {
