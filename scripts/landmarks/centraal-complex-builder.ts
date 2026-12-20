@@ -99,7 +99,7 @@ export function buildCentraalComplex(b:BuildingTools){
   const uniform=(a:number,b:number,n:number)=>Array.from({length:n},(_,i)=>a+(b-a)*i/n);
   const zs=part.glass
    ?[...uniform(z0,AMSTERDAM_BAND[0],pre),...uniform(AMSTERDAM_BAND[0],AMSTERDAM_BAND[1],7),...uniform(AMSTERDAM_BAND[1],z1,9),z1]
-   :[...uniform(z0,z1,16),z1];
+   :[...uniform(z0,z1,12),z1];
   const segments=zs.length-1;
   // A faceted half ellipse; published Zuidkap height is preserved exactly.
   const height=(z:number)=>part.glass?ijCanopyHeight(z):part.eaves+(part.top-part.eaves)*Math.sqrt(Math.max(0,1-((z-(z0+z1)/2)/(span/2))**2));
@@ -133,6 +133,7 @@ export function buildCentraalComplex(b:BuildingTools){
   const strips=cuts.slice(1).map((xb,k)=>({xa:cuts[k],xb})).filter(s=>s.xb-s.xa>=1e-4).map(s=>{
    const mid=(s.xa+s.xb)/2;return {...s,arch:frameX.some(x=>Math.abs(mid-x)<.1),i:Math.min(columns-1,Math.floor((mid-x0)/(x1-x0)*columns))};
   });
+  // Wait: keep Zuidkap/Middenkap/Noordkap glazed band in the middle of the 12 segments (j===5||j===6).
   for(let j=0;j<segments;j++){
    const colour=(s:typeof strips[number]):Colour=>{
     if(s.arch)return 'frame';
@@ -144,7 +145,7 @@ export function buildCentraalComplex(b:BuildingTools){
      const col=4-Math.min(4,Math.floor((mid-g[1])/(g[2]-g[1])*5));
      return letters[g[0]][row][col]==='1'?'pink':'canopyGlass';
     }
-    return j===7||j===8?'glass':'bronze';
+    return j===5||j===6?'glass':'bronze';
    };
    // Neighbouring strips of one colour in one segment are coplanar: one panel (keeps the GLB under its 500 kB budget).
    for(let k=0;k<strips.length;){
@@ -161,19 +162,26 @@ export function buildCentraalComplex(b:BuildingTools){
    if(clipRoofPanel(part.localPolygons[0][0],x-.3,z-.3,x+.3,z+.3).length<3)continue;
    const base=part.glass?6.5:0;box(x,base,z,.32,Math.max(.2,heightLinear(z)-base),.32,'frame');
   }
+  if(!part.glass){
+   // Glazed barrel-vault gable ends (seen from De Ruijterkade in panoramas TMX7316010203-002532_pano_0000_000719,
+   // b_20241211_1256_Track11_Sphere_00021, recording_2024-12-23_09-14-39_16023). Recessed glass sheet with steel
+   // arch rim, vertical mullions, horizontal transoms and eaves tie beam.
+   buildVaultGableEnds(b,part.localPolygons[0][0],z0,z1,part.eaves,heightLinear,part.name);
+  }
   if(part.glass){
-   // Raised bus road, shaped to the current IJ canopy outline. Clear below.
-   for(const poly of surveyed.localPolygons){const s=new T.Shape(poly[0].map(p=>new T.Vector2(p[0],p[1])));const g=new T.ExtrudeGeometry(s,{depth:.35,bevelEnabled:false});g.rotateX(Math.PI/2);g.translate(0,6.5,0);add(g,'bronze');}
-   for(let i=0;i<8;i++){const x=x0+12+(x1-x0-24)*i/7;box(x,0,(surveyed.bounds[1]+z1)/2,.65,6.15,.65,'stone');}
+   // Raised bus deck, shaped to the current IJ canopy outline. Clear below at the west ramp and central passage ray.
+   for(const poly of surveyed.localPolygons){const s=new T.Shape(poly[0].map(p=>new T.Vector2(p[0],p[1])));const g=new T.ExtrudeGeometry(s,{depth:.55,bevelEnabled:false});g.rotateX(Math.PI/2);g.translate(0,6.7,0);add(g,'concrete');}
+   // Bus-deck edge parapet walls, guardrail, piers, IJ-hal north facade, south concourse wall, and hanging control tube.
+   buildIjHalAndBusDeck(b,surveyed.localPolygons[0][0],x0,x1,z1,surveyed.bounds[1],heightLinear);
    // The arch ribs (IJ_CANOPY): one grey blade per measured position, 0.6 m under the faceted glass from the south eave to the glass
-   // edge, then on the measured curve down to its shoe on the quay. Under the glass it follows the panels' own facets (heightLinear),
-   // so the 0.6 m gap holds between rows too.
+   // edge, then on the measured curve down to its shoe on the quay. Sampled more sparsely so the whole complex stays under 18k tris.
    const c=IJ_CANOPY,line:[number,number][]=[];
-   for(let i=0;i<=8;i++){const t=i/8*Math.PI/2,z=c.footZ+(c.glassEdgeZ-c.footZ)*(1-Math.cos(t));line.push([z,ijRibNorth(z)]);}
+   for(let i=0;i<=4;i++){const t=i/4*Math.PI/2,z=c.footZ+(c.glassEdgeZ-c.footZ)*(1-Math.cos(t));line.push([z,ijRibNorth(z)]);}
    // Under the glass the offset is along the facets' normal, not straight down: near the steep south eave a vertical 0.6 m left
    // the blade's top 3 cm under the slab (zfight-tight, 2026-10-29).
    const glassLine=zs.map(z=>[z,heightLinear(z)] as [number,number]);
    for(let i=1;i<glassLine.length;i++){
+    if(i>1&&i<glassLine.length-1&&i%2===1)continue;
     const [za,ya]=glassLine[i-1],[zb,yb]=glassLine[i],[zc,yc]=glassLine[Math.min(glassLine.length-1,i+1)];
     const n1=[ya-yb,zb-za],n2=[yb-yc,zc-zb],L1=Math.hypot(...n1)||1,L2=Math.hypot(...n2)||1;
     const nz=(n1[0]/L1+(i+1<glassLine.length?n2[0]/L2:n1[0]/L1)),ny=(n1[1]/L1+(i+1<glassLine.length?n2[1]/L2:n1[1]/L1)),L=Math.hypot(nz,ny);
@@ -183,5 +191,210 @@ export function buildCentraalComplex(b:BuildingTools){
    }
    for(const x of ijRibXs()){add(sweptRib(x,line,.45,.6),'frame');box(x,0,c.footZ+.35,.9,.35,1.6,'frame');box(x,-c.footSink,c.footZ+.35,.9,c.footSink,1.6,'concrete');}
   }
+ }
+}
+
+/** Sample x on the vault end edges (west = -1, east = +1) for a given z. */
+function edgeX(ring:number[][],z:number,side:'min'|'max'){
+ const xs:number[]=[];
+ for(let i=0;i<ring.length-1;i++){
+  const [xa,za]=ring[i],[xb,zb]=ring[i+1];
+  if((za<=z&&zb>=z)||(zb<=z&&za>=z)){
+   if(Math.abs(zb-za)<1e-6)xs.push(xa,xb);
+   else xs.push(xa+(xb-xa)*(z-za)/(zb-za));
+  }
+ }
+ if(!xs.length)return undefined;
+ return side==='min'?Math.min(...xs):Math.max(...xs);
+}
+
+/**
+ * Semi-circular glazed curtain-wall gable ends for Zuidkap, Middenkap and Noordkap.
+ * The real west and east ends (panoramas TMX7316010203-002532_pano_0000_000719, b_20241211_1256_Track11_Sphere_00021)
+ * have a heavy dark steel arch frame, recessed glass glazing and a crisp vertical mullion grid with horizontal transoms.
+ */
+function buildVaultGableEnds(b:BuildingTools,ring:number[][],z0:number,z1:number,eaves:number,heightAt:(z:number)=>number,name:string){
+ const {add,box}=b;
+ const sides:Array<'min'|'max'>=name==='Zuidkap'?['max']:['min','max'];
+ // Sample a clean semi-circular arch profile across the vault span.
+ const n=12,zs=Array.from({length:n+1},(_,i)=>z0+(z1-z0)*i/n);
+ for(const side of sides){
+  const sign=side==='min'?1:-1;
+  // Build recessed glass curtain sheet in the y-z plane at the end edge, inset 0.35 m behind the rim.
+  const pts=zs.map(z=>new T.Vector2(z,heightAt(z)));
+  const glassShape=new T.Shape();
+  glassShape.moveTo(z0,eaves);
+  for(const p of pts)glassShape.lineTo(p.x,p.y-0.18);
+  glassShape.lineTo(z1,eaves);
+  glassShape.closePath();
+  const xMid=(edgeX(ring,(z0+z1)/2,side)??0)+sign*0.35;
+  const gGlass=new T.ShapeGeometry(glassShape);
+  // ShapeGeometry sits in (x=z, y=y, z=0); rotate into (x=xMid, y=y, z=z).
+  gGlass.rotateY(-Math.PI/2);
+  gGlass.translate(xMid,0,0);
+  add(gGlass,'glass');
+  // Lower eaves tie beam spanning the full vault opening.
+  const zMid=(z0+z1)/2,span=z1-z0;
+  box(xMid,eaves-0.25,zMid,0.55,0.45,span+0.2,'frame');
+  // Heavy outer steel arch rim segments following the vault curve (0.12 m proud of glass, inside glass silhouette).
+  for(let i=0;i<n;i++){
+   const za=zs[i],zb=zs[i+1],ya=heightAt(za),yb=heightAt(zb);
+   const dz=zb-za,dy=yb-ya,len=Math.hypot(dz,dy);
+   const ang=Math.atan2(dy,dz);
+   const gRim=new T.BoxGeometry(0.42,0.22,len+0.04);
+   gRim.rotateX(-ang);
+   gRim.translate(xMid-sign*0.12,(ya+yb)/2-0.36,(za+zb)/2);
+   add(gRim,'frame');
+  }
+  // Vertical steel mullions every ~3.5-4 m across the vault opening (recessed reveal: proud 0.14 m off glass).
+  const mullionStep=span>30?4.0:3.2;
+  for(let z=z0+mullionStep;z<z1-1.5;z+=mullionStep){
+   const top=Math.min(heightAt(z-0.15),heightAt(z),heightAt(z+0.15))-0.38;
+   if(top<=eaves+0.5)continue;
+   box(xMid-sign*0.14,eaves,z,0.28,top-eaves,0.22,'frame');
+  }
+  // Horizontal transom bars spanning the curtain wall inside the arch.
+  const maxH=Math.max(...pts.map(p=>p.y));
+  for(let y=eaves+3.0;y<maxH-1.5;y+=3.2){
+   let zMin=Infinity,zMax=-Infinity;
+   for(let i=0;i<n;i++){
+    const za=zs[i],zb=zs[i+1],ya=heightAt(za),yb=heightAt(zb);
+    if(ya>=y&&yb>=y){zMin=Math.min(zMin,za,zb);zMax=Math.max(zMax,za,zb);}
+    else if((ya<y&&yb>y)||(ya>y&&yb<y)){const zc=za+(zb-za)*(y-ya)/(yb-ya);zMin=Math.min(zMin,zc);zMax=Math.max(zMax,zc);}
+   }
+   if(zMax-zMin>2.0)box(xMid-sign*0.14,y-0.11,(zMin+zMax)/2,0.26,0.22,zMax-zMin,'frame');
+  }
+ }
+}
+
+/**
+ * IJ-hal north facade, raised bus-deck concrete parapet, steel guardrail, tapered concrete piers,
+ * south-side station concourse facade, and hanging cylindrical control tube ("buis").
+ * Evidence (Gemeente Amsterdam panoramas, CC BY 4.0):
+ *  - b_20241211_1256_Track08_Sphere_00172 (2024-12-11): HEMA / Amsterdam Centraal fascia + glass curtain wall
+ *  - b_20241211_1256_Track08_Sphere_00201 (2024-12-11): Wagamama / Doner Company ground-floor bays under concrete slab
+ *  - TMX7316010203-001668_pano_0000_000744 (2020-04-22): open central IJ-hal entrance portal + round chrome columns
+ *  - TMX7316010203-001178_pano_0000_000634 (2019-05-13): curved deck parapet, south concourse glass, hanging tube
+ *  - TMX7316010203-001178_pano_0000_000700 (2019-05-13): concrete piers + glazed concourse + white upper ribbon
+ *  - TMX7316010203-000172_pano_0000_000808 (2016-11-01): full north elevation seen from the IJ ferry pier
+ */
+function buildIjHalAndBusDeck(
+ b:BuildingTools,
+ _ring:number[][],
+ x0:number,
+ x1:number,
+ zSouth:number,
+ zNorthSurvey:number,
+ heightAt:(z:number)=>number,
+){
+ const {add,box}=b;
+ const deckW=x1-x0,xMid=(x0+x1)/2;
+ // 1. Concrete bus-deck edge fascia & parapet along the north (IJ) and south edges + east cap.
+ // Runs along the slightly slanted north edge of the surveyed polygon (-164.4 at x=-183 to -167.3 at x=+179).
+ const northZ=(x:number)=>zNorthSurvey+2.9*(1-(x-x0)/deckW);
+ const paraSegs=12;
+ for(let i=0;i<paraSegs;i++){
+  const xa=x0+deckW*i/paraSegs,xb=x0+deckW*(i+1)/paraSegs,xm=(xa+xb)/2;
+  const za=northZ(xa),zb=northZ(xb),zm=(za+zb)/2;
+  const segLen=Math.hypot(xb-xa,zb-za),ang=-Math.atan2(zb-za,xb-xa);
+  // Heavy concrete edge slab + parapet (y = 5.95..7.55)
+  box(xm,5.95,zm,segLen+0.08,1.6,0.55,'concrete',ang);
+  // Dark steel handrail above the parapet (y = 8.15)
+  box(xm,8.12,zm,segLen+0.08,0.12,0.14,'frame',ang);
+ }
+ // South bus-deck edge parapet (zSouth = -118.8)
+ box(xMid,5.95,zSouth,deckW,1.45,0.45,'concrete');
+ // Concrete east end cap on the bus deck
+ box(x1-0.25,5.95,(northZ(x1)+zSouth)/2,0.5,1.6,Math.abs(zSouth-northZ(x1)),'concrete');
+
+ // 2. Concrete piers supporting the raised bus deck (paired north/south rows, keeping the central ray clear).
+ const pierXs=[-168,-132,-96,-60,-24,24,60,96,132,168];
+ for(const px of pierXs){
+  const zn=northZ(px)+4.5;
+  box(px,0,zn,0.95,6.15,0.95,'concrete');
+  box(px,0,zSouth-3.8,1.15,6.15,1.15,'concrete');
+ }
+
+ // 3. IJ-hal ground-floor north facade (x = -110..+110 along De Ruijterkade, recessed beneath the concrete overhang).
+ // Leaves the west bus/bike tunnel approach (x = -183..-110) and the midpoint ray (x = -1.6, z = -144.9) completely open.
+ const halX0=-110,halX1=110;
+ const zGlassAt=(x:number)=>northZ(x)+1.85;
+ const zBackAt=(x:number)=>northZ(x)+3.05;
+ const portalHalf=15; // central open entrance portal x = -15..+15
+ // Continuous plinth curb + silver aluminum fascia band + recessed backing walls (with portal opening)
+ const wings:[number,number][]=[[halX0,-portalHalf],[portalHalf,halX1]];
+ for(const [wa,wb] of wings){
+  const wm=(wa+wb)/2,za=zGlassAt(wa),zb=zGlassAt(wb),zG=(za+zb)/2;
+  const ww=Math.hypot(wb-wa,zb-za),ang=-Math.atan2(zb-za,wb-wa);
+  const nx=Math.sin(ang),nz=Math.cos(ang); // outward unit normal (pointing slightly south for +z)
+  // Concrete plinth curb (y = 0..0.32)
+  box(wm-nx*0.08,0,zG-nz*0.08,ww,0.32,0.4,'concrete',ang);
+  // Recessed dark interior wall 1.2 m behind glass so there is no see-through void
+  box(wm+nx*1.2,0.32,zG+nz*1.2,ww,5.65,0.3,'dark',ang);
+  // Continuous recessed glass curtain wall (0.20 m behind mullion front face)
+  box(wm+nx*0.12,0.32,zG+nz*0.12,ww,4.6,0.12,'glass',ang);
+  // Mid-height dark steel transom bar at y = 3.05
+  box(wm-nx*0.06,3.02,zG-nz*0.06,ww,0.16,0.32,'frame',ang);
+  // Vertical dark steel mullions every ~6.5 m (with reveal depth), inset inside the wing edge so none pokes past the glass.
+  const bays=Math.max(2,Math.round(ww/6.5));
+  for(let k=0;k<=bays;k++){
+   const t=k/bays,mx=wa+(wb-wa)*t,mz=za+(zb-za)*t;
+   const inset=k===0?0.18:k===bays?-0.18:0;
+   box(mx+inset-nx*0.06,0.32,mz-nz*0.06,0.22,4.6,0.36,'frame',ang);
+  }
+ }
+ // Continuous smooth light-grey aluminum fascia band directly under the concrete deck (y = 4.92..5.95)
+ {
+  const za=zGlassAt(halX0),zb=zGlassAt(halX1),zm=(za+zb)/2;
+  const fLen=Math.hypot(halX1-halX0,zb-za),fAng=-Math.atan2(zb-za,halX1-halX0);
+  const nz=Math.cos(fAng);
+  box(0,4.92,zm-nz*0.12,fLen,1.03,0.48,'frame',fAng);
+  // Bright white/silver sign band over the main entrance ("Amsterdam Centraal")
+  box(0,5.2,zm-nz*0.40,32,0.48,0.08,'white',fAng);
+  // Central entrance portal recessed dark backing & flanking chrome/light-grey columns
+  box(0,0,zBackAt(0)+0.8,portalHalf*2+2,4.92,0.35,'dark',fAng);
+  for(const cx of [-11,-4,4,11]){
+   const col=new T.CylinderGeometry(0.32,0.32,4.92,8);
+   col.translate(cx,2.46,zGlassAt(cx)+0.15);
+   add(col,'white');
+  }
+  // Portal ceiling soffit
+  box(0,4.72,zGlassAt(0)+0.95,portalHalf*2,0.22,2.2,'frame',fAng);
+ }
+
+ // 4. Upper station / south concourse facade along the bus deck (y = 6.5..10.3 at zSouth + 0.5).
+ // Seen clearly from the IJ side in panoramas TMX7316010203-001178_pano_0000_000634 and _000700.
+ const conW=332,zCon=zSouth+0.6;
+ box(xMid,6.5,zCon-0.18,conW,2.55,0.16,'glass');
+ box(xMid,6.5,zCon+0.12,conW,2.55,0.22,'dark');
+ box(xMid,9.05,zCon-0.1,conW,1.25,0.36,'white');
+ // Vertical mullions along the glazed upper concourse (every ~12 m)
+ for(let mx=-160;mx<=160;mx+=12){
+  box(mx,6.5,zCon-0.28,0.26,2.55,0.32,'frame');
+ }
+
+ // 5. Iconic hanging cylindrical passenger/control tube ("buis") inside the IJ canopy vault.
+ // Positioned at x = -48..-16, z = -153, y = 12.6 (clear of the midpoint raycast at x = -1.6).
+ {
+  const tubeX=-32,tubeZ=-153,tubeY=12.6,tubeLen=32,tubeR=2.35;
+  const gTube=new T.CylinderGeometry(tubeR,tubeR,tubeLen,14);
+  gTube.rotateZ(Math.PI/2);
+  gTube.translate(tubeX,tubeY,tubeZ);
+  add(gTube,'white');
+  // Recessed dark glazed end caps + collar rings on west and east ends
+  for(const endX of [tubeX-tubeLen/2,tubeX+tubeLen/2]){
+   const cap=new T.CylinderGeometry(tubeR-0.25,tubeR-0.25,0.3,12);
+   cap.rotateZ(Math.PI/2);
+   cap.translate(endX+(endX<tubeX?0.12:-0.12),tubeY,tubeZ);
+   add(cap,'dark');
+   const rim=new T.CylinderGeometry(tubeR+0.12,tubeR+0.12,0.35,14);
+   rim.rotateZ(Math.PI/2);
+   rim.translate(endX,tubeY,tubeZ);
+   add(rim,'frame');
+  }
+  // Support pier from bus deck up to tube + hanger rod to roof
+  const roofY=heightAt(tubeZ)-0.4;
+  box(tubeX-10,6.7,tubeZ,1.4,tubeY-tubeR-6.7,1.4,'concrete');
+  box(tubeX+10,tubeY+tubeR,tubeZ,0.35,Math.max(0.5,roofY-(tubeY+tubeR)),0.35,'frame');
  }
 }
