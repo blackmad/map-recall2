@@ -478,9 +478,18 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
       } else railIdx.push([]);
       if (onSlab) {
         // A yard of bridge tracks shares one deck: the slab runs on under the bed's yard run (no water between tracks).
-        // A bridge's slab is slabDepth deep; a raised track's reaches down into the ground beside it.
+        // A bridge's slab is slabDepth deep; a raised track's reaches down into the ground beside it, EXCEPT where a
+        // street, water, or lowered under-rail floor lies underneath (e.g. a skew street at a bridge's end: w739107380,
+        // w30768416), where dropping to `input.height` walls off the underpass.
         const sl = at(i, lr == null ? S.slabHalf : lr + RAIL_MERGE.overlap), sr = at(i, -(rr == null ? S.slabHalf : rr + RAIL_MERGE.overlap)), st = t - S.topLift;
-        const open = [sl, sr].filter(p => !input.beforeWall?.(p[0], p[1])), sb = decked(i) ? st - S.slabDepth : Math.min(st - S.slabDepth, ...open.map(p => input.height(p[0], p[1]))) - 0.2;
+        const openAt = (p: Vec2) => {
+          const u = input.under?.(p[0], p[1]);
+          if (u === 'road' || u === 'water' || input.surveyed?.(p[0], p[1])) return true;
+          return !!input.bedLand && input.bedLand(p[0], p[1]) - input.height(p[0], p[1]) > 0.4;
+        };
+        const openSlab = decked(i) || openAt(pts[i]) || openAt(sl) || openAt(sr);
+        // A side with an under-rail wall before it is that wall's to close, not the slab's.
+        const open = [sl, sr].filter(p => !input.beforeWall?.(p[0], p[1])), sb = openSlab ? st - S.slabDepth : Math.min(st - S.slabDepth, ...open.map(p => input.height(p[0], p[1]))) - 0.2;
         if (open.length < 2) onStreetSide.add(i);
         slabIdx.push([
           v(slab, sl[0], sl[1], st, 0, vv, RAIL_COLOURS.slab), v(slab, sl[0], sl[1], sb, 0, vv, RAIL_COLOURS.foot),
