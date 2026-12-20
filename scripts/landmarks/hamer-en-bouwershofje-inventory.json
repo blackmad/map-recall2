@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "id": "hamer-en-bouwershofje",
+  "pand": "0363100012168505",
+  "brief": "scripts/landmarks/hamer-en-bouwershofje-brief.md",
+  "signature": [
+    "west-central-stepped-gable",
+    "west-outer-stepped-gables",
+    "west-alliance-gable-stone",
+    "west-name-date-plaque",
+    "west-entrance-door",
+    "west-hoist-hood",
+    "west-cream-eaves-cornice",
+    "west-dormers-and-chimneys",
+    "east-twin-stepped-gables-facade"
+  ],
+  "walls": [
+    {
+      "tag": "w01-292",
+      "bearing": 292,
+      "lengthM": 30.04,
+      "centre": [4.8768435, 52.374685],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-17_08-04-10_02128",
+      "capturedAt": "2025-06-17",
+      "checked": true,
+      "items": [
+        {
+          "id": "west-central-stepped-gable",
+          "kind": "other",
+          "what": "Central projecting 5-step brick trapgevel risalit with stone step coping slabs and recessed pointed-arch spaarveld framing the 3-storey central axis",
+          "where": "centre bay 5 of Marnixstraat front (u = -2.10..+2.10 m, y = 0..14.65 m)",
+          "approxSizeM": [4.2, 14.65],
+          "seenIn": "recording_2025-06-17_08-04-10_02128",
+          "plan": "modelled"
+        },
+        {
+          "id": "west-outer-stepped-gables",
+          "kind": "other",
+          "what": "Pair of symmetric outer projecting 3-step brick trapgevel risalits at the N and S ends with stone coping slabs and recessed pointed-arch spaarvelden",
+          "where": "outer bays 1 and 9 of Marnixstraat front (u = -15.02..-12.02 and +12.02..+15.02 m, y = 0..11.95 m)",
+          "approxSizeM": [3.0, 11.95],
+          "seenIn": "recording_2025-06-17_08-04-10_02128",
+          "plan": "modelled"
+        },
+        {
+          "id": "west-entrance-door",
+          "kind": "other",
+          "what": "Central recessed dark timber panelled entrance door with crisp white frame, transom bar, glazed bovenlicht, and segmental brick relieving arch",
+          "where": "ground floor of centre bay 5 (u = 0 m, y = 0.06..3.12 m)",
+          "approxSizeM": [1.24, 3.12],
+          "seenIn": "recording_2025-06-17_08-04-10_02128",
+          "plan": "modelled"
+        },
+        {
+          "id": "west-alliance-gable-stone",
+          "kind": "gable-stone",
+          "what": "Historic alliance coat-of-arms gable stone (alliantiewapen of the former 1634 Brouwershuisjes in the Wijdesteeg) with twin dark shields on cream stone panel",
+          "where": "recessed spandrel above Marnixstraat entrance door (u = 0 m, y = 3.40..4.18 m)",
+          "approxSizeM": [1.02, 0.78],
+          "seenIn": "recording_2025-06-17_08-04-10_02128",
+          "plan": "modelled"
+        },
+        {
+          "id": "west-name-date-plaque",
+          "kind": "gable-stone",
+          "what": "Second recessed stone gable plaque bearing the complex name and founding year (Hamer en Bouwershofje 1877)",
+          "where": "recessed spandrel between 1st-floor and attic windows of centre bay 5 (u = 0 m, y = 6.72..7.14 m)",
+          "approxSizeM": [1.06, 0.42],
+          "seenIn": "recording_2025-06-17_08-04-10_02128",
+          "plan": "modelled"
+        },
+        {
+          "id": "west-center-window-railing",
+          "kind": "balcony-ironwork",
+          "what": "Low vertical-bar balustrade railing across the lower third of the central first-floor window",
+          "where": "lower part of 1st-floor window in centre bay 5 (u = 0 m, y = 4.38..5.05 m)",
+          "approxSizeM": [1.10, 0.68],
+          "seenIn": "recording_2025-06-17_08-04-10_02128",
+          "plan": "modelled"
+        },
+        {
+          "id": "west-hoist-hood",
+          "kind": "other",
+          "what": "Projecting hoist beam bracket with cream-white angled protective hood and pulley hook centred in the pointed-arch tympanum",
+          "where": "central gable tympanum above attic window (u = 0 m, y = 9.94..10.68 m)",
+          "approxSizeM": [0.56, 0.74],
+          "seenIn": "recording_2025-06-17_08-04-10_02128",
+          "plan": "modelled"
+        },
+        {
+          "id": "west-cream-eaves-cornice",
+          "kind": "other",
+          "what": "Continuous cream-white profiled wooden box eaves cornice (gootlijst) spanning both 3-bay recessed wings, with dark vertical rainwater downpipes tucked against the outer risalits",
+          "where": "eaves of N and S recessed 3-bay wings (y = 7.62..8.24 m)",
+          "approxSizeM": [19.8, 0.62],
+          "seenIn": "recording_2025-06-17_08-04-10_02128",
+          "plan": "modelled"
+        },
+        {
+          "id": "west-brick-tooth-courses-and-anchors",
+          "kind": "other",
+          "what": "Continuous horizontal brick muizentand (dogtooth) band under 1st-floor sills, dentil lintel bands (tandlijsten), segmental/elliptical relieving arches, and 8 wrought-iron vertical wall anchors (muurankers) between wing bays",
+          "where": "across both recessed 3-bay wings on ground and 1st floors (y = 3.40..7.15 m)",
+          "approxSizeM": [30.0, 0.20],
+          "seenIn": "recording_2025-06-17_08-04-10_02128",
+          "plan": "modelled"
+        },
+        {
+          "id": "west-dormers-and-chimneys",
+          "kind": "other",
+          "what": "2 cream-cheeked gabled/hipped roof dormers (dakvensters) centred over each wing, 4 flush roof skylights (tuimelramen) flanking the dormers, and 4 corbelled brick chimneys along the slate-grey pantile saddle roof ridge",
+          "where": "West roof slope and main roof ridge (y = 8.38..14.86 m)",
+          "approxSizeM": [30.0, 6.5],
+          "seenIn": "b_20241217_0841_Track12_Sphere_00085",
+          "plan": "modelled"
+        }
+      ]
+    },
+    {
+      "tag": "w02-112",
+      "bearing": 112,
+      "lengthM": 30.04,
+      "centre": [4.877012, 52.374645],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-03_08-35-58_00125",
+      "capturedAt": "2025-07-03",
+      "checked": true,
+      "items": [
+        {
+          "id": "east-twin-stepped-gables-facade",
+          "kind": "other",
+          "what": "Identical symmetric 9-bay Lijnbaansgracht / Westerkade 21 elevation with taller central 5-step trapgevel, two outer 3-step trapgevels, recessed pointed-arch spaarvelden, ground-floor central 6-pane window (in place of Marnixstraat door), pointed niche with small stone tablet above attic window, cream-white eaves cornice, brick tooth bands, 8 wrought-iron wall anchors, 2 roof dormers, and 4 flush skylights",
+          "where": "full East Lijnbaansgracht elevation (u = -15.02..+15.02 m, y = 0..14.65 m)",
+          "approxSizeM": [30.04, 14.65],
+          "seenIn": "b_20241216_0911_Track06_Sphere_00002",
+          "plan": "modelled"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas (w01-292 2025-06-17, w01-292 2024-12-17, w02-112 2025-07-03, w02-112 2024-12-16)",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "Gemeente Amsterdam Monumentenregister 204043 (Hamer en Brouwershof, Marnixstraat 281)",
+      "url": "https://api.data.amsterdam.nl/v1/monumenten/monumenten/4a08e074-f09e-48ab-9e4e-d46ed36e6f9d?_format=json",
+      "licence": "CC0"
+    },
+    {
+      "name": "3DBAG LoD2.2 pand NL.IMBAG.Pand.0363100012168505",
+      "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012168505",
+      "licence": "CC BY 4.0"
+    }
+  ]
+}

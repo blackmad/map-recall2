@@ -804,6 +804,7 @@ import {buildRechthuisWatergraafsmeer} from './rechthuis-watergraafsmeer-builder
 import {buildHerbergZeeburg} from './herberg-zeeburg-builder';
 import {buildZuidelijkVentilatiegebouwIjTunnel} from './zuidelijk-ventilatiegebouw-ij-tunnel-builder';
 import {buildRemiseKoninginneweg} from './remise-koninginneweg-builder';
+import {buildHamerEnBouwershofje} from './hamer-en-bouwershofje-builder';
 import {buildApollohal} from './apollohal-builder';
 import {buildHuisMetDeKabouters} from './huis-met-de-kabouters-builder';
 import {buildStadsbankVanLening} from './stadsbank-van-lening-builder';
@@ -1940,6 +1941,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='herberg-zeeburg')buildHerbergZeeburg(w,d,helpers);
     else if(id==='zuidelijk-ventilatiegebouw-ij-tunnel')buildZuidelijkVentilatiegebouwIjTunnel(w,d,helpers);
     else if(id==='remise-koninginneweg')buildRemiseKoninginneweg(w,d,helpers);
+    else if(id==='hamer-en-bouwershofje')buildHamerEnBouwershofje(w,d,helpers);
     else if(id==='apollohal')buildApollohal(w,d,helpers);
     else if(id==='huis-met-de-kabouters')buildHuisMetDeKabouters(w,d,helpers);
     else if(id==='stadsbank-van-lening')buildStadsbankVanLening(w,d,helpers);

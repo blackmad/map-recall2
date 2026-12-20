@@ -1,0 +1,26 @@
+{
+  "id": "hamer-en-bouwershofje",
+  "countedBy": "counted from Gemeente Amsterdam panoramas recording_2025-06-17_08-04-10_02128, b_20241217_0841_Track12_Sphere_00085 (w01-292 Marnixstraat front), recording_2025-07-03_08-35-58_00125, b_20241216_0911_Track06_Sphere_00002 (w02-112 Westerkade/Lijnbaansgracht front)",
+  "facades": [
+    {
+      "name": "West Front (Marnixstraat 281, w01-292)",
+      "bearing": 292,
+      "photo": "artifacts/landmark-briefs/hamer-en-bouwershofje/w01-292.jpg",
+      "heightM": [0.0, 8.95],
+      "rows": [9, 9, 3],
+      "columns": 9,
+      "symmetric": true,
+      "note": "Symmetric 9-bay brick facade with 3 stepped-gable risalits: ground floor has 8 tall 4-pane sash windows + 1 central recessed entrance door with transom; 1st floor has 9 tall 4-pane sash windows; attic level has 3 aligned 4-pane windows in the 3 stepped-gable risalits (bays 1, 5, 9). Two dormers and four flush skylights sit on the pitched roof above y = 8.95 m."
+    },
+    {
+      "name": "East Front (Westerkade 21 / Lijnbaansgracht, w02-112)",
+      "bearing": 112,
+      "photo": "artifacts/landmark-briefs/hamer-en-bouwershofje/w02-112.jpg",
+      "heightM": [0.0, 8.95],
+      "rows": [9, 9, 3],
+      "columns": 9,
+      "symmetric": true,
+      "note": "Identical symmetric 9-bay brick facade facing Lijnbaansgracht: ground floor has 9 tall sash windows (central bay has a window instead of a door); 1st floor has 9 tall sash windows; attic level has 3 aligned 4-pane windows in the 3 stepped-gable risalits (bays 1, 5, 9)."
+    }
+  ]
+}
