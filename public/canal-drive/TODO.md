@@ -76,12 +76,16 @@ Free for Antigravity:
 12. **Prinseneiland warehouse type** (spout gables, hoist beams, shuttered loading-door bays) as a house type/row,
     not one landmark each. See "Prinseneiland warehouses" below.
 13. **Montessorischool de Eilanden**, Grote Bickersstraat 102: add to `landmark-backlog.json` and model it.
-15. **ON HOLD until the Montessorischool trial (item 13) passes review.** **Next landmark models from the queue**: `public/canal-drive/landmark-backlog.json` (how to pick and build:
+15. **Next landmark models from the queue**: `public/canal-drive/landmark-backlog.json` (how to pick and build:
     `docs/START-HERE-buildings.md`), pending entries first, ordered by ride visibility
     (`scripts/building-recipes/ride-visibility.ts`). Includes the 49 Wikipedia buildings from PR 453; 8 of them are
     "check-pand" (article right, pand wrong): fix the pand before modelling. One model per PR, each with a street frame
     beside its photo. LODs and cell recompiles are the integrator's.
-16. **ON HOLD until the Montessorischool trial (item 13) passes review.** **Low-poly leftovers** on existing models: see "Low-poly landmark upgrade: what is left" (Lane K Kinkerstraat
+    Lesson from the Montessorischool trial (PR 482, passed review): the self-check over-claimed. It reported no guessed
+    walls while its own sheet marked 3, and its "street-level" frames were aerial. Every model PR needs real
+    street-level frames (rider's eye height, in the game) beside the photos, and colour and glass likeness is part
+    of the bar (there: ground-floor glass too dark, red brick too orange).
+16. **Low-poly leftovers** on existing models: see "Low-poly landmark upgrade: what is left" (Lane K Kinkerstraat
     kit fix, "still unlike the photo" list).
 
 ### P2 retail locations (David said go 2026-12-20; plan in "Fresher shop tenants" below)
