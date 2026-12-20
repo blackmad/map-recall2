@@ -12,6 +12,35 @@
 - Registered decks citywide (`--registered`) block 361 crossings: 36 cleared, 247 new. They stay off.
 - Oostertoegang, where Oosterdoksstraat joins: two rows of give-way triangles crossed each other over the through lane. On a one-way
   arm the row (and a stop line) now ends half a lane short of the other road's centre line (`reachLane`, surveyMarkings.ts).
+## The streets let down under bridges, with the bridge records on (2026-12-20)
+
+- #498 (streets under bridges citywide) and #499 (deck ends) each looked right alone. Together 32 of the 208 records failed
+  `check:viaducts`, 31 of them with a dip of 0.15 to 1.47 m in the road under the deck: the floors were cut into the relief after the
+  records' slope (`taperedCapIndex`), and left its ground standing as a hump behind them. Now the floors come first. Only with
+  `dryWayDecks: 'registered'`, which the game does not use yet.
+- `FLOORS_OFF` + the Hederabrug, Nieuwe Leeuwarderweg 2827-4392, Ringweg-Noord 4895-1427 and Van der Madeweg 2717-4506: their
+  deck edges, and the Hederabrug's own road, were worse with the floors.
+- `PASS_NO_EXTEND`: under two paths at the Carrascoplein the street ran on where the record's slope leaves 0.4 to 1.8 m (registered only).
+- Vlaardingenlaan under the A10 and its west slip pass now: off the known-failure list. Ringweg-Oost 4914-289 is under its edge
+  ceiling again (226.7 m², was 247) with #498 in. Its excess was strips of asphalt and grass at the deck's edge, not the cycle path.
+
+## No slot across the road at a highway deck's end (2026-12-20)
+
+- `check:viaducts` failed at 50 registered decks with a step of 0.06 to 0.21 m at the deck's end (4 more are known failures).
+  Cause: #478. `sinkCoveredTop` puts a top with paving on every side 18 cm under the road. A dry way deck's top shows in the gaps
+  between the road's surveyed pieces, so each gap became a slot.
+- The gaps are not in the survey: they are strips of 2 cm to a few decimetres where no street is drawn. `bareBeside` looks for them
+  1 cm outside the edges of the drawn streets. `levelCorners` keeps the triangles of a dry way deck's top that hold one level with
+  the road, and those where this cell draws no street (a neighbour does, and its gaps are not seen). The ones next to them go 3 cm
+  under, the rest 12 cm. The top is cut finer first, never along its outline. No limit moved. A test pins the end at the
+  Ringweg-West (4.84215,52.36595).
+- Tried and dropped: no sink at all, or 2 cm everywhere (565 m² of grey patches citywide against 434 on main); gaps in the survey
+  (most steps stayed); a 5 cm grid over the whole top (70 % longer to build a highway cell).
+- Patches citywide: 444 m² (main 434). Building the nine cells with highway decks: 52.6 s against 47.3 (11 % longer).
+- `TOP_KEPT`: the Coentunnelcircuit's deck (OSM7377715) keeps its top. Its paving lies 14 cm over it, so no grey shows, and the sink
+  let the bank's grass through.
+- `FLOORS_OFF`: `auto-rail-5501-2163` and `auto-rail-service-6385-2701` had a dip of 0.45 and 0.24 m since #472's floors. The floors
+  beside them stand down, as for the other records on that list (only with the registered decks drawn, off in the game).
 
 ## Smoothed roads take the land beside them along (2026-12-20, behind `?levels=1`)
 

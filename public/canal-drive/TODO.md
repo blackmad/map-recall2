@@ -171,6 +171,9 @@ windows. Not started; ground work has the week's budget.
 
 - `node --import tsx scripts/own-ground/check-under-decks.ts --out=<file>`: 100 of 1,643 crossings blocked (18 motorway, 24 street,
   22 cycleway, 36 foot; some ways count under two decks). In 51 only the bridge or the tracks are in the way, in 23 only the ground, in 26 both.
+- Same check with `--registered` (the bridge records on, `dryWayDecks`, off in the game): 339 blocked instead of 101. 14 are freed
+  (three of the Changiweg's five: its deck goes from 3.0 to 6.5 m), about 250 are new (Kattenburgerstraat, Solitudolaan,
+  Europaboulevard, Weesperzijde). Not traced yet, and to be solved before the records go on: `check:viaducts` does not see it.
 - Road decks drawn too low: Changiweg (5; drawn at 3.0 m, its record says about 6.5), Overschiestraat (9, seven of them the A10's own lanes),
   Carrascoplein's bus lanes (5), Saskia van Uijlenburgkade (4), Europaboulevard, Parnassusweg. The road-height model is the real fix.
 - Station decks over footpaths: 4.85706,52.33837 (5), Amstel Julianapassage (3), Duivendrecht Stationsplein (3), 4.95497,52.33012 (3),

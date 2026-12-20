@@ -102,7 +102,7 @@ import { DIP_BLEND_M, DIP_FOOT_REACH_M, DIP_MAX_M, DIP_PAD_M, DIP_STEP_M, emptyD
 import { FLOORS_OFF, fillOnFloor, floorsOffRecords, underRailRelief, type UnderRailFloor } from './underRail.js';
 import { allFloorCaps, capZ, reliefCapIndex, taperedCapIndex, underFloorCap, type FloorCap } from './groundV2Caps.js';
 import { CARRIED_PROBE_M, carriedStretches, claimSpan, cutWaterDeckAt, ROAD_CARRIES, endLiftFor, END_LIFT_CLASSES, END_LIFT_REACH_M, endLiftEdges, registeredDeckAt, REGISTERED_WATER_MAX_M, waterDeckUnder, nearRegistered, registeredDeckProfile, registeredRoadDecks, slicePolyline, type RegisteredDeck } from './registeredDecks.js';
-import { APPROACH_M, trackHoldStation, joinVoidEnds, deckLines, passesUnder, OVER_FLAT_REACH_M, wayEndWindows, WAY_DECK_CLEAR_M, WAY_OPENING_REACH_M, bridgeWayBundles, capDeckSides, deckEdgeSides, setDeckSides, ROAD_EDGE_REACH_MAX_M, roadEdgeSides, joinChains, groupWayDecks, wayDeckCrossing, WAY_DECK_GROUP_M, dryWayDeckProfile, narrowDryDeck, isWayDeckFamily, crossesTrack, runOverEndHoles, wayDeckHighway, wayOpeningDeck, type WayDeckInput } from './wayDecks.js';
+import { APPROACH_M, trackHoldStation, joinVoidEnds, deckLines, passesUnder, PASS_CLEAR_M, PASS_NO_EXTEND, OVER_FLAT_REACH_M, wayEndWindows, WAY_DECK_CLEAR_M, WAY_OPENING_REACH_M, bridgeWayBundles, capDeckSides, deckEdgeSides, setDeckSides, ROAD_EDGE_REACH_MAX_M, roadEdgeSides, joinChains, groupWayDecks, wayDeckCrossing, WAY_DECK_GROUP_M, dryWayDeckProfile, narrowDryDeck, isWayDeckFamily, crossesTrack, runOverEndHoles, wayDeckHighway, wayOpeningDeck, type WayDeckInput } from './wayDecks.js';
 import { RoadIndex } from './roadSurfaces.js';
 import { DRY_EDGE_M, edgesBox, holeCarry, holeCrossStations, surveyDeckCaps, surveyDeckEdges, surveyDeckEdgesSteps, taperDeckEdges } from './bridgeGaps.js';
 import { landedPlatformRings } from './landedPlatforms.js';
@@ -631,13 +631,16 @@ export class GroundStore {
     const toRd = (x: number, y: number): [number, number] => { const p = lngLatToRd(fromLocal(x, y)); return [p.x, p.y]; };
     const { map } = fitLocalToRd(toRd, 0, 0, 9000);
     this.surface = new GroundSurface(this.field, map, relief.sceneDatumNAP);
+    const datumNAP = relief.sceneDatumNAP;
+    type Relief = (x: number, y: number) => number;
+    let taper: ((relief: Relief) => Relief) | undefined, untapered: Relief | undefined;
     // The register's floor caps (lane viaduct-decks-20261217): the relief itself, so every reader (decks, streets, rails,
     // the land grid) stands on the capped field. Off by default: the relief is the published extract's, untouched.
     if (this.floorCapsOn && this.options.crossings !== false) { this.floorCapList = allFloorCaps(this.drawnRecords, p => toLocal(p[0], p[1]), relief.sceneDatumNAP); if (this.options.levels === true) { if (this.options.levelsHold === true) this.floorCapList = this.floorCapList.map(c => (c.grad ? { ...c, held: true as const } : c)); { const model = this.modelCaps(relief.sceneDatumNAP, this.floorCapList), ids = new Set(this.floorCapList.map(c => c.id)), onRecord = model.filter(c => ids.has(c.id)); this.floorCapList = [...onRecord, ...this.floorCapList, ...model.filter(c => !ids.has(c.id))]; } } const raw = this.surface.relief, capped = reliefCapIndex(raw, this.floorCapList);
       // The taper (registered decks): the surfaces stand on the tapered relief; the tunnel and street-dip planners keep
       // reading the plain caps (their walls and dips are judged as before: the taper's slope beside an A10 carriageway
       // read as a cut's wall, Overschiestraat 7381785).
-      if (this.registeredOn && this.options.capTaper !== false) { this.surface.relief = taperedCapIndex(raw, this.floorCapList, undefined, undefined, this.options.capAcross !== false); this.plannerRelief = capped; } else this.surface.relief = capped; }
+      if (this.registeredOn && this.options.capTaper !== false) { taper = relief => taperedCapIndex(relief, this.floorCapList, undefined, undefined, this.options.capAcross !== false); untapered = raw; this.surface.relief = taper(raw); this.plannerRelief = capped; } else this.surface.relief = capped; }
     // Streets under a rail bridge on their own level, not on AHN's climb to the embankment (underRail.ts).
     // The tunnel and street-dip planners keep reading AHN's own (street-dips-v1 was planned on it).
     if (this.options.underRail !== false) {
@@ -646,7 +649,10 @@ export class GroundStore {
         this.underRailFloors = floorsOffRecords(zones(this.drawnRecords.filter(r => FLOORS_OFF.has(r.id))), undefined, this.options.levels === true ? zones(this.records.filter(r => r.game?.levelsOff)) : []);
       }
       this.plannerRelief ??= this.surface.relief;
-      const unfloored = this.surface.relief, floored = underRailRelief(unfloored, relief.sceneDatumNAP, this.underRailFloors);
+      const unfloored = this.surface.relief, floor = (relief: Relief) => underRailRelief(relief, datumNAP, this.underRailFloors);
+      // The floors first, then the records' taper over them: it starts from the relief at its region's edge, and a street let
+      // down there afterwards left the taper's own ground standing as a hump behind it (32 records in check:viaducts, 2026-12-20).
+      const floored = taper && untapered ? taper(floor(untapered)) : floor(unfloored);
       this.surface.relief = floored;
       if (floored !== unfloored) this.surface.floorDrop = (x, y) => unfloored(x, y) - floored(x, y);
     }
@@ -1377,7 +1383,7 @@ export class GroundStore {
         // `under` after surveyDeckEdges and joinVoidEnds so widened edges and joined void ends are included (station RAI,
         // Ringweg-West/Oost, Klimopbrug, Sloterdijk, Johan van Hasseltweg).
         if (dry.has(profile) && !profile.registered) {
-          const under = passesUnder(profile, this.deckGround, (x, y) => idx.onDeck(x, y) && idx.onGround(x, y), deckLines(profile).flatMap(l => holeCrossStations(l, passCrossersIn(profile.bbox))));
+          const under = passesUnder(profile, this.deckGround, (x, y) => idx.onDeck(x, y) && idx.onGround(x, y), deckLines(profile).flatMap(l => holeCrossStations(l, passCrossersIn(profile.bbox))), this.registeredOn && PASS_NO_EXTEND.has(profile.id) ? PASS_CLEAR_M : undefined);
           if (under.length) profile.under = [...(profile.under ?? []), ...under].sort((a, b) => a[0] - b[0]);
         }
         // wayEnds: hole windows where a street crosses under the deck's way-end stretches (wayDecks.ts wayEndWindows).
