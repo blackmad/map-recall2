@@ -119,6 +119,8 @@ export const GROUND_TRIALS = [
   'stopIslands',
   /** Lane street-leftovers-20261211 round 2: a short dip in the relief under a street (a culvert AHN filtered like a deck) filled with the line between its rims (streetDips.ts, feedback 6aefafbb Cornelis Lelylaan by BRU0386). Read by the store (its surface), not the cell. */
   'streetDips',
+  /** Lane ground-patchiness-20261220 (TODO P0 #6): settle lower ground layers under higher cover (levels/settle.ts settleLayers), smooth drape normals from the relief gradient (gradientNormals), and tone open-ground meadows away from courtyard grey-green (groundLook.ts MEADOW_TONE) independently of ?levels=1. Default off (`?groundSettle=1`). */
+  'groundSettle',
 ] as const;
 export type GroundTrial = (typeof GROUND_TRIALS)[number];
 export type GroundTrialFlags = Partial<Record<GroundTrial, boolean>>;

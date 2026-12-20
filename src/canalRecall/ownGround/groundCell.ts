@@ -1167,8 +1167,10 @@ export function buildCell(input: CellInput): BuiltCell {
     if (input.tjSeal && !tracing && SEALED_LAYERS.has(layer)) m = sealTJunctions(m);
     built[layer] = m;
   }
-  // The slope field of the level model's ground: the paving off the banks (levels/slopePaving.ts) and the normals below.
-  const slope = input.settle && !tracing ? slopeField(surface.ground) : null;
+  // The slope field of the level model's ground (and the standalone ?groundSettle=1 trial): paving off banks (levels only),
+  // layer settling, and continuous relief-gradient normals below.
+  const settleGround = !!input.settle || trialOn(input.trials, 'groundSettle');
+  const slope = settleGround && !tracing ? slopeField(surface.ground) : null;
   // Under a deck: more than half way from the ground up to it is the deck's own drawing, the rest lies under it (levels/underDeckLand.ts).
   const wholeLand = built.land, lowUnderDeck = (x: number, y: number, z: number) => !(surface.deckWeight(x, y) > 0) || z < (surface.height(x, y) + surface.ground(x, y)) / 2;
   const noted = (x: number, y: number) => underDeckQuads.has(x, y);
@@ -1179,10 +1181,10 @@ export function buildCell(input: CellInput): BuiltCell {
   // The pieces a street only partly covers come back under its edge, or the sky shows along it (underDeckSeal.ts).
   if (underDeckQuads.size > 0) sealUnderDeck(built, wholeLand, noted, lowUnderDeck);
   if (sealDecks && !tracing && lod === 0) runOn(built, ways, inCell, noted, lowUnderDeck);
-  if (slope && lod === 0 && !input.bakedSurface) paveOffBanks(built, slope, ways.map(w => w.points));
+  if (input.settle && slope && lod === 0 && !input.bakedSurface) paveOffBanks(built, slope, ways.map(w => w.points));
   // Open ground settled under the surfaces over it (levels/settle.ts), before the skirts so they close what it opens.
   // Not with tracing (the per-triangle sources follow the unsplit lists), nor on a baked surface (one partition already).
-  if (input.settle && lod === 0 && !tracing && !input.bakedSurface) settleLayers(built, rect);
+  if (settleGround && lod === 0 && !tracing && !input.bakedSurface) settleLayers(built, rect);
   // Green beds in the paving come up level with it (greenBeds.ts), before the skirts so they close what is left; near cells only (12 cm is not seen from afar).
   const bedsFrom = input.greenBeds !== false && lod === 0 && !touch && !input.bakedSurface ? raiseGreenBeds(built, rect).from : null;
   const restBy = new Map<GroundLayer, SeamEdge[]>();
@@ -1197,7 +1199,7 @@ export function buildCell(input: CellInput): BuiltCell {
     for (const e of seamTears(built).list) if (V2_SURFACE_LAYERS.has(e.layer)) (skirtsBy.get(e.layer) ?? skirtsBy.set(e.layer, []).get(e.layer)!).push(e);
     for (const [layer, list] of skirtsBy) { built[layer] = skirtSeams(built[layer]!, list); seamSkirts += list.length; }
     // Settled ground and lifted beds: a second pass closes what the first one's own ends left (the splits under a cover meet unsplit edges).
-    if ((input.settle && !tracing) || bedsFrom?.size) {
+    if ((settleGround && !tracing) || bedsFrom?.size) {
       for (const e of seamTears(built).list) if (V2_SURFACE_LAYERS.has(e.layer)) (restBy.get(e.layer) ?? restBy.set(e.layer, []).get(e.layer)!).push(e);
       for (const [layer, list] of restBy) { built[layer] = skirtSeams(built[layer]!, list); seamSkirts += list.length; }
     }
