@@ -89,11 +89,13 @@ function wallBox(
 
 function worldCyl(
   b: BuildingTools, x: number, z: number, y0: number, y1: number,
-  rBot: number, rTop: number, segs: number, colour: string,
+  rBot: number, rTop: number, segs: number, colour: string, rotY = 0,
 ) {
   const h = y1 - y0;
   if (h <= 1e-4) return;
-  const g = new T.CylinderGeometry(rTop, rBot, h, segs).translate(x, y0 + h / 2, z);
+  const g = new T.CylinderGeometry(rTop, rBot, h, segs);
+  if (rotY) g.rotateY(rotY);
+  g.translate(x, y0 + h / 2, z);
   b.add(g, colour);
 }
 
@@ -246,9 +248,9 @@ function addCrossWindowDressings(
     wallBox(b, f, t1 - 0.16, t1 + 0.04, y0 - 0.42, y0 - 0.16, -0.02, 0.13, 'stone');
   }
   if (opts.jambQuoins) {
-    for (let y = y0 + 0.15; y < y1 - 0.25; y += 0.80) {
-      wallBox(b, f, t0 - 0.22, t0 - 0.01, y, y + 0.26, -0.02, 0.095, 'stone');
-      wallBox(b, f, t1 + 0.01, t1 + 0.22, y, y + 0.26, -0.02, 0.095, 'stone');
+    for (let y = y0 + 0.18; y < y1 - 0.30; y += 1.25) {
+      wallBox(b, f, t0 - 0.22, t0 - 0.01, y, y + 0.30, -0.02, 0.095, 'stone');
+      wallBox(b, f, t1 + 0.01, t1 + 0.22, y, y + 0.30, -0.02, 0.095, 'stone');
     }
   }
   if (opts.arch === 'segmental') {
@@ -287,7 +289,7 @@ function addSpeklagen(
   }
 }
 
-function addBracketedCornice(b: BuildingTools, f: WallFrame, yEaves: number, t0 = 0, t1 = f.len, bracketSpacing = 1.35) {
+function addBracketedCornice(b: BuildingTools, f: WallFrame, yEaves: number, t0 = 0, t1 = f.len, bracketSpacing = 1.60) {
   wallBox(b, f, t0, t1, yEaves - 0.80, yEaves - 0.62, -0.02, 0.14, 'stone');
   wallBox(b, f, t0 - 0.04, t1 + 0.04, yEaves - 0.24, yEaves - 0.04, 0.0, 0.44, 'white');
   wallBox(b, f, t0 - 0.02, t1 + 0.02, yEaves - 0.36, yEaves - 0.25, 0.0, 0.29, 'white');
@@ -299,16 +301,16 @@ function addBracketedCornice(b: BuildingTools, f: WallFrame, yEaves: number, t0 
 }
 
 function addCornerQuoins(b: BuildingTools, f: WallFrame, y0: number, y1: number, left: boolean, right: boolean) {
-  for (let y = y0; y < y1 - 0.35; y += 1.05) {
-    if (left) wallBox(b, f, 0.01, 0.38, y, y + 0.32, -0.02, 0.095, 'stone');
-    if (right) wallBox(b, f, f.len - 0.38, f.len - 0.01, y, y + 0.32, -0.02, 0.095, 'stone');
+  for (let y = y0; y < y1 - 0.40; y += 1.45) {
+    if (left) wallBox(b, f, 0.01, 0.38, y, y + 0.36, -0.02, 0.095, 'stone');
+    if (right) wallBox(b, f, f.len - 0.38, f.len - 0.01, y, y + 0.36, -0.02, 0.095, 'stone');
   }
 }
 
 function addSpireDormer(b: BuildingTools, f: WallFrame, tCenter: number, yBase: number, oBase: number, scale = 1.0) {
-  const w = 1.15 * scale, h = 1.25 * scale, d = 1.60 * scale;
-  // Solid dormer body anchored deeply into the roof slope (-d..oBase) with cut-in front window
-  wallBox(b, f, tCenter - w / 2, tCenter + w / 2, yBase - 0.6, yBase + h, oBase - d, oBase - 0.22, 'slate');
+  const w = 1.20 * scale, h = 1.30 * scale, d = 2.05 * scale;
+  // Solid dormer body anchored deeply into the roof slope (-d..oBase-0.22) with cut-in front window proud of slate
+  wallBox(b, f, tCenter - w / 2, tCenter + w / 2, yBase - 0.75, yBase + h, oBase - d, oBase - 0.22, 'slate');
   const subF: WallFrame = {
     origin: [
       f.origin[0] + f.tangent[0] * (tCenter - w / 2) + f.n[0] * oBase,
@@ -316,16 +318,18 @@ function addSpireDormer(b: BuildingTools, f: WallFrame, tCenter: number, yBase: 
     ],
     tangent: f.tangent, n: f.n, len: w, yaw: f.yaw,
   };
-  const hw = holedWall(w, yBase, yBase + h, [{t0: w * 0.16, t1: w * 0.84, y0: yBase + 0.16 * scale, y1: yBase + h - 0.14 * scale, depth: 0.12}]);
+  const hw = holedWall(w, yBase, yBase + h, [{t0: w * 0.16, t1: w * 0.84, y0: yBase + 0.16 * scale, y1: yBase + h - 0.14 * scale, depth: 0.14}]);
   addWallQuads(b, subF, hw.face, 'white');
   for (const r of hw.reveals) addWallQuads(b, subF, r, 'white');
   addWallQuads(b, subF, hw.backs, 'glass');
-  const cx = toWorld(f, tCenter, yBase + h, oBase - d * 0.35);
-  const cone = new T.ConeGeometry(w * 0.72, 1.50 * scale, 4);
+  // Small overhanging white dormer eaves & tall pointed slate spire + stone piron
+  wallBox(b, f, tCenter - w * 0.56, tCenter + w * 0.56, yBase + h - 0.02, yBase + h + 0.10, oBase - 0.24, oBase + 0.12, 'white');
+  const cx = toWorld(f, tCenter, yBase + h + 0.10, oBase - d * 0.28);
+  const cone = new T.ConeGeometry(w * 0.76, 1.70 * scale, 4);
   cone.rotateY(Math.PI / 4 + f.yaw);
-  cone.translate(cx[0], yBase + h + 0.75 * scale, cx[2]);
+  cone.translate(cx[0], yBase + h + 0.10 + 0.85 * scale, cx[2]);
   b.add(cone, 'slate');
-  worldCyl(b, cx[0], cx[2], yBase + h + 1.44 * scale, yBase + h + 2.05 * scale, 0.055 * scale, 0.02 * scale, 5, 'stone');
+  worldCyl(b, cx[0], cx[2], yBase + h + 1.72 * scale, yBase + h + 2.30 * scale, 0.055 * scale, 0.02 * scale, 4, 'stone');
 }
 
 /** Symmetric Neo-Renaissance stepped gable (trapgevel) with zero coplanar overlap & clean attic window reveal. */
@@ -526,8 +530,8 @@ function buildFrontRisalit(b: BuildingTools) {
     const bt = landT0 + 0.65 + (k * (landT1 - landT0 - 1.30)) / 6;
     wallBox(b, f, bt - 0.09, bt + 0.09, landY + 0.19, landY + 0.91, landDepth - 0.22, landDepth - 0.06, 'stone');
   }
-  // Symmetric left & right flights (10 steps each, cleanly stacked with zero overlap)
-  const nSteps = 10, flightLen = 3.00;
+  // Symmetric left & right flights (8 steps each, cleanly stacked with zero overlap)
+  const nSteps = 8, flightLen = 3.00;
   for (const dir of [-1, 1]) {
     const tTop = dir < 0 ? landT0 - 0.01 : landT1 + 0.01;
     const tBot = tTop + dir * flightLen;
@@ -654,60 +658,82 @@ function buildMainRoofAndClockTower(b: BuildingTools) {
   addHippedRoof(b, [p0, p1, p2, p3], EAVES, RIDGE, 5.2, 'slate', 0.70);
   worldPolyCap(b, [[15.96, -4.89], [16.36, -5.14], [10.43, -13.88], [10.00, -13.58]], EAVES - 0.08, 'slate', true);
 
+  // Spire dormers placed cleanly proud of the hipped roof slope (oRoof(y) = -0.70 - (y - 14.75) * 0.732)
   const fSEWing = edgeFrame(10);
-  addSpireDormer(b, fSEWing, 3.0, 15.2, -1.15, 0.95);
-  addSpireDormer(b, fSEWing, 4.7, 17.4, -3.10, 0.80);
+  addSpireDormer(b, fSEWing, 3.0, 15.10, -0.78, 0.95);
+  addSpireDormer(b, fSEWing, 4.7, 17.50, -2.32, 0.82);
   const fNWWing = edgeFrame(14);
-  addSpireDormer(b, fNWWing, 3.4, 15.2, -1.15, 0.95);
-  addSpireDormer(b, fNWWing, 1.7, 17.4, -3.10, 0.80);
+  addSpireDormer(b, fNWWing, 3.4, 15.10, -0.78, 0.95);
+  addSpireDormer(b, fNWWing, 1.7, 17.50, -2.32, 0.82);
   const fRear = edgeFrame(7);
-  addSpireDormer(b, fRear, 2.2, 15.2, -1.15, 0.90);
-  addSpireDormer(b, fRear, 5.2, 17.6, -3.10, 0.78);
-  addSpireDormer(b, fRear, 8.2, 15.2, -1.15, 0.90);
+  addSpireDormer(b, fRear, 2.2, 15.10, -0.78, 0.90);
+  addSpireDormer(b, fRear, 5.2, 17.60, -2.38, 0.80);
+  addSpireDormer(b, fRear, 8.2, 15.10, -0.78, 0.90);
 
   // === MULTI-TIER OCTAGONAL NEO-RENAISSANCE CLOCK TOWER / BELFRY ===
+  // Aligned to frontYaw + pi/8 so the 4 cardinal flat octagon facets face NE, SE, SW, NW (perpendicular to Amsteldijk front!)
   const tx = 8.30, tz = -5.50;
-  worldCyl(b, tx, tz, 20.2, 24.08, 2.15, 2.00, 8, 'slate');
-  worldCyl(b, tx, tz, 24.04, 24.40, 2.10, 2.55, 8, 'white');
-  worldCyl(b, tx, tz, 24.36, 24.60, 2.55, 2.55, 8, 'stone');
-  for (let i = 0; i < 12; i++) {
-    const ang = (i * Math.PI * 2) / 12;
-    worldCyl(b, tx + Math.cos(ang) * 2.30, tz + Math.sin(ang) * 2.30, 24.56, 25.35, 0.09, 0.09, 5, 'white');
-  }
-  worldCyl(b, tx, tz, 25.32, 25.48, 2.44, 2.44, 8, 'white');
-  worldCyl(b, tx, tz, 24.56, 28.58, 1.72, 1.66, 8, 'white');
-  for (let i = 0; i < 8; i++) {
-    const ang = (i * Math.PI * 2) / 8 + Math.PI / 8;
-    worldCyl(b, tx + Math.cos(ang) * 1.78, tz + Math.sin(ang) * 1.78, 25.44, 28.58, 0.11, 0.10, 5, 'stone');
-  }
   const frontYaw = Math.atan2(0.83, -0.55);
+  const octRot = frontYaw + Math.PI / 8;
+  worldCyl(b, tx, tz, 20.2, 24.08, 2.15, 2.00, 8, 'slate', octRot);
+  worldCyl(b, tx, tz, 24.04, 24.40, 2.10, 2.55, 8, 'white', octRot);
+  worldCyl(b, tx, tz, 24.36, 24.60, 2.55, 2.55, 8, 'stone', octRot);
+  for (let i = 0; i < 8; i++) {
+    const ang = octRot + (i * Math.PI * 2) / 8;
+    worldCyl(b, tx + Math.cos(ang) * 2.28, tz + Math.sin(ang) * 2.28, 24.56, 25.35, 0.10, 0.10, 4, 'white', octRot);
+  }
+  worldCyl(b, tx, tz, 25.32, 25.48, 2.44, 2.44, 8, 'white', octRot);
+  // Octagonal belfry & clock stage (R = 1.70 m -> flat facet apothem = 1.571 m)
+  worldCyl(b, tx, tz, 24.56, 28.58, 1.70, 1.70, 8, 'white', octRot);
+  for (let i = 0; i < 8; i++) {
+    const ang = octRot + (i * Math.PI * 2) / 8;
+    worldCyl(b, tx + Math.cos(ang) * 1.78, tz + Math.sin(ang) * 1.78, 25.44, 28.58, 0.11, 0.10, 4, 'stone', octRot);
+  }
+  // Dark recessed bell-chamber openings on all 8 facets below the clock dials (y = 25.55..26.52 m)
+  for (let i = 0; i < 8; i++) {
+    const ang = frontYaw + (i * Math.PI) / 4;
+    const nx = Math.sin(ang), nz = Math.cos(ang);
+    const bf = makeFrame(
+      [tx + nx * 1.57 - nz * 0.42, tz + nz * 1.57 + nx * 0.42],
+      [tx + nx * 1.57 + nz * 0.42, tz + nz * 1.57 - nx * 0.42],
+    );
+    wallBox(b, bf, 0.10, 0.74, 25.56, 26.48, 0.01, 0.08, 'dark');
+  }
+  // 4 gilded clock bezels + dark dials + golden hands mounted cleanly proud of the 4 cardinal flat facets (apothem 1.57 m)
   for (let k = 0; k < 4; k++) {
     const ang = frontYaw + (k * Math.PI) / 2;
     const nx = Math.sin(ang), nz = Math.cos(ang);
-    const bezel = new T.CylinderGeometry(0.56, 0.56, 0.14, 12);
+    const cf = makeFrame(
+      [tx + nx * 1.57 - nz * 0.6, tz + nz * 1.57 + nx * 0.6],
+      [tx + nx * 1.57 + nz * 0.6, tz + nz * 1.57 - nx * 0.6],
+    );
+    const bezel = new T.CylinderGeometry(0.56, 0.56, 0.12, 10);
     bezel.rotateX(Math.PI / 2);
     bezel.rotateY(ang);
-    bezel.translate(tx + nx * 1.55, 27.15, tz + nz * 1.55);
+    bezel.translate(tx + nx * 1.62, 27.32, tz + nz * 1.62);
     b.add(bezel, 'gold');
-    const dial = new T.CylinderGeometry(0.48, 0.48, 0.10, 12);
+    const dial = new T.CylinderGeometry(0.46, 0.46, 0.08, 10);
     dial.rotateX(Math.PI / 2);
     dial.rotateY(ang);
-    dial.translate(tx + nx * 1.63, 27.15, tz + nz * 1.63);
+    dial.translate(tx + nx * 1.70, 27.32, tz + nz * 1.70);
     b.add(dial, 'dark');
+    // Golden hands (10:10) proud of dial face
+    wallBox(b, cf, 0.56, 0.64, 27.30, 27.68, 0.16, 0.21, 'gold');
+    wallBox(b, cf, 0.62, 0.90, 27.28, 27.36, 0.16, 0.21, 'gold');
   }
-  worldCyl(b, tx, tz, 28.54, 29.06, 1.72, 2.32, 8, 'white');
-  worldCyl(b, tx, tz, 29.02, 29.24, 2.32, 1.85, 8, 'slate');
-  worldCyl(b, tx, tz, 29.20, 30.06, 1.85, 1.30, 8, 'slate');
-  worldCyl(b, tx, tz, 30.02, 30.78, 1.30, 0.92, 8, 'slate');
-  worldCyl(b, tx, tz, 30.74, 30.94, 1.12, 1.12, 8, 'white');
-  worldCyl(b, tx, tz, 30.90, 31.90, 0.58, 0.58, 8, 'dark');
+  worldCyl(b, tx, tz, 28.54, 29.06, 1.72, 2.32, 8, 'white', octRot);
+  worldCyl(b, tx, tz, 29.02, 29.24, 2.32, 1.85, 8, 'slate', octRot);
+  worldCyl(b, tx, tz, 29.20, 30.06, 1.85, 1.30, 8, 'slate', octRot);
+  worldCyl(b, tx, tz, 30.02, 30.78, 1.30, 0.92, 8, 'slate', octRot);
+  worldCyl(b, tx, tz, 30.74, 30.94, 1.12, 1.12, 8, 'white', octRot);
+  worldCyl(b, tx, tz, 30.90, 31.90, 0.58, 0.58, 8, 'dark', octRot);
   for (let i = 0; i < 8; i++) {
-    const ang = (i * Math.PI * 2) / 8;
-    worldCyl(b, tx + Math.cos(ang) * 0.95, tz + Math.sin(ang) * 0.95, 30.90, 31.90, 0.08, 0.08, 5, 'white');
+    const ang = octRot + (i * Math.PI * 2) / 8;
+    worldCyl(b, tx + Math.cos(ang) * 0.95, tz + Math.sin(ang) * 0.95, 30.90, 31.90, 0.08, 0.08, 4, 'white', octRot);
   }
-  worldCyl(b, tx, tz, 31.86, 32.10, 1.16, 0.96, 8, 'white');
-  worldCyl(b, tx, tz, 32.06, 32.76, 0.96, 0.14, 8, 'slate');
-  worldCyl(b, tx, tz, 32.70, 33.50, 0.07, 0.02, 5, 'gold');
+  worldCyl(b, tx, tz, 31.86, 32.10, 1.16, 0.96, 8, 'white', octRot);
+  worldCyl(b, tx, tz, 32.06, 32.76, 0.96, 0.14, 8, 'slate', octRot);
+  worldCyl(b, tx, tz, 32.70, 33.50, 0.07, 0.02, 4, 'gold', octRot);
   const finialOrb = new T.SphereGeometry(0.18, 6, 4).translate(tx, 32.90, tz);
   b.add(finialOrb, 'gold');
 }
@@ -749,9 +775,27 @@ function buildConnectingWing(b: BuildingTools) {
       arch: isBase ? 'none' : o.y0 < 6.0 ? 'segmental' : 'none',
     });
   }
-  addBracketedCornice(b, f17, EAVES, 0, L17, 1.05);
-  addSpireDormer(b, f17, 4.8, 13.9, -1.5, 0.85);
-  addSpireDormer(b, f17, 11.5, 13.9, -1.5, 0.85);
+  addBracketedCornice(b, f17, EAVES, 0, L17, 1.50);
+  addSpireDormer(b, f17, 4.8, 13.75, -0.68, 0.85);
+  addSpireDormer(b, f17, 11.5, 13.75, -0.68, 0.85);
+
+  // Close the SW end wall of the connecting wing (RING[18] -> RING[3], y = 8.95..13.50 m) above the lower glass atrium roof,
+  // with cut-in upper window (clear of the recessed glass clerestory) & stepped brick end parapet (seen in w01-325.jpg)!
+  const fSWEnd = makeFrame(RING[18], RING[3]);
+  const swOps: HoledOpening[] = [
+    {t0: 1.5, t1: 2.8, y0: 9.60, y1: 12.10, depth: 0.24},
+  ];
+  const hwSW = holedWall(fSWEnd.len, 8.95, EAVES, swOps);
+  addWallQuads(b, fSWEnd, hwSW.face, 'brick');
+  for (const r of hwSW.reveals) addWallQuads(b, fSWEnd, r, 'brick');
+  addWallQuads(b, fSWEnd, hwSW.backs, 'glass');
+  addSpeklagen(b, fSWEnd, 0, fSWEnd.len, [9.50, 10.80, 12.20], swOps, 0.20, 0.095, 'stone');
+  for (const o of swOps) addCrossWindowDressings(b, fSWEnd, o.t0, o.t1, o.y0, o.y1, o.depth, {mullions: 1, transomFrac: 0.62});
+  // Stepped brick parapet crown at the SW end of the connecting wing (y = 13.50..15.60 m)
+  wallBox(b, fSWEnd, 0.0, fSWEnd.len, EAVES, EAVES + 0.70, -0.55, 0.0, 'brick');
+  wallBox(b, fSWEnd, 0.0, fSWEnd.len * 0.75, EAVES + 0.71, EAVES + 1.40, -0.55, 0.0, 'brick');
+  wallBox(b, fSWEnd, 0.0, fSWEnd.len * 0.45, EAVES + 1.41, EAVES + 2.10, -0.55, 0.0, 'brick');
+  wallBox(b, fSWEnd, -0.04, fSWEnd.len * 0.45 + 0.04, EAVES + 2.11, EAVES + 2.24, -0.58, 0.12, 'stone');
 
   const f4 = edgeFrame(4);
   const L4 = f4.len;
@@ -784,11 +828,11 @@ function buildConnectingWing(b: BuildingTools) {
 
   // Tall Cylindrical Banded Brick Chimney (w05-146)
   const chimW = toWorld(f4, 6.6, 0, 0.34);
-  worldCyl(b, chimW[0], chimW[2], 3.43, 17.34, 0.60, 0.54, 10, 'brick');
+  worldCyl(b, chimW[0], chimW[2], 3.43, 17.34, 0.60, 0.54, 8, 'brick');
   for (let y = 4.3; y <= 16.3; y += 1.20) {
-    worldCyl(b, chimW[0], chimW[2], y, y + 0.28, 0.65, 0.65, 10, 'stone');
+    worldCyl(b, chimW[0], chimW[2], y, y + 0.28, 0.65, 0.65, 8, 'stone');
   }
-  worldCyl(b, chimW[0], chimW[2], 17.35, 17.65, 0.72, 0.66, 10, 'stone');
+  worldCyl(b, chimW[0], chimW[2], 17.35, 17.65, 0.72, 0.66, 8, 'stone');
 
   const f5 = edgeFrame(5);
   const ops5: HoledOpening[] = [
@@ -964,11 +1008,14 @@ function buildArchiveFacade(
     }
   }
   // Terracotta spandrels & carved stone cartouches recessed neatly between the deep brick piers
+  const isStreetArchive = edgeIdx === 22 || edgeIdx === 0;
   for (const tc of colTs) {
     wallBox(b, f, tc - colW / 2, tc + colW / 2, 5.44, 5.81, -0.16, -0.06, 'red');
     wallBox(b, f, tc - colW / 2, tc + colW / 2, 10.59, 11.11, -0.16, -0.06, 'red');
-    wallBox(b, f, tc - colW * 0.26, tc + colW * 0.26, 10.70, 11.00, -0.05, 0.06, 'stone');
-    wallBox(b, f, tc - colW / 2 - 0.02, tc + colW / 2 + 0.02, 12.88, 13.22, 0.0, 0.10, 'red');
+    if (isStreetArchive) {
+      wallBox(b, f, tc - colW * 0.26, tc + colW * 0.26, 10.70, 11.00, -0.05, 0.06, 'stone');
+      wallBox(b, f, tc - colW / 2 - 0.02, tc + colW / 2 + 0.02, 12.88, 13.22, 0.0, 0.10, 'red');
+    }
   }
 
   addBracketedCornice(b, f, EAVES, 0, L, 1.05);
@@ -1010,10 +1057,13 @@ function buildShortJogEdges(b: BuildingTools) {
 export function buildRaadhuisNieuwerAmstel(_w: number, _d: number, b: BuildingTools) {
   // === Zone A: Below-ground bluestone foundation skirt (-1.0..0.0 m) ===
   for (let i = 0; i < RING.length; i++) {
+    if (i === 8 || i === 9) continue; // replaced by unified chord RING[8]->RING[10] matching SE main flank
     const f = edgeFrame(i);
     const hw = holedWall(f.len, -1.0, 0.0, []);
     addWallQuads(b, f, hw.face, 'concrete');
   }
+  const fSESkirt = makeFrame(RING[8], RING[10]);
+  addWallQuads(b, fSESkirt, holedWall(fSESkirt.len, -1.0, 0.0, []).face, 'concrete');
   worldPolyCap(b, RING, -1.0, 'concrete', false);
 
   // === Zone B: Main Town Hall (Raadhuis van Nieuwer-Amstel, 1889-1892) ===
@@ -1046,7 +1096,7 @@ export function buildRaadhuisNieuwerAmstel(_w: number, _d: number, b: BuildingTo
     [-22.05, 9.45], [-15.72, 26.25], [-4.63, 21.76], [-11.12, 5.02],
   ], 14.15, 21.40, 4.2, 'slate', 0.70);
   const f1 = edgeFrame(1);
-  addSpireDormer(b, f1, 4.5, 17.5, -3.5, 0.90);
+  addSpireDormer(b, f1, 4.5, 17.40, -2.55, 0.90);
 
   buildShortJogEdges(b);
 }

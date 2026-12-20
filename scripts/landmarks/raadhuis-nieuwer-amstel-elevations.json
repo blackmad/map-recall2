@@ -7,7 +7,7 @@
       "bearing": 56,
       "photo": "artifacts/landmark-briefs/raadhuis-nieuwer-amstel/w04-58.alt.jpg",
       "openings": ["glass"],
-      "rows": [6, 7, 7, 3],
+      "rows": [6, 7, 7, 3, 2],
       "columns": 9,
       "mixedRows": [
         {
