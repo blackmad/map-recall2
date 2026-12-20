@@ -229,17 +229,30 @@ const PAINTERS: Record<GoodsKind, (p: P) => void> = {
     rect(p, 6, 226, W - 12, 4, '#cbb894');
   },
   butcher(p) {
-    // A slagerij: white tiles, a lit refrigerated counter of red meat trays, sausages hanging on a rail behind.
-    room(p, '#eef0ee', '#c9ccca', '250,252,255', 2);
-    for (let y = 22; y < 150; y += 9) rect(p, 0, y, W, 0.8, 'rgba(120,130,130,0.35)');
-    for (let x = 0; x < W; x += 9) rect(p, x, 22, 0.8, 128, 'rgba(120,130,130,0.25)');
-    rect(p, 10, 44, W - 20, 2, '#9a9a96');
-    for (let x = 16; x < W - 10; x += 9) { const l = 22 + p.r() * 16; round(p, x, 46, 5, l, 2.5, pick(p.r, ['#8a2a1e', '#a8442c', '#6e2418', '#c8785a'])); }
-    rect(p, 6, 138, W - 12, 90, '#d9dcdb');
-    rect(p, 10, 142, W - 20, 52, 'rgba(235,245,250,0.8)');
-    for (let x = 14; x < W - 18; x += 22) { rect(p, x, 172, 19, 18, '#f6f6f2'); rect(p, x + 2, 174, 15, 14, pick(p.r, ['#b3262b', '#c84a4a', '#d9707a', '#9a2a22', '#e8a090'])); }
-    for (let x = 14; x < W - 18; x += 22) { rect(p, x, 152, 19, 16, '#f6f6f2'); rect(p, x + 2, 154, 15, 12, pick(p.r, ['#b3262b', '#e3b6a0', '#c84a4a', '#f0d8c0'])); }
-    rect(p, 6, 196, W - 12, 32, '#b9bcbd');
+    // Authentic Dutch slagerij: crisp white glazed tiles with subtle Dutch-burgundy/green frieze, hanging rookworst &
+    // metworst on a stainless rail, gleaming white-and-stainless refrigerated counter with porcelain meat trays & parsley.
+    room(p, '#f4f6f4', '#c4cac8', '255,250,240', 3);
+    for (let y = 20; y < 142; y += 9) rect(p, 0, y, W, 0.8, 'rgba(130,145,142,0.28)');
+    for (let x = 0; x < W; x += 12) rect(p, x, 20, 0.8, 122, 'rgba(130,145,142,0.22)');
+    rect(p, 0, 26, W, 5, '#7c2026');
+    rect(p, 10, 44, W - 20, 2.5, '#9ea4a6');
+    for (let x = 16; x < W - 12; x += 10) {
+      const l = 20 + p.r() * 16;
+      round(p, x, 47, 5.5, l, 2.5, pick(p.r, ['#8c2c20', '#a84a2c', '#74241a', '#c46c44']));
+    }
+    // Gleaming white & stainless refrigerated butcher vitrine
+    rect(p, 4, 134, W - 8, 96, '#eef0ee');
+    rect(p, 4, 134, W - 8, 4, '#b8c0c4');
+    rect(p, 8, 139, W - 16, 54, 'rgba(232,246,252,0.88)');
+    for (const ty of [150, 172]) {
+      for (let x = 12; x < W - 18; x += 22) {
+        rect(p, x, ty, 19, 17, '#ffffff');
+        round(p, x + 2, ty + 2.5, 15, 11, 2, pick(p.r, ['#b3282c', '#cc5450', '#9a2824', '#d97a70', '#c46840']));
+        oval(p, x + 15, ty + 13, 2.5, 2, '#3a8438'); // fresh parsley garnish
+      }
+    }
+    rect(p, 4, 195, W - 8, 28, '#e2e6e4');
+    rect(p, 4, 218, W - 8, 10, '#7c2026');
   },
   cheese(p) {
     // A kaaswinkel: wooden shelves stacked with wheels (yellow, orange, red and black wax), cut wedges in front.
@@ -285,13 +298,26 @@ const PAINTERS: Record<GoodsKind, (p: P) => void> = {
     }
   },
   books(p) {
-    // A bookshop: floor-to-ceiling shelves of spines, a table of face-out books at the glass.
-    room(p, '#5a3a22', '#3a2616', '255,226,180', 3);
-    shelves(p, [52, 88, 124, 160], '#4a2e18');
-    const spines = ['#7a1f2b', '#1c3a5e', '#d6c7a1', '#2a6f6f', '#c9a227', '#3a3a3a', '#8a3b12', '#e8e2d2', '#4b2c5e', '#b8442c', '#f0ead8'];
-    for (const y of [52, 88, 124, 160]) for (let x = 2; x < W - 3;) { const w = 3 + p.r() * 4, h = 22 + p.r() * 10; rect(p, x, y - h, w, h, pick(p.r, spines)); x += w + 0.5; if (p.r() < 0.06) x += 8; }
-    rect(p, 6, 188, W - 12, 6, '#6a4528'); rect(p, 12, 194, 6, 36, '#4a2e18'); rect(p, W - 18, 194, 6, 36, '#4a2e18');
-    for (let x = 10; x < W - 20; x += 23) { round(p, x, 168, 20, 20, 1, pick(p.r, ['#e8e2d2', '#c9a227', '#1c3a5e', '#b8442c', '#f4efe2', '#2a6f6f'])); rect(p, x + 3, 172, 14, 3, 'rgba(0,0,0,0.4)'); }
+    // Authentic Dutch boekhandel: bright warm-cream plaster walls, pale oak & painted grachtengroen bookcases,
+    // well-proportioned window book table with face-out covers — zero dark Western-saloon wood cave.
+    room(p, '#f0eadc', '#9c805e', '255,240,204', 3);
+    rect(p, 0, 22, 4, 142, '#223a30'); rect(p, W - 4, 22, 4, 142, '#223a30');
+    shelves(p, [54, 90, 126, 162], '#c4a276');
+    const spines = ['#8a2430', '#1e4268', '#d6c69e', '#265c52', '#d4a438', '#343a40', '#a44828', '#ebe4d2', '#4c3264', '#c45434', '#2c5840'];
+    for (const y of [54, 90, 126, 162]) for (let x = 5; x < W - 5;) {
+      const w = 3.5 + p.r() * 4, h = 21 + p.r() * 10;
+      rect(p, x, y - h, w, h, pick(p.r, spines));
+      rect(p, x, y - h + 3, w, 1.5, 'rgba(255,255,255,0.22)');
+      x += w + 0.6;
+      if (p.r() < 0.07) x += 7;
+    }
+    // Natural oak display table at the window with face-out literature & art books
+    rect(p, 8, 188, W - 16, 6, '#c8a678'); rect(p, 14, 194, 5, 36, '#223a30'); rect(p, W - 19, 194, 5, 36, '#223a30');
+    for (let x = 12; x < W - 22; x += 23) {
+      round(p, x, 166, 19, 22, 1.5, pick(p.r, ['#f4efe2', '#d4a438', '#1e4268', '#b83c30', '#265c52', '#ebe2ce']));
+      rect(p, x + 3, 171, 13, 3, 'rgba(20,24,28,0.45)');
+      rect(p, x + 3, 177, 9, 2, 'rgba(20,24,28,0.25)');
+    }
   },
   phones(p) {
     // A telefoonwinkel: a pegboard wall of phone cases and cables, a lit counter.
@@ -466,24 +492,32 @@ const PAINTERS: Record<GoodsKind, (p: P) => void> = {
     giftBox(102, 172, 14, 16, '#d86a28');
   },
   deli(p) {
-    // A deli / chocolatier counter: chalkboard menu, warm pendant glow, jars with brass lids, marble-topped glass vitrine.
-    room(p, '#e9e2d4', '#8a7a62', '255,236,200', 3);
-    rect(p, 10, 26, 58, 52, '#242624');
-    rect(p, 8, 24, 62, 2, '#5a3a22'); rect(p, 8, 78, 62, 2, '#5a3a22');
-    for (let y = 34; y < 74; y += 6) rect(p, 16, y, 26 + p.r() * 20, 2, '#ebe5d5');
-    shelves(p, [72, 108], '#6a4a2a', 76, W - 4);
-    for (const y of [72, 108]) for (let x = 80; x < W - 10; x += 11) {
-      round(p, x, y - 16, 9, 16, 2, pick(p.r, ['#b8462a', '#d8a62e', '#5a7a3a', '#ebe5d5', '#6e3418']));
-      rect(p, x, y - 18, 9, 2.5, '#d4a848');
+    // Authentic Dutch delicatessenzaak: warm cream plaster, olive-green chalkboard, oak & brass shelves of olive-oil
+    // bottles & preserve jars, marble-topped vitrine with Gouda cheese wedges, olive bowls & charcuterie.
+    room(p, '#f2ece0', '#8c7252', '255,238,200', 3);
+    rect(p, 10, 24, 54, 48, '#243428');
+    rect(p, 8, 22, 58, 2, '#c89e44'); rect(p, 8, 72, 58, 2, '#c89e44');
+    for (let y = 31; y < 68; y += 6) rect(p, 15, y, 24 + p.r() * 20, 2, '#f2ece0');
+    shelves(p, [68, 106], '#b48a58', 72, W - 4);
+    for (const y of [68, 106]) for (let x = 76; x < W - 10; x += 12) {
+      if (p.r() < 0.4) {
+        bottle(p, x + 4, y, 24, pick(p.r, ['#2e5e32', '#b87e28', '#466838']), '#f4eee0');
+      } else {
+        round(p, x, y - 16, 9, 16, 2, pick(p.r, ['#c4482a', '#dfa62e', '#527a34', '#f0eadc', '#7a2c20']));
+        rect(p, x, y - 18, 9, 2.5, '#dca840');
+      }
     }
-    glow(p, W * 0.5, 134, 56, '255,220,160', 0.32);
-    rect(p, 6, 138, W - 12, 92, '#cfc6b4');
-    rect(p, 4, 188, W - 8, 42, '#5e6456'); rect(p, 4, 186, W - 8, 4, '#f0eadc');
-    rect(p, 10, 142, W - 20, 44, 'rgba(250,246,236,0.88)');
-    for (const y of [162, 184]) for (let x = 14; x < W - 16; x += 22) {
-      round(p, x, y - 11, 17, 11, 2, pick(p.r, ['#e6c078', '#c6843c', '#f2e0c4', '#5a7a3a', '#6a341a', '#f6efe0']));
-      rect(p, x + 1, y - 11, 15, 2.5, pick(p.r, ['#f6f2ea', '#b8282c', '#74a238', '#d4a848']));
+    glow(p, W * 0.5, 134, 56, '255,224,168', 0.34);
+    rect(p, 4, 186, W - 8, 44, '#364a38'); rect(p, 4, 182, W - 8, 5, '#f4efe4');
+    rect(p, 8, 138, W - 16, 44, 'rgba(248,246,238,0.88)');
+    // Cheese wheels, golden wedges & olive bowls inside the marble vitrine
+    for (let x = 14; x < W - 54; x += 24) {
+      oval(p, x + 9, 174, 9, 4, '#f6f2ea');
+      oval(p, x + 9, 172, 7.5, 3, pick(p.r, ['#527a34', '#c4482a', '#2e3828', '#d88c30']));
+      round(p, x + 1, 150, 17, 11, 2, pick(p.r, ['#ecc238', '#c8843c', '#a8342c', '#f4e4c4']));
     }
+    oval(p, W - 30, 172, 15, 6, '#f0c238');
+    poly(p, [[W - 40, 164], [W - 18, 164], [W - 22, 152]], '#f8de68');
   },
   bowls(p) {
     // A salad bar (SLA): white and pale wood, green bowls on the counter, plants on shelves.
@@ -542,10 +576,19 @@ const PAINTERS: Record<GoodsKind, (p: P) => void> = {
       for (let x = 4; x < W - 20; x += 24) { rect(p, x, y, 21, 30, 'rgba(220,232,236,0.75)'); rect(p, x + 2, y + 10, 17, 19, pick(p.r, nuts)); for (let k = 0; k < 5; k++) oval(p, x + 4 + p.r() * 13, y + 12 + p.r() * 14, 1.6, 1.2, 'rgba(255,240,200,0.45)'); } }
   },
   liquor(p) {
-    // Gall & Gall / a slijterij: dark wood shelves of bottles, labels catching the light.
-    room(p, '#3a2a22', '#241a14', '255,224,170', 3);
-    shelves(p, [70, 116, 162, 208], '#5a3e2a');
-    for (const y of [70, 116, 162, 208]) for (let x = 6; x < W - 6; x += 10 + p.r() * 2) bottle(p, x, y, 32 + p.r() * 8, pick(p.r, ['#2f5a2a', '#6a3a1a', '#e8e0c0', '#3a1a12', '#a8642a', '#1f3a5a', '#c8b07a']), pick(p.r, ['#f4efe2', '#e8d090', '#c8262d', '#1d1d1b', '#ffffff']));
+    // Authentic Dutch wijnhandel (Chabrol, Grapedistrict, Gall & Gall): bright limestone plaster walls,
+    // slim architectural slate/birch wine racks with warm backlit shelves, neat tasting counter in front.
+    room(p, '#ece6da', '#968268', '255,240,204', 3);
+    shelves(p, [64, 108, 152], '#2c3632');
+    for (const y of [64, 108, 152]) {
+      rect(p, 4, y - 34, W - 8, 1.5, 'rgba(255,244,210,0.55)');
+      for (let x = 10; x < W - 8; x += 12 + p.r() * 3) {
+        bottle(p, x, y, 28 + p.r() * 6, pick(p.r, ['#1f4e28', '#5c1820', '#2d5e38', '#d4a448', '#243038']), pick(p.r, ['#f6f0e2', '#f4d428', '#ffffff', '#e8dcc4']));
+      }
+    }
+    // Sleek limestone & slate tasting table at the window
+    rect(p, 12, 186, W - 24, 44, '#2c3832'); rect(p, 10, 182, W - 20, 5, '#f4efe4');
+    for (let x = 28; x < W - 24; x += 28) bottle(p, x, 182, 26, pick(p.r, ['#1f4e28', '#5c1820', '#2d5e38']), '#f6f0e2');
   },
   hair(p) {
     // A kapper/barber: mirrors over a counter, salon chairs, a pendant light row.

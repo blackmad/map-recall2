@@ -392,29 +392,62 @@ export function interiorPart4(c: InteriorCtx): boolean {
       sph(0.048, x, z0 + 0.73, -0.6, boxes[i % 3]).scale.set(1.1, 0.7, 1.0);
     }
   } else if (tpl === 'deli') {
-    addPendants([-hw * 0.5, 0, hw * 0.5], 0xffe29c, 0xffbe54, 0x2c3c28);
-    const oak = M(0x7c5432, 0, 0, 0.52, 0.05), olive = M(0x3e523a, 0, 0, 0.56, 0.04), marble = M(0xf2ece0, 0, 0, 0.3, 0.05), brass = M(0xd8a840, 0, 0, 0.24, 0.85);
-    const jars = [M(0xc84828, 0, 0, 0.22, 0.12), M(0x527a34, 0, 0, 0.22, 0.12), M(0xe2a828, 0, 0, 0.22, 0.12), M(0x8c2824, 0, 0, 0.22, 0.12), M(0xd8b868, 0, 0, 0.22, 0.12)];
-    addBoard(hw * 1.08, 0.38, 0, z1 - 0.36, -1.68, 'DELICATESSEN', [['OLIJVEN • TAPAS • KAAS', 'VERS']], '#243422', '#f4ece0', '#c89438');
+    // Authentic Dutch delicatessenzaak / traiteur (warm timber, brass, olive/slate counter):
+    // tiered oak & brass wall shelving with olive-oil bottles, preserve jars & gourmet tins;
+    // marble-topped glass delicatessen vitrine with Dutch cheese wheels & wedges, olive bowls, charcuterie & fresh bread basket!
+    const counterCols = [0x364a38, 0x344656, 0x6c4230, 0x3e4640];
+    const boardBgs = ['#26382b', '#263644', '#522c20', '#2b302c'];
+    addPendants([-hw * 0.5, 0, hw * 0.5], 0xffecc0, 0xffd078, counterCols[vi]);
+    const oak = M(0xb48a58, 0, 0, 0.48, 0.05), baseMat = M(counterCols[vi], 0, 0, 0.54, 0.04);
+    const marble = M(0xf4efe4, 0, 0, 0.28, 0.05), brass = M(0xdca840, 0, 0, 0.22, 0.85), cream = M(0xf6f0e4);
+    const jars = [M(0xc84a2a), M(0x4c7c34), M(0xe4ac2e), M(0x8e2c26), M(0x2e5e38)];
+    addBoard(hw * 1.12, 0.34, 0, z1 - 0.34, -1.68, 'DELICATESSEN • TRAITEUR', [['KAAS • OLIJVEN • CHARCUTERIE', 'VERS']], boardBgs[vi], '#f6f0e2', '#dca840');
+    // Warm oak & brass wall shelving with varied olive-oil bottles, brass-lidded preserve jars & gourmet tins
+    for (const px of [-hw * 0.88, 0, hw * 0.88]) box(0.036, 1.32, 0.28, px, z0 + 0.84, -1.52, brass);
     for (let r = 0; r < 3; r++) {
       const sy = z0 + 0.34 + r * 0.36;
-      box(hw * 1.84, 0.04, 0.3, 0, sy, -1.52, oak);
-      for (let i = 0, x = -hw * 0.78; x <= hw * 0.78; x += 0.24, i++) {
-        cyl(0.065, 0.065, 0.18, x, sy + 0.11, -1.5, jars[(i + r) % jars.length], 10);
-        cyl(0.068, 0.068, 0.07, x, sy + 0.11, -1.5, M(0xf4ece0), 10);
-        cyl(0.068, 0.068, 0.025, x, sy + 0.21, -1.5, brass, 10);
+      box(hw * 1.82, 0.038, 0.3, 0, sy, -1.52, oak);
+      for (let i = 0, x = -hw * 0.76; x <= hw * 0.76; x += 0.24, i++) {
+        const kind = (i + r + vi) % 3;
+        if (kind === 0) {
+          // Tall green/amber olive-oil bottle
+          cyl(0.036, 0.038, 0.24, x, sy + 0.14, -1.5, i % 2 === 0 ? M(0x2e5e32) : M(0xb87e28), 8);
+          cyl(0.015, 0.018, 0.07, x, sy + 0.28, -1.5, brass, 6);
+        } else if (kind === 1) {
+          // Artisanal preserve jar with cream label & brass lid
+          cyl(0.058, 0.058, 0.16, x, sy + 0.1, -1.5, jars[(i + r) % jars.length], 8);
+          cyl(0.06, 0.06, 0.022, x, sy + 0.19, -1.5, brass, 8);
+        } else {
+          // Gourmet pasta / tea tin box
+          box(0.11, 0.19, 0.1, x, sy + 0.115, -1.5, i % 2 === 0 ? cream : M(0x365042));
+        }
       }
     }
-    box(hw * 1.48, 0.64, 0.58, -hw * 0.12, z0 + 0.32, -0.62, olive);
-    box(hw * 1.52, 0.05, 0.62, -hw * 0.12, z0 + 0.66, -0.62, marble);
-    const dVit = new THREE.Mesh(new THREE.BoxGeometry(hw * 1.38, 0.34, 0.48), new THREE.MeshStandardMaterial({ color: 0xdcf0fa, transparent: true, opacity: 0.24, roughness: 0.1, metalness: 0.16 }));
-    dVit.position.set(-hw * 0.12, z0 + 0.85, -0.62); g.add(dVit);
-    for (let i = 0, x = -hw * 0.66; x <= hw * 0.22; x += 0.28, i++) cyl(0.11, 0.11, 0.07, x, z0 + 0.72, -0.6, jars[i % jars.length], 12);
-    box(0.38, 0.03, 0.26, hw * 0.4, z0 + 0.7, -0.6, oak);
-    new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.08, 3), M(0xf8de68)).position.set(hw * 0.4, z0 + 0.75, -0.6);
-    box(hw * 1.1, 0.025, 0.025, -hw * 0.12, z1 - 0.34, -0.62, brass);
+    // Foreground marble-topped delicatessen counter + glass vitrine
+    box(hw * 1.56, 0.64, 0.6, -hw * 0.08, z0 + 0.32, -0.62, baseMat);
+    box(hw * 1.6, 0.05, 0.64, -hw * 0.08, z0 + 0.665, -0.62, marble);
+    const dVit = new THREE.Mesh(new THREE.BoxGeometry(hw * 1.18, 0.34, 0.5), new THREE.MeshStandardMaterial({ color: 0xe2f4fc, transparent: true, opacity: 0.26, roughness: 0.1, metalness: 0.14 }));
+    dVit.position.set(-hw * 0.24, z0 + 0.86, -0.62); g.add(dVit);
+    for (const bx of [-hw * 0.82, hw * 0.34]) box(0.022, 0.34, 0.022, bx, z0 + 0.86, -0.37, brass);
+    // Inside vitrine: olive & tapenade bowls + Dutch Gouda cheese wheel & cut golden wedge + charcuterie board
+    for (let i = 0, x = -hw * 0.68; x <= hw * 0.02; x += 0.28, i++) {
+      cyl(0.1, 0.085, 0.065, x, z0 + 0.725, -0.6, cream, 10);
+      sph(0.075, x, z0 + 0.76, -0.6, jars[i % jars.length]).scale.set(1.0, 0.45, 1.0);
+    }
+    // Cheese wheel & golden cut wedge on oak board inside right of vitrine
+    box(0.32, 0.026, 0.28, hw * 0.18, z0 + 0.705, -0.6, oak);
+    cyl(0.11, 0.11, 0.08, hw * 0.16, z0 + 0.76, -0.62, M(0xf0c238), 12);
+    cyl(0.07, 0.07, 0.06, hw * 0.24, z0 + 0.75, -0.54, M(0xf8de68), 3);
+    // Right end of marble counter (outside vitrine): woven bread basket with golden baguettes/focaccia
+    box(0.34, 0.14, 0.28, hw * 0.56, z0 + 0.76, -0.62, M(0x9a7242));
+    for (const dx of [-0.07, 0.05]) {
+      const loaf = cyl(0.042, 0.042, 0.3, hw * 0.56 + dx, z0 + 0.88, -0.62, M(0xc88a3c), 8);
+      loaf.rotation.z = 0.22;
+    }
+    // Slim overhead brass rail with hanging cured sausages
+    box(hw * 1.06, 0.024, 0.024, -hw * 0.16, z1 - 0.34, -0.64, brass);
     for (let si = 0; si < 4; si++) {
-      cyl(0.035, 0.03, 0.28, -hw * 0.52 + si * 0.26, z1 - 0.52, -0.62, si % 2 === 0 ? M(0x8c2824) : M(0x6e3222), 10);
+      cyl(0.032, 0.028, 0.25, -hw * 0.54 + si * 0.25, z1 - 0.5, -0.64, si % 2 === 0 ? M(0x8c2a24) : M(0xa85838), 8);
     }
   } else if (tpl === 'recordShop') {
     addPendants([-hw * 0.5, 0, hw * 0.5], 0xffd280, 0xffaa44, 0x221a1e);

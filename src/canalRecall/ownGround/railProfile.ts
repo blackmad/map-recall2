@@ -160,9 +160,9 @@ export function railLevels(ways: readonly RailWay[], graph: readonly RailWay[], 
   const wayNodes = new Map<string, { nodes: number[]; s: number[]; p: Vec2[] }>(), onBridge: number[] = [];
   // On a heavy-rail bridge way: only these take the brick-arch viaduct floor (MASONRY_VIADUCT_MIN_Z), as only they are
   // drawn masonry (railTracks.ts `style`); a tram deck inside a viaduct's box stood 6.3 m over its join at Centraal.
-  const onRailBridge: number[] = [];
+  const onRailBridge: number[] = [], onHeavy: number[] = [];
   for (const [k, w] of all) {
-    const st = stations(w.points, PROFILE_STEP_M), g = RAIL_GRADE[w.kind];
+    const st = stations(w.points, PROFILE_STEP_M), g = RAIL_GRADE[w.kind], heavy = w.kind === 'rail' || w.kind === 'subway' || w.kind === 'narrow_gauge';
     const nodes = st.p.map((p, j) => {
       if (!inBox(p)) return -1;
       const a = st.p[Math.max(0, j - 1)], b = st.p[Math.min(st.p.length - 1, j + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
@@ -173,6 +173,7 @@ export function railLevels(ways: readonly RailWay[], graph: readonly RailWay[], 
       if (a === b || a < 0 || b < 0) continue;
       // A deck edge: on a bridge, or beside a platform (levelled from the track past it).
       const deck = w.bridge || (under[a] && under[b]);
+      if (heavy) { onHeavy[a] = 1; onHeavy[b] = 1; }
       if (w.bridge) { onBridge[a] = 1; onBridge[b] = 1; if (w.kind === 'rail') { onRailBridge[a] = 1; onRailBridge[b] = 1; } }
       adj[a].push({ to: b, len, bridge: deck, grade: g }); adj[b].push({ to: a, len, bridge: deck, grade: g });
     }
@@ -198,7 +199,10 @@ export function railLevels(ways: readonly RailWay[], graph: readonly RailWay[], 
   // Envelope over the tracks off the bridges: z(n) = max(relief(n), z(m) − grade · len) along ground edges.
   // A point whose floor is measured (a tunnel cut's ramp, tunnels.ts) keeps it: the envelope never lifts it.
   // So does a track's dead end (one edge): where rail-v1 dropped a tunnel the way ends at the portal, at the trench's floor.
-  const fixed = pos.map((p, i) => adj[i].length === 1 || !!measured?.(p[0], p[1]));
+  // Highway tunnel cuts (`measured`, tunnels.ts) only carry trams or light rail, never heavy rail or metro:
+  // a heavy-rail track on an embankment crossing over a road underpass slot (Muiderpoort slot:161975541)
+  // keeps its embankment envelope instead of being pinned to the road underpass floor.
+  const fixed = pos.map((p, i) => adj[i].length === 1 || (!onHeavy[i] && !!measured?.(p[0], p[1])));
   // Elsewhere a point's relief is the highest land across the bed (in a trench the land beside it is not under it).
   // Beside a platform the land across the bed is the platform's top (where AHN has it): the centre's relief only.
   for (let i = 0; i < N; i++) if (!fixed[i] && !(under[i] && !onBridge[i])) h0[i] = Math.max(h0[i], hc[i]);

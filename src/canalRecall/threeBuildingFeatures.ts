@@ -483,7 +483,9 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
       // and not the hashed sign colour (an orange base line ran along the 98 m Bazel front in the spot check).
       building.blockAccentHex = BLOCK_RUN_ACCENT;
       const f = building.retailFront;
-      building.accentHex = frontBoardHex({ chainFascia: f.chain?.fascia, paint: f.board?.fascia ?? f.paint, hasLogo: !!f.logo, lookFascia: TEMPLATE_LOOKS[f.template].fascia });
+      // Note e83e959d (Kruidvat + UNLIMITED bike shop, pand 12236159): on a multi-unit pand, never flood the other
+      // businesses' shop cells with the primary shop's brand fascia colour (Kruidvat red over UNLIMITED).
+      building.accentHex = (f.units?.length ?? 0) > 1 ? BLOCK_RUN_ACCENT : frontBoardHex({ chainFascia: f.chain?.fascia, paint: f.board?.fascia ?? f.paint, hasLogo: !!f.logo, lookFascia: TEMPLATE_LOOKS[f.template].fascia });
     }
   } else if (template && !redRow && (!p.frontCarrier || besideSpec) && !hotelPlainSkips(template[0]) && retailGroundOn() && groundFloorOn() && (RETAIL_TEMPLATES as readonly string[]).includes(template[0])) {
     // Lane ground-floor fix round: a pand whose template is held or not accepted still draws its ground-floor record,

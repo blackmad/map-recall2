@@ -17,6 +17,15 @@
   looked unchanged; it now leaves that infill out where an arch shop stands (`archRoomAt`). A worker reads `?archRooms=0`
   from its own URL, so the flag does not reach it from the page: before frames came from the previous bundles.
 
+## Integration batch: storefronts, fresher tenants, station underpasses, ferry handover, `?groundSettle=1` (2026-12-20)
+
+- **Fresher shop tenants (#501):** added Gemeenteblad `(Nieuw)` exploitatievergunning evidence (`src/canalRecall/gemeentebladHoreca.ts`), the Foursquare 18-month recency rule in `retailStaleness.ts`, and `npm run retail:refresh` (`scripts/retail-ground/refresh.ts`).
+- **Storefronts (#480, #488, #507):** refined the generic boutique category (803 → 498), varied Bestseller bookshop palettes by id, reworked Butcher, Deli, Wine Shop, Grapedistrict, and Bookshop templates toward Dutch shopfronts, and fixed Dec 18 ride shop notes plus a see-through bay census (`scripts/retail-ground/seethrough-bay-census.ts`).
+- **Station underpasses (#506):** cleared rail crossings at Sloterdijk, Muiderpoort, and Diemen Zuid (14 → 7 rail crossings).
+- **Ground patchiness trial (#490):** added `?groundSettle=1` behind a default-off trial flag (byte-identical when off) to settle green/grey ground patchiness independently of `?levels=1`.
+- **Smooth ferry-to-bike landing handover (#489):** added camera glide, roll-off speed, HUD fade, and re-board guard (`src/canalRecall/ferry/handover.ts`) wired into `presentationRuntime.ts` and `camera.js`.
+- **Recompile note:** rebuilt all browser bundles atomically; run `npm run world:compile` to publish the storefront and ground cell updates into pre-built world cells.
+
 ## No more see-through shop bays (2026-12-20)
 
 - 8caeed2e (Haarlemmerdijk, between Kinki and Sleutelkoning, pand 0363100012167796): a whole bay showed the next street.

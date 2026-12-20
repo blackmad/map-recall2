@@ -3,7 +3,19 @@
 // 9d0e94b4 (IJscuypje's old De Clercqstraat 30-H node; the shop moved to Da Costakade 30, Cheech & Chong's took 30).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { looseSameName, markDuplicates, parseGroundAddress, retiredLabel, sameGroundAddress, scoreStaleness, shopStaleEnabled, shopStaleMode, successorWord, sureSuccessor, type Evidence, type StaleRow } from './retailStaleness.js';
+import { isFsqRecent, looseSameName, markDuplicates, monthsBefore, parseGroundAddress, retiredLabel, sameBagBay, sameGroundAddress, scoreStaleness, shopStaleEnabled, shopStaleMode, successorWord, sureSuccessor, type Evidence, type StaleRow } from './retailStaleness.js';
+import {
+  cleanGemeentebladName,
+  decodeXmlEntities,
+  gemeentebladTags,
+  isActiveGemeentebladStatus,
+  isNegativeGemeentebladStatus,
+  parseBedrijfLine,
+  parseGemeentebladNoticeXml,
+  parseGemeentebladSru,
+  resolveGemeentebladNotices,
+  type GemeentebladNotice,
+} from './gemeentebladHoreca.js';
 
 const TODAY = '2026-12-11';
 
@@ -52,12 +64,12 @@ test('9d0e94b4 IJscuypje: another business at its address and the same chain lis
 });
 
 test('confirmations: a recent check_date, a valid licence, a panorama match', () => {
-  const rival: Evidence = { source: 'fsq', id: 'r', name: 'Other', d: 5, addr: 'Kinkerstraat 10', date: '2025-03-01', front: true };
+  const rival: Evidence = { source: 'fsq', id: 'r', name: 'Other', d: 5, addr: 'Kinkerstraat 10', date: '2025-07-01', front: true };
   const base: StaleRow = { name: 'Bakker Jan', street: 'Kinkerstraat', housenumber: '10', near: [rival] };
   assert.equal(scoreStaleness(base, TODAY).verdict, 'stale');
-  assert.equal(scoreStaleness({ ...base, checkDate: '2025-06-01' }, TODAY).verdict, 'ok');
-  assert.equal(scoreStaleness({ ...base, near: [rival, { source: 'read', id: 'p', name: 'Bakker Jan', d: 0, date: '2025-07-14', status: 'match', conf: 0.9 }] }, TODAY).verdict, 'ok');
-  const lic: Evidence = { source: 'horeca', id: 'h', name: 'Bakker Jan', d: 3, addr: 'Kinkerstraat 10-H Amsterdam', date: '2025-05-01', end: '2030-01-01', status: 'Verleend' };
+  assert.equal(scoreStaleness({ ...base, checkDate: '2025-09-01' }, TODAY).verdict, 'ok');
+  assert.equal(scoreStaleness({ ...base, near: [rival, { source: 'read', id: 'p', name: 'Bakker Jan', d: 0, date: '2025-10-14', status: 'match', conf: 0.9 }] }, TODAY).verdict, 'ok');
+  const lic: Evidence = { source: 'horeca', id: 'h', name: 'Bakker Jan', d: 3, addr: 'Kinkerstraat 10-H Amsterdam', date: '2025-08-01', end: '2030-01-01', status: 'Verleend' };
   assert.equal(scoreStaleness({ ...base, horeca: true, near: [rival, lic] }, TODAY).verdict, 'ok');
   // A rival on an upper floor or out of the shop trades never supersedes.
   assert.equal(scoreStaleness({ ...base, near: [{ ...rival, addr: 'Kinkerstraat 10-2' }] }, TODAY).verdict, 'ok');
@@ -272,4 +284,259 @@ test('the default tier: a read, a recent licence at the same lettered address, o
     g.__canalRecallShopStale = 'off';
     assert.deepEqual([word(a), word(b)], ['OLD A', 'OLD B']);
   } finally { delete g.__canalRecallShopStale; setShopTemplates(null); }
+});
+
+test('Gemeenteblad (Nieuw) exploitatievergunning: Poyito supersedes Kinkerstraat 142-H, leaves 142A-H untouched, and outranks horeca/FSQ', () => {
+  const poyito: Evidence = {
+    source: 'gemeenteblad', id: 'gmb-2026-589761', name: 'Poyito', d: 4,
+    addr: 'Kinkerstraat 142-H', date: '2026-12-18', status: 'Aanvraag', front: true,
+    tags: { amenity: 'fast_food', name: 'Poyito' }, pands: ['0363100012237340'],
+  };
+  const takumi: StaleRow = {
+    name: 'Takumi Ramen', street: 'Kinkerstraat', housenumber: '142-H',
+    pand: 'NL.IMBAG.Pand.0363100012237340', edited: '2025-08-01', near: [poyito],
+  };
+  const s = scoreStaleness(takumi, '2026-12-20');
+  assert.equal(s.verdict, 'stale');
+  assert.equal(s.successor?.source, 'gemeenteblad');
+  assert.equal(s.successor?.name, 'Poyito');
+  assert.equal(sureSuccessor(takumi, s, '2026-12-20'), true);
+
+  // Neighbouring bay 142A-H (different letter and BAG pand) is never touched.
+  const meatBalls: StaleRow = {
+    name: 'Meat Balls', street: 'Kinkerstraat', housenumber: '142A-H',
+    pand: 'NL.IMBAG.Pand.0363100012236035', near: [poyito],
+  };
+  assert.equal(scoreStaleness(meatBalls, '2026-12-20').verdict, 'ok');
+
+  // Withdrawn Gemeenteblad notice (Ingetrokken) does not supersede.
+  const withdrawn = scoreStaleness({ ...takumi, near: [{ ...poyito, status: 'Ingetrokken' }] }, '2026-12-20');
+  assert.equal(withdrawn.verdict, 'ok');
+
+  // Active Gemeenteblad notice outranks an older horeca licence or FSQ record for the same bay.
+  const olderHoreca: Evidence = {
+    source: 'horeca', id: 'h1', name: 'Old Noodle Bar', d: 4,
+    addr: 'Kinkerstraat 142-H', date: '2026-02-01', status: 'Verleend', front: true,
+    tags: { amenity: 'restaurant', name: 'Old Noodle Bar' },
+  };
+  const ranked = scoreStaleness({ ...takumi, near: [olderHoreca, poyito] }, '2026-12-20');
+  assert.equal(ranked.successor?.source, 'gemeenteblad');
+  assert.equal(ranked.successor?.name, 'Poyito');
+
+  // Same-name Gemeenteblad notice confirms the existing tenant.
+  const confirmed = scoreStaleness({
+    name: 'Poyito', street: 'Kinkerstraat', housenumber: '142-H',
+    near: [poyito, { source: 'fsq', id: 'f0', name: 'Takumi Ramen', d: 4, addr: 'Kinkerstraat 142-H', date: '2026-05-01', front: true }],
+  }, '2026-12-20');
+  assert.equal(confirmed.verdict, 'ok');
+  assert.ok(confirmed.signals.some(g => g.kind === 'gemeentebladValid'));
+});
+
+test('FSQ 18-month recency rule beats OSM at the same BAG unit; older FSQ does not', () => {
+  assert.equal(monthsBefore('2026-12-20', 18), '2025-06-20');
+  assert.equal(monthsBefore('2026-08-31', 6), '2026-02-28');
+  assert.equal(isFsqRecent('2025-06-20', '2026-12-20'), true);
+  assert.equal(isFsqRecent('2025-06-19', '2026-12-20'), false);
+
+  const fsqFresh: Evidence = {
+    source: 'fsq', id: 'f1', name: 'New Cafe', d: 3, addr: 'Overtoom 100',
+    date: '2026-06-01', front: true, tags: { amenity: 'cafe', name: 'New Cafe' },
+    pands: ['0363100012100001'], unitKey: 'overtoom|100|',
+  };
+  const row: StaleRow = {
+    name: 'Old Shop', street: 'Overtoom', housenumber: '100',
+    pand: 'NL.IMBAG.Pand.0363100012100001', unitKey: 'overtoom|100|',
+    edited: '2024-03-01', near: [fsqFresh],
+  };
+  const s = scoreStaleness(row, '2026-12-20');
+  assert.equal(s.verdict, 'stale');
+  assert.equal(s.successor?.name, 'New Cafe');
+  // Within 18 months + exact address + matching BAG bay -> sureSuccessor is true even without Overture.
+  assert.equal(sureSuccessor(row, s, '2026-12-20'), true);
+
+  // Older than 18 months (2025-06-19 vs 2026-12-20): does NOT beat OSM.
+  const staleFsq = scoreStaleness({ ...row, near: [{ ...fsqFresh, date: '2025-06-19' }] }, '2026-12-20');
+  assert.notEqual(staleFsq.verdict, 'stale');
+  assert.equal(sureSuccessor(row, staleFsq, '2026-12-20'), false);
+
+  // OSM checked AFTER the FSQ refresh still wins.
+  const osmNewer = scoreStaleness({ ...row, checkDate: '2026-09-01' }, '2026-12-20');
+  assert.equal(osmNewer.verdict, 'ok');
+});
+
+test('BAG unit decides the bay & simultaneous FSQ refreshes do not steal a neighbour (Dubble & Monks, Bilderdijkstraat 46)', () => {
+  // Different BAG pand / unitKey blocks an FSQ rival even with identical street+number text.
+  assert.equal(sameBagBay({ pand: 'NL.IMBAG.Pand.0363100012129802' }, { pands: ['0363100012129802'] }), true);
+  assert.equal(sameBagBay({ pand: 'NL.IMBAG.Pand.0363100012129802' }, { pands: ['0363100012065764'] }), false);
+  assert.equal(sameBagBay({ unitKey: 'bilderdijkstraat|46|' }, { unitKey: 'bilderdijkstraat|46|A' }), false);
+
+  const rivalOtherBay: Evidence = {
+    source: 'fsq', id: 'f2', name: 'Dubble', d: 4, addr: 'Bilderdijkstraat 46',
+    date: '2026-10-30', front: true, tags: { amenity: 'cafe', name: 'Dubble' },
+    pands: ['0363100012065764'], unitKey: 'bilderdijkstraat|46|A',
+  };
+  const monksRow: StaleRow = {
+    name: 'Monks Coffee Roasters', street: 'Bilderdijkstraat', housenumber: '46',
+    pand: 'NL.IMBAG.Pand.0363100012129802', unitKey: 'bilderdijkstraat|46|',
+    near: [rivalOtherBay],
+  };
+  assert.equal(scoreStaleness(monksRow, '2026-12-20').verdict, 'ok');
+
+  // Even without distinct BAG units, two live neighbours refreshed 5 days apart in FSQ do not supersede each other.
+  const monksFsq: Evidence = {
+    source: 'fsq', id: 'm1', name: 'Monks Coffee Roasters', d: 2, addr: 'Bilderdijkstraat 46',
+    date: '2026-10-25', front: true, tags: { amenity: 'cafe', name: 'Monks Coffee Roasters' },
+  };
+  const dubbleFsq: Evidence = {
+    source: 'fsq', id: 'd1', name: 'Dubble', d: 4, addr: 'Bilderdijkstraat 46',
+    date: '2026-10-30', front: true, tags: { amenity: 'cafe', name: 'Dubble' },
+  };
+  const coexisting = scoreStaleness({
+    name: 'Monks Coffee Roasters', street: 'Bilderdijkstraat', housenumber: '46',
+    near: [monksFsq, dubbleFsq],
+  }, '2026-12-20');
+  assert.equal(coexisting.verdict, 'ok');
+  assert.equal(coexisting.successor, undefined);
+});
+
+const SAMPLE_GEMEENTEBLAD_SRU = `<?xml version="1.0" encoding="UTF-8"?>
+<sru:searchRetrieveResponse xmlns:sru="http://docs.oasis-open.org/ns/search-ws/sruResponse" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:overheidwetgeving="http://standaarden.overheid.nl/wetgeving/" xmlns:gzd="http://standaarden.overheid.nl/sru">
+  <sru:numberOfRecords>3</sru:numberOfRecords>
+  <sru:records>
+    <sru:record>
+      <sru:recordData><gzd:gzd>
+        <gzd:originalData><overheidwetgeving:meta>
+          <dcterms:identifier>gmb-2026-589761</dcterms:identifier>
+          <dcterms:title>Aanvraag (Nieuw) exploitatievergunning horecabedrijf - Kinkerstraat 142-H in Amsterdam</dcterms:title>
+          <dcterms:modified>2026-12-18</dcterms:modified>
+          <overheidwetgeving:locatiepunt>52.3665209512887 4.8691731183936</overheidwetgeving:locatiepunt>
+        </overheidwetgeving:meta></gzd:originalData>
+        <gzd:enrichedData>
+          <gzd:itemUrl manifestation="xml">https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-589761/1/xml/gmb-2026-589761.xml</gzd:itemUrl>
+        </gzd:enrichedData>
+      </gzd:gzd></sru:recordData>
+    </sru:record>
+    <sru:record>
+      <sru:recordData><gzd:gzd>
+        <gzd:originalData><overheidwetgeving:meta>
+          <dcterms:identifier>gmb-2026-589861</dcterms:identifier>
+          <dcterms:title>Besluit (Nieuw) exploitatievergunning horecabedrijf Verleend - Leidsekruisstraat 24 in Amsterdam</dcterms:title>
+          <dcterms:modified>2026-12-18</dcterms:modified>
+          <overheidwetgeving:locatiepunt>52.3635506286699 4.88484352847294</overheidwetgeving:locatiepunt>
+        </overheidwetgeving:meta></gzd:originalData>
+        <gzd:enrichedData>
+          <gzd:itemUrl manifestation="xml">https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-589861/1/xml/gmb-2026-589861.xml</gzd:itemUrl>
+        </gzd:enrichedData>
+      </gzd:gzd></sru:recordData>
+    </sru:record>
+    <sru:record>
+      <sru:recordData><gzd:gzd>
+        <gzd:originalData><overheidwetgeving:meta>
+          <dcterms:identifier>gmb-2026-589999</dcterms:identifier>
+          <dcterms:title>Besluit (Nieuw) exploitatievergunning horecabedrijf Ingetrokken - Overtoom 10 in Amsterdam</dcterms:title>
+          <dcterms:modified>2026-12-18</dcterms:modified>
+        </overheidwetgeving:meta></gzd:originalData>
+        <gzd:enrichedData>
+          <gzd:itemUrl manifestation="xml">https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-589999/1/xml/gmb-2026-589999.xml</gzd:itemUrl>
+        </gzd:enrichedData>
+      </gzd:gzd></sru:recordData>
+    </sru:record>
+  </sru:records>
+</sru:searchRetrieveResponse>`;
+
+test('parseGemeentebladSru extracts id, date, status, nieuw flag, xmlUrl, and [lng, lat]', () => {
+  const res = parseGemeentebladSru(SAMPLE_GEMEENTEBLAD_SRU);
+  assert.equal(res.total, 3);
+  assert.equal(res.entries.length, 3);
+  assert.equal(res.entries[0].id, 'gmb-2026-589761');
+  assert.equal(res.entries[0].kind, 'aanvraag');
+  assert.equal(res.entries[0].status, 'Aanvraag');
+  assert.equal(res.entries[0].nieuw, true);
+  assert.deepEqual(res.entries[0].at, [4.869173, 52.366521]);
+
+  assert.equal(res.entries[1].kind, 'besluit');
+  assert.equal(res.entries[1].status, 'Verleend');
+
+  assert.equal(res.entries[2].kind, 'besluit');
+  assert.equal(res.entries[2].status, 'Ingetrokken');
+  assert.equal(res.entries[2].at, null);
+  assert.equal(isActiveGemeentebladStatus(res.entries[0].status), true);
+  assert.equal(isActiveGemeentebladStatus(res.entries[1].status), true);
+  assert.equal(isNegativeGemeentebladStatus(res.entries[2].status), true);
+});
+
+test('parseBedrijfLine handles standard, empty postcode, empty city, and hyphenated business names', () => {
+  assert.deepEqual(
+    parseBedrijfLine('Aanvraag (Nieuw) exploitatievergunning voor bedrijf Poyito - Kinkerstraat 142-H - 1053EG - Amsterdam'),
+    { rawName: 'Poyito', address: 'Kinkerstraat 142-H', postcode: '1053EG', city: 'Amsterdam' },
+  );
+  assert.deepEqual(
+    parseBedrijfLine('Besluit (Nieuw) exploitatievergunning voor bedrijf Marktbar Amstel 1 - Waterlooplein 14 - - AMSTERDAM'),
+    { rawName: 'Marktbar Amstel 1', address: 'Waterlooplein 14', postcode: '', city: 'AMSTERDAM' },
+  );
+  assert.deepEqual(
+    parseBedrijfLine('Aanvraag (Nieuw) exploitatievergunning voor bedrijf The Ballpark Boat House B.V. - Ossenmarkt 12a - 1381LX - '),
+    { rawName: 'The Ballpark Boat House B.V.', address: 'Ossenmarkt 12a', postcode: '1381LX', city: '' },
+  );
+  assert.deepEqual(
+    parseBedrijfLine('Besluit (Nieuw) exploitatievergunning voor bedrijf Bar - Bistro De Kroeg - Overtoom 455-H - 1054KH - Amsterdam'),
+    { rawName: 'Bar - Bistro De Kroeg', address: 'Overtoom 455-H', postcode: '1054KH', city: 'Amsterdam' },
+  );
+  assert.equal(parseBedrijfLine('Besluit (Verlenging) exploitatievergunning voor bedrijf Foo - Dam 1 - 1012JS - Amsterdam'), null);
+});
+
+test('cleanGemeentebladName strips trailing corporate operator suffix after slash', () => {
+  assert.equal(cleanGemeentebladName('Starbucks (Amsterdam Zuid Station) / SSP Nederland B.V.'), 'Starbucks (Amsterdam Zuid Station)');
+  assert.equal(cleanGemeentebladName('Novotel Nederland B.V.'), 'Novotel Nederland B.V.');
+  assert.equal(cleanGemeentebladName('Poyito'), 'Poyito');
+});
+
+test('parseGemeentebladNoticeXml parses Poyito (Kinkerstraat 142-H) and XML entities', () => {
+  const xml = `<officiele-publicatie><gemeenteblad>
+    <kop><titel>Aanvraag (Nieuw) exploitatievergunning horecabedrijf - Kinkerstraat 142-H in Amsterdam</titel></kop>
+    <zakelijke-mededeling><zakelijke-mededeling-tekst><tekst>
+      <al>Stadsdeel: West</al>
+      <al>Aanvraag (Nieuw) exploitatievergunning voor bedrijf Poyito - Kinkerstraat 142-H - 1053EG - Amsterdam</al>
+      <al>Soort bedrijf: Alcoholvrij bedrijf - buiten Centrum</al>
+      <al>Soort inrichting: Fastfood</al>
+      <al>Kenmerk gemeente: Z/26/3286873</al>
+    </tekst></zakelijke-mededeling-tekst></zakelijke-mededeling>
+  </gemeenteblad></officiele-publicatie>`;
+  const n = parseGemeentebladNoticeXml(xml, { id: 'gmb-2026-589761', date: '2026-12-18', at: [4.869173, 52.366521] });
+  assert.ok(n);
+  assert.equal(n.name, 'Poyito');
+  assert.equal(n.address, 'Kinkerstraat 142-H');
+  assert.equal(n.postcode, '1053EG');
+  assert.equal(n.kind, 'aanvraag');
+  assert.equal(n.status, 'Aanvraag');
+  assert.equal(n.kenmerk, 'Z/26/3286873');
+  assert.equal(n.front, true);
+  assert.deepEqual(n.tags, { amenity: 'fast_food', name: 'Poyito' });
+
+  assert.equal(decodeXmlEntities('Caf&eacute; &amp; Bar &#39;t IJ'), 'Caf&eacute; & Bar \'t IJ');
+  assert.equal(gemeentebladTags('Alcohol verstrekkend bedrijf', 'Hotel (Horeca V)', 'Novotel').front, false);
+  assert.equal(gemeentebladTags('Alcoholvrij bedrijf', 'buurtcentrum', 'Mensa Mensa').front, false);
+  assert.deepEqual(gemeentebladTags('Alcoholvrij', 'IJssalon', 'Gelato').tags, { amenity: 'ice_cream', name: 'Gelato' });
+  assert.deepEqual(gemeentebladTags('Coffeeshop', 'Coffeeshop', 'Boerejongens').tags, { shop: 'cannabis', name: 'Boerejongens' });
+});
+
+test('resolveGemeentebladNotices upgrades Aanvraag to Verleend and drops withdrawn applications', () => {
+  const mk = (over: Partial<GemeentebladNotice>): GemeentebladNotice => ({
+    id: 'gmb-1', date: '2026-10-01', kind: 'aanvraag', status: 'Aanvraag',
+    name: 'Poyito', rawName: 'Poyito', address: 'Kinkerstraat 142-H', postcode: '1053EG', city: 'Amsterdam',
+    kenmerk: 'Z/26/1', at: [4.869173, 52.366521], front: true, tags: { amenity: 'fast_food', name: 'Poyito' },
+    ...over,
+  });
+  const resolved = resolveGemeentebladNotices([
+    mk({ id: 'gmb-1', date: '2026-10-01', kind: 'aanvraag', status: 'Aanvraag', kenmerk: 'Z/26/1', at: [4.869173, 52.366521] }),
+    mk({ id: 'gmb-2', date: '2026-11-15', kind: 'besluit', status: 'Verleend', kenmerk: 'Z/26/1', at: null }),
+    mk({ id: 'gmb-3', date: '2026-10-10', name: 'Ghost Bar', address: 'Overtoom 10-H', kenmerk: 'Z/26/2' }),
+    mk({ id: 'gmb-4', date: '2026-11-20', kind: 'besluit', status: 'Ingetrokken', name: 'Ghost Bar', address: 'Overtoom 10-H', kenmerk: 'Z/26/2' }),
+    mk({ id: 'gmb-5', date: '2026-12-18', name: 'Koz Fresh Deli', address: 'Overtoom 455-H', kenmerk: 'Z/26/3' }),
+  ]);
+  assert.deepEqual(resolved.map(r => [r.id, r.name, r.status]), [
+    ['gmb-5', 'Koz Fresh Deli', 'Aanvraag'],
+    ['gmb-2', 'Poyito', 'Verleend'],
+  ]);
+  assert.deepEqual(resolved[1].at, [4.869173, 52.366521]);
 });

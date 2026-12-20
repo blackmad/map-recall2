@@ -53,3 +53,28 @@ test('levels: the reported places keep one surface per point and smooth light', 
     assert.ok(share(row.shade, 4) <= facets, `${id}: ${share(row.shade, 4)} % of the light breaks over 4 degrees (was 13.3 and 16.8)`);
   }
 });
+
+test('groundSettle trial: byte-identical when off; settles poke-through and smooths normals when on without ?levels=1', { timeout: 120_000 }, async () => {
+  const read = async (p: string) => { const b = readFileSync(`public/data/extracts/amsterdam/${p}`); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
+  const store = new GroundStore(read, { parks: true, roads: true, rails: true });
+  await store.init();
+  const [, lng, lat] = MIX_SPOTS.find(s => s[0] === '0949a52a')!, at = toLocal(lng, lat);
+  const input = await store.cellInput(store.cellAt(at[0], at[1]), 0);
+  const offDefault = buildCell(input);
+  const offExplicit = buildCell({ ...input, trials: { groundSettle: false } });
+  // Byte-identical when off.
+  assert.deepEqual(Object.keys(offDefault.layers), Object.keys(offExplicit.layers));
+  for (const [layer, mesh] of Object.entries(offDefault.layers)) {
+    const other = offExplicit.layers[layer as keyof typeof offExplicit.layers]!;
+    assert.deepEqual(mesh!.positions, other.positions, `${layer} positions`);
+    assert.deepEqual(mesh!.normals, other.normals, `${layer} normals`);
+    assert.deepEqual(mesh!.indices, other.indices, `${layer} indices`);
+  }
+  // With ?groundSettle=1: settles poke-through and smooths normals without ?levels=1.
+  const on = buildCell({ ...input, trials: { groundSettle: true } });
+  const rOff = empty(), rOn = empty();
+  measure(offDefault, (x, y) => (Math.hypot(x - at[0], y - at[1]) <= 60 ? [rOff] : []));
+  measure(on, (x, y) => (Math.hypot(x - at[0], y - at[1]) <= 60 ? [rOn] : []));
+  assert.ok(rOn.poke < rOff.poke && rOn.poke <= 5, `0949a52a poke: ${rOff.poke} -> ${rOn.poke} m2`);
+  assert.ok(share(rOn.shade, 4) < share(rOff.shade, 4) && share(rOn.shade, 4) <= 3, `0949a52a shade > 4 deg: ${share(rOff.shade, 4).toFixed(1)} -> ${share(rOn.shade, 4).toFixed(1)} %`);
+});
