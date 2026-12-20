@@ -16,6 +16,13 @@ export const SMOOTH_STEP_M = 2;
 export const KERB_CAP_M = 0.15;
 /** A carriageway point farther than this from every car way keeps the relief, metres. */
 export const CAR_WAY_REACH_M = 25;
+/**
+ * The land this close to a carriageway takes its smoothing too, at most BESIDE_CAP_M off the relief, metres. The land is a grid (2.5 m
+ * where it is split): with only the nodes inside a carriageway smoothed, the surface bent along every kerb between a smoothed node and
+ * a raw one, and the road and pavement on it were split into slivers (Oudezijds Voorburgwal, 2026-12-20).
+ */
+export const SMOOTH_BESIDE_M = 2.5, BESIDE_CAP_M = 0.05;
+const RING: readonly Vec2[] = Array.from({ length: 8 }, (_, i) => [Math.cos(i * Math.PI / 4) * SMOOTH_BESIDE_M, Math.sin(i * Math.PI / 4) * SMOOTH_BESIDE_M]);
 /** highway values whose carriageways are smoothed. */
 export const CAR_HIGHWAYS: ReadonlySet<string> = new Set(['motorway', 'motorway_link', 'trunk', 'trunk_link', 'primary', 'primary_link', 'secondary', 'secondary_link', 'tertiary', 'tertiary_link', 'unclassified', 'residential', 'living_street', 'service', 'busway']);
 
@@ -62,7 +69,7 @@ export function rippleRms(z: readonly number[]): number {
 }
 
 export interface CarriageSmoother {
-  /** The smoothed carriageway's offset from the relief at (x, y), clamped to ±KERB_CAP_M; 0 off every carriageway. */
+  /** The smoothed carriageway's offset from the relief at (x, y), clamped to ±KERB_CAP_M (±BESIDE_CAP_M within SMOOTH_BESIDE_M of one); 0 away from every carriageway. */
   delta(x: number, y: number): number;
   /** Queries where the profile stood more than KERB_CAP_M off the relief (the kerb could not take it all). */
   over: number;
@@ -98,7 +105,7 @@ export function carriageSmoother(ways: readonly CarWay[], inCarriage: (x: number
   const out: CarriageSmoother = {
     over: 0, queries: 0,
     delta(x, y) {
-      if (!profs.length || !inCarriage(x, y)) return 0;
+      if (!profs.length) return 0;
       let best = CAR_WAY_REACH_M, zp = NaN;
       for (const { pr, i } of grid.get(Math.floor(x / CELL) * 100003 + Math.floor(y / CELL)) ?? []) {
         const P = profs[pr], a = P.pts[i], b = P.pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy || 1e-9;
@@ -106,10 +113,14 @@ export function carriageSmoother(ways: readonly CarWay[], inCarriage: (x: number
         if (d < best) { const z = P.z[i] + (P.z[i + 1] - P.z[i]) * t; if (z === z) { best = d; zp = z; } }
       }
       if (zp !== zp) return 0;
+      // Asked after the way's reach: most land is near no car way.
+      const on = inCarriage(x, y);
+      if (!on && !RING.some(([dx, dy]) => inCarriage(x + dx, y + dy))) return 0;
       const g = ground(x, y);
       if (g !== g) return 0;
       out.queries++;
       const dz = zp - g;
+      if (!on) return Math.max(-BESIDE_CAP_M, Math.min(BESIDE_CAP_M, dz));
       if (Math.abs(dz) > KERB_CAP_M) out.over++;
       return Math.max(-KERB_CAP_M, Math.min(KERB_CAP_M, dz));
     },

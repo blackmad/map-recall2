@@ -436,9 +436,6 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
     and BANKS_KEPT (a5806a8e, auto-ringweg-zuid-133-4020).
   - `check:ground-spots --levels` fails at Overschiestraat (shards, no slot at the underpass) and Sportparklaan
     (shards), as it did with levels before this lane.
-  - Three pins got worse with levels on this night and the cause is open: a10-west-jan-van-galenstraat 6,607 -> 7,967 m2,
-    sloterdijk-radarweg-rails 5,592 -> 8,449, oudezijds-voorburgwal-pavement 277 -> 309. Switching off the land kept under
-    decks, the under-rail floors or the paving rule, one at a time, does not bring them back.
   - `levels-envelope.ts --opts '{"levels":true}' --check` is over its ratchet: 7,501 m2 against 6,628, 43 records (mostly the
     `levelsOff` ones, which the default draws with solid ground there).
   - Cell builds take a median 21.0 s against 13.8 s (3 cells, Node).
