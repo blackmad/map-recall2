@@ -99,9 +99,9 @@ const CLOSING_PHASES: ReadonlySet<string> = new Set(['parse:osm', 'parse:parks',
 import { deckReach, flatDeckAprons, footprintAxis, movableApproaches, pointInRing } from './decks.js';
 import { prepareWays, isBridgeWay } from './streets.js';
 import { DIP_BLEND_M, DIP_FOOT_REACH_M, DIP_MAX_M, DIP_PAD_M, DIP_STEP_M, emptyDipStats, loadFill, planStreetDips, STREET_DIPS_EXTRACT, type DipCellFile, type DipCellsManifest, type DipStats, type Fill } from './streetDips.js';
-import { FLOORS_OFF, fillOnFloor, floorsOffRecords, underRailRelief, type UnderRailFloor } from './underRail.js';
+import { FLOORS_OFF, UNDER_RAIL_FLOORS, fillOnFloor, floorsOffRecords, underRailRelief, type UnderRailFloor } from './underRail.js';
 import { allFloorCaps, capZ, reliefCapIndex, taperedCapIndex, underFloorCap, type FloorCap } from './groundV2Caps.js';
-import { CARRIED_PROBE_M, carriedStretches, claimSpan, cutWaterDeckAt, ROAD_CARRIES, endLiftFor, END_LIFT_CLASSES, END_LIFT_REACH_M, endLiftEdges, registeredDeckAt, REGISTERED_WATER_MAX_M, waterDeckUnder, nearRegistered, registeredDeckProfile, registeredRoadDecks, slicePolyline, type RegisteredDeck } from './registeredDecks.js';
+import { CARRIED_PROBE_M, carriedStretches, claimSpan, cutWaterDeckAt, decksOverFloors, ROAD_CARRIES, endLiftFor, END_LIFT_CLASSES, END_LIFT_REACH_M, endLiftEdges, registeredDeckAt, REGISTERED_WATER_MAX_M, waterDeckUnder, nearRegistered, registeredDeckProfile, registeredRoadDecks, slicePolyline, type RegisteredDeck } from './registeredDecks.js';
 import { APPROACH_M, trackHoldStation, joinVoidEnds, deckLines, passesUnder, PASS_CLEAR_M, PASS_NO_EXTEND, OVER_FLAT_REACH_M, wayEndWindows, WAY_DECK_CLEAR_M, WAY_OPENING_REACH_M, bridgeWayBundles, capDeckSides, deckEdgeSides, setDeckSides, ROAD_EDGE_REACH_MAX_M, roadEdgeSides, joinChains, groupWayDecks, wayDeckCrossing, WAY_DECK_GROUP_M, dryWayDeckProfile, narrowDryDeck, isWayDeckFamily, crossesTrack, runOverEndHoles, wayDeckHighway, wayOpeningDeck, type WayDeckInput } from './wayDecks.js';
 import { RoadIndex } from './roadSurfaces.js';
 import { DRY_EDGE_M, edgesBox, holeCarry, holeCrossStations, surveyDeckCaps, surveyDeckEdges, surveyDeckEdgesSteps, taperDeckEdges } from './bridgeGaps.js';
@@ -532,8 +532,10 @@ export class GroundStore {
     })));
   }
   get registeredDecks(): readonly RegisteredDeck[] {
-    if (!this.registeredOn || this.options.crossings === false || !this.relief) return [];
-    return (this.registeredList ??= registeredRoadDecks(this.drawnRecords, p => toLocal(p[0], p[1]), this.relief.sceneDatumNAP));
+    if (this.options.crossings === false || !this.relief) return [];
+    if (this.registeredOn) return (this.registeredList ??= registeredRoadDecks(this.drawnRecords, p => toLocal(p[0], p[1]), this.relief.sceneDatumNAP));
+    if (this.options.underRail === false || this.options.dryWayDecks === false) return [];
+    return (this.registeredList ??= decksOverFloors(registeredRoadDecks(this.drawnRecords, p => toLocal(p[0], p[1]), this.relief.sceneDatumNAP), this.underRailFloors ?? UNDER_RAIL_FLOORS, p => toLocal(p[0], p[1])));
   }
   private railGradeList: { at: [number, number]; z: number }[] | undefined;
   /** The rail-carrying reviewed records' gradeSides (scene z) for railProfile.ts `grades`; read with `dryWayDecks: 'registered'`. */
@@ -1134,9 +1136,9 @@ export class GroundStore {
     const wet = waterTest(waters.flatMap(w => w?.polygons ?? []), this.options.planShare !== false);
     const claimed = this.claimedBy(around);
     const wayEnds = this.options.wayEnds !== false;
-    // `dryWayDecks: 'registered'`: the untagged road ways that may lie on a registered deck join the components (planned
-    // with the bridge pieces they run on from) but not the bridge ways' passes; carriedVerdict judges them below.
-    const carryIn = this.bridgeGapsOn && this.registeredOn && this.registeredDecks.length ? carriedWayInputs(osms, this.registeredDecks, id => !this.det && this.wayDeckIds.has(id), this.det ? [-Infinity, -Infinity, Infinity, Infinity] : [x0 - pad, y0 - pad, x1 + pad, y1 + pad]) : [];
+    // Registered road decks (full register with `dryWayDecks: 'registered'`, or decks over lowered `underRailFloors`
+    // in default mode): untagged road ways that may lie on a deck join the components; carriedVerdict judges them below.
+    const carryIn = this.bridgeGapsOn && this.registeredDecks.length ? carriedWayInputs(osms, this.registeredDecks, id => !this.det && this.wayDeckIds.has(id), this.det ? [-Infinity, -Infinity, Infinity, Infinity] : [x0 - pad, y0 - pad, x1 + pad, y1 + pad]) : [];
     const carryIds = new Set(carryIn.map(w => w.id));
     const planned = this.det ? this.wayDeckComponents(osms, [x0 - pad, y0 - pad, x1 + pad, y1 + pad], [x0, y0, x1, y1], carryIn) : [...bridgeWayInputs(osms, id => this.wayDeckIds.has(id), [x0 - pad, y0 - pad, x1 + pad, y1 + pad]), ...carryIn];
     const carryWays = carryIds.size ? planned.filter(w => carryIds.has(w.id)) as CarriedWayInput[] : [];
@@ -1178,7 +1180,7 @@ export class GroundStore {
     // record's road deck over land, at the record's levels. Their width is the way's (the survey's edges widen it below).
     // Before the rail dry decks: a registered way is the record's, not an inferred deck over the track under it.
     const registeredIds = new Set<number>();
-    if (this.bridgeGapsOn && this.registeredOn && this.registeredDecks.length) {
+    if (this.bridgeGapsOn && this.registeredDecks.length) {
       const decks = this.registeredDecks, done = new Set(covered);
       const near = (p: DeckProfile, x: number, y: number) => {
         const [a0, b0, a1, b1] = p.bbox;
