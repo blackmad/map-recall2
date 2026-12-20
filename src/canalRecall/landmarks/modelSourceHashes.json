@@ -1,5 +1,5 @@
 {
-  "toolchain": "799b79d421366c64a2b683124e33b6f4ec261c6df649a9d1c5869a90dd71380f",
+  "toolchain": "7248c619ca0e7a42f428601aa6ef6a40e0dc38ff7f2e011430da74f6829247ac",
   "models": {
     "abn-amro-hoofdkantoor": "7c4d295be5942aea3f67bb7e27173678ee012e79581cd7a1435885812e58482d",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -81,7 +81,7 @@
     "bloemgracht-121-129": "aa4d2f5ba2362f799ef44711a8181ca6bc8acbc3ea4b14e13252942aaae10613",
     "bloemgracht-20-36": "3b3bef5e16ecf04ba1183731f45fa8c3552aa40b066fd175eaef9f0ecaeba41c",
     "bloemgracht-63-87": "bde913ebbf204a21764e4179034b8fd2be081fcb0322c32710c518cadd32c1ff",
-    "bloemgrachtkerk": "829464eb8014550b84bf5b7820da2e53b9dea81f8c6b0a3cd868c65d580803c9",
+    "bloemgrachtkerk": "8a85e8febbf7d7fc9d35068ed9bc9d259ce42d6997ed270547bde3f62cd56249",
     "blok0-ij4you": "03a045ff798fe971c3efd549ded9e94106119c8b3738e0478ab5a02fe1583d83",
     "bogortuin-101": "b7121cfcc51262da1cc869c76ffda7b04b723fda33689a3e8a7be7b0ded4a2c3",
     "booking-hq": "0e16c5ff9cfa3b8e9950016781f052e62d6d6e1f90205989fe748887097808b8",
@@ -251,7 +251,7 @@
     "fire-station-weesp": "31450b413622383920c4f032d0d96b1e7a451ee996fb8ac223218df65d232bb9",
     "fire-station-willem": "7edfe499ca935569bcd63a082e11c99af53eab25029287859349431fe4c9c9b6",
     "fire-station-zebra": "d3a3bfc5020d051c799ffbf645b6a251e2a5e1a774c34b4c89b1976802139dea",
-    "flesseman": "d0004689490a2371cc247ed063ddc3384ba95ef02f3c8e65a2807edd3071baaa",
+    "flesseman": "84ee2f59db10c0a6810044c83447b06046456d5e2c7e654df96636852e166655",
     "flevoparkbad": "aea400a6790032f95b10ecfed6e4db609eebea30effac87ae0bb9678dc9ebaf9",
     "foam": "e138c5eef784e1771204c28f94f82629f303e071c9410074b4c21b149116f1d7",
     "food-center-gate": "73034e755a6b55d6bd039a7193e0107e7694cae55ba7389c06243ab9b97b6a09",
@@ -743,7 +743,7 @@
     "rode-hoed": "53b85d29a605279a4f05aabddac4150477aa81e2f40809c029699dd3d9cc4184",
     "roeterseiland-rec-a": "019700c74ece909e53d2024a19f9677ea922f48643582b06a46c0e545acab421",
     "rokin-102-leesmuseum": "ebb38d82522144d976291df9aa0e4f685eacf4267dbb7185481b58f7fd9829fc",
-    "rokin-plaza": "06fcef61be0b8c2a48b95ed176cc534956f0dba5fca6b264c68d2ddec3a5624c",
+    "rokin-plaza": "f6e4cf6693c0dadd8f6bcb690dfc2e8f23d259f9835061d55b929e06ab0feddd",
     "ronde-lutherse-kerk": "a0f348760c9a92ffab416a12fcf287bcd8a000fecc3804ddbd9a2d847612fecb",
     "roode-bioscoop": "11f1e038bf9dd28935868f2193935a7014e894d8fb65f1caca56b83429842356",
     "roode-leeuw-damrak": "bba3e1e57d5ca3592e82c9ce6abba4d4d65e93353d1b456c257c5cd0805429bb",

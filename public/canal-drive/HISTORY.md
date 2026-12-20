@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Integration batch: Wave 6 — 3 landmarks (Flesseman, Bloemgrachtkerk, Rokin Plaza) + Changiweg embankments (2026-12-20)
+
+- **Flesseman (#517):** added bespoke landmark model `flesseman.glb` and manual catalogue/builder entry (`Nieuwmarkt 75–249`, `NL.IMBAG.Pand.0363100012183062`).
+- **Bloemgrachtkerk (#518):** added bespoke landmark model `bloemgrachtkerk.glb` and manual catalogue/builder entry (`NL.IMBAG.Pand.0363100012168159`).
+- **Rokin Plaza (#520):** added bespoke landmark model `rokin-plaza.glb` and manual catalogue/builder entry (`rokin-plaza`).
+- **Embankments / Changiweg underpasses (#519, P0 #4):** landed `embankment.ts`, `embankments.json`, and `stage-embankments.ts` to lift bridge-end embankments cleanly without blocking Carrascoplein (`w437363914`) or slip `w48748729`, clearing all 9 target ways (`0 of 9` blocked) including all 5 Changiweg streets (`w739567704`, `w122394040`, `w1448199666`, `w739569481`, `w492623148`) and passing `bridgeGaps.test.ts` and `check-viaducts.ts`.
+- **Derived outputs & recompile note:** regenerated `signature-landmarks.json`, `model-dates.json`, `modelAssetVersions.json`, LOD1/LOD2 models, `covers.json`, buurt pages, `content-stats.json`, and all stale browser bundles (`npm run check:bundles-fresh` green). Run `npm run world:compile` to publish these ground/building updates into pre-built `public/canal-drive/world/*` cells.
+
 ## Prinseneiland warehouses house-row type & rows (#481, 2026-12-20)
 
 - **Reusable warehouse house-row component (`row-warehouse-bay`):** added typed, byte-identical-when-absent `RowDesign.warehouseBay` / `RowSeriesDraw.warehouseBays` in `facadeOrnaments.ts`, `threeBuildingMesh.ts`, and `threeBuildingFeatures.ts` using edge-clipped `wallQuad` multi-edge projection, smooth round arches (`archCap`), curved-top paired shutters (`luiken`) with iron strap hinges, iron Juliet railings, recessed `boogvensters`, flank-wall gating (`runTakesSteps`), and suppression of stray 3DBAG flat-roof boxes on `warehouseBays` pands.

@@ -63,8 +63,7 @@ Free for Antigravity:
    - **Duivendrecht** (4.93690,52.32321): Stationsplein busway 181251825 and footpaths 186822109, 186822113 cleared in #513 (integrated 2026-12-20; `0.0 m` blocked). Sky strips in the ground at 4.93519,52.32346 still open.
    - **Amstel** Julianapassage (4.91753,52.34650): footpaths 422954807, 398813090, 398813089 cleared in #513 (integrated 2026-12-20; `0.0 m` blocked).
    - **Cruquiuskade / Zeeburgerpad** (4.93257,52.36749): 124840798, 115708744, 115708745, 501057682 cleared in #513 (integrated 2026-12-20; `0.0 m` blocked).
-   - **Changiweg** (4.84440,52.38881): 739567704 (52.5), 122394040 (47), 1448199666 (30.5), 739569481 (24.5), 492623148 (13.5). Nearly done on the WIP
-     branch below; start there.
+   - **Changiweg** (4.84440,52.38881): 739567704, 122394040, 1448199666, 739569481, 492623148 cleared in #519 (integrated 2026-12-20; `0 of 9` blocked, including Kranenbergpad busways, Europaboulevard, Carrascoplein 437363914, and slip 48748729).
    - **Overschiestraat** (4.84099,52.34335): 7381205 (1.5), 224504154 (3.5), 93467504 (0.5), and the A10's own lanes above it (6 ways, 4 to 11).
    - **Saskia van Uijlenburgkade** (4.84305,52.35632): 7382879 and 738608552 (0.5 each), cycle paths 667342070 (2), 129929534 (1).
    - **Centraal busway** 143073718 (4.90370,52.37776; 41): a 4.9 m hump. Its floor needs a wall, and a wall needs a photo first.
@@ -81,10 +80,7 @@ Free for Antigravity:
    **Pitfalls.** Never trust the survey's height under a deck. Run the FULL `check:viaducts` before reporting: PR 498 broke 32 bridges
    together with 499 and was merged before that check had finished. Draped surfaces use a 5 m height grid, which smears any sharp step.
    Run `npm run check:bundles-fresh`; if you may not rebuild a bundle, say in the PR which are stale. Check the pictures from above as well.
-   **WIP branch:** `lane/deck-ends-on-embankment-20261220` @ 7920bd28a1 raises the embankment level to the bridge at 14 bridges (`embankment.ts`,
-   `embankments.json`, planner `stage-embankments.ts`). It clears all five Changiweg streets, both Kranenbergpad busways and the Europaboulevard lanes.
-   NOT ready: `bridgeGaps.test.ts` fails (OSM474659915 uncovered 2.5 m, limit 2), Carrascoplein footpath 437363914 is newly blocked (11.5 m),
-   slip 48748729 by 1 m, and the full checks have not run on its last version.
+   **Landed:** `lane/deck-ends-on-embankment-20261220` finished and landed in #519 (integrated 2026-12-20; `embankment.ts`, `embankments.json`, `stage-embankments.ts`), clearing all 5 Changiweg streets, Kranenbergpad busways, Europaboulevard, Carrascoplein footpath 437363914, slip 48748729, and `OSM474659915` in `bridgeGaps.test.ts`.
 5. **Ground heave under the ring-road decks**: Ringweg-West, Ringweg-Oost, Klimopbrug, Sloterdijk, Johan van Hasseltweg.
 6. **Green/grey ground patchiness**: landed behind `?groundSettle=1` (default off, #490); awaits David's frame review to decide whether to enable by default.
 - Not yet: the level model (`?levels=1`). It stays off and needs David's yes; don't build on lane/levels-default-on-20261218.

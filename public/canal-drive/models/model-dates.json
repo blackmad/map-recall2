@@ -3561,6 +3561,11 @@
       "version": "b0b80df2e4b6cec3",
       "dateSource": "asset-update"
     },
+    "flesseman": {
+      "updatedAt": "2026-12-20T14:14:21.057Z",
+      "version": "a6723f0d365a709d",
+      "dateSource": "asset-update"
+    },
     "flevoparkbad": {
       "updatedAt": "2026-11-16T04:15:55.509Z",
       "version": "67b2b1f5ac4a8453",
@@ -10654,6 +10659,11 @@
     "rokin-102-leesmuseum.lod2": {
       "updatedAt": "2026-12-13T22:09:35.776Z",
       "version": "1faf4ec4fbe2864d",
+      "dateSource": "asset-update"
+    },
+    "rokin-plaza": {
+      "updatedAt": "2026-12-20T14:14:21.125Z",
+      "version": "3480342ee99f3f8d",
       "dateSource": "asset-update"
     },
     "ronde-lutherse-kerk": {

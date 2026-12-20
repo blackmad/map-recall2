@@ -288,7 +288,7 @@
  },
  {
   "slug": "jordaan",
-  "buildings": 42,
+  "buildings": 43,
   "kits": 0,
   "facts": 96,
   "origins": 140,
@@ -463,7 +463,7 @@
  },
  {
   "slug": "nieuwmarkt-lastage",
-  "buildings": 100,
+  "buildings": 101,
   "kits": 0,
   "facts": 172,
   "origins": 145,
@@ -474,7 +474,7 @@
  },
  {
   "slug": "nieuwmarktbuurt",
-  "buildings": 9,
+  "buildings": 10,
   "kits": 0,
   "facts": 34,
   "origins": 36,
