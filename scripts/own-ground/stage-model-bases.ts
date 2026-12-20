@@ -11,12 +11,19 @@ import { GroundStore, toLocal } from '../../src/canalRecall/ownGround/groundStor
 import { a10Ring, inRingLL } from './levels/ringCells.ts';
 
 type V = [number, number];
-interface Spec { id: string; chunkPands?: boolean; suppressOsmIds?: string[]; surveyed?: { anchor?: V }; footprint: { centre: V; lengthMetres: number }; buildingFootprint?: { type: string; coordinates: never } | null }
+interface Spec { id: string; chunkPands?: boolean; suppressOsmIds?: string[]; surveyed?: { anchor?: V }; footprint: { centre: V; lengthMetres: number; widthMetres?: number }; buildingFootprint?: { type: string; coordinates: never } | null }
 const FILE = 'src/canalRecall/ownGround/modelBases.json';
 const OUT_M = 0.75, STEP_M = 2, DEEP_M = 0.3, BURIED_SHARE = 0.3, GAIN = 0.15, HANG_SHARE = 0.1, LIFT_MAX_M = 3;
 /** Only a row of houses follows its street: at least this many buildings over this length, at most this steep. */
 const ROW_PANDS = 3, ROW_M = 40, SLOPE_MAX = 0.025;
-const NAMED = [{ id: 'vdmey-hoofdweg-noord', note: 'e383d4e5 Hoofdweg 449-493: doors and windows half under the pavement' }];
+const NAMED = [
+  { id: 'vdmey-hoofdweg-noord', note: 'e383d4e5 Hoofdweg 449-493: doors and windows half under the pavement' },
+  { id: 'roodenburgh-surinamestraat', note: 'anchor 58 m from centroid; 100 % of walls under ground without wall-rise check' },
+  { id: 'nieuwe-herengracht-181-235', note: 'east-west 7-pand row (45 m wide); 79 % under ground when lengthMetres alone gated slope' },
+  { id: 'epen-hobbemakade', note: 'anchor 65 m from centroid; 70 % of walls under ground before lift' },
+  { id: 'lammers-amsteldijk-noord', note: 'anchor 54 m from centroid; 60 % of walls under ground before sloped lift' },
+  { id: 'de-duif', note: '65 % of walls under ground; discrete quantile search missed the 0.18 m lift' },
+];
 
 const read = async (p: string) => { const b = readFileSync(`public/data/extracts/amsterdam/${p}`); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
 const store = new GroundStore(read, { parks: true, roads: true, rails: true });
@@ -45,25 +52,39 @@ for (const s of specs) {
     }
   }
   if (pts.length < 8) { bare++; continue; }
-  // By id: the two halves of the Hoofdweg block share one anchor.
-  groups.set(s.id, { anchor, pands: s.suppressOsmIds?.length ?? 1, len: s.footprint.lengthMetres, b0, pts });
+  // By id: the two halves of the Hoofdweg block share one anchor. Use the longer footprint axis so east-west rows qualify.
+  groups.set(s.id, { anchor, pands: s.suppressOsmIds?.length ?? 1, len: Math.max(s.footprint.lengthMetres, s.footprint.widthMetres ?? 0), b0, pts });
 }
 /** Share of the walls the ground stands over DEEP_M above the floor (buried), and as far under it (hanging). */
 const shares = (over: number[]): [number, number] => [over.filter(v => v > DEEP_M).length / over.length, over.filter(v => v < -DEEP_M).length / over.length];
-/** The lift that clears the most walls without leaving more than `hang` of them hanging. */
-function fit(g: Group, hang: number): { lift: number; gx: number; gy: number; after: [number, number] } {
-  const n = g.pts.length, c = [0, 1, 2].map(k => g.pts.reduce((a, p) => a + p[k], 0) / n);
-  let gx = 0, gy = 0;
+interface Fit { lift: number; gx: number; gy: number; after: [number, number]; minRise: number; maxRise: number }
+/** Exact lowest 0.01 m lift that minimizes buried walls for a given slope without exceeding `hang`. */
+function fitSlope(g: Group, hang: number, gx: number, gy: number): Fit {
+  const n = g.pts.length, gxR = +gx.toFixed(4), gyR = +gy.toFixed(4);
+  const r = g.pts.map(p => p[2] - gxR * p[0] - gyR * p[1]).sort((a, b) => a - b);
+  const maxH = Math.floor(hang * n), zMax = maxH >= n ? r[n - 1] : r[maxH] + DEEP_M - 1e-4;
+  const liftMax = Math.floor((zMax - g.b0) * 100) / 100;
+  const minB = shares(r.map(v => v - (g.b0 + liftMax)))[0];
+  const tol = minB <= BURIED_SHARE ? Math.min(BURIED_SHARE, minB + 0.01) : minB + 0.01;
+  const maxB = Math.floor(tol * n), zMin = maxB >= n ? r[0] : r[n - 1 - maxB] - DEEP_M + 1e-4;
+  const liftMin = Math.ceil((Math.max(r[0], zMin) - g.b0) * 100) / 100;
+  const lift = +Math.min(liftMax, liftMin).toFixed(2);
+  const rises = g.pts.map(p => lift + gxR * p[0] + gyR * p[1]);
+  return { lift, gx: gxR, gy: gyR, after: shares(r.map(v => v - (g.b0 + lift))), minRise: Math.min(...rises), maxRise: Math.max(...rises) };
+}
+/** The lift that clears the most walls without leaving more than `hang` of them hanging; rows also try a street slope. */
+function fit(g: Group, hang: number): Fit {
+  let best = fitSlope(g, hang, 0, 0);
   if (g.pands >= ROW_PANDS && g.len >= ROW_M) {
+    const n = g.pts.length, c = [0, 1, 2].map(k => g.pts.reduce((a, p) => a + p[k], 0) / n);
     let xx = 20 * n, yy = 20 * n, xy = 0, xz = 0, yz = 0;
     for (const p of g.pts) { const dx = p[0] - c[0], dy = p[1] - c[1], dz = p[2] - c[2]; xx += dx * dx; yy += dy * dy; xy += dx * dy; xz += dx * dz; yz += dy * dz; }
-    const det = xx * yy - xy * xy; gx = (xz * yy - yz * xy) / det; gy = (yz * xx - xz * xy) / det;
+    const det = xx * yy - xy * xy; let gx = (xz * yy - yz * xy) / det, gy = (yz * xx - xz * xy) / det;
     const s = Math.hypot(gx, gy); if (s > SLOPE_MAX) { gx *= SLOPE_MAX / s; gy *= SLOPE_MAX / s; }
+    const sloped = fitSlope(g, hang, gx, gy);
+    if (sloped.after[0] < best.after[0] - 0.02) best = sloped;
   }
-  const r = g.pts.map(p => p[2] - gx * p[0] - gy * p[1]).sort((a, b) => a - b);
-  let best = { z: r[0], cost: 1 };
-  for (let q = 0.02; q < 0.99; q += 0.02) { const z = r[Math.floor(q * n)], [b, h] = shares(r.map(v => v - z)), cost = b; if (h <= hang && cost < best.cost - 0.01) best = { z, cost }; }
-  return { lift: best.z - g.b0, gx, gy, after: shares(r.map(v => v - best.z)) };
+  return best;
 }
 const out: Record<string, { lift: number; gx: number; gy: number }> = {}, rest: string[] = [], before: number[] = [], after: number[] = []; let sunk = 0, left = 0;
 for (const [key, g] of [...groups].sort((a, b) => a[0] < b[0] ? -1 : 1)) {
@@ -72,8 +93,9 @@ for (const [key, g] of [...groups].sort((a, b) => a[0] < b[0] ? -1 : 1)) {
   if (b > BURIED_SHARE) {
     sunk++;
     const hang = Math.max(HANG_SHARE, h), f = fit(g, hang);
-    if (f.lift > 0 && f.lift <= LIFT_MAX_M && f.after[0] <= BURIED_SHARE && f.after[0] <= b - GAIN && f.after[1] <= hang) {
-      const e = out[key] = { lift: +f.lift.toFixed(2), gx: +f.gx.toFixed(4), gy: +f.gy.toFixed(4) };
+    // Check rise across the walls, not only at the anchor: a multi-pand row's anchor can sit 50+ m from its centroid.
+    if (f.maxRise > 0 && f.maxRise <= LIFT_MAX_M && f.minRise >= -LIFT_MAX_M && f.after[0] <= BURIED_SHARE && f.after[0] <= b - GAIN && f.after[1] <= hang) {
+      const e = out[key] = { lift: f.lift, gx: f.gx, gy: f.gy };
       use = g.pts.map(p => p[2] - g.b0 - e.lift - e.gx * p[0] - e.gy * p[1]);
     } else { left++; rest.push(`${key}: ${Math.round(b * 100)} % of its walls over ${DEEP_M} m under the ground; best fit leaves ${Math.round(f.after[0] * 100)} % under, ${Math.round(f.after[1] * 100)} % hanging, lift ${f.lift.toFixed(2)} m`); }
   }
