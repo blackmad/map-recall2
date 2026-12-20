@@ -989,5 +989,47 @@ export function buildRechthuisWatergraafsmeer(_w: number, _d: number, b: Buildin
     pushUpQuad('slate', [midNW[0], REAR_TOP, midNW[1]], [W19_NW_REAR[0], REAR_TOP, W19_NW_REAR[1]], [W19_SW[0], REAR_TOP, W19_SW[1]], [midSE[0], REAR_TOP, midSE[1]]);
   }
 
+  // =========================================================================
+  // BELOW-GROUND FOUNDATION SKIRT (-1.0..0.0 m) FOR WATERGRAAFSMEER DIKE SLOPE
+  // =========================================================================
+  {
+    const SKIRT_Y = -1.0;
+    const skirtWall = (f: Frame, col: Colour = 'greyBrick') => {
+      pushQuad3(col, W3(f, 0, SKIRT_Y, 0), W3(f, f.len, SKIRT_Y, 0), W3(f, f.len, 0, 0), W3(f, 0, 0, 0));
+    };
+    // Volume A (1777 Rechthuis) NE & NW perimeter split around projecting risalits + Tuscan portico plinths
+    const neRc = fNE.len / 2, neRisW = 5.10, neRisL = neRc - neRisW / 2, neRisR = neRc + neRisW / 2;
+    skirtWall(shiftFrame(fNE, 0, 0, neRisL));
+    skirtWall(shiftFrame(fNE, neRisR, 0, fNE.len - neRisR));
+    risalitCheeks(fNE, neRisL, neRisR, SKIRT_Y, 0, 0.24, 'greyBrick');
+    const fNeRisSkirt = shiftFrame(fNE, neRisL, 0.24, neRisW);
+    skirtWall(fNeRisSkirt);
+    // Under Tuscan column plinths & entrance threshold
+    for (const side of [-1, 1]) {
+      slab(fNeRisSkirt, neRisW / 2 + side * 1.48, SKIRT_Y, 0.58, 1.0, 0.58, 'ochre', 1.05 - 0.55, 0);
+    }
+    slab(fNeRisSkirt, neRisW / 2, SKIRT_Y, 2.40, 1.0, 0.45, 'stone', 0, 0.04);
+
+    const nwRc = fNW.len / 2, nwRisW = 8.40, nwRisL = nwRc - nwRisW / 2, nwRisR = nwRc + nwRisW / 2;
+    skirtWall(shiftFrame(fNW, 0, 0, nwRisL));
+    skirtWall(shiftFrame(fNW, nwRisR, 0, fNW.len - nwRisR));
+    risalitCheeks(fNW, nwRisL, nwRisR, SKIRT_Y, 0, 0.24, 'greyBrick');
+    skirtWall(shiftFrame(fNW, nwRisL, 0.24, nwRisW));
+
+    skirtWall(fSW);
+    skirtWall(fSE);
+
+    // Volume B (1-storey TRIB3 link)
+    skirtWall(makeFrame(L_SE, L_NE));
+    skirtWall(makeFrame(L_NE, E_MAIN));
+    skirtWall(makeFrame(C_NW, C_SW));
+
+    // Volume C (1911 SE wing: stone under Middenweg arcade, greyBrick on flanks & rear)
+    skirtWall(makeFrame(W19_SE, W19_NE), 'stone');
+    skirtWall(makeFrame(W19_NW_REAR, W19_SW));
+    skirtWall(makeFrame(W19_SW, W19_SE));
+    skirtWall(makeFrame(W19_NE, W19_NW_REAR));
+  }
+
   flush();
 }
