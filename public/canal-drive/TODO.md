@@ -121,6 +121,13 @@ Free for Antigravity:
   survey does not have (4.87032,52.38743); a road drawn 10 cm under the riding surface (4.99913,52.35117); the rail bridge BRU0147 over
   the road at 4.89680,52.38136.
 
+## Ringweg-Oost over its edge ceiling in check:viaducts (2026-12-20)
+
+- `auto-ringweg-oost-4914-289` reads about 247 m² against 226.3 + 5 %. Cause: #472 lets the cycle path run on under the deck beside the
+  record's two (OSM7039967, `passesUnder`). Of the 23 m² more, 18 are `thin`: long narrow triangles, mostly of that path; 6 are z-fighting.
+- Taking that deck out of `passesUnder` passes (224 m²), but 972 instead of 857 rays from under the decks see the sky, so it was not done.
+- Either cut the strip under the deck into fuller triangles, or review the ceiling, which was measured without the path.
+
 ## Green beds level with the paving: what is left (2026-12-19)
 
 - Beds over 80 m2 stay low: at 100 m2 lifting them fails check:ground-spots at the Spaarndammerstraat mound (its float test

@@ -729,6 +729,11 @@ export function flatDeckAprons(ring: readonly Vec2[], overWater: WaterTest, axis
 const FLAT_TOP_EDGE_M = 3;
 /** How far under the riding surface a top with paving on every side lies: out of sight, and under any chord of the road. */
 const COVERED_DEEP_M = 0.18;
+/**
+ * Decks whose top stays at its own level. OSM7377715 (Coentunnelcircuit): the paving on it is a raised pavement 14 cm over
+ * the top, so nothing grey shows; sunk, the grass of the bank beside it came through the top (check:viaducts' edge faults).
+ */
+export const TOP_KEPT: ReadonlySet<string> = new Set(['OSM7377715']);
 type CrossTest = (x: number, y: number) => boolean;
 /**
  * A bridge's plain top under the surveyed streets on it. The register's outline runs on over the bank, and the top stood
@@ -738,15 +743,132 @@ type CrossTest = (x: number, y: number) => boolean;
  * within a triangle's edge of it, so no triangle that reaches paving keeps a corner over it. Where paving lies on every
  * side it goes COVERED_DEEP_M down: the road's own chords dip up to 10 cm under the surface (IJburglaan, 4.97571,52.36573).
  */
-export function sinkCoveredTop(top: MeshArrays, covered: CrossTest, height: HeightFn): number {
+export function sinkCoveredTop(top: MeshArrays, covered: CrossTest, height: HeightFn, bare?: BareStreets): number {
   let n = 0;
+  const keep = bare?.points.length ? levelCorners(top, bare.points, bare.drawn) : undefined;
   for (let v = 0; v < top.positions.length; v += 3) {
     const x = top.positions[v], y = top.positions[v + 1];
+    const up = keep?.get(v / 3);
+    if (up !== undefined) { if (up) top.positions[v + 2] = Math.min(top.positions[v + 2], height(top.positions[v], top.positions[v + 1]) - up); continue; }
     let hits = covered(x, y) ? 1 : 0;
     for (const r of [FLAT_TOP_EDGE_M / 2, FLAT_TOP_EDGE_M]) for (let a = 0; a < 8; a++) if (covered(x + Math.cos(a * Math.PI / 4) * r, y + Math.sin(a * Math.PI / 4) * r)) hits++;
-    if (hits) { top.positions[v + 2] = Math.min(top.positions[v + 2], height(x, y) - (hits === 17 ? COVERED_DEEP_M : COVERED_TOP_SINK_M)); n++; }
+    if (hits) { top.positions[v + 2] = Math.min(top.positions[v + 2], height(x, y) - (hits === 17 ? (bare ? DRY_DEEP_M : COVERED_DEEP_M) : COVERED_TOP_SINK_M)); n++; }
   }
   return n;
+}
+
+/** COVERED_DEEP_M for a dry way deck: still under the road's chords (10 cm at most), and a strip that is missed is no deeper. */
+const DRY_DEEP_M = 0.12;
+/** The triangles next to the level ones go this far under, so that the slope between level and deep does not start at the strip. */
+const RING_SINK_M = 0.03;
+
+/** The triangles of a mesh (their first index) that hold one of the points. */
+function holding(m: MeshArrays, points: readonly Vec2[]): Set<number> {
+  const P = m.positions, I = m.indices, out = new Set<number>(), bins = new Map<number, Vec2[]>(), key = (i: number, j: number) => (i + 32768) * 65536 + j + 32768;
+  for (const p of points) { const k = key(Math.floor(p[0]), Math.floor(p[1])), l = bins.get(k); if (l) l.push(p); else bins.set(k, [p]); }
+  for (let t = 0; t < I.length; t += 3) {
+    const a = I[t] * 3, b = I[t + 1] * 3, c = I[t + 2] * 3, d = (P[b] - P[a]) * (P[c + 1] - P[a + 1]) - (P[c] - P[a]) * (P[b + 1] - P[a + 1]);
+    if (Math.abs(d) < 1e-9) continue;
+    const j0 = Math.floor(Math.min(P[a + 1], P[b + 1], P[c + 1])), j1 = Math.floor(Math.max(P[a + 1], P[b + 1], P[c + 1])), i1 = Math.floor(Math.max(P[a], P[b], P[c]));
+    search: for (let i = Math.floor(Math.min(P[a], P[b], P[c])); i <= i1; i++) for (let j = j0; j <= j1; j++) for (const [x, y] of bins.get(key(i, j)) ?? []) {
+      const u = ((x - P[a]) * (P[c + 1] - P[a + 1]) - (P[c] - P[a]) * (y - P[a + 1])) / d, v = ((P[b] - P[a]) * (y - P[a + 1]) - (x - P[a]) * (P[b + 1] - P[a + 1])) / d;
+      if (u >= -1e-3 && v >= -1e-3 && u + v <= 1 + 1e-3) { out.add(t); break search; }
+    }
+  }
+  return out;
+}
+
+/**
+ * The corners of a top that stay level: those of the triangles with a bare point in them, where no street is drawn and the top
+ * is what a rider sees. A dry way deck is as wide as its road, and strips of a few centimetres to decimetres between the road's
+ * drawn pieces showed its sunk top as a slot up to 19 cm deep across the lane (the A10's deck ends, 2026-12-20). Such a
+ * triangle stays up whole, so the top is cut in four first: less of it stays up, and it follows the road closer.
+ */
+function levelCorners(top: MeshArrays, bare: readonly Vec2[], covers?: CrossTest): Map<number, number> {
+  // All of it once, so it follows the road closer, then round the bare points again.
+  cutInFour(top, top.indices.map((_, t) => t).filter(t => t % 3 === 0));
+  cutInFour(top, holding(top, bare));
+  const keep = new Set<number>(), I = top.indices;
+  for (const t of holding(top, bare)) keep.add(I[t]).add(I[t + 1]).add(I[t + 2]);
+  // Where this cell draws no street, a neighbour does: its gaps are not seen from here.
+  if (covers) for (let t = 0; t < I.length; t += 3) { const P = top.positions, [a, b, c] = [I[t] * 3, I[t + 1] * 3, I[t + 2] * 3]; if (!covers((P[a] + P[b] + P[c]) / 3, (P[a + 1] + P[b + 1] + P[c + 1]) / 3)) keep.add(I[t]).add(I[t + 1]).add(I[t + 2]); }
+  const out = new Map([...keep].map(v => [v, 0] as [number, number]));
+  for (let t = 0; t < I.length; t += 3) if (keep.has(I[t]) || keep.has(I[t + 1]) || keep.has(I[t + 2])) for (let e = 0; e < 3; e++) if (!out.has(I[t + e])) out.set(I[t + e], RING_SINK_M);
+  return out;
+}
+
+/** Where no street is drawn beside the drawn ones (`points`), and whether this cell draws one at a point. */
+export interface BareStreets { points: Vec2[]; drawn: CrossTest }
+
+/**
+ * These triangles of a top in four, at their edges' middles, the ones beside them in two or three, so that no edge has a corner
+ * on one side only. The top's outline is not cut: a corner on it rounds off the line (by under a millimetre, enough for
+ * check:viaducts to read the street below at the Henk Sneevlietweg's deck end).
+ */
+function cutInFour(top: MeshArrays, tris: Iterable<number>): void {
+  const I = top.indices, id = (a: number, b: number) => (a < b ? `${a},${b}` : `${b},${a}`), uses = new Map<string, number>(), mids = new Map<string, number>(), out: number[] = [];
+  const edges = (t: number): [number, number][] => [[I[t], I[t + 1]], [I[t + 1], I[t + 2]], [I[t + 2], I[t]]];
+  for (let t = 0; t < I.length; t += 3) for (const [a, b] of edges(t)) uses.set(id(a, b), (uses.get(id(a, b)) ?? 0) + 1);
+  for (const t of tris) for (const [a, b] of edges(t)) {
+    const k = id(a, b);
+    if (uses.get(k) === 1 || mids.has(k)) continue;
+    const n = top.positions.length / 3;
+    for (const arr of [top.uvs, top.colors, top.positions]) if (arr?.length) { const s = arr.length / n; for (let q = 0; q < s; q++) arr.push((arr[a * s + q] + arr[b * s + q]) / 2); }
+    mids.set(k, n);
+  }
+  for (let t = 0; t < I.length; t += 3) {
+    let [a, b, c] = [I[t], I[t + 1], I[t + 2]], ab = mids.get(id(a, b)), bc = mids.get(id(b, c)), ca = mids.get(id(c, a));
+    const n = [ab, bc, ca].filter(v => v !== undefined).length;
+    if (n === 3) { out.push(a, ab!, ca!, ab!, b, bc!, ca!, bc!, c, ab!, bc!, ca!); continue; }
+    if (!n) { out.push(a, b, c); continue; }
+    // Turned so that ab is the one cut edge, or of two the whole one.
+    while (n === 1 ? ab === undefined : ab !== undefined) [a, b, c, ab, bc, ca] = [b, c, a, bc, ca, ab];
+    if (n === 1) out.push(a, ab!, c, ab!, b, c); else out.push(a, b, bc!, a, bc!, ca!, ca!, bc!, c);
+  }
+  top.indices = out;
+}
+
+/** How far outside a drawn street's edge bare ground is looked for, and how often along it, metres. */
+const BARE_OFF_M = 0.01, BARE_STEP_M = 0.5;
+/** Points just outside the edges of these streets, in the box, where none of them is drawn at the riding surface (a street DRAWN_NEAR_M lower passes under the deck). */
+export function bareBeside(meshes: readonly MeshArrays[], box: readonly number[], height: HeightFn): BareStreets {
+  const drawn = drawnOver(meshes, box), out: Vec2[] = [];
+  for (const { positions: P, indices: I } of meshes) {
+    const edges = new Map<number, number>(), N = P.length / 3, inBox = (v: number) => P[v * 3] > box[0] && P[v * 3] < box[2] && P[v * 3 + 1] > box[1] && P[v * 3 + 1] < box[3];
+    // An edge of one triangle only is the mesh's border; kept with the side its triangle lies on.
+    for (let t = 0; t < I.length; t += 3) { if (!inBox(I[t]) && !inBox(I[t + 1]) && !inBox(I[t + 2])) continue; for (let e = 0; e < 3; e++) { const a = I[t + e], b = I[t + (e + 1) % 3], k = a < b ? a * N + b : b * N + a; edges.set(k, edges.has(k) ? -1 : I[t + (e + 2) % 3]); } }
+    for (const [k, c] of edges) {
+      if (c < 0) continue;
+      const a = Math.floor(k / N) * 3, b = (k % N) * 3, dx = P[b] - P[a], dy = P[b + 1] - P[a + 1], l = Math.hypot(dx, dy);
+      if (l < 1e-6) continue;
+      const side = dx * (P[c * 3 + 1] - P[a + 1]) - dy * (P[c * 3] - P[a]) > 0 ? -1 : 1, ox = -dy / l * side * BARE_OFF_M, oy = dx / l * side * BARE_OFF_M, n = Math.ceil(l / BARE_STEP_M);
+      for (let i = 0; i < n; i++) { const f = (i + 0.5) / n, x = P[a] + dx * f + ox, y = P[a + 1] + dy * f + oy; if (x < box[0] || x > box[2] || y < box[1] || y > box[3]) continue; if (drawn(x, y) < height(x, y) - DRAWN_NEAR_M) out.push([x, y]); }
+    }
+  }
+  return { points: out, drawn: (x, y) => drawn(x, y) >= height(x, y) - DRAWN_NEAR_M };
+}
+/** A street drawn this far (m) under the riding surface or more is not on the deck. */
+const DRAWN_NEAR_M = 0.15;
+
+/** The highest of these meshes at a point in the box, -Infinity where none lies. Their triangles are binned, so a long deck costs no raster. */
+function drawnOver(meshes: readonly MeshArrays[], [x0, y0, x1, y1]: readonly number[]): HeightFn {
+  const B = 4, bins = new Map<number, number[]>(), T: number[] = [], key = (i: number, j: number) => (i + 8192) * 16384 + j + 8192;
+  for (const { positions: P, indices: I } of meshes) for (let t = 0; t < I.length; t += 3) {
+    const a = I[t] * 3, b = I[t + 1] * 3, c = I[t + 2] * 3, xa = Math.min(P[a], P[b], P[c]), xb = Math.max(P[a], P[b], P[c]), ya = Math.min(P[a + 1], P[b + 1], P[c + 1]), yb = Math.max(P[a + 1], P[b + 1], P[c + 1]);
+    if (xb < x0 || xa > x1 || yb < y0 || ya > y1) continue;
+    const d = (P[b] - P[a]) * (P[c + 1] - P[a + 1]) - (P[c] - P[a]) * (P[b + 1] - P[a + 1]);
+    if (Math.abs(d) < 1e-9) continue;
+    const n = T.length; T.push(P[a], P[a + 1], P[a + 2], P[b] - P[a], P[b + 1] - P[a + 1], P[b + 2] - P[a + 2], P[c] - P[a], P[c + 1] - P[a + 1], P[c + 2] - P[a + 2], d);
+    for (let i = Math.floor(Math.max(xa, x0) / B); i <= Math.floor(Math.min(xb, x1) / B); i++) for (let j = Math.floor(Math.max(ya, y0) / B); j <= Math.floor(Math.min(yb, y1) / B); j++) { const k = key(i, j), l = bins.get(k); if (l) l.push(n); else bins.set(k, [n]); }
+  }
+  return (x, y) => {
+    let z = -Infinity;
+    for (const n of bins.get(key(Math.floor(x / B), Math.floor(y / B))) ?? []) {
+      const dx = x - T[n], dy = y - T[n + 1], u = (dx * T[n + 7] - T[n + 6] * dy) / T[n + 9], v = (T[n + 3] * dy - dx * T[n + 4]) / T[n + 9];
+      if (u >= -1e-6 && v >= -1e-6 && u + v <= 1 + 1e-6) z = Math.max(z, T[n + 2] + T[n + 5] * u + T[n + 8] * v);
+    }
+    return z;
+  };
 }
 
 /**

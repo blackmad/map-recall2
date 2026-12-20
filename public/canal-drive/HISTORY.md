@@ -1,5 +1,23 @@
 # Canal Recall — what is built
 
+## No slot across the road at a highway deck's end (2026-12-20)
+
+- `check:viaducts` failed at 52 registered decks with a step of 0.06 to 0.21 m at the deck's end (two more are known failures).
+  Cause: #478. `sinkCoveredTop` puts a top with paving on every side 18 cm under the road. A dry way deck's top shows in the gaps
+  between the road's surveyed pieces, so each gap became a slot.
+- The gaps are not in the survey: they are strips of 2 cm to a few decimetres where no street is drawn. `bareBeside` looks for them
+  1 cm outside the edges of the drawn streets. `levelCorners` keeps the triangles of a dry way deck's top that hold one level with
+  the road, and those where this cell draws no street (a neighbour does, and its gaps are not seen). The ones next to them go 3 cm
+  under, the rest 12 cm. The top is cut finer first, never along its outline. No limit moved. A test pins the end at the
+  Ringweg-West (4.84215,52.36595).
+- Tried and dropped: no sink at all, or 2 cm everywhere (565 m² of grey patches citywide against 434 on main); gaps in the survey
+  (most steps stayed); a 5 cm grid over the whole top (70 % longer to build a highway cell).
+- Patches citywide: 444 m² (main 434). Building the nine cells with highway decks: 52.6 s against 47.3 (11 % longer).
+- `TOP_KEPT`: the Coentunnelcircuit's deck (OSM7377715) keeps its top. Its paving lies 14 cm over it, so no grey shows, and the sink
+  let the bank's grass through.
+- `FLOORS_OFF`: `auto-rail-5501-2163` and `auto-rail-service-6385-2701` had a dip of 0.45 and 0.24 m since #472's floors. The floors
+  beside them stand down, as for the other records on that list (only with the registered decks drawn, off in the game).
+
 ## Smoothed roads take the land beside them along (2026-12-20, behind `?levels=1`)
 
 - The car-road smoothing moved only the land grid's nodes inside a carriageway, so the surface bent along the kerb between a smoothed
