@@ -69,6 +69,27 @@ test('rail bridge: over water a through girder spans bank to bank, never a pier 
   assert.ok(Math.abs(Math.max(...zs) - (6 + GIRDER.rise)) < 1e-6, 'the girder top stands over the ballast');
 });
 
+test('rail bridge: buried girder/parapet is omitted where a cycleway crosses above it (Sloterdijk 4.83720,52.38759, way 444752994)', async () => {
+  const { GIRDER } = await import('./railBridge.ts');
+  // 60 m rail bridge with water at x 0..10 (triggers girder style), elevated over water/land (ground 0),
+  // then passing under an elevated plaza/cycleway at x 24..36 (ground 5.1, deck top 5.15, soffit 4.05).
+  const st = deck(60, 5.15);
+  const under = (x: number): UnderKind => (x < 10 ? 'water' : x >= 24 && x <= 36 ? 'road' : 'land');
+  const ground = (x: number) => (x >= 24 && x <= 36 ? 5.1 : 0);
+  const r = railBridgeMesh({ stations: st, own: st.slice(1).map(() => true), ground, under, far: false });
+  const P = r.mesh.positions;
+  // Girder still drawn over the open water/land spans (top reaches 5.15 + GIRDER.rise = 6.40).
+  let openGirderVerts = 0, crossingGirderVerts = 0;
+  for (let i = 0; i < P.length; i += 3) {
+    if (P[i + 2] > 5.5) {
+      if (P[i] > 25 && P[i] < 35) crossingGirderVerts++;
+      if (P[i] < 10) openGirderVerts++;
+    }
+  }
+  assert.ok(openGirderVerts > 0, `expected girder over water span (top ${5.15 + GIRDER.rise})`);
+  assert.equal(crossingGirderVerts, 0, 'no girder parapet walling off the crossing cycleway');
+});
+
 test('rail bridge: no pier where the deck sits on its embankment, and placement spans the gaps', () => {
   const st = deck(40);
   const sites = pierSites({ stations: st, own: [], ground: x => (x < 10 ? 5.5 : 0), under: () => 'land', far: false });
