@@ -1143,13 +1143,44 @@ function fillPanes(b: Builder, look: TemplateLook, input: RetailFrontInput, c0: 
 export const GLASS_LETTER_H = 0.5;
 function glassName(b: Builder, look: TemplateLook, input: RetailFrontInput, word: string, segs: ReadonlyArray<readonly [number, number]>, zr: number, head: number): void {
   const g = look.glassWord!;
-  // The widest bay: gilt or film lettering runs across a window's panes, behind its mullions.
+  // The widest bay: fit the name cleanly inside one window pane if possible, or split multi-word names across two
+  // adjacent panes so mullions never cut through letters (note 1c43a774, Mr Meat / Bank Hotel).
   let best: [number, number] | null = null;
   for (const [c0, c1] of segs) if (c1 - c0 >= 0.4 && (!best || c1 - c0 > best[1] - best[0])) best = [c0, c1];
   if (!best) return;
   const face = look.face && input.faces !== undefined ? { face: look.face, layer: input.faces + ['serif', 'condensed', 'script'].indexOf(look.face) } : undefined;
   const text = face?.face === 'script' ? titleCase(word) : word;
-  b.word(text, best[0] + 0.15, best[1] - 0.15, zr + (head - zr) * g.at, FRONT.contentOutM + 0.03, GLASS_LETTER_H, g.ink, g.ground, false, input.letters, face);
+  const zMid = zr + (head - zr) * g.at, o = FRONT.contentOutM + 0.03;
+  const panes = Math.max(1, Math.ceil((best[1] - best[0]) / (look.paneM ?? FRONT.paneMaxM)));
+  const pw = (best[1] - best[0]) / panes, pad = FRONT.mullionM / 2 + 0.08, paneClear = pw - 2 * pad;
+  if (panes > 1 && paneClear >= 0.4) {
+    // 1. Prefer fitting the whole name inside a single central pane.
+    if (fitWord(text, paneClear, GLASS_LETTER_H, face?.face, { keepFullMultiWord: true })) {
+      const k = Math.floor((panes - 1) / 2);
+      b.word(text, best[0] + k * pw + pad, best[0] + (k + 1) * pw - pad, zMid, o, GLASS_LETTER_H, g.ink, g.ground, false, input.letters, face, true);
+      return;
+    }
+    // 2. Otherwise split multi-word names cleanly across two adjacent central panes.
+    const words = text.trim().split(/\s+/).filter(Boolean);
+    if (words.length >= 2) {
+      let bestSplit: [string, string] | null = null, bestMax = Infinity;
+      for (let i = 1; i < words.length; i++) {
+        const l = words.slice(0, i).join(' '), r = words.slice(i).join(' '), m = Math.max(l.length, r.length);
+        if (m < bestMax) { bestMax = m; bestSplit = [l, r]; }
+      }
+      if (bestSplit) {
+        const fL = fitWord(bestSplit[0], paneClear, GLASS_LETTER_H, face?.face, { keepFullMultiWord: true });
+        const fR = fitWord(bestSplit[1], paneClear, GLASS_LETTER_H, face?.face, { keepFullMultiWord: true });
+        if (fL && fR) {
+          const h = Math.min(fL.heightM, fR.heightM), k = Math.floor((panes - 2) / 2);
+          b.word(bestSplit[0], best[0] + k * pw + pad, best[0] + (k + 1) * pw - pad, zMid, o, h, g.ink, g.ground, false, input.letters, face, true);
+          b.word(bestSplit[1], best[0] + (k + 1) * pw + pad, best[0] + (k + 2) * pw - pad, zMid, o, h, g.ink, g.ground, false, input.letters, face, true);
+          return;
+        }
+      }
+    }
+  }
+  b.word(text, best[0] + 0.15, best[1] - 0.15, zMid, o, GLASS_LETTER_H, g.ink, g.ground, false, input.letters, face);
 }
 
 /** Storefronts 2.0: mount blade signs below the cornice cap (`top - 0.15 m`) so nothing pokes above the fascia roofline. */

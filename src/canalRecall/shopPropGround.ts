@@ -7,7 +7,8 @@
 // SIDEWALK_TOP in shopPropGround.test.ts. Off: 0, every vertex as before.
 import { propGroundOn } from './shopFixFlags.js';
 
-/** The pavement's top over a building's base (m): the sidewalk plane and a centimetre for its drape. */
-export const PROP_PAVEMENT_LIFT_M = 0.15;
+/** The pavement's top over a building's base (m): SIDEWALK_TOP (0.14) + DRAPE_TOL.foot.float (0.03), so parked bike
+ *  tyres never sink into draped pavement over hollows (note 3f050446). */
+export const PROP_PAVEMENT_LIFT_M = 0.17;
 /** The lift the outside props take (0 with `?propGround=1` off). */
 export const propPavementLift = (): number => (propGroundOn() ? PROP_PAVEMENT_LIFT_M : 0);
