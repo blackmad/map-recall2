@@ -1,0 +1,18 @@
+{
+ "pair": "wn-station-muiderpoort",
+ "sheet": "/Users/blackmad/.gemini/antigravity/brain/646d11e1-b9a7-4adc-a2e8-3a3df000f85e/scratch/blind-20261220",
+ "n": 3,
+ "outcome": "win",
+ "why": "after closer, both broken",
+ "reason": "the main bridge deck spans cleanly in 2 instead of sagging as in 1, though both still show a floating grey slab on the left",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "f9fcaf2d1f43d80a706e4d1b8c510353699b4a1f",
+   "after": "4b2bf8d952f86c8bf61796fbbdb1e32e719ed68f"
+  }
+ ],
+ "answer": "/Users/blackmad/.gemini/antigravity/brain/646d11e1-b9a7-4adc-a2e8-3a3df000f85e/scratch/blind-20261220/answer.txt"
+}

@@ -1,0 +1,18 @@
+{
+ "pair": "wn-model-bases-roodenburgh",
+ "sheet": "/Users/blackmad/.gemini/antigravity/brain/646d11e1-b9a7-4adc-a2e8-3a3df000f85e/scratch/blind-20261220",
+ "n": 7,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the large red-brick building on the right sits cleanly with its full ground floor in 2; in 1 its ground floor is buried in the terrain",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "fddfaf0f4fa76e39612c8680f465932e9464c7bf",
+   "after": "94faf946e1bc289974388b5b84d4a393d4fce330"
+  }
+ ],
+ "answer": "/Users/blackmad/.gemini/antigravity/brain/646d11e1-b9a7-4adc-a2e8-3a3df000f85e/scratch/blind-20261220/answer.txt"
+}
