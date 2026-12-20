@@ -44,23 +44,8 @@ Was Claude's, landed (A in #478, B in #487, C in #476; what is left of each is i
   Muiderpoort and Centraal east and takes Westerdokskade from 253 sky spots to 22. Photos and checks are in progress.
 
 Free for Antigravity:
-0a. **P0: draw the missing decks over streets we lowered** (David on "More streets run level under bridges", first pair: "why isn't there a
-   viaduct over this?"). The Overschiestraat at 4.83962,52.34545 (cycle path 115607423) runs in an open cutting where the Henk Sneevlietweg should
-   cross it. Same at the Vlaardingenlaan under the A10 (4.8410,52.34692; cycle paths 120416725 and 125607506).
-   Cause, confirmed 2026-12-20: the default game has no deck within 60 m of either place. The decks exist only in the bridge records, which are off
-   (`dryWayDecks`): with them on, OSM32011066 and OSM7381627 stand about 6 m over the first street, and OSM7381743, 7381814, 7381815 and 776821855 over
-   the second. Turning the records on citywide reports 339 blocked streets instead of 101; trace those first (about 250 new:
-   Kattenburgerstraat, Solitudolaan, Europaboulevard, Weesperzijde). Switching them on is David's decision.
-   Check: `check-under-decks.ts --registered`, `check:viaducts`.
-0b. **P0: open gaps between a wall and the bank and deck behind it, with sky showing** (David: "the gaps here between the wall and the elevation, and
-   the ability to see sky are still issues"). The frame is `whats-new/2026-12-20/wall-w37746966-after.png`, the sixth in "Straight walls beside the
-   underpasses": cycle path 37746966 under the rail viaduct, from 4.94533,52.32693 looking south-east. This is NOT Muiderpoort.
-   A thin flat wall stands by itself on the right. The paved bank behind it is not joined to it, at the near end or at the top, the wall's foot stops
-   short of the paving, and sky shows in strips between the deck's beams over the bank at the upper right.
-   Likely causes, not traced: `stage-under-rail-walls.ts` draws the wall as a sheet, with the street's level running on 2 m behind it, so nothing closes
-   the space to the bank; and the deck stops short over the bank, with only separate track beams there.
-   Check: `npm run check:deck-sky -- --places=<json file with [["w37746966",4.94533,52.32693]]>` (add it to PLACES), `check:viaducts`, and a street-level frame.
-   Muiderpoort itself still has single sky rays (local 2127,-984).
+0a. **P0: draw the missing decks over streets we lowered**: landed in #512 (integrated 2026-12-20) — `decksOverFloors` draws registered motorway/viaduct decks over lowered streets (`Overschiestraat` `w115607423`, `Vlaardingenlaan` `w120416725`/`w125607506`, `Henk Sneevlietweg`, `Europaboulevard`, `A10 Basisweg`), fixing `slabOnly` and mid-air deck ends. Switching `--registered` on globally remains David's decision (citywide blocked count dropped from 339 → 230).
+0b. **P0: open gaps between a wall and the bank and deck behind it, with sky showing**: landed in #514 (integrated 2026-12-20) — solid retaining walls (`WALL_DEPTH_M` top cap, closed end returns, buried foot) with `+2 m` wall-floor backing at `w37746966`, continuous deck-depth transition soffit on raised tracks, and Muiderpoort sky ray cleared (`1 → 0`).
 1. **Bridge railings folding in, the remaining cases** (after #473 lands, or branch from lane/footbridge-rails-20261219):
    `npm run check:rail-folds` lists 203. Most of the ones checked are decks that narrow over the water, where the rail
    follows the drawn edge; 203 is not fully triaged. Fix the 3 that #473 made worse first: new folds of 1.2 m at
@@ -75,10 +60,9 @@ Free for Antigravity:
    Claude's ground lane has stopped, so nothing here is claimed). 101 crossings of 1,643 are blocked. Work down the list, worst first, streets
    and cycle paths before footpaths and motorway lanes. Numbers are metres blocked; find a place by its way id.
    - **Sloterdijk / Carrascoplein**, **Muiderpoort / Wijttenbachstraat**, **Diemen Zuid**: rail underpasses cleared in the 2026-12-20 batch (#506; 14 → 7 rail crossings); remaining busways/footpaths/banks at those stations still need a pass.
-   - **Duivendrecht** (4.93690,52.32321): Stationsplein busway 181251825 (43: the ground and the road heave), footpaths 186822109 (15.5), 186822113 (1.5).
-     Sky strips in the ground at 4.93519,52.32346.
-   - **Amstel** Julianapassage (4.91753,52.34650): footpaths 422954807 (56), 398813090 (12), 398813089 (11).
-   - **Cruquiuskade / Zeeburgerpad** (4.93257,52.36749): 124840798 (2), 115708744 (1.5), 115708745 (1.5), 501057682 (2).
+   - **Duivendrecht** (4.93690,52.32321): Stationsplein busway 181251825 and footpaths 186822109, 186822113 cleared in #513 (integrated 2026-12-20; `0.0 m` blocked). Sky strips in the ground at 4.93519,52.32346 still open.
+   - **Amstel** Julianapassage (4.91753,52.34650): footpaths 422954807, 398813090, 398813089 cleared in #513 (integrated 2026-12-20; `0.0 m` blocked).
+   - **Cruquiuskade / Zeeburgerpad** (4.93257,52.36749): 124840798, 115708744, 115708745, 501057682 cleared in #513 (integrated 2026-12-20; `0.0 m` blocked).
    - **Changiweg** (4.84440,52.38881): 739567704 (52.5), 122394040 (47), 1448199666 (30.5), 739569481 (24.5), 492623148 (13.5). Nearly done on the WIP
      branch below; start there.
    - **Overschiestraat** (4.84099,52.34335): 7381205 (1.5), 224504154 (3.5), 93467504 (0.5), and the A10's own lanes above it (6 ways, 4 to 11).
