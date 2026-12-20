@@ -1405,7 +1405,8 @@ export class OwnGround {
       // Parks (parks.ts): textured surfaces, ponds like the canals, one vertex-coloured mesh each for hedges and furniture.
       lawn: std({ map: this.canvasTexture(256, 5, (g, s) => { noise(g, s, G.lawn, 18, 2); stripes(g, s); }), roughness: 1 }),
       // Courtyard green (groundCell COURTYARD_ROAD_M): the muted garden tone, no mowing stripes.
-      garden: std({ map: this.canvasTexture(256, 5, (g, s) => noise(g, s, levelsFlag() ? gardenTone(G.lawn, MEADOW_TONE.grey, MEADOW_TONE.darker) : gardenTone(G.lawn), 18, 2)), roughness: 1 }),
+      // With ?levels=1 or ?groundSettle=1: open-ground meadows lose the grey-green cast (groundLook MEADOW_TONE).
+      garden: std({ map: this.canvasTexture(256, 5, (g, s) => noise(g, s, levelsFlag() || trialOn(groundTrialFlags(), 'groundSettle') ? gardenTone(G.lawn, MEADOW_TONE.grey, MEADOW_TONE.darker) : gardenTone(G.lawn), 18, 2)), roughness: 1 }),
       bed: std({ map: this.canvasTexture(256, 3, (g, s) => { noise(g, s, G.bed.soil, 24, 2); dabs(g, s, G.bed.leaf, 260, 3, 7); }), roughness: 1 }),
       shrub: std({ map: this.canvasTexture(256, 6, (g, s) => { noise(g, s, G.shrub.base, 22, 3); dabs(g, s, G.shrub.leaf, 160, 6, 14); }), roughness: 1 }),
       bark: std({ map: this.canvasTexture(256, 2, (g, s) => noise(g, s, G.bark, 40, 3)), roughness: 1 }),
