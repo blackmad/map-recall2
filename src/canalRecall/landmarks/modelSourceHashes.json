@@ -1,5 +1,5 @@
 {
-  "toolchain": "09f0eeddfb48ae33b974eef0a3af0e28e37964da2c9815948db2e22fdf0d83ab",
+  "toolchain": "2fca284d37b12004975d9d2111321a79a854a2beda888cf896c63f581ac456a0",
   "models": {
     "abn-amro-hoofdkantoor": "7c4d295be5942aea3f67bb7e27173678ee012e79581cd7a1435885812e58482d",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -81,6 +81,7 @@
     "bloemgracht-121-129": "aa4d2f5ba2362f799ef44711a8181ca6bc8acbc3ea4b14e13252942aaae10613",
     "bloemgracht-20-36": "3b3bef5e16ecf04ba1183731f45fa8c3552aa40b066fd175eaef9f0ecaeba41c",
     "bloemgracht-63-87": "bde913ebbf204a21764e4179034b8fd2be081fcb0322c32710c518cadd32c1ff",
+    "bloemgrachtkerk": "a7f9315ae34c354314e2f53a9fa6aab7b6127c7c076f8050fe9df47849bf289f",
     "blok0-ij4you": "03a045ff798fe971c3efd549ded9e94106119c8b3738e0478ab5a02fe1583d83",
     "bogortuin-101": "b7121cfcc51262da1cc869c76ffda7b04b723fda33689a3e8a7be7b0ded4a2c3",
     "booking-hq": "0e16c5ff9cfa3b8e9950016781f052e62d6d6e1f90205989fe748887097808b8",

@@ -295612,5 +295612,95 @@
         ]
       ]
     }
+  },
+  {
+    "id": "bloemgrachtkerk",
+    "name": "Bloemgrachtkerk",
+    "modelUrl": "./models/bloemgrachtkerk.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012168159"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.88021691,
+        52.37483986
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 24.3,
+      "widthMetres": 11.4
+    },
+    "surveyed": {
+      "anchor": [
+        4.88021691,
+        52.37483986
+      ],
+      "northOffsetDegrees": 0,
+      "source": "Vertex average of BAG 0363100012168159 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above 3DBAG ground 0.48 m NAP (scripts/landmarks/bloemgrachtkerk-footprints.json). Willem II Neo-Gothic Bloemgracht 98 front (four plastered stone pilasters with pinnacles, classical white-plastered portico, monumental 6-spoke rosette window, flanking arched windows/doors, stepped brick corbel-table arcades and central gable blind arcade) from Gemeente Amsterdam panoramas recording_2025-07-03_08-35-58_00675 (2025-07-03) and b_20241216_0911_Track09_Sphere_00057 (2024, CC BY 4.0) and 3DBAG LoD2.2 (CC BY 4.0)."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 17.3,
+    "bagYear": 1860,
+    "materialOverrides": {
+      "brick": "#9e6650",
+      "stone": "#b8b6ae",
+      "white": "#eceae2",
+      "slate": "#4a4d54",
+      "glass": "#7c9899",
+      "bronze": "#6b4a33",
+      "dark": "#2e2c2a"
+    },
+    "attribution": {
+      "title": "Bloemgrachtkerk, Bloemgracht 98 (1880, Willem II Neo-Gothic, Rijksmonument 518325)",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012168159",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on BAG 0363100012168159 footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0) and facade proportions from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.88033785,
+            52.3747415
+          ],
+          [
+            4.88026135,
+            52.37487179
+          ],
+          [
+            4.8802495,
+            52.37489196
+          ],
+          [
+            4.88021855,
+            52.37494467
+          ],
+          [
+            4.88009087,
+            52.37491646
+          ],
+          [
+            4.88005976,
+            52.37490958
+          ],
+          [
+            4.88018058,
+            52.37470384
+          ],
+          [
+            4.88033682,
+            52.3747391
+          ],
+          [
+            4.88033785,
+            52.3747415
+          ]
+        ]
+      ]
+    }
   }
 ]

@@ -1131,6 +1131,11 @@
       "version": "e6a888fd249b6fb0",
       "dateSource": "asset-update"
     },
+    "bloemgrachtkerk": {
+      "updatedAt": "2026-12-20T12:41:39.411Z",
+      "version": "5ba4dfce58955d31",
+      "dateSource": "asset-update"
+    },
     "blok0-ij4you": {
       "updatedAt": "2026-11-14T03:45:48.553Z",
       "version": "21f09645ab843ca1",
@@ -5641,9 +5646,29 @@
       "version": "1e3ae7d1077b08c0",
       "dateSource": "asset-update"
     },
+    "huis-met-de-kolommen.lod1": {
+      "updatedAt": "2026-12-20T11:39:13.358Z",
+      "version": "09a2741a8b0794e6",
+      "dateSource": "asset-update"
+    },
+    "huis-met-de-kolommen.lod2": {
+      "updatedAt": "2026-12-20T11:39:13.359Z",
+      "version": "27f7fb0673867f9e",
+      "dateSource": "asset-update"
+    },
     "huis-van-brienen": {
       "updatedAt": "2026-12-20T09:19:09.901Z",
       "version": "0deb9160f539f377",
+      "dateSource": "asset-update"
+    },
+    "huis-van-brienen.lod1": {
+      "updatedAt": "2026-12-20T11:39:13.361Z",
+      "version": "c2e1428dcf33baa0",
+      "dateSource": "asset-update"
+    },
+    "huis-van-brienen.lod2": {
+      "updatedAt": "2026-12-20T11:39:13.361Z",
+      "version": "3e980a38a9a99cd4",
       "dateSource": "asset-update"
     },
     "huize-frankendael": {
@@ -8166,6 +8191,16 @@
       "version": "7d972e2d9d9014d3",
       "dateSource": "asset-update"
     },
+    "montessorischool-de-eilanden.lod1": {
+      "updatedAt": "2026-12-20T04:07:21.834Z",
+      "version": "1fc0905f48b5728b",
+      "dateSource": "asset-update"
+    },
+    "montessorischool-de-eilanden.lod2": {
+      "updatedAt": "2026-12-20T04:07:21.835Z",
+      "version": "84882773d9f11921",
+      "dateSource": "asset-update"
+    },
     "monument-indie-nederland": {
       "updatedAt": "2026-11-29T00:21:27.907Z",
       "version": "a1c477a3d9cf44f3",
@@ -8372,13 +8407,13 @@
       "dateSource": "asset-update"
     },
     "museum-of-bags-and-purses.lod1": {
-      "updatedAt": "2026-12-17T16:41:12.749Z",
-      "version": "23028d10ab266b2f",
+      "updatedAt": "2026-12-20T11:39:13.363Z",
+      "version": "5b4620d1210eefbe",
       "dateSource": "asset-update"
     },
     "museum-of-bags-and-purses.lod2": {
-      "updatedAt": "2026-12-17T16:41:13.529Z",
-      "version": "727b4d6dad44b81d",
+      "updatedAt": "2026-12-20T11:39:13.363Z",
+      "version": "d8ceea251925fa51",
       "dateSource": "asset-update"
     },
     "museum-van-loon": {

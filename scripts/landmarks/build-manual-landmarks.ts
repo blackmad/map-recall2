@@ -794,6 +794,7 @@ import {buildHotelArena} from './hotel-arena-builder';
 import {buildAstoria} from './astoria-builder';
 import {buildHuisMetDeKolommen} from './huis-met-de-kolommen-builder';
 import {buildOnzeLieveVrouwekerk} from './onze-lieve-vrouwekerk-builder';
+import {buildBloemgrachtkerk} from './bloemgrachtkerk-builder';
 import {buildApollohal} from './apollohal-builder';
 import {buildHuisMetDeKabouters} from './huis-met-de-kabouters-builder';
 import {buildStadsbankVanLening} from './stadsbank-van-lening-builder';
@@ -1919,6 +1920,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='astoria')buildAstoria(w,d,helpers);
     else if(id==='huis-met-de-kolommen')buildHuisMetDeKolommen(w,d,helpers);
     else if(id==='onze-lieve-vrouwekerk')buildOnzeLieveVrouwekerk(w,d,helpers);
+    else if(id==='bloemgrachtkerk')buildBloemgrachtkerk(w,d,helpers);
     else if(id==='apollohal')buildApollohal(w,d,helpers);
     else if(id==='huis-met-de-kabouters')buildHuisMetDeKabouters(w,d,helpers);
     else if(id==='stadsbank-van-lening')buildStadsbankVanLening(w,d,helpers);
