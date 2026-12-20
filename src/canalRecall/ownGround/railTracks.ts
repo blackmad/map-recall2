@@ -476,9 +476,17 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
       } else railIdx.push([]);
       if (onSlab) {
         // A yard of bridge tracks shares one deck: the slab runs on under the bed's yard run (no water between tracks).
-        // A bridge's slab is slabDepth deep; a raised track's reaches down into the ground beside it.
+        // A bridge's slab is slabDepth deep; a raised track's reaches down into the ground beside it, EXCEPT where a
+        // street, water, or lowered under-rail floor lies underneath (e.g. a skew street at a bridge's end: w739107380,
+        // w30768416), where dropping to `input.height` walls off the underpass.
         const sl = at(i, lr == null ? S.slabHalf : lr + RAIL_MERGE.overlap), sr = at(i, -(rr == null ? S.slabHalf : rr + RAIL_MERGE.overlap)), st = t - S.topLift;
-        const sb = decked(i) ? st - S.slabDepth : Math.min(st - S.slabDepth, input.height(sl[0], sl[1]), input.height(sr[0], sr[1])) - 0.2;
+        const openAt = (p: Vec2) => {
+          const u = input.under?.(p[0], p[1]);
+          if (u === 'road' || u === 'water' || input.surveyed?.(p[0], p[1])) return true;
+          return !!input.bedLand && input.bedLand(p[0], p[1]) - input.height(p[0], p[1]) > 0.4;
+        };
+        const openSlab = decked(i) || openAt(pts[i]) || openAt(sl) || openAt(sr);
+        const sb = openSlab ? st - S.slabDepth : Math.min(st - S.slabDepth, input.height(sl[0], sl[1]), input.height(sr[0], sr[1])) - 0.2;
         slabIdx.push([
           v(slab, sl[0], sl[1], st, 0, vv, RAIL_COLOURS.slab), v(slab, sl[0], sl[1], sb, 0, vv, RAIL_COLOURS.foot),
           v(slab, sr[0], sr[1], st, 0, vv, RAIL_COLOURS.slab), v(slab, sr[0], sr[1], sb, 0, vv, RAIL_COLOURS.foot),

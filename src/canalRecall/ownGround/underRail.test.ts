@@ -64,3 +64,26 @@ test('a dip\'s fill planned on the embankment goes where the street under it was
   assert.equal(fillOnFloor({ pts: [[2, 0], [8, 0]], z: [4.9, 4.9], depth: 0.43 }, relief, drop), false, 'not over a floor');
   assert.equal(fillOnFloor({ pts: [[12, 0], [18, 0]], z: [-0.7, -0.7], depth: 0.33 }, relief, drop), false, 'a dip in the lowered street itself');
 });
+
+test('a dip fill whose endpoint stood on the removed embankment hump is dropped (w739107380, w161975536)', () => {
+  // w739107380: endpoint i=0 had AHN +0.09 (embankment hump), lowered by 0.48 m to -0.39, leaving a 0.48 m shelf (> depth 0.454).
+  assert.equal(
+    fillOnFloor(
+      { pts: [[0, 0], [10, 0]], z: [0.09, -0.04], depth: 0.454 },
+      (x) => (x < 5 ? -0.39 : -0.04),
+      (x) => (x < 5 ? 0.48 : 0),
+    ),
+    true,
+    'w739107380 floor-end fill dropped',
+  );
+  // w161975536: endpoint i=0 had AHN -0.61 (embankment hump), lowered by 0.39 m to -1.00, leaving a 0.39 m shelf (> depth 0.332).
+  assert.equal(
+    fillOnFloor(
+      { pts: [[0, 0], [10, 0]], z: [-0.61, -0.84], depth: 0.332 },
+      (x) => (x < 5 ? -1.0 : -0.84),
+      (x) => (x < 5 ? 0.39 : 0),
+    ),
+    true,
+    'w161975536 floor-end fill dropped',
+  );
+});

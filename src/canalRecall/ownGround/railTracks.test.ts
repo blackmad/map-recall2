@@ -117,3 +117,35 @@ test('tram rail continuity (3a303a05): keep tram crossings over non-embedded car
   const parallelStreet: [[number, number], [number, number]][] = [[[-1228, -901], [-1212, -923]]];
   assert.equal(isTramCoveredByEmbeddedStreet(crossingTram, () => parallelStreet), true, 'parallel tram along embedded street is deduplicated');
 });
+
+// Skew-street bridge ends (w739107380 @ 4.8814,52.3865 and w30768416 @ 4.9188,52.3439): a non-bridge raised track
+// starting at a bridge end over a street or lowered under-rail floor must keep its slab at slabDepth instead of
+// dropping a solid concrete side wall down to the street.
+test('raised track slab stays open over roads and lowered under-rail floors (w739107380, w30768416)', () => {
+  const way: RailWay = { kind: 'rail', bridge: false, service: false, points: [[0, 0], [30, 0]] };
+  const levels = new Map([[way, { s: [0, 30], z: [4, 4] }]]) as never;
+  const minSlabZ = (m: ReturnType<typeof railMeshes>, x0: number, x1: number) => {
+    let z = Infinity;
+    for (let i = 0; i < m.slab.positions.length; i += 3) {
+      const x = m.slab.positions[i];
+      if (x >= x0 - 0.1 && x <= x1 + 0.1) z = Math.min(z, m.slab.positions[i + 2]);
+    }
+    return z;
+  };
+  // Over natural land (no road, no floor drop), the raised track's slab still reaches down to the ground.
+  const onLand = railMeshes({ ways: [way], inCell: () => true, height: () => 0, levels, under: () => 'land' });
+  assert.ok(minSlabZ(onLand, 0, 30) < 0, 'slab walls down to natural land');
+
+  // Over a road (x <= 8) or lowered under-rail floor (x <= 14 where bedLand=2 > height=0), the slab stays at st - slabDepth.
+  const overSkewStreet = railMeshes({
+    ways: [way],
+    inCell: () => true,
+    height: () => 0,
+    bedLand: (x) => (x <= 14 ? 2 : 0),
+    levels,
+    under: (x) => (x <= 8 ? 'road' : 'land'),
+  });
+  const soffit = 4 - RAIL_SECTION.slabDepth;
+  assert.ok(Math.abs(minSlabZ(overSkewStreet, 0, 12) - soffit) < 0.05, 'open slab over road and lowered floor');
+  assert.ok(minSlabZ(overSkewStreet, 18, 30) < 0, 'still walls down to natural land past the underpass');
+});

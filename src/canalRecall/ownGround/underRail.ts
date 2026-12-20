@@ -120,7 +120,12 @@ export function underRailRelief(relief: (x: number, y: number) => number, datumN
  * under the tracks (2026-12-19). `drop`: how far the floors lowered the relief at a point (surface.ts floorDrop).
  */
 export function fillOnFloor(f: { pts: readonly Vec2[]; z: readonly number[]; depth: number }, relief: (x: number, y: number) => number, drop: (x: number, y: number) => number): boolean {
-  return f.pts.some(([x, y], i) => drop(x, y) > HUMP_MIN_M && f.z[i] - relief(x, y) > f.depth + HUMP_MIN_M);
+  return f.pts.some(([x, y], i) => {
+    const d = drop(x, y), over = f.z[i] - relief(x, y);
+    if (d > HUMP_MIN_M && over > f.depth + HUMP_MIN_M) return true;
+    // A fill whose endpoint stood on the embankment hump now floats above the lowered floor (w739107380, w161975536).
+    return (i === 0 || i === f.pts.length - 1) && d > 0.35 && over > f.depth;
+  });
 }
 
 /** Concrete, as the panoramas show the Westerdokskade's bank (TMX7316010203-002924_pano_0001_000041: grey panels from the road deck's abutment on; b_20241211_1256_Track14_Sphere_00119: painted over). It was brick red until 2026-12-19. */
