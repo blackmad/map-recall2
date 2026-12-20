@@ -353,6 +353,7 @@ export function buildBloemgrachtkerk(_w: number, _d: number, b: BuildingTools) {
   {
     const colSpan = 1.38;
     const colOut = 0.28;
+    const impostY = 3.22;
     for (const s of [-1, 1]) {
       const ct = tc + s * colSpan;
       slab(F, ct, 0.0, 0.34, 0.44, 0.44, 'stone', 0.0);
@@ -361,22 +362,39 @@ export function buildBloemgrachtkerk(_w: number, _d: number, b: BuildingTools) {
       add(place(col, F, ct, 0.56 + 1.16, colOut), 'white');
       const cap = new T.CylinderGeometry(0.17, 0.11, 0.22, 14);
       add(place(cap, F, ct, 2.86 + 0.11, colOut), 'white');
-      slab(F, ct, 3.06, 0.34, 0.16, 0.44, 'white', 0.0);
+      slab(F, ct, 3.06, 0.38, 0.16, 0.46, 'white', 0.0);
     }
-    // White-plastered arched portico surround (outer arch 4.5 cm clear of brick reveal so 0 zfight-tight)
-    archBand(FC, mainDoor, 0.30, 0.28, 'white', 0.0, 0.09, true, 0.045);
-    // Triangular pediment (fronton) above the arch (clears top of round arch surround cleanly)
-    const pedBaseY = 3.94, pedPeakY = 5.04, pedHalfW = 1.62;
-    const pedShape = new T.Shape([
-      new T.Vector2(tc - pedHalfW, pedBaseY),
-      new T.Vector2(tc + pedHalfW, pedBaseY),
+    // White-plastered portico jamb piers (y = 0.14..impostY, cleanly clear of brick reveal by 4.5 cm)
+    for (const s of [-1, 1]) {
+      const innerEdge = tc + s * (1.02 + 0.045);
+      const outerEdge = tc + s * (colSpan - 0.04);
+      const wPier = Math.abs(outerEdge - innerEdge);
+      slab(F, (innerEdge + outerEdge) / 2, 0.14, wPier, impostY - 0.14, 0.26, 'white', 0.0, 0.09);
+    }
+    // Unified white-plastered pediment + spandrels springing directly from column imposts (y = 3.22)
+    // and enclosing the round arch extrados cleanly with zero red-brick gap
+    const pedPeakY = 4.96, pedHalfW = 1.56;
+    const archR = 1.02 + 0.045;
+    const archCy = springing(mainDoor); // 2.84 m
+    const startAng = Math.asin(Math.max(-1, Math.min(1, (impostY - archCy) / archR)));
+    const pedPts: T.Vector2[] = [
+      new T.Vector2(tc + pedHalfW, impostY),
       new T.Vector2(tc, pedPeakY),
-    ]);
-    relief(F, pedShape, 0.36, 'white', 0.0, 0.04);
-    bar2D(F, tc - pedHalfW - 0.10, pedBaseY - 0.04, tc + 0.05, pedPeakY + 0.06, 0.16, 0.48, 'stone', 0.20);
-    bar2D(F, tc + pedHalfW + 0.10, pedBaseY - 0.04, tc - 0.05, pedPeakY + 0.06, 0.16, 0.48, 'stone', 0.20);
-    slab(F, tc - pedHalfW + 0.12, pedBaseY - 0.12, 0.42, 0.14, 0.48, 'stone', 0.0);
-    slab(F, tc + pedHalfW - 0.12, pedBaseY - 0.12, 0.42, 0.14, 0.48, 'stone', 0.0);
+      new T.Vector2(tc - pedHalfW, impostY),
+    ];
+    const nArc = 16;
+    for (let i = 0; i <= nArc; i++) {
+      const ang = (Math.PI - startAng) - (i / nArc) * (Math.PI - 2 * startAng);
+      pedPts.push(new T.Vector2(tc + archR * Math.cos(ang), archCy + archR * Math.sin(ang)));
+    }
+    relief(F, new T.Shape(pedPts), 0.34, 'white', 0.0, 0.09);
+    // Moulded white archivolts projecting 6 cm proud of the spandrel around the round arch
+    archBand(FC, mainDoor, 0.16, 0.39, 'white', 0.0, 0.09, false, 0.045);
+    // Sloping stone pediment coping + horizontal stone impost returns atop the columns
+    bar2D(F, tc - pedHalfW - 0.14, impostY - 0.04, tc + 0.05, pedPeakY + 0.08, 0.16, 0.50, 'stone', 0.18);
+    bar2D(F, tc + pedHalfW + 0.14, impostY - 0.04, tc - 0.05, pedPeakY + 0.08, 0.16, 0.50, 'stone', 0.18);
+    slab(F, tc - pedHalfW + 0.08, impostY - 0.12, 0.44, 0.14, 0.50, 'stone', 0.0);
+    slab(F, tc + pedHalfW - 0.08, impostY - 0.12, 0.44, 0.14, 0.50, 'stone', 0.0);
 
     // Double oak door vertical stile + wrought-iron strap hinges (attached to oak back at -0.44)
     slab(F, tc, 0.14, 0.08, 2.74, 0.08, 'dark', -0.44, 0.02);
@@ -502,27 +520,35 @@ export function buildBloemgrachtkerk(_w: number, _d: number, b: BuildingTools) {
   slab(F, tc, GABLE_PEAK_Y - 0.12, 0.74, 0.64, 0.56, 'stone', -0.44, 0);
   slab(F, tc, GABLE_PEAK_Y + 0.52, 0.86, 0.14, 0.64, 'stone', -0.48, 0);
 
-  // Stepped brick corbel-table blind arches (6 per side slope)
+  // Linked stepped brick corbel-table blind arches (7 per side slope) with pale grey stone corbel drops
   for (const side of [-1, 1]) {
-    for (let k = 0; k < 6; k++) {
-      const frac = (k + 0.5) / 6;
-      const tPos = side < 0
-        ? (tOutL + 0.42) + frac * (tInL - tOutL - 0.86)
-        : (tOutR - 0.42) - frac * (tOutR - tInR - 0.86);
-      const topY = gableY(tPos) - 0.22;
-      const corbelCut: ArchOpening = {t0: tPos - 0.14, t1: tPos + 0.14, y0: topY - 0.34, y1: topY, depth: 0.08, arch: 0.5, segments: 5};
-      archBand(F, corbelCut, 0.075, 0.10, 'brick', 0.0, 0.04, true);
+    const nArch = 7;
+    const tStart = side < 0 ? tOutL + 0.38 : tOutR - 0.38;
+    const tEnd = side < 0 ? tInL - 0.40 : tInR + 0.40;
+    const step = (tEnd - tStart) / nArch;
+    const halfSpan = Math.abs(step) * 0.46;
+    for (let k = 0; k < nArch; k++) {
+      const tPos = tStart + (k + 0.5) * step;
+      const topY = gableY(tPos) - 0.20;
+      const corbelCut: ArchOpening = {t0: tPos - halfSpan, t1: tPos + halfSpan, y0: topY - 0.38, y1: topY, depth: 0.08, arch: 0.5, segments: 5};
+      archBand(F, corbelCut, 0.08, 0.11, 'brick', 0.0, 0.04, true, 0.0);
+      // Pale grey stone corbel drop at each linked arch pier so the boogfries reads crisply from across the canal
+      const pierT = tStart + k * step;
+      const pierY = gableY(pierT) - 0.62;
+      slab(F, pierT, pierY, 0.12, 0.18, 0.14, 'stone', 0.0, 0.04);
     }
+    const lastPierY = gableY(tEnd) - 0.62;
+    slab(F, tEnd, lastPierY, 0.12, 0.18, 0.14, 'stone', 0.0, 0.04);
   }
 
   // Central gable horizontal stone cornice band
   slab(F, tc, CENTRAL_BAND_Y - 0.08, tInR - tInL - 0.82, 0.22, 0.22, 'stone', 0.0);
 
-  // Central gable twin stone colonnettes + 3+3 stepped blind arched brick niches
+  // Central gable twin stone colonnettes + bridging central stone arch + 3+3 stepped blind arched brick niches
+  const colBot = CENTRAL_BAND_Y + 0.14;
+  const colTop = gableY(tc + 0.44) - 0.24;
   for (const s of [-1, 1]) {
     const ct = tc + s * 0.44;
-    const colTop = gableY(ct) - 0.24;
-    const colBot = CENTRAL_BAND_Y + 0.14;
     const colH = colTop - colBot;
     const col = new T.CylinderGeometry(0.085, 0.09, colH, 10);
     add(place(col, F, ct, colBot + colH / 2, 0.12), 'stone');
@@ -535,6 +561,17 @@ export function buildBloemgrachtkerk(_w: number, _d: number, b: BuildingTools) {
       archBand(F, nCut, 0.07, 0.10, 'brick', 0.0, 0.04, true);
     }
   }
+  // Central round stone arch bridging the twin colonnettes under the gable apex
+  const centerBridge: ArchOpening = {
+    t0: tc - 0.44,
+    t1: tc + 0.44,
+    y0: colTop - 0.20,
+    y1: colTop + 0.24,
+    depth: 0.10,
+    arch: 0.5,
+    segments: 8,
+  };
+  archBand(F, centerBridge, 0.11, 0.16, 'stone', 0.0, 0.04, false, 0.0);
 
   // ===================================================================================================================
   // 2. NORTH REAR GABLE WALL (w01-341, inferred, NE -> NW) — watertight solid, inset 0.05 m from party walls
