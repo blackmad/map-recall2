@@ -42,6 +42,8 @@ export interface Vehicle extends WorldPoint {
   ferryDestinations?: string;
   /** The nearest dockable pier while aboard (ferry/travel.ts afterFerryMove). */
   ferryNearest?: { name: string; distance: number } | null;
+  /** Post-docking camera/HUD handover state (ferry/handover.ts). */
+  ferryHandover?: import('../ferry/handover').FerryHandoverState | null;
   angle: number;
   speed: number;
   vx: number;
