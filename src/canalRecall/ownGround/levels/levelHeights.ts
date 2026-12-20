@@ -63,7 +63,10 @@ export const LEVELS_OFF_REACH_M = 32;
 /** The model envelopes clear of every `levelsOff` record's deck rings. `project` gives metres. */
 export function outsideLevelsOff<E extends { ring: readonly LngLat[] }>(envelopes: readonly E[], records: readonly CrossingRuntime[], project: (p: LngLat) => readonly [number, number]): E[] {
   const off = records.filter(r => r.game?.levelsOff).flatMap(r => r.plan.decks.map(d => d.ring.map(p => project(p))));
-  return off.length ? envelopes.filter(e => { const ring = e.ring.map(p => project(p)); return !off.some(o => ringGap(o, ring) <= LEVELS_OFF_REACH_M); }) : [...envelopes];
+  const boxOf = (r: readonly P2[]) => r.reduce((b, p) => [Math.min(b[0], p[0]), Math.min(b[1], p[1]), Math.max(b[2], p[0]), Math.max(b[3], p[1])], [Infinity, Infinity, -Infinity, -Infinity]);
+  // Boxes further apart than the reach cannot hold rings within it (measured ring to ring, every one against every one took 2 s at each start).
+  const boxed = off.map(ring => ({ ring, b: boxOf(ring) })), R = LEVELS_OFF_REACH_M + 1e-6;
+  return off.length ? envelopes.filter(e => { const ring = e.ring.map(p => project(p)), q = boxOf(ring); return !boxed.some(o => o.b[0] - q[2] <= R && q[0] - o.b[2] <= R && o.b[1] - q[3] <= R && q[1] - o.b[3] <= R && ringGap(o.ring, ring) <= LEVELS_OFF_REACH_M); }) : [...envelopes];
 }
 
 type P2 = readonly [number, number];

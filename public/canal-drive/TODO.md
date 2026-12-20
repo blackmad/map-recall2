@@ -473,8 +473,7 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
     decks, the under-rail floors or the paving rule, one at a time, does not bring them back.
   - `levels-envelope.ts --opts '{"levels":true}' --check` is over its ratchet: 7,501 m2 against 6,628, 43 records (mostly the
     `levelsOff` ones, which the default draws with solid ground there).
-  - One of two scripted rides with `?levels=1` crashed the page (free-ride-hitches `--route vondel`, 2026-12-19; a renderer
-    peaked near 8 GB on the second; cause not known). Cell builds take a median 21.0 s against 13.8 s (3 cells, Node).
+  - Cell builds take a median 21.0 s against 13.8 s (3 cells, Node).
   - Streets under rail bridges with levels on: the floors stand down at 40 records (FLOORS_OFF in underRail.ts), whose own
     street level then does not clear the rider. `npm run check:under-rail -- --levels`: 77 of 124 blocked, against 49 without levels (2026-12-19, before the walls went; 52 without levels since). Fix before levels become the default: the records' street
     levels under the deck have to meet the floor (solitudolaan-rail: the cycle path climbs into the embankment).

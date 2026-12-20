@@ -291,18 +291,20 @@ export function gridHeight(height: HeightFn, step: number): HeightFn {
   };
 }
 
-/** Concatenate meshes. */
+/** Concatenate meshes, into arrays of the final size (growing ones hold up to half as much again). */
 export function merge(meshes: readonly MeshArrays[]): MeshArrays {
-  const out = emptyMesh(meshes.some(m => m.colors));
+  const total = (of: (m: MeshArrays) => number) => new Array<number>(meshes.reduce((n, m) => n + of(m), 0));
+  const positions = total(m => m.positions.length), uvs = total(m => m.uvs.length), indices = total(m => m.indices.length);
+  const colors = meshes.some(m => m.colors) ? total(m => m.colors ? m.colors.length : m.positions.length) : null;
+  let p = 0, u = 0, c = 0, t = 0;
   for (const m of meshes) {
-    // Element-wise: spreading a few hundred thousand numbers into push() overflows the stack.
-    const base = out.positions.length / 3;
-    for (const v of m.positions) out.positions.push(v);
-    for (const v of m.uvs) out.uvs.push(v);
-    if (out.colors) { if (m.colors) for (const v of m.colors) out.colors.push(v); else for (let k = 0; k < m.positions.length; k++) out.colors.push(1); }
-    for (const i of m.indices) out.indices.push(i + base);
+    const base = p / 3;
+    for (const v of m.positions) positions[p++] = v;
+    for (const v of m.uvs) uvs[u++] = v;
+    if (colors) { if (m.colors) for (const v of m.colors) colors[c++] = v; else for (let k = 0; k < m.positions.length; k++) colors[c++] = 1; }
+    for (const i of m.indices) indices[t++] = i + base;
   }
-  return out;
+  return { positions, uvs, indices, ...(colors ? { colors } : {}) };
 }
 
 /**

@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## A ground build holds its triangles once (2026-12-20)
+
+- One of two rides with `?levels=1` crashed the page (2 of 5 repeated): V8 ran out of heap. Chrome gives a page and all its workers one
+  heap of about 4 GB, and the three ground workers reserved 0.7 to 1.25 GB each (3.7 GB in all with levels on, 3.25 GB off).
+- `buildCell` held the raw pieces, the merged layers and a third copy through the seam pass until it returned. Each is now let go once
+  used (`addAll`, the merge loop, `wholeLand`, the pack loop), `merge` and `skirtSeams` fill arrays of the final size, and the seam
+  pass keeps its edges in columns (`EdgeTable`, seamTears.ts). Live heap at the peak of the heaviest cell (-6_-6, Node, after
+  collection): 772 to 464 MB with levels, 693 to 377 MB without. 16 cell builds, levels on and off and traced, are byte-identical.
+  In the running game the heaps reserve 2.9 GB at the peak with levels and 2.8 GB without, and eight rides did not crash.
 ## De Bogen's shops carry their names (2026-12-20)
 
 - `setInArch` (threeBuildingFeatures.ts) dropped a shop's name with its signboard. The name now stays on the bay, and `archUnitTris`
