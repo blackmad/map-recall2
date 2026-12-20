@@ -76,6 +76,21 @@ Free for Antigravity:
 12. **Prinseneiland warehouse type** (spout gables, hoist beams, shuttered loading-door bays) as a house type/row,
     not one landmark each. See "Prinseneiland warehouses" below.
 13. **Montessorischool de Eilanden**, Grote Bickersstraat 102: add to `landmark-backlog.json` and model it.
+15. **ON HOLD until the Montessorischool trial (item 13) passes review.** **Next landmark models from the queue**: `public/canal-drive/landmark-backlog.json` (how to pick and build:
+    `docs/START-HERE-buildings.md`), pending entries first, ordered by ride visibility
+    (`scripts/building-recipes/ride-visibility.ts`). Includes the 49 Wikipedia buildings from PR 453; 8 of them are
+    "check-pand" (article right, pand wrong): fix the pand before modelling. One model per PR, each with a street frame
+    beside its photo. LODs and cell recompiles are the integrator's.
+16. **ON HOLD until the Montessorischool trial (item 13) passes review.** **Low-poly leftovers** on existing models: see "Low-poly landmark upgrade: what is left" (Lane K Kinkerstraat
+    kit fix, "still unlike the photo" list).
+
+### P2 retail locations (David said go 2026-12-20; plan in "Fresher shop tenants" below)
+17. **Fresher shop tenants**, in this order: (a) Gemeenteblad horeca "(Nieuw)" exploitatievergunning notices as a new
+    evidence source in `src/canalRecall/retailStaleness.ts`; (b) monthly `npm run retail:refresh` plus the FSQ recency
+    rule (refreshed in the last 18 months beats OSM; the BAG unit still decides the bay).
+    Guardrails: run on David's Mac, where the shop caches live (`~/Code/map-recall2/.cache`). NEVER re-run
+    `build-shop-refine.ts --publish`: it overwrites the whole refine map (~600 entries). Add entries to `refine` only.
+    Check every changed shop by its address. Shop changes only show live after the cells are recompiled.
 
 ### P2 other
 14. **Ferry-to-bike transition feels awkward** (David): when the ferry lands and the ride switches back to the bike.
