@@ -195,6 +195,8 @@ export class GroundSurface {
 
   /** How far a street floor under a rail bridge lowers the relief here (underRail.ts), metres; absent: no floors. The tracks keep the relief's own level. */
   floorDrop?: (x: number, y: number) => number;
+  /** Beside the step where an embankment raised to its bridge ends (embankment.ts embankmentFront). */
+  nearFront?: (x: number, y: number) => boolean;
 
   /** The measured relief alone (no decks, no tunnel cuts), scene z. */
   relief = (x: number, y: number): number => {

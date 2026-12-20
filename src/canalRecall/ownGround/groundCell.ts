@@ -476,7 +476,8 @@ export function buildCell(input: CellInput): BuiltCell {
   })() : null;
   const landGround = smoother ? (x: number, y: number) => surface.ground(x, y) + smoother.delta(x, y) : surface.ground;
   const bound = fine && input.floatBound !== false ? floatBoundGrid(landGround, step, FLOAT_BOUND_TOL_M) : null;
-  const landZ = bound ? bound.height : gridHeight(landGround, step);
+  const gridZ = bound ? bound.height : gridHeight(landGround, step), nearFront = surface.nearFront;
+  const landZ: HeightFn = nearFront ? (x, y) => (nearFront(x, y) ? landGround(x, y) : gridZ(x, y)) : gridZ;
   /** The fills' float bound on the refined land (parks.ts DrapeBound): their planes split where they bridge a hollow. */
   const drapeBound = bound ? { floatM: FLOAT_BOUND_FILL_M, nodeStep: step / 2 } : undefined;
   // On a deck the measured surface wins (blended over the deck's lateral blend).

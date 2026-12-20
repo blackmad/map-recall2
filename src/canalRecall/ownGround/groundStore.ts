@@ -13,7 +13,7 @@
 // quadratic fit about the origin over ±9 km (residual < 1 cm, measured), so
 // heights agree exactly between the worker and the main thread.
 
-import { embankmentRelief, embankmentsIn } from './embankment.js';
+import { embankmentFront, embankmentRelief, embankmentsIn } from './embankment.js';
 import { ChangeLog } from './changeLog.js';
 import { trialOn, type GroundTrialFlags } from './groundFixes.js';
 import { lngLatToRd } from '../facade/rdNew.js';
@@ -659,6 +659,7 @@ export class GroundStore {
       const strips = this.options.embankments === false ? [] : !this.registeredOn ? undefined : this.options.levels === true ? embankmentsIn(this.records.filter(r => r.game?.levelsOff && r.reviewed && r.plan.decks.length).map(r => r.zone.map(p => toLocal(p[0], p[1]) as Vec2))) : [];
       const floored = embankmentRelief(sunk, datumNAP, strips);
       this.surface.relief = floored;
+      this.surface.nearFront = embankmentFront(strips);
       if (floored !== unfloored) this.surface.floorDrop = this.registeredOn ? (x, y) => unfloored(x, y) - floored(x, y) : (x, y) => Math.max(0, unfloored(x, y) - floored(x, y));
     }
     if (trialOn(this.options.trials, 'deckBisect')) this.surface.bisectStations = true;

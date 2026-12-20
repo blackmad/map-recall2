@@ -48,6 +48,23 @@ export function embankmentRelief(relief: (x: number, y: number) => number, datum
   };
 }
 
+/** Is a strip's front, where the raised ground stands up from the street, within FRONT_REACH_M? The land's 5 m height grid would smear that
+ *  step over a quad: the road behind the bridge dipped up to 1.5 m. What drapes on the land asks the relief itself there. */
+export const FRONT_REACH_M = 6;
+export function embankmentFront(strips: readonly Embankment[] = STRIPS as unknown as Embankment[]): ((x: number, y: number) => boolean) | undefined {
+  if (!strips.length) return undefined;
+  const buckets = new Map<number, { x: number; y: number; ux: number; uy: number; l: number; r: number; f: [number, number] }[]>();
+  for (const s of strips) {
+    const [a, b] = [s.pts[0], s.pts[1]].map(p => toLocal(p[0], p[1])), d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, w = Math.max(s.l, s.r) + BANK_MAX_M + 2 * FRONT_REACH_M;
+    const f = { x: a[0], y: a[1], ux: (b[0] - a[0]) / d, uy: (b[1] - a[1]) / d, l: s.l + (s.bl ?? BANK_MAX_M), r: s.r + (s.br ?? BANK_MAX_M), f: s.f ?? [0, 0] as [number, number] };
+    for (let i = Math.floor((a[0] - w) / BUCKET); i <= Math.floor((a[0] + w) / BUCKET); i++) for (let j = Math.floor((a[1] - w) / BUCKET); j <= Math.floor((a[1] + w) / BUCKET); j++) { const k = key(i, j), list = buckets.get(k); if (list) list.push(f); else buckets.set(k, [f]); }
+  }
+  return (x, y) => !!buckets.get(key(Math.floor(x / BUCKET), Math.floor(y / BUCKET)))?.some(f => {
+    const dx = x - f.x, dy = y - f.y, across = f.ux * dy - f.uy * dx;
+    return across <= f.l && across >= -f.r && Math.abs(f.ux * dx + f.uy * dy - f.f[0] - f.f[1] * across) <= FRONT_REACH_M;
+  });
+}
+
 /** The strips with a point in one of `zones` (local metres): where a record opts out of the level model (game.levelsOff) the ground stands as the default draws it. */
 export function embankmentsIn(zones: readonly (readonly Vec2[])[], strips: readonly Embankment[] = STRIPS as unknown as Embankment[]): Embankment[] {
   const inside = (r: readonly Vec2[], x: number, y: number) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; };
