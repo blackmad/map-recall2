@@ -1,0 +1,28 @@
+{
+  "id": "the-curve",
+  "countedBy": "lane lane/landmark-the-curve-20261220 from the Gemeente Amsterdam panoramas recording_2025-09-22_09-57-45_02773 (NE flank w05-38, 2025-09-22) and recording_2024-10-23_07-33-22_01189 (SW flank w04-218, 2024-10-23) plus aimed views w02-51, w11-248, w12-62. The Curve is a 6-storey (12 glass panel courses) convex-sloped elliptical curtain-wall shell; orthographic planar facade-compare projections at bearings 38 and 218 sample the steepest faceted panels within the bearing cone (the upper courses lean past the vertical-wall normal filter on the barrel curve).",
+  "facades": [
+    {
+      "name": "ne-flank-w05",
+      "bearing": 38,
+      "photo": "artifacts/landmark-briefs/the-curve/w05-38.jpg",
+      "openings": ["glass"],
+      "rows": [3, 1, 1, 1],
+      "columns": 6,
+      "symmetric": false,
+      "gables": 2,
+      "note": "NE curved flank (w05-38, bearing 38 deg). Full building has 6 storeys (12 recessed glass courses) across 40 elliptical columns with the slanted brushed-silver NE entrance portal at ground level. Planar bearing-cone projection captures the lower-to-mid faceted courses whose normals fall within the horizontal bearing filter; upper courses lean inward along the convex barrel profile."
+    },
+    {
+      "name": "sw-flank-w04",
+      "bearing": 218,
+      "photo": "artifacts/landmark-briefs/the-curve/w04-218.jpg",
+      "openings": ["glass"],
+      "rows": [3, 1, 1, 1],
+      "columns": 6,
+      "symmetric": false,
+      "gables": 2,
+      "note": "SW curved flank (w04-218, bearing 218 deg). Matches the opposite elliptical curve of the 6-storey (12-course) recessed glass curtain wall; planar bearing-cone projection captures the lower-to-mid faceted courses before the upper barrel curve tilts past the vertical normal filter."
+    }
+  ]
+}
