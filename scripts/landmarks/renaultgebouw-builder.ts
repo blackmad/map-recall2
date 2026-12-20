@@ -254,53 +254,83 @@ export function buildRenaultgebouw(_w: number, _d: number, b: BuildingTools) {
     }
   }
 
-  // Rough natural-stone vertical corner pier at the NW-NE corner (seen in w04-324.thumb.jpg)
-  addUVBox(61.5, 63.7, 99.2, 102.2, 0, Y_SOFFIT, 'brick');
+  // Rough natural-stone vertical pier at ~60% across NW wall from NE toward SW (w04-324.jpg)
+  addUVBox(35.8, 38.6, 98.4, 102.2, 0, Y_SOFFIT, 'brick');
 
-  // Ground-floor NW recessed two-level glazed wall (SportCity / Fysioluton, w04-324.thumb.jpg)
+  // Ground-floor NW recessed facade (w04-324.jpg):
+  //   NE left (t=3.5..22.5): SportCity 2-level glazing (charcoal plinth + ground glazing + sage spandrel + upper vertical bays)
+  //   ~60% (t=23.0..26.0): thick rough brown-stone pier (placed above)
+  //   SW right (t=26.5..37.5): Expeditie gridded loading door + Uitrit/Ingang Parkeerkelder portals
   {
     const f = outFace(G_NE_N, G_NW_W);
-    const opsGround = makeBayOps(2.6, f.L - 1.0, 14, 0.24, [{y0: 0.48, y1: 2.55, depth: 0.30, back: 'glass'}]);
-    const opsMezz = makeBayOps(2.6, f.L - 1.0, 14, 0.24, [{y0: 3.45, y1: 5.30, depth: 0.30, back: 'glass'}]);
-    buildCutCurtainWall(f, 0, Y_SOFFIT, 'stone', [...opsGround, ...opsMezz], {frameC: 'frame', depth: 0.30});
-    // Dark charcoal plinth kickplate + pale mid-spandrel trim (embedded -0.02..+0.10)
-    solidBar(f, 'dark', 0.1, f.L - 0.1, 0.0, 0.44, -0.02, 0.10);
-    solidBar(f, 'stone', 2.4, f.L - 0.6, 2.60, 3.40, -0.02, 0.10);
+    const opsGround = makeBayOps(3.5, 22.5, 10, 0.22, [{y0: 0.48, y1: 2.55, depth: 0.30, back: 'glass'}]);
+    const opsMezz = makeBayOps(3.5, 22.5, 10, 0.22, [{y0: 3.45, y1: 5.30, depth: 0.30, back: 'glass'}]);
+    // Expeditie white gridded loading door (t=27.0..30.6) + Parkeerkelder Uitrit/Ingang (t=31.6..36.2)
+    const opsService: Op[] = [
+      {t0: 27.0, t1: 30.6, y0: 0.05, y1: 3.35, depth: 0.34, back: 'glass', rev: 'stone'},
+      {t0: 31.6, t1: 33.7, y0: 0.05, y1: 3.35, depth: 0.50, back: 'dark', rev: 'concrete'},
+      {t0: 34.1, t1: 36.2, y0: 0.05, y1: 3.35, depth: 0.50, back: 'dark', rev: 'concrete'},
+    ];
+    buildCutCurtainWall(f, 0, Y_SOFFIT, 'stone', [...opsGround, ...opsMezz, ...opsService], {frameC: 'frame', depth: 0.30});
+    // Dark charcoal plinth kickplate + pale mid-spandrel trim on SportCity half
+    solidBar(f, 'dark', 3.2, 22.8, 0.0, 0.44, -0.02, 0.10);
+    solidBar(f, 'stone', 3.2, 22.8, 2.60, 3.40, -0.02, 0.10);
+    // White gridded sectional door bars inside Expeditie loading door (touching reveal jambs -> 0 detached)
+    for (let k = 1; k <= 3; k++) {
+      const gy = 0.05 + (3.30 * k) / 4;
+      solidBar(f, 'white', 27.0, 30.6, gy - 0.035, gy + 0.035, -0.22, -0.12);
+    }
+    for (let k = 1; k <= 2; k++) {
+      const gt = 27.0 + (3.6 * k) / 3;
+      solidBar(f, 'white', gt - 0.035, gt + 0.035, 0.05, 3.35, -0.22, -0.12);
+    }
   }
 
-  // Ground-floor SW main railway/cycle-path wall (parking garage + louvers + glazing, w02-246.thumb.jpg)
+  // Ground-floor SW main railway/cycle-path wall (full rectified w02-246.jpg):
+  //   NW third (t=4..39): continuous 2-level glazing (no louvers)
+  //   Central garage zone (t=40..63): UITRIT PARKEERGARAGE (NW/left) + INGANG PARKEERGARAGE (SE/right) + 7-bay dark louver band above
+  //   SE third (t=64..80): tall glazing, followed by dark charcoal pavilion (t=81..88) under the SE overhang
   {
     const f = outFace(G_NW_W, G_SW_STEP_OUT);
     const ops: Op[] = [];
-    // Recessed parking garage entrance portal (INGANG PARKEERGARAGE)
-    ops.push({t0: 4.0, t1: 9.8, y0: 0.05, y1: 3.85, depth: 0.55, back: 'dark', rev: 'concrete'});
-    // Recessed parking garage exit (UITRIT PARKEERGARAGE)
-    ops.push({t0: 13.0, t1: 18.2, y0: 0.05, y1: 3.45, depth: 0.35, back: 'glass', rev: 'stone'});
-    // Continuous tall ground-floor glazing along SE portion of SW wall
-    ops.push(...makeBayOps(21.0, f.L - 1.5, 20, 0.26, [{y0: 0.35, y1: 4.00, depth: 0.30, back: 'glass'}]));
-    // Continuous horizontal dark ventilation louver band across upper ground floor (y=4.25..5.40 m)
-    const louverOps = makeBayOps(2.5, f.L - 1.5, 24, 0.28, [{y0: 4.25, y1: 5.40, depth: 0.30, back: 'dark', rev: 'stone'}]);
+    // NW third: 2-level glazing
+    ops.push(...makeBayOps(4.0, 39.0, 12, 0.24, [
+      {y0: 0.35, y1: 2.55, depth: 0.30, back: 'glass'},
+      {y0: 2.85, y1: 5.15, depth: 0.30, back: 'glass'},
+    ]));
+    // Central garage zone: UITRIT (left/NW) + INGANG (right/SE)
+    ops.push({t0: 43.5, t1: 48.7, y0: 0.05, y1: 3.45, depth: 0.35, back: 'glass', rev: 'stone'});
+    ops.push({t0: 51.2, t1: 57.2, y0: 0.05, y1: 3.85, depth: 0.55, back: 'dark', rev: 'concrete'});
+    // Dark horizontal ventilation louver band spanning ONLY the 7 central bays above the garage (t=40..63)
+    const louverOps = makeBayOps(40.0, 63.0, 7, 0.26, [{y0: 4.25, y1: 5.40, depth: 0.30, back: 'dark', rev: 'stone'}]);
+    // SE third: tall glazing (t=64..79) + dark charcoal pavilion windows (t=81..87.5)
+    ops.push(...makeBayOps(64.0, 79.0, 6, 0.24, [{y0: 0.35, y1: 5.05, depth: 0.30, back: 'glass'}]));
+    ops.push(...makeBayOps(81.5, 87.5, 3, 0.26, [{y0: 2.20, y1: 3.10, depth: 0.30, back: 'glass', rev: 'dark'}]));
     buildCutCurtainWall(f, 0, Y_SOFFIT, 'stone', [...ops, ...louverOps], {frameC: 'frame', depth: 0.30, perimeterFrame: false});
 
-    // Horizontal louver slats inside the upper ventilation band (touching reveal jambs -> 0 detached-minor)
+    // Dark charcoal pavilion cladding band at SE end of SW ground wall (w02-246.jpg right)
+    solidBar(f, 'dark', 80.2, f.L - 0.1, 0.0, 2.15, -0.02, 0.12);
+    solidBar(f, 'dark', 80.2, f.L - 0.1, 3.15, 4.10, -0.02, 0.12);
+
+    // Horizontal louver slats inside the 7 central garage ventilation bays (touching jambs -> 0 detached)
     for (const lo of louverOps) {
       for (let k = 1; k <= 3; k++) {
         const ly = lo.y0 + ((lo.y1 - lo.y0) * k) / 4;
         solidBar(f, 'dark', lo.t0, lo.t1, ly - 0.03, ly + 0.03, -0.19, -0.10);
       }
     }
-    // Gridded sectional door bars inside the garage exit (touching reveal jambs/sill/head -> 0 opening-floating)
+    // Gridded sectional door bars inside UITRIT PARKEERGARAGE
     for (let k = 1; k <= 3; k++) {
       const gy = 0.05 + (3.40 * k) / 4;
-      solidBar(f, 'frame', 13.0, 18.2, gy - 0.035, gy + 0.035, -0.22, -0.12);
+      solidBar(f, 'frame', 43.5, 48.7, gy - 0.035, gy + 0.035, -0.22, -0.12);
     }
     for (let k = 1; k <= 3; k++) {
-      const gt = 13.0 + (5.2 * k) / 4;
+      const gt = 43.5 + (5.2 * k) / 4;
       solidBar(f, 'frame', gt - 0.035, gt + 0.035, 0.05, 3.45, -0.22, -0.12);
     }
-    // Recessed inner glazed garage door mullions inside entrance portal (touching floor/head)
+    // Recessed inner glazed garage door mullions inside INGANG PARKEERGARAGE
     for (let k = 1; k <= 2; k++) {
-      const gt = 4.0 + (5.8 * k) / 3;
+      const gt = 51.2 + (6.0 * k) / 3;
       solidBar(f, 'frame', gt - 0.05, gt + 0.05, 0.05, 3.85, -0.44, -0.32);
     }
   }
@@ -325,21 +355,35 @@ export function buildRenaultgebouw(_w: number, _d: number, b: BuildingTools) {
   // 2A. SE Prins Bernhardplein cantilevered front (64.1 m, w03-144.thumb.jpg & se-far.jpg)
   {
     const f = outFace(P_S, P_E);
-    const opsF2 = makeBayOps(3.0, f.L - 3.0, 24, 0.26, [{y0: 8.05, y1: 9.65, depth: 0.30, back: 'glass'}]);
-    const opsF3 = makeBayOps(3.0, f.L - 3.0, 24, 0.26, [{y0: 11.75, y1: 13.35, depth: 0.30, back: 'glass'}]);
-    buildCutCurtainWall(f, Y_SOFFIT, Y_MAIN_ROOF, 'white', [...opsF2, ...opsF3], {
+    // ~5.8 m solid silver end bays at corners; each storey cut as ONE continuous recessed horizontal
+    // ribbon slot (depth 0.30 m, rev='frame') with 23 thin recessed mullions separating the 24 panes
+    // (zero flush white posts between panes -> reads as true continuous modernist ribbon windows!)
+    const t0 = 5.8, t1 = f.L - 5.8;
+    const ribbonOps: Op[] = [
+      {t0, t1, y0: 8.10, y1: 9.65, depth: 0.30, back: 'glass', rev: 'frame'},
+      {t0, t1, y0: 11.80, y1: 13.35, depth: 0.30, back: 'glass', rev: 'frame'},
+    ];
+    buildCutCurtainWall(f, Y_SOFFIT, Y_MAIN_ROOF, 'white', ribbonOps, {
       frameC: 'frame',
       depth: 0.30,
+      perimeterFrame: false,
     });
-    // Crisp horizontal aluminum cladding panel-line strips + vertical panel joints (w03-144.thumb.jpg)
-    for (const ry of [5.68, 6.85, 7.98, 9.72, 10.72, 11.68, 13.42, 14.65]) {
-      solidBar(f, 'frame', 0.1, f.L - 0.1, ry - 0.03, ry + 0.03, -0.02, 0.10);
+    // 23 thin recessed silver/frame vertical mullions inside each continuous ribbon slot (24 panes)
+    const span = t1 - t0;
+    for (let k = 1; k < 24; k++) {
+      const mt = t0 + (span * k) / 24;
+      solidBar(f, 'frame', mt - 0.08, mt + 0.08, 8.10, 9.65, -0.19, -0.09);
+      solidBar(f, 'frame', mt - 0.08, mt + 0.08, 11.80, 13.35, -0.19, -0.09);
+    }
+    // Crisp stone-grey horizontal & vertical aluminum cladding panel-joint contrast lines (>= 10 cm clear of ribbon edges -> 0 zfight-tight)
+    for (const ry of [5.68, 6.88, 10.74, 14.65]) {
+      solidBar(f, 'stone', 0.1, f.L - 0.1, ry - 0.03, ry + 0.03, -0.02, 0.10);
     }
     for (let k = 1; k < 24; k++) {
-      const vt = 3.0 + ((f.L - 6.0) * k) / 24;
-      solidBar(f, 'frame', vt - 0.025, vt + 0.025, Y_SOFFIT + 0.05, 7.98, -0.02, 0.10);
-      solidBar(f, 'frame', vt - 0.025, vt + 0.025, 9.72, 11.68, -0.02, 0.10);
-      solidBar(f, 'frame', vt - 0.025, vt + 0.025, 13.42, Y_MAIN_ROOF - 0.05, -0.02, 0.10);
+      const vt = t0 + (span * k) / 24;
+      solidBar(f, 'stone', vt - 0.025, vt + 0.025, Y_SOFFIT + 0.05, 7.95, -0.02, 0.10);
+      solidBar(f, 'stone', vt - 0.025, vt + 0.025, 9.80, 11.65, -0.02, 0.10);
+      solidBar(f, 'stone', vt - 0.025, vt + 0.025, 13.50, Y_MAIN_ROOF - 0.05, -0.02, 0.10);
     }
     addParapetCoping(f, Y_MAIN_ROOF, 'frame');
   }
@@ -372,32 +416,39 @@ export function buildRenaultgebouw(_w: number, _d: number, b: BuildingTools) {
     addParapetCoping(f, Y_MAIN_ROOF, 'frame');
   }
 
-  // 2C. NW cantilevered silver-clad facade (43.2 m, w04-324.thumb.jpg)
+  // 2C. NW cantilevered silver-clad facade (43.2 m, full rectified w04-324.jpg)
   {
     const f = outFace(P_N, P_W);
-    // Centered symmetric wide recessed horizontal slot openings (4 equal cut-in bays per storey):
-    // lower dark louvered slot + upper glazed slot, matching w04-324.thumb.jpg
-    const opsF2Center = makeBayOps(14.0, 29.2, 4, 0.28, [{y0: 9.80, y1: 11.25, depth: 0.30, back: 'glass'}]);
-    const opsF3Center = makeBayOps(14.0, 29.2, 4, 0.28, [{y0: 13.20, y1: 14.65, depth: 0.30, back: 'glass'}]);
-    buildCutCurtainWall(f, Y_SOFFIT, Y_MAIN_ROOF, 'white', [...opsF2Center, ...opsF3Center], {
+    // Asymmetric 3 + 1 + 1 openings per storey from NE (left, t=0) to SW (right, t=43.2):
+    //   NE left: 3-bay horizontal ribbon (t=2.4..13.2, glazed both storeys)
+    //   Central: 1 narrow slot (t=20.0..23.6, lower louvered, upper glazed)
+    //   SW right: 1 narrow slot (t=34.2..37.8, lower louvered, upper glazed)
+    const opsF2Left = makeBayOps(2.4, 13.2, 3, 0.24, [{y0: 8.20, y1: 9.70, depth: 0.30, back: 'glass', rev: 'white'}]);
+    const opsF3Left = makeBayOps(2.4, 13.2, 3, 0.24, [{y0: 11.90, y1: 13.40, depth: 0.30, back: 'glass', rev: 'white'}]);
+    const opsF2Mid: Op = {t0: 20.0, t1: 23.36, y0: 8.20, y1: 9.70, depth: 0.30, back: 'glass', rev: 'white'};
+    const opsF3Mid: Op = {t0: 20.0, t1: 23.36, y0: 11.90, y1: 13.40, depth: 0.30, back: 'glass', rev: 'white'};
+    const opsF2Right: Op = {t0: 34.2, t1: 37.56, y0: 8.20, y1: 9.70, depth: 0.30, back: 'glass', rev: 'white'};
+    const opsF3Right: Op = {t0: 34.2, t1: 37.56, y0: 11.90, y1: 13.40, depth: 0.30, back: 'glass', rev: 'white'};
+    buildCutCurtainWall(f, Y_SOFFIT, Y_MAIN_ROOF, 'white', [...opsF2Left, opsF2Mid, opsF2Right, ...opsF3Left, opsF3Mid, opsF3Right], {
       frameC: 'frame',
       depth: 0.30,
     });
-    // Horizontal dark louver slats inside the lower centered slot (seen clearly in w04-324.thumb.jpg)
-    for (const lo of opsF2Center) {
+    // Horizontal dark louver slats inside BOTH lower isolated slots (central & SW right, w04-324.jpg)
+    for (const lo of [opsF2Mid, opsF2Right]) {
       for (let k = 1; k <= 4; k++) {
         const ly = lo.y0 + ((lo.y1 - lo.y0) * k) / 5;
         solidBar(f, 'dark', lo.t0 + 0.06, lo.t1 - 0.06, ly - 0.03, ly + 0.03, -0.19, -0.10);
       }
     }
-    // Crisp horizontal aluminum cladding panel-line strips + vertical panel joints (w04-324.thumb.jpg)
-    for (const ry of [5.68, 7.20, 8.70, 12.25, 15.10]) {
-      solidBar(f, 'frame', 0.1, f.L - 0.1, ry - 0.03, ry + 0.03, -0.02, 0.10);
+    // Crisp stone-grey horizontal & vertical aluminum cladding panel-joint contrast lines (>= 10 cm clear of slot edges)
+    for (const ry of [5.68, 6.95, 10.82, 14.70]) {
+      solidBar(f, 'stone', 0.1, f.L - 0.1, ry - 0.03, ry + 0.03, -0.02, 0.10);
     }
     for (let k = 1; k < 14; k++) {
       const vt = (f.L * k) / 14;
-      solidBar(f, 'frame', vt - 0.025, vt + 0.025, Y_SOFFIT + 0.05, 9.75, -0.02, 0.10);
-      solidBar(f, 'frame', vt - 0.025, vt + 0.025, 11.30, 13.15, -0.02, 0.10);
+      solidBar(f, 'stone', vt - 0.025, vt + 0.025, Y_SOFFIT + 0.05, 8.05, -0.02, 0.10);
+      solidBar(f, 'stone', vt - 0.025, vt + 0.025, 9.85, 11.75, -0.02, 0.10);
+      solidBar(f, 'stone', vt - 0.025, vt + 0.025, 13.55, Y_MAIN_ROOF - 0.05, -0.02, 0.10);
     }
     addParapetCoping(f, Y_MAIN_ROOF, 'frame');
   }
@@ -462,31 +513,32 @@ export function buildRenaultgebouw(_w: number, _d: number, b: BuildingTools) {
   // 4. ICONIC SE-CENTRAL ROOFTOP GLAZED LANTERN / PENTHOUSE (y = 15.90 .. 26.30 m, 3DBAG R25)
   // =========================================================================
   {
-    // Oriented rectangle 30 m (uNE = 24..54) x 22 m (uNW = 12..34) strictly clear of NW deck (uNW=39)
-    const lanternRing: P2[] = [fromUV(24.0, 12.0), fromUV(54.0, 12.0), fromUV(54.0, 34.0), fromUV(24.0, 34.0)];
+    // Oriented rectangle 28.5 m (uNE = 25..53.5) x 21 m (uNW = 12..33) strictly clear of NW deck (uNW=39)
+    const lanternRing: P2[] = [fromUV(25.0, 12.0), fromUV(53.5, 12.0), fromUV(53.5, 33.0), fromUV(25.0, 33.0)];
 
     for (let i = 0; i < 4; i++) {
       const f = outFace(lanternRing[i], lanternRing[(i + 1) % 4]);
-      const nBays = Math.max(6, Math.round((f.L - 1.2) / 2.4));
-      // 3 glazed bands matching se-far.jpg & w03-144.thumb.jpg:
-      // lower pale frosted glass, middle dark blue-grey vision ribbon, upper pale frosted clerestory
-      const ops = makeBayOps(0.6, f.L - 0.6, nBays, 0.22, [
-        {y0: 16.25, y1: 19.85, depth: 0.28, back: 'blue'},
-        {y0: 20.15, y1: 22.70, depth: 0.28, back: 'glass'},
-        {y0: 23.00, y1: 25.95, depth: 0.28, back: 'blue'},
+      // Fine ~1.5 m vertical mullion pitch (18 bays on SE/NW 28.5 m face, 14 on NE/SW 21 m face, matching se-far.jpg)
+      const nBays = i % 2 === 0 ? 18 : 14;
+      // Sleek glazed lantern without thick white horizontal slabs: slim 0.14 m mullions & 0.16 m transoms
+      // separating lower frosted spandrel, dark blue-grey lower vision band, and continuous pale frosted upper zone
+      const ops = makeBayOps(0.5, f.L - 0.5, nBays, 0.14, [
+        {y0: 16.15, y1: 19.05, depth: 0.28, back: 'blue', rev: 'frame'},
+        {y0: 19.22, y1: 21.75, depth: 0.28, back: 'glass', rev: 'frame'},
+        {y0: 21.92, y1: 26.05, depth: 0.28, back: 'blue', rev: 'frame'},
       ]);
-      buildCutCurtainWall(f, Y_MAIN_ROOF, Y_LANTERN, 'white', ops, {frameC: 'frame', depth: 0.28, perimeterFrame: false});
+      buildCutCurtainWall(f, Y_MAIN_ROOF, Y_LANTERN, 'frame', ops, {frameC: 'frame', depth: 0.28, perimeterFrame: false});
 
-      // Crisp vertical silver mullions + horizontal spandrel transoms along the lantern (se-far.jpg)
-      const pitch = (f.L - 1.2) / nBays;
+      // Fine vertical silver mullions + slim horizontal transoms (se-far.jpg)
+      const pitch = (f.L - 1.0) / nBays;
       for (let k = 0; k <= nBays; k++) {
-        const tm = 0.6 + k * pitch;
-        solidBar(f, 'frame', tm - 0.045, tm + 0.045, Y_MAIN_ROOF + 0.10, Y_LANTERN - 0.05, -0.02, 0.11);
+        const tm = 0.5 + k * pitch;
+        solidBar(f, 'frame', tm - 0.035, tm + 0.035, Y_MAIN_ROOF + 0.08, Y_LANTERN - 0.04, -0.02, 0.10);
       }
-      for (const ty of [18.0, 20.0, 22.85, 24.45]) {
-        solidBar(f, 'frame', 0.1, f.L - 0.1, ty - 0.04, ty + 0.04, -0.02, 0.11);
+      for (const ty of [19.14, 21.84, 24.00]) {
+        solidBar(f, 'frame', 0.1, f.L - 0.1, ty - 0.03, ty + 0.03, -0.02, 0.10);
       }
-      addParapetCoping(f, Y_LANTERN, 'frame', 0.16);
+      addParapetCoping(f, Y_LANTERN, 'frame', 0.14);
     }
     addFlatRoof(lanternRing, Y_LANTERN, 'slate');
 

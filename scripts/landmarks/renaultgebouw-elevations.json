@@ -8,10 +8,10 @@
       "photo": "artifacts/landmark-briefs/renaultgebouw/w03-144.thumb.jpg",
       "alongM": [0.0, 64.1],
       "heightM": [5.6, 15.9],
-      "rows": [24, 24],
-      "columns": 24,
+      "rows": [1, 1],
+      "columns": 1,
       "symmetric": true,
-      "note": "Two long continuous recessed horizontal ribbon window bands (y=8.1..9.7 m and y=11.7..13.3 m, 24 cut-in glazed bays per storey) set into light silver-white aluminum panel cladding above the recessed pilotis colonnade."
+      "note": "Two long continuous recessed horizontal ribbon window slots (y=8.1..9.65 m and y=11.8..13.35 m, ~5.8 m solid silver end bays, subdivided by 23 thin recessed vertical mullions into 24 panes per storey) set into light silver-white aluminum panel cladding above the recessed pilotis colonnade."
     },
     {
       "name": "NE Wibautstraat cantilevered curtain wall",
@@ -38,13 +38,13 @@
     {
       "name": "NW cantilevered silver facade",
       "bearing": 324,
-      "photo": "artifacts/landmark-briefs/renaultgebouw/w04-324.thumb.jpg",
+      "photo": "artifacts/landmark-briefs/renaultgebouw/w04-324.jpg",
       "alongM": [0.0, 43.2],
       "heightM": [5.6, 15.9],
-      "rows": [4, 4],
-      "columns": 4,
-      "symmetric": true,
-      "note": "Light silver aluminum panel facade with centered wide recessed horizontal slot openings (4 equal cut-in bays per storey: lower dark louvered slot, upper glazed slot) above the recessed two-level glazed SportCity ground floor."
+      "rows": [5, 5],
+      "columns": 5,
+      "symmetric": false,
+      "note": "Asymmetric 3+1+1 openings per storey from NE to SW (3-bay NE horizontal ribbon + wide silver pier + 1 central slot + wide silver pier + 1 SW slot; lower central/SW slots louvered, upper glazed) above recessed SportCity 2-level glazing, rough brown-stone pier at ~60%, and Expeditie/Parkeerkelder doors."
     }
   ]
 }

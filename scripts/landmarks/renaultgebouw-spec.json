@@ -20,10 +20,10 @@
     },
     {
       "bearing": 144.3,
-      "span": [[-8.0, -75.0], [-46.0, -47.5]],
-      "reach": 5.0,
+      "span": [[-6.0, -76.5], [-46.0, -47.5]],
+      "reach": 5.5,
       "lateral": true,
-      "evidence": "NW cantilevered silver-clad upper block (y=5.6..15.9 m) oversails the recessed two-level glazed SportCity/Fysioluton ground floor by ~3.2 m (panorama recording_2025-06-20_12-01-53_01196, 2025-06-20)."
+      "evidence": "NW cantilevered silver-clad upper block (y=5.6..15.9 m) oversails the recessed two-level glazed SportCity/Fysioluton ground floor and NE bike-rack overhang by ~3.2 m (panorama recording_2025-06-20_12-01-53_01196, 2025-06-20)."
     },
     {
       "bearing": 65.8,
@@ -53,6 +53,21 @@
       "axisBearing": 234.3,
       "corridor": [[41.0, 7.5], [47.5, 13.5], [51.0, 8.0], [45.0, 2.0]],
       "evidence": "Open E-corner pilotis colonnade wrapping from Prins Bernhardplein onto Wibautstraat under the 6.2 m x 4.4 m cantilever soffit (panorama recording_2025-06-20_12-01-53_01277, 2025-06-20)."
+    },
+    {
+      "axisBearing": 144.3,
+      "corridor": [[-15.0, -77.5], [-8.0, -77.5], [-8.0, -72.0], [-15.0, -72.0]],
+      "evidence": "Open N-corner bike-rack overhang at the NW-NE corner under the 3.2 m x 2.4 m cantilever soffit (panorama recording_2025-06-20_12-01-53_01196, 2025-06-20)."
+    },
+    {
+      "axisBearing": 180.0,
+      "corridor": [[-15.0, -77.5], [-8.0, -77.5], [-8.0, -72.0], [-15.0, -72.0]],
+      "evidence": "Open N-corner bike-rack overhang at the NW-NE corner under the 3.2 m x 2.4 m cantilever soffit (panorama recording_2025-06-20_12-01-53_01196, 2025-06-20)."
+    },
+    {
+      "axisBearing": 234.3,
+      "corridor": [[-15.0, -77.5], [-8.0, -77.5], [-8.0, -72.0], [-15.0, -72.0]],
+      "evidence": "Open N-corner bike-rack overhang at the NW-NE corner under the 3.2 m x 2.4 m cantilever soffit (panorama recording_2025-06-20_12-01-53_01196, 2025-06-20)."
     }
   ]
 }
