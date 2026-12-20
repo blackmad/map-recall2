@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { floatBoundGrid, gridHeight, reliefGrid } from './drape.js';
-import { groundFixFlags, groundFixOptions } from './groundFixes.js';
+import { GROUND_TRIALS, TRIAL_DEFAULTS_ON, groundFixFlags, groundFixOptions, groundTrialFlags, groundTrialOptions, trialOn } from './groundFixes.js';
 import { parallelRuns, tunnelRuns, type CutWay } from './tunnels.js';
 
 const slope = (x: number, y: number) => 0.01 * x - 0.02 * y;
@@ -41,6 +41,22 @@ test('groundFixFlags: on unless the URL says 0', () => {
   assert.deepEqual(groundFixFlags('?floatBound=0&portalSanity=off&x=1'), { floatBound: false, portalSanity: false });
   assert.deepEqual(groundFixFlags(''), {});
   assert.deepEqual(groundFixOptions({ deckCaps: false, floatBound: true }), { deckCaps: false });
+});
+
+test('groundSettle trial: default off, enabled by ?groundSettle=1|true|on', () => {
+  assert.ok((GROUND_TRIALS as readonly string[]).includes('groundSettle'));
+  assert.equal(TRIAL_DEFAULTS_ON.has('groundSettle'), false);
+  assert.equal(trialOn(undefined, 'groundSettle'), false);
+  assert.equal(trialOn({}, 'groundSettle'), false);
+  assert.deepEqual(groundTrialFlags(''), {});
+  assert.deepEqual(groundTrialFlags('?groundSettle=0'), {});
+  assert.deepEqual(groundTrialOptions(groundTrialFlags('')), {});
+  for (const q of ['?groundSettle=1', '?foo=bar&groundSettle=true', '?groundSettle=on']) {
+    const flags = groundTrialFlags(q);
+    assert.deepEqual(flags, { groundSettle: true });
+    assert.equal(trialOn(flags, 'groundSettle'), true);
+    assert.deepEqual(groundTrialOptions(flags), { trials: { groundSettle: true } });
+  }
 });
 
 test('parallelRuns: tunnel ways side by side are one slot', () => {

@@ -74,13 +74,7 @@ Free for Antigravity:
 4. **Streets still blocked under bridges and at stations** (updated 2026-12-20, after PRs 498 and 500; David gave this to Antigravity, and
    Claude's ground lane has stopped, so nothing here is claimed). 101 crossings of 1,643 are blocked. Work down the list, worst first, streets
    and cycle paths before footpaths and motorway lanes. Numbers are metres blocked; find a place by its way id.
-   - **Sloterdijk / Carrascoplein** (4.8389,52.3877): the bus lanes run into a deck drawn at road height: ways 191467396 (36.5), 138353844 (12.5),
-     138353908 (12), 138353894 (8), footpath 780624212 (12). Two footpaths clip the deck's lowest metre: 164192851 (4.83697,52.38755), 184283607
-     (4.83716,52.38741). The sweep finds the Radarweg's own lanes clear; grey with a jagged edge still covers part of its cycle path
-     (4.83588,52.38803), and a cycle path ends at a parapet (4.83720,52.38759).
-   - **Muiderpoort / Wijttenbachstraat** (4.93207,52.36114): rail bridge too low: 26144351 (6.5), 43278123 (6), 770436184 (2.5); footpath 222388937 at
-     4.93055,52.36053 (9). The banks on both sides are lumpy.
-   - **Diemen Zuid** (4.95497,52.33012): footpaths 777304341 (8), 1180017313 (8), 1180017312 (4.5). 858175204 is still drawn as before.
+   - **Sloterdijk / Carrascoplein**, **Muiderpoort / Wijttenbachstraat**, **Diemen Zuid**: rail underpasses cleared in the 2026-12-20 batch (#506; 14 → 7 rail crossings); remaining busways/footpaths/banks at those stations still need a pass.
    - **Duivendrecht** (4.93690,52.32321): Stationsplein busway 181251825 (43: the ground and the road heave), footpaths 186822109 (15.5), 186822113 (1.5).
      Sky strips in the ground at 4.93519,52.32346.
    - **Amstel** Julianapassage (4.91753,52.34650): footpaths 422954807 (56), 398813090 (12), 398813089 (11).
@@ -108,7 +102,7 @@ Free for Antigravity:
    NOT ready: `bridgeGaps.test.ts` fails (OSM474659915 uncovered 2.5 m, limit 2), Carrascoplein footpath 437363914 is newly blocked (11.5 m),
    slip 48748729 by 1 m, and the full checks have not run on its last version.
 5. **Ground heave under the ring-road decks**: Ringweg-West, Ringweg-Oost, Klimopbrug, Sloterdijk, Johan van Hasseltweg.
-6. **Green/grey ground patchiness**: behind a URL flag, default off; frames with the flag on and off for David to choose.
+6. **Green/grey ground patchiness**: landed behind `?groundSettle=1` (default off, #490); awaits David's frame review to decide whether to enable by default.
 - Not yet: the level model (`?levels=1`). It stays off and needs David's yes; don't build on lane/levels-default-on-20261218.
 
 ### P1 bridges
@@ -120,19 +114,12 @@ Free for Antigravity:
    Check: `npm run check:deck-tops`, plus a frame from the same spot; the check measures grey tops over paving and may miss a gap.
 
 ### P1 storefronts (code: `src/canalRecall/shopTrades.ts`, `shopGenericRefine.ts`, `scripts/kit-retail/`)
-7. **Refine the generic "Boutique" category (801 buildings)** into real trades, like the famGoods refine
-   (`shopGenericRefine.ts`, PR 440): clothing, shoes, jewellery, gifts, etc., from the POI name/tags.
-8. **Rework the Butcher and Deli templates** (75 buildings each).
-9. **Wine shop and bookshop fronts look like Western saloons** (grapedistrict too): rework toward Dutch shopfronts.
-10. **Bestseller bookshops always get a blue colour theme**: vary the palette per shop (stable by id).
 11. **Per-trade templates for the remaining unknown shops** (list: `generic-shops/unknown-shops-20261218.csv`
-    in the project files, ask David if you cannot reach it), then the leftovers in "Shop notes left from David's 18 Dec ride".
+    in the project files, ask David if you cannot reach it). (Items 7–10 and the Dec 18 ride shop notes landed in the 2026-12-20 batch.)
 
 ### P2 buildings (follow the modeling guide; acceptance is likeness to the photo)
 12. **Prinseneiland warehouse type** (spout gables, hoist beams, shuttered loading-door bays) as a house type/row,
     not one landmark each. See "Prinseneiland warehouses" below.
-13. **Montessorischool de Eilanden**, Grote Bickersstraat 102: add to `landmark-backlog.json` and model it.
-    Modelled in PR 482 (passed review 2026-12-20); drop this item once it lands.
 15. **Next landmark models from the queue**: `public/canal-drive/landmark-backlog.json` (how to pick and build:
     `docs/START-HERE-buildings.md`), pending entries first, ordered by ride visibility
     (`scripts/building-recipes/ride-visibility.ts`). Includes the 49 Wikipedia buildings from PR 453; 8 of them are
@@ -144,18 +131,6 @@ Free for Antigravity:
     of the bar (there: ground-floor glass too dark, red brick too orange).
 16. **Low-poly leftovers** on existing models: see "Low-poly landmark upgrade: what is left" (Lane K Kinkerstraat
     kit fix, "still unlike the photo" list).
-
-### P2 retail locations (David said go 2026-12-20; plan in "Fresher shop tenants" below)
-17. **Fresher shop tenants**, in this order: (a) Gemeenteblad horeca "(Nieuw)" exploitatievergunning notices as a new
-    evidence source in `src/canalRecall/retailStaleness.ts`; (b) monthly `npm run retail:refresh` plus the FSQ recency
-    rule (refreshed in the last 18 months beats OSM; the BAG unit still decides the bay).
-    Guardrails: run on David's Mac, where the shop caches live (`~/Code/map-recall2/.cache`). NEVER re-run
-    `build-shop-refine.ts --publish`: it overwrites the whole refine map (~600 entries). Add entries to `refine` only.
-    Check every changed shop by its address. Shop changes only show live after the cells are recompiled.
-
-### P2 other
-14. **Ferry-to-bike transition feels awkward** (David): when the ferry lands and the ride switches back to the bike.
-    Record what happens now (camera, speed, HUD), propose a smoother handover, and send a short clip or frame strip.
 
 
 ## Footbridge decks that sag between their banks (2026-12-19)

@@ -25,6 +25,7 @@ import { CHAIN_TEMPLATES, signWord, templateForTags, type RetailTemplate } from 
 import { chainForTags, RETAIL_CHAINS } from '../../src/canalRecall/retailChains.ts';
 import { indexUnits, unitsAt, unitsOf, type BagUnitsExtract } from '../../src/canalRecall/bagUnits.ts';
 import { parseGroundAddress } from '../../src/canalRecall/retailStaleness.ts';
+import type { GemeentebladNotice } from '../../src/canalRecall/gemeentebladHoreca.ts';
 
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const TODAY = arg('today') ?? new Date().toISOString().slice(0, 10);
@@ -59,8 +60,26 @@ for (const f of ['.cache/retail-ground/overpass.json', '.cache/retail-ground/ove
 const osmById = new Map(osm.map(o => [o.id, o])), osmGrid = new Grid<Osm>(30); for (const o of osmById.values()) osmGrid.add(o.at, o);
 
 // --- The sources.
+const unitIdx = fs.existsSync('data/retail-ground/bag-units.json') ? indexUnits(unitsOf(read<BagUnitsExtract>('data/retail-ground/bag-units.json'))) : null;
+const bagBayForAddr = (addr?: string | null): { unitKey?: string; pands?: string[] } => {
+  const ga = addr ? parseGroundAddress(addr) : null;
+  if (!ga || ga.upper) return {};
+  const unitKey = `${ga.street}|${ga.nr}|${ga.letter}`;
+  if (!unitIdx) return { unitKey };
+  const m = /^\s*(.*?\D)\s*(\d+.*)$/.exec((addr ?? '').replace(/,.*$/, '').replace(/\s+amsterdam\s*$/i, '').replace(/\b\d{4}\s?[A-Z]{2}\b.*$/, ''));
+  const allHits = m ? unitsAt(m[1], m[2], unitIdx) : [];
+  // When the address has no letter (e.g. "Jan Pieter Heijestraat 131"), prefer letterless BAG units (131-H)
+  // over lettered neighbours (131A) so a bare-number record never steals a lettered bay.
+  const exactLetter = !ga.letter ? allHits.filter(u => !u.letter) : allHits;
+  const hits = exactLetter.length ? exactLetter : allHits;
+  const pands = [...new Set(hits.flatMap(u => u.pands))];
+  return pands.length ? { unitKey, pands } : { unitKey };
+};
 const evGrid = new Grid<Evidence & { at: [number, number] }>(60);
-const addEv = (at: [number, number], e: Omit<Evidence, 'd'>) => evGrid.add(at, { ...e, d: 0, at });
+const addEv = (at: [number, number], e: Omit<Evidence, 'd'>) => {
+  const bay = e.addr && !e.unitKey ? bagBayForAddr(e.addr) : {};
+  evGrid.add(at, { ...bay, ...e, d: 0, at });
+};
 type FsqFile = { release: string; labels: string[]; places: Array<[string, string, number, number, string | null, number[], string | null, string | null]> };
 const FRONT_FSQ = /^(Retail|Dining and Drinking)\b|^Business and Professional Services > Health and Beauty Service|^Health and Medicine > (Optometrist|Pharmacy)/;
 const fsqFiles: string[] = [];
@@ -94,6 +113,19 @@ if (HORECA_FILE) for (const r of read<{ rows: Array<{ id: number; name: string; 
   if (!r.at || !first) continue;
   const name = r.category === 'Coffeeshop' && !/coffee ?shop/i.test(first) ? `Coffeeshop ${first}` : first;
   addEv(r.at, { source: 'horeca', id: String(r.id), name, addr: r.address, status: r.status, date: r.begin, end: r.end, front: r.category !== 'Hotel' && r.category !== 'Additionele horeca', tags: (SPEC_TAGS[r.spec ?? ''] ?? LICENCE_TAGS[r.category]) ? { ...(SPEC_TAGS[r.spec ?? ''] ?? LICENCE_TAGS[r.category]), name } : undefined });
+}
+const GEMEENTEBLAD_FILE = latest('data/retail-ground', /^gemeenteblad-horeca-\d+\.json$/);
+if (GEMEENTEBLAD_FILE) for (const n of read<{ rows: GemeentebladNotice[] }>(`data/retail-ground/${GEMEENTEBLAD_FILE}`).rows) {
+  if (!n.name || !n.address) continue;
+  // Resolve coordinates from SRU locatiepunt, falling back to BAG unit point when SRU omitted locatiepunt.
+  let at = n.at;
+  if (!at && unitIdx) {
+    const m = /^\s*(.*?\D)\s*(\d+.*)$/.exec(n.address);
+    const hits = m ? unitsAt(m[1], m[2], unitIdx) : [];
+    if (hits.length) at = hits[0].at;
+  }
+  if (!at) continue;
+  addEv(at, { source: 'gemeenteblad', id: n.id, name: n.name, addr: n.address, date: n.date, status: n.status, front: n.front, tags: n.tags });
 }
 type SignRead = { node: number; pano: string; date: string; v: string; name?: string; tag?: string; conf: number };
 // sign-reads-stale.json: this lane's own reads (the panorama shows a sign the other sources miss, e.g. the coffeeshop
@@ -150,7 +182,15 @@ for (const { pand, r, node } of rowsToMatch) {
   for (const e of evGrid.near(from)) { const d = dist(from, e.at); if (d <= 60) near.push({ ...e, d }); }
   if (rd && (!node || String(rd.node) === node.id.split('/')[1])) near.push({ source: 'read', id: rd.pano, name: rd.name ?? '', d: 0, date: rd.date, status: rd.v, conf: rd.conf, ...(rd.tag && rd.name ? { tags: { ...Object.fromEntries([rd.tag.split('=') as [string, string]]), name: rd.name } } : {}) });
   const checkDate = [tags.check_date, tags['check_date:opening_hours'], tags['survey:date']].filter(Boolean).sort().pop();
-  const row: StaleRow = { name, street: tags['addr:street'], housenumber: tags['addr:housenumber'], checkDate, edited: node ? meta[node.id]?.[0] : undefined, deleted: node ? meta[node.id]?.[2] === 0 : false, chain: chain || !!tags.brand || !!tags['brand:wikidata'], horeca: /^(cafe|restaurant|bar|pub|fast_food)$/.test(tags.amenity ?? ''), near };
+  const rowAddr = tags['addr:street'] && tags['addr:housenumber'] ? `${tags['addr:street']} ${tags['addr:housenumber']}` : undefined;
+  const rowGa = parseGroundAddress(tags['addr:street'], tags['addr:housenumber']);
+  const row: StaleRow = {
+    name, street: tags['addr:street'], housenumber: tags['addr:housenumber'],
+    pand, ...(rowGa && !rowGa.upper ? { unitKey: `${rowGa.street}|${rowGa.nr}|${rowGa.letter}` } : {}),
+    checkDate, edited: node ? meta[node.id]?.[0] : undefined, deleted: node ? meta[node.id]?.[2] === 0 : false,
+    chain: chain || !!tags.brand || !!tags['brand:wikidata'], horeca: /^(cafe|restaurant|bar|pub|fast_food)$/.test(tags.amenity ?? ''), near,
+  };
+  void rowAddr;
   // A row only a source filled (FSQ add) is its own evidence; score it on the sources alone.
   scored.push({ pand, t: ext.templates[r[0]], word, name, at, node: node?.id, chain: row.chain, source, row, score: scoreStaleness(row, TODAY) });
 }
@@ -173,11 +213,10 @@ for (const s of scored) {
     const r = ext.buildings[s.pand];
     // By template name, not index: the staged extract's `templates` list may predate newer templates (deli).
     stale[s.pand] = [sut, r[1], r[2], successorWord(su.name), ...(r[4] === 1 ? [1 as const] : [])] as StaleRowOut;
-    if (sureSuccessor(s.row, s.score)) staleSure.push(s.pand);
+    if (sureSuccessor(s.row, s.score, TODAY)) staleSure.push(s.pand);
   }
 }
 // --- R6d: unnamed rows a current source names (gapTenant): the same `stale` map, the same flag.
-const unitIdx = fs.existsSync('data/retail-ground/bag-units.json') ? indexUnits(unitsOf(read<BagUnitsExtract>('data/retail-ground/bag-units.json'))) : null;
 const named = new Map<string, Evidence>();
 const rowWords = new Grid<{ word: string; t: string; at: [number, number] }>(60);
 for (const [, r] of Object.entries(ext.buildings)) rowWords.add([r[1], r[2]], { word: r[3] ?? '', t: ext.templates[r[0]], at: [r[1], r[2]] });
@@ -237,7 +276,7 @@ const counts = { rows: Object.keys(ext.buildings).length, unnamed, scored: score
   stale: scored.filter(s => s.score.verdict === 'stale').length, check: scored.filter(s => s.score.verdict === 'check').length, ok: scored.filter(s => s.score.verdict === 'ok').length,
   staleWithSuccessor: Object.keys(stale).length - named.size, staleSure: staleSure.length, unnamedNamed: named.size, gapSure: gapSure.length, unseated: unseated.length, bySignal };
 fs.writeFileSync(OUT, JSON.stringify({ rule: 'src/canalRecall/retailStaleness.ts scoreStaleness (stale >= STALE_AT, check >= CHECK_AT) + markDuplicates; scripts/retail-ground/staleness.ts', today: TODAY,
-  sources: { osm: 'OpenStreetMap (ODbL) via .cache/retail-ground/overpass*.json; last edit via Overpass out meta', fsq: fsqFiles.join(', ') + ' (FSQ OS Places, Apache-2.0)', overture: `Overture Maps ${OVERTURE_FILE} (CDLA-Permissive-2.0)`, horeca: `${HORECA_FILE} (Gemeente Amsterdam, CC BY 4.0)`, reads: 'data/retail-ground/sign-reads.json (data.amsterdam.nl panoramas, CC BY 4.0)' },
+  sources: { osm: 'OpenStreetMap (ODbL) via .cache/retail-ground/overpass*.json; last edit via Overpass out meta', fsq: fsqFiles.join(', ') + ' (FSQ OS Places, Apache-2.0)', overture: `Overture Maps ${OVERTURE_FILE} (CDLA-Permissive-2.0)`, horeca: `${HORECA_FILE} (Gemeente Amsterdam, CC BY 4.0)`, ...(GEMEENTEBLAD_FILE ? { gemeenteblad: `${GEMEENTEBLAD_FILE} (Gemeenteblad Amsterdam, public domain)` } : {}), reads: 'data/retail-ground/sign-reads.json (data.amsterdam.nl panoramas, CC BY 4.0)' },
   counts, stale, staleSure, gapSure, rows: out, unseated: unseated.map(u => ({ ...u, at: u.at.map(v => +v.toFixed(6)) })) }, null, 1));
 console.log(JSON.stringify(counts));
 console.log(`-> ${OUT}`);

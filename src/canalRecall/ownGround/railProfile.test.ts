@@ -19,3 +19,20 @@ test('the harbour sidings over the Contactweg are level crossings, not bridges; 
   const [siding, other] = decodeRail({ w: [...way(4.85547, 52.39771), ...way(4.93157, 52.36115)] } as never);
   assert.deepEqual([siding.bridge, other.bridge], [false, true]);
 });
+
+test('a heavy-rail embankment crossing over a road underpass slot keeps its grade envelope while a tram in a tunnel cut stays measured (Muiderpoort Wijttenbachstraat w26144351, w43278123, w770436184 @ 4.93207,52.36114)', () => {
+  // Embankment at +4 m, a road underpass slot (like slot:161975541 at 4.93193,52.36078) dips to -0.1 m at x=90..110,
+  // followed by a rail bridge over Wijttenbachstraat at x=120..150 and embankment at +4 m beyond.
+  const relief = (x: number) => (x >= 85 && x <= 115 ? -0.1 : 4.0);
+  const measured = (x: number) => x >= 85 && x <= 115;
+  const south = { kind: 'rail' as const, bridge: false, service: false, points: [[0, 0], [120, 0]] as [number, number][] };
+  const bridge = { kind: 'rail' as const, bridge: true, service: false, points: [[120, 0], [150, 0]] as [number, number][] };
+  const north = { kind: 'rail' as const, bridge: false, service: false, points: [[150, 0], [250, 0]] as [number, number][] };
+  const railLv = railLevels([bridge], [south, bridge, north], relief, undefined, measured).levels.get(bridge)!;
+  assert.ok(levelAt(railLv, 0) > 3.2, `rail bridge dragged down to ${levelAt(railLv, 0).toFixed(2)} m by road slot`);
+
+  // A tram descending into its own tunnel ramp cut (e.g. IJburg tram under A10) still honours measured.
+  const tram = { kind: 'tram' as const, bridge: false, service: false, points: [[0, 0], [200, 0]] as [number, number][] };
+  const tramLv = railLevels([tram], [tram], relief, undefined, measured).levels.get(tram)!;
+  assert.ok(levelAt(tramLv, 100) < 0.5, `tram in tunnel cut should stay at ${levelAt(tramLv, 100).toFixed(2)} m`);
+});

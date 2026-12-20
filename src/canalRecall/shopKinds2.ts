@@ -18,7 +18,7 @@ export type RefinedTemplate = 'lighting' | 'appliance' | 'queerBar' | 'vape' | '
   | StudioTradeTemplate | 'turkishBakery';
 /** Lane shopdata-20261217 (ride notes 62dfcbce Balanz, 78ec4674 Nortvi, 6bc0a2d5 Freitag, 0cfdfeb7 a carpet store,
  *  fd4b1574 a kids' clothing store): trades the published templates had no front or room for. */
-export const STUDIO_TRADE_TEMPLATES = ['yoga', 'bags', 'carpet', 'kidsClothes', 'lingerie'] as const;
+export const STUDIO_TRADE_TEMPLATES = ['yoga', 'bags', 'carpet', 'kidsClothes', 'lingerie', 'shoeShop'] as const;
 export type StudioTradeTemplate = (typeof STUDIO_TRADE_TEMPLATES)[number];
 
 let cached: boolean | undefined;
@@ -100,6 +100,7 @@ export function studioTradeForTags(tags: Readonly<Record<string, string>>): Stud
   if (YOGA_NAMES.test(name) && !food && (!shop || shop === 'yes') && (!!leisure || amenity === 'studio' || !amenity)) return 'yoga';
   if (shop === 'carpet' || ((shop === 'flooring' || shop === 'interior_decoration' || shop === 'furniture') && CARPET_NAMES.test(name))) return 'carpet';
   if ((shop === 'clothes' || shop === 'baby_goods' || shop === 'shoes') && (/^(children|babies|baby|kids)\b/.test(tags.clothes ?? '') || shop === 'baby_goods' || KIDS_NAMES.test(name))) return 'kidsClothes';
+  if (shop === 'shoes') return 'shoeShop';
   if ((shop === 'clothes' || shop === 'boutique' || shop === 'fashion') && (/\b(underwear|lingerie)\b/.test(tags.clothes ?? '') || LINGERIE_NAMES.test(name))) return 'lingerie';
   return null;
 }
@@ -115,6 +116,7 @@ export function refinedTemplateForFsq(name: string, labels: readonly string[]): 
     if (/> Carpet Store$|> Carpet and Flooring Contractor$/.test(l)) return 'carpet';
     if (/> Children's Clothing Store$|> Baby Store$/.test(l)) return 'kidsClothes';
     if (/> Lingerie Store$/.test(l)) return 'lingerie';
+    if (/> Shoe Store$/.test(l)) return 'shoeShop';
     if (/^Dining and Drinking > (Bakery|Cafe|Restaurant > Turkish Restaurant)/.test(l) && SIMIT_NAMES.test(name)) return 'turkishBakery';
   }
   if (BAG_BRANDS.test(name.trim())) return 'bags';

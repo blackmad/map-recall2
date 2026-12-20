@@ -124,12 +124,15 @@ export function specBeside(specName: string, stamp: FrontSpecStamp, units: reado
     const first = beside[0].u, firstRow: TemplateRow = [first[0], (first[1] + first[3]) / 2, (first[2] + first[4]) / 2, ...(first[5] ? [first[5]] : [])];
     return { span: [keep[0] / w.len, keep[1] / w.len], units: beside.map(o => o.u), row: mine ? row! : firstRow };
   }
-  if (!row || nameMatches(name, typeof row[3] === 'string' ? row[3] : undefined) || w.off(row[1], row[2]) > SPEC_UNIT_OFF_M) return null;
+  if (!row) return null;
   const p = w.x(row[1], row[2]);
   const piece: [number, number] | null = p < a - 0.5 ? [0, a] : p > b + 0.5 ? [b, w.len] : null;
-  if (!piece || piece[1] - piece[0] < BESIDE_MIN_M) return null;
-  const [l0, t0] = w.at(piece[0]), [l1, t1] = w.at(piece[1]);
+  // Note 14ff83ed (Mamas & Tapas beside Viswinkel Tol, pand 12163129): when the row's point lies outside the spec's
+  // own span, only match the spec's drawn name (not its legacy reference slug, which may still name the neighbour),
+  // and allow OSM points set further inside the building footprint (up to 6 m from the street wall).
   const word = typeof row[3] === 'string' && row[3] ? row[3] : undefined;
+  if (!piece || piece[1] - piece[0] < BESIDE_MIN_M || nameMatches(specName, word) || w.off(row[1], row[2]) > SPEC_UNIT_OFF_M * 2) return null;
+  const [l0, t0] = w.at(piece[0]), [l1, t1] = w.at(piece[1]);
   return { span: [stamp[4], stamp[5]], units: [[row[0], l0, t0, l1, t1, ...(word ? [word] : [])] as UnitRow], row };
 }
 

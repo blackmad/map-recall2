@@ -660,7 +660,7 @@ export function roomPieces<P extends { t0: number; t1: number; backM: number }>(
   return at >= c1 - 0.05 && out.length ? out : null;
 }
 
-function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshBuilding, candidates: readonly Edge[], ring: readonly Edge[], base: number, groundM: number, origin: Origin, streetM?: (e: Edge) => number, roomTier?: 'walls' | 'rooms', wrapOk = true): { tris: SignTri[]; cut?: { e: Edge; cut: WallCut }; cuts?: Array<{ e: Edge; cut: WallCut }>; spans?: FrontSpan<Edge>[]; storeSpans?: FrontSpan<Edge>[] } {
+function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshBuilding, candidates: readonly Edge[], ring: readonly Edge[], base: number, groundM: number, origin: Origin, streetM?: (e: Edge) => number, roomTier?: 'walls' | 'rooms', wrapOk = true): { tris: SignTri[]; placed?: boolean; cut?: { e: Edge; cut: WallCut }; cuts?: Array<{ e: Edge; cut: WallCut }>; spans?: FrontSpan<Edge>[]; storeSpans?: FrontSpan<Edge>[] } {
   const kx = mPerDegLng(origin.lat), px = (front.at[0] - origin.lng) * kx, py = (front.at[1] - origin.lat) * M_PER_DEG_LAT;
   let best: Edge | null = null, bestD = Infinity;
   for (const e of candidates) {
@@ -722,7 +722,7 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
       const drawn = placed ? members.filter(u => !stretchHitsUnits(placed.line, placed.s0, placed.s1, [[(u.s[0] - origin.lng) * kxu, (u.s[1] - origin.lat) * M_PER_DEG_LAT, (u.s[2] - origin.lng) * kxu, (u.s[3] - origin.lat) * M_PER_DEG_LAT]])) : members;
       const parts = [main, ...drawn.map(u => retailFrontOn({ template: u.template, at: [(u.s[0] + u.s[2]) / 2, (u.s[1] + u.s[3]) / 2], ...(u.word ? { word: u.word } : {}), ...(u.logo ? { logo: u.logo } : {}), ...(front.letters !== undefined ? { letters: front.letters } : {}), ...(front.shopRoom !== undefined ? { shopRoom: front.shopRoom } : {}), ...(front.nearest ? { nearest: true } : {}), units: [u], besideSpec: true, ...(everyUnit ? { unitOwn: true } : {}) }, b, candidates, ring, base, groundM, origin, streetM, roomTier, false))];
       const cuts = parts.flatMap(r => [...(r.cut ? [r.cut] : []), ...(r.cuts ?? [])]), spans = parts.flatMap(r => r.spans ?? []), storeSpans = parts.flatMap(r => r.storeSpans ?? []);
-      return { tris: parts.flatMap(r => r.tris), ...(cuts.length ? { cuts } : {}), ...(spans.length ? { spans } : {}), ...(storeSpans.length ? { storeSpans } : {}) };
+      return { tris: parts.flatMap(r => r.tris), ...(parts.some(r => r.placed || r.tris.length) ? { placed: true } : {}), ...(cuts.length ? { cuts } : {}), ...(spans.length ? { spans } : {}), ...(storeSpans.length ? { storeSpans } : {}) };
     }
   }
   // Note 228f57ec (HEMA, Jan Pieter Heijestraat, pand 0363100012093995): a run longer than HOST_LONG_RUN_M (synth.ts) is a block's
@@ -880,7 +880,7 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
   // Lane retail-pass round 2 (`?shopInteriors=1`): a room behind each window bay that lies on one flush piece of the
   // run; the wall is cut over the glass (riser top to door head) so the room shows through.
   const roomCuts: Array<{ e: Edge; cut: WallCut }> = [], rooms: number[] = [];
-  if ((shopInteriorsOn() && roomTemplate(front.template) || shop3dInteriorsOn()) && !input.host) {
+  if ((shopInteriorsOn() && roomTemplate(front.template) || shop3dInteriorsOn()) && !input.host && front.template !== 'redLight') {
     retailWindowBays(input, s0, s1).forEach(([c0, c1], bay) => {
       const p = c1 - c0 >= 0.6 ? fparts.find(q => q.t0 <= c0 + 1e-6 && q.t1 >= c1 - 1e-6 && q.backM < 0.01) : undefined;
       // Lane shop-interiors-20261211 (`?shop3dInteriors`, Coolblue Bilderdijkstraat, note 8318be3f): a bay over a stepped
@@ -920,7 +920,11 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
     doorPieces.forEach(([q, a, z], k) => { if (q.backM < opening.depthM) roomCuts.push({ e: q.e, cut: { a0: (a - q.t0) / q.e.len, a1: (z - q.t0) / q.e.len, z0: base - 1, z1: doorHead(base, groundM), other: `${b.id}:retail-door${k ? `-${k}` : ''}` } }); });
     for (let k = 1; k < doorPieces.length; k++) jogEdges(ring, doorPieces[k - 1][0].e, doorPieces[k][0].e).forEach((j, m) => roomCuts.push({ e: j, cut: { a0: 0, a1: 1, z0: base - 1, z1: doorHead(base, groundM), other: `${b.id}:retail-door-jog${k}-${m}` } }));
   }
-  if (!tris.length) return { tris };
+  // See-through bay census fix (notes 8caeed2e, 75698eb8): in `rooms` / `cellRooms` mode, a front with 0 3D room bays
+  // returns `tris = []`, but it STILL drew a front in `walls` mode (with spans, cuts and corner wraps). Keep `placed`
+  // so `cellRooms` splits the ground quads identically to `walls` and never skips cell rooms or shifts them to another tile.
+  const placedFront = tris.length > 0 || (roomTier === 'rooms' && s1 - s0 >= (input.minSpanM ?? 1.2) - 1e-6);
+  if (!placedFront) return { tris };
   // Lane r25-h: the house door's recess is open (the wall cut over its bay, up to the pui's top).
   const house = houseDoorOpening(input, base, groundM), housePart = house && fparts.find(p => p.t0 <= house.a0 + 1e-6 && p.t1 >= house.a1 - 1e-6 && p.backM < house.depthM);
   if (house && housePart) roomCuts.push({ e: housePart.e, cut: { a0: (house.a0 - housePart.t0) / housePart.e.len, a1: (house.a1 - housePart.t0) / housePart.e.len, z0: base - 1, z1: house.z1, other: `${b.id}:span-door` } });
@@ -929,14 +933,14 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
   // Lane shop-interiors-20261211 (shopCornerWrap.ts, `?shopCornerWrap=0` off; note 816c73b2, HEMA Kinkerstraat 313): a
   // front reaching its run's end at a corner fronts the other street's run from the corner too.
   const spans = frontGroundOn() && (!input.host || input.host.mode === 'kit') ? spansOnRun(run.parts, s0, s1, base + groundM) : undefined;
-  const wrapped = (r0: { tris: SignTri[]; cut?: { e: Edge; cut: WallCut }; cuts?: Array<{ e: Edge; cut: WallCut }> }) => {
-    const r = { ...r0, ...(spans ? { spans } : {}), ...(storeSpans ? { storeSpans } : {}) };
+  const wrapped = (r0: { tris: SignTri[]; placed?: boolean; cut?: { e: Edge; cut: WallCut }; cuts?: Array<{ e: Edge; cut: WallCut }> }) => {
+    const r = { ...r0, placed: true, ...(spans ? { spans } : {}), ...(storeSpans ? { storeSpans } : {}) };
     if (!wrapOk || !shopCornerWrapOn() || front.span || front.redLight || input.host) return r;
     const w = meetWrap ?? cornerWrap(run, s0, s1, filledRun && Math.min(along, L - along) <= WRAP_POINT_M + CORNER_SNAP_M ? (along <= L / 2 ? Math.min(along, WRAP_POINT_M) : Math.max(along, L - WRAP_POINT_M)) : wrapAlong, candidates, ring, filledRun);
     if (!w || unitOnWrap(w.e)) return r;
     const at: [number, number] = [origin.lng + w.at[0] / kx, origin.lat + w.at[1] / M_PER_DEG_LAT];
     const r2 = retailFrontOn({ ...front, at, ...(meetWrap ? { meet: 'near' as const } : {}) }, b, [w.e], ring, base, groundM, origin, streetM, roomTier, false);
-    if (!r2.tris.length) return r;
+    if (!r2.placed && !r2.tris.length) return r;
     if (meetWrap) {
       // The chamfer pieces: a narrow front each, unlettered, over the whole piece; their cells are its backing.
       // A chamfer edge already on the main or the wrapped front's run is fronted by that front.
@@ -981,7 +985,8 @@ function groundFloorFrontOn(front: NonNullable<MeshBuilding['retailFront']>, gf:
     ...(shop3dInteriorsOn() ? { gfRooms: true, ...(opts?.roomTier ? { roomTier: opts.roomTier } : {}) } : {}) };
   const tris0 = groundFloorFrontTris(input, gf, e, s0, s1, base, base + topM);
   const tris: SignTri[] = frontFitOn() ? clipTrisAlong(tris0 as SignTri[], e, 0, L) : tris0;
-  if (!tris.length) return { tris };
+  const placedGf = tris.length > 0 || (opts?.roomTier === 'rooms' && s1 - s0 >= 1.2 - 1e-6);
+  if (!placedGf) return { tris };
   const cuts = run.parts.filter(p => p.t1 - p.t0 > 0.05 && p.backM < 0.6).map(p => ({ e: p.e, cut: { a0: Math.max(0, (Math.max(s0, p.t0) - p.t0) / p.e.len), a1: Math.min(1, (Math.min(s1, p.t1) - p.t0) / p.e.len), z0: base - 1, z1: base + topM, other: `${b.id}:ground-floor` } }));
   const spans = frontGroundOn() ? spansOnRun(run.parts, s0, s1, base + topM) : undefined;
   if (frontProbe.sink) frontProbe.sink({ id: b.id, path: 'groundFloor', template: front.template, ...(opts?.roomTier ? { tier: opts.roomTier } : {}), e, L, s0, s1, z0: base, z1: base + topM, tris, parts: run.parts.map(p => ({ t0: p.t0, t1: p.t1, backM: p.backM })), cuts: probeCuts(run.parts, cuts) });
@@ -1850,12 +1855,14 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     // store's painted shop cells on its street walls beyond the template front take the store's pui colour (frame), and
     // each whole pane is cut out of the wall: plain dark glass in the walls chunk (a pane range), a room in the rooms chunk.
     const cellTris: SignTri[] = [], cellCuts: Array<{ e: Edge; cut: WallCut }> = [];
-    if (mode !== 'extras' && retail?.tris.length && shopCellRoomsOn() && shop3dInteriorsOn() && b.layers && b.layers.ground < BAY_LAYER_COUNT && (SHOP_KINDS as readonly string[]).includes(BAY_ENTRIES[b.layers.ground]?.kind ?? '')) {
+    if (mode !== 'extras' && (retail?.tris.length || retail?.placed) && shopCellRoomsOn() && shop3dInteriorsOn() && b.layers && b.layers.ground < BAY_LAYER_COUNT && (SHOP_KINDS as readonly string[]).includes(BAY_ENTRIES[b.layers.ground]?.kind ?? '')) {
       const f = b.retailFront!, ground = b.layers.ground;
       const input0: RetailFrontInput = { template: f.template, seed: b.id, ...(f.word ? { word: f.word } : {}), ...(f.chain ? { chain: f.chain } : {}), ...(f.brand ? { brand: f.brand } : {}), ...(f.paint ? { paint: f.paint } : {}), ...(f.board ? { board: f.board } : {}), ...(f.frameHex ? { frameHex: f.frameHex } : {}), ...(nearRoomsOn() ? { roomTier: mode === 'rooms' || mode === 'cellRooms' ? 'rooms' as const : 'walls' as const } : {}) };
       // Lane shop-glass-20261212 (`?cellPaneGoods`): the far pane paints the store's own goods, so the cells carry its goods layers.
       const input: RetailFrontInput = cellPaneGoodsOn() ? { ...input0, ...(f.goods !== undefined ? { goods: f.goods } : {}), ...(f.goods2 !== undefined ? { goods2: f.goods2 } : {}), ...(f.variety !== undefined ? { variety: f.variety } : {}), ...(f.shopRoom !== undefined ? { shopRoom: f.shopRoom } : {}) } : input0;
-      const frameRgb = parseHex(storeCellLook(input).frame);
+      // Note e83e959d (Kruidvat + UNLIMITED, pand 12236159): on a multi-unit pand, remaining painted shop cells belong
+      // to the block, not the primary tenant's chain colour (Kruidvat red #c8102e ran over UNLIMITED's bay).
+      const frameRgb = parseHex((f.units?.length ?? 0) > 1 ? (b.blockAccentHex ?? '#2b2724') : storeCellLook(input).frame);
       // Lane shop-glass-20261212 (shopCellRooms.ts): rooms per cell tile (`?cellRoomCells`), joined across piers
       // (`?roomGlass`), clipped to the footprint with curve facets glazed (`?roomClip`).
       const tiled = cellRoomCellsOn(), joinGap = roomGlassOn() ? ROOM_JOIN_PIER_M : undefined, clip = roomClipOn(), onlyTile = mode === 'cellRooms' && tiled ? options.cellTile : undefined;

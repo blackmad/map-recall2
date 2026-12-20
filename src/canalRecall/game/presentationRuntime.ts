@@ -64,6 +64,7 @@ import { fitFinishTitle, type FinishTitleLayout } from './finishTitle';
 import { commitShownFact } from '../facts/factStore';
 import { StreetLabelCandidates } from './streetLabelCandidates';
 import { bikeDockBeacons, waterDockBeacons, type HorizonBeacon, type OffscreenDockHint } from '../ferry/horizonBeacons';
+import { handoverNoticeState, isHandoverCameraActive } from '../ferry/handover';
 import { ferryLinksOf, ferryPiersOf, type FerryTrack } from '../ferry/travel';
 import { occlusionWanted, StreetLabelOcclusion } from '../labels/streetLabelOcclusion';
 import { StreetLabelPlacement } from '../labels/labelFade';
@@ -736,28 +737,41 @@ export class GamePresentationRuntime {
    * The aboard notice: departure pier and allowed destination(s). On a phone it
    * sits below the plaque and minimap; on desktop between the top cards.
    */
-  _renderFerryNotice(player: Pick<Vehicle, 'ferryOrigin' | 'ferryVessel' | 'ferryDestinations' | 'ferryNearest'>, showMiniMap: boolean): void {
+  _renderFerryNotice(player: Pick<Vehicle, 'ferryOrigin' | 'ferryVessel' | 'ferryDestinations' | 'ferryNearest' | 'ferryHandover'>, showMiniMap: boolean): void {
     // Free Ride: the vessel is free on the water and lands at any street-side
     // quay (ferry/travel.ts freeLanding), so there is no pier to steer for
     // (user 2026-11-09, "not force me along an invisible path").
-    if (!player.ferryOrigin || this.freeRide) return;
+    if (this.freeRide) return;
+    const handoverNotice = !player.ferryOrigin ? handoverNoticeState(player.ferryHandover) : null;
+    if (!player.ferryOrigin && !handoverNotice) return;
     const ctx = this.ctx;
     const layout = this._hudRects();
     const top = layout.mode === 'compact'
       ? Math.max(layout.recall.y + layout.recall.height, showMiniMap ? layout.minimap.y + layout.minimap.height : 0) + 10
       : 72;
-    const isCanalBoat = player.ferryVessel === 'boat';
-    const title = isCanalBoat
-      ? `Canalboat from ${player.ferryOrigin.name}`
-      : `Ferry from ${player.ferryOrigin.name}`;
-    // The vessel docks at any pier or canal dock (ferry/travel.ts): near one, say how.
-    const near = player.ferryNearest && player.ferryNearest.distance <= FERRY_DOCK_HINT_PX ? player.ferryNearest : null;
-    const destination = near
-      ? `${near.name} ${Math.max(1, Math.round(near.distance / PIXELS_PER_METER))} m: steer in to switch to bike`
-      : isCanalBoat
-        ? 'Steer to any canal dock or ferry pier to return to your bike'
-        : `Dock at ${player.ferryDestinations || 'the connected terminal'} or any ferry pier`;
+    let title: string;
+    let destination: string;
+    let alpha = 1;
+    if (handoverNotice) {
+      title = handoverNotice.title;
+      destination = handoverNotice.subtitle;
+      alpha = handoverNotice.alpha;
+    } else {
+      const origin = player.ferryOrigin!;
+      const isCanalBoat = player.ferryVessel === 'boat';
+      title = isCanalBoat
+        ? `Canalboat from ${origin.name}`
+        : `Ferry from ${origin.name}`;
+      // The vessel docks at any pier or canal dock (ferry/travel.ts): near one, say how.
+      const near = player.ferryNearest && player.ferryNearest.distance <= FERRY_DOCK_HINT_PX ? player.ferryNearest : null;
+      destination = near
+        ? `${near.name} ${Math.max(1, Math.round(near.distance / PIXELS_PER_METER))} m: steer in to switch to bike`
+        : isCanalBoat
+          ? 'Steer to any canal dock or ferry pier to return to your bike'
+          : `Dock at ${player.ferryDestinations || 'the connected terminal'} or any ferry pier`;
+    }
     ctx.save();
+    ctx.globalAlpha = alpha;
     ctx.font = '600 15px sans-serif';
     const width = Math.min(CANVAS_W - 24, Math.max(ctx.measureText(title).width, ctx.measureText(destination).width) + 28);
     ctx.fillStyle = '#f3ecdd'; ctx.fillRect((CANVAS_W - width) / 2, top, width, 50);
@@ -800,6 +814,8 @@ export class GamePresentationRuntime {
       const result = waterDockBeacons(player, piers, ferryLinksOf(track), project, viewport);
       beacons = result.beacons;
       edgeHint = result.edgeHint;
+    } else if (isHandoverCameraActive(player.ferryHandover)) {
+      return;
     } else if (isCar(this.travelMode)) {
       beacons = bikeDockBeacons(player, piers, project, viewport);
     } else {
@@ -1201,7 +1217,7 @@ export class GamePresentationRuntime {
     this._syncHudLayout();
     const teaching = this._teachingGate();
     const showMiniMap = canShowMiniMap(this.showMiniMap, teaching);
-    if (byWaterCraft) this._renderFerryNotice(player, showMiniMap);
+    if (byWaterCraft || player.ferryHandover) this._renderFerryNotice(player, showMiniMap);
     this._renderWaterDockBeacons(player, showMiniMap);
     // Hide a new route name from the first candidate frame, not only after the
     // delayed question opens. Otherwise the HUD reveals the answer during the

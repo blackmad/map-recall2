@@ -137,7 +137,7 @@ test('archetypeFor routes asian restaurants vs tokos, chain typo fixes, and non-
 });
 
 test('roomThemeFor has 4 distinct variants on high-count & new multi-variant templates, and bespoke themes for new trades', () => {
-  const multi = ['garage', 'practice', 'pizzeria', 'office', 'hotel', 'bike', 'minimarket', 'dentalClinic', 'coffeeshop', 'doner', 'gallery', 'fitness', 'jeweller'];
+  const multi = ['garage', 'practice', 'pizzeria', 'office', 'hotel', 'bike', 'minimarket', 'dentalClinic', 'coffeeshop', 'doner', 'gallery', 'fitness', 'jeweller', 'butcher', 'deli', 'wineShop', 'books'];
   for (const a of multi) {
     const sigs = new Set([0, 1, 2, 3].map(v => JSON.stringify(roomThemeFor(a, v))));
     assert.equal(sigs.size, 4, `${a}: expected 4 distinct roomThemeFor variants, got ${sigs.size}`);
@@ -149,7 +149,7 @@ test('roomThemeFor has 4 distinct variants on high-count & new multi-variant tem
 });
 
 test('bespoke and enriched interiors meet richness counts and have zero coplanar overlaps across v=0..3', () => {
-  const targets = ['garage', 'practice', 'estateAgent', 'travelAgency', 'copyShop', 'locksmith', 'snackbar', 'fitness', 'dentalClinic', 'veterinary', 'indian', 'butcher', 'tattoo', 'gallery'];
+  const targets = ['garage', 'practice', 'estateAgent', 'travelAgency', 'copyShop', 'locksmith', 'snackbar', 'fitness', 'dentalClinic', 'veterinary', 'indian', 'butcher', 'deli', 'wineShop', 'grapedistrict', 'books', 'tattoo', 'gallery'];
   const g = globalThis as { __canalRecallRoomCoplanar?: boolean };
   for (const a of targets) {
     const wideMeshes = meshCount(buildInteriorRecord(a, 2.5, 0, 3, null, 0));

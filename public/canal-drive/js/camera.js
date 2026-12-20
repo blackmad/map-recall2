@@ -74,10 +74,16 @@ class Camera {
     // rendering slows down. Simulation time is capped separately by the game.
     const seconds = Number.isFinite(dt) && dt > 0 ? Math.min(dt, 1) : 1 / 60;
     const ease = rate => 1 - Math.pow(1 - clamp(rate, 0, 1), seconds * 60);
+    // Ferry-to-bike handover (ferry/handover.ts): glide the camera smoothly
+    // from the vessel's docking pose to the bike rolling onto the quay.
+    const ferryApi = window.CanalRecallFerry;
+    const followTarget = (target && target.ferryHandover && ferryApi && ferryApi.cameraHandoverTarget)
+      ? ferryApi.cameraHandoverTarget(target, seconds, this.reducedMotion)
+      : target;
     // The vehicle itself, for the clearance guard's sightline (the view centre
     // leads it in chase and cockpit).
-    this.targetX = target.x;
-    this.targetY = target.y;
+    this.targetX = followTarget.x;
+    this.targetY = followTarget.y;
     const ui = window.CanalRecallUi;
     const prefs = window.CanalRecallPreferences;
     const followOptions = prefs && prefs.CAMERA_FOLLOW_DEFAULTS;
@@ -87,23 +93,23 @@ class Camera {
     // old world-space ease below.
     const typedFollow = !!(ui && ui.stepCameraFollow && followOptions);
     if (!typedFollow) {
-      const speedRatio = clamp(target.speed / target.maxSpeed, 0, 1);
+      const speedRatio = clamp(followTarget.speed / followTarget.maxSpeed, 0, 1);
       // Ease the lookahead instead of binding it straight to speed, so the view
       // no longer surges forward and back with the throttle.
       const wantedLookahead = this.reducedMotion ? 0 : CAMERA_LOOKAHEAD * speedRatio;
       this._lookahead += (wantedLookahead - this._lookahead) * ease(CAMERA_LOOKAHEAD_SMOOTHING);
       if (Math.abs(wantedLookahead - this._lookahead) < 1e-4) this._lookahead = wantedLookahead;
     }
-    this._updateRotation(target, seconds, ease);
-    const position = this.followPosition(target);
+    this._updateRotation(followTarget, seconds, ease);
+    const position = this.followPosition(followTarget);
     this._followX = position.x;
     this._followY = position.y;
     if (typedFollow && !this.detached) {
       const state = this._followState || (this._followState = ui.initialCameraFollow());
       if (!state.primed) {
         state.lookahead = this._lookahead;
-        state.ox = position.x - target.x;
-        state.oy = position.y - target.y;
+        state.ox = position.x - followTarget.x;
+        state.oy = position.y - followTarget.y;
         state.primed = true;
       }
       const followsView = !this.northUp && !this.holdHeading && Number.isFinite(this._yawBase)
@@ -113,8 +119,8 @@ class Camera {
       const fixedLead = this.viewMode === 'cockpit' ? cockpitLead : this.viewMode === 'chase' ? chaseLead : 0;
       // A heading-following view leads along its own (dead-banded, capped)
       // forward, so the vehicle holds its place on screen; others along the heading.
-      const forward = followsView ? this._yawBase - Math.PI / 2 : target.angle;
-      const centre = ui.stepCameraFollow(state, target, fixedLead, forward, seconds, followOptions,
+      const forward = followsView ? this._yawBase - Math.PI / 2 : followTarget.angle;
+      const centre = ui.stepCameraFollow(state, followTarget, fixedLead, forward, seconds, followOptions,
         followsView, this.reducedMotion);
       this._lookahead = state.lookahead;
       this.x = centre.x;
