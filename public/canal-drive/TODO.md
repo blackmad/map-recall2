@@ -153,6 +153,11 @@ windows. Not started; ground work has the week's budget.
   there, its outline runs on) and single rays at 2127,-984 (Muiderpoort) and 1173,-2609 (metro Amstel).
 - The metro viaduct at 4.83432,52.35156 has no pillars between the tram and the road (2026-12-19): the photo shows a pair on an
   island there, the survey has asphalt, so the rule that keeps pillars out of the road leaves them out. Needs the island drawn.
+- **Streets under rail near 23 stations (2026-12-20, default drawing):** `check:under-rail` knows 181 streets; 248 of the 316 streets and paths under a
+  rail deck within 350 m of these stations are not among them. Ridden with the same box (under the deck only), 39 have something across the rider (* not
+  in the check's list; some may be stairs or station floors, not each looked at): sloterdijk 164192851*, 184283607*, 282727038*, 444752994*, 801018011*, 780624212*, 306838411*, 375501070*, 444752993*; muiderpoort 222388937*, 26144351, 26144486, 43278123*, 112515068*; diemen-zuid 777304341, 1180017312*, 1180017313*, 1180020558*; amstelveenseweg 184282701*, 184282711*, 475561914*; amstel 30768416, 398813089*, 398813090*; holendrecht 222610227, 222610230, 1565296700*; van-der-madeweg 38751333, 1248822400*; rai 183553923*, 442152778*; bijlmer-arena 7051327, 1066645308; overamstel 1448223368*, 1448231657*; duivendrecht 186822109*, 186822113*; zuid 800477430*; isolatorweg 909763528.
+  Lelylaan: 19 of 19 clear, no sky through its deck. Seen in pictures: Radarweg 375501070 runs into a rail deck at road height (4.8362,52.3878), lumpy paved
+  banks at the Wijttenbachstraat, a viaduct that dives at Duivendrecht (4.9368,52.3236). Next: add these streets to the check.
 - Station sweep of 2026-12-19, not looked into yet: Sloterdijk (cycle path
   ends at a parapet, 4.83720,52.38759), RAI (low wall across a cycle path, 4.89087,52.33617), strips of sky in the ground at Centraal west (4.89615,52.37995) and Duivendrecht
   (4.93519,52.32346), Noord (service road, 4.93299,52.40282), a floating roof slab at Gein (4.98821,52.29615). `rail-infra-buildings.json`
