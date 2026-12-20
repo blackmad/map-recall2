@@ -3,6 +3,255 @@
   "notes": [
     {
       "date": "2026-12-20",
+      "title": "Prinseneiland warehouses",
+      "text": "The historic warehouses along Prinseneiland 5–25 and 63–83 now show their spout gables, projecting hoist beams, curved wooden shutters with iron hinges, Juliet railings and low round-arched side windows (boogvensters) instead of generic canal-house windows.",
+      "where": [4.8886, 52.3854],
+      "images": [
+        {
+          "src": "whats-new/2026-12-20-pr481-r2-frames-63-83.jpg",
+          "alt": "Prinseneiland 63–83 warehouses with spout gables, hoist beams, shuttered loading bays and round-arched side windows",
+          "caption": "Prinseneiland 63–83",
+          "guard": { "kind": "grid", "reason": "Multi-frame showcase of the surveyed Prinseneiland 63-83 warehouse row" }
+        },
+        {
+          "src": "whats-new/2026-12-20-pr481-r2-frames-5-25.jpg",
+          "alt": "Prinseneiland 5–25 warehouses showing brick spout gables, shutters and loading doors",
+          "caption": "Prinseneiland 5–25",
+          "guard": { "kind": "grid", "reason": "Multi-frame showcase of the surveyed Prinseneiland 5-25 warehouse row" }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Missing viaducts drawn over Overschiestraat and Vlaardingenlaan",
+      "text": "Motorway viaducts that were missing over lowered streets now span cleanly overhead, including the A10 crossings over Overschiestraat, Vlaardingenlaan, Henk Sneevlietweg, Europaboulevard and Basisweg.",
+      "where": [4.8396, 52.3455],
+      "images": [
+        {
+          "src": "whats-new/2026-12-20-missing-decks-desktop-overschiestraat-before.jpg",
+          "guard": { "target": [0.25, 0.15, 0.72, 0.8] },
+          "alt": "Overschiestraat looking toward the A10 crossing with no overhead viaduct deck",
+          "caption": "Overschiestraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-missing-decks-desktop-overschiestraat-after.jpg",
+          "alt": "Overschiestraat with the motorway viaduct spanning cleanly overhead",
+          "caption": "Overschiestraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-20-missing-decks-desktop-vlaardingenlaan-before.jpg",
+          "guard": { "target": [0, 0.25, 0.98, 0.72] },
+          "alt": "Vlaardingenlaan with open sky where the motorway viaduct should cross",
+          "caption": "Vlaardingenlaan — Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-missing-decks-desktop-vlaardingenlaan-after.jpg",
+          "alt": "Vlaardingenlaan with the motorway viaduct drawn across the street",
+          "caption": "Vlaardingenlaan — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Solid retaining walls and no more sky gaps beside underpasses",
+      "text": "Retaining walls beside railway underpasses are now solid structures with coping caps and closed end returns anchored into the bank, and raised track undersides stay continuous into embankments so sky strips no longer peek through beside underpasses or at Muiderpoort.",
+      "where": [4.9453, 52.3269],
+      "images": [
+        {
+          "src": "whats-new/2026-12-20-wall-bank-gaps-desktop-after.jpg",
+          "alt": "Underpass with a solid capped retaining wall meeting the embankment cleanly without a sky gap",
+          "caption": "Solid capped retaining wall meeting the embankment",
+          "guard": { "kind": "single", "reason": "After-only view of the solid capped retaining wall and sealed embankment join" }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Station and bridge underpasses cleared across Amsterdam",
+      "text": "Cleared blocked streets, cycle paths and footpaths under station tracks and road embankments across the city, including Sloterdijk, Muiderpoort, Duivendrecht, Amstel Julianapassage, Changiweg, Overschiestraat, Saskia van Uijlenburgkade and Zeeburgerdijk.",
+      "where": [4.9317, 52.3607],
+      "images": [
+        {
+          "src": "whats-new/2026-12-20-station-under-decks-muiderpoort-wijttenbachstraat-desktop-before.jpg",
+          "alt": "Wijttenbachstraat under Muiderpoort station with raised ground blocking the passage",
+          "caption": "Muiderpoort — Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-station-under-decks-muiderpoort-wijttenbachstraat-desktop-after.jpg",
+          "alt": "Wijttenbachstraat running clear under Muiderpoort station",
+          "caption": "Muiderpoort — After"
+        },
+        {
+          "src": "whats-new/2026-12-20-station-under-decks-p2-amstel-julianapassage-desktop-before.jpg",
+          "alt": "Julianapassage at Amstel station obstructed by embankment ground",
+          "caption": "Amstel Julianapassage — Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-station-under-decks-p2-amstel-julianapassage-desktop-after.jpg",
+          "alt": "Julianapassage at Amstel station open all the way through",
+          "caption": "Amstel Julianapassage — After"
+        },
+        {
+          "src": "whats-new/2026-12-20-embankments-changiweg-desktop-before.jpg",
+          "guard": { "target": [0.15, 0.34, 0.7, 0.12] },
+          "alt": "Changiweg underpass blocked by bridge-end embankment terrain",
+          "caption": "Changiweg — Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-embankments-changiweg-desktop-after.jpg",
+          "alt": "Changiweg running cleanly under the bridge embankment",
+          "caption": "Changiweg — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "No more gap at the Westerdok drawbridge",
+      "text": "Closed the gap where the Westerdok drawbridge deck meets its abutment and side corners so the roadway and quay sit flush.",
+      "where": [4.8926, 52.3834],
+      "images": [
+        {
+          "src": "whats-new/2026-12-20-westerdok-drawbridge-after-desktop.jpg",
+          "alt": "Westerdok drawbridge with the deck and abutment meeting cleanly",
+          "caption": "Westerdok drawbridge abutment sealed",
+          "guard": { "kind": "single", "reason": "After-only view of the sealed Westerdok drawbridge abutment (before/after gap is under 1% of frame)" }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Geert Geertsenbrug footbridge sits level between its banks",
+      "text": "Footbridges that sagged toward the water between low banks, including the Geert Geertsenbrug, now span level from bank to bank on polder piers with sealed quay corners.",
+      "where": [4.84969, 52.3741],
+      "images": [
+        {
+          "src": "whats-new/2026-12-20-sagging-footbridges-before-desktop.jpg",
+          "guard": { "target": [0.35, 0.45, 0.4, 0.2] },
+          "alt": "Geert Geertsenbrug footbridge sagging visibly in the middle between its banks",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-sagging-footbridges-after-desktop.jpg",
+          "alt": "Geert Geertsenbrug footbridge spanning level between its banks",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Less paving buried under grey bridge tops",
+      "text": "Bridge tops now stay beneath drawn streets, park paths and concave bridge slopes so asphalt and paving show cleanly across crossings instead of disappearing under grey slabs.",
+      "where": [4.8968, 52.3814],
+      "images": [
+        {
+          "src": "whats-new/2026-12-20-deck-tops-osm7039534-desktop-before.jpg",
+          "alt": "A bridge crossing where grey deck geometry covers the street paving",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-deck-tops-osm7039534-desktop-after.jpg",
+          "alt": "The same crossing with continuous street paving across the bridge",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "More hand-built buildings sit flush on the street",
+      "text": "Seventeen more hand-built landmark blocks whose bases sat below street level have been raised onto the street, including Surinamestraat and Nieuwe Herengracht 181–235.",
+      "where": [4.85402, 52.35878],
+      "images": [
+        {
+          "src": "whats-new/2026-12-20-model-bases-roodenburgh-surinamestraat-desktop-before.jpg",
+          "guard": { "target": [0.5, 0, 0.5, 0.55] },
+          "alt": "Surinamestraat housing block with its ground floor sunk into the street",
+          "caption": "Surinamestraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-model-bases-roodenburgh-surinamestraat-desktop-after.jpg",
+          "alt": "Surinamestraat housing block sitting flush on the street",
+          "caption": "Surinamestraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-20-model-bases-nieuwe-herengracht-181-235-desktop-before.jpg",
+          "guard": { "target": [0.05, 0, 0.67, 0.52] },
+          "alt": "Nieuwe Herengracht 181–235 with its base partly buried",
+          "caption": "Nieuwe Herengracht 181–235 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-model-bases-nieuwe-herengracht-181-235-desktop-after.jpg",
+          "alt": "Nieuwe Herengracht 181–235 sitting cleanly at street level",
+          "caption": "Nieuwe Herengracht 181–235 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Dutch shopfronts, Boutique variety and ride shop fixes",
+      "text": "Butchers, delis, wine shops, Grapedistrict and bookshops now wear warmer Dutch shopfronts, the Boutique category splits into more distinct shop styles, and ride-reported storefronts — including Zizou, Mamas & Tapas, Bloemenweelde, Kruidvat, Mr Meat, Sukha and SHOP 30 — have been fixed.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-20-shop-notes-dec18-zizou-before.jpg",
+          "alt": "Zizou shopfront before the storefront fixes",
+          "caption": "Zizou — Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-shop-notes-dec18-zizou-after.jpg",
+          "alt": "Zizou shopfront after the storefront fixes",
+          "caption": "Zizou — After"
+        },
+        {
+          "src": "whats-new/2026-12-20-shop-notes-dec18-mamas-tapas-before.jpg",
+          "guard": { "target": [0.35, 0.28, 0.52, 0.3] },
+          "alt": "Mamas & Tapas storefront before the storefront fixes",
+          "caption": "Mamas & Tapas — Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-shop-notes-dec18-mamas-tapas-after.jpg",
+          "alt": "Mamas & Tapas storefront after the storefront fixes",
+          "caption": "Mamas & Tapas — After"
+        },
+        {
+          "src": "whats-new/2026-12-20-shop-notes-dec18-bloemenweelde-before.jpg",
+          "guard": { "target": [0, 0.07, 0.7, 0.49] },
+          "alt": "Bloemenweelde storefront before the storefront fixes",
+          "caption": "Bloemenweelde — Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-shop-notes-dec18-bloemenweelde-after.jpg",
+          "alt": "Bloemenweelde storefront after the storefront fixes",
+          "caption": "Bloemenweelde — After"
+        },
+        {
+          "src": "whats-new/2026-12-20-pr-storefronts-butcher-deli.jpg",
+          "alt": "Updated Dutch butcher and deli storefront templates",
+          "caption": "Butcher & Deli templates",
+          "guard": { "kind": "grid", "reason": "Template showcase of reworked Dutch butcher and deli shopfronts" }
+        },
+        {
+          "src": "whats-new/2026-12-20-pr-storefronts-wine-books.jpg",
+          "alt": "Updated Dutch wine shop, Grapedistrict and bookshop storefront templates",
+          "caption": "Wine Shop, Grapedistrict & Bookshop templates",
+          "guard": { "kind": "grid", "reason": "Template showcase of reworked Dutch wine shop, Grapedistrict and bookshop shopfronts" }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Smoother ferry-to-bike landing",
+      "text": "Disembarking an IJ ferry now glides the camera smoothly back behind your bike, carries gentle roll-off momentum onto the quay, fades the HUD back in cleanly and prevents accidental instant re-boarding.",
+      "where": [4.9006, 52.3806],
+      "images": [
+        {
+          "src": "whats-new/2026-12-20-ferry-to-bike-desktop.jpg",
+          "alt": "Three-step sequence showing the smooth camera and bike handover rolling off an IJ ferry",
+          "caption": "Ferry-to-bike landing handover",
+          "guard": { "kind": "single", "reason": "Three-frame sequence of the ferry disembark handover rather than a before/after pair" }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
       "title": "De Bogen's arch shops have their rooms back",
       "text": "The shops in the railway arches at De Bogen showed only dark glass after they were fitted into their arches. Each one now has its room behind the glass again, furnished for what it sells, with its name still on the glass above.",
       "where": [4.887223, 52.383691],
