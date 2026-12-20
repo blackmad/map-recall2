@@ -133,6 +133,13 @@ export type RowDressContext = {
   groundWalls?: Array<{ x0: number; x1: number; hex: string; top: 'plain' | 'ledge' | 'scrolled' }>;
   /** Stated basement fronts (row-basement): a stone plinth over the souterrain with arched doorways, on this wall's x. */
   basements?: Array<{ x0: number; x1: number; hex: string; head: 'round' | 'segmental'; doors: Array<[number, number]> }>;
+  /** Stated warehouse loading-door bays (row-warehouse-bay), on this wall's x. */
+  warehouseBays?: Array<{
+    x0: number; x1: number; shutterHex?: string; groundShutters?: boolean; shutterStoreys?: number[];
+    quoins?: boolean; archedImposts?: boolean; hoist?: boolean; sideBays?: number;
+    groundDoorHex?: string; frameHex?: string; sideFrameHex?: string; sideShape?: 'arch' | 'square';
+    continuousShaft?: boolean; variant?: 'pakhuis' | 'modern-split';
+  }>;
   /** Buurt kit paired casements: the white mullion parting each window, a share of its width (row-glazing). */
   mullionShare?: number;
   /** One stated shop opening (row-shopfront): its frame colour and the entrance's end of this wall as laid out. */

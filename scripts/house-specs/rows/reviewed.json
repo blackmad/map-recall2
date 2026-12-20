@@ -2309,5 +2309,1267 @@
       "at": "2026-11-15",
       "note": "277: the framed bel-etage is about 1.5 storeys of the photo (two tall tiers), over the souterrain; the three upper storeys diminish."
     }
+  ],
+  "prinseneiland-63-83": [
+    {
+      "fronts": [
+        "0363100012167852"
+      ],
+      "field": "split",
+      "value": {
+        "n": 5
+      },
+      "ref": "Gemeente Amsterdam panorama TMX7316010203-001182_pano_0000_001038 (2019-05-14, CC BY 4.0)",
+      "at": "2026-12-19",
+      "note": "63-69 (nr 4214-4218): 5 identical twin spout-gabled pakhuizen (MARS, BROEK IN WATERLAND, etc.) on one 34.7 m pand"
+    },
+    {
+      "fronts": [
+        "0363100012167853"
+      ],
+      "field": "split",
+      "value": {
+        "n": 2
+      },
+      "ref": "Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19",
+      "note": "79-81 (nr 4221-4222): twin spout-gabled pakhuizen with bright red shutters"
+    },
+    {
+      "fronts": [
+        "0363100012177052"
+      ],
+      "field": "split",
+      "value": {
+        "n": 2
+      },
+      "ref": "Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19",
+      "note": "83-85 (nr 4223-4224, VREDE): twin spout-gabled pakhuizen continuing 79-81"
+    },
+    {
+      "fronts": [
+        "0363100012167852#m0",
+        "0363100012167852#m1",
+        "0363100012167852#m2",
+        "0363100012167852#m3",
+        "0363100012167852#m4"
+      ],
+      "field": "series",
+      "value": "pe-oxblood-spout",
+      "ref": "Gemeente Amsterdam panorama TMX7316010203-001182_pano_0000_001038 (2019-05-14, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167856"
+      ],
+      "field": "series",
+      "value": "pe-wide-brown",
+      "ref": "Gemeente Amsterdam panorama TMX7316010203-001899_pano_0000_000743 (2020-08-31, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167855"
+      ],
+      "field": "series",
+      "value": "pe-black-quoin",
+      "ref": "Gemeente Amsterdam panorama TMX7316010203-002856_pano_0001_000006 (2022-12-14, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167853#m0",
+        "0363100012167853#m1",
+        "0363100012177052#m0",
+        "0363100012177052#m1"
+      ],
+      "field": "series",
+      "value": "pe-red-spout",
+      "ref": "Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167852#m0",
+        "0363100012167852#m1",
+        "0363100012167852#m2",
+        "0363100012167852#m3",
+        "0363100012167852#m4",
+        "0363100012167853#m0",
+        "0363100012167853#m1"
+      ],
+      "field": "storeys",
+      "value": 4,
+      "ref": "Gemeente Amsterdam panoramas TMX7316010203-001182_pano_0000_001038 (2019-05-14) & b_20241216_0911_Track50_Sphere_00006 (2024-12-16, CC BY 4.0)",
+      "at": "2026-12-20"
+    },
+    {
+      "fronts": [
+        "0363100012167856",
+        "0363100012167855",
+        "0363100012177052#m0",
+        "0363100012177052#m1"
+      ],
+      "field": "storeys",
+      "value": 5,
+      "ref": "Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167852#m0",
+        "0363100012167852#m1",
+        "0363100012167852#m2",
+        "0363100012167852#m3",
+        "0363100012167852#m4",
+        "0363100012167856",
+        "0363100012167855",
+        "0363100012167853#m0",
+        "0363100012167853#m1",
+        "0363100012177052#m0",
+        "0363100012177052#m1"
+      ],
+      "field": "whiteFrames",
+      "value": true,
+      "ref": "Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167852#m0",
+        "0363100012167852#m1",
+        "0363100012167852#m2",
+        "0363100012167852#m3",
+        "0363100012167852#m4",
+        "0363100012167856",
+        "0363100012167855",
+        "0363100012167853#m0",
+        "0363100012167853#m1",
+        "0363100012177052#m0",
+        "0363100012177052#m1"
+      ],
+      "field": "sills",
+      "value": true,
+      "ref": "Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167852#m0",
+        "0363100012167852#m1",
+        "0363100012167852#m2",
+        "0363100012167852#m3",
+        "0363100012167852#m4",
+        "0363100012167856",
+        "0363100012167855",
+        "0363100012167853#m0",
+        "0363100012167853#m1",
+        "0363100012177052#m0",
+        "0363100012177052#m1"
+      ],
+      "field": "windows",
+      "value": "casement",
+      "ref": "Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167852#m0",
+        "0363100012167852#m1",
+        "0363100012167852#m2",
+        "0363100012167852#m3",
+        "0363100012167852#m4",
+        "0363100012167856",
+        "0363100012167855",
+        "0363100012167853#m0",
+        "0363100012167853#m1",
+        "0363100012177052#m0",
+        "0363100012177052#m1"
+      ],
+      "field": "heads",
+      "value": {
+        "shape": "round",
+        "dressing": "none"
+      },
+      "ref": "Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167852#m0",
+        "0363100012167852#m1",
+        "0363100012167852#m2",
+        "0363100012167852#m3",
+        "0363100012167852#m4",
+        "0363100012167856",
+        "0363100012167855",
+        "0363100012167853#m0",
+        "0363100012167853#m1",
+        "0363100012177052#m0",
+        "0363100012177052#m1"
+      ],
+      "field": "cornice",
+      "value": "none",
+      "ref": "Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167852#m0",
+        "0363100012167852#m1",
+        "0363100012167852#m2",
+        "0363100012167852#m3",
+        "0363100012167852#m4",
+        "0363100012167856",
+        "0363100012167855",
+        "0363100012167853#m0",
+        "0363100012167853#m1",
+        "0363100012177052#m0",
+        "0363100012177052#m1"
+      ],
+      "field": "roofStorey",
+      "value": {
+        "kind": "none",
+        "dormersPerFront": 0
+      },
+      "ref": "Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167852#m0",
+        "0363100012167852#m1",
+        "0363100012167852#m2",
+        "0363100012167852#m3",
+        "0363100012167852#m4",
+        "0363100012167856",
+        "0363100012167855",
+        "0363100012167853#m0",
+        "0363100012167853#m1",
+        "0363100012177052#m0",
+        "0363100012177052#m1"
+      ],
+      "field": "ground",
+      "value": {
+        "use": "warehouse",
+        "doorSide": "centre"
+      },
+      "ref": "Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167852#m0",
+        "0363100012167852#m1",
+        "0363100012167852#m2",
+        "0363100012167852#m3",
+        "0363100012167852#m4",
+        "0363100012167855",
+        "0363100012167853#m0",
+        "0363100012167853#m1",
+        "0363100012177052#m0",
+        "0363100012177052#m1"
+      ],
+      "field": "bays",
+      "value": 3,
+      "ref": "Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167856"
+      ],
+      "field": "bays",
+      "value": 7,
+      "ref": "Gemeente Amsterdam panorama TMX7316010203-001899_pano_0000_000743 (2020-08-31, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167852#m0",
+        "0363100012167852#m1",
+        "0363100012167852#m2",
+        "0363100012167852#m3",
+        "0363100012167852#m4"
+      ],
+      "field": "corniceTopM",
+      "value": 12.6,
+      "ref": "Gemeente Amsterdam panorama TMX7316010203-001182_pano_0000_001038 (2019-05-14, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167852#m0",
+        "0363100012167852#m1",
+        "0363100012167852#m2",
+        "0363100012167852#m3",
+        "0363100012167852#m4"
+      ],
+      "field": "crown",
+      "value": "spout",
+      "ref": "Gemeente Amsterdam panorama TMX7316010203-001182_pano_0000_001038 (2019-05-14, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167852#m0",
+        "0363100012167852#m1",
+        "0363100012167852#m2",
+        "0363100012167852#m3",
+        "0363100012167852#m4"
+      ],
+      "field": "gable",
+      "value": {
+        "riseM": 4.2,
+        "attic": 1,
+        "dress": "belt",
+        "hoist": true,
+        "coping": "dark",
+        "shutterHex": "#732e29"
+      },
+      "ref": "Gemeente Amsterdam panorama TMX7316010203-001182_pano_0000_001038 (2019-05-14, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167852#m0",
+        "0363100012167852#m1",
+        "0363100012167852#m2",
+        "0363100012167852#m3",
+        "0363100012167852#m4"
+      ],
+      "field": "wall",
+      "value": {
+        "material": "brick",
+        "family": "dark-brown-brick",
+        "hex": "#362a24"
+      },
+      "ref": "Gemeente Amsterdam panorama TMX7316010203-001182_pano_0000_001038 (2019-05-14, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167852#m0",
+        "0363100012167852#m1",
+        "0363100012167852#m2",
+        "0363100012167852#m3",
+        "0363100012167852#m4"
+      ],
+      "field": "warehouseBay",
+      "value": {
+        "shutters": "oxblood",
+        "sideBays": 1
+      },
+      "ref": "Gemeente Amsterdam panorama TMX7316010203-001182_pano_0000_001038 (2019-05-14, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167856"
+      ],
+      "field": "corniceTopM",
+      "value": 12.8,
+      "ref": "Gemeente Amsterdam panorama TMX7316010203-001899_pano_0000_000743 (2020-08-31, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167856"
+      ],
+      "field": "crown",
+      "value": "spout",
+      "ref": "Gemeente Amsterdam panorama TMX7316010203-001899_pano_0000_000743 (2020-08-31, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167856"
+      ],
+      "field": "gable",
+      "value": {
+        "riseM": 3.0,
+        "attic": 1,
+        "dress": "belt",
+        "hoist": true,
+        "coping": "dark",
+        "atticSideLights": 2
+      },
+      "ref": "Gemeente Amsterdam panorama TMX7316010203-001899_pano_0000_000743 (2020-08-31, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167856"
+      ],
+      "field": "wall",
+      "value": {
+        "material": "brick",
+        "family": "brown-brick",
+        "hex": "#765d4c"
+      },
+      "ref": "Gemeente Amsterdam panorama TMX7316010203-001899_pano_0000_000743 (2020-08-31, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167856"
+      ],
+      "field": "warehouseBay",
+      "value": {
+        "shutters": "none",
+        "sideBays": 3,
+        "continuousShaft": true
+      },
+      "ref": "Gemeente Amsterdam panorama TMX7316010203-001899_pano_0000_000743 (2020-08-31, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167855"
+      ],
+      "field": "corniceTopM",
+      "value": 12.8,
+      "ref": "Gemeente Amsterdam panorama TMX7316010203-002856_pano_0001_000006 (2022-12-14, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167855"
+      ],
+      "field": "crown",
+      "value": "spout",
+      "ref": "Gemeente Amsterdam panorama TMX7316010203-002856_pano_0001_000006 (2022-12-14, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167855"
+      ],
+      "field": "gable",
+      "value": {
+        "riseM": 4.4,
+        "attic": 1,
+        "dress": "belt",
+        "hoist": true,
+        "coping": "dark"
+      },
+      "ref": "Gemeente Amsterdam panorama TMX7316010203-002856_pano_0001_000006 (2022-12-14, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167855"
+      ],
+      "field": "wall",
+      "value": {
+        "material": "painted-brick",
+        "family": "painted-black",
+        "hex": "#28292a"
+      },
+      "ref": "Gemeente Amsterdam panorama TMX7316010203-002856_pano_0001_000006 (2022-12-14, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167855"
+      ],
+      "field": "warehouseBay",
+      "value": {
+        "shutters": "none",
+        "archedImposts": true,
+        "sideFrameHex": "#d8d3c9",
+        "groundDoorHex": "#efece4",
+        "sideBays": 1
+      },
+      "ref": "Gemeente Amsterdam panorama TMX7316010203-002856_pano_0001_000006 (2022-12-14, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167853#m0",
+        "0363100012167853#m1",
+        "0363100012177052#m0",
+        "0363100012177052#m1"
+      ],
+      "field": "corniceTopM",
+      "value": 12.6,
+      "ref": "Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167853#m0",
+        "0363100012167853#m1",
+        "0363100012177052#m0",
+        "0363100012177052#m1"
+      ],
+      "field": "crown",
+      "value": "spout",
+      "ref": "Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167853#m0",
+        "0363100012167853#m1",
+        "0363100012177052#m0",
+        "0363100012177052#m1"
+      ],
+      "field": "gable",
+      "value": {
+        "riseM": 3.9,
+        "attic": 1,
+        "dress": "belt",
+        "hoist": true,
+        "coping": "dark",
+        "shutterHex": "#a8342c"
+      },
+      "ref": "Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167853#m0",
+        "0363100012167853#m1"
+      ],
+      "field": "wall",
+      "value": {
+        "material": "brick",
+        "family": "red-brown-brick",
+        "hex": "#6f4438"
+      },
+      "ref": "Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012167853#m0",
+        "0363100012167853#m1"
+      ],
+      "field": "warehouseBay",
+      "value": {
+        "shutters": "red",
+        "groundShutters": false,
+        "groundDoorHex": "#efece4",
+        "sideBays": 1
+      },
+      "ref": "Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012177052#m0",
+        "0363100012177052#m1"
+      ],
+      "field": "wall",
+      "value": {
+        "material": "brick",
+        "family": "brown-brick",
+        "hex": "#786e66"
+      },
+      "ref": "Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012177052#m0",
+        "0363100012177052#m1"
+      ],
+      "field": "warehouseBay",
+      "value": {
+        "shutters": "oxblood",
+        "frameHex": "#342e2a",
+        "groundShutters": false,
+        "groundDoorHex": "#8a322d",
+        "sideBays": 1
+      },
+      "ref": "Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    }
+  ],
+  "prinseneiland-5-25": [
+    {
+      "fronts": [
+        "0363100012176909"
+      ],
+      "field": "split",
+      "value": {
+        "n": 3
+      },
+      "ref": "Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00658 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19",
+      "note": "17-21 (nr 4207-4209): 3 twin warehouse fronts on one 14.1 m pand"
+    },
+    {
+      "fronts": [
+        "0363100012176903"
+      ],
+      "field": "series",
+      "value": "pe-east-green-spout",
+      "ref": "Gemeente Amsterdam panorama b_20241216_0911_Track48_Sphere_00242 (2024-12-16, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176905"
+      ],
+      "field": "series",
+      "value": "pe-east-cornice-dark",
+      "ref": "Gemeente Amsterdam panorama b_20241216_0911_Track48_Sphere_00245 (2024-12-16, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176902"
+      ],
+      "field": "series",
+      "value": "pe-east-red-spout",
+      "ref": "Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00653 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176909#m0",
+        "0363100012176909#m1",
+        "0363100012176909#m2"
+      ],
+      "field": "series",
+      "value": "pe-east-oxblood-spout",
+      "ref": "Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00658 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176910"
+      ],
+      "field": "series",
+      "value": "pe-east-cornice-wide",
+      "ref": "Gemeente Amsterdam panorama TMX7316010203-001068_pano_0002_000818 (2019-01-18, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176912"
+      ],
+      "field": "series",
+      "value": "pe-east-narrow-spout",
+      "ref": "Gemeente Amsterdam panorama TMX7315120208-000073_pano_0005_001195 (2016-06-09, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176903",
+        "0363100012176905",
+        "0363100012176902",
+        "0363100012176909#m0",
+        "0363100012176909#m1",
+        "0363100012176909#m2",
+        "0363100012176910",
+        "0363100012176912"
+      ],
+      "field": "whiteFrames",
+      "value": true,
+      "ref": "Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00653 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176903",
+        "0363100012176905",
+        "0363100012176902",
+        "0363100012176909#m0",
+        "0363100012176909#m1",
+        "0363100012176909#m2",
+        "0363100012176910",
+        "0363100012176912"
+      ],
+      "field": "sills",
+      "value": true,
+      "ref": "Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00653 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176903",
+        "0363100012176905",
+        "0363100012176902",
+        "0363100012176909#m0",
+        "0363100012176909#m1",
+        "0363100012176909#m2",
+        "0363100012176910",
+        "0363100012176912"
+      ],
+      "field": "windows",
+      "value": "casement",
+      "ref": "Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00653 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176903",
+        "0363100012176905",
+        "0363100012176902",
+        "0363100012176909#m0",
+        "0363100012176909#m1",
+        "0363100012176909#m2",
+        "0363100012176910",
+        "0363100012176912"
+      ],
+      "field": "heads",
+      "value": {
+        "shape": "round",
+        "dressing": "none"
+      },
+      "ref": "Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00653 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176903",
+        "0363100012176905",
+        "0363100012176902",
+        "0363100012176909#m0",
+        "0363100012176909#m1",
+        "0363100012176909#m2",
+        "0363100012176910",
+        "0363100012176912"
+      ],
+      "field": "roofStorey",
+      "value": {
+        "kind": "none",
+        "dormersPerFront": 0
+      },
+      "ref": "Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00653 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176903",
+        "0363100012176905",
+        "0363100012176902",
+        "0363100012176909#m0",
+        "0363100012176909#m1",
+        "0363100012176909#m2",
+        "0363100012176910",
+        "0363100012176912"
+      ],
+      "field": "ground",
+      "value": {
+        "use": "warehouse",
+        "doorSide": "centre"
+      },
+      "ref": "Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00653 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176903"
+      ],
+      "field": "storeys",
+      "value": 5,
+      "ref": "Gemeente Amsterdam panorama b_20241216_0911_Track48_Sphere_00242 (2024-12-16, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176903"
+      ],
+      "field": "bays",
+      "value": 3,
+      "ref": "Gemeente Amsterdam panorama b_20241216_0911_Track48_Sphere_00242 (2024-12-16, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176903"
+      ],
+      "field": "corniceTopM",
+      "value": 12.2,
+      "ref": "Gemeente Amsterdam panorama b_20241216_0911_Track48_Sphere_00242 (2024-12-16, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176903"
+      ],
+      "field": "cornice",
+      "value": "none",
+      "ref": "Gemeente Amsterdam panorama b_20241216_0911_Track48_Sphere_00242 (2024-12-16, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176903"
+      ],
+      "field": "crown",
+      "value": "spout",
+      "ref": "Gemeente Amsterdam panorama b_20241216_0911_Track48_Sphere_00242 (2024-12-16, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176903"
+      ],
+      "field": "gable",
+      "value": {
+        "riseM": 4.4,
+        "attic": 1,
+        "dress": "belt",
+        "hoist": true,
+        "coping": "dark",
+        "shutterHex": "#2c4234"
+      },
+      "ref": "Gemeente Amsterdam panorama b_20241216_0911_Track48_Sphere_00242 (2024-12-16, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176903"
+      ],
+      "field": "wall",
+      "value": {
+        "material": "brick",
+        "family": "dark-brown-brick",
+        "hex": "#4d3d34"
+      },
+      "ref": "Gemeente Amsterdam panorama b_20241216_0911_Track48_Sphere_00242 (2024-12-16, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176903"
+      ],
+      "field": "warehouseBay",
+      "value": {
+        "shutters": "green",
+        "frameHex": "#38322c",
+        "sideBays": 1
+      },
+      "ref": "Gemeente Amsterdam panorama b_20241216_0911_Track48_Sphere_00242 (2024-12-16, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176905"
+      ],
+      "field": "storeys",
+      "value": 4,
+      "ref": "Gemeente Amsterdam panorama b_20241216_0911_Track48_Sphere_00245 (2024-12-16, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176905"
+      ],
+      "field": "bays",
+      "value": 3,
+      "ref": "Gemeente Amsterdam panorama b_20241216_0911_Track48_Sphere_00245 (2024-12-16, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176905"
+      ],
+      "field": "corniceTopM",
+      "value": 12.2,
+      "ref": "Gemeente Amsterdam panorama b_20241216_0911_Track48_Sphere_00245 (2024-12-16, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176905"
+      ],
+      "field": "cornice",
+      "value": "none",
+      "ref": "Gemeente Amsterdam panorama b_20241216_0911_Track48_Sphere_00245 (2024-12-16, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176905"
+      ],
+      "field": "crown",
+      "value": "cornice",
+      "ref": "Gemeente Amsterdam panorama b_20241216_0911_Track48_Sphere_00245 (2024-12-16, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176905"
+      ],
+      "field": "wall",
+      "value": {
+        "material": "brick",
+        "family": "dark-brown-brick",
+        "hex": "#4d3d34"
+      },
+      "ref": "Gemeente Amsterdam panorama b_20241216_0911_Track48_Sphere_00245 (2024-12-16, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176905"
+      ],
+      "field": "warehouseBay",
+      "value": {
+        "variant": "modern-split"
+      },
+      "ref": "Gemeente Amsterdam panorama b_20241216_0911_Track48_Sphere_00245 (2024-12-16, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176902"
+      ],
+      "field": "storeys",
+      "value": 4,
+      "ref": "Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00653 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176902"
+      ],
+      "field": "bays",
+      "value": 3,
+      "ref": "Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00653 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176902"
+      ],
+      "field": "corniceTopM",
+      "value": 10.2,
+      "ref": "Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00653 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176902"
+      ],
+      "field": "cornice",
+      "value": "none",
+      "ref": "Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00653 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176902"
+      ],
+      "field": "crown",
+      "value": "spout",
+      "ref": "Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00653 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176902"
+      ],
+      "field": "gable",
+      "value": {
+        "riseM": 3.3,
+        "attic": 1,
+        "dress": "belt",
+        "hoist": true,
+        "coping": "dark",
+        "shutterHex": "#a8342c"
+      },
+      "ref": "Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00653 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176902"
+      ],
+      "field": "wall",
+      "value": {
+        "material": "brick",
+        "family": "buff-brick",
+        "hex": "#968d7e"
+      },
+      "ref": "Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00653 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176902"
+      ],
+      "field": "warehouseBay",
+      "value": {
+        "shutters": "red",
+        "frameHex": "#38322c",
+        "sideBays": 1
+      },
+      "ref": "Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00653 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176909#m0",
+        "0363100012176909#m1",
+        "0363100012176909#m2"
+      ],
+      "field": "storeys",
+      "value": 4,
+      "ref": "Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00658 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176909#m0",
+        "0363100012176909#m1",
+        "0363100012176909#m2"
+      ],
+      "field": "bays",
+      "value": 3,
+      "ref": "Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00658 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176909#m0",
+        "0363100012176909#m1",
+        "0363100012176909#m2"
+      ],
+      "field": "corniceTopM",
+      "value": 11.5,
+      "ref": "Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00658 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176909#m0",
+        "0363100012176909#m1",
+        "0363100012176909#m2"
+      ],
+      "field": "cornice",
+      "value": "none",
+      "ref": "Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00658 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176909#m0",
+        "0363100012176909#m1",
+        "0363100012176909#m2"
+      ],
+      "field": "crown",
+      "value": "spout",
+      "ref": "Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00658 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176909#m0",
+        "0363100012176909#m1",
+        "0363100012176909#m2"
+      ],
+      "field": "gable",
+      "value": {
+        "riseM": 3.5,
+        "attic": 1,
+        "dress": "belt",
+        "hoist": true,
+        "coping": "dark"
+      },
+      "ref": "Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00658 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176909#m0",
+        "0363100012176909#m1",
+        "0363100012176909#m2"
+      ],
+      "field": "wall",
+      "value": {
+        "material": "brick",
+        "family": "dark-brown-brick",
+        "hex": "#524139"
+      },
+      "ref": "Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00658 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176909#m0",
+        "0363100012176909#m1",
+        "0363100012176909#m2"
+      ],
+      "field": "warehouseBay",
+      "value": {
+        "shutters": "oxblood",
+        "shutterStoreys": [
+          0
+        ],
+        "sideFrameHex": "#efece4",
+        "sideBays": 1
+      },
+      "ref": "Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00658 (2025-06-17, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176910"
+      ],
+      "field": "storeys",
+      "value": 5,
+      "ref": "Gemeente Amsterdam panorama TMX7316010203-001068_pano_0002_000818 (2019-01-18, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176910"
+      ],
+      "field": "bays",
+      "value": 7,
+      "ref": "Gemeente Amsterdam panorama TMX7316010203-001068_pano_0002_000818 (2019-01-18, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176910"
+      ],
+      "field": "corniceTopM",
+      "value": 10.8,
+      "ref": "Gemeente Amsterdam panorama TMX7316010203-001068_pano_0002_000818 (2019-01-18, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176910"
+      ],
+      "field": "cornice",
+      "value": "simple",
+      "ref": "Gemeente Amsterdam panorama TMX7316010203-001068_pano_0002_000818 (2019-01-18, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176910"
+      ],
+      "field": "crown",
+      "value": "cornice",
+      "ref": "Gemeente Amsterdam panorama TMX7316010203-001068_pano_0002_000818 (2019-01-18, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176910"
+      ],
+      "field": "wall",
+      "value": {
+        "material": "brick",
+        "family": "buff-brick",
+        "hex": "#9f8669"
+      },
+      "ref": "Gemeente Amsterdam panorama TMX7316010203-001068_pano_0002_000818 (2019-01-18, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176910"
+      ],
+      "field": "warehouseBay",
+      "value": {
+        "shutters": "none",
+        "sideBays": 3,
+        "continuousShaft": true,
+        "hoist": true
+      },
+      "ref": "Gemeente Amsterdam panorama TMX7316010203-001068_pano_0002_000818 (2019-01-18, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176912"
+      ],
+      "field": "storeys",
+      "value": 3,
+      "ref": "Gemeente Amsterdam panorama TMX7315120208-000073_pano_0005_001195 (2016-06-09, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176912"
+      ],
+      "field": "bays",
+      "value": 3,
+      "ref": "Gemeente Amsterdam panorama TMX7315120208-000073_pano_0005_001195 (2016-06-09, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176912"
+      ],
+      "field": "corniceTopM",
+      "value": 11.4,
+      "ref": "Gemeente Amsterdam panorama TMX7315120208-000073_pano_0005_001195 (2016-06-09, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176912"
+      ],
+      "field": "cornice",
+      "value": "none",
+      "ref": "Gemeente Amsterdam panorama TMX7315120208-000073_pano_0005_001195 (2016-06-09, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176912"
+      ],
+      "field": "crown",
+      "value": "spout",
+      "ref": "Gemeente Amsterdam panorama TMX7315120208-000073_pano_0005_001195 (2016-06-09, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176912"
+      ],
+      "field": "gable",
+      "value": {
+        "riseM": 2.4,
+        "attic": 1,
+        "dress": "belt",
+        "hoist": true
+      },
+      "ref": "Gemeente Amsterdam panorama TMX7315120208-000073_pano_0005_001195 (2016-06-09, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176912"
+      ],
+      "field": "wall",
+      "value": {
+        "material": "brick",
+        "family": "buff-brick",
+        "hex": "#b59876"
+      },
+      "ref": "Gemeente Amsterdam panorama TMX7315120208-000073_pano_0005_001195 (2016-06-09, CC BY 4.0)",
+      "at": "2026-12-19"
+    },
+    {
+      "fronts": [
+        "0363100012176912"
+      ],
+      "field": "warehouseBay",
+      "value": {
+        "shutters": "none",
+        "frameHex": "#dcd8cf",
+        "sideFrameHex": "#dcd8cf",
+        "sideShape": "square",
+        "groundDoorHex": "#1e2022",
+        "sideBays": 1
+      },
+      "ref": "Gemeente Amsterdam panorama TMX7315120208-000073_pano_0005_001195 (2016-06-09, CC BY 4.0)",
+      "at": "2026-12-19"
+    }
   ]
 }

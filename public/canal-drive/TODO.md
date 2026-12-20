@@ -97,8 +97,7 @@ Free for Antigravity:
     in the project files, ask David if you cannot reach it). (Items 7–10 and the Dec 18 ride shop notes landed in the 2026-12-20 batch.)
 
 ### P2 buildings (follow the modeling guide; acceptance is likeness to the photo)
-12. **Prinseneiland warehouse type** (spout gables, hoist beams, shuttered loading-door bays) as a house type/row,
-    not one landmark each. See "Prinseneiland warehouses" below.
+12. **Prinseneiland warehouse type**: landed in #481 (integrated 2026-12-20) — reusable `row-warehouse-bay` house-row component (centred loading-door bays, curved-top paired shutters with iron strap hinges, Juliet railings, `boogvensters`, spout-gable hoist beams + dark coping) with `prinseneiland-63-83` and `prinseneiland-5-25` (11 surveyed pands / 19 fronts).
 15. **Next landmark models from the queue**: `public/canal-drive/landmark-backlog.json` (how to pick and build:
     `docs/START-HERE-buildings.md`), pending entries first, ordered by ride visibility
     (`scripts/building-recipes/ride-visibility.ts`). Includes the 49 Wikipedia buildings from PR 453; 8 of them are
@@ -155,20 +154,11 @@ Free for Antigravity:
 - After the arches change: `node --import tsx scripts/own-ground/build-arch-units.ts --check`.
 - A pale blue sliver (a hole in the pavement) beside the cycle path at about 4.8887,52.3830: there before and after this change.
 
-## Prinseneiland warehouses and Montessorischool de Eilanden (P2, parked 2026-12-19 for budget)
+## Prinseneiland warehouses and Montessorischool de Eilanden (P2)
 
-David asked (2026-12-19, feedback 5ffc029b of 2026-12-17) for the Prinseneiland
-converted warehouses: today they draw as generic flat brick blocks with plain
-windows. Not started; ground work has the week's budget.
-
-- Survey the island's pakhuizen (monuments in `docs/reports/monument-join-20261123.json`,
-  e.g. Prinseneiland 11, 23) and pick the famous ones by ride visibility.
-- Most are one series: spout gable or straight cornice, hoist beam, centred
-  loading-door bay with shutters, small side windows. Build it as a warehouse
-  house type/row (house-line, `docs/house-line.md`), not one landmark each.
+- **Prinseneiland warehouses:** landed in #481 (integrated 2026-12-20) as reusable house-line rows (`prinseneiland-63-83` and `prinseneiland-5-25`, 11 surveyed pands / 19 fronts).
 - Montessorischool de Eilanden, Grote Bickersstraat 102 (red-brick block by the
-  Westerdok bridge): not in any landmark list or backlog. Add it to
-  `landmark-backlog.json` and model it in the same lane.
+  Westerdok bridge): tracked in #482 / landmark backlog.
 
 ## Walls beside the streets under rail bridges: what is left (2026-12-20)
 

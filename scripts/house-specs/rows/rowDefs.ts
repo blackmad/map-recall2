@@ -11,6 +11,8 @@ export interface RowMemberDef { pandId: string; label: string; widthM: number; x
   ridgeM?: number;
   /** The pand the evidence (D1 cut, answer, cuts.json row) is filed under, when the world draws the house as another pand
    *  (Herengracht 2-4: the world keeps the taller twin NL.IMBAG.Pand.0363100100091828 over the D1 pand 0363100012168202). */
+  /** Optional preview wall bearing override (e.g. "270deg" for a corner pand whose flank is longer than its street front). */
+  wall?: string;
   evidencePandId?: string }
 export interface RowDef { id: string; title: string; face?: string; members: RowMemberDef[]; cutsDir: string; cutsLocal?: string; answersDir: string; stagedDir: string; pixelsPerMetre?: number; note?: string;
   /** Answer and cut dirs in order of preference (rows.json `answers` / `cuts` may be a list: Kinkerstraat's reads sit in the

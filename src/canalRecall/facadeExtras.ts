@@ -551,7 +551,7 @@ export const windowPartDrops: { record: null | ((c: ExtraContext, id: string) =>
  * own projection, balcony glazing, scaffolding and ivy, and a house row's own glazing and sashes.
  */
 export const FRONT_OF_WINDOW: ReadonlySet<string> = new Set([...WINDOW_PARTS, ...WINDOW_TRIM_COMPONENTS, 'school-window-bars', 'warehouse-shutters',
-  'bay-window', 'oriel', 'glass-balconies', 'historic-balcony-stack', 'scaffolding', 'climbing-ivy', 'row-glazing', 'row-sash', 'row-erker', 'row-balcony',
+  'bay-window', 'oriel', 'glass-balconies', 'historic-balcony-stack', 'scaffolding', 'climbing-ivy', 'row-glazing', 'row-sash', 'row-erker', 'row-balcony', 'row-warehouse-bay',
   'postwar-dark-erkers', 'postwar-white-erkers', 'postwar-brick-erkers', 'postwar-stair-glazing',
   // Integrator, 2026-12-12: parts that stand out from the wall along a floor line or at its foot and may pass in front of a
   // taller window (a balcony slab at a French window, a facade garden, a bench, a gallery, an entrance slab), and the crown,
