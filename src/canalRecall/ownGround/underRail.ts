@@ -207,20 +207,70 @@ export function beforeWalls(floors: readonly UnderRailFloor[] = FLOORS as unknow
 }
 
 /** Concrete, as the panoramas show the Westerdokskade's bank (TMX7316010203-002924_pano_0001_000041: grey panels from the road deck's abutment on; b_20241211_1256_Track14_Sphere_00119: painted over). It was brick red until 2026-12-19. */
-const CONCRETE: [number, number, number] = [0.56, 0.55, 0.52], COPING: [number, number, number] = [0.64, 0.62, 0.58];
-/** The walls under the decks whose stretches this cell owns (both faces, with a concrete top course). */
+const CONCRETE: [number, number, number] = [0.64, 0.62, 0.59], CONCRETE_END: [number, number, number] = [0.54, 0.52, 0.49], COPING: [number, number, number] = [0.70, 0.68, 0.64];
+/** Solid retaining-wall depth behind the front face (metres): spans the foot buffer and tucks solidly into the rising embankment behind the wall. */
+export const WALL_DEPTH_M = 2.5;
+/** How far below street level a retaining wall's foot is buried so paving slopes never expose a gap at its base (metres). */
+const WALL_FOOT_M = 0.8;
+
+/** Outward unit vector from the street polyline `street` through wall point `q` (points into the embankment). */
+function wallOutward(street: readonly Vec2[], q: Vec2): Vec2 {
+  let best = Infinity, sx = street[0][0], sy = street[0][1];
+  for (let i = 0; i + 1 < street.length; i++) {
+    const [ax, ay] = street[i], bx = street[i + 1][0] - ax, by = street[i + 1][1] - ay;
+    const t = Math.max(0, Math.min(1, ((q[0] - ax) * bx + (q[1] - ay) * by) / (bx * bx + by * by || 1e-9)));
+    const cx = ax + bx * t, cy = ay + by * t, d = Math.hypot(q[0] - cx, q[1] - cy);
+    if (d < best) { best = d; sx = cx; sy = cy; }
+  }
+  const dx = q[0] - sx, dy = q[1] - sy, l = Math.hypot(dx, dy) || 1;
+  return [dx / l, dy / l];
+}
+
+/** The walls under the decks whose stretches this cell owns (solid retaining walls with a top coping cap and closed end returns into the bank). */
 export function underRailWalls(owns: (x: number, y: number) => boolean, datumNAP: number, floors: readonly UnderRailFloor[] = FLOORS as unknown as UnderRailFloor[]): MeshArrays {
   const m = emptyMesh(true);
-  for (const f of floors) for (const w of f.pano ? f.walls ?? [] : []) {
-    const p = w.pts.map(q => toLocal(q[0], q[1]) as Vec2);
-    for (let i = 0; i + 1 < p.length; i++) {
-      if (!owns((p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2)) continue;
-      const band = (a0: number, b0: number, a1: number, b1: number, c: [number, number, number]) => {
-        const v = [vertex(m, p[i][0], p[i][1], a0, c), vertex(m, p[i + 1][0], p[i + 1][1], b0, c), vertex(m, p[i + 1][0], p[i + 1][1], b1, c), vertex(m, p[i][0], p[i][1], a1, c)];
-        m.indices.push(v[0], v[1], v[2], v[0], v[2], v[3], v[0], v[2], v[1], v[0], v[3], v[2]);
-      };
-      const [l0, l1, h0, h1] = [w.lo[i] - datumNAP - 0.3, w.lo[i + 1] - datumNAP - 0.3, w.hi[i] - datumNAP, w.hi[i + 1] - datumNAP];
-      band(l0, l1, h0 - 0.25, h1 - 0.25, CONCRETE); band(h0 - 0.25, h1 - 0.25, h0, h1, COPING);
+  const quad = (a: [number, number, number], b: [number, number, number], c: [number, number, number], d: [number, number, number], col: [number, number, number]) => {
+    const v = [vertex(m, a[0], a[1], a[2], col), vertex(m, b[0], b[1], b[2], col), vertex(m, c[0], c[1], c[2], col), vertex(m, d[0], d[1], d[2], col)];
+    m.indices.push(v[0], v[1], v[2], v[0], v[2], v[3]);
+  };
+  const upright = (p0: Vec2, p1: Vec2, l0: number, l1: number, h0: number, h1: number, body = CONCRETE) => {
+    const c0 = Math.max(l0, h0 - 0.25), c1 = Math.max(l1, h1 - 0.25);
+    quad([p0[0], p0[1], l0], [p1[0], p1[1], l1], [p1[0], p1[1], c1], [p0[0], p0[1], c0], body);
+    quad([p0[0], p0[1], c0], [p1[0], p1[1], c1], [p1[0], p1[1], h1], [p0[0], p0[1], h0], COPING);
+  };
+  for (const f of floors) {
+    const street = f.pts.map(q => toLocal(q[0], q[1]) as Vec2);
+    for (const w of f.pano ? f.walls ?? [] : []) {
+      const p = w.pts.map(q => toLocal(q[0], q[1]) as Vec2);
+      if (p.length < 2) continue;
+      const bk = p.map(q => { const o = wallOutward(street, q); return [q[0] + o[0] * WALL_DEPTH_M, q[1] + o[1] * WALL_DEPTH_M] as Vec2; });
+      const lo = w.lo.map(v => v - datumNAP - WALL_FOOT_M), hi = w.hi.map(v => v - datumNAP);
+      // Determine winding so outward normals face away from the solid block.
+      const t0x = p[1][0] - p[0][0], t0y = p[1][1] - p[0][1], bx0 = bk[0][0] - p[0][0], by0 = bk[0][1] - p[0][1];
+      const bankLeft = t0x * by0 - t0y * bx0 > 0;
+      for (let i = 0; i + 1 < p.length; i++) {
+        if (!owns((p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2)) continue;
+        // Front face (towards street) and back face (into embankment).
+        if (bankLeft) {
+          upright(p[i], p[i + 1], lo[i], lo[i + 1], hi[i], hi[i + 1]);
+          upright(bk[i + 1], bk[i], lo[i + 1], lo[i], hi[i + 1], hi[i]);
+          quad([p[i][0], p[i][1], hi[i]], [p[i + 1][0], p[i + 1][1], hi[i + 1]], [bk[i + 1][0], bk[i + 1][1], hi[i + 1]], [bk[i][0], bk[i][1], hi[i]], COPING);
+        } else {
+          upright(p[i + 1], p[i], lo[i + 1], lo[i], hi[i + 1], hi[i]);
+          upright(bk[i], bk[i + 1], lo[i], lo[i + 1], hi[i], hi[i + 1]);
+          quad([p[i][0], p[i][1], hi[i]], [bk[i][0], bk[i][1], hi[i]], [bk[i + 1][0], bk[i + 1][1], hi[i + 1]], [p[i + 1][0], p[i + 1][1], hi[i + 1]], COPING);
+        }
+      }
+      // Closed end return walls tucking both ends of the wall into the embankment.
+      const last = p.length - 1;
+      if (owns(p[0][0], p[0][1])) {
+        if (bankLeft) upright(bk[0], p[0], lo[0], lo[0], hi[0], hi[0], CONCRETE_END);
+        else upright(p[0], bk[0], lo[0], lo[0], hi[0], hi[0], CONCRETE_END);
+      }
+      if (owns(p[last][0], p[last][1])) {
+        if (bankLeft) upright(p[last], bk[last], lo[last], lo[last], hi[last], hi[last], CONCRETE_END);
+        else upright(bk[last], p[last], lo[last], lo[last], hi[last], hi[last], CONCRETE_END);
+      }
     }
   }
   return m;

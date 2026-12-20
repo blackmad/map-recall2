@@ -450,8 +450,11 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
     const deckEnd = (i: number) => !way.bridge && (i === 0 || i === n - 1) && !!input.bridgeEnd?.(pts[i]);
     const top = (i: number) => base(i) + (flat[i] && !deckEnd(i) ? S.flatLift : S.topLift - (way.service ? S.serviceDrop : 0));
     // On a slab: a bridge, or a track lifted clear of the land across its bed (an approach over the fill's dip).
+    // Extend by one station at every slab transition so the slab + soffit run continuously into the embankment instead of
+    // dropping the transition segment (leaving one-sided ballast invisible from below with sky between the rails).
     const across = (i: number) => { const [nx, ny, k] = normals[i]; return Math.max(input.height(pts[i][0], pts[i][1]), input.height(pts[i][0] + nx * S.topHalf * k, pts[i][1] + ny * S.topHalf * k), input.height(pts[i][0] - nx * S.topHalf * k, pts[i][1] - ny * S.topHalf * k)); };
-    const slabbed = (i: number) => decked(i) || (zb(i) - across(i) > RAISED_M);
+    const rawSlab = Array.from({ length: n }, (_, i) => decked(i) || (zb(i) - across(i) > RAISED_M));
+    const slabbed = (i: number) => rawSlab[i] || (i > 0 && rawSlab[i - 1]) || (i + 1 < n && rawSlab[i + 1]);
     const at = (i: number, off: number): Vec2 => { const [nx, ny, k] = normals[i]; return [pts[i][0] + nx * off * k, pts[i][1] + ny * off * k]; };
     // Yard beds: the top runs on to the midpoint where a neighbouring track lies within RAIL_MERGE.maxM (not at a level crossing).
     const reach = (i: number, side: 1 | -1): number | null => {
@@ -512,7 +515,7 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
           return !!input.bedLand && input.bedLand(p[0], p[1]) - input.height(p[0], p[1]) > 0.4;
         };
         const overOpen = openAt(pts[i]) || openAt(sl) || openAt(sr);
-        const openSlab = decked(i) || overOpen;
+        const openSlab = decked(i) || !rawSlab[i] || overOpen;
         // A side with an under-rail wall before it is that wall's to close, not the slab's.
         const open = [sl, sr].filter(p => !input.beforeWall?.(p[0], p[1]));
         const groundUnder = Math.max(input.height(pts[i][0], pts[i][1]), input.height(sl[0], sl[1]), input.height(sr[0], sr[1]));
