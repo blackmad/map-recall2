@@ -2850,7 +2850,7 @@
       "source": "Current PDOK BAG individual building contours with named street frontage orientation; precise native metre geometry preserves courtyards and neighbors."
     },
     "galleryView": {
-      "theta": 0.0,
+      "theta": 0,
       "phi": 1.25
     },
     "partyWallBearings": [
@@ -298522,6 +298522,98 @@
           [
             4.9067753,
             52.3530642
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "nassaubioscoop",
+    "name": "Nassaubioscoop (Lijnbaansgracht 31-32)",
+    "modelUrl": "./models/nassaubioscoop.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012168624"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.8813126,
+        52.380501
+      ],
+      "headingDegrees": 291,
+      "lengthMetres": 25.4,
+      "widthMetres": 12.3
+    },
+    "surveyed": {
+      "anchor": [
+        4.8813126,
+        52.380501
+      ],
+      "northOffsetDegrees": 0,
+      "source": "Exact BAG polygon of pand 0363100012168624 (BAG CC0; Lijnbaansgracht 31-32, built 1848, Neo-Moorish cinema facade by P.A.J. Scheelbeek 1913, restored 2021-2025) and 3DBAG LoD2.2 roof heights (10.85 m main volume, 3.55 m rear wing; 3DBAG CC BY 4.0) in native east/south metres (scripts/landmarks/nassaubioscoop-footprints.json). Street front (Edge 2, 12.31 m, faces 291 deg WNW) read from Gemeente Amsterdam sunlit panoramas recording_2025-07-03_06-23-16_01295 (2025-07-03), recording_2025-07-03_06-23-16_01293 (2025-07-03), b_20241216_0911_Track01_Sphere_00188 (2024-12-16), and pre-renovation rectified overview TMX7316010203-000205_pano_0000_000746 (2017), CC BY 4.0. Per-wall inventory in scripts/landmarks/nassaubioscoop-inventory.json."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 10.85,
+    "galleryView": {
+      "theta": 4.55,
+      "phi": 1.25
+    },
+    "bagYear": 1848,
+    "partyWallBearings": [
+      77,
+      167,
+      347
+    ],
+    "partyWallNote": "347: long NNW side (14.46 m, Edge 1) against BAG 0363100012168620 (h=11.94 m); 167: long SSE side (25.43 m, Edge 3) against BAG 0363100012168623 (h=15.15 m); 77: ENE rear boundary (10.07 m, Edge 4, y=0-3.55 m) against BAG 0363100012172961 (h=2.97 m) and BAG 0363100012172711 (h=13.62 m). Verified against building-tiles/14/8414/5383.geojson.gz (2026-12-20). Only the Lijnbaansgracht front (291 deg, 12.31 m) is street-exposed; the short 3.97 m NNW rear courtyard edge (Edge 0) and the set-back upper east/west residential walls carry inferred cut-in courtyard/terrace windows.",
+    "materialOverrides": {
+      "brick": "#8c5642",
+      "greyBrick": "#6c4a3e",
+      "stone": "#6d747a",
+      "frame": "#a87e41",
+      "white": "#e8e5dc",
+      "dark": "#2c3034",
+      "concrete": "#c8c6be",
+      "glass": "#566b7c",
+      "blue": "#7c95a8",
+      "slate": "#4e5052",
+      "bronze": "#3d4247"
+    },
+    "attribution": {
+      "title": "Nassaubioscoop (Lijnbaansgracht 31-32), Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-07-03_06-23-16_01295/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the exact BAG polygon of pand 0363100012168624 (CC0) and 3DBAG LoD2.2 height profile (CC BY 4.0): the restored 1913 Neo-Moorish red-brick facade by P.A.J. Scheelbeek with three giant horseshoe arches with golden-ochre radial fanlight tracery, bluestone plinth with carved meander frieze, sculpted bluestone corbel brackets and keystones, flanking curved-gable end bays with segmental windows and oval oculi, stepped brick corbel pilasters, dentilled cornice, cream-white blind arcade parapet, raised central attic frieze, modern rooftop glass terrace balustrade, and set-back upper residential volume, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.881436,
+            52.380556
+          ],
+          [
+            4.881379,
+            52.380548
+          ],
+          [
+            4.881172,
+            52.380518
+          ],
+          [
+            4.881106,
+            52.380415
+          ],
+          [
+            4.88147,
+            52.380468
+          ],
+          [
+            4.881436,
+            52.380556
           ]
         ]
       ]
