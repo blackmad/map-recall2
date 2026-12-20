@@ -11130,7 +11130,8 @@
       "lng": 4.90074,
       "queueRank": 882,
       "origin": "Wikipedia buildings",
-      "status": "pending",
+      "status": "manual-model",
+      "modelId": "flesseman",
       "pandIds": [
         "0363100012183062"
       ],

@@ -295612,5 +295612,87 @@
         ]
       ]
     }
+  },
+  {
+    "id": "flesseman",
+    "name": "Flesseman",
+    "modelUrl": "./models/flesseman.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012183062",
+      "w267103073"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.90080624,
+        52.37188689
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 27.1,
+      "widthMetres": 29.9
+    },
+    "surveyed": {
+      "anchor": [
+        4.90080624,
+        52.37188689
+      ],
+      "northOffsetDegrees": 0,
+      "source": "Vertex average of BAG 0363100012183062 outer ring (RD, PDOK BAG / Gemeente Amsterdam, CC0) in native east/south metres above 3DBAG ground 1.591 m NAP (scripts/landmarks/flesseman-footprints.json). Facade bays, mustard-yellow clock tower with 12-dot clock, cantilevered sloped zinc 1st-floor band, ground-floor colonnade with red shopfront, curved dark granite pier with brass FLESSEMAN lettering, two Hendrick de Keyser gable stones (Sint-Andreas & Sint-Jacobus), rooftop penthouse pavilion, stepped east terraces with external metal stairs, and east ground-floor lattice-grille windows measured from Gemeente Amsterdam panoramas recording_2025-06-17_08-04-10_03639 (2025-06-17), b_20250108_1041_Track23_Sphere_00065 (2024), recording_2025-06-17_08-04-10_03635 (2025-06-17), recording_2025-07-03_04-36-25_00810 (2025-07-03), TMX7316010203-000224_pano_0000_000948 (2017-03-27) and TMX7316010203-000224_pano_0000_000971 (2017-03-27) (CC BY 4.0)."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 27.1,
+    "bagYear": 1927,
+    "materialOverrides": {
+      "stone": "#e4dcc6",
+      "ochre": "#d6ae52",
+      "copper": "#868e8d",
+      "blue": "#c3ced2",
+      "concrete": "#bab7ad",
+      "white": "#ece9df",
+      "frame": "#dcd8cc",
+      "red": "#a8342a",
+      "green": "#687662",
+      "dark": "#2f3336",
+      "greyBrick": "#2f3336",
+      "bronze": "#6d7578",
+      "gold": "#d4b25c",
+      "slate": "#5a5e60",
+      "glass": "#627d90"
+    },
+    "attribution": {
+      "title": "Flesseman, Nieuwmarkt 75-249, Amsterdam (BAG 0363100012183062; nl.wikipedia Flesseman)",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012183062",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on BAG 0363100012183062 footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0) and facade proportions from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [4.90059346, 52.37201594],
+          [4.90059374, 52.37201513],
+          [4.90063128, 52.37189102],
+          [4.90064283, 52.37185286],
+          [4.90065, 52.3718534],
+          [4.90065209, 52.37183619],
+          [4.90079602, 52.37184546],
+          [4.90079888, 52.37183643],
+          [4.90080684, 52.37181136],
+          [4.90083128, 52.37181331],
+          [4.90088292, 52.37181742],
+          [4.90090233, 52.37181896],
+          [4.90090193, 52.37182238],
+          [4.9010341, 52.37183332],
+          [4.90097611, 52.37192964],
+          [4.90097479, 52.37193182],
+          [4.9009433, 52.37198417],
+          [4.90090052, 52.37205522],
+          [4.90059346, 52.37201594]
+        ]
+      ]
+    }
   }
 ]

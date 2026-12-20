@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "id": "flesseman",
+  "pand": "0363100012183062",
+  "brief": "scripts/landmarks/flesseman-brief.md",
+  "signature": [
+    "mustard-clock-tower",
+    "circular-dot-clock",
+    "sloped-zinc-cantilever-band",
+    "ground-colonnade-red-shopfront",
+    "granite-entrance-piers-flesseman-sign",
+    "hendrick-de-keyser-gable-stones",
+    "rooftop-penthouse-pavilion",
+    "east-terraced-step-back-stairs",
+    "east-cafe-red-windows",
+    "east-lattice-grille-windows"
+  ],
+  "walls": [
+    {
+      "tag": "w01-70",
+      "bearing": 70,
+      "lengthM": 26.3,
+      "centre": [4.90097, 52.371946],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-000224_pano_0000_000948",
+      "capturedAt": "2017-03-27",
+      "checked": true,
+      "items": [
+        {
+          "id": "east-terraced-step-back-stairs",
+          "kind": "balcony-ironwork",
+          "where": "south-east stepped terraces rising from 3-storey wing (y = 12.15 m) through 15.15 m and 18.35 m to the 6-storey block (y = 21.3 m)",
+          "approxSizeM": [13.8, 9.2],
+          "seenIn": "TMX7316010203-000224_pano_0000_000948",
+          "plan": "modelled",
+          "note": "Stepped south-east terraced massing following 3DBAG roofs (12.15 m, 15.15 m, 18.35 m, 21.3 m) with tubular metal terrace balustrades and diagonal external metal stair flights climbing between the terrace levels"
+        },
+        {
+          "id": "east-cafe-red-windows",
+          "kind": "window-shape",
+          "where": "north-east ground floor bays 6-7 (t = 18.4..26.0 m, y = 0.0..3.6 m) under yellow fascia and 1st-floor multi-pane windows",
+          "approxSizeM": [7.8, 8.2],
+          "seenIn": "TMX7316010203-000224_pano_0000_000948",
+          "plan": "modelled",
+          "note": "Two tall dark-granite-clad cafe/hall openings with bold terracotta-red frames, topped by the continuous mustard-yellow lintel band, two 3x2 multi-pane 1st-floor window groups and an upper yellow spandrel band"
+        },
+        {
+          "id": "east-lattice-grille-windows",
+          "kind": "balcony-ironwork",
+          "where": "south-east ground floor bays 2, 3, 5 (y = 0.75..2.9 m) beside the recessed double-door entrances",
+          "approxSizeM": [14.0, 2.2],
+          "seenIn": "TMX7316010203-000224_pano_0000_000971",
+          "plan": "modelled",
+          "note": "Sage-green framed ground-floor windows with light geometric lattice grilles in their upper panes, sitting on the light grey concrete plinth beside the canopied recessed double-door entrance and central ramp doorway, topped by a narrow horizontal mezzanine clerestory strip"
+        },
+        {
+          "id": "east-downpipe-and-antennas",
+          "kind": "other",
+          "where": "full-height vertical downpipe between bays 5 and 6, plus rooftop telecom masts on the upper mechanical core",
+          "approxSizeM": [0.2, 21.3],
+          "seenIn": "TMX7316010203-000224_pano_0000_000948",
+          "plan": "modelled",
+          "note": "Continuous vertical metal rainwater downpipe marking the seam between the cafe/north section and residential bays, plus rooftop metal railings and slim masts above the mechanical penthouse"
+        }
+      ]
+    },
+    {
+      "tag": "w02-349",
+      "bearing": 349,
+      "lengthM": 21.4,
+      "centre": [4.9007495, 52.3720375],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-17_08-04-10_03639",
+      "capturedAt": "2025-06-17",
+      "checked": true,
+      "items": [
+        {
+          "id": "mustard-clock-tower",
+          "kind": "tower",
+          "where": "west end of north facade (t = 16.8..20.4 m, y = 8.2..24.6 m), rising proud above the main parapet",
+          "approxSizeM": [3.6, 16.4],
+          "seenIn": "recording_2025-06-17_08-04-10_03639",
+          "plan": "modelled",
+          "note": "Mustard-yellow rendered vertical stair/clock tower projecting slightly forward of the cream stucco main block, with 4 stacked square multi-pane windows on the right edge and rising ~3.3 m above the main 6th-storey parapet"
+        },
+        {
+          "id": "circular-dot-clock",
+          "kind": "clock",
+          "where": "upper right of mustard-yellow clock tower (y = 21.3..23.5 m)",
+          "approxSizeM": [2.2, 2.2],
+          "seenIn": "recording_2025-06-17_08-04-10_03639",
+          "plan": "modelled",
+          "note": "Projecting square white/cream clock housing with a circular ring of 12 raised white hour-marker dots and bold red clock hands"
+        },
+        {
+          "id": "sloped-zinc-cantilever-band",
+          "kind": "other",
+          "where": "full width of north facade 1st floor (y = 3.5..8.2 m), overhanging the ground-floor colonnade",
+          "approxSizeM": [21.36, 4.7],
+          "seenIn": "recording_2025-06-17_08-04-10_03635",
+          "plan": "modelled",
+          "note": "Projecting 1st-floor cantilever composed of a continuous mustard-yellow lower fascia beam, a pale blue-grey plaster sill band holding 5 horizontal multi-pane window groups (4-wide x 2-high on main bays, 3-wide under the tower), and a sloped weathered zinc/lead mansard apron with recessed upper panes"
+        },
+        {
+          "id": "ground-colonnade-red-shopfront",
+          "kind": "colonnade",
+          "where": "north ground floor under the cantilevered yellow fascia (t = 1.6..15.2 m, y = 0.0..3.5 m)",
+          "approxSizeM": [13.6, 3.5],
+          "seenIn": "recording_2025-06-17_08-04-10_03635",
+          "plan": "modelled",
+          "note": "Recessed ground-floor colonnade with 7 white vertical columns standing in front of a terracotta-red framed glazed hall/cafe facade"
+        },
+        {
+          "id": "granite-entrance-piers-flesseman-sign",
+          "kind": "lettering",
+          "where": "north ground floor entrance piers at t = 0.0..1.6 m, t = 15.2..17.2 m (curved pier with FLESSEMAN lettering), and t = 19.8..21.2 m",
+          "approxSizeM": [6.0, 3.5],
+          "seenIn": "recording_2025-06-17_08-04-10_03635",
+          "plan": "modelled",
+          "note": "Dark charcoal granite ground-floor corner and entrance piers, including the curved cylindrical granite pier bearing raised brass/gold FLESSEMAN lettering flanking the recessed entrance lobby"
+        },
+        {
+          "id": "hendrick-de-keyser-gable-stones",
+          "kind": "gable-stone",
+          "where": "north recessed entrance lobby wall directly above the entrance doorway (t = 17.5..19.5 m, y = 2.4..3.2 m)",
+          "approxSizeM": [1.8, 0.75],
+          "seenIn": "recording_2025-06-17_08-04-10_03635",
+          "plan": "modelled",
+          "note": "Two side-by-side dark stone carved gable-stone reliefs (copies of Hendrick de Keyser's Sint-Andreas and Sint-Jacobus stones from Nieuwmarkt 19 and 21, cited on nl.wikipedia) mounted on the mustard-yellow wall over the main doorway"
+        },
+        {
+          "id": "rooftop-penthouse-pavilion",
+          "kind": "other",
+          "where": "set back behind the north and east 6th-storey parapets (y = 21.3..24.15 m)",
+          "approxSizeM": [16.8, 2.85],
+          "seenIn": "b_20250108_1041_Track23_Sphere_00065",
+          "plan": "modelled",
+          "note": "Set-back rooftop penthouse storey with closely spaced yellow-framed vertical windows, projecting oxidized-green flat cornice overhang, and tubular metal roof-terrace balustrade in front"
+        }
+      ]
+    },
+    {
+      "tag": "w03-174",
+      "bearing": 174,
+      "lengthM": 9.9,
+      "centre": [4.900727, 52.371843],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": []
+    },
+    {
+      "tag": "w04-259",
+      "bearing": 259,
+      "lengthM": 4.0,
+      "centre": [4.9008045, 52.3718305],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": []
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas (recording_2025-06-17_08-04-10_03639, recording_2025-06-17_08-04-10_03635, b_20250108_1041_Track23_Sphere_00065, recording_2025-07-03_04-36-25_00810, TMX7316010203-000224_pano_0000_000948, TMX7316010203-000224_pano_0000_000971)",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "Nederlandse Wikipedia: Flesseman",
+      "url": "https://nl.wikipedia.org/wiki/Flesseman",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "name": "PDOK BAG & 3DBAG LoD2.2 (pand 0363100012183062)",
+      "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012183062",
+      "licence": "CC BY 4.0"
+    }
+  ]
+}
