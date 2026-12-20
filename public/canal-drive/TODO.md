@@ -31,12 +31,10 @@ Rules for every packet:
 - Report in the PR: what changed, the frames, checks run with results, and what is still wrong.
 
 ### P0 ground (David's top priority; details in "Under rail bridges", "Lane 0" and "Footbridge decks" below)
-State as of 2026-12-19 21:30 CET. Claude's ground lane is STILL WORKING tonight on items A–C. Do not touch them:
-it would collide with branches in progress. Open PRs waiting for the integrator: #472 (citywide viaducts),
-#473 (footbridge railings, branch lane/footbridge-rails-20261219), #474 (pillars out of the road,
-lane/station-piers-20261219). Items that build on them must branch from that PR's branch, or wait until it lands.
+State as of 2026-12-20. Claude's ground lane has stopped for the week; nothing in this section is claimed any more. PRs #472, #473, #474,
+#476, #478, #487, #498 and #500 are on main, so branch from main.
 
-Claimed by Claude (skip these):
+Was Claude's, landed (A in #478, B in #487, C in #476; what is left of each is in the items below):
 - A. **Grey layer showing through paving at bridge ends** (the drawbridge approach in #472's What's New frame 4).
   Cause not yet known; the layer is being identified now. PR 443's seam skirts cut the detector count but barely the
   visible tears, so judge by frames, not by the detector.
@@ -46,6 +44,23 @@ Claimed by Claude (skip these):
   Muiderpoort and Centraal east and takes Westerdokskade from 253 sky spots to 22. Photos and checks are in progress.
 
 Free for Antigravity:
+0a. **P0: draw the missing decks over streets we lowered** (David on "More streets run level under bridges", first pair: "why isn't there a
+   viaduct over this?"). The Overschiestraat at 4.83962,52.34545 (cycle path 115607423) runs in an open cutting where the Henk Sneevlietweg should
+   cross it. Same at the Vlaardingenlaan under the A10 (4.8410,52.34692; cycle paths 120416725 and 125607506).
+   Cause, confirmed 2026-12-20: the default game has no deck within 60 m of either place. The decks exist only in the bridge records, which are off
+   (`dryWayDecks`): with them on, OSM32011066 and OSM7381627 stand about 6 m over the first street, and OSM7381743, 7381814, 7381815 and 776821855 over
+   the second. Turning the records on citywide reports 339 blocked streets instead of 101; trace those first (about 250 new:
+   Kattenburgerstraat, Solitudolaan, Europaboulevard, Weesperzijde). Switching them on is David's decision.
+   Check: `check-under-decks.ts --registered`, `check:viaducts`.
+0b. **P0: open gaps between a wall and the bank and deck behind it, with sky showing** (David: "the gaps here between the wall and the elevation, and
+   the ability to see sky are still issues"). The frame is `whats-new/2026-12-20/wall-w37746966-after.png`, the sixth in "Straight walls beside the
+   underpasses": cycle path 37746966 under the rail viaduct, from 4.94533,52.32693 looking south-east. This is NOT Muiderpoort.
+   A thin flat wall stands by itself on the right. The paved bank behind it is not joined to it, at the near end or at the top, the wall's foot stops
+   short of the paving, and sky shows in strips between the deck's beams over the bank at the upper right.
+   Likely causes, not traced: `stage-under-rail-walls.ts` draws the wall as a sheet, with the street's level running on 2 m behind it, so nothing closes
+   the space to the bank; and the deck stops short over the bank, with only separate track beams there.
+   Check: `npm run check:deck-sky -- --places=<json file with [["w37746966",4.94533,52.32693]]>` (add it to PLACES), `check:viaducts`, and a street-level frame.
+   Muiderpoort itself still has single sky rays (local 2127,-984).
 1. **Bridge railings folding in, the remaining cases** (after #473 lands, or branch from lane/footbridge-rails-20261219):
    `npm run check:rail-folds` lists 203. Most of the ones checked are decks that narrow over the water, where the rail
    follows the drawn edge; 203 is not fully triaged. Fix the 3 that #473 made worse first: new folds of 1.2 m at
@@ -56,12 +71,53 @@ Free for Antigravity:
    (Czaar Peterstraat was a regression caught in review). Also the metro viaduct at 4.83432,52.35156: the photo shows a
    pair of columns on a traffic island where BGT has plain asphalt.
 3. **Under rail bridges**: `npm run check:under-rail -- --where`, 35 of 125 streets (list under "Under rail bridges").
-4. **Station faults not yet looked into**: Isolatorweg, Diemen Zuid, Sloterdijk parapet, Centraal west and Duivendrecht
-   sky strips, Noord service road, Gein floating slab, Muiderpoort Oosterspoorplein heave (coordinates under
-   "Under rail bridges"). RAI and Centraal east were fixed in #472.
+4. **Streets still blocked under bridges and at stations** (updated 2026-12-20, after PRs 498 and 500; David gave this to Antigravity, and
+   Claude's ground lane has stopped, so nothing here is claimed). 101 crossings of 1,643 are blocked. Work down the list, worst first, streets
+   and cycle paths before footpaths and motorway lanes. Numbers are metres blocked; find a place by its way id.
+   - **Sloterdijk / Carrascoplein** (4.8389,52.3877): the bus lanes run into a deck drawn at road height: ways 191467396 (36.5), 138353844 (12.5),
+     138353908 (12), 138353894 (8), footpath 780624212 (12). Two footpaths clip the deck's lowest metre: 164192851 (4.83697,52.38755), 184283607
+     (4.83716,52.38741). The sweep finds the Radarweg's own lanes clear; grey with a jagged edge still covers part of its cycle path
+     (4.83588,52.38803), and a cycle path ends at a parapet (4.83720,52.38759).
+   - **Muiderpoort / Wijttenbachstraat** (4.93207,52.36114): rail bridge too low: 26144351 (6.5), 43278123 (6), 770436184 (2.5); footpath 222388937 at
+     4.93055,52.36053 (9). The banks on both sides are lumpy.
+   - **Diemen Zuid** (4.95497,52.33012): footpaths 777304341 (8), 1180017313 (8), 1180017312 (4.5). 858175204 is still drawn as before.
+   - **Duivendrecht** (4.93690,52.32321): Stationsplein busway 181251825 (43: the ground and the road heave), footpaths 186822109 (15.5), 186822113 (1.5).
+     Sky strips in the ground at 4.93519,52.32346.
+   - **Amstel** Julianapassage (4.91753,52.34650): footpaths 422954807 (56), 398813090 (12), 398813089 (11).
+   - **Cruquiuskade / Zeeburgerpad** (4.93257,52.36749): 124840798 (2), 115708744 (1.5), 115708745 (1.5), 501057682 (2).
+   - **Changiweg** (4.84440,52.38881): 739567704 (52.5), 122394040 (47), 1448199666 (30.5), 739569481 (24.5), 492623148 (13.5). Nearly done on the WIP
+     branch below; start there.
+   - **Overschiestraat** (4.84099,52.34335): 7381205 (1.5), 224504154 (3.5), 93467504 (0.5), and the A10's own lanes above it (6 ways, 4 to 11).
+   - **Saskia van Uijlenburgkade** (4.84305,52.35632): 7382879 and 738608552 (0.5 each), cycle paths 667342070 (2), 129929534 (1).
+   - **Centraal busway** 143073718 (4.90370,52.37776; 41): a 4.9 m hump. Its floor needs a wall, and a wall needs a photo first.
+   - Others over 5 m: 1066645308 (4.94796,52.31077), 737950168 (4.93347,52.37082), 392182805 (4.97387,52.34345), 677481964 and 677481966
+     (4.86885,52.32926), 408640599 (4.93680,52.40548; it really climbs), Transformatorweg 35400278 (4.86482,52.39269), 404740726 (4.87374,52.42178),
+     Tussen de Bogen 165287170 (the path runs through the arches), motorway slips 7047888 and 761458301 (4.928,52.332).
+   - Still from the 2026-12-19 station sweep, not looked into: Centraal west, Noord service road, Gein floating slab, Isolatorweg 909763528.
+   **Commands.** `node --import tsx scripts/own-ground/check-under-decks.ts --ways=<id,id> --out=<file>` tests named streets; without `--ways`, the whole
+   city (`--shard=0/3` and so on to split it). `npm run check:under-rail -- --where` gives the metres along each lowered street, `npm run check:viaducts`
+   tests every recorded bridge.
+   **Known causes.** (a) The height survey has no ground under a deck and guesses: it starts sloping down 15 to 25 m before a bridge, and a deck
+   takes its ends from that slope, so it is drawn 1 to 3.6 m too low. (b) The same guess leaves humps in the street below. (c) Some rail decks
+   fall 0.1 to 0.5 m short of the 2.5 m a rider needs; the drawn slab is 1.1 m thick (`RAIL_SECTION.slabDepth`, railTracks.ts).
+   **Pitfalls.** Never trust the survey's height under a deck. Run the FULL `check:viaducts` before reporting: PR 498 broke 32 bridges
+   together with 499 and was merged before that check had finished. Draped surfaces use a 5 m height grid, which smears any sharp step.
+   Run `npm run check:bundles-fresh`; if you may not rebuild a bundle, say in the PR which are stale. Check the pictures from above as well.
+   **WIP branch:** `lane/deck-ends-on-embankment-20261220` @ 7920bd28a1 raises the embankment level to the bridge at 14 bridges (`embankment.ts`,
+   `embankments.json`, planner `stage-embankments.ts`). It clears all five Changiweg streets, both Kranenbergpad busways and the Europaboulevard lanes.
+   NOT ready: `bridgeGaps.test.ts` fails (OSM474659915 uncovered 2.5 m, limit 2), Carrascoplein footpath 437363914 is newly blocked (11.5 m),
+   slip 48748729 by 1 m, and the full checks have not run on its last version.
 5. **Ground heave under the ring-road decks**: Ringweg-West, Ringweg-Oost, Klimopbrug, Sloterdijk, Johan van Hasseltweg.
 6. **Green/grey ground patchiness**: behind a URL flag, default off; frames with the flag on and off for David to choose.
 - Not yet: the level model (`?levels=1`). It stays off and needs David's yes; don't build on lane/levels-default-on-20261218.
+
+### P1 bridges
+6a. **Small gap at the Westerdok drawbridge** (4.8901,52.3883; David on the second frame of "No more torn grey patches at bridges",
+   `whats-new/2026-12-19/paving-drawbridge-after.png`: "still a small gap here"). Riding onto the bridge, a thin pale strip runs across the full width
+   where the asphalt deck meets the herringbone brick. At both near corners the deck is narrower than the opening in the quay, so slivers of pale
+   ground and water show beside it, under the timber kerbs. Likely causes, not traced: the deck's end is not joined to the paving on the
+   abutment, and the deck's width does not match the opening. See also the 103 leftover spots under "Paving still under a bridge's grey top".
+   Check: `npm run check:deck-tops`, plus a frame from the same spot; the check measures grey tops over paving and may miss a gap.
 
 ### P1 storefronts (code: `src/canalRecall/shopTrades.ts`, `shopGenericRefine.ts`, `scripts/kit-retail/`)
 7. **Refine the generic "Boutique" category (801 buildings)** into real trades, like the famGoods refine
