@@ -38,7 +38,7 @@
           "where": "All 40 x 11 curtain-wall panel intersections around the elliptical envelope",
           "approxSizeM": [0.15, 0.15],
           "plan": "modelled",
-          "how": "Stainless-steel spider-bolt point-fixing bosses (frame) projecting 6 cm off every mullion intersection plus silver floor-slab drip accents every 2 courses",
+          "how": "Stainless-steel spider-bolt point-fixing bosses (sandstone) projecting 9 cm off every mullion intersection over a flush dark curtain-wall skin with 0.42 m dark floor-slab spandrels",
           "seenIn": "TMX7316010203-002347_pano_0001_000041, recording_2025-09-22_09-57-45_02772"
         },
         {
@@ -75,10 +75,10 @@
         {
           "id": "rooftop-the-curve-lettering",
           "kind": "lettering",
-          "where": "Curved white 3D 'THE CURVE' lettering along the ESE–SE roof rim (y = 26.1–27.0 m) in front of the aqua-green glass crown",
-          "approxSizeM": [8.0, 0.9],
+          "where": "Curved white 3D 'the Curve' mixed-case lettering riding the upper rim of the aqua-green glass crown on the ESE–SE nose (y = 27.05–27.95 m)",
+          "approxSizeM": [8.4, 0.9],
           "plan": "modelled",
-          "how": "3D white block letters curved along the top ellipse with slim silver mounting brackets connected to the roof coping",
+          "how": "3D mixed-case white block letters curved along the upper crown rim with slim dark-steel mounting brackets connected to the crown",
           "seenIn": "recording_2025-09-22_09-57-45_02772, recording_2025-09-22_09-57-45_02776, TMX7316010203-001071_pano_0001_001149"
         }
       ]
@@ -203,10 +203,10 @@
         {
           "id": "wsw-vertical-entrance-portal",
           "kind": "canopy",
-          "where": "WSW ground-floor bay (~248 deg bearing, y = 0.35–4.6 m) on the nearly vertical end",
+          "where": "WSW ground-floor bay (~258 deg bearing, y = 0.35–4.6 m) on the nearly vertical NW/WSW end",
           "approxSizeM": [3.4, 4.2],
           "plan": "modelled",
-          "how": "Vertical silver-framed entrance portal (frame), 1.15 m recessed bronze vestibule, recessed double glass doors, and white 'THE CURVE' fascia lettering on the header",
+          "how": "Dark curtain-wall framed entrance portal (slate), 1.15 m recessed bronze vestibule, recessed double glass doors, and legible ~0.48 m white mixed-case 'the Curve' transom lettering",
           "seenIn": "TMX7316010203-001071_pano_0001_001160, TMX7316010203-002347_pano_0001_000041"
         }
       ]

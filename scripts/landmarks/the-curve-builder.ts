@@ -132,15 +132,15 @@ function addBeam(acc: Acc, c: Colour, a: V3, b: V3, hw: number, hh: number) {
   quad(acc, c, b0, b1, b2, b3);
 }
 
-/** Compact 5x5 pixel font for crisp 3D rooftop and entrance "THE CURVE" lettering. */
+/** Compact 5x5 mixed-case pixel font for crisp 3D rooftop and entrance "the Curve" lettering. */
 const FONT: Record<string, string[]> = {
-  T: ['11111', '00100', '00100', '00100', '00100'],
-  H: ['10001', '10001', '11111', '10001', '10001'],
-  E: ['11111', '10000', '11110', '10000', '11111'],
-  C: ['01111', '10000', '10000', '10000', '01111'],
-  U: ['10001', '10001', '10001', '10001', '01110'],
-  R: ['11110', '10001', '11110', '10010', '10001'],
-  V: ['10001', '10001', '10001', '01010', '00100'],
+  t: ['0100', '1111', '0100', '0100', '0011'],
+  h: ['1000', '1000', '1110', '1001', '1001'],
+  e: ['0000', '0110', '1111', '1000', '0111'],
+  C: ['0111', '1000', '1000', '1000', '0111'],
+  u: ['0000', '1001', '1001', '1001', '0111'],
+  r: ['0000', '1011', '1100', '1000', '1000'],
+  v: ['0000', '1001', '1001', '0110', '0010'],
   ' ': ['00', '00', '00', '00', '00'],
 };
 
@@ -248,7 +248,7 @@ export function buildTheCurve(b: BuildingTools): void {
     return best;
   };
   const neEntranceCol = closestCol(44);
-  const wswEntranceCol = closestCol(248);
+  const wswEntranceCol = closestCol(258);
 
   // 2. Low ground plinth kerb (y = 0 .. BASE_Y) along exact BAG footprint, plus solid ground floor cap.
   for (let i = 0; i < COLS; i++) {
@@ -285,13 +285,14 @@ export function buildTheCurve(b: BuildingTools): void {
       const panelW = Math.hypot(eU[0], eU[1], eU[2]);
       const panelH = Math.hypot(eV[0], eV[1], eV[2]);
 
-      // Heavier horizontal spandrel mullions at floor-slab boundaries (every 2 courses) and roof rim.
+      // Flush dark floor-slab spandrel bands at storey boundaries (0.21 m each side = 0.42 m total across floor slabs,
+      // matching the visible internal floor slabs in the panoramas and cleanly separating all 6 storeys).
       const isFloorBottom = j % 2 === 0;
       const isFloorTop = (j + 1) % 2 === 0;
-      const mLeft = Math.min(0.18, 0.075 / panelW);
-      const mRight = Math.min(0.18, 0.075 / panelW);
-      const mBot = Math.min(0.22, (isFloorBottom ? 0.14 : 0.06) / panelH);
-      const mTop = Math.min(0.22, (isFloorTop ? 0.14 : 0.06) / panelH);
+      const mLeft = Math.min(0.18, 0.08 / panelW);
+      const mRight = Math.min(0.18, 0.08 / panelW);
+      const mBot = Math.min(0.24, (isFloorBottom ? 0.21 : 0.06) / panelH);
+      const mTop = Math.min(0.24, (isFloorTop ? 0.21 : 0.06) / panelH);
 
       // Inner opening corners on outer surface plane
       const o00 = bilerp(p00, p10, p11, p01, mLeft, mBot);
@@ -320,22 +321,8 @@ export function buildTheCurve(b: BuildingTools): void {
       // Recessed architectural blue-grey glass pane (at back of 0.18 m reveal)
       quad(acc, 'glass', g00, g10, g11, g01);
 
-      // Subtle floor-slab silver accent drip line on floor boundaries (j = 2, 4, 6, 8, 10), 9 cm proud (> 8 cm zfight-near band)
-      if (j > 0 && isFloorBottom) {
-        const s0 = bilerp(p00, p10, p11, p01, 0.04, 0.01);
-        const s1 = bilerp(p00, p10, p11, p01, 0.96, 0.01);
-        const s2 = bilerp(p00, p10, p11, p01, 0.96, 0.038);
-        const s3 = bilerp(p00, p10, p11, p01, 0.04, 0.038);
-        const off = scale(outN, 0.09);
-        addPrismQuad(
-          acc, 'sandstone',
-          add(s0, off), add(s1, off), add(s2, off), add(s3, off),
-          s0, s1, s2, s3,
-          {back: false},
-        );
-      }
-
-      // Octatube stainless-steel spider-bolt point fixing at top-left node (i, j+1) for j < ROWS - 1 (9 cm proud)
+      // Octatube stainless-steel spider-bolt point fixing at top-left node (i, j+1) for j < ROWS - 1 (9 cm proud).
+      // Only the spider-bolt bosses project off the flush curtain-wall skin (no protruding exterior floor hoops).
       if (j < ROWS - 1) {
         const node = p01;
         const uDir = norm(sub(p11, p01));
@@ -356,8 +343,10 @@ export function buildTheCurve(b: BuildingTools): void {
     }
   }
 
-  // 4. Two real recessed ground-floor entrance portals (NE slanted silver portal + WSW vertical portal).
-  const buildEntrance = (col: number, withFasciaSign: boolean) => {
+  // 4. Two real recessed ground-floor entrance portals:
+  //    - NE portal (bearing ~44 deg): projecting brushed-silver aluminum surround (frame) leaning along the slope
+  //    - WSW portal (bearing ~258 deg): dark curtain-wall framing (slate) with legible ~0.48 m white "the Curve" lettering
+  const buildEntrance = (col: number, portalCol: Colour, withFasciaSign: boolean) => {
     const p00 = stationAt(col, BASE_Y);
     const p10 = stationAt(col + 1, BASE_Y);
     const p11 = stationAt(col + 1, rowY[2]);
@@ -367,24 +356,25 @@ export function buildTheCurve(b: BuildingTools): void {
     const outN = norm(cross(eU, eV));
     const inN = scale(outN, -1);
 
-    const frameW = 0.11; // fraction of bay width for thick brushed-silver portal surround
-    const frameTop = 0.10;
+    const frameW = 0.11;
+    const frameTop = withFasciaSign ? 0.16 : 0.10;
     const o00 = bilerp(p00, p10, p11, p01, frameW, 0);
     const o10 = bilerp(p00, p10, p11, p01, 1 - frameW, 0);
     const o11 = bilerp(p00, p10, p11, p01, 1 - frameW, 1 - frameTop);
     const o01 = bilerp(p00, p10, p11, p01, frameW, 1 - frameTop);
 
-    // Projecting brushed-silver aluminum portal surround (0.16 m proud of facade, flush back to outer wall)
-    const proud = scale(outN, 0.16);
-    // Left jamb bar
-    addPrismQuad(acc, 'frame', add(p00, proud), add(o00, proud), add(o01, proud), add(p01, proud), p00, o00, o01, p01, {back: false});
-    // Right jamb bar
-    addPrismQuad(acc, 'frame', add(o10, proud), add(p10, proud), add(p11, proud), add(o11, proud), o10, p10, p11, o11, {back: false});
-    // Top lintel bar
-    addPrismQuad(acc, 'frame', add(p01, proud), add(p11, proud), add(p11, proud), add(p01, proud), p01, p11, p11, p01, {front: false, back: false, left: false, right: false, top: false, bottom: false});
-    addPrismQuad(acc, 'frame', add(o01, proud), add(o11, proud), add(p11, proud), add(p01, proud), o01, o11, p11, p01, {back: false});
+    // Projecting portal surround (0.16 m proud of facade on NE silver portal; 0.10 m dark curtain-wall frame on WSW)
+    const proud = scale(outN, withFasciaSign ? 0.10 : 0.16);
+    const h01 = bilerp(p00, p10, p11, p01, 0, 1 - frameTop);
+    const h11 = bilerp(p00, p10, p11, p01, 1, 1 - frameTop);
+    // Left jamb bar (up to lintel underside)
+    addPrismQuad(acc, portalCol, add(p00, proud), add(o00, proud), add(o01, proud), add(h01, proud), p00, o00, o01, h01, {back: false, top: false});
+    // Right jamb bar (up to lintel underside)
+    addPrismQuad(acc, portalCol, add(o10, proud), add(p10, proud), add(h11, proud), add(o11, proud), o10, p10, h11, o11, {back: false, top: false});
+    // Full-width top lintel bar (cleanly joins left & right jambs without overlap or dead geometry)
+    addPrismQuad(acc, portalCol, add(h01, proud), add(h11, proud), add(p11, proud), add(p01, proud), h01, h11, p11, p01, {back: false});
 
-    // Deep recessed vestibule (1.15 m inward along horizontal inward normal)
+    // Deep recessed vestibule (1.15 m inward along horizontal inward normal), watertight on all 4 sides + back
     const hIn = norm([inN[0], 0, inN[2]]);
     const d00 = add(o00, scale(hIn, 1.15));
     const d10 = add(o10, scale(hIn, 1.15));
@@ -397,39 +387,39 @@ export function buildTheCurve(b: BuildingTools): void {
     quad(acc, 'bronze', d01, d11, o11, o01); // vestibule soffit
     quad(acc, 'concrete', o00, o10, d10, d00); // threshold floor
 
-    // Recessed double glass doors + transom + silver center mullion at back of vestibule
+    // Recessed double glass doors + transom + center mullion at back of vestibule (watertight against d00..d11)
     const transomV = 0.72;
     const t0 = lerp3(d00, d01, transomV);
     const t1 = lerp3(d10, d11, transomV);
-    // Upper transom glass
-    quad(acc, 'glass', t0, t1, d11, d01);
-    // Left and right door glass leaves separated by slim silver center stile
     const mL0 = lerp3(d00, d10, 0.48), mR0 = lerp3(d00, d10, 0.52);
     const mL1 = lerp3(t0, t1, 0.48), mR1 = lerp3(t0, t1, 0.52);
+    // Upper transom glass & lower door glass leaves
+    quad(acc, 'glass', t0, t1, d11, d01);
     quad(acc, 'glass', d00, mL0, mL1, t0);
     quad(acc, 'glass', mR0, d10, t1, mR1);
-    // Silver center door meeting stile + transom bar (proud 0.09 m into vestibule)
+    // Center door meeting stile (closes gap between mL and mR) + projecting 9 cm mullion bar
+    quad(acc, portalCol, mL0, mR0, mR1, mL1);
     const vOut = scale(hIn, -0.09);
-    addPrismQuad(acc, 'frame', add(mL0, vOut), add(mR0, vOut), add(mR1, vOut), add(mL1, vOut), mL0, mR0, mR1, mL1, {back: false});
+    addPrismQuad(acc, portalCol, add(mL0, vOut), add(mR0, vOut), add(mR1, vOut), add(mL1, vOut), mL0, mR0, mR1, mL1, {back: false});
     const tb0 = lerp3(d00, d01, transomV - 0.025), tb1 = lerp3(d10, d11, transomV - 0.025);
     const tt0 = lerp3(d00, d01, transomV + 0.025), tt1 = lerp3(d10, d11, transomV + 0.025);
-    addPrismQuad(acc, 'frame', add(tb0, vOut), add(tb1, vOut), add(tt1, vOut), add(tt0, vOut), tb0, tb1, tt1, tt0, {back: false});
+    addPrismQuad(acc, portalCol, add(tb0, vOut), add(tb1, vOut), add(tt1, vOut), add(tt0, vOut), tb0, tb1, tt1, tt0, {back: false});
 
-    // Optional white "THE CURVE" lettering above the WSW entrance portal (seen in w11-248)
+    // Legible ~0.48 m tall white "the Curve" lettering mounted above the WSW entrance doors (seen in w11-248 / w10-239)
     if (withFasciaSign) {
-      const signLeft = add(p01, proud);
-      const signRight = add(p11, proud);
+      const signLeft = add(h01, proud);
+      const signRight = add(h11, proud);
       const bayLen = Math.hypot(signRight[0] - signLeft[0], signRight[2] - signLeft[2]);
       const sampleLint = (s: number) => {
         const t = Math.max(0, Math.min(1, s / bayLen));
         const pt = lerp3(signLeft, signRight, t);
         return {pt, tangent: norm(sub(signRight, signLeft)), outward: outN};
       };
-      addCurvedSign(acc, 'THE CURVE', sampleLint, bayLen * 0.12, (bayLen * 0.76) / 52, rowY[2] - 0.36, 0.055, 0.05, 'stone', 'slate');
+      addCurvedSign(acc, 'the Curve', sampleLint, bayLen * 0.06, (bayLen * 0.88) / 42, rowY[2] - 0.56, 0.096, 0.06, 'stone', 'slate');
     }
   };
-  buildEntrance(neEntranceCol, false);
-  buildEntrance(wswEntranceCol, true);
+  buildEntrance(neEntranceCol, 'frame', false);
+  buildEntrance(wswEntranceCol, 'slate', true);
 
   // 5. Roof rim coping, flat bitumen roof deck (y = MAIN_H), and signature pale aqua-green glass crown (y = MAIN_H .. MAIN_H + CROWN_H).
   const topRing: V3[] = [];
@@ -526,15 +516,14 @@ export function buildTheCurve(b: BuildingTools): void {
     acc.tri('slate', phCenter, p01, p11);
   }
 
-  // 7. Curved white 3D "THE CURVE" rooftop lettering on the SE curved nose (visible in w02-51, w05-38, w12-62, w07-199).
-  // Locate the SE nose station (bearing ~125 deg) and place the sign spanning ~7.5 m centered around bearing ~110 deg (ESE-SE).
+  // 7. Curved white 3D "the Curve" rooftop crest lettering riding the upper rim of the aqua glass windscreen
+  //    on the SE curved nose (y = 27.05..27.95 m, matching w02-51, w05-38, w12-62, w07-199).
   const seSignCenterCol = closestCol(110);
-  // Cumulative arc length along the top ring starting 3 columns before seSignCenterCol
   const startIdx = (seSignCenterCol - 2 + COLS) % COLS;
   const arcPts: V3[] = [];
   const arcLens: number[] = [0];
   for (let k = 0; k <= 6; k++) {
-    const pt = crownBotPt(startIdx + k);
+    const pt = crownTopPt(startIdx + k);
     arcPts.push(pt);
     if (k > 0) arcLens.push(arcLens[k - 1] + Math.hypot(pt[0] - arcPts[k - 1][0], pt[2] - arcPts[k - 1][2]));
   }
@@ -550,16 +539,16 @@ export function buildTheCurve(b: BuildingTools): void {
     return {pt, tangent: tang, outward: out};
   };
   const totalArc = arcLens[arcLens.length - 1];
-  const signSpan = Math.min(totalArc * 0.78, 8.2);
+  const signSpan = Math.min(totalArc * 0.80, 8.4);
   addCurvedSign(
     acc,
-    'THE CURVE',
+    'the Curve',
     sampleRoofArc,
     (totalArc - signSpan) * 0.5,
-    signSpan / 53,
-    MAIN_H + 0.25,
-    0.17,
-    0.10,
+    signSpan / 42,
+    MAIN_H + CROWN_H - 0.55,
+    0.18,
+    0.12,
     'stone',
     'slate',
   );
