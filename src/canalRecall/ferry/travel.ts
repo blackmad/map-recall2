@@ -1,5 +1,6 @@
 import { BERTH_RADIUS, connectedTerminals, type FerryLink, type Point, type Segment, type Terminal, type VesselKind } from './network';
 import { meanAngle, nearCluster, nearestBerth, onPierEdge, PIER_EDGE_WATER_AHEAD, pierClusters, pierEdge } from './pierEdge';
+import { createFerryHandover, isHandoverCameraActive, isReboardSuppressed, rollOffSpeed, type FerryHandoverState } from './handover';
 
 /**
  * Boarding, sailing and docking for the cycling IJ ferries. Cycling stays the
@@ -90,6 +91,8 @@ export interface FerryPlayer extends Point {
   /** Free Ride: frames since the hull last touched a bank. */
   ferryClear?: number;
   ferryDestinations?: string;
+  /** Active camera/HUD handover state right after docking back onto the bike. */
+  ferryHandover?: FerryHandoverState | null;
   _bikeMaxSpeed?: number;
   _bikeSize?: { length: number; width: number };
 }
@@ -325,6 +328,7 @@ export function board(
     .filter(t => t.id === terminal.id || Math.hypot(berth.x - t.x, berth.y - t.y) <= REARM_RADIUS).map(t => t.id);
   if (!player.ferryUnarmed.includes(terminal.id)) player.ferryUnarmed.push(terminal.id);
   player.ferryNearest = null;
+  player.ferryHandover = null;
 }
 
 /** Every pier on the ferry network, once each. */
@@ -336,11 +340,25 @@ export function ferryTerminalsOf(links: readonly FerryLink[]): Terminal[] {
 
 /** Back on the bike at the pier's land access (GTFS stops can be offshore). */
 export function disembark(player: FerryPlayer, pier: Terminal): void {
+  const from = { x: player.x, y: player.y, angle: player.angle };
+  const entrySpeed = player.speed;
+  const vessel = player.ferryVessel ?? 'ferry';
   leaveVessel(player);
   const dx = pier.land.x - pier.x, dy = pier.land.y - pier.y;
   player.x = pier.land.x;
   player.y = pier.land.y;
   player.angle = Math.atan2(dy, dx);
+  const rollSpeed = rollOffSpeed(entrySpeed, player.maxSpeed);
+  player.speed = rollSpeed;
+  player.vx = Math.cos(player.angle) * rollSpeed;
+  player.vy = Math.sin(player.angle) * rollSpeed;
+  player.ferryHandover = createFerryHandover(from, {
+    pierId: pier.id,
+    pierName: pier.name,
+    vessel,
+    entrySpeed,
+    rollSpeed,
+  });
 }
 
 /**
@@ -380,10 +398,23 @@ export function freeLanding(game: FerryGame, touches: readonly Point[]): (Point 
 
 /** Back on the bike on the street a Free Ride vessel landed beside. */
 export function landAshore(player: FerryPlayer, at: Point & { angle: number }): void {
+  const from = { x: player.x, y: player.y, angle: player.angle };
+  const entrySpeed = player.speed;
+  const vessel = player.ferryVessel ?? 'ferry';
   leaveVessel(player);
   player.x = at.x;
   player.y = at.y;
   player.angle = at.angle;
+  const rollSpeed = rollOffSpeed(entrySpeed, player.maxSpeed);
+  player.speed = rollSpeed;
+  player.vx = Math.cos(player.angle) * rollSpeed;
+  player.vy = Math.sin(player.angle) * rollSpeed;
+  player.ferryHandover = createFerryHandover(from, {
+    pierName: '',
+    vessel,
+    entrySpeed,
+    rollSpeed,
+  });
 }
 
 function leaveVessel(player: FerryPlayer): void {
@@ -407,6 +438,7 @@ export function beginFerryFrame(game: FerryGame, isWater: WaterTest): boolean {
   const player = game.player;
   if (game.travelMode !== 'car') return false;
   if (player.ferryOrigin) return true;
+  if (isHandoverCameraActive(player.ferryHandover)) return false;
   const links = ferryLinksOf(game.track);
   const accesses = ferryAccessesOf(game.track);
   if (!links.length && !accesses.length) return false;
@@ -417,12 +449,12 @@ export function beginFerryFrame(game: FerryGame, isWater: WaterTest): boolean {
   // facing the water stayed on the bike (feedback 05a7d02a, 2026-10-23).
   for (const access of accesses) {
     const boarding = boardingTerminal(player, access, isWater);
-    if (!boarding) continue;
+    if (!boarding || isReboardSuppressed(player.ferryHandover, boarding.terminal.id, boarding.terminal.name)) continue;
     board(player, boarding, links, all);
     return true;
   }
   const boarding = edgeBoarding(player, game.track, isWater);
-  if (!boarding) return false;
+  if (!boarding || isReboardSuppressed(player.ferryHandover, boarding.terminal.id, boarding.terminal.name)) return false;
   board(player, boarding, links, all);
   return true;
 }
