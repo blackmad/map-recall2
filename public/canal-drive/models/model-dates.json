@@ -1771,14 +1771,14 @@
       "version": "d1e84f5d10af1ffd",
       "dateSource": "asset-update"
     },
-    "conservatorium": {
-      "updatedAt": "2026-10-13T20:14:05.119Z",
-      "version": "1ef280694b29e408",
-      "dateSource": "asset-update"
-    },
     "conservatorium-van-amsterdam": {
       "updatedAt": "2026-12-14T08:06:27.164Z",
       "version": "aae8398e6af7ef9f",
+      "dateSource": "asset-update"
+    },
+    "conservatorium": {
+      "updatedAt": "2026-10-13T20:14:05.119Z",
+      "version": "1ef280694b29e408",
       "dateSource": "asset-update"
     },
     "conservatorium.lod1": {
@@ -1789,11 +1789,6 @@
     "conservatorium.lod2": {
       "updatedAt": "2026-11-07T14:08:58.142Z",
       "version": "23e269838cccc977",
-      "dateSource": "asset-update"
-    },
-    "cooperatiehof": {
-      "updatedAt": "2026-12-07T22:11:39.855Z",
-      "version": "018f53e17ac65a2d",
       "dateSource": "asset-update"
     },
     "cooperatiehof-noord": {
@@ -1839,6 +1834,11 @@
     "cooperatiehof-west.lod2": {
       "updatedAt": "2026-12-07T14:42:20.070Z",
       "version": "5a4e4938f469a723",
+      "dateSource": "asset-update"
+    },
+    "cooperatiehof": {
+      "updatedAt": "2026-12-07T22:11:39.855Z",
+      "version": "018f53e17ac65a2d",
       "dateSource": "asset-update"
     },
     "cooperatiehof.lod1": {
@@ -3086,11 +3086,6 @@
       "version": "3ea0abef0cc79892",
       "dateSource": "asset-update"
     },
-    "epen-bertelmanplein": {
-      "updatedAt": "2026-12-07T03:25:04.487Z",
-      "version": "d1f6325265f56570",
-      "dateSource": "asset-update"
-    },
     "epen-bertelmanplein-west": {
       "updatedAt": "2026-12-07T07:08:24.874Z",
       "version": "1a9ce257a417999a",
@@ -3104,6 +3099,11 @@
     "epen-bertelmanplein-west.lod2": {
       "updatedAt": "2026-12-07T14:42:20.202Z",
       "version": "8057a15e38662b01",
+      "dateSource": "asset-update"
+    },
+    "epen-bertelmanplein": {
+      "updatedAt": "2026-12-07T03:25:04.487Z",
+      "version": "d1f6325265f56570",
       "dateSource": "asset-update"
     },
     "epen-bertelmanplein.lod1": {
@@ -6116,11 +6116,6 @@
       "version": "67828edd912ee248",
       "dateSource": "asset-update"
     },
-    "kesbeke": {
-      "updatedAt": "2026-10-20T10:14:46.942Z",
-      "version": "0ffc69c585380c26",
-      "dateSource": "asset-update"
-    },
     "kesbeke-shop": {
       "updatedAt": "2026-10-20T10:14:47.000Z",
       "version": "2229c9abcaa2505c",
@@ -6134,6 +6129,11 @@
     "kesbeke-shop.lod2": {
       "updatedAt": "2026-11-07T14:08:58.163Z",
       "version": "79ab12f98e65ad04",
+      "dateSource": "asset-update"
+    },
+    "kesbeke": {
+      "updatedAt": "2026-10-20T10:14:46.942Z",
+      "version": "0ffc69c585380c26",
       "dateSource": "asset-update"
     },
     "kesbeke.lod1": {
@@ -6946,11 +6946,6 @@
       "version": "37e61c26827327fd",
       "dateSource": "asset-update"
     },
-    "kramatplantsoen": {
-      "updatedAt": "2026-12-13T21:53:21.682Z",
-      "version": "4629ea45351efba0",
-      "dateSource": "asset-update"
-    },
     "kramatplantsoen-203": {
       "updatedAt": "2026-11-20T13:26:33.390Z",
       "version": "56d21a0a83f22de2",
@@ -6964,6 +6959,11 @@
     "kramatplantsoen-203.lod2": {
       "updatedAt": "2026-11-21T13:52:36.160Z",
       "version": "7271ff9c7eecdc10",
+      "dateSource": "asset-update"
+    },
+    "kramatplantsoen": {
+      "updatedAt": "2026-12-13T21:53:21.682Z",
+      "version": "4629ea45351efba0",
       "dateSource": "asset-update"
     },
     "kramatplantsoen.lod1": {
@@ -8166,16 +8166,6 @@
       "version": "7d972e2d9d9014d3",
       "dateSource": "asset-update"
     },
-    "montessorischool-de-eilanden.lod1": {
-      "updatedAt": "2026-12-20T04:07:21.834Z",
-      "version": "1fc0905f48b5728b",
-      "dateSource": "asset-update"
-    },
-    "montessorischool-de-eilanden.lod2": {
-      "updatedAt": "2026-12-20T04:07:21.835Z",
-      "version": "84882773d9f11921",
-      "dateSource": "asset-update"
-    },
     "monument-indie-nederland": {
       "updatedAt": "2026-11-29T00:21:27.907Z",
       "version": "a1c477a3d9cf44f3",
@@ -8291,11 +8281,6 @@
       "version": "18365f7bde86ceaa",
       "dateSource": "asset-update"
     },
-    "multatuli": {
-      "updatedAt": "2026-10-20T10:13:42.538Z",
-      "version": "027c8dae462ec068",
-      "dateSource": "asset-update"
-    },
     "multatuli-standbeeld": {
       "updatedAt": "2026-10-17T12:49:20.324Z",
       "version": "525e790cde684c79",
@@ -8309,6 +8294,11 @@
     "multatuli-standbeeld.lod2": {
       "updatedAt": "2026-11-07T14:08:58.172Z",
       "version": "2695b6f106f0add1",
+      "dateSource": "asset-update"
+    },
+    "multatuli": {
+      "updatedAt": "2026-10-20T10:13:42.538Z",
+      "version": "027c8dae462ec068",
       "dateSource": "asset-update"
     },
     "multatuli.lod1": {
@@ -11841,11 +11831,6 @@
       "version": "43e49433bb455c79",
       "dateSource": "asset-update"
     },
-    "stuyt-israelskade": {
-      "updatedAt": "2026-12-07T00:03:32.424Z",
-      "version": "3a6a5c75bd3ffff7",
-      "dateSource": "asset-update"
-    },
     "stuyt-israelskade-noord": {
       "updatedAt": "2026-12-07T00:03:32.845Z",
       "version": "d175e2bbe252af44",
@@ -11859,6 +11844,11 @@
     "stuyt-israelskade-noord.lod2": {
       "updatedAt": "2026-12-07T00:00:54.244Z",
       "version": "df9a7e47ecbdaa00",
+      "dateSource": "asset-update"
+    },
+    "stuyt-israelskade": {
+      "updatedAt": "2026-12-07T00:03:32.424Z",
+      "version": "3a6a5c75bd3ffff7",
       "dateSource": "asset-update"
     },
     "stuyt-israelskade.lod1": {
@@ -12841,11 +12831,6 @@
       "version": "ecea3c4a830d5ebb",
       "dateSource": "asset-update"
     },
-    "vorkink-burenstraat": {
-      "updatedAt": "2026-12-07T13:36:35.552Z",
-      "version": "e81bd6250b8e9628",
-      "dateSource": "asset-update"
-    },
     "vorkink-burenstraat-oost": {
       "updatedAt": "2026-12-07T13:36:35.788Z",
       "version": "3f720aea1de9c6c1",
@@ -12859,6 +12844,11 @@
     "vorkink-burenstraat-oost.lod2": {
       "updatedAt": "2026-12-07T13:36:51.710Z",
       "version": "160e4e975472c894",
+      "dateSource": "asset-update"
+    },
+    "vorkink-burenstraat": {
+      "updatedAt": "2026-12-07T13:36:35.552Z",
+      "version": "e81bd6250b8e9628",
       "dateSource": "asset-update"
     },
     "vorkink-burenstraat.lod1": {

@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Integration batch: 3 canal-ring landmarks + Westerdok drawbridge gap (2026-12-20)
+
+- **Museum of Bags and Purses / Tassenmuseum (#503):** rebuilt `museum-of-bags-and-purses.glb` with recessed multi-pane sash windows and full facade detail (`window-stickers` baseline ratcheted `0.305 → 0.033`).
+- **Huis met de Kolommen (#504):** added `huis-met-de-kolommen.glb` and manual catalogue/builder entry (`Herengracht 502`, `NL.IMBAG.Pand.0363100012179338`).
+- **Huis Van Brienen (#505):** added `huis-van-brienen.glb` and manual catalogue/builder entry (`Herengracht 284`, `NL.IMBAG.Pand.0363100012176740`).
+- **Westerdok drawbridge gap (#509):** closed the deck-to-abutment and side-corner gap at Westerdok drawbridge (`BRU0317`) in `groundCell.ts`, `roadSurfaces.ts`, and `water.ts` with regression coverage in `deckTops.test.ts`.
+- **Derived outputs & recompile note:** regenerated LOD1/LOD2 models, `covers.json`, `window-sticker-baseline.json`, buurt pages, `content-stats.json`, and stale browser bundles (`landmark-gallery`, `signature-placement`, `own-ground-worker`). Run `npm run world:compile` to publish the ground cell update into pre-built `public/canal-drive/world/*` cells.
+
 ## Integration batch: storefronts, fresher tenants, station underpasses, ferry handover, `?groundSettle=1` (2026-12-20)
 
 - **Fresher shop tenants (#501):** added Gemeenteblad `(Nieuw)` exploitatievergunning evidence (`src/canalRecall/gemeentebladHoreca.ts`), the Foursquare 18-month recency rule in `retailStaleness.ts`, and `npm run retail:refresh` (`scripts/retail-ground/refresh.ts`).
