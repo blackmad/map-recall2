@@ -21,7 +21,7 @@ const CACHES = [
   '.cache/retail-ground/overpass-extra.json',
 ];
 const OVERTURE = '.cache/retail-ground/overture/places-2026-10-21.0.json';
-const NAME_M = 40, NEAR_M = 12, MIN_CONF = 0.5;
+const NAME_M = 40, NEAR_M = 5, MIN_CONF = 0.5;
 const FSQ = fs.readdirSync('data/retail-ground').filter(f => /^fsq-places-amsterdam-\d+\.json$/.test(f)).sort().pop();
 
 type Row = [number, number, number, string?, number?];
@@ -95,22 +95,32 @@ function parseAddr(addr: string | null | undefined): string | null {
 
 const current = (id: string, r: Row) => ext.refine?.[id] ?? ext.trade?.[id] ?? ext.templates[r[0]];
 
-/** Refine tags past `boutique` into a concrete non-generic trade template, or null to keep `boutique`. */
+/**
+ * Only refine `boutique` rows into genuine retail-shop trades (never upstairs offices, hotels, or restaurants/cafés
+ * that happen to share a pand or sit nearby).
+ */
+const BOUTIQUE_RETAIL_TARGETS = new Set([
+  'shoeShop', 'secondHand', 'lingerie', 'bags', 'kidsClothes', 'sportsShop', 'tailor',
+  'jeweller', 'stationery', 'opticien', 'homeShop', 'furnishing', 'drugstore', 'souvenir',
+  'locksmith', 'gallery', 'smartshop', 'recordShop', 'books', 'toyShop', 'laundry',
+]);
+
+/** Refine tags past `boutique` into a concrete retail trade template, or null to keep `boutique`. */
 function refinedFromTags(tags: Record<string, string>): string | null {
   const b = boutiqueRefineTemplate(tags);
-  if (b && b !== 'boutique') return b;
+  if (b && b !== 'boutique' && BOUTIQUE_RETAIL_TARGETS.has(b)) return b;
   const r = routeTags(tags, { trades: true, kinds2: true }).template;
-  if (r && r !== 'boutique' && !/^fam/.test(r) && r !== 'vacant') return r;
+  if (r && r !== 'boutique' && BOUTIQUE_RETAIL_TARGETS.has(r)) return r;
   if (tags.shop === 'clothes' || tags.shop === 'boutique') return null;
   const g = goodsTailTemplate(tags);
-  if (g && g !== 'boutique' && !/^fam/.test(g) && g !== 'vacant') return g;
+  if (g && g !== 'boutique' && BOUTIQUE_RETAIL_TARGETS.has(g)) return g;
   return null;
 }
 
 function refinedFromFsq(name: string, labels: string[]): string | null {
   if (LEATHER_GEAR.test(name.trim().toLowerCase())) return null;
   const rf = refinedTemplateForFsq(name, labels);
-  if (rf) return rf;
+  if (rf && BOUTIQUE_RETAIL_TARGETS.has(rf)) return rf;
   if (labels.some(l => /> Leather Goods Store$/.test(l))) return 'bags';
   if (labels.some(l => /> Vintage and Thrift Store$/.test(l))) return 'secondHand';
   if (labels.some(l => /> Gift Store$/.test(l))) return 'stationery';
@@ -121,7 +131,8 @@ function refinedFromFsq(name: string, labels: string[]): string | null {
   if (labels.some(l => /> Shoe Repair Service$/.test(l))) return 'locksmith';
   const tags = fsqTags(name, labels);
   if (tags) return refinedFromTags(tags);
-  return boutiqueRefineTemplate({ name });
+  const b = boutiqueRefineTemplate({ name });
+  return b && BOUTIQUE_RETAIL_TARGETS.has(b) ? b : null;
 }
 
 const refine: Record<string, string> = {};
@@ -237,7 +248,7 @@ for (const [id, r] of Object.entries(ext.buildings)) {
     }
   }
 
-  if (!t || t === 'boutique' || /^fam/.test(t) || t === 'vacant') continue;
+  if (!t || t === 'boutique' || !BOUTIQUE_RETAIL_TARGETS.has(t)) continue;
   refine[id] = t;
   from[id] = `boutique -> ${t} (${word || '-'}; ${why})`;
   const src = why.split(' ')[0];
