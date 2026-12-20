@@ -1,0 +1,50 @@
+{
+  "id": "rokin-plaza",
+  "countedBy": "counted from Gemeente Amsterdam panoramas recording_2025-06-16_06-42-40_01798 / _01800 / _01801 (Rokin south wing), recording_2025-06-19_03-28-47_01353 (Rokin north wing), recording_2025-06-30_05-16-46_01069 (Kalverstraat north wing), and recording_2025-06-30_05-16-46_01066 (Kalverstraat south wing)",
+  "facades": [
+    {
+      "name": "Rokin South Wing upper curtain wall (E, Pull and Bear / Effectory)",
+      "bearing": 92,
+      "photo": "artifacts/landmark-briefs/rokin-plaza/w10-90.thumb.jpg",
+      "alongM": [0.0, 22.5],
+      "heightM": [6.7, 17.5],
+      "rows": [18, 18],
+      "columns": 18,
+      "symmetric": false,
+      "note": "Two tall upper storeys (y=6.7..12.0 m and y=12.0..17.3 m) with 18 narrow vertical glazed bays separated by projecting dark charcoal-bronze vertical fins above the 6-bay double-height retail ground floor."
+    },
+    {
+      "name": "Rokin North Wing upper granite facade (E, Uniqlo)",
+      "bearing": 97,
+      "photo": "artifacts/landmark-briefs/rokin-plaza/w09-97.thumb.jpg",
+      "alongM": [26.05, 34.2],
+      "heightM": [6.7, 17.6],
+      "rows": [6, 6],
+      "columns": 6,
+      "symmetric": true,
+      "note": "Two tall upper storeys with 6 vertical glazed bays framed by 5 pale cool-grey granite vertical fins above the double-height Uniqlo entrance shopfront."
+    },
+    {
+      "name": "Kalverstraat North Wing upper granite facade (W, Uniqlo)",
+      "bearing": 271,
+      "photo": "artifacts/landmark-briefs/rokin-plaza/w01-271.thumb.jpg",
+      "alongM": [0.0, 15.8],
+      "heightM": [6.6, 12.9],
+      "rows": [10],
+      "columns": 10,
+      "symmetric": true,
+      "note": "Main street-line upper storey with 10 tall glazed bays separated by projecting pale cool-grey granite piers, with a matching recessed 10-bay penthouse tier behind at y=12.9..17.6 m."
+    },
+    {
+      "name": "Kalverstraat South Wing upper facade (W, Pull and Bear)",
+      "bearing": 273,
+      "photo": "artifacts/landmark-briefs/rokin-plaza/w12-273.thumb.jpg",
+      "alongM": [25.8, 30.7],
+      "heightM": [6.6, 12.9],
+      "rows": [5],
+      "columns": 5,
+      "symmetric": true,
+      "note": "Main street-line upper storey with 5 tall narrow glazed bays framed by dark charcoal-bronze fins above the double-height Pull and Bear shopfront, with a recessed 5-bay top storey behind at y=12.9..17.6 m."
+    }
+  ]
+}
