@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import source from './stadsloket-nieuw-west-footprints.json';
 import {Acc, type C} from './tier-kit';
-import {bar, gridOpenings, inBlock, rect, roofLevelBlocks, type Block, type Face, type FaceDesign, type Op, type ShellSurface} from './block-massing-kit';
+import {bar, faceOf, gridOpenings, inBlock, rect, roofLevelBlocks, type Block, type Face, type FaceDesign, type Op, type ShellSurface} from './block-massing-kit';
 import {area, bbox, buildLevelFacades, clear, mergeSlivers, storeyRows} from './roof-level-facades';
 
 /**
@@ -50,7 +50,12 @@ function design(bl: Block, f: Face): FaceDesign {
     case 'plant': return {wall: 'slate', ops: []};
     case 'low': {
       const ops = L > 4 ? groundBays(L) : [];
-      return {wall: 'stone', ops, extra: fascia};
+      const brg = (Math.atan2(f.n[0], -f.n[1]) * 180 / Math.PI + 360) % 360;
+      const onCurvedW05 = bl.id === 'L1-0' && brg > 315 || (bl.id === 'L1-0' && brg < 15);
+      return {wall: 'stone', ops, extra: (acc, ff, kept) => {
+        fascia(acc, ff, kept);
+        if (onCurvedW05 && ff.L > 3) bar(acc, 'white', ff, 0, ff.L, top - 0.14, top + 0.04, 0, 0.10, {top: true, bottom: true});
+      }};
     }
     case 'civic': {
       const rows = storeyRows(top, 4.4, 3.8, 0.35, 3.0);
@@ -114,9 +119,32 @@ function design(bl: Block, f: Face): FaceDesign {
   }
 }
 
+/** Subdivide the straight 3DBAG north wall w05-342 of L1-0 into a smooth outward-bowing curve (2025 photo w05-342). */
+function curveW05Wall(blocks: Block[]): Block[] {
+  const N_SEG = 6, BOW = 1.85;
+  return blocks.map(bl => {
+    if (bl.id !== 'L1-0') return bl;
+    const out: [number, number][] = [];
+    for (let i = 0; i < bl.ring.length; i++) {
+      const a = bl.ring[i], c = bl.ring[(i + 1) % bl.ring.length];
+      const f = faceOf(a, c);
+      const brg = (Math.atan2(f.n[0], -f.n[1]) * 180 / Math.PI + 360) % 360;
+      out.push(a);
+      if (f.L > 24 && f.L < 32 && Math.abs(brg - 342) < 5) {
+        for (let k = 1; k < N_SEG; k++) {
+          const u = k / N_SEG;
+          const bow = BOW * Math.sin(Math.PI * u);
+          out.push([a[0] + (c[0] - a[0]) * u + f.n[0] * bow, a[1] + (c[1] - a[1]) * u + f.n[1] * bow]);
+        }
+      }
+    }
+    return {...bl, ring: out};
+  });
+}
+
 export function buildStadsloketNieuwWest(_w: number, _d: number, b: BuildingTools) {
   const acc = new Acc(b);
-  const blocks = mergeSlivers(roofLevelBlocks(SURFACES, {shave: 1}));
+  const blocks = curveW05Wall(mergeSlivers(roofLevelBlocks(SURFACES, {shave: 1})));
   buildLevelFacades(b, acc, blocks, design, 'slate', 'stone');
   acc.flush();
 }
