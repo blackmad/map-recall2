@@ -505,3 +505,13 @@ test('GroundStore default mode: Overschiestraat (w115607423) and Vlaardingenlaan
     }
   }
 });
+
+test('decksOverFloors keeps all sibling decks of a matched crossing record (henk-sneevlietweg-a10-junction)', () => {
+  const proj = (p: LngLat): Vec2 => [p[0], p[1]];
+  const spanA = deck({ id: 'junction-1', ring: square(0, 0, 10, 10), box: [0, 0, 10, 10] });
+  const spanB = deck({ id: 'junction-1', ring: square(50, 0, 70, 10), box: [50, 0, 70, 10] });
+  const unrelated = deck({ id: 'other-2', ring: square(100, 0, 110, 10), box: [100, 0, 110, 10] });
+  // Only spanA covers a lowered floor point; sibling spanB over the motorway must be kept too, while unrelated is dropped.
+  const kept = decksOverFloors([spanA, spanB, unrelated], [{ pts: [[5, 5]] }], proj);
+  assert.deepEqual(kept, [spanA, spanB]);
+});

@@ -185,3 +185,16 @@ test('Underpasses part 3 floors (w737950168, w404740726, w392182805, w1066645308
     assert.ok(Math.max(...f.nap) <= maxNap, `${id} peaks at ${Math.max(...f.nap)} m NAP (> ${maxNap})`);
   }
 });
+
+test('a floor without bl/br smoothly ramps out past its ends over FLOOR_BLEND_M instead of forming a vertical cliff (w37746966)', () => {
+  const [x0, y0] = toLocal(...base), [x1] = toLocal(...far);
+  const z = underRailRelief(() => 3, 0, [floor]);
+  // Stepping 1 cm past either end must stay continuous (no 2 m cliff).
+  assert.ok(Math.abs(z(x0 - 0.01, y0) - z(x0, y0)) < 0.05, `cliff at start: ${z(x0 - 0.01, y0)} vs ${z(x0, y0)}`);
+  assert.ok(Math.abs(z(x1 + 0.01, y0) - z(x1, y0)) < 0.05, `cliff at end: ${z(x1 + 0.01, y0)} vs ${z(x1, y0)}`);
+  // Mid-blend (1 m past end, FLOOR_BLEND_M = 2) is halfway between floor (1) and relief (3).
+  assert.ok(Math.abs(z(x0 - 1, y0) - 2) < 0.05, `mid-blend at x0-1: ${z(x0 - 1, y0)}`);
+  // Beyond FLOOR_BLEND_M, relief is untouched.
+  assert.equal(z(x0 - 3, y0), 3);
+  assert.equal(z(x1 + 3, y0), 3);
+});

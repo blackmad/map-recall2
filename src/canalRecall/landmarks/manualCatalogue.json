@@ -298907,5 +298907,583 @@
         ]
       ]
     }
+  },
+  {
+    "id": "admiraliteitslijnbaan",
+    "name": "Admiraliteitslijnbaan (Oostenburgergracht 73)",
+    "modelUrl": "./models/admiraliteitslijnbaan.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012180773"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.924798,
+        52.367977
+      ],
+      "headingDegrees": 210,
+      "lengthMetres": 14.9,
+      "widthMetres": 14.6
+    },
+    "surveyed": {
+      "anchor": [
+        4.924798,
+        52.367977
+      ],
+      "northOffsetDegrees": 0,
+      "source": "Exact BAG polygon of pand 0363100012180773 (BAG CC0; Oostenburgergracht 73, Rijksmonument 3960, built 1660 by Daniël Stalpaert as the front building of the Admiralty ropewalk; BAG records 1900 from later renovation) and 3DBAG LoD2.2 roof heights (eaves 4.85 m, ridge 9.85 m, max 10.78 m + crest sculpture; 3DBAG CC BY 4.0) in native east/south metres (scripts/landmarks/admiraliteitslijnbaan-footprints.json). All four exposed walls read from Gemeente Amsterdam panoramas: SW front w01-210 recording_2025-10-01_08-38-59_00029 (2025-10-01) and b_20241210_1246_Track01_Sphere_00330 (2024-12-10); SE side w03-135 recording_2025-06-19_07-14-50_01477 (2025-06-19); NE rear w02-45 TMX7316010203-001195_pano_0001_000098 (2019-05-21); NW exposed rear w04-314 recording_2025-06-19_07-14-50_01490 (2025-06-19), CC BY 4.0. Per-wall inventory in scripts/landmarks/admiraliteitslijnbaan-inventory.json."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 11.6,
+    "galleryView": {
+      "theta": 0.05,
+      "phi": 1.28
+    },
+    "bagYear": 1660,
+    "partyWallBearings": [
+      313
+    ],
+    "partyWallNote": "313: SW half of NW wall (Edge 0, 6.86 m) abuts BAG 0363100012180772 (Oostenburgergracht 75, h=12.51 m, 3DBAG b3_opp_scheidingsmuur=61.99 m²). The remaining 7.86 m NE half of the NW wall (Edge 4, bearing 314 deg) is exposed behind the neighbour and carries inferred recessed brick arches and cut-in courtyard windows.",
+    "materialOverrides": {
+      "brick": "#766a5d",
+      "greyBrick": "#64594e",
+      "stone": "#dad6c9",
+      "frame": "#e8e5da",
+      "white": "#ece9df",
+      "green": "#2c3a34",
+      "dark": "#343230",
+      "slate": "#525558",
+      "glass": "#4d6475",
+      "blue": "#789bb0",
+      "bronze": "#584137"
+    },
+    "attribution": {
+      "title": "Admiraliteitslijnbaan (Oostenburgergracht 73), Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-10-01_08-38-59_00029/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the exact BAG polygon of pand 0363100012180773 (CC0) and 3DBAG LoD2.2 roof heights (CC BY 4.0): the 1660 Dutch Baroque brick front gable by Daniël Stalpaert with 6 ground-floor bays (recessed segmental brick arches, fine multi-pane sash windows, dark green shutters, and double panelled entrance with divided transom), 4 arched first-floor paired casement windows, 2 carved sandstone oval oculus windows with projecting white hoist-beam hoods, central Admiralty coat-of-arms relief with draped sandstone swags and vertical festoons, scrolled sandstone klauwstukken, top cornice with corner ball finials and crowning lion-and-crest sculpture, SE wall with 4 recessed blind/windowed brick arches (including diamond-lattice window), white eaves gutter on corbel brackets, steep dark-grey pantile saddle roof with white timber dormer and 3 brick chimneys, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.924716,
+            52.368007
+          ],
+          [
+            4.924647,
+            52.367962
+          ],
+          [
+            4.924838,
+            52.367896
+          ],
+          [
+            4.924949,
+            52.367966
+          ],
+          [
+            4.924796,
+            52.368058
+          ],
+          [
+            4.924716,
+            52.368007
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "hugo-de-vries-laboratorium",
+    "name": "Hugo de Vries-laboratorium",
+    "modelUrl": "./models/hugo-de-vries-laboratorium.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012170497"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.90830983,
+        52.36706804
+      ],
+      "headingDegrees": 345,
+      "lengthMetres": 94.5,
+      "widthMetres": 23.1
+    },
+    "surveyed": {
+      "anchor": [
+        4.90830983,
+        52.36706804
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG pand 0363100012170497 (CC0) and 3DBAG LoD2.2 (CC BY 4.0; ground +1.237 m NAP, eaves +11.45..12.60 m, central pyramidal roof ridge +19.92 m) in native east/south metres (scripts/landmarks/hugo-de-vries-laboratorium-footprints.json). Hugo de Vries-laboratorium (J.M. van der Mey, 1910-1915, Plantage Middenlaan 2a, Amsterdam) and its connected Hortus Botanicus wings within the same BAG pand, read from Gemeente Amsterdam 2024 leaf-off and 2025 sunlit panoramas (CC BY 4.0): recording_2025-06-19_06-21-49_00679, _02096, _02100, _02102, _02104, _02105, _02109, _02093, _02114, _02128; b_20241218_1119_Track06_Sphere_00228, _00232, _00235, _00238, _00241; b_20241210_1246_Track24_Sphere_00158."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 20,
+    "galleryView": {
+      "theta": 3.46,
+      "phi": 1.32
+    },
+    "bagYear": 1912,
+    "partyWallBearings": [],
+    "partyWallNote": "Freestanding complex within the Hortus Botanicus grounds along Plantage Middenlaan 2a (zero shared party walls; all 35 edges of BAG pand 0363100012170497 are exposed).",
+    "materialOverrides": {
+      "brick": "#7a5b4e",
+      "greyBrick": "#644d44",
+      "stone": "#c7bfa8",
+      "ochre": "#b8ae97",
+      "concrete": "#d4d6d1",
+      "red": "#8e363c",
+      "frame": "#ecebe4",
+      "glass": "#567082",
+      "dark": "#2f3338",
+      "slate": "#4e545c",
+      "copper": "#6b7a78",
+      "bronze": "#6e513b",
+      "blue": "#282b30",
+      "pink": "#ecebe4"
+    },
+    "attribution": {
+      "title": "Hugo de Vries-laboratorium, Plantage Middenlaan 2a, Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-06-19_06-21-49_00679/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the exact BAG polygon (CC0) and 3DBAG LoD2.2 height profile (CC BY 4.0) of pand 0363100012170497: J.M. van der Mey's 1910-1915 Amsterdam School central entrance pavilion with recessed oak-and-glass doorway, 5x3 dark transom, carved limestone spandrel relief, pedimented attic frieze, flanking wrought-iron monogram grilles, steep pyramidal dark-grey pantile roof with 4 skylights and finial; flanking 3-bay brick laboratory wings with limestone mullions, dentilled brick attic friezes and corner flagpoles; symmetrical 5-bay pale-stucco side wings framed in brick with crimson glazed tile spandrels, pedimented brick lintels and rooftop clerestory skylights; far-west 2-storey historic cottage with scalloped white cross-gable bargeboards and picket balustrades; and far-east neoclassical conservatory base crowned by an octagonal glazed lantern and conical zinc roof. Read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.9081949,
+            52.3671631
+          ],
+          [
+            4.9080279,
+            52.367136
+          ],
+          [
+            4.9080413,
+            52.3671052
+          ],
+          [
+            4.9080651,
+            52.3670508
+          ],
+          [
+            4.9079333,
+            52.3670292
+          ],
+          [
+            4.9078118,
+            52.3670093
+          ],
+          [
+            4.9078122,
+            52.3670085
+          ],
+          [
+            4.9076255,
+            52.3669779
+          ],
+          [
+            4.9076092,
+            52.3669752
+          ],
+          [
+            4.9076048,
+            52.3669745
+          ],
+          [
+            4.9076063,
+            52.3669711
+          ],
+          [
+            4.907628,
+            52.3669215
+          ],
+          [
+            4.9078154,
+            52.3669522
+          ],
+          [
+            4.9078373,
+            52.3669558
+          ],
+          [
+            4.9078498,
+            52.3669274
+          ],
+          [
+            4.9079912,
+            52.3669506
+          ],
+          [
+            4.9080167,
+            52.3669547
+          ],
+          [
+            4.908103,
+            52.3669689
+          ],
+          [
+            4.9080911,
+            52.3669961
+          ],
+          [
+            4.9081038,
+            52.3669982
+          ],
+          [
+            4.908256,
+            52.3670231
+          ],
+          [
+            4.9082693,
+            52.3669928
+          ],
+          [
+            4.9083362,
+            52.3670038
+          ],
+          [
+            4.9083598,
+            52.3669983
+          ],
+          [
+            4.9083608,
+            52.366996
+          ],
+          [
+            4.908392,
+            52.3670011
+          ],
+          [
+            4.9083911,
+            52.3670034
+          ],
+          [
+            4.908407,
+            52.3670154
+          ],
+          [
+            4.9084744,
+            52.3670264
+          ],
+          [
+            4.9084611,
+            52.3670568
+          ],
+          [
+            4.9086277,
+            52.367084
+          ],
+          [
+            4.9086396,
+            52.3670568
+          ],
+          [
+            4.9087574,
+            52.3670761
+          ],
+          [
+            4.9087779,
+            52.3670795
+          ],
+          [
+            4.9088861,
+            52.3670972
+          ],
+          [
+            4.9088683,
+            52.367138
+          ],
+          [
+            4.9089436,
+            52.3671503
+          ],
+          [
+            4.9089569,
+            52.3671653
+          ],
+          [
+            4.90895,
+            52.367182
+          ],
+          [
+            4.9089259,
+            52.3671909
+          ],
+          [
+            4.9088521,
+            52.3671788
+          ],
+          [
+            4.9088518,
+            52.3671796
+          ],
+          [
+            4.9088272,
+            52.3671756
+          ],
+          [
+            4.9086059,
+            52.3671394
+          ],
+          [
+            4.9085863,
+            52.3671843
+          ],
+          [
+            4.9085822,
+            52.3671938
+          ],
+          [
+            4.9084155,
+            52.3671665
+          ],
+          [
+            4.9084021,
+            52.3671972
+          ],
+          [
+            4.9083371,
+            52.3671865
+          ],
+          [
+            4.9083286,
+            52.3672059
+          ],
+          [
+            4.908252,
+            52.3671933
+          ],
+          [
+            4.9082605,
+            52.3671739
+          ],
+          [
+            4.9081949,
+            52.3671631
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "villa-heineken",
+    "name": "Villa Heineken (Tweede Weteringplantsoen 21)",
+    "modelUrl": "./models/villa-heineken.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012168122"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.89317315,
+        52.35857678
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 66,
+      "widthMetres": 45.4
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "bagYear": 1891,
+    "galleryView": {
+      "theta": -0.68,
+      "phi": 1.2
+    },
+    "materialOverrides": {
+      "brick": "#7a4136",
+      "greyBrick": "#615149",
+      "stone": "#d8cdb8",
+      "concrete": "#92999e",
+      "white": "#eae6dc",
+      "bronze": "#8d7448",
+      "slate": "#3d444c",
+      "dark": "#484c52",
+      "glass": "#4d6475",
+      "canopyGlass": "#c9dad0",
+      "red": "#c83228",
+      "green": "#1e7a46",
+      "ochre": "#b88c52",
+      "frame": "#eae6dc"
+    },
+    "attribution": {
+      "title": "Villa Heineken and Heineken International Headquarters, Tweede Weteringplantsoen 21, Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://nl.wikipedia.org/wiki/Villa_Heineken",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the BAG footprint of pand 0363100012168122 (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): A.L. van Gendt's 1891 neo-Renaissance Villa Heineken on the southwest corner (cantilevered octagonal corner oriel turret and slate spire, stepped-gable south risalit, west entrance pavilion with double oak door, wrought-iron glass canopy, Venetian arched window and chalet attic, red brick with sandstone speklagen, corbel table, polychrome tile panels, chalet dormers and wrought-iron fence) integrated with the four-storey warm brown brick Heineken International HQ wings, recessed ground colonnade, hooded white-framed windows, cantilevered mint-white rooftop canopy, 3D red star and green HEINEKEN rooftop sign, and Den Texstraat glass-block stairwell tower. Measured from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.8934345,
+            52.3587248
+          ],
+          [
+            4.8934538,
+            52.3588502
+          ],
+          [
+            4.8929804,
+            52.3588788
+          ],
+          [
+            4.8929404,
+            52.3586327
+          ],
+          [
+            4.8929451,
+            52.3586324
+          ],
+          [
+            4.8929445,
+            52.3586286
+          ],
+          [
+            4.8929395,
+            52.3586289
+          ],
+          [
+            4.8929309,
+            52.3585732
+          ],
+          [
+            4.8929251,
+            52.3585735
+          ],
+          [
+            4.8929233,
+            52.3585635
+          ],
+          [
+            4.8929292,
+            52.3585631
+          ],
+          [
+            4.8929271,
+            52.3585465
+          ],
+          [
+            4.8929212,
+            52.3585469
+          ],
+          [
+            4.8929196,
+            52.3585369
+          ],
+          [
+            4.8929278,
+            52.3585368
+          ],
+          [
+            4.8929498,
+            52.3585355
+          ],
+          [
+            4.8929417,
+            52.3584842
+          ],
+          [
+            4.8930262,
+            52.3584792
+          ],
+          [
+            4.8930241,
+            52.3584662
+          ],
+          [
+            4.8930826,
+            52.3584628
+          ],
+          [
+            4.8930847,
+            52.3584758
+          ],
+          [
+            4.8931637,
+            52.3584712
+          ],
+          [
+            4.8931617,
+            52.3584583
+          ],
+          [
+            4.8938718,
+            52.3584161
+          ],
+          [
+            4.8938913,
+            52.3585407
+          ],
+          [
+            4.8938449,
+            52.3585434
+          ],
+          [
+            4.8938474,
+            52.3585595
+          ],
+          [
+            4.8934147,
+            52.3585849
+          ],
+          [
+            4.8934122,
+            52.358569
+          ],
+          [
+            4.893278,
+            52.3585768
+          ],
+          [
+            4.8932797,
+            52.3585877
+          ],
+          [
+            4.8931892,
+            52.358593
+          ],
+          [
+            4.8931924,
+            52.3586131
+          ],
+          [
+            4.8931714,
+            52.3586143
+          ],
+          [
+            4.8931906,
+            52.358739
+          ],
+          [
+            4.8934345,
+            52.3587248
+          ]
+        ]
+      ]
+    },
+    "surveyed": {
+      "anchor": [
+        4.89317315,
+        52.35857678
+      ],
+      "northOffsetDegrees": 0,
+      "source": "Vertex average of BAG 0363100012168122 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above 0.491 m NAP (scripts/landmarks/villa-heineken-footprints.json)."
+    },
+    "heightMetres": 20.4
   }
 ]

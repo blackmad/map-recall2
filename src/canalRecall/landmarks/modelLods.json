@@ -12191,5 +12191,43 @@
    "bytes": 8592,
    "triangles": 177
   }
+ },
+ "admiraliteitslijnbaan": {
+  "sourceHash": "1cd9b365271b784f",
+  "buildVersion": 2,
+  "bytes": 48688,
+  "triangles": 1951,
+  "lod2": {
+   "sourceHash": "1cd9b365271b784f",
+   "buildVersion": 6,
+   "bytes": 15504,
+   "triangles": 537
+  }
+ },
+ "hugo-de-vries-laboratorium": {
+  "sourceHash": "9d27fe6d6d1ef28d",
+  "buildVersion": 3,
+  "bytes": 125980,
+  "triangles": 6814,
+  "far": true,
+  "lod2": {
+   "sourceHash": "9d27fe6d6d1ef28d",
+   "buildVersion": 6,
+   "bytes": 16772,
+   "triangles": 795
+  }
+ },
+ "villa-heineken": {
+  "sourceHash": "9e7a30c88d61c365",
+  "buildVersion": 3,
+  "bytes": 138584,
+  "triangles": 8461,
+  "far": true,
+  "lod2": {
+   "sourceHash": "9e7a30c88d61c365",
+   "buildVersion": 6,
+   "bytes": 31156,
+   "triangles": 1494
+  }
  }
 }

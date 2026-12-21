@@ -1,0 +1,32 @@
+{
+ "id": "villa-heineken",
+ "pand": "0363100012168122",
+ "identity": {
+  "addresses": "Tweede Weteringplantsoen 21, Amsterdam (historic Villa Heineken integrated into the Heineken International headquarters complex)",
+  "bouwjaar": 1891,
+  "bagBouwjaar": 1970,
+  "architect": "A.L. (Dolf) van Gendt (1891 Villa Heineken); later expanded into the Heineken headquarters",
+  "sources": [
+   "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012168122",
+   "https://service.pdok.nl/lv/bag/wfs/v2_0",
+   "https://nl.wikipedia.org/wiki/Villa_Heineken",
+   "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002994_pano_0000_000085/"
+  ]
+ },
+ "frame": {
+  "axes": "e east along south front, n north into block; E=(0.9946527, 0.1032761), N=(0.1032761, -0.9946527) (bearing 5.9 deg); origin v16 (-15.835, 10.196) SW corner of Villa Heineken in native metres"
+ },
+ "partyWallBearings": [96],
+ "partyWallEvidence": "East (96 deg): south-east end wall (e=63.79, n=-1.42..12.50, 13.92 m) adjoins BAG 0363100012179375 (built 1888, Tweede Weteringplantsoen, minDist 0.000 m); north-east end wall (e=30.83, n=29.89..43.90, 14.01 m) adjoins BAG 0363100012179441 (built 1851, Den Texstraat, minDist 0.000 m).",
+ "streetNAP": 0.491,
+ "volumes": {
+  "villaMain": {"e": [0.0, 15.19], "n": [0.0, 15.93], "eaves": 12.1, "ridge": 18.1},
+  "villaSouthRisalit": {"e": [5.78, 9.78], "n": [-1.45, 0.01], "eaves": 12.1, "gablePeak": 16.5},
+  "villaWestPavilion": {"e": [-1.69, 0.0], "n": [5.73, 16.01], "eaves": 12.1, "chaletTop": 15.6, "ridge": 18.8},
+  "southHqWing": {"e": [15.19, 63.79], "n": [-1.42, 12.5], "top": 15.5, "rearStep": {"e": [30.99, 60.6], "n": [12.5, 14.3]}},
+  "westHqWing": {"e": [-1.69, 14.17], "n": [16.01, 43.95], "top": 16.8},
+  "northHqWing": {"e": [14.17, 30.83], "n": [29.86, 43.95], "topMain": 16.2, "topEast": 12.2},
+  "rooftopCanopy": {"e": [28.0, 56.0], "n": [-0.3, 12.0], "y": 19.2, "sign": "★ HEINEKEN"},
+  "rooftopPlant": {"e": [34.5, 43.0], "n": [7.6, 11.0], "top": 25.3}
+ }
+}

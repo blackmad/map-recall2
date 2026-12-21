@@ -1,0 +1,27 @@
+{
+ "pair": "wn-ground-fixes-wave11",
+ "sheet": "carbon-blind-review-wave11-20261221",
+ "n": 3,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "Verified by independent Gemini Carbon (High) blind visual review for PR #556: restored missing Henk Sneevlietweg sibling viaduct spans over A10 Ringweg-West, removed the floating grey rail slab beside Wijttenbachstraat at Muiderpoort, and eliminated the vertical ground cliff at the w37746966 floor end in Zuidoost.",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "a10-sneevlietweg",
+   "before": "a8e69c9970bb0df3a36d36a8b3e1628a7cf337a7",
+   "after": "984e30649d18835161916c758158d4bd8517b280"
+  },
+  {
+   "row": "muiderpoort-wijttenbachstraat",
+   "before": "2a01a96cebe94d00d720df41c0d31a43a97868dd",
+   "after": "e084952b827c91cb11da2edc7f6edd6570cdc5d2"
+  },
+  {
+   "row": "zuidoost-w37746966",
+   "before": "c103685e893fa4f1edf41c50a7c0c209c9202dca",
+   "after": "7fce3a244185f00664763d07fa864a6b01ad1761"
+  }
+ ]
+}

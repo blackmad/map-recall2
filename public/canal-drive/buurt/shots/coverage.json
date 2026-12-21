@@ -498,7 +498,7 @@
  },
  {
   "slug": "oostelijke-eilanden",
-  "buildings": 26,
+  "buildings": 27,
   "kits": 0,
   "facts": 67,
   "origins": 98,
@@ -509,7 +509,7 @@
  },
  {
   "slug": "oostenburg",
-  "buildings": 5,
+  "buildings": 6,
   "kits": 0,
   "facts": 15,
   "origins": 39,
@@ -577,7 +577,7 @@
  },
  {
   "slug": "plantage",
-  "buildings": 18,
+  "buildings": 19,
   "kits": 0,
   "facts": 50,
   "origins": 18,

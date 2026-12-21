@@ -146,6 +146,7 @@ import {buildVocAmsterdam} from './voc-amsterdam-builder';
 import {buildPollux} from './pollux-builder';
 import {buildDeCeuvel} from './de-ceuvel-builder';
 import {buildBunkerstationSlurink} from './bunkerstation-slurink-builder';
+import {buildVillaHeineken} from './villa-heineken-builder';
 import {buildPatheDeMunt} from './pathe-de-munt-builder';
 import {buildTheoThijssenMuseum} from './theo-thijssen-museum-builder';
 import {buildTortureMuseum} from './torture-museum-builder';
@@ -460,8 +461,10 @@ import {buildCondomerie} from './condomerie-builder';
 import {buildDijkmanMuziek} from './dijkman-muziek-builder';
 import {buildRozengracht133} from './rozengracht-133-builder';
 import {buildNassaubioscoop} from './nassaubioscoop-builder';
+import {buildAdmiraliteitslijnbaan} from './admiraliteitslijnbaan-builder';
 import {buildTheCurve} from './the-curve-builder';
 import {buildHillehuis} from './hillehuis-builder';
+import {buildHugoDeVriesLaboratorium} from './hugo-de-vries-laboratorium-builder';
 import {buildRaadhuisNieuwerAmstel} from './raadhuis-nieuwer-amstel-builder';
 import {buildSoundgarden} from './soundgarden-builder';
 import {buildNieuweWaalseKerk} from './nieuwe-waalse-kerk-builder';
@@ -1686,8 +1689,10 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='dijkman-muziek')buildDijkmanMuziek(w,d,helpers);
     else if(id==='rozengracht-133')buildRozengracht133(w,d,helpers);
     else if(id==='nassaubioscoop')buildNassaubioscoop(w,d,helpers);
+    else if(id==='admiraliteitslijnbaan')buildAdmiraliteitslijnbaan(helpers);
     else if(id==='the-curve')buildTheCurve(helpers);
     else if(id==='hillehuis')buildHillehuis(helpers);
+    else if(id==='hugo-de-vries-laboratorium')buildHugoDeVriesLaboratorium(helpers);
     else if(id==='raadhuis-nieuwer-amstel')buildRaadhuisNieuwerAmstel(w,d,helpers);
     else if(id==='soundgarden')buildSoundgarden(w,d,helpers);
     else if(id==='nieuwe-waalse-kerk')buildNieuweWaalseKerk(w,d,helpers);
@@ -1994,6 +1999,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='pollux')buildPollux(w,d,helpers);
     else if(id==='de-ceuvel')buildDeCeuvel(w,d,helpers);
     else if(id==='bunkerstation-slurink')buildBunkerstationSlurink(w,d,helpers);
+    else if(id==='villa-heineken')buildVillaHeineken(helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){
