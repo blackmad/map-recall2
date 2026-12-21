@@ -298929,19 +298929,18 @@
     "facingOffsetDegrees": 0,
     "bagYear": 1891,
     "galleryView": {
-      "azimuthDegrees": 222,
-      "elevationDegrees": 22,
-      "distanceScale": 0.92
+      "theta": -0.68,
+      "phi": 1.2
     },
     "materialOverrides": {
-      "brick": "#82493a",
+      "brick": "#7a4136",
       "greyBrick": "#615149",
       "stone": "#d8cdb8",
       "concrete": "#92999e",
       "white": "#eae6dc",
       "bronze": "#8d7448",
       "slate": "#3d444c",
-      "dark": "#2d3238",
+      "dark": "#484c52",
       "glass": "#4d6475",
       "canopyGlass": "#c9dad0",
       "red": "#c83228",
@@ -299116,6 +299115,6 @@
       "northOffsetDegrees": 0,
       "source": "Vertex average of BAG 0363100012168122 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above 0.491 m NAP (scripts/landmarks/villa-heineken-footprints.json)."
     },
-    "heightMetres": 25.5
+    "heightMetres": 20.4
   }
 ]
