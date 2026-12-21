@@ -23,7 +23,7 @@ import { pilasterRunXs } from './shopVerticals.js';
 import { fitProjectionFor } from './projectionWindowFit.js';
 import { HEAD, headGrammarOf, headPieces, headRise, type HeadGrammar } from './houseLine/headGrammar.js';
 import { cornerFitOn } from './feedbackLateFlags.js';
-import { WAREHOUSE_GLASS_HEX, WAREHOUSE_RECESS_M } from './warehouseBayLayout.js';
+import { computeWarehouseOpenings, WAREHOUSE_GLASS_HEX, WAREHOUSE_RECESS_M } from './warehouseBayLayout.js';
 
 // --- Palette ---------------------------------------------------------------------
 export const WHITE = '#efece4', CREAM = '#e4d9bf', STONE = '#cfc6b4', SANDSTONE = '#cdbb98', BLUESTONE = '#5b6066';
@@ -85,13 +85,34 @@ export function pierXs(c: ExtraContext): number[] {
   out.push(c.f.len - Math.min(0.2, c.f.len / 4));
   return out;
 }
-/** [a0, a1] with the door (plus a margin) cut out. */
+/** [a0, a1] with the door (plus a margin) and any recessed warehouse ground doorways cut out. */
 function aroundDoor(c: ExtraContext, a0: number, a1: number, margin = 0.12): Array<[number, number]> {
+  const cuts: Array<[number, number]> = [];
   const d = doorSpan(c);
-  if (!d) return [[a0, a1]];
-  const out: Array<[number, number]> = [], l = d.x - d.hw - margin, r = d.x + d.hw + margin;
-  if (l > a0 + 0.05) out.push([a0, Math.min(a1, l)]);
-  if (r < a1 - 0.05) out.push([Math.max(a0, r), a1]);
+  if (d) cuts.push([d.x - d.hw - margin, d.x + d.hw + margin]);
+  if (c.rowDress?.warehouseBays?.length && c.groundLevel) {
+    const ops = computeWarehouseOpenings({
+      edgeLen: c.f.len, base: c.base, top: c.top, groundLevel: true,
+      storeys: c.layout.storeys, groundM: c.layout.groundM, storeyM: c.layout.storeyM,
+      warehouseBays: c.rowDress.warehouseBays,
+    });
+    for (const op of ops) {
+      if (op.isGround && (op.kind === 'loading-arch' || op.kind === 'ground-portal' || op.kind === 'side-door')) {
+        const pad = op.kind === 'ground-portal' ? 0.14 : 0.10;
+        cuts.push([op.a0 - pad, op.a1 + pad]);
+      }
+    }
+  }
+  if (!cuts.length) return [[a0, a1]];
+  cuts.sort((p, q) => p[0] - q[0]);
+  const out: Array<[number, number]> = [];
+  let cur = a0;
+  for (const [l, r] of cuts) {
+    if (l > cur + 0.05) out.push([cur, Math.min(a1, l)]);
+    if (r > cur) cur = r;
+    if (cur >= a1 - 0.05) break;
+  }
+  if (cur < a1 - 0.05) out.push([cur, a1]);
   return out;
 }
 /** How many upper storeys of per-window dressing fit `room` triangles at `perWindow` each (0 when the wall has no upper storeys; otherwise at least 1, at most `max`). */
@@ -1620,8 +1641,10 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
     };
 
     // 3D arched opening head: fills the rectangular wall-cut corners above zArch with wall brick spandrels,
-    // builds a curved 3D inner masonry soffit running from wall face (+0.008) back to (-depth), a proud 3D
-    // brick/stone arch ring (+0.024), and a recessed curved timber arch frame at (-0.095).
+    // builds a curved 3D inner masonry soffit running from wall face (+0.008) back to (-0.075), a proud 3D
+    // brick/stone arch ring (+0.024), and a continuous 3D recessed curved timber arch frame at (-0.088)
+    // with its own inner timber arch soffit back to the glass (-depth + 0.02) so oblique upward views show
+    // an unbroken curved kozijn behind the brick reveal with zero clipping or black wedges.
     const archHead3D = (
       ax: number, hw: number, zArch: number, rise: number, depth: number,
       ringHex: string, frameHex: string,
@@ -1635,29 +1658,40 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
       cTrap(ax + hw, ax + hw + 0.01, ax + hwM, ax + hw + 0.01, zArch, zm, 0.006, wallHex);
       cTrap(ax - hw - 0.01, ax - hwM, ax - hw - 0.01, ax - hwT, zm, zTop + 0.01, 0.006, wallHex);
       cTrap(ax + hwM, ax + hw + 0.01, ax + hwT, ax + hw + 0.01, zm, zTop + 0.01, 0.006, wallHex);
-      // 2. Curved 3D masonry arch soffit running back into the recess (-depth .. +0.008)
-      edgeRibbon(ax - hw, zArch, ax - hwM, zm, -depth, 0.008, -1, soffitHex);
-      edgeRibbon(ax - hwM, zm, ax - hwT, zTop, -depth, 0.008, -1, soffitHex);
-      edgeRibbon(ax - hwT, zTop, ax + hwT, zTop, -depth, 0.008, -1, shadeHex(wallHex, 0.36));
-      edgeRibbon(ax + hwT, zTop, ax + hwM, zm, -depth, 0.008, -1, soffitHex);
-      edgeRibbon(ax + hwM, zm, ax + hw, zArch, -depth, 0.008, -1, soffitHex);
-      // 3. Proud 3D brick/stone voussoir arch ring (+0.008 .. +0.026) above the opening
+      // 2. Curved 3D masonry arch soffit (-0.075 .. +0.008), stopping 1.3 cm clear in front of the timber arch frame
+      const soffitBack = -0.075;
+      edgeRibbon(ax - hw, zArch, ax - hwM, zm, soffitBack, 0.008, -1, soffitHex);
+      edgeRibbon(ax - hwM, zm, ax - hwT, zTop, soffitBack, 0.008, -1, soffitHex);
+      edgeRibbon(ax - hwT, zTop, ax + hwT, zTop, soffitBack, 0.008, -1, shadeHex(wallHex, 0.36));
+      edgeRibbon(ax + hwT, zTop, ax + hwM, zm, soffitBack, 0.008, -1, soffitHex);
+      edgeRibbon(ax + hwM, zm, ax + hw, zArch, soffitBack, 0.008, -1, soffitHex);
+      // 3. Proud 3D brick/stone voussoir arch ring (+0.024) strictly outside the arch opening
       const rw = 0.065;
       cTrap(ax - hw - rw, ax - hw, ax - hwM - rw, ax - hwM, zArch, zm, 0.024, ringHex);
       cTrap(ax + hw, ax + hw + rw, ax + hwM, ax + hwM + rw, zArch, zm, 0.024, ringHex);
       cTrap(ax - hwM - rw, ax - hwM, ax - hwT - rw * 0.7, ax - hwT, zm, zTop + rw * 0.6, 0.024, ringHex);
       cTrap(ax + hwM, ax + hwM + rw, ax + hwT, ax + hwT + rw * 0.7, zm, zTop + rw * 0.6, 0.024, ringHex);
       cTrap(ax - hwT - rw * 0.7, ax + hwT + rw * 0.7, ax - hwT - rw * 0.4, ax + hwT + rw * 0.4, zTop, zTop + rw * 0.75, 0.024, ringHex);
-      // 4. Recessed 3D inner timber arch frame sitting at o = -0.095 (matching the recessed timber jambs)
-      const ft = Math.min(0.065, hw * 0.22);
-      const ihw = Math.max(0.04, hw - ft), ihwM = ihw * 0.78, ihwT = ihw * 0.34;
-      const izTop = zTop - ft * 0.7, izm = zArch + (izTop - zArch) * 0.62;
-      const fOut = -0.095;
-      cTrap(ax - hw, ax - ihw, ax - hwM, ax - ihwM, zArch, izm, fOut, frameHex);
-      cTrap(ax + ihw, ax + hw, ax + ihwM, ax + hwM, zArch, izm, fOut, frameHex);
-      cTrap(ax - hwM, ax - ihwM, ax - hwT, ax - ihwT, izm, izTop, fOut, frameHex);
-      cTrap(ax + ihwM, ax + hwM, ax + ihwT, ax + hwT, izm, izTop, fOut, frameHex);
-      cTrap(ax - hwT, ax + hwT, ax - ihwT, ax + ihwT, izTop, zTop, fOut, frameHex);
+      // 4. Continuous 3D recessed curved timber arch frame at o = -0.088 + inner timber arch soffit (-depth+0.02 .. -0.088)
+      const clr = 0.015;
+      const ft = Math.min(0.095, Math.max(0.065, hw * 0.16));
+      const ohw = Math.max(0.05, hw - clr), ohwM = Math.max(0.04, hwM - clr), ohwT = Math.max(0.03, hwT - clr);
+      const ihw = Math.max(0.03, hw - ft), ihwM = ihw * 0.78, ihwT = ihw * 0.34;
+      const izTop = Math.max(zm + 0.02, zTop - ft * 0.85);
+      const izm = zArch + (izTop - zArch) * 0.62;
+      const fOut = -0.088, fBack = -depth + 0.02;
+      const frameSoffit = shadeHex(frameHex, 0.82);
+      cTrap(ax - ohw, ax - ihw, ax - ohwM, ax - ihwM, zArch, izm, fOut, frameHex);
+      cTrap(ax + ihw, ax + ohw, ax + ihwM, ax + ohwM, zArch, izm, fOut, frameHex);
+      cTrap(ax - ohwM, ax - ihwM, ax - ohwT, ax - ihwT, izm, izTop, fOut, frameHex);
+      cTrap(ax + ihwM, ax + ohwM, ax + ihwT, ax + ohwT, izm, izTop, fOut, frameHex);
+      cTrap(ax - ohwT, ax + ohwT, ax - ohwT * 0.82, ax + ohwT * 0.82, izTop, zTop - clr, fOut, frameHex);
+      // Inner 3D timber arch soffit giving the curved kozijn real thickness back toward the glass
+      edgeRibbon(ax - ihw, zArch, ax - ihwM, izm, fBack, fOut, -1, frameSoffit);
+      edgeRibbon(ax - ihwM, izm, ax - ihwT, izTop, fBack, fOut, -1, frameSoffit);
+      edgeRibbon(ax - ihwT, izTop, ax + ihwT, izTop, fBack, fOut, -1, shadeHex(frameHex, 0.74));
+      edgeRibbon(ax + ihwT, izTop, ax + ihwM, izm, fBack, fOut, -1, frameSoffit);
+      edgeRibbon(ax + ihwM, izm, ax + ihw, zArch, fBack, fOut, -1, frameSoffit);
     };
 
     // Two-tone recessed glass pane (subtle sky contrast above transom, never flat black vinyl)
@@ -1704,13 +1738,14 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
 
       if (opts.square) {
         const fHex = opts.frameHex ?? '#24272a';
+        const clr = 0.015;
         // Projecting 3D stone sill (-depth .. +0.095) with underside
         cBox(a0 - 0.06, a1 + 0.06, -depth, 0.095, wz0 - 0.075, wz0 + 0.01, sillHex, true);
-        // 3D recessed timber outer frame (4 boxes inside the reveal)
-        cBox(a0, a0 + ft, oBack, oFrame, wz0, wz1, fHex);
-        cBox(a1 - ft, a1, oBack, oFrame, wz0, wz1, fHex);
-        cBox(a0 + ft, a1 - ft, oBack, oFrame, wz0, wz0 + ft, fHex);
-        cBox(a0 + ft, a1 - ft, oBack, oFrame, wz1 - ft, wz1, fHex, true);
+        // 3D recessed timber outer frame (inset 1.5 cm from brick reveal jambs to avoid grazing z-fighting)
+        cBox(a0 + clr, a0 + ft, oBack, oFrame, wz0 + clr, wz1 - clr, fHex);
+        cBox(a1 - ft, a1 - clr, oBack, oFrame, wz0 + clr, wz1 - clr, fHex);
+        cBox(a0 + ft, a1 - ft, oBack, oFrame, wz0 + clr, wz0 + ft, fHex);
+        cBox(a0 + ft, a1 - ft, oBack, oFrame, wz1 - ft, wz1 - clr, fHex, true);
         const mz = (wz0 + wz1) / 2;
         recessedGlass(a0 + ft, a1 - ft, wz0 + ft, wz1 - ft, mz, depth);
         // 3D 2x2 muntin cross
@@ -1724,6 +1759,7 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
       const isPaleSideDoor = !!(opts.isDoor && opts.doorHex && /^#[d-f]/i.test(opts.doorHex));
       const fHex = isPaleSideDoor ? opts.doorHex! : (opts.frameHex ?? '#2b2520');
       const doorBaseZ = opts.isDoor ? c.base + 0.08 : wz0;
+      const clr = 0.015;
 
       if (opts.isDoor) {
         // 3D bluestone threshold step projecting out of the wall
@@ -1732,10 +1768,10 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
         // 3D projecting stone sill running from back of recess to 9.5 cm proud of brick
         cBox(a0 - 0.06, a1 + 0.06, -depth, 0.095, wz0 - 0.075, wz0 + 0.01, sillHex, true);
       }
-      // 3D recessed jambs & sill rail inside the brick reveal
-      cBox(a0, a0 + ft, oBack, oFrame, doorBaseZ, zSp, fHex);
-      cBox(a1 - ft, a1, oBack, oFrame, doorBaseZ, zSp, fHex);
-      if (!opts.isDoor) cBox(a0 + ft, a1 - ft, oBack, oFrame, wz0, wz0 + ft, fHex);
+      // 3D recessed jambs & sill rail inside the brick reveal (1.5 cm clearance from brick jambs)
+      cBox(a0 + clr, a0 + ft, oBack, oFrame, doorBaseZ + (opts.isDoor ? 0 : clr), zSp, fHex);
+      cBox(a1 - ft, a1 - clr, oBack, oFrame, doorBaseZ + (opts.isDoor ? 0 : clr), zSp, fHex);
+      if (!opts.isDoor) cBox(a0 + ft, a1 - ft, oBack, oFrame, wz0 + clr, wz0 + ft, fHex);
       // 3D arched head with curved brick soffit, spandrels, proud brick arch ring & inner frame
       archHead3D(wx, whw, zSp, archH, depth, archBrick, fHex);
 
@@ -1801,10 +1837,10 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
         const h0 = side === 'L' ? sa + wLeaf * 0.14 : sa + 0.01;
         const h1 = side === 'L' ? sb - 0.01 : sb - wLeaf * 0.14;
         cBox(h0, h1, o1, o1 + 0.018, hz - 0.03, hz + 0.03, IRON, true);
-        // Hinge pintle anchored back into the reveal edge
-        const px0 = side === 'L' ? sb - 0.02 : sa - 0.04;
-        const px1 = side === 'L' ? sb + 0.04 : sa + 0.02;
-        cBox(px0, px1, -0.02, o1 + 0.018, hz - 0.035, hz + 0.035, IRON, true);
+        // Hinge pintle standing proud of the brick face (clear of brick reveal edge)
+        const px0 = side === 'L' ? sb - 0.02 : sa - 0.03;
+        const px1 = side === 'L' ? sb + 0.03 : sa + 0.02;
+        cBox(px0, px1, 0.006, o1 + 0.018, hz - 0.035, hz + 0.035, IRON, true);
       }
     };
 
@@ -1849,11 +1885,11 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
             if (!isGround) cBox(winA, winB, 0, 0.045, baseZ - 0.04, z0 - 0.07, CREAM, true);
             // 3D projecting sill + recessed frame + glass + 3D centre mullion
             cBox(winA - 0.05, winB + 0.05, -depth, 0.085, z0 - 0.07, z0 + 0.01, '#b8b4aa', true);
-            const fHex = '#c8c4ba';
-            cBox(winA, winA + 0.065, -depth + 0.015, -0.09, z0, z1, fHex);
-            cBox(winB - 0.065, winB, -depth + 0.015, -0.09, z0, z1, fHex);
-            cBox(winA + 0.065, winB - 0.065, -depth + 0.015, -0.09, z0, z0 + 0.065, fHex);
-            cBox(winA + 0.065, winB - 0.065, -depth + 0.015, -0.09, z1 - 0.065, z1, fHex, true);
+            const fHex = '#c8c4ba', clr = 0.015;
+            cBox(winA + clr, winA + 0.065, -depth + 0.015, -0.09, z0 + clr, z1 - clr, fHex);
+            cBox(winB - 0.065, winB - clr, -depth + 0.015, -0.09, z0 + clr, z1 - clr, fHex);
+            cBox(winA + 0.065, winB - 0.065, -depth + 0.015, -0.09, z0 + clr, z0 + 0.065, fHex);
+            cBox(winA + 0.065, winB - 0.065, -depth + 0.015, -0.09, z1 - 0.065, z1 - clr, fHex, true);
             recessedGlass(winA + 0.065, winB - 0.065, z0 + 0.065, z1 - 0.065, (z0 + z1) / 2, depth);
             cBox((winA + winB) / 2 - 0.028, (winA + winB) / 2 + 0.028, -depth + 0.025, -0.10, z0 + 0.06, z1 - 0.06, fHex);
           }
@@ -1887,13 +1923,16 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
           cBox(sx0 - 0.68, sx1 + 0.68, -gDepth + 0.01, 0.075, gTop - 0.14, gTop, WHITE, true);
           cBox(sx0 - 0.68, sx0 - 0.545, -gDepth + 0.01, 0.065, gDoorZ0, gTop - 0.14, WHITE);
           cBox(sx1 + 0.545, sx1 + 0.68, -gDepth + 0.01, 0.065, gDoorZ0, gTop - 0.14, WHITE);
-          // 3D recessed glazed sidelights & panelled centre doors
-          recessedGlass(sx0 - 0.545, sx0 - 0.045, gDoorZ0, gTop - 0.14, gDoorZ0 + (gTop - gDoorZ0) * 0.5, gDepth);
-          recessedGlass(sx1 + 0.045, sx1 + 0.545, gDoorZ0, gTop - 0.14, gDoorZ0 + (gTop - gDoorZ0) * 0.5, gDepth);
+          // 3D recessed glazed sidelights (with dark inner timber transoms & recessed depth behind white pilasters)
+          const sideMidZ = gDoorZ0 + (gTop - gDoorZ0) * 0.52;
+          recessedGlass(sx0 - 0.545, sx0 - 0.045, gDoorZ0, gTop - 0.14, sideMidZ, gDepth);
+          recessedGlass(sx1 + 0.045, sx1 + 0.545, gDoorZ0, gTop - 0.14, sideMidZ, gDepth);
+          cBox(sx0 - 0.54, sx0 - 0.05, -gDepth + 0.02, -0.14, sideMidZ - 0.025, sideMidZ + 0.025, '#24272a', true);
+          cBox(sx1 + 0.05, sx1 + 0.54, -gDepth + 0.02, -0.14, sideMidZ - 0.025, sideMidZ + 0.025, '#24272a', true);
           recessedPanelDoor(sx0 + 0.045, sx1 - 0.045, gDoorZ0, gTop - 0.14, gDepth, '#24272a');
-          // 3D white dividing mullions between centre doors and sidelights
-          cBox(sx0 - 0.045, sx0 + 0.045, -gDepth + 0.02, -0.05, gDoorZ0, gTop - 0.14, WHITE);
-          cBox(sx1 - 0.045, sx1 + 0.045, -gDepth + 0.02, -0.05, gDoorZ0, gTop - 0.14, WHITE);
+          // 3D white dividing mullions projecting forward to frame the deeply recessed sidelights & centre doors
+          cBox(sx0 - 0.045, sx0 + 0.045, -gDepth + 0.02, 0.05, gDoorZ0, gTop - 0.14, WHITE);
+          cBox(sx1 - 0.045, sx1 + 0.045, -gDepth + 0.02, 0.05, gDoorZ0, gTop - 0.14, WHITE);
         }
       }
 
@@ -1947,11 +1986,11 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
             cBox(fx0 - 0.15, fx0 + 0.01, 0, 0.08, zArch - 0.04, zArch + 0.08, CREAM, true);
             cBox(fx1 - 0.01, fx1 + 0.15, 0, 0.08, zArch - 0.04, zArch + 0.08, CREAM, true);
           }
-          // 3D recessed timber outer frame (kozijn) jambs & sill rail
-          const ft = 0.075;
-          cBox(fx0, fx0 + ft, -depth + 0.015, -0.095, doorBaseZ, zArch, doorFrame);
-          cBox(fx1 - ft, fx1, -depth + 0.015, -0.095, doorBaseZ, zArch, doorFrame);
-          if (!isGround) cBox(fx0 + ft, fx1 - ft, -depth + 0.015, -0.095, z0, z0 + 0.065, doorFrame);
+          // 3D recessed timber outer frame (kozijn) jambs & sill rail (1.5 cm clearance from brick jambs to avoid grazing z-fighting)
+          const ft = 0.075, clr = 0.015;
+          cBox(fx0 + clr, fx0 + ft, -depth + 0.015, -0.095, doorBaseZ + (isGround ? 0 : clr), zArch, doorFrame);
+          cBox(fx1 - ft, fx1 - clr, -depth + 0.015, -0.095, doorBaseZ + (isGround ? 0 : clr), zArch, doorFrame);
+          if (!isGround) cBox(fx0 + ft, fx1 - ft, -depth + 0.015, -0.095, z0 + clr, z0 + 0.065, doorFrame);
           // 3D arched head with curved brick soffit, spandrels, proud brick/stone arch ring & inner frame
           archHead3D(cx, hw, zArch, archRise, depth, ringHex, doorFrame);
 

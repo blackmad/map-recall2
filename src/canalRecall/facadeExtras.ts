@@ -26,6 +26,7 @@ import { ORNAMENT_COMPONENTS, paleMasonryAccents, raisedPilasterEntrance, raised
 import { extrasGridOn } from './shopFixFlags.js';
 import { noHouseFlagDiceOn } from './shopProps/flags.js';
 import { DOOR_HEAD_CLEAR_M, doorHeadFitOn, flowerFitOn, garageFitOn } from './feedbackLateFlags.js';
+import { computeWarehouseOpenings } from './warehouseBayLayout.js';
 
 export { ExtraSink, hash01, chanceFor } from './facadeExtraCore.js';
 export type { V3, FlatTri, WallFrame, ExtraContext, RoofContext, WallComponent, RoofComponent, Chance } from './facadeExtraCore.js';
@@ -165,11 +166,24 @@ export function upperFlowerBoxes(c: ExtraContext, s: ExtraSink, r: number): void
     s.box(c.f, w.x - hw, w.x + hw, 0, 0.3, z - 0.25, z, WOOD, true); s.box(c.f, w.x - hw + 0.02, w.x + hw - 0.02, 0.05, 0.32, z, z + 0.2, pickOf(FLOWERS, r + i * 0.17));
   }
 }
-/** [a0, a1] with every door (plus `margin`) cut out, for a band along the foot of the wall. */
+/** [a0, a1] with every door (plus `margin`) and every recessed warehouse ground doorway/low opening cut out. */
 export function clearOfDoors(c: ExtraContext, a0: number, a1: number, margin = 0.04): Array<[number, number]> {
+  const cuts: Array<[number, number]> = doorSpans(c).map(d => [d.x - d.hw - margin, d.x + d.hw + margin]);
+  if (c.rowDress?.warehouseBays?.length && c.groundLevel) {
+    const ops = computeWarehouseOpenings({
+      edgeLen: c.f.len, base: c.base, top: c.top, groundLevel: true,
+      storeys: c.layout.storeys, groundM: c.layout.groundM, storeyM: c.layout.storeyM,
+      warehouseBays: c.rowDress.warehouseBays,
+    });
+    for (const op of ops) {
+      if (op.isGround && (op.kind === 'loading-arch' || op.kind === 'ground-portal' || op.kind === 'side-door' || op.z0 < c.base + 0.52)) {
+        const pad = op.kind === 'ground-portal' ? 0.14 : 0.08;
+        cuts.push([op.a0 - pad, op.a1 + pad]);
+      }
+    }
+  }
   let out: Array<[number, number]> = [[a0, a1]];
-  for (const d of doorSpans(c)) {
-    const l = d.x - d.hw - margin, r = d.x + d.hw + margin;
+  for (const [l, r] of cuts) {
     out = out.flatMap(([u, v]): Array<[number, number]> => r <= u || l >= v ? [[u, v]] : [...(l > u + 0.05 ? [[u, l] as [number, number]] : []), ...(r < v - 0.05 ? [[r, v] as [number, number]] : [])]);
   }
   return out;
@@ -668,8 +682,9 @@ function dressBuilding(contexts: readonly ExtraContext[], sink: ExtraSink, repla
   const rowWalls = ordered.filter(({ c }) => (c.rowDress || c.designMember || c.postwarKit) && isStreetWall(c)).length;
   // Stated joinery (row-sash, round 5) draws every upper window's frame and bars: its walls get that much more.
   const glazed = ordered.filter(({ c }) => c.rowDress?.glazing && isStreetWall(c)).length * EXTRA_BUDGET.rowGlazing;
-  // Stated 3D warehouse bays (row-warehouse-bay): each sub-front draws recessed 3D frames, mullions, sills, shutters and railings.
-  const warehouseBays = ordered.filter(({ c }) => c.rowDress?.warehouseBays?.length && isStreetWall(c)).reduce((n, { c }) => n + c.rowDress!.warehouseBays!.length, 0) * EXTRA_BUDGET.rowWarehouseBay;
+  // Stated 3D warehouse bays (row-warehouse-bay): scale budget by sub-fronts x sideBays so 7-bay warehouses (sideBays: 3)
+  // and 5-gable pands never overflow and roll back their 3D frames, arches, sills, shutters and railings.
+  const warehouseBays = ordered.filter(({ c }) => c.rowDress?.warehouseBays?.length && isStreetWall(c)).reduce((n, { c }) => n + c.rowDress!.warehouseBays!.reduce((m, w) => m + Math.max(1, w.sideBays ?? 1), 0), 0) * EXTRA_BUDGET.rowWarehouseBay;
   // A kinked front (Kinkerstraat 126-138: three street walls and a side street) spent the two-wall cap on its first walls,
   // and the gable axes' arch rings on its last wall never drew (round 4): the cap grows with the row walls past two.
   if (rowWalls) sink.budget = Math.max(sink.budget, Math.min(sink.tris.length + rowWalls * EXTRA_BUDGET.rowWall + glazed + warehouseBays, EXTRA_BUDGET.building + Math.max(2, rowWalls) * EXTRA_BUDGET.rowWall + glazed + warehouseBays));
@@ -749,7 +764,7 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
   if (sink.contact) { sink.contact.base = c.base; sink.contact.crown = false; }
   const street = isStreetWall(c), period = c.period ?? c.style, outer = sink.budget;
   const reserve = street || streetDressed.has(sink) ? 0 : EXTRA_BUDGET.streetReserve;
-  const remaining = Math.max(0, (street ? (c.rowDress || c.designMember || c.postwarKit ? EXTRA_BUDGET.rowWall + (c.rowDress?.glazing ? EXTRA_BUDGET.rowGlazing : 0) + (c.rowDress?.warehouseBays?.length ? c.rowDress.warehouseBays.length * EXTRA_BUDGET.rowWarehouseBay : 0) : EXTRA_BUDGET.wall) + (c.stoop ? EXTRA_BUDGET.stoopWall : 0) : EXTRA_BUDGET.sideWall) - state.spent);
+  const remaining = Math.max(0, (street ? (c.rowDress || c.designMember || c.postwarKit ? EXTRA_BUDGET.rowWall + (c.rowDress?.glazing ? EXTRA_BUDGET.rowGlazing : 0) + (c.rowDress?.warehouseBays?.length ? c.rowDress.warehouseBays.reduce((m, w) => m + Math.max(1, w.sideBays ?? 1), 0) * EXTRA_BUDGET.rowWarehouseBay : 0) : EXTRA_BUDGET.wall) + (c.stoop ? EXTRA_BUDGET.stoopWall : 0) : EXTRA_BUDGET.sideWall) - state.spent);
   sink.budget = Math.max(sink.tris.length, Math.min(outer - reserve, sink.tris.length + remaining));
   if (replay) sink.budget = Number.MAX_SAFE_INTEGER;
   const kept = (id: string) => !replay || replay.used.has(id);
