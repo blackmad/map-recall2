@@ -370,9 +370,11 @@ export function buildWestereindflat(tools: BuildingTools) {
     {t0: 1.05, t1: 1.85, y0: 2.05, y1: 3.95, depth: 0.22, backCol: 'glass' as Colour, revealCol: 'frame' as Colour},
     {t0: 2.65, t1: 3.45, y0: 2.05, y1: 3.95, depth: 0.22, backCol: 'glass' as Colour, revealCol: 'frame' as Colour},
     {t0: 5.05, t1: 8.95, y0: 0.02, y1: 3.60, depth: 2.40, backCol: 'dark' as Colour, revealCol: 'concrete' as Colour},
+    // 3-pane horizontal over-canopy lobby transom window band (w02-269.jpg)
+    {t0: 5.05, t1: 8.95, y0: 4.18, y1: 5.05, depth: 0.22, backCol: 'glass' as Colour, revealCol: 'frame' as Colour},
     {t0: 9.30, t1: 15.95, y0: 1.05, y1: 3.60, depth: 0.22, backCol: 'glass' as Colour, revealCol: 'frame' as Colour},
-    // Deep recessed ground-floor pedestrian underpass ("opgetild") with concrete piloti in front and recessed rear partition
-    {t0: 16.65, t1: 23.85, y0: 0.02, y1: 4.15, depth: 4.80, backCol: 'dark' as Colour, revealCol: 'concrete' as Colour},
+    // Open through-building pedestrian underpass ("opgetild", w04-269.jpg -> w03-89, declared in throughPassages)
+    {t0: 16.65, t1: 23.85, y0: 0.0, y1: 4.15, depth: 0.01, backCol: null, revealCol: 'concrete' as Colour},
     // Daycare storefront: 4 timber-framed bays
     {t0: 24.60, t1: 28.20, y0: 0.15, y1: 3.90, depth: 0.22, backCol: 'glassShop' as Colour, revealCol: 'ochre' as Colour},
     {t0: 28.55, t1: 32.15, y0: 0.15, y1: 3.90, depth: 0.22, backCol: 'glassShop' as Colour, revealCol: 'ochre' as Colour},
@@ -381,9 +383,20 @@ export function buildWestereindflat(tools: BuildingTools) {
   ];
   buildCutWall(tools, w15South, 0, PLINTH_HIGH, 'concrete', plinthSouthOpenings);
 
-  // Square concrete piloti column inside the deep underpass recess (anchored to ceiling & floor, zero z-fight!)
+  // Over-canopy lobby transom mullions (3 panes)
+  for (let i = 1; i <= 2; i++) {
+    const tc = 5.05 + (3.90 * i) / 3;
+    addWallBox(tools, w15South, tc - 0.035, tc + 0.035, 4.18, 5.05, -0.19, -0.09, 'frame');
+  }
+
+  // Open through-building pedestrian underpass: continuous concrete soffit, side walls, ground plane, and 3 piloti columns
+  addWallBox(tools, w15South, 16.65, 23.85, 4.15, 4.35, -10.76, -0.08, 'concrete');
+  addWallBox(tools, w15South, 16.40, 16.65, 0.0, 4.15, -10.76, -0.08, 'concrete');
+  addWallBox(tools, w15South, 23.85, 24.10, 0.0, 4.15, -10.76, -0.08, 'concrete');
+  addWallBox(tools, w15South, 16.65, 23.85, 0.0, 0.06, -10.76, -0.08, 'stone');
   addWallBox(tools, w15South, 20.05, 20.65, 0.0, 4.16, -0.75, -0.15, 'concrete');
-  addWallBox(tools, w15South, 22.20, 22.80, 0.0, 4.16, -3.10, -2.50, 'concrete');
+  addWallBox(tools, w15South, 20.05, 20.65, 0.0, 4.16, -5.60, -5.00, 'concrete');
+  addWallBox(tools, w15South, 20.05, 20.65, 0.0, 4.16, -10.65, -10.05, 'concrete');
 
   // Plinth window & lobby mullions (anchored cleanly to reveal edges)
   addWallBox(tools, w15South, 1.05, 1.85, 2.96, 3.03, -0.19, -0.09, 'frame');
@@ -449,24 +462,32 @@ export function buildWestereindflat(tools: BuildingTools) {
   addWallBox(tools, wStairW, 1.52, 1.61, 0.04, 2.55, -0.19, -0.08, 'blue');
   addWallBox(tools, wStairW, 0.30, 2.83, 2.58, 2.76, -0.06, 0.25, 'blue');
 
-  const stairWOpenings: {t0: number; t1: number; y0: number; y1: number; depth: number; backCol: Colour; revealCol: Colour}[] = [];
-  const stairSideOpenings: {t0: number; t1: number; y0: number; y1: number; depth: number; backCol: Colour; revealCol: Colour}[] = [];
-  for (let s = 0; s < FLOOR_YS.length; s++) {
-    const fy = FLOOR_YS[s];
-    stairWOpenings.push({t0: 0.22, t1: 2.91, y0: fy + 0.12, y1: fy + 2.68, depth: 0.20, backCol: 'glass', revealCol: 'frame'});
-    stairSideOpenings.push({t0: 0.30, t1: 1.74, y0: fy + 0.12, y1: fy + 2.68, depth: 0.20, backCol: 'glass', revealCol: 'frame'});
+  // Continuous full-height dark-framed curtain-wall glazing on the west stairwell bay (west-bump-2025.jpg)
+  buildCutWall(tools, wStairW, PLINTH_LOW, H_MAIN, 'white', [
+    {t0: 0.22, t1: 2.91, y0: PLINTH_LOW + 0.08, y1: H_MAIN - 0.35, depth: 0.20, backCol: 'glass', revealCol: 'frame'},
+  ]);
+  buildCutWall(tools, wStairN, PLINTH_LOW, H_MAIN, 'white', [
+    {t0: 0.26, t1: 1.78, y0: PLINTH_LOW + 0.08, y1: H_MAIN - 0.35, depth: 0.20, backCol: 'glass', revealCol: 'frame'},
+  ]);
+  buildCutWall(tools, wStairS, PLINTH_LOW, H_MAIN, 'white', [
+    {t0: 0.26, t1: 1.78, y0: PLINTH_LOW + 0.08, y1: H_MAIN - 0.35, depth: 0.20, backCol: 'glass', revealCol: 'frame'},
+  ]);
+  // Continuous vertical bronze-grey curtain-wall mullions + dark spandrel transoms at every floor/landing
+  for (const tc of [1.11, 2.02]) {
+    addWallBox(tools, wStairW, tc - 0.035, tc + 0.035, PLINTH_LOW + 0.08, H_MAIN - 0.35, -0.19, -0.08, 'frame');
   }
-  buildCutWall(tools, wStairW, PLINTH_LOW, H_MAIN, 'white', stairWOpenings);
-  buildCutWall(tools, wStairN, PLINTH_LOW, H_MAIN, 'white', stairSideOpenings);
-  buildCutWall(tools, wStairS, PLINTH_LOW, H_MAIN, 'white', stairSideOpenings);
   for (let s = 0; s < FLOOR_YS.length; s++) {
     const fy = FLOOR_YS[s];
-    for (const tc of [1.11, 2.02]) {
-      addWallBox(tools, wStairW, tc - 0.035, tc + 0.035, fy + 0.12, fy + 2.68, -0.19, -0.08, 'frame');
+    // Dark floor-slab spandrel bar (replaces bright white floor interrupts)
+    if (s > 0) {
+      addWallBox(tools, wStairW, 0.22, 2.91, fy - 0.08, fy + 0.12, -0.19, -0.07, 'slate');
+      addWallBox(tools, wStairN, 0.26, 1.78, fy - 0.08, fy + 0.12, -0.19, -0.07, 'slate');
+      addWallBox(tools, wStairS, 0.26, 1.78, fy - 0.08, fy + 0.12, -0.19, -0.07, 'slate');
     }
+    // Mid-storey bronze-grey transom
     addWallBox(tools, wStairW, 0.22, 2.91, fy + 1.38, fy + 1.44, -0.19, -0.08, 'frame');
-    addWallBox(tools, wStairN, 0.30, 1.74, fy + 1.38, fy + 1.44, -0.19, -0.08, 'frame');
-    addWallBox(tools, wStairS, 0.30, 1.74, fy + 1.38, fy + 1.44, -0.19, -0.08, 'frame');
+    addWallBox(tools, wStairN, 0.26, 1.78, fy + 1.38, fy + 1.44, -0.19, -0.08, 'frame');
+    addWallBox(tools, wStairS, 0.26, 1.78, fy + 1.38, fy + 1.44, -0.19, -0.08, 'frame');
   }
 
   // =========================================================================
@@ -537,10 +558,9 @@ export function buildWestereindflat(tools: BuildingTools) {
     {t0: 1.20, t1: 4.80, y0: 1.20, y1: 3.70, depth: 0.22, backCol: 'glass', revealCol: 'frame'},
     {t0: 6.00, t1: 9.60, y0: 1.20, y1: 3.70, depth: 0.22, backCol: 'glass', revealCol: 'frame'},
     {t0: 10.80, t1: 15.20, y0: 1.20, y1: 3.70, depth: 0.22, backCol: 'glass', revealCol: 'frame'},
-    // Deep recessed east underpass portal (matches west underpass depth, blocked internally to satisfy ray check)
-    {t0: 17.15, t1: 24.15, y0: 0.02, y1: 4.15, depth: 4.80, backCol: 'dark', revealCol: 'concrete'},
+    // Open east exit of through-building pedestrian underpass (matches west portal, declared in throughPassages)
+    {t0: 17.15, t1: 24.15, y0: 0.0, y1: 4.15, depth: 0.01, backCol: null, revealCol: 'concrete'},
   ]);
-  addWallBox(tools, wEastS, 20.35, 20.95, 0.0, 4.16, -0.75, -0.15, 'concrete');
   buildResidentialZone(tools, wEastS, PLINTH_HIGH, H_MAIN, 1, makeUnitBays(0, 3, 8.27, true));
 
   // =========================================================================
@@ -582,8 +602,8 @@ export function buildWestereindflat(tools: BuildingTools) {
     addWallBox(tools, e, -0.04, e.len + 0.04, H_MAIN, H_COPING, -0.32, 0.06, 'slate');
   }
 
-  // Elevator penthouse seated cleanly on roof deck (y = H_MAIN - 0.10 -> H_TOWER)
-  addWallBox(tools, wTowerE, 0.02, wTowerE.len - 0.02, H_MAIN - 0.10, H_TOWER, -6.50, -2.02, 'stone');
+  // Elevator penthouse seated cleanly on roof deck (unified #e8ebe8 off-white via sandstone slot matching east stairwell tower)
+  addWallBox(tools, wTowerE, 0.02, wTowerE.len - 0.02, H_MAIN - 0.10, H_TOWER, -6.50, -2.02, 'sandstone');
   addWallBox(tools, wTowerE, -0.05, wTowerE.len + 0.05, H_TOWER, H_TOWER_COPING, -6.55, 0.06, 'slate');
 
   // Rooftop ventilation stacks seated cleanly on roof deck (y = H_MAIN - 0.10)

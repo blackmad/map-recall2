@@ -10,9 +10,22 @@
   },
   "partyWallBearings": [],
   "partyWallNote": "Free-standing 10-storey modernist residential slab on BAG pand 0363100012141846 (Harry Koningsbergerstraat, Slotermeer, Rijksmonument 530911): zero abutting party walls (3DBAG b3_opp_scheidingsmuur = 0 m²). All perimeter walls face Harry Koningsbergerstraat (W), the north green strip (N), the south garden strip (S), or the east park/canal (E).",
+  "throughPassages": [
+    {
+      "axisBearing": 88.7,
+      "corridor": [
+        [-4.55, 0.85],
+        [-4.38, 8.20],
+        [6.55, 8.00],
+        [6.38, 0.65]
+      ],
+      "evidence": "Gemeente Amsterdam panorama recording_2025-10-02_08-33-49_00662 (2025-10-02, CC BY 4.0, w04-269.jpg) and Rijksmonument 530911 ('een deel van het gebouw op de begane grond opgetild'): open 7.2 m wide x 4.15 m high ground-floor pedestrian/cycle through-passage lifted on square blue-grey concrete pilotis linking Harry Koningsbergerstraat (west) straight through to the east park/canal footpath."
+    }
+  ],
   "surveyedSource": "BAG pand 0363100012141846 (CC0) and 3DBAG LoD2.2 shell heights (CC BY 4.0; Harry Koningsbergerstraat, Slotermeer, Westereindflat by Jan Rietveld and P.R. Bloemsma, 1956-1958, Rijksmonument 530911, Top 100 Nederlandse monumenten 1940-1958) in native east/south metres above 3DBAG ground -1.39 m NAP (scripts/landmarks/westereindflat-footprints.json). West, north, and south facades read from Gemeente Amsterdam panoramas (CC BY 4.0): recording_2025-10-02_08-33-49_00668 (w02-269 W central), recording_2025-10-02_08-33-49_00662 (w04-269 W south), recording_2025-10-02_08-33-49_00672 (w05-269 W north & glazed stair bay), recording_2025-10-02_08-33-49_00655 & TMX7316010203-002509_pano_0004_002093 (w06-179 S end), recording_2025-07-17_07-46-50_00271 (w07-359 N end). East walls (w01-89, w03-89, w08-89) have no panorama within 35 m and are marked inferred in scripts/landmarks/westereindflat-inventory.json, guided by distant leaf-off panorama TMX7316010203-002491_pano_0003_001098 (2022-03-29) and Rijksmonument 530911 description.",
   "materialOverrides": {
     "white": "#e8ebe8",
+    "sandstone": "#e8ebe8",
     "concrete": "#6c7b85",
     "frame": "#635d53",
     "glass": "#7c95a6",

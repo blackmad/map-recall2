@@ -298564,6 +298564,7 @@
     "partyWallNote": "Free-standing 10-storey modernist residential slab on BAG pand 0363100012141846 (Harry Koningsbergerstraat, Slotermeer, Rijksmonument 530911): zero abutting party walls (3DBAG b3_opp_scheidingsmuur = 0 m²). All perimeter walls face Harry Koningsbergerstraat (W), the north green strip (N), the south garden strip (S), or the east park/canal (E).",
     "materialOverrides": {
       "white": "#e8ebe8",
+      "sandstone": "#e8ebe8",
       "concrete": "#6c7b85",
       "frame": "#635d53",
       "glass": "#7c95a6",
