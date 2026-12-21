@@ -1,0 +1,11916 @@
+[
+{
+"id": 23544124,
+"hw": "primary",
+"name": "Ceintuurbaan Noord",
+"len": 304,
+"stack": 300.1,
+"bad": 300.1,
+"at": [
+52.309775,
+4.759118
+],
+"rec": [],
+"cells": [
+"-10_-7"
+]
+},
+{
+"id": 81971591,
+"hw": "primary_link",
+"name": "Ceintuurbaan Noord",
+"len": 241.8,
+"stack": 198.2,
+"bad": 198.2,
+"at": [
+52.30979,
+4.75908
+],
+"rec": [],
+"cells": [
+"-10_-7"
+]
+},
+{
+"id": 303149539,
+"hw": "trunk",
+"name": "Schiphol Boulevard",
+"len": 197.6,
+"stack": 197.6,
+"bad": 197.6,
+"at": [
+52.309322,
+4.756891
+],
+"rec": [],
+"cells": [
+"-10_-7"
+]
+},
+{
+"id": 181155171,
+"hw": "footway",
+"len": 327.9,
+"stack": 193.4,
+"bad": 193.4,
+"at": [
+52.315365,
+4.942599
+],
+"rec": [],
+"cells": [
+"2_-7"
+]
+},
+{
+"id": 374810596,
+"hw": "motorway_link",
+"len": 440.3,
+"stack": 184.5,
+"bad": 184.5,
+"at": [
+52.299678,
+4.939215
+],
+"rec": [],
+"cells": [
+"2_-8"
+]
+},
+{
+"id": 35582939,
+"hw": "cycleway",
+"name": "Zuiderzeeweg",
+"len": 391.2,
+"stack": 150.8,
+"bad": 150.8,
+"at": [
+52.365878,
+4.956473
+],
+"rec": [],
+"cells": [
+"3_-1"
+]
+},
+{
+"id": 130106320,
+"hw": "motorway",
+"name": "Westrandweg",
+"len": 1107.1,
+"stack": 148.4,
+"bad": 148.4,
+"at": [
+52.394736,
+4.840978
+],
+"rec": [],
+"cells": [
+"-5_2"
+]
+},
+{
+"id": 304661186,
+"hw": "cycleway",
+"name": "Zuiderzeeweg",
+"len": 395.6,
+"stack": 148.1,
+"bad": 148.1,
+"at": [
+52.365321,
+4.950808
+],
+"rec": [],
+"cells": [
+"3_-1"
+]
+},
+{
+"id": 140826822,
+"hw": "motorway",
+"name": "Westrandweg",
+"len": 1105.8,
+"stack": 143.9,
+"bad": 143.9,
+"at": [
+52.391885,
+4.833987
+],
+"rec": [],
+"cells": [
+"-5_2"
+]
+},
+{
+"id": 82690380,
+"hw": "primary",
+"name": "Retourbaan",
+"len": 191,
+"stack": 142.7,
+"bad": 142.7,
+"at": [
+52.308525,
+4.755236
+],
+"rec": [],
+"cells": [
+"-10_-7"
+]
+},
+{
+"id": 7050559,
+"hw": "motorway_link",
+"len": 196.7,
+"stack": 149.3,
+"bad": 139.1,
+"at": [
+52.28856,
+4.947045
+],
+"rec": [],
+"cells": [
+"3_-10"
+]
+},
+{
+"id": 33622553,
+"hw": "tertiary",
+"name": "Flierbosdreef",
+"len": 174.7,
+"stack": 136.5,
+"bad": 136.5,
+"at": [
+52.314696,
+4.956625
+],
+"rec": [],
+"cells": [
+"3_-7"
+]
+},
+{
+"id": 7050184,
+"hw": "motorway_link",
+"len": 158,
+"stack": 135.9,
+"bad": 135.9,
+"at": [
+52.295724,
+4.93897
+],
+"rec": [],
+"cells": [
+"2_-9"
+]
+},
+{
+"id": 105611166,
+"hw": "cycleway",
+"name": "Diemerpolderweg",
+"len": 298.2,
+"stack": 128.1,
+"bad": 128.1,
+"at": [
+52.332741,
+5.012132
+],
+"rec": [],
+"cells": [
+"7_-5"
+]
+},
+{
+"id": 374810608,
+"hw": "motorway",
+"len": 128.4,
+"stack": 124.3,
+"bad": 124.3,
+"at": [
+52.299237,
+4.937808
+],
+"rec": [],
+"cells": [
+"2_-8"
+]
+},
+{
+"id": 37614245,
+"hw": "service",
+"len": 168,
+"stack": 121.4,
+"bad": 121.4,
+"at": [
+52.31443,
+4.938244
+],
+"rec": [],
+"cells": [
+"2_-7"
+]
+},
+{
+"id": 7050509,
+"hw": "motorway_link",
+"len": 124.5,
+"stack": 118.5,
+"bad": 118.5,
+"at": [
+52.286044,
+4.94911
+],
+"rec": [],
+"cells": [
+"3_-10"
+]
+},
+{
+"id": 7050552,
+"hw": "motorway",
+"len": 124.2,
+"stack": 118.2,
+"bad": 118.2,
+"at": [
+52.285935,
+4.947469
+],
+"rec": [],
+"cells": [
+"3_-10"
+]
+},
+{
+"id": 23314638,
+"hw": "trunk",
+"name": "Ceintuurbaan Noord",
+"len": 118.2,
+"stack": 118.2,
+"bad": 118.2,
+"at": [
+52.308321,
+4.754484
+],
+"rec": [],
+"cells": [
+"-10_-7"
+]
+},
+{
+"id": 33622538,
+"hw": "tertiary",
+"name": "Flierbosdreef",
+"len": 173.8,
+"stack": 117.7,
+"bad": 117.7,
+"at": [
+52.315708,
+4.955518
+],
+"rec": [],
+"cells": [
+"3_-7"
+]
+},
+{
+"id": 9542182,
+"hw": "cycleway",
+"len": 283.7,
+"stack": 115.9,
+"bad": 115.9,
+"at": [
+52.331581,
+4.899877
+],
+"rec": [],
+"cells": [
+"-1_-5"
+]
+},
+{
+"id": 499557522,
+"hw": "motorway",
+"len": 122.1,
+"stack": 114,
+"bad": 114,
+"at": [
+52.298528,
+4.93655
+],
+"rec": [],
+"cells": [
+"2_-8"
+]
+},
+{
+"id": 422941639,
+"hw": "cycleway",
+"name": "Mariahoeveweg",
+"len": 121.3,
+"stack": 109.4,
+"bad": 109.4,
+"at": [
+52.32867,
+5.047121
+],
+"rec": [],
+"cells": [
+"9_-5"
+]
+},
+{
+"id": 954051632,
+"hw": "unclassified",
+"name": "Diemerpolderweg",
+"len": 263.5,
+"stack": 103.8,
+"bad": 103.8,
+"at": [
+52.332586,
+5.01231
+],
+"rec": [],
+"cells": [
+"7_-5"
+]
+},
+{
+"id": 37521038,
+"hw": "cycleway",
+"name": "Cornelis Lelylaan",
+"len": 101.9,
+"stack": 97.9,
+"bad": 97.9,
+"at": [
+52.357957,
+4.827968
+],
+"rec": [],
+"cells": [
+"-5_-2"
+]
+},
+{
+"id": 37521030,
+"hw": "cycleway",
+"name": "Cornelis Lelylaan",
+"len": 102,
+"stack": 94,
+"bad": 94,
+"at": [
+52.357668,
+4.826506
+],
+"rec": [],
+"cells": [
+"-5_-2"
+]
+},
+{
+"id": 270760758,
+"hw": "cycleway",
+"name": "Piet Heinkade",
+"len": 280.1,
+"stack": 92.3,
+"bad": 92.3,
+"at": [
+52.377887,
+4.908795
+],
+"rec": [],
+"cells": [
+"0_0"
+]
+},
+{
+"id": 1512886172,
+"hw": "footway",
+"len": 278.9,
+"stack": 92,
+"bad": 92,
+"at": [
+52.377746,
+4.910101
+],
+"rec": [],
+"cells": [
+"0_0"
+]
+},
+{
+"id": 7383443,
+"hw": "secondary",
+"name": "Cornelis Lelylaan",
+"len": 101.8,
+"stack": 91.9,
+"bad": 91.9,
+"at": [
+52.357707,
+4.826506
+],
+"rec": [],
+"cells": [
+"-5_-2"
+]
+},
+{
+"id": 7383476,
+"hw": "secondary",
+"name": "Cornelis Lelylaan",
+"len": 101.9,
+"stack": 91.9,
+"bad": 91.9,
+"at": [
+52.357918,
+4.827969
+],
+"rec": [],
+"cells": [
+"-5_-2"
+]
+},
+{
+"id": 608667873,
+"hw": "secondary",
+"name": "Mariahoeveweg",
+"len": 105.6,
+"stack": 91.7,
+"bad": 91.7,
+"at": [
+52.328642,
+5.046679
+],
+"rec": [],
+"cells": [
+"9_-5"
+]
+},
+{
+"id": 243556316,
+"hw": "motorway_link",
+"name": "Gaasperdammerweg",
+"len": 105.3,
+"stack": 90.7,
+"bad": 90.7,
+"at": [
+52.325648,
+5.007071
+],
+"rec": [],
+"cells": [
+"7_-5"
+]
+},
+{
+"id": 941900753,
+"hw": "motorway",
+"len": 242.4,
+"stack": 90.2,
+"bad": 90.2,
+"at": [
+52.332508,
+5.015907
+],
+"rec": [],
+"cells": [
+"7_-5"
+]
+},
+{
+"id": 130641961,
+"hw": "motorway",
+"name": "Ringweg-West",
+"len": 170.2,
+"stack": 86.1,
+"bad": 86.1,
+"at": [
+52.400186,
+4.848365
+],
+"rec": [],
+"cells": [
+"-4_3"
+]
+},
+{
+"id": 7392325,
+"hw": "tertiary",
+"name": "Retourbaan",
+"len": 121.8,
+"stack": 80.8,
+"bad": 80.8,
+"at": [
+52.308145,
+4.754541
+],
+"rec": [],
+"cells": [
+"-10_-7"
+]
+},
+{
+"id": 7370980,
+"hw": "primary",
+"name": "Piet Heinkade",
+"len": 283.2,
+"stack": 80.4,
+"bad": 80.4,
+"at": [
+52.377448,
+4.911998
+],
+"rec": [],
+"cells": [
+"0_0"
+]
+},
+{
+"id": 1039611534,
+"hw": "footway",
+"len": 90.3,
+"stack": 80.3,
+"bad": 80.3,
+"at": [
+52.295638,
+4.957508
+],
+"rec": [],
+"cells": [
+"3_-9"
+]
+},
+{
+"id": 221381760,
+"hw": "motorway",
+"name": "Ringweg-West",
+"len": 164.8,
+"stack": 78.4,
+"bad": 78.4,
+"at": [
+52.401257,
+4.849395
+],
+"rec": [],
+"cells": [
+"-4_3"
+]
+},
+{
+"id": 194902945,
+"hw": "primary",
+"name": "Piet Heinkade",
+"len": 285.6,
+"stack": 78,
+"bad": 78,
+"at": [
+52.377573,
+4.909744
+],
+"rec": [],
+"cells": [
+"0_0"
+]
+},
+{
+"id": 1221605945,
+"hw": "primary",
+"name": "Nieuwe Leeuwarderweg",
+"len": 111.8,
+"stack": 77.9,
+"bad": 77.9,
+"at": [
+52.401241,
+4.931728
+],
+"rec": [],
+"cells": [
+"2_3"
+]
+},
+{
+"id": 1224503577,
+"hw": "secondary",
+"name": "Zuiderzeeweg",
+"len": 351.5,
+"stack": 77.3,
+"bad": 77.3,
+"at": [
+52.376201,
+4.963919
+],
+"rec": [],
+"cells": [
+"4_0"
+]
+},
+{
+"id": 253038041,
+"hw": "secondary",
+"name": "Mariahoeveweg",
+"len": 86.9,
+"stack": 72.8,
+"bad": 72.8,
+"at": [
+52.328005,
+5.0457
+],
+"rec": [],
+"cells": [
+"9_-5"
+]
+},
+{
+"id": 941900754,
+"hw": "motorway",
+"len": 90.9,
+"stack": 72.7,
+"bad": 72.7,
+"at": [
+52.332339,
+5.015871
+],
+"rec": [],
+"cells": [
+"7_-5"
+]
+},
+{
+"id": 7039681,
+"hw": "motorway",
+"len": 214.4,
+"stack": 72.1,
+"bad": 72.1,
+"at": [
+52.332303,
+5.012627
+],
+"rec": [],
+"cells": [
+"7_-5"
+]
+},
+{
+"id": 1224503627,
+"hw": "cycleway",
+"name": "Zuiderzeeweg",
+"len": 236,
+"stack": 72,
+"bad": 72,
+"at": [
+52.376853,
+4.964658
+],
+"rec": [],
+"cells": [
+"4_0"
+]
+},
+{
+"id": 397367734,
+"hw": "motorway_link",
+"name": "Nieuwe Haagseweg",
+"len": 73.1,
+"stack": 71.2,
+"bad": 71.2,
+"at": [
+52.338288,
+4.841343
+],
+"rec": [],
+"cells": [
+"-4_-4"
+]
+},
+{
+"id": 604727424,
+"hw": "cycleway",
+"len": 72.3,
+"stack": 70.3,
+"bad": 70.3,
+"at": [
+52.407773,
+4.939306
+],
+"rec": [
+"auto-nieuwe-leeuwarderweg-2658-4141"
+],
+"cells": [
+"2_4"
+]
+},
+{
+"id": 201204378,
+"hw": "motorway",
+"len": 228.5,
+"stack": 70.2,
+"bad": 70.2,
+"at": [
+52.332427,
+5.015779
+],
+"rec": [],
+"cells": [
+"7_-5"
+]
+},
+{
+"id": 7042467,
+"hw": "primary",
+"name": "Nieuwe Leeuwarderweg",
+"len": 71.7,
+"stack": 69.7,
+"bad": 69.7,
+"at": [
+52.407739,
+4.939422
+],
+"rec": [
+"auto-nieuwe-leeuwarderweg-2658-4141"
+],
+"cells": [
+"2_4"
+]
+},
+{
+"id": 948498809,
+"hw": "motorway",
+"len": 77.6,
+"stack": 69.7,
+"bad": 69.7,
+"at": [
+52.332438,
+5.016834
+],
+"rec": [],
+"cells": [
+"7_-5"
+]
+},
+{
+"id": 7042476,
+"hw": "primary",
+"name": "Nieuwe Leeuwarderweg",
+"len": 72,
+"stack": 68,
+"bad": 68,
+"at": [
+52.407157,
+4.939081
+],
+"rec": [],
+"cells": [
+"2_4"
+]
+},
+{
+"id": 7051790,
+"hw": "primary",
+"name": "Burgemeester Stramanweg",
+"len": 71.6,
+"stack": 67.6,
+"bad": 67.6,
+"at": [
+52.308237,
+4.92722
+],
+"rec": [
+"auto-burgemeester-stramanweg-1884-6797"
+],
+"cells": [
+"1_-7"
+]
+},
+{
+"id": 27646379,
+"hw": "motorway",
+"name": "Nieuwe Haagseweg",
+"len": 67.4,
+"stack": 67.4,
+"bad": 67.4,
+"at": [
+52.338472,
+4.842057
+],
+"rec": [],
+"cells": [
+"-4_-4"
+]
+},
+{
+"id": 49065734,
+"hw": "busway",
+"name": "Burgemeester Stramanweg",
+"len": 72,
+"stack": 66,
+"bad": 66,
+"at": [
+52.308178,
+4.927328
+],
+"rec": [
+"auto-burgemeester-stramanweg-1884-6797"
+],
+"cells": [
+"1_-7"
+]
+},
+{
+"id": 9418902,
+"hw": "cycleway",
+"len": 69.3,
+"stack": 65.4,
+"bad": 65.4,
+"at": [
+52.308119,
+4.927388
+],
+"rec": [
+"auto-burgemeester-stramanweg-1884-6797"
+],
+"cells": [
+"1_-7"
+]
+},
+{
+"id": 160122963,
+"hw": "cycleway",
+"len": 107.1,
+"stack": 64.8,
+"bad": 64.8,
+"at": [
+52.346981,
+4.782514
+],
+"rec": [],
+"cells": [
+"-8_-3"
+]
+},
+{
+"id": 48595717,
+"hw": "motorway",
+"name": "Westrandweg",
+"len": 67.5,
+"stack": 63.4,
+"bad": 63.4,
+"at": [
+52.393151,
+4.778792
+],
+"rec": [],
+"cells": [
+"-9_2"
+]
+},
+{
+"id": 7381724,
+"hw": "motorway",
+"name": "Nieuwe Haagseweg",
+"len": 78.3,
+"stack": 62.3,
+"bad": 62.3,
+"at": [
+52.337578,
+4.839475
+],
+"rec": [],
+"cells": [
+"-5_-4"
+]
+},
+{
+"id": 1093974657,
+"hw": "motorway",
+"name": "Westrandweg",
+"len": 289.3,
+"stack": 61.9,
+"bad": 61.9,
+"at": [
+52.39332,
+4.802182
+],
+"rec": [],
+"cells": [
+"-7_2"
+]
+},
+{
+"id": 140826821,
+"hw": "motorway",
+"name": "Westrandweg",
+"len": 230.9,
+"stack": 60.1,
+"bad": 60.1,
+"at": [
+52.393372,
+4.803044
+],
+"rec": [],
+"cells": [
+"-7_2"
+]
+},
+{
+"id": 7046931,
+"hw": "motorway",
+"name": "Ringweg-Oost",
+"len": 174,
+"stack": 59.2,
+"bad": 59.2,
+"at": [
+52.337402,
+4.94289
+],
+"rec": [],
+"cells": [
+"2_-4"
+]
+},
+{
+"id": 26532399,
+"hw": "motorway_link",
+"len": 64,
+"stack": 58.1,
+"bad": 58.1,
+"at": [
+52.328864,
+4.916854
+],
+"rec": [
+"auto-motorway-link-layer-1-1068-4517",
+"auto-motorway-link-layer-1-1109-4553"
+],
+"cells": [
+"1_-5"
+]
+},
+{
+"id": 374810843,
+"hw": "motorway",
+"len": 70,
+"stack": 58,
+"bad": 58,
+"at": [
+52.287705,
+4.945649
+],
+"rec": [],
+"cells": [
+"3_-10"
+]
+},
+{
+"id": 7051008,
+"hw": "trunk",
+"name": "Gooiseweg",
+"len": 57.9,
+"stack": 57.9,
+"bad": 57.9,
+"at": [
+52.318855,
+4.961432
+],
+"rec": [],
+"cells": [
+"4_-6"
+]
+},
+{
+"id": 7039693,
+"hw": "motorway",
+"len": 63.8,
+"stack": 57.8,
+"bad": 57.8,
+"at": [
+52.332515,
+5.016757
+],
+"rec": [],
+"cells": [
+"7_-5"
+]
+},
+{
+"id": 445110216,
+"hw": "motorway",
+"len": 63.3,
+"stack": 57.4,
+"bad": 57.4,
+"at": [
+52.331674,
+5.022409
+],
+"rec": [],
+"cells": [
+"8_-5"
+]
+},
+{
+"id": 139155948,
+"hw": "primary",
+"name": "Gooiseweg",
+"len": 74.9,
+"stack": 57.2,
+"bad": 57.2,
+"at": [
+52.346477,
+4.927757
+],
+"rec": [],
+"cells": [
+"1_-3"
+]
+},
+{
+"id": 7047732,
+"hw": "motorway",
+"len": 60.9,
+"stack": 57,
+"bad": 57,
+"at": [
+52.328721,
+4.916983
+],
+"rec": [],
+"cells": [
+"1_-5"
+]
+},
+{
+"id": 139155976,
+"hw": "trunk",
+"name": "Gooiseweg",
+"len": 75,
+"stack": 56.7,
+"bad": 56.7,
+"at": [
+52.346864,
+4.926942
+],
+"rec": [],
+"cells": [
+"1_-3"
+]
+},
+{
+"id": 7042879,
+"hw": "primary",
+"name": "Nieuwe Leeuwarderweg",
+"len": 117.8,
+"stack": 59.9,
+"bad": 55.9,
+"at": [
+52.401799,
+4.932427
+],
+"rec": [],
+"cells": [
+"2_3"
+]
+},
+{
+"id": 455563529,
+"hw": "motorway",
+"name": "Gaasperdammerweg",
+"len": 208.8,
+"stack": 64,
+"bad": 55.9,
+"at": [
+52.316703,
+4.995533
+],
+"rec": [],
+"cells": [
+"6_-6"
+]
+},
+{
+"id": 396599454,
+"hw": "primary",
+"name": "Ceintuurbaan Noord",
+"len": 55.9,
+"stack": 55.9,
+"bad": 55.9,
+"at": [
+52.308526,
+4.755235
+],
+"rec": [],
+"cells": [
+"-10_-7"
+]
+},
+{
+"id": 738357508,
+"hw": "busway",
+"len": 55.7,
+"stack": 55.7,
+"bad": 55.7,
+"at": [
+52.378551,
+4.903242
+],
+"rec": [],
+"cells": [
+"0_0"
+]
+},
+{
+"id": 7385243,
+"hw": "motorway",
+"len": 121.4,
+"stack": 55.7,
+"bad": 55.7,
+"at": [
+52.332394,
+4.802515
+],
+"rec": [
+"auto-nieuwe-haagseweg-6589-4119"
+],
+"cells": [
+"-7_-5"
+]
+},
+{
+"id": 75028138,
+"hw": "motorway_link",
+"len": 60.8,
+"stack": 54.7,
+"bad": 54.7,
+"at": [
+52.328258,
+4.912868
+],
+"rec": [
+"auto-ringweg-zuid-930-4607"
+],
+"cells": [
+"0_-5"
+]
+},
+{
+"id": 7047914,
+"hw": "motorway_link",
+"len": 58.6,
+"stack": 54.5,
+"bad": 54.5,
+"at": [
+52.328167,
+4.916605
+],
+"rec": [
+"auto-motorway-link-layer-1-1144-4617"
+],
+"cells": [
+"1_-5"
+]
+},
+{
+"id": 409282361,
+"hw": "motorway",
+"name": "Gaasperdammerweg",
+"len": 189.4,
+"stack": 66.4,
+"bad": 54.5,
+"at": [
+52.318011,
+4.997587
+],
+"rec": [],
+"cells": [
+"6_-6"
+]
+},
+{
+"id": 422941568,
+"hw": "motorway",
+"len": 60.1,
+"stack": 54,
+"bad": 54,
+"at": [
+52.331831,
+5.022703
+],
+"rec": [],
+"cells": [
+"8_-5"
+]
+},
+{
+"id": 374810618,
+"hw": "motorway_link",
+"name": "Gaasperdammerweg",
+"len": 66,
+"stack": 54,
+"bad": 54,
+"at": [
+52.300046,
+4.947193
+],
+"rec": [],
+"cells": [
+"3_-8"
+]
+},
+{
+"id": 9541248,
+"hw": "cycleway",
+"name": "Dijkzicht",
+"len": 89.5,
+"stack": 53.7,
+"bad": 53.7,
+"at": [
+52.324199,
+4.914562
+],
+"rec": [],
+"cells": [
+"0_-6"
+]
+},
+{
+"id": 7368925,
+"hw": "motorway_link",
+"len": 57.5,
+"stack": 53.6,
+"bad": 53.6,
+"at": [
+52.32935,
+4.913471
+],
+"rec": [
+"auto-motorway-link-layer-1-884-4488"
+],
+"cells": [
+"0_-5"
+]
+},
+{
+"id": 1464596791,
+"hw": "secondary",
+"name": "Karspeldreef",
+"len": 53,
+"stack": 53,
+"bad": 53,
+"at": [
+52.308376,
+4.956483
+],
+"rec": [],
+"cells": [
+"3_-7"
+]
+},
+{
+"id": 7051007,
+"hw": "trunk",
+"name": "Gooiseweg",
+"len": 53,
+"stack": 53,
+"bad": 53,
+"at": [
+52.318451,
+4.961934
+],
+"rec": [],
+"cells": [
+"4_-6"
+]
+},
+{
+"id": 7385180,
+"hw": "motorway",
+"name": "Nieuwe Haagseweg",
+"len": 85,
+"stack": 52.6,
+"bad": 52.6,
+"at": [
+52.338862,
+4.828519
+],
+"rec": [],
+"cells": [
+"-5_-4"
+]
+},
+{
+"id": 7388169,
+"hw": "cycleway",
+"len": 94.1,
+"stack": 52.4,
+"bad": 52.4,
+"at": [
+52.350617,
+4.766848
+],
+"rec": [],
+"cells": [
+"-10_-3"
+]
+},
+{
+"id": 1464596789,
+"hw": "secondary",
+"name": "Karspeldreef",
+"len": 52.4,
+"stack": 52.4,
+"bad": 52.4,
+"at": [
+52.308078,
+4.955898
+],
+"rec": [],
+"cells": [
+"3_-7"
+]
+},
+{
+"id": 7051767,
+"hw": "secondary",
+"name": "Burgemeester Stramanweg",
+"len": 54.3,
+"stack": 52.3,
+"bad": 52.3,
+"at": [
+52.313896,
+4.940316
+],
+"rec": [],
+"cells": [
+"2_-7"
+]
+},
+{
+"id": 7042880,
+"hw": "primary",
+"name": "Nieuwe Leeuwarderweg",
+"len": 52.3,
+"stack": 52.3,
+"bad": 52.3,
+"at": [
+52.402815,
+4.933072
+],
+"rec": [],
+"cells": [
+"2_3"
+]
+},
+{
+"id": 445110214,
+"hw": "motorway",
+"len": 58.2,
+"stack": 52.2,
+"bad": 52.2,
+"at": [
+52.331938,
+5.022194
+],
+"rec": [],
+"cells": [
+"8_-5"
+]
+},
+{
+"id": 7051762,
+"hw": "secondary",
+"name": "Burgemeester Stramanweg",
+"len": 54.1,
+"stack": 52.1,
+"bad": 52.1,
+"at": [
+52.313568,
+4.939748
+],
+"rec": [],
+"cells": [
+"2_-7"
+]
+},
+{
+"id": 7388236,
+"hw": "secondary",
+"name": "Amsterdamse Baan",
+"len": 108,
+"stack": 52,
+"bad": 52,
+"at": [
+52.350659,
+4.766742
+],
+"rec": [],
+"cells": [
+"-10_-3"
+]
+},
+{
+"id": 1268223854,
+"hw": "secondary",
+"name": "Nieuwe Utrechtseweg",
+"len": 176.1,
+"stack": 52,
+"bad": 52,
+"at": [
+52.339415,
+4.908608
+],
+"rec": [
+"a10-amstel-bridge-amsteldijk"
+],
+"cells": [
+"0_-4"
+]
+},
+{
+"id": 7374107,
+"hw": "motorway",
+"name": "Ringweg-Zuid",
+"len": 55.9,
+"stack": 51.9,
+"bad": 51.9,
+"at": [
+52.339575,
+4.877161
+],
+"rec": [],
+"cells": [
+"-2_-4"
+]
+},
+{
+"id": 219528218,
+"hw": "secondary",
+"name": "IJdoornlaan",
+"len": 83.8,
+"stack": 51.9,
+"bad": 51.9,
+"at": [
+52.399959,
+4.938662
+],
+"rec": [],
+"cells": [
+"2_3"
+]
+},
+{
+"id": 82951843,
+"hw": "primary_link",
+"len": 79.4,
+"stack": 51.8,
+"bad": 51.8,
+"at": [
+52.307227,
+4.760148
+],
+"rec": [],
+"cells": [
+"-10_-7"
+]
+},
+{
+"id": 741646135,
+"hw": "secondary",
+"name": "Jan van Galenstraat",
+"len": 51.6,
+"stack": 51.6,
+"bad": 51.6,
+"at": [
+52.372418,
+4.842518
+],
+"rec": [],
+"cells": [
+"-4_0"
+]
+},
+{
+"id": 7385168,
+"hw": "motorway",
+"name": "Nieuwe Haagseweg",
+"len": 85.3,
+"stack": 51.6,
+"bad": 51.6,
+"at": [
+52.338251,
+4.827376
+],
+"rec": [],
+"cells": [
+"-5_-4"
+]
+},
+{
+"id": 119440847,
+"hw": "cycleway",
+"len": 51,
+"stack": 51,
+"bad": 51,
+"at": [
+52.372512,
+4.842522
+],
+"rec": [],
+"cells": [
+"-4_0"
+]
+},
+{
+"id": 1268223857,
+"hw": "secondary",
+"name": "Nieuwe Utrechtseweg",
+"len": 176.2,
+"stack": 50.8,
+"bad": 50.8,
+"at": [
+52.338165,
+4.910168
+],
+"rec": [
+"a10-amstel-bridge-amsteldijk"
+],
+"cells": [
+"0_-4"
+]
+},
+{
+"id": 76257229,
+"hw": "motorway_link",
+"name": "Nieuwe Haagseweg",
+"len": 84.9,
+"stack": 52.6,
+"bad": 50.5,
+"at": [
+52.338975,
+4.828516
+],
+"rec": [],
+"cells": [
+"-5_-4"
+]
+},
+{
+"id": 1268223856,
+"hw": "cycleway",
+"name": "Nieuwe Utrechtseweg",
+"len": 176.3,
+"stack": 50.1,
+"bad": 50.1,
+"at": [
+52.338197,
+4.910247
+],
+"rec": [
+"a10-amstel-bridge-amsteldijk"
+],
+"cells": [
+"0_-4"
+]
+},
+{
+"id": 1268223855,
+"hw": "cycleway",
+"name": "Nieuwe Utrechtseweg",
+"len": 176.1,
+"stack": 50,
+"bad": 50,
+"at": [
+52.339391,
+4.908549
+],
+"rec": [
+"a10-amstel-bridge-amsteldijk"
+],
+"cells": [
+"0_-4"
+]
+},
+{
+"id": 7377783,
+"hw": "motorway_link",
+"name": "Ringweg-Noord",
+"len": 177.3,
+"stack": 49.7,
+"bad": 49.7,
+"at": [
+52.423622,
+4.877852
+],
+"rec": [
+"auto-ringweg-noord-1488-5922"
+],
+"cells": [
+"-2_5"
+]
+},
+{
+"id": 48595716,
+"hw": "motorway",
+"name": "Westrandweg",
+"len": 50.2,
+"stack": 48.2,
+"bad": 48.2,
+"at": [
+52.392895,
+4.777927
+],
+"rec": [],
+"cells": [
+"-9_2"
+]
+},
+{
+"id": 1068355416,
+"hw": "primary_link",
+"name": "Vertrekpassage",
+"len": 224.6,
+"stack": 47.7,
+"bad": 47.7,
+"at": [
+52.307494,
+4.761513
+],
+"rec": [],
+"cells": [
+"-10_-7"
+]
+},
+{
+"id": 243556319,
+"hw": "motorway",
+"len": 270.9,
+"stack": 47.6,
+"bad": 47.6,
+"at": [
+52.330174,
+5.014141
+],
+"rec": [],
+"cells": [
+"7_-5"
+]
+},
+{
+"id": 188034624,
+"hw": "cycleway",
+"name": "Amsterdamseweg",
+"len": 174.4,
+"stack": 47.6,
+"bad": 47.6,
+"at": [
+52.431152,
+4.719818
+],
+"rec": [],
+"cells": [
+"-13_6"
+]
+},
+{
+"id": 23498177,
+"hw": "cycleway",
+"len": 75.1,
+"stack": 57.3,
+"bad": 47.4,
+"at": [
+52.346523,
+4.927842
+],
+"rec": [],
+"cells": [
+"1_-3"
+]
+},
+{
+"id": 499557560,
+"hw": "motorway_link",
+"len": 51.1,
+"stack": 47.1,
+"bad": 47.1,
+"at": [
+52.316478,
+4.995495
+],
+"rec": [],
+"cells": [
+"6_-6"
+]
+},
+{
+"id": 23498472,
+"hw": "cycleway",
+"name": "Gooiseweg",
+"len": 74.9,
+"stack": 56.7,
+"bad": 46.6,
+"at": [
+52.346653,
+4.927095
+],
+"rec": [],
+"cells": [
+"1_-3"
+]
+},
+{
+"id": 243545182,
+"hw": "motorway",
+"len": 265,
+"stack": 46.3,
+"bad": 46.3,
+"at": [
+52.330024,
+5.014202
+],
+"rec": [],
+"cells": [
+"7_-5"
+]
+},
+{
+"id": 7382642,
+"hw": "motorway",
+"name": "Ringweg-West",
+"len": 72,
+"stack": 46,
+"bad": 46,
+"at": [
+52.369128,
+4.842269
+],
+"rec": [],
+"cells": [
+"-4_-1"
+]
+},
+{
+"id": 38245938,
+"hw": "motorway",
+"name": "Ringweg-West",
+"len": 72,
+"stack": 46,
+"bad": 46,
+"at": [
+52.369758,
+4.842036
+],
+"rec": [],
+"cells": [
+"-4_-1"
+]
+},
+{
+"id": 7043170,
+"hw": "primary",
+"name": "Nieuwe Leeuwarderweg",
+"len": 51.9,
+"stack": 45.9,
+"bad": 45.9,
+"at": [
+52.397147,
+4.926463
+],
+"rec": [
+"auto-subway-1787-3007"
+],
+"cells": [
+"1_3"
+]
+},
+{
+"id": 7043172,
+"hw": "primary",
+"name": "Nieuwe Leeuwarderweg",
+"len": 51.9,
+"stack": 45.9,
+"bad": 45.9,
+"at": [
+52.397616,
+4.926621
+],
+"rec": [
+"auto-subway-1787-3007"
+],
+"cells": [
+"1_3"
+]
+},
+{
+"id": 243545181,
+"hw": "motorway",
+"len": 277.7,
+"stack": 45.8,
+"bad": 45.8,
+"at": [
+52.331261,
+5.017506
+],
+"rec": [],
+"cells": [
+"7_-5"
+]
+},
+{
+"id": 259179435,
+"hw": "footway",
+"len": 173,
+"stack": 55.9,
+"bad": 45.8,
+"at": [
+52.377356,
+4.911217
+],
+"rec": [],
+"cells": [
+"0_0"
+]
+},
+{
+"id": 1245922252,
+"hw": "service",
+"len": 95.4,
+"stack": 45.7,
+"bad": 45.7,
+"at": [
+52.401624,
+4.795056
+],
+"rec": [],
+"cells": [
+"-8_3"
+]
+},
+{
+"id": 6609979,
+"hw": "primary",
+"len": 166.5,
+"stack": 45.5,
+"bad": 45.5,
+"at": [
+52.431104,
+4.719739
+],
+"rec": [],
+"cells": [
+"-13_6"
+]
+},
+{
+"id": 1486901196,
+"hw": "motorway_link",
+"len": 45.3,
+"stack": 45.3,
+"bad": 45.3,
+"at": [
+52.336724,
+4.940583
+],
+"rec": [],
+"cells": [
+"2_-4"
+]
+},
+{
+"id": 26142031,
+"hw": "footway",
+"len": 52.5,
+"stack": 44.5,
+"bad": 44.5,
+"at": [
+52.313774,
+4.935402
+],
+"rec": [],
+"cells": [
+"2_-7"
+]
+},
+{
+"id": 1549883470,
+"hw": "motorway",
+"name": "Ringweg-Zuid",
+"len": 48.2,
+"stack": 44.3,
+"bad": 44.3,
+"at": [
+52.338347,
+4.869925
+],
+"rec": [
+"auto-ringweg-zuid-2015-3497"
+],
+"cells": [
+"-3_-4"
+]
+},
+{
+"id": 7379200,
+"hw": "motorway",
+"name": "Ringweg-West",
+"len": 102.4,
+"stack": 44.2,
+"bad": 44.2,
+"at": [
+52.400091,
+4.848574
+],
+"rec": [],
+"cells": [
+"-4_3"
+]
+},
+{
+"id": 7041649,
+"hw": "secondary",
+"name": "IJdoornlaan",
+"len": 71.4,
+"stack": 43.7,
+"bad": 43.7,
+"at": [
+52.398507,
+4.947879
+],
+"rec": [],
+"cells": [
+"3_3"
+]
+},
+{
+"id": 1141513345,
+"hw": "secondary",
+"name": "IJdoornlaan",
+"len": 71.4,
+"stack": 43.7,
+"bad": 43.7,
+"at": [
+52.39871,
+4.946919
+],
+"rec": [],
+"cells": [
+"3_3"
+]
+},
+{
+"id": 39884823,
+"hw": "cycleway",
+"name": "Radioweg",
+"len": 71.4,
+"stack": 43.7,
+"bad": 43.7,
+"at": [
+52.344044,
+4.955093
+],
+"rec": [],
+"cells": [
+"3_-3"
+]
+},
+{
+"id": 7050583,
+"hw": "motorway_link",
+"name": "Gaasperdammerweg",
+"len": 45.6,
+"stack": 43.6,
+"bad": 43.6,
+"at": [
+52.299363,
+4.947003
+],
+"rec": [],
+"cells": [
+"3_-8"
+]
+},
+{
+"id": 312969436,
+"hw": "busway",
+"name": "De Ruijterkade",
+"len": 45.9,
+"stack": 43.5,
+"bad": 43.5,
+"at": [
+52.380151,
+4.899112
+],
+"rec": [],
+"cells": [
+"-1_1"
+]
+},
+{
+"id": 139347139,
+"hw": "motorway",
+"len": 45.1,
+"stack": 43.1,
+"bad": 43.1,
+"at": [
+52.328484,
+4.916313
+],
+"rec": [],
+"cells": [
+"1_-5"
+]
+},
+{
+"id": 33912477,
+"hw": "motorway_link",
+"len": 95.4,
+"stack": 42.9,
+"bad": 42.9,
+"at": [
+52.336833,
+4.939205
+],
+"rec": [],
+"cells": [
+"2_-4"
+]
+},
+{
+"id": 173176072,
+"hw": "motorway_link",
+"name": "Ringweg-Noord",
+"len": 108,
+"stack": 42.2,
+"bad": 42.2,
+"at": [
+52.425502,
+4.876604
+],
+"rec": [
+"auto-ringweg-noord-1629-6161"
+],
+"cells": [
+"-2_6"
+]
+},
+{
+"id": 491590645,
+"hw": "motorway",
+"name": "Ringweg-West",
+"len": 70.3,
+"stack": 42.2,
+"bad": 42.2,
+"at": [
+52.400815,
+4.849464
+],
+"rec": [],
+"cells": [
+"-4_3"
+]
+},
+{
+"id": 738357506,
+"hw": "busway",
+"name": "De Ruijterkade",
+"len": 43.9,
+"stack": 41.9,
+"bad": 41.9,
+"at": [
+52.378743,
+4.903433
+],
+"rec": [],
+"cells": [
+"0_0"
+]
+},
+{
+"id": 1486901198,
+"hw": "motorway",
+"name": "Ringweg-Oost",
+"len": 70.5,
+"stack": 41.9,
+"bad": 41.9,
+"at": [
+52.3365,
+4.940483
+],
+"rec": [],
+"cells": [
+"2_-4"
+]
+},
+{
+"id": 422943364,
+"hw": "cycleway",
+"name": "Diemerbospad",
+"len": 158.5,
+"stack": 41.9,
+"bad": 41.9,
+"at": [
+52.31656,
+4.995987
+],
+"rec": [],
+"cells": [
+"6_-6"
+]
+},
+{
+"id": 374810616,
+"hw": "motorway",
+"name": "Gaasperdammerweg",
+"len": 45.7,
+"stack": 41.7,
+"bad": 41.7,
+"at": [
+52.299865,
+4.947215
+],
+"rec": [],
+"cells": [
+"3_-8"
+]
+},
+{
+"id": 485815528,
+"hw": "motorway",
+"name": "Gaasperdammerweg",
+"len": 45.7,
+"stack": 41.7,
+"bad": 41.7,
+"at": [
+52.299596,
+4.94679
+],
+"rec": [],
+"cells": [
+"3_-8"
+]
+},
+{
+"id": 852158263,
+"hw": "motorway",
+"name": "Gaasperdammerweg",
+"len": 45.7,
+"stack": 41.7,
+"bad": 41.7,
+"at": [
+52.299494,
+4.94685
+],
+"rec": [],
+"cells": [
+"3_-8"
+]
+},
+{
+"id": 143163511,
+"hw": "busway",
+"name": "De Ruijterkade",
+"len": 44.2,
+"stack": 40.8,
+"bad": 40.8,
+"at": [
+52.380461,
+4.898798
+],
+"rec": [],
+"cells": [
+"-1_1"
+]
+},
+{
+"id": 1136499565,
+"hw": "secondary",
+"name": "IJdoornlaan",
+"len": 72.9,
+"stack": 40.5,
+"bad": 40.5,
+"at": [
+52.400291,
+4.937611
+],
+"rec": [],
+"cells": [
+"2_3"
+]
+},
+{
+"id": 11543930,
+"hw": "cycleway",
+"name": "Nieuwe Hemweg",
+"len": 41.4,
+"stack": 39.4,
+"bad": 39.4,
+"at": [
+52.392795,
+4.865495
+],
+"rec": [],
+"cells": [
+"-3_2"
+]
+},
+{
+"id": 7378611,
+"hw": "secondary",
+"name": "Nieuwe Hemweg",
+"len": 41.2,
+"stack": 39.3,
+"bad": 39.3,
+"at": [
+52.393005,
+4.86494
+],
+"rec": [],
+"cells": [
+"-3_2"
+]
+},
+{
+"id": 31738550,
+"hw": "footway",
+"len": 66.9,
+"stack": 38.5,
+"bad": 38.5,
+"at": [
+52.367353,
+4.808943
+],
+"rec": [
+"auto-footway-layer-1-6187-297"
+],
+"cells": [
+"-7_-1"
+]
+},
+{
+"id": 1161226565,
+"hw": "secondary",
+"name": "Mariahoeveweg",
+"len": 44.2,
+"stack": 38.2,
+"bad": 38.2,
+"at": [
+52.328501,
+5.046653
+],
+"rec": [],
+"cells": [
+"9_-5"
+]
+},
+{
+"id": 1235069469,
+"hw": "secondary",
+"name": "Zuiderzeeweg",
+"len": 47.7,
+"stack": 37.8,
+"bad": 37.8,
+"at": [
+52.390112,
+4.967077
+],
+"rec": [
+"auto-zuiderzeeweg-4534-2213"
+],
+"cells": [
+"4_2"
+]
+},
+{
+"id": 7039604,
+"hw": "unclassified",
+"name": "Maxisweg",
+"len": 43.2,
+"stack": 37.3,
+"bad": 37.3,
+"at": [
+52.332629,
+5.016127
+],
+"rec": [],
+"cells": [
+"7_-5"
+]
+},
+{
+"id": 194361057,
+"hw": "tertiary",
+"name": "Bijlmerdreef",
+"len": 37.1,
+"stack": 37.1,
+"bad": 37.1,
+"at": [
+52.314722,
+4.950633
+],
+"rec": [],
+"cells": [
+"3_-7"
+]
+},
+{
+"id": 1486901197,
+"hw": "motorway",
+"name": "Ringweg-Oost",
+"len": 37.1,
+"stack": 37.1,
+"bad": 37.1,
+"at": [
+52.336722,
+4.940585
+],
+"rec": [],
+"cells": [
+"2_-4"
+]
+},
+{
+"id": 33622252,
+"hw": "tertiary",
+"name": "Bijlmerdreef",
+"len": 37,
+"stack": 37,
+"bad": 37,
+"at": [
+52.314949,
+4.951018
+],
+"rec": [],
+"cells": [
+"3_-7"
+]
+},
+{
+"id": 1464222310,
+"hw": "footway",
+"len": 36.7,
+"stack": 36.7,
+"bad": 36.7,
+"at": [
+52.314824,
+4.950539
+],
+"rec": [],
+"cells": [
+"3_-7"
+]
+},
+{
+"id": 1464227642,
+"hw": "footway",
+"len": 36.5,
+"stack": 36.5,
+"bad": 36.5,
+"at": [
+52.314838,
+4.951107
+],
+"rec": [],
+"cells": [
+"3_-7"
+]
+},
+{
+"id": 396599463,
+"hw": "primary",
+"name": "Ceintuurbaan Zuid",
+"len": 138.7,
+"stack": 36.2,
+"bad": 36.2,
+"at": [
+52.307634,
+4.761751
+],
+"rec": [],
+"cells": [
+"-10_-7"
+]
+},
+{
+"id": 67498391,
+"hw": "busway",
+"name": "De Ruijterkade",
+"len": 47.8,
+"stack": 35.9,
+"bad": 35.9,
+"at": [
+52.380506,
+4.898616
+],
+"rec": [],
+"cells": [
+"-1_1"
+]
+},
+{
+"id": 26956744,
+"hw": "tertiary",
+"name": "Strawinskylaan",
+"len": 35.3,
+"stack": 35.3,
+"bad": 35.3,
+"at": [
+52.340732,
+4.872975
+],
+"rec": [],
+"cells": [
+"-2_-4"
+]
+},
+{
+"id": 552667131,
+"hw": "residential",
+"name": "Westbroekstraat",
+"len": 49.1,
+"stack": 35.3,
+"bad": 35.3,
+"at": [
+52.296183,
+4.987659
+],
+"rec": [],
+"cells": [
+"5_-9"
+]
+},
+{
+"id": 11543937,
+"hw": "cycleway",
+"len": 39,
+"stack": 35.1,
+"bad": 35.1,
+"at": [
+52.39284,
+4.864124
+],
+"rec": [],
+"cells": [
+"-3_2"
+]
+},
+{
+"id": 852430565,
+"hw": "cycleway",
+"name": "Nieuwe Hemweg",
+"len": 40.8,
+"stack": 35,
+"bad": 35,
+"at": [
+52.392982,
+4.864827
+],
+"rec": [],
+"cells": [
+"-3_2"
+]
+},
+{
+"id": 499557559,
+"hw": "motorway",
+"name": "Gaasperdammerweg",
+"len": 41,
+"stack": 34.8,
+"bad": 34.8,
+"at": [
+52.316606,
+4.995529
+],
+"rec": [],
+"cells": [
+"6_-6"
+]
+},
+{
+"id": 7044791,
+"hw": "motorway_link",
+"len": 36.7,
+"stack": 34.3,
+"bad": 34.3,
+"at": [
+52.335974,
+4.942088
+],
+"rec": [],
+"cells": [
+"2_-4"
+]
+},
+{
+"id": 1435741735,
+"hw": "tertiary",
+"name": "Groesbeekdreef",
+"len": 72,
+"stack": 34,
+"bad": 34,
+"at": [
+52.319231,
+4.97005
+],
+"rec": [],
+"cells": [
+"4_-6"
+]
+},
+{
+"id": 7391727,
+"hw": "primary",
+"name": "Ceintuurbaan Zuid",
+"len": 33.8,
+"stack": 33.8,
+"bad": 33.8,
+"at": [
+52.307818,
+4.762226
+],
+"rec": [],
+"cells": [
+"-10_-7"
+]
+},
+{
+"id": 1435741732,
+"hw": "tertiary",
+"name": "Groesbeekdreef",
+"len": 72,
+"stack": 33.7,
+"bad": 33.7,
+"at": [
+52.3187,
+4.970617
+],
+"rec": [],
+"cells": [
+"4_-6"
+]
+},
+{
+"id": 75919474,
+"hw": "motorway_link",
+"len": 59.3,
+"stack": 33.6,
+"bad": 33.6,
+"at": [
+52.369739,
+4.8418
+],
+"rec": [],
+"cells": [
+"-4_-1"
+]
+},
+{
+"id": 604753332,
+"hw": "service",
+"len": 46.4,
+"stack": 44.6,
+"bad": 32.5,
+"at": [
+52.389534,
+4.919388
+],
+"rec": [],
+"cells": [
+"1_2"
+]
+},
+{
+"id": 1512307813,
+"hw": "pedestrian",
+"name": "Oosterdokskade",
+"len": 32.4,
+"stack": 32.4,
+"bad": 32.4,
+"at": [
+52.375837,
+4.910671
+],
+"rec": [],
+"cells": [
+"0_0"
+]
+},
+{
+"id": 447984470,
+"hw": "service",
+"len": 32.3,
+"stack": 32.3,
+"bad": 32.3,
+"at": [
+52.340996,
+4.872288
+],
+"rec": [],
+"cells": [
+"-2_-4"
+]
+},
+{
+"id": 7044782,
+"hw": "motorway",
+"name": "Ringweg-Oost",
+"len": 58.1,
+"stack": 32.2,
+"bad": 32.2,
+"at": [
+52.337223,
+4.942881
+],
+"rec": [],
+"cells": [
+"2_-4"
+]
+},
+{
+"id": 682669314,
+"hw": "primary",
+"name": "Vertrekpassage",
+"len": 51.8,
+"stack": 32,
+"bad": 32,
+"at": [
+52.307979,
+4.76265
+],
+"rec": [],
+"cells": [
+"-10_-7"
+]
+},
+{
+"id": 1270149112,
+"hw": "motorway_link",
+"len": 59.6,
+"stack": 31.8,
+"bad": 31.8,
+"at": [
+52.369242,
+4.842499
+],
+"rec": [],
+"cells": [
+"-4_-1"
+]
+},
+{
+"id": 1013308419,
+"hw": "cycleway",
+"name": "Nieuwe Hemweg",
+"len": 33.8,
+"stack": 31.8,
+"bad": 31.8,
+"at": [
+52.397928,
+4.855473
+],
+"rec": [],
+"cells": [
+"-4_3"
+]
+},
+{
+"id": 1485097482,
+"hw": "motorway",
+"name": "Ringweg-Zuid",
+"len": 33.7,
+"stack": 31.7,
+"bad": 31.7,
+"at": [
+52.328469,
+4.91324
+],
+"rec": [
+"auto-ringweg-zuid-930-4607"
+],
+"cells": [
+"0_-5"
+]
+},
+{
+"id": 686644154,
+"hw": "service",
+"len": 35.4,
+"stack": 31.5,
+"bad": 31.5,
+"at": [
+52.313527,
+4.939782
+],
+"rec": [],
+"cells": [
+"2_-7"
+]
+},
+{
+"id": 447984472,
+"hw": "footway",
+"len": 35.3,
+"stack": 31.3,
+"bad": 31.3,
+"at": [
+52.340689,
+4.872981
+],
+"rec": [],
+"cells": [
+"-2_-4"
+]
+},
+{
+"id": 673956733,
+"hw": "tertiary",
+"name": "Strawinskylaan",
+"len": 35.2,
+"stack": 31.3,
+"bad": 31.3,
+"at": [
+52.340882,
+4.873452
+],
+"rec": [],
+"cells": [
+"-2_-4"
+]
+},
+{
+"id": 1235069468,
+"hw": "secondary",
+"name": "Zuiderzeeweg",
+"len": 35,
+"stack": 30.8,
+"bad": 30.8,
+"at": [
+52.389971,
+4.966881
+],
+"rec": [
+"auto-zuiderzeeweg-4534-2213"
+],
+"cells": [
+"4_2"
+]
+},
+{
+"id": 7046918,
+"hw": "motorway_link",
+"len": 62.3,
+"stack": 30.4,
+"bad": 30.4,
+"at": [
+52.337508,
+4.938895
+],
+"rec": [],
+"cells": [
+"2_-4"
+]
+},
+{
+"id": 377049685,
+"hw": "cycleway",
+"name": "Kadoelenbrug",
+"len": 108.7,
+"stack": 30.2,
+"bad": 30.2,
+"at": [
+52.408989,
+4.907811
+],
+"rec": [],
+"cells": [
+"0_4"
+]
+},
+{
+"id": 1043649222,
+"hw": "cycleway",
+"name": "Amstelstroomlaan",
+"len": 92.6,
+"stack": 30.2,
+"bad": 30.2,
+"at": [
+52.336409,
+4.914687
+],
+"rec": [],
+"cells": [
+"0_-4"
+]
+},
+{
+"id": 1043649220,
+"hw": "tertiary",
+"name": "Amstelstroomlaan",
+"len": 92.4,
+"stack": 30.1,
+"bad": 30.1,
+"at": [
+52.336375,
+4.914708
+],
+"rec": [],
+"cells": [
+"0_-4"
+]
+},
+{
+"id": 7382926,
+"hw": "secondary",
+"name": "Cornelis Lelylaan",
+"len": 29.9,
+"stack": 29.9,
+"bad": 29.9,
+"at": [
+52.357866,
+4.84044
+],
+"rec": [
+"delflandlaan-under-cornelis-lelylaan"
+],
+"cells": [
+"-5_-2"
+]
+},
+{
+"id": 127556173,
+"hw": "footway",
+"len": 145.5,
+"stack": 29.9,
+"bad": 29.9,
+"at": [
+52.302837,
+5.020307
+],
+"rec": [],
+"cells": [
+"8_-8"
+]
+},
+{
+"id": 185356811,
+"hw": "footway",
+"len": 35.5,
+"stack": 29.8,
+"bad": 29.8,
+"at": [
+52.340944,
+4.873445
+],
+"rec": [],
+"cells": [
+"-2_-4"
+]
+},
+{
+"id": 7382935,
+"hw": "secondary",
+"name": "Cornelis Lelylaan",
+"len": 29.8,
+"stack": 29.8,
+"bad": 29.8,
+"at": [
+52.35805,
+4.840845
+],
+"rec": [
+"delflandlaan-under-cornelis-lelylaan"
+],
+"cells": [
+"-5_-2"
+]
+},
+{
+"id": 7368889,
+"hw": "motorway",
+"name": "Ringweg-Zuid",
+"len": 33.7,
+"stack": 29.7,
+"bad": 29.7,
+"at": [
+52.328337,
+4.912855
+],
+"rec": [
+"auto-ringweg-zuid-930-4607"
+],
+"cells": [
+"0_-5"
+]
+},
+{
+"id": 7377864,
+"hw": "motorway",
+"name": "Ringweg-Noord",
+"len": 33,
+"stack": 29.1,
+"bad": 29.1,
+"at": [
+52.425118,
+4.888361
+],
+"rec": [],
+"cells": [
+"-1_6"
+]
+},
+{
+"id": 7377861,
+"hw": "motorway",
+"name": "Ringweg-Noord",
+"len": 33,
+"stack": 28.9,
+"bad": 28.9,
+"at": [
+52.424983,
+4.888081
+],
+"rec": [],
+"cells": [
+"-1_6"
+]
+},
+{
+"id": 7376561,
+"hw": "motorway_link",
+"name": "Ringweg-Noord",
+"len": 32.8,
+"stack": 28.7,
+"bad": 28.7,
+"at": [
+52.424835,
+4.888221
+],
+"rec": [],
+"cells": [
+"-1_6"
+]
+},
+{
+"id": 7049588,
+"hw": "trunk",
+"name": "Gooiseweg",
+"len": 38.7,
+"stack": 28.5,
+"bad": 28.5,
+"at": [
+52.312214,
+4.967499
+],
+"rec": [],
+"cells": [
+"4_-7"
+]
+},
+{
+"id": 7049589,
+"hw": "trunk",
+"name": "Gooiseweg",
+"len": 38.7,
+"stack": 28.5,
+"bad": 28.5,
+"at": [
+52.312054,
+4.967773
+],
+"rec": [],
+"cells": [
+"4_-7"
+]
+},
+{
+"id": 75925534,
+"hw": "motorway_link",
+"name": "Ringweg-Noord",
+"len": 32.4,
+"stack": 28.4,
+"bad": 28.4,
+"at": [
+52.425258,
+4.888218
+],
+"rec": [],
+"cells": [
+"-1_6"
+]
+},
+{
+"id": 73849938,
+"hw": "secondary",
+"name": "Bijlmerdreef",
+"len": 60.9,
+"stack": 28.4,
+"bad": 28.4,
+"at": [
+52.317471,
+4.958364
+],
+"rec": [],
+"cells": [
+"3_-6"
+]
+},
+{
+"id": 404737835,
+"hw": "cycleway",
+"len": 38.4,
+"stack": 28.4,
+"bad": 28.4,
+"at": [
+52.388905,
+4.920036
+],
+"rec": [],
+"cells": [
+"1_2"
+]
+},
+{
+"id": 194345890,
+"hw": "secondary",
+"name": "Bijlmerdreef",
+"len": 60.4,
+"stack": 28.2,
+"bad": 28.2,
+"at": [
+52.317239,
+4.957988
+],
+"rec": [],
+"cells": [
+"3_-6"
+]
+},
+{
+"id": 1275368974,
+"hw": "primary",
+"name": "Nieuwe Leeuwarderweg",
+"len": 178.7,
+"stack": 28.1,
+"bad": 28.1,
+"at": [
+52.402444,
+4.932594
+],
+"rec": [],
+"cells": [
+"2_3"
+]
+},
+{
+"id": 377049650,
+"hw": "footway",
+"len": 90,
+"stack": 28,
+"bad": 28,
+"at": [
+52.405081,
+4.924514
+],
+"rec": [],
+"cells": [
+"1_3"
+]
+},
+{
+"id": 1512307808,
+"hw": "pedestrian",
+"name": "Oosterdoksdraaibrug",
+"len": 27.9,
+"stack": 27.9,
+"bad": 27.9,
+"at": [
+52.376361,
+4.911425
+],
+"rec": [],
+"cells": [
+"0_0"
+]
+},
+{
+"id": 1080012518,
+"hw": "cycleway",
+"name": "Radioweg",
+"len": 35.9,
+"stack": 27.9,
+"bad": 27.9,
+"at": [
+52.343854,
+4.955754
+],
+"rec": [],
+"cells": [
+"3_-3"
+]
+},
+{
+"id": 1043649217,
+"hw": "tertiary",
+"name": "Amstelstroomlaan",
+"len": 88.5,
+"stack": 27.5,
+"bad": 27.5,
+"at": [
+52.335999,
+4.913523
+],
+"rec": [],
+"cells": [
+"0_-4"
+]
+},
+{
+"id": 7044795,
+"hw": "motorway_link",
+"len": 29.3,
+"stack": 27.3,
+"bad": 27.3,
+"at": [
+52.336403,
+4.941027
+],
+"rec": [],
+"cells": [
+"2_-4"
+]
+},
+{
+"id": 1549626229,
+"hw": "secondary",
+"name": "Meerkerkdreef",
+"len": 26.7,
+"stack": 26.7,
+"bad": 26.7,
+"at": [
+52.299546,
+4.967331
+],
+"rec": [],
+"cells": [
+"4_-8"
+]
+},
+{
+"id": 7042444,
+"hw": "secondary",
+"name": "IJdoornlaan",
+"len": 89.5,
+"stack": 26.7,
+"bad": 26.7,
+"at": [
+52.404654,
+4.925641
+],
+"rec": [],
+"cells": [
+"1_3"
+]
+},
+{
+"id": 181175212,
+"hw": "tertiary",
+"name": "Foppingadreef",
+"len": 45,
+"stack": 26.6,
+"bad": 26.6,
+"at": [
+52.312861,
+4.949671
+],
+"rec": [
+"auto-foppingadreef-3378-6319"
+],
+"cells": [
+"3_-7"
+]
+},
+{
+"id": 1549626228,
+"hw": "secondary",
+"name": "Meerkerkdreef",
+"len": 26.6,
+"stack": 26.6,
+"bad": 26.6,
+"at": [
+52.299393,
+4.967628
+],
+"rec": [],
+"cells": [
+"4_-8"
+]
+},
+{
+"id": 9423506,
+"hw": "cycleway",
+"len": 88.9,
+"stack": 26.3,
+"bad": 26.3,
+"at": [
+52.404955,
+4.924496
+],
+"rec": [],
+"cells": [
+"1_3"
+]
+},
+{
+"id": 721631055,
+"hw": "secondary",
+"name": "IJburglaan",
+"len": 200.9,
+"stack": 26.1,
+"bad": 26.1,
+"at": [
+52.364437,
+4.978028
+],
+"rec": [],
+"cells": [
+"5_-1"
+]
+},
+{
+"id": 792949606,
+"hw": "motorway",
+"len": 149,
+"stack": 26.1,
+"bad": 26.1,
+"at": [
+52.332134,
+5.025315
+],
+"rec": [],
+"cells": [
+"8_-5"
+]
+},
+{
+"id": 181175119,
+"hw": "tertiary",
+"name": "Foppingadreef",
+"len": 46.5,
+"stack": 26,
+"bad": 26,
+"at": [
+52.313017,
+4.949385
+],
+"rec": [
+"auto-foppingadreef-3378-6319"
+],
+"cells": [
+"3_-7"
+]
+},
+{
+"id": 7384507,
+"hw": "secondary",
+"name": "Cornelis Lelylaan",
+"len": 25.6,
+"stack": 25.6,
+"bad": 25.6,
+"at": [
+52.357654,
+4.821209
+],
+"rec": [
+"auto-tram-5331-1356"
+],
+"cells": [
+"-6_-2"
+]
+},
+{
+"id": 7384510,
+"hw": "secondary",
+"name": "Cornelis Lelylaan",
+"len": 25.6,
+"stack": 25.6,
+"bad": 25.6,
+"at": [
+52.35784,
+4.821551
+],
+"rec": [
+"auto-tram-5331-1356"
+],
+"cells": [
+"-6_-2"
+]
+},
+{
+"id": 4869490,
+"hw": "cycleway",
+"name": "IJburglaan",
+"len": 201.2,
+"stack": 25.5,
+"bad": 25.5,
+"at": [
+52.364624,
+4.977837
+],
+"rec": [],
+"cells": [
+"5_-1"
+]
+},
+{
+"id": 37553054,
+"hw": "cycleway",
+"name": "Cornelis Lelylaan",
+"len": 25.5,
+"stack": 25.5,
+"bad": 25.5,
+"at": [
+52.357592,
+4.821212
+],
+"rec": [],
+"cells": [
+"-6_-2"
+]
+},
+{
+"id": 7368884,
+"hw": "motorway",
+"len": 27.2,
+"stack": 25.2,
+"bad": 25.2,
+"at": [
+52.328465,
+4.913612
+],
+"rec": [
+"auto-ringweg-zuid-930-4607"
+],
+"cells": [
+"0_-5"
+]
+},
+{
+"id": 1485097483,
+"hw": "motorway",
+"len": 27.1,
+"stack": 25.2,
+"bad": 25.2,
+"at": [
+52.328328,
+4.913291
+],
+"rec": [
+"auto-ringweg-zuid-930-4607"
+],
+"cells": [
+"0_-5"
+]
+},
+{
+"id": 742726892,
+"hw": "primary",
+"name": "Ceintuurbaan Zuid",
+"len": 25.2,
+"stack": 25.2,
+"bad": 25.2,
+"at": [
+52.307978,
+4.762651
+],
+"rec": [],
+"cells": [
+"-10_-7"
+]
+},
+{
+"id": 755504270,
+"hw": "footway",
+"name": "Zouthavenbrug",
+"len": 59.4,
+"stack": 25.1,
+"bad": 25.1,
+"at": [
+52.377502,
+4.913125
+],
+"rec": [],
+"cells": [
+"0_0"
+]
+},
+{
+"id": 802397668,
+"hw": "path",
+"len": 235.2,
+"stack": 25.1,
+"bad": 25.1,
+"at": [
+52.364442,
+4.977583
+],
+"rec": [],
+"cells": [
+"5_-1"
+]
+},
+{
+"id": 7040878,
+"hw": "motorway",
+"name": "Ringweg-Noord",
+"len": 30.8,
+"stack": 24.6,
+"bad": 24.6,
+"at": [
+52.380095,
+4.973223
+],
+"rec": [],
+"cells": [
+"4_1"
+]
+},
+{
+"id": 7044787,
+"hw": "motorway",
+"name": "Ringweg-Oost",
+"len": 91.6,
+"stack": 24.4,
+"bad": 24.4,
+"at": [
+52.336895,
+4.941681
+],
+"rec": [],
+"cells": [
+"2_-4"
+]
+},
+{
+"id": 157260384,
+"hw": "footway",
+"len": 80.7,
+"stack": 24.3,
+"bad": 24.3,
+"at": [
+52.341439,
+4.853543
+],
+"rec": [],
+"cells": [
+"-4_-4"
+]
+},
+{
+"id": 1043649223,
+"hw": "cycleway",
+"name": "Amstelstroomlaan",
+"len": 86.3,
+"stack": 24.1,
+"bad": 24.1,
+"at": [
+52.335968,
+4.913545
+],
+"rec": [],
+"cells": [
+"0_-4"
+]
+},
+{
+"id": 7385236,
+"hw": "unclassified",
+"name": "Oude Haagseweg",
+"len": 91.2,
+"stack": 24,
+"bad": 24,
+"at": [
+52.331395,
+4.806151
+],
+"rec": [],
+"cells": [
+"-7_-5"
+]
+},
+{
+"id": 7039979,
+"hw": "motorway",
+"name": "Ringweg-Oost",
+"len": 619.3,
+"stack": 24,
+"bad": 24,
+"at": [
+52.357793,
+4.966744
+],
+"rec": [],
+"cells": [
+"4_-2"
+]
+},
+{
+"id": 7045334,
+"hw": "motorway",
+"name": "Ringweg-Oost",
+"len": 627,
+"stack": 24,
+"bad": 24,
+"at": [
+52.355726,
+4.965851
+],
+"rec": [],
+"cells": [
+"4_-2"
+]
+},
+{
+"id": 174515538,
+"hw": "cycleway",
+"name": "Nesciobrug",
+"len": 256.9,
+"stack": 23.9,
+"bad": 23.9,
+"at": [
+52.35693,
+4.970543
+],
+"rec": [],
+"cells": [
+"4_-2"
+]
+},
+{
+"id": 7047777,
+"hw": "unclassified",
+"name": "De Heusweg",
+"len": 101.1,
+"stack": 23.8,
+"bad": 23.8,
+"at": [
+52.331642,
+4.916667
+],
+"rec": [],
+"cells": [
+"1_-5"
+]
+},
+{
+"id": 80938875,
+"hw": "tertiary",
+"name": "Johan van Hasseltweg",
+"len": 29.8,
+"stack": 23.7,
+"bad": 23.7,
+"at": [
+52.388898,
+4.920575
+],
+"rec": [],
+"cells": [
+"1_2"
+]
+},
+{
+"id": 31907394,
+"hw": "cycleway",
+"name": "Zuiderzeeweg",
+"len": 280.3,
+"stack": 29.5,
+"bad": 23.6,
+"at": [
+52.379463,
+4.968378
+],
+"rec": [],
+"cells": [
+"4_1"
+]
+},
+{
+"id": 689483249,
+"hw": "service",
+"len": 48.3,
+"stack": 23.6,
+"bad": 23.6,
+"at": [
+52.30581,
+5.039512
+],
+"rec": [],
+"cells": [
+"9_-8"
+]
+},
+{
+"id": 37521042,
+"hw": "cycleway",
+"name": "Cornelis Lelylaan",
+"len": 25.5,
+"stack": 23.5,
+"bad": 23.5,
+"at": [
+52.3579,
+4.821549
+],
+"rec": [],
+"cells": [
+"-6_-2"
+]
+},
+{
+"id": 1375424710,
+"hw": "trunk",
+"name": "Gooiseweg",
+"len": 25.3,
+"stack": 23.3,
+"bad": 23.3,
+"at": [
+52.325752,
+4.955201
+],
+"rec": [],
+"cells": [
+"3_-5"
+]
+},
+{
+"id": 7044788,
+"hw": "motorway_link",
+"len": 25,
+"stack": 23,
+"bad": 23,
+"at": [
+52.335809,
+4.941616
+],
+"rec": [],
+"cells": [
+"2_-4"
+]
+},
+{
+"id": 762535210,
+"hw": "secondary",
+"name": "Kamperfoelieweg",
+"len": 49,
+"stack": 34.7,
+"bad": 22.5,
+"at": [
+52.402602,
+4.911435
+],
+"rec": [],
+"cells": [
+"0_3"
+]
+},
+{
+"id": 140825833,
+"hw": "motorway",
+"name": "Westrandweg",
+"len": 194.8,
+"stack": 22.2,
+"bad": 22.2,
+"at": [
+52.368862,
+4.758306
+],
+"rec": [],
+"cells": [
+"-10_-1"
+]
+},
+{
+"id": 531438246,
+"hw": "cycleway",
+"len": 91.6,
+"stack": 21.9,
+"bad": 21.9,
+"at": [
+52.331427,
+4.806088
+],
+"rec": [],
+"cells": [
+"-7_-5"
+]
+},
+{
+"id": 37009942,
+"hw": "secondary",
+"name": "Kamperfoelieweg",
+"len": 49.5,
+"stack": 33.7,
+"bad": 21.8,
+"at": [
+52.402168,
+4.9113
+],
+"rec": [],
+"cells": [
+"0_3"
+]
+},
+{
+"id": 7040622,
+"hw": "secondary",
+"name": "Zuiderzeeweg",
+"len": 285.5,
+"stack": 25.6,
+"bad": 21.6,
+"at": [
+52.37951,
+4.968327
+],
+"rec": [],
+"cells": [
+"4_1"
+]
+},
+{
+"id": 759482587,
+"hw": "busway",
+"name": "Klaprozenweg",
+"len": 21.5,
+"stack": 21.5,
+"bad": 21.5,
+"at": [
+52.39183,
+4.913105
+],
+"rec": [],
+"cells": [
+"0_2"
+]
+},
+{
+"id": 760077479,
+"hw": "secondary",
+"name": "Johan van Hasseltweg",
+"len": 21.5,
+"stack": 21.5,
+"bad": 21.5,
+"at": [
+52.391833,
+4.913106
+],
+"rec": [],
+"cells": [
+"0_2"
+]
+},
+{
+"id": 7377811,
+"hw": "motorway",
+"name": "Ringweg-Noord",
+"len": 25.2,
+"stack": 21.3,
+"bad": 21.3,
+"at": [
+52.421463,
+4.87401
+],
+"rec": [],
+"cells": [
+"-2_5"
+]
+},
+{
+"id": 139155992,
+"hw": "trunk",
+"name": "Gooiseweg",
+"len": 25.1,
+"stack": 21.2,
+"bad": 21.2,
+"at": [
+52.339139,
+4.938162
+],
+"rec": [],
+"cells": [
+"2_-4"
+]
+},
+{
+"id": 31907396,
+"hw": "cycleway",
+"name": "Zuiderzeeweg",
+"len": 289.4,
+"stack": 25,
+"bad": 21.1,
+"at": [
+52.379793,
+4.968605
+],
+"rec": [],
+"cells": [
+"4_1"
+]
+},
+{
+"id": 109377788,
+"hw": "residential",
+"name": "Oudenrijnlaan",
+"len": 20.9,
+"stack": 20.9,
+"bad": 20.9,
+"at": [
+52.297622,
+4.961099
+],
+"rec": [],
+"cells": [
+"4_-9"
+]
+},
+{
+"id": 7377856,
+"hw": "motorway_link",
+"name": "Ringweg-Noord",
+"len": 37.2,
+"stack": 20.7,
+"bad": 20.7,
+"at": [
+52.42474,
+4.880004
+],
+"rec": [],
+"cells": [
+"-2_6"
+]
+},
+{
+"id": 38249620,
+"hw": "motorway_link",
+"len": 34.9,
+"stack": 20.6,
+"bad": 20.6,
+"at": [
+52.379505,
+4.844239
+],
+"rec": [],
+"cells": [
+"-4_1"
+]
+},
+{
+"id": 43281889,
+"hw": "cycleway",
+"len": 24.3,
+"stack": 20.6,
+"bad": 20.6,
+"at": [
+52.358656,
+4.904076
+],
+"rec": [],
+"cells": [
+"0_-2"
+]
+},
+{
+"id": 7379502,
+"hw": "motorway_link",
+"len": 28.5,
+"stack": 20.4,
+"bad": 20.4,
+"at": [
+52.379317,
+4.845039
+],
+"rec": [],
+"cells": [
+"-4_1"
+]
+},
+{
+"id": 1013180421,
+"hw": "footway",
+"len": 24.5,
+"stack": 24.5,
+"bad": 20.4,
+"at": [
+52.33091,
+4.957559
+],
+"rec": [],
+"cells": [
+"3_-5"
+]
+},
+{
+"id": 174273817,
+"hw": "residential",
+"name": "Loenendreef",
+"len": 22.3,
+"stack": 20.3,
+"bad": 20.3,
+"at": [
+52.31041,
+4.984732
+],
+"rec": [],
+"cells": [
+"5_-7"
+]
+},
+{
+"id": 46590552,
+"hw": "motorway_link",
+"name": "Ringweg-Noord",
+"len": 38.6,
+"stack": 20.3,
+"bad": 20.3,
+"at": [
+52.421589,
+4.873851
+],
+"rec": [],
+"cells": [
+"-2_5"
+]
+},
+{
+"id": 139156018,
+"hw": "trunk",
+"name": "Gooiseweg",
+"len": 91.8,
+"stack": 20.2,
+"bad": 20.2,
+"at": [
+52.3365,
+4.943373
+],
+"rec": [],
+"cells": [
+"2_-4"
+]
+},
+{
+"id": 1485148855,
+"hw": "motorway",
+"len": 94.5,
+"stack": 20.1,
+"bad": 20.1,
+"at": [
+52.368603,
+4.757447
+],
+"rec": [],
+"cells": [
+"-10_-1"
+]
+},
+{
+"id": 178853726,
+"hw": "tertiary",
+"name": "Dalsteindreef",
+"len": 36.1,
+"stack": 20.1,
+"bad": 20.1,
+"at": [
+52.327785,
+4.950599
+],
+"rec": [],
+"cells": [
+"3_-5"
+]
+},
+{
+"id": 140825828,
+"hw": "motorway",
+"name": "Westrandweg",
+"len": 196.5,
+"stack": 20,
+"bad": 20,
+"at": [
+52.369841,
+4.760102
+],
+"rec": [],
+"cells": [
+"-10_-1"
+]
+},
+{
+"id": 706268061,
+"hw": "cycleway",
+"name": "Gooilandseweg",
+"len": 61.6,
+"stack": 19.9,
+"bad": 19.9,
+"at": [
+52.302801,
+5.022132
+],
+"rec": [],
+"cells": [
+"8_-8"
+]
+},
+{
+"id": 706268062,
+"hw": "primary",
+"name": "Gooilandseweg",
+"len": 61.8,
+"stack": 19.9,
+"bad": 19.9,
+"at": [
+52.302845,
+5.022128
+],
+"rec": [],
+"cells": [
+"8_-8"
+]
+},
+{
+"id": 485948761,
+"hw": "tertiary",
+"name": "Dalsteindreef",
+"len": 19.8,
+"stack": 19.8,
+"bad": 19.8,
+"at": [
+52.329351,
+4.95521
+],
+"rec": [],
+"cells": [
+"3_-5"
+]
+},
+{
+"id": 776070404,
+"hw": "service",
+"len": 19.7,
+"stack": 19.7,
+"bad": 19.7,
+"at": [
+52.31365,
+4.94023
+],
+"rec": [],
+"cells": [
+"2_-7"
+]
+},
+{
+"id": 742235451,
+"hw": "secondary",
+"len": 49.2,
+"stack": 19.7,
+"bad": 19.7,
+"at": [
+52.357944,
+4.848541
+],
+"rec": [],
+"cells": [
+"-4_-2"
+]
+},
+{
+"id": 742235452,
+"hw": "cycleway",
+"len": 49.2,
+"stack": 19.7,
+"bad": 19.7,
+"at": [
+52.357877,
+4.848542
+],
+"rec": [],
+"cells": [
+"-4_-2"
+]
+},
+{
+"id": 33120842,
+"hw": "secondary",
+"name": "Meerkerkdreef",
+"len": 33.4,
+"stack": 19.6,
+"bad": 19.6,
+"at": [
+52.29906,
+4.974048
+],
+"rec": [],
+"cells": [
+"5_-8"
+]
+},
+{
+"id": 201038752,
+"hw": "service",
+"len": 19.5,
+"stack": 19.5,
+"bad": 19.5,
+"at": [
+52.315209,
+4.955839
+],
+"rec": [],
+"cells": [
+"3_-7"
+]
+},
+{
+"id": 954051631,
+"hw": "cycleway",
+"name": "Maxisweg",
+"len": 21.3,
+"stack": 19.4,
+"bad": 19.4,
+"at": [
+52.332786,
+5.016371
+],
+"rec": [],
+"cells": [
+"7_-5"
+]
+},
+{
+"id": 249375580,
+"hw": "footway",
+"len": 23.2,
+"stack": 19.3,
+"bad": 19.3,
+"at": [
+52.385579,
+4.746748
+],
+"rec": [],
+"cells": [
+"-11_1"
+]
+},
+{
+"id": 733134478,
+"hw": "residential",
+"name": "Nieuwegeinlaan",
+"len": 25.1,
+"stack": 19.3,
+"bad": 19.3,
+"at": [
+52.29924,
+4.959565
+],
+"rec": [],
+"cells": [
+"4_-8"
+]
+},
+{
+"id": 194342218,
+"hw": "secondary",
+"name": "Bijlmerdreef",
+"len": 20.7,
+"stack": 18.6,
+"bad": 18.6,
+"at": [
+52.315535,
+4.953017
+],
+"rec": [],
+"cells": [
+"3_-7"
+]
+},
+{
+"id": 363026153,
+"hw": "secondary",
+"name": "Daalwijkdreef",
+"len": 18.5,
+"stack": 18.5,
+"bad": 18.5,
+"at": [
+52.321352,
+4.949636
+],
+"rec": [],
+"cells": [
+"3_-6"
+]
+},
+{
+"id": 604698474,
+"hw": "secondary",
+"name": "Johan van Hasseltweg",
+"len": 20.6,
+"stack": 18.5,
+"bad": 18.5,
+"at": [
+52.391775,
+4.912716
+],
+"rec": [],
+"cells": [
+"0_2"
+]
+},
+{
+"id": 421513485,
+"hw": "motorway",
+"name": "Gaasperdammerweg",
+"len": 26.7,
+"stack": 18.5,
+"bad": 18.5,
+"at": [
+52.301182,
+4.951425
+],
+"rec": [],
+"cells": [
+"3_-8"
+]
+},
+{
+"id": 7040884,
+"hw": "motorway",
+"name": "Ringweg-Noord",
+"len": 22.5,
+"stack": 18.4,
+"bad": 18.4,
+"at": [
+52.379845,
+4.97356
+],
+"rec": [],
+"cells": [
+"4_1"
+]
+},
+{
+"id": 28389849,
+"hw": "service",
+"name": "Stellingweg",
+"len": 28.6,
+"stack": 18.4,
+"bad": 18.4,
+"at": [
+52.419344,
+4.885909
+],
+"rec": [],
+"cells": [
+"-1_5"
+]
+},
+{
+"id": 1007111570,
+"hw": "motorway",
+"name": "Gaasperdammerweg",
+"len": 26.6,
+"stack": 18.4,
+"bad": 18.4,
+"at": [
+52.301369,
+4.951669
+],
+"rec": [],
+"cells": [
+"3_-8"
+]
+},
+{
+"id": 7051250,
+"hw": "secondary",
+"name": "Bijlmerdreef",
+"len": 20.2,
+"stack": 18.2,
+"bad": 18.2,
+"at": [
+52.315665,
+4.953183
+],
+"rec": [],
+"cells": [
+"3_-7"
+]
+},
+{
+"id": 439943235,
+"hw": "secondary",
+"name": "Langbroekdreef",
+"len": 24.3,
+"stack": 18.2,
+"bad": 18.2,
+"at": [
+52.303161,
+4.977539
+],
+"rec": [],
+"cells": [
+"5_-8"
+]
+},
+{
+"id": 1134381569,
+"hw": "motorway",
+"name": "Ringweg-West",
+"len": 32.2,
+"stack": 18.1,
+"bad": 18.1,
+"at": [
+52.348613,
+4.841278
+],
+"rec": [],
+"cells": [
+"-4_-3"
+]
+},
+{
+"id": 1375575574,
+"hw": "motorway_link",
+"len": 18,
+"stack": 18,
+"bad": 18,
+"at": [
+52.336946,
+4.938845
+],
+"rec": [],
+"cells": [
+"2_-4"
+]
+},
+{
+"id": 457960767,
+"hw": "secondary",
+"name": "Bijlmerdreef",
+"len": 18,
+"stack": 18,
+"bad": 18,
+"at": [
+52.317873,
+4.959874
+],
+"rec": [
+"bijlmerdreef-foot-underpass"
+],
+"cells": [
+"4_-6"
+]
+},
+{
+"id": 7040586,
+"hw": "motorway",
+"len": 81.6,
+"stack": 41.8,
+"bad": 17.9,
+"at": [
+52.348227,
+4.971428
+],
+"rec": [],
+"cells": [
+"4_-3"
+]
+},
+{
+"id": 7382949,
+"hw": "secondary",
+"name": "Cornelis Lelylaan",
+"len": 17.9,
+"stack": 17.9,
+"bad": 17.9,
+"at": [
+52.358093,
+4.8442
+],
+"rec": [],
+"cells": [
+"-4_-2"
+]
+},
+{
+"id": 7382950,
+"hw": "secondary",
+"name": "Cornelis Lelylaan",
+"len": 17.9,
+"stack": 17.9,
+"bad": 17.9,
+"at": [
+52.357898,
+4.843973
+],
+"rec": [],
+"cells": [
+"-4_-2"
+]
+},
+{
+"id": 1302354772,
+"hw": "cycleway",
+"name": "Gooiseweg",
+"len": 17.9,
+"stack": 17.9,
+"bad": 17.9,
+"at": [
+52.348571,
+4.923519
+],
+"rec": [],
+"cells": [
+"1_-3"
+]
+},
+{
+"id": 8893133,
+"hw": "secondary",
+"name": "Holendrechtdreef",
+"len": 37.5,
+"stack": 17.8,
+"bad": 17.8,
+"at": [
+52.299248,
+4.963351
+],
+"rec": [],
+"cells": [
+"4_-8"
+]
+},
+{
+"id": 1142940877,
+"hw": "residential",
+"name": "Stationsplein",
+"len": 17.8,
+"stack": 17.8,
+"bad": 17.8,
+"at": [
+52.310996,
+5.045558
+],
+"rec": [],
+"cells": [
+"9_-7"
+]
+},
+{
+"id": 157260398,
+"hw": "footway",
+"len": 59,
+"stack": 17.7,
+"bad": 17.7,
+"at": [
+52.341456,
+4.853651
+],
+"rec": [],
+"cells": [
+"-4_-4"
+]
+},
+{
+"id": 38283283,
+"hw": "tertiary",
+"name": "Westerlengte",
+"len": 47.3,
+"stack": 17.7,
+"bad": 17.7,
+"at": [
+52.409613,
+4.915733
+],
+"rec": [],
+"cells": [
+"1_4"
+]
+},
+{
+"id": 1193050864,
+"hw": "tertiary",
+"name": "Westerlengte",
+"len": 47.3,
+"stack": 17.7,
+"bad": 17.7,
+"at": [
+52.409323,
+4.915494
+],
+"rec": [],
+"cells": [
+"1_4"
+]
+},
+{
+"id": 32011117,
+"hw": "secondary",
+"name": "Henk Sneevlietweg",
+"len": 33.4,
+"stack": 17.7,
+"bad": 17.7,
+"at": [
+52.345908,
+4.842178
+],
+"rec": [],
+"cells": [
+"-4_-3"
+]
+},
+{
+"id": 328208251,
+"hw": "tertiary",
+"name": "Flierbosdreef",
+"len": 19.7,
+"stack": 17.7,
+"bad": 17.7,
+"at": [
+52.312056,
+4.958866
+],
+"rec": [],
+"cells": [
+"4_-7"
+]
+},
+{
+"id": 38245924,
+"hw": "cycleway",
+"len": 49.3,
+"stack": 17.7,
+"bad": 17.7,
+"at": [
+52.358203,
+4.849235
+],
+"rec": [],
+"cells": [
+"-4_-2"
+]
+},
+{
+"id": 196697775,
+"hw": "motorway",
+"name": "Westrandweg",
+"len": 39.4,
+"stack": 17.7,
+"bad": 17.7,
+"at": [
+52.381109,
+4.767875
+],
+"rec": [],
+"cells": [
+"-9_1"
+]
+},
+{
+"id": 196697776,
+"hw": "motorway",
+"name": "Westrandweg",
+"len": 39.2,
+"stack": 17.7,
+"bad": 17.7,
+"at": [
+52.381409,
+4.76772
+],
+"rec": [],
+"cells": [
+"-9_1"
+]
+},
+{
+"id": 1121204329,
+"hw": "tertiary",
+"name": "Groesbeekdreef",
+"len": 17.7,
+"stack": 17.7,
+"bad": 17.7,
+"at": [
+52.317735,
+4.97144
+],
+"rec": [],
+"cells": [
+"4_-6"
+]
+},
+{
+"id": 7040796,
+"hw": "secondary",
+"name": "Zuiderzeeweg",
+"len": 27.5,
+"stack": 17.7,
+"bad": 17.7,
+"at": [
+52.389912,
+4.966639
+],
+"rec": [
+"auto-zuiderzeeweg-4534-2213"
+],
+"cells": [
+"4_2"
+]
+},
+{
+"id": 9537368,
+"hw": "tertiary",
+"name": "Flierbosdreef",
+"len": 19.6,
+"stack": 17.6,
+"bad": 17.6,
+"at": [
+52.311961,
+4.95907
+],
+"rec": [],
+"cells": [
+"4_-7"
+]
+},
+{
+"id": 7382919,
+"hw": "secondary",
+"len": 49.2,
+"stack": 17.6,
+"bad": 17.6,
+"at": [
+52.358142,
+4.849235
+],
+"rec": [],
+"cells": [
+"-4_-2"
+]
+},
+{
+"id": 1007111571,
+"hw": "motorway_link",
+"name": "Gaasperdammerweg",
+"len": 27.4,
+"stack": 17.6,
+"bad": 17.6,
+"at": [
+52.30142,
+4.951624
+],
+"rec": [],
+"cells": [
+"3_-8"
+]
+},
+{
+"id": 7049375,
+"hw": "residential",
+"name": "Kloekhorststraat",
+"len": 17.6,
+"stack": 17.6,
+"bad": 17.6,
+"at": [
+52.317997,
+4.970561
+],
+"rec": [],
+"cells": [
+"4_-6"
+]
+},
+{
+"id": 253038048,
+"hw": "secondary",
+"name": "Mariahoeveweg",
+"len": 33.1,
+"stack": 17.5,
+"bad": 17.5,
+"at": [
+52.328744,
+5.046877
+],
+"rec": [],
+"cells": [
+"9_-5"
+]
+},
+{
+"id": 1302354776,
+"hw": "cycleway",
+"name": "Gooiseweg",
+"len": 17.5,
+"stack": 17.5,
+"bad": 17.5,
+"at": [
+52.348756,
+4.923948
+],
+"rec": [],
+"cells": [
+"1_-3"
+]
+},
+{
+"id": 7050938,
+"hw": "tertiary",
+"name": "Flierbosdreef",
+"len": 19.4,
+"stack": 17.4,
+"bad": 17.4,
+"at": [
+52.313634,
+4.957537
+],
+"rec": [],
+"cells": [
+"3_-7"
+]
+},
+{
+"id": 38245925,
+"hw": "motorway",
+"name": "Ringweg-West",
+"len": 34.5,
+"stack": 17.3,
+"bad": 17.3,
+"at": [
+52.348472,
+4.841467
+],
+"rec": [],
+"cells": [
+"-4_-3"
+]
+},
+{
+"id": 181185021,
+"hw": "tertiary",
+"name": "Flierbosdreef",
+"len": 17.3,
+"stack": 17.3,
+"bad": 17.3,
+"at": [
+52.310578,
+4.960324
+],
+"rec": [],
+"cells": [
+"4_-7"
+]
+},
+{
+"id": 328208252,
+"hw": "tertiary",
+"name": "Flierbosdreef",
+"len": 17.3,
+"stack": 17.3,
+"bad": 17.3,
+"at": [
+52.310669,
+4.960125
+],
+"rec": [],
+"cells": [
+"4_-7"
+]
+},
+{
+"id": 442557143,
+"hw": "tertiary",
+"name": "Flierbosdreef",
+"len": 19.1,
+"stack": 17.2,
+"bad": 17.2,
+"at": [
+52.313735,
+4.957322
+],
+"rec": [],
+"cells": [
+"3_-7"
+]
+},
+{
+"id": 436150688,
+"hw": "secondary",
+"name": "Daalwijkdreef",
+"len": 19.1,
+"stack": 17.2,
+"bad": 17.2,
+"at": [
+52.322178,
+4.952059
+],
+"rec": [
+"dennenrodepad-under-daalwijkdreef"
+],
+"cells": [
+"3_-6"
+]
+},
+{
+"id": 436150695,
+"hw": "secondary",
+"name": "Daalwijkdreef",
+"len": 19.1,
+"stack": 17.2,
+"bad": 17.2,
+"at": [
+52.323053,
+4.954562
+],
+"rec": [],
+"cells": [
+"3_-6"
+]
+},
+{
+"id": 436150716,
+"hw": "secondary",
+"name": "Daalwijkdreef",
+"len": 19.1,
+"stack": 17.2,
+"bad": 17.2,
+"at": [
+52.322905,
+4.954441
+],
+"rec": [],
+"cells": [
+"3_-6"
+]
+},
+{
+"id": 436150717,
+"hw": "secondary",
+"name": "Daalwijkdreef",
+"len": 19.1,
+"stack": 17.2,
+"bad": 17.2,
+"at": [
+52.322055,
+4.951913
+],
+"rec": [
+"dennenrodepad-under-daalwijkdreef"
+],
+"cells": [
+"3_-6"
+]
+},
+{
+"id": 762662217,
+"hw": "tertiary",
+"name": "Johan van Hasseltweg",
+"len": 21.2,
+"stack": 17.2,
+"bad": 17.2,
+"at": [
+52.3918,
+4.913002
+],
+"rec": [],
+"cells": [
+"0_2"
+]
+},
+{
+"id": 7049394,
+"hw": "residential",
+"name": "Kolfschotenstraat",
+"len": 17.1,
+"stack": 17.1,
+"bad": 17.1,
+"at": [
+52.317013,
+4.971466
+],
+"rec": [],
+"cells": [
+"4_-6"
+]
+},
+{
+"id": 436150699,
+"hw": "secondary",
+"name": "Daalwijkdreef",
+"len": 17,
+"stack": 17,
+"bad": 17,
+"at": [
+52.327055,
+4.966508
+],
+"rec": [],
+"cells": [
+"4_-5"
+]
+},
+{
+"id": 7051449,
+"hw": "tertiary",
+"name": "Hoogoorddreef",
+"len": 16.9,
+"stack": 16.9,
+"bad": 16.9,
+"at": [
+52.311588,
+4.949971
+],
+"rec": [
+"hoekenrodepad-under-hoogoorddreef"
+],
+"cells": [
+"3_-7"
+]
+},
+{
+"id": 7051496,
+"hw": "tertiary",
+"name": "Hoogoorddreef",
+"len": 16.9,
+"stack": 16.9,
+"bad": 16.9,
+"at": [
+52.311765,
+4.950058
+],
+"rec": [
+"hoekenrodepad-under-hoogoorddreef"
+],
+"cells": [
+"3_-7"
+]
+},
+{
+"id": 123774688,
+"hw": "busway",
+"name": "Hoogoorddreef",
+"len": 16.9,
+"stack": 16.9,
+"bad": 16.9,
+"at": [
+52.311648,
+4.949915
+],
+"rec": [
+"hoekenrodepad-under-hoogoorddreef"
+],
+"cells": [
+"3_-7"
+]
+},
+{
+"id": 436150686,
+"hw": "secondary",
+"name": "Daalwijkdreef",
+"len": 16.9,
+"stack": 16.9,
+"bad": 16.9,
+"at": [
+52.327186,
+4.966638
+],
+"rec": [],
+"cells": [
+"4_-5"
+]
+},
+{
+"id": 436150689,
+"hw": "secondary",
+"name": "Daalwijkdreef",
+"len": 16.9,
+"stack": 16.9,
+"bad": 16.9,
+"at": [
+52.326436,
+4.964469
+],
+"rec": [],
+"cells": [
+"4_-5"
+]
+},
+{
+"id": 436150692,
+"hw": "secondary",
+"name": "Daalwijkdreef",
+"len": 16.9,
+"stack": 16.9,
+"bad": 16.9,
+"at": [
+52.325559,
+4.962162
+],
+"rec": [],
+"cells": [
+"4_-5"
+]
+},
+{
+"id": 436150694,
+"hw": "secondary",
+"name": "Daalwijkdreef",
+"len": 16.9,
+"stack": 16.9,
+"bad": 16.9,
+"at": [
+52.325689,
+4.962293
+],
+"rec": [],
+"cells": [
+"4_-5"
+]
+},
+{
+"id": 436150698,
+"hw": "secondary",
+"name": "Daalwijkdreef",
+"len": 16.9,
+"stack": 16.9,
+"bad": 16.9,
+"at": [
+52.326308,
+4.964337
+],
+"rec": [],
+"cells": [
+"4_-5"
+]
+},
+{
+"id": 1377442868,
+"hw": "tertiary",
+"name": "Randweg",
+"len": 16.9,
+"stack": 16.9,
+"bad": 16.9,
+"at": [
+52.331903,
+4.947868
+],
+"rec": [],
+"cells": [
+"3_-5"
+]
+},
+{
+"id": 315172438,
+"hw": "footway",
+"len": 31.4,
+"stack": 16.8,
+"bad": 16.8,
+"at": [
+52.385785,
+4.746814
+],
+"rec": [],
+"cells": [
+"-11_1"
+]
+},
+{
+"id": 325447127,
+"hw": "tertiary",
+"name": "Foppingadreef",
+"len": 16.8,
+"stack": 16.8,
+"bad": 16.8,
+"at": [
+52.311567,
+4.950693
+],
+"rec": [
+"gulden-kruispad-under-foppingadreef"
+],
+"cells": [
+"3_-7"
+]
+},
+{
+"id": 7043151,
+"hw": "secondary",
+"name": "Johan van Hasseltweg",
+"len": 16.8,
+"stack": 16.8,
+"bad": 16.8,
+"at": [
+52.390623,
+4.915861
+],
+"rec": [],
+"cells": [
+"1_2"
+]
+},
+{
+"id": 604753319,
+"hw": "busway",
+"name": "Johan van Hasseltweg",
+"len": 16.8,
+"stack": 16.8,
+"bad": 16.8,
+"at": [
+52.388944,
+4.920129
+],
+"rec": [],
+"cells": [
+"1_2"
+]
+},
+{
+"id": 7051493,
+"hw": "tertiary",
+"name": "Foppingadreef",
+"len": 16.7,
+"stack": 16.7,
+"bad": 16.7,
+"at": [
+52.311503,
+4.95095
+],
+"rec": [
+"gulden-kruispad-under-foppingadreef"
+],
+"cells": [
+"3_-7"
+]
+},
+{
+"id": 7043152,
+"hw": "secondary",
+"name": "Johan van Hasseltweg",
+"len": 16.7,
+"stack": 16.7,
+"bad": 16.7,
+"at": [
+52.390624,
+4.916118
+],
+"rec": [],
+"cells": [
+"1_2"
+]
+},
+{
+"id": 436150690,
+"hw": "secondary",
+"name": "Daalwijkdreef",
+"len": 18.7,
+"stack": 16.6,
+"bad": 16.6,
+"at": [
+52.321205,
+4.949492
+],
+"rec": [],
+"cells": [
+"3_-6"
+]
+},
+{
+"id": 82956612,
+"hw": "trunk_link",
+"name": "Ceintuurbaan Noord",
+"len": 24.9,
+"stack": 16.6,
+"bad": 16.6,
+"at": [
+52.307786,
+4.75376
+],
+"rec": [],
+"cells": [
+"-10_-7"
+]
+},
+{
+"id": 46104268,
+"hw": "busway",
+"name": "De Ruijterkade",
+"len": 18,
+"stack": 18,
+"bad": 16.5,
+"at": [
+52.378936,
+4.902886
+],
+"rec": [],
+"cells": [
+"0_0"
+]
+},
+{
+"id": 177056646,
+"hw": "secondary",
+"name": "Burgemeester Stramanweg",
+"len": 16.5,
+"stack": 16.5,
+"bad": 16.5,
+"at": [
+52.316812,
+4.949299
+],
+"rec": [
+"abcouderpad-under-burgemeester-stramanweg"
+],
+"cells": [
+"3_-6"
+]
+},
+{
+"id": 1566811034,
+"hw": "footway",
+"len": 28.9,
+"stack": 16.5,
+"bad": 16.5,
+"at": [
+52.317308,
+4.958295
+],
+"rec": [],
+"cells": [
+"3_-6"
+]
+},
+{
+"id": 1375424717,
+"hw": "trunk",
+"name": "Gooiseweg",
+"len": 16.5,
+"stack": 16.5,
+"bad": 16.5,
+"at": [
+52.325617,
+4.955511
+],
+"rec": [],
+"cells": [
+"3_-5"
+]
+},
+{
+"id": 436150718,
+"hw": "secondary",
+"name": "Dolingadreef",
+"len": 18.4,
+"stack": 16.4,
+"bad": 16.4,
+"at": [
+52.319159,
+4.948731
+],
+"rec": [],
+"cells": [
+"3_-6"
+]
+},
+{
+"id": 1510376363,
+"hw": "tertiary",
+"name": "Reigersbosdreef",
+"len": 22.6,
+"stack": 16.4,
+"bad": 16.4,
+"at": [
+52.296764,
+4.973653
+],
+"rec": [],
+"cells": [
+"5_-9"
+]
+},
+{
+"id": 1006194153,
+"hw": "secondary",
+"name": "Karspeldreef",
+"len": 18.3,
+"stack": 16.3,
+"bad": 16.3,
+"at": [
+52.309654,
+4.960218
+],
+"rec": [],
+"cells": [
+"4_-7"
+]
+},
+{
+"id": 68353212,
+"hw": "motorway",
+"len": 68.7,
+"stack": 24.2,
+"bad": 16.2,
+"at": [
+52.277986,
+4.954833
+],
+"rec": [],
+"cells": [
+"3_-11"
+]
+},
+{
+"id": 179214162,
+"hw": "secondary",
+"name": "Dolingadreef",
+"len": 18.3,
+"stack": 16.2,
+"bad": 16.2,
+"at": [
+52.319228,
+4.948499
+],
+"rec": [],
+"cells": [
+"3_-6"
+]
+},
+{
+"id": 1006194156,
+"hw": "secondary",
+"name": "Karspeldreef",
+"len": 18.2,
+"stack": 16.2,
+"bad": 16.2,
+"at": [
+52.309527,
+4.960093
+],
+"rec": [],
+"cells": [
+"4_-7"
+]
+},
+{
+"id": 322904000,
+"hw": "secondary",
+"name": "IJdoornlaan",
+"len": 16.1,
+"stack": 16.1,
+"bad": 16.1,
+"at": [
+52.408067,
+4.917626
+],
+"rec": [],
+"cells": [
+"1_4"
+]
+},
+{
+"id": 377049645,
+"hw": "cycleway",
+"name": "IJdoornlaan",
+"len": 16.1,
+"stack": 16.1,
+"bad": 16.1,
+"at": [
+52.408009,
+4.917555
+],
+"rec": [],
+"cells": [
+"1_4"
+]
+},
+{
+"id": 761595816,
+"hw": "secondary",
+"name": "IJdoornlaan",
+"len": 16.1,
+"stack": 16.1,
+"bad": 16.1,
+"at": [
+52.408027,
+4.917835
+],
+"rec": [],
+"cells": [
+"1_4"
+]
+},
+{
+"id": 761595833,
+"hw": "footway",
+"len": 16.1,
+"stack": 16.1,
+"bad": 16.1,
+"at": [
+52.407904,
+4.917686
+],
+"rec": [],
+"cells": [
+"1_4"
+]
+},
+{
+"id": 94848140,
+"hw": "cycleway",
+"len": 141.7,
+"stack": 16,
+"bad": 16,
+"at": [
+52.358644,
+4.904037
+],
+"rec": [],
+"cells": [
+"0_-2"
+]
+},
+{
+"id": 476962238,
+"hw": "primary",
+"name": "Nieuwe Leeuwarderweg",
+"len": 47.6,
+"stack": 15.9,
+"bad": 15.9,
+"at": [
+52.40525,
+4.936855
+],
+"rec": [],
+"cells": [
+"2_3"
+]
+},
+{
+"id": 457960754,
+"hw": "secondary",
+"name": "Bijlmerdreef",
+"len": 17.9,
+"stack": 15.9,
+"bad": 15.9,
+"at": [
+52.318032,
+4.959994
+],
+"rec": [
+"bijlmerdreef-foot-underpass"
+],
+"cells": [
+"4_-6"
+]
+},
+{
+"id": 178878223,
+"hw": "primary",
+"name": "Langbroekdreef",
+"len": 33.6,
+"stack": 15.8,
+"bad": 15.8,
+"at": [
+52.310062,
+4.97895
+],
+"rec": [],
+"cells": [
+"5_-7"
+]
+},
+{
+"id": 958236983,
+"hw": "cycleway",
+"name": "Kelbergenpad",
+"len": 57.4,
+"stack": 15.8,
+"bad": 15.8,
+"at": [
+52.310429,
+4.975239
+],
+"rec": [],
+"cells": [
+"5_-7"
+]
+},
+{
+"id": 7379866,
+"hw": "motorway",
+"name": "Ringweg-West",
+"len": 27.5,
+"stack": 17.7,
+"bad": 15.7,
+"at": [
+52.406438,
+4.855658
+],
+"rec": [],
+"cells": [
+"-4_4"
+]
+},
+{
+"id": 9538865,
+"hw": "secondary",
+"name": "Langbroekdreef",
+"len": 41.2,
+"stack": 19.6,
+"bad": 15.7,
+"at": [
+52.305775,
+4.974999
+],
+"rec": [],
+"cells": [
+"5_-8"
+]
+},
+{
+"id": 408640575,
+"hw": "secondary",
+"name": "IJdoornlaan",
+"len": 19.4,
+"stack": 15.5,
+"bad": 15.5,
+"at": [
+52.405991,
+4.922315
+],
+"rec": [],
+"cells": [
+"1_4"
+]
+},
+{
+"id": 217164330,
+"hw": "motorway",
+"name": "Ringweg-West",
+"len": 23.2,
+"stack": 15.5,
+"bad": 15.5,
+"at": [
+52.379348,
+4.844705
+],
+"rec": [],
+"cells": [
+"-4_1"
+]
+},
+{
+"id": 1120172731,
+"hw": "motorway",
+"name": "Westrandweg",
+"len": 17.4,
+"stack": 15.5,
+"bad": 15.5,
+"at": [
+52.393005,
+4.778612
+],
+"rec": [],
+"cells": [
+"-9_2"
+]
+},
+{
+"id": 7379504,
+"hw": "motorway",
+"name": "Ringweg-West",
+"len": 15.4,
+"stack": 15.4,
+"bad": 15.4,
+"at": [
+52.379476,
+4.844528
+],
+"rec": [],
+"cells": [
+"-4_1"
+]
+},
+{
+"id": 32264623,
+"hw": "service",
+"name": "Molenaarsweg",
+"len": 23.1,
+"stack": 15.4,
+"bad": 15.4,
+"at": [
+52.421291,
+4.888446
+],
+"rec": [],
+"cells": [
+"-1_5"
+]
+},
+{
+"id": 130228887,
+"hw": "steps",
+"name": "de Loper",
+"len": 17.2,
+"stack": 15.3,
+"bad": 15.3,
+"at": [
+52.313842,
+4.935598
+],
+"rec": [],
+"cells": [
+"2_-7"
+]
+},
+{
+"id": 43281394,
+"hw": "cycleway",
+"len": 142.3,
+"stack": 15.1,
+"bad": 15.1,
+"at": [
+52.35925,
+4.905843
+],
+"rec": [],
+"cells": [
+"0_-2"
+]
+},
+{
+"id": 1549630176,
+"hw": "tertiary",
+"name": "Schoonhovendreef",
+"len": 15,
+"stack": 15,
+"bad": 15,
+"at": [
+52.292867,
+4.986379
+],
+"rec": [],
+"cells": [
+"5_-9"
+]
+},
+{
+"id": 489637687,
+"hw": "cycleway",
+"len": 18.9,
+"stack": 14.7,
+"bad": 14.7,
+"at": [
+52.333973,
+5.00123
+],
+"rec": [],
+"cells": [
+"6_-5"
+]
+},
+{
+"id": 1379398898,
+"hw": "trunk",
+"name": "Gooiseweg",
+"len": 18.8,
+"stack": 14.6,
+"bad": 14.6,
+"at": [
+52.31473,
+4.965327
+],
+"rec": [],
+"cells": [
+"4_-7"
+]
+},
+{
+"id": 1379398901,
+"hw": "trunk",
+"name": "Gooiseweg",
+"len": 18.8,
+"stack": 14.6,
+"bad": 14.6,
+"at": [
+52.314828,
+4.965108
+],
+"rec": [],
+"cells": [
+"4_-7"
+]
+},
+{
+"id": 7044784,
+"hw": "motorway",
+"name": "Ringweg-Oost",
+"len": 18.7,
+"stack": 14.5,
+"bad": 14.5,
+"at": [
+52.337465,
+4.943146
+],
+"rec": [],
+"cells": [
+"2_-4"
+]
+},
+{
+"id": 10223021,
+"hw": "secondary",
+"name": "Burgemeester Stramanweg",
+"len": 16.6,
+"stack": 14.5,
+"bad": 14.5,
+"at": [
+52.31668,
+4.949177
+],
+"rec": [
+"abcouderpad-under-burgemeester-stramanweg"
+],
+"cells": [
+"3_-6"
+]
+},
+{
+"id": 371929247,
+"hw": "secondary",
+"name": "IJdoornlaan",
+"len": 30.9,
+"stack": 16.5,
+"bad": 14.4,
+"at": [
+52.403603,
+4.930085
+],
+"rec": [
+"merkelbachsingel-under-ijdoornlaan"
+],
+"cells": [
+"2_3"
+]
+},
+{
+"id": 489637685,
+"hw": "motorway_link",
+"name": "Gaasperdammerweg",
+"len": 18.5,
+"stack": 14.4,
+"bad": 14.4,
+"at": [
+52.334013,
+5.001398
+],
+"rec": [],
+"cells": [
+"6_-5"
+]
+},
+{
+"id": 116798264,
+"hw": "cycleway",
+"name": "Wembleylaan",
+"len": 20.4,
+"stack": 14.3,
+"bad": 14.3,
+"at": [
+52.345852,
+4.951323
+],
+"rec": [],
+"cells": [
+"3_-3"
+]
+},
+{
+"id": 499557544,
+"hw": "motorway_link",
+"name": "Gaasperdammerweg",
+"len": 26.6,
+"stack": 14.3,
+"bad": 14.3,
+"at": [
+52.300954,
+4.951668
+],
+"rec": [],
+"cells": [
+"3_-8"
+]
+},
+{
+"id": 1217522734,
+"hw": "secondary",
+"name": "Johan van Hasseltweg",
+"len": 18.7,
+"stack": 18.7,
+"bad": 14.2,
+"at": [
+52.389562,
+4.919432
+],
+"rec": [],
+"cells": [
+"1_2"
+]
+},
+{
+"id": 1549619134,
+"hw": "secondary",
+"name": "Meerkerkdreef",
+"len": 14.1,
+"stack": 14.1,
+"bad": 14.1,
+"at": [
+52.298285,
+4.970474
+],
+"rec": [],
+"cells": [
+"4_-8"
+]
+},
+{
+"id": 1549628314,
+"hw": "tertiary",
+"name": "Meerkerkdreef",
+"len": 14.1,
+"stack": 14.1,
+"bad": 14.1,
+"at": [
+52.303583,
+4.963634
+],
+"rec": [],
+"cells": [
+"4_-8"
+]
+},
+{
+"id": 7049572,
+"hw": "primary",
+"name": "Langbroekdreef",
+"len": 28.2,
+"stack": 14.1,
+"bad": 14.1,
+"at": [
+52.308959,
+4.976181
+],
+"rec": [],
+"cells": [
+"5_-7"
+]
+},
+{
+"id": 1485097481,
+"hw": "motorway",
+"name": "Ringweg-Oost",
+"len": 20.2,
+"stack": 14.1,
+"bad": 14.1,
+"at": [
+52.335066,
+4.936348
+],
+"rec": [],
+"cells": [
+"2_-4"
+]
+},
+{
+"id": 128818887,
+"hw": "service",
+"len": 22.2,
+"stack": 14.1,
+"bad": 14.1,
+"at": [
+52.314948,
+4.943091
+],
+"rec": [],
+"cells": [
+"2_-7"
+]
+},
+{
+"id": 8895885,
+"hw": "cycleway",
+"name": "Meibergpad",
+"len": 162.7,
+"stack": 14.1,
+"bad": 14.1,
+"at": [
+52.292363,
+4.943209
+],
+"rec": [],
+"cells": [
+"2_-9"
+]
+},
+{
+"id": 7047901,
+"hw": "motorway",
+"len": 76.2,
+"stack": 16,
+"bad": 14,
+"at": [
+52.329466,
+4.919982
+],
+"rec": [],
+"cells": [
+"1_-5"
+]
+},
+{
+"id": 1549628312,
+"hw": "tertiary",
+"name": "Meerkerkdreef",
+"len": 14,
+"stack": 14,
+"bad": 14,
+"at": [
+52.303535,
+4.963856
+],
+"rec": [],
+"cells": [
+"4_-8"
+]
+},
+{
+"id": 1120172732,
+"hw": "motorway_link",
+"len": 16,
+"stack": 14,
+"bad": 14,
+"at": [
+52.393002,
+4.778614
+],
+"rec": [],
+"cells": [
+"-9_2"
+]
+},
+{
+"id": 243434764,
+"hw": "primary",
+"name": "Loodijk",
+"len": 94.2,
+"stack": 14,
+"bad": 14,
+"at": [
+52.278887,
+5.102665
+],
+"rec": [],
+"cells": [
+"13_-11"
+]
+},
+{
+"id": 319583938,
+"hw": "tertiary",
+"name": "Jan Schaeferbrug",
+"len": 229.7,
+"stack": 14,
+"bad": 14,
+"at": [
+52.377108,
+4.922111
+],
+"rec": [],
+"cells": [
+"1_0"
+]
+},
+{
+"id": 738357523,
+"hw": "cycleway",
+"len": 79.7,
+"stack": 14,
+"bad": 14,
+"at": [
+52.377122,
+4.922027
+],
+"rec": [],
+"cells": [
+"1_0"
+]
+},
+{
+"id": 114684582,
+"hw": "residential",
+"len": 287.9,
+"stack": 14,
+"bad": 14,
+"at": [
+52.357354,
+4.98273
+],
+"rec": [],
+"cells": [
+"5_-2"
+]
+},
+{
+"id": 499557561,
+"hw": "motorway",
+"name": "Gaasperdammerweg",
+"len": 175.4,
+"stack": 19.9,
+"bad": 14,
+"at": [
+52.316771,
+4.995999
+],
+"rec": [],
+"cells": [
+"6_-6"
+]
+},
+{
+"id": 910069418,
+"hw": "motorway",
+"len": 15.8,
+"stack": 13.9,
+"bad": 13.9,
+"at": [
+52.328566,
+4.916932
+],
+"rec": [],
+"cells": [
+"1_-5"
+]
+},
+{
+"id": 143163520,
+"hw": "busway",
+"name": "De Ruijterkade",
+"len": 28.5,
+"stack": 13.9,
+"bad": 13.9,
+"at": [
+52.378875,
+4.902647
+],
+"rec": [],
+"cells": [
+"0_0"
+]
+},
+{
+"id": 243434767,
+"hw": "primary",
+"name": "Loodijk",
+"len": 93.3,
+"stack": 13.9,
+"bad": 13.9,
+"at": [
+52.279624,
+5.102263
+],
+"rec": [],
+"cells": [
+"13_-11"
+]
+},
+{
+"id": 243435052,
+"hw": "cycleway",
+"len": 93.1,
+"stack": 13.9,
+"bad": 13.9,
+"at": [
+52.279618,
+5.10218
+],
+"rec": [],
+"cells": [
+"13_-11"
+]
+},
+{
+"id": 43285159,
+"hw": "cycleway",
+"len": 69.3,
+"stack": 13.9,
+"bad": 13.9,
+"at": [
+52.376993,
+4.922117
+],
+"rec": [],
+"cells": [
+"1_0"
+]
+},
+{
+"id": 7051291,
+"hw": "secondary",
+"name": "Burgemeester Stramanweg",
+"len": 57,
+"stack": 13.9,
+"bad": 13.9,
+"at": [
+52.314705,
+4.943077
+],
+"rec": [],
+"cells": [
+"2_-7"
+]
+},
+{
+"id": 38524679,
+"hw": "tertiary",
+"name": "Witte Boogbrug",
+"len": 37.9,
+"stack": 13.9,
+"bad": 13.9,
+"at": [
+52.385984,
+4.950162
+],
+"rec": [],
+"cells": [
+"3_1"
+]
+},
+{
+"id": 7362548,
+"hw": "secondary",
+"name": "Beneluxbaan",
+"len": 21.6,
+"stack": 13.7,
+"bad": 13.7,
+"at": [
+52.321587,
+4.869004
+],
+"rec": [],
+"cells": [
+"-3_-6"
+]
+},
+{
+"id": 37626772,
+"hw": "secondary",
+"name": "Beneluxbaan",
+"len": 21.6,
+"stack": 13.7,
+"bad": 13.7,
+"at": [
+52.321485,
+4.869322
+],
+"rec": [],
+"cells": [
+"-3_-6"
+]
+},
+{
+"id": 324031770,
+"hw": "cycleway",
+"name": "Beneluxbaan",
+"len": 21.6,
+"stack": 13.7,
+"bad": 13.7,
+"at": [
+52.321487,
+4.869438
+],
+"rec": [],
+"cells": [
+"-3_-6"
+]
+},
+{
+"id": 324031775,
+"hw": "cycleway",
+"name": "Beneluxbaan",
+"len": 21.6,
+"stack": 13.7,
+"bad": 13.7,
+"at": [
+52.321585,
+4.868882
+],
+"rec": [],
+"cells": [
+"-3_-6"
+]
+},
+{
+"id": 128818880,
+"hw": "secondary",
+"name": "Burgemeester Stramanweg",
+"len": 58.2,
+"stack": 13.7,
+"bad": 13.7,
+"at": [
+52.314841,
+4.943184
+],
+"rec": [],
+"cells": [
+"2_-7"
+]
+},
+{
+"id": 7041278,
+"hw": "motorway",
+"name": "Ringweg-Noord",
+"len": 13.6,
+"stack": 13.6,
+"bad": 13.6,
+"at": [
+52.393887,
+4.963678
+],
+"rec": [],
+"cells": [
+"4_2"
+]
+},
+{
+"id": 1565876968,
+"hw": "primary",
+"len": 31.1,
+"stack": 13.5,
+"bad": 13.5,
+"at": [
+52.359187,
+4.905911
+],
+"rec": [],
+"cells": [
+"0_-2"
+]
+},
+{
+"id": 96940634,
+"hw": "unclassified",
+"name": "Vertrekpassage",
+"len": 15.4,
+"stack": 13.4,
+"bad": 13.4,
+"at": [
+52.308094,
+4.762965
+],
+"rec": [],
+"cells": [
+"-10_-7"
+]
+},
+{
+"id": 1240855535,
+"hw": "motorway_link",
+"len": 13.3,
+"stack": 13.3,
+"bad": 13.3,
+"at": [
+52.337837,
+4.891746
+],
+"rec": [
+"de-groene-zoom-under-europaboulevard"
+],
+"cells": [
+"-1_-4"
+]
+},
+{
+"id": 1509580952,
+"hw": "service",
+"len": 15.3,
+"stack": 13.3,
+"bad": 13.3,
+"at": [
+52.314618,
+4.94316
+],
+"rec": [],
+"cells": [
+"2_-7"
+]
+},
+{
+"id": 1239435577,
+"hw": "footway",
+"len": 13.2,
+"stack": 13.2,
+"bad": 13.2,
+"at": [
+52.339067,
+4.89116
+],
+"rec": [],
+"cells": [
+"-1_-4"
+]
+},
+{
+"id": 1302354782,
+"hw": "primary",
+"name": "Gooiseweg",
+"len": 13.1,
+"stack": 13.1,
+"bad": 13.1,
+"at": [
+52.348692,
+4.92385
+],
+"rec": [],
+"cells": [
+"1_-3"
+]
+},
+{
+"id": 604753328,
+"hw": "tertiary",
+"name": "Johan van Hasseltweg",
+"len": 13.1,
+"stack": 13.1,
+"bad": 13.1,
+"at": [
+52.388985,
+4.920225
+],
+"rec": [],
+"cells": [
+"1_2"
+]
+},
+{
+"id": 37009946,
+"hw": "tertiary",
+"name": "Schepenlaan",
+"len": 12.9,
+"stack": 12.9,
+"bad": 12.9,
+"at": [
+52.403041,
+4.912375
+],
+"rec": [],
+"cells": [
+"0_3"
+]
+},
+{
+"id": 37009948,
+"hw": "tertiary",
+"name": "Schepenlaan",
+"len": 12.9,
+"stack": 12.9,
+"bad": 12.9,
+"at": [
+52.40309,
+4.912581
+],
+"rec": [],
+"cells": [
+"0_3"
+]
+},
+{
+"id": 1302354774,
+"hw": "trunk",
+"name": "Gooiseweg",
+"len": 12.8,
+"stack": 12.8,
+"bad": 12.8,
+"at": [
+52.348635,
+4.923617
+],
+"rec": [],
+"cells": [
+"1_-3"
+]
+},
+{
+"id": 493631778,
+"hw": "service",
+"len": 35.9,
+"stack": 12.7,
+"bad": 12.7,
+"at": [
+52.341063,
+4.874912
+],
+"rec": [],
+"cells": [
+"-2_-4"
+]
+},
+{
+"id": 7370118,
+"hw": "secondary",
+"name": "Europaboulevard",
+"len": 12.7,
+"stack": 12.7,
+"bad": 12.7,
+"at": [
+52.337836,
+4.891754
+],
+"rec": [
+"de-groene-zoom-under-europaboulevard"
+],
+"cells": [
+"-1_-4"
+]
+},
+{
+"id": 27093361,
+"hw": "secondary",
+"name": "Kamperfoelieweg",
+"len": 14.8,
+"stack": 12.7,
+"bad": 12.7,
+"at": [
+52.400587,
+4.910535
+],
+"rec": [
+"kamperfoelieweg-cycle-underpass"
+],
+"cells": [
+"0_3"
+]
+},
+{
+"id": 1375424714,
+"hw": "trunk",
+"name": "Gooiseweg",
+"len": 12.7,
+"stack": 12.7,
+"bad": 12.7,
+"at": [
+52.327289,
+4.95409
+],
+"rec": [
+"waterhoenpad-under-gooiseweg"
+],
+"cells": [
+"3_-5"
+]
+},
+{
+"id": 1375424712,
+"hw": "trunk",
+"name": "Gooiseweg",
+"len": 12.6,
+"stack": 12.6,
+"bad": 12.6,
+"at": [
+52.327316,
+4.95385
+],
+"rec": [
+"waterhoenpad-under-gooiseweg"
+],
+"cells": [
+"3_-5"
+]
+},
+{
+"id": 7050159,
+"hw": "secondary",
+"name": "Meerkerkdreef",
+"len": 14.7,
+"stack": 12.6,
+"bad": 12.6,
+"at": [
+52.300104,
+4.977075
+],
+"rec": [],
+"cells": [
+"5_-8"
+]
+},
+{
+"id": 7382647,
+"hw": "motorway",
+"name": "Ringweg-West",
+"len": 12.5,
+"stack": 12.5,
+"bad": 12.5,
+"at": [
+52.365852,
+4.842365
+],
+"rec": [
+"auto-ringweg-west-3917-460"
+],
+"cells": [
+"-4_-1"
+]
+},
+{
+"id": 24729683,
+"hw": "motorway",
+"name": "Ringweg-West",
+"len": 12.5,
+"stack": 12.5,
+"bad": 12.5,
+"at": [
+52.363166,
+4.842231
+],
+"rec": [
+"auto-ringweg-west-3926-767"
+],
+"cells": [
+"-4_-1"
+]
+},
+{
+"id": 1270110115,
+"hw": "motorway_link",
+"len": 12.5,
+"stack": 12.5,
+"bad": 12.5,
+"at": [
+52.369221,
+4.841815
+],
+"rec": [],
+"cells": [
+"-4_-1"
+]
+},
+{
+"id": 379223591,
+"hw": "secondary",
+"name": "Nieuwe Purmerweg",
+"len": 18.8,
+"stack": 12.5,
+"bad": 12.5,
+"at": [
+52.394544,
+4.933882
+],
+"rec": [
+"nieuwe-purmerweg-south-cycle-underpass"
+],
+"cells": [
+"2_2"
+]
+},
+{
+"id": 7377181,
+"hw": "secondary",
+"name": "Cornelis Douwesweg",
+"len": 20.7,
+"stack": 12.4,
+"bad": 12.4,
+"at": [
+52.408189,
+4.890119
+],
+"rec": [
+"meteorenweg-under-cornelis-douwesweg"
+],
+"cells": [
+"-1_4"
+]
+},
+{
+"id": 7382648,
+"hw": "motorway",
+"name": "Ringweg-West",
+"len": 12.4,
+"stack": 12.4,
+"bad": 12.4,
+"at": [
+52.365944,
+4.842151
+],
+"rec": [
+"auto-ringweg-west-3917-460"
+],
+"cells": [
+"-4_-1"
+]
+},
+{
+"id": 181743960,
+"hw": "unclassified",
+"name": "Bijlmerdreef",
+"len": 22.8,
+"stack": 12.4,
+"bad": 12.4,
+"at": [
+52.31379,
+4.947993
+],
+"rec": [],
+"cells": [
+"3_-7"
+]
+},
+{
+"id": 139155967,
+"hw": "trunk",
+"name": "Gooiseweg",
+"len": 12.4,
+"stack": 12.4,
+"bad": 12.4,
+"at": [
+52.343088,
+4.932737
+],
+"rec": [
+"kruislaan-under-gooiseweg"
+],
+"cells": [
+"2_-3"
+]
+},
+{
+"id": 24729681,
+"hw": "motorway",
+"name": "Ringweg-West",
+"len": 12.3,
+"stack": 12.3,
+"bad": 12.3,
+"at": [
+52.363074,
+4.842445
+],
+"rec": [
+"auto-ringweg-west-3926-767"
+],
+"cells": [
+"-4_-1"
+]
+},
+{
+"id": 75919465,
+"hw": "motorway_link",
+"len": 12.3,
+"stack": 12.3,
+"bad": 12.3,
+"at": [
+52.369131,
+4.842502
+],
+"rec": [],
+"cells": [
+"-4_-1"
+]
+},
+{
+"id": 35949850,
+"hw": "motorway",
+"name": "Nieuwe Haagseweg",
+"len": 12.3,
+"stack": 12.3,
+"bad": 12.3,
+"at": [
+52.338778,
+4.821676
+],
+"rec": [
+"auto-nieuwe-haagseweg-5326-3451"
+],
+"cells": [
+"-6_-4"
+]
+},
+{
+"id": 175657342,
+"hw": "service",
+"len": 12.3,
+"stack": 12.3,
+"bad": 12.3,
+"at": [
+52.338935,
+4.890985
+],
+"rec": [],
+"cells": [
+"-1_-4"
+]
+},
+{
+"id": 175657344,
+"hw": "service",
+"len": 12.3,
+"stack": 12.3,
+"bad": 12.3,
+"at": [
+52.339021,
+4.891146
+],
+"rec": [],
+"cells": [
+"-1_-4"
+]
+},
+{
+"id": 1489499491,
+"hw": "motorway_link",
+"len": 12.3,
+"stack": 12.3,
+"bad": 12.3,
+"at": [
+52.337613,
+4.891228
+],
+"rec": [],
+"cells": [
+"-1_-4"
+]
+},
+{
+"id": 25664720,
+"hw": "tertiary",
+"name": "Heemstedestraat",
+"len": 38.9,
+"stack": 12.3,
+"bad": 12.3,
+"at": [
+52.351642,
+4.845312
+],
+"rec": [],
+"cells": [
+"-4_-3"
+]
+},
+{
+"id": 149656112,
+"hw": "cycleway",
+"name": "Heemstedestraat",
+"len": 38.9,
+"stack": 12.3,
+"bad": 12.3,
+"at": [
+52.351667,
+4.845311
+],
+"rec": [],
+"cells": [
+"-4_-3"
+]
+},
+{
+"id": 158540452,
+"hw": "footway",
+"len": 37,
+"stack": 12.3,
+"bad": 12.3,
+"at": [
+52.314931,
+4.961051
+],
+"rec": [],
+"cells": [
+"4_-7"
+]
+},
+{
+"id": 585599021,
+"hw": "cycleway",
+"len": 34.9,
+"stack": 22.5,
+"bad": 12.3,
+"at": [
+52.356046,
+4.84774
+],
+"rec": [],
+"cells": [
+"-4_-2"
+]
+},
+{
+"id": 1007111572,
+"hw": "motorway_link",
+"name": "Gaasperdammerweg",
+"len": 26.6,
+"stack": 12.3,
+"bad": 12.3,
+"at": [
+52.301521,
+4.951462
+],
+"rec": [],
+"cells": [
+"3_-8"
+]
+},
+{
+"id": 817147839,
+"hw": "footway",
+"len": 25.3,
+"stack": 15.3,
+"bad": 12.2,
+"at": [
+52.340688,
+4.873145
+],
+"rec": [],
+"cells": [
+"-2_-4"
+]
+},
+{
+"id": 740275350,
+"hw": "busway",
+"name": "Heemstedestraat",
+"len": 33.5,
+"stack": 12.2,
+"bad": 12.2,
+"at": [
+52.351579,
+4.845312
+],
+"rec": [],
+"cells": [
+"-4_-3"
+]
+},
+{
+"id": 436150730,
+"hw": "tertiary",
+"name": "Dolingadreef",
+"len": 36.5,
+"stack": 20.3,
+"bad": 12.2,
+"at": [
+52.320787,
+4.947182
+],
+"rec": [],
+"cells": [
+"3_-6"
+]
+},
+{
+"id": 35217026,
+"hw": "secondary",
+"name": "Jan van Galenstraat",
+"len": 51.9,
+"stack": 51.9,
+"bad": 12.2,
+"at": [
+52.372039,
+4.841762
+],
+"rec": [
+"auto-jan-van-galenstraat-3959-226"
+],
+"cells": [
+"-4_0"
+]
+},
+{
+"id": 1007111574,
+"hw": "motorway_link",
+"name": "Gaasperdammerweg",
+"len": 20.4,
+"stack": 12.2,
+"bad": 12.2,
+"at": [
+52.301121,
+4.951629
+],
+"rec": [],
+"cells": [
+"3_-8"
+]
+},
+{
+"id": 7375020,
+"hw": "secondary",
+"name": "Buitenveldertselaan",
+"len": 32.3,
+"stack": 12.1,
+"bad": 12.1,
+"at": [
+52.329001,
+4.869024
+],
+"rec": [],
+"cells": [
+"-3_-5"
+]
+},
+{
+"id": 46274796,
+"hw": "secondary",
+"name": "Buitenveldertselaan",
+"len": 32.2,
+"stack": 12.1,
+"bad": 12.1,
+"at": [
+52.329274,
+4.868694
+],
+"rec": [],
+"cells": [
+"-3_-5"
+]
+},
+{
+"id": 1485097480,
+"hw": "motorway",
+"name": "Ringweg-Oost",
+"len": 20.2,
+"stack": 12.1,
+"bad": 12.1,
+"at": [
+52.334864,
+4.936335
+],
+"rec": [],
+"cells": [
+"2_-4"
+]
+},
+{
+"id": 1485148854,
+"hw": "motorway",
+"len": 94.5,
+"stack": 12.1,
+"bad": 12.1,
+"at": [
+52.368174,
+4.756733
+],
+"rec": [],
+"cells": [
+"-10_-1"
+]
+},
+{
+"id": 677481958,
+"hw": "cycleway",
+"len": 31.9,
+"stack": 12,
+"bad": 12,
+"at": [
+52.329272,
+4.868573
+],
+"rec": [],
+"cells": [
+"-3_-5"
+]
+},
+{
+"id": 799403405,
+"hw": "platform",
+"len": 33.2,
+"stack": 12,
+"bad": 12,
+"at": [
+52.351609,
+4.845308
+],
+"rec": [],
+"cells": [
+"-4_-3"
+]
+},
+{
+"id": 27256755,
+"hw": "cycleway",
+"name": "Piet Kranenbergpad",
+"len": 25.9,
+"stack": 12,
+"bad": 12,
+"at": [
+52.34482,
+4.850867
+],
+"rec": [],
+"cells": [
+"-4_-3"
+]
+},
+{
+"id": 1136499560,
+"hw": "service",
+"len": 12,
+"stack": 12,
+"bad": 12,
+"at": [
+52.399669,
+4.938703
+],
+"rec": [],
+"cells": [
+"2_3"
+]
+},
+{
+"id": 1136499562,
+"hw": "service",
+"len": 12,
+"stack": 12,
+"bad": 12,
+"at": [
+52.399788,
+4.93867
+],
+"rec": [],
+"cells": [
+"2_3"
+]
+},
+{
+"id": 7040584,
+"hw": "motorway",
+"len": 81.8,
+"stack": 41.9,
+"bad": 12,
+"at": [
+52.348413,
+4.970307
+],
+"rec": [],
+"cells": [
+"4_-3"
+]
+},
+{
+"id": 9082072,
+"hw": "cycleway",
+"name": "Provincialeweg",
+"len": 84,
+"stack": 12,
+"bad": 12,
+"at": [
+52.302748,
+5.020284
+],
+"rec": [],
+"cells": [
+"8_-8"
+]
+},
+{
+"id": 29409995,
+"hw": "footway",
+"len": 42.1,
+"stack": 12,
+"bad": 12,
+"at": [
+52.360414,
+4.803394
+],
+"rec": [],
+"cells": [
+"-7_-2"
+]
+},
+{
+"id": 225613900,
+"hw": "cycleway",
+"name": "Zuiderzeeweg",
+"len": 14,
+"stack": 12,
+"bad": 12,
+"at": [
+52.366035,
+4.958233
+],
+"rec": [],
+"cells": [
+"3_-1"
+]
+},
+{
+"id": 7368912,
+"hw": "motorway",
+"len": 27.9,
+"stack": 11.9,
+"bad": 11.9,
+"at": [
+52.328515,
+4.915153
+],
+"rec": [],
+"cells": [
+"1_-5"
+]
+},
+{
+"id": 1050601081,
+"hw": "secondary",
+"name": "Karspeldreef",
+"len": 33.7,
+"stack": 11.9,
+"bad": 11.9,
+"at": [
+52.310798,
+4.9638
+],
+"rec": [],
+"cells": [
+"4_-7"
+]
+},
+{
+"id": 7041277,
+"hw": "motorway",
+"name": "Ringweg-Noord",
+"len": 13.9,
+"stack": 11.9,
+"bad": 11.9,
+"at": [
+52.393904,
+4.963396
+],
+"rec": [],
+"cells": [
+"4_2"
+]
+},
+{
+"id": 821959204,
+"hw": "motorway",
+"len": 29.3,
+"stack": 11.8,
+"bad": 11.8,
+"at": [
+52.298844,
+4.943812
+],
+"rec": [],
+"cells": [
+"2_-8"
+]
+},
+{
+"id": 191456708,
+"hw": "platform",
+"len": 34.1,
+"stack": 11.8,
+"bad": 11.8,
+"at": [
+52.35155,
+4.845306
+],
+"rec": [],
+"cells": [
+"-4_-3"
+]
+},
+{
+"id": 565513713,
+"hw": "trunk",
+"name": "Gooiseweg",
+"len": 45.3,
+"stack": 11.8,
+"bad": 11.8,
+"at": [
+52.336693,
+4.942567
+],
+"rec": [],
+"cells": [
+"2_-4"
+]
+},
+{
+"id": 1136499561,
+"hw": "service",
+"len": 11.8,
+"stack": 11.8,
+"bad": 11.8,
+"at": [
+52.399766,
+4.938728
+],
+"rec": [],
+"cells": [
+"2_3"
+]
+},
+{
+"id": 1138267477,
+"hw": "secondary",
+"name": "IJdoornlaan",
+"len": 11.8,
+"stack": 11.8,
+"bad": 11.8,
+"at": [
+52.399687,
+4.943906
+],
+"rec": [
+"slufter-under-ijdoornlaan"
+],
+"cells": [
+"2_3"
+]
+},
+{
+"id": 1050601082,
+"hw": "secondary",
+"name": "Karspeldreef",
+"len": 33.5,
+"stack": 11.8,
+"bad": 11.8,
+"at": [
+52.310907,
+4.963867
+],
+"rec": [],
+"cells": [
+"4_-7"
+]
+},
+{
+"id": 26982268,
+"hw": "secondary",
+"name": "Parnassusweg",
+"len": 11.8,
+"stack": 11.8,
+"bad": 11.8,
+"at": [
+52.340921,
+4.868322
+],
+"rec": [
+"parnassusweg-cycle-underpass"
+],
+"cells": [
+"-3_-4"
+]
+},
+{
+"id": 26982270,
+"hw": "secondary",
+"name": "Parnassusweg",
+"len": 11.8,
+"stack": 11.8,
+"bad": 11.8,
+"at": [
+52.34084,
+4.868532
+],
+"rec": [
+"parnassusweg-cycle-underpass"
+],
+"cells": [
+"-3_-4"
+]
+},
+{
+"id": 1489479680,
+"hw": "motorway_link",
+"len": 11.7,
+"stack": 11.7,
+"bad": 11.7,
+"at": [
+52.337251,
+4.892498
+],
+"rec": [],
+"cells": [
+"-1_-4"
+]
+},
+{
+"id": 378320495,
+"hw": "tertiary",
+"name": "Waddenweg",
+"len": 11.7,
+"stack": 11.7,
+"bad": 11.7,
+"at": [
+52.397829,
+4.931692
+],
+"rec": [
+"waddenweg-east-cycle-underpass"
+],
+"cells": [
+"2_3"
+]
+},
+{
+"id": 1138267476,
+"hw": "secondary",
+"name": "IJdoornlaan",
+"len": 11.7,
+"stack": 11.7,
+"bad": 11.7,
+"at": [
+52.399667,
+4.943714
+],
+"rec": [
+"slufter-under-ijdoornlaan"
+],
+"cells": [
+"2_3"
+]
+},
+{
+"id": 1039611531,
+"hw": "footway",
+"len": 11.7,
+"stack": 11.7,
+"bad": 11.7,
+"at": [
+52.295669,
+4.957413
+],
+"rec": [],
+"cells": [
+"3_-9"
+]
+},
+{
+"id": 1217522740,
+"hw": "busway",
+"name": "Johan van Hasseltweg",
+"len": 23.3,
+"stack": 11.7,
+"bad": 11.7,
+"at": [
+52.389299,
+4.919226
+],
+"rec": [],
+"cells": [
+"1_2"
+]
+},
+{
+"id": 35582930,
+"hw": "secondary",
+"name": "Nieuwe Purmerweg",
+"len": 11.7,
+"stack": 11.7,
+"bad": 11.7,
+"at": [
+52.396743,
+4.928417
+],
+"rec": [],
+"cells": [
+"1_2"
+]
+},
+{
+"id": 55239575,
+"hw": "secondary",
+"name": "Nieuwe Purmerweg",
+"len": 19.6,
+"stack": 11.7,
+"bad": 11.7,
+"at": [
+52.393757,
+4.935977
+],
+"rec": [],
+"cells": [
+"2_2"
+]
+},
+{
+"id": 7379868,
+"hw": "motorway_link",
+"name": "Ringweg-West",
+"len": 17.4,
+"stack": 15.5,
+"bad": 11.6,
+"at": [
+52.406131,
+4.854894
+],
+"rec": [],
+"cells": [
+"-4_4"
+]
+},
+{
+"id": 378320515,
+"hw": "secondary",
+"name": "IJdoornlaan",
+"len": 11.6,
+"stack": 11.6,
+"bad": 11.6,
+"at": [
+52.399432,
+4.93998
+],
+"rec": [],
+"cells": [
+"2_3"
+]
+},
+{
+"id": 378320516,
+"hw": "secondary",
+"name": "IJdoornlaan",
+"len": 11.6,
+"stack": 11.6,
+"bad": 11.6,
+"at": [
+52.399429,
+4.939807
+],
+"rec": [],
+"cells": [
+"2_3"
+]
+},
+{
+"id": 23063764,
+"hw": "primary",
+"name": "Vertrekpassage",
+"len": 176.7,
+"stack": 11.6,
+"bad": 11.6,
+"at": [
+52.308101,
+4.762959
+],
+"rec": [],
+"cells": [
+"-10_-7"
+]
+},
+{
+"id": 35582928,
+"hw": "secondary",
+"name": "Nieuwe Purmerweg",
+"len": 11.6,
+"stack": 11.6,
+"bad": 11.6,
+"at": [
+52.396612,
+4.928096
+],
+"rec": [],
+"cells": [
+"1_2"
+]
+},
+{
+"id": 379223609,
+"hw": "secondary",
+"name": "Nieuwe Purmerweg",
+"len": 21.3,
+"stack": 11.6,
+"bad": 11.6,
+"at": [
+52.393758,
+4.936223
+],
+"rec": [],
+"cells": [
+"2_2"
+]
+},
+{
+"id": 7377182,
+"hw": "secondary",
+"name": "Cornelis Douwesweg",
+"len": 23,
+"stack": 11.5,
+"bad": 11.5,
+"at": [
+52.408145,
+4.889883
+],
+"rec": [
+"meteorenweg-under-cornelis-douwesweg"
+],
+"cells": [
+"-1_4"
+]
+},
+{
+"id": 178880582,
+"hw": "tertiary",
+"name": "Valburgdreef",
+"len": 15.3,
+"stack": 11.5,
+"bad": 11.5,
+"at": [
+52.30154,
+4.986368
+],
+"rec": [],
+"cells": [
+"5_-8"
+]
+},
+{
+"id": 499557539,
+"hw": "motorway_link",
+"len": 30.3,
+"stack": 15.2,
+"bad": 11.4,
+"at": [
+52.298992,
+4.943677
+],
+"rec": [],
+"cells": [
+"2_-8"
+]
+},
+{
+"id": 965390363,
+"hw": "primary",
+"name": "Loosdrechtdreef",
+"len": 13.3,
+"stack": 11.4,
+"bad": 11.4,
+"at": [
+52.314059,
+4.991918
+],
+"rec": [],
+"cells": [
+"6_-7"
+]
+},
+{
+"id": 965390365,
+"hw": "primary",
+"name": "Loosdrechtdreef",
+"len": 13.3,
+"stack": 11.4,
+"bad": 11.4,
+"at": [
+52.314165,
+4.991966
+],
+"rec": [],
+"cells": [
+"6_-7"
+]
+},
+{
+"id": 8040493,
+"hw": "footway",
+"len": 21.3,
+"stack": 16.8,
+"bad": 11.4,
+"at": [
+52.388659,
+4.839199
+],
+"rec": [
+"sloterdijk-carrascoplein"
+],
+"cells": [
+"-5_2"
+]
+},
+{
+"id": 1376740187,
+"hw": "motorway_link",
+"len": 11.4,
+"stack": 11.4,
+"bad": 11.4,
+"at": [
+52.335815,
+4.941955
+],
+"rec": [],
+"cells": [
+"2_-4"
+]
+},
+{
+"id": 468433191,
+"hw": "secondary",
+"name": "Nieuwe Purmerweg",
+"len": 19,
+"stack": 11.4,
+"bad": 11.4,
+"at": [
+52.394536,
+4.933667
+],
+"rec": [
+"nieuwe-purmerweg-south-cycle-underpass"
+],
+"cells": [
+"2_2"
+]
+},
+{
+"id": 468731131,
+"hw": "steps",
+"len": 11.3,
+"stack": 11.3,
+"bad": 11.3,
+"at": [
+52.331494,
+4.91684
+],
+"rec": [],
+"cells": [
+"1_-5"
+]
+},
+{
+"id": 965390362,
+"hw": "cycleway",
+"name": "Gaasperdammerpad",
+"len": 13.2,
+"stack": 11.3,
+"bad": 11.3,
+"at": [
+52.314122,
+4.992063
+],
+"rec": [],
+"cells": [
+"6_-7"
+]
+},
+{
+"id": 324836075,
+"hw": "secondary",
+"name": "IJdoornlaan",
+"len": 11.3,
+"stack": 11.3,
+"bad": 11.3,
+"at": [
+52.399942,
+4.93849
+],
+"rec": [],
+"cells": [
+"2_3"
+]
+},
+{
+"id": 1136499564,
+"hw": "service",
+"name": "IJdoornlaan",
+"len": 11.3,
+"stack": 11.3,
+"bad": 11.3,
+"at": [
+52.399937,
+4.938474
+],
+"rec": [],
+"cells": [
+"2_3"
+]
+},
+{
+"id": 808141436,
+"hw": "busway",
+"name": "Europaboulevard",
+"len": 13,
+"stack": 11.2,
+"bad": 11.2,
+"at": [
+52.337734,
+4.891911
+],
+"rec": [
+"de-groene-zoom-under-europaboulevard"
+],
+"cells": [
+"-1_-4"
+]
+},
+{
+"id": 1050599784,
+"hw": "secondary",
+"name": "Karspeldreef",
+"len": 11,
+"stack": 11,
+"bad": 11,
+"at": [
+52.311596,
+4.965823
+],
+"rec": [],
+"cells": [
+"4_-7"
+]
+},
+{
+"id": 4436686,
+"hw": "footway",
+"name": "Nesciobrug",
+"len": 57.8,
+"stack": 11,
+"bad": 11,
+"at": [
+52.356976,
+4.970303
+],
+"rec": [],
+"cells": [
+"4_-2"
+]
+},
+{
+"id": 821959188,
+"hw": "secondary",
+"name": "Karspeldreef",
+"len": 10.9,
+"stack": 10.9,
+"bad": 10.9,
+"at": [
+52.311461,
+4.965799
+],
+"rec": [],
+"cells": [
+"4_-7"
+]
+},
+{
+"id": 1050601073,
+"hw": "footway",
+"len": 10.9,
+"stack": 10.9,
+"bad": 10.9,
+"at": [
+52.311437,
+4.965821
+],
+"rec": [],
+"cells": [
+"4_-7"
+]
+},
+{
+"id": 1380427077,
+"hw": "footway",
+"len": 10.9,
+"stack": 10.9,
+"bad": 10.9,
+"at": [
+52.311585,
+4.965686
+],
+"rec": [],
+"cells": [
+"4_-7"
+]
+},
+{
+"id": 1217522733,
+"hw": "trunk_link",
+"name": "Johan van Hasseltweg",
+"len": 17.3,
+"stack": 17.3,
+"bad": 10.8,
+"at": [
+52.389599,
+4.919453
+],
+"rec": [],
+"cells": [
+"1_2"
+]
+},
+{
+"id": 708628804,
+"hw": "secondary",
+"name": "Europaboulevard",
+"len": 12.9,
+"stack": 10.7,
+"bad": 10.7,
+"at": [
+52.337729,
+4.892052
+],
+"rec": [
+"de-groene-zoom-under-europaboulevard"
+],
+"cells": [
+"-1_-4"
+]
+},
+{
+"id": 1320806632,
+"hw": "secondary",
+"name": "Johan van Hasseltweg",
+"len": 55.2,
+"stack": 38.9,
+"bad": 10.7,
+"at": [
+52.389484,
+4.919155
+],
+"rec": [],
+"cells": [
+"1_2"
+]
+},
+{
+"id": 1549628301,
+"hw": "tertiary",
+"name": "Meerkerkdreef",
+"len": 10.6,
+"stack": 10.6,
+"bad": 10.6,
+"at": [
+52.301978,
+4.965266
+],
+"rec": [],
+"cells": [
+"4_-8"
+]
+},
+{
+"id": 1549628303,
+"hw": "tertiary",
+"name": "Meerkerkdreef",
+"len": 10.6,
+"stack": 10.6,
+"bad": 10.6,
+"at": [
+52.302003,
+4.965082
+],
+"rec": [],
+"cells": [
+"4_-8"
+]
+},
+{
+"id": 27093358,
+"hw": "secondary",
+"name": "Kamperfoelieweg",
+"len": 14.8,
+"stack": 10.6,
+"bad": 10.6,
+"at": [
+52.400519,
+4.910876
+],
+"rec": [
+"kamperfoelieweg-cycle-underpass"
+],
+"cells": [
+"0_3"
+]
+},
+{
+"id": 385279886,
+"hw": "cycleway",
+"len": 25.3,
+"stack": 10.6,
+"bad": 10.6,
+"at": [
+52.389768,
+4.917601
+],
+"rec": [],
+"cells": [
+"1_2"
+]
+},
+{
+"id": 436150696,
+"hw": "secondary",
+"name": "Daalwijkdreef",
+"len": 16.9,
+"stack": 10.5,
+"bad": 10.5,
+"at": [
+52.324584,
+4.959124
+],
+"rec": [],
+"cells": [
+"4_-6"
+]
+},
+{
+"id": 407264078,
+"hw": "steps",
+"len": 28,
+"stack": 10.3,
+"bad": 10.3,
+"at": [
+52.379492,
+4.968483
+],
+"rec": [],
+"cells": [
+"4_1"
+]
+},
+{
+"id": 28389856,
+"hw": "tertiary",
+"name": "Stellingweg",
+"len": 10.3,
+"stack": 10.3,
+"bad": 10.3,
+"at": [
+52.420389,
+4.883968
+],
+"rec": [],
+"cells": [
+"-2_5"
+]
+},
+{
+"id": 202663970,
+"hw": "footway",
+"name": "Albert Helmanbrug",
+"len": 24.6,
+"stack": 10.3,
+"bad": 10.3,
+"at": [
+52.314091,
+4.959416
+],
+"rec": [],
+"cells": [
+"4_-7"
+]
+},
+{
+"id": 1143061889,
+"hw": "footway",
+"len": 34.9,
+"stack": 22.6,
+"bad": 10.3,
+"at": [
+52.356014,
+4.847728
+],
+"rec": [],
+"cells": [
+"-4_-2"
+]
+},
+{
+"id": 38245929,
+"hw": "tertiary",
+"name": "Heemstedestraat",
+"len": 38.9,
+"stack": 10.2,
+"bad": 10.2,
+"at": [
+52.351517,
+4.845163
+],
+"rec": [],
+"cells": [
+"-4_-3"
+]
+},
+{
+"id": 149656117,
+"hw": "cycleway",
+"name": "Heemstedestraat",
+"len": 38.9,
+"stack": 10.2,
+"bad": 10.2,
+"at": [
+52.351491,
+4.845163
+],
+"rec": [],
+"cells": [
+"-4_-3"
+]
+},
+{
+"id": 27244085,
+"hw": "motorway",
+"name": "Ringweg-West",
+"len": 40.8,
+"stack": 20.4,
+"bad": 10.2,
+"at": [
+52.386213,
+4.844612
+],
+"rec": [],
+"cells": [
+"-4_1"
+]
+},
+{
+"id": 1050601079,
+"hw": "footway",
+"len": 33.3,
+"stack": 10.2,
+"bad": 10.2,
+"at": [
+52.310908,
+4.963708
+],
+"rec": [],
+"cells": [
+"4_-7"
+]
+},
+{
+"id": 7038500,
+"hw": "tertiary",
+"name": "Rijnkade",
+"len": 48.8,
+"stack": 10.2,
+"bad": 10.2,
+"at": [
+52.304913,
+5.023767
+],
+"rec": [],
+"cells": [
+"8_-8"
+]
+},
+{
+"id": 7382639,
+"hw": "motorway",
+"name": "Ringweg-West",
+"len": 54.8,
+"stack": 22.3,
+"bad": 10.2,
+"at": [
+52.375119,
+4.843001
+],
+"rec": [],
+"cells": [
+"-4_0"
+]
+},
+{
+"id": 469571544,
+"hw": "cycleway",
+"len": 22.5,
+"stack": 10.2,
+"bad": 10.2,
+"at": [
+52.393794,
+4.936295
+],
+"rec": [],
+"cells": [
+"2_2"
+]
+},
+{
+"id": 7050532,
+"hw": "motorway",
+"len": 69,
+"stack": 24.4,
+"bad": 10.1,
+"at": [
+52.278414,
+4.953767
+],
+"rec": [],
+"cells": [
+"3_-11"
+]
+},
+{
+"id": 222452184,
+"hw": "platform",
+"name": "Geldershoofd",
+"len": 76.2,
+"stack": 10.1,
+"bad": 10.1,
+"at": [
+52.325265,
+4.970825
+],
+"rec": [],
+"cells": [
+"4_-5"
+]
+},
+{
+"id": 27179022,
+"hw": "cycleway",
+"name": "Jan Wilsbrug",
+"len": 68.5,
+"stack": 10.1,
+"bad": 10.1,
+"at": [
+52.344438,
+4.851032
+],
+"rec": [],
+"cells": [
+"-4_-3"
+]
+},
+{
+"id": 604753334,
+"hw": "tertiary",
+"name": "Johan van Hasseltweg",
+"len": 19.6,
+"stack": 10.1,
+"bad": 10.1,
+"at": [
+52.388902,
+4.920363
+],
+"rec": [],
+"cells": [
+"1_2"
+]
+},
+{
+"id": 7047734,
+"hw": "motorway",
+"len": 28,
+"stack": 10,
+"bad": 10,
+"at": [
+52.328354,
+4.914836
+],
+"rec": [],
+"cells": [
+"1_-5"
+]
+},
+{
+"id": 888274552,
+"hw": "cycleway",
+"name": "Nellesteinpad",
+"len": 25.9,
+"stack": 10,
+"bad": 10,
+"at": [
+52.311232,
+4.977833
+],
+"rec": [],
+"cells": [
+"5_-7"
+]
+},
+{
+"id": 45976554,
+"hw": "cycleway",
+"name": "Buitenveldertselaan",
+"len": 32.1,
+"stack": 10,
+"bad": 10,
+"at": [
+52.329001,
+4.869139
+],
+"rec": [],
+"cells": [
+"-3_-5"
+]
+},
+{
+"id": 623038627,
+"hw": "secondary",
+"name": "Karspeldreef",
+"len": 52.1,
+"stack": 18,
+"bad": 10,
+"at": [
+52.310253,
+4.961968
+],
+"rec": [],
+"cells": [
+"4_-7"
+]
+},
+{
+"id": 509467996,
+"hw": "footway",
+"name": "Willy den Oudenbrug",
+"len": 22,
+"stack": 10,
+"bad": 10,
+"at": [
+52.372951,
+4.971717
+],
+"rec": [],
+"cells": [
+"4_0"
+]
+},
+{
+"id": 7038514,
+"hw": "primary",
+"name": "Provincialeweg",
+"len": 83.8,
+"stack": 10,
+"bad": 10,
+"at": [
+52.302795,
+5.020281
+],
+"rec": [],
+"cells": [
+"8_-8"
+]
+},
+{
+"id": 482694231,
+"hw": "cycleway",
+"name": "Bongerdbrug",
+"len": 61.7,
+"stack": 9.9,
+"bad": 9.9,
+"at": [
+52.406045,
+4.906716
+],
+"rec": [],
+"cells": [
+"0_4"
+]
+},
+{
+"id": 1411166701,
+"hw": "footway",
+"len": 61.5,
+"stack": 9.9,
+"bad": 9.9,
+"at": [
+52.406107,
+4.906654
+],
+"rec": [],
+"cells": [
+"0_4"
+]
+},
+{
+"id": 27090236,
+"hw": "cycleway",
+"len": 15.9,
+"stack": 9.9,
+"bad": 9.9,
+"at": [
+52.38699,
+4.968211
+],
+"rec": [],
+"cells": [
+"4_1"
+]
+},
+{
+"id": 70378303,
+"hw": "footway",
+"len": 25.7,
+"stack": 9.9,
+"bad": 9.9,
+"at": [
+52.350043,
+4.802393
+],
+"rec": [],
+"cells": [
+"-7_-3"
+]
+},
+{
+"id": 1050601076,
+"hw": "footway",
+"len": 33.6,
+"stack": 9.9,
+"bad": 9.9,
+"at": [
+52.31076,
+4.963836
+],
+"rec": [],
+"cells": [
+"4_-7"
+]
+},
+{
+"id": 444753000,
+"hw": "footway",
+"len": 131.7,
+"stack": 99.9,
+"bad": 9.9,
+"at": [
+52.38763,
+4.839135
+],
+"rec": [
+"sloterdijk-carrascoplein"
+],
+"cells": [
+"-5_1"
+]
+},
+{
+"id": 440995083,
+"hw": "motorway_link",
+"name": "Ringweg-West",
+"len": 17.6,
+"stack": 13.7,
+"bad": 9.8,
+"at": [
+52.406138,
+4.854879
+],
+"rec": [],
+"cells": [
+"-4_4"
+]
+},
+{
+"id": 35279864,
+"hw": "cycleway",
+"len": 49,
+"stack": 9.8,
+"bad": 9.8,
+"at": [
+52.304917,
+5.023627
+],
+"rec": [],
+"cells": [
+"8_-8"
+]
+},
+{
+"id": 439955946,
+"hw": "cycleway",
+"name": "Gaasperdammerpad",
+"len": 19.5,
+"stack": 9.8,
+"bad": 9.8,
+"at": [
+52.301199,
+4.954901
+],
+"rec": [],
+"cells": [
+"3_-8"
+]
+},
+{
+"id": 45356824,
+"hw": "cycleway",
+"name": "Kraaienplein",
+"len": 76.3,
+"stack": 9.7,
+"bad": 9.7,
+"at": [
+52.386425,
+4.914468
+],
+"rec": [],
+"cells": [
+"0_1"
+]
+},
+{
+"id": 93219124,
+"hw": "cycleway",
+"name": "Kraaienplein",
+"len": 76.3,
+"stack": 9.7,
+"bad": 9.7,
+"at": [
+52.386877,
+4.913642
+],
+"rec": [],
+"cells": [
+"0_1"
+]
+},
+{
+"id": 39952967,
+"hw": "cycleway",
+"len": 51.9,
+"stack": 51.9,
+"bad": 9.7,
+"at": [
+52.371938,
+4.841754
+],
+"rec": [
+"auto-jan-van-galenstraat-3959-226"
+],
+"cells": [
+"-4_0"
+]
+},
+{
+"id": 641212246,
+"hw": "cycleway",
+"name": "Piet Moeskopspad",
+"len": 15.5,
+"stack": 9.7,
+"bad": 9.7,
+"at": [
+52.381362,
+4.77676
+],
+"rec": [],
+"cells": [
+"-9_1"
+]
+},
+{
+"id": 379223606,
+"hw": "cycleway",
+"len": 19.4,
+"stack": 9.7,
+"bad": 9.7,
+"at": [
+52.393725,
+4.935903
+],
+"rec": [],
+"cells": [
+"2_2"
+]
+},
+{
+"id": 1007111573,
+"hw": "motorway",
+"name": "Gaasperdammerweg",
+"len": 17.5,
+"stack": 9.7,
+"bad": 9.7,
+"at": [
+52.301128,
+4.951629
+],
+"rec": [],
+"cells": [
+"3_-8"
+]
+},
+{
+"id": 7040875,
+"hw": "motorway",
+"name": "Ringweg-Noord",
+"len": 15.4,
+"stack": 9.6,
+"bad": 9.6,
+"at": [
+52.387187,
+4.969084
+],
+"rec": [],
+"cells": [
+"4_1"
+]
+},
+{
+"id": 1074736508,
+"hw": "footway",
+"len": 96,
+"stack": 13.8,
+"bad": 9.6,
+"at": [
+52.389503,
+4.839103
+],
+"rec": [
+"sloterdijk-carrascoplein"
+],
+"cells": [
+"-5_2"
+]
+},
+{
+"id": 604753323,
+"hw": "busway",
+"name": "Johan van Hasseltweg",
+"len": 9.6,
+"stack": 9.6,
+"bad": 9.6,
+"at": [
+52.389376,
+4.919028
+],
+"rec": [],
+"cells": [
+"1_2"
+]
+},
+{
+"id": 422941566,
+"hw": "motorway",
+"len": 21,
+"stack": 9.6,
+"bad": 9.6,
+"at": [
+52.324966,
+5.005354
+],
+"rec": [],
+"cells": [
+"7_-6"
+]
+},
+{
+"id": 181155173,
+"hw": "footway",
+"len": 9.5,
+"stack": 9.5,
+"bad": 9.5,
+"at": [
+52.313874,
+4.943363
+],
+"rec": [],
+"cells": [
+"2_-7"
+]
+},
+{
+"id": 219319770,
+"hw": "steps",
+"len": 11.3,
+"stack": 9.4,
+"bad": 9.4,
+"at": [
+52.331885,
+4.918158
+],
+"rec": [],
+"cells": [
+"1_-5"
+]
+},
+{
+"id": 422947133,
+"hw": "unclassified",
+"name": "Breedlandpad",
+"len": 9.4,
+"stack": 9.4,
+"bad": 9.4,
+"at": [
+52.330357,
+5.018242
+],
+"rec": [],
+"cells": [
+"8_-5"
+]
+},
+{
+"id": 762662220,
+"hw": "tertiary",
+"name": "Mosplein",
+"len": 13.1,
+"stack": 9.4,
+"bad": 9.4,
+"at": [
+52.391838,
+4.912249
+],
+"rec": [],
+"cells": [
+"0_2"
+]
+},
+{
+"id": 1319633065,
+"hw": "footway",
+"len": 12.3,
+"stack": 9.1,
+"bad": 9.1,
+"at": [
+52.330054,
+4.895779
+],
+"rec": [],
+"cells": [
+"-1_-5"
+]
+},
+{
+"id": 28658878,
+"hw": "tertiary",
+"name": "Mosplein",
+"len": 13,
+"stack": 9,
+"bad": 9,
+"at": [
+52.391693,
+4.912331
+],
+"rec": [],
+"cells": [
+"0_2"
+]
+},
+{
+"id": 693526970,
+"hw": "unclassified",
+"name": "Het Breed",
+"len": 9,
+"stack": 9,
+"bad": 9,
+"at": [
+52.394941,
+4.933283
+],
+"rec": [
+"het-breed-cycle-underpass"
+],
+"cells": [
+"2_2"
+]
+},
+{
+"id": 1486929399,
+"hw": "trunk",
+"name": "Gooiseweg",
+"len": 8.9,
+"stack": 8.9,
+"bad": 8.9,
+"at": [
+52.325752,
+4.955405
+],
+"rec": [],
+"cells": [
+"3_-5"
+]
+},
+{
+"id": 707002642,
+"hw": "secondary_link",
+"len": 8.8,
+"stack": 8.8,
+"bad": 8.8,
+"at": [
+52.345667,
+4.836993
+],
+"rec": [],
+"cells": [
+"-5_-3"
+]
+},
+{
+"id": 390691648,
+"hw": "footway",
+"len": 21.9,
+"stack": 8.8,
+"bad": 8.8,
+"at": [
+52.389517,
+4.839116
+],
+"rec": [
+"sloterdijk-carrascoplein"
+],
+"cells": [
+"-5_2"
+]
+},
+{
+"id": 726132099,
+"hw": "primary",
+"name": "Vertrekpassage",
+"len": 10.9,
+"stack": 8.7,
+"bad": 8.7,
+"at": [
+52.309787,
+4.759299
+],
+"rec": [],
+"cells": [
+"-10_-7"
+]
+},
+{
+"id": 172500933,
+"hw": "footway",
+"name": "Kramatwegbrug",
+"len": 21.1,
+"stack": 8.7,
+"bad": 8.7,
+"at": [
+52.364797,
+4.947138
+],
+"rec": [],
+"cells": [
+"3_-1"
+]
+},
+{
+"id": 550109935,
+"hw": "footway",
+"len": 14.9,
+"stack": 8.5,
+"bad": 8.5,
+"at": [
+52.378168,
+4.779153
+],
+"rec": [],
+"cells": [
+"-9_0"
+]
+},
+{
+"id": 7040873,
+"hw": "motorway",
+"name": "Ringweg-Noord",
+"len": 14.8,
+"stack": 8.4,
+"bad": 8.4,
+"at": [
+52.387146,
+4.969371
+],
+"rec": [
+"weerslootpad-under-a10-oost"
+],
+"cells": [
+"4_1"
+]
+},
+{
+"id": 813702627,
+"hw": "tertiary",
+"name": "Molenaarsweg",
+"len": 12.6,
+"stack": 8.4,
+"bad": 8.4,
+"at": [
+52.421231,
+4.885372
+],
+"rec": [
+"tunnel-molenaarsweg"
+],
+"cells": [
+"-1_5"
+]
+},
+{
+"id": 436150693,
+"hw": "secondary",
+"name": "Daalwijkdreef",
+"len": 16.8,
+"stack": 8.4,
+"bad": 8.4,
+"at": [
+52.324504,
+4.959092
+],
+"rec": [],
+"cells": [
+"4_-6"
+]
+},
+{
+"id": 7040795,
+"hw": "secondary",
+"name": "Zuiderzeeweg",
+"len": 14.7,
+"stack": 8.4,
+"bad": 8.4,
+"at": [
+52.39014,
+4.967192
+],
+"rec": [
+"auto-zuiderzeeweg-4534-2213"
+],
+"cells": [
+"4_2"
+]
+},
+{
+"id": 707002638,
+"hw": "secondary_link",
+"len": 8.3,
+"stack": 8.3,
+"bad": 8.3,
+"at": [
+52.345823,
+4.837074
+],
+"rec": [],
+"cells": [
+"-5_-3"
+]
+},
+{
+"id": 35949854,
+"hw": "motorway",
+"name": "Nieuwe Haagseweg",
+"len": 12.4,
+"stack": 8.3,
+"bad": 8.3,
+"at": [
+52.338295,
+4.821547
+],
+"rec": [
+"auto-nieuwe-haagseweg-5326-3505"
+],
+"cells": [
+"-6_-4"
+]
+},
+{
+"id": 550109922,
+"hw": "cycleway",
+"name": "Nico Broekhuysenweg",
+"len": 18.6,
+"stack": 8.3,
+"bad": 8.3,
+"at": [
+52.376641,
+4.777023
+],
+"rec": [],
+"cells": [
+"-9_0"
+]
+},
+{
+"id": 76025467,
+"hw": "motorway_link",
+"len": 14.6,
+"stack": 8.3,
+"bad": 8.3,
+"at": [
+52.387171,
+4.969486
+],
+"rec": [
+"weerslootpad-under-a10-oost"
+],
+"cells": [
+"4_1"
+]
+},
+{
+"id": 1225266156,
+"hw": "service",
+"len": 22.7,
+"stack": 8.3,
+"bad": 8.3,
+"at": [
+52.382171,
+4.960888
+],
+"rec": [],
+"cells": [
+"4_1"
+]
+},
+{
+"id": 73849942,
+"hw": "cycleway",
+"name": "Gulden Kruispad",
+"len": 20.8,
+"stack": 8.3,
+"bad": 8.3,
+"at": [
+52.315522,
+4.960532
+],
+"rec": [],
+"cells": [
+"4_-7"
+]
+},
+{
+"id": 424597223,
+"hw": "steps",
+"len": 28.5,
+"stack": 8.2,
+"bad": 8.2,
+"at": [
+52.379638,
+4.968328
+],
+"rec": [],
+"cells": [
+"4_1"
+]
+},
+{
+"id": 139155953,
+"hw": "trunk",
+"name": "Gooiseweg",
+"len": 38.9,
+"stack": 8.2,
+"bad": 8.2,
+"at": [
+52.336939,
+4.942123
+],
+"rec": [],
+"cells": [
+"2_-4"
+]
+},
+{
+"id": 13851551,
+"hw": "cycleway",
+"name": "Nesciobrug",
+"len": 310.3,
+"stack": 8.2,
+"bad": 8.2,
+"at": [
+52.355648,
+4.967576
+],
+"rec": [],
+"cells": [
+"4_-2"
+]
+},
+{
+"id": 7376139,
+"hw": "tertiary",
+"name": "Prins Hendrikkade",
+"len": 32.2,
+"stack": 12,
+"bad": 8.1,
+"at": [
+52.379446,
+4.89527
+],
+"rec": [],
+"cells": [
+"-1_1"
+]
+},
+{
+"id": 321133063,
+"hw": "tertiary",
+"name": "Prins Hendrikkade",
+"len": 32.3,
+"stack": 8.1,
+"bad": 8.1,
+"at": [
+52.379433,
+4.8951
+],
+"rec": [],
+"cells": [
+"-1_1"
+]
+},
+{
+"id": 91145192,
+"hw": "tertiary",
+"name": "Postjesweg",
+"len": 60.7,
+"stack": 8.1,
+"bad": 8.1,
+"at": [
+52.364178,
+4.847492
+],
+"rec": [],
+"cells": [
+"-4_-1"
+]
+},
+{
+"id": 1014392245,
+"hw": "steps",
+"len": 17.4,
+"stack": 8.1,
+"bad": 8.1,
+"at": [
+52.331709,
+4.918299
+],
+"rec": [],
+"cells": [
+"1_-5"
+]
+},
+{
+"id": 1549619133,
+"hw": "secondary",
+"name": "Meerkerkdreef",
+"len": 14.1,
+"stack": 8.1,
+"bad": 8.1,
+"at": [
+52.298177,
+4.970336
+],
+"rec": [],
+"cells": [
+"4_-8"
+]
+},
+{
+"id": 38921709,
+"hw": "cycleway",
+"name": "Ruisrietstraat",
+"len": 64.9,
+"stack": 12.2,
+"bad": 8.1,
+"at": [
+52.351141,
+4.997215
+],
+"rec": [],
+"cells": [
+"6_-3"
+]
+},
+{
+"id": 7039650,
+"hw": "motorway",
+"len": 42.7,
+"stack": 8.1,
+"bad": 8.1,
+"at": [
+52.332795,
+5.005202
+],
+"rec": [],
+"cells": [
+"7_-5"
+]
+},
+{
+"id": 7051276,
+"hw": "tertiary",
+"name": "Dolingadreef",
+"len": 36.6,
+"stack": 20.3,
+"bad": 8.1,
+"at": [
+52.321015,
+4.946859
+],
+"rec": [],
+"cells": [
+"3_-6"
+]
+},
+{
+"id": 376167974,
+"hw": "footway",
+"len": 50.4,
+"stack": 8.1,
+"bad": 8.1,
+"at": [
+52.422153,
+4.898978
+],
+"rec": [],
+"cells": [
+"-1_5"
+]
+},
+{
+"id": 7382638,
+"hw": "motorway",
+"name": "Ringweg-West",
+"len": 55,
+"stack": 18.3,
+"bad": 8.1,
+"at": [
+52.375595,
+4.842988
+],
+"rec": [],
+"cells": [
+"-4_0"
+]
+},
+{
+"id": 863249318,
+"hw": "cycleway",
+"name": "Zuiderzeeweg",
+"len": 106.9,
+"stack": 8.1,
+"bad": 8.1,
+"at": [
+52.366017,
+4.958029
+],
+"rec": [],
+"cells": [
+"3_-1"
+]
+},
+{
+"id": 118869707,
+"hw": "service",
+"len": 54.1,
+"stack": 8,
+"bad": 8,
+"at": [
+52.341043,
+4.872186
+],
+"rec": [],
+"cells": [
+"-2_-4"
+]
+},
+{
+"id": 984726137,
+"hw": "footway",
+"len": 15.9,
+"stack": 8,
+"bad": 8,
+"at": [
+52.387046,
+4.968487
+],
+"rec": [],
+"cells": [
+"4_1"
+]
+},
+{
+"id": 931139831,
+"hw": "secondary",
+"name": "Kromwijkdreef",
+"len": 46.3,
+"stack": 30.2,
+"bad": 8,
+"at": [
+52.313903,
+4.982762
+],
+"rec": [],
+"cells": [
+"5_-7"
+]
+},
+{
+"id": 1217525780,
+"hw": "path",
+"name": "Oude Papelaan",
+"len": 24,
+"stack": 8,
+"bad": 8,
+"at": [
+52.322642,
+5.031585
+],
+"rec": [],
+"cells": [
+"8_-6"
+]
+},
+{
+"id": 6609978,
+"hw": "primary",
+"name": "Nauernaseweg",
+"len": 78.5,
+"stack": 8,
+"bad": 8,
+"at": [
+52.432379,
+4.750306
+],
+"rec": [],
+"cells": [
+"-11_6"
+]
+},
+{
+"id": 200937406,
+"hw": "tertiary",
+"name": "Karspeldreef",
+"len": 54.3,
+"stack": 26.1,
+"bad": 8,
+"at": [
+52.313126,
+4.970281
+],
+"rec": [],
+"cells": [
+"4_-7"
+]
+},
+{
+"id": 31427299,
+"hw": "secondary",
+"name": "Amsterdamse Baan",
+"len": 9.9,
+"stack": 7.9,
+"bad": 7.9,
+"at": [
+52.348396,
+4.763904
+],
+"rec": [],
+"cells": [
+"-10_-3"
+]
+},
+{
+"id": 424265007,
+"hw": "motorway",
+"len": 53.5,
+"stack": 23.8,
+"bad": 7.9,
+"at": [
+52.344162,
+4.75573
+],
+"rec": [],
+"cells": [
+"-10_-3"
+]
+},
+{
+"id": 584419990,
+"hw": "cycleway",
+"len": 15.9,
+"stack": 7.9,
+"bad": 7.9,
+"at": [
+52.352094,
+4.922016
+],
+"rec": [],
+"cells": [
+"1_-2"
+]
+},
+{
+"id": 322904004,
+"hw": "tertiary",
+"name": "Oosterlengte",
+"len": 47.4,
+"stack": 17.8,
+"bad": 7.9,
+"at": [
+52.406934,
+4.921673
+],
+"rec": [],
+"cells": [
+"1_4"
+]
+},
+{
+"id": 467480702,
+"hw": "tertiary",
+"name": "Oosterlengte",
+"len": 47.4,
+"stack": 17.8,
+"bad": 7.9,
+"at": [
+52.406604,
+4.921423
+],
+"rec": [],
+"cells": [
+"1_4"
+]
+},
+{
+"id": 499557515,
+"hw": "motorway",
+"len": 29.5,
+"stack": 15.8,
+"bad": 7.9,
+"at": [
+52.29869,
+4.943542
+],
+"rec": [],
+"cells": [
+"2_-8"
+]
+},
+{
+"id": 686195494,
+"hw": "cycleway",
+"len": 27.7,
+"stack": 7.9,
+"bad": 7.9,
+"at": [
+52.308315,
+4.947668
+],
+"rec": [],
+"cells": [
+"3_-7"
+]
+},
+{
+"id": 813279169,
+"hw": "secondary",
+"name": "Zuiderzeeweg",
+"len": 15.9,
+"stack": 7.9,
+"bad": 7.9,
+"at": [
+52.386947,
+4.968481
+],
+"rec": [],
+"cells": [
+"4_1"
+]
+},
+{
+"id": 149716205,
+"hw": "footway",
+"len": 25.6,
+"stack": 7.9,
+"bad": 7.9,
+"at": [
+52.349062,
+4.79863
+],
+"rec": [],
+"cells": [
+"-7_-3"
+]
+},
+{
+"id": 149716194,
+"hw": "footway",
+"len": 25.7,
+"stack": 7.9,
+"bad": 7.9,
+"at": [
+52.348703,
+4.797826
+],
+"rec": [],
+"cells": [
+"-7_-3"
+]
+},
+{
+"id": 915180869,
+"hw": "footway",
+"len": 29.6,
+"stack": 7.9,
+"bad": 7.9,
+"at": [
+52.369392,
+4.834835
+],
+"rec": [],
+"cells": [
+"-5_-1"
+]
+},
+{
+"id": 37844696,
+"hw": "path",
+"name": "Gerrit Molbrug",
+"len": 22.7,
+"stack": 7.9,
+"bad": 7.9,
+"at": [
+52.350391,
+4.933135
+],
+"rec": [],
+"cells": [
+"2_-3"
+]
+},
+{
+"id": 509466922,
+"hw": "steps",
+"len": 81,
+"stack": 7.9,
+"bad": 7.9,
+"at": [
+52.366021,
+4.958057
+],
+"rec": [],
+"cells": [
+"3_-1"
+]
+},
+{
+"id": 118446441,
+"hw": "cycleway",
+"name": "Jan Evertsenstraat",
+"len": 21.4,
+"stack": 7.8,
+"bad": 7.8,
+"at": [
+52.369727,
+4.847906
+],
+"rec": [],
+"cells": [
+"-4_-1"
+]
+},
+{
+"id": 707002643,
+"hw": "secondary",
+"name": "Henk Sneevlietweg",
+"len": 7.8,
+"stack": 7.8,
+"bad": 7.8,
+"at": [
+52.345671,
+4.836993
+],
+"rec": [],
+"cells": [
+"-5_-3"
+]
+},
+{
+"id": 499557540,
+"hw": "motorway_link",
+"len": 31.1,
+"stack": 17.5,
+"bad": 7.8,
+"at": [
+52.299045,
+4.943629
+],
+"rec": [],
+"cells": [
+"2_-8"
+]
+},
+{
+"id": 76025456,
+"hw": "motorway_link",
+"len": 15.7,
+"stack": 7.8,
+"bad": 7.8,
+"at": [
+52.387161,
+4.968964
+],
+"rec": [],
+"cells": [
+"4_1"
+]
+},
+{
+"id": 1074736509,
+"hw": "footway",
+"len": 7.8,
+"stack": 7.8,
+"bad": 7.8,
+"at": [
+52.388652,
+4.839171
+],
+"rec": [
+"sloterdijk-carrascoplein"
+],
+"cells": [
+"-5_2"
+]
+},
+{
+"id": 27381004,
+"hw": "motorway",
+"len": 17.1,
+"stack": 7.8,
+"bad": 7.8,
+"at": [
+52.334949,
+4.936018
+],
+"rec": [],
+"cells": [
+"2_-4"
+]
+},
+{
+"id": 538045360,
+"hw": "cycleway",
+"name": "Gulden Kruispad",
+"len": 17.6,
+"stack": 7.8,
+"bad": 7.8,
+"at": [
+52.315022,
+4.960301
+],
+"rec": [],
+"cells": [
+"4_-7"
+]
+},
+{
+"id": 379223587,
+"hw": "tertiary",
+"name": "Waddenweg",
+"len": 11.7,
+"stack": 7.8,
+"bad": 7.8,
+"at": [
+52.396379,
+4.929861
+],
+"rec": [
+"waddenweg-west-cycle-underpass"
+],
+"cells": [
+"2_2"
+]
+},
+{
+"id": 176548118,
+"hw": "cycleway",
+"name": "Kelbergenpad",
+"len": 23.4,
+"stack": 7.8,
+"bad": 7.8,
+"at": [
+52.322888,
+4.96259
+],
+"rec": [],
+"cells": [
+"4_-6"
+]
+},
+{
+"id": 707002640,
+"hw": "secondary",
+"name": "Henk Sneevlietweg",
+"len": 7.7,
+"stack": 7.7,
+"bad": 7.7,
+"at": [
+52.345757,
+4.837076
+],
+"rec": [],
+"cells": [
+"-5_-3"
+]
+},
+{
+"id": 459032065,
+"hw": "unclassified",
+"name": "Nico Broekhuysenweg",
+"len": 15.4,
+"stack": 7.7,
+"bad": 7.7,
+"at": [
+52.376596,
+4.771563
+],
+"rec": [],
+"cells": [
+"-9_0"
+]
+},
+{
+"id": 722735365,
+"hw": "motorway",
+"len": 17,
+"stack": 7.7,
+"bad": 7.7,
+"at": [
+52.334774,
+4.936087
+],
+"rec": [],
+"cells": [
+"2_-4"
+]
+},
+{
+"id": 32264748,
+"hw": "service",
+"name": "Stellingweg",
+"len": 17.4,
+"stack": 7.7,
+"bad": 7.7,
+"at": [
+52.419146,
+4.89183
+],
+"rec": [],
+"cells": [
+"-1_5"
+]
+},
+{
+"id": 915180872,
+"hw": "footway",
+"len": 26.9,
+"stack": 7.7,
+"bad": 7.7,
+"at": [
+52.365545,
+4.834507
+],
+"rec": [],
+"cells": [
+"-5_-1"
+]
+},
+{
+"id": 641212249,
+"hw": "cycleway",
+"name": "Piet Moeskopspad",
+"len": 15.5,
+"stack": 7.7,
+"bad": 7.7,
+"at": [
+52.381124,
+4.77676
+],
+"rec": [],
+"cells": [
+"-9_1"
+]
+},
+{
+"id": 459037547,
+"hw": "unclassified",
+"name": "Baron Schimmelpenninck van der Oyeweg",
+"len": 13.2,
+"stack": 7.6,
+"bad": 7.6,
+"at": [
+52.37418,
+4.774589
+],
+"rec": [],
+"cells": [
+"-9_0"
+]
+},
+{
+"id": 1080911078,
+"hw": "footway",
+"len": 7.5,
+"stack": 7.5,
+"bad": 7.5,
+"at": [
+52.352875,
+4.948666
+],
+"rec": [
+"kruislaan-under-gooilijn"
+],
+"cells": [
+"3_-2"
+]
+},
+{
+"id": 25913429,
+"hw": "secondary",
+"name": "Cornelis Lelylaan",
+"len": 50.3,
+"stack": 50.3,
+"bad": 7.4,
+"at": [
+52.357728,
+4.842145
+],
+"rec": [
+"auto-cornelis-lelylaan-3915-1359"
+],
+"cells": [
+"-4_-2"
+]
+},
+{
+"id": 493246919,
+"hw": "motorway",
+"name": "Gaasperdammerweg",
+"len": 9.2,
+"stack": 7.3,
+"bad": 7.3,
+"at": [
+52.301096,
+4.951533
+],
+"rec": [],
+"cells": [
+"3_-8"
+]
+},
+{
+"id": 144323567,
+"hw": "steps",
+"len": 39.8,
+"stack": 7,
+"bad": 7,
+"at": [
+52.365903,
+4.958112
+],
+"rec": [],
+"cells": [
+"3_-1"
+]
+},
+{
+"id": 1090851757,
+"hw": "footway",
+"len": 7.5,
+"stack": 7,
+"bad": 7,
+"at": [
+52.358055,
+4.94467
+],
+"rec": [],
+"cells": [
+"3_-2"
+]
+},
+{
+"id": 1442860130,
+"hw": "footway",
+"len": 6.6,
+"stack": 6.6,
+"bad": 6.6,
+"at": [
+52.377724,
+4.914175
+],
+"rec": [],
+"cells": [
+"0_0"
+]
+},
+{
+"id": 1353178315,
+"hw": "secondary",
+"name": "Johan van Hasseltweg",
+"len": 22.8,
+"stack": 6.6,
+"bad": 6.6,
+"at": [
+52.389872,
+4.917761
+],
+"rec": [],
+"cells": [
+"1_2"
+]
+},
+{
+"id": 626899368,
+"hw": "footway",
+"len": 14.9,
+"stack": 6.4,
+"bad": 6.4,
+"at": [
+52.343781,
+4.953725
+],
+"rec": [],
+"cells": [
+"3_-3"
+]
+},
+{
+"id": 1353178317,
+"hw": "cycleway",
+"name": "Johan van Hasseltweg",
+"len": 22.9,
+"stack": 6.4,
+"bad": 6.4,
+"at": [
+52.389945,
+4.917921
+],
+"rec": [],
+"cells": [
+"1_2"
+]
+},
+{
+"id": 408640602,
+"hw": "path",
+"len": 18.8,
+"stack": 6.3,
+"bad": 6.3,
+"at": [
+52.404926,
+4.938205
+],
+"rec": [],
+"cells": [
+"2_3"
+]
+},
+{
+"id": 160122992,
+"hw": "cycleway",
+"name": "Dirhampad",
+"len": 14.6,
+"stack": 6.3,
+"bad": 6.3,
+"at": [
+52.348666,
+4.784319
+],
+"rec": [],
+"cells": [
+"-8_-3"
+]
+},
+{
+"id": 7376365,
+"hw": "secondary",
+"name": "IJdoornlaan",
+"len": 18.7,
+"stack": 6.2,
+"bad": 6.2,
+"at": [
+52.413611,
+4.911324
+],
+"rec": [],
+"cells": [
+"0_4"
+]
+},
+{
+"id": 70378301,
+"hw": "footway",
+"len": 22.6,
+"stack": 6.2,
+"bad": 6.2,
+"at": [
+52.34943,
+4.799844
+],
+"rec": [],
+"cells": [
+"-7_-3"
+]
+},
+{
+"id": 7370934,
+"hw": "secondary",
+"name": "Prins Hendrikkade",
+"len": 18.6,
+"stack": 6.2,
+"bad": 6.2,
+"at": [
+52.371048,
+4.912975
+],
+"rec": [],
+"cells": [
+"0_0"
+]
+},
+{
+"id": 23294014,
+"hw": "cycleway",
+"len": 18.5,
+"stack": 6.2,
+"bad": 6.2,
+"at": [
+52.371083,
+4.91303
+],
+"rec": [],
+"cells": [
+"0_0"
+]
+},
+{
+"id": 457960744,
+"hw": "cycleway",
+"len": 20.6,
+"stack": 6.2,
+"bad": 6.2,
+"at": [
+52.316629,
+4.958826
+],
+"rec": [],
+"cells": [
+"3_-6"
+]
+},
+{
+"id": 201188022,
+"hw": "tertiary",
+"name": "Reigersbosdreef",
+"len": 24.7,
+"stack": 14.4,
+"bad": 6.2,
+"at": [
+52.294244,
+4.974561
+],
+"rec": [],
+"cells": [
+"5_-9"
+]
+},
+{
+"id": 1353178316,
+"hw": "secondary",
+"name": "Johan van Hasseltweg",
+"len": 22.7,
+"stack": 6.2,
+"bad": 6.2,
+"at": [
+52.389902,
+4.917875
+],
+"rec": [],
+"cells": [
+"1_2"
+]
+},
+{
+"id": 128386561,
+"hw": "cycleway",
+"len": 60.8,
+"stack": 6.1,
+"bad": 6.1,
+"at": [
+52.364143,
+4.847523
+],
+"rec": [],
+"cells": [
+"-4_-1"
+]
+},
+{
+"id": 370462574,
+"hw": "tertiary",
+"name": "De Krijgsmanlaan",
+"len": 38.4,
+"stack": 6.1,
+"bad": 6.1,
+"at": [
+52.332027,
+5.053934
+],
+"rec": [],
+"cells": [
+"10_-5"
+]
+},
+{
+"id": 7368862,
+"hw": "motorway_link",
+"len": 26.5,
+"stack": 6.1,
+"bad": 6.1,
+"at": [
+52.328941,
+4.914995
+],
+"rec": [],
+"cells": [
+"1_-5"
+]
+},
+{
+"id": 7041285,
+"hw": "motorway",
+"name": "Ringweg-Noord",
+"len": 50.6,
+"stack": 22.3,
+"bad": 6.1,
+"at": [
+52.400979,
+4.955241
+],
+"rec": [
+"auto-ringweg-noord-3748-3411"
+],
+"cells": [
+"3_3"
+]
+},
+{
+"id": 460806505,
+"hw": "motorway_link",
+"len": 12.5,
+"stack": 6.1,
+"bad": 6.1,
+"at": [
+52.334166,
+4.89269
+],
+"rec": [],
+"cells": [
+"-1_-4"
+]
+},
+{
+"id": 7370922,
+"hw": "secondary",
+"name": "Prins Hendrikkade",
+"len": 18.3,
+"stack": 6.1,
+"bad": 6.1,
+"at": [
+52.371019,
+4.912848
+],
+"rec": [],
+"cells": [
+"0_0"
+]
+},
+{
+"id": 113964924,
+"hw": "cycleway",
+"len": 18.3,
+"stack": 6.1,
+"bad": 6.1,
+"at": [
+52.370981,
+4.912787
+],
+"rec": [],
+"cells": [
+"0_0"
+]
+},
+{
+"id": 1082756215,
+"hw": "footway",
+"name": "Haringbuisdijk",
+"len": 38.9,
+"stack": 6.1,
+"bad": 6.1,
+"at": [
+52.363651,
+4.981808
+],
+"rec": [],
+"cells": [
+"5_-1"
+]
+},
+{
+"id": 667496732,
+"hw": "service",
+"name": "Stellingweg",
+"len": 24.2,
+"stack": 6.1,
+"bad": 6.1,
+"at": [
+52.416455,
+4.891124
+],
+"rec": [],
+"cells": [
+"-1_5"
+]
+},
+{
+"id": 282727041,
+"hw": "cycleway",
+"len": 132.2,
+"stack": 98,
+"bad": 6.1,
+"at": [
+52.387605,
+4.839188
+],
+"rec": [
+"sloterdijk-carrascoplein"
+],
+"cells": [
+"-5_1"
+]
+},
+{
+"id": 315917100,
+"hw": "motorway",
+"len": 64,
+"stack": 10,
+"bad": 6,
+"at": [
+52.348033,
+4.75407
+],
+"rec": [],
+"cells": [
+"-10_-3"
+]
+},
+{
+"id": 609708084,
+"hw": "footway",
+"len": 32,
+"stack": 12,
+"bad": 6,
+"at": [
+52.379323,
+4.895097
+],
+"rec": [],
+"cells": [
+"-1_1"
+]
+},
+{
+"id": 187078829,
+"hw": "tertiary",
+"name": "Postjesweg",
+"len": 59.9,
+"stack": 6,
+"bad": 6,
+"at": [
+52.364222,
+4.84757
+],
+"rec": [],
+"cells": [
+"-4_-1"
+]
+},
+{
+"id": 7376195,
+"hw": "cycleway",
+"len": 71.9,
+"stack": 6,
+"bad": 6,
+"at": [
+52.41103,
+4.911667
+],
+"rec": [],
+"cells": [
+"0_4"
+]
+},
+{
+"id": 7376357,
+"hw": "secondary",
+"name": "IJdoornlaan",
+"len": 72.1,
+"stack": 6,
+"bad": 6,
+"at": [
+52.410992,
+4.911605
+],
+"rec": [],
+"cells": [
+"0_4"
+]
+},
+{
+"id": 549198906,
+"hw": "primary",
+"name": "Gooilandseweg",
+"len": 86.1,
+"stack": 8,
+"bad": 6,
+"at": [
+52.291178,
+5.074151
+],
+"rec": [],
+"cells": [
+"11_-9"
+]
+},
+{
+"id": 7047898,
+"hw": "motorway_link",
+"len": 76.1,
+"stack": 16,
+"bad": 6,
+"at": [
+52.329225,
+4.920135
+],
+"rec": [],
+"cells": [
+"1_-5"
+]
+},
+{
+"id": 7047900,
+"hw": "motorway",
+"len": 76.2,
+"stack": 16,
+"bad": 6,
+"at": [
+52.329308,
+4.92006
+],
+"rec": [],
+"cells": [
+"1_-5"
+]
+},
+{
+"id": 12882283,
+"hw": "footway",
+"name": "Maria Sibylla Merianbrug",
+"len": 39.8,
+"stack": 6,
+"bad": 6,
+"at": [
+52.35306,
+4.931128
+],
+"rec": [],
+"cells": [
+"2_-2"
+]
+},
+{
+"id": 26496362,
+"hw": "footway",
+"name": "Jan Beijerpad",
+"len": 86.2,
+"stack": 6,
+"bad": 6,
+"at": [
+52.347253,
+4.998972
+],
+"rec": [],
+"cells": [
+"6_-3"
+]
+},
+{
+"id": 422941560,
+"hw": "motorway",
+"len": 43.9,
+"stack": 6,
+"bad": 6,
+"at": [
+52.332636,
+5.004786
+],
+"rec": [],
+"cells": [
+"7_-5"
+]
+},
+{
+"id": 127556174,
+"hw": "cycleway",
+"name": "Blijwaterpad",
+"len": 10,
+"stack": 6,
+"bad": 6,
+"at": [
+52.297668,
+5.028644
+],
+"rec": [],
+"cells": [
+"8_-9"
+]
+},
+{
+"id": 439374371,
+"hw": "footway",
+"len": 26,
+"stack": 6,
+"bad": 6,
+"at": [
+52.345002,
+4.850849
+],
+"rec": [],
+"cells": [
+"-4_-3"
+]
+},
+{
+"id": 293658314,
+"hw": "motorway",
+"name": "Ringweg-West",
+"len": 42.3,
+"stack": 28.2,
+"bad": 6,
+"at": [
+52.406,
+4.855049
+],
+"rec": [],
+"cells": [
+"-4_4"
+]
+},
+{
+"id": 534225644,
+"hw": "cycleway",
+"len": 14,
+"stack": 6,
+"bad": 6,
+"at": [
+52.343347,
+4.82259
+],
+"rec": [],
+"cells": [
+"-6_-3"
+]
+},
+{
+"id": 45276551,
+"hw": "cycleway",
+"len": 20,
+"stack": 6,
+"bad": 6,
+"at": [
+52.400513,
+4.916841
+],
+"rec": [],
+"cells": [
+"1_3"
+]
+},
+{
+"id": 7050759,
+"hw": "secondary",
+"name": "Karspeldreef",
+"len": 52.1,
+"stack": 20,
+"bad": 6,
+"at": [
+52.309962,
+4.961389
+],
+"rec": [],
+"cells": [
+"4_-7"
+]
+},
+{
+"id": 682669315,
+"hw": "primary",
+"name": "Vertrekpassage",
+"len": 409.5,
+"stack": 6,
+"bad": 6,
+"at": [
+52.309881,
+4.762251
+],
+"rec": [],
+"cells": [
+"-10_-7"
+]
+},
+{
+"id": 178880437,
+"hw": "tertiary",
+"name": "Valburgdreef",
+"len": 31.7,
+"stack": 13.9,
+"bad": 6,
+"at": [
+52.301516,
+4.980199
+],
+"rec": [],
+"cells": [
+"5_-8"
+]
+},
+{
+"id": 942202252,
+"hw": "tertiary",
+"name": "Strandeilandlaan",
+"len": 115.2,
+"stack": 6,
+"bad": 6,
+"at": [
+52.350893,
+5.019888
+],
+"rec": [],
+"cells": [
+"8_-3"
+]
+},
+{
+"id": 7375199,
+"hw": "tertiary",
+"name": "Kraaienplein",
+"len": 76.3,
+"stack": 5.9,
+"bad": 5.9,
+"at": [
+52.386447,
+4.914344
+],
+"rec": [],
+"cells": [
+"0_1"
+]
+},
+{
+"id": 7051497,
+"hw": "tertiary",
+"name": "Foppingadreef",
+"len": 17.8,
+"stack": 5.9,
+"bad": 5.9,
+"at": [
+52.309936,
+4.952413
+],
+"rec": [],
+"cells": [
+"3_-7"
+]
+},
+{
+"id": 1115241673,
+"hw": "footway",
+"len": 27.4,
+"stack": 5.9,
+"bad": 5.9,
+"at": [
+52.308299,
+4.94763
+],
+"rec": [],
+"cells": [
+"3_-7"
+]
+},
+{
+"id": 1565876966,
+"hw": "primary",
+"len": 15.7,
+"stack": 5.9,
+"bad": 5.9,
+"at": [
+52.359069,
+4.905883
+],
+"rec": [],
+"cells": [
+"0_-2"
+]
+},
+{
+"id": 7044714,
+"hw": "tertiary",
+"name": "Rozenburglaan",
+"len": 41.2,
+"stack": 5.9,
+"bad": 5.9,
+"at": [
+52.336896,
+4.943727
+],
+"rec": [],
+"cells": [
+"2_-4"
+]
+},
+{
+"id": 42688302,
+"hw": "cycleway",
+"name": "Rozenburglaan",
+"len": 41.3,
+"stack": 5.9,
+"bad": 5.9,
+"at": [
+52.336891,
+4.943588
+],
+"rec": [],
+"cells": [
+"2_-4"
+]
+},
+{
+"id": 378320490,
+"hw": "secondary",
+"name": "Nieuwe Purmerweg",
+"len": 5.9,
+"stack": 5.9,
+"bad": 5.9,
+"at": [
+52.396078,
+4.93005
+],
+"rec": [
+"nieuwe-purmerweg-north-cycle-underpass"
+],
+"cells": [
+"2_2"
+]
+},
+{
+"id": 1223043293,
+"hw": "secondary_link",
+"name": "Nieuwe Purmerweg",
+"len": 5.9,
+"stack": 5.9,
+"bad": 5.9,
+"at": [
+52.396036,
+4.930008
+],
+"rec": [
+"nieuwe-purmerweg-north-cycle-underpass"
+],
+"cells": [
+"2_2"
+]
+},
+{
+"id": 1486896640,
+"hw": "trunk",
+"name": "Gooiseweg",
+"len": 11.6,
+"stack": 5.8,
+"bad": 5.8,
+"at": [
+52.336477,
+4.94295
+],
+"rec": [],
+"cells": [
+"2_-4"
+]
+},
+{
+"id": 378320488,
+"hw": "secondary",
+"name": "Nieuwe Purmerweg",
+"len": 5.8,
+"stack": 5.8,
+"bad": 5.8,
+"at": [
+52.395964,
+4.929869
+],
+"rec": [
+"nieuwe-purmerweg-north-cycle-underpass"
+],
+"cells": [
+"2_2"
+]
+},
+{
+"id": 379223590,
+"hw": "tertiary",
+"name": "Waddenweg",
+"len": 11.6,
+"stack": 5.8,
+"bad": 5.8,
+"at": [
+52.396294,
+4.929912
+],
+"rec": [
+"waddenweg-west-cycle-underpass"
+],
+"cells": [
+"2_2"
+]
+},
+{
+"id": 1233828601,
+"hw": "secondary_link",
+"name": "Waddenweg",
+"len": 11.6,
+"stack": 5.8,
+"bad": 5.8,
+"at": [
+52.396406,
+4.929748
+],
+"rec": [
+"waddenweg-west-cycle-underpass"
+],
+"cells": [
+"2_2"
+]
+},
+{
+"id": 38026932,
+"hw": "tertiary",
+"name": "Boven Rijkersloot",
+"len": 17.4,
+"stack": 5.8,
+"bad": 5.8,
+"at": [
+52.331603,
+4.956133
+],
+"rec": [],
+"cells": [
+"3_-5"
+]
+},
+{
+"id": 1107099495,
+"hw": "cycleway",
+"name": "Boven Rijkersloot",
+"len": 17.4,
+"stack": 5.8,
+"bad": 5.8,
+"at": [
+52.331608,
+4.956229
+],
+"rec": [],
+"cells": [
+"3_-5"
+]
+},
+{
+"id": 972934968,
+"hw": "footway",
+"len": 32.6,
+"stack": 5.8,
+"bad": 5.8,
+"at": [
+52.298624,
+4.957807
+],
+"rec": [],
+"cells": [
+"3_-8"
+]
+},
+{
+"id": 422941583,
+"hw": "motorway",
+"len": 21.1,
+"stack": 7.7,
+"bad": 5.8,
+"at": [
+52.324871,
+5.005532
+],
+"rec": [],
+"cells": [
+"7_-6"
+]
+},
+{
+"id": 584419987,
+"hw": "tertiary",
+"name": "Nobelweg",
+"len": 15.1,
+"stack": 5.7,
+"bad": 5.7,
+"at": [
+52.352065,
+4.921937
+],
+"rec": [],
+"cells": [
+"1_-2"
+]
+},
+{
+"id": 1434429254,
+"hw": "track",
+"len": 13.4,
+"stack": 5.7,
+"bad": 5.7,
+"at": [
+52.283924,
+4.986315
+],
+"rec": [],
+"cells": [
+"5_-10"
+]
+},
+{
+"id": 36962353,
+"hw": "secondary",
+"name": "Jan van Galenstraat",
+"len": 15.1,
+"stack": 11.3,
+"bad": 5.7,
+"at": [
+52.372295,
+4.843096
+],
+"rec": [
+"jan-van-galenstraat-cycle-underpass"
+],
+"cells": [
+"-4_0"
+]
+},
+{
+"id": 1217522738,
+"hw": "secondary",
+"name": "Johan van Hasseltweg",
+"len": 5.3,
+"stack": 5.3,
+"bad": 5.3,
+"at": [
+52.389492,
+4.919079
+],
+"rec": [],
+"cells": [
+"1_2"
+]
+},
+{
+"id": 390691645,
+"hw": "footway",
+"len": 4.9,
+"stack": 4.9,
+"bad": 4.9,
+"at": [
+52.389535,
+4.839215
+],
+"rec": [
+"sloterdijk-carrascoplein"
+],
+"cells": [
+"-5_2"
+]
+},
+{
+"id": 46786144,
+"hw": "footway",
+"len": 4.5,
+"stack": 4.5,
+"bad": 4.5,
+"at": [
+52.313375,
+4.847329
+],
+"rec": [],
+"cells": [
+"-4_-7"
+]
+},
+{
+"id": 27344247,
+"hw": "primary",
+"len": 4.5,
+"stack": 4.5,
+"bad": 4.5,
+"at": [
+52.358737,
+4.903982
+],
+"rec": [],
+"cells": [
+"0_-2"
+]
+},
+{
+"id": 1486896641,
+"hw": "motorway_link",
+"len": 8.9,
+"stack": 4.5,
+"bad": 4.5,
+"at": [
+52.336472,
+4.942941
+],
+"rec": [],
+"cells": [
+"2_-4"
+]
+},
+{
+"id": 134768276,
+"hw": "footway",
+"len": 4.4,
+"stack": 4.4,
+"bad": 4.4,
+"at": [
+52.295694,
+4.957346
+],
+"rec": [],
+"cells": [
+"3_-9"
+]
+},
+{
+"id": 459037580,
+"hw": "cycleway",
+"name": "Piet Moeskopspad",
+"len": 10.8,
+"stack": 4.3,
+"bad": 4.3,
+"at": [
+52.37445,
+4.774645
+],
+"rec": [],
+"cells": [
+"-9_0"
+]
+},
+{
+"id": 604753341,
+"hw": "footway",
+"len": 61.7,
+"stack": 17.9,
+"bad": 4.3,
+"at": [
+52.389294,
+4.919206
+],
+"rec": [],
+"cells": [
+"1_2"
+]
+},
+{
+"id": 72514766,
+"hw": "footway",
+"len": 10.7,
+"stack": 4.3,
+"bad": 4.3,
+"at": [
+52.305084,
+4.955689
+],
+"rec": [],
+"cells": [
+"3_-8"
+]
+},
+{
+"id": 706271604,
+"hw": "footway",
+"name": "Nesciobrug",
+"len": 62,
+"stack": 4.3,
+"bad": 4.3,
+"at": [
+52.355911,
+4.968392
+],
+"rec": [],
+"cells": [
+"4_-2"
+]
+},
+{
+"id": 1386779411,
+"hw": "trunk",
+"name": "Gooiseweg",
+"len": 4.3,
+"stack": 4.3,
+"bad": 4.3,
+"at": [
+52.318869,
+4.961547
+],
+"rec": [],
+"cells": [
+"4_-6"
+]
+},
+{
+"id": 487042207,
+"hw": "cycleway",
+"len": 10.5,
+"stack": 4.2,
+"bad": 4.2,
+"at": [
+52.343022,
+4.820938
+],
+"rec": [],
+"cells": [
+"-6_-4"
+]
+},
+{
+"id": 322903998,
+"hw": "secondary",
+"name": "IJdoornlaan",
+"len": 17,
+"stack": 4.2,
+"bad": 4.2,
+"at": [
+52.40985,
+4.913586
+],
+"rec": [],
+"cells": [
+"0_4"
+]
+},
+{
+"id": 28770906,
+"hw": "cycleway",
+"len": 12.5,
+"stack": 4.2,
+"bad": 4.2,
+"at": [
+52.432473,
+4.951363
+],
+"rec": [],
+"cells": [
+"3_6"
+]
+},
+{
+"id": 438469250,
+"hw": "footway",
+"len": 103.5,
+"stack": 4.2,
+"bad": 4.2,
+"at": [
+52.300231,
+5.043126
+],
+"rec": [],
+"cells": [
+"9_-8"
+]
+},
+{
+"id": 293658313,
+"hw": "motorway",
+"name": "Ringweg-West",
+"len": 42.1,
+"stack": 22.5,
+"bad": 4.2,
+"at": [
+52.405986,
+4.855083
+],
+"rec": [],
+"cells": [
+"-4_4"
+]
+},
+{
+"id": 450080440,
+"hw": "pedestrian",
+"name": "Oosterdoksdraaibrug",
+"len": 58.2,
+"stack": 4.2,
+"bad": 4.2,
+"at": [
+52.376272,
+4.911161
+],
+"rec": [],
+"cells": [
+"0_0"
+]
+},
+{
+"id": 322898877,
+"hw": "footway",
+"len": 21,
+"stack": 4.2,
+"bad": 4.2,
+"at": [
+52.316611,
+4.951522
+],
+"rec": [],
+"cells": [
+"3_-6"
+]
+},
+{
+"id": 964504715,
+"hw": "footway",
+"len": 8.5,
+"stack": 4.2,
+"bad": 4.2,
+"at": [
+52.307822,
+4.96794
+],
+"rec": [],
+"cells": [
+"4_-7"
+]
+},
+{
+"id": 160122974,
+"hw": "footway",
+"len": 16.9,
+"stack": 4.2,
+"bad": 4.2,
+"at": [
+52.347648,
+4.783071
+],
+"rec": [],
+"cells": [
+"-8_-3"
+]
+},
+{
+"id": 160248974,
+"hw": "cycleway",
+"len": 18.9,
+"stack": 4.2,
+"bad": 4.2,
+"at": [
+52.383316,
+4.790445
+],
+"rec": [],
+"cells": [
+"-8_1"
+]
+},
+{
+"id": 37390551,
+"hw": "footway",
+"len": 14.5,
+"stack": 4.2,
+"bad": 4.2,
+"at": [
+52.36588,
+4.956473
+],
+"rec": [],
+"cells": [
+"3_-1"
+]
+},
+{
+"id": 550109928,
+"hw": "unclassified",
+"len": 12.2,
+"stack": 4.1,
+"bad": 4.1,
+"at": [
+52.376669,
+4.780706
+],
+"rec": [],
+"cells": [
+"-9_0"
+]
+},
+{
+"id": 896259611,
+"hw": "service",
+"len": 12.2,
+"stack": 4.1,
+"bad": 4.1,
+"at": [
+52.37396,
+4.775476
+],
+"rec": [],
+"cells": [
+"-9_0"
+]
+},
+{
+"id": 854055966,
+"hw": "cycleway",
+"name": "Gaasperparkpad",
+"len": 22.4,
+"stack": 4.1,
+"bad": 4.1,
+"at": [
+52.314446,
+4.985747
+],
+"rec": [],
+"cells": [
+"5_-7"
+]
+},
+{
+"id": 27244089,
+"hw": "motorway",
+"name": "Ringweg-West",
+"len": 40.7,
+"stack": 18.3,
+"bad": 4.1,
+"at": [
+52.386268,
+4.844412
+],
+"rec": [],
+"cells": [
+"-4_1"
+]
+},
+{
+"id": 149713559,
+"hw": "footway",
+"len": 54.9,
+"stack": 4.1,
+"bad": 4.1,
+"at": [
+52.350016,
+4.803057
+],
+"rec": [],
+"cells": [
+"-7_-3"
+]
+},
+{
+"id": 27687894,
+"hw": "footway",
+"name": "Zebrabrug",
+"len": 26.6,
+"stack": 4.1,
+"bad": 4.1,
+"at": [
+52.373787,
+4.923108
+],
+"rec": [],
+"cells": [
+"1_0"
+]
+},
+{
+"id": 371929248,
+"hw": "secondary",
+"name": "IJdoornlaan",
+"len": 30.9,
+"stack": 16.5,
+"bad": 4.1,
+"at": [
+52.403621,
+4.930543
+],
+"rec": [],
+"cells": [
+"2_3"
+]
+},
+{
+"id": 489965289,
+"hw": "footway",
+"len": 10.2,
+"stack": 4.1,
+"bad": 4.1,
+"at": [
+52.350787,
+4.948733
+],
+"rec": [],
+"cells": [
+"3_-3"
+]
+},
+{
+"id": 152406615,
+"hw": "footway",
+"len": 20.3,
+"stack": 4.1,
+"bad": 4.1,
+"at": [
+52.307417,
+4.963871
+],
+"rec": [],
+"cells": [
+"4_-7"
+]
+},
+{
+"id": 39521393,
+"hw": "cycleway",
+"name": "Weerslootpad",
+"len": 30.9,
+"stack": 4.1,
+"bad": 4.1,
+"at": [
+52.391137,
+4.98522
+],
+"rec": [],
+"cells": [
+"5_2"
+]
+},
+{
+"id": 38921539,
+"hw": "residential",
+"name": "Ruisrietstraat",
+"len": 47,
+"stack": 8.2,
+"bad": 4.1,
+"at": [
+52.352279,
+4.998845
+],
+"rec": [],
+"cells": [
+"6_-2"
+]
+},
+{
+"id": 439934173,
+"hw": "tertiary",
+"name": "Wageningendreef",
+"len": 26.3,
+"stack": 10.1,
+"bad": 4.1,
+"at": [
+52.294589,
+4.989047
+],
+"rec": [],
+"cells": [
+"6_-9"
+]
+},
+{
+"id": 84471483,
+"hw": "path",
+"len": 8.2,
+"stack": 4.1,
+"bad": 4.1,
+"at": [
+52.327218,
+4.819533
+],
+"rec": [],
+"cells": [
+"-6_-5"
+]
+},
+{
+"id": 449216145,
+"hw": "footway",
+"len": 10.3,
+"stack": 4.1,
+"bad": 4.1,
+"at": [
+52.347248,
+4.783668
+],
+"rec": [],
+"cells": [
+"-8_-3"
+]
+},
+{
+"id": 235899222,
+"hw": "cycleway",
+"len": 29,
+"stack": 4.1,
+"bad": 4.1,
+"at": [
+52.281196,
+5.102401
+],
+"rec": [],
+"cells": [
+"13_-10"
+]
+},
+{
+"id": 211690771,
+"hw": "cycleway",
+"name": "Pieter Weerspad",
+"len": 36.7,
+"stack": 4.1,
+"bad": 4.1,
+"at": [
+52.415534,
+4.923705
+],
+"rec": [],
+"cells": [
+"1_5"
+]
+},
+{
+"id": 457982151,
+"hw": "platform",
+"name": "Geldershoofd",
+"len": 56,
+"stack": 4.1,
+"bad": 4.1,
+"at": [
+52.324891,
+4.970901
+],
+"rec": [],
+"cells": [
+"4_-6"
+]
+},
+{
+"id": 315917103,
+"hw": "motorway",
+"len": 64.7,
+"stack": 14.2,
+"bad": 4,
+"at": [
+52.348329,
+4.753508
+],
+"rec": [],
+"cells": [
+"-10_-3"
+]
+},
+{
+"id": 249375720,
+"hw": "footway",
+"len": 5.9,
+"stack": 4,
+"bad": 4,
+"at": [
+52.385886,
+4.746863
+],
+"rec": [],
+"cells": [
+"-11_1"
+]
+},
+{
+"id": 33912377,
+"hw": "footway",
+"name": "Han Lammersbrug",
+"len": 51.8,
+"stack": 4,
+"bad": 4,
+"at": [
+52.382794,
+4.8913
+],
+"rec": [],
+"cells": [
+"-1_1"
+]
+},
+{
+"id": 608090444,
+"hw": "cycleway",
+"name": "Prins Hendrikkade",
+"len": 32.2,
+"stack": 10.1,
+"bad": 4,
+"at": [
+52.379372,
+4.89509
+],
+"rec": [],
+"cells": [
+"-1_1"
+]
+},
+{
+"id": 128386563,
+"hw": "cycleway",
+"len": 60.6,
+"stack": 6.1,
+"bad": 4,
+"at": [
+52.364265,
+4.847564
+],
+"rec": [],
+"cells": [
+"-4_-1"
+]
+},
+{
+"id": 1206982673,
+"hw": "footway",
+"len": 37.9,
+"stack": 4,
+"bad": 4,
+"at": [
+52.383783,
+4.903216
+],
+"rec": [],
+"cells": [
+"0_1"
+]
+},
+{
+"id": 24343398,
+"hw": "secondary",
+"name": "Van der Madeweg",
+"len": 52.6,
+"stack": 8.1,
+"bad": 4,
+"at": [
+52.329645,
+4.9427
+],
+"rec": [],
+"cells": [
+"2_-5"
+]
+},
+{
+"id": 374807844,
+"hw": "motorway_link",
+"len": 20.1,
+"stack": 12.1,
+"bad": 4,
+"at": [
+52.298269,
+4.943934
+],
+"rec": [],
+"cells": [
+"2_-8"
+]
+},
+{
+"id": 7044743,
+"hw": "trunk",
+"name": "Gooiseweg",
+"len": 57.7,
+"stack": 39.8,
+"bad": 4,
+"at": [
+52.334473,
+4.946253
+],
+"rec": [],
+"cells": [
+"3_-4"
+]
+},
+{
+"id": 325447126,
+"hw": "tertiary",
+"name": "Foppingadreef",
+"len": 17.9,
+"stack": 4,
+"bad": 4,
+"at": [
+52.310007,
+4.952141
+],
+"rec": [],
+"cells": [
+"3_-7"
+]
+},
+{
+"id": 387677004,
+"hw": "secondary",
+"name": "Kromwijkdreef",
+"len": 46.3,
+"stack": 28.2,
+"bad": 4,
+"at": [
+52.313932,
+4.982663
+],
+"rec": [],
+"cells": [
+"5_-7"
+]
+},
+{
+"id": 931139832,
+"hw": "cycleway",
+"name": "Kromwijkdreef",
+"len": 46.3,
+"stack": 28.2,
+"bad": 4,
+"at": [
+52.313959,
+4.982804
+],
+"rec": [],
+"cells": [
+"5_-7"
+]
+},
+{
+"id": 438469251,
+"hw": "footway",
+"len": 110,
+"stack": 4,
+"bad": 4,
+"at": [
+52.299877,
+5.04343
+],
+"rec": [],
+"cells": [
+"9_-8"
+]
+},
+{
+"id": 155183351,
+"hw": "cycleway",
+"name": "Zwanenburger fiets brug",
+"len": 41.6,
+"stack": 4,
+"bad": 4,
+"at": [
+52.371616,
+4.758267
+],
+"rec": [],
+"cells": [
+"-10_0"
+]
+},
+{
+"id": 7379519,
+"hw": "motorway",
+"name": "Ringweg-West",
+"len": 84.3,
+"stack": 34.1,
+"bad": 4,
+"at": [
+52.384433,
+4.844511
+],
+"rec": [
+"auto-ringweg-west-3760-1642"
+],
+"cells": [
+"-4_1"
+]
+},
+{
+"id": 10211544,
+"hw": "primary",
+"len": 122.2,
+"stack": 4,
+"bad": 4,
+"at": [
+52.359018,
+4.905603
+],
+"rec": [],
+"cells": [
+"0_-2"
+]
+},
+{
+"id": 455098023,
+"hw": "footway",
+"len": 17.8,
+"stack": 4,
+"bad": 4,
+"at": [
+52.403205,
+4.918996
+],
+"rec": [],
+"cells": [
+"1_3"
+]
+},
+{
+"id": 767955812,
+"hw": "tertiary",
+"name": "Elzenhagensingel",
+"len": 22.2,
+"stack": 8.1,
+"bad": 4,
+"at": [
+52.398706,
+4.926245
+],
+"rec": [],
+"cells": [
+"1_3"
+]
+},
+{
+"id": 200937405,
+"hw": "tertiary",
+"name": "Karspeldreef",
+"len": 54.4,
+"stack": 26.2,
+"bad": 4,
+"at": [
+52.312807,
+4.969689
+],
+"rec": [],
+"cells": [
+"4_-7"
+]
+},
+{
+"id": 1082755177,
+"hw": "service",
+"len": 32,
+"stack": 4,
+"bad": 4,
+"at": [
+52.363844,
+4.98234
+],
+"rec": [],
+"cells": [
+"5_-1"
+]
+},
+{
+"id": 1082755178,
+"hw": "footway",
+"name": "Haringbuisdijk",
+"len": 31.7,
+"stack": 4,
+"bad": 4,
+"at": [
+52.363894,
+4.982411
+],
+"rec": [],
+"cells": [
+"5_-1"
+]
+},
+{
+"id": 38921707,
+"hw": "residential",
+"name": "Diemerparklaan",
+"len": 62.4,
+"stack": 12.1,
+"bad": 4,
+"at": [
+52.353631,
+4.99297
+],
+"rec": [],
+"cells": [
+"6_-2"
+]
+},
+{
+"id": 585600552,
+"hw": "cycleway",
+"len": 32.1,
+"stack": 8,
+"bad": 4,
+"at": [
+52.355803,
+4.844442
+],
+"rec": [],
+"cells": [
+"-4_-2"
+]
+},
+{
+"id": 1143066001,
+"hw": "footway",
+"len": 32.2,
+"stack": 10.1,
+"bad": 4,
+"at": [
+52.355969,
+4.844399
+],
+"rec": [],
+"cells": [
+"-4_-2"
+]
+},
+{
+"id": 35702979,
+"hw": "cycleway",
+"name": "Piet Peelenbrug",
+"len": 37.8,
+"stack": 4,
+"bad": 4,
+"at": [
+52.355231,
+4.801025
+],
+"rec": [],
+"cells": [
+"-7_-2"
+]
+},
+{
+"id": 722734399,
+"hw": "motorway",
+"name": "Nieuwe Haagseweg",
+"len": 82.3,
+"stack": 4,
+"bad": 4,
+"at": [
+52.333198,
+4.803825
+],
+"rec": [
+"auto-nieuwe-haagseweg-6537-4068"
+],
+"cells": [
+"-7_-5"
+]
+},
+{
+"id": 12882276,
+"hw": "footway",
+"name": "Mien Ruysbrug",
+"len": 83.6,
+"stack": 4,
+"bad": 4,
+"at": [
+52.349131,
+4.931658
+],
+"rec": [],
+"cells": [
+"2_-3"
+]
+},
+{
+"id": 144321890,
+"hw": "steps",
+"len": 16,
+"stack": 4,
+"bad": 4,
+"at": [
+52.365761,
+4.956524
+],
+"rec": [],
+"cells": [
+"3_-1"
+]
+},
+{
+"id": 1090851758,
+"hw": "footway",
+"len": 5.7,
+"stack": 4,
+"bad": 4,
+"at": [
+52.358002,
+4.944703
+],
+"rec": [],
+"cells": [
+"3_-2"
+]
+},
+{
+"id": 225613899,
+"hw": "cycleway",
+"name": "Zuiderzeeweg",
+"len": 566.3,
+"stack": 4,
+"bad": 4,
+"at": [
+52.368694,
+4.962428
+],
+"rec": [],
+"cells": [
+"4_-1"
+]
+},
+{
+"id": 7039973,
+"hw": "motorway",
+"name": "Ringweg-Oost",
+"len": 293.5,
+"stack": 16,
+"bad": 4,
+"at": [
+52.365741,
+4.971434
+],
+"rec": [],
+"cells": [
+"4_-1"
+]
+},
+{
+"id": 38365164,
+"hw": "motorway",
+"name": "Ringweg-Oost",
+"len": 258,
+"stack": 18,
+"bad": 4,
+"at": [
+52.365804,
+4.971224
+],
+"rec": [],
+"cells": [
+"4_-1"
+]
+},
+{
+"id": 1170417376,
+"hw": "cycleway",
+"name": "Strandeilandlaan",
+"len": 115.2,
+"stack": 4,
+"bad": 4,
+"at": [
+52.350846,
+5.01996
+],
+"rec": [],
+"cells": [
+"8_-3"
+]
+},
+{
+"id": 285500755,
+"hw": "footway",
+"name": "Mouterspad",
+"len": 29.8,
+"stack": 4,
+"bad": 4,
+"at": [
+52.29809,
+5.040306
+],
+"rec": [],
+"cells": [
+"9_-9"
+]
+}
+]

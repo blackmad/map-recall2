@@ -1,0 +1,41 @@
+cells 291 errors 0 []
+raised 1127769
+raisedOnGround 870128
+raisedOnGroundStack 254007
+pavedSteep 330256
+pavedSteep20 106165
+greenUnder 467016
+pavedSteep by class {'foot': 124423, 'driveway': 3948, 'square': 101739, 'parking': 7684, 'verge': 95, 'none': 48818, 'berm': 22509, 'carriage': 11825, 'cycle': 278, 'island': 1040, 'pedestrian': 7897}
+greenUnder by top {'park': 191538, 'lawn': 128108, 'paving': 73439, 'gravel': 22167, 'land': 21045, 'klinker': 11365, 'cycle': 6321, 'garden': 4963, 'asphalt': 3629, 'ballast': 1455, 'sand': 860, 'square': 629, 'parkGravel': 561, 'pond': 382, 'parkPath': 203, 'turf': 135, 'parking': 127, 'clay': 53, 'bare': 36}
+green bed under paved/land 138722
+bridge ways over a street (stack>=3m): 1019 m 26810 | not decked >=4m: 748 m 18620
+  inside ring 294 outside 454 | with record 95 no record 653
+  by highway [('secondary', 135), ('motorway', 121), ('cycleway', 120), ('footway', 88), ('tertiary', 76), ('motorway_link', 54), ('primary', 39), ('service', 25), ('trunk', 23), ('busway', 15), ('unclassified', 11), ('residential', 10)]
+  motor roads 518
+   23544124 primary Ceintuurbaan Noord 300 m of 300 [52.309775, 4.759118] []
+   81971591 primary_link Ceintuurbaan Noord 198 m of 198 [52.30979, 4.75908] []
+   303149539 trunk Schiphol Boulevard 198 m of 198 [52.309322, 4.756891] []
+   181155171 footway None 193 m of 193 [52.315365, 4.942599] []
+   374810596 motorway_link None 184 m of 184 [52.299678, 4.939215] []
+   35582939 cycleway Zuiderzeeweg 151 m of 151 [52.365878, 4.956473] []
+   130106320 motorway Westrandweg 148 m of 148 [52.394736, 4.840978] []
+   304661186 cycleway Zuiderzeeweg 148 m of 148 [52.365321, 4.950808] []
+   140826822 motorway Westrandweg 144 m of 144 [52.391885, 4.833987] []
+   82690380 primary Retourbaan 143 m of 143 [52.308525, 4.755236] []
+   7050559 motorway_link None 139 m of 149 [52.28856, 4.947045] []
+   33622553 tertiary Flierbosdreef 136 m of 136 [52.314696, 4.956625] []
+   7050184 motorway_link None 136 m of 136 [52.295724, 4.93897] []
+   105611166 cycleway Diemerpolderweg 128 m of 128 [52.332741, 5.012132] []
+   374810608 motorway None 124 m of 124 [52.299237, 4.937808] []
+   37614245 service None 121 m of 121 [52.31443, 4.938244] []
+   7050509 motorway_link None 118 m of 118 [52.286044, 4.94911] []
+   7050552 motorway None 118 m of 118 [52.285935, 4.947469] []
+   23314638 trunk Ceintuurbaan Noord 118 m of 118 [52.308321, 4.754484] []
+   33622538 tertiary Flierbosdreef 118 m of 118 [52.315708, 4.955518] []
+   9542182 cycleway None 116 m of 116 [52.331581, 4.899877] []
+   499557522 motorway None 114 m of 114 [52.298528, 4.93655] []
+   422941639 cycleway Mariahoeveweg 109 m of 109 [52.32867, 5.047121] []
+   954051632 unclassified Diemerpolderweg 104 m of 104 [52.332586, 5.01231] []
+   37521038 cycleway Cornelis Lelylaan 98 m of 98 [52.357957, 4.827968] []
+worst pavedSteep cells [('3_-7', 11626), ('0_0', 8841), ('4_1', 6764), ('-1_1', 5888), ('3_-8', 5790), ('4_-7', 5668), ('1_-3', 5625), ('2_3', 5325)]
+worst raisedOnGroundStack cells [('-10_-7', 11208), ('7_-5', 10431), ('3_-7', 9882), ('2_-4', 9786), ('-6_2', 9018), ('2_3', 8525), ('-4_1', 7766), ('2_-7', 7143)]
