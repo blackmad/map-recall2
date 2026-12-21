@@ -25,8 +25,9 @@ export function inRingLL(p: LngLat, ring: readonly LngLat[]): boolean {
   return c;
 }
 
-/** Cell keys (elevation-v1 storage frame) of own-ground cells meeting the A10 ring, sorted. */
+/** Cell keys (elevation-v1 storage frame) of own-ground cells meeting the A10 ring, sorted; `CANAL_CELLS=<key>,…`: only those cells (one place planned in seconds; never write a whole extract from it). */
 export function ringCells(): string[] {
+  if (process.env.CANAL_CELLS) return process.env.CANAL_CELLS.split(',').sort();
   const index = elevationIndex(), ring = a10Ring();
   const cells = (JSON.parse(readFileSync(`${ROOT}/own-ground-osm-v1/cells.json`, 'utf8')) as { cells: string[] }).cells;
   if (CITYWIDE) return cells.sort();

@@ -15057,6 +15057,224 @@
    }
   },
   {
+   "id": "henk-sneevlietweg-naaldwijkstraat-north",
+   "label": "Henk Sneevlietweg north carriageway over the Naaldwijkstraat",
+   "area": "a10",
+   "kind": "road-over-road",
+   "at": [
+    4.84206,
+    52.345921
+   ],
+   "zone": [
+    [
+     4.84186,
+     52.34583
+    ],
+    [
+     4.84226,
+     52.3458
+    ],
+    [
+     4.84226,
+     52.34601
+    ],
+    [
+     4.84186,
+     52.34604
+    ]
+   ],
+   "plan": {
+    "decks": [
+     {
+      "ring": [
+       [
+        4.841936,
+        52.345871
+       ],
+       [
+        4.842185,
+        52.345854
+       ],
+       [
+        4.842182,
+        52.345971
+       ],
+       [
+        4.841939,
+        52.345987
+       ]
+      ],
+      "carries": "road",
+      "bgt": [
+       "G0363.94c0e30354334638bd1fb062526c4c64"
+      ]
+     }
+    ]
+   },
+   "heights": {
+    "streetUnder": 0.39,
+    "deckTop": 7.27,
+    "soffit": 6.37,
+    "soffitEstimated": true,
+    "gradeSides": [
+     {
+      "at": [
+       4.8418,
+       52.345933
+      ],
+      "z": 7.55
+     },
+     {
+      "at": [
+       4.8423,
+       52.345899
+      ],
+      "z": 6.85
+     }
+    ],
+    "streetsUnder": [
+     {
+      "ring": [
+       [
+        4.8420267,
+        52.3459812
+       ],
+       [
+        4.8420284,
+        52.3458647
+       ],
+       [
+        4.8421334,
+        52.3458575
+       ],
+       [
+        4.8421318,
+        52.3459743
+       ]
+      ],
+      "nap": 0.38,
+      "source": "BGT wegdeel G0363.b92f59f91ba943c8917e69ad223153ce; AHN DTM n=155 own"
+     },
+     {
+      "ring": [
+       [
+        4.8421319,
+        52.345974
+       ],
+       [
+        4.8421334,
+        52.3458575
+       ],
+       [
+        4.842185,
+        52.345854
+       ],
+       [
+        4.842182,
+        52.345971
+       ],
+       [
+        4.8421318,
+        52.3459743
+       ]
+      ],
+      "nap": 0.45,
+      "source": "BGT wegdeel G0363.6de27ed3713a4d89872e8d4b7f87c297; AHN DTM n=78 own"
+     },
+     {
+      "ring": [
+       [
+        4.841936,
+        52.345871
+       ],
+       [
+        4.8419827,
+        52.3458678
+       ],
+       [
+        4.841981,
+        52.3459774
+       ],
+       [
+        4.8420267,
+        52.3459777
+       ],
+       [
+        4.8420267,
+        52.3459812
+       ],
+       [
+        4.841939,
+        52.345987
+       ],
+       [
+        4.8419362,
+        52.3458798
+       ]
+      ],
+      "nap": 0.51,
+      "source": "BGT wegdeel G0363.c06897c8c1df487d920b21f8f41feaf7; AHN DTM n=96 own"
+     },
+     {
+      "ring": [
+       [
+        4.841981,
+        52.3459774
+       ],
+       [
+        4.8419827,
+        52.3458678
+       ],
+       [
+        4.8420284,
+        52.3458647
+       ],
+       [
+        4.8420267,
+        52.3459777
+       ]
+      ],
+      "nap": 0.41,
+      "source": "BGT wegdeel G0363.f0e00e8ae4664565b103321c2d4063f3; AHN DTM n=37 strip"
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     32011117
+    ],
+    "under": [
+     159254426,
+     1156300888,
+     1156300889
+    ],
+    "bgt": [
+     "G0363.94c0e30354334638bd1fb062526c4c64"
+    ]
+   },
+   "evidence": {
+    "sources": [
+     "BGT overbruggingsdeel G0363.94c0e30354334638bd1fb062526c4c64 (dek, h 1), wegdeel G0363.0df2aed64b8d4b7b8ad9fcf96ba77f1a (rijbaan regionale weg, h 1)",
+     "OSM over: 32011117 secondary \"Henk Sneevlietweg\" bridge layer 1",
+     "OSM under: 159254426 unclassified \"Naaldwijkstraat\"; 1156300888 footway; 1156300889 footway",
+     "AHN4 dsm_05m / dtm_05m (PDOK WCS) along 32011117 and the Naaldwijkstraat, medians of 9 samples, 2026-12-21"
+    ],
+    "notes": "The sixth span of the junction, missed by henk-sneevlietweg-a10-junction (five decks). A record of its own: its end levels would otherwise enter the grades of the span over the A10 next to it. The ring is the BGT deck without its two 0.8 m wide edge strips along the approaches.",
+    "ortho": [
+     "PDOK Actueel_orthoHR 4.8393,52.3452,4.8428,52.3464 (2026-12-21)"
+    ],
+    "panoramas": [
+     "recording_2025-08-01_07-41-26_00105 (2025-08-01, heading 173)"
+    ]
+   },
+   "disagreements": [],
+   "reviewed": {
+    "by": "lane recorded-decks-default-20261221",
+    "on": "2026-12-21",
+    "verdict": "confirmed"
+   }
+  },
+  {
    "id": "vlaardingenlaan-a10-west-slip",
    "label": "Vlaardingenlaan under the A10 west slip-road deck",
    "area": "a10",
