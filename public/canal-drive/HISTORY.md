@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## The Henk Sneevlietweg's sixth span, over the Naaldwijkstraat (2026-12-21)
+
+- **Fault (David: "the missing viaducts on the right"):** the junction has six spans, its record five decks. The north carriageway (`32011117`, BGT deck `G0363.94c0e30354334638bd1fb062526c4c64`) had none and fell from 6.3 to -0.4 m into the Naaldwijkstraat.
+- **Fix:** record `henk-sneevlietweg-naaldwijkstraat-north` in `data/crossings/a10.json`, separate because its end levels would enter the grades of the A10 span beside it; and floors under it for `159254426`, `1156300888` and `1156300889` (humps of up to 4.5 m). It draws by `decksOverFloors`, without the allow-list.
+- `CANAL_CELLS=<key>` plans one cell with `stage-under-rail.ts` in seconds instead of minutes. Test: `registeredDecks.test.ts` "the Henk Sneevlietweg north carriageway spans the Naaldwijkstraat".
+
 ## Martini Houseboat rebuilt as a flat-roofed square concrete woonark (2026-12-21)
 
 - **Martini Houseboat (`iconic-houseboats-builder.ts`, `set-in-parts.ts`, `iconic-houseboats-builder.test.ts`):** converted `houseboat-martini` (Prinsengracht) from a curved-bow gabled barge to a flat-roofed square cream-timber woonark on a dark concrete pontoon (`hullShape: 'rect'`, `roofStyle: 'flat'`, `16/16` windows cut into real 3D reveals, `audit:glb` score `0.7` PASS, `5,487 tris`), regenerated its LOD1/LOD2 models and manifests, rebuilt `signature-placement.bundle.js` (`check:bundles-fresh` 52/52 PASS), and added a `2026-12-21` What's New entry.
