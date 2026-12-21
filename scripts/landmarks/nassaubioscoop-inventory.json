@@ -25,10 +25,10 @@
         {
           "id": "f-horseshoe-arches",
           "kind": "window-shape",
-          "where": "Three giant Neo-Moorish horseshoe arches across bays 2, 3 and 4 (t 2.36-4.52, 5.04-7.27, 7.79-9.95 m; y 2.88-4.52 m) with projecting red-brick voussoir rings, trapezoidal bluestone keystones and golden-ochre wooden radial fanlight tracery (inner lunette arc, middle arc ring, 11 radial mullions)",
+          "where": "Three giant Neo-Moorish horseshoe arches across bays 2, 3 and 4 (t 2.36-4.52, 5.04-7.27, 7.79-9.95 m; y 2.88-4.52 m) with projecting red-brick voussoir rings, trapezoidal bluestone keystones and golden-ochre wooden radial fanlight tracery (inner lunette arc, middle arc ring, 9 radial mullions)",
           "approxSizeM": [2.2, 1.65],
           "plan": "modelled",
-          "how": "True horseshoe cutouts in extruded front brick wall (0.28 m reveal), projecting brick voussoir arch rings, bluestone keystones, ochre timber outer/middle/inner concentric arc rings and 11 radial mullions over recessed blue-grey glass",
+          "how": "True horseshoe cutouts in extruded front brick wall (0.28 m reveal), projecting brick voussoir arch rings, bluestone keystones, ochre timber outer/middle/inner concentric arc rings and 9 radial mullions terminating cleanly on the inner lunette arc over recessed blue-grey glass",
           "seenIn": "recording_2025-07-03_06-23-16_01295, recording_2025-07-03_06-23-16_01293, b_20241216_0911_Track01_Sphere_00188"
         },
         {
@@ -85,12 +85,12 @@
       "centre": [4.88118, 52.38048],
       "evidence": "inferred",
       "checked": true,
-      "note": "Upper set-back residential facade (y 6.0-10.85 m, set back 2.6 m behind historic front parapet; height from 3DBAG RoofSurface #19 at 10.85 m, partially visible above the parapet in 2017 overview TMX7316010203-000205_pano_0000_000746). Modelled with 4 cut-in white-framed terrace windows/doors and flat bitumen roof with skylight lanterns.",
+      "note": "Upper set-back residential facade (y 6.0-10.85 m, set back 2.6 m behind historic front parapet; height from 3DBAG RoofSurface #19 at 10.85 m, partially visible above the parapet in 2017 overview TMX7316010203-000205_pano_0000_000746). Modelled with 3 cut-in white-framed terrace windows/doors and flat bitumen roof with skylight lanterns.",
       "items": [
         {
           "id": "u-terrace-windows",
           "kind": "window-shape",
-          "where": "Three cut-in white-framed terrace windows/doors along the set-back upper west wall aligned with the three horseshoe arches (y 6.55-9.15 m)",
+          "where": "Three cut-in white-framed terrace windows/doors along the set-back upper west wall aligned with the three horseshoe arches (y 7.20-9.60 m)",
           "approxSizeM": [1.6, 2.6],
           "plan": "modelled",
           "how": "cutWall openings (0.20 m deep) with white timber frames, mullions, stone sills and recessed glass",

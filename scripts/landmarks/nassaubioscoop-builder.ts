@@ -14,7 +14,7 @@ import source from './nassaubioscoop-footprints.json';
  *   1. Front historic Neo-Moorish cinema zone (0-2.6 m deep, parapet 5.95-6.42 m, roof terrace deck at 5.95 m
  *      with modern frameless glass balustrade and central wrought-iron finial to 7.12 m).
  *   2. Main upper residential/hall volume (2.6-18.4 m deep, 10.85 m flat bitumen roof with skylight lanterns
- *      and perimeter coping; set-back upper west terrace facade with 4 cut-in white-framed terrace windows;
+ *      and perimeter coping; set-back upper west terrace facade with 3 cut-in white-framed terrace windows;
  *      east rear upper wall above 3.55 m with 2 storeys x 4 cut-in white-framed courtyard windows, inferred).
  *   3. Rear low courtyard wing (18.4-25.4 m deep, 3.55 m flat bitumen roof; exposed 3.97 m NNW Edge 0 with
  *      2 cut-in white-framed courtyard windows, inferred).
@@ -345,8 +345,14 @@ function buildNeoMoorishFront(b: BuildingTools, acc: Acc, f: Face) {
     const bYc = 4.44 - bR;
     const bA0 = Math.atan2(4.18 - bYc, bHalf);
     addArcBand(b, f, eb.tc, bYc, bR - 0.04, bR + 0.20, bA0, Math.PI - bA0, -0.02, 0.08, 'brick', 12);
-    // Bluestone keystone at crown of blind arch
-    bar(acc, 'stone', f, eb.tc - 0.14, eb.tc + 0.14, 4.30, 4.60, -0.02, 0.13);
+    // Trapezoidal bluestone sill/keystone block at 6 o'clock directly beneath the oval oculus (y 4.28..4.61 m)
+    const ocKey = new T.Shape();
+    ocKey.moveTo(eb.tc - 0.12, 4.28);
+    ocKey.lineTo(eb.tc + 0.12, 4.28);
+    ocKey.lineTo(eb.tc + 0.18, 4.61);
+    ocKey.lineTo(eb.tc - 0.18, 4.61);
+    ocKey.closePath();
+    addExtrudedOnFace(b, f, ocKey, 0.15, -0.02, 'stone', 2);
     // Stepped 4-course brick corbel brackets
     for (const side of [-1, 1]) {
       const cx = eb.tc + side * 0.78;
@@ -386,9 +392,7 @@ function buildNeoMoorishFront(b: BuildingTools, acc: Acc, f: Face) {
 
   // 4. THREE GIANT HORSESHOE ARCH BAYS (Bays 2, 3, 4)
   for (const ab of archBays) {
-    // Pale stone/concrete door reveal jambs & horizontal transom lintel beam (cleanly clear of brick at y=2.66/2.88)
-    bar(acc, 'concrete', f, ab.t0, ab.t0 + 0.08, 0.08, 2.66, -0.23, 0.06, {top: false, bottom: false});
-    bar(acc, 'concrete', f, ab.t1 - 0.08, ab.t1, 0.08, 2.66, -0.23, 0.06, {top: false, bottom: false});
+    // Horizontal grey transom lintel beam above each door (vertical jambs kept recessed inside brick piers)
     bar(acc, 'concrete', f, ab.t0 - 0.04, ab.t1 + 0.04, 2.67, 2.86, -0.02, 0.07);
     // Low stone threshold step (flush with ground, cleanly below y=0.08 opening sill!)
     bar(acc, 'stone', f, ab.t0, ab.t1, 0.0, 0.075, -0.02, 0.12, {top: true, bottom: false});
@@ -396,10 +400,10 @@ function buildNeoMoorishFront(b: BuildingTools, acc: Acc, f: Face) {
     // Recessed glass behind double doors spanning full reveal (touches brick reveal -> 0 floating!)
     rect(acc, 'glass', f, ab.t0, ab.t1, 0.08, 2.66, -0.24);
     // Golden-ochre wooden double full-height glazed door frames ('frame' slot, 5 cm proud of glass)
-    const d0 = ab.t0 + 0.08;
-    const d1 = ab.t1 - 0.08;
+    const d0 = ab.t0;
+    const d1 = ab.t1;
     const dm = (d0 + d1) / 2;
-    const dfw = 0.095;
+    const dfw = 0.10;
     bar(acc, 'frame', f, d0, d0 + dfw, 0.08, 2.66, -0.19, -0.11);
     bar(acc, 'frame', f, d1 - dfw, d1, 0.08, 2.66, -0.19, -0.11);
     bar(acc, 'frame', f, d0 + dfw, d1 - dfw, 0.08, 0.28, -0.19, -0.11);
@@ -457,7 +461,9 @@ function buildNeoMoorishFront(b: BuildingTools, acc: Acc, f: Face) {
     const ma1 = Math.PI - ma0;
     addArcBand(b, f, ab.tc, ab.yCenter, rMid - 0.036, rMid + 0.008, ma0, ma1, -0.19, 0.055, 'frame', 20);
 
-    const numSpokes = 11;
+    // 9 radial fanlight spokes terminating cleanly on the eccentric lower inner lunette arc (zero stubs inside crescent)
+    const numSpokes = 9;
+    const dyC = ab.yCenter - yInnerCenter;
     for (let s = 1; s <= numSpokes; s++) {
       const frac = s / (numSpokes + 1);
       const ang = a0 + (a1 - a0) * frac;
@@ -465,9 +471,19 @@ function buildNeoMoorishFront(b: BuildingTools, acc: Acc, f: Face) {
       const sinAng = Math.sin(ang);
       const tOuter = ab.tc + cosA * (ab.r - 0.05);
       const yOuter = ab.yCenter + sinAng * (ab.r - 0.05);
-      const rStart = ab.r * 0.50;
-      const tIn = ab.tc + cosA * rStart;
-      const yIn = Math.max(ab.yTransom + 0.06, ab.yCenter + sinAng * rStart);
+      // Exact ray-circle intersection with eccentric inner lunette circle (ab.tc, yInnerCenter, rInnerLunette)
+      const bCoef = dyC * sinAng;
+      const cCoef = dyC * dyC - (rInnerLunette - 0.02) * (rInnerLunette - 0.02);
+      const disc = bCoef * bCoef - cCoef;
+      const rHit = disc > 0 ? -bCoef + Math.sqrt(disc) : ab.r * 0.55;
+      const yCand = ab.yCenter + sinAng * rHit;
+      let tIn = ab.tc + cosA * rHit;
+      let yIn = yCand;
+      if (yIn < ab.yTransom + 0.05 && Math.abs(sinAng) > 1e-4) {
+        const rTrans = (ab.yTransom + 0.05 - ab.yCenter) / sinAng;
+        tIn = ab.tc + cosA * rTrans;
+        yIn = ab.yTransom + 0.05;
+      }
       addStrut(b, f, tIn, yIn, tOuter, yOuter, 0.038, -0.19, 0.055, 'frame');
     }
   }
