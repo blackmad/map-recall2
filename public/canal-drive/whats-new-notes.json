@@ -3,6 +3,23 @@
   "notes": [
     {
       "date": "2026-12-21",
+      "title": "Martini Houseboat rebuilt as a flat-roofed square woonark",
+      "text": "Rebuilt the Prinsengracht Martini Houseboat as a flat-roofed rectangular cream-timber woonark on a dark concrete pontoon, replacing the curved-bow gabled barge hull and cutting all 16 cabin windows into real 3D wall reveals.",
+      "where": [4.8819, 52.3712],
+      "images": [
+        {
+          "src": "whats-new/2026-12-21-martini-woonark-after.jpg",
+          "alt": "Martini Houseboat rebuilt as a flat-roofed rectangular cream-timber woonark",
+          "caption": "Martini Houseboat square woonark",
+          "guard": {
+            "kind": "single",
+            "reason": "After-only showcase of the rebuilt flat-roofed square woonark Martini Houseboat"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
       "title": "Mondrian Houseboat rebuilt as a flat-roofed concrete woonark",
       "text": "Rebuilt the Bilderdijkgracht Mondrian Houseboat as a rectangular flat-roofed concrete woonark matching the real canal ark, replacing the curved-bow Dutch barge hull and cambered roof while keeping its recessed De Stijl windows and primary-colour grid.",
       "where": [4.8726, 52.3694],

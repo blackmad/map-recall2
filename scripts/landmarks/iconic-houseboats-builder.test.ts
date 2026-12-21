@@ -25,7 +25,7 @@ const fps = JSON.parse(fs.readFileSync('scripts/landmarks/iconic-houseboats-foot
 const noop = () => {};
 const silent = { add: noop, box: noop, prism: noop, gableRoof: noop, hip: noop, window: noop, clock: noop, sign: noop };
 /** Shared-path boats (no bespoke builder) on a traced hull. */
-const GENERIC_TRACED = ['houseboat-doris', 'houseboat-najade', 'houseboat-angeline', 'houseboat-martini', 'houseboat-haddock', 'houseboat-prins-van-oranje'];
+const GENERIC_TRACED = ['houseboat-doris', 'houseboat-najade', 'houseboat-angeline', 'houseboat-haddock', 'houseboat-prins-van-oranje'];
 
 function cabinOf(id: string) {
   const spec = ICONIC_HOUSEBOATS.find(s => s.id === id)!;
@@ -141,10 +141,12 @@ test('addBowWindlassAndAnchors conforms anchors to curved bows (angled along hul
   }
 });
 
-test('Mondrian houseboat is a flat-roofed rectangular concrete woonark (not a curved-bow barge)', () => {
-  const spec = ICONIC_HOUSEBOATS.find(s => s.id === 'houseboat-mondrian-bilderdijk')!;
-  assert.equal(spec.hullShape, 'rect');
-  assert.equal(spec.roofStyle, 'flat');
+test('Mondrian and Martini houseboats are flat-roofed rectangular concrete woonarks (not curved-bow barges)', () => {
+  for (const id of ['houseboat-mondrian-bilderdijk', 'houseboat-martini']) {
+    const spec = ICONIC_HOUSEBOATS.find(s => s.id === id)!;
+    assert.equal(spec.hullShape, 'rect', `${id} hullShape`);
+    assert.equal(spec.roofStyle, 'flat', `${id} roofStyle`);
+  }
 });
 
 test('every curved-bow houseboat cabin AND roof overhang stays inside both port and starboard hull edges', () => {

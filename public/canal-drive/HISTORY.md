@@ -1,5 +1,9 @@
 # Canal Recall — what is built
 
+## Martini Houseboat rebuilt as a flat-roofed square concrete woonark (2026-12-21)
+
+- **Martini Houseboat (`iconic-houseboats-builder.ts`, `set-in-parts.ts`, `iconic-houseboats-builder.test.ts`):** converted `houseboat-martini` (Prinsengracht) from a curved-bow gabled barge to a flat-roofed square cream-timber woonark on a dark concrete pontoon (`hullShape: 'rect'`, `roofStyle: 'flat'`, `16/16` windows cut into real 3D reveals, `audit:glb` score `0.7` PASS, `5,487 tris`), regenerated its LOD1/LOD2 models and manifests, rebuilt `signature-placement.bundle.js` (`check:bundles-fresh` 52/52 PASS), and added a `2026-12-21` What's New entry.
+
 ## Default road-over-road viaducts (34 records) & Mondrian concrete woonark (2026-12-21)
 
 - **Default road-over-road decks (`defaultRoadDecks.json`, `registeredDecks.ts`, `groundStore.ts`, `check-under-decks.ts`):** added an evidenced allow-list (`DEFAULT_ROAD_DECK_RECORDS`) so default mode draws 34 additional reviewed road-over-road crossing records that cover no lowered `underRailFloor` — including Jan van Galenstraat (`auto-jan-van-galenstraat-3959-226`) and Cornelis Lelylaan (`auto-cornelis-lelylaan-3884-1301`, `3915-1359`) over the A10 Ringweg-West — while keeping 26 failing/regressing records off with reasons (e.g. `auto-zuiderzeeweg-4534-2213` deck-end teeth `41.5 → 64.5 m`). Verified zero new `check:viaducts` failures and zero newly blocked ways under `check-under-decks.ts`; added unit/regression tests in `registeredDecks.test.ts`.
