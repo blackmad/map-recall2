@@ -43,8 +43,20 @@ const roofPart = (height: number, minArea: number) => {
 };
 
 export function buildObaBijlmerplein(_w: number, _d: number, b: BuildingTools) {
-  const plinth = simplifyRing(cleanRing(source.nativeRing as number[][]), 0.5);
+  const rawPlinth = simplifyRing(cleanRing(source.nativeRing as number[][]), 0.5);
   const slab = roofPart(34.1, 2000), cream = roofPart(15.35, 1500), wing = roofPart(8.5, 600);
+  // The BAG footprint extends ~5-15 m NW of the slab over the underground garage deck (vertices 13..21);
+  // in the 2025 street panoramas (w01-331, w09-331, w14-61) the ground-floor shop plinth sits flush/recessed under the slab.
+  // Keep rawPlinth[22..] (the OBA Imagine corner w09-331, already flush with slab.ring[4..5]).
+  const nwInset = (p: V): V => [p[0] + 0.08, p[1] + 0.14]; // ~0.16 m SE (recessed under the NW brick slab face)
+  const plinth: V[] = [
+    ...rawPlinth.slice(0, 13),
+    nwInset(slab.ring[1]),
+    nwInset(slab.ring[2]),
+    nwInset(slab.ring[3]),
+    nwInset(slab.ring[4]),
+    ...rawPlinth.slice(22),
+  ];
   const blocks: Block[] = [
     {id: 'plinth', ring: plinth, base: 0, top: PLINTH, roof: 'concrete'},
     {id: 'mezz', ring: slab.ring, holes: slab.holes, base: PLINTH, top: MEZZ, roof: false},

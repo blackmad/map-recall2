@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "id": "hillehuis",
+  "pand": "0363100012109321",
+  "brief": "scripts/landmarks/hillehuis-brief.md",
+  "signature": [
+    "e-corner-stone-bay",
+    "e-continuous-balcony",
+    "e-diamond-attic-windows",
+    "s-entrance-portico",
+    "roof-pantiles-chimney"
+  ],
+  "walls": [
+    {
+      "tag": "w01-70",
+      "bearing": 70,
+      "lengthM": 14.96,
+      "centre": [
+        4.8832275,
+        52.355473
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-30_09-59-09_00137",
+      "capturedAt": "2025-07-30",
+      "checked": true,
+      "note": "Johannes Vermeerplein East front (14.96 m, bearing 70 deg) of Hillehuis (Michel de Klerk, 1911-1912, Rijksmonument). Read from sunlit 2025-07-30 panorama recording_2025-07-30_09-59-09_00137 and leafless winter 2024-12-11 panorama b_20241211_0838_Track27_Sphere_00127.",
+      "items": [
+        {
+          "id": "e-corner-stone-bay",
+          "kind": "window-shape",
+          "where": "Left (SE corner) 3-storey stone-framed projecting twin-window bay (t=0.45..2.90 m, y=0.75..15.35 m) crowned by sloped cream-stone hood with dentil eaves",
+          "approxSizeM": [2.5, 14.6],
+          "plan": "modelled",
+          "how": "Three continuous vertical cream-stone piers framing twin cut-in white sash windows across 4 storeys (holedWall, 0.22 m reveals), textured brick spandrel aprons, and sloped trapezoidal cream-stone hood with carved dentil blocks at y=14.0..15.35 m",
+          "seenIn": "b_20241211_0838_Track27_Sphere_00127 and recording_2025-07-30_09-59-09_00137"
+        },
+        {
+          "id": "e-continuous-balcony",
+          "kind": "balcony-ironwork",
+          "where": "Continuous 1st-floor projecting balcony wrapping full East front and SE corner onto Nicolaas Maesstraat (y=3.12..4.96 m)",
+          "approxSizeM": [15.6, 1.8],
+          "plan": "modelled",
+          "how": "Sculpted cream-stone corbel brackets (consoles) supporting projecting stone slab (0.72 m projection) and decorative checkerboard-relief dark-brick parapet with stone coping",
+          "seenIn": "recording_2025-07-30_09-59-09_00137 and b_20241211_0838_Track27_Sphere_00127"
+        },
+        {
+          "id": "e-diamond-attic-windows",
+          "kind": "relief",
+          "where": "Three small square white attic windows above Bays 3, 4, 5 (y=14.95..16.75 m) set over V-shaped corbelled brick diamond aprons and under sculpted arched dark brow hoods",
+          "approxSizeM": [6.5, 1.8],
+          "plan": "modelled",
+          "how": "Cut-in square white attic openings (holedWall, 0.18 m reveals) with stepped chevron/diamond brick corbel reliefs below and curved projecting brow hoods above",
+          "seenIn": "b_20241211_0838_Track27_Sphere_00127 and recording_2025-07-30_09-59-09_00137"
+        },
+        {
+          "id": "e-brick-aprons-cornice",
+          "kind": "relief",
+          "where": "Vertical fluted brick relief aprons between storeys on Bays 2-5 and stepped dentilled brick parapet cornice at y=17.15..17.65 m",
+          "approxSizeM": [14.9, 17.6],
+          "plan": "modelled",
+          "how": "Vertical projecting brick relief strips beneath 2nd and 3rd floor sills, dark brick ground plinth, and stepped brick parapet cornice with coping",
+          "seenIn": "b_20241211_0838_Track27_Sphere_00127"
+        },
+        {
+          "id": "roof-pantiles-chimney",
+          "kind": "other",
+          "where": "Steep orange-red Dutch pantile mansard roof behind parapet (y=15.8..19.7 m) with green-grey ridge cap, skylight, and tall brick chimney stack near SE corner (y=18.0..21.1 m)",
+          "approxSizeM": [14.9, 5.0],
+          "plan": "modelled",
+          "how": "Sloped terracotta pantile roof planes with rib strips, flat bitumen inner deck, patinated ridge cap, roof skylight, and stepped brick chimney stack",
+          "seenIn": "b_20241211_0838_Track27_Sphere_00127 and b_20241211_0838_Track27_Sphere_00022"
+        }
+      ]
+    },
+    {
+      "tag": "w02-160",
+      "bearing": 160,
+      "lengthM": 6.19,
+      "centre": [
+        4.8832225,
+        52.3554005
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-30_09-59-09_00179",
+      "capturedAt": "2025-07-30",
+      "checked": true,
+      "note": "Nicolaas Maesstraat 32 South front (6.19 m, bearing 160 deg). Read from sunlit 2025-07-30 panorama recording_2025-07-30_09-59-09_00179 and leafless winter 2024-12-11 panorama b_20241211_0838_Track27_Sphere_00022.",
+      "items": [
+        {
+          "id": "s-entrance-portico",
+          "kind": "other",
+          "where": "Left ground-floor residential entrance portico (Nicolaas Maesstraat 32, t=0.05..2.35 m, y=0.0..3.22 m) with 3 stone steps, cream-stone pilasters/capitals/lintel, and twin varnished wooden doors",
+          "approxSizeM": [2.3, 3.2],
+          "plan": "modelled",
+          "how": "Deeply recessed porch opening (holedWall, 0.55 m depth) with twin reddish-brown timber doors, upper glazed lites, central stone mullion, cream-stone pilaster surround with ribbed capitals, entablature lintel, and 3 stone steps",
+          "seenIn": "recording_2025-07-30_09-59-09_00179 and b_20241211_0838_Track27_Sphere_00022"
+        },
+        {
+          "id": "s-balcony-wrap",
+          "kind": "balcony-ironwork",
+          "where": "Continuous 1st-floor projecting balcony wrapping across Nicolaas Maesstraat front on 5 cream-stone corbels (y=3.12..4.96 m)",
+          "approxSizeM": [6.9, 1.8],
+          "plan": "modelled",
+          "how": "Cream-stone corbel brackets, stone balcony slab, and checkerboard-relief dark-brick parapet mitering seamlessly into the East front balcony",
+          "seenIn": "recording_2025-07-30_09-59-09_00179"
+        },
+        {
+          "id": "s-vertical-brick-strips",
+          "kind": "relief",
+          "where": "Tall vertical 3-column fluted header-brick relief aprons between 1st, 2nd, and 3rd floor casement windows, plus 3 horizontal white attic windows and stepped SE corner pier",
+          "approxSizeM": [5.5, 12.5],
+          "plan": "modelled",
+          "how": "Cut-in casement and attic windows (holedWall, 0.20 m reveals) with 3-strip vertical projecting brick relief panels in the inter-floor aprons and raised brick SE corner pier",
+          "seenIn": "b_20241211_0838_Track27_Sphere_00022 and recording_2025-07-30_09-59-09_00179"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "3DBAG LoD2.2 (NL.IMBAG.Pand.0363100012109321)",
+      "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012109321",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "PDOK BAG (0363100012109321)",
+      "url": "https://service.pdok.nl/lv/bag/wfs/v2_0",
+      "licence": "CC0"
+    }
+  ]
+}

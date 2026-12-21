@@ -175,8 +175,37 @@ export function buildKoivistokade24(_w: number, _d: number, b: BuildingTools) {
       for (let q = 0; q <= nb; q++) { const t = Math.min(tb - 0.1, Math.max(ta + 0.05, ta + (tb - ta) * q / nb - 0.025)); block('bronze', f, t, t + 0.05, y1, y1 + 0.95, o0, o1); }
     }
   }
-  // Overhanging pale-concrete roof canopy (15.80..16.32)
-  add(closedPrism(makeShape(offsetRing(ring, 1.10)), 15.80, 16.32), 'stone');
+  // Overhanging pale-concrete roof canopy (15.80..16.32) with the curved roof edge over the OSCAR OFFICES pavilion (w05-344)
+  {
+    const canopyRing = offsetRing(ring, 1.10);
+    const pavN = faces[PAVILION].n;
+    const pA = canopyRing[PAVILION], pB = canopyRing[(PAVILION + 1) % canopyRing.length];
+    const curvedCanopy: [number, number][] = [];
+    const arcPts: [number, number][] = [];
+    const N_ARC = 12, BOW = 1.35;
+    for (let i = 0; i < canopyRing.length; i++) {
+      curvedCanopy.push(canopyRing[i]);
+      if (i === PAVILION) {
+        arcPts.push(pA);
+        for (let k = 1; k < N_ARC; k++) {
+          const u = k / N_ARC;
+          const bow = BOW * Math.sin(Math.PI * u);
+          const pt: [number, number] = [pA[0] + (pB[0] - pA[0]) * u + pavN[0] * bow, pA[1] + (pB[1] - pA[1]) * u + pavN[1] * bow];
+          curvedCanopy.push(pt);
+          arcPts.push(pt);
+        }
+        arcPts.push(pB);
+      }
+    }
+    add(closedPrism(makeShape(curvedCanopy), 15.80, 16.32), 'stone');
+    // Second stepped curved roof rim over the pavilion (w05-344: thin upper canopy over a recessed dark band)
+    const pavBackA = ring[PAVILION], pavBackB = ring[(PAVILION + 1) % ring.length];
+    const insetArc = arcPts.map(([x, z]): [number, number] => [x - pavN[0] * 0.35, z - pavN[1] * 0.35]);
+    const bandRing: [number, number][] = [...insetArc, pavBackB, pavBackA];
+    const upperRim: [number, number][] = [...arcPts, pavBackB, pavBackA];
+    add(closedPrism(makeShape(bandRing), 16.32, 16.72), 'slate');
+    add(closedPrism(makeShape(upperRim), 16.72, 17.04), 'stone');
+  }
 
   // ---- 3. OSCAR OFFICES on the first deck's fascia beside the pavilion (w05-344, w07-344) ----
   {

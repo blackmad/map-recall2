@@ -11,7 +11,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 import * as T from 'three';
-import { buildLoftedShipHull, fitBoatFrame } from './houseboat-kit';
+import { addBowWindlassAndAnchors, buildLoftedShipHull, fitBoatFrame } from './houseboat-kit';
 import { buildIconicHouseboat, fitCabinInsideHull, ICONIC_HOUSEBOATS } from './iconic-houseboats-builder';
 import { monotoneCurve } from './nessy-builder';
 
@@ -99,4 +99,38 @@ test('skylightStations: unchanged without solar, kept clear of the array or drop
   const span: [number, number] = [-2, 2];
   for (const s of skylightStations(0, 10, 1.45, span)) assert.ok(s + 0.725 <= span[0] || s - 0.725 >= span[1], `skylight at ${s} overlaps`);
   assert.deepEqual(skylightStations(0, 6, 1.45, [-2.8, 2.8]), []);
+});
+
+test('addBowWindlassAndAnchors conforms anchors to curved bows (angled along hull tangent, no poke-through)', () => {
+  for (const id of GENERIC_TRACED) {
+    const spec = ICONIC_HOUSEBOATS.find(s => s.id === id)!;
+    const f = fitBoatFrame(fps[id].ring);
+    const hull = buildLoftedShipHull(f, silent as never, { hullHeight: spec.hullHeight, hullColour: spec.hullColour, bulwarkHeight: 0.32, stations: 84 });
+    const anchorBoxes: { x: number; y: number; z: number; angle: number }[] = [];
+    const spy = {
+      ...silent,
+      box(x: number, y: number, z: number, _w: number, _h: number, _d: number, c: string, angle = 0) {
+        if (c === 'slate') anchorBoxes.push({ x, y, z, angle });
+      },
+    };
+    const sAnchor = -f.L * 0.43;
+    const yAnchor = spec.hullHeight * 0.65;
+    addBowWindlassAndAnchors(f, spy as never, -f.L * 0.38, hull.deckAt(-f.L * 0.38, 0), sAnchor, yAnchor, hull.halfWidthAt(sAnchor), hull);
+    assert.equal(anchorBoxes.length, 8, `${id}: expected 4 boxes per side`);
+    // Port and starboard anchors must be angled symmetrically opposite to follow the curved bow taper
+    const portAng = anchorBoxes[0].angle - f.ang;
+    const stbdAng = anchorBoxes[4].angle - f.ang;
+    assert.ok(Math.abs(portAng) > 0.08 && Math.abs(stbdAng) > 0.08, `${id}: anchors should angle with curved bow, got port=${portAng.toFixed(3)}, stbd=${stbdAng.toFixed(3)}`);
+    assert.ok(portAng * stbdAng < 0, `${id}: port and starboard anchor angles must mirror each other`);
+    // Every anchor box center must sit just outside the flared bow hull surface (within 20 cm, never deep inside)
+    const vFrac = Math.min(0.92, Math.max(0.25, yAnchor / Math.max(0.4, hull.sheerAt(sAnchor))));
+    for (const bx of anchorBoxes) {
+      const s = (bx.x - f.cx) * f.ux + (bx.z - f.cz) * f.uz;
+      const t = (bx.x - f.cx) * f.uz - (bx.z - f.cz) * f.ux;
+      const side: -1 | 1 = t >= 0 ? 1 : -1;
+      const hs = hull.hullSurfaceAt(s, vFrac, side);
+      const out = (t - hs.t) * side;
+      assert.ok(out >= -0.02 && out <= 0.22, `${id}: anchor offset from hull surface ${out.toFixed(3)} m out of bounds at s=${s.toFixed(2)}`);
+    }
+  }
 });

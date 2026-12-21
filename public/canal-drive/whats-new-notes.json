@@ -3,6 +3,32 @@
   "notes": [
     {
       "date": "2026-12-20",
+      "title": "Curved facades and houseboat bow anchors",
+      "text": "Gave Koivistokade 24 its curved pavilion roof edge, curved the stone front wall of Stadsloket Nieuw-West, recessed the ground-floor plinth beneath OBA Bijlmerplein, and shaped the bow windlass and anchors on curved-bow houseboats to hug their hulls.",
+      "where": [4.8835, 52.3982],
+      "images": [
+        {
+          "src": "whats-new/2026-12-20-photo-fixes-koivistokade-24.jpg",
+          "alt": "Koivistokade 24 showing its curved pavilion roof edge",
+          "caption": "Koivistokade 24 curved pavilion roof",
+          "guard": { "kind": "single", "reason": "After-only showcase of the curved pavilion roof edge on Koivistokade 24" }
+        },
+        {
+          "src": "whats-new/2026-12-20-photo-fixes-stadsloket-nieuw-west.jpg",
+          "alt": "Stadsloket Nieuw-West showing its curved stone wall",
+          "caption": "Stadsloket Nieuw-West curved stone wall",
+          "guard": { "kind": "single", "reason": "After-only showcase of the curved stone wall on Stadsloket Nieuw-West" }
+        },
+        {
+          "src": "whats-new/2026-12-20-photo-fixes-houseboat-anchors.jpg",
+          "alt": "Curved-bow houseboat with bow windlass and anchors hugging the hull",
+          "caption": "Curved-bow houseboat anchors",
+          "guard": { "kind": "single", "reason": "After-only showcase of the curved-bow houseboat anchor geometry" }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
       "title": "Boom Chicago rebuilt on Rozengracht",
       "text": "Rebuilt the Rozentheater at Rozengracht 117 next to PESCA with its recessed curved church-nave upper hall and paired stained-glass lancets, cut-in stone entrance arcade arches, carved buff-stone reliefs, right-corner theater marquee, and the tall vertical red BOOM CHICAGO and COMEDY THEATER banners.",
       "where": [4.8791, 52.3727],

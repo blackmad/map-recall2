@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Integration batch: Wave 10 — 3 landmarks (Westereindflat, Hillehuis, Nassaubioscoop) + photo-likeness & curved-bow houseboat anchor fixes (2026-12-20)
+
+- **Photo-likeness & curved-bow houseboat anchors (#548):** curved the pavilion roof edge on `koivistokade-24`, curved stone wall `w05` on `stadsloket-nieuw-west`, recessed the plinth under `oba-bijlmerplein` (and verified `astoria` pale stone upper side walls), and updated `houseboat-kit.ts` (`addBowWindlassAndAnchors`) across all 12 iconic houseboats with regression coverage in `iconic-houseboats-builder.test.ts`.
+- **Westereindflat (#549):** added bespoke landmark model `westereindflat.glb` and manual catalogue/builder entry (`westereindflat`, Harry Koningsbergerstraat, `NL.IMBAG.Pand.0363100012141846`, Rijksmonument 530911).
+- **Hillehuis (#550):** added bespoke landmark model `hillehuis.glb` and manual catalogue/builder entry (`hillehuis`, Johannes Vermeerplein / Nicolaas Maesstraat 32, `NL.IMBAG.Pand.0363100012109321`).
+- **Nassaubioscoop (#551):** added bespoke landmark model `nassaubioscoop.glb` and manual catalogue/builder entry (`nassaubioscoop`).
+- **What's New notes:** added a `2026-12-20` entry in `public/canal-drive/whats-new-notes.json` for `#548` (curved facades and houseboat bow anchors).
+- **Derived outputs & recompile note:** regenerated `signature-landmarks.json`, `model-dates.json`, `modelAssetVersions.json`, `modelSourceHashes.json`, LOD1/LOD2 models, `covers.json`, buurt pages, `content-stats.json`, and all stale browser bundles (`npm run check:bundles-fresh` green). Run `npm run world:compile` to publish these building updates into live pre-built `public/canal-drive/world/*` cells.
+
 ## Boom Chicago / Rozentheater redo (#546, 2026-12-20)
 
 - **Boom Chicago / Rozentheater (`boom-chicago`, Rozengracht 117, `NL.IMBAG.Pand.0363100012174999`, RCE 518326):** rebuilt in `scripts/landmarks/boom-chicago-builder.ts` and `boom-chicago-signage.ts` with the recessed curved church-nave upper hall (`R = 8.15 m` apse arc, 6 cut-in paired stained-glass lancets with `0.18 m` reveals, curved buff-stone garland frieze & cornice, curved lead barrel roof), two tall vertical red hanging banners with extruded white 3D lettering (`BOOM CHICAGO` and `COMEDY THEATER`) plus the projecting right-corner theater marquee, 3 cut-in semicircular stone arcade arches (`0.38 m` reveals), weathered buff-stone center parapet panel and Art Nouveau door reliefs, watertight auditorium gable roof & rear courtyard windows (`8,451` tris, `106.7 KB`, `check:window-stickers` `1.0 → 0.188`), synced `partyWallBearings: [89, 268, 269, 270]`, `galleryView`, and sunlit panorama `materialOverrides`.

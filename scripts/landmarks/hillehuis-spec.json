@@ -1,0 +1,22 @@
+{
+  "id": "hillehuis",
+  "name": "Hillehuis",
+  "bagPand": "0363100012109321",
+  "bagYear": 1912,
+  "heightMetres": 20.3,
+  "belowGroundMetres": -0.85,
+  "partyWallBearings": [
+    250,
+    340
+  ],
+  "partyWallNote": "Native-north bearings: 250 deg (WSW flank, 14.91 m) abuts Nicolaas Maesstraat neighbour BAG 0363100012113999 (h=19.20 m, 0.00 m gap, full shared edge); 340 deg (NNW flank, 6.14 m) abuts the northern Hillehuis block BAG 0363100012087993 (h=19.88 m, 0.07 m gap, full shared edge). Only the East Johannes Vermeerplein front (70 deg, 14.96 m) and South Nicolaas Maesstraat front (160 deg, 6.19 m) are exposed.",
+  "sources": [
+    "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-07-30_09-59-09_00137/ (2025-07-30, CC BY 4.0)",
+    "https://api.data.amsterdam.nl/panorama/panoramas/b_20241211_0838_Track27_Sphere_00127/ (2024-12-11, CC BY 4.0)",
+    "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-07-30_09-59-09_00179/ (2025-07-30, CC BY 4.0)",
+    "https://api.data.amsterdam.nl/panorama/panoramas/b_20241211_0838_Track27_Sphere_00022/ (2024-12-11, CC BY 4.0)",
+    "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012109321 (CC BY 4.0)",
+    "https://api.data.amsterdam.nl/v1/monumenten/monumenten/87da10d3-1d5f-4a3f-aae7-28639ea2719a?_format=json (Rijksmonument, municipal ref 3738)",
+    "https://nl.wikipedia.org/wiki/Hillehuis (CC BY-SA 4.0)"
+  ]
+}

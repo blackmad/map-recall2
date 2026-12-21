@@ -1,0 +1,70 @@
+{
+  "id": "westereindflat",
+  "countedBy": "Antigravity (Gemini) from Gemeente Amsterdam rectified panoramas (2025-10-02, 2025-07-17): w05-269.jpg (recording_2025-10-02_08-33-49_00672), w02-269.jpg (recording_2025-10-02_08-33-49_00668), and w07-359.jpg (recording_2025-07-17_07-46-50_00271).",
+  "facades": [
+    {
+      "name": "west-north-w05",
+      "bearing": 269,
+      "alongM": [0.85, 13.70],
+      "heightM": [3.1, 29.5],
+      "photo": "artifacts/landmark-briefs/westereindflat/w05-269.jpg",
+      "openings": ["glass"],
+      "rows": [5, 5, 5, 5, 5, 5, 5, 5, 5],
+      "columns": 5,
+      "mixedRows": [
+        {"row": 0, "rowSizes": "mixed", "evidence": "recording_2025-10-02_08-33-49_00672 (w05-269.jpg)", "openings": [{"kind": "narrow1", "w": 0.70}, {"kind": "wide4", "w": 3.20}, {"kind": "wide4", "w": 3.20}, {"kind": "narrow1", "w": 0.85}, {"kind": "balcony-door", "w": 1.68}]},
+        {"row": 1, "rowSizes": "mixed", "evidence": "recording_2025-10-02_08-33-49_00672 (w05-269.jpg)", "openings": [{"kind": "narrow1", "w": 0.70}, {"kind": "wide4", "w": 3.20}, {"kind": "wide4", "w": 3.20}, {"kind": "narrow1", "w": 0.85}, {"kind": "balcony-door", "w": 1.68}]},
+        {"row": 2, "rowSizes": "mixed", "evidence": "recording_2025-10-02_08-33-49_00672 (w05-269.jpg)", "openings": [{"kind": "narrow1", "w": 0.70}, {"kind": "wide4", "w": 3.20}, {"kind": "wide4", "w": 3.20}, {"kind": "narrow1", "w": 0.85}, {"kind": "balcony-door", "w": 1.68}]},
+        {"row": 3, "rowSizes": "mixed", "evidence": "recording_2025-10-02_08-33-49_00672 (w05-269.jpg)", "openings": [{"kind": "narrow1", "w": 0.70}, {"kind": "wide4", "w": 3.20}, {"kind": "wide4", "w": 3.20}, {"kind": "narrow1", "w": 0.85}, {"kind": "balcony-door", "w": 1.68}]},
+        {"row": 4, "rowSizes": "mixed", "evidence": "recording_2025-10-02_08-33-49_00672 (w05-269.jpg)", "openings": [{"kind": "narrow1", "w": 0.70}, {"kind": "wide4", "w": 3.20}, {"kind": "wide4", "w": 3.20}, {"kind": "narrow1", "w": 0.85}, {"kind": "balcony-door", "w": 1.68}]},
+        {"row": 5, "rowSizes": "mixed", "evidence": "recording_2025-10-02_08-33-49_00672 (w05-269.jpg)", "openings": [{"kind": "narrow1", "w": 0.70}, {"kind": "wide4", "w": 3.20}, {"kind": "wide4", "w": 3.20}, {"kind": "narrow1", "w": 0.85}, {"kind": "balcony-door", "w": 1.68}]},
+        {"row": 6, "rowSizes": "mixed", "evidence": "recording_2025-10-02_08-33-49_00672 (w05-269.jpg)", "openings": [{"kind": "narrow1", "w": 0.70}, {"kind": "wide4", "w": 3.20}, {"kind": "wide4", "w": 3.20}, {"kind": "narrow1", "w": 0.85}, {"kind": "balcony-door", "w": 1.68}]},
+        {"row": 7, "rowSizes": "mixed", "evidence": "recording_2025-10-02_08-33-49_00672 (w05-269.jpg)", "openings": [{"kind": "narrow1", "w": 0.70}, {"kind": "wide4", "w": 3.20}, {"kind": "wide4", "w": 3.20}, {"kind": "narrow1", "w": 0.85}, {"kind": "balcony-door", "w": 1.68}]},
+        {"row": 8, "rowSizes": "mixed", "evidence": "recording_2025-10-02_08-33-49_00672 (w05-269.jpg)", "openings": [{"kind": "narrow1", "w": 0.70}, {"kind": "wide4", "w": 3.20}, {"kind": "wide4", "w": 3.20}, {"kind": "narrow1", "w": 0.85}, {"kind": "balcony-door", "w": 1.68}]}
+      ],
+      "symmetric": false,
+      "gables": 0,
+      "note": "North west wing (w05-269, 13.0 m): 9 white residential storeys above the 1-storey blue-grey plinth, each with [narrow 1x2 + wide 4x2 + wide 4x2 + narrow 1x2 + recessed balcony door] = 5 glazed openings per storey."
+    },
+    {
+      "name": "west-central-w02",
+      "bearing": 269,
+      "alongM": [17.1, 50.1],
+      "heightM": [6.0, 29.5],
+      "photo": "artifacts/landmark-briefs/westereindflat/w02-269.jpg",
+      "openings": ["glass"],
+      "rows": [12, 12, 12, 12, 12, 12, 12, 12],
+      "columns": 12,
+      "mixedRows": [
+        {"row": 0, "rowSizes": "mixed", "evidence": "recording_2025-10-02_08-33-49_00668 (w02-269.jpg)", "openings": [{"kind": "wide4", "w": 3.30}, {"kind": "narrow1", "w": 0.90}, {"kind": "balcony-door", "w": 1.66}, {"kind": "wide4", "w": 3.30}, {"kind": "narrow1", "w": 0.90}, {"kind": "balcony-door", "w": 1.66}, {"kind": "wide4", "w": 3.30}, {"kind": "narrow1", "w": 0.90}, {"kind": "balcony-door", "w": 1.66}, {"kind": "wide4", "w": 3.30}, {"kind": "narrow1", "w": 0.90}, {"kind": "balcony-door", "w": 1.66}]},
+        {"row": 1, "rowSizes": "mixed", "evidence": "recording_2025-10-02_08-33-49_00668 (w02-269.jpg)", "openings": [{"kind": "wide4", "w": 3.30}, {"kind": "narrow1", "w": 0.90}, {"kind": "balcony-door", "w": 1.66}, {"kind": "wide4", "w": 3.30}, {"kind": "narrow1", "w": 0.90}, {"kind": "balcony-door", "w": 1.66}, {"kind": "wide4", "w": 3.30}, {"kind": "narrow1", "w": 0.90}, {"kind": "balcony-door", "w": 1.66}, {"kind": "wide4", "w": 3.30}, {"kind": "narrow1", "w": 0.90}, {"kind": "balcony-door", "w": 1.66}]},
+        {"row": 2, "rowSizes": "mixed", "evidence": "recording_2025-10-02_08-33-49_00668 (w02-269.jpg)", "openings": [{"kind": "wide4", "w": 3.30}, {"kind": "narrow1", "w": 0.90}, {"kind": "balcony-door", "w": 1.66}, {"kind": "wide4", "w": 3.30}, {"kind": "narrow1", "w": 0.90}, {"kind": "balcony-door", "w": 1.66}, {"kind": "wide4", "w": 3.30}, {"kind": "narrow1", "w": 0.90}, {"kind": "balcony-door", "w": 1.66}, {"kind": "wide4", "w": 3.30}, {"kind": "narrow1", "w": 0.90}, {"kind": "balcony-door", "w": 1.66}]},
+        {"row": 3, "rowSizes": "mixed", "evidence": "recording_2025-10-02_08-33-49_00668 (w02-269.jpg)", "openings": [{"kind": "wide4", "w": 3.30}, {"kind": "narrow1", "w": 0.90}, {"kind": "balcony-door", "w": 1.66}, {"kind": "wide4", "w": 3.30}, {"kind": "narrow1", "w": 0.90}, {"kind": "balcony-door", "w": 1.66}, {"kind": "wide4", "w": 3.30}, {"kind": "narrow1", "w": 0.90}, {"kind": "balcony-door", "w": 1.66}, {"kind": "wide4", "w": 3.30}, {"kind": "narrow1", "w": 0.90}, {"kind": "balcony-door", "w": 1.66}]},
+        {"row": 4, "rowSizes": "mixed", "evidence": "recording_2025-10-02_08-33-49_00668 (w02-269.jpg)", "openings": [{"kind": "wide4", "w": 3.30}, {"kind": "narrow1", "w": 0.90}, {"kind": "balcony-door", "w": 1.66}, {"kind": "wide4", "w": 3.30}, {"kind": "narrow1", "w": 0.90}, {"kind": "balcony-door", "w": 1.66}, {"kind": "wide4", "w": 3.30}, {"kind": "narrow1", "w": 0.90}, {"kind": "balcony-door", "w": 1.66}, {"kind": "wide4", "w": 3.30}, {"kind": "narrow1", "w": 0.90}, {"kind": "balcony-door", "w": 1.66}]},
+        {"row": 5, "rowSizes": "mixed", "evidence": "recording_2025-10-02_08-33-49_00668 (w02-269.jpg)", "openings": [{"kind": "wide4", "w": 3.30}, {"kind": "narrow1", "w": 0.90}, {"kind": "balcony-door", "w": 1.66}, {"kind": "wide4", "w": 3.30}, {"kind": "narrow1", "w": 0.90}, {"kind": "balcony-door", "w": 1.66}, {"kind": "wide4", "w": 3.30}, {"kind": "narrow1", "w": 0.90}, {"kind": "balcony-door", "w": 1.66}, {"kind": "wide4", "w": 3.30}, {"kind": "narrow1", "w": 0.90}, {"kind": "balcony-door", "w": 1.66}]},
+        {"row": 6, "rowSizes": "mixed", "evidence": "recording_2025-10-02_08-33-49_00668 (w02-269.jpg)", "openings": [{"kind": "wide4", "w": 3.30}, {"kind": "narrow1", "w": 0.90}, {"kind": "balcony-door", "w": 1.66}, {"kind": "wide4", "w": 3.30}, {"kind": "narrow1", "w": 0.90}, {"kind": "balcony-door", "w": 1.66}, {"kind": "wide4", "w": 3.30}, {"kind": "narrow1", "w": 0.90}, {"kind": "balcony-door", "w": 1.66}, {"kind": "wide4", "w": 3.30}, {"kind": "narrow1", "w": 0.90}, {"kind": "balcony-door", "w": 1.66}]},
+        {"row": 7, "rowSizes": "mixed", "evidence": "recording_2025-10-02_08-33-49_00668 (w02-269.jpg)", "openings": [{"kind": "wide4", "w": 3.30}, {"kind": "narrow1", "w": 0.90}, {"kind": "balcony-door", "w": 1.66}, {"kind": "wide4", "w": 3.30}, {"kind": "narrow1", "w": 0.90}, {"kind": "balcony-door", "w": 1.66}, {"kind": "wide4", "w": 3.30}, {"kind": "narrow1", "w": 0.90}, {"kind": "balcony-door", "w": 1.66}, {"kind": "wide4", "w": 3.30}, {"kind": "narrow1", "w": 0.90}, {"kind": "balcony-door", "w": 1.66}]}
+      ],
+      "symmetric": false,
+      "gables": 0,
+      "note": "Central west facade (w02-269, 33.1 m, upper 8 full-width white storeys above the stepped plinth): 4 identical residential units x [wide 4x2 + narrow 1x2 + recessed balcony door] = 12 glazed openings per storey."
+    },
+    {
+      "name": "north-end-w07",
+      "bearing": 359,
+      "depthBand": 6,
+      "heightM": [23.5, 29.5],
+      "photo": "artifacts/landmark-briefs/westereindflat/w07-359.jpg",
+      "openings": ["glass"],
+      "rows": [4, 4],
+      "columns": 4,
+      "mixedRows": [
+        {"row": 0, "rowSizes": "mixed", "evidence": "recording_2025-07-17_07-46-50_00271 (w07-359.jpg)", "openings": [{"kind": "wide3", "w": 2.80}, {"kind": "narrow1", "w": 0.83}, {"kind": "balcony-door", "w": 1.64}, {"kind": "wide3", "w": 2.95}]},
+        {"row": 1, "rowSizes": "mixed", "evidence": "recording_2025-07-17_07-46-50_00271 (w07-359.jpg)", "openings": [{"kind": "wide3", "w": 2.80}, {"kind": "narrow1", "w": 0.83}, {"kind": "balcony-door", "w": 1.64}, {"kind": "wide3", "w": 2.95}]}
+      ],
+      "symmetric": false,
+      "gables": 0,
+      "note": "North end wall (w07-359, 10.9 m): top 2 storeys visible above trees in recording_2025-07-17_07-46-50_00271, showing [wide 3x2 + narrow 1x2 + central recessed balcony door + wide 3x2] = 4 openings per storey."
+    }
+  ]
+}

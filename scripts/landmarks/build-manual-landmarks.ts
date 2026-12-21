@@ -459,7 +459,9 @@ import {buildEroticMuseum} from './erotic-museum-builder';
 import {buildCondomerie} from './condomerie-builder';
 import {buildDijkmanMuziek} from './dijkman-muziek-builder';
 import {buildRozengracht133} from './rozengracht-133-builder';
+import {buildNassaubioscoop} from './nassaubioscoop-builder';
 import {buildTheCurve} from './the-curve-builder';
+import {buildHillehuis} from './hillehuis-builder';
 import {buildRaadhuisNieuwerAmstel} from './raadhuis-nieuwer-amstel-builder';
 import {buildSoundgarden} from './soundgarden-builder';
 import {buildNieuweWaalseKerk} from './nieuwe-waalse-kerk-builder';
@@ -846,6 +848,7 @@ import {buildDominicuskerk} from './dominicuskerk-builder';
 import {buildSportcityHaarlemmerHouttuinen} from './sportcity-haarlemmer-houttuinen-builder';
 import {buildSquashCity} from './squash-city-builder';
 import {buildDaCostakade49} from './da-costakade-49-builder';
+import {buildWestereindflat} from './westereindflat-builder';
 const out=path.resolve('public/canal-drive/models');
 const palette={brick:'#9a5240',stone:'#cfc2a6',sandstone:'#a09580',slate:'#4a525d',white:'#efe9db',gold:'#d9b24c',glass:'#527787',dark:'#303b43',frame:'#9daaa8',red:'#ac624e',blue:'#3f5f9a',pink:'#be9295',bronze:'#3d5148',copper:'#43888b',green:'#718b58',ochre:'#9f825c',concrete:'#d4d5d0',greyBrick:'#7d7871',
  // Light frit glass of the IJ bus-station canopy (centraal-complex-builder.ts): median of its sunlit north half on the PDOK 2023
@@ -1682,7 +1685,9 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='condomerie')buildCondomerie(w,d,helpers);
     else if(id==='dijkman-muziek')buildDijkmanMuziek(w,d,helpers);
     else if(id==='rozengracht-133')buildRozengracht133(w,d,helpers);
+    else if(id==='nassaubioscoop')buildNassaubioscoop(w,d,helpers);
     else if(id==='the-curve')buildTheCurve(helpers);
+    else if(id==='hillehuis')buildHillehuis(helpers);
     else if(id==='raadhuis-nieuwer-amstel')buildRaadhuisNieuwerAmstel(w,d,helpers);
     else if(id==='soundgarden')buildSoundgarden(w,d,helpers);
     else if(id==='nieuwe-waalse-kerk')buildNieuweWaalseKerk(w,d,helpers);
@@ -1983,6 +1988,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='sportcity-haarlemmer-houttuinen')buildSportcityHaarlemmerHouttuinen(w,d,helpers);
     else if(id==='squash-city')buildSquashCity(w,d,helpers);
     else if(id==='da-costakade-49')buildDaCostakade49(w,d,helpers);
+    else if(id==='westereindflat')buildWestereindflat(helpers);
     else if(isIconicHouseboat(id))buildIconicHouseboat(id,w,d,helpers);
     else if(id==='voc-amsterdam')buildVocAmsterdam(w,d,helpers);
     else if(id==='pollux')buildPollux(w,d,helpers);

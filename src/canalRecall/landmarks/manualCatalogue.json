@@ -2850,7 +2850,7 @@
       "source": "Current PDOK BAG individual building contours with named street frontage orientation; precise native metre geometry preserves courtyards and neighbors."
     },
     "galleryView": {
-      "theta": 0.0,
+      "theta": 0,
       "phi": 1.25
     },
     "partyWallBearings": [
@@ -298522,6 +298522,387 @@
           [
             4.9067753,
             52.3530642
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "westereindflat",
+    "name": "Westereindflat",
+    "modelUrl": "./models/westereindflat.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012141846"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.83801397,
+        52.38395206
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 74.1,
+      "widthMetres": 15.7
+    },
+    "surveyed": {
+      "anchor": [
+        4.83801397,
+        52.38395206
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG pand 0363100012141846 (CC0) and 3DBAG LoD2.2 shell heights (CC BY 4.0; Harry Koningsbergerstraat, Slotermeer, Westereindflat by Jan Rietveld and P.R. Bloemsma, 1956-1958, Rijksmonument 530911, Top 100 Nederlandse monumenten 1940-1958) in native east/south metres above 3DBAG ground -1.39 m NAP (scripts/landmarks/westereindflat-footprints.json). West, north, and south facades read from Gemeente Amsterdam panoramas (CC BY 4.0): recording_2025-10-02_08-33-49_00668 (w02-269 W central), recording_2025-10-02_08-33-49_00662 (w04-269 W south), recording_2025-10-02_08-33-49_00672 (w05-269 W north & glazed stair bay), recording_2025-10-02_08-33-49_00655 & TMX7316010203-002509_pano_0004_002093 (w06-179 S end), recording_2025-07-17_07-46-50_00271 (w07-359 N end). East walls (w01-89, w03-89, w08-89) have no panorama within 35 m and are marked inferred in scripts/landmarks/westereindflat-inventory.json, guided by distant leaf-off panorama TMX7316010203-002491_pano_0003_001098 (2022-03-29) and Rijksmonument 530911 description."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 32.3,
+    "bagYear": 1958,
+    "galleryView": {
+      "theta": 5.13,
+      "phi": 1.15
+    },
+    "partyWallBearings": [],
+    "partyWallNote": "Free-standing 10-storey modernist residential slab on BAG pand 0363100012141846 (Harry Koningsbergerstraat, Slotermeer, Rijksmonument 530911): zero abutting party walls (3DBAG b3_opp_scheidingsmuur = 0 m²). All perimeter walls face Harry Koningsbergerstraat (W), the north green strip (N), the south garden strip (S), or the east park/canal (E).",
+    "materialOverrides": {
+      "white": "#e8ebe8",
+      "sandstone": "#e8ebe8",
+      "concrete": "#6c7b85",
+      "frame": "#635d53",
+      "glass": "#7c95a6",
+      "glassShop": "#7c95a6",
+      "blue": "#506c82",
+      "stone": "#c8cdcb",
+      "ochre": "#8c7252",
+      "slate": "#565a5e",
+      "dark": "#383e44",
+      "red": "#a8342c"
+    },
+    "attribution": {
+      "title": "Westereindflat, Harry Koningsbergerstraat (1956-1958, Jan Rietveld & P.R. Bloemsma, Rijksmonument 530911)",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-10-02_08-33-49_00668/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour bespoke geometry on the exact BAG polygon of pand 0363100012141846 (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): 10-storey white modernist residential slab on a stepped blue-grey concrete plinth, vertical stacks of recessed loggias with projecting semicircular concrete balconies and curved bar railings, multi-pane 4x2 and 1x2 cut-in windows with bronze-grey frames and under-window ventilation louver boxes, full-height glazed west stairwell bay, cantilevered flat white entrance canopy over recessed lobby, open ground-floor pedestrian underpass on concrete pilotis, wood-and-blue ground-floor daycare frontage, projecting east stairwell/elevator tower rising above the flat roof parapet, and rooftop ventilation stacks. Read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.83794863,
+            52.3839453
+          ],
+          [
+            4.83795005,
+            52.38391201
+          ],
+          [
+            4.83795016,
+            52.38390936
+          ],
+          [
+            4.83795154,
+            52.38387629
+          ],
+          [
+            4.83795217,
+            52.38386316
+          ],
+          [
+            4.83795677,
+            52.38376848
+          ],
+          [
+            4.83795864,
+            52.38372983
+          ],
+          [
+            4.83795899,
+            52.38372274
+          ],
+          [
+            4.83800765,
+            52.38372358
+          ],
+          [
+            4.8380075,
+            52.38372664
+          ],
+          [
+            4.83807021,
+            52.38372774
+          ],
+          [
+            4.83807035,
+            52.38372467
+          ],
+          [
+            4.83811863,
+            52.38372553
+          ],
+          [
+            4.83811828,
+            52.38373299
+          ],
+          [
+            4.83811069,
+            52.38387921
+          ],
+          [
+            4.83810896,
+            52.38391254
+          ],
+          [
+            4.83810882,
+            52.38391524
+          ],
+          [
+            4.83810711,
+            52.38394839
+          ],
+          [
+            4.83813705,
+            52.38394896
+          ],
+          [
+            4.83813323,
+            52.38402263
+          ],
+          [
+            4.83810387,
+            52.38402206
+          ],
+          [
+            4.83808663,
+            52.38438961
+          ],
+          [
+            4.837927,
+            52.38438658
+          ],
+          [
+            4.83793272,
+            52.38427016
+          ],
+          [
+            4.83790281,
+            52.38426961
+          ],
+          [
+            4.8379042,
+            52.3842415
+          ],
+          [
+            4.8379341,
+            52.38424205
+          ],
+          [
+            4.83794336,
+            52.38405302
+          ],
+          [
+            4.83794499,
+            52.38401987
+          ],
+          [
+            4.83794863,
+            52.3839453
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "hillehuis",
+    "name": "Hillehuis",
+    "modelUrl": "./models/hillehuis.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012109321"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.88319646,
+        52.35546482
+      ],
+      "headingDegrees": 70,
+      "lengthMetres": 14.96,
+      "widthMetres": 6.19
+    },
+    "surveyed": {
+      "anchor": [
+        4.88319646,
+        52.35546482
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG pand 0363100012109321 (CC0) and 3DBAG LoD2.2 (CC BY 4.0; ground +0.453 m NAP, eaves +17.80 m, ridge +19.51 m, max +20.29 m) in native east/south metres (scripts/landmarks/hillehuis-footprints.json). Michel de Klerk's 1911-1912 early Amsterdam School residential corner block (Rijksmonument) at Johannes Vermeerplein / Nicolaas Maesstraat 32, read from Gemeente Amsterdam panoramas (CC BY 4.0): w01-70 (recording_2025-07-30_09-59-09_00137, 2025-07-30; b_20241211_0838_Track27_Sphere_00127, 2024-12-11) and w02-160 (recording_2025-07-30_09-59-09_00179, 2025-07-30; b_20241211_0838_Track27_Sphere_00022, 2024-12-11). West (250 deg) and North (340 deg) walls are party walls abutting BAG 0363100012113999 and 0363100012087993."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 20.3,
+    "galleryView": {
+      "theta": 1.48,
+      "phi": 1.24
+    },
+    "bagYear": 1912,
+    "partyWallBearings": [
+      250,
+      340
+    ],
+    "partyWallNote": "Native-north bearings: 250 deg (WSW flank, 14.91 m) abuts Nicolaas Maesstraat neighbour BAG 0363100012113999 (h=19.20 m); 340 deg (NNW flank, 6.14 m) abuts the northern Hillehuis block BAG 0363100012087993 (h=19.88 m). Only the East Johannes Vermeerplein front (70 deg) and South Nicolaas Maesstraat front (160 deg) are exposed.",
+    "materialOverrides": {
+      "brick": "#826d5e",
+      "greyBrick": "#675548",
+      "stone": "#dcd5c2",
+      "concrete": "#c8c1b0",
+      "frame": "#eceae2",
+      "glass": "#5a7386",
+      "red": "#7e4729",
+      "dark": "#333940",
+      "bronze": "#8a7352",
+      "ochre": "#c45d3b",
+      "copper": "#5c7168",
+      "slate": "#4e4c4a"
+    },
+    "attribution": {
+      "title": "Hillehuis, Johannes Vermeerplein / Nicolaas Maesstraat 32, Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-07-30_09-59-09_00137/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the exact BAG polygon (CC0) and 3DBAG LoD2.2 height profile (CC BY 4.0) of pand 0363100012109321: 4-storey Amsterdam School brick corner block by Michel de Klerk (1911-1912) with 3-storey cream-stone corner bay and dentilled sloped hood, continuous wrap-around 1st-floor checkerboard-brick balcony on stone corbels, diamond-corbelled attic windows with arched brows, Nicolaas Maesstraat 32 recessed twin-door stone entrance portico, fluted vertical brick aprons, terracotta pantile mansard roof with ridge cap, skylights and brick chimney. Read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.8831862,
+            52.355534
+          ],
+          [
+            4.8831019,
+            52.3555145
+          ],
+          [
+            4.883177,
+            52.3553886
+          ],
+          [
+            4.8832077,
+            52.3553956
+          ],
+          [
+            4.8832622,
+            52.3554079
+          ],
+          [
+            4.8832238,
+            52.3554717
+          ],
+          [
+            4.8832252,
+            52.355472
+          ],
+          [
+            4.8831876,
+            52.3555343
+          ],
+          [
+            4.8831862,
+            52.355534
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "nassaubioscoop",
+    "name": "Nassaubioscoop (Lijnbaansgracht 31-32)",
+    "modelUrl": "./models/nassaubioscoop.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012168624"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.8813126,
+        52.380501
+      ],
+      "headingDegrees": 291,
+      "lengthMetres": 25.4,
+      "widthMetres": 12.3
+    },
+    "surveyed": {
+      "anchor": [
+        4.8813126,
+        52.380501
+      ],
+      "northOffsetDegrees": 0,
+      "source": "Exact BAG polygon of pand 0363100012168624 (BAG CC0; Lijnbaansgracht 31-32, built 1848, Neo-Moorish cinema facade by P.A.J. Scheelbeek 1913, restored 2021-2025) and 3DBAG LoD2.2 roof heights (10.85 m main volume, 3.55 m rear wing; 3DBAG CC BY 4.0) in native east/south metres (scripts/landmarks/nassaubioscoop-footprints.json). Street front (Edge 2, 12.31 m, faces 291 deg WNW) read from Gemeente Amsterdam sunlit panoramas recording_2025-07-03_06-23-16_01295 (2025-07-03), recording_2025-07-03_06-23-16_01293 (2025-07-03), b_20241216_0911_Track01_Sphere_00188 (2024-12-16), and pre-renovation rectified overview TMX7316010203-000205_pano_0000_000746 (2017), CC BY 4.0. Per-wall inventory in scripts/landmarks/nassaubioscoop-inventory.json."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 10.85,
+    "galleryView": {
+      "theta": 4.55,
+      "phi": 1.25
+    },
+    "bagYear": 1848,
+    "partyWallBearings": [
+      77,
+      167,
+      347
+    ],
+    "partyWallNote": "347: long NNW side (14.46 m, Edge 1) against BAG 0363100012168620 (h=11.94 m); 167: long SSE side (25.43 m, Edge 3) against BAG 0363100012168623 (h=15.15 m); 77: ENE rear boundary (10.07 m, Edge 4, y=0-3.55 m) against BAG 0363100012172961 (h=2.97 m) and BAG 0363100012172711 (h=13.62 m). Verified against building-tiles/14/8414/5383.geojson.gz (2026-12-20). Only the Lijnbaansgracht front (291 deg, 12.31 m) is street-exposed; the short 3.97 m NNW rear courtyard edge (Edge 0) and the set-back upper east/west residential walls carry inferred cut-in courtyard/terrace windows.",
+    "materialOverrides": {
+      "brick": "#8c5642",
+      "greyBrick": "#6c4a3e",
+      "stone": "#6d747a",
+      "frame": "#a87e41",
+      "white": "#e8e5dc",
+      "dark": "#2c3034",
+      "concrete": "#c8c6be",
+      "glass": "#566b7c",
+      "blue": "#7c95a8",
+      "slate": "#4e5052",
+      "bronze": "#3d4247"
+    },
+    "attribution": {
+      "title": "Nassaubioscoop (Lijnbaansgracht 31-32), Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-07-03_06-23-16_01295/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the exact BAG polygon of pand 0363100012168624 (CC0) and 3DBAG LoD2.2 height profile (CC BY 4.0): the restored 1913 Neo-Moorish red-brick facade by P.A.J. Scheelbeek with three giant horseshoe arches with golden-ochre radial fanlight tracery, bluestone plinth with carved meander frieze, sculpted bluestone corbel brackets and keystones, flanking curved-gable end bays with segmental windows and oval oculi, stepped brick corbel pilasters, dentilled cornice, cream-white blind arcade parapet, raised central attic frieze, modern rooftop glass terrace balustrade, and set-back upper residential volume, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.881436,
+            52.380556
+          ],
+          [
+            4.881379,
+            52.380548
+          ],
+          [
+            4.881172,
+            52.380518
+          ],
+          [
+            4.881106,
+            52.380415
+          ],
+          [
+            4.88147,
+            52.380468
+          ],
+          [
+            4.881436,
+            52.380556
           ]
         ]
       ]
