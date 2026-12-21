@@ -1,0 +1,247 @@
+{
+  "note": "Reviewed road-over-road crossing records (data/crossings/runtime.json) whose road decks draw in default mode though no deck covers a lowered street floor (registeredDecks.ts DEFAULT_ROAD_DECK_RECORDS). Lane default-road-viaducts-20261221, measured 2026-12-21 against origin/main 6c423e7aa0 in today's default (no floor caps, no FLOORS_OFF): on = no check:viaducts failure added, deck-end teeth not up by more than 2 m nor joints by more than 1 m, and no way under it newly blocked (check-under-decks). The saddle failure stays on every one: without floor caps the relief under a deck is the DTM's, and the floor caps are David's switch.",
+  "on": [
+    {
+      "id": "auto-klimopbrug-1560-2553",
+      "why": "check:viaducts default saddle -> saddle, road 52/52→52/52, teeth 0→0 joint 0→0; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-cycleway-layer-2-1624-2709",
+      "why": "check:viaducts default saddle -> saddle, road 73/73→73/73, teeth 13.5→8 joint 0→0; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-jan-van-galenstraat-3959-226",
+      "why": "check:viaducts default saddle,clearance,grounded -> saddle, road 95/104→104/104, teeth 0→0 joint 0→0; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-ringweg-west-3761-1677",
+      "why": "check:viaducts default saddle,road -> saddle, road 8/9→9/9, teeth 50→21.5 joint 3.5→0; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-cornelis-lelylaan-3884-1301",
+      "why": "check:viaducts default saddle,clearance,grounded -> saddle, road 47/52→52/52, teeth 0→0 joint 0→0; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-cornelis-lelylaan-3915-1359",
+      "why": "check:viaducts default saddle,clearance,road,grounded -> saddle, road 45/51→51/51, teeth 0→0 joint 0→0; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-motorway-link-layer-1-3877-1517",
+      "why": "check:viaducts default saddle -> saddle, road 35/35→35/35, teeth 0→0 joint 0→0; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-motorway-link-layer-1-3931-1556",
+      "why": "check:viaducts default saddle -> saddle, road 33/33→33/33, teeth 0→0 joint 0→0; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-ringweg-zuid-2015-3497",
+      "why": "check:viaducts default saddle,road -> saddle, road 47/66→66/66, teeth 30→1 joint 0→0; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-ringweg-west-3482-3313",
+      "why": "check:viaducts default saddle,clearance,grounded -> saddle, road 80/80→80/80, teeth 0→0 joint 0→0; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-ringweg-zuid-133-4020",
+      "why": "check:viaducts default saddle,clearance,grounded -> saddle, road 46/47→47/47, teeth 0→0 joint 0→0; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-ringweg-zuid-99-4050",
+      "why": "check:viaducts default saddle,clearance,grounded -> saddle, road 28/28→28/28, teeth 0→0 joint 0→0; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-ringweg-zuid-5-4131",
+      "why": "check:viaducts default saddle,clearance,grounded -> saddle, road 62/62→62/62, teeth 0→0 joint 0→0; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-ringweg-zuid-186-4086",
+      "why": "check:viaducts default saddle -> saddle, road 46/46→46/46, teeth 0→0 joint 0→0; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-ringweg-zuid-150-4115",
+      "why": "check:viaducts default pass -> pass, road 32/32→32/32, teeth 0→0 joint 0→0; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-motorway-link-layer-1-876-4408",
+      "why": "check:viaducts default saddle,clearance,road,grounded -> saddle, road 45/57→57/57, teeth 12→3 joint 0→0; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-ringweg-zuid-3585-3624",
+      "why": "check:viaducts default saddle -> saddle, road 9/9→9/9, teeth 0→0 joint 0→0; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-ringweg-zuid-721-4566",
+      "why": "check:viaducts default saddle,clearance,road,grounded -> saddle, road 26/37→37/37, teeth 0→0 joint 0→0; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-ringweg-zuid-709-4589",
+      "why": "check:viaducts default saddle,clearance,road,grounded -> saddle, road 26/36→36/36, teeth 11.5→8 joint 0→0.5; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-johannes-blookerweg-2085-4079",
+      "why": "check:viaducts default saddle,clearance,road,grounded -> saddle, road 54/66→66/66, teeth 0→0 joint 0→0; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-motorway-link-layer-1-1068-4517",
+      "why": "check:viaducts default saddle,clearance,road,grounded -> saddle, road 66/79→79/79, teeth 0→0 joint 0→0; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-motorway-layer-1-1736-4294",
+      "why": "check:viaducts default saddle,clearance,road,grounded -> saddle, road 61/80→80/80, teeth 0→0 joint 0→0; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-ringweg-noord-967-5284",
+      "why": "check:viaducts default saddle,road -> saddle, road 16/19→19/19, teeth 0→0 joint 0.5→0; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-ringweg-noord-970-5303",
+      "why": "check:viaducts default saddle -> saddle, road 18/18→18/18, teeth 8→0 joint 0.5→0; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-motorway-link-layer-1-4219-2260",
+      "why": "check:viaducts default saddle,clearance,road,grounded -> saddle, road 72/112→112/112, teeth 0→0 joint 0→0; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-footway-layer-1-5903-202",
+      "why": "check:viaducts default saddle,clearance,road,grounded -> saddle, road 29/91→91/91, teeth 0→0 joint 0→0; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-coentunnelweg-1753-5815",
+      "why": "check:viaducts default saddle,clearance,road,grounded -> saddle, road 54/178→178/178, teeth 0→0 joint 0→0; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-ringweg-noord-1805-5788",
+      "why": "check:viaducts default saddle,clearance,road,grounded -> saddle, road 40/59→59/59, teeth 7.5→2 joint 0→0; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-coentunnelweg-1812-5816",
+      "why": "check:viaducts default saddle,clearance,road,grounded -> saddle, road 21/30→30/30, teeth 13→0 joint 0→0; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-ringweg-noord-1582-5884",
+      "why": "check:viaducts default saddle,road -> saddle, road 17/111→111/111, teeth 0→0 joint 0→0; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-footway-bridge-viaduct-layer-1-3522-4534",
+      "why": "check:viaducts default saddle,clearance,endstep,road,grounded -> saddle, road 81/93→93/93, teeth 0→1.5 joint 7→0; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-nieuwe-haagseweg-5917-3519",
+      "why": "check:viaducts default saddle -> saddle, road 36/36→36/36, teeth 0→0 joint 0→0; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-burgemeester-stramanweg-1893-6769",
+      "why": "check:viaducts default saddle,clearance,road,grounded -> saddle, road 60/71→71/71, teeth 0→0 joint 0→0; check-under-decks: 0 newly blocked"
+    },
+    {
+      "id": "auto-nieuwe-haagseweg-6627-4093",
+      "why": "check:viaducts default saddle,clearance,grounded -> saddle, road 64/64→64/64, teeth 11→6 joint 12→0; check-under-decks: 0 newly blocked"
+    }
+  ],
+  "off": [
+    {
+      "id": "overschiestraat-underpass",
+      "why": "kind road-under: out of this lane (road-over-road only)"
+    },
+    {
+      "id": "sloterdijk-radarweg-orlyplein-over-rail",
+      "why": "kind road-over-rail: out of this lane (road-over-road only)"
+    },
+    {
+      "id": "ringweg-west-fly-over",
+      "why": "check-under-decks: newly blocks ways under it"
+    },
+    {
+      "id": "a10-coen-junction-over-rail",
+      "why": "kind road-over-rail: out of this lane (road-over-road only)"
+    },
+    {
+      "id": "auto-ringweg-west-3917-460",
+      "why": "check-under-decks: newly blocks ways under it"
+    },
+    {
+      "id": "auto-ringweg-west-3926-767",
+      "why": "check-under-decks: newly blocks ways under it"
+    },
+    {
+      "id": "auto-ringweg-west-3425-3389",
+      "why": "check:viaducts worse in default: teeth 0→12.5 -clearance -grounded"
+    },
+    {
+      "id": "auto-ringweg-west-3399-3424",
+      "why": "check:viaducts worse in default: teeth 2→43"
+    },
+    {
+      "id": "auto-nieuwe-leeuwarderweg-2658-4141",
+      "why": "check:viaducts worse in default: teeth 0.5→3 -clearance -road -grounded"
+    },
+    {
+      "id": "auto-motorway-link-layer-1-884-4488",
+      "why": "check:viaducts worse in default: joint 0→1.5 -clearance -road -grounded"
+    },
+    {
+      "id": "auto-coentunnelcircuit-1666-5256",
+      "why": "check-under-decks: newly blocks ways under it"
+    },
+    {
+      "id": "auto-ringweg-zuid-930-4607",
+      "why": "check:viaducts worse in default: teeth 0→2.5 -clearance -road -grounded"
+    },
+    {
+      "id": "auto-motorway-link-layer-1-1109-4553",
+      "why": "check:viaducts worse in default: teeth 19→29 joint 0→2 -clearance -grounded"
+    },
+    {
+      "id": "auto-motorway-link-layer-1-1144-4617",
+      "why": "check:viaducts worse in default: teeth 0→6.5 -clearance -endstep -grounded"
+    },
+    {
+      "id": "auto-ringweg-noord-3748-3411",
+      "why": "check:viaducts worse in default: teeth 0→3 -endstep"
+    },
+    {
+      "id": "auto-zuiderzeeweg-4534-2213",
+      "why": "check:viaducts worse in default: teeth 41.5→64.5 -clearance -endstep -grounded (measured alone with the final list on too: teeth 41.5→64.5 m, joint 23.5→4.5 m; clearance, end-step and grounded failures go)"
+    },
+    {
+      "id": "auto-ringweg-noord-1488-5922",
+      "why": "check:viaducts worse in default: teeth 1→5 -road -grounded"
+    },
+    {
+      "id": "auto-footway-layer-1-6187-297",
+      "why": "check:viaducts worse in default: teeth 0→30 -clearance -endstep -road -grounded"
+    },
+    {
+      "id": "auto-ringweg-noord-1629-6161",
+      "why": "check:viaducts worse in default: joint 0→2 -endstep -road -grounded"
+    },
+    {
+      "id": "auto-nieuwe-haagseweg-5326-3451",
+      "why": "check-under-decks: newly blocks ways under it"
+    },
+    {
+      "id": "auto-nieuwe-haagseweg-5326-3505",
+      "why": "check-under-decks: newly blocks ways under it"
+    },
+    {
+      "id": "auto-burgemeester-stramanweg-1884-6797",
+      "why": "check-under-decks: newly blocks ways under it"
+    },
+    {
+      "id": "auto-nieuwe-haagseweg-6589-4119",
+      "why": "check:viaducts worse in default: teeth 0→18 -clearance -grounded"
+    },
+    {
+      "id": "auto-nieuwe-haagseweg-6578-4043",
+      "why": "check:viaducts worse in default: teeth 0→12 -clearance -grounded"
+    },
+    {
+      "id": "auto-foppingadreef-3378-6319",
+      "why": "check-under-decks: newly blocks ways under it"
+    },
+    {
+      "id": "auto-nieuwe-haagseweg-6537-4068",
+      "why": "check-under-decks: with the final list on, Nieuwemeerdijk w7385226 (4.80276,52.33286) under rail deck L0004.9ce43aceb0224c6da7188839517df74a newly blocked (paving 0.5 m across the rider); clear with this record off"
+    }
+  ]
+}

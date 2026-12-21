@@ -2,6 +2,7 @@
 // ride (ride-clear.ts: rider width, 0.4 to 2.5 m over the height the game gives him, riderLevel.ts, both ways, from LEAD_M before the deck)? check-under-rail.ts judges the streets planned with a floor; this one finds
 // the streets no plan knows. Only the part under the deck is judged. Bridges, steps and indoor ways are left out.
 //   node --import tsx scripts/own-ground/check-under-decks.ts [--out=<json>] [--shard=<i>/<n>] [--ways=<id>,...] [--levels] [--registered: dryWayDecks]
+//   VIADUCT_OPTS=<json>: GroundStore options over these (as check-viaducts.ts), e.g. {"defaultRoadDecks":[...]} to measure candidates
 //   --merge=<json>,<json>,...: the shards' results as one list
 import { readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
@@ -44,7 +45,7 @@ async function main(): Promise<void> {
   const merge = arg('merge');
   if (merge) { const rows = merge.split(',').flatMap(f => JSON.parse(readFileSync(f, 'utf8')) as UnderDeck[]), by = new Map<string, UnderDeck>(); for (const r of rows) { const k = `${r.way} ${r.deck} ${r.at}`, had = by.get(k); if (!had) { by.set(k, r); continue; } for (const [l, q] of Object.entries(r.across)) { had.lift = Math.max(had.lift, r.lift); const o = had.across[l]; had.across[l] = o ? { from: Math.min(o.from, q.from), m: o.m + q.m } : q; } } const all = [...by.values()]; if (arg('out')) writeFileSync(arg('out')!, JSON.stringify(all)); report(all); return; }
   const read = async (p: string) => { const b = readFileSync(`public/data/extracts/amsterdam/${p}`); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
-  const store = new GroundStore(read, { parks: true, roads: true, rails: true, ...(process.argv.includes('--levels') ? { levels: true } : {}), ...(process.argv.includes('--registered') ? { dryWayDecks: 'registered' as const } : {}) });
+  const store = new GroundStore(read, { parks: true, roads: true, rails: true, ...(process.argv.includes('--levels') ? { levels: true } : {}), ...(process.argv.includes('--registered') ? { dryWayDecks: 'registered' as const } : {}), ...(process.env.VIADUCT_OPTS ? JSON.parse(process.env.VIADUCT_OPTS) as object : {}) });
   await store.init();
   const runtime = JSON.parse(readFileSync('data/crossings/runtime.json', 'utf8')), records = (Array.isArray(runtime) ? runtime : runtime.records) as { id: string; reviewed?: boolean; plan: { decks: { ring: V[]; carries: string }[] } }[];
   const decks = [
