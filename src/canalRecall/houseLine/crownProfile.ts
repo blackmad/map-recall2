@@ -695,7 +695,7 @@ export function rowCrownAccents(s: RoofSink, c: RowCrown, prof: readonly V2[], f
     prism(s, [[-0.08, bz - 0.08], [0.08, bz - 0.08], [0.08, bz + 0.08], [-0.08, bz + 0.08]], f, e, 0.92, 0.04, '#24201c');
     rect(s, f, e, -0.025, 0.025, bz - 0.42, bz - 0.08, '#1a1c1e', 0.86);
   }
-  // Wide warehouse gable small arched attic side windows (Prinseneiland 73-75)
+  // Wide warehouse gable small arched attic side windows (Prinseneiland 73-75) with 3D projecting sills & frames
   if (c.atticSideLights && c.atticSideLights > 0 && c.shape === 'spout') {
     const sideZ0 = y0 + 0.35, sideZ1 = Math.min(T - 0.85, sideZ0 + 0.95);
     const spSide = spanAt(prof, sideZ1);
@@ -707,39 +707,62 @@ export function rowCrownAccents(s: RoofSink, c: RowCrown, prof: readonly V2[], f
           const cx = sg * (1.05 + (j + 0.5) / n * (maxX - 1.05));
           const whw = Math.min(0.32, (maxX - 1.05) / n * 0.3);
           const zs = sideZ1 - whw * 0.7;
-          rect(s, f, e, cx - whw, cx + whw, sideZ0, zs, GLASS, PROUD_HI);
-          arch(s, f, e, whw, whw * 0.7, zs, GLASS, PROUD_HI, cx);
-          rect(s, f, e, cx - whw - 0.04, cx + whw + 0.04, sideZ0 - 0.06, sideZ0, '#cfc6b4', PROUD_HI);
+          // 3D projecting stone sill
+          prism(s, [[cx - whw - 0.05, sideZ0 - 0.07], [cx + whw + 0.05, sideZ0 - 0.07], [cx + whw + 0.05, sideZ0], [cx - whw - 0.05, sideZ0]], f, e, 0.09, 0.02, '#cfc6b4');
+          // 3D protruding jambs around recessed dark glass
+          prism(s, [[cx - whw - 0.04, sideZ0], [cx - whw, sideZ0], [cx - whw, zs], [cx - whw - 0.04, zs]], f, e, 0.055, 0.02, '#3a2b24');
+          prism(s, [[cx + whw, sideZ0], [cx + whw + 0.04, sideZ0], [cx + whw + 0.04, zs], [cx + whw, zs]], f, e, 0.055, 0.02, '#3a2b24');
+          rect(s, f, e, cx - whw, cx + whw, sideZ0, zs, GLASS, 0.015);
+          arch(s, f, e, whw, whw * 0.7, zs, GLASS, 0.015, cx);
+          prism(s, [[cx - whw, sideZ0 + (zs - sideZ0) * 0.52 - 0.018], [cx + whw, sideZ0 + (zs - sideZ0) * 0.52 - 0.018], [cx + whw, sideZ0 + (zs - sideZ0) * 0.52 + 0.018], [cx - whw, sideZ0 + (zs - sideZ0) * 0.52 + 0.018]], f, e, 0.045, -0.015, '#1f2124');
         }
       }
     }
   }
   if (c.hoist && (c.shape === 'spout' || c.shutterHex)) {
-    // Full-sized arched warehouse attic loading door with iron railing + optional paired open shutters.
+    // Full-sized 3D arched warehouse attic loading door: 3D projecting sill, 3D protruding outer frame, recessed glass
+    // with 3D centre mullion, 3D projecting iron Juliet rail + balusters, and 3D 5.6 cm thick open wooden shutters
+    // with curved quarter-arch tops & 3D proud black iron strap hinges.
     const rise = Math.min(hw * 0.65, (z1 - z0) * 0.32), zs = z1 - rise;
     const fHex = copingHex && !c.shutterHex && c.attic === 0 ? '#242628' : trimHex;
-    rect(s, f, e, -hw - fr, hw + fr, z0 - fr, zs, fHex);
-    arch(s, f, e, hw + fr, rise + fr * 0.5, zs, fHex, PROUD);
-    rect(s, f, e, -hw, hw, z0, zs, GLASS, PROUD_HI);
-    arch(s, f, e, hw, rise, zs, GLASS, PROUD_HI);
-    rect(s, f, e, -hw - fr - 0.05, hw + fr + 0.05, z0 - fr - 0.06, z0 - fr, fHex, PROUD_HI);
-    rect(s, f, e, -0.025, 0.025, z0, zs, fHex, PROUD_HI + 0.004);
-    // Iron safety rail across lower third
+    // 1. 3D projecting stone/white sill (10 cm proud)
+    prism(s, [[-hw - fr - 0.07, z0 - fr - 0.08], [hw + fr + 0.07, z0 - fr - 0.08], [hw + fr + 0.07, z0 - fr + 0.01], [-hw - fr - 0.07, z0 - fr + 0.01]], f, e, 0.10, 0.02, fHex);
+    // 2. 3D protruding outer frame jambs & arch head (6.5 cm proud around recessed glass at 1.5 cm)
+    prism(s, [[-hw - fr, z0 - fr], [-hw, z0 - fr], [-hw, zs], [-hw - fr, zs]], f, e, 0.065, 0.02, fHex);
+    prism(s, [[hw, z0 - fr], [hw + fr, z0 - fr], [hw + fr, zs], [hw, zs]], f, e, 0.065, 0.02, fHex);
+    prism(s, [[-hw, z0 - fr], [hw, z0 - fr], [hw, z0], [-hw, z0]], f, e, 0.065, 0.02, fHex);
+    arch(s, f, e, hw + fr, rise + fr * 0.5, zs, fHex, 0.055);
+    // 3. Recessed glass + 3D centre mullion & transom
+    rect(s, f, e, -hw, hw, z0, zs, GLASS, 0.015);
+    arch(s, f, e, hw, rise, zs, GLASS, 0.060);
+    prism(s, [[-0.026, z0], [0.026, z0], [0.026, zs], [-0.026, zs]], f, e, 0.052, -0.015, fHex);
+    const tz = z0 + (zs - z0) * 0.72;
+    prism(s, [[-hw, tz - 0.022], [hw, tz - 0.022], [hw, tz + 0.022], [-hw, tz + 0.022]], f, e, 0.052, -0.015, fHex);
+    // 4. 3D projecting iron safety rail & balusters (9 cm proud)
     const rz = z0 + (zs - z0) * 0.42;
-    rect(s, f, e, -hw, hw, rz - 0.02, rz + 0.02, '#1a1c1e', PROUD_HI + 0.006);
+    prism(s, [[-hw - 0.02, rz - 0.022], [hw + 0.02, rz - 0.022], [hw + 0.02, rz + 0.022], [-hw - 0.02, rz + 0.022]], f, e, 0.092, -0.058, '#1a1c1e');
+    for (const bx of [-hw * 0.48, hw * 0.48]) {
+      prism(s, [[bx - 0.014, z0], [bx + 0.014, z0], [bx + 0.014, rz], [bx - 0.014, rz]], f, e, 0.088, -0.060, '#1a1c1e');
+    }
+    // 5. 3D 5.6 cm thick open wooden shutters (luiken) with extruded quarter-arch tops & 3D proud iron strap hinges
     if (c.shutterHex && /^#[0-9a-f]{6}$/i.test(c.shutterHex)) {
       const sw = Math.min(hw * 0.88, Math.max(0.28, inner - hw - 0.08));
       if (sw >= 0.24) {
         for (const sg of [-1, 1]) {
           const sa = sg < 0 ? -hw - fr - 0.02 - sw : hw + fr + 0.02;
           const sb = sg < 0 ? -hw - fr - 0.02 : hw + fr + 0.02 + sw;
-          rect(s, f, e, sa, sb, z0, zs, c.shutterHex, PROUD_HI + 0.004);
-          // Curved shutter top cap
-          const ca = sg < 0 ? sb - sw * 0.72 : sa, cb = sg < 0 ? sb : sa + sw * 0.72;
-          rect(s, f, e, ca, cb, zs, z1, c.shutterHex, PROUD_HI + 0.004);
+          // Main 3D shutter leaf prism (0.012 .. 0.068 m proud = 5.6 cm thick with visible side edges!)
+          prism(s, [[sa, z0], [sb, z0], [sb, zs], [sa, zs]], f, e, 0.068, -0.012, c.shutterHex);
+          // 3D curved quarter-arch shutter top prism
+          const zm = zs + rise * 0.62;
+          const archPts: V2[] = sg < 0
+            ? [[sa, zs], [sb, zs], [sb, z1], [sb - sw * 0.36, z1], [sb - sw * 0.80, zm]]
+            : [[sa, zs], [sb, zs], [sa + sw * 0.80, zm], [sa + sw * 0.36, z1], [sa, z1]];
+          prism(s, archPts, f, e, 0.068, -0.012, c.shutterHex);
+          // Two 3D proud black iron strap hinges (0.068 .. 0.084 m proud)
           for (const fz of [0.24, 0.76]) {
             const hz = z0 + (zs - z0) * fz;
-            rect(s, f, e, sa + 0.02, sb - 0.02, hz - 0.025, hz + 0.025, '#1a1c1e', PROUD_HI + 0.008);
+            prism(s, [[sa + 0.02, hz - 0.026], [sb - 0.02, hz - 0.026], [sb - 0.02, hz + 0.026], [sa + 0.02, hz + 0.026]], f, e, 0.084, -0.066, '#1a1c1e');
           }
         }
       }

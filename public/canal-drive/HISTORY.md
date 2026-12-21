@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## Prinseneiland row-warehouse-bay 3D recess depth & joinery (#553, 2026-12-20)
+
+- **Warehouse 3D recesses & joinery (`warehouseBayLayout.ts`, `threeBuildingMesh.ts`, `facadeOrnaments.ts`, `facadeExtras.ts`, `crownProfile.ts`):** extracted shared `warehouseBayLayout.ts`, cut real brick `warehouseRecess` openings into `row-warehouse-bay` walls, and upgraded loading bays, shutters, arch heads, side `boogvensters`, and gable-peak openings to recessed 3D joinery (with unit coverage in `rowSeries.test.ts`).
+- **What's New notes:** updated the `2026-12-20` Prinseneiland warehouses entry in `public/canal-drive/whats-new-notes.json` with oblique before/after 3D-depth comparison pairs (`63–69`, `71–77`, `23–25`).
+- **Derived outputs & recompile note:** rebuilt all 7 stale browser bundles atomically (`three-buildings`, `three-buildings-worker`, `building-gallery`, `landmark-gallery`, `house-playground`, `kit-viewer`, `facade-compare`; `npm run check:bundles-fresh` green). Run `npm run world:compile` to publish these building updates into live pre-built `public/canal-drive/world/*` cells.
+
 ## Integration batch: Wave 10 — 3 landmarks (Westereindflat, Hillehuis, Nassaubioscoop) + photo-likeness & curved-bow houseboat anchor fixes (2026-12-20)
 
 - **Photo-likeness & curved-bow houseboat anchors (#548):** curved the pavilion roof edge on `koivistokade-24`, curved stone wall `w05` on `stadsloket-nieuw-west`, recessed the plinth under `oba-bijlmerplein` (and verified `astoria` pale stone upper side walls), and updated `houseboat-kit.ts` (`addBowWindlassAndAnchors`) across all 12 iconic houseboats with regression coverage in `iconic-houseboats-builder.test.ts`.

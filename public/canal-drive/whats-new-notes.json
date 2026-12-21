@@ -94,20 +94,40 @@
     {
       "date": "2026-12-20",
       "title": "Prinseneiland warehouses",
-      "text": "The historic warehouses along Prinseneiland 5–25 and 63–83 now show their spout gables, projecting hoist beams, curved wooden shutters with iron hinges, Juliet railings and low round-arched side windows (boogvensters) instead of generic canal-house windows.",
+      "text": "The historic warehouses along Prinseneiland 5–25 and 63–83 now show their spout gables, projecting hoist beams, curved wooden shutters with iron hinges, Juliet railings and low round-arched side windows (boogvensters) set into real recessed 3D brick openings and deep joinery reveals.",
       "where": [4.8886, 52.3854],
       "images": [
         {
-          "src": "whats-new/2026-12-20-pr481-r2-frames-63-83.jpg",
-          "alt": "Prinseneiland 63–83 warehouses with spout gables, hoist beams, shuttered loading bays and round-arched side windows",
-          "caption": "Prinseneiland 63–83",
-          "guard": { "kind": "grid", "reason": "Multi-frame showcase of the surveyed Prinseneiland 63-83 warehouse row" }
+          "src": "whats-new/2026-12-20-prinseneiland-3d-depth-63-69-before.jpg",
+          "alt": "Prinseneiland 63–69 warehouses before 3D brick recesses and deep joinery",
+          "caption": "Prinseneiland 63–69 — Before"
         },
         {
-          "src": "whats-new/2026-12-20-pr481-r2-frames-5-25.jpg",
-          "alt": "Prinseneiland 5–25 warehouses showing brick spout gables, shutters and loading doors",
-          "caption": "Prinseneiland 5–25",
-          "guard": { "kind": "grid", "reason": "Multi-frame showcase of the surveyed Prinseneiland 5-25 warehouse row" }
+          "src": "whats-new/2026-12-20-prinseneiland-3d-depth-63-69-after.jpg",
+          "alt": "Prinseneiland 63–69 warehouses with real recessed 3D brick openings, deep shutters and arched window reveals",
+          "caption": "Prinseneiland 63–69 — After"
+        },
+        {
+          "src": "whats-new/2026-12-20-prinseneiland-3d-depth-71-77-before.jpg",
+          "guard": { "target": [0.47, 0.0, 0.26, 0.62] },
+          "alt": "Prinseneiland 71–77 warehouses before 3D brick recesses and deep joinery",
+          "caption": "Prinseneiland 71–77 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-prinseneiland-3d-depth-71-77-after.jpg",
+          "alt": "Prinseneiland 71–77 warehouses with real recessed 3D brick openings, shutters, arch heads and gable-peak openings",
+          "caption": "Prinseneiland 71–77 — After"
+        },
+        {
+          "src": "whats-new/2026-12-20-prinseneiland-3d-depth-23-25-before.jpg",
+          "guard": { "target": [0.31, 0.0, 0.44, 0.72] },
+          "alt": "Prinseneiland 23–25 warehouses before 3D brick recesses and deep joinery",
+          "caption": "Prinseneiland 23–25 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-prinseneiland-3d-depth-23-25-after.jpg",
+          "alt": "Prinseneiland 23–25 warehouses with recessed brick reveals, 3D joinery and shutters",
+          "caption": "Prinseneiland 23–25 — After"
         }
       ]
     },
