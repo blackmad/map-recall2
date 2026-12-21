@@ -193,6 +193,7 @@ export function buildLoftedShipHull(
   deckAt: (s: number, t: number) => number;
   outline: Pt2[];
   halfWidthAt: (s: number) => number;
+  sideHalfWidthAt: (s: number, side: -1 | 1) => number;
   hullSurfaceAt: (s: number, vFrac: number, side: -1 | 1) => { s: number; y: number; t: number; yaw: number };
 } {
   const baseRing = opts.useSyntheticShipPlan || f.localRing.length <= 6
@@ -207,19 +208,23 @@ export function buildLoftedShipHull(
   const sheerAt = loft.sheerAt;
   const deckAt = loft.deckAt;
 
-  // Sample half-width of hull at longitudinal station `s`
-  const halfWidthAt = (s: number): number => {
+  // Sample positive distance from centreline to hull outline on `side` (-1 port, +1 starboard) at station `s`.
+  const sideHalfWidthAt = (s: number, side: -1 | 1): number => {
     let best = 0;
     for (let i = 0; i < N; i++) {
       const a = baseRing[i], c = baseRing[(i + 1) % N];
       if ((a[0] <= s && c[0] >= s) || (c[0] <= s && a[0] >= s)) {
         const span = c[0] - a[0];
         const t = Math.abs(span) < 1e-6 ? a[1] : a[1] + ((c[1] - a[1]) * (s - a[0])) / span;
-        if (Math.abs(t) > best) best = Math.abs(t);
+        if (t * side > best) best = t * side;
       }
     }
-    return best > 0.2 ? best : f.W * 0.42;
+    return best;
   };
+
+  // Sample symmetric safe half-width of hull at longitudinal station `s` (minimum of port and starboard so
+  // symmetric cabins, roofs and props never overhang the narrower side of an asymmetric traced hull).
+  const halfWidthAt = (s: number): number => Math.min(sideHalfWidthAt(s, -1), sideHalfWidthAt(s, 1));
 
   // Point on hull cross-section at vertical fraction `vFrac` in [0, 1] (0 = waterline y=0, 1 = deck sheer)
   // and radial offset `outM` (positive = proud of hull skin).
@@ -397,7 +402,7 @@ export function buildLoftedShipHull(
     return { s: sQuery, y, t: tFlared, yaw };
   };
 
-  return { sheerAt, deckAt, outline: baseRing, halfWidthAt, hullSurfaceAt };
+  return { sheerAt, deckAt, outline: baseRing, halfWidthAt, sideHalfWidthAt, hullSurfaceAt };
 }
 
 export interface PontoonArkOptions {
