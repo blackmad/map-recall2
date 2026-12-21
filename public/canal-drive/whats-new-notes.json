@@ -2,6 +2,125 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-21",
+      "title": "A10 Sneevlietweg viaduct spans, Muiderpoort embankment, and smooth underpass ends",
+      "text": "Restored the missing Henk Sneevlietweg viaduct sibling spans over the A10 Ringweg-West (and the sibling span at Amstelveenseweg), removed the floating grey rail slab beside Wijttenbachstraat at Muiderpoort, and smoothly blended lowered underpass floor ends in Zuidoost so they no longer end in a vertical cliff.",
+      "where": [4.8414, 52.3455],
+      "images": [
+        {
+          "src": "whats-new/2026-12-21-ground-fixes-a10-sneevlietweg-desktop-before.jpg",
+          "guard": { "target": [0.74, 0.25, 0.11, 0.12] },
+          "alt": "Henk Sneevlietweg over the A10 Ringweg-West before restoring its missing sibling viaduct spans",
+          "caption": "A10 Henk Sneevlietweg viaduct — Before"
+        },
+        {
+          "src": "whats-new/2026-12-21-ground-fixes-a10-sneevlietweg-desktop-after.jpg",
+          "alt": "Henk Sneevlietweg over the A10 Ringweg-West with all sibling viaduct spans intact",
+          "caption": "A10 Henk Sneevlietweg viaduct — After"
+        },
+        {
+          "src": "whats-new/2026-12-21-ground-fixes-muiderpoort-wijttenbachstraat-desktop-before.jpg",
+          "guard": { "target": [0.09, 0.30, 0.11, 0.12] },
+          "alt": "Wijttenbachstraat at Muiderpoort showing a floating grey rail slab beside the embankment before the fix",
+          "caption": "Muiderpoort / Wijttenbachstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-21-ground-fixes-muiderpoort-wijttenbachstraat-desktop-after.jpg",
+          "alt": "Wijttenbachstraat at Muiderpoort with the floating rail slab removed",
+          "caption": "Muiderpoort / Wijttenbachstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-21-ground-fixes-zuidoost-w37746966-desktop-before.jpg",
+          "guard": { "target": [0.46, 0.35, 0.11, 0.12] },
+          "alt": "Underpass floor end in Zuidoost ending in an abrupt vertical step before the fix",
+          "caption": "Zuidoost underpass end — Before"
+        },
+        {
+          "src": "whats-new/2026-12-21-ground-fixes-zuidoost-w37746966-desktop-after.jpg",
+          "alt": "Underpass floor end in Zuidoost smoothly blending into the surrounding ground",
+          "caption": "Zuidoost underpass end — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Hugo de Vries-laboratorium",
+      "text": "Added J.M. van der Mey's 1910–1915 Amsterdam School Hugo de Vries-laboratorium in the Plantage, with its pyramidal-roofed central entrance pavilion, carved limestone spandrel relief, crimson glazed-tile side wings, historic west cottage, and east octagonal conservatory lantern.",
+      "where": [4.9083, 52.3671],
+      "images": [
+        {
+          "src": "whats-new/2026-12-21-hugo-de-vries-desktop-front.jpg",
+          "alt": "Street view of the Hugo de Vries-laboratorium central Amsterdam School entrance pavilion",
+          "caption": "Central entrance pavilion",
+          "guard": { "kind": "single", "reason": "Showcase of newly modelled landmark Hugo de Vries-laboratorium" }
+        },
+        {
+          "src": "whats-new/2026-12-21-hugo-de-vries-desktop-east.jpg",
+          "alt": "East wing and octagonal glazed conservatory lantern of the Hugo de Vries-laboratorium",
+          "caption": "East wing and conservatory lantern",
+          "guard": { "kind": "single", "reason": "Showcase of newly modelled landmark Hugo de Vries-laboratorium" }
+        },
+        {
+          "src": "whats-new/2026-12-21-hugo-de-vries-gallery.jpg",
+          "alt": "Gallery overview of the Hugo de Vries-laboratorium model",
+          "caption": "Model gallery view",
+          "guard": { "kind": "single", "reason": "Gallery showcase of newly modelled landmark Hugo de Vries-laboratorium" }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Admiraliteitslijnbaan",
+      "text": "Added Daniël Stalpaert's 1660 Dutch Baroque Admiraliteitslijnbaan on Oostenburgergracht 73, featuring its scrolled sandstone klauwstukken, Admiralty coat-of-arms relief with draped swags, oval oculus windows under white hoist-beam hoods, dark-green shuttered ground bays, and crowning lion-and-crest sculpture.",
+      "where": [4.9248, 52.3680],
+      "images": [
+        {
+          "src": "whats-new/2026-12-21-admiraliteitslijnbaan-r3-street-front-desktop.jpg",
+          "alt": "Front street view of Admiraliteitslijnbaan on Oostenburgergracht 73",
+          "caption": "Oostenburgergracht front gable",
+          "guard": { "kind": "single", "reason": "Showcase of newly modelled landmark Admiraliteitslijnbaan" }
+        },
+        {
+          "src": "whats-new/2026-12-21-admiraliteitslijnbaan-r3-street-se-desktop.jpg",
+          "alt": "Southeast oblique street view of Admiraliteitslijnbaan showing its arched brick side wall and pantile roof",
+          "caption": "Southeast oblique view",
+          "guard": { "kind": "single", "reason": "Showcase of newly modelled landmark Admiraliteitslijnbaan" }
+        },
+        {
+          "src": "whats-new/2026-12-21-admiraliteitslijnbaan-r2-gallery.jpg",
+          "alt": "Gallery overview of the Admiraliteitslijnbaan model",
+          "caption": "Model gallery view",
+          "guard": { "kind": "single", "reason": "Gallery showcase of newly modelled landmark Admiraliteitslijnbaan" }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Villa Heineken",
+      "text": "Added Villa Heineken at Tweede Weteringplantsoen 21, with its eclectic brick-and-sandstone Neo-Renaissance villa facades, stepped gables, corner turret, and landscaped garden wall facing the Weteringplantsoen.",
+      "where": [4.8932, 52.3586],
+      "images": [
+        {
+          "src": "whats-new/2026-12-21-villa-heineken-r3-fps-sw-desktop.jpg",
+          "alt": "Southwest street view of Villa Heineken at Tweede Weteringplantsoen 21",
+          "caption": "Southwest street view",
+          "guard": { "kind": "single", "reason": "Showcase of newly modelled landmark Villa Heineken" }
+        },
+        {
+          "src": "whats-new/2026-12-21-villa-heineken-r3-fps-south-desktop.jpg",
+          "alt": "South street view of Villa Heineken",
+          "caption": "South facade view",
+          "guard": { "kind": "single", "reason": "Showcase of newly modelled landmark Villa Heineken" }
+        },
+        {
+          "src": "whats-new/2026-12-21-villa-heineken-r2-gallery.jpg",
+          "alt": "Gallery overview of the Villa Heineken model",
+          "caption": "Model gallery view",
+          "guard": { "kind": "single", "reason": "Gallery showcase of newly modelled landmark Villa Heineken" }
+        }
+      ]
+    },
+    {
       "date": "2026-12-20",
       "title": "Curved facades and houseboat bow anchors",
       "text": "Gave Koivistokade 24 its curved pavilion roof edge, curved the stone front wall of Stadsloket Nieuw-West, recessed the ground-floor plinth beneath OBA Bijlmerplein, and shaped the bow windlass and anchors on curved-bow houseboats to hug their hulls.",
