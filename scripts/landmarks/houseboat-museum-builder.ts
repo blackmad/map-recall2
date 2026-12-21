@@ -53,7 +53,7 @@ export function buildHouseboatMuseum(_w: number, _d: number, b: BuildingTools): 
 
   // Bow windlass, mooring bollards & traditional oak leeboards (zwaarden)
   const bowY = hull.deckAt(-f.L * 0.39, 0);
-  addBowWindlassAndAnchors(f, b, -f.L * 0.39, bowY, -f.L * 0.44, 0.78, hull.halfWidthAt(-f.L * 0.44));
+  addBowWindlassAndAnchors(f, b, -f.L * 0.39, bowY, -f.L * 0.44, 0.78, hull.halfWidthAt(-f.L * 0.44), hull);
   for (const side of [-1, 1] as const) {
     addTwinBollard(f, b, -f.L * 0.33, hull.deckAt(-f.L * 0.33, side * 1.1), side * 1.1);
     addTwinBollard(f, b, f.L * 0.40, hull.deckAt(f.L * 0.40, side * 1.1), side * 1.1);

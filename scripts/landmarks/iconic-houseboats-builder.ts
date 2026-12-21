@@ -568,7 +568,7 @@ function buildBotelShip(f: BoatFrame, spec: IconicHouseboatSpec, b: BuildingTool
 
   // Forecastle anchor windlass, twin bollards & foremast
   const bowDeckY = hull.deckAt(-f.L * 0.40, 0);
-  addBowWindlassAndAnchors(f, b, -f.L * 0.41, bowDeckY, -f.L * 0.44, spec.hullHeight * 0.65, hull.halfWidthAt(-f.L * 0.44));
+  addBowWindlassAndAnchors(f, b, -f.L * 0.41, bowDeckY, -f.L * 0.44, spec.hullHeight * 0.65, hull.halfWidthAt(-f.L * 0.44), hull);
   for (const side of [-1, 1] as const) {
     addTwinBollard(f, b, -f.L * 0.37, hull.deckAt(-f.L * 0.37, side * 3.2), side * 3.2);
     addTwinBollard(f, b, f.L * 0.44, hull.deckAt(f.L * 0.44, side * 3.4), side * 3.4);
@@ -708,7 +708,7 @@ function buildKapiteinAnna(f: BoatFrame, spec: IconicHouseboatSpec, b: BuildingT
   const sSaloon = 1.8;
 
   // Foredeck windlass, bollards & raked foremast + aft flagpole
-  addBowWindlassAndAnchors(f, b, -f.L * 0.40, hull.deckAt(-f.L * 0.40, 0), -f.L * 0.43, 1.25, hull.halfWidthAt(-f.L * 0.43));
+  addBowWindlassAndAnchors(f, b, -f.L * 0.40, hull.deckAt(-f.L * 0.40, 0), -f.L * 0.43, 1.25, hull.halfWidthAt(-f.L * 0.43), hull);
   for (const side of [-1, 1] as const) {
     addTwinBollard(f, b, -f.L * 0.35, hull.deckAt(-f.L * 0.35, side * 2.1), side * 2.1);
     addTwinBollard(f, b, f.L * 0.43, hull.deckAt(f.L * 0.43, side * 2.1), side * 2.1);
@@ -882,7 +882,7 @@ function buildVeronicaShip(f: BoatFrame, spec: IconicHouseboatSpec, b: BuildingT
 
   // Raised forecastle deck forward
   const focsleY = hull.deckAt(-f.L * 0.38, 0);
-  addBowWindlassAndAnchors(f, b, -f.L * 0.39, focsleY, -f.L * 0.43, 1.45, hull.halfWidthAt(-f.L * 0.43));
+  addBowWindlassAndAnchors(f, b, -f.L * 0.39, focsleY, -f.L * 0.43, 1.45, hull.halfWidthAt(-f.L * 0.43), hull);
   for (const side of [-1, 1] as const) {
     addTwinBollard(f, b, -f.L * 0.33, hull.deckAt(-f.L * 0.33, side * 2.0), side * 2.0);
     addTwinBollard(f, b, f.L * 0.41, hull.deckAt(f.L * 0.41, side * 2.0), side * 2.0);
@@ -965,7 +965,7 @@ function buildLightshipLV12(f: BoatFrame, spec: IconicHouseboatSpec, b: Building
 
   // Heavy mooring bow windlass & anchors (lightships rode out gales at anchor!)
   const bowY = hull.deckAt(-f.L * 0.38, 0);
-  addBowWindlassAndAnchors(f, b, -f.L * 0.38, bowY, -f.L * 0.43, 1.55, hull.halfWidthAt(-f.L * 0.43));
+  addBowWindlassAndAnchors(f, b, -f.L * 0.38, bowY, -f.L * 0.43, 1.55, hull.halfWidthAt(-f.L * 0.43), hull);
   for (const side of [-1, 1] as const) {
     addTwinBollard(f, b, -f.L * 0.32, hull.deckAt(-f.L * 0.32, side * 2.1), side * 2.1);
     addTwinBollard(f, b, f.L * 0.40, hull.deckAt(f.L * 0.40, side * 2.1), side * 2.1);
@@ -1075,7 +1075,7 @@ function buildSvalbardSchooner(f: BoatFrame, spec: IconicHouseboatSpec, b: Build
     addTwinBollard(f, b, -f.L * 0.37, hull.deckAt(-f.L * 0.37, side * 1.4), side * 1.4);
     addTwinBollard(f, b, f.L * 0.40, hull.deckAt(f.L * 0.40, side * 1.4), side * 1.4);
   }
-  addBowWindlassAndAnchors(f, b, -f.L * 0.39, hull.deckAt(-f.L * 0.39, 0), -f.L * 0.44, 1.15, hull.halfWidthAt(-f.L * 0.44));
+  addBowWindlassAndAnchors(f, b, -f.L * 0.39, hull.deckAt(-f.L * 0.39, 0), -f.L * 0.44, 1.15, hull.halfWidthAt(-f.L * 0.44), hull);
 
   // Varnished-teak forward & main trunk cabins with cambered slate roofs & brass portholes
   const deckY = spec.hullHeight + 0.04;
@@ -1505,7 +1505,7 @@ export function buildIconicHouseboat(id: string, _w: number, _d: number, b: Buil
 
     // Fore & aft mooring bitts, bow windlass, hull portholes, and optional Dutch oak leeboards!
     const bowY = hullInfo.deckAt(-f.L * 0.38, 0);
-    addBowWindlassAndAnchors(f, b, -f.L * 0.38, bowY, -f.L * 0.43, spec.hullHeight * 0.65, hullInfo.halfWidthAt(-f.L * 0.43));
+    addBowWindlassAndAnchors(f, b, -f.L * 0.38, bowY, -f.L * 0.43, spec.hullHeight * 0.65, hullInfo.halfWidthAt(-f.L * 0.43), hullInfo);
     for (const side of [-1, 1] as const) {
       const hwBow = Math.max(0.8, hullInfo.halfWidthAt(-f.L * 0.33) - 0.35);
       const hwStn = Math.max(0.8, hullInfo.halfWidthAt(f.L * 0.38) - 0.35);
