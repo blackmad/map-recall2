@@ -66,6 +66,16 @@
       "version": "1cd9b365271b784f",
       "dateSource": "asset-update"
     },
+    "admiraliteitslijnbaan.lod1": {
+      "updatedAt": "2026-12-21T08:46:47.197Z",
+      "version": "bb4d921b5e48c9df",
+      "dateSource": "asset-update"
+    },
+    "admiraliteitslijnbaan.lod2": {
+      "updatedAt": "2026-12-21T08:46:47.198Z",
+      "version": "ec4439d327ca33e9",
+      "dateSource": "asset-update"
+    },
     "afas-live": {
       "updatedAt": "2026-11-14T16:57:48.917Z",
       "version": "26e3479ae1557d11",
@@ -5227,8 +5237,8 @@
       "dateSource": "asset-update"
     },
     "houseboat-angeline": {
-      "updatedAt": "2026-12-21T00:13:22.168Z",
-      "version": "ef0a1a94c764b0ca",
+      "updatedAt": "2026-12-21T09:09:51.511Z",
+      "version": "f9deee0ff205cf62",
       "dateSource": "asset-update"
     },
     "houseboat-angeline.lod1": {
@@ -5317,8 +5327,8 @@
       "dateSource": "asset-update"
     },
     "houseboat-doris": {
-      "updatedAt": "2026-12-21T00:13:22.170Z",
-      "version": "0a73e2190da31356",
+      "updatedAt": "2026-12-21T09:09:54.761Z",
+      "version": "fc09edb69df4c382",
       "dateSource": "asset-update"
     },
     "houseboat-doris.lod1": {
@@ -5347,8 +5357,8 @@
       "dateSource": "asset-update"
     },
     "houseboat-haddock": {
-      "updatedAt": "2026-12-21T00:13:22.170Z",
-      "version": "3f2b010b2e9ad74e",
+      "updatedAt": "2026-12-21T09:09:57.156Z",
+      "version": "fabe72e2c3612f93",
       "dateSource": "asset-update"
     },
     "houseboat-haddock.lod1": {
@@ -5392,8 +5402,8 @@
       "dateSource": "asset-update"
     },
     "houseboat-martini": {
-      "updatedAt": "2026-12-21T00:13:22.173Z",
-      "version": "c4e59928352be9c2",
+      "updatedAt": "2026-12-21T09:09:48.841Z",
+      "version": "deeb3351c95f63ba",
       "dateSource": "asset-update"
     },
     "houseboat-martini.lod1": {
@@ -5407,8 +5417,8 @@
       "dateSource": "asset-update"
     },
     "houseboat-mondrian-bilderdijk": {
-      "updatedAt": "2026-12-17T21:37:16.924Z",
-      "version": "925bf63e12895b7e",
+      "updatedAt": "2026-12-21T09:09:48.772Z",
+      "version": "25c664173fd9a90d",
       "dateSource": "asset-update"
     },
     "houseboat-mondrian-bilderdijk.lod1": {
@@ -5437,8 +5447,8 @@
       "dateSource": "asset-update"
     },
     "houseboat-najade": {
-      "updatedAt": "2026-12-21T00:13:22.174Z",
-      "version": "d8e13d3b42a8f12c",
+      "updatedAt": "2026-12-21T09:09:57.129Z",
+      "version": "7ef6b0b9a7de9c4c",
       "dateSource": "asset-update"
     },
     "houseboat-najade.lod1": {
@@ -5482,8 +5492,8 @@
       "dateSource": "asset-update"
     },
     "houseboat-prins-van-oranje": {
-      "updatedAt": "2026-12-21T00:13:22.175Z",
-      "version": "ce1f806c3d305a65",
+      "updatedAt": "2026-12-21T09:09:51.571Z",
+      "version": "558e9d435e561e33",
       "dateSource": "asset-update"
     },
     "houseboat-prins-van-oranje.lod1": {
@@ -5527,8 +5537,8 @@
       "dateSource": "asset-update"
     },
     "houseboat-svalbard": {
-      "updatedAt": "2026-12-21T00:13:22.176Z",
-      "version": "7d13e3536949fec7",
+      "updatedAt": "2026-12-21T09:09:51.541Z",
+      "version": "c50394ad33af88b3",
       "dateSource": "asset-update"
     },
     "houseboat-svalbard.lod1": {
@@ -5542,8 +5552,8 @@
       "dateSource": "asset-update"
     },
     "houseboat-veronica": {
-      "updatedAt": "2026-12-21T00:13:22.177Z",
-      "version": "4dcd801c9025e9d2",
+      "updatedAt": "2026-12-21T09:09:48.816Z",
+      "version": "9455dc6fb8548c20",
       "dateSource": "asset-update"
     },
     "houseboat-veronica.lod1": {
@@ -5614,6 +5624,16 @@
     "hugo-de-vries-laboratorium": {
       "updatedAt": "2026-12-21T08:08:52.726Z",
       "version": "9d27fe6d6d1ef28d",
+      "dateSource": "asset-update"
+    },
+    "hugo-de-vries-laboratorium.lod1": {
+      "updatedAt": "2026-12-21T08:46:47.226Z",
+      "version": "c245981ff245bb45",
+      "dateSource": "asset-update"
+    },
+    "hugo-de-vries-laboratorium.lod2": {
+      "updatedAt": "2026-12-21T08:46:47.226Z",
+      "version": "e51d7f20beb0efa0",
       "dateSource": "asset-update"
     },
     "huis-aan-drie-grachten": {
@@ -12904,6 +12924,16 @@
     "villa-heineken": {
       "updatedAt": "2026-12-21T08:08:52.800Z",
       "version": "9e7a30c88d61c365",
+      "dateSource": "asset-update"
+    },
+    "villa-heineken.lod1": {
+      "updatedAt": "2026-12-21T08:46:47.265Z",
+      "version": "6d394a484b94a480",
+      "dateSource": "asset-update"
+    },
+    "villa-heineken.lod2": {
+      "updatedAt": "2026-12-21T08:46:47.265Z",
+      "version": "f5765a001e2d1ecb",
       "dateSource": "asset-update"
     },
     "vinoly": {

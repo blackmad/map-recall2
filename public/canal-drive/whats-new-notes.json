@@ -3,6 +3,55 @@
   "notes": [
     {
       "date": "2026-12-21",
+      "title": "Curved-bow houseboat roofs, planters, and bollards",
+      "text": "Kept cabin roof overhangs, fore and aft deck planters, and mooring bollards neatly inside the curved hulls of Amsterdam's traced-hull iconic houseboats (including Doris, Najade, Martini, and the Mondrian Houseboat), and recessed the Mondrian Houseboat's cabin windows into real wall reveals.",
+      "where": [4.8774, 52.3996],
+      "images": [
+        {
+          "src": "whats-new/2026-12-21-houseboat-bow-doris-before.jpg",
+          "alt": "Houseboat Doris port bow before fixing roof overhang and deck planter clipping through the curved hull",
+          "caption": "Houseboat Doris (port bow) — Before"
+        },
+        {
+          "src": "whats-new/2026-12-21-houseboat-bow-doris-after.jpg",
+          "alt": "Houseboat Doris port bow with cabin roof overhang, planters, and bollards cleanly inside the curved gunwale",
+          "caption": "Houseboat Doris (port bow) — After"
+        },
+        {
+          "src": "whats-new/2026-12-21-houseboat-bow-najade-before.jpg",
+          "guard": { "target": [0.20, 0.25, 0.42, 0.50] },
+          "alt": "Najade Eco Houseboat port bow before fixing roof overhang and planter clipping",
+          "caption": "Najade Eco Houseboat (port bow) — Before"
+        },
+        {
+          "src": "whats-new/2026-12-21-houseboat-bow-najade-after.jpg",
+          "alt": "Najade Eco Houseboat port bow with cabin roof and deck planters tucked inside the hull",
+          "caption": "Najade Eco Houseboat (port bow) — After"
+        },
+        {
+          "src": "whats-new/2026-12-21-houseboat-bow-martini-before.jpg",
+          "alt": "Martini Houseboat starboard bow before fixing curved-hull clipping",
+          "caption": "Martini Houseboat (starboard bow) — Before"
+        },
+        {
+          "src": "whats-new/2026-12-21-houseboat-bow-martini-after.jpg",
+          "alt": "Martini Houseboat starboard bow with roof eaves, planters, and bollards inside the curved hull",
+          "caption": "Martini Houseboat (starboard bow) — After"
+        },
+        {
+          "src": "whats-new/2026-12-21-houseboat-bow-mondrian-before.jpg",
+          "alt": "Mondrian Houseboat starboard stern before fixing deck planter clipping and flat window panes",
+          "caption": "Mondrian Houseboat (starboard stern) — Before"
+        },
+        {
+          "src": "whats-new/2026-12-21-houseboat-bow-mondrian-after.jpg",
+          "alt": "Mondrian Houseboat starboard stern with planters contained inside the curved hull and recessed window reveals",
+          "caption": "Mondrian Houseboat (starboard stern) — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
       "title": "A10 Sneevlietweg viaduct spans, Muiderpoort embankment, and smooth underpass ends",
       "text": "Restored the missing Henk Sneevlietweg viaduct sibling spans over the A10 Ringweg-West (and the sibling span at Amstelveenseweg), removed the floating grey rail slab beside Wijttenbachstraat at Muiderpoort, and smoothly blended lowered underpass floor ends in Zuidoost so they no longer end in a vertical cliff.",
       "where": [4.8414, 52.3455],
