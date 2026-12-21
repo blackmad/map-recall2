@@ -463,6 +463,7 @@ import {buildNassaubioscoop} from './nassaubioscoop-builder';
 import {buildAdmiraliteitslijnbaan} from './admiraliteitslijnbaan-builder';
 import {buildTheCurve} from './the-curve-builder';
 import {buildHillehuis} from './hillehuis-builder';
+import {buildHugoDeVriesLaboratorium} from './hugo-de-vries-laboratorium-builder';
 import {buildRaadhuisNieuwerAmstel} from './raadhuis-nieuwer-amstel-builder';
 import {buildSoundgarden} from './soundgarden-builder';
 import {buildNieuweWaalseKerk} from './nieuwe-waalse-kerk-builder';
@@ -1690,6 +1691,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='admiraliteitslijnbaan')buildAdmiraliteitslijnbaan(helpers);
     else if(id==='the-curve')buildTheCurve(helpers);
     else if(id==='hillehuis')buildHillehuis(helpers);
+    else if(id==='hugo-de-vries-laboratorium')buildHugoDeVriesLaboratorium(helpers);
     else if(id==='raadhuis-nieuwer-amstel')buildRaadhuisNieuwerAmstel(w,d,helpers);
     else if(id==='soundgarden')buildSoundgarden(w,d,helpers);
     else if(id==='nieuwe-waalse-kerk')buildNieuweWaalseKerk(w,d,helpers);
