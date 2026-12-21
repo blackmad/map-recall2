@@ -1,0 +1,31 @@
+{
+  "id": "nassaubioscoop",
+  "countedBy": "lane landmark-nassaubioscoop-20261220 from Gemeente Amsterdam panoramas recording_2025-07-03_06-23-16_01295, recording_2025-07-03_06-23-16_01293 (2025-07-03), b_20241216_0911_Track01_Sphere_00188 (2024-12-16), and 2017 rectified overview TMX7316010203-000205_pano_0000_000746.",
+  "facades": [
+    {
+      "name": "lijnbaansgracht-front",
+      "bearing": 291,
+      "photo": "artifacts/landmark-briefs/nassaubioscoop/w01-292.alt.jpg",
+      "openings": ["glass"],
+      "rows": [5, 3, 3],
+      "columns": 5,
+      "mixedRows": [
+        {
+          "row": 0,
+          "rowSizes": "mixed",
+          "evidence": "recording_2025-07-03_06-23-16_01295 & recording_2025-07-03_06-23-16_01293",
+          "openings": [
+            {"kind": "end-window", "w": 1.10, "h": 2.00},
+            {"kind": "shop-door", "w": 2.16, "h": 2.58},
+            {"kind": "shop-door", "w": 2.23, "h": 2.58},
+            {"kind": "shop-door", "w": 2.16, "h": 2.58},
+            {"kind": "end-window", "w": 1.10, "h": 2.00}
+          ]
+        }
+      ],
+      "symmetric": false,
+      "gables": 0,
+      "note": "Rows bottom to top on the WNW Lijnbaansgracht front (glazing only): (0) five ground-floor glazed openings — two narrower segmental-arched end windows flanking three wide double glazed doorways under the horseshoe arches; (1) three horseshoe-arch radial fanlight windows above the transoms (y 2.88-4.52 m); (2) three set-back upper terrace windows on the upper residential storey aligned with the three horseshoe arches (y 7.20-9.60 m, inferred). The 12.31 m Neo-Moorish front itself is mirror-symmetric with two low curved end parapet gables (6.00 m), while the full building silhouette projected along bearing 291 deg is asymmetric (symmetric: false, gables: 0) because the 25.4 m deep BAG lot runs obliquely at 21 deg behind the front and rises to the level 10.85 m upper residential roofline."
+    }
+  ]
+}

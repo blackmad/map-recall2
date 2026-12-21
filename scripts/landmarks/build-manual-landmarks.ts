@@ -459,6 +459,7 @@ import {buildEroticMuseum} from './erotic-museum-builder';
 import {buildCondomerie} from './condomerie-builder';
 import {buildDijkmanMuziek} from './dijkman-muziek-builder';
 import {buildRozengracht133} from './rozengracht-133-builder';
+import {buildNassaubioscoop} from './nassaubioscoop-builder';
 import {buildTheCurve} from './the-curve-builder';
 import {buildHillehuis} from './hillehuis-builder';
 import {buildRaadhuisNieuwerAmstel} from './raadhuis-nieuwer-amstel-builder';
@@ -1684,6 +1685,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='condomerie')buildCondomerie(w,d,helpers);
     else if(id==='dijkman-muziek')buildDijkmanMuziek(w,d,helpers);
     else if(id==='rozengracht-133')buildRozengracht133(w,d,helpers);
+    else if(id==='nassaubioscoop')buildNassaubioscoop(w,d,helpers);
     else if(id==='the-curve')buildTheCurve(helpers);
     else if(id==='hillehuis')buildHillehuis(helpers);
     else if(id==='raadhuis-nieuwer-amstel')buildRaadhuisNieuwerAmstel(w,d,helpers);

@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "id": "nassaubioscoop",
+  "pand": "0363100012168624",
+  "brief": "scripts/landmarks/nassaubioscoop-brief.md",
+  "signature": [
+    "f-horseshoe-arches",
+    "f-end-gables-oculi",
+    "f-bluestone-corbels-plinth",
+    "f-arcade-parapet-attic",
+    "f-rooftop-terrace"
+  ],
+  "walls": [
+    {
+      "tag": "w01-292",
+      "bearing": 291,
+      "lengthM": 12.31,
+      "centre": [4.881139, 52.3804665],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-03_06-23-16_01295",
+      "capturedAt": "2025-07-03",
+      "checked": true,
+      "note": "Lijnbaansgracht 31-32 Neo-Moorish cinema front (P.A.J. Scheelbeek, 1913; restored 2021-2025). The 2021 brief crop TMX7316010203-001974_pano_0000_000124 shows wooden renovation scaffolding; the restored brickwork, ochre fanlights, bluestone corbels and glass terrace balustrade are read from the 2025-07-03 panoramas recording_2025-07-03_06-23-16_01295 and recording_2025-07-03_06-23-16_01293 plus b_20241216_0911_Track01_Sphere_00188 (2024-12-16), and overall bay proportions from the 2017 rectified crop TMX7316010203-000205_pano_0000_000746.",
+      "items": [
+        {
+          "id": "f-horseshoe-arches",
+          "kind": "window-shape",
+          "where": "Three giant Neo-Moorish horseshoe arches across bays 2, 3 and 4 (t 2.36-4.52, 5.04-7.27, 7.79-9.95 m; y 2.88-4.52 m) with projecting red-brick voussoir rings, trapezoidal bluestone keystones and golden-ochre wooden radial fanlight tracery (inner lunette arc, middle arc ring, 9 radial mullions)",
+          "approxSizeM": [2.2, 1.65],
+          "plan": "modelled",
+          "how": "True horseshoe cutouts in extruded front brick wall (0.28 m reveal), projecting brick voussoir arch rings, bluestone keystones, ochre timber outer/middle/inner concentric arc rings and 9 radial mullions terminating cleanly on the inner lunette arc over recessed blue-grey glass",
+          "seenIn": "recording_2025-07-03_06-23-16_01295, recording_2025-07-03_06-23-16_01293, b_20241216_0911_Track01_Sphere_00188"
+        },
+        {
+          "id": "f-ground-doors",
+          "kind": "other",
+          "where": "Three wide glazed double doorways beneath the horseshoe arches (bays 2, 3, 4; y 0.08-2.65 m) with golden-ochre wooden frames, pale stone/concrete reveal jambs and grey transom lintel beams (y 2.65-2.88 m); bay 2 was temporarily boarded in 2025 and is modelled with restored glazed double doors matching bays 3 and 4",
+          "approxSizeM": [2.16, 2.65],
+          "plan": "modelled",
+          "how": "Cut-in wall openings (0.28 m deep) with pale stone jambs and transom beam, ochre timber double door frames and recessed glazing",
+          "seenIn": "recording_2025-07-03_06-23-16_01295, recording_2025-07-03_06-23-16_01293"
+        },
+        {
+          "id": "f-bluestone-corbels-plinth",
+          "kind": "relief",
+          "where": "Dark bluestone (hardsteen) plinth across the full 12.31 m front (y 0-1.38 m on piers, 0-1.05 m under end windows) with carved Greek-key/meander relief frieze bands (y 1.12-1.36 m) and six sculpted bluestone corbel brackets supporting the horseshoe arch springings (y 2.42-2.94 m)",
+          "approxSizeM": [12.31, 1.38],
+          "plan": "modelled",
+          "how": "Projecting bluestone plinth slabs, stepped meander relief bars on each pier, bevelled end-window sills and multi-tiered curved bluestone corbel brackets at all six arch springings",
+          "seenIn": "recording_2025-07-03_06-23-16_01295, b_20241216_0911_Track01_Sphere_00188"
+        },
+        {
+          "id": "f-end-gables-oculi",
+          "kind": "window-shape",
+          "where": "Symmetrical end bays 1 and 5 (t 0-1.88 and 10.43-12.31 m): segmental-arched display windows (y 1.05-3.05 m) with bluestone springer blocks, recessed segmental blind arches with bluestone keystones and stepped brick corbel brackets (y 3.45-4.55 m), oval oculi (y 4.80 m) and curved semicircular parapet gables (y 5.10-5.95 m) with dark coping",
+          "approxSizeM": [1.88, 5.95],
+          "plan": "modelled",
+          "how": "Cut-in segmental windows with ochre timber frames and recessed glass, bluestone springers, projecting blind arch hood and stepped 4-course brick corbel brackets, cut-in oval oculus holes with dark backs, curved brick gables with dark coping",
+          "seenIn": "recording_2025-07-03_06-23-16_01295, recording_2025-07-03_06-23-16_01293, TMX7316010203-000205_pano_0000_000746"
+        },
+        {
+          "id": "f-arcade-parapet-attic",
+          "kind": "relief",
+          "where": "Upper cornice and parapet zone (y 4.45-6.40 m): stepped 4-course brick corbel pilasters between bays, brick dentil courses, projecting dark-grey cornice, cream-white blind arcade parapets (6 arched dark niches per wing over bays 2 and 4), and raised central attic over bay 3 with dark-framed horizontal recessed frieze panel and stepped cap",
+          "approxSizeM": [8.55, 1.95],
+          "plan": "modelled",
+          "how": "Stepped brick corbel pilasters, individual brick dentil blocks, projecting dark cornice, white parapet bands with 6 cut-in arched dark niches per wing, and raised central attic with dark frame, white side panels, dark central vent and stepped cap",
+          "seenIn": "recording_2025-07-03_06-23-16_01295, recording_2025-07-03_06-23-16_01293, TMX7316010203-000205_pano_0000_000746"
+        },
+        {
+          "id": "f-rooftop-terrace",
+          "kind": "balcony-ironwork",
+          "where": "Modern frameless glass roof-terrace balustrade (y 6.02-7.12 m, set back 0.35 m behind historic parapet) with slender dark posts and central wrought-iron finial ornament above bay 3",
+          "approxSizeM": [8.6, 1.1],
+          "plan": "modelled",
+          "how": "Glass balustrade panels between bronze posts behind the historic parapet, plus central dark ironwork decorative finial",
+          "seenIn": "recording_2025-07-03_06-23-16_01293, recording_2025-07-03_06-23-16_01295"
+        }
+      ]
+    },
+    {
+      "tag": "w02-upper-west-terrace",
+      "bearing": 291,
+      "lengthM": 11.4,
+      "centre": [4.88118, 52.38048],
+      "evidence": "inferred",
+      "checked": true,
+      "note": "Upper set-back residential facade (y 6.0-10.85 m, set back 2.6 m behind historic front parapet; height from 3DBAG RoofSurface #19 at 10.85 m, partially visible above the parapet in 2017 overview TMX7316010203-000205_pano_0000_000746). Modelled with 3 cut-in white-framed terrace windows/doors and flat bitumen roof with skylight lanterns.",
+      "items": [
+        {
+          "id": "u-terrace-windows",
+          "kind": "window-shape",
+          "where": "Three cut-in white-framed terrace windows/doors along the set-back upper west wall aligned with the three horseshoe arches (y 7.20-9.60 m)",
+          "approxSizeM": [1.6, 2.6],
+          "plan": "modelled",
+          "how": "cutWall openings (0.20 m deep) with white timber frames, mullions, stone sills and recessed glass",
+          "seenIn": "inferred (3DBAG 10.85 m roof height + 2017 overview)"
+        }
+      ]
+    },
+    {
+      "tag": "w03-rear-courtyard-east",
+      "bearing": 77,
+      "lengthM": 10.07,
+      "centre": [4.88140, 52.38050],
+      "evidence": "inferred",
+      "checked": true,
+      "note": "Set-back upper east rear wall of main 10.85 m volume (y 3.55-10.85 m, overlooking the 3.55 m rear courtyard wing). No panorama reaches the interior block courtyard; modelled with 2 storeys of 4 cut-in white-framed Dutch residential windows.",
+      "items": [
+        {
+          "id": "r-east-windows",
+          "kind": "window-shape",
+          "where": "Two storeys x four cut-in white-framed rear residential windows (y 4.55-6.45 and 7.45-9.35 m)",
+          "approxSizeM": [1.35, 1.9],
+          "plan": "modelled",
+          "how": "cutWall openings (0.18 m deep) with white frames, mullions, sills and recessed glass",
+          "seenIn": "inferred (interior courtyard, no panorama)"
+        }
+      ]
+    },
+    {
+      "tag": "w04-courtyard-nnw",
+      "bearing": 347,
+      "lengthM": 3.97,
+      "centre": [4.88140, 52.38055],
+      "evidence": "inferred",
+      "checked": true,
+      "note": "Short 3.97 m exposed NNW edge of the 3.55 m rear courtyard wing (Edge 0, east of neighbour BAG 0363100012168620). No panorama reaches the interior courtyard; modelled with 2 cut-in white-framed courtyard windows.",
+      "items": [
+        {
+          "id": "r-nnw-windows",
+          "kind": "window-shape",
+          "where": "Two cut-in white-framed courtyard windows on Edge 0 (y 1.05-2.65 m)",
+          "approxSizeM": [1.05, 1.6],
+          "plan": "modelled",
+          "how": "cutWall openings (0.18 m deep) with white frames, sills and recessed glass",
+          "seenIn": "inferred (interior courtyard, no panorama)"
+        }
+      ]
+    }
+  ],
+  "partyWalls": {
+    "note": "Edge 1 (NNW 347 deg, 14.46 m) abuts BAG 0363100012168620 (h=11.94 m); Edge 3 (SSE 167 deg, 25.43 m) abuts BAG 0363100012168623 (h=15.15 m); Edge 4 (ENE 77 deg, 10.07 m, y=0-3.55 m) abuts BAG 0363100012172961 (h=2.97 m) and BAG 0363100012172711 (h=13.62 m). Verified against building-tiles/14/8414/5383.geojson.gz."
+  },
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas (2025-07-03, 2024-12-16, 2021-01-22, 2017)",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "BAG via api.data.amsterdam.nl",
+      "url": "https://api.data.amsterdam.nl/v1/bag/panden/?identificatie=0363100012168624",
+      "licence": "CC0"
+    },
+    {
+      "name": "3DBAG LoD2.2",
+      "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012168624",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "Dutch Wikipedia: Nassaubioscoop",
+      "url": "https://nl.wikipedia.org/wiki/Nassaubioscoop",
+      "licence": "CC BY-SA 4.0"
+    }
+  ]
+}
