@@ -7,6 +7,8 @@
 //
 // `--roads` builds with the roads-v1 survey (the game's `?roads=bgt`).
 // `--no-way-openings` builds without the water opened under OSM bridge ways (wayDecks.ts WAY_OPENING_REACH_M): the before.
+// `--dry-way-decks` builds with bridgeGaps step 3 on (groundStore dryWayDecks, the game's `?dryWayDecks=1`);
+// `--no-dry-under` with it keeps the old roadBelow gate (groundStore dryDeckUnder: false, the before of lane viaduct-layers).
 //
 // `--bgt` also writes `<out>-bgt.png`: the BGT wegdeel polygons of the same
 // view (ground truth; tiles from fetch-bgt.ts under BGT_DIR or the source-data archive).
@@ -27,7 +29,7 @@ const COLOURS: Record<GroundLayer, [number, number, number]> = {
   // Park surfaces (parks-v1), a shade apart from the OSM park fill so a review can tell survey from fill.
   lawn: [110, 150, 80], bed: [130, 110, 80], shrub: [70, 110, 60], bark: [110, 80, 60], sand: [210, 195, 150], parkGravel: [180, 170, 140], parkPath: [120, 120, 120], pond: [60, 95, 100], hedge: [50, 90, 45], furniture: [80, 80, 80],
 } as Record<GroundLayer, [number, number, number]>;
-function png(width: number, height: number, rgb: Uint8Array): Buffer {
+export function png(width: number, height: number, rgb: Uint8Array): Buffer {
   const crcTable = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
   const crc = (b: Buffer) => { let c = 0xffffffff; for (const x of b) c = crcTable[(c ^ x) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
   const chunk = (type: string, data: Buffer) => { const len = Buffer.alloc(4); len.writeUInt32BE(data.length); const td = Buffer.concat([Buffer.from(type), data]); const c = Buffer.alloc(4); c.writeUInt32BE(crc(td)); return Buffer.concat([len, td, c]); };
@@ -62,14 +64,11 @@ export function rasterTopDown(cells: readonly BuiltCell[], x0: number, y0: numbe
   return out;
 }
 
-async function main(): Promise<void> {
-  const args = process.argv.slice(2).filter(a => !a.startsWith('--'));
-  const lod = process.argv.includes('--lod=1') ? 1 : 0;
-  const [lng, lat] = [Number(args[0]), Number(args[1])], half = Number(args[2] ?? 120), res = Number(args[3] ?? 0.25);
-  const outPath = args[4] ?? `artifacts/own-ground-roads/topdown-${lng}-${lat}.png`;
-  const ROOT = 'public/data/extracts/amsterdam';
-  const store = new GroundStore(async path => { const b = readFileSync(join(ROOT, path)); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); }, { ...(process.argv.includes('--roads') ? { roads: true } : {}), ...(process.argv.includes('--no-way-openings') ? { wayOpenings: false } : {}), ...(process.argv.includes('--r5c1-off') ? { bridgeCarry: false, redDedupe: false } : {}) });
-  await store.init();
+/**
+ * Build the cells around a view and rasterise them top-down (the review tool's in-process path; main() below
+ * is the same thing as a CLI). Returns the raster and its pixel size.
+ */
+export async function renderView(store: GroundStore, lng: number, lat: number, half: number, res: number, lod: 0 | 1 = 0): Promise<{ rgb: Uint8Array; w: number; h: number; keys: string[]; x: number; y: number }> {
   const [x, y] = toLocal(lng, lat);
   // Every cell whose ways can reach the view (a way lives in the cell of its midpoint).
   const keys = new Set<string>();
@@ -78,9 +77,21 @@ async function main(): Promise<void> {
   // A way reaching into the view may belong to a cell whose rectangle does not: take the centre cell's neighbours too.
   for (const k of GroundStore.neighbours(store.cellAt(x, y))) keys.add(k);
   const cells: BuiltCell[] = [];
-  for (const k of keys) if (store.covers(k)) cells.push(buildCell(await store.cellInput(k, lod as 0 | 1)));
+  for (const k of keys) if (store.covers(k)) cells.push(buildCell(await store.cellInput(k, lod)));
   const w = Math.round(2 * half / res), h = w;
   const rgb = rasterTopDown(cells, x - half, y - half, w, h, res);
+  return { rgb, w, h, keys: [...keys], x, y };
+}
+
+async function main(): Promise<void> {
+  const args = process.argv.slice(2).filter(a => !a.startsWith('--'));
+  const lod = process.argv.includes('--lod=1') ? 1 : 0;
+  const [lng, lat] = [Number(args[0]), Number(args[1])], half = Number(args[2] ?? 120), res = Number(args[3] ?? 0.25);
+  const outPath = args[4] ?? `artifacts/own-ground-roads/topdown-${lng}-${lat}.png`;
+  const ROOT = 'public/data/extracts/amsterdam';
+  const store = new GroundStore(async path => { const b = readFileSync(join(ROOT, path)); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); }, { ...(process.argv.includes('--roads') ? { roads: true } : {}), ...(process.argv.includes('--no-way-openings') ? { wayOpenings: false } : {}), ...(process.argv.includes('--r5c1-off') ? { bridgeCarry: false, redDedupe: false } : {}), ...(process.argv.includes('--dry-way-decks') ? { dryWayDecks: true } : {}), ...(process.argv.includes('--no-dry-under') ? { dryDeckUnder: false } : {}) });
+  await store.init();
+  const { rgb, w, h, keys, x, y } = await renderView(store, lng, lat, half, res, lod as 0 | 1);
   mkdirSync(dirname(outPath), { recursive: true });
   writeFileSync(outPath, png(w, h, rgb));
   if (process.argv.includes('--bgt')) {
@@ -109,7 +120,7 @@ async function main(): Promise<void> {
     }
     writeFileSync(outPath.replace(/\.png$/, '-bgt.png'), png(w, h, truth));
   }
-  console.log(JSON.stringify({ out: outPath, cells: [...keys], px: [w, h], res }));
+  console.log(JSON.stringify({ out: outPath, cells: keys, px: [w, h], res }));
 }
 
 if (process.argv[1]?.endsWith('render-topdown.ts')) main().catch(e => { console.error(e); process.exit(1); });
