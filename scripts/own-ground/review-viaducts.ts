@@ -27,11 +27,14 @@ interface Profile { key: string; label: string; from: [number, number]; to: [num
 interface Spot { key: string; name: string; lng: number; lat: number; half: number; note: string; profiles: Profile[] }
 const SPOTS: Spot[] = [
   { key: 'hsw', name: 'A10 × Henk Sneevlietweg', lng: 4.8409, lat: 52.3456, half: 150,
-    note: 'The screenshot crossing. HSW ways are bridge=yes layer=1 spanning the at-grade A10 (no bridge tag). Default: no deck, the road drapes into the DTM sag (~4 m dive, profile hsw). Fix: ways 200183552/32011079 gain dry decks.',
+    note: 'The screenshot crossing. On origin/main (f375e1153e) the HSW ways already draw by default through the reviewed crossing register (decksOverFloors: the record henk-sneevlietweg-a10-junction has side-street spans over a lowered floor, so all sibling decks draw) — variants A/B/C should all show the deck and the lifted profile. This lane must not regress it.',
     profiles: [
       { key: 'hsw', label: 'Henk Sneevlietweg E–W over the A10', from: [4.84058, 52.34558], to: [4.84142, 52.34557] },
       { key: 'a10', label: 'A10 N–S through the crossing', from: [4.84090, 52.3442], to: [4.84090, 52.3470] },
     ] },
+  { key: 'weesp', name: 'Mariahoeveweg over the motorway (Weesp)', lng: 5.04696, lat: 52.32865, half: 120,
+    note: 'Clean under-pass case outside the register: way 1161226565 is bridge=yes layer=1 over the at-grade motorway (no bridge tag). Old gate (B) refuses it — the motorway ground carriage lies under the way; the relaxation (C) decks it. Pinned in viaductUnderPass.test.ts.',
+    profiles: [{ key: 'maria', label: 'Mariahoeveweg along way 1161226565 over the motorway', from: [5.046235, 52.328279], to: [5.04763, 52.32902] }] },
   { key: 'busstation', name: 'Vertrekpassage bus station (Centraal IJzijde)', lng: 4.9005, lat: 52.3785, half: 110,
     note: 'TODO #178 review spot. Bus decks bridge=yes L1/L2 over the station; the original slivers/hairlines case. Watch for thin deck pieces and decks over ground roads that run along beneath.',
     profiles: [{ key: 'station', label: 'N–S through the bus station', from: [4.9005, 52.3772], to: [4.9005, 52.3798] }] },
