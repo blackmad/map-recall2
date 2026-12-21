@@ -581,6 +581,7 @@
     "check:rider-level": "node --import tsx scripts/own-ground/rider-level-rides.ts",
     "check:ground-spots": "node --import tsx scripts/own-ground/check-ground-spots.ts",
     "check:viaducts": "node --import tsx scripts/own-ground/check-viaducts.ts",
+    "check:undecked-bridges": "node --import tsx scripts/own-ground/check-undecked-bridges.ts",
     "check:feedback-ground": "node --import tsx scripts/own-ground/check-ground-spots.ts --feedback-only",
     "ground:viaducts": "node --import tsx scripts/own-ground/viaduct-census.ts",
     "ground:audit": "node --import tsx scripts/own-ground/audit-ground.ts",
