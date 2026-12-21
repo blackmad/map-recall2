@@ -7,11 +7,14 @@
 //   node --import tsx scripts/own-ground/review-viaducts.ts [--spots=hsw,busstation] [--variants=a,b,c]
 //        [--res=0.5] [--out=artifacts/viaduct-review]
 //
+// Variants run as separate processes in parallel (one --variants=X each); each writes a partial JSON and
+// the last to finish composes index.html once every requested variant has its partial.
+//
 // Variants: a = current build (dryWayDecks off), b = ?dryWayDecks=1 with the old roadBelow gate
 // (dryDeckUnder: false), c = ?dryWayDecks=1 with the under-pass relaxation (groundStore dryDeckUnder,
 // default on). All build with roads: true (the game's roads-v1 default; the dry-deck gate needs it).
 // Open <out>/index.html in a browser when done.
-import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync, existsSync, rmSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { GroundStore, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
@@ -29,7 +32,7 @@ const SPOTS: Spot[] = [
       { key: 'hsw', label: 'Henk Sneevlietweg E–W over the A10', from: [4.84058, 52.34558], to: [4.84142, 52.34557] },
       { key: 'a10', label: 'A10 N–S through the crossing', from: [4.84090, 52.3442], to: [4.84090, 52.3470] },
     ] },
-  { key: 'busstation', name: 'Vertrekpassage bus station (Centraal IJzijde)', lng: 4.9005, lat: 52.3785, half: 150,
+  { key: 'busstation', name: 'Vertrekpassage bus station (Centraal IJzijde)', lng: 4.9005, lat: 52.3785, half: 110,
     note: 'TODO #178 review spot. Bus decks bridge=yes L1/L2 over the station; the original slivers/hairlines case. Watch for thin deck pieces and decks over ground roads that run along beneath.',
     profiles: [{ key: 'station', label: 'N–S through the bus station', from: [4.9005, 52.3772], to: [4.9005, 52.3798] }] },
   { key: 'ijtunnel', name: 'IJtunnel north — Nieuwe Leeuwarderweg 1221605945', lng: 4.9319, lat: 52.4014, half: 150,
@@ -92,13 +95,17 @@ ${ticks}${line('g', '#9a9aa2')}${line('h', '#5aa9e6')}
 }
 
 async function main(): Promise<void> {
-  const results: { spot: Spot; variant: (typeof VARIANTS)[number]; img: string; charts: string[] }[] = [];
+  // A fresh store per spot-variant: prepared cells accumulate in a store (the game streams and releases
+  // them; this tool does not), and the dense spots (Centraal) would otherwise grind under GC pressure.
+  // Workers for different variants run as separate processes (--variants=a etc.); each writes a partial
+  // and the last one to finish composes the gallery once every requested variant has one.
+  for (const v of variants) { try { rmSync(join(outDir, `partial-${v.key}.json`)); } catch {} }
   for (const v of variants) {
-    console.log(`variant ${v.key}: init store…`);
-    const store = new GroundStore(readExtract, { ...v.options });
-    await store.init();
+    const results: { spot: Spot; variant: (typeof VARIANTS)[number]; img: string; charts: string[] }[] = [];
     for (const s of spots) {
       const t0 = Date.now();
+      const store = new GroundStore(readExtract, { ...v.options });
+      await store.init();
       const { rgb, w, h } = await renderView(store, s.lng, s.lat, s.half, res);
       const img = `${s.key}-${v.key}.png`;
       writeFileSync(join(outDir, img), png(w, h, rgb));
@@ -107,13 +114,29 @@ async function main(): Promise<void> {
         return chartSvg(p.label, len, pts);
       });
       results.push({ spot: s, variant: v, img, charts });
-      console.log(`  ${s.key}-${v.key} rendered + ${charts.length} profile(s) (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
+      console.log(`${s.key}-${v.key} rendered + ${charts.length} profile(s) (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
+    }
+    writeFileSync(join(outDir, `partial-${v.key}.json`), JSON.stringify(results.map(r => ({ spot: r.spot.key, variant: r.variant.key, img: r.img, charts: r.charts }))));
+  }
+
+  // Compose the gallery once every requested variant has its partial (parallel workers: the last one wins).
+  if (!variants.every(v => existsSync(join(outDir, `partial-${v.key}.json`)))) {
+    console.log('partial written; gallery composes when all requested variants have one');
+    return;
+  }
+  const all: { spot: Spot; variant: (typeof VARIANTS)[number]; img: string; charts: string[] }[] = [];
+  for (const v of variants) {
+    const partial = JSON.parse(readFileSync(join(outDir, `partial-${v.key}.json`), 'utf8')) as { spot: string; variant: string; img: string; charts: string[] }[];
+    for (const r of partial) {
+      const spot = SPOTS.find(s => s.key === r.spot)!, variant = VARIANTS.find(q => q.key === r.variant)!;
+      all.push({ spot, variant, img: r.img, charts: r.charts });
     }
   }
 
   const rows = spots.map(s => {
     const cells = variants.map(v => {
-      const r = results.find(q => q.spot.key === s.key && q.variant.key === v.key)!;
+      const r = all.find(q => q.spot.key === s.key && q.variant.key === v.key);
+      if (!r) return '';
       return `<figure><img src="${r.img}" alt="${s.name} ${v.key}"><figcaption>${v.label}</figcaption>${r.charts.join('')}</figure>`;
     }).join('\n');
     return `<section><h2>${s.name} <span class="coord">${s.lng}, ${s.lat}</span></h2><p class="note">${s.note}</p><div class="row">${cells}</div></section>`;
