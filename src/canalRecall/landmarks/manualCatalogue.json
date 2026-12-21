@@ -2850,7 +2850,7 @@
       "source": "Current PDOK BAG individual building contours with named street frontage orientation; precise native metre geometry preserves courtyards and neighbors."
     },
     "galleryView": {
-      "theta": 0.0,
+      "theta": 0,
       "phi": 1.25
     },
     "partyWallBearings": [
@@ -298522,6 +298522,191 @@
           [
             4.9067753,
             52.3530642
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "westereindflat",
+    "name": "Westereindflat",
+    "modelUrl": "./models/westereindflat.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012141846"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.83801397,
+        52.38395206
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 74.1,
+      "widthMetres": 15.7
+    },
+    "surveyed": {
+      "anchor": [
+        4.83801397,
+        52.38395206
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG pand 0363100012141846 (CC0) and 3DBAG LoD2.2 shell heights (CC BY 4.0; Harry Koningsbergerstraat, Slotermeer, Westereindflat by Jan Rietveld and P.R. Bloemsma, 1956-1958, Rijksmonument 530911, Top 100 Nederlandse monumenten 1940-1958) in native east/south metres above 3DBAG ground -1.39 m NAP (scripts/landmarks/westereindflat-footprints.json). West, north, and south facades read from Gemeente Amsterdam panoramas (CC BY 4.0): recording_2025-10-02_08-33-49_00668 (w02-269 W central), recording_2025-10-02_08-33-49_00662 (w04-269 W south), recording_2025-10-02_08-33-49_00672 (w05-269 W north & glazed stair bay), recording_2025-10-02_08-33-49_00655 & TMX7316010203-002509_pano_0004_002093 (w06-179 S end), recording_2025-07-17_07-46-50_00271 (w07-359 N end). East walls (w01-89, w03-89, w08-89) have no panorama within 35 m and are marked inferred in scripts/landmarks/westereindflat-inventory.json, guided by distant leaf-off panorama TMX7316010203-002491_pano_0003_001098 (2022-03-29) and Rijksmonument 530911 description."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 32.3,
+    "bagYear": 1958,
+    "galleryView": {
+      "theta": 5.13,
+      "phi": 1.15
+    },
+    "partyWallBearings": [],
+    "partyWallNote": "Free-standing 10-storey modernist residential slab on BAG pand 0363100012141846 (Harry Koningsbergerstraat, Slotermeer, Rijksmonument 530911): zero abutting party walls (3DBAG b3_opp_scheidingsmuur = 0 m²). All perimeter walls face Harry Koningsbergerstraat (W), the north green strip (N), the south garden strip (S), or the east park/canal (E).",
+    "materialOverrides": {
+      "white": "#e8ebe8",
+      "sandstone": "#e8ebe8",
+      "concrete": "#6c7b85",
+      "frame": "#635d53",
+      "glass": "#7c95a6",
+      "glassShop": "#7c95a6",
+      "blue": "#506c82",
+      "stone": "#c8cdcb",
+      "ochre": "#8c7252",
+      "slate": "#565a5e",
+      "dark": "#383e44",
+      "red": "#a8342c"
+    },
+    "attribution": {
+      "title": "Westereindflat, Harry Koningsbergerstraat (1956-1958, Jan Rietveld & P.R. Bloemsma, Rijksmonument 530911)",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-10-02_08-33-49_00668/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour bespoke geometry on the exact BAG polygon of pand 0363100012141846 (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): 10-storey white modernist residential slab on a stepped blue-grey concrete plinth, vertical stacks of recessed loggias with projecting semicircular concrete balconies and curved bar railings, multi-pane 4x2 and 1x2 cut-in windows with bronze-grey frames and under-window ventilation louver boxes, full-height glazed west stairwell bay, cantilevered flat white entrance canopy over recessed lobby, open ground-floor pedestrian underpass on concrete pilotis, wood-and-blue ground-floor daycare frontage, projecting east stairwell/elevator tower rising above the flat roof parapet, and rooftop ventilation stacks. Read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.83794863,
+            52.3839453
+          ],
+          [
+            4.83795005,
+            52.38391201
+          ],
+          [
+            4.83795016,
+            52.38390936
+          ],
+          [
+            4.83795154,
+            52.38387629
+          ],
+          [
+            4.83795217,
+            52.38386316
+          ],
+          [
+            4.83795677,
+            52.38376848
+          ],
+          [
+            4.83795864,
+            52.38372983
+          ],
+          [
+            4.83795899,
+            52.38372274
+          ],
+          [
+            4.83800765,
+            52.38372358
+          ],
+          [
+            4.8380075,
+            52.38372664
+          ],
+          [
+            4.83807021,
+            52.38372774
+          ],
+          [
+            4.83807035,
+            52.38372467
+          ],
+          [
+            4.83811863,
+            52.38372553
+          ],
+          [
+            4.83811828,
+            52.38373299
+          ],
+          [
+            4.83811069,
+            52.38387921
+          ],
+          [
+            4.83810896,
+            52.38391254
+          ],
+          [
+            4.83810882,
+            52.38391524
+          ],
+          [
+            4.83810711,
+            52.38394839
+          ],
+          [
+            4.83813705,
+            52.38394896
+          ],
+          [
+            4.83813323,
+            52.38402263
+          ],
+          [
+            4.83810387,
+            52.38402206
+          ],
+          [
+            4.83808663,
+            52.38438961
+          ],
+          [
+            4.837927,
+            52.38438658
+          ],
+          [
+            4.83793272,
+            52.38427016
+          ],
+          [
+            4.83790281,
+            52.38426961
+          ],
+          [
+            4.8379042,
+            52.3842415
+          ],
+          [
+            4.8379341,
+            52.38424205
+          ],
+          [
+            4.83794336,
+            52.38405302
+          ],
+          [
+            4.83794499,
+            52.38401987
+          ],
+          [
+            4.83794863,
+            52.3839453
           ]
         ]
       ]

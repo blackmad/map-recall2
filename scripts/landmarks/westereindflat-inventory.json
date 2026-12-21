@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "id": "westereindflat",
+  "pand": "0363100012141846",
+  "brief": "scripts/landmarks/westereindflat-brief.md",
+  "signature": [
+    "semicircular-balcony-stacks",
+    "stepped-blue-grey-plinth",
+    "west-glazed-stair-bay",
+    "cantilevered-entrance-canopy",
+    "open-piloti-underpass",
+    "east-stairwell-tower"
+  ],
+  "walls": [
+    {
+      "tag": "w01-89",
+      "bearing": 89,
+      "lengthM": 41,
+      "centre": [4.8380955, 52.384206],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "No panorama within 35 m (park/trees to east). Distant leaf-off panorama TMX7316010203-002491_pano_0003_001098 (2022-03-29) and Rijksmonument 530911 confirm matching white upper concrete facade over blue-grey plinth with regular window rows and recessed semicircular balcony stacks.",
+      "items": [
+        {
+          "id": "east-north-balcony-stacks",
+          "kind": "balcony-ironwork",
+          "where": "5 vertical columns across upper 9 storeys of east-north facade",
+          "approxSizeM": [1.8, 26.0],
+          "plan": "modelled",
+          "how": "buildResidentialZone + addSemicircularBalcony on edge 9",
+          "seenIn": "TMX7316010203-002491_pano_0003_001098 (2022-03-29, distant leaf-off) + Rijksmonument 530911"
+        },
+        {
+          "id": "east-north-windows",
+          "kind": "window-shape",
+          "where": "9 storeys of cut-in 4x2 and 1x2 multi-pane windows above blue-grey plinth",
+          "approxSizeM": [40.9, 26.2],
+          "plan": "modelled",
+          "how": "holedWall cut-in openings with bronze-grey reveals and mullions",
+          "seenIn": "TMX7316010203-002491_pano_0003_001098 (2022-03-29, distant leaf-off)"
+        }
+      ]
+    },
+    {
+      "tag": "w02-269",
+      "bearing": 269,
+      "lengthM": 33.1,
+      "centre": [4.8379415, 52.3840935],
+      "evidence": "photo",
+      "panoId": "recording_2025-10-02_08-33-49_00668",
+      "capturedAt": "2025-10-02",
+      "checked": true,
+      "items": [
+        {
+          "id": "semicircular-balcony-stacks",
+          "kind": "balcony-ironwork",
+          "where": "4 vertical columns across upper storeys of central west facade",
+          "approxSizeM": [1.8, 26.0],
+          "plan": "modelled",
+          "how": "addSemicircularBalcony: recessed loggia + semicircular concrete slab + curved vertical-bar railing (solid blue-grey parapet on lowest storey) + steel-blue balcony door",
+          "seenIn": "recording_2025-10-02_08-33-49_00668"
+        },
+        {
+          "id": "stepped-blue-grey-plinth",
+          "kind": "other",
+          "where": "ground level stepping from 1 storey (3.1 m, north half) to 2 storeys (5.95 m, south half)",
+          "approxSizeM": [33.1, 6.0],
+          "plan": "modelled",
+          "how": "split wall at t=16.55 m with concrete plinth, two vertical 1x2 windows, and wide horizontal lobby glazing",
+          "seenIn": "recording_2025-10-02_08-33-49_00668"
+        },
+        {
+          "id": "cantilevered-entrance-canopy",
+          "kind": "canopy",
+          "where": "lower right of central west facade over recessed entrance lobby and lobby glazing",
+          "approxSizeM": [10.1, 0.42],
+          "plan": "modelled",
+          "how": "projecting flat white concrete slab (2.35 m deep) over recessed lobby with steps and red accent stripe",
+          "seenIn": "recording_2025-10-02_08-33-49_00668"
+        },
+        {
+          "id": "w02-vent-boxes",
+          "kind": "other",
+          "where": "directly beneath the right-hand corner of every wide 4x2 window",
+          "approxSizeM": [0.42, 0.42],
+          "plan": "modelled",
+          "how": "protruding stone ventilation louver boxes under every wide window",
+          "seenIn": "recording_2025-10-02_08-33-49_00668"
+        }
+      ]
+    },
+    {
+      "tag": "w03-89",
+      "bearing": 89,
+      "lengthM": 24.7,
+      "centre": [4.838113, 52.383837],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "No panorama within 35 m. Modeled from the visible west/north architectural system and aligned with the through-building ground-floor pedestrian underpass.",
+      "items": [
+        {
+          "id": "east-south-balcony-stacks",
+          "kind": "balcony-ironwork",
+          "where": "3 vertical columns across upper 8 storeys above 2-storey plinth and open underpass exit",
+          "approxSizeM": [24.8, 23.4],
+          "plan": "modelled",
+          "how": "buildResidentialZone + addSemicircularBalcony on edge 5 with open underpass portal",
+          "seenIn": "inferred from recording_2025-10-02_08-33-49_00662 + Rijksmonument 530911"
+        }
+      ]
+    },
+    {
+      "tag": "w04-269",
+      "bearing": 269,
+      "lengthM": 24.7,
+      "centre": [4.837954, 52.383834],
+      "evidence": "photo",
+      "panoId": "recording_2025-10-02_08-33-49_00662",
+      "capturedAt": "2025-10-02",
+      "checked": true,
+      "items": [
+        {
+          "id": "open-piloti-underpass",
+          "kind": "colonnade",
+          "where": "ground floor north end of south-west facade",
+          "approxSizeM": [7.2, 4.15],
+          "plan": "modelled",
+          "how": "open through-building cut-out in holedWall with concrete ceiling, side walls, and square concrete piloti columns",
+          "seenIn": "recording_2025-10-02_08-33-49_00662"
+        },
+        {
+          "id": "daycare-shopfront",
+          "kind": "window-shape",
+          "where": "ground floor right of underpass across south-west facade",
+          "approxSizeM": [15.8, 3.75],
+          "plan": "modelled",
+          "how": "4 cut-in timber-framed storefront bays with bright blue horizontal spandrel band and slim white entrance canopy",
+          "seenIn": "recording_2025-10-02_08-33-49_00662"
+        },
+        {
+          "id": "w04-balcony-stacks",
+          "kind": "balcony-ironwork",
+          "where": "2 vertical balcony columns plus south double-bay 4x2 window stacks across upper 8 storeys",
+          "approxSizeM": [24.7, 23.4],
+          "plan": "modelled",
+          "how": "buildResidentialZone + addSemicircularBalcony on south section of edge 15",
+          "seenIn": "recording_2025-10-02_08-33-49_00662"
+        }
+      ]
+    },
+    {
+      "tag": "w05-269",
+      "bearing": 269,
+      "lengthM": 13,
+      "centre": [4.83793, 52.3843285],
+      "evidence": "photo",
+      "panoId": "recording_2025-10-02_08-33-49_00672",
+      "capturedAt": "2025-10-02",
+      "checked": true,
+      "items": [
+        {
+          "id": "west-glazed-stair-bay",
+          "kind": "window-shape",
+          "where": "projecting 3.13 m x 2.04 m bay at south end of north-west wing",
+          "approxSizeM": [3.13, 29.3],
+          "plan": "modelled",
+          "how": "full-height 3-column curtain-wall glazing on edges 12-14 above blue-grey ground-floor door vestibule",
+          "seenIn": "recording_2025-10-02_08-33-49_00672"
+        },
+        {
+          "id": "w05-north-bays",
+          "kind": "window-shape",
+          "where": "9 white storeys of [1x2 + 4x2 + 4x2 + 1x2 + semicircular balcony] over 1-storey blue-grey plinth",
+          "approxSizeM": [13.0, 29.3],
+          "plan": "modelled",
+          "how": "buildResidentialZone + addSemicircularBalcony on edge 11 with blue service door in plinth",
+          "seenIn": "recording_2025-10-02_08-33-49_00672"
+        }
+      ]
+    },
+    {
+      "tag": "w06-179",
+      "bearing": 179,
+      "lengthM": 10.9,
+      "centre": [4.838039, 52.3837245],
+      "evidence": "photo",
+      "panoId": "recording_2025-10-02_08-33-49_00655",
+      "capturedAt": "2025-10-02",
+      "checked": true,
+      "note": "2025 summer crop occluded by trees; leaf-off April 2022 panorama TMX7316010203-002509_pano_0004_002093 confirms end-wall fenestration matching the north end wall.",
+      "items": [
+        {
+          "id": "south-end-balcony-and-windows",
+          "kind": "balcony-ironwork",
+          "where": "central recessed semicircular balcony stack flanked by wide 3x2 windows across upper 8 storeys",
+          "approxSizeM": [10.9, 29.3],
+          "plan": "modelled",
+          "how": "buildResidentialZone + addSemicircularBalcony across edges 0-4 above 2-storey blue-grey plinth",
+          "seenIn": "TMX7316010203-002509_pano_0004_002093 (2022-04-12)"
+        }
+      ]
+    },
+    {
+      "tag": "w07-359",
+      "bearing": 359,
+      "lengthM": 10.9,
+      "centre": [4.838007, 52.3843885],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-17_07-46-50_00271",
+      "capturedAt": "2025-07-17",
+      "checked": true,
+      "items": [
+        {
+          "id": "north-end-balcony-and-windows",
+          "kind": "balcony-ironwork",
+          "where": "central recessed semicircular balcony stack flanked by wide 3x2 windows and 1x2 window across 9 storeys + roof stacks",
+          "approxSizeM": [10.9, 29.5],
+          "plan": "modelled",
+          "how": "buildResidentialZone + addSemicircularBalcony on edge 10 with dark roof coping and rooftop vent stacks",
+          "seenIn": "recording_2025-07-17_07-46-50_00271"
+        }
+      ]
+    },
+    {
+      "tag": "w08-89",
+      "bearing": 89,
+      "lengthM": 8.2,
+      "centre": [4.838135, 52.383986],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "No panorama within 35 m. Projecting 8.2 m x 2.04 m stairwell and elevator tower confirmed by BAG polygon, 3DBAG LoD2.2 height (32.3 m, +2.8 m above main roof), and Rijksmonument 530911 ('risalerend geveldeel voorzien van opvallende verticale raampartijen').",
+      "items": [
+        {
+          "id": "east-stairwell-tower",
+          "kind": "tower",
+          "where": "projecting 8.2 m x 2.04 m stairwell/elevator risalit on east facade rising to 32.3 m",
+          "approxSizeM": [8.2, 32.3],
+          "plan": "modelled",
+          "how": "full-height projecting stairwell tower on edges 6-8 with 3 vertical glazed stairwell ribbons, penthouse machine room, and dark coping",
+          "seenIn": "3DBAG LoD2.2 + Rijksmonument 530911"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "Rijksmonument 530911 (Westereindflat)",
+      "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/530911",
+      "licence": "CC0"
+    },
+    {
+      "name": "Nederlandse Wikipedia — Westereindflat",
+      "url": "https://nl.wikipedia.org/wiki/Westereindflat",
+      "licence": "CC BY-SA 4.0"
+    }
+  ]
+}
