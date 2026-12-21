@@ -25,7 +25,7 @@ export const SET_IN_IDS = new Map<string, Partial<SetInOptions>>([
   ['pollux', {}], ['bunkerstation-slurink', {}],
   // low-poly upgrade 2026-12-17: houseboat cabin windows were stickers on the cabin walls (check:window-stickers 0.67-1.0);
   // the pass sets 17/18, 4/4 and 6/6 in. Bags and Purses: 2 of its 20 canal-front panes (the rest are shaped or blocked).
-  ['houseboat-najade', {}], ['houseboat-doris', {}], ['houseboat-angeline', {}], ['museum-of-bags-and-purses', {}],
+  ['houseboat-najade', {}], ['houseboat-doris', {}], ['houseboat-angeline', {}], ['houseboat-mondrian-bilderdijk', {}], ['museum-of-bags-and-purses', {}],
   // Rozengracht 133 (Roothaan house, PESCA) 2026-12-20: set facade and oriel windows into brick reveals
   ['rozengracht-133', {}],
 ]);

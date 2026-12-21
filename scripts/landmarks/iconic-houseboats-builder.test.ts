@@ -12,7 +12,13 @@ import fs from 'node:fs';
 import test from 'node:test';
 import * as T from 'three';
 import { addBowWindlassAndAnchors, buildLoftedShipHull, fitBoatFrame } from './houseboat-kit';
-import { buildIconicHouseboat, fitCabinInsideHull, ICONIC_HOUSEBOATS } from './iconic-houseboats-builder';
+import {
+  buildIconicHouseboat,
+  fitCabinInsideHull,
+  ICONIC_HOUSEBOATS,
+  planterPlacementInsideHull,
+  sharedRoofOverhang,
+} from './iconic-houseboats-builder';
 import { monotoneCurve } from './nessy-builder';
 
 const fps = JSON.parse(fs.readFileSync('scripts/landmarks/iconic-houseboats-footprints.json', 'utf8')) as Record<string, { ring: [number, number][] }>;
@@ -131,6 +137,98 @@ test('addBowWindlassAndAnchors conforms anchors to curved bows (angled along hul
       const hs = hull.hullSurfaceAt(s, vFrac, side);
       const out = (t - hs.t) * side;
       assert.ok(out >= -0.02 && out <= 0.22, `${id}: anchor offset from hull surface ${out.toFixed(3)} m out of bounds at s=${s.toFixed(2)}`);
+    }
+  }
+});
+
+test('every curved-bow houseboat cabin AND roof overhang stays inside both port and starboard hull edges', () => {
+  const TRACED_WITH_CABIN = [...GENERIC_TRACED, 'houseboat-mondrian-bilderdijk'];
+  for (const id of TRACED_WITH_CABIN) {
+    const spec = ICONIC_HOUSEBOATS.find(s => s.id === id)!;
+    const f = fitBoatFrame(fps[id].ring);
+    const hull = buildLoftedShipHull(f, silent as never, {
+      hullHeight: spec.hullHeight,
+      hullColour: spec.hullColour,
+      bulwarkHeight: id === 'houseboat-mondrian-bilderdijk' ? 0.28 : 0.32,
+      stations: id === 'houseboat-mondrian-bilderdijk' ? 76 : 84,
+    });
+    const cw = f.W * spec.cabinWidthShare;
+    const rawCl = f.L * spec.cabinLengthShare;
+    const shift = id === 'houseboat-mondrian-bilderdijk' ? 0.3 : spec.wheelhouse ? -f.L * 0.055 : 0;
+    const fwdLimit = id === 'houseboat-mondrian-bilderdijk' ? -Infinity : -f.L * 0.38 + 0.73;
+    const roof = id === 'houseboat-mondrian-bilderdijk'
+      ? { outerW: 0.12 + 0.055, outerL: 0.16 }
+      : sharedRoofOverhang(spec.roofStyle, spec.hullShape);
+    const fit = fitCabinInsideHull(hull.halfWidthAt, cw, rawCl, shift, fwdLimit, {
+      overhangW: roof.outerW,
+      overhangL: roof.outerL,
+    });
+    // Check both port (-1) and starboard (+1) hull edges across the full roof overhang length
+    const s0 = fit.cabinShift - fit.cl / 2 - roof.outerL;
+    const s1 = fit.cabinShift + fit.cl / 2 + roof.outerL;
+    for (let k = 0; k <= 40; k++) {
+      const s = s0 + ((s1 - s0) * k) / 40;
+      for (const side of [-1, 1] as const) {
+        const edge = hull.sideHalfWidthAt(s, side);
+        assert.ok(
+          cw / 2 + roof.outerW <= edge + 1e-9,
+          `${id}: roof overhang (${(cw / 2 + roof.outerW).toFixed(2)} m) exceeds ${side < 0 ? 'port' : 'starboard'} hull edge (${edge.toFixed(2)} m) at s=${s.toFixed(2)}`,
+        );
+      }
+    }
+  }
+});
+
+test('bow and stern deck planters on curved-bow houseboats stay inside the curved gunwale and clear of the windlass', () => {
+  const TRACED_WITH_PLANTERS = [...GENERIC_TRACED, 'houseboat-mondrian-bilderdijk'];
+  for (const id of TRACED_WITH_PLANTERS) {
+    const spec = ICONIC_HOUSEBOATS.find(s => s.id === id)!;
+    if (!spec.features.includes('planters')) continue;
+    const f = fitBoatFrame(fps[id].ring);
+    const hull = buildLoftedShipHull(f, silent as never, {
+      hullHeight: spec.hullHeight,
+      hullColour: spec.hullColour,
+      bulwarkHeight: id === 'houseboat-mondrian-bilderdijk' ? 0.28 : 0.32,
+      stations: id === 'houseboat-mondrian-bilderdijk' ? 76 : 84,
+    });
+    const cw = f.W * spec.cabinWidthShare;
+    const roof = id === 'houseboat-mondrian-bilderdijk'
+      ? { outerW: 0.12 + 0.055, outerL: 0.16 }
+      : sharedRoofOverhang(spec.roofStyle, spec.hullShape);
+    const shift = id === 'houseboat-mondrian-bilderdijk' ? 0.3 : spec.wheelhouse ? -f.L * 0.055 : 0;
+    const fwdLimit = id === 'houseboat-mondrian-bilderdijk' ? -Infinity : -f.L * 0.38 + 0.73;
+    const fit = fitCabinInsideHull(hull.halfWidthAt, cw, f.L * spec.cabinLengthShare, shift, fwdLimit, {
+      overhangW: roof.outerW,
+      overhangL: roof.outerL,
+    });
+    const windlassS = id === 'houseboat-mondrian-bilderdijk' ? undefined : -f.L * 0.38;
+    const candidates: { s: number; t: number; scale: number; sMin: number; sMax: number; dir: -1 | 1; wl?: number }[] = [
+      { s: -f.L * 0.40, t: -cw * 0.25, scale: 0.95, sMin: -f.L * 0.46, sMax: fit.cabinShift - fit.cl / 2 - roof.outerL - 0.15, dir: 1, wl: windlassS },
+      { s: -f.L * 0.40 + 0.55, t: cw * 0.24, scale: 0.82, sMin: -f.L * 0.46, sMax: fit.cabinShift - fit.cl / 2 - roof.outerL - 0.15, dir: 1, wl: windlassS },
+    ];
+    if (!spec.wheelhouse) {
+      candidates.push({ s: f.L * 0.41, t: cw * 0.25, scale: 0.95, sMin: fit.cabinShift + fit.cl / 2 + roof.outerL + 0.15, sMax: f.L * 0.46, dir: -1 });
+    }
+    for (const c of candidates) {
+      const placed = planterPlacementInsideHull(hull.sideHalfWidthAt, c.s, c.t, c.scale, {
+        sMin: c.sMin,
+        sMax: c.sMax,
+        direction: c.dir,
+        windlassS: c.wl,
+      });
+      if (!placed) continue;
+      const rad = 0.40 * c.scale;
+      for (const ds of [-rad, 0, rad]) {
+        const portLim = hull.sideHalfWidthAt(placed.s + ds, -1) - 0.12;
+        const stbdLim = hull.sideHalfWidthAt(placed.s + ds, 1) - 0.12;
+        assert.ok(placed.t - rad >= -portLim - 1e-6, `${id}: planter clips port gunwale at s=${(placed.s + ds).toFixed(2)}`);
+        assert.ok(placed.t + rad <= stbdLim + 1e-6, `${id}: planter clips starboard gunwale at s=${(placed.s + ds).toFixed(2)}`);
+      }
+      if (c.wl !== undefined) {
+        const clearS = Math.abs(placed.s - c.wl) >= 0.38 + rad - 1e-6;
+        const clearT = Math.abs(placed.t) >= 0.74 + rad - 1e-6;
+        assert.ok(clearS || clearT, `${id}: fore planter overlaps bow windlass at s=${placed.s.toFixed(2)}, t=${placed.t.toFixed(2)}`);
+      }
     }
   }
 });
