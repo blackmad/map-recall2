@@ -1,0 +1,30 @@
+{
+  "id": "hugo-de-vries-laboratorium",
+  "name": "Hugo de Vries-laboratorium",
+  "bagPand": "0363100012170497",
+  "bagYear": 1912,
+  "heightMetres": 20.0,
+  "belowGroundMetres": -0.45,
+  "partyWallBearings": [],
+  "partyWallNote": "Freestanding complex within the Hortus Botanicus grounds along Plantage Middenlaan 2a (zero shared party walls; all 35 edges of BAG pand 0363100012170497 are exposed).",
+  "sources": [
+    "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-06-19_06-21-49_00679/ (2025-06-19, CC BY 4.0)",
+    "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-06-19_04-38-42_02096/ (2025-06-19, CC BY 4.0)",
+    "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-06-19_04-38-42_02100/ (2025-06-19, CC BY 4.0)",
+    "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-06-19_04-38-42_02102/ (2025-06-19, CC BY 4.0)",
+    "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-06-19_04-38-42_02104/ (2025-06-19, CC BY 4.0)",
+    "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-06-19_04-38-42_02105/ (2025-06-19, CC BY 4.0)",
+    "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-06-19_04-38-42_02109/ (2025-06-19, CC BY 4.0)",
+    "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-06-19_04-38-42_02093/ (2025-06-19, CC BY 4.0)",
+    "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-06-19_04-38-42_02114/ (2025-06-19, CC BY 4.0)",
+    "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-06-19_04-38-42_02128/ (2025-06-19, CC BY 4.0)",
+    "https://api.data.amsterdam.nl/panorama/panoramas/b_20241218_1119_Track06_Sphere_00228/ (2024-12-18, CC BY 4.0)",
+    "https://api.data.amsterdam.nl/panorama/panoramas/b_20241218_1119_Track06_Sphere_00232/ (2024-12-18, CC BY 4.0)",
+    "https://api.data.amsterdam.nl/panorama/panoramas/b_20241218_1119_Track06_Sphere_00235/ (2024-12-18, CC BY 4.0)",
+    "https://api.data.amsterdam.nl/panorama/panoramas/b_20241218_1119_Track06_Sphere_00238/ (2024-12-18, CC BY 4.0)",
+    "https://api.data.amsterdam.nl/panorama/panoramas/b_20241218_1119_Track06_Sphere_00241/ (2024-12-18, CC BY 4.0)",
+    "https://api.data.amsterdam.nl/panorama/panoramas/b_20241210_1246_Track24_Sphere_00158/ (2024-12-10, CC BY 4.0)",
+    "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012170497 (CC BY 4.0)",
+    "https://nl.wikipedia.org/wiki/Hugo_de_Vries-laboratorium (CC BY-SA 4.0)"
+  ]
+}

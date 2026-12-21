@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "id": "hugo-de-vries-laboratorium",
+  "pand": "0363100012170497",
+  "brief": "scripts/landmarks/hugo-de-vries-laboratorium-brief.md",
+  "signature": [
+    "n-entrance-pavilion",
+    "n-pyramidal-pantile-roof",
+    "n-flanking-wrought-iron-monograms",
+    "n-brick-lab-wings",
+    "n-stucco-crimson-spandrel-wings",
+    "n-west-gingerbread-cottage",
+    "e-octagonal-conservatory-lantern"
+  ],
+  "walls": [
+    {
+      "tag": "w01-345",
+      "bearing": 345,
+      "lengthM": 32.5,
+      "centre": [4.907838, 52.367015],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-19_04-38-42_02096",
+      "capturedAt": "2025-06-19",
+      "checked": true,
+      "note": "West Plantage Middenlaan front (32.48 m): comprises the 5-bay pale-stucco & dark-brick-framed wing (17.7 m) with crimson-red tile spandrel panels in bays 1, 3, 5 and triangular brick lintels, plus the lower 2-storey west historic cottage annex (14.8 m) with scalloped white gable bargeboards, white roof balustrades, and 1-storey flat west end.",
+      "items": [
+        {
+          "id": "n-stucco-crimson-spandrel-wings",
+          "kind": "window-shape",
+          "where": "5-bay pale-stucco field framed by wide dark-brick side piers and dentilled brick attic frieze, with tall crimson-red glazed tile spandrels in bays 1, 3, 5 and pedimented brick ground-floor lintels",
+          "approxSizeM": [17.7, 11.4],
+          "plan": "modelled",
+          "how": "Cut-in 2-storey window bays and central door bay (holedWall, 0.22 m reveals), wide brick frame piers and dentilled attic frieze, projecting triangular brick lintels, and recessed crimson tile panels with dark vertical mullions",
+          "seenIn": "b_20241218_1119_Track06_Sphere_00228 and recording_2025-06-19_04-38-42_02096"
+        },
+        {
+          "id": "n-west-gingerbread-cottage",
+          "kind": "other",
+          "where": "Lower 2-storey pale-grey historic cottage wing at far west end with 3-bay central cross-gable, scalloped white bargeboards, white flanking first-floor balcony balustrades, dark pantile roof, and 1-storey flat west extension",
+          "approxSizeM": [14.8, 8.4],
+          "plan": "modelled",
+          "how": "Cut-in ground and upper 4-pane sash windows (holedWall), central pitched gable with stepped white bargeboard dentils, flanking white picket balustrades, dark pantile pitched roof, and 1-storey west end",
+          "seenIn": "b_20241218_1119_Track06_Sphere_00228 and recording_2025-06-19_04-38-42_02096"
+        }
+      ]
+    },
+    {
+      "tag": "w02-346",
+      "bearing": 346,
+      "lengthM": 22.5,
+      "centre": [4.908769, 52.3671675],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-19_04-38-42_02109",
+      "capturedAt": "2025-06-19",
+      "checked": true,
+      "note": "East Plantage Middenlaan front (22.53 m): symmetric 5-bay pale-stucco & dark-brick-framed wing (17.2 m) with crimson tile spandrels in bays 1, 3, 5 and 3 rooftop clerestory skylights, plus the 5.3 m pale neoclassical 1-storey conservatory base crowned by the octagonal glazed lantern.",
+      "items": [
+        {
+          "id": "e-octagonal-conservatory-lantern",
+          "kind": "dome",
+          "where": "Far-east 1-storey pale neoclassical base (y=0..5.7 m) crowned by an octagonal glazed conservatory drum (y=5.7..7.75 m) and conical zinc roof with finial (y=7.75..9.95 m)",
+          "approxSizeM": [6.6, 9.9],
+          "plan": "modelled",
+          "how": "Neoclassical cornice and panelled pale stucco base on the polygonal east footprint, octagonal white-mullioned glazed lantern drum with recessed glass, conical patinated zinc roof, and finial",
+          "seenIn": "b_20241218_1119_Track06_Sphere_00241 and recording_2025-06-19_04-38-42_02109"
+        }
+      ]
+    },
+    {
+      "tag": "w03-166",
+      "bearing": 166,
+      "lengthM": 17.9,
+      "centre": [4.907979, 52.3669505],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "South Hortus-facing rear of West 5-bay stucco wing (no street panorama within 35 m); modelled symmetrically from photographed East Hortus rear wall w04-166 (7-bay pale stucco elevation with string course and cornice).",
+      "items": []
+    },
+    {
+      "tag": "w04-166",
+      "bearing": 166,
+      "lengthM": 17.4,
+      "centre": [4.9087655, 52.367079],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-19_04-38-42_02128",
+      "capturedAt": "2025-06-19",
+      "checked": true,
+      "note": "South Hortus-facing rear of East stucco wing (17.38 m): 2-storey pale off-white stucco facade with dark plinth, white mid-floor string course, white cornice, and 7 bays of tall white-framed 6-pane windows on both storeys.",
+      "items": [
+        {
+          "id": "s-hortus-7bay-stucco",
+          "kind": "window-shape",
+          "where": "7-bay 2-storey pale stucco Hortus garden elevation with white string course and eaves cornice",
+          "approxSizeM": [17.4, 10.5],
+          "plan": "modelled",
+          "how": "Cut-in 7-column x 2-storey tall white-framed windows (holedWall, 0.20 m reveals), dark plinth, projecting white string course and eaves cornice",
+          "seenIn": "b_20241210_1246_Track24_Sphere_00158"
+        }
+      ]
+    },
+    {
+      "tag": "w05-165",
+      "bearing": 165,
+      "lengthM": 14.7,
+      "centre": [4.9077355, 52.366941],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "South Hortus rear of West historic cottage annex (inferred from front w01-345 pale stucco 2-storey + 1-storey window system).",
+      "items": []
+    },
+    {
+      "tag": "w06-346",
+      "bearing": 346,
+      "lengthM": 11.8,
+      "centre": [4.9081145, 52.3671515],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-19_04-38-42_02100",
+      "capturedAt": "2025-06-19",
+      "checked": true,
+      "note": "West Amsterdam School brick laboratory wing (11.77 m): 3 wide symmetrical window bays with continuous 5-tier limestone-mullioned white sash glazing, limestone basement plinth with grilles, deep dentilled brick attic frieze, and NW corner flagpole bracket.",
+      "items": [
+        {
+          "id": "n-brick-lab-wings",
+          "kind": "window-shape",
+          "where": "3-bay tall limestone-mullioned laboratory windows with deep dentilled brick attic frieze, stone impost blocks, pale limestone plinth, and corner flagpole",
+          "approxSizeM": [11.8, 11.7],
+          "plan": "modelled",
+          "how": "Cut-in 2-column vertical window shafts (holedWall, 0.24 m reveals) with limestone central mullions, transoms, white frames, dentilled brick frieze blocks, and NW corner stone bracket with flagpole",
+          "seenIn": "b_20241218_1119_Track06_Sphere_00232 and b_20241218_1119_Track06_Sphere_00238"
+        }
+      ]
+    },
+    {
+      "tag": "w07-346",
+      "bearing": 346,
+      "lengthM": 11.8,
+      "centre": [4.9085015, 52.3671825],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-19_04-38-42_02105",
+      "capturedAt": "2025-06-19",
+      "checked": true,
+      "note": "East Amsterdam School brick laboratory wing (11.75 m): 3 wide symmetrical 2-column bays with ground & first-floor white windows separated by vertically slotted brick spandrel panels and central limestone mullions, segmental brick arches with stone blocks, deep dentilled brick frieze, and NE corner flagpole bracket.",
+      "items": []
+    },
+    {
+      "tag": "w08-165",
+      "bearing": 165,
+      "lengthM": 11.7,
+      "centre": [4.908547, 52.3670725],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "South Hortus rear of East brick laboratory wing (inferred from front w07-346 3-bay brick & limestone mullion system).",
+      "items": []
+    },
+    {
+      "tag": "w09-165",
+      "bearing": 165,
+      "lengthM": 11.6,
+      "centre": [4.9081765, 52.3670115],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "South Hortus rear of West brick laboratory wing (inferred from front w06-346 3-bay brick & limestone mullion system).",
+      "items": []
+    },
+    {
+      "tag": "w10-255",
+      "bearing": 255,
+      "lengthM": 9.8,
+      "centre": [4.9080495, 52.3670955],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-19_04-38-42_02093",
+      "capturedAt": "2025-06-19",
+      "checked": true,
+      "note": "West flank of West brick laboratory wing (9.81 m): brown brick wall with limestone plinth, upper 2-column mullioned window, row of 3 small square stone ventilation blocks below, and dentilled brick frieze.",
+      "items": []
+    },
+    {
+      "tag": "w11-75",
+      "bearing": 75,
+      "lengthM": 6.2,
+      "centre": [4.908597, 52.367169],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-19_04-38-42_02114",
+      "capturedAt": "2025-06-19",
+      "checked": true,
+      "note": "East flank of East brick laboratory wing (6.27 m): brown brick wall with limestone plinth, upper 2-column mullioned window, row of 3 square stone ventilation blocks below, and dentilled brick frieze.",
+      "items": []
+    },
+    {
+      "tag": "w12-256",
+      "bearing": 256,
+      "lengthM": 6.1,
+      "centre": [4.9076195, 52.3669505],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "Far-west end wall of 1-storey cottage extension (inferred pale stucco with 2 cut-in windows).",
+      "items": []
+    },
+    {
+      "tag": "w13-345",
+      "bearing": 345,
+      "lengthM": 5.4,
+      "centre": [4.908293, 52.3672015],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-19_06-21-49_00679",
+      "capturedAt": "2025-06-19",
+      "checked": true,
+      "note": "Central projecting entrance pavilion of Hugo de Vries-laboratorium (5.40 m, J.M. van der Mey 1910-1915): recessed double timber-and-glass doorway with tall 5x3 dark transom grid, carved stone spandrel relief panel, tall 2x2 stone-mullioned upper window, flanking brick piers with stepped relief tops, inscribed stone pedimented parapet frieze, 4-step entrance stair, and steep pyramidal dark-grey pantile roof behind with 4 skylights and metal finial.",
+      "items": [
+        {
+          "id": "n-entrance-pavilion",
+          "kind": "relief",
+          "where": "Central projecting entrance bay with recessed double doors, tall 5x3 dark transom, carved limestone spandrel relief, tall mullioned upper window, flanking relief piers, and pedimented stone attic frieze",
+          "approxSizeM": [5.4, 12.2],
+          "plan": "modelled",
+          "how": "Deep recessed entrance portal (0.55 m) with timber doors and 5x3 dark mullions, cut-in upper mullioned window, projecting limestone spandrel relief and stepped pedimented frieze, and front entrance steps",
+          "seenIn": "recording_2025-06-19_06-21-49_00679"
+        },
+        {
+          "id": "n-pyramidal-pantile-roof",
+          "kind": "other",
+          "where": "Steep hipped/pyramidal dark slate-grey pantile roof crowning the central pavilion (y=12.1..19.9 m) with 4 horizontal skylights on the front slope and slender apex finial",
+          "approxSizeM": [14.6, 7.8],
+          "plan": "modelled",
+          "how": "Steep 4-sided hipped pantile roof with raised tile ribs, 4 glazed skylight frames on the north slope, and metal apex finial",
+          "seenIn": "recording_2025-06-19_06-21-49_00679"
+        }
+      ]
+    },
+    {
+      "tag": "w14-165",
+      "bearing": 165,
+      "lengthM": 5.3,
+      "centre": [4.9089085, 52.3671465],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-19_04-38-42_02123",
+      "capturedAt": "2025-06-19",
+      "checked": true,
+      "note": "South wall of East neoclassical conservatory annex (5.31 m): pale stucco wall with cornice and glazed conservatory bay visible above.",
+      "items": []
+    },
+    {
+      "tag": "w15-165",
+      "bearing": 165,
+      "lengthM": 4.7,
+      "centre": [4.9083055, 52.3670005],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "West-side rear wall of Central Pavilion lecture-hall projection (inferred brick with tall mullioned laboratory window).",
+      "items": []
+    },
+    {
+      "tag": "w16-165",
+      "bearing": 165,
+      "lengthM": 4.7,
+      "centre": [4.9084435, 52.3670235],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "East-side rear wall of Central Pavilion lecture-hall projection (inferred brick with tall mullioned laboratory window).",
+      "items": []
+    },
+    {
+      "tag": "w17-75",
+      "bearing": 75,
+      "lengthM": 4.7,
+      "centre": [4.90888, 52.3671195],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-19_04-38-42_02121",
+      "capturedAt": "2025-06-19",
+      "checked": true,
+      "note": "East return of East 5-bay stucco wing (4.70 m): pale stucco with white cornice and upper window.",
+      "items": []
+    },
+    {
+      "tag": "w18-345",
+      "bearing": 345,
+      "lengthM": 4.6,
+      "centre": [4.9082305, 52.3671705],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-19_04-38-42_02102",
+      "capturedAt": "2025-06-19",
+      "checked": true,
+      "note": "West flanking bay of Central Entrance Pavilion (4.63 m, y=12.6 m): tall 2-column mullioned window shaft with vertically slotted brick spandrel, pale stone upper corner quoin, and ornate wrought-iron floral/monogram grille above the window.",
+      "items": [
+        {
+          "id": "n-flanking-wrought-iron-monograms",
+          "kind": "relief",
+          "where": "Ornate dark wrought-iron floral/monogram grille mounted high on the brick face above the window on both flanking entrance pavilion bays (w18-345 and w19-346, y=10.3..11.9 m)",
+          "approxSizeM": [2.2, 1.6],
+          "plan": "modelled",
+          "how": "3D dark wrought-iron scrollwork & monogram frame proud of the brick parapet wall (+0.07 m)",
+          "seenIn": "recording_2025-06-19_04-38-42_02102 and b_20241218_1119_Track06_Sphere_00236"
+        }
+      ]
+    },
+    {
+      "tag": "w19-346",
+      "bearing": 346,
+      "lengthM": 4.6,
+      "centre": [4.9083725, 52.367194],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-19_04-38-42_02104",
+      "capturedAt": "2025-06-19",
+      "checked": true,
+      "note": "East flanking bay of Central Entrance Pavilion (4.59 m, y=12.6 m): symmetric mirror of w18-345 with tall 2-column mullioned window shaft, slotted brick spandrel, upper corner quoin, and wrought-iron monogram grille.",
+      "items": []
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "3DBAG LoD2.2",
+      "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012170497",
+      "licence": "CC BY 4.0"
+    }
+  ]
+}
