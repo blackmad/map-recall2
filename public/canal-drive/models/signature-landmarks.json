@@ -334137,14 +334137,14 @@
       "buildingCategory": "houseboat",
       "bounds": {
         "min": [
-          -3.0864665508270264,
-          0,
-          -9.580265045166016
+          -3.2904672622680664,
+          -3.5762786065873797e-9,
+          -9.659400939941406
         ],
         "max": [
-          3.1345105171203613,
-          4.950683116912842,
-          9.467494010925293
+          3.9878811836242676,
+          3.679582118988037,
+          9.687088012695312
         ]
       },
       "placement": {
@@ -334152,31 +334152,31 @@
           4.882691,
           52.371184
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -3.5762786065873797e-9,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 183.79999999999995,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 19.04775905609131,
-        "heightMetres": 4.950683116912842,
-        "depthMetres": 6.220977067947388,
-        "depthCoverage": 1.0933175866339873
+        "widthMetres": 19.34648895263672,
+        "heightMetres": 3.679582122564316,
+        "depthMetres": 7.278348445892334,
+        "depthCoverage": 1.2791473542868776
       },
-      "triangles": 12796,
-      "bytes": 202968,
+      "triangles": 5487,
+      "bytes": 79892,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "deeb3351c95f63ba",
+        "sourceHash": "7a1685b9f67271c1",
         "buildVersion": 2,
-        "bytes": 53200,
-        "triangles": 1903
+        "bytes": 35788,
+        "triangles": 1118
       },
       "lod2": {
-        "sourceHash": "deeb3351c95f63ba",
+        "sourceHash": "7a1685b9f67271c1",
         "buildVersion": 6,
-        "bytes": 10956,
-        "triangles": 244
+        "bytes": 7088,
+        "triangles": 167
       }
     },
     "houseboat-schoonschip-north": {

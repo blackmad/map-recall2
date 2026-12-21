@@ -5402,18 +5402,18 @@
       "dateSource": "asset-update"
     },
     "houseboat-martini": {
-      "updatedAt": "2026-12-21T09:09:48.841Z",
-      "version": "deeb3351c95f63ba",
+      "updatedAt": "2026-12-21T14:50:34.924Z",
+      "version": "7a1685b9f67271c1",
       "dateSource": "asset-update"
     },
     "houseboat-martini.lod1": {
-      "updatedAt": "2026-12-21T10:03:28.765Z",
-      "version": "3c30cac4d3cdd683",
+      "updatedAt": "2026-12-21T14:43:18.323Z",
+      "version": "0a0a4e7377f35cc8",
       "dateSource": "asset-update"
     },
     "houseboat-martini.lod2": {
-      "updatedAt": "2026-12-21T10:03:28.765Z",
-      "version": "ed879bafefd9ef76",
+      "updatedAt": "2026-12-21T14:43:18.453Z",
+      "version": "a9545567597feb97",
       "dateSource": "asset-update"
     },
     "houseboat-mondrian-bilderdijk": {
@@ -5422,13 +5422,13 @@
       "dateSource": "asset-update"
     },
     "houseboat-mondrian-bilderdijk.lod1": {
-      "updatedAt": "2026-12-21T10:03:28.767Z",
-      "version": "7c9d4629fd36f6e2",
+      "updatedAt": "2026-12-21T14:42:35.709Z",
+      "version": "66370ed30d422766",
       "dateSource": "asset-update"
     },
     "houseboat-mondrian-bilderdijk.lod2": {
-      "updatedAt": "2026-12-21T10:03:28.768Z",
-      "version": "510f87cc1fbcca30",
+      "updatedAt": "2026-12-21T14:42:35.709Z",
+      "version": "3d16bc3f18df167c",
       "dateSource": "asset-update"
     },
     "houseboat-museum": {

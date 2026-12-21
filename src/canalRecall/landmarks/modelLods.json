@@ -11743,15 +11743,15 @@
   }
  },
  "houseboat-martini": {
-  "sourceHash": "deeb3351c95f63ba",
+  "sourceHash": "7a1685b9f67271c1",
   "buildVersion": 2,
-  "bytes": 53200,
-  "triangles": 1903,
+  "bytes": 35788,
+  "triangles": 1118,
   "lod2": {
-   "sourceHash": "deeb3351c95f63ba",
+   "sourceHash": "7a1685b9f67271c1",
    "buildVersion": 6,
-   "bytes": 10956,
-   "triangles": 244
+   "bytes": 7088,
+   "triangles": 167
   }
  },
  "houseboat-schoonschip-north": {
