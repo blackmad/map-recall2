@@ -34,6 +34,30 @@ export interface RetailBay {
   storeys?: 1 | 2;
   /** Underside of a rigid canopy over the bay (m above ground), so the live front's fascia clears it. */
   canopySoffitM?: number;
+  /** Sign bays: where the model wants the tenant's signs. The live front then letters no fascia of its own. */
+  signs?: SignSlots;
+}
+
+/**
+ * A sign bay (David 2026-12-21: "in addition to store bays, can we make sign bays so signs slot in naturally"): the place a
+ * building gives its tenant's sign, declared by the model like the store bay itself and filled by the live shop
+ * (signBay.ts), so the name, logo and colours follow the tenant.
+ */
+export interface SignSlot {
+  /** Heights over the model's ground (m). */
+  y0: number; y1: number;
+  /** The board's back, metres out from the bay's plane (negative: behind it). */
+  outM: number;
+  /** A freestanding board's legs run down to this height (a canopy's roof). Absent: fixed to what is behind it. */
+  footM?: number;
+  /** `letters`: loose letters on the building's own beam, no board. Absent: a board. */
+  mount?: 'board' | 'letters';
+}
+export interface SignSlots { main?: SignSlot; /** The small one under a canopy or beside an entrance. */ under?: SignSlot }
+/** The slots with their heights carried through `y` (a frame change or a rounding); outward distances rounded alike. */
+export function mapSignSlots(s: SignSlots, y: (v: number) => number): SignSlots {
+  const slot = (q: SignSlot): SignSlot => ({ ...q, y0: y(q.y0), y1: y(q.y1), ...(q.footM !== undefined ? { footM: y(q.footM) } : {}) });
+  return { ...(s.main ? { main: slot(s.main) } : {}), ...(s.under ? { under: slot(s.under) } : {}) };
 }
 
 /** What a builder writes beside its model (`scripts/landmarks/<id>-retail-bays.json`, or a chunk install shard). */

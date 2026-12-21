@@ -239,9 +239,12 @@
       "paint": "black",
       "awning": {
        "style": "rigid",
-       "colour": "#b8bdba",
-       "fasciaColour": "#b8bdba",
-       "wallCourses": 23
+       "colour": "#c9c7c0",
+       "fasciaColour": "#cfcdc5",
+       "luifel": {
+        "edge": "nose"
+       },
+       "wallCourses": 20
       },
       "evidence": "strip.jpg 2021-03-26 pand 3: black shop glass under the white canopy, sign illegible; OSM node 2814122189 WONTON"
      }
@@ -283,9 +286,12 @@
       "paint": "black",
       "awning": {
        "style": "rigid",
-       "colour": "#b8bdba",
-       "fasciaColour": "#b8bdba",
-       "wallCourses": 23
+       "colour": "#c9c7c0",
+       "fasciaColour": "#cfcdc5",
+       "luifel": {
+        "edge": "nose"
+       },
+       "wallCourses": 20
       },
       "evidence": "strip.jpg pand 4: dark shopfront under the canopy, no sign legible; OSM Napoli Pizza"
      }
@@ -324,9 +330,12 @@
       "paint": "black",
       "awning": {
        "style": "rigid",
-       "colour": "#b8bdba",
-       "fasciaColour": "#b8bdba",
-       "wallCourses": 23
+       "colour": "#c9c7c0",
+       "fasciaColour": "#cfcdc5",
+       "luifel": {
+        "edge": "nose"
+       },
+       "wallCourses": 20
       },
       "evidence": "strip.jpg pand 5: dark shopfront; OSM shop=tattoo"
      }
@@ -360,11 +369,18 @@
     "ground": {
      "retailSlot": {
       "paint": "black",
+      "residentialDoor": {
+       "side": "right",
+       "colour": "dark-red"
+      },
       "awning": {
        "style": "rigid",
-       "colour": "#b8bdba",
-       "fasciaColour": "#b8bdba",
-       "wallCourses": 23
+       "colour": "#c9c7c0",
+       "fasciaColour": "#cfcdc5",
+       "luifel": {
+        "edge": "nose"
+       },
+       "wallCourses": 20
       },
       "evidence": "strip.jpg pand 6: \"MAZ MEZ\" on white boards on the wall band over the canopy; OSM Maz Mez"
      }
@@ -401,11 +417,18 @@
     "ground": {
      "retailSlot": {
       "paint": "black",
+      "residentialDoor": {
+       "side": "left",
+       "colour": "dark-red"
+      },
       "awning": {
        "style": "rigid",
-       "colour": "#b8bdba",
-       "fasciaColour": "#b8bdba",
-       "wallCourses": 23
+       "colour": "#c9c7c0",
+       "fasciaColour": "#cfcdc5",
+       "luifel": {
+        "edge": "nose"
+       },
+       "wallCourses": 20
       },
       "evidence": "strip.jpg pand 7: the Maz Mez board continues over this front"
      }
@@ -434,11 +457,18 @@
     "ground": {
      "retailSlot": {
       "paint": "black",
+      "residentialDoor": {
+       "side": "right",
+       "colour": "dark-red"
+      },
       "awning": {
        "style": "rigid",
-       "colour": "#b8bdba",
-       "fasciaColour": "#b8bdba",
-       "wallCourses": 23
+       "colour": "#c9c7c0",
+       "fasciaColour": "#cfcdc5",
+       "luifel": {
+        "edge": "nose"
+       },
+       "wallCourses": 20
       },
       "evidence": "strip.jpg pand 8: dark lettering \"...DISTRICT\" on a dark board over the canopy; OSM Grapedistrict"
      }
@@ -475,11 +505,18 @@
     "ground": {
      "retailSlot": {
       "paint": "black",
+      "residentialDoor": {
+       "side": "left",
+       "colour": "dark-red"
+      },
       "awning": {
        "style": "rigid",
-       "colour": "#b8bdba",
-       "fasciaColour": "#b8bdba",
-       "wallCourses": 23
+       "colour": "#c9c7c0",
+       "fasciaColour": "#cfcdc5",
+       "luifel": {
+        "edge": "nose"
+       },
+       "wallCourses": 20
       },
       "evidence": "strip.jpg pand 9: dark board over the canopy; OSM Lara (cafe), the 2021 board differs"
      }
@@ -516,11 +553,18 @@
     "ground": {
      "retailSlot": {
       "paint": "black",
+      "residentialDoor": {
+       "side": "right",
+       "colour": "dark-red"
+      },
       "awning": {
        "style": "rigid",
-       "colour": "#b8bdba",
-       "fasciaColour": "#b8bdba",
-       "wallCourses": 23
+       "colour": "#c9c7c0",
+       "fasciaColour": "#cfcdc5",
+       "luifel": {
+        "edge": "nose"
+       },
+       "wallCourses": 20
       },
       "evidence": "strip.jpg pand 10: red lettering on the wall band (illegible); OSM Konya Etliekmek"
      }
@@ -557,11 +601,18 @@
     "ground": {
      "retailSlot": {
       "paint": "black",
+      "residentialDoor": {
+       "side": "left",
+       "colour": "dark-red"
+      },
       "awning": {
        "style": "rigid",
-       "colour": "#b8bdba",
-       "fasciaColour": "#b8bdba",
-       "wallCourses": 23
+       "colour": "#c9c7c0",
+       "fasciaColour": "#cfcdc5",
+       "luifel": {
+        "edge": "nose"
+       },
+       "wallCourses": 20
       },
       "evidence": "strip.jpg pand 11: white board over the canopy, lettering illegible"
      }
@@ -591,11 +642,18 @@
     "ground": {
      "retailSlot": {
       "paint": "black",
+      "residentialDoor": {
+       "side": "right",
+       "colour": "dark-red"
+      },
       "awning": {
        "style": "rigid",
-       "colour": "#b8bdba",
-       "fasciaColour": "#b8bdba",
-       "wallCourses": 23
+       "colour": "#c9c7c0",
+       "fasciaColour": "#cfcdc5",
+       "luifel": {
+        "edge": "nose"
+       },
+       "wallCourses": 20
       },
       "evidence": "strip.jpg pand 12: dark shopfront"
      }
@@ -625,11 +683,18 @@
     "ground": {
      "retailSlot": {
       "paint": "dark-green",
+      "residentialDoor": {
+       "side": "left",
+       "colour": "dark-red"
+      },
       "awning": {
        "style": "rigid",
-       "colour": "#b8bdba",
-       "fasciaColour": "#b8bdba",
-       "wallCourses": 23
+       "colour": "#c9c7c0",
+       "fasciaColour": "#cfcdc5",
+       "luifel": {
+        "edge": "nose"
+       },
+       "wallCourses": 20
       },
       "evidence": "strip.jpg pand 13: green \"FORT NEGEN\" boards over the canopy; OSM Fort Negen"
      }
@@ -667,11 +732,18 @@
     "ground": {
      "retailSlot": {
       "paint": "dark-green",
+      "residentialDoor": {
+       "side": "right",
+       "colour": "dark-red"
+      },
       "awning": {
        "style": "rigid",
-       "colour": "#b8bdba",
-       "fasciaColour": "#b8bdba",
-       "wallCourses": 23
+       "colour": "#c9c7c0",
+       "fasciaColour": "#cfcdc5",
+       "luifel": {
+        "edge": "nose"
+       },
+       "wallCourses": 20
       },
       "evidence": "strip.jpg pand 14: the Fort Negen boards continue; dark shopfront"
      }
@@ -711,9 +783,12 @@
       "paint": "black",
       "awning": {
        "style": "rigid",
-       "colour": "#b8bdba",
-       "fasciaColour": "#b8bdba",
-       "wallCourses": 31
+       "colour": "#c9c7c0",
+       "fasciaColour": "#cfcdc5",
+       "luifel": {
+        "edge": "nose"
+       },
+       "wallCourses": 28
       },
       "evidence": "strip.jpg pand 15: shop glass under the corner group's canopy"
      }
@@ -758,9 +833,12 @@
       "paint": "black",
       "awning": {
        "style": "rigid",
-       "colour": "#b8bdba",
-       "fasciaColour": "#b8bdba",
-       "wallCourses": 31
+       "colour": "#c9c7c0",
+       "fasciaColour": "#cfcdc5",
+       "luifel": {
+        "edge": "nose"
+       },
+       "wallCourses": 28
       },
       "evidence": "strip.jpg pand 16: corner group, glazed shopfront under the canopy, a cast-iron balustrade band over it (not drawn)"
      }
@@ -818,9 +896,12 @@
       "paint": "black",
       "awning": {
        "style": "rigid",
-       "colour": "#b8bdba",
-       "fasciaColour": "#b8bdba",
-       "wallCourses": 31
+       "colour": "#c9c7c0",
+       "fasciaColour": "#cfcdc5",
+       "luifel": {
+        "edge": "nose"
+       },
+       "wallCourses": 28
       },
       "evidence": "strip.jpg pand 17: glazed shopfront, a parking sign in front"
      }
@@ -870,9 +951,12 @@
       "paint": "black",
       "awning": {
        "style": "rigid",
-       "colour": "#b8bdba",
-       "fasciaColour": "#b8bdba",
-       "wallCourses": 31
+       "colour": "#c9c7c0",
+       "fasciaColour": "#cfcdc5",
+       "luifel": {
+        "edge": "nose"
+       },
+       "wallCourses": 28
       },
       "evidence": "strip.jpg pand 18: ghosted (two panoramas blended); glazed ground"
      }

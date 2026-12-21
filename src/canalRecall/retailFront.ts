@@ -39,6 +39,7 @@ import { chainFrontKey, chainFrontStyle, VINYL_WORD, vinylWordsOn } from './reta
 import { frontToneOn, measuredDefaultFrame } from './frontTone.js';
 import { frontFitOn } from './frontFit.js';
 import { glassNameFor } from './glassName.js';
+import { drawMainSign, SIGN_BAY, underSign, type SignBayIn, type SignContent } from './retailBays/signBay.js';
 
 export type V3 = [number, number, number];
 /** `tag` (lane shop-interiors-20261211, the near-room tier): 'pane' marks what a room bay draws in the walls chunk until the
@@ -622,6 +623,9 @@ export type RetailFrontInput = {
    *  but stands on that sill: posts, a short stall riser, glass and the room from the sill up, no street door (the
    *  model's doors are the shop's), pavement props at `base`. Absent: as before. */
   sillM?: number;
+  /** Live retail beside a sign bay (retailBays/signBay.ts): the sign stands in the building's own slot (heights over this
+   *  front's base), so the front draws no fascia board, awning or blade and its glass runs up to a plain head. */
+  signBay?: SignBayIn;
   /** Lane 2d-h (specRooms.ts): a storefront spec's own glass colour, for the open pane and the room behind it
    *  (shopCellFillTris). Absent: as before. */
   glassTint?: string;
@@ -1283,6 +1287,35 @@ export function frontFaceTop(input: Pick<RetailFrontInput, 'host' | 'signOnly'>,
   const effGroundM = Math.min(groundM < 2.8 ? Math.max(2.2, groundM) : Math.max(2.8, groundM), 4.6);
   return base + effGroundM - FRONT.fasciaGapM;
 }
+/** The tenant's signs in the building's own slots (retailBays/signBay.ts), in the look this front resolved: the logo when
+ *  there is one, else the name in the template's face. */
+function signBaySigns(b: Builder, input: RetailFrontInput, look: TemplateLook, slot: SignBayIn, word: string | undefined, hex: { board: string; ink: string }, s0: number, s1: number, base: number): [number, number] | null {
+  const face = look.face && input.faces !== undefined ? { face: look.face, layer: input.faces + ['serif', 'condensed', 'script'].indexOf(look.face) } : undefined;
+  const text = word && face?.face === 'script' && (look.word === 'name' || (input.ownWord && input.word)) ? titleCase(word) : word, logo = input.logo;
+  const letters = slot.main?.mount === 'letters', aspect = logo ? Math.max(0.05, logo.aspect) : 1;
+  const content: SignContent | null = logo ? {
+    boardHex: hex.board, lit: look.lit,
+    fit: (avail, maxH) => { const w = Math.min(avail, maxH * aspect); return { widthM: w, heightM: w / aspect }; },
+    draw: (a0, a1, zMid, o, maxH) => { const w = Math.min(a1 - a0, maxH * aspect), h = w / aspect, mid = (a0 + a1) / 2; b.textured(mid - w / 2, mid + w / 2, o, zMid - h / 2, zMid + h / 2, logo.layer, logo.rect, logoTint(hex.board), look.lit); },
+  } : text && (face || input.letters !== undefined) ? {
+    boardHex: hex.board, lit: look.lit,
+    fit: (avail, maxH) => fitWord(text, avail, Math.min(MAX_LETTER_H, maxH), face?.face, { keepFullMultiWord: true }),
+    draw: (a0, a1, zMid, o, maxH) => { b.word(text, a0, a1, zMid, o, Math.min(MAX_LETTER_H, maxH), hex.ink, letters ? (input.wallHex ?? '#cfc6b4') : hex.board, look.lit, input.letters, face, true); },
+  } : null;
+  const drawn = slot.main && content && !b.far ? drawMainSign(b, slot.main, content, s0, s1, base) : null;
+  // The small sign under the canopy's edge: the name again, on a plate in the board's colours.
+  const small = input.word?.trim() || text?.trim();
+  if (slot.under && small && input.letters !== undefined && !b.far) {
+    const u = underSign(slot.under, s0, s1, base, glyphLayout(small).width);
+    if (u) {
+      const o = slot.under.outM, clear = Math.abs(hexLuma(hex.ink) - hexLuma(hex.board)) > 0.2;
+      b.box(u.a0, u.a1, o - SIGN_BAY.under.depthM, o, u.z0, u.z1, hex.board, look.lit, true);
+      b.smallWord(small, u.a0, u.a1, (u.z0 + u.z1) / 2, o + 0.008, u.letterM, SIGN_BAY.under.letterMinM * 0.9, clear ? hex.ink : hexLuma(hex.board) < 0.35 ? '#f4f1ea' : '#2b2724', hex.board, input.letters);
+    }
+  }
+  return drawn;
+}
+
 export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number, base: number, groundM: number): FrontTri[] {
   const out0 = frontTris(input, e, s0, s1, base, groundM);
   // Feedback dbe03a9d: parts of the front in one plane with another colour z-fought; the later one moves 4 mm out.
@@ -1307,7 +1340,8 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   if (input.host) { historicPuiFront(b, input.host, input, s0, s1, base, base + Math.min(Math.max(2.8, groundM), 4.6), retailDoor(input, s0, s1)); return b.out; }
   // Clamp storefront top height below the 2nd-floor window sill line (groundM) so low ground storeys never cover upper sills.
   const effGroundM = Math.min(groundM < 2.8 ? Math.max(2.2, groundM) : Math.max(2.8, groundM), 4.6);
-  const top = base + effGroundM - FRONT.fasciaGapM, bottom = top - FRONT.fasciaM;
+  const slot = input.signBay;
+  const top = base + (slot ? groundM - SIGN_BAY.headGapM : effGroundM - FRONT.fasciaGapM), bottom = top - (slot ? SIGN_BAY.headM : FRONT.fasciaM);
   // Lane retail-real (coordinator 2026-11-15): a red-light front is lane R's window-front part (groundParts/
   // redLightFront.ts: glazed doors in a cream frame, kick panels, curtains, a lit red tube on the head), with no pui
   // fascia, riser or recessed door; `?retailReal=0` keeps round n's redGlow box.
@@ -1350,7 +1384,9 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     const joinL = !!input.span?.joinStart && pi === 0;
     const joinR = !!input.span?.joinEnd && pi === pieces.length - 1;
     const cap0 = joinL ? p0 : p0 - 0.04, cap1 = joinR ? p1 : p1 + 0.04;
-    if (onWall) {
+    if (slot) {
+      b.slab(p0, p1, 0.01, FRONT.frameOutM, bottom, top, frame, 'bottom');
+    } else if (onWall) {
       // Storefronts 2.0: architectural stone/lintel band + subtle pin-mount backing bar behind wall-mounted channel letters (FEBO, HEMA).
       b.slab(p0, p1, 0.005, 0.04, bottom, top, shadeHex(wallHex, 0.94), 'bottom', false);
       b.slab(p0, p1, 0.01, FRONT.capOutM * 0.65, top, top + FRONT.capM * 0.8, shadeHex(wallHex, 0.76), 'bottom');
@@ -1376,7 +1412,9 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   const availW = Math.max(0, (w1 - w0) - safeInset * 2);
   // The lettering this front draws on its board, along the wall (note 6a5d75e4: the blade keeps out of it, templateBladeAt).
   let drawnWord: [number, number] | null = null;
-  if (onWall && word && availW > 0.4) {
+  if (slot) {
+    if (!slot.quiet && !unnamed) drawnWord = signBaySigns(b, input, look, slot, word, { board: onWall ? '#f3f1ea' : board, ink: own || !onWall ? ink : look.letters }, s0, s1, base);
+  } else if (onWall && word && availW > 0.4) {
     drawnWord = b.word(word, w0 + safeInset, w1 - safeInset, (top + bottom) / 2, 0.04 + FRONT.letterOutM, FRONT.fasciaM - 0.08, look.letters, shadeHex(wallHex, 0.94), look.lit, input.letters, undefined, !!input.ownWord);
   } else if (input.logo && input.span?.word !== null && availW > 0.3) {
     const box = (input.goods !== undefined || input.chain !== undefined) && input.logo.aspect < 1.6, chainBox = box && input.chain !== undefined;
@@ -1515,7 +1553,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   // Lane retail-r2: the name on the glass of the widest pane (a restaurant's gilt letters, a salon's frosted film).
   // Pass 3 Lane K: never draw a duplicate glass/transom name when the main fascia already displays the shop name.
   if (look.glassWord && word && !drawnWord && !input.logo && !windows) glassName(b, look, input, word, segs, zr, head);
-  const awning = input.awning ?? look.awning;
+  const awning = slot ? undefined : input.awning ?? look.awning;
   if (awning) {
     const useMarkies = MARKIES_TEMPLATES.has(input.template);
     for (const [p0, p1] of pieces) {
@@ -1523,11 +1561,11 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
       else b.slope(p0, p1, 1.1, bottom - 0.05, bottom - 0.55, awning);
     }
   }
-  const bladeAt = look.blade ? templateBladeAt(door && door.a0 < (s0 + s1) / 2 ? 'start' : 'end', s0, s1, input.span, drawnWord) : null;
+  const bladeAt = look.blade && !slot ? templateBladeAt(door && door.a0 < (s0 + s1) / 2 ? 'start' : 'end', s0, s1, input.span, drawnWord) : null;
   if (shopUpgradesOn() && !far && !windows) {
     const doorPiece = door ? pieces.find(([a, c]) => door.a0 >= a && door.a1 <= c) ?? [s0, s1] : [s0, s1];
     if (MENUKAST_TEMPLATES.has(input.template)) drawMenukast(b, door, doorPiece[0], doorPiece[1], base, zr, head, frame);
-    if (!onWall && !unnamed && SCONCE_TEMPLATES.has(input.template)) drawFasciaSconces(b, pieces, top, frame);
+    if (!onWall && !unnamed && !slot && SCONCE_TEMPLATES.has(input.template)) drawFasciaSconces(b, pieces, top, frame);
   }
   if (look.blade && bladeAt !== null) {
     const at = bladeAt;
