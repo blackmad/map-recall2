@@ -1,0 +1,42 @@
+{
+  "id": "onderstation-westerpark",
+  "countedBy": "counted from Gemeente Amsterdam panoramas 2025_10_02_08_47_34_00156 (2025-10-02), 2025_09_29_05_45_16_00781 (2025-09-29), 2025_10_02_08_47_34_00159 (2025-10-02), b_20241121_0951_Track22_Sphere_00129/130/131 (2024-11-21) and TMX7316010203-002054_pano_0000_000171 (2021-03-22)",
+  "facades": [
+    {
+      "name": "VOLTA reactantieruimte SW front upper floor (SW)",
+      "bearing": 209,
+      "photo": "artifacts/landmark-briefs/onderstation-westerpark/w01-209.jpg",
+      "alongM": [11.25, 20.10],
+      "heightM": [6.0, 12.05],
+      "rows": [6],
+      "columns": 6,
+      "symmetric": false,
+      "gables": 0,
+      "note": "Six tall narrow vertical 3-pane white windows spanning the upper floor above the semicircular VOLTA arched entrance (sub-wing of asymmetric 4-part SW elevation)."
+    },
+    {
+      "name": "Schakelgebouw SW front 2nd floor (SW)",
+      "bearing": 209,
+      "photo": "artifacts/landmark-briefs/onderstation-westerpark/w01-209.jpg",
+      "alongM": [20.10, 32.07],
+      "heightM": [11.0, 16.45],
+      "rows": [7],
+      "columns": 7,
+      "symmetric": false,
+      "gables": 0,
+      "note": "Seven 2-pane white windows grouped 2+3+2 across the 1939 upper floor above the two corner bay windows and central recessed 1st-floor bay (sub-wing of asymmetric 4-part SW elevation)."
+    },
+    {
+      "name": "Ingenieurswoning SE bay 1st floor (SE)",
+      "bearing": 119,
+      "photo": "artifacts/landmark-briefs/onderstation-westerpark/w07-119.jpg",
+      "alongM": [0.0, 4.9],
+      "heightM": [4.2, 8.2],
+      "rows": [4],
+      "columns": 4,
+      "symmetric": false,
+      "gables": 0,
+      "note": "Row of four uniform tall narrow white-framed 1st-floor windows on the SE staggered bay w07-119."
+    }
+  ]
+}

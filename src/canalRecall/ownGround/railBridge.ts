@@ -63,6 +63,8 @@ export interface RailBridgeInput {
   under: (x: number, y: number) => UnderKind;
   /** The surveyed roadway or cycle path lies here (roads-v1 polygons at ground level): it can run metres beside the mapped line `under` knows. Read for concrete piers only. */
   surveyed?: (x: number, y: number) => boolean;
+  /** Open under-deck spaces including pedestrian building passages (e.g. Amstel Julianapassage): keeps concrete piers and tight edge beams clear while leaving masonry viaduct arcades (De Bogen) untouched. */
+  openUnder?: (x: number, y: number) => boolean;
   far: boolean;
   /** Viaduct structural style over land/road (default 'concrete'). */
   style?: RailBridgeStyle;
@@ -171,6 +173,7 @@ export function pierSites(input: RailBridgeInput, step = 1): { s: number; ground
         const x = c.p[0] + c.n[0] * off * c.k + t[0] * along, y = c.p[1] + c.n[1] * off * c.k + t[1] * along;
         const kind = input.under(x, y);
         if (kind !== 'land' && !(kind === 'road' && off && input.style === 'masonry' && runsAlong(x, y, t))) { ok = false; break; }
+        if (input.style !== 'masonry' && input.openUnder?.(x, y)) { ok = false; break; }
         low = Math.min(low, input.ground(x, y));
       }
       if (!ok) break;
@@ -187,7 +190,7 @@ export function pierSites(input: RailBridgeInput, step = 1): { s: number; ground
 /** Between the edges and the centre a pier's footprint is tested at this spacing (a cycle path is 2 m and more wide). */
 const PIER_ACROSS_M = 1;
 /** No street, path, track or water at `p` nor `reach` metres either way along `t`. */
-const standsClear = (input: RailBridgeInput, p: Vec2, t: Vec2, reach: number): boolean => [-reach, 0, reach].every(d => input.under(p[0] + t[0] * d, p[1] + t[1] * d) === 'land' && !input.surveyed?.(p[0] + t[0] * d, p[1] + t[1] * d));
+const standsClear = (input: RailBridgeInput, p: Vec2, t: Vec2, reach: number): boolean => [-reach, 0, reach].every(d => { const x = p[0] + t[0] * d, y = p[1] + t[1] * d; return input.under(x, y) === 'land' && !input.surveyed?.(x, y) && !(input.style !== 'masonry' && input.openUnder?.(x, y)); });
 
 /**
  * Greedy spacing: from the run's start, the farthest site within `span`; none within it, the nearest beyond. In the
@@ -465,7 +468,11 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
       const epA = edgePoint(a, side, 0), epB = edgePoint(b, side, 0), epM: Vec2 = [(epA[0] + epB[0]) / 2, (epA[1] + epB[1]) / 2];
       const gA = input.ground(epA[0], epA[1]), gB = input.ground(epB[0], epB[1]), gM = input.ground(epM[0], epM[1]);
       const buried = a.top <= gA + 0.35 && b.top <= gB + 0.35 && a.soffit < gA && b.soffit < gB && (a.top + b.top) / 2 <= gM + 0.35;
-      if (buried && (input.under(epM[0], epM[1]) === 'road' || input.surveyed?.(epM[0], epM[1]) || input.surveyed?.(epA[0], epA[1]) || input.surveyed?.(epB[0], epB[1]))) continue;
+      const overRoad = input.under(epM[0], epM[1]) === 'road' || !!input.openUnder?.(epM[0], epM[1]) || !!input.surveyed?.(epM[0], epM[1]) || !!input.surveyed?.(epA[0], epA[1]) || !!input.surveyed?.(epB[0], epB[1]);
+      if (buried && overRoad) continue;
+      // On tight-clearance bridges over streets/paths (e.g. Cruquiuskade/Zeeburgerpad dive-under), stop the fascia flush
+      // with the soffit instead of hanging a decorative 0.15 m lip down into the 2.5 m rider clearance envelope.
+      const edgeDrop = overRoad && (a.soffit - gA < PIER_WALL_UNDER_M + 0.25 || b.soffit - gB < PIER_WALL_UNDER_M + 0.25) ? 0 : 0.15;
       const out: V3 = [a.n[0] * side, a.n[1] * side, 0];
       // Lower edge in shade, upper edge catching the light, each length its own tone.
       const pk = panelTone(a.p), lit = (c: RGB): RGB[] => { const lo = tone(c, pk * RAIL_SHADE.under), hi = tone(c, pk * RAIL_SHADE.lip); return [lo, lo, hi, hi]; };
@@ -484,7 +491,7 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
         const ao = edgePoint(a, side, -0.02), bo = edgePoint(b, side, -0.02), ai = edgePoint(a, side, 0.28), bi = edgePoint(b, side, 0.28);
         const au = a.top + RAIL_RAILING.masonryParapet, bu = b.top + RAIL_RAILING.masonryParapet;
         const ac = au + RAIL_RAILING.copingH, bc = bu + RAIL_RAILING.copingH;
-        face(mesh, [[ao[0], ao[1], a.soffit - 0.15], [bo[0], bo[1], b.soffit - 0.15], [bo[0], bo[1], bu], [ao[0], ao[1], au]], C.brick, out);
+        face(mesh, [[ao[0], ao[1], a.soffit - edgeDrop], [bo[0], bo[1], b.soffit - edgeDrop], [bo[0], bo[1], bu], [ao[0], ao[1], au]], C.brick, out);
         face(mesh, [[ao[0], ao[1], au], [bo[0], bo[1], bu], [bo[0], bo[1], bc], [ao[0], ao[1], ac]], C.archTrim, out);
         face(mesh, [[ai[0], ai[1], ac], [bi[0], bi[1], bc], [bo[0], bo[1], bc], [ao[0], ao[1], ac]], C.archTrim, [0, 0, 1]);
         face(mesh, [[ai[0], ai[1], a.top], [bi[0], bi[1], b.top], [bi[0], bi[1], bc], [ai[0], ai[1], ac]], C.brick, [-out[0], -out[1], 0]);
@@ -503,7 +510,7 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
         // The viaduct: a dark edge beam over the slab's side, a low upstand and a steel railing on it.
         const ao = edgePoint(a, side, -0.02), bo = edgePoint(b, side, -0.02), ai = edgePoint(a, side, 0.25), bi = edgePoint(b, side, 0.25);
         const au = a.top + RAIL_RAILING.upstand, bu = b.top + RAIL_RAILING.upstand;
-        face(mesh, [[ao[0], ao[1], a.soffit - 0.15], [bo[0], bo[1], b.soffit - 0.15], [bo[0], bo[1], bu], [ao[0], ao[1], au]], lit(C.edge), out);
+        face(mesh, [[ao[0], ao[1], a.soffit - edgeDrop], [bo[0], bo[1], b.soffit - edgeDrop], [bo[0], bo[1], bu], [ao[0], ao[1], au]], lit(C.edge), out);
         face(mesh, [[ai[0], ai[1], au], [bi[0], bi[1], bu], [bo[0], bo[1], bu], [ao[0], ao[1], au]], tone(C.edge, 1.35), [0, 0, 1]);
         face(mesh, [[ai[0], ai[1], a.top], [bi[0], bi[1], b.top], [bi[0], bi[1], bu], [ai[0], ai[1], au]], C.edge, [-out[0], -out[1], 0]);
         stats.railingMetres += len;

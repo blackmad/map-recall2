@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { fromLocal, toLocal } from './groundStore.js';
-import { beforeWalls, fillOnFloor, floorsOffRecords, planUnderRailRuns, underRailRelief, underRailWalls, type UnderRailFloor } from './underRail.js';
+import { beforeWalls, fillOnFloor, floorsOffRecords, planUnderRailRuns, underRailRelief, underRailWalls, WALL_DEPTH_M, WALL_PAD_M, type UnderRailFloor } from './underRail.js';
 import FLOORS from './underRailFloors.json' with { type: 'json' };
 import BACK from './underRailBack.json' with { type: 'json' };
 
@@ -120,4 +120,81 @@ test('Dijksgracht (w1178529647, w328849644, w738245705) and RAI footway (w183558
     assert.ok(matching.length >= 1, `expected laid floor for w${way}`);
     for (const f of matching) assert.ok(Math.max(...f.nap) <= maxNap, `${f.id} peaks at ${Math.max(...f.nap)} m NAP`);
   }
+});
+
+test('Duivendrecht (w181251825, w186822109) and Amstel Julianapassage (w422954807) floors stay at street/concourse level end to end', () => {
+  const list = FLOORS as unknown as UnderRailFloor[];
+  for (const [way, maxNap] of [[181251825, -0.9], [186822109, 0.0], [422954807, 2.45]] as const) {
+    const matching = list.filter(f => f.id.startsWith(`w${way}@`));
+    assert.ok(matching.length >= 1, `expected laid floor for w${way}`);
+    for (const f of matching) assert.ok(Math.max(...f.nap) <= maxNap, `${f.id} peaks at ${Math.max(...f.nap)} m NAP`);
+  }
+});
+
+test('underRailWalls builds a solid retaining wall (top cap, closed end returns, buried foot) and w37746966 keeps no 3 m trench', () => {
+  const at = (x: number, y: number) => fromLocal(x, y) as [number, number];
+  const f: UnderRailFloor = {
+    id: 'w999@0,0',
+    pano: 'test-pano',
+    pts: [at(0, 0), at(20, 0)],
+    nap: [0, 0],
+    half: 2,
+    l: [5.5, 5.5],
+    r: [4.5, 4.5],
+    walls: [{ pts: [at(0, 3.5), at(20, 3.5)], lo: [0, 0], hi: [4, 4] }],
+  };
+  const m = underRailWalls(() => true, 0, [f]);
+  // Check top cap (upward normal nz > 0.9), front face (towards street, ny < -0.9), and closed end returns (nx < -0.9 and nx > 0.9).
+  let up = 0, front = 0, nearEnd = 0, farEnd = 0, minZ = Infinity, maxY = -Infinity;
+  for (let i = 0; i < m.positions.length; i += 3) {
+    minZ = Math.min(minZ, m.positions[i + 2]);
+    maxY = Math.max(maxY, m.positions[i + 1]);
+  }
+  for (let t = 0; t < m.indices.length; t += 3) {
+    const [a, b, c] = [m.indices[t] * 3, m.indices[t + 1] * 3, m.indices[t + 2] * 3], P = m.positions;
+    const e1 = [P[b] - P[a], P[b + 1] - P[a + 1], P[b + 2] - P[a + 2]];
+    const e2 = [P[c] - P[a], P[c + 1] - P[a + 1], P[c + 2] - P[a + 2]];
+    const nx = e1[1] * e2[2] - e1[2] * e2[1], ny = e1[2] * e2[0] - e1[0] * e2[2], nz = e1[0] * e2[1] - e1[1] * e2[0];
+    const l = Math.hypot(nx, ny, nz) || 1;
+    if (nz / l > 0.9) up++;
+    if (ny / l < -0.9) front++;
+    if (nx / l < -0.9) nearEnd++;
+    if (nx / l > 0.9) farEnd++;
+  }
+  assert.ok(up >= 2, 'top coping cap faces upward');
+  assert.ok(front >= 4, 'front face faces street');
+  assert.ok(nearEnd >= 4 && farEnd >= 4, 'both ends have closed return walls into the bank');
+  assert.ok(maxY >= 3.5 + WALL_DEPTH_M - 0.05, 'wall extends WALL_DEPTH_M back into the embankment');
+  assert.ok(minZ <= -0.75, 'wall foot is buried cleanly below street level');
+
+  const w377 = (FLOORS as unknown as UnderRailFloor[]).find(x => x.id.startsWith('w37746966@'));
+  assert.ok(w377, 'w37746966 floor exists');
+  assert.ok(Math.max(...w377.r) <= w377.half + WALL_PAD_M + 2.05, `w37746966 right reach ${Math.max(...w377.r)} stays within wall depth`);
+});
+
+test('Underpasses part 3 floors (w737950168, w404740726, w392182805, w1066645308) stay at street/footway level end to end', () => {
+  const list = FLOORS as unknown as UnderRailFloor[];
+  for (const [id, maxNap] of [
+    ['w737950168@4.9335,52.3708', 1.5],
+    ['w404740726@4.8737,52.4218', -0.6],
+    ['w392182805@4.9739,52.3435', 0.45],
+    ['w1066645308@4.9481,52.3108', -2.5],
+  ] as const) {
+    const f = list.find(x => x.id === id);
+    assert.ok(f, `expected floor ${id}`);
+    assert.ok(Math.max(...f.nap) <= maxNap, `${id} peaks at ${Math.max(...f.nap)} m NAP (> ${maxNap})`);
+  }
+});
+
+test('a floor without bl/br smoothly ramps out past its ends over FLOOR_BLEND_M instead of forming a vertical cliff (w37746966)', () => {
+  const [x0, y0] = toLocal(...base), [x1] = toLocal(...far);
+  const z = underRailRelief(() => 3, 0, [floor]);
+  // Stepping 1 cm past either end must stay continuous (no 2 m cliff).
+  assert.ok(Math.abs(z(x0 - 0.01, y0) - z(x0, y0)) < 0.05, `cliff at start: ${z(x0 - 0.01, y0)} vs ${z(x0, y0)}`);
+  assert.ok(Math.abs(z(x1 + 0.01, y0) - z(x1, y0)) < 0.05, `cliff at end: ${z(x1 + 0.01, y0)} vs ${z(x1, y0)}`);
+  // Mid-blend (1 m past end, FLOOR_BLEND_M = 2) is halfway between floor (1) and relief (3).
+  assert.ok(Math.abs(z(x0 - 1, y0) - 2) < 0.05, `mid-blend at x0-1: ${z(x0 - 1, y0)}`);
+  // Beyond FLOOR_BLEND_M, relief is untouched.
+  assert.equal(z(x0 - 3, y0), 3);
+  assert.equal(z(x1 + 3, y0), 3);
 });

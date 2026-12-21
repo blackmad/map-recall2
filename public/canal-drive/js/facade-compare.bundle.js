@@ -4041,11 +4041,11 @@
     }
     return hi > lo ? [lo, hi] : null;
   }
-  function arch(s, f7, e, hw, rise, z, hex3, proud) {
+  function arch(s, f7, e, hw, rise, z, hex3, proud, cx2 = 0) {
     const u = f7 + e * proud, n = 12;
     for (let i = 0; i < n; i++) {
       const a0 = Math.PI * i / n, a1 = Math.PI * (i + 1) / n;
-      s.tri([u, 0, z], [u, hw * Math.cos(a0), z + rise * Math.sin(a0)], [u, hw * Math.cos(a1), z + rise * Math.sin(a1)], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex3);
+      s.tri([u, cx2, z], [u, cx2 + hw * Math.cos(a0), z + rise * Math.sin(a0)], [u, cx2 + hw * Math.cos(a1), z + rise * Math.sin(a1)], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex3);
     }
   }
   var ROW_FINIAL = { w: 0.16, h: 0.38, capW: 0.26, capH: 0.16 };
@@ -4380,7 +4380,9 @@
     const slope = (x) => R * (1 - Math.abs(x) / d.half);
     const y0 = foot < d.half - 0.01 ? slope(-foot) + 0.04 : 0;
     const stone = rowCrownStone(c);
-    if (stone) stoneCrown(s, c, stone, prof, f7, e, d, y0, trimHex, openingZ(c, d, y0));
+    const copingHex = c.coping === "dark" ? "#362e29" : typeof c.coping === "string" && /^#[0-9a-f]{6}$/i.test(c.coping) ? c.coping : null;
+    if (copingHex) edgeBand(s, prof, f7, e, 0.07, foot, copingHex);
+    else if (stone) stoneCrown(s, c, stone, prof, f7, e, d, y0, trimHex, openingZ(c, d, y0));
     else edgeBand(s, prof, f7, e, c.shape === "point" ? 0.2 : 0.15, foot, trimHex);
     if (c.shape === "neck" && !stone) {
       const tN = T - d.cap;
@@ -4441,6 +4443,70 @@
         rect(s, f7, e, -0.025, 0.025, z0, zs, trimHex, PROUD_HI2 + 4e-3);
         return;
       }
+    }
+    if (c.hoist && c.shape === "spout") {
+      const bz = T - Math.min(0.45, spoutTop(c) * 0.45);
+      rect(s, f7, e, -0.17, 0.17, bz - 0.12, bz + 0.12, "#dcd6cb", PROUD_HI2 + 4e-3);
+      prism(s, [[-0.08, bz - 0.08], [0.08, bz - 0.08], [0.08, bz + 0.08], [-0.08, bz + 0.08]], f7, e, 0.92, 0.04, "#24201c");
+      rect(s, f7, e, -0.025, 0.025, bz - 0.42, bz - 0.08, "#1a1c1e", 0.86);
+    }
+    if (c.atticSideLights && c.atticSideLights > 0 && c.shape === "spout") {
+      const sideZ0 = y0 + 0.35, sideZ1 = Math.min(T - 0.85, sideZ0 + 0.95);
+      const spSide = spanAt(prof, sideZ1);
+      const maxX = spSide ? Math.min(-spSide[0], spSide[1]) - 0.3 : foot * 0.65;
+      if (sideZ1 - sideZ0 >= 0.5 && maxX > 1.3) {
+        const n = c.atticSideLights;
+        for (const sg of [-1, 1]) {
+          for (let j = 0; j < n; j++) {
+            const cx2 = sg * (1.05 + (j + 0.5) / n * (maxX - 1.05));
+            const whw = Math.min(0.32, (maxX - 1.05) / n * 0.3);
+            const zs = sideZ1 - whw * 0.7;
+            prism(s, [[cx2 - whw - 0.05, sideZ0 - 0.07], [cx2 + whw + 0.05, sideZ0 - 0.07], [cx2 + whw + 0.05, sideZ0], [cx2 - whw - 0.05, sideZ0]], f7, e, 0.09, 0.02, "#cfc6b4");
+            prism(s, [[cx2 - whw - 0.04, sideZ0], [cx2 - whw, sideZ0], [cx2 - whw, zs], [cx2 - whw - 0.04, zs]], f7, e, 0.055, 0.02, "#3a2b24");
+            prism(s, [[cx2 + whw, sideZ0], [cx2 + whw + 0.04, sideZ0], [cx2 + whw + 0.04, zs], [cx2 + whw, zs]], f7, e, 0.055, 0.02, "#3a2b24");
+            rect(s, f7, e, cx2 - whw, cx2 + whw, sideZ0, zs, GLASS, 0.015);
+            arch(s, f7, e, whw, whw * 0.7, zs, GLASS, 0.015, cx2);
+            prism(s, [[cx2 - whw, sideZ0 + (zs - sideZ0) * 0.52 - 0.018], [cx2 + whw, sideZ0 + (zs - sideZ0) * 0.52 - 0.018], [cx2 + whw, sideZ0 + (zs - sideZ0) * 0.52 + 0.018], [cx2 - whw, sideZ0 + (zs - sideZ0) * 0.52 + 0.018]], f7, e, 0.045, -0.015, "#1f2124");
+          }
+        }
+      }
+    }
+    if (c.hoist && (c.shape === "spout" || c.shutterHex)) {
+      const rise = Math.min(hw * 0.65, (z1 - z0) * 0.32), zs = z1 - rise;
+      const fHex = copingHex && !c.shutterHex && c.attic === 0 ? "#242628" : trimHex;
+      prism(s, [[-hw - fr - 0.07, z0 - fr - 0.08], [hw + fr + 0.07, z0 - fr - 0.08], [hw + fr + 0.07, z0 - fr + 0.01], [-hw - fr - 0.07, z0 - fr + 0.01]], f7, e, 0.1, 0.02, fHex);
+      prism(s, [[-hw - fr, z0 - fr], [-hw, z0 - fr], [-hw, zs], [-hw - fr, zs]], f7, e, 0.065, 0.02, fHex);
+      prism(s, [[hw, z0 - fr], [hw + fr, z0 - fr], [hw + fr, zs], [hw, zs]], f7, e, 0.065, 0.02, fHex);
+      prism(s, [[-hw, z0 - fr], [hw, z0 - fr], [hw, z0], [-hw, z0]], f7, e, 0.065, 0.02, fHex);
+      arch(s, f7, e, hw + fr, rise + fr * 0.5, zs, fHex, 0.055);
+      rect(s, f7, e, -hw, hw, z0, zs, GLASS, 0.015);
+      arch(s, f7, e, hw, rise, zs, GLASS, 0.06);
+      prism(s, [[-0.026, z0], [0.026, z0], [0.026, zs], [-0.026, zs]], f7, e, 0.052, -0.015, fHex);
+      const tz = z0 + (zs - z0) * 0.72;
+      prism(s, [[-hw, tz - 0.022], [hw, tz - 0.022], [hw, tz + 0.022], [-hw, tz + 0.022]], f7, e, 0.052, -0.015, fHex);
+      const rz = z0 + (zs - z0) * 0.42;
+      prism(s, [[-hw - 0.02, rz - 0.022], [hw + 0.02, rz - 0.022], [hw + 0.02, rz + 0.022], [-hw - 0.02, rz + 0.022]], f7, e, 0.092, -0.058, "#1a1c1e");
+      for (const bx of [-hw * 0.48, hw * 0.48]) {
+        prism(s, [[bx - 0.014, z0], [bx + 0.014, z0], [bx + 0.014, rz], [bx - 0.014, rz]], f7, e, 0.088, -0.06, "#1a1c1e");
+      }
+      if (c.shutterHex && /^#[0-9a-f]{6}$/i.test(c.shutterHex)) {
+        const sw = Math.min(hw * 0.88, Math.max(0.28, inner - hw - 0.08));
+        if (sw >= 0.24) {
+          for (const sg of [-1, 1]) {
+            const sa = sg < 0 ? -hw - fr - 0.02 - sw : hw + fr + 0.02;
+            const sb = sg < 0 ? -hw - fr - 0.02 : hw + fr + 0.02 + sw;
+            prism(s, [[sa, z0], [sb, z0], [sb, zs], [sa, zs]], f7, e, 0.068, -0.012, c.shutterHex);
+            const zm = zs + rise * 0.62;
+            const archPts = sg < 0 ? [[sa, zs], [sb, zs], [sb, z1], [sb - sw * 0.36, z1], [sb - sw * 0.8, zm]] : [[sa, zs], [sb, zs], [sa + sw * 0.8, zm], [sa + sw * 0.36, z1], [sa, z1]];
+            prism(s, archPts, f7, e, 0.068, -0.012, c.shutterHex);
+            for (const fz of [0.24, 0.76]) {
+              const hz = z0 + (zs - z0) * fz;
+              prism(s, [[sa + 0.02, hz - 0.026], [sb - 0.02, hz - 0.026], [sb - 0.02, hz + 0.026], [sa + 0.02, hz + 0.026]], f7, e, 0.084, -0.066, "#1a1c1e");
+            }
+          }
+        }
+      }
+      return;
     }
     rect(s, f7, e, -hw - fr, hw + fr, z0 - fr, z1 + fr, trimHex);
     rect(s, f7, e, -hw, hw, z0, z1, GLASS, PROUD_HI2);
@@ -15067,6 +15133,153 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   var cornerFitOn = flag3("__canalRecallCornerFit", "cornerFit", "CORNER_FIT");
   var garageFitOn = flag3("__canalRecallGarageFit", "garageFit", "GARAGE_FIT");
 
+  // src/canalRecall/warehouseBayLayout.ts
+  var WAREHOUSE_RECESS_M = {
+    window: 0.2,
+    loadingDoor: 0.22,
+    groundDoor: 0.24,
+    groundPortal: 0.26
+  };
+  var WAREHOUSE_GLASS_HEX = "#1e2a34";
+  function computeWarehouseOpenings(p) {
+    if (!p.warehouseBays.length || p.storeys < 2) return [];
+    const out = [];
+    const totalRows = p.storeys + (p.groundLevel ? 1 : 0);
+    const groundTop = p.base + p.groundM;
+    const push = (op) => {
+      if (op.a1 <= 0 || op.a0 >= p.edgeLen) return;
+      if (op.a1 - op.a0 < 0.12 || op.z1 - op.z0 < 0.25) return;
+      out.push(op);
+    };
+    for (const wb of p.warehouseBays) {
+      const fw = wb.x1 - wb.x0;
+      const cx2 = (wb.x0 + wb.x1) / 2;
+      if (fw < 2.2 || wb.x1 <= 0 || wb.x0 >= p.edgeLen) continue;
+      if (wb.variant === "modern-split") {
+        const winA = wb.x0 + fw * 0.08;
+        const winB = wb.x0 + fw * 0.35;
+        const archX = wb.x0 + fw * 0.46;
+        const maxWhw = Math.min(0.42, Math.max(0.2, archX - winB - 0.14));
+        for (let k = 0; k < totalRows; k++) {
+          const isGround = k === 0 && p.groundLevel;
+          const baseZ = isGround ? p.base : groundTop + (k - (p.groundLevel ? 1 : 0)) * p.storeyM;
+          const sh = isGround ? p.groundM : p.storeyM;
+          const z0 = baseZ + (isGround ? 0.14 : sh * 0.34);
+          const z1 = Math.min(p.top - 0.62, isGround ? groundTop - 0.08 : baseZ + sh * 0.9);
+          if (z1 - z0 >= 0.65) {
+            push({ a0: winA, a1: winB, z0, z1, depth: WAREHOUSE_RECESS_M.window, isGround, backHex: WAREHOUSE_GLASS_HEX, kind: "modern-wide" });
+          }
+          const az0 = baseZ + sh * 0.26;
+          const az1 = Math.min(p.top - 0.68, isGround ? groundTop - 0.1 : baseZ + sh * 0.78);
+          if (az1 - az0 >= 0.45) {
+            push({ a0: archX - maxWhw, a1: archX + maxWhw, z0: az0, z1: az1, depth: WAREHOUSE_RECESS_M.window, isGround, backHex: WAREHOUSE_GLASS_HEX, kind: "side-arch" });
+          }
+        }
+        continue;
+      }
+      const sideCount = wb.sideBays ?? (fw >= 9.5 ? 3 : 1);
+      const hw = Math.max(0.55, Math.min(0.88, fw * (sideCount >= 3 ? 0.075 : 0.145)));
+      const sw = Math.max(0.46, Math.min(0.8, hw * 0.92));
+      const fx0 = cx2 - hw;
+      const fx1 = cx2 + hw;
+      if (wb.continuousShaft && p.groundLevel) {
+        const sHw = hw * 0.92;
+        const sx0 = cx2 - sHw;
+        const sx1 = cx2 + sHw;
+        const gTop = Math.min(groundTop - 0.04, p.base + p.groundM * 0.96);
+        push({
+          a0: sx0 - 0.56,
+          a1: sx1 + 0.56,
+          z0: p.base,
+          z1: gTop - 0.12,
+          depth: WAREHOUSE_RECESS_M.groundPortal,
+          isGround: true,
+          backHex: "#202428",
+          kind: "ground-portal"
+        });
+      }
+      for (let k = 0; k < totalRows; k++) {
+        const isGround = k === 0 && p.groundLevel;
+        const baseZ = isGround ? p.base : groundTop + (k - (p.groundLevel ? 1 : 0)) * p.storeyM;
+        const sh = isGround ? p.groundM : p.storeyM;
+        const z0 = baseZ + (isGround ? 0.06 : 0.14);
+        const z1 = Math.min(p.top - 0.14, isGround ? groundTop - 0.1 : baseZ + sh * 0.85);
+        if (z1 - z0 < 0.8) continue;
+        if (wb.continuousShaft) {
+          if (!isGround) {
+            const sHw = hw * 0.92;
+            push({
+              a0: cx2 - sHw,
+              a1: cx2 + sHw,
+              z0: z0 + 0.04,
+              z1: z1 - 0.04,
+              depth: WAREHOUSE_RECESS_M.loadingDoor,
+              isGround: false,
+              backHex: WAREHOUSE_GLASS_HEX,
+              kind: "loading-shaft"
+            });
+          }
+        } else {
+          const isPaintedGround = isGround && !!wb.groundDoorHex;
+          const isPaleGround = isPaintedGround && /^#[d-f]/i.test(wb.groundDoorHex);
+          const backHex = isPaintedGround && !isPaleGround ? wb.groundDoorHex : WAREHOUSE_GLASS_HEX;
+          push({
+            a0: fx0,
+            a1: fx1,
+            z0: isGround ? p.base : z0,
+            z1,
+            depth: isGround ? WAREHOUSE_RECESS_M.groundDoor : WAREHOUSE_RECESS_M.loadingDoor,
+            isGround,
+            backHex,
+            kind: "loading-arch"
+          });
+        }
+        if (sideCount > 0) {
+          const hasShuttersAny = !!wb.shutterHex && (!wb.shutterStoreys || wb.shutterStoreys.some((idx) => idx > 0));
+          const leftA = wb.x0 + 0.22;
+          const leftB = hasShuttersAny ? Math.max(leftA + 0.72, fx0 - 0.05 - sw * 0.88) : wb.continuousShaft && isGround ? fx0 - 0.75 : fx0 - 0.16;
+          const rightB = wb.x1 - 0.22;
+          const rightA = hasShuttersAny ? Math.min(rightB - 0.72, fx1 + 0.05 + sw * 0.88) : wb.continuousShaft && isGround ? fx1 + 0.75 : fx1 + 0.16;
+          const tallGround = isGround && wb.continuousShaft;
+          const wz0 = isGround ? p.base + sh * (tallGround ? 0.1 : 0.24) : baseZ + sh * (wb.sideShape === "square" ? 0.24 : 0.3);
+          const wz1 = Math.min(p.top - 0.2, isGround ? groundTop - 0.1 : baseZ + sh * (wb.sideShape === "square" ? 0.8 : 0.76));
+          for (const [isRight, za, zb] of [[false, leftA, leftB], [true, rightA, rightB]]) {
+            const spanW = zb - za;
+            if (spanW < 0.5) continue;
+            const cellW = spanW / sideCount;
+            const whw = Math.max(
+              0.24,
+              Math.min(
+                wb.sideShape === "square" ? 0.48 : wb.continuousShaft ? 0.34 : 0.42,
+                cellW * (wb.sideShape === "square" ? 0.38 : 0.3)
+              )
+            );
+            for (let j = 0; j < sideCount; j++) {
+              const wx = za + (j + 0.5) * cellW;
+              const sideDoor = isGround && isRight && j === sideCount - 1 && sideCount === 1;
+              const oz0 = sideDoor ? p.base : wz0;
+              const oz1 = sideDoor ? Math.min(p.top - 0.2, groundTop - 0.1) : wz1;
+              if (oz1 - oz0 < 0.45) continue;
+              const isPaleSideDoor = !!(sideDoor && wb.groundDoorHex && /^#[d-f]/i.test(wb.groundDoorHex));
+              const backHex = sideDoor && wb.groundDoorHex && !isPaleSideDoor ? wb.groundDoorHex : WAREHOUSE_GLASS_HEX;
+              push({
+                a0: wx - whw,
+                a1: wx + whw,
+                z0: oz0,
+                z1: oz1,
+                depth: sideDoor ? WAREHOUSE_RECESS_M.groundDoor : WAREHOUSE_RECESS_M.window,
+                isGround,
+                backHex,
+                kind: sideDoor ? "side-door" : wb.sideShape === "square" ? "side-square" : "side-arch"
+              });
+            }
+          }
+        }
+      }
+    }
+    return out;
+  }
+
   // src/canalRecall/facadeOrnaments.ts
   var WHITE = "#efece4";
   var CREAM = "#e4d9bf";
@@ -15116,11 +15329,37 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     return out;
   }
   function aroundDoor(c, a0, a1, margin = 0.12) {
+    const cuts = [];
     const d = doorSpan(c);
-    if (!d) return [[a0, a1]];
-    const out = [], l = d.x - d.hw - margin, r = d.x + d.hw + margin;
-    if (l > a0 + 0.05) out.push([a0, Math.min(a1, l)]);
-    if (r < a1 - 0.05) out.push([Math.max(a0, r), a1]);
+    if (d) cuts.push([d.x - d.hw - margin, d.x + d.hw + margin]);
+    if (c.rowDress?.warehouseBays?.length && c.groundLevel) {
+      const ops = computeWarehouseOpenings({
+        edgeLen: c.f.len,
+        base: c.base,
+        top: c.top,
+        groundLevel: true,
+        storeys: c.layout.storeys,
+        groundM: c.layout.groundM,
+        storeyM: c.layout.storeyM,
+        warehouseBays: c.rowDress.warehouseBays
+      });
+      for (const op of ops) {
+        if (op.isGround && (op.kind === "loading-arch" || op.kind === "ground-portal" || op.kind === "side-door")) {
+          const pad = op.kind === "ground-portal" ? 0.14 : 0.1;
+          cuts.push([op.a0 - pad, op.a1 + pad]);
+        }
+      }
+    }
+    if (!cuts.length) return [[a0, a1]];
+    cuts.sort((p, q2) => p[0] - q2[0]);
+    const out = [];
+    let cur = a0;
+    for (const [l, r] of cuts) {
+      if (l > cur + 0.05) out.push([cur, Math.min(a1, l)]);
+      if (r > cur) cur = r;
+      if (cur >= a1 - 0.05) break;
+    }
+    if (cur < a1 - 0.05) out.push([cur, a1]);
     return out;
   }
   function storeysThatFit(c, s, perWindow, max) {
@@ -16403,6 +16642,383 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     // on the wall's middle whatever its windows, the dark-red loading doors half covered the upper windows of one canal
     // front in ten. A warehouse states them: the belt look's pakhuis type (beltLook WAREHOUSE_EXTRAS), a series' extras or a
     // register, all forced (registerForce), so they still draw there.
+    { id: "row-warehouse-bay", styles: ["canal", "c19", "school", "postwar", "modern"], p: 0, wide: true, street: true, group: "warehouse-bay", build: (c, s) => {
+      const wbs = c.rowDress?.warehouseBays;
+      if (!wbs?.length || c.layout.storeys < 2) return;
+      const wallHex = c.wallHex ?? "#6b4238";
+      const glassLower = WAREHOUSE_GLASS_HEX, glassUpper = "#293947";
+      const timberHex = "#2a221c", archBrick = shadeHex2(wallHex, 0.76);
+      const totalRows = c.layout.storeys + (c.groundLevel ? 1 : 0);
+      const groundTop = c.base + c.layout.groundM;
+      const pt2 = (a, o, z) => [
+        c.f.x0 + c.f.ux * a + c.f.nx * o,
+        c.f.y0 + c.f.uy * a + c.f.ny * o,
+        z
+      ];
+      const cBox = (a0, a1, o0, o1, z0, z1, hex3, bottom = false) => {
+        const x0 = Math.max(0, a0), x1 = Math.min(c.f.len, a1);
+        if (x1 - x0 < 0.015 || z1 - z0 < 0.015 || o1 - o0 < 4e-3) return;
+        s.box(c.f, x0, x1, o0, o1, z0, z1, hex3, bottom);
+      };
+      const cRect = (a0, a1, z0, z1, out, hex3) => {
+        const x0 = Math.max(0, a0), x1 = Math.min(c.f.len, a1);
+        if (x1 - x0 < 0.015 || z1 - z0 < 0.015) return;
+        s.wallQuad(c.f, [[x0, z0], [x1, z0], [x1, z1], [x0, z1]], out, hex3);
+      };
+      const cTrap = (b0, b1, t0, t1, z0, z1, out, hex3) => {
+        const xb0 = Math.max(0, b0), xb1 = Math.min(c.f.len, b1);
+        const xt0 = Math.max(0, t0), xt1 = Math.min(c.f.len, t1);
+        if (Math.max(xb1 - xb0, xt1 - xt0) < 0.015 || z1 - z0 < 0.015) return;
+        s.wallQuad(c.f, [[xb0, z0], [xb1, z0], [xt1, z1], [xt0, z1]], out, hex3);
+      };
+      const edgeRibbon = (a0, z0, a1, z1, o0, o1, nxSign, hex3) => {
+        if (Math.max(a0, a1) <= 0 || Math.min(a0, a1) >= c.f.len) return;
+        const ca0 = Math.max(0, Math.min(c.f.len, a0)), ca1 = Math.max(0, Math.min(c.f.len, a1));
+        const da = a1 - a0, dz = z1 - z0;
+        const t0 = Math.abs(da) > 1e-4 ? (ca0 - a0) / da : 0;
+        const t1 = Math.abs(da) > 1e-4 ? (ca1 - a0) / da : 1;
+        const cz0 = z0 + dz * t0, cz1 = z0 + dz * t1;
+        if (Math.hypot(ca1 - ca0, cz1 - cz0) < 0.015) return;
+        const segA = ca1 - ca0, segZ = cz1 - cz0;
+        const n = [c.f.ux * (-segZ * nxSign), c.f.uy * (-segZ * nxSign), segA * nxSign];
+        s.quad(pt2(ca0, o0, cz0), pt2(ca1, o0, cz1), pt2(ca1, o1, cz1), pt2(ca0, o1, cz0), n, hex3);
+      };
+      const archHead3D = (ax, hw, zArch, rise, depth, ringHex, frameHex) => {
+        if (rise < 0.03 || hw < 0.04) return;
+        const zm = zArch + rise * 0.62, zTop = zArch + rise;
+        const hwM = hw * 0.78, hwT = hw * 0.34;
+        const soffitHex = shadeHex2(wallHex, 0.48);
+        cTrap(ax - hw - 0.01, ax - hw, ax - hw - 0.01, ax - hwM, zArch, zm, 6e-3, wallHex);
+        cTrap(ax + hw, ax + hw + 0.01, ax + hwM, ax + hw + 0.01, zArch, zm, 6e-3, wallHex);
+        cTrap(ax - hw - 0.01, ax - hwM, ax - hw - 0.01, ax - hwT, zm, zTop + 0.01, 6e-3, wallHex);
+        cTrap(ax + hwM, ax + hw + 0.01, ax + hwT, ax + hw + 0.01, zm, zTop + 0.01, 6e-3, wallHex);
+        const soffitBack = -0.075;
+        edgeRibbon(ax - hw, zArch, ax - hwM, zm, soffitBack, 8e-3, -1, soffitHex);
+        edgeRibbon(ax - hwM, zm, ax - hwT, zTop, soffitBack, 8e-3, -1, soffitHex);
+        edgeRibbon(ax - hwT, zTop, ax + hwT, zTop, soffitBack, 8e-3, -1, shadeHex2(wallHex, 0.36));
+        edgeRibbon(ax + hwT, zTop, ax + hwM, zm, soffitBack, 8e-3, -1, soffitHex);
+        edgeRibbon(ax + hwM, zm, ax + hw, zArch, soffitBack, 8e-3, -1, soffitHex);
+        const rw = 0.065;
+        cTrap(ax - hw - rw, ax - hw, ax - hwM - rw, ax - hwM, zArch, zm, 0.024, ringHex);
+        cTrap(ax + hw, ax + hw + rw, ax + hwM, ax + hwM + rw, zArch, zm, 0.024, ringHex);
+        cTrap(ax - hwM - rw, ax - hwM, ax - hwT - rw * 0.7, ax - hwT, zm, zTop + rw * 0.6, 0.024, ringHex);
+        cTrap(ax + hwM, ax + hwM + rw, ax + hwT, ax + hwT + rw * 0.7, zm, zTop + rw * 0.6, 0.024, ringHex);
+        cTrap(ax - hwT - rw * 0.7, ax + hwT + rw * 0.7, ax - hwT - rw * 0.4, ax + hwT + rw * 0.4, zTop, zTop + rw * 0.75, 0.024, ringHex);
+        const clr = 0.015;
+        const ft = Math.min(0.095, Math.max(0.065, hw * 0.16));
+        const ohw = Math.max(0.05, hw - clr), ohwM = Math.max(0.04, hwM - clr), ohwT = Math.max(0.03, hwT - clr);
+        const ihw = Math.max(0.03, hw - ft), ihwM = ihw * 0.78, ihwT = ihw * 0.34;
+        const izTop = Math.max(zm + 0.02, zTop - ft * 0.85);
+        const izm = zArch + (izTop - zArch) * 0.62;
+        const fOut = -0.088, fBack = -depth + 0.02;
+        const frameSoffit = shadeHex2(frameHex, 0.82);
+        cTrap(ax - ohw, ax - ihw, ax - ohwM, ax - ihwM, zArch, izm, fOut, frameHex);
+        cTrap(ax + ihw, ax + ohw, ax + ihwM, ax + ohwM, zArch, izm, fOut, frameHex);
+        cTrap(ax - ohwM, ax - ihwM, ax - ohwT, ax - ihwT, izm, izTop, fOut, frameHex);
+        cTrap(ax + ihwM, ax + ohwM, ax + ihwT, ax + ohwT, izm, izTop, fOut, frameHex);
+        cTrap(ax - ohwT, ax + ohwT, ax - ohwT * 0.82, ax + ohwT * 0.82, izTop, zTop - clr, fOut, frameHex);
+        edgeRibbon(ax - ihw, zArch, ax - ihwM, izm, fBack, fOut, -1, frameSoffit);
+        edgeRibbon(ax - ihwM, izm, ax - ihwT, izTop, fBack, fOut, -1, frameSoffit);
+        edgeRibbon(ax - ihwT, izTop, ax + ihwT, izTop, fBack, fOut, -1, shadeHex2(frameHex, 0.74));
+        edgeRibbon(ax + ihwT, izTop, ax + ihwM, izm, fBack, fOut, -1, frameSoffit);
+        edgeRibbon(ax + ihwM, izm, ax + ihw, zArch, fBack, fOut, -1, frameSoffit);
+      };
+      const recessedGlass = (a0, a1, z0, z1, splitZ, depth) => {
+        const o = -depth + 0.015;
+        if (splitZ > z0 + 0.08 && splitZ < z1 - 0.08) {
+          cRect(a0, a1, z0, splitZ, o, glassLower);
+          cRect(a0, a1, splitZ, z1, o, glassUpper);
+        } else {
+          cRect(a0, a1, z0, z1, o, glassLower);
+        }
+      };
+      const recessedPanelDoor = (a0, a1, z0, z1, depth, doorHex) => {
+        const w = a1 - a0, h = z1 - z0;
+        const oBack = -depth + 0.02, oFront = -depth + 0.065;
+        const panelHex = shadeHex2(doorHex, 0.8);
+        const stileW = Math.min(0.11, w * 0.16);
+        cRect(a0, a1, z0, z1, oBack, panelHex);
+        cBox(a0, a0 + stileW, oBack, oFront, z0, z1, doorHex);
+        cBox(a1 - stileW, a1, oBack, oFront, z0, z1, doorHex);
+        if (w > 0.95) cBox((a0 + a1) / 2 - 0.035, (a0 + a1) / 2 + 0.035, oBack, oFront, z0, z1, doorHex);
+        cBox(a0 + stileW, a1 - stileW, oBack, oFront, z0, z0 + Math.min(0.18, h * 0.1), doorHex);
+        const lockZ = z0 + h * 0.44;
+        cBox(a0 + stileW, a1 - stileW, oBack, oFront, lockZ - 0.06, lockZ + 0.06, doorHex, true);
+        cBox(a0 + stileW, a1 - stileW, oBack, oFront, z1 - Math.min(0.14, h * 0.08), z1, doorHex, true);
+      };
+      const sideWindow = (wx, whw, wz0, wz1, opts) => {
+        if (wx + whw <= 0 || wx - whw >= c.f.len || wz1 - wz0 < 0.45) return;
+        const depth = opts.isDoor ? WAREHOUSE_RECESS_M.groundDoor : WAREHOUSE_RECESS_M.window;
+        const sillHex = opts.sillHex ?? STONE;
+        const a0 = wx - whw, a1 = wx + whw;
+        const ft = Math.min(0.06, whw * 0.22);
+        const oBack = -depth + 0.015, oFrame = -0.095, oBar = -0.105;
+        if (opts.square) {
+          const fHex2 = opts.frameHex ?? "#24272a";
+          const clr2 = 0.015;
+          cBox(a0 - 0.06, a1 + 0.06, -depth, 0.095, wz0 - 0.075, wz0 + 0.01, sillHex, true);
+          cBox(a0 + clr2, a0 + ft, oBack, oFrame, wz0 + clr2, wz1 - clr2, fHex2);
+          cBox(a1 - ft, a1 - clr2, oBack, oFrame, wz0 + clr2, wz1 - clr2, fHex2);
+          cBox(a0 + ft, a1 - ft, oBack, oFrame, wz0 + clr2, wz0 + ft, fHex2);
+          cBox(a0 + ft, a1 - ft, oBack, oFrame, wz1 - ft, wz1 - clr2, fHex2, true);
+          const mz = (wz0 + wz1) / 2;
+          recessedGlass(a0 + ft, a1 - ft, wz0 + ft, wz1 - ft, mz, depth);
+          cBox(wx - 0.022, wx + 0.022, oBack + 0.01, oBar, wz0 + ft, wz1 - ft, fHex2);
+          cBox(a0 + ft, a1 - ft, oBack + 0.01, oBar, mz - 0.022, mz + 0.022, fHex2, true);
+          return;
+        }
+        const archH = Math.min(whw * 0.85, (wz1 - wz0) * 0.4);
+        const zSp = wz1 - archH;
+        const isPaleSideDoor = !!(opts.isDoor && opts.doorHex && /^#[d-f]/i.test(opts.doorHex));
+        const fHex = isPaleSideDoor ? opts.doorHex : opts.frameHex ?? "#2b2520";
+        const doorBaseZ = opts.isDoor ? c.base + 0.08 : wz0;
+        const clr = 0.015;
+        if (opts.isDoor) {
+          cBox(a0 - 0.06, a1 + 0.06, -depth, 0.13, c.base, doorBaseZ, BLUESTONE, false);
+        } else {
+          cBox(a0 - 0.06, a1 + 0.06, -depth, 0.095, wz0 - 0.075, wz0 + 0.01, sillHex, true);
+        }
+        cBox(a0 + clr, a0 + ft, oBack, oFrame, doorBaseZ + (opts.isDoor ? 0 : clr), zSp, fHex);
+        cBox(a1 - ft, a1 - clr, oBack, oFrame, doorBaseZ + (opts.isDoor ? 0 : clr), zSp, fHex);
+        if (!opts.isDoor) cBox(a0 + ft, a1 - ft, oBack, oFrame, wz0 + clr, wz0 + ft, fHex);
+        archHead3D(wx, whw, zSp, archH, depth, archBrick, fHex);
+        if (opts.isDoor && opts.doorHex && !isPaleSideDoor) {
+          recessedPanelDoor(a0 + ft, a1 - ft, doorBaseZ, zSp, depth, opts.doorHex);
+          cRect(a0 + ft, a1 - ft, zSp, wz1 - ft, oBack, glassUpper);
+          cBox(a0 + ft, a1 - ft, oBack + 0.01, oBar, zSp - 0.025, zSp + 0.025, fHex, true);
+        } else {
+          const mz = opts.isDoor ? doorBaseZ + (wz1 - doorBaseZ) * 0.44 : wz0 + (zSp - wz0) * 0.56;
+          recessedGlass(a0 + ft, a1 - ft, doorBaseZ + (opts.isDoor ? 0 : ft), wz1 - ft, mz, depth);
+          const barHex = isPaleSideDoor ? opts.doorHex : opts.frameHex ?? IRON;
+          cBox(a0 + ft, a1 - ft, oBack + 0.01, oBar, mz - 0.02, mz + 0.02, barHex, true);
+          if (isPaleSideDoor || whw >= 0.36) {
+            cBox(wx - 0.018, wx + 0.018, oBack + 0.01, oBar, doorBaseZ + (opts.isDoor ? 0.02 : ft), zSp, barHex);
+          }
+        }
+      };
+      const shutterLeaf = (side, sa, sb, z0, zArch, z1, hex3) => {
+        const wLeaf = sb - sa;
+        if (wLeaf < 0.22 || sb <= 0 || sa >= c.f.len) return;
+        const o0 = 0.015, o1 = 0.075;
+        cBox(sa, sb, o0, o1, z0, zArch, hex3, true);
+        const panelHex = shadeHex2(hex3, 0.84);
+        const inset = Math.min(0.08, wLeaf * 0.16);
+        if (wLeaf > 0.3 && zArch - z0 > 0.55) {
+          cBox(sa + inset, sb - inset, o1, o1 + 8e-3, z0 + 0.1, zArch - 0.1, panelHex);
+          const midZ = (z0 + zArch) / 2;
+          cBox(sa + 0.01, sb - 0.01, o1, o1 + 0.012, midZ - 0.04, midZ + 0.04, hex3, true);
+        }
+        const rise = z1 - zArch;
+        if (rise > 0.03) {
+          const zm = zArch + rise * 0.62;
+          const sideHex = shadeHex2(hex3, 0.78);
+          if (side === "L") {
+            const xM = sb - wLeaf * 0.8, xT = sb - wLeaf * 0.36;
+            cTrap(sa, sb, xM, sb, zArch, zm, o1, hex3);
+            cTrap(xM, sb, xT, sb, zm, z1, o1, hex3);
+            edgeRibbon(sa, zArch, xM, zm, o0, o1, 1, sideHex);
+            edgeRibbon(xM, zm, xT, z1, o0, o1, 1, sideHex);
+            edgeRibbon(xT, z1, sb, z1, o0, o1, 1, sideHex);
+            edgeRibbon(sb, zArch, sb, z1, o0, o1, 1, sideHex);
+          } else {
+            const xM = sa + wLeaf * 0.8, xT = sa + wLeaf * 0.36;
+            cTrap(sa, sb, sa, xM, zArch, zm, o1, hex3);
+            cTrap(sa, xM, sa, xT, zm, z1, o1, hex3);
+            edgeRibbon(sb, zArch, xM, zm, o0, o1, -1, sideHex);
+            edgeRibbon(xM, zm, xT, z1, o0, o1, -1, sideHex);
+            edgeRibbon(xT, z1, sa, z1, o0, o1, -1, sideHex);
+            edgeRibbon(sa, zArch, sa, z1, o0, o1, -1, sideHex);
+          }
+        }
+        for (const fz of [0.22, 0.78]) {
+          const hz = z0 + (zArch - z0) * fz;
+          const h0 = side === "L" ? sa + wLeaf * 0.14 : sa + 0.01;
+          const h1 = side === "L" ? sb - 0.01 : sb - wLeaf * 0.14;
+          cBox(h0, h1, o1, o1 + 0.018, hz - 0.03, hz + 0.03, IRON, true);
+          const px0 = side === "L" ? sb - 0.02 : sa - 0.03;
+          const px1 = side === "L" ? sb + 0.03 : sa + 0.02;
+          cBox(px0, px1, 6e-3, o1 + 0.018, hz - 0.035, hz + 0.035, IRON, true);
+        }
+      };
+      const julietRailing3D = (a0, a1, z0, rz) => {
+        const o0 = 0.06, o1 = 0.098;
+        cBox(a0, a1, o0 - 5e-3, o1, rz - 0.024, rz + 0.024, IRON, true);
+        cBox(a0, a1, o0, o1 - 5e-3, z0 + 0.03, z0 + 0.065, IRON, true);
+        cBox(a0, a0 + 0.03, -0.05, o1, rz - 0.022, rz + 0.022, IRON, true);
+        cBox(a1 - 0.03, a1, -0.05, o1, rz - 0.022, rz + 0.022, IRON, true);
+        const mid = (a0 + a1) / 2, span2 = a1 - a0;
+        for (const bx of [mid - span2 * 0.3, mid, mid + span2 * 0.3]) {
+          cBox(bx - 0.015, bx + 0.015, o0 + 4e-3, o1 - 6e-3, z0 + 0.055, rz - 0.015, IRON);
+        }
+      };
+      for (const wb of wbs) {
+        const fw = wb.x1 - wb.x0, cx2 = (wb.x0 + wb.x1) / 2;
+        if (fw < 2.2 || wb.x1 <= 0 || wb.x0 >= c.f.len) continue;
+        if (wb.variant === "modern-split") {
+          const splitX = wb.x0 + fw * 0.56;
+          cBox(wb.x0 + 0.04, splitX, 0, 0.08, c.top - 0.55, c.top, "#9ea3a6", true);
+          const winA = wb.x0 + fw * 0.08, winB = wb.x0 + fw * 0.35;
+          const archX = wb.x0 + fw * 0.46;
+          const maxWhw = Math.min(0.42, Math.max(0.2, archX - winB - 0.14));
+          const depth = WAREHOUSE_RECESS_M.window;
+          for (let k = 0; k < totalRows; k++) {
+            const isGround = k === 0 && c.groundLevel;
+            const baseZ = isGround ? c.base : storeyZ(c, k - (c.groundLevel ? 1 : 0));
+            const sh = isGround ? c.layout.groundM : c.layout.storeyM;
+            const z0 = baseZ + (isGround ? 0.14 : sh * 0.34);
+            const z1 = Math.min(c.top - 0.62, isGround ? groundTop - 0.08 : baseZ + sh * 0.9);
+            if (z1 - z0 >= 0.65) {
+              if (!isGround) cBox(winA, winB, 0, 0.045, baseZ - 0.04, z0 - 0.07, CREAM, true);
+              cBox(winA - 0.05, winB + 0.05, -depth, 0.085, z0 - 0.07, z0 + 0.01, "#b8b4aa", true);
+              const fHex = "#c8c4ba", clr = 0.015;
+              cBox(winA + clr, winA + 0.065, -depth + 0.015, -0.09, z0 + clr, z1 - clr, fHex);
+              cBox(winB - 0.065, winB - clr, -depth + 0.015, -0.09, z0 + clr, z1 - clr, fHex);
+              cBox(winA + 0.065, winB - 0.065, -depth + 0.015, -0.09, z0 + clr, z0 + 0.065, fHex);
+              cBox(winA + 0.065, winB - 0.065, -depth + 0.015, -0.09, z1 - 0.065, z1 - clr, fHex, true);
+              recessedGlass(winA + 0.065, winB - 0.065, z0 + 0.065, z1 - 0.065, (z0 + z1) / 2, depth);
+              cBox((winA + winB) / 2 - 0.028, (winA + winB) / 2 + 0.028, -depth + 0.025, -0.1, z0 + 0.06, z1 - 0.06, fHex);
+            }
+            sideWindow(archX, maxWhw, baseZ + sh * 0.26, Math.min(c.top - 0.68, isGround ? groundTop - 0.1 : baseZ + sh * 0.78), { frameHex: "#b8b4aa", sillHex: "#8d8982" });
+          }
+          continue;
+        }
+        const sideCount = wb.sideBays ?? (fw >= 9.5 ? 3 : 1);
+        const hw = Math.max(0.55, Math.min(0.88, fw * (sideCount >= 3 ? 0.075 : 0.145)));
+        const sw = Math.max(0.46, Math.min(0.8, hw * 0.92));
+        const fx0 = cx2 - hw, fx1 = cx2 + hw;
+        const frameHex = wb.frameHex ?? WHITE;
+        const isDarkFrame = /^#[0-5]/i.test(frameHex);
+        const sideSillHex = wb.continuousShaft ? shadeHex2(wallHex, 0.78) : isDarkFrame && !wb.sideFrameHex ? "#524942" : STONE;
+        if (wb.continuousShaft) {
+          const sHw = hw * 0.92, sx0 = cx2 - sHw, sx1 = cx2 + sHw;
+          const gTop = Math.min(groundTop - 0.04, c.base + c.layout.groundM * 0.96);
+          const shaftZ0 = c.groundLevel ? gTop : c.base;
+          cBox(sx0 - 0.08, sx0 + 0.03, -0.12, 0.055, shaftZ0, c.top - 0.08, WHITE);
+          cBox(sx1 - 0.03, sx1 + 0.08, -0.12, 0.055, shaftZ0, c.top - 0.08, WHITE);
+          if (c.groundLevel) {
+            const gDepth = WAREHOUSE_RECESS_M.groundPortal;
+            const gDoorZ0 = c.base + 0.08;
+            cBox(sx0 - 0.68, sx1 + 0.68, -gDepth, 0.14, c.base, gDoorZ0, BLUESTONE, false);
+            cBox(sx0 - 0.68, sx1 + 0.68, -gDepth + 0.01, 0.075, gTop - 0.14, gTop, WHITE, true);
+            cBox(sx0 - 0.68, sx0 - 0.545, -gDepth + 0.01, 0.065, gDoorZ0, gTop - 0.14, WHITE);
+            cBox(sx1 + 0.545, sx1 + 0.68, -gDepth + 0.01, 0.065, gDoorZ0, gTop - 0.14, WHITE);
+            const sideMidZ = gDoorZ0 + (gTop - gDoorZ0) * 0.52;
+            recessedGlass(sx0 - 0.545, sx0 - 0.045, gDoorZ0, gTop - 0.14, sideMidZ, gDepth);
+            recessedGlass(sx1 + 0.045, sx1 + 0.545, gDoorZ0, gTop - 0.14, sideMidZ, gDepth);
+            cBox(sx0 - 0.54, sx0 - 0.05, -gDepth + 0.02, -0.14, sideMidZ - 0.025, sideMidZ + 0.025, "#24272a", true);
+            cBox(sx1 + 0.05, sx1 + 0.54, -gDepth + 0.02, -0.14, sideMidZ - 0.025, sideMidZ + 0.025, "#24272a", true);
+            recessedPanelDoor(sx0 + 0.045, sx1 - 0.045, gDoorZ0, gTop - 0.14, gDepth, "#24272a");
+            cBox(sx0 - 0.045, sx0 + 0.045, -gDepth + 0.02, 0.05, gDoorZ0, gTop - 0.14, WHITE);
+            cBox(sx1 - 0.045, sx1 + 0.045, -gDepth + 0.02, 0.05, gDoorZ0, gTop - 0.14, WHITE);
+          }
+        }
+        for (let k = 0; k < totalRows; k++) {
+          const isGround = k === 0 && c.groundLevel;
+          const baseZ = isGround ? c.base : storeyZ(c, k - (c.groundLevel ? 1 : 0));
+          const sh = isGround ? c.layout.groundM : c.layout.storeyM;
+          const z0 = baseZ + (isGround ? 0.06 : 0.14);
+          const z1 = Math.min(c.top - 0.14, isGround ? groundTop - 0.1 : baseZ + sh * 0.85);
+          if (z1 - z0 < 0.8) continue;
+          const archRise2 = Math.min(0.28, hw * 0.34);
+          const zArch = z1 - archRise2;
+          if (wb.continuousShaft) {
+            if (!isGround) {
+              const sHw = hw * 0.92, sx0 = cx2 - sHw, sx1 = cx2 + sHw;
+              const gz0 = z0 + 0.04, gz1 = z1 - 0.04;
+              const depth = WAREHOUSE_RECESS_M.loadingDoor;
+              cBox(sx0 - 0.06, sx1 + 0.06, -depth, 0.085, baseZ - 0.06, gz0 + 0.01, WHITE, true);
+              cBox(sx0, sx1, -depth + 0.015, -0.095, gz1 - 0.06, gz1, WHITE, true);
+              const tz = gz0 + (gz1 - gz0) * 0.72;
+              recessedGlass(sx0 + 0.03, sx1 - 0.03, gz0, gz1 - 0.06, tz, depth);
+              cBox(cx2 - 0.028, cx2 + 0.028, -depth + 0.025, -0.1, gz0, gz1 - 0.05, WHITE);
+              cBox(sx0 + 0.03, sx1 - 0.03, -depth + 0.025, -0.1, tz - 0.026, tz + 0.026, WHITE, true);
+              const rz = gz0 + (gz1 - gz0) * 0.36;
+              julietRailing3D(sx0 + 0.02, sx1 - 0.02, gz0, rz);
+            }
+          } else {
+            const depth = isGround ? WAREHOUSE_RECESS_M.groundDoor : WAREHOUSE_RECESS_M.loadingDoor;
+            const isPaintedGround = isGround && !!wb.groundDoorHex;
+            const isPaleGround = isPaintedGround && /^#[d-f]/i.test(wb.groundDoorHex);
+            const doorFrame = isPaleGround ? wb.groundDoorHex : frameHex;
+            const ringHex = wb.archedImposts ? CREAM : archBrick;
+            const doorBaseZ = isGround ? c.base + 0.09 : z0;
+            if (isGround) {
+              cBox(fx0 - 0.08, fx1 + 0.08, -depth, 0.14, c.base, doorBaseZ, BLUESTONE, false);
+            } else {
+              cBox(fx0 - 0.08, fx1 + 0.08, -depth, 0.105, z0 - 0.08, z0 + 0.01, isDarkFrame ? STONE : WHITE, true);
+            }
+            if (wb.archedImposts) {
+              cBox(fx0 - 0.15, fx0 + 0.01, 0, 0.08, zArch - 0.04, zArch + 0.08, CREAM, true);
+              cBox(fx1 - 0.01, fx1 + 0.15, 0, 0.08, zArch - 0.04, zArch + 0.08, CREAM, true);
+            }
+            const ft = 0.075, clr = 0.015;
+            cBox(fx0 + clr, fx0 + ft, -depth + 0.015, -0.095, doorBaseZ + (isGround ? 0 : clr), zArch, doorFrame);
+            cBox(fx1 - ft, fx1 - clr, -depth + 0.015, -0.095, doorBaseZ + (isGround ? 0 : clr), zArch, doorFrame);
+            if (!isGround) cBox(fx0 + ft, fx1 - ft, -depth + 0.015, -0.095, z0 + clr, z0 + 0.065, doorFrame);
+            archHead3D(cx2, hw, zArch, archRise2, depth, ringHex, doorFrame);
+            const ghw = Math.max(0.25, hw - ft), gz0 = isGround ? doorBaseZ : z0 + 0.065;
+            const tz = gz0 + (zArch - gz0) * 0.78;
+            if (isPaintedGround && !isPaleGround) {
+              recessedPanelDoor(cx2 - ghw, cx2 + ghw, gz0, zArch, depth, wb.groundDoorHex);
+              cRect(cx2 - ghw, cx2 + ghw, zArch, z1 - 0.06, -depth + 0.015, glassUpper);
+              cBox(cx2 - ghw, cx2 + ghw, -depth + 0.025, -0.1, zArch - 0.025, zArch + 0.025, doorFrame, true);
+            } else {
+              recessedGlass(cx2 - ghw, cx2 + ghw, gz0, z1 - 0.06, tz, depth);
+              cBox(cx2 - 0.028, cx2 + 0.028, -depth + 0.025, -0.105, gz0, z1 - 0.07, doorFrame);
+              cBox(cx2 - ghw, cx2 + ghw, -depth + 0.025, -0.105, tz - 0.026, tz + 0.026, doorFrame, true);
+            }
+            if (!isGround) {
+              const rz = gz0 + (zArch - gz0) * 0.4;
+              julietRailing3D(fx0 + 0.03, fx1 - 0.03, z0, rz);
+            }
+          }
+          const drawShutters = !!wb.shutterHex && (wb.shutterStoreys ? wb.shutterStoreys.includes(k) : !isGround || wb.groundShutters !== false);
+          if (drawShutters && wb.shutterHex) {
+            shutterLeaf("L", fx0 - 0.03 - sw, fx0 - 0.03, z0, zArch, z1, wb.shutterHex);
+            shutterLeaf("R", fx1 + 0.03, fx1 + 0.03 + sw, z0, zArch, z1, wb.shutterHex);
+          }
+          if (wb.quoins) {
+            const qw = 0.16, qh = 0.14;
+            for (const fz of [0.18, 0.52, 0.84]) {
+              const qz = z0 + (zArch - z0) * fz;
+              cBox(fx0 - qw, fx0, 0, 0.055, qz - qh / 2, qz + qh / 2, CREAM, true);
+              cBox(fx1, fx1 + qw, 0, 0.055, qz - qh / 2, qz + qh / 2, CREAM, true);
+            }
+          }
+          if (sideCount > 0) {
+            const hasShuttersAny = !!wb.shutterHex && (!wb.shutterStoreys || wb.shutterStoreys.some((idx) => idx > 0));
+            const leftA = wb.x0 + 0.22;
+            const leftB = hasShuttersAny ? Math.max(leftA + 0.72, fx0 - 0.05 - sw * 0.88) : wb.continuousShaft && isGround ? fx0 - 0.75 : fx0 - 0.16;
+            const rightB = wb.x1 - 0.22;
+            const rightA = hasShuttersAny ? Math.min(rightB - 0.72, fx1 + 0.05 + sw * 0.88) : wb.continuousShaft && isGround ? fx1 + 0.75 : fx1 + 0.16;
+            const tallGround = isGround && wb.continuousShaft;
+            const wz0 = isGround ? c.base + sh * (tallGround ? 0.1 : 0.24) : baseZ + sh * (wb.sideShape === "square" ? 0.24 : 0.3);
+            const wz1 = Math.min(c.top - 0.2, isGround ? groundTop - 0.1 : baseZ + sh * (wb.sideShape === "square" ? 0.8 : 0.76));
+            for (const [isRight, za, zb] of [[false, leftA, leftB], [true, rightA, rightB]]) {
+              const spanW = zb - za;
+              if (spanW < 0.5) continue;
+              const cellW = spanW / sideCount;
+              const whw = Math.max(0.24, Math.min(wb.sideShape === "square" ? 0.48 : wb.continuousShaft ? 0.34 : 0.42, cellW * (wb.sideShape === "square" ? 0.38 : 0.3)));
+              for (let j = 0; j < sideCount; j++) {
+                const wx = za + (j + 0.5) * cellW;
+                const sideDoor = isGround && isRight && j === sideCount - 1 && sideCount === 1;
+                sideWindow(wx, whw, sideDoor ? c.base + 0.04 : wz0, sideDoor ? Math.min(c.top - 0.2, groundTop - 0.1) : wz1, {
+                  isDoor: sideDoor,
+                  doorHex: sideDoor ? wb.groundDoorHex : void 0,
+                  frameHex: !isGround ? wb.sideFrameHex : void 0,
+                  sillHex: sideSillHex,
+                  square: !sideDoor && wb.sideShape === "square"
+                });
+              }
+            }
+          }
+        }
+        if (wb.hoist && cx2 >= 0.1 && cx2 <= c.f.len - 0.1) {
+          s.box(c.f, cx2 - 0.09, cx2 + 0.09, 0, 0.95, c.top - 0.36, c.top - 0.18, timberHex, true);
+          s.box(c.f, cx2 - 0.02, cx2 + 0.02, 0.82, 0.88, c.top - 0.72, c.top - 0.36, IRON);
+        }
+      }
+    } },
     { id: "warehouse-shutters", styles: ["canal"], p: 0, wide: true, street: true, group: "axis", build: (c, s, r) => {
       if (c.layout.storeys < 2 || c.f.len < 4.5) return;
       const x = c.f.len / 2, hex3 = pickOf(LUIKEN, r), hw = Math.min(0.62, c.layout.bayWidthM * 0.13);
@@ -20044,9 +20660,27 @@ ${HIGHLIGHT_GLSL}`
     }
   }
   function clearOfDoors(c, a0, a1, margin = 0.04) {
+    const cuts = doorSpans(c).map((d) => [d.x - d.hw - margin, d.x + d.hw + margin]);
+    if (c.rowDress?.warehouseBays?.length && c.groundLevel) {
+      const ops = computeWarehouseOpenings({
+        edgeLen: c.f.len,
+        base: c.base,
+        top: c.top,
+        groundLevel: true,
+        storeys: c.layout.storeys,
+        groundM: c.layout.groundM,
+        storeyM: c.layout.storeyM,
+        warehouseBays: c.rowDress.warehouseBays
+      });
+      for (const op of ops) {
+        if (op.isGround && (op.kind === "loading-arch" || op.kind === "ground-portal" || op.kind === "side-door" || op.z0 < c.base + 0.52)) {
+          const pad = op.kind === "ground-portal" ? 0.14 : 0.08;
+          cuts.push([op.a0 - pad, op.a1 + pad]);
+        }
+      }
+    }
     let out = [[a0, a1]];
-    for (const d of doorSpans(c)) {
-      const l = d.x - d.hw - margin, r = d.x + d.hw + margin;
+    for (const [l, r] of cuts) {
       out = out.flatMap(([u, v]) => r <= u || l >= v ? [[u, v]] : [...l > u + 0.05 ? [[u, l]] : [], ...r < v - 0.05 ? [[r, v]] : []]);
     }
     return out;
@@ -20465,7 +21099,7 @@ ${HIGHLIGHT_GLSL}`
       for (const [u, v] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) roofBox(c, s, u - 0.06, u + 0.06, v - 0.06, v + 0.06, c.z, c.z + 1.6, IRON2);
     } }
   ];
-  var EXTRA_BUDGET = { wall: 180, sideWall: 30, building: 230, streetReserve: 160, stoopWall: 60, rowWall: 1600, rowGlazing: 1600 };
+  var EXTRA_BUDGET = { wall: 180, sideWall: 30, building: 230, streetReserve: 160, stoopWall: 60, rowWall: 1600, rowGlazing: 1600, rowWarehouseBay: 1600 };
   var FIRST = [
     "kroonlijst",
     "console-cornice",
@@ -20572,6 +21206,7 @@ ${HIGHLIGHT_GLSL}`
     "row-sash",
     "row-erker",
     "row-balcony",
+    "row-warehouse-bay",
     "postwar-dark-erkers",
     "postwar-white-erkers",
     "postwar-brick-erkers",

@@ -56,7 +56,7 @@ async function drawnTiles(def: RowDef, cond: Cond, work: string, ppm: number) {
     const dir = path.join(work, cond.name, m.pandId);
     if (!fs.existsSync(path.join(dir, 'front.png'))) {
       const spec = cond.specsDir && fs.existsSync(path.join(cond.specsDir, `${m.pandId}.json`)) ? path.join(cond.specsDir, `${m.pandId}.json`) : null;
-      const args = ['--import', 'tsx', 'scripts/house-preview/preview.ts', m.pandId, '--route', spec ? 'spec' : 'generic', '--ppm', String(ppm), '--out', dir, ...(spec ? ['--spec', spec] : [])];
+      const args = ['--import', 'tsx', 'scripts/house-preview/preview.ts', m.pandId, '--route', spec ? 'spec' : 'generic', '--ppm', String(ppm), '--out', dir, ...(spec ? ['--spec', spec] : []), ...(m.wall ? ['--wall', m.wall] : [])];
       const r = spawnSync('node', args, { encoding: 'utf8', cwd: REPO, env: { ...process.env, ...cond.env } });
       if (r.status !== 0) { console.error(`${cond.name} ${m.pandId}: preview failed\n${(r.stderr || r.stdout).slice(-500)}`); continue; }
     }

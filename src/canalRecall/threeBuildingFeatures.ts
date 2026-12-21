@@ -32,7 +32,7 @@ import { designUnitOf } from './designUnits/drawProps.js';
 import { replanTerraceRoof, roofPlanForFeature, roofTrianglesForOutline, roofTrianglesForOutlineUncut, type RoofDims, type RoofPlan } from './roofMesh.js';
 import { sourceVisualRoof } from './sourceVisualRoof.js';
 import { BAY_LAYER_COUNT, BAY_STYLES, FATIH_MASONRY_LAYER, bayLayer, bayLookFor, bayPreset } from './bayLook.js';
-import { ROW_FRONT_EXTRAS, rowFrontShopHex, type RowHeadsDraw, type RowGlazingDraw, type RowGroundWallDraw, type RowBasementDraw } from './houseLine/rowFront.js';
+import { ROW_FRONT_EXTRAS, rowFrontShopHex, type RowHeadsDraw, type RowGlazingDraw, type RowGroundWallDraw, type RowBasementDraw, type RowWarehouseBayDraw } from './houseLine/rowFront.js';
 import { segmentPoolDraw, wallVarietyOn } from './look/measuredWallPool.js';
 import { wallRunsOn } from './look/wallFamilies.js';
 import { unifyComplexWalls, type ComplexPart } from './look/wallRows.js';
@@ -144,8 +144,9 @@ function applyFlatRoof(building: MeshBuilding, p: Record<string, unknown>, look:
   if (!flatRoofSurfaceEnabled()) return;
   const surfaceLayer = flatRoofSurfaceLayer();
   if (surfaceLayer !== null) building.lid = { ...building.lid, surfaceLayer };
-  // A design-unit member's flat top sits behind its cornice with nothing wall-coloured over the eaves line (no lip, no box).
-  building.flatRoof = { lip: areaM2 >= lipMinAreaM2(LIP_MIN_M2) && !designUnitOf(p), box: areaM2 >= BOX_MIN_M2 && !building.measuredRoof?.furniture.length && !designUnitOf(p), areaM2 };
+  // A design-unit member or stated warehouse row sits behind its cornice/gable with no guessed generic roof box.
+  const noRoofBox = !!designUnitOf(p) || !!(p.rowDress as { warehouseBays?: unknown[] } | undefined)?.warehouseBays?.length;
+  building.flatRoof = { lip: areaM2 >= lipMinAreaM2(LIP_MIN_M2) && !noRoofBox, box: areaM2 >= BOX_MIN_M2 && !building.measuredRoof?.furniture.length && !noRoofBox, areaM2 };
 }
 
 /**
@@ -186,7 +187,7 @@ function applyLargeTier(building: MeshBuilding, p: Record<string, unknown>, look
 /** House rows: a feature's `rowDress` (houseLine/rowFront.ts rowDressOf), validated. */
 type RowSide = 'left' | 'right' | 'centre';
 const rowSideOf = (v: unknown): RowSide | null => v === 'left' || v === 'right' || v === 'centre' ? v : null;
-function rowDressOf(v: unknown): { omitExtras?: string[]; cornice?: string; corniceDress?: import('./houseSpec/row/types.js').RowCorniceDress; heads?: RowHeadsDraw[]; extras?: string[]; stoop?: { side: RowSide; steps?: false; form?: 'straight' | 'side' | 'double'; railing?: true; doorcase?: import('./houseSpec/row/types.js').RowDoorcase }; door?: { side: RowSide; index?: number; bays?: number; doorcase?: import('./houseSpec/row/types.js').RowDoorcase }; balcony?: { storeys: number[]; axis: 'centre' | 'all' }; erker?: { storeys: number[]; kind: 'box' | 'canted'; roofBalcony?: true; width?: 'full'; side?: 'left' | 'right' }; windowShare?: number; mullionShare?: number; glazing?: RowGlazingDraw; floorsM?: number[]; groundWalls?: RowGroundWallDraw[]; basements?: RowBasementDraw[]; shopFront?: { frameHex: string; side: RowSide } } | null {
+function rowDressOf(v: unknown): { omitExtras?: string[]; cornice?: string; corniceDress?: import('./houseSpec/row/types.js').RowCorniceDress; heads?: RowHeadsDraw[]; extras?: string[]; stoop?: { side: RowSide; steps?: false; form?: 'straight' | 'side' | 'double'; railing?: true; doorcase?: import('./houseSpec/row/types.js').RowDoorcase }; door?: { side: RowSide; index?: number; bays?: number; doorcase?: import('./houseSpec/row/types.js').RowDoorcase }; balcony?: { storeys: number[]; axis: 'centre' | 'all' }; erker?: { storeys: number[]; kind: 'box' | 'canted'; roofBalcony?: true; width?: 'full'; side?: 'left' | 'right' }; windowShare?: number; mullionShare?: number; glazing?: RowGlazingDraw; floorsM?: number[]; groundWalls?: RowGroundWallDraw[]; basements?: RowBasementDraw[]; warehouseBays?: RowWarehouseBayDraw[]; shopFront?: { frameHex: string; side: RowSide } } | null {
   if (!v || typeof v !== 'object') return null;
   const ws = (v as { windowShare?: unknown }).windowShare, windowShare = typeof ws === 'number' && ws > 0.3 && ws < 0.95 ? { windowShare: ws } : {};
   const ms = (v as { mullionShare?: unknown }).mullionShare, mullionShare = typeof ms === 'number' && ms > 0 && ms < 0.6 ? { mullionShare: ms } : {};
@@ -204,6 +205,24 @@ function rowDressOf(v: unknown): { omitExtras?: string[]; cornice?: string; corn
   const fl = (v as { floorsM?: unknown }).floorsM, floorsM = Array.isArray(fl) && fl.length && fl.every(x => typeof x === 'number' && Number.isFinite(x)) ? { floorsM: fl as number[] } : {};
   // Stated basement fronts (row-basement), each validated.
   const bs = (v as { basements?: unknown }).basements, basements = Array.isArray(bs) ? (bs as RowBasementDraw[]).filter(b => b && Number.isFinite(b.a0) && Number.isFinite(b.a1) && typeof b.hex === 'string' && /^#[0-9a-f]{6}$/i.test(b.hex)).map(b => ({ a0: b.a0, a1: b.a1, hex: b.hex, head: b.head === 'segmental' ? 'segmental' as const : 'round' as const, doors: Array.isArray(b.doors) ? b.doors.filter(d => Array.isArray(d) && d.length === 2 && d.every(Number.isFinite)).map(d => [d[0], d[1]] as [number, number]) : [] })) : [];
+  // Stated warehouse loading-door bays (row-warehouse-bay), each validated.
+  const hexOk = (s: unknown) => typeof s === 'string' && /^#[0-9a-f]{6}$/i.test(s) ? s.toLowerCase() : undefined;
+  const wbs = (v as { warehouseBays?: unknown }).warehouseBays, warehouseBays = Array.isArray(wbs) ? (wbs as RowWarehouseBayDraw[]).filter(w => w && Number.isFinite(w.a0) && Number.isFinite(w.a1) && w.a1 > w.a0).map(w => ({
+    a0: w.a0, a1: w.a1,
+    ...(hexOk(w.shutterHex) ? { shutterHex: hexOk(w.shutterHex) } : {}),
+    ...(w.groundShutters === false ? { groundShutters: false } : {}),
+    ...(Array.isArray(w.shutterStoreys) && w.shutterStoreys.every(k => Number.isInteger(k) && k >= 0) ? { shutterStoreys: w.shutterStoreys } : {}),
+    ...(w.quoins === true ? { quoins: true as const } : {}),
+    ...(w.archedImposts === true ? { archedImposts: true as const } : {}),
+    ...(w.hoist === true ? { hoist: true as const } : {}),
+    ...(typeof w.sideBays === 'number' && Number.isInteger(w.sideBays) && w.sideBays >= 0 && w.sideBays <= 4 ? { sideBays: w.sideBays } : {}),
+    ...(hexOk(w.groundDoorHex) ? { groundDoorHex: hexOk(w.groundDoorHex) } : {}),
+    ...(hexOk(w.frameHex) ? { frameHex: hexOk(w.frameHex) } : {}),
+    ...(hexOk(w.sideFrameHex) ? { sideFrameHex: hexOk(w.sideFrameHex) } : {}),
+    ...(w.sideShape === 'square' ? { sideShape: 'square' as const } : {}),
+    ...(w.continuousShaft === true ? { continuousShaft: true as const } : {}),
+    ...(w.variant === 'modern-split' ? { variant: 'modern-split' as const } : {}),
+  })) : [];
   const gws = (v as { groundWalls?: unknown }).groundWalls, groundWalls = Array.isArray(gws) ? (gws as RowGroundWallDraw[]).filter(g => g && Number.isFinite(g.a0) && Number.isFinite(g.a1) && typeof g.hex === 'string' && /^#[0-9a-f]{6}$/i.test(g.hex)).map(g => ({ a0: g.a0, a1: g.a1, hex: g.hex, top: g.top === 'plain' || g.top === 'scrolled' ? g.top : 'ledge' as const })) : [];
   const steps = d.stoop && (d.stoop as { steps?: unknown }).steps === false ? { steps: false as const } : {};
   // The flight's form and railing as the ground states them (house rows stoops, Herengracht 130, 148).
@@ -224,7 +243,7 @@ function rowDressOf(v: unknown): { omitExtras?: string[]; cornice?: string; corn
     ...(cd.centre === 'pediment' || cd.centre === 'segmental' || cd.centre === 'balustrade' ? { centre: cd.centre as 'pediment' | 'segmental' | 'balustrade' } : {}),
     ...(typeof cd.centreShare === 'number' && cd.centreShare > 0.1 && cd.centreShare <= 1 ? { centreShare: cd.centreShare } : {}),
   } } : {};
-  const out = { ...(omitExtras.length ? { omitExtras } : {}), ...(typeof d.cornice === 'string' ? { cornice: d.cornice } : {}), ...corniceDress, ...(heads.length ? { heads } : {}), ...(extras.length ? { extras } : {}), ...(side ? { stoop: { side, ...steps, ...stoopForm, ...stoopRail, ...doorcase } } : {}), ...(door ? { door } : {}), ...(balcony ? { balcony } : {}), ...(erker ? { erker } : {}), ...windowShare, ...mullionShare, ...glazing, ...floorsM, ...(groundWalls.length ? { groundWalls } : {}), ...(basements.length ? { basements } : {}), ...shopFront };
+  const out = { ...(omitExtras.length ? { omitExtras } : {}), ...(typeof d.cornice === 'string' ? { cornice: d.cornice } : {}), ...corniceDress, ...(heads.length ? { heads } : {}), ...(extras.length ? { extras } : {}), ...(side ? { stoop: { side, ...steps, ...stoopForm, ...stoopRail, ...doorcase } } : {}), ...(door ? { door } : {}), ...(balcony ? { balcony } : {}), ...(erker ? { erker } : {}), ...windowShare, ...mullionShare, ...glazing, ...floorsM, ...(groundWalls.length ? { groundWalls } : {}), ...(basements.length ? { basements } : {}), ...(warehouseBays.length ? { warehouseBays } : {}), ...shopFront };
   return Object.keys(out).length ? out : null;
 }
 
@@ -656,13 +675,14 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
       // frieze sits above (Kinkerstraat 100-106: the block course ran under the consoles).
       const band = ROW_CORNICE_BAND_M[String(dress?.cornice ?? 'none')] ?? 0;
       if (band > 0) building.parapetM = band;
-      const ids = [...(dress?.heads?.length ? ['row-heads'] : []), ...(dress?.cornice ? ['row-cornice'] : []), ...(dress?.extras ?? []), ...(dress?.erker ? ['row-erker'] : [])];
+      const isWarehouse = !!dress?.warehouseBays?.length;
+      const ids = [...(!isWarehouse && dress?.heads?.length ? ['row-heads'] : []), ...(dress?.cornice ? ['row-cornice'] : []), ...(dress?.extras ?? []), ...(dress?.erker ? ['row-erker'] : [])];
       const register = Array.isArray(p.registerForce) ? p.registerForce as string[] : [];
       if (dress) building.rowDress = dress;
       building.registerForce = [...register, ...ids];
       building.specFieldsForce = ids;
       delete building.specBandM;
-      building.onlyExtras = [...ROW_FRONT_EXTRAS.filter(id => (!boxed || (id !== 'window-sills' && id !== 'white-window-frames')) && !dress?.omitExtras?.includes(id)), ...register, ...ids, ...(p.rowFrontHoist ? ['hoist-beam'] : [])];
+      building.onlyExtras = [...ROW_FRONT_EXTRAS.filter(id => (!boxed && !isWarehouse || (id !== 'window-sills' && id !== 'white-window-frames' && (!isWarehouse || id !== 'door-surround'))) && !dress?.omitExtras?.includes(id)), ...register, ...ids, ...(p.rowFrontHoist ? ['hoist-beam'] : [])];
     }
     if (building.shopfront || building.shop) {
       // The photo's shopfront colour, muted (the row keeps its variety); none read: the plain dark band.

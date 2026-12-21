@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 1,
+  "id": "onderstation-westerpark",
+  "pand": "0363100012078545",
+  "brief": "scripts/landmarks/onderstation-westerpark-brief.md",
+  "signature": [
+    "schakelgebouw-balcony-corbels-erkers",
+    "schakelgebouw-blue-folding-doors",
+    "volta-arched-entrance-and-sign",
+    "volta-six-tall-upper-windows",
+    "curved-gelijkrichtersgebouw-pavilion",
+    "schakelgebouw-roof-railing",
+    "ingenieurswoning-sunburst-gables",
+    "ingenieurswoning-staggered-se-bays",
+    "blue-glazed-brick-bands"
+  ],
+  "walls": [
+    {
+      "tag": "w01-209",
+      "bearing": 209,
+      "lengthM": 20.9,
+      "centre": [4.882037, 52.3859135],
+      "evidence": "photo",
+      "panoId": "2025_10_02_08_47_34_00156",
+      "capturedAt": "2025-10-02",
+      "checked": true,
+      "items": [
+        {
+          "id": "volta-arched-entrance-and-sign",
+          "kind": "lettering",
+          "where": "left reactantieruimte (VOLTA) ground floor, centred at t = 4.4 m (u = 1.5 m), arch y = 0.0..3.8 m, VOLTA sign y = 4.2..6.0 m",
+          "approxSizeM": [3.9, 6.0],
+          "seenIn": "2025_10_02_08_47_34_00156",
+          "plan": "modelled",
+          "note": "Deep semicircular arched entrance with brick voussoir arch ring and white-framed glazed double doors + fanlight, topped by the rectangular framed VOLTA sign with 3D block letters"
+        },
+        {
+          "id": "volta-six-tall-upper-windows",
+          "kind": "window-shape",
+          "where": "left reactantieruimte (VOLTA) upper floor, 6 uniform tall vertical 3-pane windows spanning t = 0.7..8.3 m, y = 6.5..11.2 m",
+          "approxSizeM": [7.6, 4.7],
+          "seenIn": "2025_10_02_08_47_34_00156",
+          "plan": "modelled",
+          "note": "Six tall narrow cut-in windows with white 3-pane frames, continuous light stone sill, brick piers and overhanging white roof cornice at y = 12.05 m"
+        },
+        {
+          "id": "schakelgebouw-blue-folding-doors",
+          "kind": "other",
+          "where": "right schakelgebouw ground floor, 3 segmental-arched bays spanning t = 9.5..20.3 m, y = 0.0..4.9 m",
+          "approxSizeM": [10.8, 4.9],
+          "seenIn": "2025_10_02_08_47_34_00156",
+          "plan": "modelled",
+          "note": "Central wide segmental-arched double entrance door with glazed fanlight flanked by two tall bright-blue folding steel doors open against the piers, with matching segmental-arched twin windows on left and right bays"
+        },
+        {
+          "id": "schakelgebouw-balcony-corbels-erkers",
+          "kind": "balcony-ironwork",
+          "where": "right schakelgebouw 1st floor, full-width cantilevered brick balcony (y = 6.1..7.3 m) on 8 sculpted light-stone corbels (y = 5.2..6.1 m) carrying two corner bay windows (erkers) with bright-blue shutters and flat white overhanging roofs (y = 7.3..10.5 m)",
+          "approxSizeM": [11.8, 5.3],
+          "seenIn": "2025_10_02_08_47_34_00156",
+          "plan": "modelled",
+          "note": "Cantilevered masonry balcony with recessed decorative brick parapet panels on 8 stepped stone corbels, flanked by left and right projecting bay windows with bright-blue shuttered twin lights and central 3-window recessed bay topped by checkerboard brick panels"
+        },
+        {
+          "id": "schakelgebouw-roof-railing",
+          "kind": "balcony-ironwork",
+          "where": "right schakelgebouw top roofline above overhanging white cornice, y = 16.45..17.45 m",
+          "approxSizeM": [11.8, 1.0],
+          "seenIn": "2025_10_02_08_47_34_00156",
+          "plan": "modelled",
+          "note": "Dark grey-green tubular steel roof safety railing with vertical stanchions and two horizontal rails running the full width above the 16.45 m flat roof"
+        },
+        {
+          "id": "blue-glazed-brick-bands",
+          "kind": "other",
+          "where": "ground floor of schakelgebouw and ingenieurswoning at y = 1.6 m and y = 2.6 m (schakelgebouw y = 1.9 m and 3.4 m)",
+          "approxSizeM": [20.0, 0.25],
+          "seenIn": "2025_10_02_08_47_34_00156",
+          "plan": "modelled",
+          "note": "Signature 1915 Publieke Werken horizontal dark-blue glazed brick bands linking the schakelgebouw and ingenieurswoning"
+        }
+      ]
+    },
+    {
+      "tag": "w02-29",
+      "bearing": 29,
+      "lengthM": 15.6,
+      "centre": [4.881929, 52.386124],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "ne-pavilion-inferred-windows",
+          "kind": "window-shape",
+          "where": "north-east railway-facing wall of the 8.5 m west pavilion (gelijkrichtersgebouw), y = 2.0..6.2 m",
+          "approxSizeM": [15.5, 8.5],
+          "seenIn": "inferred",
+          "plan": "modelled",
+          "note": "No unobstructed panorama (faces raised railway embankment); modelled in the same reddish-brown brick, concrete plinth, overhanging white eaves and cut-in industrial white-framed windows with concrete lintels as w04-273"
+        }
+      ]
+    },
+    {
+      "tag": "w03-29",
+      "bearing": 29,
+      "lengthM": 15.1,
+      "centre": [4.882136, 52.386068],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "ne-substation-inferred-windows",
+          "kind": "window-shape",
+          "where": "north-east railway-facing rear wall of VOLTA hall (12.05 m) and schakelgebouw (16.45 m)",
+          "approxSizeM": [15.1, 16.45],
+          "seenIn": "inferred",
+          "plan": "modelled",
+          "note": "No unobstructed panorama (faces raised railway embankment); modelled with cut-in vertical multi-pane white windows matching the front brick/cornice systems of the 12.05 m and 16.45 m blocks"
+        }
+      ]
+    },
+    {
+      "tag": "w04-273",
+      "bearing": 273,
+      "lengthM": 11.8,
+      "centre": [4.881825, 52.386105],
+      "evidence": "photo",
+      "panoId": "2025_09_29_05_45_16_00781",
+      "capturedAt": "2025-09-29",
+      "checked": true,
+      "items": [
+        {
+          "id": "curved-gelijkrichtersgebouw-pavilion",
+          "kind": "window-shape",
+          "where": "west straight wall w04-273 (10.8 m) and curved SW corner (e17-e21) of the 8.5 m west pavilion",
+          "approxSizeM": [22.0, 8.5],
+          "seenIn": "2025_09_29_05_45_16_00781",
+          "plan": "modelled",
+          "note": "Reddish-brown brick pavilion with light-grey concrete plinth, overhanging white eaves fascia, left blue steel utility door, paired tall white windows with stepped concrete lintel/sill, large 3x3 industrial window over bright-blue double doors on w04-273, four tall white-framed windows with continuous concrete lintel/sill around the curved SW corner (TMX7316010203-002054_pano_0000_000171), and concrete corner buttress pier at the VOLTA junction"
+        }
+      ]
+    },
+    {
+      "tag": "w05-29",
+      "bearing": 29,
+      "lengthM": 10.9,
+      "centre": [4.882293, 52.3860005],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "ne-villa-inferred-windows",
+          "kind": "window-shape",
+          "where": "north-east rear wall of the ingenieurswoning and rear of schakelgebouw",
+          "approxSizeM": [10.9, 13.0],
+          "seenIn": "inferred",
+          "plan": "modelled",
+          "note": "Only nearby panorama (recording_2025-06-17_10-48-55_00764) is inside the railway underpass and does not show the building wall; modelled with cut-in white-framed residential windows matching the 1915 ingenieurswoning brick and stone-lintel system"
+        }
+      ]
+    },
+    {
+      "tag": "w06-210",
+      "bearing": 210,
+      "lengthM": 6.9,
+      "centre": [4.882229, 52.385869],
+      "evidence": "photo",
+      "panoId": "2025_10_02_08_47_34_00159",
+      "capturedAt": "2025-10-02",
+      "checked": true,
+      "items": [
+        {
+          "id": "ingenieurswoning-sunburst-gables",
+          "kind": "other",
+          "where": "SW gable front w06-210 (eaves 12.6 m, ridge 15.6 m) and SE gable bay w09-119 (eaves 12.6 m, ridge 15.2 m)",
+          "approxSizeM": [6.8, 3.0],
+          "seenIn": "2025_10_02_08_47_34_00159",
+          "plan": "modelled",
+          "note": "Symmetric pitched gables with overhanging white timber bargeboards and decorative white radial sunburst gable truss in the peak above the attic twin window, over stacked tripartite white windows, red entrance door with arched fanlight, wide segmental-arched ground window, and blue glazed brick bands"
+        }
+      ]
+    },
+    {
+      "tag": "w07-119",
+      "bearing": 119,
+      "lengthM": 4.8,
+      "centre": [4.88229, 52.385873],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-17_10-48-55_00771",
+      "capturedAt": "2025-06-17",
+      "checked": true,
+      "items": [
+        {
+          "id": "ingenieurswoning-staggered-se-bays",
+          "kind": "balcony-ironwork",
+          "where": "SE staggered bay w07-119 (4.8 m), y = 0.0..12.6 m under tiled pitched roof",
+          "approxSizeM": [4.8, 12.6],
+          "seenIn": "recording_2025-06-17_10-48-55_00771",
+          "plan": "modelled",
+          "note": "Ground-floor 3-part segmental-arched window with blue glazed brick bands, 1st-floor row of 4 tall white-framed windows, 2nd-floor decorative brick balustrade with recessed open loggia and window behind, topped by white overhanging eaves with rafter tails and dark-brown tiled roof"
+        }
+      ]
+    },
+    {
+      "tag": "w08-120",
+      "bearing": 120,
+      "lengthM": 4.7,
+      "centre": [4.882386, 52.3859375],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-17_10-48-55_00769",
+      "capturedAt": "2025-06-17",
+      "checked": true,
+      "items": [
+        {
+          "id": "ingenieurswoning-se-timber-erker",
+          "kind": "window-shape",
+          "where": "northernmost SE bay w08-120 (4.8 m), 2nd-floor projecting white timber bay window (serre/erker) on left, tall window on right, wide segmental-arched ground window",
+          "approxSizeM": [4.8, 12.6],
+          "seenIn": "recording_2025-06-17_10-48-55_00769",
+          "plan": "modelled",
+          "note": "2nd-floor projecting white-painted timber bay window on brackets beside a tall white window, 1st-floor tall window on right, wide segmental-arched 4-light ground window with blue glazed brick bands, white eaves with rafter tails and pitched dark-brown tiled roof"
+        }
+      ]
+    },
+    {
+      "tag": "w09-119",
+      "bearing": 119,
+      "lengthM": 4.7,
+      "centre": [4.8823705, 52.3858945],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-17_10-48-55_00770",
+      "capturedAt": "2025-06-17",
+      "checked": true,
+      "items": [
+        {
+          "id": "ingenieurswoning-se-gable-bay",
+          "kind": "window-shape",
+          "where": "projecting middle SE gabled bay w09-119 (4.7 m), matching w06-210 sunburst gable",
+          "approxSizeM": [4.7, 15.2],
+          "seenIn": "b_20241121_0951_Track22_Sphere_00130",
+          "plan": "modelled",
+          "note": "Projecting SE gable with white bargeboard and sunburst timber truss in peak, attic twin window, 2nd-floor and 1st-floor tripartite white windows with multi-pane transoms, ground-floor wide segmental-arched window and blue glazed brick bands (read leaf-off from 2024-11-21 panorama)"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas (2025_10_02_08_47_34_00156, 2025_09_29_05_45_16_00781, 2025_10_02_08_47_34_00159, recording_2025-06-17_10-48-55_00769/770/771, b_20241121_0951_Track22_Sphere_00129/130/131, TMX7316010203-002054_pano_0000_000171)",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "Gemeente Amsterdam Monumentenregister 200771 (Houtmankade 332-336)",
+      "url": "https://api.data.amsterdam.nl/v1/monumenten/monumenten/b924f18f-ef09-493c-92b0-c9eb7c848257?_format=json",
+      "licence": "CC0"
+    },
+    {
+      "name": "PDOK BAG pand 0363100012078545 & 3DBAG LoD2.2",
+      "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012078545",
+      "licence": "CC BY 4.0"
+    }
+  ]
+}

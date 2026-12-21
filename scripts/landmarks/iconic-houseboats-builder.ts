@@ -78,19 +78,19 @@ export const ICONIC_HOUSEBOATS: readonly IconicHouseboatSpec[] = [
     id: 'houseboat-mondrian-bilderdijk',
     name: 'Mondrian Houseboat (Bilderdijkgracht)',
     osmId: 'w276372361',
-    hullShape: 'traced',
-    hullHeight: 1.05,
-    hullColour: 'dark',
-    stripeColour: 'white',
+    hullShape: 'rect',
+    hullHeight: 0.68,
+    hullColour: 'stone',
+    stripeColour: 'dark',
     cabinColour: 'white',
-    cabinHeight: 2.35,
-    cabinWidthShare: 0.82,
-    cabinLengthShare: 0.76,
-    roofStyle: 'camber',
-    roofColour: 'slate',
-    features: ['mondrian', 'planters', 'skylights'],
+    cabinHeight: 2.45,
+    cabinWidthShare: 0.90,
+    cabinLengthShare: 0.92,
+    roofStyle: 'flat',
+    roofColour: 'dark',
+    features: ['mondrian', 'skylights'],
     sourceUrl: 'https://commons.wikimedia.org/wiki/Category:Houseboats_in_Amsterdam',
-    description: 'Bilderdijkgracht houseboat painted in Piet Mondrian De Stijl primary-colour grid blocks (red, yellow, blue, white and black).',
+    description: 'Bilderdijkgracht concrete woonark houseboat painted in Piet Mondrian De Stijl primary-colour grid blocks (red, yellow, blue, white and black).',
   },
   {
     id: 'houseboat-car-roof',
@@ -241,19 +241,19 @@ export const ICONIC_HOUSEBOATS: readonly IconicHouseboatSpec[] = [
     id: 'houseboat-martini',
     name: 'Martini Houseboat (Prinsengracht)',
     osmId: 'w266659809',
-    hullShape: 'traced',
-    hullHeight: 1.1,
-    hullColour: 'blue',
-    stripeColour: 'white',
-    cabinColour: 'white',
-    cabinHeight: 1.95,
-    cabinWidthShare: 0.76,
-    cabinLengthShare: 0.72,
-    roofStyle: 'gable',
-    roofColour: 'slate',
-    features: ['portholes', 'planters', 'skylights'],
+    hullShape: 'rect',
+    hullHeight: 0.72,
+    hullColour: 'dark',
+    stripeColour: 'slate',
+    cabinColour: 'stone',
+    cabinHeight: 2.35,
+    cabinWidthShare: 0.88,
+    cabinLengthShare: 0.90,
+    roofStyle: 'flat',
+    roofColour: 'dark',
+    features: ['skylights'],
     sourceUrl: 'https://www.martini-houseboat.nl/',
-    description: 'Historic Prinsengracht houseboat (formerly Pantheos, painted in Mondrian colours in 1988) in deep navy and cream.',
+    description: 'Prinsengracht square flat-roofed cream timber woonark houseboat known for its red entrance door and vintage Martini Vermouth sign.',
   },
   {
     id: 'houseboat-schoonschip-north',
@@ -568,7 +568,7 @@ function buildBotelShip(f: BoatFrame, spec: IconicHouseboatSpec, b: BuildingTool
 
   // Forecastle anchor windlass, twin bollards & foremast
   const bowDeckY = hull.deckAt(-f.L * 0.40, 0);
-  addBowWindlassAndAnchors(f, b, -f.L * 0.41, bowDeckY, -f.L * 0.44, spec.hullHeight * 0.65, hull.halfWidthAt(-f.L * 0.44));
+  addBowWindlassAndAnchors(f, b, -f.L * 0.41, bowDeckY, -f.L * 0.44, spec.hullHeight * 0.65, hull.halfWidthAt(-f.L * 0.44), hull);
   for (const side of [-1, 1] as const) {
     addTwinBollard(f, b, -f.L * 0.37, hull.deckAt(-f.L * 0.37, side * 3.2), side * 3.2);
     addTwinBollard(f, b, f.L * 0.44, hull.deckAt(f.L * 0.44, side * 3.4), side * 3.4);
@@ -708,7 +708,7 @@ function buildKapiteinAnna(f: BoatFrame, spec: IconicHouseboatSpec, b: BuildingT
   const sSaloon = 1.8;
 
   // Foredeck windlass, bollards & raked foremast + aft flagpole
-  addBowWindlassAndAnchors(f, b, -f.L * 0.40, hull.deckAt(-f.L * 0.40, 0), -f.L * 0.43, 1.25, hull.halfWidthAt(-f.L * 0.43));
+  addBowWindlassAndAnchors(f, b, -f.L * 0.40, hull.deckAt(-f.L * 0.40, 0), -f.L * 0.43, 1.25, hull.halfWidthAt(-f.L * 0.43), hull);
   for (const side of [-1, 1] as const) {
     addTwinBollard(f, b, -f.L * 0.35, hull.deckAt(-f.L * 0.35, side * 2.1), side * 2.1);
     addTwinBollard(f, b, f.L * 0.43, hull.deckAt(f.L * 0.43, side * 2.1), side * 2.1);
@@ -882,10 +882,12 @@ function buildVeronicaShip(f: BoatFrame, spec: IconicHouseboatSpec, b: BuildingT
 
   // Raised forecastle deck forward
   const focsleY = hull.deckAt(-f.L * 0.38, 0);
-  addBowWindlassAndAnchors(f, b, -f.L * 0.39, focsleY, -f.L * 0.43, 1.45, hull.halfWidthAt(-f.L * 0.43));
+  addBowWindlassAndAnchors(f, b, -f.L * 0.39, focsleY, -f.L * 0.43, 1.45, hull.halfWidthAt(-f.L * 0.43), hull);
   for (const side of [-1, 1] as const) {
-    addTwinBollard(f, b, -f.L * 0.33, hull.deckAt(-f.L * 0.33, side * 2.0), side * 2.0);
-    addTwinBollard(f, b, f.L * 0.41, hull.deckAt(f.L * 0.41, side * 2.0), side * 2.0);
+    const hwBow = Math.max(0.4, Math.min(2.0, Math.min(hull.sideHalfWidthAt(-f.L * 0.33 - 0.22, side), hull.sideHalfWidthAt(-f.L * 0.33 + 0.22, side)) - 0.36));
+    const hwStn = Math.max(0.4, Math.min(2.0, Math.min(hull.sideHalfWidthAt(f.L * 0.41 - 0.22, side), hull.sideHalfWidthAt(f.L * 0.41 + 0.22, side)) - 0.36));
+    addTwinBollard(f, b, -f.L * 0.33, hull.deckAt(-f.L * 0.33, side * hwBow), side * hwBow);
+    addTwinBollard(f, b, f.L * 0.41, hull.deckAt(f.L * 0.41, side * hwStn), side * hwStn);
     for (let i = 0; i < 8; i++) {
       const s = -f.L * 0.16 + (f.L * 0.32 * i) / 7;
       const hs = hull.hullSurfaceAt(s, 0.62, side);
@@ -965,7 +967,7 @@ function buildLightshipLV12(f: BoatFrame, spec: IconicHouseboatSpec, b: Building
 
   // Heavy mooring bow windlass & anchors (lightships rode out gales at anchor!)
   const bowY = hull.deckAt(-f.L * 0.38, 0);
-  addBowWindlassAndAnchors(f, b, -f.L * 0.38, bowY, -f.L * 0.43, 1.55, hull.halfWidthAt(-f.L * 0.43));
+  addBowWindlassAndAnchors(f, b, -f.L * 0.38, bowY, -f.L * 0.43, 1.55, hull.halfWidthAt(-f.L * 0.43), hull);
   for (const side of [-1, 1] as const) {
     addTwinBollard(f, b, -f.L * 0.32, hull.deckAt(-f.L * 0.32, side * 2.1), side * 2.1);
     addTwinBollard(f, b, f.L * 0.40, hull.deckAt(f.L * 0.40, side * 2.1), side * 2.1);
@@ -1075,7 +1077,7 @@ function buildSvalbardSchooner(f: BoatFrame, spec: IconicHouseboatSpec, b: Build
     addTwinBollard(f, b, -f.L * 0.37, hull.deckAt(-f.L * 0.37, side * 1.4), side * 1.4);
     addTwinBollard(f, b, f.L * 0.40, hull.deckAt(f.L * 0.40, side * 1.4), side * 1.4);
   }
-  addBowWindlassAndAnchors(f, b, -f.L * 0.39, hull.deckAt(-f.L * 0.39, 0), -f.L * 0.44, 1.15, hull.halfWidthAt(-f.L * 0.44));
+  addBowWindlassAndAnchors(f, b, -f.L * 0.39, hull.deckAt(-f.L * 0.39, 0), -f.L * 0.44, 1.15, hull.halfWidthAt(-f.L * 0.44), hull);
 
   // Varnished-teak forward & main trunk cabins with cambered slate roofs & brass portholes
   const deckY = spec.hullHeight + 0.04;
@@ -1123,9 +1125,9 @@ function buildSvalbardSchooner(f: BoatFrame, spec: IconicHouseboatSpec, b: Build
     addRiggingStay(f, b, [ms + 0.15, my + mh * 0.56, 0], [ms + boomL * 0.78, my + mh * 0.72, 0], 0.065, 'ochre');
 
     // Standing shrouds from chainplates on port & starboard bulwarks up to mast hounds!
-    const hw = hull.halfWidthAt(ms) - 0.06;
     for (const side of [-1, 1] as const) {
       for (const ds of [-0.55, 0, 0.55]) {
+        const hw = Math.max(0.4, hull.sideHalfWidthAt(ms + ds, side) - 0.06);
         addRiggingStay(f, b, [ms + ds, hull.sheerAt(ms + ds) + 0.42, side * hw], [ms, my + mh * 0.65, side * 0.12], 0.022, 'slate');
       }
       addRiggingStay(f, b, [ms, my + mh * 0.65, side * 1.35], [ms, my + mh * 0.96, 0], 0.018, 'slate');
@@ -1141,16 +1143,12 @@ function buildSvalbardSchooner(f: BoatFrame, spec: IconicHouseboatSpec, b: Build
 
 /** 6. Mondrian Houseboat (Bilderdijkgracht): lofted 23-vertex steel hullbox + 4-wall De Stijl primary-colour grid architecture */
 function buildMondrianHouseboat(f: BoatFrame, spec: IconicHouseboatSpec, b: BuildingTools): void {
-  const hull = buildLoftedShipHull(f, b, {
+  // Rectangular concrete woonark pontoon (not a curved-bow barge/longboat)
+  const ark = buildPontoonArkBase(f, b, {
     hullHeight: spec.hullHeight,
-    hullColour: 'dark',
-    stripeColour: 'white',
+    hullColour: spec.hullColour,
+    stripeColour: spec.stripeColour,
     deckColour: 'slate',
-    capRailColour: 'white',
-    bowSheer: 0.36,
-    sternSheer: 0.22,
-    bulwarkHeight: 0.28,
-    stations: 76,
   });
 
   const place = (s: number, y: number, t: number, wT: number, hY: number, dS: number, c: Colour) => {
@@ -1158,15 +1156,14 @@ function buildMondrianHouseboat(f: BoatFrame, spec: IconicHouseboatSpec, b: Buil
     b.box(x, y, z, wT, hY, dS, c, f.ang);
   };
 
-  const deckY = spec.hullHeight + 0.04;
+  const deckY = ark.deckY;
   const cw = f.W * spec.cabinWidthShare;
-  // Same fit as the shared builder: the straight cabin box stood ~0.14 m past the narrowing bow (David, 2026-12-17:
-  // "the rectangle breaking the bow"). Shortened from the overhanging end; unchanged where it already fits.
-  const {cl, cabinShift: sCab} = fitCabinInsideHull(hull.halfWidthAt, cw, f.L * spec.cabinLengthShare, 0.3);
+  const cl = f.L * spec.cabinLengthShare;
+  const sCab = 0;
   const ch = spec.cabinHeight;
 
-  // Base white architectural cabin volume
-  place(sCab, deckY, 0, cw, ch, cl, 'white');
+  // Base off-white architectural woonark cabin volume
+  place(sCab, deckY, 0, cw, ch, cl, 'stone');
 
   // Authentic De Stijl / Mondrian grid composition on both long facades:
   // Vertical black mullions at asymmetric golden-ratio intervals + horizontal transoms,
@@ -1247,14 +1244,11 @@ function buildMondrianHouseboat(f: BoatFrame, spec: IconicHouseboatSpec, b: Buil
     addEndWindow(f, b, sEnd, end, deckY + 0.44 * ch, 0.035 * cw, 0.30 * cw, 0.28 * ch, { frameColour: 'frame', mullions: 0 });
   }
 
-  const roofFn = buildCamberedCabinRoof(f, b, sCab, deckY + ch, cw, cl, 0.16, 'slate', 'white', 'dark', 0.18, 0.22);
-  addDutchSkylight(f, b, sCab - cl * 0.22, roofFn(0) - 0.03, 0, 1.0, 1.35, 'dark');
-  addDutchSkylight(f, b, sCab + cl * 0.22, roofFn(0) - 0.03, 0, 1.0, 1.35, 'dark');
-
-  // Fore and aft cockpit planters & bollards
-  addDeckPlanter(f, b, -f.L * 0.41, hull.deckAt(-f.L * 0.41, 0), -0.5, 0.9, 'dark', 'red');
-  addDeckPlanter(f, b, f.L * 0.42, hull.deckAt(f.L * 0.42, 0), 0.4, 0.95, 'dark', 'gold');
-  addTwinBollard(f, b, -f.L * 0.44, hull.deckAt(-f.L * 0.44, 0), 0);
+  // Crisp flat woonark roof with dark architectural fascia trim
+  const roofY = deckY + ch;
+  place(sCab, roofY, 0, cw + 0.18, 0.18, cl + 0.18, 'dark');
+  addDutchSkylight(f, b, sCab - cl * 0.22, roofY + 0.17, 0, 1.0, 1.35, 'dark');
+  addDutchSkylight(f, b, sCab + cl * 0.22, roofY + 0.17, 0, 1.0, 1.35, 'dark');
 }
 
 /** 7. Nessy, The Boat (Amstelveld, Tijmen Ploeg Architecten): one sculpted Corten shell, see nessy-builder.ts for what was read from the panoramas. */
@@ -1424,11 +1418,65 @@ function buildBonteZwaan(f: BoatFrame, spec: IconicHouseboatSpec, b: BuildingToo
 /** Clearance from the hull's outline to a cabin side: the 12 cm bulwark inset plus the ~6 cm corner pilasters standing proud of the cabin. */
 const CABIN_HULL_CLEARANCE = 0.18;
 
+/** Clearance from the hull's outer outline to the outermost roof fascia / drip rail / gutter edge. */
+const ROOF_HULL_CLEARANCE = 0.06;
+
+/** Outer horizontal radius (pot + foliage blobs) of `addDeckPlanter` at scale = 1. */
+const PLANTER_OUTER_RADIUS = 0.40;
+
+/** Clearance from hull outline to planter outer edge: 16 cm cap rail inner lip + 2 cm breathing room. */
+const PLANTER_GUNWALE_MARGIN = 0.18;
+
+export interface CabinRoofOverhang {
+  /** Extra half-width of roof/eaves/drip-rail/gutter beyond `cw / 2` on each side (m). */
+  overhangW?: number;
+  /** Extra longitudinal overhang of roof/bargeboards beyond `cl / 2` at each end (m). */
+  overhangL?: number;
+}
+
+/**
+ * Roof eaves dimensions for the shared builder, plus the total outer extent (including drip-edge rail or gutter)
+ * that must stay inside the hull outline on curved-bow (`traced`) boats.
+ */
+export function sharedRoofOverhang(
+  roofStyle: IconicHouseboatSpec['roofStyle'],
+  hullShape: IconicHouseboatSpec['hullShape'],
+): { geomW: number; geomL: number; outerW: number; outerL: number } {
+  const traced = hullShape === 'traced';
+  if (roofStyle === 'gable') {
+    const geomW = traced ? 0.16 : 0.26;
+    const geomL = traced ? 0.20 : 0.30;
+    // Side gutters sit at hwOut + 0.05 (width 0.11 -> +0.105); rake bargeboards at hlOut + 0.035 (thick 0.065 -> +0.07)
+    return { geomW, geomL, outerW: geomW + 0.105, outerL: geomL + 0.07 };
+  }
+  if (roofStyle === 'hatch') {
+    const geomW = 0.14;
+    const geomL = 0.18;
+    // Drip-edge eaves rail sits at hwOut + 0.025 (width 0.06 -> +0.055)
+    return { geomW, geomL, outerW: geomW + 0.055, outerL: geomL };
+  }
+  if (roofStyle === 'camber') {
+    const geomW = traced ? 0.14 : 0.28;
+    const geomL = traced ? 0.18 : 0.32;
+    return { geomW, geomL, outerW: geomW + 0.055, outerL: geomL };
+  }
+  if (roofStyle === 'terrace') {
+    const geomW = traced ? 0.10 : 0.14;
+    const geomL = traced ? 0.10 : 0.14;
+    return { geomW, geomL, outerW: geomW, outerL: geomL };
+  }
+  // flat roof fascia overhang
+  const geomW = traced ? 0.12 : 0.18;
+  const geomL = traced ? 0.12 : 0.18;
+  return { geomW, geomL, outerW: geomW, outerL: geomL };
+}
+
 /**
  * Shorten a straight-sided cabin (width `cw`, length `cl`, centred at `shift` along the boat) from whichever end until
- * its full width, plus CABIN_HULL_CLEARANCE, stays inside the traced hull half-width everywhere along it. Returns the
- * input unchanged when it already fits (or when there is no traced hull), so boats without the overhang are untouched.
- * A trimmed bow end also stops at `fwdLimit` (aft of the bow windlass, which the over-long cabin used to swallow).
+ * both its full width (plus CABIN_HULL_CLEARANCE) AND its roof/eave overhang box (plus ROOF_HULL_CLEARANCE) stay inside
+ * the traced hull half-width everywhere along them. Returns the input unchanged when it already fits (or when there is
+ * no traced hull), so boats without an overhang are untouched. A trimmed bow end also stops at `fwdLimit` (aft of the
+ * bow windlass).
  */
 export function fitCabinInsideHull(
   halfWidthAt: ((s: number) => number) | null,
@@ -1436,28 +1484,118 @@ export function fitCabinInsideHull(
   cl: number,
   shift: number,
   fwdLimit = -Infinity,
+  roof: CabinRoofOverhang = {},
 ): { cl: number; cabinShift: number } {
   if (!halfWidthAt) return { cl, cabinShift: shift };
-  const fits = (s: number) => halfWidthAt(s) - CABIN_HULL_CLEARANCE >= cw / 2;
+  const roofW = roof.overhangW ?? 0;
+  const roofL = roof.overhangL ?? 0;
+  const fitsCabin = (s: number) => halfWidthAt(s) - CABIN_HULL_CLEARANCE >= cw / 2;
+  const fitsRoof = (s: number) => halfWidthAt(s) - ROOF_HULL_CLEARANCE >= cw / 2 + roofW;
   const step = 0.05;
   let fwd = shift - cl / 2;
   let aft = shift + cl / 2;
-  // The corner pilasters stand 5.5 cm past the cabin ends, so the ends are tested a little beyond the box.
+  // The corner pilasters stand 5.5 cm past the cabin ends, and the roof overhangs by roofL past each end.
   const allFit = () => {
-    for (let k = 0; k <= 40; k++) if (!fits(fwd - 0.08 + ((aft - fwd + 0.16) * k) / 40)) return false;
+    for (let k = 0; k <= 40; k++) {
+      const sc = fwd - 0.08 + ((aft - fwd + 0.16) * k) / 40;
+      if (!fitsCabin(sc)) return false;
+      if (roofW > 0 || roofL > 0) {
+        const sr = fwd - roofL + ((aft - fwd + 2 * roofL) * k) / 40;
+        if (!fitsRoof(sr)) return false;
+      }
+    }
     return true;
   };
   if (allFit()) return { cl, cabinShift: shift };
-  const minL = cl * 0.5;
+  const minL = Math.max(4.0, cl * 0.45);
   while (aft - fwd > minL && !allFit()) {
-    const fwdOk = fits(fwd - 0.08) && fits(fwd + 0.5);
-    const aftOk = fits(aft + 0.08) && fits(aft - 0.5);
+    const fwdOk =
+      fitsCabin(fwd - 0.08) &&
+      fitsCabin(fwd + 0.5) &&
+      fitsRoof(fwd - roofL) &&
+      fitsRoof(fwd + 0.5);
+    const aftOk =
+      fitsCabin(aft + 0.08) &&
+      fitsCabin(aft - 0.5) &&
+      fitsRoof(aft + roofL) &&
+      fitsRoof(aft - 0.5);
     if (!fwdOk) fwd += step;
     if (!aftOk) aft -= step;
     if (fwdOk && aftOk) break; // narrow waist mid-cabin: nothing an end trim can fix
   }
   if (fwd > shift - cl / 2) fwd = Math.max(fwd, fwdLimit);
   return { cl: aft - fwd, cabinShift: (fwd + aft) / 2 };
+}
+
+export interface PlanterPlacementOpts {
+  /** Longitudinal bounds [sMin, sMax] for the planter's outer edge (inclusive of radius). */
+  sMin: number;
+  sMax: number;
+  /** Direction (+1 aft, -1 fwd) to slide `s` toward wider deck if the initial station is too narrow or hits the windlass. */
+  direction: -1 | 1;
+  /** Optional bow windlass longitudinal centre (occupies [s - 0.35 .. s + 0.35], |t| <= 0.72). */
+  windlassS?: number;
+}
+
+/**
+ * Clamp or shift a deck planter `(s, desiredT)` on a traced hull so its pot and foliage (outer radius `0.40 * scale`)
+ * stay cleanly inside `sideHalfWidthAt(s, side) - PLANTER_GUNWALE_MARGIN` and clear of the bow windlass and cabin.
+ * Returns `null` when no safe position exists.
+ */
+export function planterPlacementInsideHull(
+  sideHalfWidthAt: ((s: number, side: -1 | 1) => number) | null,
+  startS: number,
+  desiredT: number,
+  scale: number,
+  opts: PlanterPlacementOpts,
+): { s: number; t: number } | null {
+  if (!sideHalfWidthAt) return { s: startS, t: desiredT };
+  const rad = PLANTER_OUTER_RADIUS * scale;
+  const side: -1 | 1 = desiredT >= 0 ? 1 : -1;
+  const sLow = opts.sMin + rad;
+  const sHigh = opts.sMax - rad;
+  if (sLow > sHigh) return null;
+
+  const availAt = (s: number, sd: -1 | 1): number => {
+    const lim = Math.min(
+      sideHalfWidthAt(s - rad, sd),
+      sideHalfWidthAt(s, sd),
+      sideHalfWidthAt(s + rad, sd),
+    );
+    return lim - PLANTER_GUNWALE_MARGIN - rad;
+  };
+
+  const hitsWindlass = (s: number, t: number): boolean => {
+    if (opts.windlassS === undefined) return false;
+    return Math.abs(s - opts.windlassS) < 0.38 + rad && Math.abs(t) < 0.74 + rad;
+  };
+
+  const clampS = Math.min(sHigh, Math.max(sLow, startS));
+  for (let step = 0; step <= 40; step++) {
+    const s = clampS + opts.direction * step * 0.15;
+    if (s < sLow - 1e-6 || s > sHigh + 1e-6) break;
+    const availSide = availAt(s, side);
+    const availOpp = availAt(s, -side as -1 | 1);
+    if (availSide < 0 || availOpp < -rad) continue;
+    // Clamp |t| to available deck half-width on its side; also ensure opposite edge of pot stays inside opposite gunwale.
+    const maxT = availSide;
+    const minT = Math.max(0, -availOpp);
+    if (minT > maxT) continue;
+    let absT = Math.min(maxT, Math.max(minT, Math.abs(desiredT)));
+    let t = side * absT;
+    if (hitsWindlass(s, t)) {
+      // Try sliding outboard if there is room clear of the windlass
+      const clearWindlassT = 0.74 + rad;
+      if (clearWindlassT <= maxT) {
+        absT = clearWindlassT;
+        t = side * absT;
+      } else {
+        continue;
+      }
+    }
+    return { s, t };
+  }
+  return null;
 }
 
 export function buildIconicHouseboat(id: string, _w: number, _d: number, b: BuildingTools): void {
@@ -1505,12 +1643,16 @@ export function buildIconicHouseboat(id: string, _w: number, _d: number, b: Buil
 
     // Fore & aft mooring bitts, bow windlass, hull portholes, and optional Dutch oak leeboards!
     const bowY = hullInfo.deckAt(-f.L * 0.38, 0);
-    addBowWindlassAndAnchors(f, b, -f.L * 0.38, bowY, -f.L * 0.43, spec.hullHeight * 0.65, hullInfo.halfWidthAt(-f.L * 0.43));
+    addBowWindlassAndAnchors(f, b, -f.L * 0.38, bowY, -f.L * 0.43, spec.hullHeight * 0.65, hullInfo.halfWidthAt(-f.L * 0.43), hullInfo);
     for (const side of [-1, 1] as const) {
-      const hwBow = Math.max(0.8, hullInfo.halfWidthAt(-f.L * 0.33) - 0.35);
-      const hwStn = Math.max(0.8, hullInfo.halfWidthAt(f.L * 0.38) - 0.35);
-      addTwinBollard(f, b, -f.L * 0.33, hullInfo.deckAt(-f.L * 0.33, side * hwBow), side * hwBow);
-      addTwinBollard(f, b, f.L * 0.38, hullInfo.deckAt(f.L * 0.38, side * hwStn), side * hwStn);
+      const sBowB = -f.L * 0.33;
+      const sStnB = f.L * 0.38;
+      const bowLim = Math.min(hullInfo.sideHalfWidthAt(sBowB - 0.22, side), hullInfo.sideHalfWidthAt(sBowB, side), hullInfo.sideHalfWidthAt(sBowB + 0.22, side));
+      const stnLim = Math.min(hullInfo.sideHalfWidthAt(sStnB - 0.22, side), hullInfo.sideHalfWidthAt(sStnB, side), hullInfo.sideHalfWidthAt(sStnB + 0.22, side));
+      const hwBow = Math.max(0.4, bowLim - 0.36);
+      const hwStn = Math.max(0.4, stnLim - 0.36);
+      addTwinBollard(f, b, sBowB, hullInfo.deckAt(sBowB, side * hwBow), side * hwBow);
+      addTwinBollard(f, b, sStnB, hullInfo.deckAt(sStnB, side * hwStn), side * hwStn);
     }
     if (has('portholes')) {
       const nPorts = Math.max(4, Math.min(6, Math.floor(f.L / 5.4)));
@@ -1539,9 +1681,9 @@ export function buildIconicHouseboat(id: string, _w: number, _d: number, b: Buil
   // 2. Cabin Massing & Cladding Relief
   const cw = f.W * spec.cabinWidthShare;
   const ch = spec.cabinHeight;
-  // The cabin is a straight-sided box; on a traced hull it must end where the hull narrows below its width, or its
-  // corners (and the trim, windows and fins hung on them) cut out through the bulwark and hull sides (feedback:
-  // "Najade and Doris both have rectangles cutting through the hull"). Unchanged where the box already fits.
+  const roofOv = sharedRoofOverhang(spec.roofStyle, spec.hullShape);
+  // The cabin and its overhanging roof/eaves are straight-sided boxes; on a traced hull they must end where the hull
+  // narrows below their outer width, or their corners (and roof fascia/drip rail) cut out past the curved gunwale.
   const { cl, cabinShift } = fitCabinInsideHull(
     hullInfo?.halfWidthAt ?? null,
     cw,
@@ -1552,6 +1694,7 @@ export function buildIconicHouseboat(id: string, _w: number, _d: number, b: Buil
         ? f.L * 0.075 // shift Poezenboot cabin aft to make room for the Singel outdoor cat veranda forward!
         : 0,
     -f.L * 0.38 + 0.33 + 0.4, // bow windlass (placed at -0.38 L below, 0.65 m long) plus 40 cm to walk past it
+    { overhangW: roofOv.outerW, overhangL: roofOv.outerL },
   );
   const storeys = has('two-storey') ? 2 : 1;
 
@@ -1683,12 +1826,12 @@ export function buildIconicHouseboat(id: string, _w: number, _d: number, b: Buil
   if (spec.roofStyle === 'gable') {
     const ridgeRise = Math.min(1.15, cw * 0.26);
     const trimCol: Colour = spec.roofColour === 'white' ? 'blue' : 'white';
-    buildPitchedGableRoof(f, b, cabinShift, eavesY, cw, cl, ridgeRise, spec.roofColour, trimCol, spec.cabinColour, 0.26, 0.30);
+    buildPitchedGableRoof(f, b, cabinShift, eavesY, cw, cl, ridgeRise, spec.roofColour, trimCol, spec.cabinColour, roofOv.geomW, roofOv.geomL);
     roofTopY = eavesY + ridgeRise + 0.14;
     addStoveChimney(f, b, cabinShift + cl * 0.26, eavesY + ridgeRise * 0.65, cw * 0.18, 0.95);
   } else if (spec.roofStyle === 'hatch') {
     // Classic converted Dutch cargo barge: cambered steel coaming roof + overlapping segmented cargo hatches (scheepsluiken)
-    const roofFn = buildCamberedCabinRoof(f, b, cabinShift, eavesY, cw, cl, 0.22, spec.roofColour, spec.cabinColour, 'slate', 0.14, 0.18);
+    const roofFn = buildCamberedCabinRoof(f, b, cabinShift, eavesY, cw, cl, 0.22, spec.roofColour, spec.cabinColour, 'slate', roofOv.geomW, roofOv.geomL);
     roofTopY = roofFn(0);
     const nHatches = Math.max(5, Math.floor(cl / 2.2));
     const hStep = (cl * 0.86) / nHatches;
@@ -1701,7 +1844,7 @@ export function buildIconicHouseboat(id: string, _w: number, _d: number, b: Buil
     const tW = storeys === 2 ? cw * 0.94 : cw;
     const tL = storeys === 2 ? cl * 0.88 : cl;
     const tShift = storeys === 2 ? cabinShift + cl * 0.04 : cabinShift;
-    place(tShift, eavesY, 0, tW + 0.28, 0.18, tL + 0.28, has('green-roof') ? 'slate' : spec.roofColour);
+    place(tShift, eavesY, 0, tW + roofOv.geomW * 2, 0.18, tL + roofOv.geomL * 2, has('green-roof') ? 'slate' : spec.roofColour);
     roofTopY = eavesY + 0.18;
     if (has('green-roof')) {
       // Raised sedum green-roof trays
@@ -1722,15 +1865,15 @@ export function buildIconicHouseboat(id: string, _w: number, _d: number, b: Buil
     place(benchS, roofTopY + 0.42, -tW * 0.24 - 0.24, 0.12, 0.38, 1.85, 'ochre');
     place(benchS, roofTopY, 0.08, 0.68, 0.38, 1.15, 'stone');
   } else if (spec.roofStyle === 'camber') {
-    const roofFn = buildCamberedCabinRoof(f, b, cabinShift, eavesY, cw, cl, 0.24, spec.roofColour, spec.cabinColour, 'slate', 0.28, 0.32);
+    const roofFn = buildCamberedCabinRoof(f, b, cabinShift, eavesY, cw, cl, 0.24, spec.roofColour, spec.cabinColour, 'slate', roofOv.geomW, roofOv.geomL);
     roofTopY = roofFn(0);
     addStoveChimney(f, b, cabinShift + cl * 0.30, roofFn(cw * 0.2), cw * 0.2, 0.90);
   } else {
     // Crisp architectural flat roof with fascia overhang & low perimeter parapet curb
-    place(cabinShift, eavesY, 0, cw + 0.36, 0.20, cl + 0.36, spec.roofColour);
+    place(cabinShift, eavesY, 0, cw + roofOv.geomW * 2, 0.20, cl + roofOv.geomL * 2, spec.roofColour);
     roofTopY = eavesY + 0.20;
     for (const side of [-1, 1] as const) {
-      place(cabinShift, roofTopY, side * (cw / 2 + 0.06), 0.14, 0.16, cl + 0.24, 'slate');
+      place(cabinShift, roofTopY, side * (cw / 2 + 0.06), 0.14, 0.16, cl + roofOv.geomL * 2 - 0.12, 'slate');
       place(cabinShift + side * (cl / 2 + 0.06), roofTopY, 0, cw, 0.16, 0.14, 'slate');
     }
   }
@@ -1847,14 +1990,41 @@ export function buildIconicHouseboat(id: string, _w: number, _d: number, b: Buil
   if (has('planters')) {
     const foreS = -f.L * 0.40;
     const aftS = f.L * 0.41;
-    const foreY = hullInfo ? hullInfo.deckAt(foreS, 0) : deckY;
-    const aftY = hullInfo ? hullInfo.deckAt(aftS, 0) : deckY;
+    const windlassS = hullInfo ? -f.L * 0.38 : undefined;
+    const cabinBowEdge = cabinShift - cl / 2 - roofOv.outerL - 0.15;
+    const cabinSternEdge = cabinShift + cl / 2 + roofOv.outerL + 0.15;
     if (!has('cat-veranda')) {
-      addDeckPlanter(f, b, foreS, foreY, -cw * 0.25, 0.95, 'brick', 'red');
-      addDeckPlanter(f, b, foreS + 0.55, foreY, cw * 0.24, 0.82, 'ochre', 'gold');
+      const p1 = planterPlacementInsideHull(hullInfo?.sideHalfWidthAt ?? null, foreS, -cw * 0.25, 0.95, {
+        sMin: -f.L * 0.46,
+        sMax: cabinBowEdge,
+        direction: 1,
+        windlassS,
+      });
+      if (p1) {
+        const y1 = hullInfo ? hullInfo.deckAt(p1.s, p1.t) : deckY;
+        addDeckPlanter(f, b, p1.s, y1, p1.t, 0.95, 'brick', 'red');
+      }
+      const p2 = planterPlacementInsideHull(hullInfo?.sideHalfWidthAt ?? null, foreS + 0.55, cw * 0.24, 0.82, {
+        sMin: -f.L * 0.46,
+        sMax: cabinBowEdge,
+        direction: 1,
+        windlassS,
+      });
+      if (p2 && (!p1 || Math.hypot(p2.s - p1.s, p2.t - p1.t) > 0.72)) {
+        const y2 = hullInfo ? hullInfo.deckAt(p2.s, p2.t) : deckY;
+        addDeckPlanter(f, b, p2.s, y2, p2.t, 0.82, 'ochre', 'gold');
+      }
     }
     if (!spec.wheelhouse) {
-      addDeckPlanter(f, b, aftS, aftY, cw * 0.25, 0.95, 'brick', 'gold');
+      const pa = planterPlacementInsideHull(hullInfo?.sideHalfWidthAt ?? null, aftS, cw * 0.25, 0.95, {
+        sMin: cabinSternEdge,
+        sMax: f.L * 0.46,
+        direction: -1,
+      });
+      if (pa) {
+        const ya = hullInfo ? hullInfo.deckAt(pa.s, pa.t) : deckY;
+        addDeckPlanter(f, b, pa.s, ya, pa.t, 0.95, 'brick', 'gold');
+      }
     }
     // Roof potted garden on classic Dutch barges (Doris, Prins van Oranje, Haddock, Martini)
     if (spec.roofStyle === 'hatch') {

@@ -8,13 +8,14 @@ import { gunzipSync } from 'node:zlib';
 import { capRecordFloors, capViaductFloor, RAIL_VIADUCTS } from './railViaducts';
 import { allFloorCaps, CAP_ACROSS_DEPTH_M, CAP_GAP_M, CAP_GRADE, capGroups, cappedRelief, floorCapsNear, reliefCapIndex, taperedCapIndex, underFloorCap } from './groundV2Caps';
 import { CROSSINGS, floorCaps, insideRing, type LngLat } from './crossings';
-import { CARRIED_DECK_TOL_M, CARRIED_GAP_M, CARRIED_LIFT_M, carriedStretches, claimSpan, cutWaterDeckAt, GRADE_CHAIN_MAX_M, gradeTarget, registeredDeckAt, registeredDeckProfile, registeredRoadDecks, RING_REACH_MAX_M, slicePolyline, type CarriedCandidate, type RegisteredDeck, waterDeckUnder } from './registeredDecks';
+import { CARRIED_DECK_TOL_M, CARRIED_GAP_M, CARRIED_LIFT_M, carriedStretches, claimSpan, cutWaterDeckAt, DEFAULT_ROAD_DECK_RECORDS, decksOverFloors, GRADE_CHAIN_MAX_M, gradeTarget, registeredDeckAt, registeredDeckProfile, registeredRoadDecks, RING_REACH_MAX_M, slicePolyline, type CarriedCandidate, type RegisteredDeck, waterDeckUnder } from './registeredDecks';
+import { measuredDeckBody } from './decks';
+import { GroundSurface, type Vec2 } from './surface';
 import { sealTJunctions } from './tjSeal';
 import { DRY_WAY_DECK } from './wayDecks';
 import { railLevels, levelAt } from './railProfile';
 import type { RailWay } from './railTracks';
 import { clearance, endStep, saddle, VIADUCT_LIMITS, viaductFailures } from './viaductCheck';
-import type { Vec2 } from './surface';
 
 const square = (x0: number, y0: number, x1: number, y1: number): Vec2[] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 
@@ -407,4 +408,166 @@ test('deck ends (lane deck-ends-20261218): the lift reaches across the paving be
   assert.equal(endLiftEdges({ ...p, h: new Float64Array(n) }, survey, ground, ring), null);
   // No paving beside the strip: null.
   assert.equal(endLiftEdges(p, () => false, ground, ring), null);
+});
+
+test('decksOverFloors: keeps only registered road decks whose ring covers a lowered street floor', () => {
+  const mk = (id: string, x0: number, x1: number): RegisteredDeck => ({ id, ring: square(x0, 0, x1, 20), box: [x0, 0, x1, 20], carries: 'motorway', grades: [] });
+  const a = mk('a', 0, 20), b = mk('b', 40, 60);
+  const res = decksOverFloors([a, b], [{ pts: [[10, 10], [15, 10]] }], p => [p[0], p[1]]);
+  assert.deepEqual(res.map(d => d.id), ['a']);
+  assert.deepEqual(decksOverFloors([a, b], [], p => [p[0], p[1]]), []);
+});
+
+test('GroundSurface.addDeck: a registered deck ending mid-air inside a ring stays at deck height (Europaboulevard OSM495530119)', () => {
+  const surface = new GroundSurface(null as never, null as never, 0);
+  surface.relief = () => -2;
+  const n = 21, x = Float64Array.from({ length: n }, (_, i) => i * 2), y = new Float64Array(n), s = Float64Array.from(x);
+  const h = Float64Array.from({ length: n }, (_, i) => 6.5 * (1 - i / (n - 1)));
+  const d = surface.addDeck({
+    id: 'OSM495530119', name: 'Ringweg-Zuid', family: DRY_WAY_DECK, x, y, s, h,
+    halfWidth: new Float64Array(n).fill(4), water: null, deck: [0, 40], bbox: [-4, -4, 44, 4],
+    wayEnds: [[0, 34]], under: [[0, 34]], registered: 'europaboulevard-ring-decks',
+  });
+  // Before the fix, easeWeight forced d.z[0] = ground (-2) and dropped the deck 6.5 m into the street.
+  assert.ok(d.z[0] > 2.5, `start stays at deck height (not eased to -2), got ${d.z[0]}`);
+  assert.ok(d.z[1] > 2.5, `2 m in stays at deck height, got ${d.z[1]}`);
+  assert.ok(Math.abs(d.z[0] - d.z[1]) < 0.5, `no steep drop at start: ${d.z[0]} vs ${d.z[1]}`);
+});
+
+test('measuredDeckBody: a registered dry deck with under is slab-only (no guessed piers or solid abutments, even beside water)', () => {
+  const surface = new GroundSurface(null as never, null as never, 0);
+  surface.relief = () => -2;
+  const n = 21, x = Float64Array.from({ length: n }, (_, i) => i * 2), y = new Float64Array(n), s = Float64Array.from(x);
+  const d = surface.addDeck({
+    id: 'OSM7381743', name: 'Ringweg-West', family: DRY_WAY_DECK, x, y, s, h: new Float64Array(n).fill(6.5),
+    halfWidth: new Float64Array(n).fill(4), water: null, deck: [0, 40], bbox: [-4, -4, 44, 4],
+    wayEnds: [[0, 40]], under: [[0, 40]], registered: 'vlaardingenlaan-a10-underpass',
+  });
+  const info: { piers: number; abutments: number }[] = [];
+  // Even when a ditch/canal crosses part of the span (x in 16..24), the slab stays open over the street beside it.
+  const body = measuredDeckBody(d, () => -2, (px) => px >= 16 && px <= 24, -2.5, () => d.z[10], info as never);
+  assert.equal(info[0].piers, 0, 'no guessed piers');
+  for (let i = 0; i < body.positions.length; i += 3) {
+    assert.ok(body.positions[i + 2] > 2.0, `no low abutment wall across street: z=${body.positions[i + 2]}`);
+  }
+});
+
+test('measuredDeckBody: a way-deck over both water and street under-spans stays open and pier-free over under (Saskia van Uijlenburgkade OSM7382983)', () => {
+  const surface = new GroundSurface(null as never, null as never, 0);
+  surface.relief = () => -2.5;
+  const n = 41, x = Float64Array.from({ length: n }, (_, i) => i * 2), y = new Float64Array(n), s = Float64Array.from(x);
+  const d = surface.addDeck({
+    id: 'OSM7382983', name: 'A10 slip', family: 'way-deck', x, y, s, h: new Float64Array(n).fill(6.0),
+    halfWidth: new Float64Array(n).fill(4.5), water: [30, 44], deck: [6, 78], bbox: [-5, -5, 85, 5],
+    under: [[44, 78]],
+  });
+  const info: { piers: number; abutments: number }[] = [];
+  const body = measuredDeckBody(d, () => -2.5, (px) => px >= 30 && px <= 44, -1.8, () => d.z[20], info as never);
+  assert.equal(info[0].piers, 0, 'no guessed piers across under-span streets');
+  // Across the middle of the under-span (x in 46..68, before the approach ease), no deckBody vertex drops below +1.0 m.
+  for (let i = 0; i < body.positions.length; i += 3) {
+    const px = body.positions[i], pz = body.positions[i + 2];
+    if (px >= 46 && px <= 68) assert.ok(pz > 1.0, `no abutment wall in under-span at x=${px.toFixed(1)}: z=${pz.toFixed(2)}`);
+  }
+});
+
+test('GroundStore default mode: Overschiestraat (w115607423) and Vlaardingenlaan (w120416725, w125607506) have overhead viaduct decks and clear headroom', { skip: !haveCells, timeout: 300_000 }, async () => {
+  const { GroundStore, toLocal } = await import('./groundStore');
+  const { buildCell } = await import('./groundCell');
+  const store = new GroundStore(read, { parks: true, roads: true, rails: true });
+  await store.init();
+  const cases: { name: string; at: [number, number]; expectedDeckIds: string[]; record: string }[] = [
+    { name: 'Overschiestraat w115607423 under Henk Sneevlietweg', at: [4.83962, 52.34545], expectedDeckIds: ['OSM7381627'], record: 'henk-sneevlietweg-a10-junction' },
+    { name: 'Vlaardingenlaan w120416725/w125607506 under A10', at: [4.8410, 52.34692], expectedDeckIds: ['OSM7381814', 'OSM7381815', 'OSM776821855'], record: 'vlaardingenlaan-a10-underpass' },
+  ];
+  for (const c of cases) {
+    const [x, y] = toLocal(c.at[0], c.at[1]);
+    const input = await store.cellInput(store.cellAt(x, y), 0);
+    const near = input.decks.filter(e => { const b = e.profile.bbox; return b[0] - 25 <= x && b[2] + 25 >= x && b[1] - 25 <= y && b[3] + 25 >= y; });
+    for (const id of c.expectedDeckIds) {
+      const deck = near.find(e => e.profile.id === id);
+      assert.ok(deck, `${c.name}: expected overhead deck ${id} in default mode (got ${near.map(e => e.profile.id).join(', ')})`);
+      const mid = deck.profile.s.length >> 1;
+      const clearanceM = deck.z[mid] - store.surface.ground(x, y);
+      assert.ok(clearanceM > 4.5, `${c.name}: ${id} clearance ${clearanceM.toFixed(2)} m <= 4.5 m`);
+    }
+    const cell = buildCell(input);
+    const body = cell.layers.deckBody;
+    assert.ok(body && body.indices.length > 0, `${c.name}: deckBody mesh drawn`);
+    // No low abutment wall or guessed pier in deckBody within 6 m of the cycle path point (0.4..2.5 m over ground).
+    const g = store.surface.ground(x, y), P = body.positions, I = body.indices;
+    for (let t = 0; t < I.length; t += 3) {
+      const a = I[t] * 3, b = I[t + 1] * 3, e = I[t + 2] * 3;
+      const cx = (P[a] + P[b] + P[e]) / 3, cy = (P[a + 1] + P[b + 1] + P[e + 1]) / 3;
+      if (Math.hypot(cx - x, cy - y) > 6) continue;
+      const z0 = Math.min(P[a + 2], P[b + 2], P[e + 2]), z1 = Math.max(P[a + 2], P[b + 2], P[e + 2]);
+      assert.ok(!(z0 < g + 2.5 && z1 > g + 0.4), `${c.name}: low deckBody triangle (${z0.toFixed(2)}..${z1.toFixed(2)}) blocks rider at g=${g.toFixed(2)}`);
+    }
+  }
+});
+
+test('decksOverFloors keeps all sibling decks of a matched crossing record (henk-sneevlietweg-a10-junction)', () => {
+  const proj = (p: LngLat): Vec2 => [p[0], p[1]];
+  const spanA = deck({ id: 'junction-1', ring: square(0, 0, 10, 10), box: [0, 0, 10, 10] });
+  const spanB = deck({ id: 'junction-1', ring: square(50, 0, 70, 10), box: [50, 0, 70, 10] });
+  const unrelated = deck({ id: 'other-2', ring: square(100, 0, 110, 10), box: [100, 0, 110, 10] });
+  // Only spanA covers a lowered floor point; sibling spanB over the motorway must be kept too, while unrelated is dropped.
+  const kept = decksOverFloors([spanA, spanB, unrelated], [{ pts: [[5, 5]] }], proj);
+  assert.deepEqual(kept, [spanA, spanB]);
+});
+
+test('decksOverFloors: records in `also` keep all their decks without a lowered floor (defaultRoadDecks.json)', () => {
+  const proj = (p: LngLat): Vec2 => [p[0], p[1]];
+  const a1 = deck({ id: 'over-a10', ring: square(0, 0, 10, 10), box: [0, 0, 10, 10] });
+  const a2 = deck({ id: 'over-a10', ring: square(20, 0, 30, 10), box: [20, 0, 30, 10] });
+  const floored = deck({ id: 'floored', ring: square(50, 0, 60, 10), box: [50, 0, 60, 10] });
+  const other = deck({ id: 'other', ring: square(100, 0, 110, 10), box: [100, 0, 110, 10] });
+  // No floors at all: only the listed record, both its decks; an id with no deck adds nothing.
+  assert.deepEqual(decksOverFloors([a1, a2, floored, other], [], proj, new Set(['over-a10', 'not-loaded'])), [a1, a2]);
+  // With floors: the listed record beside the floored one, in the decks' order; the rest dropped.
+  assert.deepEqual(decksOverFloors([a1, a2, floored, other], [{ pts: [[55, 5]] }], proj, new Set(['over-a10'])), [a1, a2, floored]);
+  // Without `also` the old rule holds.
+  assert.deepEqual(decksOverFloors([a1, a2, floored, other], [{ pts: [[55, 5]] }], proj), [floored]);
+});
+
+// Lane default-road-viaducts-20261221: the city streets over the A10 that cross only the motorway (no lowered floor
+// under them) drew flat across it in default mode. Named regressions: Jan van Galenstraat (4.8417, 52.3720), Cornelis
+// Lelylaan (4.8424-4.8429, 52.3577-52.3582) on; Zuiderzeeweg (4.9667, 52.3900) held off (check:viaducts deck-end teeth
+// 41.5 -> 64.5 m with its deck on).
+const A10_ON = ['auto-jan-van-galenstraat-3959-226', 'auto-cornelis-lelylaan-3884-1301', 'auto-cornelis-lelylaan-3915-1359'];
+test('DEFAULT_ROAD_DECK_RECORDS: reviewed road-over-road records only, on and off apart, the A10 named places', async () => {
+  const file = (await import('./defaultRoadDecks.json', { with: { type: 'json' } })).default as { on: { id: string; why: string }[]; off: { id: string; why: string }[] };
+  const off = new Set(file.off.map(r => r.id));
+  for (const id of DEFAULT_ROAD_DECK_RECORDS) {
+    const r = CROSSINGS.find(q => q.id === id);
+    assert.ok(r, `${id}: no such record in runtime.json`);
+    assert.ok(r.reviewed && r.kind === 'road-over-road' && r.plan.decks.length, `${id}: not a reviewed road-over-road record with decks`);
+    assert.ok(!off.has(id), `${id}: both on and off`);
+  }
+  for (const r of [...file.on, ...file.off]) assert.ok(r.why.length > 10, `${r.id}: no evidence or reason`);
+  for (const id of A10_ON) assert.ok(DEFAULT_ROAD_DECK_RECORDS.has(id), `${id}: drawn in default mode`);
+  assert.ok(!DEFAULT_ROAD_DECK_RECORDS.has('auto-zuiderzeeweg-4534-2213') && off.has('auto-zuiderzeeweg-4534-2213'), 'Zuiderzeeweg held off, with its reason');
+});
+
+test('GroundStore default mode: Jan van Galenstraat and Cornelis Lelylaan decks span the A10 at their record level', { skip: !haveCells, timeout: 300_000 }, async () => {
+  const { GroundStore, toLocal } = await import('./groundStore');
+  const store = new GroundStore(read, { parks: true, roads: true, rails: true });
+  await store.init();
+  const ids = new Set(store.registeredDecks.map(d => d.id));
+  for (const id of A10_ON) assert.ok(ids.has(id), `${id}: a default-mode registered deck`);
+  const datum = store.relief.sceneDatumNAP;
+  for (const id of A10_ON) {
+    const r = CROSSINGS.find(q => q.id === id)!, ring = r.plan.decks[0].ring.map(p => toLocal(p[0], p[1]));
+    const cx = ring.reduce((s, p) => s + p[0], 0) / ring.length, cy = ring.reduce((s, p) => s + p[1], 0) / ring.length;
+    const input = await store.cellInput(store.cellAt(cx, cy), 0);
+    const mine = input.decks.filter(e => e.profile.registered === id);
+    assert.ok(mine.length, `${id}: a registered deck profile in the cell (got ${input.decks.filter(e => e.profile.registered).map(e => e.profile.registered).join(', ')})`);
+    // Its top over the middle of the ring stands at the record's deck top (not on the relief: before, the street drew flat across the motorway).
+    let best = Infinity, z = NaN;
+    for (const e of mine) for (let i = 0; i < e.profile.s.length; i++) { const d = Math.hypot(e.profile.x[i] - cx, e.profile.y[i] - cy); if (d < best) { best = d; z = e.z[i]; } }
+    const top = r.heights.deckTop! - datum, under = r.heights.streetUnder! - datum;
+    assert.ok(best < 15, `${id}: deck passes the ring's middle (${best.toFixed(1)} m)`);
+    assert.ok(Math.abs(z - top) < 0.75, `${id}: deck top ${z.toFixed(2)} vs record ${top.toFixed(2)}`);
+    assert.ok(z - under > 4.5, `${id}: ${(z - under).toFixed(2)} m over the A10's level`);
+  }
 });

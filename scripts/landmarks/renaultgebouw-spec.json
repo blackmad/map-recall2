@@ -1,0 +1,73 @@
+{
+  "id": "renaultgebouw",
+  "pand": "0363100012110168",
+  "partyWallBearings": [],
+  "partyWallEvidence": "Renaultgebouw (Wibautstraat 224 / Prins Bernhardplein, BAG 0363100012110168, bouwjaar 1960, renovated 2000-2005) is a completely freestanding trapezoidal landmark bounded by Wibautstraat (NE, bearing 54 deg), Prins Bernhardplein (SE, bearing 144 deg), the railway/cycle path (SW, bearing 246 deg), and the service road/square (NW, bearing 324 deg). Zero party walls; all 6 exposed walls have 2025-06-20 Gemeente Amsterdam panorama coverage and carry full cut-in recessed openings.",
+  "standoffDecks": [
+    {
+      "bearing": 324.2,
+      "span": [[-8.5, 41.5], [47.0, 1.5]],
+      "reach": 8.0,
+      "lateral": true,
+      "evidence": "Prins Bernhardplein SE cantilevered upper block (y=5.6..15.9 m) oversails the recessed glazed ground floor (Dauphine & FD Mediagroep) by ~6.2 m on 7 round concrete pilotis columns (panoramas recording_2025-06-20_12-01-53_01288 and _02009, 2025-06-20)."
+    },
+    {
+      "bearing": 234.3,
+      "span": [[47.0, 12.0], [-16.5, -75.5]],
+      "reach": 6.5,
+      "lateral": true,
+      "evidence": "Wibautstraat NE cantilevered upper block (y=5.6..15.9 m) oversails the recessed FD Mediagroep colonnade (~4.4 m) and SportCity glazed showroom (~2.4 m) on round concrete pilotis columns (panoramas recording_2025-06-20_12-01-53_01277 and _01172, 2025-06-20; recording_2024-10-02_08-12-25_01159)."
+    },
+    {
+      "bearing": 144.3,
+      "span": [[-6.0, -76.5], [-46.0, -47.5]],
+      "reach": 5.5,
+      "lateral": true,
+      "evidence": "NW cantilevered silver-clad upper block (y=5.6..15.9 m) oversails the recessed two-level glazed SportCity/Fysioluton ground floor and NE bike-rack overhang by ~3.2 m (panorama recording_2025-06-20_12-01-53_01196, 2025-06-20)."
+    },
+    {
+      "bearing": 65.8,
+      "span": [[-9.5, 25.0], [3.5, 43.0]],
+      "reach": 8.5,
+      "lateral": true,
+      "evidence": "SW south-corner cantilevered upper block oversails the recessed Cafe-Restaurant Dauphine pilotis colonnade by ~5.5 m (panorama recording_2025-06-20_12-01-53_01300, 2025-06-20)."
+    }
+  ],
+  "throughPassages": [
+    {
+      "axisBearing": 54.3,
+      "corridor": [[-9.0, 40.0], [-2.5, 47.0], [5.5, 41.5], [-1.5, 34.5]],
+      "evidence": "Open S-corner pilotis colonnade beside Cafe-Restaurant Dauphine terrace under the 6.2 m x 5.5 m cantilever soffit (panoramas recording_2025-06-20_12-01-53_01288 and _01300, 2025-06-20)."
+    },
+    {
+      "axisBearing": 324.2,
+      "corridor": [[-9.0, 40.0], [-2.5, 47.0], [5.5, 41.5], [-1.5, 34.5]],
+      "evidence": "Open S-corner pilotis colonnade beside Cafe-Restaurant Dauphine terrace under the 6.2 m x 5.5 m cantilever soffit (panoramas recording_2025-06-20_12-01-53_01288 and _01300, 2025-06-20)."
+    },
+    {
+      "axisBearing": 324.2,
+      "corridor": [[41.0, 7.5], [47.5, 13.5], [51.0, 8.0], [45.0, 2.0]],
+      "evidence": "Open E-corner pilotis colonnade wrapping from Prins Bernhardplein onto Wibautstraat under the 6.2 m x 4.4 m cantilever soffit (panorama recording_2025-06-20_12-01-53_01277, 2025-06-20)."
+    },
+    {
+      "axisBearing": 234.3,
+      "corridor": [[41.0, 7.5], [47.5, 13.5], [51.0, 8.0], [45.0, 2.0]],
+      "evidence": "Open E-corner pilotis colonnade wrapping from Prins Bernhardplein onto Wibautstraat under the 6.2 m x 4.4 m cantilever soffit (panorama recording_2025-06-20_12-01-53_01277, 2025-06-20)."
+    },
+    {
+      "axisBearing": 144.3,
+      "corridor": [[-15.0, -77.5], [-8.0, -77.5], [-8.0, -72.0], [-15.0, -72.0]],
+      "evidence": "Open N-corner bike-rack overhang at the NW-NE corner under the 3.2 m x 2.4 m cantilever soffit (panorama recording_2025-06-20_12-01-53_01196, 2025-06-20)."
+    },
+    {
+      "axisBearing": 180.0,
+      "corridor": [[-15.0, -77.5], [-8.0, -77.5], [-8.0, -72.0], [-15.0, -72.0]],
+      "evidence": "Open N-corner bike-rack overhang at the NW-NE corner under the 3.2 m x 2.4 m cantilever soffit (panorama recording_2025-06-20_12-01-53_01196, 2025-06-20)."
+    },
+    {
+      "axisBearing": 234.3,
+      "corridor": [[-15.0, -77.5], [-8.0, -77.5], [-8.0, -72.0], [-15.0, -72.0]],
+      "evidence": "Open N-corner bike-rack overhang at the NW-NE corner under the 3.2 m x 2.4 m cantilever soffit (panorama recording_2025-06-20_12-01-53_01196, 2025-06-20)."
+    }
+  ]
+}

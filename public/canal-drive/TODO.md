@@ -44,23 +44,8 @@ Was Claude's, landed (A in #478, B in #487, C in #476; what is left of each is i
   Muiderpoort and Centraal east and takes Westerdokskade from 253 sky spots to 22. Photos and checks are in progress.
 
 Free for Antigravity:
-0a. **P0: draw the missing decks over streets we lowered** (David on "More streets run level under bridges", first pair: "why isn't there a
-   viaduct over this?"). The Overschiestraat at 4.83962,52.34545 (cycle path 115607423) runs in an open cutting where the Henk Sneevlietweg should
-   cross it. Same at the Vlaardingenlaan under the A10 (4.8410,52.34692; cycle paths 120416725 and 125607506).
-   Cause, confirmed 2026-12-20: the default game has no deck within 60 m of either place. The decks exist only in the bridge records, which are off
-   (`dryWayDecks`): with them on, OSM32011066 and OSM7381627 stand about 6 m over the first street, and OSM7381743, 7381814, 7381815 and 776821855 over
-   the second. Turning the records on citywide reports 339 blocked streets instead of 101; trace those first (about 250 new:
-   Kattenburgerstraat, Solitudolaan, Europaboulevard, Weesperzijde). Switching them on is David's decision.
-   Check: `check-under-decks.ts --registered`, `check:viaducts`.
-0b. **P0: open gaps between a wall and the bank and deck behind it, with sky showing** (David: "the gaps here between the wall and the elevation, and
-   the ability to see sky are still issues"). The frame is `whats-new/2026-12-20/wall-w37746966-after.png`, the sixth in "Straight walls beside the
-   underpasses": cycle path 37746966 under the rail viaduct, from 4.94533,52.32693 looking south-east. This is NOT Muiderpoort.
-   A thin flat wall stands by itself on the right. The paved bank behind it is not joined to it, at the near end or at the top, the wall's foot stops
-   short of the paving, and sky shows in strips between the deck's beams over the bank at the upper right.
-   Likely causes, not traced: `stage-under-rail-walls.ts` draws the wall as a sheet, with the street's level running on 2 m behind it, so nothing closes
-   the space to the bank; and the deck stops short over the bank, with only separate track beams there.
-   Check: `npm run check:deck-sky -- --places=<json file with [["w37746966",4.94533,52.32693]]>` (add it to PLACES), `check:viaducts`, and a street-level frame.
-   Muiderpoort itself still has single sky rays (local 2127,-984).
+0a. **P0: draw the missing decks over streets we lowered**: landed in #512 (integrated 2026-12-20) — `decksOverFloors` draws registered motorway/viaduct decks over lowered streets (`Overschiestraat` `w115607423`, `Vlaardingenlaan` `w120416725`/`w125607506`, `Henk Sneevlietweg`, `Europaboulevard`, `A10 Basisweg`), fixing `slabOnly` and mid-air deck ends. Follow-up landed in Wave 11 (#556, 2026-12-21): `decksOverFloors` now retains all sibling spans per crossing record (`henk-sneevlietweg-a10-junction` `3 → 5`, `amstelveenseweg-ring-decks` `1 → 2`), `underRailRelief` smoothly blends `w37746966` floor ends without a vertical cliff, and `railTracks.ts` guards against flattening heavy-rail embankments >= 3 m above a street (removing the Muiderpoort/Wijttenbachstraat floating slab). World cell recompile needed for `-5_-3`, `-4_-3`, `3_-5`, `2_-1`, and the `amstelveenseweg-ring-decks` cell. Switching `--registered` on globally remains David's decision (citywide blocked count dropped from 339 → 230).
+0b. **P0: open gaps between a wall and the bank and deck behind it, with sky showing**: landed in #514 (integrated 2026-12-20) — solid retaining walls (`WALL_DEPTH_M` top cap, closed end returns, buried foot) with `+2 m` wall-floor backing at `w37746966`, continuous deck-depth transition soffit on raised tracks, and Muiderpoort sky ray cleared (`1 → 0`).
 1. **Bridge railings folding in, the remaining cases** (after #473 lands, or branch from lane/footbridge-rails-20261219):
    `npm run check:rail-folds` lists 203. Most of the ones checked are decks that narrow over the water, where the rail
    follows the drawn edge; 203 is not fully triaged. Fix the 3 that #473 made worse first: new folds of 1.2 m at
@@ -75,19 +60,17 @@ Free for Antigravity:
    Claude's ground lane has stopped, so nothing here is claimed). 101 crossings of 1,643 are blocked. Work down the list, worst first, streets
    and cycle paths before footpaths and motorway lanes. Numbers are metres blocked; find a place by its way id.
    - **Sloterdijk / Carrascoplein**, **Muiderpoort / Wijttenbachstraat**, **Diemen Zuid**: rail underpasses cleared in the 2026-12-20 batch (#506; 14 → 7 rail crossings); remaining busways/footpaths/banks at those stations still need a pass.
-   - **Duivendrecht** (4.93690,52.32321): Stationsplein busway 181251825 (43: the ground and the road heave), footpaths 186822109 (15.5), 186822113 (1.5).
-     Sky strips in the ground at 4.93519,52.32346.
-   - **Amstel** Julianapassage (4.91753,52.34650): footpaths 422954807 (56), 398813090 (12), 398813089 (11).
-   - **Cruquiuskade / Zeeburgerpad** (4.93257,52.36749): 124840798 (2), 115708744 (1.5), 115708745 (1.5), 501057682 (2).
-   - **Changiweg** (4.84440,52.38881): 739567704 (52.5), 122394040 (47), 1448199666 (30.5), 739569481 (24.5), 492623148 (13.5). Nearly done on the WIP
-     branch below; start there.
-   - **Overschiestraat** (4.84099,52.34335): 7381205 (1.5), 224504154 (3.5), 93467504 (0.5), and the A10's own lanes above it (6 ways, 4 to 11).
-   - **Saskia van Uijlenburgkade** (4.84305,52.35632): 7382879 and 738608552 (0.5 each), cycle paths 667342070 (2), 129929534 (1).
+   - **Duivendrecht** (4.93690,52.32321): Stationsplein busway 181251825 and footpaths 186822109, 186822113 cleared in #513 (integrated 2026-12-20; `0.0 m` blocked). Sky strips in the ground at 4.93519,52.32346 still open.
+   - **Amstel** Julianapassage (4.91753,52.34650): footpaths 422954807, 398813090, 398813089 cleared in #513 (integrated 2026-12-20; `0.0 m` blocked).
+   - **Cruquiuskade / Zeeburgerpad** (4.93257,52.36749): 124840798, 115708744, 115708745, 501057682 cleared in #513 (integrated 2026-12-20; `0.0 m` blocked).
+   - **Changiweg** (4.84440,52.38881): 739567704, 122394040, 1448199666, 739569481, 492623148 cleared in #519 (integrated 2026-12-20; `0 of 9` blocked, including Kranenbergpad busways, Europaboulevard, Carrascoplein 437363914, and slip 48748729).
+   - **Overschiestraat** (4.84099,52.34335): 7381205, 224504154, 93467504 cleared in #528 (integrated 2026-12-20); the A10's own lanes above it (6 ways, 4 to 11) remain.
+   - **Saskia van Uijlenburgkade** (4.84305,52.35632): 7382879, 738608552, and cycle paths 667342070, 129929534 cleared in #528 (integrated 2026-12-20).
    - **Centraal busway** 143073718 (4.90370,52.37776; 41): a 4.9 m hump. Its floor needs a wall, and a wall needs a photo first.
-   - Others over 5 m: 1066645308 (4.94796,52.31077), 737950168 (4.93347,52.37082), 392182805 (4.97387,52.34345), 677481964 and 677481966
-     (4.86885,52.32926), 408640599 (4.93680,52.40548; it really climbs), Transformatorweg 35400278 (4.86482,52.39269), 404740726 (4.87374,52.42178),
+   - Others over 5 m: Bijlmer 1066645308, Zeeburgerdijk 737950168, 392182805, Transformatorweg 35400278, and Ringweg-Noord 404740726 cleared in #528 (integrated 2026-12-20). Still open: 677481964 and 677481966
+     (4.86885,52.32926), 408640599 (4.93680,52.40548; it really climbs),
      Tussen de Bogen 165287170 (the path runs through the arches), motorway slips 7047888 and 761458301 (4.928,52.332).
-   - Still from the 2026-12-19 station sweep, not looked into: Centraal west, Noord service road, Gein floating slab, Isolatorweg 909763528.
+   - Still from the 2026-12-19 station sweep, not looked into: Centraal west, Noord service road, Gein floating slab. (Isolatorweg 909763528 cleared in #528, integrated 2026-12-20.)
    **Commands.** `node --import tsx scripts/own-ground/check-under-decks.ts --ways=<id,id> --out=<file>` tests named streets; without `--ways`, the whole
    city (`--shard=0/3` and so on to split it). `npm run check:under-rail -- --where` gives the metres along each lowered street, `npm run check:viaducts`
    tests every recorded bridge.
@@ -97,29 +80,20 @@ Free for Antigravity:
    **Pitfalls.** Never trust the survey's height under a deck. Run the FULL `check:viaducts` before reporting: PR 498 broke 32 bridges
    together with 499 and was merged before that check had finished. Draped surfaces use a 5 m height grid, which smears any sharp step.
    Run `npm run check:bundles-fresh`; if you may not rebuild a bundle, say in the PR which are stale. Check the pictures from above as well.
-   **WIP branch:** `lane/deck-ends-on-embankment-20261220` @ 7920bd28a1 raises the embankment level to the bridge at 14 bridges (`embankment.ts`,
-   `embankments.json`, planner `stage-embankments.ts`). It clears all five Changiweg streets, both Kranenbergpad busways and the Europaboulevard lanes.
-   NOT ready: `bridgeGaps.test.ts` fails (OSM474659915 uncovered 2.5 m, limit 2), Carrascoplein footpath 437363914 is newly blocked (11.5 m),
-   slip 48748729 by 1 m, and the full checks have not run on its last version.
+   **Landed:** `lane/deck-ends-on-embankment-20261220` finished and landed in #519 (integrated 2026-12-20; `embankment.ts`, `embankments.json`, `stage-embankments.ts`), clearing all 5 Changiweg streets, Kranenbergpad busways, Europaboulevard, Carrascoplein footpath 437363914, slip 48748729, and `OSM474659915` in `bridgeGaps.test.ts`.
 5. **Ground heave under the ring-road decks**: Ringweg-West, Ringweg-Oost, Klimopbrug, Sloterdijk, Johan van Hasseltweg.
 6. **Green/grey ground patchiness**: landed behind `?groundSettle=1` (default off, #490); awaits David's frame review to decide whether to enable by default.
 - Not yet: the level model (`?levels=1`). It stays off and needs David's yes; don't build on lane/levels-default-on-20261218.
 
 ### P1 bridges
-6a. **Small gap at the Westerdok drawbridge** (4.8901,52.3883; David on the second frame of "No more torn grey patches at bridges",
-   `whats-new/2026-12-19/paving-drawbridge-after.png`: "still a small gap here"). Riding onto the bridge, a thin pale strip runs across the full width
-   where the asphalt deck meets the herringbone brick. At both near corners the deck is narrower than the opening in the quay, so slivers of pale
-   ground and water show beside it, under the timber kerbs. Likely causes, not traced: the deck's end is not joined to the paving on the
-   abutment, and the deck's width does not match the opening. See also the 103 leftover spots under "Paving still under a bridge's grey top".
-   Check: `npm run check:deck-tops`, plus a frame from the same spot; the check measures grey tops over paving and may miss a gap.
+- **6a. Small gap at the Westerdok drawbridge (BRU0317):** landed in #509 (integrated 2026-12-20).
 
 ### P1 storefronts (code: `src/canalRecall/shopTrades.ts`, `shopGenericRefine.ts`, `scripts/kit-retail/`)
 11. **Per-trade templates for the remaining unknown shops** (list: `generic-shops/unknown-shops-20261218.csv`
     in the project files, ask David if you cannot reach it). (Items 7–10 and the Dec 18 ride shop notes landed in the 2026-12-20 batch.)
 
 ### P2 buildings (follow the modeling guide; acceptance is likeness to the photo)
-12. **Prinseneiland warehouse type** (spout gables, hoist beams, shuttered loading-door bays) as a house type/row,
-    not one landmark each. See "Prinseneiland warehouses" below.
+12. **Prinseneiland warehouse type**: landed in #481 (integrated 2026-12-20) — reusable `row-warehouse-bay` house-row component (centred loading-door bays, curved-top paired shutters with iron strap hinges, Juliet railings, `boogvensters`, spout-gable hoist beams + dark coping) with `prinseneiland-63-83` and `prinseneiland-5-25` (11 surveyed pands / 19 fronts).
 15. **Next landmark models from the queue**: `public/canal-drive/landmark-backlog.json` (how to pick and build:
     `docs/START-HERE-buildings.md`), pending entries first, ordered by ride visibility
     (`scripts/building-recipes/ride-visibility.ts`). Includes the 49 Wikipedia buildings from PR 453; 8 of them are
@@ -133,32 +107,26 @@ Free for Antigravity:
     kit fix, "still unlike the photo" list).
 
 
-## Footbridge decks that sag between their banks (2026-12-19)
+## Footbridge decks that sag between their banks (2026-12-19, updated 2026-12-20)
 
-- The Geert Geertsenbrug's thin deck still hangs up to 0.9 m into the canal's hollow. A started fix (commit a829fabaf0 on
-  lane/under-rail-20261219: `fitLightDeck`, `toBankTops`) lifts such decks level from bank to bank; it leaves a small gap behind the
-  quay coping at the deck corners, and has no tests or ring check yet.
-- Still blocked near there (check:footbridge-ends, cell -4_0): ways 168588073, 975251428, 975251430, by a deck or paving.
+- Fixed in #523 (Wave 7): Geert Geertsenbrug's deck sag reduced `0.90 → 0.26 m` (`fitLightDeck` / `toBankTops` + low-bank polder piers), the quay-coping corner gap is sealed via back-skirt, and ways `975251428` / `975251430` in cell `-4_0` are cleared.
+- Remaining in cell `-4_0`: way `168588073` under the A10 viaduct still needs clearance.
 
 
-## Hand-built models in the ground: what is left (2026-12-19)
+## Hand-built models in the ground: what is left (updated 2026-12-20)
 
-- 94 models still have over 30 % of their walls more than 0.3 m under the drawn ground (`stage-model-bases.ts` lists why each is left).
+- 78 models still have over 30 % of their walls more than 0.3 m under the drawn ground (down from 94/95 after #530 in Wave 8; 68 models moved, up from 51; `stage-model-bases.ts` lists why each is left).
 - 261 models in the ring have no footprint and were not measured.
-- Seen in street frames: the 18 most-moved of the 51, before and after for 15 (not de-ceuvel, prins-hendrikkade-96-107, wittenburgergracht-5-71).
-## Paving still under a bridge's grey top (2026-12-19)
+- Seen in street frames: the 18 most-moved of the initial 51, before and after for 15 (not de-ceuvel, prins-hendrikkade-96-107, wittenburgergracht-5-71), plus #530's 17 newly moved bases.
+## Paving still under a bridge's grey top (updated 2026-12-20)
 
-- 475 m2 at 103 spots (`npm run check:deck-tops -- --city`). Looked at: BRU2013 (41 m2, 4.96699,52.35513, cause not found); a path the
-  survey does not have (4.87032,52.38743); a road drawn 10 cm under the riding surface (4.99913,52.35117); the rail bridge BRU0147 over
-  the road at 4.89680,52.38136.
+- 504 m² at 110 spots citywide (`npm run check:deck-tops -- --city`, down from 827 m² / 179 spots after #537; pinned 6-spot `npm run check:deck-tops` down from 10 m² / 5 spots to 1 m² / 0 spots). Previously flagged locations `BRU2373` (4.87032,52.38743), `OSM7039534` (4.99913,52.35117), `BRU0147` (4.89680,52.38136), `BRU0245` (4.94577,52.34431), and `BRU2013` (4.96699,52.35513) are all now 0.0 m².
 
-## Green beds level with the paving: what is left (2026-12-19)
+## Green beds level with the paving: what is left (2026-12-19, updated 2026-12-20)
 
 - Beds over 80 m2 stay low: at 100 m2 lifting them fails check:ground-spots at the Spaarndammerstraat mound (its float test
   counts green over 10 cm above the relief).
-- A bed that touches a lawn already level with its paving counts as one piece with it and stays low: 4 m2 on the Haarlemmer
-  Houttuinen (local -799.1,1378.6) joins a lawn of 408 m2 (named in greenBeds.test.ts). Split pieces at narrow necks.
-- A few small beds behind paving strips under 0.5 m wide are missed by the grid (4.888243,52.382472; 4.889526,52.380163).
+- **Landed in #542 (Wave 9):** narrow-neck splitting and `<0.5 m` sub-cell barrier support in `greenBeds.ts` (with regressions in `greenBeds.test.ts`), lifting Haarlemmer Houttuinen (`local -799.1, 1378.6`) as well as the small beds behind narrow paving strips at `4.888243,52.382472` and `4.889526,52.380163`.
 ## Shops in viaduct arches: what is left (2026-12-19) — HISTORY "Shops set in De Bogen's arches"
 
 - 31 of the 80 registered units keep their boxes: the rows on the viaduct's north side and between the tracks (14 m units
@@ -176,20 +144,11 @@ Free for Antigravity:
 - After the arches change: `node --import tsx scripts/own-ground/build-arch-units.ts --check`.
 - A pale blue sliver (a hole in the pavement) beside the cycle path at about 4.8887,52.3830: there before and after this change.
 
-## Prinseneiland warehouses and Montessorischool de Eilanden (P2, parked 2026-12-19 for budget)
+## Prinseneiland warehouses and Montessorischool de Eilanden (P2)
 
-David asked (2026-12-19, feedback 5ffc029b of 2026-12-17) for the Prinseneiland
-converted warehouses: today they draw as generic flat brick blocks with plain
-windows. Not started; ground work has the week's budget.
-
-- Survey the island's pakhuizen (monuments in `docs/reports/monument-join-20261123.json`,
-  e.g. Prinseneiland 11, 23) and pick the famous ones by ride visibility.
-- Most are one series: spout gable or straight cornice, hoist beam, centred
-  loading-door bay with shutters, small side windows. Build it as a warehouse
-  house type/row (house-line, `docs/house-line.md`), not one landmark each.
+- **Prinseneiland warehouses:** landed in #481 (integrated 2026-12-20) as reusable house-line rows (`prinseneiland-63-83` and `prinseneiland-5-25`, 11 surveyed pands / 19 fronts).
 - Montessorischool de Eilanden, Grote Bickersstraat 102 (red-brick block by the
-  Westerdok bridge): not in any landmark list or backlog. Add it to
-  `landmark-backlog.json` and model it in the same lane.
+  Westerdok bridge): tracked in #482 / landmark backlog.
 
 ## Walls beside the streets under rail bridges: what is left (2026-12-20)
 
@@ -352,7 +311,7 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - **Kinkerstraat 392** has a live shop and no bay.
 - Models with a baked sign label lose their lod2 on rebuild (galerij, NZV 159-177 and 20 others).
 - **Wall exposure**: the pilot faces' and the migrated faces' chunkWallExposureData entries need the strip archive to regenerate.
-## Low-poly landmark upgrade: what is left (2026-12-17)
+## Low-poly landmark upgrade: what is left (2026-12-17, updated 2026-12-20)
 
 The 26 models are on main (HISTORY "Low-poly Antigravity landmarks upgraded"). Left:
 
@@ -363,17 +322,9 @@ The 26 models are on main (HISTORY "Low-poly Antigravity landmarks upgraded"). L
   first; re-export those two after it.
 - **Still unlike the photo** (P3, per the lane hand-backs): hva-wibauthuis reads red brick under 2024-25 scaffolding (2016 views
   used) and keeps four ~115 m2 blank-wall warnings on corner facets (an audit clustering artefact, would fail as a new
-  export); OLV-kerk front aisle bays still blind panels and its great window the old proud glass; kabouters doors are flat
-  boxes (photo: pointed arches) and its gallery card still looks at the garden side; danzigerkade-165 blade undersides
-  dark (photo white), wavy south balcony bands drawn straight; koivistokade-24 pavilion roof edge not curved;
-  stadsloket-nieuw-west curved stone wall (w05) and AVL curved w29 wall drawn straight; astoria upper side walls in front
-  stone, probably brick; oba-bijlmerplein plinth stands forward of the slab.
-- **Window stickers on four upgraded models** (P3): danzigerkade-165 (0.961), moermanskkade-241 (1, a single pane),
-  spinoza20first (1) and museum-of-bags-and-purses (0.305) were recorded in `window-sticker-baseline.json` at their
-  share after the upgrade. The set-in pass can't reach them (danzigerkade ribbons "noWall", spinoza20first panes "edge",
-  bags' panes shaped or blocked): either the builders' own reveals need to read as set-in to `windowGridAudit`, or
-  the panes need moving; lower the entries as they come down.
-- **Houseboats** (P3): `houseboat-kit.ts` `addBowWindlassAndAnchors` hangs straight anchor boxes into curved bows.
+  export); OLV-kerk front aisle bays still blind panels and its great window the old proud glass; AVL curved w29 wall drawn straight. *(Landed in #539, Wave 9: `huis-met-de-kabouters` pointed-arch doors and street-facing `galleryView`, plus `danzigerkade-165` white blade undersides and wavy south balcony bands. Landed in #548, Wave 10: `koivistokade-24` curved pavilion roof edge, `stadsloket-nieuw-west` curved stone wall `w05`, `oba-bijlmerplein` recessed plinth, and `astoria` verified pale stone on upper side walls.)*
+- **Window stickers on four upgraded models** (P3): **landed** — `museum-of-bags-and-purses` ratcheted `0.305 → 0.033` in #503, and `danzigerkade-165` (`0.961 → 0.000`), `moermanskkade-241` (`1 → 0.000`), and `spinoza20first` (`1 → 0.000`) were eliminated in #539 (Wave 9).
+- **Houseboats** (P3): `houseboat-kit.ts` `addBowWindlassAndAnchors` **landed** in #548 (Wave 10) — anchors now follow curved hulls across all 12 iconic houseboats.
   Nessy's skylight triangulates ~6 m ENE of OSM w268452907's centre: check whether that way is the neighbour boat.
 - **Pre-existing gate failures seen on origin/main** (not from this work): check:manual-landmarks stops on
   muziekgebouw-bimhuis's stale byte count (91,236 vs 77,680, from 54d696a7c) and then on textured GLBs

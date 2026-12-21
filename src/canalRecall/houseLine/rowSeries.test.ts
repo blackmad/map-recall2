@@ -9,9 +9,11 @@ process.env.ROW_D1_ROOT = path.join(path.dirname(fileURLToPath(import.meta.url))
 const { loadRowDefs } = await import('../../../scripts/house-specs/rows/rowDefs.ts');
 const { loadRow } = await import('../../../scripts/house-specs/rows/house-rows.ts');
 const { solveRow } = await import('../houseSpec/row/solve.ts');
-const { rowFrontsWithSeries, seriesDraw } = await import('./rowSeries.ts');
-const { resetRowFront, setRowFrontRecords, withRowFront, mansardRise, MANSARD_RISE, rowDressOf, ROW_WALL_SUFFIX, ROW_WALL_SLAB, rowRaisedFronts, ROW_RAISED_FRONT_M } = await import('./rowFront.ts');
-const { rowEdgeGrid } = await import('../threeBuildingMesh.ts');
+const { rowFrontsWithSeries, seriesDraw, warehouseBayOf, WAREHOUSE_SHUTTER_HEX } = await import('./rowSeries.ts');
+const { resetRowFront, setRowFrontRecords, withRowFront, mansardRise, MANSARD_RISE, rowDressOf, rowGableCrown, ROW_WALL_SUFFIX, ROW_WALL_SLAB, rowRaisedFronts, ROW_RAISED_FRONT_M } = await import('./rowFront.ts');
+const { ORNAMENT_COMPONENTS } = await import('../facadeOrnaments.ts');
+const { rowEdgeGrid, warehouseRecess } = await import('../threeBuildingMesh.ts');
+const { computeWarehouseOpenings, WAREHOUSE_RECESS_M } = await import('../warehouseBayLayout.ts');
 const { roofPlanForFeature, rowRoofOf, ROW_SLATE_TONE, roofTriangles, roofTrianglesForOutline } = await import('../roofMesh.ts');
 const { specCellCount } = await import('../streetFacadeRendering.ts');
 const { isGardenShed } = await import('../gardenSheds.ts');
@@ -469,4 +471,67 @@ test('stated arched ground openings and a basement front (Herengracht 27, 25-29)
   const g = seriesDraw(fr({ groundBays: 2, archedOpenings: { index: [0], shape: 'round' }, basementFront: { doors: [0] } }), [d0]);
   assert.equal(g.basements, undefined);
   assert.deepEqual(g.heads!.find(h => h.dressing === 'arched-frame')!.storeys, [0]);
+});
+
+test('row-warehouse-bay: typed warehouseBayOf, rowGableCrown hoist/coping, p=0, byte-identical when absent, curved wallQuad arches & multi-edge clipping', () => {
+  assert.equal(warehouseBayOf(undefined), null);
+  assert.deepEqual(warehouseBayOf({ shutters: 'red', groundShutters: false, groundDoorHex: '#EFECE4', sideBays: 1 }), {
+    shutterHex: WAREHOUSE_SHUTTER_HEX.red, groundShutters: false, groundDoorHex: '#efece4', sideBays: 1,
+  });
+  assert.deepEqual(warehouseBayOf({ shutters: 'oxblood', shutterStoreys: [0], sideFrameHex: '#efece4', sideBays: 1 }), {
+    shutterHex: WAREHOUSE_SHUTTER_HEX.oxblood, shutterStoreys: [0], sideFrameHex: '#efece4', sideBays: 1,
+  });
+  assert.deepEqual(warehouseBayOf({ variant: 'modern-split' }), { variant: 'modern-split' });
+
+  const bare = rowDressOf({ id: 's', roofStorey: { kind: 'none', riseM: 0, dormers: [] } } as never);
+  assert.equal(bare.warehouseBays, undefined);
+  assert.ok(!bare.extras?.includes('row-warehouse-bay'));
+
+  const gCrown = rowGableCrown({ family: 'spout', riseM: 4.2, atticWindows: 1, hoist: true, coping: 'dark', shutterHex: '#a8342c' }, 4.2);
+  assert.ok(gCrown && gCrown.crown.hoist === true && gCrown.crown.coping === 'dark' && gCrown.crown.shutterHex === '#a8342c');
+
+  const comp = ORNAMENT_COMPONENTS.find(c => c.id === 'row-warehouse-bay');
+  assert.ok(comp && comp.p === 0, 'row-warehouse-bay registered with p=0');
+  const calls: Array<{ kind: string; hex: string; o0?: number; o1?: number }> = [];
+  const sink = {
+    box: (_f: unknown, _x0: number, _x1: number, o0: number, o1: number, _z0: number, _z1: number, hex: string) => { calls.push({ kind: 'box', hex, o0, o1 }); },
+    strip: (_f: unknown, _x0: number, _x1: number, _out: number, _z0: number, _z1: number, hex: string) => { calls.push({ kind: 'strip', hex }); },
+    wallQuad: (_f: unknown, _pts: unknown, _out: number, hex: string) => { calls.push({ kind: 'wallQuad', hex }); },
+    quad: (_a: unknown, _b: unknown, _c: unknown, _d: unknown, _n: unknown, hex: string) => { calls.push({ kind: 'quad', hex }); },
+  } as never;
+  const baseCtx = {
+    f: { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: 1, len: 12 },
+    base: 0, top: 13.5, groundLevel: true, style: 'canal', wallHex: '#6b4238',
+    layout: { storeys: 4, groundM: 3.1, storeyM: 2.5, bayWidthM: 3.0, lengthM: 12 },
+  };
+  comp!.build({ ...baseCtx, rowDress: undefined } as never, sink, 0.5);
+  assert.equal(calls.length, 0, 'absent warehouseBays emits nothing');
+
+  // Twin sub-fronts with groundShutters: false -> 4 upper storeys x 2 sub-fronts x 2 leaves = 16 3D shutter leaf bodies
+  // (plus 16 mid-rails = 32 boxes in shutterHex), plus recessed 3D frames (o0 < -0.15) & projecting 3D sills (o1 >= 0.09)
+  const twinWbs = [{ x0: 0, x1: 6, shutterHex: '#a8342c', groundShutters: false, sideBays: 1 }, { x0: 6, x1: 12, shutterHex: '#a8342c', groundShutters: false, sideBays: 1 }];
+  comp!.build({ ...baseCtx, rowDress: { warehouseBays: twinWbs } } as never, sink, 0.5);
+  assert.ok(calls.filter(c => c.kind === 'box' && c.hex === '#a8342c').length >= 16, '3D box shutter leaves emitted');
+  assert.ok(calls.some(c => c.kind === 'box' && (c.o0 ?? 0) <= -0.15), 'recessed 3D frames sit inside the brick reveal');
+  assert.ok(calls.some(c => c.kind === 'box' && (c.o1 ?? 0) >= 0.09), '3D projecting stone sills stand proud of the wall');
+  assert.ok(calls.some(c => c.kind === 'quad'), '3D curved arch soffits and shutter quarter-arch edges emitted');
+
+  // Shared wall-cutout layout & mesher recess: real 0.20–0.24 m deep openings cut into warehousePlain brick wall
+  const ops = computeWarehouseOpenings({ edgeLen: 12, base: 0, top: 13.5, groundLevel: true, storeys: 4, groundM: 3.1, storeyM: 2.5, warehouseBays: twinWbs });
+  assert.ok(ops.length >= 20 && ops.every(o => o.depth >= WAREHOUSE_RECESS_M.window && o.depth <= WAREHOUSE_RECESS_M.groundPortal), 'real 0.20–0.26 m recess depths');
+  const upperOps = ops.filter(o => !o.isGround);
+  const edge = { x0: 0, y0: 0, x1: 12, y1: 0, len: 12, nx: 0, ny: 1, hole: false };
+  const wr = warehouseRecess({ e: edge, along0: 0, along1: 1, z0: 3.1, z1: 13.1, warehouseOpenings: upperOps });
+  assert.ok(wr && wr.openings.length === upperOps.length && wr.grid.rect!.some(r => r >= 0) && wr.grid.rect!.some(r => r < 0), 'warehouseRecess punches holes in brick wall');
+
+  // Multi-edge straddling sub-front (x0=-2, x1=4 on a 12 m edge) still renders cleanly without dropping the bay
+  const straddleCalls: Array<{ kind: string; hex: string }> = [];
+  const straddleSink = {
+    box: (_f: unknown, _x0: number, _x1: number, _y0: number, _y1: number, _z0: number, _z1: number, hex: string) => { straddleCalls.push({ kind: 'box', hex }); },
+    strip: (_f: unknown, _x0: number, _x1: number, _out: number, _z0: number, _z1: number, hex: string) => { straddleCalls.push({ kind: 'strip', hex }); },
+    wallQuad: (_f: unknown, _pts: unknown, _out: number, hex: string) => { straddleCalls.push({ kind: 'wallQuad', hex }); },
+    quad: (_a: unknown, _b: unknown, _c: unknown, _d: unknown, _n: unknown, hex: string) => { straddleCalls.push({ kind: 'quad', hex }); },
+  } as never;
+  comp!.build({ ...baseCtx, rowDress: { warehouseBays: [{ x0: -2, x1: 4, shutterHex: '#732e29', sideBays: 1 }] } } as never, straddleSink, 0.5);
+  assert.ok(straddleCalls.filter(c => c.kind === 'box' && c.hex === '#732e29').length > 0, 'straddling sub-front draws its clipped 3D shutter leaves');
 });

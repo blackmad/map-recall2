@@ -133,6 +133,17 @@ export const isRailCell = (c: unknown): c is RailCell => !!c && typeof c === 'ob
 /** Cross-section (metres): half the bed's top, the shoulder's toe, the top over the ground, the rails. */
 // serviceDrop 0 (issue #145): the 3 cm step under the yard tracks drew dark ridges across Centraal's throat.
 export const RAIL_SECTION = { topHalf: 1.55, toeHalf: 2.3, topLift: 0.32, serviceDrop: 0, toeLift: 0.03, gauge: 1.435, railWidth: 0.14, railHeight: 0.16, flatLift: 0.05, slabDepth: 1.1, slabHalf: 2.45 } as const;
+/** Minimum structural deck slab depth (metres) when headroom over an open street/concourse is tight (< slabDepth + SLAB_CLEAR_TARGET_M). */
+export const MIN_SLAB_DEPTH_M = 0.55;
+/** Target soffit clearance (metres) over an open street/concourse before thinning the default 1.1 m box-girder slab. */
+export const SLAB_CLEAR_TARGET_M = 2.75;
+/** Soffit elevation for a deck over an open street/concourse: default `st - slabDepth`, trimmed down to `MIN_SLAB_DEPTH_M` only when needed to clear `SLAB_CLEAR_TARGET_M` above `groundZ`. */
+export function tightSoffit(st: number, groundZ: number): number {
+  const def = st - RAIL_SECTION.slabDepth;
+  if (def - groundZ >= SLAB_CLEAR_TARGET_M) return def;
+  if (st - MIN_SLAB_DEPTH_M - groundZ < SLAB_CLEAR_TARGET_M) return def;
+  return Math.min(st - MIN_SLAB_DEPTH_M, groundZ + SLAB_CLEAR_TARGET_M);
+}
 /** A level crossing's ramp reaches at most this far along the track each side, metres (railMeshes `ramps`). */
 export const CROSSING_RAMP_MAX_M = 60;
 /** Max piece length along a track (metres): fine and far builds. Fine 6 (was 12, issue #145): a 12 m chord sagged under the 5 m land grid on the embankment crowns and the land drew over the bed (4.2 % of the Oostertoegang bed samples, 0.6 % at 6 m). */
@@ -270,6 +281,8 @@ export interface RailBuildInput {
   onPlatform?: (x: number, y: number) => boolean;
   /** What lies under a bridge deck (railBridge.ts underTest): with it, the decks get piers, girders and railings. */
   under?: (x: number, y: number) => UnderKind;
+  /** Open under-deck spaces including pedestrian building passages (e.g. station concourses): keeps raised slabs open and tight soffits clear. */
+  openUnder?: (x: number, y: number) => boolean;
   /** RailBridgeInput.surveyed. */
   surveyed?: (x: number, y: number) => boolean;
   /** Deck spans of tracks off the bridges where a street passes under the bed (railSpans.ts underpassSpans): drawn as a bridge there. */
@@ -374,9 +387,16 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
       // The floor levels go to the test (a street far under them passes under) only on an island levelled with the
       // decks and near a deck's end: elsewhere a profile lifted 2.5 m over a street at grade is the profile's error
       // (the Sloterdijk trench's service roads, the Kranenbergpad siding), and the street wins.
+      // When the bed stands >= 3.0 m above a street (e.g. a heavy-rail embankment approach with a cycleway running
+      // along its foot, Muiderpoort w161975529 at 4.1 m below), the street passes below, not at grade (well above the
+      // 1.5–2.5 m profile lift over flat crossings at Sloterdijk / Kranenbergpad).
       const guard = !!level?.island || nearDeck(i);
       const g = input.atGrade!(pts[i], pts[i + 1], guard ? z[i] : undefined, guard ? z[i + 1] : undefined);
-      return g !== false && typeof g === 'number' && nearDeck(i) && Math.min(z[i], z[i + 1]) - g > DECK_END_FLAT_M ? false : g;
+      if (g !== false && typeof g === 'number') {
+        if (nearDeck(i) && Math.min(z[i], z[i + 1]) - g > DECK_END_FLAT_M) return false;
+        if (!guard && Math.min(z[i], z[i + 1]) - g >= 3.0) return false;
+      }
+      return g;
     };
     if (!way.bridge && input.atGrade) for (let i = 0; i + 1 < n; i++) {
       if (onSpan && onSpan[i] && onSpan[i + 1]) continue;
@@ -437,8 +457,11 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
     const deckEnd = (i: number) => !way.bridge && (i === 0 || i === n - 1) && !!input.bridgeEnd?.(pts[i]);
     const top = (i: number) => base(i) + (flat[i] && !deckEnd(i) ? S.flatLift : S.topLift - (way.service ? S.serviceDrop : 0));
     // On a slab: a bridge, or a track lifted clear of the land across its bed (an approach over the fill's dip).
+    // Extend by one station at every slab transition so the slab + soffit run continuously into the embankment instead of
+    // dropping the transition segment (leaving one-sided ballast invisible from below with sky between the rails).
     const across = (i: number) => { const [nx, ny, k] = normals[i]; return Math.max(input.height(pts[i][0], pts[i][1]), input.height(pts[i][0] + nx * S.topHalf * k, pts[i][1] + ny * S.topHalf * k), input.height(pts[i][0] - nx * S.topHalf * k, pts[i][1] - ny * S.topHalf * k)); };
-    const slabbed = (i: number) => decked(i) || (zb(i) - across(i) > RAISED_M);
+    const rawSlab = Array.from({ length: n }, (_, i) => decked(i) || (zb(i) - across(i) > RAISED_M));
+    const slabbed = (i: number) => rawSlab[i] || (i > 0 && rawSlab[i - 1]) || (i + 1 < n && rawSlab[i + 1]);
     const at = (i: number, off: number): Vec2 => { const [nx, ny, k] = normals[i]; return [pts[i][0] + nx * off * k, pts[i][1] + ny * off * k]; };
     // Yard beds: the top runs on to the midpoint where a neighbouring track lies within RAIL_MERGE.maxM (not at a level crossing).
     const reach = (i: number, side: 1 | -1): number | null => {
@@ -493,13 +516,18 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
         // w30768416), where dropping to `input.height` walls off the underpass.
         const sl = at(i, lr == null ? S.slabHalf : lr + RAIL_MERGE.overlap), sr = at(i, -(rr == null ? S.slabHalf : rr + RAIL_MERGE.overlap)), st = t - S.topLift;
         const openAt = (p: Vec2) => {
+          if (input.openUnder?.(p[0], p[1])) return true;
           const u = input.under?.(p[0], p[1]);
           if (u === 'road' || u === 'water' || input.surveyed?.(p[0], p[1])) return true;
           return !!input.bedLand && input.bedLand(p[0], p[1]) - input.height(p[0], p[1]) > 0.4;
         };
-        const openSlab = decked(i) || openAt(pts[i]) || openAt(sl) || openAt(sr);
+        const overOpen = openAt(pts[i]) || openAt(sl) || openAt(sr);
+        const openSlab = decked(i) || !rawSlab[i] || overOpen;
         // A side with an under-rail wall before it is that wall's to close, not the slab's.
-        const open = [sl, sr].filter(p => !input.beforeWall?.(p[0], p[1])), sb = openSlab ? st - S.slabDepth : Math.min(st - S.slabDepth, ...open.map(p => input.height(p[0], p[1]))) - 0.2;
+        const open = [sl, sr].filter(p => !input.beforeWall?.(p[0], p[1]));
+        const groundUnder = Math.max(input.height(pts[i][0], pts[i][1]), input.height(sl[0], sl[1]), input.height(sr[0], sr[1]));
+        const slabSoffit = overOpen ? tightSoffit(st, groundUnder) : st - S.slabDepth;
+        const sb = openSlab ? slabSoffit : Math.min(st - S.slabDepth, ...open.map(p => input.height(p[0], p[1]))) - 0.2;
         if (open.length < 2) onStreetSide.add(i);
         slabIdx.push([
           v(slab, sl[0], sl[1], st, 0, vv, RAIL_COLOURS.slab), v(slab, sl[0], sl[1], sb, 0, vv, RAIL_COLOURS.foot),
@@ -522,11 +550,16 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
       const deck: RailDeckStation[] = [];
       for (let i = from; i <= to; i++) {
         const [nx, ny, k] = normals[i], st = top(i) - S.topLift, lr = needed(i) ? bedReach[i][0] : reach(i, 1), rr = needed(i) ? bedReach[i][1] : reach(i, -1);
-        deck.push({ p: pts[i], n: [nx, ny], k, s: along[i], top: st, soffit: st - S.slabDepth, left: lr == null ? S.slabHalf : lr + RAIL_MERGE.overlap, right: rr == null ? S.slabHalf : rr + RAIL_MERGE.overlap, sharedL: lr != null, sharedR: rr != null });
+        const left = lr == null ? S.slabHalf : lr + RAIL_MERGE.overlap, right = rr == null ? S.slabHalf : rr + RAIL_MERGE.overlap;
+        const pL: Vec2 = [pts[i][0] + nx * left * k, pts[i][1] + ny * left * k], pR: Vec2 = [pts[i][0] - nx * right * k, pts[i][1] - ny * right * k];
+        const overOpen = !!input.openUnder?.(pts[i][0], pts[i][1]) || under(pts[i][0], pts[i][1]) === 'road' || under(pL[0], pL[1]) === 'road' || under(pR[0], pR[1]) === 'road' || !!input.surveyed?.(pts[i][0], pts[i][1]);
+        const groundUnder = Math.max(input.height(pts[i][0], pts[i][1]), input.height(pL[0], pL[1]), input.height(pR[0], pR[1]));
+        const soffit = overOpen ? tightSoffit(st, groundUnder) : st - S.slabDepth;
+        deck.push({ p: pts[i], n: [nx, ny], k, s: along[i], top: st, soffit, left, right, sharedL: lr != null, sharedR: rr != null });
       }
       deckRuns.push(deck);
       const style = pieceStyle(from);
-      const b = railBridgeMesh({ stations: deck, own: runOwn, ground: input.height, under, far: !!input.far, style, ...(input.surveyed ? { surveyed: input.surveyed } : {}) });
+      const b = railBridgeMesh({ stations: deck, own: runOwn, ground: input.height, under, far: !!input.far, style, ...(input.surveyed ? { surveyed: input.surveyed } : {}), ...(input.openUnder ? { openUnder: input.openUnder } : {}) });
       if (b.stats.runs) {
         appendMesh(structure, b.mesh);
         const t = stats.structure ??= { runs: 0, piers: 0, girderMetres: 0, viaductMetres: 0, railingMetres: 0, triangles: 0, pierColumns: 0, arches: 0 };
@@ -813,11 +846,15 @@ export function platformMeshes(
     }
     // The slab's underside, where any of the platform is open below: in the ground elsewhere.
     const depth = rise + RAIL_SECTION.slabDepth;
-    const open = (q: Vec2, zq: number) => (!!trackTop(q)?.deck || byBridge(q)) && (zq - depth - height(q[0], q[1]) >= PLATFORM_OPEN_M || !!opts.openUnder?.(q[0], q[1]));
+    const soffitAt = (q: Vec2, zq: number) => (opts.openUnder?.(q[0], q[1]) ? tightSoffit(zq - rise, height(q[0], q[1])) : zq - depth);
+    const open = (q: Vec2, zq: number) => (!!opts.openUnder?.(q[0], q[1]) && zq - rise - MIN_SLAB_DEPTH_M - height(q[0], q[1]) >= PLATFORM_OPEN_M) || ((!!trackTop(q)?.deck || byBridge(q)) && (zq - depth - height(q[0], q[1]) >= PLATFORM_OPEN_M || !!opts.openUnder?.(q[0], q[1])));
     const opens = ring.map((q, i) => open(q, z[i])), raised = opens.some(Boolean);
     if (raised) {
       stats.open = (stats.open ?? 0) + 1;
-      const under = ring.map((q, i) => vertex(mesh, q[0], q[1], z[i] - depth, PLATFORM_COLOURS.wall));
+      // Use the highest soffit needed along openUnder edges so the flat underside never dips into a tight station concourse.
+      let soffitLift = 0;
+      for (let i = 0; i < ring.length; i++) if (opens[i]) soffitLift = Math.max(soffitLift, soffitAt(ring[i], z[i]) - (z[i] - depth));
+      const under = ring.map((q, i) => vertex(mesh, q[0], q[1], z[i] - depth + soffitLift, PLATFORM_COLOURS.wall));
       for (let t = 0; t < tris.length; t += 3) {
         const [a, b, c] = [tris[t], tris[t + 1], tris[t + 2]], [pa, pb, pc] = [ring[a], ring[b], ring[c]];
         if (opts.skip?.((pa[0] + pb[0] + pc[0]) / 3, (pa[1] + pb[1] + pc[1]) / 3)) continue;
@@ -839,7 +876,7 @@ export function platformMeshes(
       }
     }
     for (const { a, b, za, zb, slab } of wall) {
-      const land = Math.min(height(a[0], a[1]), height(b[0], b[1]), height((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)) - 0.3, ba = slab ? za - depth : land, bb0 = slab ? zb - depth : land;
+      const land = Math.min(height(a[0], a[1]), height(b[0], b[1]), height((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)) - 0.3, ba = slab ? soffitAt(a, za) : land, bb0 = slab ? soffitAt(b, zb) : land;
       if (!slab && land >= Math.max(za, zb)) continue;
       const at = vertex(mesh, a[0], a[1], za, PLATFORM_COLOURS.wall), ab = vertex(mesh, a[0], a[1], ba, PLATFORM_COLOURS.wall);
       const bt = vertex(mesh, b[0], b[1], zb, PLATFORM_COLOURS.wall), bb = vertex(mesh, b[0], b[1], bb0, PLATFORM_COLOURS.wall);

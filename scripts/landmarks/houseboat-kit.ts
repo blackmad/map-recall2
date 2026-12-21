@@ -193,6 +193,7 @@ export function buildLoftedShipHull(
   deckAt: (s: number, t: number) => number;
   outline: Pt2[];
   halfWidthAt: (s: number) => number;
+  sideHalfWidthAt: (s: number, side: -1 | 1) => number;
   hullSurfaceAt: (s: number, vFrac: number, side: -1 | 1) => { s: number; y: number; t: number; yaw: number };
 } {
   const baseRing = opts.useSyntheticShipPlan || f.localRing.length <= 6
@@ -207,19 +208,23 @@ export function buildLoftedShipHull(
   const sheerAt = loft.sheerAt;
   const deckAt = loft.deckAt;
 
-  // Sample half-width of hull at longitudinal station `s`
-  const halfWidthAt = (s: number): number => {
+  // Sample positive distance from centreline to hull outline on `side` (-1 port, +1 starboard) at station `s`.
+  const sideHalfWidthAt = (s: number, side: -1 | 1): number => {
     let best = 0;
     for (let i = 0; i < N; i++) {
       const a = baseRing[i], c = baseRing[(i + 1) % N];
       if ((a[0] <= s && c[0] >= s) || (c[0] <= s && a[0] >= s)) {
         const span = c[0] - a[0];
         const t = Math.abs(span) < 1e-6 ? a[1] : a[1] + ((c[1] - a[1]) * (s - a[0])) / span;
-        if (Math.abs(t) > best) best = Math.abs(t);
+        if (t * side > best) best = t * side;
       }
     }
-    return best > 0.2 ? best : f.W * 0.42;
+    return best;
   };
+
+  // Sample symmetric safe half-width of hull at longitudinal station `s` (minimum of port and starboard so
+  // symmetric cabins, roofs and props never overhang the narrower side of an asymmetric traced hull).
+  const halfWidthAt = (s: number): number => Math.min(sideHalfWidthAt(s, -1), sideHalfWidthAt(s, 1));
 
   // Point on hull cross-section at vertical fraction `vFrac` in [0, 1] (0 = waterline y=0, 1 = deck sheer)
   // and radial offset `outM` (positive = proud of hull skin).
@@ -370,6 +375,8 @@ export function buildLoftedShipHull(
   const hullSurfaceAt = (sQuery: number, vFrac: number, side: -1 | 1) => {
     const flare = 1 - Math.pow(1 - Math.min(1, Math.max(0, vFrac)), 1.85);
     let bestT = f.W * 0.42 * side;
+    let bestAbs = 0;
+    let found = false;
     let bestSlope = 0;
     for (let i = 0; i < N; i++) {
       const a = baseRing[i], c = baseRing[(i + 1) % N];
@@ -377,8 +384,10 @@ export function buildLoftedShipHull(
         const ds = c[0] - a[0];
         const frac = Math.abs(ds) < 1e-6 ? 0.5 : (sQuery - a[0]) / ds;
         const t0 = a[1] + (c[1] - a[1]) * frac;
-        if (t0 * side > Math.abs(bestT) * 0.4) {
+        if (t0 * side > bestAbs) {
+          bestAbs = t0 * side;
           bestT = t0;
+          found = true;
           bestSlope = Math.abs(ds) < 1e-4 ? 0 : (c[1] - a[1]) / ds;
         }
       }
@@ -387,13 +396,13 @@ export function buildLoftedShipHull(
     const bowFactor = u < -0.35 ? Math.pow((-u - 0.35) / 0.65, 1.5) : 0;
     const sternFactor = u > 0.5 ? Math.pow((u - 0.5) / 0.5, 1.6) : 0;
     const tInset = (1 - flare) * (bilgeInset + bowFactor * bilgeInset * 0.9 + sternFactor * bilgeInset * 0.6);
-    const tFlared = side * Math.max(0.3, Math.abs(bestT) - tInset);
+    const tFlared = side * Math.max(0.18, (found ? bestAbs : Math.abs(bestT)) - tInset);
     const y = Math.max(0.1, sheerAt(sQuery) * vFrac);
-    const yaw = f.ang - side * Math.atan(bestSlope);
+    const yaw = f.ang + Math.atan(bestSlope);
     return { s: sQuery, y, t: tFlared, yaw };
   };
 
-  return { sheerAt, deckAt, outline: baseRing, halfWidthAt, hullSurfaceAt };
+  return { sheerAt, deckAt, outline: baseRing, halfWidthAt, sideHalfWidthAt, hullSurfaceAt };
 }
 
 export interface PontoonArkOptions {
@@ -1179,7 +1188,12 @@ export function addSolarArray(
   }
 }
 
-/** Bow anchor windlass (ankerlier) & hawsepipe anchors for classic ships and barges. */
+export interface AnchorHullSurface {
+  sheerAt(s: number): number;
+  hullSurfaceAt(s: number, vFrac: number, side: -1 | 1): { s: number; y: number; t: number; yaw: number };
+}
+
+/** Bow anchor windlass (ankerlier) & hawsepipe anchors conformed to the curved bow hull. */
 export function addBowWindlassAndAnchors(
   f: BoatFrame,
   b: BuildingTools,
@@ -1188,6 +1202,7 @@ export function addBowWindlassAndAnchors(
   sHullAnchor: number,
   yAnchor: number,
   halfWAnchor: number,
+  hull?: AnchorHullSurface,
 ): void {
   const [wx, wz] = f.at(sBowDeck, 0);
   b.box(wx, yDeck - 0.04, wz, 1.05, 0.22, 0.65, 'greyBrick', f.ang);
@@ -1204,15 +1219,38 @@ export function addBowWindlassAndAnchors(
     gypsy.rotateZ(Math.PI / 2);
     b.add(gypsy, 'bronze', gx, yDeck + 0.42, gz, f.ang);
   }
-  // Stockless bow anchors pocketed at port & starboard hawsepipes
+  // Stockless bow anchors pocketed flush against port & starboard curved bow hawsepipes
   for (const side of [-1, 1] as const) {
-    const tA = side * (halfWAnchor + 0.06);
-    const [ax, az] = f.at(sHullAnchor, tA);
-    b.box(ax, yAnchor, az, 0.12, 0.58, 0.10, 'slate', f.ang);
-    b.box(ax, yAnchor - 0.06, az, 0.14, 0.14, 0.48, 'slate', f.ang);
-    for (const ds of [-0.18, 0.18]) {
-      const [fx, fz] = f.at(sHullAnchor + ds, tA);
-      b.box(fx, yAnchor, fz, 0.12, 0.28, 0.11, 'slate', f.ang);
+    let s0 = sHullAnchor;
+    let t0 = side * (halfWAnchor + 0.05);
+    let ts = 1, tt = 0; // unit tangent along hull (+s direction)
+    let anchorYaw = f.ang;
+    if (hull) {
+      const sheer = Math.max(0.4, hull.sheerAt(sHullAnchor));
+      const vFrac = Math.min(0.92, Math.max(0.25, yAnchor / sheer));
+      const hsMid = hull.hullSurfaceAt(sHullAnchor, vFrac, side);
+      const step = 0.18;
+      const hsFwd = hull.hullSurfaceAt(sHullAnchor - step, vFrac, side);
+      const hsAft = hull.hullSurfaceAt(sHullAnchor + step, vFrac, side);
+      const ds = hsAft.s - hsFwd.s;
+      const dt = hsAft.t - hsFwd.t;
+      const len = Math.hypot(ds, dt) || 1;
+      ts = ds / len;
+      tt = dt / len;
+      // Outward horizontal normal in (s, t): port (-1) -> (+tt, -ts), starboard (+1) -> (-tt, +ts)
+      const ns = -side * tt;
+      const nt = side * ts;
+      const standOff = 0.045;
+      s0 = hsMid.s + ns * standOff;
+      t0 = hsMid.t + nt * standOff;
+      anchorYaw = f.ang + Math.atan2(dt, ds);
+    }
+    const [ax, az] = f.at(s0, t0);
+    b.box(ax, yAnchor, az, 0.11, 0.56, 0.10, 'slate', anchorYaw);
+    b.box(ax, yAnchor - 0.06, az, 0.13, 0.14, 0.46, 'slate', anchorYaw);
+    for (const dAlong of [-0.17, 0.17]) {
+      const [fx, fz] = f.at(s0 + ts * dAlong, t0 + tt * dAlong);
+      b.box(fx, yAnchor, fz, 0.11, 0.28, 0.10, 'slate', anchorYaw);
     }
   }
 }

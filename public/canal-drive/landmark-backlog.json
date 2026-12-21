@@ -57,12 +57,12 @@
     }
   ],
   "counts": {
-    "manual-model": 795,
+    "manual-model": 797,
     "procedural-kit": 3,
     "no-building": 21,
     "held-model": 3,
     "recipe-model": 25,
-    "pending": 84
+    "pending": 82
   },
   "destinations": [
     {
@@ -11130,7 +11130,8 @@
       "lng": 4.90074,
       "queueRank": 882,
       "origin": "Wikipedia buildings",
-      "status": "pending",
+      "status": "manual-model",
+      "modelId": "flesseman",
       "pandIds": [
         "0363100012183062"
       ],
@@ -11153,7 +11154,7 @@
       "lng": 4.89258,
       "queueRank": 883,
       "origin": "Wikipedia buildings",
-      "status": "pending",
+      "status": "manual-model",
       "pandIds": [
         "0363100012165126"
       ],
@@ -11167,7 +11168,8 @@
       },
       "identity": "confirmed",
       "taskNote": "Identity confirmed against nl.wikipedia \"Rokin Plaza\" and the BAG pand under its Wikidata point.",
-      "treatment": "review"
+      "treatment": "review",
+      "modelId": "rokin-plaza"
     },
     {
       "id": "wiki-huis-met-de-kolommen",
@@ -11222,7 +11224,7 @@
       "lng": 4.88023,
       "queueRank": 886,
       "origin": "Wikipedia buildings",
-      "status": "pending",
+      "status": "manual-model",
       "pandIds": [
         "0363100012168159"
       ],
@@ -11236,7 +11238,8 @@
       },
       "identity": "confirmed",
       "taskNote": "Identity confirmed against nl.wikipedia \"Bloemgrachtkerk\" and the BAG pand under its Wikidata point.",
-      "treatment": "review"
+      "treatment": "review",
+      "modelId": "bloemgrachtkerk"
     },
     {
       "id": "wiki-nassaubioscoop",
@@ -11613,7 +11616,8 @@
       "lng": 4.88208,
       "queueRank": 903,
       "origin": "Wikipedia buildings",
-      "status": "pending",
+      "status": "manual-model",
+      "modelId": "onderstation-westerpark",
       "pandIds": [
         "0363100012078545"
       ],
@@ -11636,7 +11640,8 @@
       "lng": 4.86817,
       "queueRank": 904,
       "origin": "Wikipedia buildings",
-      "status": "pending",
+      "status": "manual-model",
+      "modelId": "remise-koninginneweg",
       "pandIds": [
         "0363100012237162"
       ],
@@ -11659,7 +11664,7 @@
       "lng": 4.91158,
       "queueRank": 905,
       "origin": "Wikipedia buildings",
-      "status": "pending",
+      "status": "manual-model",
       "pandIds": [
         "0363100012101157"
       ],
@@ -11958,7 +11963,7 @@
       "lng": 4.95532,
       "queueRank": 918,
       "origin": "Wikipedia buildings",
-      "status": "pending",
+      "status": "manual-model",
       "pandIds": [
         "0363100012096996"
       ],
@@ -11972,7 +11977,8 @@
       },
       "identity": "confirmed",
       "taskNote": "Identity confirmed against nl.wikipedia \"Herberg Zeeburg\" and the BAG pand under its Wikidata point.",
-      "treatment": "review"
+      "treatment": "review",
+      "modelId": "herberg-zeeburg"
     },
     {
       "id": "wiki-renaultgebouw",
@@ -11981,7 +11987,7 @@
       "lng": 4.91713,
       "queueRank": 919,
       "origin": "Wikipedia buildings",
-      "status": "pending",
+      "status": "manual-model",
       "pandIds": [
         "0363100012110168"
       ],
@@ -11995,7 +12001,8 @@
       },
       "identity": "confirmed",
       "taskNote": "Identity confirmed against nl.wikipedia \"Renaultgebouw\" and the BAG pand under its Wikidata point.",
-      "treatment": "review"
+      "treatment": "building",
+      "modelId": "renaultgebouw"
     },
     {
       "id": "wiki-rechthuis-watergraafsmeer",
@@ -12004,7 +12011,7 @@
       "lng": 4.92838,
       "queueRank": 920,
       "origin": "Wikipedia buildings",
-      "status": "pending",
+      "status": "done",
       "pandIds": [
         "0363100012152633"
       ],
@@ -12018,7 +12025,8 @@
       },
       "identity": "confirmed",
       "taskNote": "Identity confirmed against nl.wikipedia \"Rechthuis Watergraafsmeer\" and the BAG pand under its Wikidata point.",
-      "treatment": "review"
+      "treatment": "building",
+      "modelId": "rechthuis-watergraafsmeer"
     },
     {
       "id": "wiki-the-curve",

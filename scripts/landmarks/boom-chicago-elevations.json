@@ -1,11 +1,26 @@
 {
   "id": "boom-chicago",
-  "countedBy": "pending blind count",
+  "countedBy": "lane landmark-boom-chicago-redo-20261220 (Antigravity / Gemini) from Gemeente Amsterdam panoramas recording_2025-07-03_08-35-58_01402/01403/01398 and b_20250120_0926_Track14_Sphere_00050/00052 (CC BY 4.0) before comparing with the model.",
   "facades": [
     {
       "name": "south (street front)",
       "bearing": 182.5,
-      "photo": "artifacts/landmark-lanes/boom-chicago/ref-s2.jpg"
+      "photo": "artifacts/boom-chicago-ref/front-2025-winter-center.jpg",
+      "openings": ["glass"],
+      "symmetric": false,
+      "gables": 1,
+      "note": "Rozengracht 117 street facade (model-local +Z, bearing 182.5 deg): ground floor has 3 round-arched glazed entrance doors in the central stone arcade flanked by 2 recessed tower poster/exit doors; upper floor has 2 tall narrow paired vertical slit windows on the flanking brick towers and 3 paired (6 total) tall stained-glass lancets on the inset curved church-nave upper hall; 1 auditorium metal gable rises behind the front barrel roof. Whole-building projection is asymmetric due to the low western rear annex."
+    },
+    {
+      "name": "north (rear courtyard)",
+      "bearing": 0,
+      "photo": "inferred",
+      "openings": ["glass"],
+      "rows": [3, 3],
+      "columns": 3,
+      "symmetric": false,
+      "gables": 1,
+      "note": "Inferred rear courtyard elevation (facing inner garden behind Rozenstraat houses): 2 rows of 3 cut-in backstage windows. Asymmetric massing due to rearLow and eastLow annexes."
     }
   ]
 }

@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "id": "the-curve",
+  "pand": "0363100012240291",
+  "brief": "scripts/landmarks/the-curve-brief.md",
+  "signature": [
+    "sloped-elliptical-glass-shell",
+    "aqua-glass-roof-crown",
+    "octatube-spider-grid",
+    "ne-slanted-entrance-portal",
+    "wsw-vertical-entrance-portal",
+    "rooftop-the-curve-lettering"
+  ],
+  "walls": [
+    {
+      "tag": "w01-228",
+      "bearing": 228,
+      "lengthM": 9.7,
+      "centre": [4.892159, 52.405129],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002347_pano_0001_000041",
+      "capturedAt": "2021-12-24",
+      "checked": true,
+      "note": "SW curve of the 6-storey elliptical point-fixed glass shell, nearly vertical at the NW end and curving smoothly inward toward SE, topped by the continuous pale aqua-green glass rooftop windscreen crown with diagonal steel raking struts.",
+      "items": [
+        {
+          "id": "sloped-elliptical-glass-shell",
+          "kind": "window-shape",
+          "where": "Full 40-column x 12-course convex-sloped elliptical glass curtain wall from ground plinth (0.35 m) to main roof rim (25.85 m)",
+          "approxSizeM": [54.3, 25.5],
+          "plan": "modelled",
+          "how": "480 recessed 3D curtain-wall panel coffers (0.18 m reveal, slate mullions and floor-slab spandrels, recessed blue-grey glass) lofted from exact BAG nativeRing to 3DBAG RoofSurface 48",
+          "seenIn": "TMX7316010203-002347_pano_0001_000041, recording_2025-09-22_09-57-45_02772, recording_2025-09-22_09-57-45_02776"
+        },
+        {
+          "id": "octatube-spider-grid",
+          "kind": "other",
+          "where": "All 40 x 11 curtain-wall panel intersections around the elliptical envelope",
+          "approxSizeM": [0.15, 0.15],
+          "plan": "modelled",
+          "how": "Stainless-steel spider-bolt point-fixing bosses (sandstone) projecting 9 cm off every mullion intersection over a flush dark curtain-wall skin with 0.42 m dark floor-slab spandrels",
+          "seenIn": "TMX7316010203-002347_pano_0001_000041, recording_2025-09-22_09-57-45_02772"
+        },
+        {
+          "id": "aqua-glass-roof-crown",
+          "kind": "other",
+          "where": "Continuous rooftop perimeter windscreen crown at y = 25.85–27.60 m around the entire top ellipse",
+          "approxSizeM": [35.4, 1.75],
+          "plan": "modelled",
+          "how": "40 double-sided pale aqua-green glass parapet panels (copper #8ec6ca), slim slate posts, continuous silver top handrail, and 40 angled steel raking struts anchored to the roof deck",
+          "seenIn": "TMX7316010203-002347_pano_0001_000041, TMX7316010203-001071_pano_0001_001160, recording_2025-09-22_09-57-45_02773"
+        }
+      ]
+    },
+    {
+      "tag": "w02-51",
+      "bearing": 51,
+      "lengthM": 9.6,
+      "centre": [4.892619, 52.4051805],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-22_09-57-45_02772",
+      "capturedAt": "2025-09-22",
+      "checked": true,
+      "note": "Sunlit NE curved facade showing the slanted brushed-silver aluminum entrance portal and the white 'THE CURVE' lettering wrapping the SE roof rim.",
+      "items": [
+        {
+          "id": "ne-slanted-entrance-portal",
+          "kind": "canopy",
+          "where": "NE ground-floor bay (~44 deg bearing, y = 0.35–4.6 m) leaning along the facade slope",
+          "approxSizeM": [3.2, 4.2],
+          "plan": "modelled",
+          "how": "Projecting brushed-silver aluminum parallelogram portal surround (frame), 1.15 m recessed bronze vestibule, concrete threshold, and recessed double glass doors with center stile and transom",
+          "seenIn": "recording_2025-09-22_09-57-45_02772, recording_2025-09-22_09-57-45_02773, recording_2025-09-22_09-57-45_02776"
+        },
+        {
+          "id": "rooftop-the-curve-lettering",
+          "kind": "lettering",
+          "where": "Curved white 3D 'the Curve' mixed-case lettering riding the upper rim of the aqua-green glass crown on the ESE–SE nose (y = 27.05–27.95 m)",
+          "approxSizeM": [8.4, 0.9],
+          "plan": "modelled",
+          "how": "3D mixed-case white block letters curved along the upper crown rim with slim dark-steel mounting brackets connected to the crown",
+          "seenIn": "recording_2025-09-22_09-57-45_02772, recording_2025-09-22_09-57-45_02776, TMX7316010203-001071_pano_0001_001149"
+        }
+      ]
+    },
+    {
+      "tag": "w03-27",
+      "bearing": 27,
+      "lengthM": 9.6,
+      "centre": [4.892373, 52.4053015],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "No panorama within 35 m; continues the same elliptical 12-course recessed glass curtain wall and aqua-green roof crown.",
+      "items": []
+    },
+    {
+      "tag": "w04-218",
+      "bearing": 218,
+      "lengthM": 9.6,
+      "centre": [4.892263, 52.405071],
+      "evidence": "photo",
+      "panoId": "recording_2024-10-23_07-33-22_01189",
+      "capturedAt": "2024-10-23",
+      "checked": true,
+      "note": "Continuous curved SW glass curtain wall with 12 panel courses, spider-bolt clamps, and aqua-green rooftop crown.",
+      "items": []
+    },
+    {
+      "tag": "w05-38",
+      "bearing": 38,
+      "lengthM": 9.5,
+      "centre": [4.8924915, 52.405256],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-22_09-57-45_02773",
+      "capturedAt": "2025-09-22",
+      "checked": true,
+      "note": "Sunlit NE flank showing the slanted entrance, clear internal floor-slab rhythm, and recessed grey rooftop mechanical penthouse behind the glass crown.",
+      "items": [
+        {
+          "id": "ne-rooftop-penthouse",
+          "kind": "other",
+          "where": "Recessed rooftop mechanical penthouse / elevator core centered on the roof deck (y = 25.85–28.75 m)",
+          "approxSizeM": [15.6, 2.9],
+          "plan": "modelled",
+          "how": "Chamfered dark-grey slate mechanical enclosure matching 3DBAG RoofSurface 47 with bronze recessed mechanical louvre band and silver roof coping",
+          "seenIn": "recording_2025-09-22_09-57-45_02773, recording_2025-09-22_09-57-45_02776"
+        }
+      ]
+    },
+    {
+      "tag": "w06-209",
+      "bearing": 209,
+      "lengthM": 7.3,
+      "centre": [4.892366, 52.4050295],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-001750_pano_0003_002898",
+      "capturedAt": "2020-06-17",
+      "checked": true,
+      "note": "SW-S sweeping curve of the glass shell showing the dramatic inward slope toward the SE nose.",
+      "items": []
+    },
+    {
+      "tag": "w07-199",
+      "bearing": 199,
+      "lengthM": 7.2,
+      "centre": [4.892463, 52.4050035],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-001071_pano_0001_001149",
+      "capturedAt": "2019-01-24",
+      "checked": true,
+      "note": "South-facing curve of the sweeping SE nose, clearly showing the ~36 deg inward barrel slope and rooftop lettering.",
+      "items": []
+    },
+    {
+      "tag": "w08-15",
+      "bearing": 15,
+      "lengthM": 7.2,
+      "centre": [4.892259, 52.405329],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "No panorama within 35 m; continues the same elliptical curtain wall and aqua-green roof crown.",
+      "items": []
+    },
+    {
+      "tag": "w09-180",
+      "bearing": 180,
+      "lengthM": 4.9,
+      "centre": [4.892583, 52.404989],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "No panorama within 35 m; continues the sweeping SE nose of the elliptical curtain wall.",
+      "items": []
+    },
+    {
+      "tag": "w10-239",
+      "bearing": 239,
+      "lengthM": 4.8,
+      "centre": [4.8920925, 52.4051795],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-001071_pano_0001_001159",
+      "capturedAt": "2019-01-24",
+      "checked": true,
+      "note": "Nearly vertical WSW transition of the elliptical glass shell next to the WSW entrance.",
+      "items": []
+    },
+    {
+      "tag": "w11-248",
+      "bearing": 248,
+      "lengthM": 4.8,
+      "centre": [4.8920605, 52.405218],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-001071_pano_0001_001160",
+      "capturedAt": "2019-01-24",
+      "checked": true,
+      "note": "Vertical WSW end showing the ground-floor entrance portal with white 'THE CURVE' fascia lettering above the doors.",
+      "items": [
+        {
+          "id": "wsw-vertical-entrance-portal",
+          "kind": "canopy",
+          "where": "WSW ground-floor bay (~258 deg bearing, y = 0.35–4.6 m) on the nearly vertical NW/WSW end",
+          "approxSizeM": [3.4, 4.2],
+          "plan": "modelled",
+          "how": "Dark curtain-wall framed entrance portal (slate), 1.15 m recessed bronze vestibule, recessed double glass doors, and legible ~0.48 m white mixed-case 'the Curve' transom lettering",
+          "seenIn": "TMX7316010203-001071_pano_0001_001160, TMX7316010203-002347_pano_0001_000041"
+        }
+      ]
+    },
+    {
+      "tag": "w12-62",
+      "bearing": 62,
+      "lengthM": 4.8,
+      "centre": [4.8926805, 52.405128],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-22_09-57-45_02776",
+      "capturedAt": "2025-09-22",
+      "checked": true,
+      "note": "Sunlit ENE view of the sweeping SE nose, bright steel-blue sunlit glass tone, spider-bolt grid, and rooftop 'THE CURVE' lettering.",
+      "items": []
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "3DBAG LoD2.2 (NL.IMBAG.Pand.0363100012240291)",
+      "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012240291",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "BAG WFS (0363100012240291)",
+      "url": "https://service.pdok.nl/lv/bag/wfs/v2_0",
+      "licence": "CC0"
+    },
+    {
+      "name": "Nederlandse Wikipedia — The Curve (Amsterdam)",
+      "url": "https://nl.wikipedia.org/wiki/The_Curve_(Amsterdam)",
+      "licence": "CC BY-SA 4.0"
+    }
+  ]
+}

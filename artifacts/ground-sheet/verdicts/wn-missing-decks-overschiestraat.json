@@ -1,0 +1,18 @@
+{
+ "pair": "wn-missing-decks-overschiestraat",
+ "sheet": "/Users/blackmad/.gemini/antigravity/brain/646d11e1-b9a7-4adc-a2e8-3a3df000f85e/scratch/blind-20261220",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "two viaduct decks over the main street and the upper-right highway overpass span cleanly in 2; in 1 they are missing",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "71771f622e06c8c76027600cbd37d3ff46542a6e",
+   "after": "c89a680ffbf3057fc42b508ed506b5f5beba94ef"
+  }
+ ],
+ "answer": "/Users/blackmad/.gemini/antigravity/brain/646d11e1-b9a7-4adc-a2e8-3a3df000f85e/scratch/blind-20261220/answer.txt"
+}

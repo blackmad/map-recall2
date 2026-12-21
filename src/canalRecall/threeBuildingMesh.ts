@@ -115,6 +115,7 @@ import type { FacadeRecordInput, FacadeSpecInput } from './look/facadeRecord.js'
 import { bentFrontFacet, curvedFacets, curvedFrontsOn, facetSpan, facetU, mergeSteppedRuns, narrowFacetFit, narrowFacetWindowsOn, steppedFrontsOn, windowlessFacet, windowsOn, type FacetSpan, type NarrowFacetFit } from './bentFrontFacets.js';
 import { narrowerUpperCells } from './narrowFacetCells.js';
 import { SeamIndex, sliverSeams, sliverSeamsOn } from './sliverSeams.js';
+import { computeWarehouseOpenings, type WarehouseOpening } from './warehouseBayLayout.js';
 /** Door walls this much further from the street than the nearest still count as on the nearest road (stoop wall choice). */
 const STOOP_ROAD_SLACK_M = 4;
 
@@ -161,7 +162,7 @@ export type MeshBuilding = {
   /** House rows (lane R): the series this building draws (its extras' dice are the series'), and the series' stated
    *  wall dressing (heads per front span, cornice): the extras' `row-heads` and `row-cornice` draw it on the street run. */
   rowSeries?: string;
-  rowDress?: { cornice?: string; corniceDress?: import('./houseSpec/row/types.js').RowCorniceDress; heads?: import('./houseLine/rowFront.js').RowHeadsDraw[]; stoop?: { side: 'left' | 'right' | 'centre'; steps?: false; form?: 'straight' | 'side' | 'double'; railing?: true; doorcase?: import('./houseSpec/row/types.js').RowDoorcase }; door?: { side: 'left' | 'right' | 'centre'; index?: number; bays?: number; doorcase?: import('./houseSpec/row/types.js').RowDoorcase }; balcony?: { storeys: number[]; axis: 'centre' | 'all' }; erker?: import('./houseLine/rowFront.js').RowSeriesDraw['erker']; windowShare?: number; mullionShare?: number; glazing?: import('./houseLine/rowFront.js').RowGlazingDraw; floorsM?: number[]; groundWalls?: import('./houseLine/rowFront.js').RowGroundWallDraw[]; basements?: import('./houseLine/rowFront.js').RowBasementDraw[]; shopFront?: { frameHex: string; side: 'left' | 'right' | 'centre' } };
+  rowDress?: { cornice?: string; corniceDress?: import('./houseSpec/row/types.js').RowCorniceDress; heads?: import('./houseLine/rowFront.js').RowHeadsDraw[]; stoop?: { side: 'left' | 'right' | 'centre'; steps?: false; form?: 'straight' | 'side' | 'double'; railing?: true; doorcase?: import('./houseSpec/row/types.js').RowDoorcase }; door?: { side: 'left' | 'right' | 'centre'; index?: number; bays?: number; doorcase?: import('./houseSpec/row/types.js').RowDoorcase }; balcony?: { storeys: number[]; axis: 'centre' | 'all' }; erker?: import('./houseLine/rowFront.js').RowSeriesDraw['erker']; windowShare?: number; mullionShare?: number; glazing?: import('./houseLine/rowFront.js').RowGlazingDraw; floorsM?: number[]; groundWalls?: import('./houseLine/rowFront.js').RowGroundWallDraw[]; basements?: import('./houseLine/rowFront.js').RowBasementDraw[]; warehouseBays?: import('./houseLine/rowFront.js').RowWarehouseBayDraw[]; shopFront?: { frameHex: string; side: 'left' | 'right' | 'centre' } };
   /** The house spec's stoop (threeBuildingFeatures from `specStoop`): facadeExtras draws it typed on the street wall. */
   stoop?: StoopIntent;
   /** A panorama read "no stoop" under `?stoops=1` (canalStoops.ts): the dice stoop components draw nothing. */
@@ -1167,7 +1168,7 @@ function rowDressOnEdge(b: MeshBuilding, runM: number, edgeStartM: number, edgeM
   // One stoop per front: on its longest street run (stoopRun), on the wall of that run its read door is on (Herengracht 132,
   // 148: a front drawn as several walls or runs drew a stoop on each).
   const stoopHere = st && stoopRun && (place === undefined || (place.at >= 0 && place.at <= edgeM));
-  const stoop = { ...(st && stoopHere ? { stoop: { end: st.side === 'centre' ? 'centre' as const : (st.side === 'left') === ltr ? 'start' as const : 'end' as const, ...(st.steps === false ? { steps: false as const } : {}), ...(st.form ? { form: st.form } : {}), ...(st.railing ? { railing: true as const } : {}), ...(st.doorcase ? { doorcase: st.doorcase } : {}), ...(place ? { at: +place.at.toFixed(3), ...(place.exact ? { exact: true as const } : {}) } : {}) } } : {}), ...(b.rowDress?.door?.doorcase ? { doorcase: b.rowDress.door.doorcase } : {}), ...(b.rowDress?.balcony ? { balcony: b.rowDress.balcony } : {}), ...(b.rowDress?.erker && runM / 2 - edgeStartM > 0 && runM / 2 - edgeStartM < edgeM ? { erker: { storeys: b.rowDress.erker.storeys, kind: b.rowDress.erker.kind, ...(b.rowDress.erker.roofBalcony ? { roofBalcony: true as const } : {}), ...(b.rowDress.erker.width ? { width: b.rowDress.erker.width } : {}), ...(b.rowDress.erker.side ? { end: (b.rowDress.erker.side === 'left') === ltr ? 'start' as const : 'end' as const } : {}), at: +(runM / 2 - edgeStartM).toFixed(3) } } : {}), ...(b.rowDress?.windowShare ? { windowShare: b.rowDress.windowShare } : {}), ...(b.rowDress?.glazing ? { glazing: b.rowDress.glazing } : {}), ...(b.rowDress?.floorsM ? { floorsM: b.rowDress.floorsM } : {}), ...(b.rowDress?.groundWalls ? { groundWalls: b.rowDress.groundWalls.map(g => ({ x0: (ltr ? g.a0 : 1 - g.a1) * runM - edgeStartM, x1: (ltr ? g.a1 : 1 - g.a0) * runM - edgeStartM, hex: g.hex, top: g.top })) } : {}), ...(b.rowDress?.mullionShare ? { mullionShare: b.rowDress.mullionShare } : {}), ...(b.rowDress?.basements ? { basements: b.rowDress.basements.map(g => { const x = (a0: number, a1: number): [number, number] => [(ltr ? a0 : 1 - a1) * runM - edgeStartM, (ltr ? a1 : 1 - a0) * runM - edgeStartM]; const [x0, x1] = x(g.a0, g.a1); return { x0, x1, hex: g.hex, head: g.head, doors: g.doors.map(([p, q]) => x(p, q)) }; }) } : {}), ...(b.rowDress?.shopFront ? { shopFront: { frameHex: b.rowDress.shopFront.frameHex, doorEnd: b.rowDress.shopFront.side === 'centre' ? 'centre' as const : (b.rowDress.shopFront.side === 'left') === ltr ? 'start' as const : 'end' as const } } : {}) };
+  const stoop = { ...(st && stoopHere ? { stoop: { end: st.side === 'centre' ? 'centre' as const : (st.side === 'left') === ltr ? 'start' as const : 'end' as const, ...(st.steps === false ? { steps: false as const } : {}), ...(st.form ? { form: st.form } : {}), ...(st.railing ? { railing: true as const } : {}), ...(st.doorcase ? { doorcase: st.doorcase } : {}), ...(place ? { at: +place.at.toFixed(3), ...(place.exact ? { exact: true as const } : {}) } : {}) } } : {}), ...(b.rowDress?.door?.doorcase ? { doorcase: b.rowDress.door.doorcase } : {}), ...(b.rowDress?.balcony ? { balcony: b.rowDress.balcony } : {}), ...(b.rowDress?.erker && runM / 2 - edgeStartM > 0 && runM / 2 - edgeStartM < edgeM ? { erker: { storeys: b.rowDress.erker.storeys, kind: b.rowDress.erker.kind, ...(b.rowDress.erker.roofBalcony ? { roofBalcony: true as const } : {}), ...(b.rowDress.erker.width ? { width: b.rowDress.erker.width } : {}), ...(b.rowDress.erker.side ? { end: (b.rowDress.erker.side === 'left') === ltr ? 'start' as const : 'end' as const } : {}), at: +(runM / 2 - edgeStartM).toFixed(3) } } : {}), ...(b.rowDress?.windowShare ? { windowShare: b.rowDress.windowShare } : {}), ...(b.rowDress?.glazing ? { glazing: b.rowDress.glazing } : {}), ...(b.rowDress?.floorsM ? { floorsM: b.rowDress.floorsM } : {}), ...(b.rowDress?.groundWalls ? { groundWalls: b.rowDress.groundWalls.map(g => ({ x0: (ltr ? g.a0 : 1 - g.a1) * runM - edgeStartM, x1: (ltr ? g.a1 : 1 - g.a0) * runM - edgeStartM, hex: g.hex, top: g.top })) } : {}), ...(b.rowDress?.mullionShare ? { mullionShare: b.rowDress.mullionShare } : {}), ...(b.rowDress?.basements ? { basements: b.rowDress.basements.map(g => { const x = (a0: number, a1: number): [number, number] => [(ltr ? a0 : 1 - a1) * runM - edgeStartM, (ltr ? a1 : 1 - a0) * runM - edgeStartM]; const [x0, x1] = x(g.a0, g.a1); return { x0, x1, hex: g.hex, head: g.head, doors: g.doors.map(([p, q]) => x(p, q)) }; }) } : {}), ...(b.rowDress?.warehouseBays && (!b.specRecipe?.frontSpanM || runTakesSteps(runM, b.specRecipe.frontSpanM)) ? { warehouseBays: b.rowDress.warehouseBays.map(w => ({ x0: (ltr ? w.a0 : 1 - w.a1) * runM - edgeStartM, x1: (ltr ? w.a1 : 1 - w.a0) * runM - edgeStartM, ...(w.shutterHex ? { shutterHex: w.shutterHex } : {}), ...(w.groundShutters === false ? { groundShutters: false } : {}), ...(w.shutterStoreys ? { shutterStoreys: w.shutterStoreys } : {}), ...(w.quoins ? { quoins: true as const } : {}), ...(w.archedImposts ? { archedImposts: true as const } : {}), ...(w.hoist ? { hoist: true as const } : {}), ...(w.sideBays !== undefined ? { sideBays: w.sideBays } : {}), ...(w.groundDoorHex ? { groundDoorHex: w.groundDoorHex } : {}), ...(w.frameHex ? { frameHex: w.frameHex } : {}), ...(w.sideFrameHex ? { sideFrameHex: w.sideFrameHex } : {}), ...(w.sideShape ? { sideShape: w.sideShape } : {}), ...(w.continuousShaft ? { continuousShaft: true as const } : {}), ...(w.variant ? { variant: w.variant } : {}) })) } : {}), ...(b.rowDress?.shopFront ? { shopFront: { frameHex: b.rowDress.shopFront.frameHex, doorEnd: b.rowDress.shopFront.side === 'centre' ? 'centre' as const : (b.rowDress.shopFront.side === 'left') === ltr ? 'start' as const : 'end' as const } } : {}) };
   // A member with raised fronts hangs its heads only on the run its fronts were measured on (rowFront.ts frontSpanM).
   const off = !boxed && !!b.specRecipe?.subFronts?.some(f => f.step) && !!b.specRecipe.frontSpanM;
   if (!boxes.length) return { ...stoop, ...(b.rowDress?.cornice ? { cornice: b.rowDress.cornice } : {}), ...(b.rowDress?.corniceDress ? { corniceDress: b.rowDress.corniceDress } : {}), heads: (off ? [] : heads).map(h => ({ ...h, x0: (ltr ? h.a0 : 1 - h.a1) * runM - edgeStartM, x1: (ltr ? h.a1 : 1 - h.a0) * runM - edgeStartM })) };
@@ -1343,7 +1344,9 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
   const flatSurfaceTris = new WeakSet<object>();
   type Quad = { /** F1 record mode: wall kind and the run's length (m). */ wk?: number; runLen?: number; kind: string; accent: [number, number, number]; e: Edge; u0: number; u1: number; v1: number; v0?: number; z1Left?:number;z1Right?:number;v1Left?:number;v1Right?:number;layer: number; z0: number; z1: number; tint: [number, number, number, number]; along0: number; along1: number;
     /** `?wallOpenings=doors`: the painted door's rectangle (edge metres from e's start, heights): drawn as a recess. */
-    doorRect?: PieceRect; /** A door the recess pass leaves flat, and why (counted in `kinds`). */ doorFlat?: 'traced' | 'unread' };
+    doorRect?: PieceRect; /** A door the recess pass leaves flat, and why (counted in `kinds`). */ doorFlat?: 'traced' | 'unread';
+    /** Stated 3D warehouse bay openings cut directly into `warehousePlain` brick walls. */
+    warehouseOpenings?: WarehouseOpening[] };
   /** Contact shade: a building's parts that shade its walls (registered extras and the mesh's own cornice, ShadeRect) and its foot. */
   type WallShadeSource = { rects: ShadeRect[]; foot: number | null };
   const quadsByBuilding: Array<{ b: MeshBuilding; quads: Quad[]; walls: number; roof: StreetCrownTri[]; lid: LidMesh | null; under?: LidMesh; sign: SignTri[]; extraTris: number; recInput?: FacadeRecordInput; shade?: WallShadeSource }> = [];
@@ -1749,7 +1752,32 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
           const u = (a: number) => c0 + (c1 - c0) * (a - piece.a0) / (piece.a1 - piece.a0);
           quads.push({ kind: door ? 'door' : 'ground', e, u0: u(a0), u1: u(a1), v0: fit?.v0, v1: fit ? fit.v1 : 1, tint: door && !b.recipe?.groundWallHex ? tint : paint, layer, accent, z0: fit ? fit.z0 : base, z1: fit ? fit.z1 : groundTop, along0, along1, ...(doorsOn && door ? { doorFlat: 'traced' as const } : {}) });
           for (const [w0, w1] of fit?.walls ?? []) quads.push({ kind: 'ground-wall', e, u0: a0 / 5, u1: a1 / 5, v0: w0 / 3, v1: w1 / 3, layer: b.plainLayer!, accent, z0: w0, z1: w1, tint: paint, along0, along1 });
-        }else if (groundFacet === 'plain' || (b.underViaduct && !streetRun && b.plainLayer !== undefined)) quads.push({ kind: 'ground-wall', e, u0: s / 5, u1: (s + e.len) / 5, v0: base / 3, v1: groundTop / 3, layer: b.plainLayer!, accent, z0: base, z1: groundTop, tint: paint, along0: 0, along1: 1 });
+        }
+        const warehousePlain = streetRun && !!b.rowDress?.warehouseBays?.length && b.plainLayer !== undefined && (!b.specRecipe?.frontSpanM || runTakesSteps(layout.lengthM, b.specRecipe.frontSpanM));
+        const warehouseOps = warehousePlain && !recordMode && mode === 'walls'
+          ? (() => {
+              const ltrW = seenLeftToRight(first);
+              const edgeWbs = b.rowDress!.warehouseBays!.map(w => ({
+                ...w,
+                x0: (ltrW ? w.a0 : 1 - w.a1) * layout.lengthM - s,
+                x1: (ltrW ? w.a1 : 1 - w.a0) * layout.lengthM - s,
+              }));
+              return computeWarehouseOpenings({
+                edgeLen: e.len,
+                base,
+                top,
+                groundLevel: base < 0.5 && !(hostGround && doorAllowed.has(e)),
+                storeys: layout.storeys,
+                groundM: layout.groundM,
+                storeyM: layout.storeyM,
+                warehouseBays: edgeWbs,
+              });
+            })()
+          : null;
+        const groundWarehouseOps = warehouseOps?.filter(o => o.isGround);
+        const upperWarehouseOps = warehouseOps?.filter(o => !o.isGround);
+        if (warehousePlain) quads.push({ kind: 'ground-wall', e, u0: s / 5, u1: (s + e.len) / 5, v0: base / 3, v1: groundTop / 3, layer: b.plainLayer!, accent, z0: base, z1: groundTop, tint, along0: 0, along1: 1, ...(groundWarehouseOps?.length ? { warehouseOpenings: groundWarehouseOps } : {}) });
+        else if (groundFacet === 'plain' || (b.underViaduct && !streetRun && b.plainLayer !== undefined)) quads.push({ kind: 'ground-wall', e, u0: s / 5, u1: (s + e.len) / 5, v0: base / 3, v1: groundTop / 3, layer: b.plainLayer!, accent, z0: base, z1: groundTop, tint: paint, along0: 0, along1: 1 });
         else if (groundFacet) quads.push({ kind: 'ground', e, u0: facetU(groundFacet, s, layout.lengthM), u1: facetU(groundFacet, s + e.len, layout.lengthM), v1: 1, tint: paint, layer: b.layers ? b.layers.ground : cellLayer(b.style, 'ground', variant), accent, z0: base, z1: groundTop, along0: 0, along1: 1 });
         else for (const piece of edgeGroundPieces(layout, k, e.len)) {
           // An axis-unit door samples the half of the door cell around the door, clear of its side window (units.doorU).
@@ -1760,7 +1788,8 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
           const doorRect = doorsOn && piece.door && !b.plainWalls ? paintedDoorRect(piece.a0 - s, piece.a1 - s, pu0, pu1, base, groundTop, cellDoor(b, units)) : null;
           quads.push({ kind: piece.door ? 'door' : 'ground', e, u0: pu0, u1: pu1, v1: 1, tint: (piece.door && !b.recipe?.groundWallHex) || b.plainWalls ? tint : paint, layer: b.plainWalls && b.plainLayer !== undefined ? b.plainLayer : b.layers ? (piece.door ? b.layers.door : b.layers.ground) : cellLayer(b.style, piece.door ? 'door' : b.shop ? 'shop' : 'ground', variant), accent, z0: base, z1: groundTop, along0: (piece.a0 - s) / e.len, along1: (piece.a1 - s) / e.len, ...(doorRect ? { doorRect } : doorsOn && piece.door ? { doorFlat: 'unread' as const } : {}) });
         }
-        if (placed) {
+        if (warehousePlain && layout.storeys > 0) quads.push({ kind: 'upper-wall', e, u0: s / 5, u1: (s + e.len) / 5, v0: groundTop / 3, v1: facadeTop / 3, layer: b.plainLayer!, accent, z0: groundTop, z1: facadeTop, tint, along0: 0, along1: 1, ...(upperWarehouseOps?.length ? { warehouseOpenings: upperWarehouseOps } : {}) });
+        else if (placed) {
           const clip = (a0: number, a1: number) => [Math.max(s, a0), Math.min(s + e.len, a1)] as const;
           const tintAt = (a: number): [number, number, number, number] => { const f = subFronts?.find(f => a >= f.a0 - 1e-6 && a <= f.a1 + 1e-6); return f ? [f.rgb[0], f.rgb[1], f.rgb[2], tint[3]] : tint; };
           for (const w of placed.windows) {
@@ -2308,18 +2337,33 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
   const contacts: Array<Array<QuadContact | null>> | null = shadeOn && mode === 'walls' ? quadsByBuilding.map(({ quads, shade }) => quads.map(q => shade ? quadContact(q, shade.rects, shadeK, shadeUnder) : null)) : null;
   // `?wallOpenings=doors`: each door piece's recess (doorRecess); its grid replaces the piece's quad.
   const recesses: Array<Array<DoorRecess | null>> | null = doorsOn ? quadsByBuilding.map(({ quads }) => quads.map(q => doorRecess(q))) : null;
+  // Stated warehouse fronts (`warehousePlain`): real 0.20–0.26 m recessed brick openings cut directly into the wall.
+  const warehouseRecesses: Array<Array<WarehouseRecess | null>> | null = !recordMode && mode === 'walls'
+    ? quadsByBuilding.map(({ quads }) => quads.map(q => q.warehouseOpenings?.length ? warehouseRecess(q) : null))
+    : null;
   let wallVerts = quadTotal * 4, wallIndices = quadTotal * 6;
   if (recesses) for (const r of recesses.flat()) if (r) {
     wallVerts += r.grid.a.length - 4 + RECESS_VERTS;
     wallIndices += r.grid.rect!.filter(i => i < 0).length * 3 - 6 + RECESS_TRIS * 3;
   }
+  if (warehouseRecesses) for (const wr of warehouseRecesses.flat()) if (wr) {
+    wallVerts += wr.grid.a.length - 4 + wr.verts;
+    wallIndices += wr.grid.rect!.filter(i => i < 0).length * 3 - 6 + wr.tris * 3;
+  }
   if (contacts) for (const c of contacts.flat()) if (c) {
     if (c.grid) { wallVerts += c.grid.a.length - 4; wallIndices += c.grid.tris.length - 6; }
     for (const d of c.decals) { wallVerts += d.a.length; wallIndices += d.tris.length; }
   }
-  // A recessed door piece takes no under-part grid or decal (a patch over the opening would float in front of it).
+  // A recessed piece takes no under-part grid or decal (a patch over the opening would float in front of it).
   if (contacts && recesses) for (const [bi, row] of recesses.entries()) for (const [qk, r] of row.entries()) {
     const c = r ? contacts[bi][qk] : null;
+    if (!c) continue;
+    if (c.grid) { wallVerts -= c.grid.a.length - 4; wallIndices -= c.grid.tris.length - 6; c.grid = null; }
+    for (const d of c.decals) { wallVerts -= d.a.length; wallIndices -= d.tris.length; }
+    c.decals = [];
+  }
+  if (contacts && warehouseRecesses) for (const [bi, row] of warehouseRecesses.entries()) for (const [qk, wr] of row.entries()) {
+    const c = wr ? contacts[bi][qk] : null;
     if (!c) continue;
     if (c.grid) { wallVerts -= c.grid.a.length - 4; wallIndices -= c.grid.tris.length - 6; c.grid = null; }
     for (const d of c.decals) { wallVerts -= d.a.length; wallIndices -= d.tris.length; }
@@ -2349,7 +2393,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     // Crown-field u is measured from the building's first footprint vertex (wall metres stay inside Int16 x 0.02 m).
     const anchor = recordMode && b.polygons[0]?.[0]?.[0] ? [(b.polygons[0][0][0][0] - origin.lng) * kxLocal, (b.polygons[0][0][0][1] - origin.lat) * M_PER_DEG_LAT] : [0, 0];
     for (const [qk, quad] of quads.entries()) {
-      const contact = contacts?.[bi][qk] ?? null, grid = contact?.grid, recess = recesses?.[bi][qk] ?? null;
+      const contact = contacts?.[bi][qk] ?? null, grid = contact?.grid, recess = recesses?.[bi][qk] ?? null, whRecess = warehouseRecesses?.[bi][qk] ?? null;
       const flat = quad.doorFlat ?? (quad.doorRect && !recess ? 'cut' : null);
       if (flat) kinds[`door-flat-${flat}`] = (kinds[`door-flat-${flat}`] ?? 0) + 1;
       // Contact shade: accent.a at height z, the crown line's code (look/contactShadeGlsl.ts) or 255 (none).
@@ -2419,6 +2463,109 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         face([[r.a0, 0, r.z0, uAt(r.a0), vAt(r.z0)], [r.a1, 0, r.z0, uAt(r.a1), vAt(r.z0)], [r.a1, D, r.z0, uAt(r.a1), vAt(r.z0 - D)], [r.a0, D, r.z0, uAt(r.a0), vAt(r.z0 - D)]], [0, 0, 1], reveal(DOOR_RECESS.sill[0], DOOR_RECESS.sill[1]));
         addKind(quad.kind, g.rect!.filter(i => i < 0).length);
         addKind('door-recess', RECESS_TRIS);
+        q++;
+        continue;
+      }
+      if (whRecess) {
+        // Stated warehouse fronts (`warehousePlain`): cut every window/door opening out of the brick wall and build
+        // real 0.20–0.26 m shaded brick reveal jambs, head soffits, sill reveals, and recessed dark backs.
+        const { e } = quad, qa0 = quad.along0 * e.len, qa1 = quad.along1 * e.len, g = whRecess.grid;
+        const ux = (e.x1 - e.x0) / e.len, uy = (e.y1 - e.y0) / e.len;
+        const uAt = (a: number) => quad.u0 + (quad.u1 - quad.u0) * (a - qa0) / (qa1 - qa0);
+        const vAt = (z: number) => (quad.v0 ?? 0) + (quad.v1 - (quad.v0 ?? 0)) * (Math.max(quad.z0, Math.min(quad.z1, z)) - quad.z0) / (quad.z1 - quad.z0);
+        const putWall = (a: number, depth: number, z: number, u: number, vv: number, rgb: readonly [number, number, number], layer: number, shadeAlpha: number, acc: number) => {
+          positions[v * 3] = e.x0 + ux * a - e.nx * depth; positions[v * 3 + 1] = e.y0 + uy * a - e.ny * depth; positions[v * 3 + 2] = z;
+          uvs[v * 2] = u; uvs[v * 2 + 1] = vv; layers[v] = layer;
+          tints[v * 4] = Math.round(rgb[0]); tints[v * 4 + 1] = Math.round(rgb[1]); tints[v * 4 + 2] = Math.round(rgb[2]); tints[v * 4 + 3] = shadeAlpha;
+          accents[v * 4] = quad.accent[0]; accents[v * 4 + 1] = quad.accent[1]; accents[v * 4 + 2] = quad.accent[2]; accents[v * 4 + 3] = acc;
+          thin[v * 2 + 1] = THIN_CLASS.wall;
+          return v++;
+        };
+        const base0 = v;
+        for (let gv = 0; gv < g.a.length; gv++) {
+          const a = g.a[gv], z = g.z[gv];
+          putWall(
+            a === qa0 ? qa0 : a === qa1 ? qa1 : a,
+            0,
+            z,
+            a === qa0 ? quad.u0 : a === qa1 ? quad.u1 : uAt(a),
+            z === quad.z0 ? quad.v0 ?? 0 : z === quad.z1 ? quad.v1 : vAt(z),
+            [quad.tint[0], quad.tint[1], quad.tint[2]],
+            quad.layer,
+            footAt(z),
+            contactWalls ? crownAt(z) : 255,
+          );
+        }
+        for (let t = 0; t < g.tris.length; t += 3) if (g.rect![t / 3] < 0) {
+          indices[wi++] = base0 + g.tris[t]; indices[wi++] = base0 + g.tris[t + 1]; indices[wi++] = base0 + g.tris[t + 2];
+        }
+        const emitReveal = (
+          corners: Array<[number, number, number, number, number]>,
+          n: [number, number, number],
+          rgbAt: (d: number) => [number, number, number],
+          layer: number,
+        ) => {
+          const p = corners.map(([a, d, z]) => [e.x0 + ux * a - e.nx * d, e.y0 + uy * a - e.ny * d, z]);
+          const x1 = p[1][0] - p[0][0], y1 = p[1][1] - p[0][1], z1 = p[1][2] - p[0][2];
+          const x2 = p[2][0] - p[0][0], y2 = p[2][1] - p[0][1], z2 = p[2][2] - p[0][2];
+          const flip = (y1 * z2 - z1 * y2) * n[0] + (z1 * x2 - x1 * z2) * n[1] + (x1 * y2 - y1 * x2) * n[2] < 0;
+          const shadeByte = Math.round(Math.max(0.45, bakedFaceShade(n)) * 255);
+          const ids = corners.map(([a, d, z, u, vv]) => putWall(a, d, z, u, vv, rgbAt(d), layer, contactWalls ? footAt(z) : shadeByte, 255));
+          const o = flip ? [ids[0], ids[3], ids[2], ids[1]] : ids;
+          indices[wi++] = o[0]; indices[wi++] = o[1]; indices[wi++] = o[2];
+          indices[wi++] = o[0]; indices[wi++] = o[2]; indices[wi++] = o[3];
+        };
+        const outN: [number, number, number] = [e.nx, e.ny, 0];
+        const alongN: [number, number, number] = [ux, uy, 0];
+        const brickScale = (lip: number, deep: number, D: number) => (d: number): [number, number, number] => {
+          const k = lip + (deep - lip) * (d / D);
+          return [quad.tint[0] * k, quad.tint[1] * k, quad.tint[2] * k];
+        };
+        const backLayer = b.lid?.flatLayer ?? quad.layer;
+        for (const op of whRecess.openings) {
+          const D = op.depth;
+          const backRgb = parseHex(op.backHex);
+          emitReveal(
+            [[op.a0, D, op.z0, 0.5, 0.5], [op.a1, D, op.z0, 0.5, 0.5], [op.a1, D, op.z1, 0.5, 0.5], [op.a0, D, op.z1, 0.5, 0.5]],
+            outN,
+            () => backRgb,
+            backLayer,
+          );
+          if (op.leftJamb) {
+            emitReveal(
+              [[op.a0, 0, op.z0, uAt(op.a0), vAt(op.z0)], [op.a0, D, op.z0, uAt(op.a0 - D), vAt(op.z0)], [op.a0, D, op.z1, uAt(op.a0 - D), vAt(op.z1)], [op.a0, 0, op.z1, uAt(op.a0), vAt(op.z1)]],
+              [alongN[0], alongN[1], 0],
+              brickScale(0.64, 0.32, D),
+              quad.layer,
+            );
+          }
+          if (op.rightJamb) {
+            emitReveal(
+              [[op.a1, 0, op.z0, uAt(op.a1), vAt(op.z0)], [op.a1, D, op.z0, uAt(op.a1 + D), vAt(op.z0)], [op.a1, D, op.z1, uAt(op.a1 + D), vAt(op.z1)], [op.a1, 0, op.z1, uAt(op.a1), vAt(op.z1)]],
+              [-alongN[0], -alongN[1], 0],
+              brickScale(0.64, 0.32, D),
+              quad.layer,
+            );
+          }
+          if (op.headSoffit) {
+            emitReveal(
+              [[op.a0, 0, op.z1, uAt(op.a0), vAt(op.z1)], [op.a1, 0, op.z1, uAt(op.a1), vAt(op.z1)], [op.a1, D, op.z1, uAt(op.a1), vAt(op.z1 + D)], [op.a0, D, op.z1, uAt(op.a0), vAt(op.z1 + D)]],
+              [0, 0, -1],
+              brickScale(0.46, 0.22, D),
+              quad.layer,
+            );
+          }
+          if (op.sillReveal) {
+            emitReveal(
+              [[op.a0, 0, op.z0, uAt(op.a0), vAt(op.z0)], [op.a1, 0, op.z0, uAt(op.a1), vAt(op.z0)], [op.a1, D, op.z0, uAt(op.a1), vAt(op.z0 - D)], [op.a0, D, op.z0, uAt(op.a0), vAt(op.z0 - D)]],
+              [0, 0, 1],
+              brickScale(0.82, 0.56, D),
+              quad.layer,
+            );
+          }
+        }
+        addKind(quad.kind, g.rect!.filter(i => i < 0).length);
+        addKind('warehouse-recess', whRecess.tris);
         q++;
         continue;
       }
@@ -2633,6 +2780,40 @@ export function doorRecess(q: { e: Edge; along0: number; along1: number; z0: num
   const cut = { ...r, z0: q.z0 };
   const grid = wallShadeGrid({ a0: qa0, a1: qa1, z0: q.z0, z1: q.z1 }, [], { sunCos: 0, k: 1 }, [cut]);
   return { grid, rect: cut, depth: DOOR_RECESS.depthM, paintZ0: r.z0 };
+}
+
+export type WarehouseRecessOpening = {
+  a0: number; a1: number; z0: number; z1: number; depth: number; backHex: string;
+  leftJamb: boolean; rightJamb: boolean; headSoffit: boolean; sillReveal: boolean;
+};
+export type WarehouseRecess = { grid: ShadeGrid; openings: WarehouseRecessOpening[]; verts: number; tris: number };
+
+/** Cut all stated warehouse bay openings out of a `warehousePlain` wall quad and prepare shaded brick reveal faces. */
+export function warehouseRecess(q: { e: Edge; along0: number; along1: number; z0: number; z1: number; z1Left?: number; z1Right?: number; warehouseOpenings?: readonly WarehouseOpening[] }): WarehouseRecess | null {
+  const ops = q.warehouseOpenings;
+  if (!ops?.length || q.z1Left !== undefined || q.z1Right !== undefined) return null;
+  const len = q.e.len, qa0 = q.along0 * len, qa1 = q.along1 * len;
+  if (qa1 - qa0 < 0.1 || q.z1 - q.z0 < 0.1) return null;
+  const openings: WarehouseRecessOpening[] = [];
+  const rects: PieceRect[] = [];
+  let verts = 0, tris = 0;
+  for (const op of ops) {
+    const a0 = Math.max(qa0, op.a0), a1 = Math.min(qa1, op.a1);
+    const z0 = Math.max(q.z0, op.z0), z1 = Math.min(q.z1, op.z1);
+    if (a1 - a0 < 0.06 || z1 - z0 < 0.06) continue;
+    const leftJamb = a0 > qa0 + 1e-3;
+    const rightJamb = a1 < qa1 - 1e-3;
+    const headSoffit = z1 < q.z1 - 1e-3;
+    const sillReveal = z0 > q.z0 + 1e-3;
+    const faces = 1 + (leftJamb ? 1 : 0) + (rightJamb ? 1 : 0) + (headSoffit ? 1 : 0) + (sillReveal ? 1 : 0);
+    verts += faces * 4;
+    tris += faces * 2;
+    openings.push({ a0, a1, z0, z1, depth: op.depth, backHex: op.backHex, leftJamb, rightJamb, headSoffit, sillReveal });
+    rects.push({ a0, a1, z0, z1 });
+  }
+  if (!openings.length) return null;
+  const grid = wallShadeGrid({ a0: qa0, a1: qa1, z0: q.z0, z1: q.z1 }, [], { sunCos: 0, k: 0 }, rects);
+  return { grid, openings, verts, tris };
 }
 
 /** Contact shade, pass 2: what one wall piece carries. `crown`: its crown's line (the shader's band; null: none);

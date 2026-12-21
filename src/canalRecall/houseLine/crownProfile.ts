@@ -98,6 +98,12 @@ export interface RowCrown {
   stone?: { copingM?: number; claws?: boolean | 'carved'; crest?: 'pediment' | 'segmental' | 'crest'; hood?: 'dark' | string; neck?: 'panel' | 'cartouche' | 'oculus'; cap?: 'shell' | 'carved'; festoon?: boolean; shoulders?: 'oval' };
   /** `belt`: the canal belt's gable dress (BELT_GABLE). Absent: the kit's stock outlines and trim, byte-identical. */
   dress?: 'belt';
+  /** Warehouse spout gable coping: 'dark' (slim dark brick/slate) or hex; absent: white edge trim as before. */
+  coping?: string;
+  /** Warehouse spout gable attic loading-door open shutter colour (hex). */
+  shutterHex?: string;
+  /** Small arched attic side windows flanking the centre shaft in a wide warehouse gable (Prinseneiland 73-75). */
+  atticSideLights?: number;
 }
 /**
  * The canal belt's gable outlines (lane D, 2026-11-15; David on #391: "Gables still look pretty bad"), from the Herengracht
@@ -244,11 +250,11 @@ function spanAt(prof: readonly V2[], y: number): [number, number] | null {
 }
 
 /** An arch `hw` half-wide rising `rise` over the springing z (a half ellipse), filled, on the end at u = f. */
-function arch(s: RoofSink, f: number, e: number, hw: number, rise: number, z: number, hex: string, proud: number): void {
+function arch(s: RoofSink, f: number, e: number, hw: number, rise: number, z: number, hex: string, proud: number, cx = 0): void {
   const u = f + e * proud, n = 12;
   for (let i = 0; i < n; i++) {
     const a0 = Math.PI * i / n, a1 = Math.PI * (i + 1) / n;
-    s.tri([u, 0, z], [u, hw * Math.cos(a0), z + rise * Math.sin(a0)], [u, hw * Math.cos(a1), z + rise * Math.sin(a1)], [0, 0], [0, 0], [0, 0], 'decal', [e, 0, 0], hex);
+    s.tri([u, cx, z], [u, cx + hw * Math.cos(a0), z + rise * Math.sin(a0)], [u, cx + hw * Math.cos(a1), z + rise * Math.sin(a1)], [0, 0], [0, 0], [0, 0], 'decal', [e, 0, 0], hex);
   }
 }
 /** Stone finials (a post and a ball cap) standing on a crown: each step's outer top corner, or the shoulders' tops beside
@@ -616,7 +622,9 @@ export function rowCrownAccents(s: RoofSink, c: RowCrown, prof: readonly V2[], f
   const slope = (x: number) => R * (1 - Math.abs(x) / d.half);
   const y0 = foot < d.half - 0.01 ? slope(-foot) + 0.04 : 0;
   const stone = rowCrownStone(c);
-  if (stone) stoneCrown(s, c, stone, prof, f, e, d, y0, trimHex, openingZ(c, d, y0));
+  const copingHex = c.coping === 'dark' ? '#362e29' : (typeof c.coping === 'string' && /^#[0-9a-f]{6}$/i.test(c.coping) ? c.coping : null);
+  if (copingHex) edgeBand(s, prof, f, e, 0.07, foot, copingHex);
+  else if (stone) stoneCrown(s, c, stone, prof, f, e, d, y0, trimHex, openingZ(c, d, y0));
   else edgeBand(s, prof, f, e, c.shape === 'point' ? 0.2 : 0.15, foot, trimHex);
   if (c.shape === 'neck' && !stone) {
     // Scroll pieces: a broad white stone band along each claw (the brick shows inside it) ending in a volute at the
@@ -679,6 +687,87 @@ export function rowCrownAccents(s: RoofSink, c: RowCrown, prof: readonly V2[], f
       rect(s, f, e, -0.025, 0.025, z0, zs, trimHex, PROUD_HI + 0.004);
       return;
     }
+  }
+  // Warehouse spout gable hoist beam (hijsbalk): real 3D projecting beam + pale collar cap + iron hook near apex.
+  if (c.hoist && c.shape === 'spout') {
+    const bz = T - Math.min(0.45, spoutTop(c) * 0.45);
+    rect(s, f, e, -0.17, 0.17, bz - 0.12, bz + 0.12, '#dcd6cb', PROUD_HI + 0.004);
+    prism(s, [[-0.08, bz - 0.08], [0.08, bz - 0.08], [0.08, bz + 0.08], [-0.08, bz + 0.08]], f, e, 0.92, 0.04, '#24201c');
+    rect(s, f, e, -0.025, 0.025, bz - 0.42, bz - 0.08, '#1a1c1e', 0.86);
+  }
+  // Wide warehouse gable small arched attic side windows (Prinseneiland 73-75) with 3D projecting sills & frames
+  if (c.atticSideLights && c.atticSideLights > 0 && c.shape === 'spout') {
+    const sideZ0 = y0 + 0.35, sideZ1 = Math.min(T - 0.85, sideZ0 + 0.95);
+    const spSide = spanAt(prof, sideZ1);
+    const maxX = spSide ? Math.min(-spSide[0], spSide[1]) - 0.3 : foot * 0.65;
+    if (sideZ1 - sideZ0 >= 0.5 && maxX > 1.3) {
+      const n = c.atticSideLights;
+      for (const sg of [-1, 1]) {
+        for (let j = 0; j < n; j++) {
+          const cx = sg * (1.05 + (j + 0.5) / n * (maxX - 1.05));
+          const whw = Math.min(0.32, (maxX - 1.05) / n * 0.3);
+          const zs = sideZ1 - whw * 0.7;
+          // 3D projecting stone sill
+          prism(s, [[cx - whw - 0.05, sideZ0 - 0.07], [cx + whw + 0.05, sideZ0 - 0.07], [cx + whw + 0.05, sideZ0], [cx - whw - 0.05, sideZ0]], f, e, 0.09, 0.02, '#cfc6b4');
+          // 3D protruding jambs around recessed dark glass
+          prism(s, [[cx - whw - 0.04, sideZ0], [cx - whw, sideZ0], [cx - whw, zs], [cx - whw - 0.04, zs]], f, e, 0.055, 0.02, '#3a2b24');
+          prism(s, [[cx + whw, sideZ0], [cx + whw + 0.04, sideZ0], [cx + whw + 0.04, zs], [cx + whw, zs]], f, e, 0.055, 0.02, '#3a2b24');
+          rect(s, f, e, cx - whw, cx + whw, sideZ0, zs, GLASS, 0.015);
+          arch(s, f, e, whw, whw * 0.7, zs, GLASS, 0.015, cx);
+          prism(s, [[cx - whw, sideZ0 + (zs - sideZ0) * 0.52 - 0.018], [cx + whw, sideZ0 + (zs - sideZ0) * 0.52 - 0.018], [cx + whw, sideZ0 + (zs - sideZ0) * 0.52 + 0.018], [cx - whw, sideZ0 + (zs - sideZ0) * 0.52 + 0.018]], f, e, 0.045, -0.015, '#1f2124');
+        }
+      }
+    }
+  }
+  if (c.hoist && (c.shape === 'spout' || c.shutterHex)) {
+    // Full-sized 3D arched warehouse attic loading door: 3D projecting sill, 3D protruding outer frame, recessed glass
+    // with 3D centre mullion, 3D projecting iron Juliet rail + balusters, and 3D 5.6 cm thick open wooden shutters
+    // with curved quarter-arch tops & 3D proud black iron strap hinges.
+    const rise = Math.min(hw * 0.65, (z1 - z0) * 0.32), zs = z1 - rise;
+    const fHex = copingHex && !c.shutterHex && c.attic === 0 ? '#242628' : trimHex;
+    // 1. 3D projecting stone/white sill (10 cm proud)
+    prism(s, [[-hw - fr - 0.07, z0 - fr - 0.08], [hw + fr + 0.07, z0 - fr - 0.08], [hw + fr + 0.07, z0 - fr + 0.01], [-hw - fr - 0.07, z0 - fr + 0.01]], f, e, 0.10, 0.02, fHex);
+    // 2. 3D protruding outer frame jambs & arch head (6.5 cm proud around recessed glass at 1.5 cm)
+    prism(s, [[-hw - fr, z0 - fr], [-hw, z0 - fr], [-hw, zs], [-hw - fr, zs]], f, e, 0.065, 0.02, fHex);
+    prism(s, [[hw, z0 - fr], [hw + fr, z0 - fr], [hw + fr, zs], [hw, zs]], f, e, 0.065, 0.02, fHex);
+    prism(s, [[-hw, z0 - fr], [hw, z0 - fr], [hw, z0], [-hw, z0]], f, e, 0.065, 0.02, fHex);
+    arch(s, f, e, hw + fr, rise + fr * 0.5, zs, fHex, 0.055);
+    // 3. Recessed glass + 3D centre mullion & transom
+    rect(s, f, e, -hw, hw, z0, zs, GLASS, 0.015);
+    arch(s, f, e, hw, rise, zs, GLASS, 0.060);
+    prism(s, [[-0.026, z0], [0.026, z0], [0.026, zs], [-0.026, zs]], f, e, 0.052, -0.015, fHex);
+    const tz = z0 + (zs - z0) * 0.72;
+    prism(s, [[-hw, tz - 0.022], [hw, tz - 0.022], [hw, tz + 0.022], [-hw, tz + 0.022]], f, e, 0.052, -0.015, fHex);
+    // 4. 3D projecting iron safety rail & balusters (9 cm proud)
+    const rz = z0 + (zs - z0) * 0.42;
+    prism(s, [[-hw - 0.02, rz - 0.022], [hw + 0.02, rz - 0.022], [hw + 0.02, rz + 0.022], [-hw - 0.02, rz + 0.022]], f, e, 0.092, -0.058, '#1a1c1e');
+    for (const bx of [-hw * 0.48, hw * 0.48]) {
+      prism(s, [[bx - 0.014, z0], [bx + 0.014, z0], [bx + 0.014, rz], [bx - 0.014, rz]], f, e, 0.088, -0.060, '#1a1c1e');
+    }
+    // 5. 3D 5.6 cm thick open wooden shutters (luiken) with extruded quarter-arch tops & 3D proud iron strap hinges
+    if (c.shutterHex && /^#[0-9a-f]{6}$/i.test(c.shutterHex)) {
+      const sw = Math.min(hw * 0.88, Math.max(0.28, inner - hw - 0.08));
+      if (sw >= 0.24) {
+        for (const sg of [-1, 1]) {
+          const sa = sg < 0 ? -hw - fr - 0.02 - sw : hw + fr + 0.02;
+          const sb = sg < 0 ? -hw - fr - 0.02 : hw + fr + 0.02 + sw;
+          // Main 3D shutter leaf prism (0.012 .. 0.068 m proud = 5.6 cm thick with visible side edges!)
+          prism(s, [[sa, z0], [sb, z0], [sb, zs], [sa, zs]], f, e, 0.068, -0.012, c.shutterHex);
+          // 3D curved quarter-arch shutter top prism
+          const zm = zs + rise * 0.62;
+          const archPts: V2[] = sg < 0
+            ? [[sa, zs], [sb, zs], [sb, z1], [sb - sw * 0.36, z1], [sb - sw * 0.80, zm]]
+            : [[sa, zs], [sb, zs], [sa + sw * 0.80, zm], [sa + sw * 0.36, z1], [sa, z1]];
+          prism(s, archPts, f, e, 0.068, -0.012, c.shutterHex);
+          // Two 3D proud black iron strap hinges (0.068 .. 0.084 m proud)
+          for (const fz of [0.24, 0.76]) {
+            const hz = z0 + (zs - z0) * fz;
+            prism(s, [[sa + 0.02, hz - 0.026], [sb - 0.02, hz - 0.026], [sb - 0.02, hz + 0.026], [sa + 0.02, hz + 0.026]], f, e, 0.084, -0.066, '#1a1c1e');
+          }
+        }
+      }
+    }
+    return;
   }
   rect(s, f, e, -hw - fr, hw + fr, z0 - fr, z1 + fr, trimHex);
   rect(s, f, e, -hw, hw, z0, z1, GLASS, PROUD_HI);

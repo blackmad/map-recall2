@@ -33,7 +33,7 @@ export interface RowFrontRecord {
   topM: number | null;
   /** Where the crown starts (m): a cornice front's top (= topM), a gable's foot. */
   eavesM: number | null;
-  crown: { family: RowCrownFamily; riseM?: number; widthM?: number; neckWidthM?: number; atticWindows?: number; hoist?: boolean;
+  crown: { family: RowCrownFamily; riseM?: number; widthM?: number; neckWidthM?: number; atticWindows?: number; hoist?: boolean; coping?: string; shutterHex?: string; atticSideLights?: number;
     /** A step gable's treads up each side (house rows: RowDesign.gable.steps). */
     steps?: number;
     /** House rows' stated gable (RowDesign.gable): the neck's cap, finials, the neck's height over the shoulders, the attic light's head. */
@@ -149,6 +149,8 @@ export interface RowSeriesDraw {
   groundWalls?: RowGroundWallDraw[];
   /** Stated basement fronts (RowGround.basementFront), per front span. */
   basements?: RowBasementDraw[];
+  /** Stated warehouse loading-door bays (RowDesign.warehouseBay), per front span. */
+  warehouseBays?: RowWarehouseBayDraw[];
 }
 export type RowGlazingDraw = { kind: string; frameM: number; barM: number; panes?: number };
 /** A front's ground-storey facing as drawn (row-ground-wall): its span as fractions of the pand front, colour and top. */
@@ -156,6 +158,13 @@ export type RowGroundWallDraw = { a0: number; a1: number; hex: string; top: 'pla
 /** A front's basement as drawn (row-basement): its span, the plinth's colour, its doorways' spans (fractions of the pand
  *  front, as seen) and their head. */
 export type RowBasementDraw = { a0: number; a1: number; hex: string; head: 'round' | 'segmental'; doors: Array<[number, number]> };
+/** A warehouse front's centred loading-door bay as drawn (row-warehouse-bay). */
+export type RowWarehouseBayDraw = {
+  a0: number; a1: number; shutterHex?: string; groundShutters?: boolean; shutterStoreys?: number[];
+  quoins?: boolean; archedImposts?: boolean; hoist?: boolean; sideBays?: number;
+  groundDoorHex?: string; frameHex?: string; sideFrameHex?: string; sideShape?: 'arch' | 'square';
+  continuousShaft?: boolean; variant?: 'pakhuis' | 'modern-split';
+};
 
 /** One sub-front of a pand (fractions of the span, left to right as seen) with its own measured top and crown. */
 export interface SubFrontRecord { a0: number; a1: number; wallHex?: string; eavesM?: number | null; topM?: number | null; crown?: RowFrontRecord['crown']; fallback?: 'row-line' }
@@ -341,10 +350,10 @@ export function loadRowFrontRecords(base = '', fetchFn: typeof fetch | undefined
 /** House rows: the wall dressing a series states (the mesher hands it to the extras as `rowDress`). */
 /** A single shopfront's frame when the record states no ground colour. */
 export const ROW_SHOP_FRAME = '#e6e1d6';
-export function rowDressOf(series: RowSeriesDraw): { omitExtras?: string[]; cornice?: string; corniceDress?: RowSeriesDraw['corniceDress']; heads?: RowHeadsDraw[]; extras?: string[]; stoop?: RowSeriesDraw['stoop']; door?: RowSeriesDraw['door']; balcony?: RowSeriesDraw['balcony']; erker?: RowSeriesDraw['erker']; windowShare?: number; glazing?: RowGlazingDraw; floorsM?: number[]; groundWalls?: RowGroundWallDraw[]; basements?: RowBasementDraw[]; shopFront?: { frameHex: string; side: 'left' | 'right' | 'centre' } } {
+export function rowDressOf(series: RowSeriesDraw): { omitExtras?: string[]; cornice?: string; corniceDress?: RowSeriesDraw['corniceDress']; heads?: RowHeadsDraw[]; extras?: string[]; stoop?: RowSeriesDraw['stoop']; door?: RowSeriesDraw['door']; balcony?: RowSeriesDraw['balcony']; erker?: RowSeriesDraw['erker']; windowShare?: number; glazing?: RowGlazingDraw; floorsM?: number[]; groundWalls?: RowGroundWallDraw[]; basements?: RowBasementDraw[]; warehouseBays?: RowWarehouseBayDraw[]; shopFront?: { frameHex: string; side: 'left' | 'right' | 'centre' } } {
   const single = series.shop === true && series.shopUnits === 1;
-  const extras = [...(series.extras ?? []), ...(series.stoop ? ['row-stoop'] : []), ...(series.door?.doorcase && !series.stoop ? ['row-doorcase'] : []), ...(series.windowShare ? ['row-glazing'] : []), ...(series.glazing ? ['row-sash'] : []), ...(series.floorsM?.length ? ['row-floors'] : []), ...(series.groundWalls?.length ? ['row-ground-wall'] : []), ...(single ? ['row-shopfront'] : []), ...(series.basements?.length ? ['row-basement'] : [])];
-  return { ...(series.omitExtras?.length ? { omitExtras: series.omitExtras } : {}), ...(series.cornice && series.cornice !== 'none' ? { cornice: series.cornice } : {}), ...(series.corniceDress ? { corniceDress: series.corniceDress } : {}), ...(series.heads?.length ? { heads: series.heads } : {}), ...(extras.length ? { extras } : {}), ...(series.stoop ? { stoop: series.stoop } : {}), ...(series.door ? { door: series.door } : {}), ...(series.balcony ? { balcony: series.balcony } : {}), ...(series.erker ? { erker: series.erker } : {}), ...(series.windowShare ? { windowShare: series.windowShare } : {}), ...(series.glazing ? { glazing: series.glazing } : {}), ...(series.floorsM?.length ? { floorsM: series.floorsM } : {}), ...(series.groundWalls?.length ? { groundWalls: series.groundWalls } : {}), ...(series.basements?.length ? { basements: series.basements } : {}), ...(single ? { shopFront: { frameHex: series.groundHex ?? ROW_SHOP_FRAME, side: series.door?.side ?? 'left' } } : {}) };
+  const extras = [...(series.extras ?? []), ...(series.stoop ? ['row-stoop'] : []), ...(series.door?.doorcase && !series.stoop ? ['row-doorcase'] : []), ...(series.windowShare ? ['row-glazing'] : []), ...(series.glazing ? ['row-sash'] : []), ...(series.floorsM?.length ? ['row-floors'] : []), ...(series.groundWalls?.length ? ['row-ground-wall'] : []), ...(single ? ['row-shopfront'] : []), ...(series.basements?.length ? ['row-basement'] : []), ...(series.warehouseBays?.length ? ['row-warehouse-bay'] : [])];
+  return { ...(series.omitExtras?.length ? { omitExtras: series.omitExtras } : {}), ...(series.cornice && series.cornice !== 'none' ? { cornice: series.cornice } : {}), ...(series.corniceDress ? { corniceDress: series.corniceDress } : {}), ...(series.heads?.length ? { heads: series.heads } : {}), ...(extras.length ? { extras } : {}), ...(series.stoop ? { stoop: series.stoop } : {}), ...(series.door ? { door: series.door } : {}), ...(series.balcony ? { balcony: series.balcony } : {}), ...(series.erker ? { erker: series.erker } : {}), ...(series.windowShare ? { windowShare: series.windowShare } : {}), ...(series.glazing ? { glazing: series.glazing } : {}), ...(series.floorsM?.length ? { floorsM: series.floorsM } : {}), ...(series.groundWalls?.length ? { groundWalls: series.groundWalls } : {}), ...(series.basements?.length ? { basements: series.basements } : {}), ...(series.warehouseBays?.length ? { warehouseBays: series.warehouseBays } : {}), ...(single ? { shopFront: { frameHex: series.groundHex ?? ROW_SHOP_FRAME, side: series.door?.side ?? 'left' } } : {}) };
 }
 
 /** Crown family -> the roof planner's gable profile. */
@@ -527,6 +536,10 @@ export function rowGableCrown(c: RowFrontRecord['crown'], rise: number): { crown
   if (c.steps) crown.steps = c.steps;
   if (c.atticWindows !== undefined) crown.attic = c.atticWindows;
   if (c.neckWidthM) crown.neckW = c.neckWidthM;
+  if (c.hoist) crown.hoist = true;
+  if (c.coping) crown.coping = c.coping;
+  if (c.shutterHex) crown.shutterHex = c.shutterHex;
+  if (c.atticSideLights) crown.atticSideLights = c.atticSideLights;
   const necked = shape === 'neck' || shape === 'bell';
   if (necked && c.cap) crown.cap = c.cap;
   // The neck over the shoulders: the shoulders end that far under the top (kit crownShoulderRise, a share of the rise).

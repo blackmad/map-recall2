@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "id": "admiraliteitslijnbaan",
+  "pand": "0363100012180773",
+  "brief": "scripts/landmarks/admiraliteitslijnbaan-brief.md",
+  "signature": [
+    "front-gable-crown-sculpture",
+    "front-admiralty-crest-festoons",
+    "front-oval-oculi-hoist-hoods",
+    "front-klauwstukken-coping",
+    "front-arched-bays-shutters-entrance",
+    "se-blind-arches-diamond-window-dormer"
+  ],
+  "walls": [
+    {
+      "tag": "w01-210",
+      "bearing": 210,
+      "lengthM": 14.9,
+      "centre": [4.9247425, 52.367929],
+      "evidence": "photo",
+      "panoId": "recording_2025-10-01_08-38-59_00029",
+      "capturedAt": "2025-10-01",
+      "checked": true,
+      "note": "SW Oostenburgergracht 73 front gable (1660, Daniël Stalpaert, Rijksmonument 3960), read from 2025-10-01 and 2024-12-10 panoramas.",
+      "items": [
+        {
+          "id": "front-gable-crown-sculpture",
+          "kind": "sculpture",
+          "where": "Top horizontal sandstone cornice of SW gable, centre t=6.2..8.7m y=10.28..11.45m, flanked by stone ball finials at t=4.1 and t=10.8m",
+          "approxSizeM": [2.5, 1.15],
+          "plan": "modelled",
+          "how": "Sandstone crowning sculpture (flanking lions/supporters and Admiralty crest) on stepped plinth over the horizontal top cornice, plus two corner stone ball finials on pedestals",
+          "seenIn": "recording_2025-10-01_08-38-59_00029, recording_2025-06-19_07-14-50_01477"
+        },
+        {
+          "id": "front-admiralty-crest-festoons",
+          "kind": "relief",
+          "where": "Upper SW gable centre t=5.2..9.7m y=7.05..9.50m",
+          "approxSizeM": [4.5, 2.45],
+          "plan": "modelled",
+          "how": "Central carved sandstone Admiralty shield (blue-grey field with crossed anchors), circular top medallion, hanging pendant, two long vertical carved fruit festoons, and two draped catenary swags",
+          "seenIn": "recording_2025-10-01_08-38-59_00029, b_20241210_1246_Track01_Sphere_00330"
+        },
+        {
+          "id": "front-oval-oculi-hoist-hoods",
+          "kind": "window-shape",
+          "where": "Upper SW gable left and right at t=3.86 and t=11.06m, y=7.35..9.55m",
+          "approxSizeM": [1.35, 2.2],
+          "plan": "modelled",
+          "how": "Two cut-in oval oculus windows with recessed oval glass, 3D white cross-mullions, carved sandstone cartouche surrounds, and projecting white painted timber hoist-beam hoods with iron hooks above",
+          "seenIn": "recording_2025-10-01_08-38-59_00029, b_20241210_1246_Track01_Sphere_00330"
+        },
+        {
+          "id": "front-klauwstukken-coping",
+          "kind": "relief",
+          "where": "Left and right SW gable shoulders (t=0..1.05m and t=13.87..14.92m, y=4.85..5.65m) and diagonal sandstone coping up to y=10.15m",
+          "approxSizeM": [1.05, 0.8],
+          "plan": "modelled",
+          "how": "Sculpted sandstone scroll volutes (klauwstukken) with raised volute bosses on shoulder blocks flowing into continuous diagonal sandstone coping",
+          "seenIn": "recording_2025-10-01_08-38-59_00029, b_20241210_1246_Track01_Sphere_00330"
+        },
+        {
+          "id": "front-arched-bays-shutters-entrance",
+          "kind": "other",
+          "where": "SW ground floor (6 bays, y=0..4.02m) and first floor (4 arched bays, y=5.15..7.12m)",
+          "approxSizeM": [14.9, 7.1],
+          "plan": "modelled",
+          "how": "Ground floor: 5 recessed segmental brick arches with cut-in multi-pane white windows (bays 1 and 3 with lower dark green shutters, bays 4-6 full sash) plus bay 2 double dark-green panelled entrance with divided transom; first floor: 4 recessed arched niches with cut-in paired 3x3 white casements and 5 iron wall anchors",
+          "seenIn": "recording_2025-10-01_08-38-59_00029, b_20241210_1246_Track01_Sphere_00330"
+        }
+      ]
+    },
+    {
+      "tag": "w03-135",
+      "bearing": 135,
+      "lengthM": 10.9,
+      "centre": [4.9248935, 52.367931],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-19_07-14-50_01477",
+      "capturedAt": "2025-06-19",
+      "checked": true,
+      "note": "SE side wall and steep pantile roof facing the Czaar Peterkwartier courtyard entrance.",
+      "items": [
+        {
+          "id": "se-blind-arches-diamond-window-dormer",
+          "kind": "window-shape",
+          "where": "SE side wall (4 arches y=0..3.98m, bay-3 full-height doorway y=0..3.35m, 4 wall anchors, eaves gutter y=4.68..4.92m) and SE pantile roof (dormer y=5.95..7.51m, zinc verge, 3 brick chimneys)",
+          "approxSizeM": [10.85, 9.85],
+          "plan": "modelled",
+          "how": "Four recessed segmental brick arches (3 blind, bay 3 with full-height white-framed entrance doorway: arched dark-green door, flanking glazed sidelights, thick horizontal white transom, and rectangular diamond/W-lattice bovenlicht), 4 iron wall anchors, white timber box gutter on 16 corbel brackets, steep dark-grey pantile roof with wide NE zinc verge flashing, light-cheeked 4x4 paired-casement white dormer, and 3 brick chimney stacks",
+          "seenIn": "recording_2025-06-19_07-14-50_01477, b_20250130_0915_Track08_Sphere_00357"
+        }
+      ]
+    },
+    {
+      "tag": "w02-45",
+      "bearing": 45,
+      "lengthM": 14.6,
+      "centre": [4.9248725, 52.368012],
+      "evidence": "inferred",
+      "panoId": "TMX7316010203-001195_pano_0001_000098",
+      "capturedAt": "2019-05-21",
+      "checked": true,
+      "note": "NE rear gable apex and brick chimney confirmed in w02-45 and w03-135; lower rear wall occluded by garden shed and foliage.",
+      "items": [
+        {
+          "id": "ne-rear-gable-chimney-windows",
+          "kind": "other",
+          "where": "NE rear gable wall (14.60m wide, eaves 4.85m, apex 10.05m, apex chimney 11.05m)",
+          "approxSizeM": [14.6, 11.05],
+          "plan": "modelled",
+          "how": "Brick gable with dark zinc verge coping, apex brick chimney stack, and inferred cut-in multi-pane rear windows across ground, first and attic levels",
+          "seenIn": "TMX7316010203-001195_pano_0001_000098, recording_2025-06-19_07-14-50_01477"
+        }
+      ]
+    },
+    {
+      "tag": "w04-314",
+      "bearing": 314,
+      "lengthM": 7.9,
+      "centre": [4.924756, 52.3680325],
+      "evidence": "inferred",
+      "panoId": "recording_2025-06-19_07-14-50_01490",
+      "capturedAt": "2025-06-19",
+      "checked": true,
+      "note": "Exposed NE half of NW side wall behind Oostenburgergracht 75 (SW 6.86m Edge 0 is party wall against BAG 0363100012180772).",
+      "items": [
+        {
+          "id": "nw-exposed-side-arches-windows",
+          "kind": "other",
+          "where": "Exposed NE half of NW side wall (Edge 4, 7.86m, y=0..4.85m) and NW roof slope",
+          "approxSizeM": [7.86, 4.85],
+          "plan": "modelled",
+          "how": "Inferred cut-in multi-pane courtyard windows with brick relieving arches, white box gutter with corbel brackets, and matching rear-slope dormer",
+          "seenIn": "recording_2025-06-19_07-14-50_01490"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "BAG pand 0363100012180773",
+      "url": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012180773",
+      "licence": "CC0"
+    },
+    {
+      "name": "3DBAG LoD2.2",
+      "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012180773",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "Amsterdam Monumentenregister (Rijksmonument 3960)",
+      "url": "https://api.data.amsterdam.nl/v1/monumenten/monumenten/0371ae73-b9ba-4d58-a527-78e1d07daf21",
+      "licence": "CC0"
+    }
+  ]
+}

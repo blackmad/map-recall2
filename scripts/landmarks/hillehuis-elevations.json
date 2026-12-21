@@ -1,0 +1,52 @@
+{
+  "id": "hillehuis",
+  "countedBy": "lane landmark-hillehuis-20261220 (Antigravity / Gemini) from Gemeente Amsterdam panoramas recording_2025-07-30_09-59-09_00137, b_20241211_0838_Track27_Sphere_00127, recording_2025-07-30_09-59-09_00179, and b_20241211_0838_Track27_Sphere_00022 (CC BY 4.0) before comparing with the model.",
+  "facades": [
+    {
+      "name": "east (Johannes Vermeerplein front)",
+      "bearing": 70,
+      "photo": "artifacts/landmark-briefs/hillehuis/w01-70.alt.jpg",
+      "openings": ["glass"],
+      "rows": [6, 6, 6, 6, 3],
+      "columns": 6,
+      "mixedRows": [
+        {
+          "row": 0,
+          "rowSizes": "mixed",
+          "evidence": "b_20241211_0838_Track27_Sphere_00127 (w01-70.alt.jpg): paired narrow corner-bay windows (0.82 m) left of four full-width wall sash windows (1.20 m)",
+          "openings": [{"kind": "corner-bay", "w": 0.82}, {"kind": "corner-bay", "w": 0.82}, {"kind": "wall", "w": 1.2}, {"kind": "wall", "w": 1.2}, {"kind": "wall", "w": 1.2}, {"kind": "wall", "w": 1.2}]
+        },
+        {
+          "row": 1,
+          "rowSizes": "mixed",
+          "evidence": "b_20241211_0838_Track27_Sphere_00127 (w01-70.alt.jpg): paired narrow corner-bay windows (0.82 m) left of four full-width wall sash windows (1.20 m)",
+          "openings": [{"kind": "corner-bay", "w": 0.82}, {"kind": "corner-bay", "w": 0.82}, {"kind": "wall", "w": 1.2}, {"kind": "wall", "w": 1.2}, {"kind": "wall", "w": 1.2}, {"kind": "wall", "w": 1.2}]
+        },
+        {
+          "row": 2,
+          "rowSizes": "mixed",
+          "evidence": "b_20241211_0838_Track27_Sphere_00127 (w01-70.alt.jpg): paired narrow corner-bay windows (0.82 m) left of four full-width wall sash windows (1.20 m)",
+          "openings": [{"kind": "corner-bay", "w": 0.82}, {"kind": "corner-bay", "w": 0.82}, {"kind": "wall", "w": 1.2}, {"kind": "wall", "w": 1.2}, {"kind": "wall", "w": 1.2}, {"kind": "wall", "w": 1.2}]
+        },
+        {
+          "row": 3,
+          "rowSizes": "mixed",
+          "evidence": "b_20241211_0838_Track27_Sphere_00127 (w01-70.alt.jpg): paired narrow corner-bay windows (0.82 m) left of four full-width wall sash windows (1.20 m)",
+          "openings": [{"kind": "corner-bay", "w": 0.82}, {"kind": "corner-bay", "w": 0.82}, {"kind": "wall", "w": 1.2}, {"kind": "wall", "w": 1.2}, {"kind": "wall", "w": 1.2}, {"kind": "wall", "w": 1.2}]
+        }
+      ],
+      "symmetric": false,
+      "note": "Johannes Vermeerplein front (14.96 m, bearing 70 deg): 4 full storeys with paired narrow corner-bay sash windows on left (2 columns, 0.82 m wide) + Bay 2 (1 column, 1.20 m) + Bays 3-5 triplet (3 columns, 1.20 m) = 6 window openings per main storey, plus 3 small square diamond-corbelled attic windows above Bays 3-5."
+    },
+    {
+      "name": "south (Nicolaas Maesstraat side)",
+      "bearing": 160,
+      "photo": "artifacts/landmark-briefs/hillehuis/w02-160.alt.jpg",
+      "openings": ["glass"],
+      "rows": [1, 2, 2, 2, 3],
+      "columns": 3,
+      "symmetric": false,
+      "note": "Nicolaas Maesstraat 32 front (6.19 m, bearing 160 deg): ground floor has recessed twin-door wooden entrance portico on left + 1 tall sash window on right; 1st, 2nd, and 3rd floors have 2 casement windows on 2 main axes; attic has 3 small horizontal white windows adding a central 3rd axis."
+    }
+  ]
+}

@@ -1875,6 +1875,17 @@
      ]
     },
     {
+     "label": "Admiraliteitslijnbaan (Oostenburgergracht 73)",
+     "lat": 52.367977,
+     "lng": 4.924798,
+     "view": "chase",
+     "at": [
+      4.924894,
+      52.367667,
+      349
+     ]
+    },
+    {
      "label": "Former St. Willibrordusschool, Oostenburgergracht 15-17",
      "lat": 52.36921634,
      "lng": 4.92137885,
@@ -1883,17 +1894,6 @@
       4.920702,
       52.369131,
       78
-     ]
-    },
-    {
-     "label": "Jacob Bontiusplaats 9 offices",
-     "lat": 52.37164586408426,
-     "lng": 4.928503332362755,
-     "view": "chase",
-     "at": [
-      4.929886,
-      52.37219,
-      237
      ]
     },
     {

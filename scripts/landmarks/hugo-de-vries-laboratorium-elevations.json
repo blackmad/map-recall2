@@ -1,0 +1,34 @@
+{
+  "id": "hugo-de-vries-laboratorium",
+  "countedBy": "lane landmark-hugo-de-vries-lab-20261221 (Antigravity / Gemini) from Gemeente Amsterdam 2024 leaf-off and 2025 sunlit panoramas (CC BY 4.0) before comparing with the model.",
+  "facades": [
+    {
+      "name": "south-east-stucco-hortus-w04",
+      "bearing": 165,
+      "alongM": [70.0, 88.0],
+      "heightM": [0.5, 9.5],
+      "photo": "artifacts/landmark-briefs/hugo-de-vries-laboratorium/w04-166.alt.jpg",
+      "openings": ["glass"],
+      "rows": [7, 7],
+      "columns": 7,
+      "mixedRows": [
+        {
+          "row": 0,
+          "rowSizes": "mixed",
+          "evidence": "b_20241210_1246_Track24_Sphere_00158 (w04-166.alt.jpg): 6 full-height ground windows (h=3.70 m) flanking 1 shorter center window (h=2.30 m)",
+          "openings": [
+            {"kind": "tall", "w": 1.38},
+            {"kind": "tall", "w": 1.38},
+            {"kind": "tall", "w": 1.38},
+            {"kind": "short-center", "w": 1.38},
+            {"kind": "tall", "w": 1.38},
+            {"kind": "tall", "w": 1.38},
+            {"kind": "tall", "w": 1.38}
+          ]
+        }
+      ],
+      "symmetric": false,
+      "note": "South Hortus-facing rear of East stucco wing (w04-166, 17.38 m): 7 bays of tall white-framed windows on both ground and first floor (center ground window slightly shorter per b_20241210_1246_Track24_Sphere_00158)."
+    }
+  ]
+}

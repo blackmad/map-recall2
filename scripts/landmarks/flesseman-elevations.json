@@ -1,0 +1,42 @@
+{
+  "id": "flesseman",
+  "countedBy": "counted from Gemeente Amsterdam panoramas recording_2025-06-17_08-04-10_03639 (2025-06-17), b_20250108_1041_Track23_Sphere_00065 (2024), recording_2025-06-17_08-04-10_03635 (2025-06-17), TMX7316010203-000224_pano_0000_000948 (2017-03-27) and TMX7316010203-000224_pano_0000_000971 (2017-03-27)",
+  "facades": [
+    {
+      "name": "Nieuwmarkt north upper stucco facade (N, 4 main bays)",
+      "bearing": 349,
+      "photo": "artifacts/landmark-briefs/flesseman/w02-349.alt.jpg",
+      "alongM": [0.0, 16.85],
+      "heightM": [8.4, 21.1],
+      "rows": [4, 4, 4, 4],
+      "columns": 4,
+      "symmetric": false,
+      "gables": 0,
+      "note": "Four upper storeys above the sloped zinc cantilever band across the main cream stucco block: 4 uniform wide horizontal multi-pane window bays per storey."
+    },
+    {
+      "name": "Nieuwmarkt north mustard clock tower (N, 1 bay)",
+      "bearing": 349,
+      "photo": "artifacts/landmark-briefs/flesseman/w02-349.alt.jpg",
+      "alongM": [16.85, 20.45],
+      "heightM": [8.4, 21.1],
+      "rows": [1, 1, 1, 1],
+      "columns": 1,
+      "symmetric": false,
+      "gables": 0,
+      "note": "Four stacked square multi-pane windows along the right edge of the mustard-yellow clock tower below the square white 12-dot clock."
+    },
+    {
+      "name": "East courtyard facade upper 6-storey north block (E)",
+      "bearing": 70,
+      "photo": "artifacts/landmark-briefs/flesseman/w01-70.alt.jpg",
+      "alongM": [13.8, 26.3],
+      "heightM": [12.2, 21.1],
+      "rows": [3, 3, 3],
+      "columns": 3,
+      "symmetric": false,
+      "gables": 0,
+      "note": "Three upper residential storeys (4th, 5th, 6th) of the flush north-east 6-storey block, each carrying 3 wide horizontal multi-pane windows."
+    }
+  ]
+}

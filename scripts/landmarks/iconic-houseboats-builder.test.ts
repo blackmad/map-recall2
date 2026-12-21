@@ -11,15 +11,21 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 import * as T from 'three';
-import { buildLoftedShipHull, fitBoatFrame } from './houseboat-kit';
-import { buildIconicHouseboat, fitCabinInsideHull, ICONIC_HOUSEBOATS } from './iconic-houseboats-builder';
+import { addBowWindlassAndAnchors, buildLoftedShipHull, fitBoatFrame } from './houseboat-kit';
+import {
+  buildIconicHouseboat,
+  fitCabinInsideHull,
+  ICONIC_HOUSEBOATS,
+  planterPlacementInsideHull,
+  sharedRoofOverhang,
+} from './iconic-houseboats-builder';
 import { monotoneCurve } from './nessy-builder';
 
 const fps = JSON.parse(fs.readFileSync('scripts/landmarks/iconic-houseboats-footprints.json', 'utf8')) as Record<string, { ring: [number, number][] }>;
 const noop = () => {};
 const silent = { add: noop, box: noop, prism: noop, gableRoof: noop, hip: noop, window: noop, clock: noop, sign: noop };
 /** Shared-path boats (no bespoke builder) on a traced hull. */
-const GENERIC_TRACED = ['houseboat-doris', 'houseboat-najade', 'houseboat-angeline', 'houseboat-martini', 'houseboat-haddock', 'houseboat-prins-van-oranje'];
+const GENERIC_TRACED = ['houseboat-doris', 'houseboat-najade', 'houseboat-angeline', 'houseboat-haddock', 'houseboat-prins-van-oranje'];
 
 function cabinOf(id: string) {
   const spec = ICONIC_HOUSEBOATS.find(s => s.id === id)!;
@@ -99,4 +105,132 @@ test('skylightStations: unchanged without solar, kept clear of the array or drop
   const span: [number, number] = [-2, 2];
   for (const s of skylightStations(0, 10, 1.45, span)) assert.ok(s + 0.725 <= span[0] || s - 0.725 >= span[1], `skylight at ${s} overlaps`);
   assert.deepEqual(skylightStations(0, 6, 1.45, [-2.8, 2.8]), []);
+});
+
+test('addBowWindlassAndAnchors conforms anchors to curved bows (angled along hull tangent, no poke-through)', () => {
+  for (const id of GENERIC_TRACED) {
+    const spec = ICONIC_HOUSEBOATS.find(s => s.id === id)!;
+    const f = fitBoatFrame(fps[id].ring);
+    const hull = buildLoftedShipHull(f, silent as never, { hullHeight: spec.hullHeight, hullColour: spec.hullColour, bulwarkHeight: 0.32, stations: 84 });
+    const anchorBoxes: { x: number; y: number; z: number; angle: number }[] = [];
+    const spy = {
+      ...silent,
+      box(x: number, y: number, z: number, _w: number, _h: number, _d: number, c: string, angle = 0) {
+        if (c === 'slate') anchorBoxes.push({ x, y, z, angle });
+      },
+    };
+    const sAnchor = -f.L * 0.43;
+    const yAnchor = spec.hullHeight * 0.65;
+    addBowWindlassAndAnchors(f, spy as never, -f.L * 0.38, hull.deckAt(-f.L * 0.38, 0), sAnchor, yAnchor, hull.halfWidthAt(sAnchor), hull);
+    assert.equal(anchorBoxes.length, 8, `${id}: expected 4 boxes per side`);
+    // Port and starboard anchors must be angled symmetrically opposite to follow the curved bow taper
+    const portAng = anchorBoxes[0].angle - f.ang;
+    const stbdAng = anchorBoxes[4].angle - f.ang;
+    assert.ok(Math.abs(portAng) > 0.08 && Math.abs(stbdAng) > 0.08, `${id}: anchors should angle with curved bow, got port=${portAng.toFixed(3)}, stbd=${stbdAng.toFixed(3)}`);
+    assert.ok(portAng * stbdAng < 0, `${id}: port and starboard anchor angles must mirror each other`);
+    // Every anchor box center must sit just outside the flared bow hull surface (within 20 cm, never deep inside)
+    const vFrac = Math.min(0.92, Math.max(0.25, yAnchor / Math.max(0.4, hull.sheerAt(sAnchor))));
+    for (const bx of anchorBoxes) {
+      const s = (bx.x - f.cx) * f.ux + (bx.z - f.cz) * f.uz;
+      const t = (bx.x - f.cx) * f.uz - (bx.z - f.cz) * f.ux;
+      const side: -1 | 1 = t >= 0 ? 1 : -1;
+      const hs = hull.hullSurfaceAt(s, vFrac, side);
+      const out = (t - hs.t) * side;
+      assert.ok(out >= -0.02 && out <= 0.22, `${id}: anchor offset from hull surface ${out.toFixed(3)} m out of bounds at s=${s.toFixed(2)}`);
+    }
+  }
+});
+
+test('Mondrian and Martini houseboats are flat-roofed rectangular concrete woonarks (not curved-bow barges)', () => {
+  for (const id of ['houseboat-mondrian-bilderdijk', 'houseboat-martini']) {
+    const spec = ICONIC_HOUSEBOATS.find(s => s.id === id)!;
+    assert.equal(spec.hullShape, 'rect', `${id} hullShape`);
+    assert.equal(spec.roofStyle, 'flat', `${id} roofStyle`);
+  }
+});
+
+test('every curved-bow houseboat cabin AND roof overhang stays inside both port and starboard hull edges', () => {
+  for (const id of GENERIC_TRACED) {
+    const spec = ICONIC_HOUSEBOATS.find(s => s.id === id)!;
+    const f = fitBoatFrame(fps[id].ring);
+    const hull = buildLoftedShipHull(f, silent as never, {
+      hullHeight: spec.hullHeight,
+      hullColour: spec.hullColour,
+      bulwarkHeight: 0.32,
+      stations: 84,
+    });
+    const cw = f.W * spec.cabinWidthShare;
+    const rawCl = f.L * spec.cabinLengthShare;
+    const shift = spec.wheelhouse ? -f.L * 0.055 : 0;
+    const fwdLimit = -f.L * 0.38 + 0.73;
+    const roof = sharedRoofOverhang(spec.roofStyle, spec.hullShape);
+    const fit = fitCabinInsideHull(hull.halfWidthAt, cw, rawCl, shift, fwdLimit, {
+      overhangW: roof.outerW,
+      overhangL: roof.outerL,
+    });
+    // Check both port (-1) and starboard (+1) hull edges across the full roof overhang length
+    const s0 = fit.cabinShift - fit.cl / 2 - roof.outerL;
+    const s1 = fit.cabinShift + fit.cl / 2 + roof.outerL;
+    for (let k = 0; k <= 40; k++) {
+      const s = s0 + ((s1 - s0) * k) / 40;
+      for (const side of [-1, 1] as const) {
+        const edge = hull.sideHalfWidthAt(s, side);
+        assert.ok(
+          cw / 2 + roof.outerW <= edge + 1e-9,
+          `${id}: roof overhang (${(cw / 2 + roof.outerW).toFixed(2)} m) exceeds ${side < 0 ? 'port' : 'starboard'} hull edge (${edge.toFixed(2)} m) at s=${s.toFixed(2)}`,
+        );
+      }
+    }
+  }
+});
+
+test('bow and stern deck planters on curved-bow houseboats stay inside the curved gunwale and clear of the windlass', () => {
+  for (const id of GENERIC_TRACED) {
+    const spec = ICONIC_HOUSEBOATS.find(s => s.id === id)!;
+    if (!spec.features.includes('planters')) continue;
+    const f = fitBoatFrame(fps[id].ring);
+    const hull = buildLoftedShipHull(f, silent as never, {
+      hullHeight: spec.hullHeight,
+      hullColour: spec.hullColour,
+      bulwarkHeight: 0.32,
+      stations: 84,
+    });
+    const cw = f.W * spec.cabinWidthShare;
+    const roof = sharedRoofOverhang(spec.roofStyle, spec.hullShape);
+    const shift = spec.wheelhouse ? -f.L * 0.055 : 0;
+    const fwdLimit = -f.L * 0.38 + 0.73;
+    const fit = fitCabinInsideHull(hull.halfWidthAt, cw, f.L * spec.cabinLengthShare, shift, fwdLimit, {
+      overhangW: roof.outerW,
+      overhangL: roof.outerL,
+    });
+    const windlassS = -f.L * 0.38;
+    const candidates: { s: number; t: number; scale: number; sMin: number; sMax: number; dir: -1 | 1; wl?: number }[] = [
+      { s: -f.L * 0.40, t: -cw * 0.25, scale: 0.95, sMin: -f.L * 0.46, sMax: fit.cabinShift - fit.cl / 2 - roof.outerL - 0.15, dir: 1, wl: windlassS },
+      { s: -f.L * 0.40 + 0.55, t: cw * 0.24, scale: 0.82, sMin: -f.L * 0.46, sMax: fit.cabinShift - fit.cl / 2 - roof.outerL - 0.15, dir: 1, wl: windlassS },
+    ];
+    if (!spec.wheelhouse) {
+      candidates.push({ s: f.L * 0.41, t: cw * 0.25, scale: 0.95, sMin: fit.cabinShift + fit.cl / 2 + roof.outerL + 0.15, sMax: f.L * 0.46, dir: -1 });
+    }
+    for (const c of candidates) {
+      const placed = planterPlacementInsideHull(hull.sideHalfWidthAt, c.s, c.t, c.scale, {
+        sMin: c.sMin,
+        sMax: c.sMax,
+        direction: c.dir,
+        windlassS: c.wl,
+      });
+      if (!placed) continue;
+      const rad = 0.40 * c.scale;
+      for (const ds of [-rad, 0, rad]) {
+        const portLim = hull.sideHalfWidthAt(placed.s + ds, -1) - 0.12;
+        const stbdLim = hull.sideHalfWidthAt(placed.s + ds, 1) - 0.12;
+        assert.ok(placed.t - rad >= -portLim - 1e-6, `${id}: planter clips port gunwale at s=${(placed.s + ds).toFixed(2)}`);
+        assert.ok(placed.t + rad <= stbdLim + 1e-6, `${id}: planter clips starboard gunwale at s=${(placed.s + ds).toFixed(2)}`);
+      }
+      if (c.wl !== undefined) {
+        const clearS = Math.abs(placed.s - c.wl) >= 0.38 + rad - 1e-6;
+        const clearT = Math.abs(placed.t) >= 0.74 + rad - 1e-6;
+        assert.ok(clearS || clearT, `${id}: fore planter overlaps bow windlass at s=${placed.s.toFixed(2)}, t=${placed.t.toFixed(2)}`);
+      }
+    }
+  }
 });

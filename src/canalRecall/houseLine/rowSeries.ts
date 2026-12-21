@@ -11,11 +11,11 @@
  *
  * Nothing here is rolled: a field the series does not state is left out and the renderer draws no component for it.
  */
-import { frontDesign, type RowDesign, type RowGroundWall, type RowFront, type RowRecord } from '../houseSpec/row/types.ts';
+import { frontDesign, type RowDesign, type RowGroundWall, type RowFront, type RowRecord, type RowWarehouseBay } from '../houseSpec/row/types.ts';
 import { rowFrontRecords, statedGable } from '../houseSpec/row/emit.ts';
 import { headsList } from '../houseSpec/row/solve.ts';
 import { SOUTERRAIN_FACTOR } from '../houseSpec/storeyPlan.ts';
-import { ROW_FRONT_EXTRAS, ROW_RAISED_FRONT_M, rowGroundM, rowWallOnlyOf, type RowDormerDraw, type RowFrontRecord, type RowBasementDraw, type RowGroundWallDraw, type RowHeadsDraw, type RowSeriesDraw } from './rowFront.ts';
+import { ROW_FRONT_EXTRAS, ROW_RAISED_FRONT_M, rowGroundM, rowWallOnlyOf, type RowDormerDraw, type RowFrontRecord, type RowBasementDraw, type RowGroundWallDraw, type RowHeadsDraw, type RowSeriesDraw, type RowWarehouseBayDraw } from './rowFront.ts';
 
 /** Grounds that put the ground storey on a souterrain (stoop over basement windows). */
 const SOUTERRAIN_GROUNDS: ReadonlySet<string> = new Set(['souterrain', 'stoop-and-windows', 'windows']);
@@ -123,6 +123,37 @@ export function groundWallOf(g: RowGroundWall | undefined): Omit<RowGroundWallDr
   const hex = /^#[0-9a-f]{6}$/.test(c) ? c : ROW_GROUND_WALL_HEX[c] ?? ROW_GROUND_WALL_HEX[g.material];
   return { hex, top: g.top === 'plain' || g.top === 'scrolled' ? g.top : 'ledge' };
 }
+/** Named shutter colours for warehouse loading-door bays (Prinseneiland pakhuizen). */
+export const WAREHOUSE_SHUTTER_HEX: Readonly<Record<string, string>> = {
+  red: '#a8342c', oxblood: '#732e29', green: '#2c4234', charcoal: '#353736', dark: '#2e2c2a',
+};
+/** The stated warehouse loading-door bay (RowDesign.warehouseBay) as drawn; absent: null. */
+export function warehouseBayOf(w: RowWarehouseBay | undefined): Omit<RowWarehouseBayDraw, 'a0' | 'a1'> | null {
+  if (!w) return null;
+  const raw = typeof w.shutters === 'string' ? w.shutters.trim().toLowerCase() : '';
+  const shutterHex = raw && raw !== 'none' ? (/^#[0-9a-f]{6}$/.test(raw) ? raw : WAREHOUSE_SHUTTER_HEX[raw]) : undefined;
+  const sideBays = typeof w.sideBays === 'number' && Number.isInteger(w.sideBays) && w.sideBays >= 0 && w.sideBays <= 4 ? w.sideBays : undefined;
+  const hexOf = (s: unknown) => typeof s === 'string' && /^#[0-9a-f]{6}$/i.test(s) ? s.toLowerCase() : undefined;
+  const groundDoorHex = hexOf(w.groundDoorHex);
+  const frameHex = hexOf(w.frameHex);
+  const sideFrameHex = hexOf(w.sideFrameHex);
+  const shutterStoreys = Array.isArray(w.shutterStoreys) && w.shutterStoreys.every(k => Number.isInteger(k) && k >= 0) ? w.shutterStoreys : undefined;
+  return {
+    ...(shutterHex ? { shutterHex } : {}),
+    ...(w.groundShutters === false ? { groundShutters: false } : {}),
+    ...(shutterStoreys ? { shutterStoreys } : {}),
+    ...(w.quoins ? { quoins: true } : {}),
+    ...(w.archedImposts ? { archedImposts: true } : {}),
+    ...(w.hoist ? { hoist: true } : {}),
+    ...(sideBays !== undefined ? { sideBays } : {}),
+    ...(groundDoorHex ? { groundDoorHex } : {}),
+    ...(frameHex ? { frameHex } : {}),
+    ...(sideFrameHex ? { sideFrameHex } : {}),
+    ...(w.sideShape === 'square' ? { sideShape: 'square' as const } : {}),
+    ...(w.continuousShaft ? { continuousShaft: true } : {}),
+    ...(w.variant === 'modern-split' ? { variant: 'modern-split' as const } : {}),
+  };
+}
 /** A basement plinth's grey (Herengracht 25-29: a grey hardstone band). */
 export const ROW_BASEMENT_GREY = '#7d7a73';
 /** The stated joinery (RowDesign.glazing) as the series draws it: the window kind with its frame, bars and panes. */
@@ -140,6 +171,7 @@ export function seriesDraw(fronts: readonly RowFront[], designs: readonly RowDes
   const dormers: RowDormerDraw[] = [];
   const groundWalls: RowGroundWallDraw[] = [];
   const basements: RowBasementDraw[] = [];
+  const warehouseBays: RowWarehouseBayDraw[] = [];
   let mansard: RowDesign['roofStorey']['value'] | null = null;
   // Over a souterrain the bel-etage (D's ground, storey 0) is the renderer's first upper row: stated storeys shift by one.
   const shift = fronts.some(f => SOUTERRAIN_GROUNDS.has(f.ground.basement ?? '')) ? 1 : 0;
@@ -150,6 +182,8 @@ export function seriesDraw(fronts: readonly RowFront[], designs: readonly RowDes
     // A plain arched head (round or segmental, no dressing) still draws its arched glass (headGrammar).
     const gw = groundWallOf(d.groundWall?.value);
     if (gw) groundWalls.push({ a0, a1, ...gw });
+    const wb = warehouseBayOf(d.warehouseBay?.value);
+    if (wb) warehouseBays.push({ a0, a1, ...wb });
     // Stated arched ground openings (by index of the ground bays as seen): a head on the ground storey, the bel-etage's
     // over a souterrain.
     const g = f.ground, gb = g.groundBays ?? 0, at = (i: number): [number, number] => [+(a0 + (a1 - a0) * i / gb).toFixed(4), +(a0 + (a1 - a0) * (i + 1) / gb).toFixed(4)];
@@ -202,6 +236,7 @@ export function seriesDraw(fronts: readonly RowFront[], designs: readonly RowDes
     ...glazingOf(d0),
     ...(groundWalls.length ? { groundWalls } : {}),
     ...(basements.length ? { basements } : {}),
+    ...(warehouseBays.length ? { warehouseBays } : {}),
     // One window preset per window kind in the row (Kinkerstraat: every series states t-windows), not per series.
     look: { bays: d0.bays.value, year: built ?? null, heightM: d0.corniceTopM.value ?? null, seed: `${rowId}:${d0.windows.value}`, whiteFrames: d0.whiteFrames.value, ...(ROW_SASH[d0.windows.value] ? { sash: ROW_SASH[d0.windows.value] } : {}) },
   };

@@ -2,9 +2,570 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-21",
+      "title": "Martini Houseboat rebuilt as a flat-roofed square woonark",
+      "text": "Rebuilt the Prinsengracht Martini Houseboat as a flat-roofed rectangular cream-timber woonark on a dark concrete pontoon, replacing the curved-bow gabled barge hull and cutting all 16 cabin windows into real 3D wall reveals.",
+      "where": [4.8819, 52.3712],
+      "images": [
+        {
+          "src": "whats-new/2026-12-21-martini-woonark-after.jpg",
+          "alt": "Martini Houseboat rebuilt as a flat-roofed rectangular cream-timber woonark",
+          "caption": "Martini Houseboat square woonark",
+          "guard": {
+            "kind": "single",
+            "reason": "After-only showcase of the rebuilt flat-roofed square woonark Martini Houseboat"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Mondrian Houseboat rebuilt as a flat-roofed concrete woonark",
+      "text": "Rebuilt the Bilderdijkgracht Mondrian Houseboat as a rectangular flat-roofed concrete woonark matching the real canal ark, replacing the curved-bow Dutch barge hull and cambered roof while keeping its recessed De Stijl windows and primary-colour grid.",
+      "where": [4.8726, 52.3694],
+      "images": [
+        {
+          "src": "whats-new/2026-12-21-mondrian-woonark-after.jpg",
+          "alt": "Mondrian Houseboat rebuilt as a flat-roofed rectangular concrete woonark",
+          "caption": "Mondrian Houseboat concrete woonark",
+          "guard": {
+            "kind": "single",
+            "reason": "After-only showcase of the rebuilt flat-roofed concrete woonark Mondrian Houseboat"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Curved-bow houseboat roofs, planters, and bollards",
+      "text": "Kept cabin roof overhangs, fore and aft deck planters, and mooring bollards neatly inside the curved hulls of Amsterdam's traced-hull iconic houseboats (including Doris, Najade, Martini, and the Mondrian Houseboat), and recessed the Mondrian Houseboat's cabin windows into real wall reveals.",
+      "where": [4.8774, 52.3996],
+      "images": [
+        {
+          "src": "whats-new/2026-12-21-houseboat-bow-doris-before.jpg",
+          "alt": "Houseboat Doris port bow before fixing roof overhang and deck planter clipping through the curved hull",
+          "caption": "Houseboat Doris (port bow) — Before"
+        },
+        {
+          "src": "whats-new/2026-12-21-houseboat-bow-doris-after.jpg",
+          "alt": "Houseboat Doris port bow with cabin roof overhang, planters, and bollards cleanly inside the curved gunwale",
+          "caption": "Houseboat Doris (port bow) — After"
+        },
+        {
+          "src": "whats-new/2026-12-21-houseboat-bow-najade-before.jpg",
+          "guard": { "target": [0.20, 0.25, 0.42, 0.50] },
+          "alt": "Najade Eco Houseboat port bow before fixing roof overhang and planter clipping",
+          "caption": "Najade Eco Houseboat (port bow) — Before"
+        },
+        {
+          "src": "whats-new/2026-12-21-houseboat-bow-najade-after.jpg",
+          "alt": "Najade Eco Houseboat port bow with cabin roof and deck planters tucked inside the hull",
+          "caption": "Najade Eco Houseboat (port bow) — After"
+        },
+        {
+          "src": "whats-new/2026-12-21-houseboat-bow-martini-before.jpg",
+          "alt": "Martini Houseboat starboard bow before fixing curved-hull clipping",
+          "caption": "Martini Houseboat (starboard bow) — Before"
+        },
+        {
+          "src": "whats-new/2026-12-21-houseboat-bow-martini-after.jpg",
+          "alt": "Martini Houseboat starboard bow with roof eaves, planters, and bollards inside the curved hull",
+          "caption": "Martini Houseboat (starboard bow) — After"
+        },
+        {
+          "src": "whats-new/2026-12-21-houseboat-bow-mondrian-before.jpg",
+          "alt": "Mondrian Houseboat starboard stern before fixing deck planter clipping and flat window panes",
+          "caption": "Mondrian Houseboat (starboard stern) — Before"
+        },
+        {
+          "src": "whats-new/2026-12-21-houseboat-bow-mondrian-after.jpg",
+          "alt": "Mondrian Houseboat starboard stern with planters contained inside the curved hull and recessed window reveals",
+          "caption": "Mondrian Houseboat (starboard stern) — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "title": "A10 Sneevlietweg viaduct spans, Muiderpoort embankment, and smooth underpass ends",
+      "text": "Restored the missing Henk Sneevlietweg viaduct sibling spans over the A10 Ringweg-West (and the sibling span at Amstelveenseweg), removed the floating grey rail slab beside Wijttenbachstraat at Muiderpoort, and smoothly blended lowered underpass floor ends in Zuidoost so they no longer end in a vertical cliff.",
+      "where": [4.8414, 52.3455],
+      "images": [
+        {
+          "src": "whats-new/2026-12-21-ground-fixes-a10-sneevlietweg-desktop-before.jpg",
+          "guard": { "target": [0.74, 0.25, 0.11, 0.12] },
+          "alt": "Henk Sneevlietweg over the A10 Ringweg-West before restoring its missing sibling viaduct spans",
+          "caption": "A10 Henk Sneevlietweg viaduct — Before"
+        },
+        {
+          "src": "whats-new/2026-12-21-ground-fixes-a10-sneevlietweg-desktop-after.jpg",
+          "alt": "Henk Sneevlietweg over the A10 Ringweg-West with all sibling viaduct spans intact",
+          "caption": "A10 Henk Sneevlietweg viaduct — After"
+        },
+        {
+          "src": "whats-new/2026-12-21-ground-fixes-muiderpoort-wijttenbachstraat-desktop-before.jpg",
+          "guard": { "target": [0.09, 0.30, 0.11, 0.12] },
+          "alt": "Wijttenbachstraat at Muiderpoort showing a floating grey rail slab beside the embankment before the fix",
+          "caption": "Muiderpoort / Wijttenbachstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-21-ground-fixes-muiderpoort-wijttenbachstraat-desktop-after.jpg",
+          "alt": "Wijttenbachstraat at Muiderpoort with the floating rail slab removed",
+          "caption": "Muiderpoort / Wijttenbachstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-21-ground-fixes-zuidoost-w37746966-desktop-before.jpg",
+          "guard": { "target": [0.46, 0.35, 0.11, 0.12] },
+          "alt": "Underpass floor end in Zuidoost ending in an abrupt vertical step before the fix",
+          "caption": "Zuidoost underpass end — Before"
+        },
+        {
+          "src": "whats-new/2026-12-21-ground-fixes-zuidoost-w37746966-desktop-after.jpg",
+          "alt": "Underpass floor end in Zuidoost smoothly blending into the surrounding ground",
+          "caption": "Zuidoost underpass end — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Hugo de Vries-laboratorium",
+      "text": "Added J.M. van der Mey's 1910–1915 Amsterdam School Hugo de Vries-laboratorium in the Plantage, with its pyramidal-roofed central entrance pavilion, carved limestone spandrel relief, crimson glazed-tile side wings, historic west cottage, and east octagonal conservatory lantern.",
+      "where": [4.9083, 52.3671],
+      "images": [
+        {
+          "src": "whats-new/2026-12-21-hugo-de-vries-desktop-front.jpg",
+          "alt": "Street view of the Hugo de Vries-laboratorium central Amsterdam School entrance pavilion",
+          "caption": "Central entrance pavilion",
+          "guard": { "kind": "single", "reason": "Showcase of newly modelled landmark Hugo de Vries-laboratorium" }
+        },
+        {
+          "src": "whats-new/2026-12-21-hugo-de-vries-desktop-east.jpg",
+          "alt": "East wing and octagonal glazed conservatory lantern of the Hugo de Vries-laboratorium",
+          "caption": "East wing and conservatory lantern",
+          "guard": { "kind": "single", "reason": "Showcase of newly modelled landmark Hugo de Vries-laboratorium" }
+        },
+        {
+          "src": "whats-new/2026-12-21-hugo-de-vries-gallery.jpg",
+          "alt": "Gallery overview of the Hugo de Vries-laboratorium model",
+          "caption": "Model gallery view",
+          "guard": { "kind": "single", "reason": "Gallery showcase of newly modelled landmark Hugo de Vries-laboratorium" }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Admiraliteitslijnbaan",
+      "text": "Added Daniël Stalpaert's 1660 Dutch Baroque Admiraliteitslijnbaan on Oostenburgergracht 73, featuring its scrolled sandstone klauwstukken, Admiralty coat-of-arms relief with draped swags, oval oculus windows under white hoist-beam hoods, dark-green shuttered ground bays, and crowning lion-and-crest sculpture.",
+      "where": [4.9248, 52.3680],
+      "images": [
+        {
+          "src": "whats-new/2026-12-21-admiraliteitslijnbaan-r3-street-front-desktop.jpg",
+          "alt": "Front street view of Admiraliteitslijnbaan on Oostenburgergracht 73",
+          "caption": "Oostenburgergracht front gable",
+          "guard": { "kind": "single", "reason": "Showcase of newly modelled landmark Admiraliteitslijnbaan" }
+        },
+        {
+          "src": "whats-new/2026-12-21-admiraliteitslijnbaan-r3-street-se-desktop.jpg",
+          "alt": "Southeast oblique street view of Admiraliteitslijnbaan showing its arched brick side wall and pantile roof",
+          "caption": "Southeast oblique view",
+          "guard": { "kind": "single", "reason": "Showcase of newly modelled landmark Admiraliteitslijnbaan" }
+        },
+        {
+          "src": "whats-new/2026-12-21-admiraliteitslijnbaan-r2-gallery.jpg",
+          "alt": "Gallery overview of the Admiraliteitslijnbaan model",
+          "caption": "Model gallery view",
+          "guard": { "kind": "single", "reason": "Gallery showcase of newly modelled landmark Admiraliteitslijnbaan" }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Villa Heineken",
+      "text": "Added Villa Heineken at Tweede Weteringplantsoen 21, with its eclectic brick-and-sandstone Neo-Renaissance villa facades, stepped gables, corner turret, and landscaped garden wall facing the Weteringplantsoen.",
+      "where": [4.8932, 52.3586],
+      "images": [
+        {
+          "src": "whats-new/2026-12-21-villa-heineken-r3-fps-sw-desktop.jpg",
+          "alt": "Southwest street view of Villa Heineken at Tweede Weteringplantsoen 21",
+          "caption": "Southwest street view",
+          "guard": { "kind": "single", "reason": "Showcase of newly modelled landmark Villa Heineken" }
+        },
+        {
+          "src": "whats-new/2026-12-21-villa-heineken-r3-fps-south-desktop.jpg",
+          "alt": "South street view of Villa Heineken",
+          "caption": "South facade view",
+          "guard": { "kind": "single", "reason": "Showcase of newly modelled landmark Villa Heineken" }
+        },
+        {
+          "src": "whats-new/2026-12-21-villa-heineken-r2-gallery.jpg",
+          "alt": "Gallery overview of the Villa Heineken model",
+          "caption": "Model gallery view",
+          "guard": { "kind": "single", "reason": "Gallery showcase of newly modelled landmark Villa Heineken" }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Curved facades and houseboat bow anchors",
+      "text": "Gave Koivistokade 24 its curved pavilion roof edge, curved the stone front wall of Stadsloket Nieuw-West, recessed the ground-floor plinth beneath OBA Bijlmerplein, and shaped the bow windlass and anchors on curved-bow houseboats to hug their hulls.",
+      "where": [4.8835, 52.3982],
+      "images": [
+        {
+          "src": "whats-new/2026-12-20-photo-fixes-koivistokade-24.jpg",
+          "alt": "Koivistokade 24 showing its curved pavilion roof edge",
+          "caption": "Koivistokade 24 curved pavilion roof",
+          "guard": { "kind": "single", "reason": "After-only showcase of the curved pavilion roof edge on Koivistokade 24" }
+        },
+        {
+          "src": "whats-new/2026-12-20-photo-fixes-stadsloket-nieuw-west.jpg",
+          "alt": "Stadsloket Nieuw-West showing its curved stone wall",
+          "caption": "Stadsloket Nieuw-West curved stone wall",
+          "guard": { "kind": "single", "reason": "After-only showcase of the curved stone wall on Stadsloket Nieuw-West" }
+        },
+        {
+          "src": "whats-new/2026-12-20-photo-fixes-houseboat-anchors.jpg",
+          "alt": "Curved-bow houseboat with bow windlass and anchors hugging the hull",
+          "caption": "Curved-bow houseboat anchors",
+          "guard": { "kind": "single", "reason": "After-only showcase of the curved-bow houseboat anchor geometry" }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Boom Chicago rebuilt on Rozengracht",
+      "text": "Rebuilt the Rozentheater at Rozengracht 117 next to PESCA with its recessed curved church-nave upper hall and paired stained-glass lancets, cut-in stone entrance arcade arches, carved buff-stone reliefs, right-corner theater marquee, and the tall vertical red BOOM CHICAGO and COMEDY THEATER banners.",
+      "where": [4.8791, 52.3727],
+      "images": [
+        {
+          "src": "whats-new/2026-12-20-boom-chicago-before-front-desktop.jpg",
+          "guard": { "target": [0.55, 0.0, 0.16, 0.48] },
+          "alt": "Rozengracht 117 before the redo, missing the recessed curved upper hall and vertical red banners",
+          "caption": "Rozengracht front — Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-boom-chicago-after-front-desktop.jpg",
+          "alt": "Rebuilt Boom Chicago on Rozengracht with the curved inset upper hall, arched stone arcade and vertical red banners",
+          "caption": "Rozengracht front — After"
+        },
+        {
+          "src": "whats-new/2026-12-20-boom-chicago-before-oblique-desktop.jpg",
+          "guard": { "target": [0.23, 0.0, 0.34, 0.60] },
+          "alt": "Oblique view of Boom Chicago beside PESCA before the redo",
+          "caption": "Beside PESCA — Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-boom-chicago-after-oblique-desktop.jpg",
+          "alt": "Oblique view of rebuilt Boom Chicago beside PESCA showing the curved nave, brick towers and hanging banners",
+          "caption": "Beside PESCA — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Green beds level with the paving",
+      "text": "Planted beds separated by narrow paths now split cleanly at narrow necks and sub-cell paving barriers so turf no longer sinks into pits along Haarlemmer Houttuinen and nearby squares.",
+      "where": [4.8882, 52.3825],
+      "images": [
+        {
+          "src": "whats-new/2026-12-20-green-beds-houttuinen-desktop-after.jpg",
+          "alt": "Haarlemmer Houttuinen green bed sitting flush with the surrounding paving",
+          "caption": "Haarlemmer Houttuinen green bed level with paving",
+          "guard": { "kind": "single", "reason": "After-only view of the Haarlemmer Houttuinen green bed sitting flush with the paving (before/after difference is under 1% of frame)" }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Window reveals and facade fixes on Danzigerkade, Spinoza20First and Huis met de Kabouters",
+      "text": "Replaced flat window stickers with recessed openings on Danzigerkade 165, Moermanskkade 241 and Spinoza20First, added the white blade undersides and wavy south balcony bands on Danzigerkade 165, and added pointed-arch doors on Huis met de Kabouters.",
+      "where": [4.8755, 52.4021],
+      "images": [
+        {
+          "src": "whats-new/2026-12-20-low-poly-fixes-danzigerkade-165.jpg",
+          "alt": "Danzigerkade 165 with recessed window reveals, white blade undersides and wavy south balcony bands",
+          "caption": "Danzigerkade 165",
+          "guard": { "kind": "single", "reason": "After-only showcase of the repaired Danzigerkade 165 facade" }
+        },
+        {
+          "src": "whats-new/2026-12-20-low-poly-fixes-kabouters.jpg",
+          "alt": "Huis met de Kabouters showing its pointed-arch entrance doors",
+          "caption": "Huis met de Kabouters",
+          "guard": { "kind": "single", "reason": "After-only showcase of the pointed-arch doors on Huis met de Kabouters" }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Prinseneiland warehouses",
+      "text": "The historic warehouses along Prinseneiland 5–25 and 63–83 now show their spout gables, projecting hoist beams, curved wooden shutters with iron hinges, Juliet railings and low round-arched side windows (boogvensters) set into real recessed 3D brick openings and deep joinery reveals.",
+      "where": [4.8886, 52.3854],
+      "images": [
+        {
+          "src": "whats-new/2026-12-20-prinseneiland-3d-depth-63-69-before.jpg",
+          "alt": "Prinseneiland 63–69 warehouses before 3D brick recesses and deep joinery",
+          "caption": "Prinseneiland 63–69 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-prinseneiland-3d-depth-63-69-after.jpg",
+          "alt": "Prinseneiland 63–69 warehouses with real recessed 3D brick openings, deep shutters and arched window reveals",
+          "caption": "Prinseneiland 63–69 — After"
+        },
+        {
+          "src": "whats-new/2026-12-20-prinseneiland-3d-depth-71-77-before.jpg",
+          "guard": { "target": [0.47, 0.0, 0.26, 0.62] },
+          "alt": "Prinseneiland 71–77 warehouses before 3D brick recesses and deep joinery",
+          "caption": "Prinseneiland 71–77 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-prinseneiland-3d-depth-71-77-after.jpg",
+          "alt": "Prinseneiland 71–77 warehouses with real recessed 3D brick openings, shutters, arch heads and gable-peak openings",
+          "caption": "Prinseneiland 71–77 — After"
+        },
+        {
+          "src": "whats-new/2026-12-20-prinseneiland-3d-depth-23-25-before.jpg",
+          "guard": { "target": [0.31, 0.0, 0.44, 0.72] },
+          "alt": "Prinseneiland 23–25 warehouses before 3D brick recesses and deep joinery",
+          "caption": "Prinseneiland 23–25 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-prinseneiland-3d-depth-23-25-after.jpg",
+          "alt": "Prinseneiland 23–25 warehouses with recessed brick reveals, 3D joinery and shutters",
+          "caption": "Prinseneiland 23–25 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Missing viaducts drawn over Overschiestraat and Vlaardingenlaan",
+      "text": "Motorway viaducts that were missing over lowered streets now span cleanly overhead, including the A10 crossings over Overschiestraat, Vlaardingenlaan, Henk Sneevlietweg, Europaboulevard and Basisweg.",
+      "where": [4.8396, 52.3455],
+      "images": [
+        {
+          "src": "whats-new/2026-12-20-missing-decks-desktop-overschiestraat-before.jpg",
+          "guard": { "target": [0.25, 0.15, 0.72, 0.8] },
+          "alt": "Overschiestraat looking toward the A10 crossing with no overhead viaduct deck",
+          "caption": "Overschiestraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-missing-decks-desktop-overschiestraat-after.jpg",
+          "alt": "Overschiestraat with the motorway viaduct spanning cleanly overhead",
+          "caption": "Overschiestraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-20-missing-decks-desktop-vlaardingenlaan-before.jpg",
+          "guard": { "target": [0, 0.25, 0.98, 0.72] },
+          "alt": "Vlaardingenlaan with open sky where the motorway viaduct should cross",
+          "caption": "Vlaardingenlaan — Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-missing-decks-desktop-vlaardingenlaan-after.jpg",
+          "alt": "Vlaardingenlaan with the motorway viaduct drawn across the street",
+          "caption": "Vlaardingenlaan — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Solid retaining walls and no more sky gaps beside underpasses",
+      "text": "Retaining walls beside railway underpasses are now solid structures with coping caps and closed end returns anchored into the bank, and raised track undersides stay continuous into embankments so sky strips no longer peek through beside underpasses or at Muiderpoort.",
+      "where": [4.9453, 52.3269],
+      "images": [
+        {
+          "src": "whats-new/2026-12-20-wall-bank-gaps-desktop-after.jpg",
+          "alt": "Underpass with a solid capped retaining wall meeting the embankment cleanly without a sky gap",
+          "caption": "Solid capped retaining wall meeting the embankment",
+          "guard": { "kind": "single", "reason": "After-only view of the solid capped retaining wall and sealed embankment join" }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Station and bridge underpasses cleared across Amsterdam",
+      "text": "Cleared blocked streets, cycle paths and footpaths under station tracks and road embankments across the city, including Sloterdijk, Muiderpoort, Duivendrecht, Amstel Julianapassage, Changiweg, Overschiestraat, Saskia van Uijlenburgkade and Zeeburgerdijk.",
+      "where": [4.9317, 52.3607],
+      "images": [
+        {
+          "src": "whats-new/2026-12-20-station-under-decks-muiderpoort-wijttenbachstraat-desktop-before.jpg",
+          "alt": "Wijttenbachstraat under Muiderpoort station with raised ground blocking the passage",
+          "caption": "Muiderpoort — Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-station-under-decks-muiderpoort-wijttenbachstraat-desktop-after.jpg",
+          "alt": "Wijttenbachstraat running clear under Muiderpoort station",
+          "caption": "Muiderpoort — After"
+        },
+        {
+          "src": "whats-new/2026-12-20-station-under-decks-p2-amstel-julianapassage-desktop-before.jpg",
+          "alt": "Julianapassage at Amstel station obstructed by embankment ground",
+          "caption": "Amstel Julianapassage — Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-station-under-decks-p2-amstel-julianapassage-desktop-after.jpg",
+          "alt": "Julianapassage at Amstel station open all the way through",
+          "caption": "Amstel Julianapassage — After"
+        },
+        {
+          "src": "whats-new/2026-12-20-embankments-changiweg-desktop-before.jpg",
+          "guard": { "target": [0.15, 0.34, 0.7, 0.12] },
+          "alt": "Changiweg underpass blocked by bridge-end embankment terrain",
+          "caption": "Changiweg — Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-embankments-changiweg-desktop-after.jpg",
+          "alt": "Changiweg running cleanly under the bridge embankment",
+          "caption": "Changiweg — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "No more gap at the Westerdok drawbridge",
+      "text": "Closed the gap where the Westerdok drawbridge deck meets its abutment and side corners so the roadway and quay sit flush.",
+      "where": [4.8926, 52.3834],
+      "images": [
+        {
+          "src": "whats-new/2026-12-20-westerdok-drawbridge-after-desktop.jpg",
+          "alt": "Westerdok drawbridge with the deck and abutment meeting cleanly",
+          "caption": "Westerdok drawbridge abutment sealed",
+          "guard": { "kind": "single", "reason": "After-only view of the sealed Westerdok drawbridge abutment (before/after gap is under 1% of frame)" }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Geert Geertsenbrug footbridge sits level between its banks",
+      "text": "Footbridges that sagged toward the water between low banks, including the Geert Geertsenbrug, now span level from bank to bank on polder piers with sealed quay corners.",
+      "where": [4.84969, 52.3741],
+      "images": [
+        {
+          "src": "whats-new/2026-12-20-sagging-footbridges-before-desktop.jpg",
+          "guard": { "target": [0.35, 0.45, 0.4, 0.2] },
+          "alt": "Geert Geertsenbrug footbridge sagging visibly in the middle between its banks",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-sagging-footbridges-after-desktop.jpg",
+          "alt": "Geert Geertsenbrug footbridge spanning level between its banks",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Less paving buried under grey bridge tops",
+      "text": "Bridge tops now stay beneath drawn streets, park paths and concave bridge slopes so asphalt and paving show cleanly across crossings instead of disappearing under grey slabs.",
+      "where": [4.8968, 52.3814],
+      "images": [
+        {
+          "src": "whats-new/2026-12-20-deck-tops-osm7039534-desktop-before.jpg",
+          "alt": "A bridge crossing where grey deck geometry covers the street paving",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-deck-tops-osm7039534-desktop-after.jpg",
+          "alt": "The same crossing with continuous street paving across the bridge",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "More hand-built buildings sit flush on the street",
+      "text": "Seventeen more hand-built landmark blocks whose bases sat below street level have been raised onto the street, including Surinamestraat and Nieuwe Herengracht 181–235.",
+      "where": [4.85402, 52.35878],
+      "images": [
+        {
+          "src": "whats-new/2026-12-20-model-bases-roodenburgh-surinamestraat-desktop-before.jpg",
+          "guard": { "target": [0.5, 0, 0.5, 0.55] },
+          "alt": "Surinamestraat housing block with its ground floor sunk into the street",
+          "caption": "Surinamestraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-model-bases-roodenburgh-surinamestraat-desktop-after.jpg",
+          "alt": "Surinamestraat housing block sitting flush on the street",
+          "caption": "Surinamestraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-20-model-bases-nieuwe-herengracht-181-235-desktop-before.jpg",
+          "guard": { "target": [0.05, 0, 0.67, 0.52] },
+          "alt": "Nieuwe Herengracht 181–235 with its base partly buried",
+          "caption": "Nieuwe Herengracht 181–235 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-model-bases-nieuwe-herengracht-181-235-desktop-after.jpg",
+          "alt": "Nieuwe Herengracht 181–235 sitting cleanly at street level",
+          "caption": "Nieuwe Herengracht 181–235 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Dutch shopfronts, Boutique variety and ride shop fixes",
+      "text": "Butchers, delis, wine shops, Grapedistrict and bookshops now wear warmer Dutch shopfronts, the Boutique category splits into more distinct shop styles, and ride-reported storefronts — including Zizou, Mamas & Tapas, Bloemenweelde, Kruidvat, Mr Meat, Sukha and SHOP 30 — have been fixed.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-20-shop-notes-dec18-zizou-before.jpg",
+          "alt": "Zizou shopfront before the storefront fixes",
+          "caption": "Zizou — Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-shop-notes-dec18-zizou-after.jpg",
+          "alt": "Zizou shopfront after the storefront fixes",
+          "caption": "Zizou — After"
+        },
+        {
+          "src": "whats-new/2026-12-20-shop-notes-dec18-mamas-tapas-before.jpg",
+          "guard": { "target": [0.35, 0.28, 0.52, 0.3] },
+          "alt": "Mamas & Tapas storefront before the storefront fixes",
+          "caption": "Mamas & Tapas — Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-shop-notes-dec18-mamas-tapas-after.jpg",
+          "alt": "Mamas & Tapas storefront after the storefront fixes",
+          "caption": "Mamas & Tapas — After"
+        },
+        {
+          "src": "whats-new/2026-12-20-shop-notes-dec18-bloemenweelde-before.jpg",
+          "guard": { "target": [0, 0.07, 0.7, 0.49] },
+          "alt": "Bloemenweelde storefront before the storefront fixes",
+          "caption": "Bloemenweelde — Before"
+        },
+        {
+          "src": "whats-new/2026-12-20-shop-notes-dec18-bloemenweelde-after.jpg",
+          "alt": "Bloemenweelde storefront after the storefront fixes",
+          "caption": "Bloemenweelde — After"
+        },
+        {
+          "src": "whats-new/2026-12-20-pr-storefronts-butcher-deli.jpg",
+          "alt": "Updated Dutch butcher and deli storefront templates",
+          "caption": "Butcher & Deli templates",
+          "guard": { "kind": "grid", "reason": "Template showcase of reworked Dutch butcher and deli shopfronts" }
+        },
+        {
+          "src": "whats-new/2026-12-20-pr-storefronts-wine-books.jpg",
+          "alt": "Updated Dutch wine shop, Grapedistrict and bookshop storefront templates",
+          "caption": "Wine Shop, Grapedistrict & Bookshop templates",
+          "guard": { "kind": "grid", "reason": "Template showcase of reworked Dutch wine shop, Grapedistrict and bookshop shopfronts" }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Smoother ferry-to-bike landing",
+      "text": "Disembarking an IJ ferry now glides the camera smoothly back behind your bike, carries gentle roll-off momentum onto the quay, fades the HUD back in cleanly and prevents accidental instant re-boarding.",
+      "where": [4.9006, 52.3806],
+      "images": [
+        {
+          "src": "whats-new/2026-12-20-ferry-to-bike-desktop.jpg",
+          "alt": "Three-step sequence showing the smooth camera and bike handover rolling off an IJ ferry",
+          "caption": "Ferry-to-bike landing handover",
+          "guard": { "kind": "single", "reason": "Three-frame sequence of the ferry disembark handover rather than a before/after pair" }
+        }
+      ]
+    },
+    {
       "date": "2026-12-20",
       "title": "De Bogen's arch shops have their rooms back",
-      "text": "The shops in the arches of the railway viaduct at De Bogen showed only dark glass after they were fitted into their arches. Each one now has its room behind the glass again, furnished for what it sells, with its name still on the glass above.",
+      "text": "The shops in the railway arches at De Bogen showed only dark glass after they were fitted into their arches. Each one now has its room behind the glass again, furnished for what it sells, with its name still on the glass above.",
       "where": [4.887223, 52.383691],
       "images": [
         {"src": "whats-new/2026-12-20/de-bogen-rooms-before.jpg",
@@ -19,7 +580,7 @@
       "where": [4.888599, 52.381791],
       "images": [
         {"src": "whats-new/2026-12-20/see-through-bay-before.jpg",
-        "guard": { "target": [0.42, 0.34, 0.11, 0.21] }, "alt": "Haarlemmerdijk: between Kinki and Sleutelkoning a shop window shows the next street through the building", "caption": "Before"},
+        "guard": { "after": "whats-new/2026-12-20/see-through-bay-salon.jpg", "target": [0.42, 0.34, 0.11, 0.21] }, "alt": "Haarlemmerdijk: between Kinki and Sleutelkoning a shop window shows the next street through the building", "caption": "Before"},
         {"src": "whats-new/2026-12-20/see-through-bay-salon.jpg", "alt": "Haarlemmerdijk: the same window now shows Kinki's salon chairs and mirrors", "caption": "After"}
       ]
     },

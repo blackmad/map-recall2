@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "id": "zuidelijk-ventilatiegebouw-ij-tunnel",
+  "pand": "0363100012101157",
+  "brief": "scripts/landmarks/zuidelijk-ventilatiegebouw-ij-tunnel-brief.md",
+  "signature": [
+    "nw-flaring-twin-concrete-tower",
+    "se-flaring-twin-concrete-tower",
+    "white-clad-service-box-red-stripe",
+    "north-porthole-row-and-service-door",
+    "south-porthole-row-and-mezzanine-balcony"
+  ],
+  "walls": [
+    {
+      "tag": "w01-352",
+      "bearing": 352,
+      "lengthM": 12.5,
+      "centre": [4.9115815, 52.3773335],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-17_09-10-34_01486",
+      "capturedAt": "2025-06-17",
+      "checked": true,
+      "note": "North facade facing Piet Heinkade: cantilevered white horizontal-panelled service box with 4 cut-in circular portholes (2nd with vertical louver bars), tall double-leaf white metal service door under 2nd porthole, continuous red horizontal stripe near top, upper-NW 2-bay recessed ribbon window crossing the red stripe, recessed dark brown brick plinth with diamond-grille window, glazed entrance door and intercom plaques, flanked by the flaring NW twin-shaft concrete ventilation tower.",
+      "items": [
+        {
+          "id": "nw-flaring-twin-concrete-tower",
+          "kind": "tower",
+          "where": "NW corner of footprint, y 0.0-27.75 m",
+          "approxSizeM": [3.6, 27.75],
+          "plan": "modelled",
+          "how": "twin rounded-corner brutalist concrete shafts separated by a deep vertical central cleft with 6 recessed horizontal formwork joints, outward-flaring upper funnel crown (y 15.8-27.75 m), and recessed dark exhaust louver deck",
+          "seenIn": "recording_2025-06-17_09-10-34_01486 (2025-06-17) and TMX7316010203-001982_pano_0000_000020 (2021-01-26)"
+        },
+        {
+          "id": "white-clad-service-box-red-stripe",
+          "kind": "other",
+          "where": "central service box spanning all 4 faces, y 8.40-18.30 m",
+          "approxSizeM": [12.45, 9.9],
+          "plan": "modelled",
+          "how": "cantilevered white metal-clad box with horizontal cladding seam ribs, continuous proud red horizontal accent stripe at y 15.84-16.08 m, flat bitumen roof behind parapet coping, roof access hatch and NE CCTV camera mast",
+          "seenIn": "recording_2025-06-17_09-10-34_01486 (2025-06-17) and recording_2025-06-16_08-26-12_00287 (2025-06-16)"
+        },
+        {
+          "id": "north-porthole-row-and-service-door",
+          "kind": "window-shape",
+          "where": "north white box mid-level y 12.45 m and lower-left-center y 8.46-11.68 m",
+          "approxSizeM": [10.4, 4.4],
+          "plan": "modelled",
+          "how": "4 true cut-in 24-segment circular portholes (diameter 1.04 m) with 0.24 m deep cylindrical reveals, stepped gasket bezels, recessed glass (2nd porthole with vertical louver bars), above recessed double-leaf white service door",
+          "seenIn": "recording_2025-06-17_09-10-34_01486 (2025-06-17)"
+        },
+        {
+          "id": "north-upper-corner-ribbon-window",
+          "kind": "window-shape",
+          "where": "north white box upper-NW corner crossing red stripe, y 15.18-17.18 m",
+          "approxSizeM": [4.4, 2.0],
+          "plan": "modelled",
+          "how": "recessed 2-bay ribbon window above red stripe (with vertical mullion and horizontal transoms) plus narrow 2-pane strip below red stripe on right bay",
+          "seenIn": "recording_2025-06-17_09-10-34_01486 (2025-06-17)"
+        },
+        {
+          "id": "north-brick-plinth-entrance",
+          "kind": "other",
+          "where": "north recessed brick plinth, y 5.20-8.40 m",
+          "approxSizeM": [12.0, 3.2],
+          "plan": "modelled",
+          "how": "recessed dark reddish-brown brick plinth with cut-in diamond-grille window, glazed white-framed entrance door, intercom plaques and covered NE corner alcove",
+          "seenIn": "recording_2025-06-17_09-10-34_01486 (2025-06-17)"
+        }
+      ]
+    },
+    {
+      "tag": "w02-171",
+      "bearing": 171,
+      "lengthM": 10.5,
+      "centre": [4.911548, 52.3772105],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-001982_pano_0000_000020",
+      "capturedAt": "2021-01-26",
+      "checked": true,
+      "note": "South facade facing Oosterdoksdoorgang (clearly visible from SW water panorama TMX7316010203-001982_pano_0000_000020): 4 cut-in circular portholes, upper-SW 2-bay recessed ribbon window crossing the red stripe, full-width wraparound concrete balcony at y=5.73 m with teal-green steel railing, recessed 6-bay glazed mezzanine behind balcony, and 3 slatted ventilation louver grilles in lower brick plinth.",
+      "items": [
+        {
+          "id": "south-porthole-row-and-mezzanine-balcony",
+          "kind": "window-shape",
+          "where": "south facade full height, y 0.0-18.30 m",
+          "approxSizeM": [10.45, 18.3],
+          "plan": "modelled",
+          "how": "4 cut-in circular portholes, upper-SW 2-bay recessed ribbon window crossing the red stripe, wraparound concrete balcony deck with teal-green guardrail, recessed 6-bay glazed mezzanine curtain wall, and 3 slatted metal louver grilles in lower dark brick plinth",
+          "seenIn": "TMX7316010203-001982_pano_0000_000020 (2021-01-26)"
+        }
+      ]
+    },
+    {
+      "tag": "w03-262",
+      "bearing": 262,
+      "lengthM": 5.9,
+      "centre": [4.9114655, 52.377229],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-001982_pano_0000_000021",
+      "capturedAt": "2021-01-26",
+      "checked": true,
+      "note": "West facade facing Oosterdoksdoorgang quay: single cut-in circular porthole at mid-height, wide 2-bay upper recessed ribbon window crossing the red stripe, wraparound concrete balcony with teal-green steel railing, recessed 4-bay glazed mezzanine, lower dark brick quay base, and NW twin concrete tower with vertical white cleft panel.",
+      "items": [
+        {
+          "id": "west-porthole-ribbon-and-balcony",
+          "kind": "window-shape",
+          "where": "west service box facade, y 0.0-18.30 m",
+          "approxSizeM": [5.85, 18.3],
+          "plan": "modelled",
+          "how": "1 cut-in circular porthole, wide 2-bay upper recessed ribbon window crossing the red stripe, wraparound concrete balcony with teal-green railing, recessed 4-bay glazed mezzanine and dark brick quay base",
+          "seenIn": "TMX7316010203-001982_pano_0000_000021 (2021-01-26) and TMX7316010203-001982_pano_0000_000020 (2021-01-26)"
+        },
+        {
+          "id": "nw-tower-west-cleft-panel",
+          "kind": "other",
+          "where": "west vertical cleft between twin NW concrete shafts, y 13.8-17.5 m",
+          "approxSizeM": [0.7, 3.7],
+          "plan": "modelled",
+          "how": "deep vertical shadow cleft between twin NW shafts with recessed vertical white metal panel at mid-height",
+          "seenIn": "TMX7316010203-001982_pano_0000_000020 (2021-01-26)"
+        }
+      ]
+    },
+    {
+      "tag": "w04-82",
+      "bearing": 82,
+      "lengthM": 4.6,
+      "centre": [4.911677, 52.3773215],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-16_08-26-12_00287",
+      "capturedAt": "2025-06-16",
+      "checked": true,
+      "note": "East facade facing Piet Heinkade: single centered cut-in circular porthole in white-clad box with horizontal seams and continuous red stripe, overhanging recessed dark brick plinth with covered NE corner alcove and window, flanked by the dramatic flaring SE twin-shaft concrete ventilation tower.",
+      "items": [
+        {
+          "id": "se-flaring-twin-concrete-tower",
+          "kind": "tower",
+          "where": "SE corner of footprint, y 0.0-27.75 m",
+          "approxSizeM": [3.65, 27.75],
+          "plan": "modelled",
+          "how": "twin rounded-corner brutalist concrete shafts separated by a deep vertical central cleft with 6 recessed horizontal formwork joints, outward-flaring upper funnel crown (y 15.8-27.75 m), and recessed dark exhaust louver deck",
+          "seenIn": "recording_2025-06-16_08-26-12_00287 (2025-06-16)"
+        },
+        {
+          "id": "east-porthole-and-corner-alcove",
+          "kind": "window-shape",
+          "where": "east service box facade, y 5.20-18.30 m",
+          "approxSizeM": [4.62, 13.1],
+          "plan": "modelled",
+          "how": "1 centered cut-in circular porthole, horizontal cladding seams and continuous red stripe above recessed dark brick plinth and covered NE corner pedestrian alcove with recessed window",
+          "seenIn": "recording_2025-06-16_08-26-12_00287 (2025-06-16)"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "Nederlandse Wikipedia — Zuidelijk ventilatiegebouw IJ-tunnel",
+      "url": "https://nl.wikipedia.org/wiki/Zuidelijk_ventilatiegebouw_IJ-tunnel",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "name": "PDOK BAG pand 0363100012101157",
+      "url": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012101157/",
+      "licence": "CC0"
+    },
+    {
+      "name": "3DBAG LoD2.2 NL.IMBAG.Pand.0363100012101157",
+      "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012101157",
+      "licence": "CC BY 4.0"
+    }
+  ]
+}

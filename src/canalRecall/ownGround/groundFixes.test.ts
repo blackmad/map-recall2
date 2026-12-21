@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { floatBoundGrid, gridHeight, reliefGrid } from './drape.js';
 import { GROUND_TRIALS, TRIAL_DEFAULTS_ON, groundFixFlags, groundFixOptions, groundTrialFlags, groundTrialOptions, trialOn } from './groundFixes.js';
 import { parallelRuns, tunnelRuns, type CutWay } from './tunnels.js';
+import { modelBaseOf, modelRise } from './modelBases.js';
 
 const slope = (x: number, y: number) => 0.01 * x - 0.02 * y;
 const ditch = (x: number, y: number) => slope(x, y) - (Math.abs(x - 12.5) < 1.5 ? 0.6 : 0);
@@ -66,4 +67,22 @@ test('parallelRuns: tunnel ways side by side are one slot', () => {
   assert.equal(groups.length, 3 - 1);
   const g = groups.find(x => x.run.ways[0].id === 1)!;
   assert.deepEqual(g.others.map(r => r.ways[0].id), [2]);
+});
+
+test('modelBases: anchor-offset rows, east-west rows and flat lifts resolve cleanly', () => {
+  assert.ok(modelBaseOf('vdmey-hoofdweg-noord'), 'original Hoofdweg regression kept');
+  // Anchor-offset row: anchor sits 58 m from wall centroid (28, -50), so anchor lift is negative while walls rise +0.9 m.
+  const rood = modelBaseOf('roodenburgh-surinamestraat');
+  assert.ok(rood, 'roodenburgh-surinamestraat staged');
+  assert.ok(modelRise(rood, 28, -50) > 0.7, `expected positive wall rise, got ${modelRise(rood, 28, -50)}`);
+  // East-west multi-pand rows qualify for street slope via max(lengthMetres, widthMetres).
+  for (const id of ['nieuwe-herengracht-181-235', 'herengracht-411-435', 'kinkerstraat-49-63']) {
+    const m = modelBaseOf(id);
+    assert.ok(m && Math.hypot(m.gx, m.gy) > 0.005, `${id} sloped: ${JSON.stringify(m)}`);
+  }
+  // Flat lifts (continuous z / flat-vs-sloped preference) stay unsheared.
+  for (const id of ['epen-hobbemakade', 'de-duif', 'stuyt-hilligaert-noord']) {
+    const m = modelBaseOf(id);
+    assert.ok(m && m.lift > 0 && m.gx === 0 && m.gy === 0, `${id} flat lift: ${JSON.stringify(m)}`);
+  }
 });

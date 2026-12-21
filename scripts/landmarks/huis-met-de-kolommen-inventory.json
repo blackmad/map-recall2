@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "id": "huis-met-de-kolommen",
+  "pand": "0363100012179338",
+  "brief": "scripts/landmarks/huis-met-de-kolommen-brief.md",
+  "signature": [
+    "twin-tuscan-columns",
+    "balustraded-stone-balcony",
+    "arched-entrance-portal",
+    "bel-etage-stone-surround",
+    "modillion-cornice",
+    "rusticated-sandstone-plinth",
+    "arched-roof-dormers",
+    "sidewalk-bollards-chains"
+  ],
+  "walls": [
+    {
+      "tag": "w01-12",
+      "bearing": 12,
+      "lengthM": 14.9,
+      "centre": [4.893431, 52.364888],
+      "evidence": "photo",
+      "panoId": "b_20241203_0939_Track01_Sphere_00955",
+      "capturedAt": "2024-12-03",
+      "checked": true,
+      "items": [
+        {
+          "id": "twin-tuscan-columns",
+          "kind": "colonnade",
+          "where": "central bay 3 ground floor, flanking the entrance portal",
+          "approxSizeM": [3.6, 4.25],
+          "seenIn": "b_20241203_0939_Track01_Sphere_00955",
+          "plan": "modelled",
+          "note": "Two monumental white marble/sandstone Tuscan columns on square plinths and moulded Attic bases with tapered shafts and echinus/abacus capitals supporting the central balcony"
+        },
+        {
+          "id": "balustraded-stone-balcony",
+          "kind": "balcony-ironwork",
+          "where": "central bay 3 at bel-etage floor level (y = 4.26..5.66 m)",
+          "approxSizeM": [3.6, 1.4],
+          "seenIn": "b_20241203_0939_Track01_Sphere_00955",
+          "plan": "modelled",
+          "note": "Projecting stone entablature slab over the twin columns crowned by a classical stone balustrade with corner dies, bottom rail, turned balusters and moulded coping handrail"
+        },
+        {
+          "id": "arched-entrance-portal",
+          "kind": "window-shape",
+          "where": "central bay 3 ground floor behind the twin columns",
+          "approxSizeM": [2.5, 3.95],
+          "seenIn": "b_20241203_0939_Track01_Sphere_00955",
+          "plan": "modelled",
+          "note": "Deep recessed semicircular-arched sandstone entrance portal with keystone, dark panelled double doors, glazed fanlight and warm spherical hanging lantern"
+        },
+        {
+          "id": "bel-etage-stone-surround",
+          "kind": "relief",
+          "where": "central bay 3 bel-etage balcony door (y = 5.66..9.60 m)",
+          "approxSizeM": [2.5, 4.0],
+          "seenIn": "b_20241203_0939_Track01_Sphere_00955",
+          "plan": "modelled",
+          "note": "Carved sandstone frame around the central bel-etage balcony door with fluted pilasters, scrolled consoles and projecting moulded cornice hood"
+        },
+        {
+          "id": "rusticated-sandstone-plinth",
+          "kind": "other",
+          "where": "full width of front ground floor (y = 0..4.35 m)",
+          "approxSizeM": [14.9, 4.35],
+          "seenIn": "b_20241203_0939_Track01_Sphere_00955",
+          "plan": "modelled",
+          "note": "Pale grey rusticated ashlar sandstone ground floor with horizontal coursing, moulded belt course, 4 recessed rectangular windows with splayed voussoirs and 4 low segmental-arched souterrain windows with dark iron grates"
+        },
+        {
+          "id": "modillion-cornice",
+          "kind": "other",
+          "where": "full width of front eaves (y = 17.55..18.70 m)",
+          "approxSizeM": [14.9, 1.25],
+          "seenIn": "b_20241203_0939_Track01_Sphere_00955",
+          "plan": "modelled",
+          "note": "Monumental projecting white classical cornice with architrave band, frieze with 22 modillion console brackets and deep overhanging crown"
+        },
+        {
+          "id": "wrought-iron-window-guards",
+          "kind": "balcony-ironwork",
+          "where": "lower sills of bel-etage (bays 1,2,4,5), 3rd storey (all 5 bays) and 4th storey",
+          "approxSizeM": [14.9, 0.65],
+          "seenIn": "TMX7316010203-002537_pano_0002_000765",
+          "plan": "modelled",
+          "note": "Low wrought-iron window guard railings across the lower sill of the bel-etage (bays 1,2,4,5) and 3rd-storey (all 5 bays) windows, plus thin horizontal sill bars on the 4th storey"
+        },
+        {
+          "id": "sidewalk-bollards-chains",
+          "kind": "balcony-ironwork",
+          "where": "sidewalk edge in front of bays 1-2 and 4-5",
+          "approxSizeM": [14.9, 0.9],
+          "seenIn": "b_20241203_0939_Track01_Sphere_00955",
+          "plan": "modelled",
+          "note": "Six cylindrical sandstone sidewalk bollards with domed caps linked by draped iron chains flanking the entrance"
+        },
+        {
+          "id": "arched-roof-dormers",
+          "kind": "window-shape",
+          "where": "front slate roof slope above cornice (bays 1-2, 3, 4-5)",
+          "approxSizeM": [10.0, 2.0],
+          "seenIn": "TMX7316010203-002925_pano_0002_000260",
+          "plan": "modelled",
+          "note": "Three classical semicircular-pediment dormers (larger central dormer plus two flanking symmetric dormers) on the front slate hipped roof, flanked by two tall brick chimneys at the party walls"
+        },
+        {
+          "id": "facade-flagpole",
+          "kind": "other",
+          "where": "central bay 3 above bel-etage stone cornice hood",
+          "approxSizeM": [0.2, 6.8],
+          "seenIn": "b_20241203_0939_Track01_Sphere_00955",
+          "plan": "modelled",
+          "note": "Slender angled white mayoral flagpole mounted above the central bel-etage stone cornice hood"
+        }
+      ]
+    },
+    {
+      "tag": "w02-192",
+      "bearing": 192,
+      "lengthM": 11,
+      "centre": [4.893358, 52.364683],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "rear-garden-facade-windows",
+          "kind": "window-shape",
+          "where": "full 11 m width of rear garden facade across 4 storeys",
+          "approxSizeM": [11.0, 17.5],
+          "seenIn": "inferred (private garden courtyard, no street panorama)",
+          "plan": "modelled",
+          "note": "Inferred 4-bay rear garden elevation matching the front's storey heights, with recessed ground-floor garden doors/windows and 3 upper storeys of diminishing recessed cross-bar windows"
+        }
+      ]
+    },
+    {
+      "tag": "w03-282",
+      "bearing": 282,
+      "lengthM": 7.5,
+      "centre": [4.8934255, 52.36464],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "east-garden-wing-windows",
+          "kind": "window-shape",
+          "where": "inward-facing courtyard wall of 1-storey east garden wing",
+          "approxSizeM": [7.4, 4.3],
+          "seenIn": "inferred (private garden courtyard, no street panorama)",
+          "plan": "modelled",
+          "note": "Inferred 1-storey east rear garden wing (3DBAG ~4.3 m) with 3 cut-in recessed courtyard windows and stone coping"
+        }
+      ]
+    },
+    {
+      "tag": "w04-103",
+      "bearing": 103,
+      "lengthM": 7.3,
+      "centre": [4.8932675, 52.364661],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "west-garden-wing-windows",
+          "kind": "window-shape",
+          "where": "inward-facing courtyard wall of 1-storey west garden wing",
+          "approxSizeM": [7.3, 4.3],
+          "seenIn": "inferred (private garden courtyard, no street panorama)",
+          "plan": "modelled",
+          "note": "Inferred 1-storey west rear garden wing (3DBAG ~4.3 m) with 3 cut-in recessed courtyard windows and stone coping"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas (b_20241203_0939_Track01_Sphere_00955, TMX7316010203-002537_pano_0002_000765, TMX7316010203-002925_pano_0002_000260, recording_2025-06-19_03-28-47_01796)",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "BAG pand 0363100012179338",
+      "url": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012179338/",
+      "licence": "CC0"
+    },
+    {
+      "name": "3DBAG LoD2.2 NL.IMBAG.Pand.0363100012179338",
+      "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012179338",
+      "licence": "CC BY 4.0"
+    }
+  ]
+}
