@@ -298937,8 +298937,8 @@
     "facingOffsetDegrees": 0,
     "heightMetres": 20,
     "galleryView": {
-      "theta": 3.45,
-      "phi": 1.24
+      "theta": 3.46,
+      "phi": 1.32
     },
     "bagYear": 1912,
     "partyWallBearings": [],
@@ -298955,7 +298955,9 @@
       "dark": "#2f3338",
       "slate": "#4e545c",
       "copper": "#6b7a78",
-      "bronze": "#6e513b"
+      "bronze": "#6e513b",
+      "blue": "#282b30",
+      "pink": "#ecebe4"
     },
     "attribution": {
       "title": "Hugo de Vries-laboratorium, Plantage Middenlaan 2a, Amsterdam",

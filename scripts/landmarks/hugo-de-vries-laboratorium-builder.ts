@@ -146,6 +146,75 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
     );
   };
 
+  /** Add a solid triangular prism extruded along wall normal o0..o1 (for pediments & sloped consoles). */
+  const wallTriPrism = (
+    w: WallFrame,
+    a: [number, number],
+    bPt: [number, number],
+    cPt: [number, number],
+    o0: number,
+    o1: number,
+    mat: C,
+  ) => {
+    const fA = toWorld(w, a[0], a[1], o1);
+    const fB = toWorld(w, bPt[0], bPt[1], o1);
+    const fC = toWorld(w, cPt[0], cPt[1], o1);
+    const bA = toWorld(w, a[0], a[1], o0);
+    const bB = toWorld(w, bPt[0], bPt[1], o0);
+    const bC = toWorld(w, cPt[0], cPt[1], o0);
+    addTris(
+      [
+        [fA, fB, fC],
+        [bA, bC, bB],
+      ],
+      mat,
+    );
+    addQuads(
+      [
+        [bA, bB, fB, fA],
+        [bB, bC, fC, fB],
+        [bC, bA, fA, fC],
+      ],
+      mat,
+    );
+  };
+
+  /** Add a sloped bar along wall-local (t, y) with thickness th, extruded o0..o1. */
+  const wallSlopedBar = (
+    w: WallFrame,
+    tA: number,
+    yA: number,
+    tB: number,
+    yB: number,
+    th: number,
+    o0: number,
+    o1: number,
+    mat: C,
+  ) => {
+    const dt = tB - tA;
+    const dy = yB - yA;
+    const len = Math.hypot(dt, dy) || 1;
+    const nt = (-dy / len) * (th / 2);
+    const ny = (dt / len) * (th / 2);
+    const p0: [number, number] = [tA - nt, yA - ny];
+    const p1: [number, number] = [tB - nt, yB - ny];
+    const p2: [number, number] = [tB + nt, yB + ny];
+    const p3: [number, number] = [tA + nt, yA + ny];
+    const f = (pt: [number, number]) => toWorld(w, pt[0], pt[1], o1);
+    const bk = (pt: [number, number]) => toWorld(w, pt[0], pt[1], o0);
+    addQuads(
+      [
+        [f(p0), f(p1), f(p2), f(p3)],
+        [bk(p1), bk(p0), bk(p3), bk(p2)],
+        [bk(p0), bk(p1), f(p1), f(p0)],
+        [bk(p1), bk(p2), f(p2), f(p1)],
+        [bk(p2), bk(p3), f(p3), f(p2)],
+        [bk(p3), bk(p0), f(p0), f(p3)],
+      ],
+      mat,
+    );
+  };
+
   const uvBox = (
     u0: number,
     u1: number,
@@ -174,7 +243,7 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
   /** Closed flat roof slab: top face in roof material, sides + bottom in greyBrick (0 holes, 0 inverted roof). */
   const flatRoofCap = (u0: number, u1: number, y: number, v0: number, v1: number, c: C) => {
     const p = (u: number, yy: number, v: number) => uvToWorld(u, yy, v);
-    const y0 = y - 0.35;
+    const y0 = y - 0.25;
     addQuads([[p(u0, y, v1), p(u1, y, v1), p(u1, y, v0), p(u0, y, v0)]], c);
     addQuads(
       [
@@ -196,11 +265,6 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
     add(g, c);
   };
 
-  /**
-   * Emit a holedWall in wall-local coordinates.
-   * For long walls (len > 9 m), pass splitTs (safe t values between openings) to emit
-   * adjacent sub-walls so no single open boundary loop exceeds the 30 m audit threshold.
-   */
   const emitHoledWall = (
     w: WallFrame,
     y0: number,
@@ -219,10 +283,8 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
       const subOps = openings
         .filter(op => op.t1 > tA + 1e-4 && op.t0 < tB - 1e-4)
         .map(op => ({...op, t0: op.t0 - tA, t1: op.t1 - tA}));
-      // Also split horizontally at a safe y-cut when perimeter 2*(len + H) > 26 m so no open boundary loop > 30 m
       const yBands: [number, number][] = [];
       if (2 * (sw.len + (y1 - y0)) > 26 && y1 - y0 > 8.0) {
-        // Find a safe y cut not intersecting any opening (prefer ~5.2 m)
         const candidates = [5.2, 5.5, 4.9, 6.0, 4.6, 5.8, 10.1];
         const yCut = candidates.find(yc => yc > y0 + 2.0 && yc < y1 - 2.0 && !subOps.some(op => op.y0 < yc && op.y1 > yc));
         if (yCut !== undefined) {
@@ -285,7 +347,7 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
     const iy1 = y1 - fT;
     const cols = opts.cols ?? 2;
     const rows = opts.rows ?? 2;
-    const mW = 0.042;
+    const mW = 0.040;
 
     if (cols > 1) {
       for (let c = 1; c < cols; c++) {
@@ -300,7 +362,7 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
           const seg0 = c === 0 ? iw0 : iw0 + ((iw1 - iw0) * c) / cols + mW / 2 + 0.002;
           const seg1 = c === cols - 1 ? iw1 : iw0 + ((iw1 - iw0) * (c + 1)) / cols - mW / 2 - 0.002;
           if (seg1 - seg0 > 0.02) {
-            wallBox(w, seg0, seg1, ym - 0.026, ym + 0.026, oBack, oBarFront, mullionMat);
+            wallBox(w, seg0, seg1, ym - 0.025, ym + 0.025, oBack, oBarFront, mullionMat);
           }
         }
       }
@@ -309,9 +371,8 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
 
   /** Add Amsterdam School dentil brick frieze proud of baseO by >= 0.06 m (zero z-fight). */
   const addDentilFrieze = (w: WallFrame, t0: number, t1: number, y0: number, y1: number, baseO = 0) => {
-    const pitch = 0.64;
+    const pitch = 0.68;
     if (baseO === 0) {
-      // Backing darker frieze band on brick walls (0.06 m proud of wall)
       wallBox(w, t0, t1, y0, y1, 0.06, 0.11, 'greyBrick');
     }
     const toothO0 = baseO === 0 ? 0.11 : baseO;
@@ -320,7 +381,7 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
       const ry0 = y0 + 0.18 + row * 0.44;
       const ry1 = ry0 + 0.18;
       if (ry1 > y1 - 0.08) break;
-      const offset = row === 0 ? 0.12 : 0.34;
+      const offset = row === 0 ? 0.12 : 0.42;
       for (let t = t0 + offset; t + 0.14 < t1 - 0.08; t += pitch) {
         wallBox(w, t, t + 0.14, ry0, ry1, toothO0, toothO1, baseO === 0 ? 'brick' : 'greyBrick');
       }
@@ -364,15 +425,12 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
     const sy0 = opts.spandrelY0 ?? 4.75;
     const sy1 = opts.spandrelY1 ?? 6.25;
 
-    // Stone sill at bottom of bay (proud of wall, never coplanar with reveal)
     wallBox(w, t0 - 0.08, t1 + 0.08, 1.00, 1.14, 0.02, 0.13, 'stone');
-    // Continuous central limestone mullion
     wallBox(w, tCenter - 0.08, tCenter + 0.08, 1.15, 9.85, -depth + 0.06, 0.06, 'stone');
 
     if (opts.continuous) {
       const tiers = [1.15, 2.55, 4.45, 6.05, 7.65, 9.85];
       for (let i = 1; i < tiers.length - 1; i++) {
-        // Split transoms left & right of central mullion to eliminate coplanar overlap
         wallBox(w, t0 - 0.04, tCenter - 0.085, tiers[i] - 0.065, tiers[i] + 0.065, -depth + 0.06, 0.08, 'stone');
         wallBox(w, tCenter + 0.085, t1 + 0.04, tiers[i] - 0.065, tiers[i] + 0.065, -depth + 0.06, 0.08, 'stone');
       }
@@ -389,7 +447,6 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
         });
       }
     } else {
-      // Ground floor transom split around central mullion
       wallBox(w, t0 - 0.04, tCenter - 0.085, 2.48, 2.62, -depth + 0.06, 0.08, 'stone');
       wallBox(w, tCenter + 0.085, t1 + 0.04, 2.48, 2.62, -depth + 0.06, 0.08, 'stone');
       addWindowFrame(w, t0 + 0.02, tCenter - 0.09, 1.16, 2.47, depth, {cols: 2, rows: 2, fT: 0.055});
@@ -397,7 +454,6 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
       addWindowFrame(w, t0 + 0.02, tCenter - 0.09, 2.63, sy0 - 0.02, depth, {cols: 2, rows: 2, fT: 0.055});
       addWindowFrame(w, tCenter + 0.09, t1 - 0.02, 2.63, sy0 - 0.02, depth, {cols: 2, rows: 2, fT: 0.055});
 
-      // Spandrel stone bands (split around mullion, proud of wall) + slotted darker brick panels
       wallBox(w, t0 - 0.04, tCenter - 0.085, sy0 + 0.01, sy0 + 0.13, 0.02, 0.11, 'stone');
       wallBox(w, tCenter + 0.085, t1 + 0.04, sy0 + 0.01, sy0 + 0.13, 0.02, 0.11, 'stone');
       wallBox(w, t0 - 0.04, tCenter - 0.085, sy1 - 0.13, sy1 - 0.01, 0.02, 0.11, 'stone');
@@ -405,7 +461,6 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
       wallBox(w, t0 + 0.04, tCenter - 0.09, sy0 + 0.14, sy1 - 0.14, 0.06, 0.12, 'greyBrick');
       wallBox(w, tCenter + 0.09, t1 - 0.04, sy0 + 0.14, sy1 - 0.14, 0.06, 0.12, 'greyBrick');
 
-      // First floor transom split around central mullion
       wallBox(w, t0 - 0.04, tCenter - 0.085, 7.68, 7.82, -depth + 0.06, 0.08, 'stone');
       wallBox(w, tCenter + 0.085, t1 + 0.04, 7.68, 7.82, -depth + 0.06, 0.08, 'stone');
       addWindowFrame(w, t0 + 0.02, tCenter - 0.09, sy1 + 0.02, 7.67, depth, {cols: 2, rows: 2, fT: 0.055});
@@ -414,7 +469,6 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
       addWindowFrame(w, tCenter + 0.09, t1 - 0.02, 7.83, 9.83, depth, {cols: 2, rows: 2, fT: 0.055});
     }
 
-    // Segmental brick arch brow & 3 limestone springer/keystone blocks above y = 9.85 m
     wallBox(w, t0 - 0.06, t0 + 0.24, 9.85, 10.16, 0.06, 0.13, 'stone');
     wallBox(w, tCenter - 0.12, tCenter + 0.12, 9.85, 10.22, 0.06, 0.13, 'stone');
     wallBox(w, t1 - 0.24, t1 + 0.06, 9.85, 10.16, 0.06, 0.13, 'stone');
@@ -422,7 +476,15 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
     wallBox(w, tCenter + 0.13, t1 - 0.25, 9.88, 10.20, 0.06, 0.11, 'greyBrick');
   };
 
-  /** Build one of the two symmetrical 5-bay pale-stucco & dark-brick-framed wings. */
+  /**
+   * Build one of the two symmetrical 5-bay pale-stucco & dark-brick-framed wings (w01-345, w02-346):
+   * - Ground windows: 2x4 (1+3) white sash grid (y=0.55..3.52 m)
+   * - Bay 3 doorway: dark double doors (y=0.15..2.45 m) in crisp white outer frame + integrated
+   *   white-mullioned 2-pane glazed overdoor transom (y=2.45..3.38 m) under aligned pedimented brick lintel
+   * - Upper windows: 2x3 (1+2) white sash grid (y=6.20..9.00 m)
+   * - Crimson spandrels (odd bays 1, 3, 5): 4-column crimson tile / charcoal mullion grid framed
+   *   left and right by crisp white vertical jamb strips linking ground lintel to upper sill.
+   */
   const buildStuccoFiveBayWall = (w: WallFrame, H: number) => {
     const borderW = 1.65;
     const innerW = w.len - 2 * borderW;
@@ -438,28 +500,24 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
       const t0 = tc - winW / 2;
       const t1 = tc + winW / 2;
       if (i === 2) {
-        ops.push({t0, t1, y0: 0.20, y1: 3.15, depth: 0.34, backMat: 'dark', revealMat: 'concrete'});
-        ops.push({t0, t1, y0: 3.25, y1: 4.15, depth: 0.22, backMat: 'glass', revealMat: 'concrete'});
+        // Integrated door + 2-pane glazed transom under aligned lintel (y=0.15..3.48 m)
+        ops.push({t0, t1, y0: 0.15, y1: 2.48, depth: 0.34, backMat: 'dark', revealMat: 'pink'});
+        ops.push({t0, t1, y0: 2.54, y1: 3.48, depth: 0.22, backMat: 'glass', revealMat: 'pink'});
       } else {
-        ops.push({t0, t1, y0: 0.55, y1: 4.15, depth, backMat: 'glass', revealMat: 'concrete'});
+        ops.push({t0, t1, y0: 0.55, y1: 3.52, depth, backMat: 'glass', revealMat: 'concrete'});
       }
-      ops.push({t0, t1, y0: 6.55, y1: 9.05, depth, backMat: 'glass', revealMat: 'concrete'});
+      ops.push({t0, t1, y0: 6.20, y1: 9.00, depth, backMat: 'glass', revealMat: 'concrete'});
     }
 
-    // Split wall into 3 clean sections between bays so max open boundary loop < 20 m
     const split1 = (bayCenters[1] + bayCenters[2]) / 2;
     const split2 = (bayCenters[3] + bayCenters[4]) / 2;
     emitHoledWall(w, 0, H, ops, 'concrete', 'concrete', 'glass', [split1, split2]);
 
-    // Stone plinth at base (0.06 m proud)
     wallBox(w, 0, w.len, 0.0, 0.45, 0.06, 0.12, 'stone');
-
-    // Wide dark-brick framing piers left & right + deep brick attic frieze (0.06..0.13 m proud)
     wallBox(w, 0, borderW - 0.12, 0.46, 9.24, 0.06, 0.13, 'brick');
     wallBox(w, w.len - borderW + 0.12, w.len, 0.46, 9.24, 0.06, 0.13, 'brick');
     wallBox(w, 0, w.len, 9.25, H - 0.18, 0.06, 0.13, 'brick');
     addDentilFrieze(w, 0.25, w.len - 0.25, 9.55, H - 0.35, 0.13);
-    // Stone coping along top
     wallBox(w, -0.04, w.len + 0.04, H - 0.18, H + 0.04, -0.15, 0.17, 'stone');
 
     for (let i = 0; i < 5; i++) {
@@ -468,27 +526,45 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
       const t1 = tc + winW / 2;
 
       if (i === 2) {
-        addWindowFrame(w, t0, t1, 0.20, 3.15, 0.34, {cols: 2, rows: 1, frameMat: 'dark', fT: 0.07});
-        addWindowFrame(w, t0, t1, 3.25, 4.15, 0.22, {cols: 2, rows: 1, frameMat: 'frame', fT: 0.06});
+        // Crisp white outer door/transom surround + dark double door + 2-pane white-mullioned overdoor transom
+        wallBox(w, t0 - 0.08, t0, 0.15, 3.52, 0.02, 0.10, 'pink');
+        wallBox(w, t1, t1 + 0.08, 0.15, 3.52, 0.02, 0.10, 'pink');
+        wallBox(w, t0, t1, 2.46, 2.56, -0.22, 0.08, 'pink');
+        addWindowFrame(w, t0 + 0.02, t1 - 0.02, 0.16, 2.46, 0.34, {cols: 2, rows: 1, frameMat: 'dark', fT: 0.065});
+        addWindowFrame(w, t0 + 0.02, t1 - 0.02, 2.56, 3.48, 0.22, {cols: 2, rows: 1, frameMat: 'frame', fT: 0.06});
       } else {
         wallBox(w, t0 - 0.06, t1 + 0.06, 0.46, 0.54, 0.02, 0.12, 'stone');
-        addWindowFrame(w, t0, t1, 0.55, 4.15, depth, {cols: 2, rows: 2, frameMat: 'frame', fT: 0.065});
+        // Ground-floor 2x4 (1+3) white sash grid
+        addWindowFrame(w, t0, t1, 0.55, 3.52, depth, {cols: 2, rows: 4, frameMat: 'frame', fT: 0.07});
       }
 
-      // Pedimented triangular brick lintel over ground-floor opening
-      wallBox(w, t0 - 0.10, t1 + 0.10, 4.18, 4.38, 0.06, 0.13, 'brick');
-      wallBox(w, t0 + 0.18, t1 - 0.18, 4.39, 4.54, 0.06, 0.13, 'brick');
-      wallBox(w, tc - 0.30, tc + 0.30, 4.55, 4.66, 0.06, 0.13, 'brick');
+      // Aligned pedimented triangular brick lintel over all 5 ground-floor openings (y=3.55..4.02 m)
+      wallBox(w, t0 - 0.10, t1 + 0.10, 3.55, 3.74, 0.06, 0.13, 'brick');
+      wallTriPrism(w, [t0 - 0.10, 3.74], [t1 + 0.10, 3.74], [tc, 4.02], 0.06, 0.13, 'brick');
 
-      // Deep crimson-red glazed tile spandrel panels in odd bays (i = 0, 2, 4)
+      // Deep crimson glazed-tile 4-column spandrel panel in odd bays (i = 0, 2, 4) with pale jamb strips
       if (i % 2 === 0) {
-        wallBox(w, t0 + 0.02, tc - 0.035, 4.68, 6.44, 0.06, 0.11, 'red');
-        wallBox(w, tc + 0.035, t1 - 0.02, 4.68, 6.44, 0.06, 0.11, 'red');
-        wallBox(w, tc - 0.035, tc + 0.035, 4.68, 6.44, 0.06, 0.14, 'copper');
+        const py0 = 4.05;
+        const py1 = 6.08;
+        // Pale vertical jamb strips linking ground lintel to upper sill
+        wallBox(w, t0 - 0.06, t0 + 0.02, py0, py1, 0.06, 0.11, 'pink');
+        wallBox(w, t1 - 0.02, t1 + 0.06, py0, py1, 0.06, 0.11, 'pink');
+        // 4 vertical crimson tile columns separated by 3 slim charcoal ('blue'=#282b30) dividers
+        const innerSpan = (t1 - 0.02) - (t0 + 0.02);
+        const divW = 0.045;
+        const colW = (innerSpan - 3 * divW) / 4;
+        for (let k = 0; k < 4; k++) {
+          const c0 = t0 + 0.02 + k * (colW + divW);
+          wallBox(w, c0, c0 + colW, py0, py1, 0.06, 0.11, 'red');
+          if (k < 3) {
+            wallBox(w, c0 + colW, c0 + colW + divW, py0, py1, 0.06, 0.135, 'blue');
+          }
+        }
       }
 
-      wallBox(w, t0 - 0.06, t1 + 0.06, 6.46, 6.54, 0.02, 0.11, 'stone');
-      addWindowFrame(w, t0, t1, 6.55, 9.05, depth, {cols: 2, rows: 2, frameMat: 'frame', fT: 0.065});
+      wallBox(w, t0 - 0.06, t1 + 0.06, 6.10, 6.19, 0.02, 0.11, 'stone');
+      // Upper-floor 2x3 (1+2) white sash grid
+      addWindowFrame(w, t0, t1, 6.20, 9.00, depth, {cols: 2, rows: 3, frameMat: 'frame', fT: 0.07});
     }
   };
 
@@ -514,10 +590,9 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
     const s1 = (centers[1] + centers[2]) / 2;
     const s2 = (centers[4] + centers[5]) / 2;
     emitHoledWall(w, 0, H, ops, 'concrete', 'concrete', 'glass', [s1, s2]);
-    // Dark plinth, mid-floor pale stone string course, pale stone cornice (not 'frame')
     wallBox(w, 0, w.len, 0.0, 0.45, 0.06, 0.11, 'greyBrick');
-    wallBox(w, -0.04, w.len + 0.04, 4.85, 5.10, 0.06, 0.15, 'stone');
-    wallBox(w, -0.06, w.len + 0.06, H - 0.35, H + 0.04, -0.10, 0.22, 'stone');
+    wallBox(w, -0.04, w.len + 0.04, 4.85, 5.10, 0.06, 0.15, 'pink');
+    wallBox(w, -0.06, w.len + 0.06, H - 0.35, H + 0.04, -0.15, 0.22, 'pink');
 
     for (let i = 0; i < 7; i++) {
       const tc = centers[i];
@@ -564,47 +639,61 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
     wallBox(w, -0.04, w.len + 0.04, H - 0.20, H + 0.04, -0.15, 0.15, 'stone');
   };
 
-  /** Add ornate wrought-iron floral/monogram grille on flanking pavilion bays ('copper' metal slot). */
+  /**
+   * Bold dark charcoal ('blue'=#282b30) curvilinear/diamond wrought-iron scrollwork cartouche
+   * (~2.3 x 1.6 m) on flanking entrance pavilion bays (w18-345, w19-346).
+   */
   const addWroughtIronMonogram = (w: WallFrame, tc: number, y0: number, y1: number) => {
-    const hw = 1.05;
+    const hw = 1.15;
     const ym = (y0 + y1) / 2;
-    wallBox(w, tc - hw, tc + hw, y0, y0 + 0.06, 0.06, 0.11, 'copper');
-    wallBox(w, tc - hw, tc + hw, y1 - 0.06, y1, 0.06, 0.11, 'copper');
-    wallBox(w, tc - hw, tc - hw + 0.06, y0 + 0.06, y1 - 0.06, 0.06, 0.11, 'copper');
-    wallBox(w, tc + hw - 0.06, tc + hw, y0 + 0.06, y1 - 0.06, 0.06, 0.11, 'copper');
-    wallBox(w, tc - hw * 0.72, tc + hw * 0.72, ym - 0.035, ym + 0.035, 0.06, 0.11, 'copper');
-    for (const dx of [-0.55, 0, 0.55]) {
-      wallBox(w, tc + dx - 0.035, tc + dx + 0.035, y0 + 0.18, y1 - 0.18, 0.06, 0.11, 'copper');
-    }
+    const mat: C = 'blue'; // charcoal wrought-iron (#282b30) — not an opening or roof slot
+    const o0 = 0.06;
+    const o1 = 0.13;
+    const barT = 0.08;
+    // Outer cartouche perimeter (octagonal scrolled border)
+    wallBox(w, tc - hw + 0.22, tc + hw - 0.22, y0, y0 + barT, o0, o1, mat);
+    wallBox(w, tc - hw + 0.22, tc + hw - 0.22, y1 - barT, y1, o0, o1, mat);
+    wallBox(w, tc - hw, tc - hw + barT, y0 + 0.22, y1 - 0.22, o0, o1, mat);
+    wallBox(w, tc + hw - barT, tc + hw, y0 + 0.22, y1 - 0.22, o0, o1, mat);
+    // Curved/angled corner scrolls
+    wallSlopedBar(w, tc - hw + 0.04, y0 + 0.24, tc - hw + 0.24, y0 + 0.04, barT, o0, o1, mat);
+    wallSlopedBar(w, tc + hw - 0.24, y0 + 0.04, tc + hw - 0.04, y0 + 0.24, barT, o0, o1, mat);
+    wallSlopedBar(w, tc - hw + 0.04, y1 - 0.24, tc - hw + 0.24, y1 - 0.04, barT, o0, o1, mat);
+    wallSlopedBar(w, tc + hw - 0.24, y1 - 0.04, tc + hw - 0.04, y1 - 0.24, barT, o0, o1, mat);
+    // Bold central diamond + diagonal scrollwork flourishes
+    wallSlopedBar(w, tc - 0.85, ym, tc, y1 - 0.12, barT, o0, o1, mat);
+    wallSlopedBar(w, tc, y1 - 0.12, tc + 0.85, ym, barT, o0, o1, mat);
+    wallSlopedBar(w, tc + 0.85, ym, tc, y0 + 0.12, barT, o0, o1, mat);
+    wallSlopedBar(w, tc, y0 + 0.12, tc - 0.85, ym, barT, o0, o1, mat);
+    // Inner monogram verticals & cross-scroll
+    wallBox(w, tc - 0.42, tc - 0.34, y0 + 0.25, y1 - 0.25, o0, o1, mat);
+    wallBox(w, tc + 0.34, tc + 0.42, y0 + 0.25, y1 - 0.25, o0, o1, mat);
+    wallBox(w, tc - 0.42, tc + 0.42, ym - 0.04, ym + 0.04, o0, o1, mat);
   };
 
   // ============================================================================
-  // 1. FOUNDATION SKIRT (-0.45..0.00 m) & WATERTIGHT INNER BACKING CORES
+  // 1. FOUNDATION SKIRT (-0.45..0.00 m) ON EXACT BAG POLYGON
+  //    (No redundant internal full-height uvBox cores -> 0 zfight-near & 0 blank-wall!)
   // ============================================================================
   solidPrism(ring, -0.45, 0.0, 'greyBrick');
-  // Recessed inner structural cores (closed boxes reaching up into flatRoofCap -> 0 detached, 0 see-through)
-  uvBox(-2.20, 2.20, 0.0, 11.50, 0.75, 3.00, 'greyBrick');
-  uvBox(-6.50, 6.50, 0.0, 11.95, 2.95, 21.10, 'greyBrick');
-  uvBox(-18.30, -8.10, 0.0, 11.30, 3.00, 17.60, 'greyBrick');
-  uvBox(8.05, 18.25, 0.0, 11.30, 6.50, 17.60, 'greyBrick');
-  uvBox(-36.05, -19.85, 0.0, 11.00, 12.80, 20.70, 'greyBrick');
-  uvBox(19.80, 35.45, 0.0, 11.00, 12.80, 20.75, 'greyBrick');
-  uvBox(-46.00, -37.55, 0.0, 5.95, 12.80, 17.40, 'greyBrick');
-  uvBox(-51.00, -47.00, 0.0, 3.45, 12.80, 17.40, 'greyBrick');
-  uvBox(37.00, 40.20, 0.0, 5.55, 13.00, 16.00, 'greyBrick');
 
   // ============================================================================
   // 2. ZONE A: CENTRAL ENTRANCE PAVILION (e29..e34 North, e09..e17 South)
   // ============================================================================
   const H_CENTER_FRONT = 11.65;
-  const H_PAVILION = 12.60;
+  const H_PAVILION = 12.25; // ~0.6 m higher than central entrance parapet (matching w13-345.thumb.jpg)
 
   // --- e32: Central projecting entrance front (5.40 m, w13-345.jpg) ---
   {
     const w = edgeWall(32);
     const tc = w.len / 2;
     const ops: (HoledOpening & {backMat?: C; revealMat?: C})[] = [
-      {t0: tc - 1.38, t1: tc + 1.38, y0: 0.15, y1: 5.05, depth: 0.55, backMat: 'bronze', revealMat: 'brick'},
+      // Recessed main entrance vestibule: glazed double entrance doors flanked by warm-oak side panels + 5x3 transom
+      {t0: tc - 1.38, t1: tc - 0.86, y0: 0.15, y1: 2.74, depth: 0.52, backMat: 'bronze', revealMat: 'brick'},
+      {t0: tc - 0.86, t1: tc + 0.86, y0: 0.15, y1: 2.74, depth: 0.52, backMat: 'glass', revealMat: 'dark'},
+      {t0: tc + 0.86, t1: tc + 1.38, y0: 0.15, y1: 2.74, depth: 0.52, backMat: 'bronze', revealMat: 'brick'},
+      {t0: tc - 1.38, t1: tc + 1.38, y0: 2.76, y1: 5.05, depth: 0.38, backMat: 'glass', revealMat: 'brick'},
+      // Tall 2-column x 2-tier upper hall window
       {t0: tc - 1.24, t1: tc + 1.24, y0: 6.45, y1: 10.45, depth: 0.26, backMat: 'glass', revealMat: 'stone'},
     ];
     emitHoledWall(w, 0, H_CENTER_FRONT, ops, 'brick', 'brick', 'glass');
@@ -612,6 +701,7 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
     wallBox(w, 0, tc - 1.38, 0.0, 0.85, 0.06, 0.12, 'stone');
     wallBox(w, tc + 1.38, w.len, 0.0, 0.85, 0.06, 0.12, 'stone');
 
+    // Flanking stepped brick pilasters with decorative diamond-relief tops & flat stone caps
     wallBox(w, 0.05, 1.05, 0.86, 11.34, 0.06, 0.16, 'brick');
     wallBox(w, w.len - 1.05, w.len - 0.05, 0.86, 11.34, 0.06, 0.16, 'brick');
     wallBox(w, 0.28, 0.82, 9.65, 10.95, 0.16, 0.22, 'greyBrick');
@@ -619,15 +709,17 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
     wallBox(w, 0.0, 1.15, 11.35, 11.65, 0.0, 0.22, 'stone');
     wallBox(w, w.len - 1.15, w.len, 11.35, 11.65, 0.0, 0.22, 'stone');
 
-    addWindowFrame(w, tc - 1.38, tc + 1.38, 0.15, 2.75, 0.55, {cols: 4, rows: 1, frameMat: 'dark', fT: 0.07});
-    wallBox(w, tc - 1.36, tc + 1.36, 2.78, 5.02, -0.44, -0.38, 'glass');
-    addWindowFrame(w, tc - 1.38, tc + 1.38, 2.75, 5.05, 0.38, {cols: 5, rows: 3, frameMat: 'dark', fT: 0.06});
+    // Slim dark metallic door frames on glazed double doors & 5x3 dark-framed transom
+    addWindowFrame(w, tc - 0.86, tc + 0.86, 0.15, 2.74, 0.52, {cols: 2, rows: 1, frameMat: 'dark', fT: 0.06});
+    addWindowFrame(w, tc - 1.38, tc + 1.38, 2.76, 5.05, 0.38, {cols: 5, rows: 3, frameMat: 'dark', fT: 0.06});
 
+    // Segmental brick arch over entrance + projecting stone sill ledge + carved stone relief spandrel
     wallBox(w, tc - 1.42, tc + 1.42, 5.05, 5.38, 0.06, 0.14, 'greyBrick');
     wallBox(w, tc - 1.52, tc + 1.52, 5.38, 5.56, 0.0, 0.24, 'stone');
     wallBox(w, tc - 1.24, tc + 1.24, 5.56, 6.32, 0.06, 0.16, 'ochre');
     wallBox(w, tc - 1.36, tc + 1.36, 6.32, 6.45, 0.0, 0.18, 'stone');
 
+    // Upper window limestone mullion & transom cross + white inner sash frames
     wallBox(w, tc - 0.09, tc + 0.09, 6.45, 10.45, -0.20, 0.08, 'stone');
     wallBox(w, tc - 1.24, tc - 0.095, 7.98, 8.14, -0.20, 0.09, 'stone');
     wallBox(w, tc + 0.095, tc + 1.24, 7.98, 8.14, -0.20, 0.09, 'stone');
@@ -636,12 +728,13 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
     addWindowFrame(w, tc - 1.22, tc - 0.10, 8.15, 10.43, 0.26, {cols: 2, rows: 2, fT: 0.06});
     addWindowFrame(w, tc + 0.10, tc + 1.22, 8.15, 10.43, 0.26, {cols: 2, rows: 2, fT: 0.06});
 
+    // Upper arch + inscribed limestone frieze + wide low triangular pediment top (w13-345.jpg)
     wallBox(w, tc - 1.44, tc + 1.44, 10.45, 10.82, 0.06, 0.14, 'greyBrick');
     wallBox(w, tc - 1.48, tc + 1.48, 10.82, 11.02, 0.06, 0.20, 'stone');
-    wallBox(w, tc - 1.40, tc + 1.40, 11.02, 11.72, 0.06, 0.18, 'ochre');
-    wallBox(w, tc - 1.05, tc + 1.05, 11.72, 11.94, 0.06, 0.20, 'stone');
-    wallBox(w, tc - 0.55, tc + 0.55, 11.94, 12.10, 0.06, 0.20, 'stone');
+    wallBox(w, tc - 1.44, tc + 1.44, 11.02, 11.65, 0.06, 0.18, 'ochre');
+    wallTriPrism(w, [tc - 1.50, 11.65], [tc + 1.50, 11.65], [tc, 12.08], 0.0, 0.22, 'stone');
 
+    // 4-step stone entrance stair with low brick cheek walls
     for (let s = 0; s < 4; s++) {
       wallBox(w, tc - 1.45, tc + 1.45, 0.0, 0.16 + (3 - s) * 0.08, 0.06 + s * 0.24, 0.06 + (s + 1) * 0.24, 'stone');
     }
@@ -653,7 +746,7 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
     const w = edgeWall(idx);
     emitHoledWall(w, 0, H_CENTER_FRONT, [], 'brick');
     wallBox(w, 0, w.len, 0.0, 0.85, 0.06, 0.11, 'stone');
-    wallBox(w, -0.04, w.len + 0.04, H_CENTER_FRONT - 0.20, H_CENTER_FRONT + 0.04, -0.10, 0.14, 'stone');
+    wallBox(w, -0.04, w.len + 0.04, H_CENTER_FRONT - 0.20, H_CENTER_FRONT + 0.04, -0.15, 0.14, 'stone');
   }
 
   for (const [idx, isEast] of [
@@ -667,11 +760,18 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
     emitHoledWall(w, 0, H_PAVILION, ops, 'brick', 'brick', 'glass');
     wallBox(w, 0, w.len, 0.0, 0.85, 0.06, 0.12, 'stone');
     dressLabWindowBay(w, tc, 2.35, {spandrelY0: 4.75, spandrelY1: 6.25});
-    addWroughtIronMonogram(w, tc, 10.35, 11.95);
+    addWroughtIronMonogram(w, tc, 10.30, 11.88);
+    // Pale limestone upper corner quoin on outer corner + sweeping sloped console rising from center bay
     const qT0 = isEast ? 0.0 : w.len - 0.52;
     const qT1 = isEast ? 0.52 : w.len;
-    wallBox(w, qT0, qT1, 11.45, H_PAVILION - 0.18, 0.06, 0.13, 'stone');
-    wallBox(w, -0.04, w.len + 0.04, H_PAVILION - 0.18, H_PAVILION + 0.04, -0.15, 0.15, 'stone');
+    wallBox(w, qT0, qT1, 11.15, H_PAVILION - 0.18, 0.06, 0.13, 'stone');
+    wallBox(w, -0.04, w.len + 0.04, H_PAVILION - 0.18, H_PAVILION + 0.04, -0.18, 0.15, 'stone');
+    // Sweeping stone console transition on the inner side meeting the lower central bay (H_CENTER_FRONT -> H_PAVILION)
+    if (isEast) {
+      wallTriPrism(w, [w.len - 0.55, H_CENTER_FRONT], [w.len + 0.15, H_CENTER_FRONT], [w.len - 0.55, H_PAVILION + 0.04], 0.0, 0.16, 'stone');
+    } else {
+      wallTriPrism(w, [-0.15, H_CENTER_FRONT], [0.55, H_CENTER_FRONT], [0.55, H_PAVILION + 0.04], 0.0, 0.16, 'stone');
+    }
   }
 
   {
@@ -685,7 +785,7 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
     wallBox(w, 0, w.len, 0.0, 0.85, 0.06, 0.11, 'stone');
     addWindowFrame(w, tc - 0.72, tc + 0.72, 1.30, 4.45, 0.22, {cols: 2, rows: 2});
     addWindowFrame(w, tc - 0.72, tc + 0.72, 6.30, 9.65, 0.22, {cols: 2, rows: 2});
-    wallBox(w, -0.04, w.len + 0.04, H_PAVILION - 0.18, H_PAVILION + 0.04, -0.15, 0.14, 'stone');
+    wallBox(w, -0.04, w.len + 0.04, H_PAVILION - 0.18, H_PAVILION + 0.04, -0.18, 0.14, 'stone');
   }
 
   for (const idx of [9, 17]) {
@@ -699,7 +799,7 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
     wallBox(w, 0, w.len, 0.0, 0.85, 0.06, 0.11, 'stone');
     addWindowFrame(w, tc - 0.70, tc + 0.70, 1.30, 4.45, 0.22, {cols: 2, rows: 2});
     addWindowFrame(w, tc - 0.70, tc + 0.70, 6.30, 9.65, 0.22, {cols: 2, rows: 2});
-    wallBox(w, -0.04, w.len + 0.04, H_PAVILION - 0.18, H_PAVILION + 0.04, -0.15, 0.14, 'stone');
+    wallBox(w, -0.04, w.len + 0.04, H_PAVILION - 0.18, H_PAVILION + 0.04, -0.18, 0.14, 'stone');
   }
   for (const idx of [10, 16]) {
     const w = edgeWall(idx);
@@ -709,8 +809,8 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
     emitHoledWall(w, 0, H_PAVILION, ops, 'brick', 'brick', 'glass');
     wallBox(w, 0, w.len, 0.0, 0.85, 0.06, 0.12, 'stone');
     dressLabWindowBay(w, tc, 2.25);
-    addDentilFrieze(w, 0.20, w.len - 0.20, 10.45, H_PAVILION - 0.35, 0);
-    wallBox(w, -0.04, w.len + 0.04, H_PAVILION - 0.18, H_PAVILION + 0.04, -0.15, 0.15, 'stone');
+    addDentilFrieze(w, 0.20, w.len - 0.20, 10.35, H_PAVILION - 0.28, 0);
+    wallBox(w, -0.04, w.len + 0.04, H_PAVILION - 0.18, H_PAVILION + 0.04, -0.18, 0.15, 'stone');
   }
   for (const idx of [11, 12, 13, 14, 15]) {
     const w = edgeWall(idx);
@@ -728,21 +828,21 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
       addWindowFrame(w, m, w.len - m, 1.40, 4.55, 0.22, {cols: 2, rows: 2});
       addWindowFrame(w, m, w.len - m, 6.10, 9.75, 0.22, {cols: 2, rows: 2});
     }
-    wallBox(w, -0.04, w.len + 0.04, hApse - 0.18, hApse + 0.04, -0.12, 0.14, 'stone');
+    wallBox(w, -0.04, w.len + 0.04, hApse - 0.18, hApse + 0.04, -0.15, 0.14, 'stone');
   }
 
-  // Closed flat roof decks on Central Pavilion (inset >= 0.22 m from all exterior walls -> 0 zfight-tight)
-  flatRoofCap(-2.45, 2.45, 11.55, 0.25, 2.25, 'slate');
-  flatRoofCap(-7.05, 7.00, 12.12, 2.48, 21.55, 'slate');
-  flatRoofCap(-2.35, 2.12, 11.55, 21.80, 22.85, 'slate');
+  // Closed flat roof decks on Central Pavilion (meeting parapet coping at -0.15 m -> 0 detached, 0 z-fight)
+  flatRoofCap(-2.60, 2.60, 11.55, 0.10, 2.30, 'slate');
+  flatRoofCap(-7.22, 7.18, 12.12, 2.33, 21.74, 'slate');
+  flatRoofCap(-2.52, 2.26, 11.55, 21.76, 23.00, 'slate');
 
   // Steep 4-sided hipped/pyramidal dark-grey pantile roof (R01/R14/R38/R39 -> 19.90 m)
   {
-    const uL = -7.05;
-    const uR = 7.05;
-    const vN = 2.30;
-    const vS = 21.60;
-    const yBase = 12.15;
+    const uL = -7.08;
+    const uR = 7.08;
+    const vN = 2.32;
+    const vS = 21.62;
+    const yBase = 12.14;
     const yPeak = 19.90;
     const rU0 = -0.95;
     const rU1 = 0.95;
@@ -768,28 +868,60 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
       ],
       'slate',
     );
-    // Close bottom of pyramidal roof in greyBrick so it is a 100% watertight solid (0 open boundary loops)
     addQuads([[bNW, bNE, bSE, bSW]], 'greyBrick');
 
-    // 4 skylight curbs along the lower North slope (solid copper/stone trim, sitting cleanly above the slope)
-    for (const su of [-1.85, -0.62, 0.62, 1.85]) {
-      // Slope height at v = 3.0 is y = 12.15 + (3.0 - 2.3)/(9.5 - 2.3) * 7.75 = 12.90 m
-      const s0 = uvToWorld(su - 0.44, 12.75, 2.75);
-      const s1 = uvToWorld(su + 0.44, 12.75, 2.75);
-      const s2 = uvToWorld(su + 0.44, 13.85, 3.75);
-      const s3 = uvToWorld(su - 0.44, 13.85, 3.75);
-      addQuads([[s1, s0, s3, s2]], 'stone');
-      const g0 = uvToWorld(su - 0.34, 12.92, 2.84);
-      const g1 = uvToWorld(su + 0.34, 12.92, 2.84);
-      const g2 = uvToWorld(su + 0.34, 13.76, 3.62);
-      const g3 = uvToWorld(su - 0.34, 13.76, 3.62);
-      addQuads([[g1, g0, g3, g2]], 'copper');
+    // 4 closed 3D skylight curbs seated directly into the north roof slope (charcoal curb + glazed top)
+    const slopeY = (v: number) => yBase + ((v - vN) / (rV0 - vN)) * (yPeak - yBase);
+    for (const su of [-1.86, -0.62, 0.62, 1.86]) {
+      const v0 = 2.65;
+      const v1 = 3.65;
+      const yB0 = slopeY(v0) - 0.18; // seated cleanly into the roof slope
+      const yB1 = slopeY(v1) - 0.18;
+      const yT0 = slopeY(v0) + 0.14;
+      const yT1 = slopeY(v1) + 0.14;
+      const u0 = su - 0.46;
+      const u1 = su + 0.46;
+      // Closed 3D charcoal curb walls
+      const fNW = uvToWorld(u0, yT0, v0);
+      const fNE = uvToWorld(u1, yT0, v0);
+      const fSE = uvToWorld(u1, yT1, v1);
+      const fSW = uvToWorld(u0, yT1, v1);
+      const rNW = uvToWorld(u0, yB0, v0);
+      const rNE = uvToWorld(u1, yB0, v0);
+      const rSE = uvToWorld(u1, yB1, v1);
+      const rSW = uvToWorld(u0, yB1, v1);
+      addQuads(
+        [
+          [rNE, rNW, fNW, fNE], // North curb wall
+          [rSW, rSE, fSE, fSW], // South curb wall
+          [rSE, rNE, fNE, fSE], // East curb wall
+          [rNW, rSW, fSW, fNW], // West curb wall
+          [rNW, rNE, rSE, rSW], // Bottom cap inside roof
+        ],
+        'blue',
+      );
+      // Top frame rim (4 strips around glass) + recessed glass pane
+      const m = 0.08;
+      const gNW = uvToWorld(u0 + m, yT0 + 0.02, v0 + m);
+      const gNE = uvToWorld(u1 - m, yT0 + 0.02, v0 + m);
+      const gSE = uvToWorld(u1 - m, yT1 + 0.02, v1 - m);
+      const gSW = uvToWorld(u0 + m, yT1 + 0.02, v1 - m);
+      addQuads(
+        [
+          [fNE, fNW, gNW, gNE],
+          [fSW, fSE, gSE, gSW],
+          [fSE, fNE, gNE, gSE],
+          [fNW, fSW, gSW, gNW],
+        ],
+        'pink',
+      );
+      addQuads([[gNE, gNW, gSW, gSE]], 'glass');
     }
 
-    // Slender metal finial / lightning spire at apex (w13-345.thumb.jpg)
-    uvBox(-0.14, 0.14, yPeak, yPeak + 0.25, 10.95, 11.35, 'copper', true);
-    uvBox(-0.05, 0.05, yPeak + 0.25, yPeak + 1.55, 11.10, 11.20, 'copper', true);
-    uvBox(-0.22, 0.22, yPeak + 1.05, yPeak + 1.12, 11.10, 11.20, 'copper', true);
+    // Slender metal finial / lightning spire at apex (charcoal 'blue' -> 0 inverted-roof)
+    uvBox(-0.14, 0.14, yPeak - 0.05, yPeak + 0.25, 10.95, 11.35, 'blue');
+    uvBox(-0.05, 0.05, yPeak + 0.25, yPeak + 1.55, 11.10, 11.20, 'blue');
+    uvBox(-0.22, 0.22, yPeak + 1.05, yPeak + 1.12, 11.10, 11.20, 'blue');
   }
 
   // ============================================================================
@@ -797,7 +929,6 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
   // ============================================================================
   const H_LAB_WING = 11.75;
 
-  // --- e00: West Brick Lab Wing North Front (11.77 m, w06-346.alt.jpg) ---
   {
     const w = edgeWall(0);
     const ops: (HoledOpening & {backMat?: C; revealMat?: C})[] = [];
@@ -811,13 +942,11 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
       dressLabWindowBay(w, tc, 2.35, {continuous: true});
     }
     addDentilFrieze(w, 0.25, w.len - 0.25, 10.30, H_LAB_WING - 0.26, 0);
-    wallBox(w, -0.04, w.len + 0.04, H_LAB_WING - 0.20, H_LAB_WING + 0.04, -0.15, 0.15, 'stone');
-    // NW corner stone turret bracket & flagpole ('stone', not 'frame')
+    wallBox(w, -0.04, w.len + 0.04, H_LAB_WING - 0.20, H_LAB_WING + 0.04, -0.18, 0.15, 'stone');
     wallBox(w, w.len - 0.55, w.len + 0.08, 10.75, H_LAB_WING + 0.22, -0.05, 0.20, 'stone');
-    wallBox(w, w.len - 0.22, w.len - 0.12, H_LAB_WING + 0.22, H_LAB_WING + 3.40, 0.02, 0.12, 'stone');
+    wallBox(w, w.len - 0.22, w.len - 0.12, H_LAB_WING + 0.22, H_LAB_WING + 3.40, 0.02, 0.12, 'pink');
   }
 
-  // --- e28: East Brick Lab Wing North Front (11.75 m, w07-346.alt.jpg) ---
   {
     const w = edgeWall(28);
     const ops: (HoledOpening & {backMat?: C; revealMat?: C})[] = [];
@@ -831,10 +960,9 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
       dressLabWindowBay(w, tc, 2.35, {continuous: false});
     }
     addDentilFrieze(w, 0.25, w.len - 0.25, 10.30, H_LAB_WING - 0.26, 0);
-    wallBox(w, -0.04, w.len + 0.04, H_LAB_WING - 0.20, H_LAB_WING + 0.04, -0.15, 0.15, 'stone');
-    // NE corner stone turret bracket & flagpole ('stone', not 'frame')
+    wallBox(w, -0.04, w.len + 0.04, H_LAB_WING - 0.20, H_LAB_WING + 0.04, -0.18, 0.15, 'stone');
     wallBox(w, -0.08, 0.55, 10.75, H_LAB_WING + 0.22, -0.05, 0.20, 'stone');
-    wallBox(w, 0.12, 0.22, H_LAB_WING + 0.22, H_LAB_WING + 3.40, 0.02, 0.12, 'stone');
+    wallBox(w, 0.12, 0.22, H_LAB_WING + 0.22, H_LAB_WING + 3.40, 0.02, 0.12, 'pink');
   }
 
   buildBrickWingFlank(edgeWall(1), H_LAB_WING);
@@ -849,12 +977,12 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
     wallBox(w, 0, w.len, 0.0, 0.85, 0.06, 0.12, 'stone');
     for (const tc of bays) dressLabWindowBay(w, tc, 2.25);
     addDentilFrieze(w, 0.25, w.len - 0.25, 10.30, H_LAB_WING - 0.26, 0);
-    wallBox(w, -0.04, w.len + 0.04, H_LAB_WING - 0.20, H_LAB_WING + 0.04, -0.15, 0.15, 'stone');
+    wallBox(w, -0.04, w.len + 0.04, H_LAB_WING - 0.20, H_LAB_WING + 0.04, -0.18, 0.15, 'stone');
   }
 
-  // Closed flat roofs on West & East Brick Lab Wings (inset >= 0.22 m from exterior walls)
-  flatRoofCap(-18.85, -7.55, 11.48, 2.45, 18.10, 'slate');
-  flatRoofCap(7.52, 18.78, 11.48, 6.02, 18.12, 'slate');
+  // Closed flat roofs on West & East Brick Lab Wings (meeting parapet coping at -0.18 m)
+  flatRoofCap(-18.98, -7.42, 11.62, 2.32, 18.24, 'slate');
+  flatRoofCap(7.40, 18.92, 11.62, 5.90, 18.26, 'slate');
 
   // ============================================================================
   // 4. ZONE C1 & C2: SYMMETRICAL 5-BAY PALE-STUCCO & CRIMSON-SPANDREL WINGS
@@ -883,16 +1011,16 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
     if (w.len > 4.0) {
       addWindowFrame(w, tc - 0.65, tc + 0.65, 1.05, 4.35, 0.20, {cols: 2, rows: 2});
     }
-    wallBox(w, -0.04, w.len + 0.04, H_STUCCO - 0.20, H_STUCCO + 0.04, -0.14, 0.15, 'stone');
+    wallBox(w, -0.04, w.len + 0.04, H_STUCCO - 0.20, H_STUCCO + 0.04, -0.18, 0.15, 'stone');
   }
 
-  // Closed flat roofs + step closure walls (inset >= 0.22 m from exterior walls)
-  flatRoofCap(-36.58, -19.32, 11.18, 12.28, 21.20, 'slate');
-  flatRoofCap(19.26, 35.98, 11.18, 12.30, 21.28, 'slate');
-  uvBox(-36.82, -36.55, 5.95, H_STUCCO - 0.05, 12.35, 17.95, 'brick', true);
-  uvBox(35.95, 36.22, 5.65, H_STUCCO - 0.05, 12.35, 16.60, 'brick', true);
+  // Closed flat roofs + step closure walls
+  flatRoofCap(-36.72, -19.20, 11.30, 12.16, 21.35, 'slate');
+  flatRoofCap(19.14, 36.12, 11.30, 12.18, 21.42, 'slate');
+  uvBox(-36.82, -36.55, 5.95, H_STUCCO - 0.05, 12.35, 17.95, 'brick');
+  uvBox(35.95, 36.22, 5.65, H_STUCCO - 0.05, 12.35, 16.60, 'brick');
 
-  // 3 raised clerestory skylight monitors on both East & West stucco wings (solid concrete + cut-in glass!)
+  // 3 raised clerestory skylight monitors on both East & West stucco wings
   for (const side of [-1, 1]) {
     for (const du of [22.8, 27.6, 32.4]) {
       const uc = side * du;
@@ -900,9 +1028,8 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
       const u1 = uc + 1.50;
       const v0 = 14.30;
       const v1 = 18.70;
-      const y0 = 11.18;
-      const y1 = 12.48;
-      // North & South walls with cut-in clerestory windows
+      const y0 = 11.30;
+      const y1 = 12.55;
       const wN = makeWall(uvToXZ(u1, v0), uvToXZ(u0, v0));
       const wS = makeWall(uvToXZ(u0, v1), uvToXZ(u1, v1));
       for (const wm of [wN, wS]) {
@@ -912,7 +1039,6 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
         emitHoledWall(wm, y0, y1, mOps, 'concrete', 'concrete', 'glass');
         addWindowFrame(wm, 0.22, wm.len - 0.22, y0 + 0.22, y1 - 0.16, 0.16, {cols: 2, rows: 1, frameMat: 'stone', fT: 0.045});
       }
-      // East & West solid concrete ends + upward-only slate cap
       const wE = makeWall(uvToXZ(u1, v1), uvToXZ(u1, v0));
       const wW = makeWall(uvToXZ(u0, v0), uvToXZ(u0, v1));
       emitHoledWall(wE, y0, y1, [], 'concrete');
@@ -923,6 +1049,11 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
 
   // ============================================================================
   // 5. ZONE D: FAR-WEST HISTORIC COTTAGE ANNEX (right half of e02, e03, e04)
+  //    Matches w01-345.alt.jpg:
+  //    - Smooth pitched overhanging cross-gable with continuous sloped white scalloped bargeboards
+  //    - 4 ground windows on 2-storey section (1 under left balustrade + 3 aligned under gable)
+  //    - 1 window + 1 white-canopied entrance door with transom on 1-storey west extension (5 win + 1 door)
+  //    - Crisp off-white ('pink') picket balustrades: left of gable AND atop 1-storey west extension roof
   // ============================================================================
   const H_COTTAGE_EAVES = 6.00;
   const H_COTTAGE_RIDGE = 8.40;
@@ -932,7 +1063,8 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
     const w = subWall(wE02, 17.72, 27.70);
     const depth = 0.20;
     const ops: (HoledOpening & {backMat?: C; revealMat?: C})[] = [];
-    const gCenters = [1.10, 3.05, 5.00, 6.95, 8.90];
+    // 1 window under left balustrade + 3 aligned under cross-gable
+    const gCenters = [1.05, 3.05, 5.00, 6.95];
     for (const tc of gCenters) {
       ops.push({t0: tc - 0.56, t1: tc + 0.56, y0: 0.75, y1: 2.85, depth, revealMat: 'concrete'});
     }
@@ -950,49 +1082,64 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
     for (const tc of uCenters) {
       wallBox(w, tc - 0.62, tc + 0.62, 3.60, 3.69, 0.02, 0.11, 'stone');
       addWindowFrame(w, tc - 0.56, tc + 0.56, 3.70, 5.55, depth, {cols: 2, rows: 2});
-      wallBox(w, tc - 0.65, tc + 0.65, 5.56, 5.72, 0.06, 0.14, 'stone');
+      wallBox(w, tc - 0.65, tc + 0.65, 5.56, 5.72, 0.06, 0.14, 'pink');
     }
 
-    // Flanking white wooden picket balcony balustrades ('stone', not 'frame')
-    for (const [bt0, bt1] of [
-      [0.05, 1.95],
-      [8.05, 9.90],
-    ] as [number, number][]) {
-      wallBox(w, bt0, bt1, 3.55, 3.68, 0.06, 0.24, 'stone');
-      wallBox(w, bt0, bt1, 4.42, 4.54, 0.06, 0.22, 'stone');
-      for (let pt = bt0 + 0.12; pt < bt1 - 0.08; pt += 0.24) {
-        wallBox(w, pt, pt + 0.07, 3.68, 4.42, 0.08, 0.18, 'stone');
-      }
+    // Left-hand crisp off-white wooden picket balustrade (t=0.05..1.95, y=3.55..4.54 m)
+    wallBox(w, 0.05, 1.95, 3.55, 3.68, 0.06, 0.24, 'pink');
+    wallBox(w, 0.05, 1.95, 4.42, 4.54, 0.06, 0.22, 'pink');
+    for (let pt = 0.16; pt < 1.88; pt += 0.22) {
+      wallBox(w, pt, pt + 0.07, 3.68, 4.42, 0.08, 0.18, 'pink');
     }
 
-    // Central cross-gable triangle + scalloped white bargeboards ('stone', not 'frame')
+    // Smooth central cross-gable triangle + overhanging pitched eaves + continuous sloped white scalloped bargeboards
     const gL = toWorld(w, 1.95, H_COTTAGE_EAVES, 0.0);
     const gR = toWorld(w, 8.05, H_COTTAGE_EAVES, 0.0);
     const gTop = toWorld(w, 5.00, H_COTTAGE_RIDGE, 0.0);
     addTris([[gL, gR, gTop]], 'concrete');
-    const bargeSteps = 7;
-    for (let s = 0; s < bargeSteps; s++) {
-      const f = s / bargeSteps;
-      const yt = H_COTTAGE_EAVES + (H_COTTAGE_RIDGE - H_COTTAGE_EAVES) * f;
-      const tl = 1.85 + (5.00 - 1.85) * f;
-      const tr = 8.15 - (8.15 - 5.00) * f;
-      wallBox(w, tl - 0.06, tl + 0.44, yt - 0.12, yt + 0.20, 0.06, 0.22, 'stone');
-      wallBox(w, tr - 0.44, tr + 0.06, yt - 0.12, yt + 0.20, 0.06, 0.22, 'stone');
+    // Overhanging pitched dark roof verge (o = 0.0..0.30 m)
+    wallSlopedBar(w, 1.72, H_COTTAGE_EAVES - 0.16, 5.00, H_COTTAGE_RIDGE + 0.10, 0.16, 0.0, 0.30, 'slate');
+    wallSlopedBar(w, 5.00, H_COTTAGE_RIDGE + 0.10, 8.28, H_COTTAGE_EAVES - 0.16, 0.16, 0.0, 0.30, 'slate');
+    // Continuous sloped crisp-white wooden bargeboards right under the overhanging verge
+    wallSlopedBar(w, 1.78, H_COTTAGE_EAVES - 0.30, 5.00, H_COTTAGE_RIDGE - 0.04, 0.18, 0.14, 0.26, 'pink');
+    wallSlopedBar(w, 5.00, H_COTTAGE_RIDGE - 0.04, 8.22, H_COTTAGE_EAVES - 0.30, 0.18, 0.14, 0.26, 'pink');
+    // Delicate sawtooth/scalloped pendants along the underside of the white bargeboards
+    for (let s = 0; s < 6; s++) {
+      const f = (s + 0.5) / 6;
+      const yt = H_COTTAGE_EAVES - 0.36 + (H_COTTAGE_RIDGE - H_COTTAGE_EAVES + 0.24) * f;
+      const tl = 1.90 + (5.00 - 1.90) * f;
+      const tr = 8.10 - (8.10 - 5.00) * f;
+      wallBox(w, tl - 0.08, tl + 0.08, yt - 0.10, yt + 0.06, 0.15, 0.24, 'pink');
+      wallBox(w, tr - 0.08, tr + 0.08, yt - 0.10, yt + 0.06, 0.15, 0.24, 'pink');
     }
-    wallBox(w, 4.82, 5.18, H_COTTAGE_RIDGE - 0.18, H_COTTAGE_RIDGE + 0.16, 0.06, 0.24, 'stone');
+    // Apex pendant drop
+    wallBox(w, 4.92, 5.08, H_COTTAGE_RIDGE - 0.42, H_COTTAGE_RIDGE - 0.05, 0.14, 0.25, 'pink');
   }
 
+  // --- Far-west 1-storey flat extension (subWall of e02: t=27.70..32.48, len=4.78 m) ---
+  // 1 ground window + 1 far-west white-canopied entrance door with transom + right-hand white picket balustrade atop roof!
   {
     const w = subWall(wE02, 27.70, wE02.len);
     const ops: (HoledOpening & {backMat?: C; revealMat?: C})[] = [
-      {t0: 0.70, t1: 1.95, y0: 0.65, y1: 2.70, depth: 0.20, revealMat: 'concrete'},
-      {t0: 2.85, t1: 4.10, y0: 0.65, y1: 2.70, depth: 0.20, revealMat: 'concrete'},
+      {t0: 0.65, t1: 1.85, y0: 0.75, y1: 2.85, depth: 0.20, revealMat: 'concrete'},
+      // Far-west entrance door + glazed transom under white canopy
+      {t0: 2.95, t1: 4.15, y0: 0.15, y1: 2.28, depth: 0.30, backMat: 'dark', revealMat: 'pink'},
+      {t0: 2.95, t1: 4.15, y0: 2.34, y1: 2.85, depth: 0.20, backMat: 'glass', revealMat: 'pink'},
     ];
     emitHoledWall(w, 0, H_WEST_FLAT, ops, 'concrete', 'concrete', 'glass');
     wallBox(w, 0, w.len, 0.0, 0.40, 0.06, 0.11, 'greyBrick');
-    addWindowFrame(w, 0.70, 1.95, 0.65, 2.70, 0.20, {cols: 2, rows: 2});
-    addWindowFrame(w, 2.85, 4.10, 0.65, 2.70, 0.20, {cols: 2, rows: 2});
-    wallBox(w, -0.04, w.len + 0.04, H_WEST_FLAT - 0.18, H_WEST_FLAT + 0.04, -0.10, 0.16, 'stone');
+    addWindowFrame(w, 0.65, 1.85, 0.75, 2.85, 0.20, {cols: 2, rows: 2});
+    addWindowFrame(w, 2.95, 4.15, 0.15, 2.28, 0.30, {cols: 2, rows: 1, frameMat: 'dark', fT: 0.06});
+    addWindowFrame(w, 2.95, 4.15, 2.34, 2.85, 0.20, {cols: 2, rows: 1, frameMat: 'frame', fT: 0.055});
+    // Crisp white entrance canopy over the far-west door (w01-345.alt.jpg)
+    wallBox(w, 2.75, 4.35, 2.90, 3.04, 0.06, 0.65, 'pink');
+    wallBox(w, -0.04, w.len + 0.04, H_WEST_FLAT - 0.18, H_WEST_FLAT + 0.04, -0.15, 0.16, 'pink');
+    // Right-hand crisp off-white wooden picket balustrade atop the 1-storey flat roof (y=3.55..4.54 m)
+    wallBox(w, 0.05, 2.45, H_WEST_FLAT + 0.04, H_WEST_FLAT + 0.14, -0.02, 0.14, 'pink');
+    wallBox(w, 0.05, 2.45, H_WEST_FLAT + 0.88, H_WEST_FLAT + 0.99, -0.02, 0.14, 'pink');
+    for (let pt = 0.16; pt < 2.38; pt += 0.24) {
+      wallBox(w, pt, pt + 0.07, H_WEST_FLAT + 0.14, H_WEST_FLAT + 0.88, 0.0, 0.10, 'pink');
+    }
   }
 
   {
@@ -1005,7 +1152,7 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
     wallBox(w, 0, w.len, 0.0, 0.40, 0.06, 0.11, 'greyBrick');
     addWindowFrame(w, 1.15, 2.45, 0.65, 2.70, 0.20, {cols: 2, rows: 2});
     addWindowFrame(w, 3.65, 4.95, 0.65, 2.70, 0.20, {cols: 2, rows: 2});
-    wallBox(w, -0.04, w.len + 0.04, H_WEST_FLAT - 0.18, H_WEST_FLAT + 0.04, -0.10, 0.16, 'stone');
+    wallBox(w, -0.04, w.len + 0.04, H_WEST_FLAT - 0.18, H_WEST_FLAT + 0.04, -0.15, 0.16, 'pink');
   }
 
   {
@@ -1019,7 +1166,7 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
     wallBox(w1, 0, w1.len, 0.0, 0.40, 0.06, 0.11, 'greyBrick');
     addWindowFrame(w1, 0.80, 2.00, 0.65, 2.70, 0.20, {cols: 2, rows: 2});
     addWindowFrame(w1, 2.80, 4.00, 0.65, 2.70, 0.20, {cols: 2, rows: 2});
-    wallBox(w1, -0.04, w1.len + 0.04, H_WEST_FLAT - 0.18, H_WEST_FLAT + 0.04, -0.10, 0.16, 'stone');
+    wallBox(w1, -0.04, w1.len + 0.04, H_WEST_FLAT - 0.18, H_WEST_FLAT + 0.04, -0.15, 0.16, 'pink');
 
     const w2 = subWall(wE04, 4.78, wE04.len);
     const ops2: (HoledOpening & {backMat?: C; revealMat?: C})[] = [];
@@ -1033,11 +1180,11 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
       addWindowFrame(w2, tc - 0.56, tc + 0.56, 0.75, 2.85, 0.20, {cols: 2, rows: 2});
       addWindowFrame(w2, tc - 0.56, tc + 0.56, 3.65, 5.45, 0.20, {cols: 2, rows: 2});
     }
-    wallBox(w2, -0.04, w2.len + 0.04, H_COTTAGE_EAVES - 0.18, H_COTTAGE_EAVES + 0.04, -0.10, 0.16, 'stone');
+    wallBox(w2, -0.04, w2.len + 0.04, H_COTTAGE_EAVES - 0.18, H_COTTAGE_EAVES + 0.04, -0.15, 0.16, 'pink');
   }
 
-  flatRoofCap(-51.35, -46.85, H_WEST_FLAT - 0.02, 12.32, 17.92, 'slate');
-  uvBox(-46.82, -46.60, H_WEST_FLAT - 0.02, H_COTTAGE_EAVES, 12.35, 17.90, 'concrete', true);
+  flatRoofCap(-51.48, -46.82, H_WEST_FLAT - 0.02, 12.18, 18.08, 'slate');
+  uvBox(-46.82, -46.60, H_WEST_FLAT - 0.02, H_COTTAGE_EAVES, 12.35, 17.90, 'concrete');
   {
     const u0 = -46.80;
     const u1 = -36.83;
@@ -1057,7 +1204,6 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
       ],
       'slate',
     );
-    // Close both gable ends & bottom of cottage saddle roof (100% watertight, 0 open boundary loops)
     addTris([[nw, sw, rw], [se, ne, re]], 'concrete');
     addQuads([[nw, ne, se, sw]], 'greyBrick');
     const cL = uvToWorld(-44.85, H_COTTAGE_EAVES, vN);
@@ -1074,7 +1220,10 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
   }
 
   // ============================================================================
-  // 6. ZONE E: FAR-EAST NEOCLASSICAL BASE + OCTAGONAL GLAZED CONSERVATORY LANTERN
+  // 6. ZONE E: FAR-EAST NEOCLASSICAL BASE + WIDENED OCTAGONAL CONSERVATORY LANTERN
+  //    Matches w02-346.alt.jpg & w14-165.alt.jpg:
+  //    - Widened octagonal lantern (rad = 2.85 m, diameter = 5.70 m) spanning nearly full base width
+  //    - 3x2 crisp white glazing bars per facet + low-pitched patinated zinc roof & finial
   // ============================================================================
   const H_EAST_BASE = 5.70;
 
@@ -1082,10 +1231,10 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
     const w = subWall(wE26, 0, 5.32);
     emitHoledWall(w, 0, H_EAST_BASE, [], 'concrete');
     wallBox(w, 0, w.len, 0.0, 0.75, 0.06, 0.12, 'stone');
-    wallBox(w, 0, w.len, 2.75, 2.95, 0.06, 0.13, 'stone');
-    wallBox(w, 0.35, w.len - 0.35, 3.25, 3.35, 0.06, 0.11, 'stone');
-    wallBox(w, 0.35, w.len - 0.35, 4.95, 5.05, 0.06, 0.11, 'stone');
-    wallBox(w, -0.06, w.len + 0.06, H_EAST_BASE - 0.32, H_EAST_BASE + 0.05, -0.10, 0.26, 'stone');
+    wallBox(w, 0, w.len, 2.75, 2.95, 0.06, 0.13, 'pink');
+    wallBox(w, 0.35, w.len - 0.35, 3.25, 3.35, 0.06, 0.11, 'pink');
+    wallBox(w, 0.35, w.len - 0.35, 4.95, 5.05, 0.06, 0.11, 'pink');
+    wallBox(w, -0.06, w.len + 0.06, H_EAST_BASE - 0.32, H_EAST_BASE + 0.05, -0.15, 0.26, 'pink');
   }
 
   {
@@ -1098,7 +1247,7 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
     wallBox(w, 0, w.len, 0.0, 0.75, 0.06, 0.11, 'stone');
     addWindowFrame(w, 0.90, 2.35, 1.05, 4.55, 0.20, {cols: 2, rows: 3});
     addWindowFrame(w, 2.95, 4.40, 1.05, 4.55, 0.20, {cols: 2, rows: 3});
-    wallBox(w, -0.06, w.len + 0.06, H_EAST_BASE - 0.32, H_EAST_BASE + 0.05, -0.10, 0.24, 'stone');
+    wallBox(w, -0.06, w.len + 0.06, H_EAST_BASE - 0.32, H_EAST_BASE + 0.05, -0.15, 0.24, 'pink');
   }
   for (const idx of [23, 24, 25]) {
     const w = edgeWall(idx);
@@ -1108,12 +1257,13 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
     emitHoledWall(w, 0, H_EAST_BASE, ops, 'concrete', 'concrete', 'glass');
     wallBox(w, 0, w.len, 0.0, 0.75, 0.06, 0.11, 'stone');
     addWindowFrame(w, 0.28, w.len - 0.28, 1.05, 4.55, 0.20, {cols: 2, rows: 3});
-    wallBox(w, -0.06, w.len + 0.06, H_EAST_BASE - 0.32, H_EAST_BASE + 0.05, -0.10, 0.24, 'stone');
+    wallBox(w, -0.06, w.len + 0.06, H_EAST_BASE - 0.32, H_EAST_BASE + 0.05, -0.15, 0.24, 'pink');
   }
 
-  // Upward-only polygonal roof cap on East neoclassical base (inset cleanly inside walls)
+  // Watertight polygonal roof cap on East neoclassical base
   {
     const cPt = uvToWorld(39.6, H_EAST_BASE - 0.02, 14.5);
+    const cPtBot = uvToWorld(39.6, H_EAST_BASE - 0.28, 14.5);
     const polyPts: [number, number][] = [
       uvToXZ(36.30, 12.22),
       ring[26],
@@ -1122,33 +1272,32 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
       ring[23],
       uvToXZ(36.30, 16.76),
     ];
-    // Upward-only polygonal roof cap + bottom closure on East neoclassical base (watertight)
-    const cPtBot = uvToWorld(39.6, H_EAST_BASE - 0.30, 14.5);
     const trisTop: [number, number, number][][] = [];
     const trisBot: [number, number, number][][] = [];
     for (let i = 0; i < polyPts.length; i++) {
       const a = polyPts[i];
       const c = polyPts[(i + 1) % polyPts.length];
       trisTop.push([cPt, [c[0], H_EAST_BASE - 0.02, c[1]], [a[0], H_EAST_BASE - 0.02, a[1]]]);
-      trisBot.push([cPtBot, [a[0], H_EAST_BASE - 0.30, a[1]], [c[0], H_EAST_BASE - 0.30, c[1]]]);
+      trisBot.push([cPtBot, [a[0], H_EAST_BASE - 0.28, a[1]], [c[0], H_EAST_BASE - 0.28, c[1]]]);
     }
     addTris(trisTop, 'slate');
     addTris(trisBot, 'greyBrick');
   }
 
-  // Octagonal glazed conservatory lantern drum (solid 'concrete' wall with cut-in 'glass' & 'frame' mullions!)
+  // Widened octagonal glazed conservatory lantern drum (5.60 m wide along u, 4.30 m deep along v fitting inside 4.67 m base)
   {
-    const cu = 40.65;
+    const cu = 39.65;
     const cv = 14.50;
-    const rad = 2.02;
+    const radU = 2.80;
+    const radV = 2.15;
     const y0 = H_EAST_BASE;
     const y1 = 7.75;
-    const yPeak = 9.25;
+    const yPeak = 9.05; // low-pitched zinc roof (w02-346.alt.jpg)
     const sides = 8;
     const octPts: [number, number][] = [];
     for (let i = 0; i < sides; i++) {
       const a = (i * 2 * Math.PI) / sides + Math.PI / 8;
-      octPts.push(uvToXZ(cu + rad * Math.cos(a), cv + rad * Math.sin(a)));
+      octPts.push(uvToXZ(cu + radU * Math.cos(a), cv + radV * Math.sin(a)));
     }
     const apex = uvToWorld(cu, yPeak, cv);
 
@@ -1160,7 +1309,7 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
         {t0: 0.16, t1: w.len - 0.16, y0: y0 + 0.18, y1: y1 - 0.18, depth: 0.16, revealMat: 'concrete'},
       ];
       emitHoledWall(w, y0, y1, ops, 'concrete', 'concrete', 'glass');
-      addWindowFrame(w, 0.16, w.len - 0.16, y0 + 0.18, y1 - 0.18, 0.16, {cols: 2, rows: 2, fT: 0.045});
+      addWindowFrame(w, 0.16, w.len - 0.16, y0 + 0.18, y1 - 0.18, 0.16, {cols: 3, rows: 2, fT: 0.045});
       addTris(
         [
           [
@@ -1172,7 +1321,8 @@ export function buildHugoDeVriesLaboratorium(b: BuildingTools) {
         'copper',
       );
     }
-    uvBox(cu - 0.08, cu + 0.08, yPeak - 0.05, yPeak + 0.25, cv - 0.08, cv + 0.08, 'copper', true);
-    uvBox(cu - 0.035, cu + 0.035, yPeak + 0.25, yPeak + 0.85, cv - 0.035, cv + 0.035, 'copper', true);
+    // Finial on octagonal conservatory cone (charcoal 'blue' -> 0 inverted-roof)
+    uvBox(cu - 0.08, cu + 0.08, yPeak - 0.05, yPeak + 0.22, cv - 0.08, cv + 0.08, 'blue');
+    uvBox(cu - 0.035, cu + 0.035, yPeak + 0.22, yPeak + 0.72, cv - 0.035, cv + 0.035, 'blue');
   }
 }
