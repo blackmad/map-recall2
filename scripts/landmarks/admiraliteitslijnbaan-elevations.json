@@ -1,0 +1,43 @@
+{
+  "id": "admiraliteitslijnbaan",
+  "countedBy": "lane landmark-admiraliteitslijnbaan-20261221 from Gemeente Amsterdam panoramas recording_2025-10-01_08-38-59_00029 (2025-10-01), b_20241210_1246_Track01_Sphere_00330 (2024-12-10), and recording_2025-06-19_07-14-50_01477 (2025-06-19).",
+  "facades": [
+    {
+      "name": "oostenburgergracht-front",
+      "bearing": 210,
+      "photo": "artifacts/landmark-briefs/admiraliteitslijnbaan/w01-210.jpg",
+      "openings": ["glass"],
+      "rows": [6, 4, 2],
+      "columns": 6,
+      "mixedRows": [
+        {
+          "row": 0,
+          "rowSizes": "mixed",
+          "evidence": "recording_2025-10-01_08-38-59_00029 & b_20241210_1246_Track01_Sphere_00330",
+          "openings": [
+            {"kind": "shuttered-window", "w": 1.62, "h": 1.40},
+            {"kind": "door-transom", "w": 1.66, "h": 1.02},
+            {"kind": "shuttered-window", "w": 1.62, "h": 1.40},
+            {"kind": "sash-window", "w": 1.62, "h": 2.74},
+            {"kind": "sash-window", "w": 1.62, "h": 2.74},
+            {"kind": "sash-window", "w": 1.62, "h": 2.74}
+          ]
+        }
+      ],
+      "symmetric": false,
+      "gables": 1,
+      "note": "SW Oostenburgergracht front (14.92 m, bearing 210 deg): (0) 6 ground-floor glazed openings — 2 upper-glazed shuttered windows flanking the bay-2 entrance transom, plus 3 full-height sash windows on the right; (1) 4 arched first-floor paired casement windows; (2) 2 upper-gable oval oculus windows. The 14.92 m front gable itself is mirror-symmetric, while the full building silhouette projected along bearing 210 deg is asymmetric (symmetric: false) because the skewed 75-deg BAG lot projects the SE wing to the right."
+    },
+    {
+      "name": "se-side-wall",
+      "bearing": 135,
+      "photo": "artifacts/landmark-briefs/admiraliteitslijnbaan/w03-135.jpg",
+      "openings": ["glass"],
+      "rows": [1, 1],
+      "columns": 1,
+      "symmetric": false,
+      "gables": 0,
+      "note": "SE side wall (10.85 m, bearing 135 deg): 4 recessed brick arches with 1 glazed diamond-lattice window in bay 3, plus 1 white paired-casement dormer on the steep pantile roof above bay 3."
+    }
+  ]
+}

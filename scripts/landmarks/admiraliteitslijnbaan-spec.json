@@ -1,0 +1,36 @@
+{
+  "id": "admiraliteitslijnbaan",
+  "name": "Admiraliteitslijnbaan (Oostenburgergracht 73)",
+  "heightMetres": 11.45,
+  "bagYear": 1660,
+  "galleryView": {
+    "theta": 3.45,
+    "phi": 1.22
+  },
+  "partyWallBearings": [
+    313
+  ],
+  "partyWallNote": "313: SW half of NW wall (Edge 0, 6.86 m) abuts BAG 0363100012180772 (Oostenburgergracht 75, h=12.51 m, 3DBAG b3_opp_scheidingsmuur=61.99 m²). The remaining 7.86 m NE half of the NW wall (Edge 4, bearing 314 deg) is exposed behind the neighbour and carries inferred recessed brick arches and cut-in courtyard windows.",
+  "surveyedSource": "Exact BAG polygon of pand 0363100012180773 (BAG CC0; Oostenburgergracht 73, Rijksmonument 3960, built 1660 by Daniël Stalpaert as the front building of the Admiralty ropewalk; BAG records 1900 from later renovation) and 3DBAG LoD2.2 roof heights (eaves 4.85 m, ridge 9.85 m, max 10.78 m + crest sculpture; 3DBAG CC BY 4.0) in native east/south metres (scripts/landmarks/admiraliteitslijnbaan-footprints.json). All four exposed walls read from Gemeente Amsterdam panoramas: SW front w01-210 recording_2025-10-01_08-38-59_00029 (2025-10-01) and b_20241210_1246_Track01_Sphere_00330 (2024-12-10); SE side w03-135 recording_2025-06-19_07-14-50_01477 (2025-06-19); NE rear w02-45 TMX7316010203-001195_pano_0001_000098 (2019-05-21); NW exposed rear w04-314 recording_2025-06-19_07-14-50_01490 (2025-06-19), CC BY 4.0. Per-wall inventory in scripts/landmarks/admiraliteitslijnbaan-inventory.json.",
+  "materialOverrides": {
+    "brick": "#766a5d",
+    "greyBrick": "#64594e",
+    "stone": "#dad6c9",
+    "frame": "#e8e5da",
+    "white": "#ece9df",
+    "green": "#2c3a34",
+    "dark": "#343230",
+    "slate": "#525558",
+    "glass": "#4d6475",
+    "blue": "#789bb0",
+    "bronze": "#584137"
+  },
+  "attribution": {
+    "title": "Admiraliteitslijnbaan (Oostenburgergracht 73), Amsterdam",
+    "author": "Map Recall",
+    "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-10-01_08-38-59_00029/",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "Original texture-free flat-colour geometry on the exact BAG polygon of pand 0363100012180773 (CC0) and 3DBAG LoD2.2 roof heights (CC BY 4.0): the 1660 Dutch Baroque brick front gable by Daniël Stalpaert with 6 ground-floor bays (recessed segmental brick arches, fine multi-pane sash windows, dark green shutters, and double panelled entrance with divided transom), 4 arched first-floor paired casement windows, 2 carved sandstone oval oculus windows with projecting white hoist-beam hoods, central Admiralty coat-of-arms relief with draped sandstone swags and vertical festoons, scrolled sandstone klauwstukken, top cornice with corner ball finials and crowning lion-and-crest sculpture, SE wall with 4 recessed blind/windowed brick arches (including diamond-lattice window), white eaves gutter on corbel brackets, steep dark-grey pantile saddle roof with white timber dormer and 3 brick chimneys, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+  }
+}

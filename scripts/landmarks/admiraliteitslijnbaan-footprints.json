@@ -1,0 +1,30 @@
+{
+  "id": "admiraliteitslijnbaan",
+  "pand": "0363100012180773",
+  "source": "Exact BAG polygon of pand 0363100012180773 (Oostenburgergracht 73, Amsterdam; BAG CC0) in native east/south metres around bbox centre [4.924798, 52.367977].",
+  "centre": [4.924798, 52.367977],
+  "areaM2": 186.05,
+  "heights": {
+    "groundNap": 1.805,
+    "eaves": 4.85,
+    "ridge": 9.85,
+    "frontGableCornice": 10.15,
+    "frontCrestTop": 11.45,
+    "rearChimneyTop": 11.05
+  },
+  "polygon": [
+    [-5.574, -3.340],
+    [-10.264, 1.670],
+    [2.719, 9.017],
+    [10.264, 1.225],
+    [-0.136, -9.017]
+  ],
+  "wgs84Ring": [
+    [4.924716, 52.368007],
+    [4.924647, 52.367962],
+    [4.924838, 52.367896],
+    [4.924949, 52.367966],
+    [4.924796, 52.368058],
+    [4.924716, 52.368007]
+  ]
+}
