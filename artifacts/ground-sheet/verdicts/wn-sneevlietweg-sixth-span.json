@@ -1,0 +1,27 @@
+{
+ "pair": "wn-sneevlietweg-sixth-span",
+ "sheet": "blind-sneevlietweg-sixth-span-20261221",
+ "n": 4,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "Blind review by a separate agent that did not build the change (shuffled A/B, no key, beside the street panorama recording_2025-08-01_07-41-26_00105 and the PDOK orthophoto): the after closer in 4 of 4 frames. Remaining faults named: sloping banks where the photo has upright abutments, deck in a thick middle and thin bare ends, railing only over the middle and dark instead of blue.",
+ "valid": true,
+ "after": 4,
+ "pairs": [
+  {
+   "row": "street",
+   "before": "6645247a0c34baa28df2dc353a0835d8450bc2c1",
+   "after": "c4a2b69f91b70944b5bafd13a35277e19e8bab07"
+  },
+  {
+   "row": "air",
+   "before": "3328de1dd6589776d226221e43ad23b4d7ebacf2",
+   "after": "a1ef5a5e643522e0401c67fd4000b28d059a4c04"
+  },
+  {
+   "row": "phone",
+   "before": "cd936defa4cf34fc801ffa924526cffc8d5efe56",
+   "after": "588c987d4b7fe282502bfc64311b12735061d41c"
+  }
+ ]
+}

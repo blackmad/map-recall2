@@ -11,6 +11,11 @@
 
 - **Casino template (`retailIndependents.ts`, `shopTrades.ts`, `shopProps/archetypes/`):** gambling halls and arcades (amenity casino/gambling, leisure adult_gaming_centre/amusement_arcade, or a CASINO/GOKHAL/SPEELHAL name) draw a dark front with a lit gold name and a room of slot cabinets; before, Flash Casino and Casino City drew the brown-bar look.
 - **Family rows routed by name (`familyTradeForName`, `scripts/retail-ground/build-family-trades.ts`):** 71 rows that only had a generic family front (famServices/famHealth/famHoreca/famFood) took a trade from their name into the extract's `trade` map: office 31 (banks, car rental, funeral, storage, parcel points), daycare 12, casino 13, practice 6, locksmith (shoe repair) 3, erotic 3, brown bar 2, cocktail bar 1. Left on family fronts: famServices 108, famHealth 11, famHoreca 120 (118 unnamed), famFood 16. World cells recompiled, since the default world adopts compiled cells without re-decorating.
+## The Henk Sneevlietweg's sixth span, over the Naaldwijkstraat (2026-12-21)
+
+- **Fault (David: "the missing viaducts on the right"):** the junction has six spans, its record five decks. The north carriageway (`32011117`, BGT deck `G0363.94c0e30354334638bd1fb062526c4c64`) had none and fell from 6.3 to -0.4 m into the Naaldwijkstraat.
+- **Fix:** record `henk-sneevlietweg-naaldwijkstraat-north` in `data/crossings/a10.json`, separate because its end levels would enter the grades of the A10 span beside it; and floors under it for `159254426`, `1156300888` and `1156300889` (humps of up to 4.5 m). It draws by `decksOverFloors`, without the allow-list.
+- `CANAL_CELLS=<key>` plans one cell with `stage-under-rail.ts` in seconds instead of minutes. Test: `registeredDecks.test.ts` "the Henk Sneevlietweg north carriageway spans the Naaldwijkstraat".
 
 ## Martini Houseboat rebuilt as a flat-roofed square concrete woonark (2026-12-21)
 
