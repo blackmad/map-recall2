@@ -571,3 +571,21 @@ test('GroundStore default mode: Jan van Galenstraat and Cornelis Lelylaan decks 
     assert.ok(z - under > 4.5, `${id}: ${(z - under).toFixed(2)} m over the A10's level`);
   }
 });
+
+// David 2026-12-21 ("the missing viaducts on the right"): the junction has six spans and its record five decks. The Henk
+// Sneevlietweg's north carriageway (32011117) over the Naaldwijkstraat (159254426) fell from 6.3 to -0.4 m into the street.
+test('GroundStore default mode: the Henk Sneevlietweg north carriageway spans the Naaldwijkstraat', { skip: !haveCells, timeout: 300_000 }, async () => {
+  const { GroundStore, toLocal } = await import('./groundStore');
+  const store = new GroundStore(read, { parks: true, roads: true, rails: true });
+  await store.init();
+  const [x, y] = toLocal(4.842092, 52.345914), input = await store.cellInput(store.cellAt(x, y), 0);
+  const mine = input.decks.filter(e => e.profile.registered === 'henk-sneevlietweg-naaldwijkstraat-north');
+  assert.ok(mine.length, 'the span has a registered deck');
+  let best = Infinity, z = NaN;
+  for (const e of mine) for (let i = 0; i < e.profile.s.length; i++) { const d = Math.hypot(e.profile.x[i] - x, e.profile.y[i] - y); if (d < best) { best = d; z = e.z[i]; } }
+  assert.ok(best < 5, `the deck passes over the street (${best.toFixed(1)} m)`);
+  for (const at of [[4.842092, 52.345914], [4.84197, 52.34592], [4.842176, 52.34591]] as const) {
+    const p = toLocal(at[0], at[1]), clear = z - store.surface.ground(p[0], p[1]);
+    assert.ok(clear > 5.5, `${at}: ${clear.toFixed(2)} m from the street to the deck top`);
+  }
+});
