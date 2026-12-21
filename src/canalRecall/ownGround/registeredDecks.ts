@@ -38,6 +38,7 @@ import type { DeckProfile } from '../elevation/bridgeDeck.js';
 import { insideRing, type Carries, type CrossingRuntime, type LngLat } from './crossings.js';
 import type { Vec2 } from './surface.js';
 import { ABUTMENT_M, APPROACH_M, DRY_WAY_DECK, WAY_DECK_STEP_M, type WayDeckInput } from './wayDecks.js';
+import DEFAULT_ROAD_DECKS from './defaultRoadDecks.json' with { type: 'json' };
 
 /** The carried kinds a registered dry deck is built for (rail, metro and tram decks are railSpans.ts's, via crossingIndex). */
 export const ROAD_CARRIES: ReadonlySet<Carries> = new Set<Carries>(['road', 'motorway', 'cycle', 'foot']);
@@ -125,15 +126,24 @@ export function registeredDeckAt(decks: readonly RegisteredDeck[], x: number, y:
 }
 
 /**
- * The registered road decks whose crossing record (`d.id`) has at least one deck ring covering a point of a lowered
- * street floor (`underRailFloors.json`). Keeping all sibling decks of a matched record ensures multi-span junctions
- * such as `henk-sneevlietweg-a10-junction` draw their spans over the motorway alongside the spans over side streets,
- * without turning on the crossing register's floor caps or disabling `underRailFloors`.
+ * The reviewed records drawn in default mode although none of their decks covers a lowered street floor
+ * (defaultRoadDecks.json, lane default-road-viaducts-20261221): each measured one by one with its deck on, in today's
+ * default (no floor caps): check:viaducts no worse than without it, and check-under-decks no newly blocked way under
+ * it. The evidence for each is in the JSON (`why`); the records left off, with their reasons, are in `off`.
  */
-export function decksOverFloors(decks: readonly RegisteredDeck[], floors: readonly { pts: readonly LngLat[] }[], project: (p: LngLat) => Vec2): RegisteredDeck[] {
-  if (!decks.length || !floors.length) return [];
+export const DEFAULT_ROAD_DECK_RECORDS: ReadonlySet<string> = new Set((DEFAULT_ROAD_DECKS.on as { id: string }[]).map(r => r.id));
+
+/**
+ * The registered road decks whose crossing record (`d.id`) has at least one deck ring covering a point of a lowered
+ * street floor (`underRailFloors.json`), or is listed in `also` (DEFAULT_ROAD_DECK_RECORDS: a city street over the A10
+ * crosses only the motorway, no lowered floor). Keeping all sibling decks of a matched record ensures multi-span
+ * junctions such as `henk-sneevlietweg-a10-junction` draw their spans over the motorway alongside the spans over side
+ * streets, without turning on the crossing register's floor caps or disabling `underRailFloors`.
+ */
+export function decksOverFloors(decks: readonly RegisteredDeck[], floors: readonly { pts: readonly LngLat[] }[], project: (p: LngLat) => Vec2, also: ReadonlySet<string> = new Set()): RegisteredDeck[] {
+  if (!decks.length || (!floors.length && !also.size)) return [];
   const pts = floors.flatMap(f => f.pts.map(project));
-  const matched = new Set<string>();
+  const matched = new Set<string>([...also].filter(id => decks.some(d => d.id === id)));
   for (const d of decks) {
     if (matched.has(d.id)) continue;
     if (pts.some(([x, y]) => x >= d.box[0] && x <= d.box[2] && y >= d.box[1] && y <= d.box[3] && insideRing(d.ring, x, y))) matched.add(d.id);

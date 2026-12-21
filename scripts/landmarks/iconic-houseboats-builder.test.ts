@@ -141,24 +141,27 @@ test('addBowWindlassAndAnchors conforms anchors to curved bows (angled along hul
   }
 });
 
+test('Mondrian houseboat is a flat-roofed rectangular concrete woonark (not a curved-bow barge)', () => {
+  const spec = ICONIC_HOUSEBOATS.find(s => s.id === 'houseboat-mondrian-bilderdijk')!;
+  assert.equal(spec.hullShape, 'rect');
+  assert.equal(spec.roofStyle, 'flat');
+});
+
 test('every curved-bow houseboat cabin AND roof overhang stays inside both port and starboard hull edges', () => {
-  const TRACED_WITH_CABIN = [...GENERIC_TRACED, 'houseboat-mondrian-bilderdijk'];
-  for (const id of TRACED_WITH_CABIN) {
+  for (const id of GENERIC_TRACED) {
     const spec = ICONIC_HOUSEBOATS.find(s => s.id === id)!;
     const f = fitBoatFrame(fps[id].ring);
     const hull = buildLoftedShipHull(f, silent as never, {
       hullHeight: spec.hullHeight,
       hullColour: spec.hullColour,
-      bulwarkHeight: id === 'houseboat-mondrian-bilderdijk' ? 0.28 : 0.32,
-      stations: id === 'houseboat-mondrian-bilderdijk' ? 76 : 84,
+      bulwarkHeight: 0.32,
+      stations: 84,
     });
     const cw = f.W * spec.cabinWidthShare;
     const rawCl = f.L * spec.cabinLengthShare;
-    const shift = id === 'houseboat-mondrian-bilderdijk' ? 0.3 : spec.wheelhouse ? -f.L * 0.055 : 0;
-    const fwdLimit = id === 'houseboat-mondrian-bilderdijk' ? -Infinity : -f.L * 0.38 + 0.73;
-    const roof = id === 'houseboat-mondrian-bilderdijk'
-      ? { outerW: 0.12 + 0.055, outerL: 0.16 }
-      : sharedRoofOverhang(spec.roofStyle, spec.hullShape);
+    const shift = spec.wheelhouse ? -f.L * 0.055 : 0;
+    const fwdLimit = -f.L * 0.38 + 0.73;
+    const roof = sharedRoofOverhang(spec.roofStyle, spec.hullShape);
     const fit = fitCabinInsideHull(hull.halfWidthAt, cw, rawCl, shift, fwdLimit, {
       overhangW: roof.outerW,
       overhangL: roof.outerL,
@@ -180,28 +183,25 @@ test('every curved-bow houseboat cabin AND roof overhang stays inside both port 
 });
 
 test('bow and stern deck planters on curved-bow houseboats stay inside the curved gunwale and clear of the windlass', () => {
-  const TRACED_WITH_PLANTERS = [...GENERIC_TRACED, 'houseboat-mondrian-bilderdijk'];
-  for (const id of TRACED_WITH_PLANTERS) {
+  for (const id of GENERIC_TRACED) {
     const spec = ICONIC_HOUSEBOATS.find(s => s.id === id)!;
     if (!spec.features.includes('planters')) continue;
     const f = fitBoatFrame(fps[id].ring);
     const hull = buildLoftedShipHull(f, silent as never, {
       hullHeight: spec.hullHeight,
       hullColour: spec.hullColour,
-      bulwarkHeight: id === 'houseboat-mondrian-bilderdijk' ? 0.28 : 0.32,
-      stations: id === 'houseboat-mondrian-bilderdijk' ? 76 : 84,
+      bulwarkHeight: 0.32,
+      stations: 84,
     });
     const cw = f.W * spec.cabinWidthShare;
-    const roof = id === 'houseboat-mondrian-bilderdijk'
-      ? { outerW: 0.12 + 0.055, outerL: 0.16 }
-      : sharedRoofOverhang(spec.roofStyle, spec.hullShape);
-    const shift = id === 'houseboat-mondrian-bilderdijk' ? 0.3 : spec.wheelhouse ? -f.L * 0.055 : 0;
-    const fwdLimit = id === 'houseboat-mondrian-bilderdijk' ? -Infinity : -f.L * 0.38 + 0.73;
+    const roof = sharedRoofOverhang(spec.roofStyle, spec.hullShape);
+    const shift = spec.wheelhouse ? -f.L * 0.055 : 0;
+    const fwdLimit = -f.L * 0.38 + 0.73;
     const fit = fitCabinInsideHull(hull.halfWidthAt, cw, f.L * spec.cabinLengthShare, shift, fwdLimit, {
       overhangW: roof.outerW,
       overhangL: roof.outerL,
     });
-    const windlassS = id === 'houseboat-mondrian-bilderdijk' ? undefined : -f.L * 0.38;
+    const windlassS = -f.L * 0.38;
     const candidates: { s: number; t: number; scale: number; sMin: number; sMax: number; dir: -1 | 1; wl?: number }[] = [
       { s: -f.L * 0.40, t: -cw * 0.25, scale: 0.95, sMin: -f.L * 0.46, sMax: fit.cabinShift - fit.cl / 2 - roof.outerL - 0.15, dir: 1, wl: windlassS },
       { s: -f.L * 0.40 + 0.55, t: cw * 0.24, scale: 0.82, sMin: -f.L * 0.46, sMax: fit.cabinShift - fit.cl / 2 - roof.outerL - 0.15, dir: 1, wl: windlassS },

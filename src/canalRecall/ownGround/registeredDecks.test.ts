@@ -8,7 +8,7 @@ import { gunzipSync } from 'node:zlib';
 import { capRecordFloors, capViaductFloor, RAIL_VIADUCTS } from './railViaducts';
 import { allFloorCaps, CAP_ACROSS_DEPTH_M, CAP_GAP_M, CAP_GRADE, capGroups, cappedRelief, floorCapsNear, reliefCapIndex, taperedCapIndex, underFloorCap } from './groundV2Caps';
 import { CROSSINGS, floorCaps, insideRing, type LngLat } from './crossings';
-import { CARRIED_DECK_TOL_M, CARRIED_GAP_M, CARRIED_LIFT_M, carriedStretches, claimSpan, cutWaterDeckAt, decksOverFloors, GRADE_CHAIN_MAX_M, gradeTarget, registeredDeckAt, registeredDeckProfile, registeredRoadDecks, RING_REACH_MAX_M, slicePolyline, type CarriedCandidate, type RegisteredDeck, waterDeckUnder } from './registeredDecks';
+import { CARRIED_DECK_TOL_M, CARRIED_GAP_M, CARRIED_LIFT_M, carriedStretches, claimSpan, cutWaterDeckAt, DEFAULT_ROAD_DECK_RECORDS, decksOverFloors, GRADE_CHAIN_MAX_M, gradeTarget, registeredDeckAt, registeredDeckProfile, registeredRoadDecks, RING_REACH_MAX_M, slicePolyline, type CarriedCandidate, type RegisteredDeck, waterDeckUnder } from './registeredDecks';
 import { measuredDeckBody } from './decks';
 import { GroundSurface, type Vec2 } from './surface';
 import { sealTJunctions } from './tjSeal';
@@ -514,4 +514,60 @@ test('decksOverFloors keeps all sibling decks of a matched crossing record (henk
   // Only spanA covers a lowered floor point; sibling spanB over the motorway must be kept too, while unrelated is dropped.
   const kept = decksOverFloors([spanA, spanB, unrelated], [{ pts: [[5, 5]] }], proj);
   assert.deepEqual(kept, [spanA, spanB]);
+});
+
+test('decksOverFloors: records in `also` keep all their decks without a lowered floor (defaultRoadDecks.json)', () => {
+  const proj = (p: LngLat): Vec2 => [p[0], p[1]];
+  const a1 = deck({ id: 'over-a10', ring: square(0, 0, 10, 10), box: [0, 0, 10, 10] });
+  const a2 = deck({ id: 'over-a10', ring: square(20, 0, 30, 10), box: [20, 0, 30, 10] });
+  const floored = deck({ id: 'floored', ring: square(50, 0, 60, 10), box: [50, 0, 60, 10] });
+  const other = deck({ id: 'other', ring: square(100, 0, 110, 10), box: [100, 0, 110, 10] });
+  // No floors at all: only the listed record, both its decks; an id with no deck adds nothing.
+  assert.deepEqual(decksOverFloors([a1, a2, floored, other], [], proj, new Set(['over-a10', 'not-loaded'])), [a1, a2]);
+  // With floors: the listed record beside the floored one, in the decks' order; the rest dropped.
+  assert.deepEqual(decksOverFloors([a1, a2, floored, other], [{ pts: [[55, 5]] }], proj, new Set(['over-a10'])), [a1, a2, floored]);
+  // Without `also` the old rule holds.
+  assert.deepEqual(decksOverFloors([a1, a2, floored, other], [{ pts: [[55, 5]] }], proj), [floored]);
+});
+
+// Lane default-road-viaducts-20261221: the city streets over the A10 that cross only the motorway (no lowered floor
+// under them) drew flat across it in default mode. Named regressions: Jan van Galenstraat (4.8417, 52.3720), Cornelis
+// Lelylaan (4.8424-4.8429, 52.3577-52.3582) on; Zuiderzeeweg (4.9667, 52.3900) held off (check:viaducts deck-end teeth
+// 41.5 -> 64.5 m with its deck on).
+const A10_ON = ['auto-jan-van-galenstraat-3959-226', 'auto-cornelis-lelylaan-3884-1301', 'auto-cornelis-lelylaan-3915-1359'];
+test('DEFAULT_ROAD_DECK_RECORDS: reviewed road-over-road records only, on and off apart, the A10 named places', async () => {
+  const file = (await import('./defaultRoadDecks.json', { with: { type: 'json' } })).default as { on: { id: string; why: string }[]; off: { id: string; why: string }[] };
+  const off = new Set(file.off.map(r => r.id));
+  for (const id of DEFAULT_ROAD_DECK_RECORDS) {
+    const r = CROSSINGS.find(q => q.id === id);
+    assert.ok(r, `${id}: no such record in runtime.json`);
+    assert.ok(r.reviewed && r.kind === 'road-over-road' && r.plan.decks.length, `${id}: not a reviewed road-over-road record with decks`);
+    assert.ok(!off.has(id), `${id}: both on and off`);
+  }
+  for (const r of [...file.on, ...file.off]) assert.ok(r.why.length > 10, `${r.id}: no evidence or reason`);
+  for (const id of A10_ON) assert.ok(DEFAULT_ROAD_DECK_RECORDS.has(id), `${id}: drawn in default mode`);
+  assert.ok(!DEFAULT_ROAD_DECK_RECORDS.has('auto-zuiderzeeweg-4534-2213') && off.has('auto-zuiderzeeweg-4534-2213'), 'Zuiderzeeweg held off, with its reason');
+});
+
+test('GroundStore default mode: Jan van Galenstraat and Cornelis Lelylaan decks span the A10 at their record level', { skip: !haveCells, timeout: 300_000 }, async () => {
+  const { GroundStore, toLocal } = await import('./groundStore');
+  const store = new GroundStore(read, { parks: true, roads: true, rails: true });
+  await store.init();
+  const ids = new Set(store.registeredDecks.map(d => d.id));
+  for (const id of A10_ON) assert.ok(ids.has(id), `${id}: a default-mode registered deck`);
+  const datum = store.relief.sceneDatumNAP;
+  for (const id of A10_ON) {
+    const r = CROSSINGS.find(q => q.id === id)!, ring = r.plan.decks[0].ring.map(p => toLocal(p[0], p[1]));
+    const cx = ring.reduce((s, p) => s + p[0], 0) / ring.length, cy = ring.reduce((s, p) => s + p[1], 0) / ring.length;
+    const input = await store.cellInput(store.cellAt(cx, cy), 0);
+    const mine = input.decks.filter(e => e.profile.registered === id);
+    assert.ok(mine.length, `${id}: a registered deck profile in the cell (got ${input.decks.filter(e => e.profile.registered).map(e => e.profile.registered).join(', ')})`);
+    // Its top over the middle of the ring stands at the record's deck top (not on the relief: before, the street drew flat across the motorway).
+    let best = Infinity, z = NaN;
+    for (const e of mine) for (let i = 0; i < e.profile.s.length; i++) { const d = Math.hypot(e.profile.x[i] - cx, e.profile.y[i] - cy); if (d < best) { best = d; z = e.z[i]; } }
+    const top = r.heights.deckTop! - datum, under = r.heights.streetUnder! - datum;
+    assert.ok(best < 15, `${id}: deck passes the ring's middle (${best.toFixed(1)} m)`);
+    assert.ok(Math.abs(z - top) < 0.75, `${id}: deck top ${z.toFixed(2)} vs record ${top.toFixed(2)}`);
+    assert.ok(z - under > 4.5, `${id}: ${(z - under).toFixed(2)} m over the A10's level`);
+  }
 });

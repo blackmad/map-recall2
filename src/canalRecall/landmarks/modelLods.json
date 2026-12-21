@@ -11301,15 +11301,15 @@
   "far": true
  },
  "houseboat-mondrian-bilderdijk": {
-  "sourceHash": "25c664173fd9a90d",
+  "sourceHash": "4bef0337d9b4f703",
   "buildVersion": 2,
-  "bytes": 40824,
-  "triangles": 1267,
+  "bytes": 29800,
+  "triangles": 792,
   "lod2": {
-   "sourceHash": "25c664173fd9a90d",
+   "sourceHash": "4bef0337d9b4f703",
    "buildVersion": 6,
-   "bytes": 6948,
-   "triangles": 157
+   "bytes": 6136,
+   "triangles": 112
   }
  },
  "kinkerstraat-265": {
