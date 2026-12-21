@@ -20,6 +20,8 @@ import { RoadIndex } from '../../src/canalRecall/ownGround/roadSurfaces.ts';
 import { setSourceTracing, sourceCode } from '../../src/canalRecall/ownGround/sourceTrace.ts';
 
 export const GRID_M = 0.2, MIN_WIDTH_M = 1, NOISE_M2 = 0.4, SEAM_M = 0.25;
+/** Ahead of a piece's end, in grid steps: a mouth may stop this short of a bridge's red (laneStrips.ts STRIP_MOUTH_SHORT). */
+const AHEAD = [4, 6, 8, 10];
 /** A known piece's place: this near, metres. */
 export const KNOWN_REACH_M = 6;
 interface Known { at: [number, number]; m2: number; why: string }
@@ -52,7 +54,7 @@ export function redWedges(red: { positions: ArrayLike<number>; indices: ArrayLik
     let xx = 0, xy = 0, yy = 0; for (const [i, j] of piece) { xx += (i - mx) ** 2; xy += (i - mx) * (j - my); yy += (j - my) ** 2; }
     const th = 0.5 * Math.atan2(2 * xy, xx - yy), ux = Math.cos(th), uy = Math.sin(th), along = piece.map(([i, j]) => (i - mx) * ux + (j - my) * uy);
     const lo = Math.min(...along), hi = Math.max(...along), len = (hi - lo) * GRID_M + GRID_M, touch = [0, 0];
-    piece.forEach(([i, j], q) => { const f = (along[q] - lo) / (hi - lo || 1), end = f < 1 / 3 ? 0 : f > 2 / 3 ? 1 : -1; if (end >= 0 && [[2, 0], [-2, 0], [0, 2], [0, -2]].some(([di, dj]) => off.has(`${i + di},${j + dj}`) || index.classAt((i + di) * GRID_M, (j + dj) * GRID_M) === 'cycle')) touch[end]++; });
+    piece.forEach(([i, j], q) => { const f = (along[q] - lo) / (hi - lo || 1), end = f < 1 / 3 ? 0 : f > 2 / 3 ? 1 : -1; if (end >= 0 && [[2, 0], [-2, 0], [0, 2], [0, -2], ...(end ? AHEAD : AHEAD.map(q => -q)).map(q => [Math.round(ux * q), Math.round(uy * q)])].some(([di, dj]) => off.has(`${i + di},${j + dj}`) || index.classAt((i + di) * GRID_M, (j + dj) * GRID_M) === 'cycle')) touch[end]++; });
     const ends = touch.filter(v => v > 0).length;
     if (m2 / len >= MIN_WIDTH_M && ends === 2) { mouths++; continue; }
     if (m2 < NOISE_M2 || m2 / len < SEAM_M) continue;

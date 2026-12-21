@@ -38,6 +38,10 @@ export const STRIP_WIDTH_HALF = 4;
 export const STRIP_OWNED_SHARE = 0.25;
 /** Stations either side of a mouth where the strip keeps its own width: the fietspad's corner is rounded or tapered there. */
 export const STRIP_MOUTH_EASE = 2;
+/** A mouth may stop this many segments short where a bridge's own red takes the lane on. */
+export const STRIP_MOUTH_SHORT = 2;
+/** The most a strip's side widens from one station to the next on its way into a mouth, metres. */
+export const STRIP_TAPER = 0.35;
 /** A strip held to a fietspad narrower than this at a station ends there, metres. */
 export const STRIP_HELD_MIN_M = 0.4;
 /** Crossing tags that end a strip (the road crossing's own marking takes over). */
@@ -304,9 +308,9 @@ function emit(m: MeshArrays, strip: Strip, height: HeightFn, index: RoadIndex, e
   // The row's reach to the left and right of its centre: off a mouth no farther than the surveyed fietspad (David
   // 2026-12-21, Kinkerstraat / Nassaukade: the cycleway lies some dm off the survey's edge, and the strip's part outside
   // it stood in the asphalt as red wedges). Null: no fietspad to lie on.
-  const reach = pts.map((p, i): readonly [number, number] | null => {
+  const reachAt = (p: Vec2, i: number, held: boolean): readonly [number, number] | null => {
     const h = wid[i] / 2;
-    if (!strip.held[i]) return [h, h];
+    if (!held) return [h, h];
     // Read halfway to the stations either side too: the quads between them stay off the asphalt where the edge bends.
     const [nx, ny] = nrm[i], at = (t: number) => [0, 0.5, -0.5].every(o => index.classAt(p[0] + nx * t + ny * o * STRIP_STEP_M, p[1] + ny * t - nx * o * STRIP_STEP_M) !== 'carriage');
     if (!at(0)) return null;
@@ -314,7 +318,8 @@ function emit(m: MeshArrays, strip: Strip, height: HeightFn, index: RoadIndex, e
     while (l < h && at(Math.min(h, l + 0.05))) l = Math.min(h, l + 0.05);
     while (r < h && at(-Math.min(h, r + 0.05))) r = Math.min(h, r + 0.05);
     return l + r < STRIP_HELD_MIN_M ? null : [l, r];
-  });
+  };
+  const reach = pts.map((p, i) => reachAt(p, i, strip.held[i]));
   // Three vertices per row (left, centre, right) cut transverse chord sag/float by 4x so wide strips hug road crowns
   // and hollows without poking through zebra paint (+6 mm above) or dipping under the asphalt/fietspad surface.
   const row = (i: number): [number, number, number] => {
@@ -327,17 +332,32 @@ function emit(m: MeshArrays, strip: Strip, height: HeightFn, index: RoadIndex, e
     ];
   };
   // Segments not drawn. A corner in a way deck's blend: the survey's own fietspad is drawn there (the strip's corner would
-  // climb with the blend). A mouth is drawn whole or not at all: with one segment left out its red stopped in the middle
-  // of the road (Jan van Galenstraat 4.84154,52.37196, 31 m2 of it).
-  const bad = pts.map((p, k) => { if (!reach[k]) return true; if (!offLimits) return false; const h = wid[k] / 2, [nx, ny] = nrm[k]; return offLimits(p[0] + nx * h, p[1] + ny * h) || offLimits(p[0] - nx * h, p[1] - ny * h); });
-  const cut = pts.map((_, i) => i + 1 >= n || bad[i] || bad[i + 1]);
+  // climb with the blend). A mouth is drawn whole but for its last STRIP_MOUTH_SHORT segments against that blend (the
+  // lane goes on there on the bridge's own red: Jan van Galenstraat 4.84154,52.37196), or not at all: its red stopped in
+  // the middle of the road. Where a mouth goes, the stations beside it are held to the fietspad again.
+  const blend = pts.map((p, k) => { if (!offLimits) return false; const h = wid[k] / 2, [nx, ny] = nrm[k]; return offLimits(p[0] + nx * h, p[1] + ny * h) || offLimits(p[0] - nx * h, p[1] - ny * h); });
+  const segments = () => pts.map((_, i) => i + 1 >= n || !reach[i] || !reach[i + 1] || blend[i] || blend[i + 1]);
+  let cut = segments();
+  const gone: [number, number][] = [];
   for (let i = 0; i < n;) {
     if (strip.on[i]) { i++; continue; }
     let j = i; while (j + 1 < n && !strip.on[j + 1]) j++;
-    const a = Math.max(0, i - 1), b = Math.min(n - 2, j);
     // Its red must meet the drawn strip on both sides too.
-    if (cut.slice(Math.max(0, a - STRIP_MOUTH_EASE + 1), Math.min(n - 1, b + STRIP_MOUTH_EASE)).includes(true)) for (let k = a; k <= b; k++) cut[k] = true;
+    const a = Math.max(0, i - STRIP_MOUTH_EASE), b = Math.min(n - 2, j + STRIP_MOUTH_EASE - 1), first = cut.indexOf(false, a), last = cut.lastIndexOf(false, b);
+    if (first < 0 || first > b || last < a || first - a + (b - last) > STRIP_MOUTH_SHORT || cut.slice(first, last + 1).includes(true)) gone.push([Math.max(0, i - 1), Math.min(n - 2, j)]);
     i = j + 1;
+  }
+  if (gone.length) {
+    for (const [a, b] of gone) for (let k = Math.max(0, a - STRIP_MOUTH_EASE); k <= Math.min(n - 1, b + 1 + STRIP_MOUTH_EASE); k++) if (strip.on[k]) reach[k] = reachAt(pts[k], k, true);
+    cut = segments();
+    for (const [a, b] of gone) for (let k = a; k <= b; k++) cut[k] = true;
+  }
+  // From a held row into a mouth each side widens by at most STRIP_TAPER a station: at an island's nose the full width
+  // stood beside the held one as a tooth (Jan van Galenstraat, blind review 2026-12-22).
+  for (const step of [1, -1]) for (let i = step > 0 ? 1 : n - 2; i >= 0 && i < n; i += step) {
+    const q = reach[i], w = reach[i - step];
+    if (!q || !w || (strip.held[i] && strip.on[i])) continue;
+    reach[i] = [Math.min(q[0], w[0] + STRIP_TAPER), Math.min(q[1], w[1] + STRIP_TAPER)];
   }
   let metres = 0, prev: [number, number, number] | null = null, prevI = -1;
   for (let i = 0; i + 1 < n; i++) {
