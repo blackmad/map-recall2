@@ -31,13 +31,13 @@
     {
       "name": "se-side-wall",
       "bearing": 135,
-      "photo": "artifacts/landmark-briefs/admiraliteitslijnbaan/w03-135.jpg",
+      "photo": "artifacts/landmark-briefs/admiraliteitslijnbaan/w03-135.alt.jpg",
       "openings": ["glass"],
       "rows": [1, 1],
       "columns": 1,
       "symmetric": false,
       "gables": 0,
-      "note": "SE side wall (10.85 m, bearing 135 deg): 4 recessed brick arches with 1 glazed diamond-lattice window in bay 3, plus 1 white paired-casement dormer on the steep pantile roof above bay 3."
+      "note": "SE side wall (10.85 m, bearing 135 deg, van-free w03-135.alt.jpg): 4 recessed brick arches with full-height white-framed entrance doorway in bay 3 (2 narrow glazed sidelights flanking the arched dark-green door, plus 1 rectangular diamond-lattice bovenlicht transom above), and 1 light-cheeked 4x4 paired-casement white dormer on the steep pantile roof above bay 3."
     }
   ]
 }

@@ -12,17 +12,20 @@ import source from './admiraliteitslijnbaan-footprints.json';
  *
  * Exact BAG polygon (5 vertices, 186.05 m²):
  *   - Edge front (SW 210 deg, 14.92 m, Oostenburgergracht): 1660 Dutch Baroque truncated
- *     brick gable with 6 ground bays (5 recessed segmental brick arches + bay-2 flat-headed
- *     double panelled entrance with divided transom; bays 1 & 3 with dark green lower shutters,
- *     bays 4-6 full multi-pane sash), 4 first-floor recessed arched paired casements, 2 carved
- *     sandstone oval oculus windows with projecting white hoist-beam hoods, central Admiralty
- *     coat of arms with draped sandstone swags and vertical festoons, scrolled sandstone
- *     klauwstukken, diagonal sandstone coping, horizontal top cornice with corner ball finials
- *     and crowning lion-and-crest sculpture.
- *   - Edge SE (134 deg, 10.85 m): 4 recessed segmental brick arches (3 blind, bay 3 with cut-in
- *     white-framed diamond-lattice window), iron wall anchors, white timber box gutter on 16
- *     corbel brackets, steep dark-grey pantile saddle roof with paired-casement white dormer
- *     and 3 brick chimneys.
+ *     brick gable with raised shoulders (5.45 m), wide top cornice (t 3.02..11.90 m, 8.88 m wide,
+ *     y 10.35 m), 6 ground bays (5 recessed segmental brick arches + bay-2 flat-headed double
+ *     panelled entrance with divided transom; bays 1 & 3 with dark green lower shutters, bays 4-6
+ *     full 4x6 multi-pane sash), 4 first-floor recessed arched 4x3 paired casements, 2 carved
+ *     sandstone oval oculus windows (t 3.59 & 11.33 m) with projecting white hoist-beam hoods,
+ *     central Admiralty coat of arms with smooth curved sandstone swags and tapered vertical fruit
+ *     festoons (t 4.95 & 9.97 m, y 6.90..9.80 m), scrolled sandstone klauwstukken on 5.45 m
+ *     shoulders, diagonal sandstone coping, corner ball finials, articulated crowning rampant
+ *     lions + Admiralty crest sculpture, and vertical + diagonal iron wall anchors.
+ *   - Edge SE (134 deg, 10.85 m): 4 recessed segmental brick arches (3 blind, bay 3 with full-height
+ *     white-framed entrance doorway y 0..3.35 m: arched dark-green door, glazed sidelights, thick
+ *     transom, and rectangular diamond/W-lattice bovenlicht), 4 iron wall anchors, white timber
+ *     box gutter on 16 corbel brackets, steep dark-grey pantile saddle roof with zinc NE verge
+ *     flashing, light-cheeked 4x4 paired-casement white dormer, and 3 brick chimneys.
  *   - Edge NE rear (45 deg, 14.60 m): full triangular brick gable with dark verge coping,
  *     apex brick chimney stack, and inferred cut-in multi-pane rear windows.
  *   - Edge NW exposed rear (314 deg, 7.86 m): 2 inferred cut-in courtyard windows with brick
@@ -32,8 +35,9 @@ import source from './admiraliteitslijnbaan-footprints.json';
  */
 
 const EAVES_Y = 4.85;
+const SHOULDER_Y = 5.45;
 const RIDGE_Y = 9.85;
-const FRONT_TOP_Y = 10.15;
+const FRONT_TOP_Y = 10.35;
 const REAR_APEX_Y = 10.05;
 
 /** Place an ExtrudeGeometry (authored in local x=t, y=up, z=0..depth) onto wall Face `f` spanning o0..o0+depth. */
@@ -180,7 +184,6 @@ function addWindowJoinery(
 
   const it0 = t0 + fw, it1 = t1 - fw;
   const iy0 = y0 + fw, iy1 = y1 - fw;
-  // Muntins sit 5 cm clear of the glass plane (oBack) and recessed cleanly inside oFront
   const om0 = oBack + 0.05, om1 = Math.max(oBack + 0.08, oFront - 0.02);
 
   if (opts?.centerMullion) {
@@ -192,9 +195,7 @@ function addWindowJoinery(
   if (opts?.shutterBottomY !== undefined) {
     const sy = opts.shutterBottomY;
     const sc: C = opts.shutterColor ?? 'green';
-    // Horizontal transom between shutters and upper glazing
     bar(acc, fc, f, it0, it1, sy - 0.045, sy + 0.045, oBack, oFront);
-    // Twin dark-green wooden shutters filling lower half (no extra plane behind them!)
     const tm = (it0 + it1) / 2;
     bar(acc, sc, f, it0, tm - 0.015, iy0, sy - 0.045, oBack, oFront - 0.04);
     bar(acc, sc, f, tm + 0.015, it1, iy0, sy - 0.045, oBack, oFront - 0.04);
@@ -230,7 +231,7 @@ function addWindowJoinery(
   }
 }
 
-/** Add a projecting brick relieving arch ring above a segmental niche (sits cleanly 0.06 m proud of wall). */
+/** Add a projecting brick relieving arch ring above a segmental niche (0.06 m proud of wall). */
 function addBrickArchRing(
   b: BuildingTools,
   f: Face,
@@ -275,13 +276,101 @@ function addWallAnchor(acc: Acc, f: Face, tc: number, y0: number, y1: number, oB
   bar(acc, 'dark', f, tc - 0.06, tc + 0.06, y1 - 0.04, y1 + 0.03, oBase, oBase + 0.07);
 }
 
+/** Add an angled wrought-iron diagonal tie-bar anchor parallel to the gable slope. */
+function addDiagonalAnchor(
+  b: BuildingTools,
+  f: Face,
+  t0: number, y0: number,
+  t1: number, y1: number,
+  oBase = 0,
+) {
+  const dx = t1 - t0, dy = y1 - y0;
+  const len = Math.hypot(dx, dy);
+  const px = (-dy / len) * 0.042, py = (dx / len) * 0.042;
+  const sh = new T.Shape();
+  sh.moveTo(t0 - px, y0 - py);
+  sh.lineTo(t1 - px, y1 - py);
+  sh.lineTo(t1 + px, y1 + py);
+  sh.lineTo(t0 + px, y0 + py);
+  sh.closePath();
+  addExtrudedOnFace(b, f, sh, 0.065, oBase, 'bronze', 2, true);
+  // Central boss bolt
+  const tm = (t0 + t1) / 2, ym = (y0 + y1) / 2;
+  const boss = new T.Shape();
+  boss.absellipse(tm, ym, 0.065, 0.065, 0, Math.PI * 2, false, 0);
+  addExtrudedOnFace(b, f, boss, 0.085, oBase, 'dark', 8, true);
+}
+
+/** Add a smooth sculpted tapered vertical sandstone fruit festoon (ExtrudeGeometry). */
+function addSculptedFestoon(
+  b: BuildingTools,
+  f: Face,
+  tc: number,
+  yBottom: number,
+  yTop: number,
+  maxHalfW: number,
+  o0 = 0.0,
+  depth = 0.16,
+) {
+  const steps = 18;
+  const sh = new T.Shape();
+  sh.moveTo(tc, yBottom);
+  // Right edge rising from tapered tip to fuller lobed fruit garland
+  for (let i = 1; i <= steps; i++) {
+    const s = i / steps;
+    const y = yBottom + (yTop - yBottom) * s;
+    const env = Math.pow(s, 0.55) * (0.85 + 0.15 * Math.sin(s * Math.PI));
+    const lobe = 1 + 0.16 * Math.sin(s * Math.PI * 9);
+    const w = maxHalfW * env * lobe;
+    sh.lineTo(tc + w, y);
+  }
+  // Left edge descending back to tapered tip
+  for (let i = steps; i >= 1; i--) {
+    const s = i / steps;
+    const y = yBottom + (yTop - yBottom) * s;
+    const env = Math.pow(s, 0.55) * (0.85 + 0.15 * Math.sin(s * Math.PI));
+    const lobe = 1 + 0.16 * Math.sin(s * Math.PI * 9);
+    const w = maxHalfW * env * lobe;
+    sh.lineTo(tc - w, y);
+  }
+  sh.closePath();
+  addExtrudedOnFace(b, f, sh, depth, o0, 'stone', 8, true);
+}
+
+/** Add a smooth curved draped sandstone swag garland (ExtrudeGeometry, zero stair-stepping). */
+function addCurvedSwag(
+  b: BuildingTools,
+  f: Face,
+  tA: number, yA: number,
+  tB: number, yB: number,
+  sag: number,
+  midThick: number,
+  o0 = 0.0,
+  depth = 0.15,
+) {
+  const segs = 20;
+  const topPts: [number, number][] = [];
+  const botPts: [number, number][] = [];
+  for (let i = 0; i <= segs; i++) {
+    const s = i / segs;
+    const t = tA + (tB - tA) * s;
+    const yBase = yA + (yB - yA) * s - sag * 4 * s * (1 - s);
+    const halfT = (0.045 + midThick * Math.sin(s * Math.PI)) * (1 + 0.10 * Math.sin(s * Math.PI * 8));
+    topPts.push([t, yBase + halfT]);
+    botPts.push([t, yBase - halfT]);
+  }
+  const sh = new T.Shape();
+  sh.moveTo(topPts[0][0], topPts[0][1]);
+  for (let i = 1; i <= segs; i++) sh.lineTo(topPts[i][0], topPts[i][1]);
+  for (let i = segs; i >= 0; i--) sh.lineTo(botPts[i][0], botPts[i][1]);
+  sh.closePath();
+  addExtrudedOnFace(b, f, sh, depth, o0, 'stone', 8, true);
+}
+
 /** Add a white painted timber box gutter (bakgoot) with evenly spaced corbel brackets (zero overlaps!). */
 function addEavesGutter(acc: Acc, f: Face, tStart: number, tEnd: number, yEaves: number, bracketCount: number) {
-  // Lower fascia box (yEaves - 0.18 .. yEaves) in cream stone/painted trim
   bar(acc, 'stone', f, tStart, tEnd, yEaves - 0.18, yEaves, 0.0, 0.25);
-  // Upper crown lip moulding sitting cleanly ON TOP (yEaves .. yEaves + 0.09)
   bar(acc, 'stone', f, tStart - 0.02, tEnd + 0.02, yEaves, yEaves + 0.09, 0.0, 0.33);
-  // Evenly spaced corbel brackets sitting cleanly UNDERNEATH (yEaves - 0.32 .. yEaves - 0.18)
   for (let i = 0; i < bracketCount; i++) {
     const tc = tStart + 0.25 + ((tEnd - tStart - 0.50) * i) / Math.max(1, bracketCount - 1);
     bar(acc, 'stone', f, tc - 0.045, tc + 0.045, yEaves - 0.32, yEaves - 0.18, 0.0, 0.22);
@@ -335,30 +424,30 @@ export function buildAdmiraliteitslijnbaan(b: BuildingTools) {
     const f = frontFace;
     const L = f.L; // 14.92 m
     const tc = L / 2; // 7.46 m
-    const shL = 0.78, shR = L - 0.78;
-    const topL = 3.92, topR = L - 3.92;
+    // Raised shoulder (y = 5.45 m) and wide truncated top cornice (t = 3.02..11.90 m, 8.88 m wide, y = 10.35 m)
+    const shL = 0.85, shR = L - 0.85;
+    const topL = 3.02, topR = L - 3.02; // 3.02 .. 11.90 m
 
     const gBays = [1.48, 3.86, 6.24, 8.68, 11.06, 13.44];
     const uBays = [3.86, 6.24, 8.68, 11.06];
-    const ocBays = [3.86, 11.06];
+    const ocBays = [3.59, 11.33]; // Aligned cleanly inside wider diagonal gable slopes
 
-    const makeFrontShape = () => {
+    const makeFrontShape = (tInset = 0) => {
       const sh = new T.Shape();
-      sh.moveTo(0, 0);
-      sh.lineTo(L, 0);
-      sh.lineTo(L, EAVES_Y);
-      sh.lineTo(shR, EAVES_Y);
+      sh.moveTo(tInset, 0);
+      sh.lineTo(L - tInset, 0);
+      sh.lineTo(L - tInset, SHOULDER_Y);
+      sh.lineTo(shR, SHOULDER_Y);
       sh.lineTo(topR, FRONT_TOP_Y);
       sh.lineTo(topL, FRONT_TOP_Y);
-      sh.lineTo(shL, EAVES_Y);
-      sh.lineTo(0, EAVES_Y);
+      sh.lineTo(shL, SHOULDER_Y);
+      sh.lineTo(tInset, SHOULDER_Y);
       sh.closePath();
       return sh;
     };
 
     // (a) Outer brick wall layer (o = -0.11..0.0) with recessed segmental-arched niches (spaarvelden)
-    //     + bay-2 flat entrance opening + 2 oval oculus holes cut right through.
-    const outerShape = makeFrontShape();
+    const outerShape = makeFrontShape(0);
     gBays.forEach((bt, idx) => {
       if (idx === 1) {
         outerShape.holes.push(rectPath(bt - 0.92, bt + 0.92, 0.001, 3.60));
@@ -370,22 +459,12 @@ export function buildAdmiraliteitslijnbaan(b: BuildingTools) {
       outerShape.holes.push(segmentalArchPath(bt - 0.94, bt + 0.94, 5.14, 6.62, 7.12));
     }
     for (const bt of ocBays) {
-      outerShape.holes.push(ellipsePath(bt, 8.18, 0.42, 0.55));
+      outerShape.holes.push(ellipsePath(bt, 8.32, 0.42, 0.55));
     }
     addExtrudedOnFace(b, f, outerShape, 0.11, -0.11, 'brick', 14, true, L);
 
-    // (b) Continuous inner brick wall layer (o = -0.32..-0.11, inset 0.35 m from both corners so
-    //     side caps never touch adjacent walls!) with ALL window, entrance, and oval oculus holes cut.
-    const innerShape = new T.Shape();
-    innerShape.moveTo(0.35, 0);
-    innerShape.lineTo(L - 0.35, 0);
-    innerShape.lineTo(L - 0.35, EAVES_Y);
-    innerShape.lineTo(shR, EAVES_Y);
-    innerShape.lineTo(topR, FRONT_TOP_Y);
-    innerShape.lineTo(topL, FRONT_TOP_Y);
-    innerShape.lineTo(shL, EAVES_Y);
-    innerShape.lineTo(0.35, EAVES_Y);
-    innerShape.closePath();
+    // (b) Continuous inner brick wall layer (o = -0.32..-0.11, inset 0.35 m from corners)
+    const innerShape = makeFrontShape(0.35);
     gBays.forEach((bt, idx) => {
       if (idx === 1) {
         innerShape.holes.push(rectPath(bt - 0.88, bt + 0.88, 0.001, 3.56));
@@ -397,22 +476,20 @@ export function buildAdmiraliteitslijnbaan(b: BuildingTools) {
       innerShape.holes.push(rectPath(bt - 0.83, bt + 0.83, 5.20, 6.56));
     }
     for (const bt of ocBays) {
-      innerShape.holes.push(ellipsePath(bt, 8.18, 0.40, 0.53));
+      innerShape.holes.push(ellipsePath(bt, 8.32, 0.42, 0.55));
     }
-    addExtrudedOnFace(b, f, innerShape, 0.21, -0.32, 'greyBrick', 14, true);
+    addExtrudedOnFace(b, f, innerShape, 0.29, -0.40, 'greyBrick', 14, false);
 
-    // (c) Ground-floor openings: recessed glass/doors + 3D frames & muntins + brick relieving arch rings
+    // (c) Ground-floor openings
     gBays.forEach((bt, idx) => {
       if (idx === 1) {
-        // Entrance recessed dark-green double panelled doors (y=0.08..2.38) + glazed transom (y=2.38..3.56)
+        // Bay 2: recessed dark-green double panelled doors (y=0.08..2.38) + glazed transom (y=2.38..3.56)
         rect(acc, 'green', f, bt - 0.88, bt + 0.88, 0.08, 2.38, -0.31);
         rect(acc, 'glass', f, bt - 0.88, bt + 0.88, 2.38, 3.56, -0.31);
-        // Cream-white timber doorframe & transom (sitting cleanly inside -0.31..-0.11)
         bar(acc, 'frame', f, bt - 0.88, bt - 0.76, 0.08, 3.56, -0.30, -0.11);
         bar(acc, 'frame', f, bt + 0.76, bt + 0.88, 0.08, 3.56, -0.30, -0.11);
         bar(acc, 'frame', f, bt - 0.76, bt + 0.76, 3.44, 3.56, -0.30, -0.11);
         bar(acc, 'frame', f, bt - 0.76, bt + 0.76, 2.34, 2.46, -0.30, -0.12);
-        // Transom central post & 2 x (3x3) fine white muntins (5 cm clear of glass)
         bar(acc, 'frame', f, bt - 0.035, bt + 0.035, 2.46, 3.44, -0.26, -0.14);
         for (const side of [-1, 1]) {
           const st0 = side < 0 ? bt - 0.76 : bt + 0.035;
@@ -426,7 +503,6 @@ export function buildAdmiraliteitslijnbaan(b: BuildingTools) {
             bar(acc, 'frame', f, st0, st1, y - 0.014, y + 0.014, -0.25, -0.18);
           }
         }
-        // Double door central seam & recessed panel rails (6 cm proud of -0.31 door back -> zero tight z-fight!)
         bar(acc, 'dark', f, bt - 0.02, bt + 0.02, 0.08, 2.34, -0.31, -0.24);
         for (const side of [-1, 1]) {
           const dx0 = side < 0 ? bt - 0.70 : bt + 0.08;
@@ -436,13 +512,11 @@ export function buildAdmiraliteitslijnbaan(b: BuildingTools) {
           bar(acc, 'dark', f, dx0, dx1, 0.28, 0.34, -0.31, -0.25);
           bar(acc, 'dark', f, dx0, dx1, 1.06, 1.12, -0.31, -0.25);
         }
-        // Stone entrance threshold step
         bar(acc, 'stone', f, bt - 0.92, bt + 0.92, 0.0, 0.08, -0.32, 0.06);
       } else {
         const wt0 = bt - 0.81, wt1 = bt + 0.81, wy0 = 0.64, wy1 = 3.52;
         const isShuttered = idx === 0 || idx === 2;
         if (isShuttered) {
-          // Glass ONLY in upper glazed half; shutters fill lower half (no redundant green backing behind shutters)
           rect(acc, 'glass', f, wt0, wt1, 2.02, wy1, -0.31);
           addWindowJoinery(acc, f, wt0, wt1, wy0, wy1, -0.22, -0.11, 6, 4, {
             frameW: 0.10,
@@ -452,11 +526,12 @@ export function buildAdmiraliteitslijnbaan(b: BuildingTools) {
             sillProj: 0.06,
           });
         } else {
+          // Bays 4-6: 4x3 upper + 4x3 lower (4x6 total, matching w01-210.jpg!)
           rect(acc, 'glass', f, wt0, wt1, wy0, wy1, -0.31);
-          addWindowJoinery(acc, f, wt0, wt1, wy0, wy1, -0.22, -0.11, 4, 7, {
+          addWindowJoinery(acc, f, wt0, wt1, wy0, wy1, -0.22, -0.11, 4, 6, {
             frameW: 0.10,
             muntinW: 0.026,
-            transomY: 2.02,
+            transomY: 2.08,
             sillProj: 0.06,
           });
         }
@@ -464,12 +539,12 @@ export function buildAdmiraliteitslijnbaan(b: BuildingTools) {
       }
     });
 
-    // (d) First-floor 4 arched niches + paired 3x3 white casements
+    // (d) First-floor 4 arched niches + paired 2x3 casements (4x3 total per window, matching w01-210.jpg!)
     for (const bt of uBays) {
       const wt0 = bt - 0.83, wt1 = bt + 0.83, wy0 = 5.20, wy1 = 6.56;
       rect(acc, 'glass', f, wt0, wt1, wy0, wy1, -0.31);
-      addWindowJoinery(acc, f, wt0, wt1, wy0, wy1, -0.30, -0.11, 6, 3, {
-        frameW: 0.08,
+      addWindowJoinery(acc, f, wt0, wt1, wy0, wy1, -0.22, -0.11, 4, 3, {
+        frameW: 0.085,
         muntinW: 0.024,
         centerMullion: true,
         sillProj: 0.06,
@@ -477,232 +552,237 @@ export function buildAdmiraliteitslijnbaan(b: BuildingTools) {
       addBrickArchRing(b, f, bt - 0.94, bt + 0.94, 6.62, 7.12, 0.14, 0.0, 0.06, 'greyBrick');
     }
 
-    // (e) Two upper-gable oval oculus windows (recessed glass + cross-mullion + carved sandstone cartouche)
+    // (e) Two upper-gable oval oculus windows (t = 3.59 & 11.33, yc = 8.32) + white hoist-beam hoods
     for (const bt of ocBays) {
-      const yc = 8.18;
-      // Recessed oval glass pane cleanly at o = -0.31
+      const yc = 8.32;
       const gl = new T.Shape();
-      gl.absellipse(bt, yc, 0.41, 0.54, 0, Math.PI * 2, false, 0);
-      addPlanarOnFace(b, f, gl, -0.31, 'glass', 16);
+      gl.absellipse(bt, yc, 0.40, 0.53, 0, Math.PI * 2, false, 0);
+      addPlanarOnFace(b, f, gl, -0.24, 'glass', 16);
 
-      // White 3D cross-mullion inside oval glass (5 cm clear of glass)
-      bar(acc, 'frame', f, bt - 0.032, bt + 0.032, yc - 0.52, yc + 0.52, -0.25, -0.11);
-      bar(acc, 'frame', f, bt - 0.39, bt + 0.39, yc - 0.032, yc + 0.032, -0.25, -0.11);
+      bar(acc, 'frame', f, bt - 0.032, bt + 0.032, yc - 0.51, yc + 0.51, -0.22, -0.11);
+      bar(acc, 'frame', f, bt - 0.38, bt + 0.38, yc - 0.032, yc + 0.032, -0.22, -0.11);
 
-      // Carved Bentheimer sandstone oval wreath / cartouche frame proud of the wall
       const wreath = new T.Shape();
       wreath.absellipse(bt, yc, 0.66, 0.80, 0, Math.PI * 2, false, 0);
       wreath.holes.push(ellipsePath(bt, yc, 0.40, 0.53));
       addExtrudedOnFace(b, f, wreath, 0.16, 0.0, 'stone', 18, true);
-      // Outer sculpted scroll ears on the cartouche (non-overlapping with wreath)
       bar(acc, 'stone', f, bt - 0.24, bt + 0.24, yc + 0.78, yc + 0.94, 0.0, 0.18);
       bar(acc, 'stone', f, bt - 0.22, bt + 0.22, yc - 0.94, yc - 0.78, 0.0, 0.18);
       bar(acc, 'stone', f, bt - 0.76, bt - 0.64, yc - 0.26, yc + 0.26, 0.0, 0.16);
       bar(acc, 'stone', f, bt + 0.64, bt + 0.76, yc - 0.26, yc + 0.26, 0.0, 0.16);
 
-      // Projecting white painted timber hoist-beam hood (hijsbalk) directly above each oculus
-      const hy = 9.08;
-      bar(acc, 'stone', f, bt - 0.44, bt + 0.44, hy + 0.14, hy + 0.30, 0.0, 0.54);
-      bar(acc, 'stone', f, bt - 0.52, bt + 0.52, hy + 0.30, hy + 0.40, 0.0, 0.62);
-      bar(acc, 'stone', f, bt - 0.36, bt - 0.22, hy - 0.08, hy + 0.14, 0.0, 0.40);
-      bar(acc, 'stone', f, bt + 0.22, bt + 0.36, hy - 0.08, hy + 0.14, 0.0, 0.40);
-      bar(acc, 'dark', f, bt - 0.07, bt + 0.07, hy + 0.02, hy + 0.14, 0.0, 0.56);
-      bar(acc, 'dark', f, bt - 0.03, bt + 0.03, hy - 0.20, hy + 0.02, 0.42, 0.48);
+      // Projecting white painted timber hoist-beam hood cleanly clearing the widened diagonal coping
+      const hy = 9.25;
+      bar(acc, 'stone', f, bt - 0.42, bt + 0.42, hy + 0.12, hy + 0.28, 0.0, 0.54);
+      bar(acc, 'stone', f, bt - 0.50, bt + 0.50, hy + 0.28, hy + 0.38, 0.0, 0.62);
+      bar(acc, 'stone', f, bt - 0.34, bt - 0.20, hy - 0.06, hy + 0.12, 0.0, 0.40);
+      bar(acc, 'stone', f, bt + 0.20, bt + 0.34, hy - 0.06, hy + 0.12, 0.0, 0.40);
+      bar(acc, 'dark', f, bt - 0.07, bt + 0.07, hy + 0.02, hy + 0.12, 0.0, 0.56);
+      bar(acc, 'dark', f, bt - 0.03, bt + 0.03, hy - 0.18, hy + 0.02, 0.42, 0.48);
     }
 
-    // (f) Central Baroque Admiralty Coat of Arms, Draped Swags & Vertical Sandstone Festoons
+    // (f) Central Baroque Admiralty Coat of Arms, Smooth Curved Swags & Tapered Vertical Festoons
     {
       const shOuter = new T.Shape();
-      shOuter.moveTo(tc - 0.42, 8.86);
-      shOuter.lineTo(tc + 0.42, 8.86);
-      shOuter.lineTo(tc + 0.40, 8.26);
-      shOuter.lineTo(tc, 7.92);
-      shOuter.lineTo(tc - 0.40, 8.26);
+      shOuter.moveTo(tc - 0.42, 9.02);
+      shOuter.lineTo(tc + 0.42, 9.02);
+      shOuter.lineTo(tc + 0.40, 8.42);
+      shOuter.lineTo(tc, 8.06);
+      shOuter.lineTo(tc - 0.40, 8.42);
       shOuter.closePath();
       addExtrudedOnFace(b, f, shOuter, 0.14, 0.0, 'stone', 8, true);
 
       const shField = new T.Shape();
-      shField.moveTo(tc - 0.30, 8.76);
-      shField.lineTo(tc + 0.30, 8.76);
-      shField.lineTo(tc + 0.28, 8.30);
-      shField.lineTo(tc, 8.05);
-      shField.lineTo(tc - 0.28, 8.30);
+      shField.moveTo(tc - 0.30, 8.92);
+      shField.lineTo(tc + 0.30, 8.92);
+      shField.lineTo(tc + 0.28, 8.46);
+      shField.lineTo(tc, 8.20);
+      shField.lineTo(tc - 0.28, 8.46);
       shField.closePath();
       addExtrudedOnFace(b, f, shField, 0.06, 0.14, 'blue', 8, true);
 
       for (const dir of [-1, 1]) {
         const anchorBar = new T.Shape();
         const dx = 0.20 * dir;
-        anchorBar.moveTo(tc - dx - 0.03, 8.20);
-        anchorBar.lineTo(tc - dx + 0.03, 8.20);
-        anchorBar.lineTo(tc + dx + 0.03, 8.68);
-        anchorBar.lineTo(tc + dx - 0.03, 8.68);
+        anchorBar.moveTo(tc - dx - 0.03, 8.34);
+        anchorBar.lineTo(tc - dx + 0.03, 8.34);
+        anchorBar.lineTo(tc + dx + 0.03, 8.84);
+        anchorBar.lineTo(tc + dx - 0.03, 8.84);
         anchorBar.closePath();
         addExtrudedOnFace(b, f, anchorBar, 0.06, 0.20, 'stone', 4, true);
       }
 
+      // Circular sandstone ring/medallion above shield (y = 9.52)
       const ringM = new T.Shape();
-      ringM.absellipse(tc, 9.28, 0.30, 0.30, 0, Math.PI * 2, false, 0);
-      ringM.holes.push(ellipsePath(tc, 9.28, 0.14, 0.14));
-      addExtrudedOnFace(b, f, ringM, 0.16, 0.0, 'stone', 14, true);
-      bar(acc, 'stone', f, tc - 0.14, tc + 0.14, 8.86, 8.99, 0.0, 0.15);
+      ringM.absellipse(tc, 9.52, 0.32, 0.32, 0, Math.PI * 2, false, 0);
+      ringM.holes.push(ellipsePath(tc, 9.52, 0.15, 0.15));
+      addExtrudedOnFace(b, f, ringM, 0.16, 0.0, 'stone', 16, true);
+      bar(acc, 'stone', f, tc - 0.14, tc + 0.14, 9.02, 9.21, 0.0, 0.15);
 
-      for (let i = 0; i < 4; i++) {
-        const y0 = 7.08 + i * 0.21;
-        const w = 0.09 + i * 0.025;
-        bar(acc, 'stone', f, tc - w, tc + w, y0, y0 + 0.19, 0.0, 0.15);
-      }
+      // Tapered sculpted pendant hanging below the Admiralty shield (y = 6.95..8.06)
+      addSculptedFestoon(b, f, tc, 6.95, 8.06, 0.17, 0.0, 0.15);
 
-      for (const ft of [tc - 2.20, tc + 2.20]) {
-        for (let i = 0; i < 10; i++) {
-          const y0 = 7.06 + i * 0.24;
-          const w = 0.10 + (i / 9) * 0.08 + (i % 2 === 0 ? 0.02 : 0);
-          bar(acc, 'stone', f, ft - w, ft + w, y0, y0 + 0.22, 0.0, 0.16);
-        }
-      }
+      // Two long tapered vertical carved sandstone fruit festoons at t = 4.95 and t = 9.97 (y = 6.90..9.80)
+      addSculptedFestoon(b, f, 4.95, 6.90, 9.80, 0.20, 0.0, 0.16);
+      addSculptedFestoon(b, f, 9.97, 6.90, 9.80, 0.20, 0.0, 0.16);
 
-      for (const side of [-1, 1]) {
-        const tA = tc + side * 0.30;
-        const tB = tc + side * 2.10;
-        const segs = 8;
-        for (let i = 0; i < segs; i++) {
-          const s0 = i / segs, s1 = (i + 1) / segs;
-          const sm = (s0 + s1) / 2;
-          const tm0 = tA + (tB - tA) * s0;
-          const tm1 = tA + (tB - tA) * s1;
-          const sag = 0.48 * 4 * sm * (1 - sm);
-          const ym = 9.40 - sag;
-          const thick = 0.13 + 0.07 * Math.sin(sm * Math.PI);
-          bar(
-            acc,
-            'stone',
-            f,
-            Math.min(tm0, tm1),
-            Math.max(tm0, tm1),
-            ym - thick / 2,
-            ym + thick / 2,
-            0.0,
-            0.16,
-          );
-        }
-      }
+      // Two smooth curved draped sandstone swags connecting festoon tops (4.95 / 9.97, y=9.76) to central ring (tc, y=9.58)
+      addCurvedSwag(b, f, 4.98, 9.76, tc - 0.26, 9.58, 0.44, 0.14, 0.0, 0.15);
+      addCurvedSwag(b, f, tc + 0.26, 9.58, 9.94, 9.76, 0.44, 0.14, 0.0, 0.15);
     }
 
-    // (g) Scrolled Bentheimer sandstone klauwstukken + diagonal gable coping
+    // (g) Scrolled Bentheimer sandstone klauwstukken on raised 5.45 m shoulders + diagonal gable coping
     for (const side of [-1, 1]) {
       const sEdge = side < 0 ? 0 : L;
       const sIn = side < 0 ? shL : shR;
       const tTop = side < 0 ? topL : topR;
 
-      bar(acc, 'stone', f, Math.min(sEdge, sIn + side * 0.18), Math.max(sEdge, sIn + side * 0.18), EAVES_Y - 0.18, EAVES_Y + 0.06, -0.05, 0.22);
+      // Horizontal sandstone shelf under klauwstuk at y = 5.45 m
+      bar(acc, 'stone', f, Math.min(sEdge, sIn + side * 0.20), Math.max(sEdge, sIn + side * 0.20), SHOULDER_Y - 0.18, SHOULDER_Y + 0.06, -0.05, 0.24);
+      // Carved sandstone volute scroll (klauwstuk) rising from 5.45 m to 6.45 m
       const kShape = new T.Shape();
       const k0 = side < 0 ? 0.05 : L - 0.05;
-      const k1 = side < 0 ? shL + 0.20 : shR - 0.20;
-      kShape.moveTo(k0, EAVES_Y + 0.06);
-      kShape.lineTo(k1, EAVES_Y + 0.06);
-      kShape.lineTo(k1, EAVES_Y + 0.85);
-      kShape.lineTo(k0 + (k1 - k0) * 0.35, EAVES_Y + 0.62);
-      kShape.lineTo(k0, EAVES_Y + 0.32);
+      const k1 = side < 0 ? shL + 0.22 : shR - 0.22;
+      kShape.moveTo(k0, SHOULDER_Y + 0.06);
+      kShape.lineTo(k1, SHOULDER_Y + 0.06);
+      kShape.lineTo(k1, SHOULDER_Y + 1.00);
+      kShape.lineTo(k0 + (k1 - k0) * 0.38, SHOULDER_Y + 0.72);
+      kShape.lineTo(k0, SHOULDER_Y + 0.36);
       kShape.closePath();
       addExtrudedOnFace(b, f, kShape, 0.24, -0.06, 'stone', 8);
-      const vc = side < 0 ? 0.44 : L - 0.44;
+      const vc = side < 0 ? 0.48 : L - 0.48;
       const boss = new T.Shape();
-      boss.absellipse(vc, EAVES_Y + 0.36, 0.24, 0.22, 0, Math.PI * 2, false, 0);
-      addExtrudedOnFace(b, f, boss, 0.07, 0.18, 'white', 12, true);
+      boss.absellipse(vc, SHOULDER_Y + 0.40, 0.26, 0.24, 0, Math.PI * 2, false, 0);
+      addExtrudedOnFace(b, f, boss, 0.07, 0.18, 'stone', 14, true);
 
+      // Diagonal sandstone coping (deklijst) along the widened gable slope from shoulder (5.45 m) to top cornice (10.35 m)
       const dx = tTop - sIn;
-      const dy = FRONT_TOP_Y - EAVES_Y;
+      const dy = FRONT_TOP_Y - SHOULDER_Y;
       const len = Math.hypot(dx, dy);
       const nx = (-dy / len) * (side < 0 ? 1 : -1) * 0.26;
       const ny = (dx / len) * (side < 0 ? 1 : -1) * 0.26;
       const cope = new T.Shape();
-      cope.moveTo(sIn - side * 0.12, EAVES_Y + 0.05);
-      cope.lineTo(tTop - side * 0.08, FRONT_TOP_Y - 0.20);
-      cope.lineTo(tTop - side * 0.08 + nx, FRONT_TOP_Y - 0.20 + ny);
-      cope.lineTo(sIn - side * 0.12 + nx, EAVES_Y + 0.05 + ny);
+      cope.moveTo(sIn - side * 0.12, SHOULDER_Y + 0.05);
+      cope.lineTo(tTop - side * 0.06, FRONT_TOP_Y - 0.18);
+      cope.lineTo(tTop - side * 0.06 + nx, FRONT_TOP_Y - 0.18 + ny);
+      cope.lineTo(sIn - side * 0.12 + nx, SHOULDER_Y + 0.05 + ny);
       cope.closePath();
       addExtrudedOnFace(b, f, cope, 0.34, -0.14, 'stone', 4);
     }
 
-    // (h) Horizontal top sandstone cornice + corner ball finials + central crowning sculpture
-    bar(acc, 'stone', f, topL - 0.24, topR + 0.24, FRONT_TOP_Y - 0.20, FRONT_TOP_Y + 0.04, -0.32, 0.24);
-    bar(acc, 'stone', f, topL - 0.34, topR + 0.34, FRONT_TOP_Y + 0.04, FRONT_TOP_Y + 0.18, -0.34, 0.34);
+    // (h) Wide horizontal top sandstone cornice (t 3.02..11.90 m, y 10.35 m) + corner ball finials (t 3.33 & 11.59 m)
+    bar(acc, 'stone', f, topL - 0.22, topR + 0.22, FRONT_TOP_Y - 0.20, FRONT_TOP_Y + 0.04, -0.32, 0.24);
+    bar(acc, 'stone', f, topL - 0.32, topR + 0.32, FRONT_TOP_Y + 0.04, FRONT_TOP_Y + 0.18, -0.34, 0.34);
 
-    for (const ft of [topL + 0.04, topR - 0.04]) {
+    for (const ft of [3.33, 11.59]) {
       bar(acc, 'stone', f, ft - 0.22, ft + 0.22, FRONT_TOP_Y + 0.18, FRONT_TOP_Y + 0.42, -0.20, 0.22);
       const ball = new T.Shape();
-      ball.absellipse(ft, FRONT_TOP_Y + 0.62, 0.20, 0.21, 0, Math.PI * 2, false, 0);
-      addExtrudedOnFace(b, f, ball, 0.36, -0.18, 'stone', 12);
+      ball.absellipse(ft, FRONT_TOP_Y + 0.60, 0.20, 0.20, 0, Math.PI * 2, false, 0);
+      addExtrudedOnFace(b, f, ball, 0.36, -0.18, 'stone', 14);
     }
 
+    // Articulated crowning sandstone sculpture: central crowned Admiralty crest flanked by two
+    // distinct inward-facing rampant lions separated by real open sky gaps!
     {
-      bar(acc, 'stone', f, tc - 1.38, tc + 1.38, FRONT_TOP_Y + 0.18, FRONT_TOP_Y + 0.36, -0.22, 0.24);
+      const baseY = FRONT_TOP_Y + 0.18; // 10.53 m
+      bar(acc, 'stone', f, tc - 1.52, tc + 1.52, baseY, baseY + 0.18, -0.22, 0.24);
+      // Central crowned Admiralty shield cartouche
       const crest = new T.Shape();
-      crest.moveTo(tc - 0.44, FRONT_TOP_Y + 0.36);
-      crest.lineTo(tc + 0.44, FRONT_TOP_Y + 0.36);
-      crest.lineTo(tc + 0.50, FRONT_TOP_Y + 0.92);
-      crest.lineTo(tc, FRONT_TOP_Y + 1.28);
-      crest.lineTo(tc - 0.50, FRONT_TOP_Y + 0.92);
+      crest.moveTo(tc - 0.36, baseY + 0.18);
+      crest.lineTo(tc + 0.36, baseY + 0.18);
+      crest.lineTo(tc + 0.42, baseY + 0.72);
+      crest.lineTo(tc + 0.22, baseY + 0.94);
+      crest.lineTo(tc, baseY + 1.06);
+      crest.lineTo(tc - 0.22, baseY + 0.94);
+      crest.lineTo(tc - 0.42, baseY + 0.72);
       crest.closePath();
       addExtrudedOnFace(b, f, crest, 0.34, -0.17, 'stone', 8);
+      // Raised central crest boss
+      const cboss = new T.Shape();
+      cboss.absellipse(tc, baseY + 0.54, 0.22, 0.26, 0, Math.PI * 2, false, 0);
+      addExtrudedOnFace(b, f, cboss, 0.07, 0.17, 'stone', 10, true);
+
+      // Two articulated inward-facing rampant lions with real open sky gap between torso & crest
       for (const side of [-1, 1]) {
         const lion = new T.Shape();
-        lion.moveTo(tc + side * 0.46, FRONT_TOP_Y + 0.36);
-        lion.lineTo(tc + side * 1.28, FRONT_TOP_Y + 0.36);
-        lion.lineTo(tc + side * 1.18, FRONT_TOP_Y + 0.72);
-        lion.lineTo(tc + side * 0.84, FRONT_TOP_Y + 1.08);
-        lion.lineTo(tc + side * 0.48, FRONT_TOP_Y + 0.96);
+        // Hind legs on plinth (outer) -> arched back -> raised head & mane -> front paws reaching to crest
+        lion.moveTo(tc + side * 0.78, baseY + 0.18);
+        lion.lineTo(tc + side * 1.42, baseY + 0.18);
+        lion.lineTo(tc + side * 1.38, baseY + 0.48);
+        lion.lineTo(tc + side * 1.18, baseY + 0.74); // curled tail/back
+        lion.lineTo(tc + side * 0.94, baseY + 0.96); // raised head & mane
+        lion.lineTo(tc + side * 0.64, baseY + 0.92); // snout facing inward
+        lion.lineTo(tc + side * 0.40, baseY + 0.74); // upper paw touching crest
+        lion.lineTo(tc + side * 0.40, baseY + 0.62);
+        lion.lineTo(tc + side * 0.62, baseY + 0.64); // open sky gap under paw!
+        lion.lineTo(tc + side * 0.58, baseY + 0.36); // inner chest & foreleg
         lion.closePath();
-        addExtrudedOnFace(b, f, lion, 0.32, -0.16, 'stone', 8);
+        addExtrudedOnFace(b, f, lion, 0.30, -0.15, 'stone', 8);
       }
     }
 
-    // (i) Wrought-iron wall anchors, plinth, street-name plaque, corner downspout
+    // (i) Wrought-iron wall anchors: 5 first-floor + 2 mid-gable + 2 high vertical + 2 diagonal slope anchors!
     for (const at of [2.56, 5.05, 7.46, 9.87, 12.36]) {
       addWallAnchor(acc, f, at, 5.38, 6.28, 0.0);
     }
     for (const at of [6.24, 8.68]) {
       addWallAnchor(acc, f, at, 7.62, 8.52, 0.0);
     }
-    // Split plinth around bay-2 entrance threshold so zero overlap
+    // 2 high vertical anchors near t = 4.40 and t = 10.52 (y = 8.95..9.75)
+    for (const at of [4.40, 10.52]) {
+      addWallAnchor(acc, f, at, 8.95, 9.75, 0.0);
+    }
+    // 2 diagonal tie-bar anchors angled parallel to the gable coping outside the oval oculi
+    addDiagonalAnchor(b, f, 2.38, 7.95, 2.82, 8.85, 0.0);
+    addDiagonalAnchor(b, f, L - 2.38, 7.95, L - 2.82, 8.85, 0.0);
+
+    // Split plinth around bay-2 entrance threshold + street-name plaque + corner downspout
     bar(acc, 'greyBrick', f, 0, gBays[1] - 0.92, 0.0, 0.34, 0.0, 0.06);
     bar(acc, 'greyBrick', f, gBays[1] + 0.92, L, 0.0, 0.34, 0.0, 0.06);
     bar(acc, 'blue', f, L - 0.85, L - 0.12, 4.02, 4.30, 0.0, 0.06);
-    bar(acc, 'dark', f, 0.08, 0.19, 0.34, EAVES_Y - 0.18, 0.0, 0.12);
+    bar(acc, 'dark', f, 0.08, 0.19, 0.34, SHOULDER_Y - 0.18, 0.0, 0.12);
 
-    // Back-face of front gable parapet placed cleanly behind ALL recessed glass (o = -0.58..-0.42, 11 cm behind -0.31 glass!)
+    // Back-face of front gable parapet placed cleanly behind ALL recessed glass (o = -0.58..-0.42)
     const backGable = new T.Shape();
-    backGable.moveTo(shL, EAVES_Y);
-    backGable.lineTo(shR, EAVES_Y);
+    backGable.moveTo(0, EAVES_Y);
+    backGable.lineTo(L, EAVES_Y);
+    backGable.lineTo(L, SHOULDER_Y);
+    backGable.lineTo(shR, SHOULDER_Y);
     backGable.lineTo(topR, FRONT_TOP_Y);
     backGable.lineTo(topL, FRONT_TOP_Y);
+    backGable.lineTo(shL, SHOULDER_Y);
+    backGable.lineTo(0, SHOULDER_Y);
     backGable.closePath();
     addExtrudedOnFace(b, f, backGable, 0.16, -0.58, 'greyBrick', 4);
   }
 
   // =========================================================================
-  // 2. SE SIDE WALL (10.85 m, bearing 134 deg, w03-135)
+  // 2. SE SIDE WALL (10.85 m, bearing 134 deg, w03-135 & w03-135.alt.jpg)
+  //    4 recessed brick arches: bays 1, 2, 4 blind; bay 3 is a FULL-HEIGHT
+  //    white-framed entrance doorway (y 0..3.35 m) with arched dark-green door,
+  //    glazed sidelights, thick white transom & diamond-lattice bovenlicht!
+  //    4 iron wall anchors (including left of bay 1 at t = 0.35 m).
   // =========================================================================
   {
     const f = seFace;
     const L = f.L; // 10.85 m
     const archBays = [1.45, 4.05, 6.65, 9.25];
+    const bt3 = archBays[2];
+    const wt0 = bt3 - 0.80, wt1 = bt3 + 0.80, wy0 = 0.001, wy1 = 3.35;
 
-    // Outer brick layer (o = -0.11..0.0) with 4 recessed segmental-arched niches
+    // Outer brick layer (o = -0.11..0.0) with 4 recessed segmental-arched niches (bay 3 reaches ground)
     const outer = new T.Shape();
     outer.moveTo(0, 0);
     outer.lineTo(L, 0);
     outer.lineTo(L, EAVES_Y);
     outer.lineTo(0, EAVES_Y);
     outer.closePath();
-    for (const bt of archBays) {
-      outer.holes.push(segmentalArchPath(bt - 0.96, bt + 0.96, 0.34, 3.45, 3.98));
-    }
+    archBays.forEach((bt, idx) => {
+      outer.holes.push(segmentalArchPath(bt - 0.96, bt + 0.96, idx === 2 ? 0.001 : 0.34, 3.45, 3.98));
+    });
     addExtrudedOnFace(b, f, outer, 0.11, -0.11, 'brick', 12, true, L);
 
-    // Continuous inner brick backing wall (o = -0.32..-0.11, inset 0.35 m from corners!)
-    const bt3 = archBays[2];
-    const wt0 = bt3 - 0.78, wt1 = bt3 + 0.78, wy0 = 1.66, wy1 = 3.22;
+    // Continuous inner brick backing wall (o = -0.32..-0.11, inset 0.35 m from corners)
     const inner = new T.Shape();
     inner.moveTo(0.35, 0);
     inner.lineTo(L - 0.35, 0);
@@ -712,44 +792,89 @@ export function buildAdmiraliteitslijnbaan(b: BuildingTools) {
     inner.holes.push(rectPath(wt0, wt1, wy0, wy1));
     addExtrudedOnFace(b, f, inner, 0.21, -0.32, 'greyBrick', 8, true);
 
-    // Bay 3 cut-in square window + iconic dark diamond-lattice grille
-    rect(acc, 'glass', f, wt0, wt1, wy0, wy1, -0.31);
-    addWindowJoinery(acc, f, wt0, wt1, wy0, wy1, -0.30, -0.11, 1, 1, {
-      frameW: 0.10,
-      sillProj: 0.06,
-    });
-    const cx = (wt0 + wt1) / 2, cy = (wy0 + wy1) / 2;
-    const hw = (wt1 - wt0) / 2 - 0.10, hh = (wy1 - wy0) / 2 - 0.10;
-    const diagBars: [[number, number], [number, number]][] = [
-      [[cx - hw, cy - hh], [cx + hw, cy + hh]],
-      [[cx - hw, cy + hh], [cx + hw, cy - hh]],
-      [[cx, cy + hh], [cx + hw, cy]],
-      [[cx + hw, cy], [cx, cy - hh]],
-      [[cx, cy - hh], [cx - hw, cy]],
-      [[cx - hw, cy], [cx, cy + hh]],
-    ];
-    for (const [[x0, y0], [x1, y1]] of diagBars) {
-      const dx = x1 - x0, dy = y1 - y0;
-      const dl = Math.hypot(dx, dy);
-      const px = (-dy / dl) * 0.025, py = (dx / dl) * 0.025;
-      const dSh = new T.Shape();
-      dSh.moveTo(x0 - px, y0 - py);
-      dSh.lineTo(x1 - px, y1 - py);
-      dSh.lineTo(x1 + px, y1 + py);
-      dSh.lineTo(x0 + px, y0 + py);
-      dSh.closePath();
-      addExtrudedOnFace(b, f, dSh, 0.06, -0.25, 'dark', 2, true);
+    // Bay 3 FULL-HEIGHT white-framed entrance doorway (y = 0.0..3.35 m)
+    {
+      const yTransom0 = 2.12, yTransom1 = 2.28;
+      // Outer cream-white timber doorway frame (jambs, head, thick horizontal transom)
+      bar(acc, 'frame', f, wt0, wt0 + 0.10, 0.06, wy1, -0.24, -0.11);
+      bar(acc, 'frame', f, wt1 - 0.10, wt1, 0.06, wy1, -0.24, -0.11);
+      bar(acc, 'frame', f, wt0 + 0.10, wt1 - 0.10, wy1 - 0.10, wy1, -0.24, -0.11);
+      bar(acc, 'frame', f, wt0 + 0.10, wt1 - 0.10, yTransom0, yTransom1, -0.24, -0.11);
+
+      // Inner door jambs separating central dark-green door from narrow flanking glazed sidelights
+      const slInnerL = wt0 + 0.30, slInnerR = wt1 - 0.30;
+      bar(acc, 'frame', f, slInnerL, slInnerL + 0.09, 0.06, yTransom0, -0.24, -0.11);
+      bar(acc, 'frame', f, slInnerR - 0.09, slInnerR, 0.06, yTransom0, -0.24, -0.11);
+
+      // Left & right glazed sidelights (y = 0.72..2.12 m) over solid white panelled lower aprons (y = 0.06..0.72 m)
+      for (const [s0, s1] of [[wt0 + 0.10, slInnerL], [slInnerR, wt1 - 0.10]] as [number, number][]) {
+        bar(acc, 'frame', f, s0, s1, 0.06, 0.72, -0.28, -0.14);
+        rect(acc, 'glass', f, s0, s1, 0.72, yTransom0, -0.31);
+        // Sidelight horizontal muntin bar
+        bar(acc, 'frame', f, s0, s1, 1.40, 1.44, -0.25, -0.16);
+      }
+
+      // Central arched-head dark-green entrance door (t = slInnerL+0.09 .. slInnerR-0.09, y = 0.06..2.12 m)
+      const d0 = slInnerL + 0.09, d1 = slInnerR - 0.09;
+      rect(acc, 'green', f, d0, d1, 0.06, yTransom0, -0.31);
+      // Curved white arch spandrels in upper corners of door opening (matches w03-135.alt.jpg!)
+      const spandrelL = new T.Shape();
+      spandrelL.moveTo(d0, yTransom0 - 0.18);
+      spandrelL.lineTo(d0 + 0.20, yTransom0);
+      spandrelL.lineTo(d0, yTransom0);
+      spandrelL.closePath();
+      addExtrudedOnFace(b, f, spandrelL, 0.12, -0.24, 'frame', 4, true);
+      const spandrelR = new T.Shape();
+      spandrelR.moveTo(d1, yTransom0 - 0.18);
+      spandrelR.lineTo(d1, yTransom0);
+      spandrelR.lineTo(d1 - 0.20, yTransom0);
+      spandrelR.closePath();
+      addExtrudedOnFace(b, f, spandrelR, 0.12, -0.24, 'frame', 4, true);
+      // Recessed door panel rails (6 cm proud of -0.31 door back)
+      bar(acc, 'dark', f, d0 + 0.08, d1 - 0.08, 1.05, 1.11, -0.31, -0.25);
+      bar(acc, 'dark', f, d0 + 0.08, d1 - 0.08, 0.24, 0.30, -0.31, -0.25);
+      // Low stone doorway threshold
+      bar(acc, 'stone', f, wt0 - 0.04, wt1 + 0.04, 0.0, 0.06, -0.32, 0.06);
+
+      // Upper rectangular diamond/W-lattice bovenlicht transom (y = 2.28..3.25 m)
+      const btTop0 = wt0 + 0.10, btTop1 = wt1 - 0.10, by0 = yTransom1, by1 = wy1 - 0.10;
+      rect(acc, 'glass', f, btTop0, btTop1, by0, by1, -0.31);
+      const cx = (btTop0 + btTop1) / 2, cy = (by0 + by1) / 2;
+      const hw = (btTop1 - btTop0) / 2, hh = (by1 - by0) / 2;
+      const diagBars: [[number, number], [number, number]][] = [
+        [[cx - hw, cy - hh], [cx, cy + hh]],
+        [[cx, cy + hh], [cx + hw, cy - hh]],
+        [[cx - hw, cy + hh], [cx, cy - hh]],
+        [[cx, cy - hh], [cx + hw, cy + hh]],
+        [[cx - hw * 0.5, cy], [cx, cy + hh]],
+        [[cx + hw * 0.5, cy], [cx, cy + hh]],
+      ];
+      for (const [[x0, y0], [x1, y1]] of diagBars) {
+        const dx = x1 - x0, dy = y1 - y0;
+        const dl = Math.hypot(dx, dy);
+        const px = (-dy / dl) * 0.022, py = (dx / dl) * 0.022;
+        const dSh = new T.Shape();
+        dSh.moveTo(x0 - px, y0 - py);
+        dSh.lineTo(x1 - px, y1 - py);
+        dSh.lineTo(x1 + px, y1 + py);
+        dSh.lineTo(x0 + px, y0 + py);
+        dSh.closePath();
+        addExtrudedOnFace(b, f, dSh, 0.06, -0.25, 'dark', 2, true);
+      }
     }
 
     for (const bt of archBays) {
       addBrickArchRing(b, f, bt - 0.96, bt + 0.96, 3.45, 3.98, 0.15, 0.0, 0.06, 'greyBrick');
     }
-    for (const at of [2.75, 5.35, 7.95]) {
+    // 4 vertical iron wall anchors (including left of Bay 1 at t = 0.35 m, matching w03-135.alt.jpg!)
+    for (const at of [0.35, 2.75, 5.35, 7.95]) {
       addWallAnchor(acc, f, at, 3.10, 4.15, 0.0);
     }
     addEavesGutter(acc, f, 0.0, L, EAVES_Y, 16);
     bar(acc, 'dark', f, L - 0.42, L - 0.30, 0.34, EAVES_Y - 0.18, 0.0, 0.13);
-    bar(acc, 'greyBrick', f, 0, L, 0.0, 0.34, 0.0, 0.06);
+    // Split plinth cleanly around Bay 3 full-height entrance doorway
+    bar(acc, 'greyBrick', f, 0, wt0 - 0.04, 0.0, 0.34, 0.0, 0.06);
+    bar(acc, 'greyBrick', f, wt1 + 0.04, L, 0.0, 0.34, 0.0, 0.06);
   }
 
   // =========================================================================
@@ -804,20 +929,21 @@ export function buildAdmiraliteitslijnbaan(b: BuildingTools) {
       sillProj: 0.13,
     });
 
+    // Wide zinc/lead gable verge flashing along both rear gable slopes (visible on right of w03-135.jpg!)
     for (const side of [-1, 1]) {
       const sEdge = side < 0 ? 0 : L;
       const tTop = side < 0 ? tc - 0.45 : tc + 0.45;
       const dx = tTop - sEdge, dy = REAR_APEX_Y - EAVES_Y;
       const len = Math.hypot(dx, dy);
-      const nx = (-dy / len) * (side < 0 ? 1 : -1) * 0.24;
-      const ny = (dx / len) * (side < 0 ? 1 : -1) * 0.24;
+      const nx = (-dy / len) * (side < 0 ? 1 : -1) * 0.28;
+      const ny = (dx / len) * (side < 0 ? 1 : -1) * 0.28;
       const verge = new T.Shape();
       verge.moveTo(sEdge, EAVES_Y);
       verge.lineTo(tTop, REAR_APEX_Y);
       verge.lineTo(tTop + nx, REAR_APEX_Y + ny);
       verge.lineTo(sEdge + nx, EAVES_Y + ny);
       verge.closePath();
-      addExtrudedOnFace(b, f, verge, 0.34, -0.28, 'slate', 4);
+      addExtrudedOnFace(b, f, verge, 0.56, -0.48, 'slate', 4);
     }
     bar(acc, 'brick', f, tc - 0.46, tc + 0.46, REAR_APEX_Y, 10.95, -0.48, 0.08);
     bar(acc, 'stone', f, tc - 0.52, tc + 0.52, 10.95, 11.06, -0.52, 0.12);
@@ -856,6 +982,8 @@ export function buildAdmiraliteitslijnbaan(b: BuildingTools) {
 
   // =========================================================================
   // 5. STEEP DARK-GREY PANTILE SADDLE ROOF (zadeldak), DORMERS & 3 CHIMNEYS
+  //    Clean slate roof slopes (no floating black ribs), trimmed ridge beam
+  //    stopping inside both gables, light-cheeked 4x4 dormers, 3 brick chimneys
   // =========================================================================
   {
     const v1: V3 = [-10.264, EAVES_Y, 1.670];
@@ -873,37 +1001,16 @@ export function buildAdmiraliteitslijnbaan(b: BuildingTools) {
       a[1] + (c[1] - a[1]) * t,
       a[2] + (c[2] - a[2]) * t,
     ];
-    // 3D pantile seam ribs placed 0.09 m off roof plane (cleanly outside 2-8 cm z-fight bands!)
-    const addSlopeRibs = (e0: V3, e1: V3, r0: V3, r1: V3, count: number, nx: number, ny: number, nz: number) => {
-      for (let i = 1; i < count; i++) {
-        const s = i / count;
-        const p0 = lerp3(e0, e1, s);
-        const p1 = lerp3(r0, r1, s);
-        const sNext = (i + 0.14) / count;
-        const q0 = lerp3(e0, e1, sNext);
-        const q1 = lerp3(r0, r1, sNext);
-        const off = 0.095;
-        quad(
-          acc,
-          'dark',
-          [p0[0] + nx * off, p0[1] + ny * off, p0[2] + nz * off],
-          [q0[0] + nx * off, q0[1] + ny * off, q0[2] + nz * off],
-          [q1[0] + nx * off, q1[1] + ny * off, q1[2] + nz * off],
-          [p1[0] + nx * off, p1[1] + ny * off, p1[2] + nz * off],
-        );
-      }
-    };
-    addSlopeRibs(v2, v3, rFront, rRear, 16, 0.56, 0.62, 0.55);
-    addSlopeRibs(v4, v1, rRear, rFront, 16, -0.56, 0.62, -0.55);
 
     const rdx = rRear[0] - rFront[0], rdz = rRear[2] - rFront[2];
     const rLen = Math.hypot(rdx, rdz);
     const ru: V3 = [rdx / rLen, 0, rdz / rLen];
     const rv: V3 = [0, 1, 0];
     const rn: V3 = [-ru[2], 0, ru[0]];
-    addOrientedBox(acc, 'dark', rFront, ru, rv, rn, 0.0, rLen, -0.05, 0.18, -0.16, 0.16);
+    // Ridge beam trimmed cleanly inside BOTH gables [0.65 .. rLen - 0.35] in roof 'slate' material
+    addOrientedBox(acc, 'slate', rFront, ru, rv, rn, 0.65, rLen - 0.35, -0.05, 0.18, -0.16, 0.16);
 
-    // Dutch roof dormer (dakkapel) with cleanly separated cheek box, recessed glass, frame & muntins
+    // Dutch roof dormer (dakkapel): light grey-white cheeks ('stone'), 4x4 paired casements (2x4 per leaf)
     const addDormer = (face: Face, tCenter: number, yBase: number, width: number, height: number, oRoof: number) => {
       const f = face;
       const hw = width / 2;
@@ -912,16 +1019,16 @@ export function buildAdmiraliteitslijnbaan(b: BuildingTools) {
       const n: V3 = [f.n[0], 0, f.n[1]];
       const orig = f.P(tCenter, yBase, oRoof);
 
-      // Lead-clad cheek body ends cleanly at n = -0.18 (8 cm behind glass at -0.10!)
-      addOrientedBox(acc, 'dark', orig, u, v, n, -hw - 0.04, hw + 0.04, -0.25, height, -2.35, -0.18);
-      // Cream-white front surround frame (non-overlapping rails & jambs, n = -0.18..+0.08)
+      // Light grey-white cheek body trimmed cleanly into the roof slope (n = -1.75..-0.18)
+      addOrientedBox(acc, 'stone', orig, u, v, n, -hw - 0.04, hw + 0.04, -0.18, height, -1.75, -0.18);
+      // Cream-white front surround frame
       addOrientedBox(acc, 'frame', orig, u, v, n, -hw, hw, 0.0, 0.12, -0.18, 0.08);
       addOrientedBox(acc, 'frame', orig, u, v, n, -hw, hw, height - 0.14, height, -0.18, 0.08);
       addOrientedBox(acc, 'frame', orig, u, v, n, -hw, -hw + 0.12, 0.12, height - 0.14, -0.18, 0.08);
       addOrientedBox(acc, 'frame', orig, u, v, n, hw - 0.12, hw, 0.12, height - 0.14, -0.18, 0.08);
-      // Projecting white flat cornice hood sitting cleanly ON TOP (y = height..height+0.14)
-      addOrientedBox(acc, 'white', orig, u, v, n, -hw - 0.12, hw + 0.12, height, height + 0.14, -2.25, 0.22);
-      // Recessed glass cleanly at n = -0.10 (8 cm in front of -0.18 cheek box, 18 cm recessed from +0.08 frame!)
+      // Projecting white flat cornice hood
+      addOrientedBox(acc, 'stone', orig, u, v, n, -hw - 0.12, hw + 0.12, height, height + 0.14, -1.78, 0.22);
+      // Recessed glass cleanly at n = -0.10
       const glOrig = f.P(tCenter, yBase, oRoof - 0.10);
       quad(
         acc,
@@ -931,15 +1038,25 @@ export function buildAdmiraliteitslijnbaan(b: BuildingTools) {
         [glOrig[0] + u[0] * (hw - 0.12), yBase + height - 0.14, glOrig[2] + u[2] * (hw - 0.12)],
         [glOrig[0] - u[0] * (hw - 0.12), yBase + height - 0.14, glOrig[2] - u[2] * (hw - 0.12)],
       );
-      // Central mullion & fine muntin bars (n = -0.04..+0.04, 6 cm clear of -0.10 glass!)
+      // 4x4 paired casement muntins (2x4 per leaf: central mullion + 1 vertical muntin per leaf + 3 horizontal muntins)
       addOrientedBox(acc, 'frame', orig, u, v, n, -0.035, 0.035, 0.12, height - 0.14, -0.04, 0.06);
-      for (const frac of [-0.65, -0.32, 0.32, 0.65]) {
-        const uu = frac * (hw - 0.12);
+      const leafW = hw - 0.12;
+      for (const frac of [-0.5, 0.5]) {
+        const uu = frac * leafW;
         addOrientedBox(acc, 'frame', orig, u, v, n, uu - 0.015, uu + 0.015, 0.12, height - 0.14, -0.04, 0.03);
       }
+      // Split horizontal muntins around vertical muntins (zero coplanar intersection!)
+      const segsU: [number, number][] = [
+        [-leafW, -0.5 * leafW - 0.015],
+        [-0.5 * leafW + 0.015, -0.035],
+        [0.035, 0.5 * leafW - 0.015],
+        [0.5 * leafW + 0.015, leafW],
+      ];
       for (let r = 1; r <= 3; r++) {
         const yy = 0.12 + ((height - 0.26) * r) / 4;
-        addOrientedBox(acc, 'frame', orig, u, v, n, -hw + 0.12, hw - 0.12, yy - 0.015, yy + 0.015, -0.04, 0.03);
+        for (const [u0, u1] of segsU) {
+          addOrientedBox(acc, 'frame', orig, u, v, n, u0, u1, yy - 0.015, yy + 0.015, -0.04, 0.03);
+        }
       }
     };
 

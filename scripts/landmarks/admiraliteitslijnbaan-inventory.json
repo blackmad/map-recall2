@@ -84,11 +84,11 @@
         {
           "id": "se-blind-arches-diamond-window-dormer",
           "kind": "window-shape",
-          "where": "SE side wall (4 arches y=0..3.95m, eaves gutter y=4.68..4.92m) and SE pantile roof (dormer y=5.95..7.51m, 3 brick chimneys)",
+          "where": "SE side wall (4 arches y=0..3.98m, bay-3 full-height doorway y=0..3.35m, 4 wall anchors, eaves gutter y=4.68..4.92m) and SE pantile roof (dormer y=5.95..7.51m, zinc verge, 3 brick chimneys)",
           "approxSizeM": [10.85, 9.85],
           "plan": "modelled",
-          "how": "Four recessed segmental brick arches (3 blind, bay 3 with cut-in square white-framed window with dark diamond-lattice grille), 3 iron wall anchors, white timber box gutter on 16 corbel brackets, steep dark-grey pantile roof with paired-casement white dormer, and 3 brick chimney stacks",
-          "seenIn": "recording_2025-06-19_07-14-50_01477"
+          "how": "Four recessed segmental brick arches (3 blind, bay 3 with full-height white-framed entrance doorway: arched dark-green door, flanking glazed sidelights, thick horizontal white transom, and rectangular diamond/W-lattice bovenlicht), 4 iron wall anchors, white timber box gutter on 16 corbel brackets, steep dark-grey pantile roof with wide NE zinc verge flashing, light-cheeked 4x4 paired-casement white dormer, and 3 brick chimney stacks",
+          "seenIn": "recording_2025-06-19_07-14-50_01477, b_20250130_0915_Track08_Sphere_00357"
         }
       ]
     },

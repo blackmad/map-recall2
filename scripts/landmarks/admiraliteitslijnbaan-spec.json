@@ -1,11 +1,11 @@
 {
   "id": "admiraliteitslijnbaan",
   "name": "Admiraliteitslijnbaan (Oostenburgergracht 73)",
-  "heightMetres": 11.45,
+  "heightMetres": 11.60,
   "bagYear": 1660,
   "galleryView": {
-    "theta": 3.45,
-    "phi": 1.22
+    "theta": 0.05,
+    "phi": 1.28
   },
   "partyWallBearings": [
     313

@@ -298935,10 +298935,10 @@
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
-    "heightMetres": 11.45,
+    "heightMetres": 11.6,
     "galleryView": {
-      "theta": 3.45,
-      "phi": 1.22
+      "theta": 0.05,
+      "phi": 1.28
     },
     "bagYear": 1660,
     "partyWallBearings": [
