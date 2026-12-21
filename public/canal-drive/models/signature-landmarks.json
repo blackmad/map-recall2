@@ -26646,7 +26646,7 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -3.565643072128296,
+          -3.191612720489502,
           0,
           -13.216201782226562
         ],
@@ -26669,23 +26669,23 @@
       "extent": {
         "widthMetres": 23.590068817138672,
         "heightMetres": 9.02209186553955,
-        "depthMetres": 6.723912239074707,
-        "depthCoverage": 1.5421817062097951
+        "depthMetres": 6.349881887435913,
+        "depthCoverage": 1.4563949283109892
       },
       "triangles": 12148,
-      "bytes": 206880,
+      "bytes": 206900,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
-      "lod2": {
-        "sourceHash": "077b96fb9c6d0194",
-        "buildVersion": 6,
-        "bytes": 8428,
-        "triangles": 242
-      },
       "lod1": {
-        "sourceHash": "077b96fb9c6d0194",
+        "sourceHash": "c0ce17b7b8718d7f",
         "buildVersion": 2,
-        "bytes": 48964,
-        "triangles": 1884
+        "bytes": 48800,
+        "triangles": 1879
+      },
+      "lod2": {
+        "sourceHash": "c0ce17b7b8718d7f",
+        "buildVersion": 6,
+        "bytes": 8420,
+        "triangles": 240
       }
     },
     "sint-olofskapel": {
@@ -317129,20 +317129,20 @@
         "depthMetres": 102.62344360351562,
         "depthCoverage": 1.0061121921913296
       },
-      "triangles": 18902,
-      "bytes": 242768,
+      "triangles": 19061,
+      "bytes": 244800,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "a9e7d111a93b6515",
+        "sourceHash": "1abbd113ab07c6c0",
         "buildVersion": 2,
-        "bytes": 123132,
-        "triangles": 8135
+        "bytes": 123544,
+        "triangles": 8170
       },
       "lod2": {
-        "sourceHash": "a9e7d111a93b6515",
+        "sourceHash": "1abbd113ab07c6c0",
         "buildVersion": 6,
-        "bytes": 21112,
-        "triangles": 919,
+        "bytes": 21052,
+        "triangles": 916,
         "cap": 450
       }
     },
@@ -319085,19 +319085,19 @@
         "depthMetres": 71.26871490478516,
         "depthCoverage": 0.8691306695705507
       },
-      "triangles": 17794,
-      "bytes": 236560,
+      "triangles": 17950,
+      "bytes": 238204,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "62b64f86d935f2dd",
+        "sourceHash": "57eeb6a0a3440f67",
         "buildVersion": 2,
-        "bytes": 91440,
-        "triangles": 5475
+        "bytes": 91496,
+        "triangles": 5481
       },
       "lod2": {
-        "sourceHash": "62b64f86d935f2dd",
+        "sourceHash": "57eeb6a0a3440f67",
         "buildVersion": 6,
-        "bytes": 14184,
+        "bytes": 14152,
         "triangles": 701
       }
     },
@@ -319761,7 +319761,7 @@
         "min": [
           -102.1351318359375,
           0,
-          -51.442962646484375
+          -38.4575080871582
         ],
         "max": [
           61.9740104675293,
@@ -319782,24 +319782,24 @@
       "extent": {
         "widthMetres": 164.1091423034668,
         "heightMetres": 34.099998474121094,
-        "depthMetres": 155.72087860107422,
-        "depthCoverage": 1.0014204411644645
+        "depthMetres": 142.73542404174805,
+        "depthCoverage": 0.9179126948022382
       },
-      "triangles": 33136,
-      "bytes": 432892,
+      "triangles": 32695,
+      "bytes": 427200,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "dc4d6c07bd5f388d",
+        "sourceHash": "c497c1095139cfa2",
         "buildVersion": 3,
-        "bytes": 332924,
-        "triangles": 24658,
+        "bytes": 328612,
+        "triangles": 24264,
         "far": true
       },
       "lod2": {
-        "sourceHash": "dc4d6c07bd5f388d",
+        "sourceHash": "c497c1095139cfa2",
         "buildVersion": 6,
-        "bytes": 24012,
-        "triangles": 1099,
+        "bytes": 22896,
+        "triangles": 1041,
         "cap": 450
       }
     },
@@ -332909,20 +332909,20 @@
         "depthCoverage": 6.069221265787901
       },
       "triangles": 39878,
-      "bytes": 452680,
+      "bytes": 452672,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "1568c31f8e008263",
+        "sourceHash": "f4ac7c4f447819c2",
         "buildVersion": 3,
-        "bytes": 147976,
+        "bytes": 147980,
         "triangles": 8447,
         "far": true
       },
       "lod2": {
-        "sourceHash": "1568c31f8e008263",
+        "sourceHash": "f4ac7c4f447819c2",
         "buildVersion": 6,
-        "bytes": 22000,
-        "triangles": 785
+        "bytes": 21912,
+        "triangles": 783
       }
     },
     "houseboat-kapitein-anna": {
@@ -333206,19 +333206,19 @@
         "depthCoverage": 3.7574075096708968
       },
       "triangles": 23388,
-      "bytes": 318232,
+      "bytes": 318208,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "2232af364abcd775",
+        "sourceHash": "25cb8dc8d31a04cc",
         "buildVersion": 3,
-        "bytes": 88360,
-        "triangles": 4670,
+        "bytes": 88516,
+        "triangles": 4674,
         "far": true
       },
       "lod2": {
-        "sourceHash": "2232af364abcd775",
+        "sourceHash": "25cb8dc8d31a04cc",
         "buildVersion": 6,
-        "bytes": 12424,
+        "bytes": 12416,
         "triangles": 448
       }
     },
@@ -333401,7 +333401,7 @@
           -19.122406005859375
         ],
         "max": [
-          14.444390296936035,
+          14.391228675842285,
           17.51973533630371,
           18.964508056640625
         ]
@@ -333419,24 +333419,24 @@
       "extent": {
         "widthMetres": 38.0869140625,
         "heightMetres": 17.51973533630371,
-        "depthMetres": 28.994643211364746,
-        "depthCoverage": 3.712502331800864
+        "depthMetres": 28.941481590270996,
+        "depthCoverage": 3.705695466103841
       },
       "triangles": 22216,
-      "bytes": 297220,
+      "bytes": 297164,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "409d10cb85ee549b",
+        "sourceHash": "4dcd801c9025e9d2",
         "buildVersion": 3,
-        "bytes": 111816,
-        "triangles": 5781,
+        "bytes": 111152,
+        "triangles": 5752,
         "far": true
       },
       "lod2": {
-        "sourceHash": "409d10cb85ee549b",
+        "sourceHash": "4dcd801c9025e9d2",
         "buildVersion": 6,
-        "bytes": 30988,
-        "triangles": 1498
+        "bytes": 31292,
+        "triangles": 1500
       }
     },
     "houseboat-bonte-zwaan": {
@@ -333899,7 +333899,7 @@
         "max": [
           17.988916397094727,
           13.364999771118164,
-          11.762304306030273
+          11.548250198364258
         ]
       },
       "placement": {
@@ -333915,24 +333915,24 @@
       "extent": {
         "widthMetres": 35.78798484802246,
         "heightMetres": 13.364999771118164,
-        "depthMetres": 23.257108688354492,
-        "depthCoverage": 3.134381224845619
+        "depthMetres": 23.043054580688477,
+        "depthCoverage": 3.1055329623569374
       },
       "triangles": 23724,
-      "bytes": 290224,
+      "bytes": 290156,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "b57235c2ce62e900",
+        "sourceHash": "da524ce8638ccdc9",
         "buildVersion": 3,
-        "bytes": 104032,
-        "triangles": 5540,
+        "bytes": 104684,
+        "triangles": 5555,
         "far": true
       },
       "lod2": {
-        "sourceHash": "b57235c2ce62e900",
+        "sourceHash": "da524ce8638ccdc9",
         "buildVersion": 6,
-        "bytes": 28008,
-        "triangles": 1359
+        "bytes": 28292,
+        "triangles": 1377
       }
     },
     "houseboat-martini": {
@@ -334142,7 +334142,7 @@
           -9.580265045166016
         ],
         "max": [
-          3.431781053543091,
+          3.2585182189941406,
           4.950683116912842,
           9.467494010925293
         ]
@@ -334160,23 +334160,23 @@
       "extent": {
         "widthMetres": 19.04775905609131,
         "heightMetres": 4.950683116912842,
-        "depthMetres": 6.518247604370117,
-        "depthCoverage": 1.145561969133588
+        "depthMetres": 6.344984769821167,
+        "depthCoverage": 1.1151115588437903
       },
       "triangles": 13828,
-      "bytes": 213500,
+      "bytes": 213396,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "ed798d6942d1742e",
+        "sourceHash": "c4e59928352be9c2",
         "buildVersion": 2,
         "bytes": 55952,
         "triangles": 2060
       },
       "lod2": {
-        "sourceHash": "ed798d6942d1742e",
+        "sourceHash": "c4e59928352be9c2",
         "buildVersion": 6,
-        "bytes": 11232,
-        "triangles": 258
+        "bytes": 10888,
+        "triangles": 262
       }
     },
     "houseboat-schoonschip-north": {
@@ -334628,7 +334628,7 @@
         "max": [
           17.220422744750977,
           6.369999885559082,
-          10.173036575317383
+          10.031487464904785
         ]
       },
       "placement": {
@@ -334644,23 +334644,23 @@
       "extent": {
         "widthMetres": 34.473222732543945,
         "heightMetres": 6.369999885559082,
-        "depthMetres": 20.19992446899414,
-        "depthCoverage": 3.221678543699225
+        "depthMetres": 20.058375358581543,
+        "depthCoverage": 3.199102928003436
       },
       "triangles": 15400,
-      "bytes": 240136,
+      "bytes": 240012,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "b004a664a538f384",
+        "sourceHash": "ef0a1a94c764b0ca",
         "buildVersion": 2,
-        "bytes": 59924,
-        "triangles": 2430
+        "bytes": 59944,
+        "triangles": 2428
       },
       "lod2": {
-        "sourceHash": "b004a664a538f384",
+        "sourceHash": "ef0a1a94c764b0ca",
         "buildVersion": 6,
-        "bytes": 9632,
-        "triangles": 307
+        "bytes": 9532,
+        "triangles": 304
       }
     },
     "houseboat-svalbard": {
@@ -334928,19 +334928,19 @@
         "depthCoverage": 1.1738041381069715
       },
       "triangles": 17532,
-      "bytes": 237516,
+      "bytes": 237548,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "7adc93a4859576d6",
+        "sourceHash": "7d13e3536949fec7",
         "buildVersion": 2,
-        "bytes": 63168,
+        "bytes": 63296,
         "triangles": 2689
       },
       "lod2": {
-        "sourceHash": "7adc93a4859576d6",
+        "sourceHash": "7d13e3536949fec7",
         "buildVersion": 6,
-        "bytes": 11172,
-        "triangles": 348
+        "bytes": 11140,
+        "triangles": 346
       }
     },
     "houseboat-prins-van-oranje": {
@@ -335066,7 +335066,7 @@
           -23.413219451904297
         ],
         "max": [
-          8.089740753173828,
+          7.896778106689453,
           11.418567657470703,
           23.751148223876953
         ]
@@ -335084,23 +335084,23 @@
       "extent": {
         "widthMetres": 47.16436767578125,
         "heightMetres": 11.418567657470703,
-        "depthMetres": 15.876712799072266,
-        "depthCoverage": 2.6242500494334324
+        "depthMetres": 15.68375015258789,
+        "depthCoverage": 2.5923553971219655
       },
       "triangles": 15500,
-      "bytes": 234772,
+      "bytes": 234604,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "9aca041f947abd31",
+        "sourceHash": "ce1f806c3d305a65",
         "buildVersion": 2,
-        "bytes": 58328,
-        "triangles": 2467
+        "bytes": 58064,
+        "triangles": 2464
       },
       "lod2": {
-        "sourceHash": "9aca041f947abd31",
+        "sourceHash": "ce1f806c3d305a65",
         "buildVersion": 6,
-        "bytes": 9620,
-        "triangles": 310
+        "bytes": 9524,
+        "triangles": 304
       }
     },
     "houseboat-doris": {
@@ -335404,18 +335404,18 @@
         "depthCoverage": 1.5387096434971976
       },
       "triangles": 14964,
-      "bytes": 232556,
+      "bytes": 232568,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "be279b0ec2400b6e",
+        "sourceHash": "0a73e2190da31356",
         "buildVersion": 2,
-        "bytes": 58744,
+        "bytes": 58736,
         "triangles": 2249
       },
       "lod2": {
-        "sourceHash": "be279b0ec2400b6e",
+        "sourceHash": "0a73e2190da31356",
         "buildVersion": 6,
-        "bytes": 10104,
+        "bytes": 10136,
         "triangles": 299
       }
     },
@@ -335584,19 +335584,19 @@
         "depthCoverage": 1.3478576219998872
       },
       "triangles": 14407,
-      "bytes": 228620,
+      "bytes": 228656,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "ab4671a747796264",
+        "sourceHash": "d8e13d3b42a8f12c",
         "buildVersion": 2,
-        "bytes": 55252,
-        "triangles": 2234
+        "bytes": 55176,
+        "triangles": 2233
       },
       "lod2": {
-        "sourceHash": "ab4671a747796264",
+        "sourceHash": "d8e13d3b42a8f12c",
         "buildVersion": 6,
-        "bytes": 8576,
-        "triangles": 311
+        "bytes": 8648,
+        "triangles": 315
       }
     },
     "houseboat-ark-van-amstel": {
@@ -335944,19 +335944,19 @@
         "depthCoverage": 2.2802660862604776
       },
       "triangles": 13448,
-      "bytes": 218728,
+      "bytes": 218708,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "d0c255b000c6ceb1",
+        "sourceHash": "3f2b010b2e9ad74e",
         "buildVersion": 2,
-        "bytes": 54228,
-        "triangles": 2009
+        "bytes": 54216,
+        "triangles": 2008
       },
       "lod2": {
-        "sourceHash": "d0c255b000c6ceb1",
+        "sourceHash": "3f2b010b2e9ad74e",
         "buildVersion": 6,
-        "bytes": 9144,
-        "triangles": 266
+        "bytes": 9156,
+        "triangles": 268
       }
     },
     "houseboat-clubschip": {
@@ -342480,6 +342480,520 @@
         "buildVersion": 6,
         "bytes": 22520,
         "triangles": 960
+      }
+    },
+    "westereindflat": {
+      "id": "westereindflat",
+      "name": "Westereindflat",
+      "modelUrl": "./models/westereindflat.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012141846"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.83801397,
+          52.38395206
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 74.1,
+        "widthMetres": 15.7
+      },
+      "surveyed": {
+        "anchor": [
+          4.83801397,
+          52.38395206
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012141846 (CC0) and 3DBAG LoD2.2 shell heights (CC BY 4.0; Harry Koningsbergerstraat, Slotermeer, Westereindflat by Jan Rietveld and P.R. Bloemsma, 1956-1958, Rijksmonument 530911, Top 100 Nederlandse monumenten 1940-1958) in native east/south metres above 3DBAG ground -1.39 m NAP (scripts/landmarks/westereindflat-footprints.json). West, north, and south facades read from Gemeente Amsterdam panoramas (CC BY 4.0): recording_2025-10-02_08-33-49_00668 (w02-269 W central), recording_2025-10-02_08-33-49_00662 (w04-269 W south), recording_2025-10-02_08-33-49_00672 (w05-269 W north & glazed stair bay), recording_2025-10-02_08-33-49_00655 & TMX7316010203-002509_pano_0004_002093 (w06-179 S end), recording_2025-07-17_07-46-50_00271 (w07-359 N end). East walls (w01-89, w03-89, w08-89) have no panorama within 35 m and are marked inferred in scripts/landmarks/westereindflat-inventory.json, guided by distant leaf-off panorama TMX7316010203-002491_pano_0003_001098 (2022-03-29) and Rijksmonument 530911 description."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 32.3,
+      "bagYear": 1958,
+      "galleryView": {
+        "theta": 5.13,
+        "phi": 1.15
+      },
+      "partyWallBearings": [],
+      "partyWallNote": "Free-standing 10-storey modernist residential slab on BAG pand 0363100012141846 (Harry Koningsbergerstraat, Slotermeer, Rijksmonument 530911): zero abutting party walls (3DBAG b3_opp_scheidingsmuur = 0 m²). All perimeter walls face Harry Koningsbergerstraat (W), the north green strip (N), the south garden strip (S), or the east park/canal (E).",
+      "materialOverrides": {
+        "white": "#e8ebe8",
+        "sandstone": "#e8ebe8",
+        "concrete": "#6c7b85",
+        "frame": "#635d53",
+        "glass": "#7c95a6",
+        "glassShop": "#7c95a6",
+        "blue": "#506c82",
+        "stone": "#c8cdcb",
+        "ochre": "#8c7252",
+        "slate": "#565a5e",
+        "dark": "#383e44",
+        "red": "#a8342c"
+      },
+      "attribution": {
+        "title": "Westereindflat, Harry Koningsbergerstraat (1956-1958, Jan Rietveld & P.R. Bloemsma, Rijksmonument 530911)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-10-02_08-33-49_00668/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour bespoke geometry on the exact BAG polygon of pand 0363100012141846 (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): 10-storey white modernist residential slab on a stepped blue-grey concrete plinth, vertical stacks of recessed loggias with projecting semicircular concrete balconies and curved bar railings, multi-pane 4x2 and 1x2 cut-in windows with bronze-grey frames and under-window ventilation louver boxes, full-height glazed west stairwell bay, cantilevered flat white entrance canopy over recessed lobby, open ground-floor pedestrian underpass on concrete pilotis, wood-and-blue ground-floor daycare frontage, projecting east stairwell/elevator tower rising above the flat roof parapet, and rooftop ventilation stacks. Read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.83794863,
+              52.3839453
+            ],
+            [
+              4.83795005,
+              52.38391201
+            ],
+            [
+              4.83795016,
+              52.38390936
+            ],
+            [
+              4.83795154,
+              52.38387629
+            ],
+            [
+              4.83795217,
+              52.38386316
+            ],
+            [
+              4.83795677,
+              52.38376848
+            ],
+            [
+              4.83795864,
+              52.38372983
+            ],
+            [
+              4.83795899,
+              52.38372274
+            ],
+            [
+              4.83800765,
+              52.38372358
+            ],
+            [
+              4.8380075,
+              52.38372664
+            ],
+            [
+              4.83807021,
+              52.38372774
+            ],
+            [
+              4.83807035,
+              52.38372467
+            ],
+            [
+              4.83811863,
+              52.38372553
+            ],
+            [
+              4.83811828,
+              52.38373299
+            ],
+            [
+              4.83811069,
+              52.38387921
+            ],
+            [
+              4.83810896,
+              52.38391254
+            ],
+            [
+              4.83810882,
+              52.38391524
+            ],
+            [
+              4.83810711,
+              52.38394839
+            ],
+            [
+              4.83813705,
+              52.38394896
+            ],
+            [
+              4.83813323,
+              52.38402263
+            ],
+            [
+              4.83810387,
+              52.38402206
+            ],
+            [
+              4.83808663,
+              52.38438961
+            ],
+            [
+              4.837927,
+              52.38438658
+            ],
+            [
+              4.83793272,
+              52.38427016
+            ],
+            [
+              4.83790281,
+              52.38426961
+            ],
+            [
+              4.8379042,
+              52.3842415
+            ],
+            [
+              4.8379341,
+              52.38424205
+            ],
+            [
+              4.83794336,
+              52.38405302
+            ],
+            [
+              4.83794499,
+              52.38401987
+            ],
+            [
+              4.83794863,
+              52.3839453
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -7.543129920959473,
+          -4.7683716530855236e-8,
+          -49.335845947265625
+        ],
+        "max": [
+          8.438189506530762,
+          32.31999969482422,
+          25.858295440673828
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.83801397,
+          52.38395206
+        ],
+        "altitudeMetres": -4.7683716530855236e-8,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 75.19414138793945,
+        "heightMetres": 32.31999974250793,
+        "depthMetres": 15.981319427490234,
+        "depthCoverage": 1.0179184348719894
+      },
+      "triangles": 38808,
+      "bytes": 482712,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "58e56dc96ced2a0d",
+        "buildVersion": 3,
+        "bytes": 155552,
+        "triangles": 10672,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "58e56dc96ced2a0d",
+        "buildVersion": 6,
+        "bytes": 29008,
+        "triangles": 1499
+      }
+    },
+    "hillehuis": {
+      "id": "hillehuis",
+      "name": "Hillehuis",
+      "modelUrl": "./models/hillehuis.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012109321"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88319646,
+          52.35546482
+        ],
+        "headingDegrees": 70,
+        "lengthMetres": 14.96,
+        "widthMetres": 6.19
+      },
+      "surveyed": {
+        "anchor": [
+          4.88319646,
+          52.35546482
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012109321 (CC0) and 3DBAG LoD2.2 (CC BY 4.0; ground +0.453 m NAP, eaves +17.80 m, ridge +19.51 m, max +20.29 m) in native east/south metres (scripts/landmarks/hillehuis-footprints.json). Michel de Klerk's 1911-1912 early Amsterdam School residential corner block (Rijksmonument) at Johannes Vermeerplein / Nicolaas Maesstraat 32, read from Gemeente Amsterdam panoramas (CC BY 4.0): w01-70 (recording_2025-07-30_09-59-09_00137, 2025-07-30; b_20241211_0838_Track27_Sphere_00127, 2024-12-11) and w02-160 (recording_2025-07-30_09-59-09_00179, 2025-07-30; b_20241211_0838_Track27_Sphere_00022, 2024-12-11). West (250 deg) and North (340 deg) walls are party walls abutting BAG 0363100012113999 and 0363100012087993."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 20.3,
+      "galleryView": {
+        "theta": 1.48,
+        "phi": 1.24
+      },
+      "bagYear": 1912,
+      "partyWallBearings": [
+        250,
+        340
+      ],
+      "partyWallNote": "Native-north bearings: 250 deg (WSW flank, 14.91 m) abuts Nicolaas Maesstraat neighbour BAG 0363100012113999 (h=19.20 m); 340 deg (NNW flank, 6.14 m) abuts the northern Hillehuis block BAG 0363100012087993 (h=19.88 m). Only the East Johannes Vermeerplein front (70 deg) and South Nicolaas Maesstraat front (160 deg) are exposed.",
+      "materialOverrides": {
+        "brick": "#826d5e",
+        "greyBrick": "#675548",
+        "stone": "#dcd5c2",
+        "concrete": "#c8c1b0",
+        "frame": "#eceae2",
+        "glass": "#5a7386",
+        "red": "#7e4729",
+        "dark": "#333940",
+        "bronze": "#8a7352",
+        "ochre": "#c45d3b",
+        "copper": "#5c7168",
+        "slate": "#4e4c4a"
+      },
+      "attribution": {
+        "title": "Hillehuis, Johannes Vermeerplein / Nicolaas Maesstraat 32, Amsterdam",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-07-30_09-59-09_00137/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the exact BAG polygon (CC0) and 3DBAG LoD2.2 height profile (CC BY 4.0) of pand 0363100012109321: 4-storey Amsterdam School brick corner block by Michel de Klerk (1911-1912) with 3-storey cream-stone corner bay and dentilled sloped hood, continuous wrap-around 1st-floor checkerboard-brick balcony on stone corbels, diamond-corbelled attic windows with arched brows, Nicolaas Maesstraat 32 recessed twin-door stone entrance portico, fluted vertical brick aprons, terracotta pantile mansard roof with ridge cap, skylights and brick chimney. Read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8831862,
+              52.355534
+            ],
+            [
+              4.8831019,
+              52.3555145
+            ],
+            [
+              4.883177,
+              52.3553886
+            ],
+            [
+              4.8832077,
+              52.3553956
+            ],
+            [
+              4.8832622,
+              52.3554079
+            ],
+            [
+              4.8832238,
+              52.3554717
+            ],
+            [
+              4.8832252,
+              52.355472
+            ],
+            [
+              4.8831876,
+              52.3555343
+            ],
+            [
+              4.8831862,
+              52.355534
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -6.4029998779296875,
+          -0.800000011920929,
+          -7.9568047523498535
+        ],
+        "max": [
+          5.398194313049316,
+          21.200000762939453,
+          9.171430587768555
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88319646,
+          52.35546482
+        ],
+        "altitudeMetres": -0.800000011920929,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 70,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 17.128235340118408,
+        "heightMetres": 22.000000774860382,
+        "depthMetres": 11.801194190979004,
+        "depthCoverage": 1.906493407266398
+      },
+      "triangles": 8233,
+      "bytes": 131028,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "10ed8c12e0af6453",
+        "buildVersion": 2,
+        "bytes": 36464,
+        "triangles": 1314
+      },
+      "lod2": {
+        "sourceHash": "10ed8c12e0af6453",
+        "buildVersion": 6,
+        "bytes": 7116,
+        "triangles": 162
+      }
+    },
+    "nassaubioscoop": {
+      "id": "nassaubioscoop",
+      "name": "Nassaubioscoop (Lijnbaansgracht 31-32)",
+      "modelUrl": "./models/nassaubioscoop.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012168624"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.8813126,
+          52.380501
+        ],
+        "headingDegrees": 291,
+        "lengthMetres": 25.4,
+        "widthMetres": 12.3
+      },
+      "surveyed": {
+        "anchor": [
+          4.8813126,
+          52.380501
+        ],
+        "northOffsetDegrees": 0,
+        "source": "Exact BAG polygon of pand 0363100012168624 (BAG CC0; Lijnbaansgracht 31-32, built 1848, Neo-Moorish cinema facade by P.A.J. Scheelbeek 1913, restored 2021-2025) and 3DBAG LoD2.2 roof heights (10.85 m main volume, 3.55 m rear wing; 3DBAG CC BY 4.0) in native east/south metres (scripts/landmarks/nassaubioscoop-footprints.json). Street front (Edge 2, 12.31 m, faces 291 deg WNW) read from Gemeente Amsterdam sunlit panoramas recording_2025-07-03_06-23-16_01295 (2025-07-03), recording_2025-07-03_06-23-16_01293 (2025-07-03), b_20241216_0911_Track01_Sphere_00188 (2024-12-16), and pre-renovation rectified overview TMX7316010203-000205_pano_0000_000746 (2017), CC BY 4.0. Per-wall inventory in scripts/landmarks/nassaubioscoop-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 10.85,
+      "galleryView": {
+        "theta": 4.55,
+        "phi": 1.25
+      },
+      "bagYear": 1848,
+      "partyWallBearings": [
+        77,
+        167,
+        347
+      ],
+      "partyWallNote": "347: long NNW side (14.46 m, Edge 1) against BAG 0363100012168620 (h=11.94 m); 167: long SSE side (25.43 m, Edge 3) against BAG 0363100012168623 (h=15.15 m); 77: ENE rear boundary (10.07 m, Edge 4, y=0-3.55 m) against BAG 0363100012172961 (h=2.97 m) and BAG 0363100012172711 (h=13.62 m). Verified against building-tiles/14/8414/5383.geojson.gz (2026-12-20). Only the Lijnbaansgracht front (291 deg, 12.31 m) is street-exposed; the short 3.97 m NNW rear courtyard edge (Edge 0) and the set-back upper east/west residential walls carry inferred cut-in courtyard/terrace windows.",
+      "materialOverrides": {
+        "brick": "#8c5642",
+        "greyBrick": "#6c4a3e",
+        "stone": "#6d747a",
+        "frame": "#a87e41",
+        "white": "#e8e5dc",
+        "dark": "#2c3034",
+        "concrete": "#c8c6be",
+        "glass": "#566b7c",
+        "blue": "#7c95a8",
+        "slate": "#4e5052",
+        "bronze": "#3d4247"
+      },
+      "attribution": {
+        "title": "Nassaubioscoop (Lijnbaansgracht 31-32), Amsterdam",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-07-03_06-23-16_01295/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the exact BAG polygon of pand 0363100012168624 (CC0) and 3DBAG LoD2.2 height profile (CC BY 4.0): the restored 1913 Neo-Moorish red-brick facade by P.A.J. Scheelbeek with three giant horseshoe arches with golden-ochre radial fanlight tracery, bluestone plinth with carved meander frieze, sculpted bluestone corbel brackets and keystones, flanking curved-gable end bays with segmental windows and oval oculi, stepped brick corbel pilasters, dentilled cornice, cream-white blind arcade parapet, raised central attic frieze, modern rooftop glass terrace balustrade, and set-back upper residential volume, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.881436,
+              52.380556
+            ],
+            [
+              4.881379,
+              52.380548
+            ],
+            [
+              4.881172,
+              52.380518
+            ],
+            [
+              4.881106,
+              52.380415
+            ],
+            [
+              4.88147,
+              52.380468
+            ],
+            [
+              4.881436,
+              52.380556
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -14.21696662902832,
+          0,
+          -6.1859564781188965
+        ],
+        "max": [
+          10.715465545654297,
+          11.329999923706055,
+          9.67599868774414
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.8813126,
+          52.380501
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 291,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 24.932432174682617,
+        "heightMetres": 11.329999923706055,
+        "depthMetres": 15.861955165863037,
+        "depthCoverage": 1.2895898508831736
+      },
+      "triangles": 8340,
+      "bytes": 143096,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "7e1b06380c9e1bcd",
+        "buildVersion": 2,
+        "bytes": 38504,
+        "triangles": 1385
+      },
+      "lod2": {
+        "sourceHash": "7e1b06380c9e1bcd",
+        "buildVersion": 6,
+        "bytes": 8592,
+        "triangles": 177
       }
     }
   }

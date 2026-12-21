@@ -322,11 +322,9 @@ The 26 models are on main (HISTORY "Low-poly Antigravity landmarks upgraded"). L
   first; re-export those two after it.
 - **Still unlike the photo** (P3, per the lane hand-backs): hva-wibauthuis reads red brick under 2024-25 scaffolding (2016 views
   used) and keeps four ~115 m2 blank-wall warnings on corner facets (an audit clustering artefact, would fail as a new
-  export); OLV-kerk front aisle bays still blind panels and its great window the old proud glass; koivistokade-24 pavilion roof edge not curved;
-  stadsloket-nieuw-west curved stone wall (w05) and AVL curved w29 wall drawn straight; astoria upper side walls in front
-  stone, probably brick; oba-bijlmerplein plinth stands forward of the slab. *(Landed in #539, Wave 9: `huis-met-de-kabouters` pointed-arch doors and street-facing `galleryView`, plus `danzigerkade-165` white blade undersides and wavy south balcony bands.)*
+  export); OLV-kerk front aisle bays still blind panels and its great window the old proud glass; AVL curved w29 wall drawn straight. *(Landed in #539, Wave 9: `huis-met-de-kabouters` pointed-arch doors and street-facing `galleryView`, plus `danzigerkade-165` white blade undersides and wavy south balcony bands. Landed in #548, Wave 10: `koivistokade-24` curved pavilion roof edge, `stadsloket-nieuw-west` curved stone wall `w05`, `oba-bijlmerplein` recessed plinth, and `astoria` verified pale stone on upper side walls.)*
 - **Window stickers on four upgraded models** (P3): **landed** — `museum-of-bags-and-purses` ratcheted `0.305 → 0.033` in #503, and `danzigerkade-165` (`0.961 → 0.000`), `moermanskkade-241` (`1 → 0.000`), and `spinoza20first` (`1 → 0.000`) were eliminated in #539 (Wave 9).
-- **Houseboats** (P3): `houseboat-kit.ts` `addBowWindlassAndAnchors` hangs straight anchor boxes into curved bows.
+- **Houseboats** (P3): `houseboat-kit.ts` `addBowWindlassAndAnchors` **landed** in #548 (Wave 10) — anchors now follow curved hulls across all 12 iconic houseboats.
   Nessy's skylight triangulates ~6 m ENE of OSM w268452907's centre: check whether that way is the neighbour boat.
 - **Pre-existing gate failures seen on origin/main** (not from this work): check:manual-landmarks stops on
   muziekgebouw-bimhuis's stale byte count (91,236 vs 77,680, from 54d696a7c) and then on textured GLBs

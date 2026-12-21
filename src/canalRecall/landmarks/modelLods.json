@@ -3197,15 +3197,15 @@
   }
  },
  "houseboat-museum": {
-  "sourceHash": "077b96fb9c6d0194",
+  "sourceHash": "c0ce17b7b8718d7f",
   "buildVersion": 2,
-  "bytes": 48964,
-  "triangles": 1884,
+  "bytes": 48800,
+  "triangles": 1879,
   "lod2": {
-   "sourceHash": "077b96fb9c6d0194",
+   "sourceHash": "c0ce17b7b8718d7f",
    "buildVersion": 6,
-   "bytes": 8428,
-   "triangles": 242
+   "bytes": 8420,
+   "triangles": 240
   }
  },
  "sint-olofskapel": {
@@ -11011,15 +11011,15 @@
   }
  },
  "stadsloket-nieuw-west": {
-  "sourceHash": "a9e7d111a93b6515",
+  "sourceHash": "1abbd113ab07c6c0",
   "buildVersion": 2,
-  "bytes": 123132,
-  "triangles": 8135,
+  "bytes": 123544,
+  "triangles": 8170,
   "lod2": {
-   "sourceHash": "a9e7d111a93b6515",
+   "sourceHash": "1abbd113ab07c6c0",
    "buildVersion": 6,
-   "bytes": 21112,
-   "triangles": 919,
+   "bytes": 21052,
+   "triangles": 916,
    "cap": 450
   }
  },
@@ -11188,14 +11188,14 @@
   }
  },
  "koivistokade-24": {
-  "sourceHash": "62b64f86d935f2dd",
+  "sourceHash": "57eeb6a0a3440f67",
   "buildVersion": 2,
-  "bytes": 91440,
-  "triangles": 5475,
+  "bytes": 91496,
+  "triangles": 5481,
   "lod2": {
-   "sourceHash": "62b64f86d935f2dd",
+   "sourceHash": "57eeb6a0a3440f67",
    "buildVersion": 6,
-   "bytes": 14184,
+   "bytes": 14152,
    "triangles": 701
   }
  },
@@ -11274,16 +11274,16 @@
   }
  },
  "oba-bijlmerplein": {
-  "sourceHash": "dc4d6c07bd5f388d",
+  "sourceHash": "c497c1095139cfa2",
   "buildVersion": 3,
-  "bytes": 332924,
-  "triangles": 24658,
+  "bytes": 328612,
+  "triangles": 24264,
   "far": true,
   "lod2": {
-   "sourceHash": "dc4d6c07bd5f388d",
+   "sourceHash": "c497c1095139cfa2",
    "buildVersion": 6,
-   "bytes": 24012,
-   "triangles": 1099,
+   "bytes": 22896,
+   "triangles": 1041,
    "cap": 450
   }
  },
@@ -11667,42 +11667,42 @@
   }
  },
  "houseboat-botel": {
-  "sourceHash": "1568c31f8e008263",
+  "sourceHash": "f4ac7c4f447819c2",
   "buildVersion": 3,
-  "bytes": 147976,
+  "bytes": 147980,
   "triangles": 8447,
   "far": true,
   "lod2": {
-   "sourceHash": "1568c31f8e008263",
+   "sourceHash": "f4ac7c4f447819c2",
    "buildVersion": 6,
-   "bytes": 22000,
-   "triangles": 785
+   "bytes": 21912,
+   "triangles": 783
   }
  },
  "houseboat-kapitein-anna": {
-  "sourceHash": "2232af364abcd775",
+  "sourceHash": "25cb8dc8d31a04cc",
   "buildVersion": 3,
-  "bytes": 88360,
-  "triangles": 4670,
+  "bytes": 88516,
+  "triangles": 4674,
   "far": true,
   "lod2": {
-   "sourceHash": "2232af364abcd775",
+   "sourceHash": "25cb8dc8d31a04cc",
    "buildVersion": 6,
-   "bytes": 12424,
+   "bytes": 12416,
    "triangles": 448
   }
  },
  "houseboat-veronica": {
-  "sourceHash": "409d10cb85ee549b",
+  "sourceHash": "4dcd801c9025e9d2",
   "buildVersion": 3,
-  "bytes": 111816,
-  "triangles": 5781,
+  "bytes": 111152,
+  "triangles": 5752,
   "far": true,
   "lod2": {
-   "sourceHash": "409d10cb85ee549b",
+   "sourceHash": "4dcd801c9025e9d2",
    "buildVersion": 6,
-   "bytes": 30988,
-   "triangles": 1498
+   "bytes": 31292,
+   "triangles": 1500
   }
  },
  "houseboat-bonte-zwaan": {
@@ -11730,28 +11730,28 @@
   }
  },
  "houseboat-lightship": {
-  "sourceHash": "b57235c2ce62e900",
+  "sourceHash": "da524ce8638ccdc9",
   "buildVersion": 3,
-  "bytes": 104032,
-  "triangles": 5540,
+  "bytes": 104684,
+  "triangles": 5555,
   "far": true,
   "lod2": {
-   "sourceHash": "b57235c2ce62e900",
+   "sourceHash": "da524ce8638ccdc9",
    "buildVersion": 6,
-   "bytes": 28008,
-   "triangles": 1359
+   "bytes": 28292,
+   "triangles": 1377
   }
  },
  "houseboat-martini": {
-  "sourceHash": "ed798d6942d1742e",
+  "sourceHash": "c4e59928352be9c2",
   "buildVersion": 2,
   "bytes": 55952,
   "triangles": 2060,
   "lod2": {
-   "sourceHash": "ed798d6942d1742e",
+   "sourceHash": "c4e59928352be9c2",
    "buildVersion": 6,
-   "bytes": 11232,
-   "triangles": 258
+   "bytes": 10888,
+   "triangles": 262
   }
  },
  "houseboat-schoonschip-north": {
@@ -11779,63 +11779,63 @@
   }
  },
  "houseboat-angeline": {
-  "sourceHash": "b004a664a538f384",
+  "sourceHash": "ef0a1a94c764b0ca",
   "buildVersion": 2,
-  "bytes": 59924,
-  "triangles": 2430,
+  "bytes": 59944,
+  "triangles": 2428,
   "lod2": {
-   "sourceHash": "b004a664a538f384",
+   "sourceHash": "ef0a1a94c764b0ca",
    "buildVersion": 6,
-   "bytes": 9632,
-   "triangles": 307
+   "bytes": 9532,
+   "triangles": 304
   }
  },
  "houseboat-svalbard": {
-  "sourceHash": "7adc93a4859576d6",
+  "sourceHash": "7d13e3536949fec7",
   "buildVersion": 2,
-  "bytes": 63168,
+  "bytes": 63296,
   "triangles": 2689,
   "lod2": {
-   "sourceHash": "7adc93a4859576d6",
+   "sourceHash": "7d13e3536949fec7",
    "buildVersion": 6,
-   "bytes": 11172,
-   "triangles": 348
+   "bytes": 11140,
+   "triangles": 346
   }
  },
  "houseboat-prins-van-oranje": {
-  "sourceHash": "9aca041f947abd31",
+  "sourceHash": "ce1f806c3d305a65",
   "buildVersion": 2,
-  "bytes": 58328,
-  "triangles": 2467,
+  "bytes": 58064,
+  "triangles": 2464,
   "lod2": {
-   "sourceHash": "9aca041f947abd31",
+   "sourceHash": "ce1f806c3d305a65",
    "buildVersion": 6,
-   "bytes": 9620,
-   "triangles": 310
+   "bytes": 9524,
+   "triangles": 304
   }
  },
  "houseboat-doris": {
-  "sourceHash": "be279b0ec2400b6e",
+  "sourceHash": "0a73e2190da31356",
   "buildVersion": 2,
-  "bytes": 58744,
+  "bytes": 58736,
   "triangles": 2249,
   "lod2": {
-   "sourceHash": "be279b0ec2400b6e",
+   "sourceHash": "0a73e2190da31356",
    "buildVersion": 6,
-   "bytes": 10104,
+   "bytes": 10136,
    "triangles": 299
   }
  },
  "houseboat-najade": {
-  "sourceHash": "ab4671a747796264",
+  "sourceHash": "d8e13d3b42a8f12c",
   "buildVersion": 2,
-  "bytes": 55252,
-  "triangles": 2234,
+  "bytes": 55176,
+  "triangles": 2233,
   "lod2": {
-   "sourceHash": "ab4671a747796264",
+   "sourceHash": "d8e13d3b42a8f12c",
    "buildVersion": 6,
-   "bytes": 8576,
-   "triangles": 311
+   "bytes": 8648,
+   "triangles": 315
   }
  },
  "houseboat-ark-van-amstel": {
@@ -11851,15 +11851,15 @@
   }
  },
  "houseboat-haddock": {
-  "sourceHash": "d0c255b000c6ceb1",
+  "sourceHash": "3f2b010b2e9ad74e",
   "buildVersion": 2,
-  "bytes": 54228,
-  "triangles": 2009,
+  "bytes": 54216,
+  "triangles": 2008,
   "lod2": {
-   "sourceHash": "d0c255b000c6ceb1",
+   "sourceHash": "3f2b010b2e9ad74e",
    "buildVersion": 6,
-   "bytes": 9144,
-   "triangles": 266
+   "bytes": 9156,
+   "triangles": 268
   }
  },
  "houseboat-clubschip": {
@@ -12153,6 +12153,43 @@
    "buildVersion": 6,
    "bytes": 22520,
    "triangles": 960
+  }
+ },
+ "westereindflat": {
+  "sourceHash": "58e56dc96ced2a0d",
+  "buildVersion": 3,
+  "bytes": 155552,
+  "triangles": 10672,
+  "far": true,
+  "lod2": {
+   "sourceHash": "58e56dc96ced2a0d",
+   "buildVersion": 6,
+   "bytes": 29008,
+   "triangles": 1499
+  }
+ },
+ "hillehuis": {
+  "sourceHash": "10ed8c12e0af6453",
+  "buildVersion": 2,
+  "bytes": 36464,
+  "triangles": 1314,
+  "lod2": {
+   "sourceHash": "10ed8c12e0af6453",
+   "buildVersion": 6,
+   "bytes": 7116,
+   "triangles": 162
+  }
+ },
+ "nassaubioscoop": {
+  "sourceHash": "7e1b06380c9e1bcd",
+  "buildVersion": 2,
+  "bytes": 38504,
+  "triangles": 1385,
+  "lod2": {
+   "sourceHash": "7e1b06380c9e1bcd",
+   "buildVersion": 6,
+   "bytes": 8592,
+   "triangles": 177
   }
  }
 }
