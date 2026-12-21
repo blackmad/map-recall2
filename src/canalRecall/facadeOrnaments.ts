@@ -23,6 +23,7 @@ import { pilasterRunXs } from './shopVerticals.js';
 import { fitProjectionFor } from './projectionWindowFit.js';
 import { HEAD, headGrammarOf, headPieces, headRise, type HeadGrammar } from './houseLine/headGrammar.js';
 import { cornerFitOn } from './feedbackLateFlags.js';
+import { WAREHOUSE_GLASS_HEX, WAREHOUSE_RECESS_M } from './warehouseBayLayout.js';
 
 // --- Palette ---------------------------------------------------------------------
 export const WHITE = '#efece4', CREAM = '#e4d9bf', STONE = '#cfc6b4', SANDSTONE = '#cdbb98', BLUESTONE = '#5b6066';
@@ -1566,88 +1567,260 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
   // front in ten. A warehouse states them: the belt look's pakhuis type (beltLook WAREHOUSE_EXTRAS), a series' extras or a
   // register, all forced (registerForce), so they still draw there.
   { id: 'row-warehouse-bay', styles: ['canal', 'c19', 'school', 'postwar', 'modern'], p: 0, wide: true, street: true, group: 'warehouse-bay', build: (c, s) => {
-    // A converted Amsterdam pakhuis front (RowDesign.warehouseBay, Prinseneiland pakhuizen): drawn on a clean plain-brick
-    // wall (no generic tall canal windows). Uses edge-clipped wallQuads (2 tris each) so multi-edge street runs (e.g.
-    // 63-69's 5-gable pand) project continuously across internal polyline kinks without dropping bays or shutters, and
-    // draws genuine curved round arches & quarter-arch open shutter tops within EXTRA_BUDGET.rowWall.
+    // A converted Amsterdam pakhuis front (RowDesign.warehouseBay, Prinseneiland pakhuizen): seated inside the real
+    // 0.20–0.26 m deep brick recesses cut into `warehousePlain` by `threeBuildingMesh.ts`. Every opening gets genuine
+    // 3D depth: recessed glass/doors, 3D timber frames (kozijn), 3D mullions/transoms, 3D curved arch soffits &
+    // spandrels, 3D projecting stone sills, 3D thick open wooden shutters (luiken) with panel relief & proud iron
+    // strap hinges, 3D projecting iron Juliet railings, and deeply recessed panelled ground doors with threshold steps.
     const wbs = c.rowDress?.warehouseBays;
     if (!wbs?.length || c.layout.storeys < 2) return;
-    const glassHex = '#1a2229', timberHex = '#2a221c', archBrick = '#3a2b24';
+    const wallHex = c.wallHex ?? '#6b4238';
+    const glassLower = WAREHOUSE_GLASS_HEX, glassUpper = '#293947';
+    const timberHex = '#2a221c', archBrick = shadeHex(wallHex, 0.76);
     const totalRows = c.layout.storeys + (c.groundLevel ? 1 : 0);
-    // Clip a horizontal rectangle [a0, a1] x [z0, z1] to this edge [0, c.f.len] and emit a 2-tri wallQuad.
+    const groundTop = c.base + c.layout.groundM;
+
+    const pt = (a: number, o: number, z: number): [number, number, number] => [
+      c.f.x0 + c.f.ux * a + c.f.nx * o,
+      c.f.y0 + c.f.uy * a + c.f.ny * o,
+      z,
+    ];
+    // Edge-clipped 3D box [a0, a1] x [o0, o1] x [z0, z1]
+    const cBox = (a0: number, a1: number, o0: number, o1: number, z0: number, z1: number, hex: string, bottom = false) => {
+      const x0 = Math.max(0, a0), x1 = Math.min(c.f.len, a1);
+      if (x1 - x0 < 0.015 || z1 - z0 < 0.015 || o1 - o0 < 0.004) return;
+      s.box(c.f, x0, x1, o0, o1, z0, z1, hex, bottom);
+    };
+    // Edge-clipped wall-plane quad (for recessed glass/door backing and arch spandrels)
     const cRect = (a0: number, a1: number, z0: number, z1: number, out: number, hex: string) => {
       const x0 = Math.max(0, a0), x1 = Math.min(c.f.len, a1);
-      if (x1 - x0 < 0.02 || z1 - z0 < 0.02) return;
+      if (x1 - x0 < 0.015 || z1 - z0 < 0.015) return;
       s.wallQuad(c.f, [[x0, z0], [x1, z0], [x1, z1], [x0, z1]], out, hex);
     };
-    // Clip a 4-point convex trapezoid/quad horizontally to [0, c.f.len] (exact for horizontal-base arch tiers).
+    // Edge-clipped 4-point convex trapezoid/quad on the wall plane
     const cTrap = (b0: number, b1: number, t0: number, t1: number, z0: number, z1: number, out: number, hex: string) => {
       const xb0 = Math.max(0, b0), xb1 = Math.min(c.f.len, b1);
       const xt0 = Math.max(0, t0), xt1 = Math.min(c.f.len, t1);
-      if (Math.max(xb1 - xb0, xt1 - xt0) < 0.02 || z1 - z0 < 0.02) return;
+      if (Math.max(xb1 - xb0, xt1 - xt0) < 0.015 || z1 - z0 < 0.015) return;
       s.wallQuad(c.f, [[xb0, z0], [xb1, z0], [xt1, z1], [xt0, z1]], out, hex);
     };
-    // True curved round/segmental arch head (2 stacked trapezoid wallQuads = 4 tris, smooth arc).
-    const archCap = (ax: number, hw: number, zSp: number, rise: number, out: number, hex: string) => {
-      if (rise < 0.03 || hw < 0.04) return;
-      const zm = zSp + rise * 0.62, hwM = hw * 0.78, hwT = hw * 0.34;
-      cTrap(ax - hw, ax + hw, ax - hwM, ax + hwM, zSp, zm, out, hex);
-      cTrap(ax - hwM, ax + hwM, ax - hwT, ax + hwT, zm, zSp + rise, out, hex);
+    // Emit a 3D extruded edge quad between (a0, z0) and (a1, z1) spanning depth [o0, o1]
+    const edgeRibbon = (a0: number, z0: number, a1: number, z1: number, o0: number, o1: number, nxSign: number, hex: string) => {
+      if (Math.max(a0, a1) <= 0 || Math.min(a0, a1) >= c.f.len) return;
+      const ca0 = Math.max(0, Math.min(c.f.len, a0)), ca1 = Math.max(0, Math.min(c.f.len, a1));
+      const da = a1 - a0, dz = z1 - z0;
+      const t0 = Math.abs(da) > 1e-4 ? (ca0 - a0) / da : 0;
+      const t1 = Math.abs(da) > 1e-4 ? (ca1 - a0) / da : 1;
+      const cz0 = z0 + dz * t0, cz1 = z0 + dz * t1;
+      if (Math.hypot(ca1 - ca0, cz1 - cz0) < 0.015) return;
+      // Normal perpendicular to segment (ca1-ca0, cz1-cz0) in wall plane
+      const segA = ca1 - ca0, segZ = cz1 - cz0;
+      const n: [number, number, number] = [c.f.ux * (-segZ * nxSign), c.f.uy * (-segZ * nxSign), segA * nxSign];
+      s.quad(pt(ca0, o0, cz0), pt(ca1, o0, cz1), pt(ca1, o1, cz1), pt(ca0, o1, cz0), n, hex);
     };
-    // Small low round-arched warehouse side window (boogvenster) or square 2x2 side window.
-    const sideWindow = (wx: number, whw: number, wz0: number, wz1: number, opts: { isDoor?: boolean; doorHex?: string; frameHex?: string; sillHex?: string; square?: boolean }) => {
+
+    // 3D arched opening head: fills the rectangular wall-cut corners above zArch with wall brick spandrels,
+    // builds a curved 3D inner masonry soffit running from wall face (+0.008) back to (-depth), a proud 3D
+    // brick/stone arch ring (+0.024), and a recessed curved timber arch frame at (-0.095).
+    const archHead3D = (
+      ax: number, hw: number, zArch: number, rise: number, depth: number,
+      ringHex: string, frameHex: string,
+    ) => {
+      if (rise < 0.03 || hw < 0.04) return;
+      const zm = zArch + rise * 0.62, zTop = zArch + rise;
+      const hwM = hw * 0.78, hwT = hw * 0.34;
+      const soffitHex = shadeHex(wallHex, 0.48);
+      // 1. Flush brick spandrel corners covering the rectangular wall-cut corners outside the arch curve
+      cTrap(ax - hw - 0.01, ax - hw, ax - hw - 0.01, ax - hwM, zArch, zm, 0.006, wallHex);
+      cTrap(ax + hw, ax + hw + 0.01, ax + hwM, ax + hw + 0.01, zArch, zm, 0.006, wallHex);
+      cTrap(ax - hw - 0.01, ax - hwM, ax - hw - 0.01, ax - hwT, zm, zTop + 0.01, 0.006, wallHex);
+      cTrap(ax + hwM, ax + hw + 0.01, ax + hwT, ax + hw + 0.01, zm, zTop + 0.01, 0.006, wallHex);
+      // 2. Curved 3D masonry arch soffit running back into the recess (-depth .. +0.008)
+      edgeRibbon(ax - hw, zArch, ax - hwM, zm, -depth, 0.008, -1, soffitHex);
+      edgeRibbon(ax - hwM, zm, ax - hwT, zTop, -depth, 0.008, -1, soffitHex);
+      edgeRibbon(ax - hwT, zTop, ax + hwT, zTop, -depth, 0.008, -1, shadeHex(wallHex, 0.36));
+      edgeRibbon(ax + hwT, zTop, ax + hwM, zm, -depth, 0.008, -1, soffitHex);
+      edgeRibbon(ax + hwM, zm, ax + hw, zArch, -depth, 0.008, -1, soffitHex);
+      // 3. Proud 3D brick/stone voussoir arch ring (+0.008 .. +0.026) above the opening
+      const rw = 0.065;
+      cTrap(ax - hw - rw, ax - hw, ax - hwM - rw, ax - hwM, zArch, zm, 0.024, ringHex);
+      cTrap(ax + hw, ax + hw + rw, ax + hwM, ax + hwM + rw, zArch, zm, 0.024, ringHex);
+      cTrap(ax - hwM - rw, ax - hwM, ax - hwT - rw * 0.7, ax - hwT, zm, zTop + rw * 0.6, 0.024, ringHex);
+      cTrap(ax + hwM, ax + hwM + rw, ax + hwT, ax + hwT + rw * 0.7, zm, zTop + rw * 0.6, 0.024, ringHex);
+      cTrap(ax - hwT - rw * 0.7, ax + hwT + rw * 0.7, ax - hwT - rw * 0.4, ax + hwT + rw * 0.4, zTop, zTop + rw * 0.75, 0.024, ringHex);
+      // 4. Recessed 3D inner timber arch frame sitting at o = -0.095 (matching the recessed timber jambs)
+      const ft = Math.min(0.065, hw * 0.22);
+      const ihw = Math.max(0.04, hw - ft), ihwM = ihw * 0.78, ihwT = ihw * 0.34;
+      const izTop = zTop - ft * 0.7, izm = zArch + (izTop - zArch) * 0.62;
+      const fOut = -0.095;
+      cTrap(ax - hw, ax - ihw, ax - hwM, ax - ihwM, zArch, izm, fOut, frameHex);
+      cTrap(ax + ihw, ax + hw, ax + ihwM, ax + hwM, zArch, izm, fOut, frameHex);
+      cTrap(ax - hwM, ax - ihwM, ax - hwT, ax - ihwT, izm, izTop, fOut, frameHex);
+      cTrap(ax + ihwM, ax + hwM, ax + ihwT, ax + hwT, izm, izTop, fOut, frameHex);
+      cTrap(ax - hwT, ax + hwT, ax - ihwT, ax + ihwT, izTop, zTop, fOut, frameHex);
+    };
+
+    // Two-tone recessed glass pane (subtle sky contrast above transom, never flat black vinyl)
+    const recessedGlass = (a0: number, a1: number, z0: number, z1: number, splitZ: number, depth: number) => {
+      const o = -depth + 0.015;
+      if (splitZ > z0 + 0.08 && splitZ < z1 - 0.08) {
+        cRect(a0, a1, z0, splitZ, o, glassLower);
+        cRect(a0, a1, splitZ, z1, o, glassUpper);
+      } else {
+        cRect(a0, a1, z0, z1, o, glassLower);
+      }
+    };
+
+    // Deeply recessed panelled wooden door leaf (3D stiles, lock rail, and raised/recessed panel relief)
+    const recessedPanelDoor = (a0: number, a1: number, z0: number, z1: number, depth: number, doorHex: string) => {
+      const w = a1 - a0, h = z1 - z0;
+      const oBack = -depth + 0.02, oFront = -depth + 0.065;
+      const panelHex = shadeHex(doorHex, 0.80);
+      const stileW = Math.min(0.11, w * 0.16);
+      // Back panel plane
+      cRect(a0, a1, z0, z1, oBack, panelHex);
+      // 3D outer stiles & centre meeting stile
+      cBox(a0, a0 + stileW, oBack, oFront, z0, z1, doorHex);
+      cBox(a1 - stileW, a1, oBack, oFront, z0, z1, doorHex);
+      if (w > 0.95) cBox((a0 + a1) / 2 - 0.035, (a0 + a1) / 2 + 0.035, oBack, oFront, z0, z1, doorHex);
+      // 3D bottom kick rail, lock rail, and top rail
+      cBox(a0 + stileW, a1 - stileW, oBack, oFront, z0, z0 + Math.min(0.18, h * 0.10), doorHex);
+      const lockZ = z0 + h * 0.44;
+      cBox(a0 + stileW, a1 - stileW, oBack, oFront, lockZ - 0.06, lockZ + 0.06, doorHex, true);
+      cBox(a0 + stileW, a1 - stileW, oBack, oFront, z1 - Math.min(0.14, h * 0.08), z1, doorHex, true);
+    };
+
+    // 3D recessed warehouse side window (boogvenster or square 2x2) or recessed side entrance door
+    const sideWindow = (
+      wx: number, whw: number, wz0: number, wz1: number,
+      opts: { isDoor?: boolean; doorHex?: string; frameHex?: string; sillHex?: string; square?: boolean },
+    ) => {
       if (wx + whw <= 0 || wx - whw >= c.f.len || wz1 - wz0 < 0.45) return;
+      const depth = opts.isDoor ? WAREHOUSE_RECESS_M.groundDoor : WAREHOUSE_RECESS_M.window;
       const sillHex = opts.sillHex ?? STONE;
+      const a0 = wx - whw, a1 = wx + whw;
+      const ft = Math.min(0.06, whw * 0.22);
+      const oBack = -depth + 0.015, oFrame = -0.095, oBar = -0.105;
+
       if (opts.square) {
-        const fHex = opts.frameHex ?? '#202224';
-        cRect(wx - whw - 0.03, wx + whw + 0.03, wz0 - 0.05, wz0, 0.068, sillHex);
-        cRect(wx - whw, wx + whw, wz0, wz1, 0.054, fHex);
-        cRect(wx - whw + 0.05, wx + whw - 0.05, wz0 + 0.05, wz1 - 0.05, 0.060, glassHex);
-        // 2x2 muntin cross
-        cRect(wx - 0.02, wx + 0.02, wz0 + 0.04, wz1 - 0.04, 0.066, fHex);
+        const fHex = opts.frameHex ?? '#24272a';
+        // Projecting 3D stone sill (-depth .. +0.095) with underside
+        cBox(a0 - 0.06, a1 + 0.06, -depth, 0.095, wz0 - 0.075, wz0 + 0.01, sillHex, true);
+        // 3D recessed timber outer frame (4 boxes inside the reveal)
+        cBox(a0, a0 + ft, oBack, oFrame, wz0, wz1, fHex);
+        cBox(a1 - ft, a1, oBack, oFrame, wz0, wz1, fHex);
+        cBox(a0 + ft, a1 - ft, oBack, oFrame, wz0, wz0 + ft, fHex);
+        cBox(a0 + ft, a1 - ft, oBack, oFrame, wz1 - ft, wz1, fHex, true);
         const mz = (wz0 + wz1) / 2;
-        cRect(wx - whw + 0.04, wx + whw - 0.04, mz - 0.02, mz + 0.02, 0.066, fHex);
+        recessedGlass(a0 + ft, a1 - ft, wz0 + ft, wz1 - ft, mz, depth);
+        // 3D 2x2 muntin cross
+        cBox(wx - 0.022, wx + 0.022, oBack + 0.01, oBar, wz0 + ft, wz1 - ft, fHex);
+        cBox(a0 + ft, a1 - ft, oBack + 0.01, oBar, mz - 0.022, mz + 0.022, fHex, true);
         return;
       }
+
       const archH = Math.min(whw * 0.85, (wz1 - wz0) * 0.40);
       const zSp = wz1 - archH;
       const isPaleSideDoor = !!(opts.isDoor && opts.doorHex && /^#[d-f]/i.test(opts.doorHex));
-      const revHex = isPaleSideDoor ? opts.doorHex! : (opts.frameHex ?? archBrick);
-      const innerHex = opts.isDoor && opts.doorHex && !isPaleSideDoor ? opts.doorHex : glassHex;
-      if (!opts.isDoor) cRect(wx - whw - 0.04, wx + whw + 0.04, wz0 - 0.06, wz0, 0.070, sillHex);
-      // Curved brick/frame outer arch + rectangular jambs
-      cRect(wx - whw, wx + whw, wz0, zSp, 0.052, revHex);
-      archCap(wx, whw, zSp, archH, 0.052, revHex);
-      // Recessed dark glass (or painted door leaf) with matching smooth round arch
-      const ghw = Math.max(0.04, whw - (isPaleSideDoor ? 0.06 : 0.05));
-      cRect(wx - ghw, wx + ghw, wz0 + 0.03, zSp, 0.058, innerHex);
-      archCap(wx, ghw, zSp, Math.max(0.03, archH - 0.04), 0.058, innerHex);
-      // Glazing bar / door panel rail
-      const mz = opts.isDoor ? wz0 + (wz1 - wz0) * 0.44 : wz0 + (zSp - wz0) * 0.56;
-      const barHex = isPaleSideDoor ? opts.doorHex! : (opts.frameHex ?? IRON);
-      cRect(wx - ghw, wx + ghw, mz - 0.018, mz + 0.018, 0.064, barHex);
-      if (isPaleSideDoor) cRect(wx - 0.018, wx + 0.018, wz0 + 0.04, wz1 - 0.06, 0.064, barHex);
+      const fHex = isPaleSideDoor ? opts.doorHex! : (opts.frameHex ?? '#2b2520');
+      const doorBaseZ = opts.isDoor ? c.base + 0.08 : wz0;
+
+      if (opts.isDoor) {
+        // 3D bluestone threshold step projecting out of the wall
+        cBox(a0 - 0.06, a1 + 0.06, -depth, 0.13, c.base, doorBaseZ, BLUESTONE, false);
+      } else {
+        // 3D projecting stone sill running from back of recess to 9.5 cm proud of brick
+        cBox(a0 - 0.06, a1 + 0.06, -depth, 0.095, wz0 - 0.075, wz0 + 0.01, sillHex, true);
+      }
+      // 3D recessed jambs & sill rail inside the brick reveal
+      cBox(a0, a0 + ft, oBack, oFrame, doorBaseZ, zSp, fHex);
+      cBox(a1 - ft, a1, oBack, oFrame, doorBaseZ, zSp, fHex);
+      if (!opts.isDoor) cBox(a0 + ft, a1 - ft, oBack, oFrame, wz0, wz0 + ft, fHex);
+      // 3D arched head with curved brick soffit, spandrels, proud brick arch ring & inner frame
+      archHead3D(wx, whw, zSp, archH, depth, archBrick, fHex);
+
+      if (opts.isDoor && opts.doorHex && !isPaleSideDoor) {
+        recessedPanelDoor(a0 + ft, a1 - ft, doorBaseZ, zSp, depth, opts.doorHex);
+        // Glazed fanlight in the arch head above the door
+        cRect(a0 + ft, a1 - ft, zSp, wz1 - ft, oBack, glassUpper);
+        cBox(a0 + ft, a1 - ft, oBack + 0.01, oBar, zSp - 0.025, zSp + 0.025, fHex, true);
+      } else {
+        const mz = opts.isDoor ? doorBaseZ + (wz1 - doorBaseZ) * 0.44 : wz0 + (zSp - wz0) * 0.56;
+        recessedGlass(a0 + ft, a1 - ft, doorBaseZ + (opts.isDoor ? 0 : ft), wz1 - ft, mz, depth);
+        const barHex = isPaleSideDoor ? opts.doorHex! : (opts.frameHex ?? IRON);
+        cBox(a0 + ft, a1 - ft, oBack + 0.01, oBar, mz - 0.02, mz + 0.02, barHex, true);
+        if (isPaleSideDoor || whw >= 0.36) {
+          cBox(wx - 0.018, wx + 0.018, oBack + 0.01, oBar, doorBaseZ + (opts.isDoor ? 0.02 : ft), zSp, barHex);
+        }
+      }
     };
-    // Paired open wooden shutter leaf with smooth curved quarter-arch top & 2 bold black iron strap hinges.
+
+    // Real 3D open wooden shutter leaf (0.06 m thick!) with extruded quarter-arch top, framed panel relief,
+    // and 2 proud 3D black iron strap hinges + jamb pintles.
     const shutterLeaf = (side: 'L' | 'R', sa: number, sb: number, z0: number, zArch: number, z1: number, hex: string) => {
       const wLeaf = sb - sa;
       if (wLeaf < 0.22 || sb <= 0 || sa >= c.f.len) return;
-      cRect(sa, sb, z0, zArch, 0.074, hex);
-      // Smooth 2-segment curved quarter-arch top curving down away from the hinge edge
+      const o0 = 0.015, o1 = 0.075; // 6 cm thick solid wooden shutter standing 1.5 cm off brick
+      // 1. Main 3D shutter leaf box with visible side edges and underside
+      cBox(sa, sb, o0, o1, z0, zArch, hex, true);
+      // 2. 3D framed panel moulding (proud perimeter rails/stiles & darker recessed inner panel)
+      const panelHex = shadeHex(hex, 0.84);
+      const inset = Math.min(0.08, wLeaf * 0.16);
+      if (wLeaf > 0.30 && zArch - z0 > 0.55) {
+        cBox(sa + inset, sb - inset, o1, o1 + 0.008, z0 + 0.10, zArch - 0.10, panelHex);
+        // Proud horizontal mid-rail dividing upper and lower shutter panels
+        const midZ = (z0 + zArch) / 2;
+        cBox(sa + 0.01, sb - 0.01, o1, o1 + 0.012, midZ - 0.04, midZ + 0.04, hex, true);
+      }
+      // 3. 3D extruded quarter-arch top (front curved face + curved 3D outer edge + inner hinge edge)
       const rise = z1 - zArch;
       if (rise > 0.03) {
         const zm = zArch + rise * 0.62;
+        const sideHex = shadeHex(hex, 0.78);
         if (side === 'L') {
-          cTrap(sa, sb, sb - wLeaf * 0.80, sb, zArch, zm, 0.074, hex);
-          cTrap(sb - wLeaf * 0.80, sb, sb - wLeaf * 0.36, sb, zm, z1, 0.074, hex);
+          const xM = sb - wLeaf * 0.80, xT = sb - wLeaf * 0.36;
+          cTrap(sa, sb, xM, sb, zArch, zm, o1, hex);
+          cTrap(xM, sb, xT, sb, zm, z1, o1, hex);
+          edgeRibbon(sa, zArch, xM, zm, o0, o1, 1, sideHex);
+          edgeRibbon(xM, zm, xT, z1, o0, o1, 1, sideHex);
+          edgeRibbon(xT, z1, sb, z1, o0, o1, 1, sideHex);
+          edgeRibbon(sb, zArch, sb, z1, o0, o1, 1, sideHex);
         } else {
-          cTrap(sa, sb, sa, sa + wLeaf * 0.80, zArch, zm, 0.074, hex);
-          cTrap(sa, sa + wLeaf * 0.80, sa, sa + wLeaf * 0.36, zm, z1, 0.074, hex);
+          const xM = sa + wLeaf * 0.80, xT = sa + wLeaf * 0.36;
+          cTrap(sa, sb, sa, xM, zArch, zm, o1, hex);
+          cTrap(sa, xM, sa, xT, zm, z1, o1, hex);
+          edgeRibbon(sb, zArch, xM, zm, o0, o1, -1, sideHex);
+          edgeRibbon(xM, zm, xT, z1, o0, o1, -1, sideHex);
+          edgeRibbon(xT, z1, sa, z1, o0, o1, -1, sideHex);
+          edgeRibbon(sa, zArch, sa, z1, o0, o1, -1, sideHex);
         }
       }
+      // 4. Two 3D proud black iron strap hinges + jamb pintle blocks
       for (const fz of [0.22, 0.78]) {
         const hz = z0 + (zArch - z0) * fz;
-        cRect(sa + 0.03, sb - 0.03, hz - 0.03, hz + 0.03, 0.082, IRON);
+        const h0 = side === 'L' ? sa + wLeaf * 0.14 : sa + 0.01;
+        const h1 = side === 'L' ? sb - 0.01 : sb - wLeaf * 0.14;
+        cBox(h0, h1, o1, o1 + 0.018, hz - 0.03, hz + 0.03, IRON, true);
+        // Hinge pintle anchored back into the reveal edge
+        const px0 = side === 'L' ? sb - 0.02 : sa - 0.04;
+        const px1 = side === 'L' ? sb + 0.04 : sa + 0.02;
+        cBox(px0, px1, -0.02, o1 + 0.018, hz - 0.035, hz + 0.035, IRON, true);
+      }
+    };
+
+    // 3D projecting iron Juliet railing standing 0.06–0.10 m proud of upper loading doors
+    const julietRailing3D = (a0: number, a1: number, z0: number, rz: number) => {
+      const o0 = 0.06, o1 = 0.098;
+      // Top handrail & bottom rail
+      cBox(a0, a1, o0 - 0.005, o1, rz - 0.024, rz + 0.024, IRON, true);
+      cBox(a0, a1, o0, o1 - 0.005, z0 + 0.03, z0 + 0.065, IRON, true);
+      // Side return brackets anchored back into the brick reveal
+      cBox(a0, a0 + 0.03, -0.05, o1, rz - 0.022, rz + 0.022, IRON, true);
+      cBox(a1 - 0.03, a1, -0.05, o1, rz - 0.022, rz + 0.022, IRON, true);
+      // 3 vertical balusters
+      const mid = (a0 + a1) / 2, span = a1 - a0;
+      for (const bx of [mid - span * 0.30, mid, mid + span * 0.30]) {
+        cBox(bx - 0.015, bx + 0.015, o0 + 0.004, o1 - 0.006, z0 + 0.055, rz - 0.015, IRON);
       }
     };
 
@@ -1655,28 +1828,36 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
       const fw = wb.x1 - wb.x0, cx = (wb.x0 + wb.x1) / 2;
       if (fw < 2.2 || wb.x1 <= 0 || wb.x0 >= c.f.len) continue;
 
-      // Asymmetric modern conversion (Prinseneiland 7-9): wide offset left windows with tall cream spandrel panels +
-      // column of framed small arched windows + light-grey rooftop fascia flush at top, and dark right-hand wall.
+      // Asymmetric modern conversion (Prinseneiland 7-9): 3D recessed wide windows, 3D cream spandrels,
+      // 3D rooftop fascia, and column of 3D recessed arched windows.
       if (wb.variant === 'modern-split') {
         const splitX = wb.x0 + fw * 0.56;
-        // Light-grey rooftop fascia band flush at the top of the left block
-        cRect(wb.x0 + 0.04, splitX, c.top - 0.55, c.top, 0.062, '#9ea3a6');
+        // 3D projecting light-grey rooftop fascia box
+        cBox(wb.x0 + 0.04, splitX, 0, 0.08, c.top - 0.55, c.top, '#9ea3a6', true);
         const winA = wb.x0 + fw * 0.08, winB = wb.x0 + fw * 0.35;
         const archX = wb.x0 + fw * 0.46;
+        const maxWhw = Math.min(0.42, Math.max(0.20, (archX - winB) - 0.14));
+        const depth = WAREHOUSE_RECESS_M.window;
         for (let k = 0; k < totalRows; k++) {
           const isGround = k === 0 && c.groundLevel;
           const baseZ = isGround ? c.base : storeyZ(c, k - (c.groundLevel ? 1 : 0));
           const sh = isGround ? c.layout.groundM : c.layout.storeyM;
           const z0 = baseZ + (isGround ? 0.14 : sh * 0.34);
-          const z1 = Math.min(c.top - 0.62, baseZ + sh * 0.90);
-          if (z1 - z0 < 0.65) continue;
-          // Tall cream spandrel panel below wide left window bay
-          if (!isGround) cRect(winA, winB, baseZ - 0.04, z0, 0.060, CREAM);
-          cRect(winA, winB, z0, z1, 0.056, '#c8c4ba');
-          cRect(winA + 0.06, winB - 0.06, z0 + 0.06, z1 - 0.06, 0.062, glassHex);
-          cRect((winA + winB) / 2 - 0.025, (winA + winB) / 2 + 0.025, z0 + 0.05, z1 - 0.05, 0.068, '#c8c4ba');
-          // Column of broader framed windows beside the wide bay
-          sideWindow(archX, 0.42, baseZ + sh * 0.26, Math.min(c.top - 0.68, baseZ + sh * 0.78), { frameHex: '#b8b4aa', sillHex: '#8d8982' });
+          const z1 = Math.min(c.top - 0.62, isGround ? groundTop - 0.08 : baseZ + sh * 0.90);
+          if (z1 - z0 >= 0.65) {
+            // 3D cream spandrel panel below wide left window bay
+            if (!isGround) cBox(winA, winB, 0, 0.045, baseZ - 0.04, z0 - 0.07, CREAM, true);
+            // 3D projecting sill + recessed frame + glass + 3D centre mullion
+            cBox(winA - 0.05, winB + 0.05, -depth, 0.085, z0 - 0.07, z0 + 0.01, '#b8b4aa', true);
+            const fHex = '#c8c4ba';
+            cBox(winA, winA + 0.065, -depth + 0.015, -0.09, z0, z1, fHex);
+            cBox(winB - 0.065, winB, -depth + 0.015, -0.09, z0, z1, fHex);
+            cBox(winA + 0.065, winB - 0.065, -depth + 0.015, -0.09, z0, z0 + 0.065, fHex);
+            cBox(winA + 0.065, winB - 0.065, -depth + 0.015, -0.09, z1 - 0.065, z1, fHex, true);
+            recessedGlass(winA + 0.065, winB - 0.065, z0 + 0.065, z1 - 0.065, (z0 + z1) / 2, depth);
+            cBox((winA + winB) / 2 - 0.028, (winA + winB) / 2 + 0.028, -depth + 0.025, -0.10, z0 + 0.06, z1 - 0.06, fHex);
+          }
+          sideWindow(archX, maxWhw, baseZ + sh * 0.26, Math.min(c.top - 0.68, isGround ? groundTop - 0.10 : baseZ + sh * 0.78), { frameHex: '#b8b4aa', sillHex: '#8d8982' });
         }
         continue;
       }
@@ -1687,22 +1868,33 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
       const fx0 = cx - hw, fx1 = cx + hw;
       const frameHex = wb.frameHex ?? WHITE;
       const isDarkFrame = /^#[0-5]/i.test(frameHex);
-      const sideSillHex = wb.continuousShaft ? shadeHex(c.wallHex, 0.78) : (isDarkFrame && !wb.sideFrameHex ? '#524942' : STONE);
+      const sideSillHex = wb.continuousShaft ? shadeHex(wallHex, 0.78) : (isDarkFrame && !wb.sideFrameHex ? '#524942' : STONE);
 
       // Continuous vertical white-framed central loading shaft (Prinseneiland 71-75 & 23)
       if (wb.continuousShaft) {
         const sHw = hw * 0.92, sx0 = cx - sHw, sx1 = cx + sHw;
-        // Slim white vertical jamb strips (not a thick solid white slab)
-        cRect(sx0 - 0.07, sx0 + 0.03, c.base, c.top - 0.08, 0.054, WHITE);
-        cRect(sx1 - 0.03, sx1 + 0.07, c.base, c.top - 0.08, 0.054, WHITE);
-        // Wide ground-floor white portal surround with dark glazed/plank doors + sidelights
-        const gTop = c.base + (c.groundLevel ? c.layout.groundM : c.layout.storeyM) * 0.96;
-        cRect(sx0 - 0.68, sx1 + 0.68, gTop - 0.14, gTop, 0.056, WHITE);
-        cRect(sx0 - 0.68, sx0 - 0.56, c.base, gTop, 0.056, WHITE);
-        cRect(sx1 + 0.56, sx1 + 0.68, c.base, gTop, 0.056, WHITE);
-        cRect(sx0 - 0.56, sx1 + 0.56, c.base + 0.04, gTop - 0.14, 0.054, '#24272a');
-        cRect(sx0 - 0.04, sx0 + 0.04, c.base + 0.04, gTop - 0.14, 0.062, WHITE);
-        cRect(sx1 - 0.04, sx1 + 0.04, c.base + 0.04, gTop - 0.14, 0.062, WHITE);
+        const gTop = Math.min(groundTop - 0.04, c.base + c.layout.groundM * 0.96);
+        const shaftZ0 = c.groundLevel ? gTop : c.base;
+        // 3D slim white vertical shaft pilasters framing the recessed upper bay stack (clear of ground portal)
+        cBox(sx0 - 0.08, sx0 + 0.03, -0.12, 0.055, shaftZ0, c.top - 0.08, WHITE);
+        cBox(sx1 - 0.03, sx1 + 0.08, -0.12, 0.055, shaftZ0, c.top - 0.08, WHITE);
+        if (c.groundLevel) {
+          // Deeply recessed wide ground-floor white portal surround with 3D pilasters, lintel, doors & threshold step
+          // Inner jamb faces sit 1 cm inside the brick reveal (sx0 - 0.55 / sx1 + 0.55) to avoid coplanar z-fighting.
+          const gDepth = WAREHOUSE_RECESS_M.groundPortal;
+          const gDoorZ0 = c.base + 0.08;
+          cBox(sx0 - 0.68, sx1 + 0.68, -gDepth, 0.14, c.base, gDoorZ0, BLUESTONE, false);
+          cBox(sx0 - 0.68, sx1 + 0.68, -gDepth + 0.01, 0.075, gTop - 0.14, gTop, WHITE, true);
+          cBox(sx0 - 0.68, sx0 - 0.545, -gDepth + 0.01, 0.065, gDoorZ0, gTop - 0.14, WHITE);
+          cBox(sx1 + 0.545, sx1 + 0.68, -gDepth + 0.01, 0.065, gDoorZ0, gTop - 0.14, WHITE);
+          // 3D recessed glazed sidelights & panelled centre doors
+          recessedGlass(sx0 - 0.545, sx0 - 0.045, gDoorZ0, gTop - 0.14, gDoorZ0 + (gTop - gDoorZ0) * 0.5, gDepth);
+          recessedGlass(sx1 + 0.045, sx1 + 0.545, gDoorZ0, gTop - 0.14, gDoorZ0 + (gTop - gDoorZ0) * 0.5, gDepth);
+          recessedPanelDoor(sx0 + 0.045, sx1 - 0.045, gDoorZ0, gTop - 0.14, gDepth, '#24272a');
+          // 3D white dividing mullions between centre doors and sidelights
+          cBox(sx0 - 0.045, sx0 + 0.045, -gDepth + 0.02, -0.05, gDoorZ0, gTop - 0.14, WHITE);
+          cBox(sx1 - 0.045, sx1 + 0.045, -gDepth + 0.02, -0.05, gDoorZ0, gTop - 0.14, WHITE);
+        }
       }
 
       for (let k = 0; k < totalRows; k++) {
@@ -1710,73 +1902,96 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
         const baseZ = isGround ? c.base : storeyZ(c, k - (c.groundLevel ? 1 : 0));
         const sh = isGround ? c.layout.groundM : c.layout.storeyM;
         const z0 = baseZ + (isGround ? 0.06 : 0.14);
-        const z1 = Math.min(c.top - 0.14, baseZ + sh * 0.85);
+        const z1 = Math.min(c.top - 0.14, isGround ? groundTop - 0.10 : baseZ + sh * 0.85);
         if (z1 - z0 < 0.80) continue;
         const archRise = Math.min(0.28, hw * 0.34);
         const zArch = z1 - archRise;
 
         // 1. Centred loading-door bay
         if (wb.continuousShaft) {
-          const sHw = hw * 0.92, sx0 = cx - sHw, sx1 = cx + sHw;
-          const gz0 = z0 + 0.04, gz1 = z1 - 0.04;
-          if (!isGround) cRect(sx0 - 0.05, sx1 + 0.05, baseZ - 0.06, gz0, 0.058, WHITE);
-          cRect(sx0 + 0.03, sx1 - 0.03, gz0, gz1, 0.060, isGround ? '#26282a' : glassHex);
-          cRect(cx - 0.025, cx + 0.025, gz0, gz1, 0.068, WHITE);
-          const tz = gz0 + (gz1 - gz0) * 0.72;
-          cRect(sx0 + 0.03, sx1 - 0.03, tz - 0.022, tz + 0.022, 0.068, WHITE);
           if (!isGround) {
+            const sHw = hw * 0.92, sx0 = cx - sHw, sx1 = cx + sHw;
+            const gz0 = z0 + 0.04, gz1 = z1 - 0.04;
+            const depth = WAREHOUSE_RECESS_M.loadingDoor;
+            // 3D projecting white spandrel / sill ledge
+            cBox(sx0 - 0.06, sx1 + 0.06, -depth, 0.085, baseZ - 0.06, gz0 + 0.01, WHITE, true);
+            // 3D recessed frame head
+            cBox(sx0, sx1, -depth + 0.015, -0.095, gz1 - 0.06, gz1, WHITE, true);
+            const tz = gz0 + (gz1 - gz0) * 0.72;
+            recessedGlass(sx0 + 0.03, sx1 - 0.03, gz0, gz1 - 0.06, tz, depth);
+            // 3D centre mullion & transom inside the recess
+            cBox(cx - 0.028, cx + 0.028, -depth + 0.025, -0.10, gz0, gz1 - 0.05, WHITE);
+            cBox(sx0 + 0.03, sx1 - 0.03, -depth + 0.025, -0.10, tz - 0.026, tz + 0.026, WHITE, true);
+            // 3D projecting iron Juliet railing
             const rz = gz0 + (gz1 - gz0) * 0.36;
-            cRect(sx0 + 0.03, sx1 - 0.03, rz - 0.02, rz + 0.02, 0.074, IRON);
-            for (const bx of [cx - sHw * 0.48, cx + sHw * 0.48]) cRect(bx - 0.015, bx + 0.015, gz0, rz, 0.074, IRON);
+            julietRailing3D(sx0 + 0.02, sx1 - 0.02, gz0, rz);
           }
         } else {
-          // Curved arched loading-door bay
+          // 3D curved arched loading-door bay seated in the 0.22–0.24 m brick recess
+          const depth = isGround ? WAREHOUSE_RECESS_M.groundDoor : WAREHOUSE_RECESS_M.loadingDoor;
           const isPaintedGround = isGround && !!wb.groundDoorHex;
           const isPaleGround = isPaintedGround && /^#[d-f]/i.test(wb.groundDoorHex!);
           const doorFrame = isPaleGround ? wb.groundDoorHex! : frameHex;
-          const doorFill = isPaintedGround && !isPaleGround ? wb.groundDoorHex! : glassHex;
-          cRect(fx0 - 0.05, fx1 + 0.05, z0, zArch, 0.048, archBrick);
-          archCap(cx, hw + 0.05, zArch, archRise + 0.04, 0.048, wb.archedImposts ? CREAM : archBrick);
-          if (wb.archedImposts) {
-            cRect(fx0 - 0.14, fx0, zArch - 0.04, zArch + 0.08, 0.062, CREAM);
-            cRect(fx1, fx1 + 0.14, zArch - 0.04, zArch + 0.08, 0.062, CREAM);
+          const ringHex = wb.archedImposts ? CREAM : archBrick;
+          const doorBaseZ = isGround ? c.base + 0.09 : z0;
+
+          if (isGround) {
+            // 3D projecting bluestone threshold step
+            cBox(fx0 - 0.08, fx1 + 0.08, -depth, 0.14, c.base, doorBaseZ, BLUESTONE, false);
+          } else {
+            // 3D projecting stone/white sill (-depth .. +0.105) with underside
+            cBox(fx0 - 0.08, fx1 + 0.08, -depth, 0.105, z0 - 0.08, z0 + 0.01, isDarkFrame ? STONE : WHITE, true);
           }
-          cRect(fx0, fx1, z0, zArch, 0.054, doorFrame);
-          archCap(cx, hw, zArch, archRise, 0.054, doorFrame);
-          if (!isGround) cRect(fx0 - 0.05, fx1 + 0.05, z0 - 0.07, z0, 0.070, isDarkFrame ? STONE : WHITE);
-          const ghw = Math.max(0.25, hw - 0.08), gz0 = z0 + 0.07;
-          cRect(cx - ghw, cx + ghw, gz0, zArch, 0.060, doorFill);
-          archCap(cx, ghw, zArch, Math.max(0.04, archRise - 0.06), 0.060, doorFill);
-          // Centre mullion + transom + upper iron Juliet railing (rail + 2 balusters)
-          const barHex = isPaintedGround && !isPaleGround ? '#4a3d38' : doorFrame;
-          cRect(cx - 0.026, cx + 0.026, gz0, z1 - 0.08, 0.068, barHex);
+          // 3D stone impost blocks when stated
+          if (wb.archedImposts) {
+            cBox(fx0 - 0.15, fx0 + 0.01, 0, 0.08, zArch - 0.04, zArch + 0.08, CREAM, true);
+            cBox(fx1 - 0.01, fx1 + 0.15, 0, 0.08, zArch - 0.04, zArch + 0.08, CREAM, true);
+          }
+          // 3D recessed timber outer frame (kozijn) jambs & sill rail
+          const ft = 0.075;
+          cBox(fx0, fx0 + ft, -depth + 0.015, -0.095, doorBaseZ, zArch, doorFrame);
+          cBox(fx1 - ft, fx1, -depth + 0.015, -0.095, doorBaseZ, zArch, doorFrame);
+          if (!isGround) cBox(fx0 + ft, fx1 - ft, -depth + 0.015, -0.095, z0, z0 + 0.065, doorFrame);
+          // 3D arched head with curved brick soffit, spandrels, proud brick/stone arch ring & inner frame
+          archHead3D(cx, hw, zArch, archRise, depth, ringHex, doorFrame);
+
+          const ghw = Math.max(0.25, hw - ft), gz0 = isGround ? doorBaseZ : z0 + 0.065;
           const tz = gz0 + (zArch - gz0) * 0.78;
-          cRect(cx - ghw, cx + ghw, tz - 0.022, tz + 0.022, 0.068, barHex);
+          if (isPaintedGround && !isPaleGround) {
+            // Deeply recessed 3D panelled ground loading doors + glazed fanlight
+            recessedPanelDoor(cx - ghw, cx + ghw, gz0, zArch, depth, wb.groundDoorHex!);
+            cRect(cx - ghw, cx + ghw, zArch, z1 - 0.06, -depth + 0.015, glassUpper);
+            cBox(cx - ghw, cx + ghw, -depth + 0.025, -0.10, zArch - 0.025, zArch + 0.025, doorFrame, true);
+          } else {
+            recessedGlass(cx - ghw, cx + ghw, gz0, z1 - 0.06, tz, depth);
+            // 3D centre mullion & transom inside the reveal
+            cBox(cx - 0.028, cx + 0.028, -depth + 0.025, -0.105, gz0, z1 - 0.07, doorFrame);
+            cBox(cx - ghw, cx + ghw, -depth + 0.025, -0.105, tz - 0.026, tz + 0.026, doorFrame, true);
+          }
           if (!isGround) {
             const rz = gz0 + (zArch - gz0) * 0.40;
-            cRect(cx - ghw, cx + ghw, rz - 0.022, rz + 0.022, 0.076, IRON);
-            for (const bx of [cx - ghw * 0.48, cx + ghw * 0.48]) cRect(bx - 0.015, bx + 0.015, gz0, rz, 0.076, IRON);
+            julietRailing3D(fx0 + 0.03, fx1 - 0.03, z0, rz);
           }
         }
 
-        // 2. Paired open wooden shutters (luiken), respecting groundShutters & shutterStoreys
+        // 2. Paired 3D open wooden shutters (luiken), respecting groundShutters & shutterStoreys
         const drawShutters = !!wb.shutterHex && (wb.shutterStoreys ? wb.shutterStoreys.includes(k) : (!isGround || wb.groundShutters !== false));
         if (drawShutters && wb.shutterHex) {
           shutterLeaf('L', fx0 - 0.03 - sw, fx0 - 0.03, z0, zArch, z1, wb.shutterHex);
           shutterLeaf('R', fx1 + 0.03, fx1 + 0.03 + sw, z0, zArch, z1, wb.shutterHex);
         }
 
-        // 3. Optional white stone quoins (only if explicitly stated)
+        // 3. Optional 3D white stone quoins (only if explicitly stated)
         if (wb.quoins) {
           const qw = 0.16, qh = 0.14;
           for (const fz of [0.18, 0.52, 0.84]) {
             const qz = z0 + (zArch - z0) * fz;
-            cRect(fx0 - qw, fx0, qz - qh / 2, qz + qh / 2, 0.066, CREAM);
-            cRect(fx1, fx1 + qw, qz - qh / 2, qz + qh / 2, 0.066, CREAM);
+            cBox(fx0 - qw, fx0, 0, 0.055, qz - qh / 2, qz + qh / 2, CREAM, true);
+            cBox(fx1, fx1 + qw, 0, 0.055, qz - qh / 2, qz + qh / 2, CREAM, true);
           }
         }
 
-        // 4. Side windows (boogvensters or 2x2 square on Prinseneiland 25)
+        // 4. Side windows (3D recessed boogvensters or 2x2 square on Prinseneiland 25)
         if (sideCount > 0) {
           const hasShuttersAny = !!wb.shutterHex && (!wb.shutterStoreys || wb.shutterStoreys.some(idx => idx > 0));
           const leftA = wb.x0 + 0.22;
@@ -1785,7 +2000,7 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
           const rightA = hasShuttersAny ? Math.min(rightB - 0.72, fx1 + 0.05 + sw * 0.88) : (wb.continuousShaft && isGround ? fx1 + 0.75 : fx1 + 0.16);
           const tallGround = isGround && wb.continuousShaft;
           const wz0 = isGround ? c.base + sh * (tallGround ? 0.10 : 0.24) : baseZ + sh * (wb.sideShape === 'square' ? 0.24 : 0.30);
-          const wz1 = Math.min(c.top - 0.20, baseZ + sh * (tallGround ? 0.84 : wb.sideShape === 'square' ? 0.80 : 0.76));
+          const wz1 = Math.min(c.top - 0.20, isGround ? groundTop - 0.10 : baseZ + sh * (wb.sideShape === 'square' ? 0.80 : 0.76));
           for (const [isRight, za, zb] of [[false, leftA, leftB], [true, rightA, rightB]] as const) {
             const spanW = zb - za;
             if (spanW < 0.50) continue;
@@ -1794,7 +2009,7 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
             for (let j = 0; j < sideCount; j++) {
               const wx = za + (j + 0.5) * cellW;
               const sideDoor = isGround && isRight && j === sideCount - 1 && sideCount === 1;
-              sideWindow(wx, whw, sideDoor ? c.base + 0.04 : wz0, sideDoor ? Math.min(c.top - 0.2, baseZ + sh * 0.84) : wz1, {
+              sideWindow(wx, whw, sideDoor ? c.base + 0.04 : wz0, sideDoor ? Math.min(c.top - 0.20, groundTop - 0.10) : wz1, {
                 isDoor: sideDoor,
                 doorHex: sideDoor ? wb.groundDoorHex : undefined,
                 frameHex: !isGround ? wb.sideFrameHex : undefined,
