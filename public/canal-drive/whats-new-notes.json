@@ -3,6 +3,71 @@
   "notes": [
     {
       "date": "2026-12-21",
+      "title": "The missing viaduct over the Naaldwijkstraat",
+      "text": "At the A10 junction on the Henk Sneevlietweg one of the six viaducts was missing: the road fell more than six metres into the Naaldwijkstraat and climbed out again. It now crosses on its own viaduct, and the street and footpaths below run level under it.",
+      "where": [
+        4.84206,
+        52.34615
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-21-sneevlietweg-sixth-span-street-before.jpg",
+          "alt": "The Naaldwijkstraat squeezed between heaved-up slabs of road, with no viaduct",
+          "caption": "Naaldwijkstraat — Before",
+          "guard": {
+            "target": [
+              0.35,
+              0.13,
+              0.5,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-21-sneevlietweg-sixth-span-street-after.jpg",
+          "alt": "The same street, level, with the viaduct overhead",
+          "caption": "Naaldwijkstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-21-sneevlietweg-sixth-span-desktop-before.jpg",
+          "alt": "The junction from the air, with a gap where the north road crosses the Naaldwijkstraat",
+          "caption": "From the air — Before",
+          "guard": {
+            "target": [
+              0.61,
+              0.45,
+              0.1,
+              0.06
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-21-sneevlietweg-sixth-span-desktop-after.jpg",
+          "alt": "The same view with the viaduct in place",
+          "caption": "From the air — After"
+        },
+        {
+          "src": "whats-new/2026-12-21-sneevlietweg-sixth-span-phone-before.jpg",
+          "alt": "The street without its viaduct on a phone",
+          "caption": "On a phone — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.2,
+              1.0,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-21-sneevlietweg-sixth-span-phone-after.jpg",
+          "alt": "The same street with the viaduct on a phone",
+          "caption": "On a phone — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
       "title": "Martini Houseboat rebuilt as a flat-roofed square woonark",
       "text": "Rebuilt the Prinsengracht Martini Houseboat as a flat-roofed rectangular cream-timber woonark on a dark concrete pontoon, replacing the curved-bow gabled barge hull and cutting all 16 cabin windows into real 3D wall reveals.",
       "where": [4.8819, 52.3712],
