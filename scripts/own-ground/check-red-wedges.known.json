@@ -1,0 +1,15 @@
+{
+ "note": "Pieces of red on the carriageway check-red-wedges.ts knows of (2026-12-22): m2 is a ceiling, never raised.",
+ "known": [
+  {"at": [4.869787, 52.375352], "m2": 19.3, "why": "an older bridge band (cycleThrough.ts bridges), not a lane strip: the cycleway runs over a bridge at road level"},
+  {"at": [4.869871, 52.375324], "m2": 0.6, "why": "an older bridge band (cycleThrough.ts bridges), not a lane strip: the cycleway runs over a bridge at road level"},
+  {"at": [4.956542, 52.365769], "m2": 6.3, "why": "an older bridge band (cycleThrough.ts bridges), not a lane strip: the cycleway runs over a bridge at road level"},
+  {"at": [4.872444, 52.374503], "m2": 2.8, "why": "the lane's outside curve rounded off beside its own red, joined at both ends"},
+  {"at": [4.847864, 52.384807], "m2": 2.8, "why": "the lane's outside curve rounded off beside its own red, joined at both ends"},
+  {"at": [4.876402, 52.379057], "m2": 1.6, "why": "the lane's outside curve rounded off beside its own red, joined at both ends"},
+  {"at": [4.841459, 52.371976], "m2": 1.6, "why": "the lane's outside curve rounded off beside its own red, joined at both ends"},
+  {"at": [5.008199, 52.353054], "m2": 0.9, "why": "the lane's outside curve rounded off beside its own red, joined at both ends"},
+  {"at": [5.006396, 52.354051], "m2": 0.8, "why": "the lane's outside curve rounded off beside its own red, joined at both ends"},
+  {"at": [4.980452, 52.316727], "m2": 0.5, "why": "the lane's outside curve rounded off beside its own red, joined at both ends"}
+ ]
+}
