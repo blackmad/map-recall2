@@ -162,10 +162,11 @@ export function underRailRelief(relief: (x: number, y: number) => number, datumN
       for (let i = 0; i + 1 < f.pts.length; i++) {
         const [ax, ay] = f.pts[i], bx = f.pts[i + 1][0] - ax, by = f.pts[i + 1][1] - ay, t0 = ((x - ax) * bx + (y - ay) * by) / (bx * bx + by * by || 1e-9), t = Math.max(0, Math.min(1, t0));
         const e = Math.hypot(ax + bx * t - x, ay + by * t - y);
-        if (e < d) { d = e; lz = f.z[i] + (f.z[i + 1] - f.z[i]) * t; const side = bx * (y - ay) - by * (x - ax) >= 0 ? f.l : f.r; reach = side[i] + (side[i + 1] - side[i]) * t; past = (i === 0 && t0 < 0) || (i === f.pts.length - 2 && t0 > 1); if (f.bl && f.br) { const b = side === f.l ? f.bl : f.br; blend = b[i] + (b[i + 1] - b[i]) * t; over = past ? (t0 < 0 ? -t0 : t0 - 1) * Math.hypot(bx, by) : 0; } }
+        if (e < d) { d = e; lz = f.z[i] + (f.z[i + 1] - f.z[i]) * t; const side = bx * (y - ay) - by * (x - ax) >= 0 ? f.l : f.r; reach = side[i] + (side[i + 1] - side[i]) * t; past = (i === 0 && t0 < 0) || (i === f.pts.length - 2 && t0 > 1); over = past ? (t0 < 0 ? -t0 : t0 - 1) * Math.hypot(bx, by) : 0; if (f.bl && f.br) { const b = side === f.l ? f.bl : f.br; blend = b[i] + (b[i + 1] - b[i]) * t; } }
       }
-      // Its ends are on the relief already; the banks beside them are not, so a floor with its own bank widths runs out over that width.
-      if ((past && !f.bl) || !(r > lz)) continue;
+      // Smoothly ramp out past the floor's ends over `blend` (FLOOR_BLEND_M when bl/br are absent) so draped ground
+      // surfaces beside retaining-wall ends never cross a vertical cliff (w37746966).
+      if (!(r > lz)) continue;
       const w = Math.max(0, Math.min(1, 1 - (d - reach) / blend)), e = past ? Math.max(0, 1 - over / blend) : 1, v = r + (lz - r) * (w * w * (3 - 2 * w)) * (e * e * (3 - 2 * e));
       if (v < z) z = v;
     }

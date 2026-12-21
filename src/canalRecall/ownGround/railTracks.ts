@@ -387,9 +387,16 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
       // The floor levels go to the test (a street far under them passes under) only on an island levelled with the
       // decks and near a deck's end: elsewhere a profile lifted 2.5 m over a street at grade is the profile's error
       // (the Sloterdijk trench's service roads, the Kranenbergpad siding), and the street wins.
+      // When the bed stands >= 3.0 m above a street (e.g. a heavy-rail embankment approach with a cycleway running
+      // along its foot, Muiderpoort w161975529 at 4.1 m below), the street passes below, not at grade (well above the
+      // 1.5–2.5 m profile lift over flat crossings at Sloterdijk / Kranenbergpad).
       const guard = !!level?.island || nearDeck(i);
       const g = input.atGrade!(pts[i], pts[i + 1], guard ? z[i] : undefined, guard ? z[i + 1] : undefined);
-      return g !== false && typeof g === 'number' && nearDeck(i) && Math.min(z[i], z[i + 1]) - g > DECK_END_FLAT_M ? false : g;
+      if (g !== false && typeof g === 'number') {
+        if (nearDeck(i) && Math.min(z[i], z[i + 1]) - g > DECK_END_FLAT_M) return false;
+        if (!guard && Math.min(z[i], z[i + 1]) - g >= 3.0) return false;
+      }
+      return g;
     };
     if (!way.bridge && input.atGrade) for (let i = 0; i + 1 < n; i++) {
       if (onSpan && onSpan[i] && onSpan[i + 1]) continue;

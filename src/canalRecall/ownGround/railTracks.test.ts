@@ -238,3 +238,30 @@ test('raised track transitioning onto an embankment keeps a continuous deck-dept
   assert.ok(hasTransitionSoffit, 'downward-facing soffit spans the bridge-to-embankment transition');
   assert.ok(minTransitionZ >= 5 - RAIL_SECTION.slabDepth - 0.05, `transition station stays at deck depth (${minTransitionZ.toFixed(2)} m)`);
 });
+
+test('embankment rail track >= UNDER_STREET_M above a foot-of-embankment cycleway is not flattened or ramped off its bridge (Muiderpoort w161975529)', () => {
+  // Approach runs along x=0..30 at z=3.5 on an embankment (ground=3.5 for x<=12, sloping down to -1.1 at x=30 where it meets a bridge).
+  // A low cycleway at z=-0.6 runs beside the embankment foot near x=10 (20 m from the bridge end, outside ABUTMENT_M=12).
+  const approach: RailWay = { kind: 'rail', bridge: false, service: true, points: [[0, 0], [10, 0], [26, 0], [30, 0]] };
+  const levels = new Map([[approach, { s: [0, 30], z: [3.5, 3.5] }]]) as never;
+  const height = (x: number) => (x <= 10 ? 3.5 : x >= 26 ? -1.1 : 3.5 - (4.6 * (x - 10)) / 16);
+  // Street strip at foot of embankment returns z=-0.6 when queried without floor guard (near x=10..16).
+  const atGrade = (a: [number, number], b: [number, number]) => (Math.min(a[0], b[0]) < 16 && Math.max(a[0], b[0]) > 8 ? -0.6 : false);
+  const m = railMeshes({
+    ways: [approach],
+    inCell: () => true,
+    height,
+    levels,
+    atGrade,
+    under: x => (x >= 25 ? 'road' : 'land'),
+    bridgeEnd: p => Math.hypot(p[0] - 30, p[1]) < 0.5,
+  });
+  // Every slab vertex at the bridge end (x >= 26) must stay at bridge deck height (3.5 - slabDepth = 2.4 m), never dropped to a low floating box.
+  const P = m.slab.positions;
+  let minEndZ = Infinity, maxEndZ = -Infinity;
+  for (let i = 0; i < P.length; i += 3) {
+    if (P[i] >= 25.5) { minEndZ = Math.min(minEndZ, P[i + 2]); maxEndZ = Math.max(maxEndZ, P[i + 2]); }
+  }
+  assert.ok(maxEndZ >= 3.4, `bridge-end slab top dropped to z=${maxEndZ.toFixed(2)} m`);
+  assert.ok(minEndZ >= 3.5 - RAIL_SECTION.slabDepth - 0.1, `bridge-end slab soffit dropped to z=${minEndZ.toFixed(2)} m`);
+});

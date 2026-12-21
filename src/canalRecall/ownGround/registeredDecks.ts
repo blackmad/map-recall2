@@ -125,14 +125,20 @@ export function registeredDeckAt(decks: readonly RegisteredDeck[], x: number, y:
 }
 
 /**
- * The registered road decks whose ring covers at least one point of a lowered street floor (`underRailFloors.json`).
- * Used in default mode so streets lowered under road viaducts (Overschiestraat, Vlaardingenlaan, A10) still have
- * their overhead viaduct decks without turning on the crossing register's floor caps or disabling `underRailFloors`.
+ * The registered road decks whose crossing record (`d.id`) has at least one deck ring covering a point of a lowered
+ * street floor (`underRailFloors.json`). Keeping all sibling decks of a matched record ensures multi-span junctions
+ * such as `henk-sneevlietweg-a10-junction` draw their spans over the motorway alongside the spans over side streets,
+ * without turning on the crossing register's floor caps or disabling `underRailFloors`.
  */
 export function decksOverFloors(decks: readonly RegisteredDeck[], floors: readonly { pts: readonly LngLat[] }[], project: (p: LngLat) => Vec2): RegisteredDeck[] {
   if (!decks.length || !floors.length) return [];
   const pts = floors.flatMap(f => f.pts.map(project));
-  return decks.filter(d => pts.some(([x, y]) => x >= d.box[0] && x <= d.box[2] && y >= d.box[1] && y <= d.box[3] && insideRing(d.ring, x, y)));
+  const matched = new Set<string>();
+  for (const d of decks) {
+    if (matched.has(d.id)) continue;
+    if (pts.some(([x, y]) => x >= d.box[0] && x <= d.box[2] && y >= d.box[1] && y <= d.box[3] && insideRing(d.ring, x, y))) matched.add(d.id);
+  }
+  return decks.filter(d => matched.has(d.id));
 }
 
 /** Does any registered deck's box meet the polyline's box? (a cheap pre-test) */
