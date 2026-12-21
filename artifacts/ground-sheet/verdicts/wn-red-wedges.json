@@ -1,0 +1,38 @@
+{
+ "pair": "wn-red-wedges",
+ "sheet": "blind-red-wedges-20261222",
+ "n": 5,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "Blind review by a separate agent that did not build the change (shuffled A/B, no key, the published JPEGs themselves): the after clearly better at Kinkerstraat/Nassaukade (street and air), Rozengracht/Marnixstraat and Weteringschans; the before slightly better at the Jan van Galenstraat (its corner eased, now a hard one; not published). Remaining faults named: a sharp inside corner at the Rozengracht, a side-street mouth the red does not cross at the Weteringschans, a loose red patch in the Nassaukade's median (all but the first in both versions).",
+ "valid": true,
+ "after": 4,
+ "before": 1,
+ "pairs": [
+  {
+   "row": "kinkerstraat",
+   "before": "634b8b9a110c1e336580903639ab20795e5a324a",
+   "after": "6649e74e1709ed4eef2f055b87f8f5d352c6d22c"
+  },
+  {
+   "row": "kinkerstraat-air",
+   "before": "b2897c01a76abdfcc9a13b9521d1a7e45007733b",
+   "after": "93daa67dbeba0f4ba759175a2a597bd3d879ff61"
+  },
+  {
+   "row": "rozengracht",
+   "before": "8fe824a6edf34f8ce4bfdbac2d3da27cd4839220",
+   "after": "93918d11986384ef15fc7da70cadf73522bab481"
+  },
+  {
+   "row": "weteringschans",
+   "before": "58806ec55275817f5c31c6f2497e3581f1da5c37",
+   "after": "b38d041504346ff9fb26d0fd414754cf42215827"
+  },
+  {
+   "row": "jan-van-galenstraat",
+   "before": "2ed613b8fb59fd2eb0605abddcd8d47e86b0f6d3",
+   "after": "5c3aaff981116fc32f4017394bd8aebae0f9f8c2"
+  }
+ ]
+}

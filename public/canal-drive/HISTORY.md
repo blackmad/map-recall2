@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## No red wedges on the asphalt (2026-12-22)
+
+- **Fault (Kinkerstraat / Nassaukade: red spikes on the carriageway):** the lane strips (`laneStrips.ts`) follow the OSM cycleway at full width, the survey draws the fietspad itself; where the two part, the strip laid red on the road. In the city: 1,859 pieces at 1,340 places, 2,201 m2.
+- **Fix:** beside its own red a strip is held to the survey's edge (off class `carriage`); across a junction mouth it is drawn whole, or not at all when it has no red to reach; it tapers between the two (`STRIP_TAPER`).
+- **Kept on purpose:** a gap of a full lane's width with red at both ends counts as a crossing however small. Dropping those left notches in the lane.
+- **`npm run check:red-wedges`:** 0 new in the city, 8 known pieces under a ceiling (2 are an older bridge band, 6 rounded corners), 2,173 crossings (2,158 before). Four shards: about 10 minutes (`--shard=i/4`). Test: `redWedges.test.ts`.
+
 ## The Henk Sneevlietweg's sixth span, over the Naaldwijkstraat (2026-12-21)
 
 - **Fault (David: "the missing viaducts on the right"):** the junction has six spans, its record five decks. The north carriageway (`32011117`, BGT deck `G0363.94c0e30354334638bd1fb062526c4c64`) had none and fell from 6.3 to -0.4 m into the Naaldwijkstraat.

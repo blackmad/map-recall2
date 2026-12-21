@@ -2,6 +2,89 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-22",
+      "title": "Cycle paths keep their red to themselves",
+      "text": "At many junctions the red of a cycle path stuck out over the asphalt in spikes and lumps, as on the Kinkerstraat at the Nassaukade. The red now stops where the cycle path stops, and still runs on where the path crosses a side street.",
+      "where": [
+        4.87619,
+        52.36845
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-red-wedges-kinkerstraat-before.jpg",
+          "alt": "A red spike sticks out into the road between two kerb islands",
+          "caption": "Kinkerstraat at the Nassaukade — Before",
+          "guard": {
+            "target": [
+              0.13,
+              0.6,
+              0.12,
+              0.08
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-red-wedges-kinkerstraat-after.jpg",
+          "alt": "The red ends on a clean line between the islands",
+          "caption": "Kinkerstraat at the Nassaukade — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-red-wedges-kinkerstraat-air-before.jpg",
+          "alt": "Red teeth beside the cycle paths",
+          "caption": "The same junction from the air — Before",
+          "guard": {
+            "target": [
+              0.39,
+              0.57,
+              0.06,
+              0.07
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-red-wedges-kinkerstraat-air-after.jpg",
+          "alt": "The same paths with straight edges",
+          "caption": "The same junction from the air — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-red-wedges-rozengracht-before.jpg",
+          "alt": "A cycle crossing with a lumpy red edge",
+          "caption": "Rozengracht at the Marnixstraat — Before",
+          "guard": {
+            "target": [
+              0.69,
+              0.33,
+              0.14,
+              0.11
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-red-wedges-rozengracht-after.jpg",
+          "alt": "The crossing with one straight edge",
+          "caption": "Rozengracht at the Marnixstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-red-wedges-weteringschans-before.jpg",
+          "alt": "Red with a torn edge at a junction",
+          "caption": "Weteringschans — Before",
+          "guard": {
+            "target": [
+              0.42,
+              0.44,
+              0.12,
+              0.13
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-red-wedges-weteringschans-after.jpg",
+          "alt": "The same red with straight edges",
+          "caption": "Weteringschans — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-21",
       "title": "The missing viaduct over the Naaldwijkstraat",
       "text": "At the A10 junction on the Henk Sneevlietweg one of the six viaducts was missing: the road fell more than six metres into the Naaldwijkstraat and climbed out again. It now crosses on its own viaduct, and the street and footpaths below run level under it.",
