@@ -1291,16 +1291,19 @@ export function frontFaceTop(input: Pick<RetailFrontInput, 'host' | 'signOnly'>,
  *  there is one, else the name in the template's face. */
 function signBaySigns(b: Builder, input: RetailFrontInput, look: TemplateLook, slot: SignBayIn, word: string | undefined, hex: { board: string; ink: string }, s0: number, s1: number, base: number): [number, number] | null {
   const face = look.face && input.faces !== undefined ? { face: look.face, layer: input.faces + ['serif', 'condensed', 'script'].indexOf(look.face) } : undefined;
-  const text = word && face?.face === 'script' && (look.word === 'name' || (input.ownWord && input.word)) ? titleCase(word) : word, logo = input.logo;
-  const letters = slot.main?.mount === 'letters', aspect = logo ? Math.max(0.05, logo.aspect) : 1;
+  const text = word && face?.face === 'script' && (look.word === 'name' || (input.ownWord && input.word)) ? titleCase(word) : word;
+  // Loose letters on a beam carry no card: a chain's name in its letter colour goes before its logo picture there.
+  const letters = slot.main?.mount === 'letters', logo = letters && text ? undefined : input.logo, aspect = logo ? Math.max(0.05, logo.aspect) : 1;
+  // A face's smallest legible size is taller than some slots: the bold sans, which reads smaller, takes over there.
+  const setIn = (avail: number, maxH: number) => { const h = Math.min(MAX_LETTER_H, maxH), o = { keepFullMultiWord: true }; return face && (fitWord(text!, avail, h, face.face, o) || input.letters === undefined) ? face : undefined; };
   const content: SignContent | null = logo ? {
     boardHex: hex.board, lit: look.lit,
     fit: (avail, maxH) => { const w = Math.min(avail, maxH * aspect); return { widthM: w, heightM: w / aspect }; },
     draw: (a0, a1, zMid, o, maxH) => { const w = Math.min(a1 - a0, maxH * aspect), h = w / aspect, mid = (a0 + a1) / 2; b.textured(mid - w / 2, mid + w / 2, o, zMid - h / 2, zMid + h / 2, logo.layer, logo.rect, logoTint(hex.board), look.lit); },
   } : text && (face || input.letters !== undefined) ? {
     boardHex: hex.board, lit: look.lit,
-    fit: (avail, maxH) => fitWord(text, avail, Math.min(MAX_LETTER_H, maxH), face?.face, { keepFullMultiWord: true }),
-    draw: (a0, a1, zMid, o, maxH) => { b.word(text, a0, a1, zMid, o, Math.min(MAX_LETTER_H, maxH), hex.ink, letters ? (input.wallHex ?? '#cfc6b4') : hex.board, look.lit, input.letters, face, true); },
+    fit: (avail, maxH) => fitWord(text, avail, Math.min(MAX_LETTER_H, maxH), setIn(avail, maxH)?.face, { keepFullMultiWord: true }),
+    draw: (a0, a1, zMid, o, maxH) => { b.word(text, a0, a1, zMid, o, Math.min(MAX_LETTER_H, maxH), hex.ink, letters ? (slot.main?.behindHex ?? input.wallHex ?? '#cfc6b4') : hex.board, look.lit, input.letters, setIn(a1 - a0, maxH), true); },
   } : null;
   const drawn = slot.main && content && !b.far ? drawMainSign(b, slot.main, content, s0, s1, base) : null;
   // The small sign under the canopy's edge: the name again, on a plate in the board's colours.
@@ -1413,7 +1416,9 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   // The lettering this front draws on its board, along the wall (note 6a5d75e4: the blade keeps out of it, templateBladeAt).
   let drawnWord: [number, number] | null = null;
   if (slot) {
-    if (!slot.quiet && !unnamed) drawnWord = signBaySigns(b, input, look, slot, word, { board: onWall ? '#f3f1ea' : board, ink: own || !onWall ? ink : look.letters }, s0, s1, base);
+    // The building's own sign place shows the name even where the type would letter only its glass (books, fish).
+    const named = word ?? (input.span?.word === null ? undefined : input.word?.trim() || undefined);
+    if (!slot.quiet && (!unnamed || named)) drawnWord = signBaySigns(b, input, look, slot, named, { board: onWall ? '#f3f1ea' : board, ink: own || !onWall ? ink : look.letters }, s0, s1, base);
   } else if (onWall && word && availW > 0.4) {
     drawnWord = b.word(word, w0 + safeInset, w1 - safeInset, (top + bottom) / 2, 0.04 + FRONT.letterOutM, FRONT.fasciaM - 0.08, look.letters, shadeHex(wallHex, 0.94), look.lit, input.letters, undefined, !!input.ownWord);
   } else if (input.logo && input.span?.word !== null && availW > 0.3) {

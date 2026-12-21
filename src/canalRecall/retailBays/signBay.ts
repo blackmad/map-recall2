@@ -87,7 +87,7 @@ export function signSlotProblems(signs: SignSlots | undefined, at: string): stri
   for (const [k, s] of Object.entries(signs ?? {}) as [string, SignSlot][]) {
     if (!(s.y1 - s.y0 >= 0.12 && s.y1 - s.y0 <= 1.6)) p.push(`${at}: signs.${k} is ${(s.y1 - s.y0).toFixed(2)} m high`);
     if (!(s.y0 >= 1.9 && s.y1 <= 9)) p.push(`${at}: signs.${k} at ${s.y0}-${s.y1} m (a rider's head, or over the shop storey)`);
-    if (!(s.outM >= -0.5 && s.outM <= 4.5)) p.push(`${at}: signs.${k} stands ${s.outM} m out`);
+    if (!(s.outM >= -0.5 && s.outM <= 5)) p.push(`${at}: signs.${k} stands ${s.outM} m out`);
     if (s.footM !== undefined && s.footM > s.y0 + 1e-6) p.push(`${at}: signs.${k} foot over its board`);
   }
   return p;

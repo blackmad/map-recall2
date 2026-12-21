@@ -36,6 +36,9 @@ export interface RetailBay {
   canopySoffitM?: number;
   /** Sign bays: where the model wants the tenant's signs. The live front then letters no fascia of its own. */
   signs?: SignSlots;
+  /** The bay stands this far behind the pand's outline (an arcade). Units, which lie on the outline, reach it from there,
+   *  and a bay only one unit reaches is that unit's shop. */
+  setbackM?: number;
 }
 
 /**
@@ -52,6 +55,10 @@ export interface SignSlot {
   footM?: number;
   /** `letters`: loose letters on the building's own beam, no board. Absent: a board. */
   mount?: 'board' | 'letters';
+  /** This front has its own sign even where the shop's name already hangs on another bay (HEMA: one on each street). */
+  each?: true;
+  /** `letters`: the colour of what they stand on (their atlas quads carry a ground). Absent: the wall's. */
+  behindHex?: string;
 }
 export interface SignSlots { main?: SignSlot; /** The small one under a canopy or beside an entrance. */ under?: SignSlot }
 /** The slots with their heights carried through `y` (a frame change or a rounding); outward distances rounded alike. */

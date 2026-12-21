@@ -1,6 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
-import {addPolys, balcony, band, ledgeStrip, slab, type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, door, retailBay, type Front, type P2, type Src, type Win, type Zone} from './hand-block-kit';
+import {addPolys, balcony, flushFaces, slab, type Col, type FR, type OpenOpts} from './modern-front-kit';
+import {buildHandBlock, door, faceRetailBay, retailBay, type Front, type P2, type Src, type Win, type Zone} from './hand-block-kit';
+import {ARCADE_Y, arcadeMouth, beamLetters, drawArcade} from './arcade-kit';
 import source from './kinkerstraat-109-footprints.json';
 
 /**
@@ -19,6 +20,10 @@ import source from './kinkerstraat-109-footprints.json';
 const src = source as unknown as Src;
 const C = {
   brick: 'brick', conc: 'concrete', white: 'stone', frame: 'frame', blue: 'blue', dark: 'dark', roof: 'slate',
+  // palette name only (spec materialOverrides): the pavement running in under the block
+  paving: 'ochre',
+  // palette name only: the dark blue-grey stone of the arcade's two-storey piers
+  pier: 'copper',
 } as const satisfies Record<string, Col>;
 
 const WIN2: OpenOpts = {depth: 0.18, edge: 0.07, bar: 0.05, frame: C.frame, cols: 2};
@@ -67,13 +72,19 @@ function curvedDrum(b: BuildingTools, F: FR, s0: number, s1: number, y0: number,
 const W01_LEN = 120.85;
 const SLOTS = [44.5, 60.4, 77.5];
 const W01_WINS: Win[] = [];
-// 24 ground-floor shop bays + 24 first-floor gallery bays; the shop bays are open retail bays the live shop layer fills
-// (plan 2026-12-17) between the arcade's piers, which stay
+// A two-storey arcade: the walk below, a gallery above. The shops stand 3 m back behind the piers (every pand's BAG outline steps back
+// there; 2025 panoramas), so the mouths are open and the live shop layer fills the set-back front, one bay per pand.
+const SETBACK = 3.0;
+const SHOP_ENDS = [0.35, 9.9, 22.4, 28.6, 36, 42.3, 48.5, 73.5, 78.7, 84, 89.2, 94.4, 99.6, 120.45];
+/** Shops whose letters stand on the gallery's edge beam: Hoogstins (two panden) and KPN; the others letter their own front. */
+const ON_BEAM = [22.4, 28.6, 78.7];
 const NBAYS = 24, BPITCH = W01_LEN / NBAYS;
-for (let k = 0; k < NBAYS; k++) {
-  const s = (k + 0.5) * BPITCH;
-  W01_WINS.push(retailBay(s, BPITCH - 0.75, [0.1, 3.45]));
-  W01_WINS.push({s, w: BPITCH - 0.75, y: [3.95, 5.9], o: GALLERY, across: true});
+// The stone piers stand 7.55 m apart (2025 panoramas), a thinner concrete post halfway between two on the gallery only.
+const NPIERS = 16, PIER_PITCH = W01_LEN / NPIERS, PIER_HALF = 0.4, POST_HALF = 0.2;
+for (let k = 0; k < NPIERS; k++) {
+  const p = k * PIER_PITCH + PIER_HALF, q = (k + 1) * PIER_PITCH - PIER_HALF, m = (p + q) / 2;
+  W01_WINS.push(arcadeMouth(p, q));
+  for (const [g0, g1] of [[p, m - POST_HALF], [m + POST_HALF, q]]) W01_WINS.push({s: (g0 + g1) / 2, w: g1 - g0, y: [3.95, 5.9], o: GALLERY, across: true});
 }
 // Recessed vertical stair slots
 for (const s of SLOTS) {
@@ -111,6 +122,17 @@ const W01: Front = {
       if (s > 52.0 && s < 68.8) continue;
       slab(b, F.f, s, 14.85, 2.2, 0.16, 1.35, C.conc, 0);
     }
+    const front = drawArcade(b, F, {
+      s: [0.3, 120.5], setbackM: SETBACK, pierDepthM: 0.7, closed: [true, true],
+      piers: Array.from({length: NPIERS - 1}, (_, k): P2 => [(k + 1) * PIER_PITCH - PIER_HALF, (k + 1) * PIER_PITCH + PIER_HALF]),
+      columns: [], columnR: 0, columnInM: 0, lampEveryM: PIER_PITCH / 2,
+      colours: {back: C.brick, pier: C.pier, soffit: C.conc, floor: C.paving, column: C.conc, lamp: C.frame},
+    });
+    // the piers' stone facing runs through both storeys, past the gallery's edge beam
+    for (let k = 1; k < NPIERS; k++) slab(b, F.f, k * PIER_PITCH, ARCADE_Y[0], PIER_HALF * 2 + 0.02, 5.95 - ARCADE_Y[0], 0.27, C.pier, 0);
+    for (let k = 0; k + 1 < SHOP_ENDS.length; k++) faceRetailBay(b, front, SHOP_ENDS[k] - 0.3 + 0.12, SHOP_ENDS[k + 1] - 0.3 - 0.12, [ARCADE_Y[0] + 0.05, 3.35],
+      {front: 'w01-337', setbackM: SETBACK, ...(ON_BEAM.includes(SHOP_ENDS[k]) ? {signs: beamLetters(3.49, 3.91, 0.23, SETBACK, '#92948f')} : {})});
+    flushFaces(b);
   },
 };
 

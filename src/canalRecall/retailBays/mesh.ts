@@ -67,8 +67,8 @@ export function bayFronts(bays: readonly RetailBay[], front: BayFrontIn | undefi
     const paint = bay.paint ? { paint: bay.paint } : {};
     // The bay's sign slots, over the piece's own base; a bay whose sign hangs on another one keeps only its plain head.
     const signs = (silent: boolean): { signBay?: SignBayIn } => bay.signs ? { signBay: { ...mapSignSlots(bay.signs, y => y - y0), ...(silent ? { quiet: true as const } : {}) } } : {};
-    const units = (front?.units ?? []).flatMap(u => { const c = clipUnitToBay(bay, u.s); return c ? [{ u, s0: along(bay, [c[0], c[1]]), s1: along(bay, [c[2], c[3]]) }] : []; }).sort((p, q) => p.s0 - q.s0);
-    if (front && units.length > 1) {
+    const units = (front?.units ?? []).flatMap(u => { const c = clipUnitToBay(bay, u.s, undefined, bay.setbackM ? 4 + bay.setbackM : undefined); return c ? [{ u, s0: along(bay, [c[0], c[1]]), s1: along(bay, [c[2], c[3]]) }] : []; }).sort((p, q) => p.s0 - q.s0);
+    if (front && units.length > (bay.setbackM && (front.units?.length ?? 0) > 1 ? 0 : 1)) {
       for (const { u, s0, s1 } of units) {
         const own = u.template === front.template && (u.word ?? '') === (front.word ?? '');
         const f: BayFrontIn = own ? { ...strip(front), at: mid(s0, s1) } : { template: u.template, at: mid(s0, s1), ...(u.word ? { word: u.word } : {}), ...(u.logo ? { logo: u.logo } : {}), ...(front.letters !== undefined ? { letters: front.letters } : {}), ...(front.shopRoom !== undefined ? { shopRoom: front.shopRoom } : {}), ...paint };
@@ -76,9 +76,10 @@ export function bayFronts(bays: readonly RetailBay[], front: BayFrontIn | undefi
       }
       return;
     }
-    const quiet = signBay && signBay !== bay ? { word: undefined, logo: undefined, ownWord: undefined, ...(front?.chain ? { chain: { ...(front.chain as object), word: '' } } : {}) } : {};
+    const silent = !!signBay && signBay !== bay && !bay.signs?.main?.each;
+    const quiet = silent ? { word: undefined, logo: undefined, ownWord: undefined, ...(front?.chain ? { chain: { ...(front.chain as object), word: '' } } : {}) } : {};
     const f: BayFrontIn = front ? { ...strip(front), at: mid(0, L), ...(front.paint || front.chain ? {} : paint), ...quiet } : { template: VACANT_BAY_TEMPLATE, at: mid(0, L), neutral: true, ...paint };
-    out.push({ edge: piece(bay, 0, L, origin), front: { ...f, meet: 'both', minSpanM: BAY_MIN_SPAN_M, ...sill, ...signs(!front || !!(signBay && signBay !== bay)) }, y0, groundM, pandBay: k });
+    out.push({ edge: piece(bay, 0, L, origin), front: { ...f, meet: 'both', minSpanM: BAY_MIN_SPAN_M, ...sill, ...signs(!front || silent) }, y0, groundM, pandBay: k });
   });
   return out;
 }

@@ -12,7 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type {CutRetailBay, P2} from './hand-block-kit';
-import type {LngLat, RetailBaySidecar} from '../../src/canalRecall/retailBays/types';
+import {mapSignSlots, type LngLat, type RetailBaySidecar} from '../../src/canalRecall/retailBays/types';
 
 /** frame.ts's metres per degree (the live layer's inverse), so a bay read back by `bayEdge` lands where it was cut. */
 const M_PER_DEG_LAT = 110_540;
@@ -163,6 +163,8 @@ export function retailBaySidecar(spec: SurveyedSpec, fp: Footprints, bays: CutRe
       ...(paint && /^#[0-9a-f]{6}$/i.test(paint) ? {paint: paint.toLowerCase()} : {}),
       ...(bay.storeys ? {storeys: bay.storeys} : {}),
       ...(bay.canopySoffitM !== undefined ? {canopySoffitM: bay.canopySoffitM} : {}),
+      ...(bay.signs ? {signs: mapSignSlots(bay.signs, y => +y.toFixed(3))} : {}),
+      ...(bay.setbackM ? {setbackM: bay.setbackM} : {}),
     };
   });
   return {sidecar: {schema: 'retail-bays-sidecar-v1', model: spec.id, bays: out}, notes};
