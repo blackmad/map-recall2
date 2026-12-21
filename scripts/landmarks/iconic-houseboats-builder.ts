@@ -78,19 +78,19 @@ export const ICONIC_HOUSEBOATS: readonly IconicHouseboatSpec[] = [
     id: 'houseboat-mondrian-bilderdijk',
     name: 'Mondrian Houseboat (Bilderdijkgracht)',
     osmId: 'w276372361',
-    hullShape: 'traced',
-    hullHeight: 1.05,
-    hullColour: 'dark',
-    stripeColour: 'white',
+    hullShape: 'rect',
+    hullHeight: 0.68,
+    hullColour: 'stone',
+    stripeColour: 'dark',
     cabinColour: 'white',
-    cabinHeight: 2.35,
-    cabinWidthShare: 0.78,
-    cabinLengthShare: 0.76,
-    roofStyle: 'camber',
-    roofColour: 'slate',
-    features: ['mondrian', 'planters', 'skylights'],
+    cabinHeight: 2.45,
+    cabinWidthShare: 0.90,
+    cabinLengthShare: 0.92,
+    roofStyle: 'flat',
+    roofColour: 'dark',
+    features: ['mondrian', 'skylights'],
     sourceUrl: 'https://commons.wikimedia.org/wiki/Category:Houseboats_in_Amsterdam',
-    description: 'Bilderdijkgracht houseboat painted in Piet Mondrian De Stijl primary-colour grid blocks (red, yellow, blue, white and black).',
+    description: 'Bilderdijkgracht concrete woonark houseboat painted in Piet Mondrian De Stijl primary-colour grid blocks (red, yellow, blue, white and black).',
   },
   {
     id: 'houseboat-car-roof',
@@ -1143,16 +1143,12 @@ function buildSvalbardSchooner(f: BoatFrame, spec: IconicHouseboatSpec, b: Build
 
 /** 6. Mondrian Houseboat (Bilderdijkgracht): lofted 23-vertex steel hullbox + 4-wall De Stijl primary-colour grid architecture */
 function buildMondrianHouseboat(f: BoatFrame, spec: IconicHouseboatSpec, b: BuildingTools): void {
-  const hull = buildLoftedShipHull(f, b, {
+  // Rectangular concrete woonark pontoon (not a curved-bow barge/longboat)
+  const ark = buildPontoonArkBase(f, b, {
     hullHeight: spec.hullHeight,
-    hullColour: 'dark',
-    stripeColour: 'white',
+    hullColour: spec.hullColour,
+    stripeColour: spec.stripeColour,
     deckColour: 'slate',
-    capRailColour: 'white',
-    bowSheer: 0.36,
-    sternSheer: 0.22,
-    bulwarkHeight: 0.28,
-    stations: 76,
   });
 
   const place = (s: number, y: number, t: number, wT: number, hY: number, dS: number, c: Colour) => {
@@ -1160,19 +1156,13 @@ function buildMondrianHouseboat(f: BoatFrame, spec: IconicHouseboatSpec, b: Buil
     b.box(x, y, z, wT, hY, dS, c, f.ang);
   };
 
-  const deckY = spec.hullHeight + 0.04;
+  const deckY = ark.deckY;
   const cw = f.W * spec.cabinWidthShare;
-  const mondrianRoofW = 0.12;
-  const mondrianRoofL = 0.16;
-  // Same fit as the shared builder: include the cambered roof overhang + drip rail (+5.5 cm) so neither cabin nor roof
-  // overhangs the narrowing traced hull (David, 2026-12-17 & 2026-12-21).
-  const { cl, cabinShift: sCab } = fitCabinInsideHull(hull.halfWidthAt, cw, f.L * spec.cabinLengthShare, 0.3, -Infinity, {
-    overhangW: mondrianRoofW + 0.055,
-    overhangL: mondrianRoofL,
-  });
+  const cl = f.L * spec.cabinLengthShare;
+  const sCab = 0;
   const ch = spec.cabinHeight;
 
-  // Base off-white architectural cabin volume (`stone` avoids opening-material classification when cabin diag <= 12 m)
+  // Base off-white architectural woonark cabin volume
   place(sCab, deckY, 0, cw, ch, cl, 'stone');
 
   // Authentic De Stijl / Mondrian grid composition on both long facades:
@@ -1254,24 +1244,11 @@ function buildMondrianHouseboat(f: BoatFrame, spec: IconicHouseboatSpec, b: Buil
     addEndWindow(f, b, sEnd, end, deckY + 0.44 * ch, 0.035 * cw, 0.30 * cw, 0.28 * ch, { frameColour: 'frame', mullions: 0 });
   }
 
-  const roofFn = buildCamberedCabinRoof(f, b, sCab, deckY + ch, cw, cl, 0.16, 'slate', 'stone', 'dark', mondrianRoofW, mondrianRoofL);
-  addDutchSkylight(f, b, sCab - cl * 0.22, roofFn(0) - 0.03, 0, 1.0, 1.35, 'dark');
-  addDutchSkylight(f, b, sCab + cl * 0.22, roofFn(0) - 0.03, 0, 1.0, 1.35, 'dark');
-
-  // Fore and aft cockpit planters & bollards (clamped cleanly inside the curved gunwale)
-  const foreP = planterPlacementInsideHull(hull.sideHalfWidthAt, -f.L * 0.41, -0.5, 0.9, {
-    sMin: -f.L * 0.46,
-    sMax: sCab - cl / 2 - mondrianRoofL - 0.15,
-    direction: 1,
-  });
-  if (foreP) addDeckPlanter(f, b, foreP.s, hull.deckAt(foreP.s, foreP.t), foreP.t, 0.9, 'dark', 'red');
-  const aftP = planterPlacementInsideHull(hull.sideHalfWidthAt, f.L * 0.42, 0.4, 0.95, {
-    sMin: sCab + cl / 2 + mondrianRoofL + 0.15,
-    sMax: f.L * 0.46,
-    direction: -1,
-  });
-  if (aftP) addDeckPlanter(f, b, aftP.s, hull.deckAt(aftP.s, aftP.t), aftP.t, 0.95, 'dark', 'gold');
-  addTwinBollard(f, b, -f.L * 0.44, hull.deckAt(-f.L * 0.44, 0), 0);
+  // Crisp flat woonark roof with dark architectural fascia trim
+  const roofY = deckY + ch;
+  place(sCab, roofY, 0, cw + 0.18, 0.18, cl + 0.18, 'dark');
+  addDutchSkylight(f, b, sCab - cl * 0.22, roofY + 0.17, 0, 1.0, 1.35, 'dark');
+  addDutchSkylight(f, b, sCab + cl * 0.22, roofY + 0.17, 0, 1.0, 1.35, 'dark');
 }
 
 /** 7. Nessy, The Boat (Amstelveld, Tijmen Ploeg Architecten): one sculpted Corten shell, see nessy-builder.ts for what was read from the panoramas. */

@@ -3,6 +3,23 @@
   "notes": [
     {
       "date": "2026-12-21",
+      "title": "Mondrian Houseboat rebuilt as a flat-roofed concrete woonark",
+      "text": "Rebuilt the Bilderdijkgracht Mondrian Houseboat as a rectangular flat-roofed concrete woonark matching the real canal ark, replacing the curved-bow Dutch barge hull and cambered roof while keeping its recessed De Stijl windows and primary-colour grid.",
+      "where": [4.8726, 52.3694],
+      "images": [
+        {
+          "src": "whats-new/2026-12-21-mondrian-woonark-after.jpg",
+          "alt": "Mondrian Houseboat rebuilt as a flat-roofed rectangular concrete woonark",
+          "caption": "Mondrian Houseboat concrete woonark",
+          "guard": {
+            "kind": "single",
+            "reason": "After-only showcase of the rebuilt flat-roofed concrete woonark Mondrian Houseboat"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
       "title": "Curved-bow houseboat roofs, planters, and bollards",
       "text": "Kept cabin roof overhangs, fore and aft deck planters, and mooring bollards neatly inside the curved hulls of Amsterdam's traced-hull iconic houseboats (including Doris, Najade, Martini, and the Mondrian Houseboat), and recessed the Mondrian Houseboat's cabin windows into real wall reveals.",
       "where": [4.8774, 52.3996],

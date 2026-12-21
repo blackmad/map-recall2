@@ -320141,14 +320141,14 @@
       "buildingCategory": "houseboat",
       "bounds": {
         "min": [
-          -5.236204147338867,
-          0,
-          -9.033329963684082
+          -6.538483142852783,
+          -3.5762786065873797e-9,
+          -10.022536277770996
         ],
         "max": [
-          5.3118767738342285,
-          4.045047760009766,
-          9.241291046142578
+          6.407959461212158,
+          3.720047950744629,
+          10.005606651306152
         ]
       },
       "placement": {
@@ -320156,31 +320156,31 @@
           4.871597,
           52.365484
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -3.5762786065873797e-9,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 155.10000000000002,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 18.27462100982666,
-        "heightMetres": 4.045047760009766,
-        "depthMetres": 10.548080921173096,
-        "depthCoverage": 2.105405373487644
+        "widthMetres": 20.02814292907715,
+        "heightMetres": 3.7200479543209077,
+        "depthMetres": 12.946442604064941,
+        "depthCoverage": 2.5841202802524834
       },
-      "triangles": 7976,
-      "bytes": 162096,
+      "triangles": 3442,
+      "bytes": 63580,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "25c664173fd9a90d",
+        "sourceHash": "4bef0337d9b4f703",
         "buildVersion": 2,
-        "bytes": 40824,
-        "triangles": 1267
+        "bytes": 29800,
+        "triangles": 792
       },
       "lod2": {
-        "sourceHash": "25c664173fd9a90d",
+        "sourceHash": "4bef0337d9b4f703",
         "buildVersion": 6,
-        "bytes": 6948,
-        "triangles": 157
+        "bytes": 6136,
+        "triangles": 112
       }
     },
     "kinkerstraat-265": {
