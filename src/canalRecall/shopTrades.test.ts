@@ -85,3 +85,19 @@ test('leather and fetish-gear boutiques (note 34985fbc): Mister B and ROB take t
   assert.equal(tradeTemplateForTags({ shop: 'erotic', name: 'Robbie Sexshop' }), 'erotic');
   assert.equal(tradeTemplateForTags({ shop: 'erotic', name: 'Condomerie' }), 'erotic');
 });
+
+test('store backlog 2026-12-21: family rows routed by their sign name (casinos, daycares, banks, shoe repair)', async () => {
+  const { familyTradeForName } = await import('./shopTrades.ts');
+  assert.equal(familyTradeForName('famHoreca', 'FLASH CASINO'), 'casino');
+  assert.equal(familyTradeForName('famHoreca', 'Lucky Jack'), 'casino');
+  assert.equal(familyTradeForName('famHoreca', 'CASA ROSSO'), 'erotic');
+  assert.equal(familyTradeForName('famServices', 'PARTOU'), 'daycare');
+  assert.equal(familyTradeForName('famServices', 'FIER BSO'), 'daycare');
+  assert.equal(familyTradeForName('famServices', 'DR SHOE'), 'locksmith');
+  assert.equal(familyTradeForName('famServices', 'RABOBANK'), 'office');
+  assert.equal(familyTradeForName('famServices', 'SHURGARD SELF STORAGE'), 'office');
+  // Not a family row, or a name no rule reads: left alone ("ING" is a word, not a suffix).
+  assert.equal(familyTradeForName('boutique', 'FLASH CASINO'), null);
+  assert.equal(familyTradeForName('famServices', 'KLEINLAB'), null);
+  assert.equal(familyTradeForName('famServices', 'SCHIPPER KOZIJNEN'), null);
+});

@@ -308,6 +308,7 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - **Multi-bay shops on hand-built Kinkerstraat blocks** (109's arcade grid, 227, 142-178, 1-29): each pier bay is its own
   void with lined sides, so one store still shows walls between bays. Decide whether those piers are real architecture;
   where they are only pane divisions, cut one void per business.
+- **Generic family fronts still left (2026-12-21)**: after the name routing (HISTORY "Casino fronts and generic shops routed by name") famServices 108, famHealth 11, famHoreca 120 (118 unnamed) and famFood 16 rows keep a family front; the unnamed horeca need a source (FSQ/Gemeenteblad) before a trade.
 - **Kinkerstraat 392** has a live shop and no bay.
 - Models with a baked sign label lose their lod2 on rebuild (galerij, NZV 159-177 and 20 others).
 - **Wall exposure**: the pilot faces' and the migrated faces' chunkWallExposureData entries need the strip archive to regenerate.

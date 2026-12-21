@@ -1,0 +1,448 @@
+{
+ "rule": "src/canalRecall/shopTrades.ts familyTradeForName",
+ "routed": 71,
+ "counts": {
+  "office": 31,
+  "daycare": 12,
+  "locksmith": 3,
+  "practice": 6,
+  "cocktailBar": 1,
+  "erotic": 3,
+  "casino": 13,
+  "brownBar": 2
+ },
+ "leftOnFamily": {
+  "famServices": 108,
+  "famHealth": 11,
+  "famHoreca": 120,
+  "famFood": 16
+ },
+ "receipts": [
+  {
+   "pand": "NL.IMBAG.Pand.0362100001055955",
+   "from": "famServices",
+   "to": "office",
+   "name": "SHURGARD SELF STORAGE"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0362100001059379",
+   "from": "famServices",
+   "to": "office",
+   "name": "RABOBANK"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0362100001077037",
+   "from": "famServices",
+   "to": "office",
+   "name": "UITVAARTCENTRU"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0362100001091851",
+   "from": "famServices",
+   "to": "office",
+   "name": "ASN BANK"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012068855",
+   "from": "famServices",
+   "to": "office",
+   "name": "PAKKETTENDIENST EG"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012079594",
+   "from": "famServices",
+   "to": "office",
+   "name": "SHURGARD SELF STORAGE"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012084636",
+   "from": "famServices",
+   "to": "daycare",
+   "name": "KINDERCENTRUM BOEFJES"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012086639",
+   "from": "famServices",
+   "to": "daycare",
+   "name": "PLUIZENBOLLETJE"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012087693",
+   "from": "famServices",
+   "to": "locksmith",
+   "name": "DR SHOE"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012094327",
+   "from": "famServices",
+   "to": "locksmith",
+   "name": "KOZAN SCHOENMAKER"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012096264",
+   "from": "famServices",
+   "to": "daycare",
+   "name": "PARTOU"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012096509",
+   "from": "famServices",
+   "to": "office",
+   "name": "HERTZ"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012097678",
+   "from": "famServices",
+   "to": "daycare",
+   "name": "FIER BSO"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012101270",
+   "from": "famServices",
+   "to": "daycare",
+   "name": "PARTOU"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012102711",
+   "from": "famServices",
+   "to": "office",
+   "name": "SHURGARD SELF STORAGE"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012104977",
+   "from": "famServices",
+   "to": "office",
+   "name": "STADSBANK VAN LENING"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012109789",
+   "from": "famServices",
+   "to": "daycare",
+   "name": "VRIJE KIDS"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012115847",
+   "from": "famServices",
+   "to": "office",
+   "name": "SHURGARD SELF STORAGE"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012120863",
+   "from": "famServices",
+   "to": "daycare",
+   "name": "T LIEVEHEERSBEESTJE"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012124002",
+   "from": "famServices",
+   "to": "office",
+   "name": "SIXT"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012124911",
+   "from": "famHealth",
+   "to": "practice",
+   "name": "DIEETPLANET"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012128119",
+   "from": "famServices",
+   "to": "office",
+   "name": "UITVAARTCENTRUM ELDERS"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012129366",
+   "from": "famServices",
+   "to": "office",
+   "name": "DHL SERVICEPOINT"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012139609",
+   "from": "famServices",
+   "to": "office",
+   "name": "SNS BANK"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012141290",
+   "from": "famHealth",
+   "to": "practice",
+   "name": "RUGKLINIEK"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012146655",
+   "from": "famServices",
+   "to": "office",
+   "name": "MCR AUTOVERHUUR"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012147737",
+   "from": "famHealth",
+   "to": "practice",
+   "name": "VERLOSKUNDIGEN"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012150524",
+   "from": "famServices",
+   "to": "office",
+   "name": "ING"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012156317",
+   "from": "famHoreca",
+   "to": "cocktailBar",
+   "name": "HOOKAH LOUNGE"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012159467",
+   "from": "famServices",
+   "to": "office",
+   "name": "SHURGARD SELF STORAGE"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012160199",
+   "from": "famServices",
+   "to": "office",
+   "name": "ASN BANK"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012164817",
+   "from": "famServices",
+   "to": "daycare",
+   "name": "PARTOU"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012165015",
+   "from": "famHoreca",
+   "to": "erotic",
+   "name": "SEX PALACE PEEP SHOW"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012165433",
+   "from": "famServices",
+   "to": "daycare",
+   "name": "PARTOU"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012166028",
+   "from": "famServices",
+   "to": "locksmith",
+   "name": "SCHOENMAKERIJ LEEUW"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012168257",
+   "from": "famHoreca",
+   "to": "casino",
+   "name": "MERKUR CASINO"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012170764",
+   "from": "famServices",
+   "to": "daycare",
+   "name": "KINDERHONK STAD"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012170796",
+   "from": "famHoreca",
+   "to": "casino",
+   "name": "LUCKY JACK"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012170970",
+   "from": "famHoreca",
+   "to": "casino",
+   "name": "PLAY IN CASINO"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012170988",
+   "from": "famHoreca",
+   "to": "casino",
+   "name": "CARROUSEL ARCADE"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012171780",
+   "from": "famHoreca",
+   "to": "casino",
+   "name": "LUCKY JACK"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012177751",
+   "from": "famHealth",
+   "to": "practice",
+   "name": "VERLOSKUNDIGEN"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012177907",
+   "from": "famHoreca",
+   "to": "casino",
+   "name": "REDLIGHT CASINO"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012177952",
+   "from": "famHoreca",
+   "to": "casino",
+   "name": "CASINO CITY"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012177954",
+   "from": "famHoreca",
+   "to": "erotic",
+   "name": "BANANENBAR"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012178287",
+   "from": "famHoreca",
+   "to": "casino",
+   "name": "CASINO CITY"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012178322",
+   "from": "famHoreca",
+   "to": "casino",
+   "name": "GAMBLING HOUSE"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012178396",
+   "from": "famHoreca",
+   "to": "erotic",
+   "name": "CASA ROSSO"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012179462",
+   "from": "famHoreca",
+   "to": "casino",
+   "name": "FLASH CASINO"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012179465",
+   "from": "famHoreca",
+   "to": "casino",
+   "name": "FLASH CASINO"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012180398",
+   "from": "famHoreca",
+   "to": "casino",
+   "name": "NOVOPLAY"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012180831",
+   "from": "famServices",
+   "to": "office",
+   "name": "ZEEBURG AUTOVERHUUR"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012185422",
+   "from": "famServices",
+   "to": "office",
+   "name": "AVIS"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012235978",
+   "from": "famServices",
+   "to": "office",
+   "name": "RABOBANK"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012236363",
+   "from": "famServices",
+   "to": "daycare",
+   "name": "KINDERRIJK"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012236593",
+   "from": "famHoreca",
+   "to": "casino",
+   "name": "CASINO CITY"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012236850",
+   "from": "famServices",
+   "to": "daycare",
+   "name": "VRIJE KIDS"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012254547",
+   "from": "famHoreca",
+   "to": "brownBar",
+   "name": "BIERTUIN PRINSENGRACHT"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012254548",
+   "from": "famHoreca",
+   "to": "brownBar",
+   "name": "BIERTUIN PRINSENGRACHT"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012572099",
+   "from": "famHealth",
+   "to": "practice",
+   "name": "FYSIO CENTRUM"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0384100000000729",
+   "from": "famServices",
+   "to": "office",
+   "name": "SHURGARD SELF STORAGE"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0384100000001045",
+   "from": "famServices",
+   "to": "office",
+   "name": "SHURGARD SELF STORAGE"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0394100000208322",
+   "from": "famServices",
+   "to": "office",
+   "name": "SHURGARD SELF STORAGE"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0437100000000229",
+   "from": "famServices",
+   "to": "office",
+   "name": "BO RENT SELF STORAGE"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0437100000004219",
+   "from": "famServices",
+   "to": "office",
+   "name": "SHURGARD SELF STORAGE"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0479100000000716",
+   "from": "famServices",
+   "to": "office",
+   "name": "SHURGARD SELF STORAGE"
+  },
+  {
+   "pand": "passage:NL.IMBAG.Pand.0362100001111443:1",
+   "from": "famServices",
+   "to": "office",
+   "name": "ING"
+  },
+  {
+   "pand": "w276221756",
+   "from": "famServices",
+   "to": "office",
+   "name": "SHURGARD SELF STORAGE"
+  },
+  {
+   "pand": "w44532068",
+   "from": "famHealth",
+   "to": "practice",
+   "name": "VERLOSKUNDIG"
+  },
+  {
+   "pand": "w754399961",
+   "from": "famServices",
+   "to": "office",
+   "name": "RABOBANK"
+  },
+  {
+   "pand": "w754717735",
+   "from": "famServices",
+   "to": "office",
+   "name": "ABN AMRO MEESPIERSON"
+  }
+ ]
+}

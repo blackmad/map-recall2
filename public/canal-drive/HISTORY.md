@@ -1,5 +1,10 @@
 # Canal Recall — what is built
 
+## Casino fronts and generic shops routed by name (2026-12-21)
+
+- **Casino template (`retailIndependents.ts`, `shopTrades.ts`, `shopProps/archetypes/`):** gambling halls and arcades (amenity casino/gambling, leisure adult_gaming_centre/amusement_arcade, or a CASINO/GOKHAL/SPEELHAL name) draw a dark front with a lit gold name and a room of slot cabinets; before, Flash Casino and Casino City drew the brown-bar look.
+- **Family rows routed by name (`familyTradeForName`, `scripts/retail-ground/build-family-trades.ts`):** 71 rows that only had a generic family front (famServices/famHealth/famHoreca/famFood) took a trade from their name into the extract's `trade` map: office 31 (banks, car rental, funeral, storage, parcel points), daycare 12, casino 13, practice 6, locksmith (shoe repair) 3, erotic 3, brown bar 2, cocktail bar 1. Left on family fronts: famServices 108, famHealth 11, famHoreca 120 (118 unnamed), famFood 16. World cells recompiled, since the default world adopts compiled cells without re-decorating.
+
 ## Martini Houseboat rebuilt as a flat-roofed square concrete woonark (2026-12-21)
 
 - **Martini Houseboat (`iconic-houseboats-builder.ts`, `set-in-parts.ts`, `iconic-houseboats-builder.test.ts`):** converted `houseboat-martini` (Prinsengracht) from a curved-bow gabled barge to a flat-roofed square cream-timber woonark on a dark concrete pontoon (`hullShape: 'rect'`, `roofStyle: 'flat'`, `16/16` windows cut into real 3D reveals, `audit:glb` score `0.7` PASS, `5,487 tris`), regenerated its LOD1/LOD2 models and manifests, rebuilt `signature-placement.bundle.js` (`check:bundles-fresh` 52/52 PASS), and added a `2026-12-21` What's New entry.
