@@ -3,6 +3,94 @@
   "notes": [
     {
       "date": "2026-12-21",
+      "title": "Bakkerij Mensink's side window no longer shows brick",
+      "text": "At the corner of Kinkerstraat and Bilderdijkstraat, Bakkerij Mensink's Kinkerstraat window showed a brick wall behind the glass, with a bench and planters in front. Two building models both included the corner house, and the Bilderdijkstraat one put its plain side wall a few centimetres behind the other's shop glass. The window now shows the bakery's display instead. One other corner on Kinkerstraat had the same overlap and is fixed too.",
+      "where": [
+        4.87245,
+        52.36722
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-21-bays-mensink.jpg",
+          "alt": "Mensink's Kinkerstraat bay before, brick behind the glass, and after, the bakery display",
+          "caption": "Kinkerstraat 49, Bakkerij Mensink: before and after",
+          "guard": {
+            "panels": 2,
+            "gutter": 6,
+            "pair": [
+              0,
+              1
+            ],
+            "target": [
+              0.37,
+              0.24,
+              0.25,
+              0.33
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Kinkerstraat shops show their real tenants, one sign per shop",
+      "text": "On the hand-built Kinkerstraat blocks, a bay that no known shop reached used to draw the building's one listed business again, so the block at numbers 227-263 read PHONE in nearly every window. Each bay now goes to the shop whose unit reaches it: Hunkemöller, Ferganza, Zeeman, GSM West, Realhair, Bodyshop and Teeling Optiek each have their own front, and the corner shop at 227, which is to let, is empty. On Lansuplant's block the three bays that are really the boutique Norah no longer repeat the florist. A shop that runs over several bays, like HEMA, now has one sign and one door, and each of its windows shows a different department.",
+      "where": [
+        4.8649,
+        52.3652
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-21-bays-phone.jpg",
+          "alt": "Kinkerstraat 227-263 before, every bay lettered PHONE, and after, Zeeman and GSM West on their own bays",
+          "caption": "Kinkerstraat 241-245: before and after",
+          "guard": {
+            "kind": "single",
+            "reason": "before | after side by side; the change is mostly lettering (PHONE to the real names), which the gallery-size mean difference cannot measure (1.7-2.1 %)"
+          }
+        },
+        {
+          "src": "whats-new/2026-12-21-bays-lansuplant.jpg",
+          "alt": "Lansuplant's block before, two florist fronts, and after, Norah the boutique beside Lansuplant",
+          "caption": "Norah and Lansuplant: before and after",
+          "guard": {
+            "panels": 2,
+            "gutter": 6,
+            "pair": [
+              0,
+              1
+            ],
+            "target": [
+              0,
+              0.3,
+              0.6,
+              0.25
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-21-bays-hema.jpg",
+          "alt": "HEMA Kinkerstraat before, six identical windows each with a sign and door, and after, one sign, one door and varied window displays",
+          "caption": "HEMA Kinkerstraat: before and after",
+          "guard": {
+            "panels": 2,
+            "gutter": 6,
+            "pair": [
+              0,
+              1
+            ],
+            "target": [
+              0,
+              0.33,
+              1,
+              0.18
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
       "title": "Casinos and arcades get their own shop front",
       "text": "Gambling halls like Flash Casino on the Reguliersbreestraat drew as a plain bar. They now have a dark front with a gold name, a lit row of slot machines and red stools inside. The same pass gave 71 other shops with only a generic front their real trade from their names, among them daycares, banks, car rentals, physiotherapists and shoe repairers.",
       "where": [

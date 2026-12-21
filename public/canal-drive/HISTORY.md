@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Bays go to the shop that reaches them; one sign per shop (2026-12-21)
+
+- **Cause of "phone phone phone" (David 2026-12-21, Kinkerstraat 227-263):** `retailBays/mesh.ts bayFronts` drew per-unit pieces only when two or more units reached a bay; a bay with one unit, or none, took the pand's own business. That pand (one BAG pand, 29 model bays, 9 shop units) has 7 units, and its own row (GSM West) has a fixed-word look, so 19 bays lettered PHONE: the "quiet" window bays dropped the word, and the template's own word took its place. Citywide 36 pands had it: 43 bays with no known tenant and 79 bays showing the pand's business over another shop's unit (Lansuplant over Norah, Etos, Vomar...).
+- **Fix (`?bayTenants=0` off):** on a pand with units every bay draws the units that reach it, stretched to meet each other and the bay ends; a bay no unit reaches is the vacant front; a bay under 1.8 m (no unit can reach it) beside a shop's bay is that shop's side window. The own row is also the unit with no word (its word came later from `names`). Each business letters one bay (its point's nearest, or a unit's longest piece); its other bays are windows with no lettering (`span.word` null) and no door (`windowOnly`), and `bayAt` varies the room's display under one theme. HEMA's room recipe gained three department displays (clothing, stationery, home textiles) beside the bakery window.
+- **Kinkerstraat 227** (corner, 126 m² BAG shop) has no tenant in OSM or Foursquare and is listed to let on funda in business, so it draws vacant.
+- **Brick behind Bakkerij Mensink's glass:** the pand is in two models (kinkerstraat-49-63 and chunk-face-bilder-133467-159649); the face model's plain side wall stands 0.05-0.16 m behind the hand-built model's bays and hid their 3D room. `scripts/retail-bays/build.ts` now measures that (`RetailBay.clearM`, against block-face footprints of the same pand; 4 bays on 2 pands), and such a bay skips the 3D room so the pane shows the shop.
+
 ## Casino fronts and generic shops routed by name (2026-12-21)
 
 - **Casino template (`retailIndependents.ts`, `shopTrades.ts`, `shopProps/archetypes/`):** gambling halls and arcades (amenity casino/gambling, leisure adult_gaming_centre/amusement_arcade, or a CASINO/GOKHAL/SPEELHAL name) draw a dark front with a lit gold name and a room of slot cabinets; before, Flash Casino and Casino City drew the brown-bar look.
