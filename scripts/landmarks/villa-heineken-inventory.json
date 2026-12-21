@@ -1,0 +1,318 @@
+{
+ "schemaVersion": 1,
+ "id": "villa-heineken",
+ "pand": "0363100012168122",
+ "brief": "scripts/landmarks/villa-heineken-brief.md",
+ "signature": [
+  "sw-corner-oriel-turret",
+  "south-stepped-gable-risalit",
+  "west-entrance-canopy-and-venetian-arch",
+  "villa-chalet-dormers-and-corbel-table",
+  "hq-rooftop-heineken-star-sign-and-canopy",
+  "south-hq-white-hooded-window-grid"
+ ],
+ "walls": [
+  {
+   "tag": "w01-186",
+   "bearing": 186,
+   "lengthM": 48.6,
+   "centre": [4.893519, 52.358439],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00810",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "hq-rooftop-heineken-star-sign-and-canopy",
+     "kind": "sign",
+     "where": "above the south HQ wing roof: cantilevered pale mint-white canopy with 3D red five-pointed star and green HEINEKEN lettering along its front edge",
+     "approxSizeM": [28.0, 2.5],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002956_pano_0005_000073",
+     "how": "enBox() cantilevered mint-white canopy, star5() 3D red star, letters() green HEINEKEN 3D block lettering (approximate font match)"
+    },
+    {
+     "id": "south-hq-white-hooded-window-grid",
+     "kind": "window-shape",
+     "where": "right 35.4 m of south HQ wing: 19+1 tall recessed white-framed windows per storey with projecting cream-white lintel hoods over a recessed white-columned ground floor with stone dwarf wall and iron railing",
+     "approxSizeM": [35.4, 15.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_07-34-51_00810",
+     "how": "holedWall() cut openings with white frames and projecting white hoods, recessed ground colonnade with piers and ironFence()"
+    },
+    {
+     "id": "south-bronze-bay-link",
+     "kind": "window-shape",
+     "where": "left 13.2 m link between Villa Heineken and main HQ: 1 transition bay plus 8 bronze-framed window bays with horizontal drip ledges over 4 bluestone-framed ground openings",
+     "approxSizeM": [13.2, 15.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_07-34-51_00810",
+     "how": "holedWall() bronze-framed openings and stone drip ledges over bluestone ground bays"
+    }
+   ]
+  },
+  {
+   "tag": "w02-277",
+   "bearing": 277,
+   "lengthM": 38.3,
+   "centre": [4.8929525, 52.35871],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00795",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "west-entrance-canopy-and-venetian-arch",
+     "kind": "canopy",
+     "where": "south part of west front (Tweede Weteringplantsoen 21): rusticated bluestone entrance piers, recessed double oak door, wrought-iron and glass canopy, grand round-arched Venetian window and half-timbered chalet attic",
+     "approxSizeM": [5.0, 15.6],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002994_pano_0000_000088",
+     "how": "holedWall() recessed oak door, rusticated bluestone piers, canopyGlass and dark iron canopy, archBand() Venetian window, half-timbered chalet attic"
+    },
+    {
+     "id": "west-hq-banded-facade",
+     "kind": "window-shape",
+     "where": "north 27.9 m of west front along Nicolaas Witsenkade: 4-storey dark brown brick with continuous white horizontal bands, grouped white-framed windows, bluestone plinth and rooftop canopy above",
+     "approxSizeM": [27.9, 16.8],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_07-34-51_00795",
+     "how": "holedWall() grouped white-framed windows, continuous white floor bands, bluestone ground plinth and cantilevered rooftop canopy"
+    }
+   ]
+  },
+  {
+   "tag": "w03-6",
+   "bearing": 6,
+   "lengthM": 32.4,
+   "centre": [4.8932195, 52.3588665],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00899",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "north-glass-block-stairwell",
+     "kind": "window-shape",
+     "where": "east end of north front (Den Texstraat): light grey stone stairwell tower with tall vertical recessed glass-block window and iron gate",
+     "approxSizeM": [2.3, 14.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_07-34-51_00899",
+     "how": "holedWall() vertical glass-block grid in concrete surround over dark iron gate"
+    },
+    {
+     "id": "north-hq-stepped-facade",
+     "kind": "window-shape",
+     "where": "north front along Den Texstraat: stepped 3-storey east section and 4-storey west section with continuous white horizontal bands and grouped white-framed windows",
+     "approxSizeM": [30.1, 16.2],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_07-34-51_00899",
+     "how": "holedWall() 10+3 and 3-bay window groups with continuous white bands and bluestone ground plinth"
+    }
+   ]
+  },
+  {
+   "tag": "w04-6",
+   "bearing": 6,
+   "lengthM": 29.6,
+   "centre": [4.8936335, 52.3585745],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "courtyard-south-wing-north-face",
+     "kind": "window-shape",
+     "where": "inner courtyard north face of south HQ wing (inferred from street HQ elevations)",
+     "approxSizeM": [29.6, 15.5],
+     "plan": "modelled",
+     "seenIn": "inferred",
+     "how": "addCourtyardFace() with holedWall() white-framed windows and continuous white bands"
+    }
+   ]
+  },
+  {
+   "tag": "w05-186",
+   "bearing": 186,
+   "lengthM": 16.7,
+   "centre": [4.893315, 52.358734],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "courtyard-north-wing-south-face",
+     "kind": "window-shape",
+     "where": "inner courtyard south face of north HQ wing (inferred from street HQ elevations)",
+     "approxSizeM": [16.7, 16.2],
+     "plan": "modelled",
+     "seenIn": "inferred",
+     "how": "addCourtyardFace() with holedWall() white-framed windows and continuous white bands"
+    }
+   ]
+  },
+  {
+   "tag": "w06-96",
+   "bearing": 96,
+   "lengthM": 14,
+   "centre": [4.8931835, 52.3586785],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002937_pano_0006_000042",
+   "capturedAt": "2023-01-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "courtyard-west-wing-east-face",
+     "kind": "window-shape",
+     "where": "inner courtyard east face of west HQ wing",
+     "approxSizeM": [14.0, 16.8],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002937_pano_0006_000042",
+     "how": "addCourtyardFace() with holedWall() white-framed windows and continuous white bands"
+    }
+   ]
+  },
+  {
+   "tag": "w07-6",
+   "bearing": 6,
+   "lengthM": 9.2,
+   "centre": [4.893348, 52.358575],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "courtyard-link-north-face",
+     "kind": "window-shape",
+     "where": "inner courtyard north face of link wing (inferred)",
+     "approxSizeM": [9.2, 15.5],
+     "plan": "modelled",
+     "seenIn": "inferred",
+     "how": "addCourtyardFace() with holedWall() white-framed windows and continuous white bands"
+    }
+   ]
+  },
+  {
+   "tag": "w08-6",
+   "bearing": 6,
+   "lengthM": 6.2,
+   "centre": [4.893237, 52.3585925],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00793",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "courtyard-villa-rear-face",
+     "kind": "window-shape",
+     "where": "rear courtyard face behind Villa Heineken",
+     "approxSizeM": [6.2, 15.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_07-34-51_00793",
+     "how": "addCourtyardFace() with holedWall() white-framed windows and white bands"
+    }
+   ]
+  },
+  {
+   "tag": "w09-186",
+   "bearing": 186,
+   "lengthM": 5.8,
+   "centre": [4.8929865, 52.3584835],
+   "evidence": "photo",
+   "panoId": "b_20241204_1003_Track07_Sphere_00049",
+   "capturedAt": "2024-12-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "sw-corner-oriel-turret",
+     "kind": "tower",
+     "where": "southwest corner of Villa Heineken: cantilevered octagonal corner oriel turret on stepped sandstone corbel and twin fluted columns, with windows and steep octagonal slate spire and finial",
+     "approxSizeM": [2.8, 12.6],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002994_pano_0000_000085",
+     "how": "buildCornerTurret() octagonal corbel, twin columns, speklagen, framed windows, steep slate spire and iron finial"
+    },
+    {
+     "id": "south-stepped-gable-risalit",
+     "kind": "other",
+     "where": "centre of Villa Heineken south front: projecting 4.0 m risalit with rusticated souterrain, grand arched tripartite bel-etage window, tripartite upper window and stepped neo-Renaissance gable with sandstone coping",
+     "approxSizeM": [4.0, 16.5],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002994_pano_0000_000081",
+     "how": "holedWall() tripartite windows, archBand() surround, poly() stepped gable with sandstone step copings and pitched slate saddle roof"
+    },
+    {
+     "id": "villa-chalet-dormers-and-corbel-table",
+     "kind": "other",
+     "where": "Villa Heineken south-west bay: red brick with cream sandstone speklagen, corbel table (boogfries), projecting cornice, arched upper windows with ochre tympanums, pointed chalet dormer and wrought-iron fence",
+     "approxSizeM": [5.8, 15.5],
+     "plan": "modelled",
+     "seenIn": "b_20241204_1003_Track07_Sphere_00049",
+     "how": "holedWall() openings, villaSpeklagen(), villaCornice(), chaletDormer(), ironFence()"
+    }
+   ]
+  },
+  {
+   "tag": "w10-276",
+   "bearing": 276,
+   "lengthM": 5.8,
+   "centre": [4.892947997, 52.358512],
+   "evidence": "photo",
+   "panoId": "b_20241204_1003_Track07_Sphere_00045",
+   "capturedAt": "2024-12-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "west-villa-tile-panels-and-dormer",
+     "kind": "relief",
+     "where": "west facade of Villa Heineken south of entrance: bluestone souterrain, segmental-arched bel-etage window, twin blind round-arched polychrome tile panels on upper floor, corbel table and chalet dormer",
+     "approxSizeM": [5.8, 15.5],
+     "plan": "modelled",
+     "seenIn": "b_20241204_1003_Track07_Sphere_00045",
+     "how": "holedWall() recessed blind ochre tile panels with archBand() hoods, chaletDormer() and ironFence()"
+    }
+   ]
+  },
+  {
+   "tag": "w11-186",
+   "bearing": 186,
+   "lengthM": 5.4,
+   "centre": [4.8931265, 52.3584755],
+   "evidence": "photo",
+   "panoId": "b_20241204_1003_Track07_Sphere_00051",
+   "capturedAt": "2024-12-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "south-east-villa-bays-and-twin-dormers",
+     "kind": "other",
+     "where": "east section of Villa Heineken south front: 3 bluestone souterrain windows behind iron fence, 2 segmental-arched bel-etage windows, 3 arched upper windows with tympanums, corbel table and twin chalet dormers",
+     "approxSizeM": [5.4, 15.5],
+     "plan": "modelled",
+     "seenIn": "b_20241204_1003_Track07_Sphere_00051",
+     "how": "holedWall() openings, archBand() hoods, twin chaletDormer() with finials, ironFence()"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas (2023-2025)",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BAG WFS (pand 0363100012168122)",
+   "url": "https://service.pdok.nl/lv/bag/wfs/v2_0",
+   "licence": "CC0"
+  },
+  {
+   "name": "3DBAG LoD2.2 (NL.IMBAG.Pand.0363100012168122)",
+   "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012168122",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

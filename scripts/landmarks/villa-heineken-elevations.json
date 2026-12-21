@@ -1,0 +1,76 @@
+{
+ "id": "villa-heineken",
+ "countedBy": "Antigravity (Gemini) from Gemeente Amsterdam rectified panorama crops and 2023 pre-scaffolding panoramas (CC BY 4.0).",
+ "facades": [
+  {
+   "name": "South HQ bronze-bay link (Tweede Weteringplantsoen)",
+   "bearing": 186,
+   "photo": "artifacts/landmark-briefs/villa-heineken/w01-186.jpg",
+   "alongM": [18.5, 30.09],
+   "heightM": [3.55, 15.5],
+   "rows": [8, 8, 8],
+   "symmetric": false,
+   "note": "w01-186 (recording_2025-07-14_07-34-51_00810): 8 bronze-framed bays on floors 1-3 between Villa Heineken and main HQ."
+  },
+  {
+   "name": "South HQ main wing (Tweede Weteringplantsoen)",
+   "bearing": 186,
+   "photo": "artifacts/landmark-briefs/villa-heineken/w01-186.jpg",
+   "alongM": [30.09, 65.48],
+   "heightM": [3.55, 15.5],
+   "rows": [20, 20, 20],
+   "symmetric": false,
+   "note": "w01-186 (recording_2025-07-14_07-34-51_00810) and sunlit TMX7316010203-002956_pano_0005_000073 (2023-02-06): right 35.4 m main HQ (19+1 white-hooded bays on floors 1-3 above the recessed ground colonnade)."
+  },
+  {
+   "name": "Villa Heineken south-east bay",
+   "bearing": 186,
+   "photo": "artifacts/landmark-briefs/villa-heineken/w11-186.alt.jpg",
+   "alongM": [9.78, 15.19],
+   "heightM": [0, 12.1],
+   "rows": [3, 2, 3],
+   "symmetric": false,
+   "note": "w11-186.alt (2024-12-04): 3 souterrain windows, 2 wide bel-etage windows, 3 arched upper windows, plus 2 chalet dormers above."
+  },
+  {
+   "name": "West HQ wing (Nicolaas Witsenkade)",
+   "bearing": 277,
+   "photo": "artifacts/landmark-briefs/villa-heineken/w02-277.jpg",
+   "alongM": [0, 27.94],
+   "heightM": [3.55, 16.8],
+   "rows": [14, 14, 14],
+   "symmetric": false,
+   "note": "w02-277 (recording_2025-07-14_07-34-51_00795): upper 3 storeys with 14 grouped windows (2 + 11 + 1) between continuous white horizontal bands above the bluestone ground plinth."
+  },
+  {
+   "name": "North HQ wing west main 10-bay group (Den Texstraat)",
+   "bearing": 6,
+   "photo": "artifacts/landmark-briefs/villa-heineken/w03-6.jpg",
+   "alongM": [8.03, 25.2],
+   "heightM": [3.55, 16.2],
+   "rows": [10, 10, 10],
+   "symmetric": false,
+   "note": "w03-6 (recording_2025-07-14_07-34-51_00899): main 10-bay upper brick window group on floors 1-3."
+  },
+  {
+   "name": "North HQ wing west corner 3-bay group (Den Texstraat)",
+   "bearing": 6,
+   "photo": "artifacts/landmark-briefs/villa-heineken/w03-6.jpg",
+   "alongM": [26.2, 32.45],
+   "heightM": [3.55, 16.2],
+   "rows": [3, 3, 3],
+   "symmetric": false,
+   "note": "w03-6 (recording_2025-07-14_07-34-51_00899): NW corner 3-bay upper brick window group on floors 1-3."
+  },
+  {
+   "name": "North HQ wing east 3-storey section (Den Texstraat)",
+   "bearing": 6,
+   "photo": "artifacts/landmark-briefs/villa-heineken/w03-6.jpg",
+   "alongM": [2.33, 8.03],
+   "heightM": [0, 12.2],
+   "rows": [1, 3, 3],
+   "symmetric": false,
+   "note": "w03-6 (recording_2025-07-14_07-34-51_00899): east 3-storey section with ground service gate and 3 windows on floors 1-2."
+  }
+ ]
+}
