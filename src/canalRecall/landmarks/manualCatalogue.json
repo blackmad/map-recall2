@@ -1669,10 +1669,28 @@
       "sourceUrl": "https://www.amrathamsterdam.com/en/information/history/the-scheepvaarthuis",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free low-poly architectural reconstruction. Exact OpenStreetMap building polygons retain courtyards and offsets; heights and sculptural details are approximated from building tags and photographs."
+      "modifications": "Original texture-free reconstruction. Outline from OpenStreetMap / BAG, heights from 3DBAG, fronts measured on Gemeente Amsterdam street and canal panoramas (CC BY 4.0); sculpture simplified."
     },
     "spatialSuppression": false,
-    "bagYear": 1916
+    "bagYear": 1916,
+    "materialOverrides": {
+      "brick": "#867769",
+      "greyBrick": "#93847a",
+      "stone": "#a9a99c",
+      "concrete": "#aeb9bd",
+      "slate": "#8a959a",
+      "ochre": "#c08d58",
+      "copper": "#a8703f",
+      "gold": "#d3bb66",
+      "dark": "#454b4e",
+      "white": "#ecebe4",
+      "red": "#9a6b5d",
+      "pink": "#75615a",
+      "bronze": "#c2ae86",
+      "blue": "#3b5fa3",
+      "green": "#3f8f6a",
+      "glass": "#9ab1bd"
+    }
   },
   {
     "id": "rialto",
