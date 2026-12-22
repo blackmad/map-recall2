@@ -28,6 +28,8 @@ export const SET_IN_IDS = new Map<string, Partial<SetInOptions>>([
   ['houseboat-najade', {}], ['houseboat-doris', {}], ['houseboat-angeline', {}], ['houseboat-mondrian-bilderdijk', {}], ['houseboat-martini', {}], ['museum-of-bags-and-purses', {}],
   // Rozengracht 133 (Roothaan house, PESCA) 2026-12-20: set facade and oriel windows into brick reveals
   ['rozengracht-133', {}],
+  // Esso on the Marnixstraat 2026-12-22: the two shop windows on the garage side
+  ['esso-marnixstraat', {}],
 ]);
 /**
  * The reveal style: strips in the wall's own material (2026-12-05). A dark lining cost the same (identical triangles, bytes within

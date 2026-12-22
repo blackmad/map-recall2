@@ -25,6 +25,7 @@
  *
  * Usage: npx tsx scripts/facade-twin/check-facade-registration.ts [--views=5]
  */
+import { fetchPanorama } from '../panoramas/archive/store.ts';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import jpeg from 'jpeg-js';
@@ -65,7 +66,7 @@ async function panorama(view: PanoramaView): Promise<EquirectangularImage | null
   const file = path.join(CACHE, 'panoramas', `${view.panoramaId}.jpg`);
   let bytes: Buffer;
   try { bytes = await readFile(file); } catch {
-    const response = await fetch(view.imageUrl, { headers: { 'User-Agent': 'MapRecallFacadeTwin/1.0' }, signal: AbortSignal.timeout(120_000) });
+    const response = await fetchPanorama(view.imageUrl, { headers: { 'User-Agent': 'MapRecallFacadeTwin/1.0' }, signal: AbortSignal.timeout(120_000) });
     if (!response.ok) return null;
     bytes = Buffer.from(await response.arrayBuffer());
     await (await import('node:fs/promises')).writeFile(file, bytes);
