@@ -131,7 +131,7 @@ export function buildSpaarndammer69Row(_w: number, _d: number, b: BuildingTools)
   const S77 = floors([4.2, 5.9, 3.9], [7.1, 9.2, 6.7], [10.0, 12.0, 9.7]);
   loose(b, STREET, [[[19.71, 2.58], [17.23, -2.55]], [[17.23, -2.55], [14.75, -7.68]], [[14.75, -7.68], [6.70, -24.31]], [[6.70, -24.31], [3.21, -31.51]], [[3.21, -31.51], [-0.06, -38.26]]], [
     left69(BROWN, [1.15, 2.85, 4.55], [0.4, 3.6], 4.3), left69(RED, [1.15, 2.85, 4.6], [2.1, 5.3], 0.2),
-    {k: RED, S: storeys([5.7, 8.6, 11.5], [7.7, 10.5, 13.4]), e: 14.7, slope: roof(14.7, 0.9), foot: 5.3, heads: ['arch', 'arch', 'arch'], bays: at(B, 1.08),
+    {k: MAROON, S: storeys([5.7, 8.6, 11.5], [7.7, 10.5, 13.4]), e: 14.7, slope: roof(14.7, 0.9), foot: 5.3, heads: ['arch', 'arch', 'arch'], bays: at(B, 1.08),
       tops: [{m: 1.4, half: [], line: [[0.1, 17.8], [2.75, 17.8], [2.75, 16.9], [4.3, 14.85]], w: 0.95, at: 1.6, y: [14.4, 15.8], coping: STONE}, {m: 9.2, half: [[2.4, 14.9], [0.75, 16.8], [0.45, 16.8], [0.45, 17.3]], w: 1.5, y: [14.9, 16.4], round: true, coping: STONE, hoist: false}, {m: 17, half: [], line: [[14.1, 14.85], [15.6, 16.9], [15.6, 17.6], [18.4, 17.6]], w: 0.95, at: 17.0, y: [14.4, 15.8], coping: STONE}],
       more: all(course([4.55], PAINT, 0.7, 0.1), p => { for (const [a, z] of ARCHES) archRing(p, {t: (a + z) / 2, w: z - a + 0.1, sill: 0.5, spring: 3.3, crown: 4.15}, 'gold', {th: 0.3}); }, piers([2.2, 6.9, 10.75, 15.75], 0.2, 4.5, 0.4, 0.08, 'gold')),
       g: {paint: [[0, 18.45]], col: STONE, shops: ARCHES.map(([a, z]) => shop(a, z, STONE, 0.5, 3.4, 0.6)), doors: [...doors(0.6, 1, 'dark', 0.95), ...doors(16.7, 1, 'dark', 0.95)]}, doorTop: 3.2},

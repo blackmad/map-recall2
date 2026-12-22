@@ -67,18 +67,21 @@ export function finish(p: Pen, holes: Pt[][], o: Rest) {
     const own = attic.filter(h => h[0][0] > q.l && h[0][0] < q.r);
     gable(p, k, {top: q.line, foot: Math.min(e - 0.8, ...own.flat().map(v => v[1] - 0.15)), holes: own, coping: q.coping ?? STONE, ...(q.hoist ? {hoist: {t: (q.l + q.r) / 2, y: q.hoist}} : {})});
     const y = q.line[1][1], yr = q.line[q.line.length - 2][1];
-    // cheeks and the roof behind, up to the ridge
-    p.quad([q.l, e - 0.2, -2.2], [q.l, e - 0.2, 0], [q.l, y, 0], [q.l, y, -2.2], k.wall); p.quad([q.r, e - 0.2, 0], [q.r, e - 0.2, -2.2], [q.r, yr, -2.2], [q.r, yr, 0], k.wall);
+    // cheeks and the roof behind, up to the ridge; at a street corner the next front closes the end, and a cheek would lie before its windows
+    if (!(e0 && q.l < x0 + 0.12)) p.quad([q.l, e - 0.2, -2.2], [q.l, e - 0.2, 0], [q.l, y, 0], [q.l, y, -2.2], k.wall);
+    if (!(e1 && q.r > W - 0.12)) p.quad([q.r, e - 0.2, 0], [q.r, e - 0.2, -2.2], [q.r, yr, -2.2], [q.r, yr, 0], k.wall);
     const m = q.peak ?? (q.l + q.r) / 2, ridge = Math.max(...q.line.map(v => v[1])) - 0.35;
     if (m > q.l + 0.05) p.quad([q.l, y, -0.3], [m, ridge, -0.3], [m, ridge, -2.2], [q.l, y, -2.2], 'slate');
     if (m < q.r - 0.05) p.quad([m, ridge, -0.3], [q.r, yr, -0.3], [q.r, yr, -2.2], [m, ridge, -2.2], 'slate');
   }
   for (const [t0, t1] of spans) {
     if (o.lip) o.lip(p, t0, t1); else if (o.terra) brickEaves(p, {...k, trim: TRIM, arch: TERRA}, t0, t1, e, 0.5); else eaves(p, t0, t1, e);
-    mansard(p, k, slope, [[Math.max(t0, x0 + e0), Math.min(t1, W - e1)]]);
+    const a = Math.max(t0, x0 + e0), z = Math.min(t1, W - e1);
+    if (z > a) mansard(p, k, slope, [[a, z]]);
   }
-  if (e0) hip(p, k, slope, x0, x0 + e0);
-  if (e1) hip(p, k, slope, W, W - e1);
+  // a gable that runs up to the corner stands before the hip, which would cut through its windows
+  if (e0 && !o.gables?.some(q => q.l < x0 + 0.12)) hip(p, k, slope, x0, x0 + e0);
+  if (e1 && !o.gables?.some(q => q.r > W - 0.12)) hip(p, k, slope, W, W - e1);
   for (const v of o.dormers ?? []) if (o.plainDormers) flatDormer(p, k, v.t, v.w, 2, e + 0.15, e + 1.15); else dormer(p, {...k, trim: TRIM}, slope, {t: v.t, w: v.w, y0: e + 0.2, y1: e + 1.35});
   ground(p, W, {...o.g, open: o.open, wall: k.wall, doors: o.g.doors?.map(d => ({...d, flat: true}))});
   if (o.pipe !== undefined) downpipe(p, k, o.pipe, 0.3, e - 0.4);

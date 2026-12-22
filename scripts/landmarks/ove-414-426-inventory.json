@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "ove-414-426",
+ "pand": "0363100012065282",
+ "brief": "scripts/landmarks/overtoom-builder.ts",
+ "signature": [
+  "painted-advertisement",
+  "street-gables",
+  "long-balconies",
+  "tile-bands",
+  "red-tile-roof"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 159,
+   "lengthM": 39.5,
+   "centre": [
+    4.8639466,
+    52.3600809
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_07-49-05_00176",
+   "capturedAt": "2025-07-31T07:51:25Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "painted-advertisement",
+     "kind": "other",
+     "where": "tall white wall painting with black figures and lettering by the corner",
+     "approxSizeM": [
+      3.2,
+      8.5
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00176",
+     "plan": "simplified",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "pointed gables over long balconies",
+     "approxSizeM": [
+      4.0,
+      2.7
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00176",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "long-balconies",
+     "kind": "other",
+     "where": "long balconies on brackets before triple windows",
+     "approxSizeM": [
+      4.1,
+      1.0
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00176",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "tile-bands",
+     "kind": "other",
+     "where": "dark brick bands between the windows",
+     "approxSizeM": [
+      8.5,
+      0.2
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00176",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "red-tile-roof",
+     "kind": "other",
+     "where": "red tiled roof with flat dormers",
+     "approxSizeM": [
+      30,
+      1.5
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00176",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00176",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

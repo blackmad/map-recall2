@@ -1,0 +1,63 @@
+{
+ "schemaVersion": 1,
+ "id": "ove-496-498",
+ "pand": "0363100012121937",
+ "brief": "scripts/landmarks/overtoom-builder.ts",
+ "signature": [
+  "white-cornices",
+  "paired-front-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 68,
+   "lengthM": 10.0,
+   "centre": [
+    4.8599127,
+    52.3591284
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_07-49-05_00916",
+   "capturedAt": "2025-07-31T08:08:42Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00916",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "paired-front-doors",
+     "kind": "other",
+     "where": "pairs of wooden front doors with a light above",
+     "approxSizeM": [
+      1.6,
+      2.8
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00916",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts doors"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00916",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}
