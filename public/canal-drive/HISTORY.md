@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## The Gideon corner, and sign letters drawn as blocks (2026-12-22)
+
+David on the round-corner picture: "gideon is cutting into the building and not getting the vibe".
+
+- **Wrong pand:** Gideon was pinned to the corner pand (0363100012141954). The city panoramas (2025-09-26) show Gideon in the round tower beside it
+  (0363100012070659), a garage under a red board; the corner is Kapsalon Intermode. `shopNoteFixes.ts` now says so for both.
+- **Model:** the two and the low Domino's front with the round end are one Amsterdam School composition that a generic row cannot say: a drum whose
+  windows follow the curve, white window boxes wrapped round a corner, a one-storey shop with the flats set back. Hence one hand-built model,
+  `scripts/landmarks/jan-van-galenstraat-168-builder.ts`, `curvedWindow` being the new piece (one window over several facets, no jambs between them).
+- **Shopfronts are closed** (glass, no live rooms): a new row in `retail-bays/allow.json` needs David. The safeguard also reads "Amsterdam School" in
+  the model's name as a school and refuses it; whoever adds the row has to settle that with him.
+- **Sign letters as solid blocks:** letters of `sign()` are cut from a font texture. Where a sign's colour also carried a look slot, the city look
+  replaced the material and dropped the texture, so every word was a plain bar. 28 other landmarks had it (Melkweg, Theater Bellevue, Escape, the Old
+  Bell, Van Gogh Museum). `slotForMaterial` now leaves `signLabel` materials alone; no model had to be exported again.
+
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
 30 random streets beside their panoramas (seed 771). Ground and shop faults went to their lanes; these three were fixed.
