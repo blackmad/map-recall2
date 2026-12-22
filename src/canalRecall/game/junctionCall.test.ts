@@ -35,7 +35,7 @@ test('only the very next turn is called, inside its window, onto a street that m
 
 test('steering answers the call', () => {
   const call = { from: 'A', to: 'B' };
-  const judge = (street: string, metresFromCorner: number, reached = false, offFor = 0) => judgeCall({ call, street, metresFromCorner, reached, offFor });
+  const judge = (street: string, metresFromCorner: number, reached = false, offFor = 0, metresFromRoute = 30) => judgeCall({ call, street, metresFromCorner, reached, offFor, metresFromRoute });
   assert.equal(judge('A', 60), 'open');
   assert.equal(judge('C', 60, false, 0.3), 'open', 'a side street flickers past');
   assert.equal(judge('C', 60, false, 1.2), 'wrong', 'turned off too early');
@@ -44,6 +44,9 @@ test('steering answers the call', () => {
   assert.equal(judge('A', 20, true), 'wrong', 'straight past it');
   assert.equal(judge('', 20, true), 'open', 'an unnamed link decides nothing');
   assert.equal(judge('A', 300), 'dropped');
+  // Westeinde to the Weteringschans crosses a piece of the Frederiksplein.
+  assert.equal(judge('C', 30, true, 4, 2), 'open', 'a third name on the route itself');
+  assert.equal(judge('A', 20, true, 0, 2), 'open', 'the route runs on under the old name');
 });
 
 test('a call signs every side street on the way and the line stops at the first', () => {
