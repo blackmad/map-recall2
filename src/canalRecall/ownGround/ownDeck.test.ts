@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GroundSurface, type HeightFn } from './surface.js';
-import { foreignDecks } from './ownDeck.js';
+import { foreignDecks, ownSlabHeight } from './ownDeck.js';
 import { deckLevelHeight } from './roadSurfaces.js';
 import type { DeckProfile } from '../elevation/bridgeDeck.js';
 
@@ -29,4 +29,10 @@ test('a low bridge that ends beside a high one keeps its own level (Korte Prinse
 test('the high bridge\'s own pieces keep its level: on it, and the pavement beside it', () => {
   const { surface, without } = highBridge();
   for (const p of [rect(2, 9, 38, 15), rect(2, 4, 38, 7), rect(10, -2, 14, 14)]) assert.equal(foreignDecks(surface.decks, p.flat, p.tris, without).size, 0);
+});
+
+test('the slab of a low bridge does not climb on to the high one past its end, and follows a bank that rises', () => {
+  const ring: [number, number][] = [[0, 0], [2, 0], [2, 30], [0, 30]], ground = (_x: number, y: number) => (y > 60 ? 3 : 0.3);
+  const h = ownSlabHeight(ring, (x, y) => (y > 31 && y < 40 ? 3.9 : ground(x, y)), ground);
+  assert.deepEqual([h(1, 10), h(1, 35), h(1, 70)], [0.3, 0.3, 3]);
 });

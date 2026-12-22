@@ -3,7 +3,7 @@
 // to the high one: the cycle bridge over the Korte Prinsengracht (OSM 92316879) rose 3.3 m in one triangle to the
 // Haarlemmer Houttuinen above it (feedback 8dcca1ef, 76b10d46, 1ac67000, 9a94f2dd). A bridge's surface has no such jump: a
 // deck that puts one in a polygon lying mostly off it, and whose absence takes the jump away, is another bridge's.
-import type { DeckSurface, HeightFn } from './surface.js';
+import type { DeckSurface, HeightFn, Vec2 } from './surface.js';
 import { GroundSurface } from './surface.js';
 
 export const OWN_DECK = {
@@ -74,4 +74,14 @@ export function foreignDecks(decks: readonly DeckSurface[], flat: readonly numbe
   if (!others.length || !jumps(pts, heightWithout(none))) return none;
   for (const d of others) { const not = new Set([d]); if (!jumps(pts, heightWithout(not))) return not; }
   return none;
+}
+
+/**
+ * The same for the slab under a footprint no deck was measured for: it runs on past the footprint to the bank, and there it
+ * stood up as a wall against the high bridge. Where another deck lifts the riding surface more than a jump over the
+ * footprint's own level (its median), the slab lies on the ground.
+ */
+export function ownSlabHeight(ring: readonly Vec2[], height: HeightFn, ground: HeightFn): HeightFn {
+  const own = ring.map(p => height(p[0], p[1])).sort((a, b) => a - b)[ring.length >> 1];
+  return (x, y) => { const z = height(x, y); if (z <= own + OWN_DECK.jumpM) return z; const g = ground(x, y); return z - g > OWN_DECK.jumpM ? g : z; };
 }

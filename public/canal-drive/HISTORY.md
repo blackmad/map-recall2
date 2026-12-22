@@ -5,11 +5,13 @@
 - **The pale line across bridges** (note 70271a7e, "can we please fix these broken textures city wide?", Lijnbaansgracht) was the quay's coping: the shore line runs on
   under the street at both ends of a bridge, and the coping was drawn on top of the paving there. `quayWallMesh` takes `crossed` (the road survey has street
   on both sides of the shore): the wall ends 15 cm under the street, without a coping. 4,400 places, 32 km of line; in cell -2_0 587 m became 2.
-- **Open wall beside bridges** (Prins Hendrikkade 52.37805,4.90490: sky under the pavement): the wall was left out under a bridge's reach, 1 to 3 m wider than what is
-  drawn of it. `underDrawnDeck` leaves it out only under the drawn deck, and a segment is split at that edge. 110 places over 2 m, 650 m of wall.
+- **Open wall beside and under bridges** (Prins Hendrikkade 52.37805,4.90490: sky under the pavement): the wall was left out under a bridge's reach, 1 to 3 m wider than what is
+  drawn of it. `underDrawnDeck` leaves it out only under the drawn deck, and a segment is split at that edge: 110 places over 2 m, 650 m of wall. Under the deck itself the bank
+  a beam bridge lands on gets its wall too, without a coping (`bankUnderDeck`: the shore lies across the bridge's axis). Arch bridges bring their own abutments, and a shore
+  along the axis is where the extract's water stops at a wide bridge's face (the Torensluis), so those stay open.
 - **A low bridge that climbed on to a high one** (notes 8dcca1ef, 76b10d46, 1ac67000, 9a94f2dd): the survey polygons of the cycle bridge over the Korte Prinsengracht took the
   level of the Haarlemmer Houttuinen from 15 m beside it, 3.3 m up in one triangle. `ownDeck.ts`: a deck that puts a jump in a polygon lying mostly off it, and whose
-  absence takes the jump away, is another bridge's. @@OWN@@
+  absence takes the jump away, is another bridge's. The slab and railing of a footprint without a measured deck follow the same rule. @@OWN@@
 - **Buildings sunk in the street:** `stage-model-bases.ts` skipped 237 models without an outline of their own. It takes the building tiles' outline now, and 16 more models go up
   by 16 to 89 cm (the Bijenkorf, Huis Marseille, the Kattenkabinet, H'ART, the Hugo de Vries laboratory): 84 of 892 in all. 103 stay with over 30 % of their walls more than
   30 cm under the street because one height does not fit (Het Veem, note 707193ab: the street is 1 m higher on one side); those need a change to the model.
