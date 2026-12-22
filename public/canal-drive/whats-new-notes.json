@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Today's shops on De Clercqstraat",
+      "text": "Several shops on De Clercqstraat between Da Costakade and Bilderdijkstraat had moved on. Cheech & Chong's now has its own front at no. 30, since IJscuypje moved to the corner. Stacks Deli has replaced Flowers & Powers, A & Meer sells bikes and vintage at no. 28, and Sunny Bites is at no. 26. The kitchen studio at 36–38 has just left, so its windows are empty.",
+      "where": [
+        4.87145,
+        52.3713
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-clercq-tenants-before.jpg",
+          "alt": "Old shop names on De Clercqstraat",
+          "caption": "De Clercqstraat 24–32 — Before",
+          "guard": {
+            "target": [
+              0.12,
+              0.3,
+              0.83,
+              0.25
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-clercq-tenants-after.jpg",
+          "alt": "The same shops with today's names",
+          "caption": "De Clercqstraat 24–32 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Missing viaducts all over the city are back",
       "text": "All over the city, roads that should cross over a street lay flat across it, and cycle paths climbed over motorways. More than 300 stretches of road bridge now stand at their real height, and you ride under them. The banks beside some of them are still rough. Bridges for bikes and walkers come next.",
       "where": [

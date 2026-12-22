@@ -62,4 +62,20 @@ export const NOTE_FIXES: readonly NoteFix[] = [
     row: { template: 'doner', word: 'UFUK' } },
   { note: 'evertsen-52-66', place: 'Jan Evertsenstraat 58 (Akdeniz Reizen)', pand: P('012134101'), why: 'panoramas 2024-12-06 and 2025-09-26: the board on the canopy reads Akdeniz Reizen; the pand had no row and drew the vacant front',
     row: { template: 'travelAgency', word: 'AKDENIZ REIZEN', at: [4.855841, 52.371146] } },
+  // De Clercqstraat 24-40 (David 2026-12-22 on the clercq-24-40 block: "a bunch of those businesses are gone"). Read from the
+  // 2025-07-03 panoramas and David's December 2026 photo (/mnt/project-files/de-clercqstraat-rows/shops-on-davids-photo.jpg);
+  // Le Smash (34), Stacks Diner (32), Froda's at 40 (FSQ "Froda's - Sourdough Focaccia", 40H, 2026-11-13; Pasta Bros on the
+  // 2025 panorama is gone) and IJscuypje on the Da Costakade corner (FSQ Da Costakade 30HS, 2026-07-13) were already right.
+  { note: 'clercq-24-40', place: 'De Clercqstraat 38 (vacant)', pand: P('012166409'), why: 'David 2026-12-22: Keukenstudio van den Noort & Philip (one fascia over 38 and 36 on the 2025 panorama and his photo) has just moved out; drawn vacant until a new tenant is known',
+    row: { template: 'vacant', word: '' } },
+  { note: 'clercq-24-40', place: 'De Clercqstraat 36 (vacant)', pand: P('012166375'), why: 'the same kitchen studio, moved out (David 2026-12-22); the staleness successor MOAK Pancakes (FSQ, "De Clercqstraat 34") is on no photo',
+    row: { template: 'vacant', word: '' } },
+  { note: 'clercq-24-40', place: 'De Clercqstraat 30 (Coffeeshop Cheech & Chong\'s)', pand: P('012156077'), why: 'panorama 2025-07-03 and David\'s photo 2026-12: red front, Coffeeshop 2e Cheech & Chong\'s (FSQ 30hs, 2025-10-29); David 2026-12-22: IJscuypje moved to the Da Costakade corner',
+    row: { template: 'coffeeshop', word: 'CHEECH CHONG S' } },
+  { note: 'clercq-24-40', place: 'De Clercqstraat 28 (A & Meer)', pand: P('012162674'), why: 'panorama 2025-07-03: black front with green boards, A & Meer, kringloop and rijwielhandel (bikes, clothes, accessories); FSQ Rijwielhandel A & M; David 2026-12-22: the vintage and bike shop',
+    row: { template: 'secondHand', word: 'A MEER' } },
+  { note: 'clercq-24-40', place: 'De Clercqstraat 26 (Sunny Bites)', pand: P('012156993'), why: 'panorama 2025-07-03: white-framed shop window lettered Sunny Bites; the pand had no row',
+    row: { template: 'takeaway', word: 'SUNNY BITES', at: [4.871627, 52.371352] } },
+  { note: 'clercq-24-40', place: 'De Clercqstraat 24 (Stacks Deli)', pand: P('012156758'), why: 'panorama 2025-07-03: brown awning, Stacks DELI on the glass (Overture Stacks Deli, 24H); Flowers & Powers is gone',
+    row: { template: 'deli', word: 'STACKS DELI' } },
 ];

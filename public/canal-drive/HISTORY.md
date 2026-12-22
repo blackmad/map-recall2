@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## De Clercqstraat 24-40: today's tenants (2026-12-22)
+
+David, on the new De Clercqstraat block: "a bunch of those businesses are gone". Read from the 2025-07-03 panoramas, David's
+December 2026 photo and his own list, as note fixes (`clercq-24-40` in `src/canalRecall/shopNoteFixes.ts`): 36-38 vacant (the
+Keukenstudio just moved out), 30 Coffeeshop Cheech & Chong's (IJscuypje moved to the Da Costakade corner), 28 A & Meer,
+26 Sunny Bites (new row), 24 Stacks Deli. 40 stays FRODA S: Froda's focaccia, FSQ 2026-11-13, is newer than the panorama's
+Pasta Bros, the case that taught the date check in the staleness write-back. A note fix now also drops any staleness
+successor on its pand (`shopNoteFixesApply.ts`), so a tenant read at the door can't be swapped back by an older listing.
+
 ## Decks for bridges that lay on the street they cross (2026-12-22)
 
 - **Fault (David: "How do we still have missing viaducts"):** 741 bridge ways, 18.6 km, were drawn lying on the street under them; most are in no crossing record.
