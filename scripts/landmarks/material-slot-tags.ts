@@ -3669,8 +3669,8 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     gold: {slot: 'accent', measured: '#c9a552', why: 'the inscription over the door and the vanes'},
   // Scheepvaarthuis rebuild, 2026-12-22: read off the 2025 panoramas and the 2021 winter-sun boat panoramas.
   scheepvaarthuis: {
-    brick: {slot: 'brick', measured: '#8d7965', why: 'the grey-brown brick of the 1916 block (sunlit a5 crop #78776f with a cyan cast, winter sun #86735c)'},
-    greyBrick: {slot: 'brick', measured: '#998570', why: 'palette name only: the upright-laid brick between the storeys, a shade lighter'},
+    brick: {slot: 'brick', measured: '#867769', why: 'the grey-brown brick of the 1916 block (sunlit a5 crop #78776f with a cyan cast, winter sun #86735c)'},
+    greyBrick: {slot: 'brick', measured: '#93847a', why: 'palette name only: the upright-laid brick between the storeys, a shade lighter'},
     stone: {slot: 'stone', measured: '#a9a99c', why: 'the grey-green carved stone: navigators, heads, corbels, plinth'},
     concrete: {slot: 'paint', measured: '#aeb9bd', why: 'palette name only: the pale zinc of slopes, dormers and stepped fins'},
     slate: {slot: 'slate', measured: '#8a959a', why: 'the scaled lead and slate of the crown and spires, the slate of the wing'},
