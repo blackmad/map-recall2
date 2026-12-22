@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   BIKE_HUD_BAR_NDC_Y, BIKE_HUD_GRIP_END, BIKE_HUD_MAX_GRIP_NDC_X, projectBike, BIKE_HUD_MAX_STEER, BIKE_HUD_REST, bikeHudFromQuery, bikeHudGeometry, bikeHudLayout, bikeHudMoving,
-  enuToBody, stepBikeHudMotion, triangleCount, tube, type V3,
+  BIKE_HUD_BAGS, bagDropM, bikeCargoGeometry, enuToBody, stepBikeHudMotion, triangleCount, tube, type V3,
 } from './bikeHud';
 
 const close = (a: number, b: number, tol: number, msg = '') => assert.ok(Math.abs(a - b) <= tol, `${msg} ${a} vs ${b}`);
@@ -146,4 +146,17 @@ test('tube: one shared ring per path point, so consecutive segments meet with no
   const a = ptsOf(0), b = ptsOf(1);
   const shared = [...a].filter(k => b.has(k));
   assert.equal(shared.length, 6, 'six ring points shared at the bend');
+});
+
+test('the crate of bags: every bag stands inside it, and a dropped bag comes to rest', () => {
+  const { crate, bag } = bikeCargoGeometry();
+  const box = (p: number[]) => [0, 1, 2].map(k => { const v = p.filter((_, i) => i % 3 === k); return [Math.min(...v), Math.max(...v)]; });
+  const outer = box(crate.positions), sack = box(bag.positions);
+  for (const at of BIKE_HUD_BAGS) for (const k of [0, 2]) {
+    assert.ok(at[k] + sack[k][0] >= outer[k][0] && at[k] + sack[k][1] <= outer[k][1], `bag at ${at} sticks out on axis ${k}`);
+  }
+  assert.ok(triangleCount(crate) + BIKE_HUD_BAGS.length * triangleCount(bag) < 3000);
+  assert.ok(bagDropM(0) > 0.5);
+  assert.equal(bagDropM(2), 0);
+  for (let s = 0; s < 1; s += 0.02) assert.ok(bagDropM(s) >= 0);
 });
