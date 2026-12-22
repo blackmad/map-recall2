@@ -321,9 +321,9 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - **Wall exposure**: the pilot faces' and the migrated faces' chunkWallExposureData entries need the strip archive to regenerate.
 ## Room kit: what is left (P1, 2026-12-22) — HISTORY "Room kit"
 
-- Waiting for David's yes on the pilot (`?roomKit=1`: shoes, sports, sweets, cafes; about 670 of 11,471 shops) before other trades are made.
-- Time it on a real graphics card and a real phone before it goes on by default. If triangles hurt, NEAR_M in `roomKit/layer.ts` first.
-- First new trade: a sit-down restaurant (David on Mamas & Tapas: no order sign, no digital menu); `bistro` is the largest kind, 1,927 shops.
+- David said yes to every shop (2026-12-22 13:49 UTC). `node --import tsx scripts/room-kit/coverage.ts` prints how many shops have a kit room and which
+  kinds are left, most common first: 31 % after restaurants and bars. A new kind is a plan in `roomKit/plans.ts` over modules in `roomKit/trades/`.
+- One frame-rate ride on David's Mac and one on a phone before it goes on by default. If triangles hurt, NEAR_M in `roomKit/layer.ts` first.
 - Open bays in block faces and landmark models (`retailBays`) still draw today's rooms: their fronts are built without a room tier.
 - Compress `room-kit/*.bin` on the host (about 45 % smaller), as the models' header rule does.
 

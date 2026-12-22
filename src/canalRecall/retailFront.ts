@@ -812,7 +812,7 @@ const TILED_RISER_TEMPLATES = new Set<string>([
 ]);
 const TILE_RISER_HEXES = ['#1f3e32', '#5c2428', '#d8cfbe', '#223850', '#38463a'] as const;
 
-/** Wall-mounted illuminated menukast (menu display box) beside a restaurant or café entrance: mounts either on an
+/** The menu in its wooden frame, printed paper and not a lit screen (David on Mamas & Tapas, 2026-12-22: "looks like a digital display"), beside a restaurant or café entrance: mounts either on an
  *  adjacent solid wall cheek/pier or snug against the door jamb mullion with a vertical mounting stanchion down to the sill. */
 function drawMenukast(b: Builder, door: { a0: number; a1: number } | null, p0: number, p1: number, base: number, zr: number, head: number, frame: string): void {
   if (!door || b.far) return;
@@ -834,11 +834,12 @@ function drawMenukast(b: Builder, door: { a0: number; a1: number } | null, p0: n
     const mid = (m0 + m1) / 2;
     b.box(mid - 0.024, mid + 0.024, FRONT.contentOutM + 0.01, FRONT.frameOutM - 0.025, zr - 0.04, z0, shadeHex(frame, 0.72));
   }
-  b.box(m0, m1, FRONT.contentOutM + 0.01, FRONT.frameOutM + 0.035, z0, z1, shadeHex(frame, 0.85), false, true);
-  // Warm lit cream menu sheet inside the slim dark/brass bezel
-  b.panel(m0 + 0.032, m1 - 0.032, FRONT.frameOutM + 0.039, z0 + 0.04, z1 - 0.04, '#f4ebd8', true);
-  // Subtle dark header bar on the menu card
-  b.panel(m0 + 0.045, m1 - 0.045, FRONT.frameOutM + 0.043, z1 - 0.11, z1 - 0.068, '#3a322c');
+  b.box(m0, m1, FRONT.contentOutM + 0.01, FRONT.frameOutM + 0.035, z0, z1, '#6b4a31', false, true);
+  // The printed card: paper, a heading, two columns of dishes.
+  b.panel(m0 + 0.032, m1 - 0.032, FRONT.frameOutM + 0.039, z0 + 0.04, z1 - 0.04, '#e9dcc0');
+  const o = FRONT.frameOutM + 0.043, ink = '#8a7a68', mid = (m0 + m1) / 2;
+  b.panel(mid - 0.055, mid + 0.055, o, z1 - 0.092, z1 - 0.074, '#5a4636');
+  for (let z = z1 - 0.135, i = 0; z > z0 + 0.06; z -= 0.034, i++) { b.panel(m0 + 0.05, mid - 0.018 - (i % 3) * 0.012, o, z, z + 0.009, ink); b.panel(mid + 0.014, m1 - 0.05 - ((i + 1) % 3) * 0.012, o, z, z + 0.009, ink); }
 }
 
 /** Slim gooseneck / bracket fascia sconce lights over warm/historic signboards (6 tris per sconce). */

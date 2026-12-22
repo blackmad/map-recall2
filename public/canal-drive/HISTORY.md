@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Room kit: restaurants and bars (2026-12-22)
+
+David on Mamas & Tapas: "sit down restaurants, don't have an order sign, menu looks like a digital display". A restaurant now has laid tables, benches along
+the wall, a back bar and a kitchen hatch, and nowhere to order. Tapas, pizza, Japanese, Asian, Indian and grill rooms share that floor and differ in their
+back wall, lamps and colours (`trades/cuisine.ts`); brown cafes, cocktail and queer bars share a bar (`trades/bar.ts`). What a kind is furnished with moved
+out of `layout.ts` into `plans.ts`, so a kind can use several module files. The menu case by the door (every template that has one, switch or no switch) is a
+paper card in a wooden frame, no longer a lit box.
+
 ## Room kit: shop interiors from shared goods, a pilot behind `?roomKit=1` (2026-12-22)
 
 David asked for shops that look better and load faster. Off by default until David has seen it.

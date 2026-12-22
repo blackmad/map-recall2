@@ -2,12 +2,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 import { layoutRoom, recipeFor } from './layout.js';
-import { MODULES, type Trade } from './modules.js';
+import { MODULES } from './modules.js';
+import { PLANS, type Kind } from './plans.js';
 import { decodePack } from './pack.js';
 import { collectSlots, recordSlot, roomsOfSlots, type RoomSlot } from './slots.js';
 import { kitSlot } from './shopSlot.js';
 
-const TRADES: Trade[] = ['shoes', 'sports', 'candy', 'cafe'];
+const TRADES = [...new Set(MODULES.map(m => m.trade))].filter(t => t !== 'any'), KINDS = Object.keys(PLANS) as Kind[];
 const slot = (o: Partial<RoomSlot> = {}): RoomSlot => ({ id: 'a', key: 'x', trade: 'shoes', seed: 'a', e: { x0: 10, y0: 5, ux: 1, uy: 0, nx: 0, ny: -1 }, c0: 0, c1: 2, r0: 0, r1: 2, z0: 0, z1: 2.6, depth: 4, sill: 0.4, ...o });
 
 test('the shipped packs hold every module at three levels, inside its box', () => {
@@ -20,7 +21,7 @@ test('the shipped packs hold every module at three levels, inside its box', () =
 
 test('a room is filled from modules that exist, inside its walls, the same on every visit', () => {
   const ids = new Set(MODULES.map(m => m.id));
-  for (const trade of TRADES) for (const W of [1.2, 2.4, 5.6, 11]) for (const D of [1.5, 2.4, 4.5]) for (const H of [2.2, 3.4]) {
+  for (const trade of KINDS) for (const W of [1.2, 2.4, 5.6, 11]) for (const D of [1.5, 2.4, 4.5]) for (const H of [2.2, 3.4]) {
     const room = { W, D, H, sill: 0.4, bays: [[-W / 2 + 0.05, W / 2 - 0.05]] as Array<[number, number]> }, items = layoutRoom(trade, room, 7);
     assert.deepEqual(items, layoutRoom(trade, room, 7));
     for (const i of items) { assert.ok(ids.has(i.id), i.id); assert.ok(Math.abs(i.x) <= W / 2 + 1e-6 && i.y >= -1e-6 && i.y <= D, `${i.id} at ${i.x},${i.y} in ${W}x${D}`); assert.ok(i.z <= H); }

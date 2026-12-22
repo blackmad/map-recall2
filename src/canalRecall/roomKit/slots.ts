@@ -3,11 +3,11 @@
  * it records each bay here in place of building the room's triangles, and the slots travel back with the wall's chunk.
  * So a room needs no job of its own: it is there when its wall is (roomKit/layer.ts).
  */
-import type { Trade } from './modules.js';
+import type { Kind } from './plans.js';
 
 export type RoomSlot = {
   /** The pand (its ground lift moves the room), and the shop: its name's key, or its template. */
-  id: string; key: string; trade: Trade; seed: string;
+  id: string; key: string; trade: Kind; seed: string;
   /** Wall frame: a point of the wall line, along it, out of it (chunk metres). */
   e: { x0: number; y0: number; ux: number; uy: number; nx: number; ny: number };
   /** The bay's glass and its share of the room along the wall, floor and window head, depth behind the glass. */
@@ -30,8 +30,11 @@ export const roomKitAll = (): boolean => /[?&]roomKit=all\b/.test((globalThis as
 export const KIT_DEPTH_M = 4.5;
 
 /** Which room archetypes (shopProps/archetypes/theme.ts) the kit furnishes. */
-const TRADE_OF: Readonly<Record<string, Trade>> = { shoes: 'shoes', sports: 'sports', candy: 'candy', coffeeBar: 'cafe', cafe: 'cafe', bagels: 'cafe', starbucks: 'cafe' };
-export const tradeOfArchetype = (arch: string): Trade | null => TRADE_OF[arch] ?? null;
+const TRADE_OF: Readonly<Record<string, Kind>> = { shoes: 'shoes', sports: 'sports', candy: 'candy', coffeeBar: 'cafe', cafe: 'cafe', bagels: 'cafe', starbucks: 'cafe', 
+  bistro: 'restaurant', loetje: 'restaurant', mexican: 'tapas', pizzeria: 'pizzeria', pizzabakkers: 'pizzeria', japanese: 'japanese', asian: 'asian', indian: 'indian', steakhouse: 'grill',
+  brownBar: 'brownBar', cocktailBar: 'cocktailBar', queerBar: 'queerBar',
+};
+export const tradeOfArchetype = (arch: string): Kind | null => TRADE_OF[arch] ?? null;
 
 let sink: RoomSlot[] | null = null;
 /** Collect the slots of one chunk build. */
@@ -43,7 +46,7 @@ export const collecting = (): boolean => sink !== null;
 export function recordSlot(s: RoomSlot): void { sink?.push(s); }
 
 /** One room of a shop: the bays of one front that share a wall line, floor and depth. */
-export type KitRoom = { id: string; key: string; trade: Trade; seed: string; /** The back-left corner's wall point is `at`; x runs along `ax`, y along `ay` (out to the street). */ at: [number, number]; ax: [number, number]; ay: [number, number]; z0: number; W: number; D: number; H: number; sill: number; bays: Array<[number, number]> };
+export type KitRoom = { id: string; key: string; trade: Kind; seed: string; /** The back-left corner's wall point is `at`; x runs along `ax`, y along `ay` (out to the street). */ at: [number, number]; ax: [number, number]; ay: [number, number]; z0: number; W: number; D: number; H: number; sill: number; bays: Array<[number, number]> };
 /** Bays of one shop closer than this along the wall look into one room (a door or a pier between them). */
 export const ROOM_MERGE_GAP_M = 2.2;
 

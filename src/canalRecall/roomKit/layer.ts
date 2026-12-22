@@ -7,7 +7,8 @@
  * its front is in view. Until a trade's file has arrived a room is its bare painted shell, never a hole.
  */
 import { layoutRoom, recipeFor, type Item, type Recipe } from './layout.js';
-import { MODULES, type Trade } from './modules.js';
+import type { Trade } from './common.js';
+import { PLANS } from './plans.js';
 import { decodePack, LIGHT_MAX, UNITS_PER_M, type Pack, type PackModule } from './pack.js';
 import type { KitRoom } from './slots.js';
 
@@ -71,7 +72,7 @@ void main() {
   if (vFace.y > 0.5 && vFace.y < 1.5) {
     if (vPat > 0.5 && vPat < 1.5) { float r = floor(vRoom.x / 0.14); float y = vRoom.y / 1.3 + hash(vec2(r, 3.0)); c *= 0.9 + 0.2 * hash(vec2(r, floor(y))); c *= 1.0 - 0.4 * max(joint(vRoom.x / 0.14 + 0.5, 0.012), joint(y + 0.5, 0.0015)); }
     else if (vPat < 2.5 && vPat > 1.5) { vec2 q = vRoom.xy / 0.6; c *= 0.97 + 0.06 * hash(floor(q)); c *= 1.0 - 0.22 * max(joint(q.x + 0.5, 0.005), joint(q.y + 0.5, 0.005)); }
-    else if (vPat > 2.5) { vec2 q = vRoom.xy / 0.4; float k = mod(floor(q.x) + floor(q.y), 2.0), a = max(fwidth(q.x), fwidth(q.y)); c = mix(c, vec3(0.93, 0.42, 0.5), k * 0.62 * (1.0 - smoothstep(0.5, 1.5, a)) + 0.31 * smoothstep(0.5, 1.5, a)); }
+    else if (vPat > 2.5) { vec2 q = vRoom.xy / 0.4; float k = mod(floor(q.x) + floor(q.y), 2.0), a = max(fwidth(q.x), fwidth(q.y)); c = mix(c, vPat > 3.5 ? c * 0.3 : vec3(0.93, 0.42, 0.5), k * 0.62 * (1.0 - smoothstep(0.5, 1.5, a)) + 0.31 * smoothstep(0.5, 1.5, a)); }
   } else if (vFace.y > 1.5 && vPat > 0.5) c *= 1.0 - 0.16 * joint((vFace.y > 2.5 ? vRoom.y : vRoom.x) / 0.3, 0.012);
   gl_FragColor = vec4(c * vLight * exposure, 1.0);
   #include <tonemapping_fragment>
@@ -91,7 +92,7 @@ void main() {
   #include <colorspace_fragment>
 }`;
 
-const PATTERN = { plain: 0, planks: 1, tiles: 2, checker: 3, panels: 1 } as const;
+const PATTERN = { plain: 0, planks: 1, tiles: 2, checker: 3, board: 4, panels: 1 } as const;
 type Placed = { room: KitRoom; recipe: Recipe; items: Item[]; row: number; z: number; level: number; /** Centre of the glass, for distance and view. */ cx: number; cy: number; r: number };
 type Batch = { mesh: any; row: any; module: PackModule; level: number; used: number };
 
@@ -151,7 +152,7 @@ export class RoomKitLayer {
       let seed = 2166136261; for (const ch of `${room.seed}|${room.key}`) seed = Math.imul(seed ^ ch.charCodeAt(0), 16777619);
       seed >>>= 0;
       const recipe = recipeFor(room.trade, room.key, seed);
-      this.want(room.trade); this.want('any');
+      for (const p of PLANS[room.trade].packs) this.want(p); this.want('any');
       return { room, recipe, items: layoutRoom(room.trade, room, seed), row: this.paletteRow(`${room.trade}|${recipe.palette.join()}`, recipe), z: 0, level: -1, cx: room.at[0] + room.ay[0] * room.D, cy: room.at[1] + room.ay[1] * room.D, r: Math.hypot(room.W / 2, room.H) };
     }));
     this.dirty = true;
@@ -243,5 +244,3 @@ export class RoomKitLayer {
   }
   dispose(): void { for (const b of [this.shell, this.shadow, this.glass, ...this.batches.values()]) { b.mesh.geometry.dispose(); b.mesh.dispose(); } this.material.dispose(); this.palette.dispose(); this.root.removeFromParent(); }
 }
-/** Trades the kit has modules for. */
-export const KIT_TRADES: readonly Trade[] = [...new Set(MODULES.map(m => m.trade))].filter((t): t is Trade => t !== 'any');
