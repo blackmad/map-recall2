@@ -12274,16 +12274,44 @@
   }
  },
  "clercq-111-129": {
-  "sourceHash": "17c75fac52f7a307",
+  "sourceHash": "6e012c7afcc712d1",
   "buildVersion": 3,
-  "bytes": 203520,
-  "triangles": 11947,
+  "bytes": 204240,
+  "triangles": 11991,
   "far": true,
   "lod2": {
-   "sourceHash": "17c75fac52f7a307",
+   "sourceHash": "6e012c7afcc712d1",
    "buildVersion": 6,
-   "bytes": 19188,
-   "triangles": 550,
+   "bytes": 19480,
+   "triangles": 546,
+   "cap": 600
+  }
+ },
+ "clercq-52-66": {
+  "sourceHash": "31979e858683dabe",
+  "buildVersion": 3,
+  "bytes": 144588,
+  "triangles": 7881,
+  "far": true,
+  "lod2": {
+   "sourceHash": "31979e858683dabe",
+   "buildVersion": 6,
+   "bytes": 17864,
+   "triangles": 583,
+   "cap": 600
+  }
+ },
+ "clercq-68-82": {
+  "sourceHash": "b94ba6f24b527de2",
+  "buildVersion": 3,
+  "bytes": 163036,
+  "triangles": 8791,
+  "far": true,
+  "lod2": {
+   "sourceHash": "b94ba6f24b527de2",
+   "buildVersion": 6,
+   "bytes": 18236,
+   "triangles": 539,
    "cap": 600
   }
  }

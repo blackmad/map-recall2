@@ -6,7 +6,7 @@
  */
 import type {BuildingTools} from './cultural-builders';
 import type {P2} from './hand-block-kit';
-import {archedDoor, archedLight, balcony, balconyDoors, bands, blockBody, brickEaves, brickFront, dormer, downpipe, gable, mansard, Pen, railing, rect, sashWindow,
+import {archedDoor, archedLight, balcony, balconyDoors, bands, blockBody, brickEaves, brickFront, dormer, downpipe, flatDoor, gable, mansard, Pen, railing, rect, sashWindow,
   shopBay, springers, zigzag, type Col, type HouseFrame, type Look, type Pt, type Slope} from './amsterdam-1900/pieces';
 import source from './clercq-95-109-footprints.json';
 
@@ -37,18 +37,19 @@ export function doors(p: Pen, holes: Pt[][], t: number, w = 1.12, wide = 1.8, fl
 }
 
 interface Shop {t0: number; t1: number; y0: number; y1: number; col: Col; fascia?: number; blocks?: boolean; tenantPand?: string}
-interface Door {t0: number; t1: number; hood?: boolean; leaf?: Col}
-export interface Ground {paint?: Pt[]; col?: Col; shops?: Shop[]; doors?: Door[]; windows?: {t: number; w: number; sill: number; head: number; arch?: boolean}[]; street?: string; /** openings drawn elsewhere, such as a stair porch */ open?: Pt[][]}
+interface Door {t0: number; t1: number; hood?: boolean; leaf?: Col; /** square-headed, a light over the leaf, no arch */ flat?: boolean}
+export interface Ground {paint?: Pt[]; col?: Col; shops?: Shop[]; doors?: Door[]; windows?: {t: number; w: number; sill: number; head: number; arch?: boolean}[]; street?: string; /** openings drawn elsewhere, such as a stair porch */ open?: Pt[][]; /** the brick, where the house is not in the row's own */ wall?: Col}
 /** The ground storey: brick, painted where the photos show paint, a dark plinth, the shop's opening and the arched house doors. */
 export function ground(p: Pen, W: number, g: Ground, t0 = 0) {
   const holes: Pt[][] = [];
-  for (const d of g.doors ?? []) archedDoor(p, holes, K, {t0: d.t0, t1: d.t1, hood: d.hood, leaf: d.leaf ?? DOOR, tile: TILE, stone: STONE});
+  const wall = g.wall ?? K.wall;
+  for (const d of g.doors ?? []) if (d.flat) flatDoor(p, holes, K, {t0: d.t0, t1: d.t1, leaf: d.leaf ?? DOOR}); else archedDoor(p, holes, K, {t0: d.t0, t1: d.t1, hood: d.hood, leaf: d.leaf ?? DOOR, tile: TILE, stone: STONE});
   for (const w of g.windows ?? []) { sashWindow(p, holes, K, {...w, rise: w.arch === false ? 0.03 : 0.3, fill: TILE, ring: {th: 0.16}}); if (w.arch !== false) springers(p, {t: w.t, w: w.w, sill: w.sill, spring: w.head + 0.04, crown: w.head + 0.34}, STONE); }
   const doorsAndWindows = [...holes];
   holes.push(...g.open ?? []);
   for (const s of g.shops ?? []) holes.push(rect(s.t0, s.t1, s.y0, s.y1));
-  p.face(rect(t0, W, 0, FOOT), holes, 0, K.wall);
-  for (const h of doorsAndWindows) cheeks(p, h);
+  p.face(rect(t0, W, 0, FOOT), holes, 0, wall);
+  for (const h of doorsAndWindows) cheeks(p, h, wall);
   for (const [a, z] of g.paint ?? []) p.face(rect(a, z, 0, 3.62), clip(holes, a, z, 3.62), 0.012, g.col ?? PAINT);
   plinth(p, t0, W, holes);
   for (const s of g.shops ?? []) {
@@ -63,7 +64,7 @@ export function ground(p: Pen, W: number, g: Ground, t0 = 0) {
 export const clip = (holes: Pt[][], a: number, z: number, top: number) => holes.filter(h => h.some(q => q[0] > a && q[0] < z)).map(h => h.map(([t, y]) => [Math.max(a + 0.001, Math.min(z - 0.001, t)), Math.max(0.001, Math.min(top - 0.001, y))] as Pt));
 /** The dark foot of the wall, broken at the doors only. */
 export const plinth = (p: Pen, t0: number, t1: number, holes: Pt[][]) => bands(p, 'concrete', [0], t0, t1, holes.filter(h => Math.min(...h.map(q => q[1])) < 0.4), 0.58, 0.04);
-export const cheeks = (p: Pen, ring: Pt[]) => ring.forEach((q, i) => { const r = ring[(i + 1) % ring.length]; p.quad([q[0], q[1], 0], [q[0], q[1], -0.24], [r[0], r[1], -0.24], [r[0], r[1], 0], K.wall); });
+export const cheeks = (p: Pen, ring: Pt[], wall: Col = K.wall) => ring.forEach((q, i) => { const r = ring[(i + 1) % ring.length]; p.quad([q[0], q[1], 0], [q[0], q[1], -0.24], [r[0], r[1], -0.24], [r[0], r[1], 0], wall); });
 
 /** The common house: a window, balcony doors, a window; a white dormer or a narrow brick gable over the doors. */
 function plain(b: BuildingTools, f: HouseFrame, o: {c: [number, number, number]; top: 'dormer' | 'gable'; g: Ground; pipe?: 'left' | 'right'}) {

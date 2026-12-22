@@ -125,7 +125,7 @@ function pointed(b: BuildingTools, f: HouseFrame) {
   p.quad([l, 15.45, 0], [m, 16.45, 0], [m, 16.45, -2.2], [l, 15.45, -2.2], 'slate'); p.quad([m, 16.45, 0], [z, 15.45, 0], [z, 15.45, -2.2], [m, 16.45, -2.2], 'slate');
   for (const [t0, t1] of [[0, l], [z, W]] as Pt[]) { eaves(p, t0, t1, E); mansard(p, k, ROOF, [[t0, t1]]); }
   loft(p, k, 5.0, 0.95);
-  ground(p, W, {col: GREY, paint: [[0.1, W - 0.1]], shops: [{t0: 0.65, t1: 3.95, y0: 0.75, y1: 2.6, col: 'red', fascia: 1.0}], doors: [{t0: 4.4, t1: 5.95, leaf: 'red'}]});
+  ground(p, W, {col: GREY, paint: [[0.1, W - 0.1]], shops: [{t0: 0.65, t1: 3.95, y0: 0.75, y1: 2.6, col: 'red', fascia: 1.0}], doors: [{t0: 4.45, t1: 5.1, leaf: 'red', flat: true}, {t0: 5.2, t1: 6.0, leaf: 'red', flat: true}], wall: k.wall});
   downpipe(p, k, W - 0.08, 0.3, E - 0.4);
   body(b, f, k, 13);
 }
@@ -138,7 +138,7 @@ export function buildClercq111Row(_w: number, _d: number, b: BuildingTools) {
     const p = new Pen(b, {a: corner, b: R[0][3]}), W = length(p.f), holes: Pt[][] = [];
     pairs(p, holes, k, 1.88, 3.07, {from: 1, arches: true}); windows(p, holes, k, 5.9);
     brickFront(p, k, rect(0, W, FOOT, E), holes); eaves(p, 0, W, E); mansard(p, k, ROOF, [[ROOF.lean, W]]); hip(p, k, ROOF, 0, ROOF.lean); loft(p, k, 4.87);
-    ground(p, W, {paint: [[0, 5.6]], col: WOOD, shops: [{t0: 2.05, t1: 5.4, y0: 0.55, y1: 2.75, col: WOOD, fascia: 1.2}], doors: [{t0: 0.6, t1: 1.4, leaf: WOOD}, {t0: 5.98, t1: 6.8, leaf: WOOD}]});
+    ground(p, W, {paint: [[0, 5.6]], col: WOOD, shops: [{t0: 2.05, t1: 5.4, y0: 0.55, y1: 2.75, col: WOOD, fascia: 1.2}], doors: [{t0: 0.6, t1: 1.4, leaf: WOOD}, {t0: 5.98, t1: 6.8, leaf: WOOD}], wall: k.wall});
     downpipe(p, k, W - 0.08, 0.3, E - 0.4);
     const s = new Pen(b, {a: back, b: corner}), L = length(s.f), v: Pt[][] = [];
     windows(s, v, k, 1.87); pairs(s, v, k, 5.06, 6.14, {from: 1, arches: true}); windows(s, v, k, 9.2);
@@ -154,13 +154,13 @@ export function buildClercq111Row(_w: number, _d: number, b: BuildingTools) {
     pairs(p, holes, k, 1.56, 2.74, {from: 0, arches: true}); twins(p, holes, k, 5.2, 6.32);
     sheet(p, k, W, holes, 'bronze', {t: 2.14, h: 1.82, side: 16.1, crown: 16.75, lights: [{t: 1.58, w: 0.92}, {t: 2.72, w: 0.92}]});
     loft(p, k, 5.75);
-    ground(p, W, {col: GREY, paint: [[0.45, 5.2]], shops: [{t0: 0.7, t1: 4.95, y0: 0.5, y1: 2.55, col: GREY, fascia: 1.0}], doors: [{t0: 5.42, t1: 6.28}, {t0: 6.42, t1: 7.24}]});
+    ground(p, W, {col: GREY, paint: [[0.45, 5.2]], shops: [{t0: 0.7, t1: 4.95, y0: 0.5, y1: 2.55, col: GREY, fascia: 1.0}], doors: [{t0: 5.42, t1: 6.28, flat: true}, {t0: 6.42, t1: 7.24, flat: true}], wall: k.wall});
     downpipe(p, k, W - 0.08, 0.3, E - 0.4);
     body(b, p.f, k, 11.5);
   }
   const w = (i: number) => length(f(i));
   curved(b, f(2), {c: [1.4, 3.1, 4.8], roof: 'bronze', porch: {at: 'right', t: w(2), w: 1.25}, g: {shops: [{t0: 0.8, t1: 5.15, y0: 0.55, y1: 3.05, col: PAINT, fascia: 0.5}]}});
-  paired(b, f(3), {win: 1.93, l: 4.05, r: 5.2, porch: {at: 'left', t: 0, w: 1.25}, pipe: w(3) - 0.08, g: {paint: [[1.3, 5.95]], shops: [{t0: 2.6, t1: 5.75, y0: 0.6, y1: 2.65, col: PAINT, fascia: 0.7}], doors: [{t0: 1.5, t1: 2.3, leaf: PAINT}]}});
+  paired(b, f(3), {win: 1.93, l: 4.05, r: 5.2, porch: {at: 'left', t: 0, w: 1.25}, pipe: w(3) - 0.08, g: {paint: [[1.3, 5.95]], shops: [{t0: 2.6, t1: 5.75, y0: 0.6, y1: 2.65, col: PAINT, fascia: 0.7}], doors: [{t0: 1.5, t1: 2.3, leaf: PAINT, flat: true}]}});
   curved(b, f(4), {c: [1.35, 3.1, 4.7], roof: 'slate', porch: {at: 'right', t: w(4), w: 1.25}, loft: 1.4, g: {shops: [{t0: 0.8, t1: 5.1, y0: 0.7, y1: 3.1, col: GREY, fascia: 0.45}]}});
   paired(b, f(5), {win: 1.92, l: 4.05, r: 5.25, porch: {at: 'left', t: 0, w: 1.25}, pipe: w(5) - 0.08, g: {shops: [{t0: 1.35, t1: 6.05, y0: 0.6, y1: 3.0, col: PAINT, fascia: 0.45}]}});
   curved(b, f(6), {c: [1.29, 3.02, 4.62], roof: 'slate', porch: {at: 'middle', t: 5.68, w: 0.9}, loft: 1.2, pipe: 0.1, g: {shops: [{t0: 0.72, t1: 4.72, y0: 0.6, y1: 3.05, col: PAINT, fascia: 0.45}]}});
@@ -182,7 +182,7 @@ export function buildClercq111Row(_w: number, _d: number, b: BuildingTools) {
     const A = front(0), B = front(1), C = front(2), D = front(3), F = front(4);
     windows(A.p, A.holes, L, 1.6, 1.05, S, false); windows(A.p, A.holes, L, 3.3, 1.05, S, false); windows(A.p, A.holes, L, 5.1, 1.05, S, false);
     flatTop(A.p, 0.3, 4.2, 16.6, {t: 2.25, w: 2.0}, A.W, A.holes);
-    ground(A.p, A.W, {windows: [1.55, 3.25].map(t => ({t, w: 1.05, sill: 0.95, head: 3.2, arch: false})), doors: [{t0: 4.9, t1: 5.75}]}); downpipe(A.p, L, A.W - 0.1, 0.3, E - 0.4);
+    ground(A.p, A.W, {windows: [1.55, 3.25].map(t => ({t, w: 1.05, sill: 0.95, head: 3.2, arch: false})), doors: [{t0: 4.9, t1: 5.75, flat: true}]}); downpipe(A.p, L, A.W - 0.1, 0.3, E - 0.4);
     for (const s of S) { tripleDoors(B.p, B.holes, L, {t: 2.28, w: 2.25, foot: s.floor + 0.05, head: s.head}); balcony(B.p, L, {t: 2.28, w: 3.05, top: s.floor, corbel: 'bracket'}); }
     ground(B.p, B.W, {shops: [{t0: 1.3, t1: 3.75, y0: 0.6, y1: 2.85, col: 'green', fascia: 0.15}]}); awning(B.p, B.W);
     archRing(C.p, {t: 1.95, w: 2.0, sill: 4.4, spring: 11.6, crown: 12.5}, L.arch, {th: 0.24}); C.p.box(0.85, 0.95, 4.4, 11.6, 0, 0.04, L.arch); C.p.box(2.95, 3.05, 4.4, 11.6, 0, 0.04, L.arch);
