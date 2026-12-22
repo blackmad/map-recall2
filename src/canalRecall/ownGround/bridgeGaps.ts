@@ -391,7 +391,7 @@ export function holeCrossStations(p: Pick<DeckProfile, 'x' | 'y' | 's'>, crosser
   }
   return out;
 }
-export function holeCarry(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | 'edges' | 'deck' | 'under' | 'water' | 'registered'>, groundRoad: (x: number, y: number) => boolean, crossers: readonly (readonly (readonly [number, number])[])[] = []): HoleCarry | undefined {
+export function holeCarry(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | 'edges' | 'deck' | 'under' | 'water'>, groundRoad: (x: number, y: number) => boolean, crossers: readonly (readonly (readonly [number, number])[])[] = [], approaches = false): HoleCarry | undefined {
   if (!p.under?.length) return undefined;
   const n = p.s.length;
   let reach = 0;
@@ -406,8 +406,8 @@ export function holeCarry(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | '
   const crossStations = crossers.length ? holeCrossStations(p, crossers) : [];
   for (const [a, b] of p.under) {
     // A hole range runs from its land end to the water (wayDecks.ts runs: [lo, first] before it, [last, hi] after it).
-    const fromStart = p.water ? Math.abs(b - p.water[0]) < 1 : Math.abs(a - p.deck[0]) < 1, fromEnd = p.water ? !fromStart && Math.abs(a - p.water[1]) < 1 : Math.abs(b - p.deck[1]) < 1;
-    // A range over the whole stretch (a registered deck) has an approach at both ends: each is walked from its own.
+    const fromStart = p.water ? Math.abs(b - p.water[0]) < 1 : Math.abs(a - p.deck[0]) < 1, fromEnd = (approaches || !fromStart) && (p.water ? Math.abs(a - p.water[1]) < 1 : Math.abs(b - p.deck[1]) < 1);
+    // `approaches`: a range over the whole stretch (a registered deck) has an approach at both ends, each walked from its own.
     for (const start of [true, false]) {
       if (!(start ? fromStart : fromEnd)) continue;
       const idx: number[] = [];
@@ -419,10 +419,10 @@ export function holeCarry(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | '
       // A street crossing under the deck in this range: the carry stops HOLE_CARRY_CROSS_M short of it.
       const cross = crossStations.filter(v => v >= a - HOLE_CARRY_CROSS_M && v <= b + HOLE_CARRY_CROSS_M);
       let stop = start ? Math.min(Infinity, ...cross) - HOLE_CARRY_CROSS_M : Math.max(-Infinity, ...cross) + HOLE_CARRY_CROSS_M;
-      // On a registered deck whose road line leaves the ground-level survey before that street, the approach is a piece of
+      // `approaches`: where the road line leaves the ground-level survey before that street, the approach is a piece of
       // its own up to there: stopped short of its end it dived to the street under the deck top (Ringweg-Zuid 7381715: 2 m
       // of bare deck across the carriageway at both abutments).
-      if (p.registered && cross.length) {
+      if (approaches && cross.length) {
         const k = idx.findIndex(i => !groundRoad(p.x[i], p.y[i])), ends = k > 0 ? p.s[idx[k - 1]] : NaN;
         if (start ? ends > stop && ends < Math.min(...cross) : ends < stop && ends > Math.max(...cross)) stop = ends;
       }

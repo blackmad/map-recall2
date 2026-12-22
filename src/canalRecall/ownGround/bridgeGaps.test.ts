@@ -278,17 +278,18 @@ test('holeCarry on a registered deck: the hole range over the whole stretch carr
   // The stretch [6, 34] under a deck from s = 0 to 40; the survey's road is ground-level to x 12 and from x 28 (the viaduct
   // between), a path crosses under at x 16 and another at x 24.
   const n = 81, x = Float64Array.from({ length: n }, (_, i) => i * 0.5), y = new Float64Array(n), s = Float64Array.from(x), halfWidth = new Float64Array(n).fill(4);
-  const p = { x, y, s, halfWidth, deck: [6, 34] as [number, number], water: null, under: [[6, 34]] as [number, number][], registered: 'record' };
+  const p = { x, y, s, halfWidth, deck: [6, 34] as [number, number], water: null, under: [[6, 34]] as [number, number][] };
   const ground = (px: number) => px <= 12 || px >= 28, paths: [number, number][][] = [[[16, -20], [16, 20]], [[24, -20], [24, 20]]];
-  const free = holeCarry(p, ground)!;
+  const free = holeCarry(p, ground, [], true)!;
   assert.ok([...free.lo].every(v => v === 12) && [...free.hi].every(v => v === 28), 'both ends');
   // 5 m short of the path lies inside the approach's own survey: it runs on to that survey's end.
-  const c = holeCarry(p, ground, paths)!;
+  const c = holeCarry(p, ground, paths, true)!;
   assert.ok([...c.lo].every(v => v === 12), `lo ${[...new Set(c.lo)]}`);
   assert.ok([...c.hi].every(v => v === 28), `hi ${[...new Set(c.hi)]}`);
-  // Not on a deck the register does not hold, nor where the survey runs on under the path as one sheet.
-  assert.ok([...holeCarry({ ...p, registered: undefined }, ground, paths)!.lo].every(v => v === 11));
-  assert.ok([...holeCarry(p, () => true, paths)!.lo].every(v => v === 11));
+  // Without `approaches` the far end stays as it was; where the survey runs on under the path as one sheet it stops short of it.
+  const plain = holeCarry(p, ground, paths)!;
+  assert.ok([...plain.lo].every(v => v === 11) && [...plain.hi].every(v => v === Infinity));
+  assert.ok([...holeCarry(p, () => true, paths, true)!.lo].every(v => v === 11));
 });
 
 test('approachSides: the approach is lifted as wide as the deck it runs onto, and drawn no wider than its paving (Ringweg-Zuid 7381715)', () => {
