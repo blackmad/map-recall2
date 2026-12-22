@@ -10,6 +10,7 @@ import {
 } from '../game/preferences.ts';
 import type { RoutePoi } from '../game/routeSelection';
 import type { ArrivalCardModel } from '../game/arrivalCard.ts';
+import type { RideHudModel } from '../game/rideHud.ts';
 
 /** The delivery round's help strip while an order is ridden (game/deliveryRuntime.ts). */
 export interface DeliveryHud {
@@ -67,6 +68,8 @@ export interface OverlayState {
   arrivalCompact: boolean;
   /** The delivery round's help strip, while an order is ridden; null otherwise. */
   delivery: DeliveryHud | null;
+  /** The riding screen's sign and goal card (game/rideHud.ts); null when no ride is on screen. */
+  ride: RideHudModel | null;
 }
 
 /**
@@ -105,6 +108,7 @@ export function createOverlayStore(initial: CanalPreferences) {
     arrival: null,
     arrivalCompact: false,
     delivery: null,
+    ride: null,
   };
   const listeners = new Set<() => void>();
   const emit = (): void => {
@@ -169,6 +173,11 @@ export function createOverlayStore(initial: CanalPreferences) {
     setDelivery(delivery: DeliveryHud | null): void {
       if (state.delivery === delivery) return;
       state = { ...state, delivery };
+      emit();
+    },
+    setRide(ride: RideHudModel | null): void {
+      if (state.ride === ride) return;
+      state = { ...state, ride };
       emit();
     },
     setAccount(account: Partial<AccountState>): void {

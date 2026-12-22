@@ -258,6 +258,9 @@
     "setup.view.headingHint": "Flat map, turns with you",
     "setup.view.chase": "Chase",
     "setup.view.chaseHint": "Low 3D, behind the vehicle",
+    "setup.view.closeHint": "Low 3D, close behind you. V changes the view",
+    "setup.view.saddle": "First person",
+    "setup.view.saddleHint": "3D, from the saddle. V changes the view",
     "setup.view.cockpit": "Cockpit",
     "setup.view.cockpitHint": "Low 3D, over the bumper",
     "setup.route": "Route",
@@ -465,6 +468,9 @@
     "hud.zoom": "Zoom {percent}%",
     "hud.streak": "{streak} streak \xB7 {mult}\xD7",
     "hud.streakCompact": "{streak}\xD7streak",
+    "hud.rideTo": "Ride to",
+    "hud.rideToDue": "Ride to a street you have met",
+    "hud.rideToDueLine": "You will be asked its name when you get there.",
     "hud.toDestination": "to {name}",
     "hud.lap": "LAP {current} / {total}",
     "hud.complete": "{percent}% COMPLETE",
@@ -614,7 +620,7 @@
     "help.nameTitle": "Name it",
     "help.nameBody": "Turn onto a new canal or street and the ride stops to ask its name. Pick it, type it, or choose No idea \u2014 either way the answer is shown, and the right one lights up on the map. Nothing on screen names it before you answer.",
     "help.rememberTitle": "Remember it",
-    "help.rememberBody": "Names you get right come back later, just before you would forget them (spaced review). Knowledge on the setup screen shows what is due. \u201C% new\u201D on the destination card is how much of the route you have not ridden before.",
+    "help.rememberBody": "Names you get right come back later, just before you would forget them (spaced review). Knowledge on the setup screen shows what is due.",
     // --- Mission briefing -----------------------------------------------------
     "mission.destination": "your destination",
     "mission.city": "the city",
@@ -869,10 +875,6 @@
     "postcard.saveError": "Could not save, try again",
     "postcard.save": "Save postcard",
     "feedback.reportProblem": "Report a problem",
-    "ride.hint.keys": "Arrow Keys / WASD - Drive    SPACE - Drift    TAB - Map    -/+ Zoom",
-    "ride.hint.touch": "Left side: Steer    Right side: Gas/Brake    Double-tap: Drift",
-    "ride.introStreets": "Navigate the real street network and name each street after you turn",
-    "ride.introCanals": "Navigate the real canal network and name each waterway after you turn",
     "ride.introTransit": "Ride real tram corridors and name the lines and stops",
     "ride.nextRoute": "Next route",
     "ride.nextStop": "Next stop",
@@ -960,19 +962,6 @@
     "poi.chip.market": "Market",
     "poi.chip.place": "Place",
     "poi.seriesPart": "Part {n} of {m} of {series}.",
-    "ride.rules.title": "HOW TO PLAY",
-    "ride.rules.bike1": "1. Use WASD or the arrow keys to steer the bike",
-    "ride.rules.bike2": "2. Stay on mapped streets; the road guard keeps you on the network",
-    "ride.rules.bike3": "3. After entering a differently named street, name it",
-    "ride.rules.boat1": "1. Use WASD or the arrow keys to steer the boat",
-    "ride.rules.boat2": "2. The boat slows dramatically when it leaves mapped water",
-    "ride.rules.boat3": "3. After entering a differently named waterway, name it",
-    "ride.rules.transit1": "1. Follow the mapped corridor toward the destination",
-    "ride.rules.transit2": "2. Stops and line names are the questions here",
-    "ride.rules.transit3": "3. After entering a differently named line, name it",
-    "ride.rules.labels": "4. Map labels are hidden: navigate from the shape of the city",
-    "ride.rules.map": "5. TAB toggles the overview map; -/+ changes zoom",
-    "ride.rules.prototype": "6. This is an early prototype \u2014 feedback is the point",
     "finish.destination": "your destination",
     "finish.newNames.one": "{count} new name",
     "finish.newNames.other": "{count} new names",
@@ -1079,6 +1068,7 @@
     "delivery.help.inBuurt": "It is in {buurt}.",
     "delivery.help.passerBy": "A passer-by: \u201C{words}\u201D",
     "delivery.help.title": "HELP",
+    "delivery.cornerOf": "corner of {cross}",
     "delivery.deliverTo": "Deliver to",
     "delivery.trend.warmer": "Getting warmer",
     "delivery.trend.colder": "Getting colder",
@@ -1122,6 +1112,9 @@
     "setup.view.headingHint": "Platte kaart, draait met je mee",
     "setup.view.chase": "Volgcam",
     "setup.view.chaseHint": "Laag 3D, achter het voertuig",
+    "setup.view.closeHint": "Laag 3D, vlak achter je. V wisselt het beeld",
+    "setup.view.saddle": "Eerste persoon",
+    "setup.view.saddleHint": "3D, vanuit het zadel. V wisselt het beeld",
     "setup.view.cockpit": "Cockpit",
     "setup.view.cockpitHint": "Laag 3D, over de motorkap",
     "setup.route": "Route",
@@ -1329,6 +1322,9 @@
     "hud.zoom": "Zoom {percent}%",
     "hud.streak": "{streak} op rij \xB7 {mult}\xD7",
     "hud.streakCompact": "{streak}\xD7op rij",
+    "hud.rideTo": "Rijd naar",
+    "hud.rideToDue": "Rijd naar een straat die je al kent",
+    "hud.rideToDueLine": "Je krijgt de naam als vraag zodra je er bent.",
     "hud.toDestination": "naar {name}",
     "hud.lap": "RONDE {current} / {total}",
     "hud.complete": "{percent}% VOLTOOID",
@@ -1478,7 +1474,7 @@
     "help.nameTitle": "Benoem het",
     "help.nameBody": "Sla je een nieuwe gracht of straat in, dan stopt de rit om de naam te vragen. Kies hem, typ hem, of kies Geen idee \u2014 hoe dan ook zie je het antwoord, en de juiste naam licht op de kaart op. Niets op het scherm verklapt de naam voor je antwoordt.",
     "help.rememberTitle": "Onthoud het",
-    "help.rememberBody": "Namen die je goed hebt, komen later terug, net voordat je ze zou vergeten (gespreide herhaling). Kennis op het startscherm laat zien wat er te doen is. \u201C% nieuw\u201D op de bestemmingskaart is hoeveel van de route je nog niet eerder reed.",
+    "help.rememberBody": "Namen die je goed hebt, komen later terug, net voordat je ze zou vergeten (gespreide herhaling). Kennis op het startscherm laat zien wat er te doen is.",
     // --- Opdrachtregel --------------------------------------------------------
     "mission.destination": "je bestemming",
     "mission.city": "de stad",
@@ -1733,10 +1729,6 @@
     "postcard.saveError": "Opslaan mislukte, probeer opnieuw",
     "postcard.save": "Postkaart opslaan",
     "feedback.reportProblem": "Meld een probleem",
-    "ride.hint.keys": "Pijltjes / WASD - Rijden    SPATIE - Driften    TAB - Kaart    -/+ Zoom",
-    "ride.hint.touch": "Links: Sturen    Rechts: Gas/Rem    Dubbeltik: Driften",
-    "ride.introStreets": "Rijd door het echte stratennetwerk en benoem elke straat na de bocht",
-    "ride.introCanals": "Rijd door het echte grachtennetwerk en benoem elke waterweg na de bocht",
     "ride.introTransit": "Rijd echte tramcorridors en benoem de lijnen en haltes",
     "ride.nextRoute": "Volgende route",
     "ride.nextStop": "Volgende stop",
@@ -1824,19 +1816,6 @@
     "poi.chip.market": "Markt",
     "poi.chip.place": "Plek",
     "poi.seriesPart": "Deel {n} van {m} van {series}.",
-    "ride.rules.title": "HOE SPEEL JE",
-    "ride.rules.bike1": "1. Stuur de fiets met WASD of de pijltjestoetsen",
-    "ride.rules.bike2": "2. Blijf op gemapte straten; de wegbeveiliging houdt je op het netwerk",
-    "ride.rules.bike3": "3. Sla je een anders genoemde straat in, benoem die dan",
-    "ride.rules.boat1": "1. Stuur de boot met WASD of de pijltjestoetsen",
-    "ride.rules.boat2": "2. De boot vertraagt sterk zodra hij gemapt water verlaat",
-    "ride.rules.boat3": "3. Vaar je een anders genoemde waterweg in, benoem die dan",
-    "ride.rules.transit1": "1. Volg de gemapte corridor richting de bestemming",
-    "ride.rules.transit2": "2. Haltes en lijnnamen zijn hier de vragen",
-    "ride.rules.transit3": "3. Stap je over op een anders genoemde lijn, benoem die dan",
-    "ride.rules.labels": "4. Kaartlabels zijn verborgen: navigeer op de vorm van de stad",
-    "ride.rules.map": "5. TAB wisselt de overzichtskaart; -/+ verandert de zoom",
-    "ride.rules.prototype": "6. Dit is een vroeg prototype \u2014 feedback is het doel",
     "finish.destination": "je bestemming",
     "finish.newNames.one": "{count} nieuwe naam",
     "finish.newNames.other": "{count} nieuwe namen",
@@ -1941,6 +1920,7 @@
     "delivery.help.inBuurt": "Het is in {buurt}.",
     "delivery.help.passerBy": "Een voorbijganger: \u201E{words}\u201D",
     "delivery.help.title": "HULP",
+    "delivery.cornerOf": "hoek {cross}",
     "delivery.deliverTo": "Bezorgen bij",
     "delivery.trend.warmer": "Warmer",
     "delivery.trend.colder": "Kouder",
@@ -9616,7 +9596,7 @@
     const inset = Math.max(2, Math.round(height * 0.09));
     const maxFont = Math.round(height * 0.66);
     const minFont = Math.min(maxFont, opts.minFontSize ?? Math.round(height * 0.5));
-    let text = String(opts.text || "").toUpperCase();
+    let text = String(opts.text || "");
     const room = Math.max(10, opts.maxWidth - padX * 2);
     let size = maxFont;
     while (size > minFont && measure(text, enamelSignFont(size, family)) > room) size -= 1;
@@ -9701,6 +9681,46 @@
       ctx.stroke();
     }
     ctx.restore();
+  }
+
+  // src/canalRecall/game/rideHud.ts
+  var NEEDLE_STEP = 4;
+  function needleDegrees(screenAngle) {
+    if (screenAngle == null || !Number.isFinite(screenAngle)) return null;
+    const deg = Math.round((screenAngle * 180 / Math.PI + 90) / NEEDLE_STEP) * NEEDLE_STEP;
+    return (deg % 360 + 360) % 360;
+  }
+  function rideHudModel(input2) {
+    const notes = [];
+    if (input2.rule) notes.push({ id: "rule", text: input2.rule });
+    if (input2.feedback) notes.push({ id: "feedback", text: input2.feedback });
+    if (input2.score && input2.attempts > 0) notes.push({ id: "score", text: input2.score });
+    const here = input2.hidden ? { name: "", hidden: true, sub: input2.neighborhood || void 0 } : input2.street ? { name: input2.street, sub: input2.neighborhood || void 0, reveal: input2.reveal || void 0 } : input2.neighborhood ? { name: input2.neighborhood } : null;
+    return { compact: input2.compact, stacked: input2.stacked, here, notes, goal: input2.goal };
+  }
+  function rideHudOn() {
+    if (cachedOn === null) {
+      try {
+        cachedOn = new URLSearchParams(globalThis.location?.search ?? "").get("rideHud") !== "canvas";
+      } catch {
+        cachedOn = true;
+      }
+    }
+    return cachedOn;
+  }
+  var cachedOn = null;
+  function measureRideCards(canvas, canvasW, canvasH) {
+    const root = typeof document === "undefined" ? null : document.querySelector(".ride-hud");
+    const box = canvas?.getBoundingClientRect();
+    if (!root || !box?.width || !box.height) return null;
+    const sx = canvasW / box.width, sy = canvasH / box.height;
+    const rectOf = (selector) => {
+      const r = root.querySelector(selector)?.getBoundingClientRect();
+      return r?.width && r.height ? { x: (r.left - box.left) * sx, y: (r.top - box.top) * sy, width: r.width * sx, height: r.height * sy } : null;
+    };
+    const here = rectOf(".ride-here");
+    const goal = rectOf(".ride-goal");
+    return { here: here?.height ?? 0, goal: goal?.height ?? 0, rects: [here, goal].filter((r) => !!r) };
   }
 
   // src/canalRecall/game/deliveryRuntime.ts
@@ -9819,10 +9839,26 @@
       }
       this._deliverySyncHud();
     }
+    /** The order as the riding screen's goal card (rideHud.ts): the address, one sentence, one help button. */
+    _deliveryGoal(needleDeg) {
+      const round = this._delivery;
+      const order = round?.phase === "riding" ? round.current : null;
+      if (!round || !order) return null;
+      const step = stepAfter(round);
+      const inBuurt = order.form === "buurt" && !!order.buurt;
+      return {
+        kind: "delivery",
+        label: t("delivery.deliverTo"),
+        sign: { name: order.street, sub: inBuurt ? order.buurt : t("delivery.cornerOf", { cross: order.cross }) },
+        needleDeg,
+        line: round.said || void 0,
+        help: step ? { id: step, label: t(`delivery.help.${step}`) } : null
+      };
+    }
     /** The help strip in the overlay, while an order is being ridden. */
     _deliverySyncHud() {
       const round = this._delivery;
-      const riding = !!round && round.phase === "riding" && this.state === 4;
+      const riding = !rideHudOn() && !!round && round.phase === "riding" && this.state === 4;
       let hud = null;
       if (riding) {
         const step = nextHelp(round.help);
@@ -9844,7 +9880,7 @@
     _deliveryHelp(want) {
       const round = this._delivery;
       if (!round?.current || round.phase !== "riding") return;
-      const step = nextHelp(round.help);
+      const step = stepAfter(round);
       if (!step || want && want !== step) return;
       round.help = [...round.help, step];
       if (step === "buurt") {
@@ -10144,6 +10180,10 @@
       return true;
     }
   };
+  function stepAfter(round) {
+    const told = rideHudOn() && round.current?.form === "buurt" && !!round.current.buurt;
+    return nextHelp(told ? [...round.help, "buurt"] : round.help);
+  }
   function pathLengthPx(path) {
     let total = 0;
     for (let i = 1; i < path.length; i++) total += Math.hypot(path[i].x - path[i - 1].x, path[i].y - path[i - 1].y);
@@ -10886,6 +10926,25 @@
     if (a.length !== b.length) return false;
     for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
     return true;
+  }
+
+  // src/canalRecall/game/cardSpoilers.ts
+  function cardWithheldNames(game2) {
+    const names = [
+      game2.quizPromptName || "",
+      game2.quizCandidateName || "",
+      silentPassName(game2._silentPass),
+      ...withheldNames(game2)
+    ].filter(Boolean);
+    return [...new Set(names)];
+  }
+  function silentPassName(state) {
+    const name = state?.name;
+    return typeof name === "string" ? name : "";
+  }
+  function textSpoils(text, names) {
+    if (!text) return false;
+    return names.some((name) => mapLabelSpoils(text, text, name));
   }
 
   // src/canalRecall/hudCopy.ts
@@ -12859,6 +12918,7 @@
       return steepLineCapFromQuery("");
     }
   })() }).cap;
+  var RIDE_DOCK_M = 40;
   var INK2 = "#1f1c17";
   var MUTED2 = "#5f584d";
   var BODY2 = "#2e2a23";
@@ -13465,6 +13525,18 @@
       this._viewportKey = key;
       if (typeof this._resize === "function") this._resize();
     }
+    _placeNameCache;
+    /** A pier, dock or neighbourhood as the ride may say it now: named, unless the name gives a question away (the stop
+     *  "Buiksloterweg" while the Buiksloterweg is asked, 2026-12-22). `fallback` is the plain word for it. */
+    _placeNameNow(name, fallback) {
+      const names = cardWithheldNames(this);
+      if (!name || !names.length) return name;
+      const key = names.join("\0");
+      if (this._placeNameCache?.key !== key) this._placeNameCache = { key, spoils: /* @__PURE__ */ new Map() };
+      const known = this._placeNameCache.spoils;
+      if (!known.has(name)) known.set(name, textSpoils(name, names));
+      return known.get(name) ? fallback : name;
+    }
     /**
      * The aboard notice: departure pier and allowed destination(s). On a phone it
      * sits below the plaque and minimap; on desktop between the top cards.
@@ -13480,15 +13552,15 @@
       let destination;
       let alpha = 1;
       if (handoverNotice) {
-        title = handoverNotice.title;
+        title = this._placeNameNow(handoverNotice.title, "Docked");
         destination = handoverNotice.subtitle;
         alpha = handoverNotice.alpha;
       } else {
         const origin = player.ferryOrigin;
         const isCanalBoat = player.ferryVessel === "boat";
-        title = isCanalBoat ? `Canalboat from ${origin.name}` : `Ferry from ${origin.name}`;
+        title = isCanalBoat ? `Canalboat from ${this._placeNameNow(origin.name, "the dock")}` : `Ferry from ${this._placeNameNow(origin.name, "the pier")}`;
         const near = player.ferryNearest && player.ferryNearest.distance <= FERRY_DOCK_HINT_PX ? player.ferryNearest : null;
-        destination = near ? `${near.name} ${Math.max(1, Math.round(near.distance / PIXELS_PER_METER))} m: steer in to switch to bike` : isCanalBoat ? "Steer to any canal dock or ferry pier to return to your bike" : `Dock at ${player.ferryDestinations || "the connected terminal"} or any ferry pier`;
+        destination = near ? `${this._placeNameNow(near.name, "Pier")} ${Math.max(1, Math.round(near.distance / PIXELS_PER_METER))} m: steer in to switch to bike` : isCanalBoat ? "Steer to any canal dock or ferry pier to return to your bike" : `Dock at ${this._placeNameNow(player.ferryDestinations || "the connected terminal", "the other side")} or any ferry pier`;
       }
       ctx.save();
       ctx.globalAlpha = alpha;
@@ -13537,6 +13609,7 @@
         return;
       } else if (isCar(this.travelMode)) {
         beacons = bikeDockBeacons(player, piers, project, viewport);
+        if (rideHudOn() && !this.freeRide) beacons = this._delivery ? [] : beacons.filter((b) => b.distanceM <= RIDE_DOCK_M);
       } else {
         return;
       }
@@ -13553,7 +13626,7 @@
         const strong = b.primary || b.close;
         const isBoard = b.action === "board-boat";
         const icon = isBoard ? "\u26F5" : "\u{1F6B2}";
-        const label = `${icon} ${b.name} \xB7 ${formatDist(b.distanceM)}`;
+        const label = `${icon} ${this._placeNameNow(b.name, isBoard ? "Boat dock" : "Pier")} \xB7 ${formatDist(b.distanceM)}`;
         ctx.font = strong ? "700 13px sans-serif" : "600 12px sans-serif";
         const textW = ctx.measureText(label).width;
         const padX = 11;
@@ -13594,7 +13667,7 @@
       }
       if (edgeHint) {
         const arrow = edgeHint.side === "left" ? "\u25C0 " : " \u25B6";
-        const core = `\u{1F6B2} ${edgeHint.name} \xB7 ${formatDist(edgeHint.distanceM)}`;
+        const core = `\u{1F6B2} ${this._placeNameNow(edgeHint.name, "Pier")} \xB7 ${formatDist(edgeHint.distanceM)}`;
         const label = edgeHint.side === "left" ? `${arrow}${core}` : `${core}${arrow}`;
         ctx.font = "700 13px sans-serif";
         const pillW = Math.min(250, ctx.measureText(label).width + 22);
@@ -13657,6 +13730,7 @@
     _renderFrame() {
       if (this.state !== GameState.FINISHED && this._arrivalKey && this._delivery?.phase !== "ticket") this._clearArrivalCard();
       if (this._delivery) this._deliveryTick();
+      if (this.state !== GameState.RACING && this.state !== GameState.PAUSED || this._intro) this._clearRideHud();
       this._syncViewportSize();
       const ctx = this.ctx;
       const backingScale = this.viewport?.backingScale || 1;
@@ -13914,7 +13988,19 @@
       const distanceToFinish = this._hudDistanceToFinishPx();
       const deliveryText = this._delivery ? this._deliveryDistanceText() : null;
       const merged = this._hudRects().destinationInRecall;
-      this.hud.drawPlaque(ctx, {
+      const signRevealed = !!this._signReveal && !routeAnswerHidden && (this._signReveal.name === roadName || this._signReveal.name === visibleRouteName);
+      if (rideHudOn()) {
+        this._syncRideHud({
+          routeName: visibleRouteName,
+          answerHidden: routeAnswerHidden,
+          signRevealed,
+          feedback: free ? "" : feedback,
+          restrictionNote,
+          finishAngle,
+          destinationLabel,
+          distanceToFinish
+        });
+      } else this.hud.drawPlaque(ctx, {
         routeName: visibleRouteName,
         neighborhood: this.currentNeighborhood,
         answerHidden: routeAnswerHidden,
@@ -13928,7 +14014,7 @@
         restrictionNote,
         tally: free ? this._freeRideTally() : null,
         // The sign goes up once, for the street just named; the plaque shows it by its shown spelling.
-        signRevealMs: this._signReveal && !routeAnswerHidden && (this._signReveal.name === roadName || this._signReveal.name === visibleRouteName) ? performance.now() - this._signReveal.at : null,
+        signRevealMs: signRevealed ? performance.now() - this._signReveal.at : null,
         destination: merged && !free ? {
           // "to your destination" says nothing; only a real name earns room.
           name: destinationLabel && destinationLabel !== "your destination" ? destinationLabel : "",
@@ -13937,7 +14023,7 @@
           arrowAngle: finishAngle
         } : null
       });
-      if (!merged && !free) {
+      if (!merged && !free && !rideHudOn()) {
         this.hud.drawDestination(
           ctx,
           destinationLabel,
@@ -13947,7 +14033,7 @@
           deliveryText
         );
       }
-      this.hud.drawCompass(ctx, this.camera);
+      if (!rideHudOn() || !showMiniMap || !this._radarAvailable()) this.hud.drawCompass(ctx, this.camera);
       if (showMiniMap) this._renderMinimap();
       this.vectorMap.setQuizQuietMap(!canShowPoiLabels(true, teaching));
       if (free) {
@@ -13978,6 +14064,58 @@
       }
       if (this.state === GameState.PAUSED) this._renderPaused();
       if (this.state === GameState.FINISHED) this._renderFinish();
+    }
+    _rideCards;
+    _rideHudKey;
+    _rideMeasureAt;
+    /** What the riding screen says this frame, to the overlay (overlay/RideHud.tsx), and where its cards are, to the canvas. */
+    _syncRideHud(view) {
+      const store = this._overlay?.store;
+      if (!store?.setRide) return;
+      const compact = this.viewport.mode === "compact";
+      const free = !!this.freeRide;
+      const stop = isReviewStop(this.routeTo) && !this.routeTo.name;
+      const goal = free ? null : this._delivery ? this._deliveryGoal(needleDegrees(view.finishAngle)) : {
+        kind: "ride",
+        label: stop ? t("hud.rideToDue") : t("hud.rideTo"),
+        sign: stop ? { name: "", hidden: true } : { name: view.destinationLabel },
+        distance: this.hud._destinationDistance?.(view.distanceToFinish) ?? "",
+        needleDeg: needleDegrees(view.finishAngle),
+        line: stop ? t("hud.rideToDueLine") : void 0
+      };
+      const streak = this.gameyFeatures && this.quizStreak >= 2 ? `  \xB7  ${t("hud.streakCompact", { streak: this.quizStreak })}` : "";
+      const model = rideHudModel({
+        compact,
+        stacked: this._hudRects().destinationInRecall,
+        street: view.routeName,
+        hidden: view.answerHidden,
+        neighborhood: this._placeNameNow(this.currentNeighborhood || "", ""),
+        reveal: view.signRevealed,
+        score: free || this._delivery ? null : window.CanalRecallUi.scoreTally({ correct: this.quizCorrect, attempts: this.quizAttempts, points: this.quizPoints, gamey: this.gameyFeatures }) + streak,
+        attempts: this.quizAttempts,
+        rule: view.restrictionNote,
+        // The start's "Ride toward X" repeats the goal card beside it.
+        feedback: this.quizAttempts === 0 && view.destinationLabel && view.feedback.includes(view.destinationLabel) ? "" : view.feedback,
+        goal
+      });
+      const key = JSON.stringify(model);
+      if (key !== this._rideHudKey) {
+        this._rideHudKey = key;
+        store.setRide(model);
+        this._rideMeasureAt = 0;
+      }
+      const now = performance.now();
+      if (now >= (this._rideMeasureAt ?? 0)) {
+        this._rideMeasureAt = this._rideMeasureAt === 0 ? now + 60 : now + 500;
+        this._rideCards = measureRideCards(this.canvas, CANVAS_W, CANVAS_H);
+      }
+      for (const rect of this._rideCards?.rects ?? []) this.hud.noteCard?.(rect);
+    }
+    _clearRideHud() {
+      if (!this._rideHudKey) return;
+      this._rideHudKey = "";
+      this._rideCards = null;
+      this._overlay?.store.setRide?.(null);
     }
     /** Whether the touch hint strip is drawn over the d-pad. Parked at the
      *  start of a street-follow ride it stays up: it is the only thing saying a
@@ -14031,7 +14169,8 @@
         minimapVisible,
         minimapShape: this._radarAvailable() ? "radar" : "city",
         zoomVisible: this._zoomBadgeTimer > 0,
-        controlsVisible: !this.input.isMobile && this.raceTime < CONTROLS_HINT_DURATION
+        controlsVisible: !rideHudOn() && !this.input.isMobile && this.raceTime < CONTROLS_HINT_DURATION,
+        rideCards: this._rideCards ? { here: this._rideCards.here, goal: this._rideCards.goal } : void 0
       });
       this.hud.setLayout(this._hudLayoutCache);
     }
@@ -14148,7 +14287,8 @@
         rotation: this.camera.rotation || 0,
         angle: player.angle,
         radiusM: this._radarRadiusM,
-        destination: finish && !this.freeRide ? local(finish.x, finish.y) : null,
+        // The arrow on the rim is a needle: an order found by its address does not get one.
+        destination: finish && !this.freeRide && !(this._delivery && !this.routeOptions.arrow && this._deliveryHidesDoor()) ? local(finish.x, finish.y) : null,
         route,
         routeIndex: this._radarRouteIndex ?? 0,
         places: this.freeRide ? this._freeRideRadarPlaces().map((p) => local(p.x, p.y)) : null
@@ -14160,7 +14300,7 @@
     /** Only while the player is settling in. It used to sit permanently on top
      *  of the recall panel. */
     _renderControlsHint() {
-      if (this.input.isMobile || this.raceTime >= CONTROLS_HINT_DURATION || this._intro) return;
+      if (rideHudOn() || this.input.isMobile || this.raceTime >= CONTROLS_HINT_DURATION || this._intro) return;
       const ctx = this.ctx;
       const rect = this._hudRects().controlsHint;
       const surface = window.CanalRecallUi.hudSurface;
@@ -14180,223 +14320,15 @@
       ctx.fillText(text, plate.x + plate.width / 2, plate.y + plate.height / 2 + (ascent - descent) / 2);
       ctx.restore();
     }
+    /** Seconds spent riding: a question stops the bike, so reading it does not count against the ride (2026-12-22). */
+    _rideSeconds() {
+      return Math.max(0, this.raceTime - (this._heldTime || 0));
+    }
     // ---- Menu ----
+    /** What is behind the start screen, the delivery ticket and the loader's first frame: plain paper. The overlay owns the words. */
     _renderMenu() {
-      const ctx = this.ctx;
-      const setup = document.getElementById("route-setup");
-      const setupOpen = !!setup && setup.style.display !== "none";
-      if (setupOpen) {
-        ctx.fillStyle = "#f4efe5";
-        ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
-        return;
-      }
-      const cx = CANVAS_W / 2;
-      ctx.fillStyle = "#071430";
-      ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
-      const t2 = Date.now() / 1e3;
-      ctx.strokeStyle = "rgba(33,150,243,0.06)";
-      ctx.lineWidth = 1;
-      for (let x = 0; x < CANVAS_W; x += 60) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, CANVAS_H);
-        ctx.stroke();
-      }
-      for (let y = 0; y < CANVAS_H; y += 60) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(CANVAS_W, y);
-        ctx.stroke();
-      }
-      const flash = Math.floor(t2 * 3) % 2;
-      for (let i = 0; i < 6; i++) {
-        const px = (i * 220 + t2 * 40) % (CANVAS_W + 200) - 100;
-        const py = 180 + Math.sin(i * 1.7 + t2 * 0.5) * 120;
-        ctx.beginPath();
-        ctx.arc(px, py + 200, 50, 0, Math.PI * 2);
-        ctx.fillStyle = (i + flash) % 2 === 0 ? "rgba(33,100,243,0.08)" : "rgba(244,67,54,0.06)";
-        ctx.fill();
-      }
-      const grad = ctx.createLinearGradient(0, 0, 0, CANVAS_H);
-      grad.addColorStop(0, "rgba(7,20,48,0.9)");
-      grad.addColorStop(0.4, "rgba(7,20,48,0.7)");
-      grad.addColorStop(0.7, "rgba(7,20,48,0.8)");
-      grad.addColorStop(1, "rgba(7,20,48,0.95)");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
-      ctx.save();
-      ctx.textAlign = "center";
-      ctx.font = 'bold 48px "Barlow Condensed", sans-serif';
-      ctx.fillStyle = "#ffffff";
-      ctx.fillText("AMSTERDAM CANAL RECALL", cx, 70);
-      ctx.restore();
-      ctx.textAlign = "center";
-      ctx.fillStyle = "rgba(255,255,255,0.72)";
-      ctx.font = "14px system-ui, sans-serif";
-      const tagline = isTransit(this.travelMode) ? "Ride real tram corridors and name the lines and stops" : isCar(this.travelMode) ? t("ride.introStreets") : t("ride.introCanals");
-      ctx.fillText(tagline, cx, 100);
-      ctx.fillStyle = "rgba(11,58,140,0.88)";
-      roundRect(ctx, cx - 320, 120, 640, 160, 10);
-      ctx.fill();
-      ctx.strokeStyle = "rgba(255,255,255,0.35)";
-      ctx.lineWidth = 1;
-      roundRect(ctx, cx - 320, 120, 640, 160, 10);
-      ctx.stroke();
-      ctx.textAlign = "left";
-      const rulesX = cx - 290;
-      ctx.fillStyle = "#c4a35a";
-      ctx.font = 'bold 13px "Barlow Condensed", sans-serif';
-      ctx.fillText(t("ride.rules.title"), rulesX, 145);
-      ctx.fillStyle = "rgba(255,255,255,0.88)";
-      ctx.font = "12px system-ui, sans-serif";
-      const rules = isTransit(this.travelMode) ? [
-        "1. Use WASD or the arrow keys to ride the tram corridor",
-        "2. Stay on the mapped line \u2014 the guard keeps you on the shape",
-        "3. Name the line while moving, and stops as you approach them",
-        "4. Line colour and labels stay hidden until you answer",
-        "5. TAB toggles the overview map; -/+ changes zoom",
-        "6. Transit: tram + metro; change lines at hubs"
-      ] : isCar(this.travelMode) ? [
-        t("ride.rules.bike1"),
-        t("ride.rules.bike2"),
-        t("ride.rules.bike3"),
-        t("ride.rules.labels"),
-        t("ride.rules.map"),
-        t("ride.rules.prototype")
-      ] : [
-        t("ride.rules.boat1"),
-        t("ride.rules.boat2"),
-        t("ride.rules.boat3"),
-        t("ride.rules.labels"),
-        t("ride.rules.map"),
-        t("ride.rules.prototype")
-      ];
-      rules.forEach((line, index2) => ctx.fillText(line, rulesX, 165 + index2 * 18));
-      ctx.fillStyle = "rgba(255,255,255,0.45)";
-      ctx.font = "11px system-ui, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText(this.input.isMobile ? t("ride.hint.touch") : t("ride.hint.keys"), cx, 298);
-      ctx.fillStyle = "rgba(255,255,255,0.9)";
-      ctx.font = 'bold 22px "Barlow Condensed", sans-serif';
-      ctx.fillText(this.input.isMobile ? "TAP TO START" : "PRESS ENTER TO START", cx, CANVAS_H / 2 + 55);
-      if (!this._menuQuote) {
-        this._menuQuote = BANDIT_QUOTES[Math.floor(Math.random() * BANDIT_QUOTES.length)];
-      }
-      ctx.fillStyle = "rgba(196,163,90,0.75)";
-      ctx.font = "italic 13px system-ui, sans-serif";
-      ctx.fillText(`"${this._menuQuote.text}"`, cx, CANVAS_H / 2 + 90);
-      ctx.fillStyle = "rgba(255,255,255,0.35)";
-      ctx.font = "11px system-ui, sans-serif";
-      ctx.fillText(`\u2014 ${this._menuQuote.character}`, cx, CANVAS_H / 2 + 107);
-      this._renderExplorationBadge(cx);
-      this._renderMenuChase(t2);
-      this._renderMenuFooter(cx);
-    }
-    /** For a returning player: what they have collected so far. This used to be
-     *  wrapped in a `try/catch` around an undefined `cx`, so it silently never
-     *  drew at all. */
-    _renderExplorationBadge(cx) {
-      const exploration = this._loadExploration();
-      if (exploration.totalRoutes <= 0) return;
-      const ctx = this.ctx;
-      const known = exploration.learnedWaterways.length + exploration.learnedStreets.length + exploration.learnedTransitLines.length + exploration.learnedTransitStops.length;
-      const parts = [];
-      if (known > 0) parts.push(`${known} names`);
-      if (exploration.visitedNeighborhoods.length > 0) parts.push(`${exploration.visitedNeighborhoods.length} hoods`);
-      if (exploration.seenLandmarks.length > 0) parts.push(`${exploration.seenLandmarks.length} landmarks`);
-      ctx.fillStyle = "rgba(11,58,140,.55)";
-      roundRect(ctx, cx - 200, CANVAS_H / 2 + 120, 400, 28, 6);
-      ctx.fill();
-      ctx.fillStyle = "rgba(255,255,255,0.85)";
-      ctx.font = `11px ${window.CanalRecallUi.hudSurface.fontMono}`;
-      ctx.textAlign = "center";
-      ctx.fillText(
-        `${this._cityDisplayName()}: ${parts.join(" \xB7 ")} \xB7 ${exploration.totalRoutes} routes`,
-        cx,
-        CANVAS_H / 2 + 138
-      );
-    }
-    _renderMenuChase(t2) {
-      const ctx = this.ctx;
-      const chaseY = CANVAS_H - 130;
-      ctx.fillStyle = "rgba(60,60,60,0.5)";
-      ctx.fillRect(0, chaseY - 15, CANVAS_W, 30);
-      ctx.strokeStyle = "rgba(255,255,255,0.15)";
-      ctx.lineWidth = 1;
-      ctx.setLineDash([20, 20]);
-      ctx.beginPath();
-      ctx.moveTo(0, chaseY);
-      ctx.lineTo(CANVAS_W, chaseY);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      const carX = t2 * 80 % (CANVAS_W + 300) - 100;
-      ctx.save();
-      ctx.translate(carX, chaseY);
-      ctx.fillStyle = "#FFD700";
-      roundRect(ctx, -15, -8, 30, 16, 3);
-      ctx.fill();
-      ctx.restore();
-      const copFlash = Math.floor(t2 * 8) % 2;
-      ctx.save();
-      ctx.translate(carX - 120, chaseY);
-      ctx.fillStyle = "#1A1A2E";
-      roundRect(ctx, -15, -8, 30, 16, 3);
-      ctx.fill();
-      ctx.fillStyle = copFlash === 0 ? "#2196F3" : "#F44336";
-      ctx.beginPath();
-      ctx.arc(0, 0, 4, 0, Math.PI * 2);
-      ctx.fill();
-      const radarPulse = 0.5 + 0.5 * Math.sin(t2 * 3);
-      ctx.beginPath();
-      ctx.arc(0, 0, 25 + radarPulse * 10, 0, Math.PI * 2);
-      ctx.strokeStyle = copFlash === 0 ? "rgba(33,150,243,0.3)" : "rgba(244,67,54,0.3)";
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-      ctx.restore();
-      ctx.save();
-      ctx.translate(carX - 260, chaseY);
-      ctx.fillStyle = "#1A1A2E";
-      roundRect(ctx, -15, -8, 30, 16, 3);
-      ctx.fill();
-      ctx.fillStyle = copFlash === 1 ? "#2196F3" : "#F44336";
-      ctx.beginPath();
-      ctx.arc(0, 0, 4, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-      ctx.fillStyle = "rgba(255,255,255,0.15)";
-      ctx.font = `11px ${window.CanalRecallUi.hudSurface.fontMono}`;
-      ctx.textAlign = "center";
-      ["RICHMOND", "CHICAGO", "NEW YORK", "LONDON", "PARIS"].forEach((name, index2) => ctx.fillText(name, 130 + index2 * 230, CANVAS_H - 50));
-    }
-    _renderMenuFooter(cx) {
-      const ctx = this.ctx;
-      ctx.fillStyle = "rgba(255,255,255,0.35)";
-      ctx.font = `11px ${window.CanalRecallUi.hudSurface.fontMono}`;
-      ctx.textAlign = "center";
-      const creditText = "Vibe coded by Alan and Claude \u2014 ";
-      const linkText = "alan.is";
-      const creditWidth = ctx.measureText(creditText).width;
-      const linkWidth = ctx.measureText(linkText).width;
-      const startX = cx - (creditWidth + linkWidth) / 2;
-      ctx.textAlign = "left";
-      ctx.fillText(creditText, startX, CANVAS_H - 15);
-      ctx.fillStyle = "rgba(100,180,255,0.6)";
-      ctx.fillText(linkText, startX + creditWidth, CANVAS_H - 15);
-      ctx.fillRect(startX + creditWidth, CANVAS_H - 13, linkWidth, 1);
-      this._alanLinkBounds = { x: startX + creditWidth, y: CANVAS_H - 26, w: linkWidth, h: 16 };
-      ctx.fillStyle = "rgba(255,255,255,0.25)";
-      ctx.font = `11px ${window.CanalRecallUi.hudSurface.fontMono}`;
-      ctx.textAlign = "right";
-      ctx.fillText(`v${GAME_VERSION}`, CANVAS_W - 10, 15);
-      const ghText = "GitHub";
-      ctx.font = `11px ${window.CanalRecallUi.hudSurface.fontMono}`;
-      const ghWidth = ctx.measureText(ghText).width;
-      const ghX = cx - ghWidth / 2;
-      ctx.fillStyle = "rgba(100,180,255,0.6)";
-      ctx.textAlign = "left";
-      ctx.fillText(ghText, ghX, CANVAS_H - 2);
-      ctx.fillRect(ghX, CANVAS_H, ghWidth, 1);
-      this._githubLinkBounds = { x: ghX, y: CANVAS_H - 13, w: ghWidth, h: 16 };
+      this.ctx.fillStyle = "#f4efe5";
+      this.ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
     }
     // ---- Pause ----
     _renderPaused() {
@@ -14414,7 +14346,7 @@
       const destination = free ? "" : this._destinationLabel();
       const subtitle = free ? [t("freeRide.badge"), this.currentNeighborhood].filter(Boolean).join("  \xB7  ") : destination ? t("hud.toDestination", { name: destination }) : "";
       const stats = pauseStatsText((key, vars) => t(key, vars), {
-        timeS: this.raceTime,
+        timeS: this._rideSeconds(),
         km: this._playerDistancePx() / PIXELS_PER_METER / 1e3,
         correct: this.quizCorrect,
         attempts: this.quizAttempts,
@@ -14537,7 +14469,7 @@
       const stats = [];
       if (this.quizAttempts > 0) stats.push({ label: profile.recallNoun.toLowerCase(), value: `${this.quizCorrect}/${this.quizAttempts}` });
       if (gamey && this.quizAttempts > 0) stats.push({ label: t("ride.stat.points").toLowerCase(), value: String(this._runArrivalPoints() ?? this.quizPoints) });
-      stats.push({ label: "", value: this.hud.formatTime(this.raceTime).slice(0, -2) });
+      stats.push({ label: "", value: this.hud.formatTime(this._rideSeconds()).slice(0, -2) });
       stats.push({ label: "", value: `${(this._playerDistancePx() / PIXELS_PER_METER / 1e3).toFixed(2)} km` });
       const trail = this._shareTrail?.points && this._shareTrail.points.length >= 2 ? this._shareTrail.points : this.routePath;
       const runText = this._runArrivalLine();
@@ -14585,7 +14517,7 @@
       let best = null;
       if (this._raceKey) {
         const stored = getBestTime(localStorage, this._raceKey);
-        if (stored && (this._bestJustSet || this.raceTime <= stored.time)) best = t("ride.personalBest.new");
+        if (stored && (this._bestJustSet || this._rideSeconds() <= stored.time)) best = t("ride.personalBest.new");
         else if (stored) best = t("ride.personalBest.old", { time: this.hud.formatTime(stored.time) });
       }
       const difficultyKey = `setup.difficulty.${this.routeDifficulty}`;
@@ -14644,7 +14576,7 @@
       let bestText = "";
       if (this._raceKey) {
         const stored = getBestTime(localStorage, this._raceKey);
-        if (stored && (this._bestJustSet || this.raceTime <= stored.time)) bestText = t("ride.personalBest.new");
+        if (stored && (this._bestJustSet || this._rideSeconds() <= stored.time)) bestText = t("ride.personalBest.new");
         else if (stored) bestText = t("ride.personalBest.old", { time: this.hud.formatTime(stored.time) });
       }
       let touchButtonH = 44;
@@ -14721,7 +14653,7 @@
           { label: recallNoun, value: `${this.quizCorrect}/${this.quizAttempts}` }
         ] : [];
         stats.push(
-          { label: t("ride.stat.time"), value: this.hud.formatTime(this.raceTime).slice(0, -2) },
+          { label: t("ride.stat.time"), value: this.hud.formatTime(this._rideSeconds()).slice(0, -2) },
           { label: t("ride.stat.distance"), value: `${(this._playerDistancePx() / PIXELS_PER_METER / 1e3).toFixed(2)} km` }
         );
         if (gamey && this.quizAttempts > 0) stats.splice(1, 0, { label: t("ride.stat.points"), value: String(this._runArrivalPoints() ?? this.quizPoints) });
@@ -15187,7 +15119,7 @@
     _saveBestTime() {
       try {
         this._bestJustSet = recordBestTime(localStorage, this._raceKey, {
-          time: this.raceTime,
+          time: this._rideSeconds(),
           date: (/* @__PURE__ */ new Date()).toISOString(),
           distance: pixelsToMiles(this._playerDistancePx(), PIXELS_PER_METER)
         });

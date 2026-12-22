@@ -1496,6 +1496,7 @@ class GameRouteRuntime {
   _setupRace() {
     this.cars = [];
     this.raceTime = 0;
+    this._heldTime = 0;
     // The finish card's stamp line and tour card belong to the ride that earned them.
     this._finishStamp = null;
     this._tourArrival = null;

@@ -1,5 +1,18 @@
 "use strict";
 (() => {
+  // src/canalRecall/game/rideHud.ts
+  function rideHudOn() {
+    if (cachedOn === null) {
+      try {
+        cachedOn = new URLSearchParams(globalThis.location?.search ?? "").get("rideHud") !== "canvas";
+      } catch {
+        cachedOn = true;
+      }
+    }
+    return cachedOn;
+  }
+  var cachedOn = null;
+
   // src/canalRecall/featureFlags.ts
   var FREE_RIDE_LANDMARK_QUIZ_DEFAULT = false;
   function queryFlag(search2, name, fallback) {
@@ -267,6 +280,9 @@
     "setup.view.headingHint": "Flat map, turns with you",
     "setup.view.chase": "Chase",
     "setup.view.chaseHint": "Low 3D, behind the vehicle",
+    "setup.view.closeHint": "Low 3D, close behind you. V changes the view",
+    "setup.view.saddle": "First person",
+    "setup.view.saddleHint": "3D, from the saddle. V changes the view",
     "setup.view.cockpit": "Cockpit",
     "setup.view.cockpitHint": "Low 3D, over the bumper",
     "setup.route": "Route",
@@ -474,6 +490,9 @@
     "hud.zoom": "Zoom {percent}%",
     "hud.streak": "{streak} streak \xB7 {mult}\xD7",
     "hud.streakCompact": "{streak}\xD7streak",
+    "hud.rideTo": "Ride to",
+    "hud.rideToDue": "Ride to a street you have met",
+    "hud.rideToDueLine": "You will be asked its name when you get there.",
     "hud.toDestination": "to {name}",
     "hud.lap": "LAP {current} / {total}",
     "hud.complete": "{percent}% COMPLETE",
@@ -623,7 +642,7 @@
     "help.nameTitle": "Name it",
     "help.nameBody": "Turn onto a new canal or street and the ride stops to ask its name. Pick it, type it, or choose No idea \u2014 either way the answer is shown, and the right one lights up on the map. Nothing on screen names it before you answer.",
     "help.rememberTitle": "Remember it",
-    "help.rememberBody": "Names you get right come back later, just before you would forget them (spaced review). Knowledge on the setup screen shows what is due. \u201C% new\u201D on the destination card is how much of the route you have not ridden before.",
+    "help.rememberBody": "Names you get right come back later, just before you would forget them (spaced review). Knowledge on the setup screen shows what is due.",
     // --- Mission briefing -----------------------------------------------------
     "mission.destination": "your destination",
     "mission.city": "the city",
@@ -878,10 +897,6 @@
     "postcard.saveError": "Could not save, try again",
     "postcard.save": "Save postcard",
     "feedback.reportProblem": "Report a problem",
-    "ride.hint.keys": "Arrow Keys / WASD - Drive    SPACE - Drift    TAB - Map    -/+ Zoom",
-    "ride.hint.touch": "Left side: Steer    Right side: Gas/Brake    Double-tap: Drift",
-    "ride.introStreets": "Navigate the real street network and name each street after you turn",
-    "ride.introCanals": "Navigate the real canal network and name each waterway after you turn",
     "ride.introTransit": "Ride real tram corridors and name the lines and stops",
     "ride.nextRoute": "Next route",
     "ride.nextStop": "Next stop",
@@ -969,19 +984,6 @@
     "poi.chip.market": "Market",
     "poi.chip.place": "Place",
     "poi.seriesPart": "Part {n} of {m} of {series}.",
-    "ride.rules.title": "HOW TO PLAY",
-    "ride.rules.bike1": "1. Use WASD or the arrow keys to steer the bike",
-    "ride.rules.bike2": "2. Stay on mapped streets; the road guard keeps you on the network",
-    "ride.rules.bike3": "3. After entering a differently named street, name it",
-    "ride.rules.boat1": "1. Use WASD or the arrow keys to steer the boat",
-    "ride.rules.boat2": "2. The boat slows dramatically when it leaves mapped water",
-    "ride.rules.boat3": "3. After entering a differently named waterway, name it",
-    "ride.rules.transit1": "1. Follow the mapped corridor toward the destination",
-    "ride.rules.transit2": "2. Stops and line names are the questions here",
-    "ride.rules.transit3": "3. After entering a differently named line, name it",
-    "ride.rules.labels": "4. Map labels are hidden: navigate from the shape of the city",
-    "ride.rules.map": "5. TAB toggles the overview map; -/+ changes zoom",
-    "ride.rules.prototype": "6. This is an early prototype \u2014 feedback is the point",
     "finish.destination": "your destination",
     "finish.newNames.one": "{count} new name",
     "finish.newNames.other": "{count} new names",
@@ -1088,6 +1090,7 @@
     "delivery.help.inBuurt": "It is in {buurt}.",
     "delivery.help.passerBy": "A passer-by: \u201C{words}\u201D",
     "delivery.help.title": "HELP",
+    "delivery.cornerOf": "corner of {cross}",
     "delivery.deliverTo": "Deliver to",
     "delivery.trend.warmer": "Getting warmer",
     "delivery.trend.colder": "Getting colder",
@@ -1131,6 +1134,9 @@
     "setup.view.headingHint": "Platte kaart, draait met je mee",
     "setup.view.chase": "Volgcam",
     "setup.view.chaseHint": "Laag 3D, achter het voertuig",
+    "setup.view.closeHint": "Laag 3D, vlak achter je. V wisselt het beeld",
+    "setup.view.saddle": "Eerste persoon",
+    "setup.view.saddleHint": "3D, vanuit het zadel. V wisselt het beeld",
     "setup.view.cockpit": "Cockpit",
     "setup.view.cockpitHint": "Laag 3D, over de motorkap",
     "setup.route": "Route",
@@ -1338,6 +1344,9 @@
     "hud.zoom": "Zoom {percent}%",
     "hud.streak": "{streak} op rij \xB7 {mult}\xD7",
     "hud.streakCompact": "{streak}\xD7op rij",
+    "hud.rideTo": "Rijd naar",
+    "hud.rideToDue": "Rijd naar een straat die je al kent",
+    "hud.rideToDueLine": "Je krijgt de naam als vraag zodra je er bent.",
     "hud.toDestination": "naar {name}",
     "hud.lap": "RONDE {current} / {total}",
     "hud.complete": "{percent}% VOLTOOID",
@@ -1487,7 +1496,7 @@
     "help.nameTitle": "Benoem het",
     "help.nameBody": "Sla je een nieuwe gracht of straat in, dan stopt de rit om de naam te vragen. Kies hem, typ hem, of kies Geen idee \u2014 hoe dan ook zie je het antwoord, en de juiste naam licht op de kaart op. Niets op het scherm verklapt de naam voor je antwoordt.",
     "help.rememberTitle": "Onthoud het",
-    "help.rememberBody": "Namen die je goed hebt, komen later terug, net voordat je ze zou vergeten (gespreide herhaling). Kennis op het startscherm laat zien wat er te doen is. \u201C% nieuw\u201D op de bestemmingskaart is hoeveel van de route je nog niet eerder reed.",
+    "help.rememberBody": "Namen die je goed hebt, komen later terug, net voordat je ze zou vergeten (gespreide herhaling). Kennis op het startscherm laat zien wat er te doen is.",
     // --- Opdrachtregel --------------------------------------------------------
     "mission.destination": "je bestemming",
     "mission.city": "de stad",
@@ -1742,10 +1751,6 @@
     "postcard.saveError": "Opslaan mislukte, probeer opnieuw",
     "postcard.save": "Postkaart opslaan",
     "feedback.reportProblem": "Meld een probleem",
-    "ride.hint.keys": "Pijltjes / WASD - Rijden    SPATIE - Driften    TAB - Kaart    -/+ Zoom",
-    "ride.hint.touch": "Links: Sturen    Rechts: Gas/Rem    Dubbeltik: Driften",
-    "ride.introStreets": "Rijd door het echte stratennetwerk en benoem elke straat na de bocht",
-    "ride.introCanals": "Rijd door het echte grachtennetwerk en benoem elke waterweg na de bocht",
     "ride.introTransit": "Rijd echte tramcorridors en benoem de lijnen en haltes",
     "ride.nextRoute": "Volgende route",
     "ride.nextStop": "Volgende stop",
@@ -1833,19 +1838,6 @@
     "poi.chip.market": "Markt",
     "poi.chip.place": "Plek",
     "poi.seriesPart": "Deel {n} van {m} van {series}.",
-    "ride.rules.title": "HOE SPEEL JE",
-    "ride.rules.bike1": "1. Stuur de fiets met WASD of de pijltjestoetsen",
-    "ride.rules.bike2": "2. Blijf op gemapte straten; de wegbeveiliging houdt je op het netwerk",
-    "ride.rules.bike3": "3. Sla je een anders genoemde straat in, benoem die dan",
-    "ride.rules.boat1": "1. Stuur de boot met WASD of de pijltjestoetsen",
-    "ride.rules.boat2": "2. De boot vertraagt sterk zodra hij gemapt water verlaat",
-    "ride.rules.boat3": "3. Vaar je een anders genoemde waterweg in, benoem die dan",
-    "ride.rules.transit1": "1. Volg de gemapte corridor richting de bestemming",
-    "ride.rules.transit2": "2. Haltes en lijnnamen zijn hier de vragen",
-    "ride.rules.transit3": "3. Stap je over op een anders genoemde lijn, benoem die dan",
-    "ride.rules.labels": "4. Kaartlabels zijn verborgen: navigeer op de vorm van de stad",
-    "ride.rules.map": "5. TAB wisselt de overzichtskaart; -/+ verandert de zoom",
-    "ride.rules.prototype": "6. Dit is een vroeg prototype \u2014 feedback is het doel",
     "finish.destination": "je bestemming",
     "finish.newNames.one": "{count} nieuwe naam",
     "finish.newNames.other": "{count} nieuwe namen",
@@ -1950,6 +1942,7 @@
     "delivery.help.inBuurt": "Het is in {buurt}.",
     "delivery.help.passerBy": "Een voorbijganger: \u201E{words}\u201D",
     "delivery.help.title": "HULP",
+    "delivery.cornerOf": "hoek {cross}",
     "delivery.deliverTo": "Bezorgen bij",
     "delivery.trend.warmer": "Warmer",
     "delivery.trend.colder": "Kouder",
@@ -9355,6 +9348,7 @@ ${register}` : detail,
       const hood = this.neighborhoods.find((area) => area.name === this.currentNeighborhood) || detectedHood;
       if (this.currentNeighborhood) this._visitedNeighborhoods.add(this.currentNeighborhood);
       if (this.currentNeighborhood && this.currentNeighborhood !== this._previousNeighborhood) {
+        const startedHere = rideHudOn() && !this.freeRide && !this._previousNeighborhood;
         this._previousNeighborhood = this.currentNeighborhood;
         this._neighborhoodEnteredAt = this.raceTime;
         const cityId = this.cityId || "amsterdam";
@@ -9368,7 +9362,7 @@ ${register}` : detail,
           this.currentNeighborhood
         );
         const checklistEntry = !!this.freeRide && !!this._freeRideChecklistCaption?.(this.currentNeighborhood);
-        this._postcardPending = checklistEntry || postcardOnEntry({
+        this._postcardPending = checklistEntry || !startedHere && postcardOnEntry({
           now: this.raceTime,
           priorEntries,
           lastTriviaAt: this._lastTriviaAt ?? null,
@@ -9382,6 +9376,7 @@ ${register}` : detail,
       })) {
         this._postcardPending = this.currentNeighborhood;
       }
+      if (this._delivery && rideHudOn()) this._postcardPending = null;
       if (this._neighborhoodNotice && (this._neighborhoodNoticeTimer <= 0 || this._landmarkNotice)) {
         this._neighborhoodNoticeTimer = 0;
         this._neighborhoodNotice = null;

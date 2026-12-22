@@ -20,6 +20,7 @@ import { inkMap, signStrip, type ArrivalAction, type ArrivalCardModel } from './
 import { drawEnamelSign, enamelSignLayout, signRevealPose } from '../enamelSign';
 import { worldToLatLng } from '../runShareCard';
 import { t as tr } from '../../i18n/index.ts';
+import { rideHudOn, type RideHudGoal } from './rideHud';
 
 /** The door shows from this close (the design's 40 m). */
 export const CUSTOMER_VISIBLE_M = 40;
@@ -231,10 +232,27 @@ class GameDeliveryRuntime {
     this._deliverySyncHud();
   }
 
+  /** The order as the riding screen's goal card (rideHud.ts): the address, one sentence, one help button. */
+  _deliveryGoal(this: DeliveryHost & GameDeliveryRuntime, needleDeg: number | null): RideHudGoal | null {
+    const round = this._delivery;
+    const order = round?.phase === 'riding' ? round.current : null;
+    if (!round || !order) return null;
+    const step = stepAfter(round);
+    const inBuurt = order.form === 'buurt' && !!order.buurt;
+    return {
+      kind: 'delivery',
+      label: tr('delivery.deliverTo'),
+      sign: { name: order.street, sub: inBuurt ? order.buurt : tr('delivery.cornerOf', { cross: order.cross }) },
+      needleDeg,
+      line: round.said || undefined,
+      help: step ? { id: step, label: tr(`delivery.help.${step}`) } : null,
+    };
+  }
+
   /** The help strip in the overlay, while an order is being ridden. */
   _deliverySyncHud(this: DeliveryHost & GameDeliveryRuntime): void {
     const round = this._delivery;
-    const riding = !!round && round.phase === 'riding' && this.state === 4;
+    const riding = !rideHudOn() && !!round && round.phase === 'riding' && this.state === 4;
     let hud: DeliveryHudState | null = null;
     if (riding) {
       const step = nextHelp(round!.help);
@@ -257,7 +275,7 @@ class GameDeliveryRuntime {
   _deliveryHelp(this: DeliveryHost & GameDeliveryRuntime, want?: HelpStep): void {
     const round = this._delivery;
     if (!round?.current || round.phase !== 'riding') return;
-    const step = nextHelp(round.help);
+    const step = stepAfter(round);
     if (!step || (want && want !== step)) return;
     round.help = [...round.help, step];
     if (step === 'buurt') {
@@ -558,6 +576,12 @@ class GameDeliveryRuntime {
     if (this.input.wasPressed('KeyE')) { this._deliveryAction('delivery:end'); return true; }
     return true;
   }
+}
+
+/** The next help step. An address given by its neighbourhood already answers "which buurt", so that one is skipped. */
+function stepAfter(round: DeliveryRound): HelpStep | null {
+  const told = rideHudOn() && round.current?.form === 'buurt' && !!round.current.buurt;
+  return nextHelp(told ? [...round.help, 'buurt'] : round.help);
 }
 
 function pathLengthPx(path: readonly Point[]): number {
