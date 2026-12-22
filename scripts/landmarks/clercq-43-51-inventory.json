@@ -1,0 +1,117 @@
+{
+ "schemaVersion": 1,
+ "id": "clercq-43-51",
+ "pand": "0363100012152349",
+ "brief": "scripts/landmarks/clercq-odd-builder.ts",
+ "signature": [
+  "street-gables",
+  "stone-window-blocks",
+  "iron-balconies",
+  "side-street-row",
+  "iron-balconies-side"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 340,
+   "lengthM": 28.6,
+   "centre": [
+    4.8708668,
+    52.3709408
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_00452",
+   "capturedAt": "2025-07-03T08:55:20Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "stepped gables with arched attic windows",
+     "approxSizeM": [
+      3.0,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00452",
+     "plan": "modelled",
+     "how": "pieces.ts gable and archedLight"
+    },
+    {
+     "id": "stone-window-blocks",
+     "kind": "other",
+     "where": "pale stone blocks at the corners of the brick window heads",
+     "approxSizeM": [
+      1.3,
+      0.4
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00452",
+     "plan": "modelled",
+     "how": "pieces.ts sashWindow and the heads of the builder"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies with double doors on the middle bays",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00452",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.5
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00452",
+     "plan": "modelled",
+     "how": "retail bays and doors in the builder's ground storey"
+    }
+   ]
+  },
+  {
+   "tag": "w02-bilderdijkstraat",
+   "bearing": 272,
+   "lengthM": 45.6,
+   "centre": [
+    4.8706146,
+    52.3705474
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-53-44_00562",
+   "capturedAt": "2025-07-31T11:07:39Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "side-street-row",
+     "kind": "other",
+     "where": "the row round the corner on Bilderdijkstraat, a gable every second house",
+     "approxSizeM": [
+      45,
+      18
+     ],
+     "seenIn": "recording_2025-07-31_10-53-44_00562",
+     "plan": "simplified",
+     "how": "clercq-odd-builder.ts; window heads are a plain brick band without the stone blocks"
+    },
+    {
+     "id": "iron-balconies-side",
+     "kind": "other",
+     "where": "black iron balconies with double doors on the middle bays",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-31_10-53-44_00562",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    }
+   ]
+  }
+ ]
+}

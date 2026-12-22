@@ -259,7 +259,7 @@ const CLERCQ_96_TAGS: Readonly<Record<string, SlotTag>> = {
 };
 /** De Clercqstraat 110-122 (1931, clercq-110-builder.ts). Set by eye beside the south side's rows on the panoramas of 2025. */
 const CLERCQ_110_TAGS: Readonly<Record<string, SlotTag>> = {
-  brick: {slot: 'brick', measured: '#80665a', why: 'the brown fronts'},
+  brick: {slot: 'brick', measured: '#766353', why: 'the brown fronts'},
   greyBrick: {slot: 'brick', measured: '#6a574d', why: 'the darker brick heads over the windows'},
   slate: {slot: 'slate', measured: '#5d6062', why: 'the roofs'},
   ochre: {slot: 'paint', measured: '#dfdccf', why: 'white gutters and dormers, the plaster of nos. 42 and 44'},
@@ -276,7 +276,7 @@ const CLERCQ_110_TAGS: Readonly<Record<string, SlotTag>> = {
 };
 /** De Clercqstraat 126-136 (1931, clercq-110-builder.ts). Set by eye beside the south side's rows on the panoramas of 2025. */
 const CLERCQ_126_TAGS: Readonly<Record<string, SlotTag>> = {
-  brick: {slot: 'brick', measured: '#80665a', why: 'the brown fronts'},
+  brick: {slot: 'brick', measured: '#766353', why: 'the brown fronts'},
   greyBrick: {slot: 'brick', measured: '#6a574d', why: 'the darker brick heads over the windows'},
   slate: {slot: 'slate', measured: '#5d6062', why: 'the roofs'},
   ochre: {slot: 'paint', measured: '#dfdccf', why: 'white gutters and dormers, the plaster of nos. 42 and 44'},
@@ -332,7 +332,7 @@ const CLERCQ_59_TAGS: Readonly<Record<string, SlotTag>> = {
 };
 /** De Clercqstraat 29-41 (1901, clercq-odd-builder.ts). Set by eye beside the south side's rows on the panoramas of 2021 to 2025. */
 const CLERCQ_29_TAGS: Readonly<Record<string, SlotTag>> = {
-  brick: {slot: 'brick', measured: '#876a5d', why: 'the brown fronts'},
+  brick: {slot: 'brick', measured: '#7d6757', why: 'the brown fronts'},
   greyBrick: {slot: 'brick', measured: '#6d564c', why: 'the arches and the darker fronts'},
   sandstone: {slot: 'brick', measured: '#675850', why: 'the fronts of another brick in this row'},
   slate: {slot: 'slate', measured: '#5a5c5d', why: 'the mansards'},
@@ -351,7 +351,7 @@ const CLERCQ_29_TAGS: Readonly<Record<string, SlotTag>> = {
 };
 /** De Clercqstraat 43-51 (1901, clercq-odd-builder.ts). Set by eye beside the south side's rows on the panoramas of 2021 to 2025. */
 const CLERCQ_43_TAGS: Readonly<Record<string, SlotTag>> = {
-  brick: {slot: 'brick', measured: '#876a5d', why: 'the brown fronts'},
+  brick: {slot: 'brick', measured: '#7d6757', why: 'the brown fronts'},
   greyBrick: {slot: 'brick', measured: '#6d564c', why: 'the arches and the darker fronts'},
   slate: {slot: 'slate', measured: '#5a5c5d', why: 'the mansards'},
   ochre: {slot: 'paint', measured: '#dfdccf', why: 'white eaves, dormers and keystones'},
@@ -388,7 +388,7 @@ const CLERCQ_17_TAGS: Readonly<Record<string, SlotTag>> = {
 };
 /** De Clercqstraat 1-15 (1899, clercq-odd-builder.ts). Set by eye beside the south side's rows on the panoramas of 2021 to 2025. */
 const CLERCQ_1_TAGS: Readonly<Record<string, SlotTag>> = {
-  brick: {slot: 'brick', measured: '#886d61', why: 'the brown fronts'},
+  brick: {slot: 'brick', measured: '#806b5c', why: 'the brown fronts'},
   greyBrick: {slot: 'brick', measured: '#6f594f', why: 'the arches and the darker fronts'},
   slate: {slot: 'slate', measured: '#5a5c5d', why: 'the mansards'},
   ochre: {slot: 'paint', measured: '#dfdccf', why: 'white eaves, dormers and keystones'},
@@ -401,22 +401,6 @@ const CLERCQ_1_TAGS: Readonly<Record<string, SlotTag>> = {
   dark: {slot: 'paint', measured: '#1f2422', why: 'ironwork'},
   pink: {slot: 'slate', measured: '#938974', why: 'lead edge along the flat roofs'},
   gold: {slot: 'brick', measured: '#6f594f', why: 'brickwork over ground floor windows'},
-  glass: {slot: 'glass', why: 'window glass'},
-};
-/** De Clercqstraat 2-6 (1898, clercq-odd-builder.ts). Set by eye beside the south side's rows on the panoramas of 2021 to 2025. */
-const CLERCQ_2_TAGS: Readonly<Record<string, SlotTag>> = {
-  brick: {slot: 'brick', measured: '#8f7d71', why: 'the brown fronts'},
-  greyBrick: {slot: 'brick', measured: '#76665c', why: 'the arches and the darker fronts'},
-  slate: {slot: 'slate', measured: '#5a5c5d', why: 'the mansards'},
-  ochre: {slot: 'paint', measured: '#dfdccf', why: 'white eaves, dormers and keystones'},
-  white: {slot: 'paint', measured: '#e4e1d6', why: 'painted shop fronts'},
-  frame: {slot: 'frame', measured: '#e4e2d8', why: 'window frames'},
-  copper: {slot: 'slate', measured: '#55565a', why: 'flat roofs'},
-  stone: {slot: 'stone', measured: '#a5a49c', why: 'stone blocks, sills, copings'},
-  concrete: {slot: 'paint', measured: '#4a4f54', why: 'grey shop fronts and plinths'},
-  dark: {slot: 'paint', measured: '#1f2422', why: 'ironwork'},
-  pink: {slot: 'slate', measured: '#938974', why: 'lead edge along the flat roofs'},
-  gold: {slot: 'brick', measured: '#76665c', why: 'brickwork over ground floor windows'},
   glass: {slot: 'glass', why: 'window glass'},
 };
 /** De Clercqstraat 111-129 (1911, clercq-111-builder.ts). Set by eye beside nos. 79-109 on the panoramas of 2025-06-18 and 2025-07-31. */
@@ -1972,7 +1956,6 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'clercq-43-51': CLERCQ_43_TAGS,
   'clercq-17-27': CLERCQ_17_TAGS,
   'clercq-1-15': CLERCQ_1_TAGS,
-  'clercq-2-6': CLERCQ_2_TAGS,
   'clercq-110-122': CLERCQ_110_TAGS,
   'clercq-126-136': CLERCQ_126_TAGS,
   'clercq-42-50': CLERCQ_42_TAGS,

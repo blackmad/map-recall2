@@ -1,0 +1,104 @@
+{
+ "schemaVersion": 1,
+ "id": "clercq-1-15",
+ "pand": "0363100012236815",
+ "brief": "scripts/landmarks/clercq-odd-builder.ts",
+ "signature": [
+  "street-gables",
+  "keystones",
+  "iron-balconies",
+  "box-bay"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 340,
+   "lengthM": 43.1,
+   "centre": [
+    4.8736624,
+    52.3715775
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_00404",
+   "capturedAt": "2025-07-03T08:52:13Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "small volute gables with an attic window",
+     "approxSizeM": [
+      2.6,
+      2.6
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00404",
+     "plan": "modelled",
+     "how": "pieces.ts gable and archedLight"
+    },
+    {
+     "id": "keystones",
+     "kind": "other",
+     "where": "white keystones over the windows",
+     "approxSizeM": [
+      0.3,
+      0.5
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00404",
+     "plan": "modelled",
+     "how": "clercq-odd-builder.ts key"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies with double doors on the middle bays",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00404",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.5
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00404",
+     "plan": "modelled",
+     "how": "retail bays and doors in the builder's ground storey"
+    }
+   ]
+  },
+  {
+   "tag": "w02-side",
+   "bearing": 75,
+   "lengthM": 13.6,
+   "centre": [
+    4.8740099,
+    52.3715764
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_10-58-37_00465",
+   "capturedAt": "2025-07-03T11:15:01Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "box-bay",
+     "kind": "other",
+     "where": "white box window over the ground storey",
+     "approxSizeM": [
+      2.4,
+      2.2
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_00465",
+     "plan": "modelled",
+     "how": "pieces.ts bayWindow"
+    }
+   ]
+  }
+ ]
+}

@@ -512,7 +512,7 @@ import {buildClercqRow} from './clercq-row-builder';
 import {buildClercq95Row} from './clercq-95-builder';
 import {buildClercq79Row} from './clercq-79-builder';
 import {buildClercq111Row} from './clercq-111-builder';
-import {buildClercq1Row, buildClercq2Row, buildClercq17Row, buildClercq29Row, buildClercq43Row, buildClercq59Row} from './clercq-odd-builder';
+import {buildClercq1Row, buildClercq17Row, buildClercq29Row, buildClercq43Row, buildClercq59Row} from './clercq-odd-builder';
 import {buildClercq110Row, buildClercq126Row} from './clercq-110-builder';
 import {buildClercq42Row} from './clercq-42-builder';
 import {buildClercq84Row, buildClercq96Row} from './clercq-84-builder';
@@ -1761,7 +1761,6 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='clercq-43-51')buildClercq43Row(w,d,helpers);
     else if(id==='clercq-17-27')buildClercq17Row(w,d,helpers);
     else if(id==='clercq-1-15')buildClercq1Row(w,d,helpers);
-    else if(id==='clercq-2-6')buildClercq2Row(w,d,helpers);
     else if(id==='clercq-52-66')buildClercq52Row(w,d,helpers);
     else if(id==='clercq-68-82')buildClercq68Row(w,d,helpers);
     else if(id==='clercq-111-129')buildClercq111Row(w,d,helpers);

@@ -151,6 +151,10 @@ export const LOD2_MAX_TRIANGLES = 1500;
 export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'sportstraat-gratama-west': 700, 'sportstraat-gratama-noord': 700, 'sportstraat-gratama-oost': 700,
   'theseusstraat-gratama-noord': 700, 'theseusstraat-gratama-zuid': 700,
+  // De Clercqstraat rows (2026-12-22): fifteen plain fronts of one street; three to ten pands each, 19 to 33 KB at the default caps
+  'clercq-95-109': 420, 'clercq-79-93': 420, 'clercq-111-129': 420, 'clercq-52-66': 420, 'clercq-68-82': 420, 'clercq-84-94': 420,
+  'clercq-96-108': 420, 'clercq-110-122': 420, 'clercq-126-136': 420, 'clercq-42-50': 420, 'clercq-59-77': 420, 'clercq-29-41': 420,
+  'clercq-43-51': 420, 'clercq-17-27': 420, 'clercq-1-15': 420,
   // Peters' Amstelveenseweg complex (2026-12-07): two of its three pieces have under 6 pands, ~28 KB each at 1,500
   'peters-amstelveenseweg': 600, 'peters-eosstraat': 600,
   // Stuyt's Jozef Israëlskade blocks (2026-12-07): 140 m fronts of one height, 26 KB each at 1,500 triangles

@@ -1,16 +1,16 @@
 /**
- * De Clercqstraat 1-77 and 2-6, the older half (1898-1905): forty-odd fronts of one kind. Three windows wide, balcony doors on one of them, a brick
+ * De Clercqstraat 1-77, the older half (1898-1905): forty-odd fronts of one kind. Three windows wide, balcony doors on one of them, a brick
  * gable or a dormer over the doors. What differs per house is where the columns stand, the heads over the windows, the gable's outline and the shop.
  * `house` below draws one; the pieces are those of amsterdam-1900/pieces.ts and clercq-84-builder.ts.
  *
  * Read off rectified panoramas of 2025-06-18 to 2025-07-31; nos. 29-43 and 69 stood in scaffolding or behind a tram then and are from 2021 to 2023
  * (Gemeente Amsterdam, CC BY 4.0). On the south side the numbers rise from left to right, seen from the street.
- * Not measured, repeated from their neighbours: the bays behind the trees in the Bilderdijkstraat, no. 2's side front above the first floor.
+ * Not measured, repeated from their neighbours: the bays behind the trees in the Bilderdijkstraat.
  */
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import type {P2} from './hand-block-kit';
-import {archedLight, balcony, balconyDoors, bayWindow, blockBody, consoleCornice, curve, Pen, rect, sashWindow, tripleDoors, type Col, type Look, type Pt, type Slope} from './amsterdam-1900/pieces';
+import {archedLight, archRing, balcony, balconyDoors, bayWindow, blockBody, consoleCornice, curve, Pen, rect, sashWindow, tripleDoors, type Col, type Look, type Pt, type Slope} from './amsterdam-1900/pieces';
 import {length, point as along, type Ground} from './clercq-95-builder';
 import {eaves} from './clercq-79-builder';
 import {arched, body, crown, finish, point, type Floor, type Gable, type Rest} from './clercq-84-builder';
@@ -35,8 +35,8 @@ function house(b: BuildingTools, a: P2, z: P2, o: House, more?: (p: Pen, W: numb
   finish(p, holes, {...o, k, slope: o.slope, gables: o.gables});
   if (!o.bare) body(b, p.f, k, o.party ?? [], o.slope);
 }
-/** A flat brick head with a white keystone. */
-function key(p: Pen, k: Look, t: number, w: number, y: number) { p.face(rect(t - w / 2 - 0.05, t + w / 2 + 0.05, y + 0.08, y + 0.3), [], 0.014, k.arch); p.face([[t - 0.09, y + 0.05], [t + 0.09, y + 0.05], [t + 0.14, y + 0.42], [t - 0.14, y + 0.42]], [], 0.03, TRIM); }
+/** A shallow brick arch with a white keystone. */
+function key(p: Pen, k: Look, t: number, w: number, y: number) { archRing(p, {t, w: w + 0.02, sill: y - 1, spring: y + 0.05, crown: y + 0.05 + Math.min(0.2, w * 0.13)}, k.arch, {th: 0.24}); p.face([[t - 0.09, y + 0.05], [t + 0.09, y + 0.05], [t + 0.14, y + 0.42], [t - 0.14, y + 0.42]], [], 0.03, TRIM); }
 const light = (p: Pen, k: Look, t: number, w: number, sill: number, head: number, n = 1) => (attic: Pt[][]) => { for (let i = 0; i < n; i++) sashWindow(p, attic, k, {t: t - w / 2 + w / n * (i + 0.5), w: w / n - 0.02, sill, head, ...BARE}); };
 type Lights = (p: Pen, k: Look) => (attic: Pt[][]) => void;
 /** The gables need the front they stand on: they are given as makers and bound here. */
@@ -76,11 +76,11 @@ export function buildClercq59Row(_w: number, _d: number, b: BuildingTools) {
   // no. 77, the corner with its stepped gables
   {
     const c0 = F[10], c1: P2 = [-63.92, 10.89], end: P2 = [-62.3, 14.93], k = DARK, corner = (p: Pen, t0: number, t1: number) => { eaves(p, t0, t1, e); };
-    house(b, F[9], c0, {k, S, slope, heads: 'ears', lip: corner, bare: true, ends: [0, slope.lean], cols: [{t: 1.45}, {t: 3.35}, {t: 6.55, w: 1.2}, {t: 9.9, w: 1.15}], dormers: [{t: 3.5, w: 0.85}, {t: 9.5, w: 0.85}], gables: gab(b, F[9], c0, e, k, [{l: 5.4, r: 7.75, sh: 15.7, top: 18.0, shape: 'steps', lights: round(6.58, 1.0, 14.35, 15.3)}]),
+    house(b, F[9], c0, {k, S, slope, heads: 'plain', lip: corner, bare: true, ends: [0, slope.lean], cols: [{t: 1.45}, {t: 3.35}, {t: 6.55, w: 1.2}, {t: 9.9, w: 1.15}], dormers: [{t: 3.5, w: 0.85}, {t: 9.5, w: 0.85}], gables: gab(b, F[9], c0, e, k, [{l: 5.4, r: 7.75, sh: 15.7, top: 18.0, shape: 'steps', lights: round(6.58, 1.0, 14.35, 15.3)}]),
       g: {col: TRIM, paint: [[0, 11.53]], shops: [shop(0.7, 4.1, TRIM, 0.45, 2.65, 0.95), shop(4.7, 7.6, TRIM, 0.45, 2.65, 0.95), shop(8.2, 11.1, TRIM, 0.45, 2.65, 0.95)]}});
     const c = length({a: c0, b: c1});
-    house(b, c0, c1, {k: {...k, iron: 'green', sill: 'green'}, S, slope, heads: 'ears', bare: true, cols: [{t: c / 2, w: 1.15, door: 0, wide: c - 0.1}], gables: gab(b, c0, c1, e, k, [{l: 0, r: c, sh: 15.6, top: 18.2, shape: 'steps', lights: round(c / 2, 0.95, 14.35, 15.3)}]), g: {col: TRIM, paint: [[0, c]], doors: [at(c / 2 - 0.5, undefined, 1.0)]}});
-    house(b, c1, end, {k, S, slope, heads: 'ears', lip: corner, bare: true, ends: [slope.lean, 0], cols: [{t: 0.85, w: 1.15}, {t: 2.85, w: 1.15}], g: {street: 'Bilderdijkkade', col: TRIM, paint: [[0, 2.95]], shops: [shop(0.35, 2.7, TRIM, 0.6, 2.65, 0.95)], doors: [at(3.2)]}});
+    house(b, c0, c1, {k: {...k, iron: 'green', sill: 'green'}, S, slope, heads: 'plain', bare: true, cols: [{t: c / 2, w: 1.15, door: 0, wide: c - 0.1}], gables: gab(b, c0, c1, e, k, [{l: 0, r: c, sh: 15.6, top: 18.2, shape: 'steps', lights: round(c / 2, 0.95, 14.35, 15.3)}]), g: {col: TRIM, paint: [[0, c]], doors: [at(c / 2 - 0.5, undefined, 1.0)]}});
+    house(b, c1, end, {k, S, slope, heads: 'plain', lip: corner, bare: true, ends: [slope.lean, 0], cols: [{t: 0.85, w: 1.15}, {t: 2.85, w: 1.15}], g: {street: 'Bilderdijkkade', col: TRIM, paint: [[0, 2.95]], shops: [shop(0.35, 2.7, TRIM, 0.6, 2.65, 0.95)], doors: [at(3.2)]}});
     blockBody(b, [F[9], c0, c1, end, [-52.99, 11.59]], [0, 1, 2], {eaves: e, roof: slope.roof, lean: slope.lean}, k.wall, 'copper');
   }
 }
@@ -93,7 +93,7 @@ function common(b: BuildingTools) {
   const F: P2[] = [[-13.27, 2.08], [-18.55, 3.96], [-24.47, 6.05], [-30.39, 8.21], [-35.78, 10.15], [-41.17, 12.11], [-46.55, 14.07], [-51.94, 16.03]];
   const grey = (o: Partial<Ground>): Ground => ({col: GREY, paint: [[0, 6.3]], ...o});
   const col = (m: number, high: boolean): Top => ({l: m - 1.05, r: m + 1.05, top: high ? 16.3 : 15.35, shape: 'column', lights: round(m, 1.05, high ? 13.75 : 12.8, high ? 14.95 : 14.0)});
-  const one = (a: P2, z: P2, m: [number, number, number], high: boolean, g: Ground, o: Partial<House> = {}, from = 1) => { const s = high ? hi : lo; house(b, a, z, {S: high ? HIGH : LOW, slope: s, lip: band(s.eaves), heads: 'ears', bars: high ? undefined : 0.21, cols: [{t: m[0], w: 1.12}, {t: m[1], door: from}, {t: m[2], w: 1.12}], gables: gab(b, a, z, s.eaves, RED, [col(m[1], high)]), g: {...g, paint: [[0, length({a, b: z})]]}, ...o}); };
+  const one = (a: P2, z: P2, m: [number, number, number], high: boolean, g: Ground, o: Partial<House> = {}, from = 1) => { const s = high ? hi : lo; house(b, a, z, {S: high ? HIGH : LOW, slope: s, lip: band(s.eaves), heads: 'plain', bars: high ? undefined : 0.21, cols: [{t: m[0], w: 1.12}, {t: m[1], door: from}, {t: m[2], w: 1.12}], gables: gab(b, a, z, s.eaves, RED, [col(m[1], high)]), g: {...g, paint: [[0, length({a, b: z})]]}, ...o}); };
   return {hi, lo, HIGH, LOW, band, F, grey, col, one};
 }
 /** Nos. 29 to 41. */
@@ -127,8 +127,8 @@ export function buildClercq43Row(_w: number, _d: number, b: BuildingTools) {
   // nos. 49 and 51, the corner of the Bilderdijkstraat, and three more houses of the same design down that street
   {
     const c0: P2 = [-28.88, -4.14], c1: P2 = [-30.36, -2.41], s1: P2 = [-32.01, 11.96], s2: P2 = [-32.88, 24.03], s3: P2 = [-33.39, 39.35], s4: P2 = [-33.18, 57.47], side = 'Bilderdijkstraat', c = length({a: c0, b: c1}), lip = band(lo.eaves);
-    house(b, F[7], c0, {S: LOW, slope: lo, lip, heads: 'ears', bare: true, ends: [0, lo.lean], cols: [{t: 1.9, w: 1.12}, {t: 3.72, door: 1}, {t: 5.5, w: 1.12}, {t: 7.7, w: 0.95}, {t: 9.1, w: 0.95}, {t: 10.45, w: 0.95}], gables: gab(b, F[7], c0, lo.eaves, RED, [col(3.72, false)]), dormers: [{t: 9.1, w: 1.15}], g: grey({paint: [[0, 11.4]], shops: [shop(1.1, 4.9), shop(7.8, 10.8)], doors: [at(5.35), at(6.75)]})});
-    house(b, c0, c1, {k: {...RED, iron: 'green', sill: 'green'}, S: LOW, slope: lo, heads: 'ears', bare: true, cols: [{t: c / 2, door: 1, wide: c - 0.2}], gables: [{l: 0, r: c, shoulder: 16.2, line: [[0, lo.eaves], [0, 16.2], [c, 16.2], [c, lo.eaves]], coping: 'stone', hoist: 15.8, lights: round(c / 2, 1.05, 13.0, 14.6)(new Pen(b, {a: c0, b: c1}), RED)}], g: grey({paint: [[0, c]], shops: [shop(0.3, c - 0.3)]})});
+    house(b, F[7], c0, {S: LOW, slope: lo, lip, heads: 'plain', bare: true, ends: [0, lo.lean], cols: [{t: 1.9, w: 1.12}, {t: 3.72, door: 1}, {t: 5.5, w: 1.12}, {t: 7.7, w: 0.95}, {t: 9.1, w: 0.95}, {t: 10.45, w: 0.95}], gables: gab(b, F[7], c0, lo.eaves, RED, [col(3.72, false)]), dormers: [{t: 9.1, w: 1.15}], g: grey({paint: [[0, 11.4]], shops: [shop(1.1, 4.9), shop(7.8, 10.8)], doors: [at(5.35), at(6.75)]})});
+    house(b, c0, c1, {k: {...RED, iron: 'green', sill: 'green'}, S: LOW, slope: lo, heads: 'plain', bare: true, cols: [{t: c / 2, door: 1, wide: c - 0.2}], gables: [{l: 0, r: c, shoulder: 16.2, line: [[0, lo.eaves], [0, 16.2], [c, 16.2], [c, lo.eaves]], coping: 'stone', hoist: 15.8, lights: round(c / 2, 1.05, 13.0, 14.6)(new Pen(b, {a: c0, b: c1}), RED)}], g: grey({paint: [[0, c]], shops: [shop(0.3, c - 0.3)]})});
     const run = (a: P2, z: P2, cols: Column[], tops: Top[], g: Partial<Ground>, o: Partial<House> = {}) => house(b, a, z, {S: LOW, slope: lo, lip, heads: 'plain', bare: true, bars: 0.3, cols, gables: gab(b, a, z, lo.eaves, RED, tops), g: grey({street: side, paint: [[0, length({a, b: z})]], ...g}), ...o});
     run(c1, s1, [{t: 4.1, w: 0.95}, {t: 5.42, w: 0.95}, {t: 7.3, w: 1.12}, {t: 9.05, door: 1}, {t: 10.9, w: 1.12}, {t: 13.25, w: 1.12}], [col(9.05, false)], {shops: [shop(0.8, 5.8), shop(6.6, 10.6)], doors: [at(10.85), at(12.45)]}, {ends: [lo.lean, 0], pipe: 12.05});
     run(s1, s2, [{t: 0.62, door: 1, w: 1.05, wide: 1.2}, {t: 2.35, w: 1.12}, {t: 4.75, w: 1.12}, {t: 6.55, door: 1}, {t: 8.4, w: 1.12}, {t: 10.75, w: 1.12}], [{l: 0.02, r: 1.65, top: 15.35, shape: 'column', lights: flat(0.82, 0.95, 12.9, 14.4)}, {l: 4.0, r: 9.1, sh: 14.5, top: 16.6, shape: 'crown', lights: round(6.55, 1.05, 13.0, 14.3)}], {shops: [shop(0.4, 2.9), shop(5.0, 8.9), shop(9.6, 11.9)], doors: [at(3.95)]});
@@ -197,17 +197,4 @@ export function buildClercq1Row(_w: number, _d: number, b: BuildingTools) {
     blockBody(b, [F[4], g0, g1, [-37.72, 10.3], [-31.6, 10.6]], [0, 1, 2], {eaves: 13.7, roof: 13.7, lean: 0.01}, 'brick', 'copper');
     blockBody(b, [[-37.72, 10.3], back, [-29.29, 17.7], [-31.6, 10.6]], [0], {eaves: e, roof: s.roof, lean: s.lean}, 'brick', 'copper');
   }
-}
-
-/** Nos. 2 to 6: three alike under one white cornice, tall white shop fronts, arched white dormers under a hood. */
-export function buildClercq2Row(_w: number, _d: number, b: BuildingTools) {
-  const S: Floor[] = [{sill: 5.72, head: 7.65, floor: 5.42}, {sill: 8.72, head: 10.6, floor: 8.4}, {sill: 11.7, head: 13.5, floor: 11.4}], s: Slope = {eaves: 15.5, roof: 16.7, lean: 0.8}, k: Look = {...RED, iron: 'stone', trim: 'ochre'};
-  const lip = (p: Pen, t0: number, t1: number) => consoleCornice(p, k, t0, t1, 15.5), F: P2[] = [[-10.72, 10.64], [-5.63, 8.78], [-0.44, 6.88], [4.75, 4.98]], back: P2 = [0.44, -6.88];
-  const top = (p: Pen, m: number) => { p.box(m - 0.8, m + 0.8, 15.6, 17.5, -1.4, -0.02, TRIM); p.box(m - 1.1, m + 1.1, 17.5, 17.9, -1.5, 0.3, TRIM); p.box(m - 0.5, m + 0.5, 15.85, 17.2, -0.03, 0.0, 'frame'); p.face(rect(m - 0.42, m - 0.03, 15.93, 17.1), [], 0.01, 'glass'); p.face(rect(m + 0.03, m + 0.42, 15.93, 17.1), [], 0.01, 'glass'); };
-  const pui = (p: Pen, W: number) => { p.box(0, W, 3.6, 5.2, 0, 0.06, TRIM); p.box(0, W, 5.0, 5.2, 0.06, 0.22, TRIM); };
-  const shops: Ground[] = [{shops: [shop(0.35, 4.0, PAINT, 0.55, 2.95, 0.5)], doors: [at(4.25, PAINT)]}, {shops: [shop(1.25, 4.85, PAINT, 0.55, 2.95, 0.5)], doors: [at(0.25, PAINT)]}, {shops: [shop(1.0, 4.5, PAINT, 0.55, 2.95, 0.5)], doors: [at(0.12, PAINT, 0.7), at(4.7, PAINT, 0.7)]}];
-  ([[0.95, 2.55, 4.15], [1.05, 2.68, 4.28], [1.0, 2.6, 4.2]] as const).forEach((m, i) => house(b, F[i], F[i + 1], {k, S, slope: s, lip, heads: 'keys', bare: i === 2, ends: i === 2 ? [0, s.lean] : undefined, cols: [{t: m[0]}, {t: m[1], w: 1.05, door: 0, wide: 1.85}, {t: m[2]}], pipe: i === 1 ? 0.12 : undefined, g: {paint: [[0, 5.53]], ...shops[i]}}, (p, W) => { pui(p, W); top(p, m[1]); }));
-  // no. 2's side front, with the two stone rings
-  house(b, F[3], back, {k, S, slope: s, lip, heads: 'keys', bare: true, ends: [s.lean, 0], cols: [{t: 1.2}, {t: 6.4}, {t: 9.5}], pipe: 12.4, g: {street: 'Nassaukade', shops: [shop(0.7, 5.3, GREY, 0.6, 2.8, 0.4), shop(6.2, 11.0, GREY, 0.6, 2.8, 0.4)]}}, p => { for (const f of S) p.put(new T.TorusGeometry(0.72, 0.13, 6, 18).translate(3.7, (f.sill + f.head) / 2 + 0.1, 0.03), STONE); p.box(0, 11.6, 3.7, 4.2, 0, 0.3, TRIM); });
-  blockBody(b, [F[2], F[3], back, [-4.75, -4.98]], [0, 1], {eaves: s.eaves, roof: s.roof, lean: s.lean}, 'brick', 'copper');
 }
