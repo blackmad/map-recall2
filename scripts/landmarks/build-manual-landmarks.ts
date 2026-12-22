@@ -313,6 +313,7 @@ import {buildHistoricMuseumLandmark} from './historic-museum-builders';
 import {buildHartMuseum} from './hart-museum-builder';
 import {buildPlantageMuseumLandmark} from './plantage-museum-builders';
 import {buildJewishQuarterLandmark} from './jewish-quarter-builders';
+import {buildPortugueseSynagogue} from './portuguese-synagogue-builder';
 import {buildMemorialLandmark} from './memorial-builders';
 import {buildArtisEntryLandmark} from './artis-entry-builders';
 import {buildHortusLandmark} from './hortus-builders';
@@ -1104,7 +1105,7 @@ const secondaryChurchIds=new Set(['buiksloterkerk','english-reformed-church','de
 const hallenHouseIds=new Set(['de-hallen','huis-bartolotti']);
 const historicMuseumIds=new Set(['amsterdam-museum']);
 const plantageMuseumIds=new Set(['national-holocaust-museum','hollandsche-schouwburg']);
-const jewishQuarterIds=new Set(['jewish-museum','portuguese-synagogue']);
+const jewishQuarterIds=new Set(['jewish-museum']);
 const selectedIds = process.argv.flatMap((arg, index, args) => arg === '--only' ? (args[index + 1] ?? '').split(',').filter(Boolean) : arg.startsWith('--only=') ? arg.slice(7).split(',').filter(Boolean) : []);
 if (process.argv.includes('--help')) {
   console.log('Usage: build-manual-landmarks.ts [--only model-id[,model-id]] [--no-skip]');
@@ -1314,6 +1315,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='hart-museum')buildHartMuseum(helpers);
     else if(historicMuseumIds.has(id))buildHistoricMuseumLandmark(id,w,d,helpers);
     else if(plantageMuseumIds.has(id))buildPlantageMuseumLandmark(id,w,d,helpers);
+    else if(id==='portuguese-synagogue')buildPortugueseSynagogue(helpers);
     else if(jewishQuarterIds.has(id))buildJewishQuarterLandmark(id,w,d,helpers);
     else if(id==='begijnhofkapel')buildBegijnhofkapel(w,d,helpers);
     else if(id==='houten-huys')buildHoutenHuys(w,d,helpers);

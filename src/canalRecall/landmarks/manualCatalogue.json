@@ -2575,9 +2575,25 @@
       "sourceUrl": "https://jck.nl/en/press/beeldmateriaal/portuguese-synagogue",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free reconstruction of the surveyed historic synagogue complex from actual OpenStreetMap polygons and official Jewish Cultural Quarter exterior photographs. Separate historic roof volumes, arched windows, classical stone cornices and entrance details; Esnoga courtyard kept open. Heights and ornament approximate."
+      "modifications": "Original texture-free reconstruction. Outline from OpenStreetMap / BAG, heights from 3DBAG, fronts measured on Gemeente Amsterdam street panoramas (CC BY 4.0); the court side is simplified."
     },
-    "bagYear": 1675
+    "bagYear": 1675,
+    "materialOverrides": {
+      "brick": "#957863",
+      "greyBrick": "#958779",
+      "stone": "#ddd0a9",
+      "ochre": "#d2c7b0",
+      "slate": "#66717b",
+      "concrete": "#6b7680",
+      "copper": "#8d9394",
+      "white": "#ecebe4",
+      "dark": "#454b4e",
+      "red": "#a07060",
+      "pink": "#75564b",
+      "bronze": "#4d4b47",
+      "gold": "#d9b24c",
+      "glass": "#58686e"
+    }
   },
   {
     "id": "homomonument",
