@@ -646,22 +646,23 @@ export function buildCell(input: CellInput): BuiltCell {
     .filter(g => g.bb[2] > x0 && g.bb[0] < x1 && g.bb[3] > y0 && g.bb[1] < y1);
   const greenRings = drawnRings.filter(g => g.bb[2] - g.bb[0] >= step + 0.5 && g.bb[3] - g.bb[1] >= step + 0.5);
   let greenCulled = 0;
-  /** Lies a point in one of the rings? Asked a few hundred thousand times a cell, so the rings are filed by 40 m square. */
-  const inRingsOf = (rings: typeof greenRings) => {
-    const size = 40, filed = new Map<number, typeof greenRings>(), key = (i: number, j: number) => (i + 32768) * 65536 + (j + 32768);
-    for (const g of rings) {
+  /** The ring a point lies in (its index), or -1. Asked a few hundred thousand times a cell, so the rings are filed by 40 m square. */
+  const ringAtOf = (rings: typeof greenRings) => {
+    const size = 40, filed = new Map<number, number[]>(), key = (i: number, j: number) => (i + 32768) * 65536 + (j + 32768);
+    for (const [n, g] of rings.entries()) {
       const from = (v: number, lo: number) => Math.floor(Math.max(v, lo) / size), to = (v: number, hi: number) => Math.floor(Math.min(v, hi) / size);
-      for (let i = from(g.bb[0], x0 - size); i <= to(g.bb[2], x1 + size); i++) for (let j = from(g.bb[1], y0 - size); j <= to(g.bb[3], y1 + size); j++) (filed.get(key(i, j)) ?? filed.set(key(i, j), []).get(key(i, j))!).push(g);
+      for (let i = from(g.bb[0], x0 - size); i <= to(g.bb[2], x1 + size); i++) for (let j = from(g.bb[1], y0 - size); j <= to(g.bb[3], y1 + size); j++) (filed.get(key(i, j)) ?? filed.set(key(i, j), []).get(key(i, j))!).push(n);
     }
     return (x: number, y: number) => {
-      for (const g of filed.get(key(Math.floor(x / size), Math.floor(y / size))) ?? []) {
+      for (const n of filed.get(key(Math.floor(x / size), Math.floor(y / size))) ?? []) {
+        const g = rings[n];
         if (x < g.bb[0] || x > g.bb[2] || y < g.bb[1] || y > g.bb[3]) continue;
-        if (pointInRing(g.pts, x, y) && !g.holes.some(h => pointInRing(h, x, y))) return true;
+        if (pointInRing(g.pts, x, y) && !g.holes.some(h => pointInRing(h, x, y))) return n;
       }
-      return false;
+      return -1;
     };
   };
-  const inGreenUnion = inRingsOf(greenRings);
+  const greenAt = ringAtOf(greenRings), inGreenUnion = (x: number, y: number) => greenAt(x, y) >= 0;
   /**
    * Is part of a box no green ring's? The probes below stand 2.75 m apart, and a strip between two meadows (a path, a
    * bank) fits between them: the land under it went too, and the sky showed (2026-12-22, 52.400182, 4.809922: 108 m²).
@@ -750,8 +751,15 @@ export function buildCell(input: CellInput): BuiltCell {
   }
   // What is left of it in a narrow strip between two greens is grass, not paving (greenStrips.ts).
   if (greenEdges && landMesh.indices.length) {
-    const inGrass = inRingsOf(greenRings.filter(g => !g.bare)), kept = new Set(greenRings), inOther = inRingsOf(drawnRings.filter(g => g.bare || !kept.has(g)));
-    const split = splitGreenStrips(landMesh, step, { green: inGrass, covered: (x, y) => (!!roadCover && roadCover.find(x, y) >= 0) || (!!cover && cover.find(x, y) >= 0) || inOther(x, y), edge: greenEdges });
+    const grass = greenRings.filter(g => !g.bare), kept = new Set(greenRings), other = drawnRings.filter(g => g.bare || !kept.has(g)), grassAt = ringAtOf(grass), otherAt = ringAtOf(other);
+    // Which piece covers a point: every surface has its own number, so a piece of strip over the seam of two is told apart.
+    const pieceAt = (x: number, y: number) => {
+      let k = grassAt(x, y); if (k >= 0) return k;
+      k = otherAt(x, y); if (k >= 0) return grass.length + k;
+      k = roadCover?.find(x, y) ?? -1; if (k >= 0) return 1e6 + k;
+      k = cover?.find(x, y) ?? -1; return k >= 0 ? 2e6 + k : -1;
+    };
+    const split = splitGreenStrips(landMesh, step, { green: (x, y) => grassAt(x, y) >= 0, covered: (x, y) => pieceAt(x, y) >= grass.length, piece: pieceAt, edge: greenEdges });
     landMesh = split.land;
     if (split.strips) add('garden', split.strips, 'land'); // under the greens (GREEN_SINK_M): where one covers it, it does not show
   }

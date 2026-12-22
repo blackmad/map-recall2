@@ -15,8 +15,12 @@ import { emptyMesh, vertex, type MeshArrays } from './drape.js';
 export const STRIP_REACH_M = 3;
 /** Probe distance from the square's middle, as a share of its half side (just past the edge, as groundCell probes it). */
 const PROBE = 1.1;
-/** A strip's triangle is cut in this many parts a side (a 5 m square: 1.25 m pieces). */
-const STRIP_SPLIT = 4;
+/** A strip's triangle is cut in this many parts a side (a 5 m square: 2.5 m pieces). */
+const STRIP_SPLIT = 2;
+/** And probed at this many steps a side. */
+const STRIP_PROBES = 6;
+/** Over the seam of two surfaces, every 12 cm. */
+const SEAM_PROBES = 20;
 const AXES: readonly (readonly [number, number])[] = [[1, 0], [0, 1], [0.7071, 0.7071], [0.7071, -0.7071]];
 
 export interface StripTests {
@@ -24,6 +28,8 @@ export interface StripTests {
   green(x: number, y: number): boolean;
   /** Lies (x, y) under another drawn surface (road polygon, park surface)? */
   covered(x: number, y: number): boolean;
+  /** The surface that covers (x, y), a number of its own for each, or -1. */
+  piece(x: number, y: number): number;
   /** May a green's edge run through the box? A square without one is never a strip. */
   edge(x0: number, y0: number, x1: number, y1: number): boolean;
 }
@@ -63,18 +69,30 @@ export function splitGreenStrips(land: MeshArrays, size: number, tests: StripTes
 
 /**
  * The strips' own mesh (it goes into another layer than the land): each triangle cut in STRIP_SPLIT² and only the pieces
- * that show between the greens kept, so no strip lies under a lawn or a bare lot and mixes with it.
+ * that show between the greens kept, so no strip lies under a lawn or a bare lot and mixes with it. A piece goes only when
+ * it lies whole under one surface: over the seam of two there may be a sliver open (Nigtevechtsepad 52.28406, 5.02281).
  */
 function openParts(p: ArrayLike<number>, green: readonly number[], tests: StripTests): MeshArrays | null {
-  const out = emptyMesh(), n = STRIP_SPLIT, at = new Map<string, number>(), hidden = (x: number, y: number) => tests.green(x, y) || tests.covered(x, y);
+  const out = emptyMesh(), n = STRIP_SPLIT, at = new Map<string, number>();
+  /** The points of a triangle, `n` steps a side: 0 one is open, 1 all under one surface, 2 under more than one. */
+  const under = (tri: readonly number[][], n: number): 0 | 1 | 2 => {
+    let one = -2, seam = false;
+    for (let i = 0; i <= n; i++) for (let j = 0; j <= n - i; j++) {
+      const u = i / n, v = j / n, k = tests.piece(tri[0][0] + (tri[1][0] - tri[0][0]) * u + (tri[2][0] - tri[0][0]) * v, tri[0][1] + (tri[1][1] - tri[0][1]) * u + (tri[2][1] - tri[0][1]) * v);
+      if (k < 0) return 0;
+      if (one !== -2 && k !== one) seam = true;
+      one = k;
+    }
+    return seam ? 2 : 1;
+  };
   for (let t = 0; t < green.length; t += 3) {
     const a = green[t] * 3, b = green[t + 1] * 3, c = green[t + 2] * 3;
     const point = (i: number, j: number) => [0, 1, 2].map(k => p[a + k] + (p[b + k] - p[a + k]) * i / n + (p[c + k] - p[a + k]) * j / n);
     for (let i = 0; i < n; i++) for (let j = 0; j < n - i; j++) for (const up of [true, false]) {
       if (!up && i + j > n - 2) continue;
       const tri = up ? [point(i, j), point(i + 1, j), point(i, j + 1)] : [point(i + 1, j), point(i + 1, j + 1), point(i, j + 1)];
-      const mid = [0, 1].map(k => (tri[0][k] + tri[1][k] + tri[2][k]) / 3);
-      if (hidden(mid[0], mid[1]) && tri.every(q => hidden(q[0], q[1])) && tri.every((q, k) => hidden((q[0] + tri[(k + 1) % 3][0]) / 2, (q[1] + tri[(k + 1) % 3][1]) / 2))) continue;
+      const first = under(tri, STRIP_PROBES);
+      if (first === 1 || (first === 2 && under(tri, SEAM_PROBES))) continue;
       for (const q of tri) {
         const key = q.map(v => v.toFixed(3)).join(' ');
         let v = at.get(key);
