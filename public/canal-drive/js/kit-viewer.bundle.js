@@ -19210,6 +19210,45 @@ ${HIGHLIGHT_GLSL}`
   // src/canalRecall/shopProps/archetypes/ir.ts
   var TAU = Math.PI * 2;
 
+  // src/canalRecall/shopProps/archetypes/brandRooms.ts
+  var BRAND_ROOMS = {
+    shoes: [
+      "asics",
+      "bally",
+      "baskets",
+      "birkenstock",
+      "camper",
+      "daniele-dentici",
+      "dr-martens",
+      "ecco",
+      "foot-locker",
+      "jimmy-choo",
+      "manfield",
+      "nelson-schoenen",
+      "new-balance",
+      "omoda",
+      "patta",
+      "red-wing",
+      "sacha",
+      "skechers",
+      "snipes",
+      "timberland",
+      "vans",
+      "zwartjes",
+      "zwartjes-van-1883",
+      "converse",
+      "clarks",
+      "crocs",
+      "ugg",
+      "kicks"
+    ],
+    sports: ["adidas", "rapha", "gymshark", "nike", "under-armour", "lululemon", "the-north-face", "north-face", "blue-tomato", "puma", "on", "salomon", "patagonia", "arc-teryx"],
+    jeweller: ["cartier", "e-e", "gassan", "iwc", "lovisa", "my-jewellery", "schaap-en-citroen", "seiko", "swatch", "tiffany-company", "rolex", "omega", "montblanc"],
+    candy: ["captain-candy", "coco-and-sebas", "coco-sebas", "leonidas", "candy-world", "the-candy-store", "tjoklat", "chocolate-company"],
+    luggage: ["freitag", "freitag-store", "kapten-son", "rimowa", "longchamp"]
+  };
+  var BY_KEY = new Map(Object.entries(BRAND_ROOMS).flatMap(([room3, keys]) => keys.map((k) => [k, room3])));
+
   // src/canalRecall/shopProps/archetypes/toTris.ts
   var TAU2 = Math.PI * 2;
 

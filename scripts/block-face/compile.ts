@@ -11,9 +11,11 @@
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import {existsSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {buildChunkManifest} from '../../src/canalRecall/streetChunks/manifest.ts';
 import {installEntry} from './lean/install-entries.ts';
+import type {WallWindowsFile} from '../landmarks/wall-windows.ts';
 import {findContacts} from '../../src/canalRecall/streetChunks/party.ts';
 import {ringToFrame} from '../../src/canalRecall/buildingRecipe/instances.ts';
 import {compileBlockFace, decodePands} from '../../src/canalRecall/blockFace/compile.ts';
@@ -48,7 +50,9 @@ export async function compileFace(faceId: string, extra: {kitRetail?: KitRetailI
   const photoGables = face.continuity.crownFromPhoto?.length ? await photoReadings(faceId) : undefined;
   const roofArg = arg('roof') as 'recipe' | 'survey' | undefined;
   if (roofArg && !['recipe', 'survey'].includes(roofArg)) throw Error('--roof=recipe|survey');
-  const result = await compileBlockFace(face, facts, name, {inferRears: !process.argv.includes('--no-rears'), strip, photoGables, roofSource: roofArg, terrainAt: sharedTerrain(), ...(extra.kitRetail ? {kitRetail: extra.kitRetail} : {})});
+  // Openings read off street photos on the walls the face leaves plain (photoOpenings.ts).
+  const wallFile = path.join(dir, 'wall-windows.json'), wallWindows = existsSync(wallFile) ? (JSON.parse(await fs.readFile(wallFile, 'utf8')) as WallWindowsFile).walls : undefined;
+  const result = await compileBlockFace(face, facts, name, {...(wallWindows ? {wallWindows} : {}), inferRears: !process.argv.includes('--no-rears'), strip, photoGables, roofSource: roofArg, terrainAt: sharedTerrain(), ...(extra.kitRetail ? {kitRetail: extra.kitRetail} : {})});
   if (result.recipeRoofs) for (const r of result.recipeRoofs) console.log(`  ${r.bands ? 'front' : 'recipe'} roof ${r.pandId.slice(-6)}: ${r.form} eaves ${r.eavesM} -> ridge ${r.ridgeM} m (3DBAG p95 ${r.capM}, max ${r.surveyMaxM}${r.crownTopM !== undefined ? `; crown line ${r.crownTopM}` : ''}); main depth ${r.mainDepthM}/${r.plotDepthM} m; wings ${r.wings.map(w => `${w.areaM2} m2 @${w.heightM}`).join(' ') || 'none'}; surfaces ${r.surfacesBefore} -> ${r.surfacesAfter}${r.bands ? ' | bands ' + r.bands.map(b => `${b.id} ${b.form} ${b.eavesM}->${b.ridgeM}${b.pitchDeg !== undefined ? ` @${b.pitchDeg}°` : ''}${b.sideEavesM !== undefined ? ` sides ${b.sideEavesM}` : ''}`).join(', ') : ''}${r.notes.length ? ' | ' + r.notes.join('; ') : ''}`);
   if (result.rowClamps) for (const c of result.rowClamps) console.log(`  row clamp ${c.pandId.slice(-6)} (${c.row}): ${c.note}`);
   if (result.photoCrowns) console.log(`  crowns from photo: ${result.photoCrowns.patches.map(p => `${p.pandId.slice(-6)}/${p.frontId} ${JSON.stringify(p.set)}`).join('; ') || 'none'}${result.photoCrowns.kept.length ? ` | kept authored: ${result.photoCrowns.kept.map(k => `${k.pand.slice(-6)}/${k.front} (${k.why})`).join('; ')}` : ''}`);
@@ -81,7 +85,7 @@ export async function compileFace(faceId: string, extra: {kitRetail?: KitRetailI
     ...(result.photoCrowns ? {photoCrowns: result.photoCrowns} : {}), ...(result.kitRetail ? {kitRetail: result.kitRetail} : {}), ...(result.shopRooms ? {shopRooms: result.shopRooms} : {}), ...(result.recipeRoofs ? {recipeRoofs: result.recipeRoofs} : {}), ...(result.rowClamps ? {rowClamps: result.rowClamps} : {}),
     triangles: r.triangles, primitives: r.primitives, bytes: r.bytes, gzipBytes: r.gzipBytes,
     ground: {sharedNapM: result.ground.sharedNapM, shiftsM: result.ground.shiftsM, eavesBefore: result.ground.eavesBefore, eavesAfter: result.ground.eavesAfter, groups: result.ground.groups},
-    instancing: result.instancing, slitsClosed: result.slitsClosed, frontSnaps: result.frontSnaps, rears: result.rears, ...(result.returns ? {returns: result.returns} : {}), perPand: result.perPand, gates: result.gates, interference: result.interference, partyWalls: r.partyWalls, joints: r.joints, warnings: r.warnings, audit,
+    instancing: result.instancing, slitsClosed: result.slitsClosed, frontSnaps: result.frontSnaps, rears: result.rears, ...(result.returns ? {returns: result.returns} : {}), ...(result.photoOpenings ? {photoOpenings: result.photoOpenings} : {}), perPand: result.perPand, gates: result.gates, interference: result.interference, partyWalls: r.partyWalls, joints: r.joints, warnings: r.warnings, audit,
     order: result.chunk.order, frame: result.chunk.frame, pands: result.chunk.pands.map(p => ({pandId: p.pandId, recipeId: p.recipeId, frontage: p.frontage, triangles: p.triangles, eavesM: p.eavesM}))};
   await fs.writeFile(path.join(out, 'report.json'), JSON.stringify(report, null, 1) + '\n');
   await fs.writeFile(path.join(out, 'manifest-entry.json'), JSON.stringify(entry, null, 1) + '\n');
@@ -99,6 +103,7 @@ export async function compileFace(faceId: string, extra: {kitRetail?: KitRetailI
   for (const i of result.interference) console.log(`  ${i.left.slice(-6)}|${i.right.slice(-6)}: gap ${i.frontGapM} m, depth step ${i.frontDepthStepM} m, penetration ${i.penetrationM2.leftIntoRight}/${i.penetrationM2.rightIntoLeft} m2, overhang ${i.detailOverhangM.left}/${i.detailOverhangM.right} m, z-fight ${i.zFightM2} m2 (roof ${i.roofZFightM2}), eaves step ${i.eavesStepM} m (${i.corniceVerdict}) ${i.pass ? 'ok' : 'FAIL'}`);
   console.log(`  cornice groups: ${result.ground.groups.map(g => `${g.pands.map(p => p.slice(-6)).join('+')} spread ${g.spreadM} m ${g.snapped ? 'snapped' : 'NOT snapped'}`).join(' | ')}`);
   console.log(`  rear facades (INFERRED, no photo): ${result.rears.map(r => `${r.pandId.slice(-6)} ${r.windows} windows/${r.triangles} tris`).join(', ')}`);
+  if (result.photoOpenings) console.log(`  photo-read openings: ${result.photoOpenings.map(p => `${p.pandId.slice(-6)} ${p.placed}/${p.triangles} tris${p.refused ? ` (refused ${JSON.stringify(p.refused)})` : ''}`).join(', ') || 'none'} of ${wallWindows!.reduce((s, w) => s + w.rows.reduce((a, r) => a + r.n * (r.storeys ?? 1) - (r.omit?.length ?? 0), 0), 0)} stated`);
   if (result.returns) console.log(`  side returns (painted window grid): ${result.returns.flatMap(r => r.edges.filter(e => e.windows || e.skipped !== 'shared').map(e => `${r.pandId.slice(-6)} ${e.facesDeg}deg ${e.lengthM} m: ${e.windows ? `${e.bays} bays x ${e.storeys} storeys (${e.bayM} m, ${e.streetM} m to ${e.street})` : e.skipped ?? 'no grid'}${e.wall ? `, wall ${e.wall.finish} ${e.wall.colour}${e.wall.notDrawn ? ` (read, not drawn: ${e.wall.notDrawn})` : ''}` : ''}`)).join('; ') || 'none'}`);
   if (result.frontSnaps.length) console.log(`  front planes snapped: ${result.frontSnaps.map(c => `${c.left.slice(-6)}|${c.right.slice(-6)} ${c.stepBeforeM} -> ${c.stepAfterM} m`).join(', ')}`);
   if (result.slitsClosed.length) console.log(`  front slits closed: ${result.slitsClosed.map(c => `${c.left.slice(-6)}|${c.right.slice(-6)} ${c.gapM} m`).join(', ')}`);

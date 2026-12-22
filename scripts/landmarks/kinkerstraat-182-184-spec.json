@@ -1,12 +1,35 @@
 {
   "id": "kinkerstraat-182-184",
-  "name": "Kinkerstraat 182–184",
-  "address": "Kinkerstraat 182-184, Amsterdam",
+  "name": "Kinkerstraat 180–184",
+  "address": "Kinkerstraat 180-184, Amsterdam",
   "bagId": "0363100012236981",
   "extraBagIds": [
-    "0363100012233470"
+    "0363100012233470",
+    "0363100012233545"
   ],
-  "built": "1958",
-  "style": "Post-war modernist grey-brick corner block with glazed-balustrade gallery and recessed corner loggia",
-  "notes": "2 contiguous BAG panden (184 Geldmaat & 182 Kema Vlees) on the east corner of Ten Katestraat: dark ground shopfronts with red Kema Vlees fascia, continuous glazed-balustrade balcony fascia, grey-olive brick upper wall with crisp white concrete stringcourses, recessed loggia bay on 184, and square attic windows. Measured from Gemeente Amsterdam panoramas (CC BY 4.0, 2024-12-11; docs/images/kinkerstraat/kinker-182-184-sheet.jpg)."
+  "built": "1989",
+  "style": "1980s grey-brick corner block over a deep glass-block canopy",
+  "notes": "3 contiguous BAG panden (184 Geldmaat, 182 Kema Vlees, 180) on the east corner of Ten Katestraat: a deep concrete canopy with a glass-block terrace parapet that turns the corner over a round column, shops set back under it with their boards on the canopy's fascia, tall windows, balcony stacks and a low top storey. Measured from Gemeente Amsterdam panoramas (CC BY 4.0, 2018-07-29, 2024-12-11, 2025-06-30).",
+  "heightMetres": 15.5,
+  "galleryView": {
+    "yawDeg": 155,
+    "pitchDeg": 16
+  },
+  "bagYear": 1989,
+  "category": "ordinary",
+  "surveyedSource": "BAG panden 0363100012236981, 0363100012233470 and 0363100012233545 merged via block-pands-prepare.ts (PDOK BAG WFS CC0, 3DBAG LoD2.2 CC BY 4.0); fronts measured from Gemeente Amsterdam panoramas (CC BY 4.0, 2018-07-29, 2024-12-11, 2025-06-30).",
+  "materialOverrides": {
+    "greyBrick": "#7b7872",
+    "stone": "#eceae0",
+    "concrete": "#9c9d95",
+    "frame": "#f1f0e8",
+    "dark": "#26292b",
+    "slate": "#464a4e",
+    "blue": "#7d9189",
+    "copper": "#75645d"
+  },
+  "attribution": {
+    "title": "Kinkerstraat 180-184 (corner of the Ten Katestraat)",
+    "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  }
 }

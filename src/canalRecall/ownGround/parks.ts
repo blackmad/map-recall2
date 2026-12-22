@@ -12,8 +12,9 @@
 //   hedges     BGT `vegetatieobject` haag polygons and OSM `barrier=hedge`
 //   lines      BGT `scheiding` hek/muur and OSM `barrier=fence|wall`
 //   points     BGT light masts, OSM benches and playground equipment, plus
-//              benches and a playground kit placed by measured rules where
-//              the data has none (`gen: 1`, so a review can tell them apart)
+//              benches placed by measured rules where the data has none
+//              (`gen: 1`, so a review can tell them apart); play pieces are
+//              never made up
 //   dropWays   OSM path ways a BGT path polygon covers (the survey's width
 //              and surface replace the drawn band)
 //
@@ -241,36 +242,6 @@ export function benchesAlong(lines: readonly (readonly Vec2[])[], spacing: numbe
     }
   }
   return out;
-}
-
-/**
- * The default playground kit (sandpit ring, swing, slide) inside a playground
- * polygon that maps no equipment: the sandpit at the point deepest inside,
- * the swing and slide at the next deepest spots at least 6 m from the others,
- * each at least `clear` metres inside the edge. `ok` vetoes spots (paths).
- * Returns fewer pieces when the playground is too small.
- */
-export function playgroundKit(rings: readonly (readonly Vec2[])[], ok: (x: number, y: number) => boolean = () => true, clear = 2.2): { k: ParkPointKind; p: Vec2; a: number }[] {
-  const outer = rings[0];
-  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-  for (const [x, y] of outer) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
-  const step = Math.max(1, Math.min(3, Math.sqrt((x1 - x0) * (y1 - y0)) / 30));
-  const spots: { p: Vec2; d: number }[] = [];
-  for (let y = y0 + step / 2; y < y1; y += step) for (let x = x0 + step / 2; x < x1; x += step) {
-    if (!inRings(rings, x, y) || !ok(x, y)) continue;
-    const d = Math.min(...rings.map(r => distToLine(r, x, y, true)));
-    if (d >= clear) spots.push({ p: [x, y], d });
-  }
-  spots.sort((a, b) => b.d - a.d);
-  // Long axis of the bbox: the swing's beam and the slide's run follow it.
-  const a = x1 - x0 >= y1 - y0 ? 0 : Math.PI / 2;
-  const kit: { k: ParkPointKind; p: Vec2; a: number }[] = [];
-  for (const k of ['sandpit', 'swing', 'slide'] as const) {
-    const need = k === 'sandpit' ? 2.6 : clear;
-    const s = spots.find(s => s.d >= need && kit.every(q => Math.hypot(q.p[0] - s.p[0], q.p[1] - s.p[1]) >= 6));
-    if (s) kit.push({ k, p: s.p, a });
-  }
-  return kit;
 }
 
 // ------------------------------------------------------------------ meshes (worker)
@@ -615,6 +586,8 @@ function benchesClear(cell: ParksCell, lines: readonly { k: ParkLineKind; pts: V
   return out;
 }
 
+/** The park layers that are planted or loose ground, not paths (`trial.green`). */
+const GREEN: ReadonlySet<string> = new Set(['lawn', 'bed', 'shrub', 'bark', 'sand']);
 /**
  * The park meshes of one cell. `height` is the land surface the other flat
  * layers drape on (groundCell `onLand`); `lod` 1 (far ring) keeps surfaces
@@ -622,7 +595,7 @@ function benchesClear(cell: ParksCell, lines: readonly { k: ParkLineKind; pts: V
  * `touch` (a `touch` detail cell, CANAL-RECALL-7) drape the surfaces as `lod` 1
  * does and drop the same objects while keeping the cell's LOD 0 semantics.
  */
-export function buildParks(cell: ParksCell, height: HeightFn, lod: 0 | 1, isWater: (x: number, y: number) => boolean = () => false, touch = false, bound?: DrapeBound, trial: { benchClear?: boolean; paths?: readonly PathAcross[] } = {}): { layers: Partial<Record<ParkLayer | SharedLayer, MeshArrays>>; stats: ParkBuildStats } {
+export function buildParks(cell: ParksCell, height: HeightFn, lod: 0 | 1, isWater: (x: number, y: number) => boolean = () => false, touch = false, bound?: DrapeBound, trial: { benchClear?: boolean; paths?: readonly PathAcross[]; /** What the green lies on, where not on `height` (the park's own paths stay on that). */ green?: HeightFn } = {}): { layers: Partial<Record<ParkLayer | SharedLayer, MeshArrays>>; stats: ParkBuildStats } {
   const layers: Partial<Record<ParkLayer | SharedLayer, MeshArrays>> = {};
   const fine = lod === 0 && !touch;
   const get = (l: ParkLayer | SharedLayer, colours = false) => (layers[l] ??= emptyMesh(colours));
@@ -637,7 +610,7 @@ export function buildParks(cell: ParksCell, height: HeightFn, lod: 0 | 1, isWate
       const at = interiorPoint(rings);
       if (at && isWater(at[0], at[1])) { stats.pondsInWater++; continue; }
     }
-    drapeBisect(get(SURFACE_LAYER[s.k]), flat, tris, height, PARK_LIFT[s.k], fine ? 8 : 20, fine ? CLEARANCE_M : CLEARANCE_FAR_M, fine ? 1 : 2, fine ? 5 : 10, bound);
+    drapeBisect(get(SURFACE_LAYER[s.k]), flat, tris, (GREEN.has(SURFACE_LAYER[s.k]) && trial.green) || height, PARK_LIFT[s.k], fine ? 8 : 20, fine ? CLEARANCE_M : CLEARANCE_FAR_M, fine ? 1 : 2, fine ? 5 : 10, bound);
     stats.surfaces++;
   }
   const hedge = get('hedge', true);

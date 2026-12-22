@@ -75,8 +75,8 @@ function transformPoint(m: ArrayLike<number>, p: ArrayLike<number>, out: Float32
 /** Whether a model's materials take the recipe look at runtime (explicit slots): its lod2 colours would be wrong. */
 export function hasRecipeSlots(document: Document): boolean {
   return document.getRoot().listMaterials().some(m => {
-    const extras = m.getExtras() as { materialSlot?: unknown; materialSlotSource?: unknown };
-    return !!extras?.materialSlot && extras.materialSlotSource !== 'inferred';
+    const extras = m.getExtras() as { materialSlot?: unknown; materialSlotSource?: unknown; signLabel?: unknown };
+    return !!extras?.materialSlot && !extras.signLabel && extras.materialSlotSource !== 'inferred';
   });
 }
 

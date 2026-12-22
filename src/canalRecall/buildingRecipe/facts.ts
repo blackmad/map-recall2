@@ -26,6 +26,10 @@ export interface FrontFacts {
   widthM: number;
   outwardNormalRD: RD;
   streetDistanceM: number;
+  /** A wing front: another wall of the pand facing this same street (`street` is then its own label), standing back from the row. */
+  wingOf?: string;
+  /** Cut to the line of its longest edge (add-front.ts --straight), so it no longer equals a fresh `findFrontage`. */
+  straightened?: boolean;
   /** Roof height above ground sampled 5 cm inside the frontage, left to right. */
   topProfile: {alongM: number; heightM: number}[];
   eavesM: number;
@@ -202,8 +206,9 @@ export function roofHeightAt(roofs: BuildingFacts['roofsRD'], p: number[], groun
  * Find the street-facing frontage: seed with the outward edge that best faces
  * the named street and lies closest to it, then extend with the canalhouse
  * `discoverCompleteFrontage` rules (jogs ≤ 0.35 m, facade angle ≤ 35°).
+ * `seedNear` seeds with the street-facing edge nearest that point instead (a wing that stands back from the row).
  */
-export function findFrontage(ground: RD[][][], roofs: BuildingFacts['roofsRD'], groundNAP: number, streets: StreetPath[], street: string, toRD: (lngLat: [number, number]) => RD): FrontFacts {
+export function findFrontage(ground: RD[][][], roofs: BuildingFacts['roofsRD'], groundNAP: number, streets: StreetPath[], street: string, toRD: (lngLat: [number, number]) => RD, seedNear?: RD): FrontFacts {
   const uncertainty: string[] = [];
   const all = ground.flatMap(p => open(p[0]));
   const centroid: RD = [all.reduce((s, p) => s + p[0], 0) / all.length, all.reduce((s, p) => s + p[1], 0) / all.length];
@@ -229,7 +234,7 @@ export function findFrontage(ground: RD[][][], roofs: BuildingFacts['roofsRD'], 
       const start = [mid[0] + normal[0] * 0.05, mid[1] + normal[1] * 0.05];
       if (allEdges.some(e => crosses(start, local, e))) continue;
       // Prefer the nearest, then longer and better-aligned edges.
-      const score = d - 0.5 * Math.min(len, 6) - 3 * alignment;
+      const score = seedNear ? dist(mid, seedNear) : d - 0.5 * Math.min(len, 6) - 3 * alignment;
       if (!seed || score < seed.score) seed = {score, a, b, normal};
     }
   }
