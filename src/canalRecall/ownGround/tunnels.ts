@@ -82,7 +82,7 @@ export const SLOT_MAX_M = 150;
 /** A slot opens where the relief over the run rises at least this far above the line between its portal levels, metres. */
 export const SLOT_MIN_EXCESS_M = 1;
 /** A slot runs on this far past each portal (the DTM's smear of the embankment face lies over the road there), metres. */
-export const SLOT_EXT_M = 6;
+export const SLOT_EXT_M = 6, FOOT_EXT_MAX_M = 16;
 /** A slot's walls stand this far outside the way's drawn half-width (metres), at least SLOT_MIN_HALF_M from the centre. */
 export const SLOT_MARGIN_M = 0.5;
 export const SLOT_MIN_HALF_M = 1.6;
@@ -246,7 +246,7 @@ export interface Cut {
    */
   cover?: CutCover;
   /** The raised foot side of a cycle passage (footBeside): the side it lies on and how far off the line it starts, metres. */
-  foot?: { side: 1 | -1; from: number };
+  foot?: { side: 1 | -1; from: number; /** The run past each mouth, metres. */ ext: [number, number] };
   bbox: [number, number, number, number];
 }
 /** The foot side's pavement over the passage's floor, its kerb's width, metres. */
@@ -259,7 +259,7 @@ export function wallsToDecks(c: Cut, tracks: readonly (readonly Vec2[])[]): Cut 
   if (c.kind !== 'slot' || c.cover) return c;
   const n = c.x.length, over = tracks.filter(t => t.some((p, i) => i > 0 && c.x.some((_, k) => k > 0 && segmentsMeet(t[i - 1], p, [c.x[k - 1], c.y[k - 1]], [c.x[k], c.y[k]])))).length;
   if (over < UNDER_TRACKS) return c;
-  const L = c.s[n - 1], rim = (r: readonly number[]) => r.map((z, i) => (c.s[i] >= SLOT_EXT_M && c.s[i] <= L - SLOT_EXT_M ? Math.max(z, c.floor[i] + UNDER_TRACKS_WALL_M - PARAPET_M) : z));
+  const L = c.s[n - 1], ext = c.foot?.ext ?? [SLOT_EXT_M, SLOT_EXT_M], rim = (r: readonly number[]) => r.map((z, i) => (c.s[i] >= ext[0] && c.s[i] <= L - ext[1] ? Math.max(z, c.floor[i] + UNDER_TRACKS_WALL_M - PARAPET_M) : z));
   return { ...c, rimL: rim(c.rimL), rimR: rim(c.rimR) };
 }
 const segmentsMeet = (a: Vec2, b: Vec2, c: Vec2, d: Vec2): boolean => {
@@ -693,25 +693,34 @@ export function slotCut(run: { ways: CutWay[]; points: Vec2[]; ends: [boolean, b
   if (!run.ends[0] || !run.ends[1] || !run.ways.every(w => rideableTags(w.tags) || UNDERPASS_CUT_WAYS.has(w.id))) return null;
   const L = lengthOf(run.points);
   if (L > SLOT_MAX_M || L < 4) return null;
+  // A foot side widens the slot on its own side only.
+  const foot = (sanity?.cover ?? []).filter(o => !rideableTags(o.ways[0].tags)), cover = (sanity?.cover ?? []).filter(o => rideableTags(o.ways[0].tags));
   // The run on SLOT_EXT_M past each portal: the DTM smears the embankment's face over the road outside it.
   const p0 = run.points[0], p1 = run.points[1], q0 = run.points[run.points.length - 1], q1 = run.points[run.points.length - 2];
   const l0 = Math.hypot(p0[0] - p1[0], p0[1] - p1[1]) || 1, l1 = Math.hypot(q0[0] - q1[0], q0[1] - q1[1]) || 1;
-  const a: Vec2 = [p0[0] + (p0[0] - p1[0]) / l0 * SLOT_EXT_M, p0[1] + (p0[1] - p1[1]) / l0 * SLOT_EXT_M], b: Vec2 = [q0[0] + (q0[0] - q1[0]) / l1 * SLOT_EXT_M, q0[1] + (q0[1] - q1[1]) / l1 * SLOT_EXT_M];
+  // With a foot side the bore is as wide as the bank's smear is long: it runs on to where the street is level (FOOT_EXT_MAX_M at
+  // most) and eases to it, or the paving and the land it cuts stood up in shards at its ends.
+  const runOn = (p: Vec2, dx: number, dy: number): number => {
+    const z = (m: number) => ground(p[0] + dx * m, p[1] + dy * m);
+    for (let m = SLOT_EXT_M; m < FOOT_EXT_MAX_M; m += 2) if (Math.max(z(m - 2), z(m), z(m + 2), z(m + 4)) - Math.min(z(m - 2), z(m), z(m + 2), z(m + 4)) < 0.12) return m;
+    return FOOT_EXT_MAX_M;
+  };
+  const xa = foot.length ? runOn(p0, (p0[0] - p1[0]) / l0, (p0[1] - p1[1]) / l0) : SLOT_EXT_M, xb = foot.length ? runOn(q0, (q0[0] - q1[0]) / l1, (q0[1] - q1[1]) / l1) : SLOT_EXT_M;
+  const a: Vec2 = [p0[0] + (p0[0] - p1[0]) / l0 * xa, p0[1] + (p0[1] - p1[1]) / l0 * xa], b: Vec2 = [q0[0] + (q0[0] - q1[0]) / l1 * xb, q0[1] + (q0[1] - q1[1]) / l1 * xb];
   const st = stationsAlong([a, ...run.points, b], STATION_M), n = st.p.length, Lx = st.s[n - 1];
   // Portal levels: the lowest relief at the portal and 3, 6, 9 m outside it, along the run's axis.
   const level = (p: Vec2, d: Vec2) => { const z = [0, 3, 6, 9].map(m => ground(p[0] + d[0] * m, p[1] + d[1] * m)); return sanity?.median ? lowerMedian(z) : Math.min(...z); };
   const za = level(p0, [(p0[0] - p1[0]) / l0, (p0[1] - p1[1]) / l0]), zb = level(q0, [(q0[0] - q1[0]) / l1, (q0[1] - q1[1]) / l1]);
-  const floor = st.s.map(s => za + (zb - za) * Math.max(0, Math.min(1, (s - SLOT_EXT_M) / (L || 1))));
+  const e0 = foot.length ? ground(a[0], a[1]) : za, e1 = foot.length ? ground(b[0], b[1]) : zb;
+  const floor = st.s.map(s => s < xa ? za + (e0 - za) * (xa - s) / xa : s > xa + L ? zb + (e1 - zb) * Math.min(1, (s - xa - L) / xb) : za + (zb - za) * Math.max(0, Math.min(1, (s - xa) / (L || 1))));
   void Lx;
   const excess = Math.max(...st.p.map((p, i) => ground(p[0], p[1]) - floor[i]));
   if (excess < SLOT_MIN_EXCESS_M) return null;
   // Portal sanity: the parallel runs merged into this slot lie inside it (their farthest point off the axis plus their half).
-  // A foot side widens the slot on its own side only.
-  const foot = (sanity?.cover ?? []).filter(o => !rideableTags(o.ways[0].tags)), cover = (sanity?.cover ?? []).filter(o => rideableTags(o.ways[0].tags));
   const coverHalf = cover.length ? Math.max(...cover.map(o => Math.max(...o.points.map(q => polylineDistance(run.points, q[0], q[1]))) + Math.max(...o.ways.map(w => w.half)))) : 0;
   const half = Math.max(SLOT_MIN_HALF_M, Math.max(...run.ways.map(w => w.half)) + SLOT_MARGIN_M, coverHalf + SLOT_MARGIN_M);
   const reach = { 1: half, [-1]: half } as Record<number, number>;
-  let footSide: Cut['foot'];
+  let footSide: { side: 1 | -1; from: number } | undefined;
   for (const o of foot) { const w = Math.max(...o.ways.map(q => q.half)); for (const q of o.points) { let k = 0; for (let i = 1; i < n; i++) if (Math.hypot(st.p[i][0] - q[0], st.p[i][1] - q[1]) < Math.hypot(st.p[k][0] - q[0], st.p[k][1] - q[1])) k = i; const off = (q[0] - st.p[k][0]) * -st.t[k][1] + (q[1] - st.p[k][1]) * st.t[k][0], sg = off > 0 ? 1 : -1; reach[sg] = Math.max(reach[sg], Math.min(PASSAGE_MAX_HALF_M, Math.abs(off) + w + SLOT_MARGIN_M)); const from = Math.max(Math.abs(off) - w, Math.max(...run.ways.map(r => r.half))); if (!footSide || from > footSide.from) footSide = { side: sg, from }; } }
   const sides: [SideScan | null, SideScan | null][] = st.p.map((p, i) => {
     const nx = -st.t[i][1], ny = st.t[i][0];
@@ -724,10 +733,10 @@ export function slotCut(run: { ways: CutWay[]; points: Vec2[]; ends: [boolean, b
   const cut = buildCut(`slot:${run.ways.map(w => w.id).join('+')}`, 'slot', false, st.p, st.s, floor, sides, half);
   // A slot's floor is the line, unsmoothed; its reach the fixed half.
   cut.floor = floor; cut.left = cut.left.map(() => reach[1]); cut.right = cut.right.map(() => reach[-1]);
-  if (footSide && reach[footSide.side] - footSide.from > 1) cut.foot = footSide;
+  if (footSide && reach[footSide.side] - footSide.from > 1) cut.foot = { ...footSide, ext: [xa, xb] };
   // Its portals: where the embankment over the tunnel's end stands a real headwall above the floor, a lintel spans
   // the slot there (open: no dark mouth, the passage stays in view).
-  for (const [sAt, sg] of [[SLOT_EXT_M, 1], [SLOT_EXT_M + L, -1]] as const) {
+  for (const [sAt, sg] of [[xa, 1], [xa + L, -1]] as const) {
     let at = 0;
     for (let i = 0; i < n; i++) if (Math.abs(st.s[i] - sAt) < Math.abs(st.s[at] - sAt)) at = i;
     const d: Vec2 = [st.t[at][0] * sg, st.t[at][1] * sg];
@@ -1380,7 +1389,7 @@ export function cutMeshes(c: Cut, owns: (x: number, y: number) => boolean): CutM
     const k = fl.map((p, q) => vertex(floor, p[0], p[1], zf[q]));
     // Up-facing: left edge (a, b) then right edge (b', a'): a, b, b', a' runs clockwise from above when the left normal is left.
     floor.indices.push(k[0], k[2], k[1], k[0], k[3], k[2]);
-    if (c.foot && c.s[i] >= SLOT_EXT_M - 0.1 && c.s[i + 1] <= c.s[n - 1] - SLOT_EXT_M + 0.1) {
+    if (c.foot && c.s[i] >= c.foot.ext[0] - 0.1 && c.s[i + 1] <= c.s[n - 1] - c.foot.ext[1] + 0.1) {
       const sg = c.foot.side, reach = sg > 0 ? c.left : c.right, at = (j: number, o: number) => edge(j, sg, o - reach[j]), f0 = c.foot.from, f1 = f0 + FOOT_KERB_M;
       const za = c.floor[i] + FOOT_SIDE_M, zb = c.floor[i + 1] + FOOT_SIDE_M, a0 = at(i, f0), b0 = at(i + 1, f0), a1 = at(i, f1), b1 = at(i + 1, f1), a2 = edge(i, sg), b2 = edge(i + 1, sg), nm = normalAt(c, i);
       quad(walls, [[a0[0], a0[1], c.floor[i]], [b0[0], b0[1], c.floor[i + 1]], [b0[0], b0[1], zb], [a0[0], a0[1], za]], [-nm[0] * sg, -nm[1] * sg, 0], C.parapet);
