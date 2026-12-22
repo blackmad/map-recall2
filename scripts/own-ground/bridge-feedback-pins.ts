@@ -13,6 +13,7 @@ import { RoadIndex } from '../../src/canalRecall/ownGround/roadSurfaces.ts';
 import { GROUND_TRIALS } from '../../src/canalRecall/ownGround/groundFixes.ts';
 import { GroundSurface, type Vec2 } from '../../src/canalRecall/ownGround/surface.ts';
 import { HOLE_CARRY_CROSS_M, holeCrossStations } from '../../src/canalRecall/ownGround/bridgeGaps.ts';
+import { surveyedUnderAt } from '../../src/canalRecall/ownGround/surveyedUnder.ts';
 import { crossingDips } from './crossing-dip.ts';
 
 type Read = (path: string) => Promise<Uint8Array>;
@@ -254,12 +255,21 @@ export function junctionSunk(st: GroundStore, cell: ReturnType<typeof buildCell>
     const near = crossS.filter(v => v >= a - HOLE_CARRY_CROSS_M && v <= b + HOLE_CARRY_CROSS_M);
     return Math.abs(a - p.deck[0]) <= Math.abs(b - p.deck[1]) ? [a, Math.min(a + JUNCTION_M, ...near.map(v => v - HOLE_CARRY_CROSS_M))] : [Math.max(b - JUNCTION_M, ...near.map(v => v + HOLE_CARRY_CROSS_M)), b];
   });
+  const streets = new Map<number, boolean>();
+  const streetUnder = (at: number) => {
+    const key = Math.round(at * 2) / 2;
+    if (!streets.has(key)) streets.set(key, surveyedUnderAt(d, index, key));
+    return streets.get(key)!;
+  };
   // In the junction zone, inside the footprint, off deck-level polygons and median berms, sunk more than JUNCTION_SUNK_M.
   const sunkAt = (x: number, y: number, z: number, probe: boolean): number => {
     if (x < bx0 || x > bx1 || y < by0 || y > by1) return 0;
     const at = GroundSurface.locate(d, x, y);
     if (!zones.some(([a, b]) => at.s >= a && at.s <= b) || at.lateral > at.halfWidth - 0.5) return 0;
     if ((probe ? [[0, 0], [0.3, 0], [-0.3, 0], [0, 0.3], [0, -0.3]] : [[0, 0]]).some(([ox, oy]) => index.onDeck(x + ox, y + oy))) return 0;
+    // Where the survey has a street under the bridge the street is not the deck's own road, whichever side of its line it
+    // is seen from (Coentunnelcircuit: the road under it shows in the open median, wider than its OSM line, 2026-12-22).
+    if (streetUnder(at.s)) return 0;
     // A median berm between a bundled deck's carriageways lies under the deck top (medianEdges): not the junction.
     if (index.classAt(x, y) === 'berm') return 0;
     const sunk = st.surface.height(x, y) - z;

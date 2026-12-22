@@ -38,9 +38,12 @@ Main was last fully green at 528aa2992 (19 Dec). Each red was a real fault or a 
 - `hitchRecorder` "allocates nothing" fails on Node 22 (cloud containers) and passes on Node 24, which `npm run gate` and CI use.
 - **`check:ground-spots` (red since 20 Dec, hidden behind `check:viaducts`), found by bisecting:**
   - *Ringweg-Noord 7376548:* #528 marked a way deck's whole bank climb as "a street passes under" as soon as a street crossed anywhere
-    between the banks, and laid the deck's own carriageway on the relief (3.8 m step). `bankPasses` opens a bank only where a street
-    crosses the road on that bank. 38 way decks citywide have a high stretch touching a bank climb and go through this rule.
+    between the banks, and laid the deck's own carriageway on the relief (3.8 m step). `bankPasses` opens a bank only on the
+    stretch a street crosses. 38 way decks citywide have a high stretch touching a bank climb and go through this rule.
   - *Coentunnelcircuit 7377715:* one registered deck anywhere in a cell switched `carryLand` for the whole cell; now only near a registered deck or one over streets (BRU0095 over the Westerdokskade too).
+    A way deck counts as over streets when the survey has a street polygon under a deck polygon on any of five lines across it (`surveyedUnder`, with the
+    lane "Fix the little broken road pieces"): by its hole ranges alone the streets under the Ringweg-Noord and Erasmusgracht decks were cut away.
+    The junction pin leaves out such stations: it had read the road under the Coentunnelcircuit, seen in the open median, as the deck's own sunk road.
   - *Piet Kranenbergpad (Jan Wilsbrug):* a light bridge's lift (#523) took the grass beside it up by 1 m. Green within a light bridge's
     reach lies on its bank (`onGreen`); paths keep the lift. Ground float 469 → 372 m2 (limit 400).
   - *Lelylaan 7382983:* the slip is drawn from its record now, so the "without the fix" side of that pin switches the records off (7382973 the same).
