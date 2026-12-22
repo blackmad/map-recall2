@@ -615,6 +615,8 @@ function benchesClear(cell: ParksCell, lines: readonly { k: ParkLineKind; pts: V
   return out;
 }
 
+/** The park layers that are planted or loose ground, not paths (`trial.green`). */
+const GREEN: ReadonlySet<string> = new Set(['lawn', 'bed', 'shrub', 'bark', 'sand']);
 /**
  * The park meshes of one cell. `height` is the land surface the other flat
  * layers drape on (groundCell `onLand`); `lod` 1 (far ring) keeps surfaces
@@ -622,7 +624,7 @@ function benchesClear(cell: ParksCell, lines: readonly { k: ParkLineKind; pts: V
  * `touch` (a `touch` detail cell, CANAL-RECALL-7) drape the surfaces as `lod` 1
  * does and drop the same objects while keeping the cell's LOD 0 semantics.
  */
-export function buildParks(cell: ParksCell, height: HeightFn, lod: 0 | 1, isWater: (x: number, y: number) => boolean = () => false, touch = false, bound?: DrapeBound, trial: { benchClear?: boolean; paths?: readonly PathAcross[] } = {}): { layers: Partial<Record<ParkLayer | SharedLayer, MeshArrays>>; stats: ParkBuildStats } {
+export function buildParks(cell: ParksCell, height: HeightFn, lod: 0 | 1, isWater: (x: number, y: number) => boolean = () => false, touch = false, bound?: DrapeBound, trial: { benchClear?: boolean; paths?: readonly PathAcross[]; /** What the green lies on, where not on `height` (the park's own paths stay on that). */ green?: HeightFn } = {}): { layers: Partial<Record<ParkLayer | SharedLayer, MeshArrays>>; stats: ParkBuildStats } {
   const layers: Partial<Record<ParkLayer | SharedLayer, MeshArrays>> = {};
   const fine = lod === 0 && !touch;
   const get = (l: ParkLayer | SharedLayer, colours = false) => (layers[l] ??= emptyMesh(colours));
@@ -637,7 +639,7 @@ export function buildParks(cell: ParksCell, height: HeightFn, lod: 0 | 1, isWate
       const at = interiorPoint(rings);
       if (at && isWater(at[0], at[1])) { stats.pondsInWater++; continue; }
     }
-    drapeBisect(get(SURFACE_LAYER[s.k]), flat, tris, height, PARK_LIFT[s.k], fine ? 8 : 20, fine ? CLEARANCE_M : CLEARANCE_FAR_M, fine ? 1 : 2, fine ? 5 : 10, bound);
+    drapeBisect(get(SURFACE_LAYER[s.k]), flat, tris, (GREEN.has(SURFACE_LAYER[s.k]) && trial.green) || height, PARK_LIFT[s.k], fine ? 8 : 20, fine ? CLEARANCE_M : CLEARANCE_FAR_M, fine ? 1 : 2, fine ? 5 : 10, bound);
     stats.surfaces++;
   }
   const hedge = get('hedge', true);

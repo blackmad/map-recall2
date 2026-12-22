@@ -32,6 +32,7 @@
  *        [-- --cache=verify]    run every unit and fail if one the cache would have skipped does not pass
  *        [-- --cache=off]       no tracer, no cache: the runner as it was before 2026-12-11
  *        [-- --explain=<text>]  for the units whose name contains <text>: would it be skipped, and if not, why
+ *        [-- --summary=<file>]  write each unit's result as JSON (`npm run gate` makes its record of it)
  *        [-- --plan]            what a gate on this tree would run, by the change that causes it, and run nothing
  * Env:   CHECK_CANAL_JOBS (slots; default 75 % of the cores, at least 2), PW_PORT (else a free port is picked),
  *        CANAL_SLOTS (the machine's pool, scripts/gate/slotPool.ts: every gate and type-check on this machine shares
@@ -40,13 +41,14 @@
 import { execFile, spawn } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
-import { availableParallelism, loadavg, tmpdir } from 'node:os';
+import { availableParallelism, loadavg, tmpdir, totalmem } from 'node:os';
 import { delimiter, join } from 'node:path';
-import { BUILDS, NO_CACHE, PARTS, steps, type Part } from './check-canal/steps.ts';
+import { BUILDS, MEMORY_MB, NO_CACHE, PARTS, steps, type Part } from './check-canal/steps.ts';
 import { decide, unitsOf, type Unit } from './check-canal/units.ts';
 import { Results, Tree, baseOf, classify, locate, manifestOf, place, readTrace } from './gate/results.ts';
 import { DERIVED_DIR } from './gate/derived.ts';
 import { prune } from './gate/derivedPrune.ts';
+import { failingLines } from './gate/record.ts';
 import { SlotPool, poolSize } from './gate/slotPool.ts';
 
 const argument = (name: string) => process.argv.find(value => value.startsWith(`--${name}=`))?.slice(name.length + 3);
@@ -67,6 +69,7 @@ const withBuilds = parts.includes('core');
 const scripts = (JSON.parse(readFileSync('package.json', 'utf8')) as { scripts: Record<string, string> }).scripts;
 const stepList = steps(parts, { jobs: withBuilds ? Math.max(1, jobs - 1) : jobs, storybook: !process.argv.includes('--no-storybook') })
   .filter(step => !skip.has(step.name) && !skip.has(step.script));
+const scriptName = new Map(stepList.map(step => [step.name, step.script]));
 const expanded = unitsOf(stepList, scripts);
 // --only matches a step's name, or one test file of it (a unit's name starts with its step's).
 const all = expanded.units.filter(unit => !only || unit.name.includes(only));
@@ -80,6 +83,15 @@ const estimate = (unit: Unit) => times[unit.name] ?? (unit.early ? 300 : 0);
 // A unit that takes several slots goes first: it starts at once instead of waiting for that many to come free.
 const queue = all.map((unit, index) => ({ unit, index }))
   .sort((a, b) => (b.unit.slots ?? 1) - (a.unit.slots ?? 1) || estimate(b.unit) - estimate(a.unit) || a.index - b.index).map(entry => entry.unit);
+/**
+ * The peak memory of each unit's process tree in its last run, MB. Units start only while the sum fits the machine:
+ * a 15 GB container ran several city-wide ground checks at once and the kernel ended them (2026-12-22).
+ */
+const MEMORY = '.cache/check-canal-memory.json';
+const readMemory = (): Record<string, number> => { try { return JSON.parse(readFileSync(MEMORY, 'utf8')) as Record<string, number>; } catch { return {}; } };
+const memory = readMemory();
+const memoryLimit = Number(process.env.CHECK_CANAL_MEMORY_MB) || totalmem() / 2 ** 20 * 0.85;
+const megabytes = (unit: Unit) => memory[unit.name] ?? MEMORY_MB[scriptName.get(unit.step) ?? ''] ?? 700;
 const stepCount = new Set(all.map(unit => unit.step)).size;
 
 if (process.argv.includes('--list')) {
@@ -103,9 +115,8 @@ const store = cacheMode === 'off' ? undefined : new Results(join('.cache', 'gate
 let tree: Tree | undefined;
 /** The working tree as the cache sees it; taken again after anything untraced may have written to it. */
 const theTree = () => (tree ??= new Tree());
-const scriptOf = new Map(stepList.map(step => [step.name, step.script]));
 /** Why a unit is never offered to the cache, or undefined. */
-const neverCached = (unit: Unit) => (unit.browser ? 'a browser spec' : unit.command.startsWith('npm run') ? 'a whole step run through npm' : NO_CACHE.has(scriptOf.get(unit.step) ?? '') ? 'listed in NO_CACHE' : undefined);
+const neverCached = (unit: Unit) => (unit.browser ? 'a browser spec' : unit.command.startsWith('npm run') ? 'a whole step run through npm' : NO_CACHE.has(scriptName.get(unit.step) ?? '') ? 'listed in NO_CACHE' : undefined);
 /** Units the cache would have answered (verify mode), and why each unit that ran was or was not stored. */
 const predicted = new Set<string>();
 const cacheWrong: string[] = [];
@@ -183,6 +194,7 @@ function runScript(step: { name: string; command: string; browser?: boolean; tra
     const child = step.browser && browserQueue
       ? spawn('bash', [browserQueue, ...step.command.split(' ')], { stdio: ['ignore', 'pipe', 'pipe'], env })
       : spawn(`exec ${step.command}`, { shell: true, stdio: ['ignore', 'pipe', 'pipe'], env }); // exec: no idle shell per slot
+    if (child.pid) pids.set(step.name, child.pid);
     const chunks: Buffer[] = [];
     child.stdout.on('data', (chunk: Buffer) => chunks.push(chunk));
     child.stderr.on('data', (chunk: Buffer) => chunks.push(chunk));
@@ -194,6 +206,8 @@ function runScript(step: { name: string; command: string; browser?: boolean; tra
   });
 }
 
+/** The process of each unit running, for the memory sampler. */
+const pids = new Map<string, number>();
 const results: Result[] = [];
 const running = new Map<string, number>();
 const line = (result: Result) => process.stdout.write(`${result.skipped ? '  -' : result.ok ? '  ✓' : '  ✗'} ${result.name} ${result.skipped ? 'skipped' : result.cached !== undefined ? `unchanged since it passed (${result.cached.toFixed(0)}s then)` : `${result.seconds.toFixed(1)}s`}\n`);
@@ -261,6 +275,8 @@ process.stdout.write(`check:canal ${parts.join(', ')}: ${stepCount} steps as ${q
 let buildState: 'running' | 'ok' | 'failed' = withBuilds ? 'running' : 'ok';
 let free = jobs;
 let browserBusy = false;
+/** Memory the running units are expected to reach, MB. */
+let using = 0;
 const pending = [...queue];
 let wake: () => void = () => {};
 const changed = () => wake();
@@ -317,6 +333,7 @@ function start(unit: Unit) {
   free -= width(unit);
   if (unit.browser) browserBusy = true;
   running.set(unit.name, performance.now());
+  using += megabytes(unit);
   const state = progress.get(unit.step)!;
   state.since ??= performance.now();
   const trace = store && !neverCached(unit) ? join(logDir, 'trace', String(traces += 1)) : undefined;
@@ -324,6 +341,8 @@ function start(unit: Unit) {
     free += width(unit);
     if (unit.browser) browserBusy = false;
     running.delete(unit.name);
+    pids.delete(unit.name);
+    using -= megabytes(unit);
     unclaim(unit);
     settle(unit, result, trace);
     if (!result.ok && predicted.has(unit.name)) { cacheWrong.push(unit.name); result.output = `THE CACHE WOULD HAVE SKIPPED THIS UNIT, AND IT FAILS.\n${result.output}`; }
@@ -345,7 +364,7 @@ function pump() {
     let full = false;
     for (let i = 0; i < pending.length;) {
       const unit = pending[i];
-      const verdict = decide(unit, { free: full ? Infinity : free, jobs, builds: buildState, browserBusy, outcome, chosen });
+      const verdict = decide(unit, { free: full ? Infinity : free, jobs, builds: buildState, browserBusy, outcome, chosen, memory: running.size ? Math.max(0, memoryLimit - using) : Infinity, needs: megabytes(unit) });
       if (verdict === 'skip-build' || verdict === 'skip-chain') {
         pending.splice(i, 1);
         finish(unit, { name: unit.name, ok: false, skipped: true, seconds: 0, output: verdict === 'skip-build' ? 'skipped: a build failed' : 'skipped: an earlier part of its step failed' });
@@ -374,17 +393,24 @@ function pump() {
 
 /** Processes under the runner, sampled: with one process tree per slot this stays near the slot count. */
 let peakProcesses = 0;
+const peakMemory = new Map<string, number>();
 const sample = () => {
-  execFile('ps', ['-Ao', 'pid=,ppid='], { maxBuffer: 16 << 20 }, (error, stdout) => {
+  execFile('ps', ['-Ao', 'pid=,ppid=,rss='], { maxBuffer: 16 << 20 }, (error, stdout) => {
     if (error) return;
-    const children = new Map<number, number[]>();
+    const children = new Map<number, number[]>(), resident = new Map<number, number>();
     for (const row of stdout.split('\n')) {
-      const [pid, parent] = row.trim().split(/\s+/).map(Number);
+      const [pid, parent, rss] = row.trim().split(/\s+/).map(Number);
+      if (pid) resident.set(pid, rss);
       if (pid && parent) children.set(parent, [...(children.get(parent) ?? []), pid]);
     }
     let count = 0;
     for (const stack = [process.pid]; stack.length;) for (const child of children.get(stack.pop()!) ?? []) { count += 1; stack.push(child); }
     peakProcesses = Math.max(peakProcesses, count - 1); // less the ps itself
+    for (const [name, pid] of pids) {
+      let kilobytes = 0;
+      for (const stack = [pid]; stack.length;) { const at = stack.pop()!; kilobytes += resident.get(at) ?? 0; stack.push(...(children.get(at) ?? [])); }
+      peakMemory.set(name, Math.max(peakMemory.get(name) ?? 0, Math.round(kilobytes / 1024)));
+    }
   });
 };
 setTimeout(sample, 1500).unref();
@@ -422,6 +448,10 @@ try {
   mkdirSync('.cache', { recursive: true });
   writeFileSync(`${TIMES}.${process.pid}`, `${JSON.stringify(merged, null, 1)}\n`);
   renameSync(`${TIMES}.${process.pid}`, TIMES);
+  // Only units long enough to be seen near their peak.
+  const peaks = Object.fromEntries(results.filter(result => result.seconds >= 20 && peakMemory.has(result.name)).map(result => [result.name, peakMemory.get(result.name)!]));
+  writeFileSync(`${MEMORY}.${process.pid}`, `${JSON.stringify({ ...readMemory(), ...peaks }, null, 1)}\n`);
+  renameSync(`${MEMORY}.${process.pid}`, MEMORY);
 } catch { /* ordering only */ }
 
 const failures = results.filter(result => !result.ok);
@@ -458,6 +488,16 @@ try {
     slowest: slowest.slice(0, 5).map(result => [result.name, Math.round(result.seconds)]),
   })}\n`);
 } catch { /* reporting only */ }
+const summary = argument('summary');
+if (summary) {
+  const byName = new Map(results.map(result => [result.name, result] as const)), names = new Set(all.map(unit => unit.name));
+  const told = (result: Result) => ({ name: result.name, ok: result.ok, lines: result.ok || result.skipped ? [] : failingLines(result.output) });
+  writeFileSync(summary, JSON.stringify({
+    minutes: Number(minutes),
+    units: all.map(unit => ({ part: unit.part, ...told(byName.get(unit.name)!), skipped: byName.get(unit.name)!.skipped, cached: byName.get(unit.name)!.cached !== undefined })),
+    builds: results.filter(result => !names.has(result.name)).map(told),
+  }));
+}
 process.stdout.write(`${results.length - failures.length} passed, ${failures.length} failed in ${minutes} min`
   + `${failures.length ? `: ${failures.map(failure => failure.name).join(', ')}` : ''} (logs in ${logDir})\n`);
 process.exit(failures.length ? 1 : 0);

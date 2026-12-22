@@ -19,8 +19,7 @@
  * The id covers the command, Node's version, the platform, the installed packages, every environment variable the
  * repository's code names, and the text of the tracer and of this file. Not covered, and why that is acceptable: the clock (a unit whose own sources call
  * `new Date()` is trusted for the same calendar day only; everything else for 7 days) and anything a unit computes
- * from nothing (randomness). CI runs every unit, uncached, on every push to main and saves the store; pull requests
- * restore it and run with the cache on (.github/workflows/ci.yml, 2026-12-17).
+ * from nothing (randomness). GitHub runs every unit once a night, uncached (.github/workflows/ci.yml, 2026-12-22).
  */
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
