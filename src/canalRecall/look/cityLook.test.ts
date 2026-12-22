@@ -352,9 +352,8 @@ test('window grid: the flag rides on wall slot ordinals only, and absent changes
   assert.deepEqual(slotForMaterial({ userData: { materialSlot: 'brick', tint: '#884433' } }, false), { slot: 'brick', tint: '#884433', inferred: false });
 });
 
-test('sign lettering keeps its font texture, also when its palette colour has a slot', () => {
-  // Mozes en Aäronkerk, Van Gogh Museum, Melkweg: a slot drew every letter as a solid block.
-  const base = { materialSlot: 'door', tint: '#34383a' };
-  assert.equal(slotForMaterial({ userData: { ...base, signLabel: true } }, true), null);
-  assert.equal(slotForMaterial({ userData: base }, true)!.slot, 'door');
+test('sign letters keep their own cut-out material, whatever slot the builder\'s colour names', () => {
+  const label = (extras: object) => slotForMaterial({ name: 'sign-label-stone', userData: { materialSlot: 'stone', tint: '#ebe7dc', ...extras } }, true);
+  assert.equal(label({ signLabel: true }), null);
+  assert.equal(label({})?.slot, 'stone');
 });

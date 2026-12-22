@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21",
+ "generated": "2026-12-22",
  "note": "Sticker share per model (windowGridAudit stickerFrac, 3 dp). Ratchet: lowered by --write only; a new model may ship at most 0.2. scripts/landmarks/check-window-stickers.ts",
  "models": {
   "abn-amro-hoofdkantoor": 0,
@@ -420,7 +420,7 @@
   "jan-swammerdam-complex": 0.002,
   "jeruzalemkerk": 0.863,
   "jewish-museum": 0,
-  "jodenbreestraat-11": 1,
+  "jodenbreestraat-11": 0,
   "john-blankenstein-toren": 0,
   "johnny-jordaan-groep": 0,
   "joods-verzetsmonument": 0,
@@ -584,7 +584,7 @@
   "motorkade-1": 0,
   "moulin-rouge-amsterdam": 1,
   "mountain-network": 1,
-  "mozes-en-aaronkerk": 1,
+  "mozes-en-aaronkerk": 0,
   "muiderkerk": 1,
   "muiderpoort": 1,
   "multatuli": 1,

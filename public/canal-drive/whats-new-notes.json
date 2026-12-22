@@ -3,6 +3,65 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Four plain buildings get their real faces",
+      "text": "The Mozes en Aäronkerk now has its scrolled column tops, carved gable, saint and Latin inscription. Volewijkshof in Noord has its escalators, balconies and shops. The long block at Jodenbreestraat 11 has its glass bays, arcade and white blinds, and ARCAM its ribbed metal shell and its name on the glass.",
+      "where": [
+        4.90324,
+        52.36785
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-mozes-en-aaronkerk-before.jpg",
+          "alt": "A church front with four plain columns and a flat gable",
+          "caption": "Mozes en Aäronkerk, Mr. Visserplein — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0.0,
+              0.44,
+              0.46
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-mozes-en-aaronkerk-after.jpg",
+          "alt": "The same church with scrolled capitals, a carved gable, an inscription, railings and a green door",
+          "caption": "Mozes en Aäronkerk, Mr. Visserplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-volewijkshof-before.jpg",
+          "alt": "A brown brick block with plain shop windows and black holes for balconies",
+          "caption": "Volewijkshof, Mosveld — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-volewijkshof-after.jpg",
+          "alt": "The same block with an escalator passage under a wooden ceiling, railed balconies and named shops",
+          "caption": "Volewijkshof, Mosveld — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-jodenbreestraat-11-before.jpg",
+          "alt": "A long bright orange block with a blank corner",
+          "caption": "Jodenbreestraat 11 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-jodenbreestraat-11-after.jpg",
+          "alt": "The same block in darker brick with windows on the corner, glass bays, white blinds and an arcade of shops",
+          "caption": "Jodenbreestraat 11 — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-arcam-before.jpg",
+          "alt": "A flat grey shell with a plain dark window",
+          "caption": "ARCAM, Prins Hendrikkade — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-arcam-after.jpg",
+          "alt": "A curved ribbed metal shell folding round a window with the letters arcam",
+          "caption": "ARCAM, Prins Hendrikkade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Wind turbines over the harbour",
       "text": "The 46 large wind turbines of the harbour, Noord and the city's edge now stand where they really are, with their blades turning. You can see them from far off, for example by the Nieuwe Hemweg.",
       "where": [

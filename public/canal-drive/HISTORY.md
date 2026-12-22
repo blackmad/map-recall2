@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Four weak landmarks rebuilt (2026-12-22)
+
+- **How they were picked:** `scripts/landmarks/weak-models.ts` ranks the installed models by detail for their size and place; these four were among the
+  plainest on busy streets. Each was rebuilt from 2016-2025 panoramas and the 3DBAG levels: `mozes-en-aaronkerk`, `volewijkshof`,
+  `jodenbreestraat-11`, `arcam` (12.1 m high now, was 14.5). `masonry-front-kit.ts` (`Front`: holed walls, reveals, sashes, mouldings) carries two of them.
+- **Signs as blocks:** the game drew the church's inscription as a black bar while the Node sheets showed letters. The cause is general (sign labels
+  dressed with their colour's slot material, 28 other models); the fix is the same lines as PR 628.
+- **Window and opening lists:** `jodenbreestraat-11` left the opening allow-list (27 to 0); it and the church went from 1 to 0 sticker share.
+- **Roof edge of `jodenbreestraat-11`:** its overhang stays at 0.85 m; at 0.5 m `audit:glb` see-through fails (16 of 153 rays).
+
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
 30 random streets beside their panoramas (seed 771). Ground and shop faults went to their lanes; these three were fixed.
