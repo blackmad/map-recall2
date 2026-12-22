@@ -12706,5 +12706,18 @@
    "triangles": 320,
    "cap": 320
   }
+ },
+ "herengracht-551-561": {
+  "sourceHash": "a66725c7a12a6a77",
+  "buildVersion": 2,
+  "bytes": 51820,
+  "triangles": 2470,
+  "lod2": {
+   "sourceHash": "a66725c7a12a6a77",
+   "buildVersion": 6,
+   "bytes": 10844,
+   "triangles": 317,
+   "cap": 320
+  }
  }
 }

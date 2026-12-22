@@ -1,0 +1,194 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-551-561",
+ "pand": "0363100012180313",
+ "brief": "scripts/landmarks/herengracht-551-561-brief.md",
+ "signature": [
+  "h551-lijst",
+  "h555-gable",
+  "h561-halves"
+ ],
+ "walls": [
+  {
+   "tag": "w01-193",
+   "bearing": 193,
+   "lengthM": 30.6,
+   "centre": [
+    4.8953935,
+    52.365039
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002951_pano_0017_000172",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "h551-lijst",
+     "kind": "crest",
+     "where": "551: high white lijst, carved middle hanging lower",
+     "approxSizeM": [
+      7.4,
+      2.1
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000602",
+     "how": "cornice, poly, lumps"
+    },
+    {
+     "id": "h553-frieze",
+     "kind": "crest",
+     "where": "553: broad white frieze under a dark roof edge",
+     "approxSizeM": [
+      7.3,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000602",
+     "how": "cornice, slabs"
+    },
+    {
+     "id": "h555-gable",
+     "kind": "crest",
+     "where": "555: brown bell gable with a slender neck",
+     "approxSizeM": [
+      7.3,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000603",
+     "how": "stepGable, sweptEdge"
+    },
+    {
+     "id": "h555-lettering",
+     "kind": "sign",
+     "where": "555: lettering on the window glass",
+     "approxSizeM": [
+      1.2,
+      0.6
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001975_pano_0000_000603",
+     "skip": {
+      "reason": "temporary",
+      "note": "name of a tenant, too small to read"
+     }
+    },
+    {
+     "id": "h559-anchors",
+     "kind": "other",
+     "where": "559: forked wall anchors between the windows",
+     "approxSizeM": [
+      0.35,
+      0.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000604",
+     "how": "slabs, poly"
+    },
+    {
+     "id": "h559-dormers",
+     "kind": "crest",
+     "where": "559: two hoist dormers in a dark mansard",
+     "approxSizeM": [
+      3,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000604",
+     "how": "slabs, faceWindow"
+    },
+    {
+     "id": "h561-halves",
+     "kind": "other",
+     "where": "561: half white plaster, half brown brick",
+     "approxSizeM": [
+      8.3,
+      9.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000605",
+     "how": "two fronts"
+    }
+   ]
+  },
+  {
+   "tag": "w02-283",
+   "bearing": 283,
+   "lengthM": 22,
+   "centre": [
+    4.8952085,
+    52.3651645
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-13",
+   "bearing": 13,
+   "lengthM": 10.4,
+   "centre": [
+    4.8953175,
+    52.365251
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-87",
+   "bearing": 87,
+   "lengthM": 9.1,
+   "centre": [
+    4.8956095,
+    52.365051
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001641_pano_0003_000143",
+   "capturedAt": "2020-02-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "h561-side",
+     "kind": "other",
+     "where": "561: cafe frame, blind window and high door on the square",
+     "approxSizeM": [
+      9.2,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001641_pano_0003_000143",
+     "how": "slabs, stoop"
+    },
+    {
+     "id": "h561-cafe-name",
+     "kind": "sign",
+     "where": "561: cafe name on the side wall",
+     "approxSizeM": [
+      2.6,
+      0.8
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001641_pano_0003_000143",
+     "skip": {
+      "reason": "temporary",
+      "note": "name of a tenant"
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
