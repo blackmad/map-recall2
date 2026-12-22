@@ -1054,7 +1054,7 @@ async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=tr
   const positions=Float32Array.from(group.geometries.flatMap(g=>Array.from(g.getAttribute('position').array)));
   const normals=Float32Array.from(group.geometries.flatMap(g=>Array.from(g.getAttribute('normal').array)));
   for(const value of positions)all.push(value);
-  const rgb=new T.Color(group.hex),material=doc.createMaterial(name).setBaseColorFactor([rgb.r,rgb.g,rgb.b,1]).setMetallicFactor(0).setRoughnessFactor(.9).setDoubleSided(true).setExtras(group.label?{signLabel:true,...(slotExtras(group.colour,group.hex)??{})}:slotExtras(name,group.hex)??{});
+  const rgb=new T.Color(group.hex),material=doc.createMaterial(name).setBaseColorFactor([rgb.r,rgb.g,rgb.b,1]).setMetallicFactor(0).setRoughnessFactor(.9).setDoubleSided(true).setExtras(group.label?{signLabel:true}:slotExtras(name,group.hex)??{});
   if(group.label&&fontTexture){material.setBaseColorTexture(fontTexture).setAlphaMode('MASK').setAlphaCutoff(0.45);}
   if(group.unlit)material.setExtension('KHR_materials_unlit',unlitExtension!.createUnlit());
   // Shared look (`?cityLook=1`, look/cityLook.ts): the slot follows from the palette name; audit:glb gates new exports at 100 %.

@@ -2532,6 +2532,12 @@
         "buildVersion": 2,
         "bytes": 43800,
         "triangles": 915
+      },
+      "lod2": {
+        "sourceHash": "d54a5a02f8acede1",
+        "buildVersion": 6,
+        "bytes": 28820,
+        "triangles": 343
       }
     },
     "olvg-west": {
@@ -3415,7 +3421,13 @@
       },
       "triangles": 1802,
       "bytes": 48056,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "5c3b609e5dd4ba65",
+        "buildVersion": 6,
+        "bytes": 5964,
+        "triangles": 154
+      }
     },
     "stedelijk-museum": {
       "id": "stedelijk-museum",
@@ -3996,6 +4008,12 @@
         "buildVersion": 2,
         "bytes": 53484,
         "triangles": 1668
+      },
+      "lod2": {
+        "sourceHash": "94ef7d2cb1f0f4c5",
+        "buildVersion": 6,
+        "bytes": 25696,
+        "triangles": 184
       }
     },
     "silodam": {
@@ -81525,6 +81543,12 @@
         "buildVersion": 2,
         "bytes": 101008,
         "triangles": 4874
+      },
+      "lod2": {
+        "sourceHash": "441bdb8ab8fbd9e8",
+        "buildVersion": 6,
+        "bytes": 32528,
+        "triangles": 1499
       }
     },
     "apollo-hotel": {
@@ -89384,6 +89408,12 @@
         "bytes": 161524,
         "triangles": 8890,
         "far": true
+      },
+      "lod2": {
+        "sourceHash": "8c6176ccf630b90c",
+        "buildVersion": 6,
+        "bytes": 34904,
+        "triangles": 1500
       }
     },
     "albert-heijn-museumplein": {
@@ -91198,6 +91228,12 @@
         "bytes": 217492,
         "triangles": 14870,
         "far": true
+      },
+      "lod2": {
+        "sourceHash": "6b04ab5093a15b90",
+        "buildVersion": 6,
+        "bytes": 28140,
+        "triangles": 1496
       }
     },
     "oude-turfmarkt-139": {
@@ -97129,6 +97165,13 @@
         "bytes": 227928,
         "triangles": 13661,
         "far": true
+      },
+      "lod2": {
+        "sourceHash": "7b7ab39b8fbd84c2",
+        "buildVersion": 6,
+        "bytes": 15728,
+        "triangles": 598,
+        "cap": 600
       }
     },
     "nieuw-engeland": {
@@ -101394,6 +101437,12 @@
         "buildVersion": 2,
         "bytes": 43236,
         "triangles": 940
+      },
+      "lod2": {
+        "sourceHash": "56f4de117eb89add",
+        "buildVersion": 6,
+        "bytes": 5668,
+        "triangles": 107
       }
     },
     "rijksakademie": {
@@ -102027,6 +102076,12 @@
         "buildVersion": 2,
         "bytes": 35764,
         "triangles": 602
+      },
+      "lod2": {
+        "sourceHash": "cc4be67417febb7a",
+        "buildVersion": 6,
+        "bytes": 4748,
+        "triangles": 73
       }
     },
     "conservatorium-van-amsterdam": {
@@ -102232,7 +102287,13 @@
       },
       "triangles": 2683,
       "bytes": 65928,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "aae8398e6af7ef9f",
+        "buildVersion": 6,
+        "bytes": 3876,
+        "triangles": 60
+      }
     },
     "arti-et-amicitiae": {
       "id": "arti-et-amicitiae",
@@ -103580,7 +103641,13 @@
       },
       "triangles": 2129,
       "bytes": 64704,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "7d4002106de29984",
+        "buildVersion": 6,
+        "bytes": 8724,
+        "triangles": 209
+      }
     },
     "bitterzoet": {
       "id": "bitterzoet",
@@ -103718,6 +103785,12 @@
         "buildVersion": 2,
         "bytes": 52164,
         "triangles": 1203
+      },
+      "lod2": {
+        "sourceHash": "6c90e377cc576263",
+        "buildVersion": 6,
+        "bytes": 7224,
+        "triangles": 146
       }
     },
     "skatecafe": {
@@ -104702,7 +104775,13 @@
         "bytes": 52472,
         "triangles": 1378
       },
-      "held": true
+      "held": true,
+      "lod2": {
+        "sourceHash": "bae07b75b68b410e",
+        "buildVersion": 6,
+        "bytes": 7980,
+        "triangles": 156
+      }
     },
     "q-factory": {
       "id": "q-factory",
@@ -104847,6 +104926,12 @@
         "buildVersion": 2,
         "bytes": 82168,
         "triangles": 3326
+      },
+      "lod2": {
+        "sourceHash": "8224a34c0c027138",
+        "buildVersion": 6,
+        "bytes": 9708,
+        "triangles": 343
       }
     },
     "westergas-bazenwoning-west": {
@@ -105565,6 +105650,12 @@
         "buildVersion": 2,
         "bytes": 46120,
         "triangles": 1115
+      },
+      "lod2": {
+        "sourceHash": "681070935d5d8eca",
+        "buildVersion": 6,
+        "bytes": 8980,
+        "triangles": 271
       }
     },
     "universiteitstheater": {
@@ -106399,6 +106490,12 @@
         "buildVersion": 2,
         "bytes": 50164,
         "triangles": 1272
+      },
+      "lod2": {
+        "sourceHash": "3f77d1b4ac806fbb",
+        "buildVersion": 6,
+        "bytes": 8336,
+        "triangles": 231
       }
     },
     "cristofori": {
@@ -106724,6 +106821,12 @@
         "buildVersion": 2,
         "bytes": 65276,
         "triangles": 2098
+      },
+      "lod2": {
+        "sourceHash": "d9cdc2527ca289aa",
+        "buildVersion": 6,
+        "bytes": 28452,
+        "triangles": 323
       }
     },
     "afas-live": {
@@ -133515,6 +133618,12 @@
         "bytes": 153960,
         "triangles": 7889,
         "far": true
+      },
+      "lod2": {
+        "sourceHash": "53f76865d2432e43",
+        "buildVersion": 6,
+        "bytes": 13812,
+        "triangles": 462
       }
     },
     "hans-en-grietje-spiegelgracht": {
@@ -138516,6 +138625,12 @@
         "buildVersion": 2,
         "bytes": 93892,
         "triangles": 2988
+      },
+      "lod2": {
+        "sourceHash": "403a93f47d7b2a5b",
+        "buildVersion": 6,
+        "bytes": 11536,
+        "triangles": 283
       }
     },
     "cafe-riche-rokin": {
@@ -140869,6 +140984,12 @@
         "buildVersion": 2,
         "bytes": 44492,
         "triangles": 1056
+      },
+      "lod2": {
+        "sourceHash": "f46c14f631f9b35f",
+        "buildVersion": 6,
+        "bytes": 3976,
+        "triangles": 66
       }
     },
     "leidsestraat-1": {
@@ -141651,7 +141772,13 @@
       },
       "triangles": 1132,
       "bytes": 51312,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "405ef6bb955108d4",
+        "buildVersion": 6,
+        "bytes": 2908,
+        "triangles": 24
+      }
     },
     "damrak-37": {
       "id": "damrak-37",
@@ -141941,6 +142068,12 @@
         "buildVersion": 2,
         "bytes": 96568,
         "triangles": 3771
+      },
+      "lod2": {
+        "sourceHash": "f51945ba8d22be83",
+        "buildVersion": 6,
+        "bytes": 14028,
+        "triangles": 377
       }
     },
     "raadhuisstraat-52": {
@@ -257624,6 +257757,12 @@
         "buildVersion": 2,
         "bytes": 84012,
         "triangles": 3575
+      },
+      "lod2": {
+        "sourceHash": "5c33b534fa875044",
+        "buildVersion": 6,
+        "bytes": 33428,
+        "triangles": 1469
       }
     },
     "amstel-127-135": {
@@ -304370,6 +304509,13 @@
         "bytes": 210608,
         "triangles": 13142,
         "far": true
+      },
+      "lod2": {
+        "sourceHash": "b4e19d599c995638",
+        "buildVersion": 6,
+        "bytes": 16316,
+        "triangles": 559,
+        "cap": 400
       }
     },
     "reade-overtoom-283": {
@@ -312324,6 +312470,12 @@
         "buildVersion": 2,
         "bytes": 64292,
         "triangles": 2003
+      },
+      "lod2": {
+        "sourceHash": "35aea06be560531c",
+        "buildVersion": 6,
+        "bytes": 9732,
+        "triangles": 288
       }
     },
     "onze-lieve-vrouwekerk": {
@@ -319879,6 +320031,12 @@
         "buildVersion": 2,
         "bytes": 43172,
         "triangles": 1020
+      },
+      "lod2": {
+        "sourceHash": "7b45e5ceb1e6338c",
+        "buildVersion": 6,
+        "bytes": 5828,
+        "triangles": 88
       }
     },
     "da-costakade-49": {
@@ -319970,6 +320128,12 @@
         "bytes": 282316,
         "triangles": 17202,
         "far": true
+      },
+      "lod2": {
+        "sourceHash": "79be4a77d59e5511",
+        "buildVersion": 6,
+        "bytes": 21548,
+        "triangles": 1066
       }
     },
     "houseboat-mondrian-bilderdijk": {
@@ -332534,6 +332698,12 @@
         "buildVersion": 2,
         "bytes": 72284,
         "triangles": 2572
+      },
+      "lod2": {
+        "sourceHash": "844dec06637bd7fb",
+        "buildVersion": 6,
+        "bytes": 11256,
+        "triangles": 318
       }
     },
     "houseboat-car-roof": {
@@ -338808,6 +338978,12 @@
         "buildVersion": 2,
         "bytes": 45620,
         "triangles": 1037
+      },
+      "lod2": {
+        "sourceHash": "9aabd93f40281ca5",
+        "buildVersion": 6,
+        "bytes": 4884,
+        "triangles": 113
       }
     },
     "montessorischool-de-eilanden": {

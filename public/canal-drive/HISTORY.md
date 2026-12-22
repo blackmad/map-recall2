@@ -1,6 +1,6 @@
 # Canal Recall — what is built
 
-## Fronts turned round, lost openings back, one look for a building over a street (2026-12-22)
+## Fronts turned round, lost openings back, letters back on 29 landmarks (2026-12-22)
 
 - **Two canal blocks wore their fronts back to front.** Kloveniersburgwal 29-39 and Bloemgracht 63-87 wrote all their 23 measured fronts from right
   to left. The kit laid each wall from the far end, so most windows and doors fell past it and were dropped without a word: a black house on the
@@ -12,11 +12,14 @@
 - **Six walls in the same two blocks** stayed blank shell because an end leans 6 cm or carries a corner where a lower roof meets it. A wall that a
   measured front claims may now do both (`wallInfo`, `measured`); applied to every wall it would have changed a dozen models nobody had looked at.
 - **The door count** (`HAND_BLOCK_DOORLESS_LOG=1`) knows a door at the top of a stoop.
-- **A building with a street through it** is cut into pieces: its sides and the deck over the street. Each piece took its own street level, wall
-  colour, windows and roof. Of the city's 466, 84 stood with pieces more than 0.3 m apart, 118 in more than one wall colour, and 286 would plan a
-  roof per piece. Now they share the highest level among the larger ground pieces (`placement.ts` `pieceBase`; 8 are left, decks that keep their
-  headroom over a higher street), and the smaller pieces wear the largest one's walls and windows (`pieceLook.ts`): one building is left in two
-  colours, a described one. No roof is planned on a piece. A piece in another world cell takes its level once that cell is there.
+- **Letters on 29 landmarks** (Melkweg, Van Gogh Museum, Astoria, SportCity and others, 39 signs) were a blank slab. Their sign material carried a wall
+  tag (`materialSlot`), so the shared look put plaster or brick over the lettering texture (`cityLook.ts` `slotForMaterial` now leaves `signLabel`
+  alone, and the export no longer writes the tag). The same tag made `build-landmark-lods.ts` take them for recipe houses, which get no far model:
+  all 29 have a lod2 now.
+- **A building with a street through it** is cut into pieces: its sides and the deck over the street. Each piece took its own street level: of the
+  city's 466, 84 stood with pieces more than 0.3 m apart. They share the highest level among the larger ground pieces (`placement.ts` `pieceBase`; 8 are
+  left, decks that keep their headroom over a higher street). 286 would plan a roof per piece; none does now (`roofMesh.ts` `decorateRoof`). A piece in
+  another world cell takes its level once that cell is there. Their colours and windows are the street markets thread's `splitPands.ts`.
 - **Corner pilasters** were dropped where a wide window left less than their 0.42 m of brick, often at one end of a front only. They narrow to what
   is there, down to 0.2 m (`pilasterFit`): 649 houses on tiles 8413/5384 and 8414/5383 have them, 437 before.
 

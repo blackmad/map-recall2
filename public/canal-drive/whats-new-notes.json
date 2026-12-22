@@ -50,30 +50,30 @@
     },
     {
       "date": "2026-12-22",
-      "title": "Buildings over a street are one building",
-      "text": "Where a street runs through a building, the two sides and the part above the street used to be drawn as separate buildings, each with its own wall colour, windows and height. Nearly all of the 466 in the city now look like one. Many old houses also have the brick pilasters at the corners of their front back.",
+      "title": "Signs with their letters back",
+      "text": "The Melkweg, the Van Gogh Museum, the Astoria building and 26 other landmarks had blank slabs where the name should be. The letters are back, 39 signs in all.",
       "where": [
-        4.92238,
-        52.36759
+        4.89116,
+        52.38128
       ],
       "images": [
         {
-          "src": "whats-new/2026-12-22-over-the-street-before.jpg",
-          "alt": "A brick building over a street: the part above the street has darker windows and a white side wall",
-          "caption": "Passage at the water — Before",
+          "src": "whats-new/2026-12-22-sign-letters-before.jpg",
+          "alt": "A shop window with a blank white slab across the top",
+          "caption": "Haarlemmer Houttuinen — Before",
           "guard": {
             "target": [
-              0.4,
-              0,
-              0.22,
-              0.4
+              0.1,
+              0.2,
+              0.85,
+              0.2
             ]
           }
         },
         {
-          "src": "whats-new/2026-12-22-over-the-street-after.jpg",
-          "alt": "The same building in one brick with the same windows all along",
-          "caption": "Passage at the water — After"
+          "src": "whats-new/2026-12-22-sign-letters-after.jpg",
+          "alt": "The same window with the name in white letters",
+          "caption": "Haarlemmer Houttuinen — After"
         }
       ]
     },

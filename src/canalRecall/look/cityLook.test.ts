@@ -349,5 +349,6 @@ test('window grid: the flag rides on wall slot ordinals only, and absent changes
   for (const slot of ['glass', 'door', 'frame', 'roofTile', 'slate', 'bitumen', 'paint'] as const) assert.equal(slotLayerOf(slot, { windowGrid: true }), slotLayerOf(slot), slot);
   // The GLB extra reaches the hints; a material without it is read as before.
   assert.deepEqual(slotForMaterial({ userData: { materialSlot: 'brick', tint: '#884433', windowGrid: true } }, false), { slot: 'brick', tint: '#884433', inferred: false, windowGrid: true });
+  assert.equal(slotForMaterial({ userData: { signLabel: true, materialSlot: 'brick', tint: '#884433' } }, true), null, 'letters keep their own texture');
   assert.deepEqual(slotForMaterial({ userData: { materialSlot: 'brick', tint: '#884433' } }, false), { slot: 'brick', tint: '#884433', inferred: false });
 });
