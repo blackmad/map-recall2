@@ -128,4 +128,4 @@ async function main(): Promise<void> {
   console.log('layers (area, share > 6 deg)', Object.entries(t.byLayer).map(([k, v]) => `${k} ${v[0].toFixed(0)} ${(100 * v[1] / (v[0] || 1)).toFixed(0)}%`).join(', '));
   console.log('worst 20 m tiles', Object.entries(t.tiles).sort((a, b) => b[1] - a[1]).slice(0, 14).map(([k, v]) => { const [x, y] = k.split(',').map(Number), p = fromLocal(x, y); return `${p[1].toFixed(5)},${p[0].toFixed(5)} ${v.toFixed(0)}`; }).join(' | '));
 }
-if (process.argv[1]?.endsWith('ground-mix.ts')) main().catch(e => { console.error(e); process.exit(1); });
+if (process.argv[1]?.endsWith('/ground-mix.ts')) main().catch(e => { console.error(e); process.exit(1); });

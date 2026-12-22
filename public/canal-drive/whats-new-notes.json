@@ -3,6 +3,47 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Grass and road colours no longer break up at embankments",
+      "text": "Pale shards poked through the grass, banks turned white next to bridges, and the edges of motorways changed colour at every crossing. Nearly all the shards are gone and the grass is green, stone banks have the colour they have in the air photo, and motorway edges match the road. Some of the steep stone banks are still rough.",
+      "where": [
+        4.841,
+        52.3458
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-banks-a10-before.jpg",
+          "alt": "From the air: pale half circles, pale strips along the motorway, and pale bridge edges that start and stop",
+          "caption": "The A10 at the Sneevlietweg — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-banks-a10-after.jpg",
+          "alt": "From the air: the half circles are dull stone and the road runs on over the bridges in one colour",
+          "caption": "The A10 at the Sneevlietweg — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-banks-spoorpad-before.jpg",
+          "alt": "Pale paving shards stick out of the dark grass beside the cycle path, next to a grey-green bank",
+          "caption": "Spoorpad — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-banks-spoorpad-after.jpg",
+          "alt": "The grass beside the cycle path is whole and the bank is green",
+          "caption": "Spoorpad — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-banks-jachthavenweg-before.jpg",
+          "alt": "A drab grey-green verge beside a cycle path, with a near-white bank under the bridge",
+          "caption": "Under the ring at the Schinkel — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-banks-jachthavenweg-after.jpg",
+          "alt": "A green verge beside the cycle path, with a dull stone bank under the bridge",
+          "caption": "Under the ring at the Schinkel — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Missing viaducts all over the city are back",
       "text": "All over the city, roads that should cross over a street lay flat across it, and cycle paths climbed over motorways. More than 300 stretches of road bridge now stand at their real height, and you ride under them. The banks beside some of them are still rough. Bridges for bikes and walkers come next.",
       "where": [
