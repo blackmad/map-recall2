@@ -17,6 +17,9 @@ Three open lines of the board, and a fault met on random ride 6 (`ride:random --
 - **Offices that stood as flats** (Ankerweg, pand 0363100012255036, 210,000 m2 of offices with sash windows and front doors). A pand cut
   into pieces was judged piece by piece: a piece has no year in our facts, and one that starts above the street failed the rule. `extend-from-bag.ts` now takes
   the register's year and judges the pieces as one building: 184 more buildings are offices.
+- **A building stored in pieces has one year and one wall** (`pieceOwnerId`, `pieceFacts.test.ts`). Pieces (`part:`, `passage:`, `tower:`, 1,755 citywide)
+  looked their facts up under their own id, so none had a building year: each drew as post-war housing in a wall colour of its own. They now take
+  their building's row, seed and wall run; a new building without a row uses the year on its pieces. Passages of OSM buildings without a known year still have none.
 - **Closed gardens are off the walk links.** The v2 links came from an extract without access tags. `review-walk-access.ts` read the tags of all
   657 ways from OpenStreetMap: 27 are private or for customers only. The Hortus (1.1 km of paths behind its ticket desk) and customers-only grounds at the
   Kruislaan are gone, one link lost 6 paths, 90 links are left.

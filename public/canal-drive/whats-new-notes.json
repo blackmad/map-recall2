@@ -3,6 +3,64 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Houses in a row touch each other",
+      "text": "Where two houses did not quite line up on the map, a slit was left between them and you could look straight through to the next street. 1,495 of these showed from the street, 92 are left.",
+      "where": [
+        4.89663,
+        52.3568
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-house-gap-before.jpg",
+          "alt": "A narrow slit between two brick houses, with the next street behind it",
+          "caption": "Gerard Doustraat — Before",
+          "guard": {
+            "target": [
+              0.44,
+              0.02,
+              0.07,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-house-gap-after.jpg",
+          "alt": "The two brick fronts meet",
+          "caption": "Gerard Doustraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Offices look like offices, with one main entrance",
+      "text": "Offices, schools and halls had a front door painted on every wall. Each has one main entrance now. Large buildings that are stored in several pieces also get one building year and one wall, so this office from 2022 no longer looks like a pre-war block of flats.",
+      "where": [
+        4.83916,
+        52.4146
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-one-entrance-before.jpg",
+          "alt": "A long dark brown block with small windows and green house doors",
+          "caption": "Ankerweg — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.02,
+              0.55,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-one-entrance-after.jpg",
+          "alt": "The same block with light walls and wide office windows",
+          "caption": "Ankerweg — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Petrol stations have their roof and pumps",
       "text": "A petrol station was a small shop beside an empty yard. 55 stations in and around the city now have their roof on posts, in the brand's own colours, with pumps underneath. The outline and height of each roof are the real ones; where the posts and pumps stand is a guess.",
       "where": [
