@@ -2751,7 +2751,27 @@
       "sourceUrl": "https://www.dehortus.nl/en/garden-and-greenhouses/climate-house/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free reconstruction of three separate surveyed buildings with no garden parcel fill: the 1911 Palm House circular dome/perpendicular wings, 2025 Climate House ETFE canopy and retained external steel cable skeleton, and historic orangery. Actual OpenStreetMap building outlines; official Hortus aerial photography and ZJA 2025 architect plan/section references. Heights and ornamental details approximate."
+      "modifications": "Original texture-free reconstruction of three separate surveyed buildings with no garden parcel fill: the white orangery, the brick and steel Palm House with its round corner, and the Climate House with its folded cushion roof on masts. OpenStreetMap building outlines; fronts and heights read from Gemeente Amsterdam panoramas (CC BY 4.0). Garden sides inferred."
+    },
+    "materialOverrides": {
+      "white": "#faf8f2",
+      "stone": "#e4dcc6",
+      "slate": "#54575d",
+      "greyBrick": "#83867f",
+      "glass": "#5f8790",
+      "frame": "#f3f2ec",
+      "green": "#33433d",
+      "brick": "#a08878",
+      "ochre": "#cfa664",
+      "concrete": "#bccbc8",
+      "copper": "#b7d2cc",
+      "blue": "#c6dfec",
+      "pink": "#b0cfe0",
+      "bronze": "#d9e3df",
+      "dark": "#4a5256",
+      "red": "#aebcc6",
+      "sandstone": "#f7f5ef",
+      "gold": "#485054"
     },
     "bagYear": 1992
   },

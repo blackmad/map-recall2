@@ -80,6 +80,8 @@ export class Front {
   slab(ring: P2[], o0: number, o1: number, c: Col, holes: P2[][] = []) {
     this.face(ring, holes, o1, c); this.rim(ring, o0, o1, c); for (const h of holes) this.rim(h, o0, o1, c, true);
   }
+  /** A slab closed at the back too. */
+  prism(ring: P2[], o0: number, o1: number, c: Col) { this.slab(ring, o0, o1, c); const g = T.ShapeUtils.triangulateShape(ring.map(p => new T.Vector2(...p)), []); this.tris(g.flatMap(k => [...k].reverse().map(i => [ring[i][0], ring[i][1], o0] as P3)), c); }
   /** A wall with its openings cut through to `depth`. */
   wall(ring: P2[], holes: Hole[], c: Col, o = 0, depth = 0.24) {
     const rings = holes.map(h => outline(h)); this.face(ring, rings, o, c); for (const r of rings) this.rim(r, o - depth, o, c, true);
