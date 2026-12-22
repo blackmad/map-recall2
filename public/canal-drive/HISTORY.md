@@ -1,5 +1,25 @@
 # Canal Recall — what is built
 
+## Decks for bridges that lay on the street they cross (2026-12-22)
+
+- **Fault (David: "How do we still have missing viaducts"):** 741 bridge ways, 18.6 km, were drawn lying on the street under them; most are in no crossing record.
+- **Measured decks (`stackDecks.ts`, `stackDecks.json`, on by default):** 426 ways for cars get a deck (533 pieces, 39.4 km) at the height the national height model
+  gives the road surface. 37 low automatic decks go. The streets under them are lowered (`stackDeckFloors.json`), and 370 strips raise the road behind the
+  ends (`stackDeckRamps.json`). Reviewed crossing records keep priority; `dryWayDecks` is unchanged.
+- **Planning settles:** decks -> floors -> ramps -> decks (`npm run stage:stack-decks`, `stage:stack-floors`, `stage:stack-ramps`) until two passes are identical. A
+  floor stays while a bridge crosses it: without that, at the Ringweg-Oost (52.33495,4.936262) an older deck took over once the street was low, the floor went in
+  the next pass, and the cycle path ran up a wall. Found by a blind review, not by a check.
+- **`check-under-decks.ts` now covers the measured decks too** (it only knew rail and recorded decks). 30 decks came out because a street that joins them or
+  passes under them would have been blocked. Under the measured decks 153 of 2,376 crossings were blocked before, 103 now, 12 of them new: ten kerb or
+  paving slivers of 1 m or less on cycle and foot paths, and two motorway carriageways that lie beside a deck (Westrandweg 221381761, Ringweg-West 293658316).
+  Under the rail and recorded decks: 73 -> 72, none new.
+  `check:under-rail`: 21 -> 20, none new. It now judges a street on the lower line where a measured deck lowered it further.
+- **Ends:** the deck stops where the surveyed deck stops; the road surface is carried on over a slanted end (`endCarry`), the deck keeps its width (`squareEnds`).
+  Guard: `npm run check:stack-ends` (24 known steps over 0.4 m, at most 1.24 m).
+- **`check:undecked-bridges`:** 741 -> 432 ways, 18.6 -> 7.6 km. One way was added to the list by hand: 1175182752 (Geerdinkhofpad, 16 m) rode by accident on
+  a low automatic Gaasperdammerweg deck that is gone; a deck of its own would end in the air.
+- **Blind review by an agent that did not build it**, 15 places drawn at random over the city: new version better at 14, no difference at 1 (Bijlmerdreef, left out).
+
 ## Upstairs windows above shops are back (2026-12-22)
 
 "No half windows beside shopfronts" (this morning, `partyWallStoreys.ts` cutColumns) draws a house window plain where a shopfront ends in the middle of it.

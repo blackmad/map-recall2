@@ -2,14 +2,17 @@
 // under a rail bridge (underRail.ts). A street's centreline is sampled every metre; the stretch under rail bridge ways
 // (stretches closer than JOIN_M joined: the Westerdokskade passes under a dozen tracks) is widened at both ends to the
 // lowest ground within RIM_M, and where the relief stands HUMP_MIN_M over the line between those rims, the line is its floor.
-//   node --import tsx scripts/own-ground/stage-under-rail.ts [--dry] [--to=<folder>]     CANAL_AREA=city: every cell
+//   node --import tsx scripts/own-ground/stage-under-rail.ts [--dry] [--to=<folder>] [--stack]     CANAL_AREA=city: every cell
 import { readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { GroundStore, fromLocal, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
 import { FLOOR_BLEND_M, FLOOR_PAD_M, HUMP_MIN_M, WALL_PAD_M, planUnderRailRuns, underRailRelief, type UnderRailFloor } from '../../src/canalRecall/ownGround/underRail.ts';
+import { STACK_DECKS } from '../../src/canalRecall/ownGround/stackDecks.ts';
 import { inPolygon } from '../../src/canalRecall/ownGround/levels/levels.ts';
 import { ringCells } from './levels/ringCells.ts';
 
+/** `--stack`: the streets under the measured decks (stackDecks.ts) that no floor of underRailFloors.json covers, into stackDeckFloors.json; that file and underRailBack.json stay as they are. */
+const STACK = process.argv.includes('--stack');
 type V = [number, number];
 const ROOT = 'public/data/extracts/amsterdam', RAIL_HALF_M = 2.6, TO = process.argv.find(a => a.startsWith('--to='))?.slice(5) ?? 'src/canalRecall/ownGround', OUT = `${TO}/underRailFloors.json`;
 const HALF: Record<string, number> = { primary: 6, secondary: 5.5, tertiary: 4.5, residential: 3.5, unclassified: 3.5, living_street: 3, service: 2.5, busway: 3.5, pedestrian: 3, cycleway: 2, footway: 1.5, path: 1.5 };
@@ -45,7 +48,7 @@ const BANK_SLOPE = 1, BANK_CLIFF = 1.7, BANK_MAX_M = 8, BACK = `${TO}/underRailB
 /** A floor stops this far short of the next street's edge, so the step between the two levels lies on the pavement, not on the road. */
 const STEP_ROOM_M = 1.2;
 const read = async (p: string) => { const b = readFileSync(`${ROOT}/${p}`); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
-const store = new GroundStore(read, { parks: true, roads: true, rails: true, underRail: false });
+const store = new GroundStore(read, { parks: true, roads: true, rails: true, underRail: false, stackDecks: STACK });
 await store.init();
 const datum = store.surface.datumNAP;
 /**
@@ -57,11 +60,24 @@ type Deck = { ring: V[]; box: readonly [number, number, number, number] };
 const deckOf = (geo: V[]): Deck => { const ring = geo.map(p => toLocal(p[0], p[1]) as V), xs = ring.map(p => p[0]), ys = ring.map(p => p[1]); return { ring, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] }; };
 const crossings = JSON.parse(readFileSync('data/crossings/runtime.json', 'utf8')), records = (Array.isArray(crossings) ? crossings : crossings.records) as { reviewed?: boolean; plan: { decks: { ring: V[] }[] } }[];
 const DECKS: Deck[] = [...(JSON.parse(readFileSync('src/canalRecall/ownGround/railDeckRings.json', 'utf8')) as { ring: V[] }[]).map(d => deckOf(d.ring)), ...records.filter(r => r.reviewed).flatMap(r => r.plan.decks.map(d => deckOf(d.ring)))];
+/** The measured decks (stackDecks.ts) as this store places them: AHN's fill stands under them too, and a street under one may be mapped as a tunnel. */
+const stackRing = (d: { profile: { id: string; x: ArrayLike<number>; y: ArrayLike<number>; s: ArrayLike<number>; under?: [number, number][]; halfWidth: ArrayLike<number>; edges?: { left: ArrayLike<number>; right: ArrayLike<number> } } }): Deck => {
+  const q = d.profile, n = q.x.length, L: V[] = [], R: V[] = [];
+  for (let i = 0; i < n; i++) {
+    const a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1), dx = q.x[b] - q.x[a], dy = q.y[b] - q.y[a], l = Math.hypot(dx, dy) || 1, wl = Math.max(q.halfWidth[i], q.edges?.left[i] ?? 0), wr = Math.max(q.halfWidth[i], q.edges?.right[i] ?? 0);
+    L.push([q.x[i] - dy / l * wl, q.y[i] + dx / l * wl]); R.push([q.x[i] + dy / l * wr, q.y[i] - dx / l * wr]);
+  }
+  const ring = [...L, ...R.reverse()], xs = ring.map(p => p[0]), ys = ring.map(p => p[1]);
+  return { ring, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] };
+};
+const STACK_IDS = new Set(STACK_DECKS.decks.map(d => `OSM${d.id}`)), stackRings = new Map<string, Deck>();
 const inDeck = (d: Deck, x: number, y: number) => x >= d.box[0] && x <= d.box[2] && y >= d.box[1] && y <= d.box[3] && inPolygon([x, y], [d.ring]);
 const out = new Map<string, UnderRailFloor & { hump: number; line: V[]; z: number[]; runOn?: boolean[] }>(), allRails: V[][] = [], streets = new Map<number, { half: number; pts: V[] }>(), waters: ((x: number, y: number) => boolean)[] = [];
 for (const key of ringCells()) {
   const input = await store.cellInput(key, 0), rails = [...(input.rails ?? []), ...(input.railsAround ?? [])].filter(r => r.bridge).map(r => r.points as V[]);
   const around = new Set([key, ...GroundStore.neighbours(key)]), decks = DECKS.filter(d => d.ring.some(p => around.has(store.cellAt(p[0], p[1]))));
+  const stack = [...new Set([key, ...GroundStore.neighbours(key)].flatMap(k => store.decks(k)))].filter(d => STACK_IDS.has(d.profile.id)).map(d => { let r = stackRings.get(d.profile.id); if (!r) { stackRings.set(d.profile.id, r = stackRing(d)); DECKS.push(r); } return r; });
+  decks.push(...stack.filter(d => !decks.includes(d)));
   if (!rails.length && !decks.length) continue;
   allRails.push(...rails);
   const polys = input.waterAround.flatMap(w => w.polygons);
@@ -69,7 +85,7 @@ for (const key of ringCells()) {
   waters.push((x, y) => polys.some((r, i) => x >= boxes[i][0] && x <= boxes[i][2] && y >= boxes[i][1] && y <= boxes[i][3] && inPolygon([x, y], r as readonly (readonly V[])[])));
   const underRail = (x: number, y: number) => decks.some(d => inDeck(d, x, y)) || rails.some(p => p.some((a, i) => { const b = p[i + 1]; if (!b) return false; const dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1e-9))); return Math.hypot(a[0] + dx * t - x, a[1] + dy * t - y) <= RAIL_HALF_M; }));
   // Ways of one street joined end to end, so a rim may lie on the next way.
-  const ways = [input.osm, ...(input.osmAround ?? [])].flatMap(o => o?.ways ?? []).filter(w => HALF[w.tags.highway] && !(w.tags.bridge && w.tags.bridge !== 'no') && (!w.tags.tunnel || w.tags.tunnel === 'no' || w.tags.tunnel === 'building_passage')).map(w => ({ id: w.id, tags: w.tags, half: HALF[w.tags.highway], pts: w.g.map(p => toLocal(p[0], p[1]) as V) }));
+  const ways = [input.osm, ...(input.osmAround ?? [])].flatMap(o => o?.ways ?? []).filter(w => HALF[w.tags.highway] && !(w.tags.bridge && w.tags.bridge !== 'no') && (!w.tags.tunnel || w.tags.tunnel === 'no' || w.tags.tunnel === 'building_passage' || (stack.length > 0 && Number(w.tags.layer ?? 0) >= 0 && w.g.some((p, i) => { const [x, y] = toLocal(p[0], p[1]), q = w.g[i + 1] ?? p, [u, v] = toLocal(q[0], q[1]), n = Math.max(1, Math.ceil(Math.hypot(u - x, v - y) / 2)); for (let k = 0; k <= n; k++) if (stack.some(d => inDeck(d, x + (u - x) * k / n, y + (v - y) * k / n))) return true; return false; })))).map(w => ({ id: w.id, tags: w.tags, half: HALF[w.tags.highway], pts: w.g.map(p => toLocal(p[0], p[1]) as V) }));
   for (const w of ways) streets.set(w.id, w);
   for (const w of ways) {
     if (EXCLUDED.has(w.id) || Number(w.tags.layer ?? 0) > 0) continue;
@@ -175,4 +191,9 @@ console.log(`${Object.keys(back).length} streets back to today's drawing`);
 const all = [...out.values()].filter(f => !back[f.id]).sort((a, b) => (a.id < b.id ? -1 : 1));
 console.log(`${all.length} streets under a rail bridge on a hump of ${HUMP_MIN_M} m or more; highest ${all.slice().sort((a, b) => b.hump - a.hump).slice(0, 8).map(f => `${f.id} ${f.hump.toFixed(1)} m`).join(' | ')}; over 1 m: ${all.filter(f => f.hump >= 1).length}`);
 // BACK keeps their lines: check:under-rail still judges those streets.
-if (!process.argv.includes('--dry')) writeFileSync(OUT, `[\n${[...all.map(strip), ...BESIDE].sort((a, b) => (a.id < b.id ? -1 : 1)).map(f => `  ${JSON.stringify(f)}`).join(',\n')}\n]\n`), writeFileSync(BACK, `{\n${list.filter(f => back[f.id]).sort((a, b) => (a.id < b.id ? -1 : 1)).map(f => `  ${JSON.stringify(f.id)}: ${JSON.stringify({ why: back[f.id], pts: f.pts, nap: f.nap, half: f.half })}`).join(',\n')}\n}\n`);
+if (STACK) {
+  const have = (JSON.parse(readFileSync(OUT, 'utf8')) as UnderRailFloor[]).map(f => f.pts.map(p => toLocal(p[0], p[1]) as V)), under = [...stackRings.values()];
+  const mine = all.filter(f => f.line.some((p, i) => { const q = f.line[i + 1] ?? p; for (let k = 0; k < 6; k++) { const x = p[0] + (q[0] - p[0]) * k / 6, y = p[1] + (q[1] - p[1]) * k / 6; if (under.some(d => inDeck(d, x, y))) return true; } return false; }) && !have.some(h => f.line.every(p => near([h], p, 3))));
+  console.log(`${mine.length} of them under a measured deck and new`);
+  if (!process.argv.includes('--dry')) writeFileSync(`${TO}/stackDeckFloors.json`, `[\n${mine.map(f => `  ${JSON.stringify(strip(f))}`).join(',\n')}\n]\n`);
+} else if (!process.argv.includes('--dry')) writeFileSync(OUT, `[\n${[...all.map(strip), ...BESIDE].sort((a, b) => (a.id < b.id ? -1 : 1)).map(f => `  ${JSON.stringify(f)}`).join(',\n')}\n]\n`), writeFileSync(BACK, `{\n${list.filter(f => back[f.id]).sort((a, b) => (a.id < b.id ? -1 : 1)).map(f => `  ${JSON.stringify(f.id)}: ${JSON.stringify({ why: back[f.id], pts: f.pts, nap: f.nap, half: f.half })}`).join(',\n')}\n}\n`);
