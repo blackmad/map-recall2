@@ -10,7 +10,7 @@
  *     --list       print the panoramas in reach, best first, and stop
  *     --pano=<id>  use this one; default the best: square on, bare trees, some 19 m off (`frontPhoto.ts`)
  *     --lift=<m>   the camera's height over the model's ground, when the photo's window rows stand off the model's
- *     --no-grid    the photo without its metre lines
+ *     --no-grid    the photo without its metre lines;  --no-photo  the model alone (the city's server can be away)
  *     --glb=<file> another build of the model; --before=<file> adds a column with it;  --out=<file.png>
  * Panoramas: Gemeente Amsterdam, CC BY 4.0.
  */
@@ -30,7 +30,7 @@ const entry = (JSON.parse(fs.readFileSync(path.join(ROOT, 'src/canalRecall/landm
 if (!entry?.surveyed) throw Error(`${id}: no surveyed model of that name`);
 const [ax, az] = two('a'), [bx, bz] = two('b'), [s0, s1] = two('s'), [y0, y1] = two('y');
 const L = Math.hypot(bx - ax, bz - az), u = [(bx - ax) / L, (bz - az) / L], n = [-u[1], u[0]], sm = (s0 + s1) / 2, line = {a: [ax, az] as XZ, b: [bx, bz] as XZ};
-const picks = await panosOfFront(localFrame(entry.surveyed.anchor), line, sm);
+const picks = process.argv.includes('--no-photo') ? [] : await panosOfFront(localFrame(entry.surveyed.anchor), line, sm);
 if (process.argv.includes('--list')) { for (const p of picks.slice(0, 40)) console.log(p.id, p.date, `${p.out.toFixed(1)} m off, ${p.aside.toFixed(1)} m aside${p.boat ? ', from a boat' : ''}, height ${p.nap?.toFixed(2) ?? 'unknown'}`); process.exit(0); }
 const pick = arg('pano') ? picks.find(p => p.id === arg('pano')) : picks[0];
 const PX = Math.min(110, Math.floor(900 / (s1 - s0))), W = Math.round((s1 - s0) * PX), H = Math.round((y1 - y0) * PX);
