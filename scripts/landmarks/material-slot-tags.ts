@@ -2665,6 +2665,18 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     bronze: {slot: 'paint', why: 'palette name only: black cast-iron railing, window bars, the oval grille, lanterns and the name letters'},
     concrete: {slot: 'stone', why: 'palette name only: the door step and the lantern glass'},
   },
+  // HvA Rhijnspoorplein 2, rebuilt from panoramas 2025-06 and 2025-09 (22 December 2026)
+  'hva-rhijnspoorplein-2': {
+    stone: {slot: 'stucco', measured: '#dedbce', why: 'palette name only: the pale beige natural stone frames'},
+    concrete: {slot: 'paint', measured: '#b3b2ac', why: 'palette name only: the grey stone base'},
+    copper: {slot: 'paint', measured: '#969da0', why: 'palette name only: grey metal: stair shaft, roof storey, foyer posts, base panels'},
+    pink: {slot: 'paint', measured: '#eeeee8', why: 'palette name only: white: the name on the glass, stair galleries, portico soffit'},
+    green: {slot: 'paint', measured: '#8fbcb4', why: 'palette name only: the sea-green blinds in the windows'},
+    ochre: {slot: 'paint', measured: '#b59a6c', why: 'palette name only: the timber panels in two bays of the tower'},
+    frame: {slot: 'frame', measured: '#565e66', why: 'the slim window frames and curtain wall mullions'},
+    glass: {slot: 'glass', why: 'window glass'},
+    slate: {slot: 'bitumen', measured: '#9a9c98', why: 'palette name only: the flat roofs'},
+  },
   'weltevreden': {
     sandstone: {slot: 'stucco', measured: '#e4e5dd', why: 'palette name only: the white painted weatherboarded front, frieze, cornice and dormer front (2019 frontal #797c74 in shade, 2023 overcast #5c5c56)'},
     stone: {slot: 'stucco', measured: '#c3c4bd', why: 'palette name only: the shaded lower edges of the white weatherboards and the step'},

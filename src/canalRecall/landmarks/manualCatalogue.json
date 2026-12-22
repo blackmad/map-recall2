@@ -31918,12 +31918,15 @@
       "source": "PDOK BAG 0363100012245513 footprint and 3DBAG LoD2.2 surfaces, native east/south metres from the footprint vertex mean."
     },
     "materialOverrides": {
-      "stone": "#d6d1c2",
-      "concrete": "#aeab9f",
-      "glass": "#7f9dab",
-      "frame": "#9a968a",
-      "dark": "#2f3235",
-      "white": "#ecebe5"
+      "stone": "#dedbce",
+      "concrete": "#b3b2ac",
+      "copper": "#969da0",
+      "pink": "#eeeee8",
+      "green": "#8fbcb4",
+      "ochre": "#b59a6c",
+      "frame": "#565e66",
+      "glass": "#7a8ca2",
+      "slate": "#9a9c98"
     },
     "preservePositionPrecision": true,
     "attribution": {
@@ -31932,7 +31935,7 @@
       "sourceUrl": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012245513",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free native metre geometry on the 3DBAG LoD2.2 massing; facade rhythm counted by eye from municipal panoramas, no pixels or meshes imported. Ordinary large building, no POI or route destination."
+      "modifications": "Original texture-free flat-colour geometry on the BAG outline (CC0) with 3DBAG heights (CC BY 4.0); the window pattern of every storey was read bay by bay from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes. Ordinary large building, no POI or route destination."
     },
     "buildingFootprint": {
       "type": "Polygon",
