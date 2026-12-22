@@ -323,36 +323,36 @@
    "name": "Da Costabuurt",
    "shots": [
     {
-     "label": "De Liefde (Da Costakade 49-85)",
-     "lat": 52.37180352,
-     "lng": 4.87161318,
+     "label": "De Clercqstraat 1-15",
+     "lat": 52.37155627,
+     "lng": 4.8739137,
      "view": "chase",
      "at": [
-      4.873192,
-      52.371576,
-      283
+      4.873883,
+      52.372091,
+      178
      ]
     },
     {
-     "label": "De Nieuwe Liefde",
-     "lat": 52.36978525,
-     "lng": 4.87149406,
+     "label": "De Clercqstraat 24-40",
+     "lat": 52.37138136,
+     "lng": 4.87137247,
      "view": "chase",
      "at": [
-      4.871596,
-      52.370216,
-      188
+      4.870346,
+      52.370799,
+      47
      ]
     },
     {
-     "label": "Eldering housing, Da Costaplein 1-3, Allard Piersonstraat 10",
-     "lat": 52.37056603,
-     "lng": 4.87322861,
+     "label": "De Clercqstraat 59-77",
+     "lat": 52.37054742,
+     "lng": 4.86967947,
      "view": "chase",
      "at": [
-      4.873697,
-      52.370629,
-      258
+      4.870733,
+      52.371022,
+      234
      ]
     },
     {

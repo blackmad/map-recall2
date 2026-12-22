@@ -3,6 +3,71 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The whole of De Clercqstraat, house by house",
+      "text": "Ride De Clercqstraat from the Singelgracht to the Kostverlorenvaart and nearly every house is now its own: stepped and pointed gables, arched balcony doors, open stair porches, the white corner house at Bilderdijkstraat and the brick blocks of 1931 at the far end. About ninety houses join the ten that came first, with live shop fronts below.",
+      "where": [
+        4.86853,
+        52.37048
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-clercq-95-109-before.jpg",
+          "alt": "Plain brown houses with loose white lines",
+          "caption": "De Clercqstraat 95–109 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.65
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-clercq-95-109-after.jpg",
+          "alt": "Houses with yellow brick arches, balconies and painted shop fronts",
+          "caption": "De Clercqstraat 95–109 — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-clercq-59-69-before.jpg",
+          "alt": "Plain brown houses, one window drawn as an empty outline",
+          "caption": "De Clercqstraat 59–69 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.65
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-clercq-59-69-after.jpg",
+          "alt": "Houses with wide balcony doors, orange brick blocks and black railings",
+          "caption": "De Clercqstraat 59–69 — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-clercq-98-108-before.jpg",
+          "alt": "Orange-brown houses with wide plain windows",
+          "caption": "De Clercqstraat 98–108 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.65
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-clercq-98-108-after.jpg",
+          "alt": "Houses with arched balcony doors and open stair porches",
+          "caption": "De Clercqstraat 98–108 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "De Clercqstraat gets its own houses",
       "text": "The row at De Clercqstraat 24–40 and the corner of Da Costakade now look like the real ones from 1901: brown, red and buff brick, gables with hoist beams, white cornices, iron balconies and a white bay window. All ten are built from one set of parts.",
       "where": [

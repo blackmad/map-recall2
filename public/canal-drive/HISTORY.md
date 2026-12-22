@@ -11,6 +11,7 @@ three hours in all with pictures and corrections. Each stretch had one look at i
   0.3 m gap. `surveyed.northOffsetDegrees: -0.41` on all sixteen De Clercqstraat models closes it. The city count is in TODO.
 - **Shop signs on sloping rows:** a live front took the ground at the row's anchor, not at its own door. Now it takes the model's sloped base at the
   shop, for every sloping row.
+- **Shops:** a live bay per shop, approved by David on 2026-12-22 (nos. 79-129, then the whole street) from the in-game pictures.
 - **Not done:** nos. 2-22 keep `chunk-face-clercq-236681` (a trial of 2-6 drew through it); no. 55 is a building of 1993.
 - **Check before modelling:** a pand can already belong to a block-face chunk, which the catalogue's `suppressOsmIds` does not show. Look in
   `scripts/block-face/faces/*/install.json`.
