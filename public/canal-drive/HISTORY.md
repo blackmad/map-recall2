@@ -17,6 +17,10 @@ Main was last fully green at 528aa2992 (19 Dec). Each red was a real fault or a 
 - **Rail joins:** 13 allow-listed crossings pass now and are off the list (342 left).
 - **`test:look-e2e` "photo look only"** ran out of its 240 s on CI: beside the gate's other steps each setting it read waited behind a frame drawn in
   software. Once the city is up the spec stops the frame loop and asks for the frames it needs; with six busy processes beside it that part fell from 15 to 3.5 s.
+- **Nightly keyboard rides:** a browser that refuses WebGL rides on `nullWorldView`, whose unlisted members answer undefined. Since 20 Dec the road network asks
+  `wayOnRiderLevel` which ways are at the rider's height; undefined read as none, and the bike could not leave the way it started on. It answers true now.
+- **Nightly bridge sweep** (red since 14 Dec): one drive ended aboard the Prins Hendrikkade ferry and the next 13 bridges were driven by a boat on land. The
+  sweep puts the rider ashore first: 2,928 crossings, 0 pins, 0 traps.
 - `hitchRecorder` "allocates nothing" fails on Node 22 (cloud containers) and passes on Node 24, which CI uses.
 
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
