@@ -41,7 +41,6 @@ import {
   resolvePaintProps,
   type PaintDonor,
 } from '../src/canalRecall/buildingPaintInherit.js';
-import { gainsGround } from '../src/canalRecall/mergedOutline.js';
 import { towerFeatureId } from '../src/canalRecall/towerPodium.js';
 import { modelOwnedPands } from './lib/towerPodiumOwners.js';
 import { decideTier, FootprintGrid, type LadderTier, type OsmFootprint, type Ring } from '../src/canalRecall/buildingLadder.js';
@@ -255,9 +254,8 @@ for await (const rawLine of reader) {
 
   // BAG footprints often flatten courtyards into solid slabs (or into several
   // positive islands that used to be holes). When the matched OSM outline still
-  // carries inner rings, keep that cutout and the measured height, unless the
-  // outline is an ensemble's and covers the neighbours too (mergedOutline.ts).
-  const useOsmCourtyard = Boolean(matched && geometryHasHoles(matched.polygons) && !gainsGround(asGeometry(matched.polygons), feature.geometry));
+  // carries inner rings, keep that cutout and the measured height.
+  const useOsmCourtyard = Boolean(matched && geometryHasHoles(matched.polygons));
   if (useOsmCourtyard) osmCourtyardGeometry++;
 
   await write(JSON.stringify({

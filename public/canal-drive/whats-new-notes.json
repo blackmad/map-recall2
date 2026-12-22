@@ -66,27 +66,6 @@
     },
     {
       "date": "2026-12-22",
-      "title": "Sixty houses back in their rows",
-      "text": "Some houses were stored with the outline of their whole corner, so a neighbour could swallow them and leave a false alley. Sixty of them now stand on their own plots, such as Prinsengracht 330.",
-      "where": [
-        4.882276,
-        52.369063
-      ],
-      "images": [
-        {
-          "src": "whats-new/2026-12-22-no-alley-before.jpg",
-          "alt": "An alley between a red brick house and a white one on the Prinsengracht",
-          "caption": "Before"
-        },
-        {
-          "src": "whats-new/2026-12-22-no-alley-after.jpg",
-          "alt": "The same spot with a brown brick house filling the gap",
-          "caption": "After"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-22",
       "title": "Hotels look like hotels",
       "text": "245 hotels were drawn with a dark, empty shop window on the ground floor. They now have an ordinary door and windows.",
       "where": [

@@ -14,20 +14,13 @@
   highest ground outside its walls, so no street wall is buried. Between two streets, or before a higher yard, that is not its own street: the wall is
   drawn down to the pavement, and the doors, benches and plants stay up in the air. `ownGround/shopBase.ts` now sets a building down at the wall its
   front is on: a shop at its shop point, a house at its street walls (`house-fronts.json`, by `scripts/own-ground/build-house-fronts.ts`).
-  1,636 of 11,001 shops and 8,875 houses come down by more than 15 cm.
+  1,637 of 11,004 shops and 8,871 houses come down by more than 15 cm.
 - **What it may bury:** no wall with a front on it (a pand with shops on two streets keeps the higher one: La Vie, Papenbrugsteeg), and no other wall by
   more than 0.5 m, under the 0.6 m panel of a shop window. So some shops stay a little high. Pieces of a building (`part:`, `passage:`) are left alone.
 - `?shopBase=0` turns it off. The front points of houses are stamped by the world compiler: they show on the default world after a recompile.
 
-## Ride notes, third round: lost houses, hotels, bike shops (2026-12-22)
+## Ride notes, third round: hotels, bike shops, workshops (2026-12-22)
 
-- **"Is there really an alley here?" (5f6f820c, Prinsengracht 330):** no. The city builder takes a matched OSM outline when it has a courtyard, and an
-  OSM relation can be a whole ensemble: 328, 330 and 332 each carried the outline of all three. The game draws one of such twins, and the model of 332
-  hid that one, so 330 stood nowhere. The builder now refuses an outline that gains ground over the register's (`mergedOutline.ts`), and
-  `scripts/fix-merged-outlines.ts --write` gave 60 houses their own outline in the published tiles. It lists 176 more with too much ground and leaves
-  them: the extra is no other registered house in the tiles, so cutting it would leave a hole.
-  `scripts/check-model-gaps.ts` lists registered houses that a model hides and nobody draws: 13 before, 7 now (three beside the Westerkerk, one each
-  at Felix Meritis, De Walvis, De Ceuvel and the Mirandabad), not yet compared with the street.
 - **Hotels as dark, empty shop windows (fb253929 SWEETS, d4c6f05d):** the fix for ecaaec22 painted every pand with a shop row as a ground-floor shop, and
   undid `hotelFront.ts` for the 245 hotels whose only row is the hotel. They are quiet house fronts again; a hotel that shares its floor keeps its shop.
 - **Bike piles (596f6b58):** bikes parked side-on were 0.65 m apart, less than half a bike. Now 1.3 m apart and at most four.
