@@ -26,6 +26,9 @@ export interface RetailBay {
   /** Metres above the model's ground: the void's sill and lintel soffit. */
   y0: number;
   y1: number;
+  /** The pavement at the bay, metres above the model's ground, where its row stands lower than that (ownGround/rowLevels.ts):
+   *  the live front starts there, so its door keeps its height under the row's level canopy. Set by scripts/retail-bays/build.ts. */
+  floorM?: number;
   /** Depth of the lined void behind the facade plane (m). */
   depthM: number;
   /** Lane bay-tenants (scripts/retail-bays/build.ts backedBays): another model's wall stands this close behind the bay
@@ -109,6 +112,8 @@ export interface RetailBaysAllowList {
     why: string;
     /** David's (or an independent reader's) approval of the frame pair, ISO date; absent = pilot only. */
     approved?: string;
+    /** David cleared this one model although its name matches a protected word (an architecture style, a street): his words and the date. */
+    nameCleared?: string;
   }>;
 }
 

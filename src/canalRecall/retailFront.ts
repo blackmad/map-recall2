@@ -24,11 +24,11 @@ import { archetypeFor, interiorTris, roomThemeFor } from './shopProps/archetypes
 import { intoRoom, ROOM, roomTris } from './shopProps/interiors.js';
 import { cellPaneGoodsOn, ROOM_MIN_DEPTH_M, roomGlassOn } from './shopCellRooms.js';
 import { SPEC_GLASS_TINT, tintToward } from './specRooms.js';
-import { boardWord, CHAIN_TEMPLATES, TEMPLATE_LOOKS, type RetailTemplate, type TemplateLook } from './retailTemplates.js';
+import { boardWord, CHAIN_TEMPLATES, CONNECTOR, signCutsOn, TEMPLATE_LOOKS, type RetailTemplate, type TemplateLook } from './retailTemplates.js';
 import { archRiseM, type GfFinish, type GfHead, type GfOpeningKind, type GfPier, type GroundFloorDraw } from './groundFloor/types.js';
 import { BLADE_CLEAR, TPL_BLADE } from './retailR3.js';
 import { frontPieces } from './spanDoors.js';
-import { HOME_DOOR, homeDoorHex, piecesBeside, type HomeBay } from './homeDoors.js';
+import { HOME_DOOR, homeDoorHex, piecesBeside, porchForm, type HomeBay } from './homeDoors.js';
 import { propPavementLift } from './shopPropGround.js';
 import { noEmptyBoardOn } from './shopFixFlags.js';
 import { logoTint, wordColours } from './signFlush.js';
@@ -40,6 +40,7 @@ import { chainFrontKey, chainFrontStyle, VINYL_WORD, vinylWordsOn } from './reta
 import { frontToneOn, measuredDefaultFrame } from './frontTone.js';
 import { frontFitOn } from './frontFit.js';
 import { glassNameFor } from './glassName.js';
+import { kitDoor, kitFront, kitSlot } from './roomKit/shopSlot.js';
 import { drawMainSign, SIGN_BAY, underSign, type SignBayIn, type SignContent } from './retailBays/signBay.js';
 
 export type V3 = [number, number, number];
@@ -320,7 +321,10 @@ export function fitWord(text: string, availM: number, maxH: number, face?: TypeF
       if (h >= minLetterH(face, MIN_MULTIWORD_LETTER_H) - 1e-9) return { text: full, heightM: h, widthM: fullLayout.width * h };
     }
   }
+  const cuts = signCutsOn();
   for (let k = words.length; k >= 1; k--) {
+    // A shortened name never ends on a joining word (BOEKHANDEL VAN): drop it with the cut (`?signCuts=0` off).
+    if (cuts && k < words.length && k > 1 && CONNECTOR.test(words[k - 1])) continue;
     const t = words.slice(0, k).join(' '), { quads, width } = face ? typeLayout(face, t) : glyphLayout(t);
     if (!quads.length || width <= 0) continue;
     const heightM = Math.min(maxH, availM / width);
@@ -579,6 +583,8 @@ function pavement(b: Builder, look: TemplateLook, a0: number, a1: number, base: 
 }
 
 export type RetailFrontInput = {
+  /** businessRooms.ts: the first / last room opens onto the same business's shop windows beside the front (no end wall). */
+  roomOpen?: [boolean, boolean];
   /** Lane shop-interiors (`?modelFronts=1`, modelFronts.ts): the board alone (fascia, cap, bead and name), over a bespoke model. */
   signOnly?: boolean;
   /** With signOnly: the board this far out from the wall line (m), in front of the model's own face. */
@@ -761,11 +767,19 @@ export function retailDoor(input: Pick<RetailFrontInput, 'template' | 'door' | '
   return atStart ? { a0: s0 + FRONT.postM, a1: s0 + FRONT.postM + w, depthM: FRONT.recessM } : { a0: s1 - FRONT.postM - w, a1: s1 - FRONT.postM, depthM: FRONT.recessM };
 }
 
+/** Glass with nothing modelled behind it, in a front whose rooms are lit: the street's pale sky in it. */
+const DAY_GLASS = '#8d9aa1';
 /** A shop door: a slim frame round a tall glass leaf over a kick plate; at `o` from the wall. */
-function doorUnit(b: Builder, d0: number, d1: number, o: number, base: number, head: number, frame: string): void {
+function doorUnit(b: Builder, d0: number, d1: number, o: number, base: number, head: number, frame: string, open = false, glassHex = glassTone('#4a4642', 0.6)): void {
   const f = 0.06;
+  if (open) {
+    // The shared kit's shop shows through the leaf's glass (roomKit/shopSlot.ts kitDoor): stiles, rails and a pull bar.
+    for (const [a0, a1, z0, z1] of [[d0, d0 + f, base, head], [d1 - f, d1, base, head], [d0 + f, d1 - f, base, base + 0.28], [d0 + f, d1 - f, head - f, head]] as const) b.panel(a0, a1, o, z0, z1, frame);
+    b.panel(d1 - f - 0.07, d1 - f - 0.04, o + 0.04, base + 0.85, base + 1.35, '#c9c4b8');
+    return;
+  }
   b.panel(d0, d1, o, base, head, frame);
-  b.panel(d0 + f, d1 - f, o + 0.01, base + 0.28, head - f, glassTone('#4a4642', 0.6));
+  b.panel(d0 + f, d1 - f, o + 0.01, base + 0.28, head - f, glassHex);
   // Round 3c (cost): the leaf's reflection and the handle are gone; in the recess's shadow they read as nothing.
 }
 
@@ -828,7 +842,7 @@ const TILED_RISER_TEMPLATES = new Set<string>([
 ]);
 const TILE_RISER_HEXES = ['#1f3e32', '#5c2428', '#d8cfbe', '#223850', '#38463a'] as const;
 
-/** Wall-mounted illuminated menukast (menu display box) beside a restaurant or café entrance: mounts either on an
+/** The menu in its wooden frame, printed paper and not a lit screen (David on Mamas & Tapas, 2026-12-22: "looks like a digital display"), beside a restaurant or café entrance: mounts either on an
  *  adjacent solid wall cheek/pier or snug against the door jamb mullion with a vertical mounting stanchion down to the sill. */
 function drawMenukast(b: Builder, door: { a0: number; a1: number } | null, p0: number, p1: number, base: number, zr: number, head: number, frame: string): void {
   if (!door || b.far) return;
@@ -850,11 +864,12 @@ function drawMenukast(b: Builder, door: { a0: number; a1: number } | null, p0: n
     const mid = (m0 + m1) / 2;
     b.box(mid - 0.024, mid + 0.024, FRONT.contentOutM + 0.01, FRONT.frameOutM - 0.025, zr - 0.04, z0, shadeHex(frame, 0.72));
   }
-  b.box(m0, m1, FRONT.contentOutM + 0.01, FRONT.frameOutM + 0.035, z0, z1, shadeHex(frame, 0.85), false, true);
-  // Warm lit cream menu sheet inside the slim dark/brass bezel
-  b.panel(m0 + 0.032, m1 - 0.032, FRONT.frameOutM + 0.039, z0 + 0.04, z1 - 0.04, '#f4ebd8', true);
-  // Subtle dark header bar on the menu card
-  b.panel(m0 + 0.045, m1 - 0.045, FRONT.frameOutM + 0.043, z1 - 0.11, z1 - 0.068, '#3a322c');
+  b.box(m0, m1, FRONT.contentOutM + 0.01, FRONT.frameOutM + 0.035, z0, z1, '#6b4a31', false, true);
+  // The printed card: paper, a heading, two columns of dishes.
+  b.panel(m0 + 0.032, m1 - 0.032, FRONT.frameOutM + 0.039, z0 + 0.04, z1 - 0.04, '#e9dcc0');
+  const o = FRONT.frameOutM + 0.043, ink = '#8a7a68', mid = (m0 + m1) / 2;
+  b.panel(mid - 0.055, mid + 0.055, o, z1 - 0.092, z1 - 0.074, '#5a4636');
+  for (let z = z1 - 0.135, i = 0; z > z0 + 0.06; z -= 0.034, i++) { b.panel(m0 + 0.05, mid - 0.018 - (i % 3) * 0.012, o, z, z + 0.009, ink); b.panel(mid + 0.014, m1 - 0.05 - ((i + 1) % 3) * 0.012, o, z, z + 0.009, ink); }
 }
 
 /** Slim gooseneck / bracket fascia sconce lights over warm/historic signboards (6 tris per sconce). */
@@ -1040,6 +1055,12 @@ export function oneRoomOn(): boolean {
   return !/[?&]oneRoom=0\b/.test(g.location?.search ?? '') && g.process?.env?.ONE_ROOM !== '0';
 }
 /** A bay's room shell [r0, r1] and its side walls, joined to roomed neighbours across a mullion gap. */
+/** `roomOpen` (businessRooms.ts): the front's end rooms lose the wall facing the same business's windows beside it. */
+export function openFrontEnds<S extends { sides: [boolean, boolean] }>(shell: S, input: RetailFrontInput, bay: number): S {
+  const o = input.roomOpen, r = input.rooms;
+  if (!o || !r?.length) return shell;
+  return { ...shell, sides: [shell.sides[0] && !(o[0] && bay === r[0]), shell.sides[1] && !(o[1] && bay === r[r.length - 1])] };
+}
 export function roomShell(segs: ReadonlyArray<readonly [number, number]>, roomed: (bay: number) => boolean, bay: number, gapM: number = ROOM_JOIN_GAP_M): { r0: number; r1: number; sides: [boolean, boolean] } {
   const [c0, c1] = segs[bay], prev = segs[bay - 1], next = segs[bay + 1];
   const joinPrev = !!prev && roomed(bay - 1) && c0 - prev[1] < gapM, joinNext = !!next && roomed(bay + 1) && next[0] - c1 < gapM;
@@ -1479,7 +1500,8 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     b.fin(h.a0 - HOME_DOOR.postM, h.a0, 0, FRONT.frameOutM - 0.02, base, puiTop, timber);
     b.fin(h.a1, h.a1 + HOME_DOOR.postM, 0, FRONT.frameOutM - 0.02, base, puiTop, timber);
     const hex = h.hex ?? homeDoorHex(`${input.seed}:home${i}`, timber), mid = (h.a0 + h.a1) / 2;
-    if (h.leaves === 2) { homeDoorLeaf(b, h.a0, mid, hex, base, head, puiTop); homeDoorLeaf(b, mid, h.a1, hex, base, head, puiTop); }
+    if (h.porch) homePorch(b, h, hex, timber, base, puiTop);
+    else if (h.leaves === 2) { homeDoorLeaf(b, h.a0, mid, hex, base, head, puiTop); homeDoorLeaf(b, mid, h.a1, hex, base, head, puiTop); }
     else homeDoorLeaf(b, h.a0, h.a1, hex, base, head, puiTop);
   }
   const door = retailDoor(input, s0, s1);
@@ -1492,7 +1514,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     b.face([b.P(d1, -d, base), b.P(d1, 0, base), b.P(d1, 0, head), b.P(d1, -d, head)], b.N(-1, 0, 0), rev, false, 0.58);
     b.face([b.P(d0, -d, head), b.P(d1, -d, head), b.P(d1, 0, head), b.P(d0, 0, head)], [0, 0, -1], '#2a2622', false, 0.52);
     b.face([b.P(d0, -d, base + 0.02), b.P(d1, -d, base + 0.02), b.P(d1, 0, base + 0.02), b.P(d0, 0, base + 0.02)], [0, 0, 1], '#4a4540', false, 0.72);
-    doorUnit(b, d0, d1, -d, base + 0.02, head, frame);
+    doorUnit(b, d0, d1, -d, base + 0.02, head, frame, kitDoor(input, b.e, d0, d1, base + 0.02, head, d), kitFront(input) ? DAY_GLASS : undefined);
     // Frame round the opening on the glass line, and the transom light over it.
     b.fin(d0 - FRONT.mullionM, d0, 0, FRONT.frameOutM - 0.02, base, puiTop, frame);
     b.fin(d1, d1 + FRONT.mullionM, 0, FRONT.frameOutM - 0.02, base, puiTop, frame);
@@ -1500,7 +1522,8 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   // The glass either side of the door: riser, sill, glass to the transom bar, mullions, the transom lights above.
   const zr = input.sillM ? floor + RAISED_FRONT.riserM : base + (cf ? Math.max(0.04, cf.glazing.riserM) : FRONT.riserM);
   const segs = retailWindowBays(input, s0, s1);
-  const lightHex = glassTone('#424a50', 0.65);
+  // With the kit's lit rooms under them the transom lights are day glass: the street's pale sky in them, not a dark shop.
+  const lightHex = kitFront(input) ? DAY_GLASS : glassTone('#424a50', 0.65);
   if (door && puiTop - head > 0.25) {
     b.panel(door.a0, door.a1, FRONT.contentOutM, head + FRONT.transomM, puiTop, lightHex, false, 0.76);
     b.slab(door.a0, door.a1, 0, FRONT.frameOutM - 0.03, head, head + FRONT.transomM, frame, 'bottom');
@@ -1523,7 +1546,10 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
       b.panel(c0, c1, riserOut, floor, zr, riser, false, 0.92);
     }
     b.slab(c0 - 0.02, c1 + 0.02, 0.01, FRONT.sillOutM + 0.02, zr - 0.05, zr, frame, 'top');
-    if (room3d && input.roomTier === 'walls') {
+    const kitShell = oneRoomOn() ? roomShell(segs, k => !!input.rooms?.includes(k) && (segs[k][1] - segs[k][0]) >= 0.4, bay) : undefined;
+    if (room3d && kitSlot(input, b.e, c0, c1, floor, head, kitShell, input.roomDepthM?.(kitShell?.r0 ?? c0, kitShell?.r1 ?? c1), zr)) {
+      // `?roomKit=1`: the shared kit furnishes this bay (roomKit/slots.ts); neither tier draws triangles for it.
+    } else if (room3d && input.roomTier === 'walls') {
       // The near-room tier: the bay keeps its pane (goods over a dark backing that closes the cut) until the rooms chunk
       // arrives and hides it.
       const from = b.out.length;
@@ -1534,7 +1560,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
         // (threeBuildingsBrowser.ts roomFadeOn) reads as the interior coming up behind the glass, never as a hole.
         glass(b, look.content === 'redGlow' || look.content === 'papered' ? { ...look, content: 'shelves' } : look, c0, c1, zr, head, seed);
         for (let i = from; i < b.out.length; i++) b.out[i].tag = 'pane';
-        if (roomBackstopOn()) { const sh = oneRoomOn() ? roomShell(segs, k => !!input.rooms?.includes(k) && (segs[k][1] - segs[k][0]) >= 0.4, bay) : { r0: c0, r1: c1, sides: [true, true] as [boolean, boolean] }; roomBackstop(b, input, sh.r0, sh.r1, sh.sides, floor, head, roomDepthOf(input, sh.r0, sh.r1) ?? ROOM.depthM); }
+        if (roomBackstopOn()) { const sh = openFrontEnds(oneRoomOn() ? roomShell(segs, k => !!input.rooms?.includes(k) && (segs[k][1] - segs[k][0]) >= 0.4, bay) : { r0: c0, r1: c1, sides: [true, true] as [boolean, boolean] }, input, bay); roomBackstop(b, input, sh.r0, sh.r1, sh.sides, floor, head, roomDepthOf(input, sh.r0, sh.r1) ?? ROOM.depthM); }
         else b.panel(c0, c1, -((roomDepthOf(input, c0, c1) ?? ROOM.depthM) + 0.03), zr, head, ROOM_BACKING_HEX, false, 0.9);
       } else {
         b.panel(c0, c1, 0.006, zr, head, ROOM_BACKING_HEX, false, 0.9);
@@ -1551,7 +1577,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
       }
     } else if (room3d) {
       const from = b.out.length;
-      const shell = oneRoomOn() ? roomShell(segs, k => !!input.rooms?.includes(k) && (segs[k][1] - segs[k][0]) >= 0.4, bay) : undefined;
+      const shell = oneRoomOn() ? openFrontEnds(roomShell(segs, k => !!input.rooms?.includes(k) && (segs[k][1] - segs[k][0]) >= 0.4, bay), input, bay) : undefined;
       shopRoom3d(b, input, c0, c1, floor, head, bay, shell, roomDepthOf(input, shell?.r0 ?? c0, shell?.r1 ?? c1));
       if (roomGlassOn()) roomGlazing(b, c0, c1, zr, head, `${input.seed}:bay${bay}`, frame);
       for (let i = from; i < b.out.length; i++) b.out[i].tag = 'room';
@@ -1676,12 +1702,12 @@ function houseDoor(b: Builder, sd: NonNullable<RetailFrontInput['spanDoor']>, ba
 
 /** The openings the mesher cuts for the homes' doors (the whole bay, up to the pui's top). */
 export function homeDoorOpenings(input: Pick<RetailFrontInput, 'homeDoors'>, base: number, groundM: number): Array<{ a0: number; a1: number; depthM: number; z1: number }> {
-  return (input.homeDoors ?? []).map(h => ({ a0: h.a0, a1: h.a1, depthM: HOUSE_DOOR.recessM, z1: retailPuiTop(base, groundM) }));
+  return (input.homeDoors ?? []).map(h => ({ a0: h.a0, a1: h.a1, depthM: porchForm(h.porch)?.depthM ?? HOUSE_DOOR.recessM, z1: retailPuiTop(base, groundM) }));
 }
 /** A home's door in the wall beside the shopfront: its top, under the ground storey's own. */
 const wallDoorTop = (base: number, groundM: number) => Math.min(base + 2.95, retailPuiTop(base, groundM));
 export function wallDoorOpenings(bays: readonly HomeBay[], base: number, groundM: number): Array<{ a0: number; a1: number; depthM: number; z1: number }> {
-  return bays.map(h => ({ a0: h.a0, a1: h.a1, depthM: HOUSE_DOOR.recessM, z1: wallDoorTop(base, groundM) }));
+  return bays.map(h => ({ a0: h.a0, a1: h.a1, depthM: porchForm(h.porch)?.depthM ?? HOUSE_DOOR.recessM, z1: wallDoorTop(base, groundM) }));
 }
 /** The homes' doors beside a shopfront: the leaves in a pale stone or timber surround. */
 export function wallDoorTris(bays: readonly HomeBay[], e: WallFrame, base: number, groundM: number, seed: string, far = false): FrontTri[] {
@@ -1691,10 +1717,50 @@ export function wallDoorTris(bays: readonly HomeBay[], e: WallFrame, base: numbe
     b.fin(h.a0 - p, h.a0, 0, 0.05, base, top, stone); b.fin(h.a1, h.a1 + p, 0, 0.05, base, top, stone);
     b.slab(h.a0 - p, h.a1 + p, 0, 0.06, top, top + 0.16, stone, 'bottom');
     const hex = h.hex ?? homeDoorHex(`${seed}:wall${i}`, '#23252a'), mid = (h.a0 + h.a1) / 2;
-    if (h.leaves === 2) { homeDoorLeaf(b, h.a0, mid, hex, base, head, top); homeDoorLeaf(b, mid, h.a1, hex, base, head, top); }
+    if (h.porch) homePorch(b, h, hex, stone, base, top);
+    else if (h.leaves === 2) { homeDoorLeaf(b, h.a0, mid, hex, base, head, top); homeDoorLeaf(b, mid, h.a1, hex, base, head, top); }
     else homeDoorLeaf(b, h.a0, h.a1, hex, base, head, top);
   }
   return b.out;
+}
+/** Rise and tread of a porch's stone steps (m). */
+const PORCH_STEP = { riseM: 0.19, treadM: 0.24, firstM: 0.12 } as const;
+/** A home's door set back in an open porch (homeDoors.ts porchForm): plastered sides, stone steps, and at the back the
+ *  raised leaves or the dark of the stairwell. The sides show both ways, since a shop's room may run past them. */
+function homePorch(b: Builder, h: HomeBay, hex: string, trim: string, base: number, top: number): void {
+  const f = porchForm(h.porch)!, d = f.depthM, { a0, a1 } = h, { riseM, treadM, firstM } = PORCH_STEP, wall = '#b9b1a2';
+  for (const [a, n] of [[a0, 1], [a1, -1]] as const) {
+    const q: V3[] = [b.P(a, -d, base), b.P(a, 0, base), b.P(a, 0, top), b.P(a, -d, top)];
+    b.face(q, b.N(n, 0, 0), wall, false, 0.62); b.face(q, b.N(-n, 0, 0), wall, false, 0.8);
+  }
+  b.face([b.P(a0, -d, base), b.P(a1, -d, base), b.P(a1, -d, top), b.P(a0, -d, top)], b.N(0, -1, 0), wall, false, 0.8);
+  b.face([b.P(a0, -d, top), b.P(a1, -d, top), b.P(a1, 0, top), b.P(a0, 0, top)], [0, 0, -1], '#8f887a', false, 0.5);
+  let z = base + 0.04, o = 0;
+  b.panel(a0, a1, 0, base, z, '#7d7b75');
+  for (let k = 0; k < f.steps && z + riseM < top - 0.2; k++) {
+    const from = o; o = Math.max(-d, k ? o - treadM : -firstM);
+    b.face([b.P(a0, o, z), b.P(a1, o, z), b.P(a1, from, z), b.P(a0, from, z)], [0, 0, 1], '#a5a196', false, 0.95 - 0.04 * k);
+    b.panel(a0, a1, o, z, z + riseM, '#77746c', false, 0.9 - 0.05 * k);
+    z += riseM;
+  }
+  b.face([b.P(a0, -d, z), b.P(a1, -d, z), b.P(a1, o, z), b.P(a0, o, z)], [0, 0, 1], '#8b8982', false, 0.8);
+  if (!f.door) b.panel(a0, a1, -d + 0.01, z, top, '#2a2724');
+  else {
+    const w = (a1 - a0) / h.leaves, head = Math.min(z + 2.05, top - 0.05), light = hexLuma(hex) > 0.4;
+    b.panel(a0, a1, -d + 0.01, z, top, shadeHex(hex, light ? 0.88 : 1.12));
+    for (let k = 0; k < h.leaves; k++) {
+      const l0 = a0 + w * k + 0.05, l1 = a0 + w * (k + 1) - 0.05, lw = l1 - l0, lh = head - z;
+      b.panel(l0, l1, -d + 0.02, z + 0.02, head, hex);
+      if (b.far) continue;
+      b.panel(l0 + lw * 0.17, l1 - lw * 0.17, -d + 0.03, z + lh * 0.09, z + lh * 0.42, shadeHex(hex, light ? 0.93 : 1.09));
+      b.panel(l0 + lw * 0.17, l1 - lw * 0.17, -d + 0.03, z + lh * 0.52, z + lh * 0.9, glassTone('#7f8b93', 0.4));
+    }
+    if (top - head > 0.2) b.panel(a0 + 0.05, a1 - 0.05, -d + 0.02, head + 0.05, top - 0.04, glassTone('#7f8b93', 0.5));
+  }
+  if (f.arch) {
+    const line = archLine(a0, a1, top - Math.min(0.55, (a1 - a0) / 2), Math.min(0.55, (a1 - a0) / 2));
+    for (let k = 1; k < line.length; k++) { const [x0, y0] = line[k - 1], [x1, y1] = line[k]; b.face([b.P(x0, 0.01, y0), b.P(x1, 0.01, y1), b.P(x1, 0.01, top), b.P(x0, 0.01, top)], b.N(0, 1, 0), trim); }
+  }
 }
 /** One leaf of a home's street door over [a0, a1], as houseDoor draws a span's: set back in its reveals, on a stone
  *  threshold, two raised panels, a letterbox, and a fanlight up to the shopfront's top. The board above runs on. */
@@ -1764,6 +1830,7 @@ export function storeCellLook(input: RetailFrontInput): { frame: string; band: s
  * in); in the rooms tier (or with no tier) the store's 3D room from the storey's base, tagged 'room'.
  */
 export function shopCellFillTris(input: RetailFrontInput, e: WallFrame, c0: number, c1: number, base: number, z0: number, z1: number, cell: number, shell?: { r0: number; r1: number; sides: [boolean, boolean] }, depthM?: number): FrontTri[] {
+  if (kitSlot(input, e, c0, c1, base, z1, shell, depthM, z0)) return [];
   const b = new Builder(e);
   // The cell-room tier (shopCellRooms.ts): plain glass in the walls chunk ('cellpane'), the room in the cellrooms chunk
   // ('cellroom'); without the near-room tier the room stands in place ('room').
@@ -1979,7 +2046,9 @@ function groundFloorTris(input: RetailFrontInput, gf: GroundFloorDraw, e: WallFr
         const seed = baySeed(`${input.seed}:${i}`, bay), panes = Math.max(1, Math.ceil((c1 - c0) / (look.paneM ?? FRONT.paneMaxM))), pw = (c1 - c0) / panes;
         if (zr - o.z0 > 0.05) bb.panel(c0, c1, props?.inside ? INSIDE.riserOutM : 0.015, o.z0, zr, shadeHex(frame, 1.12));
         const room3d = !!input.gfRooms && look.content !== 'redGlow' && shop3dInteriorsOn(), from = bb.out.length;
-        if (room3d && input.roomTier !== 'walls') {
+        const kitShell = oneRoomOn() ? roomShell(segs, k => (segs[k][1] - segs[k][0]) >= 0.4, bay) : undefined;
+        if (room3d && kitSlot(input, bb.e, c0, c1, o.z0, glassTop, kitShell, input.roomDepthM?.(kitShell?.r0 ?? c0, kitShell?.r1 ?? c1), zr)) { /* the shared kit's room (roomKit/slots.ts) */ }
+        else if (room3d && input.roomTier !== 'walls') {
           const shell = oneRoomOn() ? roomShell(segs, k => (segs[k][1] - segs[k][0]) >= 0.4, bay) : undefined;
           shopRoom3d(bb, input, c0, c1, o.z0, glassTop, i * 4 + bay, shell, roomDepthOf(input, shell?.r0 ?? c0, shell?.r1 ?? c1));
           if (roomGlassOn()) roomGlazing(bb, c0, c1, zr, glassTop, `${seed}:gf`, frame);

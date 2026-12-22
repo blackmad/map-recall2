@@ -1,0 +1,221 @@
+{
+ "schemaVersion": 1,
+ "id": "jan-van-galenstraat-168",
+ "pand": "0363100012070659",
+ "signature": [
+  "round-front",
+  "corner-window-boxes",
+  "low-round-ended-shop",
+  "gideon-front",
+  "intermode-front"
+ ],
+ "walls": [
+  {
+   "tag": "tower-196",
+   "bearing": 196,
+   "lengthM": 3.6,
+   "centre": [
+    4.8494023,
+    52.3730049
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_09_12_44_01005",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "gideon-front",
+     "kind": "sign",
+     "where": "ground floor: garage opening under a red board GIDEON in white between two white lines, white surround; a dark front door to its left",
+     "approxSizeM": [
+      3.4,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_09_12_44_01005",
+     "how": "open retail bay behind the garage opening, red board with white lettering and lines, white posts, dark door"
+    },
+    {
+     "id": "soldier-courses",
+     "kind": "other",
+     "where": "brick soldier courses under and over every window of the tower",
+     "approxSizeM": [
+      1.5,
+      0.2
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_09_12_44_01005",
+     "how": "projecting bands in a darker brick"
+    }
+   ]
+  },
+  {
+   "tag": "tower-round",
+   "bearing": 200,
+   "lengthM": 3.9,
+   "centre": [
+    4.84945,
+    52.372993
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_09_12_44_01005",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "round-front",
+     "kind": "tower",
+     "where": "bulging round brick front, 1.7 m higher than the flat one, with white windows that follow the curve on three floors",
+     "approxSizeM": [
+      3.9,
+      15.7
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_09_12_44_01005",
+     "how": "twelve facets; casement, white panel and wide light run over five of them, soldier courses round the curve, own higher roof"
+    },
+    {
+     "id": "gideon-banners",
+     "kind": "sign",
+     "where": "painted grey foot with two red GIDEON banners behind a white-framed window",
+     "approxSizeM": [
+      1.4,
+      2.0
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_09_12_44_01005",
+     "how": "grey foot to 3.6 m, red panels in a white frame, upright white letters; the film poster is not drawn"
+    }
+   ]
+  },
+  {
+   "tag": "corner-255",
+   "bearing": 255,
+   "lengthM": 5.4,
+   "centre": [
+    4.849487,
+    52.37297
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_09_12_44_01006",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "corner-window-boxes",
+     "kind": "other",
+     "where": "three white window boxes wrapped round the corner, lead cap above, dark shelf below",
+     "approxSizeM": [
+      2.9,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_09_12_44_01006",
+     "how": "boxes 0.5 m out over 2.9 m of the side and 1.05 m of the street front, three lights and one, transoms"
+    },
+    {
+     "id": "stair-slits",
+     "kind": "window-shape",
+     "where": "narrow stair windows, the top one six-sided",
+     "approxSizeM": [
+      0.6,
+      1.2
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_09_12_44_01006",
+     "how": "narrow windows; the six-sided one is drawn as a rectangle"
+    },
+    {
+     "id": "intermode-front",
+     "kind": "sign",
+     "where": "black board KAPSALON INTERMODE over a grey-painted shopfront, white door surround",
+     "approxSizeM": [
+      3.8,
+      3.9
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_09_12_44_01006",
+     "how": "black boards with white letters on both fronts, grey piers and fascia, white-framed openings"
+    }
+   ]
+  },
+  {
+   "tag": "corner-165",
+   "bearing": 165,
+   "lengthM": 6.0,
+   "centre": [
+    4.8495412,
+    52.3729529
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001135_pano_0000_003212",
+   "capturedAt": "2019-04-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "hoist-beam",
+     "kind": "other",
+     "where": "hoist beam under the eaves over the wide window",
+     "approxSizeM": [
+      0.9,
+      0.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001135_pano_0000_003212",
+     "how": "dark beam 0.9 m out"
+    }
+   ]
+  },
+  {
+   "tag": "low-180",
+   "bearing": 180,
+   "lengthM": 7.5,
+   "centre": [
+    4.8493216,
+    52.3729895
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001135_pano_0000_003210",
+   "capturedAt": "2019-04-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "low-round-ended-shop",
+     "kind": "other",
+     "where": "one-storey brick shop with a round end in paler brick over a white panel; the flats stand 5 m back above it",
+     "approxSizeM": [
+      7.5,
+      5.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001135_pano_0000_003210",
+     "how": "low block with its own parapet, six-facet round end from 3.5 m up, white panel below, flats set back"
+    },
+    {
+     "id": "door-diamonds",
+     "kind": "window-shape",
+     "where": "white diamond windows over the flats doors at the west end",
+     "approxSizeM": [
+      0.5,
+      0.32
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001135_pano_0000_003210",
+     "how": "small white-framed windows"
+    },
+    {
+     "id": "dominos-front",
+     "kind": "sign",
+     "where": "white Domino's letters on the brick with the red and blue tile, over a dark-framed window with white blinds; a second tile sign square to the wall",
+     "approxSizeM": [
+      2.6,
+      3.9
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_09_12_44_01006",
+     "how": "letters and flat tile on the wall, dark frame, three lights, blinds; the sign square to the wall and the window stickers are left out"
+    }
+   ]
+  }
+ ]
+}

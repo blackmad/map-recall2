@@ -1,0 +1,106 @@
+{
+ "id": "esso-marnixstraat",
+ "pand": "0363100012185421",
+ "plan": "scripts/landmarks/esso-marnixstraat-plan.json",
+ "throughPassages": [
+  {
+   "axisBearing": 67,
+   "corridor": [
+    [
+     7.1,
+     7.4
+    ],
+    [
+     -5.5,
+     -22.9
+    ],
+    [
+     -15.6,
+     -18.7
+    ],
+    [
+     -3,
+     11.6
+    ]
+   ],
+   "evidence": "Open filling lanes under the canopy, which stands on eight columns: panoramas recording_2025-07-03_10-31-52_00236 and TMX7316010203-002637_pano_0000_000024."
+  },
+  {
+   "axisBearing": 157,
+   "corridor": [
+    [
+     7.1,
+     7.4
+    ],
+    [
+     -5.5,
+     -22.9
+    ],
+    [
+     -15.6,
+     -18.7
+    ],
+    [
+     -3,
+     11.6
+    ]
+   ],
+   "evidence": "Open filling lanes under the canopy, which stands on eight columns: panoramas recording_2025-07-03_10-31-52_00236 and TMX7316010203-002637_pano_0000_000024."
+  },
+  {
+   "axisBearing": 157,
+   "corridor": [
+    [
+     1.38,
+     19.89
+    ],
+    [
+     3.01,
+     23.76
+    ],
+    [
+     -3.53,
+     26.52
+    ],
+    [
+     -5.16,
+     22.65
+    ]
+   ],
+   "evidence": "The bus lane runs under the bridges between the stair tower and the garage: panorama TMX7316010203-002637_pano_0000_000016."
+  },
+  {
+   "axisBearing": 67,
+   "corridor": [
+    [
+     1.38,
+     19.89
+    ],
+    [
+     3.01,
+     23.76
+    ],
+    [
+     -3.53,
+     26.52
+    ],
+    [
+     -5.16,
+     22.65
+    ]
+   ],
+   "evidence": "The bus lane runs under the bridges between the stair tower and the garage: panorama TMX7316010203-002637_pano_0000_000016."
+  }
+ ],
+ "detachedStructures": [
+  {
+   "box": [
+    -16,
+    -23.4,
+    7.6,
+    14.8
+   ],
+   "evidence": "The filling station canopy stands on its own eight columns 1 to 5 m north of the pavilion (BGT overkapping; panorama recording_2025-07-03_10-31-52_00225)."
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "id": "stadsschouwburg",
+ "throughPassages": [
+  {
+   "axisBearing": 53,
+   "corridor": [
+    [
+     -20.62,
+     -34.66
+    ],
+    [
+     -8.95,
+     -43.44
+    ],
+    [
+     -16.52,
+     -53.51
+    ],
+    [
+     -28.19,
+     -44.74
+    ]
+   ],
+   "evidence": "Gemeente Amsterdam panoramas b_20241203_0939_Track07_Sphere_00016 and TMX7316010203-002860_pano_0002_000028: the foyer slab and the Rabozaal box hang over the quay of the Lijnbaansgracht, with paving and parked bicycles under them up to the street glazing set back below."
+  },
+  {
+   "axisBearing": 53,
+   "corridor": [
+    [
+     -4.32,
+     -33.28
+    ],
+    [
+     -2.32,
+     -34.79
+    ],
+    [
+     -16.44,
+     -53.57
+    ],
+    [
+     -18.44,
+     -52.07
+    ]
+   ],
+   "evidence": "Gemeente Amsterdam panoramas b_20241203_0939_Track07_Sphere_00016 and TMX7316010203-002860_pano_0002_000028: the foyer slab and the Rabozaal box hang over the quay of the Lijnbaansgracht, with paving and parked bicycles under them up to the street glazing set back below."
+  },
+  {
+   "axisBearing": 53,
+   "corridor": [
+    [
+     -14.19,
+     -26.11
+    ],
+    [
+     -12.51,
+     -27.37
+    ],
+    [
+     -26.51,
+     -46.0
+    ],
+    [
+     -28.19,
+     -44.74
+    ]
+   ],
+   "evidence": "Gemeente Amsterdam panoramas b_20241203_0939_Track07_Sphere_00016 and TMX7316010203-002860_pano_0002_000028: the foyer slab and the Rabozaal box hang over the quay of the Lijnbaansgracht, with paving and parked bicycles under them up to the street glazing set back below."
+  },
+  {
+   "axisBearing": 143,
+   "corridor": [
+    [
+     -20.62,
+     -34.66
+    ],
+    [
+     -8.95,
+     -43.44
+    ],
+    [
+     -16.52,
+     -53.51
+    ],
+    [
+     -28.19,
+     -44.74
+    ]
+   ],
+   "evidence": "Gemeente Amsterdam panoramas b_20241203_0939_Track07_Sphere_00016 and TMX7316010203-002860_pano_0002_000028: the foyer slab and the Rabozaal box hang over the quay of the Lijnbaansgracht, with paving and parked bicycles under them up to the street glazing set back below."
+  },
+  {
+   "axisBearing": 143,
+   "corridor": [
+    [
+     -4.32,
+     -33.28
+    ],
+    [
+     -2.32,
+     -34.79
+    ],
+    [
+     -16.44,
+     -53.57
+    ],
+    [
+     -18.44,
+     -52.07
+    ]
+   ],
+   "evidence": "Gemeente Amsterdam panoramas b_20241203_0939_Track07_Sphere_00016 and TMX7316010203-002860_pano_0002_000028: the foyer slab and the Rabozaal box hang over the quay of the Lijnbaansgracht, with paving and parked bicycles under them up to the street glazing set back below."
+  },
+  {
+   "axisBearing": 143,
+   "corridor": [
+    [
+     -14.19,
+     -26.11
+    ],
+    [
+     -12.51,
+     -27.37
+    ],
+    [
+     -26.51,
+     -46.0
+    ],
+    [
+     -28.19,
+     -44.74
+    ]
+   ],
+   "evidence": "Gemeente Amsterdam panoramas b_20241203_0939_Track07_Sphere_00016 and TMX7316010203-002860_pano_0002_000028: the foyer slab and the Rabozaal box hang over the quay of the Lijnbaansgracht, with paving and parked bicycles under them up to the street glazing set back below."
+  }
+ ]
+}

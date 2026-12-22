@@ -126,6 +126,9 @@ export interface Board {
   outcome: ReadonlyMap<string, boolean>;
   /** The units of this run (`--only` may leave out a unit another waits on: that wait is dropped). */
   chosen: ReadonlySet<string>;
+  /** Memory left for another unit, and what this one is expected to take, MB. */
+  memory?: number;
+  needs?: number;
 }
 
 /**
@@ -141,6 +144,8 @@ export function decide(unit: Unit, board: Board): 'skip-build' | 'skip-chain' | 
   if (waits.some(name => board.outcome.get(name) === false)) return 'skip-chain';
   if (board.free <= 0) return 'stop';
   if ((!unit.early && board.builds !== 'ok') || (unit.browser && board.browserBusy) || waits.some(name => !board.outcome.has(name))) return 'wait';
+  // Too big beside what runs now: smaller ones may go first, and it starts at the latest when it is alone.
+  if ((board.needs ?? 0) > (board.memory ?? Infinity)) return 'wait';
   // A wide unit next in line keeps the slots that free up: narrower ones behind it would starve it (first timed
   // run, 2026-11-29: check:rail-joins waited 7 min while one-slot steps took every freed slot).
   if (Math.min(unit.slots ?? 1, board.jobs) > board.free) return 'stop';

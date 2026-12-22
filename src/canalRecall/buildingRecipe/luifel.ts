@@ -18,6 +18,9 @@ export interface LuifelIntent {
   edge: typeof LUIFEL_EDGES[number];
   /** The joints of the glass-block band over it: `dark` (steel lattice, 43-73) or `light` (mortar, 68-142). Default light. */
   joints?: 'dark' | 'light';
+  /** The shop also hangs a small name sign under the edge, seen on a photo. Absent: its name stands on the roof only, as almost every
+   *  shop of the street has it (panoramas September 2025; David 2026-12-22, every name twice). */
+  under?: true;
 }
 
 /** Metres. Heights off the 2025 panoramas (wall-plane scale checked on the known sill lines); the projection off sign and
@@ -39,16 +42,16 @@ export const LUIFEL_COLOURS = {rail: '#5f6664', soffit: '#d6d2c8', bar: '#d3d1c8
 
 export function luifelProblems(l: unknown, at: string): string[] {
   const o = l as Partial<LuifelIntent> | null;
-  const ok = !!o && typeof o === 'object' && Object.keys(o).every(k => k === 'edge' || k === 'joints') && (LUIFEL_EDGES as readonly unknown[]).includes(o.edge) && (o.joints === undefined || o.joints === 'dark' || o.joints === 'light');
-  return ok ? [] : [`${at}.awning.luifel: {edge: ${LUIFEL_EDGES.join('|')}, joints?: dark|light}`];
+  const ok = !!o && typeof o === 'object' && Object.keys(o).every(k => k === 'edge' || k === 'joints' || k === 'under') && (o.under === undefined || o.under === true) && (LUIFEL_EDGES as readonly unknown[]).includes(o.edge) && (o.joints === undefined || o.joints === 'dark' || o.joints === 'light');
+  return ok ? [] : [`${at}.awning.luifel: {edge: ${LUIFEL_EDGES.join('|')}, joints?: dark|light, under?: true}`];
 }
 
 /** Where the tenant's signs stand on a canopy whose slab's underside is at `bottomM` (heights over the facade's ground). */
-export function luifelSignSlots(edge: LuifelIntent['edge'], bottomM: number): SignSlots {
+export function luifelSignSlots({edge, under}: Pick<LuifelIntent, 'edge' | 'under'>, bottomM: number): SignSlots {
   const top = bottomM + LUIFEL.thicknessM, s = LUIFEL.sign, m = s[edge], fascia = LUIFEL[edge].fasciaM, r = (v: number) => Math.round(v * 1000) / 1000;
   return {
     main: {y0: r(top + m.liftM), y1: r(top + m.liftM + m.heightM), outM: r(LUIFEL.projectM - s.inM), footM: r(top)},
-    under: {y0: r(top - fascia - s.underHeightM + 0.02), y1: r(top - fascia + 0.02), outM: r(LUIFEL.projectM - 0.12)},
+    ...(under ? {under: {y0: r(top - fascia - s.underHeightM + 0.02), y1: r(top - fascia + 0.02), outM: r(LUIFEL.projectM - 0.12)}} : {}),
   };
 }
 
