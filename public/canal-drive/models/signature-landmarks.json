@@ -119328,21 +119328,21 @@
         "depthMetres": 62.2874813079834,
         "depthCoverage": 1.0030190226728406
       },
-      "triangles": 34449,
-      "bytes": 460564,
+      "triangles": 34491,
+      "bytes": 461440,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "7c7dafcc8e488e3e",
+        "sourceHash": "94ddbe41cf4be848",
         "buildVersion": 3,
-        "bytes": 180708,
-        "triangles": 11652,
+        "bytes": 181616,
+        "triangles": 11720,
         "far": true
       },
       "lod2": {
-        "sourceHash": "7c7dafcc8e488e3e",
+        "sourceHash": "94ddbe41cf4be848",
         "buildVersion": 6,
-        "bytes": 18460,
-        "triangles": 662,
+        "bytes": 18684,
+        "triangles": 692,
         "cap": 700
       }
     },

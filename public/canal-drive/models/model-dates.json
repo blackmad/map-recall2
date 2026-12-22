@@ -2122,13 +2122,13 @@
       "dateSource": "asset-update"
     },
     "de-bazel.lod1": {
-      "updatedAt": "2026-12-22T17:34:31.344Z",
-      "version": "41353acbd54dafeb",
+      "updatedAt": "2026-12-22T18:05:36.340Z",
+      "version": "aea622aa632615ba",
       "dateSource": "asset-update"
     },
     "de-bazel.lod2": {
-      "updatedAt": "2026-12-22T17:36:02.900Z",
-      "version": "22b23d93671f64a2",
+      "updatedAt": "2026-12-22T18:05:41.508Z",
+      "version": "5df4e3c9cfbb5d12",
       "dateSource": "asset-update"
     },
     "de-beurs-van-berlage": {
@@ -2377,13 +2377,13 @@
       "dateSource": "asset-update"
     },
     "de-makroon.lod1": {
-      "updatedAt": "2026-12-22T17:34:31.544Z",
-      "version": "c8b6dd47019caa7a",
+      "updatedAt": "2026-12-22T18:05:36.572Z",
+      "version": "4814ac613f5f1e69",
       "dateSource": "asset-update"
     },
     "de-makroon.lod2": {
-      "updatedAt": "2026-12-22T17:36:06.940Z",
-      "version": "c02e367716e781ba",
+      "updatedAt": "2026-12-22T18:05:46.420Z",
+      "version": "e20d8b6261733c7b",
       "dateSource": "asset-update"
     },
     "de-mirandabad": {
@@ -9872,8 +9872,8 @@
       "dateSource": "asset-update"
     },
     "pentagon": {
-      "updatedAt": "2026-12-22T17:35:36.860Z",
-      "version": "7c7dafcc8e488e3e",
+      "updatedAt": "2026-12-22T18:50:38.436Z",
+      "version": "94ddbe41cf4be848",
       "dateSource": "asset-update"
     },
     "pentagon.lod1": {
@@ -10392,13 +10392,13 @@
       "dateSource": "asset-update"
     },
     "raadhuisstraat-38-50.lod1": {
-      "updatedAt": "2026-12-22T17:34:32.196Z",
-      "version": "b94e2ddb47163c75",
+      "updatedAt": "2026-12-22T18:05:36.824Z",
+      "version": "302551705f45e33b",
       "dateSource": "asset-update"
     },
     "raadhuisstraat-38-50.lod2": {
-      "updatedAt": "2026-12-22T17:34:49.716Z",
-      "version": "6890207e6386a876",
+      "updatedAt": "2026-12-22T18:05:47.816Z",
+      "version": "00e247ff544774d5",
       "dateSource": "asset-update"
     },
     "raadhuisstraat-52": {

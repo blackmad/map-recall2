@@ -102,7 +102,7 @@ const WALL = 0.14;
 const BACK = -DEEP - 0.03;
 const panelOf = (k: Kind): Col => (k === 'plain' ? 'brick' : k === 'blue' ? 'blue' : k === 'green' || k === 'homeOut' ? 'green' : k.startsWith('shop') ? 'concrete' : 'pink');
 /** One storey of framed wall: open to the panel below `sill`, glass above; `lamp`: some panes get the low extra bar of the opening lights. */
-function windows(f: Face, len: number, y0: number, y1: number, o: {sill?: number; pane?: number; lamp?: number; topPanel?: number; flat?: boolean; bare?: boolean} = {}) {
+function windows(f: Face, len: number, y0: number, y1: number, o: {panel?: Col; sill?: number; pane?: number; lamp?: number; topPanel?: number; flat?: boolean; bare?: boolean} = {}) {
   const sill = o.sill ?? 0.86, n = Math.max(1, Math.round(len / (o.pane ?? 0.98))), top = y1 - (o.topPanel ?? 0), w = 0.075;
   // here and there a drawn curtain behind the glass, always the same ones
   const drawn = (i: number) => !o.flat && (Math.abs(Math.sin((f.r.a[0] * 3.1 + f.r.a[1] * 7.7 + i * 2.3 + y0) * 12.9)) * 97) % 1 < 0.27;
@@ -111,11 +111,12 @@ function windows(f: Face, len: number, y0: number, y1: number, o: {sill?: number
   for (let i = 0, j: number; i < n; i = j) { for (j = i + 1; j < n && !apart(j) && drawn(j) === drawn(i); j++); f.rect(drawn(i) ? 'white' : 'glass', len * i / n + apart(i), len * j / n - apart(j), y0 + sill + (y0 + sill > 1.04 ? -0.03 : 0.04), top, -DEEP); }
   if (o.topPanel) { f.rail('stone', 0, len, top - 0.04, top + 0.04, BACK, -0.015); }
   const bar = (ya: number, yz: number, out: number) => { if (o.flat && ya < y0 + 0.01) f.rect('stone', 0, len, ya, yz, out); else f.rail('stone', 0, len, ya, yz, BACK, out); };
-  bar(y0, y0 + 0.07, 0); f.rect('stone', 0, len, y1 - 0.08, y1, 0);
+  // the panel over the windows is flush with the plinth: the glass stands back between the two
+  bar(y0, y0 + 0.07, 0); if (o.panel) f.rect(o.panel, 0, len, top + 0.04, y1, 0); else f.rect('stone', 0, len, y1 - 0.08, y1, 0);
   if (sill > 0) bar(y0 + sill - 0.04, y0 + sill + 0.05, -0.015);
   for (let i = 0; i <= n; i++) {
     const t = Math.min(len - w / 2, Math.max(w / 2, len * i / n));
-    f.post('stone', t, i === 0 || i === n ? w + 0.02 : w, y0, y1, BACK, 0, o.flat || (o.bare && i > 0 && i < n));
+    f.post('stone', t, i === 0 || i === n ? w + 0.02 : w, y0, o.panel ? top : y1, BACK, 0, o.flat || (o.bare && i > 0 && i < n));
   }
   if (o.lamp !== undefined && n > 1) for (let i = 0; i < n; i++) if ((i + o.lamp) % 3 === 0) f.rect('stone', len * i / n, len * (i + 1) / n, y0 + sill + 0.36, y0 + sill + 0.42, -0.03);
 }
@@ -136,7 +137,7 @@ function wallOf(d: Draw, a: P2, c: P2, kind: Kind, k: number, seed: number) {
     const dw = kind === 'homeDoor' && len > 2.2 ? 1.0 : 0, base = 0.58;
     const g = new Face(d, new Run(r.at(dw), c)), L = len - dw;
     g.rect('greyBrick', 0, L, 0, base, 0); g.rail('concrete', 0, L, base - 0.1, base, BACK, 0.05);
-    windows(g, L, base, y1, {sill: 0, topPanel: 0.38, pane: 0.95});
+    windows(g, L, base, y1, {sill: 0, topPanel: 0.38, pane: 0.95, panel: panelOf(kind)});
     if (dw) { f.post('stone', 0.05, 0.1, 0, y1, BACK, 0); f.rail('stone', 0, dw, y1 - 0.08, y1, BACK, 0); door(f, 0.1, dw - 0.12, 0, 2.0, 'dark'); }
     return;
   }
@@ -153,19 +154,19 @@ function wallOf(d: Draw, a: P2, c: P2, kind: Kind, k: number, seed: number) {
 /** Shopfront behind the arcade screen: grey plinth, two windows with a transom and a door between them. */
 function shop(f: Face, len: number, kind: Kind) {
   const c: Col = kind.startsWith('shopRed') ? 'red' : kind === 'shopDark' ? 'slate' : 'stone', D = -0.1;
-  const dw = len > 3 && !kind.endsWith('Window') ? 1.0 : 0, dc = len * 0.56, base = 0.42;
+  const dw = len > 3 && !kind.endsWith('Window') ? 1.0 : 0, dc = len * 0.56, base = 0.54;
+  // one sheet of glass behind windows and door alike, set back behind the plinth and the lintel
+  f.rect('glassShop', 0.04, len - 0.04, base - 0.02, 3.02, D);
   const parts: P2[] = dw ? [[0, dc - dw / 2], [dc + dw / 2, len]] : [[0, len]];
   for (const [a, z] of parts) {
     f.rect('greyBrick', a, z, 0, base, 0.02); f.rail(c, a, z, base, base + 0.12, D, 0.05); f.rail(c, a, z, 2.2, 2.32, D, 0.05);
     const n = Math.max(1, Math.round((z - a) / 1.45));
-    f.rect('glassShop', a + 0.04, z - 0.04, base + 0.1, 3.02, D);
-    for (let i = 0; i <= n; i++) f.post(c, Math.min(z - 0.07, Math.max(a + 0.07, a + (z - a) * i / n)), 0.14, base, 3.6, D, 0.06);
+    for (let i = 0; i <= n; i++) f.post(c, Math.min(z - 0.07, Math.max(a + 0.07, a + (z - a) * i / n)), 0.14, base, 2.98, D, 0.06);
   }
-  f.rail(c, 0, len, 3, 3.6, D, 0.02);
+  f.rail(c, 0, len, 2.86, 2.99, D, 0.05); f.rail('concrete', 0, len, 2.98, 3.82, D, 0.02); // frame head under a concrete lintel
   if (dw) {
-    f.rect('glassShop', dc - dw / 2 + 0.03, dc + dw / 2 - 0.03, 0.72, 3.02, D);
     f.rail(c, dc - dw / 2, dc + dw / 2, 2.2, 2.36, D, 0.05);
-    f.rect(c, dc - dw / 2, dc + dw / 2, 0, 0.75, D + 0.04);
+    f.rect('greyBrick', dc - dw / 2, dc + dw / 2, 0, 0.14, 0.02); f.rect(c, dc - dw / 2, dc + dw / 2, 0.14, 0.75, D + 0.04);
     f.rail(c, dc - dw / 2, dc + dw / 2, 1.0, 1.12, D, D + 0.05);
   }
 }
@@ -500,11 +501,11 @@ function hangingSign(d: Draw, r: Run, t: number, y: number, w: number, h: number
   new Face(d, r).post('slate', t, 0.05, y + h, y + h + 0.05, 0, 0.35 + w);
 }
 
-/** Closed box on a plan outline. */
-function tower(d: Draw, ring: P2[], y0: number, y1: number, c: Col) {
+/** Closed box on a plan outline; `open`: its last side stands against the building, whose own ground-floor wall closes it. */
+function tower(d: Draw, ring: P2[], y0: number, y1: number, c: Col, open = false) {
   ring.forEach((p, i) => {
     const r = new Run(p, ring[(i + 1) % ring.length]), f = new Face(d, r);
-    f.rect(c, 0, r.len, y0, y1 - 0.2, 0);
+    f.rect(c, 0, r.len, open && i === ring.length - 1 ? LEVELS[1] - BAND : y0, y1 - 0.2, 0);
     f.rail('concrete', 0, r.len, y1 - 0.2, y1, 0, 0.05);
   });
   d.cap(ring, y1, 'slate');
@@ -515,8 +516,8 @@ export function buildPentagon(_w: number, _d: number, b: BuildingTools) {
   const d = new Draw(b);
   storeys(d); screen(d); balconies(d); columns(d);
   // stair towers in the courtyard (heights: 3DBAG)
-  tower(d, ringOf(R1, 9, 14), 0, 4, 'concrete'); tower(d, ringOf(R1, 19, 24), 0, 4, 'concrete');
-  tower(d, ringOf(R0, 25, 30), 0, 4, 'concrete'); tower(d, ringOf(R0, 31, 36), 0, 8.4, 'concrete'); tower(d, ringOf(R0, 41, 46), 0, 4, 'concrete');
+  tower(d, ringOf(R1, 9, 14), 0, 4, 'concrete', true); tower(d, ringOf(R1, 19, 24), 0, 4, 'concrete', true);
+  tower(d, ringOf(R0, 25, 30), 0, 4, 'concrete', true); tower(d, ringOf(R0, 31, 36), 0, 8.4, 'concrete', true); tower(d, ringOf(R0, 41, 46), 0, 4, 'concrete', true);
   // light brick chimneys and lift housings over the roofs (3DBAG 19.4 m block; seen from the bridge)
   const stack = (x: number, z: number, w: number, l: number, y0: number, y1: number) => {
     const u = SE.u, n = SE.n, q = (a: number, o: number): P2 => [x + u[0] * a + n[0] * o, z + u[1] * a + n[1] * o];
