@@ -1,0 +1,2743 @@
+{
+ "note": "200-shop check (rules: check-rules-20261222.md). Read by eye by Claude from the squarest photo of each shop, before the program answers were looked at.",
+ "shops": [
+  {
+   "n": 0,
+   "pand": "0363100012177023",
+   "address": "Weteringschans 113",
+   "signs": [
+    {
+     "text": "CARL DENIG",
+     "z": 3.2,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 1,
+   "pand": "0363100012166559",
+   "address": "Bosboom Toussaintstraat 29",
+   "signs": [
+    {
+     "text": "De ITALIAAN",
+     "z": 2.3,
+     "kind": "serif",
+     "letters": "white"
+    },
+    {
+     "text": "De ITALIAAN",
+     "z": 4.2,
+     "kind": "serif",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "pand": "0363100012159274",
+   "address": "Hugo de Grootplein 13",
+   "signs": [
+    {
+     "text": "TWO CHEFS BREWING",
+     "z": 2.0,
+     "kind": null,
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "pand": "0363100012182602",
+   "address": "Prins Hendrikkade 90D",
+   "signs": [
+    {
+     "text": "Little Souvenirs",
+     "z": 3.6,
+     "kind": "script",
+     "letters": "red"
+    },
+    {
+     "text": "Little Souvenirs",
+     "z": 2.5,
+     "kind": "script",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "pand": "0363100012175216",
+   "address": "0363100012175216",
+   "signs": [
+    {
+     "text": "VAN GOGH MUSEUM",
+     "z": 3.3,
+     "kind": "plain",
+     "letters": "black"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "pand": "0363100012150033",
+   "address": "Linnaeusstraat 102",
+   "signs": []
+  },
+  {
+   "n": 6,
+   "pand": "0363100012099309",
+   "address": "Eerste Constantijn Huygensstraat 61",
+   "signs": [
+    {
+     "text": "TOKO IKAN MAS",
+     "z": 2.4,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "pand": "0363100012174835",
+   "address": "0363100012174835",
+   "signs": [
+    {
+     "text": "making urban nature happen",
+     "z": 1.8,
+     "kind": "plain",
+     "letters": "white"
+    },
+    {
+     "text": "BIOMIMIC DYNAMICS",
+     "z": 1.6,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "pand": "0363100012064686",
+   "address": "Ruyschstraat 56B",
+   "signs": [
+    {
+     "text": "Spencer",
+     "z": 2.5,
+     "kind": null,
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "pand": "0363100012157788",
+   "address": "Van Baerlestraat 34",
+   "signs": [
+    {
+     "text": "MARIE-STELLA-MARIS",
+     "z": 3.75,
+     "kind": "serif",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "pand": "0363100012134527",
+   "address": "De Clercqstraat 118",
+   "signs": [
+    {
+     "text": "LAUNDRY",
+     "z": 3.8,
+     "kind": "plain",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "pand": "0363100012236261",
+   "address": "Stadhouderskade 152",
+   "signs": [
+    {
+     "text": "BIND",
+     "z": 4.5,
+     "kind": "plain",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "pand": "0363100012169300",
+   "address": "Westermarkt 29",
+   "signs": [
+    {
+     "text": "KOH-I-NOOR INDIAN RESTAURANT",
+     "z": 3.3,
+     "kind": "serif",
+     "letters": "red"
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "pand": "0363100012175497",
+   "address": "Nieuwezijds Voorburgwal 385",
+   "signs": [
+    {
+     "text": "I'm coming",
+     "z": 2.2,
+     "kind": "serif",
+     "letters": null
+    },
+    {
+     "text": "CRANK UP THE COLOR",
+     "z": 2.2,
+     "kind": null,
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "pand": "0363100012125363",
+   "address": "Jan van Galenstraat 139",
+   "signs": [
+    {
+     "text": "L'EQUIPAGE",
+     "z": 3.0,
+     "kind": "plain",
+     "letters": "white"
+    },
+    {
+     "text": "L'EQUIPAGE BEAUTY & CURLS",
+     "z": 1.2,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "pand": "0363100012072109",
+   "address": "Krugerplein 3",
+   "signs": [
+    {
+     "text": "Albert Heijn",
+     "z": 3.4,
+     "kind": "plain",
+     "letters": "blue"
+    },
+    {
+     "text": "KRUGERKOP",
+     "z": 3.4,
+     "kind": "plain",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "pand": "0363100012106205",
+   "address": "Zeeburgerdijk 55A",
+   "signs": []
+  },
+  {
+   "n": 17,
+   "pand": "0363100012171688",
+   "address": "0363100012171688",
+   "signs": [
+    {
+     "text": "BOATAMSTERDAM.COM",
+     "z": 1.8,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "pand": "0363100012165632",
+   "address": "Bilderdijkstraat 198",
+   "signs": [
+    {
+     "text": "INSPIRE",
+     "z": 3.0,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "pand": "0363100012128170",
+   "address": "Pretoriusstraat 9",
+   "signs": [
+    {
+     "text": "MARKT",
+     "z": 3.3,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "pand": "0363100012169253",
+   "address": "Prinsengracht 114",
+   "signs": [
+    {
+     "text": "Cafe De Twee Zwaantjes",
+     "z": 4.1,
+     "kind": "script",
+     "letters": "black"
+    },
+    {
+     "text": "De Twee Zwaantjes",
+     "z": 3.0,
+     "kind": "script",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "pand": "0363100012073194",
+   "address": "Tesselschadestraat 1E",
+   "signs": [
+    {
+     "text": "tendenstandartsen",
+     "z": 2.9,
+     "kind": "plain",
+     "letters": null
+    },
+    {
+     "text": "ONE",
+     "z": 2.9,
+     "kind": "plain",
+     "letters": "white"
+    },
+    {
+     "text": "A-BIKE RENTAL",
+     "z": 2.9,
+     "kind": "plain",
+     "letters": "white"
+    },
+    {
+     "text": "COSMO",
+     "z": 2.9,
+     "kind": "plain",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "pand": "0363100012159136",
+   "address": "Albert Cuypstraat 63",
+   "signs": [
+    {
+     "text": "SCENT OF BALI",
+     "z": 3.8,
+     "kind": "serif",
+     "letters": null
+    },
+    {
+     "text": "MASSAGE",
+     "z": 2.05,
+     "kind": "serif",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "pand": "0363100012155956",
+   "address": "Kastanjeplein 15",
+   "signs": []
+  },
+  {
+   "n": 24,
+   "pand": "0363100012182666",
+   "address": "Utrechtsestraat 129A",
+   "signs": [
+    {
+     "text": "VARKENSSLACHTERIJ HET VERGULDE VARKEN",
+     "z": 3.55,
+     "kind": "plain",
+     "letters": "yellow"
+    },
+    {
+     "text": "kaldi",
+     "z": 2.0,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "pand": "0363100012176578",
+   "address": "Haarlemmerdijk 111",
+   "signs": [
+    {
+     "text": "VERMEIDEN ANTIEK",
+     "z": 2.5,
+     "kind": "serif",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "pand": "0363100012142082",
+   "address": "Overtoom 150",
+   "signs": []
+  },
+  {
+   "n": 27,
+   "pand": "0363100012174485",
+   "address": "Leidsestraat 83",
+   "signs": [
+    {
+     "text": "Chipsy King",
+     "z": 3.5,
+     "kind": null,
+     "letters": "orange"
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "pand": "0363100012146877",
+   "address": "Linnaeusparkweg 179",
+   "signs": [
+    {
+     "text": "Bakkerij Johnny & Marica van der Horst",
+     "z": 3.05,
+     "kind": "script",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "pand": "0363100012094692",
+   "address": "Tweede Nassaustraat 36",
+   "signs": [
+    {
+     "text": "PERFECT",
+     "z": 3.9,
+     "kind": "plain",
+     "letters": "white"
+    },
+    {
+     "text": "Kleding Reparatie & Stomerij",
+     "z": 3.7,
+     "kind": "plain",
+     "letters": "white"
+    },
+    {
+     "text": "PERFECT",
+     "z": 2.5,
+     "kind": "plain",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 30,
+   "pand": "0363100012075103",
+   "address": "Krugerplein 40",
+   "signs": []
+  },
+  {
+   "n": 31,
+   "pand": "0363100012165205",
+   "address": "0363100012165205",
+   "signs": []
+  },
+  {
+   "n": 32,
+   "pand": "0363100012169558",
+   "address": "Korte Leidsedwarsstraat 179",
+   "signs": [
+    {
+     "text": "Café De Gieter",
+     "z": 3.3,
+     "kind": "plain",
+     "letters": "white"
+    },
+    {
+     "text": "CAFE DE GIETER",
+     "z": 3.05,
+     "kind": "serif",
+     "letters": null
+    },
+    {
+     "text": "Grolsch",
+     "z": 3.3,
+     "kind": "serif",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 33,
+   "pand": "0363100012177790",
+   "address": "Kloveniersburgwal 135A",
+   "signs": []
+  },
+  {
+   "n": 34,
+   "pand": "0363100012169579",
+   "address": "Raadhuisstraat 48",
+   "signs": [
+    {
+     "text": "WE ARE LABELS",
+     "z": 3.3,
+     "kind": "plain",
+     "letters": "white"
+    },
+    {
+     "text": "unitz",
+     "z": 4.5,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 35,
+   "pand": "0363100012159407",
+   "address": "Potgieterstraat 47",
+   "signs": [
+    {
+     "text": "SAUVAGE SPACE",
+     "z": 2.1,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 36,
+   "pand": "0363100012171761",
+   "address": "0363100012171761",
+   "signs": [
+    {
+     "text": "iBIKE RENTAL",
+     "z": 3.7,
+     "kind": "plain",
+     "letters": "yellow"
+    },
+    {
+     "text": "REPAIR",
+     "z": 3.0,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 37,
+   "pand": "0363100012166482",
+   "address": "0363100012166482",
+   "signs": []
+  },
+  {
+   "n": 38,
+   "pand": "0363100012179607",
+   "address": "Nieuwendijk 8",
+   "signs": []
+  },
+  {
+   "n": 39,
+   "pand": "0363100012109388",
+   "address": "De Clercqstraat 77",
+   "signs": [
+    {
+     "text": "CZNST",
+     "z": 1.9,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 40,
+   "pand": "0363100012155341",
+   "address": "Van der Hoopstraat 129",
+   "signs": [
+    {
+     "text": "ONZE HANNY",
+     "z": 3.55,
+     "kind": "serif",
+     "letters": "white"
+    },
+    {
+     "text": "Snackbar - Shoarma",
+     "z": 3.3,
+     "kind": "serif",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 41,
+   "pand": "0363100012172118",
+   "address": "Westerstraat 28",
+   "signs": []
+  },
+  {
+   "n": 42,
+   "pand": "0363100012169764",
+   "address": "Czaar Peterstraat 33",
+   "signs": []
+  },
+  {
+   "n": 43,
+   "pand": "0363100012177004",
+   "address": "Kerkstraat 139",
+   "signs": []
+  },
+  {
+   "n": 44,
+   "pand": "0363100012245314",
+   "address": "Pieter Cornelisz. Hooftstraat 94",
+   "signs": [
+    {
+     "text": "HERMES",
+     "z": 5.25,
+     "kind": "serif",
+     "letters": "white"
+    },
+    {
+     "text": "CHRISTIAN LOUBOUTIN",
+     "z": 4.0,
+     "kind": null,
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 45,
+   "pand": "0363100012173062",
+   "address": "Westerstraat 246",
+   "signs": []
+  },
+  {
+   "n": 46,
+   "pand": "0363100012176290",
+   "address": "0363100012176290",
+   "signs": []
+  },
+  {
+   "n": 47,
+   "pand": "0363100012173776",
+   "address": "Lange Leidsedwarsstraat 4",
+   "signs": [
+    {
+     "text": "Mikkeller at Morebeer",
+     "z": 3.2,
+     "kind": "serif",
+     "letters": "black"
+    }
+   ]
+  },
+  {
+   "n": 48,
+   "pand": "0363100012176222",
+   "address": "Nieuwezijds Voorburgwal 157",
+   "signs": [
+    {
+     "text": "Warme Bakker",
+     "z": 4.3,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 49,
+   "pand": "0363100012236965",
+   "address": "Jan Pieter Heijestraat 138",
+   "signs": []
+  },
+  {
+   "n": 50,
+   "pand": "0363100012161382",
+   "address": "Gerard Doustraat 84",
+   "signs": [
+    {
+     "text": "Verse",
+     "z": 3.4,
+     "kind": "serif",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 51,
+   "pand": "0363100012159279",
+   "address": "Pieter Cornelisz. Hooftstraat 45",
+   "signs": [
+    {
+     "text": "alo",
+     "z": 2.45,
+     "kind": "plain",
+     "letters": "white"
+    },
+    {
+     "text": "COMING FALL 2025",
+     "z": 4.0,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 52,
+   "pand": "0363100012078174",
+   "address": "Bos en Lommerweg 357",
+   "signs": [
+    {
+     "text": "ATILLA",
+     "z": 3.5,
+     "kind": "serif",
+     "letters": "white"
+    },
+    {
+     "text": "TAOUFIK REIZEN",
+     "z": 3.2,
+     "kind": "plain",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 53,
+   "pand": "0363100012179701",
+   "address": "Damrak 53",
+   "signs": [
+    {
+     "text": "Halal Food",
+     "z": 3.6,
+     "kind": "plain",
+     "letters": "green"
+    },
+    {
+     "text": "INDIAN RESTAURANT GANDHI",
+     "z": 3.6,
+     "kind": null,
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 54,
+   "pand": "0363100012171730",
+   "address": "Falckstraat 51",
+   "signs": [
+    {
+     "text": "UMA",
+     "z": 3.1,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 55,
+   "pand": "0363100012165429",
+   "address": "0363100012165429",
+   "signs": []
+  },
+  {
+   "n": 56,
+   "pand": "0363100012168174",
+   "address": "Oude Turfmarkt 153",
+   "signs": [
+    {
+     "text": "KATOEN",
+     "z": 2.2,
+     "kind": "plain",
+     "letters": "black"
+    },
+    {
+     "text": "KATOEN",
+     "z": 1.75,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 57,
+   "pand": "0363100012161430",
+   "address": "Alexander Boersstraat 25A",
+   "signs": [
+    {
+     "text": "PASTEUNING WINES SPIRITS JENEVER RIESLING CHAMPAGNE GIN SAKE VODKA BUBBELS WHISKY SINCE 1876",
+     "z": 2.3,
+     "kind": null,
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 58,
+   "pand": "0363100012173311",
+   "address": "Lindengracht 152",
+   "signs": []
+  },
+  {
+   "n": 59,
+   "pand": "0363100012130580",
+   "address": "Marie Heinekenplein 25",
+   "signs": []
+  },
+  {
+   "n": 60,
+   "pand": "0363100012168288",
+   "address": "0363100012168288",
+   "signs": [
+    {
+     "text": "HOTEL PAGI",
+     "z": 2.9,
+     "kind": "plain",
+     "letters": "white"
+    },
+    {
+     "text": "TE HUUR",
+     "z": 1.9,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 61,
+   "pand": "0363100012157726",
+   "address": "Kinkerstraat 154",
+   "signs": [
+    {
+     "text": "FRESH MEXICAN KITCHEN",
+     "z": 2.4,
+     "kind": "plain",
+     "letters": null
+    },
+    {
+     "text": "BURRITOS TACOS QUESADILLAS BOWLS & SALADS",
+     "z": 1.7,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 62,
+   "pand": "0363100012235946",
+   "address": "Stadhouderskade 82A",
+   "signs": [
+    {
+     "text": "NIRVANA THAI SPA",
+     "z": 2.85,
+     "kind": "serif",
+     "letters": "white"
+    },
+    {
+     "text": "BALI BRUNCH 82",
+     "z": 2.85,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 63,
+   "pand": "0363100012156149",
+   "address": "Van Woustraat 48A",
+   "signs": [
+    {
+     "text": "Mr Nata",
+     "z": 3.7,
+     "kind": "script",
+     "letters": "white"
+    },
+    {
+     "text": "PASTEL DE NATA",
+     "z": 3.5,
+     "kind": "plain",
+     "letters": "white"
+    },
+    {
+     "text": "PORTUGUESE PASTRIES & COFFEE",
+     "z": 3.6,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 64,
+   "pand": "0363100012162443",
+   "address": "Bilderdijkstraat 158",
+   "signs": [
+    {
+     "text": "PEPS",
+     "z": 3.7,
+     "kind": "plain",
+     "letters": "white"
+    },
+    {
+     "text": "VEGITALIAN",
+     "z": 5.1,
+     "kind": "plain",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 65,
+   "pand": "0363100012175732",
+   "address": "Spui 7",
+   "signs": [
+    {
+     "text": "SPUI 7",
+     "z": 2.9,
+     "kind": "plain",
+     "letters": "black"
+    }
+   ]
+  },
+  {
+   "n": 66,
+   "pand": "0363100012107467",
+   "address": "0363100012107467",
+   "signs": [
+    {
+     "text": "MASTERMATE",
+     "z": 3.1,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 67,
+   "pand": "0363100012178431",
+   "address": "0363100012178431",
+   "signs": [
+    {
+     "text": "THE LOFT",
+     "z": 2.5,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 68,
+   "pand": "0363100012159918",
+   "address": "Ceintuurbaan 354",
+   "signs": [
+    {
+     "text": "de Stadsfiets",
+     "z": 3.6,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 69,
+   "pand": "0363100012179192",
+   "address": "0363100012179192",
+   "signs": [
+    {
+     "text": "STARBUCKS COFFEE",
+     "z": 3.9,
+     "kind": "plain",
+     "letters": null
+    },
+    {
+     "text": "BANK",
+     "z": 4.7,
+     "kind": null,
+     "letters": "yellow"
+    }
+   ]
+  },
+  {
+   "n": 70,
+   "pand": "0363100012175587",
+   "address": "Nieuwezijds Voorburgwal 312",
+   "signs": [
+    {
+     "text": "RESTAURANT TAKE OUT DELIVERY",
+     "z": 3.55,
+     "kind": "plain",
+     "letters": "white"
+    },
+    {
+     "text": "MISO SUSHI",
+     "z": 2.3,
+     "kind": "plain",
+     "letters": "yellow"
+    }
+   ]
+  },
+  {
+   "n": 71,
+   "pand": "0363100012164596",
+   "address": "0363100012164596",
+   "signs": []
+  },
+  {
+   "n": 72,
+   "pand": "0363100012236206",
+   "address": "0363100012236206",
+   "signs": [
+    {
+     "text": "EKOPLAZA",
+     "z": 3.8,
+     "kind": "plain",
+     "letters": "white"
+    },
+    {
+     "text": "GEZ BARBER'S MODE MAGAZIJNEN",
+     "z": 4.1,
+     "kind": "plain",
+     "letters": null
+    },
+    {
+     "text": "100% BIOLOGISCH GENIETEN",
+     "z": 2.3,
+     "kind": "plain",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 73,
+   "pand": "0363100012160236",
+   "address": "Ruysdaelkade 121",
+   "signs": []
+  },
+  {
+   "n": 74,
+   "pand": "0363100012171031",
+   "address": "0363100012171031",
+   "signs": [
+    {
+     "text": "HOTEL",
+     "z": 4.3,
+     "kind": "plain",
+     "letters": "blue"
+    },
+    {
+     "text": "CITY CENTRE",
+     "z": 3.0,
+     "kind": "plain",
+     "letters": "white"
+    },
+    {
+     "text": "WESTCORD",
+     "z": 3.0,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 75,
+   "pand": "0363100012174351",
+   "address": "0363100012174351",
+   "signs": [
+    {
+     "text": "SIEM VAN DER GRAGT",
+     "z": 3.85,
+     "kind": "serif",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 76,
+   "pand": "0363100012064221",
+   "address": "Spaarndammerstraat 54A",
+   "signs": []
+  },
+  {
+   "n": 77,
+   "pand": "0363100012164089",
+   "address": "Pieter Cornelisz. Hooftstraat 110",
+   "signs": [
+    {
+     "text": "WEEKEND MaxMara",
+     "z": 4.4,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 78,
+   "pand": "0363100012164079",
+   "address": "Jan Pieter Heijestraat 162",
+   "signs": [
+    {
+     "text": "CUTTHROAT",
+     "z": 2.2,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 79,
+   "pand": "0363100012169731",
+   "address": "Nieuwe Kerkstraat 84",
+   "signs": [
+    {
+     "text": "BOBO",
+     "z": 2.75,
+     "kind": "serif",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 80,
+   "pand": "0363100012169231",
+   "address": "Westerstraat 37",
+   "signs": [
+    {
+     "text": "ANNO",
+     "z": 3.35,
+     "kind": "plain",
+     "letters": "black"
+    }
+   ]
+  },
+  {
+   "n": 81,
+   "pand": "0363100012182327",
+   "address": "Nieuwe Hoogstraat 28C",
+   "signs": []
+  },
+  {
+   "n": 82,
+   "pand": "0363100012169640",
+   "address": "Korte Leidsedwarsstraat 83",
+   "signs": [
+    {
+     "text": "CASA DI SERGIO",
+     "z": 3.75,
+     "kind": "serif",
+     "letters": "white"
+    },
+    {
+     "text": "RISTORANTE ITALIANO",
+     "z": 4.1,
+     "kind": "plain",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 83,
+   "pand": "0363100012165152",
+   "address": "Bilderdijkstraat 172",
+   "signs": [
+    {
+     "text": "AVONDWINKEL HAPJE",
+     "z": 3.7,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 84,
+   "pand": "0363100012236518",
+   "address": "0363100012236518",
+   "signs": [
+    {
+     "text": "De Predetariër",
+     "z": 3.1,
+     "kind": "serif",
+     "letters": "black"
+    },
+    {
+     "text": "Wildhandel & Delicatessen",
+     "z": 3.1,
+     "kind": "serif",
+     "letters": "black"
+    }
+   ]
+  },
+  {
+   "n": 85,
+   "pand": "0363100012064444",
+   "address": "Bilderdijkstraat 76",
+   "signs": [
+    {
+     "text": "five",
+     "z": 3.1,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 86,
+   "pand": "0363100012180475",
+   "address": "0363100012180475",
+   "signs": [
+    {
+     "text": "to go BAR",
+     "z": 3.65,
+     "kind": null,
+     "letters": "white"
+    },
+    {
+     "text": "BUON APERITIVO",
+     "z": 3.0,
+     "kind": null,
+     "letters": "green"
+    }
+   ]
+  },
+  {
+   "n": 87,
+   "pand": "0363100012159571",
+   "address": "Pieter Cornelisz. Hooftstraat 136",
+   "signs": [
+    {
+     "text": "cybex",
+     "z": 5.4,
+     "kind": "plain",
+     "letters": "white"
+    },
+    {
+     "text": "cybex",
+     "z": 4.65,
+     "kind": "plain",
+     "letters": "white"
+    },
+    {
+     "text": "cybex",
+     "z": 4.2,
+     "kind": "plain",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 88,
+   "pand": "0363100012165293",
+   "address": "Damstraat 9",
+   "signs": [
+    {
+     "text": "GRAND CAFE KRASNAPOLSKY",
+     "z": 4.0,
+     "kind": "serif",
+     "letters": "white"
+    },
+    {
+     "text": "ANANTARA",
+     "z": 5.0,
+     "kind": "serif",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 89,
+   "pand": "0363100012164541",
+   "address": "0363100012164541",
+   "signs": [
+    {
+     "text": "MICKY FIELDS",
+     "z": 3.45,
+     "kind": "plain",
+     "letters": "black"
+    },
+    {
+     "text": "CURIOSA",
+     "z": 3.2,
+     "kind": "plain",
+     "letters": "black"
+    }
+   ]
+  },
+  {
+   "n": 90,
+   "pand": "0363100012237306",
+   "address": "0363100012237306",
+   "signs": []
+  },
+  {
+   "n": 91,
+   "pand": "0363100012172916",
+   "address": "Spiegelgracht 14",
+   "signs": [
+    {
+     "text": "DOLS & CO INTERIORS",
+     "z": 3.6,
+     "kind": "serif",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 92,
+   "pand": "0363100012236579",
+   "address": "0363100012236579",
+   "signs": []
+  },
+  {
+   "n": 93,
+   "pand": "0363100012168735",
+   "address": "Lijnbaansgracht 234A",
+   "signs": [
+    {
+     "text": "EXCEPT",
+     "z": 1.7,
+     "kind": "plain",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 94,
+   "pand": "0363100012180345",
+   "address": "Haarlemmerstraat 128A",
+   "signs": [
+    {
+     "text": "LUCCA",
+     "z": 5.3,
+     "kind": "plain",
+     "letters": "black"
+    }
+   ]
+  },
+  {
+   "n": 95,
+   "pand": "0363100012177851",
+   "address": "0363100012177851",
+   "signs": []
+  },
+  {
+   "n": 96,
+   "pand": "0363100012166924",
+   "address": "Albert Cuypstraat 36",
+   "signs": [
+    {
+     "text": "TIBETAN MASSAGE",
+     "z": 3.0,
+     "kind": "plain",
+     "letters": "red"
+    },
+    {
+     "text": "TIBETAN WELLNESS MASSAGE",
+     "z": 1.0,
+     "kind": "plain",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 97,
+   "pand": "0363100012167833",
+   "address": "0363100012167833",
+   "signs": []
+  },
+  {
+   "n": 98,
+   "pand": "0363100012170904",
+   "address": "Prins Hendrikkade 83",
+   "signs": [
+    {
+     "text": "Ramen-Kingdom",
+     "z": 2.7,
+     "kind": null,
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 99,
+   "pand": "0363100012166796",
+   "address": "Ferdinand Bolstraat 6A",
+   "signs": []
+  },
+  {
+   "n": 100,
+   "pand": "0363100012171939",
+   "address": "Utrechtsestraat 109A",
+   "signs": []
+  },
+  {
+   "n": 101,
+   "pand": "0363100012183111",
+   "address": "0363100012183111",
+   "signs": []
+  },
+  {
+   "n": 102,
+   "pand": "0363100012177108",
+   "address": "Spiegelgracht 31",
+   "signs": [
+    {
+     "text": "moederannecasting",
+     "z": 1.25,
+     "kind": "plain",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 103,
+   "pand": "0363100012172878",
+   "address": "Tweede Tuindwarsstraat 14",
+   "signs": [
+    {
+     "text": "Open 7/7",
+     "z": 2.7,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 104,
+   "pand": "0363100012176456",
+   "address": "Leidsestraat 25",
+   "signs": [
+    {
+     "text": "GANNI",
+     "z": 3.9,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 105,
+   "pand": "0363100012174970",
+   "address": "Prinsengracht 128A",
+   "signs": []
+  },
+  {
+   "n": 106,
+   "pand": "0363100012172293",
+   "address": "Hartenstraat 36",
+   "signs": [
+    {
+     "text": "ESSENTIEL",
+     "z": 3.15,
+     "kind": "plain",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 107,
+   "pand": "0363100012165078",
+   "address": "Herengracht 519",
+   "signs": [
+    {
+     "text": "BANKS MANSION",
+     "z": 1.95,
+     "kind": "plain",
+     "letters": "black"
+    }
+   ]
+  },
+  {
+   "n": 108,
+   "pand": "0363100012178016",
+   "address": "Oudezijds Voorburgwal 44",
+   "signs": [
+    {
+     "text": "Facade Hotel",
+     "z": 6.0,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 109,
+   "pand": "0363100012175132",
+   "address": "Haarlemmerstraat 73",
+   "signs": [
+    {
+     "text": "BLAZER",
+     "z": 2.05,
+     "kind": "serif",
+     "letters": "yellow"
+    }
+   ]
+  },
+  {
+   "n": 110,
+   "pand": "0363100012171106",
+   "address": "Stromarkt 2A",
+   "signs": [
+    {
+     "text": "Bagels",
+     "z": 2.3,
+     "kind": null,
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 111,
+   "pand": "0363100012176838",
+   "address": "0363100012176838",
+   "signs": []
+  },
+  {
+   "n": 112,
+   "pand": "0363100012242951",
+   "address": "Marnixstraat 342E",
+   "signs": [
+    {
+     "text": "CYCLE STUDIOS",
+     "z": 2.6,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 113,
+   "pand": "0363100012170072",
+   "address": "Eerste Looiersdwarsstraat 11",
+   "signs": [
+    {
+     "text": "PROJECTS AMSTERDAM",
+     "z": 2.65,
+     "kind": "serif",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 114,
+   "pand": "0363100012169023",
+   "address": "Wolvenstraat 32",
+   "signs": []
+  },
+  {
+   "n": 115,
+   "pand": "0363100012179571",
+   "address": "Nieuwe Nieuwstraat 29",
+   "signs": [
+    {
+     "text": "PIZZA PASTA GRILL",
+     "z": 3.3,
+     "kind": "plain",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 116,
+   "pand": "0363100012161043",
+   "address": "Middenweg 14",
+   "signs": [
+    {
+     "text": "5050 budgetstore",
+     "z": 3.4,
+     "kind": null,
+     "letters": "white"
+    },
+    {
+     "text": "Leger des Heils",
+     "z": 3.5,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 117,
+   "pand": "0363100012175223",
+   "address": "Kalverstraat 206",
+   "signs": []
+  },
+  {
+   "n": 118,
+   "pand": "0363100012152390",
+   "address": "Tweede Hugo de Grootstraat 20",
+   "signs": []
+  },
+  {
+   "n": 119,
+   "pand": "0363100012155709",
+   "address": "Hobbemakade 68",
+   "signs": [
+    {
+     "text": "THEHAIRDRESSERS AMSTERDAM",
+     "z": 2.55,
+     "kind": "plain",
+     "letters": "yellow"
+    }
+   ]
+  },
+  {
+   "n": 120,
+   "pand": "0363100012177949",
+   "address": "Oudezijds Achterburgwal 58A",
+   "signs": []
+  },
+  {
+   "n": 121,
+   "pand": "0363100012134906",
+   "address": "Van Woustraat 90",
+   "signs": [
+    {
+     "text": "bruna",
+     "z": 3.7,
+     "kind": "plain",
+     "letters": "red"
+    },
+    {
+     "text": "bruna",
+     "z": 1.4,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 122,
+   "pand": "0363100012157866",
+   "address": "Bilderdijkstraat 74",
+   "signs": [
+    {
+     "text": "Orchidee Restaurant",
+     "z": 3.15,
+     "kind": "script",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 123,
+   "pand": "0363100012165455",
+   "address": "Overtoom 468",
+   "signs": [
+    {
+     "text": "Gall & Gall",
+     "z": 3.45,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 124,
+   "pand": "0363100012105186",
+   "address": "De Clercqstraat 121",
+   "signs": [
+    {
+     "text": "HIDDENBODY",
+     "z": 2.3,
+     "kind": "serif",
+     "letters": "white"
+    },
+    {
+     "text": "Hiddenbody",
+     "z": 1.5,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 125,
+   "pand": "0363100012179945",
+   "address": "0363100012179945",
+   "signs": []
+  },
+  {
+   "n": 126,
+   "pand": "0363100012176980",
+   "address": "Haarlemmerplein 58",
+   "signs": []
+  },
+  {
+   "n": 127,
+   "pand": "0363100012179108",
+   "address": "Thorbeckeplein 20",
+   "signs": [
+    {
+     "text": "WOODY'S",
+     "z": 3.9,
+     "kind": "plain",
+     "letters": "white"
+    },
+    {
+     "text": "WOODY'S",
+     "z": 2.15,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 128,
+   "pand": "0363100012178883",
+   "address": "Utrechtsestraat 33",
+   "signs": []
+  },
+  {
+   "n": 129,
+   "pand": "0363100012153142",
+   "address": "Linnaeusstraat 16",
+   "signs": []
+  },
+  {
+   "n": 130,
+   "pand": "0363100012157068",
+   "address": "De Clercqstraat 9",
+   "signs": [
+    {
+     "text": "slijterij STERK",
+     "z": 3.3,
+     "kind": "serif",
+     "letters": "black"
+    }
+   ]
+  },
+  {
+   "n": 131,
+   "pand": "0363100012163081",
+   "address": "0363100012163081",
+   "signs": [
+    {
+     "text": "BASQ",
+     "z": 3.55,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 132,
+   "pand": "0363100012175385",
+   "address": "Kalverstraat 9",
+   "signs": [
+    {
+     "text": "ELBENWALD",
+     "z": 4.75,
+     "kind": "serif",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 133,
+   "pand": "0363100012180556",
+   "address": "Tweede Wittenburgerdwarsstraat 133",
+   "signs": []
+  },
+  {
+   "n": 134,
+   "pand": "0363100012181804",
+   "address": "Nieuwmarkt 25",
+   "signs": [
+    {
+     "text": "VILLA NIEUWMARKT",
+     "z": 4.5,
+     "kind": "plain",
+     "letters": null
+    },
+    {
+     "text": "VILLA NIEUWMARKT",
+     "z": 4.0,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 135,
+   "pand": "0363100012168338",
+   "address": "0363100012168338",
+   "signs": []
+  },
+  {
+   "n": 136,
+   "pand": "0363100012099107",
+   "address": "0363100012099107",
+   "signs": []
+  },
+  {
+   "n": 137,
+   "pand": "0363100012168838",
+   "address": "Tweede Egelantiersdwarsstraat 18A",
+   "signs": [
+    {
+     "text": "de cirkel",
+     "z": 2.0,
+     "kind": "plain",
+     "letters": "white"
+    },
+    {
+     "text": "18",
+     "z": 3.4,
+     "kind": "plain",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 138,
+   "pand": "0363100012182324",
+   "address": "Nieuwe Hoogstraat 6",
+   "signs": [
+    {
+     "text": "TIM CANTOR GALLERY OF PAINTINGS & WRITINGS",
+     "z": 4.25,
+     "kind": "serif",
+     "letters": null
+    },
+    {
+     "text": "TIM CANTOR GALLERY",
+     "z": 3.25,
+     "kind": "serif",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 139,
+   "pand": "0363100012158968",
+   "address": "Kinkerstraat 31",
+   "signs": [
+    {
+     "text": "Bagels, Coffee & more",
+     "z": 3.65,
+     "kind": "serif",
+     "letters": "white"
+    },
+    {
+     "text": "LA CHESA",
+     "z": 2.75,
+     "kind": "serif",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 140,
+   "pand": "0363100012162560",
+   "address": "Kinkerstraat 230",
+   "signs": [
+    {
+     "text": "CARTAGENA",
+     "z": 1.55,
+     "kind": "plain",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 141,
+   "pand": "0363100012122051",
+   "address": "Van Baerlestraat 30",
+   "signs": [
+    {
+     "text": "VANILIA",
+     "z": 5.0,
+     "kind": "plain",
+     "letters": null
+    },
+    {
+     "text": "TE HUUR",
+     "z": 2.3,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 142,
+   "pand": "0363100012175412",
+   "address": "Haarlemmerstraat 65",
+   "signs": [
+    {
+     "text": "MANTELS STOFFEN WILLEM HILL MANUFACTUREN",
+     "z": 4.2,
+     "kind": "serif",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 143,
+   "pand": "0363100012175155",
+   "address": "Vijzelstraat 95",
+   "signs": [
+    {
+     "text": "BONGS & SEEDS",
+     "z": 3.4,
+     "kind": "serif",
+     "letters": "red"
+    },
+    {
+     "text": "CANNABIS SEEDS",
+     "z": 2.9,
+     "kind": "plain",
+     "letters": null
+    },
+    {
+     "text": "Head Shop",
+     "z": 1.95,
+     "kind": "serif",
+     "letters": "red"
+    }
+   ]
+  },
+  {
+   "n": 144,
+   "pand": "0363100012236476",
+   "address": "Bilderdijkstraat 67",
+   "signs": [
+    {
+     "text": "MEATLESS DISTRICT",
+     "z": 1.95,
+     "kind": "plain",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 145,
+   "pand": "0363100012174884",
+   "address": "0363100012174884",
+   "signs": [
+    {
+     "text": "CAFE",
+     "z": 4.2,
+     "kind": "plain",
+     "letters": null
+    },
+    {
+     "text": "Café van Puffelen",
+     "z": 2.8,
+     "kind": "script",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 146,
+   "pand": "0363100012236331",
+   "address": "Albert Cuypstraat 37A",
+   "signs": [
+    {
+     "text": "Doeksen Klein",
+     "z": 3.6,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 147,
+   "pand": "0363100012092757",
+   "address": "Jan Pieter Heijestraat 77",
+   "signs": [
+    {
+     "text": "HAIRSTYLING",
+     "z": 4.0,
+     "kind": "plain",
+     "letters": "white"
+    },
+    {
+     "text": "DOLORES DEL RIA",
+     "z": 2.6,
+     "kind": "plain",
+     "letters": "white"
+    },
+    {
+     "text": "NIGHTINGALE LOUNGE",
+     "z": 3.65,
+     "kind": null,
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 148,
+   "pand": "0363100012235374",
+   "address": "0363100012235374",
+   "signs": [
+    {
+     "text": "CIGARAGUA CIGARS",
+     "z": 3.3,
+     "kind": "plain",
+     "letters": "black"
+    }
+   ]
+  },
+  {
+   "n": 149,
+   "pand": "0363100012168929",
+   "address": "Elandsgracht 122",
+   "signs": [
+    {
+     "text": "VLAAMSCH BROODHUYS",
+     "z": 2.2,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 150,
+   "pand": "0363100012171703",
+   "address": "Kloveniersburgwal 16",
+   "signs": [
+    {
+     "text": "Specialiteit in IJs",
+     "z": 4.5,
+     "kind": "script",
+     "letters": "black"
+    },
+    {
+     "text": "BAR GELATERIA TOFANI",
+     "z": 3.3,
+     "kind": "serif",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 151,
+   "pand": "0363100012170760",
+   "address": "Sarphatistraat 18",
+   "signs": []
+  },
+  {
+   "n": 152,
+   "pand": "0363100012173552",
+   "address": "Runstraat 6",
+   "signs": [
+    {
+     "text": "SCREAMING BEANS COFFEE ROASTERS",
+     "z": 1.9,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 153,
+   "pand": "0363100012236386",
+   "address": "Albert Cuypstraat 66",
+   "signs": [
+    {
+     "text": "Miss Korea",
+     "z": 2.5,
+     "kind": "script",
+     "letters": "white"
+    },
+    {
+     "text": "STEIGERS",
+     "z": 5.5,
+     "kind": "plain",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 154,
+   "pand": "0363100012172289",
+   "address": "Keizersgracht 419",
+   "signs": [
+    {
+     "text": "BANNERBOY AMSTERDAM",
+     "z": 1.6,
+     "kind": "plain",
+     "letters": null
+    },
+    {
+     "text": "WELCOME TO BANNERBOY AMSTERDAM",
+     "z": 1.7,
+     "kind": "plain",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 155,
+   "pand": "0363100012161340",
+   "address": "Eerste Helmersstraat 33",
+   "signs": [
+    {
+     "text": "RESTAURANT HAP-HMM",
+     "z": 3.33,
+     "kind": "plain",
+     "letters": "white"
+    },
+    {
+     "text": "RESTAURANT",
+     "z": 2.2,
+     "kind": "serif",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 156,
+   "pand": "0363100012162104",
+   "address": "Van Woustraat 112",
+   "signs": [
+    {
+     "text": "ANKARA MARKET",
+     "z": 2.15,
+     "kind": "serif",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 157,
+   "pand": "0363100012171594",
+   "address": "Leidsestraat 21",
+   "signs": [
+    {
+     "text": "FALKE",
+     "z": 5.15,
+     "kind": "plain",
+     "letters": "white"
+    },
+    {
+     "text": "PERSONALISATION",
+     "z": 3.0,
+     "kind": "serif",
+     "letters": "yellow"
+    }
+   ]
+  },
+  {
+   "n": 158,
+   "pand": "0363100012169760",
+   "address": "Czaar Peterstraat 1",
+   "signs": []
+  },
+  {
+   "n": 159,
+   "pand": "0363100012126364",
+   "address": "0363100012126364",
+   "signs": []
+  },
+  {
+   "n": 160,
+   "pand": "0363100012173377",
+   "address": "0363100012173377",
+   "signs": [
+    {
+     "text": "RIO KLEDINGATELIER",
+     "z": 2.3,
+     "kind": "plain",
+     "letters": null
+    },
+    {
+     "text": "G-STAR RAW",
+     "z": 0.9,
+     "kind": "plain",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 161,
+   "pand": "0363100012235986",
+   "address": "Pieter Cornelisz. Hooftstraat 123",
+   "signs": [
+    {
+     "text": "DOLCE & GABBANA",
+     "z": 3.5,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 162,
+   "pand": "0363100012170154",
+   "address": "Rozengracht 75",
+   "signs": [
+    {
+     "text": "HAPPY NAILS",
+     "z": 3.45,
+     "kind": "serif",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 163,
+   "pand": "0363100012078967",
+   "address": "Christiaan Huygensplein 27",
+   "signs": []
+  },
+  {
+   "n": 164,
+   "pand": "0363100012155514",
+   "address": "0363100012155514",
+   "signs": [
+    {
+     "text": "POP18",
+     "z": 2.3,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 165,
+   "pand": "0363100012172303",
+   "address": "Hartenstraat 28",
+   "signs": [
+    {
+     "text": "BLBK LBKG GKBL KGLB",
+     "z": 2.7,
+     "kind": "plain",
+     "letters": null
+    },
+    {
+     "text": "EDELSMEDEN",
+     "z": 2.35,
+     "kind": "plain",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 166,
+   "pand": "0363100012170198",
+   "address": "Elandsgracht 68",
+   "signs": []
+  },
+  {
+   "n": 167,
+   "pand": "0363100012170964",
+   "address": "Damrak 11",
+   "signs": [
+    {
+     "text": "BON APPETIT",
+     "z": 2.85,
+     "kind": "plain",
+     "letters": "red"
+    },
+    {
+     "text": "bon app",
+     "z": 3.45,
+     "kind": "plain",
+     "letters": "white"
+    },
+    {
+     "text": "STEAK PIZZA",
+     "z": 3.45,
+     "kind": "plain",
+     "letters": "white"
+    },
+    {
+     "text": "BURGERS",
+     "z": 3.45,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 168,
+   "pand": "0363100012181324",
+   "address": "Plantage Middenlaan 32",
+   "signs": []
+  },
+  {
+   "n": 169,
+   "pand": "0363100012182478",
+   "address": "Zeedijk 85",
+   "signs": [
+    {
+     "text": "Café Ons Oost West",
+     "z": 2.8,
+     "kind": "script",
+     "letters": "white"
+    },
+    {
+     "text": "Bavaria",
+     "z": 3.7,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 170,
+   "pand": "0363100012182503",
+   "address": "Nieuwe Hoogstraat 2A",
+   "signs": [
+    {
+     "text": "STEAKHOUSE",
+     "z": 4.4,
+     "kind": "serif",
+     "letters": "red"
+    },
+    {
+     "text": "PIZZERIA",
+     "z": 4.4,
+     "kind": "serif",
+     "letters": "green"
+    },
+    {
+     "text": "ITALIAN RESTAURANT SAN DIEGO",
+     "z": 2.1,
+     "kind": "serif",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 171,
+   "pand": "0363100012179422",
+   "address": "Haarlemmerstraat 1",
+   "signs": [
+    {
+     "text": "ZILCH",
+     "z": 2.8,
+     "kind": "serif",
+     "letters": "white"
+    },
+    {
+     "text": "ZILCH",
+     "z": 3.1,
+     "kind": "serif",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 172,
+   "pand": "0363100012143255",
+   "address": "Jan van Galenstraat 163",
+   "signs": [
+    {
+     "text": "De Stofzuigerkoning",
+     "z": 3.0,
+     "kind": "script",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 173,
+   "pand": "0363100012177016",
+   "address": "Leliegracht 4",
+   "signs": [
+    {
+     "text": "Nieuw misset",
+     "z": 1.75,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 174,
+   "pand": "0363100012091552",
+   "address": "Bos en Lommerweg 279",
+   "signs": [
+    {
+     "text": "de PRIJSHAMER",
+     "z": 3.55,
+     "kind": "serif",
+     "letters": "blue"
+    }
+   ]
+  },
+  {
+   "n": 175,
+   "pand": "0363100012167785",
+   "address": "Haarlemmerdijk 87",
+   "signs": [
+    {
+     "text": "THE SWAPSHOP",
+     "z": 3.65,
+     "kind": "plain",
+     "letters": "white"
+    },
+    {
+     "text": "LOF",
+     "z": 1.5,
+     "kind": "serif",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 176,
+   "pand": "0363100012167943",
+   "address": "0363100012167943",
+   "signs": [
+    {
+     "text": "THE ULTIMATE GROW OUT",
+     "z": 1.1,
+     "kind": "plain",
+     "letters": "white"
+    },
+    {
+     "text": "WARNING!",
+     "z": 1.3,
+     "kind": "plain",
+     "letters": "yellow"
+    }
+   ]
+  },
+  {
+   "n": 177,
+   "pand": "0363100012177961",
+   "address": "Oudezijds Achterburgwal 21A",
+   "signs": []
+  },
+  {
+   "n": 178,
+   "pand": "0363100012236371",
+   "address": "0363100012236371",
+   "signs": [
+    {
+     "text": "AUTOBANDEN AMSTERDAM W",
+     "z": 3.7,
+     "kind": "plain",
+     "letters": "blue"
+    }
+   ]
+  },
+  {
+   "n": 179,
+   "pand": "0363100012145112",
+   "address": "0363100012145112",
+   "signs": [
+    {
+     "text": "BESTEL 24/7",
+     "z": 5.3,
+     "kind": "plain",
+     "letters": null
+    },
+    {
+     "text": "PontMeyer",
+     "z": 6.4,
+     "kind": "plain",
+     "letters": "blue"
+    },
+    {
+     "text": "HOUT PLAAT BOUWMATERIAAL",
+     "z": 5.0,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 180,
+   "pand": "0363100012106106",
+   "address": "Spreeuwenpark 7",
+   "signs": [
+    {
+     "text": "BARBERSHOP",
+     "z": 4.0,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 181,
+   "pand": "0363100012168862",
+   "address": "Looiersgracht 40B",
+   "signs": []
+  },
+  {
+   "n": 182,
+   "pand": "0363100012168739",
+   "address": "Korte Leidsedwarsstraat 49",
+   "signs": [
+    {
+     "text": "THE WATERHOLE",
+     "z": 4.2,
+     "kind": "serif",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 183,
+   "pand": "0363100012105226",
+   "address": "0363100012105226",
+   "signs": []
+  },
+  {
+   "n": 184,
+   "pand": "0363100012165931",
+   "address": "Ferdinand Bolstraat 5",
+   "signs": [
+    {
+     "text": "O'DONNELL'S",
+     "z": 3.75,
+     "kind": "plain",
+     "letters": "white"
+    },
+    {
+     "text": "Bar",
+     "z": 3.8,
+     "kind": "script",
+     "letters": "white"
+    },
+    {
+     "text": "COFFEE TO GO",
+     "z": 1.9,
+     "kind": "plain",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 185,
+   "pand": "0363100012158730",
+   "address": "0363100012158730",
+   "signs": []
+  },
+  {
+   "n": 186,
+   "pand": "0363100012177096",
+   "address": "Kerkstraat 153",
+   "signs": [
+    {
+     "text": "Rose Tattoo",
+     "z": 1.95,
+     "kind": "script",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 187,
+   "pand": "0363100012163931",
+   "address": "Ceintuurbaan 113",
+   "signs": [
+    {
+     "text": "today is greenday",
+     "z": 4.15,
+     "kind": "plain",
+     "letters": "white"
+    },
+    {
+     "text": "today is greenday",
+     "z": 3.0,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 188,
+   "pand": "0363100012170065",
+   "address": "Eerste Looiersdwarsstraat 15",
+   "signs": [
+    {
+     "text": "PARROT",
+     "z": 4.4,
+     "kind": "plain",
+     "letters": "white"
+    },
+    {
+     "text": "BAR",
+     "z": 3.5,
+     "kind": "serif",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 189,
+   "pand": "0363100012168426",
+   "address": "Haarlemmerstraat 79A",
+   "signs": [
+    {
+     "text": "IL TRAMEZZINO",
+     "z": 3.75,
+     "kind": "plain",
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 190,
+   "pand": "0363100012160173",
+   "address": "Pieter Cornelisz. Hooftstraat 17A",
+   "signs": [
+    {
+     "text": "TUMI",
+     "z": 3.45,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 191,
+   "pand": "0363100012167965",
+   "address": "0363100012167965",
+   "signs": [
+    {
+     "text": "Corner House",
+     "z": 3.1,
+     "kind": "serif",
+     "letters": null
+    },
+    {
+     "text": "Hotel Café Corner-House Vergunning",
+     "z": 2.6,
+     "kind": null,
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 192,
+   "pand": "0363100012155317",
+   "address": "0363100012155317",
+   "signs": [
+    {
+     "text": "BILLARD FABRIEK WILHELMINA",
+     "z": 5.0,
+     "kind": "plain",
+     "letters": "black"
+    },
+    {
+     "text": "BILLARDFABRIEK WILHELMINA",
+     "z": 3.4,
+     "kind": null,
+     "letters": null
+    }
+   ]
+  },
+  {
+   "n": 193,
+   "pand": "0363100012176284",
+   "address": "Haarlemmerdijk 62",
+   "signs": [
+    {
+     "text": "coffeecompany",
+     "z": 3.7,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  },
+  {
+   "n": 194,
+   "pand": "0363100012177482",
+   "address": "Hartenstraat 18",
+   "signs": [
+    {
+     "text": "BIRKENSTOCK",
+     "z": 3.7,
+     "kind": "plain",
+     "letters": "white"
+    },
+    {
+     "text": "carhartt",
+     "z": 3.9,
+     "kind": "plain",
+     "letters": null
+    },
+    {
+     "text": "CARHARTT",
+     "z": 2.7,
+     "kind": "plain",
+     "letters": "yellow"
+    }
+   ]
+  },
+  {
+   "n": 195,
+   "pand": "0363100012169982",
+   "address": "Nieuwe Leliestraat 75",
+   "signs": [
+    {
+     "text": "TROPICS",
+     "z": 4.0,
+     "kind": "plain",
+     "letters": "black"
+    },
+    {
+     "text": "Tropics",
+     "z": 3.4,
+     "kind": "plain",
+     "letters": "white"
+    },
+    {
+     "text": "ZONNECENTRUM",
+     "z": 4.2,
+     "kind": "plain",
+     "letters": "red"
+    }
+   ]
+  },
+  {
+   "n": 196,
+   "pand": "0363100012108336",
+   "address": "Krugerplein 2",
+   "signs": []
+  },
+  {
+   "n": 197,
+   "pand": "0363100012157757",
+   "address": "Bilderdijkstraat 131",
+   "signs": []
+  },
+  {
+   "n": 198,
+   "pand": "0363100012170145",
+   "address": "0363100012170145",
+   "signs": [
+    {
+     "text": "WULF WONEN",
+     "z": 3.1,
+     "kind": "plain",
+     "letters": "black"
+    }
+   ]
+  },
+  {
+   "n": 199,
+   "pand": "0363100012081470",
+   "address": "Van Woustraat 123",
+   "signs": [
+    {
+     "text": "SPAGHETTERIA",
+     "z": 2.1,
+     "kind": "plain",
+     "letters": "white"
+    }
+   ]
+  }
+ ]
+}
