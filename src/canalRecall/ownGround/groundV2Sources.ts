@@ -11,7 +11,7 @@ import { GROUND_LAYERS, COURTYARD_ROAD_M } from './groundCell.js';
 import type { GroundSource } from './sourceTrace.js';
 import type { PartitionFeature, PartitionGroup, Vec2 } from './groundPartition.js';
 import { decodeRoadLine, type RoadClass } from './roadCells.js';
-import { PAVEMENT_LEVEL, RoadIndex, ROAD_LIFT, SIDEWALK_TOP, surfaceLayer, KERB_LINE_M } from './roadSurfaces.js';
+import { PAVEMENT_LEVEL, RoadIndex, surfaceLift, SIDEWALK_TOP, surfaceLayer, KERB_LINE_M } from './roadSurfaces.js';
 import { decodeLine, SURFACE_LAYER } from './parks.js';
 import { COURTYARD_SURFACES } from './courtyards.js';
 import { OPEN_GROUND_COVERS, OPEN_GROUND_LAYER } from './groundSurface.js';
@@ -86,7 +86,7 @@ export function partitionSources(input: CellInput, o: SourceOptions = {}): Parti
       const rings = index.ringsOf(k) as Vec2[][];
       if (!near(rings)) continue;
       const cls = index.drawClass(k), mesh = index.mesh(k), layer = surfaceLayer(cls, mesh) as GroundLayer;
-      const level = ROAD_LIFT[cls] >= SIDEWALK_TOP ? 1 : 0;
+      const level = surfaceLift(cls, r.f === 1) >= SIDEWALK_TOP ? 1 : 0;
       const rank = layer === 'lawn' ? RANK.park : cls === 'carriage' ? (layer === 'cycle' ? RANK.carriage : RANK.carriage) : cls === 'cycle' ? RANK.cycle : cls === 'parking' ? RANK.parking : PAVEMENT_LEVEL.has(cls) ? RANK.foot : RANK.foot;
       push(rank, layer, level, BGT_SOURCE[cls], `r${k}`, rings);
     }

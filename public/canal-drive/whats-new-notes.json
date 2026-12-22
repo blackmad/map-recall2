@@ -3,6 +3,100 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "No more kerbs in the grass",
+      "text": "Dyke roads and cycle paths through the green had a stone kerb along the grass, more than a thousand kilometres of it. The road now runs straight into the verge, as it does outside. Grass strips between a street and its footway keep their kerb.",
+      "where": [
+        5.00768,
+        52.38279
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-road-edges-uitdammerdijk-before.jpg",
+          "alt": "A dyke road between two pale stone kerbs, with grass behind them",
+          "caption": "Uitdammerdijk — Before",
+          "guard": {
+            "target": [
+              0.6,
+              0.5,
+              0.4,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-road-edges-uitdammerdijk-after.jpg",
+          "alt": "The same dyke road running straight into the grass on both sides",
+          "caption": "Uitdammerdijk — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-road-edges-buikslotermeerdijk-before.jpg",
+          "alt": "A path on a dyke with pale kerb slabs along the grass",
+          "caption": "Buikslotermeerdijk — Before",
+          "guard": {
+            "target": [
+              0.6,
+              0.46,
+              0.4,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-road-edges-buikslotermeerdijk-after.jpg",
+          "alt": "The same path without kerbs, grass right up to its edge",
+          "caption": "Buikslotermeerdijk — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Closed pavement edges, and no lines on brick streets",
+      "text": "Some pavements had a sky-blue strip under their edge where you looked straight through the ground. Those edges are closed now. Brick streets also lost the white dashed line down the middle, which real ones don't have.",
+      "where": [
+        4.94575,
+        52.32378
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-road-edges-dickenslaan-before.jpg",
+          "alt": "A sky-blue strip runs along the foot of the left pavement",
+          "caption": "Dickenslaan — Before",
+          "guard": {
+            "target": [
+              0,
+              0.56,
+              0.2,
+              0.12
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-road-edges-dickenslaan-after.jpg",
+          "alt": "The same pavement with a closed stone edge",
+          "caption": "Dickenslaan — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-road-edges-janvrijman-before.jpg",
+          "alt": "A white dashed line runs down the middle of a brick street",
+          "caption": "Jan Vrijmanstraat — Before",
+          "guard": {
+            "target": [
+              0.54,
+              0.75,
+              0.08,
+              0.25
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-road-edges-janvrijman-after.jpg",
+          "alt": "The same brick street without the line",
+          "caption": "Jan Vrijmanstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Wind turbines over the harbour",
       "text": "The 46 large wind turbines of the harbour, Noord and the city's edge now stand where they really are, with their blades turning. You can see them from far off, for example by the Nieuwe Hemweg.",
       "where": [

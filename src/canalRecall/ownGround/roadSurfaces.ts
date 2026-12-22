@@ -50,6 +50,8 @@ export const ROAD_LIFT: Record<RoadClass, number> = {
   // Version-2 classes (roads lane R1): at pavement level, the kerb against the carriageway as the footway has it.
   island: SIDEWALK_TOP, berm: SIDEWALK_TOP, verge: SIDEWALK_TOP, square: SIDEWALK_TOP,
 };
+/** The lift of a polygon: its class's, or the carriageway's for one drawn flush with the road (roadVerges.ts, RoadSurface.f). */
+export const surfaceLift = (cls: RoadClass, flush: boolean): number => (flush && ROAD_LIFT[cls] > LIFT.carriageway ? LIFT.carriageway : ROAD_LIFT[cls]);
 /** The kerb face runs from the sidewalk top down to just under the carriageway plane. */
 export const KERB_FACE_BOTTOM = LIFT.carriageway - 0.01;
 /** Granite kerb line width (as streets.ts draws along raised bands). */
@@ -78,6 +80,8 @@ export const DRAPE_TOL: Record<RoadClass, { sag: number; float: number }> = {
   foot: { sag: 0.1, float: 0.03 }, pedestrian: { sag: 0.1, float: 0.03 }, driveway: { sag: 0.1, float: 0.03 },
   island: { sag: 0.1, float: 0.03 }, berm: { sag: 0.1, float: 0.03 }, verge: { sag: 0.1, float: 0.03 }, square: { sag: 0.1, float: 0.03 },
 };
+/** A flush polygon (surfaceLift) lies as low over the land as the carriageway: its sag tolerance, the pavement's float. */
+const FLUSH_TOL = { sag: ROAD_LIFT.carriage - 0.008, float: 0.03 } as const;
 export const DRAPE_MAX_EDGE_M = 24, DRAPE_MIN_EDGE_M = 3;
 /**
  * redDedupe: the fietspad polygon's drape float bounded like the carriageway's (was free: over a hollow its plane rose
@@ -999,7 +1003,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     const layer = get(index.plateauLayerOf(k) ?? (cls === 'square' && index.mesh(k) === 'asphalt' && ringAreaM2(index.ringsOf(k)[0]) >= ASPHALT_SQUARE_MIN_M2 ? 'asphalt' : surfaceLayer(cls, index.mesh(k))));
     // redDedupe: the red fietspad's float bounded (RED_CYCLE_TOL).
     const redPlane = redOwn && cls === 'cycle' && index.mesh(k) === 'cycle';
-    const lift = ROAD_LIFT[cls];
+    const flush = rec.f === 1 && !isLow(cls), lift = surfaceLift(cls, flush);
     const src: GroundSource = cls === 'carriage' && index.mesh(k) === 'cycle' ? 'fietsstraat' : BGT_SOURCE[cls];
     if (sealCtx) sealCtx.jobs.push(() => traceMark(layer, src)); else traceMark(layer, src);
     // deckSideFine: a ground polygon near a measured deck (LOD 0 only).
@@ -1011,7 +1015,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     }
     if (rec.h >= 1) drapeAdaptive(layer, flat, tris, height, lift, far ? 2 * DECK_DRAPE_MAX_EDGE_M : DECK_DRAPE_MAX_EDGE_M, DECK_DRAPE_TOL_M, 1.5, DECK_DRAPE_TOL_M, 0, Infinity, undefined, sealCtx);
     else if (pieces) {
-      const tol = redPlane ? RED_CYCLE_TOL : DRAPE_TOL[cls], low = isLow(cls);
+      const tol = redPlane ? RED_CYCLE_TOL : flush ? FLUSH_TOL : DRAPE_TOL[cls], low = isLow(cls);
       const sagTol = ((low && input.drapeTol) || tol.sag) * tolScale, floatTol = ((low && input.drapeFloatTol) || tol.float) * tolScale;
       for (const piece of pieces) {
         const f = flatten(piece);
@@ -1020,7 +1024,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
         drapeAdaptive(layer, f.flat, earcut(f.flat, f.holes), height, lift, DRAPE_MAX_EDGE_M, sagTol, coarse ? step : minEdgeM, floatTol, coarse ? DRAPE_MIN_AREA_STEPS * step * step : 0, coarse && input.roadStrips ? ROAD_STRIP_GATE_STEPS * step : Infinity, fine, sealCtx);
       }
     } else {
-      const tol = redPlane ? RED_CYCLE_TOL : DRAPE_TOL[cls], low = isLow(cls);
+      const tol = redPlane ? RED_CYCLE_TOL : flush ? FLUSH_TOL : DRAPE_TOL[cls], low = isLow(cls);
       // Where the relief was measured coarser than the drape's own minimum (the 4 m ring), no triangle splits finer
       // than a data sample: not by edge, and not by area, which on a verge strip's slivers is what the edge test misses.
       const step = input.dataStep?.(flat[0], flat[1]) ?? 0, coarse = step > DRAPE_MIN_EDGE_M;
@@ -1032,7 +1036,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     for (const piece of floorPieces) {
       const f = flatten(piece);
       if (f.flat.length < 6) continue;
-      const tol = redPlane ? RED_CYCLE_TOL : DRAPE_TOL[cls];
+      const tol = redPlane ? RED_CYCLE_TOL : flush ? FLUSH_TOL : DRAPE_TOL[cls];
       drapeAdaptive(layer, f.flat, earcut(f.flat, f.holes), floorHeight, lift, DRAPE_MAX_EDGE_M, tol.sag * tolScale, minEdgeM, tol.float * tolScale, 0, Infinity, undefined, sealCtx);
     }
     stats.drawn[cls]++;

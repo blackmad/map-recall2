@@ -1,5 +1,25 @@
 # Canal Recall — what is built
 
+## Small broken road pieces, first round: kerbs in the grass, open steps, lines on clinkers (2026-12-22)
+
+David: "still some broken road surface", "make a real plan for the little broken pieces and prioritize it". The plan is section 16 of the ground plan doc. Three of its
+kinds are done here; the pale shards of land mesh go with the ground lane's embankment work.
+
+- **Kerbs in the grass (Uitdammerdijk 52.38279, 5.00768; Buikslotermeerdijk 52.41052, 4.94102):** every grass verge was drawn as pavement, 14 cm up
+  with a granite kerb, about 1,290 km of it, polder dykes included. BGT does not say where a kerb is. On about 100 street photos taken at random along
+  those edges, a verge with no footway beside it lay flush wherever the edge could be seen, except small beds in town. `ownGround/roadVerges.ts`
+  decides from the verge's neighbours: under a quarter footway in its border means flush (`f: 1` on the polygon in roads-v1/cells-v3, kerbs taken out);
+  verges under 150 m2 within 15 m of a footway keep theirs. 6,532 of 34,629 verges are flush, with 2,510 farm drives, paved berms and yards beside
+  them; kerbs fall from 5,543 to 4,452 km. `npm run build:flush-verges` runs after build-road-slivers.ts; `check:flush-verges` is in the gate.
+  Street furniture now reaches 14 cm under its foot, so a lamp post stands in flush grass and does not hang over it.
+- **Sky-blue bands beside pavement (Dickenslaan 52.32378, 4.94575):** the seam skirts test an edge at its ends and at the neighbour's corners. A step
+  that begins and ends at a kerb is closed at both, so the whole step was read as closed and the sky showed through. `tearOf` now also looks half-way
+  between those points. Open steps over 6 cm in five test cells: 265 to 54 m, most of the rest along railway ballast. Pinned in check:ground-spots
+  (2.38 m2 before, 0 after).
+- **White centre lines on clinkers (Jan Vrijmanstraat 52.34942, 5.00340):** `surveyMarkings.ts` painted dashes on any two-way road wide enough: 834
+  clinker ways, 23.4 km. None of 25 looked up on the aerial photo has one, so clinkers get no dashes.
+- Not fixed: the sharp raised corners at parking bays (also Jan Vrijmanstraat). They are in the survey; the aerial shows them flush.
+
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
 30 random streets beside their panoramas (seed 771). Ground and shop faults went to their lanes; these three were fixed.
