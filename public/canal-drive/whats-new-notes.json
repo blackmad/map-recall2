@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Three workshops on the Prinseneiland",
+      "text": "The long brick box on the Prinseneiland is now the row that really stands there: an orange wooden house, a dark blue hall with a barrel roof, and a brick workshop.",
+      "where": [
+        4.886361,
+        52.38531
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-prinseneiland-workshops-before.jpg",
+          "alt": "Plain brick boxes on the Prinseneiland",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-prinseneiland-workshops-after.jpg",
+          "alt": "An orange wooden house beside a dark blue hall with a barrel roof",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Sixty houses back in their rows",
       "text": "Some houses were stored with the outline of their whole corner, so a neighbour could swallow them and leave a false alley. Sixty of them now stand on their own plots, such as Prinsengracht 330.",
       "where": [

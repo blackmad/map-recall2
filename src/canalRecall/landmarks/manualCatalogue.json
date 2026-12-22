@@ -299491,5 +299491,137 @@
       "source": "Vertex average of BAG 0363100012168122 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above 0.491 m NAP (scripts/landmarks/villa-heineken-footprints.json)."
     },
     "heightMetres": 20.4
+  },
+  {
+    "id": "prinseneiland-workshops",
+    "name": "Workshops on the Prinseneiland",
+    "modelUrl": "./models/prinseneiland-workshops.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012177045",
+      "NL.IMBAG.Pand.0363100012177044",
+      "NL.IMBAG.Pand.0363100012177043"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.88636129,
+        52.38530986
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 17.5,
+      "widthMetres": 20.5
+    },
+    "surveyed": {
+      "anchor": [
+        4.88636129,
+        52.38530986
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG panden, centre of the three plots"
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 7.5,
+    "galleryView": {
+      "yawDeg": 60,
+      "pitchDeg": 12
+    },
+    "bagYear": 2006,
+    "materialOverrides": {
+      "gold": "#93683d",
+      "bronze": "#64503f",
+      "blue": "#34455c",
+      "dark": "#2a3038",
+      "copper": "#a4693c",
+      "brick": "#6f5546",
+      "stone": "#ded8c8",
+      "concrete": "#b4b8b6",
+      "slate": "#454a4f",
+      "green": "#2b3d38",
+      "white": "#e6e6df",
+      "glass": "#5b6c76",
+      "pink": "#6d8a4d"
+    },
+    "attribution": {
+      "title": "Workshops on the Prinseneiland",
+      "source": "BAG (CC0); 3DBAG (CC BY 4.0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+    },
+    "buildingFootprint": {
+      "type": "MultiPolygon",
+      "coordinates": [
+        [
+          [
+            [
+              4.886278,
+              52.38529
+            ],
+            [
+              4.886273,
+              52.385245
+            ],
+            [
+              4.886514,
+              52.385233
+            ],
+            [
+              4.886518,
+              52.385278
+            ],
+            [
+              4.886278,
+              52.38529
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.886248,
+              52.385344
+            ],
+            [
+              4.886243,
+              52.385292
+            ],
+            [
+              4.886487,
+              52.38528
+            ],
+            [
+              4.886494,
+              52.385333
+            ],
+            [
+              4.886248,
+              52.385344
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.886477,
+              52.385383
+            ],
+            [
+              4.886223,
+              52.385394
+            ],
+            [
+              4.886217,
+              52.385345
+            ],
+            [
+              4.886471,
+              52.385334
+            ],
+            [
+              4.886477,
+              52.385383
+            ]
+          ]
+        ]
+      ]
+    }
   }
 ]

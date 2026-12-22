@@ -62,6 +62,7 @@ import {buildHerengracht464474} from './herengracht-464-474-builder';
 import {buildNieuweSpiegelstraat218} from './nieuwe-spiegelstraat-2-18-builder';
 import {buildHerengracht458460} from './herengracht-458-460-builder';
 import {buildKeizersgracht529537} from './keizersgracht-529-537-builder';
+import {buildPrinseneilandWorkshops} from './prinseneiland-workshops-builder';
 import {buildPrinsengracht318332} from './prinsengracht-318-332-builder';
 import {buildPrinsengracht791807} from './prinsengracht-791-807-builder';
 import {buildHerengracht155165} from './herengracht-155-165-builder';
@@ -1916,6 +1917,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='nieuwe-spiegelstraat-2-18')buildNieuweSpiegelstraat218(w,d,helpers);
     else if(id==='herengracht-458-460')buildHerengracht458460(w,d,helpers);
     else if(id==='keizersgracht-529-537')buildKeizersgracht529537(w,d,helpers);
+    else if(id==='prinseneiland-workshops')buildPrinseneilandWorkshops(w,d,helpers);
     else if(id==='prinsengracht-318-332')buildPrinsengracht318332(w,d,helpers);
     else if(id==='prinsengracht-791-807')buildPrinsengracht791807(w,d,helpers);
     else if(id==='herengracht-155-165')buildHerengracht155165(w,d,helpers);
