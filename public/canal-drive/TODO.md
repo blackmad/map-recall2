@@ -339,7 +339,9 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 
 - `check:brand-looks`: 38 chains (105 shops) still have no colour we can state. Read their boards on open panoramas into `EYE_READ_BOARDS`.
 - `check:band-steps`: 293 steps left on the four gate tiles, mostly a described house beside generic ones. The whole city has not been counted yet (`--all`).
-- Empty shop bays in the prebuilt cells have no check: `scripts/retail-ground/seethrough-bay-census.ts` takes over five minutes for one busy tile.
+- `check:empty-bays`: 0363100012233580 (Kinkerstraat 86, claimed by two models) is in no cell; kinkerstraat-86-110 draws baked glass there, and a drainpipe
+  stands in front of it. The three filled houses need tenants: Javastraat 99 is La Fucina (`unit-tenants.json` "missing").
+- `scripts/retail-ground/seethrough-bay-census.ts` (rooms behind cut glass) takes over five minutes for one busy tile: too slow for a gate.
 - Lead: one business drawn as two kinds of shop (Tours & Tickets, Chipsy King, Soup en Zo, Le Smash, Poke Perfect, Sushito).
 
 ## Low-poly landmark upgrade: what is left (2026-12-17, updated 2026-12-20)

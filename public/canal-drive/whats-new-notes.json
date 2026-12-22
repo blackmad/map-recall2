@@ -3,6 +3,53 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Three black holes in shop fronts are shops again",
+      "text": "Three houses were missing from the city's building data, so their shops stood open as a black hole: Javastraat 99 and 103, and one beside Shanghai Soup in De Pijp. All three have a shop window and a room behind it now.",
+      "where": [
+        4.89073,
+        52.35714
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-black-shop-before.jpg",
+          "alt": "A row of shops; the middle one is a black hole",
+          "caption": "De Pijp, beside Shanghai Soup — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0.26,
+              0.29,
+              0.32
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-black-shop-after.jpg",
+          "alt": "The middle shop has a window, a door and a lit room",
+          "caption": "De Pijp, beside Shanghai Soup — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-black-shop-java-before.jpg",
+          "alt": "A brick row with a black hole where a shop should be",
+          "caption": "Javastraat 103 — Before",
+          "guard": {
+            "target": [
+              0.39,
+              0.34,
+              0.24,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-black-shop-java-after.jpg",
+          "alt": "The same row with a shop window and a room behind it",
+          "caption": "Javastraat 103 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "More chain shops in their own colours",
       "text": "Chains whose colours we did not know were given a black sign, or a colour picked for their trade. Eighteen of them now have the sign they have on the street, among them RataPlan, De Stadsfiets, MultiVlaai and Manfield.",
       "where": [

@@ -16,8 +16,15 @@ went to their threads. Each fault fixed here came with a count over the city tha
   nowhere. 18 chains read by eye on open panoramas (`EYE_READ_BOARDS`): eight are not white on black (RataPlan, De Stadsfiets, MultiVlaai, Manfield,
   Yoyo, Joe & the Juice, Keukenconcurrent, Pieter Bas...). Six more had a known colour but drew their trade's look (`CHAINS_OWN_FRONT`). 38 chains, 105
   shops are left on the list.
+- **Shop bays that stand empty (`check:empty-bays`):** a model with a live shop leaves a hole, and the pand's compiled record fills it. The check reads
+  every compiled cell (821 shop buildings, 4 s) and found, besides the Gideon corner still waiting for its recompile, three black voids nobody had
+  reported: Javastraat 99 and 103 and pand 0363100012164618 beside Shanghai Soup. 3DBAG lacks these pands, and the register-gap survey had filed
+  them as drawn by their model. `scripts/retail-bays/host-pands.ts` stages such houses (BAG outline, AHN height) for `publish-bag-gaps.ts`. A bay newer
+  than the cells is listed and passes until the recompile; `-- --landed` fails on it. **The world cells need a recompile** for these to show.
 - **Farms hanging over the fields (Bloemendalergouw 52.40784, 5.03363):** baked buildings are lifted within a radius the relief does not fill, and one
   whose ground has not loaded stood at 0, 2.5 m over the polder. It now stands at its cell's median base until its own comes (`BakedCoarse.standIn`).
+  Read from the running game: at Bloemendalergouw, Uitdammerdijk and Ransdorp 65 baked buildings stood at 0 before, none after. A short ride hides it
+  (the detailed houses cover the baked ones), so there is no picture pair.
 
 ## The Gideon corner, and sign letters drawn as blocks (2026-12-22)
 

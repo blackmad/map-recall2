@@ -212,7 +212,7 @@ export const REST_CHECKS = [
   'test:poi-notability', 'test:roofs', 'test:route-history', 'test:sculptures',
   'test:site-links', 'test:tours', 'test:wall-material-library', 'test:feedback',
   // Self-policing gates (David, 2026-12-22): each counts one kind of fault he caught by eye; the number may only fall.
-  'test:self-policing', 'check:brand-looks', 'check:band-steps',
+  'test:self-policing', 'check:brand-looks', 'check:band-steps', 'check:empty-bays',
 ];
 
 /** Part ground: the two long city-wide ground audits (~17–25 min each on CI), apart from the browser specs in rest. */
