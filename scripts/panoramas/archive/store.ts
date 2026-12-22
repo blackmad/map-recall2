@@ -154,13 +154,30 @@ export async function resizedImage(url: string): Promise<Buffer | null> {
   } catch { return null; }
 }
 
+/** Where the shared cache (pand-reference/core.ts) keeps an image; the archive's downloader takes images from there before the web. */
+const sharedCacheFile = (url: string): string =>
+  path.join(path.resolve(process.env.PAND_REFERENCE_CACHE ?? '.cache/pand-reference'), crypto.createHash('sha1').update(url).digest('hex') + '.jpg');
+
 /**
- * `fetch` for scripts with their own downloader: a panorama image on the drive answers without a request, anything else goes to
- * the web. `exact` accepts only the city's own bytes, never a resized image: for scripts that record a source's checksum.
+ * `fetch` for scripts with their own downloader: a panorama image on the drive (archive, then shared cache) answers without a
+ * request, anything else goes to the web. A fetched panorama is left in the shared cache, so nothing downloads it again.
+ * `exact` accepts only the city's own bytes, never a resized image: for scripts that record a source's checksum.
  */
 export async function fetchPanorama(url: string, init?: RequestInit, opts: { exact?: boolean } = {}): Promise<Response> {
-  const bytes = archivedImage(url) ?? (opts.exact ? null : await resizedImage(url));
-  return bytes ? new Response(new Uint8Array(bytes), { headers: { 'content-type': 'image/jpeg', 'content-length': String(bytes.length) } }) : fetch(url, init);
+  if (!parseImageUrl(url)) return fetch(url, init);
+  const answer = (b: Uint8Array) => new Response(new Uint8Array(b), { headers: { 'content-type': 'image/jpeg', 'content-length': String(b.length) } });
+  const file = sharedCacheFile(url);
+  let cached: Buffer | null = null;
+  try { cached = fs.readFileSync(file); } catch { /* not cached */ }
+  const local = archivedImage(url) ?? (cached && isWholeJpeg(cached) ? cached : null) ?? (opts.exact ? null : await resizedImage(url));
+  if (local) return answer(local);
+  const res = await fetch(url, init);
+  if (!res.ok) return res;
+  const bytes = Buffer.from(await res.arrayBuffer());
+  if (isWholeJpeg(bytes) && fs.existsSync(path.dirname(file))) {
+    try { fs.writeFileSync(`${file}.${process.pid}.part`, bytes); fs.renameSync(`${file}.${process.pid}.part`, file); } catch { /* a full or pulled drive: the bytes are still good */ }
+  }
+  return answer(bytes);
 }
 
 export type PanoRow = { path: string; id: string; year: number; ts: string; lng: number; lat: number; z: number | null; x: number; y: number; heading: number; pitch: number; roll: number; surface: string; mission: string; street_m: number | null };
