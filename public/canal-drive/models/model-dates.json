@@ -4797,8 +4797,8 @@
       "dateSource": "asset-update"
     },
     "herengracht-205.lod2": {
-      "updatedAt": "2026-12-22T21:31:00.292Z",
-      "version": "5f6ca475132b9391",
+      "updatedAt": "2026-12-22T21:35:35.156Z",
+      "version": "104578dbbc2c8d0a",
       "dateSource": "asset-update"
     },
     "herengracht-411-435": {
@@ -10547,8 +10547,8 @@
       "dateSource": "asset-update"
     },
     "prinsengracht-241.lod2": {
-      "updatedAt": "2026-12-22T21:27:46.200Z",
-      "version": "4ded02b3fa12fea0",
+      "updatedAt": "2026-12-22T21:35:34.300Z",
+      "version": "6e9a17dc45aac61f",
       "dateSource": "asset-update"
     },
     "prinsengracht-289-293": {
@@ -10562,8 +10562,8 @@
       "dateSource": "asset-update"
     },
     "prinsengracht-289-293.lod2": {
-      "updatedAt": "2026-12-22T21:25:10.456Z",
-      "version": "0ad85fae298fa8a4",
+      "updatedAt": "2026-12-22T21:35:33.972Z",
+      "version": "c7d763afd84a111e",
       "dateSource": "asset-update"
     },
     "prinsengracht-318-332": {
@@ -11706,6 +11706,16 @@
       "version": "00d45a7d5cca1021",
       "dateSource": "asset-update"
     },
+    "singel-238-240.lod1": {
+      "updatedAt": "2026-12-22T21:35:33.424Z",
+      "version": "447b31175cb80716",
+      "dateSource": "asset-update"
+    },
+    "singel-238-240.lod2": {
+      "updatedAt": "2026-12-22T21:35:35.476Z",
+      "version": "6bfd43ae76ea89a2",
+      "dateSource": "asset-update"
+    },
     "singel-381-385": {
       "updatedAt": "2026-12-22T18:04:02.051Z",
       "version": "1b6066c7fea32a28",
@@ -11734,6 +11744,11 @@
     "singel-387-401.lod2": {
       "updatedAt": "2026-12-22T20:45:17.191Z",
       "version": "ab137dcbb0075c00",
+      "dateSource": "asset-update"
+    },
+    "singel-390-408": {
+      "updatedAt": "2026-12-22T21:43:33.012Z",
+      "version": "363abc5061614dd8",
       "dateSource": "asset-update"
     },
     "singel-480-500": {

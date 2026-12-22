@@ -12627,5 +12627,19 @@
    "triangles": 320,
    "cap": 320
   }
+ },
+ "singel-390-408": {
+  "sourceHash": "363abc5061614dd8",
+  "buildVersion": 3,
+  "bytes": 93168,
+  "triangles": 5014,
+  "far": true,
+  "lod2": {
+   "sourceHash": "363abc5061614dd8",
+   "buildVersion": 6,
+   "bytes": 11560,
+   "triangles": 320,
+   "cap": 320
+  }
  }
 }
