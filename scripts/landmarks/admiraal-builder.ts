@@ -99,7 +99,7 @@ export function buildAdmiraal73Row(_w: number, _d: number, b: BuildingTools) {
     {k, bays: [{t: 1.75}, {t: 3.55, w: 1.1, door: 0}, {t: 5.4}, {t: 7.45}], tops: [{m: 3.6, half: [[1.5, 14.75], [1.05, 15.15], [1.05, 16.45]], w: 1.1, y: [14.3, 15.6]}], dormers: [6.3], pipe: 0.55, g: blue(8.2, {shops: [shop(1.3, 3.6, 'dark', 0.6, 2.7, 0.8), shop(4.6, 7.0, 'dark', 0.6, 2.7, 0.8)], doors: doors(7.2, 1, 'red')})},
   ]);
   const F = {S: S65, slope: R65, k, bare: true};
-  front(b, p0, c0, {...F, bays: [{t: 2.35, w: 2.35}, {t: 4.75}, {t: 6.6}], tops: [horns(2.25, 1.15, 16.9, {w: 1.1, y: [14.45, 15.85], n: 2})], dormers: [5.5], pipe: 0.4, ends: [0, 0.5], g: paint(7.7, {col: 'dark', shops: [shop(1.0, 3.6, 'dark', 0.6, 2.7, 0.8), shop(4.4, 6.9, 'dark', 0.6, 2.7, 0.8)]})});
+  front(b, p0, c0, {...F, bays: [{t: 2.35, w: 2.35}, {t: 4.75}, {t: 6.6}], tops: [horns(2.25, 1.15, 16.9, {w: 1.1, y: [14.45, 15.85], n: 2})], dormers: [5.5], pipe: 0.4, ends: [0, 0.5], g: paint(7.7, {col: 'dark', piers: true, shops: [shop(0.7, 3.6, 'dark', 0.6, 2.7, 0.8), shop(4.3, 7.2, 'dark', 0.6, 2.7, 0.8)]})});
   const W = length({a: c0, b: c1});
   front(b, c0, c1, {...F, k: {...k, ...CORNER}, bays: [{t: W / 2, w: 1.0, door: 0, wide: W - 0.1}], tops: [{m: W / 2, half: [[W / 2, 18.6]], w: 0.95, y: [15.4, 17.0], hoist: false}], g: paint(W, {col: 'dark', doors: doors(W / 2 - 0.5, 1, 'dark', 1.0)})});
   turret(new Pen(b, {a: c0, b: c1}), W, k);

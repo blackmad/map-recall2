@@ -54,17 +54,17 @@ const LOW = storeys([2.95, 6.1, 9.35], [5.0, 8.25, 11.5]), UP = [1, 2];
 export function buildMarnixstraat218Row(_w: number, _d: number, b: BuildingTools) {
   loose(b, STREET, [[[8.48, -1.39], [6.44, -6.09]], [[3.38, -13.28], [1.15, -18.53]], [[1.15, -18.53], [-1.07, -23.74]]], [
     {S: storeys([3.1, 5.8, 8.6], [4.75, 7.6, 10.4]), e: 11.8, slope: roof(11.8, 0.9), foot: 2.8, bays: [{t: 1.05, w: 1.8, floors: [0]}, {t: 0.85, w: 1.0, floors: UP}, {t: 2.25, w: 1.0, floors: UP}, {t: 3.75, w: 1.0, floors: UP}], lucarnes: [{t: 2.25, w: 1.1}], more: all(cornice(11.8, 0.35, 0), course([2.5], STONE, 0.4, 0.08, [0.1, 2.0]), p => { for (const t of [3.25, 4.0]) archRing(p, {t, w: 0.6, sill: 3.2, spring: 3.9, crown: 4.2}, STONE, {th: 0.1}); }),
-      g: {shops: [shop(0.25, 1.9, 'dark', 0.15, 2.3, 0)], doors: doors(2.65, 2, 'dark', 0.76)}, doorTop: 2.7},
+      g: {piers: true, shops: [shop(0.25, 1.9, 'dark', 0.15, 2.3, 0)], doors: doors(2.65, 2, 'dark', 0.76)}, doorTop: 2.7},
     {S: LOW, e: 13.4, slope: roof(13.4, 1.3), foot: 2.75, heads: ['arch', 'flat', 'flat'], bays: [{t: 1.2, w: 1.15, floors: UP}, {t: 2.95, w: 1.1}, {t: 4.55, w: 1.15}], lucarnes: [{t: 2.95, w: 1.4}], more: all(cornice(13.4, 0.85, 0), juliet([2.95], 6.15), juliet([2.95], 9.4), portal(1.2, 1.5, 3.0, STONE), course([4.0], STONE, 0.45, 0.06, [0.4, 2.0]), stripes([1.2, 2.95, 4.55], [11.65], 1.3, 'sandstone')),
-      g: {shops: [shop(3.0, 4.6, 'dark', 0.15, 2.15, 0)], doors: doors(0.45, 2, 'dark', 0.72)}, doorTop: 2.5},
+      g: {piers: true, shops: [shop(3.0, 4.6, 'dark', 0.15, 2.15, 0)], doors: doors(0.45, 2, 'dark', 0.72)}, doorTop: 2.5},
     {S: LOW, e: 12.9, slope: roof(12.9, 1.4), foot: 2.75, heads: BLOCKS, bays: [{t: 1.2, w: 1.15}, {t: 2.85, w: 1.1}, {t: 4.5, w: 1.15, floors: UP}], tops: [{m: 2.85, half: [[1.95, 13.2], [0.55, 15.9], [0.55, 16.7]], w: 1.1, y: [12.3, 14.3], round: true, coping: STONE, hoist: false}],
-      more: all(cornice(12.9, 0.25, 0), juliet([2.85], 6.15), juliet([2.85], 9.4), portal(4.6, 1.5, 3.0, STONE), course([4.0], STONE, 0.45, 0.06, [3.75, 5.4]), course([13.55], STONE, 0.2, 0.04, [0.9, 2.2]), course([13.55], STONE, 0.2, 0.04, [3.5, 4.8])), g: {shops: [shop(1.2, 2.9, 'dark', 0.15, 2.15, 0)], doors: doors(3.85, 2, 'dark', 0.72), paint: [[0.2, 3.6]], col: STONE}, doorTop: 2.5},
+      more: all(cornice(12.9, 0.25, 0), juliet([2.85], 6.15), juliet([2.85], 9.4), portal(4.6, 1.5, 3.0, STONE), course([4.0], STONE, 0.45, 0.06, [3.75, 5.4]), course([13.55], STONE, 0.2, 0.04, [0.9, 2.2]), course([13.55], STONE, 0.2, 0.04, [3.5, 4.8])), g: {piers: true, shops: [shop(1.2, 2.9, 'dark', 0.15, 2.15, 0)], doors: doors(3.85, 2, 'dark', 0.72), paint: [[0.2, 3.6]], col: STONE}, doorTop: 2.5},
   ]);
 }
 export function buildMarnixstraat236Row(_w: number, _d: number, b: BuildingTools) {
   loose(b, STREET, [[[7.93, -0.61], [5.94, -5.24]], [[1.99, -14.42], [-0.01, -19.07]]], [
-    {S: storeys([3.1, 6.3, 9.45], [5.15, 8.3, 11.4]), e: 13.4, slope: roof(13.4), foot: 2.95, heads: BLOCKS, bays: [{t: 0.95, w: 1.1}, {t: 2.35, w: 1.1}, {t: 3.85, w: 1.1, floors: UP}], lucarnes: [{t: 2.35, w: 1.3, flat: true, h: 1.8}], more: all(cornice(13.4, 1.1, 1.4), juliet([2.35], 6.35), juliet([2.35], 9.5), course([2.7], STONE, 0.24, 0.12, [0, 3.0]), portal(3.85, 1.05, 3.3, STONE, true)), g: {paint: [[0, 3.1]], col: STONE, shops: [shop(0.7, 2.55, 'dark', 0.2, 1.95, 0)], doors: doors(3.35, 1, 'dark', 1.0)}, doorTop: 2.8},
-    {S: storeys([4.0, 6.85, 9.7], [5.95, 8.75, 11.55]), e: 13.2, slope: roof(13.2, 1.0), foot: 3.6, bays: at([0.75, 2.15, 3.6], 1.05), lucarnes: [{t: 2.15, w: 1.3}], more: cornice(13.2, 1.05, 0.9), g: {shops: [shop(0.2, 1.9, 'dark', 0.3, 2.75, 0)], doors: doors(2.7, 2, 'dark', 0.68)}, doorTop: 2.75},
+    {S: storeys([3.1, 6.3, 9.45], [5.15, 8.3, 11.4]), e: 13.4, slope: roof(13.4), foot: 2.95, heads: BLOCKS, bays: [{t: 0.95, w: 1.1}, {t: 2.35, w: 1.1}, {t: 3.85, w: 1.1, floors: UP}], lucarnes: [{t: 2.35, w: 1.3, flat: true, h: 1.8}], more: all(cornice(13.4, 1.1, 1.4), juliet([2.35], 6.35), juliet([2.35], 9.5), course([2.7], STONE, 0.24, 0.12, [0, 3.0]), portal(3.85, 1.05, 3.3, STONE, true)), g: {paint: [[0, 3.1]], col: STONE, piers: true, shops: [shop(0.7, 2.55, 'dark', 0.2, 1.95, 0)], doors: doors(3.35, 1, 'dark', 1.0)}, doorTop: 2.8},
+    {S: storeys([4.0, 6.85, 9.7], [5.95, 8.75, 11.55]), e: 13.2, slope: roof(13.2, 1.0), foot: 3.6, bays: at([0.75, 2.15, 3.6], 1.05), lucarnes: [{t: 2.15, w: 1.3}], more: cornice(13.2, 1.05, 0.9), g: {piers: true, shops: [shop(0.2, 1.9, 'dark', 0.3, 2.75, 0)], doors: doors(2.7, 2, 'dark', 0.68)}, doorTop: 2.75},
   ]);
 }
 
@@ -122,7 +122,7 @@ export function buildMarnixstraat372Row(_w: number, _d: number, b: BuildingTools
   const hotel = (up: number, ground: Line['g']): Line => ({k: MAROON, S: storeys([4.7 + up, 7.75 + up, 10.75 + up], [6.75 + up, 9.9 + up, 13.0 + up]), e: 14.5, slope: roof(14.5, 1.2), foot: 4.3, heads: BLOCKS, bays: [{t: H[0], w: 1.05}, {t: H[1], w: 1.05, door: 0, floors: [0, 1]}, {t: H[1], w: 1.05, floors: [2]}, {t: H[2], w: 1.05}], lucarnes: [{t: H[1], w: 1.45}], more: all(cornice(14.5, 0.4, 1.2), course([3.75], TERRA, 0.2, 0.1)), g: ground});
   loose(b, STREET, [[[9.97, 0.03], [7.95, -6.95]], [[3.77, -25.59], [2.52, -31.87]], [[2.52, -31.87], [1.24, -38.18]]], [
     {k: WHITE, S: storeys([3.4, 6.0, 8.7, 11.4], [4.95, 7.7, 10.3, 13.0]), e: 13.6, slope: roof(13.6, 2.6, 2.2), foot: 3.3, bays: [{t: 1.0, w: 0.8}, {t: 3.3, w: 1.5}, {t: 5.6, w: 0.8}], tops: [{m: 3.6, half: [], line: [[0, 18.0], [1.1, 18.75], [1.9, 18.6], [2.3, 17.7], [4.9, 17.7], [5.3, 18.6], [6.1, 18.75], [7.2, 18.0]], w: 1.5, n: 2, at: 3.3, y: [14.1, 15.7], coping: TRIM, hoist: false}],
-      more: all(course([13.7], TRIM, 0.24, 0.12, [0.1, 2.2]), course([13.7], TRIM, 0.24, 0.12, [4.6, 7.1])), g: {shops: [shop(0.7, 4.2, 'dark', 0.3, 2.3, 0)]}},
+      more: all(course([13.7], TRIM, 0.24, 0.12, [0.1, 2.2]), course([13.7], TRIM, 0.24, 0.12, [4.6, 7.1])), g: {piers: true, shops: [shop(0.7, 4.2, 'dark', 0.3, 2.3, 0)]}},
     hotel(0, {windows: [win(3.3, 1.35, 0.95, 3.4), win(5.2, 1.35, 0.95, 3.4)], doors: doors(0.6, 1, 'dark', 1.0)}), hotel(-0.15, {windows: [win(1.4, 1.35, 0.95, 3.4), win(3.3, 1.35, 0.95, 3.4)], shops: [shop(4.4, 6.2, TERRA, 0.3, 2.7, 0.6)]}),
   ]);
 }

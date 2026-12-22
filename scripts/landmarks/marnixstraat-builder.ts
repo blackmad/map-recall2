@@ -70,10 +70,10 @@ const triple = [1.3, 3.25, 5.2];
 
 export function buildMarnixstraat319Row(_w: number, _d: number, b: BuildingTools) {
   row(b, [[-6.88, -5.72], [-8.24, 1.45], [-9.58, 8.49], [-10.94, 15.63], [-12.3, 22.78], [-13.52, 29.19], [-14.77, 35.79], [-15.96, 42.03], [-17.14, 48.25], [-18.34, 54.55]], [
-    {k: RED, S: GOTHIC, e: 15.6, heads: FIELD, bays: at([1.75, 3.65, 6.15], 1.2), tops: [tall(3.65)], more: great(3.65), g: {shops: [shop(0.75, 2.35, PAINT, 0.7, 4.0, 0), shop(2.75, 3.7, PAINT, 0.4, 4.0, 0), shop(4.05, 5.7, PAINT, 0.7, 4.0, 0)], doors: doors(6.15, 1, WOOD, 0.85)}, foot: 4.4},
+    {k: RED, S: GOTHIC, e: 15.6, heads: FIELD, bays: at([1.75, 3.65, 6.15], 1.2), tops: [tall(3.65)], more: great(3.65), g: {piers: true, shops: [shop(0.75, 2.35, PAINT, 0.7, 4.0, 0), shop(2.75, 3.7, PAINT, 0.4, 4.0, 0), shop(4.05, 5.7, PAINT, 0.7, 4.0, 0)], doors: doors(6.15, 1, WOOD, 0.85)}, foot: 4.4},
     {k: RED, S: GOTHIC, e: 16.2, slope: {eaves: 16.2, roof: 17.4, lean: 1.2}, heads: FIELD, bays: at([1.55, 3.4, 6.05], 1.2), lucarnes: [{t: 2.45, w: 1.4}], more: all(cornice(16.2, 0.55, 0.7), course([15.1], TERRA, 0.3, 0.08)), pipe: 7.05, foot: 4.4, g: {windows: [win(1.55, 1.15, 1.5, 3.9), win(3.4, 1.15, 1.5, 3.9)], doors: doors(5.45, 2, WOOD, 0.68)}},
     {k: RED, S: GOTHIC, e: 16.3, heads: FIELD, bays: at([1.25, 3.9, 5.75], 1.2), lucarnes: [{t: 4.75, w: 1.45}], more: all(cornice(16.3, 0.55, 0.7), course([15.1], TERRA, 0.3, 0.08)), pipe: 0.15, foot: 4.4, g: {windows: [win(3.9, 1.15, 1.5, 3.9), win(5.75, 1.15, 1.5, 3.9)], doors: doors(0.65, 2, WOOD, 0.68)}},
-    {k: RED, S: GOTHIC, e: 15.6, heads: FIELD, bays: at([1.2, 3.7, 5.65], 1.2), tops: [tall(3.65)], more: great(3.65), foot: 4.4, g: {shops: [shop(1.7, 3.35, PAINT, 0.7, 4.0, 0), shop(3.75, 4.65, PAINT, 0.4, 4.0, 0), shop(5.05, 6.75, PAINT, 0.7, 4.0, 0)], doors: doors(0.35, 1, WOOD, 0.85)}},
+    {k: RED, S: GOTHIC, e: 15.6, heads: FIELD, bays: at([1.2, 3.7, 5.65], 1.2), tops: [tall(3.65)], more: great(3.65), foot: 4.4, g: {piers: true, shops: [shop(1.7, 3.35, PAINT, 0.7, 4.0, 0), shop(3.75, 4.65, PAINT, 0.4, 4.0, 0), shop(5.05, 6.75, PAINT, 0.7, 4.0, 0)], doors: doors(0.35, 1, WOOD, 0.85)}},
     {S: PAL, e: 16.0, heads: ['flat', 'arch', 'flat'], bays: at([1.1, 2.95, 5.55], 1.12), lucarnes: [{t: 3.0, w: 1.35}], more: all(palace([1.1, 2.95], 5.55, true), banded), g: {windows: [win(1.1, 1.15, 1.3, 3.5), win(2.95, 1.15, 1.3, 3.5)], doors: doors(4.8, 2, 'dark', 0.7)}},
     {S: PAL, e: 16.0, heads: ['flat', 'arch', 'flat'], bays: at([1.15, 3.7, 5.5], 1.12), lucarnes: [{t: 3.7, w: 1.35}], pipe: 6.5, more: all(palace([3.7, 5.5], 1.15, false), banded), g: {windows: [win(3.75, 1.15, 1.3, 3.5), win(5.5, 1.15, 1.3, 3.5)], doors: doors(0.45, 2, WOOD, 0.7)}},
     {S: S3([4.8, 8.3, 11.6], [7.0, 10.4, 13.65]), e: 16.1, heads: ['flat', 'blocks', 'flat'], bays: at([1.35, 3.25, 5.15], 1.1), lucarnes: [{t: 3.25, w: 1.3, flat: true, h: 1.5}], more: all(cornice(16.1, 1.15, 0), shells([1.35, 3.25, 5.15], 13.65), shells([1.35, 3.25, 5.15], 7.0), stripes([1.35, 3.25, 5.15], [7.05, 8.15, 10.45, 11.55, 12.7, 13.75]), course([4.25], TRIM, 0.18, 0.2)),
@@ -88,7 +88,7 @@ export function buildMarnixstraat341Row(_w: number, _d: number, b: BuildingTools
   const a = [1.65, 3.55, 5.45], z = [7.7, 10.05];
   row(b, [[-1.83, -9.84], [-4.0, 1.57]], [
     {S: S3([4.7, 8.2, 11.6], [7.0, 10.35, 13.75]), e: 16.1, heads: ['white', 'white', 'blocks'], bays: [...at(a, 1.08), ...z.flatMap((t): Bay[] => [{t, w: 1.1, floors: [0, 2], head: 'flat'}, {t, w: 1.1, floors: [1], head: 'blocks'}])], lucarnes: [{t: 3.55, w: 1.5, flat: true, h: 2.0}, {t: 9.2, w: 1.35, flat: true, h: 1.5}],
-      more: all(cornice(16.1, 1.15, 0), (p: Pen) => p.box(6.5, 7.0, 4, 15, -0.02, 0.1, 'brick'), shells(z, 13.75), shells(z, 7.0)), g: {shops: [shop(3.0, 4.15, PAINT, 0.9, 3.35, 0.05), shop(8.75, 11.4, PAINT, 0.9, 3.4, 0.4)], doors: [...doors(1.2, 1, 'dark', 1.0), ...doors(5.05, 1, 'dark', 1.0), ...doors(7.2, 1, 'dark', 0.95)]}},
+      more: all(cornice(16.1, 1.15, 0), (p: Pen) => p.box(6.5, 7.0, 4, 15, -0.02, 0.1, 'brick'), shells(z, 13.75), shells(z, 7.0)), g: {piers: true, shops: [shop(3.0, 4.15, PAINT, 0.9, 3.35, 0.05), shop(8.75, 11.4, PAINT, 0.9, 3.4, 0.4)], doors: [...doors(1.2, 1, 'dark', 1.0), ...doors(5.05, 1, 'dark', 1.0), ...doors(7.2, 1, 'dark', 0.95)]}},
   ]);
 }
 

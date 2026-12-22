@@ -38,9 +38,30 @@ export function doors(p: Pen, holes: Pt[][], t: number, w = 1.12, wide = 1.8, fl
 
 interface Shop {t0: number; t1: number; y0: number; y1: number; col: Col; fascia?: number; blocks?: boolean; tenantPand?: string}
 interface Door {t0: number; t1: number; hood?: boolean; leaf?: Col; /** square-headed, a light over the leaf, no arch */ flat?: boolean; /** the top of its frame, 3.05 by default */ h?: number}
-export interface Ground {paint?: Pt[]; col?: Col; shops?: Shop[]; doors?: Door[]; windows?: {t: number; w: number; sill: number; head: number; arch?: boolean; /** square-headed under a flat brick course, in few triangles */ flat?: boolean}[]; street?: string; /** openings drawn elsewhere, such as a stair porch */ open?: Pt[][]; /** the brick, where the house is not in the row's own */ wall?: Col; /** the top of the ground storey, FOOT by default */ foot?: number}
+export interface Ground {paint?: Pt[]; col?: Col; shops?: Shop[]; doors?: Door[]; windows?: {t: number; w: number; sill: number; head: number; arch?: boolean; /** square-headed under a flat brick course, in few triangles */ flat?: boolean}[]; street?: string; /** openings drawn elsewhere, such as a stair porch */ open?: Pt[][]; /** the brick, where the house is not in the row's own */ wall?: Col; /** the top of the ground storey, FOOT by default */ foot?: number; /** real piers of wall stand beside the shop's glass on the photo: leave its width as written */ piers?: boolean}
+/**
+ * A shop runs the whole width of its house, as the photos show: its glass ends 0.3 m from the next door, window or stair and 0.4 m from
+ * the edge of the house, and never reaches into one; two panes keep a post of 0.4 m between them. Gaps over 1.3 m hold something else and stay.
+ */
+export function fitShops(W: number, g: Ground, t0 = 0): Ground {
+  if (g.piers || !g.shops?.length) return g;
+  const solid: Pt[] = [...(g.doors ?? []).map((d): Pt => [d.t0, d.t1]), ...(g.windows ?? []).map((w): Pt => [w.t - w.w / 2, w.t + w.w / 2]), ...(g.open ?? []).map((h): Pt => [Math.min(...h.map(q => q[0])), Math.max(...h.map(q => q[0]))])];
+  const shops = g.shops.map(s => {
+    const m = (s.t0 + s.t1) / 2, inside = solid.some(([a, z]) => a > s.t0 && z < s.t1);
+    if (inside) return s; // a door drawn within the glass, or a cellar light under it
+    const l = Math.max(t0, ...solid.filter(q => (q[0] + q[1]) / 2 < m).map(q => q[1])), r = Math.min(W, ...solid.filter(q => (q[0] + q[1]) / 2 > m).map(q => q[0]));
+    const before = Math.max(...g.shops!.filter(q => q !== s && q.t1 <= s.t0 + 0.1).map(q => q.t1), t0 - 1), after = Math.min(...g.shops!.filter(q => q !== s && q.t0 >= s.t1 - 0.1).map(q => q.t0), W + 1);
+    const side = (gap: number, to: 'post' | 'edge' | 'door') => gap > 1.3 ? 0 : to === 'post' ? Math.max(0, gap / 2 - 0.2) : to === 'edge' ? Math.max(0, gap - 0.4) : Math.max(-0.2, gap - 0.3);
+    return {...s, t0: s.t0 - side(s.t0 - Math.max(l, before), before > l ? 'post' : l === t0 ? 'edge' : 'door'), t1: s.t1 + side(Math.min(r, after) - s.t1, after < r ? 'post' : r === W ? 'edge' : 'door')};
+  });
+  // the painted front goes with the glass
+  const paint = g.paint?.map(([a, z]): Pt => { const on = shops.filter((_, i) => g.shops![i].t1 > a && g.shops![i].t0 < z); return [Math.max(t0, Math.min(a, ...on.map(q => q.t0 - 0.15))), Math.min(W, Math.max(z, ...on.map(q => q.t1 + 0.15)))]; });
+  return {...g, shops, ...(paint ? {paint} : {})};
+}
+
 /** The ground storey: brick, painted where the photos show paint, a dark plinth, the shop's opening and the arched house doors. */
-export function ground(p: Pen, W: number, g: Ground, t0 = 0) {
+export function ground(p: Pen, W: number, given: Ground, t0 = 0) {
+  const g = fitShops(W, given, t0);
   const holes: Pt[][] = [];
   const wall = g.wall ?? K.wall, foot = g.foot ?? FOOT;
   for (const d of g.doors ?? []) if (d.flat) flatDoor(p, holes, K, {t0: d.t0, t1: d.t1, leaf: d.leaf ?? DOOR, h: d.h}); else archedDoor(p, holes, K, {t0: d.t0, t1: d.t1, hood: d.hood, leaf: d.leaf ?? DOOR, tile: TILE, stone: STONE});
@@ -61,7 +82,7 @@ export function ground(p: Pen, W: number, g: Ground, t0 = 0) {
   }
 }
 /** Holes that fall inside a painted panel; the panels are drawn between openings or right round them. */
-export const clip = (holes: Pt[][], a: number, z: number, top: number) => holes.filter(h => h.some(q => q[0] > a && q[0] < z)).map(h => h.map(([t, y]) => [Math.max(a + 0.001, Math.min(z - 0.001, t)), Math.max(0.001, Math.min(top - 0.001, y))] as Pt));
+export const clip = (holes: Pt[][], a: number, z: number, top: number) => holes.filter(h => h.some(q => q[0] > a) && h.some(q => q[0] < z)).map(h => h.map(([t, y]) => [Math.max(a + 0.001, Math.min(z - 0.001, t)), Math.max(0.001, Math.min(top - 0.001, y))] as Pt));
 /** The dark foot of the wall, broken at the doors only. */
 export const plinth = (p: Pen, t0: number, t1: number, holes: Pt[][]) => bands(p, 'concrete', [0], t0, t1, holes.filter(h => Math.min(...h.map(q => q[1])) < 0.4), 0.58, 0.04);
 export const cheeks = (p: Pen, ring: Pt[], wall: Col = K.wall) => ring.forEach((q, i) => { const r = ring[(i + 1) % ring.length]; p.quad([q[0], q[1], 0], [q[0], q[1], -0.24], [r[0], r[1], -0.24], [r[0], r[1], 0], wall); });
@@ -156,7 +177,7 @@ export function buildClercq95Row(_w: number, _d: number, b: BuildingTools) {
     for (const t of [1.41, 3.75]) windows(p, holes, t);
     front(p, W, holes, null, []);
     brickEaves(p, K, 0, W, E); mansard(p, K, ROOF, [[0.3, W]]);
-    ground(p, W, {paint: [[0, 3.55]], col: 'sandstone', shops: [{t0: 0.98, t1: 3.05, y0: 0.7, y1: 3.4, col: 'sandstone', fascia: 0.3, blocks: true}], doors: [{t0: 3.8, t1: 4.48}]});
+    ground(p, W, {paint: [[0, 3.55]], col: 'sandstone', piers: true, shops: [{t0: 0.98, t1: 3.05, y0: 0.7, y1: 3.4, col: 'sandstone', fascia: 0.3, blocks: true}], doors: [{t0: 3.8, t1: 4.48}]});
     chamfer(b, {a: q0, b: q1}, {horns: false, leaf: 'sandstone', paint: 'sandstone'});
     const s = new Pen(b, {a: back, b: q0}), L = length(s.f);
     sideFront(s, 5.17, L, [7.1, 8.85, 11.58, 13.87], {paint: [[5.17, L]], col: 'sandstone', street: 'Elisabeth Wolffstraat', shops: [{t0: 14.5, t1: 17.2, y0: 0.7, y1: 3.4, col: 'sandstone', fascia: 0.3}], doors: [{t0: 8.35, t1: 9.35, leaf: 'sandstone'}],
@@ -173,11 +194,11 @@ export function buildClercq95Row(_w: number, _d: number, b: BuildingTools) {
   const f = (i: number, a: number, z: number): HouseFrame => ({a: R[i][a], b: R[i][z]});
   const door = (t0: number, t1: number, hood = false): Door => ({t0, t1, hood});
   plain(b, f(1, 1, 2), {c: [1.32, 3.24, 4.99], top: 'dormer', pipe: 'right', g: {paint: [[2.2, 6]], doors: [door(0.78, 2.05, true)], windows: [{t: 3.25, w: 1.02, sill: 1.05, head: 3.2, arch: false}, {t: 4.95, w: 0.95, sill: 1.05, head: 3.2, arch: false}]}});
-  wide(b, f(2, 0, 1), {m: 2.1, win: 5.1, g: {paint: [[0, 6]], shops: [{t0: 0.72, t1: 3.8, y0: 0.7, y1: 2.72, col: PAINT, fascia: 0.7, blocks: true}], doors: [door(4.6, 5.75)]}});
-  plain(b, f(3, 1, 2), {c: [1.34, 3.3, 5.0], top: 'gable', pipe: 'right', g: {paint: [[0, 6]], shops: [{t0: 2.75, t1: 5.4, y0: 1.0, y1: 2.85, col: 'concrete', fascia: 0.45}], doors: [door(0.55, 1.95)]}});
-  plain(b, f(4, 0, 1), {c: [1.28, 2.98, 4.92], top: 'gable', pipe: 'left', g: {paint: [[0, 6]], shops: [{t0: 0.65, t1: 3.5, y0: 0.8, y1: 2.65, col: 'concrete', fascia: 0.65}], doors: [door(4.15, 5.6)]}});
-  wide(b, f(5, 1, 2), {m: 3.98, win: 1.26, peak: true, g: {paint: [[0, 2.65], [5.6, 5.95]], shops: [{t0: 2.85, t1: 5.42, y0: 0.6, y1: 3.35, col: 'green', fascia: 0.3, blocks: true}], doors: [door(0.6, 1.95, true)]}});
-  plain(b, f(6, 0, 1), {c: [1.4, 3.12, 5.02], top: 'dormer', pipe: 'left', g: {paint: [[0, 5.98]], shops: [{t0: 0.9, t1: 3.6, y0: 0.75, y1: 2.9, col: PAINT, fascia: 0.05}], doors: [door(4.4, 5.7, true)]}});
+  wide(b, f(2, 0, 1), {m: 2.1, win: 5.1, g: {paint: [[0, 6]], piers: true, shops: [{t0: 0.72, t1: 3.8, y0: 0.7, y1: 2.72, col: PAINT, fascia: 0.7, blocks: true}], doors: [door(4.6, 5.75)]}});
+  plain(b, f(3, 1, 2), {c: [1.34, 3.3, 5.0], top: 'gable', pipe: 'right', g: {paint: [[0, 6]], piers: true, shops: [{t0: 2.75, t1: 5.4, y0: 1.0, y1: 2.85, col: 'concrete', fascia: 0.45}], doors: [door(0.55, 1.95)]}});
+  plain(b, f(4, 0, 1), {c: [1.28, 2.98, 4.92], top: 'gable', pipe: 'left', g: {paint: [[0, 6]], piers: true, shops: [{t0: 0.65, t1: 3.5, y0: 0.8, y1: 2.65, col: 'concrete', fascia: 0.65}], doors: [door(4.15, 5.6)]}});
+  wide(b, f(5, 1, 2), {m: 3.98, win: 1.26, peak: true, g: {paint: [[0, 2.65], [5.6, 5.95]], piers: true, shops: [{t0: 2.85, t1: 5.42, y0: 0.6, y1: 3.35, col: 'green', fascia: 0.3, blocks: true}], doors: [door(0.6, 1.95, true)]}});
+  plain(b, f(6, 0, 1), {c: [1.4, 3.12, 5.02], top: 'dormer', pipe: 'left', g: {paint: [[0, 5.98]], piers: true, shops: [{t0: 0.9, t1: 3.6, y0: 0.75, y1: 2.9, col: PAINT, fascia: 0.05}], doors: [door(4.4, 5.7, true)]}});
   for (const [i, a, z] of [[1, 1, 2], [2, 0, 1], [3, 1, 2], [4, 0, 1], [5, 1, 2], [6, 0, 1]] as const) {
     const q = R[i][a], r = R[i][z], l = Math.hypot(r[0] - q[0], r[1] - q[1]), n: P2 = [-(r[1] - q[1]) / l * 13.3, (r[0] - q[0]) / l * 13.3];
     blockBody(b, [q, r, [r[0] - n[0], r[1] - n[1]], [q[0] - n[0], q[1] - n[1]]], [0], slope, K.wall, 'copper');
@@ -189,10 +210,10 @@ export function buildClercq95Row(_w: number, _d: number, b: BuildingTools) {
     for (const t of [1.27, 3.45]) windows(p, holes, t);
     front(p, W, holes, null, []);
     brickEaves(p, K, 0, W, E); mansard(p, K, ROOF, [[0, W - 0.3]]);
-    ground(p, W, {shops: [{t0: 2.05, t1: 4.02, y0: 0.6, y1: 3.3, col: PAINT, fascia: 0.3, blocks: true}], doors: [door(0.42, 1.25)]});
+    ground(p, W, {piers: true, shops: [{t0: 2.05, t1: 4.02, y0: 0.6, y1: 3.3, col: PAINT, fascia: 0.3, blocks: true}], doors: [door(0.42, 1.25)]});
     chamfer(b, {a: q1, b: q2}, {horns: true, leaf: PAINT, paint: PAINT});
     const s = new Pen(b, {a: q2, b: q3}), L = length(s.f);
-    sideFront(s, 0, L, [4.62, 6.78, 9.4, 11.1], {street: side, shops: [{t0: 1.15, t1: 3.85, y0: 0.6, y1: 3.3, col: PAINT, fascia: 0.3, blocks: true}], windows: [6.78, 9.4, 11.1].map(t => ({t, w: 1.06, sill: 1.0, head: 3.25}))}, 7.4);
+    sideFront(s, 0, L, [4.62, 6.78, 9.4, 11.1], {street: side, piers: true, shops: [{t0: 1.15, t1: 3.85, y0: 0.6, y1: 3.3, col: PAINT, fascia: 0.3, blocks: true}], windows: [6.78, 9.4, 11.1].map(t => ({t, w: 1.06, sill: 1.0, head: 3.25}))}, 7.4);
     chimney(s, 1.2, 2.8);
     blockBody(b, [q0, q1, q2, q3, [-34.82, 19.11]], [0, 1, 2], slope, K.wall, 'copper');
     const l = new Pen(b, {a: q3, b: q4}), LW = length(l.f), h: Pt[][] = [];

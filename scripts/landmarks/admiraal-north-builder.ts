@@ -93,8 +93,8 @@ export function buildAdmiraal151Row(_w: number, _d: number, b: BuildingTools) {
   const twice = (t: number) => [{t, w: 1.35, door: 0, wide: 2.5, grid: true, floors: [0, 2]}, {t, w: 1.35, grid: true, floors: [1]}];
   front(b, m, c, {...F, bays: [{t: 0.65, grid: true}, {t: 2.25, grid: true}, {t: 4.15, grid: true}, ...twice(6.4)], tops: [{m: 6.42, half: [[1.42, 16.75], [0.9, 17.0], [0.3, 17.1]], w: 1.45, y: [14.75, 15.95], n: 2}], lucarnes: [{t: 1.5, w: 1.9, flat: true}], g: {windows: [win(0.65), win(2.25), win(4.15)], doors: doors(5.5, 2, WOOD, 0.85)}});
   front(b, c, z, {...F, bare: true, bays: [...twice(1.25), {t: 3.2, grid: true}, {t: 5.0, grid: true}, {t: 7.05, w: 0.9, grid: true}, {t: 8.4, w: 1.35, grid: true}, {t: 9.85, w: 0.9, grid: true}], tops: [{m: 1.2, half: [[1.18, 16.8], [0.7, 17.05], [0.2, 17.1]], w: 1.45, y: [14.75, 15.95], n: 2}], lucarnes: [{t: 6.0, w: 1.7, flat: true}], ends: [0, R.lean],
-    g: {shops: [shop(7.4, 10.3, PAINT, 0.9, 3.0, 0.5)], windows: [win(3.2), win(5.0)], doors: [...doors(0.35, 2, WOOD, 0.85), ...doors(6.45, 1, PAINT)]}});
-  front(b, z, back, {...F, bare: true, bays: [{t: 6.2, grid: true}, {t: 8.25, grid: true}], lucarnes: [{t: 7.3, w: 1.8, flat: true}], ends: [R.lean, 0], pipe: 1.2, g: {street: 'Jan van Galenstraat', shops: [shop(2.2, 4.5, PAINT, 0.9, 3.0, 0.5)], windows: [win(6.2, 1.15, 1.1, 3.6), win(8.3, 1.2, 1.1, 3.6)]}});
+    g: {piers: true, shops: [shop(7.4, 10.3, PAINT, 0.9, 3.0, 0.5)], windows: [win(3.2), win(5.0)], doors: [...doors(0.35, 2, WOOD, 0.85), ...doors(6.45, 1, PAINT)]}});
+  front(b, z, back, {...F, bare: true, bays: [{t: 6.2, grid: true}, {t: 8.25, grid: true}], lucarnes: [{t: 7.3, w: 1.8, flat: true}], ends: [R.lean, 0], pipe: 1.2, g: {street: 'Jan van Galenstraat', piers: true, shops: [shop(2.2, 4.5, PAINT, 0.9, 3.0, 0.5)], windows: [win(6.2, 1.15, 1.1, 3.6), win(8.3, 1.2, 1.1, 3.6)]}});
   blockBody(b, [c, z, back, [-9.44, -39.73], [-6.93, -40.19], [-6.43, -37.45]], [0, 1], {eaves: R.eaves, roof: R.roof, lean: R.lean}, 'greyBrick', 'copper');
 }
 

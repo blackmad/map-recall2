@@ -30,7 +30,7 @@ const lucarne: Partial<Line> = {lucarnes: [{t: MID, w: 1.4}]};
 export function buildSpaarndammer760Row(_w: number, _d: number, b: BuildingTools) {
   loose(b, STREET, [[[-9.14, -1.54], [-3.31, 10.52]], [[-3.31, 10.52], [0.68, 18.78]], [[0.68, 18.78], [4.68, 27.08]], [[4.68, 27.08], [8.70, 35.40]], [[8.70, 35.40], [12.75, 43.78]], [[12.75, 43.78], [16.79, 52.14]], [[16.79, 52.14], [20.79, 60.43]], [[20.79, 60.43], [24.81, 68.74]], [[24.81, 68.74], [29.38, 78.22]]], [
     flat632(BROWN, {...tower(6.75), lucarnes: [{t: 2.6, w: 1.25}, {t: 11.0, w: 1.25}], heads: FLAT, gutter: 'arcade', more: cornice(13.7, 0.34, 0), bays: [{t: 1.0, w: 1.1}, {t: 2.6, w: 1.1, door: 0}, {t: 4.2, w: 1.1}, {t: 6.75, pair: 0.65, w: 0.66}, {t: 9.2, w: 1.1}, {t: 11.0, w: 1.1, door: 0}, {t: 12.5, w: 1.1}],
-      g: {paint: [[0, 4.9]], col: PAINT, shops: [shop(0.5, 4.6, PAINT, 0.4, 2.9, 0.5), shop(8.7, 13.0, PAINT, 0.4, 2.9, 0.5)], doors: doors(5.5, 2, 'dark', 1.2)}}),
+      g: {paint: [[0, 4.9]], col: PAINT, piers: true, shops: [shop(0.5, 4.7, PAINT, 0.4, 2.9, 0.5), shop(8.5, 13.0, PAINT, 0.4, 2.9, 0.5)], doors: doors(5.5, 2, 'dark', 1.2)}}),
     flat632({...BROWN, ...LIGHT}, {...tower(MID), gutter: 'arcade'}, 'lintel'), flat632({...BROWN, ...LIGHT}, lucarne),
     flat632({...BROWN, ...LIGHT}, {...tower(MID), g: {paint: [[0, 9.25]], col: PAINT, shops: [shop(0.35, 2.9, PAINT, 0.4, 2.8, 0.4), shop(6.3, 8.9, PAINT, 0.4, 2.8, 0.4)], doors: doors(3.5, 2, 'dark', 1.06)}}),
     flat632(BROWN, lucarne), flat632(MAROON, tower(MID)), flat632(MAROON, lucarne), flat632({...MAROON, ...LIGHT}, tower(MID)),
@@ -56,7 +56,7 @@ export function buildSpaarndammer846Row(_w: number, _d: number, b: BuildingTools
     {deep: 7.4, ...white1914(15.14, [{t: 1.4, w: 1.05}, {t: 4.5, w: 1.6, door: 0, wide: 2.6}, {t: 7.6, w: 1.25}, {t: 10.75, w: 1.6, door: 0, wide: 2.6}, {t: 13.85, w: 1.05}], [[2.4, 13.25], [4.55, 17.1], [5.75, 15.1], [9.5, 15.1], [10.7, 17.1], [12.8, 13.25]], [4.55, 7.6, 10.75],
       {windows: [win(1.4, 1.05, 0.8, 2.75), win(4.5, 1.6, 0.6, 2.75), win(10.75, 1.6, 0.6, 2.75), win(13.85, 1.05, 0.8, 2.75)], doors: doors(6.45, 2, 'dark', 1.12)})},
     mid1914, mid1914, mid1914,
-    white1914(8.25, [{t: 1.5, w: 1.1}, {t: 4.0, w: 1.7}, {t: 6.75, w: 1.1}], peak(4.0), [4.0], {shops: [shop(0.9, 2.2, 'dark', 0.6, 2.8, 0.3), shop(3.0, 5.0, 'dark', 0.6, 2.8, 0.3), shop(5.7, 7.7, 'dark', 0.4, 2.8, 0.3)]}),
+    white1914(8.25, [{t: 1.5, w: 1.1}, {t: 4.0, w: 1.7}, {t: 6.75, w: 1.1}], peak(4.0), [4.0], {piers: true, shops: [shop(0.9, 2.2, 'dark', 0.6, 2.8, 0.3), shop(3.0, 5.0, 'dark', 0.6, 2.8, 0.3), shop(5.7, 7.7, 'dark', 0.4, 2.8, 0.3)]}),
   ]);
 }
 
@@ -82,7 +82,7 @@ export function buildSpaarndammer460(_w: number, _d: number, b: BuildingTools) {
       p.face([...GABLE].reverse(), [rect(7.6, 10.6, 8.95, 10.65)], 0.03, TRIM); p.box(5.9, 12.3, 10.95, 11.15, 0, 0.12, TERRA); p.box(6.6, 11.6, 12.3, 12.45, 0, 0.1, TERRA); p.box(6.2, 6.4, 8.7, 10.9, 0, 0.1, TERRA); p.box(11.8, 12.0, 8.7, 10.9, 0, 0.1, TERRA);
       p.face(disc(9.1, 13.3, 0.6), [], 0.05, TERRA); p.face(disc(9.1, 13.3, 0.48), [], 0.065, 'green');
     }, balustrade(0.8, 5.3, 8.6, 1.0), balustrade(12.8, 17.4, 8.6, 1.0)),
-      g: {paint: [[0, 18.2]], col: STONE, windows: [win(1.55, 0.6, 0.8, 3.0), win(4.8, 0.6, 0.8, 3.0), win(7.35, 0.6, 0.8, 3.0), win(10.7, 0.6, 0.8, 3.0), win(13.45, 0.6, 0.8, 3.0), win(16.6, 0.6, 0.8, 3.0)], shops: [shop(2.5, 4.1, TERRA, 0.3, 2.9, 0.2), shop(8.1, 10.0, TERRA, 0.3, 2.9, 0.2), shop(14.1, 15.9, TERRA, 0.3, 2.9, 0.2)]}},
+      g: {paint: [[0, 18.2]], col: STONE, windows: [win(1.55, 0.6, 0.8, 3.0), win(4.8, 0.6, 0.8, 3.0), win(7.35, 0.6, 0.8, 3.0), win(10.7, 0.6, 0.8, 3.0), win(13.45, 0.6, 0.8, 3.0), win(16.6, 0.6, 0.8, 3.0)], piers: true, shops: [shop(2.5, 4.1, TERRA, 0.3, 2.9, 0.2), shop(8.1, 10.0, TERRA, 0.3, 2.9, 0.2), shop(14.1, 15.9, TERRA, 0.3, 2.9, 0.2)]}},
   ]);
 }
 
@@ -134,7 +134,7 @@ export function buildSpaarndammer69Row(_w: number, _d: number, b: BuildingTools)
     {k: MAROON, S: storeys([5.7, 8.6, 11.5], [7.7, 10.5, 13.4]), e: 14.7, slope: roof(14.7, 0.9), foot: 5.3, heads: ['arch', 'arch', 'arch'], bays: at(B, 1.08),
       tops: [{m: 1.4, half: [], line: [[0.1, 17.8], [2.75, 17.8], [2.75, 16.9], [4.3, 14.85]], w: 0.95, at: 1.6, y: [14.4, 15.8], coping: STONE}, {m: 9.2, half: [[2.4, 14.9], [0.75, 16.8], [0.45, 16.8], [0.45, 17.3]], w: 1.5, y: [14.9, 16.4], round: true, coping: STONE, hoist: false}, {m: 17, half: [], line: [[14.1, 14.85], [15.6, 16.9], [15.6, 17.6], [18.4, 17.6]], w: 0.95, at: 17.0, y: [14.4, 15.8], coping: STONE}],
       more: all(course([4.55], PAINT, 0.7, 0.1), p => { for (const [a, z] of ARCHES) archRing(p, {t: (a + z) / 2, w: z - a + 0.1, sill: 0.5, spring: 3.3, crown: 4.15}, 'gold', {th: 0.3}); }, piers([2.2, 6.9, 10.75, 15.75], 0.2, 4.5, 0.4, 0.08, 'gold')),
-      g: {paint: [[0, 18.45]], col: STONE, shops: ARCHES.map(([a, z]) => shop(a, z, STONE, 0.5, 3.4, 0.6)), doors: [...doors(0.6, 1, 'dark', 0.95), ...doors(16.7, 1, 'dark', 0.95)]}, doorTop: 3.2},
+      g: {paint: [[0, 18.45]], col: STONE, piers: true, shops: ARCHES.map(([a, z]) => shop(a, z, STONE, 0.5, 3.4, 0.6)), doors: [...doors(0.6, 1, 'dark', 0.95), ...doors(16.7, 1, 'dark', 0.95)]}, doorTop: 3.2},
     {k: BLACK, S: S77, e: 13.0, slope: roof(13.0, 0.9), foot: 3.7, heads: ['arch', 'blocks', 'blocks'], bays: [...[0.75, 3.2, 4.75, 7.2].map((t): Bay => ({t, w: 0.78, floors: [1, 2]})), ...[2.0, 5.95].map((t): Bay => ({t, w: 1.0, door: 1, floors: [1, 2], wide: 1.05})), ...duo(2.45, 2.2, {floors: [0]}), ...duo(5.4, 2.2, {floors: [0]}), {t: 0.6, w: 0.5, floors: [0]}, {t: 7.35, w: 0.5, floors: [0]}],
       tops: [{m: 5.9, half: [[1.7, 13.1], [0.42, 15.4], [0.42, 15.7]], w: 1.5, y: [13.1, 14.2], round: true, coping: 'dark', hoist: false}], lucarnes: [{t: 2.0, w: 1.2, flat: true, h: 1.5}], more: cornice(13.0, 0.36, 0, 0), g: {shops: [shop(1.25, 3.85, PAINT, 0.5, 2.5, 0.65), shop(4.15, 6.75, PAINT, 0.5, 2.5, 0.65)], doors: [...doors(0.2, 1, TERRA, 0.85), ...doors(7.0, 1, 'dark', 0.85)]}, doorTop: 2.9},
     {k: RED, S: floors([4.0, 5.8, 3.5], [6.8, 8.7, 6.3], [9.6, 11.55, 9.2], [12.3, 13.7, 12.2]), e: 14.4, slope: roof(14.4, 0.2, 1.0), foot: 3.3, heads: ['arch', 'arch', 'arch', 'flat'], bays: [...[1.1, 6.35].map((t): Bay => ({t, w: 1.05, floors: [0, 1, 2]})), ...[1.1, 6.35].map((t): Bay => ({t, w: 0.85, floors: [3], head: 'round'})), ...[2.85, 4.75].map((t): Bay => ({t, w: 1.08, door: 0, floors: [0, 1, 2], wide: 1.3})), ...[2.85, 4.75].map((t): Bay => ({t, w: 1.05, floors: [3]}))],
