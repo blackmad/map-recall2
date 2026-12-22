@@ -6,8 +6,8 @@
 import { dice } from './mesh.js';
 import type { Trade } from './modules.js';
 
-export type RoomShape = { W: number; D: number; H: number; /** Window bays along x. */ bays: ReadonlyArray<readonly [number, number]> };
-export type Item = { id: string; x: number; y: number; z: number; yaw: number; sx: number; sz: number; /** Floor shadow half sizes, or none. */ shadow?: [number, number] };
+export type RoomShape = { W: number; D: number; H: number; /** Height of the glass's foot over the floor. */ sill: number; /** Window bays along x. */ bays: ReadonlyArray<readonly [number, number]> };
+export type Item = { id: string; x: number; y: number; z: number; yaw: number; sx: number; sy: number; sz: number; /** Floor shadow half sizes, or none. */ shadow?: [number, number] };
 /** Palette columns 0..15 as `#rrggbb`; the floor and wall pattern numbers the shell's shader draws. */
 export type Recipe = { trade: Trade; palette: string[]; floor: 'plain' | 'planks' | 'tiles' | 'checker'; wall: 'plain' | 'panels' };
 
@@ -57,7 +57,7 @@ const WINDOW_D: Record<Trade, number> = { shoes: 0.55, sports: 0.6, candy: 0.7, 
 
 export function layoutRoom(trade: Trade, room: RoomShape, seed: number): Item[] {
   const { W, D, H } = room, out: Item[] = [], roll = dice(seed ^ 0x51ed), from = Math.floor(roll() * 3), sz = Math.min(1, (H - 0.06) / MODULE_H[trade]);
-  const put = (id: string, x: number, y: number, yaw = 0, o: Partial<Item> = {}): void => { out.push({ id, x, y, z: 0, yaw, sx: 1, sz: 1, ...o }); };
+  const put = (id: string, x: number, y: number, yaw = 0, o: Partial<Item> = {}): void => { out.push({ id, x, y, z: 0, yaw, sx: 1, sy: 1, sz: 1, ...o }); };
   // The back wall, filled from side to side.
   const n = Math.max(1, Math.round(W / MODULE_W)), w = W / n, back = WALLS[trade];
   for (let i = 0; i < n; i++) put(back[(i + from) % back.length], -W / 2 + (i + 0.5) * w, 0, 0, { sx: w / MODULE_W, sz });
@@ -78,9 +78,12 @@ export function layoutRoom(trade: Trade, room: RoomShape, seed: number): Item[] 
   // The window: what the shop puts at the glass, bay by bay.
   for (const [b, [x0, x1]] of room.bays.entries()) {
     const bw = x1 - x0; if (bw < 0.7) continue;
-    if (trade === 'sports') { const c = Math.max(1, Math.floor(bw / 0.95)); for (let i = 0; i < c; i++) put(`sports-figure-${'abcd'[(i + b * 2 + from) % 4]}`, x0 + (i + 0.5) * bw / c, glassY - 0.62 - (i % 2) * 0.16, 0, { shadow: [0.26, 0.22] }); continue; }
+    // A deck at the sill carries it, so nothing hides below the glass; stools stand on the floor.
+    const z = trade === 'cafe' ? 0 : Math.max(0, Math.min(0.75, room.sill - 0.02));
+    if (z > 0.08) put('any-deck', (x0 + x1) / 2, D - wd - 0.18, 0, { sx: bw, sy: wd + 0.16, sz: z });
+    if (trade === 'sports') { const c = Math.max(1, Math.floor(bw / 0.95)); for (let i = 0; i < c; i++) put(`sports-figure-${'abcd'[(i + b * 2 + from) % 4]}`, x0 + (i + 0.5) * bw / c, glassY - 0.5 - (i % 2) * 0.1, 0, { z, sz: Math.min(1, (H - z - 0.1) / 1.84), shadow: [0.26, 0.22] }); continue; }
     const id = trade === 'cafe' ? 'cafe-window-bar' : trade === 'candy' ? 'candy-barrels' : 'shoes-window', mw = 1.6, c = Math.max(1, Math.round(bw / 2)), sx = Math.min(1.12, bw / c / mw);
-    for (let i = 0; i < c; i++) put(id, x0 + (i + 0.5) * bw / c, glassY - wd, 0, { sx: trade === 'candy' ? Math.max(0.85, Math.min(1, sx)) : sx, shadow: [0.78 * sx, wd / 2] });
+    for (let i = 0; i < c; i++) put(id, x0 + (i + 0.5) * bw / c, glassY - wd, 0, { z, sx: trade === 'candy' ? Math.max(0.85, Math.min(1, sx)) : sx, shadow: [0.78 * sx, wd / 2] });
   }
   // Light over it all: spots on a track, or pendants over a cafe.
   const lamps = trade === 'cafe' ? 1.25 : 1.9, lx = Math.max(1, Math.round((W - 0.4) / lamps)), ly = D > 3 ? 2 : 1;

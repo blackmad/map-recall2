@@ -13,11 +13,13 @@ const MIN_DEPTH_M = 1.5;
  * they agree; the slot itself is recorded once, by the walls chunk. Without the near-room tier (galleries, exports) or
  * outside a chunk build that collects slots, the bay keeps its triangles.
  */
-export function kitSlot(input: RetailFrontInput, e: Frame, c0: number, c1: number, z0: number, z1: number, shell?: { r0: number; r1: number }, depthM?: number): boolean {
+export function kitSlot(input: RetailFrontInput, e: Frame, c0: number, c1: number, z0: number, z1: number, shell?: { r0: number; r1: number }, depthM?: number, glassZ0: number = z0): boolean {
   if (!roomKitOn() || !input.roomTier || !collecting()) return false;
   const key = (input.chain?.word ?? input.word ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const trade = tradeOfArchetype(archetypeFor(input.template, key)), depth = depthM ?? ROOM.depthM;
   if (!trade || depth < MIN_DEPTH_M || z1 - z0 < 1.6) return false;
-  if (input.roomTier === 'walls') recordSlot({ id: input.seed, key: key || input.template, trade, seed: input.seed, e: { x0: e.x0, y0: e.y0, ux: e.ux, uy: e.uy, nx: e.nx, ny: e.ny }, c0, c1, r0: shell?.r0 ?? c0, r1: shell?.r1 ?? c1, z0, z1: z1 + 0.18, depth });
+  // Behind the riser the floor stands a hand higher than the pavement, which climbs along the building and would show through.
+  const step = Math.max(0, Math.min(0.16, glassZ0 - z0 - 0.08));
+  if (input.roomTier === 'walls') recordSlot({ id: input.seed, key: key || input.template, trade, seed: input.seed, e: { x0: e.x0, y0: e.y0, ux: e.ux, uy: e.uy, nx: e.nx, ny: e.ny }, c0, c1, r0: shell?.r0 ?? c0, r1: shell?.r1 ?? c1, z0: z0 + step, z1: z1 + 0.18, depth, sill: Math.max(0, glassZ0 - z0 - step) });
   return true;
 }

@@ -103,13 +103,13 @@ const MODULES_LIST: Module[] = [
   { id: 'sports-poster', trade: 'sports', w: 1.2, d: 0.14, h: 2.2, at: 'wall', build: lod => {
     // A lit poster: a figure mid-press in the brand's colour.
     const m = new KitMesh(lod), z = 0.35, h = 1.75; m.box(-0.58, 0.58, 0.01, 0.07, z - 0.03, z + h + 0.03, BLACK, { r: 0.01, skip: '-y' });
-    const bg = paint(COL.accent, { glow: true, k: 0.95 }), fig = paint('#26262c', { glow: true }), hi = paint('#fbf7ee', { glow: true }), y = 0.074;
-    m.rect([0.55, y - 0.002, z], [-1.1, 0, 0], [0, 0, h], bg);
+    const bg = paint(COL.accent, { glow: true, k: 0.95 }), fig = paint('#26262c', { glow: true }), hi = paint('#fbf7ee', { glow: true }), y = 0.08;
+    m.rect([0.55, y - 0.004, z], [-1.1, 0, 0], [0, 0, h], bg);
     if (lod < 2) {
-      const limb = (a: [number, number], b: [number, number], r0: number, r1: number, c: Paint) => { const dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz), nx = -dz / l, nz = dx / l; const p = [[a[0] + nx * r0, a[1] + nz * r0], [b[0] + nx * r1, b[1] + nz * r1], [b[0] - nx * r1, b[1] - nz * r1], [a[0] - nx * r0, a[1] - nz * r0]]; const i = p.map(q => m.vert([q[0], y, z + q[1]], [0, 1, 0], c)); m.idx.push(i[0], i[1], i[2], i[0], i[2], i[3]); };
-      const disc = (x: number, zz: number, r: number, c: Paint) => { const n = lod === 0 ? 18 : 8, mid = m.vert([x, y + 0.001, z + zz], [0, 1, 0], c), f = Array.from({ length: n }, (_, k) => m.vert([x - Math.cos(k / n * 6.2832) * r, y + 0.001, z + zz + Math.sin(k / n * 6.2832) * r], [0, 1, 0], c)); for (let k = 0; k < n; k++) m.idx.push(mid, f[k], f[(k + 1) % n]); };
-      disc(0.05, 1.02, 0.42, hi);
-      limb([0, 0.62], [0.02, 0.98], 0.1, 0.16, fig); disc(0.02, 1.14, 0.082, fig); limb([-0.12, 0.98], [-0.25, 1.16], 0.055, 0.045, fig); limb([-0.25, 1.16], [-0.24, 1.42], 0.045, 0.032, fig); limb([0.16, 0.98], [0.28, 1.16], 0.055, 0.045, fig); limb([0.28, 1.16], [0.27, 1.42], 0.045, 0.032, fig);
+      const limb = (a: [number, number], b: [number, number], r0: number, r1: number, c: Paint) => { const dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz), nx = -dz / l, nz = dx / l; const p = [[a[0] + nx * r0, a[1] + nz * r0], [b[0] + nx * r1, b[1] + nz * r1], [b[0] - nx * r1, b[1] - nz * r1], [a[0] - nx * r0, a[1] - nz * r0]]; const i = p.map(q => m.vert([q[0], y + 0.008, z + q[1]], [0, 1, 0], c)); m.idx.push(i[0], i[1], i[2], i[0], i[2], i[3]); };
+      const disc = (x: number, zz: number, r: number, c: Paint, y1 = y) => { const n = lod === 0 ? 18 : 8, mid = m.vert([x, y1, z + zz], [0, 1, 0], c), f = Array.from({ length: n }, (_, k) => m.vert([x - Math.cos(k / n * 6.2832) * r, y1, z + zz + Math.sin(k / n * 6.2832) * r], [0, 1, 0], c)); for (let k = 0; k < n; k++) m.idx.push(mid, f[k], f[(k + 1) % n]); };
+      disc(0.05, 1.02, 0.42, hi, y + 0.004);
+      limb([0, 0.62], [0.02, 0.98], 0.1, 0.16, fig); disc(0.02, 1.14, 0.082, fig, y + 0.008); limb([-0.12, 0.98], [-0.25, 1.16], 0.055, 0.045, fig); limb([-0.25, 1.16], [-0.24, 1.42], 0.045, 0.032, fig); limb([0.16, 0.98], [0.28, 1.16], 0.055, 0.045, fig); limb([0.28, 1.16], [0.27, 1.42], 0.045, 0.032, fig);
       limb([-0.05, 0.62], [-0.2, 0.36], 0.09, 0.062, fig); limb([-0.2, 0.36], [-0.17, 0.08], 0.058, 0.036, fig); limb([0.05, 0.62], [0.21, 0.36], 0.09, 0.062, fig); limb([0.21, 0.36], [0.2, 0.08], 0.058, 0.036, fig);
       limb([-0.46, 1.44], [0.48, 1.44], 0.012, 0.012, fig); for (const x of [-0.43, -0.37, 0.39, 0.45]) limb([x, 1.31], [x, 1.57], 0.022, 0.022, fig);
     }
@@ -225,6 +225,8 @@ const MODULES_LIST: Module[] = [
   } },
   // ---- Any shop ---------------------------------------------------------------------------------------------------
   { id: 'any-counter', trade: 'any', w: 1.5, d: 0.6, h: 1.35, at: 'floor', build: lod => { const m = new KitMesh(lod); counter(m, 1.5, 0.6, FIX, SOFT, true); till(m, 0.4, 0.25); m.box(-0.55, -0.35, 0.2, 0.32, 1.02, 1.28, ACC, { r: 0.008 }); if (lod === 0) m.tube([[-0.5, 0.26, 1.28], [-0.48, 0.26, 1.36], [-0.42, 0.26, 1.36], [-0.4, 0.26, 1.28]], 0.004, DARK); m.box(-0.3, -0.14, 0.24, 0.34, 1.02, 1.22, ACC2, { r: 0.008 }); return m; } },
+  // The raised floor of a shop window, a metre each way: layout.ts stretches it over the bay.
+  { id: 'any-deck', trade: 'any', w: 1, d: 1, h: 1, at: 'floor', build: lod => { const m = new KitMesh(lod); m.box(-0.5, 0.5, 0, 1, 0, 1, FIX, { skip: '-z' }); return m; } },
   { id: 'any-plant', trade: 'any', w: 0.7, d: 0.7, h: 1.5, at: 'floor', build: lod => new KitMesh(lod).add(plant(lod, 1.45, SOFT, dice(83)), { at: [0, 0.35, 0] }) },
   { id: 'any-track', trade: 'any', w: 1.4, d: 0.2, h: 0.24, at: 'hang', build: lod => { const m = new KitMesh(lod); m.box(-0.7, 0.7, -0.015, 0.015, -0.03, 0, DARK, { skip: '+z' }); for (const x of [-0.45, 0, 0.45]) { m.tube([[x, 0, -0.03], [x, -0.01, -0.09]], 0.008, DARK, { seg: 4 }); m.tube([[x, 0.05, -0.08], [x, -0.05, -0.17]], [0.032, 0.045], DARK, { caps: true }); m.ball(x, -0.052, -0.172, 0.036, GLOW, { sy: 0.6, sz: 0.6 }); } return m; } },
   { id: 'any-pendant', trade: 'any', w: 0.5, d: 0.5, h: 0.5, at: 'hang', build: lod => pendant(lod, 0.42, 0.17, ACC) },

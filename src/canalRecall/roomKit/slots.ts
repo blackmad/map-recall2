@@ -11,7 +11,7 @@ export type RoomSlot = {
   /** Wall frame: a point of the wall line, along it, out of it (chunk metres). */
   e: { x0: number; y0: number; ux: number; uy: number; nx: number; ny: number };
   /** The bay's glass and its share of the room along the wall, floor and window head, depth behind the glass. */
-  c0: number; c1: number; r0: number; r1: number; z0: number; z1: number; depth: number;
+  c0: number; c1: number; r0: number; r1: number; z0: number; z1: number; depth: number; /** Glass foot over the floor. */ sill: number;
 };
 
 type G = { __canalRecallRoomKit?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
@@ -38,7 +38,7 @@ export const collecting = (): boolean => sink !== null;
 export function recordSlot(s: RoomSlot): void { sink?.push(s); }
 
 /** One room of a shop: the bays of one front that share a wall line, floor and depth. */
-export type KitRoom = { id: string; key: string; trade: Trade; seed: string; /** The back-left corner's wall point is `at`; x runs along `ax`, y along `ay` (out to the street). */ at: [number, number]; ax: [number, number]; ay: [number, number]; z0: number; W: number; D: number; H: number; bays: Array<[number, number]> };
+export type KitRoom = { id: string; key: string; trade: Trade; seed: string; /** The back-left corner's wall point is `at`; x runs along `ax`, y along `ay` (out to the street). */ at: [number, number]; ax: [number, number]; ay: [number, number]; z0: number; W: number; D: number; H: number; sill: number; bays: Array<[number, number]> };
 /** Bays of one shop closer than this along the wall look into one room (a door or a pier between them). */
 export const ROOM_MERGE_GAP_M = 2.2;
 
@@ -56,7 +56,7 @@ export function roomsOfSlots(slots: readonly RoomSlot[]): KitRoom[] {
       const r0 = Math.min(...run.map(b => b.r[0])), r1 = Math.max(...run.map(b => b.r[1])), mid = (r0 + r1) / 2, D = Math.min(...run.map(b => b.s.depth)), z0 = Math.min(...run.map(b => b.s.z0)), H = Math.max(...run.map(b => b.s.z1)) - z0;
       // Kit x is y (out) crossed with z (up); it may run against the wall's own direction.
       const ax: [number, number] = [e.ny, -e.nx], s = ax[0] * e.ux + ax[1] * e.uy < 0 ? -1 : 1;
-      out.push({ id: run[0].s.id, key: run[0].s.key, trade: run[0].s.trade, seed: run[0].s.seed, at: [e.x0 + e.ux * mid - e.nx * D, e.y0 + e.uy * mid - e.ny * D], ax, ay: [e.nx, e.ny], z0, W: r1 - r0, D, H,
+      out.push({ id: run[0].s.id, key: run[0].s.key, trade: run[0].s.trade, seed: run[0].s.seed, at: [e.x0 + e.ux * mid - e.nx * D, e.y0 + e.uy * mid - e.ny * D], ax, ay: [e.nx, e.ny], z0, W: r1 - r0, D, H, sill: Math.max(...run.map(b => b.s.sill)),
         bays: run.map(b => [(b.c[0] - mid) * s, (b.c[1] - mid) * s].sort((p, q) => p - q) as [number, number]).sort((p, q) => p[0] - q[0]) });
       run = [];
     };

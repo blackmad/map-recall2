@@ -47,6 +47,8 @@ export function shoe(lod: Lod, kind: ShoeKind, upper: Paint, sole: Paint, trim: 
   return m;
 }
 export function pair(lod: Lod, kind: ShoeKind, upper: Paint, sole: Paint, trim: Paint): KitMesh {
+  // Far off a pair is three pixels: two low blocks of its colour.
+  if (lod === 2) return new KitMesh(2).box(-0.1, 0.1, -0.13, 0.02, 0, kind === 'boot' ? 0.17 : 0.09, upper, { skip: '-z-y' }).box(-0.1, 0.1, 0.02, 0.14, 0, 0.06, upper, { skip: '-z-y' });
   const s = shoe(lod, kind, upper, sole, trim), m = new KitMesh(lod);
   m.add(s, { at: [-0.062, -0.012, 0], yaw: 0.1 });
   return m.add(s, { at: [0.062, 0.01, 0], yaw: -0.08, s: [-1, 1, 1] });
@@ -62,6 +64,7 @@ export function plinth(m: KitMesh, x: number, y: number, w: number, d: number, h
 /** A T-shirt or hoodie on its hanger, hook at z = 0, hanging down; shoulders along x. */
 export function hung(lod: Lod, c: Paint, o: { sleeve?: 'long' | 'short' | 'none'; len?: number; hood?: boolean; print?: Paint } = {}): KitMesh {
   const m = new KitMesh(lod), n = [12, 6, 4][lod], len = o.len ?? 0.66, sleeve = o.sleeve ?? 'short';
+  if (lod === 2) return m.box(-0.215, 0.215, -0.045, 0.045, -0.1 - len, -0.12, c, { skip: '-y' });
   const ring = (z: number, w: number, d: number, wave = 0): V3[] => Array.from({ length: n }, (_, k) => { const a = k / n * TAU; return [Math.cos(a) * w, Math.sin(a) * d * (1 + wave * Math.sin(a * 5)), z] as V3; });
   const rows: Array<[number, number, number]> = [[-0.085, 0.07, 0.03], [-0.115, 0.17, 0.04], [-0.15, 0.215, 0.045], [-0.3, 0.205, 0.05], [-0.1 - len, 0.22, 0.05]];
   m.loft(rows.map(([z, w, d], i) => ring(z, w, d, lod === 0 && i === 4 ? 0.16 : 0)).reverse(), c, { cap1: lod > 0 });
@@ -77,6 +80,7 @@ export function hung(lod: Lod, c: Paint, o: { sleeve?: 'long' | 'short' | 'none'
 /** A pair of trousers or leggings folded over a hanger. */
 export function trousers(lod: Lod, c: Paint): KitMesh {
   const m = new KitMesh(lod);
+  if (lod === 2) return m.box(-0.14, 0.14, -0.04, 0.04, -0.92, -0.09, c, { skip: '-y' });
   for (const s of [-1, 1]) m.tube([[s * 0.075, 0, -0.1], [s * 0.085, 0, -0.45], [s * 0.075, 0.005, -0.92]], [0.085, 0.068, 0.045], c, { flat: 0.55, caps: true });
   m.box(-0.155, 0.155, -0.045, 0.045, -0.15, -0.08, c, { r: 0.02 });
   if (lod === 0) m.tube([[-0.16, 0, -0.085], [0, 0, -0.05], [0.16, 0, -0.085]], 0.006, DARK, { seg: 4 }).tube([[0, 0, -0.05], [0, 0, 0.012]], 0.003, CHROME, { seg: 3 });
@@ -97,7 +101,10 @@ export function mannequin(lod: Lod, stance: Stance, o: { skin: Paint; top: Paint
   // Torso from the hips to the neck; the top's hem falls where it is worn.
   const body: Array<[number, number, number, number]> = [[0.86, 0.13, 0.1, 0], [0.93, f ? 0.172 : 0.155, 0.115, -0.006], [1.02, f ? 0.158 : 0.152, 0.105, 0], [1.13, f ? 0.118 : 0.142, 0.088, 0.006], [1.25, f ? 0.138 : 0.162, 0.104, 0.014], [1.35, 0.158, 0.106, 0.01], [1.44, f ? 0.155 : 0.172, 0.082, 0], [1.49, 0.075, 0.058, -0.004], [1.53, 0.05, 0.05, 0], [1.58, 0.048, 0.05, 0.006]];
   const hem = o.crop ? 1.2 : 1.0, loose = o.hoodie ? 1.16 : 1.02;
-  m.loft(body.map(([z, w, d, y]) => el(z, w * (z > hem && z < 1.5 ? loose : 1), d * (z > hem && z < 1.5 ? loose * 1.02 : 1), y + lean * (z - 0.9), 0)), i => { const z = body[i][0]; return z < (o.crop ? 1.1 : 1.0) ? o.legs : z < hem ? o.skin : z < 1.48 ? o.jacket ?? o.top : o.skin; });
+  const bodyAt = (z: number): [number, number, number, number] => { const i = Math.max(1, body.findIndex(r => r[0] >= z)), [p, q] = [body[i - 1], body[i]], t = (z - p[0]) / (q[0] - p[0]); return [0, 1, 2, 3].map(j => p[j] + (q[j] - p[j]) * t) as [number, number, number, number]; };
+  // A ring at every hem, so cloth ends on a line.
+  const waist = o.crop ? 1.1 : 1.0, rows = [...body, ...[waist, ...(o.crop ? [hem] : [])].map(bodyAt)].sort((p, q) => p[0] - q[0]);
+  m.loft(rows.map(([z, w, d, y]) => el(z, w * (z >= hem && z < 1.48 ? loose : 1), d * (z >= hem && z < 1.48 ? loose * 1.02 : 1), y + lean * (z - 0.9), 0)), i => { const z = rows[i][0]; return z < waist - 1e-6 ? o.legs : z < hem - 1e-6 ? o.skin : z < 1.48 ? o.jacket ?? o.top : o.skin; }, { crisp: true });
   if (lod === 0 && o.jacket) m.rect([0.035, 0.128 + lean * 0.35, 1.02], [-0.07, 0, 0], [0, -0.004, 0.42], o.top);
   if (lod === 0) m.loft([el(o.crop ? 1.1 : 0.985, (f ? 0.165 : 0.158), 0.111, 0), el(o.crop ? 1.135 : 1.025, (f ? 0.155 : 0.158), 0.108, 0.002)], o.trim);
   if (o.hoodie && lod < 2) m.ball(0, -0.07 + lean * 0.5, 1.49, 0.1, o.top, { sy: 0.6, sz: 0.75 });
@@ -124,6 +131,7 @@ export function mannequin(lod: Lod, stance: Stance, o: { skin: Paint; top: Paint
 
 /** A round glass jar of sweets with a lid: the sweets fill it, the glass is their shine. */
 export function sweetJar(m: KitMesh, x: number, y: number, z: number, r: number, h: number, fill: Paint[], lid: Paint, roll: () => number): void {
+  if (m.lod === 2) { const c = fill[Math.floor(roll() * fill.length)]; m.box(x - r * 0.85, x + r * 0.85, y - r * 0.8, y + r * 0.8, z, z + h * 0.82, c, { skip: '-y-z+z' }).box(x - r * 0.75, x + r * 0.75, y - r * 0.7, y + r * 0.7, z + h * 0.82, z + h, lid, { skip: '-y-z' }); return; }
   const rows = m.lod === 0 ? 5 : 2, n = m.lod === 0 ? 12 : m.lod === 1 ? 7 : 5;
   const p: Array<[number, number]> = [[r * 0.86, z]];
   for (let i = 0; i <= rows; i++) p.push([r * (i === rows ? 0.9 : 1), z + 0.012 + (h * 0.8 - 0.012) * i / rows]);
@@ -136,9 +144,10 @@ export function sweetJar(m: KitMesh, x: number, y: number, z: number, r: number,
 export function swirl(lod: Lod, r: number, a: Paint, b: Paint, stick = 0.3): KitMesh {
   const m = new KitMesh(lod), n = [20, 10, 6][lod], rows = lod === 0 ? 5 : 1, z = stick + r;
   if (lod < 2) m.tube([[0, 0, 0], [0, 0, stick + r * 0.4]], 0.006, WHITE, { seg: 4 });
-  const ring = (rr: number, y: number): V3[] => Array.from({ length: n }, (_, k) => { const t = -k / n * TAU; return [Math.cos(t) * rr, y, z + Math.sin(t) * rr] as V3; });
+  // The spiral is in the points: every ring inward turns a little further.
+  const ring = (rr: number, y: number): V3[] => Array.from({ length: n }, (_, k) => { const t = -(k / n + (1 - rr / r) * 0.32) * TAU; return [Math.cos(t) * rr, y, z + Math.sin(t) * rr] as V3; });
   const rings = [ring(r, -0.012), ring(r, 0.012), ...Array.from({ length: rows }, (_, i) => ring(r * (1 - (i + 1) / rows) + 0.0005, 0.016))];
-  return m.loft(rings, (i, k) => (Math.floor((k + i * 1.6) / (n / 8)) % 2 ? a : b));
+  return m.loft(rings, (_, k) => (Math.floor(k / (n / [10, 10, 6][lod])) % 2 ? a : b), { crisp: true });
 }
 /** Wrapped sweets or gumballs heaped in a tray [x0, x1] x [y0, y1], front edge at z0, back edge at z1. */
 export function heap(m: KitMesh, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, fill: Paint[], roll: () => number, r = 0.019): void {

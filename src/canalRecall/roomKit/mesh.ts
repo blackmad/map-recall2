@@ -115,7 +115,7 @@ export class KitMesh {
    * A skin over rings of points (each ring the same count, going round counter-clockwise seen from the far end), smooth
    * normals from the faces round each vertex. `cap` closes the first and last ring. Colours by ring, or one for all.
    */
-  loft(rings: V3[][], c: Paint | ((ring: number, k: number) => Paint), o: { cap0?: boolean; cap1?: boolean; open?: boolean } = {}): this {
+  loft(rings: V3[][], c: Paint | ((ring: number, k: number) => Paint), o: { cap0?: boolean; cap1?: boolean; open?: boolean; /** Colour each cell, not each vertex: a hard edge where the colour changes. */ crisp?: boolean } = {}): this {
     const n = rings[0].length, base = this.vertexCount, col = typeof c === 'function' ? c : () => c, from = this.idx.length;
     for (const [i, r] of rings.entries()) for (let k = 0; k < n; k++) this.vert(r[k], [0, 0, 0], col(i, k));
     const last = o.open ? n - 1 : n;
@@ -124,6 +124,13 @@ export class KitMesh {
       this.idx.push(a, b, e, a, e, d);
     }
     this.smooth(base, from);
+    if (o.crisp) {
+      const made = new Map<string, number>(), P = (v: number): V3 => [this.pos[v * 3], this.pos[v * 3 + 1], this.pos[v * 3 + 2]], N = (v: number): V3 => [this.nor[v * 3], this.nor[v * 3 + 1], this.nor[v * 3 + 2]];
+      for (let t = from, end = this.idx.length; t < end; t += 6) {
+        const at = (t - from) / 6, c = col(Math.floor(at / last), at % last), key = `${c.rgb}|${c.col}`;
+        for (let q = t; q < t + 6; q++) { const v = this.idx[q], id = `${v}|${key}`; let w = made.get(id); if (w === undefined) made.set(id, w = this.vert(P(v), N(v), c)); this.idx[q] = w; }
+      }
+    }
     const cap = (i: number, up: boolean) => {
       const r = rings[i], mid = [0, 1, 2].map(k => r.reduce((s, p) => s + p[k], 0) / n) as V3;
       const e = unit(cross(sub(r[Math.floor(n / 3)], r[0]), sub(r[Math.floor(2 * n / 3)], r[0]))), nn: V3 = up ? e : [-e[0], -e[1], -e[2]];

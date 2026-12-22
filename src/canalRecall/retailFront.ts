@@ -1501,7 +1501,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     }
     b.slab(c0 - 0.02, c1 + 0.02, 0.01, FRONT.sillOutM + 0.02, zr - 0.05, zr, frame, 'top');
     const kitShell = oneRoomOn() ? roomShell(segs, k => !!input.rooms?.includes(k) && (segs[k][1] - segs[k][0]) >= 0.4, bay) : undefined;
-    if (room3d && kitSlot(input, b.e, c0, c1, floor, head, kitShell, input.roomDepthM?.(kitShell?.r0 ?? c0, kitShell?.r1 ?? c1))) {
+    if (room3d && kitSlot(input, b.e, c0, c1, floor, head, kitShell, input.roomDepthM?.(kitShell?.r0 ?? c0, kitShell?.r1 ?? c1), zr)) {
       // `?roomKit=1`: the shared kit furnishes this bay (roomKit/slots.ts); neither tier draws triangles for it.
     } else if (room3d && input.roomTier === 'walls') {
       // The near-room tier: the bay keeps its pane (goods over a dark backing that closes the cut) until the rooms chunk
@@ -1699,7 +1699,7 @@ export function storeCellLook(input: RetailFrontInput): { frame: string; band: s
  * in); in the rooms tier (or with no tier) the store's 3D room from the storey's base, tagged 'room'.
  */
 export function shopCellFillTris(input: RetailFrontInput, e: WallFrame, c0: number, c1: number, base: number, z0: number, z1: number, cell: number, shell?: { r0: number; r1: number; sides: [boolean, boolean] }, depthM?: number): FrontTri[] {
-  if (kitSlot(input, e, c0, c1, base, z1, shell, depthM)) return [];
+  if (kitSlot(input, e, c0, c1, base, z1, shell, depthM, z0)) return [];
   const b = new Builder(e);
   // The cell-room tier (shopCellRooms.ts): plain glass in the walls chunk ('cellpane'), the room in the cellrooms chunk
   // ('cellroom'); without the near-room tier the room stands in place ('room').
@@ -1916,7 +1916,7 @@ function groundFloorTris(input: RetailFrontInput, gf: GroundFloorDraw, e: WallFr
         if (zr - o.z0 > 0.05) bb.panel(c0, c1, props?.inside ? INSIDE.riserOutM : 0.015, o.z0, zr, shadeHex(frame, 1.12));
         const room3d = !!input.gfRooms && look.content !== 'redGlow' && shop3dInteriorsOn(), from = bb.out.length;
         const kitShell = oneRoomOn() ? roomShell(segs, k => (segs[k][1] - segs[k][0]) >= 0.4, bay) : undefined;
-        if (room3d && kitSlot(input, bb.e, c0, c1, o.z0, glassTop, kitShell, input.roomDepthM?.(kitShell?.r0 ?? c0, kitShell?.r1 ?? c1))) { /* the shared kit's room (roomKit/slots.ts) */ }
+        if (room3d && kitSlot(input, bb.e, c0, c1, o.z0, glassTop, kitShell, input.roomDepthM?.(kitShell?.r0 ?? c0, kitShell?.r1 ?? c1), zr)) { /* the shared kit's room (roomKit/slots.ts) */ }
         else if (room3d && input.roomTier !== 'walls') {
           const shell = oneRoomOn() ? roomShell(segs, k => (segs[k][1] - segs[k][0]) >= 0.4, bay) : undefined;
           shopRoom3d(bb, input, c0, c1, o.z0, glassTop, i * 4 + bay, shell, roomDepthOf(input, shell?.r0 ?? c0, shell?.r1 ?? c1));

@@ -11,7 +11,7 @@ import { MODULES, type Trade } from './modules.js';
 import { decodePack, LIGHT_MAX, UNITS_PER_M, type Pack, type PackModule } from './pack.js';
 import type { KitRoom } from './slots.js';
 
-export const NEAR_M = 13, MID_M = 32, FAR_M = 140;
+export const NEAR_M = 9, MID_M = 22, FAR_M = 140;
 /** Rooms change level with this much slack, so a rider on the line does not flicker between two. */
 const SLACK_M = 1.5;
 const PALETTE_ROWS = 256;
@@ -228,8 +228,8 @@ export class RoomKitLayer {
       add(this.shell, p.row, mat(0, 0, 0, 0, room.W, room.D, room.H));
       for (const it of p.items) {
         const b = this.batch(it.id, p.level); if (!b) continue;
-        add(b, p.row, mat(it.x, it.y, it.z, it.yaw, it.sx, 1, it.sz));
-        if (it.shadow && p.level < 2) add(this.shadow, 0, mat(it.x, it.y + it.shadow[1], 0.004, 0, it.shadow[0] + 0.22, it.shadow[1] + 0.22, 1));
+        add(b, p.row, mat(it.x, it.y, it.z, it.yaw, it.sx, it.sy, it.sz));
+        if (it.shadow && p.level < 2) add(this.shadow, 0, mat(it.x, it.y + it.shadow[1], it.z + 0.004, 0, it.shadow[0] + 0.22, it.shadow[1] + 0.22, 1));
       }
       if (p.level < 2) for (const [x0, x1] of room.bays) add(this.glass, 0, mat((x0 + x1) / 2, room.D - 0.02, 0, 0, x1 - x0, 1, room.H));
     }
