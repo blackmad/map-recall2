@@ -10,7 +10,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { onFacing } from '../../src/canalRecall/ownGround/levels/slopePaving.ts';
 
 type Ring = [number, number][];
-interface Bank { id: string; g: Ring[]; t?: string }
+interface Bank { id: string; g: Ring[]; t?: string; /** From stage-steep-berms.ts, its tone looked at by eye. */ s?: 1 }
 const FILE = 'src/canalRecall/ownGround/bankFacings.json', CACHE = 'artifacts/own-ground/raw/bgt-slopes/tones.json', PX_M = 0.2, SHADE = 62, MIN_PX = 40, /** Round the bank: the service answers a picture under some 100 pixels wide with a blank. */ MARGIN_M = 15;
 const banks = JSON.parse(readFileSync(FILE, 'utf8')) as Bank[], tones: Record<string, [number, number, number, number]> = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, 'utf8')) : {};
 const keyOf = (b: Bank) => `${b.id}/${b.g[0][0]}`;
@@ -33,9 +33,9 @@ export function toneOf([r, g, b, n]: readonly number[]): string | undefined {
   const lum = (r + g + b) / 3;
   return g >= r + 2 && g - b >= 14 ? 'green' : lum >= 145 && r - b < 20 ? 'pale' : 'stone';
 }
-const todo = banks.filter(b => !tones[keyOf(b)]), jobs = Number(process.argv.find(a => a.startsWith('--jobs='))?.slice(7) ?? 6); let done = 0;
+const todo = banks.filter(b => !b.s && !tones[keyOf(b)]), jobs = Number(process.argv.find(a => a.startsWith('--jobs='))?.slice(7) ?? 6); let done = 0;
 await Promise.all(Array.from({ length: Math.min(6, jobs) }, async () => { for (let b; (b = todo.shift());) { tones[keyOf(b)] = await median(b); if (++done % 200 === 0) { writeFileSync(CACHE, JSON.stringify(tones)); console.log(done); } } }));
 writeFileSync(CACHE, JSON.stringify(tones));
 const count: Record<string, number> = {};
-for (const b of banks) { const t = toneOf(tones[keyOf(b)]); delete b.t; if (t) b.t = t; count[t ?? 'shade'] = (count[t ?? 'shade'] ?? 0) + 1; }
+for (const b of banks) { if (b.s) continue; const t = toneOf(tones[keyOf(b)]); delete b.t; if (t) b.t = t; count[t ?? 'shade'] = (count[t ?? 'shade'] ?? 0) + 1; }
 writeFileSync(FILE, `[\n${banks.map(b => JSON.stringify(b)).join(',\n')}\n]\n`); console.log(count);

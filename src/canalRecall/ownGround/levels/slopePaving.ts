@@ -65,12 +65,15 @@ export const BANKS_KEPT: readonly { at: Vec2; r: number; why: string }[] = [
 /** The paving a bank or a motorway's edge is drawn in; the carriageway and the cycle path stay. */
 export const FACED_LAYERS: readonly string[] = ['paving', 'square', 'gravel', 'parking'];
 /** What a marked bank draws in, by its tone on the air photo; a pale one is concrete and keeps its paving. Weathered stone is the muted grey: the brown pavers read as earth beside the pavement (blind review 2026-12-22). */
-const FACING: Readonly<Record<string, string>> = { stone: 'brick', green: BANK_LAYER };
+const FACING: Readonly<Record<string, string>> = { stone: 'brick', green: BANK_LAYER, bush: 'shrub' };
 
 /** A paved polygon the survey marks as lying on a slope, in scene metres; `tone` off the air photo (tone-bank-facings.ts), none in the shade of a deck. */
-export interface BankFacing { rings: [number, number][][]; box: [number, number, number, number]; tone?: string }
+export interface BankFacing { rings: [number, number][][]; box: [number, number, number, number]; tone?: string; /** Metres of bare land beyond its line that are its too: the unsurveyed strip between a planted verge and the bushes above it (stage-steep-berms.ts). */ pad?: number }
+/** 12 degrees, rise over run (stage-steep-berms.ts). */
+export const STEEP_BANK = 0.21;
+const nearRing = (r: readonly [number, number][], x: number, y: number, d: number): boolean => r.some((b, i) => { const a = r[i ? i - 1 : r.length - 1], dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(a[0] + t * dx - x, a[1] + t * dy - y) <= d; });
 const inRing = (r: readonly [number, number][], x: number, y: number): boolean => { let on = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) on = !on; return on; };
-export const facingAt = (list: readonly BankFacing[], x: number, y: number): BankFacing | undefined => list.find(f => x >= f.box[0] && x <= f.box[2] && y >= f.box[1] && y <= f.box[3] && f.rings.reduce((on, r) => on !== inRing(r, x, y), false));
+export const facingAt = (list: readonly BankFacing[], x: number, y: number): BankFacing | undefined => list.find(f => x >= f.box[0] && x <= f.box[2] && y >= f.box[1] && y <= f.box[3] && (f.rings.reduce((on, r) => on !== inRing(r, x, y), false)));
 export const onFacing = (list: readonly BankFacing[], x: number, y: number): boolean => !!facingAt(list, x, y);
 
 /** The mesh with only the points its faces use: a point left behind is still drawn memory, and a pin that counts points sees it. */
@@ -80,9 +83,9 @@ function used(m: MeshArrays): MeshArrays {
   return { ...m, positions, uvs, indices, ...(colors ? { colors } : {}) };
 }
 /** Move the faces `to` names a layer for out of the pale paving, in place; heights stay. Returns the square metres moved. */
-function repave(layers: Partial<Record<string, MeshArrays>>, to: (x: number, y: number, z: number) => string | undefined): number {
+function repave(layers: Partial<Record<string, MeshArrays>>, to: (x: number, y: number, z: number) => string | undefined, from: readonly string[] = FACED_LAYERS): number {
   let m2 = 0;
-  for (const name of FACED_LAYERS) {
+  for (const name of from) {
     const m = layers[name]; if (!m?.indices.length) continue;
     const p = m.positions, ix = m.indices, out: number[] = [], sent = new Map<string, Map<number, number>>();
     for (let t = 0; t < ix.length; t += 3) {
@@ -102,8 +105,12 @@ function repave(layers: Partial<Record<string, MeshArrays>>, to: (x: number, y: 
   return m2;
 }
 /** The banks the survey marks, in their own material instead of pale pavement. */
-export const faceBanks = (layers: Partial<Record<string, MeshArrays>>, list: readonly BankFacing[]): number =>
-  list.length ? repave(layers, (x, y) => { const f = facingAt(list, x, y); return f && FACING[f.tone ?? 'stone']; }) : 0;
+export function faceBanks(layers: Partial<Record<string, MeshArrays>>, list: readonly BankFacing[]): number {
+  if (!list.length) return 0;
+  const m2 = repave(layers, (x, y) => { const f = facingAt(list, x, y); return f && FACING[f.tone ?? 'stone']; }), planted = list.filter(f => f.pad);
+  // Between a planted verge and the bushes above it the survey can leave a strip to nobody: the bare land there reads as pavers too.
+  return planted.length ? m2 + repave(layers, (x, y) => { const f = facingAt(planted, x, y) ?? planted.find(q => x >= q.box[0] && x <= q.box[2] && y >= q.box[1] && y <= q.box[3] && nearRing(q.rings[0], x, y, q.pad!)); return f && FACING[f.tone ?? 'stone']; }, ['land']) : m2;
+}
 
 /** Paving within this of a motorway's centreline, plus half its lanes, is its shoulder or its median. */
 export const MOTOR_EDGE_M = 9, OTHER_WAY_M = 9, MOTOR_LANE_M = 3.5, ON_DECK_M = 2;

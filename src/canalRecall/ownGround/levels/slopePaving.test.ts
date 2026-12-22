@@ -57,6 +57,15 @@ test('faceBanks: a marked bank takes its photo material on its own planes; a pal
   assert.ok(Math.abs(area(pale.paving) - 800) < 1e-3);
 });
 
+test('faceBanks: a planted verge takes the bare land along its line with it, not the footpath beside it', () => {
+  const quad = (x: number, w: number) => [x, 0, 0, x + w, 0, 0, x + w, 4, 0, x, 4, 0], mesh = (...q: number[][]): MeshArrays => ({ positions: q.flat(), uvs: new Array(q.length * 8).fill(0), indices: q.flatMap((_, i) => [0, 1, 2, 0, 2, 3].map(v => v + i * 4)) });
+  const layers: Record<string, MeshArrays> = { paving: mesh(quad(0, 4), quad(4, 1)), land: mesh(quad(-1, 1), quad(-9, 2)) }, ring: [number, number][] = [[0, 0], [4, 0], [4, 4], [0, 4], [0, 0]];
+  assert.ok(Math.abs(faceBanks(layers, [{ rings: [ring], box: [-2.5, -2.5, 6.5, 6.5], tone: 'bush', pad: 2.5 }]) - 20) < 1e-6);
+  assert.equal(layers.paving.indices.length, 6);
+  assert.equal(layers.land.indices.length, 6);
+  assert.equal(layers.shrub.indices.length, 12);
+});
+
 test('motorEdges: paving beside a motorway is asphalt, a street near it keeps its pavement, on a deck the motorway alone counts', () => {
   const flat = () => 0, lift = (m: MeshArrays, z: number): MeshArrays => ({ ...m, positions: m.positions.map((v, i) => (i % 3 === 2 ? z : v)) });
   const motor = { tags: { highway: 'motorway', lanes: '2' }, points: [[0, -5], [40, -5]] as [number, number][] }, street = { tags: { highway: 'residential' }, points: [[0, -5], [0, 25]] as [number, number][] };
