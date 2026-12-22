@@ -309005,7 +309005,7 @@
    "slate": "#6d6b67",
    "copper": "#7a5145",
    "glass": "#647a84",
-   "red": "#8a4f42",
+   "red": "#64504a",
    "greyBrick": "#8e8f8e"
   },
   "attribution": {
@@ -309306,7 +309306,7 @@
   },
   "bagYear": 1867,
   "materialOverrides": {
-   "brick": "#7a5f51",
+   "brick": "#75665a",
    "stone": "#e2dccd",
    "sandstone": "#a8a294",
    "bronze": "#2f302f",
@@ -309750,7 +309750,7 @@
   },
   "bagYear": 1986,
   "materialOverrides": {
-   "brick": "#8d6b59",
+   "brick": "#7c6a5d",
    "stone": "#e2dccd",
    "sandstone": "#a8a294",
    "bronze": "#2f302f",
@@ -309878,6 +309878,353 @@
      [
       4.925558,
       52.3678776
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "sluisstraat-noord",
+  "name": "Mary van der Sluisstraat: flats of 2015, north",
+  "modelUrl": "./models/sluisstraat-noord.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012243732",
+   "NL.IMBAG.Pand.0363100012244665"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.96433871,
+    52.37553776
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 85.1,
+   "widthMetres": 59.2
+  },
+  "surveyed": {
+   "anchor": [
+    4.96433871,
+    52.37553776
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012243732 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 22.3,
+  "galleryView": {
+   "yawDeg": 300,
+   "pitchDeg": 12
+  },
+  "bagYear": 2015,
+  "materialOverrides": {
+   "brick": "#8a7f74",
+   "stone": "#c9cbc9",
+   "concrete": "#c2c0b9",
+   "greyBrick": "#5b5c5c",
+   "frame": "#dcdad3",
+   "slate": "#6d6b67",
+   "glass": "#647a84",
+   "bronze": "#4b4844",
+   "blue": "#a8bac2"
+  },
+  "attribution": {
+   "title": "Mary van der Sluisstraat: flats of 2015, north",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.9640493,
+       52.3754286
+      ],
+      [
+       4.9643117,
+       52.3753304
+      ],
+      [
+       4.9646147,
+       52.3756334
+      ],
+      [
+       4.9643792,
+       52.3757585
+      ],
+      [
+       4.9640493,
+       52.3754286
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.9641907,
+       52.37524
+      ],
+      [
+       4.964162,
+       52.3752485
+      ],
+      [
+       4.9642526,
+       52.3753525
+      ],
+      [
+       4.9640758,
+       52.3754187
+      ],
+      [
+       4.9639755,
+       52.3753039
+      ],
+      [
+       4.9639472,
+       52.3753123
+      ],
+      [
+       4.9637508,
+       52.3750648
+      ],
+      [
+       4.9639941,
+       52.3749924
+      ],
+      [
+       4.9640096,
+       52.375012
+      ],
+      [
+       4.9640174,
+       52.3750218
+      ],
+      [
+       4.9640312,
+       52.3750392
+      ],
+      [
+       4.9641013,
+       52.3751274
+      ],
+      [
+       4.9641055,
+       52.3751327
+      ],
+      [
+       4.9641302,
+       52.3751638
+      ],
+      [
+       4.9641907,
+       52.37524
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "sluisstraat-zuid",
+  "name": "Mary van der Sluisstraat: flats of 2016, south",
+  "modelUrl": "./models/sluisstraat-zuid.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012244666",
+   "NL.IMBAG.Pand.0363100012244667"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.96387216,
+    52.37486785
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 65.1,
+   "widthMetres": 37
+  },
+  "surveyed": {
+   "anchor": [
+    4.96387216,
+    52.37486785
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012244666 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 22.3,
+  "galleryView": {
+   "yawDeg": 300,
+   "pitchDeg": 12
+  },
+  "bagYear": 2016,
+  "materialOverrides": {
+   "brick": "#8a7f74",
+   "stone": "#c9cbc9",
+   "concrete": "#c2c0b9",
+   "greyBrick": "#5b5c5c",
+   "frame": "#dcdad3",
+   "slate": "#6d6b67",
+   "glass": "#647a84",
+   "bronze": "#4b4844",
+   "blue": "#a8bac2",
+   "sandstone": "#c0b7a5"
+  },
+  "attribution": {
+   "title": "Mary van der Sluisstraat: flats of 2016, south",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.9635685,
+       52.3747719
+      ],
+      [
+       4.9638285,
+       52.3747264
+      ],
+      [
+       4.9638499,
+       52.3747608
+      ],
+      [
+       4.9638551,
+       52.3747692
+      ],
+      [
+       4.9638562,
+       52.3747709
+      ],
+      [
+       4.9639082,
+       52.3748544
+      ],
+      [
+       4.9639107,
+       52.3748584
+      ],
+      [
+       4.9639161,
+       52.3748671
+      ],
+      [
+       4.9639362,
+       52.3748995
+      ],
+      [
+       4.9639788,
+       52.3749679
+      ],
+      [
+       4.9639852,
+       52.3749782
+      ],
+      [
+       4.9639941,
+       52.3749924
+      ],
+      [
+       4.9637508,
+       52.3750648
+      ],
+      [
+       4.9635685,
+       52.3747719
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.963455,
+       52.3745279
+      ],
+      [
+       4.96373,
+       52.3744798
+      ],
+      [
+       4.9637453,
+       52.3745129
+      ],
+      [
+       4.9637573,
+       52.3745386
+      ],
+      [
+       4.9637432,
+       52.374541
+      ],
+      [
+       4.9637827,
+       52.3746261
+      ],
+      [
+       4.9637966,
+       52.3746236
+      ],
+      [
+       4.9638084,
+       52.3746492
+      ],
+      [
+       4.9638215,
+       52.3746777
+      ],
+      [
+       4.9638077,
+       52.3746801
+      ],
+      [
+       4.9638285,
+       52.3747264
+      ],
+      [
+       4.9635685,
+       52.3747719
+      ],
+      [
+       4.963551,
+       52.3747748
+      ],
+      [
+       4.9635477,
+       52.3747672
+      ],
+      [
+       4.9635672,
+       52.3747639
+      ],
+      [
+       4.9635493,
+       52.3747254
+      ],
+      [
+       4.9635299,
+       52.3747287
+      ],
+      [
+       4.9635264,
+       52.3747213
+      ],
+      [
+       4.9635434,
+       52.3747184
+      ],
+      [
+       4.9634568,
+       52.3745319
+      ],
+      [
+       4.963455,
+       52.3745279
+      ]
      ]
     ]
    ]

@@ -12692,12 +12692,12 @@
   }
  },
  "oostenburgergracht-1984": {
-  "sourceHash": "46596293e60a20d5",
+  "sourceHash": "c32d0d4b943c2f61",
   "buildVersion": 2,
-  "bytes": 64576,
+  "bytes": 64580,
   "triangles": 3796,
   "lod2": {
-   "sourceHash": "46596293e60a20d5",
+   "sourceHash": "c32d0d4b943c2f61",
    "buildVersion": 6,
    "bytes": 14216,
    "triangles": 599,
@@ -12705,12 +12705,12 @@
   }
  },
  "oostenburgergracht-werkspoor": {
-  "sourceHash": "6c4b444cfbfb2844",
+  "sourceHash": "54f791f971af401f",
   "buildVersion": 2,
   "bytes": 74208,
   "triangles": 4393,
   "lod2": {
-   "sourceHash": "6c4b444cfbfb2844",
+   "sourceHash": "54f791f971af401f",
    "buildVersion": 6,
    "bytes": 15028,
    "triangles": 600,
@@ -12718,15 +12718,41 @@
   }
  },
  "oostenburgergracht-1986": {
-  "sourceHash": "5c059bb1c345f99a",
+  "sourceHash": "f7cbf08420ca2d26",
   "buildVersion": 2,
   "bytes": 35816,
   "triangles": 1691,
   "lod2": {
-   "sourceHash": "5c059bb1c345f99a",
+   "sourceHash": "f7cbf08420ca2d26",
    "buildVersion": 6,
    "bytes": 16912,
    "triangles": 748
+  }
+ },
+ "sluisstraat-noord": {
+  "sourceHash": "2be799fd120612e7",
+  "buildVersion": 2,
+  "bytes": 101284,
+  "triangles": 6839,
+  "lod2": {
+   "sourceHash": "2be799fd120612e7",
+   "buildVersion": 6,
+   "bytes": 10308,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "sluisstraat-zuid": {
+  "sourceHash": "a98cea4919807f79",
+  "buildVersion": 2,
+  "bytes": 71864,
+  "triangles": 4515,
+  "lod2": {
+   "sourceHash": "a98cea4919807f79",
+   "buildVersion": 6,
+   "bytes": 11616,
+   "triangles": 497,
+   "cap": 500
   }
  }
 }

@@ -105,6 +105,8 @@ import {buildOostenburgergrachtWest} from './oostenburgergracht-builder';
 import {buildOostenburgergracht1984} from './oostenburgergracht-builder';
 import {buildOostenburgergrachtWerkspoor} from './oostenburgergracht-builder';
 import {buildOostenburgergracht1986} from './oostenburgergracht-builder';
+import {buildSluisstraatNoord} from './sluisstraat-builder';
+import {buildSluisstraatZuid} from './sluisstraat-builder';
 import {buildZeeburgerdijkToren} from './zeeburgerdijk-toren-builder';
 import {buildZeeburgerdijkRijen} from './zeeburgerdijk-rijen-builder';
 import {buildZeeburgerdijk59109} from './zeeburgerdijk-59-109-builder';
@@ -1998,6 +2000,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='oostenburgergracht-1984')buildOostenburgergracht1984(helpers);
     else if(id==='oostenburgergracht-werkspoor')buildOostenburgergrachtWerkspoor(helpers);
     else if(id==='oostenburgergracht-1986')buildOostenburgergracht1986(helpers);
+    else if(id==='sluisstraat-noord')buildSluisstraatNoord(helpers);
+    else if(id==='sluisstraat-zuid')buildSluisstraatZuid(helpers);
     else if(id==='zeeburgerdijk-toren')buildZeeburgerdijkToren(helpers);
     else if(id==='zeeburgerdijk-59-109')buildZeeburgerdijk59109(w,d,helpers);
     else if(id==='prins-hendrikkade-96-107')buildPrinsHendrikkade96107(w,d,helpers);

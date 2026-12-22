@@ -9432,23 +9432,63 @@
       "dateSource": "asset-update"
     },
     "oostenburgergracht-1984": {
-      "updatedAt": "2026-12-22T20:01:22.018Z",
-      "version": "46596293e60a20d5",
+      "updatedAt": "2026-12-22T20:19:26.310Z",
+      "version": "c32d0d4b943c2f61",
+      "dateSource": "asset-update"
+    },
+    "oostenburgergracht-1984.lod1": {
+      "updatedAt": "2026-12-22T20:14:48.062Z",
+      "version": "f08ecbe763ab900d",
+      "dateSource": "asset-update"
+    },
+    "oostenburgergracht-1984.lod2": {
+      "updatedAt": "2026-12-22T20:14:49.390Z",
+      "version": "b15caabe8f6b90a5",
       "dateSource": "asset-update"
     },
     "oostenburgergracht-1986": {
-      "updatedAt": "2026-12-22T20:00:29.110Z",
-      "version": "5c059bb1c345f99a",
+      "updatedAt": "2026-12-22T20:13:59.754Z",
+      "version": "f7cbf08420ca2d26",
+      "dateSource": "asset-update"
+    },
+    "oostenburgergracht-1986.lod1": {
+      "updatedAt": "2026-12-22T20:14:48.270Z",
+      "version": "531ed39a5070f10e",
+      "dateSource": "asset-update"
+    },
+    "oostenburgergracht-1986.lod2": {
+      "updatedAt": "2026-12-22T20:14:50.682Z",
+      "version": "b72346fe786319f5",
       "dateSource": "asset-update"
     },
     "oostenburgergracht-werkspoor": {
-      "updatedAt": "2026-12-22T20:06:25.886Z",
-      "version": "6c4b444cfbfb2844",
+      "updatedAt": "2026-12-22T20:14:07.838Z",
+      "version": "54f791f971af401f",
+      "dateSource": "asset-update"
+    },
+    "oostenburgergracht-werkspoor.lod1": {
+      "updatedAt": "2026-12-22T20:14:48.182Z",
+      "version": "fe47ba567c01ab1f",
+      "dateSource": "asset-update"
+    },
+    "oostenburgergracht-werkspoor.lod2": {
+      "updatedAt": "2026-12-22T20:14:50.294Z",
+      "version": "9c84ddf43fdd407b",
       "dateSource": "asset-update"
     },
     "oostenburgergracht-west": {
       "updatedAt": "2026-12-22T20:00:10.242Z",
       "version": "da3da750608bf087",
+      "dateSource": "asset-update"
+    },
+    "oostenburgergracht-west.lod1": {
+      "updatedAt": "2026-12-22T20:06:40.670Z",
+      "version": "00d9aa5f5eab487b",
+      "dateSource": "asset-update"
+    },
+    "oostenburgergracht-west.lod2": {
+      "updatedAt": "2026-12-22T20:06:42.486Z",
+      "version": "7a1d8a140912ae51",
       "dateSource": "asset-update"
     },
     "oostenburgermiddenstraat-228": {
@@ -11504,6 +11544,36 @@
     "sloterparkbad.lod2": {
       "updatedAt": "2026-12-13T22:09:29.634Z",
       "version": "bbd9be9935e9733b",
+      "dateSource": "asset-update"
+    },
+    "sluisstraat-noord": {
+      "updatedAt": "2026-12-22T20:12:21.618Z",
+      "version": "2be799fd120612e7",
+      "dateSource": "asset-update"
+    },
+    "sluisstraat-noord.lod1": {
+      "updatedAt": "2026-12-22T20:14:48.378Z",
+      "version": "e16671eccd916297",
+      "dateSource": "asset-update"
+    },
+    "sluisstraat-noord.lod2": {
+      "updatedAt": "2026-12-22T20:14:51.234Z",
+      "version": "0f1ded2fb363a37d",
+      "dateSource": "asset-update"
+    },
+    "sluisstraat-zuid": {
+      "updatedAt": "2026-12-22T20:12:32.046Z",
+      "version": "a98cea4919807f79",
+      "dateSource": "asset-update"
+    },
+    "sluisstraat-zuid.lod1": {
+      "updatedAt": "2026-12-22T20:14:48.478Z",
+      "version": "ec5d2fd36b6d9b44",
+      "dateSource": "asset-update"
+    },
+    "sluisstraat-zuid.lod2": {
+      "updatedAt": "2026-12-22T20:14:51.690Z",
+      "version": "2e898c57532ee4e4",
       "dateSource": "asset-update"
     },
     "sluyswacht": {
@@ -14132,13 +14202,13 @@
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-106205.lod1": {
-      "updatedAt": "2026-12-22T19:48:31.086Z",
-      "version": "ad41a2d01e339e2b",
+      "updatedAt": "2026-12-22T20:06:40.554Z",
+      "version": "5d8d7b65a1bc09f9",
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-106205.lod2": {
-      "updatedAt": "2026-12-22T19:48:34.010Z",
-      "version": "262b463f89b3e78a",
+      "updatedAt": "2026-12-22T20:06:41.630Z",
+      "version": "0dd7cefe1e40c85a",
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-1889": {
@@ -14167,8 +14237,8 @@
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-1914-midden.lod2": {
-      "updatedAt": "2026-12-22T19:16:55.870Z",
-      "version": "2a520a36f1c3589a",
+      "updatedAt": "2026-12-22T20:08:08.394Z",
+      "version": "ba9c402a55b1da2f",
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-1914-oost": {
@@ -14182,8 +14252,8 @@
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-1914-oost.lod2": {
-      "updatedAt": "2026-12-22T19:16:56.402Z",
-      "version": "7da57a5373b066e3",
+      "updatedAt": "2026-12-22T20:08:08.754Z",
+      "version": "c9132befad2a6bd1",
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-1914-west": {
@@ -14197,8 +14267,8 @@
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-1914-west.lod2": {
-      "updatedAt": "2026-12-22T19:16:54.402Z",
-      "version": "35f24a765c44a339",
+      "updatedAt": "2026-12-22T20:08:08.034Z",
+      "version": "3604779a400feb7d",
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-1926": {
@@ -14212,8 +14282,8 @@
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-1926.lod2": {
-      "updatedAt": "2026-12-22T19:48:32.294Z",
-      "version": "728448b9f3f2be62",
+      "updatedAt": "2026-12-22T20:08:09.146Z",
+      "version": "8a57289df572b8ae",
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-1977-oost": {
@@ -14227,8 +14297,8 @@
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-1977-oost.lod2": {
-      "updatedAt": "2026-12-22T19:48:33.750Z",
-      "version": "205159b4428ac19c",
+      "updatedAt": "2026-12-22T20:08:09.814Z",
+      "version": "6919321f12b6fd16",
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-1977-west": {
@@ -14242,8 +14312,8 @@
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-1977-west.lod2": {
-      "updatedAt": "2026-12-22T19:48:33.178Z",
-      "version": "a29e4f53a28d6e71",
+      "updatedAt": "2026-12-22T20:08:09.522Z",
+      "version": "c92fe363a00e48ca",
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-19a": {
@@ -14272,8 +14342,8 @@
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-2000.lod2": {
-      "updatedAt": "2026-12-22T19:48:34.678Z",
-      "version": "77d64403f064a572",
+      "updatedAt": "2026-12-22T20:08:10.078Z",
+      "version": "d677639093cf848b",
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-59-109": {

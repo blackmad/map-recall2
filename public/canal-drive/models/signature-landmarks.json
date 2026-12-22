@@ -354864,7 +354864,7 @@
         "slate": "#6d6b67",
         "copper": "#7a5145",
         "glass": "#647a84",
-        "red": "#8a4f42",
+        "red": "#64504a",
         "greyBrick": "#8e8f8e"
       },
       "attribution": {
@@ -355158,16 +355158,16 @@
         "depthCoverage": 0.648682960539263
       },
       "triangles": 9728,
-      "bytes": 144680,
+      "bytes": 144684,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "46596293e60a20d5",
+        "sourceHash": "c32d0d4b943c2f61",
         "buildVersion": 2,
-        "bytes": 64576,
+        "bytes": 64580,
         "triangles": 3796
       },
       "lod2": {
-        "sourceHash": "46596293e60a20d5",
+        "sourceHash": "c32d0d4b943c2f61",
         "buildVersion": 6,
         "bytes": 14216,
         "triangles": 599,
@@ -355652,13 +355652,13 @@
       "bytes": 188428,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "6c4b444cfbfb2844",
+        "sourceHash": "54f791f971af401f",
         "buildVersion": 2,
         "bytes": 74208,
         "triangles": 4393
       },
       "lod2": {
-        "sourceHash": "6c4b444cfbfb2844",
+        "sourceHash": "54f791f971af401f",
         "buildVersion": 6,
         "bytes": 15028,
         "triangles": 600,
@@ -355864,16 +355864,453 @@
       "bytes": 56328,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "5c059bb1c345f99a",
+        "sourceHash": "f7cbf08420ca2d26",
         "buildVersion": 2,
         "bytes": 35816,
         "triangles": 1691
       },
       "lod2": {
-        "sourceHash": "5c059bb1c345f99a",
+        "sourceHash": "f7cbf08420ca2d26",
         "buildVersion": 6,
         "bytes": 16912,
         "triangles": 748
+      }
+    },
+    "sluisstraat-noord": {
+      "id": "sluisstraat-noord",
+      "name": "Mary van der Sluisstraat: flats of 2015, north",
+      "modelUrl": "./models/sluisstraat-noord.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012243732",
+        "NL.IMBAG.Pand.0363100012244665"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.96433871,
+          52.37553776
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 85.1,
+        "widthMetres": 59.2
+      },
+      "surveyed": {
+        "anchor": [
+          4.96433871,
+          52.37553776
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012243732 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 22.3,
+      "galleryView": {
+        "yawDeg": 300,
+        "pitchDeg": 12
+      },
+      "bagYear": 2015,
+      "materialOverrides": {
+        "brick": "#8a7f74",
+        "stone": "#c9cbc9",
+        "concrete": "#c2c0b9",
+        "greyBrick": "#5b5c5c",
+        "frame": "#dcdad3",
+        "slate": "#6d6b67",
+        "glass": "#647a84",
+        "bronze": "#4b4844",
+        "blue": "#a8bac2"
+      },
+      "attribution": {
+        "title": "Mary van der Sluisstraat: flats of 2015, north",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.9640493,
+                52.3754286
+              ],
+              [
+                4.9643117,
+                52.3753304
+              ],
+              [
+                4.9646147,
+                52.3756334
+              ],
+              [
+                4.9643792,
+                52.3757585
+              ],
+              [
+                4.9640493,
+                52.3754286
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.9641907,
+                52.37524
+              ],
+              [
+                4.964162,
+                52.3752485
+              ],
+              [
+                4.9642526,
+                52.3753525
+              ],
+              [
+                4.9640758,
+                52.3754187
+              ],
+              [
+                4.9639755,
+                52.3753039
+              ],
+              [
+                4.9639472,
+                52.3753123
+              ],
+              [
+                4.9637508,
+                52.3750648
+              ],
+              [
+                4.9639941,
+                52.3749924
+              ],
+              [
+                4.9640096,
+                52.375012
+              ],
+              [
+                4.9640174,
+                52.3750218
+              ],
+              [
+                4.9640312,
+                52.3750392
+              ],
+              [
+                4.9641013,
+                52.3751274
+              ],
+              [
+                4.9641055,
+                52.3751327
+              ],
+              [
+                4.9641302,
+                52.3751638
+              ],
+              [
+                4.9641907,
+                52.37524
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -41.93936538696289,
+          -2.1457672971791908e-8,
+          -24.652708053588867
+        ],
+        "max": [
+          18.83775520324707,
+          22.299999237060547,
+          60.503761291503906
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.96433871,
+          52.37553776
+        ],
+        "altitudeMetres": -2.1457672971791908e-8,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 85.15646934509277,
+        "heightMetres": 22.29999925851822,
+        "depthMetres": 60.77712059020996,
+        "depthCoverage": 1.0266405505103033
+      },
+      "triangles": 17280,
+      "bytes": 231548,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "2be799fd120612e7",
+        "buildVersion": 2,
+        "bytes": 101284,
+        "triangles": 6839
+      },
+      "lod2": {
+        "sourceHash": "2be799fd120612e7",
+        "buildVersion": 6,
+        "bytes": 10308,
+        "triangles": 500,
+        "cap": 500
+      }
+    },
+    "sluisstraat-zuid": {
+      "id": "sluisstraat-zuid",
+      "name": "Mary van der Sluisstraat: flats of 2016, south",
+      "modelUrl": "./models/sluisstraat-zuid.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012244666",
+        "NL.IMBAG.Pand.0363100012244667"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.96387216,
+          52.37486785
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 65.1,
+        "widthMetres": 37
+      },
+      "surveyed": {
+        "anchor": [
+          4.96387216,
+          52.37486785
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012244666 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 22.3,
+      "galleryView": {
+        "yawDeg": 300,
+        "pitchDeg": 12
+      },
+      "bagYear": 2016,
+      "materialOverrides": {
+        "brick": "#8a7f74",
+        "stone": "#c9cbc9",
+        "concrete": "#c2c0b9",
+        "greyBrick": "#5b5c5c",
+        "frame": "#dcdad3",
+        "slate": "#6d6b67",
+        "glass": "#647a84",
+        "bronze": "#4b4844",
+        "blue": "#a8bac2",
+        "sandstone": "#c0b7a5"
+      },
+      "attribution": {
+        "title": "Mary van der Sluisstraat: flats of 2016, south",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.9635685,
+                52.3747719
+              ],
+              [
+                4.9638285,
+                52.3747264
+              ],
+              [
+                4.9638499,
+                52.3747608
+              ],
+              [
+                4.9638551,
+                52.3747692
+              ],
+              [
+                4.9638562,
+                52.3747709
+              ],
+              [
+                4.9639082,
+                52.3748544
+              ],
+              [
+                4.9639107,
+                52.3748584
+              ],
+              [
+                4.9639161,
+                52.3748671
+              ],
+              [
+                4.9639362,
+                52.3748995
+              ],
+              [
+                4.9639788,
+                52.3749679
+              ],
+              [
+                4.9639852,
+                52.3749782
+              ],
+              [
+                4.9639941,
+                52.3749924
+              ],
+              [
+                4.9637508,
+                52.3750648
+              ],
+              [
+                4.9635685,
+                52.3747719
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.963455,
+                52.3745279
+              ],
+              [
+                4.96373,
+                52.3744798
+              ],
+              [
+                4.9637453,
+                52.3745129
+              ],
+              [
+                4.9637573,
+                52.3745386
+              ],
+              [
+                4.9637432,
+                52.374541
+              ],
+              [
+                4.9637827,
+                52.3746261
+              ],
+              [
+                4.9637966,
+                52.3746236
+              ],
+              [
+                4.9638084,
+                52.3746492
+              ],
+              [
+                4.9638215,
+                52.3746777
+              ],
+              [
+                4.9638077,
+                52.3746801
+              ],
+              [
+                4.9638285,
+                52.3747264
+              ],
+              [
+                4.9635685,
+                52.3747719
+              ],
+              [
+                4.963551,
+                52.3747748
+              ],
+              [
+                4.9635477,
+                52.3747672
+              ],
+              [
+                4.9635672,
+                52.3747639
+              ],
+              [
+                4.9635493,
+                52.3747254
+              ],
+              [
+                4.9635299,
+                52.3747287
+              ],
+              [
+                4.9635264,
+                52.3747213
+              ],
+              [
+                4.9635434,
+                52.3747184
+              ],
+              [
+                4.9634568,
+                52.3745319
+              ],
+              [
+                4.963455,
+                52.3745279
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -29.453378677368164,
+          -2.1457672971791908e-8,
+          -22.425800323486328
+        ],
+        "max": [
+          8.908958435058594,
+          22.299999237060547,
+          42.90294647216797
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.96387216,
+          52.37486785
+        ],
+        "altitudeMetres": -2.1457672971791908e-8,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 65.3287467956543,
+        "heightMetres": 22.29999925851822,
+        "depthMetres": 38.36233711242676,
+        "depthCoverage": 1.0368199219574799
+      },
+      "triangles": 11324,
+      "bytes": 159440,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "a98cea4919807f79",
+        "buildVersion": 2,
+        "bytes": 71864,
+        "triangles": 4515
+      },
+      "lod2": {
+        "sourceHash": "a98cea4919807f79",
+        "buildVersion": 6,
+        "bytes": 11616,
+        "triangles": 497,
+        "cap": 500
       }
     }
   }

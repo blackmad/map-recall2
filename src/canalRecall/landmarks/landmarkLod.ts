@@ -155,7 +155,7 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'zeeburgerdijk-rijen-west': 500, 'zeeburgerdijk-rijen-oost': 500, 'zeeburgerdijk-glasblok-oost': 600, 'zeeburgerdijk-glasblok-west': 600,
   'zeeburgerdijk-werkplaatsen': 500, 'zeeburgerdijk-toren': 600, 'zeeburgerdijk-hoekblok': 500, 'flevoparkweg-hout': 500, 'sporthal-zeeburg': 500,
   'zeeburgerdijk-1914-west': 600, 'zeeburgerdijk-1914-midden': 600, 'zeeburgerdijk-1914-oost': 600, 'zeeburgerdijk-1926': 600, 'zeeburgerdijk-1977-west': 500,
-  'zeeburgerdijk-1977-oost': 500, 'zeeburgerdijk-2000': 500, 'oostenburgergracht-1984': 600, 'oostenburgergracht-werkspoor': 600,
+  'zeeburgerdijk-1977-oost': 500, 'zeeburgerdijk-2000': 500, 'oostenburgergracht-1984': 600, 'oostenburgergracht-werkspoor': 600, 'sluisstraat-noord': 500, 'sluisstraat-zuid': 500,
   // Peters' Amstelveenseweg complex (2026-12-07): two of its three pieces have under 6 pands, ~28 KB each at 1,500
   'peters-amstelveenseweg': 600, 'peters-eosstraat': 600,
   // Stuyt's Jozef Israëlskade blocks (2026-12-07): 140 m fronts of one height, 26 KB each at 1,500 triangles

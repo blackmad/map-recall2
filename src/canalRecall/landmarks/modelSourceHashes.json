@@ -1,5 +1,5 @@
 {
-  "toolchain": "f684fecf5f9a54ec020e1e4df7b1d992ee6744b2bc4c701c5617660b2bff425c",
+  "toolchain": "cb60a30c8076f5732d4bad6c7f12e405bc7b608a9b0f3bbcaf416780231c0775",
   "models": {
     "abn-amro-hoofdkantoor": "7c4d295be5942aea3f67bb7e27173678ee012e79581cd7a1435885812e58482d",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -657,9 +657,9 @@
     "onze-lieve-vrouwekerk": "494c08d6d492c29d28f2a9f1d0cc0aad7e7e5c3fc708062065c487871a2e5256",
     "oost-indisch-huis": "92afd8080c10f25c499df9dc42226a2a8ae18de4c4fc8169381c05ae0da843f0",
     "oostenburgergracht-15": "bd812891fd1454d2bba14f3ffad0ee774b0820ff6706c99a3d927ae3933f58a3",
-    "oostenburgergracht-1984": "a80ea2b3763b505cb633aaec3ffd0ca2d0365c962316e30fd71ad8fcbf532fe8",
-    "oostenburgergracht-1986": "3d64ea118ee0fa0419933ea567d5d5518a92fa87437991618d676dc5f80b0eb7",
-    "oostenburgergracht-werkspoor": "30aadad96f97a99d5af4dde576f31baa71d0a2ed3599e273d80054c31600ed41",
+    "oostenburgergracht-1984": "2980eda0e9cd4256e4e76642c5edfa773f8b4a014d5dfa4badf3e53ff63e3c4a",
+    "oostenburgergracht-1986": "37139c46d7abc43b9b3a0b717d872b2829755c4cc2c412461d9c78715a7586e5",
+    "oostenburgergracht-werkspoor": "6e245d18b1b320e1ffaaeeb1bb19c87f50d49abb59e7ffb6226e59cfdc6c9b08",
     "oostenburgergracht-west": "27d9e3a5fffd6dc6a033e1eaa1501b112378ed9a077b98d7bc08929c12709ba1",
     "oostenburgermiddenstraat-228": "6ee0a2386abadbcc3213bbca7e5d34ffb6e45141ee41583235ca683a9d953620",
     "oosterdokseiland-wonen": "d1211b127c199722eb5e4fad48b122e6026a4f4936aadfd10dffbca46897d3fa",
@@ -802,6 +802,8 @@
     "slavernijmonument": "5d98c7efce8893e6bbd7fd5d562e0dd98203762994cafaaf0f9ec4a19bcb1652",
     "sloterdijk-station": "5a8089238a4b441e55ec7cb229a992f86663552027da35720dea78664056433c",
     "sloterparkbad": "ec7f62791197f5ce0eae6b233e2371821bdcb5fa29a216f2d33e86a70269f064",
+    "sluisstraat-noord": "5a1ef18d169043b4b631504874ed3f0506c3d04ef22fef00f88a6cc2131cf7e3",
+    "sluisstraat-zuid": "92a366bcfa0f2127841af023fc4ba4e76b7aee45792b11dcc6a5abf4c26bf8a4",
     "sluyswacht": "1a49b9ba157dff87e94bfaa40bdcec041de6d65f3f705aa0aaf947211b318ea9",
     "snackbar-constantijn": "9dc1b247fe50bd4c5c11ce85f37888be7aae6776d33252cfdac083f840a52f6e",
     "social-history": "a0680f526e8e5e570e70398870443231e2486d7506e09901423f60953a955716",

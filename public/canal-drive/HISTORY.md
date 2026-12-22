@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Mary van der Sluisstraat: the four flats of 2015 and 2016 (2026-12-22)
+
+Count 18,828 → 18,832. `sluisstraat-noord` (balconies in a chequer, the steel gallery over the passage) and `sluisstraat-zuid` (patterned glass balconies, deep
+loggias), both in `sluisstraat-builder.ts`, 17,300 and 11,300 triangles.
+
+- **Reading balconies off a flat photo:** a balcony 2 m proud reads a quarter too large and too high from 10 m. Divide its height over the camera by d / (d - 2) before
+  giving it a floor. The windows behind keep their own grid.
+- **Guessed:** the courtyard sides. The terrace with its steps stands outside the buildings' outline, so it is only a pale foot here.
+
 ## Oostenburgergracht: the whole north side (2026-12-22)
 
 Sixteen more buildings, 230 m of canal front. Count 18,812 → 18,828.
