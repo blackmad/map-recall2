@@ -120,6 +120,18 @@ export function bayFronts(bays: readonly RetailBay[], front: BayFrontIn | undefi
     const best = signOf.get(p.key);
     if (!best || d < best.d) signOf.set(p.key, { k, j, d });
   });
+  // Bays with a sign of their own (`signs.main.each`) letter it, but the shop still has one door on each street it stands
+  // on: the piece nearest its point there. Every such bay had its own door, so a store read as a row of separate shops
+  // (David 2026-12-22 on De Opgang's MediaMarkt: "the bays don't look continuous").
+  const doorOf = new Map<string, Array<{ k: number; j: number; d: number; nx: number; ny: number }>>();
+  if (front) for (const { bay, k, pieces } of plan) pieces.forEach((p, j) => {
+    const sign = signOf.get(p.key), signs = !tenants ? signBay === bay : sign?.k === k && sign.j === j;
+    if (p.key === 'vacant' || p.key === 'legacy' || bay.door === false || !(signs || bay.signs?.main?.each)) return;
+    const e = piece(bay, p.s0, p.s1, origin), m = pointOnBay(bay, (p.s0 + p.s1) / 2), d = Math.hypot(m[0] - front.at[0], (m[1] - front.at[1]) * 1.6);
+    const walls = doorOf.get(p.key) ?? doorOf.set(p.key, []).get(p.key)!, same = walls.find(w => w.nx * e.nx + w.ny * e.ny > 0.87);
+    if (!same) walls.push({ k, j, d, nx: e.nx, ny: e.ny });
+    else if (d < same.d) Object.assign(same, { k, j, d });
+  });
   for (const { bay, k, pieces } of plan) {
     // A raised bay: drawn from the pavement (y0 0, the storey to the lintel) on its sill.
     const raised = bay.y0 >= RAISED_BAY_SILL_M, y0 = raised ? 0 : bay.y0, sill = raised ? { sillM: bay.y0 } : {};
@@ -141,6 +153,8 @@ export function bayFronts(bays: readonly RetailBay[], front: BayFrontIn | undefi
           : { ...strip(front), at: mid(p.s0, p.s1), ...(front.paint || front.chain ? {} : paint) };
         silent = quiet;
         f = quiet ? { ...base, ...quietFront(base, bayTenantsOn(), k) } : base;
+        const doorless = bay.door === false || !!bay.signs?.main?.each && p.key !== 'legacy' && !doorOf.get(p.key)?.some(w => w.k === k && w.j === j);
+        if (doorless) f = { ...f, noDoor: true };
         if (bayTenantsOn()) f = { ...f, bayAt: k };
       }
       out.push({ edge: piece(bay, p.s0, p.s1, origin), front: { ...f, meet: 'both', minSpanM: BAY_MIN_SPAN_M, ...sill, ...signs(silent), ...(bay.clearM !== undefined ? { bayClearM: bay.clearM } : {}) }, y0, groundM, pandBay: k });

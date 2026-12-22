@@ -44,6 +44,8 @@ export interface RetailBay {
   /** The bay stands this far behind the pand's outline (an arcade). Units, which lie on the outline, reach it from there,
    *  and a bay only one unit reaches is that unit's shop. */
   setbackM?: number;
+  /** `false`: the photos show glass here and no way in, so the live front draws none. Absent: the front decides. */
+  door?: false;
 }
 
 /**

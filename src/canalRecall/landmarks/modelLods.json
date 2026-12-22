@@ -12232,15 +12232,15 @@
   }
  },
  "de-opgang": {
-  "sourceHash": "e6fcee2b5fecd6b2",
+  "sourceHash": "dd1c874493235865",
   "buildVersion": 3,
-  "bytes": 203640,
-  "triangles": 15151,
+  "bytes": 202528,
+  "triangles": 15055,
   "far": true,
   "lod2": {
-   "sourceHash": "e6fcee2b5fecd6b2",
+   "sourceHash": "dd1c874493235865",
    "buildVersion": 6,
-   "bytes": 32312,
+   "bytes": 32480,
    "triangles": 1500
   }
  }

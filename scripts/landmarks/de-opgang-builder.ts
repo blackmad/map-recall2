@@ -32,6 +32,8 @@ const SHOPS: {block: number; u: [number, number]}[] = [
   {block: 1, u: [17.15, 23.4]}, {block: 2, u: [26.45, 33.9]}, {block: 4, u: [46.25, 52.1]}, {block: 5, u: [58.95, 63.1]},
   {block: 6, u: [66.2, 73.6]}, {block: 7, u: [76.7, 82.95]}, {block: 8, u: [86.0, 93.45]},
 ];
+/** Recesses whose glass belongs to the store beside them (MediaMarkt runs from block 5 to the Decathlon in block 8), and the blocks without a door in their glass. */
+const STORE_RECESSES = [5, 6, 7], DOORLESS = [5, 6, 7, 8];
 const SHOP_Y: [number, number] = [0.15, 3.35], FASCIA: [number, number] = [3.4, 4.35];
 /** White casements along a 7.4 m ribbon; every other storey sits 0.6 m further along (w04). */
 const SASH = 0.75, SASHES = [[0.62, 2.58, 4.7, 6.6], [0.04, 1.98, 4.1, 6.04]];
@@ -60,12 +62,14 @@ function ribbons(b: BuildingTools, F: Face, y0: number, t0 = 0, t1 = F.len) {
   }
 }
 
-/** A recess between two blocks: white boarding under the first floor, three balconies with glass rails, open above. */
-function recess(b: BuildingTools, a: number, c: number, foot: number, y0: number) {
+/** A recess between two blocks: white boarding under the first floor, three balconies with glass rails, open above. Under the boarding
+ *  the glass of the flats' way in or, with `shop`, one more window of the store on both sides of it (panoramas of 10 September 2024). */
+function recess(b: BuildingTools, a: number, c: number, foot: number, y0: number, shop = false) {
   const w = c - a, S = fr([a, 0], [c, 0]);
   const front = face(sub(S, 0, w, -foot), y0, BALCONY_FLOOR, 'stone');
   for (let y = Math.max(3.55, y0 + 0.2); y < BALCONY_FLOOR - 0.1; y += 0.3) ledgeStrip(b, front.f, w / 2, y, w, 0.04, 0.05, 'concrete');
-  if (y0 === 0) for (const t of [w * 0.29, w * 0.71]) { opening(b, front, t, 0.05, w * 0.4, 2.42, {depth: 0.15, frame: 'concrete'}); opening(b, front, t, 2.53, w * 0.4, 0.82, {depth: 0.15, frame: 'concrete'}); }
+  if (shop) faceRetailBay(b, front, 0.08, w - 0.08, SHOP_Y, {front: 'street', setbackM: foot, paint: '#e9e7df', door: false, signs: {main: {y0: 3.47, y1: 4.28, outM: 0.07, mount: 'board'}}});
+  else if (y0 === 0) for (const t of [w * 0.29, w * 0.71]) { opening(b, front, t, 0.05, w * 0.4, 2.42, {depth: 0.15, frame: 'concrete'}); opening(b, front, t, 2.53, w * 0.4, 0.82, {depth: 0.15, frame: 'concrete'}); }
   capUp(b, [[a, foot], [c, foot], [c, RECESS_V], [a, RECESS_V]], BALCONY_FLOOR, 'slate');
   const back = face(sub(S, 0, w, -RECESS_V), BALCONY_FLOOR, GAP_ROOF, 'stone');
   for (const fl of [BALCONY_FLOOR, 7.9 + 0.02, 10.9 + 0.02]) opening(b, back, w / 2, fl + (fl === BALCONY_FLOOR ? 0.05 : 0.1), 1.6, fl === BALCONY_FLOOR ? 1.3 : 2.1, {depth: 0.17, cols: 2, edge: 0.08});
@@ -128,7 +132,7 @@ function streetFront(b: BuildingTools, decal: Decal) {
     const shop = SHOPS.find(s => s.block === i)!, u0 = shop.u[0] - a, u1 = shop.u[1] - a;
     slab(b, S.f, w / 2, FASCIA[0], w - 0.5, FASCIA[1] - FASCIA[0], 0.06, 'stone');
     band(b, S, 0.05, w - 0.05, 4.46, 4.82, 1.0, 'stone');
-    faceRetailBay(b, F, u0, u1, SHOP_Y, {front: 'street', paint: '#e9e7df', canopySoffitM: 4.46, signs: {main: {y0: 3.47, y1: 4.28, outM: 0.07, mount: 'board', each: true}}});
+    faceRetailBay(b, F, u0, u1, SHOP_Y, {front: 'street', paint: '#e9e7df', canopySoffitM: 4.46, ...(DOORLESS.includes(i) ? {door: false} : {}), signs: {main: {y0: 3.47, y1: 4.28, outM: 0.07, mount: 'board', each: true}}});
     for (const t of [u0 - 0.1, u1 + 0.1]) slab(b, S.f, t, 0, 0.14, 3.38, 0.07, 'copper');
     if (i === 5) slab(b, S.f, 1.23, 0.3, 1.95, 2.8, 0.045, 'slate');
     if (i === 5) for (let r = 0; r < 5; r++) for (let k = 0; k < 4; k++) slab(b, S.f, 0.55 + k * 0.45, 0.35 + r * 0.55, 0.41, 0.51, 0.09, 'concrete');
@@ -142,7 +146,7 @@ function streetFront(b: BuildingTools, decal: Decal) {
   }
   carParkGate(b, decal);
   recess(b, GATE_SPLIT[0], GATE_SPLIT[1], 0.12, GATE_H);
-  for (let i = 0; i + 1 < BLOCKS.length; i++) recess(b, BLOCKS[i][1], BLOCKS[i + 1][0], FOOT_V, 0);
+  for (let i = 0; i + 1 < BLOCKS.length; i++) recess(b, BLOCKS[i][1], BLOCKS[i + 1][0], FOOT_V, 0, STORE_RECESSES.includes(i));
 }
 
 // ---- car park: woven screens ---------------------------------------------------------------------------------------
