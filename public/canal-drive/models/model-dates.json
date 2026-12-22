@@ -4906,6 +4906,11 @@
       "version": "201a6d737af1441d",
       "dateSource": "asset-update"
     },
+    "herengracht-574-584": {
+      "updatedAt": "2026-12-22T22:04:30.848Z",
+      "version": "a73370eda773be50",
+      "dateSource": "asset-update"
+    },
     "herepoort-bergpoort": {
       "updatedAt": "2026-10-20T10:12:58.145Z",
       "version": "04ba05c7a02dbb7d",
@@ -6304,6 +6309,16 @@
     "keizersgracht-281": {
       "updatedAt": "2026-12-22T21:57:56.500Z",
       "version": "82305db90bd19db6",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-281.lod1": {
+      "updatedAt": "2026-12-22T21:58:05.180Z",
+      "version": "24aca0306eab5d01",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-281.lod2": {
+      "updatedAt": "2026-12-22T21:58:05.712Z",
+      "version": "21ba9bd4390e5615",
       "dateSource": "asset-update"
     },
     "keizersgracht-406-416": {
