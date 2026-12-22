@@ -6,6 +6,7 @@
 // and nothing asks for repaints. Masts within RADIUS_M of the rider, rebuilt (coalesced) when it has moved REBUILD_M.
 // Default on; `?flagMasts=0` (FLAG_MASTS=0, `__canalRecallFlagMasts = false`): cityExtras never builds the layer.
 import { RebuildCoalescer, extrasRebuildSync } from '../rendererShared/rebuildCoalescer';
+import { onKnownGround } from '../rendererShared/knownGround';
 import { InstanceCull } from '../rendererShared/instanceCull';
 import { radiusCentre } from '../rendererShared/riderViewBox';
 import { RIDE_BASE_LIFT_M } from '../streetFurniture/models';
@@ -140,7 +141,7 @@ export class FlagLayer {
     const c = this.centreLocal();
     if (!c || (this.cameraMap.getZoom?.() ?? 20) < MIN_ZOOM) { this.builtAt = null; return; }
     this.builtAt = c;
-    const near = this.poles.filter(p => Math.hypot(p.x - c[0], p.y - c[1]) <= RADIUS_M);
+    const near = onKnownGround(this.poles.filter(p => Math.hypot(p.x - c[0], p.y - c[1]) <= RADIUS_M), this.groundBase);
     const { THREE } = W().CanalRecallThree;
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), z = new THREE.Vector3(0, 0, 1), pos = new THREE.Vector3(), sc = new THREE.Vector3();
     const base = (p: typeof near[number]) => (this.groundBase ? (this.groundBase([p.lng, p.lat]) ?? 0) + RIDE_BASE_LIFT_M : 0);
