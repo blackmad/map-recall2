@@ -12230,5 +12230,19 @@
    "bytes": 31156,
    "triangles": 1494
   }
+ },
+ "clercq-24-40": {
+  "sourceHash": "9db773553c891314",
+  "buildVersion": 3,
+  "bytes": 222512,
+  "triangles": 12683,
+  "far": true,
+  "lod2": {
+   "sourceHash": "9db773553c891314",
+   "buildVersion": 6,
+   "bytes": 19532,
+   "triangles": 540,
+   "cap": 600
+  }
  }
 }

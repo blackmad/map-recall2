@@ -19,13 +19,30 @@ export type HouseFrame = {a: P2; b: P2};
 export interface Look {wall: Col; arch: Col; frame: Col; sash: Col; sill: Col; iron: Col; trim: Col; roof: Col; glass: Col}
 
 /** Points of a segmental arch from its left spring to its right spring, by way of the crown. */
-export function archPoints(t: number, w: number, spring: number, crown: number, seg = 10): Pt[] {
+export function archPoints(t: number, w: number, spring: number, crown: number, seg = crown - spring > 0.4 ? 14 : 8): Pt[] {
   const h = crown - spring, r = (w * w / 4 + h * h) / (2 * h), cy = crown - r, a = Math.asin(Math.min(1, w / 2 / r));
   const half = h > w / 2 ? Math.PI - a : a;
   return Array.from({length: seg + 1}, (_, k) => {
     const g = -half + 2 * half * k / seg;
     return [t + r * Math.sin(g), cy + r * Math.cos(g)] as Pt;
   });
+}
+
+const faceGeometry = (ring: Pt[], holes: Pt[][]) => {
+  const s = new T.Shape(ring.map(p => new T.Vector2(...p)));
+  s.holes = holes.map(h => new T.Path(h.map(p => new T.Vector2(...p))));
+  return new T.ShapeGeometry(s);
+};
+/** The same sheet seen from behind. */
+function flipped(g: T.BufferGeometry) {
+  const n = g.toNonIndexed(), p = n.getAttribute('position');
+  for (let i = 0; i < p.count; i += 3) {
+    const [x, y, z] = [p.getX(i + 1), p.getY(i + 1), p.getZ(i + 1)];
+    p.setXYZ(i + 1, p.getX(i + 2), p.getY(i + 2), p.getZ(i + 2));
+    p.setXYZ(i + 2, x, y, z);
+  }
+  n.computeVertexNormals();
+  return n;
 }
 
 /** Draws in a front's own frame: t along the front from the viewer's left, y up from the pavement, o out of the wall. */
@@ -43,19 +60,39 @@ export class Pen {
   }
   /** A box between two corners (t, y, o). */
   box(t0: number, t1: number, y0: number, y1: number, o0: number, o1: number, c: Col) {
-    this.put(new T.BoxGeometry(t1 - t0, y1 - y0, o1 - o0).translate((t0 + t1) / 2, (y0 + y1) / 2, (o0 + o1) / 2), c);
+    const g = new T.BoxGeometry(t1 - t0, y1 - y0, o1 - o0).toNonIndexed().translate((t0 + t1) / 2, (y0 + y1) / 2, (o0 + o1) / 2);
+    // the back of a box that grows out of the wall is inside it
+    if (o0 <= 0 && o1 > 0) for (const a of ['position', 'normal', 'uv']) { const v = g.getAttribute(a) as T.BufferAttribute; g.setAttribute(a, new T.BufferAttribute(v.array.slice(0, 30 * v.itemSize), v.itemSize)); }
+    this.put(g, c);
+  }
+  /** An upright bar, three-sided with an edge to the street; its ends meet a rail and a floor. */
+  bar(t: number, o: number, y0: number, y1: number, w: number, c: Col) {
+    const e: Pt[] = [[t, o + w * 0.6], [t + w * 0.55, o - w * 0.4], [t - w * 0.55, o - w * 0.4]];
+    e.forEach((p, k) => { const q = e[(k + 1) % 3]; this.quad([p[0], y0, p[1]], [q[0], y0, q[1]], [q[0], y1, q[1]], [p[0], y1, p[1]], c); });
   }
   /** A flat polygon (t, y) with holes, facing the street at depth o. */
   face(ring: Pt[], holes: Pt[][], o: number, c: Col) {
-    const s = new T.Shape(ring.map(p => new T.Vector2(...p)));
-    s.holes = holes.map(h => new T.Path(h.map(p => new T.Vector2(...p))));
-    this.put(new T.ShapeGeometry(s).translate(0, 0, o), c);
+    this.put(faceGeometry(ring, holes).translate(0, 0, o), c);
   }
-  /** A flat polygon (t, y) given thickness from o0 out to o1. */
-  slab(ring: Pt[], o0: number, o1: number, c: Col, holes: Pt[][] = []) {
-    const s = new T.Shape(ring.map(p => new T.Vector2(...p)));
-    s.holes = holes.map(h => new T.Path(h.map(p => new T.Vector2(...p))));
-    this.put(new T.ExtrudeGeometry(s, {depth: o1 - o0, bevelEnabled: false}).translate(0, 0, o0), c);
+  /**
+   * A flat polygon (t, y) given thickness from o0 out to o1. Its back is left out unless `back` (a free-standing gable), and so
+   * are its outer edges with `rim` false (a frame set in its opening): neither is ever seen, and a row has hundreds.
+   */
+  slab(ring: Pt[], o0: number, o1: number, c: Col, holes: Pt[][] = [], s: {back?: boolean; rim?: boolean} = {}) {
+    this.face(ring, holes, o1, c);
+    if (s.back) this.put(flipped(faceGeometry(ring, holes).translate(0, 0, o0)), c);
+    const area = (r: Pt[]) => r.reduce((v, q, i) => { const n = r[(i + 1) % r.length]; return v + q[0] * n[1] - n[0] * q[1]; }, 0);
+    for (const [r, out] of [...(s.rim === false ? [] : [[ring, 1] as const]), ...holes.map(h => [h, -1] as const)]) {
+      const ccw = area(r) * out > 0;
+      const quads: [number, number, number][] = [];
+      r.forEach((q, i) => {
+        const n = r[(i + 1) % r.length];
+        if (Math.hypot(n[0] - q[0], n[1] - q[1]) < 1e-6) return;
+        const [u, v] = ccw ? [q, n] : [n, q];
+        quads.push([u[0], u[1], o1], [u[0], u[1], o0], [v[0], v[1], o0], [u[0], u[1], o1], [v[0], v[1], o0], [v[0], v[1], o1]);
+      });
+      if (quads.length) this.tris(quads, c);
+    }
   }
   /** A profile (o, y) run along the front from t0 to t1. */
   run(profile: Pt[], t0: number, t1: number, c: Col) {
@@ -97,10 +134,12 @@ export const holeRing = (h: Hole): Pt[] => opening(h.t, h.w, h.sill, h.spring, h
  *  axis, where balcony corbels stand beside the opening; `skew` sets a darker block at each end. (David, 2026-12-22: the first arches were
  *  too thick, heavy and overlapping.) */
 export function archRing(p: Pen, h: Hole, c: Col, o: {th?: number; reach?: number; skew?: Col} = {}) {
-  const {t, w, spring, crown} = h, th = o.th ?? 0.2, reach = o.reach ?? Infinity, n = crown - spring > 0.4 ? 18 : 12;
+  const {t, w, spring, crown} = h, th = o.th ?? 0.2, reach = o.reach ?? Infinity, n = crown - spring > 0.4 ? 14 : 8;
   const inner = archPoints(t, w, spring, crown, n), k = crown - spring, r = (w * w / 4 + k * k) / (2 * k), cy = crown - r;
   const out = inner.map(([x, y]) => { const f = (r + th) / r; return [t + Math.max(-reach, Math.min(reach, (x - t) * f)), cy + (y - cy) * f] as Pt; });
-  p.slab([...inner, ...[...out].reverse()], -0.01, 0.015, c);
+  // its face and its upper edge; the lower one is a hair's breadth over the opening's own soffit
+  p.face([...inner, ...[...out].reverse()], [], 0.015, c);
+  for (let i = 0; i + 1 < out.length; i++) p.quad([...out[i], 0.015], [...out[i + 1], 0.015], [...out[i + 1], -0.01], [...out[i], -0.01], c);
   if (o.skew) for (const [i, j] of [[0, 1], [n, n - 1]]) {
     const q = [inner[i], inner[j], out[j], out[i]];
     p.slab(i ? q.reverse() : q, 0.0, 0.03, o.skew);
@@ -116,9 +155,9 @@ export function sashWindow(p: Pen, holes: Pt[][], k: Look, s: {t: number; w: num
   const rise = s.rise ?? 0.21, h: Hole = {t: s.t, w: s.w, sill: s.sill, spring: s.head + 0.04, crown: s.head + 0.04 + rise};
   const a = s.t - s.w / 2, z = s.t + s.w / 2, tr = s.head - (s.head - s.sill) * 0.315;
   holes.push(holeRing(h));
-  p.slab(rect(a, z, s.sill, s.head), -D - 0.12, -D, k.frame, [rect(a + 0.07, z - 0.07, s.sill + 0.07, s.head - 0.07)]);
-  p.slab(rect(a + 0.07, z - 0.07, tr - 0.05, s.head - 0.07), -D - 0.12, -D - 0.04, k.sash, [rect(a + 0.12, z - 0.12, tr + 0.04, s.head - 0.12)]);
-  p.slab(rect(a + 0.07, z - 0.07, s.sill + 0.07, tr - 0.05), -D - 0.14, -D - 0.07, k.sash, [rect(a + 0.12, z - 0.12, s.sill + 0.15, tr - 0.1)]);
+  p.slab(rect(a, z, s.sill, s.head), -D - 0.12, -D, k.frame, [rect(a + 0.07, z - 0.07, s.sill + 0.07, s.head - 0.07)], {rim: false});
+  p.slab(rect(a + 0.07, z - 0.07, tr - 0.05, s.head - 0.07), -D - 0.12, -D - 0.04, k.sash, [rect(a + 0.12, z - 0.12, tr + 0.04, s.head - 0.12)], {rim: false});
+  p.slab(rect(a + 0.07, z - 0.07, s.sill + 0.07, tr - 0.05), -D - 0.14, -D - 0.07, k.sash, [rect(a + 0.12, z - 0.12, s.sill + 0.15, tr - 0.1)], {rim: false});
   p.face(rect(a + 0.06, z - 0.06, s.sill + 0.06, s.head - 0.06), [], -D - 0.115, k.glass);
   if (s.rail) p.box(a + 0.02, z - 0.02, s.sill + 0.26, s.sill + 0.3, -D, -D + 0.04, k.frame);
   p.box(a - 0.06, z + 0.06, s.sill - 0.13, s.sill, -D, 0.07, k.sill);
@@ -128,7 +167,7 @@ export function sashWindow(p: Pen, holes: Pt[][], k: Look, s: {t: number; w: num
 
 /** The brickwork (or plaster) between a square frame's top and the arch. */
 function overFrame(p: Pen, h: Hole, head: number, c: Col) {
-  p.face([[h.t - h.w / 2, head], [h.t + h.w / 2, head], ...archPoints(h.t, h.w, h.spring, h.crown, h.crown - h.spring > 0.4 ? 18 : 10).reverse()], [], -D + 0.01, c);
+  p.face([[h.t - h.w / 2, head], [h.t + h.w / 2, head], ...archPoints(h.t, h.w, h.spring, h.crown).reverse()], [], -D + 0.01, c);
 }
 
 /** Double doors onto a balcony, transom level with the windows'. Adds its hole. */
@@ -137,10 +176,10 @@ export function balconyDoors(p: Pen, holes: Pt[][], k: Look, s: {t: number; w: n
   const rise = s.rise ?? 0.21, h: Hole = {t: s.t, w: s.w, sill: s.foot, spring: s.head + 0.04, crown: s.head + 0.04 + rise};
   const a = s.t - s.w / 2, z = s.t + s.w / 2, tr = s.head - 0.7;
   holes.push(holeRing(h));
-  p.slab(rect(a, z, s.foot, s.head), -D - 0.12, -D, k.frame, [rect(a + 0.07, z - 0.07, s.foot + 0.04, s.head - 0.07)]);
-  p.slab(rect(a + 0.07, z - 0.07, tr - 0.05, s.head - 0.07), -D - 0.12, -D - 0.04, k.sash, [rect(a + 0.12, z - 0.12, tr + 0.05, s.head - 0.12)]);
+  p.slab(rect(a, z, s.foot, s.head), -D - 0.12, -D, k.frame, [rect(a + 0.07, z - 0.07, s.foot + 0.04, s.head - 0.07)], {rim: false});
+  p.slab(rect(a + 0.07, z - 0.07, tr - 0.05, s.head - 0.07), -D - 0.12, -D - 0.04, k.sash, [rect(a + 0.12, z - 0.12, tr + 0.05, s.head - 0.12)], {rim: false});
   for (const [l, r] of [[a + 0.07, s.t], [s.t, z - 0.07]] as Pt[]) {
-    p.slab(rect(l, r, s.foot + 0.04, tr - 0.05), -D - 0.14, -D - 0.05, k.sash, [rect(l + 0.09, r - 0.09, s.foot + 0.45, tr - 0.14)]);
+    p.slab(rect(l, r, s.foot + 0.04, tr - 0.05), -D - 0.14, -D - 0.05, k.sash, [rect(l + 0.09, r - 0.09, s.foot + 0.45, tr - 0.14)], {rim: false});
   }
   p.face(rect(a + 0.06, z - 0.06, s.foot + 0.04, s.head - 0.06), [], -D - 0.115, k.glass);
   overFrame(p, h, s.head, s.fill ?? k.wall);
@@ -162,14 +201,14 @@ export function archedLight(p: Pen, holes: Pt[][], k: Look, h: Hole, o: {bars?: 
 }
 
 /** Bars and rails on three sides of a ledge. */
-export function railing(p: Pen, k: Look, a: number, z: number, foot: number, H = 1.0, depth = 0.75, gap = 0.13) {
+export function railing(p: Pen, k: Look, a: number, z: number, foot: number, H = 1.0, depth = 0.75, gap = 0.165) {
   const R = 0.035, o = depth, q = 0.018, n = Math.round((z - a) / gap);
   for (const y of [foot + 0.1, foot + H - 0.16, foot + H]) {
     p.box(a, z, y - R / 2, y + R / 2, o - R, o, k.iron);
     for (const s of [a, z - R]) p.box(s, s + R, y - R / 2, y + R / 2, 0, o - R, k.iron);
   }
-  for (let i = 0; i <= n; i++) { const x = a + q / 2 + (z - a - q) * i / n; p.box(x - q / 2, x + q / 2, foot, foot + H, o - R / 2 - q / 2, o - R / 2 + q / 2, k.iron); }
-  for (const s of [a + R / 2, z - R / 2]) for (let i = 1; i < 6; i++) { const y = (o - R) * i / 6; p.box(s - q / 2, s + q / 2, foot, foot + H, y - q / 2, y + q / 2, k.iron); }
+  for (let i = 0; i <= n; i++) { const x = a + q / 2 + (z - a - q) * i / n; p.bar(x, o - R / 2, foot, foot + H, q, k.iron); }
+  for (const s of [a + R / 2, z - R / 2]) for (let i = 1; i < 6; i++) { const y = (o - R) * i / 6; p.bar(s, y, foot, foot + H, q, k.iron); }
 }
 
 /** An iron balcony: slab, railing, and stepped brick corbels beside the door below (or short stone brackets over a shop). */
@@ -189,7 +228,7 @@ export function consoleCornice(p: Pen, k: Look, t0: number, t1: number, y: numbe
   p.box(t0, t1, f(13.55), f(14.05), 0, 0.09, k.trim);
   p.box(t0, t1, f(13.5), f(13.58), 0, 0.14, k.trim);
   p.run([[0, f(14.0)], [0.42, f(14.0)], [0.46, f(14.09)], [0.54, f(14.15)], [0.54, y], [0, y]], t0, t1, k.trim);
-  const n = Math.max(2, Math.round((t1 - t0) / 0.38));
+  const n = Math.max(2, Math.round((t1 - t0) / 0.42));
   for (let i = 0; i < n; i++) {
     const x = t0 + 0.12 + (t1 - t0 - 0.24) * i / (n - 1);
     p.run([[0.09, f(13.55)], [0.15, f(13.55)], [0.2, f(13.63)], [0.17, f(13.75)], [0.25, f(13.87)], [0.38, f(13.93)], [0.38, f(14.0)], [0.09, f(14.0)]], x - 0.075, x + 0.075, k.trim);
@@ -205,7 +244,7 @@ export function curve(p: Pt, q: Pt, bulge: 0 | 1, n = 7): Pt[] {
 /** Everything of a gable but its front sheet: the thickness, the coping along its top and the hoist beam. `top` runs left to right. */
 export function gable(p: Pen, k: Look, s: {top: Pt[]; foot: number; holes: Pt[][]; thick?: number; coping?: Col; hoist?: {t: number; y: number}}) {
   const th = s.thick ?? 0.35, a = s.top[0], z = s.top[s.top.length - 1], cop = s.coping ?? k.arch;
-  p.slab([[a[0], s.foot], [z[0], s.foot], ...[...s.top].reverse()], -th, -0.004, k.wall, s.holes);
+  p.slab([[a[0], s.foot], [z[0], s.foot], ...[...s.top].reverse()], -th, -0.004, k.wall, s.holes, {back: true});
   for (let i = 0; i + 1 < s.top.length; i++) {
     const [q, r] = [s.top[i], s.top[i + 1]];
     if (r[0] - q[0] < 0.02) continue;
@@ -256,7 +295,7 @@ export function bayWindow(p: Pen, k: Look, s: {t: number; w: number; foot: numbe
     const tr = v.head - (v.head - v.sill) * 0.32;
     p.box(a, z, tr - 0.05, tr + 0.05, B - 0.08, B - 0.01, k.trim);
     for (const e of [a + 0.03, z - 0.07]) p.box(e, e + 0.04, tr - 0.05, tr + 0.05, 0.1, B - 0.1, k.trim);
-    p.slab(rect(a + 0.14, z - 0.14, v.sill, tr - 0.05), B - 0.08, B - 0.03, k.sash, [rect(a + 0.2, z - 0.2, v.sill + 0.07, tr - 0.11)]);
+    p.slab(rect(a + 0.14, z - 0.14, v.sill, tr - 0.05), B - 0.08, B - 0.03, k.sash, [rect(a + 0.2, z - 0.2, v.sill + 0.07, tr - 0.11)], {rim: false});
     if (s.post !== false) p.box(s.t - 0.05, s.t + 0.05, v.sill, tr, B - 0.08, B - 0.02, k.sash);
     p.box(a - 0.04, z + 0.04, v.sill - 0.08, v.sill, 0, B + 0.05, k.trim);
     p.box(a, z, v.head, v.top - 0.2, 0, B, k.trim);
