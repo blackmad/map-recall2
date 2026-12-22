@@ -48,6 +48,18 @@ export const DECK_EASE_M = 2.5;
 export const DECK_EASE_MAX_GRADE = 0.2;
 const DECK_EASE_MAX_M = 6;
 /**
+ * The ramp up to a measured deck (approachRamps, 2026-12-22, David's notes abbe7440 and c972cefb "bad pavement", "broken
+ * geometry here"). A measured span is the DSM-only part of the bridge; the ramps before it were taken to be ground the
+ * relief carries. Beside a canal it often does not: the elevation model has no ground under the abutment, and the
+ * relief drawn there is the quay's. On 535 of 1,122 measured bridges an end stood more than 0.3 m over the ground beside
+ * it, and the whole climb was squeezed into the 2.5 m ease. The bridge's own measured heights go on over the ramps
+ * (Bushuissluis: 0.04 to 0.95 m over 25 m), so the lift now starts further out: from the span's end down at
+ * RAMP_GRADE, never over the measured height, to where it meets the ground.
+ */
+export const RAMP_GRADE = 0.1;
+/** An end less than this over the ground beside it needs no ramp; a ramp ends within RAMP_MEET_M of the ground (m). */
+export const RAMP_MIN_JUMP_M = 0.1, RAMP_MEET_M = 0.02;
+/**
  * Steepest grade a measured deck span may climb (1:8). The AHN DSM sees cars,
  * lamp posts and railings as deck; a lower envelope at this grade takes their
  * spikes out without lowering any crown (13 of 931 decks change by > 2 cm, no
@@ -403,7 +415,7 @@ export class GroundSurface {
    * stand on (default the relief with the cuts placed so far; groundStore's deterministic mode passes the bare relief,
    * so a deck does not depend on which cuts were planned before it).
    */
-  addDeck(measured: DeckProfile, ground: (x: number, y: number) => number = this.ground): DeckSurface {
+  addDeck(measured: DeckProfile, ground: (x: number, y: number) => number = this.ground, ramps = false): DeckSurface {
     const profile: DeckProfile = { ...measured, h: clampDeckGrade(measured.s, measured.h, measured.deck, DECK_MAX_GRADE) };
     const n = profile.x.length;
     // A void end meeting another piece's (DeckProfile.voidJoinZ): the deck runs to the end station.
@@ -414,6 +426,7 @@ export class GroundSurface {
     // An end in the DTM's void under the structure (DeckProfile.voidEnds) with tracks near it (voidHold): the deck stands
     // at least at the other end's level up to the hold station, then may drop at VOID_DROP_GRADE toward the void end,
     // which stays on its ground; the lift goes into the profile's measured heights, so every reader of deckZ sees it.
+    if (ramps) this.rampEnds(profile, ends, span, ground);
     const v = profile.voidEnds, hold = v && v[0] !== v[1] ? profile.voidHold : undefined;
     if (joinV !== null) ends[joinV] = Math.max(ends[joinV], profile.voidJoinZ!);
     if (v && hold !== undefined) {
@@ -461,6 +474,33 @@ export class GroundSurface {
         (this.buckets.get(k) ?? this.buckets.set(k, []).get(k)!).push(deck);
       }
     return deck;
+  }
+
+  /** Carry a measured deck's lift out over its ramps (RAMP_GRADE): longer span, the bridge itself kept as `core`. */
+  private rampEnds(profile: DeckProfile, ends: [number, number], span: [number, number], ground: (x: number, y: number) => number): void {
+    const core: [number, number] = [span[0], span[1]], banks: [number, number][] = [], h = Float64Array.from(profile.h), n = h.length;
+    for (const e of [0, 1] as const) {
+      const p = GroundSurface.at(profile, core[e]), top = GroundSurface.deckZ(profile, ends, core[e]);
+      if (top - ground(p.x, p.y) < RAMP_MIN_JUMP_M) continue;
+      const step = e ? 1 : -1;
+      const from = profile.s.findIndex(s => (e ? s > core[1] : s >= core[0]));
+      let i = e ? from : from - 1, out = core[e];
+      if (from < 0 || i < 0) continue;
+      for (; i >= 0 && i < n; i += step) {
+        const z = GroundSurface.deckZ(profile, ends, profile.s[i]), want = Math.min(z, top - RAMP_GRADE * Math.abs(profile.s[i] - core[e]));
+        out = profile.s[i];
+        h[i] += want - z;
+        if (want - ground(profile.x[i], profile.y[i]) < RAMP_MEET_M) break;
+      }
+      if (out === core[e]) continue;
+      span[e] = out;
+      banks.push(e ? [core[1], out] : [out, core[0]]);
+    }
+    if (!banks.length) return;
+    profile.h = h;
+    profile.core = core;
+    profile.deck = [span[0], span[1]];
+    profile.banks = banks;
   }
 
   /**
