@@ -1233,10 +1233,12 @@ export class SignatureLandmarks {
    * prototype's rule). `fn(anchor, halfM)` → metres, undefined while that
    * relief is not resident; models wait at street level until it is.
    */
-  setGroundBase(fn, slope) {
+  setGroundBase(fn, slope, front) {
     this._groundBase = fn || null;
     // `slope(id)` → [up per metre east, up per metre north] or null: a row of houses on a climbing street (modelBases.ts).
     this._groundSlope = slope || null;
+    // `front` {base(ring), foot(lngLat)}: a street chunk's pands on the street side's level, feet down to the relief.
+    this._groundFront = front || null;
     this.refreshGroundBases();
   }
 
@@ -1333,12 +1335,29 @@ export class SignatureLandmarks {
         bases.set(pand, Math.min(bases.has(pand) ? bases.get(pand) : Infinity, z ?? 0));
       }
     }
+    const front = this._groundFront && api.drapeFeet ? this._groundFront : null;
+    if (front) for (const [pand, low] of bases) {
+      const ring = entry.spec.chunkPands[pand]?.footprint?.[0];
+      if (!ring) continue;
+      const z = front.base(ring);
+      if (z === undefined) return false;
+      if (z !== null && z > low) bases.set(pand, z);
+    }
     let changed = false;
     const key = [...bases].map(([k, z]) => `${k}:${z.toFixed(3)}`).join(',');
     if (key !== state.bases) {
       state.bases = key;
       if (state === entry.chunkPands) for (const m of state.meshes) {
-        m.geometry.attributes.position.array.set(api.liftPands(m.base, m.owner, m.dir, pand => bases.get(pand) ?? 0));
+        const lifted = api.liftPands(m.base, m.owner, m.dir, pand => bases.get(pand) ?? 0);
+        if (front && m.feet?.length) {
+          m.feetAt ??= m.feet.map(i => {
+            v.set(m.base[i * 3], m.base[i * 3 + 1], m.base[i * 3 + 2]).applyMatrix4(m.toMercator);
+            const at = new this.maplibregl.MercatorCoordinate(v.x, v.y, 0).toLngLat();
+            return [at.lng, at.lat];
+          });
+          api.drapeFeet(lifted, m.feet, m.owner, m.dir, pand => bases.get(pand) ?? 0, k => front.foot(m.feetAt[k]) ?? NaN);
+        }
+        m.geometry.attributes.position.array.set(lifted);
         m.geometry.attributes.position.needsUpdate = true;
         m.geometry.computeBoundingSphere();
         m.geometry.computeBoundingBox();
@@ -1405,7 +1424,14 @@ export class SignatureLandmarks {
       // mesh-local → Mercator (holder space = Mercator; the holder's own lift stays 0 for chunks).
       const toMercator = new THREE.Matrix4().copy(entry.transform).multiply(entry.group.matrix).multiply(groupInverse).multiply(object.matrixWorld);
       const up = new THREE.Vector3(0, 0, entry.units).applyMatrix4(new THREE.Matrix4().copy(toMercator).invert().setPosition(0, 0, 0));
-      meshes.push({ geometry: g, owner: sep.owner, base: g.attributes.position.array.slice(), toMercator, dir: [up.x, up.y, up.z], liftOnly: !!g.userData?.liftOnly });
+      const base = g.attributes.position.array.slice();
+      let feet = null;
+      if (this._groundFront && api.footVertices && !g.userData?.liftOnly && g.attributes.normal) {
+        // Read before the split attributes are released: which vertices are wall feet (ownGround/chunkBases.ts).
+        const n = g.attributes.normal, L = Math.hypot(up.x, up.y, up.z) || 1, w = new THREE.Vector3();
+        feet = api.footVertices(sep.owner, i => w.set(base[i * 3], base[i * 3 + 1], base[i * 3 + 2]).applyMatrix4(toMercator).z / entry.units, i => (n.getX(i) * up.x + n.getY(i) * up.y + n.getZ(i) * up.z) / L);
+      }
+      meshes.push({ geometry: g, owner: sep.owner, base, toMercator, dir: [up.x, up.y, up.z], liftOnly: !!g.userData?.liftOnly, feet });
     });
     return meshes;
   }

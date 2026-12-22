@@ -3,6 +3,100 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Kinkerstraat's arcades are open again",
+      "text": "Four blocks on the Kinkerstraat had their shopfronts pressed flat against the street, where in reality you walk under the building to reach them. The HEMA block now stands on round blue-grey columns with the glass set back behind them and HEMA in red on the beam on both streets, and numbers 109-161, 173-225 and 227-263 have their covered walk back too.",
+      "where": [
+        4.86306,
+        52.36488
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-kinkerstraat-hema-arcade-before.jpg",
+          "alt": "The HEMA block with its shop windows flat on the street between square piers",
+          "caption": "HEMA, Kinkerstraat — Before",
+          "guard": {
+            "target": [
+              0,
+              0.3,
+              1,
+              0.32
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-kinkerstraat-hema-arcade-after.jpg",
+          "alt": "The HEMA block on round columns, the shop windows set back in an arcade and HEMA lettered on the beam",
+          "caption": "HEMA, Kinkerstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-kinkerstraat-173-arcade-before.jpg",
+          "alt": "Kinkerstraat 173-225 with shopfronts flat on the pavement",
+          "caption": "Kinkerstraat 173-225 — Before",
+          "guard": {
+            "target": [
+              0,
+              0.35,
+              1,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-kinkerstraat-173-arcade-after.jpg",
+          "alt": "The same block with a covered walk behind stone piers and the shop names on the beam",
+          "caption": "Kinkerstraat 173-225 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Canopies, glass blocks and signs on the Jan Evertsenstraat",
+      "text": "The shops at Jan Evertsenstraat 43-142 have their long concrete canopies back, with the band of glass blocks above them and lamps underneath. Each shop's sign now stands on the canopy in the place the building gives it, instead of being pasted across the window head, and the name follows whoever rents the shop.",
+      "where": [
+        4.8533,
+        52.3704
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-evertsen-canopy-kruidvat-before.jpg",
+          "alt": "Jan Evertsenstraat with a dark band above the shops and signs cut off below it",
+          "caption": "By the Kruidvat — Before",
+          "guard": {
+            "target": [
+              0,
+              0.2,
+              1,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-evertsen-canopy-kruidvat-after.jpg",
+          "alt": "The same shops under a pale canopy, with white glass blocks and signs standing on it",
+          "caption": "By the Kruidvat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-evertsen-canopy-barbershop-before.jpg",
+          "alt": "A row of shops without signs under a dark band",
+          "caption": "By the barbershop — Before",
+          "guard": {
+            "target": [
+              0,
+              0.2,
+              1,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-evertsen-canopy-barbershop-after.jpg",
+          "alt": "The row with its canopy, glass blocks and a sign for every shop",
+          "caption": "By the barbershop — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Cycle paths keep their red to themselves",
       "text": "At many junctions the red of a cycle path stuck out over the asphalt in spikes and lumps, as on the Kinkerstraat at the Nassaukade. The red now stops where the cycle path stops, and still runs on where the path crosses a side street.",
       "where": [

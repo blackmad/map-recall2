@@ -21,7 +21,9 @@
   "blue": "#6a7b89",
   "dark": "#2c2f32",
   "slate": "#525558",
-  "red": "#c43b31"
+  "red": "#c43b31",
+  "copper": "#46545f",
+  "ochre": "#75645d"
  },
  "attribution": {
   "title": "Kinkerstraat 265-313 (1992 housing-over-shops block)",

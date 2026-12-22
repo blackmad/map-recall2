@@ -25,6 +25,7 @@ import type {CanalHouseRecipe, CanalhousePoint} from '../canalhouseRecipes.ts';
 import {DE_BAARSJES, ROOF_COLOURS, type FitReport} from './fit.ts';
 import type {CanalHouseIntent} from './intent.ts';
 import {frontEnds} from './historicPasses.ts';
+import {LUIFEL_COLOURS, luifelParts} from './luifel.ts';
 
 type V3 = [number, number, number];
 const material = (colour: string) => new T.MeshStandardMaterial({color: colour, roughness: 1});
@@ -141,10 +142,20 @@ export function addCanopies(group: T.Group, intent: CanalHouseIntent, recipe: Ca
       face(values, [R(y0, z0), R(y0, z1), R(y1, z1), R(y1, z0)], [1, 0, 0]);
     };
     const top = c.bottomM + c.thicknessM, nose = c.projectM - c.fasciaDepthM, slab: number[] = [], fascia: number[] = [];
-    box(slab, -0.005, nose, c.bottomM, top);
-    box(fascia, nose, c.projectM, top - c.fasciaM, top);
-    facade.add(meshOf(slab, material(c.colour), `canopy/${f.id}/slab`, 'canopy', 'awning', intent.pandId));
-    facade.add(meshOf(fascia, material(c.fasciaColour), `canopy/${f.id}/fascia`, 'canopy', 'awning', intent.pandId));
+    if (c.luifel) {
+      const b = c.glassBlocks;
+      for (const p of luifelParts({edge: c.luifel.edge, x0, x1, bottomM: c.bottomM, colour: c.colour, fasciaColour: c.fasciaColour, voids: f.retailVoids?.map(v => ({leftM: v.leftM, widthM: v.widthM, topM: v.bottomM + v.heightM})),
+        ...(b ? {band: {leftM: b.leftM, widthM: b.widthM, bottomM: b.bottomM, topM: b.topM, clad: !!b.panel, proudM: b.colour || b.panel ? GLASS_BLOCK.measuredProudM : GLASS_BLOCK.proudM}} : {})})) {
+        const m = material(p.colour);
+        m.userData = {tintSource: 'measured'};
+        facade.add(meshOf(p.values, m, `canopy/${f.id}/${p.name}`, 'canopy', p.surface, intent.pandId));
+      }
+    } else {
+      box(slab, -0.005, nose, c.bottomM, top);
+      box(fascia, nose, c.projectM, top - c.fasciaM, top);
+      facade.add(meshOf(slab, material(c.colour), `canopy/${f.id}/slab`, 'canopy', 'awning', intent.pandId));
+      facade.add(meshOf(fascia, material(c.fasciaColour), `canopy/${f.id}/fascia`, 'canopy', 'awning', intent.pandId));
+    }
     if (c.glassBlocks?.panel) {
       // A painted sign panel in the band's place (Jan Evertsenstraat 75-87): the band's slab at the measured depth, no grid.
       const {glass} = glassBlockBand({...c.glassBlocks, colour: c.glassBlocks.panel});
@@ -161,7 +172,7 @@ export function addCanopies(group: T.Group, intent: CanalHouseIntent, recipe: Ca
       facade.add(meshOf(glass, glassMaterial, `canopy/${f.id}/glass-blocks`, 'canopy', c.glassBlocks.colour ? 'trim' : 'glass', intent.pandId));
       // With a measured band the joints are read with it: the strip median already holds them, so the bright default
       // mortar (a quarter of the band's area) lifted the 91-135 bands 1.6x over the photo; draw them 1.3x the glass.
-      const mortar = c.glassBlocks.colour ? measuredMortar(c.glassBlocks.colour) : GLASS_BLOCK.mortar;
+      const mortar = c.luifel ? (c.luifel.joints === 'dark' ? LUIFEL_COLOURS.jointsDark : LUIFEL_COLOURS.jointsLight) : c.glassBlocks.colour ? measuredMortar(c.glassBlocks.colour) : GLASS_BLOCK.mortar;
       const mortarMaterial = material(mortar);
       if (c.glassBlocks.colour) mortarMaterial.userData = {tintSource: 'measured'};
       facade.add(meshOf(grid, mortarMaterial, `canopy/${f.id}/glass-block-grid`, 'canopy', 'trim', intent.pandId));

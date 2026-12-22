@@ -5407,13 +5407,13 @@
       "dateSource": "asset-update"
     },
     "houseboat-martini.lod1": {
-      "updatedAt": "2026-12-21T14:43:18.323Z",
-      "version": "0a0a4e7377f35cc8",
+      "updatedAt": "2026-12-21T22:31:31.594Z",
+      "version": "98010c06d5ae466d",
       "dateSource": "asset-update"
     },
     "houseboat-martini.lod2": {
-      "updatedAt": "2026-12-21T14:43:18.453Z",
-      "version": "a9545567597feb97",
+      "updatedAt": "2026-12-21T22:31:31.594Z",
+      "version": "77c01d9eb333d213",
       "dateSource": "asset-update"
     },
     "houseboat-mondrian-bilderdijk": {
@@ -6347,8 +6347,8 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-109": {
-      "updatedAt": "2026-12-17T18:21:53.565Z",
-      "version": "0758e799c9e16399",
+      "updatedAt": "2026-12-21T23:41:01.694Z",
+      "version": "77d4619a3e9fd6db",
       "dateSource": "asset-update"
     },
     "kinkerstraat-109.lod1": {
@@ -6412,8 +6412,8 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-173": {
-      "updatedAt": "2026-12-17T18:21:53.677Z",
-      "version": "56145c072947227d",
+      "updatedAt": "2026-12-21T23:35:17.370Z",
+      "version": "b3879ea756db52a6",
       "dateSource": "asset-update"
     },
     "kinkerstraat-173.lod1": {
@@ -6487,8 +6487,8 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-227": {
-      "updatedAt": "2026-12-17T18:21:53.437Z",
-      "version": "104704cdd2206b24",
+      "updatedAt": "2026-12-21T23:48:26.774Z",
+      "version": "26dcb38f6995fdc7",
       "dateSource": "asset-update"
     },
     "kinkerstraat-227.lod1": {
@@ -6517,8 +6517,8 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-265": {
-      "updatedAt": "2026-12-17T18:21:53.257Z",
-      "version": "4809a8303a67584a",
+      "updatedAt": "2026-12-21T23:35:16.910Z",
+      "version": "d6da91362de20514",
       "dateSource": "asset-update"
     },
     "kinkerstraat-265.lod1": {

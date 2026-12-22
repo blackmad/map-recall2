@@ -103,8 +103,12 @@
        "paint": "black",
        "awning": {
         "style": "rigid",
-        "colour": "#4a4a3c",
-        "fasciaColour": "#4a4a3c"
+        "colour": "#b9b7ae",
+        "fasciaColour": "#d2cfc5",
+        "luifel": {
+         "edge": "gutter",
+         "joints": "light"
+        }
        },
        "evidence": "strip.jpg 2024-12-06 pand 66: the shop glass under a canopy, a red sign band over it"
       }
@@ -167,15 +171,19 @@
      "brick": "#645039",
      "wallTint": "measured",
      "whitePoint": "#a9a993",
-     "glassBlock": "#4c4635"
+     "glassBlock": "#9aa5a3"
     },
     "ground": {
      "retailSlot": {
       "paint": "black",
       "awning": {
        "style": "rigid",
-       "colour": "#4a4a3c",
-       "fasciaColour": "#4a4a3c",
+       "colour": "#b9b7ae",
+       "fasciaColour": "#d2cfc5",
+       "luifel": {
+        "edge": "gutter",
+        "joints": "light"
+       },
        "glassBlocks": {
         "rows": 6
        },
@@ -222,15 +230,19 @@
      "brick": "#6c5941",
      "wallTint": "measured",
      "whitePoint": "#acac99",
-     "glassBlock": "#515345"
+     "glassBlock": "#9aa5a3"
     },
     "ground": {
      "retailSlot": {
       "paint": "black",
       "awning": {
        "style": "rigid",
-       "colour": "#4a4a3c",
-       "fasciaColour": "#4a4a3c",
+       "colour": "#b9b7ae",
+       "fasciaColour": "#d2cfc5",
+       "luifel": {
+        "edge": "gutter",
+        "joints": "light"
+       },
        "glassBlocks": {
         "rows": 6
        },
@@ -275,15 +287,19 @@
      "brick": "#68553e",
      "wallTint": "measured",
      "whitePoint": "#abac9c",
-     "glassBlock": "#5a5b4c"
+     "glassBlock": "#9aa5a3"
     },
     "ground": {
      "retailSlot": {
       "paint": "black",
       "awning": {
        "style": "rigid",
-       "colour": "#4a4a3c",
-       "fasciaColour": "#4a4a3c",
+       "colour": "#b9b7ae",
+       "fasciaColour": "#d2cfc5",
+       "luifel": {
+        "edge": "gutter",
+        "joints": "light"
+       },
        "glassBlocks": {
         "rows": 6
        },
@@ -328,15 +344,19 @@
      "brick": "#64523b",
      "wallTint": "measured",
      "whitePoint": "#a9a895",
-     "glassBlock": "#4a4a3a"
+     "glassBlock": "#9aa5a3"
     },
     "ground": {
      "retailSlot": {
       "paint": "black",
       "awning": {
        "style": "rigid",
-       "colour": "#4a4a3c",
-       "fasciaColour": "#4a4a3c",
+       "colour": "#b9b7ae",
+       "fasciaColour": "#d2cfc5",
+       "luifel": {
+        "edge": "gutter",
+        "joints": "light"
+       },
        "glassBlocks": {
         "rows": 6
        },
@@ -374,7 +394,7 @@
      "brick": "#5d4e39",
      "wallTint": "measured",
      "whitePoint": "#aeb2a9",
-     "glassBlock": "#5b5847"
+     "glassBlock": "#9aa5a3"
     },
     "modules": [
      {
@@ -387,8 +407,12 @@
         "paint": "black",
         "awning": {
          "style": "rigid",
-         "colour": "#4a4a3c",
-         "fasciaColour": "#4a4a3c",
+         "colour": "#b9b7ae",
+         "fasciaColour": "#d2cfc5",
+         "luifel": {
+          "edge": "gutter",
+          "joints": "light"
+         },
          "glassBlocks": {
           "rows": 6
          },
@@ -450,8 +474,12 @@
         "paint": "black",
         "awning": {
          "style": "rigid",
-         "colour": "#4a4a3c",
-         "fasciaColour": "#4a4a3c",
+         "colour": "#b9b7ae",
+         "fasciaColour": "#d2cfc5",
+         "luifel": {
+          "edge": "gutter",
+          "joints": "light"
+         },
          "wallCourses": 30
         },
         "evidence": "strip.jpg 2024-12-06 pand 147483 (5.6-8.3 m): a door and a white panel under the canopy, plain brick over it"

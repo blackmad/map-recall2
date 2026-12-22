@@ -82,8 +82,12 @@
         "paint": "black",
         "awning": {
          "style": "rigid",
-         "colour": "#5e5d4a",
-         "fasciaColour": "#5e5d4a",
+         "colour": "#b9b7ae",
+         "fasciaColour": "#d2cfc5",
+         "luifel": {
+          "edge": "gutter",
+          "joints": "light"
+         },
          "wallCourses": 37
         },
         "evidence": "strip.jpg 2024-12-06 pand 1 (corner, 0-2.8 m): bar glazing under the canopy, a round \"BB\" sign; no glass-block band on the corner, plain wall over the canopy"
@@ -130,8 +134,12 @@
         "paint": "black",
         "awning": {
          "style": "rigid",
-         "colour": "#5e5d4a",
-         "fasciaColour": "#5e5d4a",
+         "colour": "#b9b7ae",
+         "fasciaColour": "#d2cfc5",
+         "luifel": {
+          "edge": "gutter",
+          "joints": "light"
+         },
          "wallCourses": 37
         },
         "evidence": "strip.jpg 2024-12-06 pand 1 (2.8-6.3 m): the bar glazing continues; plain wall over the canopy"
@@ -183,8 +191,12 @@
         "paint": "black",
         "awning": {
          "style": "rigid",
-         "colour": "#5e5d4a",
-         "fasciaColour": "#5e5d4a",
+         "colour": "#b9b7ae",
+         "fasciaColour": "#d2cfc5",
+         "luifel": {
+          "edge": "gutter",
+          "joints": "light"
+         },
          "wallCourses": 37
         },
         "evidence": "strip.jpg 2024-12-06 pand 1 (right): the bar continues under the canopy"
@@ -247,7 +259,7 @@
      "brick": "#5f4930",
      "wallTint": "measured",
      "whitePoint": "#afae95",
-     "glassBlock": "#4a4b39"
+     "glassBlock": "#9aa5a3"
     },
     "overrides": {
      "bayWindows": null,
@@ -265,8 +277,12 @@
       "paint": "black",
       "awning": {
        "style": "rigid",
-       "colour": "#5e5d4a",
-       "fasciaColour": "#5e5d4a",
+       "colour": "#b9b7ae",
+       "fasciaColour": "#d2cfc5",
+       "luifel": {
+        "edge": "gutter",
+        "joints": "light"
+       },
        "glassBlocks": {
         "rows": 8
        },
@@ -308,7 +324,7 @@
      "brick": "#58442c",
      "wallTint": "measured",
      "whitePoint": "#abab94",
-     "glassBlock": "#47473a"
+     "glassBlock": "#9aa5a3"
     },
     "overrides": {
      "bayWindows": null
@@ -318,8 +334,12 @@
       "paint": "black",
       "awning": {
        "style": "rigid",
-       "colour": "#5e5d4a",
-       "fasciaColour": "#5e5d4a",
+       "colour": "#b9b7ae",
+       "fasciaColour": "#d2cfc5",
+       "luifel": {
+        "edge": "gutter",
+        "joints": "light"
+       },
        "glassBlocks": {
         "rows": 8
        },
@@ -360,7 +380,7 @@
      "brick": "#5b462d",
      "wallTint": "measured",
      "whitePoint": "#acac96",
-     "glassBlock": "#53503d"
+     "glassBlock": "#9aa5a3"
     },
     "overrides": {
      "bayWindows": null
@@ -370,8 +390,12 @@
       "paint": "black",
       "awning": {
        "style": "rigid",
-       "colour": "#5e5d4a",
-       "fasciaColour": "#5e5d4a",
+       "colour": "#b9b7ae",
+       "fasciaColour": "#d2cfc5",
+       "luifel": {
+        "edge": "gutter",
+        "joints": "light"
+       },
        "glassBlocks": {
         "rows": 8
        },
@@ -413,7 +437,7 @@
      "brick": "#59452d",
      "wallTint": "measured",
      "whitePoint": "#abab95",
-     "glassBlock": "#4a4b39"
+     "glassBlock": "#9aa5a3"
     },
     "overrides": {
      "bayWindows": null
@@ -423,8 +447,12 @@
       "paint": "black",
       "awning": {
        "style": "rigid",
-       "colour": "#5e5d4a",
-       "fasciaColour": "#5e5d4a",
+       "colour": "#b9b7ae",
+       "fasciaColour": "#d2cfc5",
+       "luifel": {
+        "edge": "gutter",
+        "joints": "light"
+       },
        "glassBlocks": {
         "rows": 8
        },
@@ -465,15 +493,19 @@
      "brick": "#5a4a31",
      "wallTint": "measured",
      "whitePoint": "#aeac94",
-     "glassBlock": "#4f503f"
+     "glassBlock": "#9aa5a3"
     },
     "ground": {
      "retailSlot": {
       "paint": "black",
       "awning": {
        "style": "rigid",
-       "colour": "#5e5d4a",
-       "fasciaColour": "#5e5d4a",
+       "colour": "#b9b7ae",
+       "fasciaColour": "#d2cfc5",
+       "luifel": {
+        "edge": "gutter",
+        "joints": "light"
+       },
        "glassBlocks": {
         "rows": 8
        },
@@ -512,15 +544,19 @@
      "brick": "#4f3e28",
      "wallTint": "measured",
      "whitePoint": "#adab91",
-     "glassBlock": "#4c4d3d"
+     "glassBlock": "#9aa5a3"
     },
     "ground": {
      "retailSlot": {
       "paint": "black",
       "awning": {
        "style": "rigid",
-       "colour": "#5e5d4a",
-       "fasciaColour": "#5e5d4a",
+       "colour": "#b9b7ae",
+       "fasciaColour": "#d2cfc5",
+       "luifel": {
+        "edge": "gutter",
+        "joints": "light"
+       },
        "glassBlocks": {
         "rows": 8
        },
@@ -558,15 +594,19 @@
      "brick": "#50402b",
      "wallTint": "measured",
      "whitePoint": "#a8a78f",
-     "glassBlock": "#484c3d"
+     "glassBlock": "#9aa5a3"
     },
     "ground": {
      "retailSlot": {
       "paint": "black",
       "awning": {
        "style": "rigid",
-       "colour": "#5e5d4a",
-       "fasciaColour": "#5e5d4a",
+       "colour": "#b9b7ae",
+       "fasciaColour": "#d2cfc5",
+       "luifel": {
+        "edge": "gutter",
+        "joints": "light"
+       },
        "glassBlocks": {
         "rows": 8
        },
@@ -606,15 +646,19 @@
      "brick": "#51402b",
      "wallTint": "measured",
      "whitePoint": "#a9aa90",
-     "glassBlock": "#505141"
+     "glassBlock": "#9aa5a3"
     },
     "ground": {
      "retailSlot": {
       "paint": "black",
       "awning": {
        "style": "rigid",
-       "colour": "#5e5d4a",
-       "fasciaColour": "#5e5d4a",
+       "colour": "#b9b7ae",
+       "fasciaColour": "#d2cfc5",
+       "luifel": {
+        "edge": "gutter",
+        "joints": "light"
+       },
        "glassBlocks": {
         "rows": 8
        },
@@ -653,15 +697,19 @@
      "brick": "#54432d",
      "wallTint": "measured",
      "whitePoint": "#aca891",
-     "glassBlock": "#4f4f35"
+     "glassBlock": "#9aa5a3"
     },
     "ground": {
      "retailSlot": {
       "paint": "black",
       "awning": {
        "style": "rigid",
-       "colour": "#5e5d4a",
-       "fasciaColour": "#5e5d4a",
+       "colour": "#b9b7ae",
+       "fasciaColour": "#d2cfc5",
+       "luifel": {
+        "edge": "gutter",
+        "joints": "light"
+       },
        "glassBlocks": {
         "rows": 8
        },
@@ -707,15 +755,19 @@
      "brick": "#52422b",
      "wallTint": "measured",
      "whitePoint": "#b3ae90",
-     "glassBlock": "#4a4b32"
+     "glassBlock": "#9aa5a3"
     },
     "ground": {
      "retailSlot": {
       "paint": "black",
       "awning": {
        "style": "rigid",
-       "colour": "#5e5d4a",
-       "fasciaColour": "#5e5d4a",
+       "colour": "#b9b7ae",
+       "fasciaColour": "#d2cfc5",
+       "luifel": {
+        "edge": "gutter",
+        "joints": "light"
+       },
        "glassBlocks": {
         "rows": 8
        },
@@ -753,15 +805,19 @@
      "brick": "#52422d",
      "wallTint": "measured",
      "whitePoint": "#b1b39d",
-     "glassBlock": "#574e3d"
+     "glassBlock": "#9aa5a3"
     },
     "ground": {
      "retailSlot": {
       "paint": "black",
       "awning": {
        "style": "rigid",
-       "colour": "#5e5d4a",
-       "fasciaColour": "#5e5d4a",
+       "colour": "#b9b7ae",
+       "fasciaColour": "#d2cfc5",
+       "luifel": {
+        "edge": "gutter",
+        "joints": "light"
+       },
        "glassBlocks": {
         "rows": 8
        },
@@ -800,15 +856,19 @@
      "brick": "#4e3d27",
      "wallTint": "measured",
      "whitePoint": "#9da892",
-     "glassBlock": "#4e4f3d"
+     "glassBlock": "#9aa5a3"
     },
     "ground": {
      "retailSlot": {
       "paint": "black",
       "awning": {
        "style": "rigid",
-       "colour": "#5e5d4a",
-       "fasciaColour": "#5e5d4a",
+       "colour": "#b9b7ae",
+       "fasciaColour": "#d2cfc5",
+       "luifel": {
+        "edge": "gutter",
+        "joints": "light"
+       },
        "glassBlocks": {
         "rows": 8
        },
@@ -846,15 +906,19 @@
      "brick": "#514029",
      "wallTint": "measured",
      "whitePoint": "#a9a690",
-     "glassBlock": "#4d4e3e"
+     "glassBlock": "#9aa5a3"
     },
     "ground": {
      "retailSlot": {
       "paint": "black",
       "awning": {
        "style": "rigid",
-       "colour": "#5e5d4a",
-       "fasciaColour": "#5e5d4a",
+       "colour": "#b9b7ae",
+       "fasciaColour": "#d2cfc5",
+       "luifel": {
+        "edge": "gutter",
+        "joints": "light"
+       },
        "glassBlocks": {
         "rows": 8
        },
@@ -893,15 +957,19 @@
      "brick": "#51412d",
      "wallTint": "measured",
      "whitePoint": "#a9a891",
-     "glassBlock": "#44493c"
+     "glassBlock": "#9aa5a3"
     },
     "ground": {
      "retailSlot": {
       "paint": "black",
       "awning": {
        "style": "rigid",
-       "colour": "#5e5d4a",
-       "fasciaColour": "#5e5d4a",
+       "colour": "#b9b7ae",
+       "fasciaColour": "#d2cfc5",
+       "luifel": {
+        "edge": "gutter",
+        "joints": "light"
+       },
        "glassBlocks": {
         "rows": 8
        },
@@ -939,7 +1007,7 @@
      "brick": "#473a28",
      "wallTint": "measured",
      "whitePoint": "#acab93",
-     "glassBlock": "#4f503f"
+     "glassBlock": "#9aa5a3"
     },
     "modules": [
      {
@@ -953,8 +1021,12 @@
         "glazing": "split",
         "awning": {
          "style": "rigid",
-         "colour": "#5e5d4a",
-         "fasciaColour": "#5e5d4a",
+         "colour": "#b9b7ae",
+         "fasciaColour": "#d2cfc5",
+         "luifel": {
+          "edge": "gutter",
+          "joints": "light"
+         },
          "glassBlocks": {
           "rows": 8
          },
@@ -976,8 +1048,12 @@
         "glazing": "split",
         "awning": {
          "style": "rigid",
-         "colour": "#5e5d4a",
-         "fasciaColour": "#5e5d4a",
+         "colour": "#b9b7ae",
+         "fasciaColour": "#d2cfc5",
+         "luifel": {
+          "edge": "gutter",
+          "joints": "light"
+         },
          "glassBlocks": {
           "rows": 8
          },
@@ -1151,8 +1227,12 @@
         "glazing": "split",
         "awning": {
          "style": "rigid",
-         "colour": "#5e5d4a",
-         "fasciaColour": "#5e5d4a",
+         "colour": "#b9b7ae",
+         "fasciaColour": "#d2cfc5",
+         "luifel": {
+          "edge": "gutter",
+          "joints": "light"
+         },
          "glassBlocks": {
           "rows": 8
          },
@@ -1314,15 +1394,19 @@
      "brick": "#463723",
      "wallTint": "measured",
      "whitePoint": "#abaa90",
-     "glassBlock": "#545442"
+     "glassBlock": "#9aa5a3"
     },
     "ground": {
      "retailSlot": {
       "paint": "black",
       "awning": {
        "style": "rigid",
-       "colour": "#5e5d4a",
-       "fasciaColour": "#5e5d4a",
+       "colour": "#b9b7ae",
+       "fasciaColour": "#d2cfc5",
+       "luifel": {
+        "edge": "gutter",
+        "joints": "light"
+       },
        "glassBlocks": {
         "rows": 8
        },
@@ -1363,7 +1447,7 @@
      "brick": "#503e28",
      "wallTint": "measured",
      "whitePoint": "#ada98f",
-     "glassBlock": "#53523e"
+     "glassBlock": "#9aa5a3"
     },
     "overrides": {
      "bays": [
@@ -1408,8 +1492,12 @@
       "paint": "black",
       "awning": {
        "style": "rigid",
-       "colour": "#5e5d4a",
-       "fasciaColour": "#5e5d4a",
+       "colour": "#b9b7ae",
+       "fasciaColour": "#d2cfc5",
+       "luifel": {
+        "edge": "gutter",
+        "joints": "light"
+       },
        "glassBlocks": {
         "rows": 8
        },

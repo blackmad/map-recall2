@@ -7,7 +7,7 @@ import {cutGable, type GableOpening} from './shell-gable-fit';
 import {shutterLeaves, type ShutterOptions} from '../../src/canalRecall/landmarks/shutterLeaves';
 import {hoistBeamParts, type HoistBeamOptions} from '../../src/canalRecall/landmarks/hoistBeam';
 import * as T from 'three';
-import {RETAIL_BAY_DEFAULT_DEPTH_M} from '../../src/canalRecall/retailBays/types';
+import {RETAIL_BAY_DEFAULT_DEPTH_M, type SignSlots} from '../../src/canalRecall/retailBays/types';
 
 /**
  * Shared machinery for hand-modelled multi-front housing blocks on a 3DBAG LoD2.2 shell (lane hand-blocks-a-20261121),
@@ -124,6 +124,12 @@ export type RetailBayOpts = {
   storeys?: 1 | 2;
   /** Underside of a rigid canopy over the bay (m above ground). */
   canopySoffitM?: number;
+  /** Where the tenant's signs go on this building (retailBays/types.ts SignSlots); heights over the ground, `outM` from the bay's
+   *  own plane (on a set-back front: the set-back plus how far the beam stands out). Absent: the front letters its own
+   *  fascia; empty: no sign and no fascia here (the shop's name hangs on another bay). */
+  signs?: SignSlots;
+  /** How far the shopfront stands behind the pand's outline (an arcade): its business is then looked for that much further out. */
+  setbackM?: number;
 };
 /** The bay's default void depth (m); the contract's RETAIL_BAY_DEFAULT_DEPTH_M (src/canalRecall/retailBays/types.ts). */
 export const RETAIL_BAY_DEPTH_M = RETAIL_BAY_DEFAULT_DEPTH_M;
@@ -153,7 +159,7 @@ export type CutRetailBay = {
   depthM: number; askedDepthM: number;
   /** The colour of the wall band the bay is cut in (the pui paint the model draws around it). */
   wallCol: Col;
-  paint?: string; storeys?: 1 | 2; canopySoffitM?: number;
+  paint?: string; storeys?: 1 | 2; canopySoffitM?: number; signs?: SignSlots; setbackM?: number;
 };
 let RETAIL_BAYS: CutRetailBay[] = [];
 /** The bays cut since the last call, in cut order; clears the collector (one model per build). */
@@ -180,6 +186,8 @@ export function faceRetailBay(b: BuildingTools, F: Face, t0: number, t1: number,
     front: opts.front ?? null, s: [t0, t1], a: A, b: B, n, y0: y[0], y1: y[1], depthM: +depth.toFixed(3), askedDepthM: asked, wallCol: F.c,
     ...(opts.paint ? {paint: opts.paint} : {}), ...(opts.storeys ? {storeys: opts.storeys} : {}),
     ...(opts.canopySoffitM !== undefined ? {canopySoffitM: opts.canopySoffitM} : {}),
+    ...(opts.signs ? {signs: opts.signs} : {}),
+    ...(opts.setbackM ? {setbackM: opts.setbackM} : {}),
   };
   RETAIL_BAYS.push(bay);
   return bay;
@@ -431,6 +439,7 @@ function registerBay(F: Face, t: number, win: Win, o: OpenOpts) {
     depthM: +depth.toFixed(3), askedDepthM: asked, wallCol: F.c,
     ...(bay.paint ? {paint: bay.paint} : {}), ...(bay.storeys ? {storeys: bay.storeys} : {}),
     ...(bay.canopySoffitM !== undefined ? {canopySoffitM: bay.canopySoffitM} : {}),
+    ...(bay.signs ? {signs: bay.signs} : {}),
   });
 }
 /**

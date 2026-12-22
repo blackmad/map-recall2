@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Sign bays, rigid canopies, and the Kinkerstraat arcades (2026-12-22)
+
+- **Sign bays (David: "in addition to store bays, can we make sign bays so signs slot in naturally"):** `RetailBay.signs` (`retailBays/types.ts`) is the place a model gives its tenant's sign: a `main` slot (board or loose letters on the building's beam) and a small `under` slot, each a height band and a distance out from the bay. `retailBays/signBay.ts` sizes the board to the name, and `retailFront.ts` then letters the slot instead of the shop's own fascia. A bay without `signs` draws byte for byte as before. `each` keeps a sign on both streets of a corner shop (HEMA); `behindHex` is the ground under loose letters; a name the template's face cannot set legibly falls back to the bold sans.
+- **Rigid canopies (`buildingRecipe/luifel.ts`):** Jan Evertsenstraat's concrete canopies with their glass blocks, soffit lamps and sign slots. `hasRigidCanopy` (`blockFace/intent.ts`) also fixes groups declared in `continuity.canopy`, which the compiler dropped: that is why 43-142 had lost their overhangs.
+- **Shops on a street-side block stood on the wrong ground:** a compiled block face's pands took their base from the lowest corner of the whole pand, so fronts could sink behind the pavement. They now use the street side with their feet draped, citywide (`ownGround/chunkBases.ts`, `?chunkFronts=0` off).
+- **Arcades (`scripts/landmarks/arcade-kit.ts`):** four Kinkerstraat blocks were modelled with the shopfront flat on the street line. The HEMA block (265: 3.5 m deep, round columns, curved beam, HEMA in red on both streets, glazed corner stair), 109-161 (3.0 m, stone piers), 173-225 (3.5 m) and 227-263 (a walk behind single piers) are open now, with the shopfront at the back. `RetailBay.setbackM` lets a shop unit on the pand's outline still reach its set-back bay. Kinkerstraat 142-178 was checked and has no arcade.
+- **75-87's pale band** over the shops is white sheet cladding in the photo, with the signs standing in front of it; it is not an overhang.
+- Tests: `retailBays/signBay.test.ts`, `buildingRecipe/luifel.test.ts`, `ownGround/chunkFronts.test.ts`, `scripts/landmarks/arcade-kit.test.ts`. The roof golden's seven Evertsen intents were re-recorded (canopies and signs only; no roof moved).
 ## No red wedges on the asphalt (2026-12-22)
 
 - **Fault (Kinkerstraat / Nassaukade: red spikes on the carriageway):** the lane strips (`laneStrips.ts`) follow the OSM cycleway at full width, the survey draws the fietspad itself; where the two part, the strip laid red on the road. In the city: 1,859 pieces at 1,340 places, 2,201 m2.

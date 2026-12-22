@@ -1,6 +1,7 @@
 // The landmark safeguard (plan 2026-12-17, David: "be careful not to ruin landmark models by shoving a generic cafe in
 // the bottom"). Off by default; a model takes part only when the reviewed allow list names it with a shop-bearing kind;
 // protected buildings are refused by name even if listed by mistake; landmarks take aperture mode only.
+import { signSlotProblems } from './signBay.js';
 import { ALLOWED_KINDS, type RetailBay, type RetailBaysAllowList, type RetailBayMode } from './types.js';
 
 /** Names (compound-aware: Westerkerk, Rijksmuseum; never a street such as Kerkstraat) that mark a building whose ground floor must never take generic retail (Dutch and English). */
@@ -36,6 +37,7 @@ export function bayProblems(bay: RetailBay): string[] {
   if (!(bay.y0 >= -0.5 && bay.y1 > bay.y0 + 1.8 && bay.y1 < 9)) p.push(`${at}: y0 ${bay.y0} / y1 ${bay.y1} out of range`);
   if (!(bay.depthM > 0.2 && bay.depthM <= 12)) p.push(`${at}: depthM ${bay.depthM} out of range`);
   if (bay.paint !== undefined && !/^#[0-9a-f]{6}$/i.test(bay.paint)) p.push(`${at}: paint must be #rrggbb`);
+  p.push(...signSlotProblems(bay.signs, at));
   if (bay.mode !== 'open' && bay.mode !== 'aperture') p.push(`${at}: mode open or aperture`);
   return p;
 }
