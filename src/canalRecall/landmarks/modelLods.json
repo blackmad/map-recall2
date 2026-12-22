@@ -1726,16 +1726,16 @@
     }
   },
   "het-veem": {
-    "sourceHash": "39a7201c6565c934",
+    "sourceHash": "aa29bc39cce350c1",
     "buildVersion": 3,
-    "bytes": 121844,
-    "triangles": 6783,
+    "bytes": 122428,
+    "triangles": 6865,
     "far": true,
     "lod2": {
-      "sourceHash": "39a7201c6565c934",
+      "sourceHash": "aa29bc39cce350c1",
       "buildVersion": 6,
-      "bytes": 30828,
-      "triangles": 472
+      "bytes": 28848,
+      "triangles": 476
     }
   },
   "tobacco-theater": {

@@ -12079,7 +12079,7 @@
           4.8872008000000005,
           52.3903738
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -3.4332276754867053e-7,
         "modelRotationDegrees": 101.67399999999998,
         "facadeBearingDegrees": 191.67399999999998,
         "scale": 1
@@ -12090,21 +12090,21 @@
         "depthMetres": 30.039999961853027,
         "depthCoverage": 1.1052765350201808
       },
-      "triangles": 23622,
-      "bytes": 292948,
+      "triangles": 23838,
+      "bytes": 293844,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "39a7201c6565c934",
+        "sourceHash": "aa29bc39cce350c1",
         "buildVersion": 3,
-        "bytes": 121844,
-        "triangles": 6783,
+        "bytes": 122428,
+        "triangles": 6865,
         "far": true
       },
       "lod2": {
-        "sourceHash": "39a7201c6565c934",
+        "sourceHash": "aa29bc39cce350c1",
         "buildVersion": 6,
-        "bytes": 30828,
-        "triangles": 472
+        "bytes": 28848,
+        "triangles": 476
       }
     },
     "tobacco-theater": {
