@@ -594,6 +594,8 @@ export class RoadIndex extends SurfaceIndex<RoadSurface> {
   classAt(x: number, y: number, bridge = false): RoadClass | null { const k = this.findAtLevel(x, y, bridge); return k < 0 ? null : this.drawClass(k); }
   heightAt(x: number, y: number, bridge = false): number | null { const k = this.findAtLevel(x, y, bridge); return k < 0 ? null : this.records[k].h; }
   meshAt(x: number, y: number, bridge = false): RoadMesh | null { const k = this.findAtLevel(x, y, bridge); return k < 0 ? null : this.mesh(k); }
+  /** A fietspad drawn grey here (pavingRegister.ts). */
+  greyCycleAt(x: number, y: number): boolean { const k = this.find(x, y); return k >= 0 && this.drawClass(k) === 'cycle' && this.mesh(k) !== 'cycle'; }
   /** May road paint, a rail or a lane ribbon lie here: a carriageway or parking polygon, or no survey at all (the bands' fallback). */
   onRoad(x: number, y: number, bridge = false): boolean { const c = this.classAt(x, y, bridge); return c === null || c === 'carriage' || c === 'parking'; }
   /** Is any deck polygon (h ≥ 1) under the point? */

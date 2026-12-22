@@ -12,7 +12,7 @@ import type { GroundSource } from './sourceTrace.js';
 import type { PartitionFeature, PartitionGroup, Vec2 } from './groundPartition.js';
 import { decodeRoadLine, type RoadClass } from './roadCells.js';
 import { PAVEMENT_LEVEL, RoadIndex, surfaceLift, SIDEWALK_TOP, surfaceLayer, KERB_LINE_M } from './roadSurfaces.js';
-import { decodeLine, SURFACE_LAYER } from './parks.js';
+import { decodeLine, isGreyCycle, SURFACE_LAYER } from './parks.js';
 import { COURTYARD_SURFACES } from './courtyards.js';
 import { OPEN_GROUND_COVERS, OPEN_GROUND_LAYER } from './groundSurface.js';
 import { pavedAreaSurface } from './osmGround.js';
@@ -126,7 +126,7 @@ export function partitionSources(input: CellInput, o: SourceOptions = {}): Parti
   for (const c of parkCells) for (const s of c!.surfaces) {
     const rings = s.r.map(decodeLine); const id = `p${pi++}`;
     if (!near(rings)) continue;
-    const layer = SURFACE_LAYER[s.k] as GroundLayer;
+    const layer = (index && isGreyCycle(s.k, rings, (x, y) => index.greyCycleAt(x, y)) ? 'asphalt' : SURFACE_LAYER[s.k]) as GroundLayer;
     const rank = s.k === 'cycle' ? RANK.cycle : s.k === 'path' || s.k === 'paving' ? RANK.parkFoot : RANK.park;
     push(rank, layer, 0, 'park', id, rings);
   }

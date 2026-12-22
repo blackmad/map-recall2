@@ -787,7 +787,7 @@ export function buildCell(input: CellInput): BuiltCell {
   let parkStats: BuiltCell['stats']['parks'] = null;
   if (input.parks) {
     const tp = Date.now();
-    const built = input.parks.version === 2 ? buildParks(input.parks, onStreet, lod, overWater, touch, drapeBound, { ...(trialOn(input.trials, 'benchClear') ? { benchClear: true } : {}), paths: ways.filter(w => w.tags.highway && !(w.tags.tunnel && w.tags.tunnel !== 'no')).map(w => ({ points: w.points, half: w.section.halfWidth, ...(isBridgeWay(w) ? { deck: surface.height } : {}) })) }) : { layers: {}, stats: null };
+    const built = input.parks.version === 2 ? buildParks(input.parks, onStreet, lod, overWater, touch, drapeBound, { ...(trialOn(input.trials, 'benchClear') ? { benchClear: true } : {}), ...(roadIndex ? { greyCycle: (x, y) => roadIndex.greyCycleAt(x, y) } : {}), paths: ways.filter(w => w.tags.highway && !(w.tags.tunnel && w.tags.tunnel !== 'no')).map(w => ({ points: w.points, half: w.section.halfWidth, ...(isBridgeWay(w) ? { deck: surface.height } : {}) })) }) : { layers: {}, stats: null };
     addAll(built.layers, 'park');
     if (built.stats) parkStats = { ...built.stats, ms: Date.now() - tp };
   }
