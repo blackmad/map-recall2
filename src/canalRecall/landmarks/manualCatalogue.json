@@ -314751,5 +314751,372 @@
     ]
    ]
   }
+ },
+ {
+  "id": "herengracht-506-510",
+  "name": "Herengracht 506-510",
+  "modelUrl": "./models/herengracht-506-510.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012179337",
+   "NL.IMBAG.Pand.0363100012179336",
+   "NL.IMBAG.Pand.0363100012179335"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89388123,
+    52.36471719
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 36.3,
+   "widthMetres": 29.9
+  },
+  "surveyed": {
+   "anchor": [
+    4.89388123,
+    52.36471719
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012179337 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 22.1,
+  "galleryView": {
+   "yawDeg": -12,
+   "pitchDeg": 10
+  },
+  "bagYear": 1690,
+  "materialOverrides": {
+   "concrete": "#8e8b85",
+   "stone": "#e9e4d6",
+   "frame": "#ece8de",
+   "dark": "#25282a",
+   "slate": "#57483f",
+   "gold": "#2b2d2e",
+   "glass": "#4e5f68",
+   "brick": "#5d5150"
+  },
+  "attribution": {
+   "title": "Herengracht 506-510",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8939639,
+       52.3648138
+      ],
+      [
+       4.8939288,
+       52.3648185
+      ],
+      [
+       4.8938952,
+       52.3648231
+      ],
+      [
+       4.8938568,
+       52.3648283
+      ],
+      [
+       4.8937675,
+       52.3645821
+      ],
+      [
+       4.8938747,
+       52.3645678
+      ],
+      [
+       4.8938816,
+       52.3645868
+      ],
+      [
+       4.8939639,
+       52.3648138
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8938568,
+       52.3648283
+      ],
+      [
+       4.8938242,
+       52.3648327
+      ],
+      [
+       4.8937905,
+       52.3648373
+      ],
+      [
+       4.8937511,
+       52.3648426
+      ],
+      [
+       4.8937497,
+       52.3648428
+      ],
+      [
+       4.8936631,
+       52.364596
+      ],
+      [
+       4.8937675,
+       52.3645821
+      ],
+      [
+       4.8938568,
+       52.3648283
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8937497,
+       52.3648428
+      ],
+      [
+       4.8937124,
+       52.3648479
+      ],
+      [
+       4.8936802,
+       52.3648522
+      ],
+      [
+       4.8936425,
+       52.3648573
+      ],
+      [
+       4.8935368,
+       52.3645598
+      ],
+      [
+       4.8935277,
+       52.3645342
+      ],
+      [
+       4.8935513,
+       52.3645305
+      ],
+      [
+       4.8935796,
+       52.3646071
+      ],
+      [
+       4.8936631,
+       52.364596
+      ],
+      [
+       4.8937497,
+       52.3648428
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "herengracht-563-567",
+  "name": "Herengracht 563-567",
+  "modelUrl": "./models/herengracht-563-567.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012178859",
+   "NL.IMBAG.Pand.0363100012178857",
+   "NL.IMBAG.Pand.0363100012178860"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89622654,
+    52.36508335
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 34.1,
+   "widthMetres": 22.3
+  },
+  "surveyed": {
+   "anchor": [
+    4.89622654,
+    52.36508335
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012178859 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 20.8,
+  "galleryView": {
+   "yawDeg": 163,
+   "pitchDeg": 10
+  },
+  "bagYear": 1720,
+  "materialOverrides": {
+   "concrete": "#8e8b85",
+   "stone": "#e9e4d6",
+   "frame": "#ece8de",
+   "dark": "#25282a",
+   "slate": "#57483f",
+   "gold": "#2b2d2e",
+   "glass": "#4e5f68",
+   "brick": "#584b46",
+   "bronze": "#55555a"
+  },
+  "attribution": {
+   "title": "Herengracht 563-567",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.896252,
+       52.3651411
+      ],
+      [
+       4.8962094,
+       52.3651403
+      ],
+      [
+       4.8962133,
+       52.3651142
+      ],
+      [
+       4.8961762,
+       52.3651083
+      ],
+      [
+       4.8961903,
+       52.3650401
+      ],
+      [
+       4.8962035,
+       52.3650426
+      ],
+      [
+       4.8962351,
+       52.3650488
+      ],
+      [
+       4.8962627,
+       52.3650541
+      ],
+      [
+       4.8962964,
+       52.3650606
+      ],
+      [
+       4.896252,
+       52.3651411
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8963317,
+       52.3652256
+      ],
+      [
+       4.8963153,
+       52.3652597
+      ],
+      [
+       4.8962208,
+       52.365254
+      ],
+      [
+       4.896236,
+       52.3651992
+      ],
+      [
+       4.896252,
+       52.3651411
+      ],
+      [
+       4.8962964,
+       52.3650606
+      ],
+      [
+       4.8964001,
+       52.3650791
+      ],
+      [
+       4.8963317,
+       52.3652256
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8963803,
+       52.3653477
+      ],
+      [
+       4.896303,
+       52.3653317
+      ],
+      [
+       4.8963289,
+       52.3652608
+      ],
+      [
+       4.8963354,
+       52.3652613
+      ],
+      [
+       4.8963625,
+       52.3652672
+      ],
+      [
+       4.8963714,
+       52.365252
+      ],
+      [
+       4.8963951,
+       52.3652503
+      ],
+      [
+       4.8964025,
+       52.3652408
+      ],
+      [
+       4.8963317,
+       52.3652256
+      ],
+      [
+       4.8964001,
+       52.3650791
+      ],
+      [
+       4.8964301,
+       52.3650851
+      ],
+      [
+       4.8964679,
+       52.3650925
+      ],
+      [
+       4.8965043,
+       52.3650995
+      ],
+      [
+       4.8963803,
+       52.3653477
+      ]
+     ]
+    ]
+   ]
+  }
  }
 ]

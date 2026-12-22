@@ -1,0 +1,35 @@
+{
+ "id": "herengracht-563-567",
+ "name": "Herengracht 563-567",
+ "heightMetres": 20.8,
+ "galleryView": {
+  "yawDeg": 163,
+  "pitchDeg": 10
+ },
+ "bagYear": 1720,
+ "surveyedSource": "BAG pand 0363100012178859 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012178859 Herengracht 563; 0363100012178857 Herengracht 565; 0363100012178860 Herengracht 567",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#584b46",
+  "bronze": "#55555a"
+ },
+ "attribution": {
+  "title": "Herengracht 563-567",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  261,
+  263,
+  74
+ ]
+}

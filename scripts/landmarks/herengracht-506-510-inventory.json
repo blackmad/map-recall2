@@ -1,0 +1,113 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-506-510",
+ "pand": "0363100012179337",
+ "brief": "scripts/landmarks/herengracht-506-510-brief.md",
+ "signature": [
+  "h510-sea-gods",
+  "h508-tritons",
+  "h506-dolphins"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 22.5,
+   "centre": [
+    4.893806,
+    52.3648375
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_00959",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "h510-sea-gods",
+     "kind": "sculpture",
+     "where": "510: neck gable with sea gods seated on dolphins either side",
+     "approxSizeM": [
+      7.5,
+      5.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000594",
+     "how": "poly silhouettes, lumps"
+    },
+    {
+     "id": "h508-tritons",
+     "kind": "sculpture",
+     "where": "508: neck gable with tritons blowing shells either side",
+     "approxSizeM": [
+      7.5,
+      5.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000593",
+     "how": "poly silhouettes, lumps"
+    },
+    {
+     "id": "h506-dolphins",
+     "kind": "sculpture",
+     "where": "506: neck gable with a dolphin either side",
+     "approxSizeM": [
+      7.5,
+      5.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000593",
+     "how": "poly silhouettes, lumps, volute"
+    },
+    {
+     "id": "h506-door",
+     "kind": "other",
+     "where": "506: white fluted door case with a deep lid",
+     "approxSizeM": [
+      2.5,
+      4.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002970_pano_0009_000089",
+     "how": "slabs, ringSlab"
+    }
+   ]
+  },
+  {
+   "tag": "w02-193",
+   "bearing": 193,
+   "lengthM": 20.6,
+   "centre": [
+    4.8937295,
+    52.3645895
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-103",
+   "bearing": 103,
+   "lengthM": 8.7,
+   "centre": [
+    4.893568,
+    52.364571
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
