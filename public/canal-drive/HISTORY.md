@@ -18,7 +18,7 @@ The model was held since David's gallery review of 2026-10-13 ("some incorrect w
 - **Audit:** sign labels carry no material slot since today, so the slot-coverage counts leave them out.
   The 23 landmarks relettered today were re-audited: letters on the Artis aquarium and the Victoria Hotel moved 2-3 cm further out. Victoria, Perdu,
   De Balie, Pathé de Munt and the Muziekgebouw still have older findings that the letters did not cause.
-- **Still held:** David decides on a card whether the hotel goes back in the game.
+- **Hold lifted:** David said yes on a card on 2026-12-22. The compiled world cells still hold the ordinary house until the integrator's next world compile.
 
 ## Foam, Escape and Cafe Sameplace; names set in real letters; signs that drew as solid blocks (2026-12-22)
 

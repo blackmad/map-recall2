@@ -114,7 +114,7 @@ Free for Antigravity:
     walls while its own sheet marked 3, and its "street-level" frames were aerial. Every model PR needs real
     street-level frames (rider's eye height, in the game) beside the photos, and colour and glass likeness is part
     of the bar (there: ground-floor glass too dark, red brick too orange).
-    Ranked by how often they are ridden past and how well known they are (2026-12-22): Hotel Krasnapolsky (rebuilt, held until David's yes), Heineken brewery,
+    Ranked by how often they are ridden past and how well known they are (2026-12-22): Heineken brewery,
     De Hallen (ask the street-markets lane what stands on the Ten Katestraat side first), Van Gogh Museum, EYE, De Kleine Komedie,
     Compagnietheater (held). Escape's upper floors and side are still plain. Stadsschouwburg, Paradiso, De Papegaai, the
     Beurs' Beursplein side and the Carrousel casino are done (HISTORY).
@@ -1462,7 +1462,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - The low NW wing with the roof car park is a separate shell and isn't modelled.
   - Some windows are dropped at the joins between wall pieces.
 - **Bos en Lommerplein 281–307** (41 m offices, ride-visibility rank 56) is still unidentified; a brief and inventory were left untracked in the big-zuid-west lane worktree.
-- **krasnapolsky:** the Dam and Warmoesstraat fronts were rebuilt on 2026-12-22 (HISTORY). The model stays `held` until David answers the card of that day; lifting it means dropping `status` and `heldReason` in `manualCatalogue.json`, a What's New note with its pair, and a compile of the world cells at 52.3727,4.8947 (they still hold the ordinary house). Still plain shell: the Sint Jansstraat alley, the Pijlsteeg, the courtyards, 34 m of painted 19th-century Damstraat fronts and the buff-brick corner on the Oudezijds Voorburgwal.
+- **krasnapolsky:** switched on (2026-12-22, HISTORY); it shows once the world cells at 52.3727,4.8947 are compiled. Still plain shell: the Sint Jansstraat alley, the Pijlsteeg, the courtyards, 34 m of painted 19th-century Damstraat fronts and the buff-brick corner on the Oudezijds Voorburgwal.
 - **sint-jacob-plantage:** the corner balconies are drawn straight; there are no mansard dormers or roof terraces.
 - **stadhouderskade-105-114:**
   - No lettering (uns, Albert Heijn, Blokker).

@@ -21,15 +21,15 @@
   },
   "stats": {
     "buildingsModelled": {
-      "count": 1315,
-      "note": "Buildings with their own individually modelled 3D model in the ride: 916 landmark models plus 399 individually modelled ordinary buildings and blocks (the game's draw list, manual + ordinary catalogues).",
+      "count": 1316,
+      "note": "Buildings with their own individually modelled 3D model in the ride: 917 landmark models plus 399 individually modelled ordinary buildings and blocks (the game's draw list, manual + ordinary catalogues).",
       "sources": [
         "src/canalRecall/landmarks/manualCatalogue.json",
         "public/canal-drive/ordinary-buildings-data/catalogue.json"
       ]
     },
     "landmarkModels": {
-      "count": 916,
+      "count": 917,
       "note": "Of the individually modelled buildings, the ones in the landmark category (museums, churches, stations, monuments…).",
       "sources": [
         "src/canalRecall/landmarks/manualCatalogue.json"
@@ -50,7 +50,7 @@
       ]
     },
     "placesToVisit": {
-      "count": 432,
+      "count": 433,
       "note": "Destinations you can ride to and collect a stamp at: the ride's stamp pool (teachable landmarks within 4 km of the centre plus the individually modelled POIs, deduplicated).",
       "sources": [
         "public/data/extracts/amsterdam/landmarks.json",

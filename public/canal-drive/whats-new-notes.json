@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Hotel Krasnapolsky is back on the Dam",
+      "text": "The Dam showed an ordinary brown block where the grand hotel stands. Its pale stone front is there now, with brick piers, bowed balconies, dark blinds and the arched entrance. Ride round the corner for the White Room's striped arches in the Warmoesstraat.",
+      "where": [
+        4.8947,
+        52.37271
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-krasnapolsky-before.jpg",
+          "alt": "A plain brown brick block with shops",
+          "caption": "Dam — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-krasnapolsky-after.jpg",
+          "alt": "A pale stone hotel with balconies, dark blinds and an arched entrance",
+          "caption": "Dam — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-krasnapolsky-warmoesstraat-before.jpg",
+          "alt": "A narrow street along plain brown brick walls",
+          "caption": "Warmoesstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-krasnapolsky-warmoesstraat-after.jpg",
+          "alt": "Arches with dark blinds and red-striped piers under a round balcony",
+          "caption": "Warmoesstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Foam has its real front door",
       "text": "The photography museum on the Keizersgracht had a flat grey arch with its name painted on it. It has glass doors under the arch now, stone steps, the red banner, and its two brick neighbours with their high front steps.",
       "where": [
