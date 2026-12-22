@@ -746,11 +746,13 @@ export async function compileBlockFace(face: BlockFaceIntent, factsByPand: Map<s
   // Side street faces with shop use (kitRetail): before the rear grid, so the rears' budget counts them.
   const cornerShops = (built: CompiledBuilding, i: number) => {
     const p = options.kitRetail?.pands.get(intents[i].pandId);
-    // A retail-slot pand's shop is the live retail-bay layer's: no kit corner shop on its sides.
-    if (!p?.sides.length || hasRetailSlot(intents[i])) return;
+    // A retail-slot pand's front is the live retail-bay layer's: its sides take a kit corner shop only where kit-retail
+    // passed photo-read shop sides for it (`slotSides`), and with a blank fascia.
+    const slot = hasRetailSlot(intents[i]);
+    if (!p?.sides.length || (slot && !p.slotSides)) return;
     const sf = intents[i].fronts.find(fr => fr.shopfront)?.shopfront, palette = built.recipe.palette.value;
     const decision = kitDecisions?.get(intents[i].pandId), word = decision?.use === 'live' ? decision.word : sf?.sign?.text ?? (p.live?.word ? p.live.word.toUpperCase() : undefined);
-    const style = {pui: sf?.colour ?? palette.trim, fascia: sf?.fasciaColour ?? sf?.sign?.background ?? sf?.colour ?? palette.trim, glass: palette.glass, letters: sf?.sign?.textColour, sign: word && /^[A-Z0-9&'.\- ]{1,40}$/.test(word) ? word : null};
+    const style = {pui: sf?.colour ?? palette.trim, fascia: sf?.fasciaColour ?? sf?.sign?.background ?? sf?.colour ?? palette.trim, glass: palette.glass, letters: sf?.sign?.textColour, sign: !slot && word && /^[A-Z0-9&'.\- ]{1,40}$/.test(word) ? word : null};
     // Only the run of the side no face neighbour stands against (clearOfNeighbours): a shop with depth drawn on a party
     // wall stands inside the neighbour.
     const others = ground.facts.flatMap((f, j) => j === i ? [] : f.surveyFootprintPolygonsRD.map(poly => poly[0]));
