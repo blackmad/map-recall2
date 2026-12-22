@@ -22,6 +22,7 @@ import { cellBounds, elevationIndex } from './game-cells.ts';
 import { cellKey, lngLatToLocal } from '../../src/canalRecall/elevation/elevationData.ts';
 import { fromLocal, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
 import { benchesAlong, bgtParkSurface, encodeLine, distToLine, inRings, interiorPoint, playgroundKit, playgroundPiece, polygonArea, type ParkPointKind, type ParkSurface, type ParksCell, type ParksManifest } from '../../src/canalRecall/ownGround/parks.ts';
+import { clearGeneric } from '../../src/canalRecall/playPlaces/clearGeneric.ts';
 
 type Vec2 = [number, number];
 type LngLat = [number, number];
@@ -472,7 +473,7 @@ async function main(): Promise<void> {
   const written: string[] = [];
   for (const [key, c] of [...cells].sort()) {
     if (!c.surfaces.length && !c.hedges.length && !c.lines.length && !c.points.length) continue;
-    const gz = gzipSync(Buffer.from(JSON.stringify(c)), { level: 9 });
+    const gz = gzipSync(Buffer.from(JSON.stringify(clearGeneric(c as unknown as ParksCell).cell)), { level: 9 }); // no generic pieces where a real playground stands
     writeFileSync(`${OUT}/cells/${key}.json.gz`, gz); bytes += gz.length; written.push(key);
   }
   const report = {

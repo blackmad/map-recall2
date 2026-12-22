@@ -55,6 +55,24 @@ export class IconSoup {
       }
     });
   }
+  /** A rounded body (an animal, a cushion of flowers): `n` faces round, half as many bands. */
+  blob(c: V, r: V, hex: string, n = 8): void {
+    const m = Math.max(3, n >> 1), at = (i: number, k: number): V => {
+      const a = i / m * Math.PI - Math.PI / 2, t = k / n * Math.PI * 2;
+      return [c[0] + r[0] * Math.cos(a) * Math.cos(t), c[1] + r[1] * Math.cos(a) * Math.sin(t), c[2] + r[2] * Math.sin(a)];
+    };
+    for (let i = 0; i < m; i++) for (let k = 0; k < n; k++) {
+      if (i > 0) this.tri(at(i, k), at(i, k + 1), at(i + 1, k + 1), hex);
+      if (i < m - 1) this.tri(at(i, k), at(i + 1, k + 1), at(i + 1, k), hex);
+      else if (i === m - 1 && m > 1) this.tri(at(i, k), at(i, k + 1), at(m, 0), hex);
+    }
+  }
+  /** Another soup set down at x, y, z and turned by `yaw`. */
+  add(part: IconSoup, x: number, y: number, z = 0, yaw = 0): void {
+    const c = Math.cos(yaw), s = Math.sin(yaw), q = part.p;
+    for (let i = 0; i < q.length; i += 3) this.p.push(x + q[i] * c - q[i + 1] * s, y + q[i] * s + q[i + 1] * c, z + q[i + 2]);
+    for (const v of part.c) this.c.push(v);
+  }
   done(): IconArrays { return { positions: Float32Array.from(this.p), colours: Float32Array.from(this.c), triangles: this.p.length / 9 }; }
 }
 

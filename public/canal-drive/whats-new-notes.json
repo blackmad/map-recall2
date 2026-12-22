@@ -3,6 +3,64 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The real playground in the Vondelpark",
+      "text": "The Aldo van Eyck playground by the bandstand now has what is really there: the round concrete sandpit, the climbing mound of wooden posts, the climbing dome and the nine turning bars, each in its own spot.",
+      "where": [
+        4.87133,
+        52.35937
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-vondelpark-playground-before.jpg",
+          "alt": "The playground behind its hedge with only a few generic pieces",
+          "caption": "Vondelpark — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.44,
+              0.7,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-vondelpark-playground-after.jpg",
+          "alt": "The same playground with its climbing mound, turning bars, sandpit wall, gate and sign",
+          "caption": "Vondelpark — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "De Dierencapel, with its animals",
+      "text": "The children's farm on the Bickersgracht has its own barn, sheds, fences and painted gate, with goats and sheep in the yard and hens beside the lawn.",
+      "where": [
+        4.88874,
+        52.38597
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-dierencapel-before.jpg",
+          "alt": "Plain brick houses where the farm stands",
+          "caption": "Bickersgracht — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.3,
+              0.8,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-dierencapel-after.jpg",
+          "alt": "The farm's barn, tiled pavilion, fences, flower boxes, hens and goats",
+          "caption": "Bickersgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Harbour cranes along the water",
       "text": "Sixteen real cranes now stand where they do in the city, from the old round one at the Entrepotdok to the big blue ones at the NDSM shipyard and the container bridges in the harbour. The big harbour cranes turn slowly.",
       "where": [

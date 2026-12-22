@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## A real playground and a real children's farm (2026-12-22)
+
+David: "playgrounds would be cool but only if they were exact with what was there (ditto kinderboderijs)". One of each is built for him to judge; no more until he has.
+
+- **Vondelpark playground by Aldo van Eyck** (`playPlaces/vondelVanEyck.ts`) and **De Dierencapel** (`playPlaces/dierencapel.ts`, its painted gate in `dierencapelArch.ts`). Each part is drawn from a dated photo and lists what no photo shows in `unconfirmed`. They stand in the street icon layer, one mesh a part; `?playPlaces=0` leaves them out.
+- **Method:** the 2026 aerial photo (PDOK `2026_orthoHR`, 5-8 cm) for positions, two or more 2025 panoramas for heights and shapes, the BAG outline for walls. The turning bars fit five panoramas within 7 cm. About 90 of the climbing mound's 214 posts are read; the rest, mostly on the pond side, are estimated.
+- **Sources that do not work:** the city publishes no equipment dataset and the base map has 198 untyped play points, mostly of 2017. OpenStreetMap has 1,779 playgrounds in the city box, 1,201 of the mapped areas with no equipment.
+- **How many could follow:** in a random 160 playgrounds, 39 % have three panoramas since 2023 within 20 m; in 16 of those looked at, about 10 were clear to see. That is roughly 400 playgrounds. Of the 15 or so farms De Dierencapel is the one with a street camera within 20 m of its middle all along its side; seven more have one within 45 m (not looked at), the rest none.
+- `scripts/own-ground/clear-play-places.ts` takes the generic pieces and the doubled fence out of parks-v1 inside a real place, and sets a tree height the register lacks. parks-v1 still draws 1,232 invented pieces elsewhere (`gen: 1`).
+
 ## Harbour cranes and herring stalls (2026-12-22)
 
 David on the wind turbines: "what other iconic non-building stuff can we find and model?", then "harbour cranes yes, herring stalls yes".
