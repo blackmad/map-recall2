@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## Ditches under their banks, and buildings that stayed in the air (2026-12-22, second random ride)
+
+- **Water above the land (Bloemendalergouw 52.40807, 5.02485; Slochterweg 52.41893, 4.94697):** a two-tone strip beside the road, half blue and half pale. `water-levels.json` has levels from AGV's peilgebieden only; Noord and Waterland belong to another waterschap, and so do strips west and south of the city, so 7,100 polygons sat at the canal belt's -0.40 m NAP. 5,115 of 12,779 polygons stood above half their own bank, up to 3.6 m. The pale strip was the flat overview, seen under the raised sheet through the cut land.
+- **Fix:** `elevation/bankLevels.ts` + `scripts/own-ground/settle-bank-levels.ts` read the level from the relief 2.5 m outside the shore: low bank (10th percentile) less 0.25 m, touching waters within 0.4 m share a level. 5,014 polygons lowered, 101 left above half their bank. AGV levels are untouched, and so is water whose banks are mostly above the default (IJ, IJmeer, Nieuwe Meer). Run it again after `build-polder-levels.ts`. The real HHNK levels would be better; its server is not reachable from the cloud.
+- **Ditch banks:** polder water with less than 1.2 m of bank drew the canals' brick wall and coping. `water.ts DITCH` gives it grass, earth and a timber edge (`quayWallMesh`).
+- **Buildings 5 m too high (Etnastraat 52.35655, 4.76724; Valburgdreef 52.30153, 4.98272):** a baked cell more than 2.1 km behind the rider lets its CPU positions go (`bakedCoarse.ts settle`) but kept `liftable`, so `reliftNear` never fetched it again. A cell settled before its relief came kept its buildings at z 0 for the whole session. It is now fetched and lifted again on the way back. Seen in the game: 5_-8 with `lift: false` on return before, lifted after.
 ## Rooms chunks see the buildings across the courtyard (2026-12-22)
 
 Note 536f9c62 (AH Karel du Jardinstraat, pand 0363100012134773): an empty grey room with the AH stickers. A store's
