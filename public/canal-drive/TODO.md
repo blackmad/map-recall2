@@ -1496,7 +1496,9 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
 - **Ready-painted facade pictures:** `?lookAtlas=extract` (with `signFlush=0`) makes a phone's houses drawable about 7 s sooner in the cloud, for 3 MB more download. Needs
   a rule that rebuilds the file whenever the painter changes, and flush signs in the file.
 - **A phone builds a shop's room and its house in separate jobs**, and the far shells of the neighbouring map squares only at about 30 s; the compiled city covers for them.
-- **World shells (8.5 MB) are asked for only after the ride is set up**, 2 to 4 s after their cells; ask with the cells.
+- **Asking for the world shells earlier gains nothing** (measured 2026-12-22, desktop size, 50 Mbps): all six at the Dam are drawn 4 s before the ride starts.
+- **Long steps left on a one-minute ride in the cloud:** taking in new houses (`features-set`, 15 ms typical, 60 to 200 at worst), `label-place` 20 to 58, reading a ground cell's OSM file
+  up to 67. The first two already work in slices of a few ms, so part of this is the four busy cores: rank them on a real machine before changing more.
 - **One ground cell still costs 13 to 20 s of CPU in the cloud:** garbage collection, seamTears.ts, greenBeds.ts and surveyMarkings.ts lead the profile.
 
 ## Engine round 2026-11-27 (P1) — HISTORY round 20261127b; waiting on David's ride
