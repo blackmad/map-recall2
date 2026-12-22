@@ -7,11 +7,9 @@ const table = JSON.parse(fs.readFileSync(new URL('../../public/data/extracts/ams
 const all = Object.values(table.tiles).flat();
 const local = (ring: readonly Pt[]): Pt[] => ring.map(p => [(p[0] - ring[0][0]) * 111_320 * Math.cos((ring[0][1] * Math.PI) / 180), (p[1] - ring[0][1]) * 111_320]);
 
-test('the Esso at Marnixstraat has a roof (feedback 06126adc)', () => {
-  const near = all.filter(s => s.ring.some(p => Math.abs(p[0] - 4.87702) < 0.0004 && Math.abs(p[1] - 52.36982) < 0.0003));
-  assert.equal(near.length, 1);
-  assert.equal(near[0].look, 'esso');
-  assert.ok(near[0].top > 5 && near[0].top < 6);
+test('the Esso at Marnixstraat 250 (feedback 06126adc) has a model of its own, so no generated roof there', () => {
+  assert.ok(!all.some(s => s.ring.some(p => Math.abs(p[0] - 4.87702) < 0.0004 && Math.abs(p[1] - 52.36982) < 0.0003)));
+  assert.ok(all.some(s => s.look === 'esso'));
 });
 test('every station: room to drive under, posts and pumps under the roof, a known brand', () => {
   assert.ok(all.length >= 50, `${all.length} stations`);

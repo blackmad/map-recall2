@@ -31,7 +31,7 @@ notes he withdrew). The other faults were traced to a cause and counted over the
   56 of them stand at an OSM fuel station inside our tiles. `src/canalRecall/fuelStations.ts` draws each as tile features: roof, the brand's bands,
   posts, islands, pumps, so they bake and fade like houses (`?fuelStations=0` off). Outline and height (AHN, 52 of 56; the others 5.1 m) are measured,
   the liveries read by eye from street panoramas of 51; where the posts and pumps stand is assumed. OSM's other stations have no roof in
-  the BGT and are not drawn.
+  the BGT and are not drawn. The Esso at Marnixstraat 250 has a landmark model of its own (`modelled` in `canopies.json`), so 55 are generated.
 - **"I unexpectedly turned back into a bike when I passed under this bridge" (b1da7fb7, Wielingenstraat; `check:under-bridges`):** he was sailing. The
   map's water polygons stop at some bridges, so `isWater` said land there, and Free Ride lands a vessel at any bank beside a street: the bridge itself.
   Earlier attempts rode over the bridge by bike and car and saw nothing. 178 of 1,076 bridges over a named water had such a hole, 35 have one now.

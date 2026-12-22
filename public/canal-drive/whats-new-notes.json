@@ -4,21 +4,21 @@
     {
       "date": "2026-12-22",
       "title": "Petrol stations have their roof and pumps",
-      "text": "A petrol station was a small shop beside an empty yard. 56 stations in and around the city now have their roof on posts, in the brand's own colours, with pumps underneath. The outline and height of each roof are the real ones; where the posts and pumps stand is a guess.",
+      "text": "A petrol station was a small shop beside an empty yard. 55 stations in and around the city now have their roof on posts, in the brand's own colours, with pumps underneath. The outline and height of each roof are the real ones; where the posts and pumps stand is a guess.",
       "where": [
-        4.87702,
-        52.36982
+        4.92667,
+        52.34755
       ],
       "images": [
         {
-          "src": "whats-new/2026-12-22-petrol-before.jpg",
-          "alt": "An empty paved yard in front of a car park",
-          "caption": "Marnixstraat — Before"
+          "src": "whats-new/2026-12-22-petrol-shell-before.jpg",
+          "alt": "A small shop beside an empty yard",
+          "caption": "Gooiseweg — Before"
         },
         {
-          "src": "whats-new/2026-12-22-petrol-after.jpg",
-          "alt": "A petrol station roof with a red and white edge, posts and pumps",
-          "caption": "Marnixstraat — After"
+          "src": "whats-new/2026-12-22-petrol-shell-after.jpg",
+          "alt": "A petrol station roof with a white, yellow and red edge, posts and pumps",
+          "caption": "Gooiseweg — After"
         }
       ]
     },
