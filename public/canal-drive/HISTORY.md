@@ -6,7 +6,7 @@ David asked for shops that look better and load faster. Off by default until Dav
 
 - **Why today's rooms look dark:** their colours are pulled toward glass-dark (`glassTone`) and shaded as an outside wall. **Why they come late:** each
   room is a second worker job that lays the whole block's walls out again; on the Kalverstraat those jobs are 82 % of the workers' time.
-- **The kit** (`src/canalRecall/roomKit/`): 32 modules (a wall of shoes, a rail of shirts, a sweet barrel, a cafe bar) modelled once in code at three levels,
+- **The kit** (`src/canalRecall/roomKit/`): 31 modules (a wall of shoes, a rail of shirts, a sweet barrel, a cafe bar) modelled once in code at three levels,
   their light baked into the vertices, one file a trade (`npx tsx scripts/room-kit/build.ts` -> `public/canal-drive/room-kit/`). A shop is a recipe:
   palette row, layout, seed (`layout.ts`). `layer.ts` draws every module as one instanced mesh a level.
 - **No second job:** the walls chunk records each window bay (`shopSlot.ts`, `slots.ts`) and the rooms travel with it (`Chunk.kitRooms`), so a room is there
