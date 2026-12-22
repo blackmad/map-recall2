@@ -1,5 +1,5 @@
 {
-  "toolchain": "52ac4265d7f7d6b3319adcf41a84b2864af8cd21b1579712bc30fabce3104350",
+  "toolchain": "dfbb8695b36c6f827ca77f517ae6ab20edb530ccfc27de7bebb81a3eb889dc11",
   "models": {
     "abn-amro-hoofdkantoor": "7c4d295be5942aea3f67bb7e27173678ee012e79581cd7a1435885812e58482d",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -437,6 +437,7 @@
     "keizersgracht-486-506": "5242dc12ba7603fed34e5d55251d2083988a5bd1dfcc69d59160c8dd8c986397",
     "keizersgracht-529-537": "d1408c2964795899948e81a2c2bf648685fefbdd3c8971e2372e66d3e0d4fc84",
     "keizersgracht-557-565": "ceaa994020b6bc2ffa1893083ee7d5c5497ba186101ab2c14cbe18afc8fb9abd",
+    "keizersgracht-574-590": "9146a8043a79b60fb69e41e270c8ac8658ddc3a07893557e07ecc61df2941e0f",
     "keizersgrachtkerk": "3a0d0bee38045766edb4936053083600e907ef7191bb0160483c780d486ebaa0",
     "kesbeke": "30cbcbc7cf69695e54933c4f00765cb9edfc8810be38643f7fbb5348988e9edf",
     "kesbeke-shop": "c8fd32b4fe61880b3efa0307367b03af1bf0b160fe0e4161845819a4b7c7a0a0",
@@ -723,6 +724,7 @@
     "prins-hendrikkade-96-107": "a124940695388ea5567b5c2485c6cec030dc39471db867cc20031f2d7888ccf7",
     "prinsengracht-186-192": "208367f0ccf8cf2045fc43fb2a883777d9812394411ee696f213e1e8420fff07",
     "prinsengracht-318-332": "6a5e9b3715a8d7a55691acaf86fd9f98fabff0bc7e0350a8d2834a01b84bbb55",
+    "prinsengracht-336-350": "8b1ab24e66a8426a360613b4719411c4a317a1caf870470456a6f4a91e301750",
     "prinsengracht-375-411": "5148af6701462e85354f3fba298ab8adbf0552bb8ceddc344da4bdb9a4c87a1d",
     "prinsengracht-499": "db4297906eac05ba7af24cf12e9d6abc4fd46db19879a89e83140df5496f7fdb",
     "prinsengracht-505-509": "9c13c1a8498f5f0b058b2497d8ecda72cf469ad94442ca6f43c02c2452a7c647",
@@ -730,7 +732,7 @@
     "prinsengracht-533-551": "a0cf730a4b815b992b7450cf13bec3b13e90afd00d02bcb6b7ae1c06e17b5c99",
     "prinsengracht-555": "aac841b3a816b5a147fe6ee461785de67e4f62a03ac1dc60e9d0a4d4231cadc7",
     "prinsengracht-571-573": "1e5f2ad1e054b8494227161070b583836c04d943f037b95c31fd1d62d9ce0668",
-    "prinsengracht-646-652-vijzelgracht-1-7": "3a8b246f86821dfc41888d02b40beca671d7dd70cabadc0b5a1a5b77f999e851",
+    "prinsengracht-646-652-vijzelgracht-1-7": "c6c6b40527a9fbe6e74d966a1b6bc253ec0ac41f2531ec80d98c55aa61a3db04",
     "prinsengracht-791-807": "770f8c5a1d04a32f10d02a8ba912183c2d6ee9a9e47e68d32b1a0e739282d88c",
     "prinsengracht-808": "c830d852e2de104deaab5ff81101b590ea35cba62b1fe104d98a0403cd6940bb",
     "pulitzer-amsterdam": "08fb035d5f9bf65fd5237802efb9307cc221bbbe0c20a38ca15fbc6b9b8a9f4f",

@@ -1,0 +1,38 @@
+{
+ "id": "keizersgracht-574-590",
+ "name": "Keizersgracht 574-590",
+ "heightMetres": 18.3,
+ "galleryView": {
+  "yawDeg": -45,
+  "pitchDeg": 10
+ },
+ "bagYear": 1740,
+ "surveyedSource": "BAG pand 0363100012171583 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 8 panden",
+ "identity": {
+  "addresses": "panden 0363100012171583 Keizersgracht 588-590; 0363100012171440 Keizersgracht 586; 0363100012171436 Keizersgracht 584; 0363100012171435 Keizersgracht 582; 0363100100092426 Keizersgracht 580; 0363100012177436 Keizersgracht 578; 0363100012177435 Keizersgracht 576; 0363100012177434 Keizersgracht 574",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#75655a",
+  "pink": "#6f5a50",
+  "ochre": "#dcd8cc",
+  "bronze": "#47413f",
+  "red": "#a0583f",
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68"
+ },
+ "attribution": {
+  "title": "Keizersgracht 574-590",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  223,
+  133,
+  314
+ ]
+}

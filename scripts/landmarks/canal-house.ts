@@ -27,6 +27,7 @@ export type CanalHouse = {
   shell: Partial<HouseShell> & {ridge: number; eaves?: number; depth?: number} | null;
   /** a gabled house; without it `cornice` */ gable?: HouseGable;
   cornice?: CorniceSpec;
+  /** its own roof tiles, where they differ from the row's */ roof?: Col;
   extra?: (b: BuildingTools, F: FR) => void;
 };
 export type CorniceSpec = {
@@ -89,6 +90,14 @@ export function archMouth(b: BuildingTools, F: FR, s: number, y0: number, y: num
   poly(b, F.f, s, y, [...half(r + band), ...half(r).reverse()], out, c.ring, 0);
 }
 
+/** The white edging that follows a swept gable's sides, `side` from the shoulder to the neck's top, half widths off the axis `m`. */
+export function sweptEdge(t: BuildingTools, f: FR, m: number, side: [number, number][], col: Col) {
+  for (const e of [-1, 1]) for (let k = 0; k < side.length - 1; k++) {
+    const [x, y] = side[k], [u, v] = side[k + 1], l = Math.hypot(u - x, v - y), nx = (v - y) / l * 0.1, ny = (x - u) / l * 0.1, q: [number, number][] = [[e * x, y], [e * (x + nx), y + ny], [e * (u + nx), v + ny], [e * u, v]];
+    poly(t, f.f, m, 0, e > 0 ? q : q.reverse(), 0.53, col, -0.46);
+  }
+}
+
 type Surface = {type: string; rings: number[][][]};
 export type RowSource = {surfaces: Surface[]; nativeRings: number[][][]; surfacePand: number[]};
 /** A crowstep gable in one outline, cap stones on its steps, its lights on the face. */
@@ -145,6 +154,7 @@ export function canalRow(b: BuildingTools, source: RowSource, houses: CanalHouse
   const lines = houses.map(h => h.at), exposed = onFront(lines), wall = (k: number) => houses.find(h => h.k === k)!.wall;
   buildHandBlock(b, {
     src: {...source, surfacePand: shells.pands, surfaces: shells.surfaces} as never, fronts, wall: houses[0].wall, roof: c.roof, ledge: c.stone,
+    ...(houses.some(h => h.roof) ? {roofFor: (q: {rings: number[][][]}) => { const r = q.rings[0], n = r.length; return houses.find(h => h.roof && h.k === nearestRing(rings, r.reduce((v, p) => v + p[0], 0) / n, r.reduce((v, p) => v + p[2], 0) / n))?.roof ?? c.roof; }} : {}),
     setbackAbove: 99, setbackColour: houses[0].wall, gridDefaults: {depth: 0.15, edge: 0.07, frame: c.frame},
     wallFor: w => wall(nearestRing(rings, w.cx, w.cz)), shellWallFor: gableEndsOn(lines, c.roof),
     plain: w => partyWall(w) || !exposed(w) || w.len < 1.2,

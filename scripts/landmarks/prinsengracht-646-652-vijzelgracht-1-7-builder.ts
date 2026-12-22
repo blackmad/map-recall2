@@ -5,7 +5,7 @@ import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
 import {cells, faceWindow, line, pair, windowKinds, type FR} from './canal-monument-row-kit';
 import {crest} from './canal-gables';
 import {stoop} from './canal-front-kit';
-import {anchors, canalRow, puiPosts, type CanalHouse, type RowSource} from './canal-house';
+import {anchors, canalRow, puiPosts, sweptEdge, type CanalHouse, type RowSource} from './canal-house';
 import source from './prinsengracht-646-652-vijzelgracht-1-7-footprints.json';
 
 /**
@@ -20,13 +20,6 @@ const at = (s: number, w: number, y: [number, number], o: Win['o'], more: Partia
 const arc = (r: number, h: number, n = 14) => Array.from({length: n + 1}, (_, i): [number, number] => [r * Math.cos(Math.PI * i / n), h * Math.sin(Math.PI * i / n)]);
 const canal = 'w01-13', street = 'w02-283';
 
-/** The white edging that follows a swept gable's sides, with its rounded head. */
-function sweptEdge(t: BuildingTools, f: FR, m: number, side: [number, number][]) {
-  for (const e of [-1, 1]) for (let k = 0; k < side.length - 1; k++) {
-    const [x, y] = side[k], [u, v] = side[k + 1], l = Math.hypot(u - x, v - y), nx = (v - y) / l * 0.1, ny = (x - u) / l * 0.1, q: [number, number][] = [[e * x, y], [e * (x + nx), y + ny], [e * (u + nx), v + ny], [e * u, v]];
-    poly(t, f.f, m, 0, e > 0 ? q : q.reverse(), 0.53, C.stone, -0.46);
-  }
-}
 /** The white dormer of 648 and 650: swept cheeks, a pointed head, a hoist beam. */
 function sweptDormer(t: BuildingTools, f: FR, s: number, y: number) {
   slab(t, f.f, s, y, 1.4, 1.75, 1.3, C.stone, -1.45); faceWindow(t, f, s, y + 0.38, 0.95, 1.25, -0.1, FD); poly(t, f.f, s, y + 1.75, [[0.82, 0], [0, 0.42], [-0.82, 0]], 1.45, C.stone, -1.45);
@@ -75,7 +68,7 @@ export function buildPrinsengracht646652Vijzelgracht17(_w: number, _d: number, b
       shell: {ridge: 14.0, eaves: 9.6, across: true, acrossOnFront: true, rear: 9.6},
       gable: {axis: m, neckHalf: 1.1, shoulderY: 11.05, footY: 10.95, clawTopY: 14, corniceY: 14.45, corniceH: 0.3, corniceHalf: 1.3, apexY: 15.5, crown: 'segment', hoist: 13.9, step: {swept: true, coping: 0.05, steps: side, lights: [{s: m, w: 1.2, y: [11.3, 12.55]}]}},
       extra: (t, f) => {
-        sweptEdge(t, f, m, side); slab(t, f.f, m, 14.45, 2.5, 0.2, 0.62, C.stone, -0.46); slab(t, f.f, m, 14.65, 2.75, 0.14, 0.78, C.stone, -0.5); poly(t, f.f, m, 14.79, arc(1.3, 0.55), 0.55, C.stone, -0.45); poly(t, f.f, m, 14.79, [...arc(1.36, 0.63), ...arc(1.2, 0.47).reverse()], 0.75, C.stone, -0.5);
+        sweptEdge(t, f, m, side, C.stone); slab(t, f.f, m, 14.45, 2.5, 0.2, 0.62, C.stone, -0.46); slab(t, f.f, m, 14.65, 2.75, 0.14, 0.78, C.stone, -0.5); poly(t, f.f, m, 14.79, arc(1.3, 0.55), 0.55, C.stone, -0.45); poly(t, f.f, m, 14.79, [...arc(1.36, 0.63), ...arc(1.2, 0.47).reverse()], 0.75, C.stone, -0.5);
         for (const s of [0.34, f.len - 0.34]) slab(t, f.f, s, 9.55, 0.52, 1.5, 0.44, C.red, -0.45); // the front runs up past the canal side's eaves
         for (const e of [-1, 1]) crest(t, f.f, m + e * 2.4, 11.15, 0.4, 'vase', C.stone, 0.0);
         for (const s of [0.13, 1.88, 3.47, f.len - 0.13]) slab(t, f.f, s, 0.06, 0.24, 5.0, 0.14, C.wood, 0); for (const s of [1.0, 4.35]) slab(t, f.f, s, 0.06, 1.5, 1.0, 0.08, C.wood, 0); longBand(t, f, 0, f.len, 5.05, 5.25, 0.16, C.wood); longBand(t, f, 0, f.len + 0.05, 5.25, 5.45, 0.4, C.wood);
@@ -98,7 +91,7 @@ export function buildPrinsengracht646652Vijzelgracht17(_w: number, _d: number, b
       wins: [...[7.3, 10.1].map(y => at(c[0], 0.78, [y, y === 7.3 ? 9.1 : 11.15], SASH(2, 3))), ...[7.3, 10.1].map(y => at(c[2], 0.78, [y, y === 7.3 ? 9.1 : 11.15], SASH(2, 3))), at(m, 1.2, [7.3, 9.1], SASH(3, 3)), at(m, 1.2, [9.7, 11.15], SASH(3, 3)), ...cells([1.2, 3.02], 1.2, [pair(4.65, 6.5)], SASH(4, 3)), at(0.95, 1.15, [1.2, 3.85], SHOP(1)), at(2.17, 0.85, [0.3, 3.85], DOOR(2.9)), at(3.3, 1.15, [1.2, 3.85], SHOP(1))],
       shell: {ridge: 13.8, rear: 11},
       gable: {axis: m, neckHalf: 0.8, shoulderY: 11.6, footY: 11.5, clawTopY: 13.8, corniceY: 13.85, corniceH: 0.2, corniceHalf: 1.0, apexY: 14.5, crown: 'triangle', hoist: 13.35, step: {swept: true, coping: 0.05, steps: side, lights: [{s: m, w: 0.78, y: [11.85, 12.75]}]}},
-      extra: (t, f) => { sweptEdge(t, f, m, side); slab(t, f.f, m, 13.85, 1.85, 0.22, 0.66, C.stone, -0.46); slab(t, f.f, m, 14.07, 2.05, 0.1, 0.78, C.stone, -0.5); poly(t, f.f, m, 14.17, [[1.0, 0], [0, 0.42], [-1.0, 0]], 0.7, C.stone, -0.48); for (const e of [-1, 1]) crest(t, f.f, m + e * 1.78, 11.72, 0.38, 'vase', C.stone, 0.0); longBand(t, f, 0, f.len, 4.1, 4.35, 0.3, C.stone); anchors(t, f, [[1.44, 6.95], [2.76, 6.95], [1.44, 9.45], [2.76, 9.45]], C.iron); }});
+      extra: (t, f) => { sweptEdge(t, f, m, side, C.stone); slab(t, f.f, m, 13.85, 1.85, 0.22, 0.66, C.stone, -0.46); slab(t, f.f, m, 14.07, 2.05, 0.1, 0.78, C.stone, -0.5); poly(t, f.f, m, 14.17, [[1.0, 0], [0, 0.42], [-1.0, 0]], 0.7, C.stone, -0.48); for (const e of [-1, 1]) crest(t, f.f, m + e * 1.78, 11.72, 0.38, 'vase', C.stone, 0.0); longBand(t, f, 0, f.len, 4.1, 4.35, 0.3, C.stone); anchors(t, f, [[1.44, 6.95], [2.76, 6.95], [1.44, 9.45], [2.76, 9.45]], C.iron); }});
   }
   { // ---- Vijzelgracht 1: stepped gable of about 1900, three round-headed lights under one white hood mould, tall cross windows, a grey showroom front
     const c = [1.35, 3.2, 5.05], m = 3.2;

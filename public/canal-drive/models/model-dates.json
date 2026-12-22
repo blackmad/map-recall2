@@ -6281,6 +6281,11 @@
       "version": "654c22a0c017ed62",
       "dateSource": "asset-update"
     },
+    "keizersgracht-574-590": {
+      "updatedAt": "2026-12-22T20:18:26.163Z",
+      "version": "f23f2ea05dd40999",
+      "dateSource": "asset-update"
+    },
     "keizersgrachtkerk": {
       "updatedAt": "2026-12-01T21:06:58.173Z",
       "version": "096f85959e2ed030",
@@ -10394,6 +10399,11 @@
     "prinsengracht-318-332.lod2": {
       "updatedAt": "2026-12-22T19:26:33.727Z",
       "version": "4842c78779287ee5",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-336-350": {
+      "updatedAt": "2026-12-22T20:13:19.411Z",
+      "version": "52b452c98135f33e",
       "dateSource": "asset-update"
     },
     "prinsengracht-375-411": {
