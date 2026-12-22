@@ -28,15 +28,16 @@ export type Plain = {
 /**
  * The same tools with everything `d` metres lower and nothing below 0. A photo's grid counts from the survey's ground, often half a metre
  * under the pavement the model stands on: the table keeps the photo's own heights, the model starts at the pavement.
+ * `floor` under 0 (down to -0.48): a row on a sloping street steps down house by house, and each wall goes on under its own pavement.
  */
-export function sunk(b: BuildingTools, d: number): BuildingTools {
+export function sunk(b: BuildingTools, d: number, floor = 0): BuildingTools {
   return {...b,
     add: (g, c, x, y, z, angle) => {
       const p = g.getAttribute('position'), at = y ?? 0;
-      for (let i = 0; i < p.count; i++) p.setY(i, Math.max(-at, p.getY(i) - d));
+      for (let i = 0; i < p.count; i++) p.setY(i, Math.max(floor - at, p.getY(i) - d));
       p.needsUpdate = true; b.add(g, c, x, y, z, angle);
     },
-    box: (x, y, z, w, h, dp, c, angle) => { const y0 = Math.max(0, y - d), y1 = y + h - d; if (y1 > y0) b.box(x, y0, z, w, y1 - y0, dp, c, angle); }};
+    box: (x, y, z, w, h, dp, c, angle) => { const y0 = Math.max(floor, y - d), y1 = y + h - d; if (y1 > y0) b.box(x, y0, z, w, y1 - y0, dp, c, angle); }};
 }
 
 /** n equal windows from `t0` with step `d`, on every height in `ys`. */
@@ -139,4 +140,18 @@ export function wallGable(b: BuildingTools, G: Uv, o: {t0: number; t1: number; y
   extrude(b, G, [[t0, y0], [t1, y0], [t1, eave], [t0 + m, apex], [t0, eave]], 'v', T, o.back, c);
   const s = (apex - eave) / m, side = (dir: number, out: number, lo: number, hi: number): P2[] => { const e = t0 + m + dir * (m + out); return [[e, eave - out * s + lo], [t0 + m, apex + lo], [t0 + m, apex + hi], [e, eave - out * s + hi]]; };
   for (const dir of [-1, 1]) { extrude(b, G, side(dir, 0.18, 0.02, 0.15), 'v', -0.2, o.back, o.roof); if (o.boards) extrude(b, G, side(dir, 0.18, -0.24, 0.17), 'v', -0.28, -0.21, o.boards); }
+}
+
+/**
+ * A cream dormer standing over a gutter, `v` behind the wall, with a flat lid and, on old houses, the hoisting beam out of its top.
+ * `y` its foot, `h` to the lid.
+ */
+export function lidDormer(b: BuildingTools, G: Uv, o: {t: number; y: number; w: number; h: number; v: number; back?: number; c?: Col; beam?: Col; cols?: number}) {
+  const c = o.c ?? 'stone', t0 = o.t - o.w / 2, ring: P2[] = [[t0, o.v], [t0 + o.w, o.v], [t0 + o.w, o.v + (o.back ?? 2)], [t0, o.v + (o.back ?? 2)]];
+  resetFaces();
+  const f = ring.map((p, i) => face(G.fr(p, ring[(i + 1) % 4]), o.y, o.y + o.h, c))[0];
+  light(b, f, {t: o.w / 2, y: o.y + 0.16, w: o.w - 0.36, h: o.h - 0.42, cols: o.cols ?? 2, depth: 0.08, edge: 0.06, bar: 0.05});
+  flushFaces(b); G.capUp(b, ring, o.y + o.h, 'slate'); G.capDown(b, ring, o.y, c);
+  slab(b, f.f, o.w / 2, o.y + o.h - 0.13, o.w + 0.26, 0.17, 0.14, c, -0.04);
+  if (o.beam) slab(b, f.f, o.w / 2, o.y + o.h + 0.05, 0.13, 0.17, 0.95, o.beam, -0.6);
 }

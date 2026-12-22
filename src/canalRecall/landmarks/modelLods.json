@@ -12362,7 +12362,7 @@
  },
  "zeeburgerdijk-blauwehuis": {
   "lod2": {
-   "sourceHash": "6bfa9b0e41ea4c3f",
+   "sourceHash": "de11c7e2a2e6611f",
    "buildVersion": 6,
    "bytes": 9136,
    "triangles": 257
@@ -12385,52 +12385,52 @@
   }
  },
  "zeeburgerpad-west": {
-  "sourceHash": "834c8c1be610e862",
+  "sourceHash": "62809bdec0d777db",
   "buildVersion": 2,
-  "bytes": 41408,
-  "triangles": 1835,
+  "bytes": 42824,
+  "triangles": 1845,
   "lod2": {
-   "sourceHash": "834c8c1be610e862",
+   "sourceHash": "62809bdec0d777db",
    "buildVersion": 6,
-   "bytes": 20732,
+   "bytes": 21156,
    "triangles": 973
   }
  },
  "zeeburgerpad-midden": {
-  "sourceHash": "8617c2946dfa84b4",
+  "sourceHash": "89950f09e4e7379a",
   "buildVersion": 2,
-  "bytes": 40060,
-  "triangles": 1854,
+  "bytes": 41080,
+  "triangles": 1835,
   "lod2": {
-   "sourceHash": "8617c2946dfa84b4",
+   "sourceHash": "89950f09e4e7379a",
    "buildVersion": 6,
-   "bytes": 19948,
-   "triangles": 888
+   "bytes": 20064,
+   "triangles": 868
   }
  },
  "zeeburgerpad-oost": {
-  "sourceHash": "6aadebe38c236b8c",
+  "sourceHash": "295e50de35235a19",
   "buildVersion": 2,
-  "bytes": 46316,
-  "triangles": 2206,
+  "bytes": 47728,
+  "triangles": 2217,
   "lod2": {
-   "sourceHash": "6aadebe38c236b8c",
+   "sourceHash": "295e50de35235a19",
    "buildVersion": 6,
-   "bytes": 16964,
+   "bytes": 17376,
    "triangles": 600,
    "cap": 600
   }
  },
  "zeeburgerpad-rij": {
-  "sourceHash": "85d99b18b859f38d",
+  "sourceHash": "1a772f7e4a69800e",
   "buildVersion": 2,
-  "bytes": 38320,
+  "bytes": 39540,
   "triangles": 1792,
   "lod2": {
-   "sourceHash": "85d99b18b859f38d",
+   "sourceHash": "1a772f7e4a69800e",
    "buildVersion": 6,
-   "bytes": 15672,
-   "triangles": 599,
+   "bytes": 16084,
+   "triangles": 600,
    "cap": 600
   }
  },
@@ -12461,14 +12461,14 @@
   }
  },
  "zeeburgerpad-studios": {
-  "sourceHash": "686fc070aaaae8f0",
+  "sourceHash": "741ec867a09a8583",
   "buildVersion": 2,
-  "bytes": 47432,
-  "triangles": 2539,
+  "bytes": 48824,
+  "triangles": 2548,
   "lod2": {
-   "sourceHash": "686fc070aaaae8f0",
+   "sourceHash": "741ec867a09a8583",
    "buildVersion": 6,
-   "bytes": 15524,
+   "bytes": 15920,
    "triangles": 599,
    "cap": 600
   }
@@ -12510,6 +12510,79 @@
    "bytes": 13776,
    "triangles": 595,
    "cap": 600
+  }
+ },
+ "zeeburgerdijk-1889": {
+  "sourceHash": "48db2ad6c11bae58",
+  "buildVersion": 2,
+  "bytes": 70264,
+  "triangles": 4020,
+  "lod2": {
+   "sourceHash": "48db2ad6c11bae58",
+   "buildVersion": 6,
+   "bytes": 17156,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "zeeburgerdijk-1914-west": {
+  "sourceHash": "ab2efa8c8c956814",
+  "buildVersion": 2,
+  "bytes": 46868,
+  "triangles": 2434,
+  "lod2": {
+   "sourceHash": "ab2efa8c8c956814",
+   "buildVersion": 6,
+   "bytes": 22168,
+   "triangles": 972
+  }
+ },
+ "zeeburgerdijk-school-1900": {
+  "sourceHash": "fe88f0a7caff40fb",
+  "buildVersion": 2,
+  "bytes": 37128,
+  "triangles": 1732,
+  "lod2": {
+   "sourceHash": "fe88f0a7caff40fb",
+   "buildVersion": 6,
+   "bytes": 14820,
+   "triangles": 549
+  }
+ },
+ "zeeburgerdijk-19a": {
+  "sourceHash": "f8ee138c2cd6a71f",
+  "buildVersion": 2,
+  "bytes": 50196,
+  "triangles": 2697,
+  "lod2": {
+   "sourceHash": "f8ee138c2cd6a71f",
+   "buildVersion": 6,
+   "bytes": 17856,
+   "triangles": 754
+  }
+ },
+ "zeeburgerdijk-1914-midden": {
+  "sourceHash": "3bfbf46ffee44235",
+  "buildVersion": 2,
+  "bytes": 45244,
+  "triangles": 2422,
+  "lod2": {
+   "sourceHash": "3bfbf46ffee44235",
+   "buildVersion": 6,
+   "bytes": 22700,
+   "triangles": 1020
+  }
+ },
+ "zeeburgerdijk-1914-oost": {
+  "sourceHash": "f9c171011a0932af",
+  "buildVersion": 2,
+  "bytes": 45828,
+  "triangles": 2341,
+  "lod2": {
+   "sourceHash": "f9c171011a0932af",
+   "buildVersion": 6,
+   "bytes": 21532,
+   "triangles": 932
   }
  }
 }

@@ -24,8 +24,8 @@ function kwikFit(tools: BuildingTools) {
   const b = sunk(tools, 0.7), xs = Array.from({length: 12}, (_, i) => 3.9 + i * 3.72), posts = Array.from({length: 10}, (_, i) => 2.3 + i * 3.7), two: Size = {w: 2.75, h: 1.45, at: [1.38], edge: 0.1};
   const v = plain(b, {a: [-36.4, 12.27], c: [12.46, 11.75], depth: 20.5, top: 12.9, wall: 'brick', roofing: 'slate', roof: {kind: 'flat', edge: 'concrete', edgeH: 0.14},
     front: [...each(xs, [6.45, 10.08], two), span(0.05, 0.75, 5.3, 7, {bars: [1.4, 2.8, 4.9]}), span(0.1, 1.95, 0.72, 3.35, {bars: [0.8, 1.35, 1.9, 2.45], cols: 2, frame: 'concrete'}),
-      ...posts.slice(0, 6).map((p, i): Light => i === 1 || i > 3 ? span(p + 0.35, p + 3.35, 0.72, 3.35, {depth: 0.5, back: 'bronze', frame: 'concrete'}) : span(p + 0.35, p + 3.35, 0.72, 3.35, {bars: [0.75, 1.3, 1.85, 2.4], cols: 3, frame: 'concrete'})),
-      span(24.85, 27.85, 0.72, 3.35, {at: [1], bars: [2.1]}), span(28.55, 31.55, 0.72, 4.2, {at: [1.8], bars: [2.1, 3.3], frame: 'bronze'}), span(32.25, 35.2, 1.6, 3.3, {bars: [0.9, 2.4], frame: 'bronze'}),
+      ...posts.slice(0, 6).map((p, i): Light => i === 1 || i > 3 ? span(p + 0.35, p + 3.35, 0.72, 3.35, {shop: true, frame: 'concrete'}) : span(p + 0.35, p + 3.35, 0.72, 3.35, {shop: true, bars: [0.75, 1.3, 1.85, 2.4], cols: 3, frame: 'concrete'})),
+      span(24.85, 27.85, 0.72, 3.35, {shop: true, at: [1], bars: [2.1]}), span(28.55, 31.55, 0.72, 4.2, {at: [1.8], bars: [2.1, 3.3], frame: 'bronze'}), span(32.25, 35.2, 1.6, 3.3, {bars: [0.9, 2.4], frame: 'bronze'}),
       span(35.85, 42.6, 0.72, 4.25, {depth: 0.5, back: 'bronze', frame: 'brick', edge: 0.06})],
     back: row(3, 3.9, 12, [1.6, 6.45, 10.08], two), left: each([5, 10, 15], [6.45, 10.08], two), right: each([5, 10, 15], [6.45, 10.08], two),
     slabs: [...xs.slice(0, 11).map(t => [t + 1.86, 10.08, 0.9, 1.45, 0.04, 'stone'] as [number, number, number, number, number, Col]), ...posts.map(t => [t, 0.6, 0.62, 4.42, 0.05, 'stone'] as [number, number, number, number, number, Col]),
@@ -43,7 +43,7 @@ function whiteWorkshops(tools: BuildingTools) {
     front: [span(2.0, 5.3, 0.55, 2.6, {back: 'sandstone', frame: 'concrete', bars: [0.6, 1.2, 1.8]}), span(6.05, 9.7, 0.55, 3.15, {back: 'sandstone', frame: 'concrete', cols: 2}), span(10.2, 11.3, 0.55, 2.35, {back: 'sandstone', frame: 'concrete'})], back: row(2.5, 3, 3, [1.8], {w: 1.6, h: 1.1})});
   slab(b, l.F.f, 9.95, 3.1, 0.22, 0.75, 0.16, 'red');
   plain(b, {a: P([0.24, 12.6]), c: P([10.58, 12.48]), depth: 22, top: 4.3, wall: 'stone', roofing: 'slate', roof,
-    front: [span(0.45, 3.75, 0.55, 2.75, {depth: 0.5, back: 'bronze', frame: 'concrete'}), span(4.45, 5.4, 0.55, 2.1, {back: 'blue', frame: 'blue'}), span(5.85, 7.8, 1.65, 0.9, {cols: 2}), span(8.65, 9.8, 0.55, 2.0, {frame: 'bronze', depth: 0.3})], back: row(2, 3, 3, [1.8], {w: 1.6, h: 1.1}),
+    front: [span(0.45, 3.75, 0.55, 2.75, {shop: true, frame: 'concrete'}), span(4.45, 5.4, 0.55, 2.1, {back: 'blue', frame: 'blue'}), span(5.85, 7.8, 1.65, 0.9, {cols: 2}), span(8.65, 9.8, 0.55, 2.0, {frame: 'bronze', depth: 0.3})], back: row(2, 3, 3, [1.8], {w: 1.6, h: 1.1}),
     slabs: [[5.15, 3.3, 10.3, 1.0, 0.18, 'stone'], [4.1, 0.5, 0.6, 0.6, 0.04, 'blue'], [7.0, 0.5, 3.1, 0.6, 0.04, 'blue'], [10.05, 0.5, 0.4, 0.6, 0.04, 'blue'], [8.2, 1.7, 0.5, 0.7, 0.04, 'blue']]});
   // the raised roof lights of both
   l.G.prism(b, [[2.4, 8.2], [18.8, 8.2], [18.8, 12.2], [2.4, 12.2]], 4.2, 5.75, 'concrete', 'slate');
@@ -72,7 +72,7 @@ function muralHall(tools: BuildingTools) {
 function foodHall(tools: BuildingTools) {
   const b = sunk(tools, 0.75), P = at(-117.302, 2.469), a = P([-15.5, 10.7]), c = P([15.1, 10.48]);
   const v = plain(b, {a, c, depth: 1.5, top: 5.2, wall: 'bronze', roofing: 'slate', roof: {kind: 'flat', edge: 'bronze', edgeH: 0.25},
-    front: [span(0.75, 2.75, 0.95, 3.65, {cols: 2, bars: [2.7]}), span(2.85, 4.85, 0.95, 3.65, {cols: 2, bars: [2.7]}), span(12.5, 15.4, 0.78, 3.5, {cols: 3, bars: [2.65], frame: 'concrete'}), span(15.5, 18.4, 0.78, 3.5, {cols: 3, bars: [2.65], frame: 'concrete'}), span(19.5, 22.75, 1.0, 3.6, {cols: 4, bars: [2.5]}), span(23.4, 26.4, 1.0, 3.6, {cols: 3, bars: [2.5]}), span(27.0, 30.0, 1.0, 3.6, {cols: 3, bars: [2.5]})],
+    front: [span(0.75, 2.75, 0.95, 3.65, {shop: true, cols: 2, bars: [2.7]}), span(2.85, 4.85, 0.95, 3.65, {shop: true, cols: 2, bars: [2.7]}), span(12.5, 15.4, 0.78, 3.5, {shop: true, cols: 3, bars: [2.65], frame: 'concrete'}), span(15.5, 18.4, 0.78, 3.5, {shop: true, cols: 3, bars: [2.65], frame: 'concrete'}), span(19.5, 22.75, 1.0, 3.6, {shop: true, cols: 4, bars: [2.5]}), span(23.4, 26.4, 1.0, 3.6, {shop: true, cols: 3, bars: [2.5]}), span(27.0, 30.0, 1.0, 3.6, {shop: true, cols: 3, bars: [2.5]})],
     slabs: [[0.35, 0.6, 0.65, 4.3, 0.08, 'pink'], [5.75, 0.6, 1.6, 4.3, 0.08, 'pink'], ...[6.8, 11.15, 19.1, 23.1].map(t => [t, 0.6, 0.26, 4.4, 0.12, 'gold'] as [number, number, number, number, number, Col]), [9.3, 3.55, 0.65, 0.85, 0.05, 'sandstone'], [8.7, 2.65, 3.6, 0.12, 0.1, 'concrete']]});
   wallLetters(b, v.F.f, 'Foodhal', 9.2, 2.95, 0.36, 1.7, 'stone', 0.03, 0.05);
   // the hall behind: one long grey roof, its east end shorter
@@ -98,7 +98,7 @@ function towerWest(tools: BuildingTools) {
 }
 function towerEast(tools: BuildingTools) {
   const b = sunk(tools, 0.5), P = at(-36.283, -2.861), f = (t: number): P2 => P([-17.51 + t, 11.48]);
-  plain(b, {...RED, a: f(0), c: f(16.15), depth: 20.8, skew: [-1.8, 0], top: 20.6, front: [fins(8.4, 15.9, 14.3, 1.75), fins(8.4, 15.9, 16.85, 1.75), fins(0.25, 4.0, 2.2, 3.7), fins(4.2, 16.0, 2.2, 3.7), {...slot, t: 6.2, y: 7.95}, {...slot, t: 6.2, y: 11.3}, {...slot, t: 13.6, y: 7.95}, {...slot, t: 13.6, y: 11.3}], back: row(3, 4, 3, [2.2, 8, 11.4, 15.5], slot), left: each([4, 9, 14], [8, 11.4, 15.5], slot), right: [span(9.4, 14.4, 14.6, 5.2, {cols: 8, bars: [2.6], frame: 'pink'}), span(14.6, 19.6, 14.6, 5.2, {cols: 8, bars: [2.6], frame: 'pink'})], slabs: joints(16.1, [6.9, 10.4, 13.7, 19.4])});
+  plain(b, {...RED, a: f(0), c: f(16.15), depth: 20.8, skew: [-1.8, 0], top: 20.6, front: [fins(8.4, 15.9, 14.3, 1.75), fins(8.4, 15.9, 16.85, 1.75), {...fins(0.25, 4.0, 2.2, 3.7), shop: true}, {...fins(4.2, 16.0, 2.2, 3.7), shop: true}, {...slot, t: 6.2, y: 7.95}, {...slot, t: 6.2, y: 11.3}, {...slot, t: 13.6, y: 7.95}, {...slot, t: 13.6, y: 11.3}], back: row(3, 4, 3, [2.2, 8, 11.4, 15.5], slot), left: each([4, 9, 14], [8, 11.4, 15.5], slot), right: [span(9.4, 14.4, 14.6, 5.2, {cols: 8, bars: [2.6], frame: 'pink'}), span(14.6, 19.6, 14.6, 5.2, {cols: 8, bars: [2.6], frame: 'pink'})], slabs: joints(16.1, [6.9, 10.4, 13.7, 19.4])});
   plain(b, {...RED, a: f(16.2), c: f(35.78), depth: 20.8, top: 13.95, front: [...each([17.35, 21.0, 24.7, 28.3, 31.9].map(t => t - 16.2), [7.95, 11.3], slot), fins(0.15, 13.0, 2.2, 3.7), span(14.6, 18.1, 0.55, 5.4, {depth: 0.5, back: 'bronze', frame: 'red'})], back: row(3, 4, 4, [2.2, 8, 11.4], slot), right: each([4, 9, 14], [8, 11.4], slot), slabs: joints(19.5, [6.9, 10.4, 13.3])});
 }
 
@@ -107,7 +107,7 @@ function canopyHomes(tools: BuildingTools) {
   const v = plain(b, {a, c, depth: 11.6, top: 10.35, wall: 'brick', roofing: 'slate',
     front: [span(0.5, 3.6, 5.75, 2.05, {at: [2.1], edge: 0.12}), span(5.5, 6.75, 5.75, 1.6, {edge: 0.14}), span(7.25, 8.5, 5.75, 1.6, {edge: 0.14}), span(10.35, 13.25, 5.75, 2.05, {at: [0.85], edge: 0.12}),
       span(2.0, 3.6, 8.45, 1.1, {cols: 2}), span(5.3, 6.25, 8.45, 1.05), span(7.5, 8.75, 8.45, 1.35), span(10.2, 12.2, 8.45, 1.35, {cols: 2}),
-      span(0.8, 3.65, 0.83, 3.25, {depth: 0.5, back: 'bronze', bars: [2.55], frame: 'concrete'}), span(5.7, 6.75, 0.83, 3.1, {bars: [2.25], frame: 'bronze', depth: 0.3}), span(7.35, 8.4, 0.83, 3.1, {bars: [2.25], frame: 'bronze', depth: 0.3}), span(10.4, 11.2, 1.25, 2.1), span(11.3, 12.2, 0.83, 2.55), span(12.3, 13.2, 1.25, 2.1)],
+      span(0.8, 3.65, 0.83, 3.25, {shop: true, bars: [2.55], frame: 'concrete'}), span(5.7, 6.75, 0.83, 3.1, {bars: [2.25], frame: 'bronze', depth: 0.3}), span(7.35, 8.4, 0.83, 3.1, {bars: [2.25], frame: 'bronze', depth: 0.3}), span(10.4, 13.2, 0.83, 2.55, {shop: true, at: [0.85, 1.85], bar: 0.1})],
     back: row(2, 3.4, 4, [5.75, 8.45], {w: 1.5, h: 1.35, cols: 2}), left: each([4, 8], [5.75], {w: 1.2, h: 1.4}), right: each([4, 8], [5.75], {w: 1.2, h: 1.4}),
     slabs: [[3.55, 4.32, 7.0, 0.72, 0.14, 'stone'], [10.85, 4.32, 7.1, 0.72, 0.14, 'blue'], [5.35, 0.6, 0.55, 3.7, 0.1, 'stone'], [7.05, 0.6, 0.5, 3.7, 0.1, 'stone'], [8.75, 0.6, 0.55, 3.7, 0.1, 'stone']],
     pipes: [[7.05, 'stone']], balconies: [{t0: 0.02, w: 14.4, d: 1.05, y: 8.25, slab: 'sandstone', rail: 'bronze'}]});
@@ -122,7 +122,7 @@ function canopyHomes(tools: BuildingTools) {
 function timberYard(tools: BuildingTools) {
   const b = sunk(tools, 0.3), P = at(-113.283, 8.672), blue: Partial<Light> = {frame: 'blue', edge: 0.14};
   const v = plain(b, {a: P([-32, 4.65]), c: P([3.9, 4.22]), depth: 19.9, top: 7.6, wall: 'concrete', roofing: 'slate', roof: {kind: 'pitched', ridge: 9.5, c: 'slate', over: 0.12, gutter: 'bronze'}, foot: {h: 1.12, c: 'sandstone'},
-    front: [span(11.9, 17.2, 0.33, 4.4, {depth: 0.5, frame: 'blue', back: 'bronze', edge: 0.12}), span(19.1, 20.9, 1.3, 1.2, {...blue, at: [1.0]}), span(25.4, 26.9, 1.75, 0.8, blue), span(28.1, 30.1, 1.3, 1.2, {...blue, cols: 2}), span(26.0, 27.4, 4.65, 1.55, {frame: 'sandstone', edge: 0.12, back: 'stone'})],
+    front: [span(11.9, 17.2, 0.33, 4.4, {shop: true, frame: 'blue', edge: 0.12}), span(19.1, 20.9, 1.3, 1.2, {...blue, at: [1.0]}), span(25.4, 26.9, 1.75, 0.8, blue), span(28.1, 30.1, 1.3, 1.2, {...blue, cols: 2}), span(26.0, 27.4, 4.65, 1.55, {frame: 'sandstone', edge: 0.12, back: 'stone'})],
     back: row(4, 7, 5, [2], {w: 3, h: 2}), slabs: [[14.4, 5.1, 6.1, 2.3, 0.14, 'stone'], [7.55, 2.85, 3.5, 3.65, 0.12, 'stone'], [1.75, 3.8, 3.1, 2.5, 0.12, 'green'], [34.0, 2.85, 3.7, 3.75, 0.12, 'stone'], [18.35, 1.25, 0.85, 1.35, 0.08, 'blue']]});
   wallLetters(b, v.F.f, 'PontMeyer', 13.6, 5.95, 0.72, 4.0, 'bronze', 0.15, 0.05); paint(b, v.F, [[16.2, 6.1], [16.65, 5.85], [17.1, 6.1], [17.1, 6.65], [16.65, 6.9], [16.2, 6.65]], 'blue', 0.18);
   wallLetters(b, v.F.f, 'BESTEL', 7.2, 5.6, 0.42, 1.9, 'bronze', 0.13, 0.04); wallLetters(b, v.F.f, '24', 6.65, 4.15, 1.05, 1.4, 'green', 0.13, 0.04); wallLetters(b, v.F.f, '7', 8.7, 4.15, 1.05, 0.8, 'green', 0.13, 0.04); paint(b, v.F, [[7.62, 4.1], [7.78, 4.1], [8.16, 5.25], [8.0, 5.25]], 'green', 0.17); paint(b, v.F, box(6.2, 8.9, 3.4, 3.8), 'bronze', 0.17);
@@ -164,9 +164,9 @@ function archHall(tools: BuildingTools) {
 }
 
 function whiteFramedShop(tools: BuildingTools) {
-  const b = sunk(tools, 0.6), P = at(77.82, -3.847), strip = {bars: [0.95], edge: 0.1, bar: 0.09};
+  const b = sunk(tools, 0.6), P = at(77.82, -3.847), strip = {shop: true, bars: [0.95], edge: 0.1, bar: 0.09};
   plain(b, {a: P([-17.39, 11.99]), c: P([17.57, 11.64]), depth: 22.2, top: 4.6, wall: 'concrete', roofing: 'slate',
-    front: [...([[0.15, 4.2], [4.6, 9.2], [9.85, 14.5], [25.5, 30.5], [31.3, 34.8]] as P2[]).map(([p, q]) => span(p, q, 1.5, 1.85, {...strip, cols: Math.round((q - p) / 0.92)})), span(14.95, 16.9, 0.63, 2.75, {...strip, cols: 3}), span(17.05, 19.75, 0.63, 2.75, {cols: 3, bars: [2.1], depth: 0.4}), span(20.4, 22.0, 0.63, 2.75, {...strip, cols: 2}), span(22.15, 24.9, 0.63, 2.75, {...strip, cols: 3})],
+    front: [...([[0.15, 4.2], [4.6, 9.2], [9.85, 14.5], [25.5, 30.5], [31.3, 34.8]] as P2[]).map(([p, q]) => span(p, q, 1.5, 1.85, {...strip, cols: Math.round((q - p) / 0.92)})), span(14.95, 16.9, 0.63, 2.75, {...strip, cols: 3}), span(17.05, 19.75, 0.63, 2.75, {shop: true, cols: 3, bars: [2.1], depth: 0.4}), span(20.4, 22.0, 0.63, 2.75, {...strip, cols: 2}), span(22.15, 24.9, 0.63, 2.75, {...strip, cols: 3})],
     back: row(3, 4.8, 7, [1.6], {w: 2.4, h: 1.1, cols: 2}), left: each([4, 9, 14], [1.6], {w: 2, h: 1.1}), right: each([4, 9, 14], [1.6], {w: 2, h: 1.1}),
     slabs: [[17.5, 3.55, 35.2, 1.32, 0.28, 'sandstone'], [20.05, 0.63, 0.28, 2.9, 0.1, 'stone'], ...[4.4, 9.5, 14.72, 25.2, 30.9].map(t => [t, 0.6, 0.18, 2.95, 0.08, 'stone'] as [number, number, number, number, number, Col])]});
 }

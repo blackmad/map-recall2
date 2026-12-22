@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Zeeburgerdijk: the rows of 1889 and 1914, two old schools, and live rooms behind photographed glass (2026-12-22)
+
+Twenty-three more buildings on the north side. Count 18,755 → 18,778.
+
+- **Row of 1889, 8 panden** (`zeeburgerdijk-1889`): one house function, eight lines of colour and door side, plus the corner cafe. 10,900 triangles.
+- **Row of 1914, 11 panden** (`zeeburgerdijk-1914-west`/`-midden`/`-oost`): one mirrored house with a table of tops (cornice, raised wall, gable, shoulder) and ground floors. 6,300 each.
+- **Schools** (`zeeburgerdijk-school-1900`, `zeeburgerdijk-19a`, both in `zeeburgerdijk-scholen-builder.ts`): half a front drawn once and turned round. 5,600 and 6,600 triangles.
+- **Kit:** `plain-front-kit.ts` gained `lidDormer` and a floor for `sunk`, for a row on a sloping street.
+- **Live shop rooms (David, 2026-12-22 18:53 UTC: keep them live):** seven of these models tag their shop glass (`shop: true`), so the game draws the present tenant's
+  room behind the building's own photographed bars: `scripts/retail-bays/allow.json` mode `aperture`, then `extract-glb-apertures.ts --publish --only=<ids>`. First use of
+  that mode in the live game. `hostSigns` in the allow list keeps the game from writing a second name where the model carries the real board. Salsa te Gusto and Zeeburg
+  Autoverhuur show only closed gates on every photo, so they have no room.
+- **Fixed:** `extract-glb-apertures.ts` knew only the first pand of a model of several, so the other shops never matched.
+
 ## Zeeburgerdijk: the terrace of 1927 and the corner blocks of 1913 (2026-12-22)
 
 Twenty more buildings on the Zeeburgerdijk, both designs that repeat. Count 18,735 → 18,755.

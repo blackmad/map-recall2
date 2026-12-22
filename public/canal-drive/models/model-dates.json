@@ -14106,6 +14106,81 @@
       "version": "a1af1672d49d3572",
       "dateSource": "asset-update"
     },
+    "zeeburgerdijk-1889": {
+      "updatedAt": "2026-12-22T19:13:28.638Z",
+      "version": "48db2ad6c11bae58",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-1889.lod1": {
+      "updatedAt": "2026-12-22T19:16:42.790Z",
+      "version": "4096e371c6bbac78",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-1889.lod2": {
+      "updatedAt": "2026-12-22T19:16:53.806Z",
+      "version": "3e87b2a22e79774b",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-1914-midden": {
+      "updatedAt": "2026-12-22T19:08:31.934Z",
+      "version": "3bfbf46ffee44235",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-1914-midden.lod1": {
+      "updatedAt": "2026-12-22T19:16:43.226Z",
+      "version": "c5c690d733007b04",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-1914-midden.lod2": {
+      "updatedAt": "2026-12-22T19:16:55.870Z",
+      "version": "2a520a36f1c3589a",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-1914-oost": {
+      "updatedAt": "2026-12-22T19:08:40.286Z",
+      "version": "f9c171011a0932af",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-1914-oost.lod1": {
+      "updatedAt": "2026-12-22T19:16:43.322Z",
+      "version": "0a0527fe4ae2f5c8",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-1914-oost.lod2": {
+      "updatedAt": "2026-12-22T19:16:56.402Z",
+      "version": "7da57a5373b066e3",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-1914-west": {
+      "updatedAt": "2026-12-22T19:08:23.742Z",
+      "version": "ab2efa8c8c956814",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-1914-west.lod1": {
+      "updatedAt": "2026-12-22T19:16:42.934Z",
+      "version": "003d0af7fe59542a",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-1914-west.lod2": {
+      "updatedAt": "2026-12-22T19:16:54.402Z",
+      "version": "35f24a765c44a339",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-19a": {
+      "updatedAt": "2026-12-22T19:13:45.362Z",
+      "version": "f8ee138c2cd6a71f",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-19a.lod1": {
+      "updatedAt": "2026-12-22T19:16:43.130Z",
+      "version": "8eae77659d987670",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-19a.lod2": {
+      "updatedAt": "2026-12-22T19:16:55.294Z",
+      "version": "363f68001462eeae",
+      "dateSource": "asset-update"
+    },
     "zeeburgerdijk-59-109": {
       "updatedAt": "2026-12-12T03:16:01.345Z",
       "version": "1821ba0ae43f62e7",
@@ -14122,8 +14197,8 @@
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-blauwehuis": {
-      "updatedAt": "2026-12-22T17:57:00.973Z",
-      "version": "6bfa9b0e41ea4c3f",
+      "updatedAt": "2026-12-22T18:57:58.658Z",
+      "version": "de11c7e2a2e6611f",
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-blauwehuis.lod2": {
@@ -14216,14 +14291,49 @@
       "version": "0c87e6b7138a9c9f",
       "dateSource": "asset-update"
     },
+    "zeeburgerdijk-school-1900": {
+      "updatedAt": "2026-12-22T19:10:38.082Z",
+      "version": "fe88f0a7caff40fb",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-school-1900.lod1": {
+      "updatedAt": "2026-12-22T19:16:43.026Z",
+      "version": "5244a3d9f1968410",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-school-1900.lod2": {
+      "updatedAt": "2026-12-22T19:16:54.718Z",
+      "version": "d767cbe2288ae69c",
+      "dateSource": "asset-update"
+    },
     "zeeburgerdijk-terras-oost": {
       "updatedAt": "2026-12-22T18:36:31.889Z",
       "version": "30ee1cb73849ef33",
       "dateSource": "asset-update"
     },
+    "zeeburgerdijk-terras-oost.lod1": {
+      "updatedAt": "2026-12-22T18:46:05.033Z",
+      "version": "cfb7ad6611c6d64b",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-terras-oost.lod2": {
+      "updatedAt": "2026-12-22T18:46:07.797Z",
+      "version": "3f5e8c140d889e57",
+      "dateSource": "asset-update"
+    },
     "zeeburgerdijk-terras-west": {
       "updatedAt": "2026-12-22T18:36:21.961Z",
       "version": "edb8634f798b64ca",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-terras-west.lod1": {
+      "updatedAt": "2026-12-22T18:46:04.945Z",
+      "version": "25199129088006fb",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-terras-west.lod2": {
+      "updatedAt": "2026-12-22T18:46:07.177Z",
+      "version": "0f4f555b40dc29f2",
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-topgevel": {
@@ -14239,6 +14349,16 @@
     "zeeburgerdijk-topgevels": {
       "updatedAt": "2026-12-22T18:41:40.709Z",
       "version": "fdf93c640461bb15",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-topgevels.lod1": {
+      "updatedAt": "2026-12-22T18:46:05.129Z",
+      "version": "f9ce9693db26d4e0",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-topgevels.lod2": {
+      "updatedAt": "2026-12-22T18:46:08.693Z",
+      "version": "61e76d192329cd0f",
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-toren": {
@@ -14317,78 +14437,78 @@
       "dateSource": "asset-update"
     },
     "zeeburgerpad-midden": {
-      "updatedAt": "2026-12-22T18:17:03.101Z",
-      "version": "8617c2946dfa84b4",
+      "updatedAt": "2026-12-22T18:57:26.542Z",
+      "version": "89950f09e4e7379a",
       "dateSource": "asset-update"
     },
     "zeeburgerpad-midden.lod1": {
-      "updatedAt": "2026-12-22T18:27:43.037Z",
-      "version": "e03bc81a135262b1",
+      "updatedAt": "2026-12-22T19:16:42.366Z",
+      "version": "79b3b94ac2daf818",
       "dateSource": "asset-update"
     },
     "zeeburgerpad-midden.lod2": {
-      "updatedAt": "2026-12-22T18:27:49.137Z",
-      "version": "df3d021cbda913af",
+      "updatedAt": "2026-12-22T19:16:47.822Z",
+      "version": "8408425fa7d1f823",
       "dateSource": "asset-update"
     },
     "zeeburgerpad-oost": {
-      "updatedAt": "2026-12-22T18:45:54.569Z",
-      "version": "6aadebe38c236b8c",
+      "updatedAt": "2026-12-22T18:57:34.630Z",
+      "version": "295e50de35235a19",
       "dateSource": "asset-update"
     },
     "zeeburgerpad-oost.lod1": {
-      "updatedAt": "2026-12-22T18:27:43.137Z",
-      "version": "fc8b511fb549fe4b",
+      "updatedAt": "2026-12-22T19:16:42.462Z",
+      "version": "a64a9bfe9d14849c",
       "dateSource": "asset-update"
     },
     "zeeburgerpad-oost.lod2": {
-      "updatedAt": "2026-12-22T18:27:50.133Z",
-      "version": "5bdb932d914fa007",
+      "updatedAt": "2026-12-22T19:16:48.838Z",
+      "version": "00df72c42977c25b",
       "dateSource": "asset-update"
     },
     "zeeburgerpad-rij": {
-      "updatedAt": "2026-12-22T18:27:18.885Z",
-      "version": "85d99b18b859f38d",
+      "updatedAt": "2026-12-22T18:57:42.662Z",
+      "version": "1a772f7e4a69800e",
       "dateSource": "asset-update"
     },
     "zeeburgerpad-rij.lod1": {
-      "updatedAt": "2026-12-22T18:27:43.237Z",
-      "version": "1008e4f48de7b938",
+      "updatedAt": "2026-12-22T19:16:42.554Z",
+      "version": "499c701c54989fa1",
       "dateSource": "asset-update"
     },
     "zeeburgerpad-rij.lod2": {
-      "updatedAt": "2026-12-22T18:27:53.669Z",
-      "version": "3ab2bfcc842a6a9c",
+      "updatedAt": "2026-12-22T19:16:51.038Z",
+      "version": "a78fafa649cfe819",
       "dateSource": "asset-update"
     },
     "zeeburgerpad-studios": {
-      "updatedAt": "2026-12-22T18:26:46.409Z",
-      "version": "686fc070aaaae8f0",
+      "updatedAt": "2026-12-22T19:00:02.318Z",
+      "version": "741ec867a09a8583",
       "dateSource": "asset-update"
     },
     "zeeburgerpad-studios.lod1": {
-      "updatedAt": "2026-12-22T18:27:43.557Z",
-      "version": "734a8d71946b973e",
+      "updatedAt": "2026-12-22T19:16:42.654Z",
+      "version": "769b0e0cbb5a4a17",
       "dateSource": "asset-update"
     },
     "zeeburgerpad-studios.lod2": {
-      "updatedAt": "2026-12-22T18:27:57.821Z",
-      "version": "4d4c4c20d80b1059",
+      "updatedAt": "2026-12-22T19:16:53.230Z",
+      "version": "df1023e78be86259",
       "dateSource": "asset-update"
     },
     "zeeburgerpad-west": {
-      "updatedAt": "2026-12-22T18:16:54.521Z",
-      "version": "834c8c1be610e862",
+      "updatedAt": "2026-12-22T18:57:17.066Z",
+      "version": "62809bdec0d777db",
       "dateSource": "asset-update"
     },
     "zeeburgerpad-west.lod1": {
-      "updatedAt": "2026-12-22T18:27:42.933Z",
-      "version": "7529d3f57296a347",
+      "updatedAt": "2026-12-22T19:16:42.254Z",
+      "version": "6a8e737bea632bb2",
       "dateSource": "asset-update"
     },
     "zeeburgerpad-west.lod2": {
-      "updatedAt": "2026-12-22T18:27:46.269Z",
-      "version": "fc4339f3c39fb2d9",
+      "updatedAt": "2026-12-22T19:16:45.950Z",
+      "version": "bcc02878d7b45dd7",
       "dateSource": "asset-update"
     },
     "zevenlandenhuizen": {

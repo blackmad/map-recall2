@@ -109,6 +109,8 @@ export interface RetailBaysAllowList {
     why: string;
     /** David's (or an independent reader's) approval of the frame pair, ISO date; absent = pilot only. */
     approved?: string;
+    /** Aperture mode: the model carries the shops' own photographed name boards, so no live name is drawn on the glass. */
+    hostSigns?: boolean;
   }>;
 }
 

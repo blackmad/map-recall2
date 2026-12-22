@@ -1,0 +1,35 @@
+{
+ "id": "zeeburgerdijk-1889",
+ "name": "Zeeburgerdijk: row of 1889",
+ "heightMetres": 18,
+ "galleryView": {
+  "yawDeg": 180,
+  "pitchDeg": 12
+ },
+ "bagYear": 1889,
+ "surveyedSource": "BAG pand 0363100012159385 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 8 panden",
+ "identity": {
+  "addresses": "panden 0363100012159385, 0363100012102204, 0363100012162254, 0363100012157471, 0363100012138574, 0363100012166344, 0363100012157030, 0363100012151981 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7d6152",
+  "stone": "#ddd8ca",
+  "bronze": "#2f2e2d",
+  "sandstone": "#8f9194",
+  "copper": "#7c4a3b",
+  "frame": "#e6e2d8",
+  "slate": "#6d6b67",
+  "glass": "#647a84",
+  "ochre": "#96664c",
+  "greyBrick": "#50555c",
+  "red": "#74503f"
+ },
+ "attribution": {
+  "title": "Zeeburgerdijk: row of 1889",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "partyWallBearings": [
+  90
+ ]
+}

@@ -44,7 +44,7 @@ export function buildZeeburgerpadRij(tools: BuildingTools) {
     front: [door(2.0, 4.65, 0.68, 2.9, 'stone', 'stone'), ...[7.95, 9.4, 10.85, 12.25, 17.55, 19.0].map(t => span(t, t + 0.95, 1.65, 1.95, sash)), span(14.35, 16.95, 0.68, 2.9, {cols: 4, bars: [2.3]})]});
   slab(b, s.F.f, 13.95, 3.95, 0.14, 0.7, 1.1, 'bronze');
   plain(b, {a: P(-106, 52.5), c: P(-93.12, 52.6), depth: 10.2, top: 8, wall: 'greyBrick', roofing: 'slate', roof: flat('concrete', 0.3), back: row(2, 3, 4, [5.05], {w: 1.5, h: 1.3, cols: 2}),
-    front: [span(0.9, 1.85, 5.02, 1.4), span(2.2, 4.95, 5.02, 1.45, {cols: 5}), span(5.3, 6.3, 5.02, 1.4), span(6.75, 7.75, 5.02, 1.4), span(8.05, 10.8, 5.02, 1.45, {cols: 5}), span(11.3, 12.2, 5.02, 1.4), span(0.8, 1.7, 1.75, 1.85), span(2.4, 5.2, 0.68, 2.85, {cols: 3, bars: [2.2]}), span(5.4, 7.6, 0.68, 2.85, {cols: 2, bars: [2.2]}), open(8.05, 10.8, 0.68, 2.95), span(11.35, 12.1, 1.75, 1.85)],
+    front: [span(0.9, 1.85, 5.02, 1.4), span(2.2, 4.95, 5.02, 1.45, {cols: 5}), span(5.3, 6.3, 5.02, 1.4), span(6.75, 7.75, 5.02, 1.4), span(8.05, 10.8, 5.02, 1.45, {cols: 5}), span(11.3, 12.2, 5.02, 1.4), span(0.8, 1.7, 1.75, 1.85), span(2.4, 5.2, 0.68, 2.85, {shop: true, cols: 3, bars: [2.2]}), span(5.4, 7.6, 0.68, 2.85, {shop: true, cols: 2, bars: [2.2]}), span(8.05, 10.8, 0.68, 2.95, {shop: true, frame: 'bronze'}), span(11.35, 12.1, 1.75, 1.85)],
     slabs: [[6.45, 3.8, 12.8, 0.6, 0.14, 'blue'], [3.8, 3.58, 2.9, 0.16, 0.5, 'stone']]}).G.prism(b, [[0, 10.25], [12.88, 10.25], [12.88, 20.6], [0, 20.6]], 0, 4.7, 'greyBrick', 'slate');
   const pane: Partial<Light> = {frame: 'sandstone', bars: [0.5, 1.6], edge: 0.1};
   plain(b, {a: P(-69.1, 52.9), c: P(-59.05, 53), depth: 20.1, top: 7.85, wall: 'concrete', roofing: 'slate', roof: flat('sandstone', 0.3), back: row(2, 3, 3, [1.7, 5.1], {w: 1.7, h: 1.2, cols: 2}), left: each([4, 9, 14], [5.1], {w: 1.6, h: 1.3, cols: 2}),
@@ -56,7 +56,7 @@ export function buildZeeburgerpadRij(tools: BuildingTools) {
       .concat([span(8.1, 9.8, 0.83, 1.6, {...w, back: 'concrete'}), span(10.06, 12.65, 0.83, 1.6, {...w, cols: 2}), span(5.6, 7.45, 0.83, 2.4, {...w, back: 'blue', cols: 2}), span(5.6, 7.45, 3.6, 1.35, w)]),
     slabs: [...[3.24, 9.94].flatMap(t => [[t, 0.8, 0.14, 4.15, 0.06, 'sandstone'], [t, 6.25, 0.14, 3.6, 0.06, 'sandstone'], [t, 11.25, 0.14, 4.6, 0.06, 'sandstone']] as Slab[]), [2.75, 13.02, 4.7, 0.26, 0.1, 'sandstone'], [10.38, 13.02, 4.6, 0.26, 0.1, 'sandstone'], [10.38, 2.46, 4.6, 0.26, 0.1, 'sandstone'], [6.52, 3.28, 1.9, 0.28, 0.12, 'sandstone']], pipes: [[0.12, 'concrete']]});
   const v = plain(b, {a: P(205, 55.8), c: P(212.98, 55.9), depth: 21.6, top: 7.9, wall: 'greyBrick', roofing: 'slate', roof: flat('bronze', 0.16), back: each([2, 5.5], [1.7, 5], {w: 1.6, h: 1.2}),
-    front: [span(1.3, 5.2, 0.68, 2.75, {cols: 4, bars: [2.1], frame: 'sandstone'}), door(5.6, 6.8, 0.68, 2.0, 'blue', 'bronze')], slabs: [[3.95, 3.5, 6.9, 1.2, 0.05, 'bronze'], [3.95, 4.8, 7.9, 0.1, 0.12, 'bronze']]});
+    front: [span(1.3, 5.2, 0.68, 2.75, {shop: true, cols: 4, bars: [2.1], frame: 'sandstone'}), door(5.6, 6.8, 0.68, 2.0, 'blue', 'bronze')], slabs: [[3.95, 3.5, 6.9, 1.2, 0.05, 'bronze'], [3.95, 4.8, 7.9, 0.1, 0.12, 'bronze']]});
   for (let t = 0.3; t < 7.9; t += 0.45) slab(b, v.F.f, t, 4.92, 0.07, 2.75, 0.045, 'greyBrick');
 }
 
@@ -68,7 +68,7 @@ export function buildZeeburgerpadStudios(tools: BuildingTools) {
     front: [...[5.85, 6.85, 7.75, 8.65].map(t => span(t, t + 0.55, 2.75, 0.95, {frame: 'blue'})), door(7.0, 8.1, 0.68, 1.95, 'blue', 'blue')], slabs: [[2.6, 1.4, 2.2, 2.1, 0.06, 'stone'], [12.1, 1.4, 2.2, 2.0, 0.06, 'green'], [5.6, 0.68, 0.4, 3.0, 0.05, 'blue'], [9.35, 0.68, 0.2, 3.0, 0.05, 'blue'], [7.45, 3.76, 4.1, 0.2, 0.08, 'blue']]});
   // the house of 2022: brick below, a white box leaning open above
   const w = {frame: 'bronze', edge: 0.12, depth: 0.2} as const, t2 = sunk(tools, 0.7), n = plain(t2, {a: P(422.95, 58.15), c: P(432.85, 58.4), depth: 20.3, top: 8.05, wall: 'red', roofing: 'slate', back: row(2, 3, 3, [1.7, 5], {w: 2, h: 1.7, cols: 2}),
-    front: [span(1.9, 4.55, 4.3, 2.3, {...w, at: [1.25]}), span(5.2, 7.65, 4.3, 2.3, {...w, at: [1.25]}), span(1.9, 4.55, 0.73, 2.75, {...w, cols: 4}), span(5.2, 7.65, 0.73, 2.75, {...w, cols: 4}), open(0.2, 1.15, 0.73, 2.75), open(8.45, 9.4, 0.73, 2.75)],
+    front: [span(1.9, 4.55, 4.3, 2.3, {...w, at: [1.25]}), span(5.2, 7.65, 4.3, 2.3, {...w, at: [1.25]}), span(1.9, 4.55, 0.73, 2.75, {...w, shop: true, cols: 4}), span(5.2, 7.65, 0.73, 2.75, {...w, shop: true, cols: 4}), open(0.2, 1.15, 0.73, 2.75), open(8.45, 9.4, 0.73, 2.75)],
     slabs: [[1.77, 0.72, 0.2, 6.2, 0.06, 'stone'], [7.79, 0.72, 0.2, 6.2, 0.06, 'stone'], [4.78, 6.68, 5.8, 0.24, 0.06, 'stone'], [4.78, 3.62, 5.8, 0.55, 0.06, 'stone']]});
   const [q0, q1] = [n.G.A(0.05, 1.3), n.G.A(9.85, 1.3)];
   plain(t2, {a: q0, c: q1, depth: 9.4, top: 11.0, wall: 'stone', roofing: 'slate', front: [span(1.05, 4.75, 8.35, 2.35, {...w, cols: 4}), span(4.95, 8.7, 8.35, 2.35, {...w, cols: 4})], back: row(2, 3, 3, [8.4], {w: 2, h: 1.7, cols: 2})});
@@ -81,18 +81,18 @@ export function buildZeeburgerpadStudios(tools: BuildingTools) {
     slabs: [...[3.83, 7.77, 11.73, 15.8].map(t => [t, 3.85, 0.24, 3.85, 0.06, 'bronze'] as Slab), [9.3, 2.85, 5.5, 0.85, 0.7, 'concrete'], [7.95, 6.85, 15.9, 0.08, 0.14, 'stone']]});
   o.G.prism(g, [[0, 13.45], [15.95, 13.45], [15.95, 21.6], [0, 21.6]], 0, 4.4, 'brick', 'slate');
   const a = plain(b, {a: P(448.9, 59.05), c: P(456.35, 59.3), depth: 21, top: 7.75, wall: 'stone', roofing: 'slate', roof: flat('concrete', 0.12), back: each([2, 5], [1.7, 5], {w: 1.6, h: 1.3}),
-    front: [span(0.7, 3.0, 5.55, 1.05, {cols: 2, frame: 'bronze'}), span(4.2, 6.6, 5.55, 1.05, {cols: 2, frame: 'bronze'}), span(0.75, 2.15, 0.68, 2.3, {...DARK, back: 'bronze'}), span(2.25, 3.2, 0.68, 2.3, DARK), door(3.3, 4.4, 0.68, 2.3, 'concrete', 'bronze'), span(4.5, 6.35, 0.68, 2.3, {...DARK, cols: 2})],
+    front: [span(0.7, 3.0, 5.55, 1.05, {cols: 2, frame: 'bronze'}), span(4.2, 6.6, 5.55, 1.05, {cols: 2, frame: 'bronze'}), span(0.75, 2.15, 0.68, 2.3, {...DARK, back: 'bronze'}), span(2.25, 3.2, 0.68, 2.3, DARK), door(3.3, 4.4, 0.68, 2.3, 'concrete', 'bronze'), span(4.5, 6.35, 0.68, 2.3, {...DARK, shop: true, cols: 2})],
     slabs: [[0.12, 4.0, 0.2, 3.7, 0.06, 'bronze'], [3.6, 4.0, 0.2, 3.7, 0.06, 'bronze'], [7.3, 4.0, 0.2, 3.7, 0.06, 'bronze'], [3.7, 3.05, 7.3, 0.92, 0.12, 'concrete']]});
   a.G.prism(b, [[7.5, 15.1], [22.5, 14.8], [22.5, 21.1], [7.5, 21.1]], 0, 7.9, 'brick', 'slate');
   // number 54, six storeys of dark red brick
   const two = {w: 1.45, h: 1.55, cols: 2, edge: 0.12, sill: 'bronze'} as const, three = {...two, w: 2.4, cols: 3}, hi = sunk(tools, 0.95), Y = [5.15, 8.35, 11.5, 14.7, 17.9];
   const m = plain(hi, {a: P(471.75, 60), c: P(491.7, 60.4), depth: 20.4, top: 21.6, wall: 'pink', roofing: 'slate', roof: flat('bronze', 0.12), back: [...each([3, 8, 13, 17.5], Y, three)], left: each([4, 9, 14], Y.slice(1), two), right: each([4, 9, 14], Y.slice(1), two),
-    front: [...each([1.0, 6.85], Y, two), ...each([4.05, 11.15, 14.6, 17.8], Y, three), gate(1.9, 5.15, 0.98, 2.5, 'bronze'), door(6.2, 7.55, 0.98, 2.5, 'bronze', 'bronze'), span(9.9, 12.4, 0.98, 2.6, {...DARK, at: [1.1], bars: [2.0]}), span(13.4, 15.8, 1.0, 2.5, {...DARK, cols: 2}), span(16.6, 18.7, 1.0, 2.5, DARK)], slabs: [[11.15, 3.72, 2.6, 1.2, 0.06, 'bronze']]});
+    front: [...each([1.0, 6.85], Y, two), ...each([4.05, 11.15, 14.6, 17.8], Y, three), gate(1.9, 5.15, 0.98, 2.5, 'bronze'), door(6.2, 7.55, 0.98, 2.5, 'bronze', 'bronze'), span(9.9, 12.4, 0.98, 2.6, {...DARK, shop: true, at: [1.1], bars: [2.0]}), span(13.4, 15.8, 1.0, 2.5, {...DARK, shop: true, cols: 2}), span(16.6, 18.7, 1.0, 2.5, {...DARK, shop: true})], slabs: [[11.15, 3.72, 2.6, 1.2, 0.06, 'bronze']]});
   wallLetters(hi, m.F.f, '54', 11.1, 3.9, 0.85, 1.7, 'concrete', 0.07, 0.05);
   const mint = {wall: 'concrete', roofing: 'slate'} as const;
-  const l = plain(b, {...mint, a: P(566.25, 59.65), c: P(572.85, 59.6), depth: 20.4, top: 5.2, roof: flat('bronze', 0.1), back: each([2, 4.8], [1.7], {w: 1.7, h: 1.1, cols: 2}), front: [span(1.6, 3.75, 0.68, 2.95, {...DARK, cols: 2}), span(5.35, 6.5, 0.68, 3.0, DARK)]});
+  const l = plain(b, {...mint, a: P(566.25, 59.65), c: P(572.85, 59.6), depth: 20.4, top: 5.2, roof: flat('bronze', 0.1), back: each([2, 4.8], [1.7], {w: 1.7, h: 1.1, cols: 2}), front: [span(1.6, 3.75, 0.68, 2.95, {...DARK, shop: true, cols: 2}), span(5.35, 6.5, 0.68, 3.0, DARK)]});
   l.G.prism(b, [[0, 2.6], [6.6, 2.6], [6.6, 20.4], [0, 20.4]], 5.15, 7.9, 'concrete', 'slate');
-  const r = plain(b, {...mint, a: P(572.9, 59.6), c: P(580.35, 59.45), depth: 20.4, top: 7.85, roof: flat('bronze', 0.25), back: each([2, 5.2], [1.7, 5], {w: 1.7, h: 1.1, cols: 2}), front: [span(1.55, 3.8, 5.12, 1.85, {...DARK, cols: 2}), span(4.8, 7.05, 5.12, 1.85, {...DARK, cols: 2}), span(0.1, 3.75, 0.68, 3.0, {...DARK, cols: 3, bars: [2.3]}), span(4.85, 6.95, 0.9, 2.75, DARK)]});
+  const r = plain(b, {...mint, a: P(572.9, 59.6), c: P(580.35, 59.45), depth: 20.4, top: 7.85, roof: flat('bronze', 0.25), back: each([2, 5.2], [1.7, 5], {w: 1.7, h: 1.1, cols: 2}), front: [span(1.55, 3.8, 5.12, 1.85, {...DARK, cols: 2}), span(4.8, 7.05, 5.12, 1.85, {...DARK, cols: 2}), span(0.1, 3.75, 0.68, 3.0, {...DARK, shop: true, cols: 3, bars: [2.3]}), span(4.85, 6.95, 0.9, 2.75, {...DARK, shop: true})]});
   slab(b, r.F.f, 1.2, 3.72, 6.6, 0.1, 0.55, 'bronze'); wallLetters(b, r.F.f, 'STUDIO ZEEBURG', 1.6, 4.2, 0.34, 3.3, 'bronze', 0.02, 0.05);
 }
 

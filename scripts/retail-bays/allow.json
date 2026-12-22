@@ -1068,6 +1068,54 @@
       "kind": "shop-row",
       "why": "Retail slots (2D sweep n, 2026-12-18): the last baked Evertsen face; 26 shopfronts on 24 pands migrated to retailSlot. Pand 140699's rigid canopy and glass-block band stop at its neighbour 142's side return (awning.extent from 0.07): drawn to the BAG front they ran 0.25 m into No. 142's mass.",
       "approved": "2026-12-17"
+    },
+    "zeeburgerpad-west": {
+      "mode": "aperture",
+      "hostSigns": true,
+      "kind": "mixed-block",
+      "why": "Workshops and shops on the Zeeburgerpad: the tyre workshop, the installers and the food hall keep their live rooms behind their own photographed glass (David on a card, 2026-12-22 18:53 UTC: keep them live).",
+      "approved": "2026-12-22"
+    },
+    "zeeburgerpad-midden": {
+      "mode": "aperture",
+      "hostSigns": true,
+      "kind": "mixed-block",
+      "why": "Workshops and shops on the Zeeburgerpad: the sun-blind shop and the timber yard keep their live rooms behind their own photographed glass (David on a card, 2026-12-22 18:53 UTC: keep them live).",
+      "approved": "2026-12-22"
+    },
+    "zeeburgerpad-oost": {
+      "mode": "aperture",
+      "hostSigns": true,
+      "kind": "mixed-block",
+      "why": "Workshops and shops on the Zeeburgerpad: the print shop and the office tower's ground floor keep their live rooms behind their own photographed glass (David on a card, 2026-12-22 18:53 UTC: keep them live).",
+      "approved": "2026-12-22"
+    },
+    "zeeburgerpad-rij": {
+      "mode": "aperture",
+      "hostSigns": true,
+      "kind": "mixed-block",
+      "why": "Workshops and shops on the Zeeburgerpad: the paint shop and the plumbing trade shop keep their live rooms behind their own photographed glass (David on a card, 2026-12-22 18:53 UTC: keep them live).",
+      "approved": "2026-12-22"
+    },
+    "zeeburgerpad-studios": {
+      "mode": "aperture",
+      "hostSigns": true,
+      "kind": "mixed-block",
+      "why": "Workshops and shops on the Zeeburgerpad: the kitchen on the ground floor keeps its live room behind its own photographed glass (David on a card, 2026-12-22 18:53 UTC: keep them live).",
+      "approved": "2026-12-22"
+    },
+    "zeeburgerdijk-blauwehuis": {
+      "mode": "aperture",
+      "hostSigns": true,
+      "kind": "mixed-block",
+      "why": "Workshops and shops on the Zeeburgerpad: the bicycle maker keeps its live room behind its own photographed glass (David on a card, 2026-12-22 18:53 UTC: keep them live).",
+      "approved": "2026-12-22"
+    },
+    "zeeburgerdijk-1889": {
+      "mode": "aperture",
+      "kind": "mixed-block",
+      "why": "The corner cafe of the 1889 row on the Zeeburgerdijk keeps its live room behind its own photographed glass (David on a card, 2026-12-22 18:53 UTC: keep them live).",
+      "approved": "2026-12-22"
     }
   }
 }
