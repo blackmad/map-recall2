@@ -404,8 +404,7 @@ export class GroundSurface {
    * so a deck does not depend on which cuts were planned before it).
    */
   addDeck(measured: DeckProfile, ground: (x: number, y: number) => number = this.ground): DeckSurface {
-    // Measured levels (heldEnds, stackDecks.ts) stand as they are: h is over the chord between two grounds that may lie metres apart.
-    const profile: DeckProfile = { ...measured, h: measured.heldEnds ? measured.h : clampDeckGrade(measured.s, measured.h, measured.deck, DECK_MAX_GRADE) };
+    const profile: DeckProfile = { ...measured, h: clampDeckGrade(measured.s, measured.h, measured.deck, DECK_MAX_GRADE) };
     const n = profile.x.length;
     // A void end meeting another piece's (DeckProfile.voidJoinZ): the deck runs to the end station.
     const joinV: 0 | 1 | null = profile.voidEnds && profile.voidEnds[0] !== profile.voidEnds[1] && profile.voidJoinZ !== undefined ? (profile.voidEnds[0] ? 0 : 1) : null;
@@ -437,8 +436,8 @@ export class GroundSurface {
     // No ease down to the ground at a joined end: the other piece carries on at the same level.
     // Same for a registered deck whose end lies inside a ring over a lowered street (h > 0.5 at the line end):
     // easing it down to ground drops the deck into the street below (Europaboulevard OSM495530119).
-    const holdStart = joinV === 0 || !!profile.heldEnds?.[0] || (!!profile.registered && span[0] <= 1e-6 && profile.h[0] > 0.5);
-    const holdEnd = joinV === 1 || !!profile.heldEnds?.[1] || (!!profile.registered && span[1] >= profile.s[n - 1] - 1e-6 && profile.h[n - 1] > 0.5);
+    const holdStart = joinV === 0 || (!!profile.registered && span[0] <= 1e-6 && profile.h[0] > 0.5);
+    const holdEnd = joinV === 1 || (!!profile.registered && span[1] >= profile.s[n - 1] - 1e-6 && profile.h[n - 1] > 0.5);
     if (holdStart) ease[0] = 1e-6;
     if (holdEnd) ease[1] = 1e-6;
     // Nor where an embankment is raised to the bridge (embankment.ts): the ground under the last metres of the deck is the street below.
