@@ -23,6 +23,7 @@
  */
 import WALLS from './contemporary-walls.json' with { type: 'json' };
 import { unitDraw } from './buurtProfiles/profiles.js';
+import { rgbToLab } from './look/brickTone.js';
 import { modernPandWall } from './buurtProfiles/modernPandWalls.js';
 import { postwarFinishOn, postwarRunBrick } from './look/postwarFinish.js';
 import { BRICK_MIN_CHROMA, chromaOf, postwarBrickSwatch } from './modernFacades.js';
@@ -72,7 +73,15 @@ export function ownContemporaryWall(id: string): string | null {
   if (t0) return `${t0.painted ? 'p' : 'b'}${t0.hex.slice(1)}`;
   return SAMPLED[shortId(id)] ?? null;
 }
-const POOLED = Object.values(AREAS).flatMap(a => a.walls);
+/**
+ * A brick read as green or blue-green (Lab a* under -0.5) is brown brick in open shade, or glass: of 48 fronts that drew
+ * such a wall by lot, none is green on its street photo (2026-12-22, Meer en Vaart). It may stand on the building it was
+ * read from, never on another.
+ */
+export const greenBrick = (code: string): boolean => code[0] === 'b' && rgbToLab([1, 3, 5].map(i => parseInt(code.slice(i, i + 2), 16)))[1] < -0.5;
+/** The walls an unmeasured building of an area may draw. */
+const LOTS: Readonly<Record<string, string[]>> = Object.fromEntries(Object.entries(AREAS).map(([name, a]) => [name, a.walls.filter(w => !greenBrick(w))]));
+const POOLED = Object.values(LOTS).flat();
 
 /** The nearest measured area of a point, or null beyond AREA_REACH_KM. */
 export function contemporaryAreaAt(lng: number, lat: number): string | null {
@@ -110,7 +119,7 @@ export const setbackTagged = (id: string): boolean => SETBACK.has(shortId(id));
 export function contemporaryLookFor(f: { id: string; year: number | null; heightM: number; use: string; at?: readonly [number, number]; run?: string | null }, finishRule = postwarFinishOn()): ContemporaryLook | null {
   if (!newbuildFamilyEnabled() || f.year === null || f.year < CONTEMPORARY_FROM_YEAR || f.use !== 'housing') return null;
   const area = f.at ? contemporaryAreaAt(f.at[0], f.at[1]) : null;
-  const areaWalls = area && AREAS[area].walls.length >= MIN_AREA_SAMPLES ? AREAS[area].walls : null;
+  const areaWalls = area && LOTS[area].length >= MIN_AREA_SAMPLES ? LOTS[area] : null;
   const pool = areaWalls ?? POOLED;
   // The pand's own measured front outranks every area draw (round 2: the draw put orange brick on a dark front).
   const own = ownContemporaryWall(f.id);
@@ -139,6 +148,12 @@ export function contemporaryLookFor(f: { id: string; year: number | null; height
       }
     }
     if ((code[0] === 'p') !== (drawn[0] === 'p')) style = ({ brick: 'smooth', brickDark: 'smoothDark', smooth: 'brick', smoothDark: 'brickDark' } as const)[drawnStyle];
+  }
+  // Away from the measured new districts their bricks say little: a third are IJburg's greys, and the photographed fronts
+  // are red-brown, dark brown or buff. The run's own measured brick, else a brick of the period.
+  if (!own && !areaWalls && code[0] === 'b') {
+    const runWall = postwarRunBrick(f.run), runCode = runWall ? `b${runWall.hex.slice(1)}` : null;
+    code = runCode && !greenBrick(runCode) ? runCode : `b${postwarBrickSwatch(f.run ?? f.id, 'contemporary').wall.slice(1)}`;
   }
   const painted = code[0] === 'p', wall = `#${code.slice(1)}`;
   const setback = f.heightM >= SETBACK_MIN_HEIGHT_M && SETBACK.has(shortId(f.id));

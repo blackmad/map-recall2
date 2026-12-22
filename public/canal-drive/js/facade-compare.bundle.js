@@ -12102,7 +12102,9 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   var BANDS = new Set(SET.bands ?? []);
   var TALL = new Set(SET.tall ?? []);
   var SETBACK = new Set(SET.setback ?? []);
-  var POOLED = Object.values(AREAS).flatMap((a) => a.walls);
+  var greenBrick = (code) => code[0] === "b" && rgbToLab([1, 3, 5].map((i) => parseInt(code.slice(i, i + 2), 16)))[1] < -0.5;
+  var LOTS = Object.fromEntries(Object.entries(AREAS).map(([name2, a]) => [name2, a.walls.filter((w) => !greenBrick(w))]));
+  var POOLED = Object.values(LOTS).flat();
   var KX3 = 111320 * Math.cos(52.37 * Math.PI / 180);
 
   // src/canalRecall/buurtGenerator/kitFlag.ts
