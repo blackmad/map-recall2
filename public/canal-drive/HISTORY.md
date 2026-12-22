@@ -8,6 +8,12 @@
 - **Arcades (`scripts/landmarks/arcade-kit.ts`):** four Kinkerstraat blocks were modelled with the shopfront flat on the street line. The HEMA block (265: 3.5 m deep, round columns, curved beam, HEMA in red on both streets, glazed corner stair), 109-161 (3.0 m, stone piers), 173-225 (3.5 m) and 227-263 (a walk behind single piers) are open now, with the shopfront at the back. `RetailBay.setbackM` lets a shop unit on the pand's outline still reach its set-back bay. Kinkerstraat 142-178 was checked and has no arcade.
 - **75-87's pale band** over the shops is white sheet cladding in the photo, with the signs standing in front of it; it is not an overhang.
 - Tests: `retailBays/signBay.test.ts`, `buildingRecipe/luifel.test.ts`, `ownGround/chunkFronts.test.ts`, `scripts/landmarks/arcade-kit.test.ts`. The roof golden's seven Evertsen intents were re-recorded (canopies and signs only; no roof moved).
+## No red wedges on the asphalt (2026-12-22)
+
+- **Fault (Kinkerstraat / Nassaukade: red spikes on the carriageway):** the lane strips (`laneStrips.ts`) follow the OSM cycleway at full width, the survey draws the fietspad itself; where the two part, the strip laid red on the road. In the city: 1,859 pieces at 1,340 places, 2,201 m2.
+- **Fix:** beside its own red a strip is held to the survey's edge (off class `carriage`); across a junction mouth it is drawn whole, or not at all when it has no red to reach; it tapers between the two (`STRIP_TAPER`).
+- **Kept on purpose:** a gap of a full lane's width with red at both ends counts as a crossing however small; dropping those left notches. And where the survey's red is narrower than the lane for a stretch, or beside a longer crossing, the strip keeps the lane's width (`STRIP_PINCH`): the first version held it there too and put lumps in smooth bends (4.870817,52.356135), seen only in pictures from the bike.
+- **`npm run check:red-wedges`:** 1,859 pieces -> 81 in the city: 63 that keep the lane's width, and 18 known ones under a ceiling (2 are an older bridge band, 3 rounded corners, 13 of 1 m2 or less beside crossings). 2,171 crossings (2,158 before). `lanes` in the known file pins that bend. Six shards: about 12 minutes (`--shard=i/6`). Test: `redWedges.test.ts`.
 
 ## Bays go to the shop that reaches them; one sign per shop (2026-12-21)
 
@@ -20,6 +26,7 @@
 
 - **Casino template (`retailIndependents.ts`, `shopTrades.ts`, `shopProps/archetypes/`):** gambling halls and arcades (amenity casino/gambling, leisure adult_gaming_centre/amusement_arcade, or a CASINO/GOKHAL/SPEELHAL name) draw a dark front with a lit gold name and a room of slot cabinets; before, Flash Casino and Casino City drew the brown-bar look.
 - **Family rows routed by name (`familyTradeForName`, `scripts/retail-ground/build-family-trades.ts`):** 71 rows that only had a generic family front (famServices/famHealth/famHoreca/famFood) took a trade from their name into the extract's `trade` map: office 31 (banks, car rental, funeral, storage, parcel points), daycare 12, casino 13, practice 6, locksmith (shoe repair) 3, erotic 3, brown bar 2, cocktail bar 1. Left on family fronts: famServices 108, famHealth 11, famHoreca 120 (118 unnamed), famFood 16. World cells recompiled, since the default world adopts compiled cells without re-decorating.
+
 ## A check that counts bridges without a deck (2026-12-22)
 
 - **`npm run check:undecked-bridges`** (David 2026-12-21: "How do we still have missing viaducts"): where an OSM bridge way runs over a survey road surface at height 1 or more with another at height 0 under it, the game must draw a deck. First count: 1,005 such ways, 741 without a deck, 18.6 km. Steps are left out.

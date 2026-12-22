@@ -50,6 +50,9 @@ Free for Antigravity:
    records' floor caps 24, the decks themselves 22, no level embankments 5, only in combination 5. All decks on in default mode, without the caps
    (`VIADUCT_OPTS={"defaultRoadDecks":[...]}`): 98 blocked, 25 new. So clear those 25; do not switch `dryWayDecks` on.
    Left at the Naaldwijkstraat span (blind review): banks where the photo has upright abutments, bare thin deck ends, railing over the middle only.
+   **Cycle paths, left after the red wedges (blind review 2026-12-22):** the Weteringschans path does not run on across the side street (52.359529, 4.890587);
+   hard inside corners at the Rozengracht (52.372073, 4.875683) and the Jan van Galenstraat (52.371961, 4.841535); a loose red patch in the Nassaukade's median;
+   a bite in the red between the rails at the Stadhouderskade (52.362767, 4.880712).
    **P0: 741 bridge ways lie on the street they cross** (18.6 km, `npm run check:undecked-bridges`; Claude, lane undecked-bridges-20261222): 653 in no
    crossing record. Next: decks in the default mode from the survey's raised polygon and the chain's own end heights, motor roads first
    (Schiphol, Zuidoost, Westrandweg, Zuiderzeeweg are the longest); records stay as overrides.

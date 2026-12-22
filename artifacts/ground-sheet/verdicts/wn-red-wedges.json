@@ -1,0 +1,49 @@
+{
+ "pair": "wn-red-wedges",
+ "sheet": "blind-red-wedges-bike-20261222",
+ "n": 7,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "Blind review by a separate agent that did not build the change (shuffled A/B, no key, the published JPEGs themselves; the final code): the after better in 5 of 7, clearly and at a glance in the three published pairs (Kinkerstraat twice, Rozengracht) and at the Stadhouderskade, slightly to moderately at the Weteringschans from the air; the before slightly better at the Jan van Galenstraat from the air (a small step in the edge); no difference on the long bend 4.870817,52.356135, as intended. Remaining faults named: a new bite in the red between the rails at the Stadhouderskade, kinks instead of curves, and red that stops short of the path across the road (in both versions).",
+ "valid": true,
+ "after": 5,
+ "before": 1,
+ "ties": 1,
+ "pairs": [
+  {
+   "row": "kinkerstraat-1",
+   "before": "44f73997ef37c7cd97a0fe575a1343f88d96ce1a",
+   "after": "94692030539d0a13e2de69d64bd37e74edb2203e"
+  },
+  {
+   "row": "jan-van-galenstraat-air",
+   "before": "e09200ec8db59b3a67ea8fc5ca63b926c7e6ae08",
+   "after": "48311793c9cd2b49a5d799e07661552d7cffde61"
+  },
+  {
+   "row": "long-bend",
+   "before": "498a40d335f8ba33eb9ef11912831f1b24ef74a4",
+   "after": "6074f9fbaf61a2368f1a5b1b93152d8418aded90"
+  },
+  {
+   "row": "stadhouderskade",
+   "before": "ae46e996d74f33d50e29730d7fb9c63d7afc57ea",
+   "after": "ac4e4be247b0c3de84550c289e4cb3bb429994a3"
+  },
+  {
+   "row": "kinkerstraat-2",
+   "before": "16c41d0c75981aa8c7ef84cdcb8b6c7fb7d93f37",
+   "after": "0a59440793d7d0c1350af6aacd73b80447cce7f7"
+  },
+  {
+   "row": "weteringschans-air",
+   "before": "cd01dcdc798db257a84873958be0b9b12308b64c",
+   "after": "af495e5846b677fcaa883c83239a06d32f5b25c3"
+  },
+  {
+   "row": "rozengracht",
+   "before": "bae61458655824193bb9e5ed00796ec42b8dd2a2",
+   "after": "f01fb59d7c410b7144300934bf67769c86382ca4"
+  }
+ ]
+}

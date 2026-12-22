@@ -96,6 +96,71 @@
       ]
     },
     {
+      "date": "2026-12-22",
+      "title": "Cycle paths keep their red to themselves",
+      "text": "At many junctions the red of a cycle path stuck out over the asphalt in spikes and lumps, as on the Kinkerstraat at the Nassaukade. The red now stops where the cycle path stops, and still runs on where the path crosses a side street.",
+      "where": [
+        4.87619,
+        52.36845
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-red-wedges-bike-kinkerstraat-1-before.jpg",
+          "alt": "A red spike sticks out into the road beside a small island",
+          "caption": "Kinkerstraat at the Nassaukade — Before",
+          "guard": {
+            "target": [
+              0.42,
+              0.64,
+              0.18,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-red-wedges-bike-kinkerstraat-1-after.jpg",
+          "alt": "The red ends on a clean line at the island",
+          "caption": "Kinkerstraat at the Nassaukade — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-red-wedges-bike-kinkerstraat-2-before.jpg",
+          "alt": "A block of red juts into the road past the island",
+          "caption": "The same corner, the other way — Before",
+          "guard": {
+            "target": [
+              0.42,
+              0.66,
+              0.2,
+              0.28
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-red-wedges-bike-kinkerstraat-2-after.jpg",
+          "alt": "The red stops between the two islands",
+          "caption": "The same corner, the other way — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-red-wedges-bike-rozengracht-before.jpg",
+          "alt": "A wide red wedge bulges into the road",
+          "caption": "Rozengracht at the Marnixstraat — Before",
+          "guard": {
+            "target": [
+              0.36,
+              0.6,
+              0.36,
+              0.38
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-red-wedges-bike-rozengracht-after.jpg",
+          "alt": "The cycle path has one straight edge",
+          "caption": "Rozengracht at the Marnixstraat — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-21",
       "title": "The missing viaduct over the Naaldwijkstraat",
       "text": "At the A10 junction on the Henk Sneevlietweg one of the six viaducts was missing: the road fell more than six metres into the Naaldwijkstraat and climbed out again. It now crosses on its own viaduct, and the street and footpaths below run level under it.",
