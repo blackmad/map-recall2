@@ -35,6 +35,7 @@ export function bayProblems(bay: RetailBay): string[] {
   if (!/^\d{16}$/.test(bay.pandId)) p.push(`${at}: pandId must be the 16-digit BAG id`);
   for (const [k, v] of [['a', bay.a], ['b', bay.b]] as const) if (!Array.isArray(v) || v.length !== 2 || !(v[0] > 4.7 && v[0] < 5.1 && v[1] > 52.2 && v[1] < 52.5)) p.push(`${at}: ${k} must be [lng, lat] in Amsterdam`);
   if (!(bay.y0 >= -0.5 && bay.y1 > bay.y0 + 1.8 && bay.y1 < 9)) p.push(`${at}: y0 ${bay.y0} / y1 ${bay.y1} out of range`);
+  if (bay.floorM !== undefined && !(bay.floorM > 0 && bay.y1 - bay.floorM > 1.8)) p.push(`${at}: floorM ${bay.floorM} leaves no shop under y1 ${bay.y1}`);
   if (!(bay.depthM > 0.2 && bay.depthM <= 12)) p.push(`${at}: depthM ${bay.depthM} out of range`);
   if (bay.paint !== undefined && !/^#[0-9a-f]{6}$/i.test(bay.paint)) p.push(`${at}: paint must be #rrggbb`);
   p.push(...signSlotProblems(bay.signs, at));

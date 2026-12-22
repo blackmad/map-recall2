@@ -3,6 +3,111 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Canopies run level along the shops",
+      "text": "The long canopies on the Jan Evertsenstraat stepped up house by house towards the bridge. Each one is now a single level line, with the glass blocks and windows above it, and the shops underneath get a little lower instead, as they do in the street. Shop names no longer appear twice.",
+      "where": [
+        4.85735,
+        52.37121
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-evertsen-7-41-level-before.jpg",
+          "alt": "The canopy by Fort Negen stepping up at every house, with each name shown twice",
+          "caption": "By Fort Negen — Before",
+          "guard": {
+            "target": [
+              0,
+              0.1,
+              1,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-evertsen-7-41-level-after.jpg",
+          "alt": "The same canopy as one level line, with each name once",
+          "caption": "By Fort Negen — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-evertsen-43-57-level-before.jpg",
+          "alt": "The canopy by the barbershop stepping at every shop",
+          "caption": "By the barbershop — Before",
+          "guard": {
+            "target": [
+              0,
+              0.1,
+              1,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-evertsen-43-57-level-after.jpg",
+          "alt": "The canopy, glass blocks and windows by the barbershop in level lines",
+          "caption": "By the barbershop — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The Kinkerstraat's glass-block canopy",
+      "text": "Kinkerstraat 168-184 now has the long canopy that shades its shops, with the band of glass blocks along the top. It turns the corner into the Ten Katestraat by the market, and the shops stand back under it.",
+      "where": [
+        4.86775,
+        52.36617
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-kinkerstraat-168-184-before.jpg",
+          "alt": "Three separate fronts with a dark band over the shops and no canopy",
+          "caption": "Kinkerstraat 168-184 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-kinkerstraat-168-184-after.jpg",
+          "alt": "One grey block with a long canopy and a band of glass blocks over set-back shops",
+          "caption": "Kinkerstraat 168-184 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The Admiralengracht corner has its windows",
+      "text": "The corner of the Jan Evertsenstraat and the Admiralengracht was mostly blank brick. No. 52 now has its rows of windows on both sides and its shop windows on the quay.",
+      "where": [
+        4.856,
+        52.3712
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-evertsen-52-corner-before.jpg",
+          "alt": "A blank brick corner block with six small windows",
+          "caption": "Jan Evertsenstraat 52 — Before",
+          "guard": {
+            "target": [
+              0.35,
+              0,
+              0.35,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-evertsen-52-corner-after.jpg",
+          "alt": "The same corner with rows of windows on both sides and shop windows below",
+          "caption": "Jan Evertsenstraat 52 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Wind turbines over the harbour",
       "text": "The 46 large wind turbines of the harbour, Noord and the city's edge now stand where they really are, with their blades turning. You can see them from far off, for example by the Nieuwe Hemweg.",
       "where": [
@@ -439,7 +544,7 @@
       ],
       "images": [
         {
-          "src": "whats-new/2026-12-22-fort-negen-row-before.jpg",
+          "src": "whats-new/2026-12-22-fort-negen-row-2-before.jpg",
           "alt": "Fort Negen in a row of generic brick houses, each with its own fascia",
           "caption": "Jan Evertsenstraat 7-41 — Before",
           "guard": {
@@ -452,7 +557,7 @@
           }
         },
         {
-          "src": "whats-new/2026-12-22-fort-negen-row-after.jpg",
+          "src": "whats-new/2026-12-22-fort-negen-row-2-after.jpg",
           "alt": "The same row as one building with a deep glass-topped canopy and Fort Negen's sign on it",
           "caption": "Jan Evertsenstraat 7-41 — After"
         }
@@ -562,7 +667,7 @@
           "caption": "By the Kruidvat — After"
         },
         {
-          "src": "whats-new/2026-12-22-evertsen-canopy-barbershop-before.jpg",
+          "src": "whats-new/2026-12-22-evertsen-canopy-barbershop-2-before.jpg",
           "alt": "A row of shops without signs under a dark band",
           "caption": "By the barbershop — Before",
           "guard": {
@@ -575,7 +680,7 @@
           }
         },
         {
-          "src": "whats-new/2026-12-22-evertsen-canopy-barbershop-after.jpg",
+          "src": "whats-new/2026-12-22-evertsen-canopy-barbershop-2-after.jpg",
           "alt": "The row with its canopy, glass blocks and a sign for every shop",
           "caption": "By the barbershop — After"
         }
