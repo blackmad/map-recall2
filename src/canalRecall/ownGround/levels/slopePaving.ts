@@ -73,20 +73,31 @@ const inRing = (r: readonly [number, number][], x: number, y: number): boolean =
 export const facingAt = (list: readonly BankFacing[], x: number, y: number): BankFacing | undefined => list.find(f => x >= f.box[0] && x <= f.box[2] && y >= f.box[1] && y <= f.box[3] && f.rings.reduce((on, r) => on !== inRing(r, x, y), false));
 export const onFacing = (list: readonly BankFacing[], x: number, y: number): boolean => !!facingAt(list, x, y);
 
+/** The mesh with only the points its faces use: a point left behind is still drawn memory, and a pin that counts points sees it. */
+function used(m: MeshArrays): MeshArrays {
+  const to = new Map<number, number>(), positions: number[] = [], uvs: number[] = [], colors: number[] | undefined = m.colors ? [] : undefined;
+  const indices = m.indices.map(q => { let k = to.get(q); if (k === undefined) { to.set(q, k = to.size); positions.push(m.positions[q * 3], m.positions[q * 3 + 1], m.positions[q * 3 + 2]); uvs.push(m.uvs[q * 2], m.uvs[q * 2 + 1]); colors?.push(m.colors![q * 3], m.colors![q * 3 + 1], m.colors![q * 3 + 2]); } return k; });
+  return { ...m, positions, uvs, indices, ...(colors ? { colors } : {}) };
+}
 /** Move the faces `to` names a layer for out of the pale paving, in place; heights stay. Returns the square metres moved. */
 function repave(layers: Partial<Record<string, MeshArrays>>, to: (x: number, y: number, z: number) => string | undefined): number {
   let m2 = 0;
   for (const name of FACED_LAYERS) {
     const m = layers[name]; if (!m?.indices.length) continue;
-    const p = m.positions, ix = m.indices, out: number[] = [];
+    const p = m.positions, ix = m.indices, out: number[] = [], sent = new Map<string, Map<number, number>>();
     for (let t = 0; t < ix.length; t += 3) {
       const [a, b, c] = [ix[t] * 3, ix[t + 1] * 3, ix[t + 2] * 3], layer = to((p[a] + p[b] + p[c]) / 3, (p[a + 1] + p[b + 1] + p[c + 1]) / 3, (p[a + 2] + p[b + 2] + p[c + 2]) / 3);
       if (!layer || layer === name) { out.push(ix[t], ix[t + 1], ix[t + 2]); continue; }
       const d = (layers[layer] ??= { positions: [], uvs: [], indices: [] });
-      for (const q of [ix[t], ix[t + 1], ix[t + 2]]) { d.positions.push(p[q * 3], p[q * 3 + 1], p[q * 3 + 2]); d.uvs.push(m.uvs[q * 2], m.uvs[q * 2 + 1]); if (d.colors) d.colors.push(1, 1, 1); d.indices.push(d.positions.length / 3 - 1); }
+      let at = sent.get(layer); if (!at) sent.set(layer, at = new Map());
+      for (const q of [ix[t], ix[t + 1], ix[t + 2]]) {
+        let k = at.get(q);
+        if (k === undefined) { at.set(q, k = d.positions.length / 3); d.positions.push(p[q * 3], p[q * 3 + 1], p[q * 3 + 2]); d.uvs.push(m.uvs[q * 2], m.uvs[q * 2 + 1]); if (d.colors) d.colors.push(1, 1, 1); }
+        d.indices.push(k);
+      }
       m2 += Math.abs((p[b] - p[a]) * (p[c + 1] - p[a + 1]) - (p[b + 1] - p[a + 1]) * (p[c] - p[a])) / 2;
     }
-    if (out.length < ix.length) layers[name] = { ...m, indices: out };
+    if (out.length < ix.length) layers[name] = used({ ...m, indices: out });
   }
   return m2;
 }
