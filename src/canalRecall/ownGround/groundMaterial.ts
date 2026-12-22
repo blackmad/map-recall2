@@ -85,6 +85,22 @@ export interface GroundBlend {
   flat: readonly number[] | 'vertex';
 }
 
+/** A look of its own for one material kind (canalSurfaces.ts): GLSL for three's named slots, under its own program key. */
+export interface SurfaceEdit {
+  key: string;
+  uniforms: Record<string, Uniform>;
+  vertexPars: string;
+  /** After `project_vertex` (`transformed`, `objectNormal` and `mvPosition` are set). */
+  vertex: string;
+  fragmentPars: string;
+  /** On `diffuseColor`, after the vertex colour. */
+  colour?: string;
+  /** On `normal`, before the lights. */
+  normal?: string;
+  /** On `outgoingLight`, before tone mapping. */
+  light?: string;
+}
+
 /** A marking layer's fade toward the surface under it (look/markingFade.ts): linear albedo and the share at full fade. */
 export interface GroundMarking { tone: readonly number[]; strength: number }
 /**
@@ -93,7 +109,7 @@ export interface GroundMarking { tone: readonly number[]; strength: number }
  * `blend`, the overview crossfade. With `scan`, the material's `map` is a scanned surface (look/scannedSurfaces.ts): tone
  * and relief over the material's own colour. Sets `customProgramCacheKey` to one key per kind.
  */
-export function groundProgram(m: GroundShaderMaterial, blend: GroundBlend | null, marking: GroundMarking | null = null, scan = false): void {
+export function groundProgram(m: GroundShaderMaterial, blend: GroundBlend | null, marking: GroundMarking | null = null, scan = false, surface: SurfaceEdit | null = null): void {
   const vertex = blend?.flat === 'vertex';
   // `?markingFade=1` (look/markingFade.ts): every ground program takes the edit, so the kinds keep one program each;
   // a layer that is not a marking draws with strength 0.
@@ -129,10 +145,19 @@ export function groundProgram(m: GroundShaderMaterial, blend: GroundBlend | null
       fragment = fragment.replace('#include <map_fragment>', 'vec4 scanS = texture2D(map, vMapUv);\ndiffuseColor.rgb = scanApply(diffuseColor.rgb, scanS, 1.0);')
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\nnormal = scanBend(normal, -vViewPosition, vMapUv, scanS, ${SCAN_RELIEF.klinker.toFixed(2)});`);
     }
-    shader.fragmentShader = fragment.replace('#include <common>', common)
+    if (surface) {
+      Object.assign(shader.uniforms, surface.uniforms);
+      shader.vertexShader = shader.vertexShader.replace('#include <common>', `#include <common>\n${surface.vertexPars}`)
+        .replace('#include <project_vertex>', `#include <project_vertex>\n${surface.vertex}`);
+      common += `\n${surface.fragmentPars}`;
+      if (surface.colour) fragment = fragment.replace('#include <color_fragment>', `#include <color_fragment>\n${surface.colour}`);
+      if (surface.normal) fragment = fragment.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${surface.normal}`);
+      if (surface.light) fragment = fragment.replace('#include <opaque_fragment>', `${surface.light}\n#include <opaque_fragment>`);
+    }
+    shader.fragmentShader = fragment.replace('#include <common>', () => common)
       .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>\n${CUT_GLSL}\n${FADE_GLSL}`);
   };
-  const key = `ownGround-ground4-${m.type}${blend ? '-blend' : ''}${scan ? '-scan' : ''}`;
+  const key = `ownGround-ground4-${m.type}${blend ? '-blend' : ''}${scan ? '-scan' : ''}${surface ? `-${surface.key}` : ''}`;
   m.customProgramCacheKey = () => key;
 }
 
