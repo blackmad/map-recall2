@@ -874,9 +874,12 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
   let homeBays: HomeBay[] = [], wallDoors: HomeBay[] = [], homesHere = 0;
   // Round the corner the wrapped piece takes the doors the main wall does not hold (`homesElsewhere`, below).
   let homesElsewhere: readonly HomeDoorAt[] = [];
+  // What a row of red-light windows keeps of its length beside the homes' doors: its audited windows shrink in number with it.
+  let rowShare = 1;
   const turned = !wrapOk && !front.unitOwn;
   if (front.homeDoors && (wrapOk || front.homeDoors.length)) {
-    if (!front.signOnly && !front.redLight && !front.span && front.meet !== 'both' && !front.bayWindow) {
+    if (!front.signOnly && !front.span && front.meet !== 'both' && !front.bayWindow) {
+      const windowRow = front.template === 'redLight';
       const offWall: HomeDoorAt[] = [];
       const doors = front.homeDoors!.flatMap(d => {
         const x = (d.at[0] - origin.lng) * kx - e.x0, y = (d.at[1] - origin.lat) * M_PER_DEG_LAT - e.y0;
@@ -886,7 +889,8 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
       });
       homesHere = doors.length; homesElsewhere = offWall;
       // Doors that all stand on another wall leave this one as it is.
-      const lay = front.homeDoors!.length && !doors.length ? { s0, s1, bays: [], wall: [] } : layHomeDoors(L, s0, s1, doors, { fill: !front.units?.length && !meetWrap && !turned, ...(front.homeWhole ? { whole: true } : {}), ...(meetWrap || front.meet === 'near' ? { corner: s0 === 0 ? 'start' as const : 'end' as const } : {}) });
+      const lay = front.homeDoors!.length && !doors.length ? { s0, s1, bays: [], wall: [] } : layHomeDoors(L, s0, s1, doors, windowRow ? { beside: true } : { fill: !front.units?.length && !meetWrap && !turned, ...(front.homeWhole ? { whole: true } : {}), ...(meetWrap || front.meet === 'near' ? { corner: s0 === 0 ? 'start' as const : 'end' as const } : {}) });
+      if (windowRow) rowShare = (lay.s1 - lay.s0) / (s1 - s0);
       s0 = lay.s0; s1 = lay.s1; homeBays = lay.bays;
       // Beside the front the wall is the pand's own, unless another business stands there.
       // On a long wall only next to the front: further off the entrance is the block's own.
@@ -917,7 +921,7 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
   // has one.
   const shopCell = b.layers && b.layers.ground < BAY_LAYER_COUNT && (SHOP_KINDS as readonly string[]).includes(BAY_ENTRIES[b.layers.ground]?.kind ?? '') ? b.layers.ground : undefined;
   const input0 = { template: front.template, word: front.word, ...(front.ownWord ? { ownWord: true } : {}), seed: b.id, ...(front.far ? { far: true } : {}), ...(door ? { door } : {}), ...(spanRun ? { span: { word: spanRun.word, joinStart: spanRun.joinStart, joinEnd: spanRun.joinEnd } } : {}), ...(spanDoor ? { spanDoor } : {}), ...(homeBays.length ? { homeDoors: homeBays } : {}), ...(front.bayWindow ? { span: { word: null }, windowOnly: true } : {}), ...(front.bayAt !== undefined ? { bayAt: front.bayAt } : {}), ...(front.logo ? { logo: front.logo } : {}),
-    ...(front.letters !== undefined ? { letters: front.letters } : {}), ...(front.paint ? { paint: front.paint } : {}), ...(front.board ? { board: front.board } : {}), ...(front.bike ? { bike: front.bike } : {}), ...(front.awning ? { awning: front.awning } : {}), ...(front.goods !== undefined ? { goods: front.goods } : {}), ...(front.goods2 !== undefined ? { goods2: front.goods2 } : {}), ...(front.variety !== undefined ? { variety: front.variety } : {}), ...(front.shopRoom !== undefined ? { shopRoom: front.shopRoom } : {}), ...(front.faces !== undefined ? { faces: front.faces } : {}), ...(front.chain ? { chain: front.chain } : {}), ...(bays ? { bays } : {}), ...(front.redLight ? { redLight: { ...front.redLight, span: undefined } } : {}), ...(front.frameHex ? { frameHex: front.frameHex } : {}), ...(shopCell !== undefined ? { interior: { layer: shopCell, rect: puiInteriorUv() } } : {}), ...(front.sillM ? { sillM: front.sillM } : {}), ...(front.signBay ? { signBay: front.signBay } : {}), ...(front.minSpanM ? { minSpanM: front.minSpanM } : {}), ...historicPuiInput(b.id, !!(b.recipe || b.specRecipe)) };
+    ...(front.letters !== undefined ? { letters: front.letters } : {}), ...(front.paint ? { paint: front.paint } : {}), ...(front.board ? { board: front.board } : {}), ...(front.bike ? { bike: front.bike } : {}), ...(front.awning ? { awning: front.awning } : {}), ...(front.goods !== undefined ? { goods: front.goods } : {}), ...(front.goods2 !== undefined ? { goods2: front.goods2 } : {}), ...(front.variety !== undefined ? { variety: front.variety } : {}), ...(front.shopRoom !== undefined ? { shopRoom: front.shopRoom } : {}), ...(front.faces !== undefined ? { faces: front.faces } : {}), ...(front.chain ? { chain: front.chain } : {}), ...(bays ? { bays } : {}), ...(front.redLight ? { redLight: { ...front.redLight, ...(front.redLight.doors && rowShare < 1 ? { doors: Math.max(1, Math.round(front.redLight.doors * rowShare)) } : {}), span: undefined } } : {}), ...(front.frameHex ? { frameHex: front.frameHex } : {}), ...(shopCell !== undefined ? { interior: { layer: shopCell, rect: puiInteriorUv() } } : {}), ...(front.sillM ? { sillM: front.sillM } : {}), ...(front.signBay ? { signBay: front.signBay } : {}), ...(front.minSpanM ? { minSpanM: front.minSpanM } : {}), ...historicPuiInput(b.id, !!(b.recipe || b.specRecipe)) };
   // Lane shop-interiors (`?modelFronts=1`, modelFronts.ts): the board alone over a bespoke model, never a historic pui.
   const input: typeof input0 & { signOnly?: boolean; outM?: number } = front.signOnly ? (({ host: _host, ...rest }) => ({ ...rest, signOnly: true, outM: MODEL_FRONT_OUT_M }))(input0 as typeof input0 & { host?: unknown }) : input0;
   // Lane shop-bikes-perp: the pavement before the front's wall (street centreline less half a carriageway, as the

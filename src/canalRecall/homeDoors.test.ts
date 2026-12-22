@@ -51,10 +51,25 @@ test('Wax Bar: number 55\'s door in the front, 57\'s pair in the wall beside it'
 
 test('no door on the corner a front turns, no two doors on each other, glass kept', () => {
   assert.ok(layHomeDoors(8, 0, 7.7, [{ along: 0.8 }], { corner: 'start' }).bays[0].a0 > 6);
-  // Two doors read 0.4 m apart stand side by side; a third that would have to move over HOME_DOOR.shiftM is dropped.
-  const [a, b, ...rest] = layHomeDoors(8, 0.3, 7.7, [{ along: 2 }, { along: 2.4 }, { along: 2.5 }]).bays;
-  assert.ok(b.a0 >= a.a1 + 2 * HOME_DOOR.postM - 1e-9 && !rest.length);
-  assert.equal(layHomeDoors(3, 0.3, 2.7, [{ along: 1.5 }]).bays.length, 0);
+  // Two doors read 0.4 m apart stand side by side; those that would have to move over HOME_DOOR.shiftM are dropped.
+  const [a, b, ...rest] = layHomeDoors(8, 0.3, 7.7, [{ along: 2 }, { along: 2.4 }, { along: 2.5 }, { along: 2.5 }, { along: 2.5 }]).bays;
+  assert.ok(b.a0 >= a.a1 + 2 * HOME_DOOR.postM - 1e-9 && rest.length < 3);
+  assert.equal(layHomeDoors(2.5, 0.3, 2.2, [{ along: 1.2 }]).bays.length, 0);
+});
+
+test('a front of 4 to 5 m holds two doors: narrower leaves and a pane of a metre', () => {
+  // Kerkstraat, Nieuwe Hoogstraat: 4.3 m with a door at each end.
+  const r = layHomeDoors(4.3, 0.3, 4, [{ along: 0.7 }, { along: 3.6 }], { fill: true });
+  assert.equal(r.bays.length, 2);
+  assert.ok(r.bays.every(b => b.a1 - b.a0 >= 0.75) && r.bays[1].a0 - r.bays[0].a1 >= HOME_DOOR.tightGlassM);
+  assert.ok(Math.abs(layHomeDoors(6, 0.3, 5.7, [{ along: 0.7 }, { along: 5.3 }]).bays[0].a1 - layHomeDoors(6, 0.3, 5.7, [{ along: 0.7 }, { along: 5.3 }]).bays[0].a0 - HOME_DOOR.bayM) < 1e-9, 'a wider front keeps the usual leaf');
+});
+
+test('a row of red-light windows gives way to the homes\' door in the wall beside it', () => {
+  const r = layHomeDoors(4.4, 0.7, 4.2, [{ along: 3.8 }], { beside: true });
+  assert.equal(r.bays.length, 0); assert.equal(r.wall.length, 1);
+  assert.ok(r.wall[0].a0 > r.s1 && r.s1 - r.s0 >= HOME_DOOR.besideM);
+  assert.deepEqual(layHomeDoors(4.4, 0.7, 3, [{ along: 3.9 }], { beside: true }).s1, 3, 'a door already clear leaves the row as it is');
 });
 
 test('the front draws glass and its own door clear of the homes\' doors, the board over them', () => {

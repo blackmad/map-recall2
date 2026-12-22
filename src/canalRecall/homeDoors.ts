@@ -32,8 +32,9 @@ export function homeDoorsOn(): boolean {
 /** Metres. `bayM`/`pairM`: the opening for one leaf and for two (photos: 0.75-1.25 with the frame); `postM` the frame
  *  either side, `endPostM` the front's own end post (retailFront.ts FRONT.postM), `stripM` the least shop front worth keeping past a door; `shiftM` how far a door moves to fit; `minGlassM` the shop glass a front keeps in its longest piece; `endM` the pier between a door at the end
  *  of a pand and the party wall; `fillM` a leftover beside a front at most this wide goes to the front (a house window
- *  with its piers needs more); `offM` a door this far off the front's line stands on another wall; `sameM`/`sameStairM` see sameDoors. */
-export const HOME_DOOR = { bayM: 0.95, pairM: 1.6, postM: 0.12, endPostM: 0.22, stripM: 0.8, shiftM: 1.8, minGlassM: 1.4, endM: 0.3, fillM: 2.4, offM: 2.5, sameM: 1.15, sameStairM: 2, maxHomes: 12, maxNumbers: 3 } as const;
+ *  with its piers needs more); `offM` a door this far off the front's line stands on another wall; `sameM`/`sameStairM` see sameDoors;
+ *  `tightBayM`/`tightGlassM` the leaf and the glass of a front too narrow for the usual ones; `besideM` the least window row left beside a door. */
+export const HOME_DOOR = { bayM: 0.95, pairM: 1.6, postM: 0.12, endPostM: 0.22, stripM: 0.8, shiftM: 1.8, minGlassM: 1.4, endM: 0.3, fillM: 2.4, offM: 2.5, sameM: 1.15, sameStairM: 2, tightBayM: 0.8, tightGlassM: 1, besideM: 1.1, maxHomes: 12, maxNumbers: 3 } as const;
 
 /** One BAG unit in use, as scripts/retail-ground/home-doors.ts reads it; `t` its address point along the run (0-1). */
 export type AddressUnit = { street: string; nr: number; use: string; t?: number };
@@ -104,8 +105,35 @@ export function placeShopDoor(along: number, w: number, s0: number, s1: number, 
  * shows the shop over the whole run (SISSY-BOY, 16.8 m, past its trade's cap). `corner`: the end where the front turns the corner;
  * a door does not stand there but at the other end. No doors: a photo shows none, so the front only takes its leftovers.
  */
-export function layHomeDoors(L: number, s0: number, s1: number, doors: ReadonlyArray<{ along: number; leaves?: 2; hex?: string; porch?: HomePorch }>, opts: { fill?: boolean; whole?: boolean; corner?: 'start' | 'end' } = {}): { s0: number; s1: number; bays: HomeBay[]; wall: HomeBay[] } {
-  const { bayM, pairM, postM, endPostM, stripM, shiftM, endM, fillM, minGlassM } = HOME_DOOR;
+type LaidDoor = { along: number; leaves?: 2; hex?: string; porch?: HomePorch };
+type LayOpts = { fill?: boolean; whole?: boolean; corner?: 'start' | 'end'; beside?: boolean };
+type LaidFront = { s0: number; s1: number; bays: HomeBay[]; wall: HomeBay[] };
+export function layHomeDoors(L: number, s0: number, s1: number, doors: readonly LaidDoor[], opts: LayOpts = {}): LaidFront {
+  if (opts.beside) return besideRow(L, s0, s1, doors);
+  const lay = layDoors(L, s0, s1, doors, opts, HOME_DOOR.bayM, HOME_DOOR.minGlassM), n = (l: LaidFront) => l.bays.length + l.wall.length;
+  if (n(lay) === doors.length) return lay;
+  // Two doors in a front of 4 to 5 m: the photos show leaves of 0.8 m and a pane of one metre between them.
+  const tight = layDoors(L, s0, s1, doors, opts, HOME_DOOR.tightBayM, HOME_DOOR.tightGlassM);
+  return n(tight) > n(lay) ? tight : lay;
+}
+
+/** A row of red-light windows has no pui to stand a door in: the row gives way and the homes' doors stand in the wall beside it. */
+function besideRow(L: number, s0: number, s1: number, doors: readonly LaidDoor[]): LaidFront {
+  const { bayM, pairM, postM, besideM } = HOME_DOOR, out: LaidDoor[] = [];
+  let a = s0, b = s1;
+  for (const d of doors) {
+    const w = d.leaves === 2 ? pairM : bayM, need = w / 2 + 2 * postM + 0.02;
+    const at = Math.max(postM + w / 2, Math.min(L - postM - w / 2, d.along));
+    if (at + need <= a || at - need >= b) { out.push({ ...d, along: at }); continue; }
+    const left = at <= (a + b) / 2, a2 = left ? at + need : a, b2 = left ? b : at - need;
+    if (b2 - a2 < besideM) continue;
+    a = a2; b = b2; out.push({ ...d, along: at });
+  }
+  return { s0: a, s1: b, bays: [], wall: layDoors(L, a, b, out, {}, bayM, HOME_DOOR.minGlassM).wall };
+}
+
+function layDoors(L: number, s0: number, s1: number, doors: readonly LaidDoor[], opts: LayOpts, bayM: number, minGlassM: number): LaidFront {
+  const { pairM, postM, endPostM, stripM, shiftM, endM, fillM } = HOME_DOOR;
   if (opts.whole) { s0 = Math.min(s0, endM); s1 = Math.max(s1, L - endM); }
   if (opts.fill) {
     if (s0 > endM && s0 <= fillM) s0 = endM;
