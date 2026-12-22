@@ -623,7 +623,8 @@ All 191 open notes are triaged by screenshot (lane per note, what is visible, la
   9749f3b9, 06bc9b79, f65f4e97, 5be13f74 and 4d29f506 show under 100 fighting pixels standing still. On the move the strongest part is the
   thin fade's own dots: a trial, `?thinFade=smooth`, waits for David's yes. From the air (`CRAWL_AIR=1`) it is even (jumps -6 %,
   strong flicker +3 %); on a phone the shop bars that vanish today are back. Before it becomes the default: its cost per frame on a quiet Mac (a first timing
-  read slower, 21 to 41 ms against 15 to 16, while the Mac was swapping: it proves nothing either way). 4f960194 is
+  read far slower, 21 to 45 ms against 11 to 17, while the Mac was swapping; blending on every wall may be the real cost, then keep the
+  below-a-pixel limit and drop the sample mask). 4f960194 is
   real: two pilasters of `rijksmuseum.glb` left of the passage share a plane (2,074 pixels; `facade()` meets `passageFront`). Party walls and
   cornices at roof level still overlap in places (15 m2 at 4.894216,52.365198). Party-wall audit: 5,800 gaps over 5 cm left city-wide (4,025 in
   the data, 1,775 drawn, mostly 2 m porch openings). Blank-wall census over 40366714, a31904f5, 652f792d, e98014f0,
