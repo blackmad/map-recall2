@@ -25,3 +25,9 @@ export const juliet = (ts: number[], y: number, w = 1.3, k: Look = BRICK): Piece
 export const whiteBalcony = (t: number, w: number, y: number): Piece => p => balcony(p, {...BRICK, sill: TRIM, iron: TRIM}, {t, w, top: y, corbel: 'bracket', gap: 0.24});
 /** A strip of brick or stone standing out over the whole height. */
 export const piers = (ts: number[], y0: number, y1: number, w = 0.5, out = 0.12, c: Col = 'brick'): Piece => p => { for (const t of ts) p.box(t - w / 2, t + w / 2, y0, y1, -0.05, out, c); };
+/** Flat white lids on a moulding over square windows, or pointed ones. */
+export const lids = (ts: number[], y: number, w: number, point = false): Piece => p => { for (const t of ts) { p.box(t - w / 2 - 0.22, t + w / 2 + 0.22, y + 0.22, y + 0.4, 0, 0.28, TRIM); p.box(t - w / 2 - 0.12, t + w / 2 + 0.12, y, y + 0.22, 0, 0.09, TRIM); if (point) p.slab([[t - w / 2 - 0.22, y + 0.4], [t + w / 2 + 0.22, y + 0.4], [t, y + 0.72]], 0, 0.24, TRIM); } };
+/** White posts to both sides of a window. */
+export const surrounds = (ts: number[], S: {sill: number; head: number}, w: number, c: Col = TRIM): Piece => p => { for (const t of ts) for (const s of [-1, 1]) p.box(t + s * (w / 2 + 0.09) - 0.09, t + s * (w / 2 + 0.09) + 0.09, S.sill - 0.1, S.head + 0.1, 0, 0.07, c); };
+/** The barred windows of a half-sunk basement. */
+export const basement = (ts: number[], w = 1.1, y0 = 0.3, y1 = 1.1): Piece => p => { for (const t of ts) { p.face([[t - w / 2, y0], [t + w / 2, y0], [t + w / 2, y1], [t - w / 2, y1]], [], 0.05, 'green'); p.box(t - w / 2 - 0.08, t + w / 2 + 0.08, y1, y1 + 0.1, 0, 0.08, STONE); } };

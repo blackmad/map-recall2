@@ -9,9 +9,9 @@
  },
  "surveyedSource": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)",
  "materialOverrides": {
-  "brick": "#7d6c62",
-  "greyBrick": "#96614f",
-  "sandstone": "#8a5f50",
+  "brick": "#7b6d64",
+  "greyBrick": "#916454",
+  "sandstone": "#866154",
   "red": "#a5674e",
   "slate": "#66655f",
   "ochre": "#e4e2d8",

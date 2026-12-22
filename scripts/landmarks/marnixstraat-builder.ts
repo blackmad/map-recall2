@@ -10,7 +10,7 @@ import type {P2} from './hand-block-kit';
 import {archRing, glazingBars, type Look, type Pen, type Pt, type Slope} from './amsterdam-1900/pieces';
 import type {Floor} from './clercq-84-builder';
 import {BRICK, doors, front as anyFront, PAINT, shop, TERRA, TRIM, win, WOOD, type Bay, type Front, type Head, type Top} from './amsterdam-1910-row';
-import {all, cornice, course, moulds, type Piece} from './amsterdam-1870-row';
+import {all, cornice, course, lids, moulds, surrounds, type Piece} from './amsterdam-1870-row';
 
 const PLAIN: Look = {...BRICK, arch: 'sandstone', roof: TERRA}, GREYTILE: Look = {...PLAIN, roof: 'slate'};
 
@@ -66,8 +66,6 @@ const shells = (ts: number[], y: number, w = 1.15): Piece => p => { for (const t
   p.face([...arc].reverse(), [], 0.05, TRIM); archRing(p, {t, w: w * 1.02, sill: y - 1, spring: y + 0.06, crown: y + 0.06 + w * 0.51}, TRIM, {th: 0.09}); } };
 /** White courses between the windows, stopping short of the glass. */
 const stripes = (ts: number[], ys: number[], w = 1.3): Piece => (p, W) => { for (const y of ys) { let a = 0.05; for (const t of [...ts, W + w]) { const z = Math.min(W - 0.05, t - w / 2); if (z - a > 0.1) p.box(a, z, y, y + 0.16, 0, 0.05, TRIM); a = t + w / 2; } } };
-const lids = (ts: number[], y: number, w: number, point = false): Piece => p => { for (const t of ts) { p.box(t - w / 2 - 0.22, t + w / 2 + 0.22, y + 0.22, y + 0.4, 0, 0.28, TRIM); p.box(t - w / 2 - 0.12, t + w / 2 + 0.12, y, y + 0.22, 0, 0.09, TRIM); if (point) p.slab([[t - w / 2 - 0.22, y + 0.4], [t + w / 2 + 0.22, y + 0.4], [t, y + 0.72]], 0, 0.24, TRIM); } };
-const surrounds = (ts: number[], S: Floor, w: number): Piece => p => { for (const t of ts) for (const s of [-1, 1]) p.box(t + s * (w / 2 + 0.09) - 0.09, t + s * (w / 2 + 0.09) + 0.09, S.sill - 0.1, S.head + 0.1, 0, 0.07, TRIM); };
 const PAL = S3([5.5, 8.9, 12.15], [7.7, 11.0, 14.2]);
 /** Nos. 327 and 329, a mirrored pair under one shared pediment: `a` the two windows, `m` the bay by the shared wall. */
 const palace = (a: number[], m: number, left: boolean): Piece => all(cornice(16.0, 1.45, 0.42), surrounds([...a, m], PAL[0], 1.15), surrounds([...a, m], PAL[1], 1.15), surrounds([...a, m], PAL[2], 1.15), lids(a, 7.75, 1.15), lids([m], 7.75, 1.15, true), moulds([...a, m], 1.3, 11.05), course([4.55, 5.1], TRIM, 0.2, 0.14), course([8.55], TRIM, 0.14, 0.1), course([11.85], TRIM, 0.14, 0.1),

@@ -38,13 +38,13 @@ export function doors(p: Pen, holes: Pt[][], t: number, w = 1.12, wide = 1.8, fl
 
 interface Shop {t0: number; t1: number; y0: number; y1: number; col: Col; fascia?: number; blocks?: boolean; tenantPand?: string}
 interface Door {t0: number; t1: number; hood?: boolean; leaf?: Col; /** square-headed, a light over the leaf, no arch */ flat?: boolean; /** the top of its frame, 3.05 by default */ h?: number}
-export interface Ground {paint?: Pt[]; col?: Col; shops?: Shop[]; doors?: Door[]; windows?: {t: number; w: number; sill: number; head: number; arch?: boolean}[]; street?: string; /** openings drawn elsewhere, such as a stair porch */ open?: Pt[][]; /** the brick, where the house is not in the row's own */ wall?: Col; /** the top of the ground storey, FOOT by default */ foot?: number}
+export interface Ground {paint?: Pt[]; col?: Col; shops?: Shop[]; doors?: Door[]; windows?: {t: number; w: number; sill: number; head: number; arch?: boolean; /** square-headed under a flat brick course, in few triangles */ flat?: boolean}[]; street?: string; /** openings drawn elsewhere, such as a stair porch */ open?: Pt[][]; /** the brick, where the house is not in the row's own */ wall?: Col; /** the top of the ground storey, FOOT by default */ foot?: number}
 /** The ground storey: brick, painted where the photos show paint, a dark plinth, the shop's opening and the arched house doors. */
 export function ground(p: Pen, W: number, g: Ground, t0 = 0) {
   const holes: Pt[][] = [];
   const wall = g.wall ?? K.wall, foot = g.foot ?? FOOT;
   for (const d of g.doors ?? []) if (d.flat) flatDoor(p, holes, K, {t0: d.t0, t1: d.t1, leaf: d.leaf ?? DOOR, h: d.h}); else archedDoor(p, holes, K, {t0: d.t0, t1: d.t1, hood: d.hood, leaf: d.leaf ?? DOOR, tile: TILE, stone: STONE});
-  for (const w of g.windows ?? []) { sashWindow(p, holes, K, {...w, rise: w.arch === false ? 0.03 : 0.3, fill: TILE, ring: {th: 0.16}}); if (w.arch !== false) springers(p, {t: w.t, w: w.w, sill: w.sill, spring: w.head + 0.04, crown: w.head + 0.34}, STONE); }
+  for (const w of g.windows ?? []) if (w.flat) { sashWindow(p, holes, K, {...w, rise: 0}); p.face(rect(w.t - w.w / 2 - 0.06, w.t + w.w / 2 + 0.06, w.head + 0.05, w.head + 0.27), [], 0.014, K.arch); } else { sashWindow(p, holes, K, {...w, rise: w.arch === false ? 0.03 : 0.3, fill: TILE, ring: {th: 0.16}}); if (w.arch !== false) springers(p, {t: w.t, w: w.w, sill: w.sill, spring: w.head + 0.04, crown: w.head + 0.34}, STONE); }
   const doorsAndWindows = [...holes];
   holes.push(...g.open ?? []);
   for (const s of g.shops ?? []) holes.push(rect(s.t0, s.t1, s.y0, s.y1));

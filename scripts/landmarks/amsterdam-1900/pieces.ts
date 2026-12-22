@@ -155,13 +155,15 @@ export function sashWindow(p: Pen, holes: Pt[][], k: Look, s: {t: number; w: num
   ring?: Parameters<typeof archRing>[3]; fill?: Col}) {
   const rise = s.rise ?? 0.21, spring = s.head + (s.gap ?? 0.04), h: Hole = {t: s.t, w: s.w, sill: s.sill, spring, crown: spring + rise};
   const a = s.t - s.w / 2, z = s.t + s.w / 2, tr = s.head - (s.head - s.sill) * 0.315;
-  holes.push(holeRing(h));
+  // a rise of exactly 0 is a square opening with no brick arch of its own
+  holes.push(rise ? holeRing(h) : rect(a, z, s.sill, s.head));
   p.slab(rect(a, z, s.sill, s.head), -D - 0.12, -D, k.frame, [rect(a + 0.07, z - 0.07, s.sill + 0.07, s.head - 0.07)], {rim: false});
   p.slab(rect(a + 0.07, z - 0.07, tr - 0.05, s.head - 0.07), -D - 0.12, -D - 0.04, k.sash, [rect(a + 0.12, z - 0.12, tr + 0.04, s.head - 0.12)], {rim: false});
   p.slab(rect(a + 0.07, z - 0.07, s.sill + 0.07, tr - 0.05), -D - 0.14, -D - 0.07, k.sash, [rect(a + 0.12, z - 0.12, s.sill + 0.15, tr - 0.1)], {rim: false});
   p.face(rect(a + 0.06, z - 0.06, s.sill + 0.06, s.head - 0.06), [], -D - 0.115, k.glass);
   if (s.rail) p.box(a + 0.02, z - 0.02, s.sill + 0.26, s.sill + 0.3, -D, -D + 0.04, k.frame);
   p.box(a - 0.06, z + 0.06, s.sill - 0.13, s.sill, -D, 0.07, k.sill);
+  if (!rise) return;
   overFrame(p, h, s.head, s.fill ?? k.wall);
   archRing(p, h, k.arch, s.ring);
 }
@@ -176,13 +178,14 @@ export function balconyDoors(p: Pen, holes: Pt[][], k: Look, s: {t: number; w: n
   ring?: Parameters<typeof archRing>[3]; fill?: Col}) {
   const rise = s.rise ?? 0.21, h: Hole = {t: s.t, w: s.w, sill: s.foot, spring: s.head + 0.04, crown: s.head + 0.04 + rise};
   const a = s.t - s.w / 2, z = s.t + s.w / 2, tr = s.head - 0.7;
-  holes.push(holeRing(h));
+  holes.push(rise ? holeRing(h) : rect(a, z, s.foot, s.head));
   p.slab(rect(a, z, s.foot, s.head), -D - 0.12, -D, k.frame, [rect(a + 0.07, z - 0.07, s.foot + 0.04, s.head - 0.07)], {rim: false});
   p.slab(rect(a + 0.07, z - 0.07, tr - 0.05, s.head - 0.07), -D - 0.12, -D - 0.04, k.sash, [rect(a + 0.12, z - 0.12, tr + 0.05, s.head - 0.12)], {rim: false});
   for (const [l, r] of [[a + 0.07, s.t], [s.t, z - 0.07]] as Pt[]) {
     p.slab(rect(l, r, s.foot + 0.04, tr - 0.05), -D - 0.14, -D - 0.05, k.sash, [rect(l + 0.09, r - 0.09, s.foot + 0.45, tr - 0.14)], {rim: false});
   }
   p.face(rect(a + 0.06, z - 0.06, s.foot + 0.04, s.head - 0.06), [], -D - 0.115, k.glass);
+  if (!rise) return;
   overFrame(p, h, s.head, s.fill ?? k.wall);
   archRing(p, h, k.arch, s.ring);
 }
