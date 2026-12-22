@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Furniture back in shops with a bent front",
+      "text": "Where a shop front bends a little, the room's back wall stood right behind the glass and hid everything in it. The room is there again.",
+      "where": [
+        4.888117,
+        52.382239
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-our-closet-before.jpg",
+          "alt": "A clothes shop whose window shows only grey",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-our-closet-after.jpg",
+          "alt": "The same shop with dresses on dummies and a rail",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Shops and houses stand on their own pavement",
       "text": "A building between two streets stood at the height of the higher one, with its door and the bench before its window in the air. It now stands on the pavement at its own door.",
       "where": [

@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## A room behind a bent shop front (2026-12-22)
+
+- **"Why black?" (0e03d1c8, Our Closet, Haarlemmerdijk):** `roomDepthIn` took the second piece of the shop's own front, turned 10 degrees, for the back wall,
+  so the room had no depth. The furniture was still drawn 0.45 m deep, but the backstop stood at depth 0, before it. A piece may now lean up to 0.3 (sine),
+  and the backstop never stands nearer than the furniture. City-wide 197 of 42,474 rooms were under 0.45 m; 21 are deeper now.
+- **Corner shops in custom rows (1965242d, Jan Pieter Heijestraat):** still open. The live bays draw the front only and switch off `cornerShop.ts` on the side
+  street: 68 of 452 such shops stand on a corner.
+
 ## Buildings stand on the pavement at their own door (2026-12-22)
 
 - **"Why floating bench" (28579dad), "why raised house?" (8a237b91), "lots of raised houses" (3a27386d), Hazenstraat:** `frontBase` stands a building on the

@@ -288,6 +288,8 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
   57 baked past tenants stripped to live slots (Heijestraat 108, Nieuwendijk 15/161). Left: schuyt-8-16 (base intent
   does not compile: "Dormer front wall leaves no window"); the rooms behind P.C. Hooftstraat glass are sparse (grey back
   wall, lamps, a rail). Kept on purpose: same-brand aliases (`aliasMatches`), Celine 71, Omoda Van Baerlestraat, hoardings.
+- **Corner shops in custom rows (feedback 1965242d)**: a pand with a `retailSlot` gets no shop on its side street (`blockFace/compile.ts` `cornerShops`), and
+  the live bays draw the front only. 68 of 452 (e.g. 0363100012156137 Gebrouwen, Jan Pieter Heijestraat 119D; BAR BAARSCH, Jan Evertsenstraat).
 - **Storefront notes left (feedback 2026-12-18)**: notes and screenshots now in `/mnt/project-files/reported-issues/feedback-20261218a/`
   (notes.json; frames at each note's pose via `note-pose-shots.mjs --queue`). Rechecked 2026-12-22: Hazenstraat bench (28579dad) stood too high (HISTORY 2026-12-22); what else was
   fixed on main. AH Karel du Jardinstraat (536f9c62), Carletto planters (ca3b5a57) and the cut windows beside fronts

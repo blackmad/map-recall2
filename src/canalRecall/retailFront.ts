@@ -1052,7 +1052,8 @@ function shopRoom3d(b: Builder, input: RetailFrontInput, c0: number, c1: number,
 
 /** A room's depth over [r0, r1] under `input.roomDepthM` (`?roomClip`), or undefined (ROOM.depthM). */
 function roomDepthOf(input: RetailFrontInput, r0: number, r1: number): number | undefined {
-  return input.roomDepthM ? Math.min(ROOM.depthM, input.roomDepthM(r0, r1)) : undefined;
+  // Never under ROOM_MIN_DEPTH_M, as shopRoom3d draws it: the backstop stood before the furniture (note 0e03d1c8).
+  return input.roomDepthM ? Math.min(ROOM.depthM, Math.max(ROOM_MIN_DEPTH_M, input.roomDepthM(r0, r1))) : undefined;
 }
 
 /**

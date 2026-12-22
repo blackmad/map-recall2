@@ -227,6 +227,9 @@ export function cellRoomTilesOfFeature(f: { geometry: unknown }): readonly strin
 const CELL_TILE_STEP_M = 0.25;
 /** roomDepthIn: a crossing nearer than this of an edge parallel to the glass is a stepped piece of the front, skipped. */
 const STEP_IGNORE_M = 0.35;
+/** roomDepthIn: such a piece may lean this much (sine) to the glass: a front that bends (Our Closet, Haarlemmerdijk, note 0e03d1c8: 10 degrees; 0.1 took its
+ *  own second piece for the back wall and left the room no depth). */
+const BENT_FRONT_SLOPE = 0.3;
 
 /** A ring edge in local metres. */
 type Seg = { x0: number; y0: number; x1: number; y1: number };
@@ -254,7 +257,7 @@ export function roomDepthIn(edge: { x0: number; y0: number; ux: number; uy: numb
         const len = Math.hypot(ex, ey);
         const d0 = Math.abs((s.x0 - edge.x0) * edge.nx + (s.y0 - edge.y0) * edge.ny);
         const d1 = Math.abs((s.x1 - edge.x0) * edge.nx + (s.y1 - edge.y0) * edge.ny);
-        if (Math.abs(ex * edge.nx + ey * edge.ny) < 0.1 * len || (d0 < STEP_IGNORE_M && d1 < STEP_IGNORE_M)) continue;
+        if (Math.abs(ex * edge.nx + ey * edge.ny) < BENT_FRONT_SLOPE * len || (d0 < STEP_IGNORE_M && d1 < STEP_IGNORE_M)) continue;
       }
       best = t;
     }
