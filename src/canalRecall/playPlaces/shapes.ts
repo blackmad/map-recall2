@@ -135,6 +135,16 @@ export function hen(b: IconSoup, body: string, tail = body): void {
   for (const s of [-1, 1]) b.bar([0, s * 0.035, 0], [0, s * 0.035, 0.13], 0.018, '#d99a3c', 3);
 }
 
+/** A stem from p to q with `n` leaves wound up it, `size` long at the foot and smaller towards the top. `simple` leaves are plain triangles. */
+export function sprig(b: IconSoup, p: V, q: V, n: number, size: number, turn: number, tones: readonly string[], stem: string, simple = false): void {
+  b.bar(p, q, 0.012, stem, 3, 0.004);
+  for (let c = 0; c < n; c++) {
+    const f = (c + 0.5) / n, a = c * 2.4 + turn, reach = size * (1 - 0.54 * f), half = reach * 0.3, [u, v] = [Math.cos(a), Math.sin(a)], o = lerp(p, q, f), hex = tones[c % tones.length];
+    const l: V = [o[0] + u * reach * 0.5 + v * half, o[1] + v * reach * 0.5 - u * half, o[2] + reach * 0.4], r: V = [o[0] + u * reach * 0.5 - v * half, o[1] + v * reach * 0.5 + u * half, o[2] + reach * 0.4], tip: V = [o[0] + u * reach, o[1] + v * reach, o[2] + reach * 0.35];
+    if (simple) { b.tri(o, l, tip, hex); b.tri(o, tip, r, hex); b.tri(o, tip, l, hex); } else b.sheet(o, l, tip, r, hex);
+  }
+}
+
 /** A board cut to an outline in the upright x-z plane and `y0` to `y1` thick. */
 export function slab(b: IconSoup, ring: readonly [number, number][], y0: number, y1: number, hex: string, edge = hex): void {
   const area = ring.reduce((s, p, i) => { const q = ring[(i + 1) % ring.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0), r = area > 0 ? ring : [...ring].reverse(), at = earcut(r.flat());

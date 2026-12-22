@@ -7,7 +7,7 @@
 // the slides, the arch and the arc were traced on the photos square to them.
 import { IconSoup, type V } from '../streetIcons/soup';
 import type { PlayPart, PlayPlace } from './types';
-import { coil, drape, fill, slab, smooth, tube } from './shapes';
+import { coil, drape, fill, slab, smooth, sprig, tube } from './shapes';
 
 type P = [number, number];
 const STEEL = '#c9d2d5', BRIGHT = '#dfe5e8', DARK = '#2c3438', BLACK = '#23282b', LIME = '#a9c83c', LIME_EDGE = '#8fab2f', GREY = '#7d8286', GREY_EDGE = '#6b7074', CHUTE = '#a9bccb', RED = '#d9693f', ORANGE = '#e9982f';
@@ -137,8 +137,7 @@ function railing(b: IconSoup, L: number, n: number, privet = true): void {
   const m = Math.round(L / 0.24);
   for (let i = 0; i < m; i++) { // young privet, a few loose shoots a plant, some higher than the rail
     const x = L * (i + 0.5) / m + ((i * 7) % 5 - 2) * 0.02, h = 0.45 + 0.5 * ((i * 13) % 11) / 10, y = 0.2 + ((i * 5) % 7) * 0.02, lean = ((i * 3) % 5 - 2) * 0.03;
-    b.bar([x, y, -0.05], [x + lean, y, h], 0.012, '#6d6a48', 3);
-    for (let k = 0; k < 4; k++) { const f = 0.3 + 0.7 * k / 3, s = ((i + k * 3) % 4 - 1.5) * 0.05; b.blob([x + lean * f + s, y + ((i * 3 + k * 5) % 5 - 2) * 0.03, h * f], [0.085 - 0.012 * k, 0.07 - 0.01 * k, 0.06], ['#5f7f4a', '#6f9054', '#54733f', '#7d9c5e'][(i + k) % 4], 5); }
+    for (const [s, f] of [[0, 1], [0.09, 0.72]]) sprig(b, [x + s * 0.4, y, -0.05], [x + lean + s, y + s * 0.6 * (i % 2 ? 1 : -1), h * f], 11, 0.105, i * 1.7 + s * 9, ['#5f7f4a', '#7d9c5e', '#54733f', '#6f9054'], '#6d6a48', true);
   }
 }
 /** The gate, along +x from its hinges: a frame of square tube with a lock box at the far end. */

@@ -7,6 +7,7 @@
 // square also from the 2024 aerial photo.
 import { IconSoup, type V } from '../streetIcons/soup';
 import type { PlayPlace } from './types';
+import { sprig } from './shapes';
 
 export type P = [number, number];
 const POST = '#a3a9ac', STEEL = '#bcc4c8', BRIGHT = '#dfe5e8', DECK = '#8f979b', DARK = '#7b8488', ROPE = '#2f6d92', GOLD = '#d9b04a', SEAT = '#2f7fc9';
@@ -220,11 +221,7 @@ function flowerTrough(b: IconSoup, plants: [string, number, number][], seed: num
     const x0 = 0.1 + g * (L - 0.2) / plants.length, w = (L - 0.2) / plants.length;
     for (let i = 0; i < n * 3; i++, k++) {
       const x = x0 + w * (i + 0.5) / (n * 3), y = 0.06 + 0.32 * ((k * 3) % 7) / 6, tall = h * (0.45 + 0.75 * ((k * 7) % 5) / 4), lean = 0.05 * Math.sin(k * 2.1), z = z1 - 0.06;
-      b.bar([x, y, z], [x + lean, y - lean, z + tall], 0.012, '#6f7f4a', 3, 0.004);
-      for (let c = 0; c < 8; c++) {
-        const f = (c + 0.5) / 8, a = c * 2.4 + k, reach = (0.13 - 0.07 * f) * (0.8 + 0.1 * (k % 4)), half = reach * 0.3, [u, v] = [Math.cos(a), Math.sin(a)], o: V = [x + lean * f, y - lean * f, z + tall * f];
-        b.sheet(o, [o[0] + u * reach * 0.5 + v * half, o[1] + v * reach * 0.5 - u * half, o[2] + reach * 0.4], [o[0] + u * reach, o[1] + v * reach, o[2] + reach * 0.35], [o[0] + u * reach * 0.5 - v * half, o[1] + v * reach * 0.5 + u * half, o[2] + reach * 0.4], c % 3 ? hex : '#7f9a5c');
-      }
+      sprig(b, [x, y, z], [x + lean, y - lean, z + tall], 8, 0.13 * (0.8 + 0.1 * (k % 4)), k, [hex, hex, '#7f9a5c'], '#6f7f4a');
     }
   });
 }
