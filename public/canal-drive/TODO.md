@@ -344,6 +344,14 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - **More balcony and dormer readings.** 1,173 houses have one; `scripts/look/build-read-fronts.ts` adds new answers to the table.
 - Door surrounds and bay windows stay held until a reader gets them right.
 
+## Ride notes of 22 December: what is left (P2, 2026-12-22) — HISTORY "Ride notes of 22 December"
+
+- The shop fix (`shopRunWall`) reaches the compiled world only with the next world compile; live chunks have it at once.
+- 17 more fronts in three centre tiles stand over 20 cm past their own building (worst 0.76 m, pand 0363100012168500): short walls that bend.
+- The ground by the Beurs wall on Beursplein humps 0.6 m over 5 m; the four terrace sets there stand on the hump.
+- Terrace sets may stand before a door: `placement.ts` does not know the doors (note 3fee40d1 "blocked doors").
+- Street furniture, flags and markets use the same 15 cm lift as the terraces did; not counted yet.
+
 ## Random rides: what is left (P2, 2026-12-22) — HISTORY "Offices, schools and halls stop looking like houses"
 
 - One-storey schools, clubs and site offices now have a glazed front, but no blank walls: the Westpoort yard cabin (52.38, 4.85, pand 0363100012252846) is mostly closed panels in the photo.

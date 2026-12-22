@@ -94,7 +94,7 @@ import type { BikeClass } from './retailBikes.js';
 import { annexDoorKind, annexDoorTris, depthBehind } from './annexDoors.js';
 import { clipTrisAlong, frontFitOn, frontLineBack, trimSetBackEnds } from './frontFit.js';
 import { ARCH_UNIT, archRoomHead, archUnitShape, archUnitTris, type ArchUnitRow } from './archUnits.js';
-import { cornerWall, retailFrontCandidates, retailPointDistM, shutsGround, steppedRun } from './retailHosting.js';
+import { cornerWall, retailFrontCandidates, shopRunWallOn, retailPointDistM, shutsGround, frontWallLen, steppedRun } from './retailHosting.js';
 import { shopRunsFor } from './shopRun.js';
 import { puiInteriorUv, PUI } from './retailTemplates.js';
 import { SHOP_KINDS } from './bayTextures.js';
@@ -681,14 +681,18 @@ export function roomPieces<P extends { t0: number; t1: number; backM: number }>(
 let frontRoomJoin: ((e: Edge, a: number, dir: -1 | 1, key: string) => boolean) | undefined;
 function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshBuilding, candidates: readonly Edge[], ring: readonly Edge[], base: number, groundM: number, origin: Origin, streetM?: (e: Edge) => number, roomTier?: 'walls' | 'rooms', wrapOk = true): { tris: SignTri[]; placed?: boolean; cut?: { e: Edge; cut: WallCut }; cuts?: Array<{ e: Edge; cut: WallCut }>; spans?: FrontSpan<Edge>[]; storeSpans?: FrontSpan<Edge>[] } {
   const kx = mPerDegLng(origin.lat), px = (front.at[0] - origin.lng) * kx, py = (front.at[1] - origin.lat) * M_PER_DEG_LAT;
+  const minWallM = front.minSpanM ?? (front.meet === 'both' ? CHAMFER_FRONT_MIN_M : 2.5);
   let best: Edge | null = null, bestD = Infinity;
   for (const e of candidates) {
-    if (e.hole || e.len < (front.minSpanM ?? (front.meet === 'both' ? CHAMFER_FRONT_MIN_M : 2.5))) continue;
+    // A wall drawn in short pieces counts by its whole run (retailHosting.ts frontWallLen).
+    if (e.hole || frontWallLen(e, ring, minWallM) < minWallM) continue;
     const dx = e.x1 - e.x0, dy = e.y1 - e.y0, t = Math.max(0, Math.min(1, ((px - e.x0) * dx + (py - e.y0) * dy) / (e.len * e.len)));
     const d = Math.hypot(px - e.x0 - dx * t, py - e.y0 - dy * t);
     if (d < bestD) { bestD = d; best = e; }
   }
   if (!best) return { tris: [] };
+  // A run found by a short piece takes its line from its longest one: a piece of a metre points a few degrees off.
+  if (best.len < minWallM && shopRunWallOn()) best = steppedRun(best, ring).parts.reduce((l, p) => (p.e.len > l.len ? p.e : l), best);
   // Lane ground-floor fix round 2: a record read on a wall of spanM metres goes on the candidate wall whose run is nearest
   // that length among the walls within GF_WALL_SLACK_M of the nearest one. The shop's point often stands nearer a short
   // corner chamfer (Stach, Kerkstraat: 2.9 m beside its 7.6 m front) or a party wall over a lower neighbour (FEBO,
@@ -1899,7 +1903,11 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     // Lane shop-interiors-20261211: the rooms mode (the near-room tier) builds the front only for its rooms.
     const retail = (mode === 'walls' || mode === 'rooms' || mode === 'cellRooms' || (mode === 'extras' && (frontGroundOn() || !!frontGroundProbe.sink))) && b.retailFront && b.lid ? (() => {
       const exposed = edges.filter(e => !e.hole && !hiddenByNeighbour(e, b));
-      const street = exposed.filter(e => doorAllowed.has(e));
+      // A street wall traced in pieces under the 2.4 m a door needs is still the shop's street wall when its run is wide
+      // enough (retailHosting.ts frontWallLen; Spuistraat 37, note 1e6caf10).
+      const ringWalls = edges.filter(e => !e.hole);
+      const inPieces = (e: Edge) => e.len < 2.4 && streetGrid !== null && frontWallLen(e, ringWalls, 2.5) >= 2.5 && streetDistance(e, streetGrid, wallGrid, bi) < Infinity;
+      const street = exposed.filter(e => doorAllowed.has(e) || inPieces(e));
       // Lane shops-ride-review (retailHosting.ts retailFrontCandidates, `?shopGroundWall=0` off): no front on a wall whose ground storey a neighbour shuts.
       const groundShut = (e: Edge) => !!shared.get(`${edgeKey(e.x1, e.y1)}>${edgeKey(e.x0, e.y0)}`)?.some(o => shutsGround(o, b.minHeightM));
       const rf = b.retailFront!, kxR = mPerDegLng(origin.lat);
@@ -1916,6 +1924,14 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     if (frontGroundOn() && retail?.spans?.length && b.plainLayer !== undefined) {
       const byEdge = new Map<Edge, Array<[number, number]>>();
       for (const sp of retail.spans) { const l = byEdge.get(sp.e); if (l) l.push([sp.a0, sp.a1]); else byEdge.set(sp.e, [[sp.a0, sp.a1]]); }
+      // A piece of the run too short for a ground cell is one plain quad from the pavement to the eaves: its ground storey
+      // is split off, or its brick shows through the front (Spuistraat 37's middle metre).
+      if (shopRunWallOn()) for (let qi = quads.length - 1; qi >= 0; qi--) {
+        const q = quads[qi], top = b.minHeightM + (groundSeen < Infinity ? groundSeen : 3.2);
+        if (q.kind !== 'wall-plain' || !byEdge.has(q.e) || q.z0 > b.minHeightM + 0.01 || q.z1 <= top + 0.01) continue;
+        const v0 = q.v0 ?? 0, vm = v0 + (q.v1 - v0) * (top - q.z0) / (q.z1 - q.z0);
+        quads.splice(qi, 1, { ...q, kind: 'ground', z1: top, v1: vm }, { ...q, z0: top, v0: vm });
+      }
       for (let qi = quads.length - 1; qi >= 0; qi--) {
         const q = quads[qi], on = (q.kind === 'ground' || q.kind === 'door') && byEdge.get(q.e);
         if (!on) continue;

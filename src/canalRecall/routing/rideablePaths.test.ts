@@ -142,3 +142,20 @@ test('short park-entrance connectors and bicycle=dismount park paths admit into 
   const result = admitRideableWays(routing, osm, { inPark });
   assert.deepEqual(result.added.map((e) => e.osm), ['w40', 'w41']);
 });
+
+test('alleys (9f736f75): public -steeg and -gang footways, private ones only by note', async () => {
+  const { alleysEnabled, alleyWays, alleyBicycle, isAlleyCandidate } = await import('./alleys.ts');
+  const way = (name: string, tags: Record<string, string> = {}, id = 'w1') => ({ id, tags: { highway: 'footway', name, ...tags } });
+  assert.equal(isAlleyCandidate(way('Zoutsteeg')), true);
+  assert.equal(isAlleyCandidate(way('Taksteeg', { bicycle: 'no' })), true, 'a bike ban is said, not enforced, as on the pedestrian streets');
+  assert.equal(isAlleyCandidate(way('Boerensteeg', { access: 'private' })), false);
+  assert.equal(isAlleyCandidate(way('Pijlsteeg', { tunnel: 'building_passage' })), false);
+  assert.equal(isAlleyCandidate(way('Damrak')), false, 'a sidewalk with a street name');
+  assert.equal(isAlleyCandidate(way('Begijnhof', { access: 'private' })), false);
+  assert.equal(isAlleyCandidate(way('Zwartehandsteeg', { access: 'private' }, 'w446663695')), true);
+  assert.equal(alleyBicycle({ access: 'private' }), 'private');
+  assert.equal(alleyBicycle({}), undefined);
+  assert.equal(alleysEnabled(''), true); assert.equal(alleysEnabled('?alleys=0'), false);
+  const [w] = alleyWays({ ways: [{ id: 'alley_1', osm: 'w1', name: 'Taksteeg', path: [[52, 4], [52.1, 4]], bicycle: 'no' }] });
+  assert.deepEqual(w.tags, { name: 'Taksteeg', highway: 'footway', bicycle: 'no', bicycleRestricted: 'yes' });
+});
