@@ -19,7 +19,7 @@ export const NOTE_PINS: readonly NotePin[] = [
   { note: '9d0e94b4', place: 'IJscuypje (pink logo), De Clercqstraat 30-H', pand: P('0363100012156077'), expect: { successor: ['coffeeshop', 'CHEECH CHONGS'] } },
   { note: 'ed8e0628', place: 'Bilder & de Clercq -> Fest, De Clercqstraat 44', pand: P('0363100012237236'), expect: { successor: ['furnishing', 'FEST WEST'] } },
   { note: '4c8f913e', place: 'Jan Pieter IJsje, Jan Pieter Heijestraat 117', pand: P('0363100012161535'), expect: { successor: ['gelato', 'JAN PIETER IJSJE'] } },
-  { note: 'fc1fd29c', place: 'Ekoplaza (Marqt), Haarlemmerstraat 165', pand: P('0363100012169278'), expect: { word: 'EKOPLAZA' } },
+  { note: 'fc1fd29c', place: 'Ekoplaza (Marqt), Haarlemmerstraat 165', pand: P('0363100012169278'), expect: { word: '@ekoplaza' } }, // 2026-12-22: written as the Ekoplaza chain (shopNoteFixes.ts 186e6054)
   { note: 'd1ee9058', place: 'Cafe Binnenvisser, Bilderdijkstraat 36', pand: P('0363100012150852'), expect: { word: 'BINNENVISSER' } },
   // Not a duplicate in the sources: Foursquare lists STACH food at 52 and Stach Café at 56, both refreshed 2026-10/11.
   { note: '6a3bae59', place: 'Stach Café, Nieuwe Spiegelstraat 56 (beside STACH food at 52)', pand: P('0363100012177102'), expect: { template: 'stach' } },
