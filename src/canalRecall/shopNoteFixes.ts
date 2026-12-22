@@ -12,6 +12,8 @@ export type NoteFix = {
   refine?: string;
   /** Per-unit replacements by index (spans kept), or 'drop' for one front over the whole pand. */
   units?: 'drop' | Record<number, NoteUnit>;
+  /** The pand's whole unit list, re-laid from street photos: each unit's template, word and stretch [lng0, lat0, lng1, lat1]. */
+  layout?: ReadonlyArray<NoteUnit & { s: readonly [number, number, number, number] }>;
   /** Pui paint (#rrggbb). */
   paint?: string;
 };
@@ -37,11 +39,25 @@ export const NOTE_FIXES: readonly NoteFix[] = [
   { note: '186e6054', place: 'Haarlemmerstraat / Haarlemmerdijk corner (Ekoplaza)', pand: P('012169278'), why: 'David: Ekoplaza should own the corner, in its own lettering; the row was Snackcorner and Ekoplaza a small unit; bike unit "30" should letter SHOP 30',
     // Round 2 (2026-12-22): written as the chain ('@ekoplaza' on supermarket), not a minimarket lettered EKOPLAZA, so every
     // window of its unit, round the corner too, draws the Ekoplaza front instead of a plain black one.
-    row: { template: 'supermarket', word: '@ekoplaza' }, units: { 0: { template: 'bike', word: 'SHOP 30' }, 1: { template: 'frites', word: 'SNACKCORNER' }, 2: { template: 'supermarket', word: '@ekoplaza', through: 3 } } },
+    // Round 3 (2026-12-22, note 0bbe3cc8 "unaligned bay heights", panoramas 2025-06-16): Ekoplaza's glass runs along the
+    // street from Shop 30 to its door on the chamfered corner (where Snackcorner was drawn); past the door its frontage is
+    // boarded with a mural and its OPEN 7 DAYS lettering, and Snack Corner is the small kiosk under the Bikram Yoga arcade
+    // at the Korte Prinsengracht end. The boarded stretch stays Ekoplaza's (a vacant unit drew a TE HUUR bill there).
+    row: { template: 'supermarket', word: '@ekoplaza' },
+    layout: [
+      { template: 'bike', word: 'SHOP 30', s: [4.889944, 52.381053, 4.8898158, 52.381125] },
+      { template: 'supermarket', word: '@ekoplaza', s: [4.8898158, 52.381125, 4.889684, 52.381199] },
+      { template: 'supermarket', word: '@ekoplaza', s: [4.889658, 52.381181, 4.889538, 52.381246] },
+      { template: 'frites', word: 'SNACKCORNER', s: [4.889538, 52.381246, 4.889493, 52.381261] },
+    ] },
   { note: '3f050446', place: 'Haarlemmerstraat 30 (Shop 30)', pand: P('012176125'), why: 'David 18 Dec ride: bike shop "30" beside Ekoplaza should letter SHOP 30',
     row: { template: 'bike', word: 'SHOP 30' } },
   { note: '1c1ccd84', place: 'Haarlemmerstraat 110 (Sukha)', pand: P('012179732'), why: 'David 18 Dec ride ("why no name?"): FSQ puts Sukha at Haarlemmerstraat 110 beside grapedistrict',
     row: { template: 'famGoods', word: 'SUKHA' }, refine: 'stationery' },
   { note: 'msg-20261219', place: 'Spuistraat 44 (Gays & Gadgets, Underground Fetish)', pand: P('012175124'), why: 'David 2026-12-19: model Gays & Gadgets and Underground Fetish too (FSQ: both at Spuistraat 44, refreshed 2026-10-26); the leather room, as Mister B and ROB',
     row: { template: 'boutique', word: 'GAYS GADGETS' } },
+  { note: 'evertsen-52-66', place: 'Jan Evertsenstraat 66 (Restaurant Ufuk)', pand: P('012131498'), why: 'panoramas 2024-12-06 and 2025-09-26: the corner shop letters Restaurant Ufuk, as no. 64 beside it does; the row had no name',
+    row: { template: 'doner', word: 'UFUK' } },
+  { note: 'evertsen-52-66', place: 'Jan Evertsenstraat 58 (Akdeniz Reizen)', pand: P('012134101'), why: 'panoramas 2024-12-06 and 2025-09-26: the board on the canopy reads Akdeniz Reizen; the pand had no row and drew the vacant front',
+    row: { template: 'travelAgency', word: 'AKDENIZ REIZEN', at: [4.855841, 52.371146] } },
 ];

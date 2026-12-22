@@ -1,5 +1,43 @@
 # Canal Recall — what is built
 
+## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
+
+30 random streets beside their panoramas (seed 771). Ground and shop faults went to their lanes; these three were fixed.
+
+- **Trees minutes late on a slow machine:** 17 of 30 frames had no trees a minute after arriving, though the municipal data has 14 to 149 in view. Tree
+  tiles compile in idle callbacks; a machine that never goes idle only gets the 250 ms timeout call, with no time remaining, and `cellIdle` then
+  worked 0.3 ms of every 250. `treeIdleBudgetMs` gives a timed-out call 2 % of the time since the last one, 3 to 12 ms; frames with idle time are
+  as before. First trees after a jump, software renderer: Czaar Peterstraat 112 → 4 s, Spaarndammerdijk 60 → 5 s, 's-Gravendijkdreef 24 → 7 s.
+  The test helper `settleForShot` now also waits for trees (`InventoryTrees.busy`), so frames no longer show bare streets.
+- **Terraces a storey up (Ookmeerweg 52.36170, 4.78340; Buikslotermeerplein):** until relief has loaded a point has no height, and terraces, markets,
+  street furniture and flag masts took 0 for it, 2 to 4 m over the polder streets. `rendererShared/knownGround.ts` leaves such things out until the
+  height is known; the arriving relief already asks for the rebuild.
+- **Wind turbines (Hornweg 52.41465, 4.80054):** none were drawn. 46 from OpenStreetMap (`scripts/turbines/build-wind-turbines.ts`; four small ones in
+  pairs left out), hub and rotor from the tags or model, else 78 and 80 m. `engine/turbineLayer.ts`: three instanced draws, about 10,000 triangles
+  for all of them, rotors turning in the shader on the frame clock. `?windTurbines=0` never builds it.
+
+## Storefront planters and half windows beside fronts (2026-12-22)
+
+- **Storefront planters and half windows beside fronts** (2026-12-22, David on the 18 Dec notes: "planters look terrible",
+  "one of the windows in the brick is being cut in half by the inserted storefront"). Spec fronts with `plants: true`
+  (62 of them, Carletto ca3b5a57) drew a brown box under a green cube; they now draw a square grey planter with a small
+  olive or bay tree, three faceted clumps, 92 triangles each (storefrontPlanter.ts, `?storefrontPlanters=0`), through a new
+  `Front.tris` (free wall-frame triangles). The half window: a template front covers [s0, s1] and the wall beside it keeps
+  the ground storey's cell grid, so where the front's end lands inside a cell (Wax Bar: s1 6.8 m in a 4 m door cell at
+  0.69) half a window showed against the frame. partyWallStoreys.ts `wholeColumnPieces` draws that part cell plain when
+  the end lands between 0.15 and 0.85 of the cell (the window, not the pier); front ends are the front's cuts and the
+  ground-under/ground-wall pieces behind it (`?cutColumns=0`). 45 part cells in the Van Baerlestraat walls chunk; fixes
+  615d5496, ab7186f3 and db34cca0 (SISSY-BOY). shopGlass.test.ts byte identity runs with cutColumns off.
+## Ekoplaza owns its Haarlemmerstraat corner (2026-12-22)
+
+Note 0bbe3cc8 ("unaligned bay heights, seams") and 186e6054. Panoramas of 2025-06-16 show Ekoplaza's glass running along
+the street from Shop 30 to its door on the chamfered corner, its frontage past the door boarded with a mural and OPEN 7
+DAYS lettering, and Snack Corner a small kiosk under the Bikram Yoga arcade at the Korte Prinsengracht end. The extract
+had drawn Snackcorner where Ekoplaza's windows are and Ekoplaza on the boarded stretch, with plain dark glass between
+them at a lower head. Pand 0363100012169278's units are now laid from the photos (`NoteFix.layout`, a whole unit list
+with stretches): Shop 30, Ekoplaza, Ekoplaza on the boarded stretch (a vacant unit there letters TE HUUR, which the
+mural is not), Snack Corner on the last 3.5 m. Also checked: the Heijestraat 108 board (MIDI MAKELAAR BERT) letters
+MAKELAAR BERT alone since the one-sign-per-shop split; the florist keeps its awning.
 ## Phones draw ordinary houses again, and one command for game pictures (2026-12-22)
 
 - **Fault (found by the first phone picture of `npm run frame`):** phones drew landmarks and hand-made blocks but no
@@ -39,6 +77,12 @@
 - **The light version (`shell`, phones and streets still loading)** put a whole window cell on every facet of a curve, squeezed to 0.4 m, on clean curves
   too. `bentFrontFacets.ts shellCurveCells` spreads whole cells over the curve.
 - `open-seam-census.ts` measures against the drawn outline; its ceilings did not move. Baked cells need `world:compile -- --shell`.
+## Jan Evertsenstraat 52-66: one canopy, and a board on its own slab at 66 (2026-12-22)
+
+- **The last row between Fort Negen and the Hudsonhof**, held since 2026-10-16, is installed as `chunk-face-evertsen-52-66`: canopy, glass-block band and sign bays from 64 to 52, three two-light windows a storey at the corner block 66. 66's BAG rear edge still sits 4.5 cm inside 64 (an interference finding inside the party wall, not visible), so it was installed with `--force-install`.
+- **`awning.ledge: true` (`buildingRecipe/luifel.ts`):** the 2025 panorama shows no deep canopy at 66, only a thin slab over the shop with the tenant's board standing on it. That is a sign bay too. Absent, a canopy compiles byte for byte as before.
+- **`ownGround/rowLevels.ts`:** a building stands on the high ground round all its walls, so 52-56 rose with the Admiralengracht quay and broke the canopy at 58. A house listed there takes its neighbour's base. One entry so far.
+- **Shops (`shopNoteFixes.ts`):** 66 letters Ufuk, as 64 does, and 58 is Akdeniz Reizen, both read off the panoramas.
 
 ## Ditches under their banks, and buildings that stayed in the air (2026-12-22, second random ride)
 
@@ -48,6 +92,7 @@
   re-measured: at most 60 m² with the deck fix, at least 250 m² without it.
 - **Ditch banks:** polder water with less than 1.2 m of bank drew the canals' brick wall and coping. `water.ts DITCH` gives it grass, earth and a timber edge (`quayWallMesh`).
 - **Buildings 5 m too high (Etnastraat 52.35655, 4.76724; Valburgdreef 52.30153, 4.98272):** a baked cell more than 2.1 km behind the rider lets its CPU positions go (`bakedCoarse.ts settle`) but kept `liftable`, so `reliftNear` never fetched it again. A cell settled before its relief came kept its buildings at z 0 for the whole session. It is now fetched and lifted again on the way back. Seen in the game: 5_-8 with `lift: false` on return before, lifted after.
+
 ## Rooms chunks see the buildings across the courtyard (2026-12-22)
 
 Note 536f9c62 (AH Karel du Jardinstraat, pand 0363100012134773): an empty grey room with the AH stickers. A store's

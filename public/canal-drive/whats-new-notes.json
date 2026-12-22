@@ -3,6 +3,182 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Wind turbines over the harbour",
+      "text": "The 46 large wind turbines of the harbour, Noord and the city's edge now stand where they really are, with their blades turning. You can see them from far off, for example by the Nieuwe Hemweg.",
+      "where": [
+        4.842,
+        52.4062
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-wind-turbines-before.jpg",
+          "alt": "A harbour road under an empty sky",
+          "caption": "Nieuwe Hemweg — Before",
+          "guard": {
+            "target": [
+              0.23,
+              0.08,
+              0.15,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-wind-turbines-after.jpg",
+          "alt": "The same harbour road with a tall white wind turbine at the end of it",
+          "caption": "Nieuwe Hemweg — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Trees show up right away",
+      "text": "On a slow phone or laptop, a new street could stay bare for a minute or two before its trees appeared. They now show up within seconds. Café terraces also no longer hang in the air while a street is still loading.",
+      "where": [
+        4.92951,
+        52.37009
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-trees-arrive-before.jpg",
+          "alt": "Czaar Peterstraat with its shops and tram track, without a single tree",
+          "caption": "Czaar Peterstraat, one minute after arriving — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-trees-arrive-after.jpg",
+          "alt": "The same view with a row of tall trees on both sides",
+          "caption": "Czaar Peterstraat, one minute after arriving — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-terrace-floats-before.jpg",
+          "alt": "A café's parasols and glass screens hang in the air, a floor above the pavement",
+          "caption": "Ookmeerweg — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-terrace-floats-after.jpg",
+          "alt": "The same parasols and screens stand on the pavement, behind a row of trees",
+          "caption": "Ookmeerweg — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Café planters hold small olive trees",
+      "text": "Restaurants and cafés that stand planters at their door, like Carletto on Gerard Doustraat, drew a brown box under a green cube. They now draw the square grey planter with a small olive or bay tree that the street photos show, a little different at each door.",
+      "where": [
+        4.891763,
+        52.355626
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-carletto-planters-before.jpg",
+          "alt": "Three brown boxes with green cubes on top in front of a black shopfront",
+          "caption": "Carletto, Gerard Doustraat — Before",
+          "guard": {
+            "target": [
+              0.22,
+              0.3,
+              0.4,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-carletto-planters-after.jpg",
+          "alt": "Three grey planters with small leafy trees in front of a black shopfront",
+          "caption": "Carletto, Gerard Doustraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "No more half windows beside shopfronts",
+      "text": "Where a shopfront ended part-way across a house window on the ground floor, the wall beside it kept half the window against the front's frame (Wax Bar on Van Baerlestraat, SISSY-BOY on Ceintuurbaan). That part of the wall is now plain brick, and whole windows beyond it stay.",
+      "where": [
+        4.880876,
+        52.355228
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-waxbar-cut-window-before.jpg",
+          "alt": "A white shopfront with half a house window squeezed against its right edge",
+          "caption": "Wax Bar, Van Baerlestraat — Before",
+          "guard": {
+            "target": [
+              0.6,
+              0.2,
+              0.2,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-waxbar-cut-window-after.jpg",
+          "alt": "The same shopfront with plain brick to its right",
+          "caption": "Wax Bar, Van Baerlestraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Ekoplaza's windows run along Haarlemmerstraat to its corner door",
+      "text": "Street photos show Ekoplaza's glass running along the street from the bike shop to its door on the corner, and Snack Corner as a small kiosk at the far end under the Bikram Yoga arcade. The ride had a big FRITES front where Ekoplaza's windows are. The shops on this corner are now laid out as the photos show them.",
+      "where": [
+        4.88975,
+        52.38116
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-ekoplaza-corner-before.jpg",
+          "alt": "A yellow FRITES front where Ekoplaza's windows should be, Ekoplaza further round the corner",
+          "caption": "Haarlemmerstraat — Before",
+          "guard": {
+            "target": [
+              0,
+              0.1,
+              0.5,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-ekoplaza-corner-after.jpg",
+          "alt": "The Ekoplaza front with its logo and shelves along the street up to the corner",
+          "caption": "Haarlemmerstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "One canopy along Jan Evertsenstraat 52-66",
+      "text": "The shops between Fort Negen and the Admiralengracht were separate generic houses. They are now one block with a canopy running along it, a band of glass blocks above, and each shop's sign standing in its place on that band. No. 58 is Akdeniz Reizen, and no. 66 is Ufuk, on its own thin ledge.",
+      "where": [
+        4.85584,
+        52.37115
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-evertsen-52-66-before.jpg",
+          "alt": "Separate generic brick houses, one without a shop, each with its own fascia",
+          "caption": "Jan Evertsenstraat 52-66 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-evertsen-52-66-after.jpg",
+          "alt": "The same row as one block with a canopy, a glass-block band and the shop signs standing on it",
+          "caption": "Jan Evertsenstraat 52-66 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Houses are back on phones",
       "text": "On phones and tablets, streets had lost their ordinary houses and only showed landmarks and a few hand-made blocks. The houses are back.",
       "where": [
@@ -34,12 +210,12 @@
         {
           "src": "whats-new/2026-12-22-ferry-landing-before.jpg",
           "alt": "Seconds after docking at Buiksloterweg, the rider is on the ferry again, heading out over the water",
-          "caption": "Seconds after docking \u2014 Before"
+          "caption": "Seconds after docking — Before"
         },
         {
           "src": "whats-new/2026-12-22-ferry-landing-after.jpg",
           "alt": "Seconds after docking at Buiksloterweg, the rider is on the bike, on the road into Noord",
-          "caption": "Seconds after docking \u2014 After"
+          "caption": "Seconds after docking — After"
         }
       ]
     },
@@ -55,7 +231,7 @@
         {
           "src": "whats-new/2026-12-22-round-corner-before.jpg",
           "alt": "A round brick corner without a single window between two houses",
-          "caption": "Jan van Galenstraat \u2014 Before",
+          "caption": "Jan van Galenstraat — Before",
           "guard": {
             "target": [
               0.5,
@@ -68,7 +244,7 @@
         {
           "src": "whats-new/2026-12-22-round-corner-after.jpg",
           "alt": "The same round corner with two windows on every floor",
-          "caption": "Jan van Galenstraat \u2014 After"
+          "caption": "Jan van Galenstraat — After"
         }
       ]
     },
@@ -493,6 +669,53 @@
     },
     {
       "date": "2026-12-21",
+      "title": "Muiderpoort embankment and smooth underpass ends",
+      "text": "Removed the floating grey rail slab beside Wijttenbachstraat at Muiderpoort, and smoothly blended lowered underpass floor ends in Zuidoost so they no longer end in a vertical cliff.",
+      "where": [
+        4.9309,
+        52.3612
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-21-ground-fixes-muiderpoort-wijttenbachstraat-desktop-before.jpg",
+          "guard": {
+            "target": [
+              0.09,
+              0.3,
+              0.11,
+              0.12
+            ]
+          },
+          "alt": "Wijttenbachstraat at Muiderpoort showing a floating grey rail slab beside the embankment before the fix",
+          "caption": "Muiderpoort / Wijttenbachstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-21-ground-fixes-muiderpoort-wijttenbachstraat-desktop-after.jpg",
+          "alt": "Wijttenbachstraat at Muiderpoort with the floating rail slab removed",
+          "caption": "Muiderpoort / Wijttenbachstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-21-ground-fixes-zuidoost-w37746966-desktop-before.jpg",
+          "guard": {
+            "target": [
+              0.46,
+              0.35,
+              0.11,
+              0.12
+            ]
+          },
+          "alt": "Underpass floor end in Zuidoost ending in an abrupt vertical step before the fix",
+          "caption": "Zuidoost underpass end — Before"
+        },
+        {
+          "src": "whats-new/2026-12-21-ground-fixes-zuidoost-w37746966-desktop-after.jpg",
+          "alt": "Underpass floor end in Zuidoost smoothly blending into the surrounding ground",
+          "caption": "Zuidoost underpass end — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
       "title": "The missing viaduct over the Naaldwijkstraat",
       "text": "At the A10 junction on the Henk Sneevlietweg one of the six viaducts was missing: the road fell more than six metres into the Naaldwijkstraat and climbed out again. It now crosses on its own viaduct, and the street and footpaths below run level under it.",
       "where": [
@@ -770,71 +993,6 @@
           "src": "whats-new/2026-12-21-houseboat-bow-mondrian-after.jpg",
           "alt": "Mondrian Houseboat starboard stern with planters contained inside the curved hull and recessed window reveals",
           "caption": "Mondrian Houseboat (starboard stern) — After"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-21",
-      "title": "A10 Sneevlietweg viaduct spans, Muiderpoort embankment, and smooth underpass ends",
-      "text": "Restored the missing Henk Sneevlietweg viaduct sibling spans over the A10 Ringweg-West (and the sibling span at Amstelveenseweg), removed the floating grey rail slab beside Wijttenbachstraat at Muiderpoort, and smoothly blended lowered underpass floor ends in Zuidoost so they no longer end in a vertical cliff.",
-      "where": [
-        4.8414,
-        52.3455
-      ],
-      "images": [
-        {
-          "src": "whats-new/2026-12-21-ground-fixes-a10-sneevlietweg-desktop-before.jpg",
-          "guard": {
-            "target": [
-              0.74,
-              0.25,
-              0.11,
-              0.12
-            ]
-          },
-          "alt": "Henk Sneevlietweg over the A10 Ringweg-West before restoring its missing sibling viaduct spans",
-          "caption": "A10 Henk Sneevlietweg viaduct — Before"
-        },
-        {
-          "src": "whats-new/2026-12-21-ground-fixes-a10-sneevlietweg-desktop-after.jpg",
-          "alt": "Henk Sneevlietweg over the A10 Ringweg-West with all sibling viaduct spans intact",
-          "caption": "A10 Henk Sneevlietweg viaduct — After"
-        },
-        {
-          "src": "whats-new/2026-12-21-ground-fixes-muiderpoort-wijttenbachstraat-desktop-before.jpg",
-          "guard": {
-            "target": [
-              0.09,
-              0.3,
-              0.11,
-              0.12
-            ]
-          },
-          "alt": "Wijttenbachstraat at Muiderpoort showing a floating grey rail slab beside the embankment before the fix",
-          "caption": "Muiderpoort / Wijttenbachstraat — Before"
-        },
-        {
-          "src": "whats-new/2026-12-21-ground-fixes-muiderpoort-wijttenbachstraat-desktop-after.jpg",
-          "alt": "Wijttenbachstraat at Muiderpoort with the floating rail slab removed",
-          "caption": "Muiderpoort / Wijttenbachstraat — After"
-        },
-        {
-          "src": "whats-new/2026-12-21-ground-fixes-zuidoost-w37746966-desktop-before.jpg",
-          "guard": {
-            "target": [
-              0.46,
-              0.35,
-              0.11,
-              0.12
-            ]
-          },
-          "alt": "Underpass floor end in Zuidoost ending in an abrupt vertical step before the fix",
-          "caption": "Zuidoost underpass end — Before"
-        },
-        {
-          "src": "whats-new/2026-12-21-ground-fixes-zuidoost-w37746966-desktop-after.jpg",
-          "alt": "Underpass floor end in Zuidoost smoothly blending into the surrounding ground",
-          "caption": "Zuidoost underpass end — After"
         }
       ]
     },
