@@ -74,6 +74,18 @@ export function mercatorFromOwnLocal(lat: number): number[] {
  * (the flat layers do not write depth and keep their order by renderOrder).
  */
 export const OVERVIEW_Z = -3;
+/**
+ * The same at street level. The polders lie at 4 to 6 m below z = 0, so at OVERVIEW_Z the flat land lay over their streets
+ * and hid everything under the horizon from a rider (J.G. Suurhoffstraat 52.38007, 4.78955, road at -4.1 m, eye at
+ * -2.3 m) until the own ground covered a full disc round the rider, and past that disc for good. This is under the
+ * lowest polder and its ditches. City views keep OVERVIEW_Z: there the few metres would show as a shift.
+ */
+export const OVERVIEW_STREET_Z = -12;
+/** The overview's height at a zoom: OVERVIEW_Z up to 15, OVERVIEW_STREET_Z from 16.5. */
+export function overviewZ(zoom: number): number {
+  const t = Math.min(1, Math.max(0, (zoom - 15) / 1.5));
+  return OVERVIEW_Z + (OVERVIEW_STREET_Z - OVERVIEW_Z) * t;
+}
 
 type Lines = { cls: StreetClass; fill: THREE.Mesh; casing: THREE.Mesh | null };
 /** v2 overview lines with their own width stops (rail by kind, pier walkways). */
@@ -125,6 +137,8 @@ export class OverviewLayer implements FrameParticipant {
    * lines also read): fragments inside the radius the own ground fully covers round the rider are discarded.
    */
   private readonly near = { uRider: { value: new THREE.Vector2() }, uNearR: { value: 600 }, uNear: { value: 0 } };
+  /** The height every flat material of the overview reads (overviewZ), set each frame. */
+  private readonly depth = { value: OVERVIEW_Z };
   private coverCheckAt = -Infinity;
   /** The inputs of the last cover check (rider metre, zoom, ground residency revision). */
   private coverKey = '';
@@ -175,6 +189,7 @@ export class OverviewLayer implements FrameParticipant {
       this.lines.push({ cls, fill, casing });
     }
     // The overview sits under everything; nothing casts.
+    this.root.traverse(o => { const u = ((o as THREE.Mesh).material as THREE.ShaderMaterial | undefined)?.uniforms; if (u?.uZ) u.uZ = this.depth; });
     this.root.traverse(o => {
       const u = ((o as THREE.Mesh).material as THREE.ShaderMaterial | undefined)?.uniforms;
       if (u?.uNear) { u.uRider = this.near.uRider; u.uNearR = this.near.uNearR; u.uNear = this.near.uNear; }
@@ -182,7 +197,7 @@ export class OverviewLayer implements FrameParticipant {
     this.root.traverse(o => { (o as THREE.Mesh).castShadow = false; (o as THREE.Mesh).receiveShadow = false; });
     this.cutSpans();
     // Roof-tone footprints over the land and parks, under the streets (overviewFootprints.ts); never span-cut.
-    this.footprints = new OverviewFootprints(OVERVIEW_Z, this.near as unknown as Record<string, { value: unknown }>, 5);
+    this.footprints = new OverviewFootprints(OVERVIEW_Z, this.near as unknown as Record<string, { value: unknown }>, 5, this.depth);
     this.root.add(this.footprints.root);
   }
 
@@ -303,6 +318,7 @@ export class OverviewLayer implements FrameParticipant {
     this.centreLat = c.lat;
     const zoom = this.view.zoom();
     const mpp = metresPerPixel(zoom, c.lat);
+    this.depth.value = overviewZ(zoom);
     if (this.footprints.update(zoom)) this.view.repaint?.();
     for (const l of this.lines) {
       const st = STREET_STYLE[l.cls];
@@ -342,7 +358,7 @@ export class OverviewLayer implements FrameParticipant {
     for (const sp of this.spanned) {
       let half = 0;
       if (sp.line) for (const m of sp.meshes) half = Math.max(half, (m.material as THREE.ShaderMaterial).uniforms.uHalf.value as number);
-      growTileSpheres(sp.owner, half * Math.SQRT2 + Math.abs(OVERVIEW_Z) + 1);
+      growTileSpheres(sp.owner, half * Math.SQRT2 + Math.abs(this.depth.value) + 1);
     }
     // Inside the radius the own ground fully covers round the rider the flat fills and lines would only be overdraw:
     // discard them there (checked twice a second; the ground's ring changes a cell at a time).

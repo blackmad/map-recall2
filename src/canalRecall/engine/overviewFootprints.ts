@@ -62,12 +62,12 @@ export class OverviewFootprints {
   /** Built tiles' triangles (stats). */
   triangles = 0;
 
-  constructor(z: number, near: Record<string, { value: unknown }>, renderOrder: number) {
+  constructor(z: number, near: Record<string, { value: unknown }>, renderOrder: number, depth?: { value: number }) {
     this.root.name = 'engine-overview-footprints';
     // three takes a draw's group order from its innermost Group: this one must carry the overview's (first).
     this.root.renderOrder = OVERVIEW_GROUP_ORDER;
     this.material = fillMaterial(`rgb(${footprintTone().join(',')})`, z);
-    Object.assign(this.material.uniforms, near);
+    Object.assign(this.material.uniforms, near, depth ? { uZ: depth } : {});
     this.renderOrder = renderOrder;
   }
   private readonly renderOrder: number;
