@@ -33,6 +33,7 @@ import { useT, type Translate } from '../../i18n/useT.ts';
 import { LanguageSwitch } from '../../components/LanguageSwitch.tsx';
 import { KnowledgeAtlas, useKnowledgeAtlasFilter } from './KnowledgeAtlas.tsx';
 import { ArrivalCard } from './ArrivalCard.tsx';
+import { ShopCard } from './ShopCard.tsx';
 import { DeliveryHelp } from './DeliveryHelp.tsx';
 import { SignWall } from './SignWall.tsx';
 import type { ArrivalActionId } from '../game/arrivalCard.ts';
@@ -58,6 +59,8 @@ export interface OverlayCallbacks {
   onArrivalAction: (id: ArrivalActionId) => void;
   /** A delivery round's help step (game/deliveryRuntime.ts). */
   onDeliveryHelp?: (step: 'buurt' | 'ask' | 'show') => void;
+  /** The shop card's close button (game/shopRuntime.ts). */
+  onShopClose?: () => void;
 }
 
 /** An on/off setting drawn as the same paper tile as a choice. A real
@@ -1071,6 +1074,9 @@ export function OverlayApp({
       </div>
       {state.delivery && !state.arrival && !state.knowledgeOpen && !state.settingsOpen ? (
         <DeliveryHelp hud={state.delivery} onHelp={step => callbacks.onDeliveryHelp?.(step)} />
+      ) : null}
+      {state.shop && !state.setupOpen && !state.arrival && !state.knowledgeOpen && !state.settingsOpen ? (
+        <ShopCard model={state.shop.model} box={state.shop.box} onClose={() => callbacks.onShopClose?.()} />
       ) : null}
       {state.arrival && !state.knowledgeOpen && !state.settingsOpen ? (
         <ArrivalCard model={state.arrival} compact={state.arrivalCompact} onAction={id => callbacks.onArrivalAction(id)} />

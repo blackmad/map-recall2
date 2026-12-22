@@ -15,6 +15,8 @@ export interface Options {
   before: string | null;
   photo: boolean;
   hud: boolean;
+  /** Click this point before the picture is taken (WGS84, metres above the street); shows the card, so it implies `hud`. */
+  tap: [lat: number, lng: number, heightM: number] | null;
   /** Extra page query (`roofDepth=0&tier=low`). */
   query: string;
   out: string;
@@ -39,6 +41,7 @@ export const USAGE = `npm run frame -- --at lat,lng,heading [options]
   --device desktop|phone  one device only (default both)
   --cam fps|chase|close   camera (default fps, the rider's eye; a note keeps its own)
   --hud                   keep the game's own cards and buttons (default hidden)
+  --tap lat,lng,height    click that point (metres above the street) and shoot the card it opens; turns --hud on
   --query 'flag=0&x=1'    extra page flags, on both sides
   --out dir               default artifacts/frames/<first name>
   --boat                  ride the boat (default always the bike)
@@ -98,7 +101,7 @@ export function uniqueNames(poses: Pose[]): Pose[] {
 }
 
 export function parseArgs(argv: string[], readJson: (file: string) => unknown): Options {
-  const o: Options = { poses: [], devices: ['desktop', 'phone'], cam: 'fps', before: null, photo: true, hud: false, query: '', out: '', boat: false, timeoutS: 420, jobs: 2, allowStale: false, notes: [], queue: '.cache/canal-feedback/queue-open.json' };
+  const o: Options = { poses: [], devices: ['desktop', 'phone'], cam: 'fps', before: null, photo: true, hud: false, tap: null, query: '', out: '', boat: false, timeoutS: 420, jobs: 2, allowStale: false, notes: [], queue: '.cache/canal-feedback/queue-open.json' };
   for (let i = 0; i < argv.length; i++) {
     const flag = argv[i];
     const value = (): string => { const v = argv[++i]; if (v === undefined || v.startsWith('--')) throw new Error(`${flag} needs a value`); return v; };
@@ -113,6 +116,11 @@ export function parseArgs(argv: string[], readJson: (file: string) => unknown): 
       case '--device': { const d = value(); if (d !== 'desktop' && d !== 'phone') throw new Error('--device: desktop or phone'); o.devices = [d]; break; }
       case '--cam': { const c = value(); if (!CAMS.includes(c)) throw new Error(`--cam: ${CAMS.join(', ')}`); o.cam = c as Cam; break; }
       case '--hud': o.hud = true; break;
+      case '--tap': {
+        const t = value().split(',').map(Number);
+        if (t.length !== 3 || !t.every(Number.isFinite) || !inCity(t[0], t[1])) throw new Error('--tap: expected lat,lng,height');
+        o.tap = t as [number, number, number]; o.hud = true; break;
+      }
       case '--query': o.query = value().replace(/^[?&]+/, ''); break;
       case '--out': o.out = value(); break;
       case '--boat': o.boat = true; break;

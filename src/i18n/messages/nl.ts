@@ -838,6 +838,20 @@ export const nl: Record<MessageKey, string> = {
   'arrival.details': 'Meer details',
   'arrival.hideDetails': 'Details verbergen',
 
+  // --- The card of a clicked shop (overlay/ShopCard.tsx) ------------------------
+  'shop.open': 'Nu open',
+  'shop.closed': 'Nu gesloten',
+  'shop.today': 'vandaag {hours}',
+  'shop.closedToday': 'vandaag de hele dag gesloten',
+  'shop.links': 'Links naar deze zaak',
+  'shop.chainSite': '{site} (keten)',
+  'shop.wikipediaChain': 'Wikipedia (keten)',
+  'shop.heldStreet': 'Het adres en de kaartlinks verschijnen zodra je deze straat kent.',
+  'shop.heldDelivery': 'Geen adres of kaartlinks tijdens een bezorging: de weg vinden is het spel.',
+  'shop.building': 'Het gebouw',
+  'shop.buildingArticle': 'Wikipedia over het gebouw',
+  'shop.close': 'Sluiten',
+
   // --- Bordjesmuur op het kennisscherm (2026-12-17) --------------------------------
   'signWall.title': 'Jouw straatnaambordjes',
   'signWall.count.one': '{count} bordje verdiend. Grijze bordjes zijn de straten van die buurt die je nog leert.',

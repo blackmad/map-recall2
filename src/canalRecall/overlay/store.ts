@@ -9,6 +9,7 @@ import {
   type ZoomClamp,
 } from '../game/preferences.ts';
 import type { RoutePoi } from '../game/routeSelection';
+import type { ShopCardModel } from '../shopDirectory/card.ts';
 import type { ArrivalCardModel } from '../game/arrivalCard.ts';
 
 /** The delivery round's help strip while an order is ridden (game/deliveryRuntime.ts). */
@@ -67,6 +68,8 @@ export interface OverlayState {
   arrivalCompact: boolean;
   /** The delivery round's help strip, while an order is ridden; null otherwise. */
   delivery: DeliveryHud | null;
+  /** The clicked shop's card (game/shopRuntime.ts) and its place on screen; null otherwise. */
+  shop: { model: ShopCardModel; box: { left: number; bottom: number; width: number; maxHeight: number } } | null;
 }
 
 /**
@@ -105,6 +108,7 @@ export function createOverlayStore(initial: CanalPreferences) {
     arrival: null,
     arrivalCompact: false,
     delivery: null,
+    shop: null,
   };
   const listeners = new Set<() => void>();
   const emit = (): void => {
@@ -169,6 +173,11 @@ export function createOverlayStore(initial: CanalPreferences) {
     setDelivery(delivery: DeliveryHud | null): void {
       if (state.delivery === delivery) return;
       state = { ...state, delivery };
+      emit();
+    },
+    setShop(shop: OverlayState['shop']): void {
+      if (state.shop === shop) return;
+      state = { ...state, shop };
       emit();
     },
     setAccount(account: Partial<AccountState>): void {

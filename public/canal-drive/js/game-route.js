@@ -73,6 +73,7 @@ class GameRouteRuntime {
       if (this.state === GameState.FINISHED) this._runFinishTap(id);
     };
     this._overlay.callbacks.onDeliveryHelp = (step) => { if (this._delivery) this._deliveryHelp(step); };
+    this._overlay.callbacks.onShopClose = () => this._clearLandmarkNotice();
     this._routeFrom = document.getElementById('route-from');
     this._routeTo = document.getElementById('route-to');
     this._settingsPanel = 'settings';

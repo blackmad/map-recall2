@@ -146,6 +146,8 @@ export interface LandmarkHost extends GameCoreHost {
   /** Construction year, type and listing for clicked buildings, loaded
    *  around the rider (`buildingFacts.ts`). */
   _buildingFacts?: import('../buildingFacts').BuildingFactStore;
+  /** The businesses near the player, fetched on the first click on a shopfront (shopRuntime.ts). */
+  _shopTiles?: import('../shopDirectory/tiles').ShopTiles | null;
   /** Card ids whose fact tile is being asked for (landmarkRuntime `_requestBuildingFacts`): one request per card, never a chain. */
   _factsInFlight?: Set<string>;
   _clickPoiInfo?: import('../clickPoiInfo').ClickPoiIndex | null;
