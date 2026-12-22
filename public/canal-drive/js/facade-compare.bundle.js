@@ -14502,10 +14502,11 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     }
   }
   var ERA_SHAPE = {
-    canal: { pitchM: 1.94, occupancy: 0.55, height: 0.67 },
+    canal: { pitchM: 1.94, occupancy: 0.66, height: 0.715 },
     c19: { pitchM: 2.03, occupancy: 0.58, height: 0.69 },
     school: { pitchM: 1.94, occupancy: 0.6, height: 0.56 }
   };
+  var SHUTTERED_OCCUPANCY = 0.55;
   var isEra = (a) => a in ERA_SHAPE;
   function eraPreset(archetype, style, preset) {
     if (!isEra(archetype)) return preset;
@@ -14516,7 +14517,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       return { ...preset, proportions: "balanced", openingOccupancy: s.occupancy, openingHeight: s.height, sash: "paired-transom", trimDensity: "restrained", lintel: preset.lintel ?? "none", frameCm: 9 };
     }
     if (archetype === "c19") return preset.openingOccupancy !== void 0 && preset.openingOccupancy > s.occupancy ? { ...preset, openingOccupancy: s.occupancy } : preset;
-    return { ...preset, openingOccupancy: s.occupancy, openingHeight: Math.max(preset.openingHeight ?? 0, s.height) };
+    return { ...preset, openingOccupancy: preset.shutters ? SHUTTERED_OCCUPANCY : s.occupancy, openingHeight: Math.max(preset.openingHeight ?? 0, s.height) };
   }
 
   // src/canalRecall/look/c19Windows.ts
@@ -15409,8 +15410,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   var STONE = "#cfc6b4";
   var SANDSTONE = "#cdbb98";
   var BLUESTONE = "#5b6066";
-  var GLAZED_TILE = ["#3d5a4c", "#2f3f52", "#6b3f2e"];
-  var SCHOOL_FRAMES = [WHITE, WHITE, "#d9772e", "#e8e0c8"];
+  var SCHOOL_FRAMES = [WHITE, WHITE, WHITE, "#e8e0c8"];
   var IRON = "#1f2124";
   var LUIKEN = ["#2c4f33", "#7a1f2b", "#1f2a2a", "#2c4f33"];
   var pickOf = (list, r) => list[Math.floor(r * list.length) % list.length];
@@ -15428,6 +15428,21 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     if (c.readBalconies?.length) return { rows: [...c.readBalconies], all: false, on: (i, windows) => windows < 3 ? i === 0 : i % 3 === 1 && i < windows - 1 };
     const per = openingsOf(c).upper.axes.length, all = r < 0.25, pick3 = per === 3 ? 1 : Math.floor(r * 7) % per;
     return { rows: [0, 1, 2].filter((k) => k < c.layout.storeys), all, on: (i) => all || i % per === pick3 };
+  }
+  var READ_BAY = { hw: 1.35, cant: 0.5, depth: 0.6, post: 0.09, rail: 0.08, perM: 9, glass: "#858d95" };
+  function readBays(c) {
+    if (!c.readBay || c.layout.storeys < 1 || c.f.len < 3.6) return [];
+    const spans = Array.from({ length: c.layout.storeys }, (_, k) => windowSpans(c, k)), n = Math.max(1, Math.round(c.f.len / READ_BAY.perM));
+    const out = [];
+    for (let i = 0; i < n; i++) {
+      const at = c.f.len * (i + (c.readBalconies?.length ? 0.3 : 0.5)) / n;
+      const fit = fitProjectionFor(c.id, "read-bay", at, READ_BAY.hw, spans.flat(), c.f.len);
+      if (!fit || out.some((b) => Math.abs(b.x - fit.x) < 2 * READ_BAY.hw + 0.3)) continue;
+      const z0 = storeyZ(c, 0) + 0.1, z1 = Math.min(storeyZ(c, c.layout.storeys), c.top) - 0.45;
+      const rows = spans.map((row, k) => ({ z0: row[0]?.z0 ?? storeyZ(c, k) + 0.8, z1: Math.min(row[0]?.z1 ?? storeyZ(c, k + 1) - 0.5, z1 - 0.15) })).filter((r) => r.z1 - r.z0 > 0.7);
+      if (z1 - z0 > 1.5 && rows.length) out.push({ x: fit.x, hw: READ_BAY.hw * fit.scale, scale: fit.scale, z0, z1, rows });
+    }
+    return out;
   }
   function windowSpans(c, s) {
     const o = openingsOf(c), l = c.layout, bw = l.bayWidthM, g3 = l.gridStartM ?? 0, out = [];
@@ -16569,7 +16584,11 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     { id: "iron-balconies", styles: CANAL, p: { c19: 0.6, canal: 0.12 }, wide: true, street: true, group: "balcony", build: (c, s, r) => {
       if (c.layout.storeys < 1) return;
       const { on, all, rows: placed } = ironBalconyPlaces(c, r);
-      const spans = (k) => windowSpans(c, k).filter((_, i, all2) => on(i, all2.length));
+      const bays = readBays(c), clear = (w) => bays.every((b) => Math.abs(w.x - b.x) > b.hw + w.hw + 0.2);
+      const spans = (k) => {
+        const free = windowSpans(c, k).filter(clear);
+        return free.filter((_, i, all2) => on(i, all2.length));
+      };
       const room3 = Math.floor(s.room() / Math.max(1, spans(0).length * 44));
       const rows = placed.slice(0, all ? 1 : Math.max(1, room3));
       for (const k of rows) for (const w of spans(k)) {
@@ -16736,6 +16755,31 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       for (const x of pierXs(c).slice(1, -1).slice(0, 8)) s.box(c.f, x - 0.11, x + 0.11, 0, 0.32, z0, c.top - 0.05, brick, true);
     } },
     // --- Projections --------------------------------------------------------------------------
+    { id: "read-bay", styles: ["school", "c19", "canal"], p: 0, street: true, group: "oriel", build: (c, s) => {
+      const brick = (c.period ?? c.style) === "school", B = READ_BAY;
+      for (const p of readBays(c)) {
+        const face2 = (a, b, u0, u1, out, z0, z1, hex3) => {
+          const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy), nx = -dy / l, no = dx / l, f7 = c.f;
+          const at2 = (u, z) => {
+            const x = a[0] + dx * u + nx * out, o = a[1] + dy * u + no * out;
+            return [f7.x0 + f7.ux * x + f7.nx * o, f7.y0 + f7.uy * x + f7.ny * o, z];
+          };
+          s.quad(at2(u0, z0), at2(u1, z0), at2(u1, z1), at2(u0, z1), [f7.ux * nx + f7.nx * no, f7.uy * nx + f7.ny * no, 0], hex3);
+        };
+        const cant = B.cant * p.scale, corners = [[p.x - p.hw, 0], [p.x - p.hw + cant, B.depth], [p.x + p.hw - cant, B.depth], [p.x + p.hw, 0]];
+        const sides = [0, 1, 2].map((i) => [corners[i], corners[i + 1]]);
+        const at = ([x, o], z) => [c.f.x0 + c.f.ux * x + c.f.nx * o, c.f.y0 + c.f.uy * x + c.f.ny * o, z];
+        for (const [a, b] of sides) face2(a, b, 0, 1, 0.03, p.z0 - 0.14, p.z0, brick ? CREAM : WHITE);
+        s.quad(at(corners[0], p.z0 - 0.14), at(corners[3], p.z0 - 0.14), at(corners[2], p.z0 - 0.14), at(corners[1], p.z0 - 0.14), [0, 0, -1], brick ? CREAM : WHITE);
+        s.box(c.f, p.x - p.hw - 0.06, p.x + p.hw + 0.06, 0, B.depth + 0.08, p.z1, p.z1 + 0.14, WHITE, true);
+        for (const [a, b] of sides) face2(a, b, 0, 1, 0, p.z0, p.z1, brick ? c.wallHex : WHITE);
+        for (const { z0, z1 } of p.rows) for (const [i, [a, b]] of sides.entries()) {
+          const edge = B.post / Math.hypot(b[0] - a[0], b[1] - a[1]);
+          face2(a, b, 0.02, 0.98, 0.012, z0 - B.rail, z1 + B.rail, WHITE);
+          for (const [u0, u1] of i === 1 ? [[edge, 0.5 - edge / 2], [0.5 + edge / 2, 1 - edge]] : [[edge, 1 - edge]]) face2(a, b, u0, u1, 0.024, z0, z1, B.glass);
+        }
+      }
+    } },
     { id: "oriel", styles: ["school", "c19"], p: { school: 0.25, c19: 0.08 }, street: true, group: "oriel", build: (c, s, r) => {
       if (c.layout.storeys < 2 || c.f.len < 5.5) return;
       const fit = fitProjectionFor(c.id, "oriel", c.f.len * (r < 0.5 ? 0.5 : 0.3), 1.38, [0, 1].filter((k2) => k2 < Math.min(2, c.layout.storeys - 1)).flatMap((k2) => windowSpans(c, k2)), c.f.len);
@@ -16761,7 +16805,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     } },
     { id: "stone-plinth-band", styles: ["school"], p: 0.45, wide: true, group: "plinth", build: (c, s, r) => {
       if (!c.groundLevel || c.shopfront) return;
-      const hex3 = r < 0.5 ? BLUESTONE : pickOf(GLAZED_TILE, r * 2);
+      const hex3 = r < 0.5 ? BLUESTONE : shadeHex2(c.wallHex, 0.72);
       for (const [a0, a1] of aroundDoor(c, 0, c.f.len, 0.02)) {
         s.strip(c.f, a0, a1, 0.05, c.base, c.base + 0.85, hex3);
         s.strip(c.f, a0, a1, 0.08, c.base + 0.85, c.base + 0.95, CREAM);
@@ -21238,7 +21282,7 @@ ${HIGHLIGHT_GLSL}`
       for (const [u, v] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) roofBox(c, s, u - 0.06, u + 0.06, v - 0.06, v + 0.06, c.z, c.z + 1.6, IRON2);
     } }
   ];
-  var EXTRA_BUDGET = { wall: 180, sideWall: 30, building: 230, streetReserve: 160, stoopWall: 60, rowWall: 1600, rowGlazing: 1600, rowWarehouseBay: 1600 };
+  var EXTRA_BUDGET = { wall: 180, sideWall: 30, building: 230, streetReserve: 160, stoopWall: 60, readBay: 130, rowWall: 1600, rowGlazing: 1600, rowWarehouseBay: 1600 };
   var FIRST = [
     "kroonlijst",
     "console-cornice",
@@ -21252,6 +21296,7 @@ ${HIGHLIGHT_GLSL}`
     "double-stoop",
     "hoist-beam",
     "hoist-hood",
+    "read-bay",
     "window-sills",
     "iron-balconies",
     "brick-fins"
@@ -21336,6 +21381,7 @@ ${HIGHLIGHT_GLSL}`
     "school-window-bars",
     "warehouse-shutters",
     "bay-window",
+    "read-bay",
     "oriel",
     "glass-balconies",
     "historic-balcony-stack",

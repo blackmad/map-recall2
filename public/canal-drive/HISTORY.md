@@ -1,5 +1,23 @@
 # Canal Recall — what is built
 
+## Bay windows, balconies and brick of 1870-1944 rows, read off photographs (2026-12-22)
+
+These parts were diced: a bay window on one house in five, wherever it stood. One photograph per row (`scripts/look/prewar-fronts.ts --list`,
+biggest rows first) is read by eye for its brick, bay windows and balconies, and the reading is spread over the row's homes.
+
+- **Fronts:** `rows` in `read-fronts.json` (`houseLine/readFronts.ts`, `?readFronts=0`). A house's own reading beats its row's. A row seen without
+  bays or balconies gets none, which is most of them. The bay itself is new (`read-bay` in `facadeOrnaments.ts`): canted, first floor to eaves, brick
+  with white frames between the wars, white timber before 1906, one per nine metres of front and only over whole windows.
+- **Brick:** `look/prewarWalls.ts` (`?prewarWalls=0`). The drawn mix was hardly better than chance: brown fronts drew brown 39 % of the time (38 % of
+  all fronts did), yellow ones never yellow. A row of 1906-1944 is one builder's brick and draws one swatch; older rows vary house by house.
+- **Why some streets stayed near-black:** 6,568 of the 6,578 generated row records state a front colour with no source, 2,430 of them the same `#604c41`.
+  A photo reading now beats such a guess (`houseLine/rowFront.ts`, `look/readWall.ts`), and `unifyComplexWalls` no longer repaints a read house in its
+  neighbour's colour.
+- **Windows before 1860** were too narrow: 0.55 of the front, against 0.66 on 31 random fronts under a ruler (`scripts/look/front-rulers.ts`). The first
+  figure came from hand-made fronts, and 97 of the 180 widths stated there are the kit's own fallback. The figures for 1860-1944 held.
+- **Diced out on the way:** orange window bars, navy and green tile feet and blue bay glass. None shows on the photographs.
+- Iron balconies now also draw on 1906-1944 houses that were read with them; the style table kept them to the 19th century.
+
 ## Wall colours read off photographs: offices, post-war housing and hand-made models (2026-12-22)
 
 David: "surprising how much we're missing the vibe, textures, colors". Three causes, each fixed for its whole group.

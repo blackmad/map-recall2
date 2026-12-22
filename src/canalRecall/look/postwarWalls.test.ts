@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { isPostwarCode, packIds, POSTWAR_WALLS, postwarWall, unpackIds } from './postwarWalls.ts';
+import { packIds, unpackIds } from './packedIds.ts';
+import { isPostwarCode, POSTWAR_WALLS, postwarWall } from './postwarWalls.ts';
 import { modernVocabulary, MODERN_STYLE } from '../modernFacades.ts';
 import { modernPandWall } from '../buurtProfiles/modernPandWalls.ts';
 

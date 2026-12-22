@@ -36,6 +36,7 @@ test('19th-century windows get narrower, canal windows larger; one-window and as
   assert.equal(eraPreset('c19', 0, { ...(base as object), openingOccupancy: 0.66 } as never as Parameters<typeof eraPreset>[2]).openingOccupancy, ERA_SHAPE.c19.occupancy);
   assert.equal(eraPreset('c19', 0, { ...(base as object), openingOccupancy: 0.5 } as never as Parameters<typeof eraPreset>[2]).openingOccupancy, 0.5);
   assert.equal(eraPreset('canal', 0, base as Parameters<typeof eraPreset>[2]).openingOccupancy, ERA_SHAPE.canal.occupancy);
+  assert.ok(eraPreset('canal', 0, { windows: 2, shutters: true } as never as Parameters<typeof eraPreset>[2]).openingOccupancy! < ERA_SHAPE.canal.occupancy, 'shutters keep room to fold back');
   const one = { windows: 1 } as never as Parameters<typeof eraPreset>[2];
   assert.equal(eraPreset('canal', 0, one), one);
   assert.equal(eraPreset('modern', 0, base as Parameters<typeof eraPreset>[2]), base);

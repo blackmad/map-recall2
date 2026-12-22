@@ -60,6 +60,8 @@ import { postwarBrickColour } from './modernFacades.js';
 import { SHED_LID_HEX, eavesOf, isGardenShed, ringAreaM2, shedHeightM, shedWallHex, mappedWallHex, streetAnnexOn, streetAnnexParent, wallMeasured } from './gardenSheds.js';
 import { asUtilityKiosk, kioskIds, utilityKioskOn } from './utilityKiosk.js';
 import { SegmentGrid } from './streetFronts.js';
+import { prewarWall } from './look/prewarWalls.js';
+import { postwarWall } from './look/postwarWalls.js';
 import { annexesOn, annexHostOf } from './look/annexes.js';
 import { archRoomsOn, archUnitOf, archUnitRing } from './archUnits.js';
 import { fromLocal, toLocal } from './ownGround/groundStore.js';
@@ -679,6 +681,11 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
     building.readBalconies = p.readBalconies as number[];
     if (building.readBalconies.some(r => r > 0) && !building.registerForce?.includes('iron-balconies')) building.registerForce = [...(building.registerForce ?? []), 'iron-balconies'];
   }
+  // Bay windows read from the row's photo (same table): on the houses that have them, and no diced ones anywhere in the row.
+  if (typeof p.readBay === 'boolean' && building.extras && !specRecipe && !design && typeof p.rowFront !== 'string' && !postwar && !industrial) {
+    building.readBay = p.readBay;
+    if (p.readBay) building.registerForce = [...(building.registerForce ?? []), 'read-bay'];
+  }
   // A spec-stated stoop (houseSpec/decorate.ts specStoop, K-stoep #360): the extras draw it typed, first, on the door
   // wall nearest the street (threeBuildingMesh.ts stoopFor).
   if (p.specStoop && typeof p.specStoop === 'object' && building.extras) building.stoop = p.specStoop as StoopIntent;
@@ -717,6 +724,12 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
       building.specFieldsForce = ids;
       delete building.specBandM;
       building.onlyExtras = [...ROW_FRONT_EXTRAS.filter(id => (!boxed && !isWarehouse || (id !== 'window-sills' && id !== 'white-window-frames' && (!isWarehouse || id !== 'door-surround'))) && !dress?.omitExtras?.includes(id)), ...register, ...ids, ...(p.rowFrontHoist ? ['hoist-beam'] : [])];
+    }
+    // A generated row that says nothing of bays or balconies takes the ones its street photo shows (houseLine/readFronts.ts).
+    if (building.extras && (p.specRecipe as { guessedFront?: unknown } | undefined)?.guessedFront === true && !building.rowDress?.erker) {
+      const parts = [...(p.readBay === true ? ['read-bay'] : []), ...(Array.isArray(p.readBalconies) && p.readBalconies.length ? ['iron-balconies'] : [])];
+      if (p.readBay === true) building.readBay = true;
+      if (parts.length) { building.readBalconies = (p.readBalconies as number[] | undefined) ?? []; building.registerForce = [...(building.registerForce ?? []), ...parts]; building.onlyExtras = [...(building.onlyExtras ?? []), ...parts]; }
     }
     if (building.shopfront || building.shop) {
       // The photo's shopfront colour, muted (the row keeps its variety); none read: the plain dark band.
@@ -1018,7 +1031,7 @@ export function buildFeatureChunk(features: readonly Feature[], look: BuildingLo
   const complexOverrides = look === 'photo' && builtRaw.length >= 2 ? unifyComplexWalls(builtRaw.map((b): ComplexPart => {
     const p = featureById.get(b.id)?.properties ?? {};
     const yr = p.constructionYear == null || !Number.isFinite(Number(p.constructionYear)) ? null : Number(p.constructionYear);
-    const authored = !!(p.kitWall || p.largeTier || p.frontCarrier || p.rowSeries || p.facadeMappedColour || specRecipeOf(p)?.wallHex || wallMeasured(p) || b.recipe?.wallHex);
+    const authored = !!(p.kitWall || p.largeTier || p.frontCarrier || p.rowSeries || p.facadeMappedColour || specRecipeOf(p)?.wallHex || wallMeasured(p) || b.recipe?.wallHex || prewarWall(b.id) || postwarWall(b.id));
     const eligible = !b.bare && !b.industrial && !p.gardenShed && !p.utilityKiosk && (b.polygons[0]?.[0]?.length ?? 0) >= 3;
     return { id: b.id, ring: b.polygons[0]?.[0] ?? [], year: yr, heightM: b.heightM, style: b.style, wallHex: b.wallHex, ...(b.wallRun ? { wallRun: b.wallRun } : {}), authored, eligible };
   }), ORIGIN.lat) : null;

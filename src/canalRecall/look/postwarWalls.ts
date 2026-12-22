@@ -8,6 +8,7 @@
  * buildings (the digits after `0363`), sorted, each written as its distance from the one before, in base 36.
  * `?postwarWalls=0` draws the measured mix again. Pure, no DOM.
  */
+import { unpackIds } from './packedIds.js';
 import SET from './postwar-walls.json' with { type: 'json' };
 
 type FlagGlobals = { __canalRecallPostwarWalls?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
@@ -29,17 +30,6 @@ export const POSTWAR_WALLS = {
 } as const;
 export type PostwarCode = keyof typeof POSTWAR_WALLS;
 export const isPostwarCode = (code: string): code is PostwarCode => Object.prototype.hasOwnProperty.call(POSTWAR_WALLS, code);
-
-const CITY = '0363';
-export function packIds(ids: readonly string[]): string {
-  let last = 0;
-  return ids.map(id => { if (!id.startsWith(CITY) || id.length !== 16) throw new Error(`not an Amsterdam building: ${id}`); return Number(id.slice(4)); })
-    .sort((a, b) => a - b).map(n => { const d = n - last; last = n; return d.toString(36); }).join(' ');
-}
-export function unpackIds(packed: string): string[] {
-  let last = 0;
-  return packed ? packed.split(' ').map(d => CITY + String(last += parseInt(d, 36)).padStart(12, '0')) : [];
-}
 
 let codes: Map<string, PostwarCode> | null = null;
 function table(): Map<string, PostwarCode> {

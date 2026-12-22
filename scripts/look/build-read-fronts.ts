@@ -22,7 +22,9 @@ for (const dir of DIRS) for (const file of fs.existsSync(dir) ? fs.readdirSync(d
     if (b || d !== null) ids[`NL.IMBAG.Pand.${a.pandId}`] = { b, d };
   }
 }
-const table: ReadFrontsTable = { version: 1, source: 'scripts/look/build-read-fronts.ts: describer v4.3 (opus) on street panoramas', ids: Object.fromEntries(Object.entries(ids).sort(([p], [q]) => (p < q ? -1 : 1))) };
+// The rows read by eye (prewar-fronts.ts) share the table and pass through.
+const rows = isReadFrontsTable(old) ? old.rows : undefined;
+const table: ReadFrontsTable = { version: 1, ...(rows ? { rows } : {}), source: 'scripts/look/build-read-fronts.ts: describer v4.3 (opus) on street panoramas', ids: Object.fromEntries(Object.entries(ids).sort(([p], [q]) => (p < q ? -1 : 1))) };
 const out = `artifacts/read-fronts/${READ_FRONTS_FILE}`;
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, JSON.stringify(table));

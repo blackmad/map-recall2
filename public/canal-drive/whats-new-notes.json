@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Bay windows and balconies where they really are",
+      "text": "Bay windows, balconies and brick on streets built between 1870 and 1944 were read from photos of their rows. More than 3,000 homes gain their bay windows, about 4,000 their balconies, and invented ones are gone from nearly 15,000 others.",
+      "where": [
+        4.860309,
+        52.375565
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-prewar-red-before.jpg",
+          "alt": "A near-black brick row with orange window bars",
+          "caption": "Landlust — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-prewar-red-after.jpg",
+          "alt": "The same row in red brick with white-framed bay windows",
+          "caption": "Landlust — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-prewar-museumkwartier-before.jpg",
+          "alt": "A flat brown brick front",
+          "caption": "Museumkwartier — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-prewar-museumkwartier-after.jpg",
+          "alt": "The same front in red brick with tall white bay windows",
+          "caption": "Museumkwartier — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Offices in their own colours",
       "text": "More than 1,200 offices now have the wall colour and the kind of windows their street photo shows. Before, the game picked both by chance.",
       "where": [

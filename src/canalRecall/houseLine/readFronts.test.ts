@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { extraUsage } from '../facadeExtras.js';
 import { buildFeatureChunk, ORIGIN } from '../threeBuildingFeatures.js';
+import { packIds } from '../look/packedIds.js';
 import { applyReadFronts, balconyStoreys, isReadFrontsTable, READ_FRONTS_DEFAULT, readFrontsEnricher, readFrontsOn } from './readFronts.js';
 
 test('flag, and rows to storeys', () => {
@@ -60,4 +61,38 @@ test('mesh: the balconies hang on the read rows, one stack, with no diced erker 
   assert.equal(three.n, 3 * one.n);
   assert.ok(Math.abs(three.low - one.low) < 1e-6 && Math.abs(three.high - top.high) < 1e-6 && top.low > one.high);
   assert.ok(!three.used.includes('bay-window') && !three.used.includes('oriel'));
+});
+
+test('a row reading fills in what the house itself has not said', () => {
+  const pand = (n: number) => `036310001200000${n}`, f = (n: number) => ({ properties: { id: `NL.IMBAG.Pand.${pand(n)}` } as Record<string, unknown> });
+  const [bay, balcony, bare, own, other] = [1, 2, 3, 4, 5].map(f);
+  const rows = { bays: packIds([pand(1), pand(4)]), balconies: packIds([pand(2)]), both: '', bare: packIds([pand(3)]) };
+  assert.equal(applyReadFronts([bay, balcony, bare, own, other], { version: 1, source: '', rows, ids: { [`NL.IMBAG.Pand.${pand(4)}`]: { b: [2], d: true } } }), 4);
+  assert.deepEqual([bay.properties.readBay, bay.properties.readBalconies], [true, []]);
+  assert.deepEqual([balcony.properties.readBay, balcony.properties.readBalconies], [false, [1, 2, 3, 4, 5, 6]]);
+  assert.deepEqual([bare.properties.readBay, bare.properties.readBalconies], [false, []]);
+  assert.deepEqual([own.properties.readBay, own.properties.readBalconies, own.properties.roofDormer], [true, [2], true]);
+  assert.equal(other.properties.readBay, undefined);
+});
+
+test('mesh: a read bay window stands clear of the balconies, and a row seen without one draws none', () => {
+  const dress = (id: string, style: 'school' | 'c19', readBay?: boolean, readBalconies?: number[]) => {
+    const h = house(id, readBalconies), used = new Set<string>(), xs: Record<string, number[]> = {};
+    Object.assign(h.properties, style === 'school' ? { facade: 'school-priorBrickBrown', facadeStyle: 'school', constructionYear: 1925 } : {}, readBay === undefined ? {} : { readBay });
+    const prev = { built: extraUsage.built, record: extraUsage.record };
+    try {
+      extraUsage.built = (part, _, tris) => { for (const t of tris) for (const p of t.p) (xs[part] ??= []).push(p[0]); };
+      extraUsage.record = (_, u) => { for (const part of u) used.add(part); };
+      buildFeatureChunk([h] as never, 'photo', 'extras', new Float32Array([-10, 5, 30, 5]));
+    } finally { Object.assign(extraUsage, prev); }
+    return { used, xs };
+  };
+  const ids = Array.from({ length: 24 }, (_, i) => `NL.IMBAG.Pand.read-${i}`);
+  for (const style of ['school', 'c19'] as const) {
+    assert.ok(ids.every(id => dress(id, style, true, []).used.has('read-bay')), style);
+    assert.ok(ids.every(id => { const { used } = dress(id, style, false, []); return !['read-bay', 'bay-window', 'oriel'].some(part => used.has(part)); }), style);
+    assert.ok(ids.every(id => dress(id, style, false, [1, 2, 3]).used.has('iron-balconies')), style);
+    const { xs } = dress(ids[0], style, true, [1, 2, 3]);
+    if (xs['iron-balconies']) assert.ok(Math.min(...xs['iron-balconies']) > Math.max(...xs['read-bay']) || Math.max(...xs['iron-balconies']) < Math.min(...xs['read-bay']), style);
+  }
 });
