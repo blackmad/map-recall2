@@ -1,0 +1,75 @@
+// Sign bays (David 2026-12-21, Jan Evertsenstraat and the HEMA block on Kinkerstraat): the tenant's sign stands in the
+// building's own slot, and a shop set back in an arcade is still found from the pand's outline.
+//   node --import tsx --test src/canalRecall/retailBays/signBay.test.ts
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { retailFrontTris, type RetailFrontInput } from '../retailFront.js';
+import { luifelSignSlots } from '../buildingRecipe/luifel.js';
+import { bayFronts } from './mesh.js';
+import { signBoard, signSlotProblems, type SignContent } from './signBay.js';
+import type { RetailBay, SignSlot } from './types.js';
+
+const wall = { x0: 0, y0: 0, x1: 10, y1: 0, ux: 1, uy: 0, nx: 0, ny: -1, len: 10 } as unknown as Parameters<typeof retailFrontTris>[1];
+const front = (o: Partial<RetailFrontInput> & Record<string, unknown>) => retailFrontTris({ template: 'boutique', at: [4.87, 52.36], seed: 's', word: 'VOLENDAM', letters: 3, faces: 5, ...o } as RetailFrontInput, wall, 0, 10, 0, 3.2);
+const out = (t: { p: number[][] }) => Math.max(...t.p.map(p => -p[1]));
+const board: SignSlot = { y0: 3.5, y1: 4.1, outM: 2, mount: 'board' };
+
+test('the board is as wide as its lettering needs, keeps off the shop\'s ends and stands on two legs over a canopy', () => {
+  const fit: SignContent['fit'] = (avail, h) => ({ widthM: Math.min(avail, 3), heightM: h });
+  const b = signBoard({ ...board, footM: 3.2 }, 0, 10, 0, fit)!;
+  assert.ok(b.a1 - b.a0 > 3 && b.a1 - b.a0 < 4 && Math.abs((b.a0 + b.a1) / 2 - 5) < 1e-9);
+  assert.equal(b.legs.length, 2);
+  assert.equal(signBoard(board, 0, 10, 0, fit)!.legs.length, 0, 'fixed to its beam: no legs');
+  assert.ok(signBoard(board, 0, 2, 0, fit)!.a0 >= 0.25);
+  assert.equal(signBoard(board, 0, 1, 0, fit), null, 'too narrow a piece');
+  assert.equal(signBoard(board, 0, 10, 0, () => null), null, 'nothing legible: no blank board');
+});
+
+test('a front with a sign slot letters the slot and not its own fascia; a quiet one letters nothing', () => {
+  const plain = front({ template: 'bike' }), signed = front({ template: 'bike', signBay: { main: board } }), quiet = front({ template: 'bike', signBay: { main: board, quiet: true } });
+  const lettered = (ts: typeof plain) => ts.filter(t => t.layer !== undefined && t.layer >= 3 && t.p.every(p => p[2] > 2.4));
+  assert.ok(lettered(plain).length > 0 && lettered(plain).every(t => out(t) < 1.5));
+  assert.ok(lettered(signed).length > 0 && lettered(signed).every(t => out(t) > 2));
+  assert.equal(lettered(quiet).length, 0);
+});
+
+test('Volendam and Hoogstins (Kinkerstraat): a name the template\'s face cannot set in the slot falls back to the bold sans', () => {
+  for (const [template, word] of [['fishmonger', 'VOLENDAM'], ['books', 'HOOGSTINS']] as const)
+    assert.ok(front({ template, word, signBay: { main: board } }).some(t => t.layer !== undefined && out(t) > 2), word);
+});
+
+test('loose letters on a beam: a chain\'s name goes before its logo card, on the beam\'s own colour', () => {
+  const logo = { layer: 9, rect: [0, 0, 1, 1], aspect: 1 };
+  const main: SignSlot = { ...board, mount: 'letters', behindHex: '#848680' };
+  const ts = front({ word: 'HEMA', logo, signBay: { main } } as never).filter(t => out(t) > 1.9);
+  assert.ok(ts.length > 0 && ts.every(t => t.layer !== 9));
+  assert.ok(front({ word: 'HEMA', logo, signBay: { main: board } } as never).some(t => out(t) > 1.9 && t.layer === 9), 'a board carries the logo');
+});
+
+const origin = { lng: 4.87, lat: 52.365 }, kx = 111320 * Math.cos(origin.lat * Math.PI / 180);
+const ll = (x: number, y: number): [number, number] => [origin.lng + x / kx, origin.lat + y / 110540];
+const bay = (x0: number, x1: number, y: number, o: Partial<RetailBay> = {}): RetailBay => ({ pandId: '0363100012093995', model: 'kinkerstraat-265', mode: 'open', a: ll(x0, y), b: ll(x1, y), y0: 0.1, y1: 3.4, depthM: 4, ...o });
+const withBays = <T>(f: () => T): T => { const g = globalThis as { __canalRecallRetailBays?: boolean }; g.__canalRecallRetailBays = true; try { return f(); } finally { delete g.__canalRecallRetailBays; } };
+
+test('one shop over several bays: only the bay at the shop signs, unless a bay has a sign of its own (HEMA on both streets)', () => {
+  const main: SignSlot = { ...board, mount: 'letters' };
+  const run = (each?: true) => withBays(() => bayFronts([bay(0, 8, 0, { signs: { main } }), bay(9, 17, 0, { signs: {} }), bay(18, 26, 0, { signs: { main: { ...main, ...(each ? { each } : {}) } } })],
+    { template: 'hema', at: ll(4, 0), word: 'HEMA' }, origin)).map(p => [p.front.word, (p.front.signBay as { quiet?: true }).quiet]);
+  assert.deepEqual(run(), [['HEMA', undefined], [undefined, true], [undefined, true]]);
+  assert.deepEqual(run(true), [['HEMA', undefined], [undefined, true], ['HEMA', undefined]]);
+});
+
+test('an arcade\'s shop: units on the pand\'s outline reach the set-back bay, and one unit alone is that bay\'s shop', () => {
+  const s = (x0: number, x1: number) => [...ll(x0, 0), ...ll(x1, 0)] as [number, number, number, number];
+  const f = { template: 'boutique', at: ll(4, 0), word: 'GSM WEST', units: [{ template: 'boutique', s: s(0, 8), word: 'ZEEMAN' }, { template: 'salon', s: s(10, 18), word: 'REALHAIR' }] };
+  const words = (o: Partial<RetailBay>) => withBays(() => bayFronts([bay(0, 8, 4.5, o), bay(10, 18, 4.5, o)], f, origin)).map(p => p.front.word);
+  assert.deepEqual(words({ setbackM: 4.5 }), ['ZEEMAN', 'REALHAIR']);
+  assert.ok(!words({}).includes('REALHAIR'), 'without the set-back the bays are drawn as before');
+});
+
+test('slots a sign can stand in: the canopy\'s own are, a sliver or one at head height is not', () => {
+  for (const e of ['gutter', 'nose'] as const) assert.deepEqual(signSlotProblems(luifelSignSlots(e, 3.0), e), []);
+  assert.equal(signSlotProblems({ main: { ...board, y1: 3.55 } }, 'x').length, 1);
+  assert.equal(signSlotProblems({ main: { ...board, y0: 1.2, y1: 1.7 } }, 'x').length, 1);
+  assert.equal(signSlotProblems({ main: { ...board, outM: 7 } }, 'x').length, 1);
+});
