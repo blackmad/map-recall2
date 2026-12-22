@@ -158,6 +158,9 @@ export const LEVEL_TOL_M = { fine: 0.1, far: 0.3 } as const;
 export const FLOOR_SAMPLE_M = 2;
 /** The sleeper texture's tile (metres): the bed top's u runs 0..2·topHalf across it, v along the track. */
 export const SLEEPER_TILE_M = 3.1;
+/** Tram rails set into a paved street: the rail's foot and head over the ground (the street's own rails lie at ROAD_MARK_LIFT.rail, 6.6 cm), and how far the track's level may stand over the ground before it is a bank after all, m. */
+export const PAVED_RAIL = { foot: 0.03, head: 0.075, maxRise: 0.6 } as const;
+
 /** Tones (sRGB 0..255): the ballast's grey-brown gravel, the concrete sleepers on it, the rails (also the flat overview tones). */
 // Issue #145: the sleepers were +44 levels over the ballast and read as a grey hatch from the chase camera (5-10 px a
 // sleeper at 40-80 m); now +16, a texture up close that the mips average away, and the rails are what stays dark.
@@ -247,7 +250,7 @@ export interface RailBuildStats {
   /** The decks' closed area between the slabs and their outline's own edge (railDecks.ts). */
   deckFillM2?: number;
   deckEdgeM?: number;
- /** Bridge runs split where their pieces change structural style (railBridge.ts MasonryViaductBox.archMaxX). */ styleSplits?: number; ways: number; metres: number; bridgeMetres: number; levelCrossingMetres: number; byKind: Record<string, number>; /** Bridge metres drawn on the relief without a slab (railProfile.ts `plain`: no approach places the deck). */ plainBridgeMetres?: number; /** Metres on a slab off a bridge (the envelope lifted the track over RAISED_M). */ raisedMetres?: number; /** railProfile.ts stats. */ profile?: import('./railProfile.js').RailProfileStats; /** platformMeshes stats. */ platforms?: PlatformBuildStats; /** railBridge.ts stats, summed over the runs. */ structure?: RailBridgeStats; /** railSpans.ts: deck spans over streets on tracks off the bridges, their own metres. */ spans?: number; spanMetres?: number; /** groundCell.ts: the deck spans whose street crossing is the cell's own: where, the street's clearance under the floor, the span's length. */ spanList?: { at: Vec2; clear: number; length: number }[] }
+ /** Bridge runs split where their pieces change structural style (railBridge.ts MasonryViaductBox.archMaxX). */ styleSplits?: number; ways: number; metres: number; bridgeMetres: number; levelCrossingMetres: number; /** Tram metres laid in a paved street, without a bed. */ inStreetMetres?: number; byKind: Record<string, number>; /** Bridge metres drawn on the relief without a slab (railProfile.ts `plain`: no approach places the deck). */ plainBridgeMetres?: number; /** Metres on a slab off a bridge (the envelope lifted the track over RAISED_M). */ raisedMetres?: number; /** railProfile.ts stats. */ profile?: import('./railProfile.js').RailProfileStats; /** platformMeshes stats. */ platforms?: PlatformBuildStats; /** railBridge.ts stats, summed over the runs. */ structure?: RailBridgeStats; /** railSpans.ts: deck spans over streets on tracks off the bridges, their own metres. */ spans?: number; spanMetres?: number; /** groundCell.ts: the deck spans whose street crossing is the cell's own: where, the street's clearance under the floor, the span's length. */ spanList?: { at: Vec2; clear: number; length: number }[] }
 
 export interface RailBuildInput {
   ways: readonly RailWay[];
@@ -263,6 +266,8 @@ export interface RailBuildInput {
   bridgeEnd?: (p: Vec2) => boolean;
   /** Does this piece of track cross a street at grade (a level crossing): flat bed, rails only, at both its ends. `za`, `zb`: the bed's floor (the profile's level) at its ends, so a street far under it is not a crossing (UNDER_STREET_M). */
   atGrade?: AtGradeTest;
+  /** Is this point a paved street surface of the survey (asphalt, clinkers, slabs)? A tram's piece lying on one draws only its rails, set into the street (PAVED_RAIL). */
+  paved?: (x: number, y: number) => boolean;
   /** Far build (LOD 1): coarser pieces, no rails. */
   far?: boolean;
   /** Draw the rails (default true; off far away on touch devices). */
@@ -407,6 +412,18 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
       const deck = nearDeck(i);
       streetLevel(i, g, deck); streetLevel(i + 1, g, deck);
     }
+    // Tram track in a paved street (a junction's connecting curve, a stop on asphalt): no bed of its own. rail-v1 keeps
+    // these pieces where no street beside them carries `embedded_rails`, and each drew a gravel bank that stopped dead in
+    // the asphalt (Frederik Hendrikplantsoen; 14 km at 299 places, 2026-12-22).
+    const inStreet = pts.map(() => false);
+    if (input.paved && way.kind === 'tram' && !way.bridge) for (let i = 0; i + 1 < n; i++) {
+      if (onSpan && (onSpan[i] || onSpan[i + 1])) continue;
+      if (Math.max(z[i] - ground[i], z[i + 1] - ground[i + 1]) > PAVED_RAIL.maxRise) continue;
+      const [a, b] = [pts[i], pts[i + 1]];
+      if (!input.paved(a[0], a[1]) || !input.paved(b[0], b[1]) || !input.paved((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)) continue;
+      inStreet[i] = true;
+      flat[i] = flat[i + 1] = true;
+    }
     if (onSpan) for (let i = 0; i < n; i++) if (onSpan[i]) flat[i] = false;
     // Crossing ramps (lane rails-uncover 2026-11-10): a level crossing pulls the bed onto the street (`flat`); the pieces
     // either side come down to it at the track's grade (RAIL_GRADE) instead of in one 6 m piece, which drew a V up to
@@ -502,10 +519,12 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
       bedReach.push([lr, rr]);
       if (drawRails) {
         const r: number[] = [];
+        // In a paved street on either side of the station: the rail lies in the surface, the next piece of bed starts from it.
+        const sunk = inStreet[i] || (i > 0 && inStreet[i - 1]), foot = sunk ? t - S.flatLift + PAVED_RAIL.foot : t, head = sunk ? t - S.flatLift + PAVED_RAIL.head : t + S.railHeight;
         for (const c of [S.gauge / 2, -S.gauge / 2]) {
           // A low-poly rail: a ridge (two faces) over the bed, its head at the centre.
           const o = at(i, c + S.railWidth / 2), m = at(i, c), ii = at(i, c - S.railWidth / 2);
-          r.push(v(track, o[0], o[1], t, 0, vv), v(track, m[0], m[1], t + S.railHeight, 0, vv), v(track, ii[0], ii[1], t, 0, vv));
+          r.push(v(track, o[0], o[1], foot, 0, vv), v(track, m[0], m[1], head, 0, vv), v(track, ii[0], ii[1], foot, 0, vv));
         }
         railIdx.push(r);
       } else railIdx.push([]);
@@ -595,12 +614,15 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
       // Left normal is +offset: a[0] toe left, a[1] top left, a[2] top right, a[3] toe right. CCW from above.
       // Left: the yard run (top edge → run edge), then the shoulder (run edge → toe); right mirrored. A run or
       // shoulder that is degenerate at both ends (no neighbour / merged on that side) is skipped.
-      quad(ballast, a[2], b[2], b[1], a[1]);
-      const [ra0, rb0] = [bedReach[i], bedReach[i + 1]];
-      if (ra0[0] != null || rb0[0] != null) quad(ballast, a[4], b[4], b[6], a[6]);
-      if (ra0[0] == null || rb0[0] == null) quad(ballast, a[6], b[6], b[0], a[0]);
-      if (ra0[1] != null || rb0[1] != null) quad(ballast, a[7], b[7], b[5], a[5]);
-      if (ra0[1] == null || rb0[1] == null) quad(ballast, a[3], b[3], b[7], a[7]);
+      if (inStreet[i]) stats.inStreetMetres = (stats.inStreetMetres ?? 0) + len;
+      else {
+        quad(ballast, a[2], b[2], b[1], a[1]);
+        const [ra0, rb0] = [bedReach[i], bedReach[i + 1]];
+        if (ra0[0] != null || rb0[0] != null) quad(ballast, a[4], b[4], b[6], a[6]);
+        if (ra0[0] == null || rb0[0] == null) quad(ballast, a[6], b[6], b[0], a[0]);
+        if (ra0[1] != null || rb0[1] != null) quad(ballast, a[7], b[7], b[5], a[5]);
+        if (ra0[1] == null || rb0[1] == null) quad(ballast, a[3], b[3], b[7], a[7]);
+      }
       const ra = railIdx[i], rb = railIdx[i + 1];
       if (ra.length && rb.length) for (const o of [0, 3]) {
         // Per rail: the face towards +normal, the face towards -normal.

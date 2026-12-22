@@ -265,3 +265,19 @@ test('embankment rail track >= UNDER_STREET_M above a foot-of-embankment cyclewa
   assert.ok(maxEndZ >= 3.4, `bridge-end slab top dropped to z=${maxEndZ.toFixed(2)} m`);
   assert.ok(minEndZ >= 3.5 - RAIL_SECTION.slabDepth - 0.1, `bridge-end slab soffit dropped to z=${minEndZ.toFixed(2)} m`);
 });
+
+test('a tram track on a paved street draws its rails in the surface and no gravel bed; beside it the bed stays (Frederik Hendrikplantsoen)', () => {
+  const tram: RailWay = { kind: 'tram', bridge: false, service: false, points: [[0, 0], [10, 0], [20, 0], [30, 0], [40, 0]] };
+  const build = (kind: RailWay['kind'], paved?: (x: number) => boolean) => railMeshes({ ways: [{ ...tram, kind }], inCell: () => true, height: () => 0, ...(paved ? { paved } : {}) });
+  const xs = (m: { positions: ArrayLike<number>; indices: ArrayLike<number> }) => Array.from(m.indices, i => m.positions[i * 3]);
+  const m = build('tram', x => x >= 20), all = build('tram');
+  assert.ok(Math.max(...xs(m.ballast)) <= 20 + 1e-6, 'no bed on the street');
+  assert.ok(Math.min(...xs(m.ballast)) <= 1e-6, 'the bed off the street stays');
+  assert.equal(Math.max(...xs(m.track)), 40, 'the rails run on');
+  const heads = xs(m.track).map((x, k) => [x, m.track.positions[m.track.indices[k] * 3 + 2]]).filter(([x]) => x >= 20).map(([, z]) => z);
+  assert.ok(Math.max(...heads) <= 0.08, `rails lie in the street (${Math.max(...heads)})`);
+  assert.ok(Math.abs((m.stats.inStreetMetres ?? 0) - 20) < 1e-6);
+  // Nothing paved, or a railway: byte for byte as before.
+  assert.deepEqual(build('tram', () => false).ballast, all.ballast);
+  assert.deepEqual(build('rail', () => true).ballast, build('rail').ballast);
+});
