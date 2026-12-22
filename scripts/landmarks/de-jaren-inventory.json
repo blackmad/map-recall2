@@ -35,7 +35,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002356_pano_0005_000346",
-     "how": "stone pilasters, arch band, dark door reveal with glazed door, three steps, two three-light windows, brick gable with stone coping"
+     "how": "deep stone segmental arch with panelled jambs, dark double door and fanlight, steps between cheek blocks, two four-light windows, corbelled corner shafts and a coped brick gable"
     },
     {
      "id": "ob-mosaic",
@@ -47,7 +47,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002356_pano_0005_000346",
-     "how": "gold arch panel in a stone band, O&B in block letters; the mosaic pattern is not drawn"
+     "how": "gold field in a green border, O&B in blue stroke letters; the mosaic pattern is not drawn"
     },
     {
      "id": "window-columns",
@@ -59,7 +59,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002356_pano_0005_000346",
-     "how": "win() with segmental greyBrick heads and stone blocks at the springing"
+     "how": "cut openings with white sashes, low brick arches and cream blocks at the springing"
     },
     {
      "id": "arched-ground-windows",
@@ -71,7 +71,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002356_pano_0005_000346",
-     "how": "stone piers, three round-headed lights per group with stone arch bands, frames, transoms and sills"
+     "how": "two groups of three lights with a stone transom between stone posts, blind brick arches above"
     },
     {
      "id": "parapet-slits",
@@ -81,9 +81,9 @@
       1.6,
       1.15
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "TMX7316010203-002356_pano_0005_000346",
-     "how": "four dark slit slabs per column"
+     "how": "five cut slots per window column over a corbelled sill"
     },
     {
      "id": "blade-sign",
@@ -93,9 +93,9 @@
       0.6,
       5.5
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "TMX7316010203-002356_pano_0005_000346",
-     "how": "dark plate perpendicular to the front with bracket rails; the lettering is not drawn"
+     "how": "grey-green plate on three brackets, 'café de jaren café' on both sides in cut-out stroke letters"
     },
     {
      "id": "courses",
@@ -134,7 +134,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-001975_pano_0000_001174",
-     "how": "glass wall with mullions every 1.05 m and a transom, cream cornice, balustrade of rails and posts every 0.3 m"
+     "how": "glass wall with mullions every metre and a transom, double door over steps, white fascia with the café name, balustrade"
     },
     {
      "id": "water-terrace",
@@ -189,9 +189,9 @@
       6.8,
       6.5
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "TMX7316010203-001975_pano_0000_001176",
-     "how": "3DBAG shell; glazing drawn on the river front only"
+     "how": "glazed like the river front"
     }
    ]
   },
@@ -218,7 +218,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-001975_pano_0000_001280",
-     "how": "lighter brick shell walls, red tile roof, four three-light windows"
+     "how": "brown brick house with two window columns, barred ground-floor windows, small panes at the top, white cornice, red hipped roof"
     }
    ]
   }

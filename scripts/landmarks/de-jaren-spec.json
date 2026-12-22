@@ -1,25 +1,29 @@
 {
  "id": "de-jaren",
  "name": "Grand Cafe De Jaren, Nieuwe Doelenstraat 20-22",
- "heightMetres": 16.5,
+ "heightMetres": 20.5,
  "galleryView": {
   "theta": 0.6,
   "phi": 1.2
  },
- "surveyedSource": "Vertex average of the BAG 0363100012180413 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the 3DBAG ground (scripts/landmarks/de-jaren-footprints.json, written by bag-shell-prepare.ts). The massing is the 3DBAG LoD2.2 shell (CC BY 4.0); the street front, the conservatory and the banded bay are drawn from rectified Gemeente Amsterdam panoramas (CC BY 4.0: TMX7316010203-002356_pano_0005_000346, TMX7316010203-001975_pano_0000_001174, TMX7316010203-001975_pano_0000_001280). Per wall in scripts/landmarks/de-jaren-inventory.json.",
+ "surveyedSource": "Vertex average of the BAG 0363100012180413 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the 3DBAG ground (scripts/landmarks/de-jaren-footprints.json). Heights from 3DBAG LoD2.2 (CC BY 4.0). Fronts measured on rectified Gemeente Amsterdam panoramas (CC BY 4.0) of 2021-01-22, 2022-04-26 and 2025-01-08.",
  "materialOverrides": {
-  "brick": "#5f423c",
-  "stone": "#857669",
-  "greyBrick": "#4a3632",
-  "white": "#5c4239",
-  "glass": "#3a3e42",
-  "gold": "#c9b26a",
-  "blue": "#34466a",
-  "bronze": "#2f3234",
-  "concrete": "#e4e0d6",
-  "dark": "#2b2b2b",
-  "ochre": "#8a5c4a",
-  "copper": "#8e4a36"
+  "brick": "#986c5d",
+  "greyBrick": "#a0846f",
+  "red": "#8c5747",
+  "stone": "#ab9a8c",
+  "ochre": "#ece7da",
+  "white": "#efece2",
+  "concrete": "#a3a6a3",
+  "copper": "#cdd2ce",
+  "slate": "#92533f",
+  "bronze": "#34433f",
+  "dark": "#2f3436",
+  "blue": "#8eaaa8",
+  "gold": "#dfbd63",
+  "green": "#5a7a70",
+  "pink": "#33436a",
+  "glass": "#6f8f9e"
  },
  "attribution": {
   "title": "Grand Cafe De Jaren, Nieuwe Doelenstraat 20-22: former bank building on the Amstel, cafe since 1990",
