@@ -195,7 +195,8 @@ async function main(): Promise<void> {
     const fixedHere = shard ? [] : fixed;
     console.log(`allow-list ${allow.length}: ${fresh.length} new failures, ${fixedHere.length} allowed ids now pass (remove them)`);
     for (const f of fresh) console.log(`  NEW ${f.id} ${f.detail?.lngLat} ${f.reasons.join('; ')}`);
-    for (const id of fixedHere) console.log(`  PASSES (remove from allow-list) ${id}`);
+    // Ten ids a line: the gate shows only the last 40 lines of a failing unit, and a long list must fit in them.
+    for (let i = 0; i < fixedHere.length; i += 10) console.log(`  PASSES (remove from allow-list) ${fixedHere.slice(i, i + 10).join(' ')}`);
     // A listed join may not get worse than the step it was listed with: PR 449 took one from 0.18 to 3.43 m unseen.
     const listed = new Map(allow.map(x => [x.id, x.reason])), stepOf = (s: string) => Number(/step ([\d.]+) m/.exec(s)?.[1] ?? 0);
     const worse = r.failures.filter(f => f.cls === 'join' && listed.has(f.id) && stepOf(f.reasons.join('; ')) > stepOf(listed.get(f.id)!) + WORSE_STEP_M);

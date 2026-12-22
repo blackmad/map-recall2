@@ -44,6 +44,18 @@ export const PLACE_TREES_PER_SYNC = 1500;
 export const TREE_PLACE_MS = 4;
 
 /**
+ * How long one idle slice of tree work may run, ms. With idle time in the frame: 0.8 (3 while no tree is drawn yet).
+ * A saturated machine never goes idle: the browser then calls only when its 250 ms timeout expires, with no time
+ * remaining, and 0.3 ms of every 250 took minutes to compile a street's trees (random rides 2026-12-22: 17 of 30
+ * streets bare a minute after arriving). Such a call takes 2 % of the time since the last slice, 3 to 12 ms.
+ */
+export function treeIdleBudgetMs(deadline: { didTimeout?: boolean; timeRemaining?: () => number } | null, drawn: boolean, sinceMs: number): number {
+  const cap = drawn ? 0.8 : 3;
+  if (deadline?.didTimeout) return Math.min(12, Math.max(3, sinceMs * 0.02));
+  return Math.min(cap, Math.max(0.3, (deadline?.timeRemaining?.() ?? cap) - 0.5));
+}
+
+/**
  * Reach (lane tree-reach 2026-11-30; opt-in, `?treesReach=1`: default off, every tree to the horizon, as before). David's street pose (eye
  * ~25 m up, pitch 75) sees to the horizon: ~4.5 k trees placed, most of them hundreds of metres out where a crown is a
  * few pixels in the haze. A cell whose centre lies beyond a band's `fromM` of the eye (horizontal) keeps the trees
