@@ -9,8 +9,8 @@
  },
  "surveyedSource": "Vertex average of the BAG 0363100012167627 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the 3DBAG ground (scripts/landmarks/handelsbank-singel-250-footprints.json, written by bag-shell-prepare.ts). The bank stands on part of the pand (pandPart). The massing is the 3DBAG LoD2.2 shell (CC BY 4.0) faces inside that part. The Raadhuisstraat and Singel fronts are drawn from rectified Gemeente Amsterdam panoramas (CC BY 4.0: TMX7316010203-002538_pano_0000_001765, TMX7316010203-002865_pano_0020_000019, TMX7316010203-002865_pano_0020_000024, TMX7316010203-000354_pano_0001_000138). Per wall in scripts/landmarks/handelsbank-singel-250-inventory.json.",
  "materialOverrides": {
-  "sandstone": "#d6d1c4",
-  "stone": "#b0ada5",
+  "sandstone": "#bfb7a7",
+  "stone": "#a09d95",
   "slate": "#6a7078",
   "white": "#f1eee6",
   "frame": "#7d4735",

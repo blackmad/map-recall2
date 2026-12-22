@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## Eight more weak landmarks rebuilt (2026-12-22)
+
+- `westerkerk`, `oude-lutherse-kerk`, `handelsbank-singel-250`, `schreierstoren`, `allard-pierson`, `rapenburgerstraat-220`, `melkweg` and `de-jaren`, from
+  2018-2025 panoramas.
+- **Westerkerk:** `covers.json` hid the houses on both sides of the tower and nothing drew them. The model draws both now, the north one with its stone gate.
+  `check-westerkerk-annex-geometry.ts` asserted that the north house stays empty and that nothing hangs over the low roofs; it now asserts the house, and
+  lets only parts above the aisle cornice (piers, gables) stand over those roofs.
+- **`allard-pierson` is not the museum.** The pand is the former surgical clinic at Oude Turfmarkt 125 and the wing along the Grimburgwal; the museum's bank
+  front is `oude-turfmarkt-139`. The id stays. Its model has its own builder; `wereldmuseum-amsterdam`, `dutch-resistance-museum` and
+  `sexmuseum-venustempel`, which shared one, export the same geometry as before.
+- **Open ground that is really open:** the passage between the two clinic buildings and the terrace of the Schreierstoren lie inside their pands, so
+  `check:hidden-houses` counts them.
+- **Far forms:** caps for all eight; the Westertoren keeps its lantern at 1.0 m. `bercylaan-801-855` was baked uncapped at 65 KB and is capped now, which
+  paid for the room; its dark window grid is gone beyond 500 m.
+- `masonry-front-kit.ts`: `Hole.seg` draws an arch in fewer steps.
+
 ## Ten more weak landmarks rebuilt (2026-12-22)
 
 - `hortus-greenhouses`, `begijnhof`, `weteringschans-corner-office`, `kloveniersburgwal-29-39`, `national-holocaust-museum`, `moco-museum`, `beta-boulders`,

@@ -3,6 +3,124 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The Westertoren gets its neighbours back",
+      "text": "The Westerkerk is drawn again from street photos, with the two small brick houses beside its tower. The Schreierstoren, the Melkweg and the hospital wing on the Grimburgwal have their real fronts too.",
+      "where": [
+        4.88333,
+        52.3746
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-westerkerk-before.jpg",
+          "alt": "The church tower stands alone, with odd dark windows at street level",
+          "caption": "Westerkerk, Prinsengracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-westerkerk-after.jpg",
+          "alt": "A brick house with tall white windows, the tower with its arched door, and a second house beyond",
+          "caption": "Westerkerk, Prinsengracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-schreierstoren-before.jpg",
+          "alt": "A bright red round tower with a wide roof",
+          "caption": "Schreierstoren, Prins Hendrikkade — Before",
+          "guard": {
+            "target": [
+              0.39,
+              0,
+              0.29,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-schreierstoren-after.jpg",
+          "alt": "A grey-brown tower with a stone parapet, a slim ribbed spire and a café terrace",
+          "caption": "Schreierstoren, Prins Hendrikkade — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-melkweg-before.jpg",
+          "alt": "A plain red block with rows of equal windows",
+          "caption": "Melkweg, Lijnbaansgracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-melkweg-after.jpg",
+          "alt": "The gabled hall with the Melkweg script, black glass foyer and low brick wing",
+          "caption": "Melkweg, Lijnbaansgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-allard-pierson-before.jpg",
+          "alt": "A flat dark brown wall with a few windows",
+          "caption": "Former hospital, Grimburgwal — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-allard-pierson-after.jpg",
+          "alt": "Grey-brown brick with stone porches, arched windows and gables",
+          "caption": "Former hospital, Grimburgwal — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Old church windows on the Spui, a real porch at De Jaren",
+      "text": "The Oude Lutherse Kerk, the old bank on the Singel, Café De Jaren and the flats on the Rapenburgerstraat are drawn again from street photos.",
+      "where": [
+        4.8891,
+        52.36852
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-oude-lutherse-kerk-before.jpg",
+          "alt": "A dark wall with square black windows",
+          "caption": "Oude Lutherse Kerk, Spui — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-oude-lutherse-kerk-after.jpg",
+          "alt": "The church wall with paired arched windows, iron anchors and a stone door case",
+          "caption": "Oude Lutherse Kerk, Spui — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-handelsbank-singel-250-before.jpg",
+          "alt": "A tan box with thin window strips",
+          "caption": "Former bank, Singel and Raadhuisstraat — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0,
+              0.42,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-handelsbank-singel-250-after.jpg",
+          "alt": "A pale stone bank with columns between the windows, carved panels and a balustrade",
+          "caption": "Former bank, Singel and Raadhuisstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-de-jaren-before.jpg",
+          "alt": "Tall arched windows in a red wall",
+          "caption": "Café De Jaren, Nieuwe Doelenstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-de-jaren-after.jpg",
+          "alt": "The deep stone porch and the square shop windows under brick arches",
+          "caption": "Café De Jaren, Nieuwe Doelenstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-rapenburgerstraat-220-before.jpg",
+          "alt": "A red wall with a black hole for a door",
+          "caption": "Rapenburgerstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-rapenburgerstraat-220-after.jpg",
+          "alt": "Brick with a pale projecting bay, white windows and glazed doors under canopies",
+          "caption": "Rapenburgerstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "White gables on the Spui, a real Moco villa",
       "text": "The Begijnhof, the National Holocaust Museum, the Moco Museum, a canal row on the Kloveniersburgwal and the Academie van Bouwkunst are drawn again from street photos.",
       "where": [

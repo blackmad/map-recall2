@@ -86454,8 +86454,8 @@
     },
     "bagYear": 1912,
     "materialOverrides": {
-      "sandstone": "#d6d1c4",
-      "stone": "#b0ada5",
+      "sandstone": "#bfb7a7",
+      "stone": "#a09d95",
       "slate": "#6a7078",
       "white": "#f1eee6",
       "frame": "#7d4735",

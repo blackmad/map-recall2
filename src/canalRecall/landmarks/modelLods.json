@@ -6364,13 +6364,13 @@
     }
   },
   "handelsbank-singel-250": {
-    "sourceHash": "c7154733a417701c",
+    "sourceHash": "2f80eeb6734ba081",
     "buildVersion": 3,
     "bytes": 178152,
     "triangles": 10431,
     "far": true,
     "lod2": {
-      "sourceHash": "c7154733a417701c",
+      "sourceHash": "2f80eeb6734ba081",
       "buildVersion": 6,
       "bytes": 16876,
       "triangles": 597,
