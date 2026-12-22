@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## Quays at bridges, buildings sunk in the street, a bridge that climbed on to another (2026-12-22)
+
+- **The pale line across bridges** (note 70271a7e, "can we please fix these broken textures city wide?", Lijnbaansgracht) was the quay's coping: the shore line runs on
+  under the street at both ends of a bridge, and the coping was drawn on top of the paving there. `quayWallMesh` takes `crossed` (the road survey has street
+  on both sides of the shore): the wall ends 15 cm under the street, without a coping. 4,400 places, 32 km of line; in cell -2_0 587 m became 2.
+- **Open wall beside bridges** (Prins Hendrikkade 52.37805,4.90490: sky under the pavement): the wall was left out under a bridge's reach, 1 to 3 m wider than what is
+  drawn of it. `underDrawnDeck` leaves it out only under the drawn deck, and a segment is split at that edge. 110 places over 2 m, 650 m of wall.
+- **A low bridge that climbed on to a high one** (notes 8dcca1ef, 76b10d46, 1ac67000, 9a94f2dd): the survey polygons of the cycle bridge over the Korte Prinsengracht took the
+  level of the Haarlemmer Houttuinen from 15 m beside it, 3.3 m up in one triangle. `ownDeck.ts`: a deck that puts a jump in a polygon lying mostly off it, and whose
+  absence takes the jump away, is another bridge's. @@OWN@@
+- **Buildings sunk in the street:** `stage-model-bases.ts` skipped 237 models without an outline of their own. It takes the building tiles' outline now, and 16 more models go up
+  by 16 to 89 cm (the Bijenkorf, Huis Marseille, the Kattenkabinet, H'ART, the Hugo de Vries laboratory): 84 of 892 in all. 103 stay with over 30 % of their walls more than
+  30 cm under the street because one height does not fit (Het Veem, note 707193ab: the street is 1 m higher on one side); those need a change to the model.
+- **Holes along a cell's edge are not holes:** the 5 m land squares there are drawn by the neighbouring cell. The count leaves them out (cell -9_3: 646 to 3 m2). Found by
+  "Fix the little broken road pieces".
+
 ## Tram rails in the street, and things that hang in the air (2026-12-22)
 
 - **Tram banks:** `rail-v1` keeps a tram way wherever no street beside it says `embedded_rails=tram`, and each drew a gravel bed on top of the paving, ending
@@ -10,7 +26,7 @@
   by the shop's glass and nothing addressed the second part, so it stayed when the building was hidden. `threeBuildingMesh.ts` joins the range again. Of 25,102
   buildings checked 2 have such a storey, and 1 showed it.
 - **Things that hang in the air** get a check: `npm run check:floating-parts` finds parts of a building model that touch neither the ground nor another part.
-  34 of 1,739 models have one (worst: Micropia, 2,700 m2 of surface); ceilings per model, only falling. Many may be thin joints left open: look before fixing.
+  34 of 1,688 models have one (worst: Micropia, 2,700 m2 of surface); ceilings per model, only falling. Many may be thin joints left open: look before fixing.
 
 ## Clinkers, asphalt and grey cycle paths from the city's paving register (2026-12-22)
 

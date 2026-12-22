@@ -55,16 +55,23 @@ export function foreignDecks(decks: readonly DeckSurface[], flat: readonly numbe
   const none = new Set<DeckSurface>(), R = OWN_DECK.reachM;
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   for (let i = 0; i < flat.length; i += 2) { x0 = Math.min(x0, flat[i]); x1 = Math.max(x1, flat[i]); y0 = Math.min(y0, flat[i + 1]); y1 = Math.max(y1, flat[i + 1]); }
-  const near = decks.filter(d => { const b = d.profile.bbox; return b[2] > x0 - R && b[0] < x1 + R && b[3] > y0 - R && b[1] < y1 + R; });
-  if (!near.length) return none;
+  const candidates = decks.filter(d => { const b = d.profile.bbox; return b[2] > x0 - R && b[0] < x1 + R && b[3] > y0 - R && b[1] < y1 + R; });
+  if (!candidates.length) return none;
+  // Only a deck that reaches a part of the polygon can put a jump in it. The corners tell for nearly every polygon, without a height.
+  const partly = candidates.filter(d => {
+    let reached = false, free = false;
+    for (let i = 0; i < flat.length && !(reached && free); i += 2) { const at = GroundSurface.locate(d, flat[i], flat[i + 1]); if (at.d !== Infinity && at.lateral <= at.halfWidth + (d.profile.edges ? 0.5 : R)) reached = true; else free = true; }
+    return reached && free;
+  });
+  if (!partly.length) return none;
   const pts = samples(flat, tris);
-  if (pts.size < 2 || !jumps(pts, heightWithout(none))) return none;
-  for (const d of near) {
+  if (pts.size < 2) return none;
+  const others = partly.filter(d => {
     let on = 0;
     for (const p of pts.values()) { const at = GroundSurface.locate(d, p.x, p.y); if (at.d !== Infinity && at.lateral <= at.halfWidth) on++; }
-    if (on >= OWN_DECK.onMax * pts.size) continue;
-    const not = new Set([d]);
-    if (!jumps(pts, heightWithout(not))) return not;
-  }
+    return on < OWN_DECK.onMax * pts.size;
+  });
+  if (!others.length || !jumps(pts, heightWithout(none))) return none;
+  for (const d of others) { const not = new Set([d]); if (!jumps(pts, heightWithout(not))) return not; }
   return none;
 }
