@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## The tile compiler's reference runs everywhere (2026-12-22)
+
+`tileBuildings/golden.test.ts` asked for the source pack and skipped without it, so it ran on one Mac and had been wrong since 18 December (PR 434)
+unseen. It needs nothing outside the repository and now runs on every machine (35 s). What moved: ten Bilderdijkstraat houses whose baked shop
+fronts became open bays for the live shops (`retailSlot`). Their baked shop glass, frames and board went, the bays' dark linings came, and nothing
+else on the tile changed; the drawing is identical between 17 December (947234e15b) and today. The reference was renewed on that.
+
 ## Road bridges stood as footbridges (2026-12-22)
 
 PR 618 keeps a recorded road deck to a 3 m core and lets the survey set its sides (`narrowOnSurvey`, Ringweg-Zuid 7381715). The bridge kit takes its
