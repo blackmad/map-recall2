@@ -56,7 +56,7 @@ export const PLANT_SPEC: Record<PlantKind, { every: number; wide: number; h: rea
   perennial: { every: 0.9, wide: 1.2, h: [0.4, 0.8] },
   rose: { every: 0.9, wide: 1.1, h: [0.6, 0.95] },
   annual: { every: 0.6, wide: 0.8, h: [0.25, 0.4] },
-  hedge: { every: 0.75, wide: 1, h: [0.9, 1.1] },
+  hedge: { every: 0.75, wide: 1, h: [0.75, 0.95] }, // the middle of 5,000 measured ones (hedgeHeight.ts)
 };
 
 /** A plant: where, how wide, how high, turned (a hedge piece: along its hedge), `u` its own 0..1 for colour and thinning. */
@@ -115,7 +115,7 @@ export function* plantArea(a: PlantArea): Generator<void, Plant[]> {
     if (hedge) wide = Math.max(0.35, wide);
     const known = a.height > 0.2;
     // A plant squeezed by its bed is lower too; a hedge is clipped level along its whole length.
-    const high = hedge ? (known ? Math.min(2.6, a.height) : 1) : known && a.height < 4 ? a.height * (0.85 + 0.3 * u) : (spec.h[0] + (spec.h[1] - spec.h[0]) * u) * Math.min(1, 0.45 + (0.6 * wide) / spec.wide);
+    const high = hedge ? (known ? Math.min(2.6, a.height) : (spec.h[0] + spec.h[1]) / 2) : known && a.height < 4 ? a.height * (0.85 + 0.3 * u) : (spec.h[0] + (spec.h[1] - spec.h[0]) * u) * Math.min(1, 0.45 + (0.6 * wide) / spec.wide);
     const cell = at(x, y), list = grid.get(cell);
     if (list) list.push(out.length); else grid.set(cell, [out.length]);
     out.push({ x, y, wide, high, yaw: yaw ?? w * Math.PI * 2, u: ((h >>> 7) & 4095) / 4096 });

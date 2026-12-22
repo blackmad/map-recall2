@@ -8,8 +8,13 @@ missing, hedges inside them plain boxes.
 - **Source.** The city's register of green (`objectenopenbareruimte/groenobjecten`) gives outline and kind of every planted bed, and most hedge heights.
   `scripts/planting/build-planting.ts` makes `planting-v1` (1.5 MB, 715 cells of 500 m): 45,500 register beds and hedges, plus 2,190 BGT ones from
   parks-v1 where the register has nothing (Amstelveen, Diemen). 13,800 are hedges. Grass is left to the ground.
-- **Real and authored.** Outline, kind and given heights are the city's. Where a plant stands in its bed, its size within the kind, leaf and flower
-  colours, and hedges without a height (1 m) are rules (`planting/plantingData.ts`, `plantingModels.ts`). Same leaf clumps and atlas as the trees.
+- **Real and authored.** Outline, kind and given heights are the city's. Where a plant stands in its bed, its size within the kind, and leaf and flower
+  colours are rules (`planting/plantingData.ts`, `plantingModels.ts`). Same leaf clumps and atlas as the trees.
+- **Hedge heights.** The register gives 6,000 hedges exactly 1 m. The national height survey puts those at 0.75 m (middle value), the same as hedges
+  with no height at all, while hedges registered at 0.8 m read 0.72: so 1 m is a default. `scripts/planting/measure-hedges.ts` finds each hedge's
+  clipped top in the survey (`planting/hedgeHeight.ts`): 5,295 of 13,801 measured, 1,972 keep the register's height, and 6,534 (under trees, too small
+  or too ragged) are 0.85 m, the measured middle. 18 street photos agree with the order: low ones knee-high, high ones chest-high. Run it after
+  `build-planting.ts`.
 - **Drawing** (`engine/plantingLayer.ts`): 32 m tiles, three levels by distance (18 / 70 / 240 m, phones 8 / 45 / 120), only tiles in view, one
   instanced draw per shape and level: at most 15 draws, 9 to 12 seen. No shadows cast. Off: `?planting=0`.
 - **Cost.** Frame hook in Node over a ride through three parks: 0.06 ms median, 0.3 ms p95, 1.7 ms p99. Most triangles in one view on that ride: about

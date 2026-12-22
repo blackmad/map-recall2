@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { gunzipSync } from 'node:zlib';
 import { PLANT_KINDS, PLANT_SPEC, SPILL_M, decodeArea, plantArea, plantingKey, type Plant, type PlantArea, type PlantKind, type PlantingCell, type PlantingIndex, type Pt } from './plantingData.ts';
+import { hedgeDecimetres, hedgeHeight } from './hedgeHeight.ts';
 import { PLANT_LODS, PLANT_MODELS, modelFor, plantColour, plantMesh } from './plantingModels.ts';
 
 const bed = (kind: PlantKind, ring: Pt[], height = 0): PlantArea => ({ kind, height, rings: [ring], seed: 5, box: [Math.min(...ring.map(p => p[0])), Math.min(...ring.map(p => p[1])), Math.max(...ring.map(p => p[0])), Math.max(...ring.map(p => p[1]))] });
@@ -69,4 +70,16 @@ test('the extract: Vondelpark has its shrubs, and every cell the index names is 
   const key = plantingKey(-2130, -1330), cell = JSON.parse(gunzipSync(readFileSync(`${DIR}/cells/${key}.json.gz`)).toString()) as PlantingCell;
   const areas = cell.areas.map(decodeArea);
   assert.ok(areas.filter(a => a.kind === 'wood' || a.kind === 'shrub' || a.kind === 'tall').length > 20, `${areas.length} beds in ${key}`);
+});
+
+test('a hedge is as high as its clipped top in the survey, whatever hangs over it', () => {
+  const top = Array.from({ length: 20 }, (_, i) => 0.7 + (i % 5) * 0.03), grass = [0.02, 0.05, 0.1, 0.2], tree = [1.4, 2.1, 2.9, 3.8, 5.2, 7.4];
+  const h = hedgeHeight([...tree, ...grass, ...top]);
+  assert.ok(h !== null && Math.abs(h - 0.84) < 0.02, `${h}`);
+  assert.equal(hedgeHeight(top.slice(0, 8)), null, 'too few cells');
+  assert.equal(hedgeHeight(Array.from({ length: 40 }, (_, i) => 0.3 + i * 0.1)), null, 'a slope of crowns has no top');
+  assert.equal(hedgeHeight(Array.from({ length: 40 }, () => 4)), null, 'a crown is no hedge');
+  assert.equal(hedgeDecimetres(0.84, 10), 8);
+  assert.equal(hedgeDecimetres(null, 8), 8, 'a reading of the register stays');
+  assert.equal(hedgeDecimetres(null, 10), 0, 'its default does not');
 });
