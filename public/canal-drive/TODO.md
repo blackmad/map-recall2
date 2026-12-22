@@ -389,6 +389,8 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - **Streets that still run through a solid building: 236 stretches, 126 buildings** (`check:street-passages` counts them). The camera car did not drive these (Radioweg 52.34826,4.94396, Hannie Dankbaarpassage 52.36645,4.86775,
   Esplanade de Meer, Waagdragerhof 52.37582,4.92737), so each needs a look at a photo: a walk-through goes in `passage-overrides.json`, a hall gets its street taken out of the routes.
 - **260 torn-down buildings are held** (`scripts/data/torn-down.json`, fate `held`): the finished new building is in the register but not in our tiles. Add its outline (`scripts/survey-new-pands.ts`), then the old one goes.
+- **Brown notches at the foot of the houses on the Zwanebloemlaan** (52.35511,4.99307, heading 325): the pavement stops 20 to 40 cm short of some fronts and the wall below street level shows. The paving outlines leave
+  20 cm or more along 625 of 1,624 km of paved fronts, but the game closes most of it (the row at 52.3513,4.9987 is whole), so find out first why it does not here.
 - **Homes since 2005 have old windows**: Meer en Vaart draws sash-like windows and no shops in its ground floor; the photo has tall narrow windows and a glass shop storey.
 
 - One-storey schools, clubs and site offices now have a glazed front, but no blank walls: the Westpoort yard cabin (52.38, 4.85, pand 0363100012252846) is mostly closed panels in the photo.

@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Balconies have a railing you can see",
+      "text": "Balcony railings were so thin that from the street only a dotted line was left of them. The bars are sturdier now, they run along the sides too, and they stay whole across a street. That is so at about 50,000 buildings.",
+      "where": [
+        4.99328,
+        52.354973
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-balcony-railing-before.jpg",
+          "alt": "Balconies as bare shelves with a dotted line above them",
+          "caption": "Zwanebloemlaan — Before",
+          "guard": {
+            "target": [
+              0.17,
+              0.69,
+              0.2,
+              0.21
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-balcony-railing-after.jpg",
+          "alt": "The same balconies with black railings on the front and the sides",
+          "caption": "Zwanebloemlaan — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Streets that run through a building are open",
       "text": "Some streets ended against a house front although they really go on through an archway. Where the city's own camera car has driven through, the building is open now, with its upper floors over the street. That is so at 50 buildings.",
       "where": [

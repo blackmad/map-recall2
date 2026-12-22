@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Balcony railings that hold across a street (random ride 8, 2026-12-22)
+
+`ride:random -- --seed 523`, 12 pictures looked at.
+
+- **Balconies were bare shelves with a dashed line over them** (Zwanebloemlaan, 51,664 buildings; `openBalconyStack`, `facadeExtras.ts`). The bars were 2 cm wide, and `thinFade.ts` takes a part away dot by dot
+  between two pixels and one: dots from 14 m on, nothing at 28 m, on a 900 px screen. The bars are 4 cm now, the rail 6 cm, and the sides have bars too (they had a rail over an open edge).
+  The triangles are the same or fewer: the pane behind a balcony no longer draws a 1 cm ledge.
+- **The facade extras have limits of their own** (`THIN_FADE_EXTRAS_*`): whole down to one pixel, gone at half. A bar one to two pixels wide is what the multisampling draws well. Cornices, trim and
+  decals keep the wider ramp, because their stripes were the ones that moved on the Weesperstraat slab.
+- **The balcony door's frame** had two white sides beside the window's own blue or grey frame. They are drawn only where the frame colour is stated.
+- **`thinParts.test.ts`** draws every wall component on a plain wall and fails when one has an upright part that is not whole 20 m away. Three are listed, all 2 cm edges of plates on a wall.
+
 ## Green brick and buildings that are gone (random ride 7, 2026-12-22)
 
 `ride:random -- --seed 419`, 11 pictures looked at.
