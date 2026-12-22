@@ -12654,5 +12654,18 @@
    "triangles": 319,
    "cap": 320
   }
+ },
+ "keizersgracht-281": {
+  "sourceHash": "82305db90bd19db6",
+  "buildVersion": 2,
+  "bytes": 67004,
+  "triangles": 3934,
+  "lod2": {
+   "sourceHash": "82305db90bd19db6",
+   "buildVersion": 6,
+   "bytes": 9440,
+   "triangles": 320,
+   "cap": 320
+  }
  }
 }
