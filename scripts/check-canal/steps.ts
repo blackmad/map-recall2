@@ -187,7 +187,7 @@ export const CORE_CHECKS = [
 export const REST_CHECKS = [
   'check:pano-picker', 'test:lean-faces', 'block-face:shards -- --check', 'test:land-mask', 'test:glb-quality',
   'check:roof-glazing', 'test:building-taxonomy', 'test:glb-openings', 'check:building-projection-scale',
-  'check:pilaster-tone', 'test:markets', 'test:terraces', 'check:tunnels', 'check:flush-verges', 'test:map-guard',
+  'check:pilaster-tone', 'test:markets', 'test:terraces', 'check:tunnels', 'check:flush-verges', 'check:bridge-ramps', 'test:map-guard',
   'test:landmark-residency', 'test:landmark-kits', 'test:landmark-release', 'check:rows', 'check:content-stats',
   'check:buurt-pages', 'check:designs-page', 'check:devlog', 'test:houseboat-kinds', 'check:whats-new-images', 'check:whats-new-ground',
   'test:hud', 'test:street-gables', 'check:stale-installs', 'test:look', 'test:bag-tiles',

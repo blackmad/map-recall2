@@ -145,7 +145,7 @@ export async function lelylaanRegressions(readExtract: Read, check: Check): Prom
  */
 const RINGWEG_NOORD = { id: 'OSM7376770', at: [4.899239, 52.423753] as [number, number], maxMedianM: 2, maxInsideM: 15, pinMinM: 40 };
 const CAP_STEPS: readonly { id: string; at: [number, number]; pinMinM: number }[] = [
-  { id: 'BRU0407', at: [4.878785, 52.35112], pinMinM: 2.5 },
+  { id: 'BRU0407', at: [4.878785, 52.35112], pinMinM: 2 }, // 3.0 m before the approach ramps (surface.ts RAMP_GRADE), just under 2.5 m with them
   { id: 'BRU0415', at: [4.868152, 52.344118], pinMinM: 1.5 },
 ];
 const LELYLAAN_STREETS = { at: [4.842788, 52.356045] as [number, number], ids: ['OSM7382981', 'OSM7382983'], highM: 0.5, maxHigh: 0, pinMin: 40 }; // updated 2026-12-14 after deckLevelHeight end-ease lowered 2 abutment vertices (48 vs 0)
