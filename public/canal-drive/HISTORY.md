@@ -1,5 +1,22 @@
 # Canal Recall — what is built
 
+## Nieuwendammerdijk: 56 dyke houses from their photos (2026-12-22)
+
+Count 18,832 → 18,888. From the black clock gable at the west end to the wide brick house by the church, both sides of the road, in nine models of 5 to 7 houses:
+`nieuwendammerdijk-1939`, `-topgevels`, `-houtrij` (`nieuwendammerdijk-builder.ts`), `-west`, `-midden`, `-zuid` (`-west-builder.ts`), `-oost-1` to `-oost-3`
+(`-oost-builder.ts`). 550 to 1,100 triangles a house.
+
+- **What repeats on the dyke is now one call each:** `clock` (timber clock gable with hollow sides, round or pointed top), `steep` (brick or boarded gable with its
+  roof), `boards` and `laps` (joints that stop at the openings), `casing`, `pediment` (dormer with scrolls, closed or broken pediment), `body` (walls on a cellar).
+- **Heights on a dyke:** the game puts a model on the lowest ground within 3 m of its first building, which here is a garden 1 to 2 m under the road. Heights are read
+  from the road, the model is lifted by the difference (`sunk` with a negative depth) and every house stands on a cellar that runs down to its garden. The road's height
+  comes from the AHN, the game's own from `GroundStore`.
+- **Reading a front:** one photo a front, laid flat with 1 m to spare on both sides. Where the front then measures wider than the BAG says, the wall stands nearer to the
+  camera than thought: scale widths and heights by the same factor about the camera (`scale` in the east builder).
+- **South side:** trees hide the plastered terrace and the villa in summer; December 2018 and 2019 show them.
+- **Guessed:** backs and most side windows; the ground floor of 161686 and part of 103951, under ivy; the middle ground floor window of 158979 and one of 161604, behind hedges.
+- **Left out:** 0363100012155506, a house behind the row that is barely seen.
+
 ## Mary van der Sluisstraat: the four flats of 2015 and 2016 (2026-12-22)
 
 Count 18,828 → 18,832. `sluisstraat-noord` (balconies in a chequer, the steel gallery over the passage) and `sluisstraat-zuid` (patterned glass balconies, deep

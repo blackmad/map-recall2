@@ -12754,5 +12754,122 @@
    "triangles": 497,
    "cap": 500
   }
+ },
+ "nieuwendammerdijk-1939": {
+  "sourceHash": "f5ed4df09f43aa72",
+  "buildVersion": 2,
+  "bytes": 34792,
+  "triangles": 1457,
+  "lod2": {
+   "sourceHash": "f5ed4df09f43aa72",
+   "buildVersion": 6,
+   "bytes": 14416,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "nieuwendammerdijk-topgevels": {
+  "sourceHash": "9f4f96e842a3633c",
+  "buildVersion": 2,
+  "bytes": 35624,
+  "triangles": 1375,
+  "lod2": {
+   "sourceHash": "9f4f96e842a3633c",
+   "buildVersion": 6,
+   "bytes": 14700,
+   "triangles": 499,
+   "cap": 500
+  }
+ },
+ "nieuwendammerdijk-houtrij": {
+  "sourceHash": "87402e110c9721bb",
+  "buildVersion": 2,
+  "bytes": 33592,
+  "triangles": 1229,
+  "lod2": {
+   "sourceHash": "87402e110c9721bb",
+   "buildVersion": 6,
+   "bytes": 15184,
+   "triangles": 499,
+   "cap": 500
+  }
+ },
+ "nieuwendammerdijk-west": {
+  "sourceHash": "9d4d4f325702e412",
+  "buildVersion": 2,
+  "bytes": 43788,
+  "triangles": 2086,
+  "lod2": {
+   "sourceHash": "9d4d4f325702e412",
+   "buildVersion": 6,
+   "bytes": 18648,
+   "triangles": 699,
+   "cap": 700
+  }
+ },
+ "nieuwendammerdijk-midden": {
+  "sourceHash": "51563bec2139c715",
+  "buildVersion": 2,
+  "bytes": 34928,
+  "triangles": 1452,
+  "lod2": {
+   "sourceHash": "51563bec2139c715",
+   "buildVersion": 6,
+   "bytes": 15040,
+   "triangles": 499,
+   "cap": 500
+  }
+ },
+ "nieuwendammerdijk-zuid": {
+  "sourceHash": "26448539ff7970c2",
+  "buildVersion": 2,
+  "bytes": 44552,
+  "triangles": 2135,
+  "lod2": {
+   "sourceHash": "26448539ff7970c2",
+   "buildVersion": 6,
+   "bytes": 16488,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "nieuwendammerdijk-oost-1": {
+  "sourceHash": "8df35092bd6bf88f",
+  "buildVersion": 2,
+  "bytes": 35880,
+  "triangles": 1291,
+  "lod2": {
+   "sourceHash": "8df35092bd6bf88f",
+   "buildVersion": 6,
+   "bytes": 15684,
+   "triangles": 499,
+   "cap": 500
+  }
+ },
+ "nieuwendammerdijk-oost-2": {
+  "sourceHash": "8a89eeb8862ca489",
+  "buildVersion": 2,
+  "bytes": 42276,
+  "triangles": 1647,
+  "lod2": {
+   "sourceHash": "8a89eeb8862ca489",
+   "buildVersion": 6,
+   "bytes": 15740,
+   "triangles": 499,
+   "cap": 500
+  }
+ },
+ "nieuwendammerdijk-oost-3": {
+  "sourceHash": "007895529615e598",
+  "buildVersion": 2,
+  "bytes": 38188,
+  "triangles": 1465,
+  "lod2": {
+   "sourceHash": "007895529615e598",
+   "buildVersion": 6,
+   "bytes": 15532,
+   "triangles": 499,
+   "cap": 500
+  }
  }
 }

@@ -8901,6 +8901,111 @@
       "version": "571e621d1b397ead",
       "dateSource": "asset-update"
     },
+    "nieuwendammerdijk-1939": {
+      "updatedAt": "2026-12-22T20:27:48.098Z",
+      "version": "f5ed4df09f43aa72",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-1939.lod1": {
+      "updatedAt": "2026-12-22T20:29:24.106Z",
+      "version": "0c284d2981846400",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-1939.lod2": {
+      "updatedAt": "2026-12-22T20:43:12.550Z",
+      "version": "8ccf89e582035f64",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-houtrij": {
+      "updatedAt": "2026-12-22T20:34:03.554Z",
+      "version": "87402e110c9721bb",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-houtrij.lod1": {
+      "updatedAt": "2026-12-22T20:43:11.570Z",
+      "version": "ad60e7c8eab958e0",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-houtrij.lod2": {
+      "updatedAt": "2026-12-22T20:43:13.226Z",
+      "version": "cded6d299f502d91",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-midden": {
+      "updatedAt": "2026-12-22T20:40:49.322Z",
+      "version": "51563bec2139c715",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-midden.lod1": {
+      "updatedAt": "2026-12-22T20:43:11.758Z",
+      "version": "47c26fc49a5e5766",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-midden.lod2": {
+      "updatedAt": "2026-12-22T20:43:14.474Z",
+      "version": "f51acaf1e72d0978",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-oost-1": {
+      "updatedAt": "2026-12-22T20:49:22.246Z",
+      "version": "8df35092bd6bf88f",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-oost-2": {
+      "updatedAt": "2026-12-22T20:49:33.106Z",
+      "version": "8a89eeb8862ca489",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-oost-3": {
+      "updatedAt": "2026-12-22T20:52:03.430Z",
+      "version": "007895529615e598",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-topgevels": {
+      "updatedAt": "2026-12-22T20:34:11.770Z",
+      "version": "9f4f96e842a3633c",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-topgevels.lod1": {
+      "updatedAt": "2026-12-22T20:43:11.466Z",
+      "version": "05414e2c91846eb8",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-topgevels.lod2": {
+      "updatedAt": "2026-12-22T20:43:12.850Z",
+      "version": "433626bb247c98d3",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-west": {
+      "updatedAt": "2026-12-22T20:50:27.758Z",
+      "version": "9d4d4f325702e412",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-west.lod1": {
+      "updatedAt": "2026-12-22T20:43:11.666Z",
+      "version": "73a6920b4863c54e",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-west.lod2": {
+      "updatedAt": "2026-12-22T20:43:13.890Z",
+      "version": "692b21ceb37d1f4a",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-zuid": {
+      "updatedAt": "2026-12-22T20:40:57.670Z",
+      "version": "26448539ff7970c2",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-zuid.lod1": {
+      "updatedAt": "2026-12-22T20:43:11.850Z",
+      "version": "b71c682ef4ef636d",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-zuid.lod2": {
+      "updatedAt": "2026-12-22T20:43:15.230Z",
+      "version": "5b44a5a497c21965",
+      "dateSource": "asset-update"
+    },
     "nieuwendammerkerk": {
       "updatedAt": "2026-10-20T10:15:50.166Z",
       "version": "c20af42bf2018526",
@@ -9437,13 +9542,13 @@
       "dateSource": "asset-update"
     },
     "oostenburgergracht-1984.lod1": {
-      "updatedAt": "2026-12-22T20:14:48.062Z",
-      "version": "f08ecbe763ab900d",
+      "updatedAt": "2026-12-22T20:19:35.898Z",
+      "version": "4922f9dab3100bf4",
       "dateSource": "asset-update"
     },
     "oostenburgergracht-1984.lod2": {
-      "updatedAt": "2026-12-22T20:14:49.390Z",
-      "version": "b15caabe8f6b90a5",
+      "updatedAt": "2026-12-22T20:19:36.826Z",
+      "version": "a481d47b6d0665ce",
       "dateSource": "asset-update"
     },
     "oostenburgergracht-1986": {
