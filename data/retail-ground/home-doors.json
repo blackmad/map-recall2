@@ -5,15 +5,15 @@
  "written": 6005,
  "counts": {
   "homes on the shop street": 7660,
-  ".. door by rule": 2819,
-  "doors": 6311,
+  ".. door by rule": 1645,
+  "doors": 5926,
   "no homes on the shop street": 3809,
   ".. block with shared stairs, or front too short": 551,
-  ".. read: no door": 545,
+  ".. read: no door": 924,
+  ".. door read on a photo": 3436,
   ".. custom model": 646,
-  ".. door read on a photo": 2641,
   ".. in a shop span (span-doors.ts)": 165,
   ".. no template front in the game": 293,
-  "read twice, from both neighbours": 60
+  "read twice, from both neighbours": 66
  }
 }

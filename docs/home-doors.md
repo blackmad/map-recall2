@@ -20,7 +20,7 @@ Code: `src/canalRecall/homeDoors.ts` (`?homeDoors=0` off). Data: `scripts/retail
   left of the glass, 57's pair of doors in an arched porch between its two shops.
 - The shop's board or painted front usually runs on over the door. A minority have brick or stone round it.
 - Leaves: about 0.75-1.25 m with the frame; near-black on about half, then wood, white or grey, red, green. A fanlight above most.
-- Then 3,188 shops on 133 streets, 2025 panoramas (2026-12-22): 2,643 show a home door, 545 (17 %) show none. Two touching
+- Then 4,362 shops, 2025 panoramas (2026-12-22): 3,438 show a home door, 924 (21 %) show none. Two touching
   shops mirror each other twice as often as not (156 to 82, first nine streets). The shop's own door is as often beside
   the home's as away from it.
 - SISSY-BOY (Ceintuurbaan 105-109): the shopfront fills all 16.8 m, with home doors in it at 5 % and 39 %.
@@ -28,11 +28,11 @@ Code: `src/canalRecall/homeDoors.ts` (`?homeDoors=0` off). Data: `scripts/retail
 ## The register
 
 7,660 of 11,469 shop buildings have homes with an address on the shop's street. The register says that there is a door
-(83 % of 3,188 read shops), not where. Which end is a coin flip: over the reads, the side the homes' address points lean to
+(79 % of 4,362 read shops), not where. Which end is a coin flip: over the reads, the side the homes' address points lean to
 is right 65 % where they differ from the shop's by a tenth of the front (103 shops), and house numbers, their direction
-and even or odd say nothing (51-52 %). An early count of 8 in 12 was luck; on the 1,365 newest reads with a door the
-rule's door stood within 1.2 m of the real one on 723 (53 %). A front over the full width with no door would be wrong on
-83 %, so without a photo the guessed door stays. A photo read always wins
+and even or odd say nothing (51-52 %). An early count of 8 in 12 was luck; on the 2,157 newest reads with a door the
+rule's door stood within 1.2 m of the real one on 1,144 (53 %). A front over the full width with no door would be wrong on
+79 %, so without a photo the guessed door stays. A photo read always wins
 (`data/retail-ground/home-door-reads.json`), and reading is the only way to the right end.
 
 A read holds `run`, the wall in the photo, and `t` along it. Without it a corner shop's door went on its side street
@@ -63,7 +63,7 @@ Span members keep `spanDoors.ts`; custom models keep their own doors.
 
 `npm run check:home-doors` (in the gate) builds one tile of De Pijp and counts doors the data holds that are missing, covered
 or under 0.7 m wide (`scripts/home-doors/max.json`: may only fall). The whole city: run the census over every tile, then
-`npm run check:home-doors -- --from=a.json,b.json`. On 2026-12-22 the city went from 373 missing of 6,663 to 198 of 6,580, then to 159 of 6,309 (two
+`npm run check:home-doors -- --from=a.json,b.json`. On 2026-12-22 the city went from 373 missing of 6,663 to 198 of 6,580, then to 143 of 5,924 (two
 doors in a front of 4 to 5 m, doors beside red-light windows); none was covered. Hand-made blocks draw their own doors (`retail-bays`) and are not in this count: the covered doors David
 marked on Ceintuurbaan 117 and 137 were theirs.
 
