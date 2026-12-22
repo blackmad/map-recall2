@@ -3581,6 +3581,17 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     glass: {slot: 'glass', why: 'windows'},
   },
   // Tweede Hugo de Grootstraat 58-80: crops w01-205, w02-113 of hugo-de-groot-68-inventory.json
+  'overtoom-2': {
+    brick: {slot: 'brick', measured: '#9a886a', why: 'the yellow brick (recording_2025-07-31_06-59-14_01753, sunlit #b89d6c, in shade #8a6f45)'},
+    gold: {slot: 'stone', measured: '#4a5250', why: 'palette name only: dark green-grey stone piers of the shopfronts (recording_2025-07-31_06-59-14_01753)'},
+    stone: {slot: 'paint', measured: '#eeece5', why: 'palette name only: white joinery and the edge of the eave'},
+    concrete: {slot: 'paint', measured: '#8b9090', why: 'palette name only: grey canopy, sills, balcony slabs and pipes'},
+    copper: {slot: 'paint', measured: '#26282a', why: 'palette name only: black fascia, posts and the dark in the stairs'},
+    green: {slot: 'paint', measured: '#2f3835', why: 'palette name only: iron balcony rails and meander grilles'},
+    blue: {slot: 'paint', measured: '#dd5b35', why: 'palette name only: the orange fascia of Urban E-bikes'},
+    slate: {slot: 'slate', measured: '#6c7074', why: 'grey slate roof (PDOK orthophoto)'},
+    glass: {slot: 'glass', why: 'windows'},
+  },
   'spaarndammerdijk-3': {
     brick: {slot: 'brick', measured: '#665150', why: 'the purple-brown brick of the fins (recording_2024-10-16_06-25-31_01071)'},
     gold: {slot: 'brick', measured: '#8c7466', why: 'the brown brick of the two old houses (recording_2024-09-11_11-32-11_01548)'},

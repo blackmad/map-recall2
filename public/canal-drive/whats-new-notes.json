@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The round corner of the Overtoom",
+      "text": "Where the Overtoom meets the Nassaukade, the yellow brick flats have their square bays, their deep white eave and three long balconies round the corner. Sports World and Urban E-bikes are in the shops below.",
+      "where": [
+        4.8784,
+        52.36388
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-overtoom2-corner-before.jpg",
+          "alt": "A plain brick corner block with small windows",
+          "caption": "The corner — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-overtoom2-corner-after.jpg",
+          "alt": "A round yellow brick corner with three long balconies over a sports shop",
+          "caption": "The corner — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-overtoom2-street-before.jpg",
+          "alt": "A brick block with rows of small windows along the Overtoom",
+          "caption": "Along the Overtoom — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-overtoom2-street-after.jpg",
+          "alt": "Yellow brick flats with square bays under a white eave, shops below",
+          "caption": "Along the Overtoom — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Brick fins over the Albert Heijn on the Spaarndammerdijk",
       "text": "The corner of the Spaarndammerdijk and Spaarndammerstraat has its flats behind tall brick fins, with open galleries and the sky in the top row, over an Albert Heijn between round white walls. The two old brick houses beside it are back too.",
       "where": [

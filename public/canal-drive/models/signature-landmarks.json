@@ -345784,6 +345784,252 @@
         "triangles": 500,
         "cap": 500
       }
+    },
+    "overtoom-2": {
+      "id": "overtoom-2",
+      "name": "Overtoom 2",
+      "modelUrl": "./models/overtoom-2.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012072136"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87831727,
+          52.36390007
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 46,
+        "widthMetres": 35
+      },
+      "surveyed": {
+        "anchor": [
+          4.87831727,
+          52.36390007
+        ],
+        "northOffsetDegrees": -0.403,
+        "source": "Vertex average of the BAG 0363100012072136 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the pavement, 0.6 m NAP (scripts/landmarks/overtoom-2-footprints.json, written by sarphati-plaza-prepare.ts). Roof height from 3DBAG LoD2.2 (CC BY 4.0). Front measured on Gemeente Amsterdam panoramas (CC BY 4.0), listed in scripts/landmarks/overtoom-2-inventory.json. North offset -0.40: RD grid north against true north here."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 20.8,
+      "bagYear": 1940,
+      "materialOverrides": {
+        "brick": "#9a886a",
+        "gold": "#4a5250",
+        "stone": "#eeece5",
+        "concrete": "#8b9090",
+        "copper": "#26282a",
+        "green": "#2f3835",
+        "blue": "#dd5b35",
+        "slate": "#6c7074",
+        "frame": "#eeece5",
+        "glass": "#56666f"
+      },
+      "attribution": {
+        "title": "Overtoom 2 (1940)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012072136",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): yellow brick with square bays, a deep white eave, a round corner with three long balconies over shops; read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.87847248,
+              52.36404015
+            ],
+            [
+              4.87825134,
+              52.36398441
+            ],
+            [
+              4.87820538,
+              52.36397244
+            ],
+            [
+              4.87813653,
+              52.36398544
+            ],
+            [
+              4.87812488,
+              52.36400265
+            ],
+            [
+              4.87811399,
+              52.36401752
+            ],
+            [
+              4.87810773,
+              52.36401584
+            ],
+            [
+              4.87785319,
+              52.36394755
+            ],
+            [
+              4.87786222,
+              52.36393708
+            ],
+            [
+              4.87790958,
+              52.3638821
+            ],
+            [
+              4.87791895,
+              52.36388412
+            ],
+            [
+              4.877955,
+              52.36383889
+            ],
+            [
+              4.87804584,
+              52.36372695
+            ],
+            [
+              4.8780473,
+              52.36372749
+            ],
+            [
+              4.87804791,
+              52.36372687
+            ],
+            [
+              4.87834714,
+              52.36382138
+            ],
+            [
+              4.87834806,
+              52.36382186
+            ],
+            [
+              4.87848993,
+              52.36386816
+            ],
+            [
+              4.87849702,
+              52.36387129
+            ],
+            [
+              4.87850358,
+              52.36387484
+            ],
+            [
+              4.87850952,
+              52.36387876
+            ],
+            [
+              4.8785148,
+              52.36388304
+            ],
+            [
+              4.87851934,
+              52.36388761
+            ],
+            [
+              4.87852313,
+              52.36389244
+            ],
+            [
+              4.87852393,
+              52.36389364
+            ],
+            [
+              4.87852468,
+              52.36389486
+            ],
+            [
+              4.87852538,
+              52.36389609
+            ],
+            [
+              4.87852744,
+              52.36390044
+            ],
+            [
+              4.87852889,
+              52.36390488
+            ],
+            [
+              4.87852974,
+              52.36390939
+            ],
+            [
+              4.87852993,
+              52.36391392
+            ],
+            [
+              4.87852953,
+              52.36391845
+            ],
+            [
+              4.87852849,
+              52.36392293
+            ],
+            [
+              4.87852683,
+              52.36392736
+            ],
+            [
+              4.87852458,
+              52.36393167
+            ],
+            [
+              4.87847248,
+              52.36404015
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -31.575000762939453,
+          -0.30000001192092896,
+          -15.815839767456055
+        ],
+        "max": [
+          15.600497245788574,
+          20.799999237060547,
+          20.121633529663086
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87831727,
+          52.36390007
+        ],
+        "altitudeMetres": -0.30000001192092896,
+        "modelRotationDegrees": 89.59699999999998,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 47.17549800872803,
+        "heightMetres": 21.099999248981476,
+        "depthMetres": 35.93747329711914,
+        "depthCoverage": 1.0267849513462612
+      },
+      "triangles": 15107,
+      "bytes": 203832,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "34086a11f045381c",
+        "buildVersion": 2,
+        "bytes": 73884,
+        "triangles": 3886
+      },
+      "lod2": {
+        "sourceHash": "34086a11f045381c",
+        "buildVersion": 6,
+        "bytes": 13804,
+        "triangles": 499,
+        "cap": 500
+      }
     }
   }
 }

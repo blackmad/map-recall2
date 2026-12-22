@@ -12333,5 +12333,18 @@
    "triangles": 500,
    "cap": 500
   }
+ },
+ "overtoom-2": {
+  "sourceHash": "34086a11f045381c",
+  "buildVersion": 2,
+  "bytes": 73884,
+  "triangles": 3886,
+  "lod2": {
+   "sourceHash": "34086a11f045381c",
+   "buildVersion": 6,
+   "bytes": 13804,
+   "triangles": 499,
+   "cap": 500
+  }
  }
 }

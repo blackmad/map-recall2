@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Overtoom 2: a round corner with three long balconies (2026-12-22)
+
+- **The corner of the Overtoom and the Nassaukade** (BAG 0363100012072136, 1940) drew as a plain block. `overtoom-2-builder.ts` follows the BAG's own arc:
+  four flat walls for the French doors, eight steps for the canopy, the balconies and the eave, so the ledges read round. Square bays in pairs, the
+  meander grilles of the stairs, a grey hipped roof. About 15,000 triangles. Inferred: the courtyard side.
+- **Tenants had changed**: the shop list still had Plantage and a restaurant; the panoramas of July 2025 letter Urban E-bikes and Sports World.
+- Parts before the wall look too big on a flattened photo (5 % at 0.6 m, 9 % at the eave); the sizes are corrected for that.
+
 ## Spaarndammerdijk 3: flats behind brick fins over an Albert Heijn (2026-12-22)
 
 - **The corner block of 2005** (BAG 0363100012095236) drew as one red brick block over dark shopfronts. `spaarndammerdijk-3-builder.ts` stands each of

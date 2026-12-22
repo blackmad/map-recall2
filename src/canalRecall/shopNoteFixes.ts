@@ -70,6 +70,14 @@ export const NOTE_FIXES: readonly NoteFix[] = [
       // the word is stated: a unit without one is taken for the pand's own row (Ekoplaza)
       { template: 'kruidvat', word: '@kruidvat', s: [4.902729, 52.368778, 4.902472, 52.368885] },
     ] },
+  { note: 'big-stores-20261222g', place: 'Overtoom 2', pand: P('012072136'), why: 'Sports World (Perry Sport before) and Urban E-bikes (Plantage Boekhandel before) are lettered on the panoramas of 2025-07-31; Sports World holds the corner and both shop windows on the Nassaukade, where Perry was in 2022',
+    row: { template: 'sportsShop', word: 'SPORTS WORLD', at: [4.87846, 52.363858] },
+    layout: [
+      { template: 'bike', word: 'URBAN E-BIKES', s: [4.878058, 52.363729, 4.878239, 52.363787] },
+      { template: 'sportsShop', word: 'SPORTS WORLD', s: [4.878243, 52.363788, 4.878489, 52.363867] },
+      { template: 'sportsShop', word: 'SPORTS WORLD', s: [4.878495, 52.36387, 4.878531, 52.363912] },
+      { template: 'sportsShop', word: 'SPORTS WORLD', s: [4.878531, 52.363914, 4.878481, 52.364023] },
+    ] },
   { note: 'big-stores-20261222f', place: 'Spaarndammerdijk 3', pand: P('012095236'), why: "Albert Heijn (store 1338) has its own page on the chain's site (22 December 2026) and is lettered on the panoramas of 2024-10-16 and 2025-10-02: the entrance under the flats, the window left of it and the folding doors of the old house beside it",
     row: { template: 'ah', word: '', at: [4.877895, 52.391655] },
     layout: [
