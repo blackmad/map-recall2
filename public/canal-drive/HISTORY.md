@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Street doors for the homes over shops (2026-12-22, pilot)
+
+David on the Wax Bar picture of the half-window fix below: the shop more likely runs to the edge of its bay, or the gap is a
+door to the stairs of the homes above. Photos agree (`docs/home-doors.md`): 23 of 29 readable shops with homes above show
+the homes' door in the front, 22 at an end; about 6,000 of 11,469 shop buildings have such homes in BAG and drew no door.
+
+- `homeDoors.ts` (`?homeDoors=0`): one door per house number of the homes on the shop's street, under the shop's board, glass
+  up to it; the front takes a leftover of 2.4 m or less beside it; a door past the front stands in the wall (Wax Bar's
+  neighbour, number 57). `spanDoors.ts` keeps its 159 houses. The plain part window (`wholeColumnPieces`) is still
+  what stands beside a front whose building has no homes, or a wider leftover.
+- BAG says that there is a door, not at which end: the rule is right on 8 of 12, so reads win
+  (`data/retail-ground/home-door-reads.json`, 24 buildings).
+- The BAG WFS returns unsorted pages, so paging a tile lost 1,100 shop buildings' units; the script splits the box instead.
+
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
 30 random streets beside their panoramas (seed 771). Ground and shop faults went to their lanes; these three were fixed.

@@ -1,0 +1,71 @@
+// The homes' street doors beside and in a shopfront (homeDoors.ts; David 2026-12-22 on Wax Bar, Van Baerlestraat).
+//   node --import tsx --test src/canalRecall/homeDoors.test.ts
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { HOME_DOOR, homeDoorHex, homeDoorsEnabled, layHomeDoors, piecesBeside, planHomeDoors, type AddressUnit } from './homeDoors.js';
+import { retailDoor, retailFrontTris, retailWindowBays, wallDoorTris } from './retailFront.js';
+
+const S = 'Ceintuurbaan', home = (nr: number, t?: number, street = S): AddressUnit => ({ street, nr, use: 'woonfunctie', t }), shop = (nr: number, t?: number): AddressUnit => ({ street: S, nr, use: 'winkelfunctie', t });
+
+test('flag: on by default, URL beats env', () => {
+  assert.equal(homeDoorsEnabled(null, null), true);
+  assert.equal(homeDoorsEnabled('?homeDoors=0', '1'), false);
+  assert.equal(homeDoorsEnabled(null, '0'), false);
+});
+
+test('one door per house number of the homes on the shop street, none without homes or for a block', () => {
+  assert.deepEqual(planHomeDoors([shop(1, 0.5)], S, 6, 0.5), []);
+  assert.deepEqual(planHomeDoors([shop(1, 0.5), home(8, 0.5, 'Zijstraat')], S, 6, 0.5), []);
+  assert.equal(planHomeDoors([shop(1, 0.5), home(1, 0.5), home(1, 0.5), home(1, 0.5)], S, 6, 0.5).length, 1);
+  // SISSY-BOY, Ceintuurbaan 105-107-109, 16.8 m.
+  const three = planHomeDoors([home(105, 0.2), home(107, 0.5), home(109, 0.8)], S, 16.8, 0.6);
+  assert.equal(three.length, 3);
+  assert.ok(three[0].t < 1 / 3 && three[1].t > 1 / 3 && three[1].t < 2 / 3 && three[2].t > 2 / 3);
+  assert.deepEqual(planHomeDoors(Array.from({ length: 28 }, (_, i) => home(i)), S, 80, 0.5), []);
+  assert.deepEqual(planHomeDoors([shop(1), home(1)], S, 2.6, 0.5), [], 'too short to keep its glass');
+});
+
+test('the door goes to the end the homes\' own address points lean to, else away from the shop\'s point', () => {
+  assert.ok(planHomeDoors([shop(177, 0.75), home(177, 0.3)], S, 9.2, 0.5)[0].t < 0.2, '4 Cats, Waterlooplein');
+  assert.ok(planHomeDoors([shop(227, 0.48), home(229, 0.72)], S, 7.7, 0.78)[0].t > 0.8, 'De Nieuwe Boekhandel');
+  assert.ok(planHomeDoors([shop(1, 0.3), home(1, 0.3)], S, 6, 0.3)[0].t > 0.7);
+});
+
+test('a front takes the narrow leftover beside it and keeps a wide one', () => {
+  const near = layHomeDoors(8, 0.3, 6.2, [{ along: 7.3 }], { fill: true });
+  assert.equal(near.s1, 8 - HOME_DOOR.endM);
+  assert.equal(near.bays.length, 1);
+  assert.ok(near.bays[0].a1 <= near.s1 - HOME_DOOR.postM + 1e-9);
+  const far = layHomeDoors(12, 0.3, 6.2, [{ along: 1 }], { fill: true });
+  assert.equal(far.s1, 6.2);
+  assert.deepEqual(layHomeDoors(8, 0.3, 6.2, [], { fill: true }), { s0: 0.3, s1: 6.2, bays: [], wall: [] }, 'no homes: the front as it was');
+});
+
+test('Wax Bar: number 55\'s door in the front, 57\'s pair in the wall beside it', () => {
+  const r = layHomeDoors(12.08, 0.3, 6.3, [{ along: 1.2 }, { along: 7.7, leaves: 2 }], { fill: true });
+  assert.equal(r.bays.length, 1); assert.equal(r.wall.length, 1);
+  assert.equal(r.wall[0].leaves, 2);
+  assert.ok(r.wall[0].a0 > r.s1);
+});
+
+test('no door on the corner a front turns, no two doors on each other, glass kept', () => {
+  assert.ok(layHomeDoors(8, 0, 7.7, [{ along: 0.8 }], { corner: 'start' }).bays[0].a0 > 6);
+  assert.equal(layHomeDoors(8, 0.3, 7.7, [{ along: 2 }, { along: 2.4 }]).bays.length, 1);
+  assert.equal(layHomeDoors(3, 0.3, 2.7, [{ along: 1.5 }]).bays.length, 0);
+});
+
+test('the front draws glass and its own door clear of the homes\' doors, the board over them', () => {
+  const s0 = 0.3, s1 = 7.7, homeDoors = layHomeDoors(8, s0, s1, [{ along: 0.9 }, { along: 7 }]).bays, input = { template: 'boutique' as const, seed: 'x', word: 'WAX BAR', homeDoors };
+  assert.equal(homeDoors.length, 2);
+  const door = retailDoor(input, s0, s1)!;
+  for (const h of homeDoors) {
+    assert.ok(door.a1 <= h.a0 || door.a0 >= h.a1);
+    for (const [a, b] of retailWindowBays(input, s0, s1)) assert.ok(b <= h.a0 + 1e-6 || a >= h.a1 - 1e-6);
+  }
+  assert.equal(piecesBeside(s0, s1, homeDoors).length, 3);
+  const e = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1 }, tris = retailFrontTris(input, e, s0, s1, 0, 3.6), plain = retailFrontTris({ ...input, homeDoors: undefined }, e, s0, s1, 0, 3.6);
+  assert.ok(tris.every(t => t.p.every(p => p.every(Number.isFinite))));
+  assert.deepEqual(plain, retailFrontTris({ template: 'boutique', seed: 'x', word: 'WAX BAR' }, e, s0, s1, 0, 3.6), 'no doors: byte-identical');
+  assert.ok(wallDoorTris([{ a0: 1, a1: 2.6, leaves: 2 }], e, 0, 3.6, 'x').length > 20);
+  assert.equal(homeDoorHex('a', '#123456'), homeDoorHex('a', '#123456'));
+});
