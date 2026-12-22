@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The rest of De Clercqstraat gets today's shops",
+      "text": "Seventeen more shops on De Clercqstraat show who is there now. Kelly Phan Nails replaces a to-let sign, Schoonenberg replaces Makker, and Maurice Bikes, a shoe repairer, Mensplace barbers, Picture It and the Sterk night shop get their names. Closed shops at nos. 17 and 72 are drawn empty.",
+      "where": [
+        4.86985,
+        52.37083
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-clercq-rest-before.jpg",
+          "alt": "De Clercqstraat 48 to 54 with MAKKER and a TE HUUR sign",
+          "caption": "De Clercqstraat 48–54 — Before",
+          "guard": {
+            "target": [
+              0,
+              0.25,
+              0.7,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-clercq-rest-after.jpg",
+          "alt": "The same shops as Schoonenberg and Kelly Phan Nails",
+          "caption": "De Clercqstraat 48–54 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "No casino on Reguliersbreestraat",
       "text": "Reguliersbreestraat 11 drew a black Flash Casino front. Its last listing is from April 2024, and the June 2025 street photo shows a plain wooden shopfront with no sign. It now shows an empty shop.",
       "where": [
