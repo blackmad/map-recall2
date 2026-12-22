@@ -26,6 +26,10 @@ export const LARGE_RETAIL = {
   minDepthM: 1,
   /** A window narrower than this stays glass (a live unit needs 1.2 m; the runtime clips 0.3 m off each end). */
   minWidthM: 1.2,
+  /** A unit stretched further than this along the outline is not trusted (Bos en Lommerplein 73-175: one pharmacy
+   *  unit ran 113 m along an office ground; the street photo shows office windows). The row's point stands in when
+   *  no unit is left. */
+  maxUnitM: 40,
 } as const;
 
 /** A pand's entries in the shop extract, as published: its row and its units. */
@@ -41,7 +45,8 @@ export function toLocal(toRd: (ll: [number, number]) => {x: number; y: number}, 
 
 /** The extract's units and row of one pand, in the local frame. */
 export function localShops(row: unknown, units: unknown, local: (ll: [number, number]) => [number, number]): LocalShops {
-  const u = Array.isArray(units) ? units.filter((x): x is unknown[] => Array.isArray(x) && x.length >= 5).map(x => [local([+x[1]!, +x[2]!]), local([+x[3]!, +x[4]!])] as [[number, number], [number, number]]) : [];
+  const u = (Array.isArray(units) ? units.filter((x): x is unknown[] => Array.isArray(x) && x.length >= 5).map(x => [local([+x[1]!, +x[2]!]), local([+x[3]!, +x[4]!])] as [[number, number], [number, number]]) : [])
+    .filter(([a, b]) => Math.hypot(b[0] - a[0], b[1] - a[1]) <= LARGE_RETAIL.maxUnitM);
   const p = Array.isArray(row) && row.length >= 3 && Number.isFinite(+row[1]) && Number.isFinite(+row[2]) ? [local([+row[1], +row[2]])] : [];
   return {units: u, points: u.length ? [] : p};
 }
