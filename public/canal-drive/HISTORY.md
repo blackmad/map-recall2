@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Bakery Cafe Mensink's front is dark again (2026-12-22)
+
+- Kinkerstraat 63 / Bilderdijkstraat 169 (pand 133467, kinkerstraat-49-63 builder): the hand-built model gave the corner
+  a dusty-rose pui on both streets; the panoramas of 2025-06-30 show a black front with wooden windows, black awnings
+  and a BAKERY CAFE MENSINK fascia wrapping the corner. The pui bands are now a new kit colour `paintBlack` #232527
+  (the builder's `dark` counts as glazing in the openings gate, and slate read blue-grey), the GLB rebuilt and the three
+  bays repainted in retail-bays.json; world-v1 recompiled. The awnings, the fascia and the two-model overlap stay in TODO.
 ## One row, one level: canopies stop stepping with the pavement (2026-12-22)
 
 David on the What's New pictures of Jan Evertsenstraat 7-41 and 43-57: "why aren't these awnings continuous/level".
