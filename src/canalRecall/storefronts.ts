@@ -7,7 +7,8 @@
 // turns a spec into a `Front` (storefront mode: ground floor only, the building keeps its own
 // height and colour), drawn by the same landmark-kit mesh as the hand-made fronts.
 
-import { arch, stripedAwning, type Front, type FrontBox, type FrontExtrusion, type FrontFace } from './landmarkFronts.js';
+import { arch, stripedAwning, type Front, type FrontBox, type FrontExtrusion, type FrontFace, type FrontFreeTri } from './landmarkFronts.js';
+import { storefrontPlanter, storefrontPlantersOn } from './storefrontPlanter.js';
 import { textRects } from './pixelFont.js';
 import { boxMinusHoles, type SpecGlassRect } from './specRooms.js';
 
@@ -383,12 +384,17 @@ export function compileStorefront(_slug: string, spec: StorefrontSpec, wall: Sto
     boxes.push({ x0: x - 0.03, x1: x + 0.03, z0: 0, z1: 0.72, out0: 1.55, out1: 1.61, hex: INK }, { x0: x - 0.3, x1: x + 0.3, z0: 0.72, z1: 0.76, out0: 1.28, out1: 1.88, hex: aHex });
     for (const dx of [-0.5, 0.5]) boxes.push({ x0: x + dx - 0.16, x1: x + dx + 0.16, z0: 0.4, z1: 0.45, out0: 1.42, out1: 1.74, hex: CHAIR }, { x0: x + dx - 0.14, x1: x + dx - 0.1, z0: 0, z1: 0.4, out0: 1.5, out1: 1.66, hex: CHAIR }, { x0: x + dx + 0.1, x1: x + dx + 0.14, z0: 0, z1: 0.4, out0: 1.5, out1: 1.66, hex: CHAIR }, { x0: x + dx - 0.16, x1: x + dx + 0.16, z0: 0.45, z1: 0.8, out0: 1.7, out1: 1.74, hex: CHAIR });
   }
-  if (spec.plants) for (let x = x0 + 0.3; x < x1 - 0.6; x += 2.2) boxes.push({ x0: x, x1: x + 0.5, z0: 0, z1: 0.5, out0: 0.25, out1: 0.75, hex: '#4a3b30' }, { x0: x - 0.05, x1: x + 0.55, z0: 0.5, z1: 1.05, out0: 0.2, out1: 0.8, hex: '#3f7a3a' });
+  const planters: FrontFreeTri[] = [];
+  // Planters: a grey planter with a small tree (storefrontPlanter.ts), or the old box and cube with `?storefrontPlanters=0`.
+  if (spec.plants && storefrontPlantersOn()) for (let x = x0 + 0.3, i = 0; x < x1 - 0.6; x += 2.2, i++) {
+    for (const t of storefrontPlanter(`${_slug}:${i}`)) planters.push({ p: t.p.map(([px, py, pz]) => [x + 0.25 + px, pz, 0.5 + py] as [number, number, number]), n: [t.n[0], t.n[2], t.n[1]], hex: t.hex });
+  }
+  else if (spec.plants) for (let x = x0 + 0.3; x < x1 - 0.6; x += 2.2) boxes.push({ x0: x, x1: x + 0.5, z0: 0, z1: 0.5, out0: 0.25, out1: 0.75, hex: '#4a3b30' }, { x0: x - 0.05, x1: x + 0.55, z0: 0.5, z1: 1.05, out0: 0.2, out1: 0.8, hex: '#3f7a3a' });
   // Drop parts squeezed to nothing (a fanlight over a door in a low storefront).
   // `opts.rooms`: the shop's wall slab (the first box) has a hole at each open pane, so the room shows through it.
   if (roomGlass.length) boxes.splice(0, 1, ...boxMinusHoles(x0, x1, 0, h, roomGlass).map(([a, b, c, d]) => ({ ...boxes[0], x0: a, x1: b, z0: c, z1: d })));
   const kept = boxes.filter(b => b.z1 - b.z0 > 0.02 && b.x1 - b.x0 > 0.02);
-  const base = { name: spec.name, roofline: 'unmeasured' as const, ids: [wall.pand], start: wall.start, end: wall.end, depthM: 0.05 + (wall.outM ?? 0), extrusions, faces };
+  const base = { name: spec.name, roofline: 'unmeasured' as const, ids: [wall.pand], start: wall.start, end: wall.end, depthM: 0.05 + (wall.outM ?? 0), extrusions, faces, ...(planters.length ? { tris: planters } : {}) };
   if (spec.facade) {
     // A whole facade: the silhouette slab in the facade colour, cladding ribs, window grids, then the shop row (if any) on it.
     const f = spec.facade, outline = f.outline.map(([x, z]) => [Math.min(L, Math.max(0, x + sh)), z] as [number, number]);

@@ -14,6 +14,7 @@
 import { modelBaseOf } from '../ownGround/modelBases.ts';
 import { chunkFrontsOn } from '../ownGround/chunkBases.ts';
 import { frontBase } from '../ownGround/placement.ts';
+import { levelRing } from '../ownGround/rowLevels.ts';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { CameraFrame } from '../ownMap/mapCamera.ts';
@@ -139,7 +140,7 @@ export async function renderNodeFrame(view: NodeView, opts: NodeFrameOptions): P
   N.riderGroundM = Number.isFinite(riderGround) ? Math.round(riderGround * 100) / 100 : 0;
   if (Number.isFinite(riderGround)) eye[2] += riderGround;
   const baseOf = (ring: [number, number][]): number | null => {
-    const local = ring.map(p => toLocal(p[0], p[1]));
+    const local = levelRing(ring.map(p => toLocal(p[0], p[1])));
     if (!ground.store.reliefCovered(local[0][0], local[0][1])) return null;
     if (!local.every(p => ground.store.hasRelief(p[0], p[1]))) return null;
     return frontBase(local, height).base;
@@ -392,7 +393,7 @@ export async function renderNodeFrame(view: NodeView, opts: NodeFrameOptions): P
           if (!ground.store.reliefCovered(lx, ly)) return 0;
           return ground.store.hasRelief(lx, ly) ? height(lx, ly) : undefined;
         }, chunkFrontsOn() ? { feet: chunk.feet, base: pand => {
-          const ring = (spec as { chunkPands?: { footprint?: [number, number][][] }[] }).chunkPands?.[pand]?.footprint?.[0]?.map(p => toLocal(p[0], p[1]));
+          const own = (spec as { chunkPands?: { footprint?: [number, number][][] }[] }).chunkPands?.[pand]?.footprint?.[0]?.map(p => toLocal(p[0], p[1])), ring = own && levelRing(own);
           if (!ring || !ground.store.reliefCovered(ring[0][0], ring[0][1])) return null;
           return ring.every(p => ground.store.hasRelief(p[0], p[1])) ? frontBase(ring, height).base : undefined;
         } } : undefined);

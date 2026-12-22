@@ -23,3 +23,22 @@ test('unchanged: no neighbour cut, a cut on a row line, a non-neighbour cut, no 
   assert.equal(wholeCellPieces(q, p, undefined, 10, [7.7]), p);
   assert.equal(wholeCellPieces({ ...q, kind: 'shell-wall' }, p, 1, 10, [7.7]), p);
 });
+
+test('wholeColumnPieces: a cell a shopfront ends in part-way through its window is drawn plain (Wax Bar, note 615d5496)', async () => {
+  const { wholeColumnPieces } = await import('./partyWallStoreys.ts');
+  // A 12 m edge of 4 m cells; the front ends at 6.8 m, 0.7 of the way into cell 1.
+  const piece = { kind: 'door', layer: 3, z0: 0, z1: 3.8, v0: 0, v1: 1, u0: 6.8 / 4, u1: 2, along0: 6.8 / 12, along1: 8 / 12 };
+  const out = wholeColumnPieces([piece], 9, 12, [6.8]);
+  assert.equal(out.length, 1);
+  assert.equal(out[0].kind, 'upper-wall');
+  assert.equal(out[0].layer, 9);
+  // Ending in the pier (0.1 in) or with no front end, the piece comes back as it was.
+  const pier = { ...piece, u0: 1.9, along0: 7.6 / 12 };
+  assert.deepEqual(wholeColumnPieces([pier], 9, 12, [7.6]), [pier]);
+  assert.deepEqual(wholeColumnPieces([piece], 9, 12, [3]), [piece]);
+  // A longer piece keeps its whole cells: the part cell turns plain, the rest from u = 2 keeps its windows.
+  const long = { ...piece, kind: 'ground', u1: 3, along1: 1 };
+  const split = wholeColumnPieces([long], 9, 12, [6.8]);
+  assert.deepEqual(split.map(p => [p.kind, +(p.along0 * 12).toFixed(2), +(p.along1 * 12).toFixed(2)]), [['upper-wall', 6.8, 8], ['ground', 8, 12]]);
+  assert.equal(split[1].u0, 2);
+});
