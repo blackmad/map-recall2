@@ -2810,7 +2810,23 @@
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modifications": "Original texture-free low-poly reconstruction; no imported meshes or textures. Individual footprints preserve public Artisplein and neighboring Groote Museum."
     },
-    "bagYear": 1838
+    "bagYear": 1838,
+    "materialOverrides": {
+      "brick": "#998d7f",
+      "red": "#897868",
+      "stone": "#ddd4bf",
+      "ochre": "#d0bf94",
+      "pink": "#e6e3d8",
+      "concrete": "#c3c0b4",
+      "greyBrick": "#94968f",
+      "frame": "#6f5040",
+      "dark": "#33383b",
+      "copper": "#505c64",
+      "bronze": "#7b7973",
+      "green": "#c2bca3",
+      "slate": "#575d64",
+      "glass": "#5f7f8f"
+    }
   },
   {
     "id": "artis-entrance",

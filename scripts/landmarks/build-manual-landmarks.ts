@@ -475,6 +475,7 @@ import {buildParadiso} from './paradiso-builder';
 import {buildAllardPierson} from './allard-pierson-builder';
 import {buildMelkweg} from './melkweg-builder';
 import {buildHuizeLydia} from './huize-lydia-builder';
+import {buildMicropiaLedenlokalen} from './micropia-ledenlokalen-builder';
 import {buildStadsschouwburg} from './stadsschouwburg-builder';
 import {buildHugoDeVriesLaboratorium} from './hugo-de-vries-laboratorium-builder';
 import {buildRaadhuisNieuwerAmstel} from './raadhuis-nieuwer-amstel-builder';
@@ -1369,7 +1370,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(['ot301','cavia','orgelpark'].includes(id))buildCommunityMusicLandmark(id,w,d,helpers);
     else if(id==='de-dokwerker')buildDokwerker(w,d,helpers);
     else if(id==='homomonument')buildMemorialLandmark(id,w,d,helpers);
-    else if(id==='micropia-ledenlokalen'||id==='artis-entrance')buildArtisEntryLandmark(id,w,d,helpers);
+    else if(id==='artis-entrance')buildArtisEntryLandmark(id,w,d,helpers);
     else if(id==='hortus-greenhouses')buildHortusLandmark(id,w,d,helpers);
     else if(id==='arcam')buildArcam(w,d,helpers);
     else if(id==='agnietenkapel')buildAgnietenkapel(w,d,helpers);
@@ -1714,6 +1715,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='allard-pierson')buildAllardPierson(helpers);
     else if(id==='melkweg')buildMelkweg(helpers);
     else if(id==='huize-lydia')buildHuizeLydia(helpers);
+    else if(id==='micropia-ledenlokalen')buildMicropiaLedenlokalen(helpers);
     else if(id==='stadsschouwburg')buildStadsschouwburg(helpers);
     else if(id==='hugo-de-vries-laboratorium')buildHugoDeVriesLaboratorium(helpers);
     else if(id==='raadhuis-nieuwer-amstel')buildRaadhuisNieuwerAmstel(w,d,helpers);
