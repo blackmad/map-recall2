@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The Beurs van Berlage's low café wing is back",
+      "text": "On the Oudebrugsteeg a tall brick wall with made-up windows stood in front of the old exchange. It is gone. You now see the low café wing with its wide windows and arched door, and the tower on the corner. Krasnapolsky, the Compagnietheater and the Mövenpick hotel got their real side windows too.",
+      "where": [
+        4.89705,
+        52.375535
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-beurs-oudebrugsteeg-before.jpg",
+          "alt": "Two rows of equal windows in a tall brick wall",
+          "caption": "Oudebrugsteeg — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-beurs-oudebrugsteeg-after.jpg",
+          "alt": "Wide windows in stone frames and an arched door in a low brick wing",
+          "caption": "Oudebrugsteeg — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The Rabozaal's missing front",
       "text": "The dark concert hall behind the Stadsschouwburg was missing its front part, the wide block with a row of windows that stands over the corner of the Melkweg. It is there now, with the lower wing beside it.",
       "where": [
