@@ -55,7 +55,7 @@ import { BAKED_SHADE_GLSL } from '../rendererShared/lightRig.ts';
 import { sceneLookFrom, sceneSlotHex, type SceneLook } from './sunny.ts';
 import { ruledSlotSource } from './wallRule.ts';
 import { brickLiftV2Tint } from './brickLift.ts';
-import { fitStockBrick, readStockBrick } from './wallFit.ts';
+import { capModelBrick, fitStockBrick, readStockBrick } from './wallFit.ts';
 import type { ReadBrick } from './stockBrickRead.ts';
 import { photoMatchedWallTint, type WallExposure } from './chunkWallExposure.ts';
 import { accentGlsl, packMask } from './maskPacking.ts';
@@ -286,8 +286,11 @@ const isRedRoof = (h: number, s: number) => (h < 45 || h > 340) && s >= 0.2;
  * never calls this.
  */
 export function cityLookTint(slot: MaterialSlot, hex: string, source?: TintSource | null, look: SceneLook = sceneLookFrom(), white?: string | null, brickLift = false, modelWall = false): string {
-  // A model's unmeasured brick under `?modelWallFloor=1` (look/modelWallFloor.ts): no lighter than the generic path draws the same hex.
-  if (modelWall && (slot === 'brick' || slot === 'accent') && !isMeasuredTint(slot, source) && modelWallFloorOn()) return modelWallTint(cityLookTint(slot, hex, source, look, white, brickLift), hex);
+  // A model's unmeasured brick is never drawn stronger than a photographed one (look/wallFit.ts capModelBrick).
+  if (modelWall && (slot === 'brick' || slot === 'accent') && !isMeasuredTint(slot, source)) {
+    const drawn = cityLookTint(slot, hex, source, look, white, brickLift);
+    return capModelBrick(modelWallFloorOn() ? modelWallTint(drawn, hex) : drawn, hex);
+  }
   // Sunny look: a measured wall is first brought from its crop's white point to a sunlit white (look/sunny.ts);
   // painted stone and glass keep their own rules.
   if (isMeasuredTint(slot, source)) return cityTint(slot, sceneSlotHex(slot, hex, source, look, white), source);

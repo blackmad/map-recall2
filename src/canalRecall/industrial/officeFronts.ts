@@ -28,10 +28,10 @@ export const WALLS = {
   B: { hex: '#7b6050', brick: true, what: 'brown brick' },
   D: { hex: '#574b46', brick: true, what: 'dark or purple-brown brick' },
   K: { hex: '#94714f', brick: false, what: 'wood or brown panel' },
-  U: { hex: '#4d78a3', brick: false, what: 'blue panel' },
+  U: { hex: '#5b95cc', brick: false, what: 'blue panel' },
   N: { hex: '#6f8f7e', brick: false, what: 'green panel' },
-  R: { hex: '#a4493d', brick: false, what: 'red panel' },
-  Q: { hex: '#d8a648', brick: false, what: 'yellow or orange panel' },
+  R: { hex: '#b4584c', brick: false, what: 'red panel' },
+  Q: { hex: '#d8bd6a', brick: false, what: 'yellow or orange panel' },
 } as const;
 export type WallCode = keyof typeof WALLS;
 /** p: separate windows in the wall; r: window bands from end to end; c: glass from floor to floor; b: hardly any. */

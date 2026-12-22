@@ -677,6 +677,63 @@ const GULDEN_NIGELLE: Readonly<Record<string, SlotTag>> = {
 };
 
 export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string, SlotTag>>>> = {
+  // Read by eye off each model's street photo, 2026-12-22 (building triage, 'wrong colour'): walls drawn in a palette's
+  // stock paint or in a guessed orange-red. Het Veem's whole front was the palette's gold paint (note 707193ab).
+  'het-veem': {
+    gold: {slot: 'brick', measured: '#a3906c', why: 'palette name only: the buff brick of the walls, towers and gables (2025 street side, 2020 canal side), not gold'},
+    brick: {slot: 'brick', measured: '#6b574c', why: 'the brown brick bands and plinth'},
+    red: {slot: 'door', measured: '#6e3531', why: 'palette name only: the oxblood loading doors'},
+  },
+  ketelhuis: {
+    gold: {slot: 'stone', measured: '#c9b594', why: 'palette name only: the pale arches, bands and window frames, not gold'},
+  },
+  'tobacco-theater': {
+    gold: {slot: 'stone', measured: '#c9c3b4', why: 'palette name only: the pale stone pilasters beside the door, not gold'},
+    red: {slot: 'door', measured: '#6b3a2a', why: 'the varnished wooden doors'},
+  },
+  occii: {
+    gold: {slot: 'paint', measured: '#8a5c3a', why: 'palette name only: the varnished timber of the gable, not gold'},
+    red: {slot: 'paint', measured: '#83503a', why: 'palette name only: the red-brown boarded doors and gable field, not brick'},
+  },
+  'centrale-markthal': {
+    ochre: {slot: 'brick', measured: '#6e5349', why: 'palette name only: the dark red-brown brick of the hall, not ochre'},
+  },
+  'hollandsche-manege': {
+    brick: {slot: 'brick', measured: '#7c6657', why: 'the grey-brown brick of the gable'},
+  },
+  'theo-thijssen-museum': {
+    brick: {slot: 'brick', measured: '#7f6a5c', why: 'the grey-brown brick'},
+  },
+  vondelkerk: {
+    brick: {slot: 'brick', measured: '#80685a', why: 'the brown-grey brick'},
+    greyBrick: {slot: 'brick', measured: '#65524a', why: 'the darker brick bands'},
+  },
+  muiderkerk: {
+    red: {slot: 'brick', measured: '#84695c', why: 'palette name only: the brown-grey brick of the tower'},
+  },
+  'ronde-lutherse-kerk': {
+    brick: {slot: 'brick', measured: '#866656', why: 'the brown brick of the round church'},
+  },
+  'ndsm-warehouse-complex': {
+    greyBrick: {slot: 'brick', measured: '#7d5b50', why: 'palette name only: the red-brown brick of the hall'},
+    blue: {slot: 'paint', measured: '#4f93c4', why: 'the light blue doors and panels'},
+  },
+  'beest-het-lab': {
+    greyBrick: {slot: 'brick', measured: '#7c5d50', why: 'palette name only: the red-brown brick ground storey'},
+  },
+  'reinwardt-academie': {
+    brick: {slot: 'brick', measured: '#7f6356', why: 'the brown brick of the school'},
+    greyBrick: {slot: 'brick', measured: '#7a675c', why: 'the grey-brown side wall'},
+  },
+  oudemanhuispoort: {
+    brick: {slot: 'brick', measured: '#7c665b', why: 'the grey-brown brick of the corner house'},
+    greyBrick: {slot: 'brick', measured: '#75615a', why: 'the grey-brown brick of the corner house'},
+  },
+  'zaal-100': {
+    brick: {slot: 'brick', measured: '#b0917a', why: 'the light brick of the school front'},
+    red: {slot: 'brick', measured: '#a98870', why: 'palette name only: the light brick piers and arches'},
+    ochre: {slot: 'brick', measured: '#cdb06a', why: 'the yellow glazed brick bands'},
+  },
 
   // RAI rework (feedback 2a71d5b3 / 089363e3, 2026-12-18): the hall roofs were `greyBrick` and drew the city's brick texture
   // over 300 m of flat roof (the "speckled brick wing"); they are `slate` now, tagged bitumen. Panoramas around the complex

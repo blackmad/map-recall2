@@ -77,3 +77,25 @@ export function readStockBrick(hex: string, read: { brick: string; accent: strin
 export function fitStockBrick(hex: string, on = wallFitOn()): string {
   return on && STOCK_BRICKS.has(hex.toLowerCase()) ? fitWallHex(hex, true) : hex;
 }
+
+/** Past this it is no brick at all but a painted or enamelled red (Klimhal, Volkshotel): those keep their colour. */
+const PAINT_FROM_C = 48;
+/** The strongest chroma a fitted red brick wall is drawn with, after the city tint has lifted it. */
+export const DRAWN_BRICK_CAP = 27;
+const chromaHue = (hex: string) => {
+  const n = parseInt(hex.slice(1), 16), [L, a, b] = rgbToLab([(n >> 16) & 255, (n >> 8) & 255, n & 255]);
+  return { L, a, b, C: Math.hypot(a, b), h: Math.atan2(b, a) * 180 / Math.PI };
+};
+/**
+ * The drawn colour of a brick the author of a hand-made model stated without measuring it, no stronger than the reddest wall
+ * the city draws from photographs. 253 of the 1,219 models with a brick stated one past that on 2026-12-22, up to twice as
+ * strong, and the lift of dark bricks (cityLook.ts) made them stronger still: Bilderdijkstraat's brown rows drew orange.
+ * Lightness and hue stay as stated.
+ */
+export function capModelBrick(drawn: string, stated: string, on = wallFitOn()): string {
+  if (!on || !/^#[0-9a-f]{6}$/i.test(stated) || !/^#[0-9a-f]{6}$/i.test(drawn)) return drawn;
+  const s = chromaHue(stated), d = chromaHue(drawn);
+  if (d.C <= DRAWN_BRICK_CAP || s.C > PAINT_FROM_C || s.h < BRICK_HUES[0] || s.h > BRICK_HUES[1]) return drawn;
+  const k = DRAWN_BRICK_CAP / d.C;
+  return '#' + labToRgb([d.L, d.a * k, d.b * k]).map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+}

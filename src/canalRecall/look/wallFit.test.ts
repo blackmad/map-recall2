@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { bayLookFor } from '../bayLook.ts';
 import { brickToneHex } from './c19Windows.ts';
-import { FIT_TONE, WALL_FIT_CAP, fitStockBrick, fitWallHex, readStockBrick, wallFitOn } from './wallFit.ts';
+import { FIT_TONE, WALL_FIT_CAP, DRAWN_BRICK_CAP, capModelBrick, fitStockBrick, fitWallHex, readStockBrick, wallFitOn } from './wallFit.ts';
 import { STOCK_BRICK_MODELS, STOCK_BRICK_TONES, readBrickOf } from './stockBrickRead.ts';
+import { rgbToLab } from './brickTone.ts';
+import { cityLookTint } from './cityLook.ts';
 import fs from 'node:fs';
 import { labOf, wallFamilyFor } from './wallFamilies.ts';
 import TABLE from './wall-families.json' with { type: 'json' };
@@ -62,4 +64,13 @@ test('a model that states no brick draws the one read off its photo; a stated br
   assert.equal(readBrickOf('het-schip'), null, 'Het Schip is red brick: it keeps the fitted stock brick');
   assert.equal(readStockBrick('#9a5240', null), '#9a5240');
   for (const id of STOCK_BRICK_MODELS) assert.ok(fs.existsSync(`public/canal-drive/models/${id}.glb`), id);
+});
+
+test('a stated model brick is drawn no stronger than a photographed one; quiet bricks and red paint keep their colour', () => {
+  const chroma = (hex: string) => { const [, a, b] = rgbToLab([1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16))); return Math.hypot(a, b); };
+  assert.ok(chroma(capModelBrick('#8c4c39', '#6b3a2c', true)) <= DRAWN_BRICK_CAP + 0.5);
+  assert.ok(chroma(cityLookTint('brick', '#6b3a2c', undefined, undefined, undefined, false, true)) <= DRAWN_BRICK_CAP + 0.5);
+  assert.equal(capModelBrick('#947360', '#7b6050', true), '#947360');
+  assert.equal(capModelBrick('#b4423c', '#a8261f', true), '#b4423c');
+  assert.equal(capModelBrick('#8c4c39', '#6b3a2c', false), '#8c4c39');
 });
