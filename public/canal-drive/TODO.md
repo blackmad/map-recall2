@@ -253,14 +253,13 @@ Free for Antigravity:
   AGB (Vektis) / LRZa bulk availability is still unchecked.
 - **`lane/heije-high-streets-20261214`** is fully on main as cherry-picks 970444a1b and e88c58eff; archive it.
 
-## Shop notes left from David's 18 Dec ride (P2, paused 2026-12-19 for the ground budget)
+## Shop notes left from David's 18 Dec ride (P2)
 
-Notes and screenshots: `/mnt/project-files/reported-issues/feedback-20261219/` (triage section "Live retail thread").
-Open: the bike unit "30" on the Ekoplaza pand should letter SHOP 30; row 12179732 beside grapedistrict is Sukha (FSQ,
-Haarlemmerstraat 110); the Mamas & Tapas row 12163129 draws an empty dark bay; the Zizou kiosk 12243802 draws a blank box;
-Kruidvat's red front runs over the bike unit UNLIMITED (pand 12236159, note e83e959d); grapedistrict reads as a saloon;
-the Mr Meat / Bank Hotel names should fit one window or split cleanly; the two Bloemenweelde pands (12132346, 12111602) use
-two colours; bikes sink into the pavement; uneven bay heights and seams on the Ekoplaza block. Not done for this PR: world-v1 recompile, in-game frames, a What's New screenshot.
+Notes and screenshots: `/mnt/project-files/reported-issues/feedback-20261219/`. Checked at each note's own pose on
+2026-12-22 (HISTORY); one left: on the Ekoplaza pand (12169278) the Ekoplaza board on Haarlemmerstraat is taller than the
+plain black glazing round the corner on the side street (note 0bbe3cc8, "unaligned bay heights, seams"). That side-street
+glazing is the pand's generic shop ground floor with no unit behind it; either give it a unit (is the Ekoplaza really round
+the corner?) or level its board with the chain front.
 
 ## Fresher shop tenants (P2, queued by David 2026-12-19)
 
@@ -288,7 +287,7 @@ Goal (David 2026-12-17): no 2D storefront look anywhere. Inventory of ~1,900 fla
 raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in retail-bays.json).
 
 - Dark void on the grey corner model near Haarlemmerplein (first person at 4.886088,52.383067, heading 0): the same in default and `world=live` after the 2026-12-18 world-v1 recompile, so not the bay table. Find which model's void it is (finding-stray-geometry recipe) and give it a bay or close it.
-- Storefronts rez in at close range (David 2026-12-18): room tiers now lead the rider (nearRooms.ts ROOM_LEAD_M 30, CELL_ROOM_LEAD_M 25; request distance on a straight approach 110 -> 140 m template rooms, 39 -> 64 m cell rooms, nearRoomsLead.test.ts). Not yet measured on a real ride: on-screen pop-in also includes the worker's meshing time for `rooms:`/`cellrooms:` chunks; measure it (time from tile wanted to chunk installed) and check the room-triangle line (60k) on Kalverstraat with the lead on.
+- Storefronts rez in at close range (David 2026-12-18): room tiers lead the rider (nearRooms.ts ROOM_LEAD_M 30, CELL_ROOM_LEAD_M 25). Measured 2026-12-22 on a 490 m Kalverstraat ride at 5 m/s in the cloud (headless, 4 cores, software GL): wanted to drawn 15 s median (queue 9 s, worker 1.5 s, install 4.6 s), so rooms drew 25-60 m off. Rooms now rank before facades/extras up to 60 m nearer (ROOM_RANK_M, `?roomFirst=0`): 12 s median (queue 6.7 s, install 2.9 s), within the noise of n=13. Room triangles resident stayed about 8k, far under the 60k line. Next: the same ride on David's machine (tests/e2e ride spec recipe in HISTORY), then the install budget if the queue is no longer the long pole.
 - **Bespoke block-face fronts**: the ~145 kept displays open onto furnished rooms (`?bespokeRooms=0`, 2026-12-18);
   57 baked past tenants stripped to live slots (Heijestraat 108, Nieuwendijk 15/161). Left: schuyt-8-16 (base intent
   does not compile: "Dormer front wall leaves no window"); the rooms behind P.C. Hooftstraat glass are sparse (grey back

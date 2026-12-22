@@ -4,6 +4,7 @@ import { bayTenantsOn, retailBaysOn } from './flag.js';
 import { bayEdge, bayLengthM, clipUnitToBay, M_PER_DEG_LAT, mPerDegLng, pointOnBay, type BayEdge } from './frame.js';
 import { mapSignSlots, type RetailBay, type LngLat } from './types.js';
 import type { SignBayIn } from './signBay.js';
+import { blankChain } from '../retailChainFront.js';
 
 /** The bay range's suffix in a walls chunk: drawn only while the covering model hides the pand. */
 export const RETAIL_BAY_SUFFIX = ':bay';
@@ -55,7 +56,7 @@ const along = (bay: RetailBay, p: LngLat) => { const L = bayLengthM(bay); const 
  *  a fixed-word look lettered its trade word on every window (PHONE x19); now nothing is lettered (`span.word` null)
  *  and the window has no door of its own (`bayWindow`: threeBuildingMesh sets span.word null and windowOnly); `bayAt` varies its display. */
 function quietFront(f: BayFrontIn, tenants: boolean, k: number): Partial<BayFrontIn> {
-  const q: Partial<BayFrontIn> = { word: undefined, logo: undefined, ownWord: undefined, ...(f.chain ? { chain: { ...(f.chain as object), word: '' } } : {}) };
+  const q: Partial<BayFrontIn> = { word: undefined, logo: undefined, ownWord: undefined, ...(f.chain ? { chain: blankChain(f.chain as { word: string }, f.template) } : {}) };
   return tenants ? { ...q, bayWindow: `w${k}` } : q;
 }
 

@@ -16,7 +16,7 @@ export function applyNoteFixes(ext: Ext, fixes: readonly NoteFix[]): string[] {
       const gone = new Set<number>();
       for (const [i, u] of Object.entries(f.units)) {
         const row = list[Number(i)]; if (!row) throw Error(`${f.note}: no unit ${i}`);
-        const done = u.through !== undefined && !list[u.through] && ext.templates[row[0]] === u.template && row[5] === u.word; // applied before
+        const done = u.through !== undefined && !list[u.through]; // applied before (the merged unit is gone)
         row[0] = idx(u.template); row[5] = u.word;
         if (u.through !== undefined && !done) { const to = list[u.through]; if (!to) throw Error(`${f.note}: no unit ${u.through}`); row[3] = to[3]; row[4] = to[4]; gone.add(u.through); }
       }
@@ -29,7 +29,8 @@ export function applyNoteFixes(ext: Ext, fixes: readonly NoteFix[]): string[] {
       const own = ext.units?.[p]?.find(u => u[0] === t && (u[5] ?? '') === f.row!.word);
       const at: [number, number] = f.row.at ?? (own ? [(own[1] + own[3]) / 2, (own[2] + own[4]) / 2] : [old![1], old![2]]);
       ext.buildings[p] = [t, at[0], at[1], f.row.word];
-      (ext.names ??= {})[p] = f.row.word;
+      // A chain row ('@key') is named by its chain, never by `names` (no chain pand carries one).
+      if (f.row.word.startsWith('@')) delete ext.names?.[p]; else (ext.names ??= {})[p] = f.row.word;
       if (!f.refine) delete ext.refine?.[p];
       delete ext.trade?.[p];
     }
