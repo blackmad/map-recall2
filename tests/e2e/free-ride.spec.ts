@@ -158,6 +158,8 @@ test('without location, consecutive free rides start at different places', async
 
 // User 2026-12-12: Cmd/Ctrl-K jumps to a building, business or area with autocomplete (game/placeJump.ts).
 test('Cmd-K finds a place by part of its name and starts a Free Ride there', async ({ page }) => {
+  // Free Ride opens on the boat here and a building is reached by bike, so the jump loads the streets (80 s on software GL).
+  test.setTimeout(300_000);
   await page.route(/3dbag|cesium3dtiles/i, route => route.abort());
   await page.goto('/canal-drive/?ride=free');
   await expect.poll(async () => (await game(page)).state, { timeout: 90_000 }).toBe(4);
@@ -172,6 +174,32 @@ test('Cmd-K finds a place by part of its name and starts a Free Ride there', asy
   await expect.poll(() => page.evaluate(() => {
     const g = (window as any).canalRecallGame;
     return g.state === 4 && g.routeFrom?.id === 'jump' ? g.routeFrom.name : null;
-  }), { timeout: 90_000 }).toBe('Rijksmuseum');
+  }), { timeout: 200_000 }).toBe('Rijksmuseum');
   expect((await game(page)).freeRide).toBe(true);
+});
+
+// David 2026-12-22 ("why no condomeria?"): a misspelt shop is found, and the jump stands on its street looking at its front.
+test('Cmd-K finds a misspelt shop and puts the bike in front of it', async ({ page }) => {
+  test.setTimeout(300_000);
+  await page.route(/3dbag|cesium3dtiles/i, route => route.abort());
+  await page.goto('/canal-drive/?ride=free');
+  await expect.poll(async () => (await game(page)).state, { timeout: 90_000 }).toBe(4);
+  await page.keyboard.press('ControlOrMeta+k');
+  const box = page.locator('.pj-input');
+  await box.fill('condomeria');
+  await expect(page.locator('.pj-item').first()).toContainText('Condomerie', { timeout: 30_000 });
+  await expect(page.locator('.pj-item').first()).toContainText('Warmoesstraat 141');
+  await box.press('Enter');
+  const there = () => page.evaluate(() => {
+    const g = (window as any).canalRecallGame;
+    if (g.state !== 4 || g.routeFrom?.id !== 'jump' || !g.player) return null;
+    const front = g._lookPoint(g.routeFrom.look), dx = front.x - g.player.x, dy = front.y - g.player.y;
+    const off = Math.atan2(dy, dx) - g.player.angle;
+    return { bike: g.travelMode === 'car', metres: Math.hypot(dx, dy) / 3, offDegrees: Math.abs(Math.atan2(Math.sin(off), Math.cos(off))) * 180 / Math.PI };
+  });
+  await expect.poll(there, { timeout: 200_000 }).not.toBeNull();
+  const at = (await there())!;
+  expect(at.bike).toBe(true);
+  expect(at.metres).toBeLessThan(12);
+  expect(at.offDegrees).toBeLessThan(5);
 });

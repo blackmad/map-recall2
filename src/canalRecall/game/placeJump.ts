@@ -1,24 +1,29 @@
 // Jump to a place (2026-12-12): Cmd-K / Ctrl-K opens a search box over the
-// city's neighbourhoods, landmarks, artworks, named businesses and, outside a
-// quiz ride, every named street and canal; picking one starts a Free Ride there
-// (game-route.js `_jumpToPlace`). The ranking is placeSearch.ts; this file is
-// the palette and its keyboard.
+// city's neighbourhoods, landmarks, modelled buildings, artworks, every named
+// shopfront and, outside a quiz ride, every named street and canal; picking one
+// starts a Free Ride in front of it, looking at it (game-route.js
+// `_jumpToPlace`, jumpStand.ts). The ranking is placeSearch.ts, the lists are
+// searchCatalogue.ts; this file is the palette and its keyboard.
 //
 // During a quiz ride (racing or paused, not Free Ride) streets and canals are
 // left out (`namesAllowed`), so the palette cannot answer the ride's question.
 
 import {
-  buildPlaceIndex, chainShopPlaces, namedLinePlaces, namesAllowed, placesFromSources, searchPlaces,
-  type ShopTemplateLike, type ArtPointLike, type BoundaryRecord, type ClickPoiRowLike, type NamedLine, type PlaceIndex, type SearchPlace,
+  buildPlaceIndex, metersApart, namedLinePlaces, namesAllowed, placesFromSources, searchPlaces,
+  type ArtPointLike, type BoundaryRecord, type ClickPoiRowLike, type NamedLine, type PlaceIndex, type SearchPlace,
 } from './placeSearch';
 import { withFileAliases, type SearchAliasFile } from './searchAliases';
-import { RETAIL_CHAINS } from '../retailChains';
+import { businessesNotIn, cataloguePlaces, currentBusinesses, shopPlaces, type SearchPlacesFile, type TenantTable } from './searchCatalogue';
+import { SHOP_INDEX_PATH, type ShopIndexFile } from '../shopDirectory/format';
+import { standInFront } from './jumpStand';
 
 interface JumpGame {
   routePois?: Array<{ id: string; name?: string; lat: number; lng: number; landmarkId?: string; aliases?: string[] }>;
   _clickPoiInfo?: { rows?: ClickPoiRowLike[] } | null;
   _streetArt?: { all?: () => ArtPointLike[] } | null;
   freeRide?: unknown;
+  /** 'car' is the bike. */
+  travelMode?: string;
   state?: unknown;
   /** The ride's road graph (osm-loader.js): world-px segments and the projection that made them. */
   osmLoader?: {
@@ -42,11 +47,12 @@ const STYLE = `
 .pj-item{display:flex;gap:10px;align-items:baseline;padding:8px 16px;cursor:pointer}
 .pj-item[aria-selected=true]{background:#e6e0d2}
 .pj-kind{flex:none;width:86px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#6b6a63}
+.pj-item>span:last-child{min-width:0}
 .pj-name{font-weight:600}
 .pj-detail{font-size:13px;color:#6b6a63;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pj-hint{margin:0;padding:8px 16px;font-size:12px;color:#6b6a63;border-top:1px solid #d4cfc3}`;
 
-const KIND_LABEL: Record<SearchPlace['kind'], string> = { area: 'Area', landmark: 'Landmark', street: 'Street', water: 'Water', art: 'Artwork', business: 'Place' };
+const KIND_LABEL: Record<SearchPlace['kind'], string> = { area: 'Area', landmark: 'Landmark', street: 'Street', water: 'Water', art: 'Artwork', business: 'Place', building: 'Building' };
 
 const game = () => (window as unknown as { canalRecallGame?: JumpGame }).canalRecallGame;
 
@@ -67,9 +73,28 @@ let aliasLoading: Promise<void> | null = null;
 let water: SearchPlace[] | null = null;
 let waterLoading: Promise<void> | null = null;
 let streets: { from: unknown; places: SearchPlace[] } | null = null;
-/** Chain shops from shop-templates.json (the game fetches it for the fronts, so this is a cache hit); null until loaded. */
-let shops: SearchPlace[] | null = null;
-let shopsLoading: Promise<void> | null = null;
+/** search-places.json: every modelled building, park and square. */
+let catalogue: SearchPlacesFile | null = null;
+/** shops/index.json: every business lettered on a front, with its address and which way it faces. */
+let shopIndex: ShopIndexFile | null = null;
+/** shop-templates.json (the game fetches it for the fronts, so this is a cache hit): which mapped businesses are gone. */
+let tenants: TenantTable | null = null;
+const filesAsked = new Set<string>();
+/** The lists are in: until then the index holds what the game had already, so it is built twice and not once a file. */
+let listsReady = false;
+
+/** Fetch one of the extract's files once; a failed fetch is asked again the next time the palette opens. */
+async function loadFile<T>(g: JumpGame, name: string, keep: (file: T) => void): Promise<void> {
+  const path = g._activeCity?.().extractPath;
+  if (!path || filesAsked.has(name)) return;
+  filesAsked.add(name);
+  try {
+    const response = await fetch(new URL(`${path}/${name}`, location.href));
+    if (!response.ok) throw new Error(`${name}: ${response.status}`);
+    keep(await response.json() as T);
+    if (listsReady) index = null; // came on a second try
+  } catch (error) { filesAsked.delete(name); console.warn('Cmd-K list unavailable:', error); }
+}
 
 /** World px per metre (constants.js PIXELS_PER_METER, roadProjection.ts). */
 const PPM = 3;
@@ -101,18 +126,6 @@ function loadWater(g: JumpGame): Promise<void> {
     .catch(() => { water = []; })
     .finally(() => { waterLoading = null; });
   return waterLoading;
-}
-
-function loadShops(g: JumpGame): Promise<void> {
-  if (shops || shopsLoading) return shopsLoading ?? Promise.resolve();
-  const path = g._activeCity?.().extractPath;
-  if (!path) return Promise.resolve();
-  shopsLoading = fetch(new URL(`${path}/shop-templates.json`, location.href))
-    .then(r => (r.ok ? r.json() : null))
-    .then((x: ShopTemplateLike | null) => { shops = x?.buildings ? chainShopPlaces(x, key => RETAIL_CHAINS[key]?.name) : []; })
-    .catch(() => { shops = []; })
-    .finally(() => { shopsLoading = null; });
-  return shopsLoading;
 }
 
 /** The rider in lat/lng (osm-loader.js projection inverted, as `streetPlaces`). */
@@ -153,13 +166,47 @@ function currentIndex(g: JumpGame): PlaceIndex {
   const art = g._streetArt?.all?.() ?? [];
   const names = namesAllowed(g);
   const streetList = names ? streetPlaces(g) : [];
-  const waterList = names ? water ?? [] : [];
-  const key = `${landmarks.length}:${businesses.length}:${boundaries?.length ?? -1}:${art.length}:${streetList.length}:${waterList.length}:${shops?.length ?? -1}`;
+  const waterList = names && listsReady ? water ?? [] : [];
+  const key = `${landmarks.length}:${businesses.length}:${listsReady ? 1 : 0}:${art.length}:${streetList.length}:${waterList.length}:${names}`;
   if (!index || key !== indexKey) {
-    index = buildPlaceIndex(placesFromSources({ landmarks, businesses, boundaries: boundaries ?? [], art, streets: streetList, water: waterList, shops: shops ?? [] }));
+    const listed = new Set(landmarks.map(poi => poi.landmarkId ?? '').filter(Boolean));
+    const shops = listsReady && shopIndex ? shopPlaces(shopIndex) : [];
+    index = buildPlaceIndex(placesFromSources({
+      landmarks, shops, businesses: businessesNotIn(currentBusinesses(businesses, tenants), shops),
+      boundaries: listsReady ? boundaries ?? [] : [], art, streets: streetList, water: waterList, addresses: names,
+      buildings: listsReady && catalogue ? cataloguePlaces(catalogue, listed, names) : [],
+    }));
     indexKey = key;
   }
   return index;
+}
+
+/** The street a place stands on, from the ride's road graph: a chain's branches are told apart by it. */
+const streetOf = new Map<string, string>();
+function streetName(g: JumpGame, place: SearchPlace): string {
+  const held = streetOf.get(place.id);
+  if (held !== undefined) return held;
+  const l = g.osmLoader, segments = l?._roadSnapSegments;
+  if (!l || !segments?.length || !Number.isFinite(l._lastCenterLat) || !Number.isFinite(l._lastCenterLng)) return '';
+  const lat0 = l._lastCenterLat!, lng0 = l._lastCenterLng!;
+  const at = {
+    x: (l._lastOffsetX ?? 0) + (place.lng - lng0) * 111_320 * Math.cos(lat0 * Math.PI / 180) * PPM,
+    y: (l._lastOffsetY ?? 0) - (place.lat - lat0) * 111_320 * PPM,
+  };
+  const stand = standInFront({ ...at, facing: place.facing }, segments);
+  const near = stand && Math.hypot(stand.x - at.x, stand.y - at.y) < 40 * PPM ? stand.street ?? '' : '';
+  streetOf.set(place.id, near);
+  return near;
+}
+
+/** "Westerstraat 1 · 350 m · supermarket": what tells two branches apart first, as a phone cuts the line's end. On a quiz ride no street is said (`namesAllowed`): it may be the answer. */
+function detailLine(place: SearchPlace): string {
+  const g = game();
+  if (!g || place.kind === 'street' || place.kind === 'water') return place.detail;
+  const where = !namesAllowed(g) ? '' : place.address ?? (place.kind === 'business' && g.travelMode === 'car' ? streetName(g, place) : '');
+  const at = riderLatLng(g), m = at && place.kind !== 'area' ? metersApart(at, place) : NaN;
+  const far = !Number.isFinite(m) ? '' : m < 1000 ? `${Math.max(10, Math.round(m / 10) * 10)} m` : `${(m / 1000).toFixed(m < 10_000 ? 1 : 0)} km`;
+  return [where, far, place.kind === 'landmark' ? '' : place.detail.replace(/^an? /, '')].filter(Boolean).join(' · ');
 }
 
 function render() {
@@ -174,8 +221,9 @@ function render() {
     const text = document.createElement('span');
     const name = document.createElement('div'); name.className = 'pj-name'; name.textContent = place.name;
     text.append(name);
-    if (place.detail && place.kind !== 'landmark') {
-      const detail = document.createElement('div'); detail.className = 'pj-detail'; detail.textContent = place.detail;
+    const line = detailLine(place);
+    if (line) {
+      const detail = document.createElement('div'); detail.className = 'pj-detail'; detail.textContent = line;
       text.append(detail);
     }
     li.append(kind, text);
@@ -264,10 +312,17 @@ export function openPlaceJump() {
   results = []; selected = 0; render();
   dialog!.showModal();
   input.focus();
-  void loadBoundaries(g).then(() => { if (dialog?.open && input.value) update(); });
-  void loadAliases(g).then(() => { if (dialog?.open && input.value) update(); });
-  void loadShops(g).then(() => { if (dialog?.open && input.value) update(); });
-  if (namesAllowed(g)) void loadWater(g).then(() => { if (dialog?.open && input.value) update(); });
+  void Promise.all([
+    loadBoundaries(g), loadAliases(g), ...(namesAllowed(g) ? [loadWater(g)] : []),
+    loadFile<SearchPlacesFile>(g, 'search-places.json', file => { catalogue = file; }),
+    loadFile<ShopIndexFile>(g, SHOP_INDEX_PATH, file => { shopIndex = file; }),
+    loadFile<TenantTable>(g, 'shop-templates.json', file => { tenants = file; }),
+  ]).then(() => {
+    listsReady = true;
+    if (!dialog?.open) return;
+    // Built now rather than under the first letter typed.
+    if (input.value) update(); else currentIndex(g);
+  });
 }
 
 function otherDialogOpen() {

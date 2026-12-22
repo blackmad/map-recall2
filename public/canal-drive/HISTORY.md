@@ -1,5 +1,25 @@
 # Canal Recall — what is built
 
+## Cmd-K finds every building and shop (2026-12-22)
+
+David: "why no condomeria? or at least, can't cmd-k for it". The model was there; the search was not told.
+
+- **Cause:** Cmd-K listed the ride's destination pool, and a model without a landmark record (`landmarkId`) is no destination: 559 of the 983
+  hand-made landmark models had none. Shops came from the OSM types the label catalogue ranks, plus chains. Measured on main: 486 of 918 landmark models, 587 of 613 other
+  modelled buildings, 191 of 326 parks and squares and 5,453 of 13,052 named fronts were not found by their own name.
+- **Lists:** `search-places.json` (`npm run build:search-places`: every placed model and block face, landmarks, parks, squares; 2,080 rows, 55 KB
+  gzipped) and `shops/index.json` (the shop directory's rows; 350 KB gzipped), both fetched when the palette first opens.
+  `searchCoverage.test.ts` rebuilds the first and searches every name in both, so a new model that is not listed fails `test:hud`.
+- **Matching** (`placeSearch.ts`): one typo from four letters, two from eight, swapped letters counting as one, also half typed; only when too few names match as typed,
+  and only the nearest spelling. Spacing is no typo ("albertheijn", "hm"), and a trade word too many is dropped ("cafe t smalle"). A chain
+  typed in full lists its branches nearest first with address and distance; half typed, three of them and then other names.
+  At 4x CPU slowdown: about 10 ms a letter (median), 70 ms for the first.
+- **Quiz rides:** no address, square or street-named building is listed or matched, since the street may be the answer (`namesAllowed`).
+- **Arrival** (`jumpStand.ts`): on the place's own street, by the front's bearing, then the street in its address, then the nearest named street,
+  looking at it. The nearest road to a building's middle is often the alley behind. Of the shops with an address, 91 % stand on that street; the rest are
+  mostly corners whose front looks onto the other one. A boat rider is put on the bike, as the nearest canal can be 100 m off (111 m for the Condomerie).
+  The first such jump loads the street network.
+
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
 30 random streets beside their panoramas (seed 771). Ground and shop faults went to their lanes; these three were fixed.

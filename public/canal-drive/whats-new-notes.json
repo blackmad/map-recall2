@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Search finds every shop and building",
+      "text": "Cmd-K (Ctrl-K on Windows) now finds every modelled building and every named shop, café and restaurant, also when you misspell it: \"condomeria\" brings up the Condomerie. A chain lists its nearest branches first, with their addresses. Pick one and you stand on your bike in front of it, facing the door.",
+      "where": [
+        4.895828,
+        52.373706
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-search-everything-before.jpg",
+          "alt": "The search box with \"condomeria\" typed and the message No place by that name",
+          "caption": "Searching for \"condomeria\" — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-search-everything-after.jpg",
+          "alt": "The search box with \"condomeria\" typed and the Condomerie, Warmoesstraat 141, 500 metres away, as the result",
+          "caption": "Searching for \"condomeria\" — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Wind turbines over the harbour",
       "text": "The 46 large wind turbines of the harbour, Noord and the city's edge now stand where they really are, with their blades turning. You can see them from far off, for example by the Nieuwe Hemweg.",
       "where": [

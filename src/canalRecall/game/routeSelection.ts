@@ -837,6 +837,7 @@ export {
   pointInGeocodeViewbox,
   resolveGpsOrigin,
 } from './gpsOrigin.ts';
+export { standInFront, lookAngle } from './jumpStand';
 export { FREE_RIDE_START_ROTATION, freeRideGpsStart, nextFreeRideStart } from './freeRideStart.ts';
 
 // Today's ride (dailyRide.ts): the surprise picker's draws seeded by the date,
