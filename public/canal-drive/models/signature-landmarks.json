@@ -347899,6 +347899,1999 @@
       "triangles": 25910,
       "bytes": 316404,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "clercq-59-77": {
+      "id": "clercq-59-77",
+      "name": "De Clercqstraat 59-77",
+      "modelUrl": "./models/clercq-59-77.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012236397",
+        "NL.IMBAG.Pand.0363100012236121",
+        "NL.IMBAG.Pand.0363100012236432",
+        "NL.IMBAG.Pand.0363100012236418",
+        "NL.IMBAG.Pand.0363100012236003",
+        "NL.IMBAG.Pand.0363100012236266",
+        "NL.IMBAG.Pand.0363100012103503",
+        "NL.IMBAG.Pand.0363100012109420",
+        "NL.IMBAG.Pand.0363100012099292",
+        "NL.IMBAG.Pand.0363100012109388"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.86967947,
+          52.37054742
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 36.6,
+        "widthMetres": 68.5
+      },
+      "surveyed": {
+        "anchor": [
+          4.86967947,
+          52.37054742
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06-18 to 2025-07-31 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18.5,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1904,
+      "materialOverrides": {
+        "brick": "#77645a",
+        "greyBrick": "#5b4d47",
+        "sandstone": "#8c7a70",
+        "red": "#a8714f",
+        "slate": "#5a5c5d",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#4a4f54",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#5b4d47",
+        "glass": "#3b4448"
+      },
+      "attribution": {
+        "title": "De Clercqstraat 59-77 (1904)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8696607,
+                52.3706676
+              ],
+              [
+                4.8695795,
+                52.3706494
+              ],
+              [
+                4.8696633,
+                52.3705082
+              ],
+              [
+                4.8696805,
+                52.3704801
+              ],
+              [
+                4.8697199,
+                52.370489
+              ],
+              [
+                4.869705,
+                52.370514
+              ],
+              [
+                4.8697475,
+                52.3705235
+              ],
+              [
+                4.8696607,
+                52.3706676
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8695795,
+                52.3706494
+              ],
+              [
+                4.8694964,
+                52.3706309
+              ],
+              [
+                4.8695464,
+                52.3705468
+              ],
+              [
+                4.8695878,
+                52.370556
+              ],
+              [
+                4.8696216,
+                52.370499
+              ],
+              [
+                4.8696633,
+                52.3705082
+              ],
+              [
+                4.8695795,
+                52.3706494
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8695464,
+                52.3705468
+              ],
+              [
+                4.8694964,
+                52.3706309
+              ],
+              [
+                4.8694137,
+                52.3706123
+              ],
+              [
+                4.8695099,
+                52.3704502
+              ],
+              [
+                4.8695514,
+                52.3704594
+              ],
+              [
+                4.869505,
+                52.3705376
+              ],
+              [
+                4.8695464,
+                52.3705468
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8694137,
+                52.3706123
+              ],
+              [
+                4.8693309,
+                52.3705938
+              ],
+              [
+                4.8693807,
+                52.3705099
+              ],
+              [
+                4.869407,
+                52.3704655
+              ],
+              [
+                4.8694484,
+                52.3704747
+              ],
+              [
+                4.8694685,
+                52.370441
+              ],
+              [
+                4.8695099,
+                52.3704502
+              ],
+              [
+                4.8694137,
+                52.3706123
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8693309,
+                52.3705938
+              ],
+              [
+                4.8692482,
+                52.3705753
+              ],
+              [
+                4.8693318,
+                52.3704345
+              ],
+              [
+                4.8693731,
+                52.3704437
+              ],
+              [
+                4.8693393,
+                52.3705007
+              ],
+              [
+                4.8693807,
+                52.3705099
+              ],
+              [
+                4.8693309,
+                52.3705938
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8692482,
+                52.3705753
+              ],
+              [
+                4.8691638,
+                52.3705564
+              ],
+              [
+                4.8692134,
+                52.3704727
+              ],
+              [
+                4.8692557,
+                52.3704821
+              ],
+              [
+                4.8692895,
+                52.3704251
+              ],
+              [
+                4.8693318,
+                52.3704345
+              ],
+              [
+                4.8692482,
+                52.3705753
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8691638,
+                52.3705564
+              ],
+              [
+                4.8690805,
+                52.3705378
+              ],
+              [
+                4.869112,
+                52.3704846
+              ],
+              [
+                4.8691293,
+                52.3704884
+              ],
+              [
+                4.8691418,
+                52.3704673
+              ],
+              [
+                4.8691246,
+                52.3704635
+              ],
+              [
+                4.8691514,
+                52.3704183
+              ],
+              [
+                4.8692347,
+                52.3704368
+              ],
+              [
+                4.8692134,
+                52.3704727
+              ],
+              [
+                4.8691638,
+                52.3705564
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8690948,
+                52.3704807
+              ],
+              [
+                4.869112,
+                52.3704846
+              ],
+              [
+                4.8690805,
+                52.3705378
+              ],
+              [
+                4.8689987,
+                52.3705195
+              ],
+              [
+                4.8690702,
+                52.3704002
+              ],
+              [
+                4.8691514,
+                52.3704183
+              ],
+              [
+                4.8691246,
+                52.3704635
+              ],
+              [
+                4.8691073,
+                52.3704596
+              ],
+              [
+                4.8690948,
+                52.3704807
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8689987,
+                52.3705195
+              ],
+              [
+                4.8689148,
+                52.3705007
+              ],
+              [
+                4.8689463,
+                52.3704477
+              ],
+              [
+                4.8689587,
+                52.3704269
+              ],
+              [
+                4.8689781,
+                52.3703941
+              ],
+              [
+                4.868989,
+                52.3703763
+              ],
+              [
+                4.8690138,
+                52.3703355
+              ],
+              [
+                4.8690599,
+                52.3703458
+              ],
+              [
+                4.8690978,
+                52.3703543
+              ],
+              [
+                4.8690958,
+                52.3703576
+              ],
+              [
+                4.8690702,
+                52.3704002
+              ],
+              [
+                4.8689987,
+                52.3705195
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8689148,
+                52.3705007
+              ],
+              [
+                4.8687558,
+                52.3704652
+              ],
+              [
+                4.868744,
+                52.3704459
+              ],
+              [
+                4.8687421,
+                52.3704454
+              ],
+              [
+                4.8687662,
+                52.3704092
+              ],
+              [
+                4.8689026,
+                52.3704399
+              ],
+              [
+                4.8689034,
+                52.3704385
+              ],
+              [
+                4.8689463,
+                52.3704477
+              ],
+              [
+                4.8689148,
+                52.3705007
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -64.63402557373047,
+          0,
+          -13.766252517700195
+        ],
+        "max": [
+          2.680345058441162,
+          18.280000686645508,
+          15.653876304626465
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.86967947,
+          52.37054742
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 67.31437063217163,
+        "heightMetres": 18.280000686645508,
+        "depthMetres": 29.42012882232666,
+        "depthCoverage": 0.42949093171279795
+      },
+      "triangles": 36841,
+      "bytes": 446532,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "be686cc89d70aaa8",
+        "buildVersion": 3,
+        "bytes": 187692,
+        "triangles": 10757,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "be686cc89d70aaa8",
+        "buildVersion": 6,
+        "bytes": 19036,
+        "triangles": 552,
+        "cap": 600
+      }
+    },
+    "clercq-29-41": {
+      "id": "clercq-29-41",
+      "name": "De Clercqstraat 29-41",
+      "modelUrl": "./models/clercq-29-41.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012166685",
+        "NL.IMBAG.Pand.0363100012167013",
+        "NL.IMBAG.Pand.0363100012236194",
+        "NL.IMBAG.Pand.0363100012237291",
+        "NL.IMBAG.Pand.0363100012236836"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87158737,
+          52.37107814
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 33.6,
+        "widthMetres": 38.7
+      },
+      "surveyed": {
+        "anchor": [
+          4.87158737,
+          52.37107814
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06-18 to 2025-07-31 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18.5,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1901,
+      "materialOverrides": {
+        "brick": "#876a5d",
+        "greyBrick": "#6d564c",
+        "sandstone": "#675850",
+        "slate": "#5a5c5d",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#4a4f54",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#6d564c",
+        "glass": "#3b4448"
+      },
+      "attribution": {
+        "title": "De Clercqstraat 29-41 (1901)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8716294,
+                52.3710861
+              ],
+              [
+                4.8716289,
+                52.3710878
+              ],
+              [
+                4.8716282,
+                52.3710895
+              ],
+              [
+                4.8716273,
+                52.3710911
+              ],
+              [
+                4.8716262,
+                52.3710927
+              ],
+              [
+                4.8716249,
+                52.3710943
+              ],
+              [
+                4.8716234,
+                52.3710957
+              ],
+              [
+                4.8716217,
+                52.3710972
+              ],
+              [
+                4.8716199,
+                52.3710985
+              ],
+              [
+                4.8716179,
+                52.3710997
+              ],
+              [
+                4.8716157,
+                52.3711009
+              ],
+              [
+                4.8716134,
+                52.3711019
+              ],
+              [
+                4.871611,
+                52.3711028
+              ],
+              [
+                4.8716085,
+                52.3711036
+              ],
+              [
+                4.8716059,
+                52.3711043
+              ],
+              [
+                4.8716032,
+                52.3711049
+              ],
+              [
+                4.8716004,
+                52.3711053
+              ],
+              [
+                4.8715976,
+                52.3711056
+              ],
+              [
+                4.8715948,
+                52.3711058
+              ],
+              [
+                4.8713929,
+                52.3710591
+              ],
+              [
+                4.8714338,
+                52.3709918
+              ],
+              [
+                4.8715045,
+                52.3710082
+              ],
+              [
+                4.871512,
+                52.3710289
+              ],
+              [
+                4.8715271,
+                52.3710324
+              ],
+              [
+                4.8716003,
+                52.371022
+              ],
+              [
+                4.871603,
+                52.3710217
+              ],
+              [
+                4.8716294,
+                52.3710861
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8713927,
+                52.3710586
+              ],
+              [
+                4.871392,
+                52.3710593
+              ],
+              [
+                4.8713871,
+                52.3710581
+              ],
+              [
+                4.8713883,
+                52.3710566
+              ],
+              [
+                4.8713162,
+                52.3710404
+              ],
+              [
+                4.871366,
+                52.3709586
+              ],
+              [
+                4.8713889,
+                52.3709639
+              ],
+              [
+                4.8713974,
+                52.3709755
+              ],
+              [
+                4.8713933,
+                52.3709821
+              ],
+              [
+                4.8714336,
+                52.3709914
+              ],
+              [
+                4.8713927,
+                52.3710586
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8713162,
+                52.3710404
+              ],
+              [
+                4.8713148,
+                52.3710418
+              ],
+              [
+                4.8713055,
+                52.3710396
+              ],
+              [
+                4.8712287,
+                52.3710222
+              ],
+              [
+                4.8712991,
+                52.3709064
+              ],
+              [
+                4.8713858,
+                52.3709261
+              ],
+              [
+                4.871366,
+                52.3709586
+              ],
+              [
+                4.8713162,
+                52.3710404
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8712287,
+                52.3710222
+              ],
+              [
+                4.8711419,
+                52.3710024
+              ],
+              [
+                4.8712339,
+                52.3708514
+              ],
+              [
+                4.8713207,
+                52.370871
+              ],
+              [
+                4.8712991,
+                52.3709064
+              ],
+              [
+                4.8712287,
+                52.3710222
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8711419,
+                52.3710024
+              ],
+              [
+                4.8711286,
+                52.3709996
+              ],
+              [
+                4.871063,
+                52.3709847
+              ],
+              [
+                4.8711743,
+                52.3708017
+              ],
+              [
+                4.8712154,
+                52.370836
+              ],
+              [
+                4.8712339,
+                52.3708514
+              ],
+              [
+                4.8711419,
+                52.3710024
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -35.90191650390625,
+          0,
+          -3.8090760707855225
+        ],
+        "max": [
+          3.5634942054748535,
+          18.479999542236328,
+          20.970460891723633
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87158737,
+          52.37107814
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 39.4654107093811,
+        "heightMetres": 18.479999542236328,
+        "depthMetres": 24.779536962509155,
+        "depthCoverage": 0.6402981127263347
+      },
+      "triangles": 22491,
+      "bytes": 284752,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "8a883662da2b4035",
+        "buildVersion": 3,
+        "bytes": 135124,
+        "triangles": 7160,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "8a883662da2b4035",
+        "buildVersion": 6,
+        "bytes": 32628,
+        "triangles": 1494
+      }
+    },
+    "clercq-43-51": {
+      "id": "clercq-43-51",
+      "name": "De Clercqstraat 43-51",
+      "modelUrl": "./models/clercq-43-51.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012152349",
+        "NL.IMBAG.Pand.0363100012158490",
+        "NL.IMBAG.Pand.0363100012161830",
+        "NL.IMBAG.Pand.0363100012236605"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87109422,
+          52.37085957
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 71.4,
+        "widthMetres": 42.5
+      },
+      "surveyed": {
+        "anchor": [
+          4.87109422,
+          52.37085957
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06-18 to 2025-07-31 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18.5,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1901,
+      "materialOverrides": {
+        "brick": "#876a5d",
+        "greyBrick": "#6d564c",
+        "slate": "#5a5c5d",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#4a4f54",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#6d564c",
+        "glass": "#3b4448"
+      },
+      "attribution": {
+        "title": "De Clercqstraat 43-51 (1901)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.871063,
+                52.3709847
+              ],
+              [
+                4.8709842,
+                52.3709667
+              ],
+              [
+                4.8711051,
+                52.3707679
+              ],
+              [
+                4.8711445,
+                52.3707769
+              ],
+              [
+                4.8711743,
+                52.3708017
+              ],
+              [
+                4.871063,
+                52.3709847
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8709842,
+                52.3709667
+              ],
+              [
+                4.8709053,
+                52.3709487
+              ],
+              [
+                4.8710167,
+                52.3707656
+              ],
+              [
+                4.8710775,
+                52.3707616
+              ],
+              [
+                4.8711051,
+                52.3707679
+              ],
+              [
+                4.8709842,
+                52.3709667
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8709053,
+                52.3709487
+              ],
+              [
+                4.8708265,
+                52.3709307
+              ],
+              [
+                4.8709232,
+                52.3707718
+              ],
+              [
+                4.8710167,
+                52.3707656
+              ],
+              [
+                4.8709053,
+                52.3709487
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8710766,
+                52.3707379
+              ],
+              [
+                4.8710775,
+                52.3707616
+              ],
+              [
+                4.8710167,
+                52.3707656
+              ],
+              [
+                4.8709232,
+                52.3707718
+              ],
+              [
+                4.8708265,
+                52.3709307
+              ],
+              [
+                4.8706696,
+                52.370895
+              ],
+              [
+                4.8706481,
+                52.3708793
+              ],
+              [
+                4.8706254,
+                52.3707501
+              ],
+              [
+                4.8706231,
+                52.370732
+              ],
+              [
+                4.8706209,
+                52.3707139
+              ],
+              [
+                4.8706189,
+                52.3706958
+              ],
+              [
+                4.8706171,
+                52.3706777
+              ],
+              [
+                4.8706155,
+                52.3706596
+              ],
+              [
+                4.870614,
+                52.3706415
+              ],
+              [
+                4.8706098,
+                52.3705727
+              ],
+              [
+                4.870608,
+                52.3705038
+              ],
+              [
+                4.8706085,
+                52.3704349
+              ],
+              [
+                4.8706095,
+                52.3704036
+              ],
+              [
+                4.870611,
+                52.3703723
+              ],
+              [
+                4.870613,
+                52.370341
+              ],
+              [
+                4.8708549,
+                52.3703482
+              ],
+              [
+                4.8710401,
+                52.3703569
+              ],
+              [
+                4.8710385,
+                52.3703696
+              ],
+              [
+                4.8710935,
+                52.3703717
+              ],
+              [
+                4.8712289,
+                52.3703769
+              ],
+              [
+                4.8712307,
+                52.3703769
+              ],
+              [
+                4.8712312,
+                52.3705515
+              ],
+              [
+                4.8711062,
+                52.3705533
+              ],
+              [
+                4.8711083,
+                52.3706074
+              ],
+              [
+                4.8710716,
+                52.3706079
+              ],
+              [
+                4.8710766,
+                52.3707379
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -34.5055046081543,
+          0,
+          -14.268325805664062
+        ],
+        "max": [
+          9.09000015258789,
+          16.68000030517578,
+          57.47417449951172
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87109422,
+          52.37085957
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 71.74250030517578,
+        "heightMetres": 16.68000030517578,
+        "depthMetres": 43.59550476074219,
+        "depthCoverage": 1.0257765826056986
+      },
+      "triangles": 36745,
+      "bytes": 420416,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "2a006fe04e14d709",
+        "buildVersion": 3,
+        "bytes": 207972,
+        "triangles": 12632,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "2a006fe04e14d709",
+        "buildVersion": 6,
+        "bytes": 31920,
+        "triangles": 1437
+      }
+    },
+    "clercq-17-27": {
+      "id": "clercq-17-27",
+      "name": "De Clercqstraat 17-27",
+      "modelUrl": "./models/clercq-17-27.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012152830",
+        "NL.IMBAG.Pand.0363100012166189",
+        "NL.IMBAG.Pand.0363100012157989",
+        "NL.IMBAG.Pand.0363100012571959",
+        "NL.IMBAG.Pand.0363100012158909",
+        "NL.IMBAG.Pand.0363100012157746"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87308981,
+          52.37138997
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 30,
+        "widthMetres": 39.1
+      },
+      "surveyed": {
+        "anchor": [
+          4.87308981,
+          52.37138997
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06-18 to 2025-07-31 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18.5,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1903,
+      "materialOverrides": {
+        "brick": "#7a695f",
+        "greyBrick": "#665750",
+        "slate": "#5a5c5d",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "blue": "#3c5578",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#4a4f54",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#665750",
+        "glass": "#3b4448"
+      },
+      "attribution": {
+        "title": "De Clercqstraat 17-27 (1903)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8729933,
+                52.3714236
+              ],
+              [
+                4.8730483,
+                52.3713306
+              ],
+              [
+                4.8730852,
+                52.371339
+              ],
+              [
+                4.8731501,
+                52.3713536
+              ],
+              [
+                4.8731431,
+                52.3714411
+              ],
+              [
+                4.8731188,
+                52.3714519
+              ],
+              [
+                4.8729933,
+                52.3714236
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8729933,
+                52.3714236
+              ],
+              [
+                4.87291,
+                52.3714048
+              ],
+              [
+                4.8729774,
+                52.3712907
+              ],
+              [
+                4.8730608,
+                52.3713095
+              ],
+              [
+                4.8730483,
+                52.3713306
+              ],
+              [
+                4.8729933,
+                52.3714236
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.87291,
+                52.3714048
+              ],
+              [
+                4.8728266,
+                52.371386
+              ],
+              [
+                4.8728275,
+                52.3713846
+              ],
+              [
+                4.8728941,
+                52.3712719
+              ],
+              [
+                4.8729774,
+                52.3712907
+              ],
+              [
+                4.87291,
+                52.3714048
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8727445,
+                52.3713662
+              ],
+              [
+                4.8728537,
+                52.3711814
+              ],
+              [
+                4.8729187,
+                52.3711838
+              ],
+              [
+                4.8729143,
+                52.3712376
+              ],
+              [
+                4.8728275,
+                52.3713846
+              ],
+              [
+                4.8727445,
+                52.3713662
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8727445,
+                52.3713662
+              ],
+              [
+                4.8726614,
+                52.3713478
+              ],
+              [
+                4.8727213,
+                52.3712464
+              ],
+              [
+                4.8727565,
+                52.3711869
+              ],
+              [
+                4.8728036,
+                52.3711823
+              ],
+              [
+                4.8728537,
+                52.3711814
+              ],
+              [
+                4.8727445,
+                52.3713662
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8726614,
+                52.3713478
+              ],
+              [
+                4.8725764,
+                52.371329
+              ],
+              [
+                4.8726364,
+                52.3712276
+              ],
+              [
+                4.8727213,
+                52.3712464
+              ],
+              [
+                4.8726614,
+                52.3713478
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -35.059608459472656,
+          0,
+          -7.334078788757324
+        ],
+        "max": [
+          4.519611358642578,
+          16.530000686645508,
+          17.372661590576172
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87308981,
+          52.37138997
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 39.579219818115234,
+        "heightMetres": 16.530000686645508,
+        "depthMetres": 24.706740379333496,
+        "depthCoverage": 0.6318859432054602
+      },
+      "triangles": 21440,
+      "bytes": 273652,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "e1938d1922429666",
+        "buildVersion": 3,
+        "bytes": 135788,
+        "triangles": 7084,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "e1938d1922429666",
+        "buildVersion": 6,
+        "bytes": 18840,
+        "triangles": 536,
+        "cap": 600
+      }
+    },
+    "clercq-1-15": {
+      "id": "clercq-1-15",
+      "name": "De Clercqstraat 1-15",
+      "modelUrl": "./models/clercq-1-15.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012236815",
+        "NL.IMBAG.Pand.0363100012236141",
+        "NL.IMBAG.Pand.0363100012157068",
+        "NL.IMBAG.Pand.0363100012162190",
+        "NL.IMBAG.Pand.0363100012164219",
+        "NL.IMBAG.Pand.0363100012165505"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.8739137,
+          52.37155627
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 27.8,
+        "widthMetres": 46.2
+      },
+      "surveyed": {
+        "anchor": [
+          4.8739137,
+          52.37155627
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06-18 to 2025-07-31 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18.5,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1899,
+      "materialOverrides": {
+        "brick": "#886d61",
+        "greyBrick": "#6f594f",
+        "slate": "#5a5c5d",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#4a4f54",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#6f594f",
+        "glass": "#3b4448"
+      },
+      "attribution": {
+        "title": "De Clercqstraat 1-15 (1899)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8740063,
+                52.3715843
+              ],
+              [
+                4.8739837,
+                52.3716359
+              ],
+              [
+                4.8739778,
+                52.3716381
+              ],
+              [
+                4.8739758,
+                52.3716362
+              ],
+              [
+                4.8739637,
+                52.3716406
+              ],
+              [
+                4.8739652,
+                52.3716426
+              ],
+              [
+                4.8739591,
+                52.3716442
+              ],
+              [
+                4.8737302,
+                52.3715916
+              ],
+              [
+                4.8737845,
+                52.3715023
+              ],
+              [
+                4.8737961,
+                52.3714823
+              ],
+              [
+                4.8738035,
+                52.3714702
+              ],
+              [
+                4.8738304,
+                52.3714745
+              ],
+              [
+                4.8738621,
+                52.371484
+              ],
+              [
+                4.8738601,
+                52.3714887
+              ],
+              [
+                4.8739646,
+                52.371506
+              ],
+              [
+                4.8740345,
+                52.3715174
+              ],
+              [
+                4.8740353,
+                52.3715177
+              ],
+              [
+                4.8740063,
+                52.3715843
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8737302,
+                52.3715916
+              ],
+              [
+                4.8736505,
+                52.3715732
+              ],
+              [
+                4.8737168,
+                52.3714643
+              ],
+              [
+                4.8737476,
+                52.3714137
+              ],
+              [
+                4.8738296,
+                52.3714273
+              ],
+              [
+                4.8738035,
+                52.3714702
+              ],
+              [
+                4.8737961,
+                52.3714823
+              ],
+              [
+                4.8737845,
+                52.3715023
+              ],
+              [
+                4.8737302,
+                52.3715916
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8736505,
+                52.3715732
+              ],
+              [
+                4.87357,
+                52.371556
+              ],
+              [
+                4.8736369,
+                52.3714461
+              ],
+              [
+                4.8737168,
+                52.3714643
+              ],
+              [
+                4.8736505,
+                52.3715732
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.87357,
+                52.371556
+              ],
+              [
+                4.8734909,
+                52.3715371
+              ],
+              [
+                4.873557,
+                52.3714279
+              ],
+              [
+                4.8736369,
+                52.3714461
+              ],
+              [
+                4.87357,
+                52.371556
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8734909,
+                52.3715371
+              ],
+              [
+                4.8734102,
+                52.371519
+              ],
+              [
+                4.8734769,
+                52.3714096
+              ],
+              [
+                4.873557,
+                52.3714279
+              ],
+              [
+                4.8734909,
+                52.3715371
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8734102,
+                52.371519
+              ],
+              [
+                4.8733661,
+                52.3715088
+              ],
+              [
+                4.8733576,
+                52.371501
+              ],
+              [
+                4.8733666,
+                52.3713919
+              ],
+              [
+                4.8734855,
+                52.3713953
+              ],
+              [
+                4.8734769,
+                52.3714096
+              ],
+              [
+                4.8734102,
+                52.371519
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -38.69527053833008,
+          0,
+          -10.434603691101074
+        ],
+        "max": [
+          8.869828224182129,
+          14.180000305175781,
+          18.0439453125
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.8739137,
+          52.37155627
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 47.56509876251221,
+        "heightMetres": 14.180000305175781,
+        "depthMetres": 28.478549003601074,
+        "depthCoverage": 0.6164188096017548
+      },
+      "triangles": 21031,
+      "bytes": 263732,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "83842893e5240ae1",
+        "buildVersion": 3,
+        "bytes": 135712,
+        "triangles": 7454,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "83842893e5240ae1",
+        "buildVersion": 6,
+        "bytes": 18108,
+        "triangles": 582,
+        "cap": 600
+      }
+    },
+    "clercq-2-6": {
+      "id": "clercq-2-6",
+      "name": "De Clercqstraat 2-6",
+      "modelUrl": "./models/clercq-2-6.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012156960",
+        "NL.IMBAG.Pand.0363100012156454",
+        "NL.IMBAG.Pand.0363100012157618"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.873734,
+          52.37189235
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 17.5,
+        "widthMetres": 19.8
+      },
+      "surveyed": {
+        "anchor": [
+          4.873734,
+          52.37189235
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06-18 to 2025-07-31 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18.5,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1898,
+      "materialOverrides": {
+        "brick": "#8f7d71",
+        "greyBrick": "#76665c",
+        "slate": "#5a5c5d",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#4a4f54",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#76665c",
+        "glass": "#3b4448"
+      },
+      "attribution": {
+        "title": "De Clercqstraat 2-6 (1898)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8737398,
+                52.3719542
+              ],
+              [
+                4.8736638,
+                52.3719368
+              ],
+              [
+                4.8737282,
+                52.3718305
+              ],
+              [
+                4.8738042,
+                52.3718479
+              ],
+              [
+                4.8737398,
+                52.3719542
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8736638,
+                52.3719368
+              ],
+              [
+                4.8736618,
+                52.37194
+              ],
+              [
+                4.8735859,
+                52.3719227
+              ],
+              [
+                4.8736522,
+                52.3718131
+              ],
+              [
+                4.8737282,
+                52.3718305
+              ],
+              [
+                4.8736638,
+                52.3719368
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8735859,
+                52.3719227
+              ],
+              [
+                4.8735125,
+                52.3719059
+              ],
+              [
+                4.8735777,
+                52.3717961
+              ],
+              [
+                4.8736522,
+                52.3718131
+              ],
+              [
+                4.8735859,
+                52.3719227
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -14.667078971862793,
+          0,
+          -7.064438343048096
+        ],
+        "max": [
+          5.25752592086792,
+          17.899999618530273,
+          11.147196769714355
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.873734,
+          52.37189235
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 19.924604892730713,
+        "heightMetres": 17.899999618530273,
+        "depthMetres": 18.21163511276245,
+        "depthCoverage": 0.9197795511496187
+      },
+      "triangles": 11496,
+      "bytes": 154436,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "9c548413f1ea3c48",
+        "buildVersion": 2,
+        "bytes": 73328,
+        "triangles": 3431
+      },
+      "lod2": {
+        "sourceHash": "9c548413f1ea3c48",
+        "buildVersion": 6,
+        "bytes": 30884,
+        "triangles": 1500
+      }
     }
   }
 }

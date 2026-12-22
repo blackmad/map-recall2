@@ -17,21 +17,21 @@ import {flatDormer} from './clercq-even-builder';
 const RED: Look = {wall: 'brick', arch: 'greyBrick', frame: 'frame', sash: 'frame', sill: 'stone', iron: 'dark', trim: 'white', roof: 'slate', glass: 'glass'};
 const DARK: Look = {...RED, wall: 'greyBrick', arch: 'greyBrick'}, WARM: Look = {...RED, wall: 'sandstone'};
 const STONE: Col = 'stone', PAINT: Col = 'white', GREY: Col = 'concrete', TRIM: Col = 'ochre', WOOD: Col = 'bronze', TERRA: Col = 'red';
-type Floor = {sill: number; head: number; floor: number};
+export type Floor = {sill: number; head: number; floor: number};
 const S: Floor[] = [{sill: 4.35, head: 6.5, floor: 3.98}, {sill: 7.5, head: 9.65, floor: 7.1}, {sill: 10.75, head: 12.9, floor: 10.4}];
 const E = 14.2, ROOF: Slope = {eaves: E, roof: 15.75, lean: 0.8}, HOUSE = {eaves: E, roof: ROOF.roof, lean: ROOF.lean};
 const BARE = {rise: 0.03, ring: {th: 0.02}};
 
 /** Windows side by side under one shallow arch between stone blocks; `square` for the straight heads of a top floor. */
-function arched(p: Pen, holes: Pt[][], k: Look, t: number, w: number, s: {sill: number; head: number}, o: {n?: number; square?: boolean; bars?: boolean} = {}) {
+export function arched(p: Pen, holes: Pt[][], k: Look, t: number, w: number, s: {sill: number; head: number}, o: {n?: number; square?: boolean; bars?: boolean; ears?: Col} = {}) {
   const n = o.n ?? 1, g = w / n;
   for (let i = 0; i < n; i++) { const q = {t: t - w / 2 + g * (i + 0.5), w: g - (n > 1 ? 0.03 : 0), sill: s.sill, head: s.head}; sashWindow(p, holes, k, {...q, ...BARE}); if (o.bars) glazingBars(p, k, q); }
-  crown(p, k, t, w, s.head, o.square);
+  crown(p, k, t, w, s.head, o.square, o.ears);
 }
-function crown(p: Pen, k: Look, t: number, w: number, head: number, square = false) {
-  if (square) { p.face(rect(t - w / 2 - 0.02, t + w / 2 + 0.02, head + 0.08, head + 0.4), [], 0.014, k.arch); for (const x of [t - w / 2 - 0.24, t + w / 2]) p.face(rect(x, x + 0.24, head - 0.05, head + 0.42), [], 0.02, STONE); return; }
+export function crown(p: Pen, k: Look, t: number, w: number, head: number, square = false, ears: Col = STONE) {
+  if (square) { p.face(rect(t - w / 2 - 0.02, t + w / 2 + 0.02, head + 0.08, head + 0.4), [], 0.014, k.arch); for (const x of [t - w / 2 - 0.24, t + w / 2]) p.face(rect(x, x + 0.24, head - 0.05, head + 0.42), [], 0.02, ears); return; }
   const h = {t, w: w + 0.02, sill: head - 1, spring: head + 0.07, crown: head + 0.07 + Math.min(0.3, w * 0.17)};
-  archRing(p, h, k.arch, {th: 0.24}); springers(p, h, STONE);
+  archRing(p, h, k.arch, {th: 0.24}); springers(p, h, ears);
 }
 /** Balcony doors: a single pair, or `wide` ones with side lights under a broad arch. */
 function doors(p: Pen, holes: Pt[][], k: Look, t: number, s: Floor, o: {w?: number; wide: number; square?: boolean; bars?: boolean}) {
@@ -64,7 +64,8 @@ export function finish(p: Pen, holes: Pt[][], o: Rest) {
   const line = [...(top.length && top[0][0] < x0 + 0.02 ? [] : [[x0, e] as Pt]), ...top, ...(top.length && top[top.length - 1][0] > W - 0.02 ? [] : [[W, e] as Pt])];
   brickFront(p, k, [[x0, FOOT], [W, FOOT], ...line.reverse()], [...holes, ...attic]);
   for (const q of o.gables ?? []) {
-    gable(p, k, {top: q.line, foot: e - 0.8, holes: attic.filter(h => h[0][0] > q.l && h[0][0] < q.r), coping: q.coping ?? STONE, ...(q.hoist ? {hoist: {t: (q.l + q.r) / 2, y: q.hoist}} : {})});
+    const own = attic.filter(h => h[0][0] > q.l && h[0][0] < q.r);
+    gable(p, k, {top: q.line, foot: Math.min(e - 0.8, ...own.flat().map(v => v[1] - 0.15)), holes: own, coping: q.coping ?? STONE, ...(q.hoist ? {hoist: {t: (q.l + q.r) / 2, y: q.hoist}} : {})});
     const y = q.line[1][1];
     // cheeks and the roof behind, up to the ridge
     p.quad([q.l, e - 0.2, -2.2], [q.l, e - 0.2, 0], [q.l, y, 0], [q.l, y, -2.2], k.wall); p.quad([q.r, e - 0.2, 0], [q.r, e - 0.2, -2.2], [q.r, y, -2.2], [q.r, y, 0], k.wall);

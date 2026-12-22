@@ -224,14 +224,14 @@ export function railing(p: Pen, k: Look, a: number, z: number, foot: number, H =
 }
 
 /** An iron balcony: slab, railing, and stepped brick corbels beside the door below (or short stone brackets over a shop). */
-export function balcony(p: Pen, k: Look, s: {t: number; w: number; top: number; corbel: 'brick' | 'bracket'}) {
+export function balcony(p: Pen, k: Look, s: {t: number; w: number; top: number; corbel: 'brick' | 'bracket'; /** distance between the bars */ gap?: number}) {
   const a = s.t - s.w / 2, z = s.t + s.w / 2, B = 0.8, top = s.top;
   p.box(a, z, top - 0.15, top, 0, B, k.sill);
   p.box(a + 0.05, z - 0.05, top - 0.22, top - 0.15, 0, B - 0.07, k.sill);
   if (s.corbel === 'brick') for (const c of [a + 0.18, z - 0.18]) {
     ([[0.55, 0.22, 0.45], [0.38, 0.45, 0.68], [0.2, 0.68, 0.98]] as [number, number, number][]).forEach(([o, y0, y1]) => p.box(c - 0.12, c + 0.12, top - y1, top - y0, 0, o, k.arch));
   } else for (const c of [a + 0.25, z - 0.25]) p.run([[0, top - 0.5], [0.12, top - 0.5], [0.6, top - 0.3], [0.6, top - 0.22], [0, top - 0.22]], c - 0.08, c + 0.08, k.sill);
-  railing(p, k, a + 0.03, z - 0.03, top);
+  railing(p, k, a + 0.03, z - 0.03, top, 1.0, 0.75, s.gap);
 }
 
 /** The white cornice on scrolled consoles, `y` its top edge. */
