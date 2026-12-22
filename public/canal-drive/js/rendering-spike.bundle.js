@@ -27425,6 +27425,14 @@ void main() {
     return { bays, bayWidthM: lengthM / bays, storeys, storeyHeightM, groundHeightM, doorBays, plain };
   }
 
+  // src/canalRecall/look/eraWindows.ts
+  var ERA_SHAPE = {
+    canal: { pitchM: 1.94, occupancy: 0.66, height: 0.715 },
+    c19: { pitchM: 2.03, occupancy: 0.58, height: 0.69 },
+    school: { pitchM: 1.94, occupancy: 0.6, height: 0.56 }
+  };
+  var SHUTTERED_OCCUPANCY = 0.55;
+
   // src/canalRecall/shutterDoorClear.ts
   var DOOR_SURROUND_M = 0.27;
   var DOOR_CLEAR_MARGIN_M = 0.08;
@@ -29347,7 +29355,8 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     if (v.entranceAssembly === "raised-pilaster") return { axis: 0.68, width: BAY_PX * 0.205, y: 78, height: 166 };
     if (v.facadeAssembly === "stacked-open-balcony") return { axis: 0.83, width: BAY_PX * 0.145, y: 88, height: 166 };
     if (quiet || v.head) return { axis: 0.66, width: v.family === "punched" ? 160 : 170, y: 88, height: 166 };
-    const g = bayWindowGeometry({ ...v, windows: 1, ...v.openingOccupancy === void 0 ? {} : { openingOccupancy: v.openingOccupancy / v.windows } }, 76, 150, look2);
+    const share = v.shutters && v.openingOccupancy === SHUTTERED_OCCUPANCY ? ERA_SHAPE.canal.occupancy : v.openingOccupancy;
+    const g = bayWindowGeometry({ ...v, windows: 1, ...share === void 0 ? {} : { openingOccupancy: share / v.windows } }, 76, 150, look2);
     return { axis: v.openingOccupancy !== void 0 && v.windows === 2 ? 0.75 : 0.64, ...g };
   }
   function quietDoorAt(p, v, groundY) {

@@ -901,9 +901,6 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
   - Side finding: the close chase camera with the rider parked flips between two framings (pitch 67–69° vs 74° at
     Helmers) from one settle tick to the next; may show as a wobble in play.
 - **Known misses after round 2:**
-  - A generic 1860–1914 front among canal houses draws large panes where its neighbours have small-paned sashes:
-    the one pose of ten the blind judge gave to the old draw (`canal-front-row`, twice). A glazing-bar variant for
-    fronts in the canal belt is the candidate; no rule made on one pose.
   - Corner pilasters (408 on four census tiles), rusticated plinths (204) and door lanterns (13) are dropped where
     the wider windows reach them, instead of the window stopping at the pier.
   - The window flags change the storey height on most walls by a little: the eaves band

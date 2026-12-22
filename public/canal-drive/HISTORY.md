@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Small-paned windows at the share the photos show (2026-12-22)
+
+- **Measured** (`scripts/look/small-panes.ts`, 432 photo reads with a year and a place): a grid of small panes upstairs on 45 of
+  154 old-town fronts before 1860 (29 %) and 13 of 230 of 1860-1914 (6 %). Drawn, by the census over four tiles: 64 % and 0 %.
+- **Before 1860:** the canal presets with pale blocks and with dark frames take large panes under a toplight, in place, which
+  leaves 30 % (`look/smallPanes.ts`, `?smallPanes=0`).
+- **1860-1914:** there is now a small-paned window cell, drawn only where the house's own photo was read as small-paned. A
+  random 6 % was built and dropped: four of the houses it picked were looked up and all four have large panes. So the blind
+  judge's `canal-front-row` pose stays as it is unless its houses are read.
+- The array is full: canal presets 3 and 4 painted the same door twice, and the freed slot holds the new cell. Every other
+  layer keeps its index.
+
 ## Bay windows, balconies and brick of 1870-1944 rows, read off photographs (2026-12-22)
 
 These parts were diced: a bay window on one house in five, wherever it stood. One photograph per row (`scripts/look/prewar-fronts.ts --list`,

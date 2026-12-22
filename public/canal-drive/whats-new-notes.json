@@ -3,6 +3,28 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Fewer small-paned windows on old houses",
+      "text": "Old houses in the centre mostly have large panes under a small top light. The game drew a grid of small panes on two out of three houses from before 1860. It is now three in ten, the share we counted in street photos.",
+      "where": [
+        4.88145,
+        52.37545
+      ],
+      "images": [
+        {
+          "guard": { "target": [0.066, 0.2, 0.09, 0.42] },
+          "src": "whats-new/2026-12-22-small-panes-before.jpg",
+          "alt": "Upper floors in a Jordaan street, nearly every window a grid of small panes",
+          "caption": "Jordaan — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-small-panes-after.jpg",
+          "alt": "The same houses with large panes under a top light",
+          "caption": "Jordaan — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Old houses with their tall, wide windows",
       "text": "The windows of houses from before 1860 were measured on 31 street photos. In the game they were too small; now they fill about two thirds of the front, with narrow strips of brick between them.",
       "where": [

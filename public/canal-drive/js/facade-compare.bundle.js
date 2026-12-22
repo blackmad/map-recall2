@@ -9439,6 +9439,42 @@
     return s.commit();
   }
 
+  // src/canalRecall/look/eraWindows.ts
+  var ERA_WINDOWS_DEFAULT = true;
+  function eraWindowsOn(search) {
+    try {
+      const g3 = globalThis;
+      const q2 = search ?? g3.location?.search;
+      if (q2) {
+        const v = new URLSearchParams(q2).get("eraWindows");
+        if (v !== null && v !== "") return v !== "0";
+      }
+      if (search === void 0 && typeof g3.__canalRecallEraWindows === "boolean") return g3.__canalRecallEraWindows;
+      const e = search === void 0 ? g3.process?.env?.ERA_WINDOWS : void 0;
+      return e === void 0 || e === "" ? ERA_WINDOWS_DEFAULT : e !== "0";
+    } catch {
+      return ERA_WINDOWS_DEFAULT;
+    }
+  }
+  var ERA_SHAPE = {
+    canal: { pitchM: 1.94, occupancy: 0.66, height: 0.715 },
+    c19: { pitchM: 2.03, occupancy: 0.58, height: 0.69 },
+    school: { pitchM: 1.94, occupancy: 0.6, height: 0.56 }
+  };
+  var SHUTTERED_OCCUPANCY = 0.55;
+  var isEra = (a) => a in ERA_SHAPE;
+  function eraPreset(archetype, style, preset) {
+    if (!isEra(archetype)) return preset;
+    if (preset.openingGroup || preset.groundAssembly || preset.entranceAssembly || preset.facadeAssembly || preset.windows === 1) return preset;
+    const s = ERA_SHAPE[archetype];
+    if (archetype === "school") {
+      if (style > 1) return preset;
+      return { ...preset, proportions: "balanced", openingOccupancy: s.occupancy, openingHeight: s.height, sash: "paired-transom", trimDensity: "restrained", lintel: preset.lintel ?? "none", frameCm: 9 };
+    }
+    if (archetype === "c19") return preset.openingOccupancy !== void 0 && preset.openingOccupancy > s.occupancy ? { ...preset, openingOccupancy: s.occupancy } : preset;
+    return { ...preset, openingOccupancy: preset.shutters ? SHUTTERED_OCCUPANCY : s.occupancy, openingHeight: Math.max(preset.openingHeight ?? 0, s.height) };
+  }
+
   // src/canalRecall/shutterDoorClear.ts
   var DOOR_SURROUND_M = 0.27;
   var DOOR_CLEAR_MARGIN_M = 0.08;
@@ -10844,7 +10880,8 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     if (v.entranceAssembly === "raised-pilaster") return { axis: 0.68, width: BAY_PX * 0.205, y: 78, height: 166 };
     if (v.facadeAssembly === "stacked-open-balcony") return { axis: 0.83, width: BAY_PX * 0.145, y: 88, height: 166 };
     if (quiet || v.head) return { axis: 0.66, width: v.family === "punched" ? 160 : 170, y: 88, height: 166 };
-    const g3 = bayWindowGeometry({ ...v, windows: 1, ...v.openingOccupancy === void 0 ? {} : { openingOccupancy: v.openingOccupancy / v.windows } }, 76, 150, look);
+    const share = v.shutters && v.openingOccupancy === SHUTTERED_OCCUPANCY ? ERA_SHAPE.canal.occupancy : v.openingOccupancy;
+    const g3 = bayWindowGeometry({ ...v, windows: 1, ...share === void 0 ? {} : { openingOccupancy: share / v.windows } }, 76, 150, look);
     return { axis: v.openingOccupancy !== void 0 && v.windows === 2 ? 0.75 : 0.64, ...g3 };
   }
   var RIBBON_GROUND = {
@@ -14485,41 +14522,26 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   var WALLS = validateWalls(corrected_walls_default).walls;
   var CORRECTED_WALL_COUNT = Object.keys(WALLS).length;
 
-  // src/canalRecall/look/eraWindows.ts
-  var ERA_WINDOWS_DEFAULT = true;
-  function eraWindowsOn(search) {
+  // src/canalRecall/look/smallPanes.ts
+  function smallPanesOn(search) {
     try {
-      const g3 = globalThis;
-      const q2 = search ?? g3.location?.search;
+      const g3 = globalThis, q2 = search ?? g3.location?.search;
       if (q2) {
-        const v = new URLSearchParams(q2).get("eraWindows");
+        const v = new URLSearchParams(q2).get("smallPanes");
         if (v !== null && v !== "") return v !== "0";
       }
-      if (search === void 0 && typeof g3.__canalRecallEraWindows === "boolean") return g3.__canalRecallEraWindows;
-      const e = search === void 0 ? g3.process?.env?.ERA_WINDOWS : void 0;
-      return e === void 0 || e === "" ? ERA_WINDOWS_DEFAULT : e !== "0";
+      if (search === void 0 && typeof g3.__canalRecallSmallPanes === "boolean") return g3.__canalRecallSmallPanes;
+      const e = search === void 0 ? g3.process?.env?.SMALL_PANES : void 0;
+      return e === void 0 || e === "" || e !== "0";
     } catch {
-      return ERA_WINDOWS_DEFAULT;
+      return true;
     }
   }
-  var ERA_SHAPE = {
-    canal: { pitchM: 1.94, occupancy: 0.66, height: 0.715 },
-    c19: { pitchM: 2.03, occupancy: 0.58, height: 0.69 },
-    school: { pitchM: 1.94, occupancy: 0.6, height: 0.56 }
-  };
-  var SHUTTERED_OCCUPANCY = 0.55;
-  var isEra = (a) => a in ERA_SHAPE;
-  function eraPreset(archetype, style, preset) {
-    if (!isEra(archetype)) return preset;
-    if (preset.openingGroup || preset.groundAssembly || preset.entranceAssembly || preset.facadeAssembly || preset.windows === 1) return preset;
-    const s = ERA_SHAPE[archetype];
-    if (archetype === "school") {
-      if (style > 1) return preset;
-      return { ...preset, proportions: "balanced", openingOccupancy: s.occupancy, openingHeight: s.height, sash: "paired-transom", trimDensity: "restrained", lintel: preset.lintel ?? "none", frameCm: 9 };
-    }
-    if (archetype === "c19") return preset.openingOccupancy !== void 0 && preset.openingOccupancy > s.occupancy ? { ...preset, openingOccupancy: s.occupancy } : preset;
-    return { ...preset, openingOccupancy: preset.shutters ? SHUTTERED_OCCUPANCY : s.occupancy, openingHeight: Math.max(preset.openingHeight ?? 0, s.height) };
+  var CANAL_LARGE_STYLES = [7, 8];
+  function panePreset(archetype, style, preset) {
+    return archetype === "canal" && CANAL_LARGE_STYLES.includes(style) && preset.sash === void 0 ? { ...preset, sash: "transom" } : preset;
   }
+  var C19_SMALL_BASE = 6;
 
   // src/canalRecall/look/c19Windows.ts
   var C19_WINDOWS_DEFAULT = true;
@@ -14795,7 +14817,9 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   var MODERN_FIX = modernWindowsOn();
   var ERA_FIX = eraWindowsOn();
   var listedPreset = (archetype, style) => C19_FIX && archetype === "c19" && C19_CORRECTED[style] || MODERN_FIX && archetype === "modern" && MODERN_CORRECTED[style] || BAY_STYLES[archetype][style];
-  var bayPreset = (archetype, style) => ERA_FIX ? eraPreset(archetype, style, listedPreset(archetype, style)) : listedPreset(archetype, style);
+  var PANES_FIX = smallPanesOn();
+  var panedPreset = (archetype, style) => PANES_FIX ? panePreset(archetype, style, listedPreset(archetype, style)) : listedPreset(archetype, style);
+  var bayPreset = (archetype, style) => ERA_FIX ? eraPreset(archetype, style, panedPreset(archetype, style)) : panedPreset(archetype, style);
   var RESTRAINED_SHOP_CELL = { groundShop: "shopCafe", shopCafe: "shopCafe", shopBar: "shopBar", shopWindow: "shopWindow", shopDeli: "shopWindow", shopFlorist: "shopWindow", shopBike: "shopWindow" };
   var sharedRestrainedShops = newbuildFamilyEnabled() || buurtKitEnabled();
   var KIT_GROUND_SHARED = /* @__PURE__ */ new Set([PLAN_ZUID_CASEMENT, PLAN_ZUID_PAIRED]);
@@ -14810,9 +14834,16 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   }
   var entries = [];
   var cellLayers = /* @__PURE__ */ new Map();
+  var C19_SMALL_LAYER = -1;
   for (const archetype of ARCHETYPES) for (const [style] of BAY_STYLES[archetype].entries()) for (const kind of BAY_KINDS) {
     if (isShopKind(kind) && style !== 0) continue;
     const key = cellKey(archetype, style, kind);
+    if (archetype === "canal" && style === 4 && kind === "groundDoor") {
+      cellLayers.set(key, cellLayers.get(cellKey("canal", 3, kind)));
+      C19_SMALL_LAYER = entries.length;
+      entries.push({ archetype: "c19", style: C19_SMALL_BASE, kind: "upper", smallPanes: true });
+      continue;
+    }
     if (!cellLayers.has(key)) {
       cellLayers.set(key, entries.length);
       entries.push({ archetype, style, kind });
