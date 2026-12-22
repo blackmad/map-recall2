@@ -12584,8 +12584,9 @@
   "lod2": {
    "sourceHash": "90fd3cd40116f7df",
    "buildVersion": 6,
-   "bytes": 18172,
-   "triangles": 719
+   "bytes": 11204,
+   "triangles": 320,
+   "cap": 320
   }
  },
  "prinsengracht-241": {
@@ -12596,8 +12597,9 @@
   "lod2": {
    "sourceHash": "d1e2556ec0092212",
    "buildVersion": 6,
-   "bytes": 15316,
-   "triangles": 539
+   "bytes": 11028,
+   "triangles": 319,
+   "cap": 320
   }
  },
  "herengracht-205": {
@@ -12608,8 +12610,22 @@
   "lod2": {
    "sourceHash": "dd6c97325fb088cf",
    "buildVersion": 6,
-   "bytes": 20796,
-   "triangles": 915
+   "bytes": 9836,
+   "triangles": 319,
+   "cap": 320
+  }
+ },
+ "singel-238-240": {
+  "sourceHash": "00d45a7d5cca1021",
+  "buildVersion": 2,
+  "bytes": 42508,
+  "triangles": 1792,
+  "lod2": {
+   "sourceHash": "00d45a7d5cca1021",
+   "buildVersion": 6,
+   "bytes": 11196,
+   "triangles": 320,
+   "cap": 320
   }
  }
 }

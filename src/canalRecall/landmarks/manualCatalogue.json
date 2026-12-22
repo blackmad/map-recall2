@@ -309019,5 +309019,189 @@
     ]
    ]
   }
+ },
+ {
+  "id": "singel-238-240",
+  "name": "Singel 238-240",
+  "modelUrl": "./models/singel-238-240.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012177522",
+   "NL.IMBAG.Pand.0363100012176311"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88842228,
+    52.37341577
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 14.2,
+   "widthMetres": 19.7
+  },
+  "surveyed": {
+   "anchor": [
+    4.88842228,
+    52.37341577
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012177522 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 20,
+  "galleryView": {
+   "yawDeg": 90,
+   "pitchDeg": 10
+  },
+  "bagYear": 1730,
+  "materialOverrides": {
+   "concrete": "#9b9994",
+   "stone": "#e9e4d6",
+   "frame": "#ece8de",
+   "dark": "#25282a",
+   "slate": "#57483f",
+   "gold": "#2b2d2e",
+   "glass": "#4e5f68",
+   "brick": "#6e5148",
+   "ochre": "#e6e2d8",
+   "red": "#99572c"
+  },
+  "attribution": {
+   "title": "Singel 238-240",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8885056,
+       52.3734355
+      ],
+      [
+       4.888506,
+       52.3734362
+      ],
+      [
+       4.8883321,
+       52.3734535
+      ],
+      [
+       4.8883338,
+       52.3734599
+      ],
+      [
+       4.8883104,
+       52.3734622
+      ],
+      [
+       4.8882951,
+       52.3734045
+      ],
+      [
+       4.8883882,
+       52.3733956
+      ],
+      [
+       4.8884055,
+       52.373394
+      ],
+      [
+       4.8884113,
+       52.3733934
+      ],
+      [
+       4.8884727,
+       52.3733875
+      ],
+      [
+       4.8884734,
+       52.3733903
+      ],
+      [
+       4.8884872,
+       52.3733959
+      ],
+      [
+       4.8884917,
+       52.3733954
+      ],
+      [
+       4.8884991,
+       52.3734169
+      ],
+      [
+       4.8885056,
+       52.3734355
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8885248,
+       52.3734884
+      ],
+      [
+       4.8882645,
+       52.3735143
+      ],
+      [
+       4.8882531,
+       52.3734712
+      ],
+      [
+       4.8883046,
+       52.3734661
+      ],
+      [
+       4.8883104,
+       52.3734622
+      ],
+      [
+       4.8883338,
+       52.3734599
+      ],
+      [
+       4.8883321,
+       52.3734535
+      ],
+      [
+       4.888506,
+       52.3734362
+      ],
+      [
+       4.8885063,
+       52.3734368
+      ],
+      [
+       4.8885123,
+       52.3734541
+      ],
+      [
+       4.8885169,
+       52.3734674
+      ],
+      [
+       4.8885351,
+       52.3734651
+      ],
+      [
+       4.8885422,
+       52.3734857
+      ],
+      [
+       4.8885244,
+       52.373488
+      ],
+      [
+       4.8885248,
+       52.3734884
+      ]
+     ]
+    ]
+   ]
+  }
  }
 ]

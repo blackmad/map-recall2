@@ -4791,6 +4791,16 @@
       "version": "dd6c97325fb088cf",
       "dateSource": "asset-update"
     },
+    "herengracht-205.lod1": {
+      "updatedAt": "2026-12-22T21:30:58.136Z",
+      "version": "4f2bb3a0bdd537fa",
+      "dateSource": "asset-update"
+    },
+    "herengracht-205.lod2": {
+      "updatedAt": "2026-12-22T21:31:00.292Z",
+      "version": "5f6ca475132b9391",
+      "dateSource": "asset-update"
+    },
     "herengracht-411-435": {
       "updatedAt": "2026-12-22T17:11:40.399Z",
       "version": "a84f0607953dd7cd",
@@ -11689,6 +11699,11 @@
     "singel-20-34.lod2": {
       "updatedAt": "2026-12-22T19:26:30.347Z",
       "version": "eb23ef4eb83b2ead",
+      "dateSource": "asset-update"
+    },
+    "singel-238-240": {
+      "updatedAt": "2026-12-22T21:35:15.068Z",
+      "version": "00d45a7d5cca1021",
       "dateSource": "asset-update"
     },
     "singel-381-385": {
