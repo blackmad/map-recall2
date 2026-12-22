@@ -62,6 +62,55 @@ export const BANKS_KEPT: readonly { at: Vec2; r: number; why: string }[] = [
   { at: [-3925.8, -1260.2], r: 60, why: "David's a5806a8e, Cornelis Lelylaan: the cut faces and the park overlap at the pavement's edge, 5.5 m2 of grass through what lies over it against 5 allowed (settle.test.ts)" },
 ];
 
+/** The paving a bank or a motorway's edge is drawn in; the carriageway and the cycle path stay. */
+export const FACED_LAYERS: readonly string[] = ['paving', 'square', 'gravel', 'parking'];
+/** What a marked bank draws in, by its tone on the air photo; a pale one is concrete and keeps its paving. */
+const FACING: Readonly<Record<string, string>> = { stone: 'klinker', green: BANK_LAYER };
+
+/** A paved polygon the survey marks as lying on a slope, in scene metres; `tone` off the air photo (tone-bank-facings.ts), none in the shade of a deck. */
+export interface BankFacing { rings: [number, number][][]; box: [number, number, number, number]; tone?: string }
+const inRing = (r: readonly [number, number][], x: number, y: number): boolean => { let on = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) on = !on; return on; };
+export const facingAt = (list: readonly BankFacing[], x: number, y: number): BankFacing | undefined => list.find(f => x >= f.box[0] && x <= f.box[2] && y >= f.box[1] && y <= f.box[3] && f.rings.reduce((on, r) => on !== inRing(r, x, y), false));
+export const onFacing = (list: readonly BankFacing[], x: number, y: number): boolean => !!facingAt(list, x, y);
+
+/** Move the faces `to` names a layer for out of the pale paving, in place; heights stay. Returns the square metres moved. */
+function repave(layers: Partial<Record<string, MeshArrays>>, to: (x: number, y: number, z: number) => string | undefined): number {
+  let m2 = 0;
+  for (const name of FACED_LAYERS) {
+    const m = layers[name]; if (!m?.indices.length) continue;
+    const p = m.positions, ix = m.indices, out: number[] = [];
+    for (let t = 0; t < ix.length; t += 3) {
+      const [a, b, c] = [ix[t] * 3, ix[t + 1] * 3, ix[t + 2] * 3], layer = to((p[a] + p[b] + p[c]) / 3, (p[a + 1] + p[b + 1] + p[c + 1]) / 3, (p[a + 2] + p[b + 2] + p[c + 2]) / 3);
+      if (!layer || layer === name) { out.push(ix[t], ix[t + 1], ix[t + 2]); continue; }
+      const d = (layers[layer] ??= { positions: [], uvs: [], indices: [] });
+      for (const q of [ix[t], ix[t + 1], ix[t + 2]]) { d.positions.push(p[q * 3], p[q * 3 + 1], p[q * 3 + 2]); d.uvs.push(m.uvs[q * 2], m.uvs[q * 2 + 1]); if (d.colors) d.colors.push(1, 1, 1); d.indices.push(d.positions.length / 3 - 1); }
+      m2 += Math.abs((p[b] - p[a]) * (p[c + 1] - p[a + 1]) - (p[b + 1] - p[a + 1]) * (p[c] - p[a])) / 2;
+    }
+    if (out.length < ix.length) layers[name] = { ...m, indices: out };
+  }
+  return m2;
+}
+/** The banks the survey marks, in their own material instead of pale pavement. */
+export const faceBanks = (layers: Partial<Record<string, MeshArrays>>, list: readonly BankFacing[]): number =>
+  list.length ? repave(layers, (x, y) => { const f = facingAt(list, x, y); return f && FACING[f.tone ?? 'stone']; }) : 0;
+
+/** Paving within this of a motorway's centreline, plus half its lanes, is its shoulder or its median. */
+export const MOTOR_EDGE_M = 9, OTHER_WAY_M = 9, MOTOR_LANE_M = 3.5, ON_DECK_M = 2;
+/**
+ * The paved strips along a motorway (its shoulders and median, the survey's `berm`) in the road's own asphalt, in place: nobody
+ * walks there, and the air photo shows them in the road's tone. In pale paving they started and stopped at every bridge. On the
+ * ground a strip near any other way keeps its paving; one on a deck (ON_DECK_M over the ground) has the motorway only.
+ */
+export function motorEdges(layers: Partial<Record<string, MeshArrays>>, ground: (x: number, y: number) => number, ways: readonly { tags: Record<string, string>; points: readonly Vec2[] }[]): number {
+  const motor = ways.filter(w => /^(motorway|trunk)(_link)?$/.test(w.tags.highway ?? ''));
+  if (!motor.length) return 0;
+  const by = new Near(1), other = new Near(1);
+  const line = (pts: readonly Vec2[], to: Near, reach: number) => { for (let i = 1; i < pts.length; i++) { const [ax, ay] = pts[i - 1], [bx, by_] = pts[i], n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by_ - ay))); for (let k = 0; k <= n; k++) to.add(ax + (bx - ax) * k / n, ay + (by_ - ay) * k / n, reach); } };
+  for (const w of motor) line(w.points, by, MOTOR_EDGE_M + (Number(w.tags.lanes) || 2) * MOTOR_LANE_M / 2);
+  for (const w of ways) if (w.tags.highway && !motor.includes(w)) line(w.points, other, OTHER_WAY_M);
+  return repave(layers, (x, y, z) => (by.has(x, y) && (!other.has(x, y) || z - ground(x, y) >= ON_DECK_M) ? 'asphalt' : undefined));
+}
+
 export interface BankStats { faces: number; m2: number }
 
 /** Move the paved faces on banks to BANK_LAYER, in place. `ways`: the ways' centrelines. */
