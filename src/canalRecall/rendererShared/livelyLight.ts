@@ -1,4 +1,4 @@
-// Livelier light (`?light=soft|bright`, lane lively-light 2026-12-22): one switch over three things.
+// Livelier light (`?light=today|soft|bright`, `bright` by default, lane lively-light 2026-12-22): one switch over three things.
 //
 //  1. Fill light from the sky. The hemisphere takes a bluer sky and a warmer street bounce, and leans toward the sun:
 //     a wall turned away from the sun used to draw one flat level whatever way it faced; now the side nearer the sun's
@@ -9,7 +9,7 @@
 //     exposure outweighs its contrast on any brick; only near-white gives up a little, where today it clips.
 //  3. Contact darkening (contactAo.ts) where walls meet the ground, under ledges and in corners.
 //
-// Off (`?light=today`, the default) nothing here runs: same rig object, no tone mapping, no pass.
+// Off (`?light=today`) nothing here runs: same rig object, no tone mapping, no pass.
 
 import { srgbToLinear, SKY } from '../look/sunny.js';
 import type { LightRigOptions } from './lightRig.js';
