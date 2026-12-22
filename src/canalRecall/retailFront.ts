@@ -24,7 +24,7 @@ import { archetypeFor, interiorTris, roomThemeFor } from './shopProps/archetypes
 import { intoRoom, ROOM, roomTris } from './shopProps/interiors.js';
 import { cellPaneGoodsOn, ROOM_MIN_DEPTH_M, roomGlassOn } from './shopCellRooms.js';
 import { SPEC_GLASS_TINT, tintToward } from './specRooms.js';
-import { boardWord, CHAIN_TEMPLATES, TEMPLATE_LOOKS, type RetailTemplate, type TemplateLook } from './retailTemplates.js';
+import { boardWord, CHAIN_TEMPLATES, CONNECTOR, signCutsOn, TEMPLATE_LOOKS, type RetailTemplate, type TemplateLook } from './retailTemplates.js';
 import { archRiseM, type GfFinish, type GfHead, type GfOpeningKind, type GfPier, type GroundFloorDraw } from './groundFloor/types.js';
 import { BLADE_CLEAR, TPL_BLADE } from './retailR3.js';
 import { frontPieces } from './spanDoors.js';
@@ -319,7 +319,10 @@ export function fitWord(text: string, availM: number, maxH: number, face?: TypeF
       if (h >= minLetterH(face, MIN_MULTIWORD_LETTER_H) - 1e-9) return { text: full, heightM: h, widthM: fullLayout.width * h };
     }
   }
+  const cuts = signCutsOn();
   for (let k = words.length; k >= 1; k--) {
+    // A shortened name never ends on a joining word (BOEKHANDEL VAN): drop it with the cut (`?signCuts=0` off).
+    if (cuts && k < words.length && k > 1 && CONNECTOR.test(words[k - 1])) continue;
     const t = words.slice(0, k).join(' '), { quads, width } = face ? typeLayout(face, t) : glyphLayout(t);
     if (!quads.length || width <= 0) continue;
     const heightM = Math.min(maxH, availM / width);
