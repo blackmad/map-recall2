@@ -33,6 +33,8 @@ const EXPLICIT_COMPONENTS: Partial<Record<string, NonNullable<ExtraContext['reci
 const FORCED_ONLY = new Set(['vertical-fins', 'rusticated-plinth', 'scaffolding', 'climbing-ivy', 'eared-surrounds', 'speklagen', 'row-cornice', 'row-heads', 'row-rustication', 'row-balcony', 'row-porch', 'row-stoop', 'row-glazing', 'row-shopfront', 'row-erker', 'row-floors', 'row-ground-wall', 'row-basement', 'row-sash', 'row-doorcase',
   // A converted pakhuis' loading-door bays (Prinseneiland, #516): stated by a row's design, never rolled.
   'row-warehouse-bay',
+  // Generated housing of 1945-1984 (2026-12-22): the block's own draw in postwarKit/fronts.ts, never generic probability.
+  'postwar-balcony-stacks', 'postwar-floor-bands', 'postwar-window-panels',
   // Post-war colour kit (2026-11-20): placed only by a pand's read in postwarKit/kit.ts, never by generic probability.
   'postwar-balcony-band', 'postwar-round-balconies', 'postwar-projecting-balconies', 'postwar-arcade', 'postwar-dark-erkers',
   'postwar-white-erkers', 'postwar-brick-erkers', 'postwar-stair-glazing',

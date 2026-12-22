@@ -10674,6 +10674,17 @@ void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c
       if (band) { bv = wsBarFade(3.0, fpx.x); barMean = (1.0 - bv) * 18.0 / wp; }
       float quarter = (px1 - px0) / 4.0;
       bars = bv * max(wsBarV(p, fw, py0, py1, px0 + quarter, 3.0), max(wsBarV(p, fw, py0, py1, px0 + 2.0 * quarter, 3.0), wsBarV(p, fw, py0, py1, px0 + 3.0 * quarter, 3.0)));
+    } else if (muntin > 6.5) {
+      // Post-war housing (look/postwarWindows.ts): 7 a wide light with a narrow casement at the right, 8 at the left, 9 two
+      // equal lights; the casement's toplight bar stops at the post (bayTextures.ts CASEMENT_*).
+      float xb = muntin > 8.5 ? xm : r.x + (r.y - r.x) * (muntin < 7.5 ? 0.66 : 0.34);
+      if (band) { bv = wsBarFade(5.0, fpx.x); barMean = (1.0 - bv) * 10.0 / wp; }
+      bars = bv * wsBarV(p, fw, py0, py1, xb, 5.0);
+      if (muntin < 8.5) {
+        float ca = muntin < 7.5 ? xb : px0, cb = muntin < 7.5 ? px1 : xb;
+        if (band) { bh = wsBarFade(3.0, fpx.y); barMean += (1.0 - bh) * 6.0 * (cb - ca) / (hp * wp); }
+        bars = max(bars, bh * wsBarH(p, fw, ca, cb, top - 0.3 * h, 3.0));
+      }
     } else if (muntin > 5.5) {
       // Lane C pass 3b, the T-window (bayTextures windowAt 't-window'): an undivided toplight over two leaves, the
       // mullion stopping at the toplight bar.
@@ -10694,7 +10705,7 @@ void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c
     float jambShade = 1.0 - 0.30 * jambed * exp(-min(max(p.x - px0, 0.0), max(px1 - p.x, 0.0)) / max(10.0, fpx.x));
     float barDropY = muntin < 1.5 ? top - 0.29 * h - 2.0 : muntin < 2.5 ? top - 0.27 * h - 2.0 : muntin < 3.5 ? top - 0.42 * h - 8.0 : muntin < 4.5 ? top - 0.5 * h - 3.0 : top - 0.27 * h - 2.0;
     float barShown = muntin > 3.5 && muntin < 4.5 ? (band ? wsBarFade(3.0, fpx.y) : 1.0) : bh;
-    float barShade = (muntin > 0.5 && muntin < 4.5) || muntin > 5.5 ? 1.0 - 0.22 * barShown * step(p.y, barDropY) * exp(-max(barDropY - p.y, 0.0) / max(3.5, fpx.y)) : 1.0;
+    float barShade = (muntin > 0.5 && muntin < 4.5) || (muntin > 5.5 && muntin < 6.5) ? 1.0 - 0.22 * barShown * step(p.y, barDropY) * exp(-max(barDropY - p.y, 0.0) / max(3.5, fpx.y)) : 1.0;
     float recessShade = headShade * jambShade * barShade;
     float fTop = smoothstep(0.0, max(1.6 * iyd, 1.0), r.w - p.y);
     float fBot = 1.0 - smoothstep(0.0, max(1.3 * iyd, 1.0), p.y - r.z);
@@ -14513,6 +14524,31 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     return { ...preset, openingOccupancy: s.occupancy, openingHeight: Math.max(preset.openingHeight ?? 0, s.height) };
   }
 
+  // src/canalRecall/look/postwarWindows.ts
+  var POSTWAR_WINDOWS_DEFAULT = true;
+  function postwarWindowsOn(search) {
+    try {
+      const g3 = globalThis;
+      const q2 = search ?? g3.location?.search;
+      if (q2) {
+        const v = new URLSearchParams(q2).get("postwarWindows");
+        if (v !== null && v !== "") return v !== "0";
+      }
+      if (search === void 0 && typeof g3.__canalRecallPostwarWindows === "boolean") return g3.__canalRecallPostwarWindows;
+      const e = search === void 0 ? g3.process?.env?.POSTWAR_WINDOWS : void 0;
+      return e === void 0 || e === "" ? POSTWAR_WINDOWS_DEFAULT : e !== "0";
+    } catch {
+      return POSTWAR_WINDOWS_DEFAULT;
+    }
+  }
+  var POSTWAR_FRAME = "#f4f3ee";
+  var BASE = { windows: 2, shape: "rect", shutters: false, paintedFrames: false, family: "punched", openingOccupancy: 0.7, openingHeight: 0.5, trimDensity: "restrained", lintel: "none", frameCm: 9, frameHex: POSTWAR_FRAME, sill: "board", wallMaterial: "brick" };
+  var POSTWAR_PRESETS = {
+    4: { ...BASE, sash: "wide-narrow" },
+    5: { ...BASE, sash: "two-lights" }
+  };
+  var WIDE_NARROW_SHARE = 37 / 70;
+
   // src/canalRecall/look/c19Windows.ts
   var C19_WINDOWS_DEFAULT = true;
   function c19WindowsOn(search) {
@@ -14530,19 +14566,19 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       return C19_WINDOWS_DEFAULT;
     }
   }
-  var BASE = { windows: 2, shape: "rect", shutters: false, paintedFrames: false, family: "masonry", openingOccupancy: 0.66, openingHeight: 0.69, sash: "transom", trimDensity: "restrained", lintel: "none", frameCm: 9 };
+  var BASE2 = { windows: 2, shape: "rect", shutters: false, paintedFrames: false, family: "masonry", openingOccupancy: 0.66, openingHeight: 0.69, sash: "transom", trimDensity: "restrained", lintel: "none", frameCm: 9 };
   var C19_CORRECTED = {
     // was: arched lintel, six-over-six. Now: a segmental brick relieving arch over the square head (Brederodestraat 21-33).
-    5: { ...BASE, sash: "t-window", head: "brick-arch" },
+    5: { ...BASE2, sash: "t-window", head: "brick-arch" },
     // was: flat stone lintel, six-over-six. Now: a flat brick soldier course.
-    6: { ...BASE, head: "brick-flat" },
+    6: { ...BASE2, head: "brick-flat" },
     // was: stepped pale blocks under an arched lintel. Pass 1 drew a white stone segmental hood; pass 3: the brick arch with
     // a white keystone (Brederodestraat 1-60, Kinkerstraat's arched side).
-    7: { ...BASE, sash: "t-window", head: "brick-arch", keystone: true },
+    7: { ...BASE2, sash: "t-window", head: "brick-arch", keystone: true },
     // was: stepped pale blocks under a flat lintel, balanced. Now: a white flat lintel and light jamb blocks (Lennepkade 5-9).
-    8: { ...BASE, proportions: "balanced", openingHeight: 0.66, head: "stone-flat", paleAccents: true },
+    8: { ...BASE2, proportions: "balanced", openingHeight: 0.66, head: "stone-flat", paleAccents: true },
     // was: dark frames, flat lintel, six-over-six. Now: dark sashes, a flat brick soldier course (Brederodestraat 25).
-    9: { ...BASE, sash: "t-window", frameTone: "dark", head: "brick-flat" }
+    9: { ...BASE2, sash: "t-window", frameTone: "dark", head: "brick-flat" }
   };
   var C19_KEYSTONE_OF_ARCH = 18 / 48;
   var BRICK_TONE = {
@@ -14694,16 +14730,16 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     }
   }
   var MODERN_DARK_FRAME = "#56626c";
-  var BASE2 = { windows: 2, shape: "rect", shutters: false, paintedFrames: false, family: "punched", openingOccupancy: 0.52, openingHeight: 0.6, trimDensity: "restrained", lintel: "none", frameCm: 11, sill: "board" };
+  var BASE3 = { windows: 2, shape: "rect", shutters: false, paintedFrames: false, family: "punched", openingOccupancy: 0.52, openingHeight: 0.6, trimDensity: "restrained", lintel: "none", frameCm: 11, sill: "board" };
   var MODERN_CORRECTED = {
     // brick, light frames: an opening casement under a toplight (1978 Dapperbuurt, 1981 Lennep block).
-    0: { ...BASE2, sash: "transom", wallMaterial: "brick" },
+    0: { ...BASE3, sash: "transom", wallMaterial: "brick" },
     // brick, dark frames: the same window in the grey-blue frame.
-    1: { ...BASE2, sash: "transom", frameTone: "dark", frameHex: MODERN_DARK_FRAME, wallMaterial: "brick" },
+    1: { ...BASE3, sash: "transom", frameTone: "dark", frameHex: MODERN_DARK_FRAME, wallMaterial: "brick" },
     // smooth, light frames: three lights, a toplight over two leaves (1950s portiek blocks).
-    2: { ...BASE2, sash: "paired-transom" },
+    2: { ...BASE3, sash: "paired-transom" },
     // smooth, dark frames: three lights in grey-blue.
-    3: { ...BASE2, sash: "paired-transom", frameTone: "dark", frameHex: MODERN_DARK_FRAME }
+    3: { ...BASE3, sash: "paired-transom", frameTone: "dark", frameHex: MODERN_DARK_FRAME }
   };
   var MODERN_DARK_STREETS = 0.2;
   var MODERN_DARK_DRAWN = 0.4;
@@ -14786,7 +14822,8 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   var C19_FIX = c19WindowsOn();
   var MODERN_FIX = modernWindowsOn();
   var ERA_FIX = eraWindowsOn();
-  var listedPreset = (archetype, style) => C19_FIX && archetype === "c19" && C19_CORRECTED[style] || MODERN_FIX && archetype === "modern" && MODERN_CORRECTED[style] || BAY_STYLES[archetype][style];
+  var POSTWAR_FIX = postwarWindowsOn();
+  var listedPreset = (archetype, style) => C19_FIX && archetype === "c19" && C19_CORRECTED[style] || MODERN_FIX && archetype === "modern" && MODERN_CORRECTED[style] || POSTWAR_FIX && archetype === "modern" && POSTWAR_PRESETS[style] || BAY_STYLES[archetype][style];
   var bayPreset = (archetype, style) => ERA_FIX ? eraPreset(archetype, style, listedPreset(archetype, style)) : listedPreset(archetype, style);
   var RESTRAINED_SHOP_CELL = { groundShop: "shopCafe", shopCafe: "shopCafe", shopBar: "shopBar", shopWindow: "shopWindow", shopDeli: "shopWindow", shopFlorist: "shopWindow", shopBike: "shopWindow" };
   var sharedRestrainedShops = newbuildFamilyEnabled() || buurtKitEnabled();
@@ -20665,6 +20702,142 @@ ${HIGHLIGHT_GLSL}`
   ];
   var POSTWAR_COMPONENT_IDS = new Set(POSTWAR_COMPONENTS.map((c) => c.id));
 
+  // src/canalRecall/postwarKit/fronts.ts
+  var POSTWAR_FRONTS_DEFAULT = true;
+  function postwarFrontsOn(search) {
+    try {
+      const g3 = globalThis;
+      const q2 = search ?? g3.location?.search;
+      if (q2) {
+        const v = new URLSearchParams(q2).get("postwarFronts");
+        if (v !== null && v !== "") return v !== "0";
+      }
+      if (search === void 0 && typeof g3.__canalRecallPostwarFronts === "boolean") return g3.__canalRecallPostwarFronts;
+      const e = search === void 0 ? g3.process?.env?.POSTWAR_FRONTS : void 0;
+      return e === void 0 || e === "" ? POSTWAR_FRONTS_DEFAULT : e !== "0";
+    } catch {
+      return POSTWAR_FRONTS_DEFAULT;
+    }
+  }
+  var FRONT_SHARES = {
+    "flat-1945": { balcony: 24 / 43, panelFront: 6 / 24, bands: 4 / 43, panels: 7 / 43 },
+    "flat-1965": { balcony: 7 / 11, panelFront: 6 / 7, bands: 3 / 11, panels: 2 / 11 },
+    "flat-1975": { balcony: 13 / 21, panelFront: 7 / 12, bands: 11 / 21, panels: 10 / 21 },
+    row: { balcony: 0, panelFront: 0, bands: 3 / 31, panels: 11 / 31 }
+  };
+  var DECK = { storeys: 6, lengthM: 35, depth: 1.2 };
+  var STACK = { halfW: 1.45, depth: 1.1, framedDepth: 0.75, slab: 0.16, rail: 1, bars: 9, maxStacks: 6, maxStoreys: 8, trisPerFloor: 68 };
+  var SLAB_HEX = "#cfccc3";
+  var FRAME_HEX = "#efece4";
+  var GLASS_HEX2 = "#5d6f7c";
+  function stackAxes(count, doorAxis, most = STACK.maxStacks) {
+    if (count < 3) return [];
+    const door = doorAxis ?? Math.floor(count / 2), inner = (i) => i > 0 && i < count - 1;
+    if (count < 5) return [[door + 1, door - 1, 1].find(inner) ?? 1];
+    for (let every = 5; ; every += 5) {
+      const out = [];
+      for (let i = 1; i < count - 1; i++) {
+        const m = ((i - door) % every + every) % every;
+        if (m === 1 || m === every - 1) out.push(i);
+      }
+      if (out.length <= Math.max(2, most)) return out;
+    }
+  }
+  function balconyStacks(c, s) {
+    const front2 = c.postwarFront;
+    if (!front2?.balcony || !front2.frontHex || c.readBalconies || c.layout.storeys < 2) return;
+    const row = windowSpans(c, 0).sort((a, b) => a.x - b.x), door = doorSpan(c);
+    const doorAxis = door && row.length ? row.reduce((best, w, i) => Math.abs(w.x - door.x) < Math.abs(row[best].x - door.x) ? i : best, 0) : null;
+    const floors = Math.min(STACK.maxStoreys, c.layout.storeys);
+    if (front2.balcony === "deck" && c.f.len >= DECK.lengthM) {
+      for (let k = 0; k < c.layout.storeys; k++) {
+        const z = storeyZ(c, k);
+        if (z + STACK.rail > c.top - 0.2 || s.room() < 24) break;
+        s.box(c.f, 0.15, c.f.len - 0.15, 0, DECK.depth, z - STACK.slab, z, SLAB_HEX, true);
+        s.box(c.f, 0.15, c.f.len - 0.15, DECK.depth - 0.06, DECK.depth, z + 0.06, z + STACK.rail, front2.frontHex, true, true);
+      }
+      return;
+    }
+    const most = Math.min(STACK.maxStacks, Math.floor(s.room() / (floors * STACK.trisPerFloor + 40)));
+    if (most < 1) return;
+    const framed = front2.balcony === "framed", depth = framed ? STACK.framedDepth : STACK.depth;
+    const back = shadeHex2(c.wallHex, 0.62);
+    for (const axis of stackAxes(row.length, doorAxis, most)) {
+      const x = row[axis].x, gap = Math.min(x - row[axis - 1].x - row[axis - 1].hw, row[axis + 1].x - row[axis + 1].hw - x);
+      const half = Math.min(STACK.halfW, gap - 0.08);
+      if (half < row[axis].hw + 0.1) continue;
+      const a0 = x - half, a1 = x + half;
+      if (a0 < 0.1 || a1 > c.f.len - 0.1) continue;
+      if (s.room() < floors * STACK.trisPerFloor + 40) return;
+      let topZ = 0;
+      for (let k = 0; k < floors; k++) {
+        const w = windowSpans(c, k).find((q2) => Math.abs(q2.x - x) < 1e-3), deck = storeyZ(c, k) + 0.04, rail3 = deck + STACK.rail;
+        const ceiling = Math.min(deck + c.layout.storeyM - STACK.slab, c.top - 0.25);
+        if (!w || rail3 + 0.3 > ceiling) break;
+        s.begin();
+        s.box(c.f, a0, a1, 0, depth, deck - STACK.slab, deck, SLAB_HEX, true);
+        if (framed) {
+          s.strip(c.f, a0, w.x - w.hw, 0.012, deck, ceiling, back, 4e-3);
+          s.strip(c.f, w.x + w.hw, a1, 0.012, deck, ceiling, back, 4e-3);
+          if (ceiling > w.z1 + 0.02) s.strip(c.f, w.x - w.hw, w.x + w.hw, 0.012, w.z1, ceiling, back, 4e-3);
+        }
+        const l = w.x - w.hw, r = w.x + w.hw, sill = Math.min(w.z0 + 0.03, w.z1 - 0.04);
+        if (sill > deck + 0.1) {
+          s.strip(c.f, l, r, 0.014, deck + 0.02, sill, FRAME_HEX, 6e-3);
+          s.strip(c.f, l + 0.08, w.x - 0.04, 0.022, deck + 0.1, sill - 0.05, GLASS_HEX2, 6e-3);
+          s.strip(c.f, w.x + 0.04, r - 0.08, 0.022, deck + 0.1, sill - 0.05, GLASS_HEX2, 6e-3);
+        }
+        const side = (at, sign) => ({ x0: c.f.x0 + c.f.ux * at, y0: c.f.y0 + c.f.uy * at, ux: c.f.nx, uy: c.f.ny, nx: c.f.ux * sign, ny: c.f.uy * sign, len: depth });
+        if (front2.front === "panel") s.box(c.f, a0, a1, depth - 0.05, depth, deck + 0.06, rail3, front2.frontHex, true, true);
+        else {
+          s.box(c.f, a0, a1, depth - 0.05, depth, rail3 - 0.06, rail3, front2.frontHex, true, true);
+          for (let i = 0; i <= STACK.bars; i++) {
+            const b = a0 + 0.04 + (a1 - a0 - 0.08) * i / STACK.bars;
+            s.slope(c.f, b - 0.018, b + 0.018, depth - 0.02, depth - 0.02, rail3 - 0.05, deck, front2.frontHex);
+          }
+        }
+        if (!framed) for (const [at, sign] of [[a0, -1], [a1, 1]]) {
+          const z0 = front2.front === "panel" ? deck + 0.06 : rail3 - 0.06;
+          s.strip(side(at, sign), 0, depth - 0.02, 0.01, z0, rail3, front2.frontHex, 0.01);
+        }
+        if (!s.commit()) break;
+        topZ = ceiling;
+      }
+      if (framed && topZ > 0) {
+        const z0 = storeyZ(c, 0) + 0.04 - STACK.slab, cap = topZ + STACK.slab;
+        s.begin();
+        for (const [f0, f12] of [[a0 - 0.1, a0], [a1, a1 + 0.1]]) s.box(c.f, f0, f12, 0, depth, z0, cap, SLAB_HEX, true, true);
+        s.box(c.f, a0, a1, 0, depth, topZ, cap, SLAB_HEX, true);
+        s.commit();
+      }
+    }
+  }
+  function floorBands(c, s) {
+    if (!c.postwarFront?.bands) return;
+    for (let k = 0; k < Math.min(10, c.layout.storeys); k++) {
+      const z = storeyZ(c, k);
+      drawClearBand(c, s, k, z - 0.11, z + 0.07, 0.06, "#dedbd2");
+    }
+  }
+  function windowPanels(c, s) {
+    const hex3 = c.postwarFront?.panelHex;
+    if (!hex3) return;
+    for (let k = 0; k < Math.min(8, c.layout.storeys); k++) {
+      const below = k > 0 ? windowSpans(c, k - 1) : [];
+      for (const w of windowSpans(c, k)) {
+        const under = below.find((q2) => Math.abs(q2.x - w.x) < 1e-3), z0 = under ? under.z1 + 0.08 : storeyZ(c, k) + 0.05, z1 = w.z0 - 0.06;
+        if (z1 - z0 < 0.3 || w.x - w.hw < 0.05 || w.x + w.hw > c.f.len - 0.05) continue;
+        s.strip(c.f, w.x - w.hw, w.x + w.hw, 8e-3, z0, z1, hex3, 4e-3);
+      }
+    }
+  }
+  var STYLES2 = ["postwar", "modern"];
+  var POSTWAR_FRONT_COMPONENTS = [
+    { id: "postwar-balcony-stacks", styles: STYLES2, p: 0, wide: true, street: true, group: "balcony", build: (c, s) => balconyStacks(c, s) },
+    { id: "postwar-floor-bands", styles: STYLES2, p: 0, wide: true, build: (c, s) => floorBands(c, s) },
+    { id: "postwar-window-panels", styles: STYLES2, p: 0, wide: true, build: (c, s) => windowPanels(c, s) }
+  ];
+
   // src/canalRecall/facadeExtras.ts
   function openBalconyStack(c, s, depth = 0.85) {
     if (!c.layout.storeys || c.recipe?.facadeAssembly && c.assemblyOwner === false) return;
@@ -21250,7 +21423,7 @@ ${HIGHLIGHT_GLSL}`
     "iron-balconies",
     "brick-fins"
   ];
-  var ALL_WALL = [...ORNAMENT_COMPONENTS, ...STREET_FURNITURE, ...postwarKitEnabled() ? POSTWAR_COMPONENTS : []];
+  var ALL_WALL = [...ORNAMENT_COMPONENTS, ...STREET_FURNITURE, ...postwarKitEnabled() ? POSTWAR_COMPONENTS : [], ...postwarFrontsOn() ? POSTWAR_FRONT_COMPONENTS : []];
   var WALL_COMPONENTS = [...FIRST.map((id) => ALL_WALL.find((c) => c.id === id)), ...ALL_WALL.filter((c) => !FIRST.includes(c.id))];
   var DEFINING_TRIM = /* @__PURE__ */ new Set(["white-window-frames", "white-lintels", "string-courses"]);
   var PROFILE_COMPONENTS = [...WALL_COMPONENTS.filter((comp) => comp.id === "door-surround"), ...WALL_COMPONENTS.filter((comp) => DEFINING_TRIM.has(comp.id)), ...WALL_COMPONENTS.filter((comp) => comp.id !== "door-surround" && !DEFINING_TRIM.has(comp.id))];

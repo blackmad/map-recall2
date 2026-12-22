@@ -127,7 +127,7 @@ const MODERN_FIX = modernWindowsOn();
 const ERA_FIX = eraWindowsOn();
 // Lane post-war housing (`?postwarWindows=1`, look/postwarWindows.ts): modern presets 4 and 5 are the two post-war cells.
 const POSTWAR_FIX = postwarWindowsOn();
-const listedPreset = (archetype: Archetype, style: number): BayStyle => (C19_FIX && archetype === 'c19' && C19_CORRECTED[style]) || (MODERN_FIX && archetype === 'modern' && MODERN_CORRECTED[style]) || (POSTWAR_FIX && archetype === 'modern' && POSTWAR_PRESETS[style]) || BAY_STYLES[archetype][style];
+export const listedPreset = (archetype: Archetype, style: number): BayStyle => (C19_FIX && archetype === 'c19' && C19_CORRECTED[style]) || (MODERN_FIX && archetype === 'modern' && MODERN_CORRECTED[style]) || (POSTWAR_FIX && archetype === 'modern' && POSTWAR_PRESETS[style]) || BAY_STYLES[archetype][style];
 export const bayPreset = (archetype: Archetype, style: number): BayStyle => ERA_FIX ? eraPreset(archetype, style, listedPreset(archetype, style)) : listedPreset(archetype, style);
 
 type Entry = { archetype: Archetype; style: number; kind: (typeof BAY_KINDS)[number]; layer: number; restrainedShop?: boolean; originalMasonry?: boolean; smooth?: boolean };
