@@ -684,6 +684,75 @@
     },
     {
       "date": "2026-12-22",
+      "title": "The oliebollen round is one ride now (?delivery=1)",
+      "text": "The order form is gone. You start on the bike beside the oliebollen stall with four bags in the crate, and one small ticket says where the first one goes and how a local would send you: every turn, by street name. Read the corner signs to find them; the bike rides slower on a delivery so you can. Someone waves at the door, and the next bag starts from there. Stuck? Ask the way, then see roughly where it is on the map, then follow the needle. There is still no clock. Add ?delivery=1 to the ride's address to try it.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-delivery-shift-before.jpg",
+          "alt": "A round seen from high above, with plates for the address, the bag's heat, warmer or colder, help, score and keys",
+          "caption": "Desktop, first bag — Before",
+          "guard": {
+            "kind": "single",
+            "reason": "the whole screen and camera changed: the two frames share no fixed part to compare"
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-delivery-shift-after.jpg",
+          "alt": "On the bike with four bags of oliebollen in the crate, a stall ahead, and one ticket with the address and the way",
+          "caption": "Desktop, first bag — After",
+          "guard": {
+            "kind": "single",
+            "reason": "the whole screen and camera changed: the two frames share no fixed part to compare"
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-delivery-start-phone-before.jpg",
+          "alt": "On a phone, a form with four orders to choose from in front of a dark title page",
+          "caption": "Phone, the start — Before",
+          "guard": {
+            "kind": "single",
+            "reason": "a form was replaced by the street: nothing shared to compare"
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-delivery-start-phone-after.jpg",
+          "alt": "On a phone, straight on the bike with the stall in view and one ticket under the street sign",
+          "caption": "Phone, the start — After",
+          "guard": {
+            "kind": "single",
+            "reason": "a form was replaced by the street: nothing shared to compare"
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-delivery-door.jpg",
+          "alt": "Someone in a warm coat waves beside the street at the end of a delivery",
+          "caption": "Someone waits at the door",
+          "guard": {
+            "kind": "single",
+            "reason": "new: nobody waited at the door before"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "A calmer riding screen",
+      "text": "While you ride there are now three things on screen: a blue sign with the street you are on, one card with where you are going, and the small map. Your score appears once you have answered something. The compass, the row of keys and the distance counter are gone; the keys are still in the help panel (press ?), and the distance is on the pause screen.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-riding-screen-before.jpg",
+          "alt": "The start of a ride with six panels: street, score and distance, destination, compass, neighbourhood and a row of keys",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-riding-screen-after.jpg",
+          "alt": "The same start with a blue sign, one card that says ride to Apollobuurt, and the small map",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Every window above a shop is back",
       "text": "Many houses with a shop on the ground floor had lost the last window of each floor above it: only the white frame was left on the wall. The windows are there again, on more than half of the shop houses in the centre.",
       "where": [
