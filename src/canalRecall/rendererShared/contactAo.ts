@@ -4,12 +4,18 @@
 // Written in plain WebGL2 so the scene keeps drawing straight into the canvas: no HDR target, no colour copy.
 //   1. The canvas's (multisampled) depth is resolved into one depth texture (blitFramebuffer needs the same format;
 //      the canvas does not say which it has, so the first draw tries the usual ones and keeps the one that works).
-//   2. Half size: how closed-in each pixel is, from SAMPLES depths on a spiral of `reachM` metres.
-//   3. Full size: blurred along the surface and multiplied onto the canvas. Nothing else is written.
+//   2. Small (every `shadeStep` pixels): how closed-in each pixel is, from SAMPLES depths on a spiral of `reachM` metres,
+//      and the surface's normal beside it, so that no later pass has to work it out again.
+//   3. Small: blurred along the surface, across and then down.
+//   4. Full size: laid onto the canvas from the four nearest small pixels on the same surface. Most of a frame has nothing
+//      to shade and stops after one lookup. Everything costly stays off the full size: on a Mac's 2880 x 1800 canvas a
+//      blur there cost 12 ms (2026-12-22).
 // A browser that can resolve none of the formats draws the frame without it.
 
 const SAMPLES = 10;
 const NEAR_SAMPLES = 8;
+/** Full-size pixels per small one: about 600 to 900 rows whatever the screen, as finer shade than that is not seen. */
+export const shadeStep = (height: number): number => Math.min(4, Math.max(2, Math.round(height / 600)));
 const FADE_M: readonly [number, number] = [70, 140];
 
 const VERTEX = `#version 300 es
@@ -22,11 +28,23 @@ precision highp sampler2D;
 uniform sampler2D uDepth;
 uniform mat4 uInv;
 uniform vec2 uSize;
+uniform int uStep;
+// The eye is at the origin, so a pixel's ray is the same at every depth and only the length needs the depth.
 vec3 worldAt(ivec2 at) {
   ivec2 p = clamp(at, ivec2(0), ivec2(uSize) - 1);
-  float d = texelFetch(uDepth, p, 0).r;
-  vec4 w = uInv * vec4((vec2(p) + 0.5) / uSize * 2.0 - 1.0, d * 2.0 - 1.0, 1.0);
-  return w.xyz / w.w;
+  vec2 xy = (vec2(p) + 0.5) / uSize * 2.0 - 1.0;
+  return (uInv[0].xyz * xy.x + uInv[1].xyz * xy.y + uInv[3].xyz) / (uInv[2].w * (texelFetch(uDepth, p, 0).r * 2.0 - 1.0) + uInv[3].w);
+}
+/** A unit vector in two bytes (octahedron). */
+vec2 pack(vec3 n) {
+  n /= abs(n.x) + abs(n.y) + abs(n.z);
+  return (n.z >= 0.0 ? n.xy : (1.0 - abs(n.yx)) * vec2(n.x >= 0.0 ? 1.0 : -1.0, n.y >= 0.0 ? 1.0 : -1.0)) * 0.5 + 0.5;
+}
+vec3 unpack(vec2 e) {
+  e = e * 2.0 - 1.0;
+  vec3 n = vec3(e, 1.0 - abs(e.x) - abs(e.y));
+  float t = max(-n.z, 0.0);
+  return normalize(n + vec3(n.x >= 0.0 ? -t : t, n.y >= 0.0 ? -t : t, 0.0));
 }
 /** The surface's normal toward the eye, from the nearer neighbour on each axis, so that it never spans a silhouette. */
 vec3 facing(ivec2 p, vec3 c) {
@@ -45,7 +63,7 @@ uniform float uNear;
 uniform float uNearReach;
 out vec4 o;
 void main() {
-  ivec2 p = ivec2(gl_FragCoord.xy) * 2;
+  ivec2 p = ivec2(gl_FragCoord.xy) * uStep;
   if (texelFetch(uDepth, p, 0).r >= 1.0) { o = vec4(1.0, 0.0, 0.0, 0.0); return; }
   vec3 c = worldAt(p);
   float dist = length(c);
@@ -84,7 +102,30 @@ void main() {
     line *= fade; proud *= fade;
   }
   open *= 1.0 - clamp(line * uNear, 0.0, 0.75);
-  o = vec4(mix(vec2(open, clamp(proud * 3.0, 0.0, 1.0) * (1.0 - smoothstep(12.0, 40.0, dist))).xyxy, vec4(1.0, 0.0, 1.0, 0.0), smoothstep(${FADE_M[0].toFixed(1)}, ${FADE_M[1].toFixed(1)}, dist)));
+  vec2 got = vec2(open, clamp(proud * 3.0, 0.0, 1.0) * (1.0 - smoothstep(12.0, 40.0, dist)));
+  o = vec4(mix(got, vec2(1.0, 0.0), smoothstep(${FADE_M[0].toFixed(1)}, ${FADE_M[1].toFixed(1)}, dist)), pack(n));
+}`;
+
+const BLUR = `${COMMON}
+uniform sampler2D uOpen;
+uniform ivec2 uAlong;
+out vec4 o;
+void main() {
+  ivec2 h = ivec2(gl_FragCoord.xy), last = textureSize(uOpen, 0) - 1;
+  vec4 here = texelFetch(uOpen, h, 0);
+  o = here;
+  vec4 at[4];
+  float any = 1.0 - here.r + here.g;
+  for (int i = 0; i < 4; i++) { at[i] = texelFetch(uOpen, clamp(h + uAlong * (i < 2 ? i - 2 : i - 1), ivec2(0), last), 0); any += 1.0 - at[i].r + at[i].g; }
+  if (any < 0.002) return;
+  vec3 c = worldAt(h * uStep), n = unpack(here.ba);
+  vec2 sum = here.rg; float w = 1.0, soft = 0.02 + 0.003 * length(c);
+  for (int i = 0; i < 4; i++) {
+    // By distance off this pixel's own plane, not from the eye: on a road seen at a slant the next row is metres away.
+    float k = exp(-abs(dot(worldAt(clamp(h + uAlong * (i < 2 ? i - 2 : i - 1), ivec2(0), last) * uStep) - c, n)) / soft);
+    sum += at[i].rg * k; w += k;
+  }
+  o.rg = sum / w;
 }`;
 
 const APPLY = `${COMMON}
@@ -93,21 +134,23 @@ uniform float uStrength;
 uniform float uProud;
 out vec4 o;
 void main() {
-  ivec2 p = ivec2(gl_FragCoord.xy);
-  if (texelFetch(uDepth, p, 0).r >= 1.0) discard;
+  ivec2 p = ivec2(gl_FragCoord.xy), last = textureSize(uOpen, 0) - 1;
+  vec2 at = vec2(p) / float(uStep), f = fract(at);
+  ivec2 h = ivec2(at);
+  // One filtered lookup between the four: nothing there, nothing to do.
+  vec2 all = textureLod(uOpen, (vec2(h) + 1.0) / vec2(last + 1), 0.0).rg;
+  if (1.0 - all.r + all.g < 0.002 || texelFetch(uDepth, p, 0).r >= 1.0) discard;
   vec3 c = worldAt(p);
-  float dist = length(c);
-  if (dist > ${FADE_M[1].toFixed(1)}) discard;
-  vec3 n = facing(p, c);
-  ivec2 h = p / 2, last = textureSize(uOpen, 0) - 1;
-  vec2 sum = vec2(0.0); float w = 0.0;
-  for (int y = -2; y <= 2; y++) for (int x = -2; x <= 2; x++) {
-    ivec2 q = clamp(h + ivec2(x, y), ivec2(0), last);
-    // By distance off this pixel's own plane, not from the eye: on a road seen at a slant the next row is metres away.
-    float k = exp(-abs(dot(worldAt(q * 2) - c, n)) / (0.02 + 0.003 * dist));
-    sum += texelFetch(uOpen, q, 0).rg * k; w += k;
+  float soft = 0.02 + 0.003 * length(c), w = 0.0;
+  vec2 sum = vec2(0.0);
+  for (int i = 0; i < 4; i++) {
+    ivec2 q = min(h + ivec2(i & 1, i >> 1), last);
+    vec4 small = texelFetch(uOpen, q, 0);
+    vec2 b = mix(1.0 - f, f, vec2(i & 1, i >> 1)) + 0.05;
+    float k = b.x * b.y * exp(-abs(dot(worldAt(q * uStep) - c, unpack(small.ba))) / soft);
+    sum += small.rg * k; w += k;
   }
-  vec2 got = w > 0.001 ? sum / w : vec2(1.0, 0.0);
+  vec2 got = w > 0.0005 ? sum / w : vec2(1.0, 0.0);
   // Shade is never black: a corner keeps its colour, only deeper and a touch cooler than the wall.
   float k = pow(got.x, uStrength);
   // Drawn doubled (2 x source x canvas), so that an edge can also catch a little light.
@@ -123,13 +166,16 @@ export interface ContactAoOptions {
 }
 
 interface Resources {
-  occlusion: WebGLProgram; apply: WebGLProgram; vao: WebGLVertexArrayObject;
-  depth: WebGLTexture; depthFbo: WebGLFramebuffer; open: WebGLTexture; openFbo: WebGLFramebuffer;
+  occlusion: WebGLProgram; blur: WebGLProgram; apply: WebGLProgram; vao: WebGLVertexArrayObject;
+  depth: WebGLTexture; depthFbo: WebGLFramebuffer; open: WebGLTexture; openFbo: WebGLFramebuffer; across: WebGLTexture; acrossFbo: WebGLFramebuffer;
   width: number; height: number;
 }
 
-/** Bytes the pass holds at a drawing-buffer size: the depth copy (4 a pixel) and the half-size result (2 a pixel). */
-export const contactAoBytes = (width: number, height: number): number => width * height * 4 + Math.ceil(width / 2) * Math.ceil(height / 2) * 2;
+/** Bytes the pass holds at a drawing-buffer size: the depth copy and two small targets, 4 a pixel each. */
+export const contactAoBytes = (width: number, height: number): number => {
+  const step = shadeStep(height);
+  return width * height * 4 + Math.ceil(width / step) * Math.ceil(height / step) * 8;
+};
 
 export class ContactAo {
   /** null until the first draw; 0 when no depth format could be resolved here. */
@@ -190,15 +236,18 @@ export class ContactAo {
       }
       if (!depth) { this.depthFormat = 0; this.res = null; return null; }
     }
-    const [open, openFbo] = this.target(gl, gl.RG8, Math.ceil(width / 2), Math.ceil(height / 2), gl.COLOR_ATTACHMENT0);
+    const step = shadeStep(height), small = () => this.target(gl, gl.RGBA8, Math.ceil(width / step), Math.ceil(height / step), gl.COLOR_ATTACHMENT0);
+    const [across, acrossFbo] = small(), [open, openFbo] = small();
+    // Still bound: the full-size pass reads it filtered.
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     return this.res = {
-      occlusion: this.res?.occlusion ?? this.program(gl, OCCLUSION), apply: this.res?.apply ?? this.program(gl, APPLY),
-      vao: this.res?.vao ?? gl.createVertexArray()!, depth: depth[0], depthFbo: depth[1], open, openFbo, width, height,
+      occlusion: this.res?.occlusion ?? this.program(gl, OCCLUSION), blur: this.res?.blur ?? this.program(gl, BLUR), apply: this.res?.apply ?? this.program(gl, APPLY),
+      vao: this.res?.vao ?? gl.createVertexArray()!, depth: depth[0], depthFbo: depth[1], open, openFbo, across, acrossFbo, width, height,
     };
   }
 
   private release(gl: WebGL2RenderingContext, r: Resources): void {
-    gl.deleteTexture(r.depth); gl.deleteTexture(r.open); gl.deleteFramebuffer(r.depthFbo); gl.deleteFramebuffer(r.openFbo);
+    gl.deleteTexture(r.depth); gl.deleteTexture(r.open); gl.deleteTexture(r.across); gl.deleteFramebuffer(r.depthFbo); gl.deleteFramebuffer(r.openFbo); gl.deleteFramebuffer(r.acrossFbo);
   }
 
   /**
@@ -216,13 +265,15 @@ export class ContactAo {
     gl.depthMask(false); gl.colorMask(true, true, true, true);
     gl.bindVertexArray(r.vao);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, r.depth); gl.bindSampler(0, null);
+    const step = shadeStep(height), smallW = Math.ceil(width / step), smallH = Math.ceil(height / step);
     const pass = (program: WebGLProgram, fbo: WebGLFramebuffer | null, w: number, h: number) => {
       gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, w, h); gl.useProgram(program);
       gl.uniform1i(gl.getUniformLocation(program, 'uDepth'), 0);
       gl.uniformMatrix4fv(gl.getUniformLocation(program, 'uInv'), false, worldFromClip);
       gl.uniform2f(gl.getUniformLocation(program, 'uSize'), width, height);
+      gl.uniform1i(gl.getUniformLocation(program, 'uStep'), step);
     };
-    pass(r.occlusion, r.openFbo, Math.ceil(width / 2), Math.ceil(height / 2));
+    pass(r.occlusion, r.openFbo, smallW, smallH);
     // Clip y per metre at unit depth: the length of the projection's y row.
     const pxPerM = Math.hypot(clipFromWorld[1], clipFromWorld[5], clipFromWorld[9]) / Math.hypot(clipFromWorld[3], clipFromWorld[7], clipFromWorld[11]) * height / 2;
     gl.uniform1f(gl.getUniformLocation(r.occlusion, 'uReach'), options.reachM);
@@ -230,8 +281,16 @@ export class ContactAo {
     gl.uniform1f(gl.getUniformLocation(r.occlusion, 'uNear'), options.near || options.proud ? Math.max(options.near ?? 0, 1e-4) : 0);
     gl.uniform1f(gl.getUniformLocation(r.occlusion, 'uNearReach'), options.nearM ?? 0.4);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.activeTexture(gl.TEXTURE1); gl.bindSampler(1, null);
+    for (const [from, to, x, y] of [[r.open, r.acrossFbo, 1, 0], [r.across, r.openFbo, 0, 1]] as const) {
+      pass(r.blur, to, smallW, smallH);
+      gl.bindTexture(gl.TEXTURE_2D, from);
+      gl.uniform1i(gl.getUniformLocation(r.blur, 'uOpen'), 1);
+      gl.uniform2i(gl.getUniformLocation(r.blur, 'uAlong'), x, y);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
     pass(r.apply, null, width, height);
-    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, r.open); gl.bindSampler(1, null);
+    gl.bindTexture(gl.TEXTURE_2D, r.open);
     gl.uniform1i(gl.getUniformLocation(r.apply, 'uOpen'), 1);
     gl.uniform1f(gl.getUniformLocation(r.apply, 'uStrength'), options.strength);
     gl.uniform1f(gl.getUniformLocation(r.apply, 'uProud'), options.proud ?? 0);

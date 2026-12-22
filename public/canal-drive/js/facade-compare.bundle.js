@@ -20782,7 +20782,7 @@ ${HIGHLIGHT_GLSL}`
   var DARKGREEN = "#2c4f33";
   var CONCRETE = "#b9b5ac";
   var GLASS3 = "#5d6f7c";
-  var FLOWERS = ["#e84a7f", "#f2b92e", "#ffffff", "#c04fd0", "#ff7a45", "#e8573d"];
+  var FLOWERS = [["#e05a86", "#f7d3de"], ["#f0bd3c", "#fff1c4"], ["#f7f4ec", "#e8b04a"], ["#8f74c2", "#ddd2ee"], ["#f0804f", "#fbe0b8"], ["#d9503c", "#f6c9c0"]];
   var SHUTTERS = ["#2c4f33", "#1f3550", "#7a1f2b", "#2a2a2a", "#3f6f5a"];
   var pickOf2 = (list, r) => list[Math.floor(r * list.length) % list.length];
   var bayCentre = (l, i) => (l.gridStartM ?? 0) + (i + 0.5) * l.bayWidthM;
@@ -20823,7 +20823,7 @@ ${HIGHLIGHT_GLSL}`
       if (w.z0 < floor + 0.35 || w.hw < 0.25) continue;
       const z = w.z0, hw = w.hw + 0.04;
       s.box(c.f, w.x - hw, w.x + hw, 0, 0.3, z - 0.25, z, WOOD, true);
-      s.box(c.f, w.x - hw + 0.02, w.x + hw - 0.02, 0.05, 0.32, z, z + 0.2, pickOf2(FLOWERS, r + i * 0.17));
+      s.flowers(c.f, w.x - hw + 0.02, w.x + hw - 0.02, 0.05, 0.32, z, z + 0.2, pickOf2(FLOWERS, r + i * 0.17));
     }
   }
   function clearOfDoors(c, a0, a1, margin = 0.04) {
@@ -20867,7 +20867,7 @@ ${HIGHLIGHT_GLSL}`
       const x = w.x;
       if (w.z0 < z - 0.05 || doors.some((d) => Math.abs(x - d.x) < d.hw + 0.55)) continue;
       s.box(c.f, x - 0.5, x + 0.5, 0, 0.28, z - 0.22, z, "#3a3f45", true);
-      s.box(c.f, x - 0.48, x + 0.48, 0.04, 0.3, z, z + 0.22, pickOf2(FLOWERS, r * 3 + i * 0.29));
+      s.flowers(c.f, x - 0.48, x + 0.48, 0.04, 0.3, z, z + 0.22, pickOf2(FLOWERS, r * 3 + i * 0.29));
     }
   }
   var ALL = ["canal", "c19", "school", "postwar", "modern", "tower"];
@@ -20982,7 +20982,7 @@ ${HIGHLIGHT_GLSL}`
         for (const [i, q2] of windowPartPlan("flower-boxes", c, 0).parts.entries()) {
           const t = q2.z0 + 0.25;
           s.box(c.f, q2.a0, q2.a1, 0, 0.3, t - 0.25, t, WOOD, true);
-          s.box(c.f, q2.a0 + 0.02, q2.a1 - 0.02, 0.05, 0.32, t, t + 0.2, pickOf2(FLOWERS, r + i * 0.17));
+          s.flowers(c.f, q2.a0 + 0.02, q2.a1 - 0.02, 0.05, 0.32, t, t + 0.2, pickOf2(FLOWERS, r + i * 0.17));
         }
         return;
       }
@@ -20994,7 +20994,7 @@ ${HIGHLIGHT_GLSL}`
       for (const [i, x] of windowXs(c).slice(0, 4).entries()) {
         if (fit && fit.some((w) => Math.abs(w.x - x) < 0.01 && w.z0 < z - 0.5)) continue;
         s.box(c.f, x - 0.5, x + 0.5, 0, 0.3, z - 0.25, z, WOOD, true);
-        s.box(c.f, x - 0.48, x + 0.48, 0.05, 0.32, z, z + 0.2, pickOf2(FLOWERS, r + i * 0.17));
+        s.flowers(c.f, x - 0.48, x + 0.48, 0.05, 0.32, z, z + 0.2, pickOf2(FLOWERS, r + i * 0.17));
       }
     } },
     { id: "ground-flower-boxes", styles: ["canal", "c19"], p: 0.2, build: (c, s, r) => {
@@ -21004,7 +21004,7 @@ ${HIGHLIGHT_GLSL}`
         for (const [i, q2] of windowPartPlan("ground-flower-boxes", c, 0).parts.entries()) {
           const t = q2.z0 + 0.22;
           s.box(c.f, q2.a0, q2.a1, 0, 0.28, t - 0.22, t, "#3a3f45", true);
-          s.box(c.f, q2.a0 + 0.02, q2.a1 - 0.02, 0.04, 0.3, t, t + 0.22, pickOf2(FLOWERS, r * 3 + i * 0.29));
+          s.flowers(c.f, q2.a0 + 0.02, q2.a1 - 0.02, 0.04, 0.3, t, t + 0.22, pickOf2(FLOWERS, r * 3 + i * 0.29));
         }
         return;
       }
@@ -21015,7 +21015,7 @@ ${HIGHLIGHT_GLSL}`
       for (const [i, x] of windowXs(c).slice(0, 3).entries()) {
         if (doorX(c) != null && Math.abs(x - doorX(c)) < 0.8) continue;
         s.box(c.f, x - 0.5, x + 0.5, 0, 0.28, z - 0.22, z, "#3a3f45", true);
-        s.box(c.f, x - 0.48, x + 0.48, 0.04, 0.3, z, z + 0.22, pickOf2(FLOWERS, r * 3 + i * 0.29));
+        s.flowers(c.f, x - 0.48, x + 0.48, 0.04, 0.3, z, z + 0.22, pickOf2(FLOWERS, r * 3 + i * 0.29));
       }
     } },
     // Never dice (p 0, feedback dbb22e75 2026-12-18 on Tweede Van der Helststraat: "these boxes look kinda dumb against the
