@@ -3,6 +3,64 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Buildings at their real height",
+      "text": "Almost 600 buildings and parts of buildings had no known height and were all drawn three floors high. They now have a measured one: the Parnassustoren is 57 metres tall again, and the odd coloured towers beside low houses are gone. Bay windows also have the brick of their own house.",
+      "where": [
+        4.961073,
+        52.320973
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-nine-metres-before.jpg",
+          "alt": "A street of low houses with an orange and a cream tower against them",
+          "caption": "Joke Smitstraat — Before",
+          "guard": {
+            "target": [
+              0.32,
+              0.22,
+              0.09,
+              0.27
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-nine-metres-after.jpg",
+          "alt": "The same street with only the houses",
+          "caption": "Joke Smitstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The Oranjesluizen are open water again",
+      "text": "The long walls of the lock were drawn as rows of houses with windows, right beside the water. You now look over them to the IJ.",
+      "where": [
+        4.9608,
+        52.3818
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-lock-walls-before.jpg",
+          "alt": "A lock between two long brick buildings with windows",
+          "caption": "Oranjesluizen — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              0.4,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-lock-walls-after.jpg",
+          "alt": "The same lock with low walls and a view over the water",
+          "caption": "Oranjesluizen — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "No more lift shafts on low houses",
       "text": "Many terraced houses had a big beige box on the roof: a lift shaft, on a house of two or three floors. Lift shafts and air conditioners now stand only on buildings tall enough for them, and solar panels no longer stick out over the front. That clears about 50,000 roofs.",
       "where": [

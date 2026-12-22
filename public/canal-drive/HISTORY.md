@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## Buildings that were all 9 m high (random ride 10, 2026-12-22)
+
+`ride:random -- --seed 743`, 12 pictures looked at.
+
+- **An orange and a cream tower against two-storey houses** (Joke Smitstraat 52.32097,4.96107). They are 5 m2 bays that OpenStreetMap maps as outlines of their own. An outline without a height was drawn 9 m high.
+  `measure-guessed-heights.ts` had put that right in October for outlines the register does not hold (tier 4), not for those drawn in place of a register building (tier 2): 790 of them. Among them the Parnassustoren (57 m),
+  the VUmc clinic (23 m), Lab O|2 (57 m) and 300 more over 11 m; 130 were lower than 7 m.
+- **The rule** is `osmPieces.ts`, the survey `scripts/settle-osm-pieces.ts --survey` (OpenStreetMap, AHN4, 3DBAG for buildings after 2020), the list `scripts/data/osm-pieces.json`: 586 heights, a sliver never taller than its
+  own building, a `layer=1` bay starts at the first floor. 134 stay at 9 m: roofs, outlines drawn by their parts, and houses of 2023 and later nobody measured.
+- **The walls of the Oranjesluizen were houses with windows** (4 outlines `lock_wall`), and 66 columns at the Science Park stood as coloured 9 m poles with nothing on them. They are out of the tiles.
+- **Every piece drew its own brick.** 528 pieces now carry `pieceOf`, and `drawnOwnerId` gives them the year, wall run and dice of the building they belong to.
+- `check:osm-pieces` fails when a tile rebuild brings any of it back. After a rebuild of building-tiles run it with `--write`.
+
 ## Garden sheds take the brick of their houses (random ride 9, 2026-12-22)
 
 `ride:random -- --seed 631`, 11 pictures looked at.

@@ -37,7 +37,7 @@ import { measuredWallForYear, measuredWallsEnabled } from './look/measuredWalls.
 import { decodeWallRows, decodeWallRunHexes } from './look/wallRows.js';
 import { wallRunsOn } from './look/wallFamilies.js';
 import { CONTEXTUAL_BUILDING_COLOURS, FACADE_STYLE_COLOURS, PERIOD_FROM, materialWallDisplayPrior, type ContextualBuildingColour } from './look/palette.js';
-import { BUILDING_FACT_ZOOM, BUILDING_TYPES, pieceOwnerId, plausibleYear, shortBuildingId, type BuildingFactTile } from './buildingFacts.js';
+import { BUILDING_FACT_ZOOM, BUILDING_TYPES, drawnOwnerId, plausibleYear, shortBuildingId, type BuildingFactTile } from './buildingFacts.js';
 
 export const FACADE_STYLES = ['canal', 'c19', 'school', 'postwar', 'modern', 'tower'] as const;
 export type FacadeStyle = (typeof FACADE_STYLES)[number];
@@ -227,7 +227,7 @@ export function constructionYearEnricher(baseUrl: string, fetchImpl: typeof fetc
     return (features: Feature[]) => {
       if (!rows) return;
       for (const feature of features) {
-        const drawnId = String(feature.properties?.id ?? ''), id = pieceOwnerId(drawnId);
+        const drawnId = String(feature.properties?.id ?? ''), id = drawnOwnerId(feature.properties);
         const row = rows[shortBuildingId(drawnId)] ?? rows[shortBuildingId(id)];
         if (row && plausibleYear(row[0])) {
           feature.properties.constructionYear = row[0];

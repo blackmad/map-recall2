@@ -17,6 +17,7 @@ import test from 'node:test';
 // Re-recorded 2026-12-17 evening after the day's merges moved the admission inputs again; only input hashes moved.
 // Re-recorded 2026-12-18 after the overnight ground/rail and sign-wall merges; only input hashes moved.
 // Re-recorded 2026-12-22 after the split outlines, the torn-down buildings and the opened passages (five building tiles); every cohort still reproduces, only their input hashes moved.
+// Re-recorded 2026-12-22 late after the measured heights of mapped outlines (scripts/settle-osm-pieces.ts); every cohort still reproduces, only the building tiles' hashes moved.
 import assert from 'node:assert/strict';
 import { auditFrontages } from './audit-frontages.ts';
 import { assessStreetAppearanceSourceAdmission } from './survey-admission.ts';
