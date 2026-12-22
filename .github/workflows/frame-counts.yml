@@ -8,22 +8,10 @@ name: Frame counts
 # Pull requests run it only when what the counted frames draw could change (2026-12-17: 31 count jobs per PR push starved
 # Canal CI of runners). Wide on purpose: all runtime source, page assets, data extracts, the build and the perf harness;
 # only tests, docs and the board/notes files are left out. Main runs it on every push.
+# 2026-12-22 (David, decision card): pull requests no longer run counts. The account runs only a few jobs at once and
+# report-only count jobs held most of them while merge groups waited. Main pushes and the nightly full matrix still
+# count. To undo, restore the pull_request block (paths list in git history before this line).
 on:
-  pull_request:
-    paths:
-      - 'src/**'
-      - 'public/**'
-      - 'scripts/perf/**'
-      - 'scripts/*.mjs'
-      - 'tests/perf/**'
-      - 'tests/e2e/**frame**'
-      - 'package.json'
-      - 'package-lock.json'
-      - 'playwright.config.ts'
-      - '.github/workflows/frame-counts.yml'
-      - '!**/*.test.ts'
-      - '!**/*.md'
-      - '!public/canal-drive/whats-new-notes.json'
   push:
     branches: [main]
   workflow_dispatch:
