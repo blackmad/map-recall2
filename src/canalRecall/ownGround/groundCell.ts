@@ -1023,7 +1023,7 @@ export function buildCell(input: CellInput): BuiltCell {
   if (input.water) {
     add('water', waterSurfaceMesh(input.water, CANAL_WATER_Z), 'water');
     // No municipal quay wall under a bridge deck (its arches) or across a landed platform (the Homomonument's steps bring their own walls).
-    const underDecks = input.decks.length ? underDeck(input.decks) : undefined, onPlatform = inLandedPlatform(input.landedPlatforms ?? []);
+    const underDecks = input.decks.length ? underDrawnDeck(underDeck(input.decks), input.deckRingsAround) : undefined, onPlatform = inLandedPlatform(input.landedPlatforms ?? []);
     // wetFaces (wetGroundEdges.ts, lane fb-ground2-20261120): the OSM shore under a wet-ground ring is buried, and the
     // ring's own edges over open water get the quay face (the Doelensluis terrace, 4c1344ce).
     const wetFaces = input.wetFaces !== false && !!input.wetGround?.length, inWet = wetFaces ? insideRings(input.wetGround!) : null;
@@ -1300,6 +1300,24 @@ const UNDER_DECK_LAND_M = 1.5;
 
 /** Layers that do not hide the land from above (vertical faces, thin marks on bands, the land itself). */
 const NOT_COVER: ReadonlySet<GroundLayer> = new Set<GroundLayer>(['land', 'kerb', 'bollard', 'furniture', 'hedge', 'deckBody', 'paint', 'tram', 'track']);
+
+/** A shore counts as under a deck this far beside the survey's deck, m. */
+const DECK_BESIDE_M = 1;
+/**
+ * `underDeck` where the survey has a deck. A measured deck's corridor is as wide on both sides as its widest part and reached
+ * up to 5 m past it over open water; the quay had no wall there and the sky showed under the pavement (Prins Hendrikkade
+ * 52.37805,4.90490). A corridor with none of the survey's decks in it is taken as it is.
+ */
+export function underDrawnDeck(under: (x: number, y: number) => boolean, rings: readonly (readonly Vec2[])[]): (x: number, y: number) => boolean {
+  const boxed = rings.filter(r => r.length > 2).map(r => { let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity; for (const [x, y] of r) { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); } return { on: insideRings([r]), a, b, c, d }; });
+  return (x, y) => {
+    if (!under(x, y)) return false;
+    const by = boxed.filter(q => x > q.a - DECK_NEAR_M && x < q.c + DECK_NEAR_M && y > q.b - DECK_NEAR_M && y < q.d + DECK_NEAR_M);
+    const m = DECK_BESIDE_M;
+    return !by.length || by.some(q => q.on(x, y) || q.on(x + m, y) || q.on(x - m, y) || q.on(x, y + m) || q.on(x, y - m));
+  };
+}
+const DECK_NEAR_M = 8;
 
 type PocketSurface = 'asphalt' | 'klinker' | 'paving';
 /** Does a ground-level street surface of the survey (`bridge`: one on a deck) with a hard top lie here (railTracks.ts `paved`)? Its gravel tram beds, verges and grass are not. */

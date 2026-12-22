@@ -217,7 +217,8 @@ export function quayWallMesh(geo: WaterGeometry, ground: HeightFn, defaultWaterZ
       if (len > 0.6) {
         const nx = dy / len, ny = -dx / len, ta = topAt(a, nx, ny), tb = topAt(b, nx, ny);
         const mid: Vec2 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], tm = topAt(mid, nx, ny);
-        if (Math.abs(ta - tb) > 0.08 || Math.abs(tm - (ta + tb) / 2) > 0.03) {
+        // Nor may a segment half under a bridge be left out, or drawn, whole.
+        if (Math.abs(ta - tb) > 0.08 || Math.abs(tm - (ta + tb) / 2) > 0.03 || (skip && (skip(a[0], a[1]) !== skip(b[0], b[1]) || skip(a[0], a[1]) !== skip(mid[0], mid[1])))) {
           const n = Math.ceil(len / 0.5);
           for (let k = 1; k < n; k++) pts.push([a[0] + dx * k / n, a[1] + dy * k / n]);
         }
