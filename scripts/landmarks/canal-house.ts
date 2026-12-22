@@ -18,7 +18,7 @@ export type HouseGable = GableOutline & {
   /** the brick of the wall below ends here, under the sill of the lowest light (default 5 cm under the shoulder) */ footY?: number;
   /** a hoist beam at this height */ hoist?: number;
 } & ({bell: Omit<Parameters<typeof bellGable>[4], 'brick' | 'stone' | 'flush' | 'footY'>} | {neck: Omit<Parameters<typeof scrollNeckGable>[4], 'brick' | 'stone' | 'flush' | 'footY'>}
-  | {/** a crowstep gable: each step's half width and top, from the widest up; `coping` the height of its cap stones */ step: {steps: [number, number][]; coping?: number; lights?: {s: number; w: number; y: [number, number]}[]}});
+  | {/** a crowstep gable: each step's half width and top, from the widest up; `coping` the height of its cap stones */ step: {steps: [number, number][]; /** the steps are points of one swept outline instead: the plain bell of a small house */ swept?: boolean; coping?: number; lights?: {s: number; w: number; y: [number, number]}[]}});
 export type CanalHouse = {
   /** index of the house's outline in the footprints file; a second front of one outline names it again, with `shell: null` */ k: number;
   tag: string; at: Line; wall: Col;
@@ -65,12 +65,12 @@ type Surface = {type: string; rings: number[][][]};
 export type RowSource = {surfaces: Surface[]; nativeRings: number[][][]; surfacePand: number[]};
 /** A crowstep gable in one outline, cap stones on its steps, its lights on the face. */
 function stepGable(b: BuildingTools, F: FR, brick: Col, axis: number, foot: number, g: Extract<HouseGable, {step: unknown}>['step'], c: {stone: Col; dark: Col; frame?: Col}) {
-  const right = g.steps.flatMap(([w, y], i): [number, number][] => [[w, i ? g.steps[i - 1][1] : foot], [w, y]]), cap = g.coping ?? 0.12;
+  const right = g.swept ? [[g.steps[0][0], foot], ...g.steps] as [number, number][] : g.steps.flatMap(([w, y], i): [number, number][] => [[w, i ? g.steps[i - 1][1] : foot], [w, y]]), cap = g.coping ?? 0.12;
   poly(b, F.f, axis, 0, [...right, ...[...right].reverse().map(([x, y]): [number, number] => [-x, y])], 0.45, brick, -0.45);
   g.steps.forEach(([w, y], i) => {
     const next = g.steps[i + 1]?.[0];
     if (next === undefined) slab(b, F.f, axis, y, 2 * w + 0.12, cap, 0.57, c.stone, -0.51);
-    else for (const e of [-1, 1]) slab(b, F.f, axis + e * (w + next + 0.06) / 2, y, w - next + 0.06, cap, 0.57, c.stone, -0.51);
+    else if (!g.swept) for (const e of [-1, 1]) slab(b, F.f, axis + e * (w + next + 0.06) / 2, y, w - next + 0.06, cap, 0.57, c.stone, -0.51);
   });
   for (const l of g.lights ?? []) faceWindow(b, F, l.s, l.y[0], l.w, l.y[1] - l.y[0], 0, {frame: c.frame ?? c.stone, dark: c.dark});
 }
@@ -105,7 +105,7 @@ export function canalRow(b: BuildingTools, source: RowSource, houses: CanalHouse
     if (!h.shell) return;
     const g = h.gable, foot = g ? g.footY ?? g.shoulderY - 0.05 : 0;
     // neighbours' depths differ by a few centimetres: two party walls of one length would lie in one plane
-    shell[h.k] = {depth: 11 + (i % 3) * 0.2, eaves: g ? g.shoulderY : h.cornice!.y[2], street: {a: h.at.A, n: h.at.N}, jog: {a: h.at.A, n: h.at.N},
+    shell[h.k] = {depth: 11 + (i % 3) * 0.2, eaves: g ? g.shoulderY : h.cornice?.y[2] ?? 0, street: {a: h.at.A, n: h.at.N}, jog: {a: h.at.A, n: h.at.N},
       ...(g ? {across: true, acrossOnFront: true, steps: [gableSeat(along(h.at, -0.3), along(h.at, h.at.L + 0.3), foot)]} : {}), ...h.shell};
   });
   const shells = houseShells(feet, source.surfacePand, rings, {a: houses[0].at.A, n: houses[0].at.N}, shell), partyWall = isParty(shells.party);

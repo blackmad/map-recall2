@@ -1,0 +1,37 @@
+{
+ "id": "singel-381-385",
+ "name": "Singel 381-385",
+ "heightMetres": 18.3,
+ "galleryView": {
+  "yawDeg": 277,
+  "pitchDeg": 10
+ },
+ "bagYear": 1900,
+ "surveyedSource": "BAG pand 0363100012177380 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012177380 Singel 385; 0363100012177123 Singel 383; 0363100012177124 Singel 381",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "pink": "#7d4d42",
+  "bronze": "#474448",
+  "ochre": "#8a5a35",
+  "red": "#8a2430",
+  "concrete": "#8d8a84",
+  "stone": "#e9e5da",
+  "frame": "#eeebe2",
+  "dark": "#24272a",
+  "slate": "#4a4c52",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68"
+ },
+ "attribution": {
+  "title": "Singel 381-385",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  8,
+  346,
+  161
+ ]
+}
