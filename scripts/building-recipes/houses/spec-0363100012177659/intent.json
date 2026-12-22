@@ -39,19 +39,6 @@
    "hoist": true,
    "id": "front0",
    "partyClip": true,
-   "shopfront": {
-    "colour": "#2b2725",
-    "fascia": true,
-    "name": "'t Zonnetje",
-    "entrance": "centre",
-    "glazing": "split",
-    "stallriser": "low",
-    "residentialDoor": {
-     "side": "left",
-     "colour": "#2a2a2a"
-    },
-    "evidence": "auto-place: osm-only (winkelfunctie,woonfunctie, woonfunctie, shop=tea); fascia colour measured on the strip 2022-12-15 span 2741-2967"
-   },
    "storeyHeights": [
     4.5,
     2.9,
@@ -66,7 +53,15 @@
    ],
    "windowShare": 0.52,
    "windowSurround": "sill",
-   "windows": "sash-6-over-6"
+   "windows": "sash-6-over-6",
+   "retailSlot": {
+    "paint": "#2b2725",
+    "residentialDoor": {
+     "side": "left",
+     "colour": "#2a2a2a"
+    },
+    "evidence": "auto-place: osm-only (winkelfunctie,woonfunctie, woonfunctie, shop=tea); fascia colour measured on the strip 2022-12-15 span 2741-2967"
+   }
   }
  ],
  "roof": {

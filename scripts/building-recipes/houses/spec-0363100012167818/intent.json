@@ -43,15 +43,6 @@
    "hoist": true,
    "id": "front0",
    "partyClip": true,
-   "shopfront": {
-    "colour": "#242122",
-    "fascia": true,
-    "name": "Studio Onrust",
-    "entrance": "centre",
-    "glazing": "split",
-    "stallriser": "low",
-    "evidence": "auto-place: osm-only (winkelfunctie, shop=clothes); fascia colour measured on the strip 2022-12-15 span 3437-3588"
-   },
    "storeyHeights": [
     4.5,
     2.9,
@@ -66,7 +57,11 @@
    ],
    "windowShare": 0.52,
    "windowSurround": "sill",
-   "windows": "t-window"
+   "windows": "t-window",
+   "retailSlot": {
+    "paint": "#242122",
+    "evidence": "auto-place: osm-only (winkelfunctie, shop=clothes); fascia colour measured on the strip 2022-12-15 span 3437-3588"
+   }
   }
  ],
  "roof": {

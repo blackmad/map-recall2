@@ -128,6 +128,19 @@ Free for Antigravity:
 11. **Per-trade templates for the remaining unknown shops** (list: `generic-shops/unknown-shops-20261218.csv`
     in the project files, ask David if you cannot reach it). (Items 7–10 and the Dec 18 ride shop notes landed in the 2026-12-20 batch.)
 
+13. **Shops still hidden in custom models** (2026-12-22, lane house-bays): 50 converted per-house intents wait for their
+    reinstall by "Fix weak large-building models" (list: /mnt/project-files/large-building-models/pand-list.json, second
+    list); 56 kind "large" models with shop rows still bake their shopfronts (large kit, no retail bays yet); 4
+    Bilderdijkstraat houses (bilder-079721, -152363, -153622, -153782) keep their shopfront because the slot leaves 4
+    open edges (3.7 m); 30 houses bake a shopfront where the extract has no shop row.
+    13 canal houses with a shop row draw a plain house ground floor (no shopfront in the intent). Street photos
+    (2024-12/2025-06): Herengracht 245A (Juicebrothers, white timber corner front), Keizersgracht 94 (Pancakes, awning) and
+    Geldersekade 90 (Wah Nam Hong) show a shopfront: give them a `retailSlot` once the photo is matched to the pand
+    (David rejected a corner shop drawn in the next building); Keizersgracht 248K (Purcy Bikes) is a souterrain shop and
+    is right as drawn; the rest are offices, a hotel and a GP (Herengracht 160, Kloveniersburgwal 97). 16 old hand-made
+    `experiments/ordinary-ten` models with shop rows have no recipe and need one first. 56 kind "large" models: the
+    live-retail thread adds large-kit bays on top of "Fix weak large-building models"' branch.
+
 ### P2 buildings (follow the modeling guide; acceptance is likeness to the photo)
 12. **Prinseneiland warehouse type**: landed in #481 (integrated 2026-12-20) — reusable `row-warehouse-bay` house-row component (centred loading-door bays, curved-top paired shutters with iron strap hinges, Juliet railings, `boogvensters`, spout-gable hoist beams + dark coping) with `prinseneiland-63-83` and `prinseneiland-5-25` (11 surveyed pands / 19 fronts).
 15. **Next landmark models from the queue**: `public/canal-drive/landmark-backlog.json` (how to pick and build:

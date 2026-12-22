@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Shops in single-house models open up",
+      "text": "Some shops looked closed: tall dark panes with no name and nothing inside, such as Queer Market and 't Zonnetje on the Haarlemmerdijk. They sat in houses modelled one at a time, which baked their own plain shop window, so the live shop never reached them. Those houses now leave the shop floor open for the live shop, with its sign and room: 44 houses so far, and 50 more follow when their models are rebuilt.",
+      "where": [
+        4.88801,
+        52.38211
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-house-bays-before.jpg",
+          "alt": "Haarlemmerdijk before: two shops drawn as tall dark panes with no sign",
+          "caption": "Haarlemmerdijk 41-45 — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.2,
+              0.3,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-house-bays-after.jpg",
+          "alt": "Haarlemmerdijk after: Queer Market and 't Zonnetje with signs and goods",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The big shopping centre in Noord",
       "text": "At Buikslotermeerplein a plain grey block stood where Decathlon and MediaMarkt are. The real building is there now: the car park behind its woven brick screens, the entrance on the square with the big signs, and the flats over the shops on the street.",
       "where": [
