@@ -3,6 +3,71 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Street doors for the homes above the shops",
+      "text": "Most Amsterdam shops have homes above them, and those homes have their own small door to the stairs, right beside the shop window. The ride left the doors out and filled the gap with plain wall. About 6,000 shop buildings now have them, and the shopfront runs right up to the door.",
+      "where": [
+        4.880876,
+        52.355228
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-home-doors-waxbar-before.jpg",
+          "alt": "A white shopfront with a strip of plain brick beside it",
+          "caption": "Wax Bar, Van Baerlestraat — Before",
+          "guard": {
+            "target": [
+              0.5,
+              0.28,
+              0.22,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-home-doors-waxbar-after.jpg",
+          "alt": "The same front with a white door at its left end and a pair of wooden doors where the brick was",
+          "caption": "Wax Bar, Van Baerlestraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-home-doors-sissyboy-before.jpg",
+          "alt": "A shopfront over half its building with an odd dark strip beside it",
+          "caption": "SISSY-BOY, Ceintuurbaan — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0.2,
+              0.3,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-home-doors-sissyboy-after.jpg",
+          "alt": "One white board across the whole building, with a dark house door between the shop windows",
+          "caption": "SISSY-BOY, Ceintuurbaan — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-home-doors-boekhandel-before.jpg",
+          "alt": "A green bookshop front, all glass",
+          "caption": "De Nieuwe Boekhandel, Bos en Lommerweg — Before",
+          "guard": {
+            "target": [
+              0.54,
+              0.35,
+              0.2,
+              0.26
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-home-doors-boekhandel-after.jpg",
+          "alt": "The same bookshop with a red pair of doors at its right end",
+          "caption": "De Nieuwe Boekhandel, Bos en Lommerweg — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Wind turbines over the harbour",
       "text": "The 46 large wind turbines of the harbour, Noord and the city's edge now stand where they really are, with their blades turning. You can see them from far off, for example by the Nieuwe Hemweg.",
       "where": [
