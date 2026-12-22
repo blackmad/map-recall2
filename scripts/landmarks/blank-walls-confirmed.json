@@ -149,5 +149,7 @@
   {"id": "chunk-face-schuyt-18-34", "at": [4.87119, 52.354882], "bearing": 156.6, "width": 7.5, "bottom": 0, "height": 11, "what": "closed brick beside one column of windows", "photo": "recording_2025-07-30_11-08-35_00646", "date": "2025-07-30"},
   {"id": "chunk-face-haarlemmer-23-47", "at": [4.893152, 52.37971], "bearing": 301.6, "width": 9.3, "bottom": 0, "height": 16.3, "what": "plain brick, the windows are at the canal end", "photo": "b_20241121_1354_Track01_Sphere_00387", "date": "2024-11-21"},
   {"id": "chunk-face-hooft-30-78", "at": [4.88268, 52.360927], "bearing": 66.1, "width": 9.3, "bottom": 10.8, "height": 4.8, "what": "brick and cornice above the two window storeys", "photo": "recording_2025-09-29_08-09-56_01234", "date": "2025-09-29"},
-  {"id": "chunk-face-bol-24-38-r1", "at": [4.890425, 52.35673], "bearing": 5.2, "width": 14.5, "bottom": 2.8, "height": 9.3, "what": "closed brick around three windows", "photo": "recording_2025-09-29_09-14-27_01101", "date": "2025-09-29"}
+  {"id": "chunk-face-bol-24-38-r1", "at": [4.890425, 52.35673], "bearing": 5.2, "width": 14.5, "bottom": 2.8, "height": 9.3, "what": "closed brick around three windows", "photo": "recording_2025-09-29_09-14-27_01101", "date": "2025-09-29"},
+  {"id": "esso-marnixstraat", "at": [4.87715, 52.369604], "bearing": 67.2, "width": 4.5, "bottom": 7.8, "height": 12, "what": "white stair tower of the car park, closed panels", "photo": "recording_2025-07-03_10-31-52_00222", "date": "2025-07-03"},
+  {"id": "esso-marnixstraat", "at": [4.87721, 52.369617], "bearing": 67.2, "width": 11.5, "bottom": 0, "height": 5, "what": "closed dark panels with posters under a red and a white band", "photo": "recording_2025-07-03_10-31-52_00222", "date": "2025-07-03"}
 ]}

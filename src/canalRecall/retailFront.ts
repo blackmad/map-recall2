@@ -1231,24 +1231,25 @@ function fillPanes(b: Builder, look: TemplateLook, input: RetailFrontInput, c0: 
  *  quad is its whole row: caps about 0.27 m, the bold sans's at MIN_LETTER_H), else (a name no pane holds at the
  *  minimum) not lettered. */
 export const GLASS_LETTER_H = 0.5;
-function glassName(b: Builder, look: TemplateLook, input: RetailFrontInput, word: string, segs: ReadonlyArray<readonly [number, number]>, zr: number, head: number): void {
+function glassName(b: Builder, look: TemplateLook, input: RetailFrontInput, word: string, segs: ReadonlyArray<readonly [number, number]>, zr: number, head: number): boolean {
   const g = look.glassWord!;
   // The widest bay: fit the name cleanly inside one window pane if possible, or split multi-word names across two
   // adjacent panes so mullions never cut through letters (note 1c43a774, Mr Meat / Bank Hotel).
   let best: [number, number] | null = null;
   for (const [c0, c1] of segs) if (c1 - c0 >= 0.4 && (!best || c1 - c0 > best[1] - best[0])) best = [c0, c1];
-  if (!best) return;
+  if (!best) return false;
   const face = look.face && input.faces !== undefined ? { face: look.face, layer: input.faces + ['serif', 'condensed', 'script'].indexOf(look.face) } : undefined;
   const text = face?.face === 'script' ? titleCase(word) : word;
   const zMid = zr + (head - zr) * g.at, o = FRONT.contentOutM + 0.03;
   const panes = Math.max(1, Math.ceil((best[1] - best[0]) / (look.paneM ?? FRONT.paneMaxM)));
   const pw = (best[1] - best[0]) / panes, pad = FRONT.mullionM / 2 + 0.08, paneClear = pw - 2 * pad;
+  const whole = (t: string, avail: number) => { const f = fitWord(t, avail, GLASS_LETTER_H, face?.face, { keepFullMultiWord: true }); return f && f.text === t.trim().split(/\s+/).join(' ') ? f : null; };
   if (panes > 1 && paneClear >= 0.4) {
     // 1. Prefer fitting the whole name inside a single central pane.
-    if (fitWord(text, paneClear, GLASS_LETTER_H, face?.face, { keepFullMultiWord: true })) {
+    if (whole(text, paneClear)) {
       const k = Math.floor((panes - 1) / 2);
       b.word(text, best[0] + k * pw + pad, best[0] + (k + 1) * pw - pad, zMid, o, GLASS_LETTER_H, g.ink, g.ground, false, input.letters, face, true);
-      return;
+      return true;
     }
     // 2. Otherwise split multi-word names cleanly across two adjacent central panes.
     const words = text.trim().split(/\s+/).filter(Boolean);
@@ -1259,18 +1260,21 @@ function glassName(b: Builder, look: TemplateLook, input: RetailFrontInput, word
         if (m < bestMax) { bestMax = m; bestSplit = [l, r]; }
       }
       if (bestSplit) {
-        const fL = fitWord(bestSplit[0], paneClear, GLASS_LETTER_H, face?.face, { keepFullMultiWord: true });
-        const fR = fitWord(bestSplit[1], paneClear, GLASS_LETTER_H, face?.face, { keepFullMultiWord: true });
+        const fL = whole(bestSplit[0], paneClear);
+        const fR = whole(bestSplit[1], paneClear);
         if (fL && fR) {
           const h = Math.min(fL.heightM, fR.heightM), k = Math.floor((panes - 2) / 2);
           b.word(bestSplit[0], best[0] + k * pw + pad, best[0] + (k + 1) * pw - pad, zMid, o, h, g.ink, g.ground, false, input.letters, face, true);
           b.word(bestSplit[1], best[0] + (k + 1) * pw + pad, best[0] + (k + 2) * pw - pad, zMid, o, h, g.ink, g.ground, false, input.letters, face, true);
-          return;
+          return true;
         }
       }
     }
   }
-  b.word(text, best[0] + 0.15, best[1] - 0.15, zMid, o, GLASS_LETTER_H, g.ink, g.ground, false, input.letters, face);
+  // A name cut short on the glass (O MY, for O MY BAG on Ceintuurbaan 117) says less than the board can: it goes there whole.
+  if (!whole(text, best[1] - best[0] - 0.3)) return false;
+  b.word(text, best[0] + 0.15, best[1] - 0.15, zMid, o, GLASS_LETTER_H, g.ink, g.ground, false, input.letters, face, true);
+  return true;
 }
 
 /** Storefronts 2.0: mount blade signs below the cornice cap (`top - 0.15 m`) so nothing pokes above the fascia roofline. */
@@ -1459,6 +1463,12 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   const availW = Math.max(0, (w1 - w0) - safeInset * 2);
   // The lettering this front draws on its board, along the wall (note 6a5d75e4: the blade keeps out of it, templateBladeAt).
   let drawnWord: [number, number] | null = null;
+  // The name in the board's own letters: here, or after the glass below when no pane holds the whole name.
+  const letterTheBoard = (keepWhole = !!input.ownWord) => {
+    if (!word || availW <= 0.4) return;
+    const face = look.face && input.faces !== undefined ? { face: look.face, layer: input.faces + ['serif', 'condensed', 'script'].indexOf(look.face) } : undefined;
+    drawnWord = b.word(face?.face === 'script' && (look.word === 'name' || (input.ownWord && input.word)) ? titleCase(word) : word, w0 + safeInset, w1 - safeInset, (top + bottom) / 2, boardOut + FRONT.letterOutM, Math.min(face ? FRONT.fasciaM - 0.08 : MAX_LETTER_H, look.letterM === undefined ? Infinity : Math.max(look.letterM, minLetterH(face?.face))), ink, board, look.lit, input.letters, face, keepWhole);
+  };
   if (slot) {
     // The building's own sign place shows the name even where the type would letter only its glass (books, fish).
     const named = word ?? (input.span?.word === null ? undefined : input.word?.trim() || undefined);
@@ -1477,10 +1487,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     // `?signFlush=1` (signFlush.ts logoTint): a chain page's ground texels take the quad's tint, the board.
     b.textured(mid - wM / 2, mid + wM / 2, boardOut + FRONT.letterOutM + (box ? 0.025 : 0), z0, z0 + actualH, input.logo.layer, input.logo.rect, logoTint(board), look.lit);
     drawnWord = [mid - wM / 2, mid + wM / 2];
-  } else if (word && !look.glassWord && availW > 0.4) {
-    const face = look.face && input.faces !== undefined ? { face: look.face, layer: input.faces + ['serif', 'condensed', 'script'].indexOf(look.face) } : undefined;
-    drawnWord = b.word(face?.face === 'script' && (look.word === 'name' || (input.ownWord && input.word)) ? titleCase(word) : word, w0 + safeInset, w1 - safeInset, (top + bottom) / 2, boardOut + FRONT.letterOutM, Math.min(face ? FRONT.fasciaM - 0.08 : MAX_LETTER_H, look.letterM === undefined ? Infinity : Math.max(look.letterM, minLetterH(face?.face))), ink, board, look.lit, input.letters, face, !!input.ownWord);
-  }
+  } else if (word && !look.glassWord) letterTheBoard();
   if (input.signOnly) return b.out;
   const windows = look.content === 'redGlow';
   // End posts: the pui's frame against the neighbours, in the timber or the frame colour.
@@ -1612,7 +1619,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   if (recs && look.goods) varyPanes(recs, door ? [[door.a0, door.a1]] : [], look.goods, input);
   // Lane retail-r2: the name on the glass of the widest pane (a restaurant's gilt letters, a salon's frosted film).
   // Pass 3 Lane K: never draw a duplicate glass/transom name when the main fascia already displays the shop name.
-  if (look.glassWord && word && !drawnWord && !input.logo && !windows) glassName(b, look, input, word, segs, zr, head);
+  if (look.glassWord && word && !drawnWord && !input.logo && !windows && !glassName(b, look, input, word, segs, zr, head)) letterTheBoard(true);
   const awning = slot ? undefined : input.awning ?? look.awning;
   if (awning) {
     const useMarkies = MARKIES_TEMPLATES.has(input.template);

@@ -3,14 +3,14 @@
  "face": "haarlemmerdijk-93-113",
  "chunks": [
   {
-   "seq": 196,
+   "seq": 253,
    "entry": {
     "id": "chunk-face-haarlemmerdijk-93-113",
     "category": "street-survey",
     "name": "face-haarlemmerdijk-93-113",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-haarlemmerdijk-93-113.glb?asset=c4b8d34811f5b0fc",
-    "sha256": "c4b8d34811f5b0fc0c3a126bc13a8ebd6ee00e368d5b8cb4102435aab5af2321",
-    "bytes": 219208,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-haarlemmerdijk-93-113.glb?asset=08e8df3467ba3164",
+    "sha256": "08e8df3467ba316482d242e6cafca8cf62a222d4eaf2e8ea7129c4c15fc83faf",
+    "bytes": 219236,
     "triangles": 8514,
     "primitives": 24,
     "instance": {
@@ -638,7 +638,7 @@
      }
     ],
     "lod2": {
-     "sourceHash": "c4b8d34811f5b0fc",
+     "sourceHash": "08e8df3467ba3164",
      "buildVersion": 4,
      "bytes": 34208,
      "triangles": 1155

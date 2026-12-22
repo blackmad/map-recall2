@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Shops run wall to wall and no longer cover the stair door (2026-12-22)
+
+- **David on Ceintuurbaan 117 and 137:** the shop front cut into the stair door, and on the photo the shop fills the whole front.
+- **Three causes.** (1) `retailSlot.ts` stood a 0.3 m brick pier, 8 cm proud, on both sides of every open bay; beside a stair door there are 0.10 to
+  0.18 m of wall, so the pier covered the frame and part of the leaf. `retailPiers()` now gives a pier only the wall that is there. (2) An open bay kept
+  0.32 m of brick at each end of its front; it now keeps 0.12 m (`endPierM`). (3) The live front stood up to 0.5 m beside its opening: PR 617's
+  `placedPoint` and `check:bay-fit` are taken over here (1,050 bays, none slipped).
+- **Stair doors read on straightened photos** of about 480 fronts. A block kept the shop's own old door as a stair door, or had none: 72 doors added, 34
+  moved to the other end, 8 removed, 50 set against the end of the front instead of on the window axis above.
+- **Readings:** /mnt/project-files/home-doors/reads/blocks-20261222.json. On the Jan Evertsenstraat 61-89 and 95-117 doors stand in mirrored pairs; the
+  dark ones there follow the pattern.
+- **Also:** a stair door under a rigid canopy ends below it, and a bay's sides stay 6 cm inside the party wall all the way back.
+- **Not rebuilt:** see TODO, Windowless walls. The seven P.C. Hooftstraat blocks wait for PR 621.
+
 ## Modern churches are no longer blank boxes (2026-12-22)
 
 - **Cause:** `worshipBuildings.ts` gives a worship building from after 1960 plain walls when its photo crops showed no window rows. 20 generic churches,

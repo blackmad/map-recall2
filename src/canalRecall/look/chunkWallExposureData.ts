@@ -204,7 +204,6 @@ export const CHUNK_WALL_EXPOSURE_DATA: Readonly<Record<string, {readonly white: 
   'face-haarlemmer-1-17': {white: null, stripOverDrawn: null},
   'face-haarlemmer-23-47': {white: [170, 172, 170], stripOverDrawn: 1.393},
   'face-haarlemmerdijk-67-91': {white: [222, 224, 227], stripOverDrawn: 1.551},
-  'face-haarlemmerdijk-93-113': {white: [225, 228, 230], stripOverDrawn: 1.183},
   'face-hasebroek-1-41-r1': {white: [230, 227, 233], stripOverDrawn: 0.889},
   'face-hasebroek-2-46-r1': {white: [230, 234, 235], stripOverDrawn: 0.791},
   'face-heije-115-119': {white: [179, 175, 162], stripOverDrawn: 0.937},
@@ -214,7 +213,6 @@ export const CHUNK_WALL_EXPOSURE_DATA: Readonly<Record<string, {readonly white: 
   'face-heije-153-155': {white: [178, 176, 153], stripOverDrawn: 0.827},
   'face-heije-40-56': {white: [186, 183, 158], stripOverDrawn: 1.068},
   'face-heije-76-94': {white: [170, 172, 158], stripOverDrawn: 0.672},
-  'face-heije-94-106': {white: [172, 175, 155], stripOverDrawn: 0.741},
   'face-heije-97-107': {white: [182, 179, 150], stripOverDrawn: 1.045},
   'face-helmers-23-57-r1': {white: null, stripOverDrawn: null},
   'face-helst-39-49-r1': {white: [230, 229, 233], stripOverDrawn: 1.157},
@@ -262,4 +260,6 @@ export const CHUNK_WALL_EXPOSURE_DATA: Readonly<Record<string, {readonly white: 
   'face-evertsen-59-89': {white: [171, 170, 147], stripOverDrawn: 1.005},
   'face-evertsen-91-135': {white: [172, 171, 145], stripOverDrawn: 1},
   'face-schuyt-18-34': {white: [185, 175, 151], stripOverDrawn: 1.658},
+  'face-heije-94-106': {white: [172, 175, 155], stripOverDrawn: 0.741},
+  'face-haarlemmerdijk-93-113': {white: [225, 228, 230], stripOverDrawn: 1.183},
 };

@@ -40,6 +40,18 @@ test('glass names: deterministic, by trade, never on chains or trade-less fronts
   assert.equal(glassNameFor('coffeeBar', seeds[0], { word: 'X' }, false), null);
 });
 
+import { retailFrontTris } from './retailFront.ts';
+test('a name the glass cannot hold whole goes on the board whole (O MY for O MY BAG, Ceintuurbaan 117)', () => {
+  const wall = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1 } as unknown as Parameters<typeof retailFrontTris>[1];
+  const lettered = (seed: string, word: string, spanM: number) => retailFrontTris({ template: 'boutique', word, seed, letters: 7 }, wall, 0, spanM, 0, 3.6).filter(t => (t as { layer?: number }).layer === 7);
+  const seed = Array.from({ length: 60 }, (_, i) => `NL.IMBAG.Pand.${1000 + i}`).find(s => glassNameFor('boutique', s, { word: 'O MY BAG' }, true))!;
+  for (const spanM of [5, 5.5, 6, 6.5, 7]) for (const word of ['O MY BAG', ...(spanM >= 6.5 ? ['ABRAHAM KEF KAAS'] : [])]) {
+    const quads = lettered(seed, word, spanM).length / 2, letters = word.replace(/ /g, '').length;
+    assert.ok(quads >= letters, `${word} on ${spanM} m: ${quads} of ${letters} letters`);
+  }
+  assert.equal(glassNameFor('boutique', 'NL.IMBAG.Pand.0363100012164424', { word: 'O MY BAG' }, true), null, 'the photo shows its board');
+});
+
 import { INFERRED_TRADES } from './shopGenericRefine.ts';
 import { RETAIL_TEMPLATES } from './retailTemplates.ts';
 test('every hand-inferred trade is a drawable template', () => {

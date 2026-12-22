@@ -886,6 +886,8 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
   Shop-street blocks that wait for the install gate, all on older faults: utrechtse-48-76 (black brick over roof tile on the gables of 169207 and
   178707), nassau-162289, bilder-233580-162444 (slate over brick at a corner), evertsen-7-41 (thin sides of shop canopies counted outside the wall),
   evertsen-52-66 and evertsen-43-57 (houses overlapping), evertsen-94-142, schuyt-7-15, hooft-114-142, hooft-29-63, hooft-67-99, baerle-56-88.
+  bilder-133467-159649 (z-fight between 133467 and 153782 when the bay runs to the party wall) and leidse-2-24 (open edges). All of these, and the seven
+  P.C. Hooftstraat blocks of PR 621, still have the 0.3 m piers that cover a stair door.
   Their front windows keep the old size. Windows on a rounded corner are only
   drawn where the wall is flat enough (heije-97-107).
 - **Walls that draw no windows** (`lane/blank-walls-20261212`, brief
