@@ -406,7 +406,9 @@ export function buildCell(input: CellInput): BuiltCell {
   const [x0, y0, x1, y1] = rect;
   const parts: Partial<Record<GroundLayer, MeshArrays[]>> = {};
   const tracing = sourceTracing(), from: Partial<Record<GroundLayer, GroundSource[]>> = {};
-  const add = (layer: GroundLayer, m: MeshArrays, src: GroundSource = 'other') => { if (m.indices.length) { (parts[layer] ??= []).push(m); if (tracing) (from[layer] ??= []).push(src); } };
+  /** The OSM area fills in the street layers (squares, parking): a baked surface builds only some of them (drawnStreet). */
+  const fillMeshes = new Set<MeshArrays>();
+  const add = (layer: GroundLayer, m: MeshArrays, src: GroundSource = 'other') => { if (m.indices.length) { (parts[layer] ??= []).push(m); if (src === 'osmArea') fillMeshes.add(m); if (tracing) (from[layer] ??= []).push(src); } };
   /** A step's own layers, handed over: the engine keeps a finished block's variables alive, and with them every piece. */
   const addAll = (layers: Partial<Record<string, MeshArrays>>, src: GroundSource) => { for (const l of Object.keys(layers)) { if (layers[l]) add(l as GroundLayer, layers[l]!, src); delete layers[l]; } };
   const phases: Record<string, number> = {};
@@ -1081,7 +1083,25 @@ export function buildCell(input: CellInput): BuiltCell {
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     for (const d of input.decks) { const b = d.profile.bbox; x0 = Math.min(x0, b[0]); y0 = Math.min(y0, b[1]); x1 = Math.max(x1, b[2]); y1 = Math.max(y1, b[3]); }
     for (const ring of input.flatDecks) for (const [px, py] of ring) { x0 = Math.min(x0, px); y0 = Math.min(y0, py); x1 = Math.max(x1, px); y1 = Math.max(y1, py); }
-    if (x0 <= x1) drawnStreet = drawnOver(STREET_TOPS.filter(l => l !== 'kerb').flatMap(l => parts[l] ?? []), [x0 - 15, y0 - 15, x1 + 15, y1 + 15]);
+    if (x0 <= x1) {
+      const box = [x0 - 15, y0 - 15, x1 + 15, y1 + 15] as const, tops: readonly GroundLayer[] = STREET_TOPS.filter(l => l !== 'kerb');
+      const over = drawnOver(tops.flatMap(l => (parts[l] ?? []).filter(m => !fillMeshes.has(m))), box);
+      // The OSM squares and parking by their outlines, not their meshes: a baked surface builds only the part of them past
+      // the cell's edge, and the bridge tops stood otherwise there than in the full build (groundV2Runtime.test.ts G2b).
+      const fills = areas.flatMap(a => {
+        const layer = a.kind === 'paved' ? pavedAreaSurface(a) : areaLayer[a.kind];
+        if (!layer || !tops.includes(layer)) return [];
+        return a.rings.map(r => r.slice(0, -1).map(input.project)).filter(pts => pts.length >= 3).map(pts => ({
+          pts, holes: holesIn(layer, pts), lift: LIFT.area + (layer === 'square' ? 0.004 : 0),
+          bb: [Math.min(...pts.map(p => p[0])), Math.min(...pts.map(p => p[1])), Math.max(...pts.map(p => p[0])), Math.max(...pts.map(p => p[1]))],
+        })).filter(({ bb }) => bb[0] <= box[2] && bb[2] >= box[0] && bb[1] <= box[3] && bb[3] >= box[1]);
+      });
+      drawnStreet = !fills.length ? over : (x, y) => {
+        let z = over(x, y);
+        for (const { pts, holes, lift, bb } of fills) if (x >= bb[0] && x <= bb[2] && y >= bb[1] && y <= bb[3] && pointInRing(pts, x, y) && !holes.some(h => pointInRing(h, x, y))) z = Math.max(z, onStreet(x, y) + lift);
+        return z;
+      };
+    }
   }
   // Where no street is drawn beside the ones on the dry way decks (decks.ts sinkCoveredTop `bare`).
   const dryBoxes = streetOn ? input.decks.filter(d => d.profile.family === DRY_WAY_DECK).map(d => d.profile.bbox) : [];
