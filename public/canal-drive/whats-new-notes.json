@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Trees and lamps stand on the ground on phones",
+      "text": "In the first-person view on a phone, trees, lamps and monuments could hang above low ground, up to three metres in the Vondelpark. They stand on it now.",
+      "where": [
+        4.8711232,
+        52.3594485
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-phone-ground-before.jpg",
+          "alt": "On a phone, a tree trunk, the bandstand and the playground fence hang in the air",
+          "caption": "Vondelpark on a phone — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              1.0,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-phone-ground-after.jpg",
+          "alt": "The same view with everything standing on the ground",
+          "caption": "Vondelpark on a phone — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The real playground in the Vondelpark",
       "text": "The Aldo van Eyck playground by the bandstand now has what is really there: the round concrete sandpit, the climbing mound of wooden posts, the climbing dome and the nine turning bars, each in its own spot.",
       "where": [
