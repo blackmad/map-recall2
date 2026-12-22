@@ -105,3 +105,17 @@ test('slitAt sees an open slit from the street, not a closed one, nor a run end 
   const outer = [[0, 0, 0, 10], [12, 0, 12, 10], [0, 10, 12, 10]] as const;
   assert.equal(slitAt(inner, 0, outer, block) + slitAt(inner, 1, outer, block), 0, 'nobody stands inside the third house');
 });
+
+test('three buildings along one slit: no strip where one pair hands over to the next', () => {
+  // A long front (top) with two neighbours 5 cm below it that touch each other: the slit runs on behind both.
+  const ring = (id: string, x0: number, y0: number, x1: number, y1: number, top: number): SeamOwner => {
+    const p = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+    return { id, base: 0, top, edges: p.map(([a, b], i) => { const [c, d] = p[(i + 1) % 4], len = Math.hypot(c - a, d - b); return { x0: a, y0: b, x1: c, y1: d, len, nx: (d - b) / len, ny: -(c - a) / len, hole: false }; }) };
+  };
+  const long = ring('b-long', 0, 0, 20, 10, 9), left = ring('a-left', 0, -8.05, 10, -0.05, 9), right = ring('c-right', 10, -8.05, 20, -0.05, 6);
+  const index = new SeamIndex([long, left, right]), all = [long, left, right].flatMap(o => sliverSeams(o, index));
+  const at = (x: number) => all.filter(s => Math.abs(s.e.x0 - x) < 0.02 && Math.abs(s.e.x1 - x) < 0.02);
+  assert.equal(at(0).length, 1);
+  assert.equal(at(20).length, 1);
+  assert.deepEqual(at(10).map(s => [s.z0, s.z1]), [[6, 9]], 'only above the lower neighbour');
+});

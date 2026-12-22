@@ -98,6 +98,10 @@ else {
       gone += fc.features.length - keep.length;
       if (has('write')) fs.writeFileSync(f, zlib.gzipSync(`${JSON.stringify({ ...fc, features: keep })}\n`));
     }
+    if (gone && has('write')) {
+      const index = path.join(EXTRACT, dir, 'index-z14.json');
+      fs.writeFileSync(index, fs.readFileSync(index, 'utf8').replace(/"features": (\d+),/, (_, n) => `"features": ${Number(n) - gone},`));
+    }
     console.log(`${dir}: ${gone} drawn features of torn-down buildings${has('write') ? ' taken out' : ''}`);
     left += gone;
   }
