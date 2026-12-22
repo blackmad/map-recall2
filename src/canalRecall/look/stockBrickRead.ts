@@ -6,6 +6,9 @@
 // in its photo, shows no brick there, or has no usable photo; it keeps the fitted stock brick. A model rebuilt with a colour of
 // its own no longer carries the stock hex, so its line here does nothing. `?stockBrickRead=0` draws them all red again. Pure.
 
+import FACE_WALLS from './face-walls.json' with { type: 'json' };
+import { labToRgb, rgbToLab } from './brickTone.js';
+
 type FlagGlobals = { __canalRecallStockBrickRead?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
 export function stockBrickReadOn(): boolean {
   const g = globalThis as FlagGlobals;
@@ -83,11 +86,43 @@ const TONE_OF = new Map(Object.entries(READ).flatMap(([tone, lines]) => lines.fl
 export const STOCK_BRICK_MODELS: ReadonlySet<string> = new Set(TONE_OF.keys());
 
 /** `brick` and `accent` replace the kit's stock bricks; `stated` names one hex of the author's that is replaced as well. */
-export type ReadBrick = { brick: string; accent: string; stated?: { hex: string; brick: string } };
+export type ReadBrick = {
+  brick: string; accent: string; stated?: { hex: string; brick: string };
+  /** A street block's houses, by the wall hex each was built with: the brick its own photo shows (readFaceWalls). */
+  walls?: ReadonlyMap<string, string>;
+};
 const STOCK = { brick: '#9a5240', accent: '#ac624e' };
+
+/** How much of its own colour a house keeps when it is moved to the tone it was read as: neighbours stay a little apart. */
+const OWN = { L: 0.4, maxDL: 5, ab: 0.25 } as const;
+const lab = (hex: string) => { const n = parseInt(hex.slice(1), 16); return rgbToLab([(n >> 16) & 255, (n >> 8) & 255, n & 255]); };
+function towards(own: string, tone: string): string {
+  const o = lab(own), t = lab(tone), dL = Math.max(-OWN.maxDL, Math.min(OWN.maxDL, (o[0] - t[0]) * OWN.L));
+  return '#' + labToRgb([t[0] + dL, t[1] + (o[1] - t[1]) * OWN.ab, t[2] + (o[2] - t[2]) * OWN.ab])
+    .map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+}
+const FACE_CACHE = new Map<string, ReadonlyMap<string, string>>();
+/**
+ * The walls of the 254 installed street blocks (scripts/block-face), read house by house (2026-12-22): 1,273 houses beside their
+ * photo, 589 in the wrong brick, mostly red-brown brick drawn olive, tan or pale pink. Their colours came from a pixel reader,
+ * which open shade and low sun fool. face-walls.json holds `<tone><built hex>` per block. Plaster and black paint are taken as they are.
+ */
+function readFaceWalls(id: string): ReadonlyMap<string, string> | null {
+  const face = id.replace(/^chunk-face-/, ''), list = face === id ? undefined : (FACE_WALLS as Record<string, string>)[face];
+  if (!list) return null;
+  let walls = FACE_CACHE.get(face);
+  if (!walls) FACE_CACHE.set(face, walls = new Map(list.split(' ').map(x => {
+    const tone = x[0] as keyof typeof STOCK_BRICK_TONES, hex = `#${x.slice(1)}`, brick = STOCK_BRICK_TONES[tone].brick;
+    return [hex, tone === 'C' || tone === 'K' ? brick : towards(hex, brick)] as const;
+  })));
+  return walls;
+}
+
 /** The brick somebody read off a photo of this landmark, or null. */
 export function readBrickOf(id: string | null | undefined): ReadBrick | null {
   if (!id || !stockBrickReadOn()) return null;
+  const walls = readFaceWalls(id);
+  if (walls) return { ...STOCK, walls };
   const tone = TONE_OF.get(id), own = STATED_OF.get(id);
   if (!tone && !own) return null;
   const { brick, accent } = tone ? STOCK_BRICK_TONES[tone] : STOCK;

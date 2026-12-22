@@ -139,6 +139,27 @@
     },
     {
       "date": "2026-12-22",
+      "title": "587 houses in the brick of their photo",
+      "text": "Houses in the hand-made blocks were compared with their street photos one by one. 587 had the wrong wall and now wear the right brick, from the pink fronts of Hasebroekstraat to the olive ones of Jan Evertsenstraat.",
+      "where": [
+        4.864286,
+        52.365784
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-block-walls-before.jpg",
+          "alt": "Houses on Hasebroekstraat with pink and orange walls",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-block-walls-after.jpg",
+          "alt": "The same houses in brown brick",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Rows of houses no longer bright orange",
       "text": "Many hand-made rows drew their brick far too orange, such as these on Cornelis Schuytstraat. 140 rows and buildings across the city now keep to the brick colours that street photos show.",
       "where": [

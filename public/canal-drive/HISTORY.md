@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## 587 houses in the hand-made blocks take the brick of their photo (2026-12-22)
+
+The walls of the 254 installed street blocks came from a pixel reader, which open shade and low sun fool: brown brick measured pink or olive. All 1,273
+brick houses were laid beside their street photo and the colour the game draws, 70 to a sheet, and read by eye. 589 were wrong, whole streets
+at a time (Jan Evertsenstraat olive, Hasebroekstraat pink). Nearly every house has a wall hex of its own (1,023 for 1,273 houses), so no block is
+rebuilt: `look/face-walls.json` names the tone per built hex, and `stockBrickRead.ts readFaceWalls` moves the house to it while it keeps a
+part of its own lightness and hue, so a row is not one flat colour. A reading outranks a measurement, so its source, white point and exposure are dropped.
+Two houses share a hex with a neighbour of another colour and wait for a reinstall. Raw readings: project files, `street-colour/face-walls-read.txt`.
+
 ## House blocks no longer orange: the brick cap comes last (2026-12-22)
 
 Seen while checking Nassaukade 145: brown rows drew bright orange. The cap on brick colour (`wallFit.ts capModelBrick`) ran before the gain that

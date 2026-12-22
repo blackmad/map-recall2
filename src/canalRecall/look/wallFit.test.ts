@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { bayLookFor } from '../bayLook.ts';
 import { brickToneHex } from './c19Windows.ts';
-import { FIT_TONE, WALL_FIT_CAP, DRAWN_BRICK_CAP, capModelBrick, fitStockBrick, fitWallHex, readStockBrick, wallFitOn } from './wallFit.ts';
+import FACE_WALLS from './face-walls.json' with { type: 'json' };
+import { FIT_TONE, WALL_FIT_CAP, DRAWN_BRICK_CAP, capModelBrick, fitStockBrick, fitWallHex, readHouseWall, readStockBrick, wallFitOn } from './wallFit.ts';
 import { STATED_BRICK_MODELS, STOCK_BRICK_MODELS, STOCK_BRICK_TONES, readBrickOf } from './stockBrickRead.ts';
 import { rgbToLab } from './brickTone.ts';
 import { cityLookTint } from './cityLook.ts';
@@ -85,4 +86,27 @@ test('a brick stated from memory gives way to the one read off the photo, and on
     assert.ok(fs.existsSync(`public/canal-drive/models/${id}.glb`), id);
     assert.match(stated, /^#[0-9a-f]{6}$/, id);
   }
+});
+
+test('a street block\'s house takes the brick its photo shows, and its neighbours stay apart', () => {
+  const faces = FACE_WALLS as Record<string, string>, bad: string[] = [];
+  let walls = 0;
+  for (const [face, list] of Object.entries(faces)) {
+    if (!fs.existsSync(`scripts/block-face/faces/${face}/install.json`)) bad.push(`${face} is not installed`);
+    const read = readBrickOf(`chunk-face-${face}`);
+    for (const x of list.split(' ')) {
+      walls++;
+      if (!/^[BDGCRK][0-9a-f]{6}$/.test(x)) { bad.push(`${face}: ${x}`); continue; }
+      if (!readHouseWall(`#${x.slice(1).toUpperCase()}`, read)) bad.push(`${face}: ${x} is not looked up`);
+    }
+  }
+  assert.deepEqual(bad, []);
+  assert.ok(walls > 400);
+  // Only the walls read: another colour of the same block, and the same colour elsewhere, stay.
+  const [face, list] = Object.entries(faces).find(([, l]) => l.split(' ').filter(x => x[0] === 'B').length > 3)!, read = readBrickOf(`chunk-face-${face}`);
+  assert.equal(readHouseWall('#123456', read), null);
+  assert.equal(readHouseWall(`#${list.slice(1, 7)}`, readBrickOf('foam')), null);
+  assert.equal(readBrickOf('chunk-face-not-there'), null);
+  const drawn = list.split(' ').filter(x => x[0] === 'B').map(x => readHouseWall(`#${x.slice(1)}`, read));
+  assert.ok(new Set(drawn).size > 1, 'a row is not one flat colour');
 });

@@ -29,7 +29,7 @@ import { sampleAtlas, type Atlas } from './atlas.ts';
 import { lambert, linearToSrgb, pow22, sunFacing } from './light.ts';
 import type { SurfaceEnv } from './surfaceMaterial.ts';
 import type { ShadeInput, WorldMaterial } from './worldRaster.ts';
-import { readStockBrick } from '../look/wallFit.ts';
+import { readHouseWall, readStockBrick } from '../look/wallFit.ts';
 import type { ReadBrick } from '../look/stockBrickRead.ts';
 import type { GlbScene } from '../glbRaster/load.ts';
 
@@ -53,9 +53,11 @@ export function slotPickFor(m: GlbMaterial, prim: Pick<GlbPrimitive, 'colors'>, 
   };
   const found = slotForMaterial(fake, true);
   if (!found) return null;
-  if (!found.source && (found.slot === 'brick' || found.slot === 'accent')) found.tint = readStockBrick(found.tint, context.readBrick);
+  const isWall = found.slot === 'brick' || found.slot === 'accent', house = isWall ? readHouseWall(found.tint, context.readBrick) : null;
+  if (house) Object.assign(found, { tint: house, source: null, white: null });
+  else if (!found.source && isWall) found.tint = readStockBrick(found.tint, context.readBrick);
   const hints: SlotVariantHints = { year: context.year ?? null, white: found.inferred && isWhiteWord(m.name), source: found.source,
-    ...(found.white ? { whitePoint: found.white } : {}), ...(context.exposure ? { exposure: context.exposure } : {}), ...(found.windowGrid ? { windowGrid: true } : {}) };
+    ...(found.white ? { whitePoint: found.white } : {}), ...(context.exposure && !house ? { exposure: context.exposure } : {}), ...(found.windowGrid ? { windowGrid: true } : {}) };
   const t = slotTintBytes(found.slot, found.tint, hints.source, undefined, hints.whitePoint, hints.exposure, false, true);
   // The window-grid flag (cityWindowGrid) is not drawn here: the wall keeps its slot cell.
   const ordinal = slotLayerOf(found.slot, hints), layer = ordinal >= WINDOW_GRID_LAYER_FLAG ? ordinal - WINDOW_GRID_LAYER_FLAG : ordinal;

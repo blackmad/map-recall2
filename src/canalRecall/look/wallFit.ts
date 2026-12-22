@@ -75,6 +75,11 @@ export function readStockBrick(hex: string, read: ReadBrick | null | undefined):
   if (read?.stated?.hex === h) return read.stated.brick;
   return !read || !STOCK_BRICKS.has(h) ? hex : h === '#9a5240' ? read.brick : read.accent;
 }
+/** A street block's house whose photo shows another brick than it was built with, or null. It outranks a measured wall: the pixel
+ *  reader that measured it is what the reading corrects, so the caller drops that wall's source, white point and exposure too. */
+export function readHouseWall(hex: string, read: ReadBrick | null | undefined): string | null {
+  return read?.walls?.get(hex.toLowerCase()) ?? null;
+}
 /** A model's stock brick, fitted like a generated wall, so it does not stand orange beside its neighbours. Stated colours stay. */
 export function fitStockBrick(hex: string, on = wallFitOn()): string {
   return on && STOCK_BRICKS.has(hex.toLowerCase()) ? fitWallHex(hex, true) : hex;

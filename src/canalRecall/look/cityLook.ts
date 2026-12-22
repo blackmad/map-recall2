@@ -55,7 +55,7 @@ import { BAKED_SHADE_GLSL } from '../rendererShared/lightRig.ts';
 import { sceneLookFrom, sceneSlotHex, type SceneLook } from './sunny.ts';
 import { ruledSlotSource } from './wallRule.ts';
 import { brickLiftV2Tint } from './brickLift.ts';
-import { capModelBrick, fitStockBrick, readStockBrick } from './wallFit.ts';
+import { capModelBrick, fitStockBrick, readHouseWall, readStockBrick } from './wallFit.ts';
 import type { ReadBrick } from './stockBrickRead.ts';
 import { photoMatchedWallTint, type WallExposure } from './chunkWallExposure.ts';
 import { accentGlsl, packMask } from './maskPacking.ts';
@@ -1267,14 +1267,16 @@ export function createCityLook(THREE: any, options: CityLookOptions = {}): CityL
         if (!o.isMesh || Array.isArray(o.material) || o.material?.userData?.cityLook) return;
         const found = slotForMaterial(o.material, infer);
         if (!found) return;
-        if (!found.source && (found.slot === 'brick' || found.slot === 'accent')) found.tint = readStockBrick(found.tint, readBrick);
+        const isWall = found.slot === 'brick' || found.slot === 'accent', house = isWall ? readHouseWall(found.tint, readBrick) : null;
+        if (house) Object.assign(found, { tint: house, source: null, white: null });
+        else if (!found.source && isWall) found.tint = readStockBrick(found.tint, readBrick);
         let geometry = o.geometry;
         if (!geometry?.getAttribute('position')) return;
         const hasUv = !!geometry.getAttribute('uv');
         if (!hasUv && !geometry.getAttribute('normal')) geometry.computeVertexNormals();
         // Variants: the BAG year picks the brick; an inferred white material takes the smooth render.
         const hints: SlotVariantHints = { year, white: found.inferred && isWhiteWord(o.material.name), source: found.source,
-          ...(found.white ? { whitePoint: found.white } : {}), ...(wallExposure ? { exposure: wallExposure } : {}), ...(found.windowGrid ? { windowGrid: true } : {}) };
+          ...(found.white ? { whitePoint: found.white } : {}), ...(wallExposure && !house ? { exposure: wallExposure } : {}), ...(found.windowGrid ? { windowGrid: true } : {}) };
         if (!setSlotAttributes(THREE, geometry, found.slot, found.tint, hints)) {
           // A geometry shared with another material: give this mesh its own attributes.
           geometry = o.geometry = geometry.clone();
