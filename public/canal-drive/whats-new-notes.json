@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "No brick pillars inside P.C. Hooftstraat shops",
+      "text": "In the modelled blocks of P.C. Hooftstraat, the walls between houses ran on through the shop rooms, so Emporio Armani and others had brick pillars standing inside the shop. The rooms now cut them away. 35 shops in seven blocks are fixed.",
+      "where": [
+        4.88229,
+        52.36059
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-armani-piers-before.jpg",
+          "alt": "Emporio Armani before: two brick pillars stand inside the left shop window",
+          "caption": "Emporio Armani, P.C. Hooftstraat — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.12,
+              0.16,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-armani-piers-after.jpg",
+          "alt": "Emporio Armani after: the shop room is clear",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Brand shops show what they sell",
       "text": "Known brands now get the shop room of what they really sell, not what their sign family suggests. Gymshark and Nike show a sports shop, Timberland and other shoe brands a shoe shop, Captain Candy a sweet shop, and Rimowa and Freitag luggage. About 80 brands are covered. Shops in the pre-built city change once it is rebuilt.",
       "where": [

@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## No brick pillars inside P.C. Hooftstraat shops (2026-12-22)
+
+- David (Emporio Armani): "better, but what's with the brick inside the store?" The house shell's returns and jogs
+  (`shell/0`, `shell/jog-backing-front0`) ran through the baked shop room volume. shopRooms.ts cutFrontWall now also clips
+  non-street-facing wall triangles inside a room's span and depth (`?roomPiers=0` off): 35 shops in 7 faces.
+- Reinstalled hooft-29-63, -30-78, -67-99, -80-112, -101-105, -111-133, -114-142 with their kitRetail variants and lod2.
+  David chose on a card (2026-12-22) to install 29-63, 67-99 and 114-142 with the geometry audit skipped (--force-install):
+  they fail it on main too (29-63 glass on frame 0.7 m2; 67-99 a room wall on the front wall 0.4 m2 plus a roof gate;
+  114-142 one window frame through a roof). Fixing those three so they pass without the skip is the open follow-up (TODO).
+
 ## Brand shops show what they sell (2026-12-22)
 
 David saw dresses in Timberland's window. A shop's room archetype came from its template family, so every

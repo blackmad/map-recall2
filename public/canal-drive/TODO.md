@@ -102,6 +102,10 @@ Free for Antigravity:
 ### P1 storefronts (code: `src/canalRecall/shopTrades.ts`, `shopGenericRefine.ts`, `scripts/kit-retail/`)
 11. **Per-trade templates for the remaining unknown shops** (list: `generic-shops/unknown-shops-20261218.csv`
     in the project files, ask David if you cannot reach it). (Items 7–10 and the Dec 18 ride shop notes landed in the 2026-12-20 batch.)
+12. **Three P.C. Hooftstraat models installed with the geometry audit skipped** (David's card, 2026-12-22; red on main too).
+    Make them pass without `--force-install`: hooft-29-63 glass/frame coplanar 0.7 m2 at (-16.2, 14.8); hooft-67-99 a shop
+    room's paint on the front brick 0.4 m2 at (-44.6, 2.2) plus roof-under-crown on 254583; hooft-114-142 one frame through a
+    roof at (32.2, 12.7). Reports: staging/block-face/<face>/report.json after `compile.ts --face=<face>`.
 
 ### P2 buildings (follow the modeling guide; acceptance is likeness to the photo)
 12. **Prinseneiland warehouse type**: landed in #481 (integrated 2026-12-20) — reusable `row-warehouse-bay` house-row component (centred loading-door bays, curved-top paired shutters with iron strap hinges, Juliet railings, `boogvensters`, spout-gable hoist beams + dark coping) with `prinseneiland-63-83` and `prinseneiland-5-25` (11 surveyed pands / 19 fronts).
