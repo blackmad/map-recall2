@@ -11366,12 +11366,12 @@
   }
  },
  "kinkerstraat-49-63": {
-  "sourceHash": "b81f94197dce0ff4",
+  "sourceHash": "9ff3a192d0852ede",
   "buildVersion": 2,
-  "bytes": 70020,
+  "bytes": 70028,
   "triangles": 4037,
   "lod2": {
-   "sourceHash": "b81f94197dce0ff4",
+   "sourceHash": "9ff3a192d0852ede",
    "buildVersion": 6,
    "bytes": 12520,
    "triangles": 399,
@@ -12230,5 +12230,11 @@
    "bytes": 31156,
    "triangles": 1494
   }
+ },
+ "jan-van-galenstraat-168": {
+  "sourceHash": "8da8ec42293f4659",
+  "buildVersion": 2,
+  "bytes": 55736,
+  "triangles": 1525
  }
 }

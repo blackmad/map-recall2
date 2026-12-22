@@ -322749,13 +322749,13 @@
       "bytes": 193552,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "b81f94197dce0ff4",
+        "sourceHash": "9ff3a192d0852ede",
         "buildVersion": 2,
-        "bytes": 70020,
+        "bytes": 70028,
         "triangles": 4037
       },
       "lod2": {
-        "sourceHash": "b81f94197dce0ff4",
+        "sourceHash": "9ff3a192d0852ede",
         "buildVersion": 6,
         "bytes": 12520,
         "triangles": 399,
@@ -344068,7 +344068,13 @@
       },
       "triangles": 3959,
       "bytes": 87868,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "8da8ec42293f4659",
+        "buildVersion": 2,
+        "bytes": 55736,
+        "triangles": 1525
+      }
     }
   }
 }
