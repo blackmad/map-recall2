@@ -1,5 +1,28 @@
 # Canal Recall — what is built
 
+## Planting that stands up, and trees on their feet (2026-12-22)
+
+Beside street photos the parks and boulevards were bare under the trees: shrub beds were a flat dark green with ovals, hedges outside the parks were
+missing, hedges inside them plain boxes.
+
+- **Source.** The city's register of green (`objectenopenbareruimte/groenobjecten`) gives outline and kind of every planted bed, and most hedge heights.
+  `scripts/planting/build-planting.ts` makes `planting-v1` (1.5 MB, 715 cells of 500 m): 45,500 register beds and hedges, plus 2,190 BGT ones from
+  parks-v1 where the register has nothing (Amstelveen, Diemen). 13,800 are hedges. Grass is left to the ground.
+- **Real and authored.** Outline, kind and given heights are the city's. Where a plant stands in its bed, its size within the kind, leaf and flower
+  colours, and hedges without a height (1 m) are rules (`planting/plantingData.ts`, `plantingModels.ts`). Same leaf clumps and atlas as the trees.
+- **Drawing** (`engine/plantingLayer.ts`): 32 m tiles, three levels by distance (18 / 70 / 240 m, phones 8 / 45 / 120), only tiles in view, one
+  instanced draw per shape and level: at most 15 draws, 9 to 12 seen. No shadows cast. Off: `?planting=0`.
+- **Cost.** Frame hook in Node over a ride through three parks: 0.06 ms median, 0.3 ms p95, 1.7 ms p99. Most triangles in one view on that ride: about
+  175k Rembrandtpark, 240k Vondelpark, 675k Westerpark (in the flower garden). Graphics-chip time not measured.
+- **Plants bend down round the bike.** Riding or landing in a bed filled the screen with leaves. A plant touching the rider lies low, and in a bed so
+  does everything within 7 m; from a path nothing changes.
+- **Floating trees.** On a first landing the Vondelpark's trees hung 2 m up. A tree placed before its relief had loaded stood at 0 m NAP and was read
+  again only on a ground revision, which can come before the last relief. An unknown place now takes the last height read and is asked again every
+  0.6 s (`rendererShared/treeGround.ts`); `InventoryTrees.busy` counts them, so pictures wait. Every tree placed on unloaded relief had this fault.
+- **One lamp per mast.** Street furniture and parks-v1 both carry the BGT's light masts, so 6,725 lamps in parks and gardens stood twice, a street pole
+  through a park lamp. `scripts/street-furniture/one-lamp-per-mast.ts` keeps the pole by a carriageway (2,794) and the low lamp elsewhere (3,931); run it
+  again after rebuilding either extract (`parkLamps.test.ts` fails otherwise).
+
 ## Upstairs windows above shops are back (2026-12-22)
 
 "No half windows beside shopfronts" (this morning, `partyWallStoreys.ts` cutColumns) draws a house window plain where a shopfront ends in the middle of it.

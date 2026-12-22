@@ -3,6 +3,53 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Hedges, shrubs and flower beds",
+      "text": "The parks and streets now have their planting. Shrubs, roses, flower beds and more than 13,000 hedges stand where the city's own register of green has them, and they bend down when you ride through. Trees also no longer hang in the air for a moment when you land somewhere new.",
+      "where": [
+        4.875717,
+        52.386856
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-planting-westerpark-before.jpg",
+          "alt": "A park path beside flat green beds under the trees",
+          "caption": "Westerpark — Before",
+          "guard": {
+            "target": [
+              0,
+              0.42,
+              0.45,
+              0.43
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-planting-westerpark-after.jpg",
+          "alt": "The same path beside a flower garden in bloom and leafy shrubs",
+          "caption": "Westerpark — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-planting-purmerweg-before.jpg",
+          "alt": "A street with bare strips in front of the houses",
+          "caption": "Purmerweg — Before",
+          "guard": {
+            "target": [
+              0,
+              0.44,
+              0.45,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-planting-purmerweg-after.jpg",
+          "alt": "The same street with wide clipped hedges along the pavement",
+          "caption": "Purmerweg — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Every window above a shop is back",
       "text": "Many houses with a shop on the ground floor had lost the last window of each floor above it: only the white frame was left on the wall. The windows are there again, on more than half of the shop houses in the centre.",
       "where": [

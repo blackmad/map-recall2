@@ -25,6 +25,7 @@ import {isAerialView} from '../../../src/canalRecall/rendererShared/aerialView.t
 import {treeKept} from '../../../src/canalRecall/engine/frameBudget.ts';
 import {TreeInstanceCache,groupOf,treesIncrementalFlag} from '../../../src/canalRecall/rendererShared/treeInstances.ts';
 import {TreeCellSet,BatchCull,compileCellSource,growBox,PLACE_PAD_M,DROP_PAD_M,FRUSTUM_PLACE_M,FRUSTUM_DROP_M,treesTilesFlag,treesAerialCellsFlag,PLACE_TREES_PER_SYNC,TREE_PLACE_MS,treeIdleBudgetMs} from '../../../src/canalRecall/rendererShared/treeCells.ts';
+import {TreeGround} from '../../../src/canalRecall/rendererShared/treeGround.ts';
 import {loadSliceOn} from '../../../src/canalRecall/engine/loadSlice.ts';
 import {TREE_FADE_MS,treeFadeFlag,fadeClock,diffGroup,leavingArrays,patchTreeFadeMaterial,fadeGeometry,releaseFadeGeometry} from '../../../src/canalRecall/rendererShared/treeFade.ts';
 // Trees on the water in the data are dropped at tile load (trees/wetTrees.ts, lane point-frame-20261201); `?wetTrees=1` keeps them.
@@ -130,7 +131,7 @@ export class InventoryTrees {
     // dropped a frame or more before the new one drew), and a tile, the ground or a view step from the air rebuilds nothing.
     // Any set still replaced whole (a reset, a swap with the flag off) is handed off: drawn until its replacement fills.
     this.tilesOn=!!this.sharedFrame&&treesTilesFlag();this.aerialCellsOn=treesAerialCellsFlag();this.handoff=null;this.debugHandoffs=0;this.cellsActive=false;this.cellSet=null;this.cellCulls=new Map();
-    this.cellCache=new WeakMap();this.cellIds=0;this.cellQueue=[];this.cellJob=null;this.cellEvict=[];this.cellRelift=-1;this.cellIdleHandle=0;this.cellKey=null;this.cellSig=null;this.cellSourcesVersion=0;
+    this.cellCache=new WeakMap();this.cellIds=0;this.cellQueue=[];this.cellJob=null;this.cellEvict=[];this.cellRelift=-1;this.cellGrounds=new TreeGround();this.cellGroundTimer=0;this.cellIdleHandle=0;this.cellKey=null;this.cellSig=null;this.cellSourcesVersion=0;
     this.cellEmit=(tree,push)=>{const shape=this.shapeOf(tree);if(!shape.t)return null;this.appendTree(shape,0,push);return {archetype:shape.t.archetype,authored:tree.source==='allotment-prior'};};
     this.roseEmit=(r,push)=>{const v=this.roseItem(r,false);v.color=new THREE.Color().set(v.color);push('rose-bush',v);return {archetype:'rose-bush',authored:false};};
     this.debugCells={syncs:0,placed:0,evicted:0,compiles:0,compileSlices:0,idleSlices:0,relifted:0,resets:0,capped:0,redetails:0};
@@ -169,7 +170,7 @@ export class InventoryTrees {
   /** Leave the frame and free every geometry and material (what the legacy layer's onRemove did). */
   remove() {
     if(this.cellIdleHandle){try{(typeof cancelIdleCallback==='function'?cancelIdleCallback:clearTimeout)(this.cellIdleHandle);}catch(_){}this.cellIdleHandle=0;}
-    this._unregister?.();this._unregister=null;
+    clearTimeout(this.cellGroundTimer);this._unregister?.();this._unregister=null;
     this.generation++;this.enabled=false;this.ready=false;
     this.clear();this.flushFades();this.map.off('moveend',this.move);
     for(const geometry of this.geometries.values())geometry.dispose();
@@ -200,7 +201,7 @@ export class InventoryTrees {
   setGroundBase(fn) {this.groundBase=fn||null;this.refreshGroundBases();}
   // A ground revision asks for its own rebuild (checked against the built lifts first); it no longer also invalidates the
   // residency, which made the next moveend ask again as 'view'.
-  refreshGroundBases() {this.groundRevision++;if(this.cellsActive){this.cellRelift=0;this.scheduleCellIdle();this.map.triggerRepaint();return;}if(this.enabled&&this.ready&&(this.meshes.length||this.rebuilds.pending))this.rebuilds.request('ground');this.map.triggerRepaint();}
+  refreshGroundBases() {this.groundRevision++;this.cellGrounds.revised();if(this.cellsActive){this.cellRelift=0;this.scheduleCellIdle();this.map.triggerRepaint();return;}if(this.enabled&&this.ready&&(this.meshes.length||this.rebuilds.pending))this.rebuilds.request('ground');this.map.triggerRepaint();}
   setAllotmentCanopyEnabled(value) {this.allotmentCanopyEnabled=!!value;this.residency.invalidate();if(this.enabled&&this.ready)this.rebuilds.request('setting');this.map.triggerRepaint();}
   setEnabled(value) {this.enabled=!!value;if(this.enabled)this.update();else this.clear();this.map.triggerRepaint();}
   setTheme(value) {
@@ -569,7 +570,12 @@ export class InventoryTrees {
     if(!v.w)return null;const ex=v.x/v.w,ey=v.y/v.w;
     return {bands,eyeZ:Math.round(v.z/v.w),...this.cellSet.reach(ex,ey,bands)};
   }
-  cellGround() {const gb=this.groundBase;return gb?(lng,lat)=>gb([lng,lat])??0:null;}
+  // Placed on ground that has not loaded, a tree takes its neighbour's height and is read again (rendererShared/treeGround.ts).
+  cellGround() {let c=null;try{c=this.camera.center();}catch(_){/* no view yet */}return this.groundBase?this.cellGrounds.reader(this.groundBase,c):null;}
+  watchCellGround() {
+    const ms=this.cellGrounds.retryIn(performance.now());if(ms===null)return;
+    this.cellGroundTimer=setTimeout(()=>{this.cellGrounds.fired();if(this.cellsActive&&this.cellSet){this.cellRelift=0;this.scheduleCellIdle();}},ms);
+  }
   // Place the cells the view now needs, evict those it left. With `planes` (the frame's frustum, from beforeRender): every
   // frame, skipped when the clip matrix and the sources are unchanged. Without (moveend, an input change): the inputs are
   // checked (a reset) and a frame is asked for, which places.
@@ -603,6 +609,7 @@ export class InventoryTrees {
       const res=this.cellSet.sync(this.cellNeed,this.cellKeepBox,this.cellGround(),this.thinKeep(),fade,now,TREE_FADE_MS,{planes,margins:[FRUSTUM_PLACE_M,FRUSTUM_DROP_M]},evict,capped?PLACE_TREES_PER_SYNC:Infinity,reach,capped&&this.placeSliceOn?s0+TREE_PLACE_MS:null);
       hookMark(evict?'cells-sync-evict':res.placed?'cells-sync-place':'cells-sync',s0,performance.now());
       this.debugCells.syncs++;this.debugCells.rebanded=this.cellSet.stats.rebanded;this.debugCells.placed+=res.placed;this.debugCells.evicted+=res.evicted;
+      if(res.placed)this.watchCellGround();
       if(res.more){this.cellSig=null;this.debugCells.capped++;this.map.triggerRepaint();}
       if(res.placed||res.evicted){const m0=performance.now();this.syncCellMeshes();hookMark('cells-meshes',m0,performance.now());if(this.fadeOn){this.fadeUntil=Math.max(this.fadeUntil,now+TREE_FADE_MS+50);this.scheduleCellIdle();}this.map.triggerRepaint();}
       // The handed-off set goes once the cells hold the trees (every queued compile done, or 300 ms of compiles with some placed).
@@ -616,7 +623,7 @@ export class InventoryTrees {
     this.cellIdleHandle=typeof requestIdleCallback==='function'?requestIdleCallback(run,{timeout:250}):setTimeout(()=>run(null),16);
   }
   // Trees the view wants are still loading, compiling or being placed (tests wait for this before a picture).
-  busy() {return !!(this.enabled&&this.ready&&!this.suspended&&(this.pending.size||this.queue?.length||this.cellJob||this.cellQueue.length||this.handoff||this.rebuilds.pending||(this.cellsActive&&this.cellSig!==this.cellSourcesVersion)));}
+  busy() {return !!(this.enabled&&this.ready&&!this.suspended&&(this.pending.size||this.queue?.length||this.cellJob||this.cellQueue.length||this.handoff||this.rebuilds.pending||(this.cellsActive&&(this.cellSig!==this.cellSourcesVersion||this.cellRelift>=0||this.cellGrounds.waiting))));}
   // One idle slice of cell work, about a millisecond: dropped tiles evicted, then the nearest queued compile stepped,
   // then the ground re-lift, then dissolved cells swept. Reschedules itself while work remains.
   cellIdle(deadline) {
@@ -647,8 +654,9 @@ export class InventoryTrees {
         }
       }
       if(set&&this.cellRelift>=0&&left()){
-        const gb=this.cellGround();
+        const gb=this.cellGround();if(this.cellRelift===0)this.cellGrounds.begin();
         while(this.cellRelift>=0&&left()){const r=set.relift(gb,this.cellRelift,4);this.cellRelift=r.next;if(r.changed){this.debugCells.relifted+=r.changed;changed=true;}}
+        if(this.cellRelift<0)this.watchCellGround();
       }
       if(set?.leaving&&set.sweepLeaving(performance.now()))changed=true;
       if(changed&&set)this.syncCellMeshes();

@@ -143,7 +143,7 @@ export class Ride {
       const vm = (window as any).canalRecallGame.vectorMap, w = vm.worldSettled(), tb = vm._threeBuildings, t = vm._inventoryTrees;
       const trees = !!t && (t.busy ? t.busy() : !!(t.enabled && (!t.ready || t.pending?.size || t.queue?.length || t.cellJob || t.cellQueue?.length || t.handoff || t.rebuilds?.pending)));
       vm.host?.triggerRepaint?.();
-      return { pending: [...['ground', 'city', 'buildings', 'far', 'baked'].filter(k => !w[k]), ...vm.pendingWork(), ...(tb?.loadingCount ? [`${tb.loadingCount} building chunks`] : []), ...(trees ? ['trees'] : [])], buildings: tb?.stats?.().buildings ?? null };
+      return { pending: [...['ground', 'city', 'buildings', 'far', 'baked'].filter(k => !w[k]), ...vm.pendingWork(), ...(tb?.loadingCount ? [`${tb.loadingCount} building chunks`] : []), ...(trees ? ['trees'] : []), ...((window as any).__canalPlanting?.busy ? ['planting'] : [])], buildings: tb?.stats?.().buildings ?? null };
     });
     if (this.o.site.traffic().idleMs < 1500) now.pending.push('downloads');
     return now as { pending: string[]; buildings: number | null };

@@ -189,10 +189,12 @@ function shade(up: number, depth: number, height01: number): V3 {
   return [l * (0.86 + 0.2 * t), l, l * (1.08 - 0.24 * t)];
 }
 
-function crown(out: Soup, m: TreeModel, style: TreeStyle, lod: TreeLod): void {
+/** Coarser clumps than a tree's, for the bushes of planting/plantingModels.ts: ball detail, sprays a clump and their half size, metres. */
+export type ClumpDetail = { ball: number; sprays: number; spray: number };
+function crown(out: Soup, m: TreeModel, style: TreeStyle, lod: TreeLod, o?: ClumpDetail): void {
   const rand = rng((m.variant + 1) * 104729), far = lod === 'far';
   const lush = style === 'lush';
-  const ball = icosphere(far ? 0 : style === 'clean' ? 2 : 1);
+  const ball = icosphere(o ? o.ball : far ? 0 : style === 'clean' ? 2 : 1);
   const zs = m.clumps.map(k => k.c[2]), z0 = Math.min(...zs), z1 = Math.max(...zs), axis = (z0 + z1) / 2;
   const depthAt = (p: V3) => { const rr = Math.hypot(p[0], p[1]) / m.radius, zz = Math.abs(p[2] - axis) / (m.height - axis); return clamp01(1.15 - Math.hypot(rr, zz * 0.9) * 1.25); };
   const clumps = far ? m.clumps.filter(k => !k.detail) : m.clumps;
@@ -206,7 +208,7 @@ function crown(out: Soup, m: TreeModel, style: TreeStyle, lod: TreeLod): void {
       return [k.c[0] + x * co - y * si, k.c[1] + x * si + y * co, k.c[2] + u[2] * k.r[2] * lump * grow];
     };
     const normal = (u: V3): V3 => { const x = u[0] / k.r[0], y = u[1] / k.r[1]; return unit([x * co - y * si, x * si + y * co, u[2] / k.r[2]]); };
-    const col = (p: V3, up: number) => shade(up, depthAt(p), clamp01((p[2] - z0) / (z1 - z0)));
+    const col = (p: V3, up: number) => shade(up, depthAt(p), clamp01((p[2] - z0) / (z1 - z0 || m.height)));
     for (const [a, b, c] of ball) {
       const pa = at(a), pb = at(b), pc = at(c);
       // A triangle wholly inside another clump is never seen.
@@ -219,11 +221,11 @@ function crown(out: Soup, m: TreeModel, style: TreeStyle, lod: TreeLod): void {
     }
     if (lush) {
       // Leaf sprays: square cards lying on the clump, each tipped its own way; both sides drawn, lit as the clump is.
-      const count = far ? 7 : 26;
+      const count = o ? o.sprays : far ? 7 : 26;
       for (let i = 0; i < count; i++) {
         const z = 1 - (2 * (i + 0.5)) / count, a = i * 2.39996 + w2, s = Math.sqrt(1 - z * z), u: V3 = [Math.cos(a) * s, Math.sin(a) * s, z], p = at(u);
         if (clumps.some(o => o !== k && inside(o, p, 0.8))) continue;
-        const n = normal(u), t0 = unit(cross(n, Math.abs(n[2]) > 0.9 ? [1, 0, 0] : [0, 0, 1])), b0 = cross(n, t0), roll = rand() * 6.28, tip = 0.35 + rand() * 0.5, size = (far ? 1.2 : 0.84) * (0.8 + 0.4 * rand());
+        const n = normal(u), t0 = unit(cross(n, Math.abs(n[2]) > 0.9 ? [1, 0, 0] : [0, 0, 1])), b0 = cross(n, t0), roll = rand() * 6.28, tip = 0.35 + rand() * 0.5, size = (o ? o.spray : far ? 1.2 : 0.84) * (0.8 + 0.4 * rand());
         const t1 = [0, 1, 2].map(q => t0[q] * Math.cos(roll) + b0[q] * Math.sin(roll)) as V3, b1 = cross(n, t1);
         const t2 = [0, 1, 2].map(q => t1[q] * Math.cos(tip) + n[q] * Math.sin(tip)) as V3;
         const c0 = [0, 1, 2].map(q => p[q] + n[q] * 0.12) as V3, corner = (x: number, y: number) => [0, 1, 2].map(q => c0[q] + (t2[q] * x + b1[q] * y) * size) as V3;
@@ -253,6 +255,13 @@ function crown(out: Soup, m: TreeModel, style: TreeStyle, lod: TreeLod): void {
       out.tri(base, l, tip, nl, nl, nl, g, g, g); out.tri(base, tip, r, nr, nr, nr, g, g, g);
     }
   }
+}
+
+/** A leafy mesh of clumps alone, 1 high (a bush: no wood). */
+export function clumpMesh(m: TreeModel, lod: TreeLod, detail: ClumpDetail): MeshData {
+  const out = new Soup();
+  crown(out, m, 'lush', lod, detail);
+  return out.finish(m);
 }
 
 /** Trunk and limbs: tapered prisms, open at both ends (the ends are in the ground, in the trunk or in a clump). */

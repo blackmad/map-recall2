@@ -375,6 +375,8 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - No real phone has been timed in a park (52.35437, 4.8990 facing west). With phone settings on an M4 Pro the trees take about 0.7 ms there. The
   near distance on phones is already 12 m; if one is slow, the pixels the leaves fill are what costs, so try a cheaper leaf material next.
 - Fan palms, trained-flat (espalier) rows and allotment trees still have the old faceted crowns.
+- Planting (HISTORY "Planting that stands up"): graphics-chip time and a real phone are not measured. The register gives 6,000 of
+  13,800 hedges exactly 1 m, which looks like a default: the Purmerweg's are about 0.6 m in the photo. Compare 20 of them with photos before changing it. The Vondelpark's and Westerpark's paths are drawn as clinker but are asphalt or gravel.
 
 ## Ride notes of 22 December: what is left (P2, 2026-12-22) — HISTORY "Ride notes of 22 December"
 
