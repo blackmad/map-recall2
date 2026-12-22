@@ -33,8 +33,9 @@ Rules for every packet:
 ### Light and surfaces (Claude, lane lively-light-20261222)
 - What's New note for the Bright light, brick and clinker: held back. The ground verdict guard refuses it and David is asked whether it is a ground
   note; its pictures are in the screenshots repository (`whats-new/2026-12-22-{bright-light,wall-brick,clinkers}-*`).
-- Softer edges (`?edges=0` off): frame time on a real graphics card not measured; the software renderer says about a third more than no contact shade
-  at all. Phones get the brick foot only.
+- Softer edges (`?edges=0` off): the cheaper shade pass (2026-12-22) is not timed on a real graphics card yet. Aim: at most the plain shade's old 4.9 ms on
+  David's Mac; if it misses that, ship with the edges off. Phones get the brick foot only.
+- Window-box flowers show in the default game only after the next world recompile.
 - Phones in first person: `applyAerialPower` still gets the chase camera's zoom, so street riding there probably runs under the limits meant for the
   view from the air (lower frame rate, held shadows). `eyeZoom` fixes it, but lifts the load on phones: measure first.
 - Next scans: the pavement, then a second wall brick.

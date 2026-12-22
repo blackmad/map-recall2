@@ -18,7 +18,14 @@
 - **Found on the way, phones in first person:** `ownWorldView` judged "is this a view from the air" by the chase camera's zoom and first person's level
   pitch. On a phone's tall screen that says yes, and from the air the ground heights are held back. Models, furniture and trees that had loaded
   before the ground then stood too low for the whole ride (the Nieuwe Kerk by 0.22 m). It now uses the zoom of the eye that draws.
+- **Cost, first version too dear:** on David's Mac (M4 Pro, 2880 x 1800) the pass took 11 to 12 ms against 4.5 to 4.9 for the plain contact shade, 3 to
+  10 ms more a frame. The dear part was a 25-sample blur at full size. Occlusion and blur now run small (`shadeStep`: every third pixel there, every
+  second at 900 rows), the surface's normal is kept beside the shade instead of worked out again, and the full size stops after one lookup where nothing
+  is shaded. On the software renderer: 402 ms against 1,207, and 980 for the plain shade before; 0.04 % of the pixels differ by more than 8 of 255.
 - `?edges=0` turns all of it off.
+- **Flowers in window boxes (`ExtraSink.flowers`, `facadeExtras.ts`):** "a bright magenta slab on a facade" in both timing pictures was a box's flowers:
+  one flat block in one of six colours, one of them `#c04fd0`. About 44,000 houses have boxes upstairs and 9,200 at the ground. They are now leaves
+  hanging over the edge with four blossoms in two colours, in the same eight triangles, so no house loses another part. Baked cells need a recompile.
 
 ## Livelier light, compressed textures and scanned brick and clinker (2026-12-22, De Clercqstraat first)
 

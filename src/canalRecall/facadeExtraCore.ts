@@ -174,7 +174,7 @@ export function extraUndersidesOn(): boolean {
   if (/[?&]extraUndersides=(0|false|off)\b/.test(g.location?.search ?? '')) return false;
   return g.process?.env?.EXTRA_UNDERSIDES !== '0';
 }
-const BLOSSOMS = 4, LEAVES = '#4f8a3c';
+const BLOSSOMS = 4, LEAVES = '#47743a';
 export class ExtraSink {
   readonly tris: FlatTri[] = [];
   /** Primitives (boxes, strips, slopes) accepted so far. */
