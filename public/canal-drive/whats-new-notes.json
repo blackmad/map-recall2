@@ -4,7 +4,7 @@
     {
       "date": "2026-12-22",
       "title": "Cobbles where the city has cobbles",
-      "text": "The Dam, the Spui, the Westermarkt and nearly all of IJburg's streets are cobbled now, and squares like the Johan Cruijff Boulevard have their big concrete slabs. They were all drawn as plain brick or tiles. The city's register says where the stone lies; 190 of the streets were checked by eye on photos.",
+      "text": "The Dam, the Spui, the Westermarkt and nearly all of IJburg's streets are cobbled now, and squares like the Johan Cruijff Boulevard have their big concrete slabs. They were all drawn as plain brick or tiles. The city's register says where the stone lies; 190 of the streets were checked by eye on photos. Brick streets that are clearly red or clearly grey-brown on the aerial photo lean that way too.",
       "where": [
         4.892333,
         52.373127
@@ -63,53 +63,6 @@
           "src": "whats-new/2026-12-22-cobbles-cruijff-boulevard-after.jpg",
           "alt": "The same square in large grey concrete slabs",
           "caption": "Johan Cruijff Boulevard — After"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-22",
-      "title": "Red brick streets and grey-brown ones",
-      "text": "Street brick had nearly one colour across the city. Streets that are clearly red on the aerial photo are red now, and clearly grey-brown ones are grey-brown. Everything in between keeps its colour, because the photo says too little there.",
-      "where": [
-        4.79041,
-        52.362395
-      ],
-      "images": [
-        {
-          "src": "whats-new/2026-12-22-brick-hues-zonzeelstraat-before.jpg",
-          "alt": "The Zonzeelstraat before: a grey-brown road",
-          "caption": "Zonzeelstraat — Before",
-          "guard": {
-            "target": [
-              0.15,
-              0.5,
-              0.7,
-              0.5
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-22-brick-hues-zonzeelstraat-after.jpg",
-          "alt": "The same road in red brick",
-          "caption": "Zonzeelstraat — After"
-        },
-        {
-          "src": "whats-new/2026-12-22-brick-hues-poeldijkstraat-before.jpg",
-          "alt": "The Poeldijkstraat before: a sand-coloured road",
-          "caption": "Poeldijkstraat — Before",
-          "guard": {
-            "target": [
-              0.05,
-              0.5,
-              0.75,
-              0.5
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-22-brick-hues-poeldijkstraat-after.jpg",
-          "alt": "The same road in reddish brick",
-          "caption": "Poeldijkstraat — After"
         }
       ]
     },
