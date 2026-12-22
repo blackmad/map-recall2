@@ -1,0 +1,41 @@
+{
+ "id": "haarlemmerstraat-84-96",
+ "name": "Haarlemmerstraat 84-96",
+ "heightMetres": 16.6,
+ "galleryView": {
+  "yawDeg": 204,
+  "pitchDeg": 10
+ },
+ "bagYear": 1779,
+ "surveyedSource": "BAG pand 0363100012168427 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 5 panden",
+ "identity": {
+  "addresses": "panden 0363100012168427 Haarlemmerstraat 84; 0363100012168428 Haarlemmerstraat 86; 0363100012180017 Haarlemmerstraat 92; 0363100012179658 Haarlemmerstraat 94; 0363100012180006 Haarlemmerstraat 96 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "blue": "#55524f",
+  "greyBrick": "#8a7768",
+  "brick": "#917866",
+  "red": "#b8806a",
+  "bronze": "#735749",
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "ochre": "#e6dcc4",
+  "sandstone": "#5f6a70",
+  "pink": "#7d2430",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#5a4a45",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "white": "#3d6353"
+ },
+ "attribution": {
+  "title": "Haarlemmerstraat 84-96",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  115
+ ]
+}

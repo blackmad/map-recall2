@@ -248,6 +248,12 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'oba-waterlandplein': 500, 'oba-postjesweg': 450, 'oba-bijlmerplein': 450, 'oba-ganzenhoef': 450,
   'stadsloket-nieuw-west': 450, 'hva-wibauthuis': 500, 'oba-buitenveldert': 450, 'oba-reigersbos': 450,
   'danzigerkade-165': 500, 'moermanskkade-241b': 450, 'huis-met-de-kabouters': 500, 'spinoza20first': 450,
+  // Rows of old canal and shop houses (2026-12-22): five to ten narrow fronts each, 17-27 KB at the default cap
+  'binnenkant-18-26': 420, 'binnenkant-34-42': 420, 'damstraat-1-7': 420, 'damstraat-2-16': 420,
+  'damstraat-22-34': 420, 'damstraat-36-44': 420, 'haarlemmerdijk-22-30': 420, 'haarlemmerstraat-20-32': 420,
+  'haarlemmerstraat-4-18': 420, 'haarlemmerstraat-46-56': 420, 'haarlemmerstraat-81-91': 420, 'haarlemmerstraat-84-96': 420,
+  'haarlemmerstraat-95-119': 420, 'nieuwe-hoogstraat-1-13': 420, 'nieuwe-hoogstraat-15-23': 420, 'oude-doelenstraat-2-20': 420,
+  'oude-doelenstraat-3-11': 420, 'prins-hendrikkade-130-137': 420,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**

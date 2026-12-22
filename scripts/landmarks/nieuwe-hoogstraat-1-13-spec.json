@@ -1,0 +1,39 @@
+{
+ "id": "nieuwe-hoogstraat-1-13",
+ "name": "Nieuwe Hoogstraat 1-13",
+ "heightMetres": 19,
+ "galleryView": {
+  "yawDeg": 203,
+  "pitchDeg": 10
+ },
+ "bagYear": 1983,
+ "surveyedSource": "BAG pand 0363100012182578 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden",
+ "identity": {
+  "addresses": "panden 0363100012182578 Nieuwe Hoogstraat 1; 0363100012182509 Nieuwe Hoogstraat 3; 0363100012182511 Nieuwe Hoogstraat 5; 0363100012182329 Nieuwe Hoogstraat 9; 0363100012182330 Nieuwe Hoogstraat 11; 0363100012182331 Nieuwe Hoogstraat 13 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "greyBrick": "#b4b3ae",
+  "sandstone": "#c9c8c3",
+  "red": "#5d4a48",
+  "blue": "#4c5564",
+  "pink": "#a53a40",
+  "ochre": "#d5cdbb",
+  "bronze": "#565d68"
+ },
+ "attribution": {
+  "title": "Nieuwe Hoogstraat 1-13",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  111
+ ]
+}

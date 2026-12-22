@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-21-29",
+ "pand": "0363100012177504",
+ "brief": "scripts/landmarks/haarlemmerdijk-21-29-brief.md",
+ "signature": [
+  "h23-gable",
+  "h25-gable",
+  "h29-roof"
+ ],
+ "walls": [
+  {
+   "tag": "w01-222",
+   "bearing": 222,
+   "lengthM": 5.9,
+   "centre": [
+    4.8883935,
+    52.3817725
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-42",
+   "bearing": 42,
+   "lengthM": 5.8,
+   "centre": [
+    4.888518,
+    52.3818555
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_06-23-16_00676",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "h23-gable",
+     "kind": "crest",
+     "where": "23: wide bell gable of 1725 with a triple loft window",
+     "approxSizeM": [
+      5.5,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00653",
+     "how": "gableFace, ribbon"
+    },
+    {
+     "id": "h25-gable",
+     "kind": "crest",
+     "where": "25: small neck gable between carved scrolls under a round moulding",
+     "approxSizeM": [
+      3.9,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00653",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "h29-roof",
+     "kind": "other",
+     "where": "29: white balustrade with a twin arched dormer under a carved crest",
+     "approxSizeM": [
+      3.8,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00653",
+     "how": "ironRail, dormer, crest"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

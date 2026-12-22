@@ -46,6 +46,14 @@ test('loose letters on a beam: a chain\'s name goes before its logo card, on the
   assert.ok(front({ word: 'HEMA', logo, signBay: { main: board } } as never).some(t => out(t) > 1.9 && t.layer === 9), 'a board carries the logo');
 });
 
+test('the low sign places of old houses (Damstraat, 2.5 m of shop, 0.47 m high) letter a one-word name too', () => {
+  const low: SignSlot = { y0: 3.65, y1: 4.12, outM: 0.12 };
+  const at = (len: number, word: string) => retailFrontTris({ template: 'boutique', at: [4.87, 52.36], seed: 's', word, letters: 3, faces: 5, signBay: { main: low } } as unknown as RetailFrontInput, { ...wall, x1: len, len } as never, 0, len, 0, 3.4);
+  for (const [len, word] of [[2.5, 'FRITES'], [2.5, 'ARGENTINOS'], [3, 'BAVARIA'], [3.4, 'WOK TO WALK']] as const)
+    assert.ok(at(len, word).some(t => t.layer !== undefined && t.layer >= 3 && t.p.every(p => p[2] > 3.5)), `${word} on ${len} m`);
+  assert.ok(!at(1.9, 'TER MARSCH & COMPANY').some(t => t.layer !== undefined && t.layer >= 3 && t.p.every(p => p[2] > 3.5)), 'no sign that only says TER');
+});
+
 const origin = { lng: 4.87, lat: 52.365 }, kx = 111320 * Math.cos(origin.lat * Math.PI / 180);
 const ll = (x: number, y: number): [number, number] => [origin.lng + x / kx, origin.lat + y / 110540];
 const bay = (x0: number, x1: number, y: number, o: Partial<RetailBay> = {}): RetailBay => ({ pandId: '0363100012093995', model: 'kinkerstraat-265', mode: 'open', a: ll(x0, y), b: ll(x1, y), y0: 0.1, y1: 3.4, depthM: 4, ...o });
