@@ -295,7 +295,7 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - **Storefront notes left (feedback 2026-12-18)**: notes and screenshots now in `/mnt/project-files/reported-issues/feedback-20261218a/`
   (notes.json; frames at each note's pose via `note-pose-shots.mjs --queue`). Rechecked 2026-12-22: Hazenstraat bench (28579dad) is
   fixed on main. Still wrong: **AH Karel du Jardinstraat (536f9c62, pand 12134773)**: its front is a 3.6 m edge of a 70 m
-  inner-block supermarket; the 3D room is built (831 tris) but reads as a grey box with two blue squares, no shelves.
+  inner-block supermarket. In game the rooms chunk holds the pand (8,439 vertices, pane id present, room depth 3 m by roomDepthIn, `interiorTris('ah')` gives ~980 tris at this width), yet the frame shows only the room shell and the AH glass stickers (the two blue squares), no shelves. Next: find where the props land (the pand also draws a `tower:` range; check the prop transform on this edge, ux -0.30).
   **ca3b5a57** Gerard Doustraat black front with planter cubes; **615d5496** Van Baerlestraat cut window (Wax Bar);
   **f80c544f** Happy Bodies: the template fronts are right per unit (dental clinic 7-16 m, gym 29-38 m of the 43 m edge) and
   the windows between them now take their unit's room (cellUnits.ts), but the note may be about the gym's unit length
