@@ -13,7 +13,10 @@
         {
           "src": "whats-new/2026-12-22-souvenir-fronts-before.jpg",
           "alt": "A row of shops on the Ceintuurbaan; one front is lettered SOUVENIRS with red and blue goods in the window",
-          "caption": "Ceintuurbaan, O MY BAG — Before"
+          "caption": "Ceintuurbaan, O MY BAG — Before",
+          "guard": {
+            "target": [0.2, 0.23, 0.24, 0.38]
+          }
         },
         {
           "src": "whats-new/2026-12-22-souvenir-fronts-after.jpg",
