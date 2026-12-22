@@ -22,6 +22,7 @@ import { loadRoutingFeatures, routingSource } from './lib/routingFeatures';
 import { roundaboutRingKeys } from '../src/canalRecall/routing/roundaboutRings';
 import { isMotorOnlyHighway, motorOnlyNames } from '../src/canalRecall/routing/bikeAccess';
 import { PARK_PATHS_EXTRACT, parkPathWays, type ParkPathsExtract } from '../src/canalRecall/routing/parkPaths';
+import { ALLEYS_EXTRACT, alleyWays, type AlleysExtract } from '../src/canalRecall/routing/alleys';
 import { existsSync } from 'node:fs';
 
 const options = { edgeTolerance: 12 };
@@ -364,7 +365,8 @@ const roundaboutKeys = roundaboutRingKeys(routing, index => isMotorOnlyHighway(r
 // (null: neither; the park-path regression says so and is skipped until the integrator publishes).
 const parkPathsFile = [`public/data/extracts/amsterdam/${PARK_PATHS_EXTRACT}`, `public/data/extracts/amsterdam/staging/park-paths/${PARK_PATHS_EXTRACT}`].find(f => existsSync(f));
 const parkPaths = parkPathsFile ? JSON.parse(await readFile(parkPathsFile, 'utf8')) as ParkPathsExtract : null;
-const plazaWorld = (centre: [number, number], radiusMetres = 700, skipStreet?: (streetIndex: number) => boolean, walk = false, rings = true, park = false) => {
+const alleys = JSON.parse(await readFile(`public/data/extracts/amsterdam/${ALLEYS_EXTRACT}`, 'utf8')) as AlleysExtract;
+const plazaWorld = (centre: [number, number], radiusMetres = 700, skipStreet?: (streetIndex: number) => boolean, walk = false, rings = true, park = false, alley = false) => {
   const ways: OsmWay[] = [];
   routing.forEach((street, streetIndex) => (street.paths ?? (street.path ? [street.path] : [])).forEach((p, pathIndex) => {
     if (p.length < 2 || skipStreet?.(streetIndex)) return;
@@ -378,6 +380,9 @@ const plazaWorld = (centre: [number, number], radiusMetres = 700, skipStreet?: (
   }
   if (park) {
     for (const way of parkPathWays(parkPaths)) if (way.nodes.some(n => metersBetween([n.lat, n.lon], centre) < radiusMetres)) ways.push(way as unknown as OsmWay);
+  }
+  if (alley) {
+    for (const way of alleyWays(alleys)) if (way.nodes.some(n => metersBetween([n.lat, n.lon], centre) < radiusMetres)) ways.push(way as unknown as OsmWay);
   }
   const centreLL = { lat: centre[0], lon: centre[1] };
   const built = buildRoadSegments(ways, centreLL, { simplificationToleranceDegrees: 0.00003, roadWidths: PLAZA_ROAD_WIDTHS, defaultRoadWidth: 32 });
@@ -629,6 +634,18 @@ const deepestPoint = (polygon: Array<Array<[number, number]>>): [number, number]
     assert.equal(vondelAfter.stops, 0, `Vondelpark (8ad71fbf): with park paths the side path rides from the Reyer Anslostraat into the park (${vondelAfter.stops}/${vondelAfter.steps} m blocked)`);
     console.log(`Vondelpark park paths (8ad71fbf, ${parkPathsFile}): ${vondelBefore.stops}/${vondelBefore.steps} m blocked without, ${vondelAfter.stops} with`);
   } else console.log(`Vondelpark park paths (8ad71fbf): no ${PARK_PATHS_EXTRACT} published or staged; not checked`);
+  // 9f736f75 (2026-12-22, build ac11bc3) "let me bike here": the Zwartehandsteeg, from Nieuwezijds Voorburgwal through to
+  // the Gravenstraat. OSM has it as a private footway, so the bike stopped at its mouth. With the alleys (alleys.ts) it
+  // rides all the way; so does a public one, the Zoutsteeg between Damrak and Nieuwendijk.
+  for (const [name, at, path] of [
+    ['Zwartehandsteeg', [52.374469, 4.891574], [[52.374443, 4.891657], [52.3745, 4.892017], [52.374511, 4.89213], [52.374375, 4.892207], [52.374274, 4.892258]]],
+    ['Zoutsteeg', alleys.ways.find(w => w.name === 'Zoutsteeg')!.path[0], alleys.ways.filter(w => w.name === 'Zoutsteeg').flatMap(w => w.path.slice(1))],
+  ] as Array<[string, [number, number], Array<[number, number]>]>) {
+    const before = rideAlong(plazaWorld(at, 300), at, path), after = rideAlong(plazaWorld(at, 300, undefined, false, true, false, true), at, path);
+    console.log(`${name} (9f736f75): ${before.stops}/${before.steps} m blocked without the alleys, ${after.stops} with`);
+    assert.ok(before.stops > 20, `${name}: without the alleys extract it is off every corridor`);
+    assert.equal(after.stops, 0, `${name}: rideable end to end`);
+  }
   // 637f346b "should be able to ride here" (ASC SDW forecourt, Heathrowstraat) and 4f47f105 (the Radarweg office
   // courtyard off Barajasweg): the bike stands on the corridor edge and open paving lies beside it. OSM has no rideable way
   // there (only unmarked paving_stones footways w1444682609, w1425820505-7: foot access, not bicycle=yes) and no pedestrian

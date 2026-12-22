@@ -86,10 +86,10 @@ test('shopUpgrades adds menukast, sconces, noren/frosted dressing in near mode a
     const jpFar = retailFrontTris(make('japanese', true), wall, 0, 6, 0, 3.6);
     assert.ok(jpOn.length > jpOff.length, `japanese near front adds menukast/sconces/noren/planters (${jpOn.length} > ${jpOff.length})`);
     assert.ok(onOffice.length > offOffice.length, `office near front adds frosted privacy band (${onOffice.length} > ${offOffice.length})`);
-    // Lit cream menukast panel appears on japanese front when upgrades are on
-    assert.ok(jpOn.some(t => t.lit && t.hex === '#f4ebd8'), 'lit menukast menu sheet present');
+    // Paper menu card appears on japanese front when upgrades are on
+    assert.ok(jpOn.some(t => !t.lit && t.hex === '#e9dcc0'), 'the menu card is there, and is paper, not a lit screen');
     // Far LOD skips menukast, sconces, noren, and pavement props
-    assert.ok(!jpFar.some(t => t.hex === '#f4ebd8'), 'far LOD skips menukast');
+    assert.ok(!jpFar.some(t => t.hex === '#e9dcc0'), 'far LOD skips menukast');
   } finally {
     delete g.__canalRecallShopUpgrades;
   }
@@ -153,9 +153,9 @@ test('drawMenukast anchors to door jamb / cheek with mounting post and stays off
     const door = retailDoor(input, 0, 6)!;
     const nearTris = retailFrontTris(input, wall, 0, 6, 0, 3.6);
     const farTris = retailFrontTris({ ...input, far: true }, wall, 0, 6, 0, 3.6);
-    const sheet = nearTris.filter(t => t.lit && t.hex === '#f4ebd8');
+    const sheet = nearTris.filter(t => t.hex === '#e9dcc0');
     assert.ok(sheet.length > 0, 'menukast menu sheet present in near mode');
-    assert.equal(farTris.filter(t => t.hex === '#f4ebd8').length, 0, 'menukast skipped in far mode');
+    assert.equal(farTris.filter(t => t.hex === '#e9dcc0').length, 0, 'menukast skipped in far mode');
     const sxMin = Math.min(...sheet.flatMap(t => t.p.map(p => p[0])));
     const sxMax = Math.max(...sheet.flatMap(t => t.p.map(p => p[0])));
     // Sheet sits inside a 0.30 m menukast mounted snug (<= 0.06 m) to a door jamb, not 0.14 m out in open glass.

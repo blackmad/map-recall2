@@ -74,8 +74,8 @@ facades, C recipe GLBs) and for any per-house model.
    world before writing the note. The note's picture is the square view, and its text may not
    call a house with an open fail "close".
 7. Counts are a report line, never an acceptance.
-8. Acceptance frames are shot on the players' world: the default compiled cells (compile changed
-   cells locally with `world:compile --changed`), not `?world=live`; `world=live` is for iteration
+8. Acceptance frames are shot on the players' world: the default compiled cells (compile the
+   cells round the spot with `npm run world:compile -- --shell --at=<lat>,<lng> --install`, never commit them), not `?world=live`; `world=live` is for iteration
    only. Every caption names camera, FOV, pixel ratio, engine and world.
 9. Plot-true: every house the game draws, by any route (near chunk, baked shell, installed model,
    held fallback), keeps its walls on its BAG plot within 0.2 m, stated projecting parts excepted.
@@ -1082,8 +1082,7 @@ house:publish: publish the staged HouseSpecs as one batch (the integrator's comm
                            extraRecords); only unexplained refuses the batch, with the classified table printed.
   --world-out <dir>        the world:compile staging directory (default artifacts/world/staging); needs a previous
                            index.json there for --changed
-  --full-bake              when the shell code changed since that compile (world:compile --shell --changed refuses), run a full
-                           world:compile --shell instead of stopping
+  --full-bake              accepted and ignored: a compile bakes every shell by itself when the mesh code changed
   --goldens                run the four goldens even for a generic-route-only batch (default: only when a spec has route recipe)
   --archive <dir>          the map-recall2-source-data checkout (default $MAP_RECALL_SOURCE_DATA): specs + receipts are copied
                            to <dir>/house-specs/<batch>/ (the integrator commits and pushes that worktree)
@@ -1144,10 +1143,9 @@ chooses; the repo installs no cron). One batch = one commit, one HISTORY entry, 
    `check:covers`. **Stale installs:** a reinstall that fails its gates keeps the old GLB and writes `held-installs.json` with the
    reason `staged spec <date>` (`check:stale-installs` then passes with the hold explicit); a new house that fails stops the batch.
 4. **compile.** `world:compile --changed --shell` into the compile directory. Every tile hashes its own inputs and its own slice of
-   `covers.json` (below), so only the cells that list a touched tile rebuild. After the compile the cell, shell and far files that
-   differ from the previous `index.json` are compared with the cells of the touched tiles; any file outside them fails the batch. If the shell code
-   changed since the last compile the compiler refuses `--shell --changed`; the command then stops and says so, or with `--full-bake`
-   runs a full `--shell` bake.
+   `covers.json` (below); every cell is encoded, and only the shells whose inputs moved are baked (`scripts/world/units.ts`), all of them
+   when the mesh code changed. After the compile the files that differ from the previous `index.json` are compared with the touched
+   tiles: a cell file outside their cells, or a shell outside those and the next tiles', fails the batch (not after a mesh code change).
 5. **goldens.** `fit-golden`, `large-mesh-hashes`, `block-face/roof-golden` and `haparandaweg/check-installed` run with
    `--allow=<ids>`: the batch's pand ids plus the house directories, block faces and block-kit specs that mention one. A change inside
    the list is re-recorded; a change outside it fails the batch and its ids are printed. `check:stale-installs` runs last. Skipped for
@@ -1211,7 +1209,7 @@ the compile and the verify as above. The first real batch is the integrator's an
 
 1. `npm run house:publish -- --dry-run --compile` and read the diff, the receipts count and the cells it rebuilds. Unstage anything unexpected (delete its file in `artifacts/house-specs/staging/`).
 2. `npm run house:publish` (or `scripts/house-specs/nightly.sh`). Exit non-zero = a gate failed; the message names it, the step log is in `artifacts/house-specs/logs/`, and the working tree is as the batch left it.
-3. Copy the compiled world: `for d in cells shells far; do rsync -a --delete artifacts/world/staging/$d/ public/data/extracts/amsterdam/world-v1/$d/; done; cp artifacts/world/staging/{index.json,tiles.json,strings.bin} public/data/extracts/amsterdam/world-v1/`; then `npm run world:verify` (globalFresh true, 0 stale, 0 staleCovers, 0 differing) and `npm run test:world-format`.
+3. Copy the compiled world: `for d in cells shells far; do rsync -a --delete artifacts/world/staging/$d/ public/data/extracts/amsterdam/world-v1/$d/; done; cp artifacts/world/staging/{index.json,tiles.json,strings.bin,units.json,report.json} public/data/extracts/amsterdam/world-v1/`; then `npm run world:verify` (globalFresh true, 0 stale, 0 staleCovers, 0 differing) and `npm run test:world-format`.
 4. Recipe batches: rebuild covers-dependent bundles and stamps, `npm run test:canal-game-structure`, re-publish landmark cards if an extract regenerated.
 5. Commit specs, the published extract, world-v1 (and houses, GLBs, catalogue, covers, goldens for a recipe batch); push the archive worktree; paste the HISTORY and What's New drafts.
 
