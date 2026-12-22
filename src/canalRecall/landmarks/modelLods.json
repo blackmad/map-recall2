@@ -12251,6 +12251,19 @@
       "triangles": 1494
     }
   },
+  "de-opgang": {
+    "sourceHash": "dd1c874493235865",
+    "buildVersion": 3,
+    "bytes": 202528,
+    "triangles": 15055,
+    "far": true,
+    "lod2": {
+      "sourceHash": "dd1c874493235865",
+      "buildVersion": 6,
+      "bytes": 32480,
+      "triangles": 1500
+    }
+  },
   "zeeburgerdijk-rijen-west": {
     "sourceHash": "e45175dfa6489401",
     "buildVersion": 3,

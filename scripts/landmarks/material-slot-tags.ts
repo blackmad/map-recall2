@@ -3871,6 +3871,25 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     red: {slot: 'door', measured: '#6b3a2e', why: 'red-brown door of 38-40'},
     glass: {slot: 'glass', why: 'sash and shop glazing'},
   },
+  // De Opgang (Boven 't Y): crops w01-34, w02-124 and w04 of de-opgang-inventory.json
+  'de-opgang': {
+    brick: {slot: 'brick', measured: '#7a4033', why: 'the red-brown brick of the flats and the car park base (w04 sunless #7a4438, w02-124 dusk #4a2820)'},
+    ochre: {slot: 'brick', measured: '#b9753f', why: 'the woven brick screens: orange #d0783c in the sun (w01-34), tan #80633f at dusk (w02-124)'},
+    bronze: {slot: 'brick', measured: '#7e4530', why: 'the darker stepped lines in the woven screens, not bronze'},
+    greyBrick: {slot: 'paint', measured: '#8a8078', why: 'palette name only: the weathered grey boards between the flats\' windows'},
+    copper: {slot: 'paint', measured: '#a9793f', why: 'palette name only: the oiled timber of the blades and shop posts'},
+    stone: {slot: 'stucco', measured: '#e9e7df', why: 'palette name only: white panels, canopies, fascias and blades'},
+    concrete: {slot: 'paint', measured: '#8d9190', why: 'palette name only: grey steel frames, rails and guards'},
+    blue: {slot: 'paint', measured: '#b4c9cb', why: 'palette name only: the balconies\' frosted glass rails'},
+    canopyGlass: {slot: 'paint', measured: '#a3b8b0', why: 'the green-white frosted glass behind the big signs, which hides the parking deck'},
+    red: {slot: 'paint', measured: '#c8352f', why: 'the car park\'s red bands, barriers and door'},
+    green: {slot: 'paint', measured: '#7cb52a', why: 'the lime foot of the supermarket\'s windows'},
+    gold: {slot: 'paint', measured: '#fff1cf', why: 'palette name only: ceiling lights'},
+    sandstone: {slot: 'paint', measured: '#3b3e40', why: 'palette name only: the dark drive, goods yard and open parking deck'},
+    pink: {slot: 'door', measured: '#8b4a3b', why: 'palette name only: the brick-red service doors'},
+    slate: {slot: 'bitumen', measured: '#55585a', why: 'flat roofs and decks'},
+    glass: {slot: 'glass', why: 'windows and shop glass'},
+  },
 };
 
 /**

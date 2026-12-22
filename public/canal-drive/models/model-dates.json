@@ -2421,6 +2421,21 @@
       "version": "146a4d7ca389a41b",
       "dateSource": "asset-update"
     },
+    "de-opgang": {
+      "updatedAt": "2026-12-22T18:09:44.663Z",
+      "version": "dd1c874493235865",
+      "dateSource": "asset-update"
+    },
+    "de-opgang.lod1": {
+      "updatedAt": "2026-12-22T18:09:50.683Z",
+      "version": "70af4b908349b358",
+      "dateSource": "asset-update"
+    },
+    "de-opgang.lod2": {
+      "updatedAt": "2026-12-22T18:09:56.903Z",
+      "version": "271d4304bb56e1aa",
+      "dateSource": "asset-update"
+    },
     "de-otter": {
       "updatedAt": "2026-10-25T08:03:38.707Z",
       "version": "20c9d0dace2174e1",

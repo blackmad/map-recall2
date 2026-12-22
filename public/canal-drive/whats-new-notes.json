@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The big shopping centre in Noord",
+      "text": "At Buikslotermeerplein a plain grey block stood where Decathlon and MediaMarkt are. The real building is there now: the car park behind its woven brick screens, the entrance on the square with the big signs, and the flats over the shops on the street.",
+      "where": [
+        4.93884,
+        52.39823
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-mall-entrance-before.jpg",
+          "alt": "A square that ends in a plain dark block with rows of windows",
+          "caption": "Buikslotermeerplein — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-mall-entrance-after.jpg",
+          "alt": "The same square, now ending in the shopping centre entrance with Decathlon, MediaMarkt and KFC signs under a woven orange brick wall",
+          "caption": "Buikslotermeerplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-mall-shops-before.jpg",
+          "alt": "A dark flat front with one shop window and no names of the big stores",
+          "caption": "The street side — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-mall-shops-after.jpg",
+          "alt": "The same street with red brick and grey boarding, white canopies and two MediaMarkt shop fronts",
+          "caption": "The street side — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The Zeeburgerdijk looks like itself",
       "text": "Twenty-two buildings on and around the Zeeburgerdijk are now modelled from photos of the street: the sports hall, the timber house rows, the painted workshops, the eleven-storey tower and the homes under the steep tiled roof. Before, the game had made up a front for each of them.",
       "where": [

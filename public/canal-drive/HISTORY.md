@@ -599,6 +599,23 @@ parts on a plain box do not count. Per area the number may only rise (`scripts/c
   `artifacts/coverage/ride-buildings.json`. The repeated designs (13,282) stand in outer districts and add 0.2 points, so a plain count misleads.
 - **What it does not say:** a covered building can still look poor. On 22 December about half of the covered view was models the picture triage called poor or silly.
 
+## Decathlon and MediaMarkt, Buikslotermeerplein (2026-12-22)
+
+- **De Opgang** (Buikslotermeerplein 226 and on, BAG 0363100012094404, 2009; 100 x 62 m) was a generated grey block. `de-opgang-builder.ts` draws it
+  from Amsterdam's panoramas (2018 to 2025): the car park's woven brick screens, the entrance on the square under its sign box, the white blades, the
+  flats' window and board ribbons, the car park's way in, twelve open bays for live shops. Inferred and labelled so: the third screen and slot floors on
+  the north-west end, the goods yard's depth. 39,513 triangles, 465 KB.
+- **Tenants** (`shopNoteFixes.ts` big-stores-20261222): nine units in place of the extract's. MediaMarkt and Decathlon from their own store pages of
+  22 December 2026; the two KFC doors and Shabu to go from the 2024 and 2025 panoramas; Amazing Oriental on the square from 2022.
+- **Two kits to reuse:** `store-sign-kit.ts` sets a chain's logo drawing as solid letters on a wall (`chain-logo-outlines.ts` traces it, and plain names
+  too, because the shared `helpers.sign` lettering came out as a blank light rectangle here in the game; cause not traced); `woven-screen-kit.ts` is the brick lattice.
+- **Chains in a shared building:** only a pand's own row drew its chain's board and logo; a chain in another unit drew its name in plain letters.
+  `unitChainLook` gives the unit its chain. Outside this building it changes three fronts (Hulleman, Bbrood, Simon Meijssen).
+- **One store, one shop behind the glass** (David on MediaMarkt's street fronts: "the bays don't look continuous"). A bay with its own sign (`signs.main.each`)
+  also got its own door, and the glass in the recesses was the building's plain window. Now a store has one door on each street it stands on, a model can say
+  a bay has none (`door: false`, from the photos), and MediaMarkt's three recess windows are bays too: seven panes of one shop, as on the 2024 panoramas.
+  Outside this building it takes one of the two doors off HEMA's side street front (Kinkerstraat). Joining the rooms behind the piers is in the room kit (PR 616).
+
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
 30 random streets beside their panoramas (seed 771). Ground and shop faults went to their lanes; these three were fixed.

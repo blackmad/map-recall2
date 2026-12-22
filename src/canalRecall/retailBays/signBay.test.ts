@@ -73,3 +73,14 @@ test('slots a sign can stand in: the canopy\'s own are, a sliver or one at head 
   assert.equal(signSlotProblems({ main: { ...board, y0: 1.2, y1: 1.7 } }, 'x').length, 1);
   assert.equal(signSlotProblems({ main: { ...board, outM: 7 } }, 'x').length, 1);
 });
+
+test('one store behind several signed bays has one door on each street, and none where the photos show only glass (De Opgang, David 2026-12-22)', () => {
+  const each = { signs: { main: { ...board, each: true as const } } };
+  const run = (bays: RetailBay[]) => withBays(() => bayFronts(bays, { template: 'telecom', at: ll(4, 0), word: 'MEDIAMARKT', units: [{ template: 'telecom', word: 'MEDIAMARKT', s: [...ll(0, 0), ...ll(26, 0)] }] }, origin)).map(p => [p.front.word, !!p.front.noDoor]);
+  assert.deepEqual(run([bay(0, 8, 0, each), bay(9, 17, 0, each), bay(18, 26, 0, each)]), [['MEDIAMARKT', false], ['MEDIAMARKT', true], ['MEDIAMARKT', true]]);
+  assert.deepEqual(run([bay(0, 8, 0, { ...each, door: false }), bay(9, 17, 0, each)]), [['MEDIAMARKT', true], ['MEDIAMARKT', false]]);
+  // round the corner (HEMA): the window nearest the shop's point cannot take the door, the signed bays there share one
+  const side = (y0: number, y1: number, o: Partial<RetailBay> = {}): RetailBay => ({ ...bay(0, 8, 0, o), a: ll(0, y0), b: ll(0, y1) });
+  const store = withBays(() => bayFronts([bay(1, 8, 0), side(1, 5), side(6, 10, each), side(11, 15, each)], { template: 'hema', at: ll(4, 0), word: 'HEMA' }, origin));
+  assert.deepEqual(store.map(p => [p.front.word, !!p.front.noDoor || !!p.front.bayWindow]), [['HEMA', false], [undefined, true], ['HEMA', false], ['HEMA', true]]);
+});

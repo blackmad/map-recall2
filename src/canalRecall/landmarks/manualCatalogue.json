@@ -300048,6 +300048,298 @@
     "heightMetres": 20.4
   },
   {
+    "id": "de-opgang",
+    "name": "De Opgang, Boven 't Y",
+    "modelUrl": "./models/de-opgang.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012094404"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.9382252,
+        52.39768027
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 117.8,
+      "widthMetres": 107.1
+    },
+    "surveyed": {
+      "anchor": [
+        4.9382252,
+        52.39768027
+      ],
+      "northOffsetDegrees": -0.354,
+      "source": "Vertex average of the BAG 0363100012094404 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the 3DBAG ground -3.53 m NAP (scripts/landmarks/de-opgang-footprints.json, written by sarphati-plaza-prepare.ts --id=de-opgang --pand=0363100012094404). Deck and roof heights from the 3DBAG LoD2.2 roof parts (CC BY 4.0). Street front, square and both ends measured on Gemeente Amsterdam panoramas (CC BY 4.0), per wall in scripts/landmarks/de-opgang-inventory.json. North offset -0.354: RD grid north against true north here."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 26.2,
+    "bagYear": 2009,
+    "materialOverrides": {
+      "brick": "#7a4033",
+      "ochre": "#b9753f",
+      "bronze": "#7e4530",
+      "greyBrick": "#8a8078",
+      "copper": "#a9793f",
+      "stone": "#e9e7df",
+      "frame": "#eeeeea",
+      "concrete": "#8d9190",
+      "blue": "#b4c9cb",
+      "canopyGlass": "#a3b8b0",
+      "red": "#c8352f",
+      "green": "#7cb52a",
+      "gold": "#fff1cf",
+      "pink": "#8b4a3b",
+      "slate": "#55585a",
+      "glass": "#43535a",
+      "sandstone": "#3b3e40"
+    },
+    "attribution": {
+      "title": "De Opgang (Boven 't Y shopping centre, 2009)",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012094404",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): nine brick blocks of flats with weathered boards and white casements over the shops, balcony recesses between them, the car park's way in with its red band, and behind them the parking decks in woven brick screens with darker stepped diamonds, the colonnade of white blades and the glazed entrance on the square with the stores' signs; read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). Shop names and logos are the trademarks of their owners, drawn as the building carries them. No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.93905509,
+            52.39760791
+          ],
+          [
+            4.93925099,
+            52.39779108
+          ],
+          [
+            4.93917662,
+            52.39782087
+          ],
+          [
+            4.93872464,
+            52.39800173
+          ],
+          [
+            4.93854695,
+            52.39807312
+          ],
+          [
+            4.93832235,
+            52.39816285
+          ],
+          [
+            4.93815223,
+            52.39823081
+          ],
+          [
+            4.93809659,
+            52.39825304
+          ],
+          [
+            4.93802024,
+            52.39828355
+          ],
+          [
+            4.93797243,
+            52.39823883
+          ],
+          [
+            4.93794744,
+            52.39821548
+          ],
+          [
+            4.93793328,
+            52.39820224
+          ],
+          [
+            4.93791006,
+            52.39818054
+          ],
+          [
+            4.93752061,
+            52.3978164
+          ],
+          [
+            4.93752598,
+            52.39781422
+          ],
+          [
+            4.93769275,
+            52.39774759
+          ],
+          [
+            4.93769798,
+            52.39774542
+          ],
+          [
+            4.93770275,
+            52.39775015
+          ],
+          [
+            4.93773238,
+            52.3977384
+          ],
+          [
+            4.93772747,
+            52.39773363
+          ],
+          [
+            4.93781216,
+            52.39769976
+          ],
+          [
+            4.93781751,
+            52.39770434
+          ],
+          [
+            4.93784689,
+            52.39769259
+          ],
+          [
+            4.93784175,
+            52.39768792
+          ],
+          [
+            4.93794147,
+            52.39764805
+          ],
+          [
+            4.93794658,
+            52.39765269
+          ],
+          [
+            4.93797576,
+            52.397641
+          ],
+          [
+            4.93797122,
+            52.39763615
+          ],
+          [
+            4.93797491,
+            52.39763467
+          ],
+          [
+            4.9380495,
+            52.39760486
+          ],
+          [
+            4.93805563,
+            52.3976024
+          ],
+          [
+            4.93806072,
+            52.39760703
+          ],
+          [
+            4.93809015,
+            52.39759525
+          ],
+          [
+            4.93808514,
+            52.39759059
+          ],
+          [
+            4.93818674,
+            52.39754996
+          ],
+          [
+            4.93819173,
+            52.39755461
+          ],
+          [
+            4.9382213,
+            52.39754278
+          ],
+          [
+            4.93821644,
+            52.39753809
+          ],
+          [
+            4.93830089,
+            52.39750431
+          ],
+          [
+            4.93830608,
+            52.39750885
+          ],
+          [
+            4.93833541,
+            52.39749712
+          ],
+          [
+            4.93833043,
+            52.39749251
+          ],
+          [
+            4.93843002,
+            52.39745268
+          ],
+          [
+            4.93843513,
+            52.39745722
+          ],
+          [
+            4.93846447,
+            52.39744548
+          ],
+          [
+            4.93845961,
+            52.39744084
+          ],
+          [
+            4.93854469,
+            52.39740683
+          ],
+          [
+            4.9385496,
+            52.39741142
+          ],
+          [
+            4.93857903,
+            52.39739966
+          ],
+          [
+            4.93857411,
+            52.39739502
+          ],
+          [
+            4.93867369,
+            52.3973552
+          ],
+          [
+            4.93867875,
+            52.39735974
+          ],
+          [
+            4.93870826,
+            52.39734801
+          ],
+          [
+            4.93870329,
+            52.39734343
+          ],
+          [
+            4.93875147,
+            52.39732412
+          ],
+          [
+            4.9387921,
+            52.39736209
+          ],
+          [
+            4.93905509,
+            52.39760791
+          ]
+        ]
+      ]
+    }
+  },
+  {
     "id": "zeeburgerdijk-rijen-west",
     "name": "Zeeburgerdijk timber rows, west",
     "modelUrl": "./models/zeeburgerdijk-rijen-west.glb",

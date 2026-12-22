@@ -1,0 +1,315 @@
+{
+ "schemaVersion": 1,
+ "id": "de-opgang",
+ "pand": "0363100012094404",
+ "brief": "scripts/landmarks/de-opgang-brief.md",
+ "signature": [
+  "woven-screens",
+  "entrance-signs",
+  "blade-colonnade",
+  "ribbon-flats",
+  "car-park-gate",
+  "balcony-recesses"
+ ],
+ "walls": [
+  {
+   "tag": "w01-34",
+   "bearing": 34,
+   "lengthM": 100.1,
+   "centre": [
+    4.9386385,
+    52.3980395
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002576_pano_0000_000165",
+   "capturedAt": "2022-05-12",
+   "checked": true,
+   "items": [
+    {
+     "id": "woven-screens",
+     "kind": "other",
+     "where": "the whole upper wall to 23 m, its foot stepping down with the ramp to the right",
+     "approxSizeM": [
+      100,
+      18
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002576_pano_0000_000165",
+     "how": "a tan-orange brick field with darker stepped lines 5 cm proud (woven-screen-kit.ts wovenLattice)"
+    },
+    {
+     "id": "entrance-signs",
+     "kind": "sign",
+     "where": "on the frosted glass over the entrance: Decathlon in blue, MediaMarkt in red, KFC small",
+     "approxSizeM": [
+      10.4,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002576_pano_0000_000165",
+     "how": "storeSign(): the chains' logo drawings as solid letters"
+    },
+    {
+     "id": "entrance-canopy",
+     "kind": "canopy",
+     "where": "tilted white ceiling with lights behind the glass sign box, narrowing to the sliding doors under a red Passage band",
+     "approxSizeM": [
+      15.4,
+      8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002576_pano_0000_000165",
+     "how": "square(): box, sloping ceiling, two jaws with shop doors, doorway"
+    },
+    {
+     "id": "blade-colonnade",
+     "kind": "colonnade",
+     "where": "either side of the entrance: tall white blades edged with timber, shops below, open parking ramp above",
+     "approxSizeM": [
+      48.5,
+      11.75
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002576_pano_0000_000165",
+     "how": "14 blades 0.9 m deep before two open retail bays, a sloping white parapet and an open dark deck"
+    },
+    {
+     "id": "tall-windows-left",
+     "kind": "window-shape",
+     "where": "six tall openings in the brick base left of the colonnade",
+     "approxSizeM": [
+      1.4,
+      4.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002576_pano_0000_000165",
+     "how": "openings cut 0.3 m deep"
+    }
+   ]
+  },
+  {
+   "tag": "w02-124",
+   "bearing": 124,
+   "lengthM": 62.1,
+   "centre": [
+    4.939004,
+    52.3975595
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001025_pano_0004_000613",
+   "capturedAt": "2018-12-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "east-screens",
+     "kind": "other",
+     "where": "three framed screens over the brick base, split by light slots",
+     "approxSizeM": [
+      15,
+      15.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001025_pano_0004_000613",
+     "how": "endWall(): three framed fields, slots 3.4 m deep with grey guards"
+    },
+    {
+     "id": "east-mediamarkt",
+     "kind": "sign",
+     "where": "high on the flats' brick flank",
+     "approxSizeM": [
+      7.2,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001025_pano_0004_000613",
+     "how": "storeSign()"
+    },
+    {
+     "id": "east-goods-yard",
+     "kind": "other",
+     "where": "open yard under the decks at the right end, two concrete columns",
+     "approxSizeM": [
+      24,
+      4.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001025_pano_0004_000613",
+     "how": "hole 5 m deep, two columns"
+    },
+    {
+     "id": "east-windows",
+     "kind": "window-shape",
+     "where": "row of six upright windows over the yard",
+     "approxSizeM": [
+      1,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001025_pano_0004_000613",
+     "how": "openings"
+    },
+    {
+     "id": "east-banner",
+     "kind": "sign",
+     "where": "red-and-white hiring banner at the far right in 2018",
+     "approxSizeM": [
+      3,
+      1.8
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001025_pano_0004_000613",
+     "skip": {
+      "reason": "temporary",
+      "note": "temporary banner of 2018, not drawn"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w03-304",
+   "bearing": 304,
+   "lengthM": 62.1,
+   "centre": [
+    4.937773,
+    52.3980525
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_08-39-14_00164",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "note": "Seen obliquely along the alley: no camera stands square to it.",
+   "items": [
+    {
+     "id": "west-signs",
+     "kind": "sign",
+     "where": "high on the flats' flank: Decathlon in white over MediaMarkt in red",
+     "approxSizeM": [
+      6.4,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_08-39-14_00169",
+     "how": "storeSign(); the logo mark before the 2025 Decathlon name is left out"
+    },
+    {
+     "id": "west-screens",
+     "kind": "other",
+     "where": "woven screens on a brick base, four slit windows in each of the first two",
+     "approxSizeM": [
+      15,
+      17
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_08-39-14_00164",
+     "how": "endWall(); the third screen follows the east end, inferred"
+    }
+   ]
+  },
+  {
+   "tag": "w04-213",
+   "bearing": 213,
+   "lengthM": 14.4,
+   "centre": [
+    4.937612,
+    52.3977835
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-09-10_06-50-03_00770",
+   "capturedAt": "2024-09-10",
+   "checked": true,
+   "items": [
+    {
+     "id": "car-park-gate",
+     "kind": "other",
+     "where": "the drive under the first block: red band De Opgang, barriers, white corner boards",
+     "approxSizeM": [
+      13.6,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-10_06-50-03_00770",
+     "how": "carParkGate(): drive 5.6 m deep, columns, band with letters, barriers"
+    },
+    {
+     "id": "corner-lettering",
+     "kind": "lettering",
+     "where": "PARKEREN down both white corner boards, letters 25 cm high in hairline strokes",
+     "approxSizeM": [
+      0.3,
+      3
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2024-09-10_06-50-03_00770",
+     "skip": {
+      "reason": "too-small",
+      "note": "too thin to read from the street; the boards are drawn plain"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w05-w13",
+   "bearing": 213,
+   "lengthM": 85.7,
+   "centre": [
+    4.938283,
+    52.39752
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-09-10_06-50-03_00763",
+   "capturedAt": "2024-09-10",
+   "checked": true,
+   "note": "2025 stands in scaffolding, so 2024 is the source.",
+   "items": [
+    {
+     "id": "ribbon-flats",
+     "kind": "window-shape",
+     "where": "nine brick blocks: weathered boards and window ribbons in turn, white casements shifting sideways each floor",
+     "approxSizeM": [
+      7.6,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-10_06-50-03_00763",
+     "how": "ribbons()"
+    },
+    {
+     "id": "balcony-recesses",
+     "kind": "balcony-ironwork",
+     "where": "between the blocks: white boarding, three balconies with glass rails",
+     "approxSizeM": [
+      2.4,
+      14.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-10_06-50-03_00763",
+     "how": "recess()"
+    },
+    {
+     "id": "lobby-canopy",
+     "kind": "canopy",
+     "where": "deep tilted white canopy over the glass way through",
+     "approxSizeM": [
+      6.7,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-10_06-50-03_00763",
+     "how": "lobby()"
+    },
+    {
+     "id": "shop-canopies",
+     "kind": "canopy",
+     "where": "a white canopy over every shop",
+     "approxSizeM": [
+      7,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-10_06-50-03_00763",
+     "how": "band 1 m out; shopfronts are open retail bays"
+    }
+   ]
+  }
+ ]
+}
