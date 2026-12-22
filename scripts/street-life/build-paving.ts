@@ -3,6 +3,7 @@
 //   npx tsx scripts/street-life/build-paving.ts --register verhardingen.csv [--cells -3_1,-3_2] [--shard 0/3]   read the cells
 //   npx tsx scripts/street-life/build-paving.ts --survey wegdelen.csv                                         read what the register leaves out
 //   npx tsx scripts/street-life/build-paving.ts --cycle verhardingen.csv [--shard 0/3]                         read the asphalt cycle paths: red or grey
+//   npx tsx scripts/street-life/build-paving.ts --stone verhardingen.csv [--shard 0/3]                         read stone, ornamental paving, concrete plates
 //   npx tsx scripts/street-life/build-paving.ts --merge [--out dir]                                            write the extract
 //
 // The register is the city's CSV export (one file, 460 MB: https://api.data.amsterdam.nl/v1/objectenopenbareruimte/verhardingen?_format=csv).
@@ -15,15 +16,15 @@ import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, wri
 import { gunzipSync, gzipSync } from 'node:zlib';
 import sharp from 'sharp';
 import { decodeRoadCell } from '../../src/canalRecall/ownGround/roadCells.ts';
-import { brickOf, coverLook, coverOf, cycleTile, encodeLook, greyCycle, lookOf, redOf, runOf, sunlitPaving, surfaceKey, surveyOf, useOf, warmth, type Brick, type Cover, type PavingCell, type PavingManifest, type RGB, type Use } from '../../src/canalRecall/paving/looks.ts';
+import { brickOf, coverLook, coverOf, cycleTile, encodeLook, greyCycle, lookOf, redOf, runOf, STONE_KINDS, stoneLook, stoneOf, sunlitPaving, surfaceKey, surveyOf, useOf, warmth, type Brick, type Cover, type PavingCell, type PavingManifest, type SurfaceLook, type StoneKind, type RGB, type Use } from '../../src/canalRecall/paving/looks.ts';
 import { lngLatToRd } from '../../src/canalRecall/rdCoordinates.ts';
 import { fromLocal } from '../../src/canalRecall/terraces/extract.ts';
 
 const argOf = (n: string) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
-const READ = 'artifacts/street-life/paving-read', CYCLE = 'artifacts/street-life/cycle-read', SURVEY = 'artifacts/street-life/paving-survey.json', RAW = 'artifacts/street-life/raw', ROADS = 'public/data/extracts/amsterdam/roads-v1/cells-v3', CELL = 1000;
+const READ = 'artifacts/street-life/paving-read', CYCLE = 'artifacts/street-life/cycle-read', STONE = 'artifacts/street-life/stone-read', SURVEY = 'artifacts/street-life/paving-survey.json', RAW = 'artifacts/street-life/raw', ROADS = 'public/data/extracts/amsterdam/roads-v1/cells-v3', CELL = 1000;
 /** The photo at 25 cm: the tone of a surface, not its bricks. */
 const PX = 4, TILE = 500, BIN = 50, SAMPLES = 160, BORROW_M = 15;
-mkdirSync(READ, { recursive: true }); mkdirSync(CYCLE, { recursive: true }); mkdirSync(RAW, { recursive: true });
+mkdirSync(READ, { recursive: true }); mkdirSync(CYCLE, { recursive: true }); mkdirSync(STONE, { recursive: true }); mkdirSync(RAW, { recursive: true });
 
 /** One surface's reading: its key (looks.ts surfaceKey), register material, the game's own drawn mesh, use, run (degrees), the sunlit tone or null. */
 interface Reading { key: number; type: string; brick: Brick | null; use: Use; run: number; drawn: string; m2: number; seen: RGB | null }
@@ -155,7 +156,30 @@ function spread(s: { rings: readonly (readonly (readonly [number, number])[])[] 
   return out;
 }
 
-if (argOf('--cycle')) {
+/** Plain light on the photo: no shade, no white line. */
+const plainLight = (c: RGB): boolean => { const l = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; return l > 90 && l < 205; };
+
+if (argOf('--stone')) {
+  // Stone, ornamental paving and concrete plates: the register's second name and the street, which stone-streets.json is read by.
+  const [shard, of] = (argOf('--shard') ?? '0/1').split('/').map(Number);
+  const reg = await register(argOf('--stone')!, { ...REGISTER, type: (r, at) => (/^(Natuursteen|Sierbestrating|Betonelement)$/.test(r[at('typePlus')]) ? `${r[at('typePlus2')]}|${r[at('bagOpenbareRuimteNaam')] || `?${r[at('gbdBuurtNaam')]}`}` : 'other') });
+  for (const f of readdirSync(READ).filter(n => n.endsWith('.json')).sort().filter((_, i) => i % of === shard)) {
+    const { key, readings } = JSON.parse(readFileSync(`${READ}/${f}`, 'utf8')) as ReadCell, want = new Map(readings.filter(r => /^(Natuursteen|Sierbestrating|Betonelement)$/.test(r.type)).map(r => [r.key, r]));
+    if (!want.size) continue;
+    const toRd = toRdOf(key), list: [number, string, Use, number, RGB | null][] = [];
+    for (const s of roadCell(key)) {
+      const r = s?.rings[0]?.length ? want.get(surfaceKey(s.rings[0])) : undefined;
+      if (!r) continue;
+      const pts = spread(s, toRd, 60), votes = new Map<string, number>();
+      for (const p of pts) { const q = reg.at(p[0], p[1], s.h); if (q && q.type !== 'other') votes.set(q.type, (votes.get(q.type) ?? 0) + 1); }
+      const best = [...votes].sort((p, q) => q[1] - p[1])[0];
+      if (!best) continue;
+      const lit = (await tones(pts)).filter(plainLight);
+      list.push([r.key, best[0], r.use, r.run, lit.length >= 12 ? mid3(lit) : null]);
+    }
+    writeFileSync(`${STONE}/${key}.json`, JSON.stringify(list));
+  }
+} else if (argOf('--cycle')) {
   const [shard, of] = (argOf('--shard') ?? '0/1').split('/').map(Number);
   const reg = await register(argOf('--cycle')!, { ...REGISTER, type: (r, at) => `${r[at('typePlus')]}|${r[at('kleur')]}` });
   for (const key of readdirSync(ROADS).filter(f => f.endsWith('.json.gz')).map(f => f.slice(0, -8)).sort().filter((_, i) => i % of === shard)) {
@@ -169,7 +193,7 @@ if (argOf('--cycle')) {
       const best = [...votes].sort((p, q) => q[1] - p[1])[0], type = best && best[1] > pts.length / 2 ? best[0] : '';
       if (type && type[0] !== '|' && coverOf(type.split('|')[0]) !== 'asphalt') continue;
       // In the sun, and no white line.
-      const lit = (await tones(pts)).filter(c => { const l = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; return l > 90 && l < 205; });
+      const lit = (await tones(pts)).filter(plainLight);
       list.push([surfaceKey(s.rings[0]), type, lit.length >= 12 ? mid3(lit) : null]);
     }
     writeFileSync(`${CYCLE}/${key}.json`, JSON.stringify(list));
@@ -200,6 +224,19 @@ if (argOf('--cycle')) {
   const city = new Map([...all].map(([k, v]) => [k, mid3(v)])), keys: string[] = [];
   const survey = new Map(Object.entries(existsSync(SURVEY) ? JSON.parse(readFileSync(SURVEY, 'utf8')) as Record<string, [number, Brick | Cover][]> : {}).map(([k, l]) => [k, new Map(l)]));
   const cycle = { grey: 0, greyByPhoto: 0, tile: 0, concrete: 0, baked: 0 };
+  // Stone and ornamental paving: by eye per street, else what its name most often is; mixed paving nobody looked at is brick, its red read from the photo.
+  type StoneRead = [number, string, Use, number, RGB | null];
+  const seenBy = new Map<string, StoneKind>(), stoneRead = new Map<string, StoneRead[]>(), shine = new Map<StoneKind, number[]>(), luma = (c: RGB) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  for (const [type, kinds] of Object.entries((JSON.parse(readFileSync('scripts/street-life/stone-streets.json', 'utf8')) as { streets: Record<string, Record<string, string[]>> }).streets)) for (const [kind, streets] of Object.entries(kinds)) for (const street of streets) {
+    if (!STONE_KINDS.includes(kind as StoneKind)) throw new Error(`stone-streets.json: no kind ${kind}`);
+    seenBy.set(`${type}|${street}`, kind as StoneKind);
+  }
+  const stoneKind = ([, type, use]: StoneRead) => seenBy.get(type) ?? stoneOf(type.split('|')[0], use);
+  for (const f of readdirSync(STONE)) {
+    const list = JSON.parse(readFileSync(`${STONE}/${f}`, 'utf8')) as StoneRead[]; stoneRead.set(f.slice(0, -5), list);
+    for (const r of list) { const kind = stoneKind(r); if (kind && r[4]) { const l = shine.get(kind); if (l) l.push(luma(r[4])); else shine.set(kind, [luma(r[4])]); } }
+  }
+  const stones: Record<string, number> = {};
   let bytes = 0, looks = 0, seen = 0, borrowed = 0, surveyed = 0; const covers: Record<Cover | 'road', number> = { asphalt: 0, gravel: 0, road: 0 };
   for (const c of cells) {
     const list: number[][] = [], here = new Map<string, RGB>();
@@ -209,6 +246,17 @@ if (argOf('--cycle')) {
     const grey = new Map((existsSync(`${CYCLE}/${c.key}.json`) ? JSON.parse(readFileSync(`${CYCLE}/${c.key}.json`, 'utf8')) as [number, string, RGB | null][] : []).filter(([, type, tone]) => greyCycle(type.split('|')[1] ?? null, tone)).map(([key, type]) => [key, type]));
     for (const [key, type] of grey) { list.push(encodeLook(key, coverLook('asphalt'))); cycle[type && type[0] !== '|' ? 'grey' : 'greyByPhoto']++; }
     for (const r of c.readings) if (r.brick && !grey.has(r.key)) { const own = look(r), tiled = r.drawn === 'cycle' && r.brick === 'tile'; if (r.drawn === 'cycle') cycle[r.brick]++; list.push(encodeLook(r.key, tiled ? cycleTile(own, r.seen, here.get('tile pavement') ?? city.get('tile pavement') ?? null) : own)); looks++; if (r.seen) seen++; }
+    const stone = new Map((stoneRead.get(c.key) ?? []).map(r => [r[0], r])), ofStone = (r: StoneRead, run = r[3]): SurfaceLook | null => {
+      const [, type, use, , tone] = r, kind = stoneKind(r);
+      if (kind) return stoneLook(kind, use, run, tone ? luma(tone) / median(shine.get(kind)!) : 1);
+      return type.startsWith('Gemengde') ? lookOf('concrete', use, run, null, null, redOf(tone, here.get('tile pavement') ?? city.get('tile pavement') ?? null, here.get('baked pavement') ?? city.get('baked pavement') ?? null)) : null;
+    };
+    for (const r of stone.values()) {
+      const [key, type] = r, kind = stoneKind(r), l = ofStone(r);
+      if (!l) continue;
+      list.push(encodeLook(key, l));
+      const k = `${kind ?? 'mixed, by photo'}${seenBy.has(type) ? '' : ', street not looked at'}`; stones[k] = (stones[k] ?? 0) + 1;
+    }
     // What the register leaves out (the private strip before the houses, a bay here and there) is a guess: the material of
     // the nearest surface of its use that is known, within BORROW_M, or for a road or bay the survey calls brick the
     // nearest brick at all. Further off it keeps the plain look.
@@ -223,16 +271,17 @@ if (argOf('--cycle')) {
       if (said === 'asphalt' || said === 'gravel') { list.push(encodeLook(surfaceKey(ring), coverLook(said))); covers[said]++; continue; }
       if (said && !r?.brick) { list.push(encodeLook(surfaceKey(ring), lookOf(said, use, runOf(ring), null, null, 0.5))); surveyed++; continue; }
       if (!r) { if (use === 'pavement' ? s.h === 0 : s.k === 'klinker') left.push({ ring, use }); continue; }
-      if (r.brick) for (const [x, y] of ring) { const k = `${Math.floor(x / BORROW_M)},${Math.floor(y / BORROW_M)}`, l = near.get(k); if (l) l.push({ x, y, r }); else near.set(k, [{ x, y, r }]); }
+      if (r.brick || stone.has(r.key)) for (const [x, y] of ring) { const k = `${Math.floor(x / BORROW_M)},${Math.floor(y / BORROW_M)}`, l = near.get(k); if (l) l.push({ x, y, r }); else near.set(k, [{ x, y, r }]); }
     }
     for (const { ring, use } of left) {
       let best: Reading | null = null, least = Infinity;
       for (const [x, y] of ring) for (let u = -1; u <= 1; u++) for (let v = -1; v <= 1; v++) for (const q of near.get(`${Math.floor(x / BORROW_M) + u},${Math.floor(y / BORROW_M) + v}`) ?? []) {
         const same = q.r.use === use, d = Math.hypot(q.x - x, q.y - y);
-        if (d > BORROW_M || (use === 'pavement' ? !same : q.r.brick === 'tile')) continue;
+        if (d > BORROW_M || (use === 'pavement' ? !same : q.r.brick === 'tile' || (!q.r.brick && !same))) continue;
         if (d + (same ? 0 : BORROW_M) < least) { least = d + (same ? 0 : BORROW_M); best = q.r; }
       }
-      if (best) { list.push(encodeLook(surfaceKey(ring), look({ ...best, use, run: use === 'pavement' ? best.run : runOf(ring), ...(best.use === use ? {} : { seen: null }) }))); borrowed++; }
+      const cut = best && stone.get(best.key), l = cut && ofStone(cut, use === 'pavement' ? cut[3] : runOf(ring));
+      if (l) { list.push(encodeLook(surfaceKey(ring), l)); borrowed++; } else if (best?.brick) { list.push(encodeLook(surfaceKey(ring), look({ ...best, use, run: use === 'pavement' ? best.run : runOf(ring), ...(best.use === use ? {} : { seen: null }) }))); borrowed++; }
     }
     if (!list.length) continue;
     const z = gzipSync(JSON.stringify({ version: 2, key: c.key, looks: list } satisfies PavingCell), { level: 9 });
@@ -240,7 +289,7 @@ if (argOf('--cycle')) {
   }
   writeFileSync(`${OUT}/index.json`, `${JSON.stringify({ version: 2, cells: keys, attribution: 'Verhardingen © Gemeente Amsterdam; luchtfoto © Beeldmateriaal.nl (CC BY 4.0)' } satisfies PavingManifest)}\n`);
   console.log(Object.fromEntries([...city].map(([k, v]) => [k, `${v} warmth ${warmth(v).toFixed(3)}`])));
-  console.log({ cells: keys.length, KB: Math.round(bytes / 1024), looks, tonesRead: seen, covers, cycle, surveyed, borrowed, notInRegister: cells.reduce((n, c) => n + c.missing, 0) }, Object.fromEntries(Object.entries(area).sort().map(([k, v]) => [k, `${(v / 1e4).toFixed(1)} ha`])));
+  console.log({ cells: keys.length, KB: Math.round(bytes / 1024), looks, tonesRead: seen, covers, cycle, stones, surveyed, borrowed, notInRegister: cells.reduce((n, c) => n + c.missing, 0) }, Object.fromEntries(Object.entries(area).sort().map(([k, v]) => [k, `${(v / 1e4).toFixed(1)} ha`])));
 } else {
   const file = argOf('--register');
   if (!file) throw new Error('--register <csv>, or --merge');

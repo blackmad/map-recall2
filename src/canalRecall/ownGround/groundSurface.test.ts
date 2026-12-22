@@ -64,7 +64,7 @@ test('groundSurface: each cover draws in a known ground layer that the water mas
   }
   // 'bare' is appended, then ground extras' 'turf' and 'clay' (groundExtras.ts), then the paving looks' two (paving/): the layer
   // ids before each stay.
-  assert.deepEqual(GROUND_LAYERS.slice(-5), ['bare', 'turf', 'clay', 'klinkerRun', 'pavingTile']);
+  assert.deepEqual(GROUND_LAYERS.slice(-7), ['bare', 'turf', 'clay', 'klinkerRun', 'pavingTile', 'pavingSett', 'pavingSlab']);
   assert.ok(PARK_LIFT.lawn <= 0.018 && PARK_LIFT.sand >= 0.022);
   // The meadow is the courtyard green: the orthophoto's sunlit open grass measured luma 125 (measure-open-ground-tones.ts).
   const G = groundPalette(GROUND_LOOK_DEFAULT).tones;

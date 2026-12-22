@@ -3,9 +3,10 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import { gunzipSync } from 'node:zlib';
 import type { PackedMesh } from '../ownGround/groundCell.js';
-import { tileScan } from '../look/tileScan.js';
+import { slabScan, tileScan } from '../look/tileScan.js';
+import { SETT_SCAN, settScan } from '../look/settScan.js';
 import { applyLooks, lookLayer } from './applyLooks.js';
-import { type RGB, NUDGE_MAX, brickOf, coverLook, coverOf, cycleTile, decodePaving, encodeLook, greyCycle, lookBytes, lookOf, redOf, redness, runOf, sunlitPaving, surfaceKey, surveyOf, useOf } from './looks.js';
+import { type RGB, NUDGE_MAX, brickOf, coverLook, coverOf, cycleTile, decodePaving, encodeLook, greyCycle, lookBytes, lookOf, redOf, redness, runOf, stoneLook, stoneOf, sunlitPaving, surfaceKey, surveyOf, useOf } from './looks.js';
 
 test('brick and tiles take a look of their own', () => {
   assert.equal(brickOf('Straatbaksteen'), 'baked'); assert.equal(brickOf('Betonstraatstenen'), 'concrete');
@@ -91,6 +92,20 @@ test('the shadow at a kerb ends in the look of the surface beside it', () => {
   assert.deepEqual(tones(coverLook('asphalt')), [...ends.asphalt, 1, 1, 1, ...ends.asphalt]);
   assert.deepEqual(tones({ rgb: [90, 90, 90], mix: 0, bond: 'tile', turn: 0 }).slice(0, 6), [0.5, 0.5, 0.5, 1, 1, 1]);
   assert.deepEqual(tones(coverLook('asphalt'), 'foot').slice(0, 3), ends.cycle);
+});
+
+test('stone and ornamental paving: read by eye first, else what the name most often is', () => {
+  assert.deepEqual([stoneOf('Natuursteenkei', 'road'), stoneOf('Hardsteen', 'road'), stoneOf('Hardsteen', 'pavement'), stoneOf('Betonplaten', 'pavement'), stoneOf('Gemengde bestrating', 'pavement')], ['sett', 'sett', 'tile', 'slab', null]);
+  assert.equal(stoneLook('redbrick', 'pavement').bond, 'running'); assert.equal(stoneLook('redbrick', 'road').bond, 'herringbone');
+  assert.ok(redness(stoneLook('redbrick', 'pavement').rgb) > redness(stoneLook('brownbrick', 'pavement').rgb));
+  assert.deepEqual(stoneLook('sett', 'road', 0, 3).rgb, stoneLook('sett', 'road', 0, 1.12).rgb);
+  // Cobbles and slabs show on every kind of ground, also where the survey says asphalt.
+  for (const from of ['asphalt', 'klinker', 'brick', 'cycle', 'paving']) { assert.equal(lookLayer(from, stoneLook('sett', 'road')), 'pavingSett'); assert.equal(lookLayer(from, stoneLook('slab', 'road')), 'pavingSlab'); }
+});
+test('the drawn setts and slabs are neutral too, and every stone is closed by a joint', () => {
+  for (const t of [settScan(256), slabScan()]) { let sum = 0; for (let i = 0; i < t.length; i += 4) sum += t[i]; assert.ok(Math.abs(sum / (t.length / 4) - 128) < 1.5); }
+  const t = settScan(), rowTone = (y: number) => { let s = 0; for (let x = 0; x < SETT_SCAN.px; x++) s += t[(y * SETT_SCAN.px + x) * 4]; return s / SETT_SCAN.px; };
+  assert.ok(rowTone(0) < rowTone(16) - 15);
 });
 test('every look in the installed city names its surface', () => {
   const dir = 'public/data/extracts/amsterdam/paving-v1/cells', bad = readdirSync(dir).filter(f => (JSON.parse(gunzipSync(readFileSync(`${dir}/${f}`)).toString()) as { looks: unknown[][] }).looks.some(l => !Number.isInteger(l[0])));

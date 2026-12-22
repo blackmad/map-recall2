@@ -46,6 +46,9 @@ export function lookLayer(from: string, look: SurfaceLook, cls: string | null = 
   // The road cells may already draw a grey cycle path as asphalt; grey in the register is asphalt or tiles, and the look knows which.
   if (from === 'asphalt' && cls === 'cycle' && look.bond === 'tile') return 'pavingTile';
   if (look.bond === 'asphalt') return from === 'asphalt' ? null : 'asphalt';
+  // Setts and slabs are what they are, whatever the survey calls the surface.
+  if (look.bond === 'sett') return 'pavingSett';
+  if (look.bond === 'slab') return 'pavingSlab';
   if (look.bond === 'gravel') return from === 'paving' ? 'gravel' : null;
   // A cycle path is red until the register or the photo says otherwise.
   if (from === 'cycle') return look.bond === 'herringbone' ? 'klinker' : look.bond === 'tile' ? 'pavingTile' : null;

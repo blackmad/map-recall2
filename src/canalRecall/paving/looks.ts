@@ -11,10 +11,10 @@ import type { RoadClass } from '../ownGround/roadCells.js';
 export const PAVING_EXTRACT = 'paving-v1';
 export type RGB = readonly [number, number, number];
 /**
- * How the pieces lie: herringbone, running bond (both bricks) or 30 x 30 cm concrete tiles in half bond. The last two have no
+ * How the pieces lie: herringbone, running bond (both bricks), 30 x 30 cm concrete tiles in half bond, stone setts, slabs of 2 x 2 m. Asphalt and gravel have no
  * pieces: a footpath of asphalt, or of gravel, loam or shells, which the road cells call tiles. The extract holds the index: add at the end.
  */
-export const BONDS = ['herringbone', 'running', 'tile', 'asphalt', 'gravel'] as const;
+export const BONDS = ['herringbone', 'running', 'tile', 'asphalt', 'gravel', 'sett', 'slab'] as const;
 export type Bond = (typeof BONDS)[number];
 /** `mix` 0..1: how far the bricks differ from each other. `turn`: the pattern's own x axis, degrees in [0, 180) from east. */
 export interface SurfaceLook { rgb: RGB; mix: number; bond: Bond; turn: number }
@@ -67,7 +67,28 @@ export function runOf(ring: readonly (readonly [number, number])[]): number {
   return ((axis * 180 / Math.PI) % 180 + 180) % 180;
 }
 /** The herringbone's rows of points lie across the traffic (its bricks at 45 degrees); a pavement's courses run across it, from kerb to wall. */
-const TURN: Readonly<Record<Bond, number>> = { herringbone: 90, running: 90, tile: 90, asphalt: 0, gravel: 0 };
+const TURN: Readonly<Record<Bond, number>> = { herringbone: 90, running: 90, tile: 90, asphalt: 0, gravel: 0, sett: 90, slab: 0 };
+
+/**
+ * What the register calls stone, ornamental paving or concrete plates (`typePlus` Natuursteen, Sierbestrating, Betonelement) says
+ * little about how it looks, so 190 streets were read by eye from the panoramas (scripts/street-life/stone-streets.json).
+ */
+export const STONE_KINDS = ['sett', 'tile', 'slab', 'greybrick', 'brownbrick', 'redbrick', 'sandbrick', 'mixbrick'] as const;
+export type StoneKind = (typeof STONE_KINDS)[number];
+const STONES: Readonly<Record<StoneKind, { rgb: RGB; mix: number; bond: Bond }>> = {
+  sett: { rgb: [132, 131, 127], mix: 0.75, bond: 'sett' }, tile: { rgb: [150, 151, 149], mix: 0.75, bond: 'tile' }, slab: { rgb: [156, 154, 149], mix: 0.5, bond: 'slab' },
+  greybrick: { rgb: [142, 140, 135], mix: 0.25, bond: 'running' }, brownbrick: { rgb: [140, 116, 105], mix: 0.5, bond: 'running' }, redbrick: { rgb: [158, 104, 87], mix: 0.5, bond: 'running' },
+  sandbrick: { rgb: [172, 160, 136], mix: 0.25, bond: 'running' }, mixbrick: { rgb: [142, 128, 119], mix: 0.75, bond: 'running' },
+};
+/** What the register's name most often is where nobody looked: setts 44 of 50 streets; `Hardsteen` 28 of 47, its pavements tiles as often. */
+export function stoneOf(typePlus2: string, use: Use): StoneKind | null {
+  return typePlus2 === 'Natuursteenkei' || typePlus2 === 'Kei' ? 'sett' : typePlus2 === 'Hardsteen' ? (use === 'pavement' ? 'tile' : 'sett') : typePlus2 === 'Betonplaten' ? 'slab' : null;
+}
+/** `light`: how bright the surface is on the photo beside its kind (1: as usual). A road or bay of brick is laid in herringbone. */
+export function stoneLook(kind: StoneKind, use: Use, run = 0, light = 1): SurfaceLook {
+  const s = STONES[kind], bond = s.bond === 'running' && use !== 'pavement' ? 'herringbone' : s.bond, k = Math.max(1 - NUDGE_MAX, Math.min(1 + NUDGE_MAX, light));
+  return { rgb: s.rgb.map(v => Math.round(v * k)) as unknown as RGB, mix: s.mix, bond, turn: (run + TURN[bond]) % 180 };
+}
 
 export const NUDGE_MAX = 0.12;
 
