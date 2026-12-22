@@ -186,7 +186,7 @@ export function buildClercq1Row(_w: number, _d: number, b: BuildingTools) {
   house(b, F[0], F[1], {S, slope: s, lip: white, heads: 'keys', cols: [{t: 1.35}, {t: 3.15, door: 0, wide: 1.55}, {t: 5.0}], gables: gab(b, F[0], F[1], e, RED, [vol(3.17, 13.6)], TRIM), g: tile(5.8, {shops: [shop(0.6, 4.4, PAINT, 0.4, 2.6, 0.5)], doors: [at(4.8, PAINT, 0.75)]})});
   house(b, F[1], F[2], {S, slope: s, lip: white, heads: 'keys', cols: [{t: 1.32}, {t: 3.17, door: 0, wide: 1.45}, {t: 5.02}], gables: gab(b, F[1], F[2], e, RED, [vol(3.2, 13.95)], TRIM), g: tile(5.81, {shops: [shop(1.5, 5.6, PAINT, 0.4, 2.6, 0.5)], doors: [at(0.25, PAINT)]})});
   house(b, F[2], F[3], {S, slope: s, lip: white, heads: 'keys', cols: [{t: 1.3}, {t: 3.15, door: 0, wide: 1.6}, {t: 5.0}], pipe: 5.65, g: tile(5.78, {shops: [shop(1.85, 4.4, PAINT, 0.75, 2.75, 0.8)], doors: [at(0.7, PAINT), at(4.8, PAINT)]})}, p => dormer(p, 3.1));
-  house(b, F[3], F[4], {...U, bare: false, cols: [{t: 1.3}, {t: 3.12, door: 0, wide: 1.5}, {t: 4.98}], pipe: 0.15, g: {col: GREY, paint: [[0, 5.85]], shops: [shop(1.7, 4.6, GREY, 0.8, 2.6, 0.9)], doors: [at(0.7, GREY), at(4.95, undefined, 0.75)]}});
+  house(b, F[3], F[4], {...U, bare: false, cols: [{t: 1.3}, {t: 3.12, door: 0, wide: 1.5}, {t: 4.98}], pipe: 0.15, g: {col: GREY, paint: [[0, 5.85]], shops: [shop(1.7, 4.6, GREY, 0.75, 2.6, 0.9)], doors: [at(0.7, GREY), at(4.95, undefined, 0.75)]}});
   // no. 15, the corner of the Da Costastraat side; its stepped end wall runs down to the white eaves
   {
     const g0: P2 = [-37.33, 5.02], g1: P2 = [-37.92, 5.88], back: P2 = [-37.39, 18.03], street = 'Da Costakade', q = length({a: g0, b: g1});

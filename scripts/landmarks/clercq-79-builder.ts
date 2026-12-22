@@ -163,7 +163,7 @@ export function buildClercq79Row(_w: number, _d: number, b: BuildingTools) {
   // the corner's cafe runs on into no. 81
   arched(b, f(1), {m: 4.08, win: 1.4, look: K, pipe: 0.28, g: {paint: paint(), shops: [{t0: 1.82, t1: 4.35, y0: 0.7, y1: 2.72, col: PAINT, fascia: 0.95, tenantPand: '0363100012086076'}], doors: [{t0: 0.75, t1: 1.6, leaf: PAINT}, {t0: 4.68, t1: 5.5, leaf: PAINT}]}});
   glazed(b, f(2), {m: 2.02, win: 4.78, g: {shops: [{t0: 0.45, t1: 3.55, y0: 0.5, y1: 2.65, col: GREY, fascia: 0.8}], doors: [{t0: 3.95, t1: 4.65}, {t0: 4.85, t1: 5.55}]}, pipe: 5.85});
-  pair(b, f(3), {c: [1.38, 3.2, 4.8], round: 1.97, square: 4.55, peak: 1.95, g: {paint: paint(5.86), shops: [{t0: 1.7, t1: 5.1, y0: 0.75, y1: 2.55, col: PAINT, fascia: 0.95}], doors: [{t0: 0.8, t1: 1.52}]}});
+  pair(b, f(3), {c: [1.38, 3.2, 4.8], round: 1.97, square: 4.55, peak: 1.95, g: {paint: paint(5.86), shops: [{t0: 1.7, t1: 5.1, y0: 0.7, y1: 2.55, col: PAINT, fascia: 0.95}], doors: [{t0: 0.8, t1: 1.52}]}});
   pair(b, f(4), {c: [1.2, 2.86, 4.65], round: 4.1, square: 1.6, pipe: 0.1, g: {paint: paint(5.86), col: GREY, shops: [{t0: 0.95, t1: 4.25, y0: 0.5, y1: 2.9, col: GREY, fascia: 0.7}], doors: [{t0: 4.55, t1: 5.35}]}});
   glazed(b, f(5), {m: 4.08, win: 1.3, pipe: 0.12, g: {shops: [{t0: 2.66, t1: 5.56, y0: 0.8, y1: 2.8, col: GREY, fascia: 0.75}], doors: [{t0: 0.6, t1: 1.95}]}});
   arched(b, f(6), {m: 1.98, win: 4.72, bay: true, look: RED, g: {paint: paint(5.69), col: GREY, shops: [{t0: 0.6, t1: 3.55, y0: 0.7, y1: 2.85, col: GREY, fascia: 0.75}], doors: [{t0: 3.85, t1: 4.9}]}});

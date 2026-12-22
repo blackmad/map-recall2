@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## De Clercqstraat 1-136, the rest of the street (2026-12-22)
+
+Fifteen more rows, about 90 houses, from the pieces of nos. 24-40. After the first ten houses (an hour) these took about 80 minutes to model and
+three hours in all with pictures and corrections. Each stretch had one look at its rectified panorama. No descriptions, no matching.
+
+- **Builders:** `clercq-95`, `-79`, `-111`, `-even` (52-82), `-84` (84-108), `-110` (110-136, Amsterdam School of 1931), `-42` (42-50) and `-odd`
+  (1-77), all in `scripts/landmarks/`. `house()` in `clercq-odd-builder.ts` is the one to reuse: columns, heads, gable outline, shop, doors.
+- **Rows on the RD grid stood 0.41 degrees off true north.** Two long rows that share a wall then part at the far end: nos. 41 and 43 showed a
+  0.3 m gap. `surveyed.northOffsetDegrees: -0.41` on all sixteen De Clercqstraat models closes it. The city count is in TODO.
+- **Shop signs on sloping rows:** a live front took the ground at the row's anchor, not at its own door. Now it takes the model's sloped base at the
+  shop, for every sloping row.
+- **Not done:** nos. 2-22 keep `chunk-face-clercq-236681` (a trial of 2-6 drew through it); no. 55 is a building of 1993.
+- **Check before modelling:** a pand can already belong to a block-face chunk, which the catalogue's `suppressOsmIds` does not show. Look in
+  `scripts/block-face/faces/*/install.json`.
+
 ## De Clercqstraat 24-40 from reusable pieces (2026-12-22)
 
 David: why can't a street of near-identical houses be modelled quickly and cheaply? Earlier tries described a house and let a kit draw it. This one

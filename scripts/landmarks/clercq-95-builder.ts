@@ -175,7 +175,7 @@ export function buildClercq95Row(_w: number, _d: number, b: BuildingTools) {
   plain(b, f(1, 1, 2), {c: [1.32, 3.24, 4.99], top: 'dormer', pipe: 'right', g: {paint: [[2.2, 6]], doors: [door(0.78, 2.05, true)], windows: [{t: 3.25, w: 1.02, sill: 1.05, head: 3.2, arch: false}, {t: 4.95, w: 0.95, sill: 1.05, head: 3.2, arch: false}]}});
   wide(b, f(2, 0, 1), {m: 2.1, win: 5.1, g: {paint: [[0, 6]], shops: [{t0: 0.72, t1: 3.8, y0: 0.7, y1: 2.72, col: PAINT, fascia: 0.7, blocks: true}], doors: [door(4.6, 5.75)]}});
   plain(b, f(3, 1, 2), {c: [1.34, 3.3, 5.0], top: 'gable', pipe: 'right', g: {paint: [[0, 6]], shops: [{t0: 2.75, t1: 5.4, y0: 1.0, y1: 2.85, col: 'concrete', fascia: 0.45}], doors: [door(0.55, 1.95)]}});
-  plain(b, f(4, 0, 1), {c: [1.28, 2.98, 4.92], top: 'gable', pipe: 'left', g: {paint: [[0, 6]], shops: [{t0: 0.65, t1: 3.5, y0: 0.9, y1: 2.65, col: 'concrete', fascia: 0.65}], doors: [door(4.15, 5.6)]}});
+  plain(b, f(4, 0, 1), {c: [1.28, 2.98, 4.92], top: 'gable', pipe: 'left', g: {paint: [[0, 6]], shops: [{t0: 0.65, t1: 3.5, y0: 0.8, y1: 2.65, col: 'concrete', fascia: 0.65}], doors: [door(4.15, 5.6)]}});
   wide(b, f(5, 1, 2), {m: 3.98, win: 1.26, peak: true, g: {paint: [[0, 2.65], [5.6, 5.95]], shops: [{t0: 2.85, t1: 5.42, y0: 0.6, y1: 3.35, col: 'green', fascia: 0.3, blocks: true}], doors: [door(0.6, 1.95, true)]}});
   plain(b, f(6, 0, 1), {c: [1.4, 3.12, 5.02], top: 'dormer', pipe: 'left', g: {paint: [[0, 5.98]], shops: [{t0: 0.9, t1: 3.6, y0: 0.75, y1: 2.9, col: PAINT, fascia: 0.05}], doors: [door(4.4, 5.7, true)]}});
   for (const [i, a, z] of [[1, 1, 2], [2, 0, 1], [3, 1, 2], [4, 0, 1], [5, 1, 2], [6, 0, 1]] as const) {

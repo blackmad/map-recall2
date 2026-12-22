@@ -1702,18 +1702,18 @@
       "dateSource": "asset-update"
     },
     "clercq-1-15": {
-      "updatedAt": "2026-12-22T13:56:40.873Z",
-      "version": "78e4a569d533fa3f",
+      "updatedAt": "2026-12-22T14:15:02.265Z",
+      "version": "53109a0ec48e94ea",
       "dateSource": "asset-update"
     },
     "clercq-1-15.lod1": {
-      "updatedAt": "2026-12-22T13:25:08.365Z",
-      "version": "28b8256b1e3b42cd",
+      "updatedAt": "2026-12-22T13:57:06.781Z",
+      "version": "953fab226ee26b01",
       "dateSource": "asset-update"
     },
     "clercq-1-15.lod2": {
-      "updatedAt": "2026-12-22T13:25:09.413Z",
-      "version": "de602582ceefd527",
+      "updatedAt": "2026-12-22T14:12:21.569Z",
+      "version": "26256c0d59eb530a",
       "dateSource": "asset-update"
     },
     "clercq-110-122": {
@@ -1722,13 +1722,13 @@
       "dateSource": "asset-update"
     },
     "clercq-110-122.lod1": {
-      "updatedAt": "2026-12-22T13:02:54.605Z",
-      "version": "6bd3b5b99af02ef9",
+      "updatedAt": "2026-12-22T13:57:06.097Z",
+      "version": "ac60a8f4debc8528",
       "dateSource": "asset-update"
     },
     "clercq-110-122.lod2": {
-      "updatedAt": "2026-12-22T13:02:55.697Z",
-      "version": "4eaf567b5f369492",
+      "updatedAt": "2026-12-22T14:12:14.505Z",
+      "version": "601538332a79c3ac",
       "dateSource": "asset-update"
     },
     "clercq-111-129": {
@@ -1742,8 +1742,8 @@
       "dateSource": "asset-update"
     },
     "clercq-111-129.lod2": {
-      "updatedAt": "2026-12-22T12:38:35.993Z",
-      "version": "4223a035f37f05f8",
+      "updatedAt": "2026-12-22T14:12:10.673Z",
+      "version": "d860ca3185899378",
       "dateSource": "asset-update"
     },
     "clercq-126-136": {
@@ -1752,13 +1752,13 @@
       "dateSource": "asset-update"
     },
     "clercq-126-136.lod1": {
-      "updatedAt": "2026-12-22T13:02:56.369Z",
-      "version": "6cc33ca18ab111cc",
+      "updatedAt": "2026-12-22T13:57:06.185Z",
+      "version": "91c607d5f0ea16b1",
       "dateSource": "asset-update"
     },
     "clercq-126-136.lod2": {
-      "updatedAt": "2026-12-22T13:02:56.965Z",
-      "version": "f401795693903243",
+      "updatedAt": "2026-12-22T14:12:14.801Z",
+      "version": "d66adbf65d9321cb",
       "dateSource": "asset-update"
     },
     "clercq-17-27": {
@@ -1772,8 +1772,8 @@
       "dateSource": "asset-update"
     },
     "clercq-17-27.lod2": {
-      "updatedAt": "2026-12-22T13:25:07.657Z",
-      "version": "21001280390184bb",
+      "updatedAt": "2026-12-22T14:12:20.985Z",
+      "version": "0dad8411a205ae51",
       "dateSource": "asset-update"
     },
     "clercq-24-40": {
@@ -1782,13 +1782,13 @@
       "dateSource": "asset-update"
     },
     "clercq-24-40.lod1": {
-      "updatedAt": "2026-12-22T10:54:12.095Z",
-      "version": "28cb02eac509c136",
+      "updatedAt": "2026-12-22T13:57:05.653Z",
+      "version": "194818628007557d",
       "dateSource": "asset-update"
     },
     "clercq-24-40.lod2": {
-      "updatedAt": "2026-12-22T10:54:14.531Z",
-      "version": "bb42c5d64da43704",
+      "updatedAt": "2026-12-22T13:57:09.353Z",
+      "version": "86eeaaa7ea3cb5be",
       "dateSource": "asset-update"
     },
     "clercq-29-41": {
@@ -1797,13 +1797,13 @@
       "dateSource": "asset-update"
     },
     "clercq-29-41.lod1": {
-      "updatedAt": "2026-12-22T13:24:56.693Z",
-      "version": "cf91fb9881900aa4",
+      "updatedAt": "2026-12-22T13:57:06.545Z",
+      "version": "0df1336672abfb57",
       "dateSource": "asset-update"
     },
     "clercq-29-41.lod2": {
-      "updatedAt": "2026-12-22T13:24:59.485Z",
-      "version": "cd730cfc38f68639",
+      "updatedAt": "2026-12-22T14:12:18.469Z",
+      "version": "6d5a88efd27b0575",
       "dateSource": "asset-update"
     },
     "clercq-42-50": {
@@ -1812,13 +1812,13 @@
       "dateSource": "asset-update"
     },
     "clercq-42-50.lod1": {
-      "updatedAt": "2026-12-22T13:02:57.625Z",
-      "version": "7d2be1b86a419f30",
+      "updatedAt": "2026-12-22T13:57:06.313Z",
+      "version": "6e63709e9ca067f5",
       "dateSource": "asset-update"
     },
     "clercq-42-50.lod2": {
-      "updatedAt": "2026-12-22T13:03:02.477Z",
-      "version": "ba25992cf98f245a",
+      "updatedAt": "2026-12-22T14:12:16.137Z",
+      "version": "845159e25ae6e82c",
       "dateSource": "asset-update"
     },
     "clercq-43-51": {
@@ -1827,13 +1827,13 @@
       "dateSource": "asset-update"
     },
     "clercq-43-51.lod1": {
-      "updatedAt": "2026-12-22T13:25:00.325Z",
-      "version": "0b8f111c43ab0325",
+      "updatedAt": "2026-12-22T13:57:06.669Z",
+      "version": "9664044da5c14ee4",
       "dateSource": "asset-update"
     },
     "clercq-43-51.lod2": {
-      "updatedAt": "2026-12-22T13:25:05.905Z",
-      "version": "0caa0b22d5ee7dd9",
+      "updatedAt": "2026-12-22T14:12:20.245Z",
+      "version": "c0a482bd93753225",
       "dateSource": "asset-update"
     },
     "clercq-52-66": {
@@ -1847,8 +1847,8 @@
       "dateSource": "asset-update"
     },
     "clercq-52-66.lod2": {
-      "updatedAt": "2026-12-22T12:38:30.901Z",
-      "version": "56a726ba792de25d",
+      "updatedAt": "2026-12-22T14:12:11.653Z",
+      "version": "2fc0cef9bce15875",
       "dateSource": "asset-update"
     },
     "clercq-59-77": {
@@ -1857,13 +1857,13 @@
       "dateSource": "asset-update"
     },
     "clercq-59-77.lod1": {
-      "updatedAt": "2026-12-22T13:24:53.657Z",
-      "version": "5901a2852e5ed3fb",
+      "updatedAt": "2026-12-22T13:57:06.441Z",
+      "version": "9d403cfcd909d854",
       "dateSource": "asset-update"
     },
     "clercq-59-77.lod2": {
-      "updatedAt": "2026-12-22T13:24:55.921Z",
-      "version": "76789f1f17768eb4",
+      "updatedAt": "2026-12-22T14:12:17.833Z",
+      "version": "4a0c766c99b5d8f8",
       "dateSource": "asset-update"
     },
     "clercq-68-82": {
@@ -1877,13 +1877,13 @@
       "dateSource": "asset-update"
     },
     "clercq-68-82.lod2": {
-      "updatedAt": "2026-12-22T13:02:48.649Z",
-      "version": "3cb2142d2aaa23bd",
+      "updatedAt": "2026-12-22T14:12:12.509Z",
+      "version": "ac7b7347c263a1d7",
       "dateSource": "asset-update"
     },
     "clercq-79-93": {
-      "updatedAt": "2026-12-22T12:11:58.129Z",
-      "version": "4a1d21da46b9ac2e",
+      "updatedAt": "2026-12-22T14:14:42.861Z",
+      "version": "5c17d915a0cd23ec",
       "dateSource": "asset-update"
     },
     "clercq-79-93.lod1": {
@@ -1892,8 +1892,8 @@
       "dateSource": "asset-update"
     },
     "clercq-79-93.lod2": {
-      "updatedAt": "2026-12-22T12:12:50.077Z",
-      "version": "f46932f74652b177",
+      "updatedAt": "2026-12-22T14:12:08.665Z",
+      "version": "611a73bf76f89c3c",
       "dateSource": "asset-update"
     },
     "clercq-84-94": {
@@ -1907,13 +1907,13 @@
       "dateSource": "asset-update"
     },
     "clercq-84-94.lod2": {
-      "updatedAt": "2026-12-22T13:02:50.529Z",
-      "version": "aacf7f153d9abfae",
+      "updatedAt": "2026-12-22T14:12:13.445Z",
+      "version": "817aec61ea6eb007",
       "dateSource": "asset-update"
     },
     "clercq-95-109": {
-      "updatedAt": "2026-12-22T12:12:32.045Z",
-      "version": "6682178939f42050",
+      "updatedAt": "2026-12-22T14:14:53.501Z",
+      "version": "38ded8b96ff5db54",
       "dateSource": "asset-update"
     },
     "clercq-95-109.lod1": {
@@ -1922,8 +1922,8 @@
       "dateSource": "asset-update"
     },
     "clercq-95-109.lod2": {
-      "updatedAt": "2026-12-22T12:12:52.565Z",
-      "version": "bc417ee4cbfdc8d3",
+      "updatedAt": "2026-12-22T14:12:07.321Z",
+      "version": "9115832fbcc17b0c",
       "dateSource": "asset-update"
     },
     "clercq-96-108": {
@@ -1937,8 +1937,8 @@
       "dateSource": "asset-update"
     },
     "clercq-96-108.lod2": {
-      "updatedAt": "2026-12-22T13:02:53.933Z",
-      "version": "ab8359249c37b0aa",
+      "updatedAt": "2026-12-22T14:12:14.201Z",
+      "version": "2c4f0321d9e47dee",
       "dateSource": "asset-update"
     },
     "club-panama": {
