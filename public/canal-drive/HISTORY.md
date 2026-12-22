@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## Room kit: every shop, on by default (2026-12-22)
+
+David on a card: convert every shop, after a ride on their Mac. That ride (M4 Pro, two rounds): shops at the start drawn 4.5 s after it appears, 11.7 s before;
+the typical frame 9 ms either way; the worst single frame longer with the kit (0.4-0.5 s against 0.23), since then spread over frames (`warm`, `NEW_MESHES`)
+but not timed again. `?roomKit=0` draws the rooms of before.
+
+- **Every trade:** about 60 kinds in `plans.ts` over 16 packs. `scripts/room-kit/coverage.ts` lists what has none: four single shops.
+- **Slanted plots (`fit.ts`):** 71 shops on three test streets were refused, nearly all because one side wall leaves the street at a slant and a square
+  room takes the corner's depth. The depth is now read every 15 cm along the glass, and a side wall may follow the slant (`tl`, `tr`). With this and
+  `noteRoomWaits` (only a building whose walls still show a waiting pane builds a rooms chunk) those streets build no room chunk; the Kalverstraat ride built 74.
+- **Hand-made buildings:** the kit furnishes their open bays too (`inBay`). It showed that 569 fronts stood 29 cm off their opening, beside a strip of the
+  void's black lining: the street chunks are moved onto the building tiles' datum when placed (`streetChunks/chunkDatum.ts`), their bays were not. `placedBays`
+  moves them where the mesher reads them, because compiled world cells carry their own copy: a fix in the runtime table changes nothing.
+- **Doors:** a shop's door was a near-black panel. Its leaf is now a frame round glass (`kitDoor`), and shows the room behind it or an aisle of its own.
+- **Shallow bays** (0.6-1.5 m, some 50) get a back wall and lamps: a lit window, no longer a dark hole.
+
 ## Room kit: restaurants and bars (2026-12-22)
 
 David on Mamas & Tapas: "sit down restaurants, don't have an order sign, menu looks like a digital display". A restaurant now has laid tables, benches along

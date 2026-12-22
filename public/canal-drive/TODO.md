@@ -319,13 +319,11 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - **Kinkerstraat 392** has a live shop and no bay.
 - Models with a baked sign label lose their lod2 on rebuild (galerij, NZV 159-177 and 20 others).
 - **Wall exposure**: the pilot faces' and the migrated faces' chunkWallExposureData entries need the strip archive to regenerate.
-## Room kit: what is left (P1, 2026-12-22) — HISTORY "Room kit"
+## Room kit: what is left (P1, 2026-12-22) — HISTORY "Room kit: every shop, on by default"
 
-- David said yes to every shop (2026-12-22 13:49 UTC). `node --import tsx scripts/room-kit/coverage.ts` prints how many shops have a kit room and which
-  kinds are left, most common first: 31 % after restaurants and bars. A new kind is a plan in `roomKit/plans.ts` over modules in `roomKit/trades/`.
-- One frame-rate ride on David's Mac and one on a phone before it goes on by default. If triangles hurt, NEAR_M in `roomKit/layer.ts` first.
-- Open bays in block faces and landmark models (`retailBays`) still draw today's rooms: their fronts are built without a room tier.
-- Compress `room-kit/*.bin` on the host (about 45 % smaller), as the models' header rule does.
+- Time the worst single frame on a real graphics card again (0.4-0.5 s before it was spread over frames), and a ride on a phone.
+- A world recompile, so the far shells take the 569 shifted bays. If triangles hurt, `NEAR_M` in `roomKit/layer.ts` first.
+- Doors of the ground-floor records (`groundFloorFrontTris`) still draw a panel, not the shop behind it.
 
 ## Sign bays and overhangs: what is left (P1, 2026-12-22) — HISTORY "Sign bays, rigid canopies, and the Kinkerstraat arcades"
 
