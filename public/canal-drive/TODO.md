@@ -68,6 +68,8 @@ Free for Antigravity:
    52.33495,4.936262; Langbroekdreef 52.303246,4.977396; Nieuwe Purmerweg 52.396752,4.928377); a pointed pillar (Jan Evertsenstraat 52.369193,4.842126);
    spikes in the bank (Oosterlengte 52.406918,4.921686); 24 deck ends with a step of 0.4 to 1.24 m (`check-stack-ends.known.json`).
    **P0, measured against the survey** (`npm run ground:survey`, 2026-12-22, PDOK photo checked; causes not traced). After a fix: `check:ground-counters -- --all --update`.
+   - About 100 brick streets the survey calls asphalt are drawn as asphalt (108 candidates with tram beds among them: `/mnt/project-files/ground-viaducts/brick-as-asphalt/candidates.json`; each needs a look at the photo).
+   - Level 1+ road pieces that drop off where a deck stops too early, a jagged wall across the path: 73 places (52.331932,4.899179; 52.364405,4.970906), with "Fix the ground and viaducts".
    - The small pieces, in the order of what a rider meets (HISTORY has the totals, `ground:survey` lists every one): gaps with no face 31 km, shards 14,290, kerbs in the
      grass 305 km, land through the flush verges of PR 615 (52.331747,4.947994; 52.402491,4.952801), sharp corners 3,415, loose red 787, bridge paving on the ground 346.
    - The A10 between the blocks at Bos en Lommer is missing: 200 m of motorway drawn as a paved square (52.381132,4.844643; 6,200 m2 deckless).

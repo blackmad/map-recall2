@@ -3,13 +3,31 @@
   "notes": [
     {
       "date": "2026-12-22",
-      "title": "35 cycle paths are red again",
-      "text": "When grey cycle paths got their real colour, a few red ones went grey too, because the city's list has them wrong. The path along the Cornelis Lelylaan is one of them. All 2,079 larger grey paths are now checked against a sharp aerial photo, and the 35 that are red there are red in the game.",
+      "title": "Red cycle lanes are red again",
+      "text": "Some red cycle paths and lanes were drawn as grey road, because the city's own maps have them wrong. All 12,000 larger grey paths and narrow road strips are now measured on a sharp aerial photo, and 257 of them are red again: the lanes along the dyke roads, both sides of the Rembrandtweg in Amstelveen, and the path along the Cornelis Lelylaan.",
       "where": [
-        4.8179,
-        52.35751
+        4.863109,
+        52.31006
       ],
       "images": [
+        {
+          "src": "whats-new/2026-12-22-red-lanes-amstelveen-before.jpg",
+          "alt": "A grey strip beside the street where the cycle path should be",
+          "caption": "Rembrandtweg, Amstelveen — Before",
+          "guard": {
+            "target": [
+              0,
+              0.45,
+              0.35,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-red-lanes-amstelveen-after.jpg",
+          "alt": "The same strip as a red cycle path",
+          "caption": "Rembrandtweg, Amstelveen — After"
+        },
         {
           "src": "whats-new/2026-12-22-red-path-lelylaan-before.jpg",
           "alt": "A grey cycle path beside the road, with a red one further on",
