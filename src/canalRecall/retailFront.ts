@@ -39,7 +39,7 @@ import { chainFrontKey, chainFrontStyle, VINYL_WORD, vinylWordsOn } from './reta
 import { frontToneOn, measuredDefaultFrame } from './frontTone.js';
 import { frontFitOn } from './frontFit.js';
 import { glassNameFor } from './glassName.js';
-import { kitSlot } from './roomKit/shopSlot.js';
+import { kitDoor, kitFront, kitSlot } from './roomKit/shopSlot.js';
 import { drawMainSign, SIGN_BAY, underSign, type SignBayIn, type SignContent } from './retailBays/signBay.js';
 
 export type V3 = [number, number, number];
@@ -745,11 +745,19 @@ export function retailDoor(input: Pick<RetailFrontInput, 'template' | 'door' | '
   return atStart ? { a0: s0 + FRONT.postM, a1: s0 + FRONT.postM + w, depthM: FRONT.recessM } : { a0: s1 - FRONT.postM - w, a1: s1 - FRONT.postM, depthM: FRONT.recessM };
 }
 
+/** Glass with nothing modelled behind it, in a front whose rooms are lit: the street's pale sky in it. */
+const DAY_GLASS = '#8d9aa1';
 /** A shop door: a slim frame round a tall glass leaf over a kick plate; at `o` from the wall. */
-function doorUnit(b: Builder, d0: number, d1: number, o: number, base: number, head: number, frame: string): void {
+function doorUnit(b: Builder, d0: number, d1: number, o: number, base: number, head: number, frame: string, open = false, glassHex = glassTone('#4a4642', 0.6)): void {
   const f = 0.06;
+  if (open) {
+    // The shared kit's shop shows through the leaf's glass (roomKit/shopSlot.ts kitDoor): stiles, rails and a pull bar.
+    for (const [a0, a1, z0, z1] of [[d0, d0 + f, base, head], [d1 - f, d1, base, head], [d0 + f, d1 - f, base, base + 0.28], [d0 + f, d1 - f, head - f, head]] as const) b.panel(a0, a1, o, z0, z1, frame);
+    b.panel(d1 - f - 0.07, d1 - f - 0.04, o + 0.04, base + 0.85, base + 1.35, '#c9c4b8');
+    return;
+  }
   b.panel(d0, d1, o, base, head, frame);
-  b.panel(d0 + f, d1 - f, o + 0.01, base + 0.28, head - f, glassTone('#4a4642', 0.6));
+  b.panel(d0 + f, d1 - f, o + 0.01, base + 0.28, head - f, glassHex);
   // Round 3c (cost): the leaf's reflection and the handle are gone; in the recess's shadow they read as nothing.
 }
 
@@ -1470,7 +1478,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     b.face([b.P(d1, -d, base), b.P(d1, 0, base), b.P(d1, 0, head), b.P(d1, -d, head)], b.N(-1, 0, 0), rev, false, 0.58);
     b.face([b.P(d0, -d, head), b.P(d1, -d, head), b.P(d1, 0, head), b.P(d0, 0, head)], [0, 0, -1], '#2a2622', false, 0.52);
     b.face([b.P(d0, -d, base + 0.02), b.P(d1, -d, base + 0.02), b.P(d1, 0, base + 0.02), b.P(d0, 0, base + 0.02)], [0, 0, 1], '#4a4540', false, 0.72);
-    doorUnit(b, d0, d1, -d, base + 0.02, head, frame);
+    doorUnit(b, d0, d1, -d, base + 0.02, head, frame, kitDoor(input, b.e, d0, d1, base + 0.02, head, d), kitFront(input) ? DAY_GLASS : undefined);
     // Frame round the opening on the glass line, and the transom light over it.
     b.fin(d0 - FRONT.mullionM, d0, 0, FRONT.frameOutM - 0.02, base, puiTop, frame);
     b.fin(d1, d1 + FRONT.mullionM, 0, FRONT.frameOutM - 0.02, base, puiTop, frame);
@@ -1478,7 +1486,8 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   // The glass either side of the door: riser, sill, glass to the transom bar, mullions, the transom lights above.
   const zr = input.sillM ? floor + RAISED_FRONT.riserM : base + (cf ? Math.max(0.04, cf.glazing.riserM) : FRONT.riserM);
   const segs = retailWindowBays(input, s0, s1);
-  const lightHex = glassTone('#424a50', 0.65);
+  // With the kit's lit rooms under them the transom lights are day glass: the street's pale sky in them, not a dark shop.
+  const lightHex = kitFront(input) ? DAY_GLASS : glassTone('#424a50', 0.65);
   if (door && puiTop - head > 0.25) {
     b.panel(door.a0, door.a1, FRONT.contentOutM, head + FRONT.transomM, puiTop, lightHex, false, 0.76);
     b.slab(door.a0, door.a1, 0, FRONT.frameOutM - 0.03, head, head + FRONT.transomM, frame, 'bottom');

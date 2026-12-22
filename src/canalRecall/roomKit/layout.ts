@@ -6,7 +6,7 @@
 import { dice } from './mesh.js';
 import { PLANS, type Kind, type Look } from './plans.js';
 
-export type RoomShape = { W: number; D: number; H: number; /** Height of the glass's foot over the floor. */ sill: number; /** Window bays along x. */ bays: ReadonlyArray<readonly [number, number]>; /** How far in the left and right walls stand at the back (fit.ts); 0 is a square room. */ tl?: number; tr?: number };
+export type RoomShape = { W: number; D: number; H: number; /** Height of the glass's foot over the floor. */ sill: number; /** Window bays along x. */ bays: ReadonlyArray<readonly [number, number]>; /** How far in the left and right walls stand at the back (fit.ts); 0 is a square room. */ tl?: number; tr?: number; /** Seen through a door only: a back wall and a lamp. */ aisle?: boolean };
 export type Item = { id: string; x: number; y: number; z: number; yaw: number; sx: number; sy: number; sz: number; /** Floor shadow half sizes, or none. */ shadow?: [number, number] };
 /** Palette columns 0..15 as `#rrggbb`; the floor and wall pattern numbers the shell's shader draws. */
 export type Recipe = { trade: Kind; palette: string[]; floor: Look['floor']; wall: Look['wall'] };
@@ -22,6 +22,8 @@ export function recipeFor(kind: Kind, key: string, seed: number): Recipe {
 }
 
 const MODULE_W = 1.2;
+/** How far the back wall's shelves stand out; the window display needs the space before them. */
+const BACK_M = 0.35;
 
 export function layoutRoom(kind: Kind, room: RoomShape, seed: number): Item[] {
   const plan = PLANS[kind], { W, D, H } = room, out: Item[] = [], roll = dice(seed ^ 0x51ed), from = Math.floor(roll() * 3), sz = Math.min(1, (H - 0.06) / plan.wallH);
@@ -31,10 +33,14 @@ export function layoutRoom(kind: Kind, room: RoomShape, seed: number): Item[] {
   // The back wall, filled from side to side.
   const n = Math.max(1, Math.round((W - tl - tr) / MODULE_W)), w = (W - tl - tr) / n;
   for (let i = 0; i < n; i++) put(plan.back[(i + from) % plan.back.length], left(0) + (i + 0.5) * w, 0, 0, { sx: w / MODULE_W, sz });
-  const win = plan.window, wd = win.d, glassY = D - 0.12, walled = slim > 2.6 && D > 2.4, benches = walled && slim > 4.2 ? plan.benchTables : undefined;
+  if (room.aisle) { put(plan.lamp.id, 0, D * 0.6, 0, { z: H }); return out; }
+  const win = D < BACK_M + plan.window.d + 0.12 ? { ...plan.window, ids: [] } : plan.window, wd = win.d, glassY = D - 0.12, walled = slim > 2.6 && D > 2.4, benches = walled && slim > 4.2 ? plan.benchTables : undefined;
   // Side walls, from the back shelving to a step short of the window.
-  if (walled) for (const s of [-1, 1]) {
-    const t = s < 0 ? tl : tr, turn = Math.atan2(t, D), x = s < 0 ? left : right, yaw = s * (Math.PI / 2 - turn);
+  for (const s of [-1, 1]) {
+    const t = s < 0 ? tl : tr;
+    // A narrow room leaves its sides bare, but a wall that slants across it faces the street.
+    if (!walled && !(t > 0.5 && slim > 1.8 && D > 2)) continue;
+    const turn = Math.atan2(t, D), x = s < 0 ? left : right, yaw = s * (Math.PI / 2 - turn);
     // Along a slant the shelves run longer than the room is deep, and their fronts lean toward the glass.
     const y0 = 0.55, y1 = D - 0.35 - 0.4 * t / D, long = (y1 - y0) / Math.cos(turn), k = Math.max(1, Math.round(long / MODULE_W)), ww = (y1 - y0) / k;
     for (let i = 0; i < k; i++) {

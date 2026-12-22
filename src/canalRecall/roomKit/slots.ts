@@ -13,6 +13,7 @@ export type RoomSlot = {
   e: { x0: number; y0: number; ux: number; uy: number; nx: number; ny: number };
   /** The bay's glass and its share of the room along the wall, floor and window head, depth behind the glass. */
   c0: number; c1: number; r0: number; r1: number; z0: number; z1: number; depth: number; /** How deep the building is along [r0, r1], where that varies. */ spans?: DepthSpan[]; /** Glass foot over the floor. */ sill: number;
+  /** The shop's door: its leaf's distance behind the front, and the slant of the building's walls beside it (fit.ts). */ door?: { recess: number; tl: number; tr: number };
 };
 
 type G = { __canalRecallRoomKit?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
@@ -68,13 +69,13 @@ export function inBay<T>(scope: BayScope, run: () => T): T { const before = bay;
 export const bayScope = (): BayScope | null => bay;
 
 /** One room of a shop: the bays of one front that share a wall line, floor and depth. */
-export type KitRoom = { id: string; key: string; trade: Kind; seed: string; /** The back-left corner's wall point is `at`; x runs along `ax`, y along `ay` (out to the street). */ at: [number, number]; ax: [number, number]; ay: [number, number]; z0: number; W: number; D: number; H: number; sill: number; bays: Array<[number, number]>; /** How far in the side walls stand at the back (fit.ts). */ tl?: number; tr?: number };
+export type KitRoom = { id: string; key: string; trade: Kind; seed: string; /** The back-left corner's wall point is `at`; x runs along `ax`, y along `ay` (out to the street). */ at: [number, number]; ax: [number, number]; ay: [number, number]; z0: number; W: number; D: number; H: number; sill: number; bays: Array<[number, number]>; /** How far in the side walls stand at the back (fit.ts). */ tl?: number; tr?: number; /** Seen through a door only: a back wall and a lamp. */ aisle?: boolean };
 /** Bays of one shop closer than this along the wall look into one room (a door or a pier between them). */
 export const ROOM_MERGE_GAP_M = 2.2;
 
 export function roomsOfSlots(slots: readonly RoomSlot[]): KitRoom[] {
   const groups = new Map<string, RoomSlot[]>(), f = (v: number, k = 10): string => (Math.round(v * k) / k).toFixed(1);
-  for (const s of slots) { const k = [s.id, s.key, f(s.e.nx), f(s.e.ny), f(s.e.x0 * s.e.nx + s.e.y0 * s.e.ny, 4), f(s.z0)].join('|'), l = groups.get(k); if (l) l.push(s); else groups.set(k, [s]); }
+  for (const s of slots) { if (s.door) continue; const k = [s.id, s.key, f(s.e.nx), f(s.e.ny), f(s.e.x0 * s.e.nx + s.e.y0 * s.e.ny, 4), f(s.z0)].join('|'), l = groups.get(k); if (l) l.push(s); else groups.set(k, [s]); }
   const out: KitRoom[] = [];
   for (const list of groups.values()) {
     // Along-wall positions on the first slot's line.
@@ -101,6 +102,15 @@ export function roomsOfSlots(slots: readonly RoomSlot[]): KitRoom[] {
       run.push(b);
     }
     flush();
+  }
+  // What a door's glass shows: the room behind it where one reaches that far, else an aisle of its own behind the leaf.
+  const doors = new Set<string>();
+  for (const s of slots) {
+    if (!s.door) continue;
+    const { e } = s, mid = (s.c0 + s.c1) / 2, px = e.x0 + e.ux * mid, py = e.y0 + e.uy * mid, at = [s.id, f(px), f(py)].join('|'); if (doors.has(at)) continue; doors.add(at);
+    if (out.some(r => { const dx = px - r.at[0], dy = py - r.at[1]; return r.id === s.id && !r.aisle && Math.abs(dx * r.ax[0] + dy * r.ax[1]) < r.W / 2 && Math.abs(dx * r.ay[0] + dy * r.ay[1] - r.D) < 0.3 && dx * r.ay[0] + dy * r.ay[1] > 0 && r.ay[0] * e.nx + r.ay[1] * e.ny > 0.99; })) continue;
+    const ax: [number, number] = [e.ny, -e.nx], same = ax[0] * e.ux + ax[1] * e.uy > 0, { recess, tl, tr } = s.door, W = s.c1 - s.c0, D = s.depth - recess, k = D / s.depth;
+    out.push({ id: s.id, key: s.key, trade: s.trade, seed: s.seed, at: [px - e.nx * s.depth, py - e.ny * s.depth], ax, ay: [e.nx, e.ny], z0: s.z0, W, D, H: s.z1 - s.z0, sill: 0, bays: [[-W / 2, W / 2]], aisle: true, ...(tl || tr ? { tl: (same ? tl : tr) * k, tr: (same ? tr : tl) * k } : {}) });
   }
   return out;
 }

@@ -22,7 +22,7 @@ test('the shipped packs hold every module at three levels, inside its box', () =
 
 test('a room is filled from modules that exist, inside its walls, the same on every visit', () => {
   const ids = new Set(MODULES.map(m => m.id));
-  for (const trade of KINDS) for (const W of [1.2, 2.4, 5.6, 11]) for (const D of [1.5, 2.4, 4.5]) for (const H of [2.2, 3.4]) {
+  for (const trade of KINDS) for (const W of [1.2, 2.4, 5.6, 11]) for (const D of [0.6, 1, 1.5, 2.4, 4.5]) for (const H of [2.2, 3.4]) {
     const room = { W, D, H, sill: 0.4, bays: [[-W / 2 + 0.05, W / 2 - 0.05]] as Array<[number, number]> }, items = layoutRoom(trade, room, 7);
     assert.deepEqual(items, layoutRoom(trade, room, 7));
     for (const i of items) { assert.ok(ids.has(i.id), i.id); assert.ok(Math.abs(i.x) <= W / 2 + 1e-6 && i.y >= -1e-6 && i.y <= D, `${i.id} at ${i.x},${i.y} in ${W}x${D}`); assert.ok(i.z <= H); }
@@ -33,7 +33,7 @@ test('a slanted plot keeps a deep room and lets its side wall follow the slant',
   const plot = (depthAt: (a: number) => number, W: number): DepthSpan[] => Array.from({ length: Math.round(W / 0.15) }, (_, i) => [i * 0.15, (i + 1) * 0.15, Math.min(depthAt(i * 0.15), depthAt((i + 1) * 0.15))]);
   assert.deepEqual(fitRoom([[0, 5, 9]], 0, 5, 4.5), { depth: 4.5, tl: 0, tr: 0 });
   assert.deepEqual(fitRoom([[0, 5, 2]], 0, 5, 4.5), { depth: 2, tl: 0, tr: 0 });
-  assert.equal(fitRoom([[0, 5, 1.2]], 0, 5, 4.5), null, 'too shallow all along');
+  assert.equal(fitRoom([[0, 5, 0.5]], 0, 5, 4.5), null, 'too shallow all along');
   // The right wall leaves the glass at 72 degrees: 0.3 m deep at the corner, 4.5 m at 1.3 m from it.
   const spans = plot(a => Math.min(4.5, 0.3 + (6 - a) * 3.1), 6), fit = fitRoom(spans, 0, 6, 4.5)!;
   assert.equal(fit.tl, 0); assert.ok(fit.depth >= 4 && fit.tr > 0.9 && fit.tr < 1.7, JSON.stringify(fit));
@@ -74,4 +74,13 @@ test('a bay goes to the kit only with the switch on, in a chunk build, for a tra
     assert.equal(ask('no-such-trade').value, false);
   } finally { delete g.__canalRecallRoomKit; }
   recordSlot(slot());
+});
+
+test('a shop shows through its door: the room that reaches past it, else an aisle behind the leaf', () => {
+  const door = (c0: number, c1: number) => slot({ c0, c1, r0: c0, r1: c1, depth: 4.5, door: { recess: 0.6, tl: 0, tr: 0 } });
+  assert.equal(roomsOfSlots([slot(), door(2.1, 3.1), slot({ c0: 3.2, c1: 5, r0: 3.2, r1: 5 })]).length, 1, 'between two windows of one room');
+  const [room, aisle, ...more] = roomsOfSlots([slot(), door(2.1, 3.1), door(2.1, 3.1)]);
+  assert.equal(more.length, 0); assert.equal(room.aisle, undefined); assert.equal(aisle.aisle, true);
+  assert.ok(Math.abs(aisle.D - 3.9) < 1e-9 && Math.abs(aisle.W - 1) < 1e-9); assert.deepEqual(aisle.at.map(v => +v.toFixed(3)), [12.6, 9.5]);
+  for (const kind of KINDS) for (const i of layoutRoom(kind, aisle, 7)) assert.ok(Math.abs(i.x) <= 0.5 && i.y <= 3.9);
 });

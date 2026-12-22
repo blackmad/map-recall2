@@ -8,8 +8,8 @@ export type DepthSpan = readonly [a0: number, a1: number, d: number];
 /** `depth` behind the glass; at the back the left and right walls stand `tl` and `tr` metres in from their ends at the glass. */
 export type RoomFit = { depth: number; tl: number; tr: number };
 
-/** Shallower than this the kit's shelves meet its window display. */
-export const MIN_DEPTH_M = 1.5;
+/** Shallower than this there is no room to show. Under some 1.2 m it is a lit window: a back wall, no display before it (layout.ts). */
+export const MIN_DEPTH_M = 0.6;
 /** A back wall narrower than this, or than this share of the glass, is a wedge no shop fits in. */
 const MIN_BACK_M = 0.5, MIN_BACK_SHARE = 0.25;
 /** A span this narrow is read at its shallow end (a slant is shallowest there); a wider one is as shallow all along. */
