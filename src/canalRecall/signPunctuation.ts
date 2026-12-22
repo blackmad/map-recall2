@@ -2,7 +2,7 @@
  * Putting back the '&' and apostrophe that signWord dropped before 2026-12-22 (MAMAS TAPAS, FRODA S), for words already
  * staged in the shop extract (scripts/retail-ground/sign-punctuation.ts).
  */
-import { signWord, signPunctOn } from './retailTemplates.js';
+import { CONNECTOR, SIGN_STRETCH, signCutsOn, signWord, signPunctOn } from './retailTemplates.js';
 
 /** A named place with an '&' in its name. */
 export interface Place { name: string; at: [number, number] }
@@ -42,4 +42,34 @@ export function ampersandWords(places: ReadonlyArray<Place>): (word: string, at:
     // Re-apply the word's apostrophes to the new form (the word was already given them by possessive()).
     return signPunctOn() ? possessive(hit.now) : word;
   };
+}
+
+/** A staged word cut after a joining word (BOEKHANDEL VAN): finished from the pand's full name when the name starts
+ *  with it (signWord's SIGN_STRETCH rule), else the joining word goes. Other words are returned as they are. */
+export function finishCut(word: string, fullName?: string | null): string {
+  if (!signCutsOn() || !word.includes(' ') || !CONNECTOR.test(word.split(' ').pop() ?? '')) return word;
+  if (fullName && fullName.startsWith(`${word} `)) {
+    const next = fullName.slice(word.length + 1).split(' ')[0];
+    if (next && `${word} ${next}`.length <= SIGN_STRETCH && !CONNECTOR.test(next)) return `${word} ${next}`;
+  }
+  let out = word;
+  while (out.includes(' ') && CONNECTOR.test(out.split(' ').pop() ?? '')) out = out.replace(/\s+\S+$/, '');
+  return out;
+}
+
+/** A unit's word has no full name beside it: a place within AMP_NEAR_M whose sign word was this cut word (signCuts off)
+ *  gives its finished word (signCuts on). Returns null when no place matches. */
+export function cutWords(places: ReadonlyArray<Place>): (word: string, at: [number, number]) => string | null {
+  const g2 = globalThis as { __canalRecallSignCuts?: boolean };
+  const byOld = new Map<string, Array<{ at: [number, number]; now: string }>>();
+  const was = g2.__canalRecallSignCuts;
+  try {
+    for (const p of places) {
+      g2.__canalRecallSignCuts = false; const old = signWord(p.name);
+      if (!old.includes(' ') || !CONNECTOR.test(old.split(' ').pop() ?? '')) continue;
+      g2.__canalRecallSignCuts = true; const now = signWord(p.name);
+      if (now !== old) (byOld.get(old) ?? byOld.set(old, []).get(old)!).push({ at: p.at, now });
+    }
+  } finally { if (was === undefined) delete g2.__canalRecallSignCuts; else g2.__canalRecallSignCuts = was; }
+  return (word, at) => byOld.get(word)?.find(c => Math.hypot((c.at[0] - at[0]) * 67967, (c.at[1] - at[1]) * 111320) <= AMP_NEAR_M)?.now ?? null;
 }

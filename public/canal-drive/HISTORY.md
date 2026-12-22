@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Shop signs no longer stop mid-name (2026-12-22)
+
+- Cause: `signWord` (retailTemplates.ts) cut every name at 14 letters on a word boundary, so 187 staged words (147 building
+  rows, 40 units) ended on a joining word (BOEKHANDEL VAN, KINGDOM OF, EL RINCON DEL). Rows with a full name in `names`
+  already drew it, but unit words, rows without one and fascias too narrow for the full name (fitWord dropping words) did not.
+- Fix (`?signCuts=0` / SIGN_CUTS=0 off): signWord finishes a name cut after a joining word (CONNECTOR) when the whole stays
+  within SIGN_STRETCH 22 letters, else drops the joining word; fitWord (retailFront.ts) never stops a shortened name on one.
+- Data: scripts/retail-ground/sign-punctuation.ts now also finishes staged words: rows from the pand's `names`, units from an
+  FSQ place within 40 m whose old sign word it was, else the pand's name, else the joining word goes. 300 words changed
+  (cuts plus '&' names that only fit once the stretch allowed them); 0 words end on a joining word now. Idempotent.
+- Still odd, not from this cause: unit words `VAN` (12126364) and `C` (C&A, 12130520) were already broken in the source.
+
 ## Shop signs keep their & and apostrophes (2026-12-22)
 
 `signWord` turned every character outside A-Z, 0-9 and space into a space, but the sign alphabet (retailLogos.ts

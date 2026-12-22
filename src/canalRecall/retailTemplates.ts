@@ -411,10 +411,28 @@ export function signWord(name: string): string {
   const words = ownWords(all);
   while (words[0] === '&') words.shift();
   let out = '';
-  for (const w of words) { const next = out ? `${out} ${w}` : w; if (next.length > 14) break; out = next; }
+  let used = 0;
+  for (const w of words) { const next = out ? `${out} ${w}` : w; if (next.length > 14) break; out = next; used++; }
+  if (signCutsOn()) {
+    // A name cut after a joining word (BOEKHANDEL VAN, KINGDOM OF, GUSTO WORLD OF) takes the next word when the whole
+    // stays within SIGN_STRETCH letters (the fascia fits its word at draw time), else loses the joining word.
+    const cutAt = () => CONNECTOR.test(out.split(' ').pop() ?? '') && out.includes(' ');
+    if (cutAt() && used < words.length && `${out} ${words[used]}`.length <= SIGN_STRETCH) out = `${out} ${words[used]}`;
+    while (cutAt()) out = out.replace(/\s+\S+$/, '');
+  }
   // A name cut after its '&' (or one that is only '&') never ends on it: HOLLAND & BARRETT is never HOLLAND &.
   out = out.replace(/(^|\s)&$/, '').trim();
   return out || (words.find(w => w !== '&') ?? '').slice(0, 14);
+}
+/** Joining words a sign never ends on (lane sign-cuts-20261222; 187 staged signs did). */
+export const CONNECTOR = /^(VAN|VON|OF|DE|DER|DEN|DES|EN|&|THE|LA|LE|LES|DI|DEL|DELLA|DA|DU|AND|IN|OP|AAN|BY|TO|HET|VOOR|ET|Y|E|A|AL|EL|AT|ON|FOR|TER|TEN|UIT|BIJ|MET|N)$/;
+/** The longest a sign word may grow to finish a name cut after a joining word. */
+export const SIGN_STRETCH = 22;
+/** `?signCuts=0` / SIGN_CUTS=0: sign words stop at 14 letters even after a joining word (before 2026-12-22). */
+export function signCutsOn(): boolean {
+  const g = globalThis as { __canalRecallSignCuts?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallSignCuts === 'boolean') return g.__canalRecallSignCuts;
+  return !/[?&]signCuts=0\b/.test(g.location?.search ?? '') && g.process?.env?.SIGN_CUTS !== '0';
 }
 /** `?signPunct=0` / SIGN_PUNCT=0: sign words drop '&' and the apostrophe, as before 2026-12-22. */
 export function signPunctOn(): boolean {
