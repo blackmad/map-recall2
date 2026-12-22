@@ -33,6 +33,14 @@ export const KIT_DEPTH_M = 4.5;
 const TRADE_OF: Readonly<Record<string, Kind>> = { shoes: 'shoes', sports: 'sports', candy: 'candy', coffeeBar: 'cafe', cafe: 'cafe', bagels: 'cafe', starbucks: 'cafe', 
   bistro: 'restaurant', loetje: 'restaurant', mexican: 'tapas', pizzeria: 'pizzeria', pizzabakkers: 'pizzeria', japanese: 'japanese', asian: 'asian', indian: 'indian', steakhouse: 'grill',
   brownBar: 'brownBar', cocktailBar: 'cocktailBar', queerBar: 'queerBar',
+  boutique: 'boutique', clothes: 'boutique', thrift: 'boutique', lingerie: 'boutique', kidsClothes: 'boutique', bestseller: 'boutique', zeeman: 'boutique', episode: 'boutique', simonMeijssen: 'boutique', leather: 'boutique',
+  hairdresser: 'hairdresser', kinki: 'hairdresser', beautySalon: 'beautySalon', cosmetics: 'beautySalon', rituals: 'beautySalon',
+  office: 'office', telecom: 'office', practice: 'practice', famHealth: 'practice', dentalClinic: 'dental', hotel: 'hotel',
+  bakery: 'bakery', bbrood: 'bakery', vlaamschBrood: 'bakery', simonLevelt: 'deli', turkishBakery: 'pastryShop', chocolatier: 'pastryShop', donuts: 'pastryShop', cheese: 'cheeseShop', henriWillig: 'cheeseShop', amsterdamCheese: 'cheeseShop', zuivelhoeve: 'cheeseShop',
+  butcher: 'butcher', fishmonger: 'fishmonger', deli: 'deli', nuts: 'deli', stach: 'deli', wineShop: 'wineShop', gallgall: 'wineShop', grapedistrict: 'wineShop',
+  minimarket: 'grocery', ah: 'grocery', jumbo: 'grocery', dirk: 'grocery', lidl: 'grocery', aldi: 'grocery', vomar: 'grocery', spar: 'grocery', supermarket: 'grocery', organic: 'grocery', toko: 'toko', greengrocer: 'greengrocer',
+  fastCasual: 'takeaway', subway: 'takeaway', burgerKing: 'takeaway', mcdonalds: 'takeaway', salsaShop: 'takeaway', wokToWalk: 'takeaway', saladBar: 'takeaway', nyp: 'takeaway', dominos: 'takeaway', snackbar: 'takeaway', frites: 'takeaway',
+  doner: 'doner', febo: 'snackWall', gelato: 'iceCream', ijscuypje: 'iceCream', waffle: 'iceCream', wakuli: 'cafe', cafecito: 'cafe', anneMax: 'cafe', joeJuice: 'cafe', breakfastClub: 'cafe', pancake: 'restaurant', duck: 'restaurant',
 };
 export const tradeOfArchetype = (arch: string): Kind | null => TRADE_OF[arch] ?? null;
 

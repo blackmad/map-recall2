@@ -51,7 +51,7 @@ test('a bay goes to the kit only with the switch on, in a chunk build, for a tra
     assert.equal(ask('shoes').value, true); assert.equal(ask('shoes').slots.length, 1);
     assert.equal(ask('shoes', 'rooms').value, true, 'the rooms chunk leaves it out too'); assert.equal(ask('shoes', 'rooms').slots.length, 0);
     assert.equal(kitSlot({ template: 'shoes', seed: 'p', roomTier: 'walls' } as never, e, 0, 3, 0, 2.6, undefined, 4), false, 'nobody collects: the bay keeps its triangles');
-    assert.equal(ask('bakery').value, false);
+    assert.equal(ask('no-such-trade').value, false);
   } finally { delete g.__canalRecallRoomKit; }
   recordSlot(slot());
 });
