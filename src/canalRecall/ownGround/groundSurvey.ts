@@ -123,14 +123,14 @@ function eachSample(r: Raster, P: ArrayLike<number>, I: ArrayLike<number>, put: 
 
 export function drawnRaster(cell: Pick<BuiltCell, 'layers' | 'mask'>, r: Raster): DrawnRaster {
   const n = r.w * r.h, top = new Float32Array(n).fill(-Infinity), low = new Float32Array(n).fill(Infinity), layer = new Uint8Array(n).fill(255), z = new Float32Array(n).fill(NaN), under = new Uint8Array(n).fill(255);
-  // The water cut per channel, as the shader discards it.
-  const cut = [new Uint8Array(n), new Uint8Array(n)];
-  if (cell.mask) for (let j = 0; j < r.h; j++) for (let i = 0; i < r.w; i++) for (const ch of [0, 1] as const) if (maskChannelAt(cell.mask, r.x0 + (i + 0.5) * r.res, r.y0 + (j + 0.5) * r.res, ch) < 0.5) cut[ch][j * r.w + i] = 1;
-  const drawn = GROUND_LAYERS.flatMap((l, li) => { const m = cell.layers[l], ch = CUT_CHANNEL[l]; return m?.indices && LAYER_CLASS[l] ? [{ l, li, m, gone: ch === undefined ? null : cut[ch] }] : []; });
-  for (const { l, m, gone } of drawn) eachSample(r, m.positions, m.indices, (k, h) => { if (gone?.[k]) return; if (h > top[k]) top[k] = h; if (l !== 'water' && h < low[k]) low[k] = h; });
+  // The water cut per channel, as the shader discards it: read where a layer it cuts is drawn, once a sample (1 kept, 2 cut).
+  const mask = cell.mask, cut = [new Uint8Array(n), new Uint8Array(n)];
+  const cutAt = (k: number, ch: 0 | 1): boolean => (cut[ch][k] ||= maskChannelAt(mask!, r.x0 + (k % r.w + 0.5) * r.res, r.y0 + (Math.floor(k / r.w) + 0.5) * r.res, ch) < 0.5 ? 2 : 1) === 2;
+  const drawn = GROUND_LAYERS.flatMap((l, li) => { const m = cell.layers[l], ch = CUT_CHANNEL[l]; return m?.indices && LAYER_CLASS[l] ? [{ l, li, m, gone: ch === undefined || !mask ? null : (k: number) => cutAt(k, ch) }] : []; });
+  for (const { l, m, gone } of drawn) eachSample(r, m.positions, m.indices, (k, h) => { if (gone?.(k)) return; if (h > top[k]) top[k] = h; if (l !== 'water' && h < low[k]) low[k] = h; });
   // Of the layers level with the top, the highest draw rank is seen.
   for (const { l, li, m, gone } of drawn) eachSample(r, m.positions, m.indices, (k, h) => {
-    if (gone?.[k] || h < top[k] - TIE_M) return;
+    if (h < top[k] - TIE_M || gone?.(k)) return;
     if (layer[k] === 255 || (DRAW_RANK[l] ?? 0) > (DRAW_RANK[GROUND_LAYERS[layer[k]]] ?? 0)) { layer[k] = li; z[k] = h; }
   });
   // And of those just under it, one that belongs over the seen layer means the two cross here.
@@ -139,7 +139,7 @@ export function drawnRaster(cell: Pick<BuiltCell, 'layers' | 'mask'>, r: Raster)
     if (rank === undefined) continue;
     eachSample(r, m.positions, m.indices, (k, h) => {
       const gap = top[k] - h;
-      if (gone?.[k] || gap <= TIE_M || gap > CUT_MAX_M || layer[k] === 255) return;
+      if (gap <= TIE_M || gap > CUT_MAX_M || layer[k] === 255 || gone?.(k)) return;
       const seen = GROUND_LAYERS[layer[k]], had = SURFACE_RANK[seen];
       if (had === undefined || had >= rank || (l === 'gravel' && RAIL_ON_DECK.has(seen)) || (l === 'deckTop' && (RAIL_ON_DECK.has(seen) || (PAVED.has(seen) && gap <= STREET_OVER_TOP_M)))) return;
       if (under[k] === 255 || rank > SURFACE_RANK[GROUND_LAYERS[under[k]]]!) under[k] = li;

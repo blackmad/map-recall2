@@ -359,7 +359,15 @@ function emit(m: MeshArrays, strip: Strip, height: HeightFn, index: RoadIndex, e
   // lane goes on there on the bridge's own red: Jan van Galenstraat 4.84154,52.37196), or not at all: its red stopped in
   // the middle of the road. Where a mouth goes, the stations beside it are held to the fietspad again.
   const blend = pts.map((p, k) => { if (!offLimits) return false; const h = wid[k] / 2, [nx, ny] = nrm[k]; return offLimits(p[0] + nx * h, p[1] + ny * h) || offLimits(p[0] - nx * h, p[1] - ny * h); });
-  const segments = () => pts.map((_, i) => i + 1 >= n || !reach[i] || !reach[i + 1] || blend[i] || blend[i + 1]);
+  // A grey fietspad (roads-v1 `asphalt`) gets no red strip, and a mouth is red only between two red stretches.
+  const grey: boolean[] = pts.map((p, i) => strip.on[i] && index.classAt(p[0], p[1]) === 'cycle' && index.meshAt(p[0], p[1]) !== 'cycle');
+  for (let i = 0; i < n;) {
+    if (strip.on[i]) { i++; continue; }
+    let j = i; while (j + 1 < n && !strip.on[j + 1]) j++;
+    if ((i > 0 && grey[i - 1]) || (j + 1 < n && grey[j + 1])) grey.fill(true, i, j + 1);
+    i = j + 1;
+  }
+  const segments = () => pts.map((_, i) => i + 1 >= n || !reach[i] || !reach[i + 1] || blend[i] || blend[i + 1] || grey[i] || grey[i + 1]);
   let cut = segments();
   const gone: [number, number][] = [];
   for (let i = 0; i < n;) {
