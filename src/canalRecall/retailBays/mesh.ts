@@ -122,7 +122,7 @@ export function bayFronts(bays: readonly RetailBay[], front: BayFrontIn | undefi
   });
   for (const { bay, k, pieces } of plan) {
     // A raised bay: drawn from the pavement (y0 0, the storey to the lintel) on its sill.
-    const raised = bay.y0 >= RAISED_BAY_SILL_M, y0 = raised ? 0 : bay.y0, sill = raised ? { sillM: bay.y0 } : {};
+    const raised = bay.y0 >= RAISED_BAY_SILL_M, y0 = raised ? 0 : Math.max(bay.y0, bay.floorM ?? bay.y0), sill = raised ? { sillM: bay.y0 } : {};
     const groundM = bay.y1 - y0, mid = (s0: number, s1: number) => pointOnBay(bay, (s0 + s1) / 2);
     const paint = bay.paint ? { paint: bay.paint } : {};
     // The bay's sign slots, over the piece's own base; a piece whose sign hangs on another one keeps only its plain head.

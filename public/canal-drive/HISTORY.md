@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## One row, one level: canopies stop stepping with the pavement (2026-12-22)
+
+David on the What's New pictures of Jan Evertsenstraat 7-41 and 43-57: "why aren't these awnings continuous/level".
+
+- **Cause:** each house takes its base from its own ground. The pavement there climbs 1.3 m to the bridge, and that is right: the relief follows AHN's ground model at every house front. AHN's surface model has the canopy tops level to about 3 cm over it. In the street the shops get lower towards the bridge; in the game every canopy, glass-block band and window row rose house by house.
+- **One level per row (`ownGround/rowLevels.ts`, table from `scripts/row-levels/build.ts --write`):** houses joined by `continuity.canopy`, `continuity.level` (new, with its evidence) or `corniceGroups` (while their bases lie within 0.35 m) take the base of the row's middle house. This replaces the hand list with one entry. Walls drape down to a lower pavement as before. A live shop on the high side starts at its own pavement (`RetailBay.floorM`), so its door keeps its height. Most rows elsewhere move 1-5 cm.
+- **A measured check (`npm run check:row-steps`, `ownGround/rowSteps.ts`):** a picture reviewer had seen the steps and let them pass. This reads the canopy edge off the triangles of every installed row, and the sign bands off the live shops' places, at the base the game gives them. Of 175 meeting pairs 61 stepped more than 5 cm before (`--own-bases`), 1 does now. `steps.json` holds the number, which may only fall, and the steps that are real (`real`, with evidence). Generated houses' own fabric awnings are not measured. On its first run it found no. 121-125 left out of its row: the lookup gave up on outlines longer than 60 m.
+- **Names once:** the small sign under a canopy repeated the board above it on every shop. The September 2025 panoramas show one at Clear (71) only, so it is now stated per shop (`awning.luifel.under: true`).
+
+## Kinkerstraat 168-184: the long glass-block canopy, round the corner (2026-12-22)
+
+- `kinkerstraat-canopy-kit.ts` draws one canopy and its glass-block band over both hand-built models, 168-178 and 180-184, turning into the Ten Katestraat over a round column. The shops stand back under it, their names on the band's own beam. No. 180 (0363100012233545) had no model.
+- schuyt-18-34 no. 20 lost a rigid canopy its photo does not show; Kinkerstraat 230-232 and 244-248 have none either.
+
 ## One business, one room (2026-12-22)
 
 - David on the Kruidvat / Unlimited corner (Jan van Galenstraat, pand 0363100012236159): "why are we still getting these

@@ -199,11 +199,12 @@ test('68-92: the 2.6 m windows straddle the party walls (halves flush with the s
   assert.equal(full.diagonalBars?.length, 4);
 });
 
-test('52-56: the row house beside the low end keeps its own roof band (stepBody), not the tower-bay rule', () => {
+test('52-56: the row house beside the low end has its measured terrace roof, not one worked out from the survey', () => {
   const {prep} = planned('evertsen-52-66');
-  const r = prep.recipeRoofs!.find(x => x.pandId.endsWith('147483'))!;
-  assert.ok(!r.notes.some(n => /tower bay/.test(n)), r.notes.join('; '));
-  assert.ok(r.notes.some(n => /^per-front eaves 17\.\d+\/13\.\d+ m$/.test(n)), r.notes.join('; '));
+  assert.ok(!prep.recipeRoofs?.some(x => x.pandId.endsWith('147483')), 'its roof is authored in facts.json');
+  const facts = JSON.parse(fs.readFileSync('scripts/block-face/faces/evertsen-52-66/pands/0363100012147483/facts.json', 'utf8'));
+  assert.equal(facts.roofSource.kind, 'recipe');
+  assert.ok(facts.roofSource.capM < facts.roofSource.surveyRoofMaxM - 1, 'the rear roofs the survey reads stay out of the front');
 });
 
 test('139-141: the white attic row: storey-1 balcony run (white slab, iron rail), the white floor ledge under the band storey', () => {

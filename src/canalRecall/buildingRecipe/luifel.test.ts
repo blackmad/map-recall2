@@ -22,9 +22,10 @@ test('the canopy stands out over two metres with an edge deeper than its slab, i
   assert.ok(parts('nose').some(p => p.name === 'rooflight') && !parts('gutter').some(p => p.name === 'rooflight'));
 });
 
-test('the board stands on the roof near the edge; the small sign hangs under the edge, clear of a head', () => {
+test('the board stands on the roof near the edge; a small sign hangs under the edge only where the shop states one', () => {
   for (const edge of LUIFEL_EDGES) {
-    const { main, under } = luifelSignSlots(edge, 3);
+    const { main, under } = luifelSignSlots({ edge, under: true }, 3);
+    assert.deepEqual(luifelSignSlots({ edge }, 3), { main });
     assert.equal(main!.footM, 3 + LUIFEL.thicknessM);
     assert.ok(main!.y0 > main!.footM! && main!.outM > 1.5 && main!.outM < LUIFEL.projectM);
     assert.ok(under!.y1 < 3 && under!.y0 > 2.2);

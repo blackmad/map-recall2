@@ -287029,13 +287029,15 @@
     "bagYear": 1900,
     "materialOverrides": {
       "brick": "#8c5743",
-      "greyBrick": "#595346",
+      "greyBrick": "#7b7872",
       "ochre": "#6e5c4c",
       "stone": "#eceae0",
       "concrete": "#9c9d95",
       "frame": "#f1f0e8",
       "dark": "#26292b",
-      "slate": "#464a4e"
+      "slate": "#464a4e",
+      "blue": "#7d9189",
+      "copper": "#75645d"
     },
     "attribution": {
       "title": "Kinkerstraat 142-178 (even-side mixed commercial row)",
@@ -289405,31 +289407,53 @@
   },
   {
     "id": "kinkerstraat-182-184",
-    "name": "Kinkerstraat 182–184",
+    "name": "Kinkerstraat 180–184",
     "modelUrl": "./models/kinkerstraat-182-184.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012236981",
-      "NL.IMBAG.Pand.0363100012233470"
+      "NL.IMBAG.Pand.0363100012233470",
+      "NL.IMBAG.Pand.0363100012233545"
     ],
     "spatialSuppression": false,
     "footprint": {
       "centre": [
-        4.86760955,
-        52.36617432
+        4.86764376,
+        52.36619309
       ],
       "headingDegrees": 0,
-      "lengthMetres": 25.1,
-      "widthMetres": 19.8
+      "lengthMetres": 26,
+      "widthMetres": 25.3
     },
     "surveyed": {
       "anchor": [
-        4.86760955,
-        52.36617432
+        4.86764376,
+        52.36619309
       ],
-      "northOffsetDegrees": 0
+      "northOffsetDegrees": 0,
+      "source": "BAG panden 0363100012236981, 0363100012233470 and 0363100012233545 merged via block-pands-prepare.ts (PDOK BAG WFS CC0, 3DBAG LoD2.2 CC BY 4.0); fronts measured from Gemeente Amsterdam panoramas (CC BY 4.0, 2018-07-29, 2024-12-11, 2025-06-30)."
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
+    "heightMetres": 15.5,
+    "galleryView": {
+      "yawDeg": 155,
+      "pitchDeg": 16
+    },
+    "bagYear": 1989,
+    "materialOverrides": {
+      "greyBrick": "#7b7872",
+      "stone": "#eceae0",
+      "concrete": "#9c9d95",
+      "frame": "#f1f0e8",
+      "dark": "#26292b",
+      "slate": "#464a4e",
+      "blue": "#7d9189",
+      "copper": "#75645d"
+    },
+    "attribution": {
+      "title": "Kinkerstraat 180-184 (corner of the Ten Katestraat)",
+      "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+    },
     "buildingFootprint": {
       "type": "MultiPolygon",
       "coordinates": [
@@ -289498,6 +289522,58 @@
             [
               4.8676568,
               52.3661075
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.8677363,
+              52.3661288
+            ],
+            [
+              4.8677404,
+              52.3661228
+            ],
+            [
+              4.8678169,
+              52.3661433
+            ],
+            [
+              4.8678199,
+              52.3661441
+            ],
+            [
+              4.8678158,
+              52.3661502
+            ],
+            [
+              4.8677056,
+              52.3663134
+            ],
+            [
+              4.8676559,
+              52.3663001
+            ],
+            [
+              4.8676483,
+              52.3663108
+            ],
+            [
+              4.8676388,
+              52.366309
+            ],
+            [
+              4.8676382,
+              52.3663099
+            ],
+            [
+              4.8676175,
+              52.3663047
+            ],
+            [
+              4.8677363,
+              52.3661288
             ]
           ]
         ]
