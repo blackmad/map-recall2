@@ -3,6 +3,100 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Bikes in the bike racks",
+      "text": "The city's outdoor bike racks are full of bikes: about 74,000 places on the map, three in four taken. Most bikes are black, some have a crate on the front. Look at the long rows on the Rokin, or the bike deck on the water at Koningsplein.",
+      "where": [
+        4.89312,
+        52.371599
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-bike-racks-before.jpg",
+          "alt": "The Rokin with an empty pavement",
+          "caption": "Rokin — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.45,
+              0.6,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-bike-racks-after.jpg",
+          "alt": "The same pavement full of parked bikes in long rows",
+          "caption": "Rokin — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Sloops, a canal cruise and the I amsterdam letters",
+      "text": "The rental sloops lie at 11 of the city's boat hirers, 115 of them. At Leidseplein a glass-roofed canal cruise boat waits at its jetty beside the ticket booth. And the red and white I amsterdam letters stand by the Sloterplas.",
+      "where": [
+        4.880995,
+        52.363698
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-cruise-mooring-before.jpg",
+          "alt": "A quay at Leidseplein with empty water beside it",
+          "caption": "Leidseplein — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.1,
+              0.45,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-cruise-mooring-after.jpg",
+          "alt": "The same quay with a jetty, an orange flag, a cruise boat and a ticket booth",
+          "caption": "Leidseplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-city-letters-before.jpg",
+          "alt": "An empty square by the Sloterplas",
+          "caption": "Sloterplas — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.3,
+              0.75,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-city-letters-after.jpg",
+          "alt": "The same square with red and white letters as tall as a person",
+          "caption": "Sloterplas — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-rental-sloops-before.jpg",
+          "alt": "An empty jetty in the Singelgracht",
+          "caption": "Singelgracht — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.45,
+              0.85,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-rental-sloops-after.jpg",
+          "alt": "The same jetty with white open boats side by side",
+          "caption": "Singelgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Harbour cranes along the water",
       "text": "Sixteen real cranes now stand where they do in the city, from the old round one at the Entrepotdok to the big blue ones at the NDSM shipyard and the container bridges in the harbour. The big harbour cranes turn slowly.",
       "where": [

@@ -7,7 +7,7 @@ import { BIKE_PAINT, PARKED_BIKES_EXTRACT, bikeModel, bikesIn, rackDeck, rackHoo
 import type { IconArrays } from '../streetIcons/soup';
 
 const W = () => globalThis as any;
-export const MOVE_M = 6, MIN_ZOOM = 15, CELL_M = 100;
+export const MOVE_M = 6, /** How often rows still waiting for their ground are asked again, ms. */ RETRY_MS = 500, MIN_ZOOM = 15, CELL_M = 100;
 /** Metres round the rider: round bikes, flat bikes, hoops; and the most bikes drawn, the far ring shrinking at a station's racks. */
 export const RINGS = { desk: { near: 28, far: 170, hoops: 70, most: 900 }, touch: { near: 16, far: 100, hoops: 40, most: 350 } } as const;
 type G = { location?: { search?: string }; process?: { env?: Record<string, string | undefined> }; matchMedia?: (q: string) => { matches: boolean } };
@@ -26,7 +26,7 @@ export class ParkedBikeLayer {
   private readonly scene: any; private readonly transform: any; private readonly origin: any; private readonly scale: number;
   private unregister: (() => void) | null;
   private readonly cells = new Map<string, Row[]>(); private meshes: Record<Kind, any> | null = null; private material: any = null;
-  private at: [number, number] | null = null; private suspended = false; private groundBase: GroundBase | null = null;
+  private at: [number, number] | null = null; private waiting = false; private triedAt = 0; private suspended = false; private groundBase: GroundBase | null = null;
   private readonly ring = touch() ? RINGS.touch : RINGS.desk;
 
   constructor(private readonly cameraMap: any, private readonly mercator: any, private readonly opts: { sharedFrame?: any; rider?: () => [number, number] | null } = {}) {
@@ -77,7 +77,7 @@ export class ParkedBikeLayer {
     const v = this.opts.rider?.() ?? (() => { const c = this.cameraMap.getCenter?.(); return c ? [c.lng, c.lat] as [number, number] : null; })();
     if (!v || !this.cells.size) return false;
     const [x, y] = this.local(...v);
-    if (!this.at || Math.hypot(x - this.at[0], y - this.at[1]) >= MOVE_M) this.rebuild(x, y);
+    if (!this.at || Math.hypot(x - this.at[0], y - this.at[1]) >= MOVE_M || (this.waiting && performance.now() - this.triedAt > RETRY_MS)) this.rebuild(x, y);
     return this.debug.near + this.debug.far + this.debug.hoops > 0;
   }
   private heights(r: Row): [number, number] | null {
@@ -91,11 +91,11 @@ export class ParkedBikeLayer {
   }
   private rebuild(x: number, y: number): void {
     const t0 = performance.now(), { near, far, hoops, most } = this.ring, found: number[][] = [], lists: Record<Kind, number[]> = { near: [], nearCrate: [], far: [], farCrate: [], hoop: [], deck: [] }, n = Math.ceil((far + 20) / CELL_M);
-    this.at = [x, y];
+    this.at = [x, y]; this.waiting = false; this.triedAt = t0;
     const cx = Math.floor(x / CELL_M), cy = Math.floor(y / CELL_M);
     for (let i = cx - n; i <= cx + n; i++) for (let j = cy - n; j <= cy + n; j++) for (const r of this.cells.get(`${i},${j}`) ?? []) {
       if (Math.hypot(r.x - x, r.y - y) > far + r.half) continue;
-      const z = this.heights(r); if (!z) continue;
+      const z = this.heights(r); if (!z) { this.waiting = true; continue; }
       const zAt = (s: number) => z[0] + (z[1] - z[0]) * (r.half ? (s + r.half) / (2 * r.half) : 0.5), across = Math.atan2(r.ux, -r.uy);
       for (const b of r.bikes ??= bikesIn(r.places, r.pitch, r.seed)) {
         const px = r.x + r.ux * b.s - r.uy * b.t, py = r.y + r.uy * b.s + r.ux * b.t, d = Math.hypot(px - x, py - y);

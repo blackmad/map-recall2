@@ -49,7 +49,8 @@ test('the layer: near bikes round, the rest flat, nothing without ground, nothin
   layer.setGroundBase(() => ground);
   layer.take({ version: 1, source: '', built: '', rows: [[4.9, 52.37, 90, 40, 0.5], [4.901, 52.37, 0, 40, 0.5]] });
   assert.equal(layer.update(), false);
-  ground = -2; layer.refreshGroundBases(); assert.equal(layer.update(), true);
+  // The ground arrives without a word (a phone on the Rokin, 2026-12-22): the waiting rows ask again.
+  ground = -2; layer.triedAt = -1e4; assert.equal(layer.update(), true);
   assert.ok(layer.debug.near > 20 && layer.debug.far > 20 && layer.debug.hoops === 40, JSON.stringify(layer.debug));
   const m = new THREE.Matrix4(); layer.meshes.near.getMatrixAt(0, m); assert.ok(m.elements[14] < -1.5 && m.elements[14] > -2);
   const n = layer.debug.rebuilds; rider = [4.9 + (MOVE_M / 2) / 68000, 52.37]; layer.update(); assert.equal(layer.debug.rebuilds, n);
