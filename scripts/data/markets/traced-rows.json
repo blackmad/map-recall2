@@ -1,0 +1,464 @@
+{
+ "version": 1,
+ "about": "Stall rows read off PDOK aerial photos (CC BY 4.0). A row's front is its canvas edge over the aisle, [x0, y0, x1, y1] in pixels of the named image; serves is the side the aisle lies on. scripts/markets/traced-rows.ts turns them into market lines.",
+ "markets": [
+  {
+   "id": "plein-40-45",
+   "street": "Burgemeester de Vlugtlaan",
+   "name": "Markt Plein '40-'45",
+   "palette": "plein",
+   "hours": {
+    "Tu": [9, 17],
+    "We": [9, 17],
+    "Th": [9, 17],
+    "Fr": [9, 17],
+    "Sa": [9, 17]
+   },
+   "evidence": "traced on the 2026 aerial; the 2023, 2024 and 2025 flights show the same twelve blocks",
+   "photos": "2024-09-20 11:26, 13:39",
+   "traces": [
+    {
+     "image": {
+      "layer": "2026_orthoHR",
+      "at": [4.8214, 52.3801],
+      "halfW": 45,
+      "halfH": 62,
+      "pxPerM": 14
+     },
+     "rows": [
+      { "front": [540, 460, 615, 125], "serves": "w" },
+      { "front": [665, 480, 757, 130], "serves": "e" },
+      { "front": [710, 505, 787, 170], "serves": "w" },
+      { "front": [855, 530, 950, 150], "serves": "e" },
+      { "front": [893, 535, 965, 185], "serves": "w" },
+      { "front": [1010, 580, 1105, 210], "serves": "e" },
+      { "front": [1043, 600, 1142, 235], "serves": "w" },
+      { "front": [1210, 640, 1290, 280], "serves": "e" },
+      { "front": [442, 850, 520, 530], "serves": "w" },
+      { "front": [578, 880, 632, 560], "serves": "e" },
+      { "front": [615, 895, 697, 575], "serves": "w" },
+      { "front": [760, 935, 828, 600], "serves": "e" },
+      { "front": [770, 935, 868, 615], "serves": "w" },
+      { "front": [910, 975, 993, 640], "serves": "e" },
+      { "front": [955, 985, 1040, 660], "serves": "w" },
+      { "front": [1105, 1020, 1185, 690], "serves": "e" },
+      { "front": [400, 980, 418, 918], "serves": "w" },
+      { "front": [395, 1115, 425, 1035], "serves": "w" },
+      { "front": [485, 1310, 547, 940], "serves": "e" },
+      { "front": [492, 1325, 575, 950], "serves": "w" },
+      { "front": [640, 1360, 722, 1000], "serves": "e" },
+      { "front": [680, 1370, 760, 1010], "serves": "w" },
+      { "front": [805, 1400, 900, 1030], "serves": "e" },
+      { "front": [835, 1415, 925, 1045], "serves": "w" },
+      { "front": [1005, 1400, 1077, 1090], "serves": "e" },
+      { "front": [310, 1340, 980, 1490], "serves": "n" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "anton-de-komplein",
+   "street": "Anton de Komplein",
+   "name": "Markt Anton de Komplein",
+   "palette": "komplein",
+   "hours": {
+    "Mo": [9, 17],
+    "Th": [9, 17],
+    "Fr": [9, 17]
+   },
+   "evidence": "traced on the 2025 aerial; the 2022 flight shows the same rows",
+   "photos": "2024-09-13 14:00",
+   "traces": [
+    {
+     "image": {
+      "layer": "2025_orthoHR",
+      "at": [4.9565, 52.3155],
+      "halfW": 50,
+      "halfH": 62,
+      "pxPerM": 14
+     },
+     "rows": [
+      { "front": [95, 0, 285, 385], "serves": "e" },
+      { "front": [195, 165, 360, 465], "serves": "w" },
+      { "front": [295, -165, 565, 355], "serves": "e" },
+      { "front": [335, -165, 595, 340], "serves": "w" },
+      { "front": [410, 560, 605, 900], "serves": "w" },
+      { "front": [625, 445, 762, 690], "serves": "e" },
+      { "front": [640, 430, 782, 675], "serves": "w" },
+      { "front": [632, 945, 720, 1100], "serves": "w" },
+      { "front": [860, 815, 915, 920], "serves": "w" },
+      { "front": [430, 655, 500, 760], "serves": "e", "fill": "wagon" },
+      { "front": [530, 795, 595, 930], "serves": "e", "fill": "wagon" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "buikslotermeerplein",
+   "street": "Buikslotermeerplein",
+   "name": "Markt Buikslotermeerplein",
+   "palette": "buiksloot",
+   "hours": {
+    "Mo": [9, 17],
+    "Tu": [9, 17],
+    "We": [9, 17],
+    "Th": [9, 17],
+    "Fr": [9, 17],
+    "Sa": [9, 17]
+   },
+   "evidence": "traced on the 2026 aerial; 2023, 2024 and 2025 show stalls on the same painted square",
+   "photos": "2024-09-10 12:37-12:40",
+   "traces": [
+    {
+     "image": {
+      "layer": "2026_orthoHR",
+      "at": [4.93533, 52.39946],
+      "halfW": 50,
+      "halfH": 50,
+      "pxPerM": 16
+     },
+     "rows": [
+      { "front": [695, 600, 800, 675], "serves": "s" },
+      { "front": [645, 790, 725, 840], "serves": "s" },
+      { "front": [860, 830, 980, 920], "serves": "s" },
+      { "front": [900, 757, 1055, 860], "serves": "n" },
+      { "front": [1028, 815, 1145, 895], "serves": "s" },
+      { "front": [1060, 895, 1200, 1000], "serves": "n" },
+      { "front": [1015, 1090, 1130, 1160], "serves": "s", "fill": "wagon" },
+      { "front": [1290, 970, 1350, 870], "serves": "e" },
+      { "front": [1365, 815, 1425, 715], "serves": "e", "fill": "wagon" },
+      { "front": [500, 850, 545, 790], "serves": "e" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "waterlooplein",
+   "street": "Waterlooplein",
+   "name": "Waterloopleinmarkt",
+   "palette": "waterloo",
+   "hours": {
+    "Mo": [9.5, 18],
+    "Tu": [9.5, 18],
+    "We": [9.5, 18],
+    "Th": [9.5, 18],
+    "Fr": [9.5, 18],
+    "Sa": [9.5, 18]
+   },
+   "evidence": "traced on the 2024 aerial; 2023, 2025 and 2026 show the same rows",
+   "photos": "2025-01-08 12:02-12:04",
+   "traces": [
+    {
+     "image": {
+      "layer": "2024_orthoHR",
+      "at": [4.90125, 52.36845],
+      "halfW": 85,
+      "halfH": 60,
+      "pxPerM": 11
+     },
+     "rows": [
+      { "front": [345, 145, 383, 272], "serves": "w" },
+      { "front": [612, 75, 665, 110], "serves": "n", "fill": "flea" },
+      { "front": [700, 120, 790, 185], "serves": "n", "fill": "flea" },
+      { "front": [1015, 300, 1130, 375], "serves": "n", "fill": "flea" },
+      { "front": [1140, 385, 1240, 450], "serves": "n", "fill": "flea" },
+      { "front": [1400, 560, 1500, 625], "serves": "n", "fill": "flea" }
+     ]
+    },
+    {
+     "image": {
+      "layer": "2024_orthoHR",
+      "at": [4.9026, 52.368],
+      "halfW": 60,
+      "halfH": 45,
+      "pxPerM": 14
+     },
+     "rows": [
+      { "front": [75, 25, 215, 125], "serves": "s" },
+      { "front": [115, 95, 275, 205], "serves": "n" },
+      { "front": [290, 215, 480, 350], "serves": "n" },
+      { "front": [285, 172, 370, 228], "serves": "s" },
+      { "front": [420, 250, 505, 305], "serves": "s" },
+      { "front": [510, 320, 600, 380], "serves": "s" },
+      { "front": [575, 410, 765, 545], "serves": "n" },
+      { "front": [675, 425, 980, 620], "serves": "s" },
+      { "front": [770, 615, 870, 685], "serves": "s" },
+      { "front": [780, 340, 850, 250], "serves": "w" },
+      { "front": [520, 155, 620, 220], "serves": "n", "fill": "flea" },
+      { "front": [640, 215, 770, 300], "serves": "n", "fill": "flea" },
+      { "front": [860, 400, 960, 460], "serves": "n", "fill": "flea" },
+      { "front": [1000, 375, 1100, 440], "serves": "s", "fill": "flea" }
+     ]
+    },
+    {
+     "image": {
+      "layer": "2024_orthoHR",
+      "at": [4.9003, 52.36915],
+      "halfW": 45,
+      "halfH": 35,
+      "pxPerM": 16
+     },
+     "rows": [
+      { "front": [975, 880, 1060, 770], "serves": "e" },
+      { "front": [1135, 650, 1195, 565], "serves": "e" },
+      { "front": [1120, 865, 1215, 935], "serves": "s" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nieuwmarkt",
+   "street": "Nieuwmarkt",
+   "name": "Nieuwmarkt",
+   "palette": "nieuwmarkt",
+   "hours": {
+    "Mo": [9, 18],
+    "Tu": [9, 18],
+    "We": [9, 18],
+    "Th": [9, 18],
+    "Fr": [9, 18],
+    "Sa": [9, 18]
+   },
+   "evidence": "traced on the 2025 aerial; 2022 to 2026 show the same row before the Waag",
+   "photos": "2025-01-08 12:30",
+   "traces": [
+    {
+     "image": {
+      "layer": "2025_orthoHR",
+      "at": [4.9, 52.37235],
+      "halfW": 40,
+      "halfH": 45,
+      "pxPerM": 16
+     },
+     "rows": [
+      { "front": [733, 142, 676, 258], "serves": "e", "fill": "wagon" },
+      { "front": [560, 418, 618, 285], "serves": "w" },
+      { "front": [530, 485, 545, 445], "serves": "w" },
+      { "front": [455, 690, 492, 570], "serves": "w" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "van-der-pek",
+   "street": "Van der Pekstraat",
+   "name": "Pekmarkt",
+   "palette": "pek",
+   "hours": {
+    "We": [9, 17],
+    "Fr": [9, 17],
+    "Sa": [9, 17]
+   },
+   "evidence": "traced on the 2023 aerial",
+   "photos": "no market-hours panorama; 2021-06-16 09:48 shows the empty strip",
+   "traces": [
+    {
+     "image": {
+      "layer": "2023_orthoHR",
+      "at": [4.9106, 52.3901],
+      "halfW": 60,
+      "halfH": 110,
+      "pxPerM": 8
+     },
+     "rows": [
+      { "front": [721, 185, 664, 320], "serves": "e" },
+      { "front": [660, 330, 629, 405], "serves": "e" },
+      { "front": [620, 425, 566, 555], "serves": "e" },
+      { "front": [564, 560, 524, 655], "serves": "e" },
+      { "front": [495, 725, 465, 795], "serves": "e" },
+      { "front": [457, 815, 421, 900], "serves": "e" },
+      { "front": [400, 950, 379, 1000], "serves": "e" },
+      { "front": [365, 1035, 325, 1130], "serves": "e" },
+      { "front": [316, 1150, 268, 1265], "serves": "e" },
+      { "front": [262, 1280, 245, 1320], "serves": "e" },
+      { "front": [224, 1370, 170, 1500], "serves": "e" },
+      { "front": [117, 1625, 94, 1680], "serves": "e" },
+      { "front": [711, 265, 686, 325], "serves": "w" },
+      { "front": [681, 335, 642, 430], "serves": "w" },
+      { "front": [625, 470, 587, 560], "serves": "w" },
+      { "front": [585, 565, 543, 665], "serves": "w" },
+      { "front": [533, 690, 503, 760], "serves": "w" },
+      { "front": [499, 769, 478, 818], "serves": "w" },
+      { "front": [474, 829, 436, 920], "serves": "w" },
+      { "front": [422, 955, 394, 1020], "serves": "w" },
+      { "front": [382, 1050, 342, 1145], "serves": "w" },
+      { "front": [323, 1190, 306, 1230], "serves": "w" },
+      { "front": [281, 1290, 264, 1330], "serves": "w" },
+      { "front": [235, 1400, 212, 1455], "serves": "w" },
+      { "front": [202, 1480, 187, 1515], "serves": "w" },
+      { "front": [135, 1640, 105, 1710], "serves": "w" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spui",
+   "street": "Spui",
+   "name": "Boekenmarkt op het Spui",
+   "palette": "spui",
+   "hours": {
+    "Fr": [10, 18]
+   },
+   "evidence": "traced on the 2023 aerial, flown on a market Friday",
+   "photos": "2023 aerial",
+   "traces": [
+    {
+     "image": {
+      "layer": "2023_orthoHR",
+      "at": [4.8898, 52.36883],
+      "halfW": 32,
+      "halfH": 20,
+      "pxPerM": 26
+     },
+     "rows": [
+      { "front": [150, 605, 1025, 405], "serves": "s" },
+      { "front": [30, 785, 1160, 535], "serves": "n" },
+      { "front": [1265, 532, 1664, 455], "serves": "n" },
+      { "front": [1235, 385, 1500, 323], "serves": "s" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "haarlemmerplein",
+   "street": "Haarlemmerplein",
+   "name": "Markt Haarlemmerplein",
+   "palette": "haarlem",
+   "hours": {
+    "We": [9, 18]
+   },
+   "evidence": "traced on the 2026 aerial; the 2024 flight shows the same ring round the fountain",
+   "photos": "2026 aerial",
+   "traces": [
+    {
+     "image": {
+      "layer": "2026_orthoHR",
+      "at": [4.8838, 52.3846],
+      "halfW": 35,
+      "halfH": 32,
+      "pxPerM": 22
+     },
+     "rows": [
+      { "front": [480, 855, 755, 1075], "serves": "n" },
+      { "front": [752, 1095, 868, 1207], "serves": "n", "fill": "wagon" },
+      { "front": [1077, 891, 942, 1035], "serves": "w" },
+      { "front": [993, 1066, 868, 1208], "serves": "w" },
+      { "front": [775, 550, 925, 684], "serves": "s", "fill": "wagon" },
+      { "front": [965, 690, 1175, 875], "serves": "s" },
+      { "front": [660, 385, 535, 498], "serves": "e", "fill": "wagon" },
+      { "front": [464, 597, 388, 668], "serves": "e" },
+      { "front": [636, 427, 714, 495], "serves": "s" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "van-eesterenlaan",
+   "street": "C. van Eesterenlaan",
+   "name": "Markt Van Eesterenlaan",
+   "palette": "eesteren",
+   "hours": {
+    "We": [9, 18]
+   },
+   "evidence": "traced on the 2026 aerial",
+   "photos": "market-day panoramas of the lane: white canvas, a blue fish wagon, purple parasols",
+   "traces": [
+    {
+     "image": {
+      "layer": "2026_orthoHR",
+      "at": [4.93882, 52.37155],
+      "halfW": 22,
+      "halfH": 50,
+      "pxPerM": 16
+     },
+     "rows": [
+      { "front": [341, 495, 341, 945], "serves": "w" },
+      { "front": [330, 365, 330, 450], "serves": "w" },
+      { "front": [275, 557, 275, 693], "serves": "e" },
+      { "front": [284, 464, 284, 540], "serves": "e" },
+      { "front": [285, 712, 285, 905], "serves": "e", "fill": "wagon" },
+      { "front": [290, 962, 290, 1086], "serves": "e", "fill": "wagon" },
+      { "front": [493, 971, 612, 952], "serves": "s", "fill": "wagon" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kraaiennest",
+   "street": "Kraaiennest",
+   "name": "Markt Kraaiennest",
+   "palette": "kraai",
+   "hours": {
+    "Tu": [9, 17]
+   },
+   "evidence": "traced on the 2023 aerial",
+   "photos": "market-day panoramas: white canvas with blue tarps behind",
+   "traces": [
+    {
+     "image": {
+      "layer": "2023_orthoHR",
+      "at": [4.979, 52.317],
+      "halfW": 60,
+      "halfH": 75,
+      "pxPerM": 11
+     },
+     "rows": [
+      { "front": [215, 235, 280, 357], "serves": "w" },
+      { "front": [345, 465, 410, 585], "serves": "w" },
+      { "front": [450, 655, 560, 857], "serves": "w" },
+      { "front": [620, 957, 646, 1008], "serves": "w" },
+      { "front": [665, 1035, 715, 1135], "serves": "w", "fill": "wagon" },
+      { "front": [795, 1265, 865, 1432], "serves": "w" },
+      { "front": [232, 326, 275, 415], "serves": "e" },
+      { "front": [297, 440, 320, 490], "serves": "e" },
+      { "front": [368, 553, 417, 642], "serves": "e" },
+      { "front": [440, 690, 490, 790], "serves": "e", "fill": "wagon" },
+      { "front": [512, 820, 557, 912], "serves": "e" },
+      { "front": [637, 1055, 712, 1180], "serves": "e" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "noordermarkt",
+   "street": "Noordermarkt",
+   "name": "Noordermarkt",
+   "palette": "noorder",
+   "hours": {
+    "Mo": [9, 16],
+    "Sa": [9, 16]
+   },
+   "evidence": "traced on the 2022 aerial, which shows the market up on both squares",
+   "photos": "2019-05-13",
+   "traces": [
+    {
+     "image": {
+      "layer": "2022_orthoHR",
+      "at": [4.88675, 52.37945],
+      "halfW": 45,
+      "halfH": 62,
+      "pxPerM": 13
+     },
+     "rows": [
+      { "front": [708, 533, 632, 668], "serves": "e" },
+      { "front": [775, 490, 668, 665], "serves": "w" },
+      { "front": [883, 540, 780, 718], "serves": "e" },
+      { "front": [848, 628, 790, 733], "serves": "w" },
+      { "front": [806, 446, 901, 511], "serves": "n" },
+      { "front": [615, 695, 533, 838], "serves": "e" },
+      { "front": [650, 695, 547, 872], "serves": "w" },
+      { "front": [345, 909, 545, 873], "serves": "n" },
+      { "front": [262, 948, 288, 1055], "serves": "e" },
+      { "front": [297, 950, 330, 1062], "serves": "w" },
+      { "front": [292, 1100, 352, 1305], "serves": "e" },
+      { "front": [535, 1105, 452, 1245], "serves": "e" },
+      { "front": [545, 1190, 452, 1322], "serves": "w" },
+      { "front": [1012, 252, 957, 363], "serves": "e" },
+      { "front": [1080, 205, 988, 350], "serves": "w" },
+      { "front": [680, 190, 978, 123], "serves": "s" }
+     ]
+    }
+   ]
+  }
+ ]
+}
