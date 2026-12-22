@@ -217349,11 +217349,21 @@
     },
     "bagYear": 1597,
     "materialOverrides": {
-      "brick": "#664d44",
-      "red": "#7d4c3e",
-      "greyBrick": "#2e2c2a",
-      "stone": "#e8e5dc",
-      "concrete": "#8a8d8f"
+      "brick": "#8a766a",
+      "red": "#987262",
+      "greyBrick": "#4a4341",
+      "ochre": "#b3805f",
+      "stone": "#ece7da",
+      "concrete": "#a3a6a5",
+      "frame": "#f1ecdf",
+      "dark": "#3a3f42",
+      "bronze": "#3d4a45",
+      "slate": "#696668",
+      "sandstone": "#85837f",
+      "glass": "#8197a1",
+      "blue": "#566673",
+      "green": "#6f7f70",
+      "gold": "#d8b35c"
     },
     "attribution": "BAG (CC0) & 3DBAG (CC BY 4.0) & Gemeente Amsterdam panoramas (CC BY 4.0)",
     "buildingFootprint": {
