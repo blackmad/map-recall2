@@ -1129,7 +1129,9 @@ export class OwnWorldView implements WorldViewOracles {
         const g = feature?.geometry;
         const ring = g?.type === 'Polygon' ? g.coordinates[0] : g?.type === 'MultiPolygon' ? g.coordinates[0]?.[0] : null;
         if (Array.isArray(anchor)) return ground.modelBase(feature.properties.retailBayModel, anchor as [number, number], LANDMARK_BASE_HALF_M, ring?.length ? [ring.reduce((a: number, p: number[]) => a + p[0], 0) / ring.length, ring.reduce((a: number, p: number[]) => a + p[1], 0) / ring.length] : undefined);
-        return ring && ring.length >= 3 ? ground.footprintBase(ring) : null;
+        // A shop stands on the pavement at its own door (ownGround/shopBase.ts): its template row carries the point.
+        const shop = feature?.properties?.shopTemplate;
+        return ring && ring.length >= 3 ? ground.footprintBase(ring, Array.isArray(shop) && Number.isFinite(shop[1]) ? [shop[1], shop[2]] : null) : null;
       });
     }
     this.extras.hookGround(ground, this.stagedGroundHook);
