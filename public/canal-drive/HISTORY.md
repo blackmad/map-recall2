@@ -562,6 +562,26 @@ Main was last fully green at 528aa2992 (19 Dec). Each red was a real fault or a 
   - *Doelensluis:* since #509 the ground runs up to the bridge there; its own side closes the edge, and the check counts that as a face.
 - **`check:landmark-inventory` "shallow git clone" on every pull request:** in Actions, Playwright fetches a pull request's base commit with `--depth=1` for
   its report, which makes the full clone shallow for whatever runs after it. `captureGitInfo: { diff: false }` in `playwright.config.ts`.
+## Livelier light, compressed textures and scanned brick and clinker (2026-12-22, De Clercqstraat first)
+
+- **Why:** David on the De Clercqstraat comparison: "surprising how much we're missing the vibe, textures, colors". Look wanted: near Bike NYC's
+  richness, slightly simpler, brighter and more playful, never its darker mood.
+- **Light, default `bright` since David picked it (`?light=today|soft` for the others; `rendererShared/livelyLight.ts`, `contactAo.ts`):** the sky light leans toward the
+  sun, a tone curve warms and lifts, and a soft shade sits where walls, kerbs and ground meet. Constraint kept: a sunlit wall receives exactly what it
+  did. The shade is drawn between the main and the overlay pass, so labels and route keep their exact colours. It costs 17 MB at 2560 x 1600, and touch
+  devices go without it (`?contactAo=0|1` overrides). Node renders and `look=legacy` keep the old light.
+- **Textures, `?texCompress=0` turns it off (`look/blockCompress.ts`, `atlasCompress.ts`):** the facade cells are painted in the browser, so no
+  offline tool can compress them. A worker encodes them (BC7 colour, BC4 mask, 5.5 s in the background) after the plain ones are up, then swaps. The
+  facade atlas went from 104.6 to 31.4 MB decoded at De Clercqstraat (167.3 to 31.4 by the four-byte estimate the budget uses). Phones have no BC7
+  and keep the plain arrays. `glCounters` now counts block-compressed formats at their own size.
+- **Scanned brick, on (`?scans=0` turns it off; `look/scannedSurfaces.ts`):** one wall brick from Poly Haven (CC0), packed by
+  `scripts/look/build-scanned-surfaces.ts` into 155 KB. The scan gives tone, relief and warmth per brick; the palette keeps the hue and brightness.
+  The painted coursing is drawn at twice life size (14 cm a course), so the scan replaces it up close and cross-fades back to it where a course
+  falls under 2.5 to 5 pixels. David: "brick is way better".
+- **Scanned street clinker, on (407 KB; `?scans=brick` leaves it out):** the first version was "a little heavy" (David). A clean new pavement was scanned, with
+  wide dark joints and bricks all alike; Van Houweningenstraat in the 2024 city panorama has hardly a joint and no two bricks the same. The second
+  version lifts the joints to 94 % of the brick, halves the relief and gives each of the 286 bricks its own tone and warmth; David turned that one on.
+
 
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
