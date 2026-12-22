@@ -1,5 +1,23 @@
 # Canal Recall — what is built
 
+## Real canal-house gables: finished pieces, four rows (2026-12-22)
+
+The hand-made canal rows drew every bell, scrolled and garlanded gable with one straight-sided neck and triangular claws. The real tops are now
+finished pieces of geometry (`scripts/landmarks/canal-gables.ts`), each read off a street photo laid flat beside the model at one scale
+(`scripts/landmarks/front-pair.ts`):
+
+- `bellGable`: one brick face swinging in to a waist and out to the ears under a round head, a moulded stone band along it; feet that roll up, carry a
+  vase, or are carved (Korte Prinsengracht 99, Oudezijds Achterburgwal 135 and 143).
+- `scrollNeckGable`: a brick neck between carved wings that roll up at the house's edge, or with garlands down its sides; crown, shell, palmette
+  (Singel 188 and 192, Brouwersgracht 124 and 126). Both cut their windows right through the gable; `gableSeat` starts the roof behind it, or the
+  shell's own gable end fills the hole.
+- `HouseShell.hip` (Singel 200-208's roof had a gable end the building lacks), `PointedHead.sash` (a window frame that follows its arch, Singel 194-198)
+  and `PointedHead.oval` (real oval lights).
+- `Front.joinSplit`: a window cut by a wall piece's end used to get two jambs side by side in its middle; it now keeps one window's frame and bars.
+  Opt-in, so models that do not ask for it build as before.
+- Carved stone stops 6 cm short of the brick's back: sharing that plane flickered. The arched frame was first wound inward, which the picture tool
+  (two-sided) hid and the openings gate caught; a test pins it.
+
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
 30 random streets beside their panoramas (seed 771). Ground and shop faults went to their lanes; these three were fixed.
