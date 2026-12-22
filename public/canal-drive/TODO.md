@@ -714,7 +714,7 @@ All 191 open notes are triaged by screenshot (lane per note, what is visible, la
   landmarks, 4 institutional, 5 odd areas, 6 violin-case statue). Done 2026-12-17: Dijkman Muziek (new GLB), Condomerie
   front, Stubbe's Haring stall detail. Dr. Falafel done the same day (kiosk kit: clear glass, room, outline
   lettering, abstract mascot stand-in; the real mascot needs David's licence call; glass has no reflection). Left in group 1: Dijkman has no POI/info card yet; Constantijn's gaps (Art-Deco lettering, the patterned roller
-  shutter that is always down in photos, crude cartouches); Stubbe's graffiti and serif ridge lettering not drawn, and its
+  shutter that is always down in photos, crude cartouches); Stubbe's serif ridge lettering not drawn, and its
   orientation is uncertain between the 2023 and 2024 panoramas. Group 3 (2026-12-17): Soundgarden and the Food Center gate done. Soundgarden has no street
   sign in any photo, so the model draws none (the gold SOUNDGARDEN fascia was the template's invention; ask David if he
   wants lettering anyway); the gate's canopy depth and column grid are inferred. Left: Ten Katestraat 73-99 around the De Hallen

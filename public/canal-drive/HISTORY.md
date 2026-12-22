@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Paint on the herring stall, and what does not help flicker (2026-12-22)
+
+- **Stubbe's Haring needed detail (2203c245):** its bare back wall has the red word and tags of the 2025 photo, the seam at counter height and a darker
+  roof. An earlier pass left the paint out because it changes between photos; the stall is painted over in every one, so blank was the wrong pick.
+- **New in the kiosk kit:** decal shape `outline` (any closed line with holes), for painted walls on any stall.
+- **`?thinFade=pixel` does not help** (aabfa8b4, 7f9ec75c; `scripts/frame/crawl.ts`): 4.26 to 4.18 % and 2.23 to 2.25 % of the pixels beyond 40 m
+  flicker, so it stays off and is not worth timing.
+
 ## Eendrachtstraat 10-24: a whole block, not a gym (2026-12-22)
 
 - **"Does Happy Bodies really take up the entire street?" (f80c544f):** no, about 28 m of a 95 m building from 1993. It is a large recipe now

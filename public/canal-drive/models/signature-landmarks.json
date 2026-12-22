@@ -69094,9 +69094,12 @@
       "heightMetres": 3.45,
       "assetKind": "building",
       "materialOverrides": {
+        "pink": "#d05a5c",
+        "copper": "#6f7a80",
+        "dark": "#33363b",
         "stone": "#e8e6df",
         "bronze": "#6b5137",
-        "slate": "#8e9396",
+        "slate": "#6f7a80",
         "gold": "#2a2a2a",
         "blue": "#3c6fa8",
         "glass": "#3d4549"
@@ -69138,14 +69141,14 @@
         "depthMetres": 6.2828240394592285,
         "depthCoverage": 2.109746151598129
       },
-      "triangles": 1572,
-      "bytes": 29744,
+      "triangles": 1726,
+      "bytes": 33772,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "f7641ba65c951e28",
+        "sourceHash": "0f7af4d506517bbc",
         "buildVersion": 6,
-        "bytes": 3292,
-        "triangles": 30
+        "bytes": 4116,
+        "triangles": 34
       }
     },
     "kiosk-haringhandel-jonk": {
