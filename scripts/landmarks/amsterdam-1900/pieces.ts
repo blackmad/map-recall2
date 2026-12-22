@@ -188,12 +188,12 @@ export function balconyDoors(p: Pen, holes: Pt[][], k: Look, s: {t: number; w: n
 }
 
 /** Balcony doors between two side lights in one wide timber frame, a row of small panes over all three. Adds its hole. */
-export function tripleDoors(p: Pen, holes: Pt[][], k: Look, s: {t: number; w: number; foot: number; head: number}) {
+export function tripleDoors(p: Pen, holes: Pt[][], k: Look, s: {t: number; w: number; foot: number; head: number; /** no small panes over the doors */ plain?: boolean}) {
   const a = s.t - s.w / 2, z = s.t + s.w / 2, tr = s.head - 0.62, d = 0.52, ring = rect(a, z, s.foot, s.head), low = s.foot + 0.42;
   holes.push(ring);
   p.slab(ring, -D - 0.12, -D, k.frame, [rect(a + 0.08, s.t - d - 0.04, tr + 0.05, s.head - 0.08), rect(s.t - d + 0.04, s.t + d - 0.04, tr + 0.05, s.head - 0.08), rect(s.t + d + 0.04, z - 0.08, tr + 0.05, s.head - 0.08),
     rect(a + 0.08, s.t - d - 0.04, low, tr - 0.05), rect(s.t - d + 0.1, s.t - 0.06, low, tr - 0.05), rect(s.t + 0.06, s.t + d - 0.1, low, tr - 0.05), rect(s.t + d + 0.04, z - 0.08, low, tr - 0.05)], {rim: false});
-  for (let i = 1; i < 8; i++) p.box(a + s.w * i / 8 - 0.012, a + s.w * i / 8 + 0.012, tr + 0.05, s.head - 0.08, -D - 0.1, -D - 0.05, k.frame);
+  if (!s.plain) for (let i = 1; i < 8; i++) p.box(a + s.w * i / 8 - 0.012, a + s.w * i / 8 + 0.012, tr + 0.05, s.head - 0.08, -D - 0.1, -D - 0.05, k.frame);
   p.face(rect(a + 0.06, z - 0.06, low - 0.02, s.head - 0.06), [], -D - 0.115, k.glass);
   p.box(a - 0.05, z + 0.05, s.head, s.head + 0.22, 0, 0.04, k.arch);
 }
