@@ -13,7 +13,10 @@ playful. The crowns were three faceted balls on a pole.
   900), closed clumps for the shadows. Tree layer, view triangles / draws, before → after: Geldersekade 25k / 4 → 129k / 8, Weteringschans 43k / 7 →
   146k / 25, Valkenburgerstraat 84k / 4 → 286k / 15, Vondelpark 51k / 4 → 442k / 32, Sarphatipark 104k / 7 → 597k / 28. Shadow triangles
   +13 to 39 %, shadow draws 4-7 → 5-20.
-  Frame time on an M4 Pro, Geldersekade, trees shown minus hidden: about 0.3 ms against 0.1 (elms only, before the other kinds were added).
+  Graphics-chip time on an M4 Pro, trees shown minus hidden: Geldersekade about 0.3 ms against 0.1 (elms only, whole frame); Sarphatipark, all
+  kinds, about 1.3 ms (2048 x 1536), old crowns 0.1 to 0.2 (noisy). With phone settings (375 x 812, touch) about 0.7 ms. No real phone was timed.
+- **Phones** (`pointer: coarse`) take the near mesh within 12 m of a cell, not 60 (`treeNearM`, `?treeNear=`): Sarphatipark 546k → 360k tree
+  triangles at phone settings. The Mac's time hardly moves with the distance; most of the cost is the pixels the leaves fill, `clean` costs as much.
 - `?treeStyle=0` gives the old crowns, `clean` and `leafy` the two styles not picked.
 
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import { TREE_KINDS, TREE_STYLES, variantsOf, modelMesh, modelOf, modelScale, treeStyle } from './treeModels.ts';
+import { TREE_KINDS, TREE_STYLES, variantsOf, modelMesh, modelOf, modelScale, treeNearM, treeStyle } from './treeModels.ts';
 import { leafAtlas } from './leafAtlas.ts';
 import { BatchCull, GroupBatch } from '../rendererShared/treeCells.ts';
 
@@ -10,6 +10,13 @@ test('the style flag: off by default, unknown values off', () => {
   assert.equal(treeStyle('?treeStyle=lush', {}), 'lush');
   assert.equal(treeStyle('?treeStyle=0', {}), null);
   assert.equal(treeStyle('', { __canalRecallTreeStyle: 'leafy' }), 'leafy');
+});
+
+test('near distance: shorter on a touch device, and the address wins', () => {
+  const touch = { matchMedia: () => ({ matches: true }) };
+  assert.equal(treeNearM('', {}), 60);
+  assert.equal(treeNearM('', touch), 12);
+  assert.equal(treeNearM('?treeNear=30', touch), 30);
 });
 
 test('every kind: finite, one high, unit normals facing out of their triangle, inside the budget', () => {

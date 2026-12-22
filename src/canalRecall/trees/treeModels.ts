@@ -301,6 +301,13 @@ export function modelOf(species: string, archetype: string): TreeKind | null {
 
 /** Within this of the eye a tree is drawn from its `near` mesh, metres (the whole 48 m cell switches). */
 export const TREE_NEAR_M = 60;
+/** The same on a phone or tablet: only the cells round the rider. A third fewer tree triangles in Sarphatipark, and it looks the same there. */
+export const TREE_NEAR_TOUCH_M = 12;
+/** The near distance on this device; `?treeNear=<metres>` sets it. */
+export function treeNearM(search?: string, g: any = globalThis): number {
+  try { const v = new URLSearchParams(search ?? g.location?.search ?? '').get('treeNear'); if (v && Number(v) >= 0) return Number(v); } catch { /* no URLSearchParams */ }
+  try { return g.matchMedia?.('(pointer: coarse)')?.matches ? TREE_NEAR_TOUCH_M : TREE_NEAR_M; } catch { return TREE_NEAR_M; }
+}
 
 /** Instance scale [sideways, up] for a `kind` tree `h` high whose crown is `ratio` of its height wide (null: as modelled). */
 export function modelScale(kind: TreeKind, h: number, ratio: number | null): [number, number] {
