@@ -73,6 +73,10 @@ Free for Antigravity:
    - Footpaths are all drawn as light tiles; the city's paving register has 3,589 of asphalt (770,000 m2), 1,620 of gravel (373,000 m2) and 188 of bare earth
      (Slibveldenweg; biggest gravel ones 52.330867,4.90564 and 52.386933,4.965417). One paving at pavement level is a rule on purpose (`surfaceLayer`,
      "why isn't the grey continuous?"), so start with paths that lie alone in the green.
+   **P1, buildings that stand too deep:** 103 models still have over 30 % of their walls more than 30 cm under the street, and one height does not fit them (Het Veem, note 707193ab):
+   the model needs a sloping or stepped foot. `npm run check:model-bases` lists them.
+   **P2, the bank under a wide deck that runs along it** (Haarlemmer Houttuinen over the Korte Prinsengracht, 52.38243,4.88990): no quay wall is drawn there, `bankUnderDeck` cannot tell it
+   from a water polygon that stops at the bridge's face.
    **P1, parts of building models that hang in the air** (`npm run check:floating-parts`, 34 models): Micropia, Social History, Frascati, He Hua temple, Studio K first.
    **P0, after the decks: paving on banks, shards through the green, loose kerbs** (named places from random rides, 2026-12-22, causes not traced; fix by
    cause, city-wide, and use these in the blind sheets). Shards in a green slope: Spoorpad 52.32013,5.02859; Uitdammerdijk 52.38554,5.01833; Akersluis

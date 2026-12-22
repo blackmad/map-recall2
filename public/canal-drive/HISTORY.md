@@ -11,7 +11,7 @@
   along the axis is where the extract's water stops at a wide bridge's face (the Torensluis), so those stay open.
 - **A low bridge that climbed on to a high one** (notes 8dcca1ef, 76b10d46, 1ac67000, 9a94f2dd): the survey polygons of the cycle bridge over the Korte Prinsengracht took the
   level of the Haarlemmer Houttuinen from 15 m beside it, 3.3 m up in one triangle. `ownDeck.ts`: a deck that puts a jump in a polygon lying mostly off it, and whose
-  absence takes the jump away, is another bridge's. The slab and railing of a footprint without a measured deck follow the same rule. @@OWN@@
+  absence takes the jump away, is another bridge's. The slab and railing of a footprint without a measured deck follow the same rule. 21 pieces at 15 places (52.331633,5.022879; 52.401999,4.934793; 52.387494,4.838926).
 - **Buildings sunk in the street:** `stage-model-bases.ts` skipped 237 models without an outline of their own. It takes the building tiles' outline now, and 16 more models go up
   by 16 to 89 cm (the Bijenkorf, Huis Marseille, the Kattenkabinet, H'ART, the Hugo de Vries laboratory): 84 of 892 in all. 103 stay with over 30 % of their walls more than
   30 cm under the street because one height does not fit (Het Veem, note 707193ab: the street is 1 m higher on one side); those need a change to the model.
