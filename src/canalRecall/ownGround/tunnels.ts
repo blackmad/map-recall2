@@ -1437,8 +1437,11 @@ export function cutMeshes(c: Cut, owns: (x: number, y: number) => boolean): CutM
       quad(walls, [[am[0], am[1], ta], [bm[0], bm[1], tb], [b2[0], b2[1], tb], [a2[0], a2[1], ta]], [0, 0, 1], C.cap);
       quad(walls, [[a2[0], a2[1], ta], [b2[0], b2[1], tb], [b2[0], b2[1], rim[i + 1] - 0.4], [a2[0], a2[1], rim[i] - 0.4]], [-into[0], -into[1], 0], C.parapet);
       // The shade band: on the floor along the foot, over the carriageway's bands, as wide as a share of the depth.
-      const wa = Math.max(SHADE_MIN_M, Math.min(SHADE_MAX_M, SHADE_PER_M * (rim[i] - c.floor[i]))), wb = Math.max(SHADE_MIN_M, Math.min(SHADE_MAX_M, SHADE_PER_M * (rim[i + 1] - c.floor[i + 1])));
-      const ag = edge(i, sg, -wa), bg = edge(i + 1, sg, -wb), up = SHADE_LIFT_M + (c.foot?.side === sg ? FOOT_SIDE_M : 0), za = c.floor[i] + up, zb = c.floor[i + 1] + up;
+      // A passage with a foot side is lit: its pavement gets none (on pale paving the band read as a hole along the wall), the ride a narrow one.
+      if (c.foot?.side === sg) { walled++; continue; }
+      const most = c.foot ? SHADE_MIN_M : SHADE_MAX_M;
+      const wa = Math.max(SHADE_MIN_M, Math.min(most, SHADE_PER_M * (rim[i] - c.floor[i]))), wb = Math.max(SHADE_MIN_M, Math.min(most, SHADE_PER_M * (rim[i + 1] - c.floor[i + 1])));
+      const ag = edge(i, sg, -wa), bg = edge(i + 1, sg, -wb), up = SHADE_LIFT_M, za = c.floor[i] + up, zb = c.floor[i + 1] + up;
       quad(walls, [[ag[0], ag[1], za], [bg[0], bg[1], zb], [b[0], b[1], zb], [a[0], a[1], za]], [0, 0, 1], [C.shadeEdge, C.shadeEdge, C.shadeFoot, C.shadeFoot]);
       walled++;
     }
