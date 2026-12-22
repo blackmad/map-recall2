@@ -336,10 +336,10 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 
 ## Iconic things in the street and on the water: what is left (P2, 2026-12-22) — HISTORY "Harbour cranes and herring stalls"
 
-- David said no to street organs, herons and opening drawbridges, and maybe to canal cruise boats with their departure booths. One mooring comes first;
-  the other moorings and sailing boats wait until he has seen it.
-- Ideas not yet answered: full bike racks (3,951 mapped parkings, 107 racks drawn), pedal boats across from Leidseplein, rental sloops, barges on the IJ,
-  a cruise ship at the passenger terminal, planes to Schiphol, the I amsterdam letters at the Sloterplas, climbing frames, post boxes, book cases, clocks.
+- David said no to street organs, herons and opening drawbridges, and maybe to canal cruise boats. One mooring (Leidseplein) is built for him to judge;
+  the others (Damrak, Prins Hendrikkade, Rokin, Stadhouderskade) and sailing boats wait for his answer.
+- Bike racks: OpenStreetMap maps few in some quarters, so those stay bare; look for a city register. Parkings mapped as a point follow the street as a guess.
+- He did not pick pedal boats, barges, a cruise ship, planes, climbing frames, post boxes, book cases or clocks.
 - 22 mapped cranes were left out because no photo confirmed them.
 
 ## Low-poly landmark upgrade: what is left (2026-12-17, updated 2026-12-20)

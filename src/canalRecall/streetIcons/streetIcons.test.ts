@@ -2,8 +2,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as THREE from 'three';
+import { cityLetters } from './cityLetters';
+import { BOAT, CRUISE_MOORINGS, cruiseBoat, cruiseBooth, cruiseJetty } from './cruiseMooring';
 import { FISH_STALLS, signRect, stallModel } from './fishStalls';
 import { HARBOUR_CRANES, craneAt, craneModel } from './harbourCranes';
+import { SLOOP, SLOOP_SPOTS, sloopFleet } from './rentalSloops';
 import { IconSoup, yawOf, type IconArrays } from './soup';
 
 const size = (a: IconArrays) => {
@@ -58,6 +61,36 @@ test('stalls: street furniture in size and weight, the sign over the counter, id
   assert.equal(new Set(ids).size, ids.length);
 });
 
+test('a cruise mooring: the boat floats clear of the jetty, the jetty clear of the booth, letters read from outside', () => {
+  const boat = cruiseBoat(), b = size(boat.solid);
+  assert.ok(b.lo[2] < 0 && b.hi[2] < 2.4 && b.hi[1] <= BOAT.width / 2 + 0.2 && b.hi[0] - b.lo[0] < BOAT.length + 0.6);
+  assert.ok(boat.solid.triangles + boat.glass!.triangles < 3000, `${boat.solid.triangles}`);
+  for (const m of CRUISE_MOORINGS) {
+    const j = size(cruiseJetty(m).solid), t = size(cruiseBooth().solid);
+    assert.ok(j.hi[1] < b.lo[1] + 0.05, 'jetty and boat'); assert.ok(-m.booth[1] + t.hi[1] < -m.jetty.quay, 'booth on the quay');
+    assert.ok(cruiseJetty(m).solid.triangles < 5000);
+  }
+  const normal = (c: readonly (readonly number[])[]) => { const [p, q, r] = c.map(v => new THREE.Vector3(...v as [number, number, number])); return q.sub(p).cross(r.sub(p)); };
+  for (const l of boat.lettering) assert.ok(normal(l.corners).y * l.corners[0][1] > 0, 'hull side');
+  const [front, back, poster] = cruiseBooth().lettering; assert.ok(normal(front.corners).x < 0 && normal(back.corners).x > 0 && normal(poster.corners).x < 0);
+});
+
+test('rental sloops: no two lie in each other, all float, a fleet stays light', () => {
+  for (const s of SLOOP_SPOTS) {
+    const hulls = s.boats.map(([e, n, own]) => { const a = (own ?? s.bearing) * Math.PI / 180; return { e, n, u: [Math.sin(a), Math.cos(a)] }; });
+    hulls.forEach((a, i) => hulls.slice(i + 1).forEach((b, j) => {
+      const dx = b.e - a.e, dy = b.n - a.n, along = Math.abs(dx * a.u[0] + dy * a.u[1]), across = Math.abs(dx * a.u[1] - dy * a.u[0]);
+      const turned = Math.abs(a.u[0] * b.u[1] - a.u[1] * b.u[0]) > 0.5; assert.ok(turned || along > SLOOP.length * 0.92 || across > SLOOP.width * 0.8, `${s.id} ${i} ${i + 1 + j}: ${along.toFixed(1)} ${across.toFixed(1)}`);
+    }));
+    const m = sloopFleet(s), { lo, hi } = size(m); assert.ok(lo[2] < 0 && hi[2] < 1.2); assert.ok(m.triangles / s.boats.length < 200, `${m.triangles / s.boats.length}`);
+  }
+});
+
+test('the city letters: as wide as on the aerial, taller than a rider, light', () => {
+  const a = cityLetters(), { lo, hi } = size(a);
+  assert.ok(hi[0] - lo[0] > 20 && hi[0] - lo[0] < 27, `${hi[0] - lo[0]}`); assert.ok(lo[2] > -0.12 && hi[2] > 2.2 && hi[2] < 3); assert.ok(a.triangles < 2500, `${a.triangles}`);
+});
+
 test('the layer builds what is near one a frame, turns it to its bearing, stands it on known ground and drops it when far', async () => {
   const g = globalThis as any;
   g.window ??= g; g.window.CanalRecallThree = { THREE }; g.location ??= { href: 'http://localhost/canal-drive/', search: '' };
@@ -66,10 +99,10 @@ test('the layer builds what is near one a frame, turns it to its bearing, stands
   let rider: [number, number] = HARBOUR_CRANES[0].at;
   const layer: any = new StreetIconLayer({ triggerRepaint() {} }, mercator, { rider: () => rider });
   layer.load('/data/extracts/amsterdam');
-  assert.equal(layer.debug.icons, HARBOUR_CRANES.length + FISH_STALLS.length);
+  assert.equal(layer.debug.icons, HARBOUR_CRANES.length + FISH_STALLS.length + CRUISE_MOORINGS.length * 3 + SLOOP_SPOTS.length + 1);
   assert.equal(layer.hiddenPands().length, 3);
   assert.equal(layer.update(0), 1);
-  for (let i = 0; i < 30; i++) layer.update(i);
+  for (let i = 0; i < 40; i++) layer.update(i);
   const crane = layer.icons[0].built.group;
   assert.ok(crane.visible); assert.ok(Math.abs(crane.rotation.z - yawOf(HARBOUR_CRANES[0].bearing)) < 1e-9);
   let height: number | undefined = 3; layer.setGroundBase(() => height);

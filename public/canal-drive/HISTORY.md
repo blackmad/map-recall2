@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## Full bike racks, rental sloops, a cruise mooring and the I amsterdam letters (2026-12-22)
+
+David picked from the list of street objects: "bike racks, iamsterdam, renal sloops"; the one cruise mooring is a sample for him to judge.
+
+- **Racks (`streetIcons/parkedBikes.ts`, `engine/parkedBikeLayer.ts`):** OpenStreetMap's 3,949 bicycle parkings become 3,936 rows with 73,893 places
+  (`scripts/parked-bikes/build-parked-bikes.ts`); three places in four hold a bike. Racks indoors, roofed or below ground are left out. Every place is
+  tested on its own: 1,109 fell in a building, 2,797 within 2.8 m of a carriageway's middle or 1.9 m of a cycle path's, 535 over open water. The rack
+  on the Singel at Koningsplein is wholly over water and gets its deck. A parking mapped as a point runs along the nearest street (a guess).
+  Instanced: round bikes within 28 m (16 on touch), flat-strip bikes to 170 m (100), at most 900 (350) nearest first, rebuilt every 6 m. `?parkedBikes=0`.
+- **Sloops (`streetIcons/rentalSloops.ts`):** 115 hulls at 11 hirers, each read off the 2026 aerial. `?rentalSloops=0`.
+- **Cruise mooring (`streetIcons/cruiseMooring.ts`):** the Lovers boat, jetty and booth at Leidseplein, from the aerial and the 2025 panoramas. `?cruiseMoorings=0`.
+- **Letters (`streetIcons/cityLetters.ts`):** a red "I am", "ster" lying flat, a white "dam", with the exercise blocks round them. `?cityLetters=0`.
+
 ## Harbour cranes and herring stalls (2026-12-22)
 
 David on the wind turbines: "what other iconic non-building stuff can we find and model?", then "harbour cranes yes, herring stalls yes".
