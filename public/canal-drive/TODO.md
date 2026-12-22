@@ -748,7 +748,7 @@ closer camera and the arrival card in the overlay", "Delivery round v0", "Delive
 - **Closer camera, second step**: the rider reads ~30 px at closeness 1 on a 1440x900 window (was ~12 px), short of
   the doc's 40 px. More zoom crowds the corridor at junctions; judge on David's own ride before going further.
   `?chaseClose=0` gives the old framing.
-- **Remaining canvas cards into the overlay** (run card, pause, notices, question), one lane each, copying the
+- **Remaining canvas cards into the overlay** (run card, answer results; pause and notices are in, made of `css/ui.css`), one lane each, copying the
   arrival card. `?arrivalCard=canvas` keeps the old arrival card until the canvas path is deleted.
 - **Sign wall gaps**: `sign-wall-streets.json` places a street by its way centres in the knowledge-map outline (90
   shapes; Centrum, Noord, Nieuw-West and others are whole stadsdelen there), so a few buurten list hundreds of gaps.
