@@ -249,12 +249,16 @@ export class SharedFrame {
     this.camera.matrixWorldAutoUpdate = false;
     this.rig = createLightRig(THREE, { ...options.light, shadows: options.shadows ?? true, shadowMapSize: options.shadowMapSize ?? options.light?.shadowMapSize });
     for (const object of this.rig.objects) this.scene.add(object);
-    // `?light=soft|bright` (livelyLight.ts): the tone curve and the contact darkening; the rig above already took its light.
+    // `?light=` (livelyLight.ts, default bright): the tone curve and the contact darkening; the rig above already took its light.
     const look = lightLookFrom();
     if (look !== 'today' && this.host) {
       this.lively = LIVELY_LIGHTS[look];
       installLivelyTone(THREE, this.lively);
-      this.contactAo = new ContactAo();
+      // A touch device keeps the light and the tone but not the contact shade: a full-screen pass and a depth copy every
+      // frame, never timed on a phone. `?contactAo=1` tries it there, `=0` drops it anywhere.
+      const asked = /[?&]contactAo=([01])/.exec(typeof location === 'undefined' ? '' : location.search)?.[1];
+      const touch = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;
+      if (asked ? asked === '1' : !touch) this.contactAo = new ContactAo();
     }
     this.worldFromMercatorM = new THREE.Matrix4();
     this.tmp = new THREE.Matrix4();

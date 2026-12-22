@@ -2,11 +2,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import sharp from 'sharp';
-import { SCAN_TONE_ONE, SCANNED_SURFACES, scansOn, unpackScan } from './scannedSurfaces.js';
+import { SCAN_TONE_ONE, SCANNED_SURFACES, scanOn, unpackScan } from './scannedSurfaces.js';
 import { windowTableData, lookWindowLayers, WINDOW_TABLE_WIDTH } from './windowTable.js';
 
-test('the flag is off unless asked for', () => {
-  assert.equal(scansOn(''), false); assert.equal(scansOn('?scans=1'), true); assert.equal(scansOn('?scans=0'), false);
+test('the brick is on, the clinker waits; the flag takes either', () => {
+  const on = (q: string) => (['brick', 'klinker'] as const).filter(id => scanOn(id, q)).join('+');
+  assert.deepEqual(['', '?scans=1', '?scans=0', '?scans=klinker', '?scans=brick'].map(on), ['brick', 'brick+klinker', '', 'klinker', 'brick']);
 });
 
 test('four stacked tiles become the channels of one, bottom row first', () => {

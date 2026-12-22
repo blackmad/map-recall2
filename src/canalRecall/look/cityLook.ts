@@ -51,7 +51,7 @@ import { chunkReturnsOn } from './chunkReturns.ts';
 import { HIGH_ANISOTROPY, pageTextureParams } from './texturePolicy.ts';
 import { crispLettersOn } from './crispLetters.ts';
 import { FACADE_TIER_GLSL, FACADE_TIER_OFF, ROOF_LAYERS_OFF, ROOF_TIER_GLSL, cellTapsUniform, facadeTierAnisoUniform, roofTierUniform } from '../roofTier.ts';
-import { SCAN_RELIEF, SCAN_WALL_DECLS, scanTexture, scansOn } from './scannedSurfaces.ts';
+import { SCAN_RELIEF, SCAN_WALL_DECLS, scanTexture, scanOn } from './scannedSurfaces.ts';
 import { BAKED_SHADE_GLSL } from '../rendererShared/lightRig.ts';
 import { sceneLookFrom, sceneSlotHex, type SceneLook } from './sunny.ts';
 import { ruledSlotSource } from './wallRule.ts';
@@ -478,8 +478,8 @@ export function variantDefines(v: CityVariant): Record<string, string> {
     // Lit (the shared frame's look): box UVs and the highlight/dim state are per-material uniforms (cityVariantUniforms),
     // so the uv/box and plain/highlight/dim variants of a kind share one program (#129 P4 registry).
     d.CITY_VARIANT_UNIFORMS = '';
-    // `?scans=1` (scannedSurfaces.ts): brick with relief on lit walls; a chunk needs the window table to know its brick.
-    if (scansOn() && !recordsOn(v) && (v.kind === 'slot' || v.windows)) d.CITY_SCAN = '';
+    // `?scans=` (scannedSurfaces.ts): brick with relief on lit walls; a chunk needs the window table to know its brick.
+    if (scanOn('brick') && !recordsOn(v) && (v.kind === 'slot' || v.windows)) d.CITY_SCAN = '';
     return { ...d, ...highlightDefines() };
   }
   if (v.kind === 'slot' && v.uv === 'box') d.CITY_BOX_UV = '';
@@ -977,7 +977,7 @@ export type CityLookUniforms = {
 let brickScanShared: any;
 /** The page's one scanned brick, or null with the flag off (nothing is fetched). */
 function brickScanTexture(THREE: any): any {
-  if (!scansOn() || typeof Image === 'undefined') return null;
+  if (!scanOn('brick') || typeof Image === 'undefined') return null;
   return brickScanShared ??= scanTexture(THREE, 'brick', HIGH_ANISOTROPY, () => {});
 }
 

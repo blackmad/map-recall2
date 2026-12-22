@@ -42,11 +42,19 @@ export const LIVELY_LIGHTS: Readonly<Record<Exclude<LightLook, 'today'>, LivelyL
   bright: { skyWhite: 0.55, sunColour: '#ffe2bf', groundColour: '#dcc7a2', shadeRatio: 0.48, skyLean: 0.3, exposure: 1.35, contrast: 1.05, pivot: 0.25, saturation: 1.08, shoulder: 0.78, contact: 2.6, contactM: 2.2 },
 };
 
-/** `?light=` or `window.__canalRecallLight`; anything else is today's light. */
+/** David's pick, 2026-12-22 ("Bright" on the three De Clercqstraat views). */
+export const LIGHT_DEFAULT: LightLook = 'bright';
+
+/**
+ * `?light=today|soft|bright` or `window.__canalRecallLight`, else LIGHT_DEFAULT. A Node render (no page) stays on
+ * today's rig unless asked: its rasteriser has no tone curve, and the rig without the curve would only draw darker. So
+ * do the two older looks a page can still ask for (`?look=legacy`, `?lightHier=1`): they are comparisons with the past.
+ */
 export function lightLookFrom(search?: string): LightLook {
   const g = globalThis as { __canalRecallLight?: string; location?: { search?: string } };
-  const v = /[?&]light=([\w-]+)/.exec(search ?? g.location?.search ?? '')?.[1] ?? g.__canalRecallLight;
-  return (LIGHT_LOOKS as readonly string[]).includes(v ?? '') ? v as LightLook : 'today';
+  const q = search ?? g.location?.search ?? '', v = /[?&]light=([\w-]+)/.exec(q)?.[1] ?? g.__canalRecallLight;
+  if ((LIGHT_LOOKS as readonly string[]).includes(v ?? '')) return v as LightLook;
+  return g.location && !/[?&](look=legacy|lightHier=1)\b/.test(q) ? LIGHT_DEFAULT : 'today';
 }
 
 const hexRgb = (hex: string) => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));

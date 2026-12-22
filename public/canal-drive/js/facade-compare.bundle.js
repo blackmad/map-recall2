@@ -5120,15 +5120,15 @@
   }
   function earcut(pts) {
     const idx = pts.map((_, i) => i), tris = [];
-    const cross4 = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
-    const inside = (p, a, b, c) => cross4(a, b, p) > 1e-9 && cross4(b, c, p) > 1e-9 && cross4(c, a, p) > 1e-9;
+    const cross5 = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+    const inside = (p, a, b, c) => cross5(a, b, p) > 1e-9 && cross5(b, c, p) > 1e-9 && cross5(c, a, p) > 1e-9;
     let guard = pts.length * pts.length + 10;
     while (idx.length > 3 && guard-- > 0) {
       let clipped = false;
       for (let k = 0; k < idx.length; k++) {
         const i0 = idx[(k + idx.length - 1) % idx.length], i1 = idx[k], i2 = idx[(k + 1) % idx.length];
         const a = pts[i0], b = pts[i1], c = pts[i2];
-        const turn = cross4(a, b, c);
+        const turn = cross5(a, b, c);
         if (turn <= 1e-9) {
           if (Math.abs(turn) <= 1e-9) {
             idx.splice(k, 1);
@@ -9507,6 +9507,75 @@
   var paneGlassOn = flagDefaultOn("__canalRecallPaneGlass", /[?&]paneGlass=0\b/, "PANE_GLASS");
   var roomFadeOn = flagDefaultOn("__canalRecallRoomFade", /[?&]roomFade=0\b/, "ROOM_FADE");
 
+  // src/canalRecall/shopProps/kit.ts
+  var sub5 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  var cross4 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  var dot4 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  var unit = (v) => {
+    const l = Math.hypot(v[0], v[1], v[2]) || 1;
+    return [v[0] / l, v[1] / l, v[2] / l];
+  };
+  function hash013(s) {
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0) / 4294967296;
+  }
+  function shade2(hex3, k) {
+    const n = parseInt(hex3.slice(1), 16);
+    return "#" + [n >> 16 & 255, n >> 8 & 255, n & 255].map((v) => Math.max(0, Math.min(255, Math.round(k > 1 ? v + (255 - v) * (k - 1) : v * k)))).map((v) => v.toString(16).padStart(2, "0")).join("");
+  }
+  var Mesh = class {
+    tris = [];
+    tri(a, b, c, hex3, n, lit) {
+      const fn = unit(cross4(sub5(b, a), sub5(c, a)));
+      const nn = n ? unit(n) : fn;
+      const t = dot4(fn, nn) < 0 ? { p: [a, c, b], n: nn, hex: hex3 } : { p: [a, b, c], n: nn, hex: hex3 };
+      if (lit) t.lit = true;
+      this.tris.push(t);
+    }
+    quad(a, b, c, d, hex3, n, lit) {
+      this.tri(a, b, c, hex3, n, lit);
+      this.tri(a, c, d, hex3, n, lit);
+    }
+    /** A box's faces: front (+y), top, the two ends (+-x); `back` and `bottom` only when asked. 8 tris by default. */
+    box(x0, x1, y0, y1, z0, z1, hex3, o = {}) {
+      const { ends = true, top = true, back = false } = o;
+      this.quad([x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1], hex3, [0, 1, 0]);
+      if (top) this.quad([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], shade2(hex3, 1.08), [0, 0, 1]);
+      if (ends) {
+        this.quad([x0, y0, z0], [x0, y1, z0], [x0, y1, z1], [x0, y0, z1], shade2(hex3, 0.86), [-1, 0, 0]);
+        this.quad([x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1], shade2(hex3, 0.86), [1, 0, 0]);
+      }
+      if (back) this.quad([x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], hex3, [0, -1, 0]);
+    }
+    /** A flat strip of width `w` from `a` to `b` lying in the plane whose normal is `n` (a tube seen from its side). */
+    strip(a, b, w, hex3, n) {
+      const side = unit(cross4(n, sub5(b, a))), h = w / 2;
+      const off = (p, s) => [p[0] + side[0] * h * s, p[1] + side[1] * h * s, p[2] + side[2] * h * s];
+      this.quad(off(a, -1), off(b, -1), off(b, 1), off(a, 1), hex3, n);
+    }
+    /** A ring (tyre) of `sides` strips round (cx, cz) in the x-z plane at y, facing +y: 2 x sides tris. */
+    ring(cx2, cz, y, r, w, sides, hex3) {
+      for (let k = 0; k < sides; k++) {
+        const a0 = k / sides * Math.PI * 2, a1 = (k + 1) / sides * Math.PI * 2;
+        const P2 = (a, rr) => [cx2 + rr * Math.cos(a), y, cz + rr * Math.sin(a)];
+        this.quad(P2(a0, r - w / 2), P2(a1, r - w / 2), P2(a1, r + w / 2), P2(a0, r + w / 2), hex3, [0, 1, 0]);
+      }
+    }
+    /** A four-sided bump (a low pyramid) over the rectangle at height z, apex `h` up: 4 tris, each face its own light. */
+    bump(x0, x1, y0, y1, z, h, hex3, hex22 = hex3) {
+      const c = [(x0 + x1) / 2, (y0 + y1) / 2, z + h];
+      const A = [x0, y0, z], B = [x1, y0, z], C = [x1, y1, z], D2 = [x0, y1, z];
+      this.tri(A, B, c, shade2(hex3, 0.82), [0, -1, 1]);
+      this.tri(B, C, c, hex22, [1, 0, 1]);
+      this.tri(C, D2, c, hex3, [0, 1, 1]);
+      this.tri(D2, A, c, shade2(hex22, 0.9), [-1, 0, 1]);
+    }
+  };
+
   // src/canalRecall/retailR3.ts
   function flag2(param2, envName, global) {
     const re = new RegExp(`[?&]${param2}=([01])\\b`);
@@ -9951,7 +10020,7 @@
     vgrad(p, 0, 0, W, 40, [[0, "rgba(0,0,0,0.35)"], [1, "rgba(0,0,0,0)"]]);
     if (o) {
       rect2(p, 0, DADO_Y, W, H - 26 - DADO_Y, o.dado);
-      rect2(p, 0, DADO_Y - 3, W, 3, shade2(o.dado, 0.8));
+      rect2(p, 0, DADO_Y - 3, W, 3, shade3(o.dado, 0.8));
     }
     rect2(p, 0, H - 26, W, 26, floor);
     vgrad(p, 0, H - 26, W, 26, [[0, "rgba(0,0,0,0.25)"], [1, "rgba(0,0,0,0)"]]);
@@ -10025,7 +10094,7 @@
   }
   var PRODUCT = ["#d8452f", "#f2b92e", "#3f8f4a", "#2f6fb0", "#e8e2d2", "#c0392b", "#7cb342", "#ee7f2c", "#6a3d8f", "#f4f1ea"];
   var PASTEL = ["#f4c6d6", "#bcd8f0", "#f6f0e4", "#d6eccf", "#f2b5c4", "#ffffff", "#c9b8e8", "#4a8fd6", "#e8457a"];
-  function shade2(hex3, k) {
+  function shade3(hex3, k) {
     const n = parseInt(hex3.slice(1), 16);
     return "#" + [n >> 16 & 255, n >> 8 & 255, n & 255].map((v) => Math.max(0, Math.min(255, Math.round(k > 1 ? v + (255 - v) * (k - 1) : v * k)))).map((v) => v.toString(16).padStart(2, "0")).join("");
   }
@@ -15645,9 +15714,9 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     for (let i = 0; i + 1 < cuts.length; i++) {
       const za = cuts[i], zb = cuts[i + 1];
       if (zb - za < 0.02) continue;
-      const cross4 = holes.filter((h) => h[2] < zb - 1e-6 && h[3] > za + 1e-6 && h[1] > x0 && h[0] < x1).sort((a, b) => a[0] - b[0]), xs = [];
+      const cross5 = holes.filter((h) => h[2] < zb - 1e-6 && h[3] > za + 1e-6 && h[1] > x0 && h[0] < x1).sort((a, b) => a[0] - b[0]), xs = [];
       let x = x0;
-      for (const h of cross4) {
+      for (const h of cross5) {
         if (h[0] - x > 0.05) xs.push([x, h[0]]);
         x = Math.max(x, h[1]);
       }
@@ -21438,6 +21507,7 @@ ${HIGHLIGHT_GLSL}`
       const [a, b, c] = [f7.points[0], f7.points[i - 1], f7.points[i]].map(([x, z]) => toWorld(x, z, f7.out + d));
       tris.push({ p: [a, b, c], hex: f7.hex, hint: [0, 0, 1] });
     }
+    for (const t of front2.tris ?? []) tris.push({ p: t.p.map(([x, z, o]) => toWorld(x, z, o + d)), hex: t.hex, hint: t.n });
     for (const grid of front2.windows) for (const cx2 of grid.xs) for (const [z0, z1] of grid.rows) {
       const x0 = cx2 - grid.w / 2, x1 = cx2 + grid.w / 2;
       box2({ x0: x0 - 0.12, x1: x1 + 0.12, z0: z0 - 0.12, z1: z1 + 0.12, out0: d, out1: d + 0.04, hex: grid.frameHex ?? "#d8d0c0" });
@@ -21458,6 +21528,55 @@ ${HIGHLIGHT_GLSL}`
   function along(start, end, lengthM, t) {
     const k = t / lengthM;
     return [start[0] + (end[0] - start[0]) * k, start[1] + (end[1] - start[1]) * k];
+  }
+
+  // src/canalRecall/storefrontPlanter.ts
+  function storefrontPlantersOn() {
+    const g3 = globalThis;
+    if (typeof g3.__canalRecallStorefrontPlanters === "boolean") return g3.__canalRecallStorefrontPlanters;
+    return !/[?&]storefrontPlanters=0\b/.test(g3.location?.search ?? "") && g3.process?.env?.STOREFRONT_PLANTERS !== "0";
+  }
+  var POTS = ["#6e6d69", "#3c3d3f", "#8a8b87"];
+  var LEAVES = ["#5f7349", "#6d8150", "#4e6a3c"];
+  function storefrontPlanter(key) {
+    const m = new Mesh();
+    const pot = POTS[Math.floor(hash013(`${key}:pot`) * POTS.length)];
+    const leaf = LEAVES[Math.floor(hash013(`${key}:leaf`) * LEAVES.length)];
+    const tall = 0.9 + 0.2 * hash013(`${key}:h`), lean = (hash013(`${key}:lean`) - 0.5) * 0.12;
+    const b = 0.26, t = 0.29, H2 = 0.56;
+    m.quad([-b, b, 0], [b, b, 0], [t, t, H2], [-t, t, H2], pot, [0, 1, -0.05]);
+    m.quad([-b, -b, 0], [-b, b, 0], [-t, t, H2], [-t, -t, H2], shade2(pot, 0.82), [-1, 0, -0.05]);
+    m.quad([b, b, 0], [b, -b, 0], [t, -t, H2], [t, t, H2], shade2(pot, 0.82), [1, 0, -0.05]);
+    m.box(-t - 0.015, t + 0.015, -t - 0.015, t + 0.015, H2, H2 + 0.035, shade2(pot, 1.12));
+    m.quad([-t + 0.03, -t + 0.03, H2 + 0.03], [t - 0.03, -t + 0.03, H2 + 0.03], [t - 0.03, t - 0.03, H2 + 0.03], [-t + 0.03, t - 0.03, H2 + 0.03], "#3a2f25", [0, 0, 1]);
+    const z0 = H2 + 0.03, zc = z0 + 0.6 * tall, top = [lean, 0.02, zc];
+    m.strip([0, 0, z0], top, 0.06, "#5b5245", [0, 1, 0]);
+    m.strip([0, 0, z0], top, 0.06, "#4a4238", [1, 0, 0]);
+    const tones = [shade2(leaf, 0.72), shade2(leaf, 0.88), leaf, shade2(leaf, 1.12), shade2(leaf, 1.24)];
+    const side = hash013(`${key}:side`) < 0.5 ? 1 : -1;
+    const clumps = [
+      [lean * 1.4, zc + 0.3 * tall, 0.42, 0.56 * tall],
+      [lean + side * 0.3, zc + 0.1 * tall, 0.28, 0.38 * tall],
+      [lean - side * 0.2, zc + 0.62 * tall, 0.26, 0.36 * tall]
+    ];
+    const N2 = 6;
+    clumps.forEach(([cx2, cz, r, h], c) => {
+      const rot = hash013(`${key}:rot${c}`) * Math.PI, cy = 0.05;
+      const ring = (k, j) => {
+        const a = rot + k * 2 * Math.PI / N2, wob = 1 + 0.25 * (hash013(`${key}:w${c}:${k}:${j}`) - 0.5);
+        const rr = r * (j === 0 ? 0.95 : 0.8) * wob;
+        return [cx2 + rr * Math.cos(a), cy + rr * 0.8 * Math.sin(a), cz + (j === 0 ? -0.1 : 0.16) * h * 2 + 0.04 * (hash013(`${key}:z${c}:${k}:${j}`) - 0.5)];
+      };
+      const bottom = [cx2, cy, cz - 0.5 * h], apex = [cx2 + 0.02, cy, cz + 0.55 * h];
+      for (let k = 0; k < N2; k++) {
+        const mid = rot + (k + 0.5) * 2 * Math.PI / N2, nx = Math.cos(mid), ny = Math.sin(mid);
+        const t0 = Math.floor(hash013(`${key}:t${c}:${k}`) * 2) + (c === 0 ? 0 : 1);
+        m.tri(bottom, ring(k + 1, 0), ring(k, 0), tones[t0], [nx * 0.5, ny * 0.5, -1]);
+        m.quad(ring(k, 0), ring(k + 1, 0), ring(k + 1, 1), ring(k, 1), tones[t0 + 1], [nx, ny, 0]);
+        m.tri(ring(k, 1), ring(k + 1, 1), apex, tones[Math.min(4, t0 + 2)], [nx * 0.5, ny * 0.5, 1]);
+      }
+    });
+    return m.tris;
   }
 
   // src/canalRecall/pixelFont.ts
@@ -21802,10 +21921,14 @@ ${HIGHLIGHT_GLSL}`
       boxes.push({ x0: x - 0.03, x1: x + 0.03, z0: 0, z1: 0.72, out0: 1.55, out1: 1.61, hex: INK }, { x0: x - 0.3, x1: x + 0.3, z0: 0.72, z1: 0.76, out0: 1.28, out1: 1.88, hex: aHex });
       for (const dx of [-0.5, 0.5]) boxes.push({ x0: x + dx - 0.16, x1: x + dx + 0.16, z0: 0.4, z1: 0.45, out0: 1.42, out1: 1.74, hex: CHAIR }, { x0: x + dx - 0.14, x1: x + dx - 0.1, z0: 0, z1: 0.4, out0: 1.5, out1: 1.66, hex: CHAIR }, { x0: x + dx + 0.1, x1: x + dx + 0.14, z0: 0, z1: 0.4, out0: 1.5, out1: 1.66, hex: CHAIR }, { x0: x + dx - 0.16, x1: x + dx + 0.16, z0: 0.45, z1: 0.8, out0: 1.7, out1: 1.74, hex: CHAIR });
     }
-    if (spec.plants) for (let x = x0 + 0.3; x < x1 - 0.6; x += 2.2) boxes.push({ x0: x, x1: x + 0.5, z0: 0, z1: 0.5, out0: 0.25, out1: 0.75, hex: "#4a3b30" }, { x0: x - 0.05, x1: x + 0.55, z0: 0.5, z1: 1.05, out0: 0.2, out1: 0.8, hex: "#3f7a3a" });
+    const planters = [];
+    if (spec.plants && storefrontPlantersOn()) for (let x = x0 + 0.3, i = 0; x < x1 - 0.6; x += 2.2, i++) {
+      for (const t of storefrontPlanter(`${_slug}:${i}`)) planters.push({ p: t.p.map(([px, py, pz]) => [x + 0.25 + px, pz, 0.5 + py]), n: [t.n[0], t.n[2], t.n[1]], hex: t.hex });
+    }
+    else if (spec.plants) for (let x = x0 + 0.3; x < x1 - 0.6; x += 2.2) boxes.push({ x0: x, x1: x + 0.5, z0: 0, z1: 0.5, out0: 0.25, out1: 0.75, hex: "#4a3b30" }, { x0: x - 0.05, x1: x + 0.55, z0: 0.5, z1: 1.05, out0: 0.2, out1: 0.8, hex: "#3f7a3a" });
     if (roomGlass.length) boxes.splice(0, 1, ...boxMinusHoles(x0, x1, 0, h, roomGlass).map(([a, b, c, d]) => ({ ...boxes[0], x0: a, x1: b, z0: c, z1: d })));
     const kept = boxes.filter((b) => b.z1 - b.z0 > 0.02 && b.x1 - b.x0 > 0.02);
-    const base = { name: spec.name, roofline: "unmeasured", ids: [wall.pand], start: wall.start, end: wall.end, depthM: 0.05 + (wall.outM ?? 0), extrusions, faces };
+    const base = { name: spec.name, roofline: "unmeasured", ids: [wall.pand], start: wall.start, end: wall.end, depthM: 0.05 + (wall.outM ?? 0), extrusions, faces, ...planters.length ? { tris: planters } : {} };
     if (spec.facade) {
       const f7 = spec.facade, outline = f7.outline.map(([x, z]) => [Math.min(L, Math.max(0, x + sh)), z]);
       const ribs = [];

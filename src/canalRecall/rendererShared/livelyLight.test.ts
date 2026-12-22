@@ -7,11 +7,18 @@ import { SUNNY_LIGHT_RIG, activeLightRig, createLightRig } from './lightRig.ts';
 const wall = (bearing: number) => [Math.sin(bearing * Math.PI / 180), Math.cos(bearing * Math.PI / 180), 0];
 const looks = Object.entries(LIVELY_LIGHTS);
 
-test('today is the default: the same rig object, and unknown values are today', () => {
-  assert.equal(lightLookFrom(''), 'today');
-  assert.equal(lightLookFrom('?light=disco'), 'today');
-  assert.equal(activeLightRig(''), activeLightRig('?light=today'));
+test('bright is the default on a page; a Node render and the older looks keep the old rig', () => {
+  assert.equal(lightLookFrom(''), 'today', 'no page: no tone curve either');
   assert.deepEqual(activeLightRig(''), SUNNY_LIGHT_RIG);
+  const g = globalThis as { location?: unknown }, had = g.location;
+  try {
+    g.location = { search: '' };
+    assert.equal(lightLookFrom(), 'bright');
+    assert.deepEqual(activeLightRig(), withLivelyLight(SUNNY_LIGHT_RIG, LIVELY_LIGHTS.bright));
+    assert.equal(lightLookFrom('?light=disco'), 'bright');
+    for (const q of ['?light=today', '?look=legacy', '?a=1&lightHier=1']) assert.equal(lightLookFrom(q), 'today', q);
+    assert.equal(lightLookFrom('?look=legacy&light=soft'), 'soft');
+  } finally { if (had === undefined) delete g.location; else g.location = had; }
   const { sky } = createLightRig(THREE);
   assert.deepEqual([sky.position.x, sky.position.y, sky.position.z], [0, 0, 1]);
 });

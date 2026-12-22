@@ -21,7 +21,7 @@ import {treeRebuildGap} from '../../../src/canalRecall/engine/arrivalPace.ts';
 import {isAerialView} from '../../../src/canalRecall/rendererShared/aerialView.ts';
 import {treeKept} from '../../../src/canalRecall/engine/frameBudget.ts';
 import {TreeInstanceCache,groupOf,treesIncrementalFlag} from '../../../src/canalRecall/rendererShared/treeInstances.ts';
-import {TreeCellSet,BatchCull,compileCellSource,growBox,PLACE_PAD_M,DROP_PAD_M,FRUSTUM_PLACE_M,FRUSTUM_DROP_M,treesTilesFlag,treesAerialCellsFlag,PLACE_TREES_PER_SYNC,TREE_PLACE_MS} from '../../../src/canalRecall/rendererShared/treeCells.ts';
+import {TreeCellSet,BatchCull,compileCellSource,growBox,PLACE_PAD_M,DROP_PAD_M,FRUSTUM_PLACE_M,FRUSTUM_DROP_M,treesTilesFlag,treesAerialCellsFlag,PLACE_TREES_PER_SYNC,TREE_PLACE_MS,treeIdleBudgetMs} from '../../../src/canalRecall/rendererShared/treeCells.ts';
 import {loadSliceOn} from '../../../src/canalRecall/engine/loadSlice.ts';
 import {TREE_FADE_MS,treeFadeFlag,fadeClock,diffGroup,leavingArrays,patchTreeFadeMaterial,fadeGeometry,releaseFadeGeometry} from '../../../src/canalRecall/rendererShared/treeFade.ts';
 // Trees on the water in the data are dropped at tile load (trees/wetTrees.ts, lane point-frame-20261201); `?wetTrees=1` keeps them.
@@ -587,13 +587,17 @@ export class InventoryTrees {
     const run=deadline=>{this.cellIdleHandle=0;this.cellIdle(deadline);};
     this.cellIdleHandle=typeof requestIdleCallback==='function'?requestIdleCallback(run,{timeout:250}):setTimeout(()=>run(null),16);
   }
+  // Trees the view wants are still loading, compiling or being placed (tests wait for this before a picture).
+  busy() {return !!(this.enabled&&this.ready&&!this.suspended&&(this.pending.size||this.queue?.length||this.cellJob||this.cellQueue.length||this.handoff||this.rebuilds.pending||(this.cellsActive&&this.cellSig!==this.cellSourcesVersion)));}
   // One idle slice of cell work, about a millisecond: dropped tiles evicted, then the nearest queued compile stepped,
   // then the ground re-lift, then dissolved cells swept. Reschedules itself while work remains.
   cellIdle(deadline) {
     if(!this.tilesOn||!this.enabled||!this.ready)return;
     const set=this.cellsActive?this.cellSet:null;
-    // About a millisecond; three while nothing is placed yet (a first landing: no drawn trees to protect).
-    const t0=performance.now(),cap=set&&set.instances>0?.8:3,budget=Math.min(cap,Math.max(.3,(deadline?.timeRemaining?.()??cap)-.5)),left=()=>performance.now()-t0<budget;
+    // About a millisecond; three while nothing is placed yet (a first landing: no drawn trees to protect); more on a
+    // machine with no idle time at all, or the street stays bare for minutes (treeIdleBudgetMs).
+    const t0=performance.now(),budget=treeIdleBudgetMs(deadline,!!set&&set.instances>0,t0-(this.cellIdleAt??t0)),left=()=>performance.now()-t0<budget;
+    this.cellIdleAt=t0;
     this.debugCells.idleSlices++;
     hitchBegin();let changed=false;
     try {

@@ -1,6 +1,6 @@
 /**
- * Scanned street clinker and wall brick with relief (lane lively-light, 2026-12-22; `?scans=1`, off until David has seen
- * the street). Two surfaces from Poly Haven (CC0), cleaned and packed by scripts/look/build-scanned-surfaces.ts.
+ * Scanned street clinker and wall brick with relief (lane lively-light, 2026-12-22; `?scans=`, the brick on by default,
+ * the clinker not yet). Two surfaces from Poly Haven (CC0), cleaned and packed by scripts/look/build-scanned-surfaces.ts.
  *
  * A scan gives shape, not colour: a tone around 1, a surface normal, and how warm or cool each brick is beside its
  * neighbours. The game's own palette still sets the hue and the brightness, so a street keeps its colour and the light
@@ -9,13 +9,17 @@
  * Up close only: past the distance where a course is a few pixels the walls cross-fade to the painted cell and the
  * street's mips average to its flat tone.
  */
-export const SCANS_DEFAULT = false;
+export type ScannedSurfaceId = 'klinker' | 'brick';
+/** On by default: the brick (David, 2026-12-22: "brick is way better"). The clinker waits for lighter joints ("a little heavy"). */
+export const SCANS_DEFAULT: readonly ScannedSurfaceId[] = ['brick'];
 
-/** `?scans=0|1` (or `window.__canalRecallScans`). */
-export function scansOn(search?: string): boolean {
+/** `?scans=0|1|brick|klinker` (or `window.__canalRecallScans`): whether a surface draws its scan; 1 is both. */
+export function scanOn(id: ScannedSurfaceId, search?: string): boolean {
   const g = globalThis as { __canalRecallScans?: unknown; location?: { search?: string } };
-  const asked = (search === undefined ? g.__canalRecallScans : undefined) ?? /[?&]scans=([^&]*)/.exec(search ?? g.location?.search ?? '')?.[1];
-  return asked === undefined ? SCANS_DEFAULT : !(asked === false || asked === '0' || asked === 'false' || asked === 'off');
+  const asked = String((search === undefined ? g.__canalRecallScans : undefined) ?? /[?&]scans=([^&]*)/.exec(search ?? g.location?.search ?? '')?.[1] ?? '');
+  if (asked === 'brick' || asked === 'klinker') return asked === id;
+  if (asked === '') return SCANS_DEFAULT.includes(id);
+  return !['0', 'false', 'off'].includes(asked);
 }
 
 /** `metres` is what one tile covers, `brickM` a brick's length, `px` the shipped tile. */
@@ -23,7 +27,6 @@ export const SCANNED_SURFACES = {
   klinker: { source: 'herringbone_pavement', file: 'materials/polyhaven/klinker.webp', metres: 2, brickM: 0.2, px: 1024 },
   brick: { source: 'red_brick_03', file: 'materials/polyhaven/brick.webp', metres: 1, brickM: 0.21, px: 512 },
 } as const;
-export type ScannedSurfaceId = keyof typeof SCANNED_SURFACES;
 
 /** The byte that means "the palette's own tone"; twice it is the brightest a texel can be. */
 export const SCAN_TONE_ONE = 128;
@@ -66,7 +69,7 @@ export function scanTexture(THREE: any, id: ScannedSurfaceId, anisotropy: number
 }
 
 /** How far a scan's normals tilt the lit surface: more than the scan's own, because the sun is the only strong light. */
-export const SCAN_RELIEF = { klinker: 1.2, brick: 1.1 } as const;
+export const SCAN_RELIEF = { klinker: 0.55, brick: 1.1 } as const;
 
 /** `scanApply`: tone and warmth on a linear colour; `scanBend`: the view normal tilted along the texture's own axes. */
 export const SCAN_GLSL = /* glsl */ `

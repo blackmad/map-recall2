@@ -56,6 +56,7 @@ import { GROUND_LAYERS, PARK_RANK, type BuiltCell, type CellDetail, type GroundL
 import { gpuMeshBytes, isCompact, type GpuMesh } from './compactMesh.js';
 import { groundParticipant, GROUND_ORDER, ndcOf } from './sharedFrameGround.js';
 import { footprintBase, frontBase, FRONT_OUT_M } from './placement.js';
+import { levelRing } from './rowLevels.js';
 import { modelBaseOf, modelRise } from './modelBases.js';
 import { bridgeHouseSeat, bridgeHousesOn, pierMesh, ringArea, BRIDGE_HOUSE_MAX_AREA_M2, BRIDGE_HOUSE_BESIDE_M, type BridgeHouseSeat } from './bridgeHouses.js';
 import { cutMesh, disposeTiles, setTileReach } from '../rendererShared/tiledGeometry.js';
@@ -68,7 +69,7 @@ import { riderPose as surfaceRiderPose, type HeightFn, type Vec2 } from './surfa
 import { poseHeight, type PoseIndex } from './groundV2Pose.js';
 import { gardenTone, MEADOW_TONE, GROUND_LOOK_DEFAULT, groundPalette, isRoadLookId, roadLookTones, type GroundLook, type RoadLookId } from './groundLook.js';
 import { asphaltGrain, herringboneBricks, KLINKER_TONES, klinkerJitter, klinkerToneFlag, klinkerTones } from './streetTextures.js';
-import { SCANNED_SURFACES, scanTexture, scansOn } from '../look/scannedSurfaces.js';
+import { SCANNED_SURFACES, scanTexture, scanOn } from '../look/scannedSurfaces.js';
 import { paintNoise } from './groundNoise.js';
 import { FLAT_GROUND_GAIN } from './groundLight.js';
 import { roadsFirstFlag, standInAsks, standInFate, standInWorker, STAND_IN_IN_FLIGHT } from './roadsFirst.js';
@@ -1425,9 +1426,9 @@ export class OwnGround {
       turf: std({ map: this.canvasTexture(256, 6, (g, s) => noise(g, s, [...EXTRA_TONES.turf], 10, 2)), roughness: 1 }),
       clay: std({ map: this.canvasTexture(256, 4, (g, s) => noise(g, s, [...EXTRA_TONES.clay], 12, 2)), roughness: 1 }),
     };
-    // `?scans=1` (look/scannedSurfaces.ts): the brick streets and bays take one scanned herringbone with relief, in their
+    // `?scans=` (look/scannedSurfaces.ts): the brick streets and bays take one scanned herringbone with relief, in their
     // own colours. Set after the table, so every painted texture keeps its random stream; the two painted ones are never uploaded.
-    const scanned = scansOn() ? ['klinker', 'brick'] : [];
+    const scanned = scanOn('klinker') ? ['klinker', 'brick'] : [];
     if (scanned.length) {
       const map = scanTexture(THREE, 'klinker', pageTextureParams('ground', HIGH_ANISOTROPY).anisotropy, () => this.host.repaint());
       map.repeat.setScalar(1 / SCANNED_SURFACES.klinker.metres);
@@ -1846,7 +1847,7 @@ export class OwnGround {
   readonly baseMemoStats = { hits: 0, misses: 0 };
   /** `box` (when given) gets the RD extent the base read: the footprint's, widened past the outside samples. */
   private computeFootprintBase(ring: readonly LngLat[], box: Float64Array | null): number | null | undefined {
-    const local = ring.map(p => toLocal(p[0], p[1]));
+    const local = levelRing(ring.map(p => toLocal(p[0], p[1])));
     if (box) {
       const rd = new Float64Array(2), m = this.store.surface.localToRd;
       box[0] = box[1] = Infinity; box[2] = box[3] = -Infinity;

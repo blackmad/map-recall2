@@ -52,6 +52,18 @@ export function luifelSignSlots(edge: LuifelIntent['edge'], bottomM: number): Si
   };
 }
 
+/**
+ * The thin slab over one shop with the tenant's board standing on its edge, flat to the wall (`awning.ledge: true`; Jan Evertsenstraat 66,
+ * which has no deep canopy beside its neighbours' long one). Rigid canopy only, not with a luifel or a glass-block band.
+ */
+export const LEDGE = {projectM: 0.45, thicknessM: 0.14, signLiftM: 0.02, signHeightM: 0.66, signInM: 0.14, maxWallCourses: 64} as const;
+
+/** The one board over a ledge whose underside is at `bottomM`: standing on the slab, just inside its edge. */
+export function ledgeSignSlots(bottomM: number): SignSlots {
+  const y0 = bottomM + LEDGE.thicknessM + LEDGE.signLiftM, r = (v: number) => Math.round(v * 1000) / 1000;
+  return {main: {y0: r(y0), y1: r(y0 + LEDGE.signHeightM), outM: r(LEDGE.projectM - LEDGE.signInM)}};
+}
+
 type V3 = [number, number, number];
 export interface LuifelPart {name: string; colour: string; surface: 'awning' | 'trim' | 'glass' | 'wall'; values: number[]}
 export interface LuifelInput {

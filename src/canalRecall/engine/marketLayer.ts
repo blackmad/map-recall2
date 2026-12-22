@@ -16,6 +16,7 @@
 //
 // Lane market-stalls-20261120 added the Dappermarkt, the Westerstraat and Noordermarkt Monday markets and the
 // Lindenmarkt to the same lines file; nothing here changed but the schedule.
+import { onKnownGround } from '../rendererShared/knownGround';
 import { InstanceCull } from '../rendererShared/instanceCull';
 import { parseMarketDay, placeAll, type MarketInstance, type MarketLinesFile, type MarketSchedule } from '../markets/placer';
 import { MARKET_MODELS, MARKET_PART_IDS, type MarketPartId } from '../markets/stallKit';
@@ -144,7 +145,7 @@ export class MarketLayer {
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), z = new THREE.Vector3(0, 0, 1), pos = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1), white = new THREE.Color(1, 1, 1), col = new THREE.Color();
     let instances = 0;
     for (const id of MARKET_PART_IDS) {
-      const items = groups.get(id); if (!items?.length) continue;
+      const items = onKnownGround(groups.get(id) ?? [], this.groundBase); if (!items.length) continue;
       const mesh = new THREE.InstancedMesh(this.geometryOf(THREE, id), this.materialOf(THREE), items.length);
       mesh.name = `markets/${id}`;
       items.forEach((v, j) => {
