@@ -12230,5 +12230,11 @@
    "bytes": 31156,
    "triangles": 1494
   }
+ },
+ "jan-van-galenstraat-168": {
+  "sourceHash": "8da8ec42293f4659",
+  "buildVersion": 2,
+  "bytes": 55736,
+  "triangles": 1525
  }
 }
