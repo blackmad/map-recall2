@@ -75,6 +75,8 @@ test('a cycle path is grey where the register and the photo agree, or where the 
   assert.equal(greyCycle('Grijs', grey), true); assert.equal(greyCycle('Grijs', null), true); assert.equal(greyCycle('Grijs', red), false);
   assert.equal(greyCycle('Rood', grey), false); assert.equal(greyCycle(null, grey), true); assert.equal(greyCycle(null, null), false);
   assert.equal(lookLayer('cycle', coverLook('asphalt')), 'asphalt'); assert.equal(lookLayer('cycle', lookOf('tile', 'road')), 'pavingTile'); assert.equal(lookLayer('cycle', lookOf('baked', 'road')), 'klinker');
+  // Road cells that already draw a grey path as asphalt: tiles still show on a cycle path, never on a carriageway.
+  assert.equal(lookLayer('asphalt', lookOf('tile', 'road'), 'cycle'), 'pavingTile'); assert.equal(lookLayer('asphalt', lookOf('tile', 'road'), 'carriage'), null);
   const plain = cycleTile(lookOf('tile', 'road'), grey, grey), rose = cycleTile(lookOf('tile', 'road'), red, grey);
   assert.ok(redness(rose.rgb) > redness(plain.rgb) + 0.1);
 });

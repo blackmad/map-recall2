@@ -42,7 +42,9 @@ export function surfaceFinder(surfaces: readonly LookSurface[], looks: ReadonlyM
 }
 
 /** Where a look's triangles are drawn, given the layer they were built in; null leaves them as they are. */
-export function lookLayer(from: string, look: SurfaceLook): string | null {
+export function lookLayer(from: string, look: SurfaceLook, cls: string | null = null): string | null {
+  // The road cells may already draw a grey cycle path as asphalt; grey in the register is asphalt or tiles, and the look knows which.
+  if (from === 'asphalt' && cls === 'cycle' && look.bond === 'tile') return 'pavingTile';
   if (look.bond === 'asphalt') return from === 'asphalt' ? null : 'asphalt';
   if (look.bond === 'gravel') return from === 'paving' ? 'gravel' : null;
   // A cycle path is red until the register or the photo says otherwise.
@@ -81,14 +83,14 @@ function join(a: PackedMesh | undefined, b: PackedMesh): PackedMesh {
 /** The tones the shadow at a kerb's foot runs out into, per layer, over the kerb's own (roadSurfaces.ts kerbShadowEnds), and that kerb tone (0..255). */
 export interface KerbEnds { ends: Partial<Record<string, readonly number[]>>; kerb: readonly number[] }
 /** The kerb shadows end in the look of the surface they lie on, not in the plain tone of the layer it was built in. */
-function kerbLooks(m: PackedMesh, k: KerbEnds, find: (layer: string, x: number, y: number, hint: number) => number, looks: ReadonlyMap<number, SurfaceLook>): PackedMesh {
+function kerbLooks(m: PackedMesh, k: KerbEnds, find: (layer: string, x: number, y: number, hint: number) => number, looks: ReadonlyMap<number, SurfaceLook>, clsOf: (surface: number) => string | null): PackedMesh {
   const C = m.colors, P = m.positions, ends = Object.entries(k.ends).filter(([l]) => l !== 'paving').map(([l, t]) => [l, Float32Array.from(t!)] as const), hints = new Map<string, number>();
   if (!C) return m;
   let out: Float32Array | null = null;
   for (let i = 0; i < C.length; i += 3) {
     const layer = ends.find(([, t]) => t[0] === C[i] && t[1] === C[i + 1] && t[2] === C[i + 2])?.[0];
     if (!layer) continue;
-    const s = find(layer, P[i], P[i + 1], hints.get(layer) ?? -1), look = s < 0 ? undefined : looks.get(s), to = look && lookLayer(layer, look);
+    const s = find(layer, P[i], P[i + 1], hints.get(layer) ?? -1), look = s < 0 ? undefined : looks.get(s), to = look && lookLayer(layer, look, clsOf(s));
     hints.set(layer, s);
     if (!look || !to) continue;
     const tone = look.bond === 'asphalt' || look.bond === 'gravel' ? k.ends[look.bond] : look.rgb.map((v, c) => Math.min(1, v / Math.max(1, k.kerb[c])));
@@ -116,7 +118,7 @@ export function applyLooks<L extends Layers>(layers: L, surfaces: readonly LookS
     for (let t = 0; t < I.length / 3; t++) {
       const a = I[t * 3] * 3, b = I[t * 3 + 1] * 3, c = I[t * 3 + 2] * 3;
       hint = at((P[a] + P[b] + P[c]) / 3, (P[a + 1] + P[b + 1] + P[c + 1]) / 3, hint);
-      const look = hint < 0 ? undefined : looks.get(hint), target = (look && lookLayer(layer, look)) || '';
+      const look = hint < 0 ? undefined : looks.get(hint), target = (look && lookLayer(layer, look, surfaces[hint].c)) || '';
       let d = to.get(target); if (!d) to.set(target, d = { take: [], look: [] });
       d.take.push(t); d.look.push(target ? bytes.get(hint)! : 0);
     }
@@ -127,6 +129,6 @@ export function applyLooks<L extends Layers>(layers: L, surfaces: readonly LookS
       if (!looked) delete out[own]!.look;
     }
   }
-  if (kerbs && layers.kerb) out.kerb = kerbLooks(layers.kerb, kerbs, (l, x, y, h) => (l === 'cycle' ? findPath : find)(x, y, h), looks);
+  if (kerbs && layers.kerb) out.kerb = kerbLooks(layers.kerb, kerbs, (l, x, y, h) => (l === 'cycle' ? findPath : find)(x, y, h), looks, i => surfaces[i]?.c ?? null);
   return out as L;
 }
