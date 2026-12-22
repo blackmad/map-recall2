@@ -179,6 +179,8 @@ export interface CellInput {
   underRail?: readonly UnderRailFloor[];
   /** Seam skirts (seamTears.ts, lane ground-tears-20261218, Vossiusstraat 0497d907); default on, off: `?seamSkirts=0`. */
   seamSkirts?: boolean;
+  /** Sides under pavement edges no neighbour meets (seamTears.ts `free`); default on, off for a before and after. */
+  freeEdges?: boolean;
   /** Green beds enclosed by paving lifted level with it (greenBeds.ts, lane green-beds-20261219); default on, off: `?greenBeds=0`. */
   greenBeds?: boolean;
   flatDecks: readonly Vec2[][];
@@ -1305,7 +1307,10 @@ export function buildCell(input: CellInput): BuiltCell {
   // so every overlay stays byte-identical between the full and the baked-surface build (groundV2Runtime.test G2b).
   if (input.seamSkirts !== false && !input.bakedSurface) {
     const seams = seamPasses(built);
-    for (const e of seams.first.list) if (V2_SURFACE_LAYERS.has(e.layer)) (skirtsBy.get(e.layer) ?? skirtsBy.set(e.layer, []).get(e.layer)!).push(e);
+    // And the pavements no neighbour meets (over a car park or a yard): near cells only, 10 cm is not seen from afar.
+    const listed = new Set(seams.first.list.map(e => `${e.layer}:${e.u}:${e.v}`));
+    const free = lod === 0 && input.freeEdges !== false ? seams.free(built).filter(e => !listed.has(`${e.layer}:${e.u}:${e.v}`)) : [];
+    for (const e of [...seams.first.list, ...free]) if (V2_SURFACE_LAYERS.has(e.layer)) (skirtsBy.get(e.layer) ?? skirtsBy.set(e.layer, []).get(e.layer)!).push(e);
     for (const [layer, list] of skirtsBy) { built[layer] = skirtSeams(built[layer]!, list); seamSkirts += list.length; }
     // Settled ground and lifted beds: a second pass closes what the first one's own ends left (the splits under a cover meet unsplit edges).
     if ((settleGround && !tracing) || bedsFrom?.size) {

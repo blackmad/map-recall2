@@ -3,7 +3,7 @@
 //   node --import tsx --test src/canalRecall/ownGround/seamTears.test.ts
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { seamTears, skirtSeams, SEAM_MAX_DZ_M } from './seamTears';
+import { seamPasses, seamTears, skirtSeams, SEAM_MAX_DZ_M } from './seamTears';
 import type { MeshArrays } from './drape';
 
 /** A flat square x0..x1 × 0..10 at height z, two triangles, CCW from above (optionally its border at x = xs split at y = 5, to zs). */
@@ -79,4 +79,20 @@ test('seamTears: a long diagonal edge is bucketed along its length, not its boun
   const t = seamTears({ lawn: tri([[0, 0, 0], [1000, 1000, 0], [0, 1000, 0]]), paving: tri([[0, 0, 0.05], [1000, 0, 0.05], [1000, 1000, 0.05]]) });
   assert.ok(Date.now() - t0 < 2000, `${Date.now() - t0} ms`);
   assert.ok(Math.abs(t.m2 - Math.hypot(1000, 1000) * 0.05) < 1e-3);
+});
+
+test('seamPasses free: a pavement over a car park that runs on under it gets a side, once and only there', () => {
+  const layers = { paving: square(10, 20, 0.11), parking: square(0, 15, 0) };
+  const pass = seamPasses(layers);
+  assert.equal(pass.first.list.length, 0, 'no border of the car park meets the pavement edge');
+  const free = pass.free(layers);
+  assert.equal(free.length, 1, 'the west edge; east, north and south have nothing beside them');
+  assert.ok(Math.abs(free[0].depth - 0.11) < 1e-6 && Math.abs(free[0].m2 - 1.1) < 1e-6, JSON.stringify(free[0]));
+  const m = skirtSeams(layers.paving, free);
+  assert.equal(Math.min(...m.positions.filter((_, k) => k % 3 === 2)) < 0, true, 'the side reaches under the car park');
+});
+
+test('seamPasses free: a level edge, a kerb face and a high wall need none', () => {
+  const kerb: MeshArrays = { positions: [10, 0, 0, 10, 10, 0, 10, 10, 0.1, 10, 0, 0.1], uvs: [0, 0, 0, 0, 0, 0, 0, 0], indices: [0, 1, 2, 0, 2, 3] };
+  for (const layers of [{ paving: square(10, 20, 0.02), parking: square(0, 15, 0) }, { paving: square(10, 20, 0.1), parking: square(0, 15, 0), kerb }, { paving: square(10, 20, SEAM_MAX_DZ_M + 0.1), parking: square(0, 15, 0) }]) assert.equal(seamPasses(layers).free(layers).length, 0);
 });

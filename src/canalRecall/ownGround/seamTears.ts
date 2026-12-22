@@ -33,6 +33,10 @@ export const SKIRT_OVERLAP_M = 0.02;
 export const SEAM_FACE_LAYERS: readonly GroundLayer[] = ['kerb', 'quay', 'deckBody', 'furniture', 'hedge'];
 /** Edges longer than this are not measured (a cell is 1 km). */
 const MAX_EDGE_M = 2000;
+/** Pavement whose edge no neighbour meets: over a car park or a yard that runs on under it, the step had no side at all. */
+export const FREE_EDGE_LAYERS: ReadonlySet<GroundLayer> = new Set<GroundLayer>(['paving', 'klinker', 'brick', 'asphalt', 'cycle', 'garden', 'park', 'lawn']);
+/** The least step a free edge hangs a side over, and how far outside the edge the ground is read, metres. */
+export const FREE_MIN_DZ_M = 0.04, FREE_PROBE_M = 0.06;
 /** A face this close (plan) to a seam point closes it. */
 const FACE_NEAR_M = 0.06;
 /** Vertical tolerance (m) for a face's z span to overlap a ground seam (rejects overhead viaduct walls metres above). */
@@ -62,7 +66,7 @@ export function seamTears(layers: Layers, surface: readonly GroundLayer[] = SEAM
  * a skirt has no area in plan, so it adds no border, and the edge it hangs from is no border any more; its faces close
  * seams (the kerb's). So only a neighbour of a skirted edge can gape anew; a tear the caller left unskirted is not listed.
  */
-export function seamPasses(layers: Layers, surface: readonly GroundLayer[] = SEAM_LAYERS): { first: SeamTears; after(skirted: ReadonlySet<SeamEdge>, layers: Layers): SeamEdge[] } {
+export function seamPasses(layers: Layers, surface: readonly GroundLayer[] = SEAM_LAYERS): { first: SeamTears; after(skirted: ReadonlySet<SeamEdge>, layers: Layers): SeamEdge[]; free(layers: Layers): SeamEdge[] } {
   const out: SeamTears = { m2: 0, edges: 0, byLayer: {}, list: [] };
   const Q = 100, B = 2;
   const gkey = (gx: number, gy: number) => (gx + 32768) * 65536 + (gy + 32768);
@@ -223,6 +227,42 @@ export function seamPasses(layers: Layers, surface: readonly GroundLayer[] = SEA
   from[edges.length] = opps.length;
   return {
     first: out,
+    /**
+     * The seams above need two borders that meet. A pavement along an OSM car park has none: the car park's fill runs on
+     * under it (citywide the most common step without a side, some 9 in 10 of those in Holendrecht). So every paved
+     * border edge no neighbour meets reads the surface just outside it, and where that lies lower, the step is listed.
+     */
+    free(now) {
+      const points: number[] = [], probes: { i: number; from: number; to: number }[] = [];
+      for (let i = 0; i < edges.length; i++) {
+        const E = edges.at(i, self);
+        if (!FREE_EDGE_LAYERS.has(E.layer) || E.len < 0.2) continue;
+        opp.length = 0;
+        for (let k = from[i]; k < from[i + 1]; k++) opp.push(opps[k]);
+        const n = Math.max(1, Math.min(200, Math.round(E.len))), at = points.length;
+        for (let s = 0; s < n; s++) {
+          const t = (s + 0.5) / n, x = E.ax + E.dx * t, y = E.ay + E.dy * t, z = across(x, y);
+          if (z === z) continue;
+          // The piece lies left of u → v: outside is to the right.
+          points.push(x + (E.dy / E.len) * FREE_PROBE_M, y - (E.dx / E.len) * FREE_PROBE_M);
+        }
+        if (points.length > at) probes.push({ i, from: at, to: points.length });
+      }
+      const below = surfaceBelow(now, surface, points), list: SeamEdge[] = [];
+      for (const q of probes) {
+        const E = edges.at(q.i, self);
+        let depth = 0, area = 0;
+        const step = E.len / Math.max(1, Math.min(200, Math.round(E.len)));
+        for (let k = q.from; k < q.to; k += 2) {
+          const x = points[k], y = points[k + 1], t = ((x - E.ax) * E.dx + (y - E.ay) * E.dy) / (E.len * E.len), z = E.az + (E.bz - E.az) * t, zo = below(x, y), d = z - zo;
+          if (!(d >= FREE_MIN_DZ_M && d <= SEAM_MAX_DZ_M) || faced(E.ax + E.dx * t, E.ay + E.dy * t, zo, z)) continue;
+          if (d > depth) depth = d;
+          area += d * step;
+        }
+        if (depth > 0) list.push({ layer: E.layer, u: E.u, v: E.v, tri: E.tri, depth, m2: area, x: (E.ax + E.bx) / 2, y: (E.ay + E.by) / 2 });
+      }
+      return list;
+    },
     after(skirted, now) {
       out.list.forEach((e, k) => { if (skirted.has(e)) gone[listed[k]] = 1; });
       addFaces(now);
@@ -236,6 +276,42 @@ export function seamPasses(layers: Layers, surface: readonly GroundLayer[] = SEA
       }
       return left;
     },
+  };
+}
+
+/**
+ * The surface under points beside a piece's edge: a lookup over the surface triangles of only the buckets asked for (a near
+ * cell has a few hundred thousand triangles; the free edges of its paving touch a small part of them).
+ */
+function surfaceBelow(layers: Layers, surface: readonly GroundLayer[], points: readonly number[]): (x: number, y: number) => number {
+  const B = 2, key = (gx: number, gy: number) => (gx + 32768) * 65536 + (gy + 32768), grid = new Map<number, number[]>();
+  for (let i = 0; i < points.length; i += 2) grid.set(key(Math.floor(points[i] / B), Math.floor(points[i + 1] / B)), []);
+  const tris: number[] = [];
+  for (const layer of surface) {
+    const m = layers[layer]; if (!m || layer === 'kerb') continue;
+    const p = m.positions, ix = m.indices;
+    for (let t = 0; t < ix.length; t += 3) {
+      const a = ix[t] * 3, b = ix[t + 1] * 3, c = ix[t + 2] * 3;
+      if (Math.abs((p[b] - p[a]) * (p[c + 1] - p[a + 1]) - (p[b + 1] - p[a + 1]) * (p[c] - p[a])) < 1e-6) continue;
+      const x0 = Math.floor(Math.min(p[a], p[b], p[c]) / B), x1 = Math.floor(Math.max(p[a], p[b], p[c]) / B), y0 = Math.floor(Math.min(p[a + 1], p[b + 1], p[c + 1]) / B), y1 = Math.floor(Math.max(p[a + 1], p[b + 1], p[c + 1]) / B);
+      let id = -1;
+      for (let gx = x0; gx <= x1; gx++) for (let gy = y0; gy <= y1; gy++) {
+        const list = grid.get(key(gx, gy)); if (!list) continue;
+        if (id < 0) { id = tris.length; tris.push(p[a], p[a + 1], p[a + 2], p[b], p[b + 1], p[b + 2], p[c], p[c + 1], p[c + 2]); }
+        list.push(id);
+      }
+    }
+  }
+  return (x, y) => {
+    let z = NaN;
+    for (const i of grid.get(key(Math.floor(x / B), Math.floor(y / B))) ?? []) {
+      const ax = tris[i], ay = tris[i + 1], ux = tris[i + 3] - ax, uy = tris[i + 4] - ay, vx = tris[i + 6] - ax, vy = tris[i + 7] - ay, den = ux * vy - uy * vx;
+      const s = ((x - ax) * vy - (y - ay) * vx) / den, t = (ux * (y - ay) - uy * (x - ax)) / den;
+      if (s < -1e-6 || t < -1e-6 || s + t > 1 + 1e-6) continue;
+      const h = tris[i + 2] + s * (tris[i + 5] - tris[i + 2]) + t * (tris[i + 8] - tris[i + 2]);
+      if (!(h <= z)) z = h;
+    }
+    return z;
   };
 }
 
