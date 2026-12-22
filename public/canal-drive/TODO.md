@@ -118,6 +118,16 @@ Free for Antigravity:
     kit fix, "still unlike the photo" list).
 
 
+## Tunnels under tracks: what is left (P1, 2026-12-22) — HISTORY "Cuyperspassage"
+
+- 20 bores still had something in the way before the deck pieces kept their depth over a bore: 15 in the lane, 5 at head height
+  only (`scripts/own-ground/bores-known.json`; `npm run check:bores` prints each place and layer). Recount, then lower the record.
+  Track parts at six places (425316696, 513872539, 529707940/1, 405890309, 553813489); at the rest kerbs and paving of a street nearby.
+- Cuyperspassage: posts stand on the kerb line (from a station model, not the ground), a slit of sky above the west wall, a dark
+  gap at the walls' feet, paving spikes through the tiled wall at the IJ side, a ridge in the cycle path at the city side, a plain
+  slab where the city entrance has a brick front with a round concrete frame, no tile pattern and no lamps.
+- Not counted yet: passages whose second way has no bore, and street highlights drawn well over or under the riding floor.
+
 ## Footbridge decks that sag between their banks (2026-12-19, updated 2026-12-20)
 
 - Fixed in #523 (Wave 7): Geert Geertsenbrug's deck sag reduced `0.90 → 0.26 m` (`fitLightDeck` / `toBankTops` + low-bank polder piers), the quay-coping corner gap is sealed via back-skirt, and ways `975251428` / `975251430` in cell `-4_0` are cleared.

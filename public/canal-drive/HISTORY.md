@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Cuyperspassage: open end to end, with its foot side (2026-12-22)
+
+- **Fault (David: "broken pavement and a lot of walls when you go through the tunnel"):** the side walls of the raised tracks
+  over it stood across the bore, twenty of them; its ways carry `tunnel=yes`, which the lists of streets under tracks leave out.
+  The foot side (382853417) had no bore at all, so its paving and the street highlight on it climbed up to 5.3 m over the floor.
+- **Tracks know the bores** (`groundCell.ts` `bores`, `inBore`): a slot cut counts as a street under them over its whole width, and
+  a deck piece over it keeps the deck's depth. Before, a piece between a station over the bore and one beside it sloped 2.7 m down
+  through the passage.
+- **One bore for both ways** (`tunnels.ts` `footBeside`, `parallelRuns`, `slotCut`): a sidewalk tunnel beside a rideable one widens
+  its side of the cut, raised 0.13 m behind a kerb. Its wall is pale; the tiles' pattern is not drawn. Under three or more tracks the
+  walls reach the decks (`wallsToDecks`). Each end runs on 6 to 16 m until the street is level (`runOn`).
+- **`npm run check:bores`:** looks along every tunnel's lane, and its foot side, for faces standing across it. 67 bores; what is
+  still in the way is recorded in `bores-known.json` and may only fall.
+
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
 30 random streets beside their panoramas (seed 771). Ground and shop faults went to their lanes; these three were fixed.
