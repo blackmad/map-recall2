@@ -287,21 +287,21 @@ Goal (David 2026-12-17): no 2D storefront look anywhere. Inventory of ~1,900 fla
 raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in retail-bays.json).
 
 - Dark void on the grey corner model near Haarlemmerplein (first person at 4.886088,52.383067, heading 0): the same in default and `world=live` after the 2026-12-18 world-v1 recompile, so not the bay table. Find which model's void it is (finding-stray-geometry recipe) and give it a bay or close it.
-- Storefronts rez in at close range (David 2026-12-18): room tiers lead the rider (nearRooms.ts ROOM_LEAD_M 30, CELL_ROOM_LEAD_M 25). Measured 2026-12-22 on a 490 m Kalverstraat ride at 5 m/s in the cloud (headless, 4 cores, software GL): wanted to drawn 15 s median (queue 9 s, worker 1.5 s, install 4.6 s), so rooms drew 25-60 m off. Rooms now rank before facades/extras up to 60 m nearer (ROOM_RANK_M, `?roomFirst=0`): 12 s median (queue 6.7 s, install 2.9 s), within the noise of n=13. Room triangles resident stayed about 8k, far under the 60k line. Next: the same ride on David's machine (tests/e2e ride spec recipe in HISTORY), then the install budget if the queue is no longer the long pole.
+- Storefronts rez in at close range (David 2026-12-18): room tiers lead the rider (nearRooms.ts ROOM_LEAD_M 30, CELL_ROOM_LEAD_M 25). Measured 2026-12-22 on a 490 m Kalverstraat ride at 5 m/s in the cloud (headless, 4 cores, software GL): wanted to drawn 15 s median (queue 9 s, worker 1.5 s, install 4.6 s), so rooms drew 25-60 m off. Rooms now rank before facades/extras up to 60 m nearer (ROOM_RANK_M, `?roomFirst=0`): 12 s median (queue 6.7 s, install 2.9 s), within the noise of n=13. Room triangles resident stayed about 8k, far under the 60k line. A longer lead (60/50 m) changed nothing measurable (14 s). Next: the same ride on a real machine (recipe in HISTORY); in the cloud the CPU is the limit (rooms wait for one of at most 3 workers behind facade builds).
 - **Bespoke block-face fronts**: the ~145 kept displays open onto furnished rooms (`?bespokeRooms=0`, 2026-12-18);
   57 baked past tenants stripped to live slots (Heijestraat 108, Nieuwendijk 15/161). Left: schuyt-8-16 (base intent
   does not compile: "Dormer front wall leaves no window"); the rooms behind P.C. Hooftstraat glass are sparse (grey back
   wall, lamps, a rail). Kept on purpose: same-brand aliases (`aliasMatches`), Celine 71, Omoda Van Baerlestraat, hoardings.
-- **Storefront notes left (feedback 2026-12-18, paused by David for budget, next week)**: frames in
-  `/mnt/project-files/retail-bays/frames-v7/` (q-*), triage in `/mnt/project-files/reported-issues/feedback-20261218-triage.md`.
-  Bike shop out-front bikes (zwfp-b shows proper bikes; likely the dark wall display); AH 536f9c62; ca3b5a57 black front
-  with planter cubes; cut windows 615d5496/ab7186f3/db34cca0/0560d7e1/f65f4e97 (SISSY-BOY: narrow window squeezed between
-  two shop boxes, neighbour repeats the interior); f80c544f Happy Bodies: both units draw the gym (unit path in
-  `shopfronts.ts`); 28579dad Hazenstraat bench/planters stand on the raised shop base (pass pavement height to outside
-  props); Kinkerstraat custom models e958c711, 8e888d83, ca5ce614, 09fec58d, cebbb5b2; interiors pop in (preload).
-  Not reproduced: 446a7891, 487614c2. Gall & Gall posters: only 3 are lettered; lettering every chain poster pushes Jumbo
-  and Kruidvat past the shopfront triangle budget. Gallery thumbnails of stripped fronts are dark
-  (`scripts/street-surveys/build.ts` renders bare GLBs).
+- **Storefront notes left (feedback 2026-12-18)**: notes and screenshots now in `/mnt/project-files/reported-issues/feedback-20261218a/`
+  (notes.json; frames at each note's pose via `note-pose-shots.mjs --queue`). Rechecked 2026-12-22: Hazenstraat bench (28579dad) is
+  fixed on main. Still wrong: **AH Karel du Jardinstraat (536f9c62, pand 12134773)**: its front is a 3.6 m edge of a 70 m
+  inner-block supermarket; the 3D room is built (831 tris) but reads as a grey box with two blue squares, no shelves.
+  **ca3b5a57** Gerard Doustraat black front with planter cubes; **615d5496** Van Baerlestraat cut window (Wax Bar);
+  **f80c544f** Happy Bodies: the template fronts are right per unit (dental clinic 7-16 m, gym 29-38 m of the 43 m edge) and
+  the windows between them now take their unit's room (cellUnits.ts), but the note may be about the gym's unit length
+  (20 m); check the real shop width. Also open: bike shop out-front bikes, cut windows ab7186f3/db34cca0/0560d7e1/f65f4e97,
+  Kinkerstraat models e958c711, 8e888d83, ca5ce614, 09fec58d, cebbb5b2. Gall & Gall posters: only 3 are lettered (lettering
+  every chain poster pushes Jumbo and Kruidvat past the triangle budget). Gallery thumbnails of stripped fronts are dark.
 - **Dead glass in ~440 more custom models** (608 pands under 484 models; ~50 models done). Skipped on purpose: monumental
   shopfronts (Geldersekade 39, Westermarkt 1/11-15, Raadhuisstraat 46-50, Oude Hoogstraat 2, Herengracht 169A,
   Herengracht 184, Singel 184-208, Nieuwe Spiegelstraat 8-10, Intercodam, Ship Chandlers, zuiveringshal-west, ...) want

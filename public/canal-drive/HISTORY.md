@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## Shop windows take their own unit's room (2026-12-22)
+
+- **Cell rooms per unit (`cellUnits.ts`, `?cellUnits=0`):** a pand's shop cells beyond its template fronts took the pand's own template for their 3D rooms, so on a pand of several businesses every window showed the first one's interior (note f80c544f, Happy Bodies beside a dental clinic; Kruidvat beside Unlimited). A cell now takes the business whose unit is nearest its middle within 4 m; with no unit near, or one business, nothing changes. Test: `cellUnits.test.ts`.
+- **18 Dec storefront notes** staged from David's Mac to project files (`reported-issues/feedback-20261218a/`) and rechecked at their poses; what is left is in TODO.
+- **Pop-in, second try:** room lead 30/25 m to 60/50 m gave no measurable change on the Kalverstraat ride (14 s vs 12 s median), so it was not kept.
+
 ## 18 Dec ride notes rechecked, Ekoplaza's own front, rooms first in the build queue (2026-12-22)
 
 - **The 18 Dec notes at their own poses** (`scripts/feedback/note-pose-shots.mjs`, default world): already right on main were Kruidvat beside UNLIMITED, Zizou's kiosk (name and room), Bloemenweelde as one green front, Sukha's name, Mamas Tapas' front, Mr Meat and Bank Hotel on their own windows, the Shop 30 bikes on the pavement and Grapedistrict in its slate and yellow chain colours. Left in TODO: the side-street glazing on the Ekoplaza pand.

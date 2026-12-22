@@ -3,6 +3,26 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Shop windows show the shop they belong to",
+      "text": "On a building with two businesses, the extra windows between their fronts all showed the first business's interior, so one shop seemed to fill the whole block. Each window now shows the business whose unit it stands in. At the Kruidvat and Unlimited corner by the Jan van Galenstraat, the corner window now shows bike-shop wheels and helmets beside Kruidvat's shelves.",
+      "where": [
+        4.858745,
+        52.374799
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-unit-windows-kruidvat.jpg",
+          "alt": "The Kruidvat and Unlimited corner window before, all Kruidvat shelves, and after, with bike helmets, a wheel and a green bench in the part that belongs to Unlimited",
+          "caption": "Kruidvat / Unlimited corner: before | after",
+          "guard": {
+            "kind": "single",
+            "reason": "before | after side by side; only part of one corner window changes (2.9 % mean difference, just under the 3 % gallery line)"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Ekoplaza on the Haarlemmerstraat corner",
       "text": "The Ekoplaza at the corner of the Haarlemmerstraat had a plain white board with its name in generic capitals. It now has the real Ekoplaza front: the green leaf logo and the purple lettering in its own typeface.",
       "where": [
