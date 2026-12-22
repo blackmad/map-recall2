@@ -56,17 +56,23 @@ export interface SetInOptions {
   maxWidth: number;
   maxHeight: number;
   /**
-   * Points (model metres) the caller wants left alone: an opening whose hole, grown by 0.6 m, holds one within 1.5 m of the wall
+   * Points (model metres) the caller wants left alone: an opening whose hole, grown by `excludeGrow`, holds one within 1.5 m of the wall
    * face is skipped as 'gate' (the builder adapter passes the openings gate's new offenders here and runs the pass again).
    */
   exclude?: V3[];
+  excludeGrow: number;
+  /**
+   * The reveal strips run this far (m) past what closes them (the glass or frame front), out of sight beside it. Ending exactly on it
+   * they share corners with the frame plate, which then welds to the wall: the audits read the frame as wall in front of its glass.
+   */
+  lap: number;
   /** Export position quantisation step (m): on axis-aligned walls the move is rounded to a multiple of it. */
   grid?: number;
 }
 
 export const SET_IN_OPTIONS: SetInOptions = {
   depth: 0.15, minDepth: 0.06, style: 'wall', insetBelow: WINDOW_GRID_OPTIONS.insetBelow, mergeGap: 0.2, frameSpill: 0.4,
-  ringCover: 0.9, ringOut: 0.15, holeCover: 0.8, edgeBand: 0.15, blockFront: BLOCK_SAMPLES.depths[1], maxWidth: WINDOW_GRID_OPTIONS.paneMaxWidth,
+  excludeGrow: 0.6, lap: 0.012, ringCover: 0.9, ringOut: 0.15, holeCover: 0.8, edgeBand: 0.15, blockFront: BLOCK_SAMPLES.depths[1], maxWidth: WINDOW_GRID_OPTIONS.paneMaxWidth,
   maxHeight: WINDOW_GRID_OPTIONS.paneMaxHeight,
 };
 
@@ -321,7 +327,7 @@ export function setInWindows(soup: MaterialSoup, options: Partial<SetInOptions> 
       for (const ci of backs) { const e = extOf(ci); hole.u0 = Math.min(hole.u0, e.a0); hole.u1 = Math.max(hole.u1, e.a1); hole.y0 = Math.min(hole.y0, e.b0); hole.y1 = Math.max(hole.y1, e.b1); }
       const W = hole.u1 - hole.u0, H = hole.y1 - hole.y0;
       if (W > o.maxWidth || H > o.maxHeight) { report.skipped.curtain++; continue; }
-      if (o.exclude?.some(p => u(p) > hole.u0 - 0.6 && u(p) < hole.u1 + 0.6 && p[1] > hole.y0 - 0.6 && p[1] < hole.y1 + 0.6 && Math.abs(s(p) - wallFront) < 1.5)) { report.skipped.gate++; continue; }
+      if (o.exclude?.some(p => u(p) > hole.u0 - o.excludeGrow && u(p) < hole.u1 + o.excludeGrow && p[1] > hole.y0 - o.excludeGrow && p[1] < hole.y1 + o.excludeGrow && Math.abs(s(p) - wallFront) < 1.5)) { report.skipped.gate++; continue; }
       let ringHit = 0, ringN = 0, inHit = 0, inN = 0;
       for (let k = 0; k <= 8; k++) {
         const fu = hole.u0 + W * k / 8, fy = hole.y0 + H * k / 8;
@@ -504,11 +510,11 @@ export function setInWindows(soup: MaterialSoup, options: Partial<SetInOptions> 
       const q = c[0] * out[0] + c[1] * out[1] + c[2] * out[2] < 0 ? [p0, p3, p2, p1] : [p0, p1, p2, p3];
       push(st.material, q[0], q[1], q[2], q[0], q[2], q[3]);
     };
-    const T: V3 = [f.tx, 0, f.tz], [eL, eR, eS, eH] = st.ends;
-    if (sf - eL > 0.005) quad(at(u0, y0, sf), at(u0, y1, sf), at(u0, y1, eL), at(u0, y0, eL), T); // left jamb faces +u
-    if (sf - eR > 0.005) quad(at(u1, y0, sf), at(u1, y1, sf), at(u1, y1, eR), at(u1, y0, eR), [-T[0], 0, -T[2]]);
-    if (sf - eS > 0.005) quad(at(u0, y0, sf), at(u1, y0, sf), at(u1, y0, eS), at(u0, y0, eS), [0, 1, 0]); // sill faces up
-    if (sf - eH > 0.005) quad(at(u0, y1, sf), at(u1, y1, sf), at(u1, y1, eH), at(u0, y1, eH), [0, -1, 0]); // head soffit faces down
+    const T: V3 = [f.tx, 0, f.tz], [eL, eR, eS, eH] = st.ends.map(e => e - o.lap);
+    if (sf - eL > o.lap + 0.005) quad(at(u0, y0, sf), at(u0, y1, sf), at(u0, y1, eL), at(u0, y0, eL), T); // left jamb faces +u
+    if (sf - eR > o.lap + 0.005) quad(at(u1, y0, sf), at(u1, y1, sf), at(u1, y1, eR), at(u1, y0, eR), [-T[0], 0, -T[2]]);
+    if (sf - eS > o.lap + 0.005) quad(at(u0, y0, sf), at(u1, y0, sf), at(u1, y0, eS), at(u0, y0, eS), [0, 1, 0]); // sill faces up
+    if (sf - eH > o.lap + 0.005) quad(at(u0, y1, sf), at(u1, y1, sf), at(u1, y1, eH), at(u0, y1, eH), [0, -1, 0]); // head soffit faces down
     if (st.ring) {
       const N: V3 = [f.nx, 0, f.nz], g = st.ring.glass;
       for (const piece of subtractRects([[u0, y0], [u1, y0], [u1, y1], [u0, y1]], [g])) {

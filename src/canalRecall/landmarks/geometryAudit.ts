@@ -251,9 +251,13 @@ class TriGrid {
   /** Triangles whose box spans too many cells to bin (a big diagonal wall or roof): kept aside and tested by box on every query. */
   private big: number[] = [];
   readonly box: Float64Array;
+  /** Query number a triangle was last tested in: a stamp per triangle instead of a Set per query (same result, same order). */
+  private seen: Int32Array;
+  private query = 0;
   private static key = (x: number, y: number, z: number) => ((x + 1024) * 2048 + (y + 1024)) * 2048 + (z + 1024);
   constructor(private s: MaterialSoup, tris: number[], private cell = 1) {
     this.box = new Float64Array((s.indices.length / 3) * 6);
+    this.seen = new Int32Array(s.indices.length / 3);
     for (const t of tris) {
       const [a, b, c] = triVerts(s, t);
       for (let k = 0; k < 3; k++) { this.box[t * 6 + k] = Math.min(a[k], b[k], c[k]); this.box[t * 6 + 3 + k] = Math.max(a[k], b[k], c[k]); }
@@ -267,19 +271,27 @@ class TriGrid {
   }
   /** Triangles whose AABB intersects [min, max]. */
   near(min: V3, max: V3): number[] {
-    const out = new Set<number>(), c = this.cell, B = this.box;
-    for (let x = Math.floor(min[0] / c); x <= Math.floor(max[0] / c); x++) for (let y = Math.floor(min[1] / c); y <= Math.floor(max[1] / c); y++) for (let z = Math.floor(min[2] / c); z <= Math.floor(max[2] / c); z++) {
-      for (const t of this.cells.get(TriGrid.key(x, y, z)) ?? []) {
-        if (out.has(t)) continue;
-        if (B[t * 6] > max[0] || B[t * 6 + 3] < min[0] || B[t * 6 + 1] > max[1] || B[t * 6 + 4] < min[1] || B[t * 6 + 2] > max[2] || B[t * 6 + 5] < min[2]) continue;
-        out.add(t);
+    const out: number[] = [], c = this.cell, B = this.box, seen = this.seen, q = ++this.query;
+    const [ax, ay, az] = min, [bx, by, bz] = max;
+    const x1 = Math.floor(bx / c), y1 = Math.floor(by / c), z1 = Math.floor(bz / c), y0 = Math.floor(ay / c), z0 = Math.floor(az / c);
+    for (let x = Math.floor(ax / c); x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) {
+      const l = this.cells.get(TriGrid.key(x, y, z));
+      if (!l) continue;
+      for (let i = 0; i < l.length; i++) {
+        const t = l[i];
+        if (seen[t] === q) continue;
+        seen[t] = q;
+        const k = t * 6;
+        if (B[k] > bx || B[k + 3] < ax || B[k + 1] > by || B[k + 4] < ay || B[k + 2] > bz || B[k + 5] < az) continue;
+        out.push(t);
       }
     }
     for (const t of this.big) {
-      if (B[t * 6] > max[0] || B[t * 6 + 3] < min[0] || B[t * 6 + 1] > max[1] || B[t * 6 + 4] < min[1] || B[t * 6 + 2] > max[2] || B[t * 6 + 5] < min[2]) continue;
-      out.add(t);
+      const k = t * 6;
+      if (B[k] > bx || B[k + 3] < ax || B[k + 1] > by || B[k + 4] < ay || B[k + 2] > bz || B[k + 5] < az) continue;
+      out.push(t);
     }
-    return [...out];
+    return out;
   }
 }
 

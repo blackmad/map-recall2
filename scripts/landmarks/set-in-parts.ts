@@ -45,8 +45,8 @@ export const SET_IN_FLAT_LOD1_IDS = new Set<string>([
   'de-dolphijn', 'hemp-gallery', 'sofitel-the-grand-1926', 'trippenhuis',
   'hash-marihuana-hemp-museum', 'ons-lieve-heer-op-solder', 'cromhouthuizen', 'hotel-arena',
 ]);
-// Trial runs: SET_IN_TRY=<id,...> opts more ids in with the defaults (SET_IN_STYLE=dark for the dark lining), without editing the list.
-for (const id of process.env.SET_IN_TRY?.split(',').filter(Boolean) ?? []) if (!SET_IN_IDS.has(id)) SET_IN_IDS.set(id, process.env.SET_IN_STYLE === 'dark' ? {style: 'dark'} : {});
+// Trial runs: SET_IN_TRY=<id,...> opts more ids in with the defaults (SET_IN_STYLE=dark for the dark lining) and the flat lod1 source, without editing the lists.
+for (const id of process.env.SET_IN_TRY?.split(',').filter(Boolean) ?? []) if (!SET_IN_IDS.has(id)) { SET_IN_IDS.set(id, process.env.SET_IN_STYLE === 'dark' ? {style: 'dark'} : {}); SET_IN_FLAT_LOD1_IDS.add(id); }
 
 export interface SetInPart<C extends string> {g: T.BufferGeometry; c: C; hex?: string; unlit?: boolean}
 
@@ -121,25 +121,35 @@ export function setInParts<C extends string>(parts: SetInPart<C>[], slotOf: (nam
   return applyOnce(parts, slotOf, {...SET_IN_DEFAULTS, ...perId});
 }
 
+const GATE_ROUNDS = 8;
 /**
  * The pass held to the gates: `gate(parts)` measures parts as exported (the builder writes a scratch GLB and reads it with
  * set-in-gate.ts: openings gate, geometry-audit regressions, glbQuality fails; an in-memory soup reads differently, decals and
  * quantisation included). The result may
- * not raise any gate count over the model without the pass: openings near a new offender are excluded and the pass re-run from the
- * original parts, at most four rounds, after which the pass is abandoned and `parts` are left as they were.
+ * not raise any gate count over the model without the pass: the opening at a new offender is excluded (its neighbours too when that
+ * changes nothing) and the pass re-run from the original parts, at most eight rounds, after which the pass is abandoned and `parts` are left as they were.
  */
 export async function setInPartsGated<C extends string>(parts: SetInPart<C>[], slotOf: (name: C) => string, perId: Partial<SetInOptions>,
-  gate: (parts: SetInPart<C>[]) => Promise<GateReading>): Promise<SetInReport & {gateRounds: number; gateAbandoned?: boolean}> {
+  gate: (parts: SetInPart<C>[]) => Promise<GateReading>): Promise<SetInReport & {gateRounds: number; gateAbandoned?: string}> {
   const options = {...SET_IN_DEFAULTS, ...perId};
   const original = parts.map(p => ({...p, g: p.g.clone()}));
   const before = await gate(original);
   const exclude: [number, number, number][] = [...(options.exclude ?? [])];
-  for (let round = 1; round <= 4; round++) {
-    const trial = original.map(p => ({...p, g: p.g.clone()}));
-    const report = applyOnce(trial, slotOf, {...options, exclude});
+  let abandonedFor = '';
+  let excludeGrow = 0.2, lastSetIn = -1;
+  for (let round = 1; round <= GATE_ROUNDS; round++) {
+    let trial = original.map(p => ({...p, g: p.g.clone()}));
+    let report = applyOnce(trial, slotOf, {...options, exclude, excludeGrow});
+    if (report.setIn === lastSetIn && excludeGrow < 0.6) {
+      excludeGrow = 0.6;
+      trial = original.map(p => ({...p, g: p.g.clone()}));
+      report = applyOnce(trial, slotOf, {...options, exclude, excludeGrow});
+    }
+    lastSetIn = report.setIn;
     const after = report.setIn ? await gate(trial) : before;
     const worse = Object.keys(after.counts).filter(k => after.counts[k] > (before.counts[k] ?? 0));
     if (!worse.length) { parts.splice(0, parts.length, ...trial); return {...report, gateRounds: round}; }
+    abandonedFor = worse.map(k => `${k} ${before.counts[k] ?? 0} -> ${after.counts[k]}`).join(', ');
     const fresh = after.offenders.filter(o => worse.includes(o.kind) && !before.offenders.some(b => b.kind === o.kind && Math.hypot(b.at[0] - o.at[0], b.at[1] - o.at[1], b.at[2] - o.at[2]) < 0.5));
     // no new offender: one already there grew (a z-fight patch spreading); leave every opening by an offender of that kind alone.
     // A count with no positioned offender at all (a glbQuality finding) cannot be traced to an opening: give up on the model.
@@ -148,5 +158,5 @@ export async function setInPartsGated<C extends string>(parts: SetInPart<C>[], s
     exclude.push(...blame.map(o => o.at));
   }
   parts.splice(0, parts.length, ...original);
-  return {...applyOnce([], slotOf, options), gateRounds: 4, gateAbandoned: true};
+  return {...applyOnce([], slotOf, options), gateRounds: GATE_ROUNDS, gateAbandoned: abandonedFor};
 }
