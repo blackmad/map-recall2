@@ -84,7 +84,7 @@ import { sourceTracing, triangleSources, type GroundSource } from './sourceTrace
 import type { Rect } from './groundStore.js';
 import { RAIL_VIADUCTS, viaductMesh, type ViaductBuild } from './railViaducts.js';
 import { clipRingToBox, rasterAny, rasterBoxIn, type V2Raster } from './groundV2Keep.js';
-import { clipMeshAtCuts, cutCoverRing, cutMedianQuads, cutMeshes, cutOpenRings, locateCut, openInCut, type Cut, type PortalClipStats } from './tunnels.js';
+import { clipMeshAtCuts, cutCoverRing, cutMedianQuads, cutMeshes, wallsToDecks, cutOpenRings, locateCut, openInCut, type Cut, type PortalClipStats } from './tunnels.js';
 import { bespokeBridge } from './bespokeBridges.js';
 
 export type GroundLayer =
@@ -1154,9 +1154,10 @@ export function buildCell(input: CellInput): BuiltCell {
 
   if (input.rails?.length || input.railsAround?.length) { const w = underRailWalls(inCell, surface.datumNAP, input.underRail); if (w.indices.length) add('deckBody', w, 'deck'); }
   // Tunnel cuts: walls, parapets and portals (deckBody, vertex-coloured), the floor under the bands (asphalt).
+  const tracksOver = (input.railsAround ?? input.rails ?? []).filter(w => w.kind !== 'tram').map(w => w.points);
   for (const c of cuts) {
-    const m = cutMeshes(c, inCell);
-    add('deckBody', m.walls, 'deck'); add('asphalt', m.floor, 'band');
+    const m = cutMeshes(wallsToDecks(c, tracksOver), inCell);
+    add('deckBody', m.walls, 'deck'); add('asphalt', m.floor, 'band'); if (m.foot.indices.length) add('paving', m.foot, 'band');
     // The verges between merged carriageways (tunnels.ts cutMedianQuads): grass on the land, which lies on the floors.
     const quads = cutMedianQuads(c, inCell);
     if (quads.length) {

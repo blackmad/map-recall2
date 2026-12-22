@@ -245,8 +245,27 @@ export interface Cut {
    * heading along the passage (surface.ts passageFloor); everything draped on the land lies on the top.
    */
   cover?: CutCover;
+  /** The raised foot side of a cycle passage (footBeside): the side it lies on and how far off the line it starts, metres. */
+  foot?: { side: 1 | -1; from: number };
   bbox: [number, number, number, number];
 }
+/** The foot side's pavement over the passage's floor, its kerb's width, metres. */
+export const FOOT_SIDE_M = 0.13, FOOT_KERB_M = 0.2;
+/** Under a yard of tracks (at least UNDER_TRACKS of them over it) a slot's walls reach the decks, this high over its floor: the height grid has the street's level there. */
+export const UNDER_TRACKS = 3, UNDER_TRACKS_WALL_M = 3.4;
+/** Passages whose foot side has a wall of pale tiles: the Cuyperspassage (Irma Boom's tile tableau along the footway). */
+const TILED = new Set([313016874]), TILE: RGB = [0.74, 0.78, 0.82];
+export function wallsToDecks(c: Cut, tracks: readonly (readonly Vec2[])[]): Cut {
+  if (c.kind !== 'slot' || c.cover) return c;
+  const n = c.x.length, over = tracks.filter(t => t.some((p, i) => i > 0 && c.x.some((_, k) => k > 0 && segmentsMeet(t[i - 1], p, [c.x[k - 1], c.y[k - 1]], [c.x[k], c.y[k]])))).length;
+  if (over < UNDER_TRACKS) return c;
+  const L = c.s[n - 1], rim = (r: readonly number[]) => r.map((z, i) => (c.s[i] >= SLOT_EXT_M && c.s[i] <= L - SLOT_EXT_M ? Math.max(z, c.floor[i] + UNDER_TRACKS_WALL_M - PARAPET_M) : z));
+  return { ...c, rimL: rim(c.rimL), rimR: rim(c.rimR) };
+}
+const segmentsMeet = (a: Vec2, b: Vec2, c: Vec2, d: Vec2): boolean => {
+  const o = (p: Vec2, q: Vec2, r: Vec2) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+  return o(a, b, c) > 0 !== o(a, b, d) > 0 && o(c, d, a) > 0 !== o(c, d, b) > 0;
+};
 
 export interface CutCover { from: number; to: number; top: number; clear: number }
 
@@ -692,7 +711,8 @@ export function slotCut(run: { ways: CutWay[]; points: Vec2[]; ends: [boolean, b
   const coverHalf = cover.length ? Math.max(...cover.map(o => Math.max(...o.points.map(q => polylineDistance(run.points, q[0], q[1]))) + Math.max(...o.ways.map(w => w.half)))) : 0;
   const half = Math.max(SLOT_MIN_HALF_M, Math.max(...run.ways.map(w => w.half)) + SLOT_MARGIN_M, coverHalf + SLOT_MARGIN_M);
   const reach = { 1: half, [-1]: half } as Record<number, number>;
-  for (const o of foot) { const w = Math.max(...o.ways.map(q => q.half)); for (const q of o.points) { let k = 0; for (let i = 1; i < n; i++) if (Math.hypot(st.p[i][0] - q[0], st.p[i][1] - q[1]) < Math.hypot(st.p[k][0] - q[0], st.p[k][1] - q[1])) k = i; const off = (q[0] - st.p[k][0]) * -st.t[k][1] + (q[1] - st.p[k][1]) * st.t[k][0], sg = off > 0 ? 1 : -1; reach[sg] = Math.max(reach[sg], Math.min(PASSAGE_MAX_HALF_M, Math.abs(off) + w + SLOT_MARGIN_M)); } }
+  let footSide: Cut['foot'];
+  for (const o of foot) { const w = Math.max(...o.ways.map(q => q.half)); for (const q of o.points) { let k = 0; for (let i = 1; i < n; i++) if (Math.hypot(st.p[i][0] - q[0], st.p[i][1] - q[1]) < Math.hypot(st.p[k][0] - q[0], st.p[k][1] - q[1])) k = i; const off = (q[0] - st.p[k][0]) * -st.t[k][1] + (q[1] - st.p[k][1]) * st.t[k][0], sg = off > 0 ? 1 : -1; reach[sg] = Math.max(reach[sg], Math.min(PASSAGE_MAX_HALF_M, Math.abs(off) + w + SLOT_MARGIN_M)); const from = Math.max(Math.abs(off) - w, Math.max(...run.ways.map(r => r.half))); if (!footSide || from > footSide.from) footSide = { side: sg, from }; } }
   const sides: [SideScan | null, SideScan | null][] = st.p.map((p, i) => {
     const nx = -st.t[i][1], ny = st.t[i][0];
     const side = (sg: number): SideScan => {
@@ -704,6 +724,7 @@ export function slotCut(run: { ways: CutWay[]; points: Vec2[]; ends: [boolean, b
   const cut = buildCut(`slot:${run.ways.map(w => w.id).join('+')}`, 'slot', false, st.p, st.s, floor, sides, half);
   // A slot's floor is the line, unsmoothed; its reach the fixed half.
   cut.floor = floor; cut.left = cut.left.map(() => reach[1]); cut.right = cut.right.map(() => reach[-1]);
+  if (footSide && reach[footSide.side] - footSide.from > 1) cut.foot = footSide;
   // Its portals: where the embankment over the tunnel's end stands a real headwall above the floor, a lintel spans
   // the slot there (open: no dark mouth, the passage stays in view).
   for (const [sAt, sg] of [[SLOT_EXT_M, 1], [SLOT_EXT_M + L, -1]] as const) {
@@ -1334,7 +1355,7 @@ export function cutMedianQuads(c: Cut, owns: (x: number, y: number) => boolean):
   return out;
 }
 
-export interface CutMeshes { walls: MeshArrays; floor: MeshArrays; walled: number; portals: number }
+export interface CutMeshes { walls: MeshArrays; floor: MeshArrays; /** The foot side's pavement (Cut.foot). */ foot: MeshArrays; walled: number; portals: number }
 
 /**
  * A cut's geometry for one cell (`owns(x, y)`: the segment midpoints it draws): per walled side a concrete face from
@@ -1345,7 +1366,7 @@ export interface CutMeshes { walls: MeshArrays; floor: MeshArrays; walled: numbe
  * vertex-coloured (deckBody), the floor plain (asphalt).
  */
 export function cutMeshes(c: Cut, owns: (x: number, y: number) => boolean): CutMeshes {
-  const walls = emptyMesh(true), floor = emptyMesh();
+  const walls = emptyMesh(true), floor = emptyMesh(), foot = emptyMesh();
   const C = TUNNEL_COLOURS, n = c.x.length, parapet = PARAPET_M;
   let walled = 0;
   const edge = (i: number, sg: 1 | -1, extra = 0): Vec2 => { const [nx, ny] = normalAt(c, i), r = (sg > 0 ? c.left[i] : c.right[i]) + extra; return [c.x[i] + nx * sg * r, c.y[i] + ny * sg * r]; };
@@ -1359,6 +1380,14 @@ export function cutMeshes(c: Cut, owns: (x: number, y: number) => boolean): CutM
     const k = fl.map((p, q) => vertex(floor, p[0], p[1], zf[q]));
     // Up-facing: left edge (a, b) then right edge (b', a'): a, b, b', a' runs clockwise from above when the left normal is left.
     floor.indices.push(k[0], k[2], k[1], k[0], k[3], k[2]);
+    if (c.foot && c.s[i] >= SLOT_EXT_M - 0.1 && c.s[i + 1] <= c.s[n - 1] - SLOT_EXT_M + 0.1) {
+      const sg = c.foot.side, reach = sg > 0 ? c.left : c.right, at = (j: number, o: number) => edge(j, sg, o - reach[j]), f0 = c.foot.from, f1 = f0 + FOOT_KERB_M;
+      const za = c.floor[i] + FOOT_SIDE_M, zb = c.floor[i + 1] + FOOT_SIDE_M, a0 = at(i, f0), b0 = at(i + 1, f0), a1 = at(i, f1), b1 = at(i + 1, f1), a2 = edge(i, sg), b2 = edge(i + 1, sg), nm = normalAt(c, i);
+      quad(walls, [[a0[0], a0[1], c.floor[i]], [b0[0], b0[1], c.floor[i + 1]], [b0[0], b0[1], zb], [a0[0], a0[1], za]], [-nm[0] * sg, -nm[1] * sg, 0], C.parapet);
+      quad(walls, [[a0[0], a0[1], za], [b0[0], b0[1], zb], [b1[0], b1[1], zb], [a1[0], a1[1], za]], [0, 0, 1], C.parapet);
+      const v = [[a1, za], [b1, zb], [b2, zb], [a2, za]].map(([p, z]) => vertex(foot, (p as Vec2)[0], (p as Vec2)[1], z as number));
+      if (sg > 0) foot.indices.push(v[0], v[1], v[2], v[0], v[2], v[3]); else foot.indices.push(v[0], v[2], v[1], v[0], v[3], v[2]);
+    }
     // Under a cover (Cut.cover): the side walls up to the roof and the roof's soffit, edge to edge; the land is the top.
     if (c.cover && i >= c.cover.from && i + 1 <= c.cover.to) {
       const cl = c.cover.clear, ra = c.floor[i] + cl, rb = c.floor[i + 1] + cl;
@@ -1384,7 +1413,7 @@ export function cutMeshes(c: Cut, owns: (x: number, y: number) => boolean): CutM
       const fa = c.floor[i] - 0.3, fb = c.floor[i + 1] - 0.3;
       // Face: from under the floor up to the coping's lip, stained at the foot.
       quad(walls, [[a[0], a[1], fa], [b[0], b[1], fb], [b[0], b[1], lb], [a[0], a[1], la]], into,
-        [wallTint(fa, c.floor[i], ta), wallTint(fb, c.floor[i + 1], tb), wallTint(lb, c.floor[i + 1], tb), wallTint(la, c.floor[i], ta)]);
+        c.foot?.side === sg && TILED.has(c.way) ? TILE : [wallTint(fa, c.floor[i], ta), wallTint(fb, c.floor[i + 1], tb), wallTint(lb, c.floor[i + 1], tb), wallTint(la, c.floor[i], ta)]);
       // The coping: a pale lip over the trench, its top across the parapet, and the parapet's land face.
       const ao = edge(i, sg, -COPING_OVER_M), bo = edge(i + 1, sg, -COPING_OVER_M);
       quad(walls, [[ao[0], ao[1], la], [bo[0], bo[1], lb], [bo[0], bo[1], tb], [ao[0], ao[1], ta]], into, C.coping);
@@ -1395,7 +1424,7 @@ export function cutMeshes(c: Cut, owns: (x: number, y: number) => boolean): CutM
       quad(walls, [[a2[0], a2[1], ta], [b2[0], b2[1], tb], [b2[0], b2[1], rim[i + 1] - 0.4], [a2[0], a2[1], rim[i] - 0.4]], [-into[0], -into[1], 0], C.parapet);
       // The shade band: on the floor along the foot, over the carriageway's bands, as wide as a share of the depth.
       const wa = Math.max(SHADE_MIN_M, Math.min(SHADE_MAX_M, SHADE_PER_M * (rim[i] - c.floor[i]))), wb = Math.max(SHADE_MIN_M, Math.min(SHADE_MAX_M, SHADE_PER_M * (rim[i + 1] - c.floor[i + 1])));
-      const ag = edge(i, sg, -wa), bg = edge(i + 1, sg, -wb), za = c.floor[i] + SHADE_LIFT_M, zb = c.floor[i + 1] + SHADE_LIFT_M;
+      const ag = edge(i, sg, -wa), bg = edge(i + 1, sg, -wb), up = SHADE_LIFT_M + (c.foot?.side === sg ? FOOT_SIDE_M : 0), za = c.floor[i] + up, zb = c.floor[i + 1] + up;
       quad(walls, [[ag[0], ag[1], za], [bg[0], bg[1], zb], [b[0], b[1], zb], [a[0], a[1], za]], [0, 0, 1], [C.shadeEdge, C.shadeEdge, C.shadeFoot, C.shadeFoot]);
       walled++;
     }
@@ -1439,7 +1468,7 @@ export function cutMeshes(c: Cut, owns: (x: number, y: number) => boolean): CutM
     if (p.open) quad(walls, [[l[0], l[1], f + clear], [r[0], r[1], f + clear], [rb[0], rb[1], f + clear], [lb[0], lb[1], f + clear]], [0, 0, -1], C.headwall);
     portals++;
   }
-  return { walls, floor, walled, portals };
+  return { walls, floor, foot, walled, portals };
 }
 
 // ------------------------------------------------------------------ portal clip (engine round 5, R5-C2, issue #263)
