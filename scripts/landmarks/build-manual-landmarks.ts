@@ -471,6 +471,7 @@ import {buildTheCurve} from './the-curve-builder';
 import {buildHillehuis} from './hillehuis-builder';
 import {buildCarrouselCasino} from './carrousel-casino-builder';
 import {buildDePapegaai} from './de-papegaai-builder';
+import {buildDeKrakeling} from './de-krakeling-builder';
 import {buildParadiso} from './paradiso-builder';
 import {buildAllardPierson} from './allard-pierson-builder';
 import {buildMelkweg} from './melkweg-builder';
@@ -1352,7 +1353,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(['sloterdijk-station','hnk-sloterdijk'].includes(id))buildSloterdijkLandmark(id,w,d,helpers);
     else if(['machinegebouw','de-wester'].includes(id))buildWestergasHall(id,w,d,helpers);
     else if(id==='amstel-hotel')buildAmstelHotel(id,w,d,helpers);
-    else if(['zuiveringshal-west','amsterdam-in-motion','de-krakeling'].includes(id))buildZuiveringshallen(id,w,d,helpers);
+    else if(id==='de-krakeling')buildDeKrakeling(helpers);
+    else if(['zuiveringshal-west','amsterdam-in-motion'].includes(id))buildZuiveringshallen(id,w,d,helpers);
     else if(['sexmuseum-venustempel','oude-lutherse-kerk'].includes(id))buildPendingVenueLandmark(id,w,d,helpers);
     else if(['kattenkabinet','pianola-museum'].includes(id))buildSmallMuseumLandmark(id,w,d,helpers);
     else if(id==='sint-jorishof')buildSintJorishof(w,d,helpers);
