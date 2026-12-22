@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Under the canal bridge at the Provincialeweg: the bank whole again, no kerb up a jump (2026-12-22)
+
+`check:viaducts` auto-tram-service-5127-4218 (52.33184, 4.97543) went from 224 to 281 m² of edge faults with the rule that keeps a surveyed street
+under a canal bridge (`surveyedUnder`). The street is right: main had left about 70 m² of it out. Two things came with it that are not:
+
+- **The bank's grass was drawn too** and crumpled where the street's level meets the bridge's lift. Under such a bridge only streets stay;
+  verges and berms are cut as before (`carryGreen`) and the relief shows.
+- **A kerb point on the corner of the lift stood 4 m up**, a spike from the street to the deck. Two bridge kerbs here had done the same before. A
+  kerb line now breaks where it would rise over 1 m at more than 60 % (`withoutJumps`), everywhere in the city.
+
+What is left of the count, 256 m², is main's own 224 plus 32 m² of thin triangles in the flat road that was missing.
+
 ## The checks run on our own machines, and a landing needs their record (2026-12-22)
 
 David: "would it make more sense to have those checks be local checks and we enforce with local rules to keep the build green?" GitHub ran about
