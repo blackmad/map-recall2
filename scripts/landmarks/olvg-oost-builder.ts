@@ -145,7 +145,35 @@ function logo(F: Front, t: number, y: number, o: number, h: number) {
   F.disc(e + 0.05 * h, y + 1.45 * h, 0.42 * h, o, 'red', 16); letters(F, 'x', e - 0.15 * h, y + 1.25 * h, o + 0.05, 0.4 * h, 'pink', 0.16);
 }
 
+/** Low links and the raised forecourt between the wings: roof height and plan of the 3DBAG roof faces that no wing above stands on (they were left open). The 0.72 m one is the gravel roof with skylights of the half-sunk building in the yard (aerial photo). */
+const LINKS: [number, P2[]][] = [
+  [0.72, [[-68, 24.5], [-61, 17.5], [-58.5, 16.5], [-51.5, 29.5], [-47.5, 40.5], [-59, 45.5]]],
+  [8.68, [[71.5, -37], [91.5, -45.5], [93.5, -40], [73.5, -32]]],
+  [3.84, [[-72, 60.5], [-65, 46], [-64, 45.5], [-59, 58], [-70.5, 63]]],
+  [8.94, [[-41, 9.5], [-35, 6.5], [-33.5, 6.5], [-31.5, 12], [-35, 13.5], [-39, 13.5]]],
+  [5.08, [[-106.5, 1], [-106, 0], [-103, -1.5], [-100, 5.5], [-101, 10], [-103, 11.5]]],
+  [4.89, [[66.5, -48.5], [69.5, -50], [71.5, -46], [71, -39.5], [70, -40]]],
+  [5.5, [[36.5, -49], [38, -49.5], [42, -40.5], [38, -38.5], [36.5, -42.5]]],
+  [4.01, [[-98, 67.5], [-86, 96], [-87, 95.5], [-98, 68.5]]],
+  [8.06, [[-64.5, 33], [-63, 32.5], [-58, 43], [-60, 43.5]]],
+  [6.97, [[-69.5, 60], [-62, 56.5], [-61, 57], [-60.5, 58.5], [-69, 62]]],
+  [8.94, [[-51.5, 29], [-50, 28.5], [-46, 40], [-47, 40.5]]],
+  [3.66, [[-30, -13], [-28, -14.5], [-24, -15.5], [-23.5, -14], [-29, -11.5]]],
+  [5.5, [[24.5, -45], [25, -45], [29, -35], [28, -35.5]]],
+  [3.7, [[-59.5, -8], [-54, -9.5], [-54, -8.5], [-59.5, -6]]],
+  [3.78, [[-93.5, 37.5], [-88, 35], [-87.5, 36.5], [-93.5, 38.5]]],
+  [4.87, [[-93, 34], [-90.5, 33], [-88.5, 34], [-89, 35], [-94, 37]]],
+  [8.84, [[-58, 16.5], [-56.5, 15.5], [-55, 19], [-56.5, 20]]],
+  [3.49, [[35, -53.5], [36.5, -54], [38, -50], [36.5, -49.5]]],
+  [8.9, [[-103, 12], [-102, 11.5], [-100, 17], [-101, 17.5]]]];
+
 export function buildOlvgOost(_w: number, _d: number, b: BuildingTools) {
+  for (const [y, ring] of LINKS) {
+    const slab = (y0: number, y1: number, c: Col) => b.add(new T.ExtrudeGeometry(new T.Shape(ring.map(p => new T.Vector2(...p))), {depth: y1 - y0, bevelEnabled: false}).rotateX(Math.PI / 2).translate(0, y1, 0), c);
+    const glazed = y === 6.97 || y === 8.06; // the glass link at the back of the ambulance yard (panorama 2024-10-02, Eerste Oosterparkstraat)
+    slab(0, glazed ? y - 0.4 : y, glazed ? 'canopyGlass' : 'copper');
+    if (glazed) slab(y - 0.4, y, 'copper');
+  }
   const acc = new Acc(b), blocks: Block[] = [], designs = new Map<string, (F: Front, side: Side, mid: P2) => Wall | null>();
   const plain = new Map<string, Col>();
   const add = (id: string, ring: P2[], top: number, c: Col, d: (F: Front, side: Side, mid: P2) => Wall | null = () => null, o: {base?: number; roof?: Col | false} = {}) => {

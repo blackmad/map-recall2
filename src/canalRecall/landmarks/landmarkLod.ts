@@ -298,8 +298,8 @@ export const LOD2_MIN_ALPHA = 0.5;
 export const LOD2_GUARD_SKIP_IDS: ReadonlySet<string> = new Set(['molenwerf-2-10', 'staal-pythagoras-zuid', 'herengracht-155-165', 'singel-184-208',
   // low-poly upgrade 2026-12-17: podium-plus-slab blocks with no slender stage; the guard's uncapped re-bake doubled them
   'oba-bijlmerplein', 'oba-reigersbos', 'spinoza20first', 'oba-buitenveldert',
-  // weak landmarks round 4 (2026-12-22): cable masts over a folded roof, stoops and neck gables, and the villa's chimneys read as lost surface
-  'hortus-greenhouses', 'kloveniersburgwal-29-39', 'moco-museum',
+  // weak landmarks round 4 (2026-12-22): cable masts over a folded roof, stoops and neck gables, the villa's chimneys and the Scheepvaarthuis turrets read as lost surface
+  'hortus-greenhouses', 'kloveniersburgwal-29-39', 'moco-museum', 'scheepvaarthuis',
   // a long housing row of one height it re-baked uncapped at 74 KB (2026-12-22)
   'gulden-nigellestraat']);
 

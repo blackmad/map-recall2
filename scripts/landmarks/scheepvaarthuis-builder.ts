@@ -217,7 +217,10 @@ export function buildScheepvaarthuis(b: BuildingTools) {
   const all: P2[] = [[1.2, 3.6], ...UP, [21.2, 23.6]];
   const party = own(S1, C0), cA = own(C0, C1), cB = own(C1, C2), cC = own(C2, E0);
   rear(party, [[party.len, DECK], [SLOPE, DECK], [0, EAVE - 0.1]], 'brick', [[18.6, 20.4], [21.6, 23.6]], 3.6, t => t < 4.5, 'ochre'); // over the roof of Binnenkant 12
-  rear(cA, [[cA.len, DECK], [0, DECK]], 'brick', all, 3.0, undefined, 'ochre'); rear(cB, [[cB.len, DECK], [0, DECK]], 'brick', all, 3.0, undefined, 'ochre'); rear(cC, [[cC.len, EAVE - 0.1], [cC.len - SLOPE, DECK], [0, DECK]], 'brick', all, 3.0, (t, y) => y > 20 && t > 9, 'ochre');
+  rear(cA, [[cA.len, DECK], [0, DECK]], 'brick', all.slice(1), 3.0, undefined, 'ochre'); rear(cB, [[cB.len, DECK], [0, DECK]], 'brick', all.slice(1), 3.0, undefined, 'ochre'); rear(cC, [[cC.len, EAVE - 0.1], [cC.len - SLOPE, DECK], [0, DECK]], 'brick', all.slice(1), 3.0, (t, y) => y > 20 && t > 9, 'ochre');
+
+  // The one-storey kitchens that fill the court (BAG plan, 3DBAG roof at 2.5 to 3.9 m); the court walls have no ground-floor windows behind them.
+  b.add(new T.ExtrudeGeometry(new T.Shape([C0, C1, C2, E0, B3, B4, B5].map(p => new T.Vector2(...p))), {depth: 3.8, bevelEnabled: false}).rotateX(Math.PI / 2).translate(0, 3.8, 0), 'concrete');
 
   // --- roof of the block: zinc slopes round a flat top ---------------------------------------------------------------------------------------------
   const cut = (p: P2, q: P2, d: number, r: P2, s: P2, e: number): P2 => { // where two edges meet after moving d and e metres into the block
@@ -306,7 +309,7 @@ export function buildScheepvaarthuis(b: BuildingTools) {
   { const f = quay; solid(f, 6.4, 8.8, 4.45, 7.4, 0, 0.75, 'white'); for (const t of [6.98, 7.6, 8.22]) { f.face(rect(t - 0.25, t + 0.25, 5.4, 7.1), [], 0.81, 'glass'); } f.box(9.3, 12.0, 4.75, 4.9, 0, 0.7, 'stone'); for (let i = 0; i <= 12; i++) f.box(9.32 + i * 0.22, 9.36 + i * 0.22, 4.9, 5.85, 0.62, 0.67, 'dark'); f.box(9.3, 12.0, 5.85, 5.92, 0.6, 0.69, 'dark'); }
   house(lane, 0, 13.2, 'pink', 4, 3, {small: true}); house(lane, 13.2, 19.0, 'red', 3, 2); house(lane, 19.0, 24.6, 'red', 3, 0); house(lane, 24.6, 30.4, 'red', 3, 2); house(lane, 30.4, 37.2, 'red', 3, 0); house(lane, 37.2, lane.len, 'red', 3, 1, {base: true});
   const HW: P2[] = [[1.0, 2.9], [4.9, 6.7], [8.2, 9.9]], wing: P2[] = [B0, B1, B2, E0, B3, B4, B5], n = wing.length;
-  for (let k = 2; k < n; k++) { const f = own(wing[k], wing[(k + 1) % n]); rear(f, [[f.len, TOP], [0, TOP]], 'red', k === n - 1 || k === 3 ? [] : HW, 3.1); f.box(0, f.len, TOP - 0.25, TOP + 0.12, 0, 0.15, 'white'); }
+  for (let k = 2; k < n; k++) { const f = own(wing[k], wing[(k + 1) % n]); rear(f, [[f.len, TOP], [0, TOP]], 'red', k === n - 1 || k === 3 ? [] : k > 3 ? HW.slice(1) : HW, 3.1); f.box(0, f.len, TOP - 0.25, TOP + 0.12, 0, 0.15, 'white'); }
   const inset = wing.map((p, i) => cut(wing[(i + n - 1) % n], p, i === 0 || i > 2 ? 0.25 : 1.35, p, wing[(i + 1) % n], i < 2 ? 1.35 : 0.25));
   wing.forEach((p, i) => { const q = wing[(i + 1) % n], y = i === n - 1 ? -0.012 : i % 2 * 0.012; roof(b, [lift(p, TOP + 0.02 + y), lift(q, TOP + 0.02 + y), lift(inset[(i + 1) % n], 14.3 + y), lift(inset[i], 14.3 + y)], 'slate'); }); flat(inset, 14.295, 'dark'); flat(wing, TOP + 0.015, 'concrete');
   for (const [f, t, c] of [[lane, 16.1, 'red'], [lane, 21.8, 'concrete'], [lane, 27.5, 'red'], [lane, 33.8, 'concrete'], [quay, 2.9, 'concrete'], [quay, 11.2, 'concrete']] as [Front, number, Col][]) {

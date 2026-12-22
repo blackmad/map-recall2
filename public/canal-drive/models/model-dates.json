@@ -4122,8 +4122,8 @@
       "dateSource": "asset-update"
     },
     "gulden-nigellestraat.lod2": {
-      "updatedAt": "2026-12-11T10:41:53.612Z",
-      "version": "f60c194047fa6362",
+      "updatedAt": "2026-12-22T21:42:05.332Z",
+      "version": "7d9eee98a22ec76c",
       "dateSource": "asset-update"
     },
     "haarlemmerhof-molenwerf": {
@@ -6097,8 +6097,13 @@
       "dateSource": "asset-update"
     },
     "jodenbreestraat-11.lod1": {
-      "updatedAt": "2026-12-22T16:48:00.495Z",
-      "version": "543140f9d4a07c95",
+      "updatedAt": "2026-12-22T21:34:25.288Z",
+      "version": "36768f00208a44dc",
+      "dateSource": "asset-update"
+    },
+    "jodenbreestraat-11.lod2": {
+      "updatedAt": "2026-12-22T21:42:25.876Z",
+      "version": "d46320f2b457e4b5",
       "dateSource": "asset-update"
     },
     "john-blankenstein-toren": {
@@ -8442,8 +8447,13 @@
       "dateSource": "asset-update"
     },
     "mozes-en-aaronkerk.lod1": {
-      "updatedAt": "2026-12-22T16:23:20.887Z",
-      "version": "775d726935a8ef7e",
+      "updatedAt": "2026-12-22T21:34:25.076Z",
+      "version": "ea10f3c8c992d868",
+      "dateSource": "asset-update"
+    },
+    "mozes-en-aaronkerk.lod2": {
+      "updatedAt": "2026-12-22T21:43:02.744Z",
+      "version": "692dfae435f004d2",
       "dateSource": "asset-update"
     },
     "muiderkerk": {
@@ -9342,8 +9352,8 @@
       "dateSource": "asset-update"
     },
     "olvg-oost": {
-      "updatedAt": "2026-12-22T20:53:41.776Z",
-      "version": "01050d913b0f83ba",
+      "updatedAt": "2026-12-22T21:59:35.021Z",
+      "version": "46f6c69c6170c1a8",
       "dateSource": "asset-update"
     },
     "olvg-oost.lod1": {
@@ -11157,8 +11167,8 @@
       "dateSource": "asset-update"
     },
     "scheepvaarthuis": {
-      "updatedAt": "2026-12-22T19:39:05.104Z",
-      "version": "c5a1dc47a3def740",
+      "updatedAt": "2026-12-22T21:59:34.677Z",
+      "version": "eaca90e4cb3928d4",
       "dateSource": "asset-update"
     },
     "scheepvaarthuis.lod1": {
@@ -13057,8 +13067,8 @@
       "dateSource": "asset-update"
     },
     "volewijkshof.lod2": {
-      "updatedAt": "2026-12-22T20:17:40.036Z",
-      "version": "cfe729fa95493ce5",
+      "updatedAt": "2026-12-22T21:35:17.588Z",
+      "version": "ae9b8c5a7e21f00c",
       "dateSource": "asset-update"
     },
     "volkshotel": {
