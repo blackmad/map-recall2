@@ -69,6 +69,8 @@ test('the first ride starts at once, shows every sign and asks nothing', async (
   await expect(card.locator('#arrival-met .enamel-sign').first()).toBeVisible();
   await card.locator('.arrival-details-toggle').click();
   await expect(card).not.toContainText('%');
+  // No stopwatch, score or record either.
+  await expect(card).not.toContainText(/\d:\d\d|points|personal best/i);
   await shot(page, 'arrival');
 
   // The next ride is not a first ride: what it shows as new is still only what was never met.
@@ -82,6 +84,31 @@ test('the first ride starts at once, shows every sign and asks nothing', async (
   console.log('next', JSON.stringify(next));
   expect(next.first).toBe(false);
   expect(next.met).toBe(true);
+
+  // With this minute's card spent, a met street shows its sign instead of being withheld and named afterwards.
+  const spent = await page.evaluate(() => {
+    const g = (window as any).canalRecallGame;
+    const names = [...new Set((g._routeNamesAhead(10).names as string[]).filter(Boolean))];
+    for (const name of names) g.recall.expose(g._recallFeatureAt(name, g.player.x, g.player.y));
+    g._metMemo = null; g.revealedNames.clear(); g._teachRide.metNames = [];
+    g._questionBudget = { asks: [g.raceTime] };
+    const path = g.routePath;
+    let withheld = 0, shown = 0;
+    const spentAt = g.raceTime;
+    for (let i = 1; i < path.length && g.raceTime < spentAt + 50; i++) {
+      g.player.x = path[i].x; g.player.y = path[i].y; g.player.speed = 60; g.raceTime += 0.2;
+      g.player.angle = Math.atan2(path[i].y - path[i - 1].y, path[i].x - path[i - 1].x);
+      const name = g._routeQuestionRoadName(g.player.angle);
+      if (name && !g.revealedNames.has(name) && !g.learnedNames.has(name)) { if (g._showsNameUnasked(name)) shown++; else withheld++; }
+      for (let k = 0; k < 8; k++) g._updateCanalQuiz(0.1);
+      if (g._silentPass || g.quizPromptKind === 'route' && g.quizPromptName) withheld++;
+    }
+    return { withheld, shown, revealed: g.revealedNames.size };
+  });
+  console.log('spent', JSON.stringify(spent));
+  expect(spent.withheld).toBe(0);
+  expect(spent.shown).toBeGreaterThan(0);
+  expect(spent.revealed).toBeGreaterThan(0);
 });
 
 test('settings are one key away once riding', async ({ page }) => {

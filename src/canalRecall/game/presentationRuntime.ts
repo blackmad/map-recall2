@@ -1276,7 +1276,7 @@ export class GamePresentationRuntime {
         learned: !!roadName && this.learnedNames.has(roadName),
         // A bridge deck prints under its official spelling once it may show.
         shownName: roadName ? displayBridgeName(bridgeDisplayNamesOf(this.bridges), roadName) : '',
-        teaches: !!roadName && !!(this as unknown as { _teachesFirstMeeting?(name: string): boolean })._teachesFirstMeeting?.(roadName),
+        teaches: !!roadName && !!(this as unknown as { _showsNameUnasked?(name: string): boolean })._showsNameUnasked?.(roadName),
       });
       visibleRouteName = plaque.routeName;
       routeAnswerHidden = plaque.answerHidden;
@@ -1985,7 +1985,8 @@ export class GamePresentationRuntime {
     const stats = [];
     if (!taught && this.quizAttempts > 0) stats.push({ label: profile.recallNoun.toLowerCase(), value: `${this.quizCorrect}/${this.quizAttempts}` });
     if (!taught && gamey && this.quizAttempts > 0) stats.push({ label: tr('ride.stat.points').toLowerCase(), value: String(this._runArrivalPoints() ?? this.quizPoints) });
-    stats.push({ label: '', value: this.hud.formatTime(this.raceTime).slice(0, -2) });
+    // No stopwatch on a ride that teaches: a time is a grade too.
+    if (!taught) stats.push({ label: '', value: this.hud.formatTime(this.raceTime).slice(0, -2) });
     stats.push({ label: '', value: `${(this._playerDistancePx() / PIXELS_PER_METER / 1000).toFixed(2)} km` });
 
     const trail = this._shareTrail?.points && this._shareTrail.points.length >= 2 ? this._shareTrail.points : this.routePath;
@@ -2033,7 +2034,7 @@ export class GamePresentationRuntime {
       if (this._finishPlaceStreakLabel) knowledge.push(this._finishPlaceStreakLabel);
     }
     let best: string | null = null;
-    if (this._raceKey) {
+    if (!taught && this._raceKey) {
       const stored = getBestTime(localStorage, this._raceKey);
       if (stored && (this._bestJustSet || this.raceTime <= stored.time)) best = tr('ride.personalBest.new');
       else if (stored) best = tr('ride.personalBest.old', { time: this.hud.formatTime(stored.time) });
@@ -2045,7 +2046,7 @@ export class GamePresentationRuntime {
       known(difficultyKey) ? tr(difficultyKey) : String(this.routeDifficulty || ''),
       profile.label,
       known(viewKey) ? tr(viewKey) : String(this.viewMode || ''),
-      gamey && this.quizBestStreak >= 2 ? tr('ride.bestStreak', { count: this.quizBestStreak }) : '',
+      !taught && gamey && this.quizBestStreak >= 2 ? tr('ride.bestStreak', { count: this.quizBestStreak }) : '',
     ].filter(Boolean).join('  ·  ');
     const passportFresh = this._finishPassportFresh || [];
 
@@ -2060,7 +2061,7 @@ export class GamePresentationRuntime {
       ink: inkMap(trail),
       numbers: numbersLine(stats),
       actions,
-      details: { ribbon, run: runText, visit, knowledge, best, settings },
+      details: { ribbon, run: taught ? null : runText, visit, knowledge, best, settings },
       stamp: passportFresh.length ? { name: passportFresh[0], more: passportFresh.length - 1 } : null,
     };
   }

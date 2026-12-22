@@ -6406,6 +6406,7 @@
     if (input.metOnRoute <= 0) return "mission.teach.new";
     return input.metOnRoute === 1 ? "mission.teach.metOne" : "mission.teach.metMany";
   }
+  var TEACH_ASKS_PER_MINUTE = 1;
 
   // src/canalRecall/game/routeSelection.ts
   function nearestRouteIndex(route, player) {
@@ -6711,6 +6712,11 @@ Learned names, exploration collection, personal bests, route settings and the ho
       if (this.learnedNames.has(name) || this.revealedNames.has(name)) return false;
       return !this._hasMetName(name);
     }
+    /** Whether the plaque prints this street from the first frame on it: never met, or met with no card to spare for it. */
+    _showsNameUnasked(name) {
+      if (!name || !this._teachRide || name === this.quizPromptName) return false;
+      return this._teachesFirstMeeting(name) || this._budgetForRouteName(name).action !== "ask";
+    }
     /** `recall.hasMet`, remembered for the ride: the plaque asks on every frame and the store walks every name. */
     _hasMetName(name) {
       const memo = this._metMemo ||= /* @__PURE__ */ new Map();
@@ -6762,13 +6768,17 @@ Learned names, exploration collection, personal bests, route settings and the ho
     }
     /** Name the street now (the sign goes up as it would after a right answer) and file the meeting as exposure. */
     _teachName(name) {
+      this._showSign(name);
+      if (this._teachRide && !this._teachRide.metNames.includes(name)) this._teachRide.metNames.push(name);
+    }
+    /** Put a street's sign up unasked: revealed for the ride, and filed as exposure. */
+    _showSign(name) {
       this.quizCurrentName = name;
       this._revealName(name);
       this._signReveal = { name, at: performance.now() };
       const feature = this.player ? this._recallFeatureAt(name, this.player.x, this.player.y) : null;
       if (feature) this.recall?.expose?.(feature);
       this._metMemo?.set(name, true);
-      if (this._teachRide && !this._teachRide.metNames.includes(name)) this._teachRide.metNames.push(name);
     }
     /** Street names along the planned route from the rider on, one every `stepM` metres, with the route index of each. */
     _routeNamesAhead(stepM, max = 600) {
@@ -7016,6 +7026,10 @@ Learned names, exploration collection, personal bests, route settings and the ho
         }
         const verdict = this._budgetForRouteName(decision.name);
         if (verdict.action !== "ask") {
+          if (this._teachRide) {
+            this._showSign(decision.name);
+            return;
+          }
           this.quizCurrentName = decision.name;
           if (verdict.action === "reveal-after-pass") this._beginSilentPass(decision.name);
           return;
@@ -7430,6 +7444,7 @@ Learned names, exploration collection, personal bests, route settings and the ho
       if (this._teachRide?.firstRide) return 0;
       if (typeof this.maxAsksPerMinute === "number") return this.maxAsksPerMinute;
       const prefs = (this._overlay ?? window.CanalRecallOverlay?.getOverlay?.())?.store.getState().prefs;
+      if (this._teachRide) return Math.min(TEACH_ASKS_PER_MINUTE, prefs?.maxAsksPerMinute ?? TEACH_ASKS_PER_MINUTE);
       return prefs?.maxAsksPerMinute;
     }
     /** Classify the name under the vehicle for the question budget. */

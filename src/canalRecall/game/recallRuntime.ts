@@ -63,7 +63,7 @@ import { bridgeNameAskable } from './notableBridges';
 import { bridgeWayNetwork, carriedStreetName, isBridgeWayName, routeQuestionRoadName } from './bridgeStreetName';
 import { nearestRouteIndex } from './routeSelection';
 import { findSecondMeeting } from './secondChance';
-import { teachFirstBriefKey, teachFirstEnabled } from './teachFirst';
+import { TEACH_ASKS_PER_MINUTE, teachFirstBriefKey, teachFirstEnabled } from './teachFirst';
 import { acceptedBridgeAnswers, bridgeDisplayNamesOf, displayBridgeName } from '../bridgeDisplayNames';
 import { clearLandmarkReviews } from './landmarkReview';
 
@@ -315,6 +315,12 @@ export class GameRecallRuntime {
     return !this._hasMetName(name);
   }
 
+  /** Whether the plaque prints this street from the first frame on it: never met, or met with no card to spare for it. */
+  _showsNameUnasked(name: string): boolean {
+    if (!name || !this._teachRide || name === this.quizPromptName) return false;
+    return this._teachesFirstMeeting(name) || this._budgetForRouteName(name).action !== 'ask';
+  }
+
   /** `recall.hasMet`, remembered for the ride: the plaque asks on every frame and the store walks every name. */
   _hasMetName(name: string): boolean {
     const memo = (this._metMemo ||= new Map<string, boolean>());
@@ -370,13 +376,18 @@ export class GameRecallRuntime {
 
   /** Name the street now (the sign goes up as it would after a right answer) and file the meeting as exposure. */
   _teachName(name: string): void {
+    this._showSign(name);
+    if (this._teachRide && !this._teachRide.metNames.includes(name)) this._teachRide.metNames.push(name);
+  }
+
+  /** Put a street's sign up unasked: revealed for the ride, and filed as exposure. */
+  _showSign(name: string): void {
     this.quizCurrentName = name;
     this._revealName(name);
     this._signReveal = { name, at: performance.now() };
     const feature = this.player ? this._recallFeatureAt(name, this.player.x, this.player.y) : null;
     if (feature) this.recall?.expose?.(feature);
     this._metMemo?.set(name, true);
-    if (this._teachRide && !this._teachRide.metNames.includes(name)) this._teachRide.metNames.push(name);
   }
 
   /** Street names along the planned route from the rider on, one every `stepM` metres, with the route index of each. */
@@ -667,6 +678,8 @@ export class GameRecallRuntime {
       }
       const verdict = this._budgetForRouteName(decision.name);
       if (verdict.action !== 'ask') {
+        // Teach first: a met street that is not asked shows its sign at once, not "???" and its name afterwards.
+        if (this._teachRide) { this._showSign(decision.name); return; }
         this.quizCurrentName = decision.name;
         if (verdict.action === 'reveal-after-pass') this._beginSilentPass(decision.name);
         return;
@@ -1145,6 +1158,7 @@ export class GameRecallRuntime {
     if (this._teachRide?.firstRide) return 0;
     if (typeof this.maxAsksPerMinute === 'number') return this.maxAsksPerMinute;
     const prefs = (this._overlay ?? window.CanalRecallOverlay?.getOverlay?.())?.store.getState().prefs;
+    if (this._teachRide) return Math.min(TEACH_ASKS_PER_MINUTE, prefs?.maxAsksPerMinute ?? TEACH_ASKS_PER_MINUTE);
     return prefs?.maxAsksPerMinute;
   }
 

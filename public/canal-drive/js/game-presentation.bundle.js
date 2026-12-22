@@ -13922,7 +13922,7 @@
           learned: !!roadName && this.learnedNames.has(roadName),
           // A bridge deck prints under its official spelling once it may show.
           shownName: roadName ? displayBridgeName(bridgeDisplayNamesOf(this.bridges), roadName) : "",
-          teaches: !!roadName && !!this._teachesFirstMeeting?.(roadName)
+          teaches: !!roadName && !!this._showsNameUnasked?.(roadName)
         });
         visibleRouteName = plaque.routeName;
         routeAnswerHidden = plaque.answerHidden;
@@ -14565,7 +14565,7 @@
       const stats = [];
       if (!taught && this.quizAttempts > 0) stats.push({ label: profile.recallNoun.toLowerCase(), value: `${this.quizCorrect}/${this.quizAttempts}` });
       if (!taught && gamey && this.quizAttempts > 0) stats.push({ label: t("ride.stat.points").toLowerCase(), value: String(this._runArrivalPoints() ?? this.quizPoints) });
-      stats.push({ label: "", value: this.hud.formatTime(this.raceTime).slice(0, -2) });
+      if (!taught) stats.push({ label: "", value: this.hud.formatTime(this.raceTime).slice(0, -2) });
       stats.push({ label: "", value: `${(this._playerDistancePx() / PIXELS_PER_METER / 1e3).toFixed(2)} km` });
       const trail = this._shareTrail?.points && this._shareTrail.points.length >= 2 ? this._shareTrail.points : this.routePath;
       const runText = this._runArrivalLine();
@@ -14611,7 +14611,7 @@
         if (this._finishPlaceStreakLabel) knowledge.push(this._finishPlaceStreakLabel);
       }
       let best = null;
-      if (this._raceKey) {
+      if (!taught && this._raceKey) {
         const stored = getBestTime(localStorage, this._raceKey);
         if (stored && (this._bestJustSet || this.raceTime <= stored.time)) best = t("ride.personalBest.new");
         else if (stored) best = t("ride.personalBest.old", { time: this.hud.formatTime(stored.time) });
@@ -14623,7 +14623,7 @@
         known(difficultyKey) ? t(difficultyKey) : String(this.routeDifficulty || ""),
         profile.label,
         known(viewKey) ? t(viewKey) : String(this.viewMode || ""),
-        gamey && this.quizBestStreak >= 2 ? t("ride.bestStreak", { count: this.quizBestStreak }) : ""
+        !taught && gamey && this.quizBestStreak >= 2 ? t("ride.bestStreak", { count: this.quizBestStreak }) : ""
       ].filter(Boolean).join("  \xB7  ");
       const passportFresh = this._finishPassportFresh || [];
       return {
@@ -14637,7 +14637,7 @@
         ink: inkMap(trail),
         numbers: numbersLine(stats),
         actions,
-        details: { ribbon, run: runText, visit, knowledge, best, settings },
+        details: { ribbon, run: taught ? null : runText, visit, knowledge, best, settings },
         stamp: passportFresh.length ? { name: passportFresh[0], more: passportFresh.length - 1 } : null
       };
     }

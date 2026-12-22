@@ -34,6 +34,12 @@ export function teachFirstBriefKey(input: { firstRide: boolean; metOnRoute: numb
 }
 
 /** Whether a landmark has been named to the rider before: asked, noticed, or shown on a card on an earlier ride. */
+/**
+ * Street cards a minute once a rider has met streets. A first ride meets about ten, and the ordinary budget would
+ * ask them all on the second one, stopping the bike each time. A met street that is not asked shows its sign.
+ */
+export const TEACH_ASKS_PER_MINUTE = 1;
+
 export function landmarkMet(
   landmark: { id: string; name: string },
   known: { reviews: Record<string, unknown>; sightings: Record<string, unknown>; seenNames: readonly string[] },
