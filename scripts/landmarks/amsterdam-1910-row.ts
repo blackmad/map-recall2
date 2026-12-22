@@ -19,7 +19,7 @@ const BARE = {rise: 0.03, ring: {th: 0.02}};
 /** The head over an opening: a flat brick course, a white block, a half round of patterned brick, a round-headed window, cream blocks at both ends, a shallow relieving arch with the wall's own brick under it. */
 export type Head = 'flat' | 'lintel' | 'white' | 'field' | 'round' | 'blocks' | 'arch';
 /** `t` along the front from the viewer's left; `door` the lowest floor with balcony doors; `side` narrow lights to both sides, their distance from t. */
-export interface Bay {t: number; w?: number; door?: number; wide?: number; side?: number; grid?: boolean; /** one window under a round-cornered arch on every floor */ arched?: boolean; /** another head on the top floor */ top?: Head; /** only these floors */ floors?: number[]; /** two narrow windows this far to both sides of t, under one stone lintel each floor */ pair?: number; /** the sill this much higher, for a small window over a stair */ raise?: number}
+export interface Bay {t: number; w?: number; door?: number; wide?: number; side?: number; grid?: boolean; /** one window under a round-cornered arch on every floor */ arched?: boolean; /** another head on the top floor */ top?: Head; /** its own head on every floor it stands on */ head?: Head; /** only these floors */ floors?: number[]; /** two narrow windows this far to both sides of t, under one stone lintel each floor */ pair?: number; /** the sill this much higher, for a small window over a stair */ raise?: number}
 /** A brick bay standing out on canted sides over the floors `on`, with a railing on its flat top. */
 export interface Oriel {t: number; w: number; on: number[]; depth?: number; /** runs up into the gutter, which turns round it */ up?: number; /** boarded white, its middle light in three */ white?: boolean}
 /** A gable from its shoulder up to its top, one half: [distance from the middle, height]. */
@@ -104,7 +104,7 @@ function oriel(b: BuildingTools, p: Pen, look: Look, v: Oriel, S: Floor[], low: 
 export function front(b: BuildingTools, a: P2, z: P2, o: Front) {
   const p = new Pen(b, {a, b: z}), W = length(p.f), holes: Pt[][] = [], k = o.k ?? BRICK, e = o.slope.eaves, foot = o.foot === undefined ? 4 : Math.min(o.foot, o.S[0].floor), top = o.arches?.length ? foot - 0.95 : Math.min(3.05, foot - 0.45);
   const g: Ground = o.foot === undefined ? o.g : {...o.g, foot, doors: o.g.doors?.map(d => ({...d, h: top}))};
-  for (const c of o.bays) for (const [i, s] of o.S.entries()) if (!c.floors || c.floors.includes(i)) opening(p, holes, k, c, s, i, (c.arched ? 'round' : i === o.S.length - 1 ? c.top : undefined) ?? o.heads?.[i] ?? 'flat');
+  for (const c of o.bays) for (const [i, s] of o.S.entries()) if (!c.floors || c.floors.includes(i)) opening(p, holes, k, c, s, i, (c.arched ? 'round' : c.head ?? (i === o.S.length - 1 ? c.top : undefined)) ?? o.heads?.[i] ?? 'flat');
   for (const v of o.oriels ?? []) oriel(b, p, k, v, o.S, foot);
   if (o.band !== null) bands(p, o.band ?? BAND, o.bandYs ?? o.S.flatMap(s => [s.sill - 0.45, s.head - 0.55]), 0, W, holes, 0.08, 0.008);
   for (const c of o.bays) if (c.door !== undefined) for (const [i, s] of o.S.entries()) if (i >= c.door && (!c.floors || c.floors.includes(i))) { const w = c.w ?? 1.15; balcony(p, k, {t: c.t, w: c.wide ?? w + (w > 1.75 ? 0.75 : 0.7), top: s.floor, corbel: 'bracket', gap: o.iron ?? 0.2}); }

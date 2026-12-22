@@ -1,0 +1,39 @@
+{
+ "id": "mar-319-335",
+ "name": "Marnixstraat 319-335",
+ "heightMetres": 21.0,
+ "bagYear": 1886,
+ "galleryView": {
+  "theta": 0.6,
+  "phi": 1.2
+ },
+ "surveyedSource": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)",
+ "materialOverrides": {
+  "brick": "#7d6c62",
+  "greyBrick": "#96614f",
+  "sandstone": "#8a5f50",
+  "red": "#a5674e",
+  "slate": "#66655f",
+  "ochre": "#e4e2d8",
+  "white": "#e4e1d6",
+  "frame": "#e4e2d8",
+  "green": "#2b3230",
+  "bronze": "#7a4a33",
+  "copper": "#55565a",
+  "stone": "#a5a49c",
+  "concrete": "#6d7478",
+  "dark": "#1f2422",
+  "pink": "#938974",
+  "gold": "#ab8b70",
+  "glass": "#3b4448",
+  "blue": "#454c4c"
+ },
+ "attribution": {
+  "title": "Marnixstraat 319-335 (1886)",
+  "author": "Map Recall",
+  "sourceUrl": "https://data.amsterdam.nl/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+ }
+}

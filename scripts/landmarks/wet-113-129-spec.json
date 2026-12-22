@@ -1,0 +1,39 @@
+{
+ "id": "wet-113-129",
+ "name": "Weteringschans 113-129",
+ "heightMetres": 20.2,
+ "bagYear": 1867,
+ "galleryView": {
+  "theta": 0.6,
+  "phi": 1.2
+ },
+ "surveyedSource": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)",
+ "materialOverrides": {
+  "brick": "#7a6456",
+  "greyBrick": "#8f5b49",
+  "sandstone": "#735b4e",
+  "red": "#8c3a30",
+  "slate": "#55585b",
+  "ochre": "#e2dfd2",
+  "white": "#e4e1d6",
+  "frame": "#e4e2d8",
+  "green": "#2b3230",
+  "bronze": "#7a4a33",
+  "copper": "#55565a",
+  "stone": "#b0ab9d",
+  "concrete": "#59646c",
+  "dark": "#1f2422",
+  "pink": "#938974",
+  "gold": "#b39c70",
+  "glass": "#3b4448",
+  "blue": "#4a484a"
+ },
+ "attribution": {
+  "title": "Weteringschans 113-129 (1867)",
+  "author": "Map Recall",
+  "sourceUrl": "https://data.amsterdam.nl/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+ }
+}
