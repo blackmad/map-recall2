@@ -83,7 +83,7 @@ export function postwarFrontFor(year: number, storeys: number, blockSeed: string
 /** A long slab of six storeys or more: both in the sample (1958 and 1972) carry a balustrade the length of every storey. */
 export const DECK = { storeys: 6, lengthM: 35, depth: 1.2 } as const;
 export const STACK = { halfW: 1.45, depth: 1.1, framedDepth: 0.75, slab: 0.16, rail: 1.0, bars: 9, maxStacks: 6, maxStoreys: 8, trisPerFloor: 68 } as const;
-const SLAB_HEX = '#cfccc3', FRAME_HEX = '#efece4', GLASS_HEX = '#5d6f7c';
+const SLAB_HEX = '#cfccc3', FRAME_HEX = '#efece4', GLASS_HEX = '#3b444a';
 
 /**
  * The window axes that carry a stack: either side of the stair door, as a portiek flat has them, and again every five axes;

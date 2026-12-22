@@ -2,6 +2,7 @@
 // each of its styles; door items need a door; choices are deterministic; the triangle budgets hold;
 // ornaments are all-or-nothing; generic components turn up in a sample city and explicit assemblies
 // require their recipe; extras only exist in the near chunk.
+import type { PostwarFront } from '../src/canalRecall/postwarKit/fronts.js';
 import assert from 'node:assert/strict';
 import { ExtraSink, EXTRA_BUDGET, ORNAMENT_COMPONENTS, ROOF_COMPONENTS, WALL_COMPONENTS, COMPONENT_COUNT, chanceFor, wallExtras, extraUsage, type ExtraContext } from '../src/canalRecall/facadeExtras.ts';
 import { buildFeatureChunk, ORIGIN } from '../src/canalRecall/threeBuildingFeatures.ts';
@@ -62,11 +63,14 @@ const rowDressFor = (c: ExtraContext): ExtraContext => {
     { x0: L / 2, x1: L, shape: 'round', dressing: 'arch-ring', storeys: [2] },
   ], warehouseBays: [{ x0: L * 0.3, x1: L * 0.7, shutterHex: '#2f4a3a', quoins: true, hoist: true, sideBays: 1 }], stoop: { end: 'start' }, balcony: { storeys: [1], axis: 'centre' }, erker: { storeys: [2], kind: 'canted', roofBalcony: true, side: 'right' }, floorsM: [3.4, 6.4], groundWalls: [{ x0: 0, x1: L, hex: '#e8e4da', top: 'scrolled' }], basements: [{ x0: 0, x1: L, hex: '#5a5a58', head: 'segmental', doors: [[0.5, 1.4]] }], glazing: { kind: 'sash', frameM: 0.08, barM: 0.03, panes: 8 }, doorcase: { material: 'stone', top: 'entablature', fanlight: true }, windowShare: 0.75, shopFront: { frameHex: '#2c2824', doorEnd: 'start' } } } as ExtraContext;
 };
+const STATED_FRONT: Readonly<Record<string, PostwarFront>> = { 'postwar-balcony-stacks': { balcony: 'framed', front: 'panel', frontHex: '#e4e2da' }, 'postwar-floor-bands': { bands: true }, 'postwar-window-panels': { panelHex: '#c3c8c8' } };
 const componentWall = (id: string, style: FacadeStyle): ExtraContext => {
   const recipe = EXPLICIT_COMPONENTS[id];
   const c = wall(style, 'h1', recipe ? { recipe, openings: recipeBayOpenings('h1', recipe), streetSide: true } : {});
   // Post-war colour kit components draw only with a pand's read (postwarKit/kit.ts); give them a measured-looking one.
-  if (id.startsWith('postwar-')) return { ...c, streetSide: true, postwarKit: { balconyHex: '#3f4244', pierHex: '#d9d4c8', ...(id === 'postwar-stair-glazing' ? { stair: 'glazed-strip' as const } : {}), ...(id === 'postwar-white-erkers' ? { erker: 'white-glass' as const } : {}), ...(id === 'postwar-brick-erkers' ? { erker: 'brick' as const } : {}) } };
+  if (id.startsWith('postwar-') && !STATED_FRONT[id]) return { ...c, streetSide: true, postwarKit: { balconyHex: '#3f4244', pierHex: '#d9d4c8', ...(id === 'postwar-stair-glazing' ? { stair: 'glazed-strip' as const } : {}), ...(id === 'postwar-white-erkers' ? { erker: 'white-glass' as const } : {}), ...(id === 'postwar-brick-erkers' ? { erker: 'brick' as const } : {}) } };
+  // Generated housing's own fronts (postwarKit/fronts.ts) draw only what the block's draw states.
+  if (STATED_FRONT[id]) return { ...c, streetSide: true, f: { ...c.f, len: 15 }, layout: { ...c.layout, bays: 5, bayWidthM: 3 }, postwarFront: STATED_FRONT[id] };
   // Corner pieces stand only at a street corner (cornerFit, lane feedback-late-20261211): the fixture wall ends on one.
   if (id === 'corner-sculpture' || id === 'school-tower') return { ...c, streetCornerEnds: { start: false, end: true } };
   return id.startsWith('row-') ? rowDressFor(c) : c;
@@ -164,8 +168,8 @@ for (const comp of WALL_COMPONENTS) {
     }
     if (forced) {
       const stated = { ...c, registerForce: [comp.id] };
-      // A row street wall's budget is raised by buildingWallExtras (EXTRA_BUDGET.rowWall); the check's sink mirrors it.
-      const budget = comp.id.startsWith('row-') ? EXTRA_BUDGET.building + 2 * EXTRA_BUDGET.rowWall : EXTRA_BUDGET.building;
+      // A row street wall's budget is raised by buildingWallExtras (EXTRA_BUDGET.rowWall), and so is a stated post-war front's; the check's sink mirrors it.
+      const budget = comp.id.startsWith('row-') || STATED_FRONT[comp.id] ? EXTRA_BUDGET.building + 2 * EXTRA_BUDGET.rowWall : EXTRA_BUDGET.building;
       assert.ok(wallExtras(stated, new ExtraSink(budget)).includes(comp.id), `${comp.id}/${style}: a stated force draws it`);
       assert.ok(!wallExtras(c, new ExtraSink(EXTRA_BUDGET.building)).includes(comp.id), `${comp.id}/${style}: unstated, never drawn`);
     }

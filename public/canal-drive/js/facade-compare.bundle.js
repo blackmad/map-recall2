@@ -20729,7 +20729,7 @@ ${HIGHLIGHT_GLSL}`
   var STACK = { halfW: 1.45, depth: 1.1, framedDepth: 0.75, slab: 0.16, rail: 1, bars: 9, maxStacks: 6, maxStoreys: 8, trisPerFloor: 68 };
   var SLAB_HEX = "#cfccc3";
   var FRAME_HEX = "#efece4";
-  var GLASS_HEX2 = "#5d6f7c";
+  var GLASS_HEX2 = "#3b444a";
   function stackAxes(count, doorAxis, most = STACK.maxStacks) {
     if (count < 3) return [];
     const door = doorAxis ?? Math.floor(count / 2), inner = (i) => i > 0 && i < count - 1;
