@@ -1,0 +1,31 @@
+{
+ "id": "zeeburgerdijk-zuid-west",
+ "name": "Zeeburgerdijk, south side: seven houses and a school of 1912",
+ "heightMetres": 17,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 12
+ },
+ "bagYear": 1913,
+ "surveyedSource": "BAG pand 0363100012236762 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 9 panden",
+ "identity": {
+  "addresses": "panden 0363100012236762, 0363100012195630, 0363100012119301, 0363100012139587, 0363100012093210, 0363100012123386, 0363100012074063, 0363100012081210, 0363100012126786 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#6c5a50",
+  "red": "#83604f",
+  "stone": "#e4dfd2",
+  "sandstone": "#9d998f",
+  "bronze": "#2f3132",
+  "copper": "#5d5450",
+  "greyBrick": "#8b9093",
+  "frame": "#e8e4d9",
+  "slate": "#6d6b67",
+  "glass": "#647a84"
+ },
+ "attribution": {
+  "title": "Zeeburgerdijk, south side: seven houses and a school of 1912",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

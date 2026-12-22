@@ -1,5 +1,32 @@
 # Canal Recall — what is built
 
+## Oostenburgergracht: the whole north side (2026-12-22)
+
+Sixteen more buildings, 230 m of canal front. Count 18,812 → 18,828.
+
+- **Old houses, 7 panden** (`oostenburgergracht-west`, eleven fronts): cornice houses, a pointed gable with hollow sides, a white front with round arches, a neck gable
+  over the pizzeria. 9,500 triangles. **Homes of 1984 with two older neighbours, 5** (`-1984`): one unit placed six times, curved parapets, French balconies.
+  **Office of the Koninklijke Fabriek van Stoom- en Andere Werktuigen and the long house with red shutters, 3** (`-werkspoor`): stepped gables, yellow brick bands, the
+  name on the frieze. **Corner flats of 1986, 1** (`-1986`). All in `oostenburgergracht-builder.ts`.
+- **Kit:** `plain-front-kit.ts` gained `gableMiddle`: windows cut into the middle of a gable of any outline. Painted-on gable lights hang loose in the audit.
+- **Far versions:** nine long rows here and on the Zeeburgerdijk are capped at 500-600 triangles, so the set keeps its 14.1 KB average.
+- **Guessed:** the backs. The white house stood in scaffolding in June 2025; it is drawn from January 2023 and December 2024.
+- **Left out:** the low hall behind the row (0363100012169169), which no street shows.
+
+## Zeeburgerdijk: the south side, from end to end (2026-12-22)
+
+Thirty-four more buildings, all of the street's south side that a rider sees. Count 18,778 → 18,812.
+
+- **Row of 1913 and three schools, 17 panden** (`zeeburgerdijk-zuid-west`/`-oost`): one house typed once and mirrored thirteen times, a shared gable where two stairs
+  meet. 14,600 and 14,000 triangles.
+- **Block of 1926 with the school of 1914** (`zeeburgerdijk-1926`), **flats of 1977-79** (`-1977-west`/`-oost`, one design seven times), **flats of 2000** (`-2000`, with the
+  leaning brim and its round holes) and the **cream corner block with the wooden hall** (`-106205`): `zeeburgerdijk-zuidoost-builder.ts`.
+- **Kit:** `plain-front-kit.ts` gained `tier`: walls of any plan between two heights with openings per side. Tiers of different colours stack, and a corner cut into three
+  short sides reads as round.
+- **Method:** February 2021 panoramas show the fronts through bare trees; June 2025 gives the ground floors and colours. Laying 60 m flat takes a minute.
+- **Left out:** the bird mural on the west end wall of the 1977 flats. The barber school in the 1926 block has plain glass now, no live room: the shop guard refuses a
+  model that also holds a school, and that is right.
+
 ## Zeeburgerdijk: the rows of 1889 and 1914, two old schools, and live rooms behind photographed glass (2026-12-22)
 
 Twenty-three more buildings on the north side. Count 18,755 → 18,778.

@@ -331,7 +331,8 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 
 David: "continue to try to march towards 100% coverage of the city buildings". `npm run check:building-coverage -- --rides` ranks what is uncovered by what riders see.
 
-- **Next, east:** Oostenburgergracht, Mary van der
+- **Zeeburgerdijk, three left:** the low round church hall (pand 0363100012119304), the gate lodge (0363100012184242) and a hut hidden in trees (0363100012186784).
+- **Next, east:** Mary van der
   Sluisstraat, then the timber dyke houses of the Nieuwendammerdijk and Schellingwouderdijk (ten first). Use `scripts/landmarks/plain-front-kit.ts`.
 - **Demolished buildings still drawn (citywide, not counted yet):** five on the Zeeburgerpad are gone from the BAG but still in our extract (HISTORY "Zeeburgerpad"). Compare
   every pand of the extract with the BAG's current list and drop the ones that are gone.

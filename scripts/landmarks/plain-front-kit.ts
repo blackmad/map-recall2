@@ -142,6 +142,14 @@ export function wallGable(b: BuildingTools, G: Uv, o: {t0: number; t1: number; y
   for (const dir of [-1, 1]) { extrude(b, G, side(dir, 0.18, 0.02, 0.15), 'v', -0.2, o.back, o.roof); if (o.boards) extrude(b, G, side(dir, 0.18, -0.24, 0.17), 'v', -0.28, -0.21, o.boards); }
 }
 
+/** The middle of a gable of any outline: a strip `m` ± `k` from y0 to y1 with its windows cut in, 0.35 thick. The gable's flanks are extruded beside it. */
+export function gableMiddle(b: BuildingTools, G: Uv, o: {m: number; k: number; y0: number; y1: number; wall: Col; lights: Light[]}) {
+  resetFaces();
+  const F = face(G.fr([o.m - o.k, 0], [o.m + o.k, 0]), o.y0, o.y1, o.wall);
+  for (const l of o.lights) light(b, F, {...l, t: l.t - o.m + o.k});
+  flushFaces(b); extrude(b, G, box(o.m - o.k, o.m + o.k, o.y0, o.y1), 'v', 0.2, 0.35, o.wall);
+}
+
 /**
  * A cream dormer standing over a gutter, `v` behind the wall, with a flat lid and, on old houses, the hoisting beam out of its top.
  * `y` its foot, `h` to the lid.
@@ -154,4 +162,17 @@ export function lidDormer(b: BuildingTools, G: Uv, o: {t: number; y: number; w: 
   flushFaces(b); G.capUp(b, ring, o.y + o.h, 'slate'); G.capDown(b, ring, o.y, c);
   slab(b, f.f, o.w / 2, o.y + o.h - 0.13, o.w + 0.26, 0.17, 0.14, c, -0.04);
   if (o.beam) slab(b, f.f, o.w / 2, o.y + o.h + 0.05, 0.13, 0.17, 0.95, o.beam, -0.6);
+}
+
+/**
+ * One tier of a building on any plan: the walls of `ring` (along the front first, left to right as seen, then round) between y0 and y1,
+ * with openings per edge counted from that edge's own left end. Tiers of another colour stack on one another; a corner cut into three
+ * short edges reads as round. Returns the frame of each edge for trim.
+ */
+export function tier(b: BuildingTools, G: Uv, ring: P2[], y0: number, y1: number, wall: Col, lights: Record<number, Light[]> = {}, roofing: Col = 'slate') {
+  resetFaces();
+  const f = ring.map((p, i) => face(G.fr(p, ring[(i + 1) % ring.length]), y0, y1, wall));
+  for (const [i, ls] of Object.entries(lights)) for (const l of ls) light(b, f[Number(i)], l);
+  flushFaces(b); G.capUp(b, ring, y1, roofing); if (y0 > 0.01) G.capDown(b, ring, y0, wall);
+  return f;
 }

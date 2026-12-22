@@ -1,0 +1,32 @@
+{
+ "id": "oostenburgergracht-werkspoor",
+ "name": "Oostenburgergracht: office of the Koninklijke Fabriek van Stoom- en Andere Werktuigen",
+ "heightMetres": 18.5,
+ "galleryView": {
+  "yawDeg": 210,
+  "pitchDeg": 12
+ },
+ "bagYear": 1867,
+ "surveyedSource": "BAG pand 0363100012253740 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012253740, 0363100012170533, 0363100012180772 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7a5f51",
+  "stone": "#e2dccd",
+  "sandstone": "#a8a294",
+  "bronze": "#2f302f",
+  "frame": "#ebe6da",
+  "slate": "#6d6b67",
+  "copper": "#4f4b49",
+  "glass": "#647a84",
+  "ochre": "#c0a269",
+  "red": "#8f2f33",
+  "greyBrick": "#a9abab"
+ },
+ "attribution": {
+  "title": "Oostenburgergracht: office of the Koninklijke Fabriek van Stoom- en Andere Werktuigen",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

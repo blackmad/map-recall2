@@ -1,0 +1,31 @@
+{
+ "id": "oostenburgergracht-1984",
+ "name": "Oostenburgergracht: homes of 1984 with curved parapets",
+ "heightMetres": 16,
+ "galleryView": {
+  "yawDeg": 210,
+  "pitchDeg": 12
+ },
+ "bagYear": 1984,
+ "surveyedSource": "BAG pand 0363100012170525 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 5 panden",
+ "identity": {
+  "addresses": "panden 0363100012170525, 0363100012181505, 0363100012170532, 0363100012170529, 0363100012170531 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#66554b",
+  "stone": "#e2dccd",
+  "sandstone": "#a8a294",
+  "bronze": "#2f302f",
+  "frame": "#ebe6da",
+  "slate": "#6d6b67",
+  "copper": "#7a5145",
+  "glass": "#647a84",
+  "red": "#7f4c40",
+  "greyBrick": "#8e8f8e"
+ },
+ "attribution": {
+  "title": "Oostenburgergracht: homes of 1984 with curved parapets",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}
