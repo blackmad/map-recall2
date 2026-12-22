@@ -8,7 +8,7 @@ export function pavingLooksFlag(): boolean {
 }
 
 const NONE: ReadonlyMap<number, SurfaceLook> = new Map();
-/** `read` fetches (and unzips) a path under the extract root. Files are read once and kept as fetched text is small. */
+/** `read` fetches (and unzips) a path under the extract root. A cell's file is kept until `forget`. */
 export class PavingLooks {
   private manifest: Promise<ReadonlySet<string>> | null = null;
   private readonly cells = new Map<string, Promise<PavingCell | null>>();
@@ -16,17 +16,19 @@ export class PavingLooks {
 
   private json<T>(path: string): Promise<T> { return this.read(`${PAVING_EXTRACT}/${path}`).then(b => JSON.parse(new TextDecoder().decode(b)) as T); }
 
-  /** The looks of cell `key`, whose road partition has `surfaces` polygons. */
-  async of(key: string, surfaces: number): Promise<ReadonlyMap<number, SurfaceLook>> {
+  /** Asks for a cell's file ahead of its use, beside the cell's other data. */
+  async cell(key: string): Promise<PavingCell | null> {
     this.manifest ??= this.json<PavingManifest>('index.json').then(m => new Set(m.version === 2 ? m.cells : []), () => new Set<string>());
-    if (!surfaces || !(await this.manifest).has(key)) return NONE;
+    if (!(await this.manifest).has(key)) return null;
     let p = this.cells.get(key);
     if (!p) this.cells.set(key, p = this.json<PavingCell>(`cells/${key}.json.gz`).catch(() => null));
-    const cell = await p;
-    return cell ? decodePaving(cell, surfaces) : NONE;
+    return p;
   }
 
-  /** Asks for a cell's file ahead of its use, beside the cell's other data. */
-  prefetch(key: string): void { void this.of(key, -1); }
+  /** The looks of cell `key` by index in its road partition. */
+  async of(key: string, surfaces: Parameters<typeof decodePaving>[1]): Promise<ReadonlyMap<number, SurfaceLook>> {
+    const cell = await this.cell(key);
+    return cell ? decodePaving(cell, surfaces) : NONE;
+  }
   forget(keep: ReadonlySet<string>): void { for (const k of this.cells.keys()) if (!keep.has(k)) this.cells.delete(k); }
 }

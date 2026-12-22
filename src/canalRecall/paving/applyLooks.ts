@@ -41,6 +41,8 @@ export function surfaceFinder(surfaces: readonly LookSurface[], looks: ReadonlyM
 
 /** Where a look's triangles are drawn, given the layer they were built in; null leaves them as they are. */
 export function lookLayer(from: string, look: SurfaceLook): string | null {
+  // The register says brick where the older survey still says asphalt: the brick is drawn.
+  if (from === 'asphalt') return look.bond === 'herringbone' ? 'klinker' : null;
   if (from === 'klinker' || from === 'brick') return look.bond === 'herringbone' ? from : null;
   return from !== 'paving' || look.bond === 'herringbone' ? null : look.bond === 'tile' ? 'pavingTile' : 'klinkerRun';
 }
@@ -74,9 +76,11 @@ function join(a: PackedMesh | undefined, b: PackedMesh): PackedMesh {
 export function applyLooks<L extends Layers>(layers: L, surfaces: readonly LookSurface[], looks: ReadonlyMap<number, SurfaceLook>): L {
   if (!looks.size) return layers;
   const find = surfaceFinder(surfaces, looks), bytes = new Map([...looks].map(([i, l]) => { const [r, g, b, a] = lookBytes(l); return [i, r * 0x1000000 + (g << 16) + (b << 8) + a]; }));
-  const out: Layers = { ...layers };
+  const out: Layers = { ...layers }, from = ['asphalt', 'klinker', 'brick', 'paving'];
+  // Built up again from nothing: asphalt gives to the clinker layer before the clinker's own triangles come.
+  for (const layer of from) delete out[layer];
   let hint = -1;
-  for (const layer of ['klinker', 'brick', 'paving']) {
+  for (const layer of from) {
     const m = layers[layer];
     if (!m) continue;
     const to = new Map<string, { take: number[]; look: number[] }>(), P = m.positions, I = m.indices;
@@ -87,10 +91,9 @@ export function applyLooks<L extends Layers>(layers: L, surfaces: readonly LookS
       let d = to.get(target); if (!d) to.set(target, d = { take: [], look: [] });
       d.take.push(t); d.look.push(target ? bytes.get(hint)! : 0);
     }
-    if (to.size === 1 && to.has('')) continue;
-    delete out[layer];
+    if (to.size === 1 && to.has('')) { out[layer] = join(out[layer], m); continue; }
     for (const [target, d] of to) {
-      const own = target === '' ? layer : target, looked = own !== 'paving';
+      const own = target === '' ? layer : target, looked = own !== 'paving' && own !== 'asphalt';
       out[own] = join(out[own], gather(m, d.take, looked ? d.look : null));
       if (!looked) delete out[own]!.look;
     }

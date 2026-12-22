@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import type { PackedMesh } from '../ownGround/groundCell.js';
 import { tileScan } from '../look/tileScan.js';
 import { applyLooks } from './applyLooks.js';
-import { NUDGE_MAX, brickOf, decodePaving, encodeLook, lookBytes, lookOf, runOf, sunlitPaving, useOf } from './looks.js';
+import { NUDGE_MAX, brickOf, decodePaving, encodeLook, lookBytes, lookOf, redOf, runOf, sunlitPaving, surfaceKey, useOf } from './looks.js';
 
 test('brick and tiles take a look of their own', () => {
   assert.equal(brickOf('Straatbaksteen'), 'baked'); assert.equal(brickOf('Betonstraatstenen'), 'concrete');
@@ -20,13 +20,19 @@ test('a photo reading moves the colour a little, never far', () => {
   wild.forEach((v, i) => assert.ok(Math.abs(v / base[i] - 1) <= NUDGE_MAX + 0.01));
   assert.deepEqual(lookOf('baked', 'road', 0, [150, 140, 130], [150, 140, 130]).rgb, base);
 });
+test('a concrete clinker is as red as the photo says', () => {
+  const tile = [150, 146, 138] as const, brick = [150, 137, 126] as const;
+  assert.equal(redOf(brick, tile, brick), 1); assert.equal(redOf(tile, tile, brick), 0); assert.equal(redOf(null, tile, brick), 0.5);
+  assert.deepEqual(lookOf('concrete', 'road', 0, null, null, 1).rgb, lookOf('baked', 'road').rgb);
+});
 test('shade, glare and white lines are not read as paving', () => {
   assert.ok(sunlitPaving([155, 139, 132])); assert.ok(!sunlitPaving([70, 72, 85])); assert.ok(!sunlitPaving([230, 230, 228]));
 });
-test('looks round-trip, and a file for another road cell is ignored', () => {
-  const l = lookOf('concrete', 'pavement', 33), cell = { version: 2 as const, key: '0_0', surfaces: 9, looks: [encodeLook(4, l)] };
-  assert.deepEqual(decodePaving(cell, 9).get(4)!.rgb, l.rgb); assert.equal(decodePaving(cell, 9).get(4)!.bond, 'running'); assert.equal(decodePaving(cell, 9).get(4)!.turn, 123);
-  assert.equal(decodePaving(cell, 10).size, 0);
+test('looks round-trip, and follow their surface when the road cell is rebuilt', () => {
+  const l = lookOf('concrete', 'pavement', 33), a = square(0), b = square(10), cell = { version: 2 as const, key: '0_0', looks: [encodeLook(surfaceKey(b.rings[0]), l)] };
+  const got = decodePaving(cell, [a, b]).get(1)!;
+  assert.deepEqual([got.rgb, got.bond, got.turn], [l.rgb, 'running', 123]);
+  assert.deepEqual([...decodePaving(cell, [b, square(30), a]).keys()], [0]);
 });
 test('paving runs with the street, whichever way its outline starts', () => {
   const at = (d: number, w: number, l: number) => { const a = d * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return ([[0, 0], [l, 0], [l, w], [0, w]] as const).map(([x, y]) => [x * c - y * s, x * s + y * c] as const); };
@@ -39,6 +45,11 @@ test('a look stops at the edge of its surface', () => {
   const road = lookOf('baked', 'road'), bay = lookOf('concrete', 'bay'), out = applyLooks({ klinker: strip() }, [square(0), square(10)], new Map([[0, road], [1, bay]])), m = out.klinker!;
   assert.equal(m.indices.length, 12); assert.equal(m.positions.length / 3, 8);
   for (let t = 0; t < 4; t++) for (let c = 0; c < 3; c++) assert.deepEqual([...m.look!.slice(m.indices[t * 3 + c] * 4, m.indices[t * 3 + c] * 4 + 4)], lookBytes(m.positions[m.indices[t * 3] * 3] + m.positions[m.indices[t * 3 + 1] * 3] + m.positions[m.indices[t * 3 + 2] * 3] < 30 ? road : bay));
+});
+test('asphalt the register calls brick is drawn as brick, beside the brick that was there', () => {
+  const road = lookOf('baked', 'road'), out = applyLooks({ asphalt: strip(), klinker: strip() }, [square(0)], new Map([[0, road]]));
+  assert.equal(out.asphalt!.indices.length, 6); assert.equal(out.asphalt!.look, undefined);
+  assert.equal(out.klinker!.indices.length, 18); assert.equal(out.klinker!.look!.length, out.klinker!.positions.length / 3 * 4);
 });
 test('a pavement moves to its own pattern, and one without a reading stays', () => {
   const out = applyLooks({ paving: strip() } as Record<string, PackedMesh>, [square(0), square(10)], new Map([[0, lookOf('tile', 'pavement')]]));

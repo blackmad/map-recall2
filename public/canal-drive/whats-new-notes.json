@@ -3,12 +3,54 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Every street in its own bricks and tiles",
+      "text": "Roads, parking bays and pavements across the city now show the material that really lies there: brown brick, redder brick in the bays, brick or grey tiles on the pavement, laid along the street. It comes from the city's own paving register, and the shade from aerial photos.",
+      "where": [
+        4.884089,
+        52.368873
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-clinkers-negen-straatjes-before.jpg",
+          "alt": "Shopping street in the Negen Straatjes before: white paving beside a black brick road",
+          "caption": "Negen Straatjes — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-clinkers-negen-straatjes-after.jpg",
+          "alt": "The same street with brown brick from front to front and a grey kerb stone",
+          "caption": "Negen Straatjes — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-clinkers-sarphatipark-before.jpg",
+          "alt": "Street by the Sarphatipark before: road and parking bays in one dark brick",
+          "caption": "Sarphatipark — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-clinkers-sarphatipark-after.jpg",
+          "alt": "The same street with a brown road, red-brown bays and grey tiled pavements",
+          "caption": "Sarphatipark — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Plants and benches along the Van Houweningenstraat",
       "text": "The pots, shrubs, climbing plants, benches and scooters on the Van Houweningenstraat now stand where they stood on the 2024 street photos. It is the first street to get them.",
-      "where": [4.87104, 52.37342],
+      "where": [
+        4.87104,
+        52.37342
+      ],
       "images": [
-        { "src": "whats-new/2026-12-22-front-plants-before.jpg", "alt": "Van Houweningenstraat before: bare pavement in front of the houses", "caption": "Before" },
-        { "src": "whats-new/2026-12-22-front-plants-after.jpg", "alt": "Van Houweningenstraat after: pots, shrubs, a climber and a scooter along the houses", "caption": "After" }
+        {
+          "src": "whats-new/2026-12-22-front-plants-before.jpg",
+          "alt": "Van Houweningenstraat before: bare pavement in front of the houses",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-front-plants-after.jpg",
+          "alt": "Van Houweningenstraat after: pots, shrubs, a climber and a scooter along the houses",
+          "caption": "After"
+        }
       ]
     },
     {

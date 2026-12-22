@@ -468,10 +468,11 @@ const CUT: Partial<Record<GroundLayer, 'r' | 'g'>> = {
   lawn: 'r', bed: 'r', shrub: 'r', bark: 'r', sand: 'r', parkGravel: 'r', parkPath: 'r', pond: 'r', bare: 'r', turf: 'r', clay: 'r',
   asphalt: 'g', klinker: 'g', brick: 'g', cycle: 'g', paving: 'g', klinkerRun: 'g', pavingTile: 'g', gravel: 'g', kerb: 'g', paint: 'g', tram: 'g', bollard: 'g',
 };
-/** Polygon-offset rank of coplanar ground layers (later wins), as the prototype. */
+/** Polygon-offset rank of coplanar ground layers (later wins), as the prototype. The kerb's stone lies in the pavement's
+ *  own plane: without a rank over it the pavement drew over the stone from some metres off, in a saw-toothed end. */
 /** Materials that are objects on the ground, not the ground: lit by the rig as is (no FLAT_GROUND_GAIN). */
 const UNGAINED = new Set(['hedge', 'furniture', 'bollard', 'tram', 'track']);
-const OFFSET: Partial<Record<GroundLayer, number>> = { deckTop: 1, park: 1, wood: 1, square: 1, parking: 1, ...PARK_RANK, klinker: 2, brick: 2, asphalt: 2, gravel: 3, cycle: 3, paving: 3, klinkerRun: 3, pavingTile: 3, paint: 4, tram: 5, turf: 3.5, clay: 3.5 };
+const OFFSET: Partial<Record<GroundLayer, number>> = { deckTop: 1, park: 1, wood: 1, square: 1, parking: 1, ...PARK_RANK, klinker: 2, brick: 2, asphalt: 2, gravel: 3, cycle: 3, paving: 3, klinkerRun: 3, pavingTile: 3, kerb: 3.5, paint: 4, tram: 5, turf: 3.5, clay: 3.5 };
 /** redDedupe (lane R5-C1, issue #262): the red on its own plane, two offset steps over the asphalt (paint and rails above it); `?redDedupe=0` keeps OFFSET. */
 export const RED_OFFSET: Partial<Record<GroundLayer, number>> = { ...OFFSET, cycle: 4, paint: 5, tram: 6 };
 /**
@@ -1437,7 +1438,7 @@ export class OwnGround {
       // Pavements by the city's paving register (paving/looks.ts): brick in running bond, concrete tiles. Their colour
       // comes with each surface; the palette's pavement stands in for a surface without one.
       const anisotropy = pageTextureParams('ground', HIGH_ANISOTROPY).anisotropy, run = scanTexture(THREE, 'klinkerRun', anisotropy, () => this.host.repaint());
-      run.repeat.setScalar(1 / SCANNED_SURFACES.klinkerRun.metres);
+      run.repeat.set(1 / SCANNED_SURFACES.klinkerRun.metres, 1 / SCANNED_SURFACES.klinkerRun.across);
       const tile = new THREE.DataTexture(tileScan(), TILE_SCAN.px, TILE_SCAN.px, THREE.RGBAFormat);
       Object.assign(tile, { wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, magFilter: THREE.LinearFilter, minFilter: THREE.LinearMipmapLinearFilter, generateMipmaps: true, anisotropy, needsUpdate: true });
       tile.repeat.setScalar(1 / TILE_SCAN.metres);

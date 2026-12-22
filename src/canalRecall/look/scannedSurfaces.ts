@@ -25,8 +25,9 @@ export function scanOn(id: ScannedSurfaceId, search?: string): boolean {
 /** `metres` is what one tile covers, `brickM` a brick's length, `px` the shipped tile. */
 export const SCANNED_SURFACES = {
   klinker: { source: 'herringbone_pavement', file: 'materials/polyhaven/klinker.webp', metres: 2, brickM: 0.2, px: 1024 },
-  /** Running bond, for brick pavements (paving/looks.ts); half the pixels, the bricks are plain. */
-  klinkerRun: { source: 'brick_pavement_04', file: 'materials/polyhaven/klinker-run.webp', metres: 2, brickM: 0.2, px: 512 },
+  /** Running bond, for brick pavements (paving/looks.ts); half the pixels, the bricks are plain. The scan's pavers are 10 cm
+   *  wide, Amsterdam's clinkers under 7: `across` is what the tile covers across its courses. */
+  klinkerRun: { source: 'brick_pavement_04', file: 'materials/polyhaven/klinker-run.webp', metres: 2, across: 1.35, brickM: 0.2, px: 512 },
   brick: { source: 'red_brick_03', file: 'materials/polyhaven/brick.webp', metres: 1, brickM: 0.21, px: 512 },
 } as const;
 

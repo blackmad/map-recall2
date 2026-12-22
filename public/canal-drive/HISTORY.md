@@ -1,5 +1,25 @@
 # Canal Recall — what is built
 
+## Paving by the city's register: every road, bay and pavement in its own brick or tile (2026-12-22)
+
+David: "the clinkers have different colors/textures at each point". The game drew one dark herringbone for every brick road and one pale brick for every
+pavement; six square metres in ten of the city's pavements are grey 30 cm tiles.
+
+- **Data.** Gemeente Amsterdam's paving register (`objectenopenbareruimte/verhardingen`, 210,000 polygons) says what lies where; its colour field is a default
+  and is not used. `scripts/street-life/build-paving.ts` gives each roads-v1 surface the material most of it lies in (134,255 surfaces) and reads its shade from
+  the sunlit points on the PDOK aerial at 25 cm (82,134 of them), at most 12 % off its kind. Concrete clinkers are made grey and red and the register does not
+  say which: the photo places each between the grey tiles and the baked brick of its own kilometre. **Guessed:** 18,436 surfaces the register leaves out (mostly
+  the private strip before the houses) take the nearest known surface of their use within 15 m. Extract `paving-v1`, 217 cells, 1.3 MB, one ~6 KB file a cell.
+- **Keyed by the surface, not its index** (`surfaceKey`, the bounding box to the metre): a rebuild of the road cells costs only the surfaces that changed.
+- **Drawing.** The ground worker writes the looks after a cell is built (`paving/applyLooks.ts`), so the ground's own passes and audits see the layers they
+  always saw. Vertex attribute `surfaceLook`: colour, how mixed the bricks are, and which way the pattern lies. Paving is laid to the street, not to the map:
+  courses run from kerb to wall. New layers `klinkerRun` (running bond, Poly Haven `brick_pavement_04`, 47 KB) and `pavingTile` (drawn, `look/tileScan.ts`).
+  Where the register says brick and the road cells still say asphalt, the brick is drawn (Van Houweningenstraat's carriageway).
+- **Kerbs.** The kerb stone lies in the pavement's plane and had no depth rank, so the pavement drew over it from some metres off in a saw-toothed end; nobody
+  saw it while both were pale. Now ranked over the pavement, in the weathered grey of the photos (`#b3b1aa`, was `#cfcac0`).
+- **Cost** in the Negen Straatjes: 262 draw calls against 249 on desktop, 348 against 320 on a phone, the same triangles and shader programs.
+- `?paving=0` is the before. Stone paving, mixed ornamental paving and gravel keep the plain look.
+
 ## Street life pilot: what stands in front of the houses; parked cars built, off (2026-12-22)
 
 David: "I'd love to figure out how to get the streets more realistic everywhere", with a photo of the Van Houweningenstraat. One 500 m block round that

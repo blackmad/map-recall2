@@ -74,7 +74,7 @@ let ready: Promise<void> | null = null;
 let paving: PavingLooks | null = null;
 async function withLooks(cell: BuiltCell, roads: { surfaces: readonly unknown[] } | null | undefined): Promise<BuiltCell> {
   if (!paving || !roads) return cell;
-  const surfaces = decodeRoadCell(roads as RoadCell).surfaces, layers = applyLooks(cell.layers, surfaces, await paving.of(cell.key, surfaces.length));
+  const surfaces = decodeRoadCell(roads as RoadCell).surfaces, layers = applyLooks(cell.layers, surfaces, await paving.of(cell.key, surfaces));
   return layers === cell.layers ? cell : { ...cell, layers };
 }
 let colours: FarColours | undefined;
@@ -199,7 +199,7 @@ async function pump(s: GroundStore): Promise<void> {
         }
         try {
           const t0 = performance.now(), queued = queue.size;
-          paving?.prefetch(job.key);
+          void paving?.cell(job.key);
           const input = await s.cellInput(job.key, job.lod, job.detail);
           const t1 = performance.now();
           // Ground v2 A/B: the baked surface replaces the worker's where a file is listed and its frame matches. The cell

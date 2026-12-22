@@ -91,7 +91,7 @@ vLook = vec4(0.0);
 if (surfaceLook.r > 0.0) {
   float lookByte = floor(surfaceLook.a * 255.0 + 0.5), lookMix = mod(lookByte, ${MIX_STEPS}.0);
   float lookTurn = (lookByte - lookMix) * ${(Math.PI / (TURN_STEPS * MIX_STEPS)).toFixed(8)}, lookC = cos(lookTurn), lookS = sin(lookTurn);
-  vMapUv = vec2(lookC * vMapUv.x + lookS * vMapUv.y, lookC * vMapUv.y - lookS * vMapUv.x);
+  vMapUv = (mapTransform * vec3(lookC * uv.x + lookS * uv.y, lookC * uv.y - lookS * uv.x, 1.0)).xy;
   vLook = vec4(pow(surfaceLook.rgb, vec3(2.2)) * ${FLAT_GROUND_GAIN.toFixed(5)}, 0.5 + 0.34 * lookMix);
 }`;
 

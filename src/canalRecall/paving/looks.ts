@@ -15,8 +15,8 @@ export const BONDS = ['herringbone', 'running', 'tile'] as const;
 export type Bond = (typeof BONDS)[number];
 /** `mix` 0..1: how far the bricks differ from each other. `turn`: the pattern's own x axis, degrees in [0, 180) from east. */
 export interface SurfaceLook { rgb: RGB; mix: number; bond: Bond; turn: number }
-/** A ground cell's looks: surface index in the road cell, r, g, b, mix (byte), bond (BONDS index), turn (degrees). `surfaces` guards the index. */
-export interface PavingCell { version: 2; key: string; surfaces: number; looks: number[][] }
+/** A ground cell's looks: the surface (surfaceKey), r, g, b, mix (byte), bond (BONDS index), turn (degrees). */
+export interface PavingCell { version: 2; key: string; looks: number[][] }
 export interface PavingManifest { version: 2; cells: string[]; attribution: string }
 
 export type Brick = 'baked' | 'concrete' | 'tile';
@@ -30,7 +30,7 @@ export const useOf = (c: RoadClass): Use | null => (c === 'carriage' || c === 'c
 
 type Base = Pick<SurfaceLook, 'rgb' | 'mix' | 'bond'>;
 const LOOKS: Readonly<Record<Brick, Readonly<Record<Use, Base>>>> = {
-  baked: { road: { rgb: [140, 126, 115], mix: 0.6, bond: 'herringbone' }, bay: { rgb: [142, 116, 112], mix: 1, bond: 'herringbone' }, pavement: { rgb: [158, 141, 122], mix: 0.5, bond: 'running' } },
+  baked: { road: { rgb: [150, 134, 123], mix: 0.6, bond: 'herringbone' }, bay: { rgb: [141, 118, 110], mix: 1, bond: 'herringbone' }, pavement: { rgb: [148, 134, 123], mix: 0.5, bond: 'running' } },
   concrete: { road: { rgb: [140, 137, 131], mix: 0.25, bond: 'herringbone' }, bay: { rgb: [140, 137, 131], mix: 0.25, bond: 'herringbone' }, pavement: { rgb: [160, 156, 148], mix: 0.25, bond: 'running' } },
   tile: { road: { rgb: [160, 158, 152], mix: 0.5, bond: 'tile' }, bay: { rgb: [160, 158, 152], mix: 0.5, bond: 'tile' }, pavement: { rgb: [166, 163, 156], mix: 0.5, bond: 'tile' } },
 };
@@ -54,9 +54,19 @@ const TURN: Readonly<Record<Bond, number>> = { herringbone: 90, running: 90, til
 
 export const NUDGE_MAX = 0.12;
 
+/** How warm a colour is for its brightness: brick about 0.15, grey tiles about 0.08 on the photo. */
+export const warmth = (c: RGB): number => (c[0] - c[2]) / Math.max(1, 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]);
+/**
+ * Concrete clinkers are made grey and made red, and the register does not say which. `red` 0..1: where the photo puts
+ * this one between the grey tiles (0) and the baked brick (1) of the same neighbourhood; half without a reading.
+ */
+export function redOf(seen: RGB | null, tile: RGB | null, baked: RGB | null): number {
+  if (!seen || !tile || !baked || warmth(baked) - warmth(tile) < 0.02) return 0.5;
+  return Math.max(0, Math.min(1, (warmth(seen) - warmth(tile)) / (warmth(baked) - warmth(tile))));
+}
 /** `seen`: the surface's colour on the photo; `usual`: the median of its kind there, so the photo's own light cancels. */
-export function lookOf(brick: Brick, use: Use, run = 0, seen: RGB | null = null, usual: RGB | null = null): SurfaceLook {
-  const base = LOOKS[brick][use], turn = (run + TURN[base.bond]) % 180;
+export function lookOf(brick: Brick, use: Use, run = 0, seen: RGB | null = null, usual: RGB | null = null, red = 0): SurfaceLook {
+  const own = LOOKS[brick][use], base = brick === 'concrete' && red ? { ...own, rgb: own.rgb.map((v, i) => Math.round(v + (LOOKS.baked[use].rgb[i] - v) * red)) as unknown as RGB } : own, turn = (run + TURN[base.bond]) % 180;
   if (!seen || !usual) return { ...base, turn };
   const rgb = base.rgb.map((v, i) => Math.round(v * Math.max(1 - NUDGE_MAX, Math.min(1 + NUDGE_MAX, seen[i] / Math.max(1, usual[i]))))) as unknown as RGB;
   return { ...base, rgb, turn };
@@ -64,14 +74,28 @@ export function lookOf(brick: Brick, use: Use, run = 0, seen: RGB | null = null,
 /** Whether a photo pixel is paving in the sun: bright enough, warm, not a white line. */
 export const sunlitPaving = (c: RGB): boolean => { const l = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; return l > 112 && l < 196 && c[0] - c[2] > 6 && c[0] - c[2] < 60; };
 
-/** The looks by surface index; empty when the file was made for another build of the road cell. */
-export function decodePaving(cell: PavingCell, surfaces: number): Map<number, SurfaceLook> {
+/**
+ * A surface's name across rebuilds of the road cells: its bounding box to the metre, hashed (FNV-1a, 32 bits). Its index
+ * would move with every polygon a rebuild adds; this way only a surface that changed loses its look.
+ */
+export function surfaceKey(ring: readonly (readonly [number, number])[]): number {
+  let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity, h = 0x811c9dc5;
+  for (const [x, y] of ring) { if (x < a) a = x; if (x > c) c = x; if (y < b) b = y; if (y > d) d = y; }
+  for (const v of [a, b, c, d]) { const n = Math.round(v); for (let s = 0; s < 32; s += 8) h = Math.imul(h ^ ((n >> s) & 255), 0x01000193); }
+  return h >>> 0;
+}
+/** The looks by index in `surfaces`. */
+export function decodePaving(cell: PavingCell, surfaces: readonly { rings: readonly (readonly (readonly [number, number])[])[] }[]): Map<number, SurfaceLook> {
   const out = new Map<number, SurfaceLook>();
-  if (cell.version !== 2 || cell.surfaces !== surfaces) return out;
-  for (const [i, r, g, b, m, bond, turn] of cell.looks) out.set(i, { rgb: [r, g, b], mix: m / 255, bond: BONDS[bond] ?? 'herringbone', turn });
+  if (cell.version !== 2) return out;
+  const at = new Map(cell.looks.map(l => [l[0], l]));
+  surfaces.forEach((s, i) => {
+    const l = s.rings[0]?.length ? at.get(surfaceKey(s.rings[0])) : undefined;
+    if (l) out.set(i, { rgb: [l[1], l[2], l[3]], mix: l[4] / 255, bond: BONDS[l[5]] ?? 'herringbone', turn: l[6] });
+  });
   return out;
 }
-export const encodeLook = (i: number, l: SurfaceLook): number[] => [i, ...l.rgb, Math.max(1, Math.round(l.mix * 255)), BONDS.indexOf(l.bond), Math.round(l.turn) % 180];
+export const encodeLook = (key: number, l: SurfaceLook): number[] => [key, ...l.rgb, Math.max(1, Math.round(l.mix * 255)), BONDS.indexOf(l.bond), Math.round(l.turn) % 180];
 
 /** The vertex attribute `surfaceLook`: r, g, b, then six bits of turn (180 degrees) and two of mix. All zero: no look. */
 export const TURN_STEPS = 64, MIX_STEPS = 4;

@@ -12,18 +12,18 @@ import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, wri
 import { gunzipSync, gzipSync } from 'node:zlib';
 import sharp from 'sharp';
 import { decodeRoadCell } from '../../src/canalRecall/ownGround/roadCells.ts';
-import { brickOf, encodeLook, lookOf, runOf, sunlitPaving, useOf, type Brick, type PavingCell, type PavingManifest, type RGB, type Use } from '../../src/canalRecall/paving/looks.ts';
+import { brickOf, encodeLook, lookOf, redOf, runOf, sunlitPaving, surfaceKey, useOf, warmth, type Brick, type PavingCell, type PavingManifest, type RGB, type Use } from '../../src/canalRecall/paving/looks.ts';
 import { lngLatToRd } from '../../src/canalRecall/rdCoordinates.ts';
 import { fromLocal } from '../../src/canalRecall/terraces/extract.ts';
 
 const argOf = (n: string) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
 const READ = 'artifacts/street-life/paving-read', RAW = 'artifacts/street-life/raw', ROADS = 'public/data/extracts/amsterdam/roads-v1/cells-v3', CELL = 1000;
 /** The photo at 25 cm: the tone of a surface, not its bricks. */
-const PX = 4, TILE = 500, BIN = 50, SAMPLES = 160;
+const PX = 4, TILE = 500, BIN = 50, SAMPLES = 160, BORROW_M = 15;
 mkdirSync(READ, { recursive: true }); mkdirSync(RAW, { recursive: true });
 
-/** One surface's reading: index, register material, the game's own drawn mesh, use, run (degrees), the sunlit tone or null. */
-interface Reading { i: number; type: string; brick: Brick | null; use: Use; run: number; drawn: string; m2: number; seen: RGB | null }
+/** One surface's reading: its key (looks.ts surfaceKey), register material, the game's own drawn mesh, use, run (degrees), the sunlit tone or null. */
+interface Reading { key: number; type: string; brick: Brick | null; use: Use; run: number; drawn: string; m2: number; seen: RGB | null }
 interface ReadCell { key: string; surfaces: number; missing: number; readings: Reading[] }
 
 const median = (v: number[]) => [...v].sort((a, b) => a - b)[v.length >> 1];
@@ -130,7 +130,7 @@ async function readCell(key: string, reg: Awaited<ReturnType<typeof register>>):
     const best = [...votes].sort((p, q) => q[1] - p[1])[0];
     if (!best || best[1] <= pts.length / 2) { missing++; continue; }
     const brick = brickOf(best[0]), sun = brick ? (await tones(pts)).filter(sunlitPaving) : [];
-    readings.push({ i, type: best[0], brick, use, run: runOf(ring), drawn: s.k, m2: Math.round(m2), seen: sun.length >= Math.max(12, pts.length * 0.15) ? mid3(sun) : null });
+    readings.push({ key: surfaceKey(ring), type: best[0], brick, use, run: runOf(ring), drawn: s.k, m2: Math.round(m2), seen: sun.length >= Math.max(12, pts.length * 0.15) ? mid3(sun) : null });
   }
   return { key, surfaces: surfaces.length, missing, readings };
 }
@@ -141,18 +141,41 @@ if (process.argv.includes('--merge')) {
   const kind = (r: Reading) => `${r.brick} ${r.use}`, all = new Map<string, RGB[]>(), area: Record<string, number> = {};
   for (const c of cells) for (const r of c.readings) { if (r.brick && r.seen) { const l = all.get(kind(r)); if (l) l.push(r.seen); else all.set(kind(r), [r.seen]); } const k = `${r.use}: ${r.brick ?? 'other'}`; area[k] = (area[k] ?? 0) + r.m2; }
   const city = new Map([...all].map(([k, v]) => [k, mid3(v)])), keys: string[] = [];
-  let bytes = 0, looks = 0, seen = 0;
+  let bytes = 0, looks = 0, seen = 0, borrowed = 0;
   for (const c of cells) {
     const list: number[][] = [], here = new Map<string, RGB>();
     // The photo's own light changes along the flight: a kind is compared with its own kilometre where that has enough of it.
     for (const k of new Set(c.readings.map(kind))) { const v = c.readings.filter(r => r.seen && kind(r) === k).map(r => r.seen!); const u = v.length >= 25 ? mid3(v) : city.get(k); if (u) here.set(k, u); }
-    for (const r of c.readings) if (r.brick) { list.push(encodeLook(r.i, lookOf(r.brick, r.use, r.run, r.seen, here.get(kind(r)) ?? null))); looks++; if (r.seen) seen++; }
+    const look = (r: Reading) => lookOf(r.brick!, r.use, r.run, r.seen, here.get(kind(r)) ?? null, redOf(r.seen, here.get('tile pavement') ?? null, here.get(`baked ${r.use}`) ?? city.get(`baked ${r.use}`) ?? null));
+    for (const r of c.readings) if (r.brick) { list.push(encodeLook(r.key, look(r))); looks++; if (r.seen) seen++; }
     if (!list.length) continue;
-    const z = gzipSync(JSON.stringify({ version: 2, key: c.key, surfaces: c.surfaces, looks: list } satisfies PavingCell), { level: 9 });
+    // What the register leaves out (the private strip before the houses, a bay here and there) is a guess: the material of
+    // the nearest surface of its use that is known, within BORROW_M, or for a road or bay the survey calls brick the
+    // nearest brick at all. Further off it keeps the plain look.
+    const known = new Map(c.readings.map(r => [r.key, r])), cell = decodeRoadCell(JSON.parse(gunzipSync(readFileSync(`${ROADS}/${c.key}.json.gz`)).toString()));
+    const near = new Map<string, { x: number; y: number; r: Reading }[]>(), left: { ring: readonly (readonly [number, number])[]; use: Use }[] = [];
+    for (const s of cell.surfaces) {
+      const ring = s.rings[0], use = ring?.length && s.k !== 'grass' ? useOf(s.c) : null;
+      if (!use) continue;
+      const r = known.get(surfaceKey(ring));
+      if (!r) { if (use === 'pavement' ? s.h === 0 : s.k === 'klinker') left.push({ ring, use }); continue; }
+      if (r.brick) for (const [x, y] of ring) { const k = `${Math.floor(x / BORROW_M)},${Math.floor(y / BORROW_M)}`, l = near.get(k); if (l) l.push({ x, y, r }); else near.set(k, [{ x, y, r }]); }
+    }
+    for (const { ring, use } of left) {
+      let best: Reading | null = null, least = Infinity;
+      for (const [x, y] of ring) for (let u = -1; u <= 1; u++) for (let v = -1; v <= 1; v++) for (const q of near.get(`${Math.floor(x / BORROW_M) + u},${Math.floor(y / BORROW_M) + v}`) ?? []) {
+        const same = q.r.use === use, d = Math.hypot(q.x - x, q.y - y);
+        if (d > BORROW_M || (use === 'pavement' ? !same : q.r.brick === 'tile')) continue;
+        if (d + (same ? 0 : BORROW_M) < least) { least = d + (same ? 0 : BORROW_M); best = q.r; }
+      }
+      if (best) { list.push(encodeLook(surfaceKey(ring), look({ ...best, use, run: use === 'pavement' ? best.run : runOf(ring), ...(best.use === use ? {} : { seen: null }) }))); borrowed++; }
+    }
+    const z = gzipSync(JSON.stringify({ version: 2, key: c.key, looks: list } satisfies PavingCell), { level: 9 });
     writeFileSync(`${OUT}/cells/${c.key}.json.gz`, z); keys.push(c.key); bytes += z.length;
   }
   writeFileSync(`${OUT}/index.json`, `${JSON.stringify({ version: 2, cells: keys, attribution: 'Verhardingen © Gemeente Amsterdam; luchtfoto © Beeldmateriaal.nl (CC BY 4.0)' } satisfies PavingManifest)}\n`);
-  console.log({ cells: keys.length, KB: Math.round(bytes / 1024), looks, tonesRead: seen, notInRegister: cells.reduce((n, c) => n + c.missing, 0) }, Object.fromEntries(Object.entries(area).sort().map(([k, v]) => [k, `${(v / 1e4).toFixed(1)} ha`])));
+  console.log(Object.fromEntries([...city].map(([k, v]) => [k, `${v} warmth ${warmth(v).toFixed(3)}`])));
+  console.log({ cells: keys.length, KB: Math.round(bytes / 1024), looks, tonesRead: seen, borrowed, notInRegister: cells.reduce((n, c) => n + c.missing, 0) }, Object.fromEntries(Object.entries(area).sort().map(([k, v]) => [k, `${(v / 1e4).toFixed(1)} ha`])));
 } else {
   const file = argOf('--register');
   if (!file) throw new Error('--register <csv>, or --merge');
