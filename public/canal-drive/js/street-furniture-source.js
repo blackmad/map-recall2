@@ -8,6 +8,7 @@
 import {ViewResidency} from '../../../src/canalRecall/viewResidency.ts';
 import {radiusCentre,riderViewBox} from '../../../src/canalRecall/rendererShared/riderViewBox.ts';
 import {worldCameraOf} from '../../../src/canalRecall/engine/worldCameraOf.ts';
+import {onKnownGround} from '../../../src/canalRecall/rendererShared/knownGround.ts';
 import {InstanceCull} from '../../../src/canalRecall/rendererShared/instanceCull.ts';
 import {RebuildCoalescer,extrasRebuildSync} from '../../../src/canalRecall/rendererShared/rebuildCoalescer.ts';
 import {RIDE_BASE_LIFT_M,rideModel} from '../../../src/canalRecall/streetFurniture/models.ts';
@@ -163,7 +164,8 @@ export class StreetFurniture {
     this.material??=furnitureMaterial();this.smoothMaterial??=furnitureMaterial(true);
     const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),z=new THREE.Vector3(0,0,1),pos=new THREE.Vector3(),scl=new THREE.Vector3(),white=new THREE.Color(1,1,1),col=new THREE.Color();
     let instances=0;const byModel={};
-    for(const [id,items] of groups){
+    for(const [id,all] of groups){
+      const items=onKnownGround(all,this.groundBase);if(!items.length)continue;
       if(!this.geometries.has(id))this.geometries.set(id,furnitureGeometry(id));
       const geometry=this.geometries.get(id),mesh=new THREE.InstancedMesh(geometry,geometry.userData.smooth?this.smoothMaterial:this.material,items.length);
       mesh.name=`street-furniture/${id}`;

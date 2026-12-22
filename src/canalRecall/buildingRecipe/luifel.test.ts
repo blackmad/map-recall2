@@ -4,7 +4,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { hasRigidCanopy, houseIntents } from '../blockFace/intent.ts';
-import { LUIFEL, LUIFEL_EDGES, luifelParts, luifelProblems, luifelSignSlots } from './luifel.ts';
+import { LEDGE, ledgeSignSlots, LUIFEL, LUIFEL_EDGES, luifelParts, luifelProblems, luifelSignSlots } from './luifel.ts';
+import { awningProblems } from './deBaarsjesIntent.ts';
 
 const parts = (edge: 'gutter' | 'nose') => luifelParts({ edge, x0: () => 0, x1: () => 7, bottomM: 3, colour: '#c9c7c0', fasciaColour: '#cfcdc5', voids: [{ leftM: 0.5, widthM: 5, topM: 2.6 }] });
 const zs = (v: number[]) => v.filter((_, i) => i % 3 === 2), ys = (v: number[]) => v.filter((_, i) => i % 3 === 1);
@@ -43,4 +44,14 @@ test('a canopy stated by the open shop slot counts as rigid, so its neighbours j
   assert.ok(members.length > 1);
   for (const id of members) assert.ok(by.get(id)!.fronts.some(hasRigidCanopy), id);
   assert.equal(hasRigidCanopy(undefined), false);
+});
+
+test('a ledge (Jan Evertsenstraat 66): the board stands on a thin slab just inside its edge; it never goes with a luifel', () => {
+  const { main, under } = ledgeSignSlots(2.9);
+  assert.equal(under, undefined);
+  assert.ok(main!.y0 > 2.9 + LEDGE.thicknessM && main!.y1 - main!.y0 > 0.5 && main!.outM < LEDGE.projectM && main!.outM > 0);
+  const aw = { style: 'rigid', colour: '#d2cfc5', ledge: true as const, wallCourses: 54 } as const;
+  assert.deepEqual(awningProblems(aw, 'f'), []);
+  assert.equal(awningProblems({ ...aw, luifel: { edge: 'nose' } }, 'f').length, 1);
+  assert.equal(awningProblems({ ...aw, ledge: undefined }, 'f').length, 1, 'only a ledge hangs that far under the sills');
 });

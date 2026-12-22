@@ -26,6 +26,8 @@ export type FrontBox = {
 export type FrontExtrusion = { x0: number; x1: number; profile: [number, number][]; hex: string };
 /** A flat convex polygon [along, up] facing out at `out` metres: roundels, arches, signs. */
 export type FrontFace = { points: [number, number][]; out: number; hex: string };
+/** A free triangle in the wall frame: points [along, up, out], `n` its outward normal [along, up, out]. */
+export type FrontFreeTri = { p: [number, number, number][]; n: [number, number, number]; hex: string };
 /** A repeating window grid: one pane per (column, row), recessed into the wall with a sill. */
 export type FrontWindows = { xs: number[]; rows: [number, number][]; w: number; hex: string; frameHex?: string };
 export type Front = {
@@ -65,6 +67,8 @@ export type Front = {
   boxes: FrontBox[];
   extrusions?: FrontExtrusion[];
   faces?: FrontFace[];
+  /** Free triangles in the wall frame, each point [along, up, out] (planters, storefrontPlanter.ts); `n` faces the same way. */
+  tris?: FrontFreeTri[];
   windows: FrontWindows[];
   /**
    * Further profiled slabs standing forward of the wall (a risalit with its pediment): each
@@ -139,6 +143,7 @@ export function frontTriangles(front: Front, toWorld: (along: number, up: number
     const [a, b, c] = [f.points[0], f.points[i - 1], f.points[i]].map(([x, z]) => toWorld(x, z, f.out + d));
     tris.push({ p: [a, b, c], hex: f.hex, hint: [0, 0, 1] });
   }
+  for (const t of front.tris ?? []) tris.push({ p: t.p.map(([x, z, o]) => toWorld(x, z, o + d)), hex: t.hex, hint: t.n });
   for (const grid of front.windows) for (const cx of grid.xs) for (const [z0, z1] of grid.rows) {
     const x0 = cx - grid.w / 2, x1 = cx + grid.w / 2;
     // A pane just proud of the slab face, a lighter frame round it and a sill below.
