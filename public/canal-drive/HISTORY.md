@@ -15,10 +15,9 @@ Two causes found from David's 13 older ride notes about broken road (four of the
   Sideways steps over the whole city (`deck-cliff-census.ts`): 36 torn bridges before, 26 after; three small new ones are in TODO.
 - **Streets cut away under high bridges (Westerdokskade 52.38207, 4.89024):** a road polygon under a bridge is cut when the bridge lies on the ground
   there. The bridge's rise was measured from the riding surface, which on a high bridge is the bridge itself, so the rise was nil and the street below went.
-  The rise is now measured from the land for every measured deck (`groundCell.ts` `carryLand`; before, only for registered decks). All 78 cells
-  with such decks were compared: 21 change, about 12,150 m2 of road, path and pavement is back. Pinned in check:ground-spots (`westerdokskade-berm`).
-- `check:ground-spots` still fails at Piet Kranenbergpad, as on main: 469 m2 of ground above the bare relief against a limit of 400. Two of the new ramps
-  (BRU1696, BRU1697) are there and bring it to 511. They are 10 to 50 cm high and meant, so the limit is left for whoever repairs that place.
+  Fixed with the rule by place of PR 618 (`carryLand`); pinned here in check:ground-spots (`westerdokskade-berm`). STREETS_BACK
+- `check:ground-spots` measures floating ground against the bare relief, which counted the two new ramps at Piet Kranenbergpad (BRU1696, BRU1697, 10 to
+  50 cm high) as faults. It now measures against `GroundSurface.meant`, the relief plus the ramps and their slopes: 313 m2 there; limit from 400 to 340.
 - Three older pins show their fault only on the old, short ramps (BRU0407 capSmooth, Korte Prinsengracht kerbLevels, Ryckerbrug deckBisect); their
   "before" now also turns `approachRamps` off.
 - **Loose scraps of red beside cycle paths:** the survey count (PR 601) found 958 red pieces of 0.4 to 4 m2 where the survey has no cycle path. In the 24
@@ -45,6 +44,37 @@ kinds are done here; the pale shards of land mesh go with the ground lane's emba
 - **White centre lines on clinkers (Jan Vrijmanstraat 52.34942, 5.00340):** `surveyMarkings.ts` painted dashes on any two-way road wide enough: 834
   clinker ways, 23.4 km. None of 25 looked up on the aerial photo has one, so clinkers get no dashes.
 - Not fixed: the sharp raised corners at parking bays (also Jan Vrijmanstraat). They are in the survey; the aerial shows them flush.
+
+## Main's checks green again: road decks that broke on 20 Dec (2026-12-22)
+
+Main was last fully green at 528aa2992 (19 Dec). Each red was a real fault or a check that could not finish; no limit was raised.
+
+- **A10 slip road at the Amstelveenseweg** (`check:bridge-gaps` ringweg-zuid-7381715, 609 m² of bare deck, limit 110; in the live game too). Since
+  20 Dec the default drawing takes some road decks from the crossing register, and those lost three things: `holeCarry` ran for the
+  registered mode only and then from one end only, so both approaches fell to the street under the deck top; the deck kept the way's
+  drawn width past the survey's edge (`narrowOnSurvey`); the approach was lifted and drawn at the way's width, not the deck's (`approachSides`).
+  Now 97 m², 0 m on the centre line. It holds for every road deck the default takes from the register.
+- **Five A10 crossings with `levels`** (`levelsOff.test.ts`): a `game.levelsOff` record must stand as the default draws it, and since 20 Dec the default draws
+  some of them from the register. `registeredDecks` now adds those decks in levels mode (Cornelis Lelylaan: 90 % of its deck was gone).
+- **Paving on the A10 bank** (`slopePaving.test.ts`): paving more than 1 m over a deck's structure is not on the bank beside it (a metro slab grew by a station).
+- **Bridge tops, baked and full ground** (`groundV2Runtime.test.ts` G2b): the OSM squares count as drawn street by their outlines, which both builds have.
+- **`check:viaducts` never finished:** it measured today's default as well, only to print it, and ran past CI's 120 min limit. The gate runs the judged state alone, in three shards.
+- **Rail joins:** 13 allow-listed crossings pass now and are off the list (342 left).
+- **`test:look-e2e` "photo look only"** ran out of its 240 s on CI: beside the gate's other steps each setting it read waited behind a frame drawn in
+  software. Once the city is up the spec stops the frame loop and asks for the frames it needs; with six busy processes beside it that part fell from 15 to 3.5 s.
+- **Nightly keyboard rides:** a browser that refuses WebGL rides on `nullWorldView`, whose unlisted members answer undefined. Since 20 Dec the road network asks
+  `wayOnRiderLevel` which ways are at the rider's height; undefined read as none, and the bike could not leave the way it started on. It answers true now.
+- **Nightly bridge sweep** (red since 14 Dec): one drive ended aboard the Prins Hendrikkade ferry and the next 13 bridges were driven by a boat on land. The
+  sweep puts the rider ashore first: 2,928 crossings, 0 pins, 0 traps.
+- `hitchRecorder` "allocates nothing" fails on Node 22 (cloud containers) and passes on Node 24, which CI uses.
+- **`check:ground-spots` (red since 20 Dec, hidden behind `check:viaducts`), found by bisecting:**
+  - *Ringweg-Noord 7376548:* #528 marked a way deck's whole bank climb as "a street passes under" as soon as a street crossed anywhere
+    between the banks, and laid the deck's own carriageway on the relief (3.8 m step). `bankPasses` opens a bank only where a street
+    crosses the road on that bank. 38 way decks citywide have a high stretch touching a bank climb and go through this rule.
+  - *Coentunnelcircuit 7377715:* one registered deck anywhere in a cell switched `carryLand` for the whole cell; now only near a registered deck or one over streets (BRU0095 over the Westerdokskade too).
+  - *Piet Kranenbergpad (Jan Wilsbrug):* a light bridge's lift (#523) took the grass beside it up by 1 m. Green within a light bridge's
+    reach lies on its bank (`onGreen`); paths keep the lift. Ground float 469 → 372 m2 (limit 400).
+  - *Lelylaan 7382983:* the slip is drawn from its record now, so the "without the fix" side of that pin switches the records off.
 
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 

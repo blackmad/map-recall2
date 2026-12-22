@@ -180,7 +180,7 @@ export function clampDeckGrade(s: Float64Array, h: Float64Array, deck: readonly 
 const smoothstep = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 
 /** How far beside a deck's footprint it can reach the surface: its lateral blend, wider beside a bank climb. */
-const deckPad = (p: DeckProfile): number => (p.banks ? BANK_SIDE_MAX_M : DECK_BLEND_M);
+export const deckPad = (p: DeckProfile): number => (p.banks ? BANK_SIDE_MAX_M : DECK_BLEND_M);
 /** Is station `s` inside one of the deck's bank-climb ranges (DeckProfile.banks)? */
 const inBank = (p: DeckProfile, s: number): boolean => !!p.banks && p.banks.some(([a, b]) => s >= a && s <= b);
 /** The lateral blend at station `s`, `rise` metres of deck over the relief (BANK_SIDE_GRADE beside a bank climb). */
@@ -753,6 +753,19 @@ export class GroundSurface {
    * passes under: railTracks' land, groundCell.ts).
    */
   deckWeight = (x: number, y: number, family?: string): number => this.weight(x, y, family, false);
+
+  /**
+   * The ground as it is meant to lie: the relief, and beside a measured bridge its approach ramp and that ramp's slope
+   * (rampEnds), which the relief leaves out. What the audits measure floating ground against.
+   */
+  meant = (x: number, y: number): number => {
+    for (const deck of this.buckets.get(bucketKey(Math.floor(x / BUCKET_M), Math.floor(y / BUCKET_M))) ?? []) {
+      if (!deck.profile.ramped) continue;
+      const at = GroundSurface.locate(deck, x, y);
+      if (deck.profile.banks!.some(([a, b]) => at.s > a - RAMP_SIDE_TAPER_M && at.s < b + RAMP_SIDE_TAPER_M) && at.lateral - at.halfWidth < BANK_SIDE_MAX_M) return Math.max(this.relief(x, y), this.height(x, y));
+    }
+    return this.relief(x, y);
+  };
 
   /** deckWeight without the decks' hole ranges (streetHeight). */
   streetDeckWeight = (x: number, y: number): number => this.weight(x, y, undefined, true);

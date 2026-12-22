@@ -214,7 +214,9 @@ export const REST_CHECKS = [
 ];
 
 /** Part ground: the two long city-wide ground audits (~17–25 min each on CI), apart from the browser specs in rest. */
-export const GROUND_CHECKS = ['check:ground-spots', 'check:viaducts'];
+/** The gate judges check:viaducts' registered state alone; the other one only prints today's default beside it, and
+ *  measuring both ran past CI's 120 min job limit from 2026-12-20 on, so the check's verdict was never seen. */
+export const GROUND_CHECKS = ['check:ground-spots', 'check:viaducts -- --registered-only'];
 
 /** Playwright specs. Run one at a time: two specs on one port share (and then kill) one dev server. */
 export const BROWSER = new Set(['test:look-e2e', 'test:baked-fabric']);
@@ -236,6 +238,8 @@ export interface StepOptions {
   jobs: number;
   /** Shards of check:bridge-gaps (default min(6, jobs)). */
   bridgeShards?: number;
+  /** Shards of check:viaducts (default min(3, jobs): about 4 GB each). */
+  viaductShards?: number;
   /** Shard processes of check:rail-joins (default min(4, jobs)). */
   railJoinJobs?: number;
   /** The production Storybook build (part core; default on). */
@@ -261,6 +265,7 @@ export function steps(parts: readonly Part[], options: StepOptions): Step[] {
     out.push({ name: entry, script, ...(args ? { args } : {}), part, ...(BROWSER.has(script) ? { browser: true } : {}), ...(EARLY.has(script) ? { early: true } : {}), ...extra });
   };
   const bridgeShards = Math.max(1, Math.min(options.bridgeShards ?? 6, options.jobs));
+  const viaductShards = Math.max(1, Math.min(options.viaductShards ?? 3, options.jobs));
   const railJoinJobs = Math.max(1, Math.min(options.railJoinJobs ?? 4, options.jobs));
   for (const part of parts) {
     if (part === 'core') {
@@ -275,7 +280,12 @@ export function steps(parts: readonly Part[], options: StepOptions): Step[] {
       add('rail', 'check:rail-street');
     }
     if (part === 'rest') for (const entry of REST_CHECKS) add('rest', entry);
-    if (part === 'ground') for (const entry of GROUND_CHECKS) add('ground', entry);
+    if (part === 'ground') for (const entry of GROUND_CHECKS) {
+      const { script, args = [] } = parse(entry);
+      if (script !== 'check:viaducts' || viaductShards === 1) { add('ground', entry); continue; }
+      // Every n-th record per shard; together they check all of them, each with its own report file.
+      for (let i = 0; i < viaductShards; i++) add('ground', script, { name: `check:viaducts [${i + 1}/${viaductShards}]`, args: [...args, `--shard=${i}/${viaductShards}`] });
+    }
     if (part === 'joins') {
       // Shards inside one process tree, merged before the pins and the ratchet are judged (check-rail-joins.ts).
       add('joins', 'check:rail-joins', railJoinJobs > 1 ? { name: `check:rail-joins [${railJoinJobs} shards]`, args: [`--jobs=${railJoinJobs}`], slots: railJoinJobs } : {});

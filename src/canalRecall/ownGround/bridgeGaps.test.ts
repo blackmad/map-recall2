@@ -237,7 +237,7 @@ test('survey caps smoothed (lane F1b): a pier bay and a short capped run go, a n
   for (let i = 9; i < 24; i++) assert.ok(t.right[i] - t.right[i + 1] <= 0.5 * 0.5 + 1e-9, `no step steeper than the taper at ${i}`);
 });
 
-import { holeCarry } from './bridgeGaps.js';
+import { approachSides, holeCarry } from './bridgeGaps.js';
 test('holeCarry: the deck\'s own road at ground level running on from the deck end keeps the lift; a path crossing under does not (Ringweg-Noord 7376770, Lelylaan)', () => {
   // A straight deck along +x, stations every 0.5 m, 10 m half-width; the hole range [6, 34] from the deck start.
   const n = 81, x = Float64Array.from({ length: n }, (_, i) => i * 0.5), y = new Float64Array(n), s = Float64Array.from(x), halfWidth = new Float64Array(n).fill(10);
@@ -272,6 +272,38 @@ test('holeCarry crossers: a street the survey draws continuous with the approach
   assert.ok([...holeCarry(p, all, [[[0, 0.5], [40, 0.5]]])!.lo].every(v => v === 34));
   // A crosser at the land end leaves nothing carried.
   assert.equal(holeCarry(p, all, [[[8, -20], [8, 20]]]), undefined);
+});
+
+test('holeCarry on a registered deck: the hole range over the whole stretch carries both approaches, each to the end of its own survey (Ringweg-Zuid 7381715)', () => {
+  // The stretch [6, 34] under a deck from s = 0 to 40; the survey's road is ground-level to x 12 and from x 28 (the viaduct
+  // between), a path crosses under at x 16 and another at x 24.
+  const n = 81, x = Float64Array.from({ length: n }, (_, i) => i * 0.5), y = new Float64Array(n), s = Float64Array.from(x), halfWidth = new Float64Array(n).fill(4);
+  const p = { x, y, s, halfWidth, deck: [6, 34] as [number, number], water: null, under: [[6, 34]] as [number, number][] };
+  const ground = (px: number) => px <= 12 || px >= 28, paths: [number, number][][] = [[[16, -20], [16, 20]], [[24, -20], [24, 20]]];
+  const free = holeCarry(p, ground, [], true)!;
+  assert.ok([...free.lo].every(v => v === 12) && [...free.hi].every(v => v === 28), 'both ends');
+  // 5 m short of the path lies inside the approach's own survey: it runs on to that survey's end.
+  const c = holeCarry(p, ground, paths, true)!;
+  assert.ok([...c.lo].every(v => v === 12), `lo ${[...new Set(c.lo)]}`);
+  assert.ok([...c.hi].every(v => v === 28), `hi ${[...new Set(c.hi)]}`);
+  // Without `approaches` the far end stays as it was; where the survey runs on under the path as one sheet it stops short of it.
+  const plain = holeCarry(p, ground, paths)!;
+  assert.ok([...plain.lo].every(v => v === 11) && [...plain.hi].every(v => v === Infinity));
+  assert.ok([...holeCarry(p, () => true, paths, true)!.lo].every(v => v === 11));
+});
+
+test('approachSides: the approach is lifted as wide as the deck it runs onto, and drawn no wider than its paving (Ringweg-Zuid 7381715)', () => {
+  const n = 81, x = Float64Array.from({ length: n }, (_, i) => i * 0.5), y = new Float64Array(n), s = Float64Array.from(x), halfWidth = new Float64Array(n).fill(10);
+  // On the structure from x 10: 8 m wide on the left, 14 m on the right.
+  const edges = { left: Float64Array.from(x, v => (v >= 10 ? 8 : 10)), right: Float64Array.from(x, v => (v >= 10 ? 14 : 10)) };
+  const p = { x, y, s, halfWidth, edges, deck: [0, 40] as [number, number] };
+  const on = (px: number) => px >= 10, paved = (px: number, py: number) => px < 10 && py <= 6 && py >= -13;
+  const r = approachSides(p, on, paved)!;
+  assert.deepEqual([r.edges.left[4], r.edges.right[4], r.caps.left[4], r.caps.right[4]], [10, 13.25, 6.25, 13.25]);
+  assert.deepEqual([r.edges.left[40], r.edges.right[40], r.caps.left[40], r.caps.right[40]], [8, 14, 8, 14], 'the structure keeps its sides');
+  // Another deck's half stops it past the way's own width.
+  assert.equal(approachSides(p, on, paved, (_x, py) => py < -11)!.edges.right[4], 11.25);
+  assert.equal(approachSides(p, () => true, paved), null, 'no approach');
 });
 
 test('trackHoldStation: the hold ends past the last track toward the void end, null with no track under the deck', () => {
@@ -407,4 +439,12 @@ test('embankments.json: every planned strip is well-formed, gentle, and keeps Ca
   }
   const carrasco = strips.find(s => s.id.startsWith('w353497752@'));
   assert.ok(!carrasco || (carrasco.f?.[0] ?? 0) >= 1, 'w353497752 strip must stay behind Carrascoplein footpath 437363914');
+});
+
+test('bankPasses: a bank stays open only where a street crosses the road on it (Ringweg-Noord 7376548, Lelylaan 7382981; #528)', async () => {
+  const { bankPasses } = await import('./wayDecks.js');
+  // 7376548: the pass runs from bank to bank, the street crosses over the water and a path clips the far bank's corner.
+  assert.deepEqual(bankPasses([[12.5, 45.4]], [[35, 52.4]], [26.8], [26.8, 19.8, 31.9, 33.7, 36.1]), []);
+  // 7382981: Saskia van Uijlenburgkade crosses the south bank; the north bank is the carriageway coming down.
+  assert.deepEqual(bankPasses([[15.5, 70.7]], [[6, 24.9], [54.2, 81.6]], [22, 27.2, 32.3], [22, 21.9, 21.9, 27.2, 32.3]), [[16.9, 24.9]]);
 });

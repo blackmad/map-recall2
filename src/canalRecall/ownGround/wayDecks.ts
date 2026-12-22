@@ -108,6 +108,26 @@ export function wayEndWindows(stretches: readonly [number, number][], crossS: re
   }
   return out;
 }
+/** How far (m) past the outermost crossing line a bank climb stays open for the street under it. */
+export const BANK_PASS_M = 5;
+/**
+ * The `under` stretches on a deck's bank climbs (`banks`): of the high stretches `passes` (passesUnder), the part of a
+ * bank whose own road line a street crosses (`mid`, stations), from the first to the last crossing of the centre line
+ * and both edges (`crossS`), BANK_PASS_M wider. A stretch runs over the water from bank to bank, so a street under one
+ * end marked the far bank too, and so did a path clipping a corner. There the ground-level survey is the deck's own
+ * carriageway coming down: laid on the relief it left a step of 3.8 m (Ringweg-Noord 7376548; #528).
+ */
+export function bankPasses(passes: readonly [number, number][], banks: readonly [number, number][], mid: readonly number[], crossS: readonly number[]): [number, number][] {
+  const out: [number, number][] = [];
+  for (const [a, b] of passes) for (const [ba, bb] of banks) {
+    const lo = Math.max(a, ba), hi = Math.min(b, bb), on = crossS.filter(s => s >= lo && s <= hi);
+    if (!mid.some(s => s >= lo && s <= hi)) continue;
+    const from = Math.max(lo, Math.min(...on) - BANK_PASS_M), to = Math.min(hi, Math.max(...on) + BANK_PASS_M);
+    if (to > from) out.push([from, to]);
+  }
+  return out;
+}
+
 /** An overFlat deck's sides reach out to its flat footprint's outline, at most this past its half-width (groundStore.ts). */
 export const OVER_FLAT_REACH_M = 30;
 
@@ -836,6 +856,15 @@ export function narrowDryDeck(p: DeckProfile, core = DRY_CORE_HALF_M): void {
   }
   p.bbox = [bx0, by0, bx1, by1];
   delete p.sides;
+}
+/**
+ * narrowDryDeck for a registered deck, per station (2026-12-22): its own width is the way's drawn one, which at the
+ * Ringweg-Zuid slip (7381715) laid a 1-2 m strip of bare deck past the survey's edge, over the street. Where the survey
+ * has the deck under the road line the station keeps the core and surveyDeckEdges sets the sides; an approach (ground-
+ * level survey) keeps its width, which is what lifts the road there.
+ */
+export function narrowOnSurvey(p: Pick<DeckProfile, 'x' | 'y' | 'halfWidth'>, onDeckPoly: (x: number, y: number) => boolean, core = DRY_CORE_HALF_M): void {
+  for (let i = 0; i < p.x.length; i++) if (p.halfWidth[i] > core && onDeckPoly(p.x[i], p.y[i])) p.halfWidth[i] = core;
 }
 /** A dry way deck's family: no kit body or parapets (the survey draws its surface; the structure under it is not modelled, polish 2026-11-02: the pieces' parapets read as hairlines at the bus station). */
 export const DRY_WAY_DECK = 'dry-way-deck';

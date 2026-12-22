@@ -56,7 +56,8 @@ export const SPOT_SHARD_M2: Record<string, number> = {
   'radarweg-south-abutment': 8494, // 9,303
 };
 /** Kranenbergpad's ground under the ring and rail decks (G0: float 2,041, poke > 5 cm 93 at the best tile). */
-const KRANENBERG = { floatM2: 400, pokeSevereM2: 900 };
+/** 400 until 2026-12-22, when the audit still counted a bridge ramp and its slope as floating ground (GroundSurface.meant); 313 m2 measured then. */
+const KRANENBERG = { floatM2: 340, pokeSevereM2: 900 };
 const SLACK = 1.05;
 /** The Bilderdijkgracht end quay at De Clercqstraat (feedback 7be6c55a): the spot, the quay line's ends (m from the
  *  spot, east and north), a point under the bridge west of its pillar, and the wall the quay keeps outside the opening. */
@@ -116,7 +117,7 @@ async function main(): Promise<void> {
   for (const s of GROUND_SPOTS) { if (only && s.id !== only) continue; const [x, y] = toLocal(s.lng, s.lat), k = store.cellAt(x, y); (byCell.get(k) ?? byCell.set(k, []).get(k)!).push(s); }
   for (const [key, spots] of byCell) {
     const input = await store.cellInput(key, 0), cell = buildCell(input);
-    const audit = auditCell({ cell, dtm: store.surface.relief, windows: spots.map(s => { const [x, y] = toLocal(s.lng, s.lat); return { id: s.id, x, y, r: GROUND_SPOT_RADIUS_M }; }), noTJunctions: true });
+    const audit = auditCell({ cell, dtm: store.surface.meant, windows: spots.map(s => { const [x, y] = toLocal(s.lng, s.lat); return { id: s.id, x, y, r: GROUND_SPOT_RADIUS_M }; }), noTJunctions: true });
     for (const s of spots) {
       const d = audit.windows[s.id].d, cap = SPOT_SHARD_M2[s.id] * SLACK;
       check(d.shardM2 <= cap, `${s.id}: shard ${d.shardM2.toFixed(0)} m2 <= ${cap.toFixed(0)} (float ${d.floatM2.toFixed(0)}, poke ${d.pokeM2.toFixed(0)}, z-fight ${d.zfightM2.toFixed(0)}, thin ${d.thinM2.toFixed(0)})`);

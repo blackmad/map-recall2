@@ -79,7 +79,7 @@ import { raiseGreenBeds } from './greenBeds.js';
 import { V2_SURFACE_LAYERS } from './groundV2Loader.js';
 import type { PhotoEvidence } from './photoEvidence.js';
 import { buildSurveyMarkings, crossingStripPoints, SURVEY_MARKINGS, type SurveyMarkingStats } from './surveyMarkings.js';
-import type { DeckSurface, GroundSurface, HeightFn, Vec2 } from './surface.js';
+import { deckPad, type DeckSurface, type GroundSurface, type HeightFn, type Vec2 } from './surface.js';
 import { sourceTracing, triangleSources, type GroundSource } from './sourceTrace.js';
 import type { Rect } from './groundStore.js';
 import { RAIL_VIADUCTS, viaductMesh, type ViaductBuild } from './railViaducts.js';
@@ -406,7 +406,9 @@ export function buildCell(input: CellInput): BuiltCell {
   const [x0, y0, x1, y1] = rect;
   const parts: Partial<Record<GroundLayer, MeshArrays[]>> = {};
   const tracing = sourceTracing(), from: Partial<Record<GroundLayer, GroundSource[]>> = {};
-  const add = (layer: GroundLayer, m: MeshArrays, src: GroundSource = 'other') => { if (m.indices.length) { (parts[layer] ??= []).push(m); if (tracing) (from[layer] ??= []).push(src); } };
+  /** The OSM area fills in the street layers (squares, parking): a baked surface builds only some of them (drawnStreet). */
+  const fillMeshes = new Set<MeshArrays>();
+  const add = (layer: GroundLayer, m: MeshArrays, src: GroundSource = 'other') => { if (m.indices.length) { (parts[layer] ??= []).push(m); if (src === 'osmArea') fillMeshes.add(m); if (tracing) (from[layer] ??= []).push(src); } };
   /** A step's own layers, handed over: the engine keeps a finished block's variables alive, and with them every piece. */
   const addAll = (layers: Partial<Record<string, MeshArrays>>, src: GroundSource) => { for (const l of Object.keys(layers)) { if (layers[l]) add(l as GroundLayer, layers[l]!, src); delete layers[l]; } };
   const phases: Record<string, number> = {};
@@ -504,6 +506,11 @@ export function buildCell(input: CellInput): BuiltCell {
     const h = surface.streetHeight(x, y);
     return w >= 1 ? h : h * w + (landZ(x, y) + h - surface.ground(x, y)) * (1 - w);
   };
+  // The green beside a light bridge (wayDecks.ts LIGHT_DIP_M) lies on its bank. The bridge's lift reaches LIGHT_SIDE_M past
+  // the footprint for the path running on to it, and took the grass there up as a berm (Jan Wilsbrug: 1 m; #523).
+  const near = (d: DeckSurface, x: number, y: number) => { const b = d.profile.bbox, pad = deckPad(d.profile); return x >= b[0] - pad && x <= b[2] + pad && y >= b[1] - pad && y <= b[3] + pad; };
+  const lightDecks = surface.decks.filter(d => d.profile.light && reachesCell(d.profile.bbox));
+  const onGreen: HeightFn = !lightDecks.length ? onStreet : (x, y) => (lightDecks.some(d => near(d, x, y)) && !surface.decks.some(d => !d.profile.light && near(d, x, y)) ? landZ(x, y) : onStreet(x, y));
 
   // Land: the relief grid over the rectangle; quads deep inside a canal skipped.
   const gx0 = Math.floor(x0 / step) * step, gy0 = Math.floor(y0 / step) * step;
@@ -551,8 +558,14 @@ export function buildCell(input: CellInput): BuiltCell {
   // deckSideFine leaves the ground near a deck with hole ranges (a viaduct over streets) as it was: the streets under it
   // drape on the relief (holeStreets) and a finer split there sampled the deck's lateral blend (Lelylaan 07ec0473).
   const holeDeckBoxes = surface.decks.filter(d => d.profile.under?.length).map(d => d.profile.bbox);
+  // carryLand: under a dry deck with streets beneath it (and a registered one) the carried road's land is the street, not
+  // the lift. By place: asked of the whole cell, one registered deck laid the approach of a canal way deck 300 m off on
+  // the relief, 2.9 m under its own deck end (Coentunnelcircuit 7377715, once w404740726 got a street level; #528).
+  // A measured bridge over a quay street counts too (Westerdokskade under BRU0095), a canal's way deck does not: its hole ranges are its banks.
+  const streetDecks = surface.decks.filter(d => (d.profile.registered || (d.profile.under?.length && d.profile.family !== 'way-deck')) && reachesCell(d.profile.bbox)).map(d => d.profile.bbox);
+  const carryLand = (x: number, y: number) => (streetDecks.some(b => x >= b[0] - HOLE_FINE_PAD_M && x <= b[2] + HOLE_FINE_PAD_M && y >= b[1] - HOLE_FINE_PAD_M && y <= b[3] + HOLE_FINE_PAD_M) ? onStreet : onLand)(x, y);
   if (roadIndex && input.roads) {
-    const built = buildRoadSurfaces(input.roads, roadIndex, { height: onLand, ...(holeStreets ? { streetHeight: onStreet } : {}), ...(holeStreets && (dryOverStreets || input.decks.some(d => d.profile.registered)) ? { carryLand: onStreet } : {}), deckHeight: deckLevelHeight(surface, rect, 60, input.deckLevelReach !== false, onLand), ...(coverRings.length ? { covers: { rings: coverRings, floor: surface.coverFloor } } : {}), deckWeight: surface.deckWeight, ...(input.deckSideFine !== false && lod === 0 ? { decksNear: (a: number, b: number, c: number, d: number) => surface.decksIn(a, b, c, d) && !holeDeckBoxes.some(q => q[0] <= c + HOLE_FINE_PAD_M && q[2] >= a - HOLE_FINE_PAD_M && q[1] <= d + HOLE_FINE_PAD_M && q[3] >= b - HOLE_FINE_PAD_M) } : {}), overWater, lod, ...(input.bridgeGaps !== false && input.flatDecksAround?.length ? { onFlatDeck: flatDeckTest(input.flatDecksAround) } : {}), ...(input.bridgeGaps !== false ? { bridgeGaps: true } : {}), ...(input.bridgeGaps !== false && input.bridgeCarry !== false ? { bridgeCarry: true } : {}), ...(input.redDedupe !== false ? { redDedupe: true } : {}), canalSide, dataStep: (x, y) => surface.dataStepAt(x, y), ...(input.roadStrips !== false ? { roadStrips: true } : {}), ...(input.kerbLevels !== false ? { kerbLevels: true } : {}), ...(trialOn(input.trials, 'kerbGutter') ? { kerbGutter: true } : {}), ...(trialOn(input.trials, 'kerbEnds') ? { kerbEnds: true } : {}), ...(trialOn(input.trials, 'drapeSeal') ? { drapeSeal: true } : {}), ...(touch ? { detail: 'touch' as const } : {}), ...(input.drape ?? {}) });
+    const built = buildRoadSurfaces(input.roads, roadIndex, { height: onLand, ...(holeStreets ? { streetHeight: onStreet } : {}), ...(holeStreets && streetDecks.length ? { carryLand } : {}), deckHeight: deckLevelHeight(surface, rect, 60, input.deckLevelReach !== false, onLand), ...(coverRings.length ? { covers: { rings: coverRings, floor: surface.coverFloor } } : {}), deckWeight: surface.deckWeight, ...(input.deckSideFine !== false && lod === 0 ? { decksNear: (a: number, b: number, c: number, d: number) => surface.decksIn(a, b, c, d) && !holeDeckBoxes.some(q => q[0] <= c + HOLE_FINE_PAD_M && q[2] >= a - HOLE_FINE_PAD_M && q[1] <= d + HOLE_FINE_PAD_M && q[3] >= b - HOLE_FINE_PAD_M) } : {}), overWater, lod, ...(input.bridgeGaps !== false && input.flatDecksAround?.length ? { onFlatDeck: flatDeckTest(input.flatDecksAround) } : {}), ...(input.bridgeGaps !== false ? { bridgeGaps: true } : {}), ...(input.bridgeGaps !== false && input.bridgeCarry !== false ? { bridgeCarry: true } : {}), ...(input.redDedupe !== false ? { redDedupe: true } : {}), canalSide, dataStep: (x, y) => surface.dataStepAt(x, y), ...(input.roadStrips !== false ? { roadStrips: true } : {}), ...(input.kerbLevels !== false ? { kerbLevels: true } : {}), ...(trialOn(input.trials, 'kerbGutter') ? { kerbGutter: true } : {}), ...(trialOn(input.trials, 'kerbEnds') ? { kerbEnds: true } : {}), ...(trialOn(input.trials, 'drapeSeal') ? { drapeSeal: true } : {}), ...(touch ? { detail: 'touch' as const } : {}), ...(input.drape ?? {}) });
     addAll(built.layers, 'bgtCarriage');
     // stopIslands: tram-stop platforms raised over the survey's pavement with kerb faces and a track-side line (stopIslands.ts).
     if (lod === 0 && trialOn(input.trials, 'stopIslands')) {
@@ -774,7 +787,7 @@ export function buildCell(input: CellInput): BuiltCell {
       const flat = pts.concat(...holes).flatMap(p => [p[0], p[1]]);
       greenCut += holes.length;
       // Longest-edge bisection (parks.ts): the n² split cost Westerpark's cell 159k triangles of park fill on earcut slivers.
-      drapeBisect(m, flat, earcut(flat, holeAt), onStreet, LIFT.area + (layer === 'square' ? 0.004 : 0), fine ? 8 : 16, clearance, fine ? 1 : 2, step, drapeBound);
+      drapeBisect(m, flat, earcut(flat, holeAt), layer === 'park' || layer === 'wood' || layer === 'garden' ? onGreen : onStreet, LIFT.area + (layer === 'square' ? 0.004 : 0), fine ? 8 : 16, clearance, fine ? 1 : 2, step, drapeBound);
       }
     }
     if (cover && (layer === 'park' || layer === 'garden')) { const r = cullCovered(m, cover); m = r.mesh; parkFillCulled += r.dropped; }
@@ -787,7 +800,7 @@ export function buildCell(input: CellInput): BuiltCell {
   let parkStats: BuiltCell['stats']['parks'] = null;
   if (input.parks) {
     const tp = Date.now();
-    const built = input.parks.version === 2 ? buildParks(input.parks, onStreet, lod, overWater, touch, drapeBound, { ...(trialOn(input.trials, 'benchClear') ? { benchClear: true } : {}), paths: ways.filter(w => w.tags.highway && !(w.tags.tunnel && w.tags.tunnel !== 'no')).map(w => ({ points: w.points, half: w.section.halfWidth, ...(isBridgeWay(w) ? { deck: surface.height } : {}) })) }) : { layers: {}, stats: null };
+    const built = input.parks.version === 2 ? buildParks(input.parks, onStreet, lod, overWater, touch, drapeBound, { ...(lightDecks.length ? { green: onGreen } : {}), ...(trialOn(input.trials, 'benchClear') ? { benchClear: true } : {}), paths: ways.filter(w => w.tags.highway && !(w.tags.tunnel && w.tags.tunnel !== 'no')).map(w => ({ points: w.points, half: w.section.halfWidth, ...(isBridgeWay(w) ? { deck: surface.height } : {}) })) }) : { layers: {}, stats: null };
     addAll(built.layers, 'park');
     if (built.stats) parkStats = { ...built.stats, ms: Date.now() - tp };
   }
@@ -803,7 +816,7 @@ export function buildCell(input: CellInput): BuiltCell {
       const { flat, holes } = flatten(rs);
       if (flat.length < 6) continue;
       const m = emptyMesh();
-      drapeBisect(m, flat, earcut(flat, holes), onStreet, PARK_LIFT[a.k], fine ? 8 : 16, fine ? CLEARANCE_M : CLEARANCE_FAR_M, fine ? 1 : 2, step, drapeBound);
+      drapeBisect(m, flat, earcut(flat, holes), onGreen, PARK_LIFT[a.k], fine ? 8 : 16, fine ? CLEARANCE_M : CLEARANCE_FAR_M, fine ? 1 : 2, step, drapeBound);
       // Their grass is courtyard green too (lane road-look-continuity 2026-10-29): the muted garden, not the park's lawn.
       add(SURFACE_LAYER[a.k] === 'lawn' ? 'garden' : SURFACE_LAYER[a.k], m, 'park');
       drawn = true;
@@ -823,7 +836,7 @@ export function buildCell(input: CellInput): BuiltCell {
       const { flat, holes } = flatten(rs);
       if (flat.length < 6) continue;
       const m = emptyMesh();
-      drapeBisect(m, flat, earcut(flat, holes), onStreet, OPEN_GROUND_LIFT[a.k], fine ? OPEN_GROUND_DRAPE.near.edge : OPEN_GROUND_DRAPE.far.edge, fine ? OPEN_GROUND_DRAPE.near.clearance : OPEN_GROUND_DRAPE.far.clearance, fine ? OPEN_GROUND_DRAPE.near.minEdge : OPEN_GROUND_DRAPE.far.minEdge, step, drapeBound);
+      drapeBisect(m, flat, earcut(flat, holes), onGreen, OPEN_GROUND_LIFT[a.k], fine ? OPEN_GROUND_DRAPE.near.edge : OPEN_GROUND_DRAPE.far.edge, fine ? OPEN_GROUND_DRAPE.near.clearance : OPEN_GROUND_DRAPE.far.clearance, fine ? OPEN_GROUND_DRAPE.near.minEdge : OPEN_GROUND_DRAPE.far.minEdge, step, drapeBound);
       add(OPEN_GROUND_LAYER[a.k], m, 'park');
       drawn = true;
     }
@@ -1081,7 +1094,25 @@ export function buildCell(input: CellInput): BuiltCell {
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     for (const d of input.decks) { const b = d.profile.bbox; x0 = Math.min(x0, b[0]); y0 = Math.min(y0, b[1]); x1 = Math.max(x1, b[2]); y1 = Math.max(y1, b[3]); }
     for (const ring of input.flatDecks) for (const [px, py] of ring) { x0 = Math.min(x0, px); y0 = Math.min(y0, py); x1 = Math.max(x1, px); y1 = Math.max(y1, py); }
-    if (x0 <= x1) drawnStreet = drawnOver(STREET_TOPS.filter(l => l !== 'kerb').flatMap(l => parts[l] ?? []), [x0 - 15, y0 - 15, x1 + 15, y1 + 15]);
+    if (x0 <= x1) {
+      const box = [x0 - 15, y0 - 15, x1 + 15, y1 + 15] as const, tops: readonly GroundLayer[] = STREET_TOPS.filter(l => l !== 'kerb');
+      const over = drawnOver(tops.flatMap(l => (parts[l] ?? []).filter(m => !fillMeshes.has(m))), box);
+      // The OSM squares and parking by their outlines, not their meshes: a baked surface builds only the part of them past
+      // the cell's edge, and the bridge tops stood otherwise there than in the full build (groundV2Runtime.test.ts G2b).
+      const fills = areas.flatMap(a => {
+        const layer = a.kind === 'paved' ? pavedAreaSurface(a) : areaLayer[a.kind];
+        if (!layer || !tops.includes(layer)) return [];
+        return a.rings.map(r => r.slice(0, -1).map(input.project)).filter(pts => pts.length >= 3).map(pts => ({
+          pts, holes: holesIn(layer, pts), lift: LIFT.area + (layer === 'square' ? 0.004 : 0),
+          bb: [Math.min(...pts.map(p => p[0])), Math.min(...pts.map(p => p[1])), Math.max(...pts.map(p => p[0])), Math.max(...pts.map(p => p[1]))],
+        })).filter(({ bb }) => bb[0] <= box[2] && bb[2] >= box[0] && bb[1] <= box[3] && bb[3] >= box[1]);
+      });
+      drawnStreet = !fills.length ? over : (x, y) => {
+        let z = over(x, y);
+        for (const { pts, holes, lift, bb } of fills) if (x >= bb[0] && x <= bb[2] && y >= bb[1] && y <= bb[3] && pointInRing(pts, x, y) && !holes.some(h => pointInRing(h, x, y))) z = Math.max(z, onStreet(x, y) + lift);
+        return z;
+      };
+    }
   }
   // Where no street is drawn beside the ones on the dry way decks (decks.ts sinkCoveredTop `bare`).
   const dryBoxes = streetOn ? input.decks.filter(d => d.profile.family === DRY_WAY_DECK).map(d => d.profile.bbox) : [];

@@ -126,7 +126,9 @@ export async function lelylaanRegressions(readExtract: Read, check: Check): Prom
     check(on !== null && on <= reg.maxDipM, `${reg.id} (${reg.label}): deck notch ${on?.toFixed(2)} m (<= ${reg.maxDipM})`);
     if (reg.pinMinM === undefined) continue;
     // bankClimb (lane f1b-jagged) also runs the deck up that climb: off too, for the hole climb's own before.
-    const off = await notch({ holeClimb: false, bankClimb: false });
+    // dryWayDecks off: the slip is drawn from its crossing record since 2026-12-20 (auto-motorway-link-layer-1-3877-1517), which has no
+    // climb to switch off (notch 0.02 m either way); the pin is on the way deck's own climb, still used where no record is.
+    const off = await notch({ holeClimb: false, bankClimb: false, dryWayDecks: false });
     check(off !== null && off >= reg.pinMinM, `${reg.id}: without the hole climb ${off?.toFixed(2)} m (>= ${reg.pinMinM}, the pin is live)`);
   }
 }
