@@ -1,0 +1,272 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-448-456",
+ "pand": "0363100012165047",
+ "brief": "scripts/landmarks/herengracht-448-456-brief.md",
+ "signature": [
+  "h448-lijst",
+  "h454-dormers",
+  "h454-balcony"
+ ],
+ "walls": [
+  {
+   "tag": "w01-43",
+   "bearing": 43,
+   "lengthM": 44.5,
+   "centre": [
+    4.8893379,
+    52.3658805
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003047_pano_0011_000130",
+   "capturedAt": "2023-04-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "h452-moulding",
+     "kind": "other",
+     "where": "452: dentil moulding over the main floor",
+     "approxSizeM": [
+      7.3,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000562",
+     "how": "slabs"
+    },
+    {
+     "id": "h454-dormers",
+     "kind": "crest",
+     "where": "454: five great dormers in a steep roof",
+     "approxSizeM": [
+      18.7,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000561",
+     "how": "slabs, poly"
+    },
+    {
+     "id": "h454-balcony",
+     "kind": "other",
+     "where": "454: balcony on brackets over the door",
+     "approxSizeM": [
+      4.2,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000560",
+     "how": "balustradeRun, slabs"
+    },
+    {
+     "id": "h456-panels",
+     "kind": "other",
+     "where": "456: panels between the floors",
+     "approxSizeM": [
+      1.6,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000559",
+     "how": "slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w02-223",
+   "bearing": 223,
+   "lengthM": 29.8,
+   "centre": [
+    4.888974,
+    52.365739
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-43",
+   "bearing": 43,
+   "lengthM": 14.9,
+   "centre": [
+    4.8896575,
+    52.365699
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001975_pano_0000_000564",
+   "capturedAt": "2021-01-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "h448-lijst",
+     "kind": "crest",
+     "where": "448: rich lijst with a pierced attic",
+     "approxSizeM": [
+      14.9,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000564",
+     "how": "cornice, balustradeRun"
+    },
+    {
+     "id": "h448-door",
+     "kind": "sculpture",
+     "where": "448: door between carved pilasters",
+     "approxSizeM": [
+      3.9,
+      2.9
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000564",
+     "how": "slabs, lumps"
+    }
+   ]
+  },
+  {
+   "tag": "w04-133",
+   "bearing": 133,
+   "lengthM": 11,
+   "centre": [
+    4.889189,
+    52.365684
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w05-223",
+   "bearing": 223,
+   "lengthM": 8.5,
+   "centre": [
+    4.88942,
+    52.36554
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w06-313",
+   "bearing": 313,
+   "lengthM": 8.3,
+   "centre": [
+    4.8893275,
+    52.3656035
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w07-224",
+   "bearing": 224,
+   "lengthM": 6.4,
+   "centre": [
+    4.889335,
+    52.3656505
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w08-133",
+   "bearing": 133,
+   "lengthM": 5.6,
+   "centre": [
+    4.8892735,
+    52.3656515
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w09-133",
+   "bearing": 133,
+   "lengthM": 5.5,
+   "centre": [
+    4.8893505,
+    52.365577
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w10-223",
+   "bearing": 223,
+   "lengthM": 5.1,
+   "centre": [
+    4.8891915,
+    52.3656155
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w11-313",
+   "bearing": 313,
+   "lengthM": 4.5,
+   "centre": [
+    4.8892385,
+    52.365665
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w12-223",
+   "bearing": 223,
+   "lengthM": 4.4,
+   "centre": [
+    4.889268,
+    52.3657065
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
