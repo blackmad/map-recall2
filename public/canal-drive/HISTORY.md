@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## Shop windows take their own unit's room (2026-12-22)
+
+- **Cell rooms per unit (`cellUnits.ts`, `?cellUnits=0`):** a pand's shop cells beyond its template fronts took the pand's own template for their 3D rooms, so on a pand of several businesses every window showed the first one's interior (note f80c544f, Happy Bodies beside a dental clinic; Kruidvat beside Unlimited). A cell now takes the business whose unit is nearest its middle within 4 m; with no unit near, or one business, nothing changes. Test: `cellUnits.test.ts`.
+- **18 Dec storefront notes** staged from David's Mac to project files (`reported-issues/feedback-20261218a/`) and rechecked at their poses; what is left is in TODO.
+- **Pop-in, second try:** room lead 30/25 m to 60/50 m gave no measurable change on the Kalverstraat ride (14 s vs 12 s median), so it was not kept.
+
 ## Jan Evertsenstraat 7-41, the row by Fort Negen (2026-12-22)
 
 - **The row David missed** ("seems like we missed the part by fort negen?"): the block face, held out of #568 until David approved live shops in it, is installed as `chunk-face-evertsen-7-41`, with a dated row in `scripts/retail-bays/allow.json`, its shop bays published and the world recompiled. Each shop's sign stands on the canopy through the sign bays of the entry below.
