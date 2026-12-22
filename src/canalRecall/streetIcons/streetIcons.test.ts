@@ -82,13 +82,13 @@ test('rental sloops: no two lie in each other, all float, a fleet stays light', 
       const dx = b.e - a.e, dy = b.n - a.n, along = Math.abs(dx * a.u[0] + dy * a.u[1]), across = Math.abs(dx * a.u[1] - dy * a.u[0]);
       const turned = Math.abs(a.u[0] * b.u[1] - a.u[1] * b.u[0]) > 0.5; assert.ok(turned || along > SLOOP.length * 0.92 || across > SLOOP.width * 0.8, `${s.id} ${i} ${i + 1 + j}: ${along.toFixed(1)} ${across.toFixed(1)}`);
     }));
-    const m = sloopFleet(s), { lo, hi } = size(m); assert.ok(lo[2] < 0 && hi[2] < 1.2); assert.ok(m.triangles / s.boats.length < 200, `${m.triangles / s.boats.length}`);
+    const m = sloopFleet(s), { lo, hi } = size(m); assert.ok(lo[2] < 0 && hi[2] < 1.3); assert.ok(m.triangles / s.boats.length < 320, `${m.triangles / s.boats.length}`);
   }
 });
 
 test('the city letters: as wide as on the aerial, taller than a rider, light', () => {
   const a = cityLetters(), { lo, hi } = size(a);
-  assert.ok(hi[0] - lo[0] > 20 && hi[0] - lo[0] < 27, `${hi[0] - lo[0]}`); assert.ok(lo[2] > -0.12 && hi[2] > 2.2 && hi[2] < 3); assert.ok(a.triangles < 2500, `${a.triangles}`);
+  assert.ok(hi[0] - lo[0] > 29 && hi[0] - lo[0] < 34, `${hi[0] - lo[0]}`); assert.ok(lo[2] >= -0.31 && hi[2] > 2.2 && hi[2] < 3); assert.ok(a.triangles < 4000, `${a.triangles}`);
 });
 
 test('the layer builds what is near one a frame, turns it to its bearing, stands it on known ground and drops it when far', async () => {

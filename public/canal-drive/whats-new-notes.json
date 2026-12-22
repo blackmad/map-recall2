@@ -72,12 +72,12 @@
         },
         {
           "src": "whats-new/2026-12-22-city-letters-after.jpg",
-          "alt": "The same square with red and white letters as tall as a person",
+          "alt": "Red and white letters as tall as a person on a dark rubber floor, with the lake behind",
           "caption": "Sloterplas — After"
         },
         {
           "src": "whats-new/2026-12-22-rental-sloops-before.jpg",
-          "alt": "An empty jetty in the Singelgracht",
+          "alt": "A solid brown block in the Singelgracht and no boats",
           "caption": "Singelgracht — Before",
           "guard": {
             "target": [
@@ -90,8 +90,55 @@
         },
         {
           "src": "whats-new/2026-12-22-rental-sloops-after.jpg",
-          "alt": "The same jetty with white open boats side by side",
+          "alt": "A low plank jetty with white open boats side by side, each with an outboard motor",
           "caption": "Singelgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Plank jetties, and the Sloterplas is water again",
+      "text": "The city's 4,000 small jetties were solid brown blocks. They are now low plank decks on posts, with a gangway where they lie clear of the quay. The Sloterplas had grass drawn over its south side; it is a lake again, and so are 38 smaller stretches of water that grass or paving covered.",
+      "where": [
+        4.813527,
+        52.357804
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-jetty-before.jpg",
+          "alt": "A solid brown block standing in the canal",
+          "caption": "Singelgracht — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.4,
+              0.8,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-jetty-after.jpg",
+          "alt": "A low deck of planks on posts, with a gangway to the quay",
+          "caption": "Singelgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-sloterplas-before.jpg",
+          "alt": "Grass up to the horizon behind an empty square",
+          "caption": "Sloterplas — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.3,
+              1.0,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-sloterplas-after.jpg",
+          "alt": "Blue water behind the I amsterdam letters, up to the far shore",
+          "caption": "Sloterplas — After"
         }
       ]
     },

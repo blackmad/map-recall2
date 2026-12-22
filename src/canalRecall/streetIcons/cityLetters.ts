@@ -5,7 +5,9 @@ import { IconSoup, offsetFrom, type IconArrays, type V } from './soup';
 
 export const CITY_LETTERS = { id: 'letters-sloterplas', at: offsetFrom(52.35787, 4.81345, 0, 0), /** The way "I am" and "dam" read. */ bearing: 73 };
 type UV = [number, number];
-const RED = '#d3222f', WHITE = '#f6f5f1', CONCRETE = '#b3aa9d', STEEL = '#c9ccce';
+/** The rubber floor lies this far over the paving round it, metres. */
+const FLOOR = 0.05;
+const RED = '#d3222f', WHITE = '#f6f5f1', CONCRETE = '#a9a7a0', RUBBER = ['#4a4b4e', '#434447'], BRICKRED = ['#8a4a44', '#82443f'], STEEL = '#c9ccce';
 
 const arc = (cx: number, cy: number, rx: number, ry: number, from: number, to: number, n: number): UV[] => Array.from({ length: n + 1 }, (_, i) => { const a = (from + (to - from) * i / n) * Math.PI / 180; return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]; });
 /** Strokes through the middle of each limb, in x-heights; w is the limb's thickness. Bold lower case, as on the spot. */
@@ -55,14 +57,30 @@ export function cityLetters(): IconArrays {
     limb(s, [[0, (from + high) / 2], [l, (from + high) / 2]], high - from, t, CONCRETE, (u, v, d) => { const f = u / l, nx = -(y1 - y0) / l, ny = (x1 - x0) / l, o = d - t / 2; return [x0 + (x1 - x0) * f + nx * o, y0 + (y1 - y0) * f + ny * o, v]; });
   };
   // The double frame is beams on legs.
-  for (const [p, q] of [[[-7.6, -1.6], [-2.6, -0.1]], [[-6.9, -3.6], [-2.2, -2.1]], [[-7.6, -1.6], [-6.9, -3.6]], [[-4.9, -0.8], [-4.2, -2.8]], [[-2.6, -0.1], [-2.2, -2.1]]] as [UV, UV][]) {
+  for (const [p, q] of [[[-7.6, -1.6], [-2.6, -0.1]], [[-4.2, -2.8], [-2.2, -2.1]], [[-4.9, -0.8], [-4.2, -2.8]], [[-2.6, -0.1], [-2.2, -2.1]]] as [UV, UV][]) {
     wall(p, q, 0.95, 0.68);
     for (const e of [p, q]) { const [x, y] = en(...e); s.box(x - 0.14, y - 0.14, 0, x + 0.14, y + 0.14, 0.95, CONCRETE); }
   }
-  for (const [p, q, z] of [
-    [[2.9, 2.9], [3.9, 0.3], 1.3], [[3.9, 0.3], [6.2, 1], 2], [[3.1, 2.6], [5.4, 3.2], 2.2],
-    [[-10.2, -6.6], [-9.5, -4.8], 0.5], [[-9.5, -4.8], [-7.5, -5.6], 0.5], [[-7.5, -5.6], [-8.4, -7.7], 0.5], [[-8.4, -7.7], [-10.2, -6.6], 0.5]] as [UV, UV, number][]) wall(p, q, z);
-  for (const [e, n] of [[-11, -3.6], [-2.5, -3.4], [0.2, -4.1], [-5.1, -6.4]]) { const [x, y] = en(e, n); s.drum(x, y, 0, 0.45, 0.28, CONCRETE, 10); }
+  // The steps of a wall: [share of its length, height] from p to q, joined corner to corner.
+  const steps = (p: UV, q: UV, parts: [number, number][]) => {
+    let f = 0;
+    const on = (k: number): UV => [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k];
+    for (const [share, high] of parts) { wall(on(f), on(f + share), high, 0, 0.32); f += share; }
+  };
+  // The climbing block behind "dam".
+  steps([2.9, 2.9], [3.9, 0.3], [[0.32, 0.9], [0.34, 1.55], [0.34, 2.2]]); steps([3.9, 0.3], [6.2, 1], [[0.35, 1.3], [0.4, 0.95], [0.25, 2.2]]);
+  steps([5.4, 3.2], [3.4, 2.65], [[0.22, 2.2], [0.42, 1.1], [0.36, 0.5]]); steps([6.2, 1], [5.4, 3.2], [[0.6, 1.1], [0.4, 0.6]]);
+  // The double frame's near corner is a stepped wall; the diamond by the "I" a low kerb with a seat on two corners.
+  steps([-7.6, -1.6], [-6.9, -3.6], [[0.25, 1.1], [0.5, 0.4], [0.25, 1.1]]); steps([-6.9, -3.6], [-4.2, -2.8], [[0.2, 1.1], [0.5, 0.75], [0.3, 0.5]]);
+  const diamond: UV[] = [[-10.2, -6.6], [-8.4, -7.7], [-7.5, -5.6], [-9.5, -4.8]]; diamond.forEach((p, k) => wall(p, diamond[(k + 1) % 4], 0.38, 0, 0.36));
+  for (const [e, n] of [[-11, -3.6], [-2.5, -3.4], [0.2, -4.1], [-5.1, -6.4], [-8.4, -7.7], [-9.5, -4.8]]) { const [x, y] = en(e, n); s.drum(x, y, 0, e < -8 && n < -4 ? 0.5 : 0.32, 0.36, CONCRETE, 12); }
+  // The rubber tiles it all stands on, and the red field beyond (corners off the aerial).
+  const floor = (c: UV[], across: number, deep: number, hex: string[]) => {
+    const at = (f: number, g: number): V => { const e = (k: 0 | 1) => (c[0][k] * (1 - f) + c[1][k] * f) * (1 - g) + (c[3][k] * (1 - f) + c[2][k] * f) * g, [x, y] = en(e(0), e(1)); return [x, y, FLOOR]; };
+    for (let i = 0; i < across; i++) for (let j = 0; j < deep; j++) s.quad(at(i / across, j / deep), at((i + 1) / across, j / deep), at((i + 1) / across, (j + 1) / deep), at(i / across, (j + 1) / deep), hex[(i + j) % 2]);
+    for (let i = 0; i < 4; i++) { const [x, y] = en(...c[i]), [u, v] = en(...c[(i + 1) % 4]); s.quad([x, y, -0.3], [u, v, -0.3], [u, v, FLOOR], [x, y, FLOOR], hex[0]); }
+  };
+  floor([[-10.9, -9.3], [13.8, -1.4], [10.8, 9.7], [-14.1, 1.5]], 26, 11, RUBBER); floor([[13.8, -1.4], [19, 0.3], [15.3, 11.2], [10.8, 9.7]], 5, 11, BRICKRED);
   // Red posts with bars at three heights.
   for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) {
     const at = (k: number): UV => en(2.4 + k * 2.5 + r * 1.15 * (r ? 1 : 0), 4.4 + k * 0.75 + (r === 1 ? 1.4 : r === 2 ? -1.6 : 0)), [x, y] = at(c), high = 2.5 - r * 0.3;
