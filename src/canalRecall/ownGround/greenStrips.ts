@@ -32,6 +32,8 @@ export interface StripTests {
   piece(x: number, y: number): number;
   /** May a green's edge run through the box? A square without one is never a strip. */
   edge(x0: number, y0: number, x1: number, y1: number): boolean;
+  /** The height a strip's corner keeps under the surface that covers it, so the two never lie in one plane (the Cornelis Lelylaan's meadows). */
+  under?(x: number, y: number): number;
 }
 
 /** Is the square of side `size` around (x, y) a strip between greens? */
@@ -98,7 +100,7 @@ function openParts(p: ArrayLike<number>, green: readonly number[], tests: StripT
       for (const q of tri) {
         const key = q.map(v => v.toFixed(3)).join(' ');
         let v = at.get(key);
-        if (v === undefined) at.set(key, v = vertex(out, q[0], q[1], q[2]));
+        if (v === undefined) at.set(key, v = vertex(out, q[0], q[1], tests.under && tests.piece(q[0], q[1]) >= 0 ? Math.min(q[2], tests.under(q[0], q[1])) : q[2]));
         out.indices.push(v);
       }
     }

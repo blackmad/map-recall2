@@ -279,7 +279,14 @@ export function junctionSunk(st: GroundStore, cell: ReturnType<typeof buildCell>
   for (const layer of JUNCTION_LAYERS) {
     const g = cell.layers[layer], pos = g?.positions, ix = g?.indices;
     if (!pos) continue;
+    // Only the road itself: the foot of a pavement's own side (seamTears.ts `free`, two vertical triangles) lies lower by design.
+    const lies = new Uint8Array(pos.length / 3);
+    if (ix) for (let t = 0; t < ix.length; t += 3) {
+      const a = ix[t] * 3, b = ix[t + 1] * 3, c = ix[t + 2] * 3;
+      if (Math.abs((pos[b] - pos[a]) * (pos[c + 1] - pos[a + 1]) - (pos[c] - pos[a]) * (pos[b + 1] - pos[a + 1])) > 1e-9) lies[a / 3] = lies[b / 3] = lies[c / 3] = 1;
+    }
     for (let i = 0; i < pos.length; i += 3) {
+      if (ix && !lies[i / 3]) continue;
       const sunk = sunkAt(pos[i], pos[i + 1], pos[i + 2], true);
       if (sunk) { n++; maxM = Math.max(maxM, sunk); }
     }

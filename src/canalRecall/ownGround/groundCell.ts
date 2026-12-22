@@ -766,7 +766,7 @@ export function buildCell(input: CellInput): BuiltCell {
       k = roadCover?.find(x, y) ?? -1; if (k >= 0) return 1e6 + k;
       k = cover?.find(x, y) ?? -1; return k >= 0 ? 2e6 + k : -1;
     };
-    const split = splitGreenStrips(landMesh, step, { green: (x, y) => grassAt(x, y) >= 0, covered: (x, y) => pieceAt(x, y) >= grass.length, piece: pieceAt, edge: greenEdges });
+    const split = splitGreenStrips(landMesh, step, { green: (x, y) => grassAt(x, y) >= 0, covered: (x, y) => pieceAt(x, y) >= grass.length, piece: pieceAt, edge: greenEdges, under: (x, y) => surface.height(x, y) - GREEN_SINK_M });
     landMesh = split.land;
     if (split.strips) add('garden', split.strips, 'land'); // under the greens (GREEN_SINK_M): where one covers it, it does not show
   }

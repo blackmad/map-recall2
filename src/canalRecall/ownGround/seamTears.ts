@@ -85,6 +85,8 @@ export function seamPasses(layers: Layers, surface: readonly GroundLayer[] = SEA
       }
     }
   };
+  /** Edges with a side hung under them already. */
+  const closed = new Set<number>();
   for (const layer of surface) {
     const m = layers[layer]; if (!m) continue;
     const p = m.positions, ix = m.indices, nv = p.length / 3;
@@ -92,19 +94,25 @@ export function seamPasses(layers: Layers, surface: readonly GroundLayer[] = SEA
     let nIds = 0;
     for (let v = 0; v < nv; v++) { const s = ids.slot(Math.round(p[v * 3] * Q), Math.round(p[v * 3 + 1] * Q)); if (ids.val[s] < 0) ids.val[s] = nIds++; canon[v] = ids.val[s]; }
     const count = new PairTable(ix.length);
-    for (let t = 0; t < ix.length; t += 3) for (let e = 0; e < 3; e++) { const a = canon[ix[t + e]], b = canon[ix[t + (e + 1) % 3]]; if (a !== b) { const s = a < b ? count.slot(a, b) : count.slot(b, a); count.val[s] = count.val[s] < 0 ? 1 : count.val[s] + 1; } }
+    // A side already hung under an edge (two vertical triangles) closes that edge, so it is not measured; but it stays a
+    // border, and a sliver beside it goes on finding it across (Vossiusstraat, 2026-12-22: 0.17 m2 reported on a closed seam).
+    const upright = (t: number) => { const i0 = ix[t] * 3, i1 = ix[t + 1] * 3, i2 = ix[t + 2] * 3; return Math.abs((p[i1] - p[i0]) * (p[i2 + 1] - p[i0 + 1]) - (p[i1 + 1] - p[i0 + 1]) * (p[i2] - p[i0])) < 1e-9; };
+    for (let t = 0; t < ix.length; t += 3) if (!upright(t)) for (let e = 0; e < 3; e++) { const a = canon[ix[t + e]], b = canon[ix[t + (e + 1) % 3]]; if (a !== b) { const s = a < b ? count.slot(a, b) : count.slot(b, a); count.val[s] = count.val[s] < 0 ? 1 : count.val[s] + 1; } }
+    const hung = new Set<number>();
+    for (let t = 0; t < ix.length; t += 3) if (upright(t)) for (let e = 0; e < 3; e++) { const a = canon[ix[t + e]], b = canon[ix[t + (e + 1) % 3]]; if (a !== b) hung.add(a < b ? count.slot(a, b) : count.slot(b, a)); }
     for (let t = 0; t < ix.length; t += 3) {
       const i0 = ix[t], i1 = ix[t + 1], i2 = ix[t + 2];
       const ccw = (p[i1 * 3] - p[i0 * 3]) * (p[i2 * 3 + 1] - p[i0 * 3 + 1]) - (p[i1 * 3 + 1] - p[i0 * 3 + 1]) * (p[i2 * 3] - p[i0 * 3]);
       if (Math.abs(ccw) < 1e-9) continue;
       const tri = ccw > 0 ? [i0, i1, i2] : [i0, i2, i1];
       for (let e = 0; e < 3; e++) {
-        const u = tri[e], v = tri[(e + 1) % 3], a = canon[u], b = canon[v];
-        if (a === b || count.val[a < b ? count.slot(a, b) : count.slot(b, a)] !== 1) continue;
+        const u = tri[e], v = tri[(e + 1) % 3], a = canon[u], b = canon[v], at = a < b ? count.slot(a, b) : count.slot(b, a);
+        if (a === b || count.val[at] !== 1) continue;
         const ax = p[u * 3], ay = p[u * 3 + 1], bx = p[v * 3], by = p[v * 3 + 1], dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy);
         // Over MAX_EDGE_M (or not finite) is no ground piece's border but a sentinel or a whole-cell quad: not measured.
         if (len < 0.05 || !(len <= MAX_EDGE_M)) continue;
         const i = edges.length;
+        if (hung.has(at)) closed.add(i);
         edges.push(layer, u, v, t / 3, ax, ay, p[u * 3 + 2], bx, by, p[v * 3 + 2], dx, dy, len);
         bucketSeg(egrid, ax, ay, bx, by, i);
       }
@@ -219,7 +227,7 @@ export function seamPasses(layers: Layers, surface: readonly GroundLayer[] = SEA
   for (let i = 0; i < edges.length; i++) {
     from[i] = opps.length;
     const e = tearOf(i, false);
-    if (!e) continue;
+    if (!e || closed.has(i)) continue;
     out.edges++; out.m2 += e.m2;
     out.byLayer[e.layer] = (out.byLayer[e.layer] ?? 0) + e.m2;
     out.list.push(e); listed.push(i);
@@ -236,7 +244,7 @@ export function seamPasses(layers: Layers, surface: readonly GroundLayer[] = SEA
       const points: number[] = [], probes: { i: number; from: number; to: number }[] = [];
       for (let i = 0; i < edges.length; i++) {
         const E = edges.at(i, self);
-        if (!FREE_EDGE_LAYERS.has(E.layer) || E.len < 0.2) continue;
+        if (closed.has(i) || !FREE_EDGE_LAYERS.has(E.layer) || E.len < 0.2) continue;
         opp.length = 0;
         for (let k = from[i]; k < from[i + 1]; k++) opp.push(opps[k]);
         const n = Math.max(1, Math.min(200, Math.round(E.len))), at = points.length;
@@ -268,7 +276,7 @@ export function seamPasses(layers: Layers, surface: readonly GroundLayer[] = SEA
       addFaces(now);
       const left: SeamEdge[] = [];
       for (let i = 0; i < edges.length; i++) {
-        if (gone[i]) continue;
+        if (gone[i] || closed.has(i)) continue;
         let near = false;
         for (let k = from[i]; k < from[i + 1] && !near; k++) near = gone[opps[k]] === 1;
         const e = near ? tearOf(i, true) : null;

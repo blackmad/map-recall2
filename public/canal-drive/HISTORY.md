@@ -22,6 +22,10 @@ Two causes found from David's 13 older ride notes about broken road (four of the
   50 cm high) as faults. It now measures against `GroundSurface.meant`, the relief plus the ramps and their slopes: 313 m2 there; limit from 400 to 340.
 - Three older pins show their fault only on the old, short ramps (BRU0407 capSmooth, Korte Prinsengracht kerbLevels, Ryckerbrug deckBisect); their
   "before" now also turns `approachRamps` off.
+- What the fixed places found in the above before it landed: a ramp took the bridge's surveyed width over its first station, so the terrace at the Doelensluis lost
+  2.7 m of quay (`decks.ts` `deckOver`: a ramp is ground); a grass strip ran 0 to 5 mm under the meadows of the Cornelis Lelylaan, so its covered corners now
+  lie 6 cm lower (`greenStrips.ts` `under`); `seamTears` took a side hung under one edge for the end of that border and reported its neighbour as torn; and
+  `junctionSunk` counted the foot of a pavement's side as sunk road. No limit was raised.
 - **Loose scraps of red beside cycle paths:** the survey count (PR 601) found 958 red pieces of 0.4 to 4 m2 where the survey has no cycle path. In the 24
   cells with most, 118 of 161 were the lane strip (`laneStrips.ts`): laid over the fietspad to carry it across side streets, held off the carriageway only,
   so where the path narrows or bends it lay on the grass. It now stops where the red fietspad stops, and a path drawn grey gets none. Of the 56 such

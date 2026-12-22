@@ -96,3 +96,15 @@ test('seamPasses free: a level edge, a kerb face and a high wall need none', () 
   const kerb: MeshArrays = { positions: [10, 0, 0, 10, 10, 0, 10, 10, 0.1, 10, 0, 0.1], uvs: [0, 0, 0, 0, 0, 0, 0, 0], indices: [0, 1, 2, 0, 2, 3] };
   for (const layers of [{ paving: square(10, 20, 0.02), parking: square(0, 15, 0) }, { paving: square(10, 20, 0.1), parking: square(0, 15, 0), kerb }, { paving: square(10, 20, SEAM_MAX_DZ_M + 0.1), parking: square(0, 15, 0) }]) assert.equal(seamPasses(layers).free(layers).length, 0);
 });
+
+test('a side already hung closes its own edge but stays the border a sliver beside it finds across', () => {
+  // Paving at 0.12 beside a lawn at 0, sharing x = 10: measured, hung with a side, and then closed.
+  const split = { paving: square(0, 10, 0.12), lawn: square(10, 20, 0) };
+  const first = seamTears(split);
+  assert.equal(first.list.length, 1);
+  const hung = { ...split, paving: skirtSeams(split.paving, first.list) };
+  assert.equal(seamTears(hung).m2, 0, 'the hung edge is closed');
+  // A lawn on the same edge at the paving's own height finds the paving across, not the lower lawn under it.
+  const level = { ...hung, garden: square(10, 20, 0.12) };
+  assert.equal(seamTears(level).list.filter(e => e.layer === 'garden').length, 0, 'the level neighbour is not torn');
+});

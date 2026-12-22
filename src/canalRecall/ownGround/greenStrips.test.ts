@@ -46,3 +46,11 @@ test('a sliver a hand wide between a meadow and a road is not left open', () => 
   const xs = strips!.positions.filter((_, i) => i % 3 === 0);
   assert.ok(Math.min(...xs) <= 2.02 && Math.max(...xs) >= 2.12);
 });
+
+test('a strip keeps under the greens at its sides and stays at its own height where it shows', () => {
+  const m = emptyMesh();
+  for (const x of [0, 5]) for (const y of [0, 5]) vertex(m, x, y, 1);
+  m.indices.push(0, 2, 3, 0, 3, 1);
+  const { strips } = splitGreenStrips(m, 5, { ...field(1.5, 3.5), under: () => 0.94 });
+  for (let i = 0; i < strips!.positions.length; i += 3) assert.equal(strips!.positions[i + 2], strips!.positions[i] < 1.5 || strips!.positions[i] > 3.5 ? 0.94 : 1);
+});
