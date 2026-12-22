@@ -4121,7 +4121,9 @@ vec3 worldAt(ivec2 at) {
 /** The surface's normal toward the eye, from the nearer neighbour on each axis, so that it never spans a silhouette. */
 vec3 facing(ivec2 p, vec3 c) {
   vec3 r = worldAt(p + ivec2(2, 0)) - c, l = c - worldAt(p - ivec2(2, 0)), u = worldAt(p + ivec2(0, 2)) - c, b = c - worldAt(p - ivec2(0, 2));
-  vec3 n = normalize(cross(dot(r, r) < dot(l, l) ? r : l, dot(u, u) < dot(b, b) ? u : b));
+  // At the screen's edge one neighbour is the pixel itself.
+  float rr = dot(r, r), ll = dot(l, l), uu = dot(u, u), bb = dot(b, b);
+  vec3 n = normalize(cross(ll == 0.0 || (rr > 0.0 && rr < ll) ? r : l, bb == 0.0 || (uu > 0.0 && uu < bb) ? u : b));
   return dot(n, c) > 0.0 ? -n : n;
 }`,DT=`${cx}
 #define NEAR 8
