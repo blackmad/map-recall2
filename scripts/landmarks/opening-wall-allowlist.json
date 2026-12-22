@@ -76,7 +76,7 @@
   "beest-boulders": {
    "float": 14,
    "poke": 5,
-   "outside": 25
+   "outside": 4
   },
   "beest-het-lab": {
    "outside": 4
@@ -148,8 +148,8 @@
    "outside": 27
   },
   "de-bijenkorf": {
-   "poke": 10,
-   "outside": 42
+   "poke": 7,
+   "outside": 41
   },
   "de-gooyer": {
    "float": 6
@@ -370,8 +370,8 @@
    "outside": 12
   },
   "ij-toren": {
-   "poke": 5,
-   "outside": 19
+   "poke": 4,
+   "outside": 18
   },
   "ing-house": {
    "outside": 14
@@ -518,7 +518,7 @@
    "outside": 1
   },
   "nieuwe-kerk": {
-   "poke": 6
+   "poke": 3
   },
   "nieuwendammerkerk": {
    "poke": 3
@@ -587,11 +587,6 @@
   },
   "palace-on-the-dam": {
    "poke": 12
-  },
-  "paradiso": {
-   "float": 2,
-   "poke": 7,
-   "outside": 1
   },
   "pathe-city": {
    "float": 5
@@ -697,15 +692,12 @@
    "outside": 1
   },
   "social-history": {
-   "float": 30,
-   "poke": 4,
-   "outside": 13
+   "float": 25,
+   "poke": 3,
+   "outside": 9
   },
   "stadhuis": {
    "outside": 2
-  },
-  "stadsschouwburg": {
-   "float": 2
   },
   "straat-museum": {
    "poke": 2,
@@ -743,14 +735,14 @@
    "poke": 2
   },
   "tropenmuseum": {
-   "outside": 21
+   "outside": 1
   },
   "uilenburger-synagoge": {
    "float": 1
   },
   "valley": {
    "poke": 23,
-   "outside": 63
+   "outside": 54
   },
   "van-gendt-hallen": {
    "outside": 1

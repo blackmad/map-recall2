@@ -470,21 +470,52 @@
         4.883800679368446,
         52.36216899080454
       ],
-      "headingDegrees": 37.75613184714064,
-      "lengthMetres": 38.545097684005455,
-      "widthMetres": 20.61145838101024
+      "headingDegrees": 38,
+      "lengthMetres": 38.4,
+      "widthMetres": 20.6
     },
     "groundAltitudeMetres": 0,
-    "facingOffsetDegrees": 90,
+    "facingOffsetDegrees": 0,
     "attribution": {
       "title": "Paradiso",
       "author": "Map Recall",
       "sourceUrl": "https://www.paradiso.nl/en/info/about-us/paradiso-vandaag",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original flat-colour low-poly reconstruction using visual references and OpenStreetMap footprint alignment. Approximate architectural dimensions, no reference image textures or imported geometry."
+      "modifications": "Original texture-free geometry on the BAG outline and 3DBAG heights: front block with clock gable and stone portal, nave, round canal end and the steel side annex, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
     },
-    "bagYear": 1880
+    "bagYear": 1880,
+    "spatialSuppression": false,
+    "surveyed": {
+      "anchor": [
+        4.883800679368446,
+        52.36216899080454
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG pand 0363100012169473 (CC0) and 3DBAG LoD2.2 (CC BY 4.0; ground +0.475 m NAP, front eaves 18.5 m, nave eaves 13.7 m, ridge 19.1 m) in native east/south metres. Fronts read from Gemeente Amsterdam panoramas (CC BY 4.0) of 2024-12-11 and 2025-07-14."
+    },
+    "heightMetres": 21.2,
+    "galleryView": {
+      "theta": 0.75,
+      "phi": 1.2
+    },
+    "materialOverrides": {
+      "brick": "#8c6653",
+      "ochre": "#c9925c",
+      "red": "#8a4a3a",
+      "stone": "#c3bca9",
+      "white": "#e6e0d0",
+      "concrete": "#8f918e",
+      "bronze": "#9a5f36",
+      "slate": "#5f666b",
+      "greyBrick": "#5b6164",
+      "dark": "#2f3638",
+      "copper": "#3d4649",
+      "pink": "#d65a9b",
+      "blue": "#3f6fae",
+      "green": "#3f8f63",
+      "glass": "#6f98a6"
+    }
   },
   {
     "id": "melkweg",
@@ -1906,28 +1937,52 @@
         4.881898232685734,
         52.36435694049734
       ],
-      "headingDegrees": 52.40783486526533,
-      "lengthMetres": 54.077617043745775,
-      "widthMetres": 104.27101523772704
+      "headingDegrees": 143,
+      "lengthMetres": 104.4,
+      "widthMetres": 57.4
     },
     "surveyed": {
       "anchor": [
         4.881898232685734,
         52.36435694049734
       ],
-      "northOffsetDegrees": -37.59216513473467
+      "northOffsetDegrees": 0,
+      "source": "BAG panden 0363100012168738 and 0363100012173457 (CC0) and 3DBAG LoD2.2 (CC BY 4.0; ground +1.27 m NAP, front cornice 16 m, auditorium 26 m, Rabozaal 36 m) in native east/south metres. Fronts read from Gemeente Amsterdam panoramas (CC BY 4.0) of 2020-2025."
     },
     "groundAltitudeMetres": 0,
-    "facingOffsetDegrees": 90,
+    "facingOffsetDegrees": 0,
     "attribution": {
       "title": "Stadsschouwburg Amsterdam",
       "author": "Map Recall",
       "sourceUrl": "https://ita.nl/nl/stadsschouwburg-amsterdam/geschiedenis-van-het-huis",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original flat-colour low-poly reconstruction using museum and venue photographs for architectural silhouette and OpenStreetMap polygons for placement. Includes the full mapped venue footprint; dimensions and roof ornament are approximate."
+      "modifications": "Original texture-free geometry on the BAG outlines and 3DBAG heights: Leidseplein front with lantern towers and loggia, turrets, Marnixstraat side, foyer pavilion, service wings, former fire station and Rabozaal, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
     },
-    "bagYear": 1894
+    "bagYear": 1894,
+    "heightMetres": 36,
+    "galleryView": {
+      "theta": 0.9,
+      "phi": 1.2
+    },
+    "materialOverrides": {
+      "brick": "#a95c47",
+      "ochre": "#d3a567",
+      "red": "#9c4d3b",
+      "greyBrick": "#8d6b62",
+      "stone": "#d9cfb9",
+      "white": "#eee9dc",
+      "concrete": "#8f979a",
+      "slate": "#59636d",
+      "copper": "#5b3d40",
+      "frame": "#ece5d2",
+      "dark": "#2e3638",
+      "green": "#2f4a42",
+      "bronze": "#22322d",
+      "canopyGlass": "#3f9c86",
+      "glass": "#6f98ae",
+      "gold": "#4d565c"
+    }
   },
   {
     "id": "tuschinski",
@@ -2095,6 +2150,7 @@
       "w747924617",
       "w747924618",
       "w747924619",
+      "w747924620",
       "w747924621",
       "w747924622",
       "w747924623",
@@ -2238,7 +2294,7 @@
         52.3712251052276
       ],
       "northOffsetDegrees": 0,
-      "source": "Actual OSM church outline and tower part; local east/south metre coordinates"
+      "source": "BAG pand 0363100012253747 (CC0) and 3DBAG LoD2.2 (CC BY 4.0; ground +1.33 m NAP) in native east/south metres. Front read from Gemeente Amsterdam panoramas (CC BY 4.0) of 2020-2025."
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 90,
@@ -2248,9 +2304,26 @@
       "sourceUrl": "https://www.nicolaas-parochie.nl/papegaai/over-ons/gebouw/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free reconstruction from official church photographs and OSM footprints (ODbL). Mapped maximum height from 3DBAG; wall/roof division and decorative details approximate. No reference pixels or model geometry imported."
+      "modifications": "Original texture-free geometry on the BAG outline and 3DBAG heights: neo-gothic Kalverstraat front with doors, traceried window, parrot and Saint Joseph, passage and hidden hall, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
     },
-    "bagYear": 1848
+    "bagYear": 1848,
+    "materialOverrides": {
+      "brick": "#8f5f4c",
+      "stone": "#a9a9a4",
+      "concrete": "#83847f",
+      "white": "#c3c3bd",
+      "dark": "#33302d",
+      "gold": "#d6a53c",
+      "blue": "#3d63a8",
+      "green": "#7c8c70",
+      "slate": "#5a626b",
+      "glass": "#7d948c",
+      "bronze": "#7a3f2f"
+    },
+    "galleryView": {
+      "theta": 1.35,
+      "phi": 1.4
+    }
   },
   {
     "id": "de-hallen",
@@ -5795,6 +5868,331 @@
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modifications": "Original texture-free shared-palette reconstruction from exact current mapped parent/forty parts and official restored-exterior photographs. Brick facades, stone-framed paired windows, entrance arches, low inner roofs and 40 m clock tower with original blue/red/gold dial interpretation. Window/ornament details approximate. No imported mesh or photo pixels; adjacent streets and buildings retained."
+    },
+    "materialOverrides": {
+      "brick": "#734a3e",
+      "stone": "#b9ad93",
+      "greyBrick": "#67402f",
+      "pink": "#b8492f",
+      "green": "#262b2d",
+      "bronze": "#7a3c26",
+      "ochre": "#a8743f"
+    }
+  },
+  {
+    "id": "carrousel-casino",
+    "name": "Carrousel casino",
+    "modelUrl": "./models/carrousel-casino.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012170988"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.8949,
+        52.3749
+      ],
+      "headingDegrees": 35,
+      "lengthMetres": 43,
+      "widthMetres": 22
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "bagYear": 1938,
+    "heightMetres": 16.6,
+    "galleryView": {
+      "theta": 0.9,
+      "phi": 1.4
+    },
+    "materialOverrides": {
+      "stone": "#e3dbc9",
+      "concrete": "#d3c5a0",
+      "glass": "#1d1f26",
+      "glassShop": "#5a6470",
+      "gold": "#b9923f",
+      "red": "#e8452f",
+      "green": "#24262a",
+      "slate": "#6b6a66",
+      "brick": "#b08558"
+    },
+    "attribution": {
+      "title": "Carrousel casino, Damrak 72, Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://bagviewer.kadaster.nl/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free geometry on the BAG outline of pand 0363100012170988 and 3DBAG heights (CC BY 4.0): curved cream flanks, three bays of dark glass, flaring canopy with red lamps, CASINO letters and the slanted roof sign, read from Gemeente Amsterdam panoramas of 2024 and 2025 (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.8948936,
+            52.3749603
+          ],
+          [
+            4.8948345,
+            52.3749859
+          ],
+          [
+            4.8945414,
+            52.3750788
+          ],
+          [
+            4.8945066,
+            52.3750577
+          ],
+          [
+            4.8943807,
+            52.3749799
+          ],
+          [
+            4.8946582,
+            52.3748817
+          ],
+          [
+            4.8947267,
+            52.3748575
+          ],
+          [
+            4.8947619,
+            52.374889
+          ],
+          [
+            4.895,
+            52.3748047
+          ],
+          [
+            4.8950008,
+            52.3748052
+          ],
+          [
+            4.8950015,
+            52.3748057
+          ],
+          [
+            4.8950021,
+            52.3748063
+          ],
+          [
+            4.8950027,
+            52.3748069
+          ],
+          [
+            4.8950032,
+            52.3748075
+          ],
+          [
+            4.8950036,
+            52.3748082
+          ],
+          [
+            4.8950039,
+            52.3748089
+          ],
+          [
+            4.8950041,
+            52.3748095
+          ],
+          [
+            4.8950042,
+            52.3748102
+          ],
+          [
+            4.8950042,
+            52.3748109
+          ],
+          [
+            4.8950041,
+            52.3748116
+          ],
+          [
+            4.895004,
+            52.3748123
+          ],
+          [
+            4.8950037,
+            52.374813
+          ],
+          [
+            4.8950033,
+            52.3748137
+          ],
+          [
+            4.8950028,
+            52.3748144
+          ],
+          [
+            4.8950022,
+            52.374815
+          ],
+          [
+            4.8950015,
+            52.3748157
+          ],
+          [
+            4.8950007,
+            52.3748162
+          ],
+          [
+            4.8949999,
+            52.3748167
+          ],
+          [
+            4.894999,
+            52.3748172
+          ],
+          [
+            4.894998,
+            52.3748176
+          ],
+          [
+            4.8949842,
+            52.3748298
+          ],
+          [
+            4.8949971,
+            52.3748349
+          ],
+          [
+            4.8950092,
+            52.3748407
+          ],
+          [
+            4.8950203,
+            52.3748472
+          ],
+          [
+            4.8950304,
+            52.3748543
+          ],
+          [
+            4.8950391,
+            52.3748618
+          ],
+          [
+            4.8950467,
+            52.3748698
+          ],
+          [
+            4.895053,
+            52.3748781
+          ],
+          [
+            4.895058,
+            52.3748868
+          ],
+          [
+            4.8950815,
+            52.3748821
+          ],
+          [
+            4.8950823,
+            52.3748816
+          ],
+          [
+            4.8950832,
+            52.3748812
+          ],
+          [
+            4.8950841,
+            52.3748808
+          ],
+          [
+            4.8950851,
+            52.3748805
+          ],
+          [
+            4.8950861,
+            52.3748802
+          ],
+          [
+            4.8950872,
+            52.37488
+          ],
+          [
+            4.8950883,
+            52.3748798
+          ],
+          [
+            4.8950894,
+            52.3748797
+          ],
+          [
+            4.8950905,
+            52.3748797
+          ],
+          [
+            4.8950916,
+            52.3748797
+          ],
+          [
+            4.8950927,
+            52.3748797
+          ],
+          [
+            4.8950939,
+            52.3748799
+          ],
+          [
+            4.895095,
+            52.3748801
+          ],
+          [
+            4.8950961,
+            52.3748803
+          ],
+          [
+            4.8950972,
+            52.3748806
+          ],
+          [
+            4.8950982,
+            52.374881
+          ],
+          [
+            4.8950991,
+            52.3748814
+          ],
+          [
+            4.8951,
+            52.3748819
+          ],
+          [
+            4.8951008,
+            52.3748824
+          ],
+          [
+            4.8951016,
+            52.374883
+          ],
+          [
+            4.8951022,
+            52.3748836
+          ],
+          [
+            4.8951039,
+            52.3748851
+          ],
+          [
+            4.8949442,
+            52.3749384
+          ],
+          [
+            4.8948936,
+            52.3749603
+          ]
+        ]
+      ]
+    },
+    "surveyed": {
+      "anchor": [
+        4.8949,
+        52.3749
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG pand 0363100012170988 (CC0) and 3DBAG LoD2.2 (CC BY 4.0; ground +1.29 m NAP) in native east/south metres."
     }
   },
   {
@@ -38417,29 +38815,27 @@
     "spatialSuppression": false,
     "footprint": {
       "centre": [
-        4.8923071,
-        52.3691751
+        4.8922921,
+        52.3691692
       ],
       "headingDegrees": 0,
-      "lengthMetres": 3.8,
-      "widthMetres": 2.8
+      "lengthMetres": 3,
+      "widthMetres": 1.3
     },
     "surveyed": {
       "anchor": [
-        4.8923071,
-        52.3691751
+        4.8922921,
+        52.3691692
       ],
       "northOffsetDegrees": 0,
-      "source": "Backlog destination point (OSM memorial); statue position and facing read from Gemeente Amsterdam panoramas (2025-06-30, 2025-01-20); the facing is a visual estimate, not a surveyed bearing"
+      "source": "Position from the bearings of four Gemeente Amsterdam panoramas (2021-01-22, 2025-06-16 twice, 2025-06-30), which meet within 0.1 m, 1.2 m south-west of the OSM point; facing read from the panoramas: the facing is a visual estimate, not a surveyed bearing"
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "assetKind": "memorial",
     "materialOverrides": {
       "bronze": "#3b3f3a",
-      "concrete": "#8f9091",
-      "greyBrick": "#6e7073",
-      "gold": "#a38d4d"
+      "gold": "#8b8672"
     },
     "attribution": {
       "title": "Ruiterstandbeeld Wilhelmina - reconstruction from photographs",
@@ -38447,7 +38843,7 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Statue_of_Queen_Wilhelmina_of_the_Netherlands,_Amsterdam.jpg",
       "licence": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "modifications": "Figure reconstructed (TRELLIS.2 multi-view) from Wikimedia Commons photographs: \"Statue of Queen Wilhelmina of the Netherlands, Amsterdam.jpg\" by Stephencdickson (CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Statue_of_Queen_Wilhelmina_of_the_Netherlands,_Amsterdam.jpg); \"Wilhelmina Rokin door Theresia van der Pant.jpg\" by Gouwenaar (CC0, https://commons.wikimedia.org/wiki/File:Wilhelmina_Rokin_door_Theresia_van_der_Pant.jpg); \"File by Peteris P1170742 (3666927469).jpg\" by Pēteris (CC BY 2.0, https://commons.wikimedia.org/wiki/File:File_by_Peteris_P1170742_(3666927469).jpg); \"Wilhelmina2 Rokin door Theresia van der Pant.jpg\" by Gouwenaar (CC0, https://commons.wikimedia.org/wiki/File:Wilhelmina2_Rokin_door_Theresia_van_der_Pant.jpg). Decimated to about 6,000 triangles per figure in the kit's material, no photo colour; plinth, pier and setting are the original low-poly kit model. Provenance: scripts/sculptures/rebuild-sources/wilhelmina-ruiterstandbeeld.json."
+      "modifications": "Figure reconstructed (TRELLIS.2 multi-view) from Wikimedia Commons photographs: \"Statue of Queen Wilhelmina of the Netherlands, Amsterdam.jpg\" by Stephencdickson (CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Statue_of_Queen_Wilhelmina_of_the_Netherlands,_Amsterdam.jpg); \"Wilhelmina Rokin door Theresia van der Pant.jpg\" by Gouwenaar (CC0, https://commons.wikimedia.org/wiki/File:Wilhelmina_Rokin_door_Theresia_van_der_Pant.jpg); \"File by Peteris P1170742 (3666927469).jpg\" by Pēteris (CC BY 2.0, https://commons.wikimedia.org/wiki/File:File_by_Peteris_P1170742_(3666927469).jpg); \"Wilhelmina2 Rokin door Theresia van der Pant.jpg\" by Gouwenaar (CC0, https://commons.wikimedia.org/wiki/File:Wilhelmina2_Rokin_door_Theresia_van_der_Pant.jpg). Decimated to about 6,000 triangles per figure in the kit's material, no photo colour; scaled to the height measured from municipal panoramas; pedestal and lettering modelled from the same panoramas and photographs. Provenance: scripts/sculptures/rebuild-sources/wilhelmina-ruiterstandbeeld.json."
     }
   },
   {
@@ -42606,6 +43002,89 @@
           [
             4.8758584,
             52.36990971
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "esso-marnixstraat",
+    "category": "ordinary",
+    "name": "Esso petrol station, Marnixstraat 250",
+    "modelUrl": "./models/esso-marnixstraat.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012185421"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.87707745,
+        52.36977811
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 75,
+      "widthMetres": 39
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "surveyed": {
+      "anchor": [
+        4.87707745,
+        52.36977811
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG footprint of 0363100012185421 and the BGT canopy outline (overkapping) in native east/south metres (scripts/landmarks/esso-marnixstraat-plan.json); levels read from Gemeente Amsterdam panoramas of 2022 and 2025."
+    },
+    "bagYear": 1972,
+    "heightMetres": 25.3,
+    "materialOverrides": {
+      "stone": "#eceeea",
+      "red": "#d8323a",
+      "slate": "#56636f",
+      "copper": "#5c6468",
+      "concrete": "#c6cac9",
+      "bronze": "#a9a69c",
+      "blue": "#1d57b0",
+      "glass": "#5b6d78",
+      "glassShop": "#46545c",
+      "frame": "#eef0ec",
+      "dark": "#24272a",
+      "greyBrick": "#4a3f3c",
+      "pink": "#e79ab6",
+      "ochre": "#f0703a",
+      "green": "#6fae3a"
+    },
+    "attribution": {
+      "title": "Esso petrol station and pavilion, Marnixstraat 250, Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-07-03_10-31-52_00233/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the BGT canopy outline and the BAG footprint of pand 0363100012185421 (CC0), with 3DBAG heights (CC BY 4.0): the Esso canopy, pumps and price board, the pavilion with the Esso shop and piano showroom, and the garage stair tower with its bridges. Sizes and colours read from Gemeente Amsterdam panoramas (CC BY 4.0); no pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.87717857,
+            52.3696671
+          ],
+          [
+            4.87739801,
+            52.36935438
+          ],
+          [
+            4.87728529,
+            52.36932513
+          ],
+          [
+            4.87706731,
+            52.36963786
+          ],
+          [
+            4.87717857,
+            52.3696671
           ]
         ]
       ]
@@ -287256,13 +287735,15 @@
     "bagYear": 1900,
     "materialOverrides": {
       "brick": "#8c5743",
-      "greyBrick": "#595346",
+      "greyBrick": "#7b7872",
       "ochre": "#6e5c4c",
       "stone": "#eceae0",
       "concrete": "#9c9d95",
       "frame": "#f1f0e8",
       "dark": "#26292b",
-      "slate": "#464a4e"
+      "slate": "#464a4e",
+      "blue": "#7d9189",
+      "copper": "#75645d"
     },
     "attribution": {
       "title": "Kinkerstraat 142-178 (even-side mixed commercial row)",
@@ -289632,31 +290113,53 @@
   },
   {
     "id": "kinkerstraat-182-184",
-    "name": "Kinkerstraat 182–184",
+    "name": "Kinkerstraat 180–184",
     "modelUrl": "./models/kinkerstraat-182-184.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012236981",
-      "NL.IMBAG.Pand.0363100012233470"
+      "NL.IMBAG.Pand.0363100012233470",
+      "NL.IMBAG.Pand.0363100012233545"
     ],
     "spatialSuppression": false,
     "footprint": {
       "centre": [
-        4.86760955,
-        52.36617432
+        4.86764376,
+        52.36619309
       ],
       "headingDegrees": 0,
-      "lengthMetres": 25.1,
-      "widthMetres": 19.8
+      "lengthMetres": 26,
+      "widthMetres": 25.3
     },
     "surveyed": {
       "anchor": [
-        4.86760955,
-        52.36617432
+        4.86764376,
+        52.36619309
       ],
-      "northOffsetDegrees": 0
+      "northOffsetDegrees": 0,
+      "source": "BAG panden 0363100012236981, 0363100012233470 and 0363100012233545 merged via block-pands-prepare.ts (PDOK BAG WFS CC0, 3DBAG LoD2.2 CC BY 4.0); fronts measured from Gemeente Amsterdam panoramas (CC BY 4.0, 2018-07-29, 2024-12-11, 2025-06-30)."
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
+    "heightMetres": 15.5,
+    "galleryView": {
+      "yawDeg": 155,
+      "pitchDeg": 16
+    },
+    "bagYear": 1989,
+    "materialOverrides": {
+      "greyBrick": "#7b7872",
+      "stone": "#eceae0",
+      "concrete": "#9c9d95",
+      "frame": "#f1f0e8",
+      "dark": "#26292b",
+      "slate": "#464a4e",
+      "blue": "#7d9189",
+      "copper": "#75645d"
+    },
+    "attribution": {
+      "title": "Kinkerstraat 180-184 (corner of the Ten Katestraat)",
+      "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+    },
     "buildingFootprint": {
       "type": "MultiPolygon",
       "coordinates": [
@@ -289725,6 +290228,58 @@
             [
               4.8676568,
               52.3661075
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.8677363,
+              52.3661288
+            ],
+            [
+              4.8677404,
+              52.3661228
+            ],
+            [
+              4.8678169,
+              52.3661433
+            ],
+            [
+              4.8678199,
+              52.3661441
+            ],
+            [
+              4.8678158,
+              52.3661502
+            ],
+            [
+              4.8677056,
+              52.3663134
+            ],
+            [
+              4.8676559,
+              52.3663001
+            ],
+            [
+              4.8676483,
+              52.3663108
+            ],
+            [
+              4.8676388,
+              52.366309
+            ],
+            [
+              4.8676382,
+              52.3663099
+            ],
+            [
+              4.8676175,
+              52.3663047
+            ],
+            [
+              4.8677363,
+              52.3661288
             ]
           ]
         ]
@@ -299716,5 +300271,686 @@
       "source": "Vertex average of BAG 0363100012168122 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above 0.491 m NAP (scripts/landmarks/villa-heineken-footprints.json)."
     },
     "heightMetres": 20.4
+  },
+  {
+    "id": "jan-van-galenstraat-168",
+    "name": "Jan van Galenstraat 168-176 (Amsterdam School corner)",
+    "modelUrl": "./models/jan-van-galenstraat-168.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012070659",
+      "NL.IMBAG.Pand.0363100012141954",
+      "NL.IMBAG.Pand.0363100012066117"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.84943954,
+        52.37301407
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 20.6,
+      "widthMetres": 25.2
+    },
+    "surveyed": {
+      "anchor": [
+        4.84943954,
+        52.37301407
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG panden 0363100012070659, 0363100012141954 and 0363100012066117 (PDOK BAG WFS, CC0); massing heights from 3DBAG LoD2.2 (CC BY 4.0); fronts read from Gemeente Amsterdam panoramas (CC BY 4.0): 2025_09_26_09_12_44_01004..01006, b_20241206_1245_Track24_Sphere_00048, TMX7316010203-001135_pano_0000_003210..003212."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 15.7,
+    "galleryView": {
+      "yawDeg": 20,
+      "pitchDeg": 12
+    },
+    "materialOverrides": {
+      "brick": "#906c5e",
+      "stone": "#ebe7e2",
+      "copper": "#74503f",
+      "greyBrick": "#5b636d",
+      "ochre": "#a5876a",
+      "white": "#ebe7e2",
+      "frame": "#f0ede8",
+      "red": "#d3172b",
+      "dark": "#25282a",
+      "slate": "#5d5f61",
+      "concrete": "#8b9196"
+    },
+    "attribution": {
+      "title": "Jan van Galenstraat 168-176, Amsterdam (Amsterdam School corner with shops)",
+      "source": "BAG (CC0); 3DBAG (CC BY 4.0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+    },
+    "buildingFootprint": {
+      "type": "MultiPolygon",
+      "coordinates": [
+        [
+          [
+            [
+              4.8494374,
+              52.3730916
+            ],
+            [
+              4.8494281,
+              52.3731123
+            ],
+            [
+              4.8493385,
+              52.3730972
+            ],
+            [
+              4.8493338,
+              52.3730964
+            ],
+            [
+              4.8493772,
+              52.3730002
+            ],
+            [
+              4.8494278,
+              52.3730091
+            ],
+            [
+              4.8494375,
+              52.3729989
+            ],
+            [
+              4.8494386,
+              52.3729979
+            ],
+            [
+              4.8494398,
+              52.3729969
+            ],
+            [
+              4.8494412,
+              52.372996
+            ],
+            [
+              4.8494427,
+              52.3729951
+            ],
+            [
+              4.8494443,
+              52.3729943
+            ],
+            [
+              4.849446,
+              52.3729936
+            ],
+            [
+              4.8494478,
+              52.372993
+            ],
+            [
+              4.8494497,
+              52.3729925
+            ],
+            [
+              4.8494517,
+              52.3729921
+            ],
+            [
+              4.8494536,
+              52.3729918
+            ],
+            [
+              4.8494557,
+              52.3729915
+            ],
+            [
+              4.8494577,
+              52.3729914
+            ],
+            [
+              4.8494598,
+              52.3729914
+            ],
+            [
+              4.8494618,
+              52.3729915
+            ],
+            [
+              4.8494639,
+              52.3729917
+            ],
+            [
+              4.8494659,
+              52.372992
+            ],
+            [
+              4.8494772,
+              52.372994
+            ],
+            [
+              4.8494779,
+              52.3729941
+            ],
+            [
+              4.8494543,
+              52.3730464
+            ],
+            [
+              4.8494575,
+              52.373047
+            ],
+            [
+              4.8494374,
+              52.3730916
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.8495392,
+              52.3730608
+            ],
+            [
+              4.8494575,
+              52.373047
+            ],
+            [
+              4.8494543,
+              52.3730464
+            ],
+            [
+              4.8494779,
+              52.3729941
+            ],
+            [
+              4.8494772,
+              52.372994
+            ],
+            [
+              4.8494991,
+              52.3729471
+            ],
+            [
+              4.849584,
+              52.3729614
+            ],
+            [
+              4.8495392,
+              52.3730608
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.8493385,
+              52.3730972
+            ],
+            [
+              4.8493232,
+              52.3731311
+            ],
+            [
+              4.8492117,
+              52.3731107
+            ],
+            [
+              4.8492667,
+              52.3729888
+            ],
+            [
+              4.8492999,
+              52.3729886
+            ],
+            [
+              4.8493771,
+              52.3729892
+            ],
+            [
+              4.8493772,
+              52.3730002
+            ],
+            [
+              4.8493338,
+              52.3730964
+            ],
+            [
+              4.8493385,
+              52.3730972
+            ]
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "clercq-24-40",
+    "name": "De Clercqstraat 24-40",
+    "modelUrl": "./models/clercq-24-40.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012155538",
+      "NL.IMBAG.Pand.0363100012166409",
+      "NL.IMBAG.Pand.0363100012166375",
+      "NL.IMBAG.Pand.0363100012153203",
+      "NL.IMBAG.Pand.0363100012156157",
+      "NL.IMBAG.Pand.0363100012156077",
+      "NL.IMBAG.Pand.0363100012162674",
+      "NL.IMBAG.Pand.0363100012156993",
+      "NL.IMBAG.Pand.0363100012156758",
+      "NL.IMBAG.Pand.0363100012081167"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.87137247,
+        52.37138136
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 34.8,
+      "widthMetres": 72.8
+    },
+    "surveyed": {
+      "anchor": [
+        4.87137247,
+        52.37138136
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG panden (CC0) for the outlines; the fronts measured on the rectified Gemeente Amsterdam panoramas of 2025-07-03 (CC BY 4.0)"
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 17.9,
+    "galleryView": {
+      "theta": 0.6,
+      "phi": 1.2
+    },
+    "bagYear": 1901,
+    "materialOverrides": {
+      "brick": "#6e5d57",
+      "greyBrick": "#62524c",
+      "red": "#7f5247",
+      "ochre": "#998268",
+      "pink": "#938974",
+      "canopyGlass": "#a9bcc2",
+      "gold": "#a69070",
+      "bronze": "#765f55",
+      "blue": "#3f4a47",
+      "white": "#e4e1d6",
+      "frame": "#e2e0d4",
+      "green": "#27352e",
+      "slate": "#3f4844",
+      "copper": "#55565a",
+      "stone": "#77746e",
+      "concrete": "#3d4246",
+      "dark": "#1f2422",
+      "glass": "#3b4448"
+    },
+    "attribution": {
+      "title": "De Clercqstraat 24-40 (1901)",
+      "author": "Map Recall",
+      "sourceUrl": "https://data.amsterdam.nl/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+    },
+    "buildingFootprint": {
+      "type": "MultiPolygon",
+      "coordinates": [
+        [
+          [
+            [
+              4.8710251,
+              52.3713494
+            ],
+            [
+              4.8710148,
+              52.3713662
+            ],
+            [
+              4.8710034,
+              52.371385
+            ],
+            [
+              4.8709206,
+              52.3713661
+            ],
+            [
+              4.8710144,
+              52.3712118
+            ],
+            [
+              4.8710972,
+              52.3712307
+            ],
+            [
+              4.8710251,
+              52.3713494
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.8711077,
+              52.3713682
+            ],
+            [
+              4.8710802,
+              52.3713619
+            ],
+            [
+              4.87107,
+              52.3713788
+            ],
+            [
+              4.8710975,
+              52.371385
+            ],
+            [
+              4.8710861,
+              52.3714038
+            ],
+            [
+              4.8710034,
+              52.371385
+            ],
+            [
+              4.8710148,
+              52.3713662
+            ],
+            [
+              4.8710286,
+              52.3713693
+            ],
+            [
+              4.8710388,
+              52.3713525
+            ],
+            [
+              4.8710251,
+              52.3713494
+            ],
+            [
+              4.8710972,
+              52.3712307
+            ],
+            [
+              4.8711796,
+              52.3712496
+            ],
+            [
+              4.8711794,
+              52.3712498
+            ],
+            [
+              4.8711077,
+              52.3713682
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.8711907,
+              52.3713871
+            ],
+            [
+              4.8711077,
+              52.3713682
+            ],
+            [
+              4.8711794,
+              52.3712498
+            ],
+            [
+              4.8712625,
+              52.3712688
+            ],
+            [
+              4.8711907,
+              52.3713871
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.8710034,
+              52.371385
+            ],
+            [
+              4.8710861,
+              52.3714038
+            ],
+            [
+              4.871169,
+              52.3714227
+            ],
+            [
+              4.8711907,
+              52.3713871
+            ],
+            [
+              4.8712625,
+              52.3712688
+            ],
+            [
+              4.8713458,
+              52.3712878
+            ],
+            [
+              4.8712739,
+              52.371406
+            ],
+            [
+              4.8712689,
+              52.3714143
+            ],
+            [
+              4.8712522,
+              52.3714416
+            ],
+            [
+              4.8712209,
+              52.3714932
+            ],
+            [
+              4.8710561,
+              52.3714567
+            ],
+            [
+              4.8708637,
+              52.3714141
+            ],
+            [
+              4.8708566,
+              52.3714125
+            ],
+            [
+              4.8708216,
+              52.3713436
+            ],
+            [
+              4.8709206,
+              52.3713661
+            ],
+            [
+              4.8710034,
+              52.371385
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.8713559,
+              52.3714247
+            ],
+            [
+              4.8712739,
+              52.371406
+            ],
+            [
+              4.8713458,
+              52.3712878
+            ],
+            [
+              4.8714278,
+              52.3713064
+            ],
+            [
+              4.8713559,
+              52.3714247
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.8714385,
+              52.3714435
+            ],
+            [
+              4.8713559,
+              52.3714247
+            ],
+            [
+              4.8714278,
+              52.3713064
+            ],
+            [
+              4.8715104,
+              52.3713252
+            ],
+            [
+              4.8714385,
+              52.3714435
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.871521,
+              52.3714623
+            ],
+            [
+              4.8714385,
+              52.3714435
+            ],
+            [
+              4.8715104,
+              52.3713252
+            ],
+            [
+              4.8715108,
+              52.3713249
+            ],
+            [
+              4.871511,
+              52.3713246
+            ],
+            [
+              4.8715933,
+              52.3713434
+            ],
+            [
+              4.871521,
+              52.3714623
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.8715933,
+              52.3713434
+            ],
+            [
+              4.8716758,
+              52.3713623
+            ],
+            [
+              4.8716035,
+              52.3714811
+            ],
+            [
+              4.8715958,
+              52.3714937
+            ],
+            [
+              4.8715908,
+              52.3715021
+            ],
+            [
+              4.8715083,
+              52.3714832
+            ],
+            [
+              4.8715133,
+              52.371475
+            ],
+            [
+              4.871521,
+              52.3714623
+            ],
+            [
+              4.8715933,
+              52.3713434
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.8716952,
+              52.3714861
+            ],
+            [
+              4.8716867,
+              52.3715001
+            ],
+            [
+              4.8716035,
+              52.3714811
+            ],
+            [
+              4.8716758,
+              52.3713623
+            ],
+            [
+              4.8717589,
+              52.3713813
+            ],
+            [
+              4.8716952,
+              52.3714861
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.8718883,
+              52.371528
+            ],
+            [
+              4.8716952,
+              52.3714861
+            ],
+            [
+              4.8717589,
+              52.3713813
+            ],
+            [
+              4.871801,
+              52.371391
+            ],
+            [
+              4.8718883,
+              52.371528
+            ]
+          ]
+        ]
+      ]
+    }
   }
 ]

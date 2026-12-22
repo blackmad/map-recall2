@@ -233,6 +233,8 @@ test('measured brick/accent: cell x tint lands on the authored hex; every unmeas
   const base = { materialSlot: 'brick', tint: '#3a2a28' };
   assert.deepEqual(slotForMaterial({ userData: { ...base, tintSource: 'measured' } }, false), { slot: 'brick', tint: '#3a2a28', inferred: false, source: 'measured' });
   assert.deepEqual(slotForMaterial({ userData: base }, false), { slot: 'brick', tint: '#3a2a28', inferred: false });
+  // Sign lettering keeps its own texture, also on models exported with a slot on it (Holocaust museum, 2026-12-22: the name was a black board).
+  assert.equal(slotForMaterial({ userData: { ...base, signLabel: true } }, true), null);
   assert.equal(slotForMaterial({ userData: { ...base, tintSource: 'prior' } }, false)!.source, undefined);
   // dress writes the measured tint into the geometry attribute.
   const city = createCityLook(THREE, { brick: null });
@@ -352,8 +354,8 @@ test('window grid: the flag rides on wall slot ordinals only, and absent changes
   assert.deepEqual(slotForMaterial({ userData: { materialSlot: 'brick', tint: '#884433' } }, false), { slot: 'brick', tint: '#884433', inferred: false });
 });
 
-test('sign letters keep their own cut-out material, whatever slot the builder\'s colour names', () => {
-  const label = (extras: object) => slotForMaterial({ name: 'sign-label-stone', userData: { materialSlot: 'stone', tint: '#ebe7dc', ...extras } }, true);
-  assert.equal(label({ signLabel: true }), null);
-  assert.equal(label({})?.slot, 'stone');
+test('sign letters keep the font texture they are cut from, whatever slot their colour was given', () => {
+  const material = Object.assign(new THREE.MeshStandardMaterial({ map: new THREE.Texture() }), { userData: { signLabel: true, materialSlot: 'stucco', tint: '#ebe7e2' } });
+  assert.equal(slotForMaterial(material, true), null);
+  assert.equal(slotForMaterial(Object.assign(material, { userData: { materialSlot: 'stucco', tint: '#ebe7e2' } }), true)?.slot, 'stucco');
 });

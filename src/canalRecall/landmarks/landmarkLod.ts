@@ -149,6 +149,8 @@ export const LOD2_MAX_TRIANGLES = 1500;
  * outline, courts and roof forms read at 700. Absent: LOD2_MAX_TRIANGLES.
  */
 export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
+  // Beurs van Berlage and the Stadsschouwburg with cut-in windows (2026-12-22): ~30 KB each at the default cap
+  'de-beurs-van-berlage': 900, 'stadsschouwburg': 900,
   'sportstraat-gratama-west': 700, 'sportstraat-gratama-noord': 700, 'sportstraat-gratama-oost': 700,
   'theseusstraat-gratama-noord': 700, 'theseusstraat-gratama-zuid': 700,
   // Peters' Amstelveenseweg complex (2026-12-07): two of its three pieces have under 6 pands, ~28 KB each at 1,500
@@ -175,8 +177,10 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'prinsengracht-791-807': 400,
   // Weak landmarks round 3 (2026-12-22): 26-111 KB at the default cap, 700 keeps gables, domes and the two courts
   'industrieele-groote-club': 700, 'hart-museum': 700, 'scheepvaarthuis': 800, 'portuguese-synagogue': 600, 'tweede-hugo-de-grootstraat-43': 600, 'hotel-de-l-europe': 700,
+  // A long housing row the guard re-baked uncapped (74 KB); the block cap of 600 tears its long roofs, 1,500 keeps them
+  'gulden-nigellestraat': 1500,
   // Weak landmarks round 4 (2026-12-22)
-  'hortus-greenhouses': 600, 'begijnhof': 600, 'weteringschans-corner-office': 600, 'kloveniersburgwal-29-39': 650, 'volewijkshof': 800, 'national-holocaust-museum': 500, 'moco-museum': 500,
+  'hortus-greenhouses': 600, 'begijnhof': 600, 'weteringschans-corner-office': 600, 'kloveniersburgwal-29-39': 650, 'volewijkshof': 650, 'national-holocaust-museum': 500, 'moco-museum': 500,
   'beta-boulders': 400, 'harmoniehof-staal': 450, 'olvg-oost': 700, 'academie-van-bouwkunst': 500,
   'herengracht-155-165': 400,
   // Herengracht 169-177, Singel 162-182, Herengracht 141 and 147 (2026-12-12): ensemble 25's second pass, canal rows
@@ -249,7 +253,7 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'stadsloket-nieuw-west': 450, 'hva-wibauthuis': 500, 'oba-buitenveldert': 450, 'oba-reigersbos': 450,
   'danzigerkade-165': 500, 'moermanskkade-241b': 450, 'huis-met-de-kabouters': 500, 'spinoza20first': 450,
   // Weak-model pass, round 2 (2026-12-22): blocks of 34-40k triangles that hit the 1,500 cap at 30-36 KB
-  'de-bazel': 700, 'sint-jacob-plantage': 800, 'de-makroon': 700, 'pentagon': 700, 'raadhuisstraat-38-50': 480,
+  'de-bazel': 700, 'sint-jacob-plantage': 800, 'de-makroon': 600, 'jodenbreestraat-11': 1000, 'mozes-en-aaronkerk': 850, 'pentagon': 700, 'raadhuisstraat-38-50': 480,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**
@@ -295,7 +299,9 @@ export const LOD2_GUARD_SKIP_IDS: ReadonlySet<string> = new Set(['molenwerf-2-10
   // low-poly upgrade 2026-12-17: podium-plus-slab blocks with no slender stage; the guard's uncapped re-bake doubled them
   'oba-bijlmerplein', 'oba-reigersbos', 'spinoza20first', 'oba-buitenveldert',
   // weak landmarks round 4 (2026-12-22): cable masts over a folded roof, stoops and neck gables, and the villa's chimneys read as lost surface
-  'hortus-greenhouses', 'kloveniersburgwal-29-39', 'moco-museum']);
+  'hortus-greenhouses', 'kloveniersburgwal-29-39', 'moco-museum',
+  // a long housing row of one height it re-baked uncapped at 74 KB (2026-12-22)
+  'gulden-nigellestraat']);
 
 /**
  * Housing blocks (a landmark over LOD2_BLOCK_MIN_PANDS BAG pands: Harmoniehof, De Bazel, Diamantbuurt…) are long
