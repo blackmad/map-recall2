@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## Green brick and buildings that are gone (random ride 7, 2026-12-22)
+
+`ride:random -- --seed 419`, 11 pictures looked at.
+
+- **Green brick on homes built since 2005** (Meer en Vaart, 7,635 buildings; `contemporaryFamily.ts`, `greenBrick`). 85 % of them have no reading of their own
+  and drew one of 94 walls measured in the new districts. 16 of those readings are green to the eye: brown brick in open shade, or glass. 48 buildings that drew one were looked up on street
+  photos: none is green, most are red-brown, dark brown or buff. A green reading now stays on the building it was read from. Outside the new districts a building
+  takes its run's measured brick, else a brick of the period, because a third of the measured ones are IJburg's greys.
+- **Buildings that no longer stand** (`check:torn-down`, `scripts/remove-torn-down.ts`, list in `scripts/data/torn-down.json`). 1,372 buildings in our tiles are gone from the
+  register: 710 left nothing, 129 stood inside the building that replaced them, 273 are building sites. On 24 aerial photos about 18 plots are bare; the rest is newer than the photo.
+  260 are held: the register shows a finished new building there that we do not draw yet.
+- **The grey squares in the sky at the Radioweg** were a hall seen from inside: a street runs through 327 buildings that have no passage. On the board.
+
 ## Gaps between houses, office entrances and closed gardens (random ride 6, 2026-12-22)
 
 Three open lines of the board, and a fault met on random ride 6 (`ride:random -- --seed 207` and `--seed 311`, 16 pictures looked at).

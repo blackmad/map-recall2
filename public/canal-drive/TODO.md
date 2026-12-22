@@ -329,6 +329,13 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 
 ## Random rides: what is left (P2, 2026-12-22) — HISTORY "Offices, schools and halls stop looking like houses"
 
+- **Streets that run through a building: 327** (ride 7, Radioweg 52.34826,4.94396: the rider sees roof parts float in the sky from inside a hall). Streets of the routing file more than
+  1.5 m inside a building that stands on the street, no tunnel or passage tag. 160 of them for 20 m or more; most are service roads in halls and car parks, but Hannie Dankbaarpassage (4.86775,52.36645), Javakade
+  (4.92162,52.37951), Hellingstraat (4.89103,52.40209), Piri Reisplein (4.86011,52.36653) and Johan van Hasseltweg (4.91366,52.39157) are ridden. Next: named streets first, cut them with `cut-building-passages.ts`
+  overrides after a look at the aerial photo, and add a count that may only fall.
+- **260 torn-down buildings are held** (`scripts/data/torn-down.json`, fate `held`): the finished new building is in the register but not in our tiles. Add its outline (`scripts/survey-new-pands.ts`), then the old one goes.
+- **Homes since 2005 have old windows**: Meer en Vaart draws sash-like windows and no shops in its ground floor; the photo has tall narrow windows and a glass shop storey.
+
 - One-storey schools, clubs and site offices now have a glazed front, but no blank walls: the Westpoort yard cabin (52.38, 4.85, pand 0363100012252846) is mostly closed panels in the photo.
 - An office drawn in pieces (`part:`, `passage:`, 184 buildings) gets one entrance per piece, not per building. Its place (the middle of the
   longest wall on the nearest street) is a guess; no photo was read for it.

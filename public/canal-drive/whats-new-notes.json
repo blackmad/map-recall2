@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "New homes no longer stand in green brick",
+      "text": "Homes built since 2005 without a colour reading of their own borrowed one from another new building, and some of those readings were shade, not brick. 7,635 buildings came out grey-green. In 48 street photos not one was green, so they now have a brick of their period.",
+      "where": [
+        4.80484,
+        52.36389
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-green-brick-before.jpg",
+          "alt": "A tall block in dark green brick",
+          "caption": "Meer en Vaart — Before",
+          "guard": {
+            "target": [
+              0.57,
+              0.02,
+              0.42,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-green-brick-after.jpg",
+          "alt": "The same block in red-brown brick",
+          "caption": "Meer en Vaart — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Houses in a row touch each other",
       "text": "Where two houses did not quite line up on the map, a slit was left between them and you could look straight through to the next street. 1,495 of these showed from the street, 92 are left.",
       "where": [
