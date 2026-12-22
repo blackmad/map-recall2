@@ -1,5 +1,5 @@
 {
-  "toolchain": "f1b9f96a76b0f351568a71154342fc91adc9f9c322e2ba068940a839425a2b7f",
+  "toolchain": "17692c9761013d9aedcb3b94220eaef71ba51d1ff21d1b3f65ffd66dd7d9771b",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -111,6 +111,7 @@
     "canals-museum": "f0cb117122c9eaef8ed661b193d66eed0f2348ca45b73fb1a5a67f1b5f7d6e1f",
     "carlton-hotel": "e134d2a75705312196ac141809d621d34e6eb41eccc4366a86e4c84bac596438",
     "carmiggelt-borstbeeld": "b3fd3674b5e12eef24e55b4228726bd3dcfa5ac1aa24b98fec40f09e665ea595",
+    "carrousel-casino": "a43317c21d2712f6920e0b651a8c2b922a831196965922c17047698d0a4ad3fa",
     "casa-rosso": "49e3d631eeff060c351d4c0dc4c095382455d11961f348588e304bdd14108c46",
     "cavia": "2e491292148f853825d5eac6d6fc0a8d27c04c28c04adeaa515a41e2d0876514",
     "centraal-station": "6380056563f2750b09cb98e7f6271ed840c1172a7bb6e866a365baf9e638c98c",
@@ -120,6 +121,7 @@
     "christ-church-groenburgwal": "f2fbcac924c711fa845454391fef5730db21951aae483305c7df2b0ccf520d92",
     "cinecenter": "acba4a42139909f334c5615ecb74296105536b3b6fc9100e7dda2e481320b4b3",
     "citroen-zuid": "aafa12f52ae2e416126b742d789b47fddeb3a39ef51a58be2a2f1d4099901977",
+    "clercq-24-40": "8b48b5c47bf22d3bb0275a2f3c26ca3c868a527922882efe105a9750399d1e05",
     "club-panama": "651bdf980ee5850d0221b1dec78cad505aaaa30fb71ae5fea2853282009f9cef",
     "club-raum": "100367dc57ac8976442f82736abf162339420372441a361baa387a07c09b069d",
     "collectie-six": "c74e1f213981537438b1d2f7abbc107c386d6759d60d9f7bb6ab2c9c3d9cd42a",
@@ -233,6 +235,7 @@
     "epen-zwaluwstraat": "176abcf02d6bbb8e58b92a70b4d8fb484a50ee7c949bd1c95f72aa24002922c1",
     "erotic-museum": "0a294928f1c0aa09c3195d4566425e996b18ac6b965333eb4ab3acd5a9f3e821",
     "escape-rembrandtplein": "828ca4ab3705b98fc69baecd84b50ffb05354d3b60fb49692de3af9c45404360",
+    "esso-marnixstraat": "6b17c9d6bdb50ecef0bebf8efd07d32e739546d7a00b37d6edc56e2fbdfe5adc",
     "europarking-marnixstraat": "793e2c383dc54fcad87defee1e92e32289da7e67117cbf07bbb8f14152096ace",
     "eye-filmmuseum": "279d28227ecdffe5e66bf0cfee179a7cacfb1aa7aa2c68c0d9c9428ed645a41b",
     "faralda-crane-hotel": "82a52e6dd27494ba2082995c7234590e2a751214c241f184803d10337e1f04df",
@@ -987,9 +990,6 @@
     "zuiderbad": "c13e7dbbf9b4c36163e1d894d6f2b918fd83b0a7e1e1785dba7b30a993ded341",
     "zuiderkerk": "6089905a4388a96e21775b4af58dd666750a84749ea68cf5d421634c52ce12b1",
     "zuiveringshal-west": "5426a4c0649d844ba6db3b31ed725f85429530909bb9953e6d4e64308480f683",
-    "zwembad-bijlmer": "e28df930f350d26766e9847d349e36ca659706f1df058b57bda7a95f80d54b5c",
-    "clercq-24-40": "8b48b5c47bf22d3bb0275a2f3c26ca3c868a527922882efe105a9750399d1e05",
-    "carrousel-casino": "a43317c21d2712f6920e0b651a8c2b922a831196965922c17047698d0a4ad3fa",
-    "esso-marnixstraat": "5b2d4cfae2e930c91452afbd51fd78d6130477ab8f0f55d0bfaba73bbf509fce"
+    "zwembad-bijlmer": "e28df930f350d26766e9847d349e36ca659706f1df058b57bda7a95f80d54b5c"
   }
 }

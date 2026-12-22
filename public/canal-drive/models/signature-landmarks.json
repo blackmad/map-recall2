@@ -345131,17 +345131,17 @@
         "depthMetres": 38.411033630371094,
         "depthCoverage": 0.9848982982146435
       },
-      "triangles": 10916,
-      "bytes": 160220,
+      "triangles": 11108,
+      "bytes": 163060,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "7e70bd9acaa8bc9f",
+        "sourceHash": "fd44afb570670494",
         "buildVersion": 2,
-        "bytes": 52240,
-        "triangles": 2056
+        "bytes": 52488,
+        "triangles": 2064
       },
       "lod2": {
-        "sourceHash": "7e70bd9acaa8bc9f",
+        "sourceHash": "fd44afb570670494",
         "buildVersion": 6,
         "bytes": 14324,
         "triangles": 578
