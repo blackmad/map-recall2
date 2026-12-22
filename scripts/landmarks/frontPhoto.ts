@@ -54,8 +54,8 @@ export function hidden(from: Rd, wall: Rd, rings: Rd[][]): boolean {
   for (let k = 0; k <= n; k++) { const t = k / n; if (d * (1 - t) < 1) break; const p = {x: from.x + (wall.x - from.x) * t, y: from.y + (wall.y - from.y) * t}; if (rings.some(r => pointInRing(p, r))) return true; }
   return false;
 }
-/** The panoramas that see the front, best first; `s` is the middle of the part to look at. */
-export async function panosOfFront(f: LocalFrame, line: FrontLine, s: number, radius = 60): Promise<FrontPano[]> {
+/** The panoramas that see the front, best first; `s` is the middle of the part to look at, `nearest` how close a camera may stand (m). */
+export async function panosOfFront(f: LocalFrame, line: FrontLine, s: number, radius = 60, nearest = 4): Promise<FrontPano[]> {
   const {u, n} = axes(line), mid: XZ = [line.a[0] + u[0] * s, line.a[1] + u[1] * s];
   const wall = f.toRd(mid), rings = (await neighbourhood(wall)).filter(o => o.ring.some(p => Math.hypot(p.x - wall.x, p.y - wall.y) < radius + 40)).map(o => o.ring);
   return (await listPanos(wall, radius)).map(record => {
@@ -63,8 +63,11 @@ export async function panosOfFront(f: LocalFrame, line: FrontLine, s: number, ra
     const p = {record, id: record.pano_id as string, date: String(record.timestamp).slice(0, 10), at, out: dx * n[0] + dz * n[1], aside: dx * u[0] + dz * u[1],
       boat: record.surface_type === 'W' || (record.tags ?? []).includes('surface-water'), nap: z > 0 ? z - GEOID_M : null};
     return {...p, score: panoScore(p)};
-  }).filter(p => p.out > 4).sort((p, q) => p.score - q.score).filter(p => !hidden(f.toRd(p.at), wall, rings));
+  }).filter(p => p.out > nearest).sort((p, q) => p.score - q.score).filter(p => !hidden(f.toRd(p.at), wall, rings));
 }
+/** Cars right in front, squarest first: the view under trees, over boats or behind market stalls, and the best one of doors and shops. */
+export const fromTheStreet = (panos: FrontPano[]): FrontPano[] =>
+  panos.filter(p => !p.boat && p.out < 16).sort((p, q) => Math.abs(p.aside) - Math.abs(q.aside) + (Math.max(0, 5 - p.out) - Math.max(0, 5 - q.out)) * 0.5);
 /** The street's height (NAP) in front of the house: the middle one of the cars' published heights, less the camera's mast. */
 export function streetNap(panos: FrontPano[]): number | null {
   const z = panos.filter(p => !p.boat && p.nap !== null).map(p => p.nap! - CAR_CAMERA_M).sort((a, b) => a - b);
