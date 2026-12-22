@@ -24,6 +24,8 @@ export interface StripTests {
   green(x: number, y: number): boolean;
   /** Lies (x, y) under another drawn surface (road polygon, park surface)? */
   covered(x: number, y: number): boolean;
+  /** Lies (x, y) on paving at pavement height (a sidewalk, a square)? A bare sliver beside that is a bed's edge in a street. */
+  raised?(x: number, y: number): boolean;
   /** May a green's edge run through the box? A square without one is never a strip. */
   edge(x0: number, y0: number, x1: number, y1: number): boolean;
   /** The height a strip's corner keeps under the surface that covers it, so the two never lie in one plane (the Cornelis Lelylaan's meadows). */
@@ -37,6 +39,9 @@ export function isGreenStrip(x: number, y: number, size: number, t: StripTests):
   let greens = 0;
   for (const i of [-1, 0, 1]) for (const j of [-1, 0, 1]) {
     const px = x + i * h * PROBE, py = y + j * h * PROBE;
+    // A bed beside a raised pavement comes up level with it (greenBeds.ts), and grass lower than both was a pit between the two
+    // that also kept the bed down (Haarlemmer Houttuinen 52.38256, 4.88888: a 74 m2 bed, 12 cm). The land there stays land.
+    if (t.raised?.(px, py)) return false;
     if (t.green(px, py)) { greens++; continue; }
     if (t.covered(px, py)) continue;
     // Green on one side at least: a gap between two pavements is paving.

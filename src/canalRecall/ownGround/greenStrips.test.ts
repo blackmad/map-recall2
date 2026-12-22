@@ -17,6 +17,12 @@ test('between a meadow and a road too', () => {
   assert.equal(isGreenStrip(2.5, 2.5, 5, { green: x => x < 1.5, covered: x => x > 3, under: () => 0, edge: () => true }), true);
 });
 
+test('beside a raised pavement it stays land, beside a road it is grass', () => {
+  const beside = (raised: boolean): StripTests => ({ green: x => x < 1.5, covered: x => x > 3, raised: x => raised && x > 3, under: () => 0, edge: () => true });
+  assert.equal(isGreenStrip(2.5, 2.5, 5, beside(true)), false);
+  assert.equal(isGreenStrip(2.5, 2.5, 5, beside(false)), true);
+});
+
 test('between two pavements it is not', () => {
   assert.equal(isGreenStrip(2.5, 2.5, 5, { green: (x, y) => x < 0 && y < 0, covered: x => x < 1.5 || x > 3, under: () => 0, edge: () => true }), false);
 });
