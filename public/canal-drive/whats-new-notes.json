@@ -3,6 +3,73 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Offices, schools and sports halls look the part",
+      "text": "Outside the centre, thousands of offices, schools and halls were drawn as brick houses, some with flower boxes. The city's building register says what each one is for, so 3,268 more of them now get bands of windows or plain hall walls. Office blocks also have glass and a proper entrance at street level instead of a cottage door. On the same ride: about 4,600 terraced houses no longer show a strip of sky between the end wall and the roof.",
+      "where": [
+        4.81488,
+        52.32933
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-offices-oude-haagseweg-before.jpg",
+          "alt": "A two-storey office by the water drawn as a brick house with sash windows and flower boxes",
+          "caption": "Oude Haagseweg — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.22,
+              0.85,
+              0.33
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-offices-oude-haagseweg-after.jpg",
+          "alt": "The same office with two bands of windows and glazed entrance doors",
+          "caption": "Oude Haagseweg — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-offices-meijerslaan-before.jpg",
+          "alt": "A concrete office block with small house windows and front doors with fanlights at street level",
+          "caption": "Professor E.M. Meijerslaan — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.3,
+              0.95,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-offices-meijerslaan-after.jpg",
+          "alt": "The same block with window bands down to the street and glazed entrances",
+          "caption": "Professor E.M. Meijerslaan — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Shop windows show the shop they belong to",
+      "text": "On a building with two businesses, the extra windows between their fronts all showed the first business's interior, so one shop seemed to fill the whole block. Each window now shows the business whose unit it stands in. At the Kruidvat and Unlimited corner by the Jan van Galenstraat, the corner window now shows bike-shop wheels and helmets beside Kruidvat's shelves.",
+      "where": [
+        4.858745,
+        52.374799
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-unit-windows-kruidvat.jpg",
+          "alt": "The Kruidvat and Unlimited corner window before, all Kruidvat shelves, and after, with bike helmets, a wheel and a green bench in the part that belongs to Unlimited",
+          "caption": "Kruidvat / Unlimited corner: before | after",
+          "guard": {
+            "kind": "single",
+            "reason": "before | after side by side; only part of one corner window changes (2.9 % mean difference, just under the 3 % gallery line)"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The row by Fort Negen is modelled",
       "text": "Jan Evertsenstraat 7-41 was still a row of generic houses. It now has its own building: long bands of windows between pale brick, a deep canopy with sloping glass over the shops, dark red doors, and Fort Negen's sign standing on the canopy.",
       "where": [

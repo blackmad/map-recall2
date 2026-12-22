@@ -472,6 +472,10 @@ const PROFILE_COMPONENTS = [...WALL_COMPONENTS.filter(comp => comp.id === 'door-
 // Supported entrance recipes do not imply unrelated bay-window boxes, vases or furniture.
 const RAISED_ENTRY_COMPONENTS = new Set(['window-sills', 'white-window-frames', 'white-lintels', 'stucco-hoods',
   'kroonlijst', 'console-cornice', 'white-fascia', 'floor-cornices', 'string-courses']);
+/** Parts of a home the dice never put on an office, a school or a hall (`notHome`; ride of 2026-12-22, flower boxes on the
+ *  Overschiestraat offices). A stated part (registerForce) still draws. */
+export const HOME_EXTRAS: ReadonlySet<string> = new Set(['flower-boxes', 'ground-flower-boxes', 'geveltuin', 'climbing-ivy', 'juliet-balcony', 'brick-balcony',
+  'balcony-slabs', 'gallery-walkway', 'glass-balconies', 'garage-door', 'bench', 'house-flag', 'roof-terrace', 'roof-garden', 'antenna']);
 const ATOMIC = new Set(ORNAMENT_COMPONENTS.map(c => c.id));
 // Building-wide choices of the original set (shutters, balcony slabs) use the building's roll so all its walls agree.
 /** Floor-line bands a wall run shares (ExtraContext.bandRun, note 85ec8220). */
@@ -823,6 +827,7 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
     if (c.recipe?.detailPolicy === 'architectural' && !definingComponent && !DEFINING_TRIM.has(comp.id) && !['door-surround','hoist-beam','wall-anchors'].includes(comp.id)) continue;
     if (definingComponent && c.assemblyOwner === false) continue;
     if (c.onlyExtras && !c.onlyExtras.includes(comp.id)) continue;
+    if (c.notHome && HOME_EXTRAS.has(comp.id) && !c.registerForce?.includes(comp.id)) continue;
     // The post-1965 kit owns its walls' balconies: the dice slabs and glass stacks give way to the read (or none).
     if (c.postwarKit && (comp.group === 'balcony' || comp.id === 'gallery-walkway') && !POSTWAR_COMPONENT_IDS.has(comp.id)) continue;
     if (phase === 'defining' && !definingComponent || phase === 'optional' && definingComponent) continue;
@@ -907,6 +912,7 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
 export function roofExtras(c: RoofContext, sink: ExtraSink): string[] {
   const used: string[] = [];
   for (const comp of ROOF_COMPONENTS) {
+    if (c.notHome && HOME_EXTRAS.has(comp.id)) continue;
     if (!comp.styles.includes(c.style) || hash01(`${c.id}:${comp.id}`) >= comp.p) continue;
     const before = sink.boxes;
     comp.build(c, sink, hash01(`${c.id}:${comp.id}:v`));

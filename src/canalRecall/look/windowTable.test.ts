@@ -15,6 +15,8 @@ import { SDF_BAY_PX } from './windowSdf.js';
 test('the shader cell width is the painter\'s', () => assert.equal(SDF_BAY_PX, BAY_PX));
 
 const SIZE = 256;
+/** The door cell of a ribbon or curtain front: its band runs on beside a glazed entrance (bayTextures ribbonGround). */
+const ribbonDoor = (e: (typeof BAY_ENTRIES)[number]) => e.kind === 'groundDoor' && !e.originalMasonry && ['ribbon', 'curtain'].includes(bayVariant(e).family ?? '');
 
 function withCanvasDocument<T>(fn: () => T): T {
   const g = globalThis as any, previous = g.document;
@@ -73,19 +75,20 @@ test('every photo bay layer with windows: the table panes are the painted glass,
   releaseBayTextures();
   assert.ok(checked > 150, `windows checked: ${checked}`);
   // Glass the table leaves to the painted cell: the side-entry door's fanlight glazing (its leaf is painted over the
-  // lower half) and the raised-plain basement lights. Nothing else.
+  // lower half), the raised-plain basement lights and the glazed entrance leaves beside a ribbon front's band. Nothing else.
   for (const [layer, n] of Object.entries(unclaimedByLayer)) {
     const e = BAY_ENTRIES[Number(layer)], v = bayVariant(e);
-    const allowed = (v.groundAssembly === 'tall-side-entry' && e.kind === 'ground') || (v.entranceAssembly === 'raised-plain' && e.kind === 'ground');
+    const allowed = (v.groundAssembly === 'tall-side-entry' && e.kind === 'ground') || (v.entranceAssembly === 'raised-plain' && e.kind === 'ground') || ribbonDoor(e);
     assert.ok(allowed, `layer ${layer} ${e.archetype}/${e.style}/${e.kind}: ${n} glass texels no table window claims`);
   }
 });
 
-test('door, shop, plain and masonry cells carry no analytic windows; upper cells do', () => {
+test('door (but a ribbon front\'s), shop, plain and masonry cells carry no analytic windows; upper cells do', () => {
   const rows = lookWindowLayers('photo');
   for (const entry of BAY_ENTRIES) {
     const row = rows[entry.layer];
-    if (entry.originalMasonry || entry.kind === 'plain' || entry.kind === 'groundDoor' || (SHOP_KINDS as readonly string[]).includes(entry.kind)) assert.equal(row.windows.length, 0, `layer ${entry.layer} ${entry.kind}`);
+    if (ribbonDoor(entry)) assert.equal(row.windows.length, 1, `layer ${entry.layer}: the band beside the entrance`);
+    else if (entry.originalMasonry || entry.kind === 'plain' || entry.kind === 'groundDoor' || (SHOP_KINDS as readonly string[]).includes(entry.kind)) assert.equal(row.windows.length, 0, `layer ${entry.layer} ${entry.kind}`);
     else if (entry.kind === 'upper') assert.ok(row.windows.length > 0, `layer ${entry.layer} upper has windows`);
   }
   // Roofs and the glass-block cell are not bay cells.

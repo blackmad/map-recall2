@@ -30,6 +30,8 @@ const EXPLICIT_COMPONENTS: Partial<Record<string, NonNullable<ExtraContext['reci
 // Components the dice never pick (p 0): drawn only when a register or a spec forces them (registerForce; houseSpec/routeAFields.ts), still built and checked here.
 // row-cornice, row-heads: house rows (lane R), drawn only when a row series states them (rowDress); never rolled.
 const FORCED_ONLY = new Set(['vertical-fins', 'rusticated-plinth', 'scaffolding', 'climbing-ivy', 'eared-surrounds', 'speklagen', 'row-cornice', 'row-heads', 'row-rustication', 'row-balcony', 'row-porch', 'row-stoop', 'row-glazing', 'row-shopfront', 'row-erker', 'row-floors', 'row-ground-wall', 'row-basement', 'row-sash', 'row-doorcase',
+  // A converted pakhuis' loading-door bays (Prinseneiland, #516): stated by a row's design, never rolled.
+  'row-warehouse-bay',
   // Post-war colour kit (2026-11-20): placed only by a pand's read in postwarKit/kit.ts, never by generic probability.
   'postwar-balcony-band', 'postwar-round-balconies', 'postwar-projecting-balconies', 'postwar-arcade', 'postwar-dark-erkers',
   'postwar-white-erkers', 'postwar-brick-erkers', 'postwar-stair-glazing',
@@ -55,7 +57,7 @@ const rowDressFor = (c: ExtraContext): ExtraContext => {
     { x0: 2 * L / 3, x1: L, shape: 'segmental', dressing: 'segmental-tympanum' },
     { x0: 0, x1: L / 2, shape: 'flat', dressing: 'jack-blocks', storeys: [2] },
     { x0: L / 2, x1: L, shape: 'round', dressing: 'arch-ring', storeys: [2] },
-  ], stoop: { end: 'start' }, balcony: { storeys: [1], axis: 'centre' }, erker: { storeys: [2], kind: 'canted', roofBalcony: true, side: 'right' }, floorsM: [3.4, 6.4], groundWalls: [{ x0: 0, x1: L, hex: '#e8e4da', top: 'scrolled' }], basements: [{ x0: 0, x1: L, hex: '#5a5a58', head: 'segmental', doors: [[0.5, 1.4]] }], glazing: { kind: 'sash', frameM: 0.08, barM: 0.03, panes: 8 }, doorcase: { material: 'stone', top: 'entablature', fanlight: true }, windowShare: 0.75, shopFront: { frameHex: '#2c2824', doorEnd: 'start' } } } as ExtraContext;
+  ], warehouseBays: [{ x0: L * 0.3, x1: L * 0.7, shutterHex: '#2f4a3a', quoins: true, hoist: true, sideBays: 1 }], stoop: { end: 'start' }, balcony: { storeys: [1], axis: 'centre' }, erker: { storeys: [2], kind: 'canted', roofBalcony: true, side: 'right' }, floorsM: [3.4, 6.4], groundWalls: [{ x0: 0, x1: L, hex: '#e8e4da', top: 'scrolled' }], basements: [{ x0: 0, x1: L, hex: '#5a5a58', head: 'segmental', doors: [[0.5, 1.4]] }], glazing: { kind: 'sash', frameM: 0.08, barM: 0.03, panes: 8 }, doorcase: { material: 'stone', top: 'entablature', fanlight: true }, windowShare: 0.75, shopFront: { frameHex: '#2c2824', doorEnd: 'start' } } } as ExtraContext;
 };
 const componentWall = (id: string, style: FacadeStyle): ExtraContext => {
   const recipe = EXPLICIT_COMPONENTS[id];
@@ -127,6 +129,9 @@ const DOOR_ITEMS = ['stoop', 'double-stoop', 'gable-stone', 'door-pediment', 'do
   }
 }
 
+// Parts that sit inside an opening the mesher cuts in the brick (threeBuildingMesh.ts warehousePlain): how deep that
+// opening is (m). Every other part stays within 0.1 m of the wall plane.
+const CUT_DEPTH_M: Partial<Record<string, number>> = { 'row-warehouse-bay': 0.26 };
 for (const comp of WALL_COMPONENTS) {
   const generic = comp.styles.filter(st => chanceFor(comp.p, st) > 0);
   const explicit = EXPLICIT_COMPONENTS[comp.id];
@@ -147,7 +152,7 @@ for (const comp of WALL_COMPONENTS) {
     for (const t of sink.tris) for (const p of t.p) {
       const along = p[0], out = -p[1];
       assert.ok(along >= -slack && along <= c.f.len + slack, `${comp.id}/${style}: along ${along}`);
-      assert.ok(out >= -0.1 && out <= 2.0, `${comp.id}/${style}: out ${out}`);
+      assert.ok(out >= -(CUT_DEPTH_M[comp.id] ?? 0.1) - 1e-6 && out <= 2.0, `${comp.id}/${style}: out ${out}`);
       assert.ok(p[2] >= -0.01 && p[2] <= c.top + rise + 1e-6, `${comp.id}/${style}: height ${p[2]}`);
     }
     if (forced) {

@@ -732,6 +732,31 @@ function ribbon(p: Painter, w: number, y: number, h: number): void {
 }
 
 /**
+ * The ground storey of a ribbon or curtain front (ride of 2026-12-22: Overschiestraat, Willinklaan and Zeeburgerdijk
+ * offices stood on a cottage window and a fanlight door). The upper floors' band runs on at the street, and the entrance
+ * is a flush two-leaf glazed door beside it. The openings the extras read (facadeOpenings.ts)
+ * and the shader's window table (look/windowTable.ts) use the same numbers.
+ */
+export const RIBBON_GROUND = {
+  ribbon: { y: 80, height: 170 }, curtain: { y: 36, height: 250 },
+  /** Share of the door cell the glazing keeps, the entrance stands in the rest. */
+  doorCellGlazing: 0.62,
+  door: { x: BAY_PX * 0.64, width: 156, height: 244, bottom: 12, fanlight: false },
+} as const;
+
+function ribbonGround(p: Painter, w: number, h: number, v: BayVariant): void {
+  const { ctx } = p, band = RIBBON_GROUND[v.family === 'curtain' ? 'curtain' : 'ribbon'];
+  if (v.kind !== 'groundDoor') { ribbon(p, w, band.y, band.height); return; }
+  ribbon(p, w * RIBBON_GROUND.doorCellGlazing, band.y, band.height);
+  const d = RIBBON_GROUND.door, y = h - d.bottom - d.height, leaf = (d.width - 24) / 2;
+  p.fill('ink', '#aeb4b6'); ctx.fillRect(d.x, y, d.width, d.height);
+  for (const x of [d.x + 8, d.x + 16 + leaf]) glassRect(p, x, y + 10, leaf, d.height - 26, 1);
+  p.fill('ink', '#e4e6e6');
+  for (const x of [d.x + leaf - 4, d.x + 24 + leaf]) ctx.fillRect(x, y + d.height * 0.42, 4, 54);
+  if (DOOR_RECESS) { doorReveal(p, d.x - 4, y - 4, d.width + 8, d.x, y, d.width, y + d.height); doorThreshold(p, d.x - 4, d.width + 8, y + d.height); }
+}
+
+/**
  * Lane C pass 3 (`?modernWindows=1`, look/modernWindows.ts): a post-war pair, the photographed wide fixed light with a
  * toplight beside a narrow opening casement (Slotermeer, the 1981 Lennep block). The two windows' glass is the equal
  * pair's (2 x `ww`), split PAIR_WIDE : 1 - PAIR_WIDE with a PAIR_GAP pier between them, the group centred in the bay.
@@ -821,7 +846,7 @@ function draw(p: Painter, v: BayVariant, w: number, h: number, brick: CanvasImag
   } else if (v.family === 'ribbon' || v.family === 'curtain') {
     if (!ground) ribbon(p, w, v.family === 'curtain' ? 8 : v.kind === 'attic' ? 120 : 70, v.family === 'curtain' ? h - 24 : v.kind === 'attic' ? 90 : 140);
     else if (isShop) { paintedGround(p, w, h); if (retailGroundOn() && !RETAIL_HELD_KINDS.includes(v.kind)) puiAt(p, w, h, v.kind); else if (v.trimDensity === 'restrained') quietShopAt(p, w, h, v.kind); else if (v.kind === 'groundShop') shopAt(p, w, h); else shopVariantAt(p, w, h, v.kind); }
-    else { windowAt(p, w * 0.2, 80, 140, 140, { ...v, shape: 'rect', archetype: 'modern' }); if (v.kind === 'groundDoor') doorAt(p, w * 0.62, h - 24, v); }
+    else ribbonGround(p, w, h, v);
   } else if (ground) {
     if (v.groundAssembly) {
       const row=canalGroundGeometry(v), door=v.kind==='groundDoor'||v.groundAssembly==='tall-side-entry';
