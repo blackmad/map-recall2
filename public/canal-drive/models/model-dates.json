@@ -4941,6 +4941,16 @@
       "version": "a66725c7a12a6a77",
       "dateSource": "asset-update"
     },
+    "herengracht-551-561.lod1": {
+      "updatedAt": "2026-12-22T22:34:37.976Z",
+      "version": "3e98dc18cd9b1653",
+      "dateSource": "asset-update"
+    },
+    "herengracht-551-561.lod2": {
+      "updatedAt": "2026-12-22T22:34:38.484Z",
+      "version": "2cfddfb4160c632b",
+      "dateSource": "asset-update"
+    },
     "herengracht-574-584": {
       "updatedAt": "2026-12-22T22:04:30.848Z",
       "version": "a73370eda773be50",
@@ -4954,6 +4964,11 @@
     "herengracht-574-584.lod2": {
       "updatedAt": "2026-12-22T22:04:40.088Z",
       "version": "dab6f21cd41d57e1",
+      "dateSource": "asset-update"
+    },
+    "herengracht-607-615": {
+      "updatedAt": "2026-12-22T22:37:01.376Z",
+      "version": "0fa0cf295174e158",
       "dateSource": "asset-update"
     },
     "herepoort-bergpoort": {
