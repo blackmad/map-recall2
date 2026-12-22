@@ -206,6 +206,15 @@ const PLAN_LIST = {
     { palette: P('#f1e6cc', '#7a4f32', '#3f6a4a', '#d8853a', '#b88a5a', ['#d8853a', '#3f6a4a', '#b8402f', '#f3ead2', '#e8c050', '#5a7a8a', '#8a4a2a', '#4a3a4a'], '#f5ecd6'), floor: 'board', wall: 'panels' },
     { palette: P('#e2ebe0', '#a87848', '#b04a34', '#e8b84a', '#c8a878', ['#b04a34', '#e8b84a', '#4a7a5a', '#f5efe0', '#c87a4a', '#3f5a78', '#a8b070', '#6a3a34'], '#edf2e8'), floor: 'planks', wall: 'plain' },
   ] },
+  // Tea and herbs loose from the tin and the drawer; coffee burnt in the shop.
+  teaShop: { ...FOODSHOP, packs: ['brew'], back: ['brew-wall-tins', 'brew-wall-drawers', 'brew-wall-tins'], sides: ['brew-wall-tins', 'brew-wall-drawers'], floor: [['brew-counter', 1.6, 0.7], ['brew-sacks-leaves', 1.4, 0.7]], window: baskets('brew-window-tea'), looks: [
+    { palette: P('#efe6d2', '#7a4a2c', '#2f5a4a', '#c8503a', '#a87a52', ['#2f5a4a', '#1f3f34', '#b8432f', '#8f3426', '#d8a23a', '#b8842c', '#2f4a66', '#223850'], '#f3ead6'), floor: 'planks', wall: 'panels' },
+    { palette: P('#e4ebe0', '#a8743f', '#a8402f', '#2f6a6a', '#c0a07a', ['#a8402f', '#84301f', '#2f6a6a', '#204e50', '#e8c060', '#c89c3c', '#e9dfc8', '#c8bda0'], '#eef0e4'), floor: 'board', wall: 'plain' },
+  ] },
+  roastery: { ...FOODSHOP, packs: ['brew'], back: ['brew-wall-silos'], sides: ['brew-wall-silos', 'brew-wall-tins'], floor: [['brew-roaster', 1.3, 0.95], ['brew-counter', 1.6, 0.7], ['brew-sacks-beans', 1.4, 0.7]], window: baskets('brew-window-coffee'), looks: [
+    { palette: P('#ece3d3', '#9a6238', '#b8432c', '#2f4a52', '#b08a62', ['#b8432c', '#2f4a52', '#e0a83a', '#3a2a22', '#f0e4cc', '#5a7a5a', '#d8784a', '#8a9aa0'], '#f3ebdc'), floor: 'planks', wall: 'plain' },
+    { palette: P('#dfe6e4', '#c49a6a', '#23606a', '#d8893a', '#c8b89c', ['#23606a', '#d8893a', '#2a2a2c', '#e9e2d2', '#b8503a', '#7a9a8a', '#e8c25a', '#4a3a30'], '#eceeea'), floor: 'board', wall: 'panels' },
+  ] },
   grocery: { ...GROCERY, looks: [
     { palette: P('#eef2ee', '#d8dcd8', '#2f86c0', '#f0a030', '#d8d6cc', ['#d83a34', '#f0a030', '#2f86c0', '#4fa050', '#f7f2e2', '#8a4a9a', '#f0d040', '#5a3a2a'], '#f5f6f2'), floor: 'tiles', wall: 'plain' },
     { palette: P('#f3eee0', '#c49a68', '#3f8a4a', '#e86a3a', '#d6ccb8', ['#e86a3a', '#3f8a4a', '#f2c840', '#3a78b0', '#f7f1e0', '#b8344a', '#8ab050', '#6a4a8a'], '#f8f3e6'), floor: 'tiles', wall: 'plain' },

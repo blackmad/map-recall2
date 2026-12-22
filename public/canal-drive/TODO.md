@@ -1524,8 +1524,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - The kit cannot yet express a frame colour per pand, a per-pand no-board front, or board colours beyond the 36 measured.
   - Harness bug: `house:frames` with a scratch `BUNDLES_DIR` draws no buildings, because `useBundlesDir` routes only `*.bundle.js`.
 - **Shops by trade leftovers (22 Dec 2026):** the logo pages end at the last layer the texture array can take, so make room before importing more; 17 chains
-  have no logo found (HISTORY "Shops by trade"). Signs on hand-made blocks (MultiVlaai, Kinkerstraat) are still plain letters. Some rows filed as `deli` are
-  something else (Jacob Hooy sells herbs, Rum Baba is a bakery).
+  have no logo found (HISTORY "Shops by trade"). Signs on hand-made blocks (MultiVlaai, Kinkerstraat) are still plain letters.
 - **FSQ leftovers (r25-a):** 19 fresh fills lose to a same-name OSM node on a neighbouring pand; 5 sit outside their pand without an address. FSQ "Retail > Boutique" maps to nothing. There are no templates for cosmetics, sporting goods, textiles or electronics, which FSQ often names. Salon fills draw nothing until a salon look wins. A closing-down shop (Nusselein, Kinkerstraat) passes the freshness rule. Re-pull when FSQ publishes a new release.
 - **r24 leftovers:**
   - a walk-link start guard (a route could start on a link);

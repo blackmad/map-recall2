@@ -19551,6 +19551,7 @@ ${HIGHLIGHT_GLSL}`
 
   // src/canalRecall/roomKit/chainRooms.ts
   var c = (accent, accent2, more = {}) => ({ accent, ...accent2 ? { accent2 } : {}, ...more });
+  var each = (kind, ...keys) => Object.fromEntries(keys.map((k) => [k, { kind }]));
   var CHAIN_ROOMS = {
     hema: { kind: "department", look: 0 },
     action: { kind: "discount", look: 0 },
@@ -19559,6 +19560,7 @@ ${HIGHLIGHT_GLSL}`
     "so-low": { kind: "discount", look: 0 },
     blokker: { kind: "housewares", look: 0 },
     "dille-and-kamille": { kind: "housewares", look: 1 },
+    "dille-kamille": { kind: "housewares", look: 1 },
     dille: { kind: "housewares", look: 1 },
     duikelman: { kind: "housewares", look: 2 },
     ah: c("#3aa0e0", "#f0f4f6", { look: 0, wall: "#f3f5f5" }),
@@ -19577,7 +19579,8 @@ ${HIGHLIGHT_GLSL}`
     odin: c("#3f6f3a", "#d8a03c", { look: 0, wall: "#f4efe2", fixture: "#c49a68" }),
     kruidvat: c("#e3061f", "#ffffff", { look: 1, wall: "#f7f5f3", fixture: "#f1efec" }),
     etos: c("#0b4f9c", "#dfeaf2", { look: 1, wall: "#f5f7f8", fixture: "#eef0f0" }),
-    "holland-and-barrett": c("#005040", "#d9e2c8", { look: 0, wall: "#f3f1e6" }),
+    "holland-barrett": c("#005040", "#d9e2c8", { kind: "drugstore", look: 0, wall: "#f3f1e6" }),
+    "holland-and-barrett": c("#005040", "#d9e2c8", { kind: "drugstore", look: 0, wall: "#f3f1e6" }),
     benu: c("#103070", "#dfe6ee", { look: 1 }),
     "service-apotheek": c("#002050", "#dfeaee", { look: 1 }),
     gamma: c("#003878", "#f2f2f0"),
@@ -19586,7 +19589,17 @@ ${HIGHLIGHT_GLSL}`
     "simon-meijssen": { kind: "bakery" },
     huisartsenpraktijk: { kind: "practice" },
     "de-japanner": { kind: "japanese" },
-    wagamama: { kind: "japanese" }
+    wagamama: { kind: "japanese" },
+    // The rows filed as a deli that sell one thing (OSM shop=tea, coffee, spices, health_food, 2026-12-22).
+    ...each("teaShop", "simon-levelt", "simon-l-velt", "tea", "t-zonnetje", "formocha", "het-kleinste-huis", "t-s-tea-bar", "teahouse", "jacob-hooy", "de-peperbol", "de-volkskruidentuin"),
+    ...each("roastery", "badeta-koffiebranders", "coffee-roasters", "koffie-van-kees", "het-koffie-cultuur-centrum", "harar-coffee", "pipes-beans"),
+    ...each("cafe", "buongiorno-espresso-bar", "coffee-and-cakes-singel", "de-huismeesters", "hagen-espresso-bar", "ikinari-coffee", "kaffa", "kota", "rum-baba", "sweet-art"),
+    ...each("cheeseShop", "gewoon-kaas", "de-kaaswaag"),
+    ...each("greengrocer", "meer-asperges", "stadsboerderij-osdorp"),
+    ...each("fishmonger", "frank-s-smoke-house"),
+    ...each("grocery", "delicious-food"),
+    ...each("indian", "delhi-indian"),
+    ...each("asian", "solo-asli", "kokkita")
   };
 
   // src/canalRecall/retailFront.ts

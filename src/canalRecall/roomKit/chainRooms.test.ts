@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import fs from 'node:fs';
 import { archetypeFor } from '../shopProps/archetypes/index.ts';
 import { TEMPLATE_LOOKS } from '../retailTemplates.ts';
 import * as gen from '../retailChains.gen.ts';
@@ -23,4 +24,11 @@ test('a chain looks the same in every street, in its own colours', () => {
     assert.ok([t.fascia, t.letters].includes(r.accent), `${key}: ${r.accent} is neither ${t.fascia} nor ${t.letters}`); compared++;
   }
   assert.ok(compared >= 15, String(compared));
+});
+test('a shop that sells tea, coffee or herbs loose is no deli, and its key is the name on its board', () => {
+  const extract = JSON.parse(fs.readFileSync('public/data/extracts/amsterdam/shop-templates.json', 'utf8')) as { buildings: Record<string, [number, number, number, string?]>; names?: Record<string, string>; units?: Record<string, Array<[number, number, number, number, number, string?]>> };
+  const words = new Set([...Object.entries(extract.buildings).map(([p, b]) => extract.names?.[p] ?? b[3]), ...Object.values(extract.units ?? {}).flat().map(u => u[5])].map(w => (w ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')));
+  const loose = Object.entries(CHAIN_ROOMS).filter(([, r]) => r.kind === 'teaShop' || r.kind === 'roastery').map(([k]) => k), gone = loose.filter(k => !words.has(k) && !k.startsWith('simon-l'));
+  assert.ok(loose.length >= 16); assert.deepEqual(gone, []);
+  for (const kind of ['teaShop', 'roastery'] as const) { const p = PLANS[kind]; assert.ok([...p.back, ...p.sides, ...p.window.ids].every(id => id.startsWith('brew-')), kind); }
 });

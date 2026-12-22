@@ -13,7 +13,15 @@
         {
           "src": "whats-new/2026-12-22-shop-trades-hema-before.jpg",
           "alt": "HEMA windows full of teddy bears, stacking toys and orange shelves",
-          "caption": "HEMA, Jan Pieter Heijestraat — Before"
+          "caption": "HEMA, Jan Pieter Heijestraat — Before",
+          "guard": {
+            "target": [
+              0,
+              0.32,
+              1,
+              0.34
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-22-shop-trades-hema-after.jpg",
@@ -23,7 +31,15 @@
         {
           "src": "whats-new/2026-12-22-shop-trades-elandsgracht-before.jpg",
           "alt": "Two dark green shopfronts side by side and a dark front lettered Burgermeester",
-          "caption": "Elandsgracht — Before"
+          "caption": "Elandsgracht — Before",
+          "guard": {
+            "target": [
+              0.16,
+              0.24,
+              0.79,
+              0.35
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-22-shop-trades-elandsgracht-after.jpg",
@@ -33,7 +49,15 @@
         {
           "src": "whats-new/2026-12-22-shop-trades-swapfiets-before.jpg",
           "alt": "A bike shop with Swapfiets in plain capitals on a dark board",
-          "caption": "Swapfiets, Ceintuurbaan — Before"
+          "caption": "Swapfiets, Ceintuurbaan — Before",
+          "guard": {
+            "target": [
+              0.37,
+              0.24,
+              0.31,
+              0.35
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-22-shop-trades-swapfiets-after.jpg",
@@ -43,7 +67,15 @@
         {
           "src": "whats-new/2026-12-22-shop-trades-gerard-douplein-before.jpg",
           "alt": "A lingerie shop drawn as a clothes shop, with coats and trousers",
-          "caption": "Love Stories, Gerard Douplein — Before"
+          "caption": "Love Stories, Gerard Douplein — Before",
+          "guard": {
+            "target": [
+              0.39,
+              0.27,
+              0.24,
+              0.29
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-22-shop-trades-gerard-douplein-after.jpg",
@@ -64,7 +96,15 @@
         {
           "src": "whats-new/2026-12-22-one-shop-eko-before.jpg",
           "alt": "Three Ekoplaza windows with different goods and black edges",
-          "caption": "Ekoplaza, Jan Pieter Heijestraat — Before"
+          "caption": "Ekoplaza, Jan Pieter Heijestraat — Before",
+          "guard": {
+            "target": [
+              0,
+              0.28,
+              1,
+              0.39
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-22-one-shop-eko-after.jpg",
@@ -85,7 +125,15 @@
         {
           "src": "whats-new/2026-12-22-shop-names-salvo-before.jpg",
           "alt": "A sign reading Salvo Italian, beside a brown front with flat blue windows",
-          "caption": "Tweede Hugo de Grootstraat — Before"
+          "caption": "Tweede Hugo de Grootstraat — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0.37,
+              0.39,
+              0.51
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-22-shop-names-salvo-after.jpg",
@@ -95,7 +143,15 @@
         {
           "src": "whats-new/2026-12-22-shop-names-sense-before.jpg",
           "alt": "An empty white sign, with A Sense Of in letters on dark plates on the window",
-          "caption": "Willemsstraat — Before"
+          "caption": "Willemsstraat — Before",
+          "guard": {
+            "target": [
+              0.41,
+              0.4,
+              0.28,
+              0.31
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-22-shop-names-sense-after.jpg",
@@ -116,7 +172,15 @@
         {
           "src": "whats-new/2026-12-22-kiosk-stalls-before.jpg",
           "alt": "A flower kiosk as a tall green brick house on a bridge",
-          "caption": "Paulusbroedersluis — Before"
+          "caption": "Paulusbroedersluis — Before",
+          "guard": {
+            "target": [
+              0.41,
+              0.31,
+              0.21,
+              0.48
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-22-kiosk-stalls-after.jpg",
@@ -137,7 +201,15 @@
         {
           "src": "whats-new/2026-12-22-upstairs-windows-before.jpg",
           "alt": "A coffee bar with two windows above it and an empty white frame on the brick beside them",
-          "caption": "Willemsstraat — Before"
+          "caption": "Willemsstraat — Before",
+          "guard": {
+            "target": [
+              0.65,
+              0.01,
+              0.15,
+              0.38
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-22-upstairs-windows-after.jpg",
@@ -158,7 +230,15 @@
         {
           "src": "whats-new/2026-12-22-shop-interiors-bikes-before.jpg",
           "alt": "A bike shop with a dim, brown interior and a black door",
-          "caption": "Black Bikes, Nieuwezijds Voorburgwal — Before"
+          "caption": "Black Bikes, Nieuwezijds Voorburgwal — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0.37,
+              0.33,
+              0.21
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-22-shop-interiors-bikes-after.jpg",
