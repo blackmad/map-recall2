@@ -433,6 +433,25 @@ Nos. 79-109 followed the same day (`clercq-79-109`, read by the block thread and
 a greengrocer, Lyca Mobile, a tobacconist, Pazzi over 91-93, 97 vacant, Golden Nails, WAXination, Personality, Fabus.
 Then `clercq-111-129`: Artizara (111, furnishing) and Hiddenbody (121, trade unread, family front kept); the rest of 113-129 was already right.
 
+## Windows the size they are, and the balconies the photos show (2026-12-22)
+
+- **Fault (David, 2026-12-22: "how much we're missing the vibe, textures, colors, window shapes"):** the generator's windows were
+  sized by eye. Against 1,789 hand-made fronts, 1860-1914 windows filled 66 % of their pitch (real: 58 %) and pre-1860 ones 43 %
+  (real: 55 %). Shapes hardly differ by district, so there is one table per period and none per district.
+- **Fix, sizes (`look/eraWindows.ts`, `?eraWindows=0` off):** the period's presets are corrected in place, so no house changes preset
+  and the full atlas keeps its layer count. Measured by `npm run look:window-shapes`.
+- **Fix, counts (`eraColumns`):** a front copied its column count from a similar house without checking the width. The Bestseller
+  corner (pand 0363100012159268) took four columns on 16.25 m, hence windows wider than tall; it now has eight, as in the photo.
+  A copied count stays when its pitch is one real fronts have; otherwise the period's pitch decides.
+- **Balconies and dormers from photos (`houseLine/readFronts.ts`, `read-fronts.json`, `?readFronts=0` off):** these readings were held
+  because their first test had 1-13 examples. On 186 houses that also have a hand-made front, balconies are right 25 of 28 times and
+  dormers 85 of 97. They now draw on 1,173 houses in place of the dice. Door surrounds (0 of 13) and bay windows (1 example) stay
+  held. One stack per three windows, on the middle one, ironwork 9 and 7 cm thick: at 6 and 4 cm it faded out across a street
+  (`look/thinFade.ts`). No diced erker beside a read balcony. These come with the baked cells, so they need `world:compile -- --changed`; the window sizes do not.
+- **Colour, measured but not changed (`docs/street-colour.md`, `npm run look:street-colour`):** 48 ordinary houses shot from panorama spots give a paint
+  distance of 9.3 (walls against the white woodwork in their own picture), colour 2.6 times as strong as in the photos, slightly
+  darker, hue 4 degrees off, and the same colour family in 25 % of houses. The refit waits for the new light.
+
 ## Leafy trees, one model per kind (2026-12-22)
 
 David picked "Leafy" from three elm styles shown on Geldersekade; his look rule that day: near Bike NYC's richness, slightly simpler, brighter, more

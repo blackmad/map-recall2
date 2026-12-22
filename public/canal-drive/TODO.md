@@ -383,6 +383,14 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - The ground by the Beurs wall on Beursplein humps 0.6 m over 5 m; the four terrace sets there stand on the hump.
 - Terrace sets may stand before a door: `placement.ts` does not know the doors (note 3fee40d1 "blocked doors").
 - Street furniture, flags and markets use the same 15 cm lift as the terraces did; not counted yet.
+## Street look: what is left (P1, 2026-12-22) — HISTORY "Windows the size they are"
+
+- **Refit the brick colours to the photos** with `npm run look:street-colour` (`docs/street-colour.md`). Waits for the light option
+  David picks (thread "Try livelier light and street surfaces"). Aim: the right family per house, on the bright side of the photo.
+- **Arch rise.** The painted segmental arch rises 0.12 of the window width; De Clercqstraat 38 measures 0.21. One house is no default yet.
+- **Storey height.** Drawn 1860-1914 storeys are about 3.0 m, read ones 3.3-3.6 m; the storey prior was not touched.
+- **More balcony and dormer readings.** 1,173 houses have one; `scripts/look/build-read-fronts.ts` adds new answers to the table.
+- Door surrounds and bay windows stay held until a reader gets them right.
 
 ## Random rides: what is left (P2, 2026-12-22) — HISTORY "Offices, schools and halls stop looking like houses"
 

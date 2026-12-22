@@ -51,6 +51,16 @@ export const storeyZ = (c: ExtraContext, s: number) => c.base + c.layout.groundM
 
 export type Span = { x: number; hw: number; z0: number; z1: number };
 /** The window openings of one row across the wall: upper storey `s`, or the ground floor (s = -1). */
+/**
+ * Where a wall's iron balconies hang: upper storeys, and which windows of a storey. The rows a street photo shows
+ * (`readBalconies`, houseLine/readFronts.ts) take one stack per three window axes, on the middle one; else the dice's
+ * stack from the first floor up, or a grander front's whole first floor (`all`).
+ */
+export function ironBalconyPlaces(c: ExtraContext, r: number): { rows: number[]; all: boolean; on: (i: number, windows: number) => boolean } {
+  if (c.readBalconies?.length) return { rows: [...c.readBalconies], all: false, on: (i, windows) => windows < 3 ? i === 0 : i % 3 === 1 && i < windows - 1 };
+  const per = openingsOf(c).upper.axes.length, all = r < 0.25, pick = per === 3 ? 1 : Math.floor(r * 7) % per;
+  return { rows: [0, 1, 2].filter(k => k < c.layout.storeys), all, on: i => all || i % per === pick };
+}
 export function windowSpans(c: ExtraContext, s: number): Span[] {
   const o = openingsOf(c), l = c.layout, bw = l.bayWidthM, g = l.gridStartM ?? 0, out: Span[] = [];
   const doors = new Set(l.doorBays);
@@ -1380,16 +1390,19 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
     // slab on two corbels with a black iron railing of bars between two rails. A grander front
     // has one on every window of the first floor.
     if (c.layout.storeys < 1) return;
-    const per = openingsOf(c).upper.axes.length, all = r < 0.25, pick = per === 3 ? 1 : Math.floor(r * 7) % per;
-    const spans = (k: number) => windowSpans(c, k).filter((_, i) => all || i % per === pick);
-    const n = all ? 1 : Math.max(1, Math.min(3, c.layout.storeys, Math.floor(s.room() / Math.max(1, spans(0).length * 44))));
-    for (let k = 0; k < n; k++) for (const w of spans(k)) {
+    const { on, all, rows: placed } = ironBalconyPlaces(c, r);
+    const spans = (k: number) => windowSpans(c, k).filter((_, i, all) => on(i, all.length));
+    const room = Math.floor(s.room() / Math.max(1, spans(0).length * 44));
+    const rows = placed.slice(0, all ? 1 : Math.max(1, room));
+    for (const k of rows) for (const w of spans(k)) {
       const a0 = w.x - w.hw - 0.12, a1 = w.x + w.hw + 0.12, z = w.z0 - 0.02;
       s.box(c.f, a0, a1, 0, 0.42, z - 0.1, z, STONE, true);
       for (const x of [a0 + 0.14, a1 - 0.14]) s.strip(c.f, x - 0.07, x + 0.07, 0.3, z - 0.32, z - 0.1, STONE);
-      s.strip(c.f, a0, a1, 0.4, z + 0.86, z + 0.92, IRON, 0.04);
-      s.strip(c.f, a0, a1, 0.4, z + 0.1, z + 0.14, IRON, 0.03);
-      for (let i = 0; i < 4; i++) { const x = a0 + 0.1 + ((a1 - a0 - 0.2) * i) / 3; s.strip(c.f, x - 0.02, x + 0.02, 0.4, z, z + 0.9, IRON, 0.03); }
+      // Read balconies are drawn bold: at 6 and 4 cm the ironwork faded out across a street (look/thinFade.ts).
+      const rail = c.readBalconies ? 0.09 : 0.06, bar = c.readBalconies ? 0.035 : 0.02;
+      s.strip(c.f, a0, a1, 0.4, z + 0.92 - rail, z + 0.92, IRON, 0.04);
+      s.strip(c.f, a0, a1, 0.4, z + 0.1, z + 0.08 + rail, IRON, 0.03);
+      for (let i = 0; i < 4; i++) { const x = a0 + 0.1 + ((a1 - a0 - 0.2) * i) / 3; s.strip(c.f, x - bar, x + bar, 0.4, z, z + 0.9, IRON, 0.03); }
     }
   } },
   // --- Windows ---------------------------------------------------------------------------------

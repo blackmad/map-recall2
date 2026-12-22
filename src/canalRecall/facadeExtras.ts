@@ -22,7 +22,7 @@ import { anchorXs, dressFitOn, groundShutters } from './wallDressFit.js';
 import { fitProjectionFor, projectionProbe } from './projectionWindowFit.js';
 import { POSTWAR_COMPONENTS, POSTWAR_COMPONENT_IDS } from './postwarKit/components.js';
 import { postwarKitEnabled } from './postwarKit/flag.js';
-import { ORNAMENT_COMPONENTS, paleMasonryAccents, raisedPilasterEntrance, raisedPlainEntrance, canalSideEntrance, isStreetWall, openingsOf, doorSpans, rowWindowsOf, windowSpans, fitBandToSpandrel, type Span } from './facadeOrnaments.js';
+import { ORNAMENT_COMPONENTS, paleMasonryAccents, raisedPilasterEntrance, raisedPlainEntrance, canalSideEntrance, isStreetWall, openingsOf, doorSpans, rowWindowsOf, windowSpans, ironBalconyPlaces, fitBandToSpandrel, type Span } from './facadeOrnaments.js';
 import { extrasGridOn } from './shopFixFlags.js';
 import { noHouseFlagDiceOn } from './shopProps/flags.js';
 import { DOOR_HEAD_CLEAR_M, doorHeadFitOn, flowerFitOn, garageFitOn } from './feedbackLateFlags.js';
@@ -548,8 +548,8 @@ export function windowPartPlan(id: string, c: ExtraContext, r: number): { parts:
     else { const d = doorX(zc); for (const x of windowXs(zc).slice(0, 4)) { if (d != null && Math.abs(x - d) < 0.8) continue; push(-1, x, 0, 0.92, g => [g.z0, g.z1]); } }
   } else if (id === 'iron-balconies') {
     if (c.layout.storeys < 1) return { parts, fits: true, missing };
-    const per = openingsOf(zc).upper.axes.length, all = r < 0.25, pick = per === 3 ? 1 : Math.floor(r * 7) % per;
-    for (let k = 0; k < Math.min(3, c.layout.storeys); k++) windowSpans(zc, k).forEach((w, i) => { if (all || i % per === pick) push(k, w.x, 0.12, 2 * w.hw + 0.24, d => [d.z0 - 0.42, d.z0 + 0.92]); });
+    const { on, rows } = ironBalconyPlaces(zc, r);
+    for (const k of rows) windowSpans(zc, k).forEach((w, i, all) => { if (on(i, all.length)) push(k, w.x, 0.12, 2 * w.hw + 0.24, d => [d.z0 - 0.42, d.z0 + 0.92]); });
   }
   const byRow = new Map<number, WindowPart[]>();
   for (const q of parts) byRow.set(q.storey, [...byRow.get(q.storey) ?? [], q]);
@@ -836,6 +836,10 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
     if (c.notHome && HOME_EXTRAS.has(comp.id) && !c.registerForce?.includes(comp.id)) continue;
     // The post-1965 kit owns its walls' balconies: the dice slabs and glass stacks give way to the read (or none).
     if (c.postwarKit && (comp.group === 'balcony' || comp.id === 'gallery-walkway') && !POSTWAR_COMPONENT_IDS.has(comp.id)) continue;
+    // A diced erker on the balconies' axis covered the window behind them (Overtoom, pand 0363100012163406).
+    if (c.readBalconies?.length && (comp.id === 'bay-window' || comp.id === 'oriel') && !c.registerForce?.includes(comp.id)) continue;
+    // A street photo's balcony read owns the wall's balconies: nothing diced beside or instead of it.
+    if (c.readBalconies && !definingComponent && (comp.group === 'balcony' ? !(comp.id === 'iron-balconies' && c.readBalconies.length) : comp.id === 'brick-balcony' && !c.readBalconies.length)) continue;
     if (phase === 'defining' && !definingComponent || phase === 'optional' && definingComponent) continue;
     if (c.designMember && !DESIGN_MEMBER_COMPONENTS.has(comp.id)) continue;
     if (c.loneInRow && LONE_BAND_IDS.has(comp.id) && !c.registerForce?.includes(comp.id) && !c.statedFirst?.includes(comp.id)) continue;
