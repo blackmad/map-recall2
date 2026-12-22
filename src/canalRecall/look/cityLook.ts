@@ -51,6 +51,7 @@ import { chunkReturnsOn } from './chunkReturns.ts';
 import { HIGH_ANISOTROPY, pageTextureParams } from './texturePolicy.ts';
 import { crispLettersOn } from './crispLetters.ts';
 import { FACADE_TIER_GLSL, FACADE_TIER_OFF, ROOF_LAYERS_OFF, ROOF_TIER_GLSL, cellTapsUniform, facadeTierAnisoUniform, roofTierUniform } from '../roofTier.ts';
+import { SCAN_RELIEF, SCAN_WALL_DECLS, scanTexture, scanOn } from './scannedSurfaces.ts';
 import { BAKED_SHADE_GLSL } from '../rendererShared/lightRig.ts';
 import { sceneLookFrom, sceneSlotHex, type SceneLook } from './sunny.ts';
 import { ruledSlotSource } from './wallRule.ts';
@@ -449,7 +450,7 @@ export type CityVariant = {
   grid?: WindowGridLook;
 };
 
-export const variantKey = (v: CityVariant) => `${v.lit ? 'lit' : 'unlit'}|${v.kind}|${v.kind === 'slot' ? v.uv ?? 'uv' : '-'}|${v.highlight ? 'hl' : v.dim ? 'dim' : '-'}|${v.side ?? 0}${v.noFade ? '|nofade' : ''}${v.swap ? '|swap' : ''}${v.cellDebug ? `|dbg-${v.cellDebug}` : ''}${v.windows ? '|wsdf2' : ''}${v.farWindows && v.kind === 'chunk' ? '|fwin' : ''}${v.lodBias ? '|lodb' : ''}${v.aniso ? '|aniso' : ''}${v.taps ? '|taps' : ''}${recordsOn(v) ? '|frec' : ''}${reflectOn(v) ? '|grefl' : ''}${glassViewSuffix(v)}${v.grid ? `|grid:${v.grid.key}` : ''}`;
+export const variantKey = (v: CityVariant) => `${v.lit ? 'lit' : 'unlit'}|${v.kind}|${v.kind === 'slot' ? v.uv ?? 'uv' : '-'}|${v.highlight ? 'hl' : v.dim ? 'dim' : '-'}|${v.side ?? 0}${v.noFade ? '|nofade' : ''}${v.swap ? '|swap' : ''}${v.cellDebug ? `|dbg-${v.cellDebug}` : ''}${v.windows ? '|wsdf2' : ''}${v.farWindows && v.kind === 'chunk' ? '|fwin' : ''}${v.lodBias ? '|lodb' : ''}${v.aniso ? '|aniso' : ''}${v.taps ? '|taps' : ''}${variantDefines(v).CITY_SCAN === '' ? '|scan' : ''}${recordsOn(v) ? '|frec' : ''}${reflectOn(v) ? '|grefl' : ''}${glassViewSuffix(v)}${v.grid ? `|grid:${v.grid.key}` : ''}`;
 /** The reflective-glass variant applies to lit slot meshes only (the unlit path is the legacy layers' baked shade). */
 export const reflectOn = (v: CityVariant): boolean => !!v.reflect && v.lit && v.kind === 'slot';
 /** The record variant applies to lit facade chunks only (the unlit path has no derivative shade yet). */
@@ -486,6 +487,8 @@ export function variantDefines(v: CityVariant): Record<string, string> {
     // Lit (the shared frame's look): box UVs and the highlight/dim state are per-material uniforms (cityVariantUniforms),
     // so the uv/box and plain/highlight/dim variants of a kind share one program (#129 P4 registry).
     d.CITY_VARIANT_UNIFORMS = '';
+    // `?scans=` (scannedSurfaces.ts): brick with relief on lit walls; a chunk needs the window table to know its brick.
+    if (scanOn('brick') && !recordsOn(v) && (v.kind === 'slot' || v.windows)) d.CITY_SCAN = '';
     return { ...d, ...highlightDefines() };
   }
   if (v.kind === 'slot' && v.uv === 'box') d.CITY_BOX_UV = '';
@@ -827,6 +830,14 @@ windowSdf(cityUv, vLayer, 1.0 - cellFar, wsGlassGain(vTint * (wallGain * ${glslF
 #endif
 cityC = roofTierColour(cityC, cityUv, vLayer, vFacDist);
 #endif
+#ifdef CITY_SCAN
+#ifdef CITY_SLOT
+float scanSlot = vLayer - scanSlotBase;
+scanWall(cityC, cityM.r * (1.0 - vGrid), abs(scanSlot - ${CELL_ORDINAL.brick.toFixed(1)}) < 0.5 || abs(scanSlot - ${CELL_ORDINAL.brick20.toFixed(1)}) < 0.5 ? 1.0 : 0.0, textureLod(cells, cityP, 12.0).r);
+#else
+scanWall(cityC, cityM.r, texelFetch(windowTable, ivec2(0, int(vLayer + 0.5)), 0).z, ${glslFloat(PHOTO_WALL_CELL_MEAN / 255)});
+#endif
+#endif
 cityG = cityGrain(cityC);
 cityC *= mix(vec3(1.0), vTint, cityM.r) * mix(vec3(1.0), vAccent, cityM.g);
 }`;
@@ -965,10 +976,19 @@ export type CityLookUniforms = {
   letterCells: { value: any };
   letterMasks: { value: any };
   letterMap: { value: number[] };
+  /** CITY_SCAN: the scanned brick (scannedSurfaces.ts), one texture for every material of the page. */
+  brickScan: { value: any };
   /** The window grid's box and frame (cityGridUniforms); a grid material's own override these. */
   cityGridBox: { value: number[] };
   cityGridFrame: { value: number[] };
 };
+
+let brickScanShared: any;
+/** The page's one scanned brick, or null with the flag off (nothing is fetched). */
+function brickScanTexture(THREE: any): any {
+  if (!scanOn('brick') || typeof Image === 'undefined') return null;
+  return brickScanShared ??= scanTexture(THREE, 'brick', HIGH_ANISOTROPY, () => {});
+}
 
 export function createCityUniforms(THREE: any, init: Partial<CityLookUniforms> = {}): CityLookUniforms {
   return {
@@ -995,6 +1015,7 @@ export function createCityUniforms(THREE: any, init: Partial<CityLookUniforms> =
     shopGoodsRanges: init.shopGoodsRanges ?? { value: [-1, -1, -1, -1] },
     letterCells: init.letterCells ?? { value: null },
     letterMasks: init.letterMasks ?? { value: null },
+    brickScan: init.brickScan ?? { value: brickScanTexture(THREE) },
     letterMap: init.letterMap ?? { value: [-1, 0, 0, 0] },
     ...cityGridUniforms(),
     ...windowSdfBandUniforms(),
@@ -1043,6 +1064,7 @@ export function createCityLookMaterial(THREE: any, variant: CityVariant, uniform
       const fDecls = (records ? RECORD_FRAGMENT_DECLS : view ? (coherent ? GLASS_VIEW_COHERENT_FRAGMENT_DECLS : GLASS_VIEW_FRAGMENT_DECLS) : FRAGMENT_DECLS) + (reflect ? GLASS_REFLECT_GLSL : '');
       for (const key of Object.keys(uniforms) as (keyof CityLookUniforms)[]) shader.uniforms[key] = uniforms[key];
       Object.assign(shader.uniforms, own);
+      if ('CITY_SCAN' in defines) shader.uniforms.scanSlotBase = uniforms.slotBase;
       shader.vertexShader = shader.vertexShader
         .replace('#include <common>', `#include <common>${vDecls}`)
         .replace('#include <begin_vertex>', `#include <begin_vertex>${vBody}`)
@@ -1063,7 +1085,16 @@ cityC *= mix(1.0, wallGain * ${glslFloat(CITY_LIT_LEVEL)}, cityM.r);${view ? GLA
 #endif
 cityLuma = dot(cityC, vec3(0.299, 0.587, 0.114));
 diffuseColor.rgb *= HL_PAINT(vHighlight) ? ${HIGHLIGHT_LINEAR} * ${glslFloat(HIGHLIGHT_ALBEDO)} * pow(cityG, 2.2) : pow(hlDesat(cityC, vHighlight), vec3(2.2));${view ? `
-diffuseColor.rgb *= 1.0 - cityGlassK;` : ''}`)
+diffuseColor.rgb *= 1.0 - cityGlassK;` : ''}
+#ifdef CITY_SCAN
+diffuseColor.rgb = scanApply(diffuseColor.rgb, scanS, scanK);
+#endif`)
+        // After three's own declarations: it reads vViewPosition.
+        .replace('#include <lights_lambert_pars_fragment>', `#include <lights_lambert_pars_fragment>\n${SCAN_WALL_DECLS}`)
+        .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+#ifdef CITY_SCAN
+normal = scanBend(normal, -vViewPosition, scanUv, scanS, ${glslFloat(SCAN_RELIEF.brick)} * scanK);
+#endif`)
         .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
 if (HL_PAINT(vHighlight)) totalEmissiveRadiance += ${HIGHLIGHT_LINEAR} * ${glslFloat(HIGHLIGHT_GLOW)};
 #ifdef CITY_SLOT
