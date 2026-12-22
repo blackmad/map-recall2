@@ -31,7 +31,7 @@ import { densify, densifyOnRelief, edgeWall, emptyMesh, ribbon, stations, vertex
 import { interiorPoint, SurfaceIndex, type SurfaceRaster } from './parks.js';
 import { bollards, LIFT, ROAD_MARK_LIFT } from './streets.js';
 import { ANCILLARY_CLASSES, KERB_LOW_CLASSES, type RoadCell, type RoadClass, type RoadMesh, type RoadSurface } from './roadCells.js';
-import { GroundSurface, type HeightFn, type Vec2 } from './surface.js';
+import { GroundSurface, type DeckSurface, type HeightFn, type Vec2 } from './surface.js';
 import { traceMark, type GroundSource } from './sourceTrace.js';
 import type { DrapeSealCtx } from './drapeSeal.js';
 import { linesThroughRing, plateauVerdict, ringArea, ZONE_PLATEAU_MAX_M2, ZONE_PLATEAU_PASSES, ZONE_PLATEAU_PROBE_M, ZONE_PLATEAU_TRAM_M, type EdgeSide } from './zonePlateaus.js';
@@ -606,6 +606,8 @@ export class RoadIndex extends SurfaceIndex<RoadSurface> {
   classAt(x: number, y: number, bridge = false): RoadClass | null { const k = this.findAtLevel(x, y, bridge); return k < 0 ? null : this.drawClass(k); }
   heightAt(x: number, y: number, bridge = false): number | null { const k = this.findAtLevel(x, y, bridge); return k < 0 ? null : this.records[k].h; }
   meshAt(x: number, y: number, bridge = false): RoadMesh | null { const k = this.findAtLevel(x, y, bridge); return k < 0 ? null : this.mesh(k); }
+  /** A fietspad drawn grey here (pavingRegister.ts). */
+  greyCycleAt(x: number, y: number): boolean { const k = this.find(x, y); return k >= 0 && this.drawClass(k) === 'cycle' && this.mesh(k) !== 'cycle'; }
   /** May road paint, a rail or a lane ribbon lie here: a carriageway or parking polygon, or no survey at all (the bands' fallback). */
   onRoad(x: number, y: number, bridge = false): boolean { const c = this.classAt(x, y, bridge); return c === null || c === 'carriage' || c === 'parking'; }
   /** Is any deck polygon (h ≥ 1) under the point? */
@@ -670,7 +672,8 @@ export function surfaceLayer(cls: RoadClass, mesh: RoadMesh): RoadLayer {
   // inritten drew asphalt, brick and paving at the sidewalk top, and the joins between them read as pale wedges at
   // every corner. The kerb (the level step) is the edge the rider reads; the survey's surface under a pavement is not.
   // Issue #52's island rule (asphalt islands as raised paving) is the special case of this one.
-  if (PAVEMENT_LEVEL.has(cls)) return 'paving';
+  // A footpath through the green touches no other paving, and roads-v1 gives it a material of its own (build-road-paving.ts).
+  if (PAVEMENT_LEVEL.has(cls)) return cls === 'foot' && (mesh === 'asphalt' || mesh === 'gravel') ? mesh : 'paving';
   // Carriage level: asphalt or klinker by surface alone, parking bays included (no separate brick, which drew a third
   // grey beside the road and the pavement); a fietsstraat section stays red, gravel stays gravel.
   return mesh === 'paving' ? 'asphalt' : mesh;
@@ -710,6 +713,8 @@ export interface RoadBuildInput {
   carryLand?: HeightFn;
   /** The riding surface with the decks (GroundSurface.height), for h ≥ 1 polygons; see `deckLevelHeight`. */
   deckHeight: HeightFn;
+  /** The height of one deck polygon where that differs: another bridge lies over a part of it (ownDeck.ts). Null: `deckHeight`. */
+  deckHeightFor?: (flat: readonly number[], tris: readonly number[]) => HeightFn | null;
   /**
    * Covered passages near the cell (tunnels.ts Cut.cover; lane covered-passages-20261218): `rings` the strips under the
    * roofs, `floor` the passage floor there (GroundSurface.coverFloor, NaN off every roof). The survey maps the passage
@@ -779,8 +784,8 @@ export interface RoadBuildInput {
  * the road's half-width GroundSurface.height falls back to the relief, which under a bridge is the canal; a
  * voetpad polygon at the parapet would drape into the water). The decks whose box meets `rect` ± `pad`.
  */
-export function deckLevelHeight(surface: GroundSurface, rect: readonly [number, number, number, number], pad = 60, /** 0725b9c62b: a point more than P off a deck's half-width never takes its level; false only for a regression's before. */ reachBound = true, /** Base riding surface off measured decks (groundCell passes `onLand` so flat-deck h≥1 polygons meet h=0 abutment paving flush on the land grid). */ baseHeight: HeightFn = surface.height): HeightFn {
-  const decks = surface.decks.filter(d => { const [x0, y0, x1, y1] = d.profile.bbox; return !(x1 < rect[0] - pad || x0 > rect[2] + pad || y1 < rect[1] - pad || y0 > rect[3] + pad); });
+export function deckLevelHeight(surface: GroundSurface, rect: readonly [number, number, number, number], pad = 60, /** 0725b9c62b: a point more than P off a deck's half-width never takes its level; false only for a regression's before. */ reachBound = true, /** Base riding surface off measured decks (groundCell passes `onLand` so flat-deck h≥1 polygons meet h=0 abutment paving flush on the land grid). */ baseHeight: HeightFn = surface.height, /** Decks that do not count (ownDeck.ts). */ without?: ReadonlySet<DeckSurface>): HeightFn {
+  const decks = surface.decks.filter(d => { if (without?.has(d)) return false; const [x0, y0, x1, y1] = d.profile.bbox; return !(x1 < rect[0] - pad || x0 > rect[2] + pad || y1 < rect[1] - pad || y0 > rect[3] + pad); });
   const P = 15;
   return (x, y) => {
     let z = baseHeight(x, y), inside = false, plain = -Infinity, banked = -Infinity, g = NaN;
@@ -851,6 +856,20 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
   // The drape carries each corner's height and asks once per corner and tested point (drapeAdaptive); a 1 cm memo
   // of the heights on top cost more in Map lookups than the land grid's own lookup (the deck surface keeps it).
   const landHeight = input.height, deckHeight = memoHeight(input.deckHeight), streetHeight = input.streetHeight ?? landHeight;
+  /** Deck polygons that keep to their own deck under or over another bridge (ownDeck.ts), and their height. */
+  const ownDecks = new Map<number, HeightFn | null>();
+  const ownDeck = (k: number): HeightFn | null => {
+    if (!input.deckHeightFor || index.records[k].h < 1) return null;
+    let f = ownDecks.get(k);
+    if (f === undefined) { const { flat, tris } = index.flatOf(k), own = input.deckHeightFor(flat, tris); ownDecks.set(k, f = own && memoHeight(own)); }
+    return f;
+  };
+  /** A bridge kerb's: its polygons' own deck where every deck polygon beside it has one. */
+  const ownDeckAt = (x: number, y: number): HeightFn | null => {
+    if (!input.deckHeightFor) return null;
+    const on = KERB_LEVEL_PROBES.flatMap(([dx, dy]) => index.findAll(x + dx, y + dy)).filter(j => index.records[j].h >= 1).map(ownDeck);
+    return on.length && on.every(f => f) ? on[0] : null;
+  };
   /** The surface a deck polygon (or a kerb on one) drapes on, or null when nothing carries it. */
   const deckSurface = (p: Vec2 | null): HeightFn | null => (p && (input.deckWeight(p[0], p[1]) > 0 || input.overWater(p[0], p[1]) || !!input.onFlatDeck?.(p[0], p[1])) ? deckHeight : null);
   /** The build without the carry for a deck polygon: drawn on what, with which triangles (null: skipped). */
@@ -868,7 +887,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
   const decisions = new Map<number, { d: DeckDecision; before: readonly number[] | null }>();
   const decide = (k: number) => {
     let e = decisions.get(k);
-    if (!e) { const before = deckBefore(k); e = { d: deckDecision(index, k, carryIn, !!before), before }; decisions.set(k, e); }
+    if (!e) { const before = deckBefore(k); e = { d: deckDecision(index, k, ownDeck(k) ? { ...carryIn, deck: ownDeck(k)! } : carryIn, !!before), before }; decisions.set(k, e); }
     return e;
   };
   /** Deck polygons (any cell) drawn low over the ground, with their boxes: the ground under them is cut. */
@@ -956,7 +975,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
       if (!d.draw) { stats.skippedHigh++; skipped.add(k); continue; }
       tris = d.whole || !before ? tris0 : before;
       if (d.carriedOnly) stats.carried = (stats.carried ?? 0) + 1;
-      height = deckHeight;
+      height = ownDeck(k) ?? deckHeight;
       stats.onDeck++;
     } else if (rec.h >= 1) {
       let on = deckSurface(interiorPoint(index.ringsOf(k)));
@@ -965,7 +984,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
         if (kept) { tris = kept; on = deckHeight; }
       }
       if (!on) { stats.skippedHigh++; skipped.add(k); continue; }
-      height = on;
+      height = ownDeck(k) ?? on;
       stats.onDeck++;
     }
     // redDedupe: a pavement-level polygon the survey overlaps with a red fietspad of its own level (the Beltbrug's berm
@@ -1115,8 +1134,9 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     }
     let height = bridge ? streetHeight : groundHeight;
     if (bridge) {
-      const on = deckSurface([cx, cy]) ?? (onCoverDeck(cx, cy) ? landHeight : null) ?? (carry && index.findAll(cx, cy).some(j => index.records[j].h >= 1 && decide(j).d.draw) ? deckHeight : null);
+      let on = deckSurface([cx, cy]) ?? (onCoverDeck(cx, cy) ? landHeight : null) ?? (carry && index.findAll(cx, cy).some(j => index.records[j].h >= 1 && decide(j).d.draw) ? deckHeight : null);
       if (!on) return;
+      on = ownDeckAt(cx, cy) ?? on;
       height = input.kerbLevels ? kerbLevel(on, streetHeight) : on;
     }
     // Decks hump within a span (DECK_DRAPE_MAX_EDGE_M); on land, no finer than the relief was measured.

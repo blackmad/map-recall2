@@ -5,6 +5,7 @@
 //   # review artifacts/own-map/staging/own-map-v1/report.json, then
 //   mkdir -p public/data/extracts/amsterdam/own-map-v1 && \
 //     cp artifacts/own-map/staging/own-map-v1/overview.json.gz public/data/extracts/amsterdam/own-map-v1/
+//     node --import tsx scripts/own-map/under-bridges.ts --write   # the water under bridges
 //
 // Inputs (public/data/extracts/amsterdam/): elevation-v1 water polygons (the
 // basemap's z14 shoreline, already cached), parks.json, streets-routing.json

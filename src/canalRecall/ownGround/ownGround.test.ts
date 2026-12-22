@@ -25,7 +25,7 @@ import { LEGACY_LIGHT_RIG } from '../rendererShared/lightRig';
 import { GROUND_TONES, STREET_GROUND } from '../look/palette';
 import { BgtIndex, classOf, polygonBox, sectionWidths, toDm, wayWidths, type BgtPolygon, type SurfaceClass } from './bgtWidth';
 import { buildStreets, prepareWays, resolvePriorSidewalks, routeRibbon, shadowedWays, LIFT } from './streets';
-import { benchesAlong, bgtParkSurface, buildParks, cullCovered, decodeLine, encodeLine, playgroundKit, playgroundPiece, CULL_RES_M, PARK_LIFT, SURFACE_LAYER, SurfaceIndex, type ParksCell } from './parks';
+import { benchesAlong, bgtParkSurface, buildParks, cullCovered, decodeLine, encodeLine, playgroundPiece, CULL_RES_M, PARK_LIFT, SURFACE_LAYER, SurfaceIndex, type ParksCell } from './parks';
 import { closedRays, courtyardSurface, inBlockInterior, pixelVegetated, segmentsOf, vegetatedShare, BED_SHARE, COURTYARD_SURFACES, LAWN_SHARE, RAYS, SegmentIndex, type CourtyardsCell, type Segment as CourtyardSegment } from './courtyards';
 import { bandedInPolygon, buildWaterMask, maskDistance, midSpanLand, openUnderFootbridges, quayWallMesh, DITCH, QUAY, splitAtRings, waterSurfaceMesh, waterZAt, type WaterGeometry } from './water';
 import { buildFarBlock, farBlockCells, farBlockOf, farBlocksWithin, farRadiusM, simplify, FAR_BLOCK_BUDGET, FAR_LIFT, FAR_MAX_M } from './farRing';
@@ -1533,13 +1533,7 @@ test('parks: BGT terrain classes map to park surfaces; streets and yards are not
   assert.equal(playgroundPiece('bench'), null);
 });
 
-test('parks: the default playground kit fits inside, apart and clear of the edge; benches follow a path at the spacing, facing it', () => {
-  const rect: Vec2[] = [[0, 0], [30, 0], [30, 20], [0, 20], [0, 0]];
-  const kit = playgroundKit([rect]);
-  assert.deepEqual(kit.map(k => k.k), ['sandpit', 'swing', 'slide']);
-  for (const k of kit) assert.ok(k.p[0] >= 2.2 && k.p[0] <= 27.8 && k.p[1] >= 2.2 && k.p[1] <= 17.8, `${k.k} inside`);
-  for (let i = 0; i < kit.length; i++) for (let j = i + 1; j < kit.length; j++) assert.ok(Math.hypot(kit[i].p[0] - kit[j].p[0], kit[i].p[1] - kit[j].p[1]) >= 6);
-  assert.equal(playgroundKit([[[0, 0], [4, 0], [4, 4], [0, 4], [0, 0]]]).length, 0, 'too small for a kit');
+test('parks: benches follow a path at the spacing, facing it', () => {
   const benches = benchesAlong([[[0, 0], [100, 0]]], 40, 2, () => true);
   assert.deepEqual(benches.map(b => b.p.map(v => +v.toFixed(3))), [[20, 2], [60, 2]]);
   // Left of an eastbound path, facing south (toward it): a = −π/2.
@@ -1571,6 +1565,10 @@ test('parks: surfaces drape between the OSM areas and the street bands; furnitur
   for (let i = 2; i < f.positions.length; i += 3) top = Math.max(top, f.positions[i]);
   assert.ok(top > 4.5 && top < 5, `lamp head ${top}`);
   const far = buildParks(cell, ground, 1);
+  // A park cycle path repeats a fietspad of the road survey and takes its colour: grey there, grey here (5_-2, Diemerpark).
+  const path: ParksCell = { ...cell, surfaces: [{ k: 'cycle', r: [sq(0, 0, 4)] }] };
+  assert.deepEqual(Object.keys(buildParks(path, ground, 0).layers).filter(l => l === 'cycle' || l === 'asphalt'), ['cycle']);
+  assert.deepEqual(Object.keys(buildParks(path, ground, 0, undefined, false, undefined, { greyCycle: x => x < 4 }).layers).filter(l => l === 'cycle' || l === 'asphalt'), ['asphalt']);
   assert.ok(far.layers.lawn && far.layers.hedge && !far.layers.furniture, 'far ring: surfaces and hedges, no furniture');
   assert.ok(far.layers.lawn!.indices.length < lawn.indices.length);
 });

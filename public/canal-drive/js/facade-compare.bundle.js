@@ -16613,7 +16613,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       const hex3 = r < 0.7 ? WHITE : STONE;
       if (rowBands(c, s, "floor-cornices", ROW_BANDS.floorHex)) return;
       if (c.bandRun && !c.bandM) {
-        for (let k = 0; k < Math.min(6, c.layout.storeys); k++) {
+        for (let k = 0; k < 6; k++) {
           const z = runFloorZ(c, k);
           runBand(c, s, z - 0.03, z + 0.04, 0.08, hex3);
         }
@@ -16643,7 +16643,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       if (rowBands(c, s, "string-courses", CREAM)) return;
       const o = openingsOf(c);
       if (c.bandRun && !c.bandM) {
-        for (let k = 0; k < Math.min(6, c.layout.storeys); k++) {
+        for (let k = 0; k < 6; k++) {
           const z = runFloorZ(c, k) + o.upper.sill * c.bandRun.storeyM;
           runBand(c, s, z - 0.1, z - 0.04, 0.06, CREAM);
         }
@@ -16656,6 +16656,15 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     } },
     { id: "ribbon-bands", styles: ["school"], p: 0.35, wide: true, build: (c, s, r) => {
       const hex3 = r < 0.6 ? CREAM : WHITE;
+      if (c.bandRun) {
+        const o = openingsOf(c).upper, m = c.bandRun.storeyM;
+        for (let k = 0; k < 5; k++) {
+          const z = runFloorZ(c, k);
+          runBand(c, s, z + o.sill * m - 0.14, z + o.sill * m - 0.02, 0.06, hex3);
+          runBand(c, s, z + o.head * m + 0.04, z + o.head * m + 0.14, 0.06, hex3);
+        }
+        return;
+      }
       for (let k = 0; k < Math.min(5, c.layout.storeys); k++) {
         const w = windowSpans(c, k)[0];
         if (!w) continue;
@@ -16664,6 +16673,13 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       }
     } },
     { id: "floor-slab-edges", styles: ["postwar", "modern", "tower"], p: { postwar: 0.4, modern: 0.25, tower: 0.3 }, wide: true, build: (c, s) => {
+      if (c.bandRun) {
+        for (let k = 0; k < 10; k++) {
+          const z = runFloorZ(c, k);
+          runBand(c, s, z - 0.12, z + 0.1, 0.1, WHITE);
+        }
+        return;
+      }
       for (let k = 0; k < Math.min(10, c.layout.storeys); k++) {
         const z = storeyZ(c, k);
         drawClearBand(c, s, k, z - 0.12, z + 0.1, 0.1, WHITE);
@@ -19261,6 +19277,45 @@ ${HIGHLIGHT_GLSL}`
   // src/canalRecall/shopProps/archetypes/ir.ts
   var TAU = Math.PI * 2;
 
+  // src/canalRecall/shopProps/archetypes/brandRooms.ts
+  var BRAND_ROOMS = {
+    shoes: [
+      "asics",
+      "bally",
+      "baskets",
+      "birkenstock",
+      "camper",
+      "daniele-dentici",
+      "dr-martens",
+      "ecco",
+      "foot-locker",
+      "jimmy-choo",
+      "manfield",
+      "nelson-schoenen",
+      "new-balance",
+      "omoda",
+      "patta",
+      "red-wing",
+      "sacha",
+      "skechers",
+      "snipes",
+      "timberland",
+      "vans",
+      "zwartjes",
+      "zwartjes-van-1883",
+      "converse",
+      "clarks",
+      "crocs",
+      "ugg",
+      "kicks"
+    ],
+    sports: ["adidas", "rapha", "gymshark", "nike", "under-armour", "lululemon", "the-north-face", "north-face", "blue-tomato", "puma", "on", "salomon", "patagonia", "arc-teryx"],
+    jeweller: ["cartier", "e-e", "gassan", "iwc", "lovisa", "my-jewellery", "schaap-en-citroen", "seiko", "swatch", "tiffany-company", "rolex", "omega", "montblanc"],
+    candy: ["captain-candy", "coco-and-sebas", "coco-sebas", "leonidas", "candy-world", "the-candy-store", "tjoklat", "chocolate-company"],
+    luggage: ["freitag", "freitag-store", "kapten-son", "rimowa", "longchamp"]
+  };
+  var BY_KEY = new Map(Object.entries(BRAND_ROOMS).flatMap(([room3, keys]) => keys.map((k) => [k, room3])));
+
   // src/canalRecall/shopProps/archetypes/toTris.ts
   var TAU2 = Math.PI * 2;
 
@@ -19270,7 +19325,7 @@ ${HIGHLIGHT_GLSL}`
     if (typeof g3.__canalRecallSpecRooms === "boolean") return g3.__canalRecallSpecRooms;
     return !/[?&]specRooms=0\b/.test(g3.location?.search ?? "") && g3.process?.env?.SPEC_ROOMS !== "0";
   }
-  var SPEC_ROOMS_SKIP = /* @__PURE__ */ new Set(["balraj-67821", "bistrot-des-alpes-82275", "brut-de-mer-57580", "de-aardige-pers-58278", "la-cacerola-71888", "mama-makan-43487", "merza-45331", "omg-burger-79311", "ristorante-papa-carlo-82585", "sababa-58581", "salento-latino-78584", "sham-87688"]);
+  var SPEC_ROOMS_SKIP = /* @__PURE__ */ new Set(["balraj-67821", "bistrot-des-alpes-82275", "brut-de-mer-57580", "de-aardige-pers-58278", "full-moon-garden-74474", "la-cacerola-71888", "la-fucina-81789", "mama-makan-43487", "merza-45331", "omg-burger-79311", "ristorante-papa-carlo-82585", "sababa-58581", "salento-latino-78584", "sham-87688"]);
   function boxMinusHoles(x0, x1, z0, z1, holes) {
     const hs = holes.map(([a, b, c, d]) => [Math.max(x0, a), Math.min(x1, b), Math.max(z0, c), Math.min(z1, d)]).filter(([a, b, c, d]) => b > a && d > c).sort((p, q2) => p[0] - q2[0]);
     const out = [];
