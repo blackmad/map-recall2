@@ -590,6 +590,11 @@ export type RetailFrontInput = {
   /** Lane r25-d (shopSpan.ts spanOnRun): one member of a business over several buildings. `word` the stretch of this
    *  front the board's lettering (or logo) is centred on, null when another member letters it; a join end has no post. */
   span?: { word: [number, number] | null; joinStart?: boolean; joinEnd?: boolean };
+  /** Lane bay-tenants (retailBays/mesh.ts quietFront): a multi-bay business's window bay: no street door of its own. */
+  windowOnly?: boolean;
+  /** Lane bay-tenants: the model bay this piece fills; a store over several bays keeps one room theme and shows a
+   *  different display in each (shopRoom3d props variant), not the same counter and shelves six times (HEMA Kinkerstraat). */
+  bayAt?: number;
   /** Lane r25-h (spanDoors.ts, `?spanDoors=0` off): a span member's own street door, the bay [a0, a1] along the wall
    *  between its posts: the fascia and glass stop for it and the house's door stands set back in it (houseDoorOpening),
    *  its leaf `hex`; over the door's transom the wall (`wallHex`) shows. Absent: the front as before. */
@@ -712,8 +717,9 @@ export function doorHead(base: number, groundM: number): number {
  * was the round-2 default and read as a painted panel). Window rows (red-light) have none. The mesher cuts the wall
  * over the returned span (threeBuildingMesh retailFrontOn), so the recess is open.
  */
-export function retailDoor(input: Pick<RetailFrontInput, 'template' | 'door' | 'seed' | 'spanDoor' | 'sillM'>, s0: number, s1: number): { a0: number; a1: number; depthM: number } | null {
+export function retailDoor(input: Pick<RetailFrontInput, 'template' | 'door' | 'seed' | 'spanDoor' | 'sillM' | 'windowOnly'>, s0: number, s1: number): { a0: number; a1: number; depthM: number } | null {
   const look = TEMPLATE_LOOKS[input.template];
+  if (input.windowOnly) return null;
   // A raised bay's front has no street door: it stands on its sill, the model's own doors serve the shop.
   if (look.content === 'redGlow' || s1 - s0 < 1.2 || input.sillM) return null;
   // Lane r25-h: with a span member's street door the shop door goes in the longer piece beside it (a traced door only
@@ -1031,7 +1037,7 @@ function shopRoom3d(b: Builder, input: RetailFrontInput, c0: number, c1: number,
   const propPull = roomGlassOn() ? ROOM_3D_PROP_PULL : ROOM_PROP_PULL;
   b.put(roomTris(input.template, shell?.r0 ?? c0, shell?.r1 ?? c1, base, head, `${input.seed}:bay${bay}`, D, look, shell?.sides), p => [p[0], p[1], p[2]], hex => glassTone(hex, wallPull));
   // `?barSeating=0` off (barSeating.ts): a bar's back bar stands in its first room; its other windows show tables.
-  const fu = roomFurnishing(arch, v, bay);
+  const fu = roomFurnishing(arch, input.bayAt !== undefined ? (v + input.bayAt) % 4 : v, bay + (input.bayAt ?? 0));
   const mid = (c0 + c1) / 2, hw = (c1 - c0) / 2, props = interiorTris(fu.arch, hw, 0, head - base, { id, name: input.word }, fu.variant);
   // Every prop behind the glass plane (the near-room machines crossed it, note 06bc9b79).
   let front = -Infinity;

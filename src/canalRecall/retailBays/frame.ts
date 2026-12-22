@@ -1,8 +1,8 @@
 // A bay as a wall frame in a chunk's local metres (x east, y north from the origin), and live unit spans clipped to it.
 import type { LngLat, RetailBay } from './types.js';
 
-const M_PER_DEG_LAT = 110_540;
-const mPerDegLng = (lat: number) => 111_320 * Math.cos(lat * Math.PI / 180);
+export const M_PER_DEG_LAT = 110_540;
+export const mPerDegLng = (lat: number) => 111_320 * Math.cos(lat * Math.PI / 180);
 
 /** The mesher's wall edge for a bay: from a (viewer's left) to b, outward normal toward the street. */
 export interface BayEdge { x0: number; y0: number; x1: number; y1: number; len: number; nx: number; ny: number; hole: false }
