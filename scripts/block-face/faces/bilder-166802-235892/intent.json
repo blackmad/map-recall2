@@ -46,7 +46,11 @@
       },
       "retailSlot": {
        "paint": "#1d2f8f",
-       "evidence": "pano 2024-11-29 + OSM node 6841918972"
+       "evidence": "pano 2024-11-29 + OSM node 6841918972",
+       "residentialDoor": {
+        "side": "right",
+        "colour": "#1d3aa0"
+       }
       },
       "dormerStyle": "pointed",
       "windowShare": 0.55,
@@ -250,7 +254,11 @@
       },
       "retailSlot": {
        "paint": "white",
-       "evidence": "pano 2024-11-29 + OSM node 11576134525"
+       "evidence": "pano 2024-11-29 + OSM node 11576134525",
+       "residentialDoor": {
+        "side": "right",
+        "colour": "#e4e3df"
+       }
       },
       "tower": {
        "bays": {
@@ -344,7 +352,11 @@
       },
       "retailSlot": {
        "paint": "#2f3a44",
-       "evidence": "pano 2024-11-29 + OSM node 11576188034"
+       "evidence": "pano 2024-11-29 + OSM node 11576188034",
+       "residentialDoor": {
+        "side": "right",
+        "colour": "#1f2b26"
+       }
       },
       "dormerStyle": "pointed",
       "windowShare": 0.6,

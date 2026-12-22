@@ -3,15 +3,15 @@
  "face": "wou-32-52-r1",
  "chunks": [
   {
-   "seq": 143,
+   "seq": 249,
    "entry": {
     "id": "chunk-face-wou-32-52-r1",
     "category": "street-survey",
     "name": "face-wou-32-52-r1",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-wou-32-52-r1.glb?asset=dd6ac1c99377e49f",
-    "sha256": "dd6ac1c99377e49fa39b6ee7c0f59e824530a8f5a22d95c3c52ad467da15ba37",
-    "bytes": 182992,
-    "triangles": 7387,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-wou-32-52-r1.glb?asset=2dbe9f1cf943f10d",
+    "sha256": "2dbe9f1cf943f10d10212bf8e9c7ac82cd0263e8a3a1b270a709cafe5b0c3642",
+    "bytes": 181372,
+    "triangles": 7309,
     "primitives": 16,
     "instance": {
      "anchor": [
@@ -132,7 +132,7 @@
         0.508
        ]
       },
-      "triangles": 2465,
+      "triangles": 2439,
       "ranges": [
        {
         "primitive": 0,
@@ -147,7 +147,7 @@
        {
         "primitive": 6,
         "firstTriangle": 0,
-        "triangleCount": 102
+        "triangleCount": 76
        },
        {
         "primitive": 7,
@@ -218,7 +218,7 @@
         0.503
        ]
       },
-      "triangles": 2455,
+      "triangles": 2429,
       "ranges": [
        {
         "primitive": 0,
@@ -233,7 +233,7 @@
        {
         "primitive": 5,
         "firstTriangle": 0,
-        "triangleCount": 92
+        "triangleCount": 66
        },
        {
         "primitive": 7,
@@ -304,7 +304,7 @@
         0.513
        ]
       },
-      "triangles": 2467,
+      "triangles": 2441,
       "ranges": [
        {
         "primitive": 0,
@@ -319,7 +319,7 @@
        {
         "primitive": 2,
         "firstTriangle": 0,
-        "triangleCount": 95
+        "triangleCount": 69
        },
        {
         "primitive": 7,
@@ -365,10 +365,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "dd6ac1c99377e49f",
+     "sourceHash": "2dbe9f1cf943f10d",
      "buildVersion": 4,
-     "bytes": 40712,
-     "triangles": 1463
+     "bytes": 40656,
+     "triangles": 1464
     }
    }
   }

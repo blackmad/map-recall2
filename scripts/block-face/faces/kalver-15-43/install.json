@@ -3,15 +3,15 @@
  "face": "kalver-15-43",
  "chunks": [
   {
-   "seq": 232,
+   "seq": 219,
    "entry": {
     "id": "chunk-face-kalver-15-43",
     "category": "street-survey",
     "name": "face-kalver-15-43",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kalver-15-43.glb?asset=cb5a84861980613c",
-    "sha256": "cb5a84861980613c99dbdfb39e8c125e02ac967060d5a823aeae86a5de52ae11",
-    "bytes": 161408,
-    "triangles": 5056,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kalver-15-43.glb?asset=0f0f83cb2e5bee85",
+    "sha256": "0f0f83cb2e5bee85294cd5e53464b6436d52b0a15f52e34205c4160a086c8864",
+    "bytes": 161340,
+    "triangles": 5055,
     "primitives": 29,
     "instance": {
      "anchor": [
@@ -248,7 +248,7 @@
         0.354
        ]
       },
-      "triangles": 1576,
+      "triangles": 1575,
       "ranges": [
        {
         "primitive": 0,
@@ -263,7 +263,7 @@
        {
         "primitive": 7,
         "firstTriangle": 0,
-        "triangleCount": 112
+        "triangleCount": 111
        },
        {
         "primitive": 11,
@@ -441,10 +441,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "cb5a84861980613c",
+     "sourceHash": "0f0f83cb2e5bee85",
      "buildVersion": 4,
-     "bytes": 46312,
-     "triangles": 1478
+     "bytes": 46536,
+     "triangles": 1499
     }
    }
   }

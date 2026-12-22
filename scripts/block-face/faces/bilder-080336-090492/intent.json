@@ -47,7 +47,10 @@
       },
       "retailSlot": {
        "paint": "dark-brown",
-       "evidence": "pano 2024-11-29 + OSM node 11395751151"
+       "evidence": "pano 2024-11-29 + OSM node 11395751151",
+       "residentialDoor": {
+        "side": "right"
+       }
       },
       "bayWidths": [
        0.7,

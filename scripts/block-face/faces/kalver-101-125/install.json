@@ -3,15 +3,15 @@
  "face": "kalver-101-125",
  "chunks": [
   {
-   "seq": 236,
+   "seq": 218,
    "entry": {
     "id": "chunk-face-kalver-101-125",
     "category": "street-survey",
     "name": "face-kalver-101-125",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kalver-101-125.glb?asset=6015bcb918267a72",
-    "sha256": "6015bcb918267a722c09aabe73fa34af97e5e448cd63e69c39ac74e3b6d1ba50",
-    "bytes": 253368,
-    "triangles": 8441,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kalver-101-125.glb?asset=fa2609bedaad5479",
+    "sha256": "fa2609bedaad5479aa8d10337f58db045ce663a0eb2afa8bdce57cd546e22e0b",
+    "bytes": 253240,
+    "triangles": 8447,
     "primitives": 41,
     "instance": {
      "anchor": [
@@ -439,7 +439,7 @@
         0.38
        ]
       },
-      "triangles": 2234,
+      "triangles": 2236,
       "ranges": [
        {
         "primitive": 0,
@@ -454,7 +454,7 @@
        {
         "primitive": 10,
         "firstTriangle": 0,
-        "triangleCount": 323
+        "triangleCount": 325
        },
        {
         "primitive": 14,
@@ -576,7 +576,7 @@
         0.969
        ]
       },
-      "triangles": 1402,
+      "triangles": 1406,
       "ranges": [
        {
         "primitive": 0,
@@ -591,7 +591,7 @@
        {
         "primitive": 9,
         "firstTriangle": 0,
-        "triangleCount": 216
+        "triangleCount": 220
        },
        {
         "primitive": 13,
@@ -632,10 +632,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "6015bcb918267a72",
+     "sourceHash": "fa2609bedaad5479",
      "buildVersion": 4,
-     "bytes": 37380,
-     "triangles": 1073
+     "bytes": 38024,
+     "triangles": 1089
     }
    }
   }

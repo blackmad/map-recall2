@@ -143,7 +143,11 @@
       "atticShape": "rectangular",
       "partyClip": true,
       "retailSlot": {
-       "paint": "#202220"
+       "paint": "#202220",
+       "residentialDoor": {
+        "side": "right",
+        "colour": "#1e1f21"
+       }
       },
       "windowShare": 0.56,
       "windowHeights": [

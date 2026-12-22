@@ -3,14 +3,14 @@
  "face": "nieuwendijk-161-179",
  "chunks": [
   {
-   "seq": 245,
+   "seq": 233,
    "entry": {
     "id": "chunk-face-nieuwendijk-161-179",
     "category": "street-survey",
     "name": "face-nieuwendijk-161-179",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-nieuwendijk-161-179.glb?asset=d7f7d490a9f4661c",
-    "sha256": "d7f7d490a9f4661ccab1635837ccfd19e6757f44c8a4c225a116f08c38c6f2c5",
-    "bytes": 189840,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-nieuwendijk-161-179.glb?asset=1763e3d2ea63eb09",
+    "sha256": "1763e3d2ea63eb09d0d09f9ce2215af6d30dd0f7ddd8d9fc37c28802ca78ad58",
+    "bytes": 189648,
     "triangles": 6510,
     "primitives": 27,
     "instance": {
@@ -529,10 +529,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "d7f7d490a9f4661c",
+     "sourceHash": "1763e3d2ea63eb09",
      "buildVersion": 4,
-     "bytes": 45288,
-     "triangles": 1491
+     "bytes": 45196,
+     "triangles": 1493
     }
    }
   }

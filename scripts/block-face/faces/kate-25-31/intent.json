@@ -233,7 +233,11 @@
       "roofFront": "mansard",
       "partyClip": true,
       "retailSlot": {
-       "paint": "#d8d4c8"
+       "paint": "#d8d4c8",
+       "residentialDoor": {
+        "side": "right",
+        "colour": "#17181a"
+       }
       },
       "windowShare": 0.55,
       "axisWindows": {

@@ -274,7 +274,11 @@
       "dormerStyle": "pediment",
       "partyClip": true,
       "retailSlot": {
-       "paint": "#181c1a"
+       "paint": "#181c1a",
+       "residentialDoor": {
+        "side": "left",
+        "colour": "#24382c"
+       }
       },
       "windowShare": 0.7,
       "windowHeights": [
@@ -343,7 +347,11 @@
       "windowSurround": "sill",
       "partyClip": true,
       "retailSlot": {
-       "paint": "#404238"
+       "paint": "#404238",
+       "residentialDoor": {
+        "side": "left",
+        "colour": "#3c3d3e"
+       }
       },
       "windowShare": 0.6,
       "windowHeights": [
@@ -412,7 +420,11 @@
       "windowSurround": "sill",
       "partyClip": true,
       "retailSlot": {
-       "paint": "#dcd8cc"
+       "paint": "#dcd8cc",
+       "residentialDoor": {
+        "side": "left",
+        "colour": "#1c1c1e"
+       }
       },
       "windowShare": 0.62,
       "windowHeights": [
@@ -477,7 +489,11 @@
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
-       "paint": "#dcd6c8"
+       "paint": "#dcd6c8",
+       "residentialDoor": {
+        "side": "left",
+        "colour": "#1f2023"
+       }
       },
       "windowShare": 0.6,
       "windowHeights": [
@@ -552,7 +568,11 @@
       "dormerStyle": "arched",
       "partyClip": true,
       "retailSlot": {
-       "paint": "#2b291e"
+       "paint": "#2b291e",
+       "residentialDoor": {
+        "side": "right",
+        "colour": "#1d1f21"
+       }
       },
       "windowShare": 0.6,
       "windowHeights": [
@@ -693,7 +713,11 @@
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
-       "paint": "#2e485a"
+       "paint": "#2e485a",
+       "residentialDoor": {
+        "side": "right",
+        "colour": "#1a1c1d"
+       }
       },
       "windowShare": 0.52,
       "windowHeights": [
@@ -829,7 +853,11 @@
       "dormerStyle": "pediment",
       "partyClip": true,
       "retailSlot": {
-       "paint": "#dcd6c4"
+       "paint": "#dcd6c4",
+       "residentialDoor": {
+        "side": "right",
+        "colour": "#1b1e20"
+       }
       },
       "windowShare": 0.7,
       "windowHeights": [

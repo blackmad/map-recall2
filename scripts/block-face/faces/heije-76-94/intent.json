@@ -393,7 +393,10 @@
       "roofFront": "mansard",
       "partyClip": true,
       "retailSlot": {
-       "paint": "#7fb88c"
+       "paint": "#7fb88c",
+       "residentialDoor": {
+        "side": "left"
+       }
       },
       "windowShare": 0.54,
       "windowHeights": [

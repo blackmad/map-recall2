@@ -3,15 +3,15 @@
  "face": "helst-39-49-r1",
  "chunks": [
   {
-   "seq": 167,
+   "seq": 212,
    "entry": {
     "id": "chunk-face-helst-39-49-r1",
     "category": "street-survey",
     "name": "face-helst-39-49-r1",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-helst-39-49-r1.glb?asset=757af88253a209eb",
-    "sha256": "757af88253a209eb8fa1815dc8b427236d6e458873950d292008b3b5c7b2919c",
-    "bytes": 166264,
-    "triangles": 6659,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-helst-39-49-r1.glb?asset=99ec69eb7d6372fc",
+    "sha256": "99ec69eb7d6372fcf9d4067c978e4b1686413cfc4124049100259a7f0219a7c4",
+    "bytes": 164732,
+    "triangles": 6587,
     "primitives": 18,
     "instance": {
      "anchor": [
@@ -152,7 +152,7 @@
         0.507
        ]
       },
-      "triangles": 2125,
+      "triangles": 2101,
       "ranges": [
        {
         "primitive": 0,
@@ -167,7 +167,7 @@
        {
         "primitive": 4,
         "firstTriangle": 0,
-        "triangleCount": 99
+        "triangleCount": 75
        },
        {
         "primitive": 7,
@@ -238,7 +238,7 @@
         0.507
        ]
       },
-      "triangles": 2094,
+      "triangles": 2070,
       "ranges": [
        {
         "primitive": 0,
@@ -253,7 +253,7 @@
        {
         "primitive": 6,
         "firstTriangle": 0,
-        "triangleCount": 125
+        "triangleCount": 101
        },
        {
         "primitive": 7,
@@ -324,7 +324,7 @@
         0.508
        ]
       },
-      "triangles": 2440,
+      "triangles": 2416,
       "ranges": [
        {
         "primitive": 0,
@@ -339,7 +339,7 @@
        {
         "primitive": 5,
         "firstTriangle": 0,
-        "triangleCount": 250
+        "triangleCount": 226
        },
        {
         "primitive": 7,
@@ -400,10 +400,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "757af88253a209eb",
+     "sourceHash": "99ec69eb7d6372fc",
      "buildVersion": 4,
-     "bytes": 41616,
-     "triangles": 1493
+     "bytes": 41572,
+     "triangles": 1500
     }
    }
   }

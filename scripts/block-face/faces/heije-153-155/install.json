@@ -3,14 +3,14 @@
  "face": "heije-153-155",
  "chunks": [
   {
-   "seq": 239,
+   "seq": 206,
    "entry": {
     "id": "chunk-face-heije-153-155",
     "category": "street-survey",
     "name": "face-heije-153-155",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-heije-153-155.glb?asset=1e017d200a8f603c",
-    "sha256": "1e017d200a8f603cfaa3ba1fe5d3a7fe9f3707ac1358b4a2470bd48ac4e13be3",
-    "bytes": 107868,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-heije-153-155.glb?asset=8329db68907cc89f",
+    "sha256": "8329db68907cc89f69f59e4cb162d47d2d43a75158d6ab9c4c72bae0e1b126ee",
+    "bytes": 107872,
     "triangles": 4050,
     "primitives": 14,
     "instance": {
@@ -262,9 +262,9 @@
      }
     ],
     "lod2": {
-     "sourceHash": "1e017d200a8f603c",
+     "sourceHash": "8329db68907cc89f",
      "buildVersion": 4,
-     "bytes": 36056,
+     "bytes": 36096,
      "triangles": 1498
     }
    }

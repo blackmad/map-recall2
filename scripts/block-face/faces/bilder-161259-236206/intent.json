@@ -148,11 +148,10 @@
       "bands": "storey",
       "retailSlot": {
        "paint": "dark-blue",
-       "bays": [
-        1,
-        2
-       ],
-       "evidence": "pano 2024-11-29"
+       "evidence": "pano 2024-11-29",
+       "residentialDoor": {
+        "side": "left"
+       }
       },
       "windowShare": 0.6,
       "axisWindows": {
@@ -248,11 +247,10 @@
       "bands": "storey",
       "retailSlot": {
        "paint": "#8a3a22",
-       "bays": [
-        1,
-        2
-       ],
-       "evidence": "pano 2024-11-29 + OSM node 11395810277"
+       "evidence": "pano 2024-11-29 + OSM node 11395810277",
+       "residentialDoor": {
+        "side": "left"
+       }
       },
       "windowShare": 0.56,
       "axisWindows": {
@@ -349,11 +347,10 @@
       "bands": "storey",
       "retailSlot": {
        "paint": "dark-blue",
-       "bays": [
-        1,
-        2
-       ],
-       "evidence": "pano 2024-11-29"
+       "evidence": "pano 2024-11-29",
+       "residentialDoor": {
+        "side": "left"
+       }
       },
       "windowShare": 0.58,
       "axisWindows": {
@@ -450,7 +447,11 @@
       "bands": "storey",
       "retailSlot": {
        "paint": "black",
-       "evidence": "pano 2024-11-29 + OSM node 11395807174"
+       "evidence": "pano 2024-11-29 + OSM node 11395807174",
+       "residentialDoor": {
+        "side": "left",
+        "colour": "#1d2730"
+       }
       }
      }
     ],

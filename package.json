@@ -291,6 +291,7 @@
     "perf:free-ride-hitches": "node scripts/perf/free-ride-hitches.mjs",
     "perf:gate": "tsx scripts/perf/frame-budget-gate.ts artifacts/frame-counts --profile desktop",
     "perf:bench": "tsx scripts/perf/bench.mjs",
+    "check:bay-fit": "node --import tsx scripts/retail-bays/fit.ts",
     "check:pano-picker": "node --import tsx scripts/panoramas/check-picker.ts && node --import tsx --test scripts/panoramas/pick.test.ts scripts/panoramas/check-picker.test.ts",
     "check:canal:rest": "tsx scripts/check-canal.ts --part=rest",
     "shopfronts:gallery": "tsx scripts/retail-ground/shopfront-gallery.ts --thumbs=$HOME/Code/map-recall2-screenshots/ui/shopfronts",

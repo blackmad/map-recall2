@@ -53,7 +53,11 @@
       },
       "partyClip": true,
       "retailSlot": {
-       "paint": "#243b2c"
+       "paint": "#243b2c",
+       "residentialDoor": {
+        "side": "right",
+        "colour": "#1f7a63"
+       }
       },
       "windowShare": 0.6,
       "windowHeights": [
@@ -214,7 +218,7 @@
       "hoist": false,
       "gable": "cornice",
       "cornice": "bracketed",
-      "doorBay": 0,
+      "doorBay": 2,
       "windows": "casement-transom",
       "bays": 3,
       "storeys": 4,
@@ -245,7 +249,11 @@
       },
       "partyClip": true,
       "retailSlot": {
-       "paint": "#2e2c28"
+       "paint": "#2e2c28",
+       "residentialDoor": {
+        "side": "right",
+        "colour": "#1e2224"
+       }
       },
       "windowShare": 0.62,
       "axisWindows": {

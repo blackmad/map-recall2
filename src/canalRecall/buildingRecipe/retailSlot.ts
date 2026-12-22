@@ -30,6 +30,12 @@ export const RETAIL_VOID = {
   lintelDepthM: 0.06,
   /** Brick piers beside each void (the shopfront's pier width), standing this far proud of the wall. */
   pierM: 0.3,
+  /** Wall kept at the ends of the front itself: photographed shops run from party wall to party wall. */
+  endPierM: 0.12,
+  /** A void's sides stay this far inside the footprint all the way back: a party wall that runs askew met the lining (z-fight). */
+  partyClearM: 0.06,
+  /** A strip of wall narrower than this beside a void gets no pier. */
+  minPierM: 0.06,
   pierDepthM: 0.08,
   /** Nominal trim of the void opening (no frame is drawn; the library's bounds checks read it). */
   trimM: 0.04,
@@ -41,6 +47,24 @@ export const RETAIL_VOID = {
   /** A head whose rise would come out under this (m) for want of room is left off: the bay stays square. */
   fanMinRiseM: 0.15,
 } as const;
+
+/**
+ * The pier each side of a void: `pierM`, or as much as the wall there holds. It used to be 0.3 m wherever the void stood,
+ * so beside a stair door (0.1-0.18 m of wall) the pier, 8 cm proud, covered the door's frame and part of its leaf
+ * (Ceintuurbaan 117 and 137, David 2026-12-22).
+ */
+export function retailPiers(v: PierOpening, openings: readonly PierOpening[], frontM: number): {leftM: number; rightM: number} {
+  let leftM = v.leftM, rightM = frontM - v.leftM - v.widthM;
+  for (const o of openings) {
+    if (o === v || o.bottomM >= v.bottomM + v.heightM || o.bottomM + o.heightM <= v.bottomM) continue;
+    const trim = o.void ? 0 : o.trimWidthM ?? 0;
+    if (o.leftM + o.widthM / 2 < v.leftM + v.widthM / 2) leftM = Math.min(leftM, v.leftM - o.leftM - o.widthM - trim);
+    else rightM = Math.min(rightM, o.leftM - trim - v.leftM - v.widthM);
+  }
+  const fit = (room: number) => { const w = Math.floor(Math.min(RETAIL_VOID.pierM, room) * 1000 + 1e-6) / 1000; return w >= RETAIL_VOID.minPierM ? w : 0; };
+  return {leftM: fit(leftM), rightM: fit(rightM)};
+}
+interface PierOpening {leftM: number; widthM: number; bottomM: number; heightM: number; trimWidthM?: number; void?: boolean}
 
 /** One open retail bay of a front: facade x (`leftM`, `widthM`), heights over the facade's ground, as the fit lays it. */
 export interface RetailVoid {id: string; leftM: number; widthM: number; bottomM: number; heightM: number; depthM: number; storeys: 1 | 2; canopySoffitM?: number; signs?: SignSlots}

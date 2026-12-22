@@ -3,15 +3,15 @@
  "face": "bilder-153622-156732",
  "chunks": [
   {
-   "seq": 224,
+   "seq": 166,
    "entry": {
     "id": "chunk-face-bilder-153622-156732",
     "category": "street-survey",
     "name": "face-bilder-153622-156732",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bilder-153622-156732.glb?asset=9b25f64790bc2b21",
-    "sha256": "9b25f64790bc2b21e024e2a995481e447a09a13c76003cedea25a4efcff2d608",
-    "bytes": 145424,
-    "triangles": 4933,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bilder-153622-156732.glb?asset=f5fd66fa5bb9da52",
+    "sha256": "f5fd66fa5bb9da52f57ff9c320f8de10085e4b869658fbc09671d7c5d2ec4184",
+    "bytes": 145244,
+    "triangles": 4931,
     "primitives": 23,
     "instance": {
      "anchor": [
@@ -158,7 +158,7 @@
         0.301
        ]
       },
-      "triangles": 1840,
+      "triangles": 1836,
       "ranges": [
        {
         "primitive": 0,
@@ -173,7 +173,7 @@
        {
         "primitive": 8,
         "firstTriangle": 0,
-        "triangleCount": 148
+        "triangleCount": 144
        },
        {
         "primitive": 10,
@@ -229,7 +229,7 @@
         0.301
        ]
       },
-      "triangles": 1095,
+      "triangles": 1097,
       "ranges": [
        {
         "primitive": 0,
@@ -244,7 +244,7 @@
        {
         "primitive": 6,
         "firstTriangle": 0,
-        "triangleCount": 79
+        "triangleCount": 81
        },
        {
         "primitive": 10,
@@ -437,10 +437,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "9b25f64790bc2b21",
+     "sourceHash": "f5fd66fa5bb9da52",
      "buildVersion": 4,
-     "bytes": 42736,
-     "triangles": 1496
+     "bytes": 42596,
+     "triangles": 1497
     }
    }
   }

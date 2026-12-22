@@ -33,7 +33,7 @@
       "hoist": false,
       "gable": "cornice",
       "cornice": "bracketed",
-      "doorBay": 0,
+      "doorBay": null,
       "windows": "sash-1-over-1",
       "bays": 5,
       "gridAt": {
@@ -126,7 +126,7 @@
       "hoist": false,
       "gable": "cornice",
       "cornice": "simple",
-      "doorBay": 0,
+      "doorBay": null,
       "windows": "t-window",
       "bays": 3,
       "storeys": 4,

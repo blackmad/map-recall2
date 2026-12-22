@@ -3,15 +3,15 @@
  "face": "kate-8-16",
  "chunks": [
   {
-   "seq": 195,
+   "seq": 222,
    "entry": {
     "id": "chunk-face-kate-8-16",
     "category": "street-survey",
     "name": "face-kate-8-16",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kate-8-16.glb?asset=61948f1846dde3fb",
-    "sha256": "61948f1846dde3fbb6cc2596e4733d9deeafe121c05070666af4b5607c2f703e",
-    "bytes": 223272,
-    "triangles": 8367,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kate-8-16.glb?asset=871ac46d5102adbb",
+    "sha256": "871ac46d5102adbba575d92d7139fa24b882f9fb804e111eb129da7762a2a4b4",
+    "bytes": 222668,
+    "triangles": 8343,
     "primitives": 28,
     "instance": {
      "anchor": [
@@ -198,7 +198,7 @@
         0.6
        ]
       },
-      "triangles": 2019,
+      "triangles": 1995,
       "ranges": [
        {
         "primitive": 0,
@@ -223,12 +223,12 @@
        {
         "primitive": 10,
         "firstTriangle": 0,
-        "triangleCount": 362
+        "triangleCount": 350
        },
        {
         "primitive": 12,
         "firstTriangle": 0,
-        "triangleCount": 60
+        "triangleCount": 48
        },
        {
         "primitive": 13,
@@ -318,7 +318,7 @@
        },
        {
         "primitive": 12,
-        "firstTriangle": 60,
+        "firstTriangle": 48,
         "triangleCount": 36
        },
        {
@@ -404,7 +404,7 @@
        },
        {
         "primitive": 12,
-        "firstTriangle": 96,
+        "firstTriangle": 84,
         "triangleCount": 252
        },
        {
@@ -527,10 +527,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "61948f1846dde3fb",
+     "sourceHash": "871ac46d5102adbb",
      "buildVersion": 4,
-     "bytes": 41296,
-     "triangles": 1397
+     "bytes": 41036,
+     "triangles": 1386
     }
    }
   }

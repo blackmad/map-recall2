@@ -354,7 +354,10 @@
       },
       "bands": "both",
       "retailSlot": {
-       "paint": "black"
+       "paint": "black",
+       "residentialDoor": {
+        "side": "right"
+       }
       },
       "windowSurround": "stone-lintel",
       "surroundStoreys": [
@@ -590,7 +593,10 @@
       },
       "bands": "lintel",
       "retailSlot": {
-       "paint": "white"
+       "paint": "white",
+       "residentialDoor": {
+        "side": "left"
+       }
       },
       "windowShare": 0.56,
       "axisWindows": {

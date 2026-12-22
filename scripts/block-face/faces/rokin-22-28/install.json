@@ -3,15 +3,15 @@
  "face": "rokin-22-28",
  "chunks": [
   {
-   "seq": 211,
+   "seq": 238,
    "entry": {
     "id": "chunk-face-rokin-22-28",
     "category": "street-survey",
     "name": "face-rokin-22-28",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-rokin-22-28.glb?asset=9240c2e6c2af85df",
-    "sha256": "9240c2e6c2af85dfb51aab004428ff7764ae66d0ce06d9c1e8655a4ed1a5721f",
-    "bytes": 164192,
-    "triangles": 5434,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-rokin-22-28.glb?asset=1ef133cca5ca6b42",
+    "sha256": "1ef133cca5ca6b42d4a26603e6ae86ea6db306dd98c3d1c3f824c4903ddc45a6",
+    "bytes": 164072,
+    "triangles": 5435,
     "primitives": 26,
     "instance": {
      "anchor": [
@@ -329,7 +329,7 @@
         0.497
        ]
       },
-      "triangles": 1583,
+      "triangles": 1586,
       "ranges": [
        {
         "primitive": 0,
@@ -344,7 +344,7 @@
        {
         "primitive": 3,
         "firstTriangle": 0,
-        "triangleCount": 170
+        "triangleCount": 173
        },
        {
         "primitive": 11,
@@ -410,7 +410,7 @@
         0.236
        ]
       },
-      "triangles": 1124,
+      "triangles": 1122,
       "ranges": [
        {
         "primitive": 0,
@@ -425,7 +425,7 @@
        {
         "primitive": 8,
         "firstTriangle": 0,
-        "triangleCount": 192
+        "triangleCount": 190
        },
        {
         "primitive": 10,
@@ -461,7 +461,7 @@
      }
     ],
     "lod2": {
-     "sourceHash": "9240c2e6c2af85df",
+     "sourceHash": "1ef133cca5ca6b42",
      "buildVersion": 4,
      "bytes": 46020,
      "triangles": 1498

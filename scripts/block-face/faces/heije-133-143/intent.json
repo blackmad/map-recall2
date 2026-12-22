@@ -122,7 +122,11 @@
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
-       "paint": "#222420"
+       "paint": "#222420",
+       "residentialDoor": {
+        "side": "right",
+        "colour": "#1d2226"
+       }
       },
       "windowShare": 0.6,
       "axisWindows": {
@@ -201,7 +205,10 @@
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
-       "paint": "#d8d2c6"
+       "paint": "#d8d2c6",
+       "residentialDoor": {
+        "side": "left"
+       }
       },
       "windowShare": 0.6,
       "axisWindows": {

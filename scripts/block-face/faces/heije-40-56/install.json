@@ -3,15 +3,15 @@
  "face": "heije-40-56",
  "chunks": [
   {
-   "seq": 194,
+   "seq": 207,
    "entry": {
     "id": "chunk-face-heije-40-56",
     "category": "street-survey",
     "name": "face-heije-40-56",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-heije-40-56.glb?asset=23c275685c62f477",
-    "sha256": "23c275685c62f47702b82a1776372231dbb0974cbd5f318f5bcd1ba413fd5b5c",
-    "bytes": 356544,
-    "triangles": 14393,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-heije-40-56.glb?asset=50c7c78278bf6f15",
+    "sha256": "50c7c78278bf6f153312bdb3a1b8d3598866790e39d5178c07ce45c9407441ed",
+    "bytes": 355924,
+    "triangles": 14369,
     "primitives": 33,
     "instance": {
      "anchor": [
@@ -382,7 +382,7 @@
         0.282
        ]
       },
-      "triangles": 1214,
+      "triangles": 1190,
       "ranges": [
        {
         "primitive": 0,
@@ -397,7 +397,7 @@
        {
         "primitive": 11,
         "firstTriangle": 101,
-        "triangleCount": 82
+        "triangleCount": 58
        },
        {
         "primitive": 16,
@@ -1070,10 +1070,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "23c275685c62f477",
+     "sourceHash": "50c7c78278bf6f15",
      "buildVersion": 4,
-     "bytes": 46260,
-     "triangles": 1469
+     "bytes": 47196,
+     "triangles": 1493
     }
    }
   }

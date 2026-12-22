@@ -220,10 +220,9 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#3c464e",
-       "bays": [
-        1,
-        2
-       ]
+       "residentialDoor": {
+        "side": "left"
+       }
       },
       "windowShare": 0.7
      }

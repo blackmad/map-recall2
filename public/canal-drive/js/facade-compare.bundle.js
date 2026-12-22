@@ -20170,6 +20170,9 @@ ${HIGHLIGHT_GLSL}`
   var FRONT_SNAP_M = 6;
   var NEAREST_STREET_M = FRONT_SNAP_M + 2;
 
+  // src/canalRecall/retailBays/frame.ts
+  var MODEL_M_PER_DEG = Math.PI * 63710088e-1 / 180;
+
   // src/canalRecall/archUnits.json
   var archUnits_default = {
     "NL.IMBAG.Pand.0363100012165207": { a: [-737.51, 1420.72], b: [-732.86, 1417.59], left: 0.79, right: 0.79, proudM: 0.74 },

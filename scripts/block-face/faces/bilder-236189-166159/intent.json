@@ -354,7 +354,11 @@
       },
       "retailSlot": {
        "paint": "black",
-       "evidence": "pano 2023-01-12 + OSM node 11576168837"
+       "evidence": "pano 2023-01-12 + OSM node 11576168837",
+       "residentialDoor": {
+        "side": "right",
+        "colour": "#a89c84"
+       }
       }
      }
     ],
@@ -439,7 +443,11 @@
       },
       "retailSlot": {
        "paint": "#2f6b45",
-       "evidence": "pano 2023-01-12"
+       "evidence": "pano 2023-01-12",
+       "residentialDoor": {
+        "side": "left",
+        "colour": "#1d3a9a"
+       }
       },
       "dormerStyle": "pointed",
       "windowShare": 0.56,

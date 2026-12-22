@@ -729,7 +729,11 @@
       "dormerBody": "stone",
       "partyClip": true,
       "retailSlot": {
-       "paint": "#dcd8ce"
+       "paint": "#dcd8ce",
+       "residentialDoor": {
+        "side": "left",
+        "colour": "#3a3d42"
+       }
       },
       "windowShare": 0.58,
       "windowHeights": [

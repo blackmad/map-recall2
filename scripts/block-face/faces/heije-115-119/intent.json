@@ -492,7 +492,7 @@
       "hoist": false,
       "gable": "cornice",
       "cornice": "simple",
-      "doorBay": 2,
+      "doorBay": 0,
       "windows": "casement-transom",
       "bays": 3,
       "storeys": 4,
@@ -527,7 +527,11 @@
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
-       "paint": "#2e3628"
+       "paint": "#2e3628",
+       "residentialDoor": {
+        "side": "left",
+        "colour": "#1c1f22"
+       }
       },
       "windowShare": 0.62,
       "axisWindows": {

@@ -3,15 +3,15 @@
  "face": "linnaeus-23-35",
  "chunks": [
   {
-   "seq": 206,
+   "seq": 224,
    "entry": {
     "id": "chunk-face-linnaeus-23-35",
     "category": "street-survey",
     "name": "face-linnaeus-23-35",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-linnaeus-23-35.glb?asset=12b2f1bf81dcbd65",
-    "sha256": "12b2f1bf81dcbd656733cf8921966ea04b17f9128ed1b6630d9950c94a689820",
-    "bytes": 271352,
-    "triangles": 10315,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-linnaeus-23-35.glb?asset=770bcb75e252ddb7",
+    "sha256": "770bcb75e252ddb753d5913994bd072d2cf4be8002a0ee8db1dc9c4e80aaea66",
+    "bytes": 270500,
+    "triangles": 10279,
     "primitives": 30,
     "instance": {
      "anchor": [
@@ -452,7 +452,7 @@
         0.24
        ]
       },
-      "triangles": 1311,
+      "triangles": 1275,
       "ranges": [
        {
         "primitive": 0,
@@ -467,7 +467,7 @@
        {
         "primitive": 8,
         "firstTriangle": 0,
-        "triangleCount": 194
+        "triangleCount": 158
        },
        {
         "primitive": 15,
@@ -584,10 +584,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "12b2f1bf81dcbd65",
+     "sourceHash": "770bcb75e252ddb7",
      "buildVersion": 4,
-     "bytes": 40076,
-     "triangles": 1294
+     "bytes": 39672,
+     "triangles": 1276
     }
    }
   }

@@ -21,9 +21,38 @@
   },
   {
    "pandId": "0363100012178704", "slug": "uface-178704", "address": "Utrechtsestraat 74A-74B",
-   "design": {"fronts": [{"id": "front0", "street": "Utrechtsestraat", "gable": "cornice", "crownCap": "rounded", "crownCapSpan": "wide", "storeys": 3, "bays": [1, 1, 2], "doorBay": 0, "basement": "none", "cornice": "simple", "windows": "plain", "hoist": false,
-      "bayWindows": {"bay": 0, "storeys": [1]},
-      "retailSlot": {"paint": "black"}}],
+   "design": {"fronts": [
+               {
+                "id": "front0",
+                "street": "Utrechtsestraat",
+                "gable": "cornice",
+                "crownCap": "rounded",
+                "crownCapSpan": "wide",
+                "storeys": 3,
+                "bays": [
+                 1,
+                 1,
+                 2
+                ],
+                "doorBay": 0,
+                "basement": "none",
+                "cornice": "simple",
+                "windows": "plain",
+                "hoist": false,
+                "bayWindows": {
+                 "bay": 0,
+                 "storeys": [
+                  1
+                 ]
+                },
+                "retailSlot": {
+                 "paint": "black",
+                 "residentialDoor": {
+                  "side": "left"
+                 }
+                }
+               }
+              ],
     "roof": {"material": "slate", "source": "front", "form": "flat", "evidence": "2025-01-20 strip: rounded parapet with sky directly behind; both neighbours stand storeys higher, no coplanar roof"}, "palette": {"brick": "#8a3e2e", "frame": "cream-painted", "door": "black", "stone": "cream"}},
    "groundFloor": {"use": "shop", "category": "fashion boutique (mannequins in the window)", "bag": ["winkelfunctie", "woonfunctie"], "photoDate": "2025-01-20", "agreement": "photo-only",
     "note": "Black fascia with dark lettering that is not legible at strip resolution; no OSM business on no. 74. Sign not modelled."},
@@ -31,9 +60,39 @@
   },
   {
    "pandId": "0363100012178705", "slug": "uface-178705", "address": "Utrechtsestraat 70-72",
-   "design": {"fronts": [{"id": "front0", "street": "Utrechtsestraat", "gable": "cornice", "storeys": 3, "bays": 4, "dormers": 2, "doorBay": 3, "basement": "none", "cornice": "bracketed", "windows": "arched", "hoist": false,
-      "balconies": {"storeys": [1, 2], "bays": [0, 1, 2, 3]},
-      "retailSlot": {"paint": "grey-painted"}}],
+   "design": {"fronts": [
+               {
+                "id": "front0",
+                "street": "Utrechtsestraat",
+                "gable": "cornice",
+                "storeys": 3,
+                "bays": 4,
+                "dormers": 2,
+                "doorBay": 3,
+                "basement": "none",
+                "cornice": "bracketed",
+                "windows": "arched",
+                "hoist": false,
+                "balconies": {
+                 "storeys": [
+                  1,
+                  2
+                 ],
+                 "bays": [
+                  0,
+                  1,
+                  2,
+                  3
+                 ]
+                },
+                "retailSlot": {
+                 "paint": "grey-painted",
+                 "residentialDoor": {
+                  "side": "right"
+                 }
+                }
+               }
+              ],
     "roof": {"material": "slate"}, "palette": {"brick": "white-painted", "wallMaterial": "stucco", "frame": "black-painted", "door": "black", "stone": "grey-painted"}},
    "groundFloor": {"use": "shop", "name": "Bellarose", "category": "shop=clothes", "osm": {"type": "node", "id": 2737809165, "name": "Bellarose", "tags": "shop=clothes; check_date=2023-04-11"}, "bag": ["winkelfunctie", "woonfunctie"], "photoDate": "2025-06-19", "agreement": "osm-and-photo",
     "note": "Grey stone shopfront, three display panes with script lettering on the glass, narrow house door at the right. 2025-06-19 span (a van blocked it on 2025-01-20)."},
@@ -41,8 +100,29 @@
   },
   {
    "pandId": "0363100012178707", "slug": "uface-178707", "address": "Utrechtsestraat 68",
-   "design": {"fronts": [{"id": "front0", "street": "Utrechtsestraat", "gable": "bell", "crownCap": "rounded", "crownShoulder": "straight", "storeys": 3, "bays": 2, "atticWindows": 1, "doorBay": 1, "basement": "none", "cornice": "none", "windows": "sash", "hoist": true,
-      "retailSlot": {"paint": "black-painted"}}],
+   "design": {"fronts": [
+               {
+                "id": "front0",
+                "street": "Utrechtsestraat",
+                "gable": "bell",
+                "crownCap": "rounded",
+                "crownShoulder": "straight",
+                "storeys": 3,
+                "bays": 2,
+                "atticWindows": 1,
+                "doorBay": 1,
+                "basement": "none",
+                "cornice": "none",
+                "windows": "sash",
+                "hoist": true,
+                "retailSlot": {
+                 "paint": "black-painted",
+                 "residentialDoor": {
+                  "side": "right"
+                 }
+                }
+               }
+              ],
     "roof": {"material": "black-tile"}, "palette": {"brick": "black-painted", "frame": "white", "door": "black", "stone": "white-painted"}},
    "groundFloor": {"use": "shop", "name": "We Are Labels", "category": "shop=clothes", "osm": {"type": "node", "id": 2737809038, "name": "We Are Labels", "tags": "shop=clothes"}, "bag": ["winkelfunctie"], "photoDate": "2025-06-19", "agreement": "osm-and-photo",
     "note": "Black wooden front with a display window left and doors; lettering on the glass not legible, so no sign modelled. Under scaffolding sheeting on 2025-01-20."},
@@ -58,9 +138,35 @@
   },
   {
    "pandId": "0363100012169208", "slug": "uface-169208", "address": "Utrechtsestraat 62",
-   "design": {"fronts": [{"id": "front0", "street": "Utrechtsestraat", "gable": "cornice", "storeys": 4, "bays": [3, 2, 5, 5], "doorBay": 1, "basement": "none", "cornice": "simple", "windows": "sash", "hoist": false, "tallGround": true,
-      "bayWindows": {"bay": 0, "storeys": [1]},
-      "retailSlot": {"paint": "cream-painted"}}],
+   "design": {"fronts": [
+               {
+                "id": "front0",
+                "street": "Utrechtsestraat",
+                "gable": "cornice",
+                "storeys": 4,
+                "bays": [
+                 3,
+                 2,
+                 5,
+                 5
+                ],
+                "doorBay": null,
+                "basement": "none",
+                "cornice": "simple",
+                "windows": "sash",
+                "hoist": false,
+                "tallGround": true,
+                "bayWindows": {
+                 "bay": 0,
+                 "storeys": [
+                  1
+                 ]
+                },
+                "retailSlot": {
+                 "paint": "cream-painted"
+                }
+               }
+              ],
     "roof": {"material": "bitumen"}, "palette": {"brick": "cream-painted", "wallMaterial": "stucco", "frame": "white", "door": "white", "stone": "cream-painted"}},
    "groundFloor": {"use": "shop", "name": "Mobilia", "category": "shop=furniture", "osm": {"type": "node", "id": 2737808871, "name": "Mobilia", "tags": "shop=furniture"}, "bag": ["winkelfunctie"], "photoDate": "2025-01-20", "agreement": "osm-and-photo",
     "note": "Two-storey cream shopfront: ground display windows with a central door and 'MOBILIA' on the glass; first floor one curved glazed bay (left) and one huge window (right)."},
@@ -86,8 +192,26 @@
   },
   {
    "pandId": "0363100012178876", "slug": "uface-178876", "address": "Utrechtsestraat 52",
-   "design": {"fronts": [{"id": "front0", "street": "Utrechtsestraat", "gable": "cornice", "storeys": 4, "bays": 3, "doorBay": 2, "basement": "none", "cornice": "heavy", "windows": "sash", "hoist": false,
-      "retailSlot": {"paint": "dark-red"}}],
+   "design": {"fronts": [
+               {
+                "id": "front0",
+                "street": "Utrechtsestraat",
+                "gable": "cornice",
+                "storeys": 4,
+                "bays": 3,
+                "doorBay": 2,
+                "basement": "none",
+                "cornice": "heavy",
+                "windows": "sash",
+                "hoist": false,
+                "retailSlot": {
+                 "paint": "dark-red",
+                 "residentialDoor": {
+                  "side": "right"
+                 }
+                }
+               }
+              ],
     "roof": {"material": "black-tile"}, "palette": {"brick": "#6a4636", "frame": "white", "door": "dark-red", "stone": "cream"}},
    "groundFloor": {"use": "cafe", "name": "Concerto Koffie", "category": "amenity=cafe", "osm": {"type": "node", "id": 10766312969, "name": "Concerto Koffie", "tags": "amenity=cafe (node mapped on the neighbouring pand 178875)"}, "bag": ["woonfunctie", "winkelfunctie"], "photoDate": "2025-01-20", "agreement": "conflict",
     "note": "The photo shows 'KOFFIE' lettering on this pand's red shop window; the OSM cafe node sits on the neighbouring Concerto pand. Modelled from the photo."},
@@ -95,9 +219,37 @@
   },
   {
    "pandId": "0363100012178874", "slug": "uface-178874", "address": "Utrechtsestraat 50",
-   "design": {"fronts": [{"id": "front0", "street": "Utrechtsestraat", "gable": "cornice", "storeys": 4, "bays": 3, "doorBay": 2, "basement": "none", "cornice": "bracketed", "windows": "sash", "hoist": false, "bands": "storey", "windowSurround": "full-frame",
-      "balconies": {"storeys": [2, 3], "bays": [1]},
-      "retailSlot": {"paint": "#3c4246"}}],
+   "design": {"fronts": [
+               {
+                "id": "front0",
+                "street": "Utrechtsestraat",
+                "gable": "cornice",
+                "storeys": 4,
+                "bays": 3,
+                "doorBay": 2,
+                "basement": "none",
+                "cornice": "bracketed",
+                "windows": "sash",
+                "hoist": false,
+                "bands": "storey",
+                "windowSurround": "full-frame",
+                "balconies": {
+                 "storeys": [
+                  2,
+                  3
+                 ],
+                 "bays": [
+                  1
+                 ]
+                },
+                "retailSlot": {
+                 "paint": "#3c4246",
+                 "residentialDoor": {
+                  "side": "right"
+                 }
+                }
+               }
+              ],
     "roof": {"material": "slate"}, "palette": {"brick": "#5a3a30", "frame": "white", "door": "black", "stone": "cream-painted"}},
    "groundFloor": {"use": "shop", "name": "We Are Labels Outlet", "category": "shop=clothes", "osm": {"type": "node", "id": 10162428242, "name": "Neleman", "tags": "shop=wine"}, "bag": ["winkelfunctie"], "photoDate": "2025-01-20", "agreement": "conflict",
     "note": "Grey shopfront, fascia reads 'WE ARE LABELS OUTLET' on the Gemeente Amsterdam panorama b_20250120_0926_Track30_Sphere_00286/00287 (2025-01-20), read square-on by lane retail-fit-20261120 (round 5); the earlier strip read 'WIJNHANDEL …' was the stale OSM node (Neleman, shop=wine), which still disagrees."},
@@ -106,9 +258,34 @@
   {
    "pandId": "0363100012178865",
    "returns": {"upper": [{"street": "Keizersgracht", "read": "windows", "perStorey": 3, "evidence": {"source": "panorama", "pano": "recording_2025-06-16_06-42-40_00871", "capturedAt": "2025-06-16", "readBy": "Claude (lane return-ground round 53)", "read": "three windows per storey"}}], "ground": [{"street": "Keizersgracht", "finish": "brick", "openings": "p", "evidence": {"source": "panorama", "pano": "recording_2025-07-14_06-43-08_01364", "capturedAt": "2025-07-14", "readBy": "Claude (windowless walls 2026-12-22)", "read": "two shop windows (drawn from wall-windows.json)"}}]}, "slug": "uface-178865", "address": "Utrechtsestraat 48",
-   "design": {"fronts": [{"id": "front0", "street": "Utrechtsestraat", "gable": "flat", "storeys": 4, "bays": 2, "dormers": 1, "doorBay": 0, "basement": "none", "cornice": "simple", "windows": "cross", "hoist": false,
-      "bayWindows": {"bay": 0, "storeys": [1, 2]},
-      "retailSlot": {"paint": "white"}}],
+   "design": {"fronts": [
+               {
+                "id": "front0",
+                "street": "Utrechtsestraat",
+                "gable": "flat",
+                "storeys": 4,
+                "bays": 2,
+                "dormers": 1,
+                "doorBay": 0,
+                "basement": "none",
+                "cornice": "simple",
+                "windows": "cross",
+                "hoist": false,
+                "bayWindows": {
+                 "bay": 0,
+                 "storeys": [
+                  1,
+                  2
+                 ]
+                },
+                "retailSlot": {
+                 "paint": "white",
+                 "residentialDoor": {
+                  "side": "left"
+                 }
+                }
+               }
+              ],
     "roof": {"material": "red-tile"}, "palette": {"brick": "#5e3a2c", "frame": "white", "door": "white", "stone": "cream"}},
    "groundFloor": {"use": "services", "name": "TUI", "category": "shop=travel_agency", "osm": {"type": "node", "id": 2737808042, "name": "TUI", "tags": "shop=travel_agency; check_date=2023-04-11"}, "bag": ["winkelfunctie"], "photoDate": "2025-01-20", "agreement": "osm-and-photo",
     "note": "1928 Amsterdam School corner: red TUI logo on the wall above the display window, door left in a stone surround."},

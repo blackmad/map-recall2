@@ -183,11 +183,11 @@
     "ground": {
      "retailSlot": {
       "paint": "cream",
+      "evidence": "strip.jpg 2021-03-24: red fascia 'BURRITO' over the shop glass, cream surround, house door left (14-H winkelfunctie)",
       "residentialDoor": {
-       "side": "left",
-       "colour": "brown"
-      },
-      "evidence": "strip.jpg 2021-03-24: red fascia 'BURRITO' over the shop glass, cream surround, house door left (14-H winkelfunctie)"
+       "side": "right",
+       "colour": "#22262b"
+      }
      }
     }
    },

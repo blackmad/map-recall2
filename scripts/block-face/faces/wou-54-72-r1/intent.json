@@ -71,11 +71,11 @@
     "ground": {
      "retailSlot": {
       "paint": "#2c2d31",
+      "evidence": "auto-place: osm-only (shop=clothes); fascia colour measured on the strip 2023-01-03 span 474-702",
       "residentialDoor": {
-       "side": "left",
-       "colour": "#2a2a2a"
-      },
-      "evidence": "auto-place: osm-only (shop=clothes); fascia colour measured on the strip 2023-01-03 span 474-702"
+       "side": "right",
+       "colour": "#d8dad8"
+      }
      }
     },
     "measuredPalette": {

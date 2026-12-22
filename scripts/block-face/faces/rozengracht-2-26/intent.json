@@ -359,7 +359,11 @@
       "dormerWindow": {"light": 0.9, "apron": 0.2, "tall": 1.0},
       "partyClip": true,
       "retailSlot": {
-       "paint": "#202220"
+       "paint": "#202220",
+       "residentialDoor": {
+        "side": "left",
+        "colour": "#b9c2b8"
+       }
       }
      }
     ],

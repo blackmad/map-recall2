@@ -31,7 +31,7 @@ import {BELT_FRONT, basementDoorOpening, doorSurroundSlabs, earedFrame, earedSto
 import type {CanalhouseOrnament} from '../canalhouseRecipes.ts';
 import {rosetteOrnaments, rosettesInPlaceOfWindows} from './rosettes.ts';
 import {planStoop, stoopBlocks, type StoopPlan} from './stoop.ts';
-import {RETAIL_VOID, retailFanlight, retailSlotShop, retailVoidFit, type RetailVoid} from './retailSlot.ts';
+import {RETAIL_VOID, retailFanlight, retailPiers, retailSlotShop, retailVoidFit, type RetailVoid} from './retailSlot.ts';
 import {LEDGE, LUIFEL, ledgeSignSlots, luifelSignSlots, type LuifelIntent} from './luifel.ts';
 
 /** Projection of a stone-faced tower's facing (`towers[].finish: 'stone'`): two of the kit's 4.5 cm relief steps (window sheets
@@ -652,7 +652,9 @@ function layoutFront(f: FrontIntent, width: number, heightTop: number, era: {pre
   let shopGlass: [number, number] | null = null, shopZone: [number, number] | null = null, entrance: Layout['entrance'] = null, riserTopM = 0;
   if (sf) {
     const h = heights[0], pier = SHOP.pierM + 0.02, shopH = h + (twoStorey ? heights[1] : 0);
-    let left = pier, right = width - pier;
+    // An open bay runs to the ends of its front, as the street's puien do; a shop on stated `bays` keeps full piers.
+    const end = f.retailSlot !== undefined ? RETAIL_VOID.endPierM + 0.02 : pier;
+    let left = end, right = width - end;
     if (shopEdge) { left = shopEdge[0] + pier; right = shopEdge[1] - pier; }
     if (rd) {
       // A separate street door to the dwellings at one end; the shop takes the rest.
@@ -1013,7 +1015,7 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
         const left = o.leftM + tl, w = o.widthM - tl - tr;
         const x0 = flipXOf(mirrored, width, place(k, left, w), w), steps = Math.max(2, Math.ceil(w / 0.1));
         for (let i = 0; i <= steps; i++) {
-          const x = x0 - 0.02 + (w + 0.04) * i / steps;
+          const x = x0 - RETAIL_VOID.partyClearM + (w + 2 * RETAIL_VOID.partyClearM) * i / steps;
           for (let dd = from; ; dd = Math.min(dd + 0.1, d + 0.1 - maxOut)) { if (!inside([a[0] + ux * x - nx * dd, a[1] + uz * x - nz * dd])) return false; if (dd >= d + 0.1 - maxOut) break; }
         }
         return true;
@@ -1449,14 +1451,15 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
       // fascia, sign and riser are the live layer's. A rigid canopy (below) stands on the void head instead of a lintel.
       const at = (x: number, w: number) => round(flipX(place(0, x, w), w)), rigid = front.shopfront?.awning?.style === 'rigid';
       const voids = layout.openings.filter(o => o.void);
-      const blocks = voids.flatMap(o => RETAIL_VOID.pierM > 0 ? [
-        {id: `shop-pier-left-${o.id}`, leftM: at(o.leftM - RETAIL_VOID.pierM, RETAIL_VOID.pierM), bottomM: round(plinth), widthM: RETAIL_VOID.pierM, heightM: round(o.bottomM + o.heightM - plinth), depthM: RETAIL_VOID.pierDepthM, surface: 'wall' as const},
-        {id: `shop-pier-right-${o.id}`, leftM: at(o.leftM + o.widthM, RETAIL_VOID.pierM), bottomM: round(plinth), widthM: RETAIL_VOID.pierM, heightM: round(o.bottomM + o.heightM - plinth), depthM: RETAIL_VOID.pierDepthM, surface: 'wall' as const}] : []);
+      const piers = new Map(voids.map(o => [o, retailPiers(o, layout.openings, mw)]));
+      const blocks = voids.flatMap(o => { const p = piers.get(o)!, heightM = round(o.bottomM + o.heightM - plinth); return [
+        ...(p.leftM ? [{id: `shop-pier-left-${o.id}`, leftM: at(o.leftM - p.leftM, p.leftM), bottomM: round(plinth), widthM: p.leftM, heightM, depthM: RETAIL_VOID.pierDepthM, surface: 'wall' as const}] : []),
+        ...(p.rightM ? [{id: `shop-pier-right-${o.id}`, leftM: at(o.leftM + o.widthM, p.rightM), bottomM: round(plinth), widthM: p.rightM, heightM, depthM: RETAIL_VOID.pierDepthM, surface: 'wall' as const}] : [])]; });
       elevation.blocks = seen([...(elevation.blocks?.value ?? []), ...blocks]);
       // The lintel stands its projection proud of whatever band it is laid on (a measured brick `facing`, 3 cm): on the bare
       // plane it sat 3 cm in front of the facing, the GLB audit's tight z-fight band (Vijzelstraat 105-111A front c, 0.54 m2).
       if (!rigid) for (const o of voids) {
-        const left = at(o.leftM - RETAIL_VOID.pierM, o.widthM + 2 * RETAIL_VOID.pierM), w = round(o.widthM + 2 * RETAIL_VOID.pierM), bottom = round(o.bottomM + o.heightM), top = bottom + RETAIL_VOID.lintelBandM;
+        const p = piers.get(o)!, w = round(o.widthM + p.leftM + p.rightM), left = at(o.leftM - p.leftM, w), bottom = round(o.bottomM + o.heightM), top = bottom + RETAIL_VOID.lintelBandM;
         const under = Math.max(0, ...elevation.bands.value.filter(b => b.leftM < left + w && b.leftM + b.widthM > left && b.bottomM < top && b.bottomM + b.heightM > bottom).map(b => b.depthM ?? 0));
         elevation.bands.value.push({id: `retail-lintel-${o.id}`, leftM: left, bottomM: bottom, widthM: w, heightM: RETAIL_VOID.lintelBandM, depthM: round(RETAIL_VOID.lintelDepthM + under), surface: 'stone'});
       }

@@ -422,7 +422,10 @@
       "roofFront": "mansard",
       "partyClip": true,
       "retailSlot": {
-       "paint": "#7a2c20"
+       "paint": "#7a2c20",
+       "residentialDoor": {
+        "side": "left"
+       }
       },
       "windowShare": 0.62,
       "windowHeights": [
@@ -600,7 +603,11 @@
       "dormerStyle": "plain",
       "partyClip": true,
       "retailSlot": {
-       "paint": "#2e1c14"
+       "paint": "#2e1c14",
+       "residentialDoor": {
+        "side": "left",
+        "colour": "#3d1f17"
+       }
       },
       "windowShare": 0.54,
       "windowHeights": [

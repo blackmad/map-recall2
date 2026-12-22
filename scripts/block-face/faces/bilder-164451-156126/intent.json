@@ -145,11 +145,10 @@
       },
       "retailSlot": {
        "paint": "white",
-       "bays": [
-        0,
-        1
-       ],
-       "evidence": "pano 2024-11-29 + OSM node 8679796305"
+       "evidence": "pano 2024-11-29 + OSM node 8679796305",
+       "residentialDoor": {
+        "side": "right"
+       }
       },
       "windowShare": 0.57,
       "axisWindows": {
@@ -430,11 +429,10 @@
       },
       "retailSlot": {
        "paint": "white",
-       "bays": [
-        1,
-        2
-       ],
-       "evidence": "pano 2024-11-29 + OSM node 11576157880"
+       "evidence": "pano 2024-11-29 + OSM node 11576157880",
+       "residentialDoor": {
+        "side": "left"
+       }
       },
       "windowShare": 0.55,
       "axisWindows": {
@@ -534,11 +532,10 @@
       },
       "retailSlot": {
        "paint": "white",
-       "bays": [
-        0,
-        1
-       ],
-       "evidence": "pano 2024-11-29"
+       "evidence": "pano 2024-11-29",
+       "residentialDoor": {
+        "side": "right"
+       }
       },
       "windowShare": 0.57,
       "axisWindows": {

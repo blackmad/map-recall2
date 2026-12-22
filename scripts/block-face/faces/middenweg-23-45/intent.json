@@ -32,7 +32,7 @@
       "hoist": false,
       "gable": "cornice",
       "cornice": "bracketed",
-      "doorBay": 1,
+      "doorBay": 0,
       "windows": "casement-transom",
       "bays": 2,
       "storeys": 3,
@@ -56,7 +56,11 @@
       "roofFront": "mansard",
       "partyClip": true,
       "retailSlot": {
-       "paint": "#222420"
+       "paint": "#222420",
+       "residentialDoor": {
+        "side": "left",
+        "colour": "#55585a"
+       }
       },
       "windowShare": 0.5,
       "axisWindows": {

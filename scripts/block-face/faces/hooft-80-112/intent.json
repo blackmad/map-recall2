@@ -271,11 +271,10 @@
       },
       "retailSlot": {
        "paint": "#2f5a63",
-       "bays": [
-        0,
-        1
-       ],
-       "evidence": "strip 2024-12-11 x 260-531: petrol-blue fascia WEEKEND MaxMara in white over one wide lit pane; petrol-blue street door at the right; brick band between fascia and first-storey sills"
+       "evidence": "strip 2024-12-11 x 260-531: petrol-blue fascia WEEKEND MaxMara in white over one wide lit pane; petrol-blue street door at the right; brick band between fascia and first-storey sills",
+       "residentialDoor": {
+        "side": "right"
+       }
       },
       "windowShare": 0.54,
       "windowHeights": [
@@ -609,7 +608,11 @@
       },
       "retailSlot": {
        "paint": "#1a1c18",
-       "evidence": "strip 2024-12-11 x 1049-1312: black painted pui with RALPH LAUREN in gold capitals, a navy fabric awning over three lit panes"
+       "evidence": "strip 2024-12-11 x 1049-1312: black painted pui with RALPH LAUREN in gold capitals, a navy fabric awning over three lit panes",
+       "residentialDoor": {
+        "side": "left",
+        "colour": "#15171c"
+       }
       },
       "windowShare": 0.57,
       "axisWindows": {

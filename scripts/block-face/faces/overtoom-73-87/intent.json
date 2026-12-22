@@ -160,7 +160,11 @@
       },
       "partyClip": true,
       "retailSlot": {
-       "paint": "#1e2020"
+       "paint": "#1e2020",
+       "residentialDoor": {
+        "side": "right",
+        "colour": "#3b3e42"
+       }
       },
       "windowShare": 0.6,
       "axisWindows": {

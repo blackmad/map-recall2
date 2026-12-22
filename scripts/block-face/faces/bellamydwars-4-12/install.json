@@ -3,15 +3,15 @@
  "face": "bellamydwars-4-12",
  "chunks": [
   {
-   "seq": 114,
+   "seq": 162,
    "entry": {
     "id": "chunk-face-bellamydwars-4-12",
     "category": "street-survey",
     "name": "face-bellamydwars-4-12",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bellamydwars-4-12.glb?asset=e78aa3fa8fdb332e",
-    "sha256": "e78aa3fa8fdb332e72f973890cc54d20032def4dc2f2bc85841917a923965432",
-    "bytes": 172668,
-    "triangles": 6300,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bellamydwars-4-12.glb?asset=b5dfdcd5b3431fb4",
+    "sha256": "b5dfdcd5b3431fb4eac938363795de65c473896d83d1c7d1a970afd2746a726b",
+    "bytes": 172092,
+    "triangles": 6266,
     "primitives": 20,
     "instance": {
      "anchor": [
@@ -568,7 +568,7 @@
         1.253
        ]
       },
-      "triangles": 1261,
+      "triangles": 1227,
       "ranges": [
        {
         "primitive": 0,
@@ -583,7 +583,7 @@
        {
         "primitive": 6,
         "firstTriangle": 0,
-        "triangleCount": 161
+        "triangleCount": 127
        },
        {
         "primitive": 11,
@@ -634,10 +634,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "e78aa3fa8fdb332e",
+     "sourceHash": "b5dfdcd5b3431fb4",
      "buildVersion": 4,
-     "bytes": 35524,
-     "triangles": 1114
+     "bytes": 36496,
+     "triangles": 1149
     }
    }
   }

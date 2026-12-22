@@ -688,7 +688,11 @@
       "doorBay": null,
       "basement": "none",
       "retailSlot": {
-       "paint": "#1c1c1a"
+       "paint": "#1c1c1a",
+       "residentialDoor": {
+        "side": "right",
+        "colour": "#1c2024"
+       }
       },
       "crownStepCap": "point",
       "windowShare": 0.57,
@@ -815,7 +819,11 @@
       },
       "retailSlot": {
        "paint": "#1c1c1a",
-       "evidence": "black fascia and green awning over a grocer's display"
+       "evidence": "black fascia and green awning over a grocer's display",
+       "residentialDoor": {
+        "side": "right",
+        "colour": "#1c2024"
+       }
       },
       "doorBay": null,
       "basement": "none",
@@ -996,7 +1004,10 @@
         "style": "rigid",
         "colour": "#1c1c1a"
        },
-       "evidence": "dark shopfront under a canopy with red sign"
+       "evidence": "dark shopfront under a canopy with red sign",
+       "residentialDoor": {
+        "side": "left"
+       }
       },
       "windowShare": 0.57,
       "axisWindows": {
@@ -1098,7 +1109,11 @@
       "doorBay": null,
       "retailSlot": {
        "paint": "#2a2a28",
-       "evidence": "white fascia over a dark recessed shop entrance with display windows"
+       "evidence": "white fascia over a dark recessed shop entrance with display windows",
+       "residentialDoor": {
+        "side": "left",
+        "colour": "#3a3733"
+       }
       },
       "dormerWindow": {
        "light": 0.8,

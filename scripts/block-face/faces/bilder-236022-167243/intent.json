@@ -238,11 +238,10 @@
       },
       "retailSlot": {
        "paint": "dark-green",
-       "bays": [
-        1,
-        2
-       ],
-       "evidence": "pano 2023-01-12 + OSM node 2809205497"
+       "evidence": "pano 2023-01-12 + OSM node 2809205497",
+       "residentialDoor": {
+        "side": "left"
+       }
       },
       "windowShare": 0.64,
       "axisWindows": {
@@ -321,7 +320,7 @@
       "storeys": 4,
       "bays": 3,
       "atticWindows": 1,
-      "doorBay": 0,
+      "doorBay": 2,
       "windows": "casement-transom",
       "archRings": "band",
       "bands": "storey",
@@ -338,11 +337,10 @@
       },
       "retailSlot": {
        "paint": "black",
-       "bays": [
-        1,
-        2
-       ],
-       "evidence": "pano 2023-01-12 + OSM node 11381115950"
+       "evidence": "pano 2023-01-12 + OSM node 11381115950",
+       "residentialDoor": {
+        "side": "right"
+       }
       },
       "windowShare": 0.62,
       "axisWindows": {
@@ -539,11 +537,10 @@
       },
       "retailSlot": {
        "paint": "white",
-       "bays": [
-        0,
-        1
-       ],
-       "evidence": "pano 2023-01-12 + OSM node 11381167110"
+       "evidence": "pano 2023-01-12 + OSM node 11381167110",
+       "residentialDoor": {
+        "side": "right"
+       }
       },
       "crownBays": {
        "from": 1,
@@ -775,7 +772,7 @@
       "storeys": 4,
       "bays": 3,
       "atticWindows": 1,
-      "doorBay": 1,
+      "doorBay": 0,
       "windows": "casement-transom",
       "archRings": "band",
       "bands": "storey",
@@ -791,7 +788,11 @@
       },
       "retailSlot": {
        "paint": "dark-green",
-       "evidence": "pano 2023-01-12"
+       "evidence": "pano 2023-01-12",
+       "residentialDoor": {
+        "side": "left",
+        "colour": "#2f5a3a"
+       }
       },
       "crownBays": {
        "from": 1,

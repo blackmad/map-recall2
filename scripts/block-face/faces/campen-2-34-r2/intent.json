@@ -94,11 +94,11 @@
     "ground": {
      "retailSlot": {
       "paint": "#848078",
+      "evidence": "auto-place: osm-only (winkelfunctie, amenity=bicycle_parking); fascia colour measured on the strip 2022-03-21 span 2492-2732",
       "residentialDoor": {
-       "side": "left",
-       "colour": "#2a2a2a"
-      },
-      "evidence": "auto-place: osm-only (winkelfunctie, amenity=bicycle_parking); fascia colour measured on the strip 2022-03-21 span 2492-2732"
+       "side": "right",
+       "colour": "#8c1f2b"
+      }
      }
     },
     "measuredPalette": {

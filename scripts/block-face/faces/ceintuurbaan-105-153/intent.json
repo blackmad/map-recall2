@@ -32,7 +32,7 @@
       "hoist": false,
       "gable": "cornice",
       "cornice": "bracketed",
-      "doorBay": 2,
+      "doorBay": 0,
       "windows": "casement-transom",
       "bays": 3,
       "storeys": 4,
@@ -63,7 +63,11 @@
       },
       "partyClip": true,
       "retailSlot": {
-       "paint": "#b0aba2"
+       "paint": "#b0aba2",
+       "residentialDoor": {
+        "side": "left",
+        "colour": "#6b3a2c"
+       }
       },
       "windowShare": 0.58,
       "axisWindows": {
@@ -138,7 +142,7 @@
       "atticWindows": 2,
       "atticShape": "rectangular",
       "cornice": "bracketed",
-      "doorBay": 0,
+      "doorBay": null,
       "windows": "casement-transom",
       "bays": 3,
       "storeys": 4,
@@ -263,7 +267,7 @@
       "hoist": false,
       "gable": "cornice",
       "cornice": "simple",
-      "doorBay": 0,
+      "doorBay": null,
       "windows": "casement-transom",
       "bays": 3,
       "storeys": 5,
@@ -448,7 +452,7 @@
       "hoist": false,
       "gable": "cornice",
       "cornice": "simple",
-      "doorBay": 1,
+      "doorBay": 0,
       "windows": "casement-triple",
       "bays": 2,
       "storeys": 4,
@@ -496,7 +500,11 @@
       ],
       "partyClip": true,
       "retailSlot": {
-       "paint": "#2a2824"
+       "paint": "#2a2824",
+       "residentialDoor": {
+        "side": "left",
+        "colour": "#4a2a1e"
+       }
       },
       "bayWidths": [
        0.68,
@@ -728,7 +736,7 @@
       "hoist": false,
       "gable": "cornice",
       "cornice": "simple",
-      "doorBay": 5,
+      "doorBay": null,
       "windows": "casement-transom",
       "bays": 6,
       "storeys": 4,
@@ -872,7 +880,10 @@
       },
       "partyClip": true,
       "retailSlot": {
-       "paint": "#e4e0d6"
+       "paint": "#e4e0d6",
+       "residentialDoor": {
+        "side": "left"
+       }
       },
       "windowShare": 0.58,
       "axisWindows": {
@@ -1056,7 +1067,10 @@
       ],
       "partyClip": true,
       "retailSlot": {
-       "paint": "#1f3d2c"
+       "paint": "#1f3d2c",
+       "residentialDoor": {
+        "side": "left"
+       }
       },
       "windowShare": 0.58,
       "axisWindows": {
@@ -1123,7 +1137,7 @@
       "hoist": false,
       "gable": "cornice",
       "cornice": "simple",
-      "doorBay": 0,
+      "doorBay": null,
       "windows": "casement-transom",
       "bays": 3,
       "storeys": 5,
@@ -1240,7 +1254,10 @@
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
-       "paint": "#242220"
+       "paint": "#242220",
+       "residentialDoor": {
+        "side": "left"
+       }
       },
       "windowShare": 0.6,
       "axisWindows": {
