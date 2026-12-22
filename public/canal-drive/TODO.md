@@ -467,7 +467,8 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 
 - No real phone has been timed in a park (52.35437, 4.8990 facing west). With phone settings on an M4 Pro the trees take about 0.7 ms there. The
   near distance on phones is already 12 m; if one is slow, the pixels the leaves fill are what costs, so try a cheaper leaf material next.
-- Fan palms, trained-flat (espalier) rows and allotment trees still have the old faceted crowns.
+- The tree inventory dates from 3 October 2026. The city's current list drops 1,800 of its trees and adds about 1,100: import it again
+  (`scripts/import-amsterdam-trees.mjs`, needs osmium for the OSM part), then `scripts/trees/measure-crowns.ts` and `size-trees.ts`.
 - Planting (HISTORY "Planting that stands up"): graphics-chip time and a real phone are not measured. 6,534 of 13,801 hedges
   could not be measured and stand 0.85 m; those under trees could borrow the measured height of their row. The Vondelpark's and Westerpark's paths are drawn as clinker but are asphalt or gravel.
 

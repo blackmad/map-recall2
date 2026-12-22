@@ -5,6 +5,7 @@ import {treeShaper,heightClassRange,measuredWidthRatio} from '../../../src/canal
 import {treeStyle,modelOf,modelMesh,modelScale,variantsOf} from '../../../src/canalRecall/trees/treeModels.ts';
 // Near, far and speck models blended by distance, and how far trees stand (trees/treeReach.ts).
 import {treeReachHere,reachScale,focalOf,STREET_FOCAL} from '../../../src/canalRecall/trees/treeReach.ts';
+import {trainedRows} from '../../../src/canalRecall/trees/trainedRows.ts';
 import {leafAtlas,LEAF_ALPHA_TEST} from '../../../src/canalRecall/trees/leafAtlas.ts';
 setTreeShaper(treeShaper);
 import {allotmentCanopyTrees,scopeAllotmentCrown} from './allotment-canopy.js';
@@ -319,6 +320,7 @@ export class InventoryTrees {
       const data=JSON.parse(text);
       if(data.version!==1||data.key!==key||!Array.isArray(data.trees))throw Error('Invalid municipal tree tile');
       data.trees=dropWetTrees(data.trees,this.wetTrees,key);
+      for(const [tree,yaw] of trainedRows(data.trees))(this.rows??=new WeakMap()).set(tree,yaw);
       // With cells on, every tile compiles in idle slices on arrival, from the air too: landing finds it compiled.
       if(!controller.signal.aborted&&generation===this.generation&&this.tilesOn)this.queueCellSource(data.trees,'tile',key);
       if(!controller.signal.aborted&&generation===this.generation&&this.cellsActive)this.tiles.set(key,data.trees);
@@ -342,16 +344,17 @@ export class InventoryTrees {
     const lobeColours=t?t.lobes.map(l=>new THREE.Color().set(treeCalmFlag()?calmFoliage(crownHex):crownHex).multiplyScalar([1,1.10,.86][l.tone])):null;
     return shapes[variant]={x,south,t,lobeColours,bark:t?new THREE.Color(t.bark):null,model:t&&this.style?this.modelShape(tree,t,crownHex):null};
   }
-  // `?treeStyle`: the tree's authored model, its size (height inside the inventory class, the species' measured crown
-  // width) and its crown colour, or null for the old crown.
+  // `?treeStyle`: the tree's authored model, its size (the tree's own measured height and crown width,
+  // trees/treeSize.ts; without them a height inside the inventory class and the species' width) and its crown colour, or null for the old crown.
   modelShape(tree,t,crownHex) {
-    const species=normalizedTreeName(tree.species),kind=tree.source==='allotment-prior'?null:modelOf(species,t.archetype);if(!kind)return null;
+    const species=normalizedTreeName(tree.species),authored=tree.source==='allotment-prior',kind=modelOf(species,t.archetype);if(!kind)return null;
     let h=2166136261;for(const c of String(tree.id??`${tree.lng},${tree.lat}`))h=Math.imul(h^c.charCodeAt(0),16777619);
     h^=h>>>13;h=Math.imul(h,0x5bd1e995);h^=h>>>15;h>>>=0;
     const u=s=>((h>>>s)&255)/255,range=tree.height>0?heightClassRange(tree.heightClass):null;
-    const height=range?t.height+(u(0)-.5)*.6*(range[1]-range[0]):t.height*(.93+.14*u(0));
-    const ratio=measuredWidthRatio(species,t.archetype),[side,up]=modelScale(kind,height,ratio);
-    return {kind:`${kind}-${h%variantsOf(kind)}`,side:side*(.92+.16*u(8)),up,yaw:-u(16)*Math.PI*2,colour:freshGreen(new THREE.Color(crownHex)).multiplyScalar(.93+.16*u(23))};
+    const sized=tree.h>0,height=sized?tree.h:range?t.height+(u(0)-.5)*.6*(range[1]-range[0]):t.height*(.93+.14*u(0));
+    // A trained tree lies along its row; an allotment's own trees are wide for their height, as from the air.
+    const row=kind==='trained'?this.rows?.get(tree):undefined,ratio=authored?.8:kind==='trained'||kind==='palm'?null:tree.w>0?tree.w/height:measuredWidthRatio(species,t.archetype),[side,up]=modelScale(kind,height,ratio,sized&&tree.w>0);
+    return {kind:`${kind}-${h%variantsOf(kind)}`,side:side*(sized&&tree.w>0?1:.92+.16*u(8)),up,yaw:row??-u(16)*Math.PI*2,colour:freshGreen(new THREE.Color(crownHex)).multiplyScalar(.93+.16*u(23))};
   }
   rebuild() {
     // In cell mode the coalescer still carries setting / thin requests: their inputs are in buildKey, so syncCells resets.

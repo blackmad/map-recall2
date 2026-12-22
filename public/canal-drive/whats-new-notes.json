@@ -2,6 +2,37 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-25",
+      "title": "Every tree at its real size",
+      "text": "More than 220,000 trees now have the height and spread that a laser survey of the city measured for them, so old lanes close overhead and young trees are small. Palms, trained rows and the trees of the allotments have leafy crowns of their own too.",
+      "where": [
+        4.859067,
+        52.355178
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-tree-sizes-vondelpark-before.jpg",
+          "alt": "A park lane between narrow trees with open sky above",
+          "caption": "Vondelpark — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-tree-sizes-vondelpark-after.jpg",
+          "alt": "The same lane under broad crowns that meet overhead",
+          "caption": "Vondelpark — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-tree-sizes-weesperplein-before.jpg",
+          "alt": "A row of full-grown trees close together beside a street",
+          "caption": "Weesperplein — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-tree-sizes-weesperplein-after.jpg",
+          "alt": "The same row as small young trees under the tall elms",
+          "caption": "Weesperplein — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "title": "The RAI's white halls",
       "text": "Behind the RAI the exhibition halls are white again, with their strip of windows under the roof, the low brick deck in front and the round ramps of the car park. They were drawn as a brick office. The same fix gave about a thousand other halls and offices walls that suit their age, and some two hundred their measured height.",

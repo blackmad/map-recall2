@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import { TREE_KINDS, TREE_STYLES, variantsOf, modelMesh, modelOf, modelScale, treeStyle } from './treeModels.ts';
+import { trainedRows } from './trainedRows.ts';
 import { leafAtlas } from './leafAtlas.ts';
 
 test('the style flag: off by default, unknown values off', () => {
@@ -41,7 +42,7 @@ test('the leaf atlas keeps its cover in every mip level, and the core cell is cl
 
 test('each species goes to its kind; width follows the measured ratio', () => {
   for (const [species, archetype, kind] of [["ulmus hollandica 'vegeta'", 'pyramidal', 'elm'], ['ulmus minor', 'pollarded', 'pruned'], ["ulmus 'columella'", 'columnar', 'column'], ['tilia europaea', 'domed', 'dome'],
-    ['platanus hispanica', 'rounded', 'plane'], ['betula pendula', 'upright-oval', 'birch'], ['', 'rounded', 'round'], ['trachycarpus fortunei', 'fan-palm', null]] as const) assert.equal(modelOf(species, archetype), kind);
+    ['platanus hispanica', 'rounded', 'plane'], ['betula pendula', 'upright-oval', 'birch'], ['', 'rounded', 'round'], ['trachycarpus fortunei', 'fan-palm', 'palm'], ['tilia europaea', 'trained-flat', 'trained']] as const) assert.equal(modelOf(species, archetype), kind);
   assert.ok(modelScale('elm', 15, 0.74)[0] > modelScale('elm', 15, 0.38)[0]);
   assert.deepEqual(modelScale('globe', 8, null), [8, 8]);
 });
@@ -54,4 +55,22 @@ test('the speck: one closed crown about the size of the far tree, in a fraction 
     assert.ok(speck.positions.every(Number.isFinite) && speck.colours.every(c => Number.isFinite(c) && c >= 0 && c < 1.6), kind);
     for (let q = 0; q < 3; q++) assert.ok(b[q] > a[q] * 0.6 && b[q] < a[q] * 1.1, `${kind}-${v} axis ${q}: ${b[q].toFixed(2)} of ${a[q].toFixed(2)}`);
   }
+});
+
+test('a trained row: each tree lies along its row, one alone has no direction', () => {
+  const m = 1 / 111_320, at = (n: number, type = 'leiboom') => ({ lng: 4.9, lat: 52.37 + n * m, type }), trees = [at(0), at(4), at(8), at(60), at(2, 'Boom')], rows = trainedRows(trees);
+  assert.equal(rows.size, 3);
+  for (const yaw of rows.values()) assert.ok(Math.abs(Math.abs(yaw) - Math.PI / 2) < 1e-6);
+});
+
+test('a palm is fans on a stem: no leaf clumps, a bare foot, dead leaves in their own brown', () => {
+  const m = modelMesh('tree-palm-0', 'lush', 'near');
+  assert.ok(m.uvs!.every(v => Math.abs(v - m.uvs![0]) < 1e-6), 'no broad-leaf sprays');
+  let low = 1, brown = 0;
+  for (let t = 0; t < m.triangles; t++) {
+    const r = Math.max(...[0, 3, 6].map(k => Math.hypot(m.positions[9 * t + k], m.positions[9 * t + k + 1])));
+    if (r > 0.07) { low = Math.min(low, m.positions[9 * t + 2], m.positions[9 * t + 5], m.positions[9 * t + 8]); if (m.bark[3 * t]) brown++; }
+  }
+  assert.ok(low > 0.12 && low < 0.5, `lowest leaf at ${low}`);
+  assert.ok(brown > 50, `${brown} brown`);
 });
