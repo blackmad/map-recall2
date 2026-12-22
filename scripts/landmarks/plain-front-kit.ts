@@ -14,9 +14,10 @@ export type Light = {t: number; y: number; w: number; h: number; at?: number[]; 
 export type Roof = {kind: 'flat'; edge?: Col; edgeH?: number} | {kind: 'pitched'; ridge: number; c: Col; /** the hips' run at the viewer's left and right; absent or 0: a gable */ hipL?: number; hipR?: number; over?: number; gutter?: Col; /** flat top: how far the slopes run in from the walls before they stop at `ridge` */ run?: number; /** ridge parallel to `v`: a gable towards the street */ across?: boolean};
 export type Plain = {
   /** front line, viewer's left to right */ a: P2; c: P2; depth: number; top: number; wall: Col; roofing: Col;
+  /** how far the back corners stand outside the front's (left, right): a plan that is not a rectangle, under a flat roof */ skew?: P2;
   roof?: Roof;
   /** where the block starts behind the front line (a set-back wing) */ v0?: number;
-  /** another colour for the foot of the front wall, up to `h` */ foot?: {h: number; c: Col};
+  /** another colour for the foot of the front wall, up to `h`; where a gate or door runs through it, the colour is laid on between them */ foot?: {h: number; c: Col};
   front: Light[]; back?: Light[]; left?: Light[]; right?: Light[];
   /** strips proud of the front: middle, foot, width, height, how far out, colour */ slabs?: [number, number, number, number, number, Col][];
   pipes?: [number, Col][];
@@ -75,14 +76,19 @@ export function pitched(b: BuildingTools, G: ReturnType<typeof planFrame>, box: 
 }
 
 export function plain(b: BuildingTools, h: Plain) {
-  const {G, L} = frontFrame(h.a, h.c), v0 = h.v0 ?? 0, v1 = v0 + h.depth, R: P2[] = [[0, v0], [L, v0], [L, v1], [0, v1]], roof = h.roof ?? {kind: 'flat'};
+  const {G, L} = frontFrame(h.a, h.c), v0 = h.v0 ?? 0, v1 = v0 + h.depth, [kl, kr] = h.skew ?? [0, 0], R: P2[] = [[0, v0], [L, v0], [L + kr, v1], [-kl, v1]], roof = h.roof ?? {kind: 'flat'};
   resetFaces();
-  const foot = h.foot, [F, E, B, W] = R.map((p, i) => face(G.fr(p, R[(i + 1) % 4]), i === 0 && foot ? foot.h : 0, h.top, h.wall));
+  const crossed = h.foot ? h.front.filter(l => l.y < h.foot!.h && l.y + l.h > h.foot!.h) : [], foot = crossed.length ? undefined : h.foot, [F, E, B, W] = R.map((p, i) => face(G.fr(p, R[(i + 1) % 4]), i === 0 && foot ? foot.h : 0, h.top, h.wall));
   const low = foot ? face(G.fr(R[0], R[1]), 0, foot.h, foot.c) : F;
   for (const l of h.front) light(b, foot && l.y + l.h / 2 < foot.h ? low : F, l);
   (h.back ?? []).forEach(l => light(b, B, l)); (h.left ?? []).forEach(l => light(b, W, l)); (h.right ?? []).forEach(l => light(b, E, l));
   flushFaces(b);
   G.capDown(b, R, 0, h.wall); G.capUp(b, R, h.top, h.roofing);
+  if (h.foot && crossed.length) {
+    // the coloured foot between everything that opens in it
+    let from = 0;
+    for (const l of [...h.front.filter(q => q.y < h.foot!.h).sort((p, q) => p.t - q.t), {t: L + 0.001, w: 0}]) { const to = l.t - l.w / 2; if (to - from > 0.05) slab(b, F.f, (from + to) / 2, 0, to - from, h.foot.h, 0.04, h.foot.c); from = Math.max(from, l.t + l.w / 2); }
+  }
   for (const [t, y, w, hh, out, c] of h.slabs ?? []) slab(b, F.f, t, y, w, hh, out, c);
   for (const [t, c] of h.pipes ?? []) pipe(b, F, t, 0.1, h.top - 0.2, c);
   for (const k of h.balconies ?? []) balcony(b, F, k.t0, k.w, k.d, k.y, {slab: k.slab ?? 'concrete', rail: k.rail ?? 'pink', ...(k.parapet ? {parapet: k.parapet} : {})});

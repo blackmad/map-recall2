@@ -11712,8 +11712,8 @@
       "dateSource": "asset-update"
     },
     "sporthal-zeeburg.lod2": {
-      "updatedAt": "2026-12-22T17:49:14.449Z",
-      "version": "adde0a5610dbb8af",
+      "updatedAt": "2026-12-22T18:01:01.205Z",
+      "version": "48fd4012e83d63b6",
       "dateSource": "asset-update"
     },
     "sportplaza-mercator": {
@@ -14126,9 +14126,19 @@
       "version": "6bfa9b0e41ea4c3f",
       "dateSource": "asset-update"
     },
+    "zeeburgerdijk-blauwehuis.lod2": {
+      "updatedAt": "2026-12-22T18:01:04.133Z",
+      "version": "55c5e6ec592512a1",
+      "dateSource": "asset-update"
+    },
     "zeeburgerdijk-dakwoningen": {
       "updatedAt": "2026-12-22T17:59:20.257Z",
       "version": "5232f77bdba77fc0",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-dakwoningen.lod2": {
+      "updatedAt": "2026-12-22T18:01:04.637Z",
+      "version": "a56b519061482be2",
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-glasblok-oost": {
@@ -14167,13 +14177,13 @@
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-hoekblok.lod1": {
-      "updatedAt": "2026-12-22T17:49:05.125Z",
-      "version": "f4f5e12e593ea950",
+      "updatedAt": "2026-12-22T18:01:00.765Z",
+      "version": "26a39b1ff1edc47d",
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-hoekblok.lod2": {
-      "updatedAt": "2026-12-22T17:49:15.865Z",
-      "version": "02ae429bbf4f74c2",
+      "updatedAt": "2026-12-22T18:01:01.861Z",
+      "version": "1ec00a8f7627cf02",
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-rijen-oost": {
@@ -14211,6 +14221,11 @@
       "version": "6757655e5588ce8a",
       "dateSource": "asset-update"
     },
+    "zeeburgerdijk-topgevel.lod2": {
+      "updatedAt": "2026-12-22T18:01:04.429Z",
+      "version": "ffeccd3f1e107682",
+      "dateSource": "asset-update"
+    },
     "zeeburgerdijk-toren": {
       "updatedAt": "2026-12-22T17:45:18.737Z",
       "version": "61b3c35e4fccd59c",
@@ -14244,6 +14259,31 @@
     "zeeburgerdijk-woningen": {
       "updatedAt": "2026-12-22T17:58:52.829Z",
       "version": "b94bd3bbc9fdd90d",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-woningen.lod1": {
+      "updatedAt": "2026-12-22T18:01:00.889Z",
+      "version": "b4fa86ca07784851",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-woningen.lod2": {
+      "updatedAt": "2026-12-22T18:01:03.893Z",
+      "version": "864bf473f6430a7d",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerpad-midden": {
+      "updatedAt": "2026-12-22T18:17:03.101Z",
+      "version": "8617c2946dfa84b4",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerpad-oost": {
+      "updatedAt": "2026-12-22T18:17:11.641Z",
+      "version": "a9be67ef4b3591d3",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerpad-west": {
+      "updatedAt": "2026-12-22T18:16:54.521Z",
+      "version": "834c8c1be610e862",
       "dateSource": "asset-update"
     },
     "zevenlandenhuizen": {
