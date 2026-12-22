@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Sarphatistraat 131-141: long rounded windows over Albert Heijn (2026-12-22)
+
+- **The 2001 flats on the Sarphatistraat** (BAG 0363100012170471, 54.7 m) drew as a dark brick office block. `sarphatistraat-141-builder.ts` draws the
+  street front from panoramas of 2021 to 2025: seven panels of grey concrete, thirty-five long windows with half-round ends in dark rings, balconies
+  behind them, and the glass ground floor with StudiJob, the UvA and HvA job service, the bicycle store and Albert Heijn. 7,514 triangles.
+- **Tenants** (`shopNoteFixes.ts` big-stores-20261222c): the two job shops as lettered in June 2025, Albert Heijn from its own store page.
+- **Chain letters on a building:** a bay sign with loose letters draws a chain in plain capitals. `albert-heijn` in `chain-logo-outlines.ts` is its name as
+  solid letters, here and on Weteringschans 165.
+
 ## Haarlemmerstraat 165: Ekoplaza on the corner (2026-12-22)
 
 - **The 1956 block on the corner of the Korte Prinsengracht** (BAG 0363100012169278) drew as a flat red brick block. `haarlemmerstraat-165-builder.ts`
@@ -8,6 +17,9 @@
 - **The canal street falls 1.6 m.** A model on such a slope can now say where its zero is: `zeroAt` in its spec, a point on the pavement it was measured
   from. `stage:model-bases` sets it on exactly that ground. The re-run also lifts two models added since it last ran: the Hugo de Vries laboratory (0.67 m)
   and the Hamer en Bouwershofje (0.17 m), which stood in the ground.
+- **The arcade's posts** were first 0.66 m wide and unevenly spaced, and covered the shop names (David: "columns look weird"). Measured again on the flat
+  crops they are 0.44 m, under both ends of each gable's beam, with the balconies' higher underside between the beams. The names went where the photos have
+  them: Become Yoga on an upright sign on the last post (`stacked` words in `chain-logo-outlines.ts`), Snack Corner between two posts.
 - **Tenants:** Ekoplaza has six windows, its door under the stairs and two bays in the arcade; Become Yoga and Snack Corner follow. The part lettered
   SHOP 30 is the flats' porch, so that name stays at no. 30 only.
 

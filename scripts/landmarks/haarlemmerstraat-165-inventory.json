@@ -180,7 +180,7 @@
     {
      "id": "corner-snackbar",
      "kind": "other",
-     "where": "snack bar under blue-grey panels, open corner of the arcade beside it",
+     "where": "snack bar under blue-grey panels, tiled counter with yellow stripes, one post before it, open corner of the arcade beside it",
      "approxSizeM": [
       5,
       2.7
@@ -192,7 +192,7 @@
     {
      "id": "blank-gable",
      "kind": "other",
-     "where": "brick end wall, one column of windows at its east end",
+     "where": "brick end wall over a white painted ground storey, one column of windows at its east end",
      "approxSizeM": [
       7.4,
       13
@@ -270,7 +270,7 @@
     {
      "id": "arcade",
      "kind": "other",
-     "where": "white beam and columns on a brick step, shops along the back",
+     "where": "white beams on slim square posts (0.44 m) under the gables, the balconies' higher underside between them, on a brick step; shops along the back",
      "approxSizeM": [
       23.85,
       4

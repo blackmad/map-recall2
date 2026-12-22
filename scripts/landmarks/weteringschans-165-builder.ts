@@ -64,14 +64,14 @@ function street(b: BuildingTools, decal: Decal) {
     tall.holes.push({t0: t - 0.3, t1: t + 0.3, y0: 12.1, y1: 14.75, depth: 0.12, back: 'concrete'});
     for (let k = 0; k < 9; k++) slab(b, tall.f, t, 12.2 + k * 0.29, 0.56, 0.1, 0.05, 'stone', -0.09);
   }
+  storeSign(decal, 'albert-heijn', '#1f9fdc', tall.f, 8.7, 2.95, 4.3, 0.09, 0.09);
   storeSign(decal, 'wework', '#70777b', tall.f, 20.3, 2.92, 4.8, 0.09, 0.09);
   capDown(b, [[0, 0], [L, 0], [L, SET], [0, SET]], SOFFIT, 'sandstone');
 
   // ground floor
   const G = face(fr([0, SET], [L, SET]), 0, SOFFIT, 'sandstone');
-  const letters = {main: {y0: 2.82, y1: 3.6, outM: SET + 0.06, mount: 'letters' as const, behindHex: '#d2d8db'}};
   faceRetailBay(b, G, 1.25, 5.9, [0.35, 2.45], {front: 'street', paint: '#34393c'});
-  faceRetailBay(b, G, 11.94, 17.35, [0.1, 2.45], {front: 'street', paint: '#34393c', signs: letters});
+  faceRetailBay(b, G, 11.94, 17.35, [0.1, 2.45], {front: 'street', paint: '#34393c', signs: {}});
   faceRetailBay(b, G, 17.65, 22.75, [0.1, 2.45], {front: 'street', paint: '#34393c'});
   // the porch beside the print shop, its doors at the back
   G.holes.push({t0: 6.3, t1: 11.55, y0: 0, y1: 2.5, depth: 1.5, back: null});

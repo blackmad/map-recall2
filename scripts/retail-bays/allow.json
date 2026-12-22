@@ -1069,10 +1069,16 @@
       "why": "Retail slots (2D sweep n, 2026-12-18): the last baked Evertsen face; 26 shopfronts on 24 pands migrated to retailSlot. Pand 140699's rigid canopy and glass-block band stop at its neighbour 142's side return (awning.extent from 0.07): drawn to the BAG front they ran 0.25 m into No. 142's mass.",
       "approved": "2026-12-17"
     },
+    "sarphatistraat-141": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "why": "Sarphatistraat 131-141 (2026-12-22): the glass ground floor is open, so StudiJob, UvA Job Service and Albert Heijn draw as live tenants with one door each; the flats' hall, the bicycle doors and the side doors are the building's own."
+    },
     "haarlemmerstraat-165": {
       "mode": "open",
       "kind": "mixed-block",
-      "why": "Haarlemmerstraat 165 (2026-12-22): Ekoplaza's six windows and entrance, its two bays in the arcade, Become Yoga and the snack bar on the corner are open and draw as live tenants; the flats' porch, the goods door and the studios at the south end are the building's own."
+      "why": "Haarlemmerstraat 165 (2026-12-22): Ekoplaza's six windows and entrance, its two bays in the arcade, Become Yoga and the snack bar on the corner are open and draw as live tenants; the flats' porch, the goods door and the studios at the south end are the building's own.",
+      "approved": "2026-12-22"
     },
     "weteringschans-165": {
       "mode": "open",

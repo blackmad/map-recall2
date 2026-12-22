@@ -24,7 +24,15 @@ const LOGOS: Record<string, {file: string; ink: (r: number, g: number, b: number
   kfc: {file: 'kfc.png', ink: () => true},
 };
 
-const WORDS: Record<string, string | {text: string; font: string}> = {'de-opgang': 'De Opgang', passage: 'Passage', wework: {text: 'wework', font: 'DejaVu Serif'}};
+/** `stacked`: one letter under the other, for an upright sign. */
+const WORDS: Record<string, string | {text: string; font?: string; stacked?: true}> = {'de-opgang': 'De Opgang', passage: 'Passage', 'albert-heijn': 'Albert Heijn', wework: {text: 'wework', font: 'DejaVu Serif'}, 'snack-corner': 'Snack Corner', become: {text: 'BECOME', stacked: true}, yoga: {text: 'YOGA', stacked: true}};
+
+const wordSvg = (word: string, font: string, weight: number, stacked: boolean) => {
+  const text = (x: number, y: number, t: string, anchor = 'start') => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="${font}" font-weight="${weight}" font-size="110">${t}</text>`;
+  return stacked
+    ? `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="${word.length * 105 + 40}">${[...word].map((c, i) => text(90, 105 + i * 105, c, 'middle')).join('')}</svg>`
+    : `<svg xmlns="http://www.w3.org/2000/svg" width="${word.length * 80}" height="180">${text(20, 125, word)}</svg>`;
+};
 
 const area = (r: Pt[]) => r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2;
 export function inside(p: Pt, r: Pt[]): boolean {
@@ -64,8 +72,8 @@ export function traceRings(on: (x: number, y: number) => boolean, w: number, h: 
 }
 
 async function outline(key: string): Promise<LogoOutline> {
-  const entry = WORDS[key], word = typeof entry === 'string' ? entry : entry?.text, font = typeof entry === 'object' ? entry.font : 'Inter', weight = typeof entry === 'object' ? 700 : 600, ink = word ? () => true : LOGOS[key].ink;
-  const {data, info} = await sharp(word ? Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${word.length * 80}" height="180"><text x="20" y="125" font-family="${font}" font-weight="${weight}" font-size="110">${word}</text></svg>`) : path.join(DIR, LOGOS[key].file)).ensureAlpha().raw().toBuffer({resolveWithObject: true});
+  const entry = WORDS[key], word = typeof entry === 'string' ? entry : entry?.text, font = (typeof entry === 'object' && entry.font) || 'Inter', weight = typeof entry === 'object' ? 700 : 600, stacked = typeof entry === 'object' && entry.stacked, ink = word ? () => true : LOGOS[key].ink;
+  const {data, info} = await sharp(word ? Buffer.from(wordSvg(word, font, weight, !!stacked)) : path.join(DIR, LOGOS[key].file)).ensureAlpha().raw().toBuffer({resolveWithObject: true});
   const {width: w, height: h} = info;
   const on = (x: number, y: number) => { if (x < 0 || y < 0 || x >= w || y >= h) return false; const i = (y * w + x) * 4; return data[i + 3] > 127 && ink(data[i], data[i + 1], data[i + 2]); };
   const rings = traceRings(on, w, h).filter(r => Math.abs(area(r)) > 40).map(r => {

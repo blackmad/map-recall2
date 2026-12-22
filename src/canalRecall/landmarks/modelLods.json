@@ -12245,28 +12245,40 @@
   }
  },
  "weteringschans-165": {
-  "sourceHash": "19c7a089b8f88f39",
+  "sourceHash": "e2a28c4423a3780d",
   "buildVersion": 2,
-  "bytes": 46272,
-  "triangles": 2250,
+  "bytes": 52172,
+  "triangles": 2580,
   "lod2": {
-   "sourceHash": "19c7a089b8f88f39",
+   "sourceHash": "e2a28c4423a3780d",
    "buildVersion": 6,
    "bytes": 18028,
    "triangles": 734
   }
  },
  "haarlemmerstraat-165": {
-  "sourceHash": "4566a5c2f77c8b82",
+  "sourceHash": "3818a4891a075bb4",
   "buildVersion": 2,
-  "bytes": 74168,
-  "triangles": 4171,
+  "bytes": 97924,
+  "triangles": 5546,
   "lod2": {
-   "sourceHash": "4566a5c2f77c8b82",
+   "sourceHash": "3818a4891a075bb4",
    "buildVersion": 6,
-   "bytes": 12568,
+   "bytes": 12416,
    "triangles": 450,
    "cap": 450
+  }
+ },
+ "sarphatistraat-141": {
+  "sourceHash": "a02887217ec3ec12",
+  "buildVersion": 2,
+  "bytes": 39612,
+  "triangles": 1518,
+  "lod2": {
+   "sourceHash": "a02887217ec3ec12",
+   "buildVersion": 6,
+   "bytes": 15664,
+   "triangles": 572
   }
  }
 }

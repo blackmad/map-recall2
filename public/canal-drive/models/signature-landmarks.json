@@ -344188,17 +344188,17 @@
         "depthMetres": 24.526206970214844,
         "depthCoverage": 1.0219252904256184
       },
-      "triangles": 7310,
-      "bytes": 115604,
+      "triangles": 8018,
+      "bytes": 124464,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "19c7a089b8f88f39",
+        "sourceHash": "e2a28c4423a3780d",
         "buildVersion": 2,
-        "bytes": 46272,
-        "triangles": 2250
+        "bytes": 52172,
+        "triangles": 2580
       },
       "lod2": {
-        "sourceHash": "19c7a089b8f88f39",
+        "sourceHash": "e2a28c4423a3780d",
         "buildVersion": 6,
         "bytes": 18028,
         "triangles": 734
@@ -344243,7 +344243,8 @@
         "gold": "#5c8069",
         "blue": "#6d8494",
         "slate": "#6b6760",
-        "glass": "#4a5a66"
+        "glass": "#4a5a66",
+        "green": "#cf9f45"
       },
       "attribution": {
         "title": "Haarlemmerstraat 165 (1956)",
@@ -344428,7 +344429,7 @@
       "bounds": {
         "min": [
           -28.303699493408203,
-          -1.899999976158142,
+          -1.9000000953674316,
           -26.84429168701172
         ],
         "max": [
@@ -344442,32 +344443,166 @@
           4.88954615,
           52.38102074
         ],
-        "altitudeMetres": -1.899999976158142,
+        "altitudeMetres": -1.9000000953674316,
         "modelRotationDegrees": 89.606,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
         "widthMetres": 57.65447425842285,
-        "heightMetres": 22.100000739097595,
+        "heightMetres": 22.100000858306885,
         "depthMetres": 52.648292541503906,
         "depthCoverage": 0.9660237163578699
       },
-      "triangles": 12864,
-      "bytes": 191388,
+      "triangles": 15733,
+      "bytes": 226016,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "4566a5c2f77c8b82",
+        "sourceHash": "3818a4891a075bb4",
         "buildVersion": 2,
-        "bytes": 74168,
-        "triangles": 4171
+        "bytes": 97924,
+        "triangles": 5546
       },
       "lod2": {
-        "sourceHash": "4566a5c2f77c8b82",
+        "sourceHash": "3818a4891a075bb4",
         "buildVersion": 6,
-        "bytes": 12568,
+        "bytes": 12416,
         "triangles": 450,
         "cap": 450
+      }
+    },
+    "sarphatistraat-141": {
+      "id": "sarphatistraat-141",
+      "name": "Sarphatistraat 131-141",
+      "modelUrl": "./models/sarphatistraat-141.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012170471"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.91205468,
+          52.36223553
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 57,
+        "widthMetres": 33.3
+      },
+      "surveyed": {
+        "anchor": [
+          4.91205468,
+          52.36223553
+        ],
+        "northOffsetDegrees": -0.373,
+        "source": "Vertex average of the BAG 0363100012170471 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the 3DBAG ground, 1.26 m NAP (scripts/landmarks/sarphatistraat-141-footprints.json, written by sarphati-plaza-prepare.ts). Roof height from 3DBAG LoD2.2 (CC BY 4.0). Front measured on Gemeente Amsterdam panoramas (CC BY 4.0), listed in scripts/landmarks/sarphatistraat-141-inventory.json. North offset -0.373: RD grid north against true north here."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18.1,
+      "bagYear": 2001,
+      "materialOverrides": {
+        "stone": "#8d8c89",
+        "sandstone": "#3b3f42",
+        "concrete": "#b9bcbb",
+        "copper": "#222426",
+        "gold": "#76848b",
+        "blue": "#f0cf7a",
+        "green": "#1a9fd9",
+        "brick": "#c8452f",
+        "slate": "#6f6e6b",
+        "frame": "#3b3f42",
+        "glass": "#50626e"
+      },
+      "attribution": {
+        "title": "Sarphatistraat 131-141 (2001)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012170471",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): a grey concrete front with thirty-five long windows with half-round ends over a glass ground floor; read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.91246292,
+              52.36224693
+            ],
+            [
+              4.91246205,
+              52.36224858
+            ],
+            [
+              4.91238754,
+              52.36239047
+            ],
+            [
+              4.91205384,
+              52.36232114
+            ],
+            [
+              4.91162762,
+              52.36223258
+            ],
+            [
+              4.91168626,
+              52.36212009
+            ],
+            [
+              4.91170249,
+              52.36208894
+            ],
+            [
+              4.91246292,
+              52.36224693
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -29.393192291259766,
+          0,
+          -17.02976417541504
+        ],
+        "max": [
+          27.82968521118164,
+          18.059999465942383,
+          16.202451705932617
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.91205468,
+          52.36223553
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.62700000000001,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 57.222877502441406,
+        "heightMetres": 18.059999465942383,
+        "depthMetres": 33.232215881347656,
+        "depthCoverage": 0.9979644408813111
+      },
+      "triangles": 7514,
+      "bytes": 138268,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "a02887217ec3ec12",
+        "buildVersion": 2,
+        "bytes": 39612,
+        "triangles": 1518
+      },
+      "lod2": {
+        "sourceHash": "a02887217ec3ec12",
+        "buildVersion": 6,
+        "bytes": 15664,
+        "triangles": 572
       }
     }
   }

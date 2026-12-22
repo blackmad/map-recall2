@@ -1,6 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {addPolys, band, face, flushFaces, ledgeStrip, opening, pipe, planFrame, resetFaces, slab, wall, type Face, type FR, type P2} from './modern-front-kit';
 import {faceRetailBay} from './hand-block-kit';
+import {storeSign, type Decal} from './store-sign-kit';
 
 /**
  * Haarlemmerstraat 165, on the corner of the Korte Prinsengracht: BAG pand 0363100012169278, bouwjaar 1956. Flats over the
@@ -133,39 +134,59 @@ function southFoot(b: BuildingTools) {
   slab(b, E.f, 1.66, 0.45, 1.15, 0.5, 0.06, 'concrete', -0.25); for (let k = 0; k < 5; k++) slab(b, E.f, 1.26 + k * 0.2, -1.4, 0.1, 1.65, 0.05, 'concrete', -0.25);
   for (const t of [LOGGIAS[3][0], LOGGIAS[4][0]]) K.capUp(b, [[t, 0], [t + 3.4, 0], [t + 3.4, LOGGIA_V], [t, LOGGIA_V]], FIRST, 'slate');
 }
-/** The arcade: white beam and columns on a brick step, shops along its back. */
-function arcade(b: BuildingTools) {
-  const U = ARCADE_U, S = K.fr([0, 0], [U, 0]), NS = K.fr([0, 7.47], [0, 0]);
-  K.capDown(b, [[0, 0], [U, 0], [U, ARCADE_V], [0.7, ARCADE_V], [0.7, 7.47], [0, 7.47]], LINTEL, 'concrete');
-  K.capUp(b, [[0, 0], [U, 0], [U, ARCADE_V], [0.7, ARCADE_V], [0.7, 7.47], [0, 7.47]], 0.02, 'concrete');
-  wall(b, S, FOOT, 0.02, 'brick'); wall(b, NS, FOOT, 0.02, 'concrete');
-  band(b, S, 0, U, LINTEL - 0.02, FIRST, 0.05, 'stone'); band(b, NS, 0, NS.len, LINTEL - 0.02, FIRST, 0.05, 'stone');
-  for (const [a, c] of LOGGIAS.slice(0, 3)) wall(b, K.fr([a, 0], [c, 0]), LINTEL, FIRST, 'stone');
-  for (const [a, c] of GABLES.slice(0, 3)) for (const t of [a + 0.36, c - 0.36]) slab(b, S.f, t, 0, 0.66, LINTEL, 0.66, 'stone', -0.68);
-  for (const t of [1.95, 7.47 - 1.75]) slab(b, NS.f, t, 0, 0.36, LINTEL, 0.36, 'stone', -0.4);
-  // the railing on the step
-  for (const [a, c] of [[8.6, 11.7], [12.5, 15.7], [16.6, 19.7]]) { slab(b, S.f, (a + c) / 2, 0.92, c - a, 0.05, 0.05, 'sandstone', -0.12); for (const t of [a + 0.1, (a + c) / 2, c - 0.1]) slab(b, S.f, t, 0, 0.05, 0.92, 0.05, 'sandstone', -0.12); }
-  // back wall: snack bar on the corner, painted wall, Ekoplaza's two windows, the yoga studio's red front
-  const B = face(K.fr([0.7, ARCADE_V], [U, ARCADE_V]), 0.02, LINTEL, 'sandstone'), at = (u: number) => u - 0.7;
+/** The arcade: a white beam on slim square posts under each gable, the balconies' higher underside between them, on a brick step. */
+const POST = 0.44, POST_D = 0.46, POST_IN = 0.1, UNDER = 4.58;
+function arcade(b: BuildingTools, decal: Decal) {
+  const U = ARCADE_U, V = ARCADE_V, S = K.fr([0, 0], [U, 0]), NS = K.fr([0, 11], [0, 0]), gables = GABLES.slice(0, 3), loggias = LOGGIAS.slice(0, 3);
+  K.capDown(b, [[0, 0], [4.42, 0], [4.42, V], [0.7, V], [0.7, 7.47], [0, 7.47]], LINTEL, 'concrete');
+  for (const [a, c] of gables.slice(1)) K.capDown(b, [[a, 0], [c, 0], [c, V], [a, V]], LINTEL, 'concrete');
+  for (const [a, c] of loggias) {
+    K.capDown(b, [[a, 0], [c, 0], [c, V], [a, V]], UNDER, 'concrete');
+    wall(b, K.fr([a, V], [a, 0]), LINTEL, UNDER, 'stone'); wall(b, K.fr([c, 0], [c, V]), LINTEL, UNDER, 'stone'); wall(b, K.fr([a, V], [c, V]), LINTEL, UNDER, 'sandstone');
+    wall(b, K.fr([a, 0], [c, 0]), UNDER, FIRST, 'stone');
+  }
+  K.capUp(b, [[0, 0], [U, 0], [U, V], [0.7, V], [0.7, 7.47], [0, 7.47]], 0.02, 'concrete');
+  wall(b, S, FOOT, 0.02, 'brick'); wall(b, K.fr([0, 7.47], [0, 0]), FOOT, 0.02, 'concrete');
+  for (const [a, c] of gables) {
+    band(b, S, a, c, LINTEL - 0.02, FIRST, 0.05, 'stone');
+    for (const t of [a + POST_IN + POST / 2, c - POST_IN - POST / 2]) slab(b, S.f, t, 0, POST, LINTEL, POST_D, 'stone', -POST_D - 0.02);
+  }
+  band(b, NS, 0, NS.len, LINTEL - 0.02, FIRST, 0.05, 'stone');
+  slab(b, NS.f, 3.53 + 2.02, 0, 0.4, LINTEL, 0.4, 'stone', -0.42);
+  // low wall between the first two posts, downpipes on the posts, the railing on the step
+  slab(b, S.f, 2.21, 0.02, 3.3, 0.72, 0.2, 'concrete', -0.34);
+  for (const [, c] of loggias.slice(0, 2)) pipe(b, S, c - 0.12, FOOT, FIRST, 'concrete');
+  for (const [a, c] of [[8.4, 11.85], [12.4, 15.85], [16.45, 19.9]]) { slab(b, S.f, (a + c) / 2, 0.92, c - a, 0.05, 0.05, 'sandstone', -0.22); for (const t of [a + 0.6, (a + c) / 2, c - 0.6]) slab(b, S.f, t, 0, 0.05, 0.92, 0.05, 'sandstone', -0.22); }
+  // the yoga studio's upright sign, square to the last post, lettered on both sides (w02-300)
+  const u = gables[2][1] - POST_IN - POST / 2, X = K.fr([u - 0.05, 0.02], [u - 0.05, -0.62]), Y = K.fr([u + 0.05, -0.62], [u + 0.05, 0.02]);
+  slab(b, X.f, 0.31, 1.55, 0.6, 2.45, 0.1, 'sandstone', -0.1);
+  for (const [f, t] of [[X.f, 0.31], [Y.f, 0.33]] as const) { storeSign(decal, 'become', '#e2a53c', f, t, 2.65, 0.18, 0.005, 0.02); storeSign(decal, 'yoga', '#f1efe8', f, t, 1.63, 0.18, 0.005, 0.02); }
+  // back wall: the snack bar's side, a painted wall, Ekoplaza's two windows, the yoga studio's red front
+  const B = face(K.fr([0.7, V], [U, V]), 0.02, LINTEL, 'sandstone'), at = (u: number) => u - 0.7;
   slab(b, B.f, at(2.65), 2.85, 3.85, 1.15, 0.06, 'blue'); slab(b, B.f, at(2.65), 0.05, 3.7, 2.7, 0.05, 'stone');
   for (let k = 0; k < 9; k++) ledgeStrip(b, B.f, at(3.4), 0.2 + k * 0.24, 1.9, 0.05, 0.04, 'concrete', 0.05);
   slab(b, B.f, at(5.75), 0.05, 2.25, 3.95, 0.05, 'stone');
-  const signs = {main: {y0: 3.35, y1: 3.95, outM: 0.05, mount: 'board' as const}};
-  faceRetailBay(b, B, at(7.95), at(11.9), [0.1, 3.25], {front: 'canal', setbackM: ARCADE_V, paint: '#2d2b2b', door: false, signs: {}}); // no way in, no lettering
-  faceRetailBay(b, B, at(12.95), at(16.45), [0.1, 3.25], {front: 'canal', setbackM: ARCADE_V, paint: '#2d2b2b', door: false, signs: {}}); // no way in, no lettering
-  faceRetailBay(b, B, at(17.1), at(23.3), [0.1, 3.25], {front: 'canal', setbackM: ARCADE_V, paint: '#6d2a22', signs});
-  const C = face(K.fr([0.7, 7.47], [0.7, ARCADE_V]), 0.02, LINTEL, 'blue');
-  faceRetailBay(b, C, 0.1, 4.75, [0.1, 2.7], {front: 'corner', setbackM: 0.7, paint: '#eeeae0', signs: {main: {y0: 2.95, y1: 3.75, outM: 0.05, mount: 'board'}}});
-  wall(b, K.fr([U, ARCADE_V], [U, 0]), 0.02, LINTEL, 'brick'); wall(b, K.fr([0, 7.47], [0.7, 7.47]), 0.02, LINTEL, 'brick');
+  faceRetailBay(b, B, at(7.95), at(11.9), [0.1, 3.25], {front: 'canal', setbackM: V, paint: '#2d2b2b', door: false, signs: {}}); // no way in, no lettering
+  faceRetailBay(b, B, at(12.95), at(16.45), [0.1, 3.25], {front: 'canal', setbackM: V, paint: '#2d2b2b', door: false, signs: {}}); // no way in, no lettering
+  faceRetailBay(b, B, at(16.95), at(19.4), [0.1, 3.25], {front: 'canal', setbackM: V, paint: '#6d2a22', signs: {}});
+  faceRetailBay(b, B, at(19.75), at(23.3), [0.1, 3.25], {front: 'canal', setbackM: V, paint: '#6d2a22', door: false, signs: {}});
+  // the snack bar on the street: a door behind the post, then its window over a tiled counter, white and blue panels above
+  const C = face(K.fr([0.7, 7.47], [0.7, V]), 0.02, LINTEL, 'blue');
+  opening(b, C, 1.0, 0.05, 1.7, 2.2, {depth: 0.12, cols: 2, edge: 0.06, back: 'sandstone', frame: 'concrete'});
+  faceRetailBay(b, C, 2.35, 4.75, [0.1, 2.28], {front: 'corner', setbackM: 0.7, paint: '#eeeae0', door: false, signs: {}});
+  storeSign(decal, 'snack-corner', '#2b3a4a', C.f, 3.55, 2.47, 1.75, 0.055, 0.04);
+  slab(b, C.f, 2.43, 2.3, 4.82, 0.6, 0.05, 'stone'); slab(b, C.f, 3.55, 0.03, 2.4, 0.92, 0.07, 'stone');
+  addPolys(b, C.f, [{pts: [[2.95, 0.05, 0.105], [3.3, 0.05, 0.105], [4.3, 0.93, 0.105], [3.95, 0.93, 0.105]]}, {pts: [[3.75, 0.05, 0.105], [4.73, 0.05, 0.105], [4.73, 0.9, 0.105]]}], 'green');
+  wall(b, K.fr([U, V], [U, 0]), 0.02, LINTEL, 'brick'); wall(b, K.fr([0, 7.47], [0.7, 7.47]), 0.02, LINTEL, 'stone');
 }
 
-function canalSide(b: BuildingTools) {
+function canalSide(b: BuildingTools, decal: Decal) {
   const G = GABLES.map((g, i) => gable(b, g, i < 3 ? LINTEL : FOOT));
   // under the box windows: two brick-set windows, and the drive to the yard
   for (const t of [1.8, 3.08]) opening(b, G[3], t, -0.92, 0.93, 1.28, {depth: 0.13, edge: 0.1});
   G[4].holes.push({t0: 0.45, t1: 4.25, y0: FOOT, y1: 1.0, depth: 5, back: 'sandstone'});
   LOGGIAS.forEach(l => loggia(b, l));
-  arcade(b); southFoot(b); oldFronts(b);
+  arcade(b, decal); southFoot(b); oldFronts(b);
 }
 
 // ---- the Haarlemmerstraat ------------------------------------------------------------------------------------------
@@ -225,7 +246,8 @@ function rest(b: BuildingTools) {
   const rows: P2[] = [[5.75, 1.5], [8.7, 1.5], [11.65, 1.5]];
   // canal wing
   wall(b, K.fr([0, 7.47], [0, 0]), LINTEL, TOP, 'brick', 0, 7.47);
-  const E = face(K.fr([0, 11], [0, 7.47]), FOOT, TOP, 'brick');
+  const E = face(K.fr([0, 11], [0, 7.47]), LINTEL, TOP, 'brick');
+  wall(b, K.fr([0, 11], [0, 7.47]), FOOT, LINTEL, 'stone'); // white painted, with a mural that is not drawn
   for (const [y0, y1] of ROWS) opening(b, E, 2.4, y0, 1.35, y1 - y0, {depth: 0.13, edge: 0.11, bars: [1.0]});
   opening(b, E, 2.4, 14.6, 1.0, 0.7, {depth: 0.13, edge: 0.1});
   band(b, K.fr([0, 11], [0, 0]), 0, 11, TOP - 0.12, TOP + 0.05, 0.08, 'copper');
@@ -255,8 +277,8 @@ function rest(b: BuildingTools) {
   for (const [x, z] of [[4, 2], [9, 8], [12, 13]]) N.prism(b, [[x + 1.2, z - 1.1], [x - 1.1, z - 1.1], [x - 1.1, z + 1.1], [x + 1.2, z + 1.1]], 4.7, 5.6, 'concrete', 'concrete');
 }
 
-export function buildHaarlemmerstraat165(b: BuildingTools) {
+export function buildHaarlemmerstraat165(b: BuildingTools, decal: Decal) {
   resetFaces();
-  canalSide(b); shoppingStreet(b); rest(b);
+  canalSide(b, decal); shoppingStreet(b); rest(b);
   flushFaces(b);
 }

@@ -3,6 +3,45 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Rounded windows on the Sarphatistraat",
+      "text": "The grey building with Albert Heijn has its long rounded windows and balconies now, above the shop, the bicycle store and the job agency on the ground floor.",
+      "where": [
+        4.91205,
+        52.36224
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-sarphatistraat-along-before.jpg",
+          "alt": "A dark grey brick office block with square windows along a wide street",
+          "caption": "Sarphatistraat — Before",
+          "guard": {
+            "target": [
+              0.5,
+              0,
+              0.5,
+              0.52
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-sarphatistraat-along-after.jpg",
+          "alt": "The same street with a light grey building and long windows with round ends",
+          "caption": "Sarphatistraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-sarphatistraat-shop-before.jpg",
+          "alt": "A dark grey brick wall with square windows over a supermarket",
+          "caption": "Albert Heijn — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-sarphatistraat-shop-after.jpg",
+          "alt": "Light grey panels with round-ended windows over the Albert Heijn entrance",
+          "caption": "Albert Heijn — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Ekoplaza on the Haarlemmerstraat corner",
       "text": "The big brick block with Ekoplaza has its own face now: white corner windows over the shops on the Haarlemmerstraat, and gables, balconies and an arcade along the Korte Prinsengracht.",
       "where": [
@@ -27,7 +66,7 @@
         },
         {
           "src": "whats-new/2026-12-22-ekoplaza-canal-after.jpg",
-          "alt": "A row of brown brick gables with white cornices and green-railed balconies behind the canal trees",
+          "alt": "A row of brown brick gables with white cornices and green-railed balconies over a white-posted arcade behind the canal trees",
           "caption": "Korte Prinsengracht — After"
         }
       ]
