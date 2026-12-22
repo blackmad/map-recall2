@@ -1,26 +1,51 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { NUDGE_MAX, brickOf, decodePaving, encodeLook, lookOf, sunlitPaving, useOf } from './looks.js';
+import type { PackedMesh } from '../ownGround/groundCell.js';
+import { tileScan } from '../look/tileScan.js';
+import { applyLooks } from './applyLooks.js';
+import { NUDGE_MAX, brickOf, decodePaving, encodeLook, lookBytes, lookOf, runOf, sunlitPaving, useOf } from './looks.js';
 
-test('only brick takes a look of its own', () => {
+test('brick and tiles take a look of their own', () => {
   assert.equal(brickOf('Straatbaksteen'), 'baked'); assert.equal(brickOf('Betonstraatstenen'), 'concrete');
-  for (const t of ['Tegels', 'Dichte deklagen', '', null]) assert.equal(brickOf(t), null);
+  assert.equal(brickOf('Tegels'), 'tile');
+  for (const t of ['Natuursteen', 'Dichte deklagen', '', null]) assert.equal(brickOf(t), null);
 });
 test('road, bay and pavement of one brick differ, and the pavement lies in running bond', () => {
   const [r, b, p] = (['road', 'bay', 'pavement'] as const).map(u => lookOf('baked', u));
   assert.equal(new Set([r, b, p].map(l => l.rgb.join())).size, 3);
-  assert.deepEqual([r.run, b.run, p.run], [false, false, true]); assert.equal(useOf('verge'), null);
+  assert.deepEqual([r.bond, b.bond, p.bond], ['herringbone', 'herringbone', 'running']); assert.equal(useOf('verge'), null);
 });
 test('a photo reading moves the colour a little, never far', () => {
-  const base = lookOf('baked', 'road').rgb, wild = lookOf('baked', 'road', [255, 10, 150], [150, 140, 130]).rgb;
+  const base = lookOf('baked', 'road').rgb, wild = lookOf('baked', 'road', 0, [255, 10, 150], [150, 140, 130]).rgb;
   wild.forEach((v, i) => assert.ok(Math.abs(v / base[i] - 1) <= NUDGE_MAX + 0.01));
-  assert.deepEqual(lookOf('baked', 'road', [150, 140, 130], [150, 140, 130]).rgb, base);
+  assert.deepEqual(lookOf('baked', 'road', 0, [150, 140, 130], [150, 140, 130]).rgb, base);
 });
 test('shade, glare and white lines are not read as paving', () => {
   assert.ok(sunlitPaving([155, 139, 132])); assert.ok(!sunlitPaving([70, 72, 85])); assert.ok(!sunlitPaving([230, 230, 228]));
 });
 test('looks round-trip, and a file for another road cell is ignored', () => {
-  const l = lookOf('concrete', 'pavement'), cell = { version: 1 as const, key: '0_0', surfaces: 9, looks: [encodeLook(4, l)] };
-  assert.deepEqual(decodePaving(cell, 9).get(4)!.rgb, l.rgb); assert.ok(decodePaving(cell, 9).get(4)!.run);
+  const l = lookOf('concrete', 'pavement', 33), cell = { version: 2 as const, key: '0_0', surfaces: 9, looks: [encodeLook(4, l)] };
+  assert.deepEqual(decodePaving(cell, 9).get(4)!.rgb, l.rgb); assert.equal(decodePaving(cell, 9).get(4)!.bond, 'running'); assert.equal(decodePaving(cell, 9).get(4)!.turn, 123);
   assert.equal(decodePaving(cell, 10).size, 0);
+});
+test('paving runs with the street, whichever way its outline starts', () => {
+  const at = (d: number, w: number, l: number) => { const a = d * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return ([[0, 0], [l, 0], [l, w], [0, w]] as const).map(([x, y]) => [x * c - y * s, x * s + y * c] as const); };
+  for (const d of [0, 24, 91, 170]) assert.ok(Math.abs(runOf(at(d, 3, 40)) - d) < 0.01, `${d}: ${runOf(at(d, 3, 40))}`);
+});
+/** Two squares side by side sharing two vertices, x 0..10 and 10..20. */
+const strip = (): PackedMesh => ({ positions: Float32Array.from([0, 0, 0, 10, 0, 0, 20, 0, 0, 0, 10, 0, 10, 10, 0, 20, 10, 0]), normals: new Float32Array(18), uvs: new Float32Array(12), indices: Uint32Array.from([0, 1, 4, 0, 4, 3, 1, 2, 5, 1, 5, 4]) });
+const square = (x: number) => ({ h: 0, rings: [[[x, 0], [x + 10, 0], [x + 10, 10], [x, 10]]] as [number, number][][] });
+test('a look stops at the edge of its surface', () => {
+  const road = lookOf('baked', 'road'), bay = lookOf('concrete', 'bay'), out = applyLooks({ klinker: strip() }, [square(0), square(10)], new Map([[0, road], [1, bay]])), m = out.klinker!;
+  assert.equal(m.indices.length, 12); assert.equal(m.positions.length / 3, 8);
+  for (let t = 0; t < 4; t++) for (let c = 0; c < 3; c++) assert.deepEqual([...m.look!.slice(m.indices[t * 3 + c] * 4, m.indices[t * 3 + c] * 4 + 4)], lookBytes(m.positions[m.indices[t * 3] * 3] + m.positions[m.indices[t * 3 + 1] * 3] + m.positions[m.indices[t * 3 + 2] * 3] < 30 ? road : bay));
+});
+test('a pavement moves to its own pattern, and one without a reading stays', () => {
+  const out = applyLooks({ paving: strip() } as Record<string, PackedMesh>, [square(0), square(10)], new Map([[0, lookOf('tile', 'pavement')]]));
+  assert.equal(out.pavingTile!.indices.length, 6); assert.equal(out.paving!.indices.length, 6); assert.equal(out.paving!.look, undefined);
+  const layers = { paving: strip() }; assert.equal(applyLooks(layers, [square(0)], new Map()), layers);
+});
+test('the drawn tile is neutral, so the colour is the surface\'s own', () => {
+  const t = tileScan(128); let sum = 0; for (let i = 0; i < t.length; i += 4) sum += t[i];
+  assert.ok(Math.abs(sum / (t.length / 4) - 128) < 1);
 });

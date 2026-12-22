@@ -13,7 +13,7 @@
 import type { BuiltCell, PackedMesh } from './groundCell.js';
 import type { BuiltFar } from './farRing.js';
 
-export interface CompactMesh { positions: Float32Array; normals: Int8Array; indices: Uint16Array | Uint32Array; colors?: Uint16Array; /** Kept for UV_LAYERS only. */ uvs?: Float32Array }
+export interface CompactMesh { positions: Float32Array; normals: Int8Array; indices: Uint16Array | Uint32Array; colors?: Uint16Array; /** Kept for UV_LAYERS only. */ uvs?: Float32Array; /** Paving look per vertex (paving/looks.ts). */ look?: Uint8Array }
 /** Layers whose uv is not the position's x, y (railTracks.ts: u across the bed's top, v along the track). */
 export const UV_LAYERS: ReadonlySet<string> = new Set(['ballast']);
 /** A mesh as the worker sends it: packed (floats, uv array) or compact. */
@@ -28,6 +28,7 @@ export function compactMesh(p: PackedMesh, keepUv = false): CompactMesh {
   const indices = vertices <= 65536 ? Uint16Array.from(p.indices) : p.indices;
   const out: CompactMesh = { positions: p.positions, normals, indices };
   if (keepUv) out.uvs = p.uvs;
+  if (p.look) out.look = p.look;
   if (p.colors) {
     const c = new Uint16Array(p.colors.length);
     // Vertex colours are authored in sRGB; three expects linear (gameGround applied this on the main thread).
@@ -38,10 +39,10 @@ export function compactMesh(p: PackedMesh, keepUv = false): CompactMesh {
 }
 
 export const gpuMeshBytes = (m: GpuMesh): number =>
-  m.positions.byteLength + m.normals.byteLength + (m.uvs ? m.uvs.byteLength : 0) + m.indices.byteLength + (m.colors?.byteLength ?? 0);
+  m.positions.byteLength + m.normals.byteLength + (m.uvs ? m.uvs.byteLength : 0) + m.indices.byteLength + (m.colors?.byteLength ?? 0) + (m.look?.byteLength ?? 0);
 
 export function gpuMeshTransferables(m: GpuMesh): ArrayBuffer[] {
-  return [m.positions.buffer, m.normals.buffer, ...(m.uvs ? [m.uvs.buffer] : []), m.indices.buffer, ...(m.colors ? [m.colors.buffer] : [])] as ArrayBuffer[];
+  return [m.positions.buffer, m.normals.buffer, ...(m.uvs ? [m.uvs.buffer] : []), m.indices.buffer, ...(m.colors ? [m.colors.buffer] : []), ...(m.look ? [m.look.buffer] : [])] as ArrayBuffer[];
 }
 
 /** The cell with compact layers; `stats.bytes` counts what is sent (the mask included). */

@@ -72,6 +72,8 @@ import { asphaltGrain, herringboneBricks, KLINKER_TONES, klinkerJitter, klinkerT
 import { SCANNED_SURFACES, scanTexture, scanOn } from '../look/scannedSurfaces.js';
 import { paintNoise } from './groundNoise.js';
 import { FLAT_GROUND_GAIN } from './groundLight.js';
+import { TILE_SCAN, tileScan } from '../look/tileScan.js';
+import { pavingLooksFlag } from '../paving/load.js';
 import { roadsFirstFlag, standInAsks, standInFate, standInWorker, STAND_IN_IN_FLIGHT } from './roadsFirst.js';
 import { RAIL_STRIPE, RAIL_TONES, railStripes, SLEEPER_TILE_M } from './railTracks.js';
 import { OverviewBlend, presenceOf, transitionOn } from '../overviewTransition/blend.js';
@@ -464,12 +466,12 @@ const RESIDENCY_STEP_M = 60;
 const CUT: Partial<Record<GroundLayer, 'r' | 'g'>> = {
   land: 'r', park: 'r', garden: 'r', wood: 'r', square: 'r', parking: 'r',
   lawn: 'r', bed: 'r', shrub: 'r', bark: 'r', sand: 'r', parkGravel: 'r', parkPath: 'r', pond: 'r', bare: 'r', turf: 'r', clay: 'r',
-  asphalt: 'g', klinker: 'g', brick: 'g', cycle: 'g', paving: 'g', gravel: 'g', kerb: 'g', paint: 'g', tram: 'g', bollard: 'g',
+  asphalt: 'g', klinker: 'g', brick: 'g', cycle: 'g', paving: 'g', klinkerRun: 'g', pavingTile: 'g', gravel: 'g', kerb: 'g', paint: 'g', tram: 'g', bollard: 'g',
 };
 /** Polygon-offset rank of coplanar ground layers (later wins), as the prototype. */
 /** Materials that are objects on the ground, not the ground: lit by the rig as is (no FLAT_GROUND_GAIN). */
 const UNGAINED = new Set(['hedge', 'furniture', 'bollard', 'tram', 'track']);
-const OFFSET: Partial<Record<GroundLayer, number>> = { deckTop: 1, park: 1, wood: 1, square: 1, parking: 1, ...PARK_RANK, klinker: 2, brick: 2, asphalt: 2, gravel: 3, cycle: 3, paving: 3, paint: 4, tram: 5, turf: 3.5, clay: 3.5 };
+const OFFSET: Partial<Record<GroundLayer, number>> = { deckTop: 1, park: 1, wood: 1, square: 1, parking: 1, ...PARK_RANK, klinker: 2, brick: 2, asphalt: 2, gravel: 3, cycle: 3, paving: 3, klinkerRun: 3, pavingTile: 3, paint: 4, tram: 5, turf: 3.5, clay: 3.5 };
 /** redDedupe (lane R5-C1, issue #262): the red on its own plane, two offset steps over the asphalt (paint and rails above it); `?redDedupe=0` keeps OFFSET. */
 export const RED_OFFSET: Partial<Record<GroundLayer, number>> = { ...OFFSET, cycle: 4, paint: 5, tram: 6 };
 /**
@@ -700,7 +702,7 @@ export class OwnGround {
   private startWorkers(root: string, early: boolean, count: number): void {
     this.manifestFollows = early && this.railRetryOn && !!this.opts.rails;
     try {
-      const init = { type: 'init', root, ...(groundParallelInitFlag() ? {} : { parallelInit: false }), planShare: groundPlanShareFlag(), deterministic: groundDeterministicFlag(), parks: this.opts.parks, rails: this.opts.rails, railRetry: this.railRetryOn, ...(this.railRetryOn && this.opts.rails ? (early ? { railManifestFollows: true } : { railManifest: [...this.store.railCells] }) : {}), farRails: farRailFlag(), farRailDrape: farRailDrapeFlag(), roads: this.opts.roads, bridgeGaps: bridgeGapsFlag(), dryWayDecks: dryWayDecksFlag(), bridgeCarry: bridgeCarryFlag(), redDedupe: redDedupeFlag(), portalClip: portalClipFlag(), portalEnds: portalEndsFlag(), rampGaps: rampGapsFlag(), groundFixes: groundFixFlags(), ...(Object.keys(groundTrialFlags()).length ? { groundTrials: groundTrialFlags() } : {}), crossings: crossingsFlag(), ...(coveredPassagesFlag() ? { coveredPassages: true } : {}), ...(levelsFlag() ? { levels: true, ...(levelsSmoothFlag() ? {} : { levelsSmooth: false }), ...(levelsHoldFlag() ? { levelsHold: true } : {}) } : {}), roadSlivers: roadSliversFlag(), openGround: openGroundFlag(), ...(groundV2Flag() ? { groundV2: true, ...(groundV2ZoneFlag() ? { groundV2Zone: groundV2ZoneFlag() } : {}) } : {}), groundExtras: groundExtrasFlag(), motorSigns: motorSignsFlag(), laneAlign: !/[?&]laneAlign=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? ''), berthReach: !/[?&]berthReach=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? ''), railSpans: railSpansFlag(), railDecks: railDecksFlag(), groundLook: this.opts.groundLook, compact: compactFlag(), detail: this.opts.detail, roadLook: roadLookFlag(), tiles: this.opts.tiles, nearTiles: this.opts.nearTiles, tileMin: TILE_MIN_TRIANGLES };
+      const init = { type: 'init', root, ...(groundParallelInitFlag() ? {} : { parallelInit: false }), planShare: groundPlanShareFlag(), deterministic: groundDeterministicFlag(), parks: this.opts.parks, rails: this.opts.rails, railRetry: this.railRetryOn, ...(this.railRetryOn && this.opts.rails ? (early ? { railManifestFollows: true } : { railManifest: [...this.store.railCells] }) : {}), farRails: farRailFlag(), farRailDrape: farRailDrapeFlag(), roads: this.opts.roads, bridgeGaps: bridgeGapsFlag(), dryWayDecks: dryWayDecksFlag(), bridgeCarry: bridgeCarryFlag(), redDedupe: redDedupeFlag(), portalClip: portalClipFlag(), portalEnds: portalEndsFlag(), rampGaps: rampGapsFlag(), groundFixes: groundFixFlags(), ...(Object.keys(groundTrialFlags()).length ? { groundTrials: groundTrialFlags() } : {}), crossings: crossingsFlag(), ...(coveredPassagesFlag() ? { coveredPassages: true } : {}), ...(levelsFlag() ? { levels: true, ...(levelsSmoothFlag() ? {} : { levelsSmooth: false }), ...(levelsHoldFlag() ? { levelsHold: true } : {}) } : {}), roadSlivers: roadSliversFlag(), openGround: openGroundFlag(), ...(groundV2Flag() ? { groundV2: true, ...(groundV2ZoneFlag() ? { groundV2Zone: groundV2ZoneFlag() } : {}) } : {}), groundExtras: groundExtrasFlag(), motorSigns: motorSignsFlag(), laneAlign: !/[?&]laneAlign=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? ''), berthReach: !/[?&]berthReach=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? ''), railSpans: railSpansFlag(), railDecks: railDecksFlag(), pavingLooks: pavingLooksFlag() && scanOn('klinker'), groundLook: this.opts.groundLook, compact: compactFlag(), detail: this.opts.detail, roadLook: roadLookFlag(), tiles: this.opts.tiles, nearTiles: this.opts.nearTiles, tileMin: TILE_MIN_TRIANGLES };
       for (let i = 0; i < count; i++) {
         const worker = new Worker(this.opts.workerUrl);
         const wi = i;
@@ -1428,11 +1430,19 @@ export class OwnGround {
     };
     // `?scans=` (look/scannedSurfaces.ts): the brick streets and bays take one scanned herringbone with relief, in their
     // own colours. Set after the table, so every painted texture keeps its random stream; the two painted ones are never uploaded.
-    const scanned = scanOn('klinker') ? ['klinker', 'brick'] : [];
+    const scanned = scanOn('klinker') ? ['klinker', 'brick', 'klinkerRun', 'pavingTile'] : [];
     if (scanned.length) {
       const map = scanTexture(THREE, 'klinker', pageTextureParams('ground', HIGH_ANISOTROPY).anisotropy, () => this.host.repaint());
       map.repeat.setScalar(1 / SCANNED_SURFACES.klinker.metres);
-      for (const layer of scanned) { M[layer].map.dispose(); M[layer].map = map; M[layer].color.set(`rgb(${(layer === 'klinker' ? lookTones.klinker : STREET_GROUND.brick.base).map(Math.round).join(',')})`); }
+      // Pavements by the city's paving register (paving/looks.ts): brick in running bond, concrete tiles. Their colour
+      // comes with each surface; the palette's pavement stands in for a surface without one.
+      const anisotropy = pageTextureParams('ground', HIGH_ANISOTROPY).anisotropy, run = scanTexture(THREE, 'klinkerRun', anisotropy, () => this.host.repaint());
+      run.repeat.setScalar(1 / SCANNED_SURFACES.klinkerRun.metres);
+      const tile = new THREE.DataTexture(tileScan(), TILE_SCAN.px, TILE_SCAN.px, THREE.RGBAFormat);
+      Object.assign(tile, { wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, magFilter: THREE.LinearFilter, minFilter: THREE.LinearMipmapLinearFilter, generateMipmaps: true, anisotropy, needsUpdate: true });
+      tile.repeat.setScalar(1 / TILE_SCAN.metres);
+      for (const [layer, map] of [['klinkerRun', run], ['pavingTile', tile]] as const) M[layer] = std({ map, color: `rgb(${lookTones.pavement.map(Math.round).join(',')})` });
+      for (const layer of ['klinker', 'brick']) { M[layer].map.dispose(); M[layer].map = map; M[layer].color.set(`rgb(${(layer === 'klinker' ? lookTones.klinker : STREET_GROUND.brick.base).map(Math.round).join(',')})`); }
     }
     for (const [layer, k] of Object.entries({ ...(redDedupeFlag() ? RED_OFFSET : OFFSET), ...(railOffsetFlag() ? RAIL_OFFSET : {}) })) Object.assign(M[layer], { polygonOffset: true, polygonOffsetFactor: -k!, polygonOffsetUnits: -2 * k! });
     // Level sunlit ground draws its palette luminance (groundLight.ts); objects standing on it keep the rig's light as the buildings do.
@@ -1614,6 +1624,7 @@ export class OwnGround {
       g.setAttribute('uv', p.uvs ? new THREE.BufferAttribute(p.uvs, 2) : new THREE.InterleavedBufferAttribute(shared, 2, 0));
       g.setAttribute('normal', new THREE.BufferAttribute(p.normals, 3, true));
       if (p.colors) g.setAttribute('color', new THREE.BufferAttribute(p.colors, 3, true));
+      if (p.look) g.setAttribute('surfaceLook', new THREE.BufferAttribute(p.look, 4, true));
       g.setIndex(new THREE.BufferAttribute(p.indices, 1));
       const sphere = boundingSphereOf(p.positions);
       g.boundingSphere = new THREE.Sphere(new THREE.Vector3(...sphere.center), sphere.radius);
@@ -1622,6 +1633,7 @@ export class OwnGround {
     g.setAttribute('position', new THREE.BufferAttribute(p.positions, 3));
     g.setAttribute('normal', new THREE.BufferAttribute(p.normals, 3));
     g.setAttribute('uv', new THREE.BufferAttribute(p.uvs, 2));
+    if (p.look) g.setAttribute('surfaceLook', new THREE.BufferAttribute(p.look, 4, true));
     if (p.colors) {
       // Vertex colours are authored in sRGB; three expects linear.
       const c = p.colors;

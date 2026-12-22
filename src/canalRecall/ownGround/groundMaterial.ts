@@ -12,6 +12,8 @@
  */
 
 import { SCAN_GLSL, SCAN_RELIEF } from '../look/scannedSurfaces.js';
+import { TURN_STEPS, MIX_STEPS } from '../paving/looks.js';
+import { FLAT_GROUND_GAIN } from './groundLight.js';
 import { MARKING_FADE_FRAGMENT, MARKING_FADE_FRAGMENT_PARS, MARKING_FADE_VERTEX, MARKING_FADE_VERTEX_PARS, markingFadeFlag, markingFadeUniforms } from '../look/markingFade.js';
 
 /** A uniform the shader edits read. */
@@ -77,6 +79,22 @@ vec3 ownFlatTone = ownFlat;
 if (ownBlend < 1.0) gl_FragColor.rgb = mix(ownFlatTone, gl_FragColor.rgb, ownBlend);
 gl_FragColor.a = ownPresence;`;
 
+/**
+ * A surface's own look on a scanned layer (paving/looks.ts lookBytes, attribute `surfaceLook`): its colour, how much its
+ * bricks differ, and the way the pattern lies. All zero, or no attribute at all: the layer's palette colour, laid east.
+ */
+const LOOK_VERTEX_PARS = `
+attribute vec4 surfaceLook;
+varying vec4 vLook;`;
+const LOOK_VERTEX = `
+vLook = vec4(0.0);
+if (surfaceLook.r > 0.0) {
+  float lookByte = floor(surfaceLook.a * 255.0 + 0.5), lookMix = mod(lookByte, ${MIX_STEPS}.0);
+  float lookTurn = (lookByte - lookMix) * ${(Math.PI / (TURN_STEPS * MIX_STEPS)).toFixed(8)}, lookC = cos(lookTurn), lookS = sin(lookTurn);
+  vMapUv = vec2(lookC * vMapUv.x + lookS * vMapUv.y, lookC * vMapUv.y - lookS * vMapUv.x);
+  vLook = vec4(pow(surfaceLook.rgb, vec3(2.2)) * ${FLAT_GROUND_GAIN.toFixed(5)}, 0.5 + 0.34 * lookMix);
+}`;
+
 /** The overview → city blend a ground material takes (OwnGround.blendMaterial). */
 export interface GroundBlend {
   blend: Uniform<number>;
@@ -125,8 +143,9 @@ export function groundProgram(m: GroundShaderMaterial, blend: GroundBlend | null
       fragment = fragment.replace('#include <color_fragment>', `#include <color_fragment>${MARKING_FADE_FRAGMENT}`);
     }
     if (scan) {
-      common += SCAN_GLSL;
-      fragment = fragment.replace('#include <map_fragment>', 'vec4 scanS = texture2D(map, vMapUv);\ndiffuseColor.rgb = scanApply(diffuseColor.rgb, scanS, 1.0);')
+      common += `${SCAN_GLSL}\nvarying vec4 vLook;`;
+      shader.vertexShader = shader.vertexShader.replace('#include <common>', `#include <common>${LOOK_VERTEX_PARS}`).replace('#include <uv_vertex>', `#include <uv_vertex>${LOOK_VERTEX}`);
+      fragment = fragment.replace('#include <map_fragment>', 'vec4 scanS = texture2D(map, vMapUv);\nif (vLook.a > 0.0) diffuseColor.rgb = vLook.rgb;\ndiffuseColor.rgb = scanApply(diffuseColor.rgb, scanS, vLook.a > 0.0 ? vLook.a : 1.0);')
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\nnormal = scanBend(normal, -vViewPosition, vMapUv, scanS, ${SCAN_RELIEF.klinker.toFixed(2)});`);
     }
     shader.fragmentShader = fragment.replace('#include <common>', common)
