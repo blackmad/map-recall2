@@ -158,8 +158,8 @@ export const LEVEL_TOL_M = { fine: 0.1, far: 0.3 } as const;
 export const FLOOR_SAMPLE_M = 2;
 /** The sleeper texture's tile (metres): the bed top's u runs 0..2·topHalf across it, v along the track. */
 export const SLEEPER_TILE_M = 3.1;
-/** Tram rails set into a paved street: the rail's foot and head over the ground (the street's own rails lie at ROAD_MARK_LIFT.rail, 6.6 cm), and how far the track's level may stand over the ground before it is a bank after all, m; `maxBridge`: the same for a bridge piece over the street drawn there (without a deck of its own that street sags to the relief); `maxSpan`: the longest bridge laid straight from street to street; `gapM`: the longest stretch between two paved pieces taken as street (half of it at a track's end). */
-export const PAVED_RAIL = { foot: 0.05, head: 0.095, maxRise: 0.6, maxBridge: 1.2, maxSpan: 40, gapM: 9 } as const;
+/** Tram rails set into a paved street: the rail's foot and head over the ground (the street's own rails lie at ROAD_MARK_LIFT.rail, 6.6 cm), and how far the track's level may stand over the ground before it is a bank after all, m; `maxBridge`: the same for a bridge piece over the street drawn there (without a deck of its own that street sags to the relief); `maxSpan`: the longest bridge laid straight from street to street; `gapM`: the longest stretch between two paved pieces taken as street (half of it at a track's end); `maxEnd`: `maxRise` near a bridge's end, where the track still climbs to a deck it no longer has. */
+export const PAVED_RAIL = { foot: 0.05, head: 0.095, maxRise: 0.6, maxBridge: 1.2, maxSpan: 40, gapM: 9, maxEnd: 1.6 } as const;
 
 /** Tones (sRGB 0..255): the ballast's grey-brown gravel, the concrete sleepers on it, the rails (also the flat overview tones). */
 // Issue #145: the sleepers were +44 levels over the ballast and read as a grey hatch from the chase camera (5-10 px a
@@ -418,13 +418,16 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
     // these pieces where no street beside them carries `embedded_rails`, and each drew a gravel bank that stopped dead in
     // the asphalt (Frederik Hendrikplantsoen; 14 km at 299 places, 2026-12-22).
     const inStreet = pts.map(() => false), onDeck = pts.map(() => false);
+    const maxRise = (i: number) => (nearDeck(i) ? PAVED_RAIL.maxEnd : PAVED_RAIL.maxRise);
+    const setIn = (i: number) => {
+      inStreet[i] = flat[i] = flat[i + 1] = true;
+    };
     if (input.paved && way.kind === 'tram' && !way.bridge) for (let i = 0; i + 1 < n; i++) {
       if (onSpan && (onSpan[i] || onSpan[i + 1])) continue;
-      if (Math.max(z[i] - ground[i], z[i + 1] - ground[i + 1]) > PAVED_RAIL.maxRise) continue;
+      if (Math.max(z[i] - ground[i], z[i + 1] - ground[i + 1]) > maxRise(i)) continue;
       const [a, b] = [pts[i], pts[i + 1]];
       if (!input.paved(a[0], a[1]) || !input.paved(b[0], b[1]) || !input.paved((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)) continue;
-      inStreet[i] = true;
-      flat[i] = flat[i + 1] = true;
+      setIn(i);
     }
     // A few metres between two such pieces (an island's nose, a kerb stone, a seam of the survey) are street too: a stub of
     // bed there stood up out of the paving as a dark splinter.
@@ -434,8 +437,8 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
       while (j + 1 < n && !inStreet[j]) j++;
       const open = i === 0 || j === n - 1, len = along[j] - along[i];
       let rise = 0, spanned = false;
-      for (let q = i; q <= j; q++) { rise = Math.max(rise, z[q] - ground[q]); spanned ||= !!onSpan && onSpan[q]; }
-      if (len <= (open ? PAVED_RAIL.gapM / 2 : PAVED_RAIL.gapM) && rise <= PAVED_RAIL.maxRise && !spanned) for (let q = i; q < j; q++) { inStreet[q] = true; flat[q] = flat[q + 1] = true; }
+      for (let q = i; q <= j; q++) { rise = Math.max(rise, z[q] - ground[q] - maxRise(Math.min(q, n - 2))); spanned ||= !!onSpan && onSpan[q]; }
+      if (len <= (open ? PAVED_RAIL.gapM / 2 : PAVED_RAIL.gapM) && rise <= 0 && !spanned) for (let q = i; q < j; q++) setIn(q);
       i = j - 1;
     }
     // On a bridge the street's deck carries the rails: a second deck with its own bed stood 0.3-0.5 m over the street and
@@ -455,6 +458,8 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
     }
     /** Is this station's rail set into a street, on either side of it? */
     const sunk = (i: number) => inStreet[i] || (i > 0 && inStreet[i - 1]);
+    // Set into the street means at the street's drawn height, not at the level a deck's end lent the station (`streetLevel`).
+    if (!way.bridge) for (let i = 0; i < n; i++) if (sunk(i)) flatZ[i] = input.pavedDeck?.(pts[i][0], pts[i][1]) ?? ground[i];
     if (onSpan) for (let i = 0; i < n; i++) if (onSpan[i]) flat[i] = false;
     // Crossing ramps (lane rails-uncover 2026-11-10): a level crossing pulls the bed onto the street (`flat`); the pieces
     // either side come down to it at the track's grade (RAIL_GRADE) instead of in one 6 m piece, which drew a V up to
