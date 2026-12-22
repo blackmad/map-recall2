@@ -258,9 +258,9 @@
     "setup.view.headingHint": "Flat map, turns with you",
     "setup.view.chase": "Chase",
     "setup.view.chaseHint": "Low 3D, behind the vehicle",
-    "setup.view.closeHint": "Low 3D, close behind you. V changes the view",
+    "setup.view.closeHint": "Low 3D, close behind you",
     "setup.view.saddle": "First person",
-    "setup.view.saddleHint": "3D, from the saddle. V changes the view",
+    "setup.view.saddleHint": "3D, from the saddle",
     "setup.view.cockpit": "Cockpit",
     "setup.view.cockpitHint": "Low 3D, over the bumper",
     "setup.route": "Route",
@@ -1112,9 +1112,9 @@
     "setup.view.headingHint": "Platte kaart, draait met je mee",
     "setup.view.chase": "Volgcam",
     "setup.view.chaseHint": "Laag 3D, achter het voertuig",
-    "setup.view.closeHint": "Laag 3D, vlak achter je. V wisselt het beeld",
+    "setup.view.closeHint": "Laag 3D, vlak achter je",
     "setup.view.saddle": "Eerste persoon",
-    "setup.view.saddleHint": "3D, vanuit het zadel. V wisselt het beeld",
+    "setup.view.saddleHint": "3D, vanuit het zadel",
     "setup.view.cockpit": "Cockpit",
     "setup.view.cockpitHint": "Laag 3D, over de motorkap",
     "setup.route": "Route",
@@ -14033,7 +14033,7 @@
           deliveryText
         );
       }
-      if (!rideHudOn() || !showMiniMap || !this._radarAvailable()) this.hud.drawCompass(ctx, this.camera);
+      if (!rideHudOn() || !this.showMiniMap || !this._radarAvailable()) this.hud.drawCompass(ctx, this.camera);
       if (showMiniMap) this._renderMinimap();
       this.vectorMap.setQuizQuietMap(!canShowPoiLabels(true, teaching));
       if (free) {
@@ -14095,7 +14095,8 @@
         attempts: this.quizAttempts,
         rule: view.restrictionNote,
         // The start's "Ride toward X" repeats the goal card beside it.
-        feedback: this.quizAttempts === 0 && view.destinationLabel && view.feedback.includes(view.destinationLabel) ? "" : view.feedback,
+        // While the question card is up it says the result itself.
+        feedback: this._prompt?.style.display === "flex" ? "" : this.quizAttempts === 0 && view.destinationLabel && view.feedback.includes(view.destinationLabel) ? "" : view.feedback,
         goal
       });
       const key = JSON.stringify(model);

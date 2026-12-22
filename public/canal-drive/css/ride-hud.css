@@ -21,7 +21,7 @@
   box-shadow: 0 2px 8px rgba(31, 28, 23, .28);
 }
 .street-sign::before { content: ''; position: absolute; inset: 3px; border: 1.5px solid rgba(255, 255, 255, .92); border-radius: 4px; pointer-events: none; }
-.street-sign-name { font-weight: 700; font-size: 28px; line-height: 1.05; letter-spacing: .01em; overflow-wrap: anywhere; }
+.street-sign-name { font-weight: 700; font-size: 28px; line-height: 1.05; letter-spacing: .01em; overflow-wrap: break-word; }
 .street-sign-sub { font-weight: 500; font-size: 16px; line-height: 1.15; opacity: .9; }
 .street-sign.medium { padding: 8px 13px 7px; }
 .street-sign.medium .street-sign-name { font-size: 22px; }
@@ -56,12 +56,14 @@
 .ride-goal-help:focus-visible { outline: 2px solid var(--day-accent-ink); outline-offset: 2px; }
 .ride-goal-help kbd { padding: 3px 6px; border-radius: 4px; background: var(--day-fill-hover); font: 700 12px/1 "JetBrains Mono", Menlo, Consolas, monospace; color: var(--day-ink-muted); }
 .compact .ride-goal { width: 280px; padding: 10px 12px 12px; }
-.stacked .ride-goal { width: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; }
-.stacked .ride-goal > .ride-goal-top, .stacked .ride-goal > .ride-goal-line { grid-column: 1 / -1; }
-.stacked .ride-goal > .street-sign { justify-self: start; }
-.stacked .ride-goal > .ride-goal-help { grid-column: 2; grid-row: 2; align-self: center; margin-top: 0; }
-.stacked .ride-here { flex-direction: row; align-items: center; justify-content: space-between; max-width: none; }
-.stacked .ride-here-sign { flex: 0 1 auto; min-width: 0; }
-.stacked .ride-notes { flex: 0 1 auto; max-width: 55%; font-size: 14px; }
+/* A phone: label, sign and distance on one line where they fit, so the card costs the road as little as it can. */
+.stacked .ride-goal { width: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 8px 12px; }
+.stacked .ride-goal-top { display: contents; }
+.stacked .ride-goal > .street-sign { order: 1; }
+.stacked .ride-goal-distance { order: 2; margin-left: auto; }
+.stacked .ride-goal > .ride-goal-line { order: 3; flex: 1 1 55%; margin: 0; }
+.stacked .ride-goal > .ride-goal-help { order: 4; margin: 0 0 0 auto; }
+.stacked .ride-here { flex-flow: row wrap; align-items: center; justify-content: space-between; max-width: none; }
+.stacked .ride-notes { font-size: 14px; }
 .compact .ride-goal-help { min-height: 44px; }
 @media (prefers-reduced-motion: reduce) { .ride-here-sign.reveal { animation: none; } }
