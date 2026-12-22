@@ -158,8 +158,8 @@ export const LEVEL_TOL_M = { fine: 0.1, far: 0.3 } as const;
 export const FLOOR_SAMPLE_M = 2;
 /** The sleeper texture's tile (metres): the bed top's u runs 0..2·topHalf across it, v along the track. */
 export const SLEEPER_TILE_M = 3.1;
-/** Tram rails set into a paved street: the rail's foot and head over the ground (the street's own rails lie at ROAD_MARK_LIFT.rail, 6.6 cm), and how far the track's level may stand over the ground before it is a bank after all, m; `maxBridge`: the same for a bridge piece over the street drawn there (without a deck of its own that street sags to the relief); `maxSpan`: the longest bridge laid straight from street to street. */
-export const PAVED_RAIL = { foot: 0.05, head: 0.095, maxRise: 0.6, maxBridge: 1.2, maxSpan: 40 } as const;
+/** Tram rails set into a paved street: the rail's foot and head over the ground (the street's own rails lie at ROAD_MARK_LIFT.rail, 6.6 cm), and how far the track's level may stand over the ground before it is a bank after all, m; `maxBridge`: the same for a bridge piece over the street drawn there (without a deck of its own that street sags to the relief); `maxSpan`: the longest bridge laid straight from street to street; `gapM`: the longest stretch between two paved pieces taken as street (half of it at a track's end). */
+export const PAVED_RAIL = { foot: 0.05, head: 0.095, maxRise: 0.6, maxBridge: 1.2, maxSpan: 40, gapM: 9 } as const;
 
 /** Tones (sRGB 0..255): the ballast's grey-brown gravel, the concrete sleepers on it, the rails (also the flat overview tones). */
 // Issue #145: the sleepers were +44 levels over the ballast and read as a grey hatch from the chase camera (5-10 px a
@@ -425,6 +425,18 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
       if (!input.paved(a[0], a[1]) || !input.paved(b[0], b[1]) || !input.paved((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)) continue;
       inStreet[i] = true;
       flat[i] = flat[i + 1] = true;
+    }
+    // A few metres between two such pieces (an island's nose, a kerb stone, a seam of the survey) are street too: a stub of
+    // bed there stood up out of the paving as a dark splinter.
+    if (input.paved && way.kind === 'tram' && !way.bridge && inStreet.some(Boolean)) for (let i = 0; i + 1 < n; i++) {
+      if (inStreet[i]) continue;
+      let j = i;
+      while (j + 1 < n && !inStreet[j]) j++;
+      const open = i === 0 || j === n - 1, len = along[j] - along[i];
+      let rise = 0, spanned = false;
+      for (let q = i; q <= j; q++) { rise = Math.max(rise, z[q] - ground[q]); spanned ||= !!onSpan && onSpan[q]; }
+      if (len <= (open ? PAVED_RAIL.gapM / 2 : PAVED_RAIL.gapM) && rise <= PAVED_RAIL.maxRise && !spanned) for (let q = i; q < j; q++) { inStreet[q] = true; flat[q] = flat[q + 1] = true; }
+      i = j - 1;
     }
     // On a bridge the street's deck carries the rails: a second deck with its own bed stood 0.3-0.5 m over the street and
     // ended in a step at both quays (the Plantage bridge, 52.36738,4.90690).

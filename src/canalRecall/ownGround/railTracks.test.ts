@@ -277,6 +277,10 @@ test('a tram track on a paved street draws its rails in the surface and no grave
   const heads = xs(m.track).map((x, k) => [x, m.track.positions[m.track.indices[k] * 3 + 2]]).filter(([x]) => x >= 20).map(([, z]) => z);
   assert.ok(Math.max(...heads) <= 0.1, `rails lie in the street (${Math.max(...heads)})`);
   assert.ok(Math.abs((m.stats.inStreetMetres ?? 0) - 20) < 1e-6);
+  // A gap of a few metres in the paving leaves no stub of bed; a longer one keeps its bed.
+  const fine = (paved: (x: number) => boolean) => railMeshes({ ways: [{ ...tram, points: Array.from({ length: 11 }, (_, i) => [i * 4, 0] as [number, number]) }], inCell: () => true, height: () => 0, paved });
+  assert.equal(fine(x => x < 19 || x > 21).ballast.indices.length, 0);
+  assert.ok(fine(x => x < 9 || x > 31).ballast.indices.length > 0);
   // Nothing paved, or a railway: byte for byte as before.
   assert.deepEqual(build('tram', () => false).ballast, all.ballast);
   assert.deepEqual(build('rail', () => true).ballast, build('rail').ballast);
