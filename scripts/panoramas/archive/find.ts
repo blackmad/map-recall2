@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import { findPands, lngLatToRd, neighbourhood, pointInRing, type Footprint, type Rd } from '../../pand-reference/core.ts';
 import { pickWall, rankPanosWithYears } from '../../pand-reference/select.ts';
 import { orderRecencyFirst } from '../../../src/canalRecall/panoramas/recency.ts';
-import { archivedImage, archivedNear, imageUrl, openForReading, toRecord, type PanoRow, type Size } from './store.ts';
+import { archivedImage, archivedNear, imageUrl, openForReading, resizedImage, toRecord, type PanoRow, type Size } from './store.ts';
 
 const args = process.argv.slice(2), opt = (k: string) => args.find(a => a.startsWith(`--${k}=`))?.slice(k.length + 3);
 const what = args.filter(a => !a.startsWith('--')).join(' ').trim();
@@ -66,7 +66,7 @@ if (args.includes('--json')) console.log(JSON.stringify(list.slice(0, top), null
 if (!list.length) { console.error('nothing stored there'); process.exit(1); }
 const out = opt('out');
 if (out) {
-  const bytes = archivedImage(imageUrl(list[0].path, size));
+  const url = imageUrl(list[0].path, size), bytes = archivedImage(url) ?? await resizedImage(url);
   if (!bytes) { console.error(`the best capture is not stored at ${size} px`); process.exit(1); }
   fs.writeFileSync(out, bytes); console.error(`saved ${out}`);
 }

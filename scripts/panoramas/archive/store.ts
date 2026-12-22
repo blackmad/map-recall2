@@ -139,6 +139,30 @@ export function archivedImage(url: string): Buffer | null {
   } catch { reader = null; return null; }
 }
 
+/**
+ * A smaller size made from the stored 8000 px image, or null. The archive keeps only the largest size (David, 2026-12-22);
+ * the result is close to the city's own smaller file but not byte for byte the same.
+ */
+export async function resizedImage(url: string): Promise<Buffer | null> {
+  const want = parseImageUrl(url);
+  if (!want || want.size === 8000) return null;
+  const full = archivedImage(imageUrl(want.path, 8000));
+  if (!full) return null;
+  try {
+    const { default: sharp } = await import('sharp');
+    return await sharp(full).resize(want.size, want.size / 2, { fit: 'fill', kernel: 'lanczos3' }).jpeg({ quality: 92, chromaSubsampling: '4:4:4' }).toBuffer();
+  } catch { return null; }
+}
+
+/**
+ * `fetch` for scripts with their own downloader: a panorama image on the drive answers without a request, anything else goes to
+ * the web. `exact` accepts only the city's own bytes, never a resized image: for scripts that record a source's checksum.
+ */
+export async function fetchPanorama(url: string, init?: RequestInit, opts: { exact?: boolean } = {}): Promise<Response> {
+  const bytes = archivedImage(url) ?? (opts.exact ? null : await resizedImage(url));
+  return bytes ? new Response(new Uint8Array(bytes), { headers: { 'content-type': 'image/jpeg', 'content-length': String(bytes.length) } }) : fetch(url, init);
+}
+
 export type PanoRow = { path: string; id: string; year: number; ts: string; lng: number; lat: number; z: number | null; x: number; y: number; heading: number; pitch: number; roll: number; surface: string; mission: string; street_m: number | null };
 /** A row as the panorama API's record, so rankPanos, loadPano and the other pickers take it unchanged. */
 export function toRecord(p: PanoRow): any {

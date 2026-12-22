@@ -27,7 +27,7 @@ const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 let stopping = false;
 for (const s of ['SIGINT', 'SIGTERM'] as const) process.on(s, () => { console.log('stopping after the images in flight'); stopping = true; });
 
-const rate = num('rate', 3), parallel = num('parallel', 2), MAX_FAILURES = 20, MIN_FREE_BYTES = 50e9;
+const rate = num('rate', 3), parallel = num('parallel', 2), MAX_FAILURES = 20, MAX_LIMITED = 5, MIN_FREE_BYTES = 50e9;
 let next = 0, failuresInARow = 0, limited = 0, serverErrors = 0;
 /** null: the server says the thing does not exist. */
 async function get(url: string): Promise<Buffer | null> {
@@ -38,7 +38,7 @@ async function get(url: string): Promise<Buffer | null> {
     try {
       const res = await fetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(90_000) });
       if (res.status === 404) { failuresInARow = 0; return null; }
-      if (res.status === 429) { limited++; console.log(`${new Date().toISOString()} rate limited (429), retry-after ${res.headers.get('retry-after') ?? 'not given'}`); }
+      if (res.status === 429) { limited++; console.log(`${new Date().toISOString()} rate limited (429), retry-after ${res.headers.get('retry-after') ?? 'not given'}`); if (limited >= MAX_LIMITED) { console.log(`stopping: the city limited us ${limited} times`); stopping = true; } }
       else if (!res.ok) { serverErrors++; console.log(`${new Date().toISOString()} HTTP ${res.status}`); }
       if (!res.ok) { wait = Math.max(wait, Math.min(Number(res.headers.get('retry-after')) || 0, 600) * 1000); throw new Error(`HTTP ${res.status}`); }
       const b = Buffer.from(await res.arrayBuffer()), length = Number(res.headers.get('content-length'));
@@ -112,6 +112,8 @@ async function list(db: DatabaseSync) {
   });
 }
 
+/** Dam square (RD): each year is copied outward from here, so an unfinished copy is whole in the middle. */
+const DAM = { x: 121390, y: 487360 };
 function plan(db: DatabaseSync) {
   const years = (args.get('years') ?? '').split(',').map(Number).filter(Boolean), sizes = (args.get('sizes') ?? '4000').split(',').map(Number) as Size[];
   const reach = num('street', 20), gap = num('gap', 0), box = args.get('bbox')?.split(',').map(Number);
@@ -122,6 +124,7 @@ function plan(db: DatabaseSync) {
       .all(y, reach, ...(box ? [box[0], box[2], box[1], box[3]] : [])) as unknown as PanoRow[];
     const kept = thin(rows, gap);
     console.log(`${y}: ${rows.length} captures within ${reach} m of a street, ${kept.length} at least ${gap} m apart`);
+    kept.sort((a, b) => Math.hypot(a.x - DAM.x, a.y - DAM.y) - Math.hypot(b.x - DAM.x, b.y - DAM.y));
     for (const r of kept) chosen.push(r);
   }
   console.log(`${chosen.length} captures x ${sizes.length} sizes = ${chosen.length * sizes.length} images`);

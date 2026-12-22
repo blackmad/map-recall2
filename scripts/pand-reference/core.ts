@@ -4,7 +4,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import { lngLatToRd, rdToLngLat } from '../../src/canalRecall/facade/rdNew.ts';
-import { archivedImage } from '../panoramas/archive/store.ts';
+import { archivedImage, resizedImage } from '../panoramas/archive/store.ts';
 
 export type Rd = { x: number; y: number };
 /** Panorama/API cache; `PAND_REFERENCE_CACHE` points every worktree at one shared cache (the main checkout's is ~4 GB). */
@@ -69,13 +69,16 @@ export async function purgeFiles(files: Iterable<string>): Promise<{ files: numb
   return { files: n, bytes };
 }
 let cacheWarned = false;
-/** The panorama archive on the external drive first (images only, docs/panorama-archive.md), then the disk cache, then the web. */
+/** The panorama archive on the external drive first (images only, docs/panorama-archive.md), then the disk cache, then the
+ *  archive's 8000 px image resized, then the web. */
 export async function cachedBytes(url: string, ext: string): Promise<Buffer> {
   const archived = ext === '.jpg' ? archivedImage(url) : null;
   if (archived) return archived;
   const file = cachePath(url, ext);
   if (ext === '.jpg') panoTracker.touched?.add(file);
   try { return await fs.readFile(file); } catch { /* miss */ }
+  const resized = ext === '.jpg' ? await resizedImage(url) : null;
+  if (resized) return resized;
   if (ext === '.jpg' && http.offlineImages) throw new Error(`offline images: panorama cache miss ${url}`);
   const bytes = await get(url);
   try {
