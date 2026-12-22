@@ -53,3 +53,28 @@ test('the committed engine bundle fetches every decoration extract ownWorldView.
   assert.ok(files.includes('retail-bays.json'), 'ownWorldView.ts loads retail-bays.json');
   for (const f of files) assert.ok(bundle.includes(`"${f}"`) || bundle.includes(`'${f}'`) || bundle.includes(f), `engine.bundle.js lacks ${f}: npm run build:canal-engine`);
 });
+
+// Lane house-bays-20261222 (notes afa819d5, c10dbaf2, e7d76eca): a per-house recipe model (catalogue ordinary-<pand>)
+// that baked its own shopfront hid the live shop as tall dark panes. Pinned: Haarlemmerdijk 41 and 45 draw live bays.
+test('Haarlemmerdijk 41 and 45 (per-house models) have live open bays', () => {
+  const x = read('public/data/extracts/amsterdam/retail-bays.json') as RetailBaysExtract;
+  for (const pand of ['0363100012177663', '0363100012177659'])
+    assert.ok(x.bays[pand]?.some(b => b.model === `ordinary-${pand}` && b.mode === 'open'), pand);
+});
+
+// The count of installed per-house models whose pand has a live shop row but whose intent still bakes a plain
+// shopfront may only fall (2026-12-22: 168 shop pands under per-house models, 98 with a convertible shopfront; after the migration 4 Bilderdijkstraat houses keep it: their slot fails the open-edges gate).
+export const BAKED_SHOPFRONT_HOUSES_CEILING = 4;
+test('installed per-house recipe shops still baking a plain shopfront stay under the ceiling', () => {
+  const shops = read('public/data/extracts/amsterdam/shop-templates.json') as { buildings: Record<string, unknown> };
+  const models = (read('public/canal-drive/ordinary-buildings-data/catalogue.json') as { models: Array<{ source?: string; recipe?: { id?: string } }> }).models;
+  let n = 0;
+  for (const m of models) {
+    if (m.source !== 'building-recipes' || !m.recipe?.id) continue;
+    const f = path.join(ROOT, 'scripts/building-recipes/houses', m.recipe.id, 'intent.json');
+    if (!fs.existsSync(f)) continue;
+    const intent = JSON.parse(fs.readFileSync(f, 'utf8')) as { pandId?: string; fronts?: Array<{ shopfront?: unknown }> };
+    if (intent.pandId && shops.buildings[`NL.IMBAG.Pand.${intent.pandId}`] && intent.fronts?.some(fr => fr.shopfront)) n++;
+  }
+  assert.ok(n <= BAKED_SHOPFRONT_HOUSES_CEILING, `${n} > ${BAKED_SHOPFRONT_HOUSES_CEILING}`);
+});

@@ -34,15 +34,6 @@
    "hoist": true,
    "id": "front0",
    "partyClip": true,
-   "shopfront": {
-    "colour": "#2f2c29",
-    "fascia": true,
-    "name": "De Kookboekhandel",
-    "entrance": "centre",
-    "glazing": "split",
-    "stallriser": "low",
-    "evidence": "auto-place: osm-only (winkelfunctie, woonfunctie, shop=books); fascia colour measured on the strip 2022-12-15 span 1463-1640"
-   },
    "storeyHeights": [
     4.3,
     2.7,
@@ -57,7 +48,11 @@
    ],
    "windowShare": 0.74,
    "windowSurround": "sill",
-   "windows": "casement-sidelights-toplight"
+   "windows": "casement-sidelights-toplight",
+   "retailSlot": {
+    "paint": "#2f2c29",
+    "evidence": "auto-place: osm-only (winkelfunctie, woonfunctie, shop=books); fascia colour measured on the strip 2022-12-15 span 1463-1640"
+   }
   }
  ],
  "roof": {

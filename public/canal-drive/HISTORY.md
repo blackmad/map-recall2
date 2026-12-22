@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Shops in single-house models open up (2026-12-22)
+
+- David's notes afa819d5 (Haarlemmerdijk, "weird imposing windows"), e7d76eca (Nieuwe Spiegelstraat) and c10dbaf2 (Queer Market):
+  shops drawn as tall dark panes with no sign or room. Cause: per-house recipe models (catalogue `ordinary-<pand>`,
+  scripts/building-recipes/houses/) baked their own `shopfront`, and unlike block faces had no retail bays, so the live shop
+  layer never drew there. 168 shop pands stood under per-house models (186 of 409 models carry a shop row).
+- Fix: scripts/building-recipes/retail-slot-migrate.ts turns `shopfront` into `retailSlot` for houses with a live shop row
+  (94 converted; 4 Bilderdijkstraat houses keep theirs because the slot fails the open-edges gate); install.ts writes the
+  house's bays as houses/<id>/retail-bays.json (computed before shareMeshes, which moves the groups into frontage frames);
+  scripts/retail-bays/build.ts reads them; the houses are on allow.json as `shop-row`. 44 reinstalled here; the other 50
+  are on "Fix weak large-building models"' list and get reinstalled there with its wall and roof changes. The 56 kind
+  "large" models with shops use a different kit (asked of that thread). Ceiling test in retailBays/extracts.test.ts.
+- The default world shows the change after the world compile.
+
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
 30 random streets beside their panoramas (seed 771). Ground and shop faults went to their lanes; these three were fixed.
