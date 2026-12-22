@@ -17452,6 +17452,8 @@ float cityContactShade() {
   ];
   var THIN_FADE_FROM_PX = 1;
   var THIN_FADE_TO_PX = 2;
+  var THIN_SMOOTH_FROM_PX = 0.375;
+  var THIN_SMOOTH_TO_PX = 1;
   var THIN_TRIM_DEPTH_BIAS = 4e-6;
   var f4 = (v) => Number.isInteger(v) ? v.toFixed(1) : String(v);
   var v32 = (rgb2) => `vec3(${rgb2.map((c) => (c / 255).toFixed(4)).join(", ")})`;
@@ -17479,11 +17481,18 @@ ${THIN_OWNER_CLASSES.map((k) => `  if (c < ${f4(k.id + 0.5)}) return ${v32(k.rgb
   var FRAGMENT_FADE = (
     /* glsl */
     `
+float thinAlpha = 1.0;
 #ifdef CITY_THIN_FADE
 if (vThinM > 0.0) {
   float thinPx = vThinM * thinFocalPx / max(vFacDist, 0.01);
   float thinCover = clamp((thinPx - ${f4(THIN_FADE_FROM_PX)}) / ${f4(THIN_FADE_TO_PX - THIN_FADE_FROM_PX)}, 0.0, 1.0);
+#ifdef CITY_THIN_SMOOTH
+  thinCover = clamp((thinPx - ${f4(THIN_SMOOTH_FROM_PX)}) / ${f4(THIN_SMOOTH_TO_PX - THIN_SMOOTH_FROM_PX)}, 0.0, 1.0);
+  if (thinCover <= 0.0) discard;
+  thinAlpha = thinCover;
+#else
   if (thinCover < 1.0 && fract(dot(floor(gl_FragCoord.xy), vec2(0.754877666, 0.569840296))) >= thinCover) discard;
+#endif
 }
 #endif
 `

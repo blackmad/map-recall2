@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import { THIN_CLASS, THIN_OWNER_CLASSES, installThinFade, passHeightPx, patchThinShaders, projectionFocal11, thinCm, thinFadeCoverage, thinFocalPx, panelThinCm, thinFocalUniform } from './thinFade.ts';
+import { THIN_CLASS, THIN_OWNER_CLASSES, installThinFade, passHeightPx, patchThinShaders, projectionFocal11, thinCm, thinFadeCoverage, thinFocalPx, panelThinCm, thinFocalUniform, thinFadeSmooth } from './thinFade.ts';
 import { createCityLookMaterial, createCityUniforms } from './cityLook.ts';
 import { createLitFacadeMaterial } from '../rendererShared/litFacadeMaterial.ts';
 import { buildFeatureChunk, ORIGIN } from '../threeBuildingFeatures.ts';
@@ -197,4 +197,21 @@ test('a sliver of a panel is not a thin element (Hendrix, feedback fc2db7f2)', (
   // A 5 cm strip of two thin halves stays thin.
   const S = [{ p: [[0, 0, 0], [3, 0, 0], [3, 0, 0.05]] }, { p: [[0, 0, 0], [3, 0, 0.05], [0, 0, 0.05]] }];
   assert.deepEqual(panelThinCm(S, () => 'x'), S.map(t => thinCm(t.p[0], t.p[1], t.p[2])));
+});
+
+test('thinFade=smooth (aabfa8b4, a trial): off unless asked; the coverage goes to the sample mask, the picture\'s alpha is kept', () => {
+  const g = globalThis as { __canalRecallThinFade?: unknown };
+  assert.equal(thinFadeSmooth(), false);
+  const make = () => ({ vertexShader: 'void main() {\nvFacDist = length(p);\n}', fragmentShader: 'void main() {\nif (HL_GHOST(vHighlight)) discard;\n}', uniforms: {} });
+  const usual = installThinFade(make(), false, { debug: null });
+  assert.equal(usual.alphaToCoverage, undefined);
+  assert.ok(!('CITY_THIN_SMOOTH' in usual.defines));
+  try {
+    g.__canalRecallThinFade = 'smooth';
+    const m = installThinFade(make(), false, { debug: null });
+    assert.equal(m.alphaToCoverage, true);
+    assert.ok('CITY_THIN_SMOOTH' in m.defines);
+    assert.deepEqual([m.blending, m.blendSrc, m.blendDst, m.blendSrcAlpha, m.blendDstAlpha], [5, 201, 200, 200, 201]);
+    assert.match(m.fragmentShader, /gl_FragColor\.a = thinAlpha;\n#endif\n\}$/);
+  } finally { delete g.__canalRecallThinFade; }
 });

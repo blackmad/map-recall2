@@ -14,6 +14,11 @@ The older open notes: 13 on flicker, and six shop corrections made on 17 Decembe
 - **"Business crashing into window" (0560d7e1, Hazenstraat):** not a front fault. The kit chunk of the tile a ride starts in could install before the
   ground heights were known, and `setGroundBase` left kit chunks out of its one-time rebuild: those houses stood at z 0 all ride long (14 of 16
   compared were off, by up to 0.9 m). They are rebuilt like the rest. It shows only when riding in from elsewhere, so a frame at the note misses it.
+- **Far flicker, a trial (aabfa8b4; `?thinFade=smooth`, off by default):** `scripts/frame/crawl.ts` rides 13 frames of 7 cm and compares them with the same
+  ride at four times the pixels. On Frederik Hendrikstraat the strongest flicker beyond 40 m was the thin fade itself: it drops pixels in a pattern fixed to
+  the screen from two pixels wide down, so shop window bars and door posts turn into dots. The trial fades only below one pixel, through the sample mask:
+  jumps of over 60 shades 2,219 to 902 pixels, strong flicker 4,134 to 2,655, and the picture is nearer the reference. Buiten Oranjestraat
+  (7f9ec75c) stays about the same (1.90 % and 2.01 %). What is left is ordinary edges at four samples a pixel.
 - **Shop corrections:** Nortvi and Freitag (bags), Balanzs (yoga), Simit Paleis (Turkish bakery) as `NOTE_FIXES`; 91bd835d changed tenant since, from
   Jantje to Meneer van Galen (licence 2026-08-26). `boutique-refine.json`, staged 2026-12-20, had never been merged: 0 of its 305 shops were
   live. `build-boutique-refine.ts --publish-staged` merges it. They show once the world is compiled (seen with `?world=live`).

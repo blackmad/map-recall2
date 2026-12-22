@@ -620,8 +620,9 @@ All 191 open notes are triaged by screenshot (lane per note, what is visible, la
   started: 596f6b58 bikes, ebb742c7 Foam door. No in-game frames were taken for
   this lane (memory pressure): ride the reported poses before closing those notes.
 - **Building faces.** Flicker, measured 2026-12-22 (`scripts/frame/flicker.ts`): 7f9ec75c, aabfa8b4, 244c11dc,
-  9749f3b9, 06bc9b79, f65f4e97, 5be13f74 and 4d29f506 show under 100 fighting pixels standing still; what moves is detail smaller than
-  a pixel (window bars, railings, cornices), about 2 % of the picture. Fading that detail with distance trades sharpness: David's call. 4f960194 is
+  9749f3b9, 06bc9b79, f65f4e97, 5be13f74 and 4d29f506 show under 100 fighting pixels standing still. On the move the strongest part is the
+  thin fade's own dots: a trial, `?thinFade=smooth`, waits for David's yes. Before it becomes the default: the view from the air the fade was made for
+  (`s3-slab-user` in abSpots.ts), a phone, and its cost per frame. 4f960194 is
   real: two pilasters of `rijksmuseum.glb` left of the passage share a plane (2,074 pixels; `facade()` meets `passageFront`). Party walls and
   cornices at roof level still overlap in places (15 m2 at 4.894216,52.365198). Party-wall audit: 5,800 gaps over 5 cm left city-wide (4,025 in
   the data, 1,775 drawn, mostly 2 m porch openings). Blank-wall census over 40366714, a31904f5, 652f792d, e98014f0,
