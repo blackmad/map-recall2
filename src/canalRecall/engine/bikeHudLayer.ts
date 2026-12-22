@@ -5,7 +5,7 @@
 // at true size round the eye, and the wheel turning with the steer; 2 draw calls, ~1k triangles.
 
 import { BOAT_HUD_WHEEL_AXIS, BOAT_HUD_WHEEL_HUB, BOAT_HUD_WHEEL_TURN, boatHudGeometry } from './boatHud';
-import { BIKE_HUD_BAR_FROM_EYE, BIKE_HUD_PUSH, BIKE_HUD_STEER_AXIS, bikeHudGeometry, bikeHudLayout, enuToBody, type MeshArrays } from './bikeHud';
+import { bagDropM, BIKE_HUD_BAGS, BIKE_HUD_BAR_FROM_EYE, BIKE_HUD_PUSH, BIKE_HUD_STEER_AXIS, bikeCargoGeometry, bikeHudGeometry, bikeHudLayout, enuToBody, type MeshArrays } from './bikeHud';
 
 export interface BikeHudFrame {
   /** What the rider is on: the bike's bars (default) or the boat's helm. */
@@ -18,6 +18,8 @@ export interface BikeHudFrame {
   bodyBearingDeg: number;
   lookYawDeg: number;
   lookDownDeg: number;
+  /** A delivery shift's crate and the bags in it; null or absent: no crate. */
+  cargo?: number | null;
   steer: number;
   lean: number;
   bobM: number;
@@ -80,6 +82,31 @@ export class BikeHudLayer {
     this.scene.add(this.sky, this.sun, this.sun.target);
   }
 
+  private cargo: { root: any; bags: Array<{ mesh: any; since: number }> } | null = null;
+  /** The crate on the bars and its bags, made for the first shift; a bag added drops in, one handed over is gone. */
+  private stepCargo(count: number | null | undefined): void {
+    if (count == null) { if (this.cargo) this.cargo.root.visible = false; return; }
+    if (!this.cargo) {
+      const g = bikeCargoGeometry(), root = new this.THREE.Group();
+      root.add(this.mesh(g.crate));
+      const bags = BIKE_HUD_BAGS.map(() => { const mesh = this.mesh(g.bag); mesh.visible = false; root.add(mesh); return { mesh, since: 0 }; });
+      this.steerGroup.add(root);
+      this.cargo = { root, bags };
+    }
+    const now = performance.now();
+    this.cargo.root.visible = true;
+    let added = 0;
+    this.cargo.bags.forEach((bag, i) => {
+      const on = i < count;
+      // Bags put in together land one after the other.
+      if (on && !bag.mesh.visible) bag.since = now + 400 + 260 * added++;
+      bag.mesh.visible = on;
+      const [x, y, z] = BIKE_HUD_BAGS[i];
+      bag.mesh.position.set(x, y + bagDropM((now - bag.since) / 1000), z);
+      bag.mesh.rotation.y = (i - 1.5) * 0.12;
+    });
+  }
+
   /** The boat's hull and wheel, made on the first boat frame. */
   private boatRig(): { root: any; wheel: any; tilt: any } {
     if (this.boat) return this.boat;
@@ -102,6 +129,7 @@ export class BikeHudLayer {
     const onBoat = frame.kind === 'boat';
     this.rig.visible = !onBoat;
     if (this.boat) this.boat.root.visible = onBoat;
+    if (!onBoat) this.stepCargo(frame.cargo);
     const key = `${frame.fovDeg.toFixed(2)}|${aspect.toFixed(4)}`;
     if (key !== this.layoutKey) {
       this.layoutKey = key;
