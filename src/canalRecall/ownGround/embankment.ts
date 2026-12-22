@@ -10,6 +10,7 @@ import type { Vec2 } from './surface.js';
 
 /** `pts` from the bridge's end back to where the survey is level; `nap` the level at each; `l`, `r` the level width each side (m); `bl`, `br` how far the bank may run out beyond it (BANK_MAX_M when absent; less beside a path below); `f` where the raised ground starts, `e` where the surveyed deck over it ends: metres behind the first point, and the slant (more per metre to the left). */
 export interface Embankment { id: string; pts: [number, number][]; nap: number[]; l: number; r: number; bl?: number; br?: number; f?: [number, number]; e?: [number, number] }
+export const EMBANKMENTS = STRIPS as unknown as readonly Embankment[];
 /** Beside the strip the bank falls off at this many metres out per metre down. */
 export const BANK_RUN = 1.5;
 /** The strip's bank reaches no further than this, metres. */

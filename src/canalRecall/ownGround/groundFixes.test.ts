@@ -44,20 +44,19 @@ test('groundFixFlags: on unless the URL says 0', () => {
   assert.deepEqual(groundFixOptions({ deckCaps: false, floatBound: true }), { deckCaps: false });
 });
 
-test('groundSettle trial: default off, enabled by ?groundSettle=1|true|on', () => {
-  assert.ok((GROUND_TRIALS as readonly string[]).includes('groundSettle'));
-  assert.equal(TRIAL_DEFAULTS_ON.has('groundSettle'), false);
-  assert.equal(trialOn(undefined, 'groundSettle'), false);
-  assert.equal(trialOn({}, 'groundSettle'), false);
-  assert.deepEqual(groundTrialFlags(''), {});
-  assert.deepEqual(groundTrialFlags('?groundSettle=0'), {});
-  assert.deepEqual(groundTrialOptions(groundTrialFlags('')), {});
-  for (const q of ['?groundSettle=1', '?foo=bar&groundSettle=true', '?groundSettle=on']) {
-    const flags = groundTrialFlags(q);
-    assert.deepEqual(flags, { groundSettle: true });
-    assert.equal(trialOn(flags, 'groundSettle'), true);
-    assert.deepEqual(groundTrialOptions(flags), { trials: { groundSettle: true } });
+test('groundSettle and bankFacing: on by default (2026-12-22), off by ?<name>=0|false|off', () => {
+  for (const t of ['groundSettle', 'bankFacing'] as const) {
+    assert.ok(TRIAL_DEFAULTS_ON.has(t));
+    assert.equal(trialOn(undefined, t), true);
+    assert.deepEqual(groundTrialFlags(`?${t}=1`), {});
+    for (const v of ['0', 'false', 'off']) {
+      const flags = groundTrialFlags(`?foo=bar&${t}=${v}`);
+      assert.deepEqual(flags, { [t]: false });
+      assert.equal(trialOn(flags, t), false);
+      assert.deepEqual(groundTrialOptions(flags), { trials: { [t]: false } });
+    }
   }
+  assert.deepEqual(groundTrialOptions(groundTrialFlags('')), {});
 });
 
 test('parallelRuns: tunnel ways side by side are one slot', () => {

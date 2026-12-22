@@ -34,7 +34,11 @@ const cached = (store: GroundStore) => {
 // And without the fb-bridges-20261119 options (groundFixes.ts): splitting ground across the deck side blend (deckSideFine)
 // closes part of the Nauernaseweg, Van der Madeweg and Langbroekdreef gaps on its own.
 // And without the sunk tops (decks.ts sinkCoveredTop, 2026-12-19): the grey top over BRU0007's carriageway was part of its gap.
-const on = new GroundStore(read, { roads: true }), dryOn = new GroundStore(read, { roads: true, dryWayDecks: true }), off = new GroundStore(read, { roads: true, coveredTops: false, bridgeGaps: false, pleinRails: false, bankClimb: false, deckSideFine: false, wetNearDecks: false, coveredTopTone: false, railCentre: false });
+// And without the measured decks (stackDecks.ts, 2026-12-22): one carries the Langbroekdreef (way 9538865), its floors and ramps close the gap
+// with it, and the before read 138.8 m² there against 175.5 without them.
+// And without the settled ground and the bank facings (groundFixes.ts, on since 2026-12-22): the land under the road took part of the Nieuwe
+// Leeuwarderweg's gap away (232.8 m² against 306.5).
+const on = new GroundStore(read, { roads: true }), dryOn = new GroundStore(read, { roads: true, dryWayDecks: true }), off = new GroundStore(read, { roads: true, coveredTops: false, bridgeGaps: false, pleinRails: false, bankClimb: false, deckSideFine: false, wetNearDecks: false, coveredTopTone: false, railCentre: false, stackDecks: false, trials: { groundSettle: false, bankFacing: false } });
 await on.init(); await dryOn.init(); await off.init();
 const cellOn = cached(on), cellDry = cached(dryOn), cellOff = cached(off);
 let failed = 0;

@@ -1,0 +1,19 @@
+{
+ "pair": "wn-railway-bank",
+ "sheet": "blind-railway-bank-20261222",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "Blind review by a separate agent that did not build the change (A/B in random order, the published JPEGs themselves, beside the 2025 street photo): the after closer to the photo, high confidence. An earlier version, with grass, won 2 of 2 views. Remaining faults named: the kerb between the bank and the path is broken into pieces, dark teeth along the edge of the path (both sides), the bushes are a flat painted slope.",
+ "valid": true,
+ "after": 1,
+ "before": 0,
+ "ties": 0,
+ "pairs": [
+  {
+   "row": "barentszstraat",
+   "before": "77053198a4307a809a612ccf95a8c3c507763f5e",
+   "after": "3ab9e766160bd45dabd4e1e47a43dceb84161a0b"
+  }
+ ]
+}
