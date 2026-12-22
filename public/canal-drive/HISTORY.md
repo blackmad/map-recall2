@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Stadsschouwburg, Paradiso and De Papegaai built again from street photos (2026-12-22)
+
+First batch of the "most ridden past, least like the real thing" list (David, 22 Dec: "feel free to spin up a landmark or kit lane"; De Papegaai
+after his Kalverstraat ride: "this looks like a poorly modeled church?").
+
+- **Shared kit:** `scripts/landmarks/masonry-front-kit.ts`: a `Front` is one wall seen from outside, with openings cut through, glazing set back in
+  the reveal, surrounds, hoods, voussoirs, mouldings, dentils and columns. The builders place pieces where the photo shows them.
+- **Stadsschouwburg** (`stadsschouwburg-builder.ts`, 37.8k triangles, 489 KB): two BAG panden, so the old fire station on the Marnixstraat and the
+  Rabozaal over the Lijnbaansgracht are in it. The space under the Rabozaal is really open (`stadsschouwburg-spec.json` `throughPassages`). The
+  windows of the service tower beside the Rabozaal are a guess: no photo sees them.
+- **Paradiso** (`paradiso-builder.ts`, 27.1k triangles): clock gable, stone portal, nave, round canal end, veranda and stage entrance.
+- **De Papegaai** (`de-papegaai-builder.ts`, 3.5k triangles): a hidden church, so only the 4.2 m stone front on the Kalverstraat shows. The old model
+  was 14 m high with two rows of windows; 3DBAG has the entrance at 9.9 m. Now doors, gable, one traceried window, the parrot and Saint Joseph.
+
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
 30 random streets beside their panoramas (seed 771). Ground and shop faults went to their lanes; these three were fixed.

@@ -740,11 +740,16 @@
   }
  },
  "paradiso": {
+  "sourceHash": "2f83b913e3d45011",
+  "buildVersion": 3,
+  "bytes": 143156,
+  "triangles": 7206,
+  "far": true,
   "lod2": {
-   "sourceHash": "a558c5ec9983b429",
+   "sourceHash": "2f83b913e3d45011",
    "buildVersion": 6,
-   "bytes": 4244,
-   "triangles": 64
+   "bytes": 10892,
+   "triangles": 239
   }
  },
  "melkweg": {
@@ -997,15 +1002,16 @@
   }
  },
  "stadsschouwburg": {
-  "sourceHash": "4d6bb742edb9367e",
-  "buildVersion": 2,
-  "bytes": 39076,
-  "triangles": 950,
+  "sourceHash": "2ce875ac19bdd7c6",
+  "buildVersion": 3,
+  "bytes": 253792,
+  "triangles": 15853,
+  "far": true,
   "lod2": {
-   "sourceHash": "4d6bb742edb9367e",
+   "sourceHash": "2ce875ac19bdd7c6",
    "buildVersion": 6,
-   "bytes": 10132,
-   "triangles": 424
+   "bytes": 31652,
+   "triangles": 1408
   }
  },
  "tuschinski": {
@@ -1066,11 +1072,15 @@
   }
  },
  "de-papegaai": {
+  "sourceHash": "e9632ef0fbfc2eb5",
+  "buildVersion": 2,
+  "bytes": 29744,
+  "triangles": 965,
   "lod2": {
-   "sourceHash": "e8bc3274432beae2",
+   "sourceHash": "e9632ef0fbfc2eb5",
    "buildVersion": 6,
-   "bytes": 4252,
-   "triangles": 76
+   "bytes": 10868,
+   "triangles": 405
   }
  },
  "de-hallen": {

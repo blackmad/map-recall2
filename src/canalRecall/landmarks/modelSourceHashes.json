@@ -1,5 +1,5 @@
 {
-  "toolchain": "1848ecad32d0e65ab448cc6620c417027028f473413cb654c5e86821a371e6c1",
+  "toolchain": "9a7681eb106b3fb456bcbce8c035cc222799d96029c34f7824aa88bcbe2a6da1",
   "models": {
     "abn-amro-hoofdkantoor": "7c4d295be5942aea3f67bb7e27173678ee012e79581cd7a1435885812e58482d",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -171,7 +171,7 @@
     "de-nederlandsche-bank": "27c1391dc2e4fdbbf62e47cb75d854c9aa8ae2fa284c3132111a6fa364671e50",
     "de-nieuwe-liefde": "96c5389c98425d6eb9f2cb37e4dce5c06b594b8e7f9876950c90e60ab663edc8",
     "de-otter": "2f34d7373db642f308106b4bc12e046dae68bd23c9baaf82bb421135c4156103",
-    "de-papegaai": "986c9d7e04168f1e9ad9e0938883899e6a0388dd45672e107cd5bbb30b3071dd",
+    "de-papegaai": "1037909d543539a13bbb80ce4bc198669fed4cc22bce33c7e9f95bede6a01333",
     "de-piramides": "b83a741b668c02b3bad83d712fa0b31097e462de2748786f80d2521834c1507e",
     "de-rede": "0570dbb598030c0826c18f4911ca3061495442f1a675ed8f1deb74996b77cb45",
     "de-roos": "298ffe21d2df8c386456f30b6540efafc65d66ac51adcfab52fccffa17c7eee5",
@@ -682,7 +682,7 @@
     "palace-on-the-dam": "c9230aaa93f8244b6605500b781054186514880be45fd25aa57a4c3199f0ef6c",
     "paleis-van-justitie": "35dd5b66415a08cf99d370e9b90c88100d6b3ef742fb29cf4ed0770245555659",
     "panamalaan-10": "ca9017b089bc67d4f9299d507093735cb4fda4cd5c3a1e8cc1204a9791895984",
-    "paradiso": "513668f9a80916bc77ea98d7df118a9c47619b39b178e62e3aed7d03b79e48f7",
+    "paradiso": "6614c5c8bd32fd1cbddd5a512a4f83a69c190356dc69b1358f05231014ef75b2",
     "park-centraal-stadhouderskade": "7e6b3a21cc7e8c68e8f405f120e6e1b964051c8d0edb6e6143a774877f127bb2",
     "parnassusweg-220": "8300c8562ae2b3a1df5e74cf5033dbb0b168bcf480664205ab1e3a5b947cf384",
     "passage-central": "862dd6565bfc39918484d0a2d9b9b6e8e20d2c83a6436606617598697a14792d",
@@ -831,7 +831,7 @@
     "stadsbank-van-lening": "a22765492c7e00b1dd19acf2fbf4accb289556ed309254f7718df439216b891f",
     "stadsloket-nieuw-west": "84b8fcc8b221c651dffff6c37c9feab8b2af008c8a0853d9f0e159ce18ae3bb1",
     "stadsloket-zuid": "ba19a987c53505010e14e2e22065b0931109b04d3ff4812cff5fe63a73ddee3d",
-    "stadsschouwburg": "fd5851a51ae97c6bd87d1a1b0da022a36f48cab4b84b6035a6e67faccf756329",
+    "stadsschouwburg": "775088c7b938003c41a82caa3dafb195c14642d53bb27d70ffa3b4491474c6e6",
     "stationsplein-paviljoens": "72a3404ec761f02f8ae3a97bdccefd165b03140a24645d4ba71faaadbd4d0b4b",
     "stedelijk-museum": "8e507a1bbedc534f33924306974f11e2265e394797184765803fa668e98be6ff",
     "straat-museum": "f5e52d8895a42ebef097035e91391040336f392416d269b8e89370cfa3127546",

@@ -470,21 +470,52 @@
         4.883800679368446,
         52.36216899080454
       ],
-      "headingDegrees": 37.75613184714064,
-      "lengthMetres": 38.545097684005455,
-      "widthMetres": 20.61145838101024
+      "headingDegrees": 38,
+      "lengthMetres": 38.4,
+      "widthMetres": 20.6
     },
     "groundAltitudeMetres": 0,
-    "facingOffsetDegrees": 90,
+    "facingOffsetDegrees": 0,
     "attribution": {
       "title": "Paradiso",
       "author": "Map Recall",
       "sourceUrl": "https://www.paradiso.nl/en/info/about-us/paradiso-vandaag",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original flat-colour low-poly reconstruction using visual references and OpenStreetMap footprint alignment. Approximate architectural dimensions, no reference image textures or imported geometry."
+      "modifications": "Original texture-free geometry on the BAG outline and 3DBAG heights: front block with clock gable and stone portal, nave, round canal end and the steel side annex, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
     },
-    "bagYear": 1880
+    "bagYear": 1880,
+    "spatialSuppression": false,
+    "surveyed": {
+      "anchor": [
+        4.883800679368446,
+        52.36216899080454
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG pand 0363100012169473 (CC0) and 3DBAG LoD2.2 (CC BY 4.0; ground +0.475 m NAP, front eaves 18.5 m, nave eaves 13.7 m, ridge 19.1 m) in native east/south metres. Fronts read from Gemeente Amsterdam panoramas (CC BY 4.0) of 2024-12-11 and 2025-07-14."
+    },
+    "heightMetres": 21.2,
+    "galleryView": {
+      "theta": 0.75,
+      "phi": 1.2
+    },
+    "materialOverrides": {
+      "brick": "#8c6653",
+      "ochre": "#c9925c",
+      "red": "#8a4a3a",
+      "stone": "#c3bca9",
+      "white": "#e6e0d0",
+      "concrete": "#8f918e",
+      "bronze": "#9a5f36",
+      "slate": "#5f666b",
+      "greyBrick": "#5b6164",
+      "dark": "#2f3638",
+      "copper": "#3d4649",
+      "pink": "#d65a9b",
+      "blue": "#3f6fae",
+      "green": "#3f8f63",
+      "glass": "#6f98a6"
+    }
   },
   {
     "id": "melkweg",
@@ -1872,28 +1903,52 @@
         4.881898232685734,
         52.36435694049734
       ],
-      "headingDegrees": 52.40783486526533,
-      "lengthMetres": 54.077617043745775,
-      "widthMetres": 104.27101523772704
+      "headingDegrees": 143,
+      "lengthMetres": 104.4,
+      "widthMetres": 57.4
     },
     "surveyed": {
       "anchor": [
         4.881898232685734,
         52.36435694049734
       ],
-      "northOffsetDegrees": -37.59216513473467
+      "northOffsetDegrees": 0,
+      "source": "BAG panden 0363100012168738 and 0363100012173457 (CC0) and 3DBAG LoD2.2 (CC BY 4.0; ground +1.27 m NAP, front cornice 16 m, auditorium 26 m, Rabozaal 36 m) in native east/south metres. Fronts read from Gemeente Amsterdam panoramas (CC BY 4.0) of 2020-2025."
     },
     "groundAltitudeMetres": 0,
-    "facingOffsetDegrees": 90,
+    "facingOffsetDegrees": 0,
     "attribution": {
       "title": "Stadsschouwburg Amsterdam",
       "author": "Map Recall",
       "sourceUrl": "https://ita.nl/nl/stadsschouwburg-amsterdam/geschiedenis-van-het-huis",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original flat-colour low-poly reconstruction using museum and venue photographs for architectural silhouette and OpenStreetMap polygons for placement. Includes the full mapped venue footprint; dimensions and roof ornament are approximate."
+      "modifications": "Original texture-free geometry on the BAG outlines and 3DBAG heights: Leidseplein front with lantern towers and loggia, turrets, Marnixstraat side, foyer pavilion, service wings, former fire station and Rabozaal, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
     },
-    "bagYear": 1894
+    "bagYear": 1894,
+    "heightMetres": 36,
+    "galleryView": {
+      "theta": 0.9,
+      "phi": 1.2
+    },
+    "materialOverrides": {
+      "brick": "#a95c47",
+      "ochre": "#d3a567",
+      "red": "#9c4d3b",
+      "greyBrick": "#8d6b62",
+      "stone": "#d9cfb9",
+      "white": "#eee9dc",
+      "concrete": "#8f979a",
+      "slate": "#59636d",
+      "copper": "#5b3d40",
+      "frame": "#ece5d2",
+      "dark": "#2e3638",
+      "green": "#2f4a42",
+      "bronze": "#22322d",
+      "canopyGlass": "#3f9c86",
+      "glass": "#6f98ae",
+      "gold": "#4d565c"
+    }
   },
   {
     "id": "tuschinski",
@@ -2204,7 +2259,7 @@
         52.3712251052276
       ],
       "northOffsetDegrees": 0,
-      "source": "Actual OSM church outline and tower part; local east/south metre coordinates"
+      "source": "BAG pand 0363100012253747 (CC0) and 3DBAG LoD2.2 (CC BY 4.0; ground +1.33 m NAP) in native east/south metres. Front read from Gemeente Amsterdam panoramas (CC BY 4.0) of 2020-2025."
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 90,
@@ -2214,9 +2269,26 @@
       "sourceUrl": "https://www.nicolaas-parochie.nl/papegaai/over-ons/gebouw/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free reconstruction from official church photographs and OSM footprints (ODbL). Mapped maximum height from 3DBAG; wall/roof division and decorative details approximate. No reference pixels or model geometry imported."
+      "modifications": "Original texture-free geometry on the BAG outline and 3DBAG heights: neo-gothic Kalverstraat front with doors, traceried window, parrot and Saint Joseph, passage and hidden hall, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
     },
-    "bagYear": 1848
+    "bagYear": 1848,
+    "materialOverrides": {
+      "brick": "#8f5f4c",
+      "stone": "#a9a9a4",
+      "concrete": "#83847f",
+      "white": "#c3c3bd",
+      "dark": "#33302d",
+      "gold": "#d6a53c",
+      "blue": "#3d63a8",
+      "green": "#7c8c70",
+      "slate": "#5a626b",
+      "glass": "#7d948c",
+      "bronze": "#7a3f2f"
+    },
+    "galleryView": {
+      "theta": 1.35,
+      "phi": 1.4
+    }
   },
   {
     "id": "de-hallen",
