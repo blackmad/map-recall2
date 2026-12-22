@@ -35672,7 +35672,7 @@
       "source": "PDOK BAG 0363100012185418 footprint and 3DBAG LoD2.2 surfaces, native east/south metres from the footprint vertex mean."
     },
     "materialOverrides": {
-      "brick": "#a8786a",
+      "brick": "#98665a",
       "red": "#7d4c3f",
       "greyBrick": "#62686d",
       "stone": "#e6e3d8",
@@ -121115,7 +121115,7 @@
     },
     "bagYear": 2016,
     "materialOverrides": {
-      "brick": "#7d6157",
+      "brick": "#6e564c",
       "glass": "#4f7288",
       "canopyGlass": "#a9c0c9",
       "frame": "#363d41",

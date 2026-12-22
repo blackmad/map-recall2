@@ -9,7 +9,7 @@
  },
  "surveyedSource": "Plan and heights: BAG pand 0363100012243823 (CC0) and 3DBAG LoD2.2 (CC BY 4.0). Fronts: Gemeente Amsterdam panoramas (CC BY 4.0) of 2025-06-30, 2025-10-01, 2021-12-24 and 2019-12-12, listed in scripts/landmarks/volewijkshof-builder.ts; per wall in scripts/landmarks/volewijkshof-inventory.json.",
  "materialOverrides": {
-  "brick": "#7d6157",
+  "brick": "#6e564c",
   "glass": "#4f7288",
   "canopyGlass": "#a9c0c9",
   "frame": "#363d41",

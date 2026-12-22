@@ -2839,7 +2839,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   },
   // Lane big-r4-20261206: Volewijkshof (Noord, 2016). Crops in artifacts/landmark-briefs/volewijkshof (landmark-brief.ts).
   volewijkshof: {
-    brick: {slot: 'brick', measured: '#7d6157', why: 'warm dark brown brick with purple headers: sunlit 2025 bays read #7d6d6c under a cyan cast, the sunlit south-east end #ecd2ca, shade #393741; drawn between, with the cast taken off'},
+    brick: {slot: 'brick', measured: '#6e564c', why: 'warm dark brown brick with purple headers: sunlit 2025 bays read #7d6d6c under a cyan cast, the sunlit south-east end #ecd2ca, shade #393741; drawn between, with the cast taken off'},
     glass: {slot: 'glass', why: 'window and shop glass'},
     canopyGlass: {slot: 'glass', why: 'palette name only: the frosted lower lights of the tall windows'},
     frame: {slot: 'frame', measured: '#363d41', why: 'dark aluminium window frames and shop mullions'},
@@ -3577,7 +3577,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     glass: {slot: 'glass', why: 'sash and shop glazing'},
   },
   'jodenbreestraat-11': {
-    brick: {slot: 'brick', measured: '#a8786a', why: 'the red-brown brick of every street and canal front (sunlit 2017 crop #c2937a, overcast 2025 darker)'},
+    brick: {slot: 'brick', measured: '#98665a', why: 'the red-brown brick of every street and canal front (sunlit 2017 crop #c2937a, overcast 2025 darker)'},
     red: {slot: 'brick', measured: '#7d4c3f', why: 'palette name only: the darker, damp brick of the quay wall'},
     greyBrick: {slot: 'stone', measured: '#62686d', why: 'palette name only: the dark grey stone base of the Jumbo corner'},
     stone: {slot: 'stucco', measured: '#e6e3d8', why: 'palette name only: light bands, screen boxes and copings'},

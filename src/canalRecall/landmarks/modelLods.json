@@ -4166,9 +4166,9 @@
   }
  },
  "jodenbreestraat-11": {
-  "sourceHash": "f3db45afbaf8e18c",
+  "sourceHash": "4baf0e7c25063f7e",
   "buildVersion": 3,
-  "bytes": 213336,
+  "bytes": 213340,
   "triangles": 12850,
   "far": true
  },
@@ -7896,13 +7896,13 @@
   }
  },
  "volewijkshof": {
-  "sourceHash": "986a7bd3dc44892b",
+  "sourceHash": "2d88a6fc134db7ae",
   "buildVersion": 3,
   "bytes": 167852,
   "triangles": 10717,
   "far": true,
   "lod2": {
-   "sourceHash": "986a7bd3dc44892b",
+   "sourceHash": "2d88a6fc134db7ae",
    "buildVersion": 6,
    "bytes": 32232,
    "triangles": 1500
