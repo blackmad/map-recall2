@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { HOME_DOOR, homeDoorHex, homeDoorsEnabled, layHomeDoors, piecesBeside, planHomeDoors, type AddressUnit } from './homeDoors.js';
 import { retailDoor, retailFrontTris, retailWindowBays, wallDoorTris } from './retailFront.js';
+import { RETAIL_TEMPLATES } from './retailTemplates.js';
 
 const S = 'Ceintuurbaan', home = (nr: number, t?: number, street = S): AddressUnit => ({ street, nr, use: 'woonfunctie', t }), shop = (nr: number, t?: number): AddressUnit => ({ street: S, nr, use: 'winkelfunctie', t });
 
@@ -68,4 +69,15 @@ test('the front draws glass and its own door clear of the homes\' doors, the boa
   assert.deepEqual(plain, retailFrontTris({ template: 'boutique', seed: 'x', word: 'WAX BAR' }, e, s0, s1, 0, 3.6), 'no doors: byte-identical');
   assert.ok(wallDoorTris([{ a0: 1, a1: 2.6, leaves: 2 }], e, 0, 3.6, 'x').length > 20);
   assert.equal(homeDoorHex('a', '#123456'), homeDoorHex('a', '#123456'));
+});
+
+test('no shop puts its street goods in front of a home\'s door (the A-board of De Nieuwe Boekhandel)', () => {
+  const e = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1 }, bad: string[] = [];
+  for (const template of RETAIL_TEMPLATES) for (const homeDoors of [[{ a0: 5.2, a1: 6.8, leaves: 2 as const }], [{ a0: 0.2, a1: 1.15, leaves: 1 as const }]]) {
+    const [{ a0, a1 }] = homeDoors;
+    const tris = retailFrontTris({ template, seed: 'x', homeDoors }, e, 0, 7, 0, 3.6);
+    // Out of the wall (y is negative outward here) past the frames, under the door's head, over its middle.
+    if (tris.some(t => t.p.every(q => -q[1] > 0.25 && q[2] < 1.9) && Math.max(...t.p.map(q => q[0])) > a0 + 0.1 && Math.min(...t.p.map(q => q[0])) < a1 - 0.1)) bad.push(`${template}@${a0}`);
+  }
+  assert.deepEqual(bad, []);
 });

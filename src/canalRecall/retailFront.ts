@@ -1617,13 +1617,15 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
       if (look.bladeGlyph && input.letters !== undefined) for (const side of [1, -1] as const) b.sideGlyph(look.bladeGlyph, at + side * 0.047, side, 0.42, (z0 + z1) / 2, Math.min(0.42, (z1 - z0) * 0.76), input.letters, look.bladeInk ?? '#d0101b', calibrateFasciaHex(look.blade), look.lit);
     }
   }
+  // homeDoors.ts: nothing of the shop's stands on the pavement before a home's door (De Nieuwe Boekhandel's A-board).
+  const street = input.homeDoors?.length ? piecesBeside(s0, s1, input.homeDoors) : pieces;
   if (props?.outside) {
-    const runs = pieces.flatMap(([p0, p1]) => door && door.a0 >= p0 && door.a1 <= p1 ? [[p0 + 0.1, door.a0 - 0.32], [door.a1 + 0.32, p1 - 0.1]] : [[p0 + 0.1, p1 - 0.1]] as Array<[number, number]>).filter(([r0, r1]) => r1 - r0 > 0.5) as Array<[number, number]>;
+    const runs = street.flatMap(([p0, p1]) => door && door.a0 >= p0 && door.a1 <= p1 ? [[p0 + 0.1, door.a0 - 0.32], [door.a1 + 0.32, p1 - 0.1]] : [[p0 + 0.1, p1 - 0.1]] as Array<[number, number]>).filter(([r0, r1]) => r1 - r0 > 0.5) as Array<[number, number]>;
     const fleet = input.bike?.cls === 'rental' ? input.bike.fleetHex : undefined, frames = new Set<string>(BIKE_HEXES);
     const pave = base + propPavementLift();
     b.put(outsideProps(props, runs, input.seed, input.pavementM), q => [q[0], q[1], pave + q[2]], fleet ? hex => (frames.has(hex) ? fleet : hex) : undefined);
   } else if (!far) {
-    const [p0, p1] = sd ? [...pieces].sort((p, q) => (q[1] - q[0]) - (p[1] - p[0]))[0] : [s0, s1];
+    const [p0, p1] = sd || input.homeDoors?.length ? [...street].sort((p, q) => (q[1] - q[0]) - (p[1] - p[0]))[0] : [s0, s1];
     pavement(b, look, p0, p1, base + propPavementLift(), input.seed);
   }
   return b.out;
