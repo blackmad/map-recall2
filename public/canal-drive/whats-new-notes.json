@@ -3,6 +3,99 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Park paths in asphalt and gravel",
+      "text": "Paths in the parks were drawn as pale tiles. They now show what lies there: grey asphalt, with sandy gravel beside it where the city laid that. It changes paths in 101 parks. Some 550 stretches of road drawn as brick are asphalt now too.",
+      "where": [
+        4.8591,
+        52.3552
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-park-paths-vondelpark-before.jpg",
+          "alt": "Vondelpark before: a wide path of pale tiles under the trees",
+          "caption": "Vondelpark — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-park-paths-vondelpark-after.jpg",
+          "alt": "The same path in dark asphalt with sandy strips along the trees",
+          "caption": "Vondelpark — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-park-paths-frankendael-before.jpg",
+          "alt": "Park Frankendael before: a path of cream tiles",
+          "caption": "Park Frankendael — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-park-paths-frankendael-after.jpg",
+          "alt": "The same path in smooth grey asphalt",
+          "caption": "Park Frankendael — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Painted parking lines",
+      "text": "Parking bays now have their painted lines, dashed, dotted or solid as on the street, read from the aerial photo. Where cars or shade hide a street's lines and its neighbours do not tell, none are drawn.",
+      "where": [
+        4.98768,
+        52.299468
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-bay-lines-wamelplein-before.jpg",
+          "alt": "Wamelplein before: a car park of bare brick",
+          "caption": "Wamelplein — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-bay-lines-wamelplein-after.jpg",
+          "alt": "The same car park with short white marks between the bays and a dashed line along the lane",
+          "caption": "Wamelplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-bay-lines-polsbroekstraat-before.jpg",
+          "alt": "Polsbroekstraat before: parking bays without lines",
+          "caption": "Polsbroekstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-bay-lines-polsbroekstraat-after.jpg",
+          "alt": "The same bays with dashed white lines between them",
+          "caption": "Polsbroekstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Plants and benches on seven more streets",
+      "text": "The Nieuwendammerdijk, the Haarlemmerdijk, four streets in the Jordaan and the Roemer Visscherstraat now have the climbing plants, shrubs, pots and benches that stand there on the street photos, more than 500 of them.",
+      "where": [
+        4.883022,
+        52.378894
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-plants-boomdwarsstraat-before.jpg",
+          "alt": "Tweede Boomdwarsstraat before: a bare front",
+          "caption": "Tweede Boomdwarsstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-plants-boomdwarsstraat-after.jpg",
+          "alt": "The same front with a shrub and a climbing rose beside the door",
+          "caption": "Tweede Boomdwarsstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-plants-haarlemmerdijk-before.jpg",
+          "alt": "Haarlemmerdijk before: shop fronts without plants",
+          "caption": "Haarlemmerdijk — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-plants-haarlemmerdijk-after.jpg",
+          "alt": "The same fronts with a climbing plant beside the shop window",
+          "caption": "Haarlemmerdijk — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Every street in its own bricks and tiles",
       "text": "Roads, parking bays and pavements across the city now show the material that really lies there: brown brick, redder brick in the bays, brick or grey tiles on the pavement, laid along the street. It comes from the city's own paving register, and the shade from aerial photos.",
       "where": [
@@ -35,7 +128,7 @@
     {
       "date": "2026-12-22",
       "title": "Plants and benches along the Van Houweningenstraat",
-      "text": "The pots, shrubs, climbing plants, benches and scooters on the Van Houweningenstraat now stand where they stood on the 2024 street photos. It is the first street to get them.",
+      "text": "The pots, shrubs, climbing plants, benches and scooters on the Van Houweningenstraat now stand where they stood on the 2024 street photos.",
       "where": [
         4.87104,
         52.37342

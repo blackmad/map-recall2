@@ -78,6 +78,7 @@ import { seamPasses, skirtSeams, type SeamEdge } from './seamTears.js';
 import { raiseGreenBeds } from './greenBeds.js';
 import { V2_SURFACE_LAYERS } from './groundV2Loader.js';
 import type { PhotoEvidence } from './photoEvidence.js';
+import { bayLinePaint, type BayLine } from '../paving/bayLines.js';
 import { buildSurveyMarkings, crossingStripPoints, SURVEY_MARKINGS, type SurveyMarkingStats } from './surveyMarkings.js';
 import type { DeckSurface, GroundSurface, HeightFn, Vec2 } from './surface.js';
 import { sourceTracing, triangleSources, type GroundSource } from './sourceTrace.js';
@@ -248,6 +249,8 @@ export interface CellInput {
   roadsAround?: readonly (RoadCell | null)[];
   /** road-marks-v1 nodes of the 3×3 neighbourhood (roadMarks.ts): crossings, signals, give-way and stop nodes. */
   marks?: readonly RoadMark[];
+  /** White paint round the parking bays, read off the aerial photo (paving/bayLines.ts); near cells only. */
+  bayLines?: readonly BayLine[];
   /** rail-v1 tracks through the cell (railTracks.ts): ballast bed, rails, a slab under bridge track. */
   rails?: readonly RailWay[];
   /** The 3×3 neighbourhood's tracks (railProfile.ts solves the levels on their graph, so cells agree at a seam). */
@@ -989,6 +992,10 @@ export function buildCell(input: CellInput): BuiltCell {
     add('paint', mk.paint, 'nodePaint'); add('cycle', mk.red, 'cycleCross');
     surveyRed = mk.red;
     surveyMarks = mk.stats;
+  }
+  if (roadIndex && lod === 0 && input.bayLines?.length) {
+    const street = new Set<unknown>(['parking', 'carriage', 'cycle']);
+    add('paint', bayLinePaint(input.bayLines, (x, y) => onMark(x, y) + ROAD_MARK_LIFT.paint, (x, y) => street.has(roadIndex.classAt(x, y))), 'nodePaint');
   }
   // The fietspad's red across the junction mouths the survey calls rijbaan (cycleThrough.ts; look over accuracy).
   let through: ThroughStats | null = null, strips: StripStats | null = null;

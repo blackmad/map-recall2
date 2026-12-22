@@ -1,7 +1,7 @@
 /**
  * Writes each surface's look into a built ground cell (lane street-realism, 2026-12-22): the bricks of the carriageways
  * and bays keep their layer, the pavements move from the one `paving` layer to running-bond brick (`klinkerRun`) or
- * concrete tiles (`pavingTile`). Runs in the worker after the cell is built, so the ground's own passes and audits see
+ * concrete tiles (`pavingTile`), or to `asphalt` or `gravel` where a footpath has no pieces at all. Runs in the worker after the cell is built, so the ground's own passes and audits see
  * the layers they always saw. A triangle belongs to the surface its centre lies in; a vertex two surfaces share is
  * doubled, so a look never blends over an edge. Pure.
  */
@@ -41,6 +41,8 @@ export function surfaceFinder(surfaces: readonly LookSurface[], looks: ReadonlyM
 
 /** Where a look's triangles are drawn, given the layer they were built in; null leaves them as they are. */
 export function lookLayer(from: string, look: SurfaceLook): string | null {
+  if (look.bond === 'asphalt') return from === 'asphalt' ? null : 'asphalt';
+  if (look.bond === 'gravel') return from === 'paving' ? 'gravel' : null;
   // The register says brick where the older survey still says asphalt: the brick is drawn.
   if (from === 'asphalt') return look.bond === 'herringbone' ? 'klinker' : null;
   if (from === 'klinker' || from === 'brick') return look.bond === 'herringbone' ? from : null;
@@ -93,7 +95,7 @@ export function applyLooks<L extends Layers>(layers: L, surfaces: readonly LookS
     }
     if (to.size === 1 && to.has('')) { out[layer] = join(out[layer], m); continue; }
     for (const [target, d] of to) {
-      const own = target === '' ? layer : target, looked = own !== 'paving' && own !== 'asphalt';
+      const own = target === '' ? layer : target, looked = own !== 'paving' && own !== 'asphalt' && own !== 'gravel';
       out[own] = join(out[own], gather(m, d.take, looked ? d.look : null));
       if (!looked) delete out[own]!.look;
     }

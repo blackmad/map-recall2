@@ -10,8 +10,11 @@ import type { RoadClass } from '../ownGround/roadCells.js';
 
 export const PAVING_EXTRACT = 'paving-v1';
 export type RGB = readonly [number, number, number];
-/** How the pieces lie: herringbone, running bond (both bricks) or 30 x 30 cm concrete tiles in half bond. */
-export const BONDS = ['herringbone', 'running', 'tile'] as const;
+/**
+ * How the pieces lie: herringbone, running bond (both bricks) or 30 x 30 cm concrete tiles in half bond. The last two have no
+ * pieces: a footpath of asphalt, or of gravel, loam or shells, which the road cells call tiles. The extract holds the index: add at the end.
+ */
+export const BONDS = ['herringbone', 'running', 'tile', 'asphalt', 'gravel'] as const;
 export type Bond = (typeof BONDS)[number];
 /** `mix` 0..1: how far the bricks differ from each other. `turn`: the pattern's own x axis, degrees in [0, 180) from east. */
 export interface SurfaceLook { rgb: RGB; mix: number; bond: Bond; turn: number }
@@ -25,6 +28,20 @@ export function brickOf(typePlus: string | null | undefined): Brick | null {
   const t = (typePlus ?? '').toLowerCase();
   return t.startsWith('straatbaksteen') ? 'baked' : t.startsWith('betonstraatste') ? 'concrete' : t.startsWith('tegels') ? 'tile' : null;
 }
+export type Cover = 'asphalt' | 'gravel';
+/** The register's `typePlus` of a surface without pieces: asphalt, or half paved (`Samenhangend`: loam and gravel decks, `Los`: grit, shells). */
+export function coverOf(typePlus: string | null | undefined): Cover | null {
+  const t = (typePlus ?? '').toLowerCase();
+  return /^(dichte deklagen|oppervlakbehandeling asfalt|zoab)/.test(t) ? 'asphalt' : t === 'samenhangend' || t === 'los' ? 'gravel' : null;
+}
+/** The same from the national survey's `fysiek voorkomen` and its `plus`, which know every path the city's register leaves out. */
+export function surveyOf(fysiek: string, plus: string): Brick | Cover | null {
+  if (fysiek === 'gesloten verharding') return plus === 'cementbeton' ? null : 'asphalt';
+  if (fysiek === 'half verhard') return plus === 'grasklinkers' ? null : 'gravel';
+  if (fysiek === 'onverhard') return plus === 'boomschors' ? null : 'gravel';
+  return plus === 'tegels' ? 'tile' : plus === 'betonstraatstenen' ? 'concrete' : plus === 'gebakken klinkers' ? 'baked' : null;
+}
+export const coverLook = (c: Cover): SurfaceLook => ({ rgb: [0, 0, 0], mix: 0, bond: c, turn: 0 });
 export type Use = 'road' | 'bay' | 'pavement';
 export const useOf = (c: RoadClass): Use | null => (c === 'carriage' || c === 'cycle' ? 'road' : c === 'parking' ? 'bay' : c === 'foot' || c === 'pedestrian' || c === 'square' || c === 'driveway' ? 'pavement' : null);
 
@@ -50,7 +67,7 @@ export function runOf(ring: readonly (readonly [number, number])[]): number {
   return ((axis * 180 / Math.PI) % 180 + 180) % 180;
 }
 /** The herringbone's rows of points lie across the traffic (its bricks at 45 degrees); a pavement's courses run across it, from kerb to wall. */
-const TURN: Readonly<Record<Bond, number>> = { herringbone: 90, running: 90, tile: 90 };
+const TURN: Readonly<Record<Bond, number>> = { herringbone: 90, running: 90, tile: 90, asphalt: 0, gravel: 0 };
 
 export const NUDGE_MAX = 0.12;
 

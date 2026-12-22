@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import type { PackedMesh } from '../ownGround/groundCell.js';
 import { tileScan } from '../look/tileScan.js';
 import { applyLooks } from './applyLooks.js';
-import { NUDGE_MAX, brickOf, decodePaving, encodeLook, lookBytes, lookOf, redOf, runOf, sunlitPaving, surfaceKey, useOf } from './looks.js';
+import { NUDGE_MAX, brickOf, coverLook, coverOf, decodePaving, encodeLook, lookBytes, lookOf, redOf, runOf, sunlitPaving, surfaceKey, surveyOf, useOf } from './looks.js';
 
 test('brick and tiles take a look of their own', () => {
   assert.equal(brickOf('Straatbaksteen'), 'baked'); assert.equal(brickOf('Betonstraatstenen'), 'concrete');
@@ -55,6 +55,15 @@ test('a pavement moves to its own pattern, and one without a reading stays', () 
   const out = applyLooks({ paving: strip() } as Record<string, PackedMesh>, [square(0), square(10)], new Map([[0, lookOf('tile', 'pavement')]]));
   assert.equal(out.pavingTile!.indices.length, 6); assert.equal(out.paving!.indices.length, 6); assert.equal(out.paving!.look, undefined);
   const layers = { paving: strip() }; assert.equal(applyLooks(layers, [square(0)], new Map()), layers);
+});
+test('a park path is asphalt or gravel where the register or the survey says so', () => {
+  assert.deepEqual(['Dichte deklagen', 'Oppervlakbehandeling asfalt', 'Samenhangend', 'Los', 'Tegels', ''].map(coverOf), ['asphalt', 'asphalt', 'gravel', 'gravel', null, null]);
+  assert.deepEqual([surveyOf('gesloten verharding', 'onbekend'), surveyOf('half verhard', 'schelpen'), surveyOf('open verharding', 'tegels'), surveyOf('open verharding', 'onbekend'), surveyOf('gesloten verharding', 'cementbeton')], ['asphalt', 'gravel', 'tile', null, null]);
+  const cell = { version: 2 as const, key: '0_0', looks: [encodeLook(surfaceKey(square(0).rings[0]), coverLook('asphalt')), encodeLook(surfaceKey(square(10).rings[0]), coverLook('gravel'))] };
+  const out = applyLooks({ paving: strip(), asphalt: strip() } as Record<string, PackedMesh>, [square(0), square(10)], decodePaving(cell, [square(0), square(10)]));
+  // Asphalt that was asphalt stays, whatever lies in it.
+  assert.equal(out.asphalt.indices.length, 18); assert.equal(out.gravel.indices.length, 6); assert.equal(out.paving, undefined);
+  assert.equal(out.asphalt.look, undefined); assert.equal(out.gravel.look, undefined);
 });
 test('the drawn tile is neutral, so the colour is the surface\'s own', () => {
   const t = tileScan(128); let sum = 0; for (let i = 0; i < t.length; i += 4) sum += t[i];

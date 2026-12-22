@@ -12,6 +12,7 @@
  */
 
 import { SCAN_GLSL, SCAN_RELIEF } from '../look/scannedSurfaces.js';
+import { BAY_LINE_GLSL } from '../paving/bayLines.js';
 import { TURN_STEPS, MIX_STEPS } from '../paving/looks.js';
 import { FLAT_GROUND_GAIN } from './groundLight.js';
 import { MARKING_FADE_FRAGMENT, MARKING_FADE_FRAGMENT_PARS, MARKING_FADE_VERTEX, MARKING_FADE_VERTEX_PARS, markingFadeFlag, markingFadeUniforms } from '../look/markingFade.js';
@@ -111,7 +112,7 @@ export interface GroundMarking { tone: readonly number[]; strength: number }
  * `blend`, the overview crossfade. With `scan`, the material's `map` is a scanned surface (look/scannedSurfaces.ts): tone
  * and relief over the material's own colour. Sets `customProgramCacheKey` to one key per kind.
  */
-export function groundProgram(m: GroundShaderMaterial, blend: GroundBlend | null, marking: GroundMarking | null = null, scan = false): void {
+export function groundProgram(m: GroundShaderMaterial, blend: GroundBlend | null, marking: GroundMarking | null = null, scan = false, bayLines = false): void {
   const vertex = blend?.flat === 'vertex';
   // `?markingFade=1` (look/markingFade.ts): every ground program takes the edit, so the kinds keep one program each;
   // a layer that is not a marking draws with strength 0.
@@ -148,10 +149,15 @@ export function groundProgram(m: GroundShaderMaterial, blend: GroundBlend | null
       fragment = fragment.replace('#include <map_fragment>', 'vec4 scanS = texture2D(map, vMapUv);\nif (vLook.a > 0.0) diffuseColor.rgb = vLook.rgb;\ndiffuseColor.rgb = scanApply(diffuseColor.rgb, scanS, vLook.a > 0.0 ? vLook.a : 1.0);')
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\nnormal = scanBend(normal, -vViewPosition, vMapUv, scanS, ${SCAN_RELIEF.klinker.toFixed(2)});`);
     }
+    if (bayLines) {
+      common += '\nvarying highp vec2 vBayLine;';
+      shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying highp vec2 vBayLine;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvBayLine = uv;');
+      fragment = fragment.replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>\n${BAY_LINE_GLSL}`);
+    }
     shader.fragmentShader = fragment.replace('#include <common>', common)
       .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>\n${CUT_GLSL}\n${FADE_GLSL}`);
   };
-  const key = `ownGround-ground4-${m.type}${blend ? '-blend' : ''}${scan ? '-scan' : ''}`;
+  const key = `ownGround-ground4-${m.type}${blend ? '-blend' : ''}${scan ? '-scan' : ''}${bayLines ? '-bays' : ''}`;
   m.customProgramCacheKey = () => key;
 }
 

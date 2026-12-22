@@ -10,11 +10,14 @@
 //            along the world x axis whatever the track's heading, and read as a grey hatch across the beds).
 // The geometry the GPU draws is the same.
 
+import { BAY_UV } from '../paving/bayLines.js';
 import type { BuiltCell, PackedMesh } from './groundCell.js';
 import type { BuiltFar } from './farRing.js';
 
 export interface CompactMesh { positions: Float32Array; normals: Int8Array; indices: Uint16Array | Uint32Array; colors?: Uint16Array; /** Kept for UV_LAYERS only. */ uvs?: Float32Array; /** Paving look per vertex (paving/looks.ts). */ look?: Uint8Array }
 /** Layers whose uv is not the position's x, y (railTracks.ts: u across the bed's top, v along the track). */
+/** Paint keeps its uv where it has bay lines: they carry their dashes in it (paving/bayLines.ts BAY_UV). */
+const hasBayLines = (uvs: Float32Array): boolean => { for (let i = 1; i < uvs.length; i += 2) if (uvs[i] >= BAY_UV) return true; return false; };
 export const UV_LAYERS: ReadonlySet<string> = new Set(['ballast']);
 /** A mesh as the worker sends it: packed (floats, uv array) or compact. */
 export type GpuMesh = PackedMesh | CompactMesh;
@@ -49,7 +52,7 @@ export function gpuMeshTransferables(m: GpuMesh): ArrayBuffer[] {
 export function compactCell(cell: BuiltCell): BuiltCell {
   const layers: Record<string, CompactMesh> = {};
   let bytes = cell.mask ? cell.mask.texels.byteLength : 0;
-  for (const [layer, m] of Object.entries(cell.layers)) if (m) { layers[layer] = compactMesh(m, UV_LAYERS.has(layer)); bytes += gpuMeshBytes(layers[layer]); }
+  for (const [layer, m] of Object.entries(cell.layers)) if (m) { layers[layer] = compactMesh(m, UV_LAYERS.has(layer) || (layer === 'paint' && hasBayLines(m.uvs))); bytes += gpuMeshBytes(layers[layer]); }
   return { ...cell, layers: layers as unknown as BuiltCell['layers'], stats: { ...cell.stats, bytes } };
 }
 

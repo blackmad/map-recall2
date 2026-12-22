@@ -1,5 +1,22 @@
 # Canal Recall — what is built
 
+## Park paths, painted parking lines, and plants on seven streets (2026-12-22)
+
+- **Park paths.** `roadMesh` (roadCells.ts) draws every footpath as tiles whatever the survey says. The paving extract now carries asphalt and gravel too
+  (`BONDS` 3 and 4), from the city's register, and from BGT where the register has nothing (Park Frankendael; `build-paving.ts --survey`). 8,341 surfaces
+  (118 ha) go to asphalt and 2,638 (69 ha) to gravel; inside named parks that is 68 ha in 101 of 144 parks. BGT also names the brick or tile of 4,510
+  pavements that used to borrow their neighbour's. And 550 road and bay surfaces drawn as brick are asphalt by the register: of eight looked up on
+  panoramas six show asphalt, one shows both, one does not show the road. The asphalt is still darker than the photo in Park Frankendael.
+- **Parking lines** (`bay-lines-v1`, 188 cells, 326 KB, `?bayLines=0` is the before). `scripts/street-life/build-bay-lines.ts` lays filters for four styles
+  (dashed, solid, dots, single marks) along every bay edge on the 8 cm aerial. They are strips in the paint layer; the shader leaves the gaps out, so there
+  is no extra draw call. 8,427 edges and 12,539 dividers are read; 2,900 and 8,960 more come from their neighbours within 60 m. Held out one by one, that
+  rule is right 98 % (edges) and 93 % (dividers). The first version copied a whole street's usual style and was right only 82 % on dividers; a blind
+  reviewer rejected it on the Bilderdijkkade, which lies in shade on the photo. 28,665 edges and 158,667 dividers cannot be told and stay without paint.
+- **Plants and benches:** 518 on the Nieuwendammerdijk, Haarlemmerdijk, Eerste Bloemdwarsstraat, Hazenstraat, Tweede Boomdwarsstraat, Eerste
+  Egelantiersdwarsstraat and Roemer Visscherstraat, read by eye from the panoramas. `front-sheet.ts` ranks streets by how often routes pass and makes photo
+  sheets with a bearing ruler (the panorama thumbnails are equal-angle, so bearings are linear across them); `front-notes.ts` turns the notes into readings.
+  New models: a climber that goes straight up the wall, the same in flower (only where roses were seen) and a hedge (not placed yet).
+
 ## Paving by the city's register: every road, bay and pavement in its own brick or tile (2026-12-22)
 
 David: "the clinkers have different colors/textures at each point". The game drew one dark herringbone for every brick road and one pale brick for every
