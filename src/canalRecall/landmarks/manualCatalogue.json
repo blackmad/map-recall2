@@ -3642,6 +3642,17 @@
       "northOffsetDegrees": 68.9
     },
     "groundAltitudeMetres": 0,
+    "materialOverrides": {
+      "brick": "#8f7e70",
+      "red": "#9e8f81",
+      "stone": "#aaa395",
+      "ochre": "#e8e1cb",
+      "frame": "#e9e4d4",
+      "dark": "#2b3234",
+      "glass": "#6f98a6",
+      "slate": "#5d5a5a",
+      "concrete": "#a5a49c"
+    },
     "facingOffsetDegrees": 73.47802998500472,
     "attribution": {
       "title": "Allard Pierson Museum",

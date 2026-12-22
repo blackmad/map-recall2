@@ -13,7 +13,7 @@ import {setInWindows, type SetInOptions, type SetInReport} from '../../src/canal
  * Every id here passed the gates guard (setInPartsGated) with no gate count raised.
  */
 export const SET_IN_IDS = new Map<string, Partial<SetInOptions>>([
-  ['allard-pierson', {}], ['oost-indisch-huis', {}], ['scheltema', {}],
+  ['oost-indisch-huis', {}], ['scheltema', {}],
   ['madame-tussauds', {}], ['de-dolphijn', {}], ['hemp-gallery', {}],
   ['sofitel-the-grand-1926', {}], ['trippenhuis', {}], ['hash-marihuana-hemp-museum', {}], ['ons-lieve-heer-op-solder', {}],
   ['cromhouthuizen', {}], ['roode-leeuw-damrak', {}], ['hotel-arena', {}],
@@ -43,7 +43,7 @@ export const SET_IN_DEFAULTS: Partial<SetInOptions> = {style: 'wall'};
  * of the two sources (2026-12-05): flat for all but roode-leeuw-damrak, which simplifies smaller from the cut model.
  */
 export const SET_IN_FLAT_LOD1_IDS = new Set<string>([
-  'allard-pierson', 'oost-indisch-huis', 'scheltema', 'madame-tussauds',
+  'oost-indisch-huis', 'scheltema', 'madame-tussauds',
   'de-dolphijn', 'hemp-gallery', 'sofitel-the-grand-1926', 'trippenhuis',
   'hash-marihuana-hemp-museum', 'ons-lieve-heer-op-solder', 'cromhouthuizen', 'hotel-arena',
 ]);
