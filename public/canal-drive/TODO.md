@@ -322,7 +322,7 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 ## Room kit: what is left (P1, 2026-12-22) — HISTORY "Room kit: every shop, on by default"
 
 - Time the worst single frame on a real graphics card again (0.4-0.5 s before it was spread over frames), and a ride on a phone.
-- A world recompile, so the far shells take the 569 shifted bays. If triangles hurt, `NEAR_M` in `roomKit/layer.ts` first.
+- A world recompile, so the cells take the moved bays and the chains' names. If triangles hurt, `NEAR_M` in `roomKit/layer.ts` first.
 - Doors of the ground-floor records (`groundFloorFrontTris`) still draw a panel, not the shop behind it.
 
 ## Sign bays and overhangs: what is left (P1, 2026-12-22) — HISTORY "Sign bays, rigid canopies, and the Kinkerstraat arcades"

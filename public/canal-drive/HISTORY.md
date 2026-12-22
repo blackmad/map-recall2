@@ -17,9 +17,8 @@ but not timed again. `?roomKit=0` draws the rooms of before.
 - **Slanted plots (`fit.ts`):** 71 shops on three test streets were refused, nearly all because one side wall leaves the street at a slant and a square
   room takes the corner's depth. The depth is now read every 15 cm along the glass, and a side wall may follow the slant (`tl`, `tr`). With this and
   `noteRoomWaits` (only a building whose walls still show a waiting pane builds a rooms chunk) those streets build no room chunk; the Kalverstraat ride built 74.
-- **Hand-made buildings:** the kit furnishes their open bays too (`inBay`). It showed that 569 fronts stood 29 cm off their opening, beside a strip of the
-  void's black lining: the street chunks are moved onto the building tiles' datum when placed (`streetChunks/chunkDatum.ts`), their bays were not. `placedBays`
-  moves them where the mesher reads them, because compiled world cells carry their own copy: a fix in the runtime table changes nothing.
+- **Hand-made buildings:** the kit furnishes their open bays too (`inBay`). A room stands inside the model's lined void, so a bay beside its opening shows as a
+  strip of black: PR 617 moves the 753 bays that were (`scripts/retail-bays/build.ts`). The mesher reads them as written; don't correct for it twice.
 - **Doors:** a shop's door was a near-black panel. Its leaf is now a frame round glass (`kitDoor`), and shows the room behind it or an aisle of its own.
 - **Shallow bays** (0.6-1.5 m, some 50) get a back wall and lamps: a lit window, no longer a dark hole.
 

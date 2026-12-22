@@ -1,18 +1,8 @@
 // A bay as a wall frame in a chunk's local metres (x east, y north from the origin), and live unit spans clipped to it.
-import { chunkAnchor } from '../streetChunks/chunkDatum.js';
 import type { LngLat, RetailBay } from './types.js';
 
 export const M_PER_DEG_LAT = 110_540;
 export const mPerDegLng = (lat: number) => 111_320 * Math.cos(lat * Math.PI / 180);
-
-/**
- * The bays where the game draws their model. A street chunk is moved onto the building tiles' datum as it is placed
- * (streetChunks/chunkDatum.ts, 0.29 m); its bays, written in the chunk's own datum, move with it. They did not until
- * 2026-12-22: the live fronts of 569 of the 1,040 bays stood off their openings, up to 0.29 m back in the void, with a
- * strip of its black lining beside them. Done where the mesher reads a building's bays, so the compiled cells' own copies
- * are moved too.
- */
-export const placedBays = (bays: readonly RetailBay[]): RetailBay[] => bays.map(b => b.model?.startsWith('chunk-') ? { ...b, a: chunkAnchor(b.a), b: chunkAnchor(b.b) } : b);
 
 /** The mesher's wall edge for a bay: from a (viewer's left) to b, outward normal toward the street. */
 export interface BayEdge { x0: number; y0: number; x1: number; y1: number; len: number; nx: number; ny: number; hole: false }
