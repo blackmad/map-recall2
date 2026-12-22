@@ -6986,18 +6986,32 @@
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
         "modifications": "Original texture-free low-poly reconstruction guided by official architectural imagery, with surveyed OpenStreetMap contours; no imported mesh or image textures."
       },
+      "materialOverrides": {
+        "brick": "#8b7364",
+        "red": "#965f4c",
+        "ochre": "#a8694c",
+        "stone": "#b5b3a9",
+        "concrete": "#bcb3a4",
+        "white": "#dddcd3",
+        "frame": "#a9aca3",
+        "green": "#878f8a",
+        "copper": "#a5654d",
+        "slate": "#73767a",
+        "gold": "#c79f45",
+        "dark": "#38424a"
+      },
       "bagYear": 1906,
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -69.10665130615234,
-          0,
-          -51.43000030517578
+          -68.98070526123047,
+          -1.3700000047683716,
+          -51.779541015625
         ],
         "max": [
-          69.07721710205078,
-          11.742252349853516,
-          51.439998626708984
+          69.14958953857422,
+          16.8700008392334,
+          50.71028518676758
         ]
       },
       "placement": {
@@ -7005,31 +7019,32 @@
           4.868094135610376,
           52.36705123990049
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -1.3700000047683716,
         "modelRotationDegrees": 156.43366778130144,
         "facadeBearingDegrees": 66.43,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 138.18386840820312,
-        "heightMetres": 11.742252349853516,
-        "depthMetres": 102.86999893188477,
-        "depthCoverage": 1.0046406097335432
+        "widthMetres": 138.1302947998047,
+        "heightMetres": 18.24000084400177,
+        "depthMetres": 102.48982620239258,
+        "depthCoverage": 1.0009277977696391
       },
-      "triangles": 7695,
-      "bytes": 128132,
+      "triangles": 18050,
+      "bytes": 207248,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "131dd7c8da9baf24",
+        "sourceHash": "9e8db7f5ee0cd59e",
         "buildVersion": 2,
-        "bytes": 48428,
-        "triangles": 1355
+        "bytes": 102924,
+        "triangles": 4735
       },
       "lod2": {
-        "sourceHash": "131dd7c8da9baf24",
+        "sourceHash": "9e8db7f5ee0cd59e",
         "buildVersion": 6,
-        "bytes": 9040,
-        "triangles": 327
+        "bytes": 18228,
+        "triangles": 664,
+        "cap": 700
       }
     },
     "huis-bartolotti": {
@@ -12142,8 +12157,9 @@
       "lod2": {
         "sourceHash": "1d4e4940ec6a9356",
         "buildVersion": 6,
-        "bytes": 25564,
-        "triangles": 1325
+        "bytes": 16236,
+        "triangles": 612,
+        "cap": 700
       }
     },
     "tobacco-theater": {
@@ -27773,8 +27789,6 @@
     },
     "compagnietheater": {
       "id": "compagnietheater",
-      "status": "held",
-      "heldReason": "Near-bar rework 2026-10-09: awaiting integrator review of artifacts/landmark-lanes/compagnietheater/contact.png",
       "name": "Compagnietheater",
       "landmarkId": "extract_landmarks_1455669716",
       "modelUrl": "./models/compagnietheater.glb",
@@ -27802,14 +27816,17 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "brick": "#a0613f",
-        "stone": "#cdc3a6",
-        "slate": "#575a5f",
-        "white": "#f0ede3",
+        "brick": "#9d6b55",
+        "stone": "#cfc7b4",
+        "concrete": "#98948a",
+        "white": "#eeeae0",
+        "slate": "#2b3936",
+        "greyBrick": "#55514f",
+        "red": "#b8623f",
+        "green": "#9aa09f",
+        "gold": "#f0cf85",
         "glass": "#566872",
-        "dark": "#1f2326",
-        "concrete": "#aa9f84",
-        "greyBrick": "#6b5c4d"
+        "dark": "#1f2326"
       },
       "attribution": {
         "title": "Compagnietheater",
@@ -27909,14 +27926,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -27.720108032226562,
-          0,
-          -34.67599868774414
+          -27.52985191345215,
+          -0.4000000059604645,
+          -34.99433135986328
         ],
         "max": [
-          13.59620189666748,
-          21.054000854492188,
-          15.8876953125
+          14.112383842468262,
+          20.632173538208008,
+          15.845797538757324
         ]
       },
       "placement": {
@@ -27924,33 +27941,33 @@
           4.89771,
           52.37036
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -0.4000000059604645,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 23.5,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 50.56369400024414,
-        "heightMetres": 21.054000854492188,
-        "depthMetres": 41.31630992889404,
-        "depthCoverage": 1.408670641967066
+        "widthMetres": 50.840128898620605,
+        "heightMetres": 21.032173544168472,
+        "depthMetres": 41.64223575592041,
+        "depthCoverage": 1.4197830124759772
       },
-      "triangles": 13564,
-      "bytes": 194656,
+      "triangles": 10954,
+      "bytes": 153528,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "02ec4851b9ce300a",
+        "sourceHash": "1a34933c813adfd6",
         "buildVersion": 2,
-        "bytes": 48864,
-        "triangles": 2202
+        "bytes": 68136,
+        "triangles": 2163
       },
       "lod2": {
-        "sourceHash": "02ec4851b9ce300a",
+        "sourceHash": "1a34933c813adfd6",
         "buildVersion": 6,
-        "bytes": 9564,
-        "triangles": 270
-      },
-      "held": true
+        "bytes": 11012,
+        "triangles": 309,
+        "cap": 500
+      }
     },
     "west-india-house": {
       "id": "west-india-house",

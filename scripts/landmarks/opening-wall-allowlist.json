@@ -131,8 +131,7 @@
    "outside": 8
   },
   "compagnietheater": {
-   "poke": 4,
-   "outside": 19
+   "outside": 1
   },
   "concertgebouw": {
    "poke": 11,
@@ -159,9 +158,6 @@
   },
   "de-gooyer": {
    "float": 6
-  },
-  "de-hallen": {
-   "poke": 1
   },
   "de-krakeling": {
    "outside": 1

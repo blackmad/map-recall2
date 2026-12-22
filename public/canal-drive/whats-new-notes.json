@@ -3,6 +3,68 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The Compagnietheater has its real front",
+      "text": "The old Lutheran church on the Kloveniersburgwal, now a theatre, is back as a full model: twelve tall church windows, the white pediment with its three figures and the year 1793 in Roman numerals, and two stone doorways between lanterns.",
+      "where": [
+        4.89777,
+        52.37036
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-compagnietheater-before.jpg",
+          "alt": "A blank dark brick block without a single window",
+          "caption": "Across the canal — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-compagnietheater-after.jpg",
+          "alt": "A brick and stone front with a white pediment, tall arched windows and two doorways",
+          "caption": "Across the canal — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-compagnietheater-door-before.jpg",
+          "alt": "A blank dark brick wall",
+          "caption": "Left door — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-compagnietheater-door-after.jpg",
+          "alt": "A green double door under a stone arch with a lantern on each side",
+          "caption": "Left door — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "De Hallen looks like the old tram depot",
+      "text": "The halls at the Bellamyplein were plain red walls with grey glass. Now the depot has its little castle, the brown brick gables with tall white tram doors, the stone gateway with the name inside, and the long pale hall with its high windows along the Hannie Dankbaarpassage.",
+      "where": [
+        4.86835,
+        52.3672
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-de-hallen-before.jpg",
+          "alt": "Red saw-tooth walls with grey windows",
+          "caption": "Bellamyplein — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-de-hallen-after.jpg",
+          "alt": "A brown brick castle front beside gabled tram sheds with white doors",
+          "caption": "Bellamyplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-de-hallen-gate-before.jpg",
+          "alt": "A bare red brick wall",
+          "caption": "Hannie Dankbaarpassage — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-de-hallen-gate-after.jpg",
+          "alt": "A stone arch with the name De Hallen over the way in",
+          "caption": "Hannie Dankbaarpassage — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Het Veem has its real windows and stairs",
       "text": "The big warehouse on the Van Diemenstraat had windows in the wrong groups and doorsteps sunk in the pavement. Now the windows stand in threes and twos between the five loading bays, the stairs climb to the doors from both sides, and the cellar windows are above ground. The quay side has its row of gables too.",
       "where": [

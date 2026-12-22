@@ -2331,6 +2331,20 @@
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modifications": "Original texture-free low-poly reconstruction guided by official architectural imagery, with surveyed OpenStreetMap contours; no imported mesh or image textures."
     },
+    "materialOverrides": {
+      "brick": "#8b7364",
+      "red": "#965f4c",
+      "ochre": "#a8694c",
+      "stone": "#b5b3a9",
+      "concrete": "#bcb3a4",
+      "white": "#dddcd3",
+      "frame": "#a9aca3",
+      "green": "#878f8a",
+      "copper": "#a5654d",
+      "slate": "#73767a",
+      "gold": "#c79f45",
+      "dark": "#38424a"
+    },
     "bagYear": 1906
   },
   {
@@ -15660,8 +15674,6 @@
   },
   {
     "id": "compagnietheater",
-    "status": "held",
-    "heldReason": "Near-bar rework 2026-10-09: awaiting integrator review of artifacts/landmark-lanes/compagnietheater/contact.png",
     "name": "Compagnietheater",
     "landmarkId": "extract_landmarks_1455669716",
     "modelUrl": "./models/compagnietheater.glb",
@@ -15689,14 +15701,17 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "brick": "#a0613f",
-      "stone": "#cdc3a6",
-      "slate": "#575a5f",
-      "white": "#f0ede3",
+      "brick": "#9d6b55",
+      "stone": "#cfc7b4",
+      "concrete": "#98948a",
+      "white": "#eeeae0",
+      "slate": "#2b3936",
+      "greyBrick": "#55514f",
+      "red": "#b8623f",
+      "green": "#9aa09f",
+      "gold": "#f0cf85",
       "glass": "#566872",
-      "dark": "#1f2326",
-      "concrete": "#aa9f84",
-      "greyBrick": "#6b5c4d"
+      "dark": "#1f2326"
     },
     "attribution": {
       "title": "Compagnietheater",

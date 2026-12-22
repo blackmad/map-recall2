@@ -1102,15 +1102,16 @@
   }
  },
  "de-hallen": {
-  "sourceHash": "131dd7c8da9baf24",
+  "sourceHash": "9e8db7f5ee0cd59e",
   "buildVersion": 2,
-  "bytes": 48428,
-  "triangles": 1355,
+  "bytes": 102924,
+  "triangles": 4735,
   "lod2": {
-   "sourceHash": "131dd7c8da9baf24",
+   "sourceHash": "9e8db7f5ee0cd59e",
    "buildVersion": 6,
-   "bytes": 9040,
-   "triangles": 327
+   "bytes": 18228,
+   "triangles": 664,
+   "cap": 700
   }
  },
  "huis-bartolotti": {
@@ -1749,8 +1750,9 @@
   "lod2": {
    "sourceHash": "1d4e4940ec6a9356",
    "buildVersion": 6,
-   "bytes": 25564,
-   "triangles": 1325
+   "bytes": 16236,
+   "triangles": 612,
+   "cap": 700
   }
  },
  "tobacco-theater": {
@@ -3280,15 +3282,16 @@
   }
  },
  "compagnietheater": {
-  "sourceHash": "02ec4851b9ce300a",
+  "sourceHash": "1a34933c813adfd6",
   "buildVersion": 2,
-  "bytes": 48864,
-  "triangles": 2202,
+  "bytes": 68136,
+  "triangles": 2163,
   "lod2": {
-   "sourceHash": "02ec4851b9ce300a",
+   "sourceHash": "1a34933c813adfd6",
    "buildVersion": 6,
-   "bytes": 9564,
-   "triangles": 270
+   "bytes": 11012,
+   "triangles": 309,
+   "cap": 500
   }
  },
  "west-india-house": {

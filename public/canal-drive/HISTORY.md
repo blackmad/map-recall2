@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## De Hallen and the Compagnietheater from street photos (2026-12-22)
+
+- **De Hallen** (`de-hallen-builder.ts`): the castle front, the depot gables with their tram doors, both gateways, the offices and the sixteen bays of the long hall,
+  each measured on panoramas rectified onto the pand's own walls. The walls behind the houses are plain: no photo shows them.
+- **Compagnietheater** (`compagnietheater-builder.ts`): the 1793 canal front rebuilt the same way and taken off hold. It was held since October for a look at its
+  contact sheet, not for a fault David named. The new front replaces the model that hold was about.
+- Both ship with an open pediment or parapet: a sheet with nothing under it reads as a hole in the audit, so each one has its underside.
+- Compagnietheater draws only after its world cell is compiled (52.37036, 4.89771); the old cell still holds an ordinary house there.
+
 ## Het Veem: windows, stairs and towers from street photos (2026-12-22)
 
 David's ride note 707193ab: wrong window grouping, wrong double stairs.

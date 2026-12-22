@@ -1792,8 +1792,8 @@
       "dateSource": "asset-update"
     },
     "compagnietheater": {
-      "updatedAt": "2026-10-29T12:42:47.744Z",
-      "version": "02ec4851b9ce300a",
+      "updatedAt": "2026-12-22T17:44:25.777Z",
+      "version": "1a34933c813adfd6",
       "dateSource": "asset-update"
     },
     "compagnietheater.lod1": {
@@ -2342,18 +2342,18 @@
       "dateSource": "asset-update"
     },
     "de-hallen": {
-      "updatedAt": "2026-12-13T21:28:20.934Z",
-      "version": "131dd7c8da9baf24",
+      "updatedAt": "2026-12-22T17:39:40.049Z",
+      "version": "9e8db7f5ee0cd59e",
       "dateSource": "asset-update"
     },
     "de-hallen.lod1": {
-      "updatedAt": "2026-12-13T22:08:43.864Z",
-      "version": "6171ead4e5a115b1",
+      "updatedAt": "2026-12-22T17:28:04.229Z",
+      "version": "7b4e3d9081f9051f",
       "dateSource": "asset-update"
     },
     "de-hallen.lod2": {
-      "updatedAt": "2026-12-13T22:08:55.717Z",
-      "version": "9c1ab63cc2122e12",
+      "updatedAt": "2026-12-22T17:28:34.729Z",
+      "version": "d59267d22e7bcb44",
       "dateSource": "asset-update"
     },
     "de-jaren": {
@@ -4957,13 +4957,13 @@
       "dateSource": "asset-update"
     },
     "het-veem.lod1": {
-      "updatedAt": "2026-12-22T17:06:58.141Z",
-      "version": "f618ba99f1f6feee",
+      "updatedAt": "2026-12-22T17:15:07.373Z",
+      "version": "6a5a9e630c0b665d",
       "dateSource": "asset-update"
     },
     "het-veem.lod2": {
-      "updatedAt": "2026-12-22T17:07:02.933Z",
-      "version": "7f92699d332f14ca",
+      "updatedAt": "2026-12-22T17:28:36.537Z",
+      "version": "185fbe8f41e2f0cc",
       "dateSource": "asset-update"
     },
     "hillehuis": {
