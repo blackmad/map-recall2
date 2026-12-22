@@ -3402,64 +3402,112 @@
         "w754324685",
         "w754324682",
         "w754324684",
-        "w754324679"
+        "w754324679",
+        "w754324681",
+        "w1230401241",
+        "w1230401242",
+        "NL.IMBAG.Pand.0363100012098679",
+        "NL.IMBAG.Pand.0363100012211564"
       ],
       "footprint": {
         "centre": [
-          4.881046973181264,
-          52.35839801249034
+          4.88105,
+          52.3584
         ],
-        "headingDegrees": 147.75744680394797,
-        "lengthMetres": 59.00779161686317,
-        "widthMetres": 52.127957130108186
+        "headingDegrees": 66,
+        "lengthMetres": 80,
+        "widthMetres": 105
       },
       "groundAltitudeMetres": 0,
-      "facingOffsetDegrees": 90,
+      "facingOffsetDegrees": 0,
       "attribution": {
         "title": "Van Gogh Museum",
         "author": "Map Recall",
         "sourceUrl": "https://www.vangoghmuseum.nl/nl/over/organisatie/het-gebouw",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original flat-colour low-poly reconstruction using visual references and OpenStreetMap footprint alignment. Approximate architectural dimensions, no reference image textures or imported geometry."
+        "modifications": "Original texture-free geometry on the BAG outlines and 3DBAG heights: Rietveld's brick wings, entrance recess and gallery block, the glass office block and lantern, Kurokawa's oval wing and the glass entrance hall, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
       },
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -28.598739624023438,
-          0,
-          -20.159263610839844
+          -32.67329788208008,
+          -0.04964481666684151,
+          -27.760772705078125
         ],
         "max": [
-          29.578895568847656,
-          18.399999618530273,
-          22.22736167907715
+          46.41012191772461,
+          26.5,
+          72.35995483398438
         ]
       },
       "placement": {
         "anchor": [
-          4.880990140168312,
-          52.358376119002486
+          4.88105,
+          52.3584
         ],
-        "altitudeMetres": 0,
-        "modelRotationDegrees": 147.75744680394791,
-        "facadeBearingDegrees": 237.75744680394791,
-        "scale": 1.014269339433271
+        "altitudeMetres": -0.04964481666684151,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 66,
+        "scale": 1
       },
       "extent": {
-        "widthMetres": 58.177635192871094,
-        "heightMetres": 18.399999618530273,
-        "depthMetres": 42.38662528991699,
-        "depthCoverage": 0.8131265375338338
+        "widthMetres": 100.1207275390625,
+        "heightMetres": 26.54964481666684,
+        "depthMetres": 79.08341979980469,
+        "depthCoverage": 0.7531754266648065
       },
-      "triangles": 1802,
-      "bytes": 48056,
+      "triangles": 8646,
+      "bytes": 171472,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "5c3b609e5dd4ba65",
+        "sourceHash": "cae6b0ff0ef010ff",
         "buildVersion": 6,
-        "bytes": 5964,
-        "triangles": 154
+        "bytes": 19960,
+        "triangles": 732
+      },
+      "spatialSuppression": false,
+      "surveyed": {
+        "anchor": [
+          4.88105,
+          52.3584
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG panden 0363100012098679 and 0363100012211564 (CC0) and 3DBAG LoD2.2 (CC BY 4.0; ground +0.6 m NAP, podium 7.2 m, Van Baerlestraat wing 13 m, gallery block 21 m, glass block 18.9 m, lantern 24 m, oval 10.5-15 m) in native east/south metres. Fronts read from Gemeente Amsterdam panoramas (CC BY 4.0) of 2022-2025."
+      },
+      "bagYear": 1973,
+      "heightMetres": 26.5,
+      "galleryView": {
+        "theta": 0.9,
+        "phi": 1.2
+      },
+      "materialOverrides": {
+        "brick": "#b1aa9d",
+        "stone": "#c3c6c3",
+        "pink": "#b8bbb9",
+        "copper": "#cdcfcb",
+        "white": "#ecebe4",
+        "dark": "#2c3133",
+        "slate": "#6b6d6c",
+        "concrete": "#b9bcba",
+        "greyBrick": "#838785",
+        "blue": "#1f2635",
+        "ochre": "#efb71f",
+        "green": "#93b3a6",
+        "red": "#8b9190",
+        "bronze": "#5f7d47",
+        "gold": "#2e3436",
+        "glass": "#64767a",
+        "canopyGlass": "#a9c6c8"
+      },
+      "materialOpacity": {
+        "canopyGlass": 0.42
+      },
+      "lod1": {
+        "sourceHash": "cae6b0ff0ef010ff",
+        "buildVersion": 2,
+        "bytes": 72016,
+        "triangles": 2022
       }
     },
     "stedelijk-museum": {
@@ -13102,20 +13150,20 @@
         "sourceUrl": "https://www.dmaa.at/work/eye-film-institute",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free folded-shell reconstruction. Current BAG parent scope, recorded lower-level outline and approximate roof heights constrain original rounded control points. White inclined panels, southern glass ribbon, recessed lower storey and eastern cantilever are interpreted from architect photographs and the supplied Warehouse viewer. Individual roof folds, glazing contours, mullion spacing and stairs remain approximations. No imported Warehouse or survey mesh geometry; no photo pixels. The extract teaching ID681957397 is retained only as teaching identity, not suppressed as a current OSM way: current OSM way681957397 is in another country. Only verified EYE parent/levels are suppressed; A’DAM, promenade and park remain separate."
+        "modifications": "Original reconstruction. Every shell corner, the balcony, glass fronts, ramp and stairs were measured by intersecting sight lines from City of Amsterdam panoramas (CC BY 4.0, 2020-2024); roof folds from 3DBAG LoD2.2; stair outline from OpenStreetMap. The panel joints follow the real pattern of rhombic panels but not its exact layout. No photo pixels, no imported mesh."
       },
       "bagYear": 2011,
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -54,
-          -0.6000000238418579,
-          -42
+          -56.7437744140625,
+          -0.6204473972320557,
+          -43.43251419067383
         ],
         "max": [
-          55,
-          24.399999618530273,
-          59.912681579589844
+          55.13495635986328,
+          24.600000381469727,
+          59.29999923706055
         ]
       },
       "placement": {
@@ -13123,25 +13171,48 @@
           4.900944,
           52.384387
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -0.6204473972320557,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 270,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 109,
-        "heightMetres": 24.99999964237213,
-        "depthMetres": 101.91268157958984,
-        "depthCoverage": 1.1786614565023388
+        "widthMetres": 111.87873077392578,
+        "heightMetres": 25.220447778701782,
+        "depthMetres": 102.73251342773438,
+        "depthCoverage": 1.188143144014078
       },
-      "triangles": 2646,
-      "bytes": 35952,
+      "triangles": 13794,
+      "bytes": 208628,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "72dc9cb8f009ae4e",
+        "sourceHash": "71dd0dd3d659a115",
         "buildVersion": 6,
-        "bytes": 8408,
-        "triangles": 332
+        "bytes": 10344,
+        "triangles": 275
+      },
+      "materialOverrides": {
+        "white": "#e8ebe8",
+        "stone": "#a9b0ae",
+        "gold": "#28313a",
+        "green": "#4d6a66",
+        "copper": "#a9c8b4",
+        "pink": "#f2f6f5",
+        "concrete": "#8d9493",
+        "greyBrick": "#c9cecb",
+        "ochre": "#8a857b",
+        "bronze": "#77736a",
+        "glass": "#3f5a6b",
+        "canopyGlass": "#bcd8d4"
+      },
+      "materialOpacity": {
+        "canopyGlass": 0.35
+      },
+      "lod1": {
+        "sourceHash": "71dd0dd3d659a115",
+        "buildVersion": 2,
+        "bytes": 56740,
+        "triangles": 2378
       }
     },
     "royal-theater-carre": {

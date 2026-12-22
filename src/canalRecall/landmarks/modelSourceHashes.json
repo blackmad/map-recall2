@@ -1,5 +1,5 @@
 {
-  "toolchain": "a6c1c54a4e275f375704689f803e66dbb15ea2c3d130da4fd57529315feaa933",
+  "toolchain": "b6b326b9637e01d96908c45275e171ad1e85e9af563a3975eb55d2c9c0b80d37",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -237,7 +237,7 @@
     "escape-rembrandtplein": "f3ca5418812118c2aae993580f47739459d203cc504c7b84682e538ac018e1ae",
     "esso-marnixstraat": "5b2d4cfae2e930c91452afbd51fd78d6130477ab8f0f55d0bfaba73bbf509fce",
     "europarking-marnixstraat": "793e2c383dc54fcad87defee1e92e32289da7e67117cbf07bbb8f14152096ace",
-    "eye-filmmuseum": "279d28227ecdffe5e66bf0cfee179a7cacfb1aa7aa2c68c0d9c9428ed645a41b",
+    "eye-filmmuseum": "f4ac4930329c3041243fee667a7a511d099f59ca1a3f29033e37e84b65cb61f6",
     "faralda-crane-hotel": "82a52e6dd27494ba2082995c7234590e2a751214c241f184803d10337e1f04df",
     "fatih-moskee": "1b556d06d2f08e51c9da1e7b5e5ab0c6772a24a35cfd3231fbe014184e4c09ae",
     "felix-meritis": "6709bb14719968f1eabe5e736a49343c62ba198ce61e613e48c1980e1c3eada1",
@@ -889,7 +889,7 @@
     "valkenburgerstraat-69": "101fb12a93d805d952933607cb1c0b7fc0e92b9122dcda03943cdb45fd266ba0",
     "valley": "0177fa5c3659a8095152ade6c4e643b2434ab3b13023ef636a67c1ce34994220",
     "van-gendt-hallen": "d1a2e60c17a078acd0eaa494f520d903923932073bf391e1a7dda53842677155",
-    "van-gogh-museum": "6bb6e5d0839d498092d8dcca784b49a54736d46e26117de2f072513c42155a29",
+    "van-gogh-museum": "5a4c4977facb4339729d1419c3c07659268aae14f43a3f5061606ce421d13aba",
     "van-hallstraat-noord": "8bf7cca59e48e4b267d07ba87f735e5dd604b6e375ae46f702761800e2d9c86d",
     "van-hallstraat-oost": "b2d133265403a09247fd1fd03e8e7190f3c751f9d5af340abfce62e4704c966d",
     "van-hallstraat-west": "c802806171653a1c095a01a12584fac392bee4bf8c7690bb3373337931b44afa",

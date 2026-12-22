@@ -471,6 +471,7 @@ import {buildMovenpickHotel} from './movenpick-hotel-builder';
 import {buildCarrouselCasino} from './carrousel-casino-builder';
 import {buildDePapegaai} from './de-papegaai-builder';
 import {buildParadiso} from './paradiso-builder';
+import {buildVanGoghMuseum} from './van-gogh-museum-builder';
 import {buildStadsschouwburg} from './stadsschouwburg-builder';
 import {buildHugoDeVriesLaboratorium} from './hugo-de-vries-laboratorium-builder';
 import {buildRaadhuisNieuwerAmstel} from './raadhuis-nieuwer-amstel-builder';
@@ -1715,6 +1716,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='movenpick-hotel')buildMovenpickHotel(helpers);
     else if(id==='carrousel-casino')buildCarrouselCasino(helpers);
     else if(id==='de-papegaai')buildDePapegaai(helpers);
+    else if(id==='van-gogh-museum')buildVanGoghMuseum(helpers);
     else if(id==='paradiso')buildParadiso(helpers);
     else if(id==='stadsschouwburg')buildStadsschouwburg(helpers);
     else if(id==='hugo-de-vries-laboratorium')buildHugoDeVriesLaboratorium(helpers);

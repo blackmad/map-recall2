@@ -3332,13 +3332,13 @@
       "dateSource": "asset-update"
     },
     "eye-filmmuseum": {
-      "updatedAt": "2026-10-28T20:25:28.212Z",
-      "version": "72dc9cb8f009ae4e",
+      "updatedAt": "2026-12-22T23:39:01.986Z",
+      "version": "71dd0dd3d659a115",
       "dateSource": "asset-update"
     },
     "eye-filmmuseum.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.148Z",
-      "version": "1435cffc14a10bbe",
+      "updatedAt": "2026-12-22T23:39:01.986Z",
+      "version": "12f771fee10da6c8",
       "dateSource": "asset-update"
     },
     "faralda-crane-hotel": {
@@ -12732,8 +12732,8 @@
       "dateSource": "asset-update"
     },
     "van-gogh-museum": {
-      "updatedAt": "2026-12-14T08:21:11.943Z",
-      "version": "5c3b609e5dd4ba65",
+      "updatedAt": "2026-12-22T23:39:26.162Z",
+      "version": "cae6b0ff0ef010ff",
       "dateSource": "asset-update"
     },
     "van-hallstraat-noord": {
@@ -14427,8 +14427,8 @@
       "dateSource": "asset-update"
     },
     "van-gogh-museum.lod2": {
-      "updatedAt": "2026-12-22T15:52:04.433Z",
-      "version": "2678fca37f5f407f",
+      "updatedAt": "2026-12-22T23:39:02.014Z",
+      "version": "f5500ea8e245953e",
       "dateSource": "asset-update"
     },
     "werf-kromhout.lod2": {
@@ -14444,6 +14444,16 @@
     "jan-van-galenstraat-168.lod2": {
       "updatedAt": "2026-12-22T20:45:28.553Z",
       "version": "5e1d939addebdfd8",
+      "dateSource": "asset-update"
+    },
+    "eye-filmmuseum.lod1": {
+      "updatedAt": "2026-12-22T23:39:01.986Z",
+      "version": "e6ef3a4e5d5dd45f",
+      "dateSource": "asset-update"
+    },
+    "van-gogh-museum.lod1": {
+      "updatedAt": "2026-12-22T23:39:02.014Z",
+      "version": "7ac007a90ec3cf09",
       "dateSource": "asset-update"
     }
   }
