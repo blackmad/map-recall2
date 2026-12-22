@@ -3,6 +3,128 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Offices in their own colours",
+      "text": "More than 1,200 offices now have the wall colour and the kind of windows their street photo shows. Before, the game picked both by chance.",
+      "where": [
+        4.821537,
+        52.378516
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-office-colour-blue-before.jpg",
+          "alt": "A dark brick office with small house windows",
+          "caption": "Sloterdijk — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-office-colour-blue-after.jpg",
+          "alt": "The same office in blue, with wide bands of glass",
+          "caption": "Sloterdijk — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-office-colour-ricardo-before.jpg",
+          "alt": "A white office with small house windows",
+          "caption": "David Ricardostraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-office-colour-ricardo-after.jpg",
+          "alt": "The same office in sand colour with tall windows",
+          "caption": "David Ricardostraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Post-war neighbourhoods in the right brick",
+      "text": "The colours of 800 housing complexes from 1945 to 1984 were read from street photos. About 24,000 homes and blocks now follow them: brown and red brick where the game drew grey, and white or yellow estates where it drew brown.",
+      "where": [
+        4.962414,
+        52.392695
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-postwar-noord-before.jpg",
+          "alt": "A flat block in grey-purple stone",
+          "caption": "Noord — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-postwar-noord-after.jpg",
+          "alt": "The same block in red-brown brick",
+          "caption": "Noord — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-postwar-estate-before.jpg",
+          "alt": "A row of homes in dark brown brick",
+          "caption": "Watergraafsmeer — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-postwar-estate-after.jpg",
+          "alt": "The same row in white",
+          "caption": "Watergraafsmeer — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Het Veem is no longer yellow",
+      "text": "The warehouse Het Veem has its pale brick and dark red doors. The Centrale Markthal, the Portuguese Synagogue and some 300 other hand-made buildings also lost a yellow, orange or scarlet they never had.",
+      "where": [
+        4.8871,
+        52.390075
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-het-veem-brick-before.jpg",
+          "alt": "A warehouse with bright yellow walls and orange doors",
+          "caption": "Van Diemenstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-het-veem-brick-after.jpg",
+          "alt": "The same warehouse in pale brick with dark red doors",
+          "caption": "Van Diemenstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-synagogue-brick-before.jpg",
+          "alt": "A synagogue in bright scarlet brick",
+          "caption": "Jonas Daniël Meijerplein — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.54,
+              0.86,
+              0.16
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-synagogue-brick-after.jpg",
+          "alt": "The same synagogue in brown brick",
+          "caption": "Jonas Daniël Meijerplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "A new end wall on Hoofdweg",
+      "text": "The south end of the flats at Hoofdweg 458 to 576 now has its grey-green panels, tall windows with glass balconies and blank brick edge.",
+      "where": [
+        4.848104,
+        52.375964
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-hoofdweg-panels-before.jpg",
+          "alt": "A cream grid with large dark windows",
+          "caption": "Hoofdweg — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-hoofdweg-panels-after.jpg",
+          "alt": "Grey-green panels, tall windows with glass balconies and a brick edge",
+          "caption": "Hoofdweg — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Offices that look like offices",
       "text": "Some 6,300 building parts had no building year in the game, so it guessed how they look. They now have the year from the city's register. About 200 more offices, like the one on David Ricardostraat, have wide glass fronts instead of white walls with house windows.",
       "where": [

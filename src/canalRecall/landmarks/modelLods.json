@@ -1311,21 +1311,21 @@
  },
  "occii": {
   "lod2": {
-   "sourceHash": "21666dc8bcb61554",
+   "sourceHash": "513fc9ab584f6fc2",
    "buildVersion": 6,
-   "bytes": 4408,
+   "bytes": 4460,
    "triangles": 58
   }
  },
  "ketelhuis": {
-  "sourceHash": "6bf86e4e3c0bc8cf",
+  "sourceHash": "5dcecead4b9568d5",
   "buildVersion": 2,
-  "bytes": 35720,
+  "bytes": 35772,
   "triangles": 678,
   "lod2": {
-   "sourceHash": "6bf86e4e3c0bc8cf",
+   "sourceHash": "5dcecead4b9568d5",
    "buildVersion": 6,
-   "bytes": 23492,
+   "bytes": 23544,
    "triangles": 79
   }
  },
@@ -1708,27 +1708,27 @@
   }
  },
  "het-veem": {
-  "sourceHash": "3ed4305345b052f9",
+  "sourceHash": "39a7201c6565c934",
   "buildVersion": 3,
-  "bytes": 121688,
+  "bytes": 121844,
   "triangles": 6783,
   "far": true,
   "lod2": {
-   "sourceHash": "3ed4305345b052f9",
+   "sourceHash": "39a7201c6565c934",
    "buildVersion": 6,
-   "bytes": 30724,
+   "bytes": 30828,
    "triangles": 472
   }
  },
  "tobacco-theater": {
-  "sourceHash": "a78258fc81ae1e4e",
+  "sourceHash": "03d7cd48b0459306",
   "buildVersion": 2,
-  "bytes": 39868,
+  "bytes": 39972,
   "triangles": 685,
   "lod2": {
-   "sourceHash": "a78258fc81ae1e4e",
+   "sourceHash": "03d7cd48b0459306",
    "buildVersion": 6,
-   "bytes": 6212,
+   "bytes": 6264,
    "triangles": 170
   }
  },
@@ -2342,14 +2342,14 @@
   }
  },
  "ndsm-warehouse-complex": {
-  "sourceHash": "26713ac3d6ab6d35",
+  "sourceHash": "469ab4e8fd283a52",
   "buildVersion": 2,
-  "bytes": 44960,
+  "bytes": 45064,
   "triangles": 2383,
   "lod2": {
-   "sourceHash": "26713ac3d6ab6d35",
+   "sourceHash": "469ab4e8fd283a52",
    "buildVersion": 6,
-   "bytes": 29392,
+   "bytes": 29496,
    "triangles": 1482
   }
  },
@@ -2423,9 +2423,9 @@
  },
  "beest-het-lab": {
   "lod2": {
-   "sourceHash": "63dfb1e9227b8af7",
+   "sourceHash": "3510f0eb88f7406a",
    "buildVersion": 6,
-   "bytes": 7984,
+   "bytes": 8036,
    "triangles": 233
   }
  },
@@ -2556,15 +2556,15 @@
   }
  },
  "centrale-markthal": {
-  "sourceHash": "9ce6b54498760a99",
+  "sourceHash": "4d0884f68d59ceb4",
   "buildVersion": 3,
-  "bytes": 125012,
+  "bytes": 125064,
   "triangles": 8540,
   "far": true,
   "lod2": {
-   "sourceHash": "9ce6b54498760a99",
+   "sourceHash": "4d0884f68d59ceb4",
    "buildVersion": 6,
-   "bytes": 12240,
+   "bytes": 12292,
    "triangles": 508
   }
  },
@@ -3163,14 +3163,14 @@
   }
  },
  "oudemanhuispoort": {
-  "sourceHash": "09f6a8014e1f5323",
+  "sourceHash": "65da7072742f01d9",
   "buildVersion": 2,
-  "bytes": 37212,
+  "bytes": 37316,
   "triangles": 1307,
   "lod2": {
-   "sourceHash": "09f6a8014e1f5323",
+   "sourceHash": "65da7072742f01d9",
    "buildVersion": 6,
-   "bytes": 7160,
+   "bytes": 7212,
    "triangles": 143
   }
  },
@@ -3184,9 +3184,9 @@
  },
  "theo-thijssen-museum": {
   "lod2": {
-   "sourceHash": "aa2f8da43b96f71a",
+   "sourceHash": "16b702c8f67d8fa7",
    "buildVersion": 6,
-   "bytes": 3532,
+   "bytes": 3584,
    "triangles": 37
   }
  },
@@ -3405,13 +3405,13 @@
   }
  },
  "muiderkerk": {
-  "sourceHash": "230f461a8cba42c3",
+  "sourceHash": "32b352a0a8114954",
   "buildVersion": 3,
-  "bytes": 137948,
+  "bytes": 138000,
   "triangles": 7730,
   "far": true,
   "lod2": {
-   "sourceHash": "230f461a8cba42c3",
+   "sourceHash": "32b352a0a8114954",
    "buildVersion": 6,
    "bytes": 11716,
    "triangles": 408
@@ -3537,14 +3537,14 @@
   }
  },
  "vondelkerk": {
-  "sourceHash": "555ac8dda9d30fc7",
+  "sourceHash": "5bdc047de02af9c9",
   "buildVersion": 2,
-  "bytes": 62100,
+  "bytes": 62204,
   "triangles": 2691,
   "lod2": {
-   "sourceHash": "555ac8dda9d30fc7",
+   "sourceHash": "5bdc047de02af9c9",
    "buildVersion": 6,
-   "bytes": 8688,
+   "bytes": 8740,
    "triangles": 287
   }
  },
@@ -3562,14 +3562,14 @@
   }
  },
  "ronde-lutherse-kerk": {
-  "sourceHash": "f3d12c730bac1273",
+  "sourceHash": "3ed58fbf46b94ba2",
   "buildVersion": 2,
-  "bytes": 53888,
+  "bytes": 53940,
   "triangles": 2164,
   "lod2": {
-   "sourceHash": "f3d12c730bac1273",
+   "sourceHash": "3ed58fbf46b94ba2",
    "buildVersion": 6,
-   "bytes": 10892,
+   "bytes": 10944,
    "triangles": 335
   }
  },
@@ -4689,14 +4689,14 @@
   }
  },
  "hollandsche-manege": {
-  "sourceHash": "023c8ea79a32b66b",
+  "sourceHash": "bff4fb40468fb220",
   "buildVersion": 2,
-  "bytes": 44372,
+  "bytes": 44424,
   "triangles": 1777,
   "lod2": {
-   "sourceHash": "023c8ea79a32b66b",
+   "sourceHash": "bff4fb40468fb220",
    "buildVersion": 6,
-   "bytes": 8096,
+   "bytes": 8148,
    "triangles": 219
   }
  },
@@ -6211,9 +6211,9 @@
   }
  },
  "zaal-100": {
-  "sourceHash": "d9cdc2527ca289aa",
+  "sourceHash": "0d9126b545fa2c22",
   "buildVersion": 2,
-  "bytes": 65276,
+  "bytes": 65432,
   "triangles": 2098
  },
  "afas-live": {
@@ -6278,14 +6278,14 @@
   }
  },
  "reinwardt-academie": {
-  "sourceHash": "a97ccea0c49756c8",
+  "sourceHash": "caebce8b82aa152a",
   "buildVersion": 2,
-  "bytes": 40688,
+  "bytes": 40792,
   "triangles": 1493,
   "lod2": {
-   "sourceHash": "a97ccea0c49756c8",
+   "sourceHash": "caebce8b82aa152a",
    "buildVersion": 6,
-   "bytes": 7456,
+   "bytes": 7508,
    "triangles": 152
   }
  },

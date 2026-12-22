@@ -588,11 +588,6 @@ open, each checked again on main 32fb98d6e (in-game frames at the note poses, `s
   fails gate 160273/triangle-budget (3,034 of 3,000), so run it where the gate is settled. 16 cm is right (panorama 2025-06-18);
   four more faces use the bracket (concertgebouwplein-21-29, evertsen-337-403, evertsen-405-471, leliedwars-18-24). (85ec8220 stripes and db81c580 plinth: done,
   HISTORY 2026-12-19; both were city-chunk extras, not the face.)
-- 6fac7be6 "weird seam between two different building styles" (52.37608, 4.84809, block model
-  hoofdweg-458-576-105724). The seam is real: panorama 2025_10_02_06_52_49_00106 (headings 320-10) shows a blank brick
-  end wall meeting a curved front of grey-green metal panels with full-height glass and railings. The model draws the
-  brick part with windows and the grid in cream with small dark panes, so the join reads as a mistake. Rework the
-  model's grid (grey-green panels, storey-high glass, rails) and leave the brick end blank.
 - Etnastraat (random ride 2026-12-22): thin pale lines in the verges, no ground layer at all in a strip about 2 m wide at 52.35650, 4.76719
   (`probe-transect.ts 4.76640 52.35650 4.76790 52.35650 2`, 54 m). For the ground lane.
 - Baked buildings more than about 1 km off in the polders wait at z 0 until the facade layer lists them (`liftPending`): 5 m too high on the
@@ -1567,3 +1562,8 @@ These older sections were moved verbatim to `TODO-archive-20261217.md`. Check an
 - P2 — Weight and reach
 - P3 — Bets worth a spike, on their own branch
 - Ongoing reliability work
+- **Wall colours still by chance:** offices on sheets 25-40 of each shard (small ones), 160 post-war complexes behind trees, 4,806 sheds and 812
+  works. Same way: `scripts/industrial/front-photos.ts --class=works`, then read. Post-1984 buildings still use the pixel reader's "painted" walls.
+- **Hand-made models drawn a shade off:** evertsen-139-143, evertsen-146-150, coppelstock and leijnsen draw olive brown where the photo is red-brown.
+- **Het Veem's windows** are in threes; the photo has small arched ones in pairs, and double stairs with railings at the doors.
+- **Door surrounds and bay windows** on ordinary houses: 0 of 13 held surrounds were right, so they need reading by eye like the offices.

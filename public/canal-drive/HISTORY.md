@@ -1,5 +1,24 @@
 # Canal Recall — what is built
 
+## Wall colours read off photographs: offices, post-war housing and hand-made models (2026-12-22)
+
+David: "surprising how much we're missing the vibe, textures, colors". Three causes, each fixed for its whole group.
+
+- **Offices (3,575):** an unread office draws its style and colour by chance. `scripts/industrial/front-photos.ts` photographs them twenty
+  to a sheet; 1,227 are read by eye into `industrial/office-fronts.json` (a wall and a window code, `officeFronts.ts`; `?officeFronts=0`).
+  A pixel reader was tried and dropped: concrete in open shade is as blue as glass.
+- **Housing of 1945-84 (25,500 buildings):** the measured post-war walls come from a pixel reader that takes brown brick in shade for grey or
+  paint: of 51 buildings it calls painted, the photos show 7. On 118 photographed fronts the game drew 43 grey, the photos show 5. An estate is
+  one brick, so one reading serves a complex: 960 photographed, 800 readable, spread over 17,400 buildings; 6,600 more take the nearest read complex
+  (right for 47 % when tested on the readings, chance is 23 %). `scripts/look/postwar-walls.ts`, `look/postwarWalls.ts`, `?postwarWalls=0`.
+- **Hand-made models:** (1) 106 carry the builders' stock red brick; 67 have a photo that shows another brick and take it (`look/stockBrickRead.ts`,
+  `?stockBrickRead=0`). (2) An unmeasured brick is never drawn with more chroma than a photographed one (`wallFit.ts capModelBrick`, 253 models).
+  (3) Fifteen drew walls in a palette name nobody looked at: Het Veem (707193ab, "too yellow") had 65 % of its walls in the paint called
+  `gold`, the Centrale Markthal was ochre and is dark red-brown. Read into `material-slot-tags.ts`, which now keeps the manifest's sizes in step.
+- **Triage sheets show a model's base colour, not the measured one the game draws:** 172 of the 563 "wrong colour" flags are false alarms.
+- **Hoofdweg 458-576 (6fac7be6, "weird seam"):** the seam is real; the south end of the east wing is grey-green panels with storey-high glass
+  beside a blank brick end. Budget 31,000 triangles. Not drawn: the three dark rails per window.
+
 ## Offices without a year, corner houses in two bricks, and six of David's older notes (2026-12-22)
 
 - **Buildings with no building year (David Ricardostraat, "sand-coloured office drawn as a white house"):** the facts tiles take
