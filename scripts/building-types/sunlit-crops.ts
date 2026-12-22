@@ -9,6 +9,7 @@
  * Reads <survey>/terraces-r0/terraces.json (survey-terraces.ts: rep pand, centre, front bearing). Writes crops to
  * .cache/building-types/sunlit/<pand>-<yyyymmddhh>.jpg and a contact sheet .cache/building-types/sunlit/<tag>-sheet.jpg.
  */
+import { fetchPanorama } from '../panoramas/archive/store.ts';
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -27,7 +28,7 @@ async function bytes(url: string, file: string): Promise<Buffer> {
   if (fs.existsSync(file)) return fs.readFileSync(file);
   for (let attempt = 0; ; attempt++) {
     try {
-      const r = await fetch(url, {signal: AbortSignal.timeout(60000)});
+      const r = await fetchPanorama(url, {signal: AbortSignal.timeout(60000)});
       if (!r.ok) throw new Error(String(r.status));
       const b = Buffer.from(await r.arrayBuffer());
       fs.mkdirSync(path.dirname(file), {recursive: true}); fs.writeFileSync(file, b);

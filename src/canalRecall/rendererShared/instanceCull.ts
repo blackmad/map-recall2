@@ -26,6 +26,8 @@ export class InstanceCull {
   private readonly spheres: Float32Array;
   private readonly keptFlags: Uint8Array;
   private keptCount = -1;
+  /** Instances to leave out altogether (0), whatever the view: a detail level's share (engine/marketLayer.ts). */
+  private mask: Uint8Array | null = null;
   private shrinkAt = 0;
   readonly shadow: any;
   readonly stats: CullStats;
@@ -57,15 +59,19 @@ export class InstanceCull {
     mesh.instanceColor?.setUsage?.(THREE.DynamicDrawUsage);
   }
 
+  /** Draw only the instances flagged 1 (null: all of them). The kept set is chosen again on the next update. */
+  setMask(mask: Uint8Array | null): void { this.mask = mask; this.keptCount = -1; }
+
   /**
    * Keep what `clipFromLocal` (clip ← the mesh's local frame) sees. Call before the frame is projected (a
    * participant's beforeRender): three uploads instance buffers while projecting. Returns true when it uploaded.
    */
   update(clipFromLocal: any, frustum = new this.THREE.Frustum(), now = performance.now()): boolean {
     frustum.setFromProjectionMatrix(clipFromLocal);
-    const planes = frustum.planes, s = this.spheres, n = this.stats.instances;
+    const planes = frustum.planes, s = this.spheres, n = this.stats.instances, mask = this.mask;
     let needed = 0, missing = false;
     for (let i = 0; i < n; i++) {
+      if (mask && !mask[i]) continue;
       if (!meets(planes, s[4 * i], s[4 * i + 1], s[4 * i + 2], s[4 * i + 3])) continue;
       needed++;
       if (!this.keptFlags[i]) missing = true;
@@ -77,7 +83,7 @@ export class InstanceCull {
     const m = this.mesh.instanceMatrix.array as Float32Array, c = this.mesh.instanceColor?.array as Float32Array | undefined;
     let k = 0;
     for (let i = 0; i < n; i++) {
-      const keep = meets(planes, s[4 * i], s[4 * i + 1], s[4 * i + 2], s[4 * i + 3] + CULL_MARGIN);
+      const keep = (!mask || mask[i] === 1) && meets(planes, s[4 * i], s[4 * i + 1], s[4 * i + 2], s[4 * i + 3] + CULL_MARGIN);
       this.keptFlags[i] = keep ? 1 : 0;
       if (!keep) continue;
       m.set(this.matrices.subarray(16 * i, 16 * i + 16), 16 * k);

@@ -1,0 +1,14 @@
+{
+ "id": "esso-marnixstraat",
+ "frame": "metres; x east, z south (RD axes), y up from the forecourt paving; origin anchorRD. Levels read at the 2025 street camera, 2.15 m over the road.",
+ "sources": [
+  "BGT overigebouwwerken 'overkapping' (api.data.amsterdam.nl/v1/bgt/overigebouwwerken, CC0): the canopy outline",
+  "BAG 0363100012185421 (CC0): the shop pavilion outline",
+  "3DBAG NL.IMBAG.Pand.0363100012185421 LoD2.2 (CC BY 4.0): stair tower plan and roof levels",
+  "Gemeente Amsterdam panoramas (CC BY 4.0) recording_2025-07-03_10-31-52_00219/222/225/228/233/236/257 and TMX7316010203-002637_pano_0000_000015..26 (2022-06-28): everything else"
+ ],
+ "anchorRD": [120258.089, 486999.815],
+ "canopyRing": [[7.1, 7.4], [-5.5, -22.9], [-15.6, -18.7], [-3.0, 11.6]],
+ "pavilionRing": [[6.8, 12.4], [21.5, 47.3], [13.8, 50.5], [-0.8, 15.6]],
+ "garageFace": [[-0.4, 31.986], [-27.78, -33.484]]
+}

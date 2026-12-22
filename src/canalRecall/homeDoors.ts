@@ -1,0 +1,131 @@
+// Street doors of the homes over a shop (David 2026-12-22 on the What's New picture of Wax Bar, Van Baerlestraat: "isn't it
+// more likely that the shop runs to the edge of the bay? (or [...] if there's residential above, there are small doors to
+// access stairs up to them)"). Default on; `?homeDoors=0` (HOME_DOORS=0 in Node) off.
+//
+// spanDoors.ts gives a door to the houses inside one business's span (159 panden). Every other shop pand drew shop glass,
+// house windows or plain brick where the photo has the door to the stairs. Measured on 29 readable shops with homes over
+// them (random, newest panorama, docs/home-doors.md): 23 show the homes' door in the shop's own front, 17 one door bay
+// and 6 two leaves or two bays; 22 of the 23 stand at an end of the front, under the shop's own board, with the glass
+// running up to them. The six without are two blocks of 24 and 28 homes (a shared entrance elsewhere) and four others.
+//
+// The evidence is BAG, as for spans: homes in use in the pand with an address on the shop's street
+// (scripts/retail-ground/home-doors.ts). One door bay per house number those homes have (SISSY-BOY, Ceintuurbaan
+// 105-107-109, shows a door per number), at the place a panorama read gives, else at an end of that number's share of
+// the front. The extract carries each door's centre on the street line (`homeDoors`: pand -> [lng, lat, leaves?, hex?][]);
+// the mesher projects it on the run its front stands on, as it projects spans.
+// Off: the decorator stamps no doors, so every front is as it was. Pure: Node build, tests, the browser and the workers.
+
+export const HOME_DOORS_DEFAULT = true;
+export function homeDoorsEnabled(search?: string | null, env?: string | null): boolean {
+  const q = search ? /[?&]homeDoors=([01])\b/.exec(search)?.[1] : undefined;
+  const v = q ?? (env === '0' || env === '1' ? env : undefined);
+  return v === undefined ? HOME_DOORS_DEFAULT : v === '1';
+}
+let cached: boolean | undefined;
+/** The flag for this page, worker (engine/workerPool.ts forwards it) or process; a test sets `__canalRecallHomeDoors`. */
+export function homeDoorsOn(): boolean {
+  const g = globalThis as { __canalRecallHomeDoors?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallHomeDoors === 'boolean') return g.__canalRecallHomeDoors;
+  return (cached ??= homeDoorsEnabled(g.location?.search ?? null, g.process?.env?.HOME_DOORS ?? null));
+}
+
+/** Metres. `bayM`/`pairM`: the opening for one leaf and for two (photos: 0.75-1.25 with the frame); `postM` the frame
+ *  either side, `endPostM` the front's own end post (retailFront.ts FRONT.postM), `stripM` the least shop front worth keeping past a door; `minGlassM` the shop glass a front keeps in its longest piece; `endM` the pier between a door at the end
+ *  of a pand and the party wall; `fillM` a leftover beside a front at most this wide goes to the front (a house window
+ *  with its piers needs more); `offM` a door this far off the front's line stands on another wall. */
+export const HOME_DOOR = { bayM: 0.95, pairM: 1.6, postM: 0.12, endPostM: 0.22, stripM: 0.8, minGlassM: 1.6, endM: 0.3, fillM: 2.4, offM: 2.5, maxHomes: 12, maxNumbers: 3 } as const;
+
+/** One BAG unit in use, as scripts/retail-ground/home-doors.ts reads it; `t` its address point along the run (0-1). */
+export type AddressUnit = { street: string; nr: number; use: string; t?: number };
+export type DoorPlan = { t: number; leaves?: 2 };
+
+/**
+ * The home doors of a shop pand whose front runs over [0, L] (metres): one per house number of its homes on the shop's
+ * `street`. Each number has its share of the front, in the order of the address points (equal shares; BAG points are too
+ * coarse for widths). The door goes to the end of the share the homes' own address points lean to where they differ
+ * from the shop's, else to the end away from `shopT`, the shop's own point (which end is right on 8 of 12 read fronts,
+ * so a read always wins). Empty for no homes, for a block (`maxHomes`, `maxNumbers`; its stairs are shared) or a front too short to keep its glass.
+ */
+export function planHomeDoors(units: readonly AddressUnit[], street: string, L: number, shopT: number): DoorPlan[] {
+  const homes = units.filter(u => /woonfunctie/.test(u.use) && u.street === street);
+  if (!homes.length || homes.length > HOME_DOOR.maxHomes) return [];
+  const mean = (l: readonly AddressUnit[]) => { const v = l.flatMap(u => u.t === undefined ? [] : [u.t]); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : undefined; };
+  let nrs = [...new Set(homes.map(u => u.nr))].map(nr => ({ nr, t: mean(homes.filter(u => u.nr === nr)), shop: mean(units.filter(u => u.nr === nr && !/woonfunctie/.test(u.use))) }))
+    .sort((a, b) => (a.t ?? 0.5) - (b.t ?? 0.5) || a.nr - b.nr);
+  const anyShop = mean(units.filter(u => u.street === street && !/woonfunctie/.test(u.use)));
+  if (nrs.length > HOME_DOOR.maxNumbers) return [];
+  // A share must hold its door and its glass; a front with more numbers than room keeps the shares that fit.
+  const need = HOME_DOOR.bayM + 2 * HOME_DOOR.postM + HOME_DOOR.minGlassM, room = Math.floor(L / need);
+  if (room < 1) return [];
+  if (nrs.length > room) nrs = nrs.slice(0, room);
+  const half = (HOME_DOOR.bayM / 2 + HOME_DOOR.postM + HOME_DOOR.endM) / L;
+  return nrs.map((n, i) => {
+    const lo = i / nrs.length, hi = (i + 1) / nrs.length;
+    // Of several numbers the first and last keep to the building's own ends (3 of 3 read fronts).
+    if (nrs.length > 1 && (i === 0 || i === nrs.length - 1)) return { t: +(i ? hi - half : lo + half).toFixed(4) };
+    const from = n.shop ?? anyShop ?? shopT, lean = n.t !== undefined && Math.abs(n.t - from) > 0.1 ? n.t - from : (lo + hi) / 2 - Math.max(lo, Math.min(hi, shopT));
+    return { t: +(lean >= 0 ? hi - half : lo + half).toFixed(4) };
+  });
+}
+
+export type HomeDoorAt = { at: [number, number]; leaves?: 2; hex?: string };
+/** A door bay on a front, metres along the run. */
+export type HomeBay = { a0: number; a1: number; leaves: 1 | 2; hex?: string };
+
+/**
+ * The mesher's part (threeBuildingMesh.ts retailFrontOn). A front over [s0, s1] of a run [0, L] first takes the narrow
+ * leftovers beside it (`fill`: up to HOME_DOOR.fillM to a run end, where no other shop stands), then each door (`along`
+ * the run) whose centre lies on it, moved inside its ends (`bays`). A door that would leave no piece of
+ * HOME_DOOR.minGlassM, or that touches the one before it, is dropped. A door past the front stands in the wall beside it
+ * (`wall`; the arched porch of Van Baerlestraat 57 beside Wax Bar). `whole`: a photo
+ * shows the shop over the whole run (SISSY-BOY, 16.8 m, past its trade's cap). `corner`: the end where the front turns the corner;
+ * a door does not stand there but at the other end.
+ */
+export function layHomeDoors(L: number, s0: number, s1: number, doors: ReadonlyArray<{ along: number; leaves?: 2; hex?: string }>, opts: { fill?: boolean; whole?: boolean; corner?: 'start' | 'end' } = {}): { s0: number; s1: number; bays: HomeBay[]; wall: HomeBay[] } {
+  const { bayM, pairM, postM, endPostM, stripM, endM, fillM, minGlassM } = HOME_DOOR;
+  if (!doors.length) return { s0, s1, bays: [], wall: [] };
+  if (opts.whole) { s0 = Math.min(s0, endM); s1 = Math.max(s1, L - endM); }
+  if (opts.fill) {
+    if (s0 > endM && s0 <= fillM) s0 = endM;
+    if (L - s1 > endM && L - s1 <= fillM) s1 = L - endM;
+  }
+  const bays: HomeBay[] = [], wall: HomeBay[] = [], slack = opts.fill ? 0.6 : 0;
+  const placed = doors.map(d => opts.corner === 'start' && d.along < 1.8 ? { ...d, along: s1 } : opts.corner === 'end' && d.along > L - 1.8 ? { ...d, along: s0 } : d);
+  for (const d of [...placed].sort((p, q) => p.along - q.along)) {
+    const w = d.leaves === 2 ? pairM : bayM, bay = (a0: number): HomeBay => ({ a0, a1: a0 + w, leaves: d.leaves ?? 1, ...(d.hex ? { hex: d.hex } : {}) });
+    if (d.along < s0 - slack || d.along > s1 + slack) {
+      // Beside the front: clear of its end post, of the wall's end and of the door before it.
+      const [lo, hi] = d.along < s0 ? [postM, s0 - 2 * postM] : [s1 + 2 * postM, L - postM], a0 = Math.max(lo, Math.min(hi - w, d.along - w / 2));
+      if (a0 + w <= hi + 1e-6 && !wall.some(o => a0 < o.a1 + 2 * postM && a0 + w > o.a0 - 2 * postM)) wall.push(bay(a0));
+      continue;
+    }
+    const min = s0 + endPostM, max = s1 - endPostM - w;
+    if (max < min) continue;
+    // A strip too narrow for a pane at the front's end goes: the door moves up to the end post.
+    let a0 = Math.max(min, Math.min(max, d.along - w / 2));
+    if (a0 - min < stripM) a0 = min; else if (max - a0 < stripM) a0 = max;
+    const next = bay(a0);
+    if (bays.length && next.a0 < bays[bays.length - 1].a1 + 2 * postM) continue;
+    if (Math.max(...piecesBeside(s0, s1, [...bays, next]).map(([a, b]) => b - a), 0) < minGlassM) continue;
+    bays.push(next);
+  }
+  return { s0, s1, bays, wall };
+}
+
+/** The pieces of a front [s0, s1] its shop keeps beside its door bays (each bay with its posts). */
+export function piecesBeside(s0: number, s1: number, bays: ReadonlyArray<{ a0: number; a1: number }>): Array<[number, number]> {
+  const out: Array<[number, number]> = []; let at = s0;
+  for (const b of [...bays].sort((p, q) => p.a0 - q.a0)) { if (b.a0 - at > 1e-3) out.push([at, b.a0]); at = Math.max(at, b.a1); }
+  if (s1 - at > 1e-3) out.push([at, s1]);
+  return out;
+}
+
+/** Leaf colours as the 25 doors read show them: near-black most, then varnished wood, white and grey, red, dark green. */
+export const HOME_DOOR_HEXES = ['#23252a', '#23252a', '#2a2826', '#2a2826', '#2f3338', '#8a5a34', '#7a4a2c', '#dcd8cd', '#a9aeb0', '#6e2a24', '#2f4636'] as const;
+/** Two doors in five carry the shopfront's own paint; the rest keep the house's. */
+export function homeDoorHex(seed: string, frameHex: string): string {
+  let h = 2166136261;
+  for (let i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); }
+  h = (h ^ (h >>> 15)) >>> 0;
+  return h % 5 < 2 ? frameHex : HOME_DOOR_HEXES[(h >>> 4) % HOME_DOOR_HEXES.length];
+}

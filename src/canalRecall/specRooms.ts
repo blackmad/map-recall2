@@ -23,7 +23,7 @@ export function specRoomsOn(): boolean {
  * across the BAG outline, or the pand has no building-tile footprint): they keep their opaque glass, since an open pane
  * with no room behind would show the wall through the frame. specRooms.test.ts recomputes the list from the tiles.
  */
-export const SPEC_ROOMS_SKIP: ReadonlySet<string> = new Set(['balraj-67821', 'bistrot-des-alpes-82275', 'brut-de-mer-57580', 'de-aardige-pers-58278', 'la-cacerola-71888', 'mama-makan-43487', 'merza-45331', 'omg-burger-79311', 'ristorante-papa-carlo-82585', 'sababa-58581', 'salento-latino-78584', 'sham-87688']);
+export const SPEC_ROOMS_SKIP: ReadonlySet<string> = new Set(['balraj-67821', 'bistrot-des-alpes-82275', 'brut-de-mer-57580', 'de-aardige-pers-58278', 'full-moon-garden-74474', 'la-cacerola-71888', 'la-fucina-81789', 'mama-makan-43487', 'merza-45331', 'omg-burger-79311', 'ristorante-papa-carlo-82585', 'sababa-58581', 'salento-latino-78584', 'sham-87688']);
 
 /** A spec's open glass in its wall's frame: [x0, x1] metres along the wall from its start, [z0, z1] metres up. */
 export type SpecGlassRect = [number, number, number, number];

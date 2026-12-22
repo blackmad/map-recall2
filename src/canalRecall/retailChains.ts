@@ -87,5 +87,7 @@ export const CHAINS_OWN_FRONT: ReadonlySet<string> = new Set(['benu',
   // (data/retail-ground/chain-board-receipts.json).
   'het-zwarte-fietsenplan',
   // Lane fb-shop-extent-20261213 (note 00147b04): ensure Ekoplaza & Ekoplaza Foodmarqt always draw their own chain front.
-  'ekoplaza', 'ekoplaza-foodmarqt']);
+  'ekoplaza', 'ekoplaza-foodmarqt',
+  // Round 4 rides (2026-12-22): colours known, but the hairdresser's, bike shop's and pharmacy's own look was drawn.
+  'de-stadsfiets', 'hizi-hair', 'menspire', 'pieter-bas', 'brainwash', 'service-apotheek']);
 export const chainOwnFront = (key: string): boolean => CHAINS_OWN_FRONT.has(key);
