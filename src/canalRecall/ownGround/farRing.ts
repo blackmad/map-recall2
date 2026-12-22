@@ -25,6 +25,7 @@ import type { OsmGroundExtract } from './osmGround.js';
 import type { WaterGeometry } from './water.js';
 import type { HeightFn, Vec2 } from './surface.js';
 import type { Rect } from './groundStore.js';
+import { CANAL_WATER } from './canalSurfaces.js';
 import { groundPalette, roadLookTones, type GroundPalette, type RoadLookId } from './groundLook.js';
 import { RAIL_SECTION, RAIL_STRIPE, RAIL_TONES, type RailWay } from './railTracks.js';
 
@@ -53,8 +54,9 @@ const hex = (h: string): RGB => { const v = parseInt(h.slice(1), 16); return [((
  */
 export function farColours({ street, tones: G }: GroundPalette, look: RoadLookId | null = 'B') {
   const t = roadLookTones(street, look);
+  // Water past the resident cells keeps the near water's tone from above (canalSurfaces.ts), or it would end in a blue edge.
   return {
-    land: rgb(look ? t.pavement : G.land.base), water: hex(G.water), park: rgb(G.park), wood: rgb(G.wood),
+    land: rgb(look ? t.pavement : G.land.base), water: hex(G === groundPalette('default').tones ? CANAL_WATER.above : G.water), park: rgb(G.park), wood: rgb(G.wood),
     asphalt: rgb(t.asphalt), klinker: rgb(t.klinker), cycle: rgb(street.cycle.base),
   } as const;
 }

@@ -45,6 +45,8 @@ function preparePage({ clock, ratio }: { clock: number; ratio: number }): void {
     constructor(...args: unknown[]) { if (args.length) super(...(args as [number])); else super(Real.now() + offset); }
     static now(): number { return Real.now() + offset; }
   };
+  // Canal ripples drift with the clock (ownGround/canalSurfaces.ts): two shots of a canal would never agree.
+  w.__canalRecallStillWater = true;
   // Trees compile in idle time, which a busy machine never has: they came minutes late.
   w.requestIdleCallback = (run: (d: { didTimeout: boolean; timeRemaining(): number }) => void) => setTimeout(() => { const end = performance.now() + 12; run({ didTimeout: false, timeRemaining: () => Math.max(0, end - performance.now()) }); }, 4);
   w.cancelIdleCallback = (id: number) => clearTimeout(id);
@@ -113,8 +115,8 @@ export class Ride {
       if (boat) g.travelMode = 'boat';
       g.player.handleInput = () => {};
       g.player.update = function () { this.speed = 0; this.vx = 0; this.vy = 0; };
-      // The boat's own guard sails it back to a mapped fairway: a pose close to the quay turned into a picture from the street.
-      g._boatFitsRenderedWater = () => true;
+      // The boat's own guards sail it back to a mapped fairway: a pose close to the quay turned into a picture from the street.
+      if (boat) { g._boatFitsRenderedWater = () => true; g._updateBoundaryCollisions = () => {}; }
       g._updateCanalQuiz = () => {}; g._updateBridgeQuiz = () => {};
       // The bundle's exports are getters: swap the global for a copy whose guards leave the rider alone.
       if (w.CanalRecallCar) w.CanalRecallCar = { ...w.CanalRecallCar, constrainCarToRoad: () => 'on-road', trackDeadEnd: () => false };
