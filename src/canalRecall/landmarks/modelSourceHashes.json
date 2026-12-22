@@ -1,5 +1,5 @@
 {
-  "toolchain": "1848ecad32d0e65ab448cc6620c417027028f473413cb654c5e86821a371e6c1",
+  "toolchain": "7c25c3ab2d6c83de63876fb6bcd6d63a969df0baa453851d6a5f1b102e3a58f6",
   "models": {
     "abn-amro-hoofdkantoor": "7c4d295be5942aea3f67bb7e27173678ee012e79581cd7a1435885812e58482d",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -979,6 +979,10 @@
     "zaandammerplein-blok-c-dijk": "04de2fe63adbab5f1ffdb669600e8f2d724245e9fd942569fc3d81221d97d6ea",
     "zaandammerplein-blok-c-houtrijk": "2c4d9f102be0816ecc01ba7d7da253788b48e8bf3ed8633373e2a78e52679309",
     "zeeburgerdijk-59-109": "0a12707a88beab1e8c89db9e278f71caab836f948bcc53f5b9dc89cce59b157e",
+    "zeeburgerdijk-glasblok-oost": "75f63b37df509f059b09ebad33c684b68ebcfa441b63aacc446876e0d76e2054",
+    "zeeburgerdijk-glasblok-west": "ecdd2314b0930cf486ddbbe004d18396b613f8f0a47a7b11574c0656cb5611c0",
+    "zeeburgerdijk-rijen-oost": "dae1b42cbaaaeabdd9371ede06ad1074bc8704e9013c1bd97f2b7d2aa3262ab7",
+    "zeeburgerdijk-rijen-west": "e206d33f91cc9e0aca3ae2aa82db64caca69288bd4caac52d14d284639b3d9e3",
     "zevenlandenhuizen": "6d3ac7f8ac1fa657ca503cd702fc20484dc31c64560f1578845abe91af49a66b",
     "ziggo-dome": "913b9b11a155d650eccd29fc56aebf48c133b32bc6563c86cf151e9efbf617ce",
     "zonnehuis": "af265abdc802a01b476ddd45ceef48cf850e9a3a91a0820cea399133ae585d5f",

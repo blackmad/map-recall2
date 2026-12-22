@@ -12230,5 +12230,57 @@
    "bytes": 31156,
    "triangles": 1494
   }
+ },
+ "zeeburgerdijk-rijen-west": {
+  "sourceHash": "49d83b4bc4fc6ac5",
+  "buildVersion": 3,
+  "bytes": 124932,
+  "triangles": 8146,
+  "far": true,
+  "lod2": {
+   "sourceHash": "49d83b4bc4fc6ac5",
+   "buildVersion": 6,
+   "bytes": 28516,
+   "triangles": 1398
+  }
+ },
+ "zeeburgerdijk-rijen-oost": {
+  "sourceHash": "ac051d7ea178d232",
+  "buildVersion": 3,
+  "bytes": 95604,
+  "triangles": 6964,
+  "far": true,
+  "lod2": {
+   "sourceHash": "ac051d7ea178d232",
+   "buildVersion": 6,
+   "bytes": 24480,
+   "triangles": 1450
+  }
+ },
+ "zeeburgerdijk-glasblok-oost": {
+  "sourceHash": "425adcbfc1ce4180",
+  "buildVersion": 3,
+  "bytes": 128360,
+  "triangles": 7991,
+  "far": true,
+  "lod2": {
+   "sourceHash": "425adcbfc1ce4180",
+   "buildVersion": 6,
+   "bytes": 32376,
+   "triangles": 1500
+  }
+ },
+ "zeeburgerdijk-glasblok-west": {
+  "sourceHash": "d39f9daca1ef6c5a",
+  "buildVersion": 3,
+  "bytes": 94008,
+  "triangles": 6247,
+  "far": true,
+  "lod2": {
+   "sourceHash": "d39f9daca1ef6c5a",
+   "buildVersion": 6,
+   "bytes": 29708,
+   "triangles": 1485
+  }
  }
 }

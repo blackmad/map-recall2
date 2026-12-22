@@ -1,0 +1,38 @@
+{
+ "id": "zeeburgerdijk-rijen-oost",
+ "name": "Zeeburgerdijk timber rows, east",
+ "heightMetres": 10.4,
+ "galleryView": {
+  "yawDeg": 180,
+  "pitchDeg": 12
+ },
+ "bagYear": 2002,
+ "surveyedSource": "BAG pand 0363100012118760 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012118760, 0363100012105738, 0363100012103831 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "bronze": "#978f84",
+  "sandstone": "#a8a095",
+  "ochre": "#a69f94",
+  "gold": "#928a7f",
+  "pink": "#b8b1a6",
+  "brick": "#57504c",
+  "stone": "#dcd9cc",
+  "white": "#a9aaa7",
+  "concrete": "#5d676c",
+  "slate": "#6b6a66",
+  "frame": "#f0efe8",
+  "blue": "#5d8bb5",
+  "red": "#b9803d",
+  "green": "#a8cf62",
+  "dark": "#2f3335",
+  "glass": "#56666e",
+  "greyBrick": "#857d72"
+ },
+ "attribution": {
+  "title": "Zeeburgerdijk timber rows, east",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}
