@@ -17,6 +17,39 @@
       "where": [
         4.892873,
         52.376298
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-shop-own-street-before.jpg",
+          "alt": "Spuistraat houses with no shop at street level",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-own-street-after.jpg",
+          "alt": "The same houses with their shops at street level",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Windows are back above shops",
+      "text": "Some houses had lost a whole column of windows above the shop, with only the stone lintels left. They have their windows again.",
+      "where": [
+        4.89304,
+        52.376203
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-empty-window-column-before.jpg",
+          "alt": "A house front with lintels but no windows in one column",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-empty-window-column-after.jpg",
+          "alt": "The same house front with all its windows",
+          "caption": "After"
+        }
       ]
     },
     {

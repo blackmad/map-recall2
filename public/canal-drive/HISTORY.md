@@ -14,6 +14,9 @@ David's 11 notes from the ride on build ac11bc3; these three causes were nobody'
   its whole run (`retailHosting.ts` `frontWallLen`), the run's line comes from its longest piece, and a short piece's plain wall is split so no brick
   shows through. A census on the footprints put the fault at 72 shops on the wrong wall and 118 with no front. On three centre tiles: 27 more
   fronts, brick showing through fronts 152 to 129; fronts over 20 cm past their own building 99 to 116. `?shopRunWall=0` off.
+- **Windows gone above shops (f46f3753, "why empty column?"):** `cutColumns` (live since this morning) draws a window plain when a shopfront's end cuts
+  it. On a wall traced in pieces it took the end of each piece for such a cut, so it blanked the columns above the shop on every storey and left the
+  lintels. A wall's own end no longer counts (`wholeColumnPieces`). On main it hit 1,827 window strips on two centre tiles (8414/5383, 8414/5384).
 - **Floating terraces (3fee40d1, Beursplein):** every set stood 15 cm over the relief, the height of raised paving, also where none is drawn. Each
   unit now carries its level (`terraces/level.ts`: paving, carriageway, bare ground): 4,905 of 16,950 units come down. Over 8 cm in the air in the
   busiest cells: 26 % before, 6 % after. Run `scripts/terraces/level-units.ts` after a terraces build (`--check` fails on a stale level).
