@@ -655,6 +655,11 @@
     "hud.met.one": "{count} street met",
     "hud.met.other": "{count} streets met",
     "hud.namedAndMet": "{named} named  \xB7  {count} new",
+    "ride.call.next": "Which way to {name}?",
+    "ride.call.tally": "Your next turn",
+    "ride.call.right": "Yes, {name}",
+    "ride.call.wrong": "This is {street}. {name} is the lit sign.",
+    "ride.call.passed": "You rode past it. {name} is the lit sign.",
     "ride.teach.bridge": "This bridge is {name}",
     "ride.teach.waterCrossed": "You are crossing {name}",
     "ride.teach.waterUnder": "You are on {name}",
@@ -1531,6 +1536,11 @@
     "hud.met.one": "{count} straat ontmoet",
     "hud.met.other": "{count} straten ontmoet",
     "hud.namedAndMet": "{named} benoemd  \xB7  {count} nieuw",
+    "ride.call.next": "Welke kant op naar {name}?",
+    "ride.call.tally": "Je volgende afslag",
+    "ride.call.right": "Ja, {name}",
+    "ride.call.wrong": "Dit is {street}. {name} is het verlichte bordje.",
+    "ride.call.passed": "Je reed erlangs. {name} is het verlichte bordje.",
     "ride.teach.bridge": "Deze brug heet {name}",
     "ride.teach.waterCrossed": "Je steekt {name} over",
     "ride.teach.waterUnder": "Je vaart op {name}",
@@ -8622,6 +8632,7 @@ ${register}` : detail,
     /** Whether this ride asks landmark questions (flag, Free Ride opt-in). */
     _landmarkQuestionsOn() {
       if (this._teachRide?.firstRide) return false;
+      if (this._junctionLineEnd?.()) return false;
       const prefs = (this._overlay ?? window.CanalRecallOverlay?.getOverlay?.())?.store.getState().prefs;
       return landmarkQuestionsEnabled(search(), { freeRide: !!this.freeRide, freeRideQuiz: !!prefs?.landmarkQuiz });
     }

@@ -655,8 +655,8 @@ export class GamePresentationRuntime {
     const panel = document.getElementById('landmark-panel');
     const landmarkPanelOpen = !!panel && getComputedStyle(panel).display !== 'none';
     return {
-      // A silent pass has no card; only its name is withheld.
-      quizOpen: !!this.quizPromptName && !this._silentPass,
+      // A silent pass has no card; only its name is withheld. A junction call has no card either, but it is a question.
+      quizOpen: (!!this.quizPromptName && !this._silentPass) || !!this._junctionAsked(),
       feedbackVisible: !!this.quizFeedback,
       promptVisible,
       utilityOpen: !!this._utilityOpen || landmarkPanelOpen,
@@ -713,7 +713,7 @@ export class GamePresentationRuntime {
     // street in the ride cut most destinations to "…kerk" for the whole ride
     // (user report 2026-09-28, "this should not cut off my destination");
     // the spoiler only matters while that street is being asked.
-    const asking = this.quizPromptName || '';
+    const asking = this.quizPromptName || this._junctionAsked();
     const key = `${name}|${asking}`;
     if (this._destinationLabelKey !== key) {
       this._destinationLabelKey = key;
@@ -949,6 +949,10 @@ export class GamePresentationRuntime {
   declare _deliveryDistanceText: () => string | null;
   declare _deliveryHidesDoor: () => boolean;
   declare _renderDeliveryCornerSigns: () => void;
+  // junctionCallRuntime.ts (mixed onto the recall runtime)
+  declare _renderJunctionSigns: () => void;
+  declare _routeLineShown: () => boolean;
+  declare _junctionAsked: () => string;
   declare _renderDeliveryFinish: () => void;
   _sightlineEngaged?: boolean;
 
@@ -1093,7 +1097,7 @@ export class GamePresentationRuntime {
     }
     // Free Ride has no route: its finish point is plumbing (freeRide.ts).
     const free = !!this.freeRide;
-    this.vectorMap.setRoute(free ? null : this._liveRoutePath || this.routePath, this.osmLoader, !free && this.routeOptions.line);
+    this.vectorMap.setRoute(free ? null : this._liveRoutePath || this.routePath, this.osmLoader, !free && this._routeLineShown());
     // While a question is open this is the feature being asked about; for the
     // answer hold it is the feature just answered, so a miss shows where the
     // right one runs.
@@ -1109,7 +1113,7 @@ export class GamePresentationRuntime {
       this.vectorMap.setStreetHighlights(
         this.track, this.osmLoader, this.learnedNames,
         litName, litSegment,
-        this.routeOptions.line ? (this._liveRoutePath || this.routePath) : null,
+        this._routeLineShown() ? (this._liveRoutePath || this.routePath) : null,
         !doorHidden);
     }
     if (!boatMode) {
@@ -1119,6 +1123,7 @@ export class GamePresentationRuntime {
 
     if (!free && !doorHidden) this.renderer.drawTrack(this.camera, this.track);
     if (this._delivery) this._renderDeliveryCornerSigns();
+    this._renderJunctionSigns();
     if (boatMode && !draped) {
       this.renderer.drawQuestionFeature(
         this.camera, this.track, litName,
@@ -1298,10 +1303,12 @@ export class GamePresentationRuntime {
     // In a delivery round the readout is the bag's warmth, not the distance: no beacon across the city.
     const deliveryText = this._delivery ? this._deliveryDistanceText() : null;
     const merged = this._hudRects().destinationInRecall;
+    // While a junction call is open the plaque holds the street to find, not the one underneath (junctionCallRuntime.ts).
+    const called = this._junctionAsked();
     this.hud.drawPlaque(ctx, {
-      routeName: visibleRouteName,
-      neighborhood: this.currentNeighborhood,
-      answerHidden: routeAnswerHidden,
+      routeName: called ? displayBridgeName(bridgeDisplayNamesOf(this.bridges), called) : visibleRouteName,
+      neighborhood: called ? '' : this.currentNeighborhood,
+      answerHidden: !called && routeAnswerHidden,
       correct: this.quizCorrect,
       attempts: this.quizAttempts,
       points: this.quizPoints,
@@ -1312,7 +1319,7 @@ export class GamePresentationRuntime {
       restrictionNote,
       tally: free ? this._freeRideTally() : (this as unknown as { _teachTally?(): string | null })._teachTally?.() ?? null,
       // The sign goes up once, for the street just named; the plaque shows it by its shown spelling.
-      signRevealMs: this._signReveal && !routeAnswerHidden && (this._signReveal.name === roadName || this._signReveal.name === visibleRouteName)
+      signRevealMs: this._signReveal && !routeAnswerHidden && (this._signReveal.name === (called || roadName) || (!called && this._signReveal.name === visibleRouteName))
         ? performance.now() - this._signReveal.at : null,
       destination: merged && !free ? {
         // "to your destination" says nothing; only a real name earns room.

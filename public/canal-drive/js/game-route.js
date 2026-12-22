@@ -868,13 +868,15 @@ class GameRouteRuntime {
   // A name goes on the map the moment the player has seen it.
 
   _updateLiveRouteLine() {
-    if (!this.routeOptions.line || !this.routePath || this.routePath.length < 2) return;
+    if (!(this._routeLineShown ? this._routeLineShown() : this.routeOptions.line) || !this.routePath || this.routePath.length < 2) return;
+    // While a junction call is open the line stops at the corner and is not planned round it (junctionCallRuntime.ts).
+    const callEnd = this._junctionLineEnd ? this._junctionLineEnd() : null;
     const decision = CanalRecallRoute.advanceLiveRoute(
       { index: this._liveRouteIndex, rerouteTimer: this._rerouteTimer },
       this.routePath, this.player, 0);
     this._rerouteTimer = decision.state.rerouteTimer;
     let bestIndex = decision.nearestIndex;
-    if (decision.shouldReroute) {
+    if (decision.shouldReroute && !callEnd) {
       const fresh = this.track.findRoute({ x: this.player.x, y: this.player.y }, this.track.finishPoint);
       if (fresh && fresh.length >= 2) {
         this.routePath = fresh;
@@ -884,7 +886,9 @@ class GameRouteRuntime {
     }
     if (this._liveRouteIndex === bestIndex && this._liveRoutePath) return;
     this._liveRouteIndex = bestIndex;
-    this._liveRoutePath = CanalRecallRoute.routeAhead(this.routePath, bestIndex, this.track.finishPoint);
+    this._liveRoutePath = callEnd
+      ? [...this.routePath.slice(Math.min(bestIndex, callEnd.at), callEnd.at + 1), { x: callEnd.x, y: callEnd.y }]
+      : CanalRecallRoute.routeAhead(this.routePath, bestIndex, this.track.finishPoint);
   }
 
   // Great-circle-ish distance in km; fine at city scale.

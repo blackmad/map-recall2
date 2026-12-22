@@ -657,10 +657,11 @@ closer camera and the arrival card in the overlay", "Delivery round v0"). Left, 
   "Teach first, and a ride that starts at once"; plan: https://claude.ai/artifact/Y3xY2Uk2TA9KuNce3v7DSJ, part 2).
   Before the default flips (`TEACH_FIRST_DEFAULT` in game/teachFirst.ts): the question specs assume asks on a fresh
   profile, so seed a met street in them; point the landing page's "Start a ride" at `?ride=go`; delete the review
-  stop and `REVIEW_STOP_LABEL` ("the mystery street"); ask David whether a new rider starts on the bike (the quick
-  start does) or on the boat (his call of 2026-11-09). Transit keeps its old questions. Its routing part (bend the
+  stop and `REVIEW_STOP_LABEL` ("the mystery street"). A new rider starts on the bike (David, 2026-12-22, in place of
+  the boat he chose on 2026-11-09). Transit keeps its old questions. Its routing part (bend the
   route to bring a taught street back before the end) is not built.
-- **Junction calls** (same plan, part two): answer a met street by steering onto it, Medium only, behind its own switch.
+- **Junction calls** (`?teach=1&calls=1`, built 2026-12-22, see `HISTORY.md`): David plays it, then decide whether it becomes the default on
+  Medium. A right turn files exposure only; whether it should count towards knowing the street is open.
 - **Closer camera, second step**: the rider reads ~30 px at closeness 1 on a 1440x900 window (was ~12 px), short of
   the doc's 40 px. More zoom crowds the corridor at junctions; judge on David's own ride before going further.
   `?chaseClose=0` gives the old framing.

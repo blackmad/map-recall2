@@ -646,6 +646,11 @@
     "hud.met.one": "{count} street met",
     "hud.met.other": "{count} streets met",
     "hud.namedAndMet": "{named} named  \xB7  {count} new",
+    "ride.call.next": "Which way to {name}?",
+    "ride.call.tally": "Your next turn",
+    "ride.call.right": "Yes, {name}",
+    "ride.call.wrong": "This is {street}. {name} is the lit sign.",
+    "ride.call.passed": "You rode past it. {name} is the lit sign.",
     "ride.teach.bridge": "This bridge is {name}",
     "ride.teach.waterCrossed": "You are crossing {name}",
     "ride.teach.waterUnder": "You are on {name}",
@@ -1522,6 +1527,11 @@
     "hud.met.one": "{count} straat ontmoet",
     "hud.met.other": "{count} straten ontmoet",
     "hud.namedAndMet": "{named} benoemd  \xB7  {count} nieuw",
+    "ride.call.next": "Welke kant op naar {name}?",
+    "ride.call.tally": "Je volgende afslag",
+    "ride.call.right": "Ja, {name}",
+    "ride.call.wrong": "Dit is {street}. {name} is het verlichte bordje.",
+    "ride.call.passed": "Je reed erlangs. {name} is het verlichte bordje.",
     "ride.teach.bridge": "Deze brug heet {name}",
     "ride.teach.waterCrossed": "Je steekt {name} over",
     "ride.teach.waterUnder": "Je vaart op {name}",
@@ -13424,8 +13434,8 @@
       const panel = document.getElementById("landmark-panel");
       const landmarkPanelOpen = !!panel && getComputedStyle(panel).display !== "none";
       return {
-        // A silent pass has no card; only its name is withheld.
-        quizOpen: !!this.quizPromptName && !this._silentPass,
+        // A silent pass has no card; only its name is withheld. A junction call has no card either, but it is a question.
+        quizOpen: !!this.quizPromptName && !this._silentPass || !!this._junctionAsked(),
         feedbackVisible: !!this.quizFeedback,
         promptVisible,
         utilityOpen: !!this._utilityOpen || landmarkPanelOpen
@@ -13472,7 +13482,7 @@
     _destinationLabel() {
       if (isReviewStop(this.routeTo) && !this.routeTo.name) return REVIEW_STOP_LABEL;
       const name = placeName(this.routeTo?.name || "");
-      const asking = this.quizPromptName || "";
+      const asking = this.quizPromptName || this._junctionAsked();
       const key = `${name}|${asking}`;
       if (this._destinationLabelKey !== key) {
         this._destinationLabelKey = key;
@@ -13778,7 +13788,7 @@
         this.vectorMap.setPlayerTransit(player, this.osmLoader, pitched && byTransit, underground, transitZoomScale(this.camera.zoom));
       }
       const free = !!this.freeRide;
-      this.vectorMap.setRoute(free ? null : this._liveRoutePath || this.routePath, this.osmLoader, !free && this.routeOptions.line);
+      this.vectorMap.setRoute(free ? null : this._liveRoutePath || this.routePath, this.osmLoader, !free && this._routeLineShown());
       const reveal = this.quizPromptName ? null : this._answerReveal;
       const litName = this.quizPromptName || reveal?.name || "";
       const litSegment = this.quizPromptName ? this.quizPromptSegmentIndex : reveal?.segmentIndex ?? -1;
@@ -13792,7 +13802,7 @@
           this.learnedNames,
           litName,
           litSegment,
-          this.routeOptions.line ? this._liveRoutePath || this.routePath : null,
+          this._routeLineShown() ? this._liveRoutePath || this.routePath : null,
           !doorHidden
         );
       }
@@ -13802,6 +13812,7 @@
       }
       if (!free && !doorHidden) this.renderer.drawTrack(this.camera, this.track);
       if (this._delivery) this._renderDeliveryCornerSigns();
+      this._renderJunctionSigns();
       if (boatMode && !draped) {
         this.renderer.drawQuestionFeature(
           this.camera,
@@ -13940,10 +13951,11 @@
       const distanceToFinish = this._hudDistanceToFinishPx();
       const deliveryText = this._delivery ? this._deliveryDistanceText() : null;
       const merged = this._hudRects().destinationInRecall;
+      const called = this._junctionAsked();
       this.hud.drawPlaque(ctx, {
-        routeName: visibleRouteName,
-        neighborhood: this.currentNeighborhood,
-        answerHidden: routeAnswerHidden,
+        routeName: called ? displayBridgeName(bridgeDisplayNamesOf(this.bridges), called) : visibleRouteName,
+        neighborhood: called ? "" : this.currentNeighborhood,
+        answerHidden: !called && routeAnswerHidden,
         correct: this.quizCorrect,
         attempts: this.quizAttempts,
         points: this.quizPoints,
@@ -13954,7 +13966,7 @@
         restrictionNote,
         tally: free ? this._freeRideTally() : this._teachTally?.() ?? null,
         // The sign goes up once, for the street just named; the plaque shows it by its shown spelling.
-        signRevealMs: this._signReveal && !routeAnswerHidden && (this._signReveal.name === roadName || this._signReveal.name === visibleRouteName) ? performance.now() - this._signReveal.at : null,
+        signRevealMs: this._signReveal && !routeAnswerHidden && (this._signReveal.name === (called || roadName) || !called && this._signReveal.name === visibleRouteName) ? performance.now() - this._signReveal.at : null,
         destination: merged && !free ? {
           // "to your destination" says nothing; only a real name earns room.
           name: destinationLabel && destinationLabel !== "your destination" ? destinationLabel : "",

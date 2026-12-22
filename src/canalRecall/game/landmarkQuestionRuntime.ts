@@ -114,6 +114,8 @@ export class GameLandmarkQuestionRuntime {
   _landmarkQuestionsOn(): boolean {
     // A rider's first ride asks nothing (teachFirst.ts).
     if (this._teachRide?.firstRide) return false;
+    // Nor does anything open over a junction call (junctionCallRuntime.ts).
+    if ((this as unknown as { _junctionLineEnd?(): unknown })._junctionLineEnd?.()) return false;
     const prefs = (this._overlay ?? window.CanalRecallOverlay?.getOverlay?.())?.store.getState().prefs as { landmarkQuiz?: boolean } | undefined;
     return landmarkQuestionsEnabled(search(), { freeRide: !!this.freeRide, freeRideQuiz: !!prefs?.landmarkQuiz });
   }
