@@ -82,6 +82,8 @@ import {buildPrinsengracht533551} from './prinsengracht-533-551-builder';
 import {buildPrinsengracht555} from './prinsengracht-555-builder';
 import {buildPrinsengracht571573} from './prinsengracht-571-573-builder';
 import {buildKeizersgracht431453} from './keizersgracht-431-453-builder';
+import {buildHerengracht441453} from './herengracht-441-453-builder';
+import {buildPrinsengracht375411} from './prinsengracht-375-411-builder';
 import {buildKrommeWaal938} from './kromme-waal-9-38-builder';
 import {buildBinnenBantammerstraat327} from './binnen-bantammerstraat-3-27-builder';
 import {buildGeldersekade7583} from './geldersekade-75-83-builder';
@@ -1946,6 +1948,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='prinsengracht-555')buildPrinsengracht555(w,d,helpers);
     else if(id==='prinsengracht-571-573')buildPrinsengracht571573(w,d,helpers);
     else if(id==='keizersgracht-431-453')buildKeizersgracht431453(w,d,helpers);
+    else if(id==='herengracht-441-453')buildHerengracht441453(w,d,helpers);
+    else if(id==='prinsengracht-375-411')buildPrinsengracht375411(w,d,helpers);
     else if(id==='kromme-waal-9-38')buildKrommeWaal938(w,d,helpers);
     else if(id==='binnen-bantammerstraat-3-27')buildBinnenBantammerstraat327(w,d,helpers);
     else if(id==='geldersekade-75-83')buildGeldersekade7583(w,d,helpers);
