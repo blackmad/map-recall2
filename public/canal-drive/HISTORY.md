@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## One business, one room (2026-12-22)
+
+- David on the Kruidvat / Unlimited corner (Jan van Galenstraat, pand 0363100012236159): "why are we still getting these
+  internal walls in multi-bay business?". Cause: shop-window rooms were joined only across piers inside one ground quad
+  (roomShell, ROOM_JOIN_PIER_M 1.6 m), so a house door cell or the template front's own bay between two quads ended each
+  quad's room in a side wall, and the front's room closed both its ends too. businessRooms.ts takes the rooms of one wall
+  together (cell panes and the front's own rooms): neighbours of the same business within BUSINESS_JOIN_M 5 m meet with no
+  wall, a room reaching a corner opens onto the same business round it, and walls stay between different businesses
+  (`?businessRooms=0`). Measured on the built walls chunk (businessRoomProbe): 17 internal walls on 7 pands in the
+  Jan van Galenstraat chunk, 8 of them at the Kruidvat, now 0; pinned in businessRooms.test.ts with the captured job.
+  Not yet a citywide count: the world compile does not mesh rooms, so a CI ratchet needs its own pass.
 ## The Wilhelmina statue: whole letters, the real pedestal, the real size (2026-12-22)
 
 - **Fault (David, Rokin 52.36917, 4.89229):** the tops of WILHELMINA were missing (the last A read as H) and the W stuck out past the pedestal. Every pixel row was placed at the depth of the baseline while the face leans 11 degrees outward, so the upper rows sank in; the word was 2.71 m on a face 2.65 m wide.

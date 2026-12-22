@@ -578,6 +578,8 @@ function pavement(b: Builder, look: TemplateLook, a0: number, a1: number, base: 
 }
 
 export type RetailFrontInput = {
+  /** businessRooms.ts: the first / last room opens onto the same business's shop windows beside the front (no end wall). */
+  roomOpen?: [boolean, boolean];
   /** Lane shop-interiors (`?modelFronts=1`, modelFronts.ts): the board alone (fascia, cap, bead and name), over a bespoke model. */
   signOnly?: boolean;
   /** With signOnly: the board this far out from the wall line (m), in front of the model's own face. */
@@ -1023,6 +1025,12 @@ export function oneRoomOn(): boolean {
   return !/[?&]oneRoom=0\b/.test(g.location?.search ?? '') && g.process?.env?.ONE_ROOM !== '0';
 }
 /** A bay's room shell [r0, r1] and its side walls, joined to roomed neighbours across a mullion gap. */
+/** `roomOpen` (businessRooms.ts): the front's end rooms lose the wall facing the same business's windows beside it. */
+export function openFrontEnds<S extends { sides: [boolean, boolean] }>(shell: S, input: RetailFrontInput, bay: number): S {
+  const o = input.roomOpen, r = input.rooms;
+  if (!o || !r?.length) return shell;
+  return { ...shell, sides: [shell.sides[0] && !(o[0] && bay === r[0]), shell.sides[1] && !(o[1] && bay === r[r.length - 1])] };
+}
 export function roomShell(segs: ReadonlyArray<readonly [number, number]>, roomed: (bay: number) => boolean, bay: number, gapM: number = ROOM_JOIN_GAP_M): { r0: number; r1: number; sides: [boolean, boolean] } {
   const [c0, c1] = segs[bay], prev = segs[bay - 1], next = segs[bay + 1];
   const joinPrev = !!prev && roomed(bay - 1) && c0 - prev[1] < gapM, joinNext = !!next && roomed(bay + 1) && next[0] - c1 < gapM;
@@ -1510,7 +1518,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
         // (threeBuildingsBrowser.ts roomFadeOn) reads as the interior coming up behind the glass, never as a hole.
         glass(b, look.content === 'redGlow' || look.content === 'papered' ? { ...look, content: 'shelves' } : look, c0, c1, zr, head, seed);
         for (let i = from; i < b.out.length; i++) b.out[i].tag = 'pane';
-        if (roomBackstopOn()) { const sh = oneRoomOn() ? roomShell(segs, k => !!input.rooms?.includes(k) && (segs[k][1] - segs[k][0]) >= 0.4, bay) : { r0: c0, r1: c1, sides: [true, true] as [boolean, boolean] }; roomBackstop(b, input, sh.r0, sh.r1, sh.sides, floor, head, roomDepthOf(input, sh.r0, sh.r1) ?? ROOM.depthM); }
+        if (roomBackstopOn()) { const sh = openFrontEnds(oneRoomOn() ? roomShell(segs, k => !!input.rooms?.includes(k) && (segs[k][1] - segs[k][0]) >= 0.4, bay) : { r0: c0, r1: c1, sides: [true, true] as [boolean, boolean] }, input, bay); roomBackstop(b, input, sh.r0, sh.r1, sh.sides, floor, head, roomDepthOf(input, sh.r0, sh.r1) ?? ROOM.depthM); }
         else b.panel(c0, c1, -((roomDepthOf(input, c0, c1) ?? ROOM.depthM) + 0.03), zr, head, ROOM_BACKING_HEX, false, 0.9);
       } else {
         b.panel(c0, c1, 0.006, zr, head, ROOM_BACKING_HEX, false, 0.9);
@@ -1527,7 +1535,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
       }
     } else if (room3d) {
       const from = b.out.length;
-      const shell = oneRoomOn() ? roomShell(segs, k => !!input.rooms?.includes(k) && (segs[k][1] - segs[k][0]) >= 0.4, bay) : undefined;
+      const shell = oneRoomOn() ? openFrontEnds(roomShell(segs, k => !!input.rooms?.includes(k) && (segs[k][1] - segs[k][0]) >= 0.4, bay), input, bay) : undefined;
       shopRoom3d(b, input, c0, c1, floor, head, bay, shell, roomDepthOf(input, shell?.r0 ?? c0, shell?.r1 ?? c1));
       if (roomGlassOn()) roomGlazing(b, c0, c1, zr, head, `${input.seed}:bay${bay}`, frame);
       for (let i = from; i < b.out.length; i++) b.out[i].tag = 'room';

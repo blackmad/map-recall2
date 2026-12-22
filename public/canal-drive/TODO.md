@@ -314,6 +314,10 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
   void with lined sides, so one store still shows walls between bays. Decide whether those piers are real architecture;
   where they are only pane divisions, cut one void per business.
 - **Generic family fronts still left (2026-12-21)**: after the name routing (HISTORY "Casino fronts and generic shops routed by name") famServices 108, famHealth 11, famHoreca 120 (118 unnamed) and famFood 16 rows keep a family front; the unnamed horeca need a source (FSQ/Gemeenteblad) before a trade.
+- **Walls inside one business, citywide count** (2026-12-22): businessRooms.ts removed them per wall and round corners
+  (Kruidvat corner pinned in businessRooms.test.ts). Left: a citywide count in CI that may only fall (businessRoomProbe
+  over every shop building's walls chunk; the world compile does not mesh rooms, so it needs its own pass), and the
+  stock without shelving the coordinator saw in the Kruidvat "after" picture (props placed per pane, not per room).
 - **Two models on one corner pand (2026-12-21)**: Kinkerstraat 49 (Mensink, 133467: kinkerstraat-49-63 + chunk-face-bilder-133467-159649) and 233580 (kinkerstraat-86-110 + chunk-face-bilder-233580-162444) are drawn by both models. The bays now show a pane instead of the brick (`clearM`), but the real fix is a model one: drop the corner pand's Kinkerstraat side from the face model (or the pand from the hand-built one) so the 3D room fits.
 - **Vacant bays left by the tenant split (2026-12-21)**: 43 bays on 36 pands had no unit; most were slivers that now join their shop. Kinkerstraat 227 (to let) and the two 1.3 m bays at the Nicolaas Beetsstraat end of 227-263 are vacant. A new tenant source (Gemeenteblad, BAG unit addresses) can fill them.
 - **Kinkerstraat 392** has a live shop and no bay.
