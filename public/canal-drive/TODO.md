@@ -390,6 +390,21 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
   a cruise ship at the passenger terminal, planes to Schiphol, the I amsterdam letters at the Sloterplas, climbing frames, post boxes, book cases, clocks.
 - 22 mapped cranes were left out because no photo confirmed them.
 
+## Checks that only let faults fall: what is left (P1, 2026-12-22) — HISTORY "Random rides, round 4"
+
+- `check:brand-looks`: 38 chains (105 shops) still have no colour we can state. Read their boards on open panoramas into `EYE_READ_BOARDS`.
+- `check:band-steps`: 293 steps left on the four gate tiles, mostly a described house beside generic ones. The whole city has not been counted yet (`--all`).
+- `check:empty-bays`: 0363100012233580 (Kinkerstraat 86, claimed by two models) is in no cell; kinkerstraat-86-110 draws baked glass there, and a drainpipe
+  stands in front of it. The three filled houses need tenants: Javastraat 99 is La Fucina (`unit-tenants.json` "missing").
+- `scripts/retail-ground/seethrough-bay-census.ts` (rooms behind cut glass) takes over five minutes for one busy tile: too slow for a gate.
+- `check:hidden-houses`: 22 pands a model hides with ground nobody draws. Seen from above: whole small buildings at the Westerkerk tower's foot
+  (0363100012174220, …174222) and De Mirandabad (…208430); wings at the Nationaal Holocaustmuseum (rear half), W139, Radion's yard and Pulitzer. The rest are
+  models a few metres off their outline (ING House, EYE, Koivistokade 24, Klapmutsenveem 30). Add the part to the model, or stop hiding the pand.
+- `check:under-bridges`: 35 bridges still have land under them, mostly where a waterway's drawn line ends or bends at the bridge.
+- Petrol stations: 5 roofs have no street photo and 11 one from before 2021, so their brand comes from OSM. Kiosks still look like small shops or houses, and
+  there is no price sign. OSM stations without a BGT roof draw nothing.
+- Lead: one business drawn as two kinds of shop (Tours & Tickets, Chipsy King, Soup en Zo, Le Smash, Poke Perfect, Sushito).
+
 ## Low-poly landmark upgrade: what is left (2026-12-17, updated 2026-12-20)
 
 The 26 models are on main (HISTORY "Low-poly Antigravity landmarks upgraded"). Left:
@@ -574,8 +589,6 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
   Blind sheet vs registered decks: 2 wins (14, 20), 1 loss (15, since fixed to the record's 4.91 m), 11 identical.
   Open: Ouderkerkerdijk 1.7 m ripple already with dryWayDecks=registered; auto-ringweg-zuid-40-4202 DSM 6.96 vs record
   8.91; step 3a (clear envelope under every lower section, piers outside the road, slab soffit) in progress.
-  Wielingenstraat feedback b1da7fb7: scripted rides over the bridge, car and bike, show no lift and no wrong way
-  (check:rider-level, 2026-12-18); not reproduced, his own pose is still needed.
   Paused until it lands, since they move into it: structure kit kinds (steel truss for the Centraal rail bridges, 26;
   roofed passage on columns for wide rail viaducts over a street: 22-25, 39 Muiderpoort), grey infill (f, places 03 and
   18), missing A10 deck (h, place 14: roads over the A10 carry no bridge tag, ground filled 1.16 m over it), embankment

@@ -72,6 +72,8 @@ export interface OverviewFile {
   pierLines?: number[][];
   /** v2: neighbourhood outlines (closed rings), for the dashed boundaries. */
   hoodRings?: number[][];
+  /** The channels under bridges that `water` leaves out (underBridges.ts), one ring each: read by `isWater`, never drawn. */
+  underBridges?: number[][];
   sources: string[];
 }
 
@@ -153,6 +155,7 @@ export interface OverviewData {
   piers: Vec2[][];
   pierLines: Vec2[][];
   hoodRings: Vec2[][];
+  underBridges?: Vec2[][];
 }
 
 export function decodeOverview(file: OverviewFile): OverviewData {
@@ -171,5 +174,6 @@ export function decodeOverview(file: OverviewFile): OverviewData {
     piers: (file.piers ?? []).map(r => decodeLine(r, u)),
     pierLines: (file.pierLines ?? []).map(r => decodeLine(r, u)),
     hoodRings: (file.hoodRings ?? []).map(r => decodeLine(r, u)),
+    underBridges: (file.underBridges ?? []).map(r => decodeLine(r, u)),
   };
 }

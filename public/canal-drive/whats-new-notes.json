@@ -3,6 +3,171 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Petrol stations have their roof and pumps",
+      "text": "A petrol station was a small shop beside an empty yard. 56 stations in and around the city now have their roof on posts, in the brand's own colours, with pumps underneath. The outline and height of each roof are the real ones; where the posts and pumps stand is a guess.",
+      "where": [
+        4.87702,
+        52.36982
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-petrol-before.jpg",
+          "alt": "An empty paved yard in front of a car park",
+          "caption": "Marnixstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-petrol-after.jpg",
+          "alt": "A petrol station roof with a red and white edge, posts and pumps",
+          "caption": "Marnixstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Two false alleys between canal houses are closed",
+      "text": "At Herengracht 180 and beside Prinsengracht 330 a house was missing and left an alley that does not exist. Houses that were once split from one address had all been given the outline of the whole block. 53 houses in 21 places have their own outline now.",
+      "where": [
+        4.88666,
+        52.37383
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-false-alley-before.jpg",
+          "alt": "A wide alley between two blank side walls",
+          "caption": "Herengracht 180 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-false-alley-after.jpg",
+          "alt": "A house front stands where the alley was",
+          "caption": "Herengracht 180 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Three black holes in shop fronts are shops again",
+      "text": "Three houses were missing from the city's building data, so their shops stood open as a black hole: Javastraat 99 and 103, and one beside Shanghai Soup in De Pijp. All three have a shop window and a room behind it now.",
+      "where": [
+        4.89073,
+        52.35714
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-black-shop-before.jpg",
+          "alt": "A row of shops; the middle one is a black hole",
+          "caption": "De Pijp, beside Shanghai Soup — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0.26,
+              0.29,
+              0.32
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-black-shop-after.jpg",
+          "alt": "The middle shop has a window, a door and a lit room",
+          "caption": "De Pijp, beside Shanghai Soup — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-black-shop-java-before.jpg",
+          "alt": "A brick row with a black hole where a shop should be",
+          "caption": "Javastraat 103 — Before",
+          "guard": {
+            "target": [
+              0.39,
+              0.34,
+              0.24,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-black-shop-java-after.jpg",
+          "alt": "The same row with a shop window and a room behind it",
+          "caption": "Javastraat 103 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "More chain shops in their own colours",
+      "text": "Chains whose colours we did not know were given a black sign, or a colour picked for their trade. Eighteen of them now have the sign they have on the street, among them RataPlan, De Stadsfiets, MultiVlaai and Manfield.",
+      "where": [
+        4.91367,
+        52.35707
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-chain-stadsfiets-before.jpg",
+          "alt": "A bicycle shop with a dark blue sign and orange window frames",
+          "caption": "De Stadsfiets — Before",
+          "guard": {
+            "target": [
+              0.09,
+              0.2,
+              0.64,
+              0.12
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-chain-stadsfiets-after.jpg",
+          "alt": "The same shop with a white sign, dark letters and black window frames",
+          "caption": "De Stadsfiets — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-chain-multivlaai-before.jpg",
+          "alt": "A cake shop with a black sign and white letters",
+          "caption": "MultiVlaai — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0.24,
+              0.42,
+              0.08
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-chain-multivlaai-after.jpg",
+          "alt": "The same shop with a cream sign and orange letters",
+          "caption": "MultiVlaai — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "No more white stripes on one house only",
+      "text": "In a row of newer houses, a single house could have white stripes across its front that stopped dead at the neighbours. A terrace now shares its stripes from end to end, and a house that stands on its own design in a row has none.",
+      "where": [
+        4.98126,
+        52.35998
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-lone-bands-before.jpg",
+          "alt": "A row of dark brick houses; one has a white stripe that stops at both neighbours",
+          "caption": "Edmond Halleylaan — Before",
+          "guard": {
+            "target": [
+              0.74,
+              0.06,
+              0.11,
+              0.14
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-lone-bands-after.jpg",
+          "alt": "The same row without the stray stripe",
+          "caption": "Edmond Halleylaan — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Windows round the corner",
       "text": "On 34 shop-street blocks the side round the corner was bare brick: on the Mercatorplein, along the Bilderdijkstraat and on the Da Costakade, for example. Those sides have their windows, and the biggest ones also their shop fronts, as the street photos show them.",
       "where": [

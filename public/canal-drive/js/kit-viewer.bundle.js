@@ -16588,7 +16588,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       const hex3 = r < 0.7 ? WHITE : STONE;
       if (rowBands(c, s, "floor-cornices", ROW_BANDS.floorHex)) return;
       if (c.bandRun && !c.bandM) {
-        for (let k = 0; k < Math.min(6, c.layout.storeys); k++) {
+        for (let k = 0; k < 6; k++) {
           const z = runFloorZ(c, k);
           runBand(c, s, z - 0.03, z + 0.04, 0.08, hex3);
         }
@@ -16618,7 +16618,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       if (rowBands(c, s, "string-courses", CREAM)) return;
       const o = openingsOf(c);
       if (c.bandRun && !c.bandM) {
-        for (let k = 0; k < Math.min(6, c.layout.storeys); k++) {
+        for (let k = 0; k < 6; k++) {
           const z = runFloorZ(c, k) + o.upper.sill * c.bandRun.storeyM;
           runBand(c, s, z - 0.1, z - 0.04, 0.06, CREAM);
         }
@@ -16631,6 +16631,15 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     } },
     { id: "ribbon-bands", styles: ["school"], p: 0.35, wide: true, build: (c, s, r) => {
       const hex3 = r < 0.6 ? CREAM : WHITE;
+      if (c.bandRun) {
+        const o = openingsOf(c).upper, m = c.bandRun.storeyM;
+        for (let k = 0; k < 5; k++) {
+          const z = runFloorZ(c, k);
+          runBand(c, s, z + o.sill * m - 0.14, z + o.sill * m - 0.02, 0.06, hex3);
+          runBand(c, s, z + o.head * m + 0.04, z + o.head * m + 0.14, 0.06, hex3);
+        }
+        return;
+      }
       for (let k = 0; k < Math.min(5, c.layout.storeys); k++) {
         const w = windowSpans(c, k)[0];
         if (!w) continue;
@@ -16639,6 +16648,13 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       }
     } },
     { id: "floor-slab-edges", styles: ["postwar", "modern", "tower"], p: { postwar: 0.4, modern: 0.25, tower: 0.3 }, wide: true, build: (c, s) => {
+      if (c.bandRun) {
+        for (let k = 0; k < 10; k++) {
+          const z = runFloorZ(c, k);
+          runBand(c, s, z - 0.12, z + 0.1, 0.1, WHITE);
+        }
+        return;
+      }
       for (let k = 0; k < Math.min(10, c.layout.storeys); k++) {
         const z = storeyZ(c, k);
         drawClearBand(c, s, k, z - 0.12, z + 0.1, 0.1, WHITE);

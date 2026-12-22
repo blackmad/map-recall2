@@ -1,5 +1,55 @@
 # Canal Recall — what is built
 
+## Notes nobody owned: a false alley, petrol stations, and land under bridges (2026-12-22)
+
+Eight of David's older notes had no owner. Four were already right (the quay wall at Prins Hendrikkade, the WorkCycles bikes, Sweets hotel, the hitch
+notes he withdrew). The other faults were traced to a cause and counted over the city; each count is a gate that may only fall.
+
+- **"Is there really an alley here?" (5f6f820c, Prinsengracht 330; `check:shared-outlines`, `check:hidden-houses`):** no. When the register splits one
+  pand into two or three, 3DBAG files the old outline under every new id. The game drew one wide house, and a landmark standing on one of them hid the
+  others (`covers.json`): a gap in the row. Herengracht 180 had a wider one. 21 groups (53 pands) now have the register's own outlines
+  (`src/canalRecall/sharedOutlines.ts`, `scripts/split-shared-outlines.ts`), nine groups overlap in the register too or name a pand that is gone.
+  `build-covers.ts` also no longer covers a pand the model hardly touches (`TOUCH_SHARE`): one OSM id can name two houses, and the centre of an L-shaped
+  house can lie next door. That took four pands off the list; the game drew those already. `check:hidden-houses` measures the ground under each hidden
+  pand that no model stands on: 22 pands of 5,250 are left, judged in TODO.
+- **"Is there really a petrol station here?" (06126adc, Marnixstraat; `check:fuel-stations`):** yes, an Esso. The register holds the kiosk, never the
+  roof over the pumps, so every station in the city was a small house beside an empty yard. The BGT has the roofs ("overkapping", above ground level):
+  56 of them stand at an OSM fuel station inside our tiles. `src/canalRecall/fuelStations.ts` draws each as tile features: roof, the brand's bands,
+  posts, islands, pumps, so they bake and fade like houses (`?fuelStations=0` off). Outline and height (AHN, 52 of 56; the others 5.1 m) are measured,
+  the liveries read by eye from street panoramas of 51; where the posts and pumps stand is assumed. OSM's other stations have no roof in
+  the BGT and are not drawn.
+- **"I unexpectedly turned back into a bike when I passed under this bridge" (b1da7fb7, Wielingenstraat; `check:under-bridges`):** he was sailing. The
+  map's water polygons stop at some bridges, so `isWater` said land there, and Free Ride lands a vessel at any bank beside a street: the bridge itself.
+  Earlier attempts rode over the bridge by bike and car and saw nothing. 178 of 1,076 bridges over a named water had such a hole, 35 have one now.
+  `ownMap/underBridges.ts` finds each dry stretch of a waterway with water at both ends and a bridge over it, and adds the channel to
+  `overview.json.gz` (`underBridges`, read by `isWater`, not drawn). A dam or culvert without a bridge stays land.
+- White dots (828f903e) are not in today's picture at that place and could not be reproduced.
+
+## Random rides, round 4, and checks that only let faults fall (2026-12-22)
+
+David: "keep riding the city looking for faults, keep building up self-policing gates". 29 random streets (seed 20261). Shop, sign and ground faults
+went to their threads. Each fault fixed here came with a count over the city that may only fall (`scripts/lib/ratchet.ts`, `test:self-policing`).
+
+- **Floor bands that stop at a house edge (`check:band-steps`):** on Edmond Halleylaan, IJburg, one house (0363100012066012) had white slab edges and
+  its neighbours none; the panorama shows a row of single designs without any. David's note 85ec8220 was the same fault inside a terrace, fixed then
+  for `string-courses` and `floor-cornices` only. Now `floor-slab-edges` and `ribbon-bands` roll and sit on the terrace too (`RUN_BAND_IDS`), and a
+  house in no terrace that shares a party wall never rolls them (`loneInRow`, `LONE_BAND_IDS`; a stated band still draws). Two more causes the count
+  showed: a house one storey short under the same wall top lost its top band, and a house with two street walls spent its triangles on the first one.
+  On four tiles (6,237 party walls): 1,453 steps inside terraces before; 456 with the single houses counted as well; 293 after. What is left is mostly
+  described houses beside generic ones and houses of another period. The gate runs those four tiles (70 s); `-- --all` counts the city.
+- **Chains in made-up colours (`check:brand-looks`):** the chain table falls back on a black board when no logo or colour was found, and says so
+  nowhere. 18 chains read by eye on open panoramas (`EYE_READ_BOARDS`): eight are not white on black (RataPlan, De Stadsfiets, MultiVlaai, Manfield,
+  Yoyo, Joe & the Juice, Keukenconcurrent, Pieter Bas...). Six more had a known colour but drew their trade's look (`CHAINS_OWN_FRONT`). 38 chains, 105
+  shops are left on the list.
+- **Shop bays that stand empty (`check:empty-bays`):** a model with a live shop leaves a hole, and the pand's compiled record fills it. The check reads
+  every compiled cell (821 shop buildings, 4 s) and found, besides the Gideon corner still waiting for its recompile, three black voids nobody had
+  reported: Javastraat 99 and 103 and pand 0363100012164618 beside Shanghai Soup. 3DBAG lacks these pands, and the register-gap survey had filed
+  them as drawn by their model. `scripts/retail-bays/host-pands.ts` stages such houses (BAG outline, AHN height) for `publish-bag-gaps.ts`. A bay newer
+  than the cells is listed and passes until the recompile; `-- --landed` fails on it. **The world cells need a recompile** for these to show.
+- **Farms hanging over the fields (Bloemendalergouw 52.40784, 5.03363):** baked buildings are lifted within a radius the relief does not fill, and one
+  whose ground has not loaded stood at 0, 2.5 m over the polder. It now stands at its cell's median base until its own comes (`BakedCoarse.standIn`).
+  Read from the running game: at Bloemendalergouw, Uitdammerdijk and Ransdorp 65 baked buildings stood at 0 before, none after. A short ride hides it
+  (the detailed houses cover the baked ones), so there is no picture pair.
 ## Windowless walls, second batch: the corner sides of the shop-street blocks (2026-12-22)
 
 - **Cause 1, old models:** `returnGrid.ts` already paints windows on an unread street side, but most block-face GLBs were compiled before it did.
