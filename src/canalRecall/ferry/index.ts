@@ -6,3 +6,5 @@ export * from './pierEdge';
 export * from './horizonBeacons';
 export * from './handover';
 export * from './landingHeading';
+export * from './deck';
+export * from './vesselScene';

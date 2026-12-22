@@ -1,6 +1,8 @@
 import { BERTH_RADIUS, connectedTerminals, type FerryLink, type Point, type Segment, type Terminal, type VesselKind } from './network';
 import { meanAngle, nearCluster, nearestBerth, onPierEdge, PIER_EDGE_WATER_AHEAD, pierClusters, pierEdge } from './pierEdge';
-import { createFerryHandover, handoverCameraDuration, landingHoldsBoarding, rollOffSpeed, type FerryHandoverState, type FerryLanding } from './handover';
+import { createFerryHandover, HANDOVER_REACH, handoverCameraDuration, handoverHolds, landingHoldsBoarding, rollOffSpeed, type FerryHandoverState, type FerryLanding } from './handover';
+import { deckPoint, pathLength, rampPath } from './deck';
+import { berthedPose, berthVessel, updateWaitingVessels, vesselAtHand, WAIT_REACH, type BerthedVessel, type VesselPose, type WaitingVessel } from './vesselScene';
 import { landingHeading } from './landingHeading';
 
 /**
@@ -96,6 +98,10 @@ export interface FerryPlayer extends Point {
   ferryHandover?: FerryHandoverState | null;
   /** Where the bike last came ashore, until it leaves the pier. */
   ferryLanding?: FerryLanding | null;
+  /** The vessel the rider last got off, lying at the quay (vesselScene.ts). */
+  ferryBerthed?: BerthedVessel | null;
+  /** The vessels lying ready at the piers in sight. */
+  ferryWaiting?: WaitingVessel[];
   _bikeMaxSpeed?: number;
   _bikeSize?: { length: number; width: number };
 }
@@ -112,6 +118,7 @@ export interface FerryTrack {
   _ferryLinks?: FerryLink[];
   _ferryAccesses?: Segment[];
   _ferryPiers?: Terminal[][];
+  _ferryDocks?: Terminal[];
 }
 
 export interface FerryGame {
@@ -304,14 +311,40 @@ export function edgeBoarding(player: FerryPlayer, track: FerryTrack, isWater: Wa
   return null;
 }
 
+/** A vessel casts off at this speed at most (px/s, 10 m/s): it took the bike's, up to 87 m/s from the quay. */
+export const CAST_OFF_SPEED = 30;
+
+/** Where a vessel lies ready at `terminal`: the berth a rider heading straight for the water boards at. Null: no water known. */
+export function waitingBerth(terminal: Terminal, isWater: WaterTest): VesselPose | null {
+  const water = pierShore(terminal, isWater);
+  if (!water) return null;
+  const access = Math.atan2(terminal.y - terminal.land.y, terminal.x - terminal.land.x);
+  return launchBerth(water, water.angle ?? access, isWater, vesselSizeOf(terminal));
+}
+
+/** Seconds a rider takes over the ramp of `vessel`; 0 when it is no crossing but a jump (HANDOVER_REACH). */
+function rampSeconds(vessel: VesselPose, kind: VesselKind, ashore: Point): number {
+  if (Math.hypot(ashore.x - vessel.x, ashore.y - vessel.y) > HANDOVER_REACH) return 0;
+  return handoverCameraDuration(pathLength(rampPath(vessel, kind, ashore)));
+}
+
 export function board(
   player: FerryPlayer,
   boarding: Boarding,
   links: readonly FerryLink[],
   dockTerminals?: readonly Terminal[],
 ): void {
-  const { terminal, berth } = boarding;
-  const isBoat = terminal.kind === 'boat';
+  const { terminal } = boarding;
+  const isBoat = terminal.kind === 'boat', kind: VesselKind = isBoat ? 'boat' : 'ferry';
+  const from = { x: player.x, y: player.y, angle: player.angle }, entrySpeed = player.speed;
+  // The vessel that lies there is the one boarded; the one just left turns to its berth as the rider comes aboard.
+  const near = (p: Point) => Math.hypot(p.x - from.x, p.y - from.y) <= WAIT_REACH;
+  const lying = vesselAtHand(player, kind, from);
+  const berth = lying ? lying.berth : boarding.berth;
+  player.ferryWaiting = player.ferryWaiting?.filter(w => w !== lying);
+  const left = player.ferryBerthed?.kind === kind ? berthedPose(player.ferryBerthed, nowS()) : null;
+  if (left && near(left)) player.ferryBerthed = null;
+  player.speed = Math.min(player.speed, CAST_OFF_SPEED);
   const size = vesselSizeOf(terminal);
   player.ferryOrigin = terminal;
   player.ferryVessel = isBoat ? 'boat' : 'ferry';
@@ -333,7 +366,11 @@ export function board(
     .filter(t => t.id === terminal.id || Math.hypot(berth.x - t.x, berth.y - t.y) <= REARM_RADIUS).map(t => t.id);
   if (!player.ferryUnarmed.includes(terminal.id)) player.ferryUnarmed.push(terminal.id);
   player.ferryNearest = null;
-  player.ferryHandover = null;
+  const cameraDuration = rampSeconds(berth, kind, from);
+  player.ferryHandover = cameraDuration > 0 ? createFerryHandover(from, {
+    kind: 'board', pierId: terminal.id, pierName: terminal.name, vessel: kind, entrySpeed, rollSpeed: player.speed,
+    vesselFrom: left && near(left) ? left : berth, cameraDuration, noticeDuration: cameraDuration,
+  }) : null;
 }
 
 /** Every pier on the ferry network, once each. */
@@ -345,29 +382,31 @@ export function ferryTerminalsOf(links: readonly FerryLink[]): Terminal[] {
 
 const nowS = () => performance.now() / 1000;
 
-/** Back on the bike at the pier's land access (GTFS stops can be offshore), facing `heading` (landingHeading.ts) or along the access. */
-export function disembark(player: FerryPlayer, pier: Terminal, heading: number | null = null): void {
-  const from = { x: player.x, y: player.y, angle: player.angle };
-  const entrySpeed = player.speed;
-  const vessel = player.ferryVessel ?? 'ferry';
+/** Set the bike down at `at` and leave the vessel at the quay; the drawn rider rides off the deck to it (handover.ts). */
+function comeAshore(player: FerryPlayer, at: VesselPose, pier: { pierId?: string; pierName: string }, isWater?: WaterTest): void {
+  const vessel = { x: player.x, y: player.y, angle: player.angle };
+  const kind = player.ferryVessel ?? 'ferry', entrySpeed = player.speed;
+  const berthed = berthVessel(vessel, kind, entrySpeed, player.length / 2, nowS(), isWater, at);
   leaveVessel(player);
-  const dx = pier.land.x - pier.x, dy = pier.land.y - pier.y;
-  player.x = pier.land.x;
-  player.y = pier.land.y;
-  player.angle = heading ?? Math.atan2(dy, dx);
+  player.x = at.x;
+  player.y = at.y;
+  player.angle = at.angle;
   const rollSpeed = rollOffSpeed(entrySpeed, player.maxSpeed);
   player.speed = rollSpeed;
   player.vx = Math.cos(player.angle) * rollSpeed;
   player.vy = Math.sin(player.angle) * rollSpeed;
-  player.ferryHandover = createFerryHandover(from, {
-    pierId: pier.id,
-    pierName: pier.name,
-    vessel,
-    entrySpeed,
-    rollSpeed,
-    cameraDuration: handoverCameraDuration(Math.hypot(player.x - from.x, player.y - from.y)),
+  const berth = { x: berthed.toX, y: berthed.toY, angle: vessel.angle }, deck = deckPoint(vessel, kind);
+  player.ferryHandover = createFerryHandover({ ...deck, angle: vessel.angle }, {
+    ...pier, vessel: kind, entrySpeed, rollSpeed, berth, cameraDuration: rampSeconds(berth, kind, at),
   });
   player.ferryLanding = { x: player.x, y: player.y, atS: nowS() };
+  player.ferryBerthed = berthed;
+}
+
+/** Back on the bike at the pier's land access (GTFS stops can be offshore), facing `heading` (landingHeading.ts) or along the access. */
+export function disembark(player: FerryPlayer, pier: Terminal, heading: number | null = null, isWater?: WaterTest): void {
+  const angle = heading ?? Math.atan2(pier.land.y - pier.y, pier.land.x - pier.x);
+  comeAshore(player, { ...pier.land, angle }, { pierId: pier.id, pierName: pier.name }, isWater);
 }
 
 /**
@@ -406,26 +445,18 @@ export function freeLanding(game: FerryGame, touches: readonly Point[]): (Point 
 }
 
 /** Back on the bike on the street a Free Ride vessel landed beside. */
-export function landAshore(player: FerryPlayer, at: Point & { angle: number }): void {
-  const from = { x: player.x, y: player.y, angle: player.angle };
-  const entrySpeed = player.speed;
-  const vessel = player.ferryVessel ?? 'ferry';
-  leaveVessel(player);
-  player.x = at.x;
-  player.y = at.y;
-  player.angle = at.angle;
-  const rollSpeed = rollOffSpeed(entrySpeed, player.maxSpeed);
-  player.speed = rollSpeed;
-  player.vx = Math.cos(player.angle) * rollSpeed;
-  player.vy = Math.sin(player.angle) * rollSpeed;
-  player.ferryHandover = createFerryHandover(from, {
-    pierName: '',
-    vessel,
-    entrySpeed,
-    rollSpeed,
-    cameraDuration: handoverCameraDuration(Math.hypot(player.x - from.x, player.y - from.y)),
-  });
-  player.ferryLanding = { x: player.x, y: player.y, atS: nowS() };
+export function landAshore(player: FerryPlayer, at: Point & { angle: number }, isWater?: WaterTest): void {
+  comeAshore(player, at, { pierName: '' }, isWater);
+}
+
+/** Whether the ride waits this step while the rider crosses the ramp (handover.ts handoverHolds). */
+export function ferryHolds(player: FerryPlayer): boolean {
+  return handoverHolds(player.ferryHandover, nowS());
+}
+
+/** Keep up the vessels lying at the piers in sight of a cyclist (vesselScene.ts); once a drawn frame. */
+export function updateFerryScene(game: FerryGame, isWater: WaterTest): void {
+  updateWaitingVessels(game.player, (game.track._ferryDocks ||= allDockTerminalsOf(game.track)), t => waitingBerth(t, isWater));
 }
 
 function leaveVessel(player: FerryPlayer): void {
@@ -589,7 +620,7 @@ export function afterFerryMove(game: FerryGame, previous: Point, isWater: WaterT
     const towards = mx * (nearest.x - previous.x) + my * (nearest.y - previous.y)
       + mx * (nearest.land.x - previous.x) + my * (nearest.land.y - previous.y);
     if ((touching && d <= QUAY_DOCK_RADIUS) || (d <= DOCK_RADIUS && towards > 0)) {
-      disembark(p, nearest, landingHeading(nearest.land, nearest, game.track.segments, game.routePath));
+      disembark(p, nearest, landingHeading(nearest.land, nearest, game.track.segments, game.routePath), isWater);
       return 'docked';
     }
   }
@@ -613,7 +644,7 @@ export function afterFerryMove(game: FerryGame, previous: Point, isWater: WaterT
     const pressed = (p.ferryPress ?? 0) >= FREE_LAND_PRESS_FRAMES;
     const dry = [...(edge ?? []).filter((_, i) => !edgeWet[i] && (i === 0 || pressed)), ...(centreWet ? [] : [{ x: p.x, y: p.y }])];
     const at = freeLanding(game, dry);
-    if (at) { landAshore(p, at); return 'landed'; }
+    if (at) { landAshore(p, at, isWater); return 'landed'; }
     p.ferryPress = (p.ferryPress ?? 0) + 1;
     p.ferryClear = 0;
   }

@@ -122,7 +122,7 @@ class Vehicle3D {
     this._scene = new THREE.Group();
     this._scene.name = id;
     this._occlusionMaterial = this._makeOcclusionMaterial();
-    const order = { 'player-bike-3d': 100, 'player-ferry-3d': 110, 'player-boat-3d': 120, 'player-transit-3d': 130 }[id] ?? 100;
+    const order = { 'player-bike-3d': 100, 'player-ferry-3d': 110, 'player-boat-3d': 120, 'player-transit-3d': 130 }[id] ?? 105;
     this.sharedFrame.register(id, {
       root: this._scene,
       onAttach: frame => { this._renderer = frame.renderer; this._loadModel(modelUrl); },
@@ -583,9 +583,10 @@ export class PlayerTransit3D extends Vehicle3D {
 
 /** Double-ended IJ ferry at its real street-scene scale. */
 export class PlayerFerry3D extends Vehicle3D {
-  constructor(map, maplibregl) {
+  /** `id`: another ferry of the same model, lying at a pier. */
+  constructor(map, maplibregl, id = 'player-ferry-3d') {
     super(map, maplibregl, {
-      id: 'player-ferry-3d', modelUrl: assetUrl('./gvb-ferry-runtime.glb'),
+      id, modelUrl: assetUrl('./gvb-ferry-runtime.glb'),
       label: 'IJ ferry', gameScale: 1, headingOffset: 0, normaliseTo: 33,
     });
   }

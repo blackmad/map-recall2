@@ -64,8 +64,10 @@ import { fitFinishTitle, type FinishTitleLayout } from './finishTitle';
 import { commitShownFact } from '../facts/factStore';
 import { StreetLabelCandidates } from './streetLabelCandidates';
 import { bikeDockBeacons, waterDockBeacons, type HorizonBeacon, type OffscreenDockHint } from '../ferry/horizonBeacons';
-import { handoverNoticeState, isHandoverCameraActive } from '../ferry/handover';
-import { ferryLinksOf, ferryPiersOf, type FerryTrack } from '../ferry/travel';
+import { ferryRiderPose, handoverNoticeState, isHandoverCameraActive } from '../ferry/handover';
+import { DECK_HEIGHT_M } from '../ferry/deck';
+import { shownVessels } from '../ferry/vesselScene';
+import { ferryLinksOf, ferryPiersOf, updateFerryScene, type FerryGame, type FerryTrack } from '../ferry/travel';
 import { occlusionWanted, StreetLabelOcclusion } from '../labels/streetLabelOcclusion';
 import { StreetLabelPlacement } from '../labels/labelFade';
 import { steepLineCapFromQuery } from '../labels/labelSteep';
@@ -734,6 +736,50 @@ export class GamePresentationRuntime {
   }
 
   /**
+   * The bike, the vessel that carries it, and the vessels lying at the piers in sight (ferry/vesselScene.ts). One
+   * drawn rider for the bike and the camera: on the ground, on the ramp and on deck (ferry/handover.ts).
+   */
+  _drawBikeAndVessels(player: Vehicle, pitched: boolean, boatMode: boolean, byTransit: boolean): void {
+    const map = this.vectorMap, loader = this.osmLoader;
+    const bikeZoom = vehicleZoomScale(this.camera.zoom, this._defaultZoom ?? this.camera.zoom);
+    // Grows as the camera zooms out, so a zoomed-out chase still shows the boat (vehicleZoomScale.ts boatZoomScale).
+    const boatZoom = boatZoomScale(this.camera.zoom);
+    if (boatMode || byTransit) {
+      map.setPlayerBike(player, loader, false, bikeZoom);
+      map.setPlayerBoat(player, loader, pitched && boatMode, boatZoom);
+      map.setPlayerFerry?.(player, loader, false, 1);
+      map.setLyingFerries?.([], loader, 1);
+      return;
+    }
+    // The camera follows the rider's place on deck in first person, the vessel from outside (camera.js).
+    this.camera.firstPerson = !!map.fpsActive?.();
+    const track = this.track as unknown as FerryTrack | null;
+    if (Array.isArray(track?.segments)) {
+      updateFerryScene({ travelMode: this.travelMode, player, track } as unknown as FerryGame, (x, y) => map.isWater(x, y, loader));
+    }
+    const crossing = isHandoverCameraActive(player.ferryHandover) ? player.ferryHandover! : null;
+    const vessel = crossing?.vessel ?? player.ferryVessel ?? 'ferry';
+    const carried = !!player.ferryOrigin || !!crossing;
+    const rider = carried ? ferryRiderPose(player) : null;
+    // A canalboat has no room for the bike: it goes as the rider steps aboard.
+    const stowed = vessel === 'boat' && rider ? Math.min(1, Math.max(0, (rider.aboard - 0.55) / 0.4)) : 0;
+    const sailsBoat = !!player.ferryOrigin && !crossing && vessel === 'boat';
+    map.setPlayerBike(player, loader, pitched && !sailsBoat, bikeZoom, rider && {
+      x: rider.x, y: rider.y, angle: rider.angle, aboard: rider.aboard, deckM: DECK_HEIGHT_M[vessel], scale: 1 - stowed,
+      quay: crossing?.kind === 'board' ? { x: crossing.fromX, y: crossing.fromY, angle: crossing.fromAngle } : player,
+    });
+    const { carrying, lying } = shownVessels(player, performance.now() / 1000);
+    // Stepping into the canalboat in first person, its hull would fill the view (feedback 16a38443).
+    const inHull = !!rider && vessel === 'boat' && rider.aboard > 0.7 && !!map.fpsActive?.();
+    const boat = carrying?.kind === 'boat' ? carrying : lying.find(v => v.kind === 'boat');
+    map.setPlayerBoat(sailsBoat ? player : boat ?? player, loader, pitched && !!boat && !(inHull && !sailsBoat), boatZoom, !sailsBoat);
+    const ferryZoom = map.fpsActive?.() ? 1 : ferryZoomScale(this.camera.zoom);
+    const sailing = carrying?.kind === 'ferry' ? carrying : null;
+    map.setPlayerFerry?.(sailing ?? player, loader, pitched && !!sailing, ferryZoom);
+    map.setLyingFerries?.(pitched ? lying.filter(v => v.kind === 'ferry') : [], loader, ferryZoom);
+  }
+
+  /**
    * The aboard notice: departure pier and allowed destination(s). On a phone it
    * sits below the plaque and minimap; on desktop between the top cards.
    */
@@ -1071,17 +1117,11 @@ export class GamePresentationRuntime {
     // the loading fallback, and is not painted over a mesh that is ready.
     const pitched = isPitchedView(this.viewMode);
     const byWaterCraft = !!player.ferryOrigin;
-    const byCanalBoat = byWaterCraft && player.ferryVessel === 'boat';
-    const byFerry = byWaterCraft && !byCanalBoat;
     const boatMode = isBoat(this.travelMode);
-    const byBoat = boatMode || byCanalBoat;
     const byTransit = isTransit(this.travelMode);
-    const showBike = !byBoat && !byTransit && !byFerry;
-    this.vectorMap.setPlayerBike(player, this.osmLoader, pitched && showBike,
-      vehicleZoomScale(this.camera.zoom, this._defaultZoom ?? this.camera.zoom));
-    // Grows as the camera zooms out, so a zoomed-out chase still shows the boat (vehicleZoomScale.ts boatZoomScale).
-    this.vectorMap.setPlayerBoat(player, this.osmLoader, pitched && byBoat, boatZoomScale(this.camera.zoom));
-    this.vectorMap.setPlayerFerry?.(player, this.osmLoader, pitched && byFerry, ferryZoomScale(this.camera.zoom));
+    const byCanalBoat = byWaterCraft && player.ferryVessel === 'boat', byFerry = byWaterCraft && !byCanalBoat;
+    const byBoat = boatMode || byCanalBoat;
+    this._drawBikeAndVessels(player, pitched, boatMode, byTransit);
     if (typeof this.vectorMap.setPlayerTransit === 'function') {
       let underground = false;
       if (byTransit && this.track && typeof this.track.getNearestRoad === 'function') {

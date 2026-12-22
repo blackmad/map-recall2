@@ -74,11 +74,11 @@ class Camera {
     // rendering slows down. Simulation time is capped separately by the game.
     const seconds = Number.isFinite(dt) && dt > 0 ? Math.min(dt, 1) : 1 / 60;
     const ease = rate => 1 - Math.pow(1 - clamp(rate, 0, 1), seconds * 60);
-    // Ferry-to-bike handover (ferry/handover.ts): glide the camera smoothly
-    // from the vessel's docking pose to the bike rolling onto the quay.
+    // Between bike and vessel (ferry/handover.ts) the view follows the rider
+    // over the ramp, and in first person aboard, the rider's place on deck.
     const ferryApi = window.CanalRecallFerry;
-    const followTarget = (target && target.ferryHandover && ferryApi && ferryApi.cameraHandoverTarget)
-      ? ferryApi.cameraHandoverTarget(target, seconds, this.reducedMotion)
+    const followTarget = (target && (target.ferryHandover || target.ferryOrigin) && ferryApi && ferryApi.cameraHandoverTarget)
+      ? ferryApi.cameraHandoverTarget(target, seconds, this.reducedMotion, !!this.firstPerson)
       : target;
     // The vehicle itself, for the clearance guard's sightline (the view centre
     // leads it in chase and cockpit).

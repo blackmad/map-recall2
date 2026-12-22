@@ -1,7 +1,14 @@
+import { alongPath, deckPoint, glideProgress, pathLength, rampPath } from './deck';
 import type { Point, VesselKind } from './network';
 
 /**
- * Smooth ferry-to-bike (and canalboat-to-bike) landing handover.
+ * The change between bike and vessel, both ways (2026-12-22: boarding was a 9 to 46 m jump in one frame, and the bike
+ * and the vessel swapped by one vanishing as the other appeared).
+ *
+ * The physics changes over at once; what is drawn does not. For the length of the glide the rider's drawn pose
+ * (`ferryRiderPose`) runs along a path between the quay and the deck, over the vessel's ramp, and the camera, the
+ * first-person eye and the bike all use that one pose. Until the rider is nearly across, the physics waits
+ * (`handoverHolds`): the vessel does not leave without its rider, and the bike does not ride off unseen.
  *
  * When a vessel docks at a pier or lands on a street-side quay, `disembark` /
  * `landAshore` immediately places the bike on land so physics, road-guard and
@@ -41,6 +48,14 @@ export const ROLL_OFF_SPEED_RATIO = 0.55;
 /** Cap on roll-off speed as a fraction of the bike's maxSpeed. */
 export const ROLL_OFF_MAX_FRACTION = 0.35;
 
+/** Share of the glide for which the vessel waits for a rider coming aboard, and the bike on the quay for one riding off. */
+export const BOARD_HOLD = 0.8;
+export const LAND_HOLD = 0.5;
+/** The physics never waits longer than this by the clock (s), whatever the view does. */
+export const HOLD_MAX_S = 4;
+/** Farther than this (px, 100 m) is a jump by a test or a script, not a rider crossing a ramp. */
+export const HANDOVER_REACH = 300;
+
 /** Seconds the camera takes over a landing of `distancePx`. */
 export function handoverCameraDuration(distancePx: number): number {
   if (!Number.isFinite(distancePx)) return HANDOVER_CAMERA_DURATION_S;
@@ -79,6 +94,16 @@ export interface FerryHandoverState {
   readonly pierId: string;
   /** Landing pier name (empty string for a Free Ride shore landing). */
   readonly pierName: string;
+  /** Riding onto the vessel or off it. */
+  readonly kind: 'board' | 'land';
+  /** Landing: where the vessel comes to lie, whose ramp the rider crosses. Null when boarding (the live vessel's). */
+  readonly berth: HandoverPose | null;
+  /** Boarding: where the vessel lay (vesselScene.ts eases it to its berth). */
+  readonly vesselFrom: HandoverPose | null;
+  /** Seconds for which the physics waits for the rider. */
+  readonly holdS: number;
+  /** When it began (performance clock, s): a view that stops stepping never holds the ride for long. */
+  readonly atS: number;
   /** Vessel that just docked. */
   readonly vessel: VesselKind;
   /** Vessel speed at the instant of docking (px/s). */
@@ -96,6 +121,8 @@ export interface FerryHandoverState {
 export interface HandoverTargetInput extends HandoverPose {
   speed: number;
   maxSpeed: number;
+  ferryOrigin?: unknown;
+  ferryVessel?: VesselKind;
   ferryHandover?: FerryHandoverState | null;
 }
 
@@ -149,9 +176,19 @@ export function createFerryHandover(
     rollSpeed: number;
     cameraDuration?: number;
     noticeDuration?: number;
+    kind?: 'board' | 'land';
+    berth?: HandoverPose | null;
+    vesselFrom?: HandoverPose | null;
   },
 ): FerryHandoverState {
+  const kind = opts.kind ?? 'land';
+  const cameraDuration = opts.cameraDuration ?? HANDOVER_CAMERA_DURATION_S;
   return {
+    kind,
+    berth: opts.berth ?? null,
+    vesselFrom: opts.vesselFrom ?? null,
+    holdS: cameraDuration * (kind === 'board' ? BOARD_HOLD : LAND_HOLD),
+    atS: performance.now() / 1000,
     fromX: from.x,
     fromY: from.y,
     fromAngle: from.angle,
@@ -161,7 +198,7 @@ export function createFerryHandover(
     entrySpeed: Number.isFinite(opts.entrySpeed) ? Math.max(0, opts.entrySpeed) : 0,
     rollSpeed: Number.isFinite(opts.rollSpeed) ? Math.max(0, opts.rollSpeed) : 0,
     elapsed: 0,
-    cameraDuration: opts.cameraDuration ?? HANDOVER_CAMERA_DURATION_S,
+    cameraDuration,
     noticeDuration: opts.noticeDuration ?? Math.max(HANDOVER_NOTICE_DURATION_S, (opts.cameraDuration ?? 0) + HANDOVER_NOTICE_FADE_S),
   };
 }
@@ -171,40 +208,78 @@ export function isHandoverCameraActive(handover: FerryHandoverState | null | und
   return !!handover && handover.cameraDuration > 0 && handover.elapsed < handover.cameraDuration;
 }
 
+/** Whether the physics waits this step for the rider to cross the ramp. Only once the view has begun the glide. */
+export function handoverHolds(handover: FerryHandoverState | null | undefined, nowS: number): boolean {
+  return !!handover && handover.elapsed > 0 && handover.elapsed < handover.holdS && nowS - handover.atS < HOLD_MAX_S;
+}
+
+export interface RiderPose extends HandoverPose {
+  speed: number;
+  /** How much the vessel carries the rider: 1 on its deck, 0 on the ground. */
+  aboard: number;
+}
+
 /**
- * Advances `player.ferryHandover` by `dt` seconds and returns the camera's
- * blended follow target. Clears `player.ferryHandover` once the full notice
- * duration has elapsed.
+ * Where the rider is drawn: the bike, and the first-person eye. On the bike, the bike; aboard, a place on the deck;
+ * in between, along the curve over the ramp. Pure: `cameraHandoverTarget` moves the clock.
+ */
+export function ferryRiderPose(player: HandoverTargetInput): RiderPose {
+  const aboard = !!player.ferryOrigin;
+  const spot = aboard ? deckPoint(player, player.ferryVessel ?? 'ferry') : player;
+  const h = player.ferryHandover;
+  if (!isHandoverCameraActive(h)) return { x: spot.x, y: spot.y, angle: player.angle, speed: player.speed, aboard: aboard ? 1 : 0 };
+  const from = { x: h!.fromX, y: h!.fromY }, boarding = h!.kind === 'board';
+  const vessel = boarding ? player : h!.berth;
+  let path = vessel ? rampPath(vessel, h!.vessel, boarding ? from : player) : [player, from];
+  if (!boarding) path = [...path].reverse();
+  // The ferry still slides on a little under the rider who leaves it: begin where they stood.
+  if (!boarding) path = [from, ...path.slice(1)];
+  const length = pathLength(path), u = clamp01(h!.elapsed / h!.cameraDuration);
+  const t = glideProgress(u, vessel && length > 1 ? h!.entrySpeed * h!.cameraDuration / length : 0);
+  const at = alongPath(path, t);
+  // Boarding, look along the path and so down the deck. Landing, turn evenly to the street, and lean to the path only
+  // while it runs much the same way: round a ferry lying along the quay it doubles back, and the view would whip.
+  const steer = vessel && h!.vessel === 'ferry';
+  const even = lerpAngle(h!.fromAngle, player.angle, smoothstep01(u));
+  const off = Math.atan2(Math.sin(at.angle - even), Math.cos(at.angle - even));
+  const angle = !steer ? even
+    : boarding ? lerpAngle(lerpAngle(h!.fromAngle, at.angle, smoothstep01(u / 0.4)), player.angle, smoothstep01((u - 0.5) / 0.5))
+      : even + off * 0.5 * Math.max(0, 1 - Math.abs(off) / 1.2) * Math.sin(Math.PI * u);
+  return { x: at.x, y: at.y, angle, speed: h!.entrySpeed + (player.speed - h!.entrySpeed) * t, aboard: boarding ? t : 1 - t };
+}
+
+/**
+ * Advances `player.ferryHandover` by `dt` seconds and returns what the camera follows: the drawn rider, and from
+ * outside (`firstPerson` false) the middle of the vessel while it carries them. Clears `player.ferryHandover` once the
+ * full notice duration has elapsed.
  */
 export function cameraHandoverTarget(
   player: HandoverTargetInput,
   dt: number,
   reducedMotion = false,
+  firstPerson = false,
 ): HandoverCameraTarget {
   const handover = player.ferryHandover;
-  if (!handover) return player;
-  const seconds = Number.isFinite(dt) && dt > 0 ? Math.min(dt, 0.25) : 0;
-  handover.elapsed += seconds;
-
-  if (handover.elapsed >= handover.noticeDuration) {
-    player.ferryHandover = null;
-    return player;
+  if (handover) {
+    const seconds = Number.isFinite(dt) && dt > 0 ? Math.min(dt, 0.25) : 0;
+    handover.elapsed += reducedMotion ? Math.max(seconds, handover.cameraDuration) : seconds;
+    if (handover.elapsed >= handover.noticeDuration) player.ferryHandover = null;
   }
+  const gliding = isHandoverCameraActive(player.ferryHandover);
+  if (!gliding && !(firstPerson && player.ferryOrigin)) return player;
+  const rider = ferryRiderPose(player);
+  if (firstPerson) return { ...rider, maxSpeed: player.maxSpeed };
+  const spot = player.ferryOrigin ? deckPoint(player, player.ferryVessel ?? 'ferry') : null;
+  // A landing began at the middle of the vessel (fromX/Y is the deck place): ease that offset out as well.
+  const off = spot ? { x: player.x - spot.x, y: player.y - spot.y } : deckOffset(handover!);
+  return { x: rider.x + off.x * rider.aboard, y: rider.y + off.y * rider.aboard, angle: rider.angle, speed: rider.speed, maxSpeed: player.maxSpeed };
+}
 
-  if (reducedMotion || handover.cameraDuration <= 0 || handover.elapsed >= handover.cameraDuration) {
-    return player;
-  }
-
-  const blend = smoothstep01(handover.elapsed / handover.cameraDuration);
-  return {
-    x: handover.fromX + (player.x - handover.fromX) * blend,
-    y: handover.fromY + (player.y - handover.fromY) * blend,
-    angle: lerpAngle(handover.fromAngle, player.angle, blend),
-    // Ease speed from entrySpeed to live bike speed so camera lookahead /
-    // speedZoomScale do not pump abruptly at the moment of docking.
-    speed: handover.entrySpeed + (player.speed - handover.entrySpeed) * blend,
-    maxSpeed: player.maxSpeed,
-  };
+/** From a landing's place on the deck back to the middle of the vessel. */
+function deckOffset(h: FerryHandoverState): Point {
+  if (!h.berth) return { x: 0, y: 0 };
+  const spot = deckPoint({ x: 0, y: 0, angle: h.fromAngle }, h.vessel);
+  return { x: -spot.x, y: -spot.y };
 }
 
 /**
@@ -214,7 +289,7 @@ export function cameraHandoverTarget(
 export function handoverNoticeState(
   handover: FerryHandoverState | null | undefined,
 ): HandoverNoticeView | null {
-  if (!handover || handover.elapsed >= handover.noticeDuration) return null;
+  if (!handover || handover.kind === 'board' || handover.elapsed >= handover.noticeDuration) return null;
   const hold = Math.max(0, handover.noticeDuration - HANDOVER_NOTICE_FADE_S);
   const alpha = handover.elapsed <= hold
     ? 1

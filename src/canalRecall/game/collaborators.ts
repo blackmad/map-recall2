@@ -38,6 +38,8 @@ export interface Camera {
   introOverview?: number;
   /** Chase only: how far the camera has moved in while riding (drive/chaseCloseness.ts), 0..1. */
   closeness?: number;
+  /** The view is the rider's own eye (set while drawing; camera.js follows the rider's place on deck). */
+  firstPerson?: boolean;
 }
 
 /** What the street-follow pad draws (hud.js drawStreetPad). */
@@ -296,11 +298,12 @@ export interface VectorMap {
   /** A drag inside the first-person view turns the head (bounded); release eases it back. */
   fpsLookBy?(dxPx: number, dyPx: number): unknown;
   fpsLookRelease?(): void;
-  setPlayerBike(player: unknown, loader: OsmLoader, visible: boolean, zoomScale?: number): void;
+  setPlayerBike(player: unknown, loader: OsmLoader, visible: boolean, zoomScale?: number, ride?: import('../engine/ownWorldView').VesselRide | null): void;
   setFerryTerminals?(track: Track, loader: OsmLoader): void;
   setPlayerFerry?(player: unknown, loader: OsmLoader, visible: boolean, zoomScale?: number): void;
+  setLyingFerries?(poses: readonly { x: number; y: number; angle: number }[], loader: OsmLoader, zoomScale?: number): void;
   isPlayerFerryReady?(): boolean;
-  setPlayerBoat(player: unknown, loader: OsmLoader, visible: boolean, zoomScale?: number): void;
+  setPlayerBoat(player: unknown, loader: OsmLoader, visible: boolean, zoomScale?: number, lying?: boolean): void;
   setPlayerTransit?(player: unknown, loader: OsmLoader, visible: boolean, underground?: boolean, zoomScale?: number): void;
   /** CSS-pixel box of the drawn chase mesh of this kind, or null when it is not on screen. */
   playerScreenBox?(kind: 'bike' | 'boat' | 'ferry' | 'transit'): import('./vehicleScreenBox').ScreenBox | null;

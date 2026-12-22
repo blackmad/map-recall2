@@ -44,6 +44,10 @@ export interface Vehicle extends WorldPoint {
   ferryNearest?: { name: string; distance: number } | null;
   /** Post-docking camera/HUD handover state (ferry/handover.ts). */
   ferryHandover?: import('../ferry/handover').FerryHandoverState | null;
+  /** The vessel left at a quay, and those lying at the piers in sight (ferry/vesselScene.ts). */
+  ferryBerthed?: import('../ferry/vesselScene').BerthedVessel | null;
+  ferryWaiting?: import('../ferry/vesselScene').VesselRider['ferryWaiting'];
+  maxSpeed: number;
   angle: number;
   speed: number;
   vx: number;

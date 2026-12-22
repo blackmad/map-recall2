@@ -156,16 +156,19 @@ test('disembark, landAshore, and board manage ferryHandover and roll-off speed',
   assert.ok(Math.abs(player.vx - Math.cos(player.angle) * player.speed) < 1e-9);
   assert.ok(Math.abs(player.vy - Math.sin(player.angle) * player.speed) < 1e-9);
   assert.equal(player.ferryHandover?.pierName, 'Buiksloterweg');
-  assert.equal(player.ferryHandover?.fromX, 15);
-  assert.equal(player.ferryHandover?.fromY, -570);
+  // The drawn rider starts from the ferry's fore deck, 10 m ahead of its middle.
+  const heading = -Math.PI / 2 + 0.4;
+  assert.ok(Math.abs(player.ferryHandover!.fromX - (15 + Math.cos(heading) * 30)) < 1e-9);
+  assert.ok(Math.abs(player.ferryHandover!.fromY - (-570 + Math.sin(heading) * 30)) < 1e-9);
   // Rolling off the ramp does not bounce the rider straight back onto the ferry; a pier elsewhere is not held.
   const landing = player.ferryLanding, now = landing!.atS + 1;
   assert.equal(landingHoldsBoarding(landing, player, now), true);
   assert.equal(landingHoldsBoarding(landing, { x: 900, y: 900, speed: 40 }, now), false);
 
-  // Boarding a new ferry clears any leftover handover state
+  // Boarding replaces the landing's handover with its own
   board(player, { terminal: pier, berth: { x: 0, y: -580, angle: Math.PI / 2 } }, []);
-  assert.equal(player.ferryHandover, null);
+  assert.equal(player.ferryHandover?.kind, 'board');
+  assert.equal(handoverNoticeState(player.ferryHandover), null, 'the aboard notice speaks, not the landing one');
 
   // Free Ride shore landing also creates handover and roll-off speed
   player.speed = 120;

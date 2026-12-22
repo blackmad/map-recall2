@@ -11571,6 +11571,62 @@
     return out;
   }
 
+  // src/canalRecall/ferry/deck.ts
+  var DECK_FORWARD = { ferry: 30, boat: 0 };
+  var DECK_HEIGHT_M = { ferry: 1.83, boat: 0.5 };
+  var RAMP_END = 52;
+  var RAMP_SWING = 45;
+  function deckPoint(vessel, kind) {
+    const d = DECK_FORWARD[kind];
+    return { x: vessel.x + Math.cos(vessel.angle) * d, y: vessel.y + Math.sin(vessel.angle) * d };
+  }
+  function rampPath(vessel, kind, ashore) {
+    const deck = deckPoint(vessel, kind);
+    if (kind === "boat") return [{ x: ashore.x, y: ashore.y }, deck];
+    const hx = Math.cos(vessel.angle), hy = Math.sin(vessel.angle);
+    const along = (ashore.x - vessel.x) * hx + (ashore.y - vessel.y) * hy, end = along >= 0 ? 1 : -1;
+    const gate = { x: vessel.x + hx * end * RAMP_END, y: vessel.y + hy * end * RAMP_END };
+    const swing = Math.min(RAMP_SWING, Math.hypot(ashore.x - gate.x, ashore.y - gate.y) / 2);
+    const c = { x: gate.x + hx * end * swing, y: gate.y + hy * end * swing };
+    const past = Math.max(0, RAMP_END + swing - Math.abs(along)) * end;
+    const b = { x: ashore.x + hx * past, y: ashore.y + hy * past };
+    const path = [];
+    for (let i = 0; i <= 16; i++) {
+      const t2 = i / 16, k = 1 - t2, w = [k * k * k, 3 * k * k * t2, 3 * k * t2 * t2, t2 * t2 * t2];
+      path.push({ x: w[0] * ashore.x + w[1] * b.x + w[2] * c.x + w[3] * gate.x, y: w[0] * ashore.y + w[1] * b.y + w[2] * c.y + w[3] * gate.y });
+    }
+    path.push(deck);
+    return path;
+  }
+  function pathLength(path) {
+    let length = 0;
+    for (let i = 1; i < path.length; i++) length += Math.hypot(path[i].x - path[i - 1].x, path[i].y - path[i - 1].y);
+    return length;
+  }
+  function alongPath(path, t2) {
+    const total = pathLength(path);
+    const at = (d2) => {
+      let left = Math.min(total, Math.max(0, d2));
+      for (let i = 1; i < path.length; i++) {
+        const a = path[i - 1], b = path[i], step = Math.hypot(b.x - a.x, b.y - a.y);
+        if (left <= step && step > 0) return { x: a.x + (b.x - a.x) * left / step, y: a.y + (b.y - a.y) * left / step };
+        left -= step;
+      }
+      return path[path.length - 1];
+    };
+    const d = total * Math.min(1, Math.max(0, t2)), p = at(d), q = at(d - 5), r = at(d + 5);
+    return { ...p, angle: Math.atan2(r.y - q.y, r.x - q.x) };
+  }
+  function glideProgress(u, slope) {
+    const t2 = Math.min(1, Math.max(0, u)), m = Math.min(2.5, Math.max(0, Number.isFinite(slope) ? slope : 0));
+    return t2 * t2 * (3 - 2 * t2) + m * t2 * (1 - t2) * (1 - t2);
+  }
+  function vesselTurn(a, b, kind) {
+    const d = Math.atan2(Math.sin(b - a), Math.cos(b - a));
+    if (kind !== "ferry" || Math.abs(d) <= Math.PI / 2) return d;
+    return d - Math.sign(d) * Math.PI;
+  }
+
   // src/canalRecall/ferry/handover.ts
   var HANDOVER_NOTICE_HOLD_S = 1;
   var HANDOVER_NOTICE_FADE_S = 0.8;
@@ -11578,11 +11634,37 @@
   function clamp012(value) {
     return value <= 0 ? 0 : value >= 1 ? 1 : value;
   }
+  function smoothstep01(t2) {
+    const u = clamp012(t2);
+    return u * u * (3 - 2 * u);
+  }
+  function lerpAngle(a, b, t2) {
+    const delta = Math.atan2(Math.sin(b - a), Math.cos(b - a));
+    const out = a + delta * clamp012(t2);
+    return Math.atan2(Math.sin(out), Math.cos(out));
+  }
   function isHandoverCameraActive(handover) {
     return !!handover && handover.cameraDuration > 0 && handover.elapsed < handover.cameraDuration;
   }
+  function ferryRiderPose(player) {
+    const aboard = !!player.ferryOrigin;
+    const spot = aboard ? deckPoint(player, player.ferryVessel ?? "ferry") : player;
+    const h = player.ferryHandover;
+    if (!isHandoverCameraActive(h)) return { x: spot.x, y: spot.y, angle: player.angle, speed: player.speed, aboard: aboard ? 1 : 0 };
+    const from = { x: h.fromX, y: h.fromY }, boarding = h.kind === "board";
+    const vessel = boarding ? player : h.berth;
+    let path = vessel ? rampPath(vessel, h.vessel, boarding ? from : player) : [player, from];
+    if (!boarding) path = [...path].reverse();
+    if (!boarding) path = [from, ...path.slice(1)];
+    const length = pathLength(path), u = clamp012(h.elapsed / h.cameraDuration);
+    const t2 = glideProgress(u, vessel && length > 1 ? h.entrySpeed * h.cameraDuration / length : 0);
+    const at = alongPath(path, t2);
+    const steer = vessel && h.vessel === "ferry";
+    const angle = !steer ? lerpAngle(h.fromAngle, player.angle, t2) : lerpAngle(lerpAngle(h.fromAngle, at.angle, smoothstep01(u / 0.4)), player.angle, smoothstep01((u - 0.5) / 0.5));
+    return { x: at.x, y: at.y, angle, speed: h.entrySpeed + (player.speed - h.entrySpeed) * t2, aboard: boarding ? t2 : 1 - t2 };
+  }
   function handoverNoticeState(handover) {
-    if (!handover || handover.elapsed >= handover.noticeDuration) return null;
+    if (!handover || handover.kind === "board" || handover.elapsed >= handover.noticeDuration) return null;
     const hold = Math.max(0, handover.noticeDuration - HANDOVER_NOTICE_FADE_S);
     const alpha = handover.elapsed <= hold ? 1 : clamp012(1 - (handover.elapsed - hold) / Math.max(1e-6, handover.noticeDuration - hold));
     if (alpha <= 0) return null;
@@ -11592,6 +11674,48 @@
       subtitle: "Back on your bike",
       alpha
     };
+  }
+
+  // src/canalRecall/ferry/vesselScene.ts
+  var WAIT_APPEAR = 600;
+  var WAIT_SIGHT = 900;
+  var WAIT_MAX = 3;
+  var HULL_ROOM = 90;
+  var dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  function berthedPose(b, nowS) {
+    const k = b.tauS > 0 ? 1 - Math.exp(-Math.max(0, nowS - b.atS) / b.tauS) : 1;
+    return { x: b.x + (b.toX - b.x) * k, y: b.y + (b.toY - b.y) * k, angle: b.angle };
+  }
+  var kindOf = (t2) => t2.kind ?? "ferry";
+  function updateWaitingVessels(rider, terminals, berthOf) {
+    if (rider.ferryBerthed && dist(rider.ferryBerthed, rider) > WAIT_SIGHT) rider.ferryBerthed = null;
+    const reach = rider.ferryOrigin ? WAIT_APPEAR : WAIT_SIGHT;
+    const waiting = rider.ferryWaiting ||= [];
+    for (let i = waiting.length - 1; i >= 0; i--) if (dist(waiting[i].berth, rider) > reach) waiting.splice(i, 1);
+    if (rider.ferryOrigin || waiting.length >= WAIT_MAX) return;
+    const left = rider.ferryBerthed;
+    const near = terminals.filter((t2) => dist(t2, rider) < WAIT_APPEAR && !waiting.some((w) => w.terminal === t2));
+    if (!near.length) return;
+    near.sort((a, b) => dist(a, rider) - dist(b, rider));
+    for (const terminal of near) {
+      if (waiting.length >= WAIT_MAX) return;
+      if (kindOf(terminal) === "boat" && (left?.kind === "boat" || waiting.some((w) => kindOf(w.terminal) === "boat"))) continue;
+      const berth = berthOf(terminal);
+      if (!berth || left && dist({ x: left.toX, y: left.toY }, berth) < HULL_ROOM || waiting.some((w) => dist(w.berth, berth) < HULL_ROOM)) continue;
+      waiting.push({ terminal, berth });
+    }
+  }
+  function shownVessels(rider, nowS) {
+    const lying = (rider.ferryWaiting ?? []).map((w) => ({ ...w.berth, kind: kindOf(w.terminal) }));
+    if (rider.ferryBerthed) lying.unshift({ ...berthedPose(rider.ferryBerthed, nowS), kind: rider.ferryBerthed.kind });
+    if (!rider.ferryOrigin) return { carrying: null, lying };
+    const kind = rider.ferryVessel ?? "ferry", h = rider.ferryHandover, lay = h?.kind === "board" ? h.vesselFrom : null;
+    let pose = { x: rider.x, y: rider.y, angle: rider.angle };
+    if (h && lay && h.holdS > 0 && h.elapsed < h.holdS) {
+      const u = Math.max(0, h.elapsed / h.holdS), left = 1 - u * u * (3 - 2 * u);
+      pose = { x: rider.x + (lay.x - rider.x) * left, y: rider.y + (lay.y - rider.y) * left, angle: rider.angle + vesselTurn(rider.angle, lay.angle, kind) * left };
+    }
+    return { carrying: { ...pose, kind }, lying };
   }
 
   // src/canalRecall/ferry/pierEdge.ts
@@ -11613,7 +11737,11 @@
   }
 
   // src/canalRecall/ferry/travel.ts
+  var BOARD_WATER_RADIUS = 90;
   var BOARD_HEADING_TOLERANCE = 60 * Math.PI / 180;
+  var FERRY_SIZE = { length: 96, width: 27 };
+  var BOAT_SIZE = { length: 42, width: 15 };
+  var vesselSizeOf = (terminal) => terminal.kind === "boat" ? BOAT_SIZE : FERRY_SIZE;
   function ferryLinksOf(track) {
     return track._ferryLinks ||= track.segments.flatMap((s) => s.ferryLink ? [s.ferryLink] : []);
   }
@@ -11622,10 +11750,94 @@
       (s) => (s.type === "ferry-access" || s.type === "canal-dock") && s.ferryTerminal
     );
   }
+  function allDockTerminalsOf(track) {
+    const found = /* @__PURE__ */ new Map();
+    for (const t2 of ferryTerminalsOf(ferryLinksOf(track))) found.set(t2.id, t2);
+    for (const s of ferryAccessesOf(track)) if (s.ferryTerminal) found.set(s.ferryTerminal.id, s.ferryTerminal);
+    return [...found.values()];
+  }
   function ferryPiersOf(track) {
     return track._ferryPiers ||= pierClusters(ferryAccessesOf(track).map((s) => s.ferryTerminal));
   }
+  function nearestWater(point, isWater, radius = BOARD_WATER_RADIUS) {
+    if (isWater(point.x, point.y)) return { x: point.x, y: point.y, angle: null, distance: 0 };
+    for (let r = 3; r <= radius; r += 3) {
+      let sx = 0, sy = 0, first = null;
+      for (let k = 0; k < 32; k++) {
+        const a = k * Math.PI / 16 - Math.PI;
+        const x2 = point.x + Math.cos(a) * r, y2 = point.y + Math.sin(a) * r;
+        if (!isWater(x2, y2)) continue;
+        sx += Math.cos(a);
+        sy += Math.sin(a);
+        first ||= { x: x2, y: y2, angle: a, distance: r };
+      }
+      if (!first) continue;
+      const mean = Math.atan2(sy, sx);
+      const x = point.x + Math.cos(mean) * r, y = point.y + Math.sin(mean) * r;
+      return isWater(x, y) ? { x, y, angle: mean, distance: r } : first;
+    }
+    return null;
+  }
+  var SHORE_RETRY_FRAMES = 30;
+  var shores = /* @__PURE__ */ new WeakMap();
+  function pierShore(terminal, isWater) {
+    const cached3 = shores.get(terminal);
+    if (cached3?.water) return cached3.water;
+    if (cached3 && cached3.wait-- > 0) return null;
+    const water2 = nearestWater(terminal, isWater);
+    shores.set(terminal, { water: water2, wait: SHORE_RETRY_FRAMES });
+    return water2;
+  }
   var LAUNCH_SWEEP = 120 * Math.PI / 180;
+  var LAUNCH_REACH = 240;
+  var LAUNCH_LEAD = 36;
+  function openWaterHeading(from, angle, isWater, size = FERRY_SIZE) {
+    let best = angle, bestRun = -1;
+    const steps = 6, half = size.width / 2 + 3;
+    for (let i = 0; i <= 2 * steps; i++) {
+      const k = i === 0 ? 0 : i % 2 ? -(i + 1) / 2 : i / 2;
+      const a = angle + k / steps * LAUNCH_SWEEP;
+      const hx = Math.cos(a), hy = Math.sin(a);
+      let run = 0;
+      for (let d = 12; d <= LAUNCH_REACH; d += 12) {
+        const x = from.x + hx * d, y = from.y + hy * d;
+        if (!isWater(x, y) || d >= LAUNCH_LEAD && (!isWater(x - hy * half, y + hx * half) || !isWater(x + hy * half, y - hx * half))) break;
+        run = d;
+      }
+      if (run > bestRun) {
+        bestRun = run;
+        best = a;
+      }
+    }
+    return best;
+  }
+  function launchBerth(water2, heading, isWater, size = FERRY_SIZE) {
+    const angle = openWaterHeading(water2, heading, isWater, size);
+    let berth = { x: water2.x, y: water2.y, angle };
+    for (let d = 6; d <= size.length / 2; d += 6) {
+      const x = water2.x + Math.cos(angle) * d, y = water2.y + Math.sin(angle) * d;
+      if (!isWater(x, y)) break;
+      berth = { x, y, angle };
+    }
+    return berth;
+  }
+  function waitingBerth(terminal, isWater) {
+    const water2 = pierShore(terminal, isWater);
+    if (!water2) return null;
+    const access = Math.atan2(terminal.y - terminal.land.y, terminal.x - terminal.land.x);
+    return launchBerth(water2, water2.angle ?? access, isWater, vesselSizeOf(terminal));
+  }
+  function ferryTerminalsOf(links) {
+    const found = /* @__PURE__ */ new Map();
+    for (const link of links) {
+      found.set(link.from.id, link.from);
+      found.set(link.to.id, link.to);
+    }
+    return [...found.values()];
+  }
+  function updateFerryScene(game2, isWater) {
+    updateWaitingVessels(game2.player, game2.track._ferryDocks ||= allDockTerminalsOf(game2.track), (t2) => waitingBerth(t2, isWater));
+  }
   var GRAZE_TURN = 4 * Math.PI / 180;
 
   // src/canalRecall/labels/sightlineOcclusion.ts
@@ -13466,6 +13678,50 @@
       if (typeof this._resize === "function") this._resize();
     }
     /**
+     * The bike, the vessel that carries it, and the vessels lying at the piers in sight (ferry/vesselScene.ts). One
+     * drawn rider for the bike and the camera: on the ground, on the ramp and on deck (ferry/handover.ts).
+     */
+    _drawBikeAndVessels(player, pitched, boatMode, byTransit) {
+      const map = this.vectorMap, loader = this.osmLoader;
+      const bikeZoom = vehicleZoomScale(this.camera.zoom, this._defaultZoom ?? this.camera.zoom);
+      const boatZoom = boatZoomScale(this.camera.zoom);
+      if (boatMode || byTransit) {
+        map.setPlayerBike(player, loader, false, bikeZoom);
+        map.setPlayerBoat(player, loader, pitched && boatMode, boatZoom);
+        map.setPlayerFerry?.(player, loader, false, 1);
+        map.setLyingFerries?.([], loader, 1);
+        return;
+      }
+      this.camera.firstPerson = !!map.fpsActive?.();
+      const track = this.track;
+      if (Array.isArray(track?.segments)) {
+        updateFerryScene({ travelMode: this.travelMode, player, track }, (x, y) => map.isWater(x, y, loader));
+      }
+      const crossing = isHandoverCameraActive(player.ferryHandover) ? player.ferryHandover : null;
+      const vessel = crossing?.vessel ?? player.ferryVessel ?? "ferry";
+      const carried = !!player.ferryOrigin || !!crossing;
+      const rider = carried ? ferryRiderPose(player) : null;
+      const stowed = vessel === "boat" && rider ? Math.min(1, Math.max(0, (rider.aboard - 0.55) / 0.4)) : 0;
+      const sailsBoat = !!player.ferryOrigin && !crossing && vessel === "boat";
+      map.setPlayerBike(player, loader, pitched && !sailsBoat, bikeZoom, rider && {
+        x: rider.x,
+        y: rider.y,
+        angle: rider.angle,
+        aboard: rider.aboard,
+        deckM: DECK_HEIGHT_M[vessel],
+        scale: 1 - stowed,
+        quay: crossing?.kind === "board" ? { x: crossing.fromX, y: crossing.fromY, angle: crossing.fromAngle } : player
+      });
+      const { carrying, lying } = shownVessels(player, performance.now() / 1e3);
+      const inHull = !!rider && vessel === "boat" && rider.aboard > 0.7 && !!map.fpsActive?.();
+      const boat = carrying?.kind === "boat" ? carrying : lying.find((v) => v.kind === "boat");
+      map.setPlayerBoat(sailsBoat ? player : boat ?? player, loader, pitched && !!boat && !(inHull && !sailsBoat), boatZoom, !sailsBoat);
+      const ferryZoom = map.fpsActive?.() ? 1 : ferryZoomScale(this.camera.zoom);
+      const sailing = carrying?.kind === "ferry" ? carrying : null;
+      map.setPlayerFerry?.(sailing ?? player, loader, pitched && !!sailing, ferryZoom);
+      map.setLyingFerries?.(pitched ? lying.filter((v) => v.kind === "ferry") : [], loader, ferryZoom);
+    }
+    /**
      * The aboard notice: departure pier and allowed destination(s). On a phone it
      * sits below the plaque and minimap; on desktop between the top cards.
      */
@@ -13729,20 +13985,11 @@
       this.vectorMap.setFerryTerminals?.(this.track, this.osmLoader);
       const pitched = isPitchedView(this.viewMode);
       const byWaterCraft = !!player.ferryOrigin;
-      const byCanalBoat = byWaterCraft && player.ferryVessel === "boat";
-      const byFerry = byWaterCraft && !byCanalBoat;
       const boatMode = isBoat(this.travelMode);
-      const byBoat = boatMode || byCanalBoat;
       const byTransit = isTransit(this.travelMode);
-      const showBike = !byBoat && !byTransit && !byFerry;
-      this.vectorMap.setPlayerBike(
-        player,
-        this.osmLoader,
-        pitched && showBike,
-        vehicleZoomScale(this.camera.zoom, this._defaultZoom ?? this.camera.zoom)
-      );
-      this.vectorMap.setPlayerBoat(player, this.osmLoader, pitched && byBoat, boatZoomScale(this.camera.zoom));
-      this.vectorMap.setPlayerFerry?.(player, this.osmLoader, pitched && byFerry, ferryZoomScale(this.camera.zoom));
+      const byCanalBoat = byWaterCraft && player.ferryVessel === "boat", byFerry = byWaterCraft && !byCanalBoat;
+      const byBoat = boatMode || byCanalBoat;
+      this._drawBikeAndVessels(player, pitched, boatMode, byTransit);
       if (typeof this.vectorMap.setPlayerTransit === "function") {
         let underground = false;
         if (byTransit && this.track && typeof this.track.getNearestRoad === "function") {

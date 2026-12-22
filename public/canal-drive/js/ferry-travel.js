@@ -5,6 +5,10 @@ window.CanalRecallFerryTravel = {
   beginFrame(game) {
     return CanalRecallFerry.beginFerryFrame(game, (x, y) => game.vectorMap.isWater(x, y, game.osmLoader));
   },
+  /** The ride waits while the rider crosses the ramp, on or off (ferry/handover.ts). */
+  holds(game) {
+    return CanalRecallFerry.ferryHolds(game.player);
+  },
   motionTrack(game) {
     return CanalRecallFerry.ferryMotionTrack(game.track);
   },

@@ -622,6 +622,7 @@ class Game {
     this.sound.resume();
     this.player.handleInput(this.input);
     const ferry = window.CanalRecallFerryTravel;
+    if (ferry && ferry.holds(this)) return;
     const onFerry = !!ferry && ferry.beginFrame(this);
     this.player.update(dt, onFerry ? ferry.motionTrack(this) : this.track);
     if (onFerry) {

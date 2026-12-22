@@ -94,6 +94,8 @@ declare const CANVAS_W: number;
 declare const CANVAS_H: number;
 
 const W = () => globalThis as any;
+/** The rider on a vessel or its ramp: drawn pose, share carried by the vessel, the deck over the hull's zero (m), the ground end of the ramp. */
+export interface VesselRide { x: number; y: number; angle: number; aboard: number; deckM: number; quay: { x: number; y: number; angle: number }; scale?: number }
 /** GameState.LOADING (game/utilityTuck.ts UTILITY_STATES). */
 const LOADING_STATE = 2;
 /**
@@ -1896,7 +1898,10 @@ export class OwnWorldView implements WorldViewOracles {
     const player = W().canalRecallGame?.player;
     const kind = this.bikeHudOn && this.bikeHudShow ? 'bike' : this.boatHudOn && this.boatHudShow ? 'boat' : null;
     if (!kind || !player) { this.bikeHudFrame = null; this.bikeHudMotion = BIKE_HUD_REST; return; }
-    const input = { steerInput: Number(player.steerInput) || 0, speedPxS, headingRad: Number(player.angle) || 0, bobM, dtS };
+    // On a ferry's deck the rider holds the bike by the bars: no steering, pedalling or lean.
+    const carried = kind === 'bike' && !!player.ferryOrigin;
+    if (carried) speedPxS = 0;
+    const input = { steerInput: carried ? 0 : Number(player.steerInput) || 0, speedPxS, headingRad: Number(player.angle) || 0, bobM, dtS };
     this.bikeHudMotion = stepBikeHudMotion(this.bikeHudMotion, input);
     // A boat does not lean into a turn or bob with pedalling: only the wheel moves.
     if (kind === 'boat') this.bikeHudMotion = { ...this.bikeHudMotion, lean: 0, bobM: 0 };
@@ -1919,7 +1924,7 @@ export class OwnWorldView implements WorldViewOracles {
     const gliding = W().canalRecallGame?.player?.ferryHandover ? Number(W().canalRecallGame?.camera?.targetAngle) : NaN;
     this.fpsYaw = stepFpsYaw(this.fpsYaw, ((Number.isFinite(gliding) ? gliding : this.riderAngle!) + Math.PI / 2) * 180 / Math.PI, dt);
     const speed = Number(W().canalRecallGame?.player?.speed) || 0, pxPerM = 3;
-    const bobM = this.fpsBob ? headBobM(Number(W().canalRecallGame?.player?.distancePx) / pxPerM || 0, speed / pxPerM) : 0;
+    const bobM = this.fpsBob && !W().canalRecallGame?.player?.ferryOrigin ? headBobM(Number(W().canalRecallGame?.player?.distancePx) / pxPerM || 0, speed / pxPerM) : 0;
     const vp = this.host.viewport(), maxPitchDeg = MAX_PITCH_DEG;
     if (!this.fpsLookHeld && (this.fpsLook.yawDeg || this.fpsLook.downDeg)) {
       this.fpsLook = releaseFpsLook(this.fpsLook, dt);
@@ -2118,15 +2123,20 @@ export class OwnWorldView implements WorldViewOracles {
   }
 
   // ---- vehicles ----
-  setPlayerBike(player: any, loader: LoaderFrame, visible: boolean, zoomScale = 1): void {
+  /** `ride`: the drawn rider while a ferry or canalboat carries them, or on the ramp (ferry/handover.ts); else the bike is where the physics has it. */
+  setPlayerBike(player: any, loader: LoaderFrame, visible: boolean, zoomScale = 1, ride: VesselRide | null = null): void {
     if (player) { this.riderAngle = Number.isFinite(player.angle) ? player.angle : null; this.coverLoader = loader; }
     const bike = this._playerBike;
     if (!bike || !player || !loader) return;
-    const lngLat = worldToLngLat(player.x, player.y, loader);
+    const at = ride ?? player;
+    const lngLat = worldToLngLat(at.x, at.y, loader);
     const surface = this.riderSurface();
     if (surface && visible) {
-      const pose = surface.riderPose(lngLat, player.angle, bike.surfaceContactOffsets?.());
-      bike.setSurfacePose?.(this.easeRiderSurface(pose.heightM) + 0.22, pose.pitch);
+      const ground = ride ? worldToLngLat(ride.quay.x, ride.quay.y, loader) : lngLat;
+      const pose = surface.riderPose(ground, ride ? ride.quay.angle : player.angle, bike.surfaceContactOffsets?.());
+      // Over the ramp: from the quay's height to the deck's.
+      const heightM = ride ? pose.heightM + (surface.waterLevelAt(lngLat) + 0.22 + ride.deckM - pose.heightM) * ride.aboard : pose.heightM;
+      bike.setSurfacePose?.(this.easeRiderSurface(heightM) + (ride ? 0.22 * (1 - ride.aboard) : 0.22), ride ? pose.pitch * (1 - ride.aboard) : pose.pitch);
     }
     this.bikeHudShow = visible;
     const cam = this.cameraMap.camera;
@@ -2137,19 +2147,23 @@ export class OwnWorldView implements WorldViewOracles {
       bikePos[1] - frame.eye[1],
       bikePos[2] - frame.eye[2],
     );
-    bike.zoomScale = bikeViewDistanceScale(viewDistanceM, frame.focal, zoomScale);
-    bike.update(lngLat, player.angle, visible && !this.fpsDrawn, player.steerInput || 0, player.distancePx || 0);
+    bike.zoomScale = bikeViewDistanceScale(viewDistanceM, frame.focal, zoomScale) * (ride?.scale ?? 1);
+    bike.update(lngLat, at.angle, visible && !this.fpsDrawn && (ride?.scale ?? 1) > 0.02, ride && ride.aboard > 0.5 ? 0 : player.steerInput || 0, player.distancePx || 0);
   }
-  setPlayerBoat(player: any, loader: LoaderFrame, visible: boolean, zoomScale = 1): void {
-    this.boatHudShow = visible;
+  /** `lying`: a boat at its dock, or one the rider is stepping on or off: drawn in first person too, and it does not carry the view. */
+  setPlayerBoat(player: any, loader: LoaderFrame, visible: boolean, zoomScale = 1, lying = false): void {
+    this.boatHudShow = visible && !lying;
     const boat = this._playerBoat;
     if (!boat || !player || !loader) return;
     boat.zoomScale = zoomScale;
     const lngLat = worldToLngLat(player.x, player.y, loader);
     const surface = this.riderSurface();
-    if (surface && visible && boat.setAltitude) boat.setAltitude(this.easeRiderSurface(surface.waterLevelAt ? surface.waterLevelAt(lngLat) : surface.waterLevelM()) + 0.22);
+    if (surface && visible && boat.setAltitude) {
+      const waterM = surface.waterLevelAt ? surface.waterLevelAt(lngLat) : surface.waterLevelM();
+      boat.setAltitude((lying ? waterM : this.easeRiderSurface(waterM)) + 0.22);
+    }
     // First person (feedback 16a38443): the eye sits inside the hull, whose walls filled the view; drawn only from outside.
-    boat.update(lngLat, player.angle, visible && !this.fpsDrawn, player.steerInput || 0);
+    boat.update(lngLat, player.angle, visible && (lying || !this.fpsDrawn), lying ? 0 : player.steerInput || 0);
   }
   setPlayerFerry(player: any, loader: LoaderFrame, visible: boolean, zoomScale = 1): void {
     const ferry = this._playerFerry;
@@ -2159,7 +2173,24 @@ export class OwnWorldView implements WorldViewOracles {
     const surface = this.riderSurface();
     // Only while drawn: the water test ran every frame of every ride for a hidden ferry (#129); `update` below shows it.
     if (visible) ferry.setAltitude?.(surface ? surface.waterLevelAt(lngLat) + 0.22 : 0.22);
-    ferry.update(lngLat, player.angle, visible && !this.fpsDrawn);
+    // In first person as well: the eye stands on its open fore deck (ferry/deck.ts), not over bare water.
+    ferry.update(lngLat, player.angle, visible);
+  }
+  /** The ferries lying at the piers in sight (ferry/vesselScene.ts), each its own copy of the model, made when first needed. */
+  private readonly lyingFerries: Vehicle[] = [];
+  setLyingFerries(poses: readonly { x: number; y: number; angle: number }[], loader: LoaderFrame, zoomScale = 1): void {
+    const Ferry = W().CanalRecallVehicles?.PlayerFerry3D;
+    if (!Ferry || !this._playerFerry || !loader) return;
+    while (this.lyingFerries.length < poses.length) this.lyingFerries.push(new Ferry(this.cameraMap, MERCATOR, `lying-ferry-${this.lyingFerries.length}`));
+    const surface = poses.length ? this.riderSurface() : null;
+    this.lyingFerries.forEach((ferry, i) => {
+      const pose = poses[i];
+      if (!pose) { if (ferry.visible) ferry.update(ferry.lngLat, ferry.angle, false); return; }
+      const lngLat = worldToLngLat(pose.x, pose.y, loader);
+      ferry.zoomScale = zoomScale;
+      ferry.setAltitude?.((surface ? surface.waterLevelAt(lngLat) : 0) + 0.22);
+      ferry.update(lngLat, pose.angle, true);
+    });
   }
   setPlayerTransit(player: any, loader: LoaderFrame, visible: boolean, underground = false, zoomScale = 1): void {
     const tram = this._playerTransit;
