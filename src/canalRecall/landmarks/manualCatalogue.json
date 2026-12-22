@@ -117083,9 +117083,9 @@
     },
     "bagYear": 1908,
     "materialOverrides": {
-      "brick": "#8f6f58",
+      "brick": "#8c7264",
       "stone": "#cdb88e",
-      "greyBrick": "#7a7468",
+      "greyBrick": "#8b8279",
       "frame": "#ece9e0",
       "glass": "#343e47",
       "dark": "#2b2b2d",
@@ -117096,7 +117096,9 @@
       "green": "#3aa3a8",
       "gold": "#e0c35a",
       "ochre": "#c9a24a",
-      "concrete": "#d9d6cc"
+      "concrete": "#e4e1d8",
+    "red": "#2d2f31",
+    "pink": "#383f82"
     },
     "attribution": {
       "title": "Vondelstraat 39-41, Amsterdam: Freemasons' lodge building with the round star window between two towers",
