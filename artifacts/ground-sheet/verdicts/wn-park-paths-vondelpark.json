@@ -1,0 +1,18 @@
+{
+ "pair": "wn-park-paths-vondelpark",
+ "sheet": "/tmp/blind2-key",
+ "n": 3,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "dark asphalt path with sandy strips under the trees as in the photo; 2 is pale paving slabs across the full width",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "c8271710e9026bba2f727531de575297d029c8da",
+   "after": "32a80051a0d99fa432f14f67c7ab1167c32fed28"
+  }
+ ],
+ "answer": "/tmp/blind2-key/answer.txt"
+}
