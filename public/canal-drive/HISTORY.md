@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Buildings stand on the pavement at their own door (2026-12-22)
+
+- **"Why floating bench" (28579dad), "why raised house?" (8a237b91), "lots of raised houses" (3a27386d), Hazenstraat:** `frontBase` stands a building on the
+  highest ground outside its walls, so no street wall is buried. Between two streets, or before a higher yard, that is not its own street: the wall is
+  drawn down to the pavement, and the doors, benches and plants stay up in the air. `ownGround/shopBase.ts` now sets a building down at the wall its
+  front is on: a shop at its shop point, a house at its street walls (`house-fronts.json`, by `scripts/own-ground/build-house-fronts.ts`).
+  1,636 of 11,001 shops and 8,875 houses come down by more than 15 cm.
+- **What it may bury:** no wall with a front on it (a pand with shops on two streets keeps the higher one: La Vie, Papenbrugsteeg), and no other wall by
+  more than 0.5 m, under the 0.6 m panel of a shop window. So some shops stay a little high. Pieces of a building (`part:`, `passage:`) are left alone.
+- `?shopBase=0` turns it off. The front points of houses are stamped by the world compiler: they show on the default world after a recompile.
+
 ## Ride notes, third round: lost houses, hotels, bike shops (2026-12-22)
 
 - **"Is there really an alley here?" (5f6f820c, Prinsengracht 330):** no. The city builder takes a matched OSM outline when it has a courtyard, and an

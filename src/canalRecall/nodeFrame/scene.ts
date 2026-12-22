@@ -14,7 +14,7 @@
 import { modelBaseOf } from '../ownGround/modelBases.ts';
 import { chunkFrontsOn } from '../ownGround/chunkBases.ts';
 import { frontBase } from '../ownGround/placement.ts';
-import { shopBaseOn, shopFrontBase } from '../ownGround/shopBase.js';
+import { frontPointsOf, shopBaseOn, shopFrontBase } from '../ownGround/shopBase.js';
 import { levelRing } from '../ownGround/rowLevels.ts';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -140,12 +140,13 @@ export async function renderNodeFrame(view: NodeView, opts: NodeFrameOptions): P
   const riderGround = view.aerial || !fwd2 ? 0 : surfaceRiderPose(ground.store.surface.height.bind(ground.store.surface), cxl, cyl, fwd2, 1.2).z;
   N.riderGroundM = Number.isFinite(riderGround) ? Math.round(riderGround * 100) / 100 : 0;
   if (Number.isFinite(riderGround)) eye[2] += riderGround;
-  const baseOf = (ring: [number, number][], shop?: unknown): number | null => {
+  const baseOf = (ring: [number, number][], props?: Record<string, unknown> | null): number | null => {
     const local = levelRing(ring.map(p => toLocal(p[0], p[1])));
     if (!ground.store.reliefCovered(local[0][0], local[0][1])) return null;
     if (!local.every(p => ground.store.hasRelief(p[0], p[1]))) return null;
     const base = frontBase(local, height).base;
-    return Array.isArray(shop) && Number.isFinite(shop[1]) && shopBaseOn() ? shopFrontBase(local, toLocal(shop[1], shop[2]) as [number, number], base, height) : base;
+    const fronts = shopBaseOn() ? frontPointsOf(props) : null;
+    return fronts ? shopFrontBase(local, fronts.map(p => toLocal(p[0], p[1]) as [number, number]), base, height) : base;
   };
 
   // ---- world cells ------------------------------------------------------------------------------------------------
@@ -247,7 +248,7 @@ export async function renderNodeFrame(view: NodeView, opts: NodeFrameOptions): P
   const byId = new Map([...detail, ...kitParts].map(f => [String(f.properties.id), f]));
   for (const ch of chunks) {
     const ranges = new Map(ch.ranges.filter(r => r.id).map(r => [String(r.id), { start: r.start, count: r.count }]));
-    liftRanges(ch.positions, ranges, [...ranges.keys()], new Map(), id => { const f = byId.get(id); return f ? baseOf(ringOf(f.geometry), (f.properties as any)?.shopTemplate) : null; }, Infinity, () => 0, 1, relief);
+    liftRanges(ch.positions, ranges, [...ranges.keys()], new Map(), id => { const f = byId.get(id); return f ? baseOf(ringOf(f.geometry), f.properties as any) : null; }, Infinity, () => 0, 1, relief);
   }
   T.detail = ms(t); N.detail = detail.length;
 

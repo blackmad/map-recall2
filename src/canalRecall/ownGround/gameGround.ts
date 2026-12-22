@@ -1743,28 +1743,28 @@ export class OwnGround {
   }
   private readonly stampRd = new Float64Array(2);
 
-  footprintBase(ring: readonly LngLat[], shop: LngLat | null = null): number | null | undefined {
+  footprintBase(ring: readonly LngLat[], fronts0: readonly LngLat[] | null = null): number | null | undefined {
     if (!this.ready || ring.length < 3) return undefined;
     // Lane r24-c (note c361c847): a booth on or beside a bridge deck sits on the deck top (bridgeHouses.ts).
     if (bridgeHousesOn()) { const seat = this.bridgeHouse(ring); if (seat) return seat.base; }
-    if (!shopBaseOn()) shop = null;
-    if (!baseMemoOn()) return this.computeFootprintBase(ring, null, shop);
+    const at = shopBaseOn() ? fronts0 : null, atKey = at?.length ?? 0;
+    if (!baseMemoOn()) return this.computeFootprintBase(ring, null, at);
     const store = this.store, fronts = groundFrontsOn(), field = store.field;
     const v0 = field.version, v1 = store.surface.cutVersion, v2 = store.surface.fallbackZ;
     const hit = this.baseMemo.get(ring);
     // Good while no relief tile under it changed (tiles land and leave all ride long, mostly elsewhere), the cuts and
     // the fallback are the ones it was taken with, and the store is the same.
-    if (hit && hit.shop === !!shop && hit.cuts === v1 && hit.fallback === v2 && hit.fronts === fronts && hit.store === store && hit.surface === store.surface && hit.f === field
+    if (hit && hit.at === atKey && hit.cuts === v1 && hit.fallback === v2 && hit.fronts === fronts && hit.store === store && hit.surface === store.surface && hit.f === field
       && (hit.field === v0 || !field.changedSince(hit.field, hit.box[0], hit.box[1], hit.box[2], hit.box[3]))) {
       hit.field = v0;
       this.baseMemoStats.hits++;
       return hit.base;
     }
     const box = new Float64Array(4);
-    const base = this.computeFootprintBase(ring, box, shop);
+    const base = this.computeFootprintBase(ring, box, at);
     this.baseMemoStats.misses++;
     // Not resident yet (undefined) is not remembered: it changes as tiles land without a version a ring could miss.
-    if (base !== undefined) this.baseMemo.set(ring, { shop: !!shop, field: v0, cuts: v1, fallback: v2, fronts, store, surface: store.surface, f: field, base, box });
+    if (base !== undefined) this.baseMemo.set(ring, { at: atKey, field: v0, cuts: v1, fallback: v2, fronts, store, surface: store.surface, f: field, base, box });
     return base;
   }
   /**
@@ -1835,11 +1835,11 @@ export class OwnGround {
     this.frame?.invalidateShadows?.();
   }
 
-  private baseMemo = new WeakMap<readonly LngLat[], { shop: boolean; field: number; cuts: number; fallback: number; fronts: boolean; store: GroundStore; surface: unknown; f: unknown; base: number | null; box: Float64Array }>();
+  private baseMemo = new WeakMap<readonly LngLat[], { at: number; field: number; cuts: number; fallback: number; fronts: boolean; store: GroundStore; surface: unknown; f: unknown; base: number | null; box: Float64Array }>();
   /** footprintBase memo hits and misses (diagnostics, the desktop-power probe). */
   readonly baseMemoStats = { hits: 0, misses: 0 };
   /** `box` (when given) gets the RD extent the base read: the footprint's, widened past the outside samples. */
-  private computeFootprintBase(ring: readonly LngLat[], box: Float64Array | null, shop: LngLat | null): number | null | undefined {
+  private computeFootprintBase(ring: readonly LngLat[], box: Float64Array | null, at: readonly LngLat[] | null): number | null | undefined {
     const local = levelRing(ring.map(p => toLocal(p[0], p[1])));
     if (box) {
       const rd = new Float64Array(2), m = this.store.surface.localToRd;
@@ -1857,7 +1857,7 @@ export class OwnGround {
     if (!local.every(p => this.store.hasRelief(p[0], p[1]))) return undefined;
     if (!groundFrontsOn()) return footprintBase(local, this.store.surface.ground).base;
     const base = frontBase(local, this.store.surface.ground).base;
-    return shop ? shopFrontBase(local, toLocal(shop[0], shop[1]) as Vec2, base, this.store.surface.ground) : base;
+    return at ? shopFrontBase(local, at.map(p => toLocal(p[0], p[1]) as Vec2), base, this.store.surface.ground) : base;
   }
 
   /**

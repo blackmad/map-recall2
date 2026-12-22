@@ -25,26 +25,50 @@ export function shopBaseOn(): boolean {
 }
 
 /**
- * The base of a building with a shop at `shop` (local metres), given the base its walls ask for: the median ground
- * before the wall nearest the shop, never above `base` nor below what SHOP_BURY_M allows the other walls.
+ * The base of a building whose fronts are at `fronts` (local metres: a shop's point, a street wall's middle), given the
+ * base all its walls ask for: the median ground before the wall nearest each front, the highest of those (no front may
+ * sink: Papenbrugsteeg's La Vie stands on the higher street of a pand whose main shop is on the lower one), never above
+ * `base` nor below what SHOP_BURY_M allows the other walls.
  */
-export function shopFrontBase(ring: readonly Vec2[], shop: Vec2, base: number, height: HeightFn): number {
+export function shopFrontBase(ring: readonly Vec2[], fronts: readonly Vec2[], base: number, height: HeightFn): number {
   let area = 0;
   for (let i = 0; i < ring.length; i++) { const a = ring[i], b = ring[(i + 1) % ring.length]; area += a[0] * b[1] - b[0] * a[1]; }
-  const out = area > 0 ? 1 : -1, walls: { d: number; zs: number[] }[] = [];
+  const out = area > 0 ? 1 : -1, walls: { a: Vec2; ux: number; uy: number; len: number; zs: number[] }[] = [];
   for (let i = 0; i < ring.length; i++) {
     const a = ring[i], b = ring[(i + 1) % ring.length], len = hypot2(b[0] - a[0], b[1] - a[1]);
     if (len < WALL_MIN_M) continue;
     const ux = (b[0] - a[0]) / len, uy = (b[1] - a[1]) / len, nx = uy * out * FRONT_OUT_M, ny = -ux * out * FRONT_OUT_M;
-    const along = Math.max(0, Math.min(len, (shop[0] - a[0]) * ux + (shop[1] - a[1]) * uy));
     const zs: number[] = [], n = Math.max(3, Math.min(24, Math.round(len)));
     for (let k = 0; k < n; k++) { const t = (k + 0.5) / n * len, z = height(a[0] + ux * t + nx, a[1] + uy * t + ny); if (Number.isFinite(z)) zs.push(z); }
-    if (zs.length) walls.push({ d: hypot2(a[0] + ux * along - shop[0], a[1] + uy * along - shop[1]), zs });
+    if (zs.length) walls.push({ a, ux, uy, len, zs: zs.sort((p, q) => p - q) });
   }
-  if (!walls.length) return base;
-  const own = walls.reduce((a, b) => b.d < a.d ? b : a), front = own.zs.sort((a, b) => a - b)[own.zs.length >> 1];
-  const rest = walls.filter(w => w !== own).flatMap(w => w.zs).sort((a, b) => a - b);
-  const high = rest.length ? rest[Math.min(rest.length - 1, Math.floor(rest.length * (1 - BURY_SHARE)))] : front;
-  const to = Math.max(front, high - SHOP_BURY_M);
+  if (!walls.length || !fronts.length) return base;
+  const own = new Set<(typeof walls)[number]>();
+  for (const [px, py] of fronts) {
+    let best = walls[0], bestD = Infinity;
+    for (const w of walls) {
+      const along = Math.max(0, Math.min(w.len, (px - w.a[0]) * w.ux + (py - w.a[1]) * w.uy));
+      const d = hypot2(w.a[0] + w.ux * along - px, w.a[1] + w.uy * along - py);
+      if (d < bestD) { bestD = d; best = w; }
+    }
+    own.add(best);
+  }
+  let to = -Infinity;
+  for (const w of own) to = Math.max(to, w.zs[w.zs.length >> 1]);
+  const rest = walls.filter(w => !own.has(w)).flatMap(w => w.zs).sort((a, b) => a - b);
+  if (rest.length) to = Math.max(to, rest[Math.min(rest.length - 1, Math.floor(rest.length * (1 - BURY_SHARE)))] - SHOP_BURY_M);
   return to < base - SHOP_DROP_MIN_M ? to : base;
+}
+
+/**
+ * Where a building's fronts are ([lng, lat] each): its shops' points (the template row, and every unit of a pand of
+ * several), else the street walls of a house that stood too high (houseFronts.ts stamps `frontAt`); null for the rest.
+ */
+export function frontPointsOf(p: Record<string, unknown> | null | undefined): [number, number][] | null {
+  if (!p) return null;
+  const out: [number, number][] = [], row = p.shopTemplate;
+  if (Array.isArray(row) && Number.isFinite(row[1]) && Number.isFinite(row[2])) out.push([row[1], row[2]]);
+  if (Array.isArray(p.shopUnits)) for (const u of p.shopUnits) if (Array.isArray(u) && u.slice(1, 5).every(Number.isFinite)) out.push([(u[1] + u[3]) / 2, (u[2] + u[4]) / 2]);
+  if (!out.length && Array.isArray(p.frontAt)) for (const q of p.frontAt) if (Array.isArray(q)) out.push([q[0], q[1]]);
+  return out.length ? out : null;
 }

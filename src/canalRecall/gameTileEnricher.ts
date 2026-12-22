@@ -5,6 +5,7 @@
 // paths cannot drift: world-v1 cells baked without the rail table drew the viaducts as houses on the default world.
 // The facts library is passed in: the browser reads it from the facades bundle's global, the compiler imports it.
 import { composeTileEnrichers, railInfraEnricher } from './railInfraBuildings.js';
+import { houseFrontsEnricher } from './houseFronts.js';
 import { industrialEnricher } from './industrial/industrialTable.js';
 import { ridgeAxesEnabled, ridgeAxesEnricher } from './roofs/ridgeFacts.js';
 import { houseSpecEnricher, houseSpecsEnabled } from './houseSpec/decorate.js';
@@ -40,7 +41,9 @@ export function gameTileEnricher(lib: TileFactsLib, extractPath: string, options
   const roofs = lib.composeEnrichers && lib.roofFactsEnricher;
   const facts = roofs ? lib.composeEnrichers!(years, lib.roofFactsEnricher!(extractPath, fetchImpl)) as Enricher : years;
   const json = fetchImpl ? (url: string) => fetchImpl(url).then(r => (r.ok ? r.json() : null)) : undefined;
-  const tables0 = composeTileEnrichers(composeTileEnrichers(facts as any, railInfraEnricher(extractPath, json)), industrialEnricher(extractPath, json) as any) as Enricher;
+  const tables1 = composeTileEnrichers(composeTileEnrichers(facts as any, railInfraEnricher(extractPath, json)), industrialEnricher(extractPath, json) as any) as Enricher;
+  // The front points of houses that stood too high (houseFronts.ts, ownGround/shopBase.ts).
+  const tables0 = composeTileEnrichers(tables1 as any, houseFrontsEnricher(extractPath, json) as any) as Enricher;
   // 3DBAG's measured ridge direction (roofs/ridgeFacts.ts; `?ridgeAxes=0` off): the roof planner draws the saddle along it.
   const tables = (options.search === undefined ? ridgeAxesEnabled() : ridgeAxesEnabled(options.search)) ? composeTileEnrichers(tables0 as any, ridgeAxesEnricher(extractPath, fetchImpl, options.ridgeAxesDir) as any) as Enricher : tables0;
   // HouseSpecs last: they stamp `p.houseSpec` on the pands that survive the rail table (house line H1).

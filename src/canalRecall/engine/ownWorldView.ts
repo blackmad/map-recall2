@@ -16,6 +16,7 @@
 // `UNIMPLEMENTED` and answers as a no-op until its step lands (overlays,
 // labels, landmarks, trees: steps 4–5, lane L5).
 
+import { frontPointsOf } from '../ownGround/shopBase.js';
 import { framePhases } from './framePhases';
 import { hitchBegin, hitchEnd, hitchRecorder, PH } from './hitchRecorder';
 import { chooseTier, retier, TIER_RECHECK_AFTER_MS, TIER_SETTINGS, type QualityTier } from '../renderGovernor';
@@ -1129,9 +1130,8 @@ export class OwnWorldView implements WorldViewOracles {
         const g = feature?.geometry;
         const ring = g?.type === 'Polygon' ? g.coordinates[0] : g?.type === 'MultiPolygon' ? g.coordinates[0]?.[0] : null;
         if (Array.isArray(anchor)) return ground.modelBase(feature.properties.retailBayModel, anchor as [number, number], LANDMARK_BASE_HALF_M, ring?.length ? [ring.reduce((a: number, p: number[]) => a + p[0], 0) / ring.length, ring.reduce((a: number, p: number[]) => a + p[1], 0) / ring.length] : undefined);
-        // A shop stands on the pavement at its own door (ownGround/shopBase.ts): its template row carries the point.
-        const shop = feature?.properties?.shopTemplate;
-        return ring && ring.length >= 3 ? ground.footprintBase(ring, Array.isArray(shop) && Number.isFinite(shop[1]) ? [shop[1], shop[2]] : null) : null;
+        // A building stands on the pavement at its own front (ownGround/shopBase.ts).
+        return ring && ring.length >= 3 ? ground.footprintBase(ring, frontPointsOf(feature?.properties)) : null;
       });
     }
     this.extras.hookGround(ground, this.stagedGroundHook);

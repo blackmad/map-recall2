@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Shops and houses stand on their own pavement",
+      "text": "A building between two streets stood at the height of the higher one, with its door and the bench before its window in the air. It now stands on the pavement at its own door.",
+      "where": [
+        4.880056,
+        52.370523
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-own-door-before.jpg",
+          "alt": "A bench and plant pots hanging above the pavement before a shop window",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-own-door-after.jpg",
+          "alt": "The same shop with the bench and pots on the pavement",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Three workshops on the Prinseneiland",
       "text": "The long brick box on the Prinseneiland is now the row that really stands there: an orange wooden house, a dark blue hall with a barrel roof, and a brick workshop.",
       "where": [
