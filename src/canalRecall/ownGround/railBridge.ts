@@ -349,7 +349,10 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
   const waterM = segWater.reduce((acc, w, i) => acc + (w ? st[i + 1].s - st[i].s : 0), 0);
   const concreteGirder = input.style !== 'masonry' && waterM >= 4;
   const isMasonry = input.style === 'masonry';
-  const isGirderSeg = (i: number) => concreteGirder || (isMasonry && segWater[i]);
+  // Steel decks on brick piers (Oostertoegang) have their girders over the street too: the map splits the bridge in the
+  // middle of the road, and the girder of the water's part stopped there, 0.45 m lower than the edge beam that went on.
+  const steel = !isMasonry && brickPierBox(at(st, (st[0].s + st[st.length - 1].s) / 2).p);
+  const isGirderSeg = (i: number) => concreteGirder || steel || (isMasonry && segWater[i]);
   const isMasonrySeg = (i: number) => isMasonry && !segWater[i];
   const ownAt = (s: number) => { for (let i = 0; i + 1 < st.length; i++) if (s >= st[i].s && s <= st[i + 1].s) return input.own[i]; return false; };
   // Piers.

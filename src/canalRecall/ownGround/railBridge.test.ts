@@ -159,6 +159,8 @@ test('rail bridge: the Oostertoegang is steel decks on brick piers with stone ca
   const has = (c: readonly number[]) => r.mesh.colors!.some((v, i) => i % 3 === 0 && c.every((w, k) => Math.abs(r.mesh.colors![i + k] - w) < 1e-6));
   assert.ok(has(C.brick) && has(C.archTrim), 'brick with a stone cap');
   assert.ok(!has(C.pier) && !has(C.archInfill), 'no concrete column, no dark infill');
+  // The map splits the bridge mid-road: the part without water has the same steel girder as the part over it (2026-12-22).
+  assert.equal(r.stats.viaductMetres, 0); assert.ok(r.stats.girderMetres > 59, `girder ${r.stats.girderMetres} m`);
   for (let i = 0; i < r.mesh.positions.length; i += 3) if (r.mesh.positions[i + 2] < 4) assert.ok(r.mesh.positions[i] <= x0 + 25 || r.mesh.positions[i] >= x0 + 35, `something stands on the road at ${r.mesh.positions[i] - x0}`);
 });
 
