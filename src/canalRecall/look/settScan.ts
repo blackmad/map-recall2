@@ -5,17 +5,17 @@
  */
 import { SCAN_TONE_ONE } from './scannedSurfaces.js';
 
-/** Sixteen courses before the pattern repeats. */
+/** Twenty courses before the pattern repeats. */
 export const SETT_SCAN = { px: 512, metres: 2.4 } as const;
-const COURSES = 16, PER_COURSE = 12, JOINT_M = 0.013, ROUND_M = 0.035, JOINT_TONE = 0.66, PER_STONE = 0.13, GRAIN = 0.035, DOME = 70, WARM = 18;
+const COURSES = 20, PER_COURSE = 15, JOINT_M = 0.011, ROUND_M = 0.028, JOINT_TONE = 0.66, PER_STONE = 0.1, GRAIN = 0.035, DOME = 70, WARM = 11;
 
 export function settScan(px: number = SETT_SCAN.px): Uint8Array {
   let seed = 11;
   const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
   const size = SETT_SCAN.metres, height = size / COURSES, m = size / px, light = new Float32Array(px * px), out = new Uint8Array(px * px * 4);
-  // Each course: where its stones begin, off by up to a third of a stone from an even spacing, half a stone from the course below.
+  // Each course: where its stones begin, off by up to a sixth of a stone from an even spacing, half a stone from the course below.
   const courses = Array.from({ length: COURSES }, (_, r) => {
-    const step = size / PER_COURSE, from = Array.from({ length: PER_COURSE }, (_, k) => (k + (r % 2) * 0.5 + (rnd() - 0.5) * 0.5) * step);
+    const step = size / PER_COURSE, from = Array.from({ length: PER_COURSE }, (_, k) => (k + (r % 2) * 0.5 + (rnd() - 0.5) * 0.3) * step);
     return from.map((a, k) => ({ a, b: k + 1 < PER_COURSE ? from[k + 1] : from[0] + size, tone: (rnd() + rnd() - 1) * PER_STONE, warm: (rnd() + rnd() - 1) * WARM }));
   });
   let sum = 0;

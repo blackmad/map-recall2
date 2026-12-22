@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## Cobbles, slabs and mixed paving (2026-12-22)
+
+- **What the register says.** `typePlus` says "stone" and `typePlus2` which, but the name says little about the look: "Natuursteenkei" was cobbles on 44 of 50
+  streets, "Hardsteen" on 28 of 47 (17 had tiles), "Betonplaten" are slabs of 2 m, "Gemengde bestrating" is brick of any colour. So 190 streets were read by
+  eye from the panoramas (`scripts/street-life/stone-streets.json`: register type, kind, streets); the rest takes the commonest kind, or for mixed paving the
+  photo's tone. `build-paving.ts --stone` samples the register, `--merge` lays 782 cobbled, 1,009 slab, 474 tiled and 2,279 mixed surfaces; unread
+  surfaces within 15 m of the same use borrow them.
+- **Two bonds more**, `sett` and `slab` (`settScan.ts`, `tileScan.ts` with a `Layout`), both computed at start, nothing to download. Cobbles are 12 cm
+  courses: a first version of 15 cm read as too big in the blind check, and slabs with strong joints as too light.
+- Blind review: 4 of 4 closer to the photo (Dam, Westermarkt, IJburg, Johan Cruijff Boulevard). It names what is left: IJburg's parking bays are red where
+  the photo shows grey-brown, the Westermarkt's carriageway is pinker than its brick.
+- Checked and left alone: red cycle paths the aerial shows as grey. On 36 street photos the register's "Rood" was right; shade fools the aerial.
+
 ## Cycle paths in their own paving, garden hedges, and plants on eight more streets (2026-12-22)
 
 - **Paving that never arrived.** 45 of 285 cells were read before surfaces had keys, so 23,675 of 170,316 looks were saved under no surface and those streets

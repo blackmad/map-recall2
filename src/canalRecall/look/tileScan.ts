@@ -12,7 +12,7 @@ interface Layout { px: number; metres: number; tile: number; joint: number; edge
 const TILES: Layout = { ...TILE_SCAN, tile: TILE_M, joint: 0.005, edge: 0.006, jointTone: 0.8, perTile: 0.055, grain: 0.03, bond: 0.5 };
 /** Concrete slabs of 2 x 2 m laid square (quays, squares, the paths of sports grounds). */
 export const SLAB_SCAN = { px: 512, metres: 8 } as const;
-const SLABS: Layout = { ...SLAB_SCAN, tile: 2, joint: 0.022, edge: 0, jointTone: 0.6, perTile: 0.05, grain: 0.05, bond: 0 };
+const SLABS: Layout = { ...SLAB_SCAN, tile: 2, joint: 0.018, edge: 0, jointTone: 0.76, perTile: 0.05, grain: 0.05, bond: 0 };
 export const slabScan = (): Uint8Array => tileScan(SLABS.px, SLABS);
 
 export function tileScan(px: number = TILE_SCAN.px, l: Layout = TILES): Uint8Array {

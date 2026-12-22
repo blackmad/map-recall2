@@ -76,7 +76,7 @@ const TURN: Readonly<Record<Bond, number>> = { herringbone: 90, running: 90, til
 export const STONE_KINDS = ['sett', 'tile', 'slab', 'greybrick', 'brownbrick', 'redbrick', 'sandbrick', 'mixbrick'] as const;
 export type StoneKind = (typeof STONE_KINDS)[number];
 const STONES: Readonly<Record<StoneKind, { rgb: RGB; mix: number; bond: Bond }>> = {
-  sett: { rgb: [132, 131, 127], mix: 0.75, bond: 'sett' }, tile: { rgb: [150, 151, 149], mix: 0.75, bond: 'tile' }, slab: { rgb: [156, 154, 149], mix: 0.5, bond: 'slab' },
+  sett: { rgb: [128, 130, 129], mix: 0.75, bond: 'sett' }, tile: { rgb: [150, 151, 149], mix: 0.75, bond: 'tile' }, slab: { rgb: [139, 141, 140], mix: 0.5, bond: 'slab' },
   greybrick: { rgb: [142, 140, 135], mix: 0.25, bond: 'running' }, brownbrick: { rgb: [140, 116, 105], mix: 0.5, bond: 'running' }, redbrick: { rgb: [158, 104, 87], mix: 0.5, bond: 'running' },
   sandbrick: { rgb: [172, 160, 136], mix: 0.25, bond: 'running' }, mixbrick: { rgb: [142, 128, 119], mix: 0.75, bond: 'running' },
 };

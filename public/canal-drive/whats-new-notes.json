@@ -3,6 +3,71 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Cobbles where the city has cobbles",
+      "text": "The Dam, the Spui, the Westermarkt and nearly all of IJburg's streets are cobbled now, and squares like the Johan Cruijff Boulevard have their big concrete slabs. They were all drawn as plain brick or tiles. The city's register says where the stone lies; 190 of the streets were checked by eye on photos.",
+      "where": [
+        4.892333,
+        52.373127
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-cobbles-dam-before.jpg",
+          "alt": "The Dam before: smooth cream paving",
+          "caption": "Dam — Before",
+          "guard": {
+            "target": [
+              0,
+              0.47,
+              1,
+              0.53
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-cobbles-dam-after.jpg",
+          "alt": "The Dam paved with small grey cobbles",
+          "caption": "Dam — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-cobbles-ijburg-before.jpg",
+          "alt": "A street on IJburg before: dark brown brick",
+          "caption": "Erich Salomonstraat, IJburg — Before",
+          "guard": {
+            "target": [
+              0,
+              0.45,
+              1,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-cobbles-ijburg-after.jpg",
+          "alt": "The same street with a cobbled roadway",
+          "caption": "Erich Salomonstraat, IJburg — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-cobbles-cruijff-boulevard-before.jpg",
+          "alt": "The Johan Cruijff Boulevard before: small cream bricks",
+          "caption": "Johan Cruijff Boulevard — Before",
+          "guard": {
+            "target": [
+              0,
+              0.45,
+              1,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-cobbles-cruijff-boulevard-after.jpg",
+          "alt": "The same square in large grey concrete slabs",
+          "caption": "Johan Cruijff Boulevard — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Cycle paths in their real paving",
       "text": "Every cycle path was painted the same pink. Now some 2,300 stretches are grey asphalt and as many are laid in red tiles or brick, as they are on the street. Red asphalt is a deeper brick red. Where the city's register is silent, the colour comes from the aerial photo.",
       "where": [
