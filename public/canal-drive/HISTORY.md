@@ -574,6 +574,31 @@ Main was last fully green at 528aa2992 (19 Dec). Each red was a real fault or a 
 - **Gotchas:** an opening whose foot is exactly a band's edge is dropped (keep 5 cm); rounded front corners more than 0.1 mm apart give a stray vertex
   that doubles window bars; `partyWallBearings` in the spec for tall party walls over a low neighbour; no alley inside one model (split it).
 
+## Zeeburgerdijk: 22 buildings from their street photos (2026-12-22)
+
+The most-seen uncovered street of the coverage list (`npm run check:building-coverage -- --rides`): 22 buildings, 1.7 % of all ride view, were kit houses with a
+guessed front. The sports hall stood there as a three-storey office. Count 18,672 → 18,694.
+
+- **Models (13):** `zeeburgerdijk-rijen-west`/`-oost` (six timber rows), `-glasblok-oost`/`-west`, `-toren`, `-werkplaatsen` (213 and the murals), `-hoekblok` (420-524),
+  `-woningen`, `-blauwehuis`, `-topgevel`, `-dakwoningen`, `flevoparkweg-hout`, `sporthal-zeeburg`.
+- **Shared parts, for the next streets:** `plain-front-kit.ts` (a plain twentieth-century building as one table: windows in rows, doors, bands, balconies, dormers, flat,
+  gabled or hipped roof; `sunk` lets the table keep the photo's own heights while the model starts at the pavement), `timber-front-kit.ts` (boarded walls with
+  planks standing proud, casings), `gallery-block-kit.ts` (storeys of glass, panels and balustrades round an outline). Eight buildings on the first took under an hour.
+- **Colour:** brick measured on a photo in the shade comes out orange in the game's light. Greyer hexes (`#8d8172` for a buff brick, `#7a6a60` for brown) read right.
+- **Far versions:** long rows of one height get a lod2 cap of 500 or 600 triangles (`LOD2_MAX_TRIANGLES_BY_ID`), else the set's 14.1 KB average is passed.
+- **Not seen, so plain:** courtyard sides, party walls, and the lower floors of Flevoparkweg 74-114 behind the dyke, which repeat the visible storey.
+
+## How much of the city is real: a count that may only rise (2026-12-22)
+
+David: "continue to try to march towards 100% coverage of the city buildings". `npm run check:building-coverage` counts the buildings drawn from evidence about
+that real building: a model, a repeated design surveyed on its estate, or a front whose storeys and window bays were read from a photo. Register text and kit
+parts on a plain box do not count. Per area the number may only rise (`scripts/coverage/evidence.known.json`, `--update` records gains).
+
+- **Start:** 18,672 of 133,952 buildings (13.9 %). `--rides` weighs them by what riders see on 600 planned routes: 22.1 %.
+- **Where to work:** 617 buildings hold a quarter of the missing view, 2,514 half, 14,023 nine tenths. `--rides` writes them, most seen first, to
+  `artifacts/coverage/ride-buildings.json`. The repeated designs (13,282) stand in outer districts and add 0.2 points, so a plain count misleads.
+- **What it does not say:** a covered building can still look poor. On 22 December about half of the covered view was models the picture triage called poor or silly.
+
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
 30 random streets beside their panoramas (seed 771). Ground and shop faults went to their lanes; these three were fixed.

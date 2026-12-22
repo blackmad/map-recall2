@@ -3,6 +3,57 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The Zeeburgerdijk looks like itself",
+      "text": "Twenty-two buildings on and around the Zeeburgerdijk are now modelled from photos of the street: the sports hall, the timber house rows, the painted workshops, the eleven-storey tower and the homes under the steep tiled roof. Before, the game had made up a front for each of them.",
+      "where": [
+        4.944106,
+        52.36613
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-zeeburg-sports-hall-before.jpg",
+          "alt": "A plain row of flats with many windows",
+          "caption": "Insulindeweg — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-zeeburg-sports-hall-after.jpg",
+          "alt": "The Zeeburg sports hall, grey blocks with blue and yellow lines and its round red sign",
+          "caption": "Insulindeweg — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-zeeburg-blue-workshop-before.jpg",
+          "alt": "An invented bicycle shop with glass fronts",
+          "caption": "Zeeburgerdijk — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-zeeburg-blue-workshop-after.jpg",
+          "alt": "The long blue workshop with VERANDERS in tall red letters",
+          "caption": "Zeeburgerdijk — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-zeeburg-tiled-homes-before.jpg",
+          "alt": "A low white block with a grey roof",
+          "caption": "Zeeburgerdijk — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-zeeburg-tiled-homes-after.jpg",
+          "alt": "Brick homes under one very steep orange tiled roof",
+          "caption": "Zeeburgerdijk — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-zeeburg-gabled-workshop-before.jpg",
+          "alt": "A dark brick row with small windows",
+          "caption": "Zeeburgerdijk — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-zeeburg-gabled-workshop-after.jpg",
+          "alt": "A red brick workshop with a gabled end and a long row of windows under small dormers",
+          "caption": "Zeeburgerdijk — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The canal houses at Prins Hendrikkade 120-129",
       "text": "The ten houses at Prins Hendrikkade 120-129 now look like the real ones: the neck gable of 124, the grey front of 126 with its bay window, the gable of 1675 above Café Pollux and the dark corner hotel. Letters on hand-made buildings are readable again too; on many of them the game drew an empty plate.",
       "where": [

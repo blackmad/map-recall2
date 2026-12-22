@@ -384,6 +384,14 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - Terrace sets may stand before a door: `placement.ts` does not know the doors (note 3fee40d1 "blocked doors").
 - Street furniture, flags and markets use the same 15 cm lift as the terraces did; not counted yet.
 
+## Every building in the city: what is left (P1, 2026-12-22) — HISTORY "Zeeburgerdijk: 22 buildings from their street photos"
+
+David: "continue to try to march towards 100% coverage of the city buildings". `npm run check:building-coverage -- --rides` ranks what is uncovered by what riders see.
+
+- **Next, east:** Zeeburgerpad (46 low workshops, 1.5 % of ride view), the 1913 and 1927 rows of the Zeeburgerdijk (one design each), Oostenburgergracht, Mary van der
+  Sluisstraat, then the timber dyke houses of the Nieuwendammerdijk and Schellingwouderdijk (ten first). Use `scripts/landmarks/plain-front-kit.ts`.
+- **The kit cannot say yet:** corrugated sheets (drawn as flat colour with seams), painted murals (flat shapes), hedges and gardens in front of the timber rows.
+
 ## Random rides: what is left (P2, 2026-12-22) — HISTORY "Offices, schools and halls stop looking like houses"
 
 - One-storey schools, clubs and site offices now have a glazed front, but no blank walls: the Westpoort yard cabin (52.38, 4.85, pand 0363100012252846) is mostly closed panels in the photo.
