@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The Esso on the Marnixstraat",
+      "text": "The petrol station in front of the Europarking garage is there now: the red and white canopy, all seven pumps, the shop with the piano showroom beside it, and the garage's glass stair tower.",
+      "where": [
+        4.87672,
+        52.36975
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-esso-marnixstraat-before.jpg",
+          "alt": "The Europarking garage with an empty forecourt and a plain white block in front of it",
+          "caption": "Marnixstraat — Before",
+          "guard": {
+            "target": [
+              0.32,
+              0.07,
+              0.54,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-esso-marnixstraat-after.jpg",
+          "alt": "The same view with the Esso canopy, its pumps, the shop and the stair tower",
+          "caption": "Marnixstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Petrol stations have their roof and pumps",
       "text": "A petrol station was a small shop beside an empty yard. 55 stations in and around the city now have their roof on posts, in the brand's own colours, with pumps underneath. The outline and height of each roof are the real ones; where the posts and pumps stand is a guess.",
       "where": [

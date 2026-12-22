@@ -1,5 +1,5 @@
 {
-  "toolchain": "fb68f5e21b2f9be686df96d31cb9b85edc9e3b7663f30e940cd4f5c2a8b97e7f",
+  "toolchain": "a11ca87ba7af9f6d9bd18aede09203370698e221ed350d6f28419fe7f5731a03",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -989,6 +989,7 @@
     "zuiveringshal-west": "5426a4c0649d844ba6db3b31ed725f85429530909bb9953e6d4e64308480f683",
     "zwembad-bijlmer": "e28df930f350d26766e9847d349e36ca659706f1df058b57bda7a95f80d54b5c",
     "clercq-24-40": "8b48b5c47bf22d3bb0275a2f3c26ca3c868a527922882efe105a9750399d1e05",
-    "carrousel-casino": "a43317c21d2712f6920e0b651a8c2b922a831196965922c17047698d0a4ad3fa"
+    "carrousel-casino": "a43317c21d2712f6920e0b651a8c2b922a831196965922c17047698d0a4ad3fa",
+    "esso-marnixstraat": "5b2d4cfae2e930c91452afbd51fd78d6130477ab8f0f55d0bfaba73bbf509fce"
   }
 }
