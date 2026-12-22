@@ -7,29 +7,27 @@
   "spatialSuppression": false,
   "footprint": {
     "centre": [
-      4.8923071,
-      52.3691751
+      4.8922921,
+      52.3691692
     ],
     "headingDegrees": 0,
-    "lengthMetres": 3.8,
-    "widthMetres": 2.8
+    "lengthMetres": 3,
+    "widthMetres": 1.3
   },
   "surveyed": {
     "anchor": [
-      4.8923071,
-      52.3691751
+      4.8922921,
+      52.3691692
     ],
     "northOffsetDegrees": 0,
-    "source": "Backlog destination point (OSM memorial); statue position and facing read from Gemeente Amsterdam panoramas (2025-06-30, 2025-01-20); the facing is a visual estimate, not a surveyed bearing"
+    "source": "Position from the bearings of four Gemeente Amsterdam panoramas (2021-01-22, 2025-06-16 twice, 2025-06-30), which meet within 0.1 m, 1.2 m south-west of the OSM point; facing read from the panoramas: the facing is a visual estimate, not a surveyed bearing"
   },
   "groundAltitudeMetres": 0,
   "facingOffsetDegrees": 0,
   "assetKind": "memorial",
   "materialOverrides": {
     "bronze": "#3b3f3a",
-    "concrete": "#8f9091",
-    "greyBrick": "#6e7073",
-    "gold": "#a38d4d"
+    "gold": "#8b8672"
   },
   "attribution": {
     "title": "Ruiterstandbeeld Wilhelmina - reconstruction from photographs",
@@ -37,6 +35,6 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Statue_of_Queen_Wilhelmina_of_the_Netherlands,_Amsterdam.jpg",
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "modifications": "Figure reconstructed (TRELLIS.2 multi-view) from Wikimedia Commons photographs: \"Statue of Queen Wilhelmina of the Netherlands, Amsterdam.jpg\" by Stephencdickson (CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Statue_of_Queen_Wilhelmina_of_the_Netherlands,_Amsterdam.jpg); \"Wilhelmina Rokin door Theresia van der Pant.jpg\" by Gouwenaar (CC0, https://commons.wikimedia.org/wiki/File:Wilhelmina_Rokin_door_Theresia_van_der_Pant.jpg); \"File by Peteris P1170742 (3666927469).jpg\" by Pēteris (CC BY 2.0, https://commons.wikimedia.org/wiki/File:File_by_Peteris_P1170742_(3666927469).jpg); \"Wilhelmina2 Rokin door Theresia van der Pant.jpg\" by Gouwenaar (CC0, https://commons.wikimedia.org/wiki/File:Wilhelmina2_Rokin_door_Theresia_van_der_Pant.jpg). Decimated to about 6,000 triangles per figure in the kit's material, no photo colour; plinth, pier and setting are the original low-poly kit model. Provenance: scripts/sculptures/rebuild-sources/wilhelmina-ruiterstandbeeld.json."
+    "modifications": "Figure reconstructed (TRELLIS.2 multi-view) from Wikimedia Commons photographs: \"Statue of Queen Wilhelmina of the Netherlands, Amsterdam.jpg\" by Stephencdickson (CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Statue_of_Queen_Wilhelmina_of_the_Netherlands,_Amsterdam.jpg); \"Wilhelmina Rokin door Theresia van der Pant.jpg\" by Gouwenaar (CC0, https://commons.wikimedia.org/wiki/File:Wilhelmina_Rokin_door_Theresia_van_der_Pant.jpg); \"File by Peteris P1170742 (3666927469).jpg\" by Pēteris (CC BY 2.0, https://commons.wikimedia.org/wiki/File:File_by_Peteris_P1170742_(3666927469).jpg); \"Wilhelmina2 Rokin door Theresia van der Pant.jpg\" by Gouwenaar (CC0, https://commons.wikimedia.org/wiki/File:Wilhelmina2_Rokin_door_Theresia_van_der_Pant.jpg). Decimated to about 6,000 triangles per figure in the kit's material, no photo colour; scaled to the height measured from municipal panoramas; pedestal and lettering modelled from the same panoramas and photographs. Provenance: scripts/sculptures/rebuild-sources/wilhelmina-ruiterstandbeeld.json."
   }
 }

@@ -562,6 +562,8 @@ console.log(`address and source hosts (${ADDRESS_HOSTS}, ${SOURCE_HOSTS}): ${add
 if (R5) fs.writeFileSync(CLOSED_DROPS, JSON.stringify({ rule: 'src/canalRecall/retailSources.ts closedByOverture', source: `Overture Maps places ${OVERTURE.match(/places-(.*)\.json/)?.[1]} (CDLA-Permissive-2.0)`, drops: closedDrops.filter(d => templateForTags(allNodes.find(n => n.id === d.node)?.tags ?? {})) }, null, 1));
 if (R5) console.log(`closed by Overture (closedByOverture): ${closedDrops.length} template POIs dropped -> ${CLOSED_DROPS}`);
 fs.mkdirSync(path.dirname(STAGING), { recursive: true });
+// The homes' street doors (homeDoors.ts) are keyed by building, not by tenant: carry the last table over a rebuild.
+if (fs.existsSync(STAGING)) { const { homeDoors, homeWhole } = JSON.parse(fs.readFileSync(STAGING, 'utf8')); if (homeDoors) Object.assign(out, { homeDoors, homeWhole }); }
 fs.writeFileSync(STAGING, JSON.stringify(out));
 console.log(`fronts moved onto the wall facing addr:street (atOnStreetWall): ${onStreet}`);
 console.log(`spill (retailHosting.ts SPILL): ${spilled} POIs moved to a much bigger shop next door`);

@@ -1,0 +1,29 @@
+name: World check
+
+# The world compile keeps published shells whose inputs did not change (scripts/world/units.ts). Once a night every shell
+# is baked again and compared with what the compile kept. Same locally: npm run world:check-full.
+
+on:
+  schedule:
+    - cron: '45 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: world-check
+  cancel-in-progress: true
+
+jobs:
+  check-full:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run world:check-full

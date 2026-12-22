@@ -432,7 +432,7 @@ async function main(): Promise<void> {
     console.log(`deck ends ${id} (${pin.cls}): teeth ${e.teethM} m, joint ${e.jointM} m (max ${e.jointMaxM} m)${e.worst ? `, worst ${e.worst.join(',')}` : ''}: ${bad.length ? 'FAIL' : 'pass'}`);
     if (bad.length) problems.push(`${id}: deck ends (${pin.cls}, ${pin.why}): ${bad.join('; ')} (check-viaducts.deck-ends.json)`);
   }
-  const json = arg('json') ?? 'artifacts/viaducts/check-viaducts.json';
+  const json = arg('json') ?? `artifacts/viaducts/check-viaducts${shard ? `-${shard[0]}` : ''}.json`;
   mkdirSync(dirname(json), { recursive: true });
   writeFileSync(json, JSON.stringify({ limits: VIADUCT_LIMITS, registered: after, off: before }, null, 1) + '\n');
   console.log(`\n${after.filter(r => !r.failures.length).length} of ${after.length} records pass with dryWayDecks=registered${before.length ? `, ${before.filter(r => !r.failures.length).length} with today's default` : ''}; ${json}`);
