@@ -84,7 +84,7 @@ export function buildHaarlemmerstraat5882(_w: number, _d: number, b: BuildingToo
   // ---- 78: green-grey, French balconies, the mansard light ---------------------------------------------------------------------------
   const H78 = q.house(rings[8], 11.82, 17.37), b78 = [12.85, 14.55, 16.25].map(H78.e);
   const f78 = front('w203', H78.L, [[3.0, C.hard], [99, C.h78]], [
-    ...cells([b78[0], b78[2]], 1.18, [pair(5.85, 7.8), pair(8.95, 10.9)], SASH(2, 1)), ...cells([b78[1]], 1.18, [pair(5.75, 7.85), pair(8.85, 10.95)], SASH(2, 1)), shop(0.5, 5.05, 0.12, 2.95, [3.67, 4.29]),
+    ...cells([b78[0], b78[2]], 1.18, [pair(5.85, 7.8), pair(8.95, 10.9)], SASH(2, 1)), ...cells([b78[1]], 1.18, [pair(5.75, 7.85), pair(8.85, 10.95)], SASH(2, 1)), shop(0.5, 5.05, 0.12, 2.95, [3.18, 3.64]),
   ], (t, F) => {
     shopFrame(t, F, [3.0, 4.95, 5.4], [[0.24, 0.42], [5.31, 0.4]], {pier: C.hard, fascia: C.white, cornice: C.hard}, {proj: 0.2});
     for (const s of [b78[0], b78[2]]) for (const y of [5.85, 8.95]) { slab(t, F.f, s, y + 0.06, 1.05, 0.55, 0.05, C.white, -0.1); slab(t, F.f, s, y - 0.12, 1.36, 0.12, 0.14, C.hard, 0); slab(t, F.f, s, y + 0.95, 1.2, 0.05, 0.05, C.white, 0.05); }
@@ -193,7 +193,7 @@ export function buildHaarlemmerstraat5882(_w: number, _d: number, b: BuildingToo
   // ---- 60: yellow brick, green tiles, the hoist dormer ------------------------------------------------------------------------------------------------------------
   const H60 = q.house(rings[1], 57.26, 63.33), b60 = [58.5, 60.25, 62.0].map(H60.e), rows60 = [pair(4.55, 6.45), pair(7.55, 9.45), pair(10.55, 12.55)];
   const w60 = cells(b60, 1.08, rows60, SASHD(1, 2, {bar: 0.07}));
-  const f60 = front('w203', H60.L, [[4.3, C.yellow], [99, C.yellow]], [...w60, shop(0.5, 4.2, 0.12, 3.2, [3.23, 3.49]), at(4.95, 0.9, [0.1, 3.2], DOOR(2.35))], (t, F) => {
+  const f60 = front('w203', H60.L, [[4.3, C.yellow], [99, C.yellow]], [...w60, shop(0.5, 4.2, 0.12, 3.2, [3.28, 3.52]), at(4.95, 0.9, [0.1, 3.2], DOOR(2.35))], (t, F) => {
     shopFrame(t, F, [3.25, 3.4, 3.5], [[0.24, 0.42], [4.35, 0.2], [F.len - 0.32, 0.56]], {pier: C.hard, fascia: C.iron, cornice: C.hard}, {proj: 0.16});
     longBand(t, F, 0, F.len, 4.22, 4.4, 0.16, C.hard);
     for (const s of b60) {

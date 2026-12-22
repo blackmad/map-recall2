@@ -12678,17 +12678,17 @@
   }
  },
  "nieuwe-hoogstraat-1-13": {
-  "sourceHash": "d3ce3614104d8151",
+  "sourceHash": "03bde9771b035bdb",
   "buildVersion": 2,
-  "bytes": 75976,
-  "triangles": 3798,
-  "lod1SourceHash": "231585338bab0cdc",
+  "bytes": 76012,
+  "triangles": 3800,
+  "lod1SourceHash": "27cd2115b7c48d83",
   "lod2": {
-   "sourceHash": "d3ce3614104d8151",
+   "sourceHash": "03bde9771b035bdb",
    "buildVersion": 6,
-   "bytes": 14432,
-   "triangles": 420,
-   "lod1SourceHash": "231585338bab0cdc",
+   "bytes": 14328,
+   "triangles": 419,
+   "lod1SourceHash": "27cd2115b7c48d83",
    "cap": 420
   }
  },

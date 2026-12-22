@@ -81,7 +81,7 @@ export function buildHaarlemmerstraat4656(_w: number, _d: number, b: BuildingToo
 
   // ---- 50: the 1930s
   const H50 = q.house(rings[2], 14.98, 19.58), b50 = [1.02, 2.3, 3.6], r50 = [pair(4.3, 5.8), pair(7.25, 8.6)];
-  const f50 = front('w203', H50.L, [[3.3, C.iron], [99, C.b50]], [...cells(b50, 0.86, r50, SASH(1, 2)), at(0.68, 0.8, [0.1, 2.7], DOOR(2.2)), shop(1.42, 4.35, 0.12, 2.73, [2.81, 3.09])], (t, F) => {
+  const f50 = front('w203', H50.L, [[3.3, C.iron], [99, C.b50]], [...cells(b50, 0.86, r50, SASH(1, 2)), at(0.68, 0.8, [0.1, 2.7], DOOR(2.2)), shop(1.42, 4.35, 0.12, 2.73, [2.98, 3.24])], (t, F) => {
     shopFrame(t, F, [2.78, 3.12, 3.28], [[0.13, 0.2], [1.25, 0.24], [F.len - 0.12, 0.2]], {pier: C.white, fascia: C.iron, cornice: C.hard}, {proj: 0.35}); for (const s of b50) for (const [y0, y1] of r50) { slab(t, F.f, s, y0 - 0.1, 0.96, 0.1, 0.1, C.hard, 0); fan(t, F, s, y1, 0.86, C.b50, 0.2); }
     longBand(t, F, 0, F.len, 9.35, 9.6, 0.12, C.white); corniceRun(t, F.f, 0.02, F.len - 0.02, 9.6, 0.45, 0.45, C.white); drawHoistBeam(t, F, 2.4, 10.2, {c: C.hard, reach: 1.3, out: 0.1});
   });

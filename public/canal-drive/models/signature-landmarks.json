@@ -357272,22 +357272,22 @@
         "depthMetres": 31.748197555541992,
         "depthCoverage": 0.6857062107028509
       },
-      "triangles": 13387,
-      "bytes": 207076,
+      "triangles": 13405,
+      "bytes": 207292,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "d3ce3614104d8151",
+        "sourceHash": "03bde9771b035bdb",
         "buildVersion": 2,
-        "bytes": 75976,
-        "triangles": 3798,
-        "lod1SourceHash": "231585338bab0cdc"
+        "bytes": 76012,
+        "triangles": 3800,
+        "lod1SourceHash": "27cd2115b7c48d83"
       },
       "lod2": {
-        "sourceHash": "d3ce3614104d8151",
+        "sourceHash": "03bde9771b035bdb",
         "buildVersion": 6,
-        "bytes": 14432,
-        "triangles": 420,
-        "lod1SourceHash": "231585338bab0cdc",
+        "bytes": 14328,
+        "triangles": 419,
+        "lod1SourceHash": "27cd2115b7c48d83",
         "cap": 420
       }
     },

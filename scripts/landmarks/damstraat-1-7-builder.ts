@@ -55,7 +55,7 @@ export function buildDamstraat17(_w: number, _d: number, b: BuildingTools) {
 
   // ---- 5: the steel front
   const s5 = [1.32, 3.72, 6.1, 8.35], bay5 = [[0.35, 3.2], [3.5, 6.1], [6.4, 8.95]] as V[];
-  const f5 = front('n209', L5, [[8.05, C.iron], [99, C.stucco]], [...cells(s5, 1.2, [pair(8.95, 10.55), pair(11.6, 13.2)], SASHD(2, 2), 0.2), ...bay5.map(([a, c]) => at((a + c) / 2, c - a, [4.7, 7.55], SASHD(2, 1))), ...bay5.map(([a, c]) => shopBay(a, c, [0.12, 3.55], [3.7, 4.3]))], (t, F) => {
+  const f5 = front('n209', L5, [[8.05, C.iron], [99, C.stucco]], [...cells(s5, 1.2, [pair(8.95, 10.55), pair(11.6, 13.2)], SASHD(2, 2), 0.2), ...bay5.map(([a, c]) => at((a + c) / 2, c - a, [4.7, 7.55], SASHD(2, 1))), ...bay5.map(([a, c]) => shopBay(a, c, [0.12, 3.55], [3.86, 4.3]))], (t, F) => {
     for (const s of [0.18, 3.35, 6.25, 9.1]) { slab(t, F.f, s, 0.02, 0.24, 8.0, 0.14, C.iron, 0); for (const y of [4.42, 7.7]) slab(t, F.f, s, y, 0.34, 0.22, 0.2, C.iron, 0); } longBand(t, F, 0, 9.2, 3.62, 4.38, 0.08, C.iron); longBand(t, F, 0, 9.2, 4.44, 4.62, 0.18, C.iron); longBand(t, F, 0, 9.2, 7.62, 8.02, 0.1, C.hard);
     slab(t, F.f, F.len - 0.33, 0.02, 0.6, 8.05, 0.1, C.white, 0); slab(t, F.f, F.len - 0.33, 7.1, 0.4, 1.0, 0.24, C.white, 0); poly(t, F.f, F.len - 0.33, 8.75, [[-0.24, 0], [0.24, 0], [0.2, 0.22], [0, 0.42], [-0.2, 0.22]], 0.3, C.white, 0);
     longBand(t, F, 0, F.len, 8.08, 8.3, 0.12, C.white); for (let k = 0; k < 24; k++) slab(t, F.f, 0.2 + k * (F.len - 0.4) / 23, 8.3, 0.18, 0.16, 0.26, C.white, 0); corniceRun(t, F.f, 0.02, F.len - 0.02, 8.46, 0.26, 0.36, C.white);

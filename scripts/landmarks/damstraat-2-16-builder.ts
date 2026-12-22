@@ -80,7 +80,7 @@ export function buildDamstraat216(_w: number, _d: number, b: BuildingTools) {
 
   // ---- 16: blocks and keystones
   const H16 = q.house(rings[8], 0, 5.49), b16 = [0.92, 2.66, 4.5], r16 = [pair(4.82, 6.95), pair(8.45, 10.3), pair(11.75, 13.3)];
-  const f16 = front('n28', H16.L, [[4.72, C.iron], [99, C.b16]], [...cells(b16, 1.02, r16, SASH(2, 2)), shop(0.45, 2.55, 0.12, 3.25, [3.65, 4.27]), shop(2.8, 5.05, 0.12, 3.25, [3.65, 4.27])], (t, F) => {
+  const f16 = front('n28', H16.L, [[4.72, C.iron], [99, C.b16]], [...cells(b16, 1.02, r16, SASH(2, 2)), shop(0.45, 2.55, 0.12, 3.25, [3.95, 4.42]), shop(2.8, 5.05, 0.12, 3.25, [3.95, 4.42])], (t, F) => {
     shopFrame(t, F, [3.3, 4.62, 4.7], [[0.2, 0.34], [2.67, 0.16], [F.len - 0.2, 0.34]], {pier: C.iron, fascia: C.white, cornice: C.hard}, {proj: 0.2});
     for (const s of b16) for (const [i, [y0, y1]] of r16.entries()) {
       const rise = i === 2 ? 0.1 : 0.5; if (i < 2) { archBand(t, F, s, y1 + 0.1, 1.1, 0.42, C.hard, 0.06, 0.05); archBand(t, F, s, y1 + 0.2, 1.26, 0.5, C.b16, 0.24, 0.09); } else archBand(t, F, s, y1 + 0.12, 1.2, 0.16, C.b16, 0.26, 0.09);
@@ -150,7 +150,7 @@ export function buildDamstraat216(_w: number, _d: number, b: BuildingTools) {
 
   // ---- 4: grey-purple, oak shop front
   const H4 = q.house(rings[2], 28.23, 32.1), b4 = [0.98, 2.58], r4 = [pair(3.98, 6.1), pair(6.98, 8.8), pair(9.98, 11.8)];
-  const f4 = front('n28', H4.L, [[3.7, C.oak], [99, C.b4]], [...cells(b4, 1.02, r4, SASH(2, 2)), shop(0.25, 2.3, 0.12, 2.95, [3.03, 3.42]), at(2.86, 0.8, [0.1, 2.95], DOOR(2.25))], (t, F) => {
+  const f4 = front('n28', H4.L, [[3.7, C.oak], [99, C.b4]], [...cells(b4, 1.02, r4, SASH(2, 2)), shop(0.25, 2.3, 0.12, 2.95, [3.2, 3.52]), at(2.86, 0.8, [0.1, 2.95], DOOR(2.25))], (t, F) => {
     shopFrame(t, F, [3.0, 3.45, 3.68], [[0.12, 0.2], [2.38, 0.12], [F.len - 0.26, 0.42]], {pier: C.oak, fascia: C.oak, cornice: C.iron}, {proj: 0.35}); heads(t, F, b4, 1.02, r4, C.b4, C.b4);
     longBand(t, F, 0, F.len, 12.55, 12.85, 0.14, C.white); longBand(t, F, 0, F.len, 12.85, 13.4, 0.06, C.white); for (let k = 0; k < 14; k++) slab(t, F.f, 0.2 + k * 0.267, 13.05, 0.12, 0.35, 0.18, C.white, 0); corniceRun(t, F.f, 0.02, F.len - 0.02, 13.45, 0.75, 0.6, C.white);
     dormer(t, F, 1.92, 14.2, 1.45, 1.25, TRIM, {out: 0.0}); for (const sg of [-1, 1]) slab(t, F.f, 1.92 + sg * 0.66, 14.2, 0.2, 1.25, 0.2, C.white, -0.05); drawHoistBeam(t, F, 1.92, 15.5, {c: C.hard, reach: 1.8, out: 0.1});
@@ -158,7 +158,7 @@ export function buildDamstraat216(_w: number, _d: number, b: BuildingTools) {
 
   // ---- 2, rear part: the bell gable
   const H2r = q.house(rings[1], 32.1, 36.69), b2r = [0.95, 2.28, 3.66], r2r = [pair(3.95, 5.85), pair(6.4, 8.2), pair(8.75, 10.45)], a2r = 2.28;
-  const f2r = front('n28', H2r.L, [[3.6, C.hard], [99, C.b12]], [...cells(b2r, 0.96, r2r, SASH(2, 2)), at(0.68, 0.85, [0.1, 2.6], DOOR(2.1)), shop(1.3, 4.3, 0.12, 2.95, [3.03, 3.35])], (t, F) => {
+  const f2r = front('n28', H2r.L, [[3.6, C.hard], [99, C.b12]], [...cells(b2r, 0.96, r2r, SASH(2, 2)), at(0.68, 0.85, [0.1, 2.6], DOOR(2.1)), shop(1.3, 4.3, 0.12, 2.95, [3.24, 3.5])], (t, F) => {
     shopFrame(t, F, [3.0, 3.38, 3.58], [[0.14, 0.22], [1.2, 0.12], [F.len - 0.14, 0.22]], {pier: C.hard, fascia: C.hard, cornice: C.white}, {proj: 0.32}); heads(t, F, b2r, 0.96, r2r, C.b12);
     bellGable(t, F.f, gable(F.len, a2r, 0.66, 11.75, 13.45, 13.75, 0.12, 0.76, 14.4), {brick: C.b12, stone: C.b4, frame: C.frame, band: 0.13}); slab(t, F.f, a2r, 11.0, 1.12, 1.52, 0.09, C.white, 0); for (const sg of [-1, 1]) slab(t, F.f, a2r + sg * 0.235, 11.1, 0.44, 1.32, 0.05, C.iron, 0.09); drawHoistBeam(t, F, a2r, 13.35, {c: C.hard, reach: 1.5, out: 0.1});
   });
@@ -169,7 +169,7 @@ export function buildDamstraat216(_w: number, _d: number, b: BuildingTools) {
     longBand(t, F, 0, F.len, 3.35, 3.5, 0.22, C.white); longBand(t, F, 0, F.len, 3.9, 4.0, 0.14, C.white); longBand(t, F, 0, F.len, 13.1, 13.35, 0.16, C.white); longBand(t, F, 0, F.len, 13.35, 13.95, 0.07, C.white); corniceRun(t, F.f, 0.0, F.len, 13.95, 1.0, 0.7, C.white);
     for (const [s, w] of proud) { slab(t, F.f, s, 13.1, w, 1.0, 0.24, C.white, 0); corniceRun(t, F.f, s - w / 2, s + w / 2, 14.02, 0.95, 0.86, C.white); } longBand(t, F, 0, F.len, 0.02, 1.0, 0.09, C.hard);
   };
-  const f2 = front('n28', H2.L, [[3.95, C.stucco], [99, C.stucco]], [...cells(b2, 0.95, rows2, SASH(2, 2)), ...cells([m2], 1.15, rows2, SASH(2, 2)), shop(0.7, 3.25, 0.12, 3.22, [3.52, 3.88], 0.03), shop(4.1, 5.45, 0.12, 3.22, [3.52, 3.88], 0.03), shop(6.2, 8.75, 0.12, 3.22, [3.52, 3.88], 0.03)], (t, F) => {
+  const f2 = front('n28', H2.L, [[3.95, C.stucco], [99, C.stucco]], [...cells(b2, 0.95, rows2, SASH(2, 2)), ...cells([m2], 1.15, rows2, SASH(2, 2)), shop(0.7, 3.25, 0.12, 3.22, [3.28, 3.64], 0.03), shop(4.1, 5.45, 0.12, 3.22, [3.28, 3.64], 0.03), shop(6.2, 8.75, 0.12, 3.22, [3.28, 3.64], 0.03)], (t, F) => {
     top2(t, F, [[0.4, 0.75], [m2, 2.9], [F.len - 0.4, 0.75]]); for (const s of [0.38, F.len - 0.38]) pilaster(t, F, s, 0.42, 4.0, 13.1); for (const s of b2) for (const [y0, y1] of rows2) hood(t, F, s, 0.95, y0, y1); for (const [y0, y1] of rows2) hood(t, F, m2, 1.15, y0, y1);
     for (const s of [0.35, 3.68, 5.82, F.len - 0.33]) { slab(t, F.f, s, 1.0, 0.5, 2.35, 0.1, C.white, 0); slab(t, F.f, s, 0.02, 0.6, 1.05, 0.16, C.hard, 0); }
     balcony(t, F, m2, 2.6, 7.05); balcony(t, F, m2, 2.6, 3.72);
@@ -177,7 +177,7 @@ export function buildDamstraat216(_w: number, _d: number, b: BuildingTools) {
   });
   // its rounded corner as one face, and the front on the Nes
   const LF = line(c1, c2), LS = line(c2, c3), ff = front('n335', LF, [[99, C.stucco]], [...cells([LF.L / 2], 0.95, rows2, SASH(2, 2)), at(LF.L / 2, 1.05, [0.1, 2.9], DOOR(2.25))], (t, F) => { top2(t, F, []); for (const [y0] of rows2) slab(t, F.f, F.len / 2, y0 - 0.14, F.len, 0.12, 0.16, C.white, 0); for (const [, y1] of rows2) longBand(t, F, 0.1, F.len - 0.1, y1 + 0.15, y1 + 0.27, 0.14, C.white); });
-  const bS = [1.45, 3.9, 5.5], fs = front('n295', LS, [[99, C.stucco]], [...cells(bS, 0.95, rows2, SASH(2, 2)), shop(0.6, 2.4, 0.12, 3.22, [3.52, 3.88], 0.03), shop(3.2, 5.2, 0.12, 3.22, [3.52, 3.88], 0.03), at(5.95, 0.78, [0.1, 2.9], DOOR(2.25))], (t, F) => {
+  const bS = [1.45, 3.9, 5.5], fs = front('n295', LS, [[99, C.stucco]], [...cells(bS, 0.95, rows2, SASH(2, 2)), shop(0.6, 2.4, 0.12, 3.22, [3.28, 3.64], 0.03), shop(3.2, 5.2, 0.12, 3.22, [3.28, 3.64], 0.03), at(5.95, 0.78, [0.1, 2.9], DOOR(2.25))], (t, F) => {
     top2(t, F, [[0.3, 0.55], [2.7, 0.8], [F.len - 0.3, 0.55]]); for (const s of [0.24, 2.7, F.len - 0.24]) pilaster(t, F, s, 0.38, 4.0, 13.1); for (const s of bS) for (const [y0, y1] of rows2) hood(t, F, s, 0.95, y0, y1); for (const s of [0.3, 2.8]) { slab(t, F.f, s, 1.0, 0.45, 2.35, 0.1, C.white, 0); slab(t, F.f, s, 0.02, 0.55, 1.05, 0.16, C.hard, 0); }
   });
 
