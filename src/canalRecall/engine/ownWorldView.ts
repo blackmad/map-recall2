@@ -1863,11 +1863,12 @@ export class OwnWorldView implements WorldViewOracles {
   fpsEaseSpeed(speed: number, cap: number, dtS: number): number { return easeSpeedToCap(speed, cap, dtS); }
   /** The current rider camera (chase, close, fps). */
   camViewNow(): CamView { return this.camView; }
-  setCamView(view: CamView): void {
+  /** `remember` false: for this ride only, the rider's own choice stays stored. */
+  setCamView(view: CamView, remember = true): void {
     this.camView = view;
     this.fpsFov = null;
     this.fpsLook = { yawDeg: 0, downDeg: 0 }; this.fpsLookHeld = false;
-    try { globalThis.localStorage?.setItem('canalRecallCam', view); } catch { /* storage may be blocked */ }
+    if (remember) try { globalThis.localStorage?.setItem('canalRecallCam', view); } catch { /* storage may be blocked */ }
     this.host.triggerRepaint();
   }
   private readonly fpsKey = (() => {
@@ -1891,6 +1892,16 @@ export class OwnWorldView implements WorldViewOracles {
   private bikeHudMotion: BikeHudMotion = BIKE_HUD_REST;
   /** The frame the bars draw this frame (null: not drawn). */
   bikeHudFrame: import('./bikeHudLayer').BikeHudFrame | null = null;
+  /** Whether a person standing at `lngLat` would be in a wall, or within `reachM` of one (the buildings loaded here). */
+  insideBuilding(lngLat: [number, number], reachM = 0): boolean {
+    const city = this._completeCity as { sampleFeatures?(limit: number): any[] } | null;
+    if (!city?.sampleFeatures) return false;
+    return !!eyeInsideBuilding({ lngLat, altitude: 1 }, clearanceResidents(city as { sampleFeatures(limit: number): any[] }), reachM);
+  }
+  private bikeCargo: number | null = null;
+  /** The delivery shift (game/deliveryRuntime.ts): bags in the bike's crate, null for no crate; its stall and customer. */
+  setDeliveryCargo(bags: number | null): void { this.bikeCargo = bags; this.host.triggerRepaint(); }
+  setDeliveryScene(scene: import('./deliveryLayer').DeliveryScene | null): void { this.extras?.setDeliveryScene(scene); }
   _bikeHud: BikeHudLayer | null = null;
   private stepBikeHud(dtS: number, speedPxS: number, bobM: number, fovDeg: number, vp: { width: number; height: number }): void {
     const player = W().canalRecallGame?.player;
@@ -1905,6 +1916,7 @@ export class OwnWorldView implements WorldViewOracles {
     this.bikeHudFrame = {
       kind, fovDeg, width: canvas?.width || vp.width, height: canvas?.height || vp.height,
       bodyBearingDeg: this.fpsYaw ?? 0, lookYawDeg: this.fpsLook.yawDeg, lookDownDeg: FPS_LOOK_DOWN_DEG + this.fpsLook.downDeg,
+      cargo: this.bikeCargo,
       steer: this.bikeHudMotion.steer, lean: this.bikeHudMotion.lean, bobM: this.bikeHudMotion.bobM,
     };
   }

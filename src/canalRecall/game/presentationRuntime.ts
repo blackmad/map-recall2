@@ -946,7 +946,8 @@ export class GamePresentationRuntime {
   // deliveryRuntime.ts (installDelivery)
   _delivery?: DeliveryRound | null;
   declare _deliveryTick: () => void;
-  declare _deliveryDistanceText: () => string | null;
+  declare _deliveryNeedle: () => boolean;
+  declare _deliveryArea: () => { lat: number; lng: number; radiusM: number } | null;
   declare _deliveryHidesDoor: () => boolean;
   declare _renderDeliveryCornerSigns: () => void;
   declare _renderDeliveryFinish: () => void;
@@ -961,8 +962,7 @@ export class GamePresentationRuntime {
   }
 
   _renderFrame(): void {
-    // A delivery round's ticket is an arrival card shown before any ride.
-    if (this.state !== GameState.FINISHED && this._arrivalKey && this._delivery?.phase !== 'ticket') this._clearArrivalCard();
+    if (this.state !== GameState.FINISHED && this._arrivalKey) this._clearArrivalCard();
     if (this._delivery) this._deliveryTick();
     this._syncViewportSize();
     const ctx = this.ctx;
@@ -1218,7 +1218,9 @@ export class GamePresentationRuntime {
     const teaching = this._teachingGate();
     const showMiniMap = canShowMiniMap(this.showMiniMap, teaching);
     if (byWaterCraft || player.ferryHandover) this._renderFerryNotice(player, showMiniMap);
-    this._renderWaterDockBeacons(player, showMiniMap);
+    // A delivery shift has one panel, the bag's ticket (overlay/DeliveryTicket.tsx); the readouts of an ordinary ride go.
+    const shift = !!this._delivery;
+    if (!shift) this._renderWaterDockBeacons(player, showMiniMap);
     // Hide a new route name from the first candidate frame, not only after the
     // delayed question opens. Otherwise the HUD reveals the answer during the
     // turn-confirmation window. Transit keeps a sticky line plaque after the
@@ -1294,8 +1296,8 @@ export class GamePresentationRuntime {
       : null;
     const destinationLabel = this._destinationLabel();
     const distanceToFinish = this._hudDistanceToFinishPx();
-    // In a delivery round the readout is the bag's warmth, not the distance: no beacon across the city.
-    const deliveryText = this._delivery ? this._deliveryDistanceText() : null;
+    // On a delivery the door's name, distance and needle show only once that help step is used.
+    const showDestination = !free && (!shift || this._deliveryNeedle());
     const merged = this._hudRects().destinationInRecall;
     this.hud.drawPlaque(ctx, {
       routeName: visibleRouteName,
@@ -1306,27 +1308,26 @@ export class GamePresentationRuntime {
       points: this.quizPoints,
       streak: this.quizStreak,
       gamey: this.gameyFeatures,
-      trip: this.hud.tripText(player.speed, this._playerDistancePx()),
-      feedback: free ? '' : feedback,
+      trip: shift ? '' : this.hud.tripText(player.speed, this._playerDistancePx()),
+      feedback: free || shift ? '' : feedback,
       restrictionNote,
-      tally: free ? this._freeRideTally() : null,
+      tally: free ? this._freeRideTally() : shift ? '' : null,
       // The sign goes up once, for the street just named; the plaque shows it by its shown spelling.
       signRevealMs: this._signReveal && !routeAnswerHidden && (this._signReveal.name === roadName || this._signReveal.name === visibleRouteName)
         ? performance.now() - this._signReveal.at : null,
-      destination: merged && !free ? {
+      destination: merged && showDestination ? {
         // "to your destination" says nothing; only a real name earns room.
         name: destinationLabel && destinationLabel !== 'your destination' ? destinationLabel : '',
         distancePx: distanceToFinish,
-        distanceText: deliveryText,
         arrowAngle: finishAngle,
       } : null,
     });
-    if (!merged && !free) {
+    if (!merged && showDestination) {
       this.hud.drawDestination(ctx, destinationLabel, distanceToFinish,
-        deliveryText ? null : this._routeLearningPlan?.expectedNovelty ?? null, finishAngle, deliveryText);
+        shift ? null : this._routeLearningPlan?.expectedNovelty ?? null, finishAngle);
     }
 
-    this.hud.drawCompass(ctx, this.camera);
+    if (!shift) this.hud.drawCompass(ctx, this.camera);
     if (showMiniMap) this._renderMinimap();
     this.vectorMap.setQuizQuietMap(!canShowPoiLabels(true, teaching));
     if (free) {
@@ -1334,11 +1335,11 @@ export class GamePresentationRuntime {
       this._placeFreeRideBar();
     }
     this._renderLandmarkNotice();
-    this._renderNeighborhoodNotice();
+    if (!shift) this._renderNeighborhoodNotice();
     this._renderZoomBadge();
     this._renderRecenterButton();
     if (this._debugMode) this._renderDebug();
-    this._renderControlsHint();
+    if (!shift) this._renderControlsHint();
     this._renderIntroOverlay();
 
     if (this.state === GameState.RACING && !this._overlayOpen() && !this._intro) {
@@ -1434,6 +1435,7 @@ export class GamePresentationRuntime {
       neighborhoodVisible: !!this.currentNeighborhood,
       minimapVisible,
       minimapShape: this._radarAvailable() ? 'radar' : 'city',
+      minimapLow: !!this._delivery,
       zoomVisible: this._zoomBadgeTimer > 0,
       controlsVisible: !this.input.isMobile && this.raceTime < CONTROLS_HINT_DURATION,
     });
@@ -1529,7 +1531,12 @@ export class GamePresentationRuntime {
     const range = RADAR_RADIUS_M[layout.mode === 'compact' ? 'compact' : 'desktop'];
     const maxSpeed = (player as unknown as { maxSpeed?: number }).maxSpeed;
     const speedRatio = maxSpeed ? Math.abs(player.speed) / maxSpeed : 0;
-    const target = radarRadiusForSpeed(speedRatio, range);
+    const at = local(player.x, player.y);
+    // A delivery's lit area (deliveryRuntime.ts): the radar opens up until all of it is on the map.
+    const lit = this._delivery ? this._deliveryArea() : null;
+    const area = lit ? { at: radarLocal(lit.lng, lit.lat), radiusM: lit.radiusM } : null;
+    const target = Math.max(radarRadiusForSpeed(speedRatio, range),
+      area ? Math.hypot(area.at[0] - at[0], area.at[1] - at[1]) + area.radiusM * 1.1 : 0);
     // Eased, so the radar breathes with speed instead of pumping with the throttle.
     const now = performance.now();
     const dt = Math.min(0.1, Math.max(0, (now - (this._radarAt ?? now)) / 1000));
@@ -1544,7 +1551,6 @@ export class GamePresentationRuntime {
       cached = this._radarRoute = { source, offsetX: loader._lastOffsetX, offsetY: loader._lastOffsetY, local: flat };
       this._radarRouteIndex = 0;
     }
-    const at = local(player.x, player.y);
     const route = this.routeOptions?.line !== false && source && cached ? cached.local : null;
     if (route) this._radarRouteIndex = nearestRouteIndex(route, at, this._radarRouteIndex ?? 0);
     const finish = this.track.finishPoint;
@@ -1553,9 +1559,10 @@ export class GamePresentationRuntime {
       rotation: this.camera.rotation || 0,
       angle: player.angle,
       radiusM: this._radarRadiusM,
-      destination: finish && !this.freeRide ? local(finish.x, finish.y) : null,
+      destination: finish && !this.freeRide && (!this._delivery || this._deliveryNeedle()) ? local(finish.x, finish.y) : null,
       route,
       routeIndex: this._radarRouteIndex ?? 0,
+      area,
       places: this.freeRide ? this._freeRideRadarPlaces().map(p => local(p.x, p.y)) : null,
     }, range[0]);
   }

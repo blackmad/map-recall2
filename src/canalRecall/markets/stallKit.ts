@@ -121,7 +121,7 @@ export const linearOf = (hex: string): [number, number, number] => hexToRgb(hex)
 export const isSlot = (r: number, g: number, b: number): boolean => r > 0.98 && g < 0.02 && b > 0.98;
 
 /** Minimal triangle-soup builder (flat shading: the material computes normals from the faces). */
-class Soup {
+export class Soup {
   readonly p: number[] = []; readonly c: number[] = [];
   tri(a: V, b: V, d: V, hex: string): void { const col = linearOf(hex); for (const v of [a, b, d]) { this.p.push(...v); this.c.push(...col); } }
   quad(a: V, b: V, d: V, e: V, hex: string): void { this.tri(a, b, d, hex); this.tri(a, d, e, hex); }

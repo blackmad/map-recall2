@@ -11,15 +11,24 @@ import {
 import type { RoutePoi } from '../game/routeSelection';
 import type { ArrivalCardModel } from '../game/arrivalCard.ts';
 
-/** The delivery round's help strip while an order is ridden (game/deliveryRuntime.ts). */
+/** The delivery shift's one panel, the bag's ticket (game/deliveryRuntime.ts). */
 export interface DeliveryHud {
-  title: string;
-  /** The order being ridden, kept on screen for the whole ride (David, 2026-12-18: "I've already forgotten"). */
-  address?: { label: string; line: string };
-  /** Warmer or colder than 30 m ago, by the straight line to the door: a hint, never an arrow. */
-  trend?: { state: 'warmer' | 'colder' | 'steady'; label: string };
-  next: { id: 'buurt' | 'ask' | 'show'; label: string; cost: string } | null;
-  said: string;
+  /** "Bag 2 of 4"; at the door, how the bag arrived. */
+  kicker: string;
+  /** The street to find, for the blue sign. */
+  address: string;
+  /** "corner Singel": which end of the street. */
+  corner: string;
+  /** The stallholder's directions, at most about 90 characters. */
+  directions: string;
+  /** What the last help step said, or ''. It takes the directions' place, so nothing stacks. */
+  answer: string;
+  /** The help button's label (key H); null at the door. */
+  help: string | null;
+  /** The last help step: a needle to the door may be drawn. */
+  needle: boolean;
+  /** A few seconds at the door: the customer's words, and whether the street's sign was earned. */
+  door: { line: string; sign: boolean } | null;
   compact: boolean;
 }
 
@@ -65,7 +74,7 @@ export interface OverlayState {
   arrival: ArrivalCardModel | null;
   /** Phone layout for the arrival card (44 px targets, no keycaps). */
   arrivalCompact: boolean;
-  /** The delivery round's help strip, while an order is ridden; null otherwise. */
+  /** The delivery shift's ticket while it is ridden; null otherwise. */
   delivery: DeliveryHud | null;
 }
 

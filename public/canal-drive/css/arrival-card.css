@@ -223,102 +223,65 @@
   color: var(--day-ink, #1f1c17);
 }
 
-/* The delivery round (game/deliveryRuntime.ts): the ticket's orders are a list of addresses, the nearest in copper. */
-.arrival-scrim:has(.arrival-card.delivery) { background: rgba(28, 24, 18, .34); }
-.arrival-card.delivery .arrival-actions { flex-direction: column; align-items: stretch; }
-.arrival-card.delivery .arrival-action {
-  justify-content: flex-start;
-  white-space: normal;
-  text-align: left;
-  min-height: 44px;
-  padding: 8px 14px;
-  font: 650 15px/1.25 system-ui, sans-serif;
-  letter-spacing: 0;
-  text-transform: none;
-}
-.arrival-card.delivery .arrival-action.primary.enamel-start { font: 700 16px/1.25 system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
-.arrival-card.delivery .arrival-action[data-arrival-action="delivery:end"] {
-  align-self: flex-end; justify-content: center; min-height: 36px; padding: 0 12px; font-size: 13px; order: 9;
-}
-.compact .arrival-card.delivery .arrival-action { flex: 0 0 auto; }
-
-/* The help strip while an order is ridden: under the destination readout on a desktop, under the plaque on a phone. */
-.delivery-help {
+/* The delivery shift's ticket (overlay/DeliveryTicket.tsx): the one panel of a round, top right; on a phone under the plaque. */
+.delivery-ticket {
   position: fixed;
-  top: 84px;
+  top: 18px;
   right: 18px;
   z-index: 30;
-  width: min(320px, calc(100vw - 36px));
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 6px;
+  width: min(300px, calc(100vw - 24px));
   pointer-events: none;
-  font: 14px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--day-ink, #1f1c17);
+  font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
 }
-.delivery-help.compact { top: auto; bottom: 168px; left: 12px; right: 12px; width: auto; align-items: flex-start; }
-.delivery-help-button {
-  pointer-events: auto;
-  display: inline-flex; align-items: center; gap: 8px;
-  min-height: 40px;
-  padding: 0 12px;
-  border-radius: 10px;
-  border: 1px solid var(--day-line, rgba(31,28,23,.14));
-  background: var(--day-paper-raised, #fbf8f2);
-  box-shadow: 0 4px 14px rgba(31, 28, 23, .18);
-  color: inherit;
-  cursor: pointer;
-  font: 700 14px/1 system-ui, sans-serif;
+/* The canvas draws the needle's card in that corner; the ticket makes room. */
+.delivery-ticket.needle { top: 84px; }
+.delivery-ticket.compact, .delivery-ticket.compact.needle { top: 84px; left: 12px; right: 12px; width: auto; font-size: 14px; }
+/* A phone on its side: beside the plaque, out of the road, with the map under it. */
+@media (orientation: landscape) {
+  .delivery-ticket.compact, .delivery-ticket.compact.needle { top: 12px; left: auto; width: 270px; font-size: 13px; }
+  .delivery-ticket.compact.needle { top: 84px; }
 }
-.delivery-help.compact .delivery-help-button { min-height: 44px; }
-.delivery-help-button kbd {
-  font: 700 11px/1 "JetBrains Mono", Menlo, monospace;
-  padding: 4px 6px; border-radius: 5px;
-  background: rgba(31, 28, 23, .08); color: var(--day-ink-muted, #5f584d);
-}
-.delivery-help-cost { font-weight: 500; color: var(--day-ink-muted, #5f584d); }
-.delivery-help-said {
-  margin: 0;
-  padding: 8px 12px;
+.delivery-ticket-paper {
+  padding: 12px 14px;
   border-radius: 10px;
   background: var(--day-paper-raised, #fbf8f2);
   box-shadow: 0 4px 14px rgba(31, 28, 23, .18);
+  animation: delivery-ticket-drop .5s cubic-bezier(.2, 1.2, .4, 1);
 }
-/* The order's address, on screen for the whole ride: a paper ticket with the street on blue enamel. */
-.delivery-help-address {
-  margin: 0;
-  display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
-  padding: 8px 10px;
-  border-radius: 10px;
-  background: var(--day-paper-raised, #fbf8f2);
-  box-shadow: 0 4px 14px rgba(31, 28, 23, .18);
-}
-.delivery-help.compact .delivery-help-address { align-items: flex-start; }
-.delivery-help-address-label { font: 700 11px/1 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--day-ink-muted, #5f584d); }
-.delivery-help-address-line.enamel-plaque {
+@keyframes delivery-ticket-drop { from { transform: translateY(-140%) rotate(-4deg); } }
+@media (prefers-reduced-motion: reduce) { .delivery-ticket-paper { animation: none; } }
+.delivery-ticket p { margin: 0; }
+.delivery-ticket-kicker { font-size: 12px; font-weight: 600; color: var(--day-ink-muted, #5f584d); }
+.delivery-ticket-address { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 6px 0 8px !important; }
+.delivery-ticket-sign.enamel-plaque {
   padding: 6px 12px 5px;
-  font: 700 16px/1.15 var(--font-plaque);
+  font: 700 18px/1.15 var(--font-plaque);
   letter-spacing: .04em;
   text-transform: uppercase;
   color: #fff;
-  overflow-wrap: anywhere;
+  /* The longest street words (Weteringdwarsstraat) keep to one line. */
+  overflow-wrap: break-word;
 }
-/* Warmer or colder: a coloured pill, never an arrow. */
-.delivery-help-trend {
-  margin: 0;
+.delivery-ticket-sign.long { font-size: 15px; letter-spacing: .02em; }
+.delivery-ticket-corner { font-size: 13px; color: var(--day-ink-muted, #5f584d); }
+.delivery-ticket.door .delivery-ticket-corner { font-weight: 700; color: var(--day-ink, #1f1c17); }
+.delivery-ticket-help {
+  pointer-events: auto;
   display: inline-flex; align-items: center; gap: 8px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--day-paper-raised, #fbf8f2);
-  box-shadow: 0 4px 14px rgba(31, 28, 23, .18);
-  font: 700 14px/1 system-ui, sans-serif;
-  transition: background-color .4s, color .4s;
+  min-height: 36px;
+  margin: 4px 0 -6px -6px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: var(--day-ink-muted, #5f584d);
+  cursor: pointer;
+  font: 600 13px/1 system-ui, sans-serif;
 }
-.delivery-help-trend-dot { width: 12px; height: 12px; border-radius: 50%; background: #9a9184; transition: background-color .4s; }
-.delivery-help-trend.warmer { background: #f7dcc4; color: #7a3410; }
-.delivery-help-trend.warmer .delivery-help-trend-dot { background: #d9581c; }
-.delivery-help-trend.colder { background: #d6e3f2; color: #1d3f7a; }
-.delivery-help-trend.colder .delivery-help-trend-dot { background: #3d7cc9; }
-/* The ticket's one paragraph says there is no clock: never clamp it. */
-.compact .arrival-card.delivery .arrival-story p { -webkit-line-clamp: unset; line-clamp: unset; display: block; overflow: visible; }
+.delivery-ticket.compact .delivery-ticket-help { min-height: 44px; }
+.delivery-ticket-help:hover { color: var(--day-ink, #1f1c17); }
+.delivery-ticket-help kbd {
+  font: 700 11px/1 "JetBrains Mono", Menlo, monospace;
+  padding: 4px 6px; border-radius: 5px;
+  background: rgba(31, 28, 23, .08);
+}

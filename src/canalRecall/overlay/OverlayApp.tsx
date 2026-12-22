@@ -33,7 +33,7 @@ import { useT, type Translate } from '../../i18n/useT.ts';
 import { LanguageSwitch } from '../../components/LanguageSwitch.tsx';
 import { KnowledgeAtlas, useKnowledgeAtlasFilter } from './KnowledgeAtlas.tsx';
 import { ArrivalCard } from './ArrivalCard.tsx';
-import { DeliveryHelp } from './DeliveryHelp.tsx';
+import { DeliveryTicket } from './DeliveryTicket.tsx';
 import { SignWall } from './SignWall.tsx';
 import type { ArrivalActionId } from '../game/arrivalCard.ts';
 
@@ -56,8 +56,8 @@ export interface OverlayCallbacks {
   onNewRoute: () => void;
   /** An arrival-card action (the same ids as the game's ENTER / M / C / E). */
   onArrivalAction: (id: ArrivalActionId) => void;
-  /** A delivery round's help step (game/deliveryRuntime.ts). */
-  onDeliveryHelp?: (step: 'buurt' | 'ask' | 'show') => void;
+  /** The delivery shift's next help step (game/deliveryRuntime.ts). */
+  onDeliveryHelp?: () => void;
 }
 
 /** An on/off setting drawn as the same paper tile as a choice. A real
@@ -1070,7 +1070,7 @@ export function OverlayApp({
         <div className="enamel-setup-vista" aria-hidden="true" />
       </div>
       {state.delivery && !state.arrival && !state.knowledgeOpen && !state.settingsOpen ? (
-        <DeliveryHelp hud={state.delivery} onHelp={step => callbacks.onDeliveryHelp?.(step)} />
+        <DeliveryTicket hud={state.delivery} onHelp={() => callbacks.onDeliveryHelp?.()} />
       ) : null}
       {state.arrival && !state.knowledgeOpen && !state.settingsOpen ? (
         <ArrivalCard model={state.arrival} compact={state.arrivalCompact} onAction={id => callbacks.onArrivalAction(id)} />

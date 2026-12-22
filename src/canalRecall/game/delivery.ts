@@ -1,15 +1,14 @@
 /**
- * The delivery round (design rethink 2026-12-17, "Delivery round in detail";
- * David: "no clock"). A round is one shift for an oliebollen stand: four
- * orders on a paper ticket, each an address the rider has to find from street
- * signs and memory. There is no arrow beyond the Apprentice level and no
- * clock: the bag cools with detour, not with time.
+ * The delivery shift (gameplay pass 3, 2026-12-22; David on the first version's
+ * dispatch card: "doesn't feel like a game at all"). One bag at a time: an
+ * address, a line of directions a local would give, and the corner signs. No
+ * card to pick from, no needle until asked for, no clock.
  *
- * This module is the round's rules, with no canvas, DOM or game in it:
+ * This module is the shift's rules, with no canvas, DOM or game in it:
  * decoding the corner extract (scripts/delivery/build-delivery-corners.ts),
- * dealing a ticket, the address line, warmth, the grade an order files into
- * the review store, and "Ask the way" in words. deliveryRuntime.ts wires it
- * into the ride behind `?delivery=1`.
+ * dealing the next bag, the local's directions, the help steps, and the grade
+ * an order files into the review store. deliveryRuntime.ts wires it into the
+ * ride behind `?delivery=1`.
  */
 
 export const DELIVERY_CORNERS_VERSION = 1;
@@ -71,14 +70,6 @@ export function familiarity(name: string, knowledge: StreetKnowledge): Familiari
   return mastery >= KNOWN_MASTERY ? 'known' : 'half';
 }
 
-/**
- * How an order is written. A street the rider has met is given with its
- * corner ("Elandsgracht, corner Prinsengracht"); a street never met is given
- * with its buurt, and ridden at Apprentice (the needle shows), so a first
- * meeting teaches and never tests.
- */
-export type AddressForm = 'corner' | 'buurt';
-
 export interface Order {
   id: string;
   /** The street the order tests. */
@@ -89,23 +80,6 @@ export interface Order {
   lat: number;
   lng: number;
   familiarity: Familiarity;
-  form: AddressForm;
-}
-
-/** Apprentice shows the needle; Courier does not. */
-export type Assist = 'apprentice' | 'courier';
-
-export function assistFor(order: Pick<Order, 'familiarity'>): Assist {
-  return order.familiarity === 'new' ? 'apprentice' : 'courier';
-}
-
-export interface AddressSay {
-  corner: (street: string, cross: string) => string;
-  inBuurt: (street: string, buurt: string) => string;
-}
-
-export function addressLine(order: Pick<Order, 'street' | 'cross' | 'buurt' | 'form'>, say: AddressSay): string {
-  return order.form === 'buurt' && order.buurt ? say.inBuurt(order.street, order.buurt) : say.corner(order.street, order.cross);
 }
 
 export function metresBetween(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {
@@ -114,80 +88,73 @@ export function metresBetween(a: { lat: number; lng: number }, b: { lat: number;
   return Math.hypot(dx, dy);
 }
 
-export interface DealOptions {
-  count?: number;
-  /** Orders lie this far from the stand, in a straight line. */
-  minM?: number;
-  maxM?: number;
-  /** No two doors closer than this. */
-  spacingM?: number;
+/** Doors in one shift. */
+export const SHIFT_DOORS = 4;
+
+/** What each door of a shift asks for: something due, two half known, something new. */
+const WANT: readonly Familiarity[] = ['due', 'half', 'half', 'new'];
+/** How far each door lies from where the bag is handed over, straight line, metres: the first is close by. */
+const LEG_M: ReadonlyArray<readonly [number, number]> = [[220, 420], [250, 550], [300, 700], [300, 800]];
+
+/** At how many corners each street is signed: a long through street has many, an alley one or two. */
+export function streetWeights(corners: readonly Corner[]): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const { a, b } of corners) for (const name of [a, b]) out.set(name, (out.get(name) ?? 0) + 1);
+  return out;
+}
+/** A street signed at this many corners is one a local steers by. */
+export const BIG_STREET_CORNERS = 5;
+
+export interface DealInput {
+  corners: readonly Corner[];
+  weights: ReadonlyMap<string, number>;
+  /** Where the rider stands. */
+  at: { lat: number; lng: number };
+  /** Doors already dealt this shift. */
+  index: number;
+  knowledge: StreetKnowledge;
+  /** Streets this shift has used, as an address or its corner. */
+  used: ReadonlySet<string>;
+  rand: () => number;
 }
 
-/** The ticket's mix, in the order a ticket is filled. */
-const WANT: readonly Familiarity[] = ['due', 'half', 'half', 'new'];
-
 /**
- * Four orders around a stand: one street due for review, two half known, and
- * one new street whose cross street the rider already knows (so the corner is
- * findable). An empty kind is filled from the others, closest first in the
- * order of WANT. Streets are never repeated on a ticket. `rand` is [0, 1).
+ * The next bag, dealt from where the rider stands. The door's index picks the
+ * distance and the kind of street wanted; an empty kind falls back to the
+ * others. Among equals, a door is likelier where its cross street is known or
+ * big, so the corner can be found. Null when no corner is in reach.
  */
-export function dealTicket(
-  corners: readonly Corner[],
-  stand: { lat: number; lng: number },
-  knowledge: StreetKnowledge,
-  rand: () => number,
-  options: DealOptions = {},
-): Order[] {
-  const count = options.count ?? 4;
-  const minM = options.minM ?? 250;
-  const maxM = options.maxM ?? 1100;
-  const spacingM = options.spacingM ?? 150;
-  type Candidate = Order & { score: number };
-  const byKind = new Map<Familiarity, Candidate[]>();
-  for (const corner of corners) {
-    const d = metresBetween(corner, stand);
-    if (d < minM || d > maxM) continue;
-    for (const [street, cross] of [[corner.a, corner.b], [corner.b, corner.a]] as const) {
-      const fam = familiarity(street, knowledge);
-      const crossFam = familiarity(cross, knowledge);
-      // A new street is dealt at a corner the rider can find; a fresh profile, which knows no
-      // corner, still gets new streets (Apprentice shows the needle), after any findable one.
-      const unfindable = fam === 'new' && crossFam === 'new' ? 1 : 0;
-      const form: AddressForm = fam === 'new' ? 'buurt' : 'corner';
-      const list = byKind.get(fam) ?? [];
-      list.push({
-        id: `${street}|${cross}`, street, cross, buurt: corner.buurt, lat: corner.lat, lng: corner.lng,
-        familiarity: fam, form, score: rand() + unfindable,
-      });
-      byKind.set(fam, list);
+export function dealOrder({ corners, weights, at, index, knowledge, used, rand }: DealInput): Order | null {
+  const [minM, maxM] = LEG_M[Math.min(index, LEG_M.length - 1)];
+  // Nothing in this ring (the edge of the extract): widen it before giving up.
+  for (const reach of [maxM, maxM * 2]) {
+    const best = new Map<Familiarity, { score: number; order: Order }>();
+    for (const corner of corners) {
+      const d = metresBetween(corner, at);
+      if (d < minM || d > reach) continue;
+      for (const [street, cross] of [[corner.a, corner.b], [corner.b, corner.a]] as const) {
+        if (used.has(street) || used.has(cross)) continue;
+        const fam = familiarity(street, knowledge);
+        const findable = familiarity(cross, knowledge) !== 'new' || (weights.get(cross) ?? 0) >= BIG_STREET_CORNERS;
+        const score = rand() + (findable ? 0 : 1);
+        if (score >= (best.get(fam)?.score ?? Infinity)) continue;
+        best.set(fam, { score, order: {
+          id: `${street}|${cross}`, street, cross, buurt: corner.buurt, lat: corner.lat, lng: corner.lng, familiarity: fam,
+        } });
+      }
+    }
+    for (const kind of [WANT[index % WANT.length], 'half', 'known', 'due', 'new'] as const) {
+      const found = best.get(kind);
+      if (found) return found.order;
     }
   }
-  for (const list of byKind.values()) list.sort((x, y) => x.score - y.score);
-
-  const picked: Order[] = [];
-  const usedStreets = new Set<string>();
-  const fits = (c: Candidate) => !usedStreets.has(c.street) && !usedStreets.has(c.cross)
-    && picked.every(order => metresBetween(order, c) >= spacingM);
-  const take = (kind: Familiarity): boolean => {
-    const found = (byKind.get(kind) ?? []).find(fits);
-    if (!found) return false;
-    const { score: _score, ...order } = found;
-    picked.push(order);
-    usedStreets.add(order.street);
-    return true;
-  };
-  for (const kind of WANT.slice(0, count)) {
-    if (take(kind)) continue;
-    // Fill from the nearest kind that still has a fit: half, then known, then due, then new.
-    for (const fallback of ['half', 'known', 'due', 'new'] as const) if (take(fallback)) break;
-  }
-  return picked.slice(0, count);
+  return null;
 }
 
 export type Warmth = 'hot' | 'warm' | 'cold';
 
-/** The bag stays hot up to this many times the shortest way, warm up to WARM_RATIO, cold beyond. */
+/** How warm the bag arrives, by the detour ridden and the help used. The rider only sees it as the tip.
+ *  It stays hot up to this many times the shortest way, warm up to WARM_RATIO, cold beyond. */
 export const HOT_RATIO = 1.3;
 export const WARM_RATIO = 2;
 const STEPS: readonly Warmth[] = ['hot', 'warm', 'cold'];
@@ -195,10 +162,8 @@ const STEPS: readonly Warmth[] = ['hot', 'warm', 'cold'];
 export interface WarmthInput {
   riddenM: number;
   shortestM: number;
-  /** "Ask the way" was used: one warmth step. */
-  askedWay?: boolean;
-  /** "Show me" was used: the order arrives cold. */
-  shownRoute?: boolean;
+  /** The help steps used: asking again is free, the lit area is one warmth step, the needle delivers cold. */
+  help?: readonly HelpStep[];
 }
 
 /** Detour ratio: ridden over the shortest way from where the order was taken. */
@@ -208,39 +173,28 @@ export function detourRatio(riddenM: number, shortestM: number): number {
 }
 
 export function warmthOf(input: WarmthInput): Warmth {
-  if (input.shownRoute) return 'cold';
+  if (input.help?.includes('needle')) return 'cold';
   const ratio = detourRatio(input.riddenM, input.shortestM);
   let step = ratio <= HOT_RATIO ? 0 : ratio <= WARM_RATIO ? 1 : 2;
-  if (input.askedWay) step += 1;
+  if (input.help?.includes('area')) step += 1;
   return STEPS[Math.min(2, step)];
 }
 
-/** 0 (hot) .. 1 (cold): how far the bag has cooled, for the meter. */
-export function coolness(input: WarmthInput): number {
-  if (input.shownRoute) return 1;
-  const ratio = detourRatio(input.riddenM, input.shortestM);
-  const base = ratio <= HOT_RATIO ? (ratio - 1) / (HOT_RATIO - 1) / 3
-    : ratio <= WARM_RATIO ? 1 / 3 + (ratio - HOT_RATIO) / (WARM_RATIO - HOT_RATIO) / 3
-    : 2 / 3 + Math.min(1, (ratio - WARM_RATIO) / WARM_RATIO) / 3;
-  return Math.min(1, base + (input.askedWay ? 1 / 3 : 0));
-}
-
 /**
- * What an order files into the review store for its street: a hot arrival is
- * a clean recall, warm or asked is a hard recall, shown is exposure only. A
- * street met for the first time (Apprentice, needle on) is exposure too.
+ * What a door files into the review store for its street. Found without the
+ * needle it is recalled: clean when it came straight from memory, else a helped
+ * recall, and its sign goes on the wall. With the needle it was only shown.
  */
 export type OrderGrade = 'clean' | 'hard' | 'exposure';
 
-export function gradeFor(warmth: Warmth, help: { askedWay?: boolean; shownRoute?: boolean }, assist: Assist): OrderGrade {
-  if (help.shownRoute || assist === 'apprentice') return 'exposure';
-  if (warmth === 'hot' && !help.askedWay) return 'clean';
-  return warmth === 'cold' ? 'exposure' : 'hard';
+export function gradeFor(warmth: Warmth, help: readonly HelpStep[], fam: Familiarity): OrderGrade {
+  if (help.includes('needle')) return 'exposure';
+  return warmth === 'hot' && !help.length && fam !== 'new' ? 'clean' : 'hard';
 }
 
-/** The three help steps, in order. */
-export type HelpStep = 'buurt' | 'ask' | 'show';
-export const HELP_STEPS: readonly HelpStep[] = ['buurt', 'ask', 'show'];
+/** The three help steps, in order: the way from here in words, the area lit on the minimap, the needle. */
+export type HelpStep = 'ask' | 'area' | 'needle';
+export const HELP_STEPS: readonly HelpStep[] = ['ask', 'area', 'needle'];
 
 /** The next help step after those used, or null when all three are spent. */
 export function nextHelp(used: readonly HelpStep[]): HelpStep | null {
@@ -256,30 +210,36 @@ export interface Direction { turn: Turn; name: string; afterM: number }
 /** Turns sharper than this read as left or right; gentler ones carry on. */
 const TURN_DEG = 32;
 
-/**
- * "Ask the way": the next turns along the route ahead, in words. `samples`
- * run from the rider to the door, evenly spaced `stepM` apart, in world
- * coordinates with y pointing south. A run of one name shorter than
- * `minRunM` (a bridge deck, a kink) is folded into its neighbours.
- */
-export function directions(samples: readonly RouteSample[], stepM: number, { max = 3, minRunM = 25 } = {}): Direction[] {
-  if (samples.length < 3) return [];
-  type Run = { name: string; from: number; to: number };
-  const runs: Run[] = [];
+/** A stretch of the route on one street, as sample indices. */
+interface StreetRun { name: string; from: number; to: number }
+
+/** The route as streets; a run shorter than `minRunM` (a bridge deck, a kink) is folded into the one before. */
+function streetRuns(samples: readonly RouteSample[], stepM: number, minRunM: number): StreetRun[] {
+  const runs: StreetRun[] = [];
   for (let i = 0; i < samples.length; i++) {
     const name = samples[i].name;
     const last = runs[runs.length - 1];
     if (last && (last.name === name || !name)) last.to = i;
     else runs.push({ name, from: i, to: i });
   }
-  // Fold short runs into the one before.
-  const kept: Run[] = [];
+  const kept: StreetRun[] = [];
   for (const run of runs) {
     const prev = kept[kept.length - 1];
     if (prev && (run.to - run.from) * stepM < minRunM && run !== runs[runs.length - 1]) { prev.to = run.to; continue; }
     if (prev && prev.name === run.name) { prev.to = run.to; continue; }
     kept.push({ ...run });
   }
+  return kept;
+}
+
+/**
+ * "Ask the way": the next turns along the route ahead, in words. `samples`
+ * run from the rider to the door, evenly spaced `stepM` apart, in world
+ * coordinates with y pointing south.
+ */
+export function directions(samples: readonly RouteSample[], stepM: number, { max = 3, minRunM = 25 } = {}): Direction[] {
+  if (samples.length < 3) return [];
+  const kept = streetRuns(samples, stepM, minRunM);
   const heading = (from: number, to: number) => {
     const a = samples[Math.max(0, Math.min(samples.length - 1, from))];
     const b = samples[Math.max(0, Math.min(samples.length - 1, to))];
@@ -316,7 +276,94 @@ export function sayDirections(steps: readonly Direction[], say: DirectionsSay): 
   return words.join(say.then) + (steps.length <= 2 ? say.then + say.arrive : '');
 }
 
-/** One delivered order, as the round remembers it. */
+/** A signed corner in the samples' coordinates. */
+export interface RouteCorner { a: string; b: string; x: number; y: number }
+
+/** One street a local would name on the way: ridden along, or crossed. */
+export interface WayMark { how: 'along' | 'over'; name: string }
+export interface LocalWay {
+  marks: WayMark[];
+  /** The street the door's street is a side street of; '' when the route starts on the door's street. */
+  off: string;
+}
+
+/** A corner this close to the route is one the rider passes through, metres. */
+const CORNER_ON_ROUTE_M = 14;
+
+/**
+ * The way a local gives it: at most `max` big streets, in riding order, and
+ * the street the address is off. Big is by signed corners, so the marks are
+ * streets the rider will need again, not every alley on the way.
+ */
+export function localWay(
+  samples: readonly RouteSample[],
+  stepM: number,
+  pxPerM: number,
+  corners: readonly RouteCorner[],
+  weights: ReadonlyMap<string, number>,
+  dest: string,
+  max = 2,
+): LocalWay {
+  const runs = streetRuns(samples, stepM, 25).filter(run => run.name);
+  const off = [...runs].reverse().find(run => run.name !== dest)?.name ?? '';
+  const ridden = new Set(runs.map(run => run.name));
+  type Candidate = WayMark & { at: number; score: number };
+  const found = new Map<string, Candidate>();
+  const offer = (c: Candidate) => {
+    if (!c.name || c.name === dest || c.name === off) return;
+    const had = found.get(c.name);
+    if (!had || c.score > had.score) found.set(c.name, c);
+  };
+  runs.forEach((run, i) => {
+    const lengthM = (run.to - run.from) * stepM;
+    // The street the rider already stands on is worth naming only when it is ridden for a while.
+    if (i === 0 && lengthM < 120) return;
+    if ((weights.get(run.name) ?? 0) < BIG_STREET_CORNERS && lengthM < 120) return;
+    offer({ how: 'along', name: run.name, at: run.from, score: (weights.get(run.name) ?? 0) + lengthM / 25 });
+  });
+  const near = CORNER_ON_ROUTE_M * pxPerM;
+  for (const corner of corners) {
+    let at = -1, best = near;
+    for (let i = 0; i < samples.length; i++) {
+      const d = Math.hypot(samples[i].x - corner.x, samples[i].y - corner.y);
+      if (d < best) { best = d; at = i; }
+    }
+    // The first and last few metres are the corner stood on and the door's own.
+    if (at < 0 || at * stepM < 30 || (samples.length - 1 - at) * stepM < 30) continue;
+    for (const [on, other] of [[corner.a, corner.b], [corner.b, corner.a]]) {
+      const weight = weights.get(other) ?? 0;
+      if (ridden.has(on) && !ridden.has(other) && weight >= BIG_STREET_CORNERS) offer({ how: 'over', name: other, at, score: weight * 0.8 });
+    }
+  }
+  const marks = [...found.values()].sort((x, y) => y.score - x.score).slice(0, max)
+    .sort((x, y) => x.at - y.at).map(({ how, name }) => ({ how, name }));
+  return { marks, off };
+}
+
+export interface LocalWaySay {
+  along: (name: string) => string;
+  over: (name: string) => string;
+  /** Between two marks: ", then ". */
+  then: string;
+  off: (name: string) => string;
+  /** Only the last step is left: "Just off Singel." */
+  justOff: (name: string) => string;
+  /** The door is on the street the rider stands on. */
+  here: string;
+}
+
+/** The directions in words, at most `maxChars`, dropping the first mark while they are too long. */
+export function sayLocalWay(way: LocalWay, say: LocalWaySay, maxChars = 90): string {
+  if (!way.off) return say.here;
+  for (let from = 0; from < way.marks.length; from++) {
+    const words = way.marks.slice(from).map(mark => say[mark.how](mark.name)).join(say.then);
+    const line = `${words[0].toUpperCase()}${words.slice(1)}. ${say.off(way.off)}`;
+    if (line.length <= maxChars) return line;
+  }
+  return say.justOff(way.off);
+}
+
+/** One delivered order, as the shift remembers it. */
 export interface OrderResult {
   order: Order;
   warmth: Warmth;
@@ -326,32 +373,19 @@ export interface OrderResult {
   help: HelpStep[];
 }
 
-export interface RoundSummary {
-  delivered: number;
-  hot: number;
-  warm: number;
-  cold: number;
-  /** Streets that earned a sign: delivered hot or warm without being shown. */
+export interface ShiftSummary {
+  doors: number;
+  /** Streets that earned a sign: found without the needle. */
   signs: string[];
-  /** Sum ridden over sum shortest, across the round. */
-  detour: number;
+  /** Metres ridden over the whole shift. */
+  riddenM: number;
 }
 
-export function roundSummary(results: readonly OrderResult[]): RoundSummary {
-  let ridden = 0, shortest = 0;
-  const signs: string[] = [];
-  for (const result of results) {
-    ridden += result.riddenM;
-    shortest += result.shortestM;
-    if (result.grade === 'clean' || result.grade === 'hard') signs.push(result.order.street);
-  }
+export function shiftSummary(results: readonly OrderResult[]): ShiftSummary {
   return {
-    delivered: results.length,
-    hot: results.filter(r => r.warmth === 'hot').length,
-    warm: results.filter(r => r.warmth === 'warm').length,
-    cold: results.filter(r => r.warmth === 'cold').length,
-    signs,
-    detour: shortest > 0 ? Math.max(1, Math.round((ridden / shortest) * 100) / 100) : 1,
+    doors: results.length,
+    signs: results.filter(r => r.grade !== 'exposure').map(r => r.order.street),
+    riddenM: results.reduce((sum, r) => sum + r.riddenM, 0),
   };
 }
 
@@ -360,7 +394,7 @@ export function deliveryEnabled(search: string): boolean {
   return new URLSearchParams(search).get('delivery') === '1';
 }
 
-/** A small seeded random for repeatable tickets in tests and screenshots (mulberry32). */
+/** A small seeded random for repeatable shifts in tests and screenshots (mulberry32). */
 export function seededRandom(seed: number): () => number {
   let a = seed >>> 0;
   return () => {
@@ -378,26 +412,4 @@ export function pickStand(near: { lat: number; lng: number } | null, rand: () =>
     return [...STANDS].sort((x, y) => metresBetween(x, near) - metresBetween(y, near))[0];
   }
   return STANDS[Math.floor(rand() * STANDS.length) % STANDS.length];
-}
-
-/**
- * Warmer or colder (David, 2026-12-18: "a hot/cold viz to know if I'm going the right way", never an arrow).
- * Every `stepM` ridden, the straight-line distance to the door is compared with the last reading: closer by more
- * than `deadM` is warmer, further is colder, otherwise no closer. Judging by ride distance, not time, keeps a
- * rider who stops at a light on the last word.
- */
-export type Trend = 'warmer' | 'colder' | 'steady';
-export interface TrendState { refM: number; refRiddenM: number; trend: Trend }
-
-export function nextTrend(
-  prev: TrendState | null,
-  distM: number,
-  riddenM: number,
-  { stepM = 30, deadM = 6 }: { stepM?: number; deadM?: number } = {},
-): TrendState {
-  if (!prev) return { refM: distM, refRiddenM: riddenM, trend: 'steady' };
-  if (riddenM - prev.refRiddenM < stepM) return prev;
-  const delta = distM - prev.refM;
-  const trend: Trend = delta < -deadM ? 'warmer' : delta > deadM ? 'colder' : 'steady';
-  return { refM: distM, refRiddenM: riddenM, trend };
 }

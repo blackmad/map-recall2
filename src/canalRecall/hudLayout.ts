@@ -86,6 +86,9 @@ export type HudLayoutInput = {
   /** `radar` (default): the round riding radar, a square slot. `city`: the
    *  whole-city sheet (the M-key map), the older landscape slot. */
   minimapShape?: 'radar' | 'city';
+  /** Phones: the map stands low (portrait: above the pad on the left), because a
+   *  paper ticket (the delivery shift's) has its usual place. */
+  minimapLow?: boolean;
   /** Extra plaque lines under the two fixed rows (a feedback line, a cycling
    *  restriction). Only the merged portrait plaque sizes from this. */
   plaqueExtraLines?: number;
@@ -187,6 +190,7 @@ export function hudLayout({
   neighborhoodVisible = false,
   minimapVisible = true,
   minimapShape = 'radar',
+  minimapLow = false,
   plaqueExtraLines = feedbackVisible ? 1 : 0,
   touchHintVisible = false,
 }: HudLayoutInput): HudLayout {
@@ -224,13 +228,14 @@ export function hudLayout({
         y: topBottom + GAP,
         width: COMPASS_SIZE_COMPACT, height: COMPASS_SIZE_COMPACT,
       }, left);
+      const mapH = radar ? RADAR_PORTRAIT : PORTRAIT_MINIMAP_H;
       const minimap = offsetRect({
-        x: MARGIN, y: topBottom + GAP,
-        width: radar ? RADAR_PORTRAIT : PORTRAIT_MINIMAP_W, height: radar ? RADAR_PORTRAIT : PORTRAIT_MINIMAP_H,
+        x: MARGIN, y: minimapLow ? padTop - TOUCH_HINT_ROOM - GAP - mapH : topBottom + GAP,
+        width: radar ? RADAR_PORTRAIT : PORTRAIT_MINIMAP_W, height: mapH,
       }, left);
       const upperBottom = Math.max(
         compass.y + compass.height,
-        minimapVisible ? minimap.y + minimap.height : 0,
+        minimapVisible && !minimapLow ? minimap.y + minimap.height : 0,
       );
 
       // The bottom stack is built upwards from the d-pad, so the controls are
@@ -293,7 +298,7 @@ export function hudLayout({
       width: cardWidth, height: cardHeight,
     }, left);
     const minimap = offsetRect({
-      x: width - MARGIN - mapW, y: landmark.y - GAP - mapH,
+      x: width - MARGIN - mapW, y: minimapLow ? height - viewport.safeBottom - MARGIN - mapH : landmark.y - GAP - mapH,
       width: mapW, height: mapH,
     }, left);
     const postcardH = clampHeight(postcardHeight, height - viewport.safeBottom - MARGIN - cardTop);
