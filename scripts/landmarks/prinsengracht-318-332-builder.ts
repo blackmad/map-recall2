@@ -2,9 +2,9 @@ import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import {poly, put, slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, type Front, type P2, type Win} from './hand-block-kit';
+import {buildHandBlock, drawHoistBeam, longBand, type Front, type P2, type Win} from './hand-block-kit';
 import {houseShells, isParty, mansardPerPand} from './canal-ensemble-kit';
-import {neckGable} from './neck-gable';
+import {bellSide, corniceRun, crest, gableFace, gableSeat} from './canal-gables';
 import {stoop, stoopFront} from './canal-front-kit';
 import {bellCrestOutline, gableWall} from './shell-gable-fit';
 import source from './prinsengracht-318-332-footprints.json';
@@ -99,12 +99,14 @@ export function buildPrinsengracht318332(_w: number, _d: number, b: BuildingTool
   const prins = {a: L318.A, n: L318.N}, looier = {a: L24.A, n: L24.N};
 
   const rings = raw0.nativeRings;
+  // #324's gable stands on its cut-down front, 0.3 m past the party lines; the roof runs back from it
+  const seat324 = {across: true, acrossOnFront: true, steps: [gableSeat([L324.A[0] - L324.U[0] * 0.3, L324.A[1] - L324.U[1] * 0.3], [L324.A[0] + L324.U[0] * (L324.L + 0.3), L324.A[1] + L324.U[1] * (L324.L + 0.3)], 14.65)]};
   const shells = houseShells(feet, raw0.surfacePand, rings, prins, {
     // 318: the roof behind the cornice reads low from the canal (3DBAG draws its ridge to 18.6 m further back)
     0: {depth: 13, eaves: 14.9, ridge: 17.3, run: 3, rear: 12},
     1: {depth: 12, eaves: 10.6, ridge: 12.0, across: true, rear: 9},
     2: {depth: 13, eaves: 14.4, ridge: 15.8, across: true, rear: 12},
-    3: {depth: 13, eaves: 14.6, ridge: 16.0, across: true, rear: 12},
+    3: {depth: 13, eaves: 14.7, ridge: 16.6, rear: 12, ...seat324},
     // 328: the right bay stops a storey lower at its cornice (12.65 m), a roof rising 2.65 m over 3 m back to the main body's
     // top, its dormer on that slope (houseShells `steps`)
     4: {depth: 14, eaves: 15.3, ridge: 15.3, rear: 12, steps: [{a: at(L328, 4.3), b: at(L328, L328.L), top: 12.65, depth: 3, rise: 2.65}]},
@@ -186,12 +188,14 @@ export function buildPrinsengracht318332(_w: number, _d: number, b: BuildingTool
   ], (t, F) => {
     pui(t, F, L324.L, [0.15, (b324[0] + b324[1]) / 2, (b324[1] + b324[2]) / 2, L324.L - 0.15], 4.6, 0);
     longBand(t, F, 0, L324.L, 3.5, 3.72, 0.1, C.white);
-    neckGable(t, F.f, {x0: 0.05, x1: L324.L - 0.05, axis: ax324, neckHalf: 1.4, shoulderY: 14.6, clawTopY: 16.3,
-      corniceY: 17.55, corniceH: 0.25, corniceHalf: 1.6, apexY: 18.0, crown: 'segment', thick: 0.35, footScroll: false},
-    {wall: C.bBell, trim: C.white, neck: C.bBell});
-    faceWindow(t, F, ax324, 15.0, 1.0, 1.2, 0);
-    slab(t, F.f, ax324, 16.75, 0.3, 0.3, 0.1, C.white, 0);
-    for (const s of [0.3, L324.L - 0.3]) slab(t, F.f, s, 14.6, 0.3, 0.5, 0.3, C.white, 0);
+    // a plain brick neck swept up in two hollow curves under a deep straight cornice, white blocks on its shoulders (22 January 2021)
+    const g324 = {x0: 0.02, x1: L324.L - 0.02, axis: ax324, neckHalf: 1.27, shoulderY: 14.75, clawTopY: 17.0, corniceY: 17.3, corniceH: 0.3, corniceHalf: 1.37, apexY: 18.6, thick: 0.45};
+    gableFace(t, F.f, [[g324.x0, 14.65], [g324.x1, 14.65], ...bellSide(g324, 1, 0.55), ...bellSide(g324, -1, 0.55).reverse()], 0.45, C.bBell, 0,
+      [{s: ax324, w: 1.3, y: [14.75, 15.95], cols: 1, sill: C.white}], C.frame);
+    slab(t, F.f, ax324, 17.3, 2.8, 0.7, 0.55, C.white, -0.45);
+    corniceRun(t, F.f, ax324 - 1.6, ax324 + 1.6, 17.95, 0.6, 0.34, C.white, 0.45);
+    for (const s of [0.4, L324.L - 0.4]) { slab(t, F.f, s, 14.72, 0.76, 0.3, 0.53, C.white, -0.43); crest(t, F.f, s, 15.0, 0.6, 'vase', C.white, 0.05); }
+    drawHoistBeam(t, F, ax324, 16.75, {c: C.white, hookC: C.dark, hood: {}, hook: {}});
   });
 
   // ---- 328: Koolhaas 1910, white plaster -----------------------------------------------------------------------------------
