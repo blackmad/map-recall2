@@ -6,6 +6,7 @@
 // Phase 1 bakes the surface only (judgement ruling 1): decks (roads-v1 h ≥ 1), the rail bed, paint, tram, quays and
 // deck bodies stay worker-built overlays; no constraint providers yet (G2c).
 
+import { darkLanes } from './darkLanes.js';
 import type { CellInput, GroundLayer } from './groundCell.js';
 import { GROUND_LAYERS, COURTYARD_ROAD_M } from './groundCell.js';
 import type { GroundSource } from './sourceTrace.js';
@@ -75,9 +76,10 @@ export function partitionSources(input: CellInput, o: SourceOptions = {}): Parti
   if (index) {
     index.parkingIslands();
     if (input.evidence) index.greyFietsstraat(input.evidence.greyFiets);
+    const seen = new Set<number>(); const all = [];
+    for (const extract of [input.osm, ...input.osmAround]) if (extract) for (const w of prepareWays(extract.ways, input.project)) { if (seen.has(w.id)) continue; seen.add(w.id); all.push(w); }
+    index.greyLanes(darkLanes(all));
     if (SURVEY_MARKINGS) {
-      const seen = new Set<number>(); const all = [];
-      for (const extract of [input.osm, ...input.osmAround]) if (extract) for (const w of prepareWays(extract.ways, input.project)) { if (seen.has(w.id)) continue; seen.add(w.id); all.push(w); }
       index.crossingStrips(crossingStripPoints(resolvePriorSidewalks(all), input.marks ?? []));
     }
     for (let k = 0; k < index.records.length; k++) {

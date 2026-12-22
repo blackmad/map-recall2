@@ -26,6 +26,7 @@
 // OSM stays for routing, paint and the fallback: covered ways (roadCells
 // coverWays) emit no bands; cells without the extract and the far ring keep bands.
 
+import { darkLanePieces, type DarkLane } from './darkLanes.js';
 import { densify, densifyOnRelief, edgeWall, emptyMesh, ribbon, stations, vertex, type MeshArrays } from './drape.js';
 import { interiorPoint, SurfaceIndex, type SurfaceRaster } from './parks.js';
 import { bollards, LIFT, ROAD_MARK_LIFT } from './streets.js';
@@ -461,6 +462,17 @@ export class RoadIndex extends SurfaceIndex<RoadSurface> {
       this.meshOver.set(k, 'asphalt'); n++;
     }
     return n;
+  }
+
+  /** Fietspad polygons along a lane OSM calls black or grey (darkLanes.ts) draw as the street beside them. Returns the polygons changed. */
+  greyLanes(lanes: readonly DarkLane[]): number {
+    if (!lanes.length) return 0;
+    const cycleAt = (x: number, y: number) => { const k = this.findAtLevel(x, y, false); return k >= 0 && this.records[k].h === 0 && this.records[k].c === 'cycle' && this.mesh(k) === 'cycle' ? k : -1; };
+    const lengthOf = (k: number) => { const r = this.ringsOf(k)[0]; let m = 0; for (let i = 0; i < r.length; i++) { const q = r[(i + 1) % r.length]; m += Math.hypot(q[0] - r[i][0], q[1] - r[i][1]); } return m / 2; };
+    const streetAt = (x: number, y: number) => { const k = this.findAtLevel(x, y, false); return k >= 0 && this.records[k].h === 0 && this.records[k].c === 'carriage' && this.mesh(k) !== 'cycle' ? this.mesh(k) : null; };
+    const pieces = darkLanePieces(lanes, cycleAt, streetAt, lengthOf);
+    for (const { piece, surface } of pieces) this.meshOver.set(piece, surface);
+    return pieces.length;
   }
 
   /**
