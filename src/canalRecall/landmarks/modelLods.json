@@ -12719,5 +12719,32 @@
    "triangles": 317,
    "cap": 320
   }
+ },
+ "herengracht-607-615": {
+  "sourceHash": "0fa0cf295174e158",
+  "buildVersion": 2,
+  "bytes": 68700,
+  "triangles": 3591,
+  "lod2": {
+   "sourceHash": "0fa0cf295174e158",
+   "buildVersion": 6,
+   "bytes": 11164,
+   "triangles": 317,
+   "cap": 320
+  }
+ },
+ "keizersgracht-385-397": {
+  "sourceHash": "b6cac93a9ad09811",
+  "buildVersion": 3,
+  "bytes": 93500,
+  "triangles": 5267,
+  "far": true,
+  "lod2": {
+   "sourceHash": "b6cac93a9ad09811",
+   "buildVersion": 6,
+   "bytes": 11344,
+   "triangles": 319,
+   "cap": 320
+  }
  }
 }
