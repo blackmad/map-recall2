@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Closed ground floors under post-war flats (2026-12-22)
+
+- 35 of the 72 sampled flats of 1945-1984 whose ground floor could be read have no homes there: garages (10), storage doors (7), small high
+  windows or bare brick (18). The game drew living-room windows on all of them. `withClosedGround` (`postwarKit/fronts.ts`) draws a closed
+  street side per block at the read rate per decade (`GROUND_SHARES`): the wall is the bare brick cell between the doors, and the doors
+  and small windows stand on the window axes above. Never on a shop, a low row or the back wall. The 8 bare ones draw small windows.
+- City count: 5,746 flats (1,808 garages, 873 storage doors, 3,065 small windows). `?postwarFronts=0` turns it off.
+
 ## Post-war housing drawn from street photos (2026-12-22)
 
 - **What was wrong:** generated housing of 1945-1984 took the "modern" windows, about 1.1 m wide and upright, 2.1 m apart, with the
