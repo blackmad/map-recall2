@@ -414,30 +414,77 @@
     },
     {
       "date": "2026-12-22",
-      "title": "Round corners have windows again",
-      "text": "Many round corner buildings were blank brick drums, like the one beside Domino's on Jan van Galenstraat. The city register draws those curves as a jagged line, too narrow for a window. They are now smooth curves with windows on every floor.",
+      "title": "The Gideon corner looks like itself",
+      "text": "The corner of Jan van Galenstraat by Gideon is rebuilt from street photos. Gideon was in the wrong building; it is now in the round brick tower, with Kapsalon Intermode on the corner under its white window boxes and Domino's in the low shop beside them. Other round corners in the city that were blank brick drums have windows too.",
       "where": [
         4.84945,
         52.37293
       ],
       "images": [
         {
-          "src": "whats-new/2026-12-22-round-corner-before.jpg",
-          "alt": "A round brick corner without a single window between two houses",
+          "src": "whats-new/2026-12-22-gideon-corner-before.jpg",
+          "alt": "A bright red Gideon shop fills the corner house",
           "caption": "Jan van Galenstraat — Before",
           "guard": {
             "target": [
-              0.5,
-              0,
-              0.14,
-              0.6
+              0.0,
+              0.0,
+              1,
+              0.5
             ]
           }
         },
         {
-          "src": "whats-new/2026-12-22-round-corner-after.jpg",
-          "alt": "The same round corner with two windows on every floor",
+          "src": "whats-new/2026-12-22-gideon-corner-after.jpg",
+          "alt": "Domino's in a low shop, Gideon in the round tower and Kapsalon Intermode on the corner",
           "caption": "Jan van Galenstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-gideon-tower-before.jpg",
+          "alt": "A plain round wall beside a red corner shop",
+          "caption": "The round tower — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              0.75,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-gideon-tower-after.jpg",
+          "alt": "A round tower with curved windows and red Gideon banners, beside a hairdresser with white window boxes",
+          "caption": "The round tower — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Signs you can read again",
+      "text": "On 28 buildings the lettering showed as plain coloured bars. Melkweg, Theater Bellevue, Escape and the Old Bell on Rembrandtplein, and others, have their names back.",
+      "where": [
+        4.89634,
+        52.36624
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-signs-escape-before.jpg",
+          "alt": "Two plain blocks, blue and green, beside the name Escape",
+          "caption": "Escape, Rembrandtplein — Before",
+          "guard": {
+            "target": [
+              0.17,
+              0.26,
+              0.12,
+              0.07
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-signs-escape-after.jpg",
+          "alt": "The same front with the words Bavaria and Heineken",
+          "caption": "Escape, Rembrandtplein — After"
         }
       ]
     },

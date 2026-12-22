@@ -334,6 +334,8 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - One-storey schools, clubs and site offices now have a glazed front, but no blank walls: the Westpoort yard cabin (52.38, 4.85, pand 0363100012252846) is mostly closed panels in the photo.
 - Offices repeat one entrance per wall run; the photos show one main entrance per building.
 - Sheds get no doors or office front from the register unless they are `works`.
+- Jan van Galenstraat 168-176 has closed shopfronts: live rooms wait for David's yes (allow.json row; the safeguard takes "Amsterdam School" in its name for a school).
+- Offices get house doors (David Ricardostraat).
 - Units with un-hipped ends in a hipped row (`hipFreeEnds`) have the gable-foot fix in the generator only; their published GLBs are not patched.
 
 ## Low-poly landmark upgrade: what is left (2026-12-17, updated 2026-12-20)
