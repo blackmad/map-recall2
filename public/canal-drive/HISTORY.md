@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## Rows of old shop and canal houses: Haarlemmerstraat to Nieuwe Hoogstraat (2026-12-22)
+
+- **28 models, about 165 houses,** each front measured on straightened panoramas and checked against 3DBAG eaves: Haarlemmerstraat 4–148 (even) and
+  81–119, Haarlemmerdijk 6–14, 21–29 and 22–30, Damstraat 1–44, Oude Doelenstraat 2–20 and 3–11, Nieuwe Hoogstraat 1–29, Prins Hendrikkade 130–141,
+  Binnenkant 18–42. All on `scripts/landmarks/quay-row-kit.ts`, 2,000 to 2,500 triangles a house; one model per unbroken row, one roof per house.
+- **Live shops** on the five shop streets (David's yes, 2026-12-22): `shopBay()` in the kit writes the model's retail bay with a sign slot at the real
+  fascia, so names, goods and rooms stay drawn in the game and follow the tenant data. The canal rows have plain shop fronts.
+- **One-word names were dropped on low sign places.** A slot under 0.53 m kept WOK TO WALK (several words may be small) and refused ARGENTINOS. One word may
+  now be as small there; the board's margins shrink on a low slot and, before a long name is given up, at the shop's ends (`signBay.ts`,
+  `retailFront.ts`). A first word of three letters is never lettered alone ("TER" of a longer name).
+- **Gotchas:** a pand with two roofs goes in as two rings; a gable's loft light needs a `gableSeat` step in the roof behind it; a retail bay must be more
+  than 1.8 m high, so draw it from the plinth and let the game draw the sill.
+
 ## Prins Hendrikkade 120–129 and readable sign letters (2026-12-22)
 
 - **Prins Hendrikkade 120–129** (52.37427, 4.90530): ten fronts from rectified panoramas (April 2022, January 2025), one bespoke model with one roof per

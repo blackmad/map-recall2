@@ -3,6 +3,212 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The Haarlemmerstraat, house by house",
+      "text": "Most of the Haarlemmerstraat now follows its real houses: numbers 4 to 148 on one side and 81 to 119 on the other. Tall windows, bay windows, neck gables, white cornices and hoisting beams stand where they stand in the street. The shops below still have their real names, and you can look in through their windows.",
+      "where": [
+        4.8925,
+        52.38015
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-haarlemmerstraat-46-56-before.jpg",
+          "alt": "Generic brown houses over the shops",
+          "caption": "Haarlemmerstraat 46-56 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-haarlemmerstraat-46-56-after.jpg",
+          "alt": "White and grey shop fronts under old houses with red window frames and shutters",
+          "caption": "Haarlemmerstraat 46-56 — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-haarlemmerstraat-81-91-before.jpg",
+          "alt": "Plain brown houses over the shops",
+          "caption": "Haarlemmerstraat 81-91 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-haarlemmerstraat-81-91-after.jpg",
+          "alt": "A white shop front, green house doors and a round bay window",
+          "caption": "Haarlemmerstraat 81-91 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Haarlemmerdijk: the first fifteen old houses",
+      "text": "At the start of the Haarlemmerdijk, numbers 6 to 14, 22 to 30 and 21 to 29 now look like the real houses, with their bell, neck and spout gables and wooden shop fronts.",
+      "where": [
+        4.88865,
+        52.38187
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-haarlemmerdijk-22-30-before.jpg",
+          "alt": "A plain brown brick corner and a green shop front",
+          "caption": "Haarlemmerdijk 22-30 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-haarlemmerdijk-22-30-after.jpg",
+          "alt": "Orange and rust-red wooden shop fronts with a peaked row of upper windows, a blue-grey shop beside them",
+          "caption": "Haarlemmerdijk 22-30 — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-haarlemmerdijk-21-29-before.jpg",
+          "alt": "A dark generic shop and a grey house",
+          "caption": "Haarlemmerdijk 21-29 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-haarlemmerdijk-21-29-after.jpg",
+          "alt": "An oak shop front, an olive one beside it and a red-brown house with white window frames",
+          "caption": "Haarlemmerdijk 21-29 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "From the Dam to the Nieuwmarkt: the real houses",
+      "text": "Damstraat, Oude Doelenstraat and the first part of the Nieuwe Hoogstraat now have their own houses: bay windows, coloured gables, plastered hotel fronts and the brick arches of the Nieuwe Hoogstraat. Shop names of one long word fit on low old shop fronts again; the game used to leave them off.",
+      "where": [
+        4.896,
+        52.372
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-damstraat-22-34-before.jpg",
+          "alt": "Brown generic houses over the shops",
+          "caption": "Damstraat 22-34 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-damstraat-22-34-after.jpg",
+          "alt": "Yellow, white and red brick houses with bay windows over the shops",
+          "caption": "Damstraat 22-34 — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-oude-doelenstraat-3-11-before.jpg",
+          "alt": "Brown generic houses over a bakery",
+          "caption": "Oude Doelenstraat 3-11 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-oude-doelenstraat-3-11-after.jpg",
+          "alt": "One long white plastered front with a red awning over the shop windows",
+          "caption": "Oude Doelenstraat 3-11 — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-nieuwe-hoogstraat-1-13-before.jpg",
+          "alt": "Brown houses over a red souvenir shop",
+          "caption": "Nieuwe Hoogstraat 1-13 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-nieuwe-hoogstraat-1-13-after.jpg",
+          "alt": "A grey wooden shop front and white and red house fronts",
+          "caption": "Nieuwe Hoogstraat 1-13 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Prins Hendrikkade and Binnenkant: two more canal rows",
+      "text": "The houses at Prins Hendrikkade 130-141 and Binnenkant 18-42 now follow the real ones, with their stone stoops, iron rails, tall windows and lettered fronts.",
+      "where": [
+        4.9046,
+        52.3737
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-binnenkant-18-42-before.jpg",
+          "alt": "Orange and yellow generic houses along the canal",
+          "caption": "Binnenkant 18-42 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-binnenkant-18-42-after.jpg",
+          "alt": "Old brown and white houses with stone stoops and iron rails along the canal",
+          "caption": "Binnenkant 18-42 — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-prins-hendrikkade-138-141-before.jpg",
+          "alt": "A row of generic red, white and brown houses",
+          "caption": "Prins Hendrikkade 138-141 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-prins-hendrikkade-138-141-after.jpg",
+          "alt": "Four tall old houses with a grey stone street floor",
+          "caption": "Prins Hendrikkade 138-141 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The canal houses at Prins Hendrikkade 120-129",
       "text": "The ten houses at Prins Hendrikkade 120-129 now look like the real ones: the neck gable of 124, the grey front of 126 with its bay window, the gable of 1675 above Café Pollux and the dark corner hotel. Letters on hand-made buildings are readable again too; on many of them the game drew an empty plate.",
       "where": [
