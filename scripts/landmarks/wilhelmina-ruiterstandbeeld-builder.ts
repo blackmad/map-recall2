@@ -1,13 +1,15 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
-import {textBoxes, textWidth} from './pixel-font';
+import {letterBoxes} from './figure-kit';
 
 /**
- * Ruiterstandbeeld van koningin Wilhelmina, Rokin (Theresia van der Pant, unveiled 1960; bronze, the queen riding side-saddle on a walking horse, on
- * a tall inverted-pyramid bronze pedestal that stands on a stone pier of the Rokin bridge parapet).
- * Original low-poly figure from the RCE photographs of the statue (Loek Tangel, Commons, CC BY-SA 4.0), FaceMePLS (CC BY 2.0) and Gemeente
- * Amsterdam panoramas (CC BY 4.0, 2025): the horse's raised near foreleg, the skirt of the habit falling over its left side, the brimmed hat,
- * the reins, the funnel with the lettering WILHELMINA 1880-1962.
+ * Ruiterstandbeeld van koningin Wilhelmina, Rokin (Theresia van der Pant; bronze, the queen riding side-saddle on a walking horse, on a tall
+ * bronze pedestal: a flared head over a narrower, slightly tapering shaft that stands straight on the pavement beside the bridge parapet).
+ * Sizes are measured from municipal panoramas (Gemeente Amsterdam, CC BY 4.0): the bearings of 001975_pano_0000_001315 (2021) and of
+ * 01734, 01733 and 01193 (June 2025) meet within 0.1 m, and the last three then give the same heights: pedestal 2.4 m with
+ * the kink at 1.5 m, hat at 5.3 m. The lettering is read from Stephencdickson's 2018 photo (Commons, CC BY-SA 4.0): WILHELMINA, and under it
+ * 1880 and 1962 on two lines, thin capitals cut into the canal face of the head, with no gilding.
+ * The horse and rider in the game are the installed reconstruction (scripts/sculptures/installed/); the kit figure below is cut away.
  * Local frame: x east, z south, y up; the horse faces bearing FACING (a visual estimate from the panoramas; clockwise from north). In the
  * figure's frame +z is forward, +x the horse's LEFT (the side the rider's skirt hangs on), y up.
  */
@@ -33,36 +35,30 @@ export function buildWilhelminaRuiterstandbeeld(_w: number, _d: number, b: Build
     put(g, m.x, m.y, m.z, colour);
   };
 
-  // Stone pier on the bridge parapet.
-  box(0, 0, 0, 2.3, 1.0, 2.3, 'concrete');
-  box(0, 1.0, 0, 2.55, 0.14, 2.55, 'greyBrick');
-  // The funnel: a rectangular inverted pyramid, long axis along the horse (3.6 m at the top), 1.2 m square at the foot, 2.3 m high.
-  const FY = 1.14, FH = 2.3, topL = 3.6, topW = 2.1, footL = 1.3, footW = 1.2;
-  {
-    const g = new T.CylinderGeometry(1, 1, FH, 4, 1); g.rotateY(Math.PI / 4);
-    const pos = g.getAttribute('position') as T.BufferAttribute;
+  // The pedestal, [y, length along the horse, width]: foot, kink, top.
+  const FOOT = [0, 1.0, 0.42], KINK = [1.5, 1.15, 0.56], TOP = [2.4, 2.35, 1.0];
+  for (const [lo, hi] of [[FOOT, KINK], [KINK, TOP]]) {
+    const g = new T.BoxGeometry(1, 1, 1).toNonIndexed(), pos = g.getAttribute('position') as T.BufferAttribute;
     for (let i = 0; i < pos.count; i++) {
-      const top = pos.getY(i) > 0, hx = (top ? topW : footW) / 2, hz = (top ? topL : footL) / 2;
-      pos.setXYZ(i, Math.sign(pos.getX(i)) * hx, pos.getY(i), Math.sign(pos.getZ(i)) * hz);
+      const [y, l, w] = pos.getY(i) > 0 ? hi : lo;
+      pos.setXYZ(i, Math.sign(pos.getX(i)) * w / 2, y, Math.sign(pos.getZ(i)) * l / 2);
     }
-    g.computeVertexNormals(); put(g, 0, FY + FH / 2, 0, 'bronze');
+    g.computeVertexNormals(); put(g, 0, 0, 0, 'bronze');
   }
-  box(0, FY + FH, 0, topW + 0.14, 0.12, topL + 0.14, 'bronze');
-  // Lettering on the left face: WILHELMINA (large) and 1880-1962, raised 3 cm, following the face's 11 degree lean.
+  // Lettering on the left face of the head. Each line is laid out flat and then tilted as one piece onto the leaning face, so no row can
+  // sink into it. The real letters are cut in; here they stand 8 mm proud in a lighter worn bronze ('gold' in the spec) to stay readable.
   {
-    const lean = Math.atan2((topW - footW) / 2, FH);
-    const place = (text: string, pixel: number, yAt: number) => {
-      const W = textWidth(text, pixel), faceX = (footW / 2) + ((yAt - FY) / FH) * (topW - footW) / 2;
-      for (const t of textBoxes(text, pixel)) {
-        const g = new T.BoxGeometry(0.05, t.h, t.w); g.rotateZ(-lean);
-        put(g, faceX + 0.025, yAt + t.y + t.h / 2, -(t.x + t.w / 2 - W / 2) + 0.0, 'gold');
-      }
+    const lean = Math.atan2((TOP[2] - KINK[2]) / 2, TOP[0] - KINK[0]);
+    const line = (text: string, heightM: number, maxWidthM: number, y: number) => {
+      const faceX = (KINK[2] + (TOP[2] - KINK[2]) * (y - KINK[0]) / (TOP[0] - KINK[0])) / 2;
+      for (const g of letterBoxes(text, heightM, maxWidthM, 0.008)) { g.rotateY(Math.PI / 2); g.rotateZ(-lean); g.translate(faceX, y, 0); put(g, 0, 0, 0, 'gold'); }
     };
-    place('WILHELMINA', 0.046, FY + 1.35);
-    place('1880-1962', 0.034, FY + 0.95);
+    line('WILHELMINA', 0.17, 1.4, 2.17);
+    line('1880', 0.09, 0.4, 1.96);
+    line('1962', 0.09, 0.4, 1.83);
   }
 
-  const base = FY + FH + 0.12;
+  const base = TOP[0] + 0.02; // clear of the pedestal's top face, which the installed figure's cut must leave
   // ---- horse (walking: near foreleg raised and folded, off hind a step behind)
   ball(0, base + 2.05, -0.05, 0.52, 0.6, 1.2, 'bronze');                 // barrel
   ball(0, base + 2.0, -0.95, 0.55, 0.58, 0.6, 'bronze');                 // croup

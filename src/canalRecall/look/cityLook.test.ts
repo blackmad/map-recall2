@@ -353,3 +353,9 @@ test('window grid: the flag rides on wall slot ordinals only, and absent changes
   assert.deepEqual(slotForMaterial({ userData: { materialSlot: 'brick', tint: '#884433', windowGrid: true } }, false), { slot: 'brick', tint: '#884433', inferred: false, windowGrid: true });
   assert.deepEqual(slotForMaterial({ userData: { materialSlot: 'brick', tint: '#884433' } }, false), { slot: 'brick', tint: '#884433', inferred: false });
 });
+
+test('sign letters keep the font texture they are cut from, whatever slot their colour was given', () => {
+  const material = Object.assign(new THREE.MeshStandardMaterial({ map: new THREE.Texture() }), { userData: { signLabel: true, materialSlot: 'stucco', tint: '#ebe7e2' } });
+  assert.equal(slotForMaterial(material, true), null);
+  assert.equal(slotForMaterial(Object.assign(material, { userData: { materialSlot: 'stucco', tint: '#ebe7e2' } }), true)?.slot, 'stucco');
+});

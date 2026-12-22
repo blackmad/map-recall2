@@ -1,0 +1,153 @@
+// Things of Amsterdam that are not buildings and stand in one known spot: the harbour cranes and the herring stalls
+// (streetIcons/ has the shapes and the places). One mesh each, built when the rider first comes near and drawn only
+// within its range; a working crane has a second mesh that turns or runs on the frame's own clock, as the wind turbines'
+// rotors do (a still frame costs nothing and nothing asks for repaints).
+// The real playgrounds and children's farms (playPlaces/) stand here too, one mesh a part so each finds its own ground.
+// `?harbourCranes=0`, `?fishStalls=0` and `?playPlaces=0` leave any of them out.
+import { RIDE_BASE_LIFT_M } from '../streetFurniture/models';
+import { FISH_STALLS, signRect, stallModel, type FishStall } from '../streetIcons/fishStalls';
+import { HARBOUR_CRANES, craneAt, craneModel, type CraneMotion } from '../streetIcons/harbourCranes';
+import { PLAY_PLACES } from '../playPlaces';
+import { IconSoup, offsetFrom, yawOf, type IconArrays } from '../streetIcons/soup';
+
+const W = () => globalThis as any;
+/** Cranes stand over the flat harbour like the turbines; a stall is street furniture. */
+export const CRANE_RANGE_M = 3000, STALL_RANGE_M = 450, PLAY_RANGE_M = 320, MIN_ZOOM = 13;
+type G = { location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+const on = (flag: string, env: string): boolean => {
+  const g = globalThis as G;
+  return new URLSearchParams(g.location?.search ?? '').get(flag) !== '0' && g.process?.env?.[env] !== '0';
+};
+export const harbourCranesOn = (): boolean => on('harbourCranes', 'HARBOUR_CRANES');
+export const fishStallsOn = (): boolean => on('fishStalls', 'FISH_STALLS');
+export const playPlacesOn = (): boolean => on('playPlaces', 'PLAY_PLACES');
+
+/** A stall's level is the pavement its customers stand on: behind it is often the canal, where the relief falls away. */
+export function stallFoot(s: FishStall): [number, number] {
+  const a = s.bearing * Math.PI / 180, d = s.depth / 2 + 0.6;
+  return offsetFrom(s.at[1], s.at[0], Math.sin(a) * d, Math.cos(a) * d);
+}
+
+type GroundBase = (p: [number, number]) => number | null | undefined;
+interface Built { group: any; moving: any; motion: CraneMotion | null; triangles: number }
+interface Icon { id: string; at: [number, number]; /** Where its ground is read. */ foot: [number, number]; yaw: number; range: number; phase: number; build(): Built; built: Built | null }
+
+export class StreetIconLayer {
+  readonly debug = { icons: 0, built: 0, drawn: 0, triangles: 0 };
+  private readonly scene: any; private readonly transform: any; private readonly origin: any; private readonly scale: number;
+  private unregister: (() => void) | null;
+  private icons: Icon[] = []; private material: any = null; private signs: any = null;
+  private suspended = false; private groundBase: GroundBase | null = null;
+
+  constructor(private readonly cameraMap: any, private readonly mercator: any, private readonly opts: { sharedFrame?: any; rider?: () => [number, number] | null } = {}) {
+    const { THREE } = W().CanalRecallThree;
+    this.scene = new THREE.Group(); this.scene.name = 'street-icons';
+    this.origin = mercator.MercatorCoordinate.fromLngLat([4.9, 52.37], 0); this.scale = this.origin.meterInMercatorCoordinateUnits();
+    this.transform = new THREE.Matrix4().makeTranslation(this.origin.x, this.origin.y, this.origin.z).scale(new THREE.Vector3(this.scale, -this.scale, this.scale));
+    this.unregister = opts.sharedFrame?.register('street-icons', {
+      root: this.scene, mercatorFromLocal: () => this.transform.elements,
+      beforeRender: (ctx: any) => !this.suspended && ctx.zoom >= MIN_ZOOM && this.update(performance.now() / 1000) > 0,
+    }, { order: 35 }) ?? null;
+  }
+  load(extractPath: string): void {
+    if (!extractPath.endsWith('/amsterdam')) return;
+    if (harbourCranesOn()) HARBOUR_CRANES.forEach((c, i) => this.icons.push({
+      id: c.id, at: c.at, foot: c.at, yaw: yawOf(c.bearing), range: CRANE_RANGE_M, phase: (i * 0.37) % 1, built: null,
+      build: () => { const m = craneModel(c); return this.assemble(c.id, m.still, m.moving, m.motion); },
+    }));
+    // A stall's own frame has its counter on +y, a quarter turn from +x.
+    if (fishStallsOn()) FISH_STALLS.forEach((s, i) => this.icons.push({
+      id: s.id, at: s.at, foot: stallFoot(s), yaw: yawOf(s.bearing) - Math.PI / 2, range: STALL_RANGE_M, phase: 0, built: null,
+      build: () => { const b = this.assemble(s.id, stallModel(s), null, null), sign = this.sign(s, i); if (sign) b.group.add(sign); return b; },
+    }));
+    if (playPlacesOn()) for (const p of PLAY_PLACES) for (const part of p.parts) {
+      const at = offsetFrom(p.origin[0], p.origin[1], ...part.foot), id = `${p.id}/${part.id}`;
+      this.icons.push({ id, at, foot: at, yaw: part.yaw ?? 0, range: PLAY_RANGE_M, phase: 0, built: null, build: () => { const b = new IconSoup(); part.build(b); return this.assemble(id, b.done(), null, null); } });
+    }
+    this.debug.icons = this.icons.length;
+    this.cameraMap.triggerRepaint?.();
+  }
+  /** Register boxes a stall or a farm's own model replaces, to hide. */
+  hiddenPands(): string[] {
+    if (!this.icons.length) return [];
+    return [...(fishStallsOn() ? FISH_STALLS.flatMap(s => s.pand ? [s.pand] : []) : []), ...(playPlacesOn() ? PLAY_PLACES.flatMap(p => p.pands) : [])];
+  }
+  setGroundBase(fn: GroundBase | null): void { this.groundBase = fn; this.refreshGroundBases(); }
+  /** Stand every built icon on the ground known under it; one whose ground has not loaded keeps the height it had. */
+  refreshGroundBases(): void { for (const i of this.icons) if (i.built) this.stand(i); }
+  setSuspended(v: boolean): void { this.suspended = !!v; }
+  remove(): void {
+    this.unregister?.(); this.unregister = null;
+    for (const i of this.icons) if (i.built) { this.scene.remove(i.built.group); i.built.group.traverse((o: any) => o.geometry?.dispose()); }
+    this.icons = []; this.material?.dispose(); this.signs?.map?.dispose(); this.signs?.dispose(); this.material = this.signs = null;
+  }
+
+  /** Show what is in range, building at most one model a frame, and move the working cranes. Returns how many show. */
+  update(seconds: number): number {
+    const v = this.opts.rider?.() ?? (() => { const c = this.cameraMap.getCenter?.(); return c ? [c.lng, c.lat] as [number, number] : null; })();
+    let drawn = 0, triangles = 0, building = false;
+    for (const i of this.icons) {
+      const near = !!v && Math.hypot((i.at[0] - v[0]) * 111320 * Math.cos(i.at[1] * Math.PI / 180), (i.at[1] - v[1]) * 111250) <= i.range;
+      if (near && !i.built && !building) { building = true; i.built = i.build(); this.scene.add(i.built.group); this.place(i); this.debug.built++; }
+      if (!i.built) continue;
+      i.built.group.visible = near;
+      if (!near) continue;
+      drawn++; triangles += i.built.triangles;
+      if (i.built.moving && i.built.motion) { const m = craneAt(i.built.motion, seconds, i.phase); i.built.moving.rotation.z = m.turn; i.built.moving.position.x = m.x; }
+    }
+    if (building) this.cameraMap.triggerRepaint?.();
+    Object.assign(this.debug, { drawn, triangles });
+    return drawn;
+  }
+  private place(i: Icon): void {
+    const p = this.mercator.MercatorCoordinate.fromLngLat(i.at, 0), g = i.built!.group;
+    g.position.set((p.x - this.origin.x) / this.scale, -(p.y - this.origin.y) / this.scale, RIDE_BASE_LIFT_M); g.rotation.z = i.yaw;
+    this.stand(i);
+  }
+  private stand(i: Icon): void {
+    const h = this.groundBase?.(i.foot);
+    if (h !== undefined && h !== null && Number.isFinite(h)) i.built!.group.position.z = h + RIDE_BASE_LIFT_M;
+  }
+  private assemble(id: string, still: IconArrays, moving: IconArrays | null, motion: CraneMotion | null): Built {
+    const { THREE } = W().CanalRecallThree;
+    this.material ??= new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.75, metalness: 0, vertexColors: true });
+    const mesh = (a: IconArrays, name: string) => {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(a.positions, 3)); g.setAttribute('color', new THREE.BufferAttribute(a.colours, 3));
+      g.computeVertexNormals();
+      const m = new THREE.Mesh(g, this.material); m.name = `street-icons/${name}`; m.frustumCulled = false; m.castShadow = false; m.receiveShadow = !!this.opts.sharedFrame;
+      return m;
+    };
+    const group = new THREE.Group(); group.name = id; group.add(mesh(still, id));
+    const mover = moving ? mesh(moving, `${id}/moving`) : null;
+    if (mover) group.add(mover);
+    return { group, moving: mover, motion, triangles: still.triangles + (moving?.triangles ?? 0) };
+  }
+  /** The stall's name on its board: one shared sheet of names, one row a stall. */
+  private sign(s: FishStall, row: number): any {
+    const { THREE } = W().CanalRecallThree, doc = W().document;
+    if (!doc?.createElement) return null;
+    const H = 96, wide = 704, rows = FISH_STALLS.length;
+    if (!this.signs) {
+      const canvas = doc.createElement('canvas'); canvas.width = wide; canvas.height = H * rows;
+      const c = canvas.getContext('2d'); if (!c) return null;
+      FISH_STALLS.forEach((f, k) => {
+        const y = k * H, r = signRect(f), px = Math.min(wide, H * r.width / r.height);
+        c.fillStyle = '#fbfaf5'; c.fillRect(0, y, wide, H);
+        for (const x of [0, px - 62]) ['#cf3b36', '#ffffff', '#2b5aa6'].forEach((hex, i) => { c.fillStyle = hex; c.fillRect(x, y + i * H / 3, 62, H / 3); });
+        c.fillStyle = f.letters; c.textAlign = 'center'; c.textBaseline = 'middle';
+        let size = 66; do { c.font = `italic 700 ${size}px Georgia, "Times New Roman", serif`; size -= 2; } while (c.measureText(f.name).width > px - 156 && size > 20);
+        c.fillText(f.name, px / 2, y + H / 2 + 3);
+      });
+      const map = new THREE.CanvasTexture(canvas); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
+      this.signs = new THREE.MeshStandardMaterial({ map, roughness: 0.7, metalness: 0 });
+    }
+    const r = signRect(s), u = Math.min(1, H * r.width / r.height / wide), v1 = 1 - row / rows, v0 = 1 - (row + 1) / rows, g = new THREE.BufferGeometry();
+    // Seen from +y, the reader's left is +x.
+    const [l, q, z0, z1] = [r.width / 2, -r.width / 2, r.z - r.height / 2, r.z + r.height / 2];
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([l, r.y, z0, q, r.y, z0, q, r.y, z1, l, r.y, z0, q, r.y, z1, l, r.y, z1]), 3));
+    g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array([0, v0, u, v0, u, v1, 0, v0, u, v1, 0, v1]), 2)); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, this.signs); m.name = `street-icons/${s.id}/sign`; m.frustumCulled = false;
+    return m;
+  }
+}

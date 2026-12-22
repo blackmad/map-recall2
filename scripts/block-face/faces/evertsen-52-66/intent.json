@@ -15,7 +15,7 @@
   "authoring": {
     "author": "claude (de-baarsjes-faces lane)",
     "passes": 1,
-    "note": "Jan Evertsenstraat 52-66 (even side). The ladder-plain row 52-64 (evertsen-1926-ladder-plain): three windows per house with gridded top lights, a glass-block band over the canopy, one coping line; the tall corner block 66 and the low end of 52."
+    "note": "Jan Evertsenstraat 52-66 (even side). The ladder-plain row 52-64 (evertsen-1926-ladder-plain): three windows per house with gridded top lights, a glass-block band over the canopy, one coping line; the tall corner block 66, and the low corner and set-back wing of 52-56."
   },
   "types": [
     "evertsen-1926-ladder-plain"
@@ -42,36 +42,39 @@
               1,
               3,
               3,
-              3,
+              5,
               1
             ],
             "doorBay": null,
             "basement": "none",
             "windows": "casement-gridded-toplight",
             "hoist": false,
-            "axisGrid": 6,
+            "axisGrid": 7,
             "storeyAxes": {
               "1": [
-                2,
                 3,
-                4
+                4,
+                5
               ],
               "2": [
-                2,
                 3,
-                4
+                4,
+                5
               ],
               "3": [
+                1,
                 2,
                 3,
-                4
+                4,
+                5
               ],
               "4": [
                 1
               ]
             },
             "bayWidths": [
-              1.4,
+              0.5,
+              0.9,
               0.9,
               1.533,
               1.533,
@@ -80,7 +83,8 @@
             ],
             "bayFill": [
               0.5,
-              0.6,
+              0.97,
+              0.97,
               0.97,
               0.97,
               0.97,
@@ -121,9 +125,23 @@
               },
               "evidence": "panorama 2025-09-26 and strip.jpg 2024-12-06 pand 66: shop glass 2.4-7.6 m under a thin white slab at 2.9-3.1 m, Ufuk's red board (3.1-3.75 m) on it; the deep canopy starts at 64",
               "bays": [
-                2,
-                4
+                3,
+                5
               ]
+            },
+            "bayWindows": {
+              "bays": {
+                "from": 1,
+                "to": 2
+              },
+              "storeys": [
+                3
+              ],
+              "hood": true
+            },
+            "axisWindows": {
+              "1": "plain",
+              "2": "plain"
             }
           }
         ],
@@ -152,8 +170,8 @@
         "agreement": "bag-only"
       },
       "rhythm": {
-        "bays": "three two-light windows side by side per storey, a small top window at the left",
-        "windowsPerStorey": "ground: shop | 1-3: 3 | 4: 1",
+        "bays": "three two-light windows side by side per storey, a white box window at the left of the third, a small top window over it",
+        "windowsPerStorey": "ground: shop | 1-2: 3 | 3: 3 + the box window | 4: 1",
         "symmetry": "none",
         "groundFloor": "shop glass between brick piers under a thin white slab",
         "signage": "the tenant's board on the slab (a sign bay)",
@@ -163,12 +181,12 @@
           1,
           3,
           3,
-          3,
+          5,
           1
         ],
         "schemaLimits": [
           "the white panels between the three window units are drawn as their frames",
-          "a small box window at the left of the third storey is not drawn"
+          "the box window is as tall as its neighbours; in the panorama (2025-09-26) it is about 1.4 m, hung 0.4 m higher"
         ]
       }
     },
@@ -411,7 +429,7 @@
         },
         "modules": [
           {
-            "share": 0.68,
+            "share": 0.7205,
             "overrides": {
               "stepBody": true
             },
@@ -436,51 +454,21 @@
             }
           },
           {
-            "share": 0.32,
+            "share": 0.2795,
             "crown": "low-parapet",
             "overrides": {
+              "storeys": 1,
               "bays": [
-                1,
-                1,
-                1,
                 1
               ],
-              "axisGrid": 3,
-              "storeyAxes": {
-                "1": [
-                  1
-                ],
-                "2": [
-                  1
-                ],
-                "3": [
-                  1
-                ]
-              },
-              "bayWidths": [
-                0.6,
-                1.1,
-                0.95
-              ],
-              "bayFill": [
-                0.5,
-                0.95,
-                0.5
-              ],
-              "windows": "casement-toplight",
+              "axisGrid": null,
+              "storeyAxes": null,
+              "bayWidths": null,
+              "bayFill": null,
               "windowShare": null,
-              "storeyHeights": [
-                1.25,
-                1,
-                1,
-                1
-              ],
-              "headLines": [
-                0.86,
-                0.75,
-                0.75,
-                0.75
-              ]
+              "storeyHeights": null,
+              "headLines": null,
+              "windowHeights": null
             },
             "ground": {
               "retailSlot": {
@@ -501,9 +489,189 @@
           }
         ],
         "roof": {
-          "form": "flat",
-          "evidence": "strip.jpg 2024-12-06: sky directly over the coping; the 3DBAG roof max reads the rear roofs, not seen from the street"
-        }
+          "source": "3dbag",
+          "evidence": "3DBAG LoD2.2: the row at 17 m, the one-storey corner at 3.3 m, the wing behind it at 15.2 m, as in the panoramas of 2025-09-26"
+        },
+        "extraFronts": [
+          {
+            "id": "wing",
+            "street": "Jan Evertsenstraat, wing",
+            "gable": "flat",
+            "cornice": "none",
+            "parapet": {
+              "courses": 22,
+              "coping": true
+            },
+            "doorBay": null,
+            "basement": "none",
+            "hoist": false,
+            "windows": "casement-gridded-toplight",
+            "storeys": 4,
+            "storeyHeights": [
+              1.7,
+              1,
+              1,
+              1
+            ],
+            "windowHeights": [
+              0.6,
+              0.53,
+              0.53,
+              0.53
+            ],
+            "headLines": [
+              0.86,
+              0.63,
+              0.63,
+              0.63
+            ],
+            "bays": [
+              1,
+              2,
+              2,
+              2
+            ],
+            "axisGrid": 4,
+            "storeyAxes": {
+              "1": [
+                0,
+                1
+              ],
+              "2": [
+                0,
+                1
+              ],
+              "3": [
+                0,
+                1
+              ]
+            },
+            "bayWidths": [
+              1.75,
+              1.75,
+              1.9,
+              1.9
+            ],
+            "bayFill": [
+              0.82,
+              0.82,
+              0.8,
+              0.8
+            ],
+            "retailSlot": {
+              "paint": "#4a2420",
+              "bays": [
+                0,
+                2
+              ],
+              "evidence": "panorama 2025-09-26 (TMX 09-12-44, frame 00346): Rein Cityspa's red-framed window and glazed double door in the left half of the set-back wall, plain brick to the corner",
+              "awning": {
+                "style": "rigid",
+                "colour": "#d2cfc5",
+                "ledge": true,
+                "extent": {
+                  "from": 0.02,
+                  "to": 0.5
+                },
+                "wallCourses": 42
+              }
+            }
+          },
+          {
+            "id": "quay",
+            "street": "Admiralengracht",
+            "gable": "flat",
+            "cornice": "none",
+            "parapet": {
+              "courses": 22,
+              "coping": true
+            },
+            "doorBay": null,
+            "basement": "none",
+            "hoist": false,
+            "windows": "casement-gridded-toplight",
+            "storeys": 4,
+            "storeyHeights": [
+              1.7,
+              1,
+              1,
+              1
+            ],
+            "windowHeights": [
+              0.6,
+              0.53,
+              0.53,
+              0.53
+            ],
+            "headLines": [
+              0.86,
+              0.63,
+              0.63,
+              0.63
+            ],
+            "bays": [
+              1,
+              4,
+              4,
+              4
+            ],
+            "axisGrid": 6,
+            "storeyAxes": {
+              "1": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "2": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "3": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "bayWidths": [
+              1.0,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.48
+            ],
+            "bayFill": [
+              0.5,
+              0.72,
+              0.72,
+              0.72,
+              0.72,
+              0.5
+            ],
+            "retailSlot": {
+              "paint": "#4a2420",
+              "bays": [
+                1,
+                3
+              ],
+              "evidence": "panorama 2025-09-26 (08-31-34, frame 00795): a wide red-framed shop window of three lights, Rein Cityspa, under a plain brick band",
+              "awning": {
+                "style": "rigid",
+                "colour": "#b9a987",
+                "ledge": true,
+                "extent": {
+                  "from": 0.1,
+                  "to": 0.68
+                },
+                "wallCourses": 42
+              }
+            }
+          }
+        ]
       },
       "groundFloor": {
         "use": "shop",
@@ -514,29 +682,28 @@
         "agreement": "bag-only"
       },
       "rhythm": {
-        "bays": "two modules: the row house (3 windows), the low end with one window per storey",
-        "windowsPerStorey": "ground: shop | 1-3: 3 + 1",
+        "bays": "the row house (3 windows), a one-storey corner under the canopy, a wing 3 m back (2 windows) and its Admiralengracht side (4 windows)",
+        "windowsPerStorey": "ground: shops | 1-3: 3, wing 2, quay 4",
         "symmetry": "none",
         "groundFloor": "shop panels under the canopy",
         "signage": "none legible",
-        "roofline": "the row line to 5.6 m, then 13.9 m",
-        "citation": "strip.jpg 2024-12-06 pand 52-56 (ruler crop 64 px/m): row windows 0.1-1.35, 1.8-3.3, 3.9-5.2 m; the low end 5.6-8.3 m to 13.9 m, windows 6.2-7.3 m at 11.0-12.8 / 7.3-9.0 / 4.6-6.2 m",
+        "roofline": "the row line to 6 m, the corner about 3.7 m, the wing about 15.2 m",
+        "citation": "strip.jpg 2024-12-06 pand 52-56 (ruler crop 64 px/m) for the row; panoramas 2025-09-26 (09-12-44 frames 00346-00347, 08-31-34 frames 00795-00805) and 3DBAG LoD2.2 for the corner, the wing and the quay side",
         "photoRows": [
           1,
-          4,
-          4,
-          4
+          3,
+          3,
+          3
         ],
         "schemaLimits": [
-          "the low end's windows sit on the stair landings, 0.3-0.7 m off the row's lines"
+          "the small stair window on the row's end wall is not drawn",
+          "the quay side's first-storey windows are french windows behind a brick parapet; drawn as the storeys above"
         ]
       }
     }
   ],
   "limitations": [
-    "the strip tilts about 0.5 m along 64-52 (the windows fall with the coping): one coping line, the median",
-    "66: the box window",
-    "52-56: the low end's upper storeys stand about 3 m back behind the canopy in reality; drawn on the front line"
+    "the strip tilts about 0.5 m along 64-52 (the windows fall with the coping): one coping line, the median"
   ],
   "continuity": {
     "streetLevel": "shared",
@@ -575,12 +742,6 @@
         "front": "m0",
         "stripRow": 286,
         "evidence": "strip.jpg: one coping line for 52-64: the median skyline row 286 (17.05 m) of the members' rows 277/280/286/292/297 (the strip tilts: the window rows fall with them)"
-      },
-      {
-        "pand": "0363100012147483",
-        "front": "m1",
-        "stripRow": 416,
-        "evidence": "strip.jpg: the low end's coping at 13.9 m (skyline over 6.0-8.0 m)"
       },
       {
         "pand": "0363100012131498",

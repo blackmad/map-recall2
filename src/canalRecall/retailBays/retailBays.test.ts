@@ -51,6 +51,9 @@ test('safeguard: allow list only, protected names refused, open mode only where 
   assert.deepEqual(modelVerdict('kinkerstraat-2-30', allow, { id: 'kinkerstraat-2-30', name: 'Kinkerstraat 2-30' }, true), { ok: true, mode: 'open' });
   assert.deepEqual(modelVerdict('hirschgebouw', allow, { id: 'hirschgebouw', name: 'Hirschgebouw' }, false), { ok: true, mode: 'aperture' });
   assert.equal(modelVerdict('american-hotel', allow, { id: 'american-hotel', name: 'American Hotel' }, false).ok, false);
+  const cleared: RetailBaysAllowList = { models: { corner: { mode: 'open', kind: 'shop-row', why: 'shops', nameCleared: 'David' }, other: { mode: 'open', kind: 'shop-row', why: 'shops' } } };
+  assert.equal(modelVerdict('corner', cleared, { id: 'corner', name: 'Corner (Amsterdam School)' }, true).ok, true, 'David cleared this one name');
+  assert.equal(modelVerdict('other', cleared, { id: 'other', name: 'Corner (Amsterdam School)' }, true).ok, false, 'and no other');
   assert.equal(modelVerdict('bijenkorf', allow, { id: 'bijenkorf' }, false).ok, false);
   assert.equal(modelVerdict('westerkerk', allow, { id: 'westerkerk' }, false).ok, false, 'not listed');
   assert.equal(modelVerdict('kinkerstraat-2-30', allow, { id: 'kinkerstraat-2-30', retailBays: false }, true).ok, false, 'per-model off switch');

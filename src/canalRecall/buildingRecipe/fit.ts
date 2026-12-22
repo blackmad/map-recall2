@@ -698,6 +698,13 @@ function layoutFront(f: FrontIntent, width: number, heightTop: number, era: {pre
         if (top - bottom < 1.8) warnings.push(`${f.id}: the measured canopy line leaves ${round(top - bottom, 2)} m of shop glass`);
       } else warnings.push(`${f.id}: awning wallCourses/glassBlocks rows need first-storey windows; canopy left at the glass head`);
     }
+    // A stair door beside an open bay under a rigid canopy: door and fanlight end under the canopy, like the bay.
+    if (slot && rd && aw?.style === 'rigid') for (let i = openings.length - 1; i >= 0; i--) {
+      const o = openings[i];
+      if (o.id !== 'door' && o.id !== 'door-transom') continue;
+      const heightM = round(Math.min(o.heightM, top - (o.trimWidthM ?? 0) - 0.02 - o.bottomM));
+      if (heightM > (o.id === 'door' ? 1.9 : 0.2)) openings[i] = {...o, heightM}; else if (o.id === 'door-transom') openings.splice(i, 1);
+    }
     shopGlass = [bottom, top];
     // Double-height shop: a transom bar at the mezzanine floor (storey 1 bottom) and one over the ground-floor door height.
     const mezzanineBars = (glassH: number) => [round((basement + h - bottom) / glassH, 4)].filter(v => v > 0.1 && v < 0.9);
@@ -1708,7 +1715,7 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
         ...(cornerEnd ? {corner: {role: cornerEnd.role, ...(cornerEnd.role === 'owner' ? {plan: corner!.plan, walls: corner!.walls} : {})}} : {})}))} : {}),
       ...(extraTowers.length ? {towers: [...(towerSpan ? Array.from({length: count}, (_, m) => ({leftM: round(flipX(place(m, towerSpan![0], towerSpan![1] - towerSpan![0]), towerSpan![1] - towerSpan![0])), widthM: round(towerSpan![1] - towerSpan![0]), bottomM: round(bodyEaves), topM: towerTop, cap: cornerEnd ? corner!.cap : front.tower!.cap, ...(cornerEnd ? {corner: {role: cornerEnd.role, ...(cornerEnd.role === 'owner' ? {plan: corner!.plan, walls: corner!.walls} : {})}} : {})})) : []), ...extraTowers.flatMap(x => Array.from({length: count}, (_, m) => ({leftM: round(flipX(place(m, x.span[0], x.span[1] - x.span[0]), x.span[1] - x.span[0])), widthM: round(x.span[1] - x.span[0]), bottomM: round(bodyEaves), topM: x.top, cap: x.t.cap, ...(x.t.finish === 'stone' ? {finish: 'stone' as const} : {})})))]} : {}), ...(measuredEaves !== undefined ? {measuredEaves: true} : {}),
       ...(canopy ? {canopy} : {}),
-      ...(retailVoids ? {retailVoids: canopy ? retailVoids.map(v => ({...v, canopySoffitM: canopy.bottomM, ...(canopy.luifel ? {signs: luifelSignSlots(canopy.luifel.edge, canopy.bottomM)} : canopy.ledge ? {signs: ledgeSignSlots(canopy.bottomM)} : {})})) : retailVoids} : {}),
+      ...(retailVoids ? {retailVoids: canopy ? retailVoids.map(v => ({...v, canopySoffitM: canopy.bottomM, ...(canopy.luifel ? {signs: luifelSignSlots(canopy.luifel, canopy.bottomM)} : canopy.ledge ? {signs: ledgeSignSlots(canopy.bottomM)} : {})})) : retailVoids} : {}),
       ...(lisenes ? {lisenes} : {}),
       ...(erker?.oriel ? {erker: {leftM: round(flipX(erker.leftM, erker.widthM)), widthM: erker.widthM, frontWidthM: erker.oriel.frontWidthM, depthM: erker.oriel.depthM, topM: erker.topM, cap: 'none' as const,
         oriel: {paintedStoreys: erker.oriel.paintedStoreys, ...(erker.oriel.paintFrom !== undefined ? {paintFrom: erker.oriel.paintFrom} : {}), console: erker.oriel.console, footM: erker.oriel.footM, storeys: erker.storeys, ...(erker.oriel.consoleCorbel ? {consoleCorbel: erker.oriel.consoleCorbel} : {}), ...(erker.oriel.twinLeftM !== undefined ? {twinLeftM: round(flipX(erker.oriel.twinLeftM, erker.widthM))} : {})}}}
