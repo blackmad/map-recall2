@@ -14,7 +14,7 @@ import { FUEL_STATIONS_FILE, LIVERIES, stationParts, type FuelStation, type Fuel
 import type { Ring } from '../src/canalRecall/landmarks/osmUnderModels.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..'), EXTRACT = path.join(ROOT, 'public/data/extracts/amsterdam'), OUT = path.join(EXTRACT, FUEL_STATIONS_FILE);
-const src = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/data/fuel-stations/canopies.json'), 'utf8')) as { stations: Array<{ id: string; bgt: string; name: string; look: string; ring: Pt[] }> };
+const src = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/data/fuel-stations/canopies.json'), 'utf8')) as { stations: Array<{ id: string; bgt: string; name: string; look: string; ring: Pt[]; /** A landmark model draws this station, roof and all: no generated one. */ modelled?: string }> };
 const write = process.argv.includes('--write'), old = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) as FuelStationTable : null;
 const median = (v: number[]) => { const s = v.filter(Number.isFinite).sort((a, b) => a - b); return s.length ? s[s.length >> 1] : NaN; };
 const tileOf = ([lng, lat]: Pt) => { const n = 2 ** 14, r = (lat * Math.PI) / 180; return `${Math.floor(((lng + 180) / 360) * n)}/${Math.floor(((1 - Math.asinh(Math.tan(r)) / Math.PI) / 2) * n)}`; };
@@ -25,6 +25,7 @@ const tiles: Record<string, FuelStation[]> = {}, problems: string[] = [];
 let measured = 0;
 const known = new Map(Object.values(old?.tiles ?? {}).flat().map(s => [s.id, s]));
 for (const s of src.stations) {
+  if (s.modelled) { console.log(`drawn by the model ${s.modelled}: ${s.name} ${s.id}`); continue; }
   const id = s.bgt.split('.').at(-1)!, tile = tileOf([s.ring.reduce((a, p) => a + p[0], 0) / s.ring.length, s.ring.reduce((a, p) => a + p[1], 0) / s.ring.length]);
   const file = path.join(EXTRACT, 'building-tiles/14', `${tile}.geojson.gz`);
   if (!fs.existsSync(file)) { console.log(`outside the city's tiles: ${s.name} ${s.id}`); continue; }
