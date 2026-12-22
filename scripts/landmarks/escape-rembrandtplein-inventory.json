@@ -157,11 +157,72 @@
     52.3669595
    ],
    "evidence": "photo",
-   "panoId": "TMX7316010203-002628_pano_0000_000047",
-   "capturedAt": "2022-06-27",
+   "panoId": "recording_2025-06-19_03-28-47_01177",
+   "capturedAt": "2025-06-19",
    "checked": true,
-   "items": [],
-   "note": "Amstelstraat back: brick hall front with grouped windows and a ribbon window; kept as the 3DBAG shell (not modelled in this lane; the square front is the venue)."
+   "items": [
+    {
+     "id": "a-glass",
+     "kind": "window-shape",
+     "where": "band of five lights that turns both corners of the low block",
+     "approxSizeM": [
+      9.4,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_01177",
+     "how": "one wide opening with posts and top lights, chamfered cheeks glazed too"
+    },
+    {
+     "id": "a-prows",
+     "kind": "window-shape",
+     "where": "prow-shaped bay at each end, a slim window on each cheek on three storeys",
+     "approxSizeM": [
+      1.8,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_01177",
+     "how": "two angled walls with cut openings, carved concrete post on the edge"
+    },
+    {
+     "id": "a-eave",
+     "kind": "other",
+     "where": "deep eave over the whole front",
+     "approxSizeM": [
+      16.35,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_01177",
+     "how": "raking soffit and pale fascia"
+    },
+    {
+     "id": "a-porches",
+     "kind": "other",
+     "where": "concrete porch with side parapets at both ends, dark doors left, glass doors right",
+     "approxSizeM": [
+      2.7,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_01177",
+     "how": "recessed doors, hood slab and parapets"
+    },
+    {
+     "id": "a-foot",
+     "kind": "other",
+     "where": "concrete foot with brick stripes, a stage door and small doors with posters",
+     "approxSizeM": [
+      9.4,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_01177",
+     "how": "cut openings; posters are plain coloured panels"
+    }
+   ],
+   "note": "Back on the Amstel, brick with concrete dressings: escape-amstel-front.ts."
   },
   {
    "tag": "w04-173",

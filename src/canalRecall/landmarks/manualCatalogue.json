@@ -82347,6 +82347,7 @@
     },
     "bagYear": 1719,
     "materialOverrides": {
+      "brick": "#7d463b",
       "stone": "#e4e2da",
       "white": "#f3f1ea",
       "glass": "#2c343e",
@@ -82363,7 +82364,7 @@
       "copper": "#2f9fd6",
       "pink": "#c23a8c",
       "ochre": "#74503a",
-      "greyBrick": "#9fb3ad"
+      "greyBrick": "#8f887b"
     },
     "attribution": {
       "title": "Escape, Rembrandtplein 11, Amsterdam: the nightclub in the former Rembrandtpleintheater",

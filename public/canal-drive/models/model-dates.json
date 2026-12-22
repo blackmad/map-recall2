@@ -2182,13 +2182,13 @@
       "dateSource": "asset-update"
     },
     "de-beurs-van-berlage.lod1": {
-      "updatedAt": "2026-12-22T12:53:26.084Z",
-      "version": "f08c3f9b0b444971",
+      "updatedAt": "2026-12-22T18:33:20.973Z",
+      "version": "0b7dc460c57e7712",
       "dateSource": "asset-update"
     },
     "de-beurs-van-berlage.lod2": {
-      "updatedAt": "2026-12-22T13:00:08.756Z",
-      "version": "9ddd7ee94c3a4914",
+      "updatedAt": "2026-12-22T18:33:24.717Z",
+      "version": "c43f042b24e4ce44",
       "dateSource": "asset-update"
     },
     "de-bijenkorf": {
@@ -3377,8 +3377,8 @@
       "dateSource": "asset-update"
     },
     "escape-rembrandtplein": {
-      "updatedAt": "2026-12-22T15:51:42.373Z",
-      "version": "e88246ec34eae3fc",
+      "updatedAt": "2026-12-22T18:50:33.025Z",
+      "version": "585e89069862f830",
       "dateSource": "asset-update"
     },
     "escape-rembrandtplein.lod2": {

@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Escape: the back on the Amstel (2026-12-22)
+
+- `scripts/landmarks/escape-amstel-front.ts`: a brick front of 16 m with concrete dressings, which was a blank white wall in the model. Low block with
+  a band of glass round both corners, a prow-shaped bay at each end, concrete porches, a striped foot with small poster doors, deep eave.
+- The close panoramas lean: storey heights come from one across the river (2017), which agrees with the 3DBAG roof at 16 m.
+- Its side walls stay plain: the neighbours cover them, or no photo shows them.
+
 ## Beurs van Berlage: the Damrak front from street photos (2026-12-22)
 
 - The whole 127 m front (`scripts/landmarks/beurs-berlage-damrak.ts`), bay by bay on panoramas rectified onto the pand's own wall: the arcade with its

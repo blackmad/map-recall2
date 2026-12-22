@@ -3,6 +3,7 @@ import {addShell, type Surface} from './worship-shell';
 import {ledgeStrip, poly, setSink, slab} from './nearbar-kit';
 import {frameAt, makeFrontKit, type Chord, type FrontKit} from './street-front-kit';
 import {cutFrontWalls, lettering, type XZ} from './venue-kit';
+import {buildEscapeAmstel, onAmstel} from './escape-amstel-front';
 import source from './escape-rembrandtplein-footprints.json' with {type: 'json'};
 
 /**
@@ -16,7 +17,7 @@ import source from './escape-rembrandtplein-footprints.json' with {type: 'json'}
  *  - two ribbon windows of six lights (4.3-5.4 m, 7.2-8.6 m) either side of the sign band reading "Bavaria", the
  *    spaced capitals E S C A P E and "Heineken" with its red star;
  *  - the LED screen (14.6 x 7 m, 9.3-16.3 m) in a black frame over a white ledge, a white parapet band to 17.3 m.
- * The rest keeps the 3DBAG LoD2.2 shell (CC BY 4.0): the set-back strip house, the hall behind and its roofs.
+ * The back on the Amstel is escape-amstel-front.ts. The rest keeps the 3DBAG LoD2.2 shell (CC BY 4.0): the set-back strip house, the hall behind and its roofs.
  *
  * Native frame of escape-rembrandtplein-footprints.json (x east, z south, y up from the pavement).
  */
@@ -30,7 +31,7 @@ const BOX = [2.69, L] as const, MID = (BOX[0] + BOX[1]) / 2, TOP = 17.3, STRIP_T
 type Ctx = {K: FrontKit; b: BuildingTools};
 
 function shell(c: Ctx) {
-  const cut = cutFrontWalls(SRC.surfaces, [R[23], R[26]], ST, [[-1, BOX[0], STRIP_TOP + 0.05], [BOX[0], L + 1, TOP + 0.1]]);
+  const cut = cutFrontWalls(SRC.surfaces.filter(s => !onAmstel(R, s)), [R[23], R[26]], ST, [[-1, BOX[0], STRIP_TOP + 0.05], [BOX[0], L + 1, TOP + 0.1]]);
   addShell(c.b, {surfaces: cut, nativeRing: R}, {wall: 'stone', roof: 'concrete'});
 }
 
@@ -90,7 +91,7 @@ function ground(c: Ctx) {
   const fb = frameAt(ST, 0, 0);
   const s0 = 9.65, s1 = L - 0.1, sm = (s0 + s1) / 2;
   K.along(ST, s0, s1, [[0, 3.95], [0, 3.87], [2.2, 3.02], [2.2, 3.1]], 'canopyGlass');
-  for (let k = 0; k <= 8; k++) { const s = s0 + 0.04 + (s1 - s0 - 0.08) * k / 8; K.along(ST, s - 0.03, s + 0.03, [[0, 4.02], [0, 3.84], [2.24, 2.98], [2.24, 3.16]], 'greyBrick'); }
+  for (let k = 0; k <= 8; k++) { const s = s0 + 0.04 + (s1 - s0 - 0.08) * k / 8; K.along(ST, s - 0.03, s + 0.03, [[0, 4.02], [0, 3.84], [2.24, 2.98], [2.24, 3.16]], 'stone'); }
   slab(b, fb, sm, 2.78, s1 - s0, 0.3, 0.1, 'red', 2.24);
 }
 
@@ -102,6 +103,7 @@ export function buildEscapeRembrandtplein(_w: number, _d: number, b: BuildingToo
     shell(c);
     box(c);
     ground(c);
+    buildEscapeAmstel(b, R);
     K.flush();
   } finally {
     setSink(0);

@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The back of Escape on the Amstel has a real front",
+      "text": "The club on the Rembrandtplein reaches all the way to the Amstel, and its brick front there is now in the game: a wide band of glass over the stage door, a pointed bay up each side, concrete porches and a deep eave.",
+      "where": [
+        4.8963,
+        52.36701
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-escape-amstel-before.jpg",
+          "alt": "A tall blank pale wall without a window",
+          "caption": "From the water — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-escape-amstel-after.jpg",
+          "alt": "A brick front with a band of glass, grouped windows and concrete porches",
+          "caption": "From the water — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-escape-amstel-street-before.jpg",
+          "alt": "A blank pale wall along the street",
+          "caption": "Along the Amstel — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-escape-amstel-street-after.jpg",
+          "alt": "The brick front with its glass band and porch seen along the street",
+          "caption": "Along the Amstel — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The Beurs van Berlage has its real Damrak front",
       "text": "Ride along the Damrak and the whole front of the old exchange is there: the arched windows under blue awnings, the three deep porches of the main entrance with the name above them, two towers, and the windows in the pairs and threes that Berlage drew.",
       "where": [

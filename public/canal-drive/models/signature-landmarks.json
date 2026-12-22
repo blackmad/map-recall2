@@ -103594,6 +103594,7 @@
       },
       "bagYear": 1719,
       "materialOverrides": {
+        "brick": "#7d463b",
         "stone": "#e4e2da",
         "white": "#f3f1ea",
         "glass": "#2c343e",
@@ -103610,7 +103611,7 @@
         "copper": "#2f9fd6",
         "pink": "#c23a8c",
         "ochre": "#74503a",
-        "greyBrick": "#9fb3ad"
+        "greyBrick": "#8f887b"
       },
       "attribution": {
         "title": "Escape, Rembrandtplein 11, Amsterdam: the nightclub in the former Rembrandtpleintheater",
@@ -103768,7 +103769,7 @@
         "min": [
           -19.95400047302246,
           -0.30000001192092896,
-          -29.22100067138672
+          -29.786178588867188
         ],
         "max": [
           18.017000198364258,
@@ -103787,19 +103788,26 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 65.84345626831055,
+        "widthMetres": 66.40863418579102,
         "heightMetres": 18.59400063753128,
         "depthMetres": 37.97100067138672,
         "depthCoverage": 0.5970283124431874
       },
-      "triangles": 1747,
-      "bytes": 68184,
+      "triangles": 3811,
+      "bytes": 93964,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "e88246ec34eae3fc",
+        "sourceHash": "585e89069862f830",
         "buildVersion": 6,
-        "bytes": 8952,
-        "triangles": 215
+        "bytes": 11228,
+        "triangles": 300,
+        "cap": 300
+      },
+      "lod1": {
+        "sourceHash": "585e89069862f830",
+        "buildVersion": 2,
+        "bytes": 70760,
+        "triangles": 1648
       }
     },
     "bitterzoet": {

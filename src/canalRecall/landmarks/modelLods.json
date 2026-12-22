@@ -6169,11 +6169,16 @@
   }
  },
  "escape-rembrandtplein": {
+  "sourceHash": "585e89069862f830",
+  "buildVersion": 2,
+  "bytes": 70760,
+  "triangles": 1648,
   "lod2": {
-   "sourceHash": "e88246ec34eae3fc",
+   "sourceHash": "585e89069862f830",
    "buildVersion": 6,
-   "bytes": 8952,
-   "triangles": 215
+   "bytes": 11228,
+   "triangles": 300,
+   "cap": 300
   }
  },
  "bitterzoet": {
