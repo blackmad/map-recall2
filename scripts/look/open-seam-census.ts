@@ -14,7 +14,7 @@ import path from 'node:path';
 import { PreviewSession } from '../house-preview/preview.ts';
 import { shellStreets, shellProfiles } from '../world/shellBake.ts';
 import { EXTRACT, type Feature } from '../world/pipeline.ts';
-import { buildFeatureChunk, asPolygons, ORIGIN } from '../../src/canalRecall/threeBuildingFeatures.ts';
+import { buildFeatureChunk, asPolygons, drawnOutline, ORIGIN } from '../../src/canalRecall/threeBuildingFeatures.ts';
 import { BuildingContextIndex } from '../../src/canalRecall/buildingContextIndex.ts';
 import { openSeams, type SeamFootprint, type OpenSeam } from '../../src/canalRecall/partySeams.ts';
 
@@ -24,11 +24,11 @@ const short = (id: unknown) => String(id).replace(/^.*\./, '');
 const boxOf = (f: Feature) => { const b = [Infinity, Infinity, -Infinity, -Infinity] as [number, number, number, number]; for (const [x, y] of asPolygons(f.geometry).flat(2)) { b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y); } return b; };
 const KX = 111_320 * Math.cos(ORIGIN.lat * Math.PI / 180), KY = 110_540;
 
-/** A feature's outlines in chunk metres, one SeamFootprint per polygon. */
-export function seamFootprints(f: Feature): SeamFootprint[] {
+/** The outlines a feature draws with (round corners as arcs, `pool` its neighbours) in chunk metres, one SeamFootprint per polygon. */
+export function seamFootprints(f: Feature, pool: readonly Feature[]): SeamFootprint[] {
   const p = f.properties as Record<string, unknown>;
   const minM = Number(p.minHeight ?? 0) || 0, topM = Number(p.height ?? 0) || 0;
-  return asPolygons(f.geometry).map(poly => ({ id: String(p.id), minM, topM, rings: poly.map(ring => ring.map(([lng, lat]) => [(lng - ORIGIN.lng) * KX, (lat - ORIGIN.lat) * KY] as [number, number])) }));
+  return drawnOutline(f as never, pool as never, shellProfiles(REPO_ROOT)).map(poly => ({ id: String(p.id), minM, topM, rings: poly.map(ring => ring.map(([lng, lat]) => [(lng - ORIGIN.lng) * KX, (lat - ORIGIN.lat) * KY] as [number, number])) }));
 }
 /** Landmark-covered pand and OSM part ids (covers.json `p`, `o`): their model draws them. */
 export function coveredPands(): Set<string> {
@@ -43,7 +43,7 @@ export async function tileSeams(session: PreviewSession, tile: string, covered =
   const context = ctx.neighbors(styled, () => false);
   const ch = buildFeatureChunk(styled as never, 'photo', 'walls', shellStreets(REPO_ROOT, styled as never), shellProfiles(REPO_ROOT), context as never);
   const drawn = new Set(ch.ranges.filter(r => r.count > 0).map(r => String(r.id)));
-  const seams = openSeams(ch, styled.flatMap(seamFootprints), f => drawn.has(f.id) && !covered.has(short(f.id)));
+  const seams = openSeams(ch, styled.flatMap(f => seamFootprints(f, styled)), f => drawn.has(f.id) && !covered.has(short(f.id)));
   return { seams, pands: drawn.size, ms: Date.now() - t0 };
 }
 

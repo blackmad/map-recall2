@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Round corners get their windows back (2026-12-22)
+
+- **Fault (note ef179f82, Jan van Galenstraat 52.37293, 4.84945, pand 0363100012070659):** the round corner tower beside Domino's was a blank brick
+  drum. BAG files such a curve as a zigzag of 0.1 to 1.4 m edges whose joints turn both ways (-58, -39, 0, +15 degrees), so `wallRuns` ended the
+  wall at every joint and every piece was too narrow for a window.
+- **Fix:** `jaggedCurves.ts` replaces the zigzag by the arc it approximates, in facets of 15 degrees or less; the existing curve rule then keeps the
+  windows. 1,573 outlines of 350,902 change, none by more than 0.45 m. A canted bay (more than 14 % of the radius off the circle) is no arc.
+- **What stays as filed (`drawnOutline`):** a corner within 0.45 m of another building (616 of the first 1,987 candidates moved a vertex a neighbour
+  shares: 345 open seams on tile 8414/5384), a ring whose arc would cross itself, houses a street survey names (pand 0363100012178308 lost its
+  surveyed front), and walls read or traced edge by edge.
+- `open-seam-census.ts` measures against the drawn outline; its ceilings did not move. Baked cells need `world:compile -- --shell`.
+
 ## Ditches under their banks, and buildings that stayed in the air (2026-12-22, second random ride)
 
 - **Water above the land (Bloemendalergouw 52.40807, 5.02485; Slochterweg 52.41893, 4.94697):** a two-tone strip beside the road, half blue and half pale. `water-levels.json` has levels from AGV's peilgebieden only; Noord and Waterland belong to another waterschap, and so do strips west and south of the city, so 7,100 polygons sat at the canal belt's -0.40 m NAP. 5,115 of 12,779 polygons stood above half their own bank, up to 3.6 m. The pale strip was the flat overview, seen under the raised sheet through the cut land.

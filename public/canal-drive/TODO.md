@@ -592,13 +592,6 @@ open, each checked again on main 32fb98d6e (in-game frames at the note poses, `s
   (`probe-transect.ts 4.76640 52.35650 4.76790 52.35650 2`, 54 m). For the ground lane.
 - Baked buildings more than about 1 km off in the polders wait at z 0 until the facade layer lists them (`liftPending`): 5 m too high on the
   horizon. A rough base from the relief at the cell would do.
-- ef179f82 windowless building beside Domino's (Jan van Galenstraat, 52.37293, 4.84945): pand 0363100012070659, the
-  round corner tower in panorama recording_2025-06-18_10-57-50_01230 (windows all round it). BAG files the curve as a
-  jagged chain of 0.14-1.4 m edges whose joints turn both ways (-58, -39, -58, 0, -39, -28, 0, ... 15 degrees), so
-  wallRuns splits it at every turn over RUN_TURN_DEG and curvedFacets (one turning direction) never takes it: every
-  facet is too narrow for a window and draws plain. 234 of 21,474 footprints within 1.5 km of the Da Costabuurt have
-  such a chain of 1.5 m or more (edges under 0.6 m). Fix idea: let joints between edges under ~0.6 m not end a run and
-  read the chain's net turn, so the curve keeps the run's window grid (blind review on three such corners).
 - (fc2db7f2 Hendrix diagonal line: done, HISTORY 2026-12-19 "Slivers of a panel are not thin elements". 022a833a
   texture flicker above Evenstars: the note's build fa3b91d predates PR 445, which took the flower box off the iron
   balcony that fought it; on main the house draws no flower box there. Check a frame on the live build before closing.)
