@@ -1,0 +1,18 @@
+{
+ "pair": "a10-slip-amstelveenseweg-west",
+ "sheet": "artifacts/ground-sheet/a10-slip-20261222/blind",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the motorway runs level and continuous in dark asphalt across the deck in 1 as in the photo; in 2 a pale slab cuts across the road at the deck and a tilted plate sticks out on the right",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "9522b0456f6405c4f98cb926f0b1f89d88cc65a1",
+   "after": "00eb02465b6bf739a2566fb284888fd2715e9be3"
+  }
+ ],
+ "answer": "artifacts/ground-sheet/a10-slip-20261222/answer.txt"
+}

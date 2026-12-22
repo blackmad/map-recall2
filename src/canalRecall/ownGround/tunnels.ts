@@ -774,44 +774,35 @@ function railUnderpassCuts(ways: readonly CutWay[], rails: readonly (readonly Ve
     const qx = c[0] - a[0], qy = c[1] - a[1], t = (qx * sy - qy * sx) / den, u = (qx * ry - qy * rx) / den;
     return t >= 0 && t <= 1 && u >= 0 && u <= 1 ? t : null;
   };
-  // Every way segment was tested against every track segment of the 3×3 (2.9 s of one cell's start in the cloud lab,
-  // 2026-12-22). Boxes that do not touch cannot cross, so they are skipped, with a pad well over crossPt's rounding: the
-  // tracks and their segments left are met in the same order with the same arithmetic.
-  const PAD = 0.01, boxOf = (pts: readonly Vec2[]): [number, number, number, number] => { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (const [x, y] of pts) { if (x < x0) x0 = x; if (y < y0) y0 = y; if (x > x1) x1 = x; if (y > y1) y1 = y; } return [x0 - PAD, y0 - PAD, x1 + PAD, y1 + PAD]; };
-  const railBoxes = rails.map(boxOf);
+  // Boxes with a hair of room: a segment pair whose boxes are apart cannot cross (each way met every rail segment of the
+  // 3×3 before, a fifth of a cell's build).
+  const boxOf = (pts: readonly Vec2[]) => pts.reduce((b, [x, y]) => [Math.min(b[0], x - 1e-3), Math.min(b[1], y - 1e-3), Math.max(b[2], x + 1e-3), Math.max(b[3], y + 1e-3)], [Infinity, Infinity, -Infinity, -Infinity]);
+  const apart = (a: readonly number[], b: readonly number[]) => a[2] < b[0] || b[2] < a[0] || a[3] < b[1] || b[3] < a[1];
+  const lines = rails.map(r => ({ box: boxOf(r), segs: r.slice(1).map((d, j) => ({ c: r[j], d, box: boxOf([r[j], d]) })) }));
   for (const w of ways) {
     if (w.tunnel || !rideableTags(w.tags) || existing.some(c => c.way === w.id)) continue;
-    const wb = boxOf(w.points), near: (readonly Vec2[])[] = [], nearBoxes: (readonly number[])[] = [];
-    railBoxes.forEach((q, k) => { if (q[0] <= wb[2] && q[2] >= wb[0] && q[1] <= wb[3] && q[3] >= wb[1]) { near.push(rails[k]); nearBoxes.push(q); } });
+    const wayBox = boxOf(w.points), near = lines.filter(l => !apart(wayBox, l.box)).flatMap(l => l.segs.filter(q => !apart(wayBox, q.box)));
     if (!near.length) continue;
     const hits: { s: number; p: Vec2 }[] = [];
     let sAcc = 0;
     for (let i = 0; i + 1 < w.points.length; i++) {
       const a = w.points[i], b = w.points[i + 1], segL = Math.hypot(b[0] - a[0], b[1] - a[1]);
-      const ax0 = Math.min(a[0], b[0]) - PAD, ax1 = Math.max(a[0], b[0]) + PAD, ay0 = Math.min(a[1], b[1]) - PAD, ay1 = Math.max(a[1], b[1]) + PAD;
-      for (let k = 0; k < near.length; k++) {
-        const r = near[k], q = nearBoxes[k];
-        if (q[0] > ax1 || q[2] < ax0 || q[1] > ay1 || q[3] < ay0) continue;
-        for (let j = 0; j + 1 < r.length; j++) {
-          const c = r[j], d = r[j + 1];
-          if ((c[0] > ax1 && d[0] > ax1) || (c[0] < ax0 && d[0] < ax0) || (c[1] > ay1 && d[1] > ay1) || (c[1] < ay0 && d[1] < ay0)) continue;
-          const t = crossPt(a, b, c, d);
-          if (t === null) continue;
-          const p: Vec2 = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-          if (!within(p)) continue;
-          const s = sAcc + segL * t;
-          if (!hits.some(h => Math.abs(h.s - s) < 30)) hits.push({ s, p });
-        }
+      for (const q of near) {
+        const t = crossPt(a, b, q.c, q.d);
+        if (t === null) continue;
+        const p: Vec2 = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+        if (!within(p)) continue;
+        const s = sAcc + segL * t;
+        if (!hits.some(h => Math.abs(h.s - s) < 30)) hits.push({ s, p });
       }
       sAcc += segL;
     }
     if (!hits.length) continue;
     const st = stationsAlong(w.points, STATION_M);
-    const groundOver = (from: number, to: number) => st.s.flatMap((s, idx) => (s >= from && s <= to ? [{ s, idx, z: ground(st.p[idx][0], st.p[idx][1]) }] : []));
     for (const h of hits) {
       const gx = ground(h.p[0], h.p[1]);
-      const before = groundOver(h.s - 45, h.s - 4);
-      const after = groundOver(h.s + 4, h.s + 45);
+      const before = st.s.map((s, idx) => ({ s, idx, z: ground(st.p[idx][0], st.p[idx][1]) })).filter(q => q.s >= h.s - 45 && q.s <= h.s - 4);
+      const after = st.s.map((s, idx) => ({ s, idx, z: ground(st.p[idx][0], st.p[idx][1]) })).filter(q => q.s >= h.s + 4 && q.s <= h.s + 45);
       if (!before.length || !after.length) continue;
       let minB = Infinity, iB = before[0].idx, minA = Infinity, iA = after[0].idx;
       for (const q of before) if (q.z < minB) { minB = q.z; iB = q.idx; }
@@ -1547,12 +1538,8 @@ export function clipMeshAtCuts(m: MeshArrays, cuts: readonly Cut[], outside: (x:
   const ends = opts?.ends === true;
   // The outside level: the land, and over a mouth's lid at least its top (the land grid smears the step across the end line).
   const outZ = ends ? (x: number, y: number) => { const z = outside(x, y), top = mouthLid(cuts, x, y); return top === top ? Math.max(z, top) : z; } : outside;
-  const reaches = (x0: number, y0: number, x1: number, y1: number) => { for (const { bbox: b } of rings) if (!(b[2] < x0 || b[0] > x1 || b[3] < y0 || b[1] > y1)) return true; return false; };
   for (let t = 0; t < m.indices.length; t += 3) {
-    const a = m.indices[t], b = m.indices[t + 1], c = m.indices[t + 2], A = a * 3, B = b * 3, C = c * 3;
-    // Nearly every triangle is far from every strip: kept without the arrays below.
-    if (!reaches(Math.min(p[A], p[B], p[C]), Math.min(p[A + 1], p[B + 1], p[C + 1]), Math.max(p[A], p[B], p[C]), Math.max(p[A + 1], p[B + 1], p[C + 1]))) { keep.push(a, b, c); continue; }
-    const v = [a, b, c];
+    const v = [m.indices[t], m.indices[t + 1], m.indices[t + 2]];
     const xs = v.map(i => p[i * 3]), ys = v.map(i => p[i * 3 + 1]), zs = v.map(i => p[i * 3 + 2]);
     const span = Math.max(...zs) - Math.min(...zs);
     const area2 = Math.abs((xs[1] - xs[0]) * (ys[2] - ys[0]) - (ys[1] - ys[0]) * (xs[2] - xs[0]));

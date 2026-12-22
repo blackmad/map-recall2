@@ -101,6 +101,9 @@ import { RoomGrouper } from './roomGroups.js';
 import { CELL_PANE_SUFFIX, CELL_ROOM_TILE_ZOOM, CELL_ROOMS_PREFIX, cellPaneIdsOf, cellRoomTileOfFeature, nearCellRoomTiles, shopCellRoomsOn, cellRoomCellsOn, cellRoomTilesOfFeature, cellPaneBase, cellPaneTileId } from './shopCellRooms.js';
 import { MODEL_FRONT_SUFFIX, modelFrontBase as boardBase } from './modelFronts.js';
 import { RETAIL_BAY_SUFFIX, retailBayBase } from './retailBays/mesh.js';
+import { RoomKitLayer } from './roomKit/layer.js';
+import { roomKitOn, roomKitAll } from './roomKit/slots.js';
+import { isTouchPointer } from './engine/startSettle.js';
 import { retailBayGroundFeature } from './retailBays/table.js';
 /** A range drawn only while its covering model shows: a model front's board (`:front`) or a retail bay (`:bay`). */
 const modelFrontBase = (id: string): string | null => boardBase(id) ?? retailBayBase(id);
@@ -1330,7 +1333,7 @@ export class ThreeBuildings {
     for (const tile of this.nearBoatKeys) groups.set(BOAT_NEAR_PREFIX + tile, NO_SOURCE);
     // The near-room tier (nearRooms.ts): a shop of a detailed tile whose z18 tile is near the rider also builds its room
     // there. Derived from the near lists after either grouping path (the segmented grouper's maps are its cache: copied).
-    if (this.roomTiles.size || this.cellRoomTiles.size) groups = this.roomGrouper.group(groups, this.roomTiles, this.cellRoomTiles);
+    if (this.roomTiles.size || this.cellRoomTiles.size) groups = this.roomGrouper.group(groups, this.roomTiles, this.cellRoomTiles, roomKitOn() ? this.roomWaits : null);
     const t2 = performance.now();
     this.lastFeatures = features;
     this.sourceGroups = groups;
@@ -1949,14 +1952,15 @@ export class ThreeBuildings {
     // The near-room tier (nearRooms.ts): the z18 tiles whose shops build their rooms, with hysteresis on leave.
     // Room look-ahead (nearRooms.ts ROOM_LEAD_M): both room tiers centre ahead of the rider, so rooms are built before they are close.
     const lead = on && roomLeadOn() ? this.motion.direction : null;
-    const rooms = shop3dInteriorsOn() && nearRoomsOn() ? nearRoomTiles(ledPoint([lng, lat], lead, ROOM_LEAD_M), this.roomTiles) : new Set<string>();
-    const cells = shop3dInteriorsOn() && nearRoomsOn() && shopCellRoomsOn() ? nearCellRoomTiles(ledPoint([lng, lat], lead, CELL_ROOM_LEAD_M), this.cellRoomTiles) : new Set<string>();
+    const rooms = shop3dInteriorsOn() && nearRoomsOn() && !roomKitAll() ? nearRoomTiles(ledPoint([lng, lat], lead, ROOM_LEAD_M), this.roomTiles) : new Set<string>();
+    const cells = shop3dInteriorsOn() && nearRoomsOn() && shopCellRoomsOn() && !roomKitAll() ? nearCellRoomTiles(ledPoint([lng, lat], lead, CELL_ROOM_LEAD_M), this.cellRoomTiles) : new Set<string>();
     const cellsChanged = cells.size !== this.cellRoomTiles.size || [...cells].some(k => !this.cellRoomTiles.has(k));
     if (cellsChanged) this.cellRoomTiles = cells;
     const boatsNear = this.boatNearTiles.size ? nearBoatTiles([lng, lat], this.boatNearTiles, this.nearBoatKeys) : new Set<string>();
     const boatsChanged = boatsNear.size !== this.nearBoatKeys.size || [...boatsNear].some(k => !this.nearBoatKeys.has(k));
     if (boatsChanged) this.nearBoatKeys = boatsNear;
-    const roomsChanged = rooms.size !== this.roomTiles.size || [...rooms].some(k => !this.roomTiles.has(k)) || cellsChanged || boatsChanged;
+    const roomsChanged = rooms.size !== this.roomTiles.size || [...rooms].some(k => !this.roomTiles.has(k)) || cellsChanged || boatsChanged || this.roomWaitsChanged;
+    this.roomWaitsChanged = false;
     if (roomsChanged) this.roomTiles = rooms;
     if (!roomsChanged && next.length === this.detailTiles.size && next.every(k => this.detailTiles.has(k))) return;
     this.detailTiles = new Set(next);
@@ -1968,6 +1972,13 @@ export class ThreeBuildings {
   private roomTiles = new Set<string>();
   /** The cell-room tier: z20 tiles whose stores build a `cellrooms:` chunk (shopCellRooms.ts nearCellRoomTiles). */
   private cellRoomTiles = new Set<string>();
+  /** `?roomKit=1`: the buildings whose installed walls still show a pane for a room of their own (one too shallow for the
+   *  kit, or of a trade it has no plan for). Only they build a room chunk: a job that lays the block out again, slowly. */
+  private roomWaits = new Set<string>(); private roomWaitsChanged = false;
+  private noteRoomWaits(ranges: ReadonlyArray<{ id: string }>): void {
+    const waits = new Set<string>(); for (const { id } of ranges) { const base = paneBase(id); if (base !== null) waits.add(base); }
+    for (const { id } of ranges) if (this.roomWaits.has(id) !== waits.has(id)) { if (waits.has(id)) this.roomWaits.add(id); else this.roomWaits.delete(id); this.roomWaitsChanged = true; }
+  }
   /** Frame budget notch 2: detail tiles beyond this many metres of the rider go back to coarse shells (null: the block). */
   private detailRingM: number | null = null;
   /** The notch's detail ring (engine/frameBudget.ts NotchSettings.detailRingM); a change regroups at once. */
@@ -2620,6 +2631,8 @@ export class ThreeBuildings {
     this.chunks.set(key, entry);
     if (key.startsWith('near:')) this.nearTilesDirty = true;
     this.scene.add(mesh);
+    if (chunk.kitRooms) this.roomKit?.setChunk(key, chunk.kitRooms);
+    if (this.roomKit && key.startsWith('near:')) this.noteRoomWaits(chunk.ranges);
     if (isRoomKey(key)) this.refreshRoomPanes();
     if (arriving || crossFade) this.fadeIn(key, mesh);
     if (crossFade && !this.fading.has(key)) this.dropOutgoing(key);
@@ -2878,6 +2891,7 @@ export class ThreeBuildings {
     if (!keepOutgoing) this.dropOutgoing(key);
     const held = this.chunks.get(key);
     if (!held) return;
+    this.roomKit?.setChunk(key, []);
     if (held.mesh && !(fadeOut && this.fades(key) && this.fadeOut(held.mesh, key.startsWith('near:') ? new Set(held.ranges.keys()) : undefined))) this.disposeMesh(held.mesh);
     this.chunks.delete(key);
     this.refreshSurveyedRoofOwnership();
@@ -2953,6 +2967,15 @@ export class ThreeBuildings {
     this.camera = camera;
     this.scene = scene;
     this.renderer = renderer;
+    if (roomKitOn() && !this.roomKit) {
+      // `?roomKit=1`: a shop's room stands at its building's lift, and only while its building draws (a hand-made building's bay: while its model does).
+      this.roomKit = new RoomKitLayer(THREE, {
+        base: 'room-kit', nearM: isTouchPointer(window as never) ? 6 : undefined, repaint: () => this.map.triggerRepaint(),
+        liftOf: (chunk, id) => { const entry = this.chunks.get(chunk), bay = retailBayBase(id); if (bay !== null && !this.hiddenBy.get('signature')?.has(bay)) return undefined; return !entry || this.hidden.has(id) || entry.lift?.pending.has(id) ? undefined : entry.lift?.applied.get(id) ?? 0; },
+      });
+      this.roomKit.warm(renderer, camera);
+    }
+    if (this.roomKit) scene.add(this.roomKit.root);
     // CPU copies are freed after upload, so a restored context needs fresh meshes: the shared frame calls
     // rebuildAfterContextLoss once its new renderer exists (onContextRestored).
     this.material = this.newMaterial();
@@ -3142,6 +3165,18 @@ export class ThreeBuildings {
     return true;
   }
 
+  /** The kit's rooms for this frame's eye and view (roomKit/layer.ts). */
+  private roomKit: RoomKitLayer | null = null;
+  private roomClip: any = null; private roomClipInverse: any = null;
+  private updateRoomKit(ctx: any): void {
+    if (!this.roomKit) return;
+    const clip = this.roomClip ??= new this.THREE.Matrix4();
+    clip.multiplyMatrices(ctx.clipFromWorld, ctx.worldFromMercator).multiply(this.transform);
+    // The eye is the one point the projection sends to x = y = w = 0: the inverse's third column.
+    const v = (this.roomClipInverse ??= new this.THREE.Matrix4()).copy(clip).invert().elements;
+    this.roomKit.update({ x: v[8] / v[11], y: v[9] / v[11], z: v[10] / v[11] }, clip);
+  }
+
   /**
    * Draw in the page's shared three.js frame instead of an own custom layer:
    * one renderer, scene and light rig with the landmarks, trees and vehicles,
@@ -3168,6 +3203,7 @@ export class ThreeBuildings {
         if (this.atlasAerial) this.tickAtlasAerial(ctx);
         // Picking (inspectAtScreen) raycasts world-space meshes with this projection.
         camera.projectionMatrix.copy(ctx.clipFromWorld);
+        this.updateRoomKit(ctx);
         return true;
       },
     }, { order: options.order ?? 0 });

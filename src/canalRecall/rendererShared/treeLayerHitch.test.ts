@@ -12,6 +12,8 @@ const g = globalThis as any;
 g.window ??= g; g.window.CanalRecallThree = { THREE };
 g.location ??= { href: 'http://localhost/canal-drive/', search: '' };
 g.document ??= {};
+// The detail step is the faceted crowns' (`?treeStyle=0`); the leafy models have near and far meshes instead.
+g.__canalRecallTreeStyle = '0';
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 const tileKey = (lng: number, lat: number) => `15/${Math.floor((lng + 180) / 360 * 32768)}/${Math.floor((1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 * 32768)}`;
@@ -95,6 +97,23 @@ for (const swap of [true, false]) {
     assert.ok(layer.debugHook.count > 0);
   });
 }
+
+test('leafy models: every tree drawn once, by its own kind, near or far; the detail step leaves them alone', async () => {
+  g.__canalRecallTreeStyle = 'lush';
+  try {
+    const { layer, view, ctx, draw } = await layerAt({ treesRedetailSwap: true });
+    const seen = (ds: { key: string; count: number; shadow?: boolean }[]) => ds.filter(d => !d.shadow && d.count > 0);
+    const before = seen(draw());
+    assert.ok(before.length > 0);
+    assert.deepEqual([...new Set(before.map(d => d.key.split('-')[1]))].sort(), ['airy', 'dome', 'elm', 'plane']);
+    assert.ok(before.every(d => d.key.startsWith('tree-')), 'no faceted crowns or bare trunks beside the models');
+    const total = before.reduce((n, d) => n + d.count, 0);
+    view.zoom = 18.4; ctx.zoom = 18.4; layer.update();
+    assert.equal(seen(draw()).reduce((n, d) => n + d.count, 0), total);
+    layer.remove();
+    assert.equal(layer.geometries.size, 0); assert.equal(layer.materials.size, 0);
+  } finally { g.__canalRecallTreeStyle = '0'; }
+});
 
 test('HookRing: per-frame hook stats over a window', () => {
   const r = new HookRing(8);

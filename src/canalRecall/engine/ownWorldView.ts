@@ -1568,7 +1568,7 @@ export class OwnWorldView implements WorldViewOracles {
   /** Lane R5-F (#266): this frame's aerial power decision, applied to the frame host and the shared frame. */
   private applyAerialPower(view: { lngLat: [number, number]; zoom: number; bearing: number; detached?: boolean; introFlat: number }, pitch: number): void {
     const d = this._aerialPower!.update({
-      now: performance.now(), aerial: view.introFlat === 0 && isAerialView(view.zoom, pitch, view.lngLat[1]), detached: !!view.detached,
+      now: performance.now(), aerial: !this.fpsDrawn && view.introFlat === 0 && isAerialView(view.zoom, pitch, view.lngLat[1]), detached: !!view.detached,
       high: view.introFlat === 0 && eyeHeightM(view.zoom, pitch, view.lngLat[1]) >= AERIAL_EYE_MIN_M,
       lng: view.lngLat[0], lat: view.lngLat[1], zoom: view.zoom, pitch, bearing: view.bearing,
     });
@@ -1738,7 +1738,9 @@ export class OwnWorldView implements WorldViewOracles {
       // S4 corridor 2.8 km from the rider drew from the far ring, no ballast beds); `?groundView=0` follows the rider.
       this._ownGround.update(groundCentre(view, this.groundView), view.introFlat > 0 ? 0 : view.zoom, pitch, view.lngLat);
       lap('ground update: own ground');
-      const aerialGround = this.groundBasesAerialOn && view.introFlat === 0 && isAerialView(view.zoom, pitch, view.lngLat[1]);
+      // First person never flies: `view.zoom` is still the chase camera's there, and a phone's far one with the eye's flat
+      // pitch read as aerial, so nothing was ever set down on its ground (2 m of air under the Vondelpark's trees).
+      const aerialGround = this.groundBasesAerialOn && !fps && view.introFlat === 0 && isAerialView(view.zoom, pitch, view.lngLat[1]);
       this.syncGroundConsumers(phases ? lap : undefined, aerialGround, view.lngLat);
     }
     lap('ground update');
@@ -1760,7 +1762,7 @@ export class OwnWorldView implements WorldViewOracles {
     this.lastSubject = view.subject;
     this._threeBuildings?.setDetailCentre?.(view.subject[0], view.subject[1]);
     // A paced delivery (`?arrivalPace=features`) waiting when the view comes down is handed over now.
-    if (this._featureDelivery?.waiting && !isAerialView(view.zoom, pitch, view.lngLat[1])) this._featureDelivery.flush();
+    if (this._featureDelivery?.waiting && (fps || !isAerialView(view.zoom, pitch, view.lngLat[1]))) this._featureDelivery.flush();
     lap('building detail centre');
     this.extras.tick();
     lap('extras tick');

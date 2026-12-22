@@ -170,7 +170,7 @@ export function clampDeckGrade(s: Float64Array, h: Float64Array, deck: readonly 
 const smoothstep = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 
 /** How far beside a deck's footprint it can reach the surface: its lateral blend, wider beside a bank climb. */
-const deckPad = (p: DeckProfile): number => (p.banks ? BANK_SIDE_MAX_M : DECK_BLEND_M);
+export const deckPad = (p: DeckProfile): number => (p.banks ? BANK_SIDE_MAX_M : DECK_BLEND_M);
 /** Is station `s` inside one of the deck's bank-climb ranges (DeckProfile.banks)? */
 const inBank = (p: DeckProfile, s: number): boolean => !!p.banks && p.banks.some(([a, b]) => s >= a && s <= b);
 /** The lateral blend at station `s`, `rise` metres of deck over the relief (BANK_SIDE_GRADE beside a bank climb). */

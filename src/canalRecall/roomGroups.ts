@@ -18,8 +18,8 @@ export class RoomGrouper {
   /** Neighbour searches made (tests and diagnostics). */
   searches = 0;
 
-  /** `groups` plus a `rooms:<z18>` and `cellrooms:<z20>` list of the shops of its `near:` lists whose tile is in `tiles` / `cellTiles`. */
-  group(groups: Map<string, Feature[]>, tiles: ReadonlySet<string>, cellTiles: ReadonlySet<string> = new Set()): Map<string, Feature[]> {
+  /** `groups` plus a `rooms:<z18>` and `cellrooms:<z20>` list of the shops of its `near:` lists whose tile is in `tiles` / `cellTiles`; `waits`: only these shops still need a room. */
+  group(groups: Map<string, Feature[]>, tiles: ReadonlySet<string>, cellTiles: ReadonlySet<string> = new Set(), waits: ReadonlySet<string> | null = null): Map<string, Feature[]> {
     // Room key -> its stores, by the `near:` list they came from.
     const rooms = new Map<string, Map<Feature[], Feature[]>>();
     const specs = specRoomsOn(), byCell = cellRoomCellsOn(), layout = roomLayoutOn(), facing = roomFacingOn();
@@ -35,6 +35,7 @@ export class RoomGrouper {
         // Lane 2d-f (specRooms.ts): a storefront spec's open windows have cell rooms only (no template room).
         const specGlass = !!f.properties.frontGlass && specs;
         if (!f.properties.shopTemplate && !specGlass) continue;
+        if (waits && !waits.has(String(f.properties.id ?? ''))) continue; // the shared kit furnished every bay of it
         const rk = f.properties.shopTemplate ? roomTileOfFeature(f) : null;
         if (rk && tiles.has(rk)) add(ROOMS_PREFIX + rk, f);
         // The cell-room tier (shopCellRooms.ts): the store's cell rooms, by its footprint centre's z20 tile; with

@@ -310,6 +310,22 @@ test('BakedCoarse: a cell left behind before its ground came is fetched and lift
   assert.equal(m.geometry.getAttribute('position').array[3 * 3 + 2], plain[3 * 3 + 2] - 5, "'a' stands on its ground, not at z 0");
 });
 
+test('BakedCoarse: a building whose ground has not loaded stands with its neighbours, then on its own ground (Bloemendalergouw)', async () => {
+  const h = harness(['0_0']);
+  const baked = new BakedCoarse(h.host, { now: () => NOW, budget: { cells: 10, triangles: 1e6 } });
+  delete h.bases.c; h.bases.a = -2.5; h.bases.b = -2.5;
+  baked.update(centre[0], centre[1], true);
+  baked.plan(new Set(['0_0']));
+  await settle(); await settle();
+  const z = h.added[0].geometry.getAttribute('position').array, range = bakedCellArrays(shel(), ['a', 'b', 'c'], false).ranges.find(r => r.id === 'c')!, c = range.start * 3 + 2, z0 = z[c];
+  baked.refreshBases(4);
+  assert.ok(Math.abs(z[c] - (z0 - 2.5)) < 1e-6, `'c' stands at its neighbours' -2.5 m, not at 0 (${z[c] - z0})`);
+  assert.equal(baked.stats().liftPending, 1, 'and still waits for its own ground');
+  h.bases.c = -3;
+  baked.refreshShellBases({ ms: 4, restart: true });
+  assert.ok(Math.abs(z[c] - (z0 - 3)) < 1e-6, 'its own ground came');
+});
+
 test('BakedCoarse: at street level a near cell keeps its positions and lifts buildings onto their base in slices', async () => {
   const h = harness(['0_0']);
   const baked = new BakedCoarse(h.host, { now: () => NOW, budget: { cells: 10, triangles: 1e6 } });
