@@ -3,16 +3,16 @@
  "face": "bilder-161281-157756",
  "chunks": [
   {
-   "seq": 139,
+   "seq": 213,
    "entry": {
     "id": "chunk-face-bilder-161281-157756",
     "category": "street-survey",
     "name": "face-bilder-161281-157756",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bilder-161281-157756.glb?asset=cfa144374fffbadc",
-    "sha256": "cfa144374fffbadcd772b4b10f942760fe74d1d333b374d9327b8fed7f29fa61",
-    "bytes": 80564,
-    "triangles": 2766,
-    "primitives": 11,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bilder-161281-157756.glb?asset=d69d7dbbf02cf2b9",
+    "sha256": "d69d7dbbf02cf2b9d2f659340f6bb9e57c8ad6748af53ba9f2f02e8923e505c9",
+    "bytes": 82328,
+    "triangles": 2860,
+    "primitives": 12,
     "instance": {
      "anchor": [
       4.871312227025089,
@@ -23,7 +23,7 @@
     },
     "bounds": {
      "min": [
-      -12.768,
+      -12.85,
       0,
       -13.016
      ],
@@ -112,7 +112,7 @@
       },
       "bounds": {
        "min": [
-        -12.768,
+        -12.85,
         0,
         -4.663
        ],
@@ -122,7 +122,7 @@
         0.401
        ]
       },
-      "triangles": 1628,
+      "triangles": 1724,
       "ranges": [
        {
         "primitive": 0,
@@ -137,45 +137,50 @@
        {
         "primitive": 2,
         "firstTriangle": 0,
-        "triangleCount": 97
+        "triangleCount": 137
        },
        {
         "primitive": 3,
         "firstTriangle": 0,
-        "triangleCount": 4
+        "triangleCount": 252
        },
        {
         "primitive": 4,
         "firstTriangle": 0,
-        "triangleCount": 108
+        "triangleCount": 84
        },
        {
         "primitive": 5,
         "firstTriangle": 0,
-        "triangleCount": 84
+        "triangleCount": 30
        },
        {
         "primitive": 6,
         "firstTriangle": 0,
-        "triangleCount": 1020
+        "triangleCount": 888
        },
        {
         "primitive": 7,
         "firstTriangle": 0,
-        "triangleCount": 12
+        "triangleCount": 10
        },
        {
         "primitive": 8,
         "firstTriangle": 0,
-        "triangleCount": 204
+        "triangleCount": 12
        },
        {
         "primitive": 9,
         "firstTriangle": 0,
-        "triangleCount": 21
+        "triangleCount": 212
        },
        {
         "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 21
+       },
+       {
+        "primitive": 11,
         "firstTriangle": 0,
         "triangleCount": 6
        }
@@ -203,7 +208,7 @@
         0.4
        ]
       },
-      "triangles": 1138,
+      "triangles": 1136,
       "ranges": [
        {
         "primitive": 0,
@@ -217,36 +222,36 @@
        },
        {
         "primitive": 2,
-        "firstTriangle": 97,
-        "triangleCount": 95
+        "firstTriangle": 137,
+        "triangleCount": 93
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 252,
+        "triangleCount": 252
        },
        {
         "primitive": 4,
-        "firstTriangle": 108,
-        "triangleCount": 36
-       },
-       {
-        "primitive": 5,
         "firstTriangle": 84,
         "triangleCount": 72
        },
        {
         "primitive": 6,
-        "firstTriangle": 1020,
-        "triangleCount": 704
-       },
-       {
-        "primitive": 8,
-        "firstTriangle": 204,
-        "triangleCount": 136
+        "firstTriangle": 888,
+        "triangleCount": 488
        },
        {
         "primitive": 9,
+        "firstTriangle": 212,
+        "triangleCount": 136
+       },
+       {
+        "primitive": 10,
         "firstTriangle": 21,
         "triangleCount": 13
        },
        {
-        "primitive": 10,
+        "primitive": 11,
         "firstTriangle": 6,
         "triangleCount": 10
        }
@@ -254,10 +259,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "cfa144374fffbadc",
+     "sourceHash": "d69d7dbbf02cf2b9",
      "buildVersion": 4,
-     "bytes": 34448,
-     "triangles": 1500
+     "bytes": 34888,
+     "triangles": 1498
     }
    }
   }

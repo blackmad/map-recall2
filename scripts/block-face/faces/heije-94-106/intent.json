@@ -21,6 +21,7 @@
  "houses": [
   {
    "pandId": "0363100012104660",
+   "returns": {"upper": [{"street": "Jacob van Lennepkade", "read": "windows", "perStorey": 3, "evidence": {"source": "panorama", "pano": "recording_2025-07-31_08-29-06_00253", "capturedAt": "2025-07-31", "readBy": "Claude (windowless walls 2026-12-22)", "read": "3 windows a storey"}}], "ground": [{"street": "Jacob van Lennepkade", "finish": "brick", "openings": "p", "evidence": {"source": "panorama", "pano": "recording_2025-07-31_08-29-06_00253", "capturedAt": "2025-07-31", "readBy": "Claude (windowless walls 2026-12-22)", "read": "the ground storey's shop windows and doors (drawn from wall-windows.json)"}}]},
    "slug": "heije-104660",
    "address": "Jan Pieter Heijestraat 108",
    "design": {
@@ -33,14 +34,37 @@
       "gable": "cornice",
       "cornice": "bracketed",
       "doorBay": 0,
-      "windows": "t-window",
+      "windows": "sash-1-over-1",
       "bays": 5,
-      "gridAt": {"from": 0.30, "to": 0.99},
+      "gridAt": {
+       "from": 0.3,
+       "to": 0.99
+      },
       "storeys": 4,
-      "storeyHeights": [3.8, 3.4, 3.4, 3.4],
-      "windowHead": {"kind": "segmental", "archRing": {"colour": "stone", "keystone": true}},
+      "storeyHeights": [
+       5.6,
+       3.4,
+       3.4,
+       3.4
+      ],
+      "windowHead": {
+       "kind": "segmental",
+       "archRing": {
+        "colour": "stone",
+        "keystone": true
+       }
+      },
       "dormers": 2,
-      "dormerAt": [{"from": 0.38, "to": 0.49}, {"from": 0.68, "to": 0.79}],
+      "dormerAt": [
+       {
+        "from": 0.38,
+        "to": 0.49
+       },
+       {
+        "from": 0.68,
+        "to": 0.79
+       }
+      ],
       "dormerStyle": "pediment",
       "dormerBody": "stone",
       "roofFront": "mansard",
@@ -48,7 +72,14 @@
       "retailSlot": {
        "paint": "#dcdad2",
        "head": "round"
-      }
+      },
+      "windowShare": 0.42,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "palette": {
@@ -99,14 +130,42 @@
       "windows": "t-window",
       "bays": 3,
       "storeys": 4,
-      "storeyHeights": [3.4, 3.2, 3.1, 3.1],
-      "windowHead": {"kind": "segmental", "archRing": {"colour": "stone", "keystone": true}},
-      "tower": {"bays": {"from": 1, "to": 1}, "rise": 0.9, "cap": "flat", "lights": "per-axis", "lightRise": 0.55, "lightSill": 0.2},
+      "storeyHeights": [
+       3.4,
+       3.2,
+       3.1,
+       3.1
+      ],
+      "windowHead": {
+       "kind": "segmental",
+       "archRing": {
+        "colour": "stone",
+        "keystone": true
+       }
+      },
+      "tower": {
+       "bays": {
+        "from": 1,
+        "to": 1
+       },
+       "rise": 0.9,
+       "cap": "flat",
+       "lights": "per-axis",
+       "lightRise": 0.55,
+       "lightSill": 0.2
+      },
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
        "paint": "#2e3028"
-      }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "palette": {
@@ -191,15 +250,39 @@
       "gable": "cornice",
       "cornice": "heavy",
       "doorBay": 0,
-      "windows": "t-window",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 4,
-      "storeyHeights": [3.4, 3.1, 3.1, 3.0],
+      "storeyHeights": [
+       3.4,
+       3.1,
+       3.1,
+       3.0
+      ],
       "bands": "painted",
-      "bandLines": ["sill", "head"],
-      "bandHeights": {"sill": 0.1, "head": 0.12},
-      "bandStoreys": [1, 2, 3],
-      "balconies": {"storeys": [1, 2], "bays": [1], "style": "guard"},
+      "bandLines": [
+       "sill",
+       "head"
+      ],
+      "bandHeights": {
+       "sill": 0.1,
+       "head": 0.12
+      },
+      "bandStoreys": [
+       1,
+       2,
+       3
+      ],
+      "balconies": {
+       "storeys": [
+        1,
+        2
+       ],
+       "bays": [
+        1
+       ],
+       "style": "guard"
+      },
       "dormers": 1,
       "dormerStyle": "pediment",
       "dormerBody": "stone",
@@ -207,7 +290,17 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#262826"
-      }
+      },
+      "windowShare": 0.69,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      },
      {
       "id": "front1",
@@ -218,15 +311,39 @@
       "gable": "cornice",
       "cornice": "heavy",
       "doorBay": null,
-      "windows": "t-window",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 4,
-      "storeyHeights": [3.4, 3.1, 3.1, 3.0],
+      "storeyHeights": [
+       3.4,
+       3.1,
+       3.1,
+       3.0
+      ],
       "bands": "painted",
-      "bandLines": ["sill", "head"],
-      "bandHeights": {"sill": 0.1, "head": 0.12},
-      "bandStoreys": [1, 2, 3],
-      "balconies": {"storeys": [1, 2], "bays": [1], "style": "guard"},
+      "bandLines": [
+       "sill",
+       "head"
+      ],
+      "bandHeights": {
+       "sill": 0.1,
+       "head": 0.12
+      },
+      "bandStoreys": [
+       1,
+       2,
+       3
+      ],
+      "balconies": {
+       "storeys": [
+        1,
+        2
+       ],
+       "bays": [
+        1
+       ],
+       "style": "guard"
+      },
       "dormers": 1,
       "dormerStyle": "pediment",
       "dormerBody": "stone",
@@ -234,7 +351,17 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#262826"
-      }
+      },
+      "windowShare": 0.69,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "palette": {
@@ -283,12 +410,32 @@
       "gable": "cornice",
       "cornice": "simple",
       "doorBay": 0,
-      "windows": "t-window",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 4,
-      "storeyHeights": [3.3, 3.1, 3.1, 3.0],
-      "windowHead": {"kind": "segmental", "archRing": {"colour": "stone", "widthCourses": 2}},
-      "balconies": {"storeys": [1, 2], "bays": [1], "style": "guard"},
+      "storeyHeights": [
+       3.3,
+       3.1,
+       3.1,
+       3.0
+      ],
+      "windowHead": {
+       "kind": "segmental",
+       "archRing": {
+        "colour": "stone",
+        "widthCourses": 2
+       }
+      },
+      "balconies": {
+       "storeys": [
+        1,
+        2
+       ],
+       "bays": [
+        1
+       ],
+       "style": "guard"
+      },
       "dormers": 1,
       "dormerStyle": "pediment",
       "dormerBody": "stone",
@@ -296,7 +443,17 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#467a32"
-      }
+      },
+      "windowShare": 0.66,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      },
      {
       "id": "front1",
@@ -307,18 +464,58 @@
       "gable": "cornice",
       "cornice": "simple",
       "doorBay": 2,
-      "windows": "t-window",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 4,
-      "storeyHeights": [3.3, 3.1, 3.1, 3.0],
-      "windowHead": {"kind": "segmental", "archRing": {"colour": "stone", "widthCourses": 2}},
-      "balconies": {"storeys": [1, 2], "bays": [1], "style": "guard"},
-      "tower": {"bays": {"from": 1, "to": 2}, "rise": 0.85, "cap": "flat", "lights": "per-axis", "lightRise": 0.55, "lightSill": 0.15},
+      "storeyHeights": [
+       3.3,
+       3.1,
+       3.1,
+       3.0
+      ],
+      "windowHead": {
+       "kind": "segmental",
+       "archRing": {
+        "colour": "stone",
+        "widthCourses": 2
+       }
+      },
+      "balconies": {
+       "storeys": [
+        1,
+        2
+       ],
+       "bays": [
+        1
+       ],
+       "style": "guard"
+      },
+      "tower": {
+       "bays": {
+        "from": 1,
+        "to": 2
+       },
+       "rise": 0.85,
+       "cap": "flat",
+       "lights": "per-axis",
+       "lightRise": 0.55,
+       "lightSill": 0.15
+      },
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
        "paint": "#68a244"
-      }
+      },
+      "windowShare": 0.66,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "palette": {
@@ -354,6 +551,7 @@
   },
   {
    "pandId": "0363100012116622",
+   "returns": {"upper": [{"street": "Jacob van Lennepstraat", "read": "windows", "perStorey": 3, "evidence": {"source": "panorama", "pano": "recording_2025-07-31_08-29-06_00235", "capturedAt": "2025-07-31", "readBy": "Claude (windowless walls 2026-12-22)", "read": "3 windows a storey"}}], "ground": [{"street": "Jacob van Lennepstraat", "finish": "brick", "openings": "p", "evidence": {"source": "panorama", "pano": "recording_2025-07-31_08-29-06_00235", "capturedAt": "2025-07-31", "readBy": "Claude (windowless walls 2026-12-22)", "read": "the ground storey's shop windows and doors (drawn from wall-windows.json)"}}]},
    "slug": "heije-116622",
    "address": "Jan Pieter Heijestraat 94A",
    "design": {
@@ -368,16 +566,40 @@
       "doorBay": 0,
       "windows": "t-window",
       "bays": 2,
-      "storeyWindowWidths": {"1": 0.95, "2": 0.95, "3": 0.95},
+      "storeyWindowWidths": {
+       "1": 0.95,
+       "2": 0.95,
+       "3": 0.95
+      },
       "storeys": 4,
-      "storeyHeights": [3.5, 3.4, 3.4, 3.3],
-      "windowHead": {"kind": "segmental", "archRing": {"colour": "wall", "widthCourses": 2}},
-      "wallAnchors": {"storeys": [1, 2, 3]},
+      "storeyHeights": [
+       4.17,
+       3.4,
+       3.4,
+       3.3
+      ],
+      "windowHead": {
+       "kind": "segmental",
+       "archRing": {
+        "colour": "wall",
+        "widthCourses": 2
+       }
+      },
+      "wallAnchors": {
+       "storeys": [
+        1,
+        2,
+        3
+       ]
+      },
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
        "paint": "#202220",
-       "residentialDoor": {"side": "left", "colour": "#4e3422"},
+       "residentialDoor": {
+        "side": "left",
+        "colour": "#4e3422"
+       },
        "shopShare": 0.78
       }
      }

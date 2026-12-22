@@ -29,6 +29,7 @@
  * Geometry: the return wall's triangles are clipped to the painted rectangle; the inside goes to its own mesh
  * (`shell/return-grid`, the wall's colour, metre UVs along the wall, material `windowGrid` + `chunkReturn`), the rest
  * stays where it was. No window triangle is added; the clip adds a handful of wall triangles per return.
+ * Since 22 December 2026 the grid only says where the windows go: each is a real hole with frame and glass (`returnRealWindowsOn`).
  * Off (`CHUNK_RETURNS=0`): nothing here runs and every face compiles byte-identical.
  */
 import fs from 'node:fs';
@@ -36,7 +37,7 @@ import * as T from 'three';
 import type { BuildingFacts } from '../buildingRecipe/facts.ts';
 import { pointInRing } from '../buildingRecipe/facts.ts';
 import { lngLatToRd, NSGI_ALIGNMENT_M, rdToLngLat } from '../facade/rdNew.ts';
-import { WINDOW_GRID_BAY_M, WINDOW_GRID_BOX, WINDOW_GRID_STOREY_M } from '../look/windowGridGlsl.ts';
+import { WINDOW_GRID_BAY_M, WINDOW_GRID_BOX, WINDOW_GRID_STOREY_M, windowGridDefaults, windowGridLook } from '../look/windowGridGlsl.ts';
 import { rearEdges, wallAt } from './rear.ts';
 import { swatch } from '../buildingRecipe/intent.ts';
 import { SUNLIT_WHITE_LUMA } from '../look/measuredWhitePoints.ts';
@@ -80,7 +81,7 @@ export interface ReturnEdgeReport {
   /** The return wall's stated colour (round 54, `returns.wall`): finish, the raw colour and its panorama. */
   wall?: { finish: ReturnWallStatement['finish']; colour: string; pano: string; notDrawn?: string };
 }
-export interface ReturnReport { pandId: string; edges: ReturnEdgeReport[]; windows: number; trianglesAdded: number; blankEvidence?: string }
+export interface ReturnReport { pandId: string; edges: ReturnEdgeReport[]; windows: number; trianglesAdded: number; blankEvidence?: string; /** Triangles of the upper windows and the cuts they make in the wall (their own budget, compile.ts). */ windowTriangles?: number }
 
 export interface ReturnOptions {
   /** Face neighbours' facts (party walls inside the face). */
@@ -628,8 +629,41 @@ function wallPainter(group: T.Group, inv: T.Matrix4, w: WallFrame) {
   return { quad, flat, jamb, add, addWith };
 }
 
-/** A ground opening on the return: a rectangle cut through the wall (s along it, y up), its glazing bars at `bars` (s). */
-export interface ReturnOpening { kind: 'window' | 'transom' | 'door'; s0: number; s1: number; y0: number; y1: number; bars: number[] }
+/**
+ * `RETURN_REAL_WINDOWS=0` (node; globalThis.__canalRecallReturnRealWindows = false): a return's upper windows are the shader's painted grid, as
+ * before 22 December 2026. On (the default): each is a hole in the wall with its frame, bars and glass, like the front's. From the bike the
+ * painted ones read as blurry stickers on 74 of the 291 street blocks (triage of 22 December).
+ */
+export function returnRealWindowsOn(): boolean {
+  const g = globalThis as { __canalRecallReturnRealWindows?: boolean; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallReturnRealWindows === 'boolean') return g.__canalRecallReturnRealWindows;
+  return g.process?.env?.RETURN_REAL_WINDOWS !== '0';
+}
+
+/** An opening on the return: a rectangle cut through the wall (s along it, y up), its glazing bars at `bars` (s) and its cross bar at `rail` (y). */
+export interface ReturnOpening { kind: 'window' | 'transom' | 'door'; s0: number; s1: number; y0: number; y1: number; bars: number[]; rail?: number }
+
+/** An upper window wider than this gets a middle bar every LIGHT_M; one taller than RAIL_MIN_M a cross bar at two thirds, as the front's sashes. */
+export const RETURN_WINDOW = { lightM: 1.3, railMinM: 1.3, railAt: 0.66, wallShare: 0.995 } as const;
+/** Area of flat triangle positions (m2). */
+export function triangleArea(p: readonly number[]): number {
+  let a = 0;
+  for (let i = 0; i + 8 < p.length; i += 9) {
+    const u = [0, 1, 2].map(c => p[i + 3 + c] - p[i + c]), v = [0, 1, 2].map(c => p[i + 6 + c] - p[i + c]);
+    a += Math.hypot(u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]) / 2;
+  }
+  return a;
+}
+/** The upper storeys' windows where the painted grid had them: one per bay and storey, `box` in fractions of the cell (x0, y0, x1, y1). */
+export function returnUpperOpenings(w: { sa: number; bayM: number; bays: number; y0: number; storeyM: number; storeys: number; box: readonly number[] }): ReturnOpening[] {
+  const out: ReturnOpening[] = [], [x0, b0, x1, b1] = w.box, width = (x1 - x0) * w.bayM, height = (b1 - b0) * w.storeyM, lights = Math.max(1, Math.round(width / RETURN_WINDOW.lightM));
+  for (let k = 0; k < w.storeys; k++) for (let j = 0; j < w.bays; j++) {
+    const s0 = w.sa + (j + x0) * w.bayM, y0 = w.y0 + (k + b0) * w.storeyM;
+    out.push({ kind: 'window', s0, s1: s0 + width, y0, y1: y0 + height, bars: Array.from({ length: lights - 1 }, (_, i) => s0 + width * (i + 1) / lights),
+      ...(height > RETURN_WINDOW.railMinM ? { rail: y0 + height * RETURN_WINDOW.railAt } : {}) });
+  }
+  return out;
+}
 /**
  * Return openings stand in holes (round 52), as the kit's fronts do: the hole's reveals run `revealM` into the wall, a frame
  * ring and its bars stand `frameInM` in, the glass (or the door leaf, `leafInM`) fills the hole at the back. The GLB audit
@@ -666,7 +700,7 @@ export function returnOpenings(plan: ReturnGroundPlan, w: { sa: number; bayM: nu
 }
 
 /** Draw the openings in their holes (reveals, frame ring, bars, glass or leaf) and a stated band; triangles added. */
-function addReturnOpenings(group: T.Group, inv: T.Matrix4, plan: ReturnGroundPlan, ops: ReturnOpening[], w: WallFrame & { sa: number; sb: number; topY: number; frame: string; reveal: T.Material; revealData: Record<string, unknown> }): number {
+function addReturnOpenings(group: T.Group, inv: T.Matrix4, plan: Pick<ReturnGroundPlan, 'door' | 'geom'>, ops: ReturnOpening[], w: WallFrame & { sa: number; sb: number; topY: number; frame: string; reveal: T.Material; revealData: Record<string, unknown> }): number {
   const R = RETURN_RECESS, wp = wallPainter(group, inv, w);
   const reveal: number[] = [], frame: number[] = [], glass: number[] = [], doorFrame: number[] = [], leaf: number[] = [];
   for (const o of ops) {
@@ -682,7 +716,10 @@ function addReturnOpenings(group: T.Group, inv: T.Matrix4, plan: ReturnGroundPla
     wp.quad(ring, o.s1 - f, o.s1, o.y0, o.y1, zf);
     wp.quad(ring, o.s0 + f, o.s1 - f, o.y1 - f, o.y1, zf);
     if (!door) wp.quad(ring, o.s0 + f, o.s1 - f, o.y0, o.y0 + f, zf);
-    for (const x of o.bars) wp.quad(ring, x - R.barM / 2, x + R.barM / 2, o.y0 + (door ? 0 : f), o.y1 - f, zf);
+    // The upright bars stop at the cross bar: no two frame faces over each other.
+    const spans = o.rail === undefined ? [[o.y0 + (door ? 0 : f), o.y1 - f]] : [[o.y0 + f, o.rail - R.barM / 2], [o.rail + R.barM / 2, o.y1 - f]];
+    for (const x of o.bars) for (const [b0, b1] of spans) wp.quad(ring, x - R.barM / 2, x + R.barM / 2, b0, b1, zf);
+    if (o.rail !== undefined) wp.quad(ring, o.s0 + f, o.s1 - f, o.rail - R.barM / 2, o.rail + R.barM / 2, zf);
   }
   let tris = wp.addWith(reveal, w.reveal, { surface: 'wall', ...w.revealData }, 'shell/return-reveal')
     + wp.add(frame, w.frame, 'trim', 'shell/return-window-frame') + wp.add(glass, STATED_GROUND.glass, 'glass', 'shell/return-window-glass')
@@ -795,7 +832,17 @@ export function addReturnGrid(group: T.Group, facts: BuildingFacts, anchorRD: [n
     const yg0 = y0 - h[groundN - 1];
     // Clip the shell wall triangles of this plane: the upper rectangle to the grid, the ground bays to theirs.
     const gridPos: number[] = [], gridNrm: number[] = [], groundPos: number[] = [], groundNrm: number[] = [], finishPos: number[] = [], finishNrm: number[] = [];
-    const rects: { rect: { s0: number; s1: number; y0: number; y1: number }; pos: number[]; nrm: number[] }[] = drawUpper ? [{ rect: { s0: sa, s1: sb, y0, y1 }, pos: gridPos, nrm: gridNrm }] : [];
+    const extras = look ? returnGridExtras(look.widthM, look.heightM, bayM, storeyM) : null;
+    // Real windows (returnRealWindowsOn): holes where the painted grid drew its boxes, and the wall between them stays the wall it was.
+    const real = drawUpper && returnRealWindowsOn();
+    const upper = real ? returnUpperOpenings({ sa, bayM, bays, y0, storeyM, storeys: k, box: windowGridLook(extras ? { ...extras } : null)?.box ?? windowGridDefaults().box }) : [];
+    // The copied ground's windows likewise (a stated ground's openings are already geometry). Wider than the bay allows: 0.85 of it.
+    const gExtras = groundPlan?.bays ? returnGridExtras(groundPlan.window ? Math.min(groundPlan.window.widthM, 0.85 * gBayM) : null, groundPlan.window?.heightM ?? null, gBayM, h[groundN - 1]) : null;
+    const realGround = returnRealWindowsOn() && !!groundPlan?.bays && !groundPlan.geom;
+    const groundBox = windowGridLook(gExtras ? { ...gExtras } : null)?.box ?? windowGridDefaults().box;
+    const groundUp = realGround ? groundPlan!.bays!.flatMap((kind, j) => (kind === 'window' ? returnUpperOpenings({ sa: sa + j * gBayM, bayM: gBayM, bays: 1, y0: yg0, storeyM: h[groundN - 1], storeys: 1, box: groundBox }) : [])) : [];
+    const cutWindows = [...upper, ...groundUp];
+    const rects: { rect: { s0: number; s1: number; y0: number; y1: number }; pos: number[]; nrm: number[] }[] = drawUpper && !real ? [{ rect: { s0: sa, s1: sb, y0, y1 }, pos: gridPos, nrm: gridNrm }] : [];
     // The return wall's own colour (round 54, `RETURN_WALL_COLOUR`): the statement for this street, else one naming none.
     const wallRead = returnWallColourOn() ? (opts.wall?.find(w => w.street && w.street === seen.name) ?? opts.wall?.find(w => !w.street)) : undefined;
     // A read held back (`notDrawn`, round 54c) is reported, never drawn: the return keeps the row's wall.
@@ -807,12 +854,12 @@ export function addReturnGrid(group: T.Group, facts: BuildingFacts, anchorRD: [n
     if (groundPlan?.bays && geom) {
       if (groundPlan.finish) rects.push({ rect: { s0: sa, s1: sb, y0: yg0 + geom.plinthM, y1: gTop }, pos: finishPos, nrm: finishNrm });
     } else if (groundPlan?.bays) {
-      groundPlan.bays.forEach((kind, j) => { if (kind === 'window') rects.push({ rect: { s0: sa + j * gBayM, s1: sa + (j + 1) * gBayM, y0: yg0, y1: y0 }, pos: groundPos, nrm: groundNrm }); });
+      if (!realGround) groundPlan.bays.forEach((kind, j) => { if (kind === 'window') rects.push({ rect: { s0: sa + j * gBayM, s1: sa + (j + 1) * gBayM, y0: yg0, y1: y0 }, pos: groundPos, nrm: groundNrm }); });
       if (groundPlan.finish) rects.push({ rect: { s0: sa, s1: sb, y0: yg0, y1: y0 }, pos: finishPos, nrm: finishNrm });
     }
     // The openings' holes come first: whatever wall, grid or facing lies there is cut away (round 52, RETURN_RECESS).
     const openings = groundPlan?.bays ? returnOpenings(groundPlan, { sa, bayM: gBayM, yg0, groundM: h[groundN - 1], topY: gTop }) : [];
-    rects.unshift(...openings.map(o => ({ rect: { s0: o.s0, s1: o.s1, y0: o.y0, y1: o.y1 }, pos: [] as number[], nrm: [] as number[] })));
+    rects.unshift(...[...openings, ...cutWindows].map(o => ({ rect: { s0: o.s0, s1: o.s1, y0: o.y0, y1: o.y1 }, pos: [] as number[], nrm: [] as number[] })));
     // Last: what the grid, the ground and the holes leave of the free span takes the stated colour.
     // A shop already on the return (kitRetail's corner shop) keeps its ground storey as it is: the colour starts above it.
     if (wallSt) rects.push({ rect: { s0: sa, s1: sb, y0: groundPlan?.report.plain === 'shop-on-return' ? y0 : -1e3, y1 }, pos: wallPos, nrm: wallNrm });
@@ -865,13 +912,28 @@ export function addReturnGrid(group: T.Group, facts: BuildingFacts, anchorRD: [n
       if (g !== g0) g.dispose();
       g0.dispose(); m.geometry = ng;
     }
-    if ((drawUpper && !gridPos.length) || !colour) { report.edges.push({ ...base, spanM: +spanM.toFixed(2), ...street, skipped: 'no-wall' }); continue; }
+    if ((drawUpper && !real && !gridPos.length) || !colour) { report.edges.push({ ...base, spanM: +spanM.toFixed(2), ...street, skipped: 'no-wall' }); continue; }
     // The wall's own measured tint and white point carry to the return (pass 5): the front and its return are one brick.
     const stMat = wallSt ? returnWallMaterial(wallSt) : null;
     if (stMat) colour = stMat.color.clone();
     const wallTint = stMat ? measuredOf(stMat) : pass5 && wallMat ? measuredOf(wallMat) : {};
     const stData = wallSt?.finish === 'render' ? { returnSlot: 'stucco' } : {};
     const inv = (group.matrixWorld.clone()).invert();
+    // A window stands only where the wall fills its whole box: over a notch, a low wing or a sloping gable edge the cut wall goes back.
+    const standing: ReturnOpening[] = [], standingGround: ReturnOpening[] = [], backPos: number[] = [], backNrm: number[] = [];
+    cutWindows.forEach((o, i) => {
+      const cut = rects[openings.length + i];
+      if (triangleArea(cut.pos) >= (o.s1 - o.s0) * (o.y1 - o.y0) * RETURN_WINDOW.wallShare) (i < upper.length ? standing : standingGround).push(o);
+      else { backPos.push(...cut.pos); backNrm.push(...cut.nrm); }
+    });
+    if (backPos.length) {
+      const bg = new T.BufferGeometry();
+      bg.setAttribute('position', new T.Float32BufferAttribute(backPos, 3));
+      bg.setAttribute('normal', new T.Float32BufferAttribute(backNrm, 3));
+      const bm = new T.Mesh(bg, stMat ?? wallMat ?? new T.MeshStandardMaterial({ color: colour, roughness: 0.9 }));
+      bm.name = 'shell/return-back'; bm.userData = { component: 'shell', surface: 'wall', pandId: facts.pandId, chunkReturn: true, ...stData };
+      bm.applyMatrix4(inv); group.add(bm);
+    }
     const gridMesh = (posA: number[], nrmA: number[], v0: number, sv: number, extras: Record<string, unknown>, name: string, col: T.Color, tint: Record<string, unknown>, su = WINDOW_GRID_BAY_M / bayM) => {
       const uv: number[] = [];
       for (let i = 0; i < posA.length; i += 3) { const v: V3 = [posA[i], posA[i + 1], posA[i + 2]]; uv.push((sOf(v) - sa) * su, (v[1] - v0) * sv); }
@@ -888,9 +950,8 @@ export function addReturnGrid(group: T.Group, facts: BuildingFacts, anchorRD: [n
     // The front's own window in the grid (lane blank-walls pass 4): width over the bay and height over the storey, as
     // material extras the city look reads as uniforms (windowGridGlsl.ts windowGridLook). Pass 5 adds the frame colour the
     // face states (returnFrameHex), absent: the stock frame. Absent W/H, the shader draws WINDOW_GRID_BOX.
-    const extras = look ? returnGridExtras(look.widthM, look.heightM, bayM, storeyM) : null;
-    if (drawUpper) gridMesh(gridPos, gridNrm, y0, sv, { ...(extras ?? {}), ...(frame ? { windowGridFrame: frame } : {}) }, 'shell/return-grid', colour, wallTint);
-    const windows = drawUpper ? bays * k : 0;
+    if (drawUpper && !real) gridMesh(gridPos, gridNrm, y0, sv, { ...(extras ?? {}), ...(frame ? { windowGridFrame: frame } : {}) }, 'shell/return-grid', colour, wallTint);
+    const windows = real ? standing.length : drawUpper ? bays * k : 0;
     if (stMat && wallPos.length) {
       const wg = new T.BufferGeometry();
       wg.setAttribute('position', new T.Float32BufferAttribute(wallPos, 3));
@@ -901,13 +962,15 @@ export function addReturnGrid(group: T.Group, facts: BuildingFacts, anchorRD: [n
     if (upperSt?.read === 'blank' && upperSt.oculi && upperSt.oculi > 0) {
       report.trianglesAdded += addReturnOculi(group, inv, upperSt.oculi, { sa, sb, y0, y1, la, d, nL, frame: frame ?? '#ece9e0', pandId: facts.pandId });
     }
+    if (standing.length) {
+      const n = addReturnOpenings(group, inv, {}, standing, { la, d, nL, tops, pandId: facts.pandId, sa, sb, topY: y1, frame: frame ?? '#ece9e0', reveal: stMat ?? wallMat ?? new T.MeshStandardMaterial({ color: colour, roughness: 0.9 }), revealData: stData });
+      report.trianglesAdded += n; report.windowTriangles = (report.windowTriangles ?? 0) + n + standing.length * 8;
+    }
     let ground: ReturnGroundReport | undefined;
     if (groundPlan) {
       ground = groundPlan.report;
       if (groundPlan.bays) {
         const gm = groundPlan.finish?.material, fillColour = gm ? gm.color.clone() : colour, fillTint = gm ? measuredOf(gm) : wallTint;
-        // A ground window wider than the grid box allows (a cafe window filling its bay) is drawn at 0.85 of the bay.
-        const gExtras = returnGridExtras(groundPlan.window ? Math.min(groundPlan.window.widthM, 0.85 * gBayM) : null, groundPlan.window?.heightM ?? null, gBayM, h[groundN - 1]);
         const gFrame = groundPlan.frame ?? frame;
         if (groundPos.length) gridMesh(groundPos, groundNrm, yg0, WINDOW_GRID_STOREY_M / h[groundN - 1], { ...(gExtras ?? {}), ...(gFrame ? { windowGridFrame: gFrame } : {}) }, 'shell/return-ground', fillColour, fillTint, WINDOW_GRID_BAY_M / gBayM);
         if (finishPos.length && gm) {
@@ -922,6 +985,10 @@ export function addReturnGrid(group: T.Group, facts: BuildingFacts, anchorRD: [n
         // The reveals are the facing the holes cut: the render where there is one, else the wall's own material.
         const reveal: T.Material = gm ?? stMat ?? wallMat ?? new T.MeshStandardMaterial({ color: colour ?? '#8a5a44', roughness: 0.9 });
         if (openings.length || geom?.band) report.trianglesAdded += addReturnOpenings(group, inv, groundPlan, openings, { ...wall, sa, sb, topY: gTop, frame: groundPlan.frame ?? frame ?? '#ece9e0', reveal, revealData: gm && geom ? { returnSlot: 'stucco' } : gm ? {} : stData });
+        if (standingGround.length) {
+          const n = addReturnOpenings(group, inv, {}, standingGround, { ...wall, sa, sb, topY: gTop, frame: gFrame ?? '#ece9e0', reveal, revealData: stData });
+          report.trianglesAdded += n; report.windowTriangles = (report.windowTriangles ?? 0) + n + standingGround.length * 8;
+        }
         ground = { ...ground, ...(gExtras && groundPos.length ? { grid: gExtras } : {}) };
       }
     }

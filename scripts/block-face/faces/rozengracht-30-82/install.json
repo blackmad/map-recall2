@@ -3,15 +3,15 @@
  "face": "rozengracht-30-82",
  "chunks": [
   {
-   "seq": 187,
+   "seq": 239,
    "entry": {
     "id": "chunk-face-rozengracht-30-82",
     "category": "street-survey",
     "name": "face-rozengracht-30-82",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-rozengracht-30-82.glb?asset=46825048b85c7834",
-    "sha256": "46825048b85c7834db2af534538bdb6fb2eee74e32612091bb07110f6f34fcef",
-    "bytes": 100172,
-    "triangles": 3471,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-rozengracht-30-82.glb?asset=c9a08b66640a587b",
+    "sha256": "c9a08b66640a587b6383a62f739a8e64647d62dd7414a66c9074a9715eaaf4f7",
+    "bytes": 93068,
+    "triangles": 3141,
     "primitives": 15,
     "instance": {
      "anchor": [
@@ -114,7 +114,7 @@
         1.111
        ]
       },
-      "triangles": 2041,
+      "triangles": 2031,
       "ranges": [
        {
         "primitive": 0,
@@ -129,7 +129,7 @@
        {
         "primitive": 2,
         "firstTriangle": 0,
-        "triangleCount": 226
+        "triangleCount": 216
        },
        {
         "primitive": 5,
@@ -187,10 +187,10 @@
        "max": [
         6.765,
         16.06,
-        0.167
+        0.168
        ]
       },
-      "triangles": 1430,
+      "triangles": 1110,
       "ranges": [
        {
         "primitive": 0,
@@ -200,7 +200,7 @@
        {
         "primitive": 3,
         "firstTriangle": 0,
-        "triangleCount": 196
+        "triangleCount": 188
        },
        {
         "primitive": 4,
@@ -210,7 +210,7 @@
        {
         "primitive": 8,
         "firstTriangle": 0,
-        "triangleCount": 804
+        "triangleCount": 492
        },
        {
         "primitive": 10,
@@ -231,10 +231,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "46825048b85c7834",
+     "sourceHash": "c9a08b66640a587b",
      "buildVersion": 4,
-     "bytes": 38148,
-     "triangles": 1494
+     "bytes": 38200,
+     "triangles": 1493
     }
    }
   }

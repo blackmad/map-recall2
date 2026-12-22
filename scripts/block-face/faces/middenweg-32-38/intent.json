@@ -21,6 +21,7 @@
  "houses": [
   {
    "pandId": "0363100012076072",
+   "returns": {"upper": [{"street": "Zacharias Jansestraat", "read": "windows", "perStorey": 3, "evidence": {"source": "panorama", "pano": "recording_2025-06-20_08-09-45_03053", "capturedAt": "2025-06-20", "readBy": "Claude (windowless walls 2026-12-22)", "read": "3 windows a storey"}}], "ground": [{"street": "Zacharias Jansestraat", "finish": "brick", "openings": "p", "evidence": {"source": "panorama", "pano": "recording_2025-06-20_08-09-45_03053", "capturedAt": "2025-06-20", "readBy": "Claude (windowless walls 2026-12-22)", "read": "the ground storey's shop windows and doors (drawn from wall-windows.json)"}}], "wall": [{"street": "Zacharias Jansestraat", "finish": "render", "colour": "#b4cfdb", "evidence": {"source": "panorama", "pano": "recording_2025-06-20_08-09-45_03053", "capturedAt": "2025-06-20", "readBy": "Claude (windowless walls 2026-12-22)", "read": "the side is painted or rendered in this colour (read by eye)", "patch": [[1, 6, 5, 8]]}}]},
    "slug": "middenweg-076072",
    "address": "Middenweg 40",
    "design": {
@@ -33,19 +34,41 @@
       "gable": "cornice",
       "cornice": "bracketed",
       "doorBay": 2,
-      "windows": "t-window",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 3,
-      "storeyHeights": [3.8, 3.6, 3.4],
+      "storeyHeights": [
+       3.8,
+       3.6,
+       3.4
+      ],
       "windowSurround": "keystone",
-      "balconies": {"storeys": [1, 2], "bays": [1], "style": "guard"},
+      "balconies": {
+       "storeys": [
+        1,
+        2
+       ],
+       "bays": [
+        1
+       ],
+       "style": "iron-bracketed"
+      },
       "dormers": 1,
       "dormerStyle": "pediment",
       "roofFront": "mansard",
       "partyClip": true,
       "retailSlot": {
        "paint": "#2a2c2e"
-      }
+      },
+      "windowShare": 0.55,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {"brick": "#5c4335", "frame": "#eeeeea", "door": "#222420", "stone": "#e4e0d6", "cornice": "#e0dcd2"},
@@ -83,17 +106,41 @@
       "gable": "cornice",
       "cornice": "bracketed",
       "doorBay": 0,
-      "windows": "t-window",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 3,
-      "storeyHeights": [3.8, 3.6, 3.4],
+      "storeyHeights": [
+       3.8,
+       3.6,
+       3.4
+      ],
       "windowSurround": "keystone",
-      "balconies": {"storeys": [1, 2], "bays": [1], "style": "guard"},
+      "balconies": {
+       "storeys": [
+        1,
+        2
+       ],
+       "bays": [
+        1
+       ],
+       "style": "iron-bracketed"
+      },
       "dormers": 1,
       "dormerStyle": "pediment",
       "roofFront": "mansard",
       "partyClip": true,
-      "retailSlot": {"paint": "#5a5d5e"}
+      "retailSlot": {
+       "paint": "#5a5d5e"
+      },
+      "windowShare": 0.52,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {"brick": "#684c3c", "frame": "#efefe9", "door": "#3a2822", "stone": "#e5e1d7", "cornice": "#e1ddd3"},
@@ -131,17 +178,38 @@
       "gable": "point",
       "cornice": "simple",
       "doorBay": 2,
-      "windows": "t-window",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 3,
-      "storeyHeights": [3.8, 3.6, 3.4],
+      "storeyHeights": [
+       3.8,
+       3.6,
+       3.4
+      ],
       "windowSurround": "keystone",
-      "balconies": {"storeys": [2], "bays": [1], "style": "guard"},
+      "balconies": {
+       "storeys": [
+        2
+       ],
+       "bays": [
+        1
+       ],
+       "style": "iron-bracketed"
+      },
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
        "paint": "#cfc8b8"
-      }
+      },
+      "windowShare": 0.55,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {"brick": "#70503e", "frame": "#eeeeea", "door": "#4a2c20", "stone": "#e4e0d6", "cornice": "#e0dcd2"},
@@ -179,19 +247,40 @@
       "gable": "cornice",
       "cornice": "bracketed",
       "doorBay": 0,
-      "windows": "t-window",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 3,
-      "storeyHeights": [3.8, 3.6, 3.4],
+      "storeyHeights": [
+       3.8,
+       3.6,
+       3.4
+      ],
       "windowSurround": "keystone",
-      "balconies": {"storeys": [2], "bays": [1], "style": "guard"},
+      "balconies": {
+       "storeys": [
+        2
+       ],
+       "bays": [
+        1
+       ],
+       "style": "iron-bracketed"
+      },
       "dormers": 1,
       "dormerStyle": "pediment",
       "roofFront": "mansard",
       "partyClip": true,
       "retailSlot": {
        "paint": "#9e9484"
-      }
+      },
+      "windowShare": 0.52,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {"brick": "#785844", "frame": "#efefe9", "door": "#7a7266", "stone": "#e5e1d7", "cornice": "#e1ddd3"},
@@ -217,6 +306,7 @@
   },
   {
    "pandId": "0363100012162622",
+   "returns": {"upper": [{"street": "Wakkerstraat", "read": "windows", "perStorey": 5, "evidence": {"source": "panorama", "pano": "recording_2025-06-20_08-09-45_03070", "capturedAt": "2025-06-20", "readBy": "Claude (windowless walls 2026-12-22)", "read": "5 windows a storey"}}], "ground": [{"street": "Wakkerstraat", "finish": "brick", "openings": "p", "evidence": {"source": "panorama", "pano": "recording_2025-06-20_08-09-45_03070", "capturedAt": "2025-06-20", "readBy": "Claude (windowless walls 2026-12-22)", "read": "the ground storey's shop windows and doors (drawn from wall-windows.json)"}}]},
    "slug": "middenweg-162622",
    "address": "Middenweg 32",
    "design": {
@@ -229,10 +319,14 @@
       "gable": "cornice",
       "cornice": "bracketed",
       "doorBay": null,
-      "windows": "t-window",
+      "windows": "plain",
       "bays": 2,
       "storeys": 3,
-      "storeyHeights": [3.8, 3.6, 3.4],
+      "storeyHeights": [
+       3.8,
+       3.6,
+       3.4
+      ],
       "windowSurround": "keystone",
       "dormers": 1,
       "dormerStyle": "pediment",
@@ -240,7 +334,13 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#222422"
-      }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {"brick": "#6c4e3c", "frame": "#eeeeea", "door": "#222420", "stone": "#e4e0d6", "cornice": "#e0dcd2"},

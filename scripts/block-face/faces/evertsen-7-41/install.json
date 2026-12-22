@@ -3,7 +3,7 @@
  "face": "evertsen-7-41",
  "chunks": [
   {
-   "seq": 217,
+   "seq": 159,
    "entry": {
     "id": "chunk-face-evertsen-7-41",
     "category": "street-survey",
@@ -2417,7 +2417,13 @@
        }
       ]
      }
-    ]
+    ],
+    "lod2": {
+     "sourceHash": "f53ab96a2f7a06a0",
+     "buildVersion": 4,
+     "bytes": 34572,
+     "triangles": 1074
+    }
    }
   }
  ]

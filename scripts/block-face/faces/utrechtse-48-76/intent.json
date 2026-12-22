@@ -105,7 +105,7 @@
   },
   {
    "pandId": "0363100012178865",
-   "returns": {"upper": [{"street":"Keizersgracht","read":"windows","perStorey":3,"evidence":{"source":"panorama","pano":"recording_2025-06-16_06-42-40_00871","capturedAt":"2025-06-16","readBy":"Claude (lane return-ground round 53)","read":"three windows per storey"}}]}, "slug": "uface-178865", "address": "Utrechtsestraat 48",
+   "returns": {"upper": [{"street": "Keizersgracht", "read": "windows", "perStorey": 3, "evidence": {"source": "panorama", "pano": "recording_2025-06-16_06-42-40_00871", "capturedAt": "2025-06-16", "readBy": "Claude (lane return-ground round 53)", "read": "three windows per storey"}}], "ground": [{"street": "Keizersgracht", "finish": "brick", "openings": "p", "evidence": {"source": "panorama", "pano": "recording_2025-07-14_06-43-08_01364", "capturedAt": "2025-07-14", "readBy": "Claude (windowless walls 2026-12-22)", "read": "two shop windows (drawn from wall-windows.json)"}}]}, "slug": "uface-178865", "address": "Utrechtsestraat 48",
    "design": {"fronts": [{"id": "front0", "street": "Utrechtsestraat", "gable": "flat", "storeys": 4, "bays": 2, "dormers": 1, "doorBay": 0, "basement": "none", "cornice": "simple", "windows": "cross", "hoist": false,
       "bayWindows": {"bay": 0, "storeys": [1, 2]},
       "retailSlot": {"paint": "white"}}],

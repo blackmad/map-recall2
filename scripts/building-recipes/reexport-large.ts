@@ -50,7 +50,7 @@ for (const id of ids) {
   const meshHash = meshHashOf(compileLargeBuilding(intent, facts, {budget: 1e9}).group);
   const expected = entry.meshHash ?? golden[id];
   const plain = facts.photoWindows ? meshHashOf(compileLargeBuilding(intent, {...facts, photoWindows: undefined}, {budget: 1e9}).group) : meshHash;
-  if (meshHash !== expected && plain !== expected) { console.log(`${id}: REFUSED, mesh changed (${expected} -> ${meshHash}); reinstall with install-large.ts`); refused++; continue; }
+  if (meshHash !== expected && plain !== (entry.plainMeshHash ?? expected)) { console.log(`${id}: REFUSED, mesh changed (${expected} -> ${meshHash}); reinstall with install-large.ts`); refused++; continue; }
   const built = compileBuilding(intent, facts);
   if (facts.photoWindows && meshHash !== expected) {
     const {gate} = openingsWithinWallsGate(built.group, m => m.userData.materialSlot as string);
@@ -71,6 +71,7 @@ for (const id of ids) {
   if (!write) continue;
   await fs.writeFile(file, glb.bytes);
   if (meshHash !== expected) { if (entry.meshHash) entry.meshHash = meshHash; if (golden[id]) golden[id] = meshHash; }
+  if (facts.photoWindows) entry.plainMeshHash = plain; // the reviewed house under its photo windows: more of them may be added later
   Object.assign(entry, {hash: sha256, sha256, bytes: glb.bytes.length, materials: glb.materials, triangles: glb.triangles, updatedAt: new Date().toISOString()});
 }
 if (write && changed) { await fs.writeFile(CATALOGUE, JSON.stringify(catalogue, null, 2) + '\n'); await fs.writeFile(GOLDEN, JSON.stringify(golden, null, 1) + '\n'); }

@@ -68,7 +68,15 @@
         0.28,
         0.38
        ]
-      }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68,
+       0.68
+      ]
      }
     ],
     "roof": {
@@ -132,7 +140,7 @@
       "doorBay": 3,
       "basement": "none",
       "cornice": "simple",
-      "windows": "sash",
+      "windows": "sash-1-over-1",
       "archedStoreys": [
        4
       ],
@@ -164,7 +172,15 @@
       },
       "crownCap": "pediment",
       "crownCapSpan": "medium",
-      "crownCapRise": "low"
+      "crownCapRise": "low",
+      "windowShare": 0.56,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68,
+       0.68
+      ]
      }
     ],
     "roof": {
@@ -322,7 +338,7 @@
       "doorBay": 2,
       "basement": "none",
       "cornice": "simple",
-      "windows": "arched",
+      "windows": "casement-transom",
       "archRings": "band",
       "hoist": false,
       "balconies": {
@@ -333,7 +349,8 @@
        ],
        "bays": [
         1
-       ]
+       ],
+       "style": "iron-bracketed"
       },
       "bands": "both",
       "retailSlot": {
@@ -342,6 +359,16 @@
       "windowSurround": "stone-lintel",
       "surroundStoreys": [
        3
+      ],
+      "windowShare": 0.6,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
       ]
      }
     ],
@@ -547,7 +574,7 @@
       "doorBay": 0,
       "basement": "none",
       "cornice": "simple",
-      "windows": "arched",
+      "windows": "casement-transom",
       "archRings": "band",
       "hoist": false,
       "balconies": {
@@ -558,12 +585,23 @@
        ],
        "bays": [
         1
-       ]
+       ],
+       "style": "iron-bracketed"
       },
       "bands": "lintel",
       "retailSlot": {
        "paint": "white"
-      }
+      },
+      "windowShare": 0.56,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "roof": {

@@ -24,7 +24,7 @@
   "b3_mutatie_ahn4_ahn5": false,
   "b3_n_nok": 0,
   "b3_n_vlakken": 38,
-  "b3_nodata_fractie_ahn3": 0.00001991040335269645,
+  "b3_nodata_fractie_ahn3": 1.991040335269645e-05,
   "b3_nodata_fractie_ahn4": 0.0001592832268215716,
   "b3_nodata_fractie_ahn5": 0.000338476849719882,
   "b3_nodata_radius_ahn3": 0.053035568445920944,
@@ -7801,6 +7801,29 @@
      121910.637,
      489705.509
     ]
+   ]
+  }
+ ],
+ "photoWindows": [
+  {
+   "at": [
+    4.900128,
+    52.394895
+   ],
+   "bearing": 212.7,
+   "width": 37,
+   "photo": "recording_2024-10-21_10-00-27_00457",
+   "date": "2024-10-21",
+   "rows": [
+    {
+     "sill": 0,
+     "h": 2.2,
+     "w": 2.4,
+     "n": 2,
+     "kind": "door",
+     "from": 0.5,
+     "to": 0.95
+    }
    ]
   }
  ]

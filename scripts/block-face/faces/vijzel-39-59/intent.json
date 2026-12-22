@@ -32,17 +32,29 @@
       "gable": "point",
       "cornice": "none",
       "doorBay": null,
-      "windows": "t-window",
+      "windows": "plain",
       "bays": 3,
       "storeys": 4,
-      "storeyHeights": [2.5, 2.35, 2.35, 2.35],
+      "storeyHeights": [
+       2.5,
+       2.35,
+       2.35,
+       2.35
+      ],
       "atticWindows": 1,
       "windowSurround": "sill",
       "partyClip": true,
       "retailSlot": {
        "paint": "#141a16",
        "storeys": 2
-      }
+      },
+      "windowShare": 0.7,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "palette": {
@@ -94,15 +106,27 @@
       "windows": "t-window",
       "bays": 2,
       "storeys": 3,
-      "storeyHeights": [3.5, 3.4, 3.2],
-      "windowHead": {"kind": "segmental"},
+      "storeyHeights": [
+       3.5,
+       3.4,
+       3.2
+      ],
+      "windowHead": {
+       "kind": "segmental"
+      },
       "windowSurround": "keystone",
       "dormers": 1,
       "dormerStyle": "pediment",
       "partyClip": true,
       "retailSlot": {
        "paint": "#24221e"
-      }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {
@@ -153,16 +177,31 @@
       "windows": "t-window",
       "bays": 3,
       "storeys": 3,
-      "storeyHeights": [3.5, 3.6, 3.4],
+      "storeyHeights": [
+       3.5,
+       3.6,
+       3.4
+      ],
       "windowSurround": "keystone",
       "bands": "storey",
-      "bayWindows": {"bay": 1, "storeys": [1]},
+      "bayWindows": {
+       "bay": 1,
+       "storeys": [
+        1
+       ]
+      },
       "dormers": 1,
       "dormerStyle": "box",
       "partyClip": true,
       "retailSlot": {
        "paint": "#182430"
-      }
+      },
+      "windowShare": 0.4,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {
@@ -208,16 +247,33 @@
       "cornice": "bracketed",
       "doorBay": 0,
       "windows": "casement-triple",
-      "bays": [1, 1, 1, 2],
+      "bays": [
+       1,
+       1,
+       1,
+       2
+      ],
       "storeys": 4,
-      "storeyHeights": [3.6, 3.6, 3.5, 3.3],
+      "storeyHeights": [
+       3.6,
+       3.6,
+       3.5,
+       3.3
+      ],
       "windowSurround": "sill",
       "dormers": 1,
       "dormerStyle": "pediment",
       "partyClip": true,
       "retailSlot": {
        "paint": "#dcd8cc"
-      }
+      },
+      "windowShare": 0.72,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "palette": {
@@ -265,16 +321,39 @@
       "gable": "cornice",
       "cornice": "simple",
       "doorBay": null,
-      "windows": "casement-pair",
-      "bays": [5, 5, 5, 5, 5, 3],
+      "windows": "two-light",
+      "bays": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       3
+      ],
       "storeys": 6,
-      "storeyHeights": [4.1, 3.6, 3.4, 3.3, 3.2, 2.8],
+      "storeyHeights": [
+       4.1,
+       3.6,
+       3.4,
+       3.3,
+       3.2,
+       2.8
+      ],
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
        "paint": "#242c2a"
-      }
+      },
+      "windowShare": 0.5,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68,
+       0.68,
+       0.68
+      ]
      }
     ],
     "palette": {
@@ -328,10 +407,14 @@
       "gable": "cornice",
       "cornice": "simple",
       "doorBay": 0,
-      "windows": "t-window",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 3,
-      "storeyHeights": [4.0, 4.1, 3.9],
+      "storeyHeights": [
+       4.0,
+       4.1,
+       3.9
+      ],
       "windowSurround": "stone-lintel",
       "bands": "storey",
       "dormers": 1,
@@ -340,7 +423,13 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#7a2c20"
-      }
+      },
+      "windowShare": 0.62,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {
@@ -390,9 +479,19 @@
       "cornice": "simple",
       "doorBay": null,
       "windows": "t-window",
-      "bays": [1, 1, 3, 3],
+      "bays": [
+       1,
+       1,
+       3,
+       3
+      ],
       "storeys": 4,
-      "storeyHeights": [3.7, 3.8, 3.6, 3.3],
+      "storeyHeights": [
+       3.7,
+       3.8,
+       3.6,
+       3.3
+      ],
       "windowSurround": "sill",
       "palette": {
        "brick": "#262822",
@@ -402,7 +501,14 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#141814"
-      }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      },
      {
       "id": "b",
@@ -416,13 +522,23 @@
       "windows": "sash",
       "bays": 3,
       "storeys": 3,
-      "storeyHeights": [3.8, 3.8, 3.6],
+      "storeyHeights": [
+       3.8,
+       3.8,
+       3.6
+      ],
       "atticWindows": 1,
       "windowSurround": "sill",
       "partyClip": true,
       "retailSlot": {
        "paint": "#dedad0"
-      }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {
@@ -473,7 +589,11 @@
       "windows": "t-window",
       "bays": 4,
       "storeys": 3,
-      "storeyHeights": [4.0, 4.0, 3.8],
+      "storeyHeights": [
+       4.0,
+       4.0,
+       3.8
+      ],
       "windowSurround": "stone-lintel",
       "bands": "storey",
       "dormers": 2,
@@ -481,7 +601,13 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#2e1c14"
-      }
+      },
+      "windowShare": 0.54,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {

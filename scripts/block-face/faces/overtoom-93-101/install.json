@@ -3,15 +3,15 @@
  "face": "overtoom-93-101",
  "chunks": [
   {
-   "seq": 248,
+   "seq": 233,
    "entry": {
     "id": "chunk-face-overtoom-93-101",
     "category": "street-survey",
     "name": "face-overtoom-93-101",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-overtoom-93-101.glb?asset=ef49a206ebe1000a",
-    "sha256": "ef49a206ebe1000aec8e51aaa02479d22f5cde4e88c3b5cbb81011e601abb05c",
-    "bytes": 209804,
-    "triangles": 7716,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-overtoom-93-101.glb?asset=a0d6434e261489fd",
+    "sha256": "a0d6434e261489fd97409c6e3fb555b03276151b5866609fc5fded918d11ac1a",
+    "bytes": 205468,
+    "triangles": 7512,
     "primitives": 25,
     "instance": {
      "anchor": [
@@ -246,7 +246,7 @@
         0.559
        ]
       },
-      "triangles": 1844,
+      "triangles": 1784,
       "ranges": [
        {
         "primitive": 0,
@@ -256,7 +256,7 @@
        {
         "primitive": 1,
         "firstTriangle": 0,
-        "triangleCount": 132
+        "triangleCount": 144
        },
        {
         "primitive": 2,
@@ -286,7 +286,7 @@
        {
         "primitive": 17,
         "firstTriangle": 0,
-        "triangleCount": 820
+        "triangleCount": 748
        },
        {
         "primitive": 19,
@@ -361,7 +361,7 @@
        },
        {
         "primitive": 17,
-        "firstTriangle": 820,
+        "firstTriangle": 748,
         "triangleCount": 1264
        },
        {
@@ -437,7 +437,7 @@
        },
        {
         "primitive": 17,
-        "firstTriangle": 2084,
+        "firstTriangle": 2012,
         "triangleCount": 1192
        },
        {
@@ -484,7 +484,7 @@
         0.43
        ]
       },
-      "triangles": 907,
+      "triangles": 763,
       "ranges": [
        {
         "primitive": 0,
@@ -513,8 +513,8 @@
        },
        {
         "primitive": 17,
-        "firstTriangle": 3276,
-        "triangleCount": 400
+        "firstTriangle": 3204,
+        "triangleCount": 256
        },
        {
         "primitive": 19,
@@ -530,10 +530,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "ef49a206ebe1000a",
+     "sourceHash": "a0d6434e261489fd",
      "buildVersion": 4,
-     "bytes": 35520,
-     "triangles": 1125
+     "bytes": 36240,
+     "triangles": 1134
     }
    }
   }

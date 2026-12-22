@@ -340,7 +340,7 @@
      {
       "id": "front0",
       "street": "Ruyschstraat",
-      "windows": "casement-toplight",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 4,
       "storeyHeights": [
@@ -406,7 +406,11 @@
        "tall": 0.55
       },
       "basement": "none",
-      "doorBay": 0
+      "doorBay": 0,
+      "windowShare": 0.6,
+      "axisWindows": {
+       "1": "casement-toplight"
+      }
      }
     ],
     "roof": {
@@ -512,7 +516,7 @@
      {
       "id": "front0",
       "street": "Ruyschstraat",
-      "windows": "casement-toplight",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 4,
       "storeyHeights": [
@@ -578,7 +582,11 @@
        "tall": 0.55
       },
       "basement": "none",
-      "doorBay": 2
+      "doorBay": 2,
+      "windowShare": 0.6,
+      "axisWindows": {
+       "1": "casement-toplight"
+      }
      }
     ],
     "roof": {
@@ -635,7 +643,7 @@
      {
       "id": "front0",
       "street": "Ruyschstraat",
-      "windows": "casement-toplight",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 4,
       "storeyHeights": [
@@ -704,7 +712,11 @@
        "evidence": "dark door on the left, broad glazed ground front with white mullions"
       },
       "doorBay": 0,
-      "hoist": false
+      "hoist": false,
+      "windowShare": 0.6,
+      "axisWindows": {
+       "1": "casement-toplight"
+      }
      }
     ],
     "roof": {
@@ -761,7 +773,7 @@
      {
       "id": "front0",
       "street": "Ruyschstraat",
-      "windows": "casement-toplight",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 4,
       "storeyHeights": [
@@ -827,7 +839,11 @@
        "tall": 0.55
       },
       "basement": "none",
-      "doorBay": 2
+      "doorBay": 2,
+      "windowShare": 0.6,
+      "axisWindows": {
+       "1": "casement-toplight"
+      }
      }
     ],
     "roof": {
@@ -884,7 +900,7 @@
      {
       "id": "front0",
       "street": "Ruyschstraat",
-      "windows": "casement-toplight",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 4,
       "storeyHeights": [
@@ -950,7 +966,11 @@
        "tall": 0.55
       },
       "basement": "none",
-      "doorBay": 0
+      "doorBay": 0,
+      "windowShare": 0.6,
+      "axisWindows": {
+       "1": "casement-toplight"
+      }
      }
     ],
     "roof": {

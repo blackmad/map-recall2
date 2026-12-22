@@ -364,7 +364,7 @@
  "houses": [
   {
    "pandId": "0363100012237370",
-   "returns": {"upper": [{"street":"Valeriusstraat","read":"windows","perStorey":2,"evidence":{"source":"panorama","pano":"recording_2025-07-30_11-08-35_00646","capturedAt":"2025-07-30","readBy":"Claude (lane return-ground round 53)","read":"two windows per storey"}}]},
+   "returns": {"upper": [{"street": "Valeriusstraat", "read": "blank", "evidence": {"source": "panorama", "pano": "recording_2025-07-30_11-08-35_00646", "capturedAt": "2025-07-30", "readBy": "Claude (windowless walls 2026-12-22)", "read": "closed brick but for one window a storey by the downpipe"}}]},
    "slug": "schuyt-237370",
    "address": "Cornelis Schuytstraat 30",
    "design": {
@@ -420,7 +420,13 @@
        "evidence": "dark glazed shop puis between brick piers; olive fabric awning on the right shop"
       },
       "share": 0.22,
-      "windowShare": 0.72
+      "windowShare": 0.72,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      },
      {
       "id": "h1",
@@ -450,7 +456,13 @@
        "paint": "#1c1c1a",
        "evidence": "dark glazed shop puis between brick piers; olive fabric awning on the right shop"
       },
-      "share": 0.247
+      "share": 0.247,
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      },
      {
       "id": "h2",
@@ -498,7 +510,12 @@
        "evidence": "dark glazed shop puis between brick piers; olive fabric awning on the right shop"
       },
       "share": 0.178,
-      "windowShare": 0.74
+      "windowShare": 0.74,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      },
      {
       "id": "h3",
@@ -617,7 +634,7 @@
        3.2
       ],
       "bays": 3,
-      "windows": "casement-toplight",
+      "windows": "casement-transom",
       "windowHead": {
        "kind": "relieving",
        "tympanum": "band",
@@ -646,8 +663,7 @@
        "bays": [
         1
        ],
-       "style": "guard",
-       "projecting": true
+       "style": "iron-bracketed"
       },
       "windowHeights": [
        0.62,
@@ -674,7 +690,11 @@
       "retailSlot": {
        "paint": "#1c1c1a"
       },
-      "crownStepCap": "point"
+      "crownStepCap": "point",
+      "windowShare": 0.57,
+      "axisWindows": {
+       "1": "casement-toplight"
+      }
      }
     ],
     "roof": {
@@ -735,7 +755,7 @@
        3.4
       ],
       "bays": 3,
-      "windows": "casement-toplight",
+      "windows": "casement-transom",
       "windowHead": {
        "kind": "relieving",
        "tympanum": "band",
@@ -798,7 +818,11 @@
        "evidence": "black fascia and green awning over a grocer's display"
       },
       "doorBay": null,
-      "basement": "none"
+      "basement": "none",
+      "windowShare": 0.55,
+      "axisWindows": {
+       "1": "casement-toplight"
+      }
      }
     ],
     "roof": {
@@ -906,7 +930,7 @@
        3.4
       ],
       "bays": 3,
-      "windows": "casement-toplight",
+      "windows": "casement-transom",
       "windowHead": {
        "kind": "relieving",
        "tympanum": "band",
@@ -973,6 +997,10 @@
         "colour": "#1c1c1a"
        },
        "evidence": "dark shopfront under a canopy with red sign"
+      },
+      "windowShare": 0.57,
+      "axisWindows": {
+       "1": "casement-toplight"
       }
      }
     ],
@@ -1046,7 +1074,7 @@
        "rise": 2,
        "setback": 0.5
       },
-      "windows": "casement-toplight",
+      "windows": "casement-transom",
       "windowHead": {
        "kind": "relieving",
        "tympanum": "band",
@@ -1076,7 +1104,13 @@
        "light": 0.8,
        "apron": 0.35,
        "tall": 1.1
-      }
+      },
+      "windowShare": 0.48,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "roof": {

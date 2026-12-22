@@ -3,15 +3,15 @@
  "face": "schuyt-17-33",
  "chunks": [
   {
-   "seq": 209,
+   "seq": 244,
    "entry": {
     "id": "chunk-face-schuyt-17-33",
     "category": "street-survey",
     "name": "face-schuyt-17-33",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-schuyt-17-33.glb?asset=54cab145f64eb9de",
-    "sha256": "54cab145f64eb9de6d9fee16d9fd8ceafb0559e45e32d4ef036c841f92177d35",
-    "bytes": 399496,
-    "triangles": 14836,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-schuyt-17-33.glb?asset=4e54dbdf230f4018",
+    "sha256": "4e54dbdf230f401817a98b9497b32475457dd3faee3ccca3035868441ac3c1bc",
+    "bytes": 407304,
+    "triangles": 15227,
     "primitives": 55,
     "instance": {
      "anchor": [
@@ -28,9 +28,9 @@
       -18.042
      ],
      "max": [
-      25.482,
+      25.557,
       15.88,
-      0.651
+      0.736
      ]
     },
     "height": 15.88,
@@ -304,27 +304,27 @@
         0.445
        ]
       },
-      "triangles": 1262,
+      "triangles": 1381,
       "ranges": [
        {
-        "primitive": 1,
+        "primitive": 2,
         "firstTriangle": 0,
         "triangleCount": 12
-       },
-       {
-        "primitive": 7,
-        "firstTriangle": 0,
-        "triangleCount": 106
        },
        {
         "primitive": 8,
         "firstTriangle": 0,
-        "triangleCount": 12
+        "triangleCount": 189
        },
        {
-        "primitive": 18,
+        "primitive": 17,
         "firstTriangle": 0,
         "triangleCount": 388
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 0,
+        "triangleCount": 60
        },
        {
         "primitive": 20,
@@ -334,7 +334,12 @@
        {
         "primitive": 21,
         "firstTriangle": 0,
-        "triangleCount": 320
+        "triangleCount": 272
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 0,
+        "triangleCount": 20
        },
        {
         "primitive": 33,
@@ -344,7 +349,7 @@
        {
         "primitive": 35,
         "firstTriangle": 0,
-        "triangleCount": 78
+        "triangleCount": 94
        },
        {
         "primitive": 42,
@@ -382,13 +387,18 @@
        "max": [
         -13.641,
         14.093,
-        0.41
+        0.683
        ]
       },
-      "triangles": 1703,
+      "triangles": 1707,
       "ranges": [
        {
-        "primitive": 4,
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 172
+       },
+       {
+        "primitive": 5,
         "firstTriangle": 0,
         "triangleCount": 12
        },
@@ -398,7 +408,7 @@
         "triangleCount": 61
        },
        {
-        "primitive": 18,
+        "primitive": 17,
         "firstTriangle": 388,
         "triangleCount": 508
        },
@@ -409,13 +419,8 @@
        },
        {
         "primitive": 21,
-        "firstTriangle": 320,
-        "triangleCount": 456
-       },
-       {
-        "primitive": 25,
-        "firstTriangle": 0,
-        "triangleCount": 120
+        "firstTriangle": 272,
+        "triangleCount": 408
        },
        {
         "primitive": 28,
@@ -424,7 +429,7 @@
        },
        {
         "primitive": 35,
-        "firstTriangle": 78,
+        "firstTriangle": 94,
         "triangleCount": 108
        },
        {
@@ -463,30 +468,30 @@
        "max": [
         -8.309,
         15.88,
-        0.088
+        0.644
        ]
       },
-      "triangles": 1856,
+      "triangles": 1912,
       "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 172,
+        "triangleCount": 344
+       },
        {
         "primitive": 10,
         "firstTriangle": 0,
         "triangleCount": 137
        },
        {
-        "primitive": 18,
+        "primitive": 17,
         "firstTriangle": 896,
         "triangleCount": 432
        },
        {
         "primitive": 21,
-        "firstTriangle": 776,
-        "triangleCount": 632
-       },
-       {
-        "primitive": 25,
-        "firstTriangle": 120,
-        "triangleCount": 240
+        "firstTriangle": 680,
+        "triangleCount": 584
        },
        {
         "primitive": 34,
@@ -495,7 +500,7 @@
        },
        {
         "primitive": 35,
-        "firstTriangle": 186,
+        "firstTriangle": 202,
         "triangleCount": 88
        },
        {
@@ -539,13 +544,18 @@
        "max": [
         -2.993,
         13.99,
-        0.395
+        0.684
        ]
       },
-      "triangles": 1715,
+      "triangles": 1771,
       "ranges": [
        {
-        "primitive": 3,
+        "primitive": 0,
+        "firstTriangle": 516,
+        "triangleCount": 344
+       },
+       {
+        "primitive": 4,
         "firstTriangle": 0,
         "triangleCount": 12
        },
@@ -555,7 +565,7 @@
         "triangleCount": 53
        },
        {
-        "primitive": 18,
+        "primitive": 17,
         "firstTriangle": 1328,
         "triangleCount": 472
        },
@@ -566,22 +576,17 @@
        },
        {
         "primitive": 21,
-        "firstTriangle": 1408,
-        "triangleCount": 456
+        "firstTriangle": 1264,
+        "triangleCount": 408
        },
        {
-        "primitive": 24,
+        "primitive": 25,
         "firstTriangle": 0,
         "triangleCount": 160
        },
        {
-        "primitive": 25,
-        "firstTriangle": 360,
-        "triangleCount": 240
-       },
-       {
         "primitive": 35,
-        "firstTriangle": 274,
+        "firstTriangle": 290,
         "triangleCount": 108
        },
        {
@@ -620,13 +625,18 @@
        "max": [
         2.734,
         14.189,
-        0.396
+        0.69
        ]
       },
-      "triangles": 1991,
+      "triangles": 2059,
       "ranges": [
        {
-        "primitive": 5,
+        "primitive": 0,
+        "firstTriangle": 860,
+        "triangleCount": 356
+       },
+       {
+        "primitive": 6,
         "firstTriangle": 0,
         "triangleCount": 12
        },
@@ -636,7 +646,7 @@
         "triangleCount": 75
        },
        {
-        "primitive": 18,
+        "primitive": 17,
         "firstTriangle": 1800,
         "triangleCount": 520
        },
@@ -647,13 +657,8 @@
        },
        {
         "primitive": 21,
-        "firstTriangle": 1864,
-        "triangleCount": 508
-       },
-       {
-        "primitive": 25,
-        "firstTriangle": 600,
-        "triangleCount": 240
+        "firstTriangle": 1672,
+        "triangleCount": 460
        },
        {
         "primitive": 27,
@@ -667,7 +672,7 @@
        },
        {
         "primitive": 35,
-        "firstTriangle": 382,
+        "firstTriangle": 398,
         "triangleCount": 102
        },
        {
@@ -714,7 +719,7 @@
         0.147
        ]
       },
-      "triangles": 1410,
+      "triangles": 1338,
       "ranges": [
        {
         "primitive": 14,
@@ -722,14 +727,14 @@
         "triangleCount": 122
        },
        {
-        "primitive": 18,
+        "primitive": 17,
         "firstTriangle": 2320,
         "triangleCount": 420
        },
        {
         "primitive": 21,
-        "firstTriangle": 2372,
-        "triangleCount": 588
+        "firstTriangle": 2132,
+        "triangleCount": 516
        },
        {
         "primitive": 26,
@@ -738,7 +743,7 @@
        },
        {
         "primitive": 35,
-        "firstTriangle": 484,
+        "firstTriangle": 500,
         "triangleCount": 96
        },
        {
@@ -788,18 +793,18 @@
         "triangleCount": 12
        },
        {
-        "primitive": 17,
+        "primitive": 16,
         "firstTriangle": 0,
         "triangleCount": 358
        },
        {
-        "primitive": 19,
+        "primitive": 18,
         "firstTriangle": 0,
         "triangleCount": 48
        },
        {
         "primitive": 21,
-        "firstTriangle": 2960,
+        "firstTriangle": 2648,
         "triangleCount": 1000
        },
        {
@@ -819,7 +824,7 @@
        },
        {
         "primitive": 35,
-        "firstTriangle": 580,
+        "firstTriangle": 596,
         "triangleCount": 136
        },
        {
@@ -863,23 +868,28 @@
        "max": [
         19.238,
         15.61,
-        0.442
+        0.736
        ]
       },
-      "triangles": 1745,
+      "triangles": 1813,
       "ranges": [
        {
         "primitive": 0,
+        "firstTriangle": 1216,
+        "triangleCount": 356
+       },
+       {
+        "primitive": 1,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 2,
+        "primitive": 3,
         "firstTriangle": 0,
         "triangleCount": 68
        },
        {
-        "primitive": 18,
+        "primitive": 17,
         "firstTriangle": 2740,
         "triangleCount": 412
        },
@@ -890,22 +900,17 @@
        },
        {
         "primitive": 21,
-        "firstTriangle": 3960,
-        "triangleCount": 480
+        "firstTriangle": 3648,
+        "triangleCount": 432
        },
        {
-        "primitive": 23,
+        "primitive": 24,
         "firstTriangle": 0,
         "triangleCount": 136
        },
        {
-        "primitive": 25,
-        "firstTriangle": 840,
-        "triangleCount": 240
-       },
-       {
         "primitive": 35,
-        "firstTriangle": 716,
+        "firstTriangle": 732,
         "triangleCount": 114
        },
        {
@@ -942,32 +947,32 @@
         -18.042
        ],
        "max": [
-        25.482,
+        25.557,
         15.64,
         0.651
        ]
       },
-      "triangles": 1394,
+      "triangles": 1486,
       "ranges": [
        {
-        "primitive": 6,
+        "primitive": 7,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
         "primitive": 15,
         "firstTriangle": 0,
-        "triangleCount": 220
+        "triangleCount": 258
        },
        {
-        "primitive": 16,
-        "firstTriangle": 0,
-        "triangleCount": 6
-       },
-       {
-        "primitive": 18,
+        "primitive": 17,
         "firstTriangle": 3152,
         "triangleCount": 48
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 60,
+        "triangleCount": 30
        },
        {
         "primitive": 20,
@@ -976,8 +981,13 @@
        },
        {
         "primitive": 21,
-        "firstTriangle": 4440,
+        "firstTriangle": 4080,
         "triangleCount": 768
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 20,
+        "triangleCount": 20
        },
        {
         "primitive": 30,
@@ -991,8 +1001,8 @@
        },
        {
         "primitive": 35,
-        "firstTriangle": 830,
-        "triangleCount": 138
+        "firstTriangle": 846,
+        "triangleCount": 148
        },
        {
         "primitive": 37,
@@ -1018,17 +1028,17 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-schuyt-17-33.kr.glb?asset=f0a605097ada29f7",
-     "sha256": "f0a605097ada29f74f39a8cca3598d7d0e85b823f4b2cd85a18dfabeddbe9b1c",
-     "bytes": 428916,
-     "triangles": 16320,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-schuyt-17-33.kr.glb?asset=7c1e7901a856cdaf",
+     "sha256": "7c1e7901a856cdaf2dce5d84bb288b9f3221a090b7cf40d8334196b3ef90dedd",
+     "bytes": 437260,
+     "triangles": 16711,
      "asOf": "2026-11-14"
     },
     "lod2": {
-     "sourceHash": "54cab145f64eb9de",
+     "sourceHash": "4e54dbdf230f4018",
      "buildVersion": 4,
-     "bytes": 60360,
-     "triangles": 1479
+     "bytes": 55524,
+     "triangles": 1463
     }
    }
   }

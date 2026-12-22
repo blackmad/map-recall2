@@ -28,6 +28,7 @@
  "houses": [
   {
    "pandId": "0363100012179080",
+   "returns": {"upper": [{"street": "Prins Hendrikkade", "read": "blank", "evidence": {"source": "panorama", "pano": "recording_2025-06-16_03-46-32_01197", "capturedAt": "2025-06-16", "readBy": "Claude (windowless walls 2026-12-22)", "read": "closed dark side but for two windows on the first storey and a door up steps"}}]},
    "slug": "nieuwendijk-179080",
    "address": "Nieuwendijk 1",
    "design": {
@@ -43,14 +44,24 @@
       "cornice": "simple",
       "doorBay": null,
       "windows": "sash-1-over-1",
-      "bays": 4,
+      "bays": 3,
       "storeys": 3,
-      "storeyHeights": [3.6, 3.4, 3.2],
+      "storeyHeights": [
+       3.6,
+       3.4,
+       3.2
+      ],
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
        "paint": "#242222"
-      }
+      },
+      "windowShare": 0.75,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {
@@ -101,10 +112,15 @@
       "gable": "cornice",
       "cornice": "heavy",
       "doorBay": null,
-      "windows": "t-window",
+      "windows": "plain",
       "bays": 3,
       "storeys": 4,
-      "storeyHeights": [3.8, 3.5, 3.4, 3.2],
+      "storeyHeights": [
+       3.8,
+       3.5,
+       3.4,
+       3.2
+      ],
       "windowHead": {
        "kind": "segmental",
        "archRing": {
@@ -117,7 +133,14 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#4c3c35"
-      }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "palette": {
@@ -175,13 +198,23 @@
       "windows": "t-window",
       "bays": 3,
       "storeys": 3,
-      "storeyHeights": [3.5, 3.3, 3.2],
+      "storeyHeights": [
+       3.5,
+       3.3,
+       3.2
+      ],
       "bands": "storey",
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
        "paint": "#2e2c2c"
-      }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {
@@ -234,7 +267,11 @@
       "crownRise": 1.3,
       "crownNeckWidth": 0.65,
       "atticWindows": 1,
-      "atticSize": {"span": 1.1, "rise": 1.0, "sill": 0.2},
+      "atticSize": {
+       "span": 1.1,
+       "rise": 1.0,
+       "sill": 0.2
+      },
       "gableOrnament": {
        "wings": "volutes",
        "finial": "crab"
@@ -244,12 +281,22 @@
       "windows": "sash-1-over-1",
       "bays": 3,
       "storeys": 3,
-      "storeyHeights": [3.1, 2.8, 2.5],
+      "storeyHeights": [
+       3.1,
+       2.8,
+       2.5
+      ],
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
        "paint": "#4a443e"
-      }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {
@@ -301,14 +348,26 @@
       "cornice": "frieze",
       "doorBay": null,
       "windows": "sash-1-over-1",
-      "bays": 2,
+      "bays": 3,
       "storeys": 4,
-      "storeyHeights": [3.9, 3.7, 3.5, 3.4],
+      "storeyHeights": [
+       3.9,
+       3.7,
+       3.5,
+       3.4
+      ],
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
        "paint": "#5e5854"
-      }
+      },
+      "windowShare": 0.7,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "palette": {
@@ -359,7 +418,16 @@
       "basement": "none",
       "hoist": false,
       "gable": "spout",
-      "crownGroups": [{"from": 0, "to": 0}, {"from": 2, "to": 2}],
+      "crownGroups": [
+       {
+        "from": 0,
+        "to": 0
+       },
+       {
+        "from": 2,
+        "to": 2
+       }
+      ],
       "crownRise": 0.95,
       "atticWindows": 1,
       "cornice": "simple",
@@ -367,10 +435,20 @@
       "windows": "t-window",
       "bays": 3,
       "storeys": 3,
-      "storeyHeights": [3.5, 3.2, 3.1],
+      "storeyHeights": [
+       3.5,
+       3.2,
+       3.1
+      ],
       "bayWindows": {
-       "bays": {"from": 1, "to": 1},
-       "storeys": [1, 2],
+       "bays": {
+        "from": 1,
+        "to": 1
+       },
+       "storeys": [
+        1,
+        2
+       ],
        "finish": "painted",
        "cap": "flat"
       },
@@ -378,7 +456,13 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#6b373b"
-      }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {
@@ -435,13 +519,23 @@
       "windows": "t-window",
       "bays": 3,
       "storeys": 3,
-      "storeyHeights": [3.9, 3.6, 3.5],
+      "storeyHeights": [
+       3.9,
+       3.6,
+       3.5
+      ],
       "windowSurround": "keystone",
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
        "paint": "#383229"
-      }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {
@@ -494,10 +588,19 @@
       "windows": "two-light",
       "bays": 3,
       "storeys": 4,
-      "storeyHeights": [4.2, 3.6, 3.4, 3.2],
+      "storeyHeights": [
+       4.2,
+       3.6,
+       3.4,
+       3.2
+      ],
       "balconies": {
-       "storeys": [1],
-       "bays": [1],
+       "storeys": [
+        1
+       ],
+       "bays": [
+        1
+       ],
        "style": "guard"
       },
       "bands": "storey",
@@ -506,7 +609,14 @@
       "retailSlot": {
        "paint": "#5a524a",
        "head": "round"
-      }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "palette": {
@@ -636,7 +746,11 @@
       "windows": "sash-1-over-1",
       "bays": 3,
       "storeys": 3,
-      "storeyHeights": [3.9, 3.6, 3.5],
+      "storeyHeights": [
+       3.9,
+       3.6,
+       3.5
+      ],
       "windowHead": {
        "kind": "segmental",
        "archRing": {
@@ -649,7 +763,13 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#242020"
-      }
+      },
+      "windowShare": 0.72,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {

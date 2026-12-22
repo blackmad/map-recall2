@@ -109,7 +109,7 @@
       "gable": "cornice",
       "cornice": "frieze",
       "doorBay": null,
-      "windows": "t-window",
+      "windows": "sash-1-over-1",
       "bays": 3,
       "storeys": 4,
       "storeyHeights": [
@@ -123,7 +123,14 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#2e3138"
-      }
+      },
+      "windowShare": 0.58,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "palette": {
@@ -205,7 +212,14 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#dcd8ce"
-      }
+      },
+      "windowShare": 0.52,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      },
      {
       "id": "b",
@@ -241,7 +255,13 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#3b3a3c"
-      }
+      },
+      "windowShare": 0.52,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      },
      {
       "id": "c",
@@ -279,7 +299,14 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#3b3a3c"
-      }
+      },
+      "windowShare": 0.52,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      },
      {
       "id": "d",
@@ -301,12 +328,19 @@
        2.8,
        2.7
       ],
-      "windowShare": 0.72,
+      "windowShare": 0.52,
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
        "paint": "#3b3a3c"
-      }
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68,
+       0.68
+      ]
      }
     ],
     "palette": {
@@ -383,14 +417,19 @@
        3.7,
        3.7
       ],
-      "windowShare": 0.72,
+      "windowShare": 0.68,
       "dormers": 1,
       "dormerStyle": "pediment",
       "dormerBody": "timber",
       "partyClip": true,
       "retailSlot": {
        "paint": "#3b2320"
-      }
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      },
      {
       "id": "b",
@@ -415,7 +454,12 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#5c251e"
-      }
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {
@@ -481,20 +525,25 @@
       "gable": "cornice",
       "cornice": "frieze",
       "doorBay": null,
-      "windows": "t-window",
-      "bays": 3,
+      "windows": "plain",
+      "bays": 2,
       "storeys": 3,
       "storeyHeights": [
        3.4,
        3.0,
        3.0
       ],
-      "windowShare": 0.68,
+      "windowShare": 0.52,
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
        "paint": "#dcd8ce"
-      }
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {
@@ -583,7 +632,12 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#dcd8ce"
-      }
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {

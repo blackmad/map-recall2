@@ -3,15 +3,15 @@
  "face": "hals-69-79",
  "chunks": [
   {
-   "seq": 112,
+   "seq": 219,
    "entry": {
     "id": "chunk-face-hals-69-79",
     "category": "street-survey",
     "name": "face-hals-69-79",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hals-69-79.glb?asset=495c45578fc1f40e",
-    "sha256": "495c45578fc1f40e340cf6e092030a52d305f7be609fd503a83f624f64ccabd8",
-    "bytes": 262168,
-    "triangles": 10506,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hals-69-79.glb?asset=9059298dfc6a2017",
+    "sha256": "9059298dfc6a20179bf7dd2b30b2ae7b58e9791c78f9dd2125bd7bf2b618be00",
+    "bytes": 260604,
+    "triangles": 10434,
     "primitives": 22,
     "instance": {
      "anchor": [
@@ -756,7 +756,7 @@
         0.475
        ]
       },
-      "triangles": 1896,
+      "triangles": 1824,
       "ranges": [
        {
         "primitive": 7,
@@ -776,7 +776,7 @@
        {
         "primitive": 13,
         "firstTriangle": 3872,
-        "triangleCount": 832
+        "triangleCount": 760
        },
        {
         "primitive": 15,
@@ -851,7 +851,7 @@
        },
        {
         "primitive": 13,
-        "firstTriangle": 4704,
+        "firstTriangle": 4632,
         "triangleCount": 864
        },
        {
@@ -883,9 +883,9 @@
      }
     ],
     "lod2": {
-     "sourceHash": "495c45578fc1f40e",
+     "sourceHash": "9059298dfc6a2017",
      "buildVersion": 4,
-     "bytes": 42852,
+     "bytes": 42896,
      "triangles": 1477
     }
    }

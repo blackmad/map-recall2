@@ -3,15 +3,15 @@
  "face": "rokin-22-28",
  "chunks": [
   {
-   "seq": 198,
+   "seq": 217,
    "entry": {
     "id": "chunk-face-rokin-22-28",
     "category": "street-survey",
     "name": "face-rokin-22-28",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-rokin-22-28.glb?asset=42ba0acc4bc483bf",
-    "sha256": "42ba0acc4bc483bfcc8d890cf47b60a5a765d66906ca560ee7bef18b21fafd6c",
-    "bytes": 167552,
-    "triangles": 5578,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-rokin-22-28.glb?asset=9240c2e6c2af85df",
+    "sha256": "9240c2e6c2af85dfb51aab004428ff7764ae66d0ce06d9c1e8655a4ed1a5721f",
+    "bytes": 164192,
+    "triangles": 5434,
     "primitives": 26,
     "instance": {
      "anchor": [
@@ -329,7 +329,7 @@
         0.497
        ]
       },
-      "triangles": 1727,
+      "triangles": 1583,
       "ranges": [
        {
         "primitive": 0,
@@ -359,7 +359,7 @@
        {
         "primitive": 17,
         "firstTriangle": 0,
-        "triangleCount": 948
+        "triangleCount": 804
        },
        {
         "primitive": 19,
@@ -439,7 +439,7 @@
        },
        {
         "primitive": 17,
-        "firstTriangle": 948,
+        "firstTriangle": 804,
         "triangleCount": 688
        },
        {
@@ -461,10 +461,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "42ba0acc4bc483bf",
+     "sourceHash": "9240c2e6c2af85df",
      "buildVersion": 4,
-     "bytes": 46356,
-     "triangles": 1496
+     "bytes": 46020,
+     "triangles": 1498
     }
    }
   }

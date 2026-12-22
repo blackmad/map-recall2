@@ -33,7 +33,7 @@ function openingParts<C extends string>(row: WallRow, frame: C, pane: C, door: C
   if (kind !== 'door' && kind !== 'round') {
     const n = Math.max(1, Math.round(w / (kind === 'shop' ? 2.2 : 1.3))) , top = kind === 'arch' ? h - w / 2 : h;
     for (let i = 1; i < n; i++) box(-w / 2 + w * i / n, 0, 0.09, top, 0.06, 0.13, frame);
-    if (kind !== 'band' && h > 1.3) box(0, h * (kind === 'shop' ? 0.78 : 0.66), w, 0.09, 0.06, 0.13, frame);
+    if (kind !== 'band' && h > 1.3) box(0, Math.min(top, h * (kind === 'shop' ? 0.78 : 0.66)), w, 0.09, 0.06, 0.13, frame);
   }
   return out;
 }

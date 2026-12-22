@@ -3,15 +3,15 @@
  "face": "rokin-118-122",
  "chunks": [
   {
-   "seq": 186,
+   "seq": 220,
    "entry": {
     "id": "chunk-face-rokin-118-122",
     "category": "street-survey",
     "name": "face-rokin-118-122",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-rokin-118-122.glb?asset=d9399d97529ce2d7",
-    "sha256": "d9399d97529ce2d7453674585e9628f7d9e35d9349194143fe0cc4c6035fdf28",
-    "bytes": 173980,
-    "triangles": 6165,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-rokin-118-122.glb?asset=203cad766b149dd1",
+    "sha256": "203cad766b149dd1dee932f2344018aeb96c6a32ead3c512ed779471645d2e69",
+    "bytes": 174144,
+    "triangles": 6152,
     "primitives": 25,
     "instance": {
      "anchor": [
@@ -192,7 +192,7 @@
         0.258
        ]
       },
-      "triangles": 2157,
+      "triangles": 2155,
       "ranges": [
        {
         "primitive": 0,
@@ -207,7 +207,7 @@
        {
         "primitive": 2,
         "firstTriangle": 0,
-        "triangleCount": 212
+        "triangleCount": 210
        },
        {
         "primitive": 9,
@@ -273,7 +273,7 @@
         0.391
        ]
       },
-      "triangles": 1705,
+      "triangles": 1702,
       "ranges": [
        {
         "primitive": 0,
@@ -288,7 +288,7 @@
        {
         "primitive": 6,
         "firstTriangle": 0,
-        "triangleCount": 146
+        "triangleCount": 143
        },
        {
         "primitive": 8,
@@ -354,7 +354,7 @@
         0.226
        ]
       },
-      "triangles": 2303,
+      "triangles": 2295,
       "ranges": [
        {
         "primitive": 0,
@@ -369,7 +369,7 @@
        {
         "primitive": 5,
         "firstTriangle": 0,
-        "triangleCount": 345
+        "triangleCount": 337
        },
        {
         "primitive": 7,
@@ -415,10 +415,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "d9399d97529ce2d7",
+     "sourceHash": "203cad766b149dd1",
      "buildVersion": 4,
-     "bytes": 43404,
-     "triangles": 1490
+     "bytes": 43360,
+     "triangles": 1489
     }
    }
   }

@@ -770,9 +770,8 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
   - Hudsonhof (evertsen-91-135): the front's measured brick reads olive (`#473a28`), the photo is red-brown. Needs a
     new wall measurement. Storey heights leave about 1.5 m of brick above the band (photo about 1 m).
   - Rokin skewed windows (note 742e70e9): need an in-browser frame before a fix.
-  - Five returns where a shop wraps the corner but `kitRetail` misses it: kinker-2-30 157476 and blasius 143521
-    draw a copied residential ground (`ppd`, `ppppd`) where the photo has the shop; kinker-206-242 236953,
-    hooft-111-133 158051 and hooft-29-63 155334 draw plain. `returns[].ground` cannot state a shop yet.
+  - Shops that wrap the corner: hooft-111-133 158051 and hooft-29-63 155334 have their side shop glass in `wall-windows.json`; install both once PR 621
+    (same models) is in. hooft-29-63 still fails the install audit.
   - Dam notes b9fa4591 and 7c214fe8 are landmark walls, with the landmark owner.
 - **Round-3 defaults, harms left open:**
   - `wallSurface`: the brick reads somewhat lighter than the photographs (lightness held by the 2026-10-16
@@ -794,13 +793,15 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
   colour by an untraced path: 0362100001060419, w266944042, w1430202039, w1464936589, 0363100012131438,
   0363100012185528); measured post-war walls sit on a darker exposure scale than the swatches, so they cannot become
   weights yet. Census: `scripts/look/wall-finish-census.ts` (in-game counts first; `scripts/look/modelCovered.ts`).
-- **Windowless walls** (`npm run check:blank-walls`, HISTORY 2026-12-22): about 2,760 plain walls on 666 custom models are not yet compared with a
-  photo. Next: the 30 large ordinary buildings left in `held-installs.json` (halls and car parks need their own wall type, not the window grid);
-  cgm-183, asterweg-37 and archangelkade-3 have a reading but their mesh changed with newer code; polderweg-3's openings land out of sight;
-  pand-137174's tower has no intent. pand-094874 (De Boelelaan, 52.3343, 4.8838) looks demolished on the 2025 photos. Eight shop-street blocks still
-  need a recompile for their corner windows but fail the install gate on older faults: baerle-56-88, evertsen-43-57, hooft-114-142, hooft-29-63,
-  utrechtse-48-76 (roof z-fight), evertsen-7-41 (openings outside the wall), hooft-67-99 (roof under the crown), schuyt-8-16 (a dormer without room
-  for its window).
+- **Windowless walls** (`npm run check:blank-walls`, HISTORY 2026-12-22): 2,686 plain walls on custom models are not yet compared with a photo. Next: the
+  large ordinary buildings left in `held-installs.json` (halls and car parks need their own wall type, not the window grid); polderweg-3's openings
+  land out of sight; pand-137174's tower has no intent. pand-094874 (De Boelelaan, 52.3343, 4.8838) looks demolished on the 2025 photos.
+  Shop-street blocks that wait for the install gate, all on older faults. A dormer without `dormerBody` is a white box in window material, so the audit
+  counts it as a window outside its wall (`dormerBody: "timber"` fixes most of it): nassau-162289, evertsen-152-160, utrechtse-48-76, bilder-233580-162444.
+  A white cornice is judged as a window too: bilder-159426-165632, evertsen-7-41, utrechtse-48-76. Overlapping faces: bilder-236022-167243, schuyt-7-15,
+  wallen-ozv-115-125. Houses overlapping: evertsen-52-66, evertsen-43-57. Also evertsen-94-142, hooft-114-142, hooft-29-63, hooft-67-99, baerle-56-88, and
+  schuyt-8-16 (a dormer without room for its window). Their front windows keep the old size. Windows on a rounded corner are only
+  drawn where the wall is flat enough (heije-97-107).
 - **Walls that draw no windows** (`lane/blank-walls-20261212`, brief
   `docs/handoffs/lane-depth-blank-walls-20261212.md`). What David's notes of 2026-12-11 turned out to be, and where
   each stands (the notes carry the same text in the feedback queue):
@@ -814,12 +815,8 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
     0.5 of the storey with one frame colour (Xenos side: ten even bays where the wall has 15–17 openings a storey);
     a shop that wraps the corner. Two faces fail to compile with or without it (schuyt-8-16,
     nieuwendammerdijk-135-163-r1). City-wide list by blank metres: `_pruned-sheets/depth-20261211/blank-walls/pass2/`.
-  - **Second export of the 54 return faces (route (a) merged in round 3, cd9aed26fd → 42c31c4dad):** the compiler
-    now gives a return its front's window width over bay and height over storey (frame stays stock; lights under
-    `RETURN_GRID_MIN_WIDTH = 0.35` keep the stock box; one extra draw per distinct grid per chunk). Nothing shows in
-    the game until `scripts/kit-retail/install-returns-faces.sh` re-exports the 54 faces (today a fixed box; the Xenos
-    side draws ten even bays where the wall has 15–17 openings a storey). Frames to compare:
-    `artifacts/depth/returns-sheets/` in the face-returns-export worktree. Frame colour from the front is not built.
+  - **Second export of the 54 return faces:** 39 done on 2026-12-22, 5 on the Kinkerstraat replaced by hand-made models. Left: hooft-111-133 (passes, waits
+    for PR 621) and nine held by the install audit (list above).
   - **Hudsonhof return drawn as a shop (bug, shop extent):** on evertsen-91-135 a 26 m ground floor of the return is
     drawn as a Dirk glass shopfront; the panorama shows residential doors and windows. The shop's extent runs past
     its own unit onto the return; fix it in the shop extent, not in the return grid. Frame:

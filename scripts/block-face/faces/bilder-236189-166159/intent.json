@@ -43,7 +43,14 @@
       "retailSlot": {
        "paint": "black",
        "evidence": "pano 2023-01-12: dark cafe glazing under one fascia across 102-104 (Karavaan per the earlier pass; no legible sign)"
-      }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      },
      {
       "id": "b",
@@ -79,7 +86,14 @@
       "retailSlot": {
        "paint": "black",
        "evidence": "pano 2023-01-12: dark cafe glazing under one fascia across 102-104 (Karavaan per the earlier pass; no legible sign)"
-      }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      },
      {
       "id": "c",
@@ -220,7 +234,7 @@
       "bays": 3,
       "atticWindows": 1,
       "doorBay": null,
-      "windows": "arched",
+      "windows": "casement-transom",
       "archRings": "band",
       "bands": "storey",
       "balconies": {
@@ -231,12 +245,23 @@
        ],
        "bays": [
         1
-       ]
+       ],
+       "style": "iron-bracketed"
       },
       "retailSlot": {
        "paint": "#6e2430",
        "evidence": "pano 2023-01-12 + OSM node 11576142492"
-      }
+      },
+      "windowShare": 0.57,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "roof": {
@@ -400,7 +425,7 @@
       "bays": 3,
       "dormers": 1,
       "doorBay": null,
-      "windows": "sash",
+      "windows": "casement-transom",
       "bands": "storey",
       "balconies": {
        "storeys": [
@@ -409,13 +434,24 @@
        ],
        "bays": [
         1
-       ]
+       ],
+       "style": "iron-bracketed"
       },
       "retailSlot": {
        "paint": "#2f6b45",
        "evidence": "pano 2023-01-12"
       },
-      "dormerStyle": "pointed"
+      "dormerStyle": "pointed",
+      "windowShare": 0.56,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "roof": {

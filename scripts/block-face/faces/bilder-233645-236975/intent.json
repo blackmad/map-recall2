@@ -46,7 +46,7 @@
         3
        ]
       },
-      "windows": "sash",
+      "windows": "sash-1-over-1",
       "archedStoreys": [
        4
       ],
@@ -69,7 +69,15 @@
         2
        ],
        "evidence": "pano 2024-11-29 + OSM node 11368129470"
-      }
+      },
+      "windowShare": 0.55,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68,
+       0.68
+      ]
      }
     ],
     "roof": {
@@ -156,7 +164,7 @@
         3
        ]
       },
-      "windows": "sash",
+      "windows": "sash-1-over-1",
       "archedStoreys": [
        4
       ],
@@ -179,7 +187,15 @@
         3
        ],
        "evidence": "pano 2024-11-29 + OSM node 14201214801"
-      }
+      },
+      "windowShare": 0.57,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68,
+       0.68
+      ]
      }
     ],
     "roof": {
@@ -263,7 +279,7 @@
         3
        ]
       },
-      "windows": "sash",
+      "windows": "sash-1-over-1",
       "archedStoreys": [
        4
       ],
@@ -286,7 +302,15 @@
         2
        ],
        "evidence": "pano 2024-11-29 + OSM node 11395804125 (vacant)"
-      }
+      },
+      "windowShare": 0.58,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68,
+       0.68
+      ]
      }
     ],
     "roof": {

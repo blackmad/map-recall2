@@ -1,5 +1,35 @@
 # Canal Recall — what is built
 
+## Front windows of the shop blocks, measured under a ruler (2026-12-22)
+
+- **Cause:** the block builder gave an unread front its stock window, half of the wall wide with a middle bar. Of 289 fronts laid straight under a metre
+  grid, windows fill 0.60 of the wall (0.45 to 0.80) and 0.70 of the storey's height, in equal bays; the balcony door is as wide as the windows.
+- **Reading windows off a perspective photo is wrong:** the first pass read 0.75 and missed third windows. Read them only on straightened fronts.
+- **62 blocks** now state `windowShare`, `windowHeights` and the pane pattern of the photo (single pane under a top light on about 150 fronts), iron
+  balconies on brackets in place of a flat railing on 65 fronts, and the bay count on ten houses that had it wrong.
+- **Ground storeys too low:** 17 houses in eight rows had name boards hanging under their real height. Storey 0 is now set so that the shop opening ends at
+  the top of the measured name board (`dapper-1882-plain-dormer` 3.0 to 3.7 m). The compiled cells hold the old bays until the next world recompile,
+  which shows as a dark strip above those shops.
+- `roof-golden.json` recorded again: also 38 faces it did not know yet.
+
+## Windowless walls, fourth batch: real windows on the side streets of the shop blocks (2026-12-22)
+
+- **Cause 1, painted windows:** `blockFace/returnGrid.ts` drew a corner house's side windows as a pattern on the brick, which goes soft up close (74 of
+  the installed blocks). It now cuts a hole per window with a reveal, frame, bars and glass (`returnUpperOpenings`; off with `RETURN_REAL_WINDOWS=0`).
+  A window whose box is not wholly wall is not drawn and the wall goes back. Own budget: `side-windows-budget`, 3,000 triangles a block.
+- **Cause 2, no ground floor:** 86 of 122 side walls had plain brick at street level, because the front's shop cannot be copied round a corner. In
+  Amsterdam the shop nearly always turns the corner, so 70 side walls were read off street photos into the faces' `wall-windows.json`
+  (shop glass, doors, sign boards). 59 blocks are installed, with their `kitRetail` variants and lod2.
+- **Held back:** bilder-159426-165632, evertsen-152-160, evertsen-94-142, nassau-162289 (dormer glass counted as standing outside its wall),
+  evertsen-52-66 and evertsen-43-57 (houses overlapping), and hooft-114-142, hooft-29-63, hooft-67-99, evertsen-7-41, utrechtse-48-76 as before. Each
+  fails the same way when compiled without these changes.
+- **67 more custom buildings** have the windows their photos show (Concertgebouw, Olympic Stadium, Marinekazerne, Plein Theater, Zwembad Bijlmer),
+  and 154 walls are now confirmed plain. Large buildings cgm-183, asterweg-37, archangelkade-3, rigakade-8, distelweg-88 and politie-flierbosdreef left
+  `held-installs.json`. 2,687 plain walls are left without a photo reading.
+- **Installing a face again keeps a hand-written `tower:` suppress** (`installShards.ts`); overtoom-73-87 had lost its entry twice.
+- `blank-wall-photos.ts --staged` draws a block that is compiled but not installed.
+- `blank-wall-photos.ts` shows a block's kit-retail variant, as the game does: its corner shops are only in that file.
+
 ## Windowless walls, third batch: workshops and large ordinary buildings (2026-12-22)
 
 - **Generated buildings, counted citywide** (`blank-walls-census.ts --all`, the PR 605 storey fix included): 15,486 plain street walls of 25 m2 or
