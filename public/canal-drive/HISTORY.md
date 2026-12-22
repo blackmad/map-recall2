@@ -10,6 +10,8 @@
 - **What stays as filed (`drawnOutline`):** a corner within 0.45 m of another building (616 of the first 1,987 candidates moved a vertex a neighbour
   shares: 345 open seams on tile 8414/5384), a ring whose arc would cross itself, houses a street survey names (pand 0363100012178308 lost its
   surveyed front), and walls read or traced edge by edge.
+- **The light version (`shell`, phones and streets still loading)** put a whole window cell on every facet of a curve, squeezed to 0.4 m, on clean curves
+  too. `bentFrontFacets.ts shellCurveCells` spreads whole cells over the curve.
 - `open-seam-census.ts` measures against the drawn outline; its ceilings did not move. Baked cells need `world:compile -- --shell`.
 
 ## Ditches under their banks, and buildings that stayed in the air (2026-12-22, second random ride)
