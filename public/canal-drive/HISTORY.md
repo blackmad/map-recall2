@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Tram rails in the street, and things that hang in the air (2026-12-22)
+
+- **Tram banks:** `rail-v1` keeps a tram way wherever no street beside it says `embedded_rails=tram`, and each drew a gravel bed on top of the paving, ending
+  dead where the next street had the tag (Frederik Hendrikplantsoen). 14.4 km at 299 places, and 1.8 km over 76 bridges. `railMeshes` now takes `paved` /
+  `pavedDeck` (the road survey has a carriageway or pavement there): rails set in the surface, no bed, bridges up to 40 m laid straight from street to street,
+  and gaps up to 9 m between two paved pieces count as street. Tram track in grass and every railway keep their bed.
+- **The "truss bridge" over the Houthavens** (notes e9b18f19, 39411b07) was the set-back top storey of the plain building a model replaces. Its mesh range was cut in two
+  by the shop's glass and nothing addressed the second part, so it stayed when the building was hidden. `threeBuildingMesh.ts` joins the range again. Of 25,102
+  buildings checked 2 have such a storey, and 1 showed it.
+- **Things that hang in the air** get a check: `npm run check:floating-parts` finds parts of a building model that touch neither the ground nor another part.
+  34 of 1,739 models have one (worst: Micropia, 2,700 m2 of surface); ceilings per model, only falling. Many may be thin joints left open: look before fixing.
+
 ## Clinkers, asphalt and grey cycle paths from the city's paving register (2026-12-22)
 
 - **Faults (David: the Van Houweningenstraat is clinkers and the game drew asphalt; the Slibveldenweg "doesn't capture the real road surface color"):** the survey
@@ -13,6 +25,8 @@
   grey there, it was looking at a viaduct, a tree or a shadow). It says grey: grey unless the photo is plainly red. It says nothing (paths of other owners): only a
   10 cm photo counts, because at 50 cm a 2 m path takes the colour of the grass beside it.
 - **Red across a junction** follows: a strip is drawn only on red paths, and over a mouth only between two red ones (`laneStrips.ts`, `cycleThrough.ts`).
+- **parks-v1 repeats the fietspad polygons** of roads-v1 without a colour, and its red showed through the grey in patches (88,000 m2). `ground:survey` found it, not
+  the pictures. A park cycle path now takes the colour of the road polygon it repeats (`isGreyCycle`, parks.ts).
 - **Checked by eye:** 30 carriageways and about 100 cycle paths beside the 8 cm photo. Of 15 streets set to asphalt 2 or 3 looked doubtful.
 - **Not known:** 5.9 million m2 of asphalt carriageway has no product in the register. 286 cycle paths (68,000 m2) have no register colour and lie in the shade: still red
   (`colourUnknown` in `paving-fixes.json`). Far-away paths (far ring) and paths only OSM knows are still drawn red.

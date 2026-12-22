@@ -3,6 +3,48 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Tram rails lie in the street",
+      "text": "In some streets the tram rails lay on a long heap of gravel on top of the asphalt, and the heap stopped dead in the middle of the road. That was so for 16 kilometres of track, in about 370 places. The rails now lie flush in the street.",
+      "where": [
+        4.875742,
+        52.378724
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-tram-rails-before.jpg",
+          "alt": "A bank of gravel with tram rails lying on the asphalt and stopping dead",
+          "caption": "Frederik Hendrikplantsoen — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-tram-rails-after.jpg",
+          "alt": "Thin tram rails set in the asphalt",
+          "caption": "Frederik Hendrikplantsoen — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Nothing floats over the Houthavens any more",
+      "text": "What looked like a loose truss bridge over the water was the top floor of a building that had been replaced by a better model. It is gone.",
+      "where": [
+        4.87854,
+        52.39442
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-houthavens-frame-before.jpg",
+          "alt": "A glass frame like a truss bridge hanging in the air over the canal",
+          "caption": "Houthavens — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-houthavens-frame-after.jpg",
+          "alt": "The same canal with open sky",
+          "caption": "Houthavens — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Grey cycle paths are grey, and brick streets are brick",
       "text": "Every cycle path in the game used to be red. Now 2,700 of them, about a quarter of all the red, have the plain grey asphalt they have in real life, mostly on the edges of the city. And 368 streets that were drawn as asphalt are back in brick, such as the Van Houweningenstraat. Both come from the city's own list of what each street is paved with, checked against aerial photos.",
       "where": [

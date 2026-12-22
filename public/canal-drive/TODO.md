@@ -68,6 +68,10 @@ Free for Antigravity:
    - The four half-round banks at the Henk Sneevlietweg (52.345652,4.841392) are pale paving; the photo shows overgrown banks.
    - A dam in the water is not drawn (52.366366,4.995816).
    - Artificial-turf pitches are drawn as asphalt or pale paving: most of the 1.23 km2 drawn paved where the spring photo shows green (52.311755,4.964185; 52.318702,4.891356).
+   - Footpaths are all drawn as light tiles; the city's paving register has 3,589 of asphalt (770,000 m2), 1,620 of gravel (373,000 m2) and 188 of bare earth
+     (Slibveldenweg; biggest gravel ones 52.330867,4.90564 and 52.386933,4.965417). One paving at pavement level is a rule on purpose (`surfaceLayer`,
+     "why isn't the grey continuous?"), so start with paths that lie alone in the green.
+   **P1, parts of building models that hang in the air** (`npm run check:floating-parts`, 34 models): Micropia, Social History, Frascati, He Hua temple, Studio K first.
    **P0, after the decks: paving on banks, shards through the green, loose kerbs** (named places from random rides, 2026-12-22, causes not traced; fix by
    cause, city-wide, and use these in the blind sheets). Shards in a green slope: Spoorpad 52.32013,5.02859; Uitdammerdijk 52.38554,5.01833; Akersluis
    52.343750,4.793733. Grey wedges in road and slope: Oostzanerdijk 52.42530,4.87382; IJdoornlaan 52.402565,4.933162 (loose paving across the road at the
