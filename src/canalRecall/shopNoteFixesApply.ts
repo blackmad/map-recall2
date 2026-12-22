@@ -34,6 +34,8 @@ export function applyNoteFixes(ext: Ext, fixes: readonly NoteFix[]): string[] {
       if (f.row.word.startsWith('@')) delete ext.names?.[p]; else (ext.names ??= {})[p] = f.row.word;
       if (!f.refine) delete ext.refine?.[p];
       delete ext.trade?.[p];
+      // A pand read as an unnamed shop front (`neutral`) keeps that plain front over its row: the tenant is known now.
+      if (ext.neutral) ext.neutral = ext.neutral.filter(n => n !== p);
     }
     if (f.refine) (ext.refine ??= {})[p] = f.refine;
     if (f.paint) { (ext.paint ??= {})[p] = f.paint; if (ext.dark) ext.dark = ext.dark.filter(d => d !== p); }

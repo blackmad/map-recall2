@@ -25,7 +25,7 @@ export const NOTE_PINS: readonly NotePin[] = [
   { note: '6a3bae59', place: 'Stach Café, Nieuwe Spiegelstraat 56 (beside STACH food at 52)', pand: P('0363100012177102'), expect: { template: 'stach' } },
   // markDuplicates skips chains: a second Wagamama row on Kleine-Gartmanplantsoen 26-28 beside the Max Euweplein 10 branch.
   { note: '6a3bae59', place: 'Wagamama duplicate, Kleine-Gartmanplantsoen (chain duplicate class)', pand: P('0363100012174384'), expect: { noRow: true } },
-  { note: '91bd835d', place: 'Jantje / Meneer van Galen, Jan van Galenstraat 169', pand: P('0363100012143309'), expect: { word: 'JANTJE VAN GALEN' } },
+  { note: '91bd835d', place: 'Meneer van Galen (Jantje van Galen until 2026), Jan van Galenstraat 169', pand: P('0363100012143309'), expect: { word: 'MENEER VAN GALEN' } }, // licence of 2026-08-26 (shopNoteFixes.ts)
   { note: '62dfcbce', place: 'Balanz~S, Prinseneiland', pand: P('0363100012177384'), expect: { template: 'yoga', word: 'BALANZS' } },
   { note: '78ec4674', place: 'Nortvi, Runstraat 26-A', pand: P('0363100012173548'), expect: { template: 'bags' } },
   { note: '6bc0a2d5', place: 'Freitag, Runstraat 24-A', pand: P('0363100012174854'), expect: { template: 'bags' } },
