@@ -286,6 +286,28 @@ test('BakedCoarse: a failed fetch uncovers its cell and asks for a regroup (runt
   assert.ok(calls >= 2);
 });
 
+test('BakedCoarse: a cell left behind before its ground came is fetched and lifted again on the way back', async () => {
+  const h = harness(['0_0', '9_0']);
+  const baked = new BakedCoarse(h.host, { now: () => NOW, budget: { cells: 10, triangles: 1e6 } });
+  delete h.bases.a; // no ground under it yet
+  baked.update(centre[0], centre[1], true);
+  baked.plan(new Set(['0_0', '9_0']));
+  await settle(); await settle();
+  baked.refreshBases(4);
+  baked.update(centre[0] + 0.06, centre[1], true); // ~4 km east: the cell lets its positions go
+  baked.refreshBases(4);
+  await settle(); await settle();
+  const before = h.fetched.filter(k => k === '0_0').length;
+  h.bases.a = -5;
+  baked.update(centre[0], centre[1], true);
+  await settle(); await settle();
+  assert.equal(h.fetched.filter(k => k === '0_0').length, before + 1, 'fetched again, once');
+  assert.ok(baked.refreshBases(4) >= 1);
+  const m = h.added.filter(x => x.name === 'baked-coarse/0_0').at(-1)!;
+  const plain = bakedCellArrays(shel(), ['a', 'b', 'c'], false).positions;
+  assert.equal(m.geometry.getAttribute('position').array[3 * 3 + 2], plain[3 * 3 + 2] - 5, "'a' stands on its ground, not at z 0");
+});
+
 test('BakedCoarse: at street level a near cell keeps its positions and lifts buildings onto their base in slices', async () => {
   const h = harness(['0_0']);
   const baked = new BakedCoarse(h.host, { now: () => NOW, budget: { cells: 10, triangles: 1e6 } });

@@ -32,6 +32,64 @@
     },
     {
       "date": "2026-12-22",
+      "title": "Ditches lie in the fields again",
+      "text": "In Noord and Waterland, and at the west and south edges of the city, about 5,000 ditches and ponds were drawn higher than their own banks, some above the road beside them. They now lie just below the grass. Ditches in the polders also have grass banks with a timber edge instead of brick canal walls.",
+      "where": [
+        5.02485,
+        52.40807
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-ditch-bloemendalergouw-before.jpg",
+          "alt": "A sheet of water hanging above the road, with pale gaps under it",
+          "caption": "Bloemendalergouw — Before",
+          "guard": {
+            "target": [
+              0.5,
+              0.42,
+              0.5,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-ditch-bloemendalergouw-after.jpg",
+          "alt": "A ditch below the road with grass and earth banks",
+          "caption": "Bloemendalergouw — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Buildings no longer hang in the air when you come back",
+      "text": "If you left a low-lying neighbourhood and returned to it, its buildings could stay about five metres too high. They now come down to the street each time.",
+      "where": [
+        4.76724,
+        52.35655
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-floating-etnastraat-before.jpg",
+          "alt": "Halls hanging above the street, with other buildings visible under them",
+          "caption": "Etnastraat — Before",
+          "guard": {
+            "target": [
+              0,
+              0.2,
+              1,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-floating-etnastraat-after.jpg",
+          "alt": "The same halls standing on the street",
+          "caption": "Etnastraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The Albert Heijn on Karel du Jardinstraat has shelves behind its glass",
       "text": "The supermarket's window showed an empty grey room with two stickers. Its shelves were being built behind a different wall of the store, because the part of the game that furnishes shop interiors did not know about the buildings across the courtyard, which decide which wall faces the street. It now sees the same neighbours as the walls, so the room is built behind the glass you look through.",
       "where": [
@@ -44,6 +102,7 @@
           "alt": "Albert Heijn shopfront with an empty grey room and two blue stickers behind the glass",
           "caption": "Karel du Jardinstraat — Before",
           "guard": {
+            "after": "whats-new/2026-12-22-ah-karel-du-jardin-after.jpg",
             "target": [
               0.4,
               0.33,
