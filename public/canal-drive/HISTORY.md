@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Chain branches that share a building get their logo (2026-12-22)
+
+Notes 742b1c63 ("why this sign?") and 8f3de6a5 (logos for local chains). 127 branches of some 65 chains whose board, colours and logo we have (Starbucks,
+Lidl, Domino's, Zeeman) were lettered in plain type: the data builder writes a shop with a building of its own as '@starbucks', a unit in a shared building
+as 'STARBUCKS'. `chainWords.ts` turns such a name into its chain when the shop templates are installed, if the shop is of the chain's own family (a bar called
+Hermes stays a bar; Bloem and Coco are left out as ordinary names). Compiled world cells carry the old words until the next world compile.
+
 ## Room kit: every shop, on by default (2026-12-22)
 
 David on a card: convert every shop, after a ride on their Mac. That ride (M4 Pro, two rounds): shops at the start drawn 4.5 s after it appears, 11.7 s before;
