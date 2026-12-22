@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <script src="js/runtime-config.js"></script>
 <script src="js/i18n.bundle.js?v=20261025-free-ride"></script>
+<script>if(location.hash.indexOf('#race=')===0)document.documentElement.classList.add('direct-start');</script>
 <script>/* Language before paint: Dutch browsers open in Dutch, and `lang` matches. */if(window.CanalI18n)CanalI18n.applyDocumentLanguage();</script>
 <script>/* Sentry loads only once a DSN is configured, off the critical path. */(function(){var c=window.CANAL_RUNTIME_CONFIG;if(!c||!c.sentryDsn)return;var s=document.createElement("script");s.src="js/monitoring.bundle.js";s.async=true;document.head.appendChild(s);})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,6 +28,8 @@
 <meta name="twitter:title" content="Ride Amsterdam — learn the city by name">
 <meta name="twitter:description" content="Steer a boat or bike through a 3D Amsterdam built from open city data, and name each canal and street before the map gives it away.">
 <meta name="twitter:image" content="https://rideamsterdam.nl/assets/landing/share-ride.jpg">
+<!-- Every ride waits for these streets (osm-loader.js _fetchRoadExtract); without this they are asked for only after all scripts ran. -->
+<link rel="preload" as="fetch" type="application/octet-stream" crossorigin="anonymous" fetchpriority="high" href="../data/extracts/amsterdam/roads-v2/streets-routing.bin.gz">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -459,6 +462,8 @@ a.account-button { display: inline-flex; align-items: center; text-decoration: n
     url('assets/media/setup-backdrop.jpg') center / cover no-repeat;
   background-color: var(--day-paper-sunk);
 }
+/* A share link rides straight away: the setup's picture (0.5 MB) waits until the setup is opened (game-route.js _openRouteSetup). */
+.direct-start .enamel-setup-vista { background-image: none; }
 .enamel-title {
   margin: 0;
   padding: 14px 16px;

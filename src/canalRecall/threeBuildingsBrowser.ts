@@ -71,6 +71,7 @@ import { PROCEDURAL_RECIPE_LAYER_OFFSET } from './streetFacadeRendering.js';
 import { buildingMercatorFromLocal } from './buildingProjectionScale.js';
 import { createFacadeDepthMaterial, createLitFacadeMaterial } from './rendererShared/litFacadeMaterial.js';
 import { HIDDEN, HIGHLIGHT_GLSL, attachHighlightPasses, detachHighlightPasses, footprintCentroid, highlightDefines, highlightRecipe, mPerDegLng, DESATURATE_RADIUS_M, type HighlightFocus, type LngLat } from './look/highlight.js';
+import { paintAtlasInWorker } from './look/atlasPaint.js';
 import { ROOF_LAYER_COUNT, RESTORE_TEXTURE_SLICE_MS, TEXTURE_SLICE_MS, calmBayLayers, lookAtlasLayers, paintCrispLetterPages, paintLookArrays, type LookAtlasArrays } from './look/paintLookAtlas.js';
 import { crispLetterBytes, crispLetterMap, crispLettersLevel, crispPageCount } from './look/crispLetters.js';
 import { loadLookAtlas, lookAtlasStamp, readCachedLookAtlas, storeCachedLookAtlas } from './look/lookAtlas.js';
@@ -96,7 +97,7 @@ import { finishTiles, type PlannedTile } from './ownGround/cellTiles.js';
 import { MotionEstimate, aheadRank, lookAheadEnabled } from './streamingLookAhead.js';
 import { activeViewPriority, viewRank } from './engine/viewPriority.js';
 import { nearRoomTiles, nearRoomsOn, ledPoint, roomLeadOn, ROOM_LEAD_M, CELL_ROOM_LEAD_M, PANE_SUFFIX, paneIdsOf, ROOM_TILE_ZOOM, roomTileOfFeature, ROOMS_PREFIX, roomFirstOn, ROOM_RANK_M, ROOM_RANK_OLD_M } from './nearRooms.js';
-import { layoutOnly, roomFacingOn, roomLayoutOn, TouchIndex } from './roomLayout.js';
+import { RoomGrouper } from './roomGroups.js';
 import { CELL_PANE_SUFFIX, CELL_ROOM_TILE_ZOOM, CELL_ROOMS_PREFIX, cellPaneIdsOf, cellRoomTileOfFeature, nearCellRoomTiles, shopCellRoomsOn, cellRoomCellsOn, cellRoomTilesOfFeature, cellPaneBase, cellPaneTileId } from './shopCellRooms.js';
 import { MODEL_FRONT_SUFFIX, modelFrontBase as boardBase } from './modelFronts.js';
 import { RETAIL_BAY_SUFFIX, retailBayBase } from './retailBays/mesh.js';
@@ -143,55 +144,6 @@ const TILE_ZOOM = 14;
 const DETAIL_ZOOM = 16;
 const EXTRAS_PREFIX = 'extras:';
 const COARSE_PREFIX = 'coarse:';
-/** The near-room tier: `groups` plus a `rooms:<z18>` list of the shops of its `near:` lists whose z18 tile is in `tiles`. */
-function withRoomGroups(groups: Map<string, Feature[]>, tiles: ReadonlySet<string>, cellTiles: ReadonlySet<string> = new Set(), waits: ReadonlySet<string> | null = null): Map<string, Feature[]> {
-  const rooms = new Map<string, Feature[]>();
-  const add = (k: string, f: Feature) => { const l = rooms.get(k); if (l) l.push(f); else rooms.set(k, [f]); };
-  for (const [key, list] of groups) {
-    if (!key.startsWith('near:')) continue;
-    for (const f of list) {
-      // Lane 2d-f (specRooms.ts): a storefront spec's open windows have cell rooms only (no template room).
-      const specGlass = !!f.properties.frontGlass && specRoomsOn();
-      if (!f.properties.shopTemplate && !specGlass) continue;
-      if (waits && !waits.has(String(f.properties.id ?? ''))) continue; // the shared kit furnished every bay of it
-      const rk = f.properties.shopTemplate ? roomTileOfFeature(f) : null;
-      if (rk && tiles.has(rk)) add(ROOMS_PREFIX + rk, f);
-      // The cell-room tier (shopCellRooms.ts): the store's cell rooms, by its footprint centre's z20 tile; with
-      // `?cellRoomCells` in every near z20 tile its rings touch (each chunk builds the cells whose glass is in its tile).
-      if (cellTiles.size && cellRoomCellsOn()) { for (const ck of cellRoomTilesOfFeature(f)) if (cellTiles.has(ck)) add(CELL_ROOMS_PREFIX + ck, f); continue; }
-      const ck = cellTiles.size ? cellRoomTileOfFeature(f) : null;
-      if (ck && cellTiles.has(ck)) add(CELL_ROOMS_PREFIX + ck, f);
-    }
-  }
-  if (!rooms.size) return groups;
-  // roomLayout.ts: each room list also carries its stores' row neighbours from the same `near:` list (layout only), so
-  // the stores' cells are cut in the walls chunk where the rooms chunk builds them.
-  if (roomLayoutOn()) {
-    const home = new Map<Feature, Feature[]>();
-    for (const [key, list] of groups) if (key.startsWith('near:')) for (const f of list) home.set(f, list);
-    const indexes = new Map<Feature[], TouchIndex>();
-    for (const [k, l] of rooms) {
-      const extra: Feature[] = [];
-      for (const [list, members] of groupBy(l, f => home.get(f))) {
-        if (!list) continue;
-        let index = indexes.get(list);
-        if (!index) indexes.set(list, index = new TouchIndex(list));
-        const near = index.around(members);
-        if (roomFacingOn()) { const seen = new Set(near); for (const g of index.within(members, STREET_REACH_M)) if (!seen.has(g)) near.push(g); }
-        for (const g of near) extra.push(layoutOnly(g));
-      }
-      if (extra.length) rooms.set(k, [...l, ...extra]);
-    }
-  }
-  const out = new Map(groups);
-  for (const [k, l] of rooms) out.set(k, l);
-  return out;
-}
-function groupBy<T, K>(items: readonly T[], key: (t: T) => K): Map<K, T[]> {
-  const out = new Map<K, T[]>();
-  for (const t of items) { const k = key(t), l = out.get(k); if (l) l.push(t); else out.set(k, [t]); }
-  return out;
-}
 /** A near-room tier chunk: a shop's template rooms (`rooms:`) or a store's cell rooms (`cellrooms:`). */
 /** A pane range's building id (`<id>:pane`, `<id>:cellpane`), or null for any other range. */
 const paneBase = (id: string): string | null => id.endsWith(PANE_SUFFIX) ? id.slice(0, -PANE_SUFFIX.length) : cellPaneBase(id);
@@ -308,6 +260,7 @@ const infoOf = (chunk: Chunk): ChunkInfo => ({
   bytes: chunk.positions.byteLength + chunk.uvs.byteLength + chunk.layers.byteLength + chunk.tints.byteLength + chunk.accents.byteLength + chunk.indices.byteLength + chunk.vertexCount,
 });
 
+export { paintAtlasInWorker };
 export { calmBayLayers, RESTORE_TEXTURE_SLICE_MS, paintLookArrays, lookAtlasLayers };
 // Lane R3-A (#230): the owner view's classes, for tests/e2e/swap-zfight.spec.ts ZFIGHT_OWNER.
 export { THIN_OWNER_CLASSES } from './look/thinFade.js';
@@ -399,6 +352,12 @@ const KIT_SHARDED = (() => {
 const KIT_FADE = kitFadeFlag();
 /** chunkRank: an uninstalled coarse shell builds before detail up to this much nearer (metres of ahead rank). */
 const COARSE_HOLE_BONUS_M = 400;
+/**
+ * A touch device builds with one worker (engine/workerPool.ts TOUCH_POOL_WORKERS) and takes 1.3-2.7 s per shell tile
+ * against 0.2-0.5 s per detail tile (4-core cloud, 2026-12-22): shells first, the rider's own street had not begun when
+ * the ride did. There a hole gets no head start: the shell the rider stands in, then whatever is nearest.
+ */
+const coarseHoleBonusM = (touch: boolean): number => (touch ? 0 : COARSE_HOLE_BONUS_M);
 const CHUNK_FADE = (() => {
   try {
     const g = globalThis as { __canalRecallChunkFade?: boolean; location?: { search?: string } };
@@ -937,7 +896,10 @@ export class ThreeBuildings {
     this.atlasSource = { reason: load.reason, ms: Math.round(load.ms), file: load.file };
     if (load.atlas) return this.withColourMips(lookTexturesOf(this.THREE, load.atlas, anisotropy), load.atlas, sliceMs, look);
     const paintStarted = performance.now();
-    const painted = await paintLookArrays(look, size, { slotLayers: slots, sliceMs: () => this.atlasSliceMs ?? sliceMs ?? TEXTURE_SLICE_MS });
+    // In a worker of its own (look/atlasPaint.ts), else here in slices.
+    const inWorker = await paintAtlasInWorker(BUNDLE_SRC, { look, size, slotLayers: slots });
+    const painted = inWorker ?? await paintLookArrays(look, size, { slotLayers: slots, sliceMs: () => this.atlasSliceMs ?? sliceMs ?? TEXTURE_SLICE_MS });
+    if (inWorker) this.atlasSource.reason = 'worker';
     this.atlasSource.paintMs = Math.round(performance.now() - paintStarted);
     storeCachedLookAtlas(stamp, painted, look, slots);
     return this.withColourMips(lookTexturesOf(this.THREE, painted, anisotropy), painted, sliceMs, look);
@@ -1371,7 +1333,7 @@ export class ThreeBuildings {
     for (const tile of this.nearBoatKeys) groups.set(BOAT_NEAR_PREFIX + tile, NO_SOURCE);
     // The near-room tier (nearRooms.ts): a shop of a detailed tile whose z18 tile is near the rider also builds its room
     // there. Derived from the near lists after either grouping path (the segmented grouper's maps are its cache: copied).
-    if (this.roomTiles.size || this.cellRoomTiles.size) groups = withRoomGroups(groups, this.roomTiles, this.cellRoomTiles, roomKitOn() ? this.roomWaits : null);
+    if (this.roomTiles.size || this.cellRoomTiles.size) groups = this.roomGrouper.group(groups, this.roomTiles, this.cellRoomTiles, roomKitOn() ? this.roomWaits : null);
     const t2 = performance.now();
     this.lastFeatures = features;
     this.sourceGroups = groups;
@@ -1504,6 +1466,7 @@ export class ThreeBuildings {
   }
   /** `?tilesPublish=0` regroups the whole resident list on every call (segmentedGrouping.ts). */
   private readonly tilesPublish = tilesPublishEnabled();
+  private readonly roomGrouper = new RoomGrouper();
   private grouper: SegmentedGrouper<Feature> | null = null;
   private segmentGrouper(): SegmentedGrouper<Feature> { return this.grouper ??= new SegmentedGrouper<Feature>(f => this.groupOf(f), KIT_SHARDED ? KIT_PREFIX : KIT_KEY, BOAT_PREFIX, NO_SOURCE, this.regroupSliced); }
   private readonly groupInfo = new WeakMap<Feature, FeatureGroupInfo>();
@@ -1577,7 +1540,7 @@ export class ThreeBuildings {
         this.bakedEntries.set(entry.key, entry);
         entry.mesh.visible = this.visible;
         if (this.lit) { entry.mesh.receiveShadow = true; entry.mesh.customDepthMaterial = this.depthMaterial; }
-        this.applyHidden(entry, new Set(entry.ranges.keys()));
+        this.applyHidden(entry, null);
         const slots = entry.mesh.geometry.getAttribute('swapSlot');
         if (slots?.array) {
           let touched = false;
@@ -2080,15 +2043,27 @@ export class ThreeBuildings {
       box = [(x / n) * 360 - 180, latOf(y + 1), ((x + 1) / n) * 360 - 180, latOf(y)];
     }
     const [west, south, east, north] = box;
+    // One worker (touch): a room whose houses are not drawn yet stands in the open, so it waits for their shell.
+    if (this.detailZoom >= 17 && isRoomKey(key) && this.shellMissingAt((west + east) / 2, (south + north) / 2)) extra = ROOM_RANK_OLD_M;
     // A tile with no shell drawn yet is a hole in the city, detail only refines one: its coarse shell goes before
     // detail up to ~400 m nearer.
-    const hole = key.startsWith(COARSE_PREFIX) && !this.chunks.has(key) ? COARSE_HOLE_BONUS_M : 0;
+    const hole = key.startsWith(COARSE_PREFIX) && !this.chunks.has(key) ? coarseHoleBonusM(this.detailZoom >= 17) : 0;
     // View priority (engine/viewPriority.ts, the camera panned off the rider): chunks on screen first, the largest share
     // first; off screen by distance from the view. The rider's own chunks are already built; they wait behind the view.
     const priority = activeViewPriority();
     if (priority) return viewRank([west, south, east, north], priority.view) + extra - hole;
     const nearest: [number, number] = [Math.max(west, Math.min(east, at[0])), Math.max(south, Math.min(north, at[1]))];
     return aheadRank(at, nearest, this.motion.direction) + extra - hole;
+  }
+
+  /** Is there a requested coarse shell over this point that is not drawn yet? */
+  private shellMissingAt(lng: number, lat: number): boolean {
+    for (const key of this.sourceGroups.keys()) {
+      if (!key.startsWith(COARSE_PREFIX) || this.chunks.has(key)) continue;
+      const box = coarseBoxOf(key);
+      if (box && lng >= box[0] && lng <= box[2] && lat >= box[1] && lat <= box[3]) return true;
+    }
+    return false;
   }
 
   /**
@@ -2133,7 +2108,7 @@ export class ThreeBuildings {
     this.boatNearTiles = nearBoatsOn() && houseboatPartsOn() ? houseboatsByTile(boats, NEAR_BOAT_ZOOM) : new Map();
     this.nearBoatKeys = new Set();
     this.boatIds = new Set(boats.map(b => b.id));
-    for (const entry of this.bakedEntries.values()) this.applyHidden(entry, new Set(entry.ranges.keys()));
+    for (const entry of this.bakedEntries.values()) this.applyHidden(entry, null);
     for (const key of [...this.chunks.keys(), ...this.inflight.keys()]) if (key.startsWith(BOAT_PREFIX)) {
       this.dropChunk(key);
       this.inflight.delete(key);
@@ -2357,6 +2332,23 @@ export class ThreeBuildings {
     }
     this.refreshGroundBases();
   }
+  /**
+   * The own ground is on its way (engine/ownWorldView.ts loadOwnGround): a chunk installed before it is ready keeps its
+   * CPU positions with every building pending, and setGroundBase lifts it in place. Without this each was built a second
+   * time: on a phone's one worker the whole start neighbourhood, 6 s or more (2026-12-22). False: it failed to load.
+   */
+  expectGround(on: boolean): void {
+    this.groundExpected = on;
+    if (on || this.groundBase) return;
+    for (const entry of this.chunks.values()) {
+      const geometry = entry.lift && entry.mesh?.geometry;
+      if (!geometry) continue;
+      entry.lift = undefined;
+      if (!KEEP_VERTS) for (const name of ['position', 'uv']) { const a = geometry.getAttribute(name); if (a?.array) { a.needsUpdate = true; a.onUpload(function (this: any) { this.array = null; }); } }
+    }
+  }
+  private groundExpected = false;
+  private liftsToGround(): boolean { return !!this.groundBase || this.groundExpected; }
   /** Chunks rebuilt because they were installed before the ground base was set (specs read it). */
   groundLateRebuilds = 0;
 
@@ -2464,7 +2456,7 @@ export class ThreeBuildings {
       if ((k & 31) === 31 && performance.now() > deadline) break;
       const id = ids[k];
       const feature = lift.features.get(id);
-      const base = feature ? this.groundBase!(feature) : null;
+      const base = !this.groundBase ? undefined : feature ? this.groundBase(feature) : null;
       if (base === undefined) continue;
       lift.pending.delete(id);
       const z = base ?? 0, delta = z - (lift.applied.get(id) ?? 0), range = ranges.get(id);
@@ -2501,7 +2493,7 @@ export class ThreeBuildings {
     while (this.staged.length) {
       const job = this.staged[0];
       if (!this.THREE || this.look !== this.requestedLook || !this.currentSource(job.key, job.source)) { this.staged.shift(); continue; }
-      if (this.groundBase && !job.key.startsWith(BOAT_PREFIX) && !job.lift) {
+      if (this.liftsToGround() && !job.key.startsWith(BOAT_PREFIX) && !job.lift) {
         const features = new Map<string, Feature>();
         for (const f of job.source) { const id = String((f.properties as any)?.id ?? (f as any).id ?? ''); if (id) { features.set(id, f); features.set(id + PANE_SUFFIX, f); features.set(id + CELL_PANE_SUFFIX, f); features.set(id + MODEL_FRONT_SUFFIX, f); features.set(id + RETAIL_BAY_SUFFIX, retailBayGroundFeature(f, id)); } }
         for (const r of job.chunk.ranges) { const base = r.id.includes(CELL_PANE_SUFFIX + '@') ? cellPaneBase(r.id) : null; const f = base !== null ? features.get(base) : undefined; if (f) features.set(r.id, f); }
@@ -2553,7 +2545,7 @@ export class ThreeBuildings {
     // Own ground: lift each building onto its relief before upload. Houseboats
     // follow the water level instead (mesh.position.z below).
     let lift: GroundLift | undefined = staged;
-    if (!lift && this.groundBase && !key.startsWith(BOAT_PREFIX)) {
+    if (!lift && this.liftsToGround() && !key.startsWith(BOAT_PREFIX)) {
       const features = new Map<string, Feature>();
       for (const f of source) { const id = String((f.properties as any)?.id ?? (f as any).id ?? ''); if (id) { features.set(id, f); features.set(id + PANE_SUFFIX, f); features.set(id + CELL_PANE_SUFFIX, f); features.set(id + MODEL_FRONT_SUFFIX, f); features.set(id + RETAIL_BAY_SUFFIX, retailBayGroundFeature(f, id)); } }
       for (const r of chunk.ranges) { const base = r.id.includes(CELL_PANE_SUFFIX + '@') ? cellPaneBase(r.id) : null; const f = base !== null ? features.get(base) : undefined; if (f) features.set(r.id, f); }
@@ -2657,11 +2649,12 @@ export class ThreeBuildings {
     this.map.triggerRepaint();
   }
 
-  private applyHidden(entry: { mesh: any; ranges: Map<string, { start: number; count: number }> }, ids: Set<string>): void {
+  private applyHidden(entry: { mesh: any; ranges: Map<string, { start: number; count: number }> }, ids: ReadonlySet<string> | null): void {
     if (!entry.mesh) return;
     const attribute = entry.mesh.geometry.getAttribute('hidden');
     let touched = false;
-    for (const id0 of ids) for (const id of paneBase(id0) !== null || modelFrontBase(id0) !== null ? [id0] : [id0, id0 + PANE_SUFFIX, id0 + CELL_PANE_SUFFIX, id0 + MODEL_FRONT_SUFFIX, id0 + RETAIL_BAY_SUFFIX, ...tilePanesOf(entry.ranges, id0)]) {
+    // null: every range by its own key, so the names derived from a building's id need no looking up.
+    for (const id0 of ids ?? entry.ranges.keys()) for (const id of !ids || paneBase(id0) !== null || modelFrontBase(id0) !== null ? [id0] : [id0, id0 + PANE_SUFFIX, id0 + CELL_PANE_SUFFIX, id0 + MODEL_FRONT_SUFFIX, id0 + RETAIL_BAY_SUFFIX, ...tilePanesOf(entry.ranges, id0)]) {
       const range = entry.ranges.get(id);
       if (!range) continue;
       // Lane shop-interiors (`?modelFronts=1`, modelFronts.ts): a bespoke model's shop board (`<id>:front`) draws only while

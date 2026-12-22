@@ -1,5 +1,113 @@
 # Canal Recall — what is built
 
+## Arrivals cost the frame less: landmarks, street fronts, baked city cells (2026-12-22)
+
+Four things that arrive during a ride each held one frame. Same results, less work in the frame (4-core cloud, null GPU, one run each at the Dam):
+
+- **A baked city cell** (`bakedCoarse.ts` installNow), longest 89 to 20 ms: the worker that decodes the cell now also moves it to its place and
+  measures its bounding sphere (`worldCells.ts` placeShell), and an arriving cell's hidden flags are set from its own list instead of looking up
+  six names a building. Positions, flags and spheres of all six cells at the Dam are byte-identical.
+  On the one-minute ride of `free-ride-hitches.mjs --real`, two runs each: `baked-install` longest 88 and 80 to 5 and 9 ms, in total 520 and 505 to 35 and 66 ms.
+- **A landmark model** (`_add`), longest 57 to about 8 ms: its fade-in programs link one a task instead of all in the arrival's frame
+  (`DissolveWarmth.warmUp`; such a model still appears in one step, as before), and the building of the current destination is searched for only
+  when the resident houses have changed.
+- **House outlines for the view from high up** (`overviewFootprints.ts`), 20 to 70 ms a delivery: sorted by tile only once the camera is high enough
+  to draw them, one streamed tile a frame.
+- **A modelled street front** (`_applyChunkPandBases`), 74 to 36 ms: vertex heights are worked out once per mesh; positions hash the same.
+
+## Phones build the rider's street first, and once (2026-12-22)
+
+A touch device builds houses with one worker. It took the far shells first (1.3 to 2.7 s a tile), then the shop rooms, then the rider's own
+detail tiles (0.2 to 0.5 s), and once the ground was ready it built everything drawn so far again, to stand on it. Now:
+
+- A far shell gets no head start on touch (`coarseHoleBonusM`), and a room waits for the shell of the houses it belongs to (`shellMissingAt`);
+  without that second rule a shopping street had its rooms 15 s before its houses.
+- `ThreeBuildings.expectGround`: a chunk installed while the ground loads keeps its positions and is lifted in place. `ownWorldView`
+  `liftArrivedRelief` lifts as each relief tile arrives, in slices; `surfaceRevision` alone moved too late and left rooms too low.
+
+Load lab, phone size, 20 Mbps, null GPU, shipped branch before and this after: at Prins Hendrikkade 0 of 5 detail tiles were there when the ride
+started, now 3 to 5 (4 runs); on the Korte Stormsteeg 0 of 6, now 2 of 4 (one run each); houses built again 2 to 6 chunks, now none.
+The ride itself starts at the same time. The finished picture differs by 0.3 %, and all 871 buildings compared stand at the same height.
+The price: far shells other than the rider's own come later (1 of 4 at the start, was all 4); the compiled city draws them meanwhile.
+`groundLateLift.test.ts` pins the lifting. Desktop order is unchanged.
+
+## The street network is built in a worker (2026-12-22)
+
+`routing/roadWorldWorker.ts` turns the street file into the road graph, the surface index, the ferry links and the walking links, which took the
+main thread 3 to 5 s at every start. The record is byte-identical over the whole city (72,739 segments, 34 ferry links, 507 walking links); if
+the worker fails, the page builds it as before. `?roadWorker=0` turns it off. Load lab: a phone's ride starts at 19.2 and 19.3 s, before
+19.6 and 20.3; no change on desktop, where loading waits for the ground instead.
+
+## Early loading: phones only, until a desktop is timed (2026-12-22)
+
+Two of the changes below share the processor with the street graph and made a desktop ride start later on the cloud machine: the camera that
+heads for the start at once (1 to 2 s) and the facade pictures painted in a worker (2 to 7 s). `earlyLoad.ts` keeps both for touch devices;
+`?earlyLoad=1` turns them on anywhere, `?earlyLoad=0` off, `?atlasWorker=1|0` the second alone. The faster ground build, the preloaded street
+file and the setup picture stay on everywhere. Load lab, desktop as shipped, before and after in turns, two runs each:
+
+| Desktop, 50 Mbps | before | after |
+| --- | --- | --- |
+| Ride starts | 21.3 s; 20.5 s | 19.2 s; 20.2 s |
+| First ground cell drawn | 34.0 s; 41.9 s | 21.2 s; 22.1 s |
+
+So most of the desktop's gain came from the faster build. To turn it on there: `scripts/perf/load-lab` with `--gpu` on a real desktop,
+`--qs earlyLoad=1` against `--qs earlyLoad=0`.
+
+## Regrouping nearby houses: the shops' neighbours are remembered (2026-12-22)
+
+Every few seconds of a ride the set of shops that get a room changes, and each time every such shop's neighbours were searched again: an index
+over hundreds of houses and three rings of touching, about three quarters of the regroup. `RoomGrouper` (roomGroups.ts) keeps the index and
+the answers with the list they came from, which stays the same array until its houses change; a test rides past 60 shops, with a house
+replaced, a shop closed and an outline changed in between, and gets the lists worked out afresh every metre. One-minute ride in the cloud
+(`free-ride-hitches.mjs`, now with `PW_CHROME` and `PW_ANGLE=null`), one run each: `buildings.setDetailCentre` median 15 to 2.4 ms, longest 135 to
+10 ms, 869 to 106 ms in total. The machine draws about one frame a second, so the times compare with each other, not with a real ride; part
+of the gain is the facade painting that no longer shares the thread. Longest left there: `landmarks._add` 74 ms, `baked.frame` 42 ms.
+
+## Wall and window pictures painted in a worker (2026-12-22)
+
+No house is drawn before the 251 facade cells (walls, windows, roofs, shop fronts) are painted, and a first visit painted them on the main
+thread: 3 to 4 s of work in 6 ms slices, stretched to 20 s and more by a busy start. `look/atlasWorker.ts` now runs the same painter in a
+worker of its own, which ends when it is done (`look/atlasPaint.ts`; `?atlasWorker=0`, no OffscreenCanvas or a failed worker paint on the
+page as before). Load lab, cloud without a graphics card, two runs each: houses can be drawn after 16.2 and 16.5 s on a phone (23.0 and 25.0
+before), after 16.6 and 18.2 s on desktop (before: not within 12 s of the ride's start, 33 s). The phone's ride starts as before; the desktop's
+starts 2 to 7 s later there (23.5 and 27.3 s, from 20.4 and 21.1), because its houses are now put in place before the start instead of after it.
+Not timed on a real graphics card.
+- **The picture:** 0.3 % of the colour values differ, nearly all by under 10 of 255 along curtain and frame edges; masks are identical. The brick
+  photo is scaled on the page and sent along: a worker's bitmap scaled visibly rougher (up to 46 levels in the joints).
+- **Trap:** without GPU compositing, Chrome makes the first use of every worker canvas, and every draw from one worker canvas to another, wait for
+  the page's main thread: 27 s in one busy start. `atlasWorkerEnv.ts` reuses canvases and hands finished cells over as pixels.
+
+## Trees: the kept set rests (2026-12-22)
+
+Every frame of a ride tested every tree part near the view's edge only to find that the set drawn already held all of them. `ViewRest`
+(treeCells.ts) keeps the view the set was last proved for with 15 to 30 m to spare, and bounds how far the present view's planes have moved
+from it over the whole batch; within the spare metres nothing is tested, for a second at most. The picture is the same: a test rides 1,200
+frames, with a sharp turn and a jump, and checks every instance. `tree-hook-bench.ts --trees 8000`, now with a ten-second ride (cloud, two
+runs each): the trees' share of a frame, median 0.31 and 0.53 ms before, 0.05 ms after; mean 0.50 and 0.70 ms, now 0.28. The worst frames
+(p99 about 3 ms, when a set is chosen anew) are unchanged. The bench had stopped placing its trees; it waits for them again.
+
+## The first street, sooner (2026-12-22)
+
+Measured with a new load lab (`scripts/perf/load-lab/`: a local HTTP/2 server with a set bandwidth and delay, a browser driver, a per-thread
+profile reader; README there). Cold start of a share link at Prins Hendrikkade, 4-core cloud machine, null GPU, so slower than a real desktop:
+
+| | before | after |
+| --- | --- | --- |
+| Desktop, 50 Mbps: first ground cell drawn | 43.7 s; not within 47 s | 24.2 s; 25.3 s |
+| Desktop: ride starts | 20.9 s; 22.9 s | 23.0 s; 24.0 s |
+| Phone, 20 Mbps: first ground cell drawn | not within 37 s | 27.4 s |
+| Phone: ride starts | 23.1 s | 21.8 s |
+
+- **The cause:** the hold gives up after 10 s, and the ground was never near. The workers spent the first 10 s on the default city centre
+  (Rembrandtplein), because the view's camera went to the start only once the street graph stood; then one cell took 15 to 25 s of CPU.
+- **The camera goes to the start at once** (`engine/startCentre.ts`): from the `#race=` link when the view is made, else when a start is picked
+  (`headForStart`). The houses still wait for the real pose: planned that early they shared the main thread with the street graph, and the ride
+  started 1 to 2 s later with its walls no sooner.
+- **The street file is preloaded** from the page's head: in at 1.1 s, was asked for at 2.8 to 3.6 s. A share link no longer loads the setup's picture (0.5 MB).
+- **A cell builds in a little over half the time, byte for byte the same** (17 cells hashed, `hash-cells.ts --compare`): box rejects before segment
+  crossings, rings indexed by band or square, `GroundSurface.locate`'s index from 32 stations and its last eight answers kept.
+- **The price:** on four cores the ground now works beside the street graph, and a desktop ride starts 1 to 2 s later. Not timed on a real Mac or phone.
+- **Not worth it:** shipping built ground cells. One LOD 0 cell is 46 to 96 MB raw and 12 to 23 MB in brotli, against about 1.5 MB of sources.
 ## Green brick and buildings that are gone (random ride 7, 2026-12-22)
 
 `ride:random -- --seed 419`, 11 pictures looked at.

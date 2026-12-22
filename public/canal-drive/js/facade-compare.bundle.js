@@ -20419,8 +20419,15 @@ ${HIGHLIGHT_GLSL}`
   var import_polygon_clipping = __toESM(require_polygon_clipping_umd(), 1);
 
   // src/canalRecall/ownGround/surface.ts
-  var LOCATE_BLOCK = 32;
+  var LOCATE_BLOCK = 8;
   var LOCATE_INDEX_MIN_STATIONS = 4 * LOCATE_BLOCK;
+  var FOUND = 8;
+  var foundX = new Float64Array(FOUND).fill(NaN);
+  var foundY = new Float64Array(FOUND);
+  var foundD2 = new Float64Array(FOUND);
+  var foundT = new Float64Array(FOUND);
+  var foundI = new Int32Array(FOUND);
+  var foundIn = new Array(FOUND).fill(null);
 
   // src/canalRecall/ownGround/wayDecks.ts
   var CHAIN_TURN = Math.cos(Math.PI / 6);
