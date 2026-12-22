@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "About 180 shops now show who's there today",
+      "text": "Many shop signs still named businesses that closed or moved. We already knew the new names from recent listings and licence notices, but the game never used them. Now about 180 shops across the city show the current business, such as Dorus on Da Costakade in place of an old coffee roaster. We only swap a name when the new listing is more recent than the last sighting of the old shop. 13 doubtful cases wait for a check.",
+      "where": [
+        4.872622,
+        52.371341
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-stale-tenants-dorus-before.jpg",
+          "alt": "A corner shop lettered Coffeeroastery Dacosta",
+          "caption": "Da Costakade / De Clercqstraat — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0.3,
+              0.4,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-stale-tenants-dorus-after.jpg",
+          "alt": "The same shop lettered Dorus",
+          "caption": "Da Costakade / De Clercqstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Today's shops on De Clercqstraat",
       "text": "Several shops on De Clercqstraat between Da Costakade and Bilderdijkstraat had moved on. Cheech & Chong's now has its own front at no. 30, since IJscuypje moved to the corner. Stacks Deli has replaced Flowers & Powers, A & Meer sells bikes and vintage at no. 28, and Sunny Bites is at no. 26. The kitchen studio at 36–38 has just left, so its windows are empty.",
       "where": [

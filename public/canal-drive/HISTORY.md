@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Stale shop names: the found tenants finally ship (2026-12-22)
+
+David: "didn't we have a lane to update listings?" The 20 Dec work (#501) scored every named shop row and kept each stale
+row's successor in `data/retail-ground/staleness.json`, and the game swaps a row for its successor by default
+(`?shopStale=sure`), but nothing ever copied the `stale`/`staleSure`/`gapSure` maps into the published shop-templates
+extract (`staleness.ts --stage` writes the staging copy, and no publish step followed). 324 of 368 stale rows still drew
+the old name. `src/canalRecall/stalePublish.ts` + `scripts/retail-ground/publish-staleness.ts` copy them, with a date
+check learned at De Clercqstraat 40 (a July 2025 panorama read Pasta Bros, while FSQ had Froda's there in November 2026):
+a successor is held for review when FSQ saw the old business within 20 m after the successor's evidence (undated
+Overture counts as 2025-06-01). Result: 167 stale + 11 gap rows swap by default, 13 held, 2 taken by note fixes. Spot
+check of 24 against panoramas: 10 show the new tenant, none shows the old one on a photo newer than the new listing.
+
 ## De Clercqstraat 24-40: today's tenants (2026-12-22)
 
 David, on the new De Clercqstraat block: "a bunch of those businesses are gone". Read from the 2025-07-03 panoramas, David's
