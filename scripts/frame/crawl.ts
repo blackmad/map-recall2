@@ -11,13 +11,31 @@ import sharp from 'sharp';
 import { parseArgs } from './options.ts';
 import { launchBrowser, Ride } from './ride.ts';
 import { serveSite } from './site.ts';
+import { SWAP_SPOTS } from '../world/abSpots.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '../..'), FRAMES = 13, STEP_M = 0.07, FAR_M = 40;
+const AIR = SWAP_SPOTS.find(s => s.name === 's3-slab-user')!;
+/** Keep the camera at the air view, whatever the game asks for. */
+async function holdCamera(page: any): Promise<void> {
+  await page.setViewportSize({ width: AIR.viewport![0], height: AIR.viewport![1] });
+  await page.evaluate((a: { camera: readonly number[]; zoom: number; bearing: number; pitch: number }) => {
+    const map = (window as any).canalRecallGame.vectorMap.cameraMap, jump = map.jumpTo.bind(map);
+    if (map.__held) return;
+    map.__held = true;
+    map.jumpTo = (v: object) => jump({ ...v, center: a.camera, zoom: a.zoom, bearing: a.bearing, pitch: a.pitch, fovDeg: undefined });
+  }, AIR);
+}
+/** Milliseconds a frame takes drawn to the end (a pixel read back waits for the graphics card): the median of 60. */
+const frameMs = (page: any): Promise<number> => page.evaluate(() => {
+  const h = (window as any).canalRecallGame.vectorMap.host, gl = h.renderer.getContext(), px = new Uint8Array(4), t: number[] = [];
+  for (let k = 0; k < 70; k++) { const a = performance.now(); h.redraw(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); if (k >= 10) t.push(performance.now() - a); }
+  return t.sort((a, b) => a - b)[30];
+});
 const o = parseArgs(process.argv.slice(2), f => JSON.parse(fs.readFileSync(path.resolve(ROOT, f), 'utf8'))), out = path.resolve(ROOT, o.out);
 fs.mkdirSync(out, { recursive: true });
 const browser = await launchBrowser(), site = await serveSite(ROOT);
 try {
-  const ride = await Ride.open(browser, { site, device: 'desktop', cam: o.cam, query: o.query, hud: false, boat: o.boat, timeoutMs: o.timeoutS * 1000, dpr: 2 }, o.poses[0]);
+  const ride = await Ride.open(browser, { site, device: o.devices[0], cam: o.cam, query: o.query, hud: false, boat: o.boat, timeoutMs: o.timeoutS * 1000, ...(o.devices[0] === 'desktop' ? { dpr: 2 } : {}) }, o.poses[0]);
   const page = (ride as any).page;
   await page.evaluate(() => {
     const w = window as any, cam = w.canalRecallGame.vectorMap.cameraMap.camera, clip = cam.clipFromMercator.bind(cam), range = cam.depthRange.bind(cam);
@@ -27,6 +45,8 @@ try {
   });
   for (const p of o.poses) {
     await page.evaluate(() => { (window as any).__dolly = 0; });
+    // CRAWL_AIR=1: the slab on Weesperstraat from 39 m up (abSpots.ts s3-slab-user), the view the thin fade was made for.
+    if (process.env.CRAWL_AIR) await holdCamera(page);
     const shot = await ride.shoot(p);
     await (ride as any).pixelRatio(null);
     const frames: Buffer[] = [];
@@ -47,6 +67,7 @@ try {
       return grey;
     };
     for (let k = 0; k < FRAMES; k++) frames.push(await take(k, 1));
+    if (process.env.CRAWL_TIME) console.log(`${p.name}  ${(await frameMs(page)).toFixed(2)} ms a frame`);
     // What stands beyond FAR_M: the pixels a near plane there leaves alone.
     await page.evaluate((m: number) => { const w = window as any; w.__dolly = 0; w.__cut = m; w.canalRecallGame.vectorMap.host.triggerRepaint(); }, FAR_M);
     await page.waitForTimeout(500);
