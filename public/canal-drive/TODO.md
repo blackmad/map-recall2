@@ -23,8 +23,8 @@ for any model or building work also `docs/MODELING-GUIDE-antigravity.md`. Each p
 
 Rules for every packet:
 - **Before/after frames from the default mode** (no `world=live`): the live game loads PRE-BUILT world cells. Building,
-  shop and ground changes only show there after `npm run world:compile`; compile on your branch for the frames, but
-  do not commit the cells (say in the PR that a recompile is needed). Same camera pose before and after, desktop and phone.
+  shop and ground changes only show there after `npm run world:compile`; compile the cells round your spot for the frames
+  (`npm run world:compile -- --shell --at=<lat>,<lng> --install`), but do not commit the cells (say in the PR that a recompile is needed). Same camera pose before and after, desktop and phone.
 - **What's New needs a before/after pair.** No note in `whats-new-notes.json` without both images, uploaded to
   `blackmad/map-recall2-screenshots` and linked; put the pair in the PR body too.
 - Turn every place you fix into a named regression (coordinates or way/pand id) in the matching check; never loosen a check.
