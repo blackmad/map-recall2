@@ -113,6 +113,8 @@ export class Ride {
       if (boat) g.travelMode = 'boat';
       g.player.handleInput = () => {};
       g.player.update = function () { this.speed = 0; this.vx = 0; this.vy = 0; };
+      // The boat's own guard sails it back to a mapped fairway: a pose close to the quay turned into a picture from the street.
+      g._boatFitsRenderedWater = () => true;
       g._updateCanalQuiz = () => {}; g._updateBridgeQuiz = () => {};
       // The bundle's exports are getters: swap the global for a copy whose guards leave the rider alone.
       if (w.CanalRecallCar) w.CanalRecallCar = { ...w.CanalRecallCar, constrainCarToRoad: () => 'on-road', trackDeadEnd: () => false };
