@@ -91,4 +91,6 @@ export const NOTE_FIXES: readonly NoteFix[] = [
   { note: 'clercq-79-109', place: 'De Clercqstraat 101 (WAXination)', pand: P('012088314'), why: 'panorama 2025-06: WAXination; SABOR CUBANO has no dated source', row: { template: 'beautySalon', word: 'WAXINATION' } },
   { note: 'clercq-79-109', place: 'De Clercqstraat 103 (Personality)', pand: P('012118921'), why: 'panorama 2025-06: Personality', row: { template: 'boutique', word: 'PERSONALITY' } },
   { note: 'clercq-79-109', place: 'De Clercqstraat 105 (Fabus)', pand: P('012125629'), why: 'FSQ "Fabus", 2026-10-31', row: { template: 'famHoreca', word: 'FABUS' } },
+  { note: 'clercq-111-129', place: 'De Clercqstraat 111 (Artizara)', pand: P('012131224'), why: 'panorama 2025-07: Artizara, oriental furniture and interiors (read by the block thread)', row: { template: 'furnishing', word: 'ARTIZARA' } },
+  { note: 'clercq-111-129', place: 'De Clercqstraat 121 (Hiddenbody)', pand: P('012105186'), why: 'panorama 2025-06: Hiddenbody, unnamed in the game; trade not read, so the family front stays', row: { template: 'famGoods', word: 'HIDDENBODY' } },
 ];
