@@ -37,7 +37,7 @@ function door(p: Pen, holes: Pt[][], k: Look, t: number, s: Floor, wide: number,
   balcony(p, k, {t, w: wide, top: s.floor, corbel: 'bracket'});
 }
 /** A wide white dormer with a flat top and a row of small windows. */
-function flatDormer(p: Pen, k: Look, t: number, w: number, n = 3, y0 = E + 0.18, y1 = E + 1.3) {
+export function flatDormer(p: Pen, k: Look, t: number, w: number, n = 3, y0 = E + 0.18, y1 = E + 1.3) {
   const a = t - w / 2, z = t + w / 2, o = 0.02, g = (w - 0.1 * (n + 1)) / n, panes = Array.from({length: n}, (_, i) => rect(a + 0.1 + i * (g + 0.1), a + (i + 1) * (g + 0.1), y0 + 0.14, y1 - 0.12));
   p.slab(rect(a, z, y0, y1), o - 0.1, o, TRIM, panes); p.face(rect(a + 0.08, z - 0.08, y0 + 0.1, y1 - 0.1), [], o - 0.07, k.glass);
   p.box(a - 0.1, z + 0.1, y1, y1 + 0.1, -1.7, o + 0.14, TRIM);
@@ -158,7 +158,7 @@ export function buildClercq68Row(_w: number, _d: number, b: BuildingTools) {
   banded(b, f(6), {k: PALE, c: [0.66, 2.5, 4.45], arched: false, wide: [{t: 5.05, w: 1.6}], g: {col: STONE, paint: [[0.05, 5.4]], shops: [{t0: 0.2, t1: 3.45, y0: 0.65, y1: 2.8, col: STONE, fascia: 0.75}], doors: twoDoors([3.6, 4.35], [4.55, 5.25], 'green')}, pipe: 0.1});
   // no. 82 and the Bilderdijkkade: the brewery's cafe on the corner, orange awnings all round
   {
-    const back: P2 = R[7][0], c0: P2 = [-38.15, 28.49], c1: P2 = [-36.22, 29.3], k = PALE, AWN: Col = 'red', side = 'Bilderdijkkade';
+    const back: P2 = R[7][1], c0: P2 = [-38.15, 28.49], c1: P2 = [-36.22, 29.3], k = PALE, AWN: Col = 'red', side = 'Bilderdijkkade';
     const col = (p: Pen, holes: Pt[][], t: number, w: number, twin = false) => { for (const [i, s] of U.entries()) for (const x of twin ? [t - w / 4, t + w / 4] : [t]) { const q = twin ? w / 2 - 0.02 : w; if (i < 2 && !twin) sashWindow(p, holes, k, {t: x, w: q, sill: s.sill, head: s.head - 0.05, rise: 0.2, ring: {th: 0.22}}); else window(p, holes, k, x, s, q, false); } };
     const awning = (p: Pen, t0: number, t1: number) => { p.run([[0, 3.75], [1.3, 3.15], [1.3, 3.05], [0, 3.65]], t0, t1, AWN); p.box(t0, t1, 2.85, 3.1, 1.26, 1.3, AWN); };
     const p = new Pen(b, {a: c1, b: v[7]}), W = length(p.f), holes: Pt[][] = [];

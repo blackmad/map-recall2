@@ -20,6 +20,11 @@ const ROW_PANDS = 3, ROW_M = 40, SLOPE_MAX = 0.025;
 const SET: Record<string, { lift: number; gx: number; gy: number }> = {
   // De Clercqstraat climbs 0.7 m from Bilderdijkstraat to the Da Costakade bridge: level, the row hung 0.3 m over the pavement at one end
   'clercq-24-40': { lift: 0.16, gx: 0.0139, gy: 0.005 },
+  'clercq-110-122': { lift: 0.82, gx: -0.0107, gy: -0.0035 },
+  'clercq-126-136': { lift: 1.17, gx: -0.0235, gy: -0.018 },
+  'clercq-42-50': { lift: 0.02, gx: 0.0048, gy: -0.0059 },
+  'clercq-84-94': { lift: 0.43, gx: 0.0234, gy: -0.0203 },
+  'clercq-96-108': { lift: 0.05, gx: 0.0045, gy: -0.023 },
   'clercq-52-66': { lift: 0.29, gx: -0.0059, gy: -0.002 },
   'clercq-68-82': { lift: 0.09, gx: -0.007, gy: -0.0333 },
   'clercq-111-129': { lift: 0.18, gx: -0.0138, gy: 0.0208 },

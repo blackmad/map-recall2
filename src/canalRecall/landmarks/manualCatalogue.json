@@ -302033,5 +302033,1212 @@
     ]
    ]
   }
+ },
+ {
+  "id": "clercq-84-94",
+  "name": "De Clercqstraat 84-94",
+  "modelUrl": "./models/clercq-84-94.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012113152",
+   "NL.IMBAG.Pand.0363100012096066",
+   "NL.IMBAG.Pand.0363100012080836",
+   "NL.IMBAG.Pand.0363100012107485",
+   "NL.IMBAG.Pand.0363100012066507",
+   "NL.IMBAG.Pand.0363100012107399"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.86775868,
+    52.37054311
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 29.7,
+   "widthMetres": 47.2
+  },
+  "surveyed": {
+   "anchor": [
+    4.86775868,
+    52.37054311
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06-18 to 2025-07-31 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 18,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1907,
+  "materialOverrides": {
+   "brick": "#8f7265",
+   "greyBrick": "#6c5d54",
+   "sandstone": "#8b7866",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#e4e1d6",
+   "frame": "#e2e0d4",
+   "green": "#2b3230",
+   "bronze": "#7a5136",
+   "copper": "#55565a",
+   "stone": "#a5a49c",
+   "concrete": "#4a4e52",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "red": "#a3664c",
+   "glass": "#3b4448"
+  },
+  "attribution": {
+   "title": "De Clercqstraat 84-94 (1907)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8677412,
+       52.3706323
+      ],
+      [
+       4.8676202,
+       52.3706009
+      ],
+      [
+       4.8676506,
+       52.3705572
+      ],
+      [
+       4.8676841,
+       52.3705646
+      ],
+      [
+       4.8676913,
+       52.3705542
+      ],
+      [
+       4.8677438,
+       52.3704784
+      ],
+      [
+       4.8678144,
+       52.3704932
+      ],
+      [
+       4.8678158,
+       52.370493
+      ],
+      [
+       4.8678163,
+       52.3704937
+      ],
+      [
+       4.8678265,
+       52.3705092
+      ],
+      [
+       4.8678256,
+       52.3705096
+      ],
+      [
+       4.8677965,
+       52.370551
+      ],
+      [
+       4.8677975,
+       52.3705513
+      ],
+      [
+       4.8677787,
+       52.3705792
+      ],
+      [
+       4.8677775,
+       52.370579
+      ],
+      [
+       4.8677412,
+       52.3706323
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8676913,
+       52.3705542
+      ],
+      [
+       4.8676335,
+       52.3705414
+      ],
+      [
+       4.8676263,
+       52.3705518
+      ],
+      [
+       4.8675817,
+       52.3705419
+      ],
+      [
+       4.8676332,
+       52.3704547
+      ],
+      [
+       4.8677438,
+       52.3704784
+      ],
+      [
+       4.8676913,
+       52.3705542
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8675817,
+       52.3705419
+      ],
+      [
+       4.8674695,
+       52.3705171
+      ],
+      [
+       4.8675213,
+       52.3704295
+      ],
+      [
+       4.8676332,
+       52.3704547
+      ],
+      [
+       4.8675817,
+       52.3705419
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8674695,
+       52.3705171
+      ],
+      [
+       4.8673582,
+       52.3704924
+      ],
+      [
+       4.8674104,
+       52.3704041
+      ],
+      [
+       4.8675213,
+       52.3704295
+      ],
+      [
+       4.8674695,
+       52.3705171
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8673582,
+       52.3704924
+      ],
+      [
+       4.8672931,
+       52.370478
+      ],
+      [
+       4.8672993,
+       52.3704674
+      ],
+      [
+       4.8672532,
+       52.3704572
+      ],
+      [
+       4.8672992,
+       52.3703793
+      ],
+      [
+       4.8674104,
+       52.3704041
+      ],
+      [
+       4.8673582,
+       52.3704924
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8672532,
+       52.3704572
+      ],
+      [
+       4.8672401,
+       52.3704768
+      ],
+      [
+       4.867227,
+       52.3704965
+      ],
+      [
+       4.8671333,
+       52.3704722
+      ],
+      [
+       4.8672038,
+       52.3703698
+      ],
+      [
+       4.8672282,
+       52.3703634
+      ],
+      [
+       4.8672992,
+       52.3703793
+      ],
+      [
+       4.8672532,
+       52.3704572
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "clercq-96-108",
+  "name": "De Clercqstraat 96-108",
+  "modelUrl": "./models/clercq-96-108.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012085453",
+   "NL.IMBAG.Pand.0363100012237249",
+   "NL.IMBAG.Pand.0363100012147482",
+   "NL.IMBAG.Pand.0363100012237186",
+   "NL.IMBAG.Pand.0363100012085495"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.86690264,
+    52.37035395
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 27.8,
+   "widthMetres": 45.5
+  },
+  "surveyed": {
+   "anchor": [
+    4.86690264,
+    52.37035395
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06-18 to 2025-07-31 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 18,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1914,
+  "materialOverrides": {
+   "brick": "#80705f",
+   "greyBrick": "#6c5d54",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#e4e1d6",
+   "frame": "#e2e0d4",
+   "green": "#2b3230",
+   "copper": "#55565a",
+   "stone": "#a5a49c",
+   "concrete": "#4a4e52",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "glass": "#3b4448"
+  },
+  "attribution": {
+   "title": "De Clercqstraat 96-108 (1914)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8669206,
+       52.3704344
+      ],
+      [
+       4.8668032,
+       52.3704048
+      ],
+      [
+       4.8668291,
+       52.3703649
+      ],
+      [
+       4.8668804,
+       52.3702857
+      ],
+      [
+       4.8669856,
+       52.3703092
+      ],
+      [
+       4.866997,
+       52.3703248
+      ],
+      [
+       4.8669206,
+       52.3704344
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8668291,
+       52.3703649
+      ],
+      [
+       4.8667984,
+       52.3703581
+      ],
+      [
+       4.866794,
+       52.3703657
+      ],
+      [
+       4.8667228,
+       52.37035
+      ],
+      [
+       4.866715,
+       52.3703617
+      ],
+      [
+       4.8666692,
+       52.3703516
+      ],
+      [
+       4.8666762,
+       52.3703398
+      ],
+      [
+       4.8666295,
+       52.3703295
+      ],
+      [
+       4.8666815,
+       52.3702419
+      ],
+      [
+       4.8668804,
+       52.3702857
+      ],
+      [
+       4.8668291,
+       52.3703649
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8666295,
+       52.3703295
+      ],
+      [
+       4.8665877,
+       52.3703202
+      ],
+      [
+       4.8665594,
+       52.3703678
+      ],
+      [
+       4.8665114,
+       52.3703571
+      ],
+      [
+       4.8665917,
+       52.3702219
+      ],
+      [
+       4.8666815,
+       52.3702419
+      ],
+      [
+       4.8666295,
+       52.3703295
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8665114,
+       52.3703571
+      ],
+      [
+       4.8664193,
+       52.3703367
+      ],
+      [
+       4.8664498,
+       52.3702895
+      ],
+      [
+       4.8665018,
+       52.3702019
+      ],
+      [
+       4.8665917,
+       52.3702219
+      ],
+      [
+       4.8665114,
+       52.3703571
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8664498,
+       52.3702895
+      ],
+      [
+       4.866408,
+       52.3702802
+      ],
+      [
+       4.8663797,
+       52.3703279
+      ],
+      [
+       4.8663297,
+       52.3703167
+      ],
+      [
+       4.8663496,
+       52.3702831
+      ],
+      [
+       4.8663517,
+       52.3702836
+      ],
+      [
+       4.866412,
+       52.3701819
+      ],
+      [
+       4.8665018,
+       52.3702019
+      ],
+      [
+       4.8664498,
+       52.3702895
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "clercq-110-122",
+  "name": "De Clercqstraat 110-122",
+  "modelUrl": "./models/clercq-110-122.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012132346",
+   "NL.IMBAG.Pand.0363100012111602",
+   "NL.IMBAG.Pand.0363100012134527",
+   "NL.IMBAG.Pand.0363100012087264"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.86632483,
+    52.37024633
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 19.3,
+   "widthMetres": 30.7
+  },
+  "surveyed": {
+   "anchor": [
+    4.86632483,
+    52.37024633
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06-18 to 2025-07-31 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 19,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1931,
+  "materialOverrides": {
+   "brick": "#80665a",
+   "greyBrick": "#6a574d",
+   "slate": "#5d6062",
+   "ochre": "#dfdccf",
+   "white": "#e4e1d6",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#7a5136",
+   "copper": "#55565a",
+   "stone": "#a5a49c",
+   "concrete": "#4f5458",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "glass": "#3b4448"
+  },
+  "attribution": {
+   "title": "De Clercqstraat 110-122 (1931)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8663496,
+       52.3702831
+      ],
+      [
+       4.8663332,
+       52.3702794
+      ],
+      [
+       4.8662934,
+       52.3702705
+      ],
+      [
+       4.8662985,
+       52.370262
+      ],
+      [
+       4.8662522,
+       52.3702516
+      ],
+      [
+       4.8663081,
+       52.3701586
+      ],
+      [
+       4.866412,
+       52.3701819
+      ],
+      [
+       4.8663517,
+       52.3702836
+      ],
+      [
+       4.8663496,
+       52.3702831
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8662522,
+       52.3702516
+      ],
+      [
+       4.8662059,
+       52.3702412
+      ],
+      [
+       4.8662008,
+       52.3702496
+      ],
+      [
+       4.8661679,
+       52.3702422
+      ],
+      [
+       4.8661687,
+       52.3702365
+      ],
+      [
+       4.8661831,
+       52.3701322
+      ],
+      [
+       4.8663081,
+       52.3701586
+      ],
+      [
+       4.8662522,
+       52.3702516
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8661687,
+       52.3702365
+      ],
+      [
+       4.8661141,
+       52.370235
+      ],
+      [
+       4.8661148,
+       52.3702261
+      ],
+      [
+       4.8660662,
+       52.3702247
+      ],
+      [
+       4.8660669,
+       52.370216
+      ],
+      [
+       4.8660683,
+       52.3702161
+      ],
+      [
+       4.8660782,
+       52.3701177
+      ],
+      [
+       4.8661831,
+       52.3701322
+      ],
+      [
+       4.8661687,
+       52.3702365
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8660669,
+       52.370216
+      ],
+      [
+       4.8660204,
+       52.3702148
+      ],
+      [
+       4.8660197,
+       52.3702235
+      ],
+      [
+       4.8659603,
+       52.3702218
+      ],
+      [
+       4.8659718,
+       52.3701082
+      ],
+      [
+       4.8660782,
+       52.3701177
+      ],
+      [
+       4.8660683,
+       52.3702161
+      ],
+      [
+       4.8660669,
+       52.370216
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "clercq-126-136",
+  "name": "De Clercqstraat 126-136",
+  "modelUrl": "./models/clercq-126-136.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012151070",
+   "NL.IMBAG.Pand.0363100012065838",
+   "NL.IMBAG.Pand.0363100012123744"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.86589765,
+    52.37017715
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 13.1,
+   "widthMetres": 31.5
+  },
+  "surveyed": {
+   "anchor": [
+    4.86589765,
+    52.37017715
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06-18 to 2025-07-31 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 19,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1931,
+  "materialOverrides": {
+   "brick": "#80665a",
+   "greyBrick": "#6a574d",
+   "slate": "#5d6062",
+   "ochre": "#dfdccf",
+   "white": "#e4e1d6",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#7a5136",
+   "copper": "#55565a",
+   "stone": "#a5a49c",
+   "concrete": "#4f5458",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "glass": "#3b4448"
+  },
+  "attribution": {
+   "title": "De Clercqstraat 126-136 (1931)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8659603,
+       52.3702218
+      ],
+      [
+       4.8659009,
+       52.3702202
+      ],
+      [
+       4.8659016,
+       52.3702115
+      ],
+      [
+       4.8658601,
+       52.3702104
+      ],
+      [
+       4.8658529,
+       52.3702056
+      ],
+      [
+       4.8658539,
+       52.3701917
+      ],
+      [
+       4.865856,
+       52.3701918
+      ],
+      [
+       4.8658648,
+       52.3701036
+      ],
+      [
+       4.8659542,
+       52.3701067
+      ],
+      [
+       4.8659718,
+       52.3701082
+      ],
+      [
+       4.8659603,
+       52.3702218
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8658539,
+       52.3701917
+      ],
+      [
+       4.8658033,
+       52.3701904
+      ],
+      [
+       4.8657962,
+       52.3701856
+      ],
+      [
+       4.8657965,
+       52.3701812
+      ],
+      [
+       4.8657454,
+       52.3701798
+      ],
+      [
+       4.8657384,
+       52.3701751
+      ],
+      [
+       4.8657094,
+       52.3701743
+      ],
+      [
+       4.8657079,
+       52.3701742
+      ],
+      [
+       4.8657172,
+       52.3701066
+      ],
+      [
+       4.865767,
+       52.3701039
+      ],
+      [
+       4.8658601,
+       52.3701034
+      ],
+      [
+       4.8658648,
+       52.3701036
+      ],
+      [
+       4.865856,
+       52.3701918
+      ],
+      [
+       4.8658539,
+       52.3701917
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8657094,
+       52.3701743
+      ],
+      [
+       4.8657092,
+       52.3701833
+      ],
+      [
+       4.8656652,
+       52.370183
+      ],
+      [
+       4.8656443,
+       52.3701713
+      ],
+      [
+       4.8656224,
+       52.370173
+      ],
+      [
+       4.8655524,
+       52.3701976
+      ],
+      [
+       4.8655094,
+       52.3701518
+      ],
+      [
+       4.8655147,
+       52.3701499
+      ],
+      [
+       4.8655291,
+       52.3701293
+      ],
+      [
+       4.8655277,
+       52.3701255
+      ],
+      [
+       4.8656058,
+       52.3701149
+      ],
+      [
+       4.8656995,
+       52.3701075
+      ],
+      [
+       4.8657172,
+       52.3701066
+      ],
+      [
+       4.8657079,
+       52.3701742
+      ],
+      [
+       4.8657094,
+       52.3701743
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "clercq-42-50",
+  "name": "De Clercqstraat 42-50",
+  "modelUrl": "./models/clercq-42-50.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012237236",
+   "NL.IMBAG.Pand.0363100012159268",
+   "NL.IMBAG.Pand.0363100012153283",
+   "NL.IMBAG.Pand.0363100012165919"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87083167,
+    52.37124914
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 43,
+   "widthMetres": 76.3
+  },
+  "surveyed": {
+   "anchor": [
+    4.87083167,
+    52.37124914
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06-18 to 2025-07-31 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 19,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1903,
+  "materialOverrides": {
+   "brick": "#8d7a6e",
+   "greyBrick": "#7a685d",
+   "sandstone": "#a08a78",
+   "slate": "#5d6062",
+   "ochre": "#dfdccf",
+   "white": "#e4e1d6",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#7a5136",
+   "copper": "#55565a",
+   "stone": "#a5a49c",
+   "concrete": "#4f5458",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#7a685d",
+   "glass": "#3b4448"
+  },
+  "attribution": {
+   "title": "De Clercqstraat 42-50 (1903)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8709206,
+       52.3713661
+      ],
+      [
+       4.8708216,
+       52.3713436
+      ],
+      [
+       4.8707895,
+       52.3712812
+      ],
+      [
+       4.8707614,
+       52.3712153
+      ],
+      [
+       4.870741,
+       52.371169
+      ],
+      [
+       4.8707731,
+       52.3711569
+      ],
+      [
+       4.8710144,
+       52.3712118
+      ],
+      [
+       4.8709206,
+       52.3713661
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8703007,
+       52.3711906
+      ],
+      [
+       4.870155,
+       52.3711577
+      ],
+      [
+       4.8701329,
+       52.3711528
+      ],
+      [
+       4.8701428,
+       52.3711359
+      ],
+      [
+       4.8700873,
+       52.3711236
+      ],
+      [
+       4.8701517,
+       52.3710149
+      ],
+      [
+       4.870152,
+       52.3710141
+      ],
+      [
+       4.87023,
+       52.3710309
+      ],
+      [
+       4.8702528,
+       52.3710469
+      ],
+      [
+       4.8703007,
+       52.3711906
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8700873,
+       52.3711236
+      ],
+      [
+       4.8700773,
+       52.3711405
+      ],
+      [
+       4.8700758,
+       52.371143
+      ],
+      [
+       4.8699851,
+       52.3711229
+      ],
+      [
+       4.8700559,
+       52.3710033
+      ],
+      [
+       4.8700609,
+       52.3709949
+      ],
+      [
+       4.8701298,
+       52.3710101
+      ],
+      [
+       4.8701517,
+       52.3710149
+      ],
+      [
+       4.8700873,
+       52.3711236
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8699851,
+       52.3711229
+      ],
+      [
+       4.8698953,
+       52.371103
+      ],
+      [
+       4.8699068,
+       52.3710835
+      ],
+      [
+       4.8699711,
+       52.3709751
+      ],
+      [
+       4.8700609,
+       52.3709949
+      ],
+      [
+       4.8700559,
+       52.3710033
+      ],
+      [
+       4.8699851,
+       52.3711229
+      ]
+     ]
+    ]
+   ]
+  }
  }
 ]
