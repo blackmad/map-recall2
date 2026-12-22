@@ -731,7 +731,7 @@ import {buildKinkerstraat386_392} from './kinkerstraat-386-392-builder';
 import {buildKinkerstraat1_29} from './kinkerstraat-1-29-builder';
 import {buildKinkerstraat2_30} from './kinkerstraat-2-30-builder';
 import {takeRetailBays} from './hand-block-kit';
-import {addWallWindows} from './wall-windows';
+import {addWallWindows,wallWindowsFile} from './wall-windows';
 import {writeRetailBaySidecar} from './retail-bay-sidecar';
 import {buildKinkerstraat56_84} from './kinkerstraat-56-84-builder';
 import {buildKinkerstraat86_110} from './kinkerstraat-86-110-builder';
@@ -1028,14 +1028,17 @@ function dropNeedles(id:string){
  console.log(id,'needles dropped',n);
 }
 // Models with cut walls that stay at 14-bit corners: their allowed openings-gate counts were read there, and at 16 bits the reader groups two of their old panes with another wall.
+// Models built in this run with holes cut in their walls: their far stand-ins are simplified from the wall without the holes (lod1-sources.ts), or
+// the simplifier drops the glass before the hole and the street shows through (zwembad-bijlmer, 2026-12-22).
+const cutModels=new Set<string>();
 const CUT_14BIT_IDS=new Set(['boomkerk','royal-theater-carre','conservatorium','zwembad-bijlmer']);
-async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=true){
+async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=true,cut=true){
  triReport(id);
  if(snap)dropNeedles(id);
  if(snap)snapPartOpenings(id);
  // Openings a street photo shows on walls the builder left plain (wall-windows.ts, `<id>-wall-windows.json`; none: unchanged). After the snap, which judges the builder's own openings as a set.
  let cutWalls=false; // a wall with holes keeps 16-bit corners: at 14 bits the pieces of a 100 m wall part by up to 6 mm and light shows between them
- if(snap){const added=addWallWindows(process.cwd(),MANUAL_LANDMARKS.find(s=>s.id===id)! as never,parts);if(added){const {at,...counts}=added;cutWalls=added.placed>Object.values(added.onWall).reduce((s,n)=>s+n,0);console.log(id,'wall windows',JSON.stringify(counts));if(process.env.WALL_WINDOWS_AT)fs.appendFileSync(process.env.WALL_WINDOWS_AT,JSON.stringify({id,at})+'\n');}}
+ if(snap){const added=addWallWindows(process.cwd(),MANUAL_LANDMARKS.find(s=>s.id===id)! as never,parts,cut);if(added){const {at,...counts}=added;cutWalls=added.placed>Object.values(added.onWall).reduce((s,n)=>s+n,0);if(cutWalls)cutModels.add(id);console.log(id,'wall windows',JSON.stringify(counts));if(process.env.WALL_WINDOWS_AT)fs.appendFileSync(process.env.WALL_WINDOWS_AT,JSON.stringify({id,at})+'\n');}}
  const spec=MANUAL_LANDMARKS.find(s=>s.id===id)!;
  // Window set-in pass (set-in-parts.ts): opted-in ids only; sticker glass goes into a reveal cut in its wall.
  if(setIn&&SET_IN_IDS.has(id)){const slotOf=(name:Colour)=>{const hex=spec.materialOverrides?.[name]??palette[name],tag=slotTagFor(id,name);return (tag?tagExtras(inferredSlotExtras(name,hex),tag):inferredSlotExtras(name,hex)).materialSlot;};
@@ -2037,9 +2040,9 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
   // Keep the lod1 and lod2 records (lod2 was dropped here until 2026-11-22: a full rebuild erased 537 lod2 entries);
   // build:landmark-lods / check:landmark-lods catch either going stale.
   // Set-in models whose lod1/lod2 would grow or blank from the cut walls simplify the model as it was without the pass (lod1-sources.ts).
-  const preSetIn=SET_IN_FLAT_LOD1_IDS.has(id)?parts.map(p=>({...p,g:p.g.clone()})):null;
+  const preSetIn=SET_IN_FLAT_LOD1_IDS.has(id)||fs.existsSync(wallWindowsFile(process.cwd(),id))?parts.map(p=>({...p,g:p.g.clone()})):null;
   {const prev=manifest.models[id];manifest.models[id]=await save(id);if(prev?.lod1)manifest.models[id].lod1=prev.lod1;if(prev?.lod2)manifest.models[id].lod2=prev.lod2;}
-  if(preSetIn){parts=preSetIn;await save(id,lod1SourcePath(id),true,false);}
+  if(preSetIn&&(SET_IN_FLAT_LOD1_IDS.has(id)||cutModels.has(id))){parts=preSetIn;await save(id,lod1SourcePath(id),true,false,false);}
   // Lod1 source (lod1-sources.ts): the same model with flat glass openings, which build-landmark-lods simplifies instead.
   if(id==='stadhuis'){parts=[];setSink(0);setStoperaOpeningsMode('flat');try{const w=spec.footprint!.lengthMetres,d=spec.footprint!.widthMetres;buildStadhuis(w,d,helpers);}finally{setStoperaOpeningsMode('reveal');}await save(id,lod1SourcePath(id),false);}
 }

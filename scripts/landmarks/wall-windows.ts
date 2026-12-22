@@ -57,8 +57,8 @@ function openingParts<C extends string>(row: WallRow, pitch: number, frame: C, p
   return out;
 }
 
-/** Adds a model's photo-read openings to its parts; null when it has none. */
-export function addWallWindows<C extends string>(root: string, spec: SignatureModelSpec, parts: Part<C>[]): {placed: number; /** Left standing on the wall, by reason. */ onWall: Record<string, number>; skipped: Record<string, number>; at: {wall: number; row: number; nth: number; centre: number[]}[]} | null {
+/** Adds a model's photo-read openings to its parts; null when it has none. `cut` false: all of them on the wall, for a far stand-in. */
+export function addWallWindows<C extends string>(root: string, spec: SignatureModelSpec, parts: Part<C>[], cut = true): {placed: number; /** Left standing on the wall, by reason. */ onWall: Record<string, number>; skipped: Record<string, number>; at: {wall: number; row: number; nth: number; centre: number[]}[]} | null {
   const file = wallWindowsFile(root, spec.id);
   if (!fs.existsSync(file)) return null;
   const {walls} = JSON.parse(fs.readFileSync(file, 'utf8')) as WallWindowsFile;
@@ -75,7 +75,7 @@ export function addWallWindows<C extends string>(root: string, spec: SignatureMo
   const {seats, skipped} = seatOpenings(walls, tris, colours, {toLocal, anchor, k, c});
   const onWall: Record<string, number> = {};
   for (const s of seats) {
-    const wall = walls[s.wall], row = wall.rows[s.row], pitch = row.n > 1 ? ((row.to ?? 1) - (row.from ?? 0)) * wall.width / row.n : Infinity, why = row.kind === 'board' ? 'board' : row.proud ? 'stated proud' : cutInto(parts, s.matrix, s.flip, row, pitch, wall.base), inWall = why === '';
+    const wall = walls[s.wall], row = wall.rows[s.row], pitch = row.n > 1 ? ((row.to ?? 1) - (row.from ?? 0)) * wall.width / row.n : Infinity, why = row.kind === 'board' ? 'board' : !cut ? 'far stand-in' : row.proud ? 'stated proud' : cutInto(parts, s.matrix, s.flip, row, pitch, wall.base), inWall = why === '';
     if (!inWall) onWall[why] = (onWall[why] ?? 0) + 1;
     for (const p of openingParts(row, pitch, (wall.frame ?? 'white') as C, (row.fill ?? wall.pane ?? 'glass') as C, (row.fill ?? 'dark') as C)) {
       if (inWall) p.g.translate(0, 0, -SET_BACK_M);
