@@ -13,7 +13,15 @@
         {
           "src": "whats-new/2026-12-22-petrol-shell-before.jpg",
           "alt": "A small shop beside an empty yard",
-          "caption": "Gooiseweg — Before"
+          "caption": "Gooiseweg — Before",
+          "guard": {
+            "target": [
+              320,
+              130,
+              880,
+              370
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-22-petrol-shell-after.jpg",
