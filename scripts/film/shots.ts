@@ -35,7 +35,7 @@ export const SHOTS: Record<string, Shot> = {
   question: { what: 'a question on the Utrechtsestraat, and "No idea"', seconds: 7, noIdea: true, ...UTRECHTSESTRAAT },
   again: { what: 'the same corner, answered at once', seconds: 5, readSeconds: 0.8, ...UTRECHTSESTRAAT },
   rijksmuseum: { what: 'towards the Rijksmuseum', seconds: 2, cam: 'fps', runUpSeconds: 2, hud: false, path: [[52.36125, 4.88679], [52.36065, 4.88600]] },
-  mill: { what: 'down the Zeeburgerstraat past De Gooyer', seconds: 2, cam: 'fps', runUpSeconds: 0.5, hud: false, path: [[52.366985, 4.925162], [52.366891, 4.925323], [52.366457, 4.926033]] },
+  mill: { what: 'over the bridge towards De Gooyer', seconds: 2, cam: 'fps', runUpSeconds: 0.5, speedKmh: 12, hud: false, path: [[52.367099, 4.925053], [52.367051, 4.925219], [52.366960, 4.925560]] },
   munt: { what: 'down the Reguliersbreestraat to the Munttoren', seconds: 2, cam: 'fps', runUpSeconds: 2, hud: false, path: [[52.366609, 4.894519], [52.366877, 4.893619]] },
   centraal: { what: 'off the Damrak towards Centraal', seconds: 2, cam: 'fps', runUpSeconds: 2, hud: false, path: [[52.376700, 4.897790], [52.377026, 4.898224], [52.377500, 4.898900]] },
   boat: { what: 'by boat up the Prinsengracht towards the Westerkerk', seconds: 5, cam: 'fps', runUpSeconds: 3, boat: true, hud: false, ride: [[52.37060, 4.88276], [52.37950, 4.88700]] },
