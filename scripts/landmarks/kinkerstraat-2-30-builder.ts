@@ -36,7 +36,7 @@ const RESIDENTIAL_GROUND = new Set([2]);
 PANDS.forEach(([s0, s1], i) => {
   const w = s1 - s0, c = (s0 + s1) / 2;
   // ordinary shopfronts: an open retail bay the live shop layer fills (plan 2026-12-17)
-  W01_WINS.push(RESIDENTIAL_GROUND.has(i) ? shop(c, Math.max(2.0, w - 1.1), [0.1, 3.35], C.dark) : retailBay(c, Math.max(2.0, w - 1.1), [0.1, 3.35]));
+  W01_WINS.push(RESIDENTIAL_GROUND.has(i) ? shop(c, Math.max(2.0, w - 1.1), [0.1, 3.35], C.dark) : retailBay(c, Math.max(2.0, w - 1.1), [0.1, 4.1]));
   const n = w > 6.5 ? 4 : w > 4.5 ? 3 : 2;
   const pitch = (w - 0.8) / n;
   for (let k = 0; k < n; k++) {
@@ -49,13 +49,13 @@ PANDS.forEach(([s0, s1], i) => {
 const W01: Front = {
   tag: 'w01-157', a: A, b: B, n: N,
   segs: [
-    {s: [0, 5.1], bands: [[3.8, C.roof], [13.8, C.lightBrick], [99, C.roof]], wins: W01_WINS},
-    {s: [5.1, 9.6], bands: [[3.8, C.roof], [13.8, C.roof], [99, C.roof]], wins: W01_WINS},
-    {s: [9.6, 15.0], bands: [[3.8, C.white], [13.8, C.darkBrick], [99, C.roof]], wins: W01_WINS},
-    {s: [15.0, 27.06], bands: [[3.8, C.roof], [14.6, C.brick], [99, C.roof]], wins: W01_WINS},
-    {s: [27.06, 70.11], bands: [[3.9, C.roof], [14.3, C.brick], [99, C.roof]], wins: W01_WINS},
-    {s: [70.11, 74.97], bands: [[3.8, C.roof], [14.2, C.darkBrick], [99, C.darkBrick]], wins: W01_WINS},
-    {s: [74.97, LEN], bands: [[3.8, C.white], [13.8, C.brick], [99, C.roof]], wins: W01_WINS},
+    {s: [0, 5.1], bands: [[4.2, C.roof], [13.8, C.lightBrick], [99, C.roof]], wins: W01_WINS},
+    {s: [5.1, 9.6], bands: [[4.2, C.roof], [13.8, C.roof], [99, C.roof]], wins: W01_WINS},
+    {s: [9.6, 15.0], bands: [[4.2, C.white], [13.8, C.darkBrick], [99, C.roof]], wins: W01_WINS},
+    {s: [15.0, 27.06], bands: [[4.2, C.roof], [14.6, C.brick], [99, C.roof]], wins: W01_WINS},
+    {s: [27.06, 70.11], bands: [[4.2, C.roof], [14.3, C.brick], [99, C.roof]], wins: W01_WINS},
+    {s: [70.11, 74.97], bands: [[4.2, C.roof], [14.2, C.darkBrick], [99, C.darkBrick]], wins: W01_WINS},
+    {s: [74.97, LEN], bands: [[4.2, C.white], [13.8, C.brick], [99, C.roof]], wins: W01_WINS},
   ],
   extra: (b, F) => {
     // Cornices along the row
@@ -93,7 +93,7 @@ export function buildKinkerstraat2_30(_w: number, _d: number, b: BuildingTools) 
     zoned: g => {
       const z = rowZone(g);
       if (!z || !isCornerReturn(g)) return z;
-      return {...z, bands: [[3.8, C.roof], [99, C.brick]], wins: [retailBay(g.len - 2.0, 3.4, [0.1, 3.35], {depth: 1.8}), ...(z.wins ?? [])]};
+      return {...z, bands: [[4.2, C.roof], [99, C.brick]], wins: [retailBay(g.len - 2.0, 3.4, [0.1, 4.1], {depth: 1.8}), ...(z.wins ?? [])]};
     },
   });
 }

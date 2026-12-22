@@ -67,11 +67,14 @@ export interface SignSlot {
   each?: true;
   /** `letters`: the colour of what they stand on (their atlas quads carry a ground). Absent: the wall's. */
   behindHex?: string;
+  /** `letters`: the clear stretches of the beam between the piers that run through it, metres from the bay's `a`. The name
+   *  stands in the widest one, the nearest to the shop's middle among equals. Absent: the middle of the shop. */
+  clearM?: Array<[number, number]>;
 }
 export interface SignSlots { main?: SignSlot; /** The small one under a canopy or beside an entrance. */ under?: SignSlot }
-/** The slots with their heights carried through `y` (a frame change or a rounding); outward distances rounded alike. */
-export function mapSignSlots(s: SignSlots, y: (v: number) => number): SignSlots {
-  const slot = (q: SignSlot): SignSlot => ({ ...q, y0: y(q.y0), y1: y(q.y1), ...(q.footM !== undefined ? { footM: y(q.footM) } : {}) });
+/** The slots with their heights carried through `y` (a frame change or a rounding) and their places along the bay through `along`; outward distances rounded alike. */
+export function mapSignSlots(s: SignSlots, y: (v: number) => number, along: (v: number) => number = v => v): SignSlots {
+  const slot = (q: SignSlot): SignSlot => ({ ...q, y0: y(q.y0), y1: y(q.y1), ...(q.footM !== undefined ? { footM: y(q.footM) } : {}), ...(q.clearM ? { clearM: q.clearM.map(([a, b]): [number, number] => [along(a), along(b)]) } : {}) });
   return { ...(s.main ? { main: slot(s.main) } : {}), ...(s.under ? { under: slot(s.under) } : {}) };
 }
 

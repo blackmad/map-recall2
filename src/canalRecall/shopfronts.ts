@@ -80,6 +80,9 @@ export function businessColour(name: string, tagged?: string): string {
   return SIGN_COLOURS[(h >>> 0) % SIGN_COLOURS.length];
 }
 
+/** Whether a business's stored colour is one `businessColour` picked by name, not one its OSM tags state. */
+export const isPickedColour = (hex: string): boolean => SIGN_COLOURS.includes(hex.toLowerCase());
+
 /** The shopfront for an OSM POI's tags, or null when it is not a ground-floor business. */
 export function shopKindForTags(tags: Record<string, string>): ShopKind | null {
   const amenity = tags.amenity, shop = tags.shop;

@@ -61,7 +61,7 @@ const NW: Front = {
     {s: [15.0, 17.6], bands: [[99, MAROON]], wins: [...rows(16.5, 1.6, NW_ROWS)]},
     {s: [17.6, 30.0], bands: [[99, MAUVE]], wins: [
       door(19.4, 1.0, DARK, 2.5), ...rows(19.4, 1.0, NW_ROWS),
-      {...shop(24.05, 5.7), bay: true}, {s: 24.05, w: 5.7, y: [3.6, 5.3], o: {cols: 4}}, // Roche Bobois: an open retail bay ...rows(24.35, 3.6, [[7.2, 8.6], [9.9, 11.25], [12.6, 14.0]], {cols: 3}),
+      {...shop(24.05, 5.7, [0.15, 3.5]), bay: true}, {s: 24.05, w: 5.7, y: [3.6, 5.3], o: {cols: 4}}, // Roche Bobois: an open retail bay ...rows(24.35, 3.6, [[7.2, 8.6], [9.9, 11.25], [12.6, 14.0]], {cols: 3}),
       {s: 24.05, w: 5.7, y: [15.4, 16.5], o: {cols: 4}},
       door(28.75, 1.1, DARK, 2.6), {s: 28.75, w: 1.15, y: [3.6, 17.0], o: {bars: [2.75, 5.5, 8.25, 11.0]}},
     ]},

@@ -34,6 +34,7 @@ import { noEmptyBoardOn } from './shopFixFlags.js';
 import { logoTint, wordColours } from './signFlush.js';
 import { encodeShopRoomAccent, roomFamilyForTemplate, roomOverGoods, SHOP_ROOM_WARMTH, shopRoomCell } from './look/shopRoomAtlas.js';
 import { frontCoplanarOn, paneGlassOn, shopUpgradesOn } from './shopProps/flags.js';
+import { awningBays, type PhotoAwning } from './shopPhotoFronts.js';
 import { bestsellerPaletteFor } from './bestsellerPalette.js';
 import { separateCoplanar } from './shopProps/coplanar.js';
 import { chainFrontKey, chainFrontStyle, VINYL_WORD, vinylWordsOn } from './retailChainFront.js';
@@ -41,6 +42,7 @@ import { frontToneOn, measuredDefaultFrame } from './frontTone.js';
 import { frontFitOn } from './frontFit.js';
 import { glassNameFor } from './glassName.js';
 import { kitDoor, kitFront, kitSlot } from './roomKit/shopSlot.js';
+import { wholeFrontOn } from './wholeFront.js';
 import { drawMainSign, SIGN_BAY, underSign, type SignBayIn, type SignContent } from './retailBays/signBay.js';
 
 export type V3 = [number, number, number];
@@ -201,6 +203,18 @@ export class Builder {
       this.tri(P(a1, 0.02, z0), P(a1, 0.02, z1), P(a1, out, z1), N(1, 0, 0), shadeHex(hex, 0.78), 0.78);
     }
   }
+  /** A photo's awning (shopPhotoFronts.ts): the sloped cloth from `z0`, its name and smaller line lettered on the slope. */
+  letteredSlope(a0: number, a1: number, A: PhotoAwning, z0: number, layer: number | undefined): void {
+    const z1 = z0 - A.dropM, len = Math.hypot(A.outM, A.dropM), co = A.outM / len, si = A.dropM / len;
+    this.slope(a0, a1, A.outM, z0, z1, A.hex);
+    if (this.far || !A.word) return;
+    // Set flat first, on a wall whose height is the way up the cloth, then laid on the slope a centimetre proud of it.
+    const flat = new Builder(this.e), pad = 0.2, name = A.sub ? 0.56 : 0.5;
+    flat.word(A.word, a0 + pad, a1 - pad, len * name, 0, Math.min(MAX_LETTER_H, len * 0.42), A.letters, A.hex, false, layer);
+    if (A.sub) flat.smallWord(A.sub, a0 + pad, a1 - pad, len * 0.2, 0, len * 0.17, 0.1, A.letters, A.hex, layer);
+    const n = this.N(0, si, co);
+    for (const t of flat.out) this.out.push({ ...t, n, p: t.p.map(q => { const a = (q[0] - this.e.x0) * this.e.ux + (q[1] - this.e.y0) * this.e.uy, h = q[2]; return this.P(a, A.outM - h * co + 0.012 * si, z1 + h * si + 0.012 * co); }) });
+  }
   /** Storefronts 2.0: classic Dutch curved quarter-round markies awning (3-segment arc, timber hood, side cheeks). */
   markies(a0: number, a1: number, out: number, z0: number, z1: number, hex: string, hoodHex = '#2c2622'): void {
     if (this.far) { this.slope(a0, a1, out, z0, z1, hex); return; }
@@ -294,6 +308,8 @@ export const MIN_LETTER_H = 0.35;
 export const MIN_MULTIWORD_LETTER_H = 0.24;
 /** The tallest letter quad: caps 0.36 m on the 0.6 m board. */
 export const MAX_LETTER_H = 0.5;
+/** The same for loose letters on a building's own beam (signBaySigns), whose slot is measured. */
+const BEAM_LETTER_H = 0.8;
 /** A stem's width as a share of the letter quad's height (Helvetica Neue Bold at the atlas's size). */
 export const LETTER_STEM = 0.142;
 /** CSS px of a `m`-metre stroke at the first-person lens from `distM` (the acceptance pose: 72 deg, 900 px, 12 m). */
@@ -672,6 +688,8 @@ export type RetailFrontInput = {
   /** Round 7: the awning measured on a street panorama (measure-awning.ts, staged per pand), over the window in this
    *  colour, in place of the template's (the black awnings of Unique Eyefashion, Gall & Gall). Absent: the template's. */
   awning?: string;
+  /** A photo of this shop shows lettered awnings, one per window (shopPhotoFronts.ts): drawn in place of `awning`. */
+  photoAwning?: PhotoAwning;
   /** Lane retail-real: the first window-goods layer (retailPages.ts GOODS_BASE from the logo layer); with it a template
    *  with `goods` shows its goods cell in every pane tile. Absent: round n's interior. */
   goods?: number;
@@ -789,7 +807,7 @@ function hexLuma(hex: string): number {
   return 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
 }
 /** A hex a step darker (k < 1) or lighter (k > 1), kept in gamut. */
-function shadeHex(hex: string, k: number): string {
+export function shadeHex(hex: string, k: number): string {
   const n = parseInt(hex.slice(1), 16);
   return '#' + [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(v => Math.max(0, Math.min(255, Math.round(k > 1 ? v + (255 - v) * (k - 1) : v * k)))).map(v => v.toString(16).padStart(2, '0')).join('');
 }
@@ -1245,7 +1263,8 @@ function glassName(b: Builder, look: TemplateLook, input: RetailFrontInput, word
   const pw = (best[1] - best[0]) / panes, pad = FRONT.mullionM / 2 + 0.08, paneClear = pw - 2 * pad;
   if (panes > 1 && paneClear >= 0.4) {
     // 1. Prefer fitting the whole name inside a single central pane.
-    if (fitWord(text, paneClear, GLASS_LETTER_H, face?.face, { keepFullMultiWord: true })) {
+    const whole = (t: string) => { const f = fitWord(t, paneClear, GLASS_LETTER_H, face?.face, { keepFullMultiWord: true }); return f && (!wholeFrontOn() || f.text === t.trim().split(/\s+/).join(' ')) ? f : null; };
+    if (whole(text)) {
       const k = Math.floor((panes - 1) / 2);
       b.word(text, best[0] + k * pw + pad, best[0] + (k + 1) * pw - pad, zMid, o, GLASS_LETTER_H, g.ink, g.ground, false, input.letters, face, true);
       return;
@@ -1259,8 +1278,8 @@ function glassName(b: Builder, look: TemplateLook, input: RetailFrontInput, word
         if (m < bestMax) { bestMax = m; bestSplit = [l, r]; }
       }
       if (bestSplit) {
-        const fL = fitWord(bestSplit[0], paneClear, GLASS_LETTER_H, face?.face, { keepFullMultiWord: true });
-        const fR = fitWord(bestSplit[1], paneClear, GLASS_LETTER_H, face?.face, { keepFullMultiWord: true });
+        const fL = whole(bestSplit[0]);
+        const fR = whole(bestSplit[1]);
         if (fL && fR) {
           const h = Math.min(fL.heightM, fR.heightM), k = Math.floor((panes - 2) / 2);
           b.word(bestSplit[0], best[0] + k * pw + pad, best[0] + (k + 1) * pw - pad, zMid, o, h, g.ink, g.ground, false, input.letters, face, true);
@@ -1337,17 +1356,18 @@ function signBaySigns(b: Builder, input: RetailFrontInput, look: TemplateLook, s
   const face = look.face && input.faces !== undefined ? { face: look.face, layer: input.faces + ['serif', 'condensed', 'script'].indexOf(look.face) } : undefined;
   const text = word && face?.face === 'script' && (look.word === 'name' || (input.ownWord && input.word)) ? titleCase(word) : word;
   // Loose letters on a beam carry no card: a chain's name in its letter colour goes before its logo picture there.
-  const letters = slot.main?.mount === 'letters', logo = letters && text ? undefined : input.logo, aspect = logo ? Math.max(0.05, logo.aspect) : 1;
+  // On a beam the slot itself says how tall the letters are (HEMA's 0.4 m capitals are a 0.56 m line): the fascia's cap is not theirs.
+  const letters = slot.main?.mount === 'letters', capM = letters ? BEAM_LETTER_H : MAX_LETTER_H, logo = letters && text ? undefined : input.logo, aspect = logo ? Math.max(0.05, logo.aspect) : 1;
   // A face's smallest legible size is taller than some slots: the bold sans, which reads smaller, takes over there.
-  const setIn = (avail: number, maxH: number) => { const h = Math.min(MAX_LETTER_H, maxH), o = { keepFullMultiWord: true }; return face && (fitWord(text!, avail, h, face.face, o) || input.letters === undefined) ? face : undefined; };
+  const setIn = (avail: number, maxH: number) => { const h = Math.min(capM, maxH), o = { keepFullMultiWord: true }; return face && (fitWord(text!, avail, h, face.face, o) || input.letters === undefined) ? face : undefined; };
   const content: SignContent | null = logo ? {
     boardHex: hex.board, lit: look.lit,
     fit: (avail, maxH) => { const w = Math.min(avail, maxH * aspect); return { widthM: w, heightM: w / aspect }; },
     draw: (a0, a1, zMid, o, maxH) => { const w = Math.min(a1 - a0, maxH * aspect), h = w / aspect, mid = (a0 + a1) / 2; b.textured(mid - w / 2, mid + w / 2, o, zMid - h / 2, zMid + h / 2, logo.layer, logo.rect, logoTint(hex.board), look.lit); },
   } : text && (face || input.letters !== undefined) ? {
     boardHex: hex.board, lit: look.lit,
-    fit: (avail, maxH) => fitWord(text, avail, Math.min(MAX_LETTER_H, maxH), setIn(avail, maxH)?.face, { keepFullMultiWord: true }),
-    draw: (a0, a1, zMid, o, maxH) => { b.word(text, a0, a1, zMid, o, Math.min(MAX_LETTER_H, maxH), hex.ink, letters ? (slot.main?.behindHex ?? input.wallHex ?? '#cfc6b4') : hex.board, look.lit, input.letters, setIn(a1 - a0, maxH), true); },
+    fit: (avail, maxH) => fitWord(text, avail, Math.min(capM, maxH), setIn(avail, maxH)?.face, { keepFullMultiWord: true }),
+    draw: (a0, a1, zMid, o, maxH) => { b.word(text, a0, a1, zMid, o, Math.min(capM, maxH), hex.ink, letters ? (slot.main?.behindHex ?? input.wallHex ?? '#cfc6b4') : hex.board, look.lit, input.letters, setIn(a1 - a0, maxH), true); },
   } : null;
   const drawn = slot.main && content && !b.far ? drawMainSign(b, slot.main, content, s0, s1, base) : null;
   // The small sign under the canopy's edge: the name again, on a plate in the board's colours.
@@ -1613,8 +1633,11 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   // Lane retail-r2: the name on the glass of the widest pane (a restaurant's gilt letters, a salon's frosted film).
   // Pass 3 Lane K: never draw a duplicate glass/transom name when the main fascia already displays the shop name.
   if (look.glassWord && word && !drawnWord && !input.logo && !windows) glassName(b, look, input, word, segs, zr, head);
-  const awning = slot ? undefined : input.awning ?? look.awning;
-  if (awning) {
+  const awning = slot ? undefined : input.photoAwning?.hex ?? input.awning ?? look.awning;
+  if (awning && input.photoAwning) {
+    const A = input.photoAwning;
+    for (const [a0, a1] of awningBays(s0, s1, A.bays)) b.letteredSlope(a0, a1, A, bottom - 0.05, input.letters);
+  } else if (awning) {
     const useMarkies = MARKIES_TEMPLATES.has(input.template);
     for (const [p0, p1] of pieces) {
       if (useMarkies) b.markies(p0, p1, 1.05, bottom - 0.04, bottom - 0.58, awning, frame);
@@ -1768,7 +1791,7 @@ export function chainLook(input: Pick<RetailFrontInput, 'template' | 'chain'> & 
   // realistic Dutch bookshop colours; gated on frontToneOn() so the legacy template golden stays byte-identical off.
   if (input.template === 'bestseller' && !input.neutral && input.seed && frontToneOn()) {
     const p = bestsellerPaletteFor(input.seed);
-    return { ...t, fascia: p.fascia, letters: p.letters, frame: p.frame, ...(p.awning ? { awning: p.awning } : {}) };
+    return { ...t, fascia: p.fascia, letters: p.letters, frame: p.frame };
   }
   return t;
 }

@@ -37,7 +37,7 @@ type Surf = {type: string; rings: number[][][]};
 type Row = [number, number];
 
 /** Storey rows over the pavement (Amstelkade w01-5 / w02-347, the pavement at the crop's py 595). */
-const G: Row = [0.8, 2.45], DOOR: Row = [0.1, 2.42], S1: Row = [4.15, 5.6], S2: Row = [7.15, 8.6], SHOP: Row = [0.3, 2.45];
+const G: Row = [0.8, 2.45], DOOR: Row = [0.1, 2.42], S1: Row = [4.15, 5.6], S2: Row = [7.15, 8.6], SHOP: Row = [0.3, 3.0];
 const BANDS: [number, Col][] = [[2.5, C.plinth], [2.78, C.course], [99, C.brick]];
 /** The eaves: soffit from (wall, roof - DROP) up to (OUT, roof - FASCIA), fascia to roof + LIP. */
 const DROP = 0.8, FASCIA = 0.35, OUT = 1.0, LIP = 0.05;

@@ -1,5 +1,34 @@
 # Canal Recall — what is built
 
+## Kinkerstraat: the signs hang where the photos show them (2026-12-22)
+
+David: "are signs fixed across kinker?" They were not. Every sign the game draws on both sides was listed (name, height, size) and laid over 95 street photos of June to October 2025.
+
+- **Cause:** the custom blocks cut every store bay to 3.25-3.35 m, a guess for the whole street, and left a blank band of wall over it up to the first windows. The live front hangs its board 0.4 m under the bay's top, so the names sat at 2.8-2.9 m where the boards hang at 3.1-4.5 m, up to 1.2 m too low.
+- **Fix:** the bay now reaches up to the board the photo shows, block by block: 1-29, 2-30 and 31-49 4.1 m, 86-110 4.05, 49-63 3.95, 288-332 3.85, 65-87 3.75-3.8, 186-202 and 315-359 3.75, 142-166 3.7, 206-242 3.55. 244-286 and 334-380 were right and stay. Heights are good to about 0.3 m (shop foot to sign on the panorama, distance from the BAG wall).
+- **112-116:** Knip je Knap has a tall front with its board at 4.1 m; 112-114 has three raised windows over cellar lights, not a second shopfront. LOT61 is only the corner.
+- **109-161:** SSE Telecom, vanHaren, Dorita's and Best Styles have their letters on the gallery's concrete beam, as Hoogstins and KPN already had. The stone piers run through that beam, so a slot for loose letters can now say where it is clear (`SignSlot.clearM`): the name stands between two piers, never across one.
+- **HEMA:** against the columns' height the capitals are 0.4 m, which is what they already were (an earlier note here said half again as large; that compared pictures at two zooms). The concrete beam behind them was too thin: 0.86 m high now, with the letters low on it. A slot for loose letters may be taller than a fascia's 0.5 m cap (`BEAM_LETTER_H`).
+- Pinned in `arcade-kit.test.ts`.
+- **The rest of the city:** every other custom model with a low store bay (92) was laid over panoramas the same way. Most were right. Raised to their photographed board: Dols & Co (Spiegelgracht 6-20, whose dark fascia stood empty over the name), Love Boutique (Oudezijds Achterburgwal 74-82), Roche Bobois (Valkenburgerstraat 69) and the six shops of `loogman-maasstraat`. Eight street rows draw their whole ground storey too low; see TODO.
+
+## One shop, one front: no more filler windows beside the real shopfront (2026-12-22)
+
+David on Bestseller (De Clercqstraat 46): "why is besteseller's awning red, why are the signs at different heights"; on Captain Candy (Kalverstraat): "why not go the whole bay (or have residential door)"; on Bershka (Kalverstraat): "doesn't quite look continuous".
+
+- **Cause:** a shop's front stopped at its trade's cap (6.5, 9 or 16 m, `shopExtent.ts`) and the rest of the wall drew painted shop windows with the same goods: another board height, sill, frame and room. 3,621 of the city's 10,982 shop buildings had such a split front (39 km of filler windows), 4,447 showed boards at two heights.
+- **Whole fronts (`wholeFront.ts`, `?wholeFront=0`):** a shop with the wall to itself fronts all of it between two 0.3 m piers, up to 20 m (14 m for a one-room trade, 25 m for a supermarket). Shops sharing a wall close the gap between them up to 5 m. On a longer wall, a block's, what lies past the front is the homes' wall. Red-light houses keep their row of windows. 662 split fronts are left: walls where a second registered business has no front of its own.
+- **One sign line (`signLine.ts`, `?signLine=0`):** where painted windows remain beside a front, they carry its board on at its height. Uneven boards: 4,447 to 0.
+- **Names:** a front wider than its trade's usual width keeps its name on the board; letters on the glass left Captain Candy's long board empty. A name on the glass is never shortened to its first word.
+- **Awning colours** come from a photo or the brand. The oxblood on Bestseller was a random scheme for bookshops.
+- **Bestseller from its photo (`shopPhotoFronts.ts`):** two shop units with one light board and black lettered awnings, the tobacco shop on the corner, plain wall for the rest.
+- **Measured (`npm run check:sign-line`, `scripts/sign-line/census.ts`):** split fronts and uneven boards on two shopping tiles; `max.json` may only fall. Without `--check` it counts the whole city (15 minutes).
+
+## HEMA on the Kinkerstraat: letters on the beam (2026-12-22)
+
+David on the arcade picture: "hema sign looks wrong place". The letters stood on the brick of the balcony (4.0-4.6 m). The June 2025 panoramas show them on the concrete under it: on the beam's belly on the Kinkerstraat, and on the flat beam below a thin belly on the Jan Pieter Heijestraat. Only this block placed letters by the balcony: 109 and 173 have theirs on the beam, 227 has none there.
+
+
 ## Upstairs windows above shops are back (2026-12-22)
 
 "No half windows beside shopfronts" (this morning, `partyWallStoreys.ts` cutColumns) draws a house window plain where a shopfront ends in the middle of it.

@@ -68,13 +68,13 @@ const UPPER_2_MEZZ: [number, number][] = [[6.3, 8.4], [9.4, 11.5]];
 
 const W01_WINS: Win[] = [
   // Ground shopfronts (kept inside each pand's own wall piece)
-  retailBay(3.2, 4.8, [0.1, 3.35]),
-  retailBay(9.5, 4.4, [0.1, 3.35]),
-  retailBay(16.8, 7.2, [0.1, 3.35]),
-  retailBay(25.6, 7.6, [0.1, 3.35]),
+  retailBay(3.2, 4.8, [0.1, 3.8]),
+  retailBay(9.5, 4.4, [0.1, 3.8]),
+  retailBay(16.8, 7.2, [0.1, 3.8]),
+  retailBay(25.6, 7.6, [0.1, 3.8]),
   // the shopfronts are open retail bays the live shop layer fills (plan 2026-12-17); 75's and 87's red frames were the
   // tenants'. The mezzanine windows above are architecture and stay
-  ...MEZZ_PANDS.map(c => retailBay(c, 3.2, [0.1, 3.25])),
+  ...MEZZ_PANDS.map(c => retailBay(c, 3.2, [0.1, 3.75])),
   // Mezzanine windows on 75-87 (y 3.8..5.2 m)
   ...MEZZ_PANDS.flatMap(c => [
     {s: c - 0.9, w: 1.35, y: [3.85, 5.2] as [number, number], o: MEZZ, across: true},
@@ -89,9 +89,9 @@ const W01_WINS: Win[] = [
 const W01: Front = {
   tag: 'w01-335', a: A, b: B, n: N,
   segs: [
-    {s: [0, 12.6], bands: [[3.7, C.roof], [99, C.brick]], wins: W01_WINS},
-    {s: [12.6, 30.2], bands: [[3.7, C.roof], [13.0, C.darkBrick], [99, C.white]], wins: W01_WINS},
-    {s: [30.2, LEN], bands: [[3.6, C.roof], [12.75, C.redBrick], [99, C.white]], wins: W01_WINS},
+    {s: [0, 12.6], bands: [[4.05, C.roof], [99, C.brick]], wins: W01_WINS},
+    {s: [12.6, 30.2], bands: [[4.05, C.roof], [13.0, C.darkBrick], [99, C.white]], wins: W01_WINS},
+    {s: [30.2, LEN], bands: [[4.05, C.roof], [12.75, C.redBrick], [99, C.white]], wins: W01_WINS},
   ],
   extra: (b, F) => {
     // White sill/impost courses on 69-73

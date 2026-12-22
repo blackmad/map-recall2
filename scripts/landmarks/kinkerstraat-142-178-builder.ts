@@ -68,7 +68,7 @@ function canopyBlock(b: BuildingTools, F: FR) {
 // 160-166 (s 23.6..40.5): historic brick-arched (FEBO 166, 162-164, 160)
 const ARCH_AXES: number[] = [];
 for (const [s0, s1] of [[23.6, 27.8], [27.8, 36.25], [36.25, 40.5]] as [number, number][]) {
-  W01_WINS.push(retailBay((s0 + s1) / 2, Math.max(2.6, s1 - s0 - 1.0), [0.1, 3.25]));
+  W01_WINS.push(retailBay((s0 + s1) / 2, Math.max(2.6, s1 - s0 - 1.0), [0.1, 3.7]));
   const n = s1 - s0 > 6 ? 4 : 2, p = (s1 - s0 - 0.8) / n;
   for (let k = 0; k < n; k++) {
     const s = s0 + 0.4 + (k + 0.5) * p;
@@ -78,7 +78,7 @@ for (const [s0, s1] of [[23.6, 27.8], [27.8, 36.25], [36.25, 40.5]] as [number, 
 }
 
 // 156-158 SNS Bank (s 40.5..51.9): central recessed loggia stack flanked by wide windows
-W01_WINS.push(retailBay(46.2, 9.6, [0.1, 3.3]));
+W01_WINS.push(retailBay(46.2, 9.6, [0.1, 3.7]));
 for (const y of [[4.4, 6.2], [7.3, 9.1], [10.2, 12.0]] as [number, number][]) {
   W01_WINS.push({s: 42.8, w: 2.3, y, o: MOD, across: true});
   W01_WINS.push({s: 46.2, w: 2.5, y, o: LOGGIA, across: true});
@@ -87,7 +87,7 @@ for (const y of [[4.4, 6.2], [7.3, 9.1], [10.2, 12.0]] as [number, number][]) {
 
 // 144-154 (s 51.9..87.5): historic red-brick row
 for (const [s0, s1] of [[51.9, 57.8], [57.8, 63.6], [63.6, 75.5], [75.5, 87.5]] as [number, number][]) {
-  W01_WINS.push(retailBay((s0 + s1) / 2, Math.min(8.5, s1 - s0 - 1.2), [0.1, 3.25]));
+  W01_WINS.push(retailBay((s0 + s1) / 2, Math.min(8.5, s1 - s0 - 1.2), [0.1, 3.7]));
   const n = Math.max(3, Math.round((s1 - s0) / 2.0)), p = (s1 - s0 - 0.8) / n;
   for (let k = 0; k < n; k++) {
     const s = s0 + 0.4 + (k + 0.5) * p;
@@ -96,7 +96,7 @@ for (const [s0, s1] of [[51.9, 57.8], [57.8, 63.6], [63.6, 75.5], [75.5, 87.5]] 
 }
 
 // 142 (s 87.5..92.0): neo-renaissance corner with speklagen & stepped gable
-W01_WINS.push(retailBay(89.7, 3.2, [0.1, 3.25]));
+W01_WINS.push(retailBay(89.7, 3.2, [0.1, 3.7]));
 for (const s of [88.7, 90.8]) {
   ARCH_AXES.push(s);
   for (const y of UPPER_HIST) W01_WINS.push({s, w: 1.0, y, o: TWIN, across: true});
@@ -106,10 +106,10 @@ const W01: Front = {
   tag: 'w01-157', a: A, b: B, n: N,
   segs: [
     {s: [0, 23.6], bands: [[99, C.infill]], wins: W01_WINS},
-    {s: [23.6, 40.5], bands: [[3.6, C.roof], [12.8, C.brick], [99, C.white]], wins: W01_WINS},
-    {s: [40.5, 51.9], bands: [[3.6, C.roof], [99, C.sns]], wins: W01_WINS},
-    {s: [51.9, 87.5], bands: [[3.6, C.roof], [12.8, C.brick], [99, C.white]], wins: W01_WINS},
-    {s: [87.5, LEN], bands: [[3.6, C.roof], [99, C.brick]], wins: W01_WINS},
+    {s: [23.6, 40.5], bands: [[3.85, C.roof], [12.8, C.brick], [99, C.white]], wins: W01_WINS},
+    {s: [40.5, 51.9], bands: [[3.85, C.roof], [99, C.sns]], wins: W01_WINS},
+    {s: [51.9, 87.5], bands: [[3.85, C.roof], [12.8, C.brick], [99, C.white]], wins: W01_WINS},
+    {s: [87.5, LEN], bands: [[3.85, C.roof], [99, C.brick]], wins: W01_WINS},
   ],
   extra: (b, F) => {
     canopyBlock(b, F);

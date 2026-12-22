@@ -87,13 +87,15 @@ test('mesher: the stamped front draws with the flag; off (or a quiet spec) is by
   } finally { setShopfronts(null); setShopTemplates(null); }
 });
 
-test('the business colour: on the board, lettered to read, and the awning where the old look drew one', () => {
-  assert.deepEqual(paintedShopColour('#4B2C5E', true), { board: { fascia: '#4b2c5e', letters: '#f4f1ea' }, awning: '#4b2c5e' });
+test('the business colour: on the board, lettered to read, and on the awning only when the business states it', () => {
+  assert.deepEqual(paintedShopColour('#00A0E2', true), { board: { fascia: '#00a0e2', letters: '#2b2724' }, awning: '#00a0e2' });
+  // David 2026-12-22 (De Clercqstraat 46): no awning in a colour picked by the name.
+  assert.deepEqual(paintedShopColour('#4B2C5E', true), { board: { fascia: '#4b2c5e', letters: '#f4f1ea' } });
   assert.deepEqual(paintedShopColour('#d6c7a1', false), { board: { fascia: '#d6c7a1', letters: '#2b2724' } });
   for (const bad of [undefined, null, 'purple', '#abc', 7]) assert.equal(paintedShopColour(bad, true), null);
 });
 
-test('Ferdinand Bolstraat café (0363100012161366): its purple band and awning carry to the eatery front; off draws no front', () => {
+test('Ferdinand Bolstraat café (0363100012161366): its purple band carries to the eatery front, a picked colour hangs no awning; off draws no front', () => {
   setShopfronts(shopfronts); setShopTemplates(templates);
   try {
     const cafe = { ...CAFE, properties: { ...CAFE.properties, ...FACADE } as Record<string, unknown> };
@@ -102,7 +104,7 @@ test('Ferdinand Bolstraat café (0363100012161366): its purple band and awning c
     assert.match(colour, /^#[0-9a-f]{6}$/);
     assert.equal(on.retailFront?.template, 'eatery');
     assert.equal(on.retailFront?.board?.fascia, colour, 'the board in the business colour');
-    assert.equal(on.retailFront?.awning, colour, 'the signature awning carried');
+    assert.equal(on.retailFront?.awning, undefined, 'its colour is picked by the name, so no awning takes it');
     assert.equal(on.accentHex, colour, 'the other shop cells keep it too');
     const off = withFlag(false, () => meshBuildingFor(decorateShopfront(cafe) as Parameters<typeof meshBuildingFor>[0], 'photo'))!;
     assert.equal(off.retailFront, undefined);

@@ -129,7 +129,7 @@ export function bayFronts(bays: readonly RetailBay[], front: BayFrontIn | undefi
     const groundM = bay.y1 - y0, mid = (s0: number, s1: number) => pointOnBay(bay, (s0 + s1) / 2);
     const paint = bay.paint ? { paint: bay.paint } : {};
     // The bay's sign slots, over the piece's own base; a piece whose sign hangs on another one keeps only its plain head.
-    const signs = (silent: boolean): { signBay?: SignBayIn } => bay.signs ? { signBay: { ...mapSignSlots(bay.signs, y => y - y0), ...(silent ? { quiet: true as const } : {}) } } : {};
+    const signs = (silent: boolean, s0: number): { signBay?: SignBayIn } => bay.signs ? { signBay: { ...mapSignSlots(bay.signs, y => y - y0, s => s - s0), ...(silent ? { quiet: true as const } : {}) } } : {};
     pieces.forEach((p, j) => {
       let f: BayFrontIn, silent = !front || p.key === 'vacant';
       if (!front || p.key === 'vacant') f = { template: VACANT_BAY_TEMPLATE, at: mid(p.s0, p.s1), neutral: true, ...paint };
@@ -146,7 +146,7 @@ export function bayFronts(bays: readonly RetailBay[], front: BayFrontIn | undefi
         f = quiet ? { ...base, ...quietFront(base, bayTenantsOn(), k) } : base;
         if (bayTenantsOn()) f = { ...f, bayAt: k };
       }
-      out.push({ edge: piece(bay, p.s0, p.s1, origin), front: { ...f, meet: 'both', minSpanM: BAY_MIN_SPAN_M, ...sill, ...signs(silent), ...(bay.clearM !== undefined ? { bayClearM: bay.clearM } : {}) }, y0, groundM, pandBay: k });
+      out.push({ edge: piece(bay, p.s0, p.s1, origin), front: { ...f, meet: 'both', minSpanM: BAY_MIN_SPAN_M, ...sill, ...signs(silent, p.s0), ...(bay.clearM !== undefined ? { bayClearM: bay.clearM } : {}) }, y0, groundM, pandBay: k });
     });
   }
   return out;

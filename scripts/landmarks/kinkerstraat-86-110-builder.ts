@@ -34,7 +34,7 @@ const ALL_AXES: number[] = [];
 PANDS.forEach(([s0, s1]) => {
   const w = s1 - s0, c = (s0 + s1) / 2;
   // every ground storey here is an ordinary shopfront: an open retail bay the live shop layer fills (plan 2026-12-17)
-  W01_WINS.push(retailBay(c, Math.max(2.6, w - 1.1), [0.1, 3.4]));
+  W01_WINS.push(retailBay(c, Math.max(2.6, w - 1.1), [0.1, 4.05]));
   const n = w > 7.5 ? 5 : w > 5.8 ? 4 : 3;
   const pitch = (w - 0.8) / n;
   for (let k = 0; k < n; k++) {
@@ -47,10 +47,10 @@ PANDS.forEach(([s0, s1]) => {
 const W01: Front = {
   tag: 'w01-155', a: A, b: B, n: N,
   segs: [
-    {s: [0, 23.11], bands: [[3.85, C.roof], [14.0, C.brick], [99, C.roof]], wins: W01_WINS},
-    {s: [23.11, 27.5], bands: [[3.85, C.white], [14.0, C.lightBrick], [99, C.roof]], wins: W01_WINS},
-    {s: [27.5, 51.18], bands: [[3.85, C.roof], [14.0, C.brick], [99, C.roof]], wins: W01_WINS},
-    {s: [51.18, LEN], bands: [[3.85, C.white], [14.0, C.lightBrick], [99, C.roof]], wins: W01_WINS},
+    {s: [0, 23.11], bands: [[4.15, C.roof], [14.0, C.brick], [99, C.roof]], wins: W01_WINS},
+    {s: [23.11, 27.5], bands: [[4.15, C.white], [14.0, C.lightBrick], [99, C.roof]], wins: W01_WINS},
+    {s: [27.5, 51.18], bands: [[4.15, C.roof], [14.0, C.brick], [99, C.roof]], wins: W01_WINS},
+    {s: [51.18, LEN], bands: [[4.15, C.white], [14.0, C.lightBrick], [99, C.roof]], wins: W01_WINS},
   ],
   extra: (b, F) => {
     slab(b, F.f, LEN / 2, 14.05, LEN - 0.2, 0.26, 0.32, C.white, 0);

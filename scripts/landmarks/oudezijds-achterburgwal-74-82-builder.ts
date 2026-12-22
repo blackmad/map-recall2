@@ -209,7 +209,7 @@ export function buildOudezijdsAchterburgwal7482(_w: number, _d: number, b: Build
         wins: [
           // the two wide ground doors are Love Boutique's shop: open retail bays (live retail, 2D sweep 2026-12-18)
           retailBay(19.9, 1.45, [0.05, 2.6]),
-          retailBay(22.3, 1.55, [0.05, 2.45]),
+          retailBay(22.3, 1.55, [0.05, 3.05]),
           {s: 24.75, w: 0.75, y: [0.05, 2.4], o: DOOR([], C.dark, C.darkFrame)},
           ...cells([22.3], 1.45, [[3.15, 5.75], [6.4, 9.25], [10.15, 11.9], [12.85, 14.2]], SASH(2, 3, C.darkFrame)),
           ...cells([19.9, 24.6], 0.95, [[4.25, 5.8], [7.6, 9.25], [10.9, 11.9]], SASH(2, 2, C.darkFrame, C.curtain)),

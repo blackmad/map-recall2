@@ -6,8 +6,8 @@ import assert from 'node:assert/strict';
 import { retailFrontTris, type RetailFrontInput } from '../retailFront.js';
 import { luifelSignSlots } from '../buildingRecipe/luifel.js';
 import { bayFronts } from './mesh.js';
-import { signBoard, signSlotProblems, type SignContent } from './signBay.js';
-import type { RetailBay, SignSlot } from './types.js';
+import { clearStretch, signBoard, signSlotProblems, type SignContent } from './signBay.js';
+import { mapSignSlots, type RetailBay, type SignSlot } from './types.js';
 
 const wall = { x0: 0, y0: 0, x1: 10, y1: 0, ux: 1, uy: 0, nx: 0, ny: -1, len: 10 } as unknown as Parameters<typeof retailFrontTris>[1];
 const front = (o: Partial<RetailFrontInput> & Record<string, unknown>) => retailFrontTris({ template: 'boutique', at: [4.87, 52.36], seed: 's', word: 'VOLENDAM', letters: 3, faces: 5, ...o } as RetailFrontInput, wall, 0, 10, 0, 3.2);
@@ -44,6 +44,13 @@ test('loose letters on a beam: a chain\'s name goes before its logo card, on the
   const ts = front({ word: 'HEMA', logo, signBay: { main } } as never).filter(t => out(t) > 1.9);
   assert.ok(ts.length > 0 && ts.every(t => t.layer !== 9));
   assert.ok(front({ word: 'HEMA', logo, signBay: { main: board } } as never).some(t => out(t) > 1.9 && t.layer === 9), 'a board carries the logo');
+});
+
+test('letters on a beam keep off the piers that run through it: the widest clear stretch, the middle one among equals', () => {
+  const main: SignSlot = { ...board, mount: 'letters', clearM: [[0, 1.5], [2.4, 9], [10, 16.7]] };
+  assert.deepEqual(clearStretch(main, 0, 16.7), [2.4, 9]);
+  assert.deepEqual(clearStretch({ ...board, mount: 'letters' }, 0, 8), [0, 8]);
+  assert.deepEqual(mapSignSlots({ main }, y => y, s => s - 9.5).main!.clearM![2], [0.5, 16.7 - 9.5], 'a second unit\'s piece counts from its own start');
 });
 
 const origin = { lng: 4.87, lat: 52.365 }, kx = 111320 * Math.cos(origin.lat * Math.PI / 180);
