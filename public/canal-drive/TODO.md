@@ -621,6 +621,7 @@ All 191 open notes are triaged by screenshot (lane per note, what is visible, la
   Condomerie beside its photo (2026-12-22): the hanging yellow sign is missing and the window displays are plain blocks; The Stroopist next door is black, its front is pale yellow.
 - **Shop signs cut mid-name.** `signWord` (retailTemplates.ts) stops at 14 letters, so 177 signs (147 buildings, 30 more units) end on a joining
   word: BOEKHANDEL VAN, KINGDOM OF, WINEKITCHEN AT. The full names are in `shops/index.json`. Build on PR 611, which changes the same function.
+  Hotels show no name, and some still draw empty shop windows (d4c6f05d, Oudezijds Achterburgwal 120): 264 hotel rows, no plaque or flag sign in the kit.
   Nameless fronts: 312 of 856 stay blank on purpose (no photo, shut or unreadable); 2e84186e (Amstelstraat 31) and 2249e5e6 (Overtoom 439) are two.
 - **Custom models.** David's order is in `poi-work-queue.json` (`order`: 1 signature shopfronts, 2 Hirschgebouw, 3 neighbourhood
   landmarks, 4 institutional, 5 odd areas, 6 violin-case statue). Done 2026-12-17: Dijkman Muziek (new GLB), Condomerie

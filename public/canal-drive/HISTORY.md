@@ -10,7 +10,10 @@ one from a listing at their own address (`addressFills.ts`, the Kalverstraat lan
 - **Whose sign is it:** the first check drew each footprint's outer bearings over the photo. Seen at an angle these include the hidden rear corners,
   so the band reaches over the neighbour, and 22 of the 105 signs were next door's (New Balance, Burgerbar, 24K, ...). What works is casting a ray per
   photo column at every footprint around the camera and keeping the first wall it hits.
-- **d4c6f05d** (Oudezijds Achterburgwal 120) read HEART OF: `signWord` stops at 14 letters or a dropped city word. This one is fixed by hand; the rest are in TODO.
+- **Where a name does not reach the front:** 7 of the 83 are in the data and in Cmd-K only. Three are hotels, which draw the house's own ground
+  storey by rule (`hotelFront.ts`, 264 hotels); four are hand-built models with no live shop bay (Mensen Onder Elkaar, Miele, Cartier, Jansz).
+- **d4c6f05d** (Oudezijds Achterburgwal 120) read HEART OF: `signWord` stops at 14 letters or a dropped city word. This name is fixed by hand, the rest are in TODO. Its front
+  still draws two empty shop windows, because it is a hotel.
 - **Search has no button** on the ride screen, so phones cannot open it: offered to David with a picture, he chose to leave it out.
 
 ## Cmd-K finds every building and shop (2026-12-22)
