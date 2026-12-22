@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18",
+ "generated": "2026-12-22",
  "note": "Allow-list for scripts/landmarks/check-glb-openings.ts (lane R2-C, 2026-11-13). Per model: float = opening assemblies more than 10 cm clear of every other surface, poke = assemblies sunk behind the wall surface or hanging past its edge, outside = opening parts past their wall's silhouette or through a roof plane. Seeded from the first full sweep of the catalogue GLBs (463 models). It may only shrink: a count above its entry fails, a count below it is stale until `check-glb-openings.ts --write` lowers it (--write never raises; only --seed adds models, and only the first recording used it). A model with no entry must be at 0. Never add or raise an entry to pass: fix the builder.",
  "models": {
   "academie-theater-dans": {
@@ -76,7 +76,7 @@
   "beest-boulders": {
    "float": 14,
    "poke": 5,
-   "outside": 25
+   "outside": 4
   },
   "beest-het-lab": {
    "outside": 4
@@ -151,11 +151,11 @@
    "outside": 27
   },
   "de-bazel": {
-   "poke": 85
+   "poke": 55
   },
   "de-bijenkorf": {
-   "poke": 10,
-   "outside": 42
+   "poke": 7,
+   "outside": 41
   },
   "de-gooyer": {
    "float": 6
@@ -384,8 +384,8 @@
    "outside": 12
   },
   "ij-toren": {
-   "poke": 5,
-   "outside": 19
+   "poke": 4,
+   "outside": 18
   },
   "ing-house": {
    "outside": 14
@@ -523,7 +523,7 @@
   },
   "national-holocaust-museum": {
    "float": 20,
-   "poke": 4
+   "poke": 1
   },
   "national-monument-on-the-dam": {
    "poke": 1
@@ -544,7 +544,7 @@
    "outside": 1
   },
   "nieuwe-kerk": {
-   "poke": 6
+   "poke": 3
   },
   "nieuwendammerkerk": {
    "poke": 3
@@ -613,11 +613,6 @@
   },
   "palace-on-the-dam": {
    "poke": 12
-  },
-  "paradiso": {
-   "float": 2,
-   "poke": 7,
-   "outside": 1
   },
   "pathe-city": {
    "float": 5
@@ -726,15 +721,12 @@
    "outside": 1
   },
   "social-history": {
-   "float": 30,
-   "poke": 4,
-   "outside": 13
+   "float": 25,
+   "poke": 3,
+   "outside": 9
   },
   "stadhuis": {
    "outside": 2
-  },
-  "stadsschouwburg": {
-   "float": 2
   },
   "straat-museum": {
    "poke": 2,
@@ -772,14 +764,14 @@
    "poke": 2
   },
   "tropenmuseum": {
-   "outside": 21
+   "outside": 1
   },
   "uilenburger-synagoge": {
    "float": 1
   },
   "valley": {
    "poke": 23,
-   "outside": 63
+   "outside": 54
   },
   "van-gendt-hallen": {
    "outside": 1

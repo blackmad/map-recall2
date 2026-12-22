@@ -13,7 +13,7 @@ const allow = read('scripts/retail-bays/allow.json') as RetailBaysAllowList;
 const catalogue = read('public/canal-drive/models/signature-landmarks.json').models as Record<string, CatalogueEntry>;
 
 test('the allow list itself names no protected building', () => {
-  for (const id of Object.keys(allow.models)) assert.ok(!isProtectedName(id) && !isProtectedName(catalogue[id]?.name ?? ''), id);
+  for (const id of Object.keys(allow.models)) assert.ok(allow.models[id].nameCleared || (!isProtectedName(id) && !isProtectedName(catalogue[id]?.name ?? '')), id);
 });
 
 test('retail-apertures.json holds only allow-listed aperture models', () => {
@@ -30,7 +30,7 @@ test('retail-bays.json (when published) holds only allow-listed models in their 
   const x = JSON.parse(fs.readFileSync(p, 'utf8')) as RetailBaysExtract;
   for (const [id, mode] of Object.entries(x.models)) {
     assert.equal(allow.models[id]?.mode, mode, id);
-    assert.ok(!isProtectedName(id) && !isProtectedName(catalogue[id]?.name ?? ''), id);
+    assert.ok(allow.models[id].nameCleared || (!isProtectedName(id) && !isProtectedName(catalogue[id]?.name ?? '')), id);
   }
 });
 

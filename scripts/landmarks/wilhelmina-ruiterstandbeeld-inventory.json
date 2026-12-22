@@ -4,7 +4,7 @@
  "signature": ["w-rider", "w-horse", "w-funnel", "w-lettering"],
  "walls": [
   {
-   "tag": "s-175", "bearing": 175, "lengthM": 3.6, "centre": [4.8923071, 52.3691751],
+   "tag": "s-175", "bearing": 175, "lengthM": 2.35, "centre": [4.8923071, 52.3691751],
    "evidence": "photo", "panoId": "recording_2025-06-30_05-16-46_01193", "capturedAt": "2025-06-30", "checked": true,
    "note": "Horse's left side with the lettered funnel face (RCE 20362367, Loek Tangel, Commons CC BY-SA 4.0; panoramas 01193 and 01192).",
    "items": [
@@ -12,23 +12,23 @@
      "how": "builder: habit skirt as an open cone over the horse's left flank, torso cylinder, shoulders, head ball, hat brim and crown, two arms to the hands; no face or cuffs", "seenIn": "recording_2025-06-30_05-16-46_01193"},
     {"id": "w-horse", "kind": "sculpture", "where": "bronze horse in a walking dressage step: arched neck, head tucked, near foreleg raised and folded, plumed tail", "approxSizeM": [3.3, 3.1], "plan": "simplified",
      "how": "builder: ellipsoid barrel, croup and chest, tapered neck and head, four tapered legs (near fore raised, off hind a step back), tail limb, ears, saddle pad, bridle straps and reins; no musculature or mane texture", "seenIn": "Close-up RCE 20362368 (Commons, CC BY-SA 4.0)"},
-    {"id": "w-funnel", "kind": "other", "where": "tall bronze pedestal shaped as an inverted pyramid (3.6 m long at the top, 1.2 m at the foot) over a stone pier on the bridge parapet", "approxSizeM": [3.6, 3.4], "plan": "modelled",
-     "how": "builder: lofted four-sided frustum with a slab top, stone pier and moulded cap below", "seenIn": "recording_2025-06-30_05-16-46_01193"},
-    {"id": "w-lettering", "kind": "lettering", "where": "WILHELMINA and 1880-1962 incised on the upper left face of the funnel", "approxSizeM": [0.9, 0.2], "plan": "modelled",
-     "how": "builder: 5x7 block letters as gilt run boxes on the leaning face (pixel-font.ts); the real lettering is incised thin capitals", "seenIn": "RCE 20362367 (Commons)"}
+    {"id": "w-funnel", "kind": "other", "where": "tall bronze pedestal on the pavement beside the bridge parapet: a flared head (2.35 m long at the top, 0.9 m high) over a slightly tapering shaft (1.0 m at the foot, 1.5 m high)", "approxSizeM": [2.35, 2.4], "plan": "modelled",
+     "how": "builder: two four-sided frustums meeting at the kink, sizes measured from panoramas 01734, 01733 and 01193", "seenIn": "recording_2025-06-30_05-16-46_01193"},
+    {"id": "w-lettering", "kind": "lettering", "where": "WILHELMINA, with 1880 and 1962 on two lines below, incised on the canal face of the pedestal head", "approxSizeM": [1.4, 0.45], "plan": "modelled",
+     "how": "builder: thin stroke capitals (figure-kit letterBoxes) laid on the leaning face, 8 mm proud in a lighter worn bronze so they read; the real lettering is cut in and not coloured", "seenIn": "Statue of Queen Wilhelmina of the Netherlands, Amsterdam.jpg, Stephencdickson (Commons, CC BY-SA 4.0)"}
    ]
   },
   {
-   "tag": "n-355", "bearing": 355, "lengthM": 3.6, "centre": [4.8923071, 52.3691801],
+   "tag": "n-355", "bearing": 355, "lengthM": 2.35, "centre": [4.8923071, 52.3691801],
    "evidence": "photo", "panoId": "b_20250120_0926_Track05_Sphere_00003", "capturedAt": "2025-01-20", "checked": true,
    "note": "Horse's right side with the rider's back and the funnel's plain face (panorama Track05 00003).", "items": []
   },
   {
-   "tag": "e-85", "bearing": 85, "lengthM": 2.1, "centre": [4.8923121, 52.3691751],
-   "evidence": "inferred", "capturedAt": null, "checked": true, "note": "Tail end: plain funnel face; same bronze funnel and pier.", "items": []
+   "tag": "e-85", "bearing": 85, "lengthM": 1.0, "centre": [4.8923121, 52.3691751],
+   "evidence": "inferred", "capturedAt": null, "checked": true, "note": "Tail end: plain face of the same bronze pedestal.", "items": []
   },
   {
-   "tag": "w-265", "bearing": 265, "lengthM": 2.1, "centre": [4.8923021, 52.3691751],
+   "tag": "w-265", "bearing": 265, "lengthM": 1.0, "centre": [4.8923021, 52.3691751],
    "evidence": "photo", "panoId": "recording_2025-06-30_05-16-46_01192", "capturedAt": "2025-06-30", "checked": true,
    "note": "Head end: the horse's chest and the raised near foreleg with the rider seen from the front-left.", "items": []
   }

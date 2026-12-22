@@ -6,6 +6,7 @@
 // Picks the nearest street-level (not boat) panorama between --min and --max metres, crops a perspective view aimed
 // at the object (scripts/street-appearance/perspective.ts), caches the equirectangular under
 // artifacts/street-furniture/panos/. Prints JSON: pano id, url, timestamp, distance, bearing, out path.
+import { fetchPanorama } from '../panoramas/archive/store.ts';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { perspectiveCrop } from '../street-appearance/perspective.ts';
@@ -43,7 +44,7 @@ export async function pickPanos(lng: number, lat: number, minM = 3, maxM = 14): 
 export async function panoBytes(pick: PanoPick): Promise<Buffer> {
   mkdirSync(CACHE, { recursive: true });
   const file = `${CACHE}/${pick.panoId}.jpg`;
-  if (!existsSync(file)) { const r = await fetch(pick.url); if (!r.ok) throw new Error(`${r.status} ${pick.url}`); writeFileSync(file, Buffer.from(await r.arrayBuffer())); }
+  if (!existsSync(file)) { const r = await fetchPanorama(pick.url); if (!r.ok) throw new Error(`${r.status} ${pick.url}`); writeFileSync(file, Buffer.from(await r.arrayBuffer())); }
   return readFileSync(file);
 }
 

@@ -35,7 +35,7 @@ import {
  */
 export const ROUTING_GRAPH_REVISION = 2;
 
-export type AdmissionClass = 'rideable' | 'service' | 'park';
+export type AdmissionClass = 'rideable' | 'service' | 'park' | 'alley';
 
 /**
  * Maximum length (m) of a park-entrance connector that crosses a `leisure=park` boundary
@@ -133,11 +133,11 @@ export interface AdmissionResult {
 export function admitRideableWays(
   routing: readonly RoutingFeatureOut[],
   osm: readonly OsmWay[],
-  options: { cityId?: string; inside?: (point: LatLon) => boolean; inPark?: (point: LatLon) => boolean } = {},
+  options: { cityId?: string; inside?: (point: LatLon) => boolean; inPark?: (point: LatLon) => boolean; /** Named public alleys (alleys.ts `isAlleyCandidate`), as class `alley`. */ alley?: (way: OsmWay) => boolean } = {},
 ): AdmissionResult {
   const cityId = options.cityId ?? 'amsterdam';
   // The park class is counted only when asked for, so the D2 report keeps its shape.
-  const zero = (): Record<AdmissionClass, number> => (options.inPark ? { rideable: 0, service: 0, park: 0 } : { rideable: 0, service: 0 }) as Record<AdmissionClass, number>;
+  const zero = (): Record<AdmissionClass, number> => ({ rideable: 0, service: 0, ...(options.inPark ? { park: 0 } : {}), ...(options.alley ? { alley: 0 } : {}) }) as Record<AdmissionClass, number>;
   const candidates = zero(), alreadyCarried = zero(), unconnected = zero();
 
   const shared = new Map<string, number>();
@@ -147,7 +147,7 @@ export function admitRideableWays(
   const carried = routingIndex(routing);
   const pending: Array<OsmWay & { klass: AdmissionClass }> = [];
   for (const way of osm) {
-    const klass = admissionClass(way.tags, way.line, options.inPark);
+    const klass = options.alley?.(way) ? 'alley' : admissionClass(way.tags, way.line, options.inPark);
     if (!klass || way.line.length < 2) continue;
     if (options.inside && !way.line.some(options.inside)) continue;
     candidates[klass]++;

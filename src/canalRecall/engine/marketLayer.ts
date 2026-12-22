@@ -18,7 +18,7 @@
 //
 // Lane market-stalls-20261120 added the Dappermarkt, the Westerstraat and Noordermarkt Monday markets and the
 // Lindenmarkt to the same lines file; nothing here changed but the schedule.
-import { GroundWait, onKnownGround } from '../rendererShared/knownGround';
+import { LeftOutWait, onKnownGround } from '../rendererShared/knownGround';
 import { InstanceCull } from '../rendererShared/instanceCull';
 import { parseMarketDay, placeAll, type MarketInstance, type MarketLinesFile, type MarketSchedule } from '../markets/placer';
 import { hallenInstances } from '../markets/hallenEntrance';
@@ -117,7 +117,7 @@ export class MarketLayer {
   setGroundBase(fn: ((p: [number, number]) => number | null | undefined) | null): void { this.groundBase = fn; this.rebase = true; this.update(); }
   /** New relief or decks: re-base on the next update, at most once every REBASE_MS (ground revisions come in bursts). */
   refreshGroundBases(): void { this.rebase = true; }
-  private rebase = false; private builtAt = -Infinity; private readonly waiting = new GroundWait(); private askedAt = -Infinity;
+  private rebase = false; private builtAt = -Infinity; private readonly waiting = new LeftOutWait(); private askedAt = -Infinity;
   setSuspended(v: boolean): void { this.suspended = !!v; if (!v) this.update(); }
   remove(): void { this.unregister?.(); this.unregister = null; this.clear(); for (const g of this.geometries.values()) g.dispose(); this.geometries.clear(); this.material?.dispose(); this.material = null; this.signs?.map?.dispose(); this.signs?.dispose(); this.signs = null; }
   /** Per frame or on move: (re)build when the set of markets near the rider changes. */

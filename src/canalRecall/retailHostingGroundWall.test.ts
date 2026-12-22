@@ -1,7 +1,7 @@
 // Lane shops-ride-review-20261211: which wall a shopfront goes on (retailHosting.ts retailFrontCandidates).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { GROUND_SHUT, NEAREST_STREET_M, retailFrontCandidates, retailPointDistM, shopGroundWallEnabled, shutsGround } from './retailHosting.js';
+import { frontWallLen, GROUND_SHUT, NEAREST_STREET_M, retailFrontCandidates, retailPointDistM, shopGroundWallEnabled, shutsGround } from './retailHosting.js';
 
 type W = { id: string; d: number; shut?: boolean };
 const pick = (lists: { street: W[]; exposed: W[]; edges: W[] }, nearest: boolean, on: boolean) =>
@@ -74,4 +74,16 @@ test('a chamfered corner (1.4 m cut) still wraps', () => {
   const ring = ringEdges([[0, 0], [4.3, 0], [5.3, 1], [5.3, 9], [0, 9], [0, 0]]);
   const [front, , side] = ring;
   assert.equal(cornerWall(steppedRun(front, ring), [front, side], ring), side);
+});
+
+// Ride note 1e6caf10 (2026-12-22): Spuistraat 37 (pand 0363100012170997). Its street wall is traced as 1.3 + 1.0 + 2.2 m,
+// so the front went 19 m through the block to the 4.8 m wall on Nieuwezijds Voorburgwal.
+test('a street wall traced in short pieces counts by its whole run', () => {
+  const at = [0, 1.3, 2.3, 4.5], wall = [0, 1, 2].map(i => ({ x0: at[i], y0: 0, x1: at[i + 1], y1: 0, len: at[i + 1] - at[i], nx: 0, ny: -1 }));
+  const side = { x0: 4.5, y0: 0, x1: 4.5, y1: 21, len: 21, nx: 1, ny: 0 }, rear = { x0: 4.5, y0: 21, x1: 0, y1: 21, len: 4.5, nx: 0, ny: 1 }, ring = [...wall, side, rear];
+  for (const e of wall) assert.ok(Math.abs(frontWallLen(e, ring, 2.5, true) - 4.5) < 1e-9);
+  assert.equal(frontWallLen(wall[1], ring, 2.5, false), wall[1].len, 'off: the piece alone');
+  assert.equal(frontWallLen(rear, ring, 2.5, true), 4.5, 'a wall long enough is not measured again');
+  const cut = { x0: 0, y0: 0, x1: 0.4, y1: 0, len: 0.4, nx: 0, ny: -1 };
+  assert.equal(frontWallLen(cut, [cut, { ...wall[1], x0: 0.4, x1: 5, len: 4.6 }], 2.5, true), 0.4, 'a sliver never carries the front');
 });
