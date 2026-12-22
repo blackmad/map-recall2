@@ -14,6 +14,9 @@ export const MEET_M = 0.35, SAME_FACING = 0.97;
 /** Heights this close are one line. */
 export const LINE_M = 0.03;
 
+/** `<pand>:<n>` is a piece of a building stored in pieces: a wall that starts over a passage is no party wall. */
+const ownerOf = (pand: string) => pand.replace(/:.*$/, '');
+
 /** Bands a house in no terrace may not have to itself (LONE_BAND_IDS, facadeExtras.ts). */
 const LONE = ['floor-slab-edges', 'ribbon-bands'];
 
@@ -28,7 +31,7 @@ export function bandSteps(walls: readonly BandWall[]): { pairs: number; steps: B
   const seen = new Set<string>();
   for (const e of ends) for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (const o of cells.get(`${Math.floor(e.x / size) + i},${Math.floor(e.y / size) + j}`) ?? []) {
     const a = e.w, b = o.w;
-    if (a.pand >= b.pand || (a.run !== b.run && a.run && b.run) || Math.hypot(e.x - o.x, e.y - o.y) > MEET_M || a.nx * b.nx + a.ny * b.ny < SAME_FACING) continue;
+    if (a.pand >= b.pand || ownerOf(a.pand) === ownerOf(b.pand) || (a.run !== b.run && a.run && b.run) || Math.hypot(e.x - o.x, e.y - o.y) > MEET_M || a.nx * b.nx + a.ny * b.ny < SAME_FACING) continue;
     const key = `${a.pand}|${b.pand}`;
     if (seen.has(key)) continue;
     seen.add(key);
