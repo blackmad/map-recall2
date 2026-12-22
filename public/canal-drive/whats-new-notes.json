@@ -111,6 +111,36 @@
     },
     {
       "date": "2026-12-22",
+      "title": "The Albert Heijn on Karel du Jardinstraat has shelves behind its glass",
+      "text": "The supermarket's window showed an empty grey room with two stickers. Its shelves were being built behind a different wall of the store, because the part of the game that furnishes shop interiors did not know about the buildings across the courtyard, which decide which wall faces the street. It now sees the same neighbours as the walls, so the room is built behind the glass you look through.",
+      "where": [
+        4.89294,
+        52.35111
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-ah-karel-du-jardin-before.jpg",
+          "alt": "Albert Heijn shopfront with an empty grey room and two blue stickers behind the glass",
+          "caption": "Karel du Jardinstraat — Before",
+          "guard": {
+            "after": "whats-new/2026-12-22-ah-karel-du-jardin-after.jpg",
+            "target": [
+              0.4,
+              0.33,
+              0.27,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-ah-karel-du-jardin-after.jpg",
+          "alt": "The same shopfront with lit shelves of groceries and a fruit counter behind the glass",
+          "caption": "Karel du Jardinstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Low-lying streets no longer vanish under a white sheet",
       "text": "In neighbourhoods more than three metres below sea level, such as parts of Geuzenveld and Zuidoost, a pale sheet could cover everything below the horizon, the street included. It was the flat city map, lying higher than the streets themselves. It now stays underneath.",
       "where": [
