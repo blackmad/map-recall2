@@ -3,6 +3,69 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Sixty houses back in their rows",
+      "text": "Some houses were stored with the outline of their whole corner, so a neighbour could swallow them and leave a false alley. Sixty of them now stand on their own plots, such as Prinsengracht 330.",
+      "where": [
+        4.882276,
+        52.369063
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-no-alley-before.jpg",
+          "alt": "An alley between a red brick house and a white one on the Prinsengracht",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-no-alley-after.jpg",
+          "alt": "The same spot with a brown brick house filling the gap",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Hotels look like hotels",
+      "text": "245 hotels were drawn with a dark, empty shop window on the ground floor. They now have an ordinary door and windows.",
+      "where": [
+        4.881974,
+        52.385074
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-hotel-front-before.jpg",
+          "alt": "A small bridge keeper's house with a large dark shop window",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-hotel-front-after.jpg",
+          "alt": "The same house with a door and a window in its brick wall",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Tidier bike shops",
+      "text": "Bikes outside a bike shop no longer stand in one tangled pile. There are at most four, with room between them.",
+      "where": [
+        4.881219,
+        52.380253
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-bike-shop-before.jpg",
+          "alt": "A dozen overlapping bikes in front of a bike shop",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-bike-shop-after.jpg",
+          "alt": "Four bikes standing apart in front of the same shop",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Shop fronts at the right height",
       "text": "Near the start of a ride, some houses stood up to 0.9 m too high or too low, so a shop front could run into the window above it. They now stand at street level.",
       "where": [

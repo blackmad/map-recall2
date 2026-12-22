@@ -68,4 +68,8 @@ export const NOTE_FIXES: readonly NoteFix[] = [
   { note: 'ab430234', place: 'Postjesweg 103 (Simit Paleis)', pand: P('012130557'), why: 'David: simit, Turkish bakery; FSQ "Simit Paleis", refreshed 2026-10-26', refine: 'turkishBakery' },
   { note: '78ec4674', place: 'Runstraat 26 (Nortvi)', pand: P('012173548'), why: 'David: luggage; FSQ "Nortvi", Luggage Store, refreshed 2026-11-11', refine: 'bags' },
   { note: '6bc0a2d5', place: 'Runstraat 24 (Freitag)', pand: P('012174854'), why: 'David: bags; FSQ "Freitag", refreshed 2026-11-11', refine: 'bags' },
+  { note: '79b34597', place: 'Jan van Galenstraat / Mercatorstraat 87 (Helal Lokma)', pand: P('012104782'), why: 'the 2025 street photo letters HELAL LOKMA in red across this front, and FSQ has "Helal Lokma" at that point; the pand had no row and drew a house',
+    row: { template: 'takeaway', word: 'HELAL LOKMA', at: [4.849761, 52.372785] } },
+  { note: 'd9f1a280', place: 'Revaleiland 1 (Bar Hout)', pand: P('012246062'), why: 'FSQ "Bar Hout", refreshed 2026-11-01, at the south corner, where the street photo has its sign and terrace; the OSM point put the front round the back',
+    row: { template: 'coffeeBar', word: 'BAR HOUT', at: [4.87859, 52.39248] } },
 ];

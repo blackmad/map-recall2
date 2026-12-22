@@ -187,6 +187,17 @@ test('hotels draw their own house front (batch 2, note fb253929, SWEETS)', async
   assert.equal(sweets.length, 5);
 });
 
+test('a hotel with no shop beside it is marked quiet, not a painted shop (fb253929 SWEETS, d4c6f05d)', () => {
+  setShopTemplates(templates); setShopfronts({ version: 1, source: 'test', kinds: ['groundShop'], buildings: {} } as never);
+  const at = (pand: string) => (decorateShopfront({ type: 'Feature', geometry: null, properties: { id: `NL.IMBAG.Pand.${pand}` } } as never) as { properties: Record<string, unknown> }).properties;
+  try {
+    for (const pand of ['0363100012196113', '0363100012171242']) { assert.equal(at(pand).shopQuiet, true, pand); assert.equal(at(pand).shopKind, undefined, pand); }
+    assert.equal(at('0363100012173841').shopKind, 'groundShop', 'Wiechmann shares its floor with the Amstelstroom');
+    g.__canalRecallHotelPlain = false;
+    assert.equal(at('0363100012196113').shopKind, 'groundShop', '?hotelPlain=0');
+  } finally { delete g.__canalRecallHotelPlain; setShopfronts(null); setShopTemplates(null); }
+});
+
 test('corner meet (batch 2, notes 82f80a53 STACH, df2059f4 Tea Stories): flag and which end is the corner', async () => {
   const { cornerMeetEnabled, cornerEnd, CHAMFER_FRONT_MIN_M } = await import('./cornerMeet.js');
   assert.equal(cornerMeetEnabled(null, null), true);

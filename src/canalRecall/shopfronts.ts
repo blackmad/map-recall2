@@ -9,6 +9,7 @@
 // builder, which runs in a worker, needs nothing but the feature.
 
 import type { ShopKind } from './bayTextures.js';
+import { hotelPlainSkips } from './hotelFront.js';
 
 /**
  * `colours`: a named business's own sign and awning colour, per building. `signatures`: the
@@ -317,6 +318,10 @@ function decorateShopfrontOnly<T extends GeoFeature>(feature: T): T {
   const colour = extract.colours?.[id], at = extract.signatures?.[id];
   // Lane fb-shop-extent-20261213 (note ecaaec22, AH 0363100012237139): a pand that already has a stamped `shopTemplate`
   // is a confirmed ground-floor shop even when `shopfronts.json` lacks it; never mark it `shopQuiet: true`.
-  const resolvedKind = kind ?? (p.shopTemplate !== undefined ? 'groundShop' : undefined);
+  // A hotel's row draws no shopfront (hotelFront.ts), so it is no shop either: marked as one, its street wall drew painted
+  // shop windows with nothing behind them (notes fb253929 SWEETS and d4c6f05d; 245 hotels). A hotel with a café or shop of its own keeps its shop floor.
+  const row = Array.isArray(p.shopTemplate) ? String(p.shopTemplate[0]) : undefined;
+  const hotelOnly = row !== undefined && hotelPlainSkips(row) && !(Array.isArray(p.shopUnits) && p.shopUnits.some(u => u[0] !== 'hotel'));
+  const resolvedKind = kind ?? (row !== undefined && !hotelOnly ? 'groundShop' : undefined);
   return { ...feature, properties: { ...p, ...(resolvedKind ? { shopKind: resolvedKind } : { shopQuiet: true }), ...(colour ? { shopColour: colour } : {}), ...(at ? { shopSignature: at } : {}) } };
 }

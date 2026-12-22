@@ -66,8 +66,14 @@ try {
       if (process.env.CRAWL_RAW) fs.writeFileSync(path.join(out, `${p.name}-${more > 1 ? 'ref' : 'ride'}-${k}.raw`), grey);
       return grey;
     };
+    // CRAWL_TIME=1: only the time a frame takes, three rounds; for a quiet machine, flags in alternating order.
+    if (process.env.CRAWL_TIME) {
+      const ms: string[] = [];
+      for (let r = 0; r < 3; r++) ms.push((await frameMs(page)).toFixed(2));
+      console.log(`${p.name}  ${ms.join('  ')} ms a frame`);
+      continue;
+    }
     for (let k = 0; k < FRAMES; k++) frames.push(await take(k, 1));
-    if (process.env.CRAWL_TIME) console.log(`${p.name}  ${(await frameMs(page)).toFixed(2)} ms a frame`);
     // What stands beyond FAR_M: the pixels a near plane there leaves alone.
     await page.evaluate((m: number) => { const w = window as any; w.__dolly = 0; w.__cut = m; w.canalRecallGame.vectorMap.host.triggerRepaint(); }, FAR_M);
     await page.waitForTimeout(500);

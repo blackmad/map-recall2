@@ -1,5 +1,22 @@
 # Canal Recall — what is built
 
+## Ride notes, third round: lost houses, hotels, bike shops (2026-12-22)
+
+- **"Is there really an alley here?" (5f6f820c, Prinsengracht 330):** no. The city builder takes a matched OSM outline when it has a courtyard, and an
+  OSM relation can be a whole ensemble: 328, 330 and 332 each carried the outline of all three. The game draws one of such twins, and the model of 332
+  hid that one, so 330 stood nowhere. The builder now refuses an outline that gains ground over the register's (`mergedOutline.ts`), and
+  `scripts/fix-merged-outlines.ts --write` gave 60 houses their own outline in the published tiles. It lists 176 more with too much ground and leaves
+  them: the extra is no other registered house in the tiles, so cutting it would leave a hole.
+  `scripts/check-model-gaps.ts` lists registered houses that a model hides and nobody draws: 13 before, 7 now (three beside the Westerkerk, one each
+  at Felix Meritis, De Walvis, De Ceuvel and the Mirandabad), not yet compared with the street.
+- **Hotels as dark, empty shop windows (fb253929 SWEETS, d4c6f05d):** the fix for ecaaec22 painted every pand with a shop row as a ground-floor shop, and
+  undid `hotelFront.ts` for the 245 hotels whose only row is the hotel. They are quiet house fronts again; a hotel that shares its floor keeps its shop.
+- **Bike piles (596f6b58):** bikes parked side-on were 0.65 m apart, less than half a bike. Now 1.3 m apart and at most four.
+- **Shops:** Helal Lokma (79b34597, Jan van Galenstraat) from the 2025 street photo; Bar Hout (d9f1a280) at the south corner, where its terrace is.
+- **Flicker trial timed (`?thinFade=smooth`):** on a quiet M4 Pro 3 to 4.5 ms a frame more than today (7.0 to 9.8 ms and 7.7 to 12.2 ms), and one of its
+  two runs far slower (41 ms) for a reason not found. It stays off. `CRAWL_TIME=1` on `scripts/frame/crawl.ts` does the timing.
+- **Tools:** `scripts/frame/point.ts` names the building and surfaces at the spot a note was tapped.
+
 ## Ride notes, second round: flicker, shops never published, terrace strips (2026-12-22)
 
 The older open notes: 13 on flicker, and six shop corrections made on 17 December that never went live.

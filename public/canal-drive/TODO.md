@@ -617,14 +617,16 @@ All 191 open notes are triaged by screenshot (lane per note, what is visible, la
   tile (famGoods, brownBar, famServices, coffeeBar, beautySalon, supermarket); interior fade is time-based, not by
   distance; per-pand frame tone from panorama reads (ddb99b55 & co. use the measured mix only). Model-drawn fronts
   (029bcfd1, 0f9921f7, dbe03a9d, 3c966152, 26ad24b2, 340ca81f, 56d184b2, 886ea946, 7c6d4726) need their owners. Not
-  started: 596f6b58 bikes, ebb742c7 Foam door. No in-game frames were taken for
+  started: ebb742c7 Foam door. No in-game frames were taken for
   this lane (memory pressure): ride the reported poses before closing those notes.
+- **Houses with a neighbour's ground:** 176 outlines cover far more than the register gives the house (`scripts/fix-merged-outlines.ts`, no `--write`,
+  lists them; 42 near the centre). Most look split since 3DBAG was made: add the new panden first, then cut. Prinsengracht 330 is
+  drawn in plain brick; the real front is white-painted with a hotel's dining-room window. Bar Hout's house is dark brick, ours is white. The SWEETS
+  hut at fb253929 is about 4 m high with a hipped roof, ours is a tall box.
 - **Building faces.** Flicker, measured 2026-12-22 (`scripts/frame/flicker.ts`): 7f9ec75c, aabfa8b4, 244c11dc,
   9749f3b9, 06bc9b79, f65f4e97, 5be13f74 and 4d29f506 show under 100 fighting pixels standing still. On the move the strongest part is the
-  thin fade's own dots: a trial, `?thinFade=smooth`, waits for David's yes. From the air (`CRAWL_AIR=1`) it is even (jumps -6 %,
-  strong flicker +3 %); on a phone the shop bars that vanish today are back. Before it becomes the default: its cost per frame on a quiet Mac (a first timing
-  read far slower, 21 to 45 ms against 11 to 17, while the Mac was swapping; blending on every wall may be the real cost, then keep the
-  below-a-pixel limit and drop the sample mask). 4f960194 is
+  thin fade's own dots. The trial `?thinFade=smooth` fixes the look and costs 3 to 4.5 ms a frame (M4 Pro, 2026-12-22), so it stays off. Next: keep its
+  below-a-pixel limit, drop the sample mask (blending on every wall is the likely cost), and time that. 4f960194 is
   real: two pilasters of `rijksmuseum.glb` left of the passage share a plane (2,074 pixels; `facade()` meets `passageFront`). Party walls and
   cornices at roof level still overlap in places (15 m2 at 4.894216,52.365198). Party-wall audit: 5,800 gaps over 5 cm left city-wide (4,025 in
   the data, 1,775 drawn, mostly 2 m porch openings). Blank-wall census over 40366714, a31904f5, 652f792d, e98014f0,
