@@ -514,7 +514,7 @@ const RUSTIC = { course: 0.34, joint: 0.06, block: 0.95, stone: '#a3a199', joint
 const ROW_BANDS = { spek: 0.1, spekLines: [0.04, 0.5, 0.96], spekOut: 0.03, course: 0.2, courseOut: 0.08, margin: 0.06, floor: 0.1, floorOut: 0.05, floorHex: '#a9a193' } as const;
 /** The stoop: steps and cheek walls up to the bel-etage door over a souterrain (Weteringschans 169016, 171218). */
 /** How far a warehouse shutter stands off the wall (radians), and the strip over its curved head. */
-const SHUTTER_AJAR = 0.24, SHUTTER_ZINC = '#8f979b';
+const SHUTTER_AJAR = 0.24, SHUTTER_ZINC = '#5d6163';
 const STOOP = { rise: 0.19, tread: 0.3, landing: 0.85, reach: 1.75, cheek: 0.22, side: 0.12, rail: 0.75, hex: '#a3a199', door: '#3b2f27', shutters: 0.4, maxRise: 3, lowRise: 0.95 } as const;
 /** The bel-etage street door over a stated stoop: the bel-etage window at the stated end, from the floor up. */
 /** The souterrain windows a stoop flight over [x0, x1] stands in front of, with their shutters' margin: [x0, x1, z0, z1]. */
@@ -1823,7 +1823,6 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
         const [u0, a0] = head[i], [u1, a1] = head[i + 1], run = (u1 - u0) * wLeaf, up = a1 - a0;
         const nn = nAt(-dir * up, 0);
         s.quad(at(u0, a0, -0.01), at(u1, a1, -0.01), at(u1, a1, thick + 0.026), at(u0, a0, thick + 0.026), [nn[0], nn[1], run], SHUTTER_ZINC);
-        s.quad(at(u0, a0, thick + 0.026), at(u1, a1, thick + 0.026), at(u1, a1 - 0.035, thick + 0.026), at(Math.min(1, u0 + 0.03), a0 - 0.035, thick + 0.026), front, SHUTTER_ZINC);
       }
       // strap hinges, their pins, and the white stone each turns on
       for (const fz of [0.16, 0.84]) {

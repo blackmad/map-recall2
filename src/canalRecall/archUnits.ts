@@ -9,7 +9,7 @@
 // The photographs of eight bays along the whole row (recording_2025-07-03_04-36-25_01788, _01808, _01823, _01834 and
 // recording_2025-06-16_03-46-32_02343, David's picture review 2026-12-22) agree on one design, so the measures below are
 // the same for all of them: a low, wide arch springing from the pavement (6 m wide, its crown 2.2 m up) in grey-brown
-// brick under a ring of redder voussoirs, a corbel table, the concrete edge beam over it, a gilded figure between every
+// brick with pale joints, four rings of the same brick on edge round it, a corbel table, the concrete edge beam over it, a gilded figure between every
 // two arches, and no name board: the shops letter their glass. The drawn viaduct's higher vault and its piers stand
 // behind this face.
 import { glyphLayout } from './retailLogos.js';
@@ -19,7 +19,7 @@ import rows from './archUnits.json' with { type: 'json' };
 type V2 = [number, number];
 type V3 = [number, number, number];
 /** A unit's bay: `a`–`b` the opening's width on the viaduct's face (local metres, left to right from the street); the brick runs on `left`/`right` metres to the next bay (null: a row's end beside a passage). `proudM`: how far BAG's front stood out. */
-export interface ArchUnitRow { a: V2; b: V2; left: number | null; right: number | null; proudM: number; /** The shop's name, lettered on the glass over the doors (setInArch, from its POI). */ name?: string; /** The logo layer its letters come from (retailLogos.ts): none, no letters. */ letters?: number; /** `?archRooms=0` off (archRoom.ts): the shop's room stands behind the glass, so the glass draws as an opening. */ room?: { template: string; word?: string; chain?: string } }
+export interface ArchUnitRow { a: V2; b: V2; left: number | null; right: number | null; proudM: number; /** The shop's name, lettered on the glass over the doors (setInArch, from its POI). */ name?: string; /** The logo layer its letters come from (retailLogos.ts): none, no letters. */ letters?: number; /** The bond's texture layer (bayLook.ts, the plain 1890s brick) for the wall and the arch rings; none: flat colour. */ brick?: number; /** `?archRooms=0` off (archRoom.ts): the shop's room stands behind the glass, so the glass draws as an opening. */ room?: { template: string; word?: string; chain?: string } }
 export interface ArchTri { p: V3[]; hex: string; n: V3; layer?: number; uv?: V2[]; accentHex?: string }
 
 /** A unit front this wide (metres) is one bay of the row. */
@@ -39,11 +39,15 @@ export const ARCH_UNIT = {
   /** The name on the side pane: its letter quads' height at most and at least, the clear glass round them. */
   nameM: 0.26, nameMinM: 0.07, namePadM: 0.08,
   ringM: 0.55, corbelM: 0.8, segments: 14,
+  /** What one repeat of the bond's texture covers, its course and its brick (facadeCells.ts, the 1890s cell). */
+  bondM: [4.4, 3], courseM: 0.075, brickM: 0.21,
+  /** The arch is four rings of bricks on edge: the bond's courses run along the curve, drawn a ring thick, its bricks this narrow. */
+  rings: 4, edgeBrickM: 0.07,
 } as const;
 /** From the panoramas above. */
 export const ARCH_UNIT_HEX = {
-  brick: '#6f645e', ring: '#80675d', ringDark: '#755c53', corbel: '#5d544f', niche: '#4b413c', sill: '#5a463c', beam: '#a29c91', beamJoint: '#777168', coping: '#ada696',
-  plinth: '#34302e', glass: '#36434c', frame: '#e6e8e4', door: '#59626a', name: '#f6f4ea', gold: '#d9a02c', goldDark: '#a97518',
+  brick: '#6b6561', ring: '#655d58', ringDark: '#544d49', corbel: '#5d5550', niche: '#4b413c', sill: '#544c48', beam: '#97968f', beamJoint: '#6f6e69', coping: '#ada696',
+  plinth: '#34302e', glass: '#36434c', frame: '#e6e8e4', door: '#59626a', name: '#f6f4ea', gold: '#c8922b', goldLight: '#e2b04a', goldDark: '#8f6418',
 } as const;
 
 const ROWS = rows as unknown as Record<string, ArchUnitRow>;
@@ -93,6 +97,16 @@ export function archUnitTris(r: ArchUnitRow): ArchTri[] {
       out.push({ p: x[0] * nn[0] + x[1] * nn[1] + x[2] * nn[2] < 0 ? [a, d, b] : [a, b, d], hex, n: nn });
     }
   };
+  /** Lays the bond over the triangles since `from`; `at` gives a point's metres along and across the courses. */
+  const bond = (from: number, at: (x: number, z: number, o: number) => V2) => {
+    if (r.brick === undefined) return;
+    for (const t of out.slice(from)) {
+      t.layer = r.brick;
+      t.uv = t.p.map(q => { const dx = q[0] - r.a[0], dy = q[1] - r.a[1], [e, f] = at(dx * u[0] + dy * u[1] - c, q[2], dx * n[0] + dy * n[1]); return [e / A.bondM[0], f / A.bondM[1]]; });
+    }
+  };
+  // The courses run on from bay to bay.
+  const run = (r.a[0] * u[0] + r.a[1] * u[1] + c) % A.bondM[0], level = (x: number, z: number): V2 => [run + x, z];
   const OUT = N(0, 1, 0), DOWN: V3 = [0, 0, -1];
   const face = (x0: number, x1: number, z0: number, z1: number, o: number, hex: string) => poly([P(x0, o, z0), P(x1, o, z0), P(x1, o, z1), P(x0, o, z1)], OUT, hex);
   // The arch grown by `grow`, left to right.
@@ -106,13 +120,19 @@ export function archUnitTris(r: ArchUnitRow): ArchTri[] {
     poly([P(x, -A.backM, -A.footM), P(x, B, -A.footM), P(x, B, T), P(x, -A.backM, T)], N(Math.sign(x), 0, 0), H.brick);
     poly([P(x, -A.backM, T), P(x, W, T), P(x, W, A.topM), P(x, -A.backM, A.topM)], N(Math.sign(x), 0, 0), H.beam);
   }
-  // The voussoirs, 1 cm out, in two reds, kept to the bay and over the pavement.
-  const R = curve(A.ringM).map(([x, z]) => [Math.max(x0, Math.min(x1, x)), Math.max(0, z)] as V2);
-  for (let i = 0; i < A.segments; i++) poly([P(K[i][0], B + 0.01, K[i][1]), P(K[i + 1][0], B + 0.01, K[i + 1][1]), P(R[i + 1][0], B + 0.01, R[i + 1][1]), P(R[i][0], B + 0.01, R[i][1])], OUT, i % 2 ? H.ringDark : H.ring);
+  bond(0, (x, z, o) => [run + x + B - o, z]);
+  // The arch rings, 1 cm out, kept to the bay and over the pavement: the courses stand along the curve.
+  const over = (grow: number) => curve(grow).map(([x, z]) => [Math.max(x0, Math.min(x1, x)), Math.max(0, z)] as V2);
+  const strip = (p: V2[], q: V2[], o: number, hex: string) => { for (let i = 0; i < A.segments; i++) poly([P(p[i][0], o, p[i][1]), P(p[i + 1][0], o, p[i + 1][1]), P(q[i + 1][0], o, q[i + 1][1]), P(q[i][0], o, q[i][1])], OUT, hex); };
+  const ringFrom = out.length, squeeze = A.brickM / A.edgeBrickM * (radius + A.ringM / 2), stretch = A.rings * A.courseM / A.ringM;
+  strip(K, over(A.ringM), B + 0.01, H.ring);
+  bond(ringFrom, (x, z) => [Math.atan2(x, z - centre) * squeeze, (Math.hypot(x, z - centre) - radius) * stretch]);
+  const tableFrom = out.length;
   // The corbel table: a band with stepped pendants, the sill over it, then the concrete beam and its joint.
   const table = T - 0.22, bays = Math.max(1, Math.round((x1 - x0) / A.corbelM)), step = (x1 - x0) / bays;
   face(x0, x1, table, T - 0.1, B + 0.05, H.corbel); face(x0, x1, T - 0.1, T, B + 0.07, H.sill);
-  for (let i = 0; i < bays; i++) { const x = x0 + (i + 0.5) * step; poly([P(x - 0.27, B + 0.05, table), P(x - 0.08, B + 0.05, table - 0.24), P(x + 0.08, B + 0.05, table - 0.24), P(x + 0.27, B + 0.05, table)], OUT, H.corbel); }
+  for (let i = 0; i < bays; i++) { const x = x0 + (i + 0.5) * step; poly([P(x - 0.27, B + 0.05, table), P(x, B + 0.05, table - 0.24), P(x + 0.27, B + 0.05, table)], OUT, H.corbel); }
+  bond(tableFrom, level);
   poly([P(x0, B, T), P(x1, B, T), P(x1, W, T), P(x0, W, T)], DOWN, H.beamJoint);
   face(x0, x1, T, A.topM, W, H.beam); face(x1 - A.lapM - 0.03, x1 - A.lapM + 0.03, T, A.topM, W + 0.012, H.beamJoint);
   poly([P(x0, 0, A.topM), P(x1, 0, A.topM), P(x1, W, A.topM), P(x0, W, A.topM)], [0, 0, 1], H.coping);
@@ -154,17 +174,21 @@ export function archUnitTris(r: ArchUnitRow): ArchTri[] {
       }
     });
   }
-  // The gilded figure in its niche between this arch and the next: a ball, a swaying body, a head; no two next to each
-  // other lean alike (the real ones are all different; these only tell them apart).
+  // The gilded figure between this arch and the next, about 0.8 m tall: turned rings stacked on a leaning spine. Every
+  // other one sits in a niche, the rest on the wall; no two next to each other are alike (the real ones all differ).
   if (r.right !== null && r.right > 0.3) {
-    const x = c + r.right, z = 2.42, v = Math.abs(Math.round(r.a[0] * 0.7)) % 4, lean = [-0.1, 0.07, 0.12, -0.05][v], tall = [0.5, 0.4, 0.55, 0.45][v];
-    poly([P(x - 0.28, B + 0.004, z), P(x + 0.28, B + 0.004, z), P(x + 0.28, B + 0.004, z + 0.55), P(x + 0.15, B + 0.004, z + 0.74), P(x - 0.15, B + 0.004, z + 0.74), P(x - 0.28, B + 0.004, z + 0.55)], OUT, H.niche);
-    const knob = (kx: number, kz: number, s: number, o: number) => {
-      for (const sx of [-1, 1]) for (const sz of [-1, 1]) poly([P(kx, o + s, kz), P(kx + sx * s, o, kz), P(kx, o, kz + sz * s)], N(sx * 0.58, 0.58, sz * 0.58), sz > 0 ? H.gold : H.goldDark);
+    const x = c + r.right, v = Math.abs(Math.round(r.a[0] * 0.7)) % 4, z = 2.5, tall = [0.78, 0.66, 0.84, 0.72][v], lean = [-0.1, 0.05, 0.12, -0.04][v];
+    if (v % 2) poly([P(x - 0.24, B + 0.012, z - 0.06), P(x + 0.24, B + 0.012, z - 0.06), P(x + 0.24, B + 0.012, z + 0.5), P(x + 0.13, B + 0.012, z + 0.72), P(x - 0.13, B + 0.012, z + 0.72), P(x - 0.24, B + 0.012, z + 0.5)], OUT, H.niche);
+    /** The body's half width from foot to head. */
+    const body = [[0.05, 0.1, 0.055, 0.12, 0.15, 0.06, 0.09, 0], [0.09, 0.05, 0.13, 0.14, 0.05, 0.08, 0.07, 0], [0.04, 0.12, 0.16, 0.1, 0.045, 0.1, 0.08, 0], [0.11, 0.06, 0.09, 0.13, 0.12, 0.05, 0.09, 0]][v];
+    const at = (i: number, k: number): V3 => {
+      const f = i / (body.length - 1), t = Math.PI * k / 4;
+      return P(x + lean * Math.sin(f * Math.PI) * (v % 2 ? 1 : -1) - Math.cos(t) * body[i], B + 0.05 + 0.1 * f + Math.sin(t) * body[i], z + tall * f);
     };
-    const rail: [number, number, number][] = [[x, z + 0.02, 0.08], [x - lean, z + 0.12 + tall * 0.4, 0.17], [x + lean, z + 0.12 + tall, 0.1]], o = B + 0.05;
-    for (let i = 0; i < 2; i++) { const [xa, za, sa] = rail[i], [xb, zb, sb] = rail[i + 1]; for (const s of [-1, 1]) poly([P(xa + s * sa, o, za), P(xa, o + sa * 1.5, za), P(xb, o + sb * 1.5, zb), P(xb + s * sb, o, zb)], N(s * 0.7, 0.7, 0), s > 0 ? H.gold : H.goldDark); }
-    knob(x, z, 0.16, o + 0.08); knob(x + lean, z + 0.18 + tall, 0.14, o + 0.05);
+    for (let i = 0; i + 1 < body.length; i++) for (let k = 0; k < 4; k++) {
+      const t = Math.PI * (k + 0.5) / 4, up = (body[i] - body[i + 1]) / (tall / (body.length - 1)), l = Math.hypot(1, up);
+      poly([at(i, k), at(i, k + 1), at(i + 1, k + 1), at(i + 1, k)], N(-Math.cos(t) / l, Math.sin(t) / l, up / l), up < -0.2 ? H.goldDark : k === 1 ? H.goldLight : H.gold);
+    }
   }
   return out;
 }

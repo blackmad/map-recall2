@@ -647,9 +647,9 @@
   }
  },
  "muziekgebouw-bimhuis": {
-  "sourceHash": "d54a5a02f8acede1",
+  "sourceHash": "1078e89e8c261a75",
   "buildVersion": 2,
-  "bytes": 43800,
+  "bytes": 43260,
   "triangles": 915
  },
  "olvg-west": {
@@ -3482,15 +3482,16 @@
   }
  },
  "ij-toren": {
-  "sourceHash": "d48b974d8b575c11",
-  "buildVersion": 2,
-  "bytes": 56040,
-  "triangles": 2682,
+  "sourceHash": "a82e5afcfb544f1a",
+  "buildVersion": 3,
+  "bytes": 129616,
+  "triangles": 7192,
+  "far": true,
   "lod2": {
-   "sourceHash": "d48b974d8b575c11",
+   "sourceHash": "a82e5afcfb544f1a",
    "buildVersion": 6,
-   "bytes": 18004,
-   "triangles": 733
+   "bytes": 23272,
+   "triangles": 1018
   }
  },
  "sea-palace": {
@@ -12253,6 +12254,18 @@
    "buildVersion": 6,
    "bytes": 6708,
    "triangles": 102
+  }
+ },
+ "movenpick-hotel": {
+  "sourceHash": "00fcf23a0490e146",
+  "buildVersion": 2,
+  "bytes": 54856,
+  "triangles": 2240,
+  "lod2": {
+   "sourceHash": "00fcf23a0490e146",
+   "buildVersion": 6,
+   "bytes": 9660,
+   "triangles": 248
   }
  }
 }

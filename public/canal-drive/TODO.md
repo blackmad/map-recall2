@@ -118,9 +118,8 @@ Free for Antigravity:
     De Hallen (ask the street-markets lane what stands on the Ten Katestraat side first), Van Gogh Museum, EYE, De Kleine Komedie,
     Compagnietheater (held), Escape on the Rembrandtplein. Stadsschouwburg, Paradiso, De Papegaai, the
     Beurs' Beursplein side and the Carrousel casino are done (HISTORY).
-    The Beurs' water side, Beursstraat and north half still have the old window grid. David's older notes
-    507f1877 and 1343dd2e (52.37746, 4.91454) are the Passenger Terminal Amsterdam and the Mövenpick tower beside it: neither has a model, build
-    them next (pands 0363100012090447 and 0363100012118833).
+    The Beurs' water side, Beursstraat and north half still have the old window grid. The cruise terminal
+    and the Mövenpick hotel on Piet Heinkade are done too; the low restaurant pavilion before them (sloping dark roof in the photos) is still a brick box.
 16. **Low-poly leftovers** on existing models: see "Low-poly landmark upgrade: what is left" (Lane K Kinkerstraat
     kit fix, "still unlike the photo" list).
 

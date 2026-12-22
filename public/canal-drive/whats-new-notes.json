@@ -3,8 +3,50 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The cruise terminal by the IJ is a whale of glass",
+      "text": "The Passenger Terminal on the Piet Heinkade had blank orange walls. It has its long curved glass hall now, on a base of red-brown tiles, with the glazed entrance, the white air pipes, the flags and the brick wing beside it.",
+      "where": [
+        4.915,
+        52.3778
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-cruise-terminal-before.jpg",
+          "alt": "A blank orange wall under a grey lump",
+          "caption": "Piet Heinkade — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-cruise-terminal-after.jpg",
+          "alt": "A curved glass hall with a white rim on a red-brown base",
+          "caption": "Piet Heinkade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The Mövenpick hotel stands beside it",
+      "text": "The striped hotel tower by the Muziekgebouw rests on its glass box and red-brown base, with its name, flags and entrance, and the gap under the tower is closed.",
+      "where": [
+        4.9144,
+        52.3781
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-movenpick-hotel-before.jpg",
+          "alt": "A plain block over a pale office base",
+          "caption": "Piet Heinkade — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-movenpick-hotel-after.jpg",
+          "alt": "A striped tower on a glass box above a red-brown base with the hotel name",
+          "caption": "Piet Heinkade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The warehouses on Prinseneiland are really there now",
-      "text": "Prinseneiland 5–25 and 63–83 show their tall dark and red fronts with loading doors and hoist beams instead of plain orange houses. The shutters are made of boards, with a metal strip over the curved top and iron hinges, and stand a little open.",
+      "text": "Prinseneiland 5–25 and 63–83 show their tall dark and red fronts with loading doors and hoist beams instead of plain orange houses. The shutters are made of boards, with a thin metal edge over the curved top and iron hinges, and stand a little open.",
       "where": [
         4.8867,
         52.3861
@@ -25,7 +67,7 @@
     {
       "date": "2026-12-22",
       "title": "De Bogen has its low brick arches",
-      "text": "All 49 shop arches under the railway by the Westerdoksdijk and the Haarlemmer Houttuinen are low and wide now, in grey-brown brick with a ring of red brick over each one and a gold figure between them. The shops letter their names small on the glass.",
+      "text": "All 49 shop arches under the railway by the Westerdoksdijk and the Haarlemmer Houttuinen are low and wide now, in grey-brown brick with four thin rings of the same brick over each one and a gold figure between them. The shops letter their names small on the glass.",
       "where": [
         4.8873,
         52.3838

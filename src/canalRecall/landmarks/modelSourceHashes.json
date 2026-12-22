@@ -1,5 +1,5 @@
 {
-  "toolchain": "89792bf48021ec53ac12d1051d9b64a50526a4ca132ec3fec0930c1dacdfc911",
+  "toolchain": "e6597240d184b3cb8e75733ac4fb6ba712939bf63768785610cef0901dc37b45",
   "models": {
     "abn-amro-hoofdkantoor": "7c4d295be5942aea3f67bb7e27173678ee012e79581cd7a1435885812e58482d",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -410,7 +410,7 @@
     "hva-wibautstraat-3": "81674da02bb087869c536f108f9d3de9a6db1d7e7a233d3f050d8f18164a2bbd",
     "ibis-city-west": "fb3309d6a0ecb2d69424a21e391d5ceebd2e30de4c86752a470474aebe8f9726",
     "idfa-pavilion": "ee0c73bb6b5e0649524b9264b62e417edd60c239bb0e3012500d7b6fa5a33a7c",
-    "ij-toren": "3a0027dd7c0c00b11d756812a398bbc12489945926e53c0360e87a0cff22eda0",
+    "ij-toren": "2506cb7baf2cad0ed39dcba35c9ca67bdf58e84c2c229ff444952dae360be425",
     "ijdock-office": "23f23c71d437bd651815dfc607b556ed6e498d7666394e3d2e192afc933e016f",
     "ijdock-wonen": "e62e7386c664c918e625e7345e2d01cc9e197d34c656c4aa4f176d8f80374ea7",
     "in-t-aepjen": "57e59553dd6f328363fa58bcb3b4332822dac5072913422a8f169ef42878ac5b",
@@ -584,6 +584,7 @@
     "motorkade-1": "bc2967e76151b984f19ea02bfcc71d3befc0aca9b26965564ec584efcc9265e2",
     "moulin-rouge-amsterdam": "15de99d5ac7d76c3a45419c55da191e615e2a96835a94f30563a0046ec6f529c",
     "mountain-network": "edd7ce7de4c661184f201133205a24f16b58830f5088b2f6cab0894c425c3388",
+    "movenpick-hotel": "2bfcd8210b0e2f1779f0a69b6db28a995e03e666012e43b3a9bb303d3101177e",
     "mozes-en-aaronkerk": "c15d1d335730e2bd7bd79b3af9d446830efdbc3c6613551ea1f2888e0ac71540",
     "muiderkerk": "b3cd866a813253efaba995446e234a9ad9001a017cbe2a75f14de7aad0a0bf58",
     "muiderpoort": "b2e32b4dbdea5f91a32c587162209e30d244eb6059d5ebabce23678e9d6776fe",
@@ -595,7 +596,7 @@
     "museum-geelvinck-hinlopen": "d53ed29968be4f8bd544ca1dc38ad0e7ba269cd98e099fe53359b95bc89dc1b1",
     "museum-of-bags-and-purses": "c5cb46160071b195c4123b44a7e4fe15cd509c8f72325eb920b9d18af84c4009",
     "museum-van-loon": "997f773f7cef2a09272318fa17454b06291ed24275316579a42f6d33cfa225a7",
-    "muziekgebouw-bimhuis": "f3b2f4a1a2f4d28da2d5698ba97a233856d74af11ee7376687acf7b02ab8e3a0",
+    "muziekgebouw-bimhuis": "271edd96576fbdc1b2d0af01ef8f176fde8055450c4f980f558feaa5aa751678",
     "muziekschool-jacob-van-campen": "269f4b426e89fecafabbda2e4fb61739622e276a48c2a5e1e3f0ec64b8300283",
     "naco-house": "fa0b1e0734b8cbbc2863c72be7280b3628f090202ee7c1d67438cb393ea2541a",
     "nassaubioscoop": "92020555be6ecc9c3065352d2cc67b20f8ef3e68f6d597a4a91eadcb083e84b6",

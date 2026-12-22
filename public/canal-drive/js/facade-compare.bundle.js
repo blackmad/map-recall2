@@ -13509,7 +13509,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   var RUSTIC = { course: 0.34, joint: 0.06, block: 0.95, stone: "#a3a199", jointHex: "#4f4d48", out: 0.07 };
   var ROW_BANDS = { spek: 0.1, spekLines: [0.04, 0.5, 0.96], spekOut: 0.03, course: 0.2, courseOut: 0.08, margin: 0.06, floor: 0.1, floorOut: 0.05, floorHex: "#a9a193" };
   var SHUTTER_AJAR = 0.24;
-  var SHUTTER_ZINC = "#8f979b";
+  var SHUTTER_ZINC = "#5d6163";
   var STOOP2 = { rise: 0.19, tread: 0.3, landing: 0.85, reach: 1.75, cheek: 0.22, side: 0.12, rail: 0.75, hex: "#a3a199", door: "#3b2f27", shutters: 0.4, maxRise: 3, lowRise: 0.95 };
   function stoopHiddenWindows(c, x0, x1) {
     const floor = storeyZ(c, 0);
@@ -14686,7 +14686,6 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
           const [u0, a0] = head[i], [u1, a1] = head[i + 1], run = (u1 - u0) * wLeaf, up = a1 - a0;
           const nn = nAt(-dir * up, 0);
           s.quad(at(u0, a0, -0.01), at(u1, a1, -0.01), at(u1, a1, thick + 0.026), at(u0, a0, thick + 0.026), [nn[0], nn[1], run], SHUTTER_ZINC);
-          s.quad(at(u0, a0, thick + 0.026), at(u1, a1, thick + 0.026), at(u1, a1 - 0.035, thick + 0.026), at(Math.min(1, u0 + 0.03), a0 - 0.035, thick + 0.026), front2, SHUTTER_ZINC);
         }
         for (const fz of [0.16, 0.84]) {
           const hz = z0 + (zArch - z0) * fz, d = thick + 0.03;

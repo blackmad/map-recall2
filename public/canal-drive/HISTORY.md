@@ -1,13 +1,31 @@
 # Canal Recall — what is built
 
+## The cruise terminal and the Mövenpick hotel by the IJ (2026-12-22)
+
+David's older notes 507f1877 (a blank orange wall with a grey mass behind it) and 1343dd2e (a gap under the glass tower), both on Piet Heinkade.
+
+- **Passenger Terminal Amsterdam** (`cruise-terminal.ts`, part of the `ij-toren` model, one BAG pand): the terminal was the raw 3DBAG shell, grey facets
+  on an orange box. Now the wave-shaped glass hall with its louvres and leaning west end, the tiled base with the glass band and the picture strip, the glass
+  stair tower, the entrance under its hung canopy with the name, the head building's windows and sunshades, the flags and the bent ventilation pipes.
+  The office tower's lower wing got its blue and pale bands, the glazed entrance and the letters UP. Measures: six panoramas over the 3DBAG heights.
+- **Why the walls were orange:** the model had no slot tag for `brick`, so the city look mapped the stated tint into its period brick range. A measured
+  tag keeps the photographed colour.
+- **Mövenpick hotel** (`movenpick-hotel`, new): striped tower hanging over a pale glass box on the long red base. The city layer had drawn a stone shop
+  front there. The base now runs on to the terminal's wall, which closes the slit the note saw. The three OSM parts are hidden by this model instead of
+  kept by the Muziekgebouw's.
+- **Muziekgebouw:** its brick had no measured tag either and stood orange beside the hotel. Same tag, so the shared base reads as one wall. The untagged
+  `brick` on other landmark models is a citywide question, not answered here.
+- Shop fronts in the terminal's base are plain glass without names: live shop names there need David's yes first.
+
 ## De Bogen's arches, boarded warehouse shutters, Boom Chicago's brick, and no more tearing on older models (2026-12-22)
 
 From David's picture review of 22 December and his ride note 4f960194.
 
 - **De Bogen, all 49 arches** (`archUnits.ts`): eight bays photographed along the row share one design, so the measures are fixed instead of taken from
-  the drawn viaduct's vault: a low, wide arch from the pavement (6 m wide, 2.25 m high) under a ring of redder voussoirs, a corbel table, the concrete edge
+  the drawn viaduct's vault: a low, wide arch from the pavement (6 m wide, 2.25 m high) under four thin rings of the wall's own brick, a corbel table, the concrete edge
   beam, and a gilded figure between every two arches. No name board: a shop's name stands small on its side pane. The brick now stands 0.47 m out, over
-  the drawn piers, which the real wall does not have.
+  the drawn piers, which the real wall does not have. Wall and rings carry the ordinary brick texture (`ArchUnitRow.brick`); on the rings its courses
+  follow the curve. The first version was flat colour and read as brown plaster (picture review).
 - **Warehouse shutters** (`facadeOrnaments.ts` `row-warehouse-bay`): horizontal boards with dark joints, a zinc strip over the curved head (now low at
   the hinge, it was the wrong way round), strap hinges on white stones, the leaf 14 degrees open. The plainer closed doors (`warehouse-shutters`, 48
   records of the centrum look, off by default) got joints and hinges too.

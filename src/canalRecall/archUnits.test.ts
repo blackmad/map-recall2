@@ -25,7 +25,7 @@ test('regression: De Bogen\'s shops stand in their arches (David 2026-12-19, "bu
     assert.ok(Math.abs(area - want) / want < 0.015, `${id}: glass ${area.toFixed(2)} of ${want.toFixed(2)} m2`);
     // The bay keeps to its stretch: a row's end leaves the passage beside it open.
     // The gilded figure stands on the seam with the next bay.
-    const figure: readonly string[] = [ARCH_UNIT_HEX.gold, ARCH_UNIT_HEX.goldDark, ARCH_UNIT_HEX.niche];
+    const figure: readonly string[] = [ARCH_UNIT_HEX.gold, ARCH_UNIT_HEX.goldLight, ARCH_UNIT_HEX.goldDark, ARCH_UNIT_HEX.niche];
     const xs = tris.filter(t => !figure.includes(t.hex)).flatMap(t => t.p.map(p => along(r, p)));
     assert.ok(Math.min(...xs) >= -(r.left ?? ARCH_UNIT.endM) - ARCH_UNIT.lapM - 1e-6 && Math.max(...xs) <= len + (r.right ?? ARCH_UNIT.endM) + ARCH_UNIT.lapM + 1e-6, `${id}: within its bay`);
     assert.ok((r.left ?? 0) < 0.95 && (r.right ?? 0) < 0.95, `${id}: no brick across a passage`);
@@ -76,4 +76,14 @@ test('regression: De Bogen\'s arch shops keep their rooms (David 2026-12-20, "no
   // Off: the glass sheet as before and no infill gap.
   (globalThis as { __canalRecallArchRooms?: boolean }).__canalRecallArchRooms = false;
   try { assert.equal(archRoomAt((rows[0][1].a[0] + rows[0][1].b[0]) / 2, (rows[0][1].a[1] + rows[0][1].b[1]) / 2), false); } finally { delete (globalThis as { __canalRecallArchRooms?: boolean }).__canalRecallArchRooms; }
+});
+
+test('arch unit: wall and rings carry the brick bond, the rings with their courses along the curve (picture review 2026-12-22)', () => {
+  const r = rows.find(([, q]) => q.right !== null)![1], tris = archUnitTris({ ...r, brick: 3 }), { len, centre } = archUnitShape(r);
+  for (const hex of [ARCH_UNIT_HEX.brick, ARCH_UNIT_HEX.ring]) { const t = tris.filter(q => q.hex === hex); assert.ok(t.length && t.every(q => q.layer === 3 && q.uv?.length === 3), `${hex}: textured`); }
+  // One texture repeat is 3 m of courses: up the wall; on the rings the courses run along the arch.
+  for (const t of tris.filter(q => q.hex === ARCH_UNIT_HEX.brick)) t.p.forEach((p, i) => assert.ok(Math.abs(t.uv![i][1] * ARCH_UNIT.bondM[1] - p[2]) < 1e-6));
+  const angle = (p: readonly number[]) => Math.atan2(along(r, p) - len / 2, p[2] - centre);
+  for (const t of tris.filter(q => q.hex === ARCH_UNIT_HEX.ring)) for (const [i, j] of [[0, 1], [1, 2]]) if (Math.abs(angle(t.p[i]) - angle(t.p[j])) > 0.01) assert.equal(angle(t.p[i]) < angle(t.p[j]), t.uv![i][0] < t.uv![j][0]);
+  assert.equal(archUnitTris(r).some(t => t.uv), false, 'no layer: flat colour');
 });

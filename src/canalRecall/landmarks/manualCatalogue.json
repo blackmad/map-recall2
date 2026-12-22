@@ -19684,14 +19684,20 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "glass": "#56797f",
+      "glass": "#4b595c",
+      "blue": "#45647c",
       "frame": "#a9c7bd",
-      "concrete": "#c9c6bc",
-      "dark": "#2f3a40",
-      "white": "#bdc3bf",
-      "brick": "#a9553a",
+      "white": "#cfd5d3",
+      "dark": "#2f393d",
+      "brick": "#7e4a3c",
+      "concrete": "#c6cac8",
       "stone": "#c8c1b3",
-      "slate": "#555b61"
+      "slate": "#59636a",
+      "red": "#b8372f",
+      "gold": "#e0b03a",
+      "green": "#3f8f63",
+      "pink": "#d0628f",
+      "bronze": "#2f4f9a"
     },
     "attribution": {
       "title": "IJ-toren",
@@ -299888,5 +299894,65 @@
       "source": "Vertex average of BAG 0363100012168122 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above 0.491 m NAP (scripts/landmarks/villa-heineken-footprints.json)."
     },
     "heightMetres": 20.4
+  },
+  {
+    "id": "movenpick-hotel",
+    "name": "Mövenpick Hotel Amsterdam",
+    "modelUrl": "./models/movenpick-hotel.glb",
+    "suppressOsmIds": [
+      "w755464126",
+      "w755464128",
+      "w755464130"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [4.91424643, 52.37809591],
+      "headingDegrees": 106,
+      "lengthMetres": 54,
+      "widthMetres": 61
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "bagYear": 2006,
+    "heightMetres": 69.8,
+    "galleryView": {
+      "theta": 0.6,
+      "phi": 1.35
+    },
+    "materialOverrides": {
+      "brick": "#7e4a3c",
+      "glass": "#4a5f6c",
+      "blue": "#7fa9a4",
+      "frame": "#a9c7bd",
+      "concrete": "#c6cac8",
+      "dark": "#2b3135",
+      "slate": "#4d4f50",
+      "stone": "#9c9b92",
+      "pink": "#b08a86",
+      "gold": "#d8b25a",
+      "green": "#3f8f63",
+      "red": "#b8372f",
+      "bronze": "#2f4f9a"
+    },
+    "attribution": {
+      "title": "Mövenpick Hotel Amsterdam City Centre, Piet Heinkade 11",
+      "author": "Map Recall",
+      "sourceUrl": "https://bagviewer.kadaster.nl/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free geometry on OpenStreetMap building parts (ODbL) with 3DBAG heights (CC BY 4.0): red-tiled base, pale glass box and the striped tower over it, read from Gemeente Amsterdam panoramas of 2025 (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [[[4.91375774, 52.37793843], [4.91412515, 52.37787327], [4.91410626, 52.37783358], [4.91434932, 52.37779048], [4.9143682, 52.37783016], [4.91448549, 52.37780936], [4.91449042, 52.37781971], [4.91452646, 52.37781332], [4.91473255, 52.37824636], [4.91457923, 52.37827356], [4.91460099, 52.37831928], [4.91435793, 52.37836238], [4.91433617, 52.37831666], [4.91396876, 52.37838182], [4.91375774, 52.37793843]]]
+    },
+    "surveyed": {
+      "anchor": [
+        4.91437895,
+        52.37808457
+      ],
+      "northOffsetDegrees": 0,
+      "source": "OSM parts w755464126, w755464128 and w755464130 of BAG pand 0363100012118833 in native east/south metres; heights from 3DBAG LoD2.2 (ground +1.3 m NAP)."
+    }
   }
 ]

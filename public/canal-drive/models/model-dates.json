@@ -1212,13 +1212,13 @@
       "dateSource": "asset-update"
     },
     "boom-chicago.lod1": {
-      "updatedAt": "2026-12-20T23:20:28.825Z",
-      "version": "43d49e0e4c6650d4",
+      "updatedAt": "2026-12-22T13:49:19.704Z",
+      "version": "c1947309c19a3fc9",
       "dateSource": "asset-update"
     },
     "boom-chicago.lod2": {
-      "updatedAt": "2026-12-20T23:20:28.826Z",
-      "version": "b13dd6228b375db9",
+      "updatedAt": "2026-12-22T13:49:20.240Z",
+      "version": "768f5e200f1c112e",
       "dateSource": "asset-update"
     },
     "boomkerk": {
@@ -5897,18 +5897,18 @@
       "dateSource": "asset-update"
     },
     "ij-toren": {
-      "updatedAt": "2026-10-20T10:16:34.436Z",
-      "version": "d48b974d8b575c11",
+      "updatedAt": "2026-12-22T14:50:19.357Z",
+      "version": "a82e5afcfb544f1a",
       "dateSource": "asset-update"
     },
     "ij-toren.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.388Z",
-      "version": "265f8618be1e3588",
+      "updatedAt": "2026-12-22T14:53:05.689Z",
+      "version": "1699fd31d164056f",
       "dateSource": "asset-update"
     },
     "ij-toren.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.161Z",
-      "version": "018ac16d7d227b21",
+      "updatedAt": "2026-12-22T14:53:09.833Z",
+      "version": "71646250c2cf4f75",
       "dateSource": "asset-update"
     },
     "ijdock-office": {
@@ -8391,6 +8391,21 @@
       "version": "0b767628da206472",
       "dateSource": "asset-update"
     },
+    "movenpick-hotel": {
+      "updatedAt": "2026-12-22T14:58:14.933Z",
+      "version": "00fcf23a0490e146",
+      "dateSource": "asset-update"
+    },
+    "movenpick-hotel.lod1": {
+      "updatedAt": "2026-12-22T14:58:26.821Z",
+      "version": "c2219c0809a9106f",
+      "dateSource": "asset-update"
+    },
+    "movenpick-hotel.lod2": {
+      "updatedAt": "2026-12-22T14:58:27.413Z",
+      "version": "c336e6492b234754",
+      "dateSource": "asset-update"
+    },
     "mozes-en-aaronkerk": {
       "updatedAt": "2026-10-20T10:17:05.224Z",
       "version": "577638b6f78be191",
@@ -8547,13 +8562,13 @@
       "dateSource": "asset-update"
     },
     "muziekgebouw-bimhuis": {
-      "updatedAt": "2026-12-14T08:06:27.255Z",
-      "version": "d54a5a02f8acede1",
+      "updatedAt": "2026-12-22T15:04:50.385Z",
+      "version": "1078e89e8c261a75",
       "dateSource": "asset-update"
     },
     "muziekgebouw-bimhuis.lod1": {
-      "updatedAt": "2026-12-14T08:06:27.255Z",
-      "version": "b30b2adf0d0469e4",
+      "updatedAt": "2026-12-22T14:58:26.405Z",
+      "version": "de7c3bc891373f17",
       "dateSource": "asset-update"
     },
     "muziekschool-jacob-van-campen": {
