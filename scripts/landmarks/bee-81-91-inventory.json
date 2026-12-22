@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "id": "bee-81-91",
+ "pand": "0363100012103663",
+ "brief": "scripts/landmarks/beethovenstraat-builder.ts",
+ "signature": [
+  "broad-windows",
+  "tiled-roofs",
+  "box-dormers",
+  "white-ground-floor",
+  "balcony-recesses",
+  "street-gables"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 266,
+   "lengthM": 67.2,
+   "centre": [
+    4.8770346,
+    52.346465
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_12-06-07_01832",
+   "capturedAt": "2025-07-29T12:44:50Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "broad-windows",
+     "kind": "other",
+     "where": "broad windows in three lights with white frames",
+     "approxSizeM": [
+      3.0,
+      1.9
+     ],
+     "seenIn": "recording_2025-07-29_12-06-07_01832",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "tiled-roofs",
+     "kind": "other",
+     "where": "dark tiled roofs over a deep white gutter",
+     "approxSizeM": [
+      8.5,
+      2.3
+     ],
+     "seenIn": "recording_2025-07-29_12-06-07_01832",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "box-dormers",
+     "kind": "other",
+     "where": "white box dormers in the tiled roof",
+     "approxSizeM": [
+      3.0,
+      1.2
+     ],
+     "seenIn": "recording_2025-07-29_12-06-07_01832",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-ground-floor",
+     "kind": "other",
+     "where": "white plastered ground floor",
+     "approxSizeM": [
+      8.5,
+      3.9
+     ],
+     "seenIn": "recording_2025-07-29_12-06-07_01832",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "balcony-recesses",
+     "kind": "other",
+     "where": "balconies with brick parapets set back between every two fronts, white walls behind them",
+     "approxSizeM": [
+      7.0,
+      10
+     ],
+     "seenIn": "recording_2025-07-29_12-06-07_01832",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "brick towers with a curved pointed top at the corner",
+     "approxSizeM": [
+      4.5,
+      6
+     ],
+     "seenIn": "recording_2025-07-29_12-06-07_01832",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "pointed-bays",
+     "kind": "other",
+     "where": "white bays that meet in a point",
+     "approxSizeM": [
+      1.7,
+      2.4
+     ],
+     "seenIn": "recording_2025-07-29_12-06-07_01832",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    }
+   ]
+  }
+ ]
+}

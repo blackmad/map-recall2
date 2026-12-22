@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "id": "spa-85-111",
+ "pand": "0363100012138368",
+ "brief": "scripts/landmarks/spaarndammerstraat-builder.ts",
+ "signature": [
+  "broad-windows",
+  "white-cornices",
+  "street-gables",
+  "white-ground-floors",
+  "white-hoist-dormers",
+  "paired-front-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 64,
+   "lengthM": 67.8,
+   "centre": [
+    4.8785856,
+    52.390223
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00184",
+   "capturedAt": "2025-09-29T07:31:20Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "broad-windows",
+     "kind": "other",
+     "where": "broad windows in two or three lights",
+     "approxSizeM": [
+      2.4,
+      1.9
+     ],
+     "seenIn": "2025_09_29_07_20_07_00184",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "2025_09_29_07_20_07_00184",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "two pointed gables and a stepped one side by side",
+     "approxSizeM": [
+      4.6,
+      3
+     ],
+     "seenIn": "2025_09_29_07_20_07_00184",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "white-ground-floors",
+     "kind": "other",
+     "where": "ground floors painted white",
+     "approxSizeM": [
+      8.4,
+      3.6
+     ],
+     "seenIn": "2025_09_29_07_20_07_00184",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers",
+     "approxSizeM": [
+      1.3,
+      1.8
+     ],
+     "seenIn": "2025_09_29_07_20_07_00184",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "paired-front-doors",
+     "kind": "other",
+     "where": "pairs of wooden front doors with a light above",
+     "approxSizeM": [
+      1.6,
+      2.8
+     ],
+     "seenIn": "2025_09_29_07_20_07_00184",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts doors"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "2025_09_29_07_20_07_00184",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

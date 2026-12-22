@@ -369631,6 +369631,7049 @@
         "triangles": 320,
         "cap": 320
       }
+    },
+    "spa-760-632": {
+      "id": "spa-760-632",
+      "name": "Spaarndammerstraat 760-632",
+      "modelUrl": "./models/spa-760-632.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012080072",
+        "NL.IMBAG.Pand.0363100012069416",
+        "NL.IMBAG.Pand.0363100012064867",
+        "NL.IMBAG.Pand.0363100012154331",
+        "NL.IMBAG.Pand.0363100012066154",
+        "NL.IMBAG.Pand.0363100012135409",
+        "NL.IMBAG.Pand.0363100012130245",
+        "NL.IMBAG.Pand.0363100012236935",
+        "NL.IMBAG.Pand.0363100012071564"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87875917,
+          52.39056471
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 86.8,
+        "widthMetres": 57.2
+      },
+      "surveyed": {
+        "anchor": [
+          4.87875917,
+          52.39056471
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1912,
+      "materialOverrides": {
+        "brick": "#7f6858",
+        "greyBrick": "#8f5a48",
+        "sandstone": "#6a453d",
+        "red": "#a05a42",
+        "slate": "#5b5b5a",
+        "ochre": "#e4e2d8",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#b0ab9d",
+        "concrete": "#7b8c92",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#4a4643"
+      },
+      "attribution": {
+        "title": "Spaarndammerstraat 760-632 (1912)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8788684,
+                52.3905834
+              ],
+              [
+                4.8787465,
+                52.3906417
+              ],
+              [
+                4.8787436,
+                52.3906149
+              ],
+              [
+                4.8786248,
+                52.3905779
+              ],
+              [
+                4.8787116,
+                52.39047
+              ],
+              [
+                4.8788311,
+                52.3905059
+              ],
+              [
+                4.8787883,
+                52.3905592
+              ],
+              [
+                4.8788684,
+                52.3905834
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8789257,
+                52.3904881
+              ],
+              [
+                4.8789109,
+                52.3905065
+              ],
+              [
+                4.8788791,
+                52.3904969
+              ],
+              [
+                4.8788639,
+                52.3905158
+              ],
+              [
+                4.8788311,
+                52.3905059
+              ],
+              [
+                4.8787116,
+                52.39047
+              ],
+              [
+                4.878771,
+                52.3903959
+              ],
+              [
+                4.8789234,
+                52.3904418
+              ],
+              [
+                4.8789087,
+                52.3904601
+              ],
+              [
+                4.8789405,
+                52.3904696
+              ],
+              [
+                4.8789257,
+                52.3904881
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8789991,
+                52.3904189
+              ],
+              [
+                4.8789842,
+                52.3904374
+              ],
+              [
+                4.8789381,
+                52.3904235
+              ],
+              [
+                4.8789234,
+                52.3904418
+              ],
+              [
+                4.878771,
+                52.3903959
+              ],
+              [
+                4.8788308,
+                52.3903216
+              ],
+              [
+                4.8789831,
+                52.3903675
+              ],
+              [
+                4.8789679,
+                52.3903864
+              ],
+              [
+                4.8790141,
+                52.3904003
+              ],
+              [
+                4.8789991,
+                52.3904189
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8790592,
+                52.3903442
+              ],
+              [
+                4.8790445,
+                52.3903624
+              ],
+              [
+                4.8789984,
+                52.3903485
+              ],
+              [
+                4.8789831,
+                52.3903675
+              ],
+              [
+                4.8788308,
+                52.3903216
+              ],
+              [
+                4.8788907,
+                52.3902471
+              ],
+              [
+                4.879043,
+                52.3902929
+              ],
+              [
+                4.8790277,
+                52.3903121
+              ],
+              [
+                4.8790738,
+                52.3903259
+              ],
+              [
+                4.8790592,
+                52.3903442
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8791193,
+                52.3902693
+              ],
+              [
+                4.8791045,
+                52.3902877
+              ],
+              [
+                4.8790584,
+                52.3902738
+              ],
+              [
+                4.879043,
+                52.3902929
+              ],
+              [
+                4.8788907,
+                52.3902471
+              ],
+              [
+                4.878951,
+                52.390172
+              ],
+              [
+                4.8791034,
+                52.3902178
+              ],
+              [
+                4.879088,
+                52.390237
+              ],
+              [
+                4.8791342,
+                52.3902509
+              ],
+              [
+                4.8791193,
+                52.3902693
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8791797,
+                52.3901941
+              ],
+              [
+                4.8791649,
+                52.3902126
+              ],
+              [
+                4.8791187,
+                52.3901987
+              ],
+              [
+                4.8791034,
+                52.3902178
+              ],
+              [
+                4.878951,
+                52.390172
+              ],
+              [
+                4.8790111,
+                52.3900972
+              ],
+              [
+                4.8791635,
+                52.390143
+              ],
+              [
+                4.8791485,
+                52.3901617
+              ],
+              [
+                4.8791946,
+                52.3901756
+              ],
+              [
+                4.8791797,
+                52.3901941
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8792395,
+                52.3901197
+              ],
+              [
+                4.8792247,
+                52.3901382
+              ],
+              [
+                4.8791785,
+                52.3901243
+              ],
+              [
+                4.8791635,
+                52.390143
+              ],
+              [
+                4.8790111,
+                52.3900972
+              ],
+              [
+                4.8790708,
+                52.3900229
+              ],
+              [
+                4.8792232,
+                52.3900687
+              ],
+              [
+                4.8792082,
+                52.3900874
+              ],
+              [
+                4.8792543,
+                52.3901013
+              ],
+              [
+                4.8792395,
+                52.3901197
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8792999,
+                52.3900446
+              ],
+              [
+                4.8792844,
+                52.3900639
+              ],
+              [
+                4.8792382,
+                52.39005
+              ],
+              [
+                4.8792232,
+                52.3900687
+              ],
+              [
+                4.8790708,
+                52.3900229
+              ],
+              [
+                4.8791057,
+                52.3899795
+              ],
+              [
+                4.8791307,
+                52.3899485
+              ],
+              [
+                4.8792832,
+                52.3899943
+              ],
+              [
+                4.879268,
+                52.3900132
+              ],
+              [
+                4.879299,
+                52.3900225
+              ],
+              [
+                4.8793016,
+                52.390027
+              ],
+              [
+                4.8792898,
+                52.3900416
+              ],
+              [
+                4.8792999,
+                52.3900446
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8793334,
+                52.3900094
+              ],
+              [
+                4.8792832,
+                52.3899943
+              ],
+              [
+                4.8791307,
+                52.3899485
+              ],
+              [
+                4.8791988,
+                52.3898636
+              ],
+              [
+                4.8794722,
+                52.3899456
+              ],
+              [
+                4.8794617,
+                52.3899587
+              ],
+              [
+                4.8794473,
+                52.3899543
+              ],
+              [
+                4.8794351,
+                52.3899695
+              ],
+              [
+                4.8793756,
+                52.3899516
+              ],
+              [
+                4.879381,
+                52.3899449
+              ],
+              [
+                4.8793226,
+                52.3899274
+              ],
+              [
+                4.8792889,
+                52.3899692
+              ],
+              [
+                4.8793508,
+                52.3899878
+              ],
+              [
+                4.8793334,
+                52.3900094
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -9.656937599182129,
+          0,
+          -6.545135498046875
+        ],
+        "max": [
+          39.73914337158203,
+          16.579999923706055,
+          78.50387573242188
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87875917,
+          52.39056471
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 85.04901123046875,
+        "heightMetres": 16.579999923706055,
+        "depthMetres": 49.39608097076416,
+        "depthCoverage": 0.8635678491392336
+      },
+      "triangles": 34572,
+      "bytes": 420580,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "3d5a5510d784dbb1",
+        "buildVersion": 3,
+        "bytes": 205964,
+        "triangles": 12532,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "3d5a5510d784dbb1",
+        "buildVersion": 6,
+        "bytes": 19544,
+        "triangles": 604,
+        "cap": 320
+      }
+    },
+    "spa-846-792": {
+      "id": "spa-846-792",
+      "name": "Spaarndammerstraat 846-792",
+      "modelUrl": "./models/spa-846-792.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012076143",
+        "NL.IMBAG.Pand.0363100012090137",
+        "NL.IMBAG.Pand.0363100012151090",
+        "NL.IMBAG.Pand.0363100012144503",
+        "NL.IMBAG.Pand.0363100012145777"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87839031,
+          52.39130584
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 53.4,
+        "widthMetres": 24.5
+      },
+      "surveyed": {
+        "anchor": [
+          4.87839031,
+          52.39130584
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1914,
+      "materialOverrides": {
+        "brick": "#7f6858",
+        "greyBrick": "#8f5a48",
+        "sandstone": "#6a453d",
+        "red": "#a05a42",
+        "slate": "#5b5b5a",
+        "ochre": "#e4e2d8",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#b0ab9d",
+        "concrete": "#7b8c92",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#4a4643"
+      },
+      "attribution": {
+        "title": "Spaarndammerstraat 846-792 (1914)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8784447,
+                52.3913121
+              ],
+              [
+                4.8784336,
+                52.3913527
+              ],
+              [
+                4.8782867,
+                52.3913725
+              ],
+              [
+                4.8783255,
+                52.3912388
+              ],
+              [
+                4.8784609,
+                52.3912532
+              ],
+              [
+                4.8784447,
+                52.3913121
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8785563,
+                52.3912227
+              ],
+              [
+                4.878551,
+                52.3912433
+              ],
+              [
+                4.8785,
+                52.3912377
+              ],
+              [
+                4.878493,
+                52.3912574
+              ],
+              [
+                4.8784609,
+                52.3912532
+              ],
+              [
+                4.8783255,
+                52.3912388
+              ],
+              [
+                4.8783486,
+                52.3911594
+              ],
+              [
+                4.8785186,
+                52.3911773
+              ],
+              [
+                4.8785125,
+                52.3911977
+              ],
+              [
+                4.8785612,
+                52.3912034
+              ],
+              [
+                4.8785563,
+                52.3912227
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8785791,
+                52.3911436
+              ],
+              [
+                4.878573,
+                52.3911611
+              ],
+              [
+                4.8785251,
+                52.3911552
+              ],
+              [
+                4.8785186,
+                52.3911773
+              ],
+              [
+                4.8783486,
+                52.3911594
+              ],
+              [
+                4.8783723,
+                52.3910774
+              ],
+              [
+                4.8785409,
+                52.3910955
+              ],
+              [
+                4.878536,
+                52.3911175
+              ],
+              [
+                4.8785861,
+                52.3911235
+              ],
+              [
+                4.8785791,
+                52.3911436
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8786011,
+                52.3910632
+              ],
+              [
+                4.8785959,
+                52.391081
+              ],
+              [
+                4.8785454,
+                52.3910754
+              ],
+              [
+                4.8785409,
+                52.3910955
+              ],
+              [
+                4.8783723,
+                52.3910774
+              ],
+              [
+                4.8783951,
+                52.3909991
+              ],
+              [
+                4.8785566,
+                52.3910156
+              ],
+              [
+                4.8785563,
+                52.3910384
+              ],
+              [
+                4.8786068,
+                52.3910431
+              ],
+              [
+                4.8786011,
+                52.3910632
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8786514,
+                52.3909784
+              ],
+              [
+                4.8785571,
+                52.3909888
+              ],
+              [
+                4.8785566,
+                52.3910156
+              ],
+              [
+                4.8783951,
+                52.3909991
+              ],
+              [
+                4.8784163,
+                52.390926
+              ],
+              [
+                4.8784292,
+                52.3909183
+              ],
+              [
+                4.8786191,
+                52.390894
+              ],
+              [
+                4.8786514,
+                52.3909784
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -7.394304275512695,
+          0,
+          -8.70434856414795
+        ],
+        "max": [
+          12.806306838989258,
+          17.18000030517578,
+          42.32981872558594
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87839031,
+          52.39130584
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 51.03416728973389,
+        "heightMetres": 17.18000030517578,
+        "depthMetres": 20.200611114501953,
+        "depthCoverage": 0.8245147393674267
+      },
+      "triangles": 13934,
+      "bytes": 185336,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "e380354f5213e3c1",
+        "buildVersion": 2,
+        "bytes": 80032,
+        "triangles": 3735
+      },
+      "lod2": {
+        "sourceHash": "e380354f5213e3c1",
+        "buildVersion": 6,
+        "bytes": 11216,
+        "triangles": 286,
+        "cap": 320
+      }
+    },
+    "spa-612": {
+      "id": "spa-612",
+      "name": "Spaarndammerstraat 612",
+      "modelUrl": "./models/spa-612.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012159932"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87935356,
+          52.38983522
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 24,
+        "widthMetres": 28.4
+      },
+      "surveyed": {
+        "anchor": [
+          4.87935356,
+          52.38983522
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1911,
+      "materialOverrides": {
+        "brick": "#7f6858",
+        "greyBrick": "#8f5a48",
+        "sandstone": "#6a453d",
+        "red": "#a05a42",
+        "slate": "#5b5b5a",
+        "ochre": "#e4e2d8",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#b0ab9d",
+        "concrete": "#7b8c92",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#4a4643"
+      },
+      "attribution": {
+        "title": "Spaarndammerstraat 612 (1911)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8795177,
+              52.3899593
+            ],
+            [
+              4.8794722,
+              52.3899456
+            ],
+            [
+              4.8791988,
+              52.3898636
+            ],
+            [
+              4.8792358,
+              52.3898178
+            ],
+            [
+              4.8792316,
+              52.3898165
+            ],
+            [
+              4.8792537,
+              52.3897891
+            ],
+            [
+              4.8792579,
+              52.3897904
+            ],
+            [
+              4.8792969,
+              52.3897422
+            ],
+            [
+              4.8794551,
+              52.3897897
+            ],
+            [
+              4.8796157,
+              52.3898379
+            ],
+            [
+              4.8795177,
+              52.3899593
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -10.869773864746094,
+          0,
+          -8.25615119934082
+        ],
+        "max": [
+          3.80349063873291,
+          15.479999542236328,
+          5.1148223876953125
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87935356,
+          52.38983522
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 14.673264503479004,
+        "heightMetres": 15.479999542236328,
+        "depthMetres": 13.370973587036133,
+        "depthCoverage": 0.4708089291209906
+      },
+      "triangles": 1653,
+      "bytes": 39904,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "ef787bb03418b417",
+        "buildVersion": 6,
+        "bytes": 11176,
+        "triangles": 277,
+        "cap": 320
+      }
+    },
+    "spa-460": {
+      "id": "spa-460",
+      "name": "Spaarndammerstraat 460",
+      "modelUrl": "./models/spa-460.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012160377"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88034941,
+          52.38867385
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 27.5,
+        "widthMetres": 30.6
+      },
+      "surveyed": {
+        "anchor": [
+          4.88034941,
+          52.38867385
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1902,
+      "materialOverrides": {
+        "brick": "#7f6858",
+        "greyBrick": "#8f5a48",
+        "sandstone": "#6a453d",
+        "red": "#a05a42",
+        "slate": "#5b5b5a",
+        "ochre": "#e4e2d8",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#b0ab9d",
+        "concrete": "#7b8c92",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#4a4643"
+      },
+      "attribution": {
+        "title": "Spaarndammerstraat 460 (1902)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8805604,
+              52.3886877
+            ],
+            [
+              4.8805536,
+              52.388696
+            ],
+            [
+              4.8805469,
+              52.3887044
+            ],
+            [
+              4.8804454,
+              52.3888312
+            ],
+            [
+              4.8801123,
+              52.3887312
+            ],
+            [
+              4.88011,
+              52.3887307
+            ],
+            [
+              4.8802283,
+              52.3885834
+            ],
+            [
+              4.8802349,
+              52.3885852
+            ],
+            [
+              4.8802356,
+              52.3885845
+            ],
+            [
+              4.8804098,
+              52.3886368
+            ],
+            [
+              4.8804063,
+              52.3886412
+            ],
+            [
+              4.8805604,
+              52.3886877
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -16.422103881835938,
+          0,
+          -11.438909530639648
+        ],
+        "max": [
+          2.0366837978363037,
+          16.18000030517578,
+          10.08824348449707
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88034941,
+          52.38867385
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 21.52715301513672,
+        "heightMetres": 16.18000030517578,
+        "depthMetres": 18.45878767967224,
+        "depthCoverage": 0.6032283555448444
+      },
+      "triangles": 2870,
+      "bytes": 54864,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "86a0fbb586681863",
+        "buildVersion": 6,
+        "bytes": 11292,
+        "triangles": 320,
+        "cap": 320
+      }
+    },
+    "spa-50-34": {
+      "id": "spa-50-34",
+      "name": "Spaarndammerstraat 50-34",
+      "modelUrl": "./models/spa-50-34.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012107171",
+        "NL.IMBAG.Pand.0363100012136611",
+        "NL.IMBAG.Pand.0363100012134155",
+        "NL.IMBAG.Pand.0363100012233661",
+        "NL.IMBAG.Pand.0363100012233439"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88113858,
+          52.3876597
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 45.4,
+        "widthMetres": 32.9
+      },
+      "surveyed": {
+        "anchor": [
+          4.88113858,
+          52.3876597
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1912,
+      "materialOverrides": {
+        "brick": "#7f6858",
+        "greyBrick": "#8f5a48",
+        "sandstone": "#6a453d",
+        "red": "#a05a42",
+        "slate": "#5b5b5a",
+        "ochre": "#e4e2d8",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#b0ab9d",
+        "concrete": "#7b8c92",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#4a4643"
+      },
+      "attribution": {
+        "title": "Spaarndammerstraat 50-34 (1912)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8812024,
+                52.3876791
+              ],
+              [
+                4.8811879,
+                52.3876971
+              ],
+              [
+                4.881142,
+                52.3876833
+              ],
+              [
+                4.8811282,
+                52.3877006
+              ],
+              [
+                4.8809781,
+                52.3876554
+              ],
+              [
+                4.8810354,
+                52.387584
+              ],
+              [
+                4.8811855,
+                52.3876292
+              ],
+              [
+                4.881171,
+                52.3876473
+              ],
+              [
+                4.8812168,
+                52.3876612
+              ],
+              [
+                4.8812024,
+                52.3876791
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8811855,
+                52.3876292
+              ],
+              [
+                4.8810354,
+                52.387584
+              ],
+              [
+                4.881094,
+                52.3875109
+              ],
+              [
+                4.8812442,
+                52.3875561
+              ],
+              [
+                4.8812901,
+                52.3875699
+              ],
+              [
+                4.881246,
+                52.3876249
+              ],
+              [
+                4.8812001,
+                52.3876111
+              ],
+              [
+                4.8811855,
+                52.3876292
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8813212,
+                52.3875313
+              ],
+              [
+                4.8813051,
+                52.3875513
+              ],
+              [
+                4.8812592,
+                52.3875375
+              ],
+              [
+                4.8812442,
+                52.3875561
+              ],
+              [
+                4.881094,
+                52.3875109
+              ],
+              [
+                4.8811523,
+                52.3874384
+              ],
+              [
+                4.8813025,
+                52.3874836
+              ],
+              [
+                4.8812877,
+                52.3875021
+              ],
+              [
+                4.8813335,
+                52.3875159
+              ],
+              [
+                4.8813212,
+                52.3875313
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8814413,
+                52.3874352
+              ],
+              [
+                4.8814134,
+                52.3874699
+              ],
+              [
+                4.8813789,
+                52.3874595
+              ],
+              [
+                4.8813633,
+                52.3874789
+              ],
+              [
+                4.8813174,
+                52.3874651
+              ],
+              [
+                4.8813025,
+                52.3874836
+              ],
+              [
+                4.8811523,
+                52.3874384
+              ],
+              [
+                4.8812105,
+                52.3873658
+              ],
+              [
+                4.8813609,
+                52.387411
+              ],
+              [
+                4.8814413,
+                52.3874352
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8813609,
+                52.387411
+              ],
+              [
+                4.8812106,
+                52.3873658
+              ],
+              [
+                4.8812685,
+                52.3872935
+              ],
+              [
+                4.8814648,
+                52.3873526
+              ],
+              [
+                4.8814216,
+                52.3874063
+              ],
+              [
+                4.8813757,
+                52.3873925
+              ],
+              [
+                4.8813609,
+                52.387411
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -11.455385208129883,
+          0,
+          -4.591615200042725
+        ],
+        "max": [
+          18.9168643951416,
+          15.180000305175781,
+          40.991249084472656
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88113858,
+          52.3876597
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 45.58286428451538,
+        "heightMetres": 15.180000305175781,
+        "depthMetres": 30.372249603271484,
+        "depthCoverage": 0.9231686809505011
+      },
+      "triangles": 23393,
+      "bytes": 302588,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "712b8b804bcd40d1",
+        "buildVersion": 3,
+        "bytes": 133616,
+        "triangles": 7445,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "712b8b804bcd40d1",
+        "buildVersion": 6,
+        "bytes": 11916,
+        "triangles": 312,
+        "cap": 320
+      }
+    },
+    "spa-30-18": {
+      "id": "spa-30-18",
+      "name": "Spaarndammerstraat 30-18",
+      "modelUrl": "./models/spa-30-18.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012087659",
+        "NL.IMBAG.Pand.0363100012145022",
+        "NL.IMBAG.Pand.0363100012071868",
+        "NL.IMBAG.Pand.0363100012118476",
+        "NL.IMBAG.Pand.0363100012113240",
+        "NL.IMBAG.Pand.0363100012071691"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88146249,
+          52.38721293
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 48.3,
+        "widthMetres": 40.8
+      },
+      "surveyed": {
+        "anchor": [
+          4.88146249,
+          52.38721293
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1909,
+      "materialOverrides": {
+        "brick": "#7f6858",
+        "greyBrick": "#8f5a48",
+        "sandstone": "#6a453d",
+        "red": "#a05a42",
+        "slate": "#5b5b5a",
+        "ochre": "#e4e2d8",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#b0ab9d",
+        "concrete": "#7b8c92",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#4a4643"
+      },
+      "attribution": {
+        "title": "Spaarndammerstraat 30-18 (1909)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8814574,
+                52.3872531
+              ],
+              [
+                4.8813314,
+                52.3872152
+              ],
+              [
+                4.8813864,
+                52.3871467
+              ],
+              [
+                4.8815125,
+                52.3871846
+              ],
+              [
+                4.8814979,
+                52.3872028
+              ],
+              [
+                4.8815361,
+                52.3872143
+              ],
+              [
+                4.8815082,
+                52.3872491
+              ],
+              [
+                4.88147,
+                52.3872376
+              ],
+              [
+                4.8814574,
+                52.3872531
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8815125,
+                52.3871846
+              ],
+              [
+                4.8813864,
+                52.3871467
+              ],
+              [
+                4.8814355,
+                52.3870857
+              ],
+              [
+                4.8814446,
+                52.3870798
+              ],
+              [
+                4.8815671,
+                52.3871167
+              ],
+              [
+                4.8815546,
+                52.3871322
+              ],
+              [
+                4.8815928,
+                52.3871437
+              ],
+              [
+                4.881565,
+                52.3871784
+              ],
+              [
+                4.8815267,
+                52.3871669
+              ],
+              [
+                4.8815125,
+                52.3871846
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8816623,
+                52.3870661
+              ],
+              [
+                4.8816396,
+                52.3870807
+              ],
+              [
+                4.8816703,
+                52.3870986
+              ],
+              [
+                4.8816476,
+                52.3871133
+              ],
+              [
+                4.8816168,
+                52.3870954
+              ],
+              [
+                4.8815784,
+                52.3871201
+              ],
+              [
+                4.8815671,
+                52.3871167
+              ],
+              [
+                4.8814446,
+                52.3870798
+              ],
+              [
+                4.8815592,
+                52.3870061
+              ],
+              [
+                4.8816623,
+                52.3870661
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8816623,
+                52.3870661
+              ],
+              [
+                4.8815592,
+                52.3870061
+              ],
+              [
+                4.8816503,
+                52.3869474
+              ],
+              [
+                4.8817534,
+                52.3870074
+              ],
+              [
+                4.8817306,
+                52.3870221
+              ],
+              [
+                4.8817614,
+                52.38704
+              ],
+              [
+                4.8817159,
+                52.3870693
+              ],
+              [
+                4.8816851,
+                52.3870514
+              ],
+              [
+                4.8816623,
+                52.3870661
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8817534,
+                52.3870074
+              ],
+              [
+                4.8816503,
+                52.3869474
+              ],
+              [
+                4.8817028,
+                52.3869136
+              ],
+              [
+                4.8817414,
+                52.3868888
+              ],
+              [
+                4.8818445,
+                52.3869488
+              ],
+              [
+                4.8818217,
+                52.3869635
+              ],
+              [
+                4.8818525,
+                52.3869814
+              ],
+              [
+                4.881807,
+                52.3870107
+              ],
+              [
+                4.8817762,
+                52.3869928
+              ],
+              [
+                4.8817534,
+                52.3870074
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8819347,
+                52.3868908
+              ],
+              [
+                4.8819128,
+                52.3869048
+              ],
+              [
+                4.8819339,
+                52.3869171
+              ],
+              [
+                4.8819344,
+                52.3869287
+              ],
+              [
+                4.881898,
+                52.386952
+              ],
+              [
+                4.8818673,
+                52.3869341
+              ],
+              [
+                4.8818445,
+                52.3869488
+              ],
+              [
+                4.8817414,
+                52.3868888
+              ],
+              [
+                4.8818213,
+                52.3868374
+              ],
+              [
+                4.8818712,
+                52.3868206
+              ],
+              [
+                4.8819347,
+                52.3868908
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -9.437105178833008,
+          0,
+          -5.316205978393555
+        ],
+        "max": [
+          33.155189514160156,
+          16.68000030517578,
+          44.35394287109375
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88146249,
+          52.38721293
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 49.670148849487305,
+        "heightMetres": 16.68000030517578,
+        "depthMetres": 42.592294692993164,
+        "depthCoverage": 1.0439287914949307
+      },
+      "triangles": 11280,
+      "bytes": 153816,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "ebb10fd258a41da5",
+        "buildVersion": 2,
+        "bytes": 83120,
+        "triangles": 3914
+      },
+      "lod2": {
+        "sourceHash": "ebb10fd258a41da5",
+        "buildVersion": 6,
+        "bytes": 11496,
+        "triangles": 297,
+        "cap": 320
+      }
+    },
+    "spa-14-12": {
+      "id": "spa-14-12",
+      "name": "Spaarndammerstraat 14-12",
+      "modelUrl": "./models/spa-14-12.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012233615",
+        "NL.IMBAG.Pand.0363100012237387"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88207197,
+          52.38682545
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 18.6,
+        "widthMetres": 20.4
+      },
+      "surveyed": {
+        "anchor": [
+          4.88207197,
+          52.38682545
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1912,
+      "materialOverrides": {
+        "brick": "#7f6858",
+        "greyBrick": "#8f5a48",
+        "sandstone": "#6a453d",
+        "red": "#a05a42",
+        "slate": "#5b5b5a",
+        "ochre": "#e4e2d8",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#b0ab9d",
+        "concrete": "#7b8c92",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#4a4643"
+      },
+      "attribution": {
+        "title": "Spaarndammerstraat 14-12 (1912)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8821493,
+                52.3868258
+              ],
+              [
+                4.8821202,
+                52.3868356
+              ],
+              [
+                4.8821407,
+                52.3868583
+              ],
+              [
+                4.8820828,
+                52.3868778
+              ],
+              [
+                4.8820624,
+                52.3868552
+              ],
+              [
+                4.8820334,
+                52.3868647
+              ],
+              [
+                4.881965,
+                52.386789
+              ],
+              [
+                4.8820132,
+                52.3867727
+              ],
+              [
+                4.8820808,
+                52.38675
+              ],
+              [
+                4.8821493,
+                52.3868258
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8822648,
+                52.3867865
+              ],
+              [
+                4.8822358,
+                52.3867963
+              ],
+              [
+                4.8822565,
+                52.3868192
+              ],
+              [
+                4.8821986,
+                52.3868387
+              ],
+              [
+                4.8821781,
+                52.3868161
+              ],
+              [
+                4.8821493,
+                52.3868258
+              ],
+              [
+                4.8820808,
+                52.38675
+              ],
+              [
+                4.8821966,
+                52.386711
+              ],
+              [
+                4.8822648,
+                52.3867865
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -7.622533798217773,
+          0,
+          -6.031639099121094
+        ],
+        "max": [
+          14.007655143737793,
+          16.18000030517578,
+          13.294561386108398
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88207197,
+          52.38682545
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 21.630188941955566,
+        "heightMetres": 16.18000030517578,
+        "depthMetres": 19.326200485229492,
+        "depthCoverage": 0.9473627688837987
+      },
+      "triangles": 6180,
+      "bytes": 96012,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "ce7823e88aa2e712",
+        "buildVersion": 2,
+        "bytes": 48960,
+        "triangles": 1936
+      },
+      "lod2": {
+        "sourceHash": "ce7823e88aa2e712",
+        "buildVersion": 6,
+        "bytes": 9732,
+        "triangles": 277,
+        "cap": 320
+      }
+    },
+    "spa-69-83": {
+      "id": "spa-69-83",
+      "name": "Spaarndammerstraat 69-83",
+      "modelUrl": "./models/spa-69-83.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012236461",
+        "NL.IMBAG.Pand.0363100012105975",
+        "NL.IMBAG.Pand.0363100012093478"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87884477,
+          52.3895561
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 52.5,
+        "widthMetres": 41.2
+      },
+      "surveyed": {
+        "anchor": [
+          4.87884477,
+          52.3895561
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1908,
+      "materialOverrides": {
+        "brick": "#7f6858",
+        "greyBrick": "#8f5a48",
+        "sandstone": "#6a453d",
+        "red": "#a05a42",
+        "slate": "#5b5b5a",
+        "ochre": "#e4e2d8",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#b0ab9d",
+        "concrete": "#7b8c92",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#4a4643"
+      },
+      "attribution": {
+        "title": "Spaarndammerstraat 69-83 (1908)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8789406,
+                52.389775
+              ],
+              [
+                4.8787531,
+                52.3897203
+              ],
+              [
+                4.8785884,
+                52.3896706
+              ],
+              [
+                4.8787302,
+                52.3894946
+              ],
+              [
+                4.8787836,
+                52.3894283
+              ],
+              [
+                4.8788715,
+                52.3894548
+              ],
+              [
+                4.8788902,
+                52.3894604
+              ],
+              [
+                4.8789108,
+                52.3894666
+              ],
+              [
+                4.8791346,
+                52.3895341
+              ],
+              [
+                4.8789406,
+                52.389775
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8789406,
+                52.389775
+              ],
+              [
+                4.8788887,
+                52.3898395
+              ],
+              [
+                4.8786446,
+                52.3897811
+              ],
+              [
+                4.8786571,
+                52.3897615
+              ],
+              [
+                4.8787548,
+                52.3897847
+              ],
+              [
+                4.8787822,
+                52.3897507
+              ],
+              [
+                4.8787391,
+                52.3897377
+              ],
+              [
+                4.8787531,
+                52.3897203
+              ],
+              [
+                4.8789406,
+                52.389775
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8788887,
+                52.3898395
+              ],
+              [
+                4.87884,
+                52.3899
+              ],
+              [
+                4.8786613,
+                52.3898575
+              ],
+              [
+                4.8785262,
+                52.3898253
+              ],
+              [
+                4.8785636,
+                52.3897665
+              ],
+              [
+                4.8785662,
+                52.3897623
+              ],
+              [
+                4.8786446,
+                52.3897811
+              ],
+              [
+                4.8788887,
+                52.3898395
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          null,
+          null,
+          null
+        ],
+        "max": [
+          null,
+          null,
+          null
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87884477,
+          52.3895561
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": null,
+        "heightMetres": null,
+        "depthMetres": null,
+        "depthCoverage": null
+      },
+      "triangles": 14544,
+      "bytes": 194680,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "b60900bbc0e78d1c",
+        "buildVersion": 2,
+        "bytes": 94992,
+        "triangles": 4465
+      },
+      "lod2": {
+        "sourceHash": "b60900bbc0e78d1c",
+        "buildVersion": 6,
+        "bytes": 13340,
+        "triangles": 311,
+        "cap": 320
+      }
+    },
+    "spa-85-111": {
+      "id": "spa-85-111",
+      "name": "Spaarndammerstraat 85-111",
+      "modelUrl": "./models/spa-85-111.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012138368",
+        "NL.IMBAG.Pand.0363100012138367",
+        "NL.IMBAG.Pand.0363100012139630",
+        "NL.IMBAG.Pand.0363100012161608"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87870174,
+          52.38991299
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 78.7,
+        "widthMetres": 44.8
+      },
+      "surveyed": {
+        "anchor": [
+          4.87870174,
+          52.38991299
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1911,
+      "materialOverrides": {
+        "brick": "#7f6858",
+        "greyBrick": "#8f5a48",
+        "sandstone": "#6a453d",
+        "red": "#a05a42",
+        "slate": "#5b5b5a",
+        "ochre": "#e4e2d8",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#b0ab9d",
+        "concrete": "#7b8c92",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#4a4643"
+      },
+      "attribution": {
+        "title": "Spaarndammerstraat 85-111 (1911)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8787853,
+                52.3899679
+              ],
+              [
+                4.8786066,
+                52.3899254
+              ],
+              [
+                4.8786156,
+                52.3899142
+              ],
+              [
+                4.8786613,
+                52.3898575
+              ],
+              [
+                4.87884,
+                52.3899
+              ],
+              [
+                4.8787853,
+                52.3899679
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8787311,
+                52.3900352
+              ],
+              [
+                4.8785519,
+                52.3899933
+              ],
+              [
+                4.8785831,
+                52.3899545
+              ],
+              [
+                4.8785568,
+                52.3899469
+              ],
+              [
+                4.8785285,
+                52.3899835
+              ],
+              [
+                4.8783903,
+                52.3899435
+              ],
+              [
+                4.8784828,
+                52.3898237
+              ],
+              [
+                4.878621,
+                52.3898636
+              ],
+              [
+                4.8785881,
+                52.3899063
+              ],
+              [
+                4.8786156,
+                52.3899142
+              ],
+              [
+                4.8786066,
+                52.3899254
+              ],
+              [
+                4.8787853,
+                52.3899679
+              ],
+              [
+                4.8787311,
+                52.3900352
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8786605,
+                52.3901239
+              ],
+              [
+                4.8785005,
+                52.3900758
+              ],
+              [
+                4.8784181,
+                52.3900611
+              ],
+              [
+                4.8783613,
+                52.390051
+              ],
+              [
+                4.8784298,
+                52.3899649
+              ],
+              [
+                4.8785519,
+                52.3899933
+              ],
+              [
+                4.8787311,
+                52.3900352
+              ],
+              [
+                4.8786605,
+                52.3901239
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8783373,
+                52.3905304
+              ],
+              [
+                4.8782295,
+                52.3904979
+              ],
+              [
+                4.878261,
+                52.3904584
+              ],
+              [
+                4.878239,
+                52.3904519
+              ],
+              [
+                4.8782086,
+                52.3904428
+              ],
+              [
+                4.8782413,
+                52.3904017
+              ],
+              [
+                4.8782747,
+                52.3903598
+              ],
+              [
+                4.8783058,
+                52.3903206
+              ],
+              [
+                4.8781773,
+                52.3902824
+              ],
+              [
+                4.8782419,
+                52.3902011
+              ],
+              [
+                4.8783705,
+                52.3902393
+              ],
+              [
+                4.878403,
+                52.3901985
+              ],
+              [
+                4.8784348,
+                52.3901584
+              ],
+              [
+                4.8785949,
+                52.3902065
+              ],
+              [
+                4.8783373,
+                52.3905304
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -32.511817932128906,
+          0,
+          -68.88583374023438
+        ],
+        "max": [
+          9.45401668548584,
+          16.18000030517578,
+          6.526098251342773
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87870174,
+          52.38991299
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 75.41193199157715,
+        "heightMetres": 16.18000030517578,
+        "depthMetres": 41.965834617614746,
+        "depthCoverage": 0.9367373798574721
+      },
+      "triangles": 14525,
+      "bytes": 191320,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "3539a45498135354",
+        "buildVersion": 2,
+        "bytes": 91732,
+        "triangles": 4543
+      },
+      "lod2": {
+        "sourceHash": "3539a45498135354",
+        "buildVersion": 6,
+        "bytes": 16196,
+        "triangles": 491,
+        "cap": 320
+      }
+    },
+    "spa-29-33": {
+      "id": "spa-29-33",
+      "name": "Spaarndammerstraat 29-33",
+      "modelUrl": "./models/spa-29-33.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012159391",
+        "NL.IMBAG.Pand.0363100012164384",
+        "NL.IMBAG.Pand.0363100012162969"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87984396,
+          52.38851872
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 22,
+        "widthMetres": 19.6
+      },
+      "surveyed": {
+        "anchor": [
+          4.87984396,
+          52.38851872
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1901,
+      "materialOverrides": {
+        "brick": "#7f6858",
+        "greyBrick": "#8f5a48",
+        "sandstone": "#6a453d",
+        "red": "#a05a42",
+        "slate": "#5b5b5a",
+        "ochre": "#e4e2d8",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#b0ab9d",
+        "concrete": "#7b8c92",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#4a4643"
+      },
+      "attribution": {
+        "title": "Spaarndammerstraat 29-33 (1901)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8799499,
+                52.3885207
+              ],
+              [
+                4.8799111,
+                52.3885691
+              ],
+              [
+                4.879738,
+                52.3885167
+              ],
+              [
+                4.8797768,
+                52.3884683
+              ],
+              [
+                4.8799499,
+                52.3885207
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8799111,
+                52.3885691
+              ],
+              [
+                4.8798724,
+                52.3886176
+              ],
+              [
+                4.8796993,
+                52.3885652
+              ],
+              [
+                4.879738,
+                52.3885168
+              ],
+              [
+                4.8799111,
+                52.3885691
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8798724,
+                52.3886176
+              ],
+              [
+                4.8798336,
+                52.388666
+              ],
+              [
+                4.8796605,
+                52.3886136
+              ],
+              [
+                4.8796993,
+                52.3885652
+              ],
+              [
+                4.8798724,
+                52.3886176
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -10.955121994018555,
+          0,
+          -16.67330551147461
+        ],
+        "max": [
+          7.727381229400635,
+          15.470000267028809,
+          4.811389446258545
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87984396,
+          52.38851872
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 21.484694957733154,
+        "heightMetres": 15.470000267028809,
+        "depthMetres": 18.68250322341919,
+        "depthCoverage": 0.9531889399703667
+      },
+      "triangles": 4512,
+      "bytes": 74996,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "cb293af375bd3c0e",
+        "buildVersion": 2,
+        "bytes": 46036,
+        "triangles": 1881
+      },
+      "lod2": {
+        "sourceHash": "cb293af375bd3c0e",
+        "buildVersion": 6,
+        "bytes": 9104,
+        "triangles": 305,
+        "cap": 320
+      }
+    },
+    "spa-11-13": {
+      "id": "spa-11-13",
+      "name": "Spaarndammerstraat 11-13",
+      "modelUrl": "./models/spa-11-13.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012162470"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88038882,
+          52.38775207
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 27.3,
+        "widthMetres": 30.6
+      },
+      "surveyed": {
+        "anchor": [
+          4.88038882,
+          52.38775207
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1902,
+      "materialOverrides": {
+        "brick": "#7f6858",
+        "greyBrick": "#8f5a48",
+        "sandstone": "#6a453d",
+        "red": "#a05a42",
+        "slate": "#5b5b5a",
+        "ochre": "#e4e2d8",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#b0ab9d",
+        "concrete": "#7b8c92",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#4a4643"
+      },
+      "attribution": {
+        "title": "Spaarndammerstraat 11-13 (1902)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8801286,
+              52.3877759
+            ],
+            [
+              4.8802093,
+              52.3876757
+            ],
+            [
+              4.8801895,
+              52.3876697
+            ],
+            [
+              4.8802175,
+              52.387635
+            ],
+            [
+              4.8803391,
+              52.3876717
+            ],
+            [
+              4.8803138,
+              52.3877031
+            ],
+            [
+              4.8803182,
+              52.3877044
+            ],
+            [
+              4.8802979,
+              52.3877297
+            ],
+            [
+              4.8802993,
+              52.3877301
+            ],
+            [
+              4.8802846,
+              52.3877483
+            ],
+            [
+              4.8803713,
+              52.3877745
+            ],
+            [
+              4.8804023,
+              52.3877359
+            ],
+            [
+              4.8803971,
+              52.3877343
+            ],
+            [
+              4.8804179,
+              52.3877085
+            ],
+            [
+              4.8804724,
+              52.387725
+            ],
+            [
+              4.8804838,
+              52.3877108
+            ],
+            [
+              4.8805734,
+              52.3877386
+            ],
+            [
+              4.8805745,
+              52.3877373
+            ],
+            [
+              4.8805788,
+              52.3877386
+            ],
+            [
+              4.880567,
+              52.3877532
+            ],
+            [
+              4.8805699,
+              52.3877541
+            ],
+            [
+              4.8805478,
+              52.3877815
+            ],
+            [
+              4.8805464,
+              52.3877811
+            ],
+            [
+              4.8804663,
+              52.3878798
+            ],
+            [
+              4.8804649,
+              52.3878794
+            ],
+            [
+              4.8804636,
+              52.387881
+            ],
+            [
+              4.8803233,
+              52.387838
+            ],
+            [
+              4.8802276,
+              52.3878087
+            ],
+            [
+              4.8802295,
+              52.3878063
+            ],
+            [
+              4.8801286,
+              52.3877759
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -4.963761329650879,
+          0,
+          -14.396934509277344
+        ],
+        "max": [
+          11.158740043640137,
+          16.979999542236328,
+          1.9168777465820312
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88038882,
+          52.38775207
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 16.313812255859375,
+        "heightMetres": 16.979999542236328,
+        "depthMetres": 16.122501373291016,
+        "depthCoverage": 0.5268791298461116
+      },
+      "triangles": 2184,
+      "bytes": 42004,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "7e9622b9f9170d64",
+        "buildVersion": 6,
+        "bytes": 9708,
+        "triangles": 316,
+        "cap": 320
+      }
+    },
+    "spa-23-25": {
+      "id": "spa-23-25",
+      "name": "Spaarndammerstraat 23-25",
+      "modelUrl": "./models/spa-23-25.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012153255"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87992067,
+          52.38839694
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 16.1,
+        "widthMetres": 16.8
+      },
+      "surveyed": {
+        "anchor": [
+          4.87992067,
+          52.38839694
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1882,
+      "materialOverrides": {
+        "brick": "#7f6858",
+        "greyBrick": "#8f5a48",
+        "sandstone": "#6a453d",
+        "red": "#a05a42",
+        "slate": "#5b5b5a",
+        "ochre": "#e4e2d8",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#b0ab9d",
+        "concrete": "#7b8c92",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#4a4643"
+      },
+      "attribution": {
+        "title": "Spaarndammerstraat 23-25 (1882)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8799872,
+              52.3884745
+            ],
+            [
+              4.8798141,
+              52.3884221
+            ],
+            [
+              4.8798514,
+              52.388376
+            ],
+            [
+              4.8798887,
+              52.3883298
+            ],
+            [
+              4.8800619,
+              52.3883822
+            ],
+            [
+              4.8799872,
+              52.3884745
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -5.753442287445068,
+          0,
+          -8.885357856750488
+        ],
+        "max": [
+          10.11653995513916,
+          17.280000686645508,
+          6.736250877380371
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87992067,
+          52.38839694
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 15.869982242584229,
+        "heightMetres": 17.280000686645508,
+        "depthMetres": 15.62160873413086,
+        "depthCoverage": 0.9298576627458844
+      },
+      "triangles": 2360,
+      "bytes": 45788,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "beae9f40744743e0",
+        "buildVersion": 6,
+        "bytes": 9936,
+        "triangles": 320,
+        "cap": 320
+      }
+    },
+    "spa-57-63": {
+      "id": "spa-57-63",
+      "name": "Spaarndammerstraat 57-63",
+      "modelUrl": "./models/spa-57-63.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012153837",
+        "NL.IMBAG.Pand.0363100012070877",
+        "NL.IMBAG.Pand.0363100012137862"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.8792586,
+          52.38924599
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 28.5,
+        "widthMetres": 22.1
+      },
+      "surveyed": {
+        "anchor": [
+          4.8792586,
+          52.38924599
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1942,
+      "materialOverrides": {
+        "brick": "#7f6858",
+        "greyBrick": "#8f5a48",
+        "sandstone": "#6a453d",
+        "red": "#a05a42",
+        "slate": "#5b5b5a",
+        "ochre": "#e4e2d8",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#b0ab9d",
+        "concrete": "#7b8c92",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#4a4643"
+      },
+      "attribution": {
+        "title": "Spaarndammerstraat 57-63 (1942)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8793655,
+                52.3892474
+              ],
+              [
+                4.8793257,
+                52.3892969
+              ],
+              [
+                4.8791518,
+                52.3892443
+              ],
+              [
+                4.8791913,
+                52.3891953
+              ],
+              [
+                4.8793655,
+                52.3892474
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.879251,
+                52.3893896
+              ],
+              [
+                4.8790927,
+                52.3893422
+              ],
+              [
+                4.8790405,
+                52.3893265
+              ],
+              [
+                4.8790778,
+                52.3892802
+              ],
+              [
+                4.8791154,
+                52.3892335
+              ],
+              [
+                4.8791518,
+                52.3892443
+              ],
+              [
+                4.8793257,
+                52.3892969
+              ],
+              [
+                4.879251,
+                52.3893896
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8792015,
+                52.3894511
+              ],
+              [
+                4.8790634,
+                52.3894094
+              ],
+              [
+                4.8790434,
+                52.3894034
+              ],
+              [
+                4.8790927,
+                52.3893422
+              ],
+              [
+                4.879251,
+                52.3893896
+              ],
+              [
+                4.8792015,
+                52.3894511
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -14.078399658203125,
+          0,
+          -22.876171112060547
+        ],
+        "max": [
+          7.796893119812012,
+          16.25,
+          4.897480010986328
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.8792586,
+          52.38924599
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 27.773651123046875,
+        "heightMetres": 16.25,
+        "depthMetres": 21.875292778015137,
+        "depthCoverage": 0.9898322523988748
+      },
+      "triangles": 4380,
+      "bytes": 73368,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "610c8e7a797c459e",
+        "buildVersion": 2,
+        "bytes": 51688,
+        "triangles": 1998
+      },
+      "lod2": {
+        "sourceHash": "610c8e7a797c459e",
+        "buildVersion": 6,
+        "bytes": 10852,
+        "triangles": 273,
+        "cap": 320
+      }
+    },
+    "spa-139-149": {
+      "id": "spa-139-149",
+      "name": "Spaarndammerstraat 139-149",
+      "modelUrl": "./models/spa-139-149.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012101946",
+        "NL.IMBAG.Pand.0363100012233623",
+        "NL.IMBAG.Pand.0363100012236797"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87788502,
+          52.39116867
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 39.6,
+        "widthMetres": 35.7
+      },
+      "surveyed": {
+        "anchor": [
+          4.87788502,
+          52.39116867
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1915,
+      "materialOverrides": {
+        "brick": "#7f6858",
+        "greyBrick": "#8f5a48",
+        "sandstone": "#6a453d",
+        "red": "#a05a42",
+        "slate": "#5b5b5a",
+        "ochre": "#e4e2d8",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#b0ab9d",
+        "concrete": "#7b8c92",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#4a4643"
+      },
+      "attribution": {
+        "title": "Spaarndammerstraat 139-149 (1915)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8780262,
+                52.3912413
+              ],
+              [
+                4.8777318,
+                52.3911506
+              ],
+              [
+                4.8777512,
+                52.3911225
+              ],
+              [
+                4.8778702,
+                52.3911547
+              ],
+              [
+                4.8780458,
+                52.3911743
+              ],
+              [
+                4.8780262,
+                52.3912413
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8779997,
+                52.3913312
+              ],
+              [
+                4.8779718,
+                52.3914259
+              ],
+              [
+                4.8778201,
+                52.3913782
+              ],
+              [
+                4.8776822,
+                52.3913376
+              ],
+              [
+                4.8777181,
+                52.3912952
+              ],
+              [
+                4.8775205,
+                52.3912351
+              ],
+              [
+                4.8775526,
+                52.3911976
+              ],
+              [
+                4.8777502,
+                52.3912574
+              ],
+              [
+                4.8777578,
+                52.3912597
+              ],
+              [
+                4.8778454,
+                52.3912855
+              ],
+              [
+                4.8778497,
+                52.3912863
+              ],
+              [
+                4.8779997,
+                52.3913312
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8779718,
+                52.3914259
+              ],
+              [
+                4.8779565,
+                52.3914797
+              ],
+              [
+                4.8776454,
+                52.391381
+              ],
+              [
+                4.8776822,
+                52.3913376
+              ],
+              [
+                4.8778201,
+                52.3913782
+              ],
+              [
+                4.8779718,
+                52.3914259
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -6.233017921447754,
+          0,
+          -34.70988464355469
+        ],
+        "max": [
+          11.644584655761719,
+          16.559999465942383,
+          1.40952467918396
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87788502,
+          52.39116867
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 36.11940932273865,
+        "heightMetres": 16.559999465942383,
+        "depthMetres": 17.877602577209473,
+        "depthCoverage": 0.5007731814344389
+      },
+      "triangles": 6386,
+      "bytes": 100812,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "1c6c189d4cd4fe35",
+        "buildVersion": 2,
+        "bytes": 53240,
+        "triangles": 2102
+      },
+      "lod2": {
+        "sourceHash": "1c6c189d4cd4fe35",
+        "buildVersion": 6,
+        "bytes": 11408,
+        "triangles": 279,
+        "cap": 320
+      }
+    },
+    "bee-81-91": {
+      "id": "bee-81-91",
+      "name": "Beethovenstraat 81-91",
+      "modelUrl": "./models/bee-81-91.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012103663",
+        "NL.IMBAG.Pand.0363100012136589",
+        "NL.IMBAG.Pand.0363100012070836"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87713484,
+          52.34669593
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 69.3,
+        "widthMetres": 19.8
+      },
+      "surveyed": {
+        "anchor": [
+          4.87713484,
+          52.34669593
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18.8,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1930,
+      "materialOverrides": {
+        "brick": "#8c746a",
+        "greyBrick": "#6a5a55",
+        "sandstone": "#7a675a",
+        "red": "#9a5844",
+        "slate": "#4d4b4c",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#9a9890",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#a48a5c",
+        "glass": "#3b4448",
+        "blue": "#4b413f"
+      },
+      "attribution": {
+        "title": "Beethovenstraat 81-91 (1930)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8772601,
+                52.3467765
+              ],
+              [
+                4.8770868,
+                52.34677
+              ],
+              [
+                4.8770787,
+                52.3467645
+              ],
+              [
+                4.8770827,
+                52.3467294
+              ],
+              [
+                4.8770716,
+                52.3467281
+              ],
+              [
+                4.8770712,
+                52.3467251
+              ],
+              [
+                4.8770606,
+                52.3466508
+              ],
+              [
+                4.8770521,
+                52.3465911
+              ],
+              [
+                4.8772177,
+                52.3465823
+              ],
+              [
+                4.877231,
+                52.3466676
+              ],
+              [
+                4.8772708,
+                52.3466699
+              ],
+              [
+                4.8772601,
+                52.3467765
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8772457,
+                52.3465806
+              ],
+              [
+                4.8772177,
+                52.3465823
+              ],
+              [
+                4.8770521,
+                52.3465911
+              ],
+              [
+                4.8770401,
+                52.3465142
+              ],
+              [
+                4.8770571,
+                52.3465132
+              ],
+              [
+                4.8770473,
+                52.3464501
+              ],
+              [
+                4.8770304,
+                52.3464511
+              ],
+              [
+                4.8770189,
+                52.3463775
+              ],
+              [
+                4.8772126,
+                52.3463662
+              ],
+              [
+                4.8772187,
+                52.346406
+              ],
+              [
+                4.8771989,
+                52.3464072
+              ],
+              [
+                4.8772062,
+                52.3464542
+              ],
+              [
+                4.877226,
+                52.346453
+              ],
+              [
+                4.8772288,
+                52.3464714
+              ],
+              [
+                4.8772317,
+                52.3464897
+              ],
+              [
+                4.8772115,
+                52.346491
+              ],
+              [
+                4.8772187,
+                52.3465384
+              ],
+              [
+                4.877239,
+                52.3465374
+              ],
+              [
+                4.8772457,
+                52.3465806
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8772126,
+                52.3463662
+              ],
+              [
+                4.8770189,
+                52.3463775
+              ],
+              [
+                4.8770075,
+                52.3463039
+              ],
+              [
+                4.8770244,
+                52.3463029
+              ],
+              [
+                4.8770147,
+                52.3462402
+              ],
+              [
+                4.8769978,
+                52.3462412
+              ],
+              [
+                4.8769858,
+                52.3461644
+              ],
+              [
+                4.8771797,
+                52.3461531
+              ],
+              [
+                4.8771857,
+                52.3461921
+              ],
+              [
+                4.8771659,
+                52.3461932
+              ],
+              [
+                4.8771738,
+                52.346244
+              ],
+              [
+                4.8771936,
+                52.3462429
+              ],
+              [
+                4.8771964,
+                52.3462612
+              ],
+              [
+                4.8771993,
+                52.3462796
+              ],
+              [
+                4.8771794,
+                52.3462807
+              ],
+              [
+                4.8771866,
+                52.3463276
+              ],
+              [
+                4.8772065,
+                52.3463264
+              ],
+              [
+                4.8772126,
+                52.3463662
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -11.122234344482422,
+          0,
+          -9.451827049255371
+        ],
+        "max": [
+          9.085880279541016,
+          20.979999542236328,
+          60.39936065673828
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87713484,
+          52.34669593
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 69.85118770599365,
+        "heightMetres": 20.979999542236328,
+        "depthMetres": 20.208114624023438,
+        "depthCoverage": 1.0206118496981533
+      },
+      "triangles": 14902,
+      "bytes": 195508,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "850bd3cd7c879c57",
+        "buildVersion": 2,
+        "bytes": 95228,
+        "triangles": 4587
+      },
+      "lod2": {
+        "sourceHash": "850bd3cd7c879c57",
+        "buildVersion": 6,
+        "bytes": 14508,
+        "triangles": 403,
+        "cap": 320
+      }
+    },
+    "bee-93-103": {
+      "id": "bee-93-103",
+      "name": "Beethovenstraat 93-103",
+      "modelUrl": "./models/bee-93-103.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012063884",
+        "NL.IMBAG.Pand.0363100012125462",
+        "NL.IMBAG.Pand.0363100012085412"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87709198,
+          52.34604952
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 73.3,
+        "widthMetres": 20.6
+      },
+      "surveyed": {
+        "anchor": [
+          4.87709198,
+          52.34604952
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18.8,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1930,
+      "materialOverrides": {
+        "brick": "#8c746a",
+        "greyBrick": "#6a5a55",
+        "sandstone": "#7a675a",
+        "red": "#9a5844",
+        "slate": "#4d4b4c",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#9a9890",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#a48a5c",
+        "glass": "#3b4448",
+        "blue": "#4b413f"
+      },
+      "attribution": {
+        "title": "Beethovenstraat 93-103 (1930)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8771797,
+                52.3461531
+              ],
+              [
+                4.8769858,
+                52.3461644
+              ],
+              [
+                4.8769739,
+                52.3460877
+              ],
+              [
+                4.8769909,
+                52.3460867
+              ],
+              [
+                4.8769812,
+                52.3460245
+              ],
+              [
+                4.8769643,
+                52.3460255
+              ],
+              [
+                4.8769522,
+                52.3459478
+              ],
+              [
+                4.8771463,
+                52.3459365
+              ],
+              [
+                4.8771529,
+                52.3459788
+              ],
+              [
+                4.877133,
+                52.34598
+              ],
+              [
+                4.8771401,
+                52.3460263
+              ],
+              [
+                4.8771601,
+                52.3460252
+              ],
+              [
+                4.8771632,
+                52.3460453
+              ],
+              [
+                4.8771661,
+                52.3460648
+              ],
+              [
+                4.8771463,
+                52.3460659
+              ],
+              [
+                4.8771539,
+                52.3461153
+              ],
+              [
+                4.8771737,
+                52.3461141
+              ],
+              [
+                4.8771797,
+                52.3461531
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8771463,
+                52.3459365
+              ],
+              [
+                4.8769522,
+                52.3459478
+              ],
+              [
+                4.8769401,
+                52.3458701
+              ],
+              [
+                4.8769571,
+                52.3458691
+              ],
+              [
+                4.8769471,
+                52.3458049
+              ],
+              [
+                4.8769302,
+                52.3458059
+              ],
+              [
+                4.8769184,
+                52.34573
+              ],
+              [
+                4.8771127,
+                52.3457187
+              ],
+              [
+                4.8771192,
+                52.3457611
+              ],
+              [
+                4.8770994,
+                52.3457622
+              ],
+              [
+                4.8771064,
+                52.3458074
+              ],
+              [
+                4.8771263,
+                52.3458063
+              ],
+              [
+                4.8771294,
+                52.3458267
+              ],
+              [
+                4.8771325,
+                52.345847
+              ],
+              [
+                4.8771127,
+                52.3458482
+              ],
+              [
+                4.8771199,
+                52.3458953
+              ],
+              [
+                4.8771398,
+                52.3458941
+              ],
+              [
+                4.8771463,
+                52.3459365
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8771127,
+                52.3457187
+              ],
+              [
+                4.8769184,
+                52.34573
+              ],
+              [
+                4.8769066,
+                52.3456542
+              ],
+              [
+                4.8769235,
+                52.3456532
+              ],
+              [
+                4.8769141,
+                52.3455926
+              ],
+              [
+                4.8768972,
+                52.3455936
+              ],
+              [
+                4.8768909,
+                52.3455533
+              ],
+              [
+                4.8768854,
+                52.3455177
+              ],
+              [
+                4.87708,
+                52.3455064
+              ],
+              [
+                4.8770865,
+                52.3455485
+              ],
+              [
+                4.8770666,
+                52.3455497
+              ],
+              [
+                4.8770733,
+                52.3455928
+              ],
+              [
+                4.8770931,
+                52.3455916
+              ],
+              [
+                4.8770964,
+                52.3456126
+              ],
+              [
+                4.8770996,
+                52.3456335
+              ],
+              [
+                4.8770797,
+                52.3456346
+              ],
+              [
+                4.8770863,
+                52.3456775
+              ],
+              [
+                4.8771062,
+                52.3456763
+              ],
+              [
+                4.8771127,
+                52.3457187
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -15.042235374450684,
+          0,
+          -12.94296932220459
+        ],
+        "max": [
+          5.998095512390137,
+          18.459999084472656,
+          60.40809631347656
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87709198,
+          52.34604952
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 73.35106563568115,
+        "heightMetres": 18.459999084472656,
+        "depthMetres": 21.04033088684082,
+        "depthCoverage": 1.0213752857689717
+      },
+      "triangles": 15818,
+      "bytes": 204548,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "2228397f6a0ad6f3",
+        "buildVersion": 2,
+        "bytes": 96300,
+        "triangles": 4620
+      },
+      "lod2": {
+        "sourceHash": "2228397f6a0ad6f3",
+        "buildVersion": 6,
+        "bytes": 13504,
+        "triangles": 359,
+        "cap": 320
+      }
+    },
+    "bee-105-119": {
+      "id": "bee-105-119",
+      "name": "Beethovenstraat 105-119",
+      "modelUrl": "./models/bee-105-119.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012151953",
+        "NL.IMBAG.Pand.0363100012065556",
+        "NL.IMBAG.Pand.0363100012101960",
+        "NL.IMBAG.Pand.0363100012065001"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.876994,
+          52.34539714
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 60.2,
+        "widthMetres": 19.2
+      },
+      "surveyed": {
+        "anchor": [
+          4.876994,
+          52.34539714
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18.8,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1930,
+      "materialOverrides": {
+        "brick": "#8c746a",
+        "greyBrick": "#6a5a55",
+        "sandstone": "#7a675a",
+        "red": "#9a5844",
+        "slate": "#4d4b4c",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#9a9890",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#a48a5c",
+        "glass": "#3b4448",
+        "blue": "#4b413f"
+      },
+      "attribution": {
+        "title": "Beethovenstraat 105-119 (1930)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.87708,
+                52.3455064
+              ],
+              [
+                4.8768854,
+                52.3455177
+              ],
+              [
+                4.8768736,
+                52.3454415
+              ],
+              [
+                4.8768905,
+                52.3454405
+              ],
+              [
+                4.8768809,
+                52.3453787
+              ],
+              [
+                4.876864,
+                52.3453797
+              ],
+              [
+                4.8768521,
+                52.3453035
+              ],
+              [
+                4.877027,
+                52.3452933
+              ],
+              [
+                4.8770469,
+                52.3452923
+              ],
+              [
+                4.8770534,
+                52.3453329
+              ],
+              [
+                4.8770334,
+                52.3453341
+              ],
+              [
+                4.8770405,
+                52.34538
+              ],
+              [
+                4.8770603,
+                52.3453788
+              ],
+              [
+                4.8770635,
+                52.3453992
+              ],
+              [
+                4.8770666,
+                52.3454197
+              ],
+              [
+                4.8770468,
+                52.3454208
+              ],
+              [
+                4.8770536,
+                52.3454653
+              ],
+              [
+                4.8770735,
+                52.3454642
+              ],
+              [
+                4.87708,
+                52.3455064
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.877027,
+                52.3452933
+              ],
+              [
+                4.8768521,
+                52.3453035
+              ],
+              [
+                4.8768365,
+                52.3452025
+              ],
+              [
+                4.8770114,
+                52.3451923
+              ],
+              [
+                4.877027,
+                52.3452933
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8770114,
+                52.3451923
+              ],
+              [
+                4.8768365,
+                52.3452025
+              ],
+              [
+                4.8768212,
+                52.3451048
+              ],
+              [
+                4.8768242,
+                52.3451047
+              ],
+              [
+                4.8769157,
+                52.3451002
+              ],
+              [
+                4.8769973,
+                52.3451006
+              ],
+              [
+                4.8770114,
+                52.3451923
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8770054,
+                52.3450891
+              ],
+              [
+                4.8770039,
+                52.3451001
+              ],
+              [
+                4.8769973,
+                52.3451006
+              ],
+              [
+                4.8769157,
+                52.3451002
+              ],
+              [
+                4.8768242,
+                52.3451047
+              ],
+              [
+                4.8768131,
+                52.3450508
+              ],
+              [
+                4.8768048,
+                52.3449758
+              ],
+              [
+                4.8770137,
+                52.3449839
+              ],
+              [
+                4.877003,
+                52.345089
+              ],
+              [
+                4.8770054,
+                52.3450891
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -13.850107192993164,
+          0,
+          -13.607633590698242
+        ],
+        "max": [
+          5.826623439788818,
+          22.68000030517578,
+          47.62046813964844
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.876994,
+          52.34539714
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 61.22810173034668,
+        "heightMetres": 22.68000030517578,
+        "depthMetres": 19.676730632781982,
+        "depthCoverage": 1.024829720457395
+      },
+      "triangles": 15069,
+      "bytes": 198232,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "39f615e7dffb5c16",
+        "buildVersion": 2,
+        "bytes": 94204,
+        "triangles": 4334
+      },
+      "lod2": {
+        "sourceHash": "39f615e7dffb5c16",
+        "buildVersion": 6,
+        "bytes": 12600,
+        "triangles": 339,
+        "cap": 320
+      }
+    },
+    "bee-148-132": {
+      "id": "bee-148-132",
+      "name": "Beethovenstraat 148-132",
+      "modelUrl": "./models/bee-148-132.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012083132",
+        "NL.IMBAG.Pand.0363100012083664",
+        "NL.IMBAG.Pand.0363100012132610",
+        "NL.IMBAG.Pand.0363100012143272",
+        "NL.IMBAG.Pand.0363100012085882"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87633932,
+          52.34550637
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 56.6,
+        "widthMetres": 19.2
+      },
+      "surveyed": {
+        "anchor": [
+          4.87633932,
+          52.34550637
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18.8,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1931,
+      "materialOverrides": {
+        "brick": "#90726a",
+        "greyBrick": "#6c5954",
+        "sandstone": "#7a675a",
+        "red": "#9a5844",
+        "slate": "#4f4a48",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#9a9890",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b59a68",
+        "glass": "#3b4448",
+        "blue": "#6b4c45"
+      },
+      "attribution": {
+        "title": "Beethovenstraat 148-132 (1931)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8764304,
+                52.3455304
+              ],
+              [
+                4.8764331,
+                52.3455483
+              ],
+              [
+                4.8764342,
+                52.3455555
+              ],
+              [
+                4.8762264,
+                52.3455673
+              ],
+              [
+                4.8762198,
+                52.3455264
+              ],
+              [
+                4.8762337,
+                52.3455253
+              ],
+              [
+                4.8762251,
+                52.3454725
+              ],
+              [
+                4.876248,
+                52.3454712
+              ],
+              [
+                4.8762473,
+                52.3454661
+              ],
+              [
+                4.8764302,
+                52.3454559
+              ],
+              [
+                4.876434,
+                52.3454806
+              ],
+              [
+                4.8764238,
+                52.3454865
+              ],
+              [
+                4.8764253,
+                52.3454969
+              ],
+              [
+                4.8764304,
+                52.3455304
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8764431,
+                52.3456144
+              ],
+              [
+                4.8764446,
+                52.3456247
+              ],
+              [
+                4.8764566,
+                52.3456294
+              ],
+              [
+                4.8764602,
+                52.3456534
+              ],
+              [
+                4.8762553,
+                52.345665
+              ],
+              [
+                4.8762464,
+                52.3456055
+              ],
+              [
+                4.8762326,
+                52.3456061
+              ],
+              [
+                4.8762264,
+                52.3455673
+              ],
+              [
+                4.8764342,
+                52.3455555
+              ],
+              [
+                4.8764353,
+                52.345563
+              ],
+              [
+                4.876438,
+                52.3455809
+              ],
+              [
+                4.8764431,
+                52.3456144
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8764605,
+                52.3457271
+              ],
+              [
+                4.8764634,
+                52.345745
+              ],
+              [
+                4.8764646,
+                52.3457527
+              ],
+              [
+                4.876257,
+                52.3457649
+              ],
+              [
+                4.8762502,
+                52.3457252
+              ],
+              [
+                4.8762644,
+                52.3457248
+              ],
+              [
+                4.8762553,
+                52.345665
+              ],
+              [
+                4.8764602,
+                52.3456534
+              ],
+              [
+                4.8764638,
+                52.3456774
+              ],
+              [
+                4.8764536,
+                52.3456833
+              ],
+              [
+                4.8764553,
+                52.3456937
+              ],
+              [
+                4.8764605,
+                52.3457271
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8764741,
+                52.3458126
+              ],
+              [
+                4.8764756,
+                52.3458221
+              ],
+              [
+                4.876489,
+                52.3458276
+              ],
+              [
+                4.8764928,
+                52.3458523
+              ],
+              [
+                4.8762876,
+                52.3458653
+              ],
+              [
+                4.876278,
+                52.3458042
+              ],
+              [
+                4.8762638,
+                52.3458051
+              ],
+              [
+                4.876257,
+                52.3457649
+              ],
+              [
+                4.8764646,
+                52.3457527
+              ],
+              [
+                4.8764659,
+                52.3457613
+              ],
+              [
+                4.8764688,
+                52.3457792
+              ],
+              [
+                4.8764741,
+                52.3458126
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.876493,
+                52.3459267
+              ],
+              [
+                4.8764957,
+                52.3459447
+              ],
+              [
+                4.8764968,
+                52.345952
+              ],
+              [
+                4.8762871,
+                52.3459644
+              ],
+              [
+                4.8762814,
+                52.3459243
+              ],
+              [
+                4.8762968,
+                52.3459234
+              ],
+              [
+                4.8762876,
+                52.3458653
+              ],
+              [
+                4.8764928,
+                52.3458523
+              ],
+              [
+                4.8764966,
+                52.345877
+              ],
+              [
+                4.8764864,
+                52.3458829
+              ],
+              [
+                4.8764879,
+                52.3458933
+              ],
+              [
+                4.876493,
+                52.3459267
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -8.518383026123047,
+          -3.33786012163273e-8,
+          -50.87868118286133
+        ],
+        "max": [
+          12.125141143798828,
+          18.65999984741211,
+          5.605304718017578
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87633932,
+          52.34550637
+        ],
+        "altitudeMetres": -3.33786012163273e-8,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 56.483985900878906,
+        "heightMetres": 18.65999988079071,
+        "depthMetres": 20.643524169921875,
+        "depthCoverage": 1.0751835505167644
+      },
+      "triangles": 11385,
+      "bytes": 156332,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "140d2bce0b6cd7a6",
+        "buildVersion": 2,
+        "bytes": 77036,
+        "triangles": 3837
+      },
+      "lod2": {
+        "sourceHash": "140d2bce0b6cd7a6",
+        "buildVersion": 6,
+        "bytes": 10576,
+        "triangles": 273,
+        "cap": 320
+      }
+    },
+    "bee-128-112": {
+      "id": "bee-128-112",
+      "name": "Beethovenstraat 128-112",
+      "modelUrl": "./models/bee-128-112.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012069644",
+        "NL.IMBAG.Pand.0363100012138399",
+        "NL.IMBAG.Pand.0363100012078879",
+        "NL.IMBAG.Pand.0363100012155073",
+        "NL.IMBAG.Pand.0363100012114834"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87643222,
+          52.34600256
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 56.3,
+        "widthMetres": 20.7
+      },
+      "surveyed": {
+        "anchor": [
+          4.87643222,
+          52.34600256
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18.8,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1931,
+      "materialOverrides": {
+        "brick": "#90726a",
+        "greyBrick": "#6c5954",
+        "sandstone": "#7a675a",
+        "red": "#9a5844",
+        "slate": "#4f4a48",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#9a9890",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b59a68",
+        "glass": "#3b4448",
+        "blue": "#6b4c45"
+      },
+      "attribution": {
+        "title": "Beethovenstraat 128-112 (1931)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8765057,
+                52.3460108
+              ],
+              [
+                4.8765072,
+                52.3460211
+              ],
+              [
+                4.8765192,
+                52.3460258
+              ],
+              [
+                4.8765228,
+                52.3460498
+              ],
+              [
+                4.8763167,
+                52.3460614
+              ],
+              [
+                4.8763075,
+                52.3460027
+              ],
+              [
+                4.8762927,
+                52.3460034
+              ],
+              [
+                4.8762871,
+                52.3459644
+              ],
+              [
+                4.8764968,
+                52.345952
+              ],
+              [
+                4.8764979,
+                52.3459594
+              ],
+              [
+                4.8765006,
+                52.3459773
+              ],
+              [
+                4.8765057,
+                52.3460108
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8765229,
+                52.3461235
+              ],
+              [
+                4.8765256,
+                52.3461414
+              ],
+              [
+                4.8765268,
+                52.3461489
+              ],
+              [
+                4.8763169,
+                52.3461609
+              ],
+              [
+                4.8763107,
+                52.3461197
+              ],
+              [
+                4.8763257,
+                52.3461189
+              ],
+              [
+                4.8763167,
+                52.3460614
+              ],
+              [
+                4.8765228,
+                52.3460498
+              ],
+              [
+                4.8765265,
+                52.3460738
+              ],
+              [
+                4.8765163,
+                52.3460797
+              ],
+              [
+                4.8765178,
+                52.3460901
+              ],
+              [
+                4.8765229,
+                52.3461235
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8765359,
+                52.3462091
+              ],
+              [
+                4.8765373,
+                52.3462181
+              ],
+              [
+                4.8765514,
+                52.3462239
+              ],
+              [
+                4.8765517,
+                52.3462247
+              ],
+              [
+                4.8765553,
+                52.3462477
+              ],
+              [
+                4.876347,
+                52.3462598
+              ],
+              [
+                4.8763378,
+                52.3462003
+              ],
+              [
+                4.876323,
+                52.3462012
+              ],
+              [
+                4.8763169,
+                52.3461609
+              ],
+              [
+                4.8765268,
+                52.3461489
+              ],
+              [
+                4.8765281,
+                52.3461577
+              ],
+              [
+                4.8765308,
+                52.3461756
+              ],
+              [
+                4.8765359,
+                52.3462091
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8765506,
+                52.3463212
+              ],
+              [
+                4.8765535,
+                52.3463391
+              ],
+              [
+                4.8765546,
+                52.3463462
+              ],
+              [
+                4.8763466,
+                52.3463588
+              ],
+              [
+                4.8763407,
+                52.3463192
+              ],
+              [
+                4.8763556,
+                52.3463183
+              ],
+              [
+                4.876347,
+                52.3462598
+              ],
+              [
+                4.8765553,
+                52.3462477
+              ],
+              [
+                4.876559,
+                52.3462714
+              ],
+              [
+                4.8765436,
+                52.3462778
+              ],
+              [
+                4.8765452,
+                52.346288
+              ],
+              [
+                4.8765506,
+                52.3463212
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8765811,
+                52.3464196
+              ],
+              [
+                4.8765857,
+                52.3464461
+              ],
+              [
+                4.8764112,
+                52.3464556
+              ],
+              [
+                4.8763768,
+                52.3464575
+              ],
+              [
+                4.8763679,
+                52.3463976
+              ],
+              [
+                4.8763525,
+                52.3463985
+              ],
+              [
+                4.8763466,
+                52.3463588
+              ],
+              [
+                4.8765546,
+                52.3463462
+              ],
+              [
+                4.8765558,
+                52.3463537
+              ],
+              [
+                4.8765587,
+                52.3463716
+              ],
+              [
+                4.8765641,
+                52.3464049
+              ],
+              [
+                4.8765656,
+                52.3464145
+              ],
+              [
+                4.8765811,
+                52.3464196
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -9.570341110229492,
+          -3.33786012163273e-8,
+          -50.58098602294922
+        ],
+        "max": [
+          10.58737850189209,
+          18.65999984741211,
+          5.764613628387451
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87643222,
+          52.34600256
+        ],
+        "altitudeMetres": -3.33786012163273e-8,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 56.34559965133667,
+        "heightMetres": 18.65999988079071,
+        "depthMetres": 20.157719612121582,
+        "depthCoverage": 0.9738028798126368
+      },
+      "triangles": 11385,
+      "bytes": 156108,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "ae3be6c334847f00",
+        "buildVersion": 2,
+        "bytes": 77236,
+        "triangles": 3853
+      },
+      "lod2": {
+        "sourceHash": "ae3be6c334847f00",
+        "buildVersion": 6,
+        "bytes": 11344,
+        "triangles": 267,
+        "cap": 320
+      }
+    },
+    "bee-168-152": {
+      "id": "bee-168-152",
+      "name": "Beethovenstraat 168-152",
+      "modelUrl": "./models/bee-168-152.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012145103",
+        "NL.IMBAG.Pand.0363100012104865",
+        "NL.IMBAG.Pand.0363100012124937",
+        "NL.IMBAG.Pand.0363100012119886",
+        "NL.IMBAG.Pand.0363100012118927"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.876267,
+          52.34503605
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 56.9,
+        "widthMetres": 15.8
+      },
+      "surveyed": {
+        "anchor": [
+          4.876267,
+          52.34503605
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18.8,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1931,
+      "materialOverrides": {
+        "brick": "#90726a",
+        "greyBrick": "#6c5954",
+        "sandstone": "#7a675a",
+        "red": "#9a5844",
+        "slate": "#4f4a48",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#9a9890",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b59a68",
+        "glass": "#3b4448",
+        "blue": "#6b4c45"
+      },
+      "attribution": {
+        "title": "Beethovenstraat 168-152 (1931)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8763773,
+                52.345067
+              ],
+              [
+                4.8762203,
+                52.3450758
+              ],
+              [
+                4.8762195,
+                52.3450697
+              ],
+              [
+                4.876226,
+                52.3450691
+              ],
+              [
+                4.8762272,
+                52.3450571
+              ],
+              [
+                4.8762375,
+                52.3449545
+              ],
+              [
+                4.8763611,
+                52.3449591
+              ],
+              [
+                4.8763773,
+                52.345067
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.876392,
+                52.3451651
+              ],
+              [
+                4.8762167,
+                52.3451749
+              ],
+              [
+                4.8762025,
+                52.345087
+              ],
+              [
+                4.8762203,
+                52.3450758
+              ],
+              [
+                4.8763773,
+                52.345067
+              ],
+              [
+                4.876392,
+                52.3451651
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.876401,
+                52.3452644
+              ],
+              [
+                4.8762326,
+                52.3452739
+              ],
+              [
+                4.8762167,
+                52.3451749
+              ],
+              [
+                4.876392,
+                52.3451651
+              ],
+              [
+                4.8764067,
+                52.3452641
+              ],
+              [
+                4.876401,
+                52.3452644
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8764011,
+                52.3453381
+              ],
+              [
+                4.8764038,
+                52.345356
+              ],
+              [
+                4.8764044,
+                52.3453604
+              ],
+              [
+                4.8762146,
+                52.345371
+              ],
+              [
+                4.8762056,
+                52.3453146
+              ],
+              [
+                4.8762225,
+                52.3453133
+              ],
+              [
+                4.8762159,
+                52.3452748
+              ],
+              [
+                4.8762326,
+                52.3452739
+              ],
+              [
+                4.876401,
+                52.3452644
+              ],
+              [
+                4.8764046,
+                52.3452883
+              ],
+              [
+                4.8763944,
+                52.3452942
+              ],
+              [
+                4.8763958,
+                52.345303
+              ],
+              [
+                4.8764011,
+                52.3453381
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8764131,
+                52.3454178
+              ],
+              [
+                4.8764144,
+                52.3454265
+              ],
+              [
+                4.8764264,
+                52.3454312
+              ],
+              [
+                4.8764302,
+                52.3454559
+              ],
+              [
+                4.8762473,
+                52.3454661
+              ],
+              [
+                4.8762427,
+                52.3454347
+              ],
+              [
+                4.8762249,
+                52.3454356
+              ],
+              [
+                4.8762146,
+                52.345371
+              ],
+              [
+                4.8764044,
+                52.3453604
+              ],
+              [
+                4.8764051,
+                52.3453648
+              ],
+              [
+                4.8764078,
+                52.3453827
+              ],
+              [
+                4.8764131,
+                52.3454178
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -5.368382930755615,
+          -3.33786012163273e-8,
+          -48.135467529296875
+        ],
+        "max": [
+          11.551047325134277,
+          19.579999923706055,
+          9.781292915344238
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.876267,
+          52.34503605
+        ],
+        "altitudeMetres": -3.33786012163273e-8,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 57.91676044464111,
+        "heightMetres": 19.579999957084656,
+        "depthMetres": 16.919430255889893,
+        "depthCoverage": 1.0708500161955627
+      },
+      "triangles": 13552,
+      "bytes": 183288,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "d0cc379c9ee664b4",
+        "buildVersion": 2,
+        "bytes": 90764,
+        "triangles": 4559
+      },
+      "lod2": {
+        "sourceHash": "d0cc379c9ee664b4",
+        "buildVersion": 6,
+        "bytes": 13544,
+        "triangles": 368,
+        "cap": 320
+      }
+    },
+    "bee-110-106": {
+      "id": "bee-110-106",
+      "name": "Beethovenstraat 110-106",
+      "modelUrl": "./models/bee-110-106.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012140839",
+        "NL.IMBAG.Pand.0363100012065123"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87650194,
+          52.34654703
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 34,
+        "widthMetres": 15.7
+      },
+      "surveyed": {
+        "anchor": [
+          4.87650194,
+          52.34654703
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18.8,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1931,
+      "materialOverrides": {
+        "brick": "#90726a",
+        "greyBrick": "#6c5954",
+        "sandstone": "#7a675a",
+        "red": "#9a5844",
+        "slate": "#4f4a48",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#9a9890",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b59a68",
+        "glass": "#3b4448",
+        "blue": "#6b4c45"
+      },
+      "attribution": {
+        "title": "Beethovenstraat 110-106 (1931)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8766183,
+                52.3466426
+              ],
+              [
+                4.8764427,
+                52.3466526
+              ],
+              [
+                4.8764392,
+                52.3466332
+              ],
+              [
+                4.8764256,
+                52.3465534
+              ],
+              [
+                4.8764112,
+                52.3464556
+              ],
+              [
+                4.8765857,
+                52.3464461
+              ],
+              [
+                4.8765909,
+                52.3464458
+              ],
+              [
+                4.8766183,
+                52.3466426
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8766298,
+                52.3467257
+              ],
+              [
+                4.8766301,
+                52.3467284
+              ],
+              [
+                4.8765945,
+                52.3467512
+              ],
+              [
+                4.8765908,
+                52.346751
+              ],
+              [
+                4.8763997,
+                52.3467437
+              ],
+              [
+                4.8764075,
+                52.3466549
+              ],
+              [
+                4.8764427,
+                52.3466526
+              ],
+              [
+                4.8766183,
+                52.3466426
+              ],
+              [
+                4.8766298,
+                52.3467257
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -6.927835464477539,
+          0,
+          -23.252010345458984
+        ],
+        "max": [
+          9.432267189025879,
+          18.260000228881836,
+          11.410326957702637
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87650194,
+          52.34654703
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 34.66233730316162,
+        "heightMetres": 18.260000228881836,
+        "depthMetres": 16.360102653503418,
+        "depthCoverage": 1.0420447550002176
+      },
+      "triangles": 7979,
+      "bytes": 113968,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "1ec19681f4d7b560",
+        "buildVersion": 2,
+        "bytes": 69280,
+        "triangles": 3327
+      },
+      "lod2": {
+        "sourceHash": "1ec19681f4d7b560",
+        "buildVersion": 6,
+        "bytes": 11092,
+        "triangles": 284,
+        "cap": 320
+      }
+    },
+    "bee-80-62": {
+      "id": "bee-80-62",
+      "name": "Beethovenstraat 80-62",
+      "modelUrl": "./models/bee-80-62.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012099398",
+        "NL.IMBAG.Pand.0363100012068658",
+        "NL.IMBAG.Pand.0363100012087751",
+        "NL.IMBAG.Pand.0363100012105112",
+        "NL.IMBAG.Pand.0363100012067032"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87664092,
+          52.3477369
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 60.9,
+        "widthMetres": 19.1
+      },
+      "surveyed": {
+        "anchor": [
+          4.87664092,
+          52.3477369
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18.8,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1930,
+      "materialOverrides": {
+        "brick": "#90726a",
+        "greyBrick": "#6c5954",
+        "sandstone": "#7a675a",
+        "red": "#9a5844",
+        "slate": "#4f4a48",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#9a9890",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b59a68",
+        "glass": "#3b4448",
+        "blue": "#6b4c45"
+      },
+      "attribution": {
+        "title": "Beethovenstraat 80-62 (1930)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8767892,
+                52.3477666
+              ],
+              [
+                4.8766235,
+                52.3477761
+              ],
+              [
+                4.8766006,
+                52.3477776
+              ],
+              [
+                4.8765968,
+                52.3477549
+              ],
+              [
+                4.8765817,
+                52.3477559
+              ],
+              [
+                4.8765793,
+                52.3477415
+              ],
+              [
+                4.8766175,
+                52.3477391
+              ],
+              [
+                4.8766076,
+                52.3476649
+              ],
+              [
+                4.8767721,
+                52.3476554
+              ],
+              [
+                4.8767892,
+                52.3477666
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8768055,
+                52.3478733
+              ],
+              [
+                4.8766182,
+                52.347884
+              ],
+              [
+                4.8766127,
+                52.3478463
+              ],
+              [
+                4.8766324,
+                52.3478448
+              ],
+              [
+                4.8766235,
+                52.3477761
+              ],
+              [
+                4.8767892,
+                52.3477666
+              ],
+              [
+                4.8768055,
+                52.3478733
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8768218,
+                52.34798
+              ],
+              [
+                4.8766552,
+                52.3479895
+              ],
+              [
+                4.8766452,
+                52.3479184
+              ],
+              [
+                4.8766233,
+                52.347919
+              ],
+              [
+                4.8766182,
+                52.347884
+              ],
+              [
+                4.8768055,
+                52.3478733
+              ],
+              [
+                4.8768218,
+                52.34798
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8768381,
+                52.3480866
+              ],
+              [
+                4.8766512,
+                52.3480973
+              ],
+              [
+                4.8766453,
+                52.3480575
+              ],
+              [
+                4.8766645,
+                52.3480564
+              ],
+              [
+                4.8766552,
+                52.3479895
+              ],
+              [
+                4.8768218,
+                52.34798
+              ],
+              [
+                4.8768381,
+                52.3480866
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8768544,
+                52.3481933
+              ],
+              [
+                4.8766866,
+                52.3482028
+              ],
+              [
+                4.8766755,
+                52.34813
+              ],
+              [
+                4.876656,
+                52.3481306
+              ],
+              [
+                4.8766512,
+                52.3480973
+              ],
+              [
+                4.8768381,
+                52.3480866
+              ],
+              [
+                4.8768544,
+                52.3481933
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -2.405055522918701,
+          0,
+          -52.35225296020508
+        ],
+        "max": [
+          15.45224380493164,
+          16.459999084472656,
+          9.68224048614502
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87664092,
+          52.3477369
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 62.0344934463501,
+        "heightMetres": 16.459999084472656,
+        "depthMetres": 17.857299327850342,
+        "depthCoverage": 0.9349371375837875
+      },
+      "triangles": 13682,
+      "bytes": 179400,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "3841e240c3c220db",
+        "buildVersion": 2,
+        "bytes": 85248,
+        "triangles": 4622
+      },
+      "lod2": {
+        "sourceHash": "3841e240c3c220db",
+        "buildVersion": 6,
+        "bytes": 16104,
+        "triangles": 484,
+        "cap": 320
+      }
+    },
+    "bee-96-86": {
+      "id": "bee-96-86",
+      "name": "Beethovenstraat 96-86",
+      "modelUrl": "./models/bee-96-86.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012115027",
+        "NL.IMBAG.Pand.0363100012112655"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87657138,
+          52.34707371
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 38.9,
+        "widthMetres": 21.5
+      },
+      "surveyed": {
+        "anchor": [
+          4.87657138,
+          52.34707371
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 17.6,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1939,
+      "materialOverrides": {
+        "brick": "#968470",
+        "greyBrick": "#6b5e58",
+        "sandstone": "#82746a",
+        "red": "#9a5844",
+        "slate": "#4f4a48",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#9a9890",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#c9bb9c",
+        "glass": "#3b4448",
+        "blue": "#33363a"
+      },
+      "attribution": {
+        "title": "Beethovenstraat 96-86 (1939)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8766928,
+                52.3471326
+              ],
+              [
+                4.8765447,
+                52.3471432
+              ],
+              [
+                4.8765415,
+                52.3471142
+              ],
+              [
+                4.8764153,
+                52.3471101
+              ],
+              [
+                4.8764268,
+                52.3470139
+              ],
+              [
+                4.8766111,
+                52.3470205
+              ],
+              [
+                4.8766614,
+                52.3470228
+              ],
+              [
+                4.8766774,
+                52.3470323
+              ],
+              [
+                4.8766928,
+                52.3471326
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8767274,
+                52.347359
+              ],
+              [
+                4.8766267,
+                52.3473648
+              ],
+              [
+                4.8766252,
+                52.3473552
+              ],
+              [
+                4.8765274,
+                52.3473608
+              ],
+              [
+                4.8765107,
+                52.34736
+              ],
+              [
+                4.8765064,
+                52.3473169
+              ],
+              [
+                4.8765716,
+                52.3473145
+              ],
+              [
+                4.8765696,
+                52.3472923
+              ],
+              [
+                4.8765584,
+                52.3472926
+              ],
+              [
+                4.87654,
+                52.3471436
+              ],
+              [
+                4.8765447,
+                52.3471432
+              ],
+              [
+                4.8766928,
+                52.3471326
+              ],
+              [
+                4.8767274,
+                52.347359
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -10.433531761169434,
+          0,
+          -33.49382400512695
+        ],
+        "max": [
+          11.954445838928223,
+          17.65999984741211,
+          7.698264122009277
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87657138,
+          52.34707371
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 41.19208812713623,
+        "heightMetres": 17.65999984741211,
+        "depthMetres": 22.387977600097656,
+        "depthCoverage": 1.0413012837254725
+      },
+      "triangles": 18929,
+      "bytes": 243104,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "50710a61192e90c8",
+        "buildVersion": 2,
+        "bytes": 112860,
+        "triangles": 5751
+      },
+      "lod2": {
+        "sourceHash": "50710a61192e90c8",
+        "buildVersion": 6,
+        "bytes": 13088,
+        "triangles": 373,
+        "cap": 320
+      }
+    },
+    "bee-3-9": {
+      "id": "bee-3-9",
+      "name": "Beethovenstraat 3-9",
+      "modelUrl": "./models/bee-3-9.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012078513",
+        "NL.IMBAG.Pand.0363100012125432",
+        "NL.IMBAG.Pand.0363100012082698"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87879068,
+          52.35007385
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 61.6,
+        "widthMetres": 45.8
+      },
+      "surveyed": {
+        "anchor": [
+          4.87879068,
+          52.35007385
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 17.6,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1939,
+      "materialOverrides": {
+        "brick": "#968470",
+        "greyBrick": "#6b5e58",
+        "sandstone": "#82746a",
+        "red": "#9a5844",
+        "slate": "#4f4a48",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#9a9890",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#c9bb9c",
+        "glass": "#3b4448",
+        "blue": "#33363a"
+      },
+      "attribution": {
+        "title": "Beethovenstraat 3-9 (1939)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8788641,
+                52.3501014
+              ],
+              [
+                4.8788494,
+                52.3501074
+              ],
+              [
+                4.8788756,
+                52.3501312
+              ],
+              [
+                4.878878,
+                52.3501341
+              ],
+              [
+                4.8788364,
+                52.3501523
+              ],
+              [
+                4.878836,
+                52.3501587
+              ],
+              [
+                4.8787344,
+                52.3502011
+              ],
+              [
+                4.8785548,
+                52.3500374
+              ],
+              [
+                4.8787048,
+                52.3499757
+              ],
+              [
+                4.8787353,
+                52.3499632
+              ],
+              [
+                4.8787681,
+                52.349993
+              ],
+              [
+                4.8787827,
+                52.349987
+              ],
+              [
+                4.8788402,
+                52.3500394
+              ],
+              [
+                4.8788098,
+                52.350052
+              ],
+              [
+                4.8788641,
+                52.3501014
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8787048,
+                52.3499757
+              ],
+              [
+                4.8785548,
+                52.3500374
+              ],
+              [
+                4.878375,
+                52.3498735
+              ],
+              [
+                4.8785249,
+                52.3498118
+              ],
+              [
+                4.8785574,
+                52.3498414
+              ],
+              [
+                4.8785721,
+                52.3498354
+              ],
+              [
+                4.8786296,
+                52.3498878
+              ],
+              [
+                4.8786872,
+                52.3499403
+              ],
+              [
+                4.8786726,
+                52.3499463
+              ],
+              [
+                4.8787048,
+                52.3499757
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8785249,
+                52.3498118
+              ],
+              [
+                4.878375,
+                52.3498735
+              ],
+              [
+                4.8782312,
+                52.3497424
+              ],
+              [
+                4.8782104,
+                52.3497006
+              ],
+              [
+                4.8782959,
+                52.3496654
+              ],
+              [
+                4.878343,
+                52.3496461
+              ],
+              [
+                4.878345,
+                52.349648
+              ],
+              [
+                4.8783772,
+                52.3496773
+              ],
+              [
+                4.8783918,
+                52.3496713
+              ],
+              [
+                4.8784495,
+                52.3497238
+              ],
+              [
+                4.878507,
+                52.3497761
+              ],
+              [
+                4.8784923,
+                52.3497821
+              ],
+              [
+                4.8785249,
+                52.3498118
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -40.66138458251953,
+          0,
+          -14.930356979370117
+        ],
+        "max": [
+          3.711733102798462,
+          17.459999084472656,
+          45.94685745239258
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87879068,
+          52.35007385
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 60.877214431762695,
+        "heightMetres": 17.459999084472656,
+        "depthMetres": 44.37311768531799,
+        "depthCoverage": 0.9688453643082532
+      },
+      "triangles": 21307,
+      "bytes": 274476,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "57999d9d6bbb3418",
+        "buildVersion": 3,
+        "bytes": 187824,
+        "triangles": 11267,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "57999d9d6bbb3418",
+        "buildVersion": 6,
+        "bytes": 18420,
+        "triangles": 569,
+        "cap": 320
+      }
+    },
+    "bee-11-13": {
+      "id": "bee-11-13",
+      "name": "Beethovenstraat 11-13",
+      "modelUrl": "./models/bee-11-13.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012097214"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87801569,
+          52.34942336
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 16.2,
+        "widthMetres": 18.5
+      },
+      "surveyed": {
+        "anchor": [
+          4.87801569,
+          52.34942336
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 17.6,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1928,
+      "materialOverrides": {
+        "brick": "#968470",
+        "greyBrick": "#6b5e58",
+        "sandstone": "#82746a",
+        "red": "#9a5844",
+        "slate": "#4f4a48",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#9a9890",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#c9bb9c",
+        "glass": "#3b4448",
+        "blue": "#33363a"
+      },
+      "attribution": {
+        "title": "Beethovenstraat 11-13 (1928)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8781539,
+              52.3494406
+            ],
+            [
+              4.8779798,
+              52.3495121
+            ],
+            [
+              4.8778857,
+              52.349426
+            ],
+            [
+              4.8778845,
+              52.3494266
+            ],
+            [
+              4.8778823,
+              52.3494245
+            ],
+            [
+              4.8780217,
+              52.3493671
+            ],
+            [
+              4.8780592,
+              52.3494014
+            ],
+            [
+              4.8780584,
+              52.3494052
+            ],
+            [
+              4.8780563,
+              52.3494153
+            ],
+            [
+              4.8780715,
+              52.3494292
+            ],
+            [
+              4.8781192,
+              52.349409
+            ],
+            [
+              4.8781539,
+              52.3494406
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -8.989313125610352,
+          0,
+          -9.958422660827637
+        ],
+        "max": [
+          5.023647785186768,
+          20.360000610351562,
+          4.7068681716918945
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87801569,
+          52.34942336
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 14.665290832519531,
+        "heightMetres": 20.360000610351562,
+        "depthMetres": 14.01296091079712,
+        "depthCoverage": 0.757457346529574
+      },
+      "triangles": 3026,
+      "bytes": 54596,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "28806f4bc65e3d87",
+        "buildVersion": 2,
+        "bytes": 42292,
+        "triangles": 1622
+      },
+      "lod2": {
+        "sourceHash": "28806f4bc65e3d87",
+        "buildVersion": 6,
+        "bytes": 7748,
+        "triangles": 159,
+        "cap": 320
+      }
+    },
+    "bee-23-27": {
+      "id": "bee-23-27",
+      "name": "Beethovenstraat 23-27",
+      "modelUrl": "./models/bee-23-27.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012130614"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87769763,
+          52.34916253
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 16.3,
+        "widthMetres": 15.9
+      },
+      "surveyed": {
+        "anchor": [
+          4.87769763,
+          52.34916253
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 17.6,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1929,
+      "materialOverrides": {
+        "brick": "#968470",
+        "greyBrick": "#6b5e58",
+        "sandstone": "#82746a",
+        "red": "#9a5844",
+        "slate": "#4f4a48",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#9a9890",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#c9bb9c",
+        "glass": "#3b4448",
+        "blue": "#33363a"
+      },
+      "attribution": {
+        "title": "Beethovenstraat 23-27 (1929)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8778255,
+              52.3491881
+            ],
+            [
+              4.8776857,
+              52.3492455
+            ],
+            [
+              4.8776835,
+              52.3492434
+            ],
+            [
+              4.8776848,
+              52.3492429
+            ],
+            [
+              4.8776361,
+              52.3491986
+            ],
+            [
+              4.8775932,
+              52.3491593
+            ],
+            [
+              4.8775957,
+              52.3491505
+            ],
+            [
+              4.8776596,
+              52.3491247
+            ],
+            [
+              4.8776562,
+              52.3491033
+            ],
+            [
+              4.8777264,
+              52.3490994
+            ],
+            [
+              4.8777301,
+              52.349127
+            ],
+            [
+              4.8777581,
+              52.3491252
+            ],
+            [
+              4.8777574,
+              52.349126
+            ],
+            [
+              4.8777745,
+              52.3491416
+            ],
+            [
+              4.8778255,
+              52.3491881
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -7.2012619972229,
+          0,
+          -8.934205055236816
+        ],
+        "max": [
+          3.7187347412109375,
+          17.860000610351562,
+          4.238292694091797
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87769763,
+          52.34916253
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 13.172497749328613,
+        "heightMetres": 17.860000610351562,
+        "depthMetres": 10.919996738433838,
+        "depthCoverage": 0.6867922477002414
+      },
+      "triangles": 3083,
+      "bytes": 54984,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "4d565c503c02cf47",
+        "buildVersion": 2,
+        "bytes": 46776,
+        "triangles": 1756
+      },
+      "lod2": {
+        "sourceHash": "4d565c503c02cf47",
+        "buildVersion": 6,
+        "bytes": 7112,
+        "triangles": 189,
+        "cap": 320
+      }
+    },
+    "bee-40": {
+      "id": "bee-40",
+      "name": "Beethovenstraat 40",
+      "modelUrl": "./models/bee-40.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012091684"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87696725,
+          52.3492074
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 13.6,
+        "widthMetres": 16.9
+      },
+      "surveyed": {
+        "anchor": [
+          4.87696725,
+          52.3492074
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 17.6,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1930,
+      "materialOverrides": {
+        "brick": "#968470",
+        "greyBrick": "#6b5e58",
+        "sandstone": "#a07a69",
+        "red": "#9a5844",
+        "slate": "#4f4a48",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#9a9890",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#c9bb9c",
+        "glass": "#3b4448",
+        "blue": "#33363a"
+      },
+      "attribution": {
+        "title": "Beethovenstraat 40 (1930)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8771087,
+              52.3492022
+            ],
+            [
+              4.8769648,
+              52.3492614
+            ],
+            [
+              4.8769517,
+              52.3492505
+            ],
+            [
+              4.8768599,
+              52.3492467
+            ],
+            [
+              4.8768723,
+              52.3491386
+            ],
+            [
+              4.877046,
+              52.349145
+            ],
+            [
+              4.8771087,
+              52.3492022
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -3.765109062194824,
+          0,
+          -6.551504611968994
+        ],
+        "max": [
+          10.122671127319336,
+          15.960000038146973,
+          7.341021537780762
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87696725,
+          52.3492074
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 13.892526149749756,
+        "heightMetres": 15.960000038146973,
+        "depthMetres": 13.88778018951416,
+        "depthCoverage": 0.8217621413913705
+      },
+      "triangles": 2674,
+      "bytes": 50792,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "6e3ce6373def42ec",
+        "buildVersion": 6,
+        "bytes": 9088,
+        "triangles": 318,
+        "cap": 320
+      }
     }
   }
 }

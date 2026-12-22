@@ -1,7 +1,7 @@
 [
  {
   "slug": "apollobuurt",
-  "buildings": 10,
+  "buildings": 23,
   "kits": 0,
   "facts": 25,
   "origins": 64,
@@ -531,7 +531,7 @@
  },
  {
   "slug": "oud-zuid",
-  "buildings": 118,
+  "buildings": 131,
   "kits": 0,
   "facts": 158,
   "origins": 286,
@@ -702,7 +702,7 @@
  },
  {
   "slug": "spaarndammerbuurt",
-  "buildings": 27,
+  "buildings": 41,
   "kits": 0,
   "facts": 14,
   "origins": 35,
