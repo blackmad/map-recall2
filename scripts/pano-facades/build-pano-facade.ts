@@ -16,6 +16,7 @@
  * data, faces and number plates blurred by the publisher). Verify the licence at
  * https://data.amsterdam.nl/uitleg-gebruik before shipping; the record carries the attribution.
  */
+import { fetchPanorama } from '../panoramas/archive/store.ts';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -108,7 +109,7 @@ const wallCandidates = (wall: Wall, panos: any[]) => panos.flatMap(pano => {
 
 async function fetchPano(pano: any) {
   for (const key of ['equirectangular_full', 'equirectangular_medium', 'equirectangular_small']) {
-    const response = await fetch(pano._links[key].href, { headers: { 'User-Agent': 'MapRecall-PanoFacades/1.0' } });
+    const response = await fetchPanorama(pano._links[key].href, { headers: { 'User-Agent': 'MapRecall-PanoFacades/1.0' } });
     if (!response.ok) continue;
     const decoded = jpeg.decode(Buffer.from(await response.arrayBuffer()), { useTArray: true, maxMemoryUsageInMB: 1024 });
     return { width: decoded.width, height: decoded.height, data: decoded.data };

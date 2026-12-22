@@ -1,6 +1,7 @@
 /** Source-only acquisition for frozen row samples. No inference or runtime writes.
  * npx tsx scripts/street-appearance/observe-row.ts --row-plan=artifacts/.../next-canal-row.json
  */
+import { fetchPanorama } from '../panoramas/archive/store.ts';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -35,7 +36,7 @@ const files:any[]=[],failures:any[]=[],evidence:any[]=[];
 async function raw(url:string,filename:string,kind:string){
  const file=`${output}/raw/${filename}`;let bytes:Buffer,provenance:any;
  try{bytes=await fs.readFile(file);provenance=JSON.parse(await fs.readFile(file+'.provenance.json','utf8'));if(digest(bytes)!==provenance.sha256)throw Error('Cached source checksum mismatch');}
- catch(error){if((error as any).code!=='ENOENT')throw error;const response=await fetch(url,{signal:AbortSignal.timeout(30000)});if(!response.ok)throw Error(`HTTP ${response.status}: ${url}`);bytes=Buffer.from(await response.arrayBuffer());provenance={url,retrievedAt:new Date().toISOString(),httpStatus:response.status,contentType:response.headers.get('content-type'),sha256:digest(bytes),kind,accessState:'successful original HTTP bytes'};await fs.writeFile(file,bytes);await fs.writeFile(file+'.provenance.json',JSON.stringify(provenance,null,2)+'\n');}
+ catch(error){if((error as any).code!=='ENOENT')throw error;const response=await fetchPanorama(url,{signal:AbortSignal.timeout(30000)}, { exact: true });if(!response.ok)throw Error(`HTTP ${response.status}: ${url}`);bytes=Buffer.from(await response.arrayBuffer());provenance={url,retrievedAt:new Date().toISOString(),httpStatus:response.status,contentType:response.headers.get('content-type'),sha256:digest(bytes),kind,accessState:'successful original HTTP bytes'};await fs.writeFile(file,bytes);await fs.writeFile(file+'.provenance.json',JSON.stringify(provenance,null,2)+'\n');}
  files.push({file,...provenance});return bytes;
 }
 // One bounded discovery covers only this plan's fixed extent.

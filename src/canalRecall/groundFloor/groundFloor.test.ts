@@ -149,6 +149,7 @@ test('renderer: no record leaves the template front byte-identical', () => {
     // florist re-taken 2026-12-18: the bike-through-glass fix (shopProps recipes-3/layout, live-retail lane) on top of main's re-take.
     // Re-taken 2026-12-17 after the 2026-12-14 storefront overhaul (2b1e46584 and its lanes) moved every template; on main
     // since then, CI red until this re-take. WRITE_GOLDEN=1 rewrites the fixture.
+    // brownBar, restaurant and pancake re-taken 2026-12-22: their menu case is a paper card in a wooden frame (David on Mamas & Tapas).
     const take = (t: string) => hash(retailFrontTris({ template: t as never, seed: 's' + t, word: 'Shop Name' }, E, 0, 6, 0, 3.4));
     if (process.env.WRITE_GOLDEN === '1') fs.writeFileSync(new URL('./fixtures/template-golden.json', import.meta.url), `${JSON.stringify(Object.fromEntries(Object.keys(golden).map(t => [t, take(t)])), null, 2)}\n`);
     else for (const [t, h] of Object.entries(golden)) assert.equal(take(t), h, t);

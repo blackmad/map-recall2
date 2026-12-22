@@ -1,5 +1,6 @@
 // Archetype and room theme for a shop interior (lane shop-interiors-20261211), ported verbatim from the Shopfronts
 // gallery (public/canal-drive/shopfronts.html), which now calls these through the buildings bundle.
+import { brandRoom } from './brandRooms.js';
 
 /** Gold-tile pier recipe (Simon Meijssen). */
 export type TiledPiers = { glaze: string; relief: string; inset: string };
@@ -114,6 +115,8 @@ export function archetypeFor(tpl: string, id = ''): string {
   if (/^(kfc|taco-mundo|halal-fried|johnny-s-burger|kwalitaria|smullers|eazie|julia-s)/.test(k)) return 'fastCasual';
   if (/^(vitaminstore|normal|trekpleister|da)$/.test(k)) return 'drugstore';
   if (/^(spar-express|shell-select|cafe-bonjour)/.test(k)) return 'minimarket';
+  // Known brands sell what their kind says, not what their template's family draws (brandRooms.ts, `?brandRooms=0`).
+  const brand = brandRoom(k); if (brand) return brand;
   if (['pizzeria', 'japanese', 'asian', 'indian', 'steakhouse', 'mexican'].includes(tpl)) return tpl;
   if (['pizza'].includes(tpl)) return 'pizzeria';
   if (tpl === 'toko') return 'toko';

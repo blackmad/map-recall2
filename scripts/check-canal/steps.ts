@@ -189,14 +189,15 @@ export const CORE_CHECKS = [
 export const REST_CHECKS = [
   'check:pano-picker', 'test:lean-faces', 'block-face:shards -- --check', 'test:land-mask', 'test:glb-quality',
   'check:roof-glazing', 'test:building-taxonomy', 'test:glb-openings', 'check:building-projection-scale',
-  'check:pilaster-tone', 'test:markets', 'test:terraces', 'check:tunnels', 'test:map-guard',
+  'check:pilaster-tone', 'test:markets', 'test:terraces', 'test:street-life', 'check:tunnels', 'test:map-guard',
   'test:landmark-residency', 'test:landmark-kits', 'test:landmark-release', 'check:rows', 'check:content-stats',
   'check:buurt-pages', 'check:designs-page', 'check:devlog', 'test:houseboat-kinds', 'check:whats-new-images', 'check:whats-new-ground',
   'test:hud', 'test:street-gables', 'check:stale-installs', 'test:look', 'test:bag-tiles',
   'check:underground-buildings', 'check:osm-min-level', 'check:guessed-heights', 'check:building-passages',
   'check:mixed-gap-fills', 'check:buildings-over-roads', 'test:tile-buildings', 'check:covers', 'test:building-types',
-  'check:osm-under-models', 'test:osm-under-models', 'check:landmark-abutters', 'test:landmark-abutters',
+  'check:osm-under-models', 'test:osm-under-models', 'check:landmark-abutters', 'check:row-steps', 'test:landmark-abutters',
   'check:noorderkerk-corner-houses', 'check:landmark-inventory', 'check:manual-landmarks', 'check:window-stickers', 'check:landmark-lods',
+  'check:blank-walls', 'test:blank-walls',
   'test:landmark-lod', 'test:explorer', 'test:open-deck-stack', 'build:explorer-looks -- --check', 'test:look-e2e',
   'test:baked-fabric', 'test:landmark-triage', 'test:steer-model', 'test:engine', 'test:stamps', 'check:site-imports',
   'test:perf-gate', 'test:bundle-sizes', 'test:click-poi-placeholders', 'test:canal-i18n', 'test:trees',
@@ -213,6 +214,8 @@ export const REST_CHECKS = [
   'test:map-recall-units', 'test:ordinary-backlog', 'test:panorama-file-cache', 'test:poi-collection',
   'test:poi-notability', 'test:roofs', 'test:route-history', 'test:sculptures',
   'test:site-links', 'test:tours', 'test:wall-material-library', 'test:feedback', 'test:frame',
+  // Self-policing gates (David, 2026-12-22): each counts one kind of fault he caught by eye; the number may only fall.
+  'test:self-policing', 'check:brand-looks', 'check:band-steps', 'check:empty-bays', 'check:shared-outlines', 'check:hidden-houses', 'check:fuel-stations', 'check:under-bridges',
 ];
 
 /** Part ground: the two long city-wide ground audits (~17–25 min each on CI), apart from the browser specs in rest. */
@@ -299,6 +302,9 @@ export function steps(parts: readonly Part[], options: StepOptions): Step[] {
     if (part === 'joins') {
       // Shards inside one process tree, merged before the pins and the ratchet are judged (check-rail-joins.ts).
       add('joins', 'check:rail-joins', railJoinJobs > 1 ? { name: `check:rail-joins [${railJoinJobs} shards]`, args: [`--jobs=${railJoinJobs}`], slots: railJoinJobs } : {});
+      // The panel cells of the ground survey (~2 min on 4 cores); every cell runs nightly (nightly-driving.yml). Here and
+      // not in part ground, which is near its time cap.
+      add('joins', 'check:ground-counters', { args: [`--jobs=${railJoinJobs}`], slots: railJoinJobs });
     }
   }
   return out;

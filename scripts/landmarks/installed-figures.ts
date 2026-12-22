@@ -15,8 +15,9 @@ import {inWallCut, type WallCut} from '../../src/canalRecall/sculptures/wallReli
  * `wallCut` (round 2, 2026-11-22): a wall relief's cut is an oriented box on its wall (wallRelief.ts), since landmark walls are
  * rarely axis-aligned; kit triangles of `cutMaterials` whose centroid is inside it are dropped as well. Records without it
  * build exactly as before. A relief's GLB is already in the landmark frame (`at` [0, 0, 0]).
+ * `scale`: uniform scale of the figure about its base, for one reconstructed at the wrong size; absent = 1.
  */
-export interface InstalledFigure { name: string; glb: string; at: V3; cut: Box; cutMaterials: string[]; material: string; route?: string; wallCut?: WallCut | WallCut[] }
+export interface InstalledFigure { name: string; glb: string; at: V3; scale?: number; cut: Box; cutMaterials: string[]; material: string; route?: string; wallCut?: WallCut | WallCut[] }
 export interface InstalledRecord { id: string; provenance: string; figures: InstalledFigure[] }
 
 const recordPath = (id: string) => `scripts/sculptures/installed/${id}.json`;
@@ -69,6 +70,7 @@ export async function applyInstalledFigures(id: string, parts: BuilderPart[]): P
         const idx = p.getIndices();
         if (idx) g.setIndex(Array.from(idx.getArray()!));
         g.applyMatrix4(m);
+        if (f.scale) g.scale(f.scale, f.scale, f.scale);
         g.translate(f.at[0], f.at[1], f.at[2]);
         g.computeVertexNormals(); // smooth shading across the reconstructed surface
         added += (idx ? idx.getCount() : g.getAttribute('position').count) / 3;
