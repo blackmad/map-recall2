@@ -661,13 +661,18 @@ export class BakedCoarse {
     return { on: this.cellSkip, syncs: this.skipSyncs, ms: +this.skipMs.toFixed(2), maxMs: +this.skipMaxMs.toFixed(3), over1ms: this.skipOver1, over4ms: this.skipOver4, uploadedMB: +(this.skipUploaded / 1048576).toFixed(2), skippedTriangles: skipped, triangles, cpuIndexMB: +(cpu / 1048576).toFixed(1) };
   }
 
-  /** Cells within the lift radius installed without their CPU positions are fetched again to be lifted. */
+  /**
+   * Cells within the lift radius installed without their CPU positions are fetched again to be lifted. So is a cell that
+   * let them go (`settle`): it was asked by `liftable` alone, which stays set, so a neighbourhood left more than 2 km behind
+   * and ridden back to kept the bases it had. A cell settled before its relief came stood at z 0 for good, 5 m over the
+   * street in the polders (Valburgdreef 52.30153, 4.98272; Etnastraat 52.35655, 4.76724).
+   */
   private reliftNear(): void {
     if (!this.at) return;
     for (const r of this.residents.values()) {
-      if (r.liftable || this.inflight.has(r.key) || this.inflight.size >= BAKED_INFLIGHT) continue;
+      if ((r.liftable && r.lift) || this.ready.some(d => d.data.key === r.key) || this.inflight.has(r.key) || this.inflight.size >= BAKED_INFLIGHT) continue;
       if (cellDistanceM(r.key, this.at[0], this.at[1]) > this.liftRadius()) continue;
-      r.liftable = true; // one refetch per cell
+      r.liftable = true;
       this.request(r.key, true);
     }
   }
