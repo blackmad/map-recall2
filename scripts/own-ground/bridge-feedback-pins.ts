@@ -329,8 +329,7 @@ export const BANK_DIPS: readonly { way: number; label: string; at: [number, numb
   { way: 7382983, label: 'Ringweg-West slip over the Slotervaart, Lelylaan (user 2026-11-14)', at: [4.84294, 52.35607], maxDipM: 0.3, pinMinM: 2.5 },
   // The bundled dual carriageway beside it (wayDecks.ts groupWayDecks): it climbs its banks as one deck.
   { way: 7382981, label: 'Ringweg-West over the Slotervaart, Lelylaan (bundle)', at: [4.84244, 52.35604], maxDipM: 0.3, pinMinM: 2 },
-  // The before is also without the measured decks: one carries this viaduct (stackDecks.json, 2026-12-22), so nothing dipped without bankClimb.
-  { way: 499557561, label: 'Gaasperdammerweg viaduct', at: [4.99773, 52.31769], maxDipM: 0.35, pinMinM: 2.5, off: { bankClimb: false, stackDecks: false } },
+  { way: 499557561, label: 'Gaasperdammerweg viaduct', at: [4.99773, 52.31769], maxDipM: 0.35, pinMinM: 2.5 },
   { way: 7382973, label: 'Ringweg-West, the crossing south of the Lelylaan (bundle)', at: [4.84251, 52.35227], maxDipM: 0.3, pinMinM: 1.4 },
   // Lane dips-deck-ends 2026-11-14 (wayDecks.ts WAY_END_DIP_M): the four crossings still dipping over 1 m after bankClimb.
   // A flat register footprint (BRU0095) over 50 m of relief filtered under the viaduct: an overFlat deck to the way's ends.
