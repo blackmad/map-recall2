@@ -25,6 +25,25 @@ export function fill(b: IconSoup, ring: readonly [number, number][], z: number, 
   }
 }
 
+type Flat = [number, number];
+/** A flat shape laid over sloping ground, `on` the height at each point, cut into squares of `cell` metres so that it follows it. */
+export function drape(b: IconSoup, ring: readonly Flat[], on: (p: Flat) => V, hex: string, cell = 1.5): void {
+  const tris = earcut(ring.flat()), clip = (poly: Flat[], axis: 0 | 1, at: number, sign: 1 | -1): Flat[] => {
+    const out: Flat[] = [], d = (p: Flat): number => (p[axis] - at) * sign;
+    poly.forEach((p, i) => { const q = poly[(i + 1) % poly.length], a = d(p), c = d(q); if (a >= 0) out.push(p); if (a >= 0 !== c >= 0) { const t = a / (a - c); out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]); } });
+    return out;
+  };
+  for (let t = 0; t < tris.length; t += 3) {
+    let tri: Flat[] = [ring[tris[t]], ring[tris[t + 1]], ring[tris[t + 2]]];
+    if ((tri[1][0] - tri[0][0]) * (tri[2][1] - tri[0][1]) - (tri[1][1] - tri[0][1]) * (tri[2][0] - tri[0][0]) < 0) tri = [tri[0], tri[2], tri[1]];
+    const xs = tri.map(p => p[0]), ys = tri.map(p => p[1]);
+    for (let i = Math.floor(Math.min(...xs) / cell); i * cell < Math.max(...xs); i++) for (let j = Math.floor(Math.min(...ys) / cell); j * cell < Math.max(...ys); j++) {
+      const c = clip(clip(clip(clip(tri, 0, i * cell, 1), 0, (i + 1) * cell, -1), 1, j * cell, 1), 1, (j + 1) * cell, -1);
+      for (let k = 1; k + 1 < c.length; k++) b.tri(on(c[0]), on(c[k]), on(c[k + 1]), hex);
+    }
+  }
+}
+
 /** A roof face in rows of pantiles running up the slope from the eave e0-e1 to the ridge r0-r1 (a hip narrows; a point is r0 = r1). */
 export function tiledFace(b: IconSoup, e0: V, e1: V, r0: V, r1: V, tones: readonly string[], pitch = 0.3): void {
   const L = Math.hypot(e1[0] - e0[0], e1[1] - e0[1]), u = [(e1[0] - e0[0]) / L, (e1[1] - e0[1]) / L];

@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## The next five real playgrounds (2026-12-22)
+
+Same standing choice ("The best photographed, any designer"), the next five after looking at 21 candidates in street photos.
+
+- **Quellijnstraat** (slide, spinning pole, rope web), **Vrolikstraat towers** (two towers with a rope bridge and slide, wall with flower boxes), **Celebesstraat** (swing, rocking arc, climbing arch and two slides, renewed in 2025), the **Willem Augustinpark hammocks** (second terrace: four hammocks between ten leaning posts, two sunk trampolines) and the **Hobbemakade** sandpit with its steel dome. 10,000 to 39,000 triangles each.
+- **Shared shapes** (`playPlaces/shapes.ts`): `tube`, `smooth`, `fill`, `slab` (a board cut to an outline), `coil` (a spring) and `drape` (a flat shape laid over sloping ground, first written for the Spinozastraat). The two terraces of the Willem Augustinpark share their wall, steps, posts and ropes; the two Vrolikstraat places share deck, railing, slide, spring seat and box wall. The older places come out the same as before.
+- **Benches:** the map put three benches of its own inside the Hobbemakade walls; `noBench` takes them out of parks-v1, and the place draws the real ones.
+- **Rejected after a look at the photos:** OSM 615896511, 1175463108, 1304892362, 1565520063, 1075625705, 526537512, 674043899, 4847791, 26219729, 108299001, 1163007204, 1393302004 and 1464425837/8: behind hedges or cars, too far from a camera, or mostly plain ball courts.
+
 ## Five more real playgrounds, the best photographed ones (2026-12-22)
 
 David on which to build next: "The best photographed, any designer" (decision card). The playgrounds with clear street photos were ranked by how many ride routes pass them, and the top five built.

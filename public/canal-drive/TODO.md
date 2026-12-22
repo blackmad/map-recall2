@@ -394,7 +394,7 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 
 ## Real playgrounds and children's farms (P2, 2026-12-22) — HISTORY "A real playground and a real children's farm"
 
-- David wants more of them, the best photographed first, any designer (2026-12-22). Built: Vondelpark, De Dierencapel, Westerpark climbing frame and stones, Zeeburgerdijk, Vrolikstraat, Willem Augustinpark, Timorplein, Spinozastraat. Next in the ranking: OSM 27889762, 615896511, 1175463108, 1304892362.
+- David wants more of them, the best photographed first, any designer (2026-12-22). Built: Vondelpark, De Dierencapel, Westerpark climbing frame and stones, Zeeburgerdijk, Vrolikstraat, Willem Augustinpark, Timorplein, Spinozastraat, Quellijnstraat, Vrolikstraat towers, Celebesstraat, Willem Augustinpark hammocks, Hobbemakade. Worth a look next: OSM 624754646 (third terrace of the Willem Augustinpark), 909159697, 4734243 (Hercules Seghersplein), 858103545, 1163010337, 1357062581.
 - The sunken play basin on the Nieuwezijds Voorburgwal (OSM 1493043258) is well photographed but needs a pit in the ground, which the ground cannot draw.
 - Not clear enough in any photo: Frederik Hendrikplantsoen, the Westerpark sandpit, Mendes da Costahof.
 - The Westerpark's sandy paths are drawn as grey tiles (seen round the climbing frame, 52.38616, 4.87783).

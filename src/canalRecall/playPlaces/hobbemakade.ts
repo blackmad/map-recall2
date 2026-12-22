@@ -6,8 +6,8 @@
 // and the sandpit, the slide's posts and bar and the top of the dome in one fit over ten panoramas of 30 July 2025 and
 // 6 November 2024 (0.19 degrees on average), then the 2026 aerial photo for the wall's outline and the floor. The rings of
 // the dome come out the same from four photos (within 3 cm).
-import type { IconSoup, V } from '../streetIcons/soup';
-import type { PlayPlace } from './types';
+import { IconSoup, type V } from '../streetIcons/soup';
+import type { PlayPart, PlayPlace } from './types';
 import { coil, fill, slab, tube } from './shapes';
 
 type P = [number, number];
@@ -23,10 +23,10 @@ export const WALLS: [P, P, number][] = [
 /** A run of low wall: stretcher courses with a course of upright bricks laid across on top. */
 function wall(b: IconSoup, [p, q, T]: (typeof WALLS)[number], H = WALL_TOP): void {
   const L = Math.hypot(q[0] - p[0], q[1] - p[1]), u: P = [(q[0] - p[0]) / L, (q[1] - p[1]) / L], at = (d: number, o: number, z: number): V => [p[0] + u[0] * d - u[1] * o, p[1] + u[1] * d + u[0] * o, z];
-  const cap = H - 0.1, rows = Math.max(1, Math.round(cap / 0.065)), m = Math.max(1, Math.round(L / 0.24)), heads = Math.max(1, Math.round(L / 0.068));
+  const base = -0.26, cap = H - 0.1, rows = Math.max(1, Math.round((cap - base) / 0.065)), m = Math.max(1, Math.round(L / 0.24)), heads = Math.max(1, Math.round(L / 0.068));
   const face = (d0: number, d1: number, z0: number, z1: number, hex: string): void => { b.quad(at(d0, 0, z0), at(d1, 0, z0), at(d1, 0, z1), at(d0, 0, z1), hex); b.quad(at(d1, T, z0), at(d0, T, z0), at(d0, T, z1), at(d1, T, z1), hex); };
   for (let r = 0; r < rows; r++) {
-    const z0 = r ? cap * r / rows : -0.3, z1 = cap * (r + 1) / rows, o = r % 2 ? 0.5 : 0;
+    const z0 = base + (cap - base) * r / rows, z1 = base + (cap - base) * (r + 1) / rows, o = r % 2 ? 0.5 : 0;
     for (let k = 0; k < m + (o ? 1 : 0); k++) face(Math.max(0, (k - o) * L / m), Math.min(L, (k + 1 - o) * L / m), z0, z1 - 0.012, BRICK[(r * 3 + k * 7 + (k >> 2)) % 5]);
     face(0, L, z1 - 0.012, z1, JOINT);
   }
@@ -36,7 +36,7 @@ function wall(b: IconSoup, [p, q, T]: (typeof WALLS)[number], H = WALL_TOP): voi
     b.quad(at(d0, 0, H), at(g, 0, H), at(g, T, H), at(d0, T, H), BRICK[(k * 3 + (k >> 3)) % 5]); b.quad(at(g, 0, H), at(d1, 0, H), at(d1, T, H), at(g, T, H), JOINT);
   }
   for (let r = 0; r < rows; r++) { // the two ends
-    const z0 = r ? cap * r / rows : -0.3, z1 = cap * (r + 1) / rows - 0.012, w = r % 2 ? 0.33 : 0.66, hex = BRICK[(r * 2 + 1) % 5];
+    const z0 = base + (cap - base) * r / rows, z1 = base + (cap - base) * (r + 1) / rows - 0.012, w = r % 2 ? 0.33 : 0.66, hex = BRICK[(r * 2 + 1) % 5];
     for (const [a, c] of [[0, w], [w, 1]]) { b.quad(at(0, T * c, z0), at(0, T * a, z0), at(0, T * a, z1), at(0, T * c, z1), hex); b.quad(at(L, T * a, z0), at(L, T * c, z0), at(L, T * c, z1), at(L, T * a, z1), hex); }
     b.quad(at(0, T, z1), at(0, 0, z1), at(0, 0, z1 + 0.012), at(0, T, z1 + 0.012), JOINT); b.quad(at(L, 0, z1), at(L, T, z1), at(L, T, z1 + 0.012), at(L, 0, z1 + 0.012), JOINT);
   }
@@ -150,18 +150,18 @@ function bin(b: IconSoup): void {
   for (let i = 0; i < 8; i++) { const [p, q] = [lid[i], lid[i + 1]]; b.quad([-D, p[0], p[1]], [D, p[0], p[1]], [D, q[0], q[1]], [-D, q[0], q[1]], '#a3b1b5'); b.quad([D, p[0], p[1] - 0.012], [-D, p[0], p[1] - 0.012], [-D, q[0], q[1] - 0.012], [D, q[0], q[1] - 0.012], '#5a6b6e'); }
 }
 
+/** The paving inside is level; the game's ground under it rises 14 cm from the street to the far wall, so all of it hangs from one height just over that. */
+const UP = 0.045;
+const on = (id: string, at: P, draw: (b: IconSoup) => void): PlayPart => ({ id, foot: [0, 0], build: b => { const s = new IconSoup(); draw(s); b.add(s, at[0], at[1], UP); } });
+
 export const HOBBEMAKADE: PlayPlace = {
   id: 'hobbemakade', name: 'Hobbemakade sandpit', kind: 'playground', origin: [52.35121, 4.88566], pands: [],
   outline: [[-5.4, -4.75], [5.55, -4.75], [5.55, 5.45], [-5.4, 5.45]],
   noBench: [[-5.4, -4.75], [5.55, -4.75], [5.55, 5.45], [-5.4, 5.45]],
   parts: [
-    { id: 'floor', foot: [0, 0], build: floor },
-    { id: 'wall', foot: [0, 0], build: b => WALLS.forEach(w => wall(b, w)) },
-    { id: 'gate', foot: [0, 0], build: gate },
-    { id: 'dome', foot: DOME.at, build: dome },
-    { id: 'slide', foot: SLIDE.at, build: slide },
-    { id: 'spring', foot: [3.25, 1.89], build: spring },
-    { id: 'bench-west', foot: [-2.95, 4.29], build: b => { bench(b); grass(b); } }, { id: 'bench-middle', foot: [0, 4.27], build: bench }, { id: 'bench-east', foot: [2.94, 4.24], build: bench },
+    on('floor', [0, 0], floor), on('wall', [0, 0], b => WALLS.forEach(w => wall(b, w))), on('gate', [0, 0], gate),
+    on('dome', DOME.at, dome), on('slide', SLIDE.at, slide), on('spring', [3.25, 1.89], spring),
+    on('bench-west', [-2.95, 4.29], b => { bench(b); grass(b); }), on('bench-middle', [0, 4.27], bench), on('bench-east', [2.94, 4.24], bench),
     { id: 'bin', foot: [-5.62, -0.46], build: bin },
   ],
   photos: ['Aerial photo 2026 (PDOK)', 'Panoramas 30 July 2025', 'Panoramas 6 November 2024'],

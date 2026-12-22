@@ -96,8 +96,8 @@ export const FLOORS: { hex: string; ring: P[] }[] = [
   { hex: '#7a5a52', ring: [[9.95, -0.9], [14.35, 1.25], [17.45, 3.9], [20.3, 5.5], [19.55, 7.9], [8.95, 3.35]] },
 ];
 function floors(b: IconSoup): void {
-  for (const { hex, ring } of FLOORS) { fill(b, ring, 0.03, hex); ring.forEach((p, i) => { const q = ring[(i + 1) % ring.length]; b.quad(v3(p, -0.15), v3(q, -0.15), v3(q, 0.03), v3(p, 0.03), hex); }); }
-  b.drum(12.27, 2.77, 0.02, 0.036, 0.15, '#c8504c', 20);
+  for (const { hex, ring } of FLOORS) { fill(b, ring, 0.055, hex); ring.forEach((p, i) => { const q = ring[(i + 1) % ring.length]; b.quad(v3(p, -0.15), v3(q, -0.15), v3(q, 0.055), v3(p, 0.055), hex); }); }
+  b.drum(12.27, 2.77, 0.04, 0.062, 0.15, '#c8504c', 20);
 }
 
 /** Stone blocks: near front-left corner, size along the houses and away from them, height, and whether red. */

@@ -7,7 +7,7 @@
 // the slides, the arch and the arc were traced on the photos square to them.
 import { IconSoup, type V } from '../streetIcons/soup';
 import type { PlayPart, PlayPlace } from './types';
-import { coil, fill, slab, smooth, tube } from './shapes';
+import { coil, drape, fill, slab, smooth, tube } from './shapes';
 
 type P = [number, number];
 const STEEL = '#c9d2d5', BRIGHT = '#dfe5e8', DARK = '#2c3438', BLACK = '#23282b', LIME = '#a9c83c', LIME_EDGE = '#8fab2f', GREY = '#7d8286', GREY_EDGE = '#6b7074', CHUTE = '#a9bccb', RED = '#d9693f', ORANGE = '#e9982f';
@@ -177,10 +177,13 @@ function bin(b: IconSoup): void {
 /** The turf, and the grey slabs between it and the railing with a square at each end. */
 export const TURF_RING: P[] = [[-6.95, 12.15], [-6.0, 11.1], [-5.2, 9.9], [-4.6, 8.6], [-3.8, 7.6], [-2.2, 6.3], [-0.4, 4.7], [1.2, 2.9], [2.2, 1.4], [2.6, 0.3], [3.3, -1.2], [4.4, -2.35], [5.6, -3.0], [6.7, -3.9], [7.45, -5.1], [7.75, -6.9], [8.4, -8.25], [9.7, -9.2], [11.2, -9.9], [12.3, -10.9], [13.2, -12.4], [13.8, -14.2], [13.85, -15.9], [13.35, -17.2], [12.5, -18.1], [11.7, -18.5], [10.3, -17.7], [8.8, -16.2], [7.5, -13.8], [5.5, -11.6], [3.2, -9.6], [1.2, -7.4], [-0.5, -5], [-1.7, -3], [-2.9, -1.2], [-4.3, 0.5], [-5.3, 1.9], [-7.1, 3.5], [-9.3, 5.5], [-10.3, 8], [-11.7, 10], [-11.8, 11.2], [-9.25, 12.35], [-7.9, 12.55]];
 export const PAVING: P[] = [[-9.5, 17.05], [-1.33, 6.91], [14.73, -13.59], [15.36, -14.4], [21.1, -21.05], [19.25, -23.1], [14.4, -22.1], [12, -19.0], [11.7, -18.5], [12.5, -17.9], [13.35, -17], [13.6, -15.9], [13.6, -14.2], [13, -12.5], [12.2, -11.1], [9.7, -9.5], [8.2, -8.4], [7.5, -6.9], [7.2, -5.2], [5.6, -3.3], [4.2, -2.5], [2.4, 0.3], [1, 2.9], [-0.6, 4.6], [-4, 7.6], [-4.8, 8.6], [-6.2, 11.1], [-7.1, 11.95], [-9.25, 12.15], [-11.9, 11.0], [-12.4, 12.4], [-11.3, 14.2]];
+/** The game's ground here over that at the origin, metres: it climbs towards the railway in the west. */
+export const ground = (x: number, y: number): number => 0.0126 - 0.03707 * y + 0.003623 * y * y - 0.05121 * x + 0.009637 * x * y + 0.006753 * x * x;
 const sheet = (ring: P[], z: number, hex: string, edge: string) => (b: IconSoup): void => {
-  fill(b, ring, z, hex);
+  const on = ([x, y]: P): V => [x, y, ground(x, y) + z];
+  drape(b, ring, on, hex, 2);
   const area = ring.reduce((s, p, i) => { const q = ring[(i + 1) % ring.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0), r = area > 0 ? ring : [...ring].reverse();
-  r.forEach((p, i) => { const q = r[(i + 1) % r.length]; b.quad([...p, -0.15], [...q, -0.15], [...q, z], [...p, z], edge); });
+  r.forEach((p, i) => { const q = r[(i + 1) % r.length], [u, w] = [on(p), on(q)]; b.quad([u[0], u[1], u[2] - 0.2], [w[0], w[1], w[2] - 0.2], w, u, edge); });
 };
 const step = (from: P, to: P, k: number, n: number): P => [from[0] + (to[0] - from[0]) * k / n, from[1] + (to[1] - from[1]) * k / n];
 const NORTH: P = [-9.16, 17.32], FIRST: P = [-1.13, 7.07], LATCH: P = [14.93, -13.43], HINGE: P = [15.56, -14.24], CORNER: P = [21.41, -20.99];
@@ -189,8 +192,8 @@ export const CELEBESSTRAAT: PlayPlace = {
   id: 'celebesstraat', name: 'Celebesstraat playground', kind: 'playground', origin: [52.35985, 4.93352],
   outline: [[-9.2, 17.4], [15.2, -13.8], [21.5, -21], [19.4, -23.3], [11, -19], [-6, 1], [-12.5, 9], [-12.6, 14.5]], pands: [],
   parts: [
-    { id: 'paving', foot: [2, 1], build: b => { const s = new IconSoup(); sheet(PAVING, 0.03, SLABS, '#9d9e97')(s); b.add(s, -2, -1); } },
-    { id: 'turf', foot: [2, -3], build: b => { const s = new IconSoup(); sheet(TURF_RING, 0.045, TURF, TURF_EDGE)(s); b.add(s, -2, 3); } },
+    { id: 'paving', foot: [0, 0], build: sheet(PAVING, 0.045, SLABS, '#9d9e97') },
+    { id: 'turf', foot: [0, 0], build: sheet(TURF_RING, 0.06, TURF, TURF_EDGE) },
     { id: 'swing', foot: SWING.middle, yaw: Math.atan2(SWING.along[1], SWING.along[0]), build: swing },
     { id: 'arc', foot: ARC.middle, yaw: ARC.yaw, build: arc },
     along('arch', ARCH.north, ARCH.south, arch),

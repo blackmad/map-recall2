@@ -6,6 +6,7 @@
 import earcut from 'earcut';
 import type { IconSoup, V } from '../streetIcons/soup';
 import type { PlayPlace } from './types';
+import { drape } from './shapes';
 
 type P = [number, number];
 const TURF = '#7f9c4f', COURT = '#3552a8', WHITE = '#eef0ec', RED = '#cf4a45', YELLOW = '#efc04a', DOT_BLUE = '#2f55ae', SKY = '#3f97d3', GREEN = '#1f8a5f', GREEN_DARK = '#17694a';
@@ -18,23 +19,7 @@ export const ground = (x: number, y: number): number => -0.0127 - 0.02015 * x + 
   + 0.05 * Math.max(0, Math.min(1, x - 5.2)); // and over the paving that stands up at the east side of the court
 const on = ([x, y]: P, lift = 0): V => [x, y, ground(x, y) + UP + lift];
 
-/** A flat shape laid over the sloping lawn, cut into squares of `cell` metres so that it follows it. */
-function lay(b: IconSoup, ring: readonly P[], lift: number, hex: string, cell = 1.5): void {
-  const tris = earcut(ring.flat()), clip = (poly: P[], axis: 0 | 1, at: number, sign: 1 | -1): P[] => {
-    const out: P[] = [], d = (p: P): number => (p[axis] - at) * sign;
-    poly.forEach((p, i) => { const q = poly[(i + 1) % poly.length], a = d(p), c = d(q); if (a >= 0) out.push(p); if (a >= 0 !== c >= 0) { const t = a / (a - c); out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]); } });
-    return out;
-  };
-  for (let t = 0; t < tris.length; t += 3) {
-    let tri: P[] = [ring[tris[t]], ring[tris[t + 1]], ring[tris[t + 2]]];
-    if ((tri[1][0] - tri[0][0]) * (tri[2][1] - tri[0][1]) - (tri[1][1] - tri[0][1]) * (tri[2][0] - tri[0][0]) < 0) tri = [tri[0], tri[2], tri[1]];
-    const xs = tri.map(p => p[0]), ys = tri.map(p => p[1]);
-    for (let i = Math.floor(Math.min(...xs) / cell); i * cell < Math.max(...xs); i++) for (let j = Math.floor(Math.min(...ys) / cell); j * cell < Math.max(...ys); j++) {
-      const c = clip(clip(clip(clip(tri, 0, i * cell, 1), 0, (i + 1) * cell, -1), 1, j * cell, 1), 1, (j + 1) * cell, -1);
-      for (let k = 1; k + 1 < c.length; k++) b.tri(on(c[0], lift), on(c[k], lift), on(c[k + 1], lift), hex);
-    }
-  }
-}
+const lay = (b: IconSoup, ring: readonly P[], lift: number, hex: string): void => drape(b, ring, p => on(p, lift), hex);
 const line = (b: IconSoup, p: P, q: P, w: number, lift: number, hex: string): void => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]), n: P = [-(q[1] - p[1]) / l * w / 2, (q[0] - p[0]) / l * w / 2]; lay(b, [[p[0] - n[0], p[1] - n[1]], [q[0] - n[0], q[1] - n[1]], [q[0] + n[0], q[1] + n[1]], [p[0] + n[0], p[1] + n[1]]], lift, hex); };
 const tube = (b: IconSoup, pts: readonly V[], w: number, hex: string, sides = 6): void => { for (let i = 0; i + 1 < pts.length; i++) b.bar(pts[i], pts[i + 1], w, hex, sides); };
 
