@@ -3,6 +3,68 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Cycle paths in their real paving",
+      "text": "Every cycle path was painted the same pink. Now some 2,300 stretches are grey asphalt and as many are laid in red tiles or brick, as they are on the street. Red asphalt is a deeper brick red. Where the city's register is silent, the colour comes from the aerial photo.",
+      "where": [
+        4.989335,
+        52.34815
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-cycle-paths-diemerzeedijk-before.jpg",
+          "alt": "Diemerzeedijk before: a bright pink cycle path along the water",
+          "caption": "Diemerzeedijk — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-cycle-paths-diemerzeedijk-after.jpg",
+          "alt": "The same path in grey asphalt",
+          "caption": "Diemerzeedijk — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-cycle-paths-vlugtlaan-before.jpg",
+          "alt": "Burgemeester De Vlugtlaan before: a smooth pink cycle path",
+          "caption": "Burgemeester De Vlugtlaan — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-cycle-paths-vlugtlaan-after.jpg",
+          "alt": "The same path laid in soft red tiles",
+          "caption": "Burgemeester De Vlugtlaan — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Hedges and plants on eight more streets",
+      "text": "The Schellingwouderdijk has its garden hedges, and the Agatha Dekenstraat, the Jan Haringstraat, the Zanddwarsstraat and four more streets have the climbers, shrubs, pots and benches seen on the street photos. That is about 400 things more.",
+      "where": [
+        4.96172271,
+        52.38442743
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-hedges-schellingwouderdijk-before.jpg",
+          "alt": "Schellingwouderdijk before: bare grass between the pavement and the houses",
+          "caption": "Schellingwouderdijk — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-hedges-schellingwouderdijk-after.jpg",
+          "alt": "The same gardens behind long green hedges",
+          "caption": "Schellingwouderdijk — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-hedges-agatha-before.jpg",
+          "alt": "Agatha Dekenstraat before: a bare corner",
+          "caption": "Agatha Dekenstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-hedges-agatha-after.jpg",
+          "alt": "The same corner with a climbing plant and shrubs against the front",
+          "caption": "Agatha Dekenstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Park paths in asphalt and gravel",
       "text": "Paths in the parks were drawn as pale tiles. They now show what lies there: grey asphalt, with sandy gravel beside it where the city laid that. It changes paths in 101 parks. Some 550 stretches of road drawn as brick are asphalt now too.",
       "where": [

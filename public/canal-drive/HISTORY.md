@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Cycle paths in their own paving, garden hedges, and plants on eight more streets (2026-12-22)
+
+- **Cycle paths.** `roadMesh` puts every cycle path in the red `cycle` layer whatever it is made of. `build-paving.ts --cycle` reads the register's material and
+  the aerial's redness ((r-g)/luma: the register's "Rood" has a median of 0.078, its "Grijs" 0.013) and `applyLooks.ts` moves a surface out of the red layer when
+  it is known to be something else. 1,529 surfaces are grey by the register, 819 by the photo alone (the register does not list them; only below 0.02), 2,331
+  are tiles, a few brick or concrete. Unknown stays red. The register's colour is right for asphalt cycle paths, not for tiles: a tile's shade is the photo's.
+- **The red itself** came out salmon pink under the Bright light. Only the lit ground is corrected (`litCycle` in `groundLook.ts`); the token stays, because the
+  unlit overview tiles are baked with it. Kerb shadows end in the tone of the surface below them, so they follow the look too (`kerbLooks`).
+- **Hedges** are read as stretches (`r-60~r24 hedge h=1.2 d=2.6`) from 180 degree pictures (`front-wide.ts`). The survey's pavement can be wider than it
+  looks on a photo, so the builder sets a hedge back until its whole depth is off the paving (`paved.ts`): 44 hedge pieces stood on it.
+- **Plants and benches** on the Schellingwouderdijk, Jan Haringstraat, Agatha Dekenstraat, Eerste Looiersdwarsstraat, Tweede Laurierdwarsstraat, Bloys van
+  Treslongstraat, Eerste Anjeliersdwarsstraat and Zanddwarsstraat; `front-greens-v1` now holds 925 things.
+- Blind review: 4 of 4 closer to the photo. It finds the leaves of hedges and big shrubs too coarse close by.
+
 ## Park paths, painted parking lines, and plants on seven streets (2026-12-22)
 
 - **Park paths.** `roadMesh` (roadCells.ts) draws every footpath as tiles whatever the survey says. The paving extract now carries asphalt and gravel too
