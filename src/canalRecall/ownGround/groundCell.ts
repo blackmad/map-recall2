@@ -67,6 +67,8 @@ export const HOLE_FINE_PAD_M = 10;
 const GREEN_GAP_M = 0.5;
 /** How far land under a green goes down where it is kept only for a strip beside it, metres (their triangles differ by up to 5 cm). */
 const GREEN_SINK_M = 0.06;
+/** And the corners of a grass strip under whatever covers them: roads and lawns are settled a few cm off the relief (Lelylaan). */
+const STRIP_SINK_M = 0.15;
 /** A road deck over land this far over the ground (metres) is one a track off the bridges passes under (groundCell railLand). */
 export const RAIL_UNDER_DECK_M = 2.5;
 import { ANCILLARY_CLASSES, type RoadCell } from './roadCells.js';
@@ -759,16 +761,13 @@ export function buildCell(input: CellInput): BuiltCell {
   // What is left of it in a narrow strip between two greens is grass, not paving (greenStrips.ts).
   if (greenEdges && landMesh.indices.length) {
     const grass = greenRings.filter(g => !g.bare), kept = new Set(greenRings), other = drawnRings.filter(g => g.bare || !kept.has(g)), grassAt = ringAtOf(grass), otherAt = ringAtOf(other);
-    // Which piece covers a point: every surface has its own number, so a piece of strip over the seam of two is told apart.
-    const pieceAt = (x: number, y: number) => {
-      let k = grassAt(x, y); if (k >= 0) return k;
-      k = otherAt(x, y); if (k >= 0) return grass.length + k;
-      k = roadCover?.find(x, y) ?? -1; if (k >= 0) return 1e6 + k;
-      k = cover?.find(x, y) ?? -1; return k >= 0 ? 2e6 + k : -1;
-    };
-    const split = splitGreenStrips(landMesh, step, { green: (x, y) => grassAt(x, y) >= 0, covered: (x, y) => pieceAt(x, y) >= grass.length, piece: pieceAt, edge: greenEdges, under: (x, y) => surface.height(x, y) - GREEN_SINK_M });
+    const split = splitGreenStrips(landMesh, step, {
+      green: (x, y) => grassAt(x, y) >= 0,
+      covered: (x, y) => otherAt(x, y) >= 0 || (roadCover?.find(x, y) ?? -1) >= 0 || (cover?.find(x, y) ?? -1) >= 0,
+      edge: greenEdges, under: (x, y) => surface.height(x, y) - STRIP_SINK_M,
+    });
     landMesh = split.land;
-    if (split.strips) add('garden', split.strips, 'land'); // under the greens (GREEN_SINK_M): where one covers it, it does not show
+    if (split.strips) add('garden', split.strips, 'land'); // under the greens (STRIP_SINK_M): where one covers it, it does not show
   }
   add('land', landMesh, 'land');
   phase('land');

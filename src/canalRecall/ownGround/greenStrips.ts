@@ -17,10 +17,6 @@ export const STRIP_REACH_M = 3;
 const PROBE = 1.1;
 /** A strip's triangle is cut in this many parts a side (a 5 m square: 2.5 m pieces). */
 const STRIP_SPLIT = 2;
-/** And probed at this many steps a side. */
-const STRIP_PROBES = 6;
-/** Over the seam of two surfaces, every 12 cm. */
-const SEAM_PROBES = 20;
 const AXES: readonly (readonly [number, number])[] = [[1, 0], [0, 1], [0.7071, 0.7071], [0.7071, -0.7071]];
 
 export interface StripTests {
@@ -28,12 +24,10 @@ export interface StripTests {
   green(x: number, y: number): boolean;
   /** Lies (x, y) under another drawn surface (road polygon, park surface)? */
   covered(x: number, y: number): boolean;
-  /** The surface that covers (x, y), a number of its own for each, or -1. */
-  piece(x: number, y: number): number;
   /** May a green's edge run through the box? A square without one is never a strip. */
   edge(x0: number, y0: number, x1: number, y1: number): boolean;
   /** The height a strip's corner keeps under the surface that covers it, so the two never lie in one plane (the Cornelis Lelylaan's meadows). */
-  under?(x: number, y: number): number;
+  under(x: number, y: number): number;
 }
 
 /** Is the square of side `size` around (x, y) a strip between greens? */
@@ -66,44 +60,30 @@ export function splitGreenStrips(land: MeshArrays, size: number, tests: StripTes
     (strip ? green : keep).push(idx[t], idx[t + 1], idx[t + 2]);
   }
   if (!green.length) return { land, strips: null };
-  return { land: { ...land, indices: keep }, strips: openParts(p, green, tests) };
+  return { land: { ...land, indices: keep }, strips: sunkParts(p, green, tests) };
 }
 
 /**
- * The strips' own mesh (it goes into another layer than the land): each triangle cut in STRIP_SPLIT² and only the pieces
- * that show between the greens kept, so no strip lies under a lawn or a bare lot and mixes with it. A piece goes only when
- * it lies whole under one surface: over the seam of two there may be a sliver open (Nigtevechtsepad 52.28406, 5.02281).
+ * The strips' own mesh (it goes into another layer than the land): each triangle cut in STRIP_SPLIT², and every corner under
+ * another surface laid lower (`under`), so the grass shows only between the greens. Nothing is left out: a road polygon is
+ * not drawn whole near a bridge, nor a green beside a railway, and leaving out what they cover opened the floor
+ * (Naaldwijkstraat 52.34587, 4.84188: 16 m2; the metro bank at 52.32582, 4.97092: 62 m2; both 2026-12-22).
  */
-function openParts(p: ArrayLike<number>, green: readonly number[], tests: StripTests): MeshArrays | null {
+function sunkParts(p: ArrayLike<number>, green: readonly number[], tests: StripTests): MeshArrays {
   const out = emptyMesh(), n = STRIP_SPLIT, at = new Map<string, number>();
-  /** The points of a triangle, `n` steps a side: 0 one is open (or may be), 1 all under one surface, 2 under several greens. */
-  const under = (tri: readonly number[][], n: number): 0 | 1 | 2 => {
-    let one = -2, seam = false, green = false, other = false;
-    for (let i = 0; i <= n; i++) for (let j = 0; j <= n - i; j++) {
-      const u = i / n, v = j / n, k = tests.piece(tri[0][0] + (tri[1][0] - tri[0][0]) * u + (tri[2][0] - tri[0][0]) * v, tri[0][1] + (tri[1][1] - tri[0][1]) * u + (tri[2][1] - tri[0][1]) * v);
-      if (k < 0) return 0;
-      if (one !== -2 && k !== one) seam = true;
-      if (tests.green(tri[0][0] + (tri[1][0] - tri[0][0]) * u + (tri[2][0] - tri[0][0]) * v, tri[0][1] + (tri[1][1] - tri[0][1]) * u + (tri[2][1] - tri[0][1]) * v)) green = true; else other = true;
-      one = k;
-    }
-    // Beside a road the open sliver is a hand wide and slips between any probes: such a piece always stays.
-    return seam ? (green && other ? 0 : 2) : 1;
+  const corner = (x: number, y: number, z: number): number => {
+    const key = `${x.toFixed(3)} ${y.toFixed(3)} ${z.toFixed(3)}`;
+    let v = at.get(key);
+    if (v === undefined) at.set(key, v = vertex(out, x, y, tests.green(x, y) || tests.covered(x, y) ? Math.min(z, tests.under(x, y)) : z));
+    return v;
   };
   for (let t = 0; t < green.length; t += 3) {
     const a = green[t] * 3, b = green[t + 1] * 3, c = green[t + 2] * 3;
-    const point = (i: number, j: number) => [0, 1, 2].map(k => p[a + k] + (p[b + k] - p[a + k]) * i / n + (p[c + k] - p[a + k]) * j / n);
-    for (let i = 0; i < n; i++) for (let j = 0; j < n - i; j++) for (const up of [true, false]) {
-      if (!up && i + j > n - 2) continue;
-      const tri = up ? [point(i, j), point(i + 1, j), point(i, j + 1)] : [point(i + 1, j), point(i + 1, j + 1), point(i, j + 1)];
-      const first = under(tri, STRIP_PROBES);
-      if (first === 1 || (first === 2 && under(tri, SEAM_PROBES))) continue;
-      for (const q of tri) {
-        const key = q.map(v => v.toFixed(3)).join(' ');
-        let v = at.get(key);
-        if (v === undefined) at.set(key, v = vertex(out, q[0], q[1], tests.under && tests.piece(q[0], q[1]) >= 0 ? Math.min(q[2], tests.under(q[0], q[1])) : q[2]));
-        out.indices.push(v);
-      }
+    const point = (i: number, j: number) => { const [x, y, z] = [0, 1, 2].map(k => p[a + k] + (p[b + k] - p[a + k]) * i / n + (p[c + k] - p[a + k]) * j / n); return corner(x, y, z); };
+    for (let i = 0; i < n; i++) for (let j = 0; j < n - i; j++) {
+      out.indices.push(point(i, j), point(i + 1, j), point(i, j + 1));
+      if (i + j <= n - 2) out.indices.push(point(i + 1, j), point(i + 1, j + 1), point(i, j + 1));
     }
   }
-  return out.indices.length ? out : null;
+  return out;
 }
