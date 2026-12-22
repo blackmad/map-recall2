@@ -3,6 +3,24 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Shops open up in big modern buildings",
+      "text": "Big modern blocks with shops on the ground floor, like Stadhouderskade 25 and the Kinkerstraat, had shop windows of plain grey glass, so their shops never showed. 19 of these buildings now have 183 open shop fronts where the shop records place a shop, each with its name, goods and lights.",
+      "where": [4.882439, 52.361286],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-large-shop-bays-before.jpg",
+          "alt": "A modern block on the Stadhouderskade with plain grey shop windows",
+          "caption": "Stadhouderskade 25 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-large-shop-bays-after.jpg",
+          "alt": "The same block with lettered shop fronts, awnings, benches and plants",
+          "caption": "Stadhouderskade 25 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "176 big buildings look more like themselves",
       "text": "Offices, hotels and apartment blocks used to have the same small square windows on every wall without a photo, often in bright orange or yellow brick. 176 of them now have wide or tall windows, bands and brick colours read from street photos, and tidier roofs. Try the Marriott on the Stadhouderskade or Kattenburg.",
       "where": [

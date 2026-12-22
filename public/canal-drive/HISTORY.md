@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Live shop bays in large recipe models (2026-12-22)
+
+The coordinator asked what happened to the shop houses still drawn with a dark window after the per-house fix. 56 large-kit
+models (`kind: large`) stand on a pand with a shop row; their glazed ground was fixed glass, so the live shop layer never drew.
+
+- **compose `retailVoid`**: a glazed ground window whose mouth comes within 1.5 m of one of the pand's shop units (or 5 m of
+  the row's point when it has no units) is cut as a lined void up to 3 m deep, as deep as the 3DBAG ground allows behind both
+  ends and the middle (`src/canalRecall/buildingRecipe/largeRetailBays.ts`). Off unless the intent says `"retailBays": true`.
+- `install-large.ts` writes `houses/<id>/retail-bays.json`; `scripts/retail-bays/build.ts` reads it (as for per-house models).
+- **19 models, 183 bays** published with allow-list entries. Units stretched over 40 m are not trusted: on the Bos en Lommerplein
+  a pharmacy "unit" ran 113 m along an office ground and opened 43 bays; the street photo shows office windows.
+- Read, not drawn: 28 models have no glazed ground near a shop, 3 lost every bay to the 40 m rule, 7 are drawn by another model,
+  13 public buildings were left out. List: /mnt/project-files/retail-bays/large-bays-20261222/models.md.
+
 ## Large ordinary buildings: walls nobody described, roof scraps, brick by eye (2026-12-22)
 
 Part C of the building triage (all 1,562 custom models beside street photos). 124 of the 178 installed large models were poor or silly, mostly for
