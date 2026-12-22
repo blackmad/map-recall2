@@ -314,6 +314,9 @@ function bandedWaterTest(polygons: readonly (readonly (readonly Vec2[])[])[]): (
   });
 }
 
+/** A street's floor under a deck lies this far under the ground it was cut from, metres: not the survey's noise. */
+const FLOOR_LET_DOWN_M = 0.3;
+
 export class GroundStore {
   relief!: GroundIndex;
   elevation!: ElevationIndex;
@@ -1452,7 +1455,11 @@ export class GroundStore {
           // cycleway w667342070 under OSM7382981 at s=21.9, 3.5 m below the deck): mark those high-clearance stretches under.
           // Only on a bank a street really crosses (wayDecks.ts bankPasses): the other bank is the deck's own approach.
           const crossS = deckLines(profile).flatMap(l => holeCrossStations(l, passCrossersIn(profile.bbox)));
-          const open = bankPasses(passesUnder(profile, this.deckGround, (x, y) => idx.onDeck(x, y) && idx.onGround(x, y), crossS, PASS_CLEAR_M), profile.banks, crossS);
+          const passes = passesUnder(profile, this.deckGround, (x, y) => idx.onDeck(x, y) && idx.onGround(x, y), crossS, PASS_CLEAR_M);
+          // And on a bank whose ground a street's floor let down: the pass reaches it because the floor does, and lifting the road
+          // there again drew its pavement through the carriageway (Ringweg-Oost 1485097481, 52.33486,4.93616: 4 m of floor).
+          const sunk = (i: number) => (this.surface.floorDrop?.(profile.x[i], profile.y[i]) ?? 0) > FLOOR_LET_DOWN_M;
+          const open = bankPasses(passes, profile.banks, crossS, (lo, hi) => profile.s.some((v, i) => v >= lo && v <= hi && sunk(i)));
           bankOpen = open.length > 0;
           addUnder(open);
         }
