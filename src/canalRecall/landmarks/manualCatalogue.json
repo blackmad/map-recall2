@@ -5510,9 +5510,26 @@
       "sourceUrl": "https://westerkerk.nl/bezoek-de-westerkerk-amsterdam/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free shared-palette reconstruction from current mapped church/tower polygons and official church/municipal exterior references. Double-cross roof plan, Renaissance arched windows/pilasters, stone clock tiers and blue-gold imperial crown. No imported geometry or reference pixels. Ornamental details approximate; exact source grounds and neighboring buildings retained."
+      "modifications": "Original texture-free reconstruction on the current mapped church, tower and house outlines, with 3DBAG heights. Fronts, gables, doors, tower stages and crown read from Gemeente Amsterdam panoramas (CC BY 4.0). No imported geometry or reference pixels."
     },
-    "bagYear": 1631
+    "bagYear": 1631,
+    "materialOverrides": {
+      "brick": "#8a7264",
+      "ochre": "#968273",
+      "greyBrick": "#7f7c75",
+      "concrete": "#d3d0cb",
+      "stone": "#cfc5b0",
+      "frame": "#efeadd",
+      "slate": "#5e646b",
+      "glass": "#6d8391",
+      "dark": "#2f3437",
+      "green": "#2f3d3a",
+      "gold": "#dca93c",
+      "red": "#b5452f",
+      "blue": "#4d84c4",
+      "copper": "#6f7f6c",
+      "bronze": "#2f2e2c"
+    }
   },
   {
     "id": "sexmuseum-venustempel",
