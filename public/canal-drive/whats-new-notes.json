@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Every window above a shop is back",
+      "text": "Many houses with a shop on the ground floor had lost the last window of each floor above it: only the white frame was left on the wall. The windows are there again, on more than half of the shop houses in the centre.",
+      "where": [
+        4.882579,
+        52.380972
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-upstairs-windows-before.jpg",
+          "alt": "A coffee bar with two windows above it and an empty white frame on the brick beside them",
+          "caption": "Willemsstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-upstairs-windows-after.jpg",
+          "alt": "The same coffee bar with three windows above it",
+          "caption": "Willemsstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Look inside the shops",
       "text": "Shops, cafés and restaurants have new, brighter interiors: shelves of books, laid tables, bikes on the workbench. There are about 60 kinds, and you can look in through the glass door too. They are there sooner as well, together with the front they belong to.",
       "where": [

@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Upstairs windows above shops are back (2026-12-22)
+
+"No half windows beside shopfronts" (this morning, `partyWallStoreys.ts` cutColumns) draws a house window plain where a shopfront ends in the middle of it.
+The end of the wall counted as such an end. A house with an odd number of windows has two windows to a cell, so its last cell stops half-way at the
+corner, and the last window of every storey was bricked up with its white frame left standing: 2,809 of the first 5,433 shop pands from the centre out.
+A piece that ends with the wall is no longer cut (`WALL_END_M`). Far shells carry it from the next world compile.
+
 ## Chain branches that share a building get their logo (2026-12-22)
 
 Notes 742b1c63 ("why this sign?") and 8f3de6a5 (logos for local chains). 127 branches of some 65 chains whose board, colours and logo we have (Starbucks,
