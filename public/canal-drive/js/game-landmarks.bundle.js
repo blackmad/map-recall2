@@ -7835,6 +7835,21 @@ ${register}` : detail,
     }
   };
 
+  // src/canalRecall/game/modelCentre.ts
+  var BESIDE_M = 3;
+  var CAMPUS_M = 40;
+  function metresBeside(center, f) {
+    const north = (center[0] - f.centre[1]) * 111195, east = (center[1] - f.centre[0]) * 111320 * Math.cos(f.centre[1] * Math.PI / 180);
+    const th = f.headingDegrees * Math.PI / 180, along = Math.abs(east * Math.sin(th) + north * Math.cos(th)), across = Math.abs(east * Math.cos(th) - north * Math.sin(th));
+    const out = (length, width) => Math.hypot(Math.max(0, along - length / 2), Math.max(0, across - width / 2));
+    return Math.min(out(f.lengthMetres, f.widthMetres), out(f.widthMetres, f.lengthMetres));
+  }
+  function onModel(center, footprint) {
+    if (!footprint) return center;
+    const off = metresBeside(center, footprint);
+    return off > BESIDE_M && off <= CAMPUS_M ? [footprint.centre[1], footprint.centre[0]] : center;
+  }
+
   // src/canalRecall/game/manualPoiCatalog.ts
   var supplemental = new Map(manual_poi_data_default.map((fact) => [fact.modelId, fact]));
   var additiveHostsByPoi = /* @__PURE__ */ new Map();
@@ -7871,7 +7886,7 @@ ${register}` : detail,
           id,
           name: existing?.name || specific?.name || model.name,
           // Explicit sourced corrections fix mislabeled neighbors or use a public entrance.
-          center: specific?.destinationOverride?.center ?? existing?.center ?? specific?.center ?? [anchor[1], anchor[0]],
+          center: specific?.destinationOverride?.center ?? (existing?.center && (id === model.landmarkId ? onModel(existing.center, model.footprint) : existing.center)) ?? specific?.center ?? [anchor[1], anchor[0]],
           routeCenter: venue?.routeDestination?.center ?? (id === model.landmarkId ? fallback?.routeDestination?.center : void 0) ?? existing?.routeCenter,
           type: existing?.type || "landmark",
           // Opt-in researched descriptions can improve generic address summaries while retaining extract history.

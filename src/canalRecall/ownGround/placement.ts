@@ -10,6 +10,16 @@
 import { hypot2 } from '../hypot2.js';
 import type { HeightFn, Vec2 } from './surface.js';
 
+/**
+ * The feature whose footprint a building-tile feature stands on. A tower on a podium (`tower:<pand>`, towerPodium.ts)
+ * starts at the podium's roof, so it takes the podium's base: under its own outline 40 of the city's 105 stood more than
+ * 0.1 m off their building, five more than 1 m, the worst 4.3 m (pand 0363100012096613). Without its podium, its own.
+ */
+export function standsOn<F extends { properties?: Record<string, unknown> | null }>(feature: F, byId: (id: string) => F | undefined): F {
+  const p = feature.properties;
+  return typeof p?.pand === 'string' && String(p.id ?? '').startsWith('tower:') ? byId(p.pand) ?? feature : feature;
+}
+
 export interface BaseHeight { base: number; max: number; mean: number; samples: number }
 
 export function footprintBase(ring: readonly Vec2[], height: HeightFn): BaseHeight {

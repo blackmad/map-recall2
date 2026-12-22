@@ -1,5 +1,5 @@
 import { stoopWorldOverlay } from './stoopWorldOverlay.js';
-import { drapeRange, FRONT_MAX_RAISE_M } from './ownGround/placement.js';
+import { drapeRange, FRONT_MAX_RAISE_M, standsOn } from './ownGround/placement.js';
 import { SegmentedGrouper, changedBySegments, segmentsOf, tilesPublishEnabled, type GroupingInputs } from './segmentedGrouping.js';
 import type { HeightFn } from './ownGround/surface.js';
 import { kitFadeFlag } from './engine/popFade';
@@ -2333,7 +2333,7 @@ export class ThreeBuildings {
    */
   setGroundBase(fn: GroundBaseFn | null): void {
     const had = !!this.groundBase;
-    this.groundBase = fn;
+    this.groundBase = fn && (feature => fn(standsOn(feature, id => this.featureById(id))));
     // Lane R4-A (#243): a chunk installed before the ground was known has no lift and no CPU positions left, so it
     // would stay at z 0 under lifted neighbours for good (the swap-zfight excess at s1-hoftuin: the slab's extras sat
     // 0.6 m off its detail chunk once the baked shells let the city start before the ground). Rebuild those once.

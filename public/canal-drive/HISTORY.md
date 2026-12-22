@@ -1,5 +1,27 @@
 # Canal Recall — what is built
 
+## Ground checks build each cell once, landmark labels on their buildings (2026-12-22)
+
+- **Checks.** A 1 km ground cell takes about 15 s to build, and three checks built the same ones again and again.
+  - `check:bridge-gaps` built all nine cells around each bridge. It now builds those that can draw there (`drawsInto`: the cell's edge, or any of its
+    ways, areas and road surfaces meeting the probed box): 26 of 69 cells. The edge alone is not enough. A road is drawn whole by the cell holding its
+    middle, up to 463 m past the edge (-7_2), and leaving out -4_-4 changed the Ringweg-Zuid pin from 111 to 243 m². Shards go by cell.
+  - `check:rail-joins` dealt its cells out one by one, so a site on a seam had its cells built in two shards: 122 builds for 94 cells. Shards are now
+    runs of neighbouring cells: at most 33 builds in a shard, was 45, and 16 cells held in memory instead of 24.
+  - `ownGround.test.ts` shares one store and its cells between the tests that only read them. `layersAt` read every triangle of the cell for each
+    point asked; a mesh asked more than six times is now binned (`meshBins.ts`). The Vondelpark test went from 171 to 15 s, the houseboats from 176 to
+    101 s. The paced-planning test waited a 1 ms timer per step: 134 to 46 s.
+- **Landmark labels.** Eight modelled landmarks had their label, marker and ride destination beside the building, because the extract's centre is the
+  middle of whatever the map holds under the name: the Rijksmuseum's was 104 m off, outside it on the Hobbemakade side (a ride there now ends in the
+  passage), the Anne Frank House's 34 m down the Prinsengracht. `game/modelCentre.ts` takes the model's own middle when the centre stands 3 to 40 m
+  outside its footprint. Roeterseiland keeps its own, a campus. `modelCentre.test.ts` goes over every modelled landmark.
+- **Towers on podiums** took their base from the street under their own outline and not from the building they stand on: 40 of the city's 105 were more
+  than 0.1 m off it, 21 more than 0.3 m, the worst 4.3 m (pand 0363100012096613, by the A10 at the Beethovenstraat). `placement.ts` `standsOn` gives a
+  tower its podium's base. Counted from the tiles and the relief.
+- **Towers hanging in the air:** the tiles start a tower at its podium's roof height, but a podium drawn with a pitched roof has its walls lowered to the
+  eaves, so 12 towers hung 2.2 to 8.8 m above the walls beside the slope (Eikenplein 2-22 by 4.2 m; three of the 12 are under a model).
+  `towerPodium.ts` `towersOnWalls` brings a tower down to its podium's walls when the chunk is meshed, near and far.
+
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
 30 random streets beside their panoramas (seed 771). Ground and shop faults went to their lanes; these three were fixed.
