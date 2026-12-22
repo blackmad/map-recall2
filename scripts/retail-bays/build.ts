@@ -7,6 +7,7 @@
 // Sources (RetailBaySidecar, schema retail-bays-sidecar-v1):
 //   scripts/landmarks/<model>-retail-bays.json          hand-built blocks (hand-block-kit retailBay())
 //   scripts/block-face/faces/<face>/retail-bays.json     block-face chunks (buildingRecipe retailSlot)
+//   scripts/building-recipes/houses/<id>/retail-bays.json per-house recipe models (building-recipes/install.ts)
 // A model not on scripts/retail-bays/allow.json is refused, with its reason; so is any protected building.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -24,6 +25,9 @@ export function sidecarPaths(root = ROOT): string[] {
   for (const f of fs.readdirSync(lm)) if (f.endsWith('-retail-bays.json')) out.push(path.join(lm, f));
   const faces = path.join(root, 'scripts/block-face/faces');
   for (const d of fs.readdirSync(faces)) { const f = path.join(faces, d, 'retail-bays.json'); if (fs.existsSync(f)) out.push(f); }
+  // Per-house recipe models (catalogue ordinary-<pand>; lane house-bays-20261222): install.ts writes the sidecar.
+  const houses = path.join(root, 'scripts/building-recipes/houses');
+  if (fs.existsSync(houses)) for (const d of fs.readdirSync(houses)) { const f = path.join(houses, d, 'retail-bays.json'); if (fs.existsSync(f)) out.push(f); }
   return out.sort();
 }
 
