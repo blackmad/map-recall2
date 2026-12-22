@@ -3,6 +3,47 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The sheds on Waterlooplein, and markets in Reigersbos, Osdorp and Weesp",
+      "text": "The 28 market sheds on Waterlooplein were plain grey walls. They are now ribbed bronze-green boxes, and seven stand open with coats or books. Three more markets have come out too: 74 stalls through the Reigersbos shopping street, a long row on Tussen Meer in Osdorp, and a small one by the church in Weesp.",
+      "where": [
+        4.90122,
+        52.36875
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-more-markets-sheds-before.jpg",
+          "alt": "A long plain grey wall on the square",
+          "caption": "Waterlooplein — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-more-markets-sheds-after.jpg",
+          "alt": "The same sheds in ribbed bronze-green steel, one open with coats and one with books",
+          "caption": "Waterlooplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-more-markets-tussenmeer-before.jpg",
+          "alt": "The cycle path past the shops of Tussen Meer",
+          "caption": "Tussen Meer — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-more-markets-tussenmeer-after.jpg",
+          "alt": "Cheese and clothes stalls in a long row beside the same path",
+          "caption": "Tussen Meer — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-more-markets-reigersbos-before.jpg",
+          "alt": "The empty shopping street under the metro bridge",
+          "caption": "Reigersbos — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-more-markets-reigersbos-after.jpg",
+          "alt": "Stalls with hats, bags and clothes on both sides of the cycle path",
+          "caption": "Reigersbos — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Twelve more street markets",
       "text": "Markets now stand on Nieuwmarkt, Waterlooplein, Spui, Haarlemmerplein, Van der Pekstraat, Plein '40-'45, Buikslotermeerplein, Anton de Komplein, Van Eesterenlaan, Amstelveld, Lambertus Zijlplein and at Kraaiennest, and the Noordermarkt fills its whole square. The rows stand where aerial photos show them on market days. Look for the long fruit wagon on Nieuwmarkt, the book stalls on the Spui, the plants on the Amstelveld and the second-hand tables on Waterlooplein.",
       "where": [

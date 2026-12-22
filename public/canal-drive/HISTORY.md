@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## Waterlooplein's market sheds; Reigersbos, Tussen Meer and Weesp (2026-12-22)
+
+- **The sheds** (`markets/waterlooSheds.ts`). BAG has the 28 steel boxes of 2022 as buildings without a use, so the tiles drew four grey or brick
+  walls. The shed is a shell 0.4 m outside that block: the drawn wall stands up to 0.35 m proud of the BAG outline, and a shell needs no rebuild of
+  the compiled city. Panels, plinth, cap and the open shutters follow the panoramas of 2025-01-08, 2025-01-30 and 2025-06-19. Which sheds are open is
+  a pattern (every other one on the north-east side, as in January 2025), not a record.
+- **Reigersbos**: traced on the 2026 aerial; the 2024 one shows the same rows. The canvas stands 1 to 2 m from the BAG outline under the arcades, so the
+  market has its own `walkwayM`, and a row that would reach into a front steps into the aisle by at most `NUDGE_MAX_M`.
+- **Tussen Meer**: no aerial shows a Tuesday. The panoramas of 2025-09-09 show the row along the arcade, but the game's cycle path runs exactly there, so
+  the stalls stand on the parking strip beside it, about 3.5 m north, still facing the shops.
+- **Weesp**: only what two panoramas of 2018-08-14 show, three clothes stalls and a fish wagon. The real market is probably larger.
+- **Left out for want of a market-day photo**: Stadionplein, Ganzenhoef, Minervaplein, zuiderMRKT.
+
 ## The markets on the squares, placed from aerial photos (2026-12-22)
 
 David: "please fix and build as much as you can like wild in the next 48 hours or so"; the ask for this lane was every real street market in the city.

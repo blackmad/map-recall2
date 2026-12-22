@@ -22,6 +22,7 @@ import { GroundWait, onKnownGround } from '../rendererShared/knownGround';
 import { InstanceCull } from '../rendererShared/instanceCull';
 import { parseMarketDay, placeAll, type MarketInstance, type MarketLinesFile, type MarketSchedule } from '../markets/placer';
 import { hallenInstances } from '../markets/hallenEntrance';
+import { shedInstances } from '../markets/waterlooSheds';
 import { MARKET_MODELS, NEAR_MODELS } from '../markets/marketModels';
 import { MARKET_PART_IDS, type MarketMesh, type MarketPartId } from '../markets/stallKit';
 import { ATLAS_H, ATLAS_W, paintSigns, signOffset, type SignMesh } from '../markets/stallSigns';
@@ -104,7 +105,7 @@ export class MarketLayer {
       if (!r.ok) return;
       const file = await r.json() as MarketLinesFile;
       if (file.version !== 1 || !Array.isArray(file.markets)) throw Error('Invalid market lines');
-      this.instances = [...placeAll(file, marketSchedule()).instances, ...hallenInstances()];
+      this.instances = [...placeAll(file, marketSchedule()).instances, ...hallenInstances(), ...shedInstances()];
       this.markets = file.markets.map(m => {
         const pts = m.sides.flatMap(s => s.kerb), lng = pts.reduce((a, p) => a + p[0], 0) / pts.length, lat = pts.reduce((a, p) => a + p[1], 0) / pts.length;
         const r = Math.max(...pts.map(p => Math.hypot((p[0] - lng) * 111320 * Math.cos(lat * Math.PI / 180), (p[1] - lat) * 110540)));
@@ -182,7 +183,7 @@ export class MarketLayer {
     this.clear(); this.waiting.clear();
     const marketOf = (stall: string) => stall.slice(0, stall.indexOf('/'));
     const standing = this.instances.filter(i => ids.has(marketOf(i.stall))), groups = groupByPart(standing);
-    this.stands = [...new Map(standing.map(i => [i.stall, [i.lng, i.lat] as [number, number]])).values()];
+    this.stands = [...new Map(standing.filter(i => !i.part.startsWith('shed')).map(i => [i.stall, [i.lng, i.lat] as [number, number]])).values()];
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), z = new THREE.Vector3(0, 0, 1), pos = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1), white = new THREE.Color(1, 1, 1), col = new THREE.Color();
     let instances = 0;
     for (const id of MARKET_PART_IDS) {

@@ -16,6 +16,8 @@ export type TraceImage = { layer: string; at: LngLat; halfW: number; halfH: numb
 export type TracedRow = { front: [number, number, number, number]; serves: 'n' | 'e' | 's' | 'w'; fill?: RowFill };
 export type TracedMarket = {
   id: string; street: string; name: string; palette: MarketPaletteId; hours: Partial<Record<Weekday, [number, number]>>;
+  /** Walkway (m) the photo shows between stalls and house fronts, where it is narrower than FACADE_CLEAR_M. */
+  walkwayM?: number;
   evidence: string; photos: string; traces: { image: TraceImage; rows: TracedRow[] }[];
 };
 export type TracedFile = { version: 1; about: string; markets: TracedMarket[] };
@@ -49,22 +51,24 @@ export function imagePixel(i: TraceImage, [lng, lat]: LngLat): [number, number] 
 }
 
 export type RowReport = { side: string; lengthM: number; runM: number; blockedM: Record<string, number>; backM: number };
-/** A row may stand this much further back from its aisle than it was photographed, to leave the rider's line clear. */
+/** A row may stand this much off where it was photographed: back from its aisle to clear the rider's line, or into it to clear a front. */
 export const NUDGE_MAX_M = 1.25;
 
 /**
  * One traced row as a market side: its kerb ROOF_CLEAR_M before the canvas, its runs where nothing is in the way. Where a
- * routed way runs down a narrow aisle (Van der Pekstraat: 2 m between the canvases), the row steps back from it.
+ * routed way runs down a narrow aisle (Van der Pekstraat: 2 m between the canvases), the row steps back from it;
+ * where the game's deeper stall would reach into a front (Reigersbos, under the arcade canopies), it steps into the aisle.
  */
-export function tracedSide(image: TraceImage, row: TracedRow, side: string, near: Obstacles): { side: MarketSide; report: RowReport } {
-  let best = sideAt(image, row, side, near, 0);
-  for (let back = STEP_M; back <= NUDGE_MAX_M && best.report.blockedM['routed way']; back += STEP_M) {
-    const next = sideAt(image, row, side, near, back);
+export function tracedSide(image: TraceImage, row: TracedRow, side: string, near: Obstacles, walkwayM = FACADE_CLEAR_M): { side: MarketSide; report: RowReport } {
+  let best = sideAt(image, row, side, near, 0, walkwayM);
+  const step = best.report.blockedM['routed way'] ? STEP_M : best.report.blockedM.house ? -STEP_M : 0;
+  for (let k = 1; step && k * STEP_M <= NUDGE_MAX_M && Object.keys(best.report.blockedM).length; k++) {
+    const next = sideAt(image, row, side, near, k * step, walkwayM);
     if (next.report.runM > best.report.runM + STEP_M) best = next;
   }
   return best;
 }
-function sideAt(image: TraceImage, row: TracedRow, side: string, near: Obstacles, backM: number): { side: MarketSide; report: RowReport } {
+function sideAt(image: TraceImage, row: TracedRow, side: string, near: Obstacles, backM: number, walkwayM: number): { side: MarketSide; report: RowReport } {
   const a = pixelLngLat(image, row.front[0], row.front[1]), b = pixelLngLat(image, row.front[2], row.front[3]), kx = KX(a[1]);
   const dx = (b[0] - a[0]) * kx, dy = (b[1] - a[1]) * KY, len = Math.hypot(dx, dy), tx = dx / len, ty = dy / len;
   // Unit normal toward the aisle, and which side of the drawn direction that is.
@@ -77,7 +81,7 @@ function sideAt(image: TraceImage, row: TracedRow, side: string, near: Obstacles
       if (near.routed.some(l => distToLine(p, l.line) < ROUTE_CLEAR_M + STEP_M)) return 'routed way';
       if (o <= -FRONT_SETBACK_M && near.trees.some(t => Math.hypot((t[0] - p[0]) * kx, (t[1] - p[1]) * KY) < TRUNK_CLEAR_M)) return 'tree';
     }
-    for (const o of [0, back, back - FACADE_CLEAR_M]) if (near.houses.some(h => inside(at(s, o), h))) return 'house';
+    for (const o of [0, back, back - walkwayM]) if (near.houses.some(h => inside(at(s, o), h))) return 'house';
     return '';
   };
   const runs: [number, number][] = [], blockedM: Record<string, number> = {};
@@ -99,7 +103,7 @@ function sideAt(image: TraceImage, row: TracedRow, side: string, near: Obstacles
 /** A traced market as the line file's record, with what blocked each row. */
 export function tracedLine(m: TracedMarket, near: Obstacles): { line: MarketLine; report: RowReport[] } {
   const sides: MarketSide[] = [], report: RowReport[] = [];
-  for (const t of m.traces) for (const r of t.rows) { const x = tracedSide(t.image, r, `row ${sides.length + 1}`, near); sides.push(x.side); report.push(x.report); }
+  for (const t of m.traces) for (const r of t.rows) { const x = tracedSide(t.image, r, `row ${sides.length + 1}`, near, m.walkwayM); sides.push(x.side); report.push(x.report); }
   return { line: { id: m.id, name: m.name, hours: m.hours, palette: m.palette, sides }, report };
 }
 

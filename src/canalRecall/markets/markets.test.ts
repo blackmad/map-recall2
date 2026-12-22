@@ -35,7 +35,7 @@ test('every kit part stays under its triangle cap; a whole stall under STALL_TRI
 });
 
 test('stall parts keep inside the frame footprint: nothing past the roof overhang toward the aisle, canvas only past the ends', () => {
-  const meshes = [...MARKET_PART_IDS.filter(i => i !== 'van' && i !== 'wagon' && !i.startsWith('hallen')).map(id => [id, MARKET_MODELS[id]()] as const), ...Object.entries(NEAR_MODELS).map(([id, f]) => [id, f()] as const)];
+  const meshes = [...MARKET_PART_IDS.filter(i => i !== 'van' && i !== 'wagon' && !i.startsWith('shed') && !i.startsWith('hallen')).map(id => [id, MARKET_MODELS[id]()] as const), ...Object.entries(NEAR_MODELS).map(([id, f]) => [id, f()] as const)];
   for (const [id, mesh] of meshes) {
     const p = mesh.positions;
     // Canvas roofs span the whole frame pitch so neighbours butt into one tunnel; parasols overhang the table ends.

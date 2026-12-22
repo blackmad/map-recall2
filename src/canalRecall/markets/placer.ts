@@ -68,7 +68,7 @@ const ROOF_PART: Readonly<Record<RoofKind, MarketPartId>> = { plain: 'roof-plain
  * the share with a feather flag at the aisle end, and the flags' tones. Absent: none (every other market unchanged).
  */
 export type MarketExtras = { crates: number; flags: number; flagTones: readonly string[] };
-export type MarketPaletteId = 'cuyp' | 'tenkate' | 'dapper' | 'jordaan' | 'noorder' | 'linden' | 'plein' | 'komplein' | 'buiksloot' | 'waterloo' | 'nieuwmarkt' | 'pek' | 'spui' | 'haarlem' | 'eesteren' | 'kraai' | 'amstel' | 'zijl';
+export type MarketPaletteId = 'cuyp' | 'tenkate' | 'dapper' | 'jordaan' | 'noorder' | 'linden' | 'plein' | 'komplein' | 'buiksloot' | 'waterloo' | 'nieuwmarkt' | 'pek' | 'spui' | 'haarlem' | 'eesteren' | 'kraai' | 'amstel' | 'zijl' | 'reiger' | 'osdorp' | 'weesp';
 /** A sales wagon's paint and what it sells. */
 export type WagonLook = { hex: string; goods: GoodsKind };
 /** The wagons on any square whose own were never read off a photo: fish in blue, cheese in yellow, the grill in red. */
@@ -201,6 +201,20 @@ export const MARKET_PALETTES: Readonly<Record<MarketPaletteId, { roofs: readonly
     goods: { produce: 28, rack: 24, fabric: 14, bolts: 6, general: 18, fish: 4, cheese: 3, flowers: 3 },
     vans: ['#e8e8e4'], wagons: [{ hex: '#e6d3cf', goods: 'snacks' }],
   },
+  // Reigersbos on Wednesday (2024 and 2026 flights): white canvas all through the shopping street, a little sand and blue.
+  reiger: {
+    roofs: [{ hex: '#f1efe8', kind: 'open', weight: 86 }, { hex: '#e4d9b4', kind: 'open', weight: 9 }, { hex: '#2f62b0', kind: 'open', weight: 5 }],
+    goods: { rack: 28, fabric: 14, bolts: 5, general: 24, produce: 18, fish: 4, cheese: 2, flowers: 3 },
+    vans: ['#e8e8e4'], wagons: [{ hex: '#f1efe8', goods: 'fish' }, { hex: '#efe9dc', goods: 'snacks' }],
+  },
+  // Tussen Meer on Tuesday (2025-09-09 panoramas): one long white row along the arcade, blue and maroon cloths at its back.
+  osdorp: {
+    roofs: [{ hex: '#f1efe8', kind: 'open', weight: 94 }, { hex: '#2f62b0', kind: 'open', weight: 6 }],
+    goods: { rack: 26, fabric: 16, bolts: 6, general: 22, produce: 16, cheese: 6, fish: 4, flowers: 4 },
+    vans: ['#e8e8e4'],
+  },
+  // Weesp, Nieuwstad on Tuesday (2018-08-14 panoramas): white clothes stalls, a white fish wagon before the church.
+  weesp: { roofs: [{ hex: '#f1efe8', kind: 'open', weight: 100 }], goods: { rack: 80, general: 20 }, vans: ['#e8e8e4'], wagons: [{ hex: '#f1efe8', goods: 'fish' }] },
   // Kraaiennest beside the metro (2023 flight): white canvas, blue and grey tarps.
   kraai: {
     roofs: [{ hex: '#f1efe8', kind: 'open', weight: 74 }, { hex: '#2f62b0', kind: 'open', weight: 12 }, { hex: '#c4c7c6', kind: 'open', weight: 14 }],

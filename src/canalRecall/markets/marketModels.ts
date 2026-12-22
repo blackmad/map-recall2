@@ -7,6 +7,7 @@ import {
 import { boltsNear, cheeseNear, dressNear, fabricNear, fishNear, flowersNear, generalNear, produceNear, rackNear } from './stallGoodsNear.js';
 import { KIT_MODELS, Soup, type MarketMesh, type MarketPartId } from './stallKit.js';
 import { hallenSignModel, signSkirtModel, signTopModel } from './stallSigns.js';
+import { shedBooksModel, shedClothesModel, shedModel } from './waterlooSheds.js';
 
 export const MARKET_MODELS: Readonly<Record<MarketPartId, () => MarketMesh>> = {
   ...KIT_MODELS,
@@ -14,6 +15,7 @@ export const MARKET_MODELS: Readonly<Record<MarketPartId, () => MarketMesh>> = {
   // Close up only (NEAR_MODELS).
   'stall-dress': () => new Soup().done('stall-dress'),
   'sign-top': signTopModel, 'sign-skirt': signSkirtModel, poffertjes: poffertjesModel, 'hallen-gate': hallenGateModel, 'hallen-sign': hallenSignModel,
+  shed: shedModel, 'shed-clothes': shedClothesModel, 'shed-books': shedBooksModel,
 };
 
 /** Detail that replaces (or, for `stall-dress`, joins) a part on the stalls near the rider. */

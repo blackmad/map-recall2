@@ -62,7 +62,7 @@ async function main(): Promise<void> {
     const stands = instances.filter(i => STANDS.has(i.part)), foot = (i: MarketInstance) => i.part === 'wagon' ? wagonFootprint(i) : stallFootprint(i);
     const bad = new Map<string, string>();
     for (const h of routeConflicts(instances, routed, ROUTE_CLEAR_M)) bad.set(h.stall, `${h.distM} m from ${h.name || h.street}`);
-    for (const i of stands) { const d = footprintToFacades(i.part === 'wagon' ? wagonFootprint(i) : stallReach(i), houses); if (d < FACADE_CLEAR_M) bad.set(i.stall, `${d.toFixed(2)} m from a front`); }
+    for (const i of stands) { const d = footprintToFacades(i.part === 'wagon' ? wagonFootprint(i) : stallReach(i), houses); if (d < (m.walkwayM ?? FACADE_CLEAR_M)) bad.set(i.stall, `${d.toFixed(2)} m from a front`); }
     stands.forEach((a, k) => { for (const b of stands.slice(k + 1)) if (overlaps(foot(a), foot(b), 0.1)) bad.set(a.stall, `overlaps ${b.stall}`); });
     faults += bad.size; lines.push(line);
     console.log(`${m.id}: ${stalls.length} stalls, ${stalls.filter(s => s.id.includes('/wagon@')).length} of them wagons; ${bad.size} faults`);

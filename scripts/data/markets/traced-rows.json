@@ -1,6 +1,6 @@
 {
  "version": 1,
- "about": "Stall rows read off PDOK aerial photos (CC BY 4.0). A row's front is its canvas edge over the aisle, [x0, y0, x1, y1] in pixels of the named image; serves is the side the aisle lies on. scripts/markets/traced-rows.ts turns them into market lines.",
+ "about": "Stall rows read off PDOK aerial photos (CC BY 4.0), or laid over one from street panoramas where a market's evidence says so. A row's front is its canvas edge over the aisle, [x0, y0, x1, y1] in pixels of the named image; serves is the side the aisle lies on. scripts/markets/traced-rows.ts turns them into market lines.",
  "markets": [
   {
    "id": "plein-40-45",
@@ -539,6 +539,182 @@
       { "front": [385, 693, 388, 975], "serves": "w" },
       { "front": [561, 249, 577, 970], "serves": "e" },
       { "front": [600, 358, 597, 462], "serves": "w", "fill": "wagon" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reigersbos",
+   "street": "Reigersbos",
+   "name": "Markt Reigersbos",
+   "palette": "reiger",
+   "walkwayM": 0.8,
+   "hours": {
+    "We": [9, 18]
+   },
+   "evidence": "traced on the 2026 aerial; the 2024 aerial shows the same rows",
+   "photos": "2026 aerial, 2024 aerial, 2020-07-01 panorama",
+   "traces": [
+    {
+     "image": {
+      "layer": "2026_orthoHR",
+      "at": [4.975501, 52.297196],
+      "halfW": 36,
+      "halfH": 36,
+      "pxPerM": 20
+     },
+     "rows": [
+      { "front": [447, 320, 468, 412], "serves": "e" },
+      { "front": [540, 560, 560, 660], "serves": "e" },
+      { "front": [715, 195, 800, 590], "serves": "e" },
+      { "front": [775, 258, 862, 578], "serves": "w" },
+      { "front": [700, 805, 845, 765], "serves": "n" },
+      { "front": [870, 870, 995, 1325], "serves": "e" },
+      { "front": [572, 942, 597, 1038], "serves": "w" },
+      { "front": [627, 1092, 650, 1180], "serves": "w" },
+      { "front": [672, 1300, 700, 1390], "serves": "w" },
+      { "front": [887, 728, 907, 812], "serves": "w" }
+     ]
+    },
+    {
+     "image": {
+      "layer": "2026_orthoHR",
+      "at": [4.975706, 52.296689],
+      "halfW": 36,
+      "halfH": 36,
+      "pxPerM": 20
+     },
+     "rows": [
+      { "front": [438, 362, 460, 450], "serves": "w" },
+      { "front": [628, 332, 796, 376], "serves": "n" },
+      { "front": [520, 600, 585, 940], "serves": "e" },
+      { "front": [820, 512, 890, 700], "serves": "w" },
+      { "front": [835, 748, 880, 905], "serves": "w" },
+      { "front": [632, 1118, 680, 1282], "serves": "e" },
+      { "front": [985, 1140, 1055, 1330], "serves": "w" },
+      { "front": [905, 935, 935, 1095], "serves": "w", "fill": "wagon" }
+     ]
+    },
+    {
+     "image": {
+      "layer": "2026_orthoHR",
+      "at": [4.976, 52.296165],
+      "halfW": 36,
+      "halfH": 36,
+      "pxPerM": 20
+     },
+     "rows": [
+      { "front": [400, 205, 408, 290], "serves": "e" },
+      { "front": [712, 258, 650, 450], "serves": "e", "fill": "wagon" },
+      { "front": [565, 285, 518, 400], "serves": "w", "fill": "wagon" },
+      { "front": [430, 612, 452, 700], "serves": "w" },
+      { "front": [475, 765, 500, 845], "serves": "w" },
+      { "front": [513, 930, 555, 1105], "serves": "w" },
+      { "front": [735, 555, 758, 640], "serves": "e" },
+      { "front": [750, 665, 768, 725], "serves": "e" },
+      { "front": [772, 755, 832, 998], "serves": "e" }
+     ]
+    },
+    {
+     "image": {
+      "layer": "2026_orthoHR",
+      "at": [4.976176, 52.295676],
+      "halfW": 36,
+      "halfH": 36,
+      "pxPerM": 20
+     },
+     "rows": [
+      { "front": [415, 365, 500, 668], "serves": "w" },
+      { "front": [520, 718, 558, 882], "serves": "w" },
+      { "front": [617, 535, 707, 855], "serves": "w" },
+      { "front": [718, 290, 845, 815], "serves": "e" },
+      { "front": [787, 898, 933, 985], "serves": "n" },
+      { "front": [678, 1003, 686, 1088], "serves": "e" },
+      { "front": [635, 1115, 675, 1270], "serves": "e" },
+      { "front": [928, 1008, 1030, 1320], "serves": "w" }
+     ]
+    },
+    {
+     "image": {
+      "layer": "2026_orthoHR",
+      "at": [4.976323, 52.295179],
+      "halfW": 36,
+      "halfH": 36,
+      "pxPerM": 20
+     },
+     "rows": [
+      { "front": [500, 210, 530, 370], "serves": "e" },
+      { "front": [545, 535, 582, 655], "serves": "e" },
+      { "front": [600, 690, 640, 830], "serves": "e" },
+      { "front": [835, 235, 865, 400], "serves": "w" },
+      { "front": [930, 500, 882, 668], "serves": "e" },
+      { "front": [915, 948, 902, 1118], "serves": "w" },
+      { "front": [715, 930, 742, 1015], "serves": "e" },
+      { "front": [1120, 1190, 1210, 1195], "serves": "n" },
+      { "front": [1240, 1200, 1322, 1201], "serves": "n" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tussen-meer",
+   "street": "Tussen Meer",
+   "name": "Markt Tussen Meer",
+   "palette": "osdorp",
+   "hours": {
+    "Tu": [9, 17]
+   },
+   "evidence": "the aerials show no market day; the row stands where the panoramas of Tuesday 2025-09-09 show it: along the arcade on the south side, behind the trees, facing the shops. The cycle path in the game runs where the stalls stand, so the row stands 3.5 m north of its real place, on the parking strip. Laid over the 2023 aerial",
+   "photos": "panoramas 2025-09-09 and 2019-07-16",
+   "traces": [
+    {
+     "image": {
+      "layer": "2023_orthoHR",
+      "at": [4.8012, 52.3582],
+      "halfW": 50,
+      "halfH": 28,
+      "pxPerM": 15
+     },
+     "rows": [
+      { "front": [330, 364, 1160, 94], "serves": "s" }
+     ]
+    },
+    {
+     "image": {
+      "layer": "2023_orthoHR",
+      "at": [4.80235, 52.35845],
+      "halfW": 50,
+      "halfH": 28,
+      "pxPerM": 15
+     },
+     "rows": [
+      { "front": [110, 468, 1290, 86], "serves": "s" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "weesp",
+   "street": "Nieuwstad",
+   "name": "Weekmarkt Weesp",
+   "palette": "weesp",
+   "hours": {
+    "Tu": [8, 13]
+   },
+   "evidence": "the aerials show no market day; the panoramas of Tuesday 2018-08-14 show clothes stalls on the west parking bays and a sales wagon with a fish trader's lorry before the church. What they do not show is left out. Laid over the 2023 aerial",
+   "photos": "panoramas 2018-08-14",
+   "traces": [
+    {
+     "image": {
+      "layer": "2023_orthoHR",
+      "at": [5.04185, 52.30716],
+      "halfW": 45,
+      "halfH": 45,
+      "pxPerM": 16
+     },
+     "rows": [
+      { "front": [712, 232, 775, 440], "serves": "e" },
+      { "front": [985, 505, 1030, 640], "serves": "w", "fill": "wagon" }
      ]
     }
    ]
