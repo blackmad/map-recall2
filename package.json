@@ -12,6 +12,7 @@
     "test:glb-raster": "node --import tsx --test src/canalRecall/glbRaster/glbRaster.test.ts scripts/glb-raster/help.test.ts",
     "frame": "node --import tsx scripts/frame/frame.ts",
     "film": "node --import tsx scripts/film/film.ts",
+    "homepage:shots": "node --import tsx scripts/landing/homepage-shots.ts",
     "test:frame": "node --import tsx --test scripts/frame/frame.test.ts",
     "house:frames": "node --import tsx scripts/house-frames/frames.ts",
     "house:block-page": "node --import tsx scripts/house-frames/block-page.ts",
