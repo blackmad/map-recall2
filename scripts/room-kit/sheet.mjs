@@ -16,8 +16,8 @@ const browser = await chromium.launch({ executablePath: process.env.PW_CHROME ||
 const page = await browser.newPage(); page.on('console', m => console.log('page:', m.text())); page.on('pageerror', e => console.log('error:', e.message));
 await page.goto(`http://localhost:${server.address().port}/`);
 const KEYS = { shoes: 'timberland', sports: 'gymshark', candy: 'captain-candy', cafe: 'cafe', restaurant: 'mamas-tapas' };
-const W = 5.6, D = 4.2, H = 2.6;
-const room = (trade, i = 0, key = KEYS[trade] ?? trade) => ({ id: `r${i}`, key, trade, seed: `s${i}`, at: [i * (W + 0.5), 0], ax: [1, 0], ay: [0, 1], z0: 0, W, D, H, sill: 0.35, bays: [[-2.7, -0.05], [0.05, 2.7]] });
+const W = 5.6, D = 4.2, H = 2.6, [tl, tr] = (process.env.SLANT ?? '0,0').split(',').map(Number); // SLANT=0,1.4: how far the side walls stand in at the back
+const room = (trade, i = 0, key = KEYS[trade] ?? trade) => ({ id: `r${i}`, key, trade, seed: `s${i}`, at: [i * (W + 0.5), 0], ax: [1, 0], ay: [0, 1], z0: 0, W, D, H, tl, tr, sill: 0.35, bays: [[-2.7, -0.05], [0.05, 2.7]] });
 const views = { window: { eye: [0.9, D + 3.6, 1.62], at: [0, D - 2, 1.25], fov: 58 }, angle: { eye: [-4.2, D + 2.6, 1.62], at: [0.2, D - 1.5, 1.15], fov: 58 }, across: { eye: [6, D + 13, 1.62], at: [0, D, 1.3], fov: 22 } };
 const only = process.argv[4]; // one view: window, angle or across
 for (const t of trades) for (const [name, cam] of Object.entries(views)) { if (only && name !== only) continue;

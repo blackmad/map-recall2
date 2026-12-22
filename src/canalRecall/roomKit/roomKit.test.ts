@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
+import { fitRoom, type DepthSpan } from './fit.js';
 import { layoutRoom, recipeFor } from './layout.js';
 import { MODULES } from './modules.js';
 import { PLANS, type Kind } from './plans.js';
@@ -26,6 +27,25 @@ test('a room is filled from modules that exist, inside its walls, the same on ev
     assert.deepEqual(items, layoutRoom(trade, room, 7));
     for (const i of items) { assert.ok(ids.has(i.id), i.id); assert.ok(Math.abs(i.x) <= W / 2 + 1e-6 && i.y >= -1e-6 && i.y <= D, `${i.id} at ${i.x},${i.y} in ${W}x${D}`); assert.ok(i.z <= H); }
   }
+});
+
+test('a slanted plot keeps a deep room and lets its side wall follow the slant', () => {
+  const plot = (depthAt: (a: number) => number, W: number): DepthSpan[] => Array.from({ length: Math.round(W / 0.15) }, (_, i) => [i * 0.15, (i + 1) * 0.15, Math.min(depthAt(i * 0.15), depthAt((i + 1) * 0.15))]);
+  assert.deepEqual(fitRoom([[0, 5, 9]], 0, 5, 4.5), { depth: 4.5, tl: 0, tr: 0 });
+  assert.deepEqual(fitRoom([[0, 5, 2]], 0, 5, 4.5), { depth: 2, tl: 0, tr: 0 });
+  assert.equal(fitRoom([[0, 5, 1.2]], 0, 5, 4.5), null, 'too shallow all along');
+  // The right wall leaves the glass at 72 degrees: 0.3 m deep at the corner, 4.5 m at 1.3 m from it.
+  const spans = plot(a => Math.min(4.5, 0.3 + (6 - a) * 3.1), 6), fit = fitRoom(spans, 0, 6, 4.5)!;
+  assert.equal(fit.tl, 0); assert.ok(fit.depth >= 4 && fit.tr > 0.9 && fit.tr < 1.7, JSON.stringify(fit));
+  for (const [a0, , d] of spans) { const y = a0 <= 6 - fit.tr ? fit.depth : fit.depth * (6 - a0) / fit.tr; assert.ok(y <= d + 0.5, `${a0}: ${y} in ${d}`); }
+  // Its goods stay inside the slanted walls.
+  for (const kind of KINDS) for (const [tl, tr] of [[1.4, 0], [0, 1.4], [0.8, 1.2]]) for (const W of [2.6, 4, 7.8]) {
+    const D = 4.2, items = layoutRoom(kind, { W, D, H: 2.6, sill: 0.4, bays: [[-W / 2 + 0.05, W / 2 - 0.05]], tl, tr }, 7);
+    for (const i of items) { const k = 1 - i.y / D; assert.ok(i.x >= -W / 2 + tl * k - 1e-6 && i.x <= W / 2 - tr * k + 1e-6, `${kind} ${W}: ${i.id} at ${i.x},${i.y}`); }
+  }
+  // Mirrored with the wall's direction: the shallow end stays the shallow end.
+  const [room] = roomsOfSlots([slot({ c1: 6, r1: 6, spans })]), [flipped] = roomsOfSlots([slot({ e: { x0: 16, y0: 5, ux: -1, uy: 0, nx: 0, ny: -1 }, c1: 6, r1: 6, spans })]);
+  assert.ok(((room.tl ?? 0) > 0) !== ((room.tr ?? 0) > 0)); assert.equal(room.tl, flipped.tr); assert.equal(room.tr, flipped.tl);
 });
 
 test('two shops of a trade differ; a named shop keeps its look', () => {

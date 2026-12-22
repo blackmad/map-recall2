@@ -144,7 +144,7 @@ const DETAIL_ZOOM = 16;
 const EXTRAS_PREFIX = 'extras:';
 const COARSE_PREFIX = 'coarse:';
 /** The near-room tier: `groups` plus a `rooms:<z18>` list of the shops of its `near:` lists whose z18 tile is in `tiles`. */
-function withRoomGroups(groups: Map<string, Feature[]>, tiles: ReadonlySet<string>, cellTiles: ReadonlySet<string> = new Set()): Map<string, Feature[]> {
+function withRoomGroups(groups: Map<string, Feature[]>, tiles: ReadonlySet<string>, cellTiles: ReadonlySet<string> = new Set(), waits: ReadonlySet<string> | null = null): Map<string, Feature[]> {
   const rooms = new Map<string, Feature[]>();
   const add = (k: string, f: Feature) => { const l = rooms.get(k); if (l) l.push(f); else rooms.set(k, [f]); };
   for (const [key, list] of groups) {
@@ -153,6 +153,7 @@ function withRoomGroups(groups: Map<string, Feature[]>, tiles: ReadonlySet<strin
       // Lane 2d-f (specRooms.ts): a storefront spec's open windows have cell rooms only (no template room).
       const specGlass = !!f.properties.frontGlass && specRoomsOn();
       if (!f.properties.shopTemplate && !specGlass) continue;
+      if (waits && !waits.has(String(f.properties.id ?? ''))) continue; // the shared kit furnished every bay of it
       const rk = f.properties.shopTemplate ? roomTileOfFeature(f) : null;
       if (rk && tiles.has(rk)) add(ROOMS_PREFIX + rk, f);
       // The cell-room tier (shopCellRooms.ts): the store's cell rooms, by its footprint centre's z20 tile; with
@@ -1370,7 +1371,7 @@ export class ThreeBuildings {
     for (const tile of this.nearBoatKeys) groups.set(BOAT_NEAR_PREFIX + tile, NO_SOURCE);
     // The near-room tier (nearRooms.ts): a shop of a detailed tile whose z18 tile is near the rider also builds its room
     // there. Derived from the near lists after either grouping path (the segmented grouper's maps are its cache: copied).
-    if (this.roomTiles.size || this.cellRoomTiles.size) groups = withRoomGroups(groups, this.roomTiles, this.cellRoomTiles);
+    if (this.roomTiles.size || this.cellRoomTiles.size) groups = withRoomGroups(groups, this.roomTiles, this.cellRoomTiles, roomKitOn() ? this.roomWaits : null);
     const t2 = performance.now();
     this.lastFeatures = features;
     this.sourceGroups = groups;
@@ -1995,7 +1996,8 @@ export class ThreeBuildings {
     const boatsNear = this.boatNearTiles.size ? nearBoatTiles([lng, lat], this.boatNearTiles, this.nearBoatKeys) : new Set<string>();
     const boatsChanged = boatsNear.size !== this.nearBoatKeys.size || [...boatsNear].some(k => !this.nearBoatKeys.has(k));
     if (boatsChanged) this.nearBoatKeys = boatsNear;
-    const roomsChanged = rooms.size !== this.roomTiles.size || [...rooms].some(k => !this.roomTiles.has(k)) || cellsChanged || boatsChanged;
+    const roomsChanged = rooms.size !== this.roomTiles.size || [...rooms].some(k => !this.roomTiles.has(k)) || cellsChanged || boatsChanged || this.roomWaitsChanged;
+    this.roomWaitsChanged = false;
     if (roomsChanged) this.roomTiles = rooms;
     if (!roomsChanged && next.length === this.detailTiles.size && next.every(k => this.detailTiles.has(k))) return;
     this.detailTiles = new Set(next);
@@ -2007,6 +2009,13 @@ export class ThreeBuildings {
   private roomTiles = new Set<string>();
   /** The cell-room tier: z20 tiles whose stores build a `cellrooms:` chunk (shopCellRooms.ts nearCellRoomTiles). */
   private cellRoomTiles = new Set<string>();
+  /** `?roomKit=1`: the buildings whose installed walls still show a pane for a room of their own (one too shallow for the
+   *  kit, or of a trade it has no plan for). Only they build a room chunk: a job that lays the block out again, slowly. */
+  private roomWaits = new Set<string>(); private roomWaitsChanged = false;
+  private noteRoomWaits(ranges: ReadonlyArray<{ id: string }>): void {
+    const waits = new Set<string>(); for (const { id } of ranges) { const base = paneBase(id); if (base !== null) waits.add(base); }
+    for (const { id } of ranges) if (this.roomWaits.has(id) !== waits.has(id)) { if (waits.has(id)) this.roomWaits.add(id); else this.roomWaits.delete(id); this.roomWaitsChanged = true; }
+  }
   /** Frame budget notch 2: detail tiles beyond this many metres of the rider go back to coarse shells (null: the block). */
   private detailRingM: number | null = null;
   /** The notch's detail ring (engine/frameBudget.ts NotchSettings.detailRingM); a change regroups at once. */
@@ -2631,6 +2640,7 @@ export class ThreeBuildings {
     if (key.startsWith('near:')) this.nearTilesDirty = true;
     this.scene.add(mesh);
     if (chunk.kitRooms) this.roomKit?.setChunk(key, chunk.kitRooms);
+    if (this.roomKit && key.startsWith('near:')) this.noteRoomWaits(chunk.ranges);
     if (isRoomKey(key)) this.refreshRoomPanes();
     if (arriving || crossFade) this.fadeIn(key, mesh);
     if (crossFade && !this.fading.has(key)) this.dropOutgoing(key);

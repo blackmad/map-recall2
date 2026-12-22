@@ -1,5 +1,5 @@
 /**
- * What shop rooms cost on the Kalverstraat, today's against the kit's (`?roomKit=1`), for the shops the kit furnishes:
+ * What shop rooms cost on the Kalverstraat, today's (`?roomKit=0`) against the kit's, for the shops the kit furnishes:
  * worker time, triangles and graphics memory, the wait until each room draws at the start and during a ride, and how near
  * the rider was by then. A third run (`all`) furnishes every
  * shop from the four trades there are: the load and the drawing once all trades are in the kit. node scripts/room-kit/cost.mjs [desktop|phone] [runs]
@@ -17,7 +17,7 @@ await new Promise(r => setTimeout(r, 1200));
 const browser = await chromium.launch({ headless: !headed, ...(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {}), args: headed ? [] : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const median = a => { const s = a.filter(Number.isFinite).sort((x, y) => x - y); return s.length ? +s[s.length >> 1].toFixed(2) : null; };
 
-const MODES = { today: '', kit: '&roomKit=1', all: '&roomKit=all' };
+const MODES = { today: '&roomKit=0', kit: '', all: '&roomKit=all' };
 async function measure(mode) {
   const kit = mode !== 'today';
   const shape = device === 'phone' ? { ...devices['iPhone 13'], defaultBrowserType: undefined, deviceScaleFactor: headed ? 3 : 1 } : { viewport: headed ? { width: 1440, height: 900 } : { width: 640, height: 400 } };

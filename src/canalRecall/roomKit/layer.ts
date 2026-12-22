@@ -57,11 +57,14 @@ attribute vec2 face; attribute float row; attribute float light;
 uniform sampler2D palette;
 varying vec3 vCol; varying vec3 vRoom; varying float vLight; varying vec2 vFace; varying float vPat;
 void main() {
-  vec3 size = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz));
-  vRoom = position * size; vLight = light; vFace = face;
+  vec3 size = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz)), at = position;
+  // A slanted side wall (fit.ts): the matrix's unused row holds how far in the left and right walls stand at the back.
+  float u = at.x + 0.5; at.x += (1.0 - at.y) * (instanceMatrix[0].w * (1.0 - u) - instanceMatrix[1].w * u);
+  mat4 place = instanceMatrix; place[0].w = 0.0; place[1].w = 0.0;
+  vRoom = at * size; vLight = light; vFace = face;
   vec4 p = texture2D(palette, vec2((face.x + 0.5) / 16.0, (row + 0.5) / ${PALETTE_ROWS}.0));
   vCol = p.rgb * p.rgb; vPat = floor(p.a * 255.0 / 32.0 + 0.5);
-  gl_Position = projectionMatrix * modelViewMatrix * (instanceMatrix * vec4(position, 1.0));
+  gl_Position = projectionMatrix * modelViewMatrix * (place * vec4(at, 1.0));
 }`;
 /** Floors and walls draw their boards and tiles here, fading out where a joint is thinner than a pixel. */
 const SHELL_FRAGMENT = /* glsl */`
@@ -236,7 +239,7 @@ export class RoomKitLayer {
       const { room } = p, [ax, bx] = [room.ax, room.ay], z = room.z0 + p.z; levels[p.level]++;
       // Room frame to layer metres: x along ax, y along ay.
       const mat = (x: number, y: number, zz: number, yaw: number, sx: number, sy: number, sz: number): number[] => { const c = Math.cos(yaw), s = Math.sin(yaw); return [(ax[0] * c + bx[0] * s) * sx, (ax[1] * c + bx[1] * s) * sx, 0, 0, (-ax[0] * s + bx[0] * c) * sy, (-ax[1] * s + bx[1] * c) * sy, 0, 0, 0, 0, sz, 0, room.at[0] + ax[0] * x + bx[0] * y, room.at[1] + ax[1] * x + bx[1] * y, z + zz, 1]; };
-      add(this.shell, p.row, mat(0, 0, 0, 0, room.W, room.D, room.H));
+      const box = mat(0, 0, 0, 0, room.W, room.D, room.H); box[3] = (room.tl ?? 0) / room.W; box[7] = (room.tr ?? 0) / room.W; add(this.shell, p.row, box);
       for (const it of p.items) {
         const b = this.batch(it.id, p.level); if (!b) continue;
         add(b, p.row, mat(it.x, it.y, it.z, it.yaw, it.sx, it.sy, it.sz));
