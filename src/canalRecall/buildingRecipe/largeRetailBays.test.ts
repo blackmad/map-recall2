@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { LARGE_RETAIL, largeRetailPicker, largeRetailSidecar, localShops } from './largeRetailBays.js';
-import type { ComposedRetailVoid } from './compose.js';
+import type { ComposedRetailVoid } from '../blockBuilding/compose.js';
 
 type V3 = [number, number, number];
 // A 20 x 10 m block, front on z = 0 facing south (+z is south in the local frame, so the outward normal is +z).
