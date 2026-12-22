@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "id": "mar-346-356",
+ "pand": "0363100012174443",
+ "brief": "scripts/landmarks/marnixstraat-2-builder.ts",
+ "signature": [
+  "street-gables",
+  "stepped-gable",
+  "white-courses",
+  "dark-bays",
+  "white-bays",
+  "stone-porches"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 76,
+   "lengthM": 27.5,
+   "centre": [
+    4.8796006,
+    52.3663029
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_10-58-37_00225",
+   "capturedAt": "2025-07-03T11:06:34Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "dark pointed gables with a great round brick arch",
+     "approxSizeM": [
+      6.8,
+      4.7
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_00225",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "stepped-gable",
+     "kind": "other",
+     "where": "stepped red gable",
+     "approxSizeM": [
+      5.8,
+      4.7
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_00225",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "white-courses",
+     "kind": "other",
+     "where": "white stone courses between the windows",
+     "approxSizeM": [
+      6,
+      0.16
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_00225",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "dark-bays",
+     "kind": "other",
+     "where": "dark wooden bays over two floors",
+     "approxSizeM": [
+      2.3,
+      5.6
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_00225",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-bays",
+     "kind": "other",
+     "where": "white wooden bays",
+     "approxSizeM": [
+      2.3,
+      3.4
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_00225",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "stone-porches",
+     "kind": "other",
+     "where": "stone frame round the front door",
+     "approxSizeM": [
+      1.4,
+      3.8
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_00225",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "basement-windows",
+     "kind": "other",
+     "where": "low basement windows in the stone foot",
+     "approxSizeM": [
+      1.1,
+      0.7
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_00225",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    }
+   ]
+  }
+ ]
+}

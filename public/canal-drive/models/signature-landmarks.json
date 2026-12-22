@@ -354901,10 +354901,10 @@
         "min": [
           -14.112775802612305,
           0,
-          -46.35531997680664
+          -45.922210693359375
         ],
         "max": [
-          6.706409931182861,
+          4.348897933959961,
           16.68000030517578,
           5.152426719665527
         ]
@@ -354920,25 +354920,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 51.50774669647217,
+        "widthMetres": 51.0746374130249,
         "heightMetres": 16.68000030517578,
-        "depthMetres": 20.819185733795166,
-        "depthCoverage": 1.0514740269593519
+        "depthMetres": 18.461673736572266,
+        "depthCoverage": 0.9324077644733467
       },
       "triangles": 16434,
-      "bytes": 219376,
+      "bytes": 217072,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "f0bc5cfcb07e6f07",
+        "sourceHash": "dce9e96c5e618e80",
         "buildVersion": 2,
-        "bytes": 94536,
-        "triangles": 4649
+        "bytes": 94752,
+        "triangles": 4646
       },
       "lod2": {
-        "sourceHash": "f0bc5cfcb07e6f07",
+        "sourceHash": "dce9e96c5e618e80",
         "buildVersion": 6,
-        "bytes": 12212,
-        "triangles": 291,
+        "bytes": 11892,
+        "triangles": 282,
         "cap": 320
       }
     },
@@ -357934,9 +357934,9 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -4.510714530944824,
+          -4.434596538543701,
           0,
-          -9.220921516418457
+          -7.322421073913574
         ],
         "max": [
           62.567481994628906,
@@ -357955,26 +357955,26 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 67.07819652557373,
+        "widthMetres": 67.00207853317261,
         "heightMetres": 18.229999542236328,
-        "depthMetres": 14.870170593261719,
-        "depthCoverage": 0.22194284467554803
+        "depthMetres": 12.971670150756836,
+        "depthCoverage": 0.19360701717547515
       },
       "triangles": 21861,
-      "bytes": 262484,
+      "bytes": 262340,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "445ae03b5bde4edc",
+        "sourceHash": "0994a5ee0a70d6d0",
         "buildVersion": 3,
-        "bytes": 143548,
-        "triangles": 9051,
+        "bytes": 144396,
+        "triangles": 9102,
         "far": true
       },
       "lod2": {
-        "sourceHash": "445ae03b5bde4edc",
+        "sourceHash": "0994a5ee0a70d6d0",
         "buildVersion": 6,
-        "bytes": 12200,
-        "triangles": 342,
+        "bytes": 12660,
+        "triangles": 341,
         "cap": 320
       }
     },
@@ -358125,9 +358125,9 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -4.425771236419678,
+          -4.350470066070557,
           0,
-          -7.901260852813721
+          -6.002705097198486
         ],
         "max": [
           29.505474090576172,
@@ -358146,25 +358146,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 33.93124532699585,
+        "widthMetres": 33.85594415664673,
         "heightMetres": 18.100000381469727,
-        "depthMetres": 13.56118392944336,
-        "depthCoverage": 0.401218459450987
+        "depthMetres": 11.662628173828125,
+        "depthCoverage": 0.34504817082331735
       },
       "triangles": 10500,
-      "bytes": 141276,
+      "bytes": 141268,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "f411bbf2158db4a4",
+        "sourceHash": "cce02efc06ae42a7",
         "buildVersion": 2,
-        "bytes": 72620,
-        "triangles": 3485
+        "bytes": 72180,
+        "triangles": 3479
       },
       "lod2": {
-        "sourceHash": "f411bbf2158db4a4",
+        "sourceHash": "cce02efc06ae42a7",
         "buildVersion": 6,
-        "bytes": 11184,
-        "triangles": 286,
+        "bytes": 11340,
+        "triangles": 297,
         "cap": 320
       }
     },
@@ -358476,9 +358476,9 @@
           -7.526977062225342
         ],
         "max": [
-          40.00718688964844,
+          39.975189208984375,
           16.280000686645508,
-          5.179296970367432
+          2.6794497966766357
         ]
       },
       "placement": {
@@ -358492,25 +358492,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 43.49205231666565,
+        "widthMetres": 43.46005463600159,
         "heightMetres": 16.280000686645508,
-        "depthMetres": 12.706274032592773,
-        "depthCoverage": 0.2927712910735662
+        "depthMetres": 10.206426858901978,
+        "depthCoverage": 0.23517112578115157
       },
       "triangles": 16949,
-      "bytes": 205500,
+      "bytes": 205760,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "77b7413324bb13ba",
+        "sourceHash": "c9de496c7d120e9a",
         "buildVersion": 2,
-        "bytes": 93484,
-        "triangles": 4771
+        "bytes": 93592,
+        "triangles": 4764
       },
       "lod2": {
-        "sourceHash": "77b7413324bb13ba",
+        "sourceHash": "c9de496c7d120e9a",
         "buildVersion": 6,
-        "bytes": 11296,
-        "triangles": 298,
+        "bytes": 12092,
+        "triangles": 295,
         "cap": 320
       }
     },
@@ -358789,9 +358789,9 @@
           -7.401862144470215
         ],
         "max": [
-          33.90155792236328,
+          33.88165283203125,
           15.579999923706055,
-          5.209500789642334
+          2.7096095085144043
         ]
       },
       "placement": {
@@ -358805,25 +358805,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 37.4456570148468,
+        "widthMetres": 37.42575192451477,
         "heightMetres": 15.579999923706055,
-        "depthMetres": 12.611362934112549,
-        "depthCoverage": 0.33720221748964035
+        "depthMetres": 10.11147165298462,
+        "depthCoverage": 0.2703602046252572
       },
       "triangles": 14615,
-      "bytes": 179884,
+      "bytes": 180224,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "2f14ab0e9c954f74",
+        "sourceHash": "979d5fa7be6e8ec1",
         "buildVersion": 2,
-        "bytes": 91492,
-        "triangles": 4552
+        "bytes": 91596,
+        "triangles": 4554
       },
       "lod2": {
-        "sourceHash": "2f14ab0e9c954f74",
+        "sourceHash": "979d5fa7be6e8ec1",
         "buildVersion": 6,
-        "bytes": 10544,
-        "triangles": 251,
+        "bytes": 10424,
+        "triangles": 249,
         "cap": 320
       }
     },
@@ -360063,7 +360063,7 @@
           -4.384193420410156
         ],
         "max": [
-          17.66836929321289,
+          12.668265342712402,
           20.079999923706055,
           32.37617111206055
         ]
@@ -360081,23 +360081,23 @@
       "extent": {
         "widthMetres": 36.7603645324707,
         "heightMetres": 20.079999923706055,
-        "depthMetres": 24.38607883453369,
-        "depthCoverage": 1.0333084251921054
+        "depthMetres": 19.385974884033203,
+        "depthCoverage": 0.8214396137302205
       },
       "triangles": 9602,
-      "bytes": 136876,
+      "bytes": 136920,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "2ebf86e2b0742a82",
+        "sourceHash": "ed720d2049fd20a7",
         "buildVersion": 2,
-        "bytes": 77092,
-        "triangles": 3476
+        "bytes": 77244,
+        "triangles": 3478
       },
       "lod2": {
-        "sourceHash": "2ebf86e2b0742a82",
+        "sourceHash": "ed720d2049fd20a7",
         "buildVersion": 6,
-        "bytes": 11280,
-        "triangles": 300,
+        "bytes": 12560,
+        "triangles": 299,
         "cap": 320
       }
     },
@@ -361553,14 +361553,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -15.519901275634766,
+          -4.779068946838379,
           0,
-          -75.47682189941406
+          -71.21670532226562
         ],
         "max": [
-          25.34088897705078,
+          31.92082405090332,
           13.65999984741211,
-          4.578084468841553
+          7.23808479309082
         ]
       },
       "placement": {
@@ -361574,25 +361574,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 80.05490636825562,
+        "widthMetres": 78.45479011535645,
         "heightMetres": 13.65999984741211,
-        "depthMetres": 40.86079025268555,
-        "depthCoverage": 1.1225491827660865
+        "depthMetres": 36.6998929977417,
+        "depthCoverage": 1.0082388186192774
       },
-      "triangles": 11121,
-      "bytes": 150016,
+      "triangles": 11097,
+      "bytes": 149732,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "e8ca9dcc48897d01",
+        "sourceHash": "92c6a2e63a9e4a47",
         "buildVersion": 2,
-        "bytes": 72628,
-        "triangles": 3443
+        "bytes": 73592,
+        "triangles": 3440
       },
       "lod2": {
-        "sourceHash": "e8ca9dcc48897d01",
+        "sourceHash": "92c6a2e63a9e4a47",
         "buildVersion": 6,
-        "bytes": 12000,
-        "triangles": 324,
+        "bytes": 12560,
+        "triangles": 325,
         "cap": 320
       }
     },
@@ -361842,14 +361842,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -36.83080291748047,
+          -26.115861892700195,
           0,
-          -10.671284675598145
+          -6.425389289855957
         ],
         "max": [
-          -0.040040019899606705,
+          6.690134048461914,
           13.65999984741211,
-          58.583839416503906
+          61.27439498901367
         ]
       },
       "placement": {
@@ -361863,25 +361863,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 69.25512409210205,
+        "widthMetres": 67.69978427886963,
         "heightMetres": 13.65999984741211,
-        "depthMetres": 36.79076289758086,
-        "depthCoverage": 1.1390329070458471
+        "depthMetres": 32.80599594116211,
+        "depthCoverage": 1.015665509014307
       },
       "triangles": 9609,
-      "bytes": 132540,
+      "bytes": 131976,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "3d2579e624043dc5",
+        "sourceHash": "c22e1b800949d47f",
         "buildVersion": 2,
-        "bytes": 72956,
-        "triangles": 3447
+        "bytes": 73096,
+        "triangles": 3429
       },
       "lod2": {
-        "sourceHash": "3d2579e624043dc5",
+        "sourceHash": "c22e1b800949d47f",
         "buildVersion": 6,
-        "bytes": 11660,
-        "triangles": 281,
+        "bytes": 12020,
+        "triangles": 291,
         "cap": 320
       }
     },
@@ -362259,14 +362259,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -15.144847869873047,
+          -4.978496074676514,
           0,
-          -66.4464111328125
+          -62.51089859008789
         ],
         "max": [
-          21.91160774230957,
+          28.24932861328125,
           13.65999984741211,
-          3.9698381423950195
+          6.348191738128662
         ]
       },
       "placement": {
@@ -362280,25 +362280,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 70.41624927520752,
+        "widthMetres": 68.85909032821655,
         "heightMetres": 13.65999984741211,
-        "depthMetres": 37.05645561218262,
-        "depthCoverage": 1.1028707027435303
+        "depthMetres": 33.227824687957764,
+        "depthCoverage": 0.9889233538082667
       },
       "triangles": 9782,
-      "bytes": 134180,
+      "bytes": 134704,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "4791793c7f920d50",
+        "sourceHash": "da098f043e46d140",
         "buildVersion": 2,
-        "bytes": 73276,
-        "triangles": 3439
+        "bytes": 73412,
+        "triangles": 3446
       },
       "lod2": {
-        "sourceHash": "4791793c7f920d50",
+        "sourceHash": "da098f043e46d140",
         "buildVersion": 6,
-        "bytes": 11028,
-        "triangles": 273,
+        "bytes": 11692,
+        "triangles": 303,
         "cap": 320
       }
     },
@@ -364535,6 +364535,5100 @@
         "buildVersion": 6,
         "bytes": 11744,
         "triangles": 303,
+        "cap": 320
+      }
+    },
+    "wet-34-40": {
+      "id": "wet-34-40",
+      "name": "Weteringschans 34-40",
+      "modelUrl": "./models/wet-34-40.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012175055",
+        "NL.IMBAG.Pand.0363100012176217",
+        "NL.IMBAG.Pand.0363100012176216",
+        "NL.IMBAG.Pand.0363100012176215"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88953731,
+          52.35964089
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 23.2,
+        "widthMetres": 24.8
+      },
+      "surveyed": {
+        "anchor": [
+          4.88953731,
+          52.35964089
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1905,
+      "materialOverrides": {
+        "brick": "#776559",
+        "greyBrick": "#8a5e4e",
+        "sandstone": "#705c51",
+        "red": "#8c3a30",
+        "slate": "#55585b",
+        "ochre": "#e2dfd2",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#b0ab9d",
+        "concrete": "#59646c",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#4a484a"
+      },
+      "attribution": {
+        "title": "Weteringschans 34-40 (1905)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8896206,
+                52.3597146
+              ],
+              [
+                4.889621,
+                52.3597153
+              ],
+              [
+                4.8895547,
+                52.359731
+              ],
+              [
+                4.8894682,
+                52.3596029
+              ],
+              [
+                4.889453,
+                52.3595803
+              ],
+              [
+                4.8894898,
+                52.3595714
+              ],
+              [
+                4.8895238,
+                52.3596218
+              ],
+              [
+                4.8895521,
+                52.3596149
+              ],
+              [
+                4.8895526,
+                52.3596156
+              ],
+              [
+                4.8896206,
+                52.3597146
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8895547,
+                52.359731
+              ],
+              [
+                4.88949,
+                52.3597467
+              ],
+              [
+                4.8894249,
+                52.3596457
+              ],
+              [
+                4.8894558,
+                52.3596382
+              ],
+              [
+                4.8894378,
+                52.3596103
+              ],
+              [
+                4.8894682,
+                52.3596029
+              ],
+              [
+                4.8895547,
+                52.359731
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.88949,
+                52.3597467
+              ],
+              [
+                4.8894232,
+                52.3597628
+              ],
+              [
+                4.8893581,
+                52.3596618
+              ],
+              [
+                4.889392,
+                52.3596536
+              ],
+              [
+                4.889374,
+                52.3596257
+              ],
+              [
+                4.8894069,
+                52.3596178
+              ],
+              [
+                4.8894249,
+                52.3596457
+              ],
+              [
+                4.88949,
+                52.3597467
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8894232,
+                52.3597628
+              ],
+              [
+                4.8893561,
+                52.359779
+              ],
+              [
+                4.8892584,
+                52.3596274
+              ],
+              [
+                4.8892916,
+                52.3596194
+              ],
+              [
+                4.8893242,
+                52.35967
+              ],
+              [
+                4.8893581,
+                52.3596618
+              ],
+              [
+                4.8894232,
+                52.3597628
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -16.523096084594727,
+          0,
+          -15.979052543640137
+        ],
+        "max": [
+          5.986140727996826,
+          17.049999237060547,
+          2.4593703746795654
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88953731,
+          52.35964089
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 22.509236812591553,
+        "heightMetres": 17.049999237060547,
+        "depthMetres": 18.438422918319702,
+        "depthCoverage": 0.7434847950935364
+      },
+      "triangles": 8324,
+      "bytes": 125716,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "1a3b71880cd2afb9",
+        "buildVersion": 2,
+        "bytes": 62132,
+        "triangles": 2763
+      },
+      "lod2": {
+        "sourceHash": "1a3b71880cd2afb9",
+        "buildVersion": 6,
+        "bytes": 11608,
+        "triangles": 293,
+        "cap": 320
+      }
+    },
+    "wet-71-77": {
+      "id": "wet-71-77",
+      "name": "Weteringschans 71-77",
+      "modelUrl": "./models/wet-71-77.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012172724",
+        "NL.IMBAG.Pand.0363100012172723",
+        "NL.IMBAG.Pand.0363100012172718"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88628006,
+          52.36153343
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 26.4,
+        "widthMetres": 28.4
+      },
+      "surveyed": {
+        "anchor": [
+          4.88628006,
+          52.36153343
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1881,
+      "materialOverrides": {
+        "brick": "#776559",
+        "greyBrick": "#8a5e4e",
+        "sandstone": "#705c51",
+        "red": "#8c3a30",
+        "slate": "#55585b",
+        "ochre": "#e2dfd2",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#b0ab9d",
+        "concrete": "#59646c",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#4a484a"
+      },
+      "attribution": {
+        "title": "Weteringschans 71-77 (1881)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8863415,
+                52.3615372
+              ],
+              [
+                4.8863031,
+                52.3615553
+              ],
+              [
+                4.8863234,
+                52.3615712
+              ],
+              [
+                4.8862942,
+                52.3615849
+              ],
+              [
+                4.8861753,
+                52.3614919
+              ],
+              [
+                4.8862429,
+                52.36146
+              ],
+              [
+                4.8863415,
+                52.3615372
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8864195,
+                52.3615008
+              ],
+              [
+                4.8863825,
+                52.3615185
+              ],
+              [
+                4.8864053,
+                52.3615364
+              ],
+              [
+                4.8863738,
+                52.3615625
+              ],
+              [
+                4.8863616,
+                52.361553
+              ],
+              [
+                4.8863415,
+                52.3615372
+              ],
+              [
+                4.8862429,
+                52.36146
+              ],
+              [
+                4.8863246,
+                52.3614216
+              ],
+              [
+                4.8864216,
+                52.3614996
+              ],
+              [
+                4.8864195,
+                52.3615008
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8865826,
+                52.3614457
+              ],
+              [
+                4.8865108,
+                52.3614801
+              ],
+              [
+                4.8863961,
+                52.3613878
+              ],
+              [
+                4.8863952,
+                52.3613871
+              ],
+              [
+                4.8864008,
+                52.3613845
+              ],
+              [
+                4.8864017,
+                52.3613853
+              ],
+              [
+                4.8864746,
+                52.3613521
+              ],
+              [
+                4.8864737,
+                52.3613513
+              ],
+              [
+                4.8864794,
+                52.3613488
+              ],
+              [
+                4.8864799,
+                52.3613492
+              ],
+              [
+                4.8865934,
+                52.3614405
+              ],
+              [
+                4.8865826,
+                52.3614457
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -7.194633960723877,
+          0,
+          -4.490480422973633
+        ],
+        "max": [
+          20.35800552368164,
+          20.5,
+          21.10943031311035
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88628006,
+          52.36153343
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 27.552639484405518,
+        "heightMetres": 20.5,
+        "depthMetres": 25.599910736083984,
+        "depthCoverage": 0.901405307608591
+      },
+      "triangles": 8378,
+      "bytes": 126316,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "38939f033dcc176f",
+        "buildVersion": 2,
+        "bytes": 61632,
+        "triangles": 2472
+      },
+      "lod2": {
+        "sourceHash": "38939f033dcc176f",
+        "buildVersion": 6,
+        "bytes": 12324,
+        "triangles": 299,
+        "cap": 320
+      }
+    },
+    "wet-112-128": {
+      "id": "wet-112-128",
+      "name": "Weteringschans 112-128",
+      "modelUrl": "./models/wet-112-128.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012177769",
+        "NL.IMBAG.Pand.0363100012177768",
+        "NL.IMBAG.Pand.0363100012177767",
+        "NL.IMBAG.Pand.0363100012177766",
+        "NL.IMBAG.Pand.0363100012171227",
+        "NL.IMBAG.Pand.0363100012179104"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.89693812,
+          52.35911517
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 24.6,
+        "widthMetres": 80.7
+      },
+      "surveyed": {
+        "anchor": [
+          4.89693812,
+          52.35911517
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1896,
+      "materialOverrides": {
+        "brick": "#776559",
+        "greyBrick": "#8a5e4e",
+        "sandstone": "#705c51",
+        "red": "#8c3a30",
+        "slate": "#55585b",
+        "ochre": "#e2dfd2",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#b0ab9d",
+        "concrete": "#59646c",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#4a484a"
+      },
+      "attribution": {
+        "title": "Weteringschans 112-128 (1896)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.897003,
+                52.3591946
+              ],
+              [
+                4.8968953,
+                52.3592005
+              ],
+              [
+                4.8968742,
+                52.3590634
+              ],
+              [
+                4.8968727,
+                52.3590505
+              ],
+              [
+                4.8969856,
+                52.3590435
+              ],
+              [
+                4.8969979,
+                52.3591384
+              ],
+              [
+                4.897003,
+                52.3591946
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8968953,
+                52.3592005
+              ],
+              [
+                4.8967872,
+                52.3592069
+              ],
+              [
+                4.8967668,
+                52.3590856
+              ],
+              [
+                4.8967622,
+                52.3590583
+              ],
+              [
+                4.8968408,
+                52.3590535
+              ],
+              [
+                4.8968422,
+                52.3590649
+              ],
+              [
+                4.8968742,
+                52.3590634
+              ],
+              [
+                4.8968953,
+                52.3592005
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8967872,
+                52.3592069
+              ],
+              [
+                4.8967858,
+                52.3592066
+              ],
+              [
+                4.8967482,
+                52.359209
+              ],
+              [
+                4.8967483,
+                52.3592095
+              ],
+              [
+                4.8967129,
+                52.3592117
+              ],
+              [
+                4.8967128,
+                52.3592112
+              ],
+              [
+                4.8966768,
+                52.3592135
+              ],
+              [
+                4.8966582,
+                52.3590918
+              ],
+              [
+                4.8967668,
+                52.3590856
+              ],
+              [
+                4.8967872,
+                52.3592069
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8966768,
+                52.3592135
+              ],
+              [
+                4.8965678,
+                52.3592197
+              ],
+              [
+                4.8965677,
+                52.3592193
+              ],
+              [
+                4.8965504,
+                52.3590979
+              ],
+              [
+                4.8966582,
+                52.3590918
+              ],
+              [
+                4.8966768,
+                52.3592135
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8962389,
+                52.3592273
+              ],
+              [
+                4.8962226,
+                52.3592391
+              ],
+              [
+                4.8962217,
+                52.3592387
+              ],
+              [
+                4.8962208,
+                52.3592393
+              ],
+              [
+                4.8961369,
+                52.3592437
+              ],
+              [
+                4.8961368,
+                52.3592431
+              ],
+              [
+                4.8961175,
+                52.3591164
+              ],
+              [
+                4.8961383,
+                52.3591152
+              ],
+              [
+                4.8962218,
+                52.3591105
+              ],
+              [
+                4.8962274,
+                52.3591465
+              ],
+              [
+                4.8962281,
+                52.3591464
+              ],
+              [
+                4.8962386,
+                52.3592264
+              ],
+              [
+                4.8962395,
+                52.3592269
+              ],
+              [
+                4.8962389,
+                52.3592273
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.896034,
+                52.3592489
+              ],
+              [
+                4.8959381,
+                52.3592545
+              ],
+              [
+                4.8958373,
+                52.35926
+              ],
+              [
+                4.8958194,
+                52.3591427
+              ],
+              [
+                4.8959201,
+                52.359137
+              ],
+              [
+                4.8960161,
+                52.3591315
+              ],
+              [
+                4.896034,
+                52.3592489
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -76.01667785644531,
+          0,
+          -17.440574645996094
+        ],
+        "max": [
+          4.582793235778809,
+          18.899999618530273,
+          2.6364285945892334
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.89693812,
+          52.35911517
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 80.59947109222412,
+        "heightMetres": 18.899999618530273,
+        "depthMetres": 20.077003240585327,
+        "depthCoverage": 0.24878566593042536
+      },
+      "triangles": 13656,
+      "bytes": 188952,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "f24647a08ada28a9",
+        "buildVersion": 2,
+        "bytes": 74096,
+        "triangles": 3368
+      },
+      "lod2": {
+        "sourceHash": "f24647a08ada28a9",
+        "buildVersion": 6,
+        "bytes": 12124,
+        "triangles": 292,
+        "cap": 320
+      }
+    },
+    "wet-151-157": {
+      "id": "wet-151-157",
+      "name": "Weteringschans 151-157",
+      "modelUrl": "./models/wet-151-157.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012176213",
+        "NL.IMBAG.Pand.0363100012175057"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88979668,
+          52.35989884
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 22.3,
+        "widthMetres": 30.2
+      },
+      "surveyed": {
+        "anchor": [
+          4.88979668,
+          52.35989884
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1865,
+      "materialOverrides": {
+        "brick": "#776559",
+        "greyBrick": "#8a5e4e",
+        "sandstone": "#705c51",
+        "red": "#8c3a30",
+        "slate": "#55585b",
+        "ochre": "#e2dfd2",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#b0ab9d",
+        "concrete": "#59646c",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#4a484a"
+      },
+      "attribution": {
+        "title": "Weteringschans 151-157 (1865)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8899108,
+                52.3599239
+              ],
+              [
+                4.8898376,
+                52.3599592
+              ],
+              [
+                4.8898342,
+                52.3599608
+              ],
+              [
+                4.8897094,
+                52.3598639
+              ],
+              [
+                4.8897058,
+                52.3598611
+              ],
+              [
+                4.8897824,
+                52.3598241
+              ],
+              [
+                4.8899108,
+                52.3599239
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8901356,
+                52.3599001
+              ],
+              [
+                4.8901475,
+                52.3599749
+              ],
+              [
+                4.8901094,
+                52.3599775
+              ],
+              [
+                4.8900714,
+                52.3598997
+              ],
+              [
+                4.8899965,
+                52.3597847
+              ],
+              [
+                4.8901159,
+                52.3597769
+              ],
+              [
+                4.8901356,
+                52.3599001
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -6.719684600830078,
+          0,
+          -4.821679592132568
+        ],
+        "max": [
+          22.930774688720703,
+          17.700000762939453,
+          14.391674041748047
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88979668,
+          52.35989884
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 29.65045928955078,
+        "heightMetres": 17.700000762939453,
+        "depthMetres": 19.213353633880615,
+        "depthCoverage": 0.6362037627112787
+      },
+      "triangles": 4210,
+      "bytes": 73128,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "3565afae09fc13a5",
+        "buildVersion": 2,
+        "bytes": 44932,
+        "triangles": 1442
+      },
+      "lod2": {
+        "sourceHash": "3565afae09fc13a5",
+        "buildVersion": 6,
+        "bytes": 10272,
+        "triangles": 294,
+        "cap": 320
+      }
+    },
+    "wet-163-171": {
+      "id": "wet-163-171",
+      "name": "Weteringschans 163-171",
+      "modelUrl": "./models/wet-163-171.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012175477",
+        "NL.IMBAG.Pand.0363100012179817",
+        "NL.IMBAG.Pand.0363100012179816"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.89124313,
+          52.35973079
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 22.1,
+        "widthMetres": 79.1
+      },
+      "surveyed": {
+        "anchor": [
+          4.89124313,
+          52.35973079
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1864,
+      "materialOverrides": {
+        "brick": "#776559",
+        "greyBrick": "#8a5e4e",
+        "sandstone": "#705c51",
+        "red": "#8c3a30",
+        "slate": "#55585b",
+        "ochre": "#e2dfd2",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#b0ab9d",
+        "concrete": "#59646c",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#4a484a"
+      },
+      "attribution": {
+        "title": "Weteringschans 163-171 (1864)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8912065,
+                52.3597198
+              ],
+              [
+                4.891205,
+                52.3597101
+              ],
+              [
+                4.8912195,
+                52.3597103
+              ],
+              [
+                4.8913544,
+                52.3597026
+              ],
+              [
+                4.8913634,
+                52.359759
+              ],
+              [
+                4.8912133,
+                52.359768
+              ],
+              [
+                4.8912104,
+                52.3597477
+              ],
+              [
+                4.8912092,
+                52.3597388
+              ],
+              [
+                4.8912066,
+                52.3597208
+              ],
+              [
+                4.8912065,
+                52.3597198
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8922595,
+                52.3598325
+              ],
+              [
+                4.8921377,
+                52.3598395
+              ],
+              [
+                4.8921351,
+                52.3598223
+              ],
+              [
+                4.8921254,
+                52.3597593
+              ],
+              [
+                4.8921156,
+                52.3596953
+              ],
+              [
+                4.8921096,
+                52.3596561
+              ],
+              [
+                4.8921274,
+                52.3596551
+              ],
+              [
+                4.8921936,
+                52.3596512
+              ],
+              [
+                4.8922052,
+                52.3597264
+              ],
+              [
+                4.8922241,
+                52.3597253
+              ],
+              [
+                4.8922429,
+                52.3597242
+              ],
+              [
+                4.8922595,
+                52.3598325
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8923654,
+                52.3598264
+              ],
+              [
+                4.8922595,
+                52.3598325
+              ],
+              [
+                4.8922429,
+                52.3597242
+              ],
+              [
+                4.8922052,
+                52.3597264
+              ],
+              [
+                4.8921936,
+                52.3596512
+              ],
+              [
+                4.8921936,
+                52.3596504
+              ],
+              [
+                4.892337,
+                52.3596417
+              ],
+              [
+                4.8923371,
+                52.3596422
+              ],
+              [
+                4.8923654,
+                52.3598264
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -1.7240694761276245,
+          0,
+          -4.09871768951416
+        ],
+        "max": [
+          75.75239562988281,
+          15.020000457763672,
+          10.972112655639648
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.89124313,
+          52.35973079
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 77.47646510601044,
+        "heightMetres": 15.020000457763672,
+        "depthMetres": 15.070830345153809,
+        "depthCoverage": 0.19052882863658419
+      },
+      "triangles": 3144,
+      "bytes": 58280,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "55c00d303ba2cbbc",
+        "buildVersion": 2,
+        "bytes": 38484,
+        "triangles": 1143
+      },
+      "lod2": {
+        "sourceHash": "55c00d303ba2cbbc",
+        "buildVersion": 6,
+        "bytes": 12052,
+        "triangles": 304,
+        "cap": 320
+      }
+    },
+    "wet-179-181": {
+      "id": "wet-179-181",
+      "name": "Weteringschans 179-181",
+      "modelUrl": "./models/wet-179-181.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012179812"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.89268357,
+          52.3597348
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 21.6,
+        "widthMetres": 11.4
+      },
+      "surveyed": {
+        "anchor": [
+          4.89268357,
+          52.3597348
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1880,
+      "materialOverrides": {
+        "brick": "#776559",
+        "greyBrick": "#8a5e4e",
+        "sandstone": "#705c51",
+        "red": "#8c3a30",
+        "slate": "#55585b",
+        "ochre": "#e2dfd2",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#b0ab9d",
+        "concrete": "#59646c",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#4a484a"
+      },
+      "attribution": {
+        "title": "Weteringschans 179-181 (1880)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8927451,
+              52.3597403
+            ],
+            [
+              4.8927129,
+              52.3597422
+            ],
+            [
+              4.8927181,
+              52.3597761
+            ],
+            [
+              4.8927335,
+              52.3597753
+            ],
+            [
+              4.8927379,
+              52.3598038
+            ],
+            [
+              4.892607,
+              52.3598113
+            ],
+            [
+              4.8925928,
+              52.3597193
+            ],
+            [
+              4.8925786,
+              52.3596268
+            ],
+            [
+              4.8927263,
+              52.359618
+            ],
+            [
+              4.8927451,
+              52.3597403
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -7.3368024826049805,
+          0,
+          0.5220817923545837
+        ],
+        "max": [
+          4.016686916351318,
+          16.700000762939453,
+          13.912636756896973
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.89268357,
+          52.3597348
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 13.390554964542389,
+        "heightMetres": 16.700000762939453,
+        "depthMetres": 11.353489398956299,
+        "depthCoverage": 0.9959201227154648
+      },
+      "triangles": 1897,
+      "bytes": 41160,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "7f13bd7ede1ca50c",
+        "buildVersion": 6,
+        "bytes": 11320,
+        "triangles": 320,
+        "cap": 320
+      }
+    },
+    "wet-10-14": {
+      "id": "wet-10-14",
+      "name": "Weteringschans 10-14",
+      "modelUrl": "./models/wet-10-14.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012172133",
+        "NL.IMBAG.Pand.0363100012172132",
+        "NL.IMBAG.Pand.0363100012172138"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88475288,
+          52.36185458
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 23.1,
+        "widthMetres": 20.9
+      },
+      "surveyed": {
+        "anchor": [
+          4.88475288,
+          52.36185458
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 22,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1884,
+      "materialOverrides": {
+        "brick": "#776559",
+        "greyBrick": "#8a5e4e",
+        "sandstone": "#705c51",
+        "red": "#8c3a30",
+        "slate": "#55585b",
+        "ochre": "#e2dfd2",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#b0ab9d",
+        "concrete": "#59646c",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#4a484a"
+      },
+      "attribution": {
+        "title": "Weteringschans 10-14 (1884)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8848249,
+                52.3618551
+              ],
+              [
+                4.8848428,
+                52.3618694
+              ],
+              [
+                4.8847607,
+                52.3619077
+              ],
+              [
+                4.8847429,
+                52.3618934
+              ],
+              [
+                4.8847447,
+                52.3618925
+              ],
+              [
+                4.8846522,
+                52.3618182
+              ],
+              [
+                4.884654,
+                52.3618174
+              ],
+              [
+                4.8847306,
+                52.3617816
+              ],
+              [
+                4.8848231,
+                52.3618559
+              ],
+              [
+                4.8848249,
+                52.3618551
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8847429,
+                52.3618934
+              ],
+              [
+                4.8846821,
+                52.3619217
+              ],
+              [
+                4.8846897,
+                52.3619279
+              ],
+              [
+                4.8846652,
+                52.3619393
+              ],
+              [
+                4.8846463,
+                52.3619241
+              ],
+              [
+                4.8846558,
+                52.3619197
+              ],
+              [
+                4.8846399,
+                52.3619069
+              ],
+              [
+                4.8846275,
+                52.3619126
+              ],
+              [
+                4.8846235,
+                52.3619094
+              ],
+              [
+                4.8846098,
+                52.3618984
+              ],
+              [
+                4.8846058,
+                52.3618952
+              ],
+              [
+                4.8846077,
+                52.3618943
+              ],
+              [
+                4.8846182,
+                52.3618894
+              ],
+              [
+                4.8846054,
+                52.3618791
+              ],
+              [
+                4.8846081,
+                52.3618666
+              ],
+              [
+                4.8846133,
+                52.3618642
+              ],
+              [
+                4.8845903,
+                52.3618457
+              ],
+              [
+                4.8846511,
+                52.3618173
+              ],
+              [
+                4.8846529,
+                52.3618165
+              ],
+              [
+                4.884654,
+                52.3618174
+              ],
+              [
+                4.8846522,
+                52.3618182
+              ],
+              [
+                4.8847447,
+                52.3618925
+              ],
+              [
+                4.8847429,
+                52.3618934
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8848249,
+                52.3618551
+              ],
+              [
+                4.8848231,
+                52.3618559
+              ],
+              [
+                4.8847306,
+                52.3617816
+              ],
+              [
+                4.8847327,
+                52.3617806
+              ],
+              [
+                4.8847351,
+                52.36177
+              ],
+              [
+                4.8847694,
+                52.361754
+              ],
+              [
+                4.8847908,
+                52.3617557
+              ],
+              [
+                4.8847933,
+                52.3617442
+              ],
+              [
+                4.884819,
+                52.3617322
+              ],
+              [
+                4.8848386,
+                52.3617479
+              ],
+              [
+                4.8848221,
+                52.3617556
+              ],
+              [
+                4.8848418,
+                52.3617714
+              ],
+              [
+                4.8848769,
+                52.3617551
+              ],
+              [
+                4.8848978,
+                52.3617717
+              ],
+              [
+                4.8848677,
+                52.3617859
+              ],
+              [
+                4.8848619,
+                52.3617887
+              ],
+              [
+                4.8848773,
+                52.361801
+              ],
+              [
+                4.8848598,
+                52.3618092
+              ],
+              [
+                4.8848831,
+                52.3618279
+              ],
+              [
+                4.8848249,
+                52.3618551
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -11.810437202453613,
+          0,
+          -7.975492477416992
+        ],
+        "max": [
+          9.226210594177246,
+          22.280000686645508,
+          12.123682975769043
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88475288,
+          52.36185458
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 21.03664779663086,
+        "heightMetres": 22.280000686645508,
+        "depthMetres": 20.099175453186035,
+        "depthCoverage": 0.9616830360376094
+      },
+      "triangles": 6988,
+      "bytes": 110144,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "583bbbb4fa6eba29",
+        "buildVersion": 2,
+        "bytes": 52896,
+        "triangles": 2166
+      },
+      "lod2": {
+        "sourceHash": "583bbbb4fa6eba29",
+        "buildVersion": 6,
+        "bytes": 11104,
+        "triangles": 316,
+        "cap": 320
+      }
+    },
+    "wet-84-102": {
+      "id": "wet-84-102",
+      "name": "Weteringschans 84-102",
+      "modelUrl": "./models/wet-84-102.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012179800",
+        "NL.IMBAG.Pand.0363100012179720",
+        "NL.IMBAG.Pand.0363100012179721",
+        "NL.IMBAG.Pand.0363100012179448"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.89530574,
+          52.35924417
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 23.4,
+        "widthMetres": 79.2
+      },
+      "surveyed": {
+        "anchor": [
+          4.89530574,
+          52.35924417
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 19.5,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1873,
+      "materialOverrides": {
+        "brick": "#776559",
+        "greyBrick": "#8a5e4e",
+        "sandstone": "#a08d6e",
+        "red": "#8c3a30",
+        "slate": "#55585b",
+        "ochre": "#e2dfd2",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#b0ab9d",
+        "concrete": "#59646c",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#4a484a"
+      },
+      "attribution": {
+        "title": "Weteringschans 84-102 (1873)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8953801,
+                52.3592865
+              ],
+              [
+                4.8953808,
+                52.3592922
+              ],
+              [
+                4.8953484,
+                52.3592941
+              ],
+              [
+                4.8953471,
+                52.3592884
+              ],
+              [
+                4.8953093,
+                52.3592906
+              ],
+              [
+                4.8952773,
+                52.3592924
+              ],
+              [
+                4.8952778,
+                52.3592977
+              ],
+              [
+                4.8952456,
+                52.3592996
+              ],
+              [
+                4.8952445,
+                52.3592943
+              ],
+              [
+                4.8952046,
+                52.3592966
+              ],
+              [
+                4.8951858,
+                52.3591738
+              ],
+              [
+                4.8952531,
+                52.3591699
+              ],
+              [
+                4.8952502,
+                52.3591512
+              ],
+              [
+                4.8952877,
+                52.3591491
+              ],
+              [
+                4.8953944,
+                52.359143
+              ],
+              [
+                4.895395,
+                52.3591471
+              ],
+              [
+                4.895416,
+                52.3592844
+              ],
+              [
+                4.8953801,
+                52.3592865
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8951018,
+                52.3593024
+              ],
+              [
+                4.8949739,
+                52.3593097
+              ],
+              [
+                4.8949541,
+                52.3591798
+              ],
+              [
+                4.8950321,
+                52.3591753
+              ],
+              [
+                4.8950341,
+                52.3591883
+              ],
+              [
+                4.8950838,
+                52.3591854
+              ],
+              [
+                4.8951018,
+                52.3593024
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8949739,
+                52.3593097
+              ],
+              [
+                4.8948573,
+                52.3593163
+              ],
+              [
+                4.8948372,
+                52.3591852
+              ],
+              [
+                4.8948368,
+                52.3591825
+              ],
+              [
+                4.8949535,
+                52.3591758
+              ],
+              [
+                4.8949541,
+                52.3591798
+              ],
+              [
+                4.8949739,
+                52.3593097
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8943694,
+                52.3593442
+              ],
+              [
+                4.8943696,
+                52.3593451
+              ],
+              [
+                4.8943665,
+                52.3593453
+              ],
+              [
+                4.8943089,
+                52.3593485
+              ],
+              [
+                4.8943085,
+                52.3593473
+              ],
+              [
+                4.8942783,
+                52.359349
+              ],
+              [
+                4.8942593,
+                52.3592253
+              ],
+              [
+                4.894254,
+                52.3591903
+              ],
+              [
+                4.8942959,
+                52.3591879
+              ],
+              [
+                4.8942977,
+                52.3592001
+              ],
+              [
+                4.8943469,
+                52.3591972
+              ],
+              [
+                4.8943507,
+                52.3592218
+              ],
+              [
+                4.8943694,
+                52.3593442
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -70.77788543701172,
+          0,
+          -13.197647094726562
+        ],
+        "max": [
+          7.654851913452148,
+          19.399999618530273,
+          7.0221381187438965
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.89530574,
+          52.35924417
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 78.43273735046387,
+        "heightMetres": 19.399999618530273,
+        "depthMetres": 20.21978521347046,
+        "depthCoverage": 0.2553003183518997
+      },
+      "triangles": 10099,
+      "bytes": 139808,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "3003991a83af1344",
+        "buildVersion": 2,
+        "bytes": 61260,
+        "triangles": 2720
+      },
+      "lod2": {
+        "sourceHash": "3003991a83af1344",
+        "buildVersion": 6,
+        "bytes": 11004,
+        "triangles": 298,
+        "cap": 320
+      }
+    },
+    "wet-91-99": {
+      "id": "wet-91-99",
+      "name": "Weteringschans 91-99",
+      "modelUrl": "./models/wet-91-99.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012171970",
+        "NL.IMBAG.Pand.0363100012171889",
+        "NL.IMBAG.Pand.0363100012176836",
+        "NL.IMBAG.Pand.0363100012177022",
+        "NL.IMBAG.Pand.0363100012177021"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88732273,
+          52.3610917
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 38.2,
+        "widthMetres": 37.1
+      },
+      "surveyed": {
+        "anchor": [
+          4.88732273,
+          52.3610917
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 19.5,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1886,
+      "materialOverrides": {
+        "brick": "#776559",
+        "greyBrick": "#8a5e4e",
+        "sandstone": "#a08d6e",
+        "red": "#8c3a30",
+        "slate": "#55585b",
+        "ochre": "#e2dfd2",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#b0ab9d",
+        "concrete": "#59646c",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#4a484a"
+      },
+      "attribution": {
+        "title": "Weteringschans 91-99 (1886)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8874346,
+                52.3611361
+              ],
+              [
+                4.8874883,
+                52.3611782
+              ],
+              [
+                4.8874054,
+                52.3612156
+              ],
+              [
+                4.8872051,
+                52.3610617
+              ],
+              [
+                4.8872358,
+                52.3610478
+              ],
+              [
+                4.8872363,
+                52.3610482
+              ],
+              [
+                4.8872876,
+                52.3610236
+              ],
+              [
+                4.8872887,
+                52.3610225
+              ],
+              [
+                4.8874346,
+                52.3611361
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8875112,
+                52.3610993
+              ],
+              [
+                4.8874346,
+                52.3611361
+              ],
+              [
+                4.8872887,
+                52.3610224
+              ],
+              [
+                4.8872898,
+                52.3610213
+              ],
+              [
+                4.8873645,
+                52.3609851
+              ],
+              [
+                4.8875112,
+                52.3610993
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8875739,
+                52.3610518
+              ],
+              [
+                4.8875294,
+                52.3610732
+              ],
+              [
+                4.8875431,
+                52.3610839
+              ],
+              [
+                4.8875112,
+                52.3610993
+              ],
+              [
+                4.8873645,
+                52.3609851
+              ],
+              [
+                4.8874411,
+                52.3609484
+              ],
+              [
+                4.8875739,
+                52.3610518
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8876548,
+                52.3610188
+              ],
+              [
+                4.8876634,
+                52.3610255
+              ],
+              [
+                4.8876243,
+                52.3610443
+              ],
+              [
+                4.887611,
+                52.3610339
+              ],
+              [
+                4.8875739,
+                52.3610518
+              ],
+              [
+                4.8874411,
+                52.3609484
+              ],
+              [
+                4.8875169,
+                52.3609115
+              ],
+              [
+                4.8876548,
+                52.3610188
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8877511,
+                52.3609942
+              ],
+              [
+                4.8877171,
+                52.3610105
+              ],
+              [
+                4.8876999,
+                52.3609971
+              ],
+              [
+                4.8876548,
+                52.3610188
+              ],
+              [
+                4.8875169,
+                52.3609115
+              ],
+              [
+                4.8875958,
+                52.3608733
+              ],
+              [
+                4.8877511,
+                52.3609942
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -8.417135238647461,
+          0,
+          -5.797550678253174
+        ],
+        "max": [
+          25.632404327392578,
+          20.479999542236328,
+          24.523550033569336
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88732273,
+          52.3610917
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 34.04953956604004,
+        "heightMetres": 20.479999542236328,
+        "depthMetres": 30.32110071182251,
+        "depthCoverage": 0.8172803426367253
+      },
+      "triangles": 11782,
+      "bytes": 169380,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "80542df4492e7dd8",
+        "buildVersion": 2,
+        "bytes": 81036,
+        "triangles": 3643
+      },
+      "lod2": {
+        "sourceHash": "80542df4492e7dd8",
+        "buildVersion": 6,
+        "bytes": 11632,
+        "triangles": 264,
+        "cap": 320
+      }
+    },
+    "mar-78-82": {
+      "id": "mar-78-82",
+      "name": "Marnixstraat 78-82",
+      "modelUrl": "./models/mar-78-82.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012174171"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87947886,
+          52.37945635
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 22.3,
+        "widthMetres": 20.6
+      },
+      "surveyed": {
+        "anchor": [
+          4.87947886,
+          52.37945635
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 15,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1898,
+      "materialOverrides": {
+        "brick": "#7b6d64",
+        "greyBrick": "#916454",
+        "sandstone": "#866154",
+        "red": "#86433a",
+        "slate": "#66655f",
+        "ochre": "#e4e2d8",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#6d7478",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#ab8b70",
+        "glass": "#3b4448",
+        "blue": "#454c4c"
+      },
+      "attribution": {
+        "title": "Marnixstraat 78-82 (1898)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8796033,
+              52.379454
+            ],
+            [
+              4.8796191,
+              52.3794786
+            ],
+            [
+              4.8796348,
+              52.3795033
+            ],
+            [
+              4.8794952,
+              52.3795354
+            ],
+            [
+              4.879432,
+              52.3795507
+            ],
+            [
+              4.8794,
+              52.3795002
+            ],
+            [
+              4.8793393,
+              52.3794068
+            ],
+            [
+              4.8793337,
+              52.3793984
+            ],
+            [
+              4.8793923,
+              52.3793851
+            ],
+            [
+              4.8795389,
+              52.379351
+            ],
+            [
+              4.8796033,
+              52.379454
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -6.702057361602783,
+          0,
+          -3.853518009185791
+        ],
+        "max": [
+          8.8425931930542,
+          14.229999542236328,
+          11.895513534545898
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87947886,
+          52.37945635
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 15.74903154373169,
+        "heightMetres": 14.229999542236328,
+        "depthMetres": 15.544650554656982,
+        "depthCoverage": 0.7545946871192709
+      },
+      "triangles": 4965,
+      "bytes": 82436,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "e2016df0cb50015a",
+        "buildVersion": 2,
+        "bytes": 53556,
+        "triangles": 1971
+      },
+      "lod2": {
+        "sourceHash": "e2016df0cb50015a",
+        "buildVersion": 6,
+        "bytes": 11256,
+        "triangles": 315,
+        "cap": 320
+      }
+    },
+    "mar-107-119": {
+      "id": "mar-107-119",
+      "name": "Marnixstraat 107-119",
+      "modelUrl": "./models/mar-107-119.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012169696",
+        "NL.IMBAG.Pand.0363100012173376",
+        "NL.IMBAG.Pand.0363100012169693"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88121114,
+          52.38133295
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 43.9,
+        "widthMetres": 27.6
+      },
+      "surveyed": {
+        "anchor": [
+          4.88121114,
+          52.38133295
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 15,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1883,
+      "materialOverrides": {
+        "brick": "#7b6d64",
+        "greyBrick": "#916454",
+        "sandstone": "#866154",
+        "red": "#86433a",
+        "slate": "#66655f",
+        "ochre": "#e4e2d8",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#6d7478",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#ab8b70",
+        "glass": "#3b4448",
+        "blue": "#454c4c"
+      },
+      "attribution": {
+        "title": "Marnixstraat 107-119 (1883)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8813166,
+                52.3813368
+              ],
+              [
+                4.8811375,
+                52.3813794
+              ],
+              [
+                4.8811057,
+                52.381329
+              ],
+              [
+                4.8812848,
+                52.3812866
+              ],
+              [
+                4.8813166,
+                52.3813368
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.881157,
+                52.3810842
+              ],
+              [
+                4.8809784,
+                52.3811268
+              ],
+              [
+                4.8809467,
+                52.381077
+              ],
+              [
+                4.8811256,
+                52.3810344
+              ],
+              [
+                4.881157,
+                52.3810842
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8811256,
+                52.3810344
+              ],
+              [
+                4.8809467,
+                52.381077
+              ],
+              [
+                4.8809151,
+                52.3810272
+              ],
+              [
+                4.8810941,
+                52.3809846
+              ],
+              [
+                4.8811256,
+                52.3810344
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -20.92952537536621,
+          0,
+          -5.457646369934082
+        ],
+        "max": [
+          5.723642349243164,
+          16.950000762939453,
+          38.13099670410156
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88121114,
+          52.38133295
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 43.588643074035645,
+        "heightMetres": 16.950000762939453,
+        "depthMetres": 26.653167724609375,
+        "depthCoverage": 0.9656944827757019
+      },
+      "triangles": 5272,
+      "bytes": 78880,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "5ebebf0a31da3a6a",
+        "buildVersion": 2,
+        "bytes": 47124,
+        "triangles": 1868
+      },
+      "lod2": {
+        "sourceHash": "5ebebf0a31da3a6a",
+        "buildVersion": 6,
+        "bytes": 9956,
+        "triangles": 284,
+        "cap": 320
+      }
+    },
+    "mar-150": {
+      "id": "mar-150",
+      "name": "Marnixstraat 150",
+      "modelUrl": "./models/mar-150.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012169794"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87590558,
+          52.37338333
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 23.7,
+        "widthMetres": 18
+      },
+      "surveyed": {
+        "anchor": [
+          4.87590558,
+          52.37338333
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 15,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1878,
+      "materialOverrides": {
+        "brick": "#7b6d64",
+        "greyBrick": "#916454",
+        "sandstone": "#866154",
+        "red": "#86433a",
+        "slate": "#66655f",
+        "ochre": "#e4e2d8",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#6d7478",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#ab8b70",
+        "glass": "#3b4448",
+        "blue": "#454c4c"
+      },
+      "attribution": {
+        "title": "Marnixstraat 150 (1878)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8760042,
+              52.373473
+            ],
+            [
+              4.8757979,
+              52.3734961
+            ],
+            [
+              4.8757621,
+              52.3733768
+            ],
+            [
+              4.8757411,
+              52.3733067
+            ],
+            [
+              4.8759475,
+              52.3732835
+            ],
+            [
+              4.8759619,
+              52.3733316
+            ],
+            [
+              4.8759588,
+              52.373332
+            ],
+            [
+              4.8759867,
+              52.3734253
+            ],
+            [
+              4.8759899,
+              52.373425
+            ],
+            [
+              4.8760042,
+              52.373473
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -8.516846656799316,
+          0,
+          -12.082036018371582
+        ],
+        "max": [
+          7.349199295043945,
+          12.5,
+          11.272041320800781
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87590558,
+          52.37338333
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 23.354077339172363,
+        "heightMetres": 12.5,
+        "depthMetres": 15.866045951843262,
+        "depthCoverage": 0.8814469973246256
+      },
+      "triangles": 3254,
+      "bytes": 55608,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "2c1c9969f4acdf27",
+        "buildVersion": 2,
+        "bytes": 29032,
+        "triangles": 830
+      },
+      "lod2": {
+        "sourceHash": "2c1c9969f4acdf27",
+        "buildVersion": 6,
+        "bytes": 10344,
+        "triangles": 320,
+        "cap": 320
+      }
+    },
+    "mar-218-222": {
+      "id": "mar-218-222",
+      "name": "Marnixstraat 218-222",
+      "modelUrl": "./models/mar-218-222.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012168911",
+        "NL.IMBAG.Pand.0363100012170799",
+        "NL.IMBAG.Pand.0363100012170798"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87608771,
+          52.37111924
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 28.4,
+        "widthMetres": 19.7
+      },
+      "surveyed": {
+        "anchor": [
+          4.87608771,
+          52.37111924
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 15,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1905,
+      "materialOverrides": {
+        "brick": "#7b6d64",
+        "greyBrick": "#916454",
+        "sandstone": "#866154",
+        "red": "#86433a",
+        "slate": "#66655f",
+        "ochre": "#e4e2d8",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#6d7478",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#ab8b70",
+        "glass": "#3b4448",
+        "blue": "#454c4c"
+      },
+      "attribution": {
+        "title": "Marnixstraat 218-222 (1905)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8762121,
+                52.3711323
+              ],
+              [
+                4.8761817,
+                52.3711744
+              ],
+              [
+                4.8760268,
+                52.3711325
+              ],
+              [
+                4.8760083,
+                52.3710795
+              ],
+              [
+                4.8760097,
+                52.3710776
+              ],
+              [
+                4.8762121,
+                52.3711323
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8761027,
+                52.3712858
+              ],
+              [
+                4.8759544,
+                52.3712461
+              ],
+              [
+                4.8759876,
+                52.3711993
+              ],
+              [
+                4.876136,
+                52.3712388
+              ],
+              [
+                4.8761027,
+                52.3712858
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8760709,
+                52.3713329
+              ],
+              [
+                4.8760696,
+                52.3713325
+              ],
+              [
+                4.8759213,
+                52.3712928
+              ],
+              [
+                4.8759544,
+                52.3712461
+              ],
+              [
+                4.8761027,
+                52.3712858
+              ],
+              [
+                4.876104,
+                52.3712862
+              ],
+              [
+                4.8760709,
+                52.3713329
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -11.649598121643066,
+          0,
+          -24.001598358154297
+        ],
+        "max": [
+          9.004432678222656,
+          16.780000686645508,
+          3.188783645629883
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87608771,
+          52.37111924
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 27.19038200378418,
+        "heightMetres": 16.780000686645508,
+        "depthMetres": 20.654030799865723,
+        "depthCoverage": 1.0484279593840469
+      },
+      "triangles": 5167,
+      "bytes": 82464,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "79e1876444f0b1fa",
+        "buildVersion": 2,
+        "bytes": 48012,
+        "triangles": 1819
+      },
+      "lod2": {
+        "sourceHash": "79e1876444f0b1fa",
+        "buildVersion": 6,
+        "bytes": 11076,
+        "triangles": 289,
+        "cap": 320
+      }
+    },
+    "mar-236-242": {
+      "id": "mar-236-242",
+      "name": "Marnixstraat 236-242",
+      "modelUrl": "./models/mar-236-242.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012170731",
+        "NL.IMBAG.Pand.0363100012170729"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87650492,
+          52.37054932
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 24.3,
+        "widthMetres": 19.8
+      },
+      "surveyed": {
+        "anchor": [
+          4.87650492,
+          52.37054932
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 15,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1905,
+      "materialOverrides": {
+        "brick": "#7b6d64",
+        "greyBrick": "#916454",
+        "sandstone": "#866154",
+        "red": "#86433a",
+        "slate": "#66655f",
+        "ochre": "#e4e2d8",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#6d7478",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#ab8b70",
+        "glass": "#3b4448",
+        "blue": "#454c4c"
+      },
+      "attribution": {
+        "title": "Marnixstraat 236-242 (1905)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8766213,
+                52.3705553
+              ],
+              [
+                4.8765916,
+                52.3705967
+              ],
+              [
+                4.8763887,
+                52.3705433
+              ],
+              [
+                4.8764182,
+                52.3705019
+              ],
+              [
+                4.8766213,
+                52.3705553
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8765326,
+                52.370679
+              ],
+              [
+                4.8765049,
+                52.3707178
+              ],
+              [
+                4.8765027,
+                52.3707207
+              ],
+              [
+                4.8764339,
+                52.3707025
+              ],
+              [
+                4.8764196,
+                52.3706987
+              ],
+              [
+                4.876348,
+                52.3706798
+              ],
+              [
+                4.8763417,
+                52.3706616
+              ],
+              [
+                4.8763358,
+                52.3706443
+              ],
+              [
+                4.8763296,
+                52.3706262
+              ],
+              [
+                4.8763299,
+                52.3706257
+              ],
+              [
+                4.8765326,
+                52.370679
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -10.574283599853516,
+          0,
+          -19.333242416381836
+        ],
+        "max": [
+          8.455047607421875,
+          15.420000076293945,
+          3.9310858249664307
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87650492,
+          52.37054932
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 23.264328241348267,
+        "heightMetres": 15.420000076293945,
+        "depthMetres": 19.02933120727539,
+        "depthCoverage": 0.9610773337007773
+      },
+      "triangles": 3188,
+      "bytes": 57184,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "c592b6aaeb42cf90",
+        "buildVersion": 2,
+        "bytes": 37324,
+        "triangles": 1255
+      },
+      "lod2": {
+        "sourceHash": "c592b6aaeb42cf90",
+        "buildVersion": 6,
+        "bytes": 10228,
+        "triangles": 318,
+        "cap": 320
+      }
+    },
+    "mar-283-303": {
+      "id": "mar-283-303",
+      "name": "Marnixstraat 283-303",
+      "modelUrl": "./models/mar-283-303.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012168445",
+        "NL.IMBAG.Pand.0363100012169797",
+        "NL.IMBAG.Pand.0363100012169801",
+        "NL.IMBAG.Pand.0363100012169800",
+        "NL.IMBAG.Pand.0363100012169799"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87678851,
+          52.37444258
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 53.9,
+        "widthMetres": 30.4
+      },
+      "surveyed": {
+        "anchor": [
+          4.87678851,
+          52.37444258
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 15,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1885,
+      "materialOverrides": {
+        "brick": "#7b6d64",
+        "greyBrick": "#916454",
+        "sandstone": "#866154",
+        "red": "#86433a",
+        "slate": "#66655f",
+        "ochre": "#e4e2d8",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#6d7478",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#ab8b70",
+        "glass": "#3b4448",
+        "blue": "#454c4c"
+      },
+      "attribution": {
+        "title": "Marnixstraat 283-303 (1885)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8769297,
+                52.3745169
+              ],
+              [
+                4.8767605,
+                52.3745571
+              ],
+              [
+                4.8766666,
+                52.374406
+              ],
+              [
+                4.8766713,
+                52.3744049
+              ],
+              [
+                4.8766761,
+                52.3744038
+              ],
+              [
+                4.8768363,
+                52.3743665
+              ],
+              [
+                4.8768761,
+                52.3744305
+              ],
+              [
+                4.8768913,
+                52.374455
+              ],
+              [
+                4.8769297,
+                52.3745169
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8766226,
+                52.3742454
+              ],
+              [
+                4.8766053,
+                52.374248
+              ],
+              [
+                4.8766003,
+                52.3742488
+              ],
+              [
+                4.8765738,
+                52.3742528
+              ],
+              [
+                4.8765718,
+                52.3742531
+              ],
+              [
+                4.8765477,
+                52.3742151
+              ],
+              [
+                4.8767362,
+                52.3741858
+              ],
+              [
+                4.8767575,
+                52.3742249
+              ],
+              [
+                4.8766226,
+                52.3742454
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8767362,
+                52.3741858
+              ],
+              [
+                4.8765477,
+                52.3742151
+              ],
+              [
+                4.8765242,
+                52.3741779
+              ],
+              [
+                4.8767157,
+                52.3741483
+              ],
+              [
+                4.8767362,
+                52.3741858
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8767157,
+                52.3741483
+              ],
+              [
+                4.8765242,
+                52.3741779
+              ],
+              [
+                4.8765006,
+                52.3741406
+              ],
+              [
+                4.8766953,
+                52.3741109
+              ],
+              [
+                4.8767157,
+                52.3741483
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8766953,
+                52.3741109
+              ],
+              [
+                4.8765006,
+                52.3741406
+              ],
+              [
+                4.8764982,
+                52.3741369
+              ],
+              [
+                4.8764874,
+                52.3741018
+              ],
+              [
+                4.8766168,
+                52.3740814
+              ],
+              [
+                4.8766743,
+                52.3740724
+              ],
+              [
+                4.8766953,
+                52.3741109
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -21.562898635864258,
+          0,
+          -12.988930702209473
+        ],
+        "max": [
+          8.955910682678223,
+          17.3799991607666,
+          40.118709564208984
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87678851,
+          52.37444258
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 53.10764026641846,
+        "heightMetres": 17.3799991607666,
+        "depthMetres": 30.51880931854248,
+        "depthCoverage": 1.0039082012678449
+      },
+      "triangles": 8447,
+      "bytes": 116164,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "d781eb31621f1070",
+        "buildVersion": 2,
+        "bytes": 66364,
+        "triangles": 2939
+      },
+      "lod2": {
+        "sourceHash": "d781eb31621f1070",
+        "buildVersion": 6,
+        "bytes": 11864,
+        "triangles": 289,
+        "cap": 320
+      }
+    },
+    "mar-182-188": {
+      "id": "mar-182-188",
+      "name": "Marnixstraat 182-188",
+      "modelUrl": "./models/mar-182-188.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012170807",
+        "NL.IMBAG.Pand.0363100012168908",
+        "NL.IMBAG.Pand.0363100012170810",
+        "NL.IMBAG.Pand.0363100012170804"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87569703,
+          52.37168485
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 30.3,
+        "widthMetres": 29.1
+      },
+      "surveyed": {
+        "anchor": [
+          4.87569703,
+          52.37168485
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 19.5,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1871,
+      "materialOverrides": {
+        "brick": "#7b6d64",
+        "greyBrick": "#916454",
+        "sandstone": "#866154",
+        "red": "#86433a",
+        "slate": "#66655f",
+        "ochre": "#e4e2d8",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#6d7478",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#ab8b70",
+        "glass": "#3b4448",
+        "blue": "#454c4c"
+      },
+      "attribution": {
+        "title": "Marnixstraat 182-188 (1871)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8758193,
+                52.3716868
+              ],
+              [
+                4.8757853,
+                52.3717347
+              ],
+              [
+                4.875575,
+                52.3716826
+              ],
+              [
+                4.8756085,
+                52.3716354
+              ],
+              [
+                4.8758193,
+                52.3716868
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8757853,
+                52.3717347
+              ],
+              [
+                4.8757803,
+                52.3717418
+              ],
+              [
+                4.875767,
+                52.3717605
+              ],
+              [
+                4.875748,
+                52.3717874
+              ],
+              [
+                4.8755409,
+                52.3717325
+              ],
+              [
+                4.8754854,
+                52.3717183
+              ],
+              [
+                4.8754527,
+                52.3717673
+              ],
+              [
+                4.8753909,
+                52.3717524
+              ],
+              [
+                4.8754223,
+                52.3717049
+              ],
+              [
+                4.8754526,
+                52.3717124
+              ],
+              [
+                4.8754598,
+                52.3717016
+              ],
+              [
+                4.8754244,
+                52.3716928
+              ],
+              [
+                4.8754448,
+                52.371662
+              ],
+              [
+                4.8754802,
+                52.3716708
+              ],
+              [
+                4.8754862,
+                52.3716616
+              ],
+              [
+                4.8754508,
+                52.3716528
+              ],
+              [
+                4.8754767,
+                52.3716137
+              ],
+              [
+                4.8755657,
+                52.3716357
+              ],
+              [
+                4.8755436,
+                52.371669
+              ],
+              [
+                4.875551,
+                52.3716767
+              ],
+              [
+                4.875575,
+                52.3716826
+              ],
+              [
+                4.8757853,
+                52.3717347
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.875748,
+                52.3717874
+              ],
+              [
+                4.875714,
+                52.3718352
+              ],
+              [
+                4.8755285,
+                52.3717861
+              ],
+              [
+                4.8755069,
+                52.3717804
+              ],
+              [
+                4.8755409,
+                52.3717325
+              ],
+              [
+                4.875748,
+                52.3717874
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8756773,
+                52.371887
+              ],
+              [
+                4.875564,
+                52.3718611
+              ],
+              [
+                4.8755099,
+                52.3718487
+              ],
+              [
+                4.875532,
+                52.3718175
+              ],
+              [
+                4.8755103,
+                52.3718118
+              ],
+              [
+                4.8755285,
+                52.3717861
+              ],
+              [
+                4.875714,
+                52.3718352
+              ],
+              [
+                4.8756773,
+                52.371887
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -11.758684158325195,
+          0,
+          -22.76169776916504
+        ],
+        "max": [
+          8.855457305908203,
+          18.579999923706055,
+          4.3557257652282715
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87569703,
+          52.37168485
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 27.11742353439331,
+        "heightMetres": 18.579999923706055,
+        "depthMetres": 20.6141414642334,
+        "depthCoverage": 0.7083897410389484
+      },
+      "triangles": 7699,
+      "bytes": 116520,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "b6361b5d844b51c0",
+        "buildVersion": 2,
+        "bytes": 69400,
+        "triangles": 3011
+      },
+      "lod2": {
+        "sourceHash": "b6361b5d844b51c0",
+        "buildVersion": 6,
+        "bytes": 12924,
+        "triangles": 305,
+        "cap": 320
+      }
+    },
+    "mar-307-317": {
+      "id": "mar-307-317",
+      "name": "Marnixstraat 307-317",
+      "modelUrl": "./models/mar-307-317.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012169783",
+        "NL.IMBAG.Pand.0363100012253927"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87648126,
+          52.37355359
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 55.5,
+        "widthMetres": 31.4
+      },
+      "surveyed": {
+        "anchor": [
+          4.87648126,
+          52.37355359
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 19.5,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1886,
+      "materialOverrides": {
+        "brick": "#7b6d64",
+        "greyBrick": "#916454",
+        "sandstone": "#866154",
+        "red": "#86433a",
+        "slate": "#66655f",
+        "ochre": "#e4e2d8",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#6d7478",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#ab8b70",
+        "glass": "#3b4448",
+        "blue": "#454c4c"
+      },
+      "attribution": {
+        "title": "Marnixstraat 307-317 (1886)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8764341,
+                52.3735093
+              ],
+              [
+                4.876429,
+                52.3734915
+              ],
+              [
+                4.8764561,
+                52.3734884
+              ],
+              [
+                4.8764613,
+                52.3735063
+              ],
+              [
+                4.8765353,
+                52.3734982
+              ],
+              [
+                4.8765839,
+                52.3734928
+              ],
+              [
+                4.8766348,
+                52.3734872
+              ],
+              [
+                4.8766357,
+                52.3734871
+              ],
+              [
+                4.8766726,
+                52.373613
+              ],
+              [
+                4.8764999,
+                52.3736319
+              ],
+              [
+                4.876471,
+                52.3736351
+              ],
+              [
+                4.8763735,
+                52.3736458
+              ],
+              [
+                4.8763605,
+                52.3736472
+              ],
+              [
+                4.8763541,
+                52.3736479
+              ],
+              [
+                4.876317,
+                52.3735221
+              ],
+              [
+                4.8764341,
+                52.3735093
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.876504,
+                52.3733398
+              ],
+              [
+                4.8764672,
+                52.373344
+              ],
+              [
+                4.8764758,
+                52.3733725
+              ],
+              [
+                4.8764739,
+                52.3733727
+              ],
+              [
+                4.8764538,
+                52.373375
+              ],
+              [
+                4.8764393,
+                52.3733766
+              ],
+              [
+                4.8764504,
+                52.3734134
+              ],
+              [
+                4.8764649,
+                52.3734118
+              ],
+              [
+                4.8764849,
+                52.3734096
+              ],
+              [
+                4.8765992,
+                52.3733967
+              ],
+              [
+                4.8766084,
+                52.3733957
+              ],
+              [
+                4.8766303,
+                52.3734689
+              ],
+              [
+                4.8766295,
+                52.373469
+              ],
+              [
+                4.8765788,
+                52.3734747
+              ],
+              [
+                4.8765301,
+                52.3734801
+              ],
+              [
+                4.8764561,
+                52.3734884
+              ],
+              [
+                4.876312,
+                52.3735046
+              ],
+              [
+                4.8762902,
+                52.3734318
+              ],
+              [
+                4.8762983,
+                52.3734309
+              ],
+              [
+                4.8762783,
+                52.3733642
+              ],
+              [
+                4.8762734,
+                52.3733647
+              ],
+              [
+                4.8762616,
+                52.3733252
+              ],
+              [
+                4.8762664,
+                52.3733247
+              ],
+              [
+                4.8762464,
+                52.3732578
+              ],
+              [
+                4.8762383,
+                52.3732587
+              ],
+              [
+                4.8762165,
+                52.3731859
+              ],
+              [
+                4.8765324,
+                52.3731505
+              ],
+              [
+                4.8765349,
+                52.3731502
+              ],
+              [
+                4.8765566,
+                52.3732228
+              ],
+              [
+                4.876551,
+                52.3732234
+              ],
+              [
+                4.8763984,
+                52.3732405
+              ],
+              [
+                4.8764018,
+                52.3732517
+              ],
+              [
+                4.8764062,
+                52.3732662
+              ],
+              [
+                4.8764217,
+                52.3732645
+              ],
+              [
+                4.8764251,
+                52.373276
+              ],
+              [
+                4.8764461,
+                52.3732736
+              ],
+              [
+                4.8764544,
+                52.3733012
+              ],
+              [
+                4.8764672,
+                52.3732998
+              ],
+              [
+                4.8764848,
+                52.3732978
+              ],
+              [
+                4.8764912,
+                52.3732971
+              ],
+              [
+                4.876504,
+                52.3733398
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -18.86963653564453,
+          0,
+          -11.109820365905762
+        ],
+        "max": [
+          13.220236778259277,
+          21.479999542236328,
+          42.933074951171875
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87648126,
+          52.37355359
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 54.04289531707764,
+        "heightMetres": 21.479999542236328,
+        "depthMetres": 32.08987331390381,
+        "depthCoverage": 1.021970487703943
+      },
+      "triangles": 14503,
+      "bytes": 197912,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "440753566ba380ac",
+        "buildVersion": 2,
+        "bytes": 79368,
+        "triangles": 3878
+      },
+      "lod2": {
+        "sourceHash": "440753566ba380ac",
+        "buildVersion": 6,
+        "bytes": 11140,
+        "triangles": 258,
+        "cap": 320
+      }
+    },
+    "mar-346-356": {
+      "id": "mar-346-356",
+      "name": "Marnixstraat 346-356",
+      "modelUrl": "./models/mar-346-356.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012174443",
+        "NL.IMBAG.Pand.0363100012174446",
+        "NL.IMBAG.Pand.0363100012174447",
+        "NL.IMBAG.Pand.0363100012174448"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87952075,
+          52.36618944
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 31.7,
+        "widthMetres": 22.1
+      },
+      "surveyed": {
+        "anchor": [
+          4.87952075,
+          52.36618944
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 19.5,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1903,
+      "materialOverrides": {
+        "brick": "#7b6d64",
+        "greyBrick": "#916454",
+        "sandstone": "#866154",
+        "red": "#86433a",
+        "slate": "#66655f",
+        "ochre": "#e4e2d8",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#6d7478",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#ab8b70",
+        "glass": "#3b4448",
+        "blue": "#454c4c"
+      },
+      "attribution": {
+        "title": "Marnixstraat 346-356 (1903)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8796295,
+                52.3662449
+              ],
+              [
+                4.879435,
+                52.3661928
+              ],
+              [
+                4.8794245,
+                52.36619
+              ],
+              [
+                4.8794593,
+                52.3661349
+              ],
+              [
+                4.8796554,
+                52.3661846
+              ],
+              [
+                4.8796295,
+                52.3662449
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8796013,
+                52.3663046
+              ],
+              [
+                4.8794026,
+                52.3662487
+              ],
+              [
+                4.879435,
+                52.3661928
+              ],
+              [
+                4.8796295,
+                52.3662449
+              ],
+              [
+                4.8796013,
+                52.3663046
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8795697,
+                52.3663637
+              ],
+              [
+                4.8794209,
+                52.3663199
+              ],
+              [
+                4.87937,
+                52.3663049
+              ],
+              [
+                4.8794026,
+                52.3662487
+              ],
+              [
+                4.8796013,
+                52.3663046
+              ],
+              [
+                4.8795697,
+                52.3663637
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8795315,
+                52.3664195
+              ],
+              [
+                4.8793293,
+                52.366358
+              ],
+              [
+                4.8793524,
+                52.3663285
+              ],
+              [
+                4.8794027,
+                52.3663433
+              ],
+              [
+                4.8794209,
+                52.3663199
+              ],
+              [
+                4.8795697,
+                52.3663637
+              ],
+              [
+                4.8795362,
+                52.3664206
+              ],
+              [
+                4.8795315,
+                52.3664195
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -9.680830001831055,
+          0,
+          -25.69314956665039
+        ],
+        "max": [
+          9.305627822875977,
+          20.780000686645508,
+          3.4515297412872314
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87952075,
+          52.36618944
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 29.144679307937622,
+        "heightMetres": 20.780000686645508,
+        "depthMetres": 18.98645782470703,
+        "depthCoverage": 0.8591157386745263
+      },
+      "triangles": 10356,
+      "bytes": 151576,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "9683c3f6572f094b",
+        "buildVersion": 2,
+        "bytes": 79144,
+        "triangles": 3759
+      },
+      "lod2": {
+        "sourceHash": "9683c3f6572f094b",
+        "buildVersion": 6,
+        "bytes": 12076,
+        "triangles": 295,
+        "cap": 320
+      }
+    },
+    "mar-383": {
+      "id": "mar-383",
+      "name": "Marnixstraat 383",
+      "modelUrl": "./models/mar-383.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012167463"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88026003,
+          52.36577666
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 12.4,
+        "widthMetres": 14.9
+      },
+      "surveyed": {
+        "anchor": [
+          4.88026003,
+          52.36577666
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 19.5,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1910,
+      "materialOverrides": {
+        "brick": "#7b6d64",
+        "greyBrick": "#916454",
+        "sandstone": "#866154",
+        "red": "#86433a",
+        "slate": "#66655f",
+        "ochre": "#e4e2d8",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#6d7478",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#ab8b70",
+        "glass": "#3b4448",
+        "blue": "#454c4c"
+      },
+      "attribution": {
+        "title": "Marnixstraat 383 (1910)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8803129,
+              52.3658036
+            ],
+            [
+              4.8803139,
+              52.3658039
+            ],
+            [
+              4.880313,
+              52.3658052
+            ],
+            [
+              4.8803114,
+              52.3658075
+            ],
+            [
+              4.8801011,
+              52.3657557
+            ],
+            [
+              4.880122,
+              52.3656954
+            ],
+            [
+              4.8803202,
+              52.3657452
+            ],
+            [
+              4.8802856,
+              52.3657968
+            ],
+            [
+              4.8803129,
+              52.3658036
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -11.388814926147461,
+          0,
+          -0.05333242937922478
+        ],
+        "max": [
+          1.804923176765442,
+          17.399999618530273,
+          9.139615058898926
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88026003,
+          52.36577666
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 13.193738102912903,
+        "heightMetres": 17.399999618530273,
+        "depthMetres": 9.19294748827815,
+        "depthCoverage": 0.6169763414951779
+      },
+      "triangles": 2109,
+      "bytes": 42240,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "165d70bd843ea55f",
+        "buildVersion": 6,
+        "bytes": 10148,
+        "triangles": 320,
+        "cap": 320
+      }
+    },
+    "mar-384-386": {
+      "id": "mar-384-386",
+      "name": "Marnixstraat 384-386",
+      "modelUrl": "./models/mar-384-386.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012167458",
+        "NL.IMBAG.Pand.0363100012169874"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88016919,
+          52.36486775
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 23.1,
+        "widthMetres": 14.8
+      },
+      "surveyed": {
+        "anchor": [
+          4.88016919,
+          52.36486775
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 19.5,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1888,
+      "materialOverrides": {
+        "brick": "#7b6d64",
+        "greyBrick": "#916454",
+        "sandstone": "#866154",
+        "red": "#86433a",
+        "slate": "#66655f",
+        "ochre": "#e4e2d8",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#6d7478",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#ab8b70",
+        "glass": "#3b4448",
+        "blue": "#454c4c"
+      },
+      "attribution": {
+        "title": "Marnixstraat 384-386 (1888)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8802695,
+                52.3649214
+              ],
+              [
+                4.8801909,
+                52.3648977
+              ],
+              [
+                4.8801461,
+                52.3648842
+              ],
+              [
+                4.8801065,
+                52.3648723
+              ],
+              [
+                4.8800975,
+                52.3648589
+              ],
+              [
+                4.8801145,
+                52.3648397
+              ],
+              [
+                4.8801309,
+                52.3648446
+              ],
+              [
+                4.8801519,
+                52.3648209
+              ],
+              [
+                4.8803149,
+                52.36487
+              ],
+              [
+                4.8802695,
+                52.3649214
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8801586,
+                52.3650283
+              ],
+              [
+                4.8801577,
+                52.3650264
+              ],
+              [
+                4.880108,
+                52.3650105
+              ],
+              [
+                4.8800955,
+                52.3650058
+              ],
+              [
+                4.8801909,
+                52.3648977
+              ],
+              [
+                4.8802695,
+                52.3649214
+              ],
+              [
+                4.8802521,
+                52.3649412
+              ],
+              [
+                4.8801879,
+                52.365021
+              ],
+              [
+                4.8801888,
+                52.3650229
+              ],
+              [
+                4.8801586,
+                52.3650283
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -4.171360015869141,
+          0,
+          -17.327974319458008
+        ],
+        "max": [
+          10.438861846923828,
+          16.75,
+          5.229929447174072
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88016919,
+          52.36486775
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 22.55790376663208,
+        "heightMetres": 16.75,
+        "depthMetres": 14.610221862792969,
+        "depthCoverage": 0.9871771528914167
+      },
+      "triangles": 5288,
+      "bytes": 88856,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "4b31ba50e7dff511",
+        "buildVersion": 2,
+        "bytes": 45708,
+        "triangles": 1796
+      },
+      "lod2": {
+        "sourceHash": "4b31ba50e7dff511",
+        "buildVersion": 6,
+        "bytes": 7992,
+        "triangles": 231,
+        "cap": 320
+      }
+    },
+    "mar-401-403": {
+      "id": "mar-401-403",
+      "name": "Marnixstraat 401-403",
+      "modelUrl": "./models/mar-401-403.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012169542"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88071496,
+          52.36488939
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 17,
+        "widthMetres": 16.5
+      },
+      "surveyed": {
+        "anchor": [
+          4.88071496,
+          52.36488939
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 19.5,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1930,
+      "materialOverrides": {
+        "brick": "#7b6d64",
+        "greyBrick": "#916454",
+        "sandstone": "#866154",
+        "red": "#86433a",
+        "slate": "#66655f",
+        "ochre": "#e4e2d8",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#6d7478",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#ab8b70",
+        "glass": "#3b4448",
+        "blue": "#454c4c"
+      },
+      "attribution": {
+        "title": "Marnixstraat 401-403 (1930)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8808618,
+              52.3649025
+            ],
+            [
+              4.8808215,
+              52.3649335
+            ],
+            [
+              4.8807788,
+              52.3649664
+            ],
+            [
+              4.880619,
+              52.364897
+            ],
+            [
+              4.880621,
+              52.3648947
+            ],
+            [
+              4.880658,
+              52.3648535
+            ],
+            [
+              4.8806597,
+              52.3648541
+            ],
+            [
+              4.8806998,
+              52.3648133
+            ],
+            [
+              4.8808618,
+              52.3649025
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -7.032443523406982,
+          0,
+          -6.601115703582764
+        ],
+        "max": [
+          8.805466651916504,
+          18.06999969482422,
+          8.783244132995605
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88071496,
+          52.36488939
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 15.837910175323486,
+        "heightMetres": 18.06999969482422,
+        "depthMetres": 15.38435983657837,
+        "depthCoverage": 0.9323854446411133
+      },
+      "triangles": 3168,
+      "bytes": 56880,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "ebc2c7fca32e6eb4",
+        "buildVersion": 2,
+        "bytes": 39936,
+        "triangles": 1406
+      },
+      "lod2": {
+        "sourceHash": "ebc2c7fca32e6eb4",
+        "buildVersion": 6,
+        "bytes": 8840,
+        "triangles": 314,
+        "cap": 320
+      }
+    },
+    "mar-372-382": {
+      "id": "mar-372-382",
+      "name": "Marnixstraat 372-382",
+      "modelUrl": "./models/mar-372-382.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012174367",
+        "NL.IMBAG.Pand.0363100012167460"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87977451,
+          52.36544961
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 41.9,
+        "widthMetres": 22.5
+      },
+      "surveyed": {
+        "anchor": [
+          4.87977451,
+          52.36544961
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 19,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1885,
+      "materialOverrides": {
+        "brick": "#7b6d64",
+        "greyBrick": "#916454",
+        "sandstone": "#866154",
+        "red": "#74404a",
+        "slate": "#66655f",
+        "ochre": "#e4e2d8",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a4a33",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#6d7478",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#ab8b70",
+        "glass": "#3b4448",
+        "blue": "#454c4c"
+      },
+      "attribution": {
+        "title": "Marnixstraat 372-382 (1885)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8798906,
+                52.3655125
+              ],
+              [
+                4.879712,
+                52.365484
+              ],
+              [
+                4.8796625,
+                52.3654762
+              ],
+              [
+                4.879688,
+                52.3654156
+              ],
+              [
+                4.8797418,
+                52.3654243
+              ],
+              [
+                4.8797433,
+                52.3654212
+              ],
+              [
+                4.8797835,
+                52.3654277
+              ],
+              [
+                4.8798282,
+                52.365435
+              ],
+              [
+                4.8799209,
+                52.3654499
+              ],
+              [
+                4.8798906,
+                52.3655125
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8797887,
+                52.3657929
+              ],
+              [
+                4.8795866,
+                52.3657621
+              ],
+              [
+                4.8795946,
+                52.3657403
+              ],
+              [
+                4.8796235,
+                52.3657442
+              ],
+              [
+                4.8796359,
+                52.3657103
+              ],
+              [
+                4.8796489,
+                52.3656748
+              ],
+              [
+                4.8796346,
+                52.3656728
+              ],
+              [
+                4.8796422,
+                52.365652
+              ],
+              [
+                4.8796628,
+                52.3656551
+              ],
+              [
+                4.8798273,
+                52.3656799
+              ],
+              [
+                4.8798083,
+                52.3657362
+              ],
+              [
+                4.8797887,
+                52.3657929
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -10.030452728271484,
+          0,
+          -38.33834457397461
+        ],
+        "max": [
+          10.05747127532959,
+          18.829999923706055,
+          3.2268993854522705
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87977451,
+          52.36544961
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 41.56524395942688,
+        "heightMetres": 18.829999923706055,
+        "depthMetres": 20.087924003601074,
+        "depthCoverage": 0.89279662238227
+      },
+      "triangles": 5520,
+      "bytes": 83440,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "b972f4c2bedb64c5",
+        "buildVersion": 2,
+        "bytes": 47044,
+        "triangles": 1877
+      },
+      "lod2": {
+        "sourceHash": "b972f4c2bedb64c5",
+        "buildVersion": 6,
+        "bytes": 11176,
+        "triangles": 320,
         "cap": 320
       }
     }

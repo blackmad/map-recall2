@@ -10,7 +10,7 @@ import type {P2} from './hand-block-kit';
 import {archRing, glazingBars, type Look, type Pen, type Pt, type Slope} from './amsterdam-1900/pieces';
 import type {Floor} from './clercq-84-builder';
 import {BRICK, doors, front as anyFront, PAINT, shop, TERRA, TRIM, win, WOOD, type Bay, type Front, type Head, type Top} from './amsterdam-1910-row';
-import {all, cornice, course, lids, moulds, surrounds, type Piece} from './amsterdam-1870-row';
+import {all, cornice, course, lids, moulds, shells, stripes, surrounds, type Piece} from './amsterdam-1870-row';
 
 const PLAIN: Look = {...BRICK, arch: 'sandstone', roof: TERRA}, GREYTILE: Look = {...PLAIN, roof: 'slate'};
 
@@ -33,7 +33,7 @@ interface Worker {ped?: number; k?: Look; bars?: boolean; pipe?: number}
 function worker(b: BuildingTools, a: P2, z: P2, v: Worker) {
   const ts = v.ped ? [0.8, 2.15, 3.5, 7.85, 9.2, 10.6] : [1.2, 2.85, 8.15, 9.85], m = 5.6, w = v.ped ? 0.95 : 1.05, side = v.ped === 3 ? [0.8, 7.85] : [];
   const stair: Piece = p => { if (v.bars) for (const s of LOW) glazingBars(p, v.k ?? PLAIN, {t: m, w: 1.02, sill: s.sill, head: s.head}); };
-  anyFront(b, a, z, {k: v.k ?? PLAIN, band: null, heads: ['flat', 'flat'], gutter: 'coping', S: LOW, slope: {eaves: E0, roof: 12.7, lean: 3.6}, foot: 3.9, pipe: v.pipe, bays: [...ts, m].map(t => ({t, w: t === m ? 1.02 : w})),
+  anyFront(b, a, z, {k: v.k ?? PLAIN, deep: 7.2, band: null, heads: ['flat', 'flat'], gutter: 'coping', S: LOW, slope: {eaves: E0, roof: 12.7, lean: 3.6}, foot: 3.9, pipe: v.pipe, bays: [...ts, m].map(t => ({t, w: t === m ? 1.02 : w})),
     tops: v.ped ? [{m: 5.8, half: [], line: [[0, E0 + 0.05], [5.8, 12.95], [11.6, E0 + 0.05]], w: 0.95, y: [9.7, 11.35], at: m, hoist: false, coping: TRIM}] : [],
     more: all(v.ped ? rakes : flatBoard, ironwork, chimney, stair),
     g: {street: 'Marnixstraat', windows: ts.filter(t => !side.includes(t)).map(t => win(t, w, 1.0, 3.0)), doors: v.ped ? [...side, m].flatMap(t => doors(t - 0.45, 1, 'dark', 0.9)) : doors(m - 0.76, 2, 'dark', 0.72)}});
@@ -41,14 +41,14 @@ function worker(b: BuildingTools, a: P2, z: P2, v: Worker) {
 const workers = (b: BuildingTools, P: P2[], list: Worker[]) => list.forEach((v, i) => worker(b, P[i], P[i + 1], v));
 
 export function buildMarnixstraat14Row(_w: number, _d: number, b: BuildingTools) {
-  workers(b, [[-4.82, 4.33], [-0.57, -6.46], [3.68, -17.25], [7.92, -28.01], [12.18, -38.82], [16.42, -49.59], [20.65, -60.33], [24.95, -71.27]],
+  workers(b, [[1.92, 6.99], [6.17, -3.8], [10.41, -14.58], [14.66, -25.36], [18.91, -36.16], [23.02, -46.96], [27.26, -57.73], [31.53, -68.58]],
     [{bars: true, pipe: 6.85}, {bars: true}, {ped: 1, bars: true}, {pipe: 4.0}, {k: GREYTILE}, {k: GREYTILE, pipe: 6.85}, {ped: 1, k: GREYTILE}]);
 }
 export function buildMarnixstraat28Row(_w: number, _d: number, b: BuildingTools) {
-  workers(b, [[-26.13, 58.43], [-21.8, 47.43], [-17.55, 36.66], [-13.3, 25.88], [-9.06, 15.11], [-4.82, 4.32], [-0.57, -6.45]], [{ped: 1}, {}, {pipe: 4.1}, {bars: true}, {ped: 1}, {}]);
+  workers(b, [[-19.42, 61.12], [-15.06, 50.09], [-10.82, 39.32], [-6.57, 28.54], [-2.32, 17.76], [1.92, 6.99], [6.16, -3.79]], [{ped: 1}, {}, {pipe: 4.1}, {bars: true}, {ped: 1}, {}]);
 }
 export function buildMarnixstraat46Row(_w: number, _d: number, b: BuildingTools) {
-  workers(b, [[-4.46, 3.72], [-0.09, -7.26], [4.32, -18.29], [8.63, -29.09], [12.9, -40.08], [17.07, -50.81], [21.52, -62.29]], [{k: GREYTILE, bars: true, pipe: 10.9}, {k: GREYTILE, bars: true, ped: 3}, {k: GREYTILE, bars: true, pipe: 4.2}, {bars: true, pipe: 4.2}, {bars: true}, {ped: 1}]);
+  workers(b, [[1.72, 6.1], [6.02, -4.81], [10.36, -15.79], [14.72, -26.7], [19.0, -37.67], [23.36, -48.69], [27.86, -59.81]], [{k: GREYTILE, bars: true, pipe: 10.9}, {k: GREYTILE, bars: true, ped: 3}, {k: GREYTILE, bars: true, pipe: 4.2}, {bars: true, pipe: 4.2}, {bars: true}, {ped: 1}]);
 }
 
 /* 1882-1888. */
@@ -61,11 +61,6 @@ const FIELD: Head[] = ['field', 'field', 'field'], GOTHIC = S3([5.25, 8.6, 12.1]
 const tall = (m: number): Top => ({m, half: [[3.55, 17.0], [2.75, 17.25], [2.2, 18.3], [1.85, 19.4], [1.85, 20.0], [1.55, 20.1], [0.35, 21.9], [0.3, 22.2]], w: 1.25, y: [15.75, 17.35], round: true, hoist: false});
 /** One great round arch of brick round the attic of nos. 319 and 325. */
 const great = (m: number): Piece => p => archRing(p, {t: m, w: 6.2, sill: 14, spring: 15.6, crown: 18.55}, 'sandstone', {th: 0.22});
-/** The white scallop shells over the windows of nos. 331 to 335. */
-const shells = (ts: number[], y: number, w = 1.15): Piece => p => { for (const t of ts) { const n = 10, arc = Array.from({length: n + 1}, (_, i): Pt => { const u = Math.PI * i / n; return [t - Math.cos(u) * w * 0.52, y + 0.06 + Math.sin(u) * w * 0.5]; });
-  p.face([...arc].reverse(), [], 0.05, TRIM); archRing(p, {t, w: w * 1.02, sill: y - 1, spring: y + 0.06, crown: y + 0.06 + w * 0.51}, TRIM, {th: 0.09}); } };
-/** White courses between the windows, stopping short of the glass. */
-const stripes = (ts: number[], ys: number[], w = 1.3): Piece => (p, W) => { for (const y of ys) { let a = 0.05; for (const t of [...ts, W + w]) { const z = Math.min(W - 0.05, t - w / 2); if (z - a > 0.1) p.box(a, z, y, y + 0.16, 0, 0.05, TRIM); a = t + w / 2; } } };
 const PAL = S3([5.5, 8.9, 12.15], [7.7, 11.0, 14.2]);
 /** Nos. 327 and 329, a mirrored pair under one shared pediment: `a` the two windows, `m` the bay by the shared wall. */
 const palace = (a: number[], m: number, left: boolean): Piece => all(cornice(16.0, 1.45, 0.42), surrounds([...a, m], PAL[0], 1.15), surrounds([...a, m], PAL[1], 1.15), surrounds([...a, m], PAL[2], 1.15), lids(a, 7.75, 1.15), lids([m], 7.75, 1.15, true), moulds([...a, m], 1.3, 11.05), course([4.55, 5.1], TRIM, 0.2, 0.14), course([8.55], TRIM, 0.14, 0.1), course([11.85], TRIM, 0.14, 0.1),

@@ -23,7 +23,7 @@ const LOW = at(0, [4.35, 6.55, 3.9], [7.5, 9.6, 7.0], [10.6, 12.65, 10.15]), HIG
 const lowRoof = (e: number): Slope => ({eaves: e, roof: e + 1.7, lean: 1.0}), W3: Head[] = ['blocks', 'blocks', 'blocks'];
 const wide = (a: number, d: number, z: number, s: number): Bay[] => [{t: a, w: 1.2}, {t: d, w: 1.2, door: 0}, {t: z, w: 1.2}, {t: s, pair: 0.4}];
 const panes = (...t: number[]) => t.map(x => win(x, 1.15, 1.2, 3.3));
-const O: Pick<Line, 'k' | 'band' | 'heads' | 'gutter'> = {k: LOOK, band: null, heads: W3, gutter: 'blocks'};
+const O: Pick<Line, 'k' | 'band' | 'heads' | 'gutter' | 'deep'> = {deep: 9.6, k: LOOK, band: null, heads: W3, gutter: 'blocks'};
 const attic = (line: Pt[], w: Pt[], y: [number, number], o: Partial<Top> = {}): Top => ({m: 0, half: [], line, at: w[0][0], w: w[0][1], also: w.slice(1), y, hoist: false, ...o});
 /** The low pyramid roof behind the square top at both ends of the row. */
 const cap = (l: number, r: number, y: number, top: number) => (p: Pen) => { const m = (l + r) / 2; p.box(l - 1.0, r + 1.0, y - 0.32, y, -0.3, 0.22, TRIM); p.tris([[l, y, -0.3], [r, y, -0.3], [m, top, -2.2]], 'slate'); };
@@ -54,6 +54,7 @@ export function buildZeeburgerdijk43Row(_w: number, _d: number, b: BuildingTools
 
 /* The even side: door bay and window bay, white blocks on the top floor only, tiled roofs on nos. 72 to 82. */
 const WHITE: Head[] = ['flat', 'flat', 'blocks'], even = (a: number, d: number, s: number, o: {foot: number; band?: number} = {foot: 3.6}): Line => ({
+  deep: 9,
   k: LOOK, band: null, heads: WHITE, gutter: 'blocks', foot: o.foot, bays: [{t: a}, {t: d, door: 0}, {t: s, w: 0.65, pair: 0.47}],
   g: {windows: [win(a, 1.15, 1.2, 3.0), win(d, 1.15, 1.2, 3.0)], doors: doors(s - 0.78, 2, 'green', 0.74)} satisfies Ground, more: p => p.box(s - 0.95, s + 0.95, o.foot - 0.36, o.foot - 0.12, 0, 0.04, STONE)});
 const up = (y: number, top: number, w: number, a: [number, number]) => (s: number, right: boolean, W: number): Top => right ? attic([[s - 0.85, y], [W, top]], [[W - 0.55, w]], a) : attic([[0, top], [s + 0.85, y]], [[0.55, w]], a);

@@ -83,8 +83,8 @@ export function finish(p: Pen, holes: Pt[][], o: Rest) {
   ground(p, W, {...o.g, open: o.open, wall: k.wall, doors: o.g.doors?.map(d => ({...d, flat: true}))});
   if (o.pipe !== undefined) downpipe(p, k, o.pipe, 0.3, e - 0.4);
 }
-export function body(b: BuildingTools, f: HouseFrame, k: Look, party: number[] = [], slope: Slope = ROOF) {
-  const l = length(f), d = 11.5, n: P2 = [-(f.b[1] - f.a[1]) / l * d, (f.b[0] - f.a[0]) / l * d];
+export function body(b: BuildingTools, f: HouseFrame, k: Look, party: number[] = [], slope: Slope = ROOF, d = 11.5) {
+  const l = length(f), n: P2 = [-(f.b[1] - f.a[1]) / l * d, (f.b[0] - f.a[0]) / l * d];
   blockBody(b, [f.a, f.b, [f.b[0] - n[0], f.b[1] - n[1]], [f.a[0] - n[0], f.a[1] - n[1]]], [0], {eaves: slope.eaves, roof: slope.roof, lean: slope.lean}, k.wall, 'copper', party);
 }
 export const light = (p: Pen, k: Look, t: number, w: number, sill = 14.1, head = 15.5, n = 1) => (attic: Pt[][]) => { for (let i = 0; i < n; i++) { const g = w / n; sashWindow(p, attic, k, {t: t - w / 2 + g * (i + 0.5), w: g - 0.02, sill, head, ...BARE}); } };

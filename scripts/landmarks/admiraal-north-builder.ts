@@ -154,7 +154,7 @@ export function buildAdmiraal134Row(_w: number, _d: number, b: BuildingTools) {
 }
 /** Nos. 168 to 178, white gutters on blocks. */
 export function buildAdmiraal168Row(_w: number, _d: number, b: BuildingTools) {
-  const S = at([4.15, 6.25, 4.03], [7.2, 9.35, 6.8], [10.3, 12.5, 9.95]), R: Slope = {eaves: 14.0, roof: 15.3, lean: 0.9}, F: Partial<Line> = {k: {...BRICK, arch: 'red'}, gutter: 'blocks', band: 'gold', arches: []}, tent = (m: number): Top => ({m, half: [[1.95, 14.15], [0.2, 16.6]], w: 0.95, y: [13.6, 14.85], n: 2});
+  const S = at([4.15, 6.25, 4.03], [7.2, 9.35, 6.8], [10.3, 12.5, 9.95]), R: Slope = {eaves: 14.0, roof: 15.3, lean: 0.9}, F: Partial<Line> = {deep: 9.1, k: {...BRICK, arch: 'red'}, gutter: 'blocks', band: 'gold', arches: []}, tent = (m: number): Top => ({m, half: [[1.95, 14.15], [0.2, 16.6]], w: 0.95, y: [13.6, 14.85], n: 2});
   row(b, [[-13.68, -44.28], [-12.17, -36.05], [-10.66, -27.81], [-9.16, -19.58], [-7.65, -11.35], [-6.15, -3.11], [-4.59, 5.07]], S, R, [
     four([1.65, 3.75, 5.75, 7.65], 2, {...F, at: 0.95, dormers: [2.75], lucarnes: [{t: 5.8, w: 1.4}], pipe: 0.4}),
     four([1.7, 3.55, 5.6, 7.55], 1, {...F, at: 6.8, gable: {...tent(3.55)}, dormers: [7.5], pipe: 0.5}),

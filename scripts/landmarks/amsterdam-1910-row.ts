@@ -26,7 +26,7 @@ export interface Oriel {t: number; w: number; on: number[]; depth?: number; /** 
 export interface Top {m: number; half: Pt[]; /** the whole outline from left to right in place of `half`, for a gable that two houses share */ line?: Pt[]; /** its window */ w?: number; y: [number, number]; n?: number; /** more windows beside it: place and width */ also?: Pt[]; round?: boolean; at?: number; coping?: Col; hoist?: boolean; /** white boards along the slopes */ barge?: boolean}
 export interface Front {S: Floor[]; slope: Slope; bays: Bay[]; heads?: Head[]; tops?: Top[]; g: Ground; k?: Look; band?: Col | null; bandYs?: number[]; dormers?: number[]; /** tall white dormers over the doors: a pointed roof, or a flat one */ lucarnes?: {t: number; w?: number; flat?: boolean; /** height of a flat one */ h?: number}[]; /** broad dormers of three lights */ broad?: number[];
   gutter?: 'arcade' | 'rail' | 'blocks' | 'coping'; oriels?: Oriel[]; /** half-timbered attic from this height up */ attic?: number; /** round arches over a pair of doors */ arches?: number[]; /** the top of the ground storey, 4 m by default */ foot?: number; /** the top of its doors, 3.05 m by default */ doorTop?: number; /** chimneys on the wall's edge: place and top */ chimneys?: Pt[];
-  /** an open stair behind a brick arch: its middle and width */ porch?: Pt; pipe?: number; ends?: [number, number]; bare?: boolean; party?: number[]; iron?: number; more?: (p: Pen, W: number) => void}
+  /** an open stair behind a brick arch: its middle and width */ porch?: Pt; pipe?: number; ends?: [number, number]; bare?: boolean; /** how far the house runs back, 11.5 m by default */ deep?: number; party?: number[]; iron?: number; more?: (p: Pen, W: number) => void}
 
 function head(p: Pen, k: Look, t: number, w: number, y: number, kind: Head) {
   const a = t - w / 2, z = t + w / 2;
@@ -125,7 +125,7 @@ export function front(b: BuildingTools, a: P2, z: P2, o: Front) {
   for (const v of o.lucarnes ?? []) if (v.flat) flatDormer(p, k, v.t, v.w ?? 1.3, 2, e + 0.12, e + 0.12 + (v.h ?? 1.98)); else dormer(p, {...k, trim: TRIM}, o.slope, {t: v.t, w: v.w ?? 1.25, y0: e + 0.1, y1: e + 1.6});
   for (const t of o.broad ?? []) flatDormer(p, k, t, 1.75, 3, e + 0.2, e + 1.05);
   for (const [t, y] of o.chimneys ?? []) { p.box(t - 0.55, t + 0.55, e - 2.4, y, -0.5, 0.09, k.wall); p.box(t - 0.6, t + 0.6, y - 0.02, y + 0.1, -0.55, 0.14, k.arch); }
-  if (!o.bare) body(b, p.f, k, o.party ?? [], o.slope);
+  if (!o.bare) body(b, p.f, k, o.party ?? [], o.slope, o.deep);
 }
 
 /* The pavement storey in a word: shops, windows of ground-floor homes, front doors in pairs. */
