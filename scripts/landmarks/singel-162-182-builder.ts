@@ -92,7 +92,7 @@ export function buildSingel162182(_w: number, _d: number, b: BuildingTools) {
   const jog = (F: Line) => ({a: F.A, n: F.N});
 
   // #182's gable stands on its cut-down front, 0.3 m past the party lines; the roof runs back from it
-  const seat182 = {across: true, acrossOnFront: true, steps: [gableSeat([L182.A[0] - L182.U[0] * 0.3, L182.A[1] - L182.U[1] * 0.3], [L182.A[0] + L182.U[0] * (L182.L + 0.3), L182.A[1] + L182.U[1] * (L182.L + 0.3)], 10.55)]};
+  const seat182 = {across: true, acrossOnFront: true, steps: [gableSeat([L182.A[0] - L182.U[0] * 0.3, L182.A[1] - L182.U[1] * 0.3], [L182.A[0] + L182.U[0] * (L182.L + 0.3), L182.A[1] + L182.U[1] * (L182.L + 0.3)], 9.75)]};
   const shells = houseShells(feet, raw0.surfacePand, rings, singel, {
     0: {depth: 14, eaves: 13.2, ridge: 17.6, across: true, acrossOnFront: true, rear: 11.0, jog: jog(L162)},
     1: {depth: 12, eaves: 12.72, ridge: 14.4, run: 2.0, rear: 10.0},
@@ -101,9 +101,9 @@ export function buildSingel162182(_w: number, _d: number, b: BuildingTools) {
     4: {depth: 14, eaves: 16.3, ridge: 19.9, run: 2.0, rear: 12.0},
     5: {depth: 13, eaves: 15.6, ridge: 16.6, run: 2.0, rear: 12.0},
     6: {depth: 12, eaves: 12.85, ridge: 14.5, run: 2.0, rear: 10.0, jog: jog(L176)},
-    7: {depth: 12, eaves: 12.6, ridge: 15.0, across: true, acrossOnFront: true, rear: 10.0},
+    7: {depth: 12.2, eaves: 12.6, ridge: 15.0, across: true, acrossOnFront: true, rear: 10.0},
     8: {depth: 12, eaves: 14.1, ridge: 17.0, run: 2.0, rear: 10.0},
-    9: {depth: 9, eaves: 10.6, ridge: 12.9, rear: 8.5, ...seat182},
+    9: {depth: 9, eaves: 9.8, ridge: 12.7, rear: 8.5, ...seat182},
   });
   const partyWall = isParty(shells.party);
   const src: Src = {...raw0, surfacePand: shells.pands, surfaces: shells.surfaces};
@@ -257,19 +257,18 @@ export function buildSingel162182(_w: number, _d: number, b: BuildingTools) {
   });
 
   // ---- 182: the shop and blue awning, the neck between white claws --------------------------------------------------------
-  // storeys read off the panorama of 11 January 2019: the pui runs up to 4.75
+  // storeys read off the panorama of 11 January 2019, set on the 3DBAG eaves (9.8)
   const b182 = [0.8, 2.52, 4.3];
-  const f182 = front('w01-125', L182, [[0.9, C.hard], [4.75, C.white], [99, C.s182]], [
+  const f182 = front('w01-125', L182, [[0.9, C.hard], [4.07, C.white], [99, C.s182]], [
     retailBay(2.2, 2.8, [0.85, 3.5]), // the shop under the blue awning: an open retail bay (live retail, 2D sweep 2026-12-18)
     {s: 4.5, w: 0.8, y: [0.1, 3.4], o: DOOR(2.7)},
-    {s: 4.5, w: 0.8, y: [3.6, 4.4], o: SASH(1, 1)},
-    ...cells(b182, 1.15, [[5.35, 7.35], [8.2, 9.75]], SASH(2, 2)),
+    ...cells(b182, 1.15, [[4.65, 6.65], [7.45, 9.0]], SASH(2, 2)),
   ], (t, F) => {
-    fabricAwning(t, F, 0.1, 3.8, 4.4, 1.2, 0.25, C.awning, C.dark);
-    scrollNeckGable(t, F.f, {x0: 0.02, x1: L182.L - 0.02, axis: 2.52, neckHalf: 1.3, shoulderY: 10.6, clawTopY: 13.1, corniceY: 13.5, corniceH: 0.26, corniceHalf: 1.5, apexY: 14.6, crown: 'segment', thick: 0.45},
-        {flush: true, brick: C.s182, stone: C.white, frame: C.frame, footY: 10.55, scroll: 0.42, wingTop: 0.3, crownHalf: 1.1, shell: true, lights: [{s: 2.52, w: 1.1, y: [10.75, 12.05], cols: 2, rows: 2, sill: C.white}]});
-    cornice(t, F, 4.75, 5.0, 0.16, 0.3, C.white, 0, F.len);
-    drawHoistBeam(t, F, 2.52, 12.75, {c: C.white, hookC: C.dark, hood: {}, hook: {}});
+    fabricAwning(t, F, 0.1, 3.8, 3.6, 1.0, 0.25, C.awning, C.dark);
+    scrollNeckGable(t, F.f, {x0: 0.02, x1: L182.L - 0.02, axis: 2.52, neckHalf: 1.3, shoulderY: 9.8, clawTopY: 12.3, corniceY: 12.7, corniceH: 0.26, corniceHalf: 1.5, apexY: 13.8, crown: 'segment', thick: 0.45},
+        {flush: true, brick: C.s182, stone: C.white, frame: C.frame, footY: 9.75, scroll: 0.42, wingTop: 0.3, crownHalf: 1.1, shell: true, lights: [{s: 2.52, w: 1.1, y: [9.95, 11.25], cols: 2, rows: 2, sill: C.white}]});
+    cornice(t, F, 3.85, 4.07, 0.16, 0.3, C.white, 0, F.len);
+    drawHoistBeam(t, F, 2.52, 11.95, {c: C.white, hookC: C.dark, hood: {}, hook: {}});
   });
   const w182s: Win[] = [
     {s: 5.3, w: 1.6, y: [0.3, 3.0], o: SHOP(2)},
