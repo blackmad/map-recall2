@@ -422,6 +422,17 @@
     "mission.reviewMany": "Review ride: {count} overdue names on the way",
     "mission.reviewFirstMinute": "A review waits in the first minute",
     "mission.warmUp": "Warm up with one overdue name",
+    // --- Teach first (gameplay pass 3, 2026-12-22): where to, and what the way holds ---
+    "mission.teach.first": "Every street shows you its sign",
+    "mission.teach.new": "Every street on the way is new to you",
+    "mission.teach.metOne": "You have met one street on the way",
+    "mission.teach.metMany": "You have met {count} streets on the way",
+    "hud.met.one": "{count} street met",
+    "hud.met.other": "{count} streets met",
+    "hud.namedAndMet": "{named} named  \xB7  {count} new",
+    "ride.teach.bridge": "This bridge is {name}",
+    "ride.teach.waterCrossed": "You are crossing {name}",
+    "ride.teach.waterUnder": "You are on {name}",
     "mission.arrive": "Arrive knowing more of {city}",
     // --- Map Quest quiz ------------------------------------------------------
     // Answer feedback (R2-2, #303): answerPath.ts composes these.
@@ -815,6 +826,7 @@
     "kind.suburb": "DISTRICT",
     // --- Arrival card in the overlay (design rethink 2026-12-17) ------------------
     "arrival.signsEarned": "SIGNS YOU EARNED",
+    "arrival.streetsMet": "STREETS YOU MET",
     "arrival.noSigns": "Name a street on the way and its sign goes up here.",
     "arrival.inkedRoute": "Your route, inked on the map",
     "arrival.stamp": "Passport stamp: {name}",
@@ -1286,6 +1298,17 @@
     "mission.reviewMany": "Herhaalrit: {count} namen te laat onderweg",
     "mission.reviewFirstMinute": "In de eerste minuut wacht een herhaling",
     "mission.warmUp": "Warm op met \xE9\xE9n naam die te laat is",
+    // --- Teach first (gameplay pass 3, 2026-12-22) ---
+    "mission.teach.first": "Elke straat laat je zijn bordje zien",
+    "mission.teach.new": "Elke straat onderweg is nieuw voor je",
+    "mission.teach.metOne": "E\xE9n straat onderweg ken je al",
+    "mission.teach.metMany": "{count} straten onderweg ken je al",
+    "hud.met.one": "{count} straat ontmoet",
+    "hud.met.other": "{count} straten ontmoet",
+    "hud.namedAndMet": "{named} benoemd  \xB7  {count} nieuw",
+    "ride.teach.bridge": "Deze brug heet {name}",
+    "ride.teach.waterCrossed": "Je steekt {name} over",
+    "ride.teach.waterUnder": "Je vaart op {name}",
     "mission.arrive": "Kom aan met meer kennis van {city}",
     // --- Map Quest-quiz ------------------------------------------------------
     // Antwoordfeedback (R2-2, #303).
@@ -1677,6 +1700,7 @@
     "kind.suburb": "STADSDEEL",
     // --- Aankomstkaart in de overlay (2026-12-17) -----------------------------------
     "arrival.signsEarned": "VERDIENDE BORDJES",
+    "arrival.streetsMet": "NIEUWE STRATEN",
     "arrival.noSigns": "Noem onderweg een straat en het bordje komt hier te hangen.",
     "arrival.inkedRoute": "Je route, ingekleurd op de kaart",
     "arrival.stamp": "Paspoortstempel: {name}",
@@ -6349,6 +6373,40 @@
   var A_LIST_GROUP = /* @__PURE__ */ new Map();
   for (const entry of A_LIST) for (const name of [entry.name, ...entry.aliases ?? []]) A_LIST_GROUP.set(normaliseAnswer(name), entry.name);
 
+  // src/canalRecall/featureFlags.ts
+  function queryFlag(search, name, fallback) {
+    const match = new RegExp(`[?&]${name}=([^&#]*)`).exec(search || "");
+    if (!match) return fallback;
+    const value = match[1].toLowerCase();
+    if (value === "1" || value === "true" || value === "on") return true;
+    if (value === "0" || value === "false" || value === "off") return false;
+    return fallback;
+  }
+
+  // src/canalRecall/game/teachFirst.ts
+  var TEACH_FIRST_DEFAULT = false;
+  var TEACH_FIRST_SESSION_KEY = "canalRecall.teachFirst";
+  function teachFirstEnabled(search, tab = null) {
+    let kept = null;
+    try {
+      kept = tab?.getItem(TEACH_FIRST_SESSION_KEY) ?? null;
+    } catch {
+    }
+    const on = queryFlag(search, "teach", kept === null ? TEACH_FIRST_DEFAULT : kept === "1");
+    if (/[?&]teach=/.test(search)) {
+      try {
+        tab?.setItem(TEACH_FIRST_SESSION_KEY, on ? "1" : "0");
+      } catch {
+      }
+    }
+    return on;
+  }
+  function teachFirstBriefKey(input) {
+    if (input.firstRide) return "mission.teach.first";
+    if (input.metOnRoute <= 0) return "mission.teach.new";
+    return input.metOnRoute === 1 ? "mission.teach.metOne" : "mission.teach.metMany";
+  }
+
   // src/canalRecall/game/routeSelection.ts
   function nearestRouteIndex(route, player) {
     if (route.length === 1) return { index: 0, distance: Math.hypot(route[0].x - player.x, route[0].y - player.y) };
@@ -6452,9 +6510,16 @@
     landmark: { label: "prompt.label.landmark", placeholder: "prompt.placeholder.landmark" }
   };
   var teachOnFlag;
-  function teachOff() {
-    teachOnFlag ??= new URLSearchParams(globalThis.location?.search ?? "").get("teach") === "1";
-    return !teachOnFlag;
+  function teachOn() {
+    if (teachOnFlag === void 0) {
+      let tab = null;
+      try {
+        tab = globalThis.sessionStorage ?? null;
+      } catch {
+      }
+      teachOnFlag = teachFirstEnabled(globalThis.location?.search ?? "", tab);
+    }
+    return teachOnFlag;
   }
   var GameRecallRuntime = class {
     // ---- Store and account row ----
@@ -6638,14 +6703,62 @@ Learned names, exploration collection, personal bests, route settings and the ho
      * A street the rider has never met anywhere in the city (no shown, passed,
      * asked or answered record) is taught, not asked: its sign shows on the plaque
      * and it is filed as exposure. It is asked from the second meeting on, once
-     * the exposure's first interval has passed. On with `?teach=1` for now.
+     * the exposure's first interval has passed. Behind `?teach=1` (teachFirst.ts).
      * Not in a delivery round, which asks nothing, nor without a review store.
      */
     _teachesFirstMeeting(name) {
-      if (!name || !this.recall?.hasMet || teachOff()) return false;
-      if (this._delivery) return false;
+      if (!name || !this._teachRide) return false;
       if (this.learnedNames.has(name) || this.revealedNames.has(name)) return false;
-      return !this.recall.hasMet(name, this.cityId || "amsterdam");
+      return !this._hasMetName(name);
+    }
+    /** `recall.hasMet`, remembered for the ride: the plaque asks on every frame and the store walks every name. */
+    _hasMetName(name) {
+      const memo = this._metMemo ||= /* @__PURE__ */ new Map();
+      let met = memo.get(name);
+      if (met === void 0) memo.set(name, met = !!this.recall?.hasMet?.(name, this.cityId || "amsterdam"));
+      return met;
+    }
+    /** Whether the teach-first rules are on for this page (game-route.js reads it when it picks a ride). */
+    _teachFirstOn() {
+      return teachOn();
+    }
+    /**
+     * Set up teach first for the ride about to start; the last question state `_setupRace` touches. Decides
+     * whether this is the rider's first ride, puts up the sign of the street they start on, and says what the
+     * way holds (the destination card says where it goes). Free Ride, delivery rounds and transit keep their own rules.
+     */
+    _beginTeachFirstRide() {
+      this._teachRide = null;
+      this._metMemo = null;
+      if (!teachOn() || !this.recall?.hasMet || !this.player || isTransit(this.travelMode)) return;
+      if (this.routePattern === "free" || this._delivery) return;
+      const firstRide = this.recall.hasMetAny ? !this.recall.hasMetAny(this.cityId || "amsterdam") : false;
+      this._teachRide = { firstRide, metNames: [] };
+      const metOnRoute = firstRide ? 0 : new Set(this._routeNamesAhead(20).names.filter((name) => name && this._hasMetName(name))).size;
+      this.quizFeedback = t(teachFirstBriefKey({ firstRide, metOnRoute }), { count: metOnRoute });
+      const start = this.quizCurrentName;
+      if (start && this._teachesFirstMeeting(start)) this._teachName(start);
+    }
+    /** The plaque's tally: streets met on a first ride, then names given and streets new. Null: the usual score. */
+    _teachTally() {
+      const ride = this._teachRide;
+      if (!ride) return null;
+      const count = ride.metNames.length;
+      if (this.quizAttempts > 0) return t("hud.namedAndMet", { named: this.quizCorrect, count });
+      return t(count === 1 ? "hud.met.one" : "hud.met.other", { count });
+    }
+    /** Name a crossing instead of asking about it: the rider has never met it, or it is their first ride. */
+    _teachesCrossing(kind, feature) {
+      if (!this._teachRide) return false;
+      if (!this._teachRide.firstRide && this._hasMetName(feature.name)) return false;
+      this._revealName(feature.name);
+      this._metMemo?.set(feature.name, true);
+      this.recall?.expose?.(feature);
+      this.quizFeedback = t(
+        kind === "bridge" ? "ride.teach.bridge" : isBoat(this.travelMode) ? "ride.teach.waterUnder" : "ride.teach.waterCrossed",
+        { name: this._shownName(feature.name) }
+      );
+      return true;
     }
     /** Name the street now (the sign goes up as it would after a right answer) and file the meeting as exposure. */
     _teachName(name) {
@@ -6654,27 +6767,33 @@ Learned names, exploration collection, personal bests, route settings and the ho
       this._signReveal = { name, at: performance.now() };
       const feature = this.player ? this._recallFeatureAt(name, this.player.x, this.player.y) : null;
       if (feature) this.recall?.expose?.(feature);
+      this._metMemo?.set(name, true);
+      if (this._teachRide && !this._teachRide.metNames.includes(name)) this._teachRide.metNames.push(name);
+    }
+    /** Street names along the planned route from the rider on, one every `stepM` metres, with the route index of each. */
+    _routeNamesAhead(stepM, max = 600) {
+      const names = [], at = [];
+      const path = this.routePath;
+      if (!path || path.length < 2 || !this.player) return { names, at };
+      const stepPx = stepM * PIXELS_PER_METER;
+      for (let i = nearestRouteIndex(path, this.player).index; i < path.length - 1 && names.length < max; i++) {
+        const a = path[i], b = path[i + 1];
+        const len = Math.hypot(b.x - a.x, b.y - a.y);
+        const heading = Math.atan2(b.y - a.y, b.x - a.x);
+        for (let d = 0; d < len; d += stepPx) {
+          const road = this.track.getNearestRoad(a.x + (b.x - a.x) * (d / len), a.y + (b.y - a.y) * (d / len), heading);
+          names.push(road && this.track.segments?.[road.segIdx]?.name || "");
+          at.push(i);
+        }
+      }
+      return { names, at };
     }
     /** Find where the planned route meets `name` again after leaving it; remember it for this route. */
     _planSecondChance(name) {
       const path = this.routePath;
       this._secondChance = null;
       if (!name || !path || path.length < 2 || !this.player) return false;
-      const stepPx = 8 * PIXELS_PER_METER;
-      const from = nearestRouteIndex(path, this.player).index;
-      const names = [];
-      const at = [];
-      for (let i = from; i < path.length - 1 && names.length < 600; i++) {
-        const a = path[i], b = path[i + 1];
-        const len = Math.hypot(b.x - a.x, b.y - a.y);
-        const heading = Math.atan2(b.y - a.y, b.x - a.x);
-        for (let d = 0; d < len; d += stepPx) {
-          const x = a.x + (b.x - a.x) * (d / len), y = a.y + (b.y - a.y) * (d / len);
-          const road = this.track.getNearestRoad(x, y, heading);
-          names.push(road && this.track.segments?.[road.segIdx]?.name || "");
-          at.push(i);
-        }
-      }
+      const { names, at } = this._routeNamesAhead(8);
       const hit = findSecondMeeting(names, name, 8);
       if (hit < 0) return false;
       this._secondChance = { name, afterIndex: at[hit], path };
@@ -6891,7 +7010,7 @@ Learned names, exploration collection, personal bests, route settings and the ho
         return;
       }
       if (lineChoices === null) {
-        if (!routeBridge && this._teachesFirstMeeting(decision.name)) {
+        if (this._teachesFirstMeeting(decision.name)) {
           this._teachName(decision.name);
           return;
         }
@@ -7308,6 +7427,7 @@ Learned names, exploration collection, personal bests, route settings and the ho
      *  experiments) wins, then the rider's setting, then the default. */
     _askBudgetPerMinute() {
       if (this._delivery) return 0;
+      if (this._teachRide?.firstRide) return 0;
       if (typeof this.maxAsksPerMinute === "number") return this.maxAsksPerMinute;
       const prefs = (this._overlay ?? window.CanalRecallOverlay?.getOverlay?.())?.store.getState().prefs;
       return prefs?.maxAsksPerMinute;
@@ -7496,6 +7616,7 @@ Learned names, exploration collection, personal bests, route settings and the ho
       const labelled = crossing;
       labelled.labelPoint = { x: this.player.x, y: this.player.y };
       const answer = kind === "water" && water ? water.name : closest.name;
+      if (this._teachesCrossing(kind, kind === "water" && water ? water : bridgeFeature)) return;
       const pool = kind === "water" ? crossing.waterDistractors : closest.distractors;
       const alternatives = pickDistractors(pool, answer, DISTRACTOR_COUNT, shuffle);
       this._openQuizPrompt({

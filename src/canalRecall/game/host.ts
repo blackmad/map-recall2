@@ -238,6 +238,8 @@ export interface RecallStore extends AnswerRecallStore {
   routeMastery(cityId: string): Record<string, number>;
   /** Ever met in the city (shown, passed, asked or answered). */
   hasMet?(name: string, cityId: string): boolean;
+  /** Anything met in the city at all: false on a rider's first ride. */
+  hasMetAny?(cityId: string): boolean;
   expose?(feature: RecallFeature): unknown;
   routeReviewDue?(cityId: string): Record<string, true>;
   historyReady?(timeoutMs?: number): Promise<void>;
@@ -333,6 +335,10 @@ export interface RecallHost extends GameCoreHost {
   /** Names answered right on the current ride, for its history record
    *  (routeHistoryBrowser.ts); reset when a ride is set up. */
   _rideNamedNames?: string[];
+  /** Teach first (teachFirst.ts): this ride asks nothing, and the streets whose signs it showed for the first time. */
+  _teachRide?: { firstRide: boolean; metNames: string[] } | null;
+  /** `recall.hasMet` per name, for this ride. */
+  _metMemo?: Map<string, boolean> | null;
   revealedNames: Set<string>;
   _mapLabelNames: Set<string>;
   /** name -> world points where the store says this name is already known.
@@ -525,6 +531,8 @@ export interface PresentationHost extends GameCoreHost {
   _overlay?: import('../overlay/mount.ts').CanalOverlayHandle;
   /** Names answered right this ride (recallRuntime markLearned); the arrival card's signs. */
   _rideNamedNames?: string[];
+  /** Teach first (teachFirst.ts): this ride asks nothing, and the streets whose signs it showed for the first time. */
+  _teachRide?: { firstRide: boolean; metNames: string[] } | null;
   /** Bumped by each answer hold and each new question; a stale hold timer does nothing. */
   _answerHoldToken?: number;
   /** Window size the HUD was last laid out for; see `_syncViewportSize`. */

@@ -1,5 +1,25 @@
 # Canal Recall — what is built
 
+## Teach first, and a ride that starts at once (2026-12-22, behind `?teach=1` and `?ride=go`)
+
+Gameplay pass 3, part 2 (https://claude.ai/artifact/Y3xY2Uk2TA9KuNce3v7DSJ; David picked it on a card), with change 7 of the
+17 December rethink. Off by default until David has played `/ride?teach=1&ride=go`. Rules in `game/teachFirst.ts`.
+
+- **Why.** Most streets read "???" on the plaque while the rider was on them, and the name came only after they had left. Cards asked
+  about streets the game had never shown, and the arrival card closed with a ribbon and percentages.
+- **A first ride asks nothing.** "First" is a recall store that holds nothing for the city when the ride is set up (`hasMetAny`). No street,
+  crossing or landmark question opens; the plaque counts streets met in place of "0 / 0 named, 0 pts".
+- **Only what was met is asked.** A street never met shows its name from the first frame on it, and its sign goes up where the question would
+  have opened. Bridges and the water under them are named the same way. A landmark counts as met once asked, noticed, or on a card on an
+  earlier ride. Met streets keep the old withholding and question budget.
+- **A named place, always.** With it on, a review ride may not end on a due street with its name hidden ("the mystery street"); such a street
+  waits for a ride that passes it. The start line says how many streets on the way the rider has met.
+- **Arrival.** Signs earned and streets met; no ribbon, percentages, fraction or points.
+- **`?ride=go`** starts without route setup: saved settings, or the bike from behind on a surprise route for a new rider. Settings and route
+  setup stay on G. The parameter is dropped once used, so a reload is a plain reload. `?teach=` is kept for the tab, since route setup
+  clears the address.
+- `tests/e2e/teach-first.spec.ts` walks a whole first ride, desktop and phone. Transit, Free Ride and delivery rounds are unchanged.
+
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
 30 random streets beside their panoramas (seed 771). Ground and shop faults went to their lanes; these three were fixed.

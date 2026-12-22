@@ -45,6 +45,8 @@ export interface ArrivalCardModel {
   signs: string[];
   /** Earned signs beyond what the strip shows. */
   moreSigns: number;
+  /** Teach first (teachFirst.ts): streets whose sign the rider saw for the first time this ride. */
+  met?: { signs: string[]; more: number } | null;
   /** The route, as an SVG path in a `INK_MAP_W` × `INK_MAP_H` box; null without a route. */
   ink: InkMap | null;
   /** The one line of numbers. */

@@ -426,6 +426,17 @@ export const nl: Record<MessageKey, string> = {
   'mission.reviewMany': 'Herhaalrit: {count} namen te laat onderweg',
   'mission.reviewFirstMinute': 'In de eerste minuut wacht een herhaling',
   'mission.warmUp': 'Warm op met één naam die te laat is',
+  // --- Teach first (gameplay pass 3, 2026-12-22) ---
+  'mission.teach.first': 'Elke straat laat je zijn bordje zien',
+  'mission.teach.new': 'Elke straat onderweg is nieuw voor je',
+  'mission.teach.metOne': 'Eén straat onderweg ken je al',
+  'mission.teach.metMany': '{count} straten onderweg ken je al',
+  'hud.met.one': '{count} straat ontmoet',
+  'hud.met.other': '{count} straten ontmoet',
+  'hud.namedAndMet': '{named} benoemd  ·  {count} nieuw',
+  'ride.teach.bridge': 'Deze brug heet {name}',
+  'ride.teach.waterCrossed': 'Je steekt {name} over',
+  'ride.teach.waterUnder': 'Je vaart op {name}',
   'mission.arrive': 'Kom aan met meer kennis van {city}',
   // --- Map Quest-quiz ------------------------------------------------------
   // Antwoordfeedback (R2-2, #303).
@@ -832,6 +843,7 @@ export const nl: Record<MessageKey, string> = {
 
   // --- Aankomstkaart in de overlay (2026-12-17) -----------------------------------
   'arrival.signsEarned': 'VERDIENDE BORDJES',
+  'arrival.streetsMet': 'NIEUWE STRATEN',
   'arrival.noSigns': 'Noem onderweg een straat en het bordje komt hier te hangen.',
   'arrival.inkedRoute': 'Je route, ingekleurd op de kaart',
   'arrival.stamp': 'Paspoortstempel: {name}',

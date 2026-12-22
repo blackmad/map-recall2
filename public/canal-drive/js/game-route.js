@@ -709,7 +709,9 @@ class GameRouteRuntime {
         && (from === this.homeBase || Route.kmBetween(poi, from) >= Route.HOME_NEXT_MIN_KM));
       recentIds = this._recentHomeDestinationIds();
     }
-    return Route.pickReviewRoute({ pois, due, from, maxKm, recentIds, samples: this._masterySamples() });
+    // Teach first: every ride ends at a named place, never on the hidden street under review.
+    const allowStop = !(this._teachFirstOn && this._teachFirstOn());
+    return Route.pickReviewRoute({ pois, due, from, maxKm, recentIds, samples: this._masterySamples(), allowStop });
   }
 
   /** Stretches of a review via's street for the planner to ride along,
@@ -1395,6 +1397,21 @@ class GameRouteRuntime {
     return true;
   }
 
+  /** Start riding without route setup (teachFirst.quickStartPatch); setup opens only if no ride can be made. */
+  async _quickStart() {
+    const Route = window.CanalRecallRoute, Prefs = window.CanalRecallPreferences;
+    let saved = null;
+    try { saved = localStorage.getItem(Prefs.PREFERENCES_STORAGE_KEY) ? this._prefs() : null; } catch (_) { /* storage unavailable */ }
+    this._overlay.store.patchPrefs({ cityId: 'amsterdam', ...Route.quickStartPatch(saved) }, this._overlayZoom());
+    this._applyPrefsToRuntime(this._prefs());
+    // The loading screen at once: route setup never shows on the way in.
+    this._overlay.store.setSetupOpen(false);
+    this.state = GameState.LOADING;
+    const load = this._loadToken;
+    await this._startConfiguredRoute();
+    if (this._loadToken === load) this._openRouteSetup();
+  }
+
   _checkShareLink() {
     const atParam = new URLSearchParams(window.location.search).get('at');
     if (atParam && this._startAtLink(atParam)) return;
@@ -1428,6 +1445,13 @@ class GameRouteRuntime {
     if (openRunLeg) {
       this._dropRideParam();
       this._launchResumedRunLeg(openRunLeg);
+      return;
+    }
+    // `?ride=go` ("Start a ride", design rethink change 7): ride at once with the saved settings, or on the
+    // bike with the defaults; the settings stay behind the settings key.
+    if (landingRide === 'go' && !window.location.hash.startsWith('#race=')) {
+      this._dropRideParam();
+      this._quickStart();
       return;
     }
     if ((landingRide === 'daily' || landingRide === 'review') && !window.location.hash.startsWith('#race=')) {
@@ -1643,6 +1667,7 @@ class GameRouteRuntime {
       }
     }
     this._warmRouteNeighborhoodImages();
+    if (this._beginTeachFirstRide) this._beginTeachFirstRide();
     // Last: Free Ride clears the route and lifts the spoiler screening set above.
     this._syncFreeRide();
   }

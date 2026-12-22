@@ -638,6 +638,17 @@
     "mission.reviewMany": "Review ride: {count} overdue names on the way",
     "mission.reviewFirstMinute": "A review waits in the first minute",
     "mission.warmUp": "Warm up with one overdue name",
+    // --- Teach first (gameplay pass 3, 2026-12-22): where to, and what the way holds ---
+    "mission.teach.first": "Every street shows you its sign",
+    "mission.teach.new": "Every street on the way is new to you",
+    "mission.teach.metOne": "You have met one street on the way",
+    "mission.teach.metMany": "You have met {count} streets on the way",
+    "hud.met.one": "{count} street met",
+    "hud.met.other": "{count} streets met",
+    "hud.namedAndMet": "{named} named  \xB7  {count} new",
+    "ride.teach.bridge": "This bridge is {name}",
+    "ride.teach.waterCrossed": "You are crossing {name}",
+    "ride.teach.waterUnder": "You are on {name}",
     "mission.arrive": "Arrive knowing more of {city}",
     // --- Map Quest quiz ------------------------------------------------------
     // Answer feedback (R2-2, #303): answerPath.ts composes these.
@@ -1031,6 +1042,7 @@
     "kind.suburb": "DISTRICT",
     // --- Arrival card in the overlay (design rethink 2026-12-17) ------------------
     "arrival.signsEarned": "SIGNS YOU EARNED",
+    "arrival.streetsMet": "STREETS YOU MET",
     "arrival.noSigns": "Name a street on the way and its sign goes up here.",
     "arrival.inkedRoute": "Your route, inked on the map",
     "arrival.stamp": "Passport stamp: {name}",
@@ -1502,6 +1514,17 @@
     "mission.reviewMany": "Herhaalrit: {count} namen te laat onderweg",
     "mission.reviewFirstMinute": "In de eerste minuut wacht een herhaling",
     "mission.warmUp": "Warm op met \xE9\xE9n naam die te laat is",
+    // --- Teach first (gameplay pass 3, 2026-12-22) ---
+    "mission.teach.first": "Elke straat laat je zijn bordje zien",
+    "mission.teach.new": "Elke straat onderweg is nieuw voor je",
+    "mission.teach.metOne": "E\xE9n straat onderweg ken je al",
+    "mission.teach.metMany": "{count} straten onderweg ken je al",
+    "hud.met.one": "{count} straat ontmoet",
+    "hud.met.other": "{count} straten ontmoet",
+    "hud.namedAndMet": "{named} benoemd  \xB7  {count} nieuw",
+    "ride.teach.bridge": "Deze brug heet {name}",
+    "ride.teach.waterCrossed": "Je steekt {name} over",
+    "ride.teach.waterUnder": "Je vaart op {name}",
     "mission.arrive": "Kom aan met meer kennis van {city}",
     // --- Map Quest-quiz ------------------------------------------------------
     // Antwoordfeedback (R2-2, #303).
@@ -1893,6 +1916,7 @@
     "kind.suburb": "STADSDEEL",
     // --- Aankomstkaart in de overlay (2026-12-17) -----------------------------------
     "arrival.signsEarned": "VERDIENDE BORDJES",
+    "arrival.streetsMet": "NIEUWE STRATEN",
     "arrival.noSigns": "Noem onderweg een straat en het bordje komt hier te hangen.",
     "arrival.inkedRoute": "Je route, ingekleurd op de kaart",
     "arrival.stamp": "Paspoortstempel: {name}",
@@ -10861,6 +10885,7 @@
   var ROUTE_QUIZ_TURN_RADIANS = Math.PI / 6;
   function hudWithholdsRouteName(input2) {
     if (input2.promptName) return true;
+    if (input2.teaches) return false;
     if (input2.candidateName && input2.candidateName !== input2.currentName) return true;
     if (!input2.roadName || input2.roadName === input2.currentName) return false;
     return !input2.revealed && !input2.learned;
@@ -13896,7 +13921,8 @@
           revealed: !!roadName && this.revealedNames.has(roadName),
           learned: !!roadName && this.learnedNames.has(roadName),
           // A bridge deck prints under its official spelling once it may show.
-          shownName: roadName ? displayBridgeName(bridgeDisplayNamesOf(this.bridges), roadName) : ""
+          shownName: roadName ? displayBridgeName(bridgeDisplayNamesOf(this.bridges), roadName) : "",
+          teaches: !!roadName && !!this._teachesFirstMeeting?.(roadName)
         });
         visibleRouteName = plaque.routeName;
         routeAnswerHidden = plaque.answerHidden;
@@ -13926,7 +13952,7 @@
         trip: this.hud.tripText(player.speed, this._playerDistancePx()),
         feedback: free ? "" : feedback,
         restrictionNote,
-        tally: free ? this._freeRideTally() : null,
+        tally: free ? this._freeRideTally() : this._teachTally?.() ?? null,
         // The sign goes up once, for the street just named; the plaque shows it by its shown spelling.
         signRevealMs: this._signReveal && !routeAnswerHidden && (this._signReveal.name === roadName || this._signReveal.name === visibleRouteName) ? performance.now() - this._signReveal.at : null,
         destination: merged && !free ? {
@@ -14533,10 +14559,12 @@
       }
       const shown = (name) => displayBridgeName(bridgeDisplayNamesOf(this.bridges), name) || name;
       const strip = signStrip((this._rideNamedNames || []).map(shown), compact ? 4 : 6);
+      const taught = this._teachRide || null;
+      const metStrip = taught ? signStrip(taught.metNames.map(shown), compact ? 4 : 6) : null;
       const profile = travelProfile(this.travelMode);
       const stats = [];
-      if (this.quizAttempts > 0) stats.push({ label: profile.recallNoun.toLowerCase(), value: `${this.quizCorrect}/${this.quizAttempts}` });
-      if (gamey && this.quizAttempts > 0) stats.push({ label: t("ride.stat.points").toLowerCase(), value: String(this._runArrivalPoints() ?? this.quizPoints) });
+      if (!taught && this.quizAttempts > 0) stats.push({ label: profile.recallNoun.toLowerCase(), value: `${this.quizCorrect}/${this.quizAttempts}` });
+      if (!taught && gamey && this.quizAttempts > 0) stats.push({ label: t("ride.stat.points").toLowerCase(), value: String(this._runArrivalPoints() ?? this.quizPoints) });
       stats.push({ label: "", value: this.hud.formatTime(this.raceTime).slice(0, -2) });
       stats.push({ label: "", value: `${(this._playerDistancePx() / PIXELS_PER_METER / 1e3).toFixed(2)} km` });
       const trail = this._shareTrail?.points && this._shareTrail.points.length >= 2 ? this._shareTrail.points : this.routePath;
@@ -14556,7 +14584,7 @@
           endRun: t("ride.endRun")
         }
       });
-      const ribbon = gamey && this._ribbon ? {
+      const ribbon = !taught && gamey && this._ribbon ? {
         label: t(`ribbon.${this._ribbon.id}`),
         score: this._ribbon.score,
         color: this._ribbon.color,
@@ -14605,6 +14633,7 @@
         story,
         signs: strip.signs,
         moreSigns: strip.more,
+        met: metStrip?.signs.length ? { signs: metStrip.signs, more: metStrip.more } : null,
         ink: inkMap(trail),
         numbers: numbersLine(stats),
         actions,

@@ -424,6 +424,17 @@ export const en = {
   'mission.reviewMany': 'Review ride: {count} overdue names on the way',
   'mission.reviewFirstMinute': 'A review waits in the first minute',
   'mission.warmUp': 'Warm up with one overdue name',
+  // --- Teach first (gameplay pass 3, 2026-12-22): where to, and what the way holds ---
+  'mission.teach.first': 'Every street shows you its sign',
+  'mission.teach.new': 'Every street on the way is new to you',
+  'mission.teach.metOne': 'You have met one street on the way',
+  'mission.teach.metMany': 'You have met {count} streets on the way',
+  'hud.met.one': '{count} street met',
+  'hud.met.other': '{count} streets met',
+  'hud.namedAndMet': '{named} named  ·  {count} new',
+  'ride.teach.bridge': 'This bridge is {name}',
+  'ride.teach.waterCrossed': 'You are crossing {name}',
+  'ride.teach.waterUnder': 'You are on {name}',
   'mission.arrive': 'Arrive knowing more of {city}',
   // --- Map Quest quiz ------------------------------------------------------
   // Answer feedback (R2-2, #303): answerPath.ts composes these.
@@ -832,6 +843,7 @@ export const en = {
 
   // --- Arrival card in the overlay (design rethink 2026-12-17) ------------------
   'arrival.signsEarned': 'SIGNS YOU EARNED',
+  'arrival.streetsMet': 'STREETS YOU MET',
   'arrival.noSigns': 'Name a street on the way and its sign goes up here.',
   'arrival.inkedRoute': 'Your route, inked on the map',
   'arrival.stamp': 'Passport stamp: {name}',

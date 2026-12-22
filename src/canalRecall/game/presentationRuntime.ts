@@ -1276,6 +1276,7 @@ export class GamePresentationRuntime {
         learned: !!roadName && this.learnedNames.has(roadName),
         // A bridge deck prints under its official spelling once it may show.
         shownName: roadName ? displayBridgeName(bridgeDisplayNamesOf(this.bridges), roadName) : '',
+        teaches: !!roadName && !!(this as unknown as { _teachesFirstMeeting?(name: string): boolean })._teachesFirstMeeting?.(roadName),
       });
       visibleRouteName = plaque.routeName;
       routeAnswerHidden = plaque.answerHidden;
@@ -1309,7 +1310,7 @@ export class GamePresentationRuntime {
       trip: this.hud.tripText(player.speed, this._playerDistancePx()),
       feedback: free ? '' : feedback,
       restrictionNote,
-      tally: free ? this._freeRideTally() : null,
+      tally: free ? this._freeRideTally() : (this as unknown as { _teachTally?(): string | null })._teachTally?.() ?? null,
       // The sign goes up once, for the street just named; the plaque shows it by its shown spelling.
       signRevealMs: this._signReveal && !routeAnswerHidden && (this._signReveal.name === roadName || this._signReveal.name === visibleRouteName)
         ? performance.now() - this._signReveal.at : null,
@@ -1976,11 +1977,14 @@ export class GamePresentationRuntime {
     // The signs: every street named right this ride, by its shown spelling.
     const shown = (name: string) => displayBridgeName(bridgeDisplayNamesOf(this.bridges), name) || name;
     const strip = signStrip((this._rideNamedNames || []).map(shown), compact ? 4 : 6);
+    // Teach first: what the ride showed for the first time, and no grade (teachFirst.ts).
+    const taught = this._teachRide || null;
+    const metStrip = taught ? signStrip(taught.metNames.map(shown), compact ? 4 : 6) : null;
 
     const profile = travelProfile(this.travelMode);
     const stats = [];
-    if (this.quizAttempts > 0) stats.push({ label: profile.recallNoun.toLowerCase(), value: `${this.quizCorrect}/${this.quizAttempts}` });
-    if (gamey && this.quizAttempts > 0) stats.push({ label: tr('ride.stat.points').toLowerCase(), value: String(this._runArrivalPoints() ?? this.quizPoints) });
+    if (!taught && this.quizAttempts > 0) stats.push({ label: profile.recallNoun.toLowerCase(), value: `${this.quizCorrect}/${this.quizAttempts}` });
+    if (!taught && gamey && this.quizAttempts > 0) stats.push({ label: tr('ride.stat.points').toLowerCase(), value: String(this._runArrivalPoints() ?? this.quizPoints) });
     stats.push({ label: '', value: this.hud.formatTime(this.raceTime).slice(0, -2) });
     stats.push({ label: '', value: `${(this._playerDistancePx() / PIXELS_PER_METER / 1000).toFixed(2)} km` });
 
@@ -1999,7 +2003,7 @@ export class GamePresentationRuntime {
     });
 
     // Details: what the old card spread over seven blocks.
-    const ribbon = gamey && this._ribbon ? {
+    const ribbon = !taught && gamey && this._ribbon ? {
       label: tr(`ribbon.${this._ribbon.id}` as MessageKey),
       score: this._ribbon.score,
       color: this._ribbon.color,
@@ -2052,6 +2056,7 @@ export class GamePresentationRuntime {
       story,
       signs: strip.signs,
       moreSigns: strip.more,
+      met: metStrip?.signs.length ? { signs: metStrip.signs, more: metStrip.more } : null,
       ink: inkMap(trail),
       numbers: numbersLine(stats),
       actions,
