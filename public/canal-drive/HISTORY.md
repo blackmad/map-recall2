@@ -19,6 +19,8 @@
   8412/5384: 487 walls, now 348.
 - **Black slabs in the arched windows of Bilderdijkstraat 157-167 (33667bc3)** were four doors drawn as whole boards; they are glazed now.
 - **Stoops beside Foam (e7e3e669)** ended at a window, with posts and no rail: now solid steps, a landing, a front door and handrails.
+- **`check:bare-fronts` measures boards against the slope that is left:** the new years gave four more houses a mansard whose fitted box
+  is far larger than the house, and losing half of that box's boards is right. With the roof fix off it still counts 907 of 1,407.
 - Looked right already at the note's pose: 14dc637f (Danzigerkade), 5236dc41, 50b2a137, 4e6f7a9b (the crossed door is gone; the
   real stoop is still missing), 487614c2 and e52afef2.
 

@@ -330,9 +330,6 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 ## Street look: what is left (P1, 2026-12-22) — HISTORY "Windows the size they are"
 
 - **World recompile for the brick colours and roof edges** (`world:compile -- --changed`): near houses have them, baked shells do not.
-- **Buildings with more than one height.** Each pand draws one height. Daguerrestraat's tall corner (pand 0363100012067441) is 26 m in
-  3DBAG over 250 m2 and draws at 16.6 m. Sample of 120 post-1945 buildings over 400 m2: 2 miss a tower, 31 have a quarter or more of
-  their roof at least 5 m lower than drawn. Needs the 3DBAG LoD2.2 roof parts in the building tiles.
 - **`check:bare-fronts` leftovers:** 152 blank wall pieces and 205 roofs without their edge on two tiles (`--list` names them).
 - **Arch rise.** The painted segmental arch rises 0.12 of the window width; De Clercqstraat 38 measures 0.21. One house is no default yet.
 - **Storey height.** Drawn 1860-1914 storeys are about 3.0 m, read ones 3.3-3.6 m; the storey prior was not touched.
