@@ -2,17 +2,17 @@
  "rule": "src/canalRecall/homeDoors.ts; scripts/retail-ground/home-doors.ts",
  "source": "BAG verblijfsobjecten in use (Kadaster, CC0), PDOK BAG WFS v2",
  "shopPands": 11469,
- "written": 6008,
+ "written": 6009,
  "counts": {
   "homes on the shop street": 7660,
-  ".. door by rule": 5102,
-  "doors": 6673,
+  ".. door by rule": 5991,
+  "doors": 6855,
   "no homes on the shop street": 3809,
-  ".. block with shared stairs, or front too short": 558,
-  ".. read: no door": 136,
+  ".. block with shared stairs, or front too short": 551,
+  ".. read: no door": 6,
   ".. custom model": 636,
-  ".. door read on a photo": 770,
   ".. in a shop span (span-doors.ts)": 165,
-  ".. no template front in the game": 293
+  ".. no template front in the game": 293,
+  ".. door read on a photo": 18
  }
 }

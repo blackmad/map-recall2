@@ -1,6 +1,5 @@
 import { chainUnitsOn } from './chainFrontOnce.js';
 import { smoothJaggedPolygons } from './jaggedCurves.js';
-import { HOME_PORCHES, type HomePorch } from './homeDoors.js';
 import { hotelPlainSkips } from './hotelFront.js';
 import { PAINTED_TEMPLATE, paintedShopColour, paintedShopsOn } from './paintedShops.js';
 import { specRoomsOn, type SpecGlassStamp } from './specRooms.js';
@@ -498,7 +497,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
       // Lane r25-h (spanDoors.ts; the decorator stamps these only with `?spanDoors` / `?spanEven` on).
       ...(isSpan(p.shopSpan) && Array.isArray(p.shopSpanDoor) && isSpan(p.shopSpanDoor.slice(0, 4)) ? { spanDoor: { at: p.shopSpanDoor.slice(0, 4) as [number, number, number, number], ...(typeof p.shopSpanDoor[4] === 'string' && /^#[0-9a-f]{6}$/i.test(p.shopSpanDoor[4]) ? { hex: p.shopSpanDoor[4] } : {}) } } : {}),
       // homeDoors.ts (the decorator stamps it only with `?homeDoors` on).
-      ...(Array.isArray(p.shopHomeDoors) && !isSpan(p.shopSpan) ? { homeDoors: (p.shopHomeDoors as unknown[]).flatMap(d => Array.isArray(d) && typeof d[0] === 'number' && typeof d[1] === 'number' ? [{ at: [d[0], d[1]] as [number, number], ...(d[2] === 2 ? { leaves: 2 as const } : {}), ...(typeof d[3] === 'string' && /^#[0-9a-f]{6}$/i.test(d[3]) ? { hex: d[3] } : {}), ...(HOME_PORCHES.includes(d[4] as HomePorch) ? { porch: d[4] as HomePorch } : {}) }] : []), ...(Array.isArray(p.shopHomeShopDoor) && p.shopHomeShopDoor.length === 2 && p.shopHomeShopDoor.every(Number.isFinite) ? { homeShopDoor: p.shopHomeShopDoor as [number, number] } : {}), ...(p.shopHomeWhole === 1 ? { homeWhole: true } : {}) } : {}),
+      ...(Array.isArray(p.shopHomeDoors) && !isSpan(p.shopSpan) ? { homeDoors: (p.shopHomeDoors as unknown[]).flatMap(d => Array.isArray(d) && typeof d[0] === 'number' && typeof d[1] === 'number' ? [{ at: [d[0], d[1]] as [number, number], ...(d[2] === 2 ? { leaves: 2 as const } : {}), ...(typeof d[3] === 'string' && /^#[0-9a-f]{6}$/i.test(d[3]) ? { hex: d[3] } : {}) }] : []), ...(p.shopHomeWhole === 1 ? { homeWhole: true } : {}) } : {}),
       ...(isSpan(p.shopSpan) && typeof p.shopSpanGround === 'number' && p.shopSpanGround > 0 ? { spanGround: p.shopSpanGround } : {}),
       // Lane shop-host-fit (`?hostPui=1`): the pand's measured pui paint for its host front even when it reads dark or the
       // shop is a chain (the template path keeps neither: a chain draws its brand, a dark read the dark default).

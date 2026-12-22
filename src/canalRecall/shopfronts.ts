@@ -132,10 +132,8 @@ export type ShopTemplateExtract = { version: 1; templates: string[]; /** Lane re
   /** Lane r25-h (spanDoors.ts): a span member's street door bay on the span line [lng0, lat0, lng1, lat1, leaf hex?]
    *  (`?spanDoors=0` ignores it); the span's one ground storey (m) and one board "#board/#letters[/#frame]"
    *  (`?spanEven=0` ignores both). */
-  /** homeDoors.ts (`?homeDoors=0` ignores it): the homes' street doors, [lng, lat, leaves (0 = one), leaf hex?, porch?]; empty: a photo shows none. */
-  homeDoors?: Record<string, ReadonlyArray<readonly [number, number, number?, (string | 0)?, string?]>>;
-  /** The shop's own door beside them, where a photo shows it. */
-  homeShopDoor?: Record<string, readonly [number, number]>;
+  /** homeDoors.ts (`?homeDoors=0` ignores it): the homes' street doors, [lng, lat, leaves (0 = one), leaf hex?]. */
+  homeDoors?: Record<string, ReadonlyArray<readonly [number, number, number?, string?]>>;
   /** Pands whose shop fills the whole street run on a photo. */
   homeWhole?: readonly string[];
   spanDoors?: Record<string, [number, number, number, number] | [number, number, number, number, string]>; spanGround?: Record<string, number>; spanBoards?: Record<string, string>;
@@ -262,7 +260,7 @@ export function decorateShopTemplate<T extends GeoFeature>(feature: T): T {
   // The pand's live units so each business fills its own stretch of a bay. Stamped whether or not the row was stamped at
   // compile time.
   const bayUnits = bays.length && !units?.length ? templates.units?.[id] : undefined;
-  return { ...feature, properties: { ...feature.properties, ...(bays.length ? { retailBays: bays, ...(bayUnits?.length ? { shopUnits: bayUnits.map(u => [templates!.templates[u[0]], u[1], u[2], u[3], u[4], ...(u[5] ? [u[5]] : [])]) } : {}) } : {}), ...(modelFront !== undefined ? { modelFront } : {}), ...(gf ? { groundFloor: gf } : {}), ...(name && span ? { shopSpan: span } : {}), ...(beside && name ? { shopBesideSpec: 1 } : {}), ...(units?.length ? { shopUnits: units } : {}), ...(spanDoor ? { shopSpanDoor: spanDoor } : {}), ...(homeDoors ? { shopHomeDoors: homeDoors, ...(templates.homeShopDoor?.[id] ? { shopHomeShopDoor: templates.homeShopDoor[id] } : {}), ...(templates.homeWhole?.includes(id) ? { shopHomeWhole: 1 } : {}) } : {}), ...(spanGround ? { shopSpanGround: spanGround } : {}), ...(spanBoard?.[2] ? { shopSpanFrame: spanBoard[2] } : {}), ...((succ || full) && row![3] ? { shopOwnWord: 1 } : {}), ...(name ? { shopTemplate: row![5] ? [name, row![1], row![2], row![3] ?? '', row![4] === 1 ? 1 : 0, row![5]] : [name, row![1], row![2], ...(row![3] || row![4] ? [row![3] ?? ''] : []), ...(row![4] === 1 ? [1] : [])] } : {}), ...(bike ? { bikeShop: bike } : {}), ...(awning ? { shopAwning: awning } : {}), ...(board ? { shopBoard: board } : {}), ...(stamp ? { puiPaint: spanPaint, ...(spanDark ? { puiDark: 1 } : {}) } : {}) } };
+  return { ...feature, properties: { ...feature.properties, ...(bays.length ? { retailBays: bays, ...(bayUnits?.length ? { shopUnits: bayUnits.map(u => [templates!.templates[u[0]], u[1], u[2], u[3], u[4], ...(u[5] ? [u[5]] : [])]) } : {}) } : {}), ...(modelFront !== undefined ? { modelFront } : {}), ...(gf ? { groundFloor: gf } : {}), ...(name && span ? { shopSpan: span } : {}), ...(beside && name ? { shopBesideSpec: 1 } : {}), ...(units?.length ? { shopUnits: units } : {}), ...(spanDoor ? { shopSpanDoor: spanDoor } : {}), ...(homeDoors ? { shopHomeDoors: homeDoors, ...(templates.homeWhole?.includes(id) ? { shopHomeWhole: 1 } : {}) } : {}), ...(spanGround ? { shopSpanGround: spanGround } : {}), ...(spanBoard?.[2] ? { shopSpanFrame: spanBoard[2] } : {}), ...((succ || full) && row![3] ? { shopOwnWord: 1 } : {}), ...(name ? { shopTemplate: row![5] ? [name, row![1], row![2], row![3] ?? '', row![4] === 1 ? 1 : 0, row![5]] : [name, row![1], row![2], ...(row![3] || row![4] ? [row![3] ?? ''] : []), ...(row![4] === 1 ? [1] : [])] } : {}), ...(bike ? { bikeShop: bike } : {}), ...(awning ? { shopAwning: awning } : {}), ...(board ? { shopBoard: board } : {}), ...(stamp ? { puiPaint: spanPaint, ...(spanDark ? { puiDark: 1 } : {}) } : {}) } };
 }
 
 /** Install the published extract; null removes it (every building falls back to the old random shops). */

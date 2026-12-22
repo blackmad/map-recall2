@@ -68,32 +68,9 @@ export function planHomeDoors(units: readonly AddressUnit[], street: string, L: 
   });
 }
 
-/**
- * What a photo shows round a home's door that is not a leaf in the front's own plane: `s` steps, `p` an open porch,
- * `a` an arched head. `ps`: the open stairs up to the first floor (every fourth house of the Overtoom's 1900s blocks);
- * `s`: a raised door behind a few steps; `p`: a door at the back of a porch.
- */
-export type HomePorch = 's' | 'p' | 'a' | 'ps' | 'sa' | 'pa' | 'psa';
-export const HOME_PORCHES: readonly HomePorch[] = ['s', 'p', 'a', 'ps', 'sa', 'pa', 'psa'];
-/** How deep the opening is, how many steps stand in it and whether a door closes it; undefined: the plain leaf. */
-export function porchForm(porch: HomePorch | undefined): { depthM: number; steps: number; door: boolean; arch: boolean } | undefined {
-  if (!porch) return undefined;
-  const s = porch.includes('s'), p = porch.includes('p'), arch = porch.includes('a');
-  return s && p ? { depthM: 2.2, steps: 9, door: false, arch } : s ? { depthM: 1.15, steps: 4, door: true, arch } : p ? { depthM: 1, steps: 0, door: true, arch } : { depthM: 0.3, steps: 0, door: true, arch };
-}
-
-export type HomeDoorAt = { at: [number, number]; leaves?: 2; hex?: string; porch?: HomePorch };
+export type HomeDoorAt = { at: [number, number]; leaves?: 2; hex?: string };
 /** A door bay on a front, metres along the run. */
-export type HomeBay = { a0: number; a1: number; leaves: 1 | 2; hex?: string; porch?: HomePorch };
-
-/** The shop's own door where a photo shows it (`along` its centre, `w` wide), moved clear of the homes' doors and the
- *  front's end posts; null where no piece of the front holds it. */
-export function placeShopDoor(along: number, w: number, s0: number, s1: number, bays: ReadonlyArray<{ a0: number; a1: number }>): [number, number] | null {
-  const gap = HOME_DOOR.endPostM, fits = piecesBeside(s0, s1, bays).filter(([a, b]) => b - a >= w + 2 * gap)
-    .map(([a, b]) => Math.max(a + gap, Math.min(b - gap - w, along - w / 2)));
-  const a0 = fits.sort((p, q) => Math.abs(p + w / 2 - along) - Math.abs(q + w / 2 - along))[0];
-  return a0 === undefined || Math.abs(a0 + w / 2 - along) > 1.5 ? null : [a0, a0 + w];
-}
+export type HomeBay = { a0: number; a1: number; leaves: 1 | 2; hex?: string };
 
 /**
  * The mesher's part (threeBuildingMesh.ts retailFrontOn). A front over [s0, s1] of a run [0, L] first takes the narrow
@@ -102,10 +79,11 @@ export function placeShopDoor(along: number, w: number, s0: number, s1: number, 
  * HOME_DOOR.minGlassM, or that touches the one before it, is dropped. A door past the front stands in the wall beside it
  * (`wall`; the arched porch of Van Baerlestraat 57 beside Wax Bar). `whole`: a photo
  * shows the shop over the whole run (SISSY-BOY, 16.8 m, past its trade's cap). `corner`: the end where the front turns the corner;
- * a door does not stand there but at the other end. No doors: a photo shows none, so the front only takes its leftovers.
+ * a door does not stand there but at the other end.
  */
-export function layHomeDoors(L: number, s0: number, s1: number, doors: ReadonlyArray<{ along: number; leaves?: 2; hex?: string; porch?: HomePorch }>, opts: { fill?: boolean; whole?: boolean; corner?: 'start' | 'end' } = {}): { s0: number; s1: number; bays: HomeBay[]; wall: HomeBay[] } {
+export function layHomeDoors(L: number, s0: number, s1: number, doors: ReadonlyArray<{ along: number; leaves?: 2; hex?: string }>, opts: { fill?: boolean; whole?: boolean; corner?: 'start' | 'end' } = {}): { s0: number; s1: number; bays: HomeBay[]; wall: HomeBay[] } {
   const { bayM, pairM, postM, endPostM, stripM, endM, fillM, minGlassM } = HOME_DOOR;
+  if (!doors.length) return { s0, s1, bays: [], wall: [] };
   if (opts.whole) { s0 = Math.min(s0, endM); s1 = Math.max(s1, L - endM); }
   if (opts.fill) {
     if (s0 > endM && s0 <= fillM) s0 = endM;
@@ -114,7 +92,7 @@ export function layHomeDoors(L: number, s0: number, s1: number, doors: ReadonlyA
   const bays: HomeBay[] = [], wall: HomeBay[] = [], slack = opts.fill ? 0.6 : 0;
   const placed = doors.map(d => opts.corner === 'start' && d.along < 1.8 ? { ...d, along: s1 } : opts.corner === 'end' && d.along > L - 1.8 ? { ...d, along: s0 } : d);
   for (const d of [...placed].sort((p, q) => p.along - q.along)) {
-    const w = d.leaves === 2 ? pairM : bayM, bay = (a0: number): HomeBay => ({ a0, a1: a0 + w, leaves: d.leaves ?? 1, ...(d.hex ? { hex: d.hex } : {}), ...(d.porch ? { porch: d.porch } : {}) });
+    const w = d.leaves === 2 ? pairM : bayM, bay = (a0: number): HomeBay => ({ a0, a1: a0 + w, leaves: d.leaves ?? 1, ...(d.hex ? { hex: d.hex } : {}) });
     if (d.along < s0 - slack || d.along > s1 + slack) {
       // Beside the front: clear of its end post, of the wall's end and of the door before it.
       const [lo, hi] = d.along < s0 ? [postM, s0 - 2 * postM] : [s1 + 2 * postM, L - postM], a0 = Math.max(lo, Math.min(hi - w, d.along - w / 2));
