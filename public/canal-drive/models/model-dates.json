@@ -1352,13 +1352,13 @@
       "dateSource": "asset-update"
     },
     "brouwersgracht-122-134.lod1": {
-      "updatedAt": "2026-12-12T12:06:22.644Z",
-      "version": "072c54e1537cf277",
+      "updatedAt": "2026-12-22T16:02:50.151Z",
+      "version": "ebcddcafab1f5445",
       "dateSource": "asset-update"
     },
     "brouwersgracht-122-134.lod2": {
-      "updatedAt": "2026-12-12T12:06:23.565Z",
-      "version": "ad58ef2b8da0bd30",
+      "updatedAt": "2026-12-22T16:02:52.839Z",
+      "version": "fac32668b890b4b2",
       "dateSource": "asset-update"
     },
     "brouwersgracht-158-160": {
@@ -1377,8 +1377,8 @@
       "dateSource": "asset-update"
     },
     "brouwersgracht-48-56": {
-      "updatedAt": "2026-12-09T18:47:29.731Z",
-      "version": "879e97d1868bd63c",
+      "updatedAt": "2026-12-22T16:20:28.271Z",
+      "version": "ea6e21a2fd141a25",
       "dateSource": "asset-update"
     },
     "brouwersgracht-48-56.lod1": {
@@ -7026,9 +7026,14 @@
       "version": "9608f1d175520d3c",
       "dateSource": "asset-update"
     },
+    "korte-prinsengracht-97-101.lod1": {
+      "updatedAt": "2026-12-22T16:02:50.015Z",
+      "version": "a0fb656713263695",
+      "dateSource": "asset-update"
+    },
     "korte-prinsengracht-97-101.lod2": {
-      "updatedAt": "2026-12-18T01:26:57.627Z",
-      "version": "5f96d7fa42640074",
+      "updatedAt": "2026-12-22T16:02:51.115Z",
+      "version": "59991b54ff961617",
       "dateSource": "asset-update"
     },
     "kpn-teleport": {
@@ -9632,13 +9637,13 @@
       "dateSource": "asset-update"
     },
     "oudezijds-achterburgwal-133-149.lod1": {
-      "updatedAt": "2026-12-19T14:32:24.778Z",
-      "version": "853bad71ca590b3c",
+      "updatedAt": "2026-12-22T16:02:50.419Z",
+      "version": "ca10caa913f1bd51",
       "dateSource": "asset-update"
     },
     "oudezijds-achterburgwal-133-149.lod2": {
-      "updatedAt": "2026-12-19T14:32:24.778Z",
-      "version": "e7d91ae89a6bfb89",
+      "updatedAt": "2026-12-22T16:02:54.131Z",
+      "version": "05053b153775a68c",
       "dateSource": "asset-update"
     },
     "oudezijds-achterburgwal-151-155": {
@@ -11287,13 +11292,13 @@
       "dateSource": "asset-update"
     },
     "singel-184-208.lod1": {
-      "updatedAt": "2026-12-13T08:51:17.403Z",
-      "version": "a81b9f98a5939120",
+      "updatedAt": "2026-12-22T16:02:50.259Z",
+      "version": "9eba1826528ad692",
       "dateSource": "asset-update"
     },
     "singel-184-208.lod2": {
-      "updatedAt": "2026-12-13T08:51:17.403Z",
-      "version": "ddc2a347c979aa72",
+      "updatedAt": "2026-12-22T16:02:53.587Z",
+      "version": "8e38061202e807cc",
       "dateSource": "asset-update"
     },
     "singel-20-34": {

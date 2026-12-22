@@ -278,7 +278,7 @@ function carvedFoot(b: BuildingTools, f: Frame, edge: number, dir: -1 | 1, y: nu
  */
 export function scrollNeckGable(b: BuildingTools, f: Frame, g: NeckGableSpec, o: GableDress & {scroll?: number; wings?: 'scroll' | 'garland'; ledge?: boolean; wingTop?: number; tympanum?: Col}) {
   const th = g.thick ?? 0.35, bk = th - STONE_BACK, out = o.flush ? 0 : 0.05, top = o.wingTop ?? 0.16;
-  const L = g.axis - g.neckHalf, Rt = g.axis + g.neckHalf, yT = g.corniceY + 0.02, low = o.footY !== undefined && o.footY < g.shoulderY - 0.02;
+  const L = g.axis - g.neckHalf, Rt = g.axis + g.neckHalf, yT = g.corniceY + 0.08, low = o.footY !== undefined && o.footY < g.shoulderY - 0.02;
   gableFace(b, f, low ? [[g.x0, o.footY!], [g.x1, o.footY!], [g.x1, g.shoulderY], [Rt, g.shoulderY], [Rt, yT], [L, yT], [L, g.shoulderY], [g.x0, g.shoulderY]] : [[L, g.shoulderY], [Rt, g.shoulderY], [Rt, yT], [L, yT]], th, o.brick, out, o.lights, o.frame);
   for (const s of [-1, 1] as const) {
     if (o.wings === 'garland') {
@@ -328,6 +328,7 @@ function neckCrown(b: BuildingTools, f: Frame, g: NeckGableSpec, o: GableDress &
 /**
  * Where a gable stands on its house (for `HouseShell.steps`): over the whole front the body stops at `top` for `depth` m and the
  * roof starts behind the gable, so a light cut through the gable shows its own glass and not the roof or the shell's gable end.
+ * Take `a` and `b` 0.3 m past the house's party lines: a corner of the lot outside them keeps the full roof height, a slab across the gable.
  * `top` lies under the sill of the lowest light and is the gable's `footY`; the gable's `thick` is at least `depth`.
  */
 export const gableSeat = (a: V2, b: V2, top: number, depth = 0.45) => ({a, b, top, depth});
