@@ -583,6 +583,7 @@
     "check:footbridge-ends": "node --import tsx scripts/own-ground/check-footbridge-ends.ts",
     "check:rider-level": "node --import tsx scripts/own-ground/rider-level-rides.ts",
     "check:ground-spots": "node --import tsx scripts/own-ground/check-ground-spots.ts",
+    "check:bores": "node --max-old-space-size=4000 --import tsx scripts/own-ground/check-bores.ts",
     "check:viaducts": "node --import tsx scripts/own-ground/check-viaducts.ts",
     "check:undecked-bridges": "node --import tsx scripts/own-ground/check-undecked-bridges.ts",
     "check:feedback-ground": "node --import tsx scripts/own-ground/check-ground-spots.ts --feedback-only",

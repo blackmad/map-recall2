@@ -6,11 +6,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import { holesNote } from './holes.ts';
-import { judge, placesOf, type KnownPlaces } from './known.ts';
-import { parseArgs, uniqueNames, USAGE, type Device, type Options, type Pose } from './options.ts';
+import { parseArgs, USAGE, type Device, type Options, type Pose } from './options.ts';
 import { restartBehindProxy, streetPhoto, type Photo } from './photo.ts';
-import { randomPoses } from './random.ts';
 import { changedShare, launchBrowser, Ride, type Shot } from './ride.ts';
 import { sheet, type Tile } from './sheet.ts';
 import { changedFiles, fileAt, resolveRef, serveSite } from './site.ts';
@@ -26,13 +23,7 @@ async function pool<T>(items: T[], size: number, run: (item: T) => Promise<void>
 }
 
 async function main(o: Options): Promise<boolean> {
-  const out = path.resolve(ROOT, o.out), read = (f: string): any => JSON.parse(fs.readFileSync(path.resolve(ROOT, f), 'utf8'));
-  const known: KnownPlaces | null = o.known ? read(o.known) : null;
-  if (known) o.poses = uniqueNames([...o.poses, ...placesOf(known)]);
-  if (o.random) {
-    o.poses = uniqueNames([...o.poses, ...randomPoses(read('public/data/extracts/amsterdam/streets-routing.json'), o.random, o.seed)]);
-    console.log(`random ride of ${o.random} places, --seed ${o.seed}`);
-  }
+  const out = path.resolve(ROOT, o.out);
   let swapped: Map<string, Buffer | null> | null = null, base = '';
   try { base = resolveRef(ROOT, o.before ?? 'auto'); } catch (e) { if (o.before) throw e; }
   if (base) {
@@ -103,23 +94,6 @@ async function main(o: Options): Promise<boolean> {
   }
   const file = path.join(out, 'sheet.jpg');
   fs.writeFileSync(file, await sheet(rows));
-  const faults = o.poses.flatMap(p => o.devices.flatMap(device => {
-    const shot = shots.get(key(p, { side: 'after', device }))!, seen = shot.holes && holesNote(shot.holes);
-    return seen ? [{ name: p.name, at: `${p.lat.toFixed(5)},${p.lng.toFixed(5)},${Math.round(p.heading)}`, device, pct: +(shot.holes!.share * 100).toFixed(2), seen }] : [];
-  }));
-  fs.writeFileSync(path.join(out, 'faults.json'), `${JSON.stringify(faults, null, 1)}\n`);
-  console.log(`sky showing through the ground in ${new Set(faults.map(f => f.name)).size} of ${o.poses.length} places${faults.length ? `:\n${faults.map(f => `  ${f.name} --at ${f.at} (${f.device}) ${f.pct} %`).join('\n')}` : ''}`);
-  if (known) {
-    const device = o.devices[0], now = Object.fromEntries(Object.keys(known).map(k => [k, shots.get(key(o.poses.find(p => p.name === k)!, { side: 'after', device }))!]));
-    if (Object.values(now).some(s => s.problems.length)) console.log('a picture could not be trusted: not compared with the list');
-    else {
-      const { fails, next } = judge(known, Object.fromEntries(Object.entries(now).map(([k, s]) => [k, +((s.holes?.share ?? 0) * 100).toFixed(2)])));
-      if (o.update) fs.writeFileSync(path.resolve(ROOT, o.known), `{\n${Object.entries(next).map(([k, v]) => ` ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n")}\n}\n`);
-      const left = o.update ? fails.filter(f => !f.includes('better')) : fails;
-      for (const f of left) console.log(`FAIL ${f}`);
-      if (left.length) good = false;
-    }
-  }
   console.log(`${path.relative(ROOT, file)}${good ? '' : '  (red captions: do not use those pictures)'}`);
   return good;
 }

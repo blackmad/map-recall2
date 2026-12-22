@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { GroundField, type LocalToRd } from './heightField';
 import { GroundSurface, type Vec2 } from './surface';
-import { BANK_GAP_STATIONS, BANK_SPAN_SCALE, MIN_RISE_M, WALL_REACH_MOTOR_M, bridgeBankGaps, clipMeshAtCuts, cutMeshes, type SideScan, cutRelief, mergeNeighbours, insideCut, locateCut, planCuts, scanSide, slotCut, splitAtCrossings, tunnelRuns, findPortals, type Cut, type CutWay, planCutsSteps } from './tunnels';
+import { BANK_GAP_STATIONS, BANK_SPAN_SCALE, MIN_RISE_M, WALL_REACH_MOTOR_M, bridgeBankGaps, clipMeshAtCuts, cutMeshes, type SideScan, cutRelief, mergeNeighbours, insideCut, locateCut, planCuts, scanSide, slotCut, splitAtCrossings, tunnelRuns, findPortals, parallelRuns, wallsToDecks, FOOT_SIDE_M, type Cut, type CutWay, planCutsSteps } from './tunnels';
 import { buildCell } from './groundCell';
 
 const IDENTITY: LocalToRd = { cx: 0, cy: 0, r: 1, a: [0, 1, 0, 0, 0, 0], b: [0, 0, 1, 0, 0, 0] };
@@ -384,4 +384,25 @@ test('clipMeshAtCuts drops !keepInside triangles wholly inside an open slot even
   const clipped = clipMeshAtCuts(flatInside, cuts, embankment, false, stats, { ends: true });
   assert.equal(clipped.indices.length, 0, 'wholly inside !keepInside land triangle dropped');
   assert.equal(stats.dropped, 1);
+});
+
+test('the foot side of a cycle passage lies in its bore, on its own side, raised, with walls up to the tracks over it (Cuyperspassage)', () => {
+  const relief = (x: number) => 5 * (1 - smooth((Math.abs(x) - 35) / 5));
+  const cycle = way(1, { highway: 'cycleway', name: 'Cuyperspassage', tunnel: 'yes' }, [[-40, 0], [40, 0]], 2), foot = way(2, { highway: 'footway', footway: 'sidewalk', name: 'Cuyperspassage', tunnel: 'yes', bicycle: 'no' }, [[-40, 3.5], [40, 3.5]], 2.5);
+  const open = [way(3, { highway: 'cycleway' }, [[-80, 0], [-40, 0]], 2), way(4, { highway: 'cycleway' }, [[40, 0], [80, 0]], 2), way(5, { highway: 'footway' }, [[-80, 3.5], [-40, 3.5]], 2.5), way(6, { highway: 'footway' }, [[40, 3.5], [80, 3.5]], 2.5)];
+  const groups = parallelRuns(tunnelRuns([cycle, foot, ...open]));
+  assert.equal(groups.length, 1, 'one bore');
+  assert.equal(groups[0].run.ways[0].id, 1, 'on the cycle path');
+  const slot = slotCut(groups[0].run, x => relief(x), { cover: groups[0].others, median: true })!;
+  assert.ok(Math.abs(slot.left[10] - 6.5) < 0.01 && Math.abs(slot.right[10] - 2.5) < 0.01, `reach ${slot.left[10]} left, ${slot.right[10]} right`);
+  assert.equal(slot.foot?.side, 1);
+  const zs = cutMeshes(slot, () => true).foot.positions.filter((_, i) => i % 3 === 2);
+  assert.ok(zs.length > 0 && zs.every(z => Math.abs(z - FOOT_SIDE_M) < 0.02), 'the foot side is raised over the floor');
+  const track = (x: number): Vec2[] => [[x, -20], [x, 20]];
+  assert.equal(wallsToDecks(slot, [track(0.5), track(5.5)]), slot, 'two tracks are no yard');
+  const tall = wallsToDecks({ ...slot, rimL: slot.rimL.map(() => 1), rimR: slot.rimR.map(() => 1) }, [track(-5.5), track(0.5), track(5.5)]);
+  assert.ok(tall.rimL[slot.x.length >> 1] > 2.3);
+  // A foot tunnel of another name on another level stays out.
+  const other = way(7, { highway: 'footway', name: 'Westtunnel', layer: '-1', tunnel: 'yes', bicycle: 'no' }, [[-40, 4], [40, 4]], 2.5);
+  assert.equal(parallelRuns(tunnelRuns([cycle, other, ...open])).length, 2);
 });

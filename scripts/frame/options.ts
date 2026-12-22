@@ -26,12 +26,6 @@ export interface Options {
   /** Feedback note ids (first characters) and the queue file they are read from. */
   notes: string[];
   queue: string;
-  /** Random places over the city, on top of the named ones (random.ts). */
-  random: number;
-  seed: number;
-  /** Shoot the places where the sky showed through the ground and compare (known.ts); update writes the gains. */
-  known: string;
-  update: boolean;
 }
 
 export const USAGE = `npm run frame -- --at lat,lng,heading [options]
@@ -40,8 +34,6 @@ export const USAGE = `npm run frame -- --at lat,lng,heading [options]
                           The order is the live site's ?at= link: latitude first.
   --poses file.json       [{name, lat, lng, heading}] (also reads the random rides' {n, lat, lng, bearing})
   --notes id,id           feedback notes, each at the pose it was written from (--queue file, default the cached queue)
-  --random n              n places spread over the city; --seed s gives the same ones again
-  --known file.json       the places in a see-through list, compared with it; --update writes what got better
   --before [ref]          also shoot the same view before this branch (default: where it left origin/main), side by side
   --no-photo              leave out the street panorama
   --device desktop|phone  one device only (default both)
@@ -106,7 +98,7 @@ export function uniqueNames(poses: Pose[]): Pose[] {
 }
 
 export function parseArgs(argv: string[], readJson: (file: string) => unknown): Options {
-  const o: Options = { poses: [], devices: ['desktop', 'phone'], cam: 'fps', before: null, photo: true, hud: false, query: '', out: '', boat: false, timeoutS: 420, jobs: 2, allowStale: false, notes: [], queue: '.cache/canal-feedback/queue-open.json', random: 0, seed: 0, known: '', update: false };
+  const o: Options = { poses: [], devices: ['desktop', 'phone'], cam: 'fps', before: null, photo: true, hud: false, query: '', out: '', boat: false, timeoutS: 420, jobs: 2, allowStale: false, notes: [], queue: '.cache/canal-feedback/queue-open.json' };
   for (let i = 0; i < argv.length; i++) {
     const flag = argv[i];
     const value = (): string => { const v = argv[++i]; if (v === undefined || v.startsWith('--')) throw new Error(`${flag} needs a value`); return v; };
@@ -116,10 +108,6 @@ export function parseArgs(argv: string[], readJson: (file: string) => unknown): 
       case '--poses': o.poses.push(...posesFromJson(readJson(value()))); break;
       case '--notes': o.notes.push(...value().split(',').filter(Boolean)); break;
       case '--queue': o.queue = value(); break;
-      case '--random': o.random = Math.round(number()); break;
-      case '--seed': o.seed = Math.round(number()); break;
-      case '--known': o.known = value(); break;
-      case '--update': o.update = true; break;
       case '--before': o.before = argv[i + 1] && !argv[i + 1].startsWith('--') ? value() : 'auto'; break;
       case '--no-photo': o.photo = false; break;
       case '--device': { const d = value(); if (d !== 'desktop' && d !== 'phone') throw new Error('--device: desktop or phone'); o.devices = [d]; break; }
@@ -142,9 +130,8 @@ export function parseArgs(argv: string[], readJson: (file: string) => unknown): 
       o.poses.push(poseOfNote(id, note.context));
     }
   }
-  if (!o.poses.length && !o.random && !o.known) throw new Error('nothing to shoot: give --at, --poses, --notes, --random or --known');
-  o.seed ||= Date.now() % 1_000_000 + 1;
+  if (!o.poses.length) throw new Error('nothing to shoot: give --at, --poses or --notes');
   o.poses = uniqueNames(o.poses);
-  o.out ||= `artifacts/frames/${o.poses[0]?.name ?? (o.known ? 'see-through' : `random-${o.seed}`)}`;
+  o.out ||= `artifacts/frames/${o.poses[0].name}`;
   return o;
 }
