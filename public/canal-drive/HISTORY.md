@@ -17,6 +17,11 @@ Both faults come from a random ride over 40 streets, one per 1.1 km cell, frames
 - **Sky through the gable (J.G. Suurhoffstraat, pand 0363100012102831):** on a building-type unit whose gable stands out over the wall, the gable began at the wall top and the roof's soffit lies lower, which left a slit. `generate.ts vergeFoot` closes it. A full regeneration would have moved other vertices of the units, so 151 published ones were patched in place (`regen-units.ts --verge-foot`, two triangles per end, about 4,600 houses).
 - **Two reds on main without an owner:** `check-facade-extras.ts` now knows `row-warehouse-bay` (#516) as a stated-only part that sits in a 0.26 m cut opening, and the neighbourhood pages are rebuilt. The industrial tests run in `test:building-types`; no gate step ran them before.
 - Tests: `industrial/publicUse.test.ts`, `buildingTypes.test.ts` (every published gable unit), `look/windowTable.test.ts`.
+## Shop windows take their own unit's room (2026-12-22)
+
+- **Cell rooms per unit (`cellUnits.ts`, `?cellUnits=0`):** a pand's shop cells beyond its template fronts took the pand's own template for their 3D rooms, so on a pand of several businesses every window showed the first one's interior (note f80c544f, Happy Bodies beside a dental clinic; Kruidvat beside Unlimited). A cell now takes the business whose unit is nearest its middle within 4 m; with no unit near, or one business, nothing changes. Test: `cellUnits.test.ts`.
+- **18 Dec storefront notes** staged from David's Mac to project files (`reported-issues/feedback-20261218a/`) and rechecked at their poses; what is left is in TODO.
+- **Pop-in, second try:** room lead 30/25 m to 60/50 m gave no measurable change on the Kalverstraat ride (14 s vs 12 s median), so it was not kept.
 
 ## Jan Evertsenstraat 7-41, the row by Fort Negen (2026-12-22)
 
