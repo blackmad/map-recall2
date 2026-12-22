@@ -3,13 +3,12 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import '../../public/canal-drive/css/enamel.css';
 import '../../public/canal-drive/css/arrival-card.css';
 import { ArrivalCard } from '../../src/canalRecall/overlay/ArrivalCard.tsx';
-import { DeliveryHelp } from '../../src/canalRecall/overlay/DeliveryHelp.tsx';
-import type { DeliveryHud } from '../../src/canalRecall/overlay/store.ts';
 import { inkMap, type ArrivalCardModel } from '../../src/canalRecall/game/arrivalCard.ts';
 import { setLanguage } from '../../src/i18n/index.ts';
 
 // Design rethink 2026-12-17: the arrival card in the React overlay, and the
-// delivery round's cards and help strip (?delivery=1). Desktop and phone.
+// delivery shift's end card (?delivery=1). Desktop and phone. What the rider
+// sees during the shift is in RideHud.stories.tsx.
 
 const trail = [{ x: 0, y: 0 }, { x: 30, y: -12 }, { x: 52, y: -40 }, { x: 60, y: -90 }, { x: 95, y: -110 }];
 const details = { ribbon: null, run: null, visit: null, knowledge: [], best: null, settings: '' };
@@ -33,34 +32,6 @@ const ride: ArrivalCardModel = {
   stamp: null,
 };
 
-const orders = ['Houtkopersburgwal, in Uilenburg', 'Nieuwe Kerkstraat, corner Weesperstraat', 'Keizersgracht, corner Runstraat', 'Spiegelgracht, corner Tweede Weteringdwarsstraat'];
-const ticket: ArrivalCardModel = {
-  header: 'OLIEBOLLEN ROUND',
-  place: 'Rembrandtplein',
-  fromTo: '',
-  story: { kicker: 'THE TICKET', text: 'Four orders from the stand on Rembrandtplein. Pick the one to ride first. There is no clock: the bag only cools if you wander.', photoUrl: null },
-  signs: [], moreSigns: 0, ink: null, numbers: '',
-  actions: [
-    ...orders.map((caption, index) => ({ id: `delivery:ride:${index}` as const, key: String(index + 1), caption, primary: index === 0 })),
-    { id: 'delivery:end', key: 'E', caption: 'End round', primary: false },
-  ],
-  details, stamp: null, variant: 'delivery',
-};
-
-const delivered: ArrivalCardModel = {
-  header: 'DELIVERED HOT',
-  place: 'Keizersgracht',
-  fromTo: 'Keizersgracht, corner Runstraat',
-  story: { kicker: 'HOW YOU FOUND IT', text: 'Straight there from memory.', photoUrl: null },
-  signs: ['Keizersgracht'], moreSigns: 0, ink: inkMap(trail),
-  numbers: '2 of 4 delivered  ·  2 hot  ·  1.1× the shortest way',
-  actions: [
-    ...orders.slice(1, 3).map((address, index) => ({ id: `delivery:ride:${index}` as const, key: String(index + 1), caption: `Next: ${address}`, primary: index === 0 })),
-    { id: 'delivery:end', key: 'E', caption: 'End round', primary: false },
-  ],
-  details, stamp: null, variant: 'delivery',
-};
-
 const roundDone: ArrivalCardModel = {
   header: 'ROUND DONE',
   place: '3 of 4 delivered hot',
@@ -73,15 +44,6 @@ const roundDone: ArrivalCardModel = {
     { id: 'delivery:end', key: 'E', caption: 'End round', primary: false },
   ],
   details, stamp: null, variant: 'delivery',
-};
-
-const help: DeliveryHud = {
-  title: 'HELP',
-  address: { label: 'Deliver to', line: 'Amstelstraat, at Halvemaansteeg' },
-  trend: { state: 'warmer', label: 'Getting warmer' },
-  next: { id: 'show', label: 'Show me', cost: 'arrives cold' },
-  said: 'A passer-by: “right onto Amstelstraat, then straight on into Blauwbrug”',
-  compact: false,
 };
 
 function Frame({ compact, children }: { compact: boolean; children: React.ReactNode }) {
@@ -103,15 +65,5 @@ const card = (model: ArrivalCardModel, compact: boolean): Story => ({
 
 export const RideDesktop = card(ride, false);
 export const RidePhone = card(ride, true);
-export const DeliveryTicketDesktop = card(ticket, false);
-export const DeliveryTicketPhone = card(ticket, true);
-export const DeliveredDesktop = card(delivered, false);
-export const DeliveredPhone = card(delivered, true);
 export const RoundDoneDesktop = card(roundDone, false);
 export const RoundDonePhone = card(roundDone, true);
-export const DeliveryHelpDesktop: Story = {
-  render: () => <Frame compact={false}><DeliveryHelp hud={help} onHelp={() => undefined} /></Frame>,
-};
-export const DeliveryHelpPhone: Story = {
-  render: () => <Frame compact><DeliveryHelp hud={{ ...help, compact: true }} onHelp={() => undefined} /></Frame>,
-};
