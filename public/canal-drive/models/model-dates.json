@@ -2127,18 +2127,18 @@
       "dateSource": "asset-update"
     },
     "de-beurs-van-berlage": {
-      "updatedAt": "2026-12-22T22:14:15.206Z",
-      "version": "47708948bb897bc2",
+      "updatedAt": "2026-12-22T23:30:37.986Z",
+      "version": "7c0c159881a05902",
       "dateSource": "asset-update"
     },
     "de-beurs-van-berlage.lod1": {
-      "updatedAt": "2026-12-22T21:19:43.589Z",
-      "version": "4d450e0d260a81a5",
+      "updatedAt": "2026-12-22T23:23:10.986Z",
+      "version": "ebada8a39d1f81f2",
       "dateSource": "asset-update"
     },
     "de-beurs-van-berlage.lod2": {
-      "updatedAt": "2026-12-22T21:19:48.545Z",
-      "version": "bd25763e64b5952a",
+      "updatedAt": "2026-12-22T22:14:54.690Z",
+      "version": "2f17679ec2aefd6a",
       "dateSource": "asset-update"
     },
     "de-bijenkorf": {

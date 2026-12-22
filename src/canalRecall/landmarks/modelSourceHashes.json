@@ -1,5 +1,5 @@
 {
-  "toolchain": "f57a6a38dc1964e2527ef84943fb7c708481d9bb41b2ab24fbc72a822213a6d4",
+  "toolchain": "a6c1c54a4e275f375704689f803e66dbb15ea2c3d130da4fd57529315feaa933",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -152,7 +152,7 @@
     "de-ateliers": "175aa0cffaf5eaa5d60f783500bbb87da56462390942e9d307358afde3af65f5",
     "de-balie": "6c28f46593a573cbe41edc415c1976195aa79ad664c50ba02e0c5c8fe5ad87ee",
     "de-bazel": "bc505ee443867b98e1322c0c4bb38c8af8dbb01ca734a2c3d5a621175c41d922",
-    "de-beurs-van-berlage": "0f5eeb7d5906245c5ee0624544cfa495757c3264423ba2444849532899e26ac5",
+    "de-beurs-van-berlage": "d1c494477a5ad5fbb5d5f1498f3bbdef091b558ca19244d2a62c5b3d204f2643",
     "de-bijenkorf": "a6cdd6d6e794ac2ba5086a8bf49cef39ce0c6331135ef603dd89460631a1fabb",
     "de-bloem": "c9e175137807308111525167e996f0318ea6f819d8a87378b1bccb74f1b59999",
     "de-bonte-zwaan": "6a4ab1371b005ad24931ca08a15eb5e4d9f09c444a0e203af7c9f41b0350bd04",

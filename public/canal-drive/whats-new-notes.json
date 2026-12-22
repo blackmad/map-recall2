@@ -3,6 +3,30 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The doors of the Beurs van Berlage are free",
+      "text": "The café tables on the steps stood right in front of the three big doors on Beursplein. They now stand in line with the brick piers, so you can walk straight in.",
+      "where": [
+        4.89524,
+        52.374348
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-beurs-tables-before.jpg",
+          "alt": "A row of six café tables across three arched doors",
+          "caption": "Beursplein — Before",
+          "guard": {
+            "target": [0.21, 0.56, 0.6, 0.13]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-beurs-tables-after.jpg",
+          "alt": "Four café tables between the arched doors, the doors free",
+          "caption": "Beursplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The Beurs van Berlage's low café wing is back",
       "text": "On the Oudebrugsteeg a tall brick wall with made-up windows stood in front of the old exchange. It is gone. You now see the low café wing with its wide windows and arched door, and the tower on the corner. Krasnapolsky, the Compagnietheater and the Mövenpick hotel got their real side windows too.",
       "where": [

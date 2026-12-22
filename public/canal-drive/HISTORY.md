@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Beurs van Berlage: the café tables no longer block the doors (2026-12-22)
+
+David's note 3fee40d1 ("floating tables, blocked doors"). The model had six table sets across the three porch doors (`beurs-berlage-front.ts`). There are
+now four, each in line with a brick pier, chairs towards the wall and the square. The photos (b_20250108_1349_Track26_Sphere_00052, Track19_Sphere_00309)
+show the real sets along the edge of the landing, some in front of the arches; the game keeps the doors free on purpose. Only two other models have such
+tables (Europarking on the canal side, Hannekes Boom on its roof). The permit terrace on the square itself comes from `terraces/placement.ts`, which still
+does not know the doors (TODO).
+
 ## Side walls of the rebuilt landmarks, and three walls that hid something (2026-12-22)
 
 The citywide checks for windowless walls and undrawn houses, run over this batch of rebuilt landmarks, showed what the front photos had not.
