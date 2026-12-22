@@ -11,6 +11,12 @@
 
 - **Casino template (`retailIndependents.ts`, `shopTrades.ts`, `shopProps/archetypes/`):** gambling halls and arcades (amenity casino/gambling, leisure adult_gaming_centre/amusement_arcade, or a CASINO/GOKHAL/SPEELHAL name) draw a dark front with a lit gold name and a room of slot cabinets; before, Flash Casino and Casino City drew the brown-bar look.
 - **Family rows routed by name (`familyTradeForName`, `scripts/retail-ground/build-family-trades.ts`):** 71 rows that only had a generic family front (famServices/famHealth/famHoreca/famFood) took a trade from their name into the extract's `trade` map: office 31 (banks, car rental, funeral, storage, parcel points), daycare 12, casino 13, practice 6, locksmith (shoe repair) 3, erotic 3, brown bar 2, cocktail bar 1. Left on family fronts: famServices 108, famHealth 11, famHoreca 120 (118 unnamed), famFood 16. World cells recompiled, since the default world adopts compiled cells without re-decorating.
+## A check that counts bridges without a deck (2026-12-22)
+
+- **`npm run check:undecked-bridges`** (David 2026-12-21: "How do we still have missing viaducts"): where an OSM bridge way runs over a survey road surface at height 1 or more with another at height 0 under it, the game must draw a deck. First count: 1,005 such ways, 741 without a deck, 18.6 km. Steps are left out.
+- `check-undecked-bridges.known.json` holds the 741, way by way. The list only shrinks: a new way fails, a way that grows fails, a way that got its deck fails until `--update` takes it off. `exceptions` names ways that rightly have none (empty so far).
+- About 4 minutes with `--jobs=6`; not in the pre-merge gate. `VIADUCT_OPTS` works as in `check-viaducts.ts`. Test: `undeckedBridges.test.ts`.
+
 ## The Henk Sneevlietweg's sixth span, over the Naaldwijkstraat (2026-12-21)
 
 - **Fault (David: "the missing viaducts on the right"):** the junction has six spans, its record five decks. The north carriageway (`32011117`, BGT deck `G0363.94c0e30354334638bd1fb062526c4c64`) had none and fell from 6.3 to -0.4 m into the Naaldwijkstraat.
