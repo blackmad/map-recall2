@@ -79,7 +79,7 @@ export function buildOudeDoelenstraat220(_w: number, _d: number, b: BuildingTool
 
   // ---- 14: the carved crest
   const H14 = q.house(rings[5], 11.78, 14.95), b14 = [0.78, 2.28], r14 = [pair(4.35, 6.5), pair(7.2, 9.2), pair(9.95, 11.35)], a14 = 1.6;
-  const f14 = front('n30', H14.L, [[3.95, C.iron], [99, C.black]], [...cells(b14, 1.02, r14, SASH(2, 2)), shopBay(0.25, 2.92, [0.12, 3.4], [3.5, 3.86])], (t, F) => {
+  const f14 = front('n30', H14.L, [[3.95, C.iron], [99, C.black]], [...cells(b14, 1.02, r14, SASH(2, 2)), shopBay(0.25, 2.92, [0.12, 3.4], [3.6, 3.92])], (t, F) => {
     shopFrame(t, F, [3.45, 3.9, 3.98], [[0.11, 0.2], [F.len - 0.11, 0.2]], {pier: C.white, fascia: C.red, cornice: C.iron}, {proj: 0.14}); headsAndSills(t, F, b14, 1.02, r14, C.black, C.white);
     longBand(t, F, 0, F.len, 11.7, 11.82, 0.14, C.white); gableFace(t, F.f, [[0.05, 11.82], [F.len - 0.05, 11.82], [F.len - 0.05, 12.25], [2.75, 12.5], [2.35, 12.62], [2.28, 13.3], [2.42, 13.5], [2.42, 13.68], [0.78, 13.68], [0.78, 13.5], [0.92, 13.3], [0.85, 12.62], [0.45, 12.5], [0.05, 12.25]], 0.35, C.white, 0.04, [{s: a14, w: 0.4, y: [12.55, 13.25], head: 'oval', frame: C.frame}]);
     carvedCrest(t, F, a14, 11.98, 1.42, 1.5); poly(t, F.f, 0, 0, arc(a14, 13.62, 0.86, 0.42).reverse(), 0.38, C.white, -0.26); ribbon(t, F, arc(a14, 13.62, 0.86, 0.42), 0.16, 0.5, C.white, -0.2); poly(t, F.f, a14, 13.95, [[-0.3, 0], [0.3, 0], [0.34, 0.16], [0.14, 0.3], [0.18, 0.55], [0, 0.95], [-0.18, 0.55], [-0.14, 0.3], [-0.34, 0.16]], 0.2, C.white, -0.05); for (const s of [0.95, 2.25]) drawHoistBeam(t, F, s, 11.95, {c: C.white, reach: 0.9, out: 0.06});
