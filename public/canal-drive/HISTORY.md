@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## 83 nameless shopfronts named from street photos (2026-12-22)
+
+David's notes 75b74aca, 2249e5e6, 2e84186e, 79b34597 ("what's this generic no name front?"). 856 shop and food fronts had no name. 455 get
+one from a listing at their own address (`addressFills.ts`, the Kalverstraat lane); these are the other 395.
+
+- **Read from photos:** 365 have a 2025 street panorama. 105 looked like they had a readable sign; 83 passed the check below and are rows in
+  `shopNoteFixesNameless.ts`, each with what was read and the photo's date. The other 312 stay nameless: no photo, shut, blank or unsure.
+- **Whose sign is it:** the first check drew each footprint's outer bearings over the photo. Seen at an angle these include the hidden rear corners,
+  so the band reaches over the neighbour, and 22 of the 105 signs were next door's (New Balance, Burgerbar, 24K, ...). What works is casting a ray per
+  photo column at every footprint around the camera and keeping the first wall it hits.
+- **Search has no button** on the ride screen, so phones cannot open it: offered to David with a picture, he chose to leave it out.
+
 ## Cmd-K finds every building and shop (2026-12-22)
 
 David: "why no condomeria? or at least, can't cmd-k for it". The model was there; the search was not told.

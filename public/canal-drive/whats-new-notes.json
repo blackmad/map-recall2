@@ -3,6 +3,24 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "83 nameless shops now have their name",
+      "text": "Some shopfronts had a blank board because no list knew who was inside. For 83 of them the name was read off the shop's own sign in 2025 street photos, from De Ru and Zhembrovskyy on the Van Woustraat to Hawawshi and Monto Tabak. Fronts whose sign could not be read stay blank.",
+      "where": [4.902783, 52.352778],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-nameless-shops-before.jpg",
+          "alt": "Van Woustraat from the bike: the fronts beside Warda and Juice Brothers have no name",
+          "caption": "Van Woustraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-nameless-shops-after.jpg",
+          "alt": "The same fronts lettered De Ru and Zhembrovskyy",
+          "caption": "Van Woustraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Search finds every shop and building",
       "text": "Cmd-K (Ctrl-K on Windows) now finds every modelled building and every named shop, café and restaurant, also when you misspell it: \"condomeria\" brings up the Condomerie. A chain lists its nearest branches first, with their addresses. Pick one and you stand on your bike in front of it, facing the door.",
       "where": [
