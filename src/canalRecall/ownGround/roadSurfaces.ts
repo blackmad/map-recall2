@@ -158,9 +158,12 @@ export function setKerbShadowRoadLook(look: RoadLookId | null): void {
  * untextured vertex-tinted strip in the kerb material, so from the rider's eye it reads as a metre-wide smooth smudge
  * over the klinkers and the cycle path, its apparent size swinging with the view, and a 30 % tail (round 1 of this
  * trial) still drew the smooth strip. The panoramas show a gutter: a dark line a hand wide at the foot of the face.
- * KERB_GUTTER draws only that: the ramp `coreM` wide, from the groove tint to the low side's tone.
+ * KERB_GUTTER draws only that, on the foot of the kerb face itself: `footM` up from the carriageway, from `shade` of the
+ * groove tint to the kerb's own tone. Until 2026-12-22 it was a strip 0.2 m wide on the road, 3 cm over it: beside the kerb
+ * it read as a gap with a shadow in it (David, Dam 52.37255,4.89255: "the curb doesn't meet the road"). A strip laid on the
+ * road itself is hidden: the road layers carry a polygon offset (gameGround.ts OFFSET), about 1 cm at 5 m, the kerb none.
  */
-export const KERB_GUTTER = { coreM: 0.2 } as const;
+export const KERB_GUTTER = { footM: 0.07, shade: 0.7 } as const;
 /**
  * kerbEnds (lane street-fixes-20261211, feedback 1c053e46 Jacob van Lennepstraat "why is there only a little sliver of
  * red here?" and 3802ecd9 Brederodestraat): the shadow ramp ends in the low side's own tone so it fades into it, but the
@@ -737,7 +740,7 @@ export interface RoadBuildInput {
    * elsewhere. Default off here, buildCell passes it on (`?kerbLevels=0` off).
    */
   kerbLevels?: boolean;
-  /** kerbGutter (lane street-fixes-20261211, `?kerbGutter=1`): the kerb shadow as a gutter line and a faint tail (KERB_GUTTER), not the 0.8 m ramp. */
+  /** kerbGutter (lane street-fixes-20261211, `?kerbGutter=1`): the kerb shadow as a shaded foot on the face (KERB_GUTTER), not the 0.8 m ramp. */
   kerbGutter?: boolean;
   /** kerbEnds (lane street-fixes-20261211, `?kerbEnds=1`): the shadow ramp's outer tone per piece of the kerb run (kerbEndPieces), not one per run. */
   kerbEnds?: boolean;
@@ -1114,23 +1117,24 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
       return;
     }
     const facing: 1 | -1 = lowLeft ? 1 : -1, into = lowLeft ? -1 : 1; // `into`: toward the upper side (way-left is +)
-    edgeWall(kerb, line, 0, height, KERB_TOP, KERB_FACE_BOTTOM, facing, { step: Infinity });
+    if (input.kerbGutter) {
+      // The face in two bands, its foot shaded where it meets the low side (KERB_GUTTER).
+      const foot = KERB_FACE_BOTTOM + KERB_GUTTER.footM;
+      edgeWall(kerb, line, 0, height, KERB_TOP, foot, facing, { step: Infinity });
+      edgeWall(kerb, line, 0, height, foot, KERB_FACE_BOTTOM, facing, { step: Infinity, footColour: KERB_SHADOW_TINT.map(t => 1 - KERB_GUTTER.shade * (1 - t)) as Tint });
+    } else edgeWall(kerb, line, 0, height, KERB_TOP, KERB_FACE_BOTTOM, facing, { step: Infinity });
     ribbon(kerb, line, into * KERB_LINE_M / 2, KERB_LINE_M, height, KERB_LINE_Z, { step: Infinity });
-    // The shadow line on the low side at the face's foot, at the rails' lift over the relief (ROAD_MARK_LIFT.rail).
-    // Lane road-look-continuity 2026-10-29: 0.14 m of flat tint was under a pixel from the phone's chase camera, so the
-    // level step vanished and the road grey ran into the pavement grey. A 0.45 m ramp from the groove tone at the face
-    // to none reads at chase distance and has no hard outer edge. `into` > 0: the upper side is the ribbon's left, so
-    // the face (and the dark end) is the ramp's left edge.
-    const lowCls = (lowLeft ? left : right)!, lowMesh = index.meshAt(cx - into * nx * KERB_PROBE_M, cy - into * ny * KERB_PROBE_M, bridge) ?? 'asphalt';
-    const end = KERB_SHADOW_ENDS[surfaceLayer(lowCls, lowMesh)] ?? KERB_SHADOW_ENDS.asphalt!;
-    // kerbEnds: the ramp ends in the low side's tone where each piece of the run lies, not the run's middle probe's.
-    const pieces = input.kerbEnds ? kerbEndPieces(line, into, end, lowCls, (x, y) => { const c = index.classAt(x, y, bridge); return c && isLow(c) ? KERB_SHADOW_ENDS[surfaceLayer(c, index.meshAt(x, y, bridge) ?? 'asphalt')] ?? null : null; }) : [{ pts: line, end }];
-    for (const { pts, end } of pieces) {
-      if (input.kerbGutter) {
-        // kerbGutter: a gutter-wide ramp only (KERB_GUTTER).
-        const w = Math.min(KERB_GUTTER.coreM, kerbShadowWidth);
-        ribbon(kerb, pts, -into * w / 2, w, height, ROAD_MARK_LIFT.rail, { step: Infinity, ramp: into > 0 ? { left: KERB_SHADOW_TINT, right: end } : { left: end, right: KERB_SHADOW_TINT } });
-      } else ribbon(kerb, pts, -into * kerbShadowWidth / 2, kerbShadowWidth, height, ROAD_MARK_LIFT.rail, { step: Infinity, ramp: into > 0 ? { left: KERB_SHADOW_TINT, right: end } : { left: end, right: KERB_SHADOW_TINT } });
+    if (!input.kerbGutter) {
+      // The shadow line on the low side at the face's foot, at the rails' lift over the relief (ROAD_MARK_LIFT.rail).
+      // Lane road-look-continuity 2026-10-29: 0.14 m of flat tint was under a pixel from the phone's chase camera, so the
+      // level step vanished and the road grey ran into the pavement grey. A 0.45 m ramp from the groove tone at the face
+      // to none reads at chase distance and has no hard outer edge. `into` > 0: the upper side is the ribbon's left, so
+      // the face (and the dark end) is the ramp's left edge.
+      const lowCls = (lowLeft ? left : right)!, lowMesh = index.meshAt(cx - into * nx * KERB_PROBE_M, cy - into * ny * KERB_PROBE_M, bridge) ?? 'asphalt';
+      const end = KERB_SHADOW_ENDS[surfaceLayer(lowCls, lowMesh)] ?? KERB_SHADOW_ENDS.asphalt!;
+      // kerbEnds: the ramp ends in the low side's tone where each piece of the run lies, not the run's middle probe's.
+      const pieces = input.kerbEnds ? kerbEndPieces(line, into, end, lowCls, (x, y) => { const c = index.classAt(x, y, bridge); return c && isLow(c) ? KERB_SHADOW_ENDS[surfaceLayer(c, index.meshAt(x, y, bridge) ?? 'asphalt')] ?? null : null; }) : [{ pts: line, end }];
+      for (const { pts, end } of pieces) ribbon(kerb, pts, -into * kerbShadowWidth / 2, kerbShadowWidth, height, ROAD_MARK_LIFT.rail, { step: Infinity, ramp: into > 0 ? { left: KERB_SHADOW_TINT, right: end } : { left: end, right: KERB_SHADOW_TINT } });
     }
     // Posts along the pavement's kerb, not round the planted berms, islands and squares (roads lane R1 doubled the
     // kerbs of -1_-1 with those; the bollards stay at main's count, 25k against 24k triangles).

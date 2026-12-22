@@ -73,8 +73,8 @@ test('fd835ca9 Hennetjesbrug (BRU0179): outside the belt a classic humped steel 
   assert.equal(measuredKind('masonry-arch', 14, 0.6, 12, { material: 'masonry', classic: true, light: false, movable: false }, null, false), 'arch');
 });
 
-test('92c11038 / 82a2c4e9 kerb gutter: the shadow reaches no further than before, dark only a gutter wide, off: identical (round 2: no tail)', async () => {
-  const { buildRoadSurfaces, kerbEdges, RoadIndex, KERB_GUTTER, kerbShadowTint, kerbShadowEnds } = await import('./roadSurfaces.js');
+test('92c11038 / 82a2c4e9 kerb gutter: the shade is on the foot of the kerb face, nothing lies on the road, off: identical', async () => {
+  const { buildRoadSurfaces, kerbEdges, RoadIndex, KERB_FACE_BOTTOM, KERB_GUTTER, kerbShadowTint, kerbShadowEnds } = await import('./roadSurfaces.js');
   const { encodeLine } = await import('./parks.js');
   // A carriageway (y < 0) against a footway (y > 0): one kerb along y = 0, the low side below it.
   const polys = [{ c: 'carriage' as const, k: 'asphalt' as const, ring: [[0, -8], [40, -8], [40, 0], [0, 0]] as [number, number][] }, { c: 'foot' as const, k: 'paving' as const, ring: [[0, 0], [40, 0], [40, 4], [0, 4]] as [number, number][] }];
@@ -89,8 +89,11 @@ test('92c11038 / 82a2c4e9 kerb gutter: the shadow reaches no further than before
   // Darkening of a vertex as a share of the face's (0: the asphalt's own tone, 1: the groove tint).
   const darkening = (c: ArrayLike<number>, i: number) => Math.max(...[0, 1, 2].map(k => (end[k] - c[i + k]) / (end[k] - tint[k])));
   const far = (m: typeof before) => { let r = 0; for (let i = 0; i < m.positions.length; i += 3) if (m.positions[i + 1] < 0) r = Math.max(r, -m.positions[i + 1]); return r; };
-  // Nothing of the shadow lies further than the gutter from the face.
-  for (let i = 0; i < after.positions.length; i += 3) if (after.positions[i + 1] < 0 && darkening(after.colors!, i) > 1e-6) assert.ok(-after.positions[i + 1] <= KERB_GUTTER.coreM + 1e-6, `shadow vertex ${after.positions[i + 1]}`);
+  // Nothing of the kerb lies on the road; the shade is on the face's own foot, no higher than KERB_GUTTER.footM.
+  for (let i = 0; i < after.positions.length; i += 3) assert.ok(after.positions[i + 1] > -1e-6, `kerb vertex over the road at ${after.positions[i + 1]}`);
+  const shaded = [...Array(after.positions.length / 3).keys()].filter(v => after.colors![v * 3] < 0.99);
+  assert.ok(shaded.length > 0 && shaded.every(v => Math.abs(after.positions[v * 3 + 2] - KERB_FACE_BOTTOM) < 1e-6), 'only the foot of the face is shaded');
+  assert.ok(after.positions.some((z, i) => i % 3 === 2 && Math.abs(z - KERB_FACE_BOTTOM - KERB_GUTTER.footM) < 1e-6), 'the shade ends at footM');
   let core = 0; for (let i = 0; i < before.positions.length; i += 3) if (before.positions[i + 1] < 1e-6) core = Math.max(core, darkening(before.colors!, i));
   assert.ok(far(after) <= far(before) + 1e-6, `${far(after)} vs ${far(before)}`);
   assert.ok(core > 0.99, 'the face end stays the groove tint');
