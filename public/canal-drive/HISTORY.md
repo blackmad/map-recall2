@@ -81,7 +81,8 @@ six of our jobs at once, so a landing waited hours, and main had been red since 
   ground checks at once ended a 15 GB container.
 - **Faster ground checks (and cell builds in the game):** `railUnderpassCuts` compared every way with every rail segment of nine cells, and `wetGroundRings` ran a full
   point-in-polygon test per grid point. With boxes and one crossing list per row, 71 cells' inputs took 91 s instead of 251 s, same cuts and rings to the bit. The
-  crossing audit builds each cell once, not twice.
+  crossing audit builds each cell once, not twice. `check:rail-joins` gives each shard a run of neighbouring cells, so shards stop building each other's, and
+  its triangle index holds numbers instead of an object per triangle.
 - **GitHub** runs every part uncached at 01:00 UTC and on demand; frame counts are nightly too. Pages deploys on each push to main, as Cloudflare did.
 
 ## Main's checks green again: road decks that broke on 20 Dec (2026-12-22)
@@ -98,7 +99,8 @@ Main was last fully green at 528aa2992 (19 Dec). Each red was a real fault or a 
 - **Paving on the A10 bank** (`slopePaving.test.ts`): paving more than 1 m over a deck's structure is not on the bank beside it (a metro slab grew by a station).
 - **Bridge tops, baked and full ground** (`groundV2Runtime.test.ts` G2b): the OSM squares count as drawn street by their outlines, which both builds have.
 - **`check:viaducts` never finished:** it measured today's default as well, only to print it, and ran past CI's 120 min limit. The gate runs the judged state alone, in three shards.
-- **Rail joins:** 13 allow-listed crossings pass now and are off the list (342 left).
+- **Rail joins:** 19 allow-listed crossings pass now and are off the list (336 left). Six of them are the cycle path under the Cornelis Lelylaan tram
+  deck (4.81895, 52.35772): since 20 Dec it was cut away under the bridge, and `surveyedUnder` brings it back.
 - **`test:look-e2e` "photo look only"** ran out of its 240 s on CI: beside the gate's other steps each setting it read waited behind a frame drawn in
   software. Once the city is up the spec stops the frame loop and asks for the frames it needs; with six busy processes beside it that part fell from 15 to 3.5 s.
 - **Nightly keyboard rides:** a browser that refuses WebGL rides on `nullWorldView`, whose unlisted members answer undefined. Since 20 Dec the road network asks
