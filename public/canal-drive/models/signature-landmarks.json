@@ -350250,9 +350250,9 @@
       "lod2": {
         "sourceHash": "3b88808a6fd14ff6",
         "buildVersion": 6,
-        "bytes": 15668,
-        "triangles": 403,
-        "cap": 420
+        "bytes": 13160,
+        "triangles": 306,
+        "cap": 320
       }
     },
     "adr-45-55": {
@@ -350584,9 +350584,9 @@
       "lod2": {
         "sourceHash": "dab6324006b44ee4",
         "buildVersion": 6,
-        "bytes": 16496,
-        "triangles": 391,
-        "cap": 420
+        "bytes": 12348,
+        "triangles": 274,
+        "cap": 320
       }
     },
     "adr-57-63": {
@@ -350827,9 +350827,9 @@
       "lod2": {
         "sourceHash": "2ee28eb63a2fa016",
         "buildVersion": 6,
-        "bytes": 14648,
-        "triangles": 385,
-        "cap": 420
+        "bytes": 11072,
+        "triangles": 273,
+        "cap": 320
       }
     },
     "adr-65-71": {
@@ -351115,9 +351115,9 @@
       "lod2": {
         "sourceHash": "26476bb6253cacf3",
         "buildVersion": 6,
-        "bytes": 12476,
-        "triangles": 340,
-        "cap": 420
+        "bytes": 12828,
+        "triangles": 334,
+        "cap": 320
       }
     },
     "adr-73-77": {
@@ -351345,9 +351345,9 @@
       "lod2": {
         "sourceHash": "7c0a8627caee3f60",
         "buildVersion": 6,
-        "bytes": 13880,
-        "triangles": 379,
-        "cap": 420
+        "bytes": 12536,
+        "triangles": 291,
+        "cap": 320
       }
     },
     "adr-62-72": {
@@ -351647,9 +351647,9 @@
       "lod2": {
         "sourceHash": "5ec7ce089dc88d0f",
         "buildVersion": 6,
-        "bytes": 14476,
-        "triangles": 399,
-        "cap": 420
+        "bytes": 12464,
+        "triangles": 304,
+        "cap": 320
       }
     },
     "adr-74-82": {
@@ -351891,9 +351891,9 @@
       "lod2": {
         "sourceHash": "72419861606b9bfc",
         "buildVersion": 6,
-        "bytes": 14136,
-        "triangles": 388,
-        "cap": 420
+        "bytes": 12492,
+        "triangles": 295,
+        "cap": 320
       }
     },
     "adr-99-109": {
@@ -352207,22 +352207,22 @@
         "depthMetres": 21.103551387786865,
         "depthCoverage": 0.6699540123106942
       },
-      "triangles": 21831,
-      "bytes": 272232,
+      "triangles": 21841,
+      "bytes": 272404,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "856db4cc07a85f3e",
+        "sourceHash": "40f0a545f9a0fcc3",
         "buildVersion": 3,
-        "bytes": 130068,
-        "triangles": 6897,
+        "bytes": 130016,
+        "triangles": 6895,
         "far": true
       },
       "lod2": {
-        "sourceHash": "856db4cc07a85f3e",
+        "sourceHash": "40f0a545f9a0fcc3",
         "buildVersion": 6,
-        "bytes": 15212,
-        "triangles": 363,
-        "cap": 420
+        "bytes": 12724,
+        "triangles": 270,
+        "cap": 320
       }
     },
     "adr-111-125": {
@@ -352610,7 +352610,7 @@
         "buildVersion": 6,
         "bytes": 13564,
         "triangles": 384,
-        "cap": 420
+        "cap": 320
       }
     },
     "adr-127-137": {
@@ -352922,9 +352922,9 @@
       "lod2": {
         "sourceHash": "f705d788e2266264",
         "buildVersion": 6,
-        "bytes": 13676,
-        "triangles": 360,
-        "cap": 420
+        "bytes": 13640,
+        "triangles": 358,
+        "cap": 320
       }
     },
     "adr-139-149": {
@@ -353256,9 +353256,9 @@
       "lod2": {
         "sourceHash": "ceb6f0ae5d12e7bb",
         "buildVersion": 6,
-        "bytes": 13748,
-        "triangles": 373,
-        "cap": 420
+        "bytes": 13068,
+        "triangles": 308,
+        "cap": 320
       }
     },
     "adr-151-161": {
@@ -353594,9 +353594,9 @@
       "lod2": {
         "sourceHash": "33f736d481082490",
         "buildVersion": 6,
-        "bytes": 14592,
-        "triangles": 397,
-        "cap": 420
+        "bytes": 13344,
+        "triangles": 348,
+        "cap": 320
       }
     },
     "adr-98-116": {
@@ -354043,22 +354043,22 @@
         "depthMetres": 25.31944179534912,
         "depthCoverage": 1.0250786151963207
       },
-      "triangles": 33738,
-      "bytes": 399264,
+      "triangles": 33758,
+      "bytes": 399620,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "354dc57013ddd93b",
+        "sourceHash": "9317ac4b4ea4f8aa",
         "buildVersion": 3,
-        "bytes": 196712,
-        "triangles": 11487,
+        "bytes": 196104,
+        "triangles": 11448,
         "far": true
       },
       "lod2": {
-        "sourceHash": "354dc57013ddd93b",
+        "sourceHash": "9317ac4b4ea4f8aa",
         "buildVersion": 6,
         "bytes": 14968,
         "triangles": 405,
-        "cap": 420
+        "cap": 320
       }
     },
     "adr-118-132": {
@@ -354375,22 +354375,22 @@
         "depthMetres": 23.738571166992188,
         "depthCoverage": 1.0016274754005143
       },
-      "triangles": 29248,
-      "bytes": 346444,
+      "triangles": 29308,
+      "bytes": 347412,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "4816075ed60997e0",
+        "sourceHash": "ea857fdde66fefe5",
         "buildVersion": 3,
-        "bytes": 174092,
-        "triangles": 10083,
+        "bytes": 174180,
+        "triangles": 10088,
         "far": true
       },
       "lod2": {
-        "sourceHash": "4816075ed60997e0",
+        "sourceHash": "ea857fdde66fefe5",
         "buildVersion": 6,
-        "bytes": 13968,
-        "triangles": 353,
-        "cap": 420
+        "bytes": 14700,
+        "triangles": 402,
+        "cap": 320
       }
     },
     "adr-134-146": {
@@ -354670,22 +354670,22 @@
         "depthMetres": 22.48005437850952,
         "depthCoverage": 1.0455839245818381
       },
-      "triangles": 24665,
-      "bytes": 294984,
+      "triangles": 24725,
+      "bytes": 295932,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "67c1af4780cb82b3",
+        "sourceHash": "aa8cd9d609cfcdec",
         "buildVersion": 3,
-        "bytes": 153120,
-        "triangles": 8877,
+        "bytes": 152824,
+        "triangles": 8859,
         "far": true
       },
       "lod2": {
-        "sourceHash": "67c1af4780cb82b3",
+        "sourceHash": "aa8cd9d609cfcdec",
         "buildVersion": 6,
-        "bytes": 14052,
-        "triangles": 400,
-        "cap": 420
+        "bytes": 11500,
+        "triangles": 298,
+        "cap": 320
       }
     },
     "adr-168-178": {
@@ -354945,9 +354945,9 @@
       "lod2": {
         "sourceHash": "9865fb35d5d141b5",
         "buildVersion": 6,
-        "bytes": 15412,
-        "triangles": 404,
-        "cap": 420
+        "bytes": 12340,
+        "triangles": 300,
+        "cap": 320
       }
     },
     "adr-167-177": {
@@ -355259,9 +355259,9 @@
       "lod2": {
         "sourceHash": "05162bf42b8a03dd",
         "buildVersion": 6,
-        "bytes": 14148,
-        "triangles": 350,
-        "cap": 420
+        "bytes": 12568,
+        "triangles": 282,
+        "cap": 320
       }
     },
     "adr-179-189": {
@@ -355568,9 +355568,2112 @@
       "lod2": {
         "sourceHash": "83f0d7669b01fb6a",
         "buildVersion": 6,
-        "bytes": 15384,
-        "triangles": 398,
-        "cap": 420
+        "bytes": 12948,
+        "triangles": 296,
+        "cap": 320
+      }
+    },
+    "adr-85-91": {
+      "id": "adr-85-91",
+      "name": "Admiraal de Ruijterweg 85-91",
+      "modelUrl": "./models/adr-85-91.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012157646",
+        "NL.IMBAG.Pand.0363100012156407",
+        "NL.IMBAG.Pand.0363100012153250",
+        "NL.IMBAG.Pand.0363100012163410"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.85924582,
+          52.37158026
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 27.5,
+        "widthMetres": 21.4
+      },
+      "surveyed": {
+        "anchor": [
+          4.85924582,
+          52.37158026
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2022-12 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 13.9,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1910,
+      "materialOverrides": {
+        "brick": "#8c6a5c",
+        "greyBrick": "#6e5f59",
+        "sandstone": "#b39366",
+        "red": "#85543f",
+        "slate": "#5a5c5d",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#6d7478",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#9fc7ba"
+      },
+      "attribution": {
+        "title": "Admiraal de Ruijterweg 85-91 (1910)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8590683,
+                52.3715337
+              ],
+              [
+                4.8593333,
+                52.3715643
+              ],
+              [
+                4.8593342,
+                52.3715638
+              ],
+              [
+                4.8593502,
+                52.3715781
+              ],
+              [
+                4.8593493,
+                52.3715786
+              ],
+              [
+                4.8593398,
+                52.37161
+              ],
+              [
+                4.8593392,
+                52.3716099
+              ],
+              [
+                4.8593354,
+                52.3716222
+              ],
+              [
+                4.8591349,
+                52.3715987
+              ],
+              [
+                4.8590513,
+                52.3715891
+              ],
+              [
+                4.8590681,
+                52.3715344
+              ],
+              [
+                4.8590683,
+                52.3715337
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8593186,
+                52.3716752
+              ],
+              [
+                4.8591181,
+                52.3716518
+              ],
+              [
+                4.8590443,
+                52.3716432
+              ],
+              [
+                4.8590347,
+                52.3716421
+              ],
+              [
+                4.8590512,
+                52.3715886
+              ],
+              [
+                4.8591348,
+                52.3715983
+              ],
+              [
+                4.8593352,
+                52.3716217
+              ],
+              [
+                4.8593186,
+                52.3716752
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8593019,
+                52.3717287
+              ],
+              [
+                4.8591014,
+                52.3717053
+              ],
+              [
+                4.8591181,
+                52.3716518
+              ],
+              [
+                4.8593186,
+                52.3716752
+              ],
+              [
+                4.8593019,
+                52.3717287
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8592852,
+                52.3717822
+              ],
+              [
+                4.8591026,
+                52.3717609
+              ],
+              [
+                4.8591023,
+                52.3717618
+              ],
+              [
+                4.8590844,
+                52.3717597
+              ],
+              [
+                4.8590847,
+                52.3717588
+              ],
+              [
+                4.8591014,
+                52.3717053
+              ],
+              [
+                4.8593019,
+                52.3717287
+              ],
+              [
+                4.8592852,
+                52.3717822
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -8.468998908996582,
+          0,
+          -22.48792839050293
+        ],
+        "max": [
+          7.170816898345947,
+          13.630000114440918,
+          4.322969436645508
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.85924582,
+          52.37158026
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 26.810897827148438,
+        "heightMetres": 13.630000114440918,
+        "depthMetres": 15.63981580734253,
+        "depthCoverage": 0.7308325143618005
+      },
+      "triangles": 9695,
+      "bytes": 133344,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "ee1b7032f29bcc1f",
+        "buildVersion": 2,
+        "bytes": 73852,
+        "triangles": 3359
+      },
+      "lod2": {
+        "sourceHash": "ee1b7032f29bcc1f",
+        "buildVersion": 6,
+        "bytes": 12260,
+        "triangles": 312,
+        "cap": 320
+      }
+    },
+    "adr-154-160": {
+      "id": "adr-154-160",
+      "name": "Admiraal de Ruijterweg 154-160",
+      "modelUrl": "./models/adr-154-160.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012161730",
+        "NL.IMBAG.Pand.0363100012159170",
+        "NL.IMBAG.Pand.0363100012163409",
+        "NL.IMBAG.Pand.0363100012167183"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.85898078,
+          52.37425619
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 33.9,
+        "widthMetres": 16.9
+      },
+      "surveyed": {
+        "anchor": [
+          4.85898078,
+          52.37425619
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2022-12 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 17.2,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1911,
+      "materialOverrides": {
+        "brick": "#94705f",
+        "greyBrick": "#6b574f",
+        "sandstone": "#b39366",
+        "red": "#85543f",
+        "slate": "#5a5c5d",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#6d7478",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#434a50"
+      },
+      "attribution": {
+        "title": "Admiraal de Ruijterweg 154-160 (1911)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8590323,
+                52.3743068
+              ],
+              [
+                4.8588701,
+                52.3742879
+              ],
+              [
+                4.8588925,
+                52.3742159
+              ],
+              [
+                4.8590546,
+                52.3742347
+              ],
+              [
+                4.8590544,
+                52.3742356
+              ],
+              [
+                4.8590323,
+                52.3743068
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.85901,
+                52.3743788
+              ],
+              [
+                4.8588478,
+                52.37436
+              ],
+              [
+                4.8588701,
+                52.3742879
+              ],
+              [
+                4.8590323,
+                52.3743068
+              ],
+              [
+                4.85901,
+                52.3743788
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8589876,
+                52.3744509
+              ],
+              [
+                4.8588254,
+                52.374432
+              ],
+              [
+                4.8588478,
+                52.37436
+              ],
+              [
+                4.85901,
+                52.3743789
+              ],
+              [
+                4.8589876,
+                52.3744509
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8589465,
+                52.3745208
+              ],
+              [
+                4.858803,
+                52.3745041
+              ],
+              [
+                4.8588254,
+                52.374432
+              ],
+              [
+                4.8589876,
+                52.3744509
+              ],
+              [
+                4.8589798,
+                52.374476
+              ],
+              [
+                4.8589611,
+                52.3744738
+              ],
+              [
+                4.8589465,
+                52.3745208
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -12.332902908325195,
+          0,
+          -29.727182388305664
+        ],
+        "max": [
+          5.2645039558410645,
+          17.149999618530273,
+          4.518709182739258
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.85898078,
+          52.37425619
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 34.24589157104492,
+        "heightMetres": 17.149999618530273,
+        "depthMetres": 17.59740686416626,
+        "depthCoverage": 1.041266678353033
+      },
+      "triangles": 11714,
+      "bytes": 159832,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "c31d4bbd20958e2f",
+        "buildVersion": 2,
+        "bytes": 83228,
+        "triangles": 3737
+      },
+      "lod2": {
+        "sourceHash": "c31d4bbd20958e2f",
+        "buildVersion": 6,
+        "bytes": 12300,
+        "triangles": 296,
+        "cap": 320
+      }
+    },
+    "adr-221-227": {
+      "id": "adr-221-227",
+      "name": "Admiraal de Ruijterweg 221-227",
+      "modelUrl": "./models/adr-221-227.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012163283",
+        "NL.IMBAG.Pand.0363100012161571",
+        "NL.IMBAG.Pand.0363100012155330",
+        "NL.IMBAG.Pand.0363100012157411"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.85753288,
+          52.37722694
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 36.8,
+        "widthMetres": 17.5
+      },
+      "surveyed": {
+        "anchor": [
+          4.85753288,
+          52.37722694
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2022-12 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16.7,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1912,
+      "materialOverrides": {
+        "brick": "#8f5f50",
+        "greyBrick": "#6e5f59",
+        "sandstone": "#b39366",
+        "red": "#85543f",
+        "slate": "#5a5c5d",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#6d7478",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#454c4c"
+      },
+      "attribution": {
+        "title": "Admiraal de Ruijterweg 221-227 (1912)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8575795,
+                52.3772736
+              ],
+              [
+                4.8574613,
+                52.3772593
+              ],
+              [
+                4.8574857,
+                52.3771805
+              ],
+              [
+                4.8576051,
+                52.3771943
+              ],
+              [
+                4.8575795,
+                52.3772736
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8575539,
+                52.3773529
+              ],
+              [
+                4.8573961,
+                52.3773338
+              ],
+              [
+                4.8574083,
+                52.3772962
+              ],
+              [
+                4.8574432,
+                52.3772809
+              ],
+              [
+                4.8574505,
+                52.377258
+              ],
+              [
+                4.8574613,
+                52.3772593
+              ],
+              [
+                4.8575795,
+                52.3772736
+              ],
+              [
+                4.8575539,
+                52.3773529
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8575283,
+                52.3774321
+              ],
+              [
+                4.8573706,
+                52.3774131
+              ],
+              [
+                4.8573961,
+                52.3773338
+              ],
+              [
+                4.8575539,
+                52.3773529
+              ],
+              [
+                4.8575283,
+                52.3774321
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8575028,
+                52.3775114
+              ],
+              [
+                4.857345,
+                52.3774923
+              ],
+              [
+                4.8573706,
+                52.3774131
+              ],
+              [
+                4.8575283,
+                52.3774321
+              ],
+              [
+                4.8575028,
+                52.3775114
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -13.117341041564941,
+          0,
+          -31.742238998413086
+        ],
+        "max": [
+          5.427237033843994,
+          16.700000762939453,
+          5.572902679443359
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.85753288,
+          52.37722694
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 37.315141677856445,
+        "heightMetres": 16.700000762939453,
+        "depthMetres": 18.544578075408936,
+        "depthCoverage": 1.0596901757376536
+      },
+      "triangles": 13382,
+      "bytes": 181684,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "5185d451f724a9f8",
+        "buildVersion": 2,
+        "bytes": 88272,
+        "triangles": 4130
+      },
+      "lod2": {
+        "sourceHash": "5185d451f724a9f8",
+        "buildVersion": 6,
+        "bytes": 12596,
+        "triangles": 310,
+        "cap": 320
+      }
+    },
+    "adr-251-261": {
+      "id": "adr-251-261",
+      "name": "Admiraal de Ruijterweg 251-261",
+      "modelUrl": "./models/adr-251-261.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012108020",
+        "NL.IMBAG.Pand.0363100012166109",
+        "NL.IMBAG.Pand.0363100012155359",
+        "NL.IMBAG.Pand.0363100012166057",
+        "NL.IMBAG.Pand.0363100012156736",
+        "NL.IMBAG.Pand.0363100012162223"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.85706214,
+          52.37833762
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 39.9,
+        "widthMetres": 25.3
+      },
+      "surveyed": {
+        "anchor": [
+          4.85706214,
+          52.37833762
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2022-12 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16.4,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1911,
+      "materialOverrides": {
+        "brick": "#94705f",
+        "greyBrick": "#806259",
+        "sandstone": "#a9734a",
+        "red": "#85543f",
+        "slate": "#5a5c5d",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#6d7478",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#454c4c"
+      },
+      "attribution": {
+        "title": "Admiraal de Ruijterweg 251-261 (1911)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8571031,
+                52.3783817
+              ],
+              [
+                4.8569256,
+                52.3783401
+              ],
+              [
+                4.8569422,
+                52.3783132
+              ],
+              [
+                4.8569697,
+                52.3783195
+              ],
+              [
+                4.8569863,
+                52.3782925
+              ],
+              [
+                4.8571371,
+                52.3783263
+              ],
+              [
+                4.8571336,
+                52.3783323
+              ],
+              [
+                4.85713,
+                52.3783382
+              ],
+              [
+                4.8571264,
+                52.3783441
+              ],
+              [
+                4.8571187,
+                52.3783566
+              ],
+              [
+                4.8571109,
+                52.3783692
+              ],
+              [
+                4.8571031,
+                52.3783817
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8570683,
+                52.3784364
+              ],
+              [
+                4.856919,
+                52.3784001
+              ],
+              [
+                4.856936,
+                52.3783733
+              ],
+              [
+                4.8569086,
+                52.3783668
+              ],
+              [
+                4.8569256,
+                52.3783401
+              ],
+              [
+                4.8571031,
+                52.3783817
+              ],
+              [
+                4.8570978,
+                52.3783902
+              ],
+              [
+                4.8570925,
+                52.3783986
+              ],
+              [
+                4.8570872,
+                52.378407
+              ],
+              [
+                4.8570818,
+                52.3784154
+              ],
+              [
+                4.8570764,
+                52.3784238
+              ],
+              [
+                4.857071,
+                52.3784322
+              ],
+              [
+                4.8570683,
+                52.3784364
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8570325,
+                52.3784907
+              ],
+              [
+                4.8568566,
+                52.3784466
+              ],
+              [
+                4.8568742,
+                52.37842
+              ],
+              [
+                4.8569014,
+                52.3784267
+              ],
+              [
+                4.856919,
+                52.3784001
+              ],
+              [
+                4.8570683,
+                52.3784364
+              ],
+              [
+                4.8570656,
+                52.3784405
+              ],
+              [
+                4.8570601,
+                52.3784489
+              ],
+              [
+                4.8570546,
+                52.3784573
+              ],
+              [
+                4.8570491,
+                52.3784657
+              ],
+              [
+                4.8570436,
+                52.378474
+              ],
+              [
+                4.8570381,
+                52.3784824
+              ],
+              [
+                4.8570325,
+                52.3784907
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8569956,
+                52.3785448
+              ],
+              [
+                4.8568501,
+                52.3785029
+              ],
+              [
+                4.8568669,
+                52.3784782
+              ],
+              [
+                4.8568398,
+                52.3784712
+              ],
+              [
+                4.8568566,
+                52.3784466
+              ],
+              [
+                4.8570325,
+                52.3784907
+              ],
+              [
+                4.8570264,
+                52.3784997
+              ],
+              [
+                4.8570203,
+                52.3785088
+              ],
+              [
+                4.8570142,
+                52.3785178
+              ],
+              [
+                4.857008,
+                52.3785268
+              ],
+              [
+                4.8570018,
+                52.3785358
+              ],
+              [
+                4.8569956,
+                52.3785448
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.856955,
+                52.3785977
+              ],
+              [
+                4.8567829,
+                52.3785481
+              ],
+              [
+                4.8568032,
+                52.3785217
+              ],
+              [
+                4.8568298,
+                52.3785294
+              ],
+              [
+                4.8568501,
+                52.3785029
+              ],
+              [
+                4.8569956,
+                52.3785448
+              ],
+              [
+                4.856955,
+                52.3785977
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8569144,
+                52.3786505
+              ],
+              [
+                4.8567688,
+                52.3786087
+              ],
+              [
+                4.8567891,
+                52.3785822
+              ],
+              [
+                4.8567626,
+                52.3785746
+              ],
+              [
+                4.8567829,
+                52.3785481
+              ],
+              [
+                4.856955,
+                52.3785977
+              ],
+              [
+                4.8569144,
+                52.3786505
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -20.246868133544922,
+          0,
+          -34.90679931640625
+        ],
+        "max": [
+          5.576653957366943,
+          16.229999542236328,
+          5.27046537399292
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.85706214,
+          52.37833762
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 40.17726469039917,
+        "heightMetres": 16.229999542236328,
+        "depthMetres": 25.823522090911865,
+        "depthCoverage": 1.0206925727633147
+      },
+      "triangles": 20931,
+      "bytes": 268696,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "11abba35dd50876e",
+        "buildVersion": 3,
+        "bytes": 128288,
+        "triangles": 6602,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "11abba35dd50876e",
+        "buildVersion": 6,
+        "bytes": 11844,
+        "triangles": 283,
+        "cap": 320
+      }
+    },
+    "adr-263-271": {
+      "id": "adr-263-271",
+      "name": "Admiraal de Ruijterweg 263-271",
+      "modelUrl": "./models/adr-263-271.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012167066",
+        "NL.IMBAG.Pand.0363100012154198",
+        "NL.IMBAG.Pand.0363100012161475",
+        "NL.IMBAG.Pand.0363100012161496",
+        "NL.IMBAG.Pand.0363100012157588"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.85678817,
+          52.37864651
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 34.1,
+        "widthMetres": 25.3
+      },
+      "surveyed": {
+        "anchor": [
+          4.85678817,
+          52.37864651
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2022-12 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16.4,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1911,
+      "materialOverrides": {
+        "brick": "#94705f",
+        "greyBrick": "#806259",
+        "sandstone": "#a9734a",
+        "red": "#85543f",
+        "slate": "#5a5c5d",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#6d7478",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#454c4c"
+      },
+      "attribution": {
+        "title": "Admiraal de Ruijterweg 263-271 (1911)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8568737,
+                52.3787034
+              ],
+              [
+                4.8567016,
+                52.3786539
+              ],
+              [
+                4.8567219,
+                52.3786274
+              ],
+              [
+                4.8567485,
+                52.3786351
+              ],
+              [
+                4.8567688,
+                52.3786087
+              ],
+              [
+                4.8569144,
+                52.3786505
+              ],
+              [
+                4.8568737,
+                52.3787034
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8568331,
+                52.3787563
+              ],
+              [
+                4.8566876,
+                52.3787144
+              ],
+              [
+                4.8567079,
+                52.378688
+              ],
+              [
+                4.8566813,
+                52.3786803
+              ],
+              [
+                4.8567016,
+                52.3786539
+              ],
+              [
+                4.8568737,
+                52.3787034
+              ],
+              [
+                4.8568331,
+                52.3787563
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8567925,
+                52.3788091
+              ],
+              [
+                4.8566204,
+                52.3787596
+              ],
+              [
+                4.8566407,
+                52.3787332
+              ],
+              [
+                4.8566673,
+                52.3787408
+              ],
+              [
+                4.8566876,
+                52.3787144
+              ],
+              [
+                4.8568331,
+                52.3787563
+              ],
+              [
+                4.8567925,
+                52.3788091
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8567519,
+                52.378862
+              ],
+              [
+                4.8566063,
+                52.3788201
+              ],
+              [
+                4.8566266,
+                52.3787937
+              ],
+              [
+                4.8566001,
+                52.378786
+              ],
+              [
+                4.8566204,
+                52.3787596
+              ],
+              [
+                4.8567925,
+                52.3788091
+              ],
+              [
+                4.8567519,
+                52.378862
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8567113,
+                52.3789149
+              ],
+              [
+                4.8565398,
+                52.3788645
+              ],
+              [
+                4.8565594,
+                52.3788389
+              ],
+              [
+                4.856586,
+                52.3788466
+              ],
+              [
+                4.8566063,
+                52.3788201
+              ],
+              [
+                4.8567519,
+                52.378862
+              ],
+              [
+                4.8567113,
+                52.3789149
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -15.456868171691895,
+          0,
+          -30.08477210998535
+        ],
+        "max": [
+          8.887802124023438,
+          16.229999542236328,
+          4.439262866973877
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.85678817,
+          52.37864651
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 34.52403497695923,
+        "heightMetres": 16.229999542236328,
+        "depthMetres": 24.344670295715332,
+        "depthCoverage": 0.9622399326369696
+      },
+      "triangles": 14451,
+      "bytes": 192772,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "f283f819b4e1332d",
+        "buildVersion": 2,
+        "bytes": 94056,
+        "triangles": 4314
+      },
+      "lod2": {
+        "sourceHash": "f283f819b4e1332d",
+        "buildVersion": 6,
+        "bytes": 12680,
+        "triangles": 298,
+        "cap": 320
+      }
+    },
+    "adr-275-281": {
+      "id": "adr-275-281",
+      "name": "Admiraal de Ruijterweg 275-281",
+      "modelUrl": "./models/adr-275-281.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012162244",
+        "NL.IMBAG.Pand.0363100012159550",
+        "NL.IMBAG.Pand.0363100012166554",
+        "NL.IMBAG.Pand.0363100012157560"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.85643148,
+          52.37911842
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 30.2,
+        "widthMetres": 24.1
+      },
+      "surveyed": {
+        "anchor": [
+          4.85643148,
+          52.37911842
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2022-12 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 14.9,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1910,
+      "materialOverrides": {
+        "brick": "#94705f",
+        "greyBrick": "#87604f",
+        "sandstone": "#a67544",
+        "red": "#85543f",
+        "slate": "#5a5c5d",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#6d7478",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#454c4c"
+      },
+      "attribution": {
+        "title": "Admiraal de Ruijterweg 275-281 (1910)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8565114,
+                52.3791186
+              ],
+              [
+                4.8565205,
+                52.3791216
+              ],
+              [
+                4.8565253,
+                52.3791308
+              ],
+              [
+                4.8565199,
+                52.3791362
+              ],
+              [
+                4.8564799,
+                52.3791757
+              ],
+              [
+                4.8563115,
+                52.3791123
+              ],
+              [
+                4.8562725,
+                52.3790994
+              ],
+              [
+                4.8563109,
+                52.3790528
+              ],
+              [
+                4.8565114,
+                52.3791186
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8564799,
+                52.3791757
+              ],
+              [
+                4.8564296,
+                52.3792254
+              ],
+              [
+                4.8562709,
+                52.3791653
+              ],
+              [
+                4.8563006,
+                52.3791358
+              ],
+              [
+                4.8562913,
+                52.3791323
+              ],
+              [
+                4.8563115,
+                52.3791123
+              ],
+              [
+                4.8564799,
+                52.3791757
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8564296,
+                52.3792254
+              ],
+              [
+                4.8563794,
+                52.3792751
+              ],
+              [
+                4.8562113,
+                52.3792114
+              ],
+              [
+                4.8562317,
+                52.3791911
+              ],
+              [
+                4.8562411,
+                52.3791947
+              ],
+              [
+                4.8562709,
+                52.3791653
+              ],
+              [
+                4.8564296,
+                52.3792254
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8563794,
+                52.3792751
+              ],
+              [
+                4.8563292,
+                52.3793247
+              ],
+              [
+                4.8562068,
+                52.3792784
+              ],
+              [
+                4.8561704,
+                52.3792646
+              ],
+              [
+                4.8562033,
+                52.3792321
+              ],
+              [
+                4.8561939,
+                52.3792286
+              ],
+              [
+                4.8562113,
+                52.3792114
+              ],
+              [
+                4.8563794,
+                52.3792751
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -16.621915817260742,
+          0,
+          -23.228862762451172
+        ],
+        "max": [
+          6.459016799926758,
+          14.779999732971191,
+          7.629252910614014
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.85643148,
+          52.37911842
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 30.858115673065186,
+        "heightMetres": 14.779999732971191,
+        "depthMetres": 23.0809326171875,
+        "depthCoverage": 0.9577150463563278
+      },
+      "triangles": 16273,
+      "bytes": 214744,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "c6b320a13ca6898c",
+        "buildVersion": 2,
+        "bytes": 106920,
+        "triangles": 5067
+      },
+      "lod2": {
+        "sourceHash": "c6b320a13ca6898c",
+        "buildVersion": 6,
+        "bytes": 13548,
+        "triangles": 296,
+        "cap": 320
+      }
+    },
+    "adr-262-268": {
+      "id": "adr-262-268",
+      "name": "Admiraal de Ruijterweg 262-268",
+      "modelUrl": "./models/adr-262-268.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012160325",
+        "NL.IMBAG.Pand.0363100012162411",
+        "NL.IMBAG.Pand.0363100012157038",
+        "NL.IMBAG.Pand.0363100012166593"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.85725399,
+          52.3789112
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 31.5,
+        "widthMetres": 21.9
+      },
+      "surveyed": {
+        "anchor": [
+          4.85725399,
+          52.3789112
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2022-12 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 13.9,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1912,
+      "materialOverrides": {
+        "brick": "#96655a",
+        "greyBrick": "#6e5f59",
+        "sandstone": "#b39366",
+        "red": "#85543f",
+        "slate": "#5a5c5d",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#6d7478",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#8d9cab"
+      },
+      "attribution": {
+        "title": "Admiraal de Ruijterweg 262-268 (1912)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8572945,
+                52.3789571
+              ],
+              [
+                4.8571172,
+                52.3789029
+              ],
+              [
+                4.8571571,
+                52.3788539
+              ],
+              [
+                4.8572994,
+                52.3788974
+              ],
+              [
+                4.8573109,
+                52.3789009
+              ],
+              [
+                4.8572876,
+                52.3789295
+              ],
+              [
+                4.8573111,
+                52.3789367
+              ],
+              [
+                4.8572945,
+                52.3789571
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8572945,
+                52.3789571
+              ],
+              [
+                4.8572779,
+                52.3789774
+              ],
+              [
+                4.8572544,
+                52.3789702
+              ],
+              [
+                4.857231,
+                52.3789988
+              ],
+              [
+                4.8570772,
+                52.3789518
+              ],
+              [
+                4.8571172,
+                52.3789029
+              ],
+              [
+                4.8572945,
+                52.3789571
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8572134,
+                52.3790545
+              ],
+              [
+                4.8570373,
+                52.3790007
+              ],
+              [
+                4.8570772,
+                52.3789518
+              ],
+              [
+                4.857231,
+                52.3789988
+              ],
+              [
+                4.8572088,
+                52.379026
+              ],
+              [
+                4.857232,
+                52.3790338
+              ],
+              [
+                4.8572134,
+                52.3790545
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8571753,
+                52.3791374
+              ],
+              [
+                4.8570056,
+                52.3790806
+              ],
+              [
+                4.8569985,
+                52.3790783
+              ],
+              [
+                4.856997,
+                52.3790785
+              ],
+              [
+                4.8569883,
+                52.3790591
+              ],
+              [
+                4.8569899,
+                52.3790589
+              ],
+              [
+                4.8570373,
+                52.3790007
+              ],
+              [
+                4.8572134,
+                52.3790545
+              ],
+              [
+                4.8572411,
+                52.3790638
+              ],
+              [
+                4.8571753,
+                52.3791374
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -18.667329788208008,
+          0,
+          -25.58871078491211
+        ],
+        "max": [
+          3.687112331390381,
+          13.779999732971191,
+          6.368838310241699
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.85725399,
+          52.3789112
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 31.95754909515381,
+        "heightMetres": 13.779999732971191,
+        "depthMetres": 22.35444211959839,
+        "depthCoverage": 1.0207507817168215
+      },
+      "triangles": 15006,
+      "bytes": 200648,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "0e73e781ce6d70d2",
+        "buildVersion": 2,
+        "bytes": 107800,
+        "triangles": 4998
+      },
+      "lod2": {
+        "sourceHash": "0e73e781ce6d70d2",
+        "buildVersion": 6,
+        "bytes": 13108,
+        "triangles": 281,
+        "cap": 320
+      }
+    },
+    "adr-385-389": {
+      "id": "adr-385-389",
+      "name": "Admiraal de Ruijterweg 385-389",
+      "modelUrl": "./models/adr-385-389.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012156071",
+        "NL.IMBAG.Pand.0363100012164569",
+        "NL.IMBAG.Pand.0363100012158880"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.851535,
+          52.38222711
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 25.5,
+        "widthMetres": 23.2
+      },
+      "surveyed": {
+        "anchor": [
+          4.851535,
+          52.38222711
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2022-12 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16.5,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1912,
+      "materialOverrides": {
+        "brick": "#94675a",
+        "greyBrick": "#6e5f59",
+        "sandstone": "#b39366",
+        "red": "#85543f",
+        "slate": "#5a5c5d",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#6d7478",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#454c4c"
+      },
+      "attribution": {
+        "title": "Admiraal de Ruijterweg 385-389 (1912)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8516609,
+                52.3822539
+              ],
+              [
+                4.8515704,
+                52.382305
+              ],
+              [
+                4.8514509,
+                52.3822275
+              ],
+              [
+                4.8514468,
+                52.3822248
+              ],
+              [
+                4.8515365,
+                52.3821731
+              ],
+              [
+                4.8515445,
+                52.3821783
+              ],
+              [
+                4.8516609,
+                52.3822539
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8515704,
+                52.382305
+              ],
+              [
+                4.8514798,
+                52.3823544
+              ],
+              [
+                4.8514005,
+                52.382303
+              ],
+              [
+                4.8513943,
+                52.3822601
+              ],
+              [
+                4.8514509,
+                52.3822275
+              ],
+              [
+                4.8515704,
+                52.382305
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8514008,
+                52.3823959
+              ],
+              [
+                4.8513891,
+                52.382402
+              ],
+              [
+                4.8513791,
+                52.3823945
+              ],
+              [
+                4.851319,
+                52.3823492
+              ],
+              [
+                4.8514005,
+                52.382303
+              ],
+              [
+                4.8514798,
+                52.3823544
+              ],
+              [
+                4.8514008,
+                52.3823959
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -14.93986701965332,
+          0,
+          -19.871734619140625
+        ],
+        "max": [
+          8.900742530822754,
+          16.399999618530273,
+          5.484374046325684
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.851535,
+          52.38222711
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 25.35610866546631,
+        "heightMetres": 16.399999618530273,
+        "depthMetres": 23.840609550476074,
+        "depthCoverage": 1.0276124806239688
+      },
+      "triangles": 14144,
+      "bytes": 191960,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "d446dc298a0b03ec",
+        "buildVersion": 2,
+        "bytes": 97728,
+        "triangles": 4656
+      },
+      "lod2": {
+        "sourceHash": "d446dc298a0b03ec",
+        "buildVersion": 6,
+        "bytes": 12604,
+        "triangles": 307,
+        "cap": 320
       }
     }
   }

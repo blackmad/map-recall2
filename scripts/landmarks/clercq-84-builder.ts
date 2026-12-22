@@ -62,7 +62,7 @@ export function finish(p: Pen, holes: Pt[][], o: Rest) {
     spans = spans.flatMap(([a, z]) => ([[a, Math.min(z, q.l)], [Math.max(a, q.r), z]] as Pt[]).filter(([u, v]) => v - u > 0.12));
   }
   const line = [...(top.length && top[0][0] < x0 + 0.02 ? [] : [[x0, e] as Pt]), ...top, ...(top.length && top[top.length - 1][0] > W - 0.02 ? [] : [[W, e] as Pt])];
-  brickFront(p, k, [[x0, FOOT], [W, FOOT], ...line.reverse()], [...holes, ...attic]);
+  brickFront(p, k, [[x0, o.g.foot ?? FOOT], [W, o.g.foot ?? FOOT], ...line.reverse()], [...holes, ...attic]);
   for (const q of o.gables ?? []) {
     const own = attic.filter(h => h[0][0] > q.l && h[0][0] < q.r);
     gable(p, k, {top: q.line, foot: Math.min(e - 0.8, ...own.flat().map(v => v[1] - 0.15)), holes: own, coping: q.coping ?? STONE, ...(q.hoist ? {hoist: {t: (q.l + q.r) / 2, y: q.hoist}} : {})});

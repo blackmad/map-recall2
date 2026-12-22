@@ -507,12 +507,12 @@ export function hip(p: Pen, k: Look, s: Slope, t: number, to: number) {
 }
 
 /** A square-headed house door: a panelled leaf with a small light, a window over it. Adds its hole. */
-export function flatDoor(p: Pen, holes: Pt[][], k: Look, s: {t0: number; t1: number; leaf: Col}) {
-  const {t0, t1, leaf} = s, ring = rect(t0, t1, 0.12, 3.05);
+export function flatDoor(p: Pen, holes: Pt[][], k: Look, s: {t0: number; t1: number; leaf: Col; /** the top of the frame */ h?: number}) {
+  const {t0, t1, leaf} = s, h = s.h ?? 3.05, d = h - 3.05, ring = rect(t0, t1, 0.12, h);
   holes.push(ring);
-  p.slab(ring, -0.24, -0.12, k.frame, [rect(t0 + 0.06, t1 - 0.06, 0.14, 2.38), rect(t0 + 0.08, t1 - 0.08, 2.48, 2.97)], {rim: false});
-  p.slab(rect(t0 + 0.06, t1 - 0.06, 0.14, 2.38), -0.22, -0.16, leaf, [rect(t0 + 0.24, t1 - 0.24, 1.35, 2.1)], {rim: false});
+  p.slab(ring, -0.24, -0.12, k.frame, [rect(t0 + 0.06, t1 - 0.06, 0.14, 2.38 + d * 0.6), rect(t0 + 0.08, t1 - 0.08, 2.48 + d * 0.6, 2.97 + d)], {rim: false});
+  p.slab(rect(t0 + 0.06, t1 - 0.06, 0.14, 2.38 + d * 0.6), -0.22, -0.16, leaf, [rect(t0 + 0.24, t1 - 0.24, 1.35 + d * 0.3, 2.1 + d * 0.6)], {rim: false});
   p.box(t0 + 0.2, t1 - 0.2, 0.4, 1.1, -0.17, -0.14, leaf);
-  p.face(rect(t0 + 0.07, t1 - 0.07, 1.3, 2.98), [], -0.21, k.glass);
+  p.face(rect(t0 + 0.07, t1 - 0.07, 1.3 + d * 0.3, 2.98 + d), [], -0.21, k.glass);
   p.box(t0, t1, 0, 0.12, -0.24, 0.1, k.sill);
 }

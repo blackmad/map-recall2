@@ -9,6 +9,7 @@
 import type {BuildingTools} from './cultural-builders';
 import type {P2} from './hand-block-kit';
 import {ADMIRAAL_NORTH} from './admiraal-north-builder';
+import {ADMIRAAL_WEST} from './admiraal-west-builder';
 import * as T from 'three';
 import {blockBody, Pen, rect, type Look, type Pt, type Slope} from './amsterdam-1900/pieces';
 import {length, type Ground} from './clercq-95-builder';
@@ -147,5 +148,5 @@ export function buildAdmiraal74Row(_w: number, _d: number, b: BuildingTools) {
 export const ADMIRAAL: Record<string, (w: number, d: number, b: BuildingTools) => void> = {
   'adr-29-43': buildAdmiraal29Row, 'adr-45-55': buildAdmiraal45Row, 'adr-57-63': buildAdmiraal57Row, 'adr-65-71': buildAdmiraal65Row,
   'adr-73-77': buildAdmiraal73Row, 'adr-62-72': buildAdmiraal62Row, 'adr-74-82': buildAdmiraal74Row,
-  ...ADMIRAAL_NORTH,
+  ...ADMIRAAL_NORTH, ...ADMIRAAL_WEST,
 };

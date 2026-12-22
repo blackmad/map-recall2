@@ -309792,5 +309792,1747 @@
     ]
    ]
   }
+ },
+ {
+  "id": "adr-85-91",
+  "name": "Admiraal de Ruijterweg 85-91",
+  "modelUrl": "./models/adr-85-91.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012157646",
+   "NL.IMBAG.Pand.0363100012156407",
+   "NL.IMBAG.Pand.0363100012153250",
+   "NL.IMBAG.Pand.0363100012163410"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.85924582,
+    52.37158026
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 27.5,
+   "widthMetres": 21.4
+  },
+  "surveyed": {
+   "anchor": [
+    4.85924582,
+    52.37158026
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2022-12 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 13.9,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1910,
+  "materialOverrides": {
+   "brick": "#8c6a5c",
+   "greyBrick": "#6e5f59",
+   "sandstone": "#b39366",
+   "red": "#85543f",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#e4e1d6",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#7a5136",
+   "copper": "#55565a",
+   "stone": "#a5a49c",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#b39c70",
+   "glass": "#3b4448",
+   "blue": "#9fc7ba"
+  },
+  "attribution": {
+   "title": "Admiraal de Ruijterweg 85-91 (1910)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8590683,
+       52.3715337
+      ],
+      [
+       4.8593333,
+       52.3715643
+      ],
+      [
+       4.8593342,
+       52.3715638
+      ],
+      [
+       4.8593502,
+       52.3715781
+      ],
+      [
+       4.8593493,
+       52.3715786
+      ],
+      [
+       4.8593398,
+       52.37161
+      ],
+      [
+       4.8593392,
+       52.3716099
+      ],
+      [
+       4.8593354,
+       52.3716222
+      ],
+      [
+       4.8591349,
+       52.3715987
+      ],
+      [
+       4.8590513,
+       52.3715891
+      ],
+      [
+       4.8590681,
+       52.3715344
+      ],
+      [
+       4.8590683,
+       52.3715337
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8593186,
+       52.3716752
+      ],
+      [
+       4.8591181,
+       52.3716518
+      ],
+      [
+       4.8590443,
+       52.3716432
+      ],
+      [
+       4.8590347,
+       52.3716421
+      ],
+      [
+       4.8590512,
+       52.3715886
+      ],
+      [
+       4.8591348,
+       52.3715983
+      ],
+      [
+       4.8593352,
+       52.3716217
+      ],
+      [
+       4.8593186,
+       52.3716752
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8593019,
+       52.3717287
+      ],
+      [
+       4.8591014,
+       52.3717053
+      ],
+      [
+       4.8591181,
+       52.3716518
+      ],
+      [
+       4.8593186,
+       52.3716752
+      ],
+      [
+       4.8593019,
+       52.3717287
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8592852,
+       52.3717822
+      ],
+      [
+       4.8591026,
+       52.3717609
+      ],
+      [
+       4.8591023,
+       52.3717618
+      ],
+      [
+       4.8590844,
+       52.3717597
+      ],
+      [
+       4.8590847,
+       52.3717588
+      ],
+      [
+       4.8591014,
+       52.3717053
+      ],
+      [
+       4.8593019,
+       52.3717287
+      ],
+      [
+       4.8592852,
+       52.3717822
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "adr-154-160",
+  "name": "Admiraal de Ruijterweg 154-160",
+  "modelUrl": "./models/adr-154-160.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012161730",
+   "NL.IMBAG.Pand.0363100012159170",
+   "NL.IMBAG.Pand.0363100012163409",
+   "NL.IMBAG.Pand.0363100012167183"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.85898078,
+    52.37425619
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 33.9,
+   "widthMetres": 16.9
+  },
+  "surveyed": {
+   "anchor": [
+    4.85898078,
+    52.37425619
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2022-12 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 17.2,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1911,
+  "materialOverrides": {
+   "brick": "#94705f",
+   "greyBrick": "#6b574f",
+   "sandstone": "#b39366",
+   "red": "#85543f",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#e4e1d6",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#7a5136",
+   "copper": "#55565a",
+   "stone": "#a5a49c",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#b39c70",
+   "glass": "#3b4448",
+   "blue": "#434a50"
+  },
+  "attribution": {
+   "title": "Admiraal de Ruijterweg 154-160 (1911)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8590323,
+       52.3743068
+      ],
+      [
+       4.8588701,
+       52.3742879
+      ],
+      [
+       4.8588925,
+       52.3742159
+      ],
+      [
+       4.8590546,
+       52.3742347
+      ],
+      [
+       4.8590544,
+       52.3742356
+      ],
+      [
+       4.8590323,
+       52.3743068
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.85901,
+       52.3743788
+      ],
+      [
+       4.8588478,
+       52.37436
+      ],
+      [
+       4.8588701,
+       52.3742879
+      ],
+      [
+       4.8590323,
+       52.3743068
+      ],
+      [
+       4.85901,
+       52.3743788
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8589876,
+       52.3744509
+      ],
+      [
+       4.8588254,
+       52.374432
+      ],
+      [
+       4.8588478,
+       52.37436
+      ],
+      [
+       4.85901,
+       52.3743789
+      ],
+      [
+       4.8589876,
+       52.3744509
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8589465,
+       52.3745208
+      ],
+      [
+       4.858803,
+       52.3745041
+      ],
+      [
+       4.8588254,
+       52.374432
+      ],
+      [
+       4.8589876,
+       52.3744509
+      ],
+      [
+       4.8589798,
+       52.374476
+      ],
+      [
+       4.8589611,
+       52.3744738
+      ],
+      [
+       4.8589465,
+       52.3745208
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "adr-221-227",
+  "name": "Admiraal de Ruijterweg 221-227",
+  "modelUrl": "./models/adr-221-227.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012163283",
+   "NL.IMBAG.Pand.0363100012161571",
+   "NL.IMBAG.Pand.0363100012155330",
+   "NL.IMBAG.Pand.0363100012157411"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.85753288,
+    52.37722694
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 36.8,
+   "widthMetres": 17.5
+  },
+  "surveyed": {
+   "anchor": [
+    4.85753288,
+    52.37722694
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2022-12 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 16.7,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1912,
+  "materialOverrides": {
+   "brick": "#8f5f50",
+   "greyBrick": "#6e5f59",
+   "sandstone": "#b39366",
+   "red": "#85543f",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#e4e1d6",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#7a5136",
+   "copper": "#55565a",
+   "stone": "#a5a49c",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#b39c70",
+   "glass": "#3b4448",
+   "blue": "#454c4c"
+  },
+  "attribution": {
+   "title": "Admiraal de Ruijterweg 221-227 (1912)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8575795,
+       52.3772736
+      ],
+      [
+       4.8574613,
+       52.3772593
+      ],
+      [
+       4.8574857,
+       52.3771805
+      ],
+      [
+       4.8576051,
+       52.3771943
+      ],
+      [
+       4.8575795,
+       52.3772736
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8575539,
+       52.3773529
+      ],
+      [
+       4.8573961,
+       52.3773338
+      ],
+      [
+       4.8574083,
+       52.3772962
+      ],
+      [
+       4.8574432,
+       52.3772809
+      ],
+      [
+       4.8574505,
+       52.377258
+      ],
+      [
+       4.8574613,
+       52.3772593
+      ],
+      [
+       4.8575795,
+       52.3772736
+      ],
+      [
+       4.8575539,
+       52.3773529
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8575283,
+       52.3774321
+      ],
+      [
+       4.8573706,
+       52.3774131
+      ],
+      [
+       4.8573961,
+       52.3773338
+      ],
+      [
+       4.8575539,
+       52.3773529
+      ],
+      [
+       4.8575283,
+       52.3774321
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8575028,
+       52.3775114
+      ],
+      [
+       4.857345,
+       52.3774923
+      ],
+      [
+       4.8573706,
+       52.3774131
+      ],
+      [
+       4.8575283,
+       52.3774321
+      ],
+      [
+       4.8575028,
+       52.3775114
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "adr-251-261",
+  "name": "Admiraal de Ruijterweg 251-261",
+  "modelUrl": "./models/adr-251-261.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012108020",
+   "NL.IMBAG.Pand.0363100012166109",
+   "NL.IMBAG.Pand.0363100012155359",
+   "NL.IMBAG.Pand.0363100012166057",
+   "NL.IMBAG.Pand.0363100012156736",
+   "NL.IMBAG.Pand.0363100012162223"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.85706214,
+    52.37833762
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 39.9,
+   "widthMetres": 25.3
+  },
+  "surveyed": {
+   "anchor": [
+    4.85706214,
+    52.37833762
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2022-12 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 16.4,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1911,
+  "materialOverrides": {
+   "brick": "#94705f",
+   "greyBrick": "#806259",
+   "sandstone": "#a9734a",
+   "red": "#85543f",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#e4e1d6",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#7a5136",
+   "copper": "#55565a",
+   "stone": "#a5a49c",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#b39c70",
+   "glass": "#3b4448",
+   "blue": "#454c4c"
+  },
+  "attribution": {
+   "title": "Admiraal de Ruijterweg 251-261 (1911)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8571031,
+       52.3783817
+      ],
+      [
+       4.8569256,
+       52.3783401
+      ],
+      [
+       4.8569422,
+       52.3783132
+      ],
+      [
+       4.8569697,
+       52.3783195
+      ],
+      [
+       4.8569863,
+       52.3782925
+      ],
+      [
+       4.8571371,
+       52.3783263
+      ],
+      [
+       4.8571336,
+       52.3783323
+      ],
+      [
+       4.85713,
+       52.3783382
+      ],
+      [
+       4.8571264,
+       52.3783441
+      ],
+      [
+       4.8571187,
+       52.3783566
+      ],
+      [
+       4.8571109,
+       52.3783692
+      ],
+      [
+       4.8571031,
+       52.3783817
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8570683,
+       52.3784364
+      ],
+      [
+       4.856919,
+       52.3784001
+      ],
+      [
+       4.856936,
+       52.3783733
+      ],
+      [
+       4.8569086,
+       52.3783668
+      ],
+      [
+       4.8569256,
+       52.3783401
+      ],
+      [
+       4.8571031,
+       52.3783817
+      ],
+      [
+       4.8570978,
+       52.3783902
+      ],
+      [
+       4.8570925,
+       52.3783986
+      ],
+      [
+       4.8570872,
+       52.378407
+      ],
+      [
+       4.8570818,
+       52.3784154
+      ],
+      [
+       4.8570764,
+       52.3784238
+      ],
+      [
+       4.857071,
+       52.3784322
+      ],
+      [
+       4.8570683,
+       52.3784364
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8570325,
+       52.3784907
+      ],
+      [
+       4.8568566,
+       52.3784466
+      ],
+      [
+       4.8568742,
+       52.37842
+      ],
+      [
+       4.8569014,
+       52.3784267
+      ],
+      [
+       4.856919,
+       52.3784001
+      ],
+      [
+       4.8570683,
+       52.3784364
+      ],
+      [
+       4.8570656,
+       52.3784405
+      ],
+      [
+       4.8570601,
+       52.3784489
+      ],
+      [
+       4.8570546,
+       52.3784573
+      ],
+      [
+       4.8570491,
+       52.3784657
+      ],
+      [
+       4.8570436,
+       52.378474
+      ],
+      [
+       4.8570381,
+       52.3784824
+      ],
+      [
+       4.8570325,
+       52.3784907
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8569956,
+       52.3785448
+      ],
+      [
+       4.8568501,
+       52.3785029
+      ],
+      [
+       4.8568669,
+       52.3784782
+      ],
+      [
+       4.8568398,
+       52.3784712
+      ],
+      [
+       4.8568566,
+       52.3784466
+      ],
+      [
+       4.8570325,
+       52.3784907
+      ],
+      [
+       4.8570264,
+       52.3784997
+      ],
+      [
+       4.8570203,
+       52.3785088
+      ],
+      [
+       4.8570142,
+       52.3785178
+      ],
+      [
+       4.857008,
+       52.3785268
+      ],
+      [
+       4.8570018,
+       52.3785358
+      ],
+      [
+       4.8569956,
+       52.3785448
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.856955,
+       52.3785977
+      ],
+      [
+       4.8567829,
+       52.3785481
+      ],
+      [
+       4.8568032,
+       52.3785217
+      ],
+      [
+       4.8568298,
+       52.3785294
+      ],
+      [
+       4.8568501,
+       52.3785029
+      ],
+      [
+       4.8569956,
+       52.3785448
+      ],
+      [
+       4.856955,
+       52.3785977
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8569144,
+       52.3786505
+      ],
+      [
+       4.8567688,
+       52.3786087
+      ],
+      [
+       4.8567891,
+       52.3785822
+      ],
+      [
+       4.8567626,
+       52.3785746
+      ],
+      [
+       4.8567829,
+       52.3785481
+      ],
+      [
+       4.856955,
+       52.3785977
+      ],
+      [
+       4.8569144,
+       52.3786505
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "adr-263-271",
+  "name": "Admiraal de Ruijterweg 263-271",
+  "modelUrl": "./models/adr-263-271.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012167066",
+   "NL.IMBAG.Pand.0363100012154198",
+   "NL.IMBAG.Pand.0363100012161475",
+   "NL.IMBAG.Pand.0363100012161496",
+   "NL.IMBAG.Pand.0363100012157588"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.85678817,
+    52.37864651
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 34.1,
+   "widthMetres": 25.3
+  },
+  "surveyed": {
+   "anchor": [
+    4.85678817,
+    52.37864651
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2022-12 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 16.4,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1911,
+  "materialOverrides": {
+   "brick": "#94705f",
+   "greyBrick": "#806259",
+   "sandstone": "#a9734a",
+   "red": "#85543f",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#e4e1d6",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#7a5136",
+   "copper": "#55565a",
+   "stone": "#a5a49c",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#b39c70",
+   "glass": "#3b4448",
+   "blue": "#454c4c"
+  },
+  "attribution": {
+   "title": "Admiraal de Ruijterweg 263-271 (1911)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8568737,
+       52.3787034
+      ],
+      [
+       4.8567016,
+       52.3786539
+      ],
+      [
+       4.8567219,
+       52.3786274
+      ],
+      [
+       4.8567485,
+       52.3786351
+      ],
+      [
+       4.8567688,
+       52.3786087
+      ],
+      [
+       4.8569144,
+       52.3786505
+      ],
+      [
+       4.8568737,
+       52.3787034
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8568331,
+       52.3787563
+      ],
+      [
+       4.8566876,
+       52.3787144
+      ],
+      [
+       4.8567079,
+       52.378688
+      ],
+      [
+       4.8566813,
+       52.3786803
+      ],
+      [
+       4.8567016,
+       52.3786539
+      ],
+      [
+       4.8568737,
+       52.3787034
+      ],
+      [
+       4.8568331,
+       52.3787563
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8567925,
+       52.3788091
+      ],
+      [
+       4.8566204,
+       52.3787596
+      ],
+      [
+       4.8566407,
+       52.3787332
+      ],
+      [
+       4.8566673,
+       52.3787408
+      ],
+      [
+       4.8566876,
+       52.3787144
+      ],
+      [
+       4.8568331,
+       52.3787563
+      ],
+      [
+       4.8567925,
+       52.3788091
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8567519,
+       52.378862
+      ],
+      [
+       4.8566063,
+       52.3788201
+      ],
+      [
+       4.8566266,
+       52.3787937
+      ],
+      [
+       4.8566001,
+       52.378786
+      ],
+      [
+       4.8566204,
+       52.3787596
+      ],
+      [
+       4.8567925,
+       52.3788091
+      ],
+      [
+       4.8567519,
+       52.378862
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8567113,
+       52.3789149
+      ],
+      [
+       4.8565398,
+       52.3788645
+      ],
+      [
+       4.8565594,
+       52.3788389
+      ],
+      [
+       4.856586,
+       52.3788466
+      ],
+      [
+       4.8566063,
+       52.3788201
+      ],
+      [
+       4.8567519,
+       52.378862
+      ],
+      [
+       4.8567113,
+       52.3789149
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "adr-275-281",
+  "name": "Admiraal de Ruijterweg 275-281",
+  "modelUrl": "./models/adr-275-281.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012162244",
+   "NL.IMBAG.Pand.0363100012159550",
+   "NL.IMBAG.Pand.0363100012166554",
+   "NL.IMBAG.Pand.0363100012157560"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.85643148,
+    52.37911842
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 30.2,
+   "widthMetres": 24.1
+  },
+  "surveyed": {
+   "anchor": [
+    4.85643148,
+    52.37911842
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2022-12 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 14.9,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1910,
+  "materialOverrides": {
+   "brick": "#94705f",
+   "greyBrick": "#87604f",
+   "sandstone": "#a67544",
+   "red": "#85543f",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#e4e1d6",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#7a5136",
+   "copper": "#55565a",
+   "stone": "#a5a49c",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#b39c70",
+   "glass": "#3b4448",
+   "blue": "#454c4c"
+  },
+  "attribution": {
+   "title": "Admiraal de Ruijterweg 275-281 (1910)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8565114,
+       52.3791186
+      ],
+      [
+       4.8565205,
+       52.3791216
+      ],
+      [
+       4.8565253,
+       52.3791308
+      ],
+      [
+       4.8565199,
+       52.3791362
+      ],
+      [
+       4.8564799,
+       52.3791757
+      ],
+      [
+       4.8563115,
+       52.3791123
+      ],
+      [
+       4.8562725,
+       52.3790994
+      ],
+      [
+       4.8563109,
+       52.3790528
+      ],
+      [
+       4.8565114,
+       52.3791186
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8564799,
+       52.3791757
+      ],
+      [
+       4.8564296,
+       52.3792254
+      ],
+      [
+       4.8562709,
+       52.3791653
+      ],
+      [
+       4.8563006,
+       52.3791358
+      ],
+      [
+       4.8562913,
+       52.3791323
+      ],
+      [
+       4.8563115,
+       52.3791123
+      ],
+      [
+       4.8564799,
+       52.3791757
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8564296,
+       52.3792254
+      ],
+      [
+       4.8563794,
+       52.3792751
+      ],
+      [
+       4.8562113,
+       52.3792114
+      ],
+      [
+       4.8562317,
+       52.3791911
+      ],
+      [
+       4.8562411,
+       52.3791947
+      ],
+      [
+       4.8562709,
+       52.3791653
+      ],
+      [
+       4.8564296,
+       52.3792254
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8563794,
+       52.3792751
+      ],
+      [
+       4.8563292,
+       52.3793247
+      ],
+      [
+       4.8562068,
+       52.3792784
+      ],
+      [
+       4.8561704,
+       52.3792646
+      ],
+      [
+       4.8562033,
+       52.3792321
+      ],
+      [
+       4.8561939,
+       52.3792286
+      ],
+      [
+       4.8562113,
+       52.3792114
+      ],
+      [
+       4.8563794,
+       52.3792751
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "adr-262-268",
+  "name": "Admiraal de Ruijterweg 262-268",
+  "modelUrl": "./models/adr-262-268.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012160325",
+   "NL.IMBAG.Pand.0363100012162411",
+   "NL.IMBAG.Pand.0363100012157038",
+   "NL.IMBAG.Pand.0363100012166593"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.85725399,
+    52.3789112
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 31.5,
+   "widthMetres": 21.9
+  },
+  "surveyed": {
+   "anchor": [
+    4.85725399,
+    52.3789112
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2022-12 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 13.9,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1912,
+  "materialOverrides": {
+   "brick": "#96655a",
+   "greyBrick": "#6e5f59",
+   "sandstone": "#b39366",
+   "red": "#85543f",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#e4e1d6",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#7a5136",
+   "copper": "#55565a",
+   "stone": "#a5a49c",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#b39c70",
+   "glass": "#3b4448",
+   "blue": "#8d9cab"
+  },
+  "attribution": {
+   "title": "Admiraal de Ruijterweg 262-268 (1912)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8572945,
+       52.3789571
+      ],
+      [
+       4.8571172,
+       52.3789029
+      ],
+      [
+       4.8571571,
+       52.3788539
+      ],
+      [
+       4.8572994,
+       52.3788974
+      ],
+      [
+       4.8573109,
+       52.3789009
+      ],
+      [
+       4.8572876,
+       52.3789295
+      ],
+      [
+       4.8573111,
+       52.3789367
+      ],
+      [
+       4.8572945,
+       52.3789571
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8572945,
+       52.3789571
+      ],
+      [
+       4.8572779,
+       52.3789774
+      ],
+      [
+       4.8572544,
+       52.3789702
+      ],
+      [
+       4.857231,
+       52.3789988
+      ],
+      [
+       4.8570772,
+       52.3789518
+      ],
+      [
+       4.8571172,
+       52.3789029
+      ],
+      [
+       4.8572945,
+       52.3789571
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8572134,
+       52.3790545
+      ],
+      [
+       4.8570373,
+       52.3790007
+      ],
+      [
+       4.8570772,
+       52.3789518
+      ],
+      [
+       4.857231,
+       52.3789988
+      ],
+      [
+       4.8572088,
+       52.379026
+      ],
+      [
+       4.857232,
+       52.3790338
+      ],
+      [
+       4.8572134,
+       52.3790545
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8571753,
+       52.3791374
+      ],
+      [
+       4.8570056,
+       52.3790806
+      ],
+      [
+       4.8569985,
+       52.3790783
+      ],
+      [
+       4.856997,
+       52.3790785
+      ],
+      [
+       4.8569883,
+       52.3790591
+      ],
+      [
+       4.8569899,
+       52.3790589
+      ],
+      [
+       4.8570373,
+       52.3790007
+      ],
+      [
+       4.8572134,
+       52.3790545
+      ],
+      [
+       4.8572411,
+       52.3790638
+      ],
+      [
+       4.8571753,
+       52.3791374
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "adr-385-389",
+  "name": "Admiraal de Ruijterweg 385-389",
+  "modelUrl": "./models/adr-385-389.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012156071",
+   "NL.IMBAG.Pand.0363100012164569",
+   "NL.IMBAG.Pand.0363100012158880"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.851535,
+    52.38222711
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 25.5,
+   "widthMetres": 23.2
+  },
+  "surveyed": {
+   "anchor": [
+    4.851535,
+    52.38222711
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2022-12 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 16.5,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1912,
+  "materialOverrides": {
+   "brick": "#94675a",
+   "greyBrick": "#6e5f59",
+   "sandstone": "#b39366",
+   "red": "#85543f",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#e4e1d6",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#7a5136",
+   "copper": "#55565a",
+   "stone": "#a5a49c",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#b39c70",
+   "glass": "#3b4448",
+   "blue": "#454c4c"
+  },
+  "attribution": {
+   "title": "Admiraal de Ruijterweg 385-389 (1912)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8516609,
+       52.3822539
+      ],
+      [
+       4.8515704,
+       52.382305
+      ],
+      [
+       4.8514509,
+       52.3822275
+      ],
+      [
+       4.8514468,
+       52.3822248
+      ],
+      [
+       4.8515365,
+       52.3821731
+      ],
+      [
+       4.8515445,
+       52.3821783
+      ],
+      [
+       4.8516609,
+       52.3822539
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8515704,
+       52.382305
+      ],
+      [
+       4.8514798,
+       52.3823544
+      ],
+      [
+       4.8514005,
+       52.382303
+      ],
+      [
+       4.8513943,
+       52.3822601
+      ],
+      [
+       4.8514509,
+       52.3822275
+      ],
+      [
+       4.8515704,
+       52.382305
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8514008,
+       52.3823959
+      ],
+      [
+       4.8513891,
+       52.382402
+      ],
+      [
+       4.8513791,
+       52.3823945
+      ],
+      [
+       4.851319,
+       52.3823492
+      ],
+      [
+       4.8514005,
+       52.382303
+      ],
+      [
+       4.8514798,
+       52.3823544
+      ],
+      [
+       4.8514008,
+       52.3823959
+      ]
+     ]
+    ]
+   ]
+  }
  }
 ]
