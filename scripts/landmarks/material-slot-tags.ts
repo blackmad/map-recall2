@@ -180,6 +180,25 @@ const LOOY_TAGS: Readonly<Record<string, SlotTag>> = {
   bronze: {slot: 'door', measured: '#2c4a3e', why: 'the dark green portiek doors and bell panels'},
   dark: {slot: 'paint', measured: '#1e1d1c', why: 'the iron gates of the gateway'},
 };
+/** De Clercqstraat 79-93 (1905, clercq-79-builder.ts). Set by eye beside nos. 95-109 on the same panoramas. */
+const CLERCQ_79_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#77655c', why: 'the eight brown fronts of 1905'},
+  greyBrick: {slot: 'brick', measured: '#66564f', why: 'arches, lintels and the toothed course'},
+  red: {slot: 'roofTile', measured: '#8a5443', why: 'red pantiles of nos. 91 and 93'},
+  slate: {slot: 'slate', measured: '#4a4645', why: 'dark mansards of nos. 79 to 89'},
+  sandstone: {slot: 'paint', measured: '#cbb79a', why: 'the striped terrace awning on the canal side'},
+  ochre: {slot: 'paint', measured: '#dfdccf', why: 'white dormers and the small blocks under the gutter'},
+  gold: {slot: 'brick', measured: '#77655c', why: 'brickwork under the door arches'},
+  white: {slot: 'paint', measured: '#e4e1d6', why: 'painted shop fronts, gutters, dormers, the bay window of no. 91'},
+  frame: {slot: 'frame', measured: '#e2e0d4', why: 'window frames'},
+  green: {slot: 'paint', measured: '#2b3230', why: 'house doors'},
+  copper: {slot: 'slate', measured: '#55565a', why: 'flat roofs'},
+  stone: {slot: 'stone', measured: '#a5a49c', why: 'grey stone bands, springers, sills, balcony slabs'},
+  concrete: {slot: 'paint', measured: '#4a4e52', why: 'dark grey shop fronts and plinths'},
+  dark: {slot: 'paint', measured: '#1f2422', why: 'ironwork'},
+  pink: {slot: 'slate', measured: '#938974', why: 'lead edge along the flat roofs'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 /** De Clercqstraat 95-109 (1905, clercq-95-builder.ts). Measured on the panoramas of 2025-06-18 and 2025-07-31 against white paint in the same picture. */
 const CLERCQ_95_TAGS: Readonly<Record<string, SlotTag>> = {
   brick: {slot: 'brick', measured: '#80645a', why: 'the eight fronts of 1905'},
@@ -1686,6 +1705,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'loogman-amstelkade': LOOGMAN_TAGS,
   'clercq-24-40': CLERCQ_ROW_TAGS,
   'clercq-95-109': CLERCQ_95_TAGS,
+  'clercq-79-93': CLERCQ_79_TAGS,
   'looy-hugo-de-grootkade': LOOY_TAGS,
   'looy-van-reigersbergenstraat': LOOY_TAGS,
   'looy-van-houweningenstraat': LOOY_TAGS,

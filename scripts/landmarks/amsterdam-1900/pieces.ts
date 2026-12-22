@@ -149,10 +149,11 @@ export function archRing(p: Pen, h: Hole, c: Col, o: {th?: number; reach?: numbe
 /** Glazing depth behind the wall face. */
 const D = 0.1;
 
-/** A sash window in a square frame under a brick arch: frame, sashes with the transom a third down, stone sill. Adds its hole. */
-export function sashWindow(p: Pen, holes: Pt[][], k: Look, s: {t: number; w: number; sill: number; head: number; rise?: number; rail?: boolean;
+/** A sash window in a square frame under a brick arch: frame, sashes with the transom a third down, stone sill. `gap` is the brickwork
+ *  between the frame and the spring of the arch. Adds its hole. */
+export function sashWindow(p: Pen, holes: Pt[][], k: Look, s: {t: number; w: number; sill: number; head: number; rise?: number; gap?: number; rail?: boolean;
   ring?: Parameters<typeof archRing>[3]; fill?: Col}) {
-  const rise = s.rise ?? 0.21, h: Hole = {t: s.t, w: s.w, sill: s.sill, spring: s.head + 0.04, crown: s.head + 0.04 + rise};
+  const rise = s.rise ?? 0.21, spring = s.head + (s.gap ?? 0.04), h: Hole = {t: s.t, w: s.w, sill: s.sill, spring, crown: spring + rise};
   const a = s.t - s.w / 2, z = s.t + s.w / 2, tr = s.head - (s.head - s.sill) * 0.315;
   holes.push(holeRing(h));
   p.slab(rect(a, z, s.sill, s.head), -D - 0.12, -D, k.frame, [rect(a + 0.07, z - 0.07, s.sill + 0.07, s.head - 0.07)], {rim: false});
@@ -184,6 +185,17 @@ export function balconyDoors(p: Pen, holes: Pt[][], k: Look, s: {t: number; w: n
   p.face(rect(a + 0.06, z - 0.06, s.foot + 0.04, s.head - 0.06), [], -D - 0.115, k.glass);
   overFrame(p, h, s.head, s.fill ?? k.wall);
   archRing(p, h, k.arch, s.ring);
+}
+
+/** Balcony doors between two side lights in one wide timber frame, a row of small panes over all three. Adds its hole. */
+export function tripleDoors(p: Pen, holes: Pt[][], k: Look, s: {t: number; w: number; foot: number; head: number}) {
+  const a = s.t - s.w / 2, z = s.t + s.w / 2, tr = s.head - 0.62, d = 0.52, ring = rect(a, z, s.foot, s.head), low = s.foot + 0.42;
+  holes.push(ring);
+  p.slab(ring, -D - 0.12, -D, k.frame, [rect(a + 0.08, s.t - d - 0.04, tr + 0.05, s.head - 0.08), rect(s.t - d + 0.04, s.t + d - 0.04, tr + 0.05, s.head - 0.08), rect(s.t + d + 0.04, z - 0.08, tr + 0.05, s.head - 0.08),
+    rect(a + 0.08, s.t - d - 0.04, low, tr - 0.05), rect(s.t - d + 0.1, s.t - 0.06, low, tr - 0.05), rect(s.t + 0.06, s.t + d - 0.1, low, tr - 0.05), rect(s.t + d + 0.04, z - 0.08, low, tr - 0.05)], {rim: false});
+  for (let i = 1; i < 8; i++) p.box(a + s.w * i / 8 - 0.012, a + s.w * i / 8 + 0.012, tr + 0.05, s.head - 0.08, -D - 0.1, -D - 0.05, k.frame);
+  p.face(rect(a + 0.06, z - 0.06, low - 0.02, s.head - 0.06), [], -D - 0.115, k.glass);
+  p.box(a - 0.05, z + 0.05, s.head, s.head + 0.22, 0, 0.04, k.arch);
 }
 
 /** A round- or segment-headed light whose frame follows the arch. `bars`: a transom at the spring and a post below it. Adds its hole. */
@@ -369,7 +381,7 @@ export function brickEaves(p: Pen, k: Look, t0: number, t1: number, y: number, s
 
 /** A white timber dormer on the mansard under its own pointed roof, with a hoist beam. */
 export function dormer(p: Pen, k: Look, s: Slope, d: {t: number; w: number; y0: number; y1: number}) {
-  const {t, w, y0, y1} = d, a = t - w / 2, z = t + w / 2, o = -0.18, back = -s.lean - 1.2, ridge = y1 + 0.42, e = 0.24;
+  const {t, w, y0, y1} = d, a = t - w / 2, z = t + w / 2, o = 0.02, back = -s.lean - 1.2, ridge = y1 + 0.42, e = 0.24;
   p.slab([[a, y0], [z, y0], [z, y1], [t, ridge - 0.08], [a, y1]], o - 0.1, o, k.trim, [rect(a + 0.13, z - 0.13, y0 + 0.12, y1 - 0.1)]);
   p.face(rect(a + 0.12, z - 0.12, y0 + 0.1, y1 - 0.08), [], o - 0.08, k.glass);
   p.box(t - 0.04, t + 0.04, y0 + 0.1, y1 - 0.1, o - 0.07, o - 0.01, k.frame);

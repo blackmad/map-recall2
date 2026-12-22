@@ -14,10 +14,10 @@ const K: Look = {wall: 'brick', arch: 'greyBrick', frame: 'frame', sash: 'frame'
 const STONE: Col = 'stone', BAND: Col = 'blue', TILE: Col = 'gold', PAINT: Col = 'white', DOOR: Col = 'green';
 const MAIN = 'De Clercqstraat';
 
-const S = [{sill: 4.5, head: 6.62, floor: 4.08}, {sill: 7.74, head: 9.94, floor: 7.38}, {sill: 11.04, head: 13.14, floor: 10.84}];
+export const S = [{sill: 4.5, head: 6.62, floor: 4.08}, {sill: 7.74, head: 9.94, floor: 7.38}, {sill: 11.04, head: 13.14, floor: 10.84}];
 const BANDS = [4.4, 5.86, 7.64, 9.22, 10.92, 12.55];
-const FOOT = 4.0, E = 14.45, ROOF: Slope = {eaves: E, roof: 16.15, lean: 0.95};
-const length = (f: HouseFrame) => Math.hypot(f.b[0] - f.a[0], f.b[1] - f.a[1]);
+export const FOOT = 4.0, E = 14.45, ROOF: Slope = {eaves: E, roof: 16.15, lean: 0.95};
+export const length = (f: HouseFrame) => Math.hypot(f.b[0] - f.a[0], f.b[1] - f.a[1]);
 
 /** One column of windows: arched over a tiled field on the first two floors, straight-headed on the third. */
 function windows(p: Pen, holes: Pt[][], t: number, w = 1.1, floors = S) {
@@ -29,7 +29,7 @@ function windows(p: Pen, holes: Pt[][], t: number, w = 1.1, floors = S) {
   }
 }
 /** One column of balcony doors, each under the slab of the next. */
-function doors(p: Pen, holes: Pt[][], t: number, w = 1.12, wide = 1.8, floors = S, corbel: 'brick' | 'bracket' = 'bracket', k: Look = {...K, sill: STONE}) {
+export function doors(p: Pen, holes: Pt[][], t: number, w = 1.12, wide = 1.8, floors = S, corbel: 'brick' | 'bracket' = 'bracket', k: Look = {...K, sill: STONE}) {
   for (const s of floors) {
     balconyDoors(p, holes, K, {t, w, foot: s.floor + 0.02, head: s.head, rise: 0.03, ring: {th: 0.2, reach: w / 2 + 0.02}});
     balcony(p, k, {t, w: wide, top: s.floor, corbel});
@@ -38,9 +38,9 @@ function doors(p: Pen, holes: Pt[][], t: number, w = 1.12, wide = 1.8, floors = 
 
 interface Shop {t0: number; t1: number; y0: number; y1: number; col: Col; fascia?: number; blocks?: boolean}
 interface Door {t0: number; t1: number; hood?: boolean; leaf?: Col}
-interface Ground {paint?: Pt[]; col?: Col; shops?: Shop[]; doors?: Door[]; windows?: {t: number; w: number; sill: number; head: number; arch?: boolean}[]; street?: string}
+export interface Ground {paint?: Pt[]; col?: Col; shops?: Shop[]; doors?: Door[]; windows?: {t: number; w: number; sill: number; head: number; arch?: boolean}[]; street?: string}
 /** The ground storey: brick, painted where the photos show paint, a dark plinth, the shop's opening and the arched house doors. */
-function ground(p: Pen, W: number, g: Ground, t0 = 0) {
+export function ground(p: Pen, W: number, g: Ground, t0 = 0) {
   const holes: Pt[][] = [];
   for (const d of g.doors ?? []) archedDoor(p, holes, K, {t0: d.t0, t1: d.t1, hood: d.hood, leaf: d.leaf ?? DOOR, tile: TILE, stone: STONE});
   for (const w of g.windows ?? []) { sashWindow(p, holes, K, {...w, rise: w.arch === false ? 0.03 : 0.3, fill: TILE, ring: {th: 0.16}}); if (w.arch !== false) springers(p, {t: w.t, w: w.w, sill: w.sill, spring: w.head + 0.04, crown: w.head + 0.34}, STONE); }
@@ -59,10 +59,10 @@ function ground(p: Pen, W: number, g: Ground, t0 = 0) {
   }
 }
 /** Holes that fall inside a painted panel; the panels are drawn between openings or right round them. */
-const clip = (holes: Pt[][], a: number, z: number, top: number) => holes.filter(h => h.some(q => q[0] > a && q[0] < z)).map(h => h.map(([t, y]) => [Math.max(a + 0.001, Math.min(z - 0.001, t)), Math.max(0.001, Math.min(top - 0.001, y))] as Pt));
+export const clip = (holes: Pt[][], a: number, z: number, top: number) => holes.filter(h => h.some(q => q[0] > a && q[0] < z)).map(h => h.map(([t, y]) => [Math.max(a + 0.001, Math.min(z - 0.001, t)), Math.max(0.001, Math.min(top - 0.001, y))] as Pt));
 /** The dark foot of the wall, broken at the doors only. */
-const plinth = (p: Pen, t0: number, t1: number, holes: Pt[][]) => bands(p, 'concrete', [0], t0, t1, holes.filter(h => Math.min(...h.map(q => q[1])) < 0.4), 0.58, 0.04);
-const cheeks = (p: Pen, ring: Pt[]) => ring.forEach((q, i) => { const r = ring[(i + 1) % ring.length]; p.quad([q[0], q[1], 0], [q[0], q[1], -0.24], [r[0], r[1], -0.24], [r[0], r[1], 0], K.wall); });
+export const plinth = (p: Pen, t0: number, t1: number, holes: Pt[][]) => bands(p, 'concrete', [0], t0, t1, holes.filter(h => Math.min(...h.map(q => q[1])) < 0.4), 0.58, 0.04);
+export const cheeks = (p: Pen, ring: Pt[]) => ring.forEach((q, i) => { const r = ring[(i + 1) % ring.length]; p.quad([q[0], q[1], 0], [q[0], q[1], -0.24], [r[0], r[1], -0.24], [r[0], r[1], 0], K.wall); });
 
 /** The common house: a window, balcony doors, a window; a white dormer or a narrow brick gable over the doors. */
 function plain(b: BuildingTools, f: HouseFrame, o: {c: [number, number, number]; top: 'dormer' | 'gable'; g: Ground; pipe?: 'left' | 'right'}) {
@@ -130,7 +130,7 @@ function chamfer(b: BuildingTools, f: HouseFrame, o: {horns: boolean; leaf: Col;
   p.box(0, W, 0, 0.2, 0, 0.12, STONE);
 }
 
-const point = (a: P2, z: P2, t: number): P2 => { const l = Math.hypot(z[0] - a[0], z[1] - a[1]); return [a[0] + (z[0] - a[0]) * t / l, a[1] + (z[1] - a[1]) * t / l]; };
+export const point = (a: P2, z: P2, t: number): P2 => { const l = Math.hypot(z[0] - a[0], z[1] - a[1]); return [a[0] + (z[0] - a[0]) * t / l, a[1] + (z[1] - a[1]) * t / l]; };
 
 /** A side front between t0 and the frame's end: eaves, tiled slope, blank end wall where the corner room is. */
 function sideFront(p: Pen, t0: number, t1: number, cols: number[], g: Ground, dorm: number) {
@@ -142,12 +142,12 @@ function sideFront(p: Pen, t0: number, t1: number, cols: number[], g: Ground, do
   dormer(p, K, ROOF, {t: dorm, w: 1.3, y0: 14.5, y1: 16.05});
   ground(p, t1, g, t0);
 }
-const chimney = (p: Pen, t0: number, t1: number) => { p.box(t0, t1, 14.5, 17.6, -1.5, -0.75, K.wall); p.box(t0 - 0.06, t1 + 0.06, 17.6, 17.75, -1.56, -0.69, STONE); };
+export const chimney = (p: Pen, t0: number, t1: number) => { p.box(t0, t1, 14.5, 17.6, -1.5, -0.75, K.wall); p.box(t0 - 0.06, t1 + 0.06, 17.6, 17.75, -1.56, -0.69, STONE); };
 
 export function buildClercq95Row(_w: number, _d: number, b: BuildingTools) {
   const R = source.nativeRings as unknown as P2[][];
   const slope = {eaves: E, roof: ROOF.roof, lean: ROOF.lean};
-  // no. 95 and its corner with the canal-side street
+  // no. 95 and its corner with Elisabeth Wolffstraat
   {
     const q0: P2 = [0.96, -6.66], q1: P2 = [-0.66, -7.42], q2: P2 = [-5.07, -5.82], back: P2 = [6.54, 11.14], cut = point(back, q0, 5.17), rear: P2 = [2.27, 7.04];
     const p = new Pen(b, {a: q1, b: q2}), W = length(p.f), holes: Pt[][] = [];
@@ -157,7 +157,7 @@ export function buildClercq95Row(_w: number, _d: number, b: BuildingTools) {
     ground(p, W, {paint: [[0, 3.55]], col: 'sandstone', shops: [{t0: 0.98, t1: 3.05, y0: 0.7, y1: 3.4, col: 'sandstone', fascia: 0.3, blocks: true}], doors: [{t0: 3.8, t1: 4.48}]});
     chamfer(b, {a: q0, b: q1}, {horns: false, leaf: 'sandstone', paint: 'sandstone'});
     const s = new Pen(b, {a: back, b: q0}), L = length(s.f);
-    sideFront(s, 5.17, L, [7.1, 8.85, 11.58, 13.87], {paint: [[5.17, L]], col: 'sandstone', street: 'Bilderdijkkade', shops: [{t0: 14.5, t1: 17.2, y0: 0.7, y1: 3.4, col: 'sandstone', fascia: 0.3}], doors: [{t0: 8.35, t1: 9.35, leaf: 'sandstone'}],
+    sideFront(s, 5.17, L, [7.1, 8.85, 11.58, 13.87], {paint: [[5.17, L]], col: 'sandstone', street: 'Elisabeth Wolffstraat', shops: [{t0: 14.5, t1: 17.2, y0: 0.7, y1: 3.4, col: 'sandstone', fascia: 0.3}], doors: [{t0: 8.35, t1: 9.35, leaf: 'sandstone'}],
       windows: [{t: 7.1, w: 1.06, sill: 1.05, head: 3.15}, {t: 11.58, w: 1.06, sill: 1.05, head: 3.15}]}, 11.4);
     chimney(s, 16.2, 18.0);
     blockBody(b, [q0, q1, q2, [-0.08, 7.89], rear, cut], [0, 1, 5], slope, K.wall, 'copper');
@@ -182,7 +182,7 @@ export function buildClercq95Row(_w: number, _d: number, b: BuildingTools) {
   }
   // no. 109, its corner, the low link and the house behind it on the side street
   {
-    const q0: P2 = [-38.97, 6.37], q1: P2 = [-43.35, 7.88], q2: P2 = [-44.27, 9.47], q3: P2 = [-40.5, 21.07], q4: P2 = [-39.1, 25.25], q5: P2 = [-37.12, 31.41], side = 'Kinkerbuurt';
+    const q0: P2 = [-38.97, 6.37], q1: P2 = [-43.35, 7.88], q2: P2 = [-44.27, 9.47], q3: P2 = [-40.5, 21.07], q4: P2 = [-39.1, 25.25], q5: P2 = [-37.12, 31.41], side = 'Agatha Dekenstraat';
     const p = new Pen(b, {a: q0, b: q1}), W = length(p.f), holes: Pt[][] = [];
     for (const t of [1.27, 3.45]) windows(p, holes, t);
     front(p, W, holes, null, []);
