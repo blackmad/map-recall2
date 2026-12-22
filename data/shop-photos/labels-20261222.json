@@ -1,0 +1,1456 @@
+{
+ "note": "Read by eye by Claude from the squarest straightened cut of each building, one reader, before the object detector had run and with the text reader's output already seen. x is metres from the left end of the cut wall, z metres over the pavement, both to about 0.2 m. null = could not tell; awning '' = none. Closing-sale banners and house numbers are not signs. board null = letters on glass or fabric. Corrected once against the photos after the first scoring: KIKO without its small MILANO, Armani Exchange on the first-floor window of Kalverstraat 103, Hans Anders at Kinkerstraat 265.",
+ "shops": [
+  {
+   "pand": "0363100012236815",
+   "address": "De Clercqstraat 1",
+   "pano": "recording_2025-07-03_08-35-58_00401",
+   "date": "2025-07-03",
+   "signs": [
+    {
+     "text": "STERK",
+     "x": 8.8,
+     "z": 3.2,
+     "letters": "black",
+     "board": "white",
+     "style": "serif"
+    },
+    {
+     "text": "WARME BAKKER",
+     "x": 14.8,
+     "z": 3.2,
+     "letters": "black",
+     "board": "white",
+     "style": "serif"
+    }
+   ],
+   "awning": "black",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": null
+  },
+  {
+   "pand": "0363100012236141",
+   "address": "De Clercqstraat 7",
+   "pano": "recording_2025-07-03_08-35-58_00403",
+   "date": "2025-07-03",
+   "signs": [
+    {
+     "text": "STERK",
+     "x": 2.6,
+     "z": 3.3,
+     "letters": "black",
+     "board": "white",
+     "style": "serif"
+    }
+   ],
+   "awning": "black",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 1
+  },
+  {
+   "pand": "0363100012156758",
+   "address": "De Clercqstraat 24",
+   "pano": "recording_2025-07-03_08-35-58_00431",
+   "date": "2025-07-03",
+   "signs": [
+    {
+     "text": "Stacks DELI",
+     "x": 2.85,
+     "z": 1.9,
+     "letters": "white",
+     "board": null,
+     "style": "sans"
+    }
+   ],
+   "awning": "orange",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012157746",
+   "address": "De Clercqstraat 27",
+   "pano": "recording_2025-07-03_08-35-58_00419",
+   "date": "2025-07-03",
+   "signs": [
+    {
+     "text": "DORUS",
+     "x": 3.2,
+     "z": 2.6,
+     "letters": "blue",
+     "board": null,
+     "style": null
+    }
+   ],
+   "awning": "yellow",
+   "bench": 0,
+   "terrace": 1,
+   "plants": 1,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012156077",
+   "address": "De Clercqstraat 30",
+   "pano": "recording_2025-07-03_08-35-58_00463",
+   "date": "2025-07-03",
+   "signs": [
+    {
+     "text": "CHEECH & CHONG'S",
+     "x": 3.2,
+     "z": 3.4,
+     "letters": "white",
+     "board": "red",
+     "style": "serif"
+    }
+   ],
+   "awning": "red",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 1
+  },
+  {
+   "pand": "0363100012156157",
+   "address": "De Clercqstraat 32",
+   "pano": "recording_2025-07-03_08-35-58_00435",
+   "date": "2025-07-03",
+   "signs": [
+    {
+     "text": "Stacks DINER",
+     "x": 2.85,
+     "z": 2.0,
+     "letters": "white",
+     "board": null,
+     "style": "script"
+    }
+   ],
+   "awning": "green",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012153283",
+   "address": "De Clercqstraat 48",
+   "pano": "recording_2025-07-31_08-46-40_01830",
+   "date": "2025-07-31",
+   "signs": [
+    {
+     "text": "RUSTY GOLD",
+     "x": 2.3,
+     "z": 3.4,
+     "letters": "yellow",
+     "board": "black",
+     "style": "condensed"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 1
+  },
+  {
+   "pand": "0363100012096164",
+   "address": "De Clercqstraat 74",
+   "pano": "recording_2025-06-18_08-56-14_02651",
+   "date": "2025-06-18",
+   "signs": [
+    {
+     "text": "ABOUT LIFESTYLE",
+     "x": 2.6,
+     "z": 2.45,
+     "letters": "white",
+     "board": null,
+     "style": "sans"
+    }
+   ],
+   "awning": "",
+   "bench": 1,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012077995",
+   "address": "De Clercqstraat 76",
+   "pano": "recording_2025-07-31_08-46-40_01812",
+   "date": "2025-07-31",
+   "signs": [],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 1
+  },
+  {
+   "pand": "0363100012083793",
+   "address": "De Clercqstraat 87",
+   "pano": "recording_2025-06-18_10-07-55_00078",
+   "date": "2025-06-18",
+   "signs": [
+    {
+     "text": "FREDDY FRYDAY",
+     "x": 4.6,
+     "z": 4.0,
+     "letters": "white",
+     "board": "brown",
+     "style": "serif"
+    },
+    {
+     "text": "FRIETEN",
+     "x": 2.85,
+     "z": 4.05,
+     "letters": "red",
+     "board": null,
+     "style": null
+    },
+    {
+     "text": "SNACKBAR",
+     "x": 1.2,
+     "z": 4.0,
+     "letters": "white",
+     "board": "brown",
+     "style": "serif"
+    }
+   ],
+   "awning": "black",
+   "bench": null,
+   "terrace": null,
+   "plants": null,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012074050",
+   "address": "De Clercqstraat 97",
+   "pano": "recording_2025-06-18_10-07-55_00086",
+   "date": "2025-06-18",
+   "signs": [],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012237249",
+   "address": "De Clercqstraat 100",
+   "pano": "recording_2025-07-31_11-43-48_00450",
+   "date": "2025-07-31",
+   "signs": [
+    {
+     "text": "'t Lieveheersbeestje",
+     "x": 2.5,
+     "z": 3.4,
+     "letters": "black",
+     "board": "white",
+     "style": "sans"
+    },
+    {
+     "text": "PEERLESS",
+     "x": 11.5,
+     "z": 3.5,
+     "letters": "blue",
+     "board": "white",
+     "style": "serif"
+    }
+   ],
+   "awning": "",
+   "bench": null,
+   "terrace": null,
+   "plants": 0,
+   "bikes": null
+  },
+  {
+   "pand": "0363100012088314",
+   "address": "De Clercqstraat 101",
+   "pano": "recording_2025-06-18_10-07-55_00088",
+   "date": "2025-06-18",
+   "signs": [
+    {
+     "text": "WAXination",
+     "x": 3.9,
+     "z": 3.45,
+     "letters": "white",
+     "board": "black",
+     "style": "sans"
+    }
+   ],
+   "awning": "",
+   "bench": null,
+   "terrace": null,
+   "plants": 1,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012236870",
+   "address": "De Clercqstraat 115",
+   "pano": "recording_2025-06-18_10-07-55_00100",
+   "date": "2025-06-18",
+   "signs": [
+    {
+     "text": "HOTEL LARENDE",
+     "x": 3.1,
+     "z": 3.95,
+     "letters": "black",
+     "board": "white",
+     "style": "sans"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 1,
+   "plants": 1,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012079579",
+   "address": "De Clercqstraat 123",
+   "pano": "recording_2025-06-18_10-07-55_00104",
+   "date": "2025-06-18",
+   "signs": [
+    {
+     "text": "MAHARA",
+     "x": 2.3,
+     "z": 2.3,
+     "letters": "white",
+     "board": null,
+     "style": "serif"
+    }
+   ],
+   "awning": "",
+   "bench": null,
+   "terrace": null,
+   "plants": 1,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012123744",
+   "address": "De Clercqstraat 134",
+   "pano": "recording_2025-06-18_10-07-55_00106",
+   "date": "2025-06-18",
+   "signs": [],
+   "awning": "white",
+   "bench": 1,
+   "terrace": 1,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012165126",
+   "address": "Kalverstraat 11",
+   "pano": "recording_2025-06-30_05-16-46_01070",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "UNIQLO",
+     "x": 9.8,
+     "z": 3.9,
+     "letters": "white",
+     "board": "red",
+     "style": "sans"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012175342",
+   "address": "Kalverstraat 19",
+   "pano": "recording_2025-06-30_05-16-46_01064",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "KIKO",
+     "x": 3.05,
+     "z": 4.15,
+     "letters": "purple",
+     "board": "white",
+     "style": "sans"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012175302",
+   "address": "Kalverstraat 53",
+   "pano": "recording_2025-06-30_05-16-46_01042",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "Ray-Ban",
+     "x": 4.0,
+     "z": 4.75,
+     "letters": null,
+     "board": "black",
+     "style": "script"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012175301",
+   "address": "Kalverstraat 55",
+   "pano": "recording_2025-06-30_05-16-46_01040",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "LEGO",
+     "x": 13.4,
+     "z": 4.6,
+     "letters": "white",
+     "board": "red",
+     "style": null
+    }
+   ],
+   "awning": "",
+   "bench": null,
+   "terrace": null,
+   "plants": null,
+   "bikes": null
+  },
+  {
+   "pand": "0363100012167568",
+   "address": "Kalverstraat 64",
+   "pano": "recording_2025-06-30_05-16-46_01044",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "CALZEDONIA",
+     "x": 1.4,
+     "z": 4.8,
+     "letters": "white",
+     "board": "grey",
+     "style": "sans"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012175275",
+   "address": "Kalverstraat 71",
+   "pano": "recording_2025-06-30_05-16-46_01032",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "DOUGLAS",
+     "x": 6.9,
+     "z": 4.8,
+     "letters": null,
+     "board": "black",
+     "style": "sans"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012165122",
+   "address": "Kalverstraat 80",
+   "pano": "recording_2025-06-30_05-16-46_01034",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "Captain Candy",
+     "x": 3.9,
+     "z": 3.85,
+     "letters": "white",
+     "board": "black",
+     "style": "script"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012176765",
+   "address": "Kalverstraat 103",
+   "pano": "recording_2025-06-30_05-16-46_01014",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "GENTLE",
+     "x": 3.7,
+     "z": 4.3,
+     "letters": "white",
+     "board": "black",
+     "style": "serif"
+    },
+    {
+     "text": "ARMANI EXCHANGE",
+     "x": 5.5,
+     "z": 6.2,
+     "letters": "black",
+     "board": "white",
+     "style": "sans"
+    }
+   ],
+   "awning": "",
+   "bench": null,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012165109",
+   "address": "Kalverstraat 145",
+   "pano": "recording_2025-06-30_05-16-46_01298",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "RANCHO STEAKHOUSE",
+     "x": 1.4,
+     "z": 3.05,
+     "letters": "red",
+     "board": "white",
+     "style": "sans"
+    },
+    {
+     "text": "Holland & Barrett",
+     "x": 5.2,
+     "z": 3.8,
+     "letters": "white",
+     "board": "black",
+     "style": "sans"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012175736",
+   "address": "Kalverstraat 160",
+   "pano": "recording_2025-06-30_05-16-46_01295",
+   "date": "2025-06-30",
+   "signs": [],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012176135",
+   "address": "Kalverstraat 182",
+   "pano": "recording_2025-06-30_05-16-46_01281",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "VINTAGE FABRIK",
+     "x": 2.1,
+     "z": 3.75,
+     "letters": "grey",
+     "board": "white",
+     "style": "condensed"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012176136",
+   "address": "Kalverstraat 184",
+   "pano": "recording_2025-06-30_05-16-46_01281",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "Lovisa",
+     "x": 1.8,
+     "z": 3.75,
+     "letters": "white",
+     "board": "grey",
+     "style": "script"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012175255",
+   "address": "Kalverstraat 197",
+   "pano": "recording_2025-06-30_05-16-46_01269",
+   "date": "2025-06-30",
+   "signs": [],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012163325",
+   "address": "Kinkerstraat 2",
+   "pano": "recording_2025-06-30_05-16-46_00525",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "st Art",
+     "x": 2.75,
+     "z": 2.5,
+     "letters": "white",
+     "board": null,
+     "style": "sans"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 1
+  },
+  {
+   "pand": "0363100012156139",
+   "address": "Kinkerstraat 5",
+   "pano": "recording_2025-06-30_05-16-46_00523",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "7DAYS",
+     "x": 3.1,
+     "z": 4.0,
+     "letters": "white",
+     "board": "red",
+     "style": "sans"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012164188",
+   "address": "Kinkerstraat 10",
+   "pano": "recording_2025-06-30_05-16-46_00521",
+   "date": "2025-06-30",
+   "signs": [],
+   "awning": "",
+   "bench": null,
+   "terrace": 0,
+   "plants": 1,
+   "bikes": null
+  },
+  {
+   "pand": "0363100012236379",
+   "address": "Kinkerstraat 14",
+   "pano": "recording_2025-06-30_05-16-46_00519",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "TATTOO",
+     "x": 2.6,
+     "z": 3.4,
+     "letters": "red",
+     "board": "white",
+     "style": null
+    }
+   ],
+   "awning": "",
+   "bench": 1,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 1
+  },
+  {
+   "pand": "0363100012236360",
+   "address": "Kinkerstraat 16",
+   "pano": "recording_2025-06-30_05-16-46_00517",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "ANNET WEELINK DESIGN",
+     "x": 1.75,
+     "z": 4.6,
+     "letters": "white",
+     "board": "black",
+     "style": "sans"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 1,
+   "bikes": 1
+  },
+  {
+   "pand": "0363100012137280",
+   "address": "Kinkerstraat 32",
+   "pano": "recording_2025-06-30_05-16-46_00505",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "Vomar",
+     "x": 16.0,
+     "z": 3.9,
+     "letters": "white",
+     "board": "red",
+     "style": "script"
+    }
+   ],
+   "awning": null,
+   "bench": 0,
+   "terrace": 0,
+   "plants": 1,
+   "bikes": 1
+  },
+  {
+   "pand": "0363100012160646",
+   "address": "Kinkerstraat 33",
+   "pano": "recording_2025-06-30_05-16-46_00505",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "ITALIAN DISTRICT",
+     "x": 2.8,
+     "z": 2.65,
+     "letters": "white",
+     "board": null,
+     "style": "sans"
+    }
+   ],
+   "awning": "",
+   "bench": 1,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 1
+  },
+  {
+   "pand": "0363100012155369",
+   "address": "Kinkerstraat 35",
+   "pano": "recording_2025-06-30_05-16-46_00503",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "Miela wassalon",
+     "x": 3.4,
+     "z": 3.5,
+     "letters": "blue",
+     "board": "white",
+     "style": "serif"
+    }
+   ],
+   "awning": "",
+   "bench": null,
+   "terrace": null,
+   "plants": null,
+   "bikes": null
+  },
+  {
+   "pand": "0363100012167106",
+   "address": "Kinkerstraat 41",
+   "pano": "recording_2025-06-30_05-16-46_00501",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "Gnoccheria",
+     "x": 2.5,
+     "z": 3.75,
+     "letters": "white",
+     "board": "green",
+     "style": "script"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012159384",
+   "address": "Kinkerstraat 43",
+   "pano": "recording_2025-06-30_05-16-46_00499",
+   "date": "2025-06-30",
+   "signs": [],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012154359",
+   "address": "Kinkerstraat 45",
+   "pano": "recording_2025-06-30_05-16-46_00497",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "MOMENTO",
+     "x": 3.4,
+     "z": 4.3,
+     "letters": "white",
+     "board": "black",
+     "style": "serif"
+    }
+   ],
+   "awning": "black",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 1
+  },
+  {
+   "pand": "0363100012236441",
+   "address": "Kinkerstraat 56",
+   "pano": "recording_2025-06-30_05-16-46_00483",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "Wax - Brow - Face Bar",
+     "x": 2.2,
+     "z": 2.5,
+     "letters": "white",
+     "board": "grey",
+     "style": "sans"
+    },
+    {
+     "text": "OTEMBA",
+     "x": 15.3,
+     "z": 3.7,
+     "letters": "white",
+     "board": "red",
+     "style": null
+    }
+   ],
+   "awning": "grey",
+   "bench": 1,
+   "terrace": null,
+   "plants": 1,
+   "bikes": 1
+  },
+  {
+   "pand": "0363100012236325",
+   "address": "Kinkerstraat 64",
+   "pano": "recording_2025-06-30_05-16-46_00479",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "mooy",
+     "x": 2.2,
+     "z": 2.3,
+     "letters": "yellow",
+     "board": null,
+     "style": "serif"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": null,
+   "bikes": 1
+  },
+  {
+   "pand": "0363100012155934",
+   "address": "Kinkerstraat 75",
+   "pano": "recording_2025-06-30_05-16-46_00459",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "Larry's",
+     "x": 1.95,
+     "z": 3.6,
+     "letters": "white",
+     "board": "red",
+     "style": null
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012152566",
+   "address": "Kinkerstraat 76",
+   "pano": "recording_2025-07-31_08-46-40_02004",
+   "date": "2025-07-31",
+   "signs": [
+    {
+     "text": "xenos",
+     "x": 8.9,
+     "z": 3.4,
+     "letters": "yellow",
+     "board": "black",
+     "style": "sans"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 1
+  },
+  {
+   "pand": "0363100012155794",
+   "address": "Kinkerstraat 90",
+   "pano": "recording_2025-06-30_05-16-46_00463",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "E-cigarettestore",
+     "x": 2.0,
+     "z": 4.5,
+     "letters": "white",
+     "board": "white",
+     "style": "sans"
+    },
+    {
+     "text": "Mr-Joy",
+     "x": 1.4,
+     "z": 1.8,
+     "letters": "black",
+     "board": "white",
+     "style": "script"
+    }
+   ],
+   "awning": "black",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012159635",
+   "address": "Kinkerstraat 104",
+   "pano": "recording_2025-06-30_05-16-46_00457",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "INDIANAWEG",
+     "x": 3.0,
+     "z": 2.0,
+     "letters": "white",
+     "board": null,
+     "style": "sans"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 1,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012166997",
+   "address": "Kinkerstraat 112",
+   "pano": "recording_2025-06-30_05-16-46_00441",
+   "date": "2025-06-30",
+   "signs": [],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012164444",
+   "address": "Kinkerstraat 116",
+   "pano": "recording_2025-06-30_05-16-46_00439",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "KAPSALON KNIP je KNAP",
+     "x": 2.5,
+     "z": 3.9,
+     "letters": "yellow",
+     "board": "black",
+     "style": "serif"
+    }
+   ],
+   "awning": "black",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 1
+  },
+  {
+   "pand": "0363100012141903",
+   "address": "Kinkerstraat 117",
+   "pano": "recording_2025-06-30_05-16-46_00417",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "luxecadeautjes.nl",
+     "x": 5.3,
+     "z": 4.0,
+     "letters": "black",
+     "board": "grey",
+     "style": null
+    },
+    {
+     "text": "Hoogstins",
+     "x": 1.4,
+     "z": 3.0,
+     "letters": null,
+     "board": null,
+     "style": "serif"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012233461",
+   "address": "Kinkerstraat 126",
+   "pano": "recording_2025-06-30_05-16-46_00432",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "pets place",
+     "x": 19.2,
+     "z": 4.1,
+     "letters": "white",
+     "board": "red",
+     "style": "sans"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012237396",
+   "address": "Kinkerstraat 178",
+   "pano": "recording_2025-06-30_05-16-46_00403",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "Funky Thai",
+     "x": 4.9,
+     "z": 4.1,
+     "letters": "red",
+     "board": "brown",
+     "style": "script"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": null
+  },
+  {
+   "pand": "0363100012233545",
+   "address": "Kinkerstraat 180",
+   "pano": "recording_2025-06-30_05-16-46_00403",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "Primera",
+     "x": 5.3,
+     "z": 4.1,
+     "letters": "white",
+     "board": "blue",
+     "style": "sans"
+    }
+   ],
+   "awning": null,
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 1
+  },
+  {
+   "pand": "0363100012233470",
+   "address": "Kinkerstraat 182",
+   "pano": "recording_2025-06-30_05-16-46_00401",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "KEMA VLEES",
+     "x": 4.5,
+     "z": 4.1,
+     "letters": "white",
+     "board": "red",
+     "style": "serif"
+    }
+   ],
+   "awning": "red",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 1
+  },
+  {
+   "pand": "0363100012087255",
+   "address": "Kinkerstraat 183",
+   "pano": "recording_2025-06-30_05-16-46_00389",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "ULIVOTO FASHION",
+     "x": 3.7,
+     "z": 3.75,
+     "letters": "white",
+     "board": "black",
+     "style": "serif"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012236981",
+   "address": "Kinkerstraat 184",
+   "pano": "recording_2025-06-30_05-16-46_00399",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "geldmaat",
+     "x": 4.7,
+     "z": 4.15,
+     "letters": "white",
+     "board": "grey",
+     "style": "sans"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012151677",
+   "address": "Kinkerstraat 189",
+   "pano": "recording_2025-06-30_05-16-46_00385",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "KELLYS EXPAT SHOPPING",
+     "x": 6.1,
+     "z": 3.75,
+     "letters": "white",
+     "board": "black",
+     "style": "sans"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": null
+  },
+  {
+   "pand": "0363100012161134",
+   "address": "Kinkerstraat 200",
+   "pano": "recording_2025-06-30_05-16-46_00387",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "AMAZING FUSION",
+     "x": 2.0,
+     "z": 3.25,
+     "letters": null,
+     "board": "green",
+     "style": null
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012157310",
+   "address": "Kinkerstraat 202",
+   "pano": "recording_2025-06-30_05-16-46_00387",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "IMPERIAL BARBERSHOP",
+     "x": 1.2,
+     "z": 3.2,
+     "letters": "white",
+     "board": "black",
+     "style": "serif"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012154341",
+   "address": "Kinkerstraat 204",
+   "pano": "recording_2025-06-30_05-16-46_00387",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "CHONG KEE",
+     "x": 2.7,
+     "z": 2.3,
+     "letters": null,
+     "board": null,
+     "style": null
+    }
+   ],
+   "awning": "white",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012160871",
+   "address": "Kinkerstraat 208",
+   "pano": "recording_2025-06-30_05-16-46_00383",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "Etos",
+     "x": 2.0,
+     "z": 3.4,
+     "letters": "black",
+     "board": "white",
+     "style": "script"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012078005",
+   "address": "Kinkerstraat 227",
+   "pano": "recording_2025-06-30_05-16-46_00357",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "GSMWEST",
+     "x": 1.75,
+     "z": 4.2,
+     "letters": "blue",
+     "board": "white",
+     "style": "sans"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012215185",
+   "address": "Kinkerstraat 265",
+   "pano": "recording_2025-06-30_05-16-46_00341",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "Services",
+     "x": 5.1,
+     "z": 3.9,
+     "letters": "white",
+     "board": null,
+     "style": "sans"
+    },
+    {
+     "text": "RITUALS",
+     "x": 15.2,
+     "z": 3.95,
+     "letters": null,
+     "board": null,
+     "style": "sans"
+    },
+    {
+     "text": "HANS ANDERS",
+     "x": 16.0,
+     "z": 3.2,
+     "letters": null,
+     "board": "red",
+     "style": "sans"
+    }
+   ],
+   "awning": "",
+   "bench": null,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 1
+  },
+  {
+   "pand": "0363100012236233",
+   "address": "Kinkerstraat 280",
+   "pano": "recording_2025-06-30_05-16-46_00351",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "MYDOLLISHHAIR & Beauty",
+     "x": 1.6,
+     "z": 3.35,
+     "letters": "grey",
+     "board": "white",
+     "style": "serif"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 1
+  },
+  {
+   "pand": "0363100012167053",
+   "address": "Kinkerstraat 282",
+   "pano": "recording_2025-06-30_05-16-46_00349",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "DE INDIAN MART",
+     "x": 1.9,
+     "z": 3.1,
+     "letters": null,
+     "board": "black",
+     "style": "condensed"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 1
+  },
+  {
+   "pand": "0363100012236631",
+   "address": "Kinkerstraat 284",
+   "pano": "recording_2025-06-30_05-16-46_00349",
+   "date": "2025-06-30",
+   "signs": [],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 1
+  },
+  {
+   "pand": "0363100012093995",
+   "address": "Kinkerstraat 293",
+   "pano": "recording_2025-06-30_05-16-46_00331",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "HEMA",
+     "x": 17.8,
+     "z": 4.0,
+     "letters": "red",
+     "board": "grey",
+     "style": "sans"
+    },
+    {
+     "text": "HEMA",
+     "x": 2.1,
+     "z": 3.95,
+     "letters": "red",
+     "board": "grey",
+     "style": "sans"
+    }
+   ],
+   "awning": "",
+   "bench": null,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 1
+  },
+  {
+   "pand": "0363100012235880",
+   "address": "Kinkerstraat 296",
+   "pano": "recording_2025-06-30_05-16-46_00345",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "U BREAK i FIX",
+     "x": 1.7,
+     "z": 3.35,
+     "letters": null,
+     "board": "black",
+     "style": "condensed"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012159927",
+   "address": "Kinkerstraat 326",
+   "pano": "recording_2025-06-30_05-16-46_00331",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "coffeecompany",
+     "x": 4.1,
+     "z": 3.75,
+     "letters": "white",
+     "board": "black",
+     "style": "sans"
+    },
+    {
+     "text": "Sunday's",
+     "x": 11.7,
+     "z": 3.5,
+     "letters": "blue",
+     "board": "white",
+     "style": "script"
+    }
+   ],
+   "awning": "brown",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  }
+ ]
+}

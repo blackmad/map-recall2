@@ -1,0 +1,644 @@
+{
+ "note": "Held-out set: read by eye by Claude before any program had been run on these buildings, one reader; same fields as labels-20261222.json.",
+ "shops": [
+  {
+   "pand": "0363100012166189",
+   "address": "De Clercqstraat 19",
+   "pano": "recording_2025-07-03_08-35-58_00483",
+   "date": "2025-07-03",
+   "signs": [
+    {
+     "text": "Thai kitchen",
+     "x": 2.25,
+     "z": 3.65,
+     "letters": "black",
+     "board": "white",
+     "style": null
+    }
+   ],
+   "awning": "",
+   "bench": null,
+   "terrace": null,
+   "plants": null,
+   "bikes": null
+  },
+  {
+   "pand": "0363100012153066",
+   "address": "De Clercqstraat 20",
+   "pano": "recording_2025-07-03_08-35-58_00413",
+   "date": "2025-07-03",
+   "signs": [
+    {
+     "text": "VITTI BARBERIA",
+     "x": 11.1,
+     "z": 3.05,
+     "letters": "white",
+     "board": "brown",
+     "style": "sans"
+    }
+   ],
+   "awning": "green",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 1,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012158909",
+   "address": "De Clercqstraat 25",
+   "pano": "recording_2025-07-03_08-35-58_00417",
+   "date": "2025-07-03",
+   "signs": [
+    {
+     "text": "Toms",
+     "x": 3.2,
+     "z": 2.3,
+     "letters": "white",
+     "board": null,
+     "style": "script"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 1
+  },
+  {
+   "pand": "0363100012166409",
+   "address": "De Clercqstraat 38",
+   "pano": "recording_2025-07-03_08-35-58_00439",
+   "date": "2025-07-03",
+   "signs": [
+    {
+     "text": "KEUKENS INBOUWAPPARATEN WERKBLADEN",
+     "x": 4.5,
+     "z": 3.75,
+     "letters": "black",
+     "board": "white",
+     "style": "sans"
+    },
+    {
+     "text": "Keukenstudio van den Noort & Philip",
+     "x": 1.2,
+     "z": 3.65,
+     "letters": "black",
+     "board": "white",
+     "style": "sans"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012237236",
+   "address": "De Clercqstraat 42",
+   "pano": "recording_2025-07-03_08-35-58_00455",
+   "date": "2025-07-03",
+   "signs": [
+    {
+     "text": "FEST",
+     "x": 10.1,
+     "z": 3.0,
+     "letters": "white",
+     "board": null,
+     "style": "sans"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 1
+  },
+  {
+   "pand": "0363100012079850",
+   "address": "De Clercqstraat 64",
+   "pano": "recording_2025-06-18_08-56-14_02645",
+   "date": "2025-06-18",
+   "signs": [
+    {
+     "text": "Prins Hendrik Clinic",
+     "x": 3.15,
+     "z": 3.45,
+     "letters": "white",
+     "board": "green",
+     "style": "script"
+    }
+   ],
+   "awning": "green",
+   "bench": null,
+   "terrace": null,
+   "plants": null,
+   "bikes": 1
+  },
+  {
+   "pand": "0363100012089902",
+   "address": "De Clercqstraat 66",
+   "pano": "recording_2025-07-31_08-46-40_01818",
+   "date": "2025-07-31",
+   "signs": [],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012236003",
+   "address": "De Clercqstraat 67",
+   "pano": "recording_2025-07-31_08-46-40_01816",
+   "date": "2025-07-31",
+   "signs": [
+    {
+     "text": "rebalance",
+     "x": 2.6,
+     "z": 2.15,
+     "letters": "white",
+     "board": null,
+     "style": "serif"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": null,
+   "plants": 1,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012103503",
+   "address": "De Clercqstraat 71",
+   "pano": "recording_2025-06-18_08-56-14_02651",
+   "date": "2025-06-18",
+   "signs": [
+    {
+     "text": "FLYBAY",
+     "x": 2.0,
+     "z": 2.7,
+     "letters": "white",
+     "board": null,
+     "style": "sans"
+    }
+   ],
+   "awning": "",
+   "bench": null,
+   "terrace": null,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012138402",
+   "address": "De Clercqstraat 89",
+   "pano": "recording_2025-06-18_10-07-55_00078",
+   "date": "2025-06-18",
+   "signs": [
+    {
+     "text": "Techador",
+     "x": 5.2,
+     "z": 3.6,
+     "letters": "white",
+     "board": "red",
+     "style": null
+    },
+    {
+     "text": "VIVANT",
+     "x": 5.9,
+     "z": 2.9,
+     "letters": null,
+     "board": "white",
+     "style": null
+    }
+   ],
+   "awning": "",
+   "bench": null,
+   "terrace": null,
+   "plants": null,
+   "bikes": null
+  },
+  {
+   "pand": "0363100012085495",
+   "address": "De Clercqstraat 108",
+   "pano": "recording_2025-06-18_10-07-55_00092",
+   "date": "2025-06-18",
+   "signs": [
+    {
+     "text": "CRAMER'S STOMERIJ & WASSERETTE",
+     "x": 4.25,
+     "z": 3.45,
+     "letters": "blue",
+     "board": "white",
+     "style": "sans"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": null
+  },
+  {
+   "pand": "0363100012068912",
+   "address": "De Clercqstraat 119",
+   "pano": "recording_2025-06-18_10-07-55_00102",
+   "date": "2025-06-18",
+   "signs": [
+    {
+     "text": "TOGETHER",
+     "x": 2.5,
+     "z": 2.1,
+     "letters": "red",
+     "board": null,
+     "style": null
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 1
+  },
+  {
+   "pand": "0363100012151070",
+   "address": "De Clercqstraat 126",
+   "pano": "recording_2025-06-18_10-07-55_00100",
+   "date": "2025-06-18",
+   "signs": [
+    {
+     "text": "BELLY PEPPER",
+     "x": 2.85,
+     "z": 2.75,
+     "letters": "white",
+     "board": null,
+     "style": null
+    }
+   ],
+   "awning": "black",
+   "bench": 1,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012237357",
+   "address": "Kinkerstraat 4",
+   "pano": "recording_2025-06-30_05-16-46_00523",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "TeleWorld",
+     "x": 1.2,
+     "z": 2.9,
+     "letters": "white",
+     "board": "red",
+     "style": "sans"
+    },
+    {
+     "text": "NERO",
+     "x": 6.2,
+     "z": 2.4,
+     "letters": "white",
+     "board": null,
+     "style": "sans"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 1
+  },
+  {
+   "pand": "0363100012155541",
+   "address": "Kinkerstraat 12",
+   "pano": "recording_2025-06-30_05-16-46_00519",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "MOZZICO",
+     "x": 1.55,
+     "z": 2.7,
+     "letters": "white",
+     "board": "red",
+     "style": null
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 1
+  },
+  {
+   "pand": "0363100012163174",
+   "address": "Kinkerstraat 12",
+   "pano": "recording_2025-06-30_05-16-46_00519",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "THE CHIROPRACTOR",
+     "x": 1.7,
+     "z": 2.45,
+     "letters": "white",
+     "board": null,
+     "style": "sans"
+    }
+   ],
+   "awning": "",
+   "bench": null,
+   "terrace": null,
+   "plants": null,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012236814",
+   "address": "Kinkerstraat 18",
+   "pano": "recording_2025-06-30_05-16-46_00517",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "BEYROUTH",
+     "x": 1.3,
+     "z": 2.0,
+     "letters": "red",
+     "board": null,
+     "style": "sans"
+    },
+    {
+     "text": "BEYROUTH",
+     "x": 6.0,
+     "z": 1.9,
+     "letters": "red",
+     "board": null,
+     "style": "sans"
+    }
+   ],
+   "awning": "white",
+   "bench": 1,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012165338",
+   "address": "Kinkerstraat 21",
+   "pano": "recording_2025-06-30_05-16-46_00515",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "SALUMERIA ITALIANA SMERAGLI",
+     "x": 3.1,
+     "z": 2.4,
+     "letters": "white",
+     "board": null,
+     "style": "serif"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 1
+  },
+  {
+   "pand": "0363100012157476",
+   "address": "Kinkerstraat 30",
+   "pano": "recording_2025-06-30_05-16-46_00511",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "THE GENIUS WORSTENBROOD",
+     "x": 2.0,
+     "z": 2.1,
+     "letters": "yellow",
+     "board": null,
+     "style": "condensed"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012156102",
+   "address": "Kinkerstraat 81",
+   "pano": "recording_2025-06-30_05-16-46_00457",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "Ambachtelijke schoenmakerij Wesile",
+     "x": 1.0,
+     "z": 2.65,
+     "letters": "red",
+     "board": "yellow",
+     "style": "serif"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012236213",
+   "address": "Kinkerstraat 92",
+   "pano": "recording_2025-06-30_05-16-46_00463",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "SUPERBRA",
+     "x": 4.2,
+     "z": 4.0,
+     "letters": "white",
+     "board": "green",
+     "style": "sans"
+    },
+    {
+     "text": "CUP A-Q",
+     "x": 2.1,
+     "z": 4.0,
+     "letters": "white",
+     "board": "green",
+     "style": "sans"
+    },
+    {
+     "text": "BRAFITTING SALON",
+     "x": 6.3,
+     "z": 4.0,
+     "letters": "white",
+     "board": "green",
+     "style": "sans"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012072076",
+   "address": "Kinkerstraat 131",
+   "pano": "recording_2025-06-30_05-16-46_00411",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "vanHaren",
+     "x": 2.8,
+     "z": 4.1,
+     "letters": "orange",
+     "board": "grey",
+     "style": "sans"
+    }
+   ],
+   "awning": "",
+   "bench": null,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012160226",
+   "address": "Kinkerstraat 186",
+   "pano": "recording_2025-06-30_05-16-46_00393",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "BEST DONER",
+     "x": 3.1,
+     "z": 3.25,
+     "letters": "white",
+     "board": "brown",
+     "style": "sans"
+    }
+   ],
+   "awning": "black",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 1
+  },
+  {
+   "pand": "0363100012159351",
+   "address": "Kinkerstraat 192",
+   "pano": "recording_2025-06-30_05-16-46_00389",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "McDonald's",
+     "x": 11.5,
+     "z": 3.5,
+     "letters": "white",
+     "board": "black",
+     "style": "sans"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": null,
+   "plants": 0,
+   "bikes": null
+  },
+  {
+   "pand": "0363100012233589",
+   "address": "Kinkerstraat 212",
+   "pano": "recording_2025-06-30_05-16-46_00381",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "ACTION",
+     "x": 1.5,
+     "z": 3.2,
+     "letters": "blue",
+     "board": "white",
+     "style": "sans"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012166034",
+   "address": "Kinkerstraat 224",
+   "pano": "recording_2025-06-30_05-16-46_00377",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "Fat Phill's",
+     "x": 3.8,
+     "z": 4.1,
+     "letters": "white",
+     "board": "brown",
+     "style": "script"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012161056",
+   "address": "Kinkerstraat 228",
+   "pano": "recording_2025-06-30_05-16-46_00375",
+   "date": "2025-06-30",
+   "signs": [],
+   "awning": "white",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012237017",
+   "address": "Kinkerstraat 260",
+   "pano": "recording_2025-06-30_05-16-46_00359",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "ZEEMAN",
+     "x": 1.8,
+     "z": 3.4,
+     "letters": "yellow",
+     "board": "red",
+     "style": "sans"
+    }
+   ],
+   "awning": "",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": 0
+  },
+  {
+   "pand": "0363100012236250",
+   "address": "Kinkerstraat 306",
+   "pano": "recording_2025-06-30_05-16-46_00339",
+   "date": "2025-06-30",
+   "signs": [
+    {
+     "text": "HAZEL NOTEN & ZUIDVRUCHTEN",
+     "x": 2.1,
+     "z": 3.55,
+     "letters": "orange",
+     "board": "white",
+     "style": "sans"
+    }
+   ],
+   "awning": "black",
+   "bench": 0,
+   "terrace": 0,
+   "plants": 0,
+   "bikes": null
+  }
+ ]
+}
