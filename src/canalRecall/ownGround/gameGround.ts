@@ -56,6 +56,7 @@ import { GROUND_LAYERS, PARK_RANK, type BuiltCell, type CellDetail, type GroundL
 import { gpuMeshBytes, isCompact, type GpuMesh } from './compactMesh.js';
 import { groundParticipant, GROUND_ORDER, ndcOf } from './sharedFrameGround.js';
 import { footprintBase, frontBase, FRONT_OUT_M } from './placement.js';
+import { levelRing } from './rowLevels.js';
 import { modelBaseOf, modelRise } from './modelBases.js';
 import { bridgeHouseSeat, bridgeHousesOn, pierMesh, ringArea, BRIDGE_HOUSE_MAX_AREA_M2, BRIDGE_HOUSE_BESIDE_M, type BridgeHouseSeat } from './bridgeHouses.js';
 import { cutMesh, disposeTiles, setTileReach } from '../rendererShared/tiledGeometry.js';
@@ -1837,7 +1838,7 @@ export class OwnGround {
   readonly baseMemoStats = { hits: 0, misses: 0 };
   /** `box` (when given) gets the RD extent the base read: the footprint's, widened past the outside samples. */
   private computeFootprintBase(ring: readonly LngLat[], box: Float64Array | null): number | null | undefined {
-    const local = ring.map(p => toLocal(p[0], p[1]));
+    const local = levelRing(ring.map(p => toLocal(p[0], p[1])));
     if (box) {
       const rd = new Float64Array(2), m = this.store.surface.localToRd;
       box[0] = box[1] = Infinity; box[2] = box[3] = -Infinity;

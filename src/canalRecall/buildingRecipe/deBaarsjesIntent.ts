@@ -8,7 +8,7 @@
  */
 import type {FrontIntent, PaletteIntent, ShopAwningIntent, WindowKind} from './intent.ts';
 import {parapetBandProblems} from './parapetBand.ts';
-import {luifelProblems} from './luifel.ts';
+import {LEDGE, luifelProblems} from './luifel.ts';
 
 /** Window kinds an `axisWindows` entry may name (kept in step with intent.ts WINDOWS; a type-only import keeps the cycle out). */
 export const WINDOW_KINDS: readonly WindowKind[] = ['sash', 'sash-small-panes', 'cross', 'plain', 'arched', 'shop', 'two-light', 'ladder', 'sash-6-over-6', 'sash-8-over-8', 'sash-9-over-9', 'six-pane', 't-window', 'small-over-one', 'cross-transom', 'casement-toplight', 'casement-transom', 'casement-gridded-toplight', 'casement-triple', 'casement-toplight-double', 'casement-gridded-toplight-double', 'casement-pair', 'casement-small-panes', 'casement-sidelights-toplight', 'sash-4-over-4', 'sash-1-over-1'];
@@ -23,10 +23,14 @@ export function awningProblems(aw: ShopAwningIntent, at: string): string[] {
       && (panel === undefined || (typeof panel === 'string' && /^#[0-9a-f]{6}$/i.test(panel))));
     if (!ok || aw.style !== 'rigid') p.push(`${at}.shopfront.awning.glassBlocks: true, and only over a rigid canopy (or {rows: 2..12} rows of glass block, optionally panel: '#rrggbb' for a painted sign panel)`);
   }
-  if (aw.wallCourses !== undefined && (aw.style !== 'rigid' || !(Number.isInteger(aw.wallCourses) && aw.wallCourses >= 0 && aw.wallCourses <= 40))) p.push(`${at}.shopfront.awning.wallCourses: integer 0..40 brick courses, only over a rigid canopy`);
+  const maxCourses = aw.ledge ? LEDGE.maxWallCourses : 40;
+  if (aw.wallCourses !== undefined && (aw.style !== 'rigid' || !(Number.isInteger(aw.wallCourses) && aw.wallCourses >= 0 && aw.wallCourses <= maxCourses))) p.push(`${at}.shopfront.awning.wallCourses: integer 0..${maxCourses} brick courses, only over a rigid canopy`);
   if (aw.luifel !== undefined) {
     p.push(...luifelProblems(aw.luifel, `${at}.shopfront`));
     if (aw.style !== 'rigid') p.push(`${at}.shopfront.awning.luifel: only on a rigid canopy`);
+  }
+  if (aw.ledge !== undefined) {
+    if ((aw.ledge as unknown) !== true || aw.style !== 'rigid' || aw.luifel || aw.glassBlocks) p.push(`${at}.shopfront.awning.ledge: true (or absent), only on a rigid canopy without a luifel or glass blocks`);
   }
   return p;
 }
