@@ -63,6 +63,8 @@ export class Front {
     const s = new T.Shape(ring.map(p => new T.Vector2(...p))); s.holes = holes.map(h => new T.Path(h.map(p => new T.Vector2(...p))));
     this.put(new T.ShapeGeometry(s).translate(0, 0, o), c);
   }
+  /** A flat rectangle facing the street at depth `o`. */
+  patch(t0: number, t1: number, y0: number, y1: number, o: number, c: Col) { this.quad([t0, y0, o], [t1, y0, o], [t1, y1, o], [t0, y1, o], c); }
   /** Edges of a ring from depth o0 (back) to o1 (front), facing out of the ring (`inward`: into it, a reveal). */
   rim(ring: P2[], o0: number, o1: number, c: Col, inward = false, skip: (p: P2, q: P2) => boolean = () => false) {
     const f: P3[] = [];
@@ -164,4 +166,75 @@ export function roof(b: BuildingTools, pts: P3[], c: Col) {
     f.push(...p, ...(ny >= 0 ? [...q, ...r] : [...r, ...q]));
   }
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(f, 3)); g.computeVertexNormals(); b.add(g, c);
+}
+
+/**
+ * A curved bay on a Front: the arc of a circle standing `proj` out of the wall over t0..t1. Along it `s` runs from the viewer's left
+ * (0..len, metres of arc), `y` up, `o` out along the arc's own normal. Openings are cut and glazed on the curve.
+ */
+export class Bow {
+  readonly len: number;
+  readonly r: number;
+  private readonly half: number;
+  private readonly mid: number;
+  constructor(readonly F: Front, readonly t0: number, readonly t1: number, readonly proj: number, readonly base = 0) {
+    const a = (t1 - t0) / 2; this.mid = (t0 + t1) / 2;
+    this.r = (a * a + proj * proj) / (2 * proj); this.half = Math.asin(a / this.r); this.len = 2 * this.half * this.r;
+  }
+  /** Front coordinates of (s, y, o). */
+  p(s: number, y: number, o: number): P3 { const g = -this.half + s / this.r; return [this.mid + (this.r + o) * Math.sin(g), y, this.base + (this.r + o) * Math.cos(g) - (this.r - this.proj)]; }
+  /** The s that stands over t on the wall. */
+  sAt(t: number): number { return (Math.asin((t - this.mid) / this.r) + this.half) * this.r; }
+  private cuts(s0: number, s1: number, step = 0.17): number[] { const n = Math.max(1, Math.ceil((s1 - s0) / this.r / step)); return Array.from({length: n + 1}, (_, k) => s0 + (s1 - s0) * k / n); }
+  private quads(q: [P3, P3, P3, P3][], c: Col) { this.F.tris(q.flatMap(([a, b, d, e]) => [a, b, d, a, d, e]), c); }
+  /** The sheet at depth o between two heights, each a number or a function of s. */
+  sheet(s0: number, s1: number, lo: number | ((s: number) => number), hi: number | ((s: number) => number), o: number, c: Col, step = 0.17) {
+    const L = typeof lo === 'number' ? () => lo : lo, H = typeof hi === 'number' ? () => hi : hi, k = this.cuts(s0, s1, step);
+    this.quads(k.slice(1).map((b, i) => [this.p(k[i], L(k[i]), o), this.p(b, L(b), o), this.p(b, H(b), o), this.p(k[i], H(k[i]), o)]), c);
+  }
+  /** A ledge between two depths at a height (`up`: its upper side). */
+  ledge(s0: number, s1: number, y: number | ((s: number) => number), o0: number, o1: number, up: boolean, c: Col, step = 0.17) {
+    const Y = typeof y === 'number' ? () => y : y, k = this.cuts(s0, s1, step);
+    this.quads(k.slice(1).map((b, i) => { const a = k[i], q: [P3, P3, P3, P3] = [this.p(a, Y(a), o1), this.p(b, Y(b), o1), this.p(b, Y(b), o0), this.p(a, Y(a), o0)]; return up ? q : [q[3], q[2], q[1], q[0]]; }), c);
+  }
+  private end(s: number, y0: number, y1: number, o0: number, o1: number, right: boolean, c: Col) {
+    const q: [P3, P3, P3, P3] = [this.p(s, y0, o1), this.p(s, y0, o0), this.p(s, y1, o0), this.p(s, y1, o1)]; this.quads([right ? q : [q[3], q[2], q[1], q[0]]], c);
+  }
+  /** A curved band or block. */
+  box(s0: number, s1: number, y0: number, y1: number, o0: number, o1: number, c: Col) {
+    this.sheet(s0, s1, y0, y1, o1, c); this.ledge(s0, s1, y1, o0, o1, true, c); this.ledge(s0, s1, y0, o0, o1, false, c);
+    this.end(s0, y0, y1, o0, o1, false, c); this.end(s1, y0, y1, o0, o1, true, c);
+  }
+  /** Floor or soffit filling the bay's plan out to depth o. */
+  plate(y: number, o: number, up: boolean, c: Col) {
+    const k = this.cuts(0, this.len), f: P3[] = [];
+    for (let i = 1; i < k.length; i++) {
+      const a = this.p(k[i - 1], y, o), b = this.p(k[i], y, o), d: P3 = [b[0], y, this.base], e: P3 = [a[0], y, this.base];
+      f.push(...(up ? [a, b, d, a, d, e] : [e, d, b, e, b, a]));
+    }
+    this.F.tris(f, c);
+  }
+  /** Height of a hole's head at s (`h.t` is a place along the arc). */
+  head(h: Hole, g = 0): (s: number) => number {
+    const rise = h.rise ?? 0, w = h.w / 2; if (rise < 1e-3) return () => h.y1 + g;
+    const r = (w * w + rise * rise) / (2 * rise), cy = h.y1 - r; return s => cy + Math.sqrt(Math.max(0, (r + g) ** 2 - (s - h.t) ** 2));
+  }
+  /** The bay's wall from y0 to y1 with its openings cut to `depth`; holes may stand above each other on one centre line. */
+  wall(y0: number, y1: number, holes: Hole[], c: Col, depth = 0.18) {
+    const e = [...new Set([0, this.len, ...holes.flatMap(h => [h.t - h.w / 2, h.t + h.w / 2])].map(v => Math.round(v * 1e4) / 1e4))].sort((a, b) => a - b);
+    for (let i = 1; i < e.length; i++) {
+      const m = (e[i] + e[i - 1]) / 2, on = holes.filter(h => Math.abs(h.t - m) < h.w / 2).sort((a, b) => a.y0 - b.y0);
+      let lo: number | ((s: number) => number) = y0;
+      const arched = on.some(h => h.rise);
+      for (const h of on) { if (h.y0 > (typeof lo === 'number' ? lo : -1) + 1e-6) this.sheet(e[i - 1], e[i], lo, h.y0, 0, c, arched ? 0.09 : 0.17); lo = this.head(h); }
+      this.sheet(e[i - 1], e[i], lo, y1, 0, c, arched ? 0.09 : 0.17);
+    }
+    for (const h of holes) {
+      const a = h.t - h.w / 2, b = h.t + h.w / 2, sp = h.y1 - (h.rise ?? 0), st = h.rise ? 0.09 : 0.17;
+      this.ledge(a, b, h.y0, -depth, 0, true, c); this.ledge(a, b, this.head(h), -depth, 0, false, c, st);
+      this.end(a, h.y0, sp, -depth, 0, true, c); this.end(b, h.y0, sp, -depth, 0, false, c);
+    }
+  }
+  /** Flat patch facing out: what a sash is drawn with, the same call as `Front.patch`. */
+  patch(s0: number, s1: number, y0: number, y1: number, o: number, c: Col) { this.sheet(s0, s1, y0, y1, o, c); }
 }
