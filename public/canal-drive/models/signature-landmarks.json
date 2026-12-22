@@ -347236,14 +347236,14 @@
         "depthMetres": 20.689231872558594,
         "depthCoverage": 1.0344615936279298
       },
-      "triangles": 1558,
-      "bytes": 33396,
+      "triangles": 1750,
+      "bytes": 37736,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "5232f77bdba77fc0",
+        "sourceHash": "51e1da3d4bed054e",
         "buildVersion": 6,
-        "bytes": 9612,
-        "triangles": 301
+        "bytes": 9672,
+        "triangles": 303
       }
     },
     "prins-hendrikkade-120-129": {
@@ -357267,17 +357267,17 @@
         "depthMetres": 31.748197555541992,
         "depthCoverage": 0.6857062107028509
       },
-      "triangles": 12612,
-      "bytes": 193548,
+      "triangles": 13008,
+      "bytes": 201528,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "04d6feda130aa5b3",
+        "sourceHash": "231585338bab0cdc",
         "buildVersion": 2,
-        "bytes": 69844,
-        "triangles": 3414
+        "bytes": 72772,
+        "triangles": 3502
       },
       "lod2": {
-        "sourceHash": "04d6feda130aa5b3",
+        "sourceHash": "231585338bab0cdc",
         "buildVersion": 6,
         "bytes": 14432,
         "triangles": 420,

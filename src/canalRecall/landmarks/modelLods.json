@@ -12413,10 +12413,10 @@
  },
  "zeeburgerdijk-dakwoningen": {
   "lod2": {
-   "sourceHash": "5232f77bdba77fc0",
+   "sourceHash": "51e1da3d4bed054e",
    "buildVersion": 6,
-   "bytes": 9612,
-   "triangles": 301
+   "bytes": 9672,
+   "triangles": 303
   }
  },
  "prins-hendrikkade-120-129": {
@@ -12673,12 +12673,12 @@
   }
  },
  "nieuwe-hoogstraat-1-13": {
-  "sourceHash": "04d6feda130aa5b3",
+  "sourceHash": "231585338bab0cdc",
   "buildVersion": 2,
-  "bytes": 69844,
-  "triangles": 3414,
+  "bytes": 72772,
+  "triangles": 3502,
   "lod2": {
-   "sourceHash": "04d6feda130aa5b3",
+   "sourceHash": "231585338bab0cdc",
    "buildVersion": 6,
    "bytes": 14432,
    "triangles": 420,

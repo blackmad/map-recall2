@@ -596,6 +596,7 @@
   }
  ],
  "otherWalls": "like-fronts",
+ "likeFronts": {"minWidth": 1.3},
  "courtyardWalls": [
   5,
   16,

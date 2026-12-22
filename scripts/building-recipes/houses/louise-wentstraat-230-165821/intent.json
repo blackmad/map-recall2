@@ -94,6 +94,7 @@
   }
  ],
  "otherWalls": "like-fronts",
+ "likeFronts": {"minWidth": 0.8},
  "courtyardWalls": [
   4,
   8,
@@ -388,5 +389,5 @@
   ],
   "otherWalls": true
  },
- "budgetTriangles": 21000
+ "budgetTriangles": 33500
 }

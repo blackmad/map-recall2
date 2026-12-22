@@ -16,14 +16,14 @@ import {fitJulietRails, fitWindowHeads} from '../blockBuilding/windowTrim.ts';
 import {ROOF_COLOURS} from './fit.ts';
 import type {BuildingFacts} from './facts.ts';
 import {resolveOtherWalls} from './otherWalls.ts';
-import {likeFrontsIntent, type PaintedWindow} from './likeFronts.ts';
+import {LIKE_MIN_WIDTH_M, likeFrontsIntent, type PaintedWindow} from './likeFronts.ts';
 import {OTHER_LIKE_FRONTS, OTHER_WINDOW_GRID, swatch, type LargeBuildingIntent, type LargeWallIntent, type RoofMaterial} from './intent.ts';
 import {buildHost, insidePanel, pointInRing, type Panel} from '../blockBuilding/panels.ts';
 import {MeshBuilder} from '../blockBuilding/mesh.ts';
 import type {P3, SurfaceSet} from '../blockBuilding/types.ts';
 import type {BlockSpec, System} from '../blockBuilding/spec.ts';
 import {ARCADE_PROPORTIONS, DEFAULT_PITCH_M, largeSystem, LOGGIA, LOGGIA_BAND, PLINTH, SOUTERRAIN, type ArcadeFit, type LargeGround, type LargeSystemName} from '../blockBuilding/systems.ts';
-import {panelRuns, runBayAxes} from '../blockBuilding/curve.ts';
+import {panelRuns, runBayAxes, runLights} from '../blockBuilding/curve.ts';
 import type {Lantern} from '../blockBuilding/components.ts';
 import {MESH_SCREEN} from '../blockBuilding/components.ts';
 import {CLADDING, PANEL_ROW_M, claddingHeights, type CladdingFit} from '../blockBuilding/cladding.ts';
@@ -702,9 +702,13 @@ function fitLargeWalls(intent: LargeBuildingIntent, inputFacts: BuildingFacts, d
       const sys = systems[specSystem], ww = sys.typical.win?.w ?? 0.5, halfWin = (ww <= 1 ? ww * pitchM : ww) / 2;
       curve = [];
       for (const run of panelRuns(panels, p => panelGroup[p.index] === gi)) {
-        if (run.panels.length < 2) continue;
-        const nb = Math.max(1, Math.round(run.lengthM / pitchM)), axes = runBayAxes(panels, run, nb, halfWin, 0.12);
-        for (const [pi, centres] of axes) { const name = `${specSystem}c${pi}`; systems[name] = {...sys, minWidth: 0.5, bays: {first: 0, pitch: run.lengthM / nb, count: centres.length, centres}}; panelSystem[pi] = name; }
+        const copied = gi >= described && ww <= 1 && !intent.likeFronts?.plainBends, nb = Math.max(1, Math.round(run.lengthM / pitchM));
+        if (run.panels.length < 2 && !(copied && run.lengthM >= (intent.likeFronts?.minWidth ?? LIKE_MIN_WIDTH_M) && run.lengthM < sys.pitch * 0.6)) continue;
+        const axes = runBayAxes(panels, run, nb, halfWin, 0.12);
+        // a copied bend: over facets narrower than its windows they run in slim lights (runLights), one per facet
+        const lights = copied && [...axes.values()].reduce((n, c) => n + c.length, 0) < nb ? runLights(panels, run, nb, halfWin, pi => !axes.get(pi)!.length && panels[pi].uMax - panels[pi].uMin < 2 * halfWin + 0.24) : new Map<number, never>();
+        for (const [pi, {centre, widthM}] of lights) { const name = `${specSystem}c${pi}`; systems[name] = {...sys, minWidth: 0.4, bays: {first: 0, pitch: r3(widthM / ww), count: 1, centres: [centre]}}; panelSystem[pi] = name; }
+        for (const [pi, centres] of axes) { if (lights.has(pi)) continue; const name = `${specSystem}c${pi}`; systems[name] = {...sys, minWidth: 0.5, bays: {first: 0, pitch: run.lengthM / nb, count: centres.length, centres}}; panelSystem[pi] = name; }
         curve.push({panels: run.panels, lengthM: r3(run.lengthM), turnDeg: Math.round(run.turnDeg), bays: nb});
       }
       // a copied bend (like-fronts) may end in single facets: nobody described it, so it is no mistake in the intent

@@ -1,5 +1,5 @@
 {
-  "toolchain": "32bbc7d5cf41dca5581d39a336a639806214ab1ed6c476db7d726a1890e0e597",
+  "toolchain": "7ff7cf5839ceffb8b739700fab1a8f0273eacbd674b6e6ba3303a6b6cddf7a62",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -114,6 +114,7 @@
     "canals-museum": "f0cb117122c9eaef8ed661b193d66eed0f2348ca45b73fb1a5a67f1b5f7d6e1f",
     "carlton-hotel": "e134d2a75705312196ac141809d621d34e6eb41eccc4366a86e4c84bac596438",
     "carmiggelt-borstbeeld": "b3fd3674b5e12eef24e55b4228726bd3dcfa5ac1aa24b98fec40f09e665ea595",
+    "carrousel-casino": "a43317c21d2712f6920e0b651a8c2b922a831196965922c17047698d0a4ad3fa",
     "casa-rosso": "49e3d631eeff060c351d4c0dc4c095382455d11961f348588e304bdd14108c46",
     "cavia": "2e491292148f853825d5eac6d6fc0a8d27c04c28c04adeaa515a41e2d0876514",
     "centraal-station": "6380056563f2750b09cb98e7f6271ed840c1172a7bb6e866a365baf9e638c98c",
@@ -123,6 +124,7 @@
     "christ-church-groenburgwal": "f2fbcac924c711fa845454391fef5730db21951aae483305c7df2b0ccf520d92",
     "cinecenter": "acba4a42139909f334c5615ecb74296105536b3b6fc9100e7dda2e481320b4b3",
     "citroen-zuid": "aafa12f52ae2e416126b742d789b47fddeb3a39ef51a58be2a2f1d4099901977",
+    "clercq-24-40": "8b48b5c47bf22d3bb0275a2f3c26ca3c868a527922882efe105a9750399d1e05",
     "club-panama": "651bdf980ee5850d0221b1dec78cad505aaaa30fb71ae5fea2853282009f9cef",
     "club-raum": "100367dc57ac8976442f82736abf162339420372441a361baa387a07c09b069d",
     "collectie-six": "c74e1f213981537438b1d2f7abbc107c386d6759d60d9f7bb6ab2c9c3d9cd42a",
@@ -242,6 +244,7 @@
     "epen-zwaluwstraat": "176abcf02d6bbb8e58b92a70b4d8fb484a50ee7c949bd1c95f72aa24002922c1",
     "erotic-museum": "0a294928f1c0aa09c3195d4566425e996b18ac6b965333eb4ab3acd5a9f3e821",
     "escape-rembrandtplein": "828ca4ab3705b98fc69baecd84b50ffb05354d3b60fb49692de3af9c45404360",
+    "esso-marnixstraat": "5b2d4cfae2e930c91452afbd51fd78d6130477ab8f0f55d0bfaba73bbf509fce",
     "europarking-marnixstraat": "793e2c383dc54fcad87defee1e92e32289da7e67117cbf07bbb8f14152096ace",
     "eye-filmmuseum": "279d28227ecdffe5e66bf0cfee179a7cacfb1aa7aa2c68c0d9c9428ed645a41b",
     "faralda-crane-hotel": "82a52e6dd27494ba2082995c7234590e2a751214c241f184803d10337e1f04df",
@@ -636,7 +639,7 @@
     "nieuwe-doelenstraat-12": "3d40e693096bae5793b4ddf87f76570bf065b596230a4d9da5fc062cfacfe286",
     "nieuwe-herengracht-181-235": "5cb5c6906f9827cfe85363249a6eacc23bc751ee0ea4b78f0733eded256a2934",
     "nieuwe-herengracht-93-143": "a77655ed3b1ac73b180a4f7df066dcf7bd9bed6334e90f0ebc0addc6a57de00b",
-    "nieuwe-hoogstraat-1-13": "284be04f1bbdb2fa81766f16d7740a76c161f092b2f02b2a77105d08c52777d8",
+    "nieuwe-hoogstraat-1-13": "07f29f497b535b86d2ea6e8ec65b12fd6ccf00626c8c48072c777d44b075a668",
     "nieuwe-hoogstraat-15-23": "ff165c625105dd787f3ceff0519782bc114359c7da25484e8d6268fe9a61c64c",
     "nieuwe-hoogstraat-27-29": "dd39a15b53a7963d1df7130055892574949c68a6b0fb16b10ae4f6f46a14cabb",
     "nieuwe-kerk": "f8aad1cf79af54b74823a51d2f9718ec385a81059f76c20ced61884b8375199c",
@@ -1013,7 +1016,7 @@
     "zaandammerplein-blok-c-houtrijk": "2c4d9f102be0816ecc01ba7d7da253788b48e8bf3ed8633373e2a78e52679309",
     "zeeburgerdijk-59-109": "0a12707a88beab1e8c89db9e278f71caab836f948bcc53f5b9dc89cce59b157e",
     "zeeburgerdijk-blauwehuis": "d1d934548d4ea717285eb006c9552924bda934d4678add35e441c8c78418722b",
-    "zeeburgerdijk-dakwoningen": "373c1f20e9e0c3de1d33c6fd29cb902a9d31e0809c1a688813cb1aee5378e3d8",
+    "zeeburgerdijk-dakwoningen": "166a31c6a3d18968cf0861a276078071d0467b58b900b62ffefead7ebc59d50d",
     "zeeburgerdijk-glasblok-oost": "75f63b37df509f059b09ebad33c684b68ebcfa441b63aacc446876e0d76e2054",
     "zeeburgerdijk-glasblok-west": "480b6d9bebce4336e2ba9b4fec8b272301e2cb57a938c620c9e62d616ac3c3aa",
     "zeeburgerdijk-hoekblok": "a79e6c7fa1a01391f1d31217335dda04ee6ce714177b6fda73e1b20ede1ffa81",
@@ -1030,9 +1033,6 @@
     "zuiderbad": "c13e7dbbf9b4c36163e1d894d6f2b918fd83b0a7e1e1785dba7b30a993ded341",
     "zuiderkerk": "6089905a4388a96e21775b4af58dd666750a84749ea68cf5d421634c52ce12b1",
     "zuiveringshal-west": "5426a4c0649d844ba6db3b31ed725f85429530909bb9953e6d4e64308480f683",
-    "zwembad-bijlmer": "e28df930f350d26766e9847d349e36ca659706f1df058b57bda7a95f80d54b5c",
-    "clercq-24-40": "8b48b5c47bf22d3bb0275a2f3c26ca3c868a527922882efe105a9750399d1e05",
-    "carrousel-casino": "a43317c21d2712f6920e0b651a8c2b922a831196965922c17047698d0a4ad3fa",
-    "esso-marnixstraat": "5b2d4cfae2e930c91452afbd51fd78d6130477ab8f0f55d0bfaba73bbf509fce"
+    "zwembad-bijlmer": "e28df930f350d26766e9847d349e36ca659706f1df058b57bda7a95f80d54b5c"
   }
 }

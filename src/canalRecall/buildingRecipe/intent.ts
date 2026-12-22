@@ -1965,6 +1965,12 @@ export interface LargeBuildingIntent {
    */
   courtyardWalls?: number[];
   /**
+   * With `otherWalls: 'like-fronts'`. `minWidth`: walls from this width (m) take their front's windows too, for a building whose
+   * bays and corners stand in narrow slices (default LIKE_MIN_WIDTH_M, 1.8). `plainBends`: a bend whose facets are narrower
+   * than a window stays plain, for a concrete stair drum (default: its windows run round it in slim lights).
+   */
+  likeFronts?: {minWidth?: number; plainBends?: true};
+  /**
    * The photo that shows the unlisted walls really blank (`source`: an id in `sources`). Without it an unlisted wall
    * left `blank` (or with no `otherWalls`) takes the shader window grid (otherWalls.ts `resolveOtherWalls`, lane
    * blank-walls-20261114): blank was the absence of a panorama, not evidence of a windowless wall.

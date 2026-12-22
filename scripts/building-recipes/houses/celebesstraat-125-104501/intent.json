@@ -15,6 +15,7 @@
    "license": "Gemeente Amsterdam panorama, CC BY 4.0"
   }
  ],
+ "budgetTriangles": 15500,
  "palette": {
   "brick": "#80594e",
   "frame": "#d8dad6",

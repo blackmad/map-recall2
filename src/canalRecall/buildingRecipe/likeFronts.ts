@@ -94,13 +94,13 @@ export function frontFor(facets: Panel[], listed: FrontPanel[], windowed: Readon
   return best;
 }
 
-/** Facets of one wall: linked end to end, turning less than about 35 degrees and about as tall. */
-export function wallChains(panels: FrontPanel[]): FrontPanel[][] {
+/** Facets of one wall: linked end to end, turning less than about 35 degrees (`canted`: 50, so a canted bay counts as one wall) and about as tall. */
+export function wallChains(panels: FrontPanel[], canted = false): FrontPanel[][] {
   const at = new Map(panels.map(f => [f.panel.index, f])), root = new Map(panels.map(f => [f.panel.index, f.panel.index]));
   const find = (i: number): number => root.get(i) === i ? i : find(root.get(i)!);
   for (const {panel: p} of panels) {
     const q = at.get(p.next)?.panel;
-    if (q && p.n[0] * q.n[0] + p.n[2] * q.n[2] > 0.82 && Math.abs(p.vMax - q.vMax) < 2.5) root.set(find(q.index), find(p.index));
+    if (q && p.n[0] * q.n[0] + p.n[2] * q.n[2] > (canted ? 0.64 : 0.82) && Math.abs(p.vMax - q.vMax) < 2.5) root.set(find(q.index), find(p.index));
   }
   const chains = new Map<number, FrontPanel[]>();
   for (const f of panels) { const r = find(f.panel.index); chains.set(r, [...(chains.get(r) ?? []), f]); }
@@ -109,9 +109,9 @@ export function wallChains(panels: FrontPanel[]): FrontPanel[][] {
 
 /** How a free wall is drawn: its front's windows, the painted grid, or plain in its front's colour. `width`: of the whole bent wall the facet belongs to. */
 export type LikeKind = 'windows' | 'painted' | 'plain';
-export function likeKind(p: Panel, hidden: boolean, width = p.uMax - p.uMin): LikeKind {
+export function likeKind(p: Panel, hidden: boolean, width = p.uMax - p.uMin, minWidth = LIKE_MIN_WIDTH_M): LikeKind {
   const rise = p.vMax - Math.max(0, p.vMin);
-  if (isPartyPanel(p) || width < LIKE_MIN_WIDTH_M || rise < LIKE_MIN_RISE_M) return 'plain';
+  if (isPartyPanel(p) || width < minWidth || rise < LIKE_MIN_RISE_M) return 'plain';
   // a low box high on the roof is a lift or a plant room, not a storey
   if (p.vMin > 6 && rise < ROOF_BOX_M) return 'plain';
   return hidden ? 'painted' : 'windows';
@@ -135,13 +135,13 @@ export function likeFrontsIntent(intent: LargeBuildingIntent, panels: FrontPanel
   const listed = panels.filter(p => p.group >= 0), added: LikeFronts['added'] = [], hidden = new Set(intent.courtyardWalls ?? []);
   const groups = new Map<string, {front: number; kind: LikeKind; shell?: number; members: FrontPanel[]}>();
   const unlisted = panels.filter(p => p.group < 0), hiddenWall = (f: FrontPanel) => f.surfaces.every(s => hidden.has(s));
-  for (const chain of wallChains(unlisted)) {
+  for (const chain of wallChains(unlisted, intent.likeFronts?.minWidth !== undefined)) {
     // a wall in several facets is one wall: every facet follows the front that suits the chain best
     const front = frontFor(chain.map(f => f.panel), listed, windowed);
     if (front === null) continue;
     const width = chain.reduce((sum, f) => sum + f.panel.uMax - f.panel.uMin, 0);
     for (const f of chain) {
-      const kind = windowless || (hiddenWall(f) && mostlyBlank(intent.walls[front])) ? 'plain' : likeKind(f.panel, hiddenWall(f), width), sh = shell?.(f.panel.index), key = `${front}|${kind}|${sh ?? ''}`;
+      const kind = windowless || (hiddenWall(f) && mostlyBlank(intent.walls[front])) ? 'plain' : likeKind(f.panel, hiddenWall(f), width, intent.likeFronts?.minWidth), sh = shell?.(f.panel.index), key = `${front}|${kind}|${sh ?? ''}`;
       if (!groups.has(key)) groups.set(key, {front, kind, ...(sh !== undefined ? {shell: sh} : {}), members: []});
       groups.get(key)!.members.push(f);
       if (kind !== 'plain') added.push({panel: f.panel.index, front});
@@ -157,7 +157,7 @@ export function likeFrontsIntent(intent: LargeBuildingIntent, panels: FrontPanel
     }
     const widest = members.reduce((a, b) => mainWidth(b.panel) > mainWidth(a.panel) ? b : a), pitch = fits[front].pitchM;
     // a bent wall in narrow facets keeps one bay rhythm along the bend, as an authored `curve` front does
-    const bent = !!w.curve || members.filter(m => m.panel.uMax - m.panel.uMin < 1.5 * pitch).length >= 3;
+    const bent = !!w.curve || intent.likeFronts?.minWidth !== undefined || members.filter(m => m.panel.uMax - m.panel.uMin < 1.5 * pitch).length >= 3;
     return {...repeatedFacade(w), ...place, ...(bent ? {curve: true} : {}), ground: 'system', alignWith: w.alignWith ?? front, baysPerStorey: Math.max(1, Math.round((widest.panel.uMax - widest.panel.uMin) / pitch))};
   });
   // a copied wall takes a measured front's colour as measured, or the city look would shift one wall of two to its palette
