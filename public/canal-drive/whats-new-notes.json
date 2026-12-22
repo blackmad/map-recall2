@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Brand shops show what they sell",
+      "text": "Known brands now get the shop room of what they really sell, not what their sign family suggests. Gymshark and Nike show a sports shop, Timberland and other shoe brands a shoe shop, Captain Candy a sweet shop, and Rimowa and Freitag luggage. About 80 brands are covered. Shops in the pre-built city change once it is rebuilt.",
+      "where": [
+        4.89156,
+        52.36818
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-brand-rooms-before.jpg",
+          "alt": "Gymshark on Kalverstraat with a clothes shop room",
+          "caption": "Gymshark, Kalverstraat — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0.3,
+              0.32,
+              0.25
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-brand-rooms-after.jpg",
+          "alt": "Gymshark with a sports shop room",
+          "caption": "Gymshark, Kalverstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The Beurs van Berlage has its entrance back",
       "text": "The side on the Beursplein now has its three arches and wide steps, the café terrace, the two iron lanterns, the great window with the stone frieze, and the clock with its red and gold dial. Gijsbrecht van Aemstel stands on the corner of the tower again.",
       "where": [

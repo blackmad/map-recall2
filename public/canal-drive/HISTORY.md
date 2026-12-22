@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Brand shops show what they sell (2026-12-22)
+
+David saw dresses in Timberland's window. A shop's room archetype came from its template family, so every
+brand on `clothes` drew a clothes room. `src/canalRecall/shopProps/archetypes/brandRooms.ts` maps about 80 brands
+(shoes, sports, jeweller, candy, luggage) to the room they really sell, checked after the dedicated brand rules in
+`archetypeFor` and before the template fallback. `?brandRooms=0` / `BRAND_ROOMS=0` turns it off (worker flag). Only
+existing archetypes are used: new goods for shoes, sports, sweets and cafes belong to the "look better, load faster"
+pilot. Shops baked into world-v1 (Timberland Kalverstraat) change after the batch world compile.
+
 ## Beurs van Berlage's Beursplein side, and a model for the Carrousel casino (2026-12-22)
 
 Two of David's ride notes: 474a38e2 at the Beursplein ("I don't think this is what this side looks like, don't see the entrance or I think the
