@@ -1,8 +1,9 @@
 /**
  * Authored tree models (lane trees-20261222, `?treeStyle=clean|leafy|lush`, default off).
  *
- * The inventory trees drew every crown as three faceted balls on a pole. A model here is one crown mesh of separate leaf
- * clumps, with sky between them, and one wood mesh (trunk and limbs that carry the clumps), both instanced per tree. A
+ * The inventory trees drew every crown as three faceted balls on a pole. A model here is one instanced mesh: a crown of
+ * separate leaf clumps with sky between them, and the trunk and limbs that carry them (`bark` 1: the vertex colour is the
+ * bark itself, not multiplied by the species colour). One mesh, not two, so a street of five kinds stays a few draws. A
  * model is authored once from a reference tree in metres and stored 1 high; an instance scales it by the tree's height,
  * and sideways by its species' measured crown width (`modelScale`). Light and shade inside the crown are vertex colours that multiply the
  * species colour: clump tops are light and warm, undersides and the inside of the crown dark and cool.
@@ -16,6 +17,8 @@
  *
  * Pure: no THREE, no DOM. Tested in treeModels.test.ts.
  */
+import { BARK_UV } from './leafAtlas.ts';
+
 export const TREE_STYLES = ['clean', 'leafy', 'lush'] as const;
 export type TreeStyle = (typeof TREE_STYLES)[number];
 /** The style drawn when nothing is asked (null: the three-lobe crowns, as before). */
@@ -30,15 +33,13 @@ export function treeStyle(search?: string, g: any = globalThis): TreeStyle | nul
   return (TREE_STYLES as readonly string[]).includes(v) ? (v as TreeStyle) : null;
 }
 
-/** Variants per species model: neighbours differ by variant and by yaw. */
-export const TREE_MODEL_VARIANTS = 2;
 export type TreeLod = 'near' | 'far';
-export type MeshData = { positions: Float32Array; normals: Float32Array; colours: Float32Array; uvs: Float32Array | null; triangles: number };
+export type MeshData = { positions: Float32Array; normals: Float32Array; colours: Float32Array; bark: Float32Array; uvs: Float32Array | null; triangles: number };
 
 type V3 = [number, number, number];
 /** One leaf clump: centre and radii in the reference tree's metres. */
 export type Clump = { c: V3; r: V3; yaw: number; /** Left out of the far mesh. */ detail?: boolean };
-export type TreeModel = { height: number; radius: number; clumps: Clump[]; limbs: { from: V3; to: V3; r0: number; r1: number; detail?: boolean }[] };
+export type TreeModel = { height: number; radius: number; clumps: Clump[]; limbs: { from: V3; to: V3; r0: number; r1: number; detail?: boolean }[]; /** Bark, linear RGB. */ bark: V3; variant: number };
 
 /** Small seeded generator (mulberry32). */
 function rng(seed: number): () => number {
@@ -81,7 +82,73 @@ export function elmModel(variant: number): TreeModel {
   // The heart of the crown: closes the view straight through it, in shade.
   const heart = add(0, 0, 11.2, 1.75, 1); limbs.push({ from: [0, 0, fork - 0.2], to: heart.c, r0: 0.18, r1: 0.08 });
   limbs.push({ from: [0, 0, 0], to: [0, 0, fork], r0: 0.25, r1: 0.2 });
-  return { height: H, radius: R, clumps, limbs };
+  return { height: H, radius: R, clumps, limbs, bark: hex('#665741'), variant };
+}
+
+/** sRGB hex to linear RGB. */
+function hex(h: string): V3 {
+  return [1, 3, 5].map(i => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }) as V3;
+}
+
+/**
+ * The other kinds, each a silhouette and a way of branching; metres of a 15 m reference tree.
+ * `profile` is the crown's half width (share of `r`) from its base (t 0) to its top (t 1).
+ */
+type KindSpec = { r: number; base: number; /** Where the limbs start. */ fork: number; /** One stem to the top, limbs off it; else the stem ends in the fork. */ leader: boolean; trunk: number; bark: string; n: number; size: number; flat: number; variants: number; profile: (t: number) => number };
+const KINDS: Record<string, KindSpec> = {
+  /** Plane: a broad, high round crown on a stout pale stem. */
+  plane: { r: 5.3, base: 4.6, fork: 4.4, leader: false, trunk: 0.32, bark: '#aaa68a', n: 21, size: 1.7, flat: 0.84, variants: 2, profile: t => Math.sin(Math.PI * (0.16 + 0.74 * t)) },
+  /** Maple, cherry, hawthorn, and any tree whose species is not known. */
+  round: { r: 4.4, base: 3.9, fork: 3.8, leader: false, trunk: 0.23, bark: '#665741', n: 17, size: 1.6, flat: 0.88, variants: 2, profile: t => Math.sin(Math.PI * (0.18 + 0.7 * t)) },
+  /** Lime, horse chestnut, beech: a full dome, widest low down, on one stem. */
+  dome: { r: 4.1, base: 3.2, fork: 3.4, leader: true, trunk: 0.26, bark: '#6d6250', n: 21, size: 1.5, flat: 0.9, variants: 2, profile: t => Math.cos(1.25 * Math.max(0, t - 0.18)) * (0.86 + 0.14 * Math.min(1, t * 6)) },
+  /** Ash, robinia, honey locust: small clumps far apart, much sky. */
+  airy: { r: 4.4, base: 5.2, fork: 4.6, leader: false, trunk: 0.21, bark: '#70624c', n: 17, size: 1.2, flat: 0.74, variants: 2, profile: t => Math.sin(Math.PI * (0.2 + 0.66 * t)) },
+  /** Oak, wingnut, tree of heaven: wide, on heavy low limbs. */
+  spread: { r: 5.8, base: 4.4, fork: 3.5, leader: false, trunk: 0.33, bark: '#5f5544', n: 21, size: 1.65, flat: 0.72, variants: 1, profile: t => Math.sin(Math.PI * (0.3 + 0.55 * t)) },
+  /** Callery pear, alder, hornbeam, sweet gum, dawn redwood. */
+  cone: { r: 3.7, base: 2.9, fork: 3, leader: true, trunk: 0.21, bark: '#665741', n: 20, size: 1.25, flat: 0.88, variants: 1, profile: t => (1 - t) ** 0.62 * 0.97 + 0.03 },
+  /** Lombardy poplar, 'Columella' elm, fastigiate oak. */
+  column: { r: 2, base: 1.7, fork: 1.8, leader: true, trunk: 0.21, bark: '#665741', n: 17, size: 1.05, flat: 1.25, variants: 1, profile: t => Math.sin(Math.PI * (0.22 + 0.7 * t)) },
+  /** Ginkgo, holly, white willow, tulip tree. */
+  upright: { r: 3.2, base: 3.3, fork: 3.3, leader: true, trunk: 0.2, bark: '#6b6150', n: 18, size: 1.25, flat: 0.95, variants: 1, profile: t => Math.sin(Math.PI * (0.22 + 0.68 * t)) },
+  /** Birch: the same outline, looser, on a white stem. */
+  birch: { r: 3, base: 3.6, fork: 3.6, leader: true, trunk: 0.15, bark: '#d8d9c5', n: 18, size: 1, flat: 1, variants: 1, profile: t => Math.sin(Math.PI * (0.22 + 0.68 * t)) },
+  /** Weeping willow: long clumps hanging round the outside. */
+  weeping: { r: 5, base: 2.2, fork: 4.2, leader: false, trunk: 0.32, bark: '#6d6149', n: 19, size: 1.35, flat: 1.75, variants: 1, profile: t => Math.cos(1.2 * t) },
+  /** Spruce, thuja, redwood. */
+  fir: { r: 3.1, base: 1.4, fork: 1.5, leader: true, trunk: 0.22, bark: '#5d4a38', n: 24, size: 1.1, flat: 0.8, variants: 1, profile: t => 1 - 0.95 * t },
+  /** Pollards and candelabra pruning: thick bare arms ending in fists of leaf. */
+  pruned: { r: 3.3, base: 8.8, fork: 6, leader: false, trunk: 0.33, bark: '#6d6250', n: 9, size: 1.35, flat: 0.95, variants: 1, profile: t => Math.sin(Math.PI * (0.35 + 0.5 * t)) },
+  /** Grafted globes: a tight ball on a pole. */
+  globe: { r: 3.4, base: 8.4, fork: 8.2, leader: true, trunk: 0.2, bark: '#665741', n: 13, size: 1.7, flat: 1, variants: 1, profile: t => Math.sin(Math.PI * (0.15 + 0.7 * t)) },
+};
+export type TreeKind = string;
+export const TREE_KINDS: readonly TreeKind[] = ['elm', ...Object.keys(KINDS)];
+/** Variants of a kind: neighbours differ by variant and by yaw. The rarer kinds have one, to save draws. */
+export const variantsOf = (kind: TreeKind): number => (kind === 'elm' ? 2 : KINDS[kind].variants);
+
+function kindModel(kind: TreeKind, variant: number): TreeModel {
+  if (kind === 'elm') return elmModel(variant);
+  const k = KINDS[kind], H = 15, rand = rng(7919 * (variant + 1) + 131 * TREE_KINDS.indexOf(kind)), j = (v: number) => (rand() - 0.5) * 2 * v;
+  const clumps: Clump[] = [], limbs: TreeModel['limbs'] = [], turn = rand() * 6.28, hz = k.size * k.flat, lo = k.base + hz * 0.8, hi = H - hz * 0.95;
+  // Clumps wind up the crown at the golden angle, just inside its outline; every third is left out of the far mesh.
+  for (let i = 0; i < k.n; i++) {
+    const t = (i + 0.5) / k.n, z = lo + (hi - lo) * t, a = turn + i * 2.39996 + j(0.2), size = k.size * (0.85 + 0.3 * rand()) * (0.72 + 0.28 * Math.min(1, k.profile(t) * 1.6));
+    const out = Math.max(0, k.r * k.profile(t) - size * 0.85) * (1 + j(0.07)), c: Clump = { c: [Math.cos(a) * out, Math.sin(a) * out, z + j(0.25)], r: [size * (1 + j(0.1)), size * (1 + j(0.1)), size * k.flat], yaw: rand() * Math.PI, detail: i % 3 === 1 };
+    clumps.push(c);
+    if (out < 0.5 || i % 4 === 3) continue;
+    const at = k.leader ? Math.max(k.fork, Math.min(hi - 1, z - out * 0.75)) : k.fork - 0.25 + 0.5 * (i % 2);
+    limbs.push({ from: [0, 0, at], to: c.c, r0: k.trunk * (k.leader ? 0.36 : 0.52), r1: k.trunk * 0.2, detail: c.detail || i % 2 === 1 });
+  }
+  // The heart, in shade: closes the view straight through, except in the open and the pruned crowns.
+  if (kind !== 'airy' && kind !== 'pruned') for (const t of [0.3, 0.68]) {
+    const s = Math.max(k.size * 0.7, k.r * k.profile(t) * 0.5), z = k.base + (H - k.base) * t;
+    clumps.push({ c: [0, 0, z], r: [s, s, Math.min(s * 1.2, (H - k.base) * 0.24)], yaw: 0 });
+  }
+  if (k.leader) limbs.push({ from: [0, 0, k.fork], to: [0, 0, hi - 0.8], r0: k.trunk * 0.8, r1: k.trunk * 0.22 });
+  limbs.push({ from: [0, 0, 0], to: [0, 0, k.fork], r0: k.trunk, r1: k.trunk * 0.8 });
+  return { height: H, radius: k.r, clumps, limbs, bark: hex(k.bark), variant };
 }
 
 /** An icosphere's triangles (unit), as flat vertex triples. */
@@ -100,12 +167,12 @@ const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
 /** Writes triangles in the reference tree's metres and returns them 1 high. */
 class Soup {
-  private p: number[] = []; private n: number[] = []; private c: number[] = []; private uv: number[] = [];
-  tri(a: V3, b: V3, c: V3, na: V3, nb: V3, nc: V3, ca: V3, cb: V3, cc: V3): void { this.p.push(...a, ...b, ...c); this.n.push(...na, ...nb, ...nc); this.c.push(...ca, ...cb, ...cc); }
+  private p: number[] = []; private n: number[] = []; private c: number[] = []; private uv: number[] = []; private b: number[] = [];
+  tri(a: V3, b: V3, c: V3, na: V3, nb: V3, nc: V3, ca: V3, cb: V3, cc: V3, bark = 0): void { this.b.push(bark, bark, bark); this.p.push(...a, ...b, ...c); this.n.push(...na, ...nb, ...nc); this.c.push(...ca, ...cb, ...cc); }
   uvs(...uv: number[]): void { this.uv.push(...uv); }
   finish(m: TreeModel): MeshData {
     const p = Float32Array.from(this.p, v => v / m.height);
-    return { positions: p, normals: Float32Array.from(this.n), colours: Float32Array.from(this.c), uvs: this.uv.length ? Float32Array.from(this.uv) : null, triangles: p.length / 9 };
+    return { positions: p, normals: Float32Array.from(this.n), colours: Float32Array.from(this.c), bark: Float32Array.from(this.b), uvs: this.uv.length ? Float32Array.from(this.uv) : null, triangles: p.length / 9 };
   }
 }
 
@@ -122,8 +189,8 @@ function shade(up: number, depth: number, height01: number): V3 {
   return [l * (0.86 + 0.2 * t), l, l * (1.08 - 0.24 * t)];
 }
 
-export function crownMesh(m: TreeModel, style: TreeStyle, lod: TreeLod, seed = 1): MeshData {
-  const out = new Soup(), rand = rng(seed * 104729), far = lod === 'far';
+function crown(out: Soup, m: TreeModel, style: TreeStyle, lod: TreeLod): void {
+  const rand = rng((m.variant + 1) * 104729), far = lod === 'far';
   const lush = style === 'lush';
   const ball = icosphere(far ? 0 : style === 'clean' ? 2 : 1);
   const zs = m.clumps.map(k => k.c[2]), z0 = Math.min(...zs), z1 = Math.max(...zs), axis = (z0 + z1) / 2;
@@ -186,51 +253,70 @@ export function crownMesh(m: TreeModel, style: TreeStyle, lod: TreeLod, seed = 1
       out.tri(base, l, tip, nl, nl, nl, g, g, g); out.tri(base, tip, r, nr, nr, nr, g, g, g);
     }
   }
-  return out.finish(m);
 }
 
 /** Trunk and limbs: tapered prisms, open at both ends (the ends are in the ground, in the trunk or in a clump). */
-export function woodMesh(m: TreeModel, lod: TreeLod): MeshData {
-  const out = new Soup();
+function wood(out: Soup, m: TreeModel, style: TreeStyle, lod: TreeLod): void {
   for (const { from, to, r0, r1, detail } of m.limbs) {
     if (detail && lod === 'far') continue;
     const trunk = from[2] === 0, sides = lod === 'far' ? (trunk ? 4 : 3) : trunk ? 8 : 5;
     const d = unit(sub(to, from)), x = unit(cross(d, Math.abs(d[2]) > 0.98 ? [1, 0, 0] : [0, 0, 1])), y = cross(d, x);
     // The trunk stands on a short root flare.
     const rings: { p: V3; r: number }[] = trunk && lod === 'near' ? [{ p: from, r: r0 * 1.35 }, { p: [0, 0, 0.55], r: r0 }, { p: to, r: r1 }] : [{ p: from, r: r0 }, { p: to, r: r1 }];
-    const g = (z: number): V3 => { const l = z < 0.5 ? 0.8 : 1 - 0.38 * clamp01((z - m.height * 0.3) / (m.height * 0.45)); return [l, l, l]; };
+    const g = (z: number): V3 => { const l = z < 0.5 ? 0.8 : 1 - 0.38 * clamp01((z - m.height * 0.3) / (m.height * 0.45)); return [l * m.bark[0], l * m.bark[1], l * m.bark[2]]; };
     for (let k = 1; k < rings.length; k++) for (let i = 0; i < sides; i++) {
       const at = (q: number, ring: { p: V3; r: number }) => { const a = (q / sides) * Math.PI * 2, n = [0, 1, 2].map(e => x[e] * Math.cos(a) + y[e] * Math.sin(a)) as V3; return { n, p: [0, 1, 2].map(e => ring.p[e] + n[e] * ring.r) as V3 }; };
       const a = at(i, rings[k - 1]), b = at(i + 1, rings[k - 1]), c = at(i + 1, rings[k]), e = at(i, rings[k]);
-      out.tri(a.p, b.p, c.p, a.n, b.n, c.n, g(a.p[2]), g(b.p[2]), g(c.p[2])); out.tri(a.p, c.p, e.p, a.n, c.n, e.n, g(a.p[2]), g(c.p[2]), g(e.p[2]));
+      out.tri(a.p, b.p, c.p, a.n, b.n, c.n, g(a.p[2]), g(b.p[2]), g(c.p[2]), 1); out.tri(a.p, c.p, e.p, a.n, c.n, e.n, g(a.p[2]), g(c.p[2]), g(e.p[2]), 1);
+      if (style === 'lush') out.uvs(...new Array(12).fill(BARK_UV));
     }
   }
-  return out.finish(m);
 }
 
-/** Which model draws `species` (tree-typology.js normalizedTreeName), or null: the old crown. */
-export function modelOf(species: string, archetype: string): 'elm' | null {
-  // The street elms. 'Columella' is a column; pruned forms (candelabra, pollard) keep their own crowns.
-  return /^ulmus\b/.test(species) && ['rounded', 'pyramidal', 'upright-oval', 'airy-oval', 'vase'].includes(archetype) ? 'elm' : null;
+/** Which model draws `species` (tree-typology.js normalizedTreeName), or null: the old crown (fan palms, trained-flat rows). */
+export function modelOf(species: string, archetype: string): TreeKind | null {
+  switch (archetype) {
+    case 'fan-palm': case 'trained-flat': return null;
+    case 'pollarded': case 'candelabra-pruned': return 'pruned';
+    case 'globose': return 'globe';
+    case 'columnar': return 'column';
+    case 'weeping': return 'weeping';
+    case 'conical-evergreen': return 'fir';
+    case 'conical-deciduous': return 'cone';
+  }
+  const genus = species.split(' ')[0];
+  if (genus === 'ulmus') return 'elm';
+  if (genus === 'platanus') return 'plane';
+  if (genus === 'betula') return 'birch';
+  if (genus === 'tilia' || genus === 'aesculus' || genus === 'fagus') return 'dome';
+  switch (archetype) {
+    case 'pyramidal': return 'cone';
+    case 'domed': return 'dome';
+    case 'airy-oval': return 'airy';
+    case 'irregular-spreading': return 'spread';
+    case 'upright-oval': return 'upright';
+    default: return 'round';
+  }
 }
 
 /** Within this of the eye a tree is drawn from its `near` mesh, metres (the whole 48 m cell switches). */
 export const TREE_NEAR_M = 60;
 
-/** Instance scale [sideways, up] for a tree `h` high whose crown is `ratio` of its height wide. */
-export function modelScale(h: number, ratio: number): [number, number] {
-  const own = (2 * 4.8) / 15;
-  return [h * Math.min(1.25, Math.max(0.58, ratio / own)), h];
+/** Instance scale [sideways, up] for a `kind` tree `h` high whose crown is `ratio` of its height wide (null: as modelled). */
+export function modelScale(kind: TreeKind, h: number, ratio: number | null): [number, number] {
+  const own = (2 * (kind === 'elm' ? 4.8 : KINDS[kind].r)) / 15;
+  return [h * (ratio === null ? 1 : Math.min(1.3, Math.max(0.58, ratio / own))), h];
 }
 
 const cache = new Map<string, MeshData>();
-/** The mesh of an instance group key: `wood-elm-0`, `crown-elm-0`. */
-export function modelMesh(key: string, style: TreeStyle, lod: TreeLod): MeshData {
+/** The mesh of an instance group key: `tree-elm-0`. `shadow` is the far clumps, closed: leaf cards only make noise there. */
+export function modelMesh(key: string, style: TreeStyle, lod: TreeLod | 'shadow'): MeshData {
   const id = `${key}/${style}/${lod}`;
   let mesh = cache.get(id);
   if (!mesh) {
-    const [part, , v] = key.split('-'), m = elmModel(Number(v));
-    cache.set(id, mesh = part === 'wood' ? woodMesh(m, lod) : crownMesh(m, style, lod, Number(v) + 1));
+    const [, kind, v] = key.split('-'), m = kindModel(kind, Number(v)), out = new Soup(), s = lod === 'shadow' ? 'clean' : style, l = lod === 'shadow' ? 'far' : lod;
+    crown(out, m, s, l); wood(out, m, s, l);
+    cache.set(id, mesh = out.finish(m));
   }
   return mesh;
 }

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import { TREE_STYLES, TREE_MODEL_VARIANTS, modelMesh, modelOf, modelScale, treeStyle } from './treeModels.ts';
+import { TREE_KINDS, TREE_STYLES, variantsOf, modelMesh, modelOf, modelScale, treeStyle } from './treeModels.ts';
 import { leafAtlas } from './leafAtlas.ts';
 import { BatchCull, GroupBatch } from '../rendererShared/treeCells.ts';
 
@@ -12,12 +12,13 @@ test('the style flag: off by default, unknown values off', () => {
   assert.equal(treeStyle('', { __canalRecallTreeStyle: 'leafy' }), 'leafy');
 });
 
-test('elm meshes: finite, one high, unit normals facing out of their triangle, inside the budget', () => {
-  for (const style of TREE_STYLES) for (let v = 0; v < TREE_MODEL_VARIANTS; v++) for (const part of ['wood', 'crown']) {
-    const near = modelMesh(`${part}-elm-${v}`, style, 'near'), far = modelMesh(`${part}-elm-${v}`, style, 'far');
-    assert.ok(near.triangles <= 6500, `${style} near ${near.triangles}`);
-    assert.ok(far.triangles <= (part === 'wood' ? 90 : style === 'lush' ? 700 : 400), `${style} ${part} far ${far.triangles}`);
-    for (const m of [near, far]) {
+test('every kind: finite, one high, unit normals facing out of their triangle, inside the budget', () => {
+  for (const kind of TREE_KINDS) for (const style of TREE_STYLES) for (let v = 0; v < variantsOf(kind); v++) {
+    const key = `tree-${kind}-${v}`, meshes = (['near', 'far', 'shadow'] as const).map(l => modelMesh(key, style, l));
+    const limit = [7500, 900, 560];
+    meshes.forEach((m, i) => {
+      assert.ok(m.triangles <= limit[i], `${key} ${style} ${i}: ${m.triangles}`);
+      assert.equal(m.bark.length, 3 * m.triangles); if (m.uvs) assert.equal(m.uvs.length, 6 * m.triangles);
       let top = 0, flipped = 0;
       for (let t = 0; t < m.triangles; t++) {
         const p = [0, 1, 2].map(k => new THREE.Vector3().fromArray(m.positions, 9 * t + 3 * k)), n = new THREE.Vector3().fromArray(m.normals, 9 * t);
@@ -25,9 +26,10 @@ test('elm meshes: finite, one high, unit normals facing out of their triangle, i
         for (const q of p) { assert.ok(Number.isFinite(q.lengthSq())); top = Math.max(top, q.z); assert.ok(q.z > -0.01); }
         if (p[1].sub(p[0]).cross(p[2].sub(p[0])).dot(n) < 0) flipped++;
       }
-      assert.ok(top < 1.12, `top ${top}`);
-      assert.ok(flipped <= m.triangles * (style === 'lush' && part === 'crown' ? 0.5 : 0.01), `${style} ${part}: ${flipped} of ${m.triangles} face inwards`);
-    }
+      assert.ok(top > 0.9 && top < 1.12, `${key} top ${top}`);
+      // Leaf cards are drawn on both sides, so up to half of them face in.
+      assert.ok(flipped <= m.triangles * (m.uvs ? 0.5 : 0.02), `${key} ${style}: ${flipped} of ${m.triangles} face inwards`);
+    });
   }
 });
 
@@ -38,12 +40,11 @@ test('the leaf atlas keeps its cover in every mip level, and the core cell is cl
   for (let y = 128; y < 256; y++) for (let x = 128; x < 256; x++) assert.equal(levels[0].data[4 * (y * 256 + x) + 3], 255);
 });
 
-test('elms take the model, pruned and columnar ones keep their crown; width follows the species', () => {
-  assert.equal(modelOf("ulmus hollandica 'vegeta'", 'pyramidal'), 'elm');
-  assert.equal(modelOf('ulmus minor', 'pollarded'), null);
-  assert.equal(modelOf("ulmus 'columella'", 'columnar'), null);
-  assert.equal(modelOf('tilia europaea', 'domed'), null);
-  assert.ok(modelScale(15, 0.74)[0] > modelScale(15, 0.38)[0]);
+test('each species goes to its kind; width follows the measured ratio', () => {
+  for (const [species, archetype, kind] of [["ulmus hollandica 'vegeta'", 'pyramidal', 'elm'], ['ulmus minor', 'pollarded', 'pruned'], ["ulmus 'columella'", 'columnar', 'column'], ['tilia europaea', 'domed', 'dome'],
+    ['platanus hispanica', 'rounded', 'plane'], ['betula pendula', 'upright-oval', 'birch'], ['', 'rounded', 'round'], ['trachycarpus fortunei', 'fan-palm', null]] as const) assert.equal(modelOf(species, archetype), kind);
+  assert.ok(modelScale('elm', 15, 0.74)[0] > modelScale('elm', 15, 0.38)[0]);
+  assert.deepEqual(modelScale('globe', 8, null), [8, 8]);
 });
 
 test('BatchCull shares a batch between a near and a far mesh, whole placements, with hysteresis', () => {

@@ -1,8 +1,8 @@
 import {treeTypology,setTreeShaper,normalizedTreeName} from '../da-costa-block/tree-typology.js';
 // `?treeShape=1` (lane T-shape #371): measured crown silhouettes with per-tree jitter; off, the typology is unchanged.
-import {treeShaper,heightClassRange,widthRatio} from '../../../src/canalRecall/trees/treeShape.ts';
-// `?treeStyle=clean|leafy|lush` (trees/treeModels.ts, default off): authored crowns of leaf clumps, elms first.
-import {treeStyle,modelOf,modelMesh,modelScale,TREE_MODEL_VARIANTS,TREE_NEAR_M} from '../../../src/canalRecall/trees/treeModels.ts';
+import {treeShaper,heightClassRange,measuredWidthRatio} from '../../../src/canalRecall/trees/treeShape.ts';
+// `?treeStyle=clean|leafy|lush` (trees/treeModels.ts, default off): authored trees, a crown of leaf clumps on limbs, one model per kind of tree.
+import {treeStyle,modelOf,modelMesh,modelScale,variantsOf,TREE_NEAR_M} from '../../../src/canalRecall/trees/treeModels.ts';
 import {leafAtlas,LEAF_ALPHA_TEST} from '../../../src/canalRecall/trees/leafAtlas.ts';
 setTreeShaper(treeShaper);
 import {allotmentCanopyTrees,scopeAllotmentCrown} from './allotment-canopy.js';
@@ -71,6 +71,12 @@ function roseBushMaterial() {
     '#include <color_vertex>\n#ifdef USE_INSTANCING_COLOR\n vColor.rgb = mix(vec3(0.07,0.19,0.045)*color.g, instanceColor.rgb, color.r);\n#endif');};
   material.customProgramCacheKey=()=>'canal-rose-bush';
   return material;
+}
+
+// Where `bark` is 1 the vertex colour is the bark itself, so the species colour tints the leaves only.
+function barkColours(material) {
+  material.onBeforeCompile=shader=>{shader.vertexShader='attribute float bark;\n'+shader.vertexShader.replace('#include <color_vertex>','#include <color_vertex>\n vColor.rgb = mix(vColor.rgb, color.rgb, bark);');};
+  material.customProgramCacheKey=()=>'canal-tree-bark';
 }
 
 /** Stream real municipal tree positions; at most seven instanced draws for the visible canopy. */
@@ -316,8 +322,8 @@ export class InventoryTrees {
     h^=h>>>13;h=Math.imul(h,0x5bd1e995);h^=h>>>15;h>>>=0;
     const u=s=>((h>>>s)&255)/255,range=tree.height>0?heightClassRange(tree.heightClass):null;
     const height=range?t.height+(u(0)-.5)*.6*(range[1]-range[0]):t.height*(.93+.14*u(0));
-    const [side,up]=modelScale(height,widthRatio(species,t.archetype)*(.92+.16*u(8)));
-    return {kind:`${kind}-${h%TREE_MODEL_VARIANTS}`,side,up,yaw:-u(16)*Math.PI*2,colour:new THREE.Color(crownHex).multiplyScalar(.93+.16*u(23))};
+    const ratio=measuredWidthRatio(species,t.archetype),[side,up]=modelScale(kind,height,ratio);
+    return {kind:`${kind}-${h%variantsOf(kind)}`,side:side*(.92+.16*u(8)),up,yaw:-u(16)*Math.PI*2,colour:new THREE.Color(crownHex).multiplyScalar(.93+.16*u(23))};
   }
   rebuild() {
     // In cell mode the coalescer still carries setting / thin requests: their inputs are in buildKey, so syncCells resets.
@@ -382,7 +388,7 @@ export class InventoryTrees {
   // One tree's instances (trunk, crown lobes, forks) at ground lift z0, as the rebuild appends them.
   appendTree({x,south,t,lobeColours,bark,model},z0,append) {
     if(model){const p=[x,-south,z0],s=[model.side,model.side,model.up];
-      append(`wood-${model.kind}`,{p,s,rotation:model.yaw,color:bark});append(`crown-${model.kind}`,{p,s,rotation:model.yaw,color:model.colour});return;}
+      append(`tree-${model.kind}`,{p,s,rotation:model.yaw,color:model.colour});return;}
     append('wood',{p:[x,-south,z0+t.trunkHeight/2],s:[t.trunkWidth*2,t.trunkWidth*2,t.trunkHeight],color:bark});
     const co=Math.cos(t.rotation),si=Math.sin(t.rotation);
     for(let li=0;li<t.lobes.length;li++){const l=t.lobes[li];
@@ -501,7 +507,7 @@ export class InventoryTrees {
   syncCellMeshes() {
     for(const [key,b] of this.cellSet.batches){
       let c=this.cellCulls.get(key);
-      if(!c){const model=/^(?:wood|crown)-/.test(key);c=new BatchCull(THREE,b,(cap,fades)=>this.cellMesh(key,cap,fades,model?'near':undefined),true,model?this.modelGeometry(key,'shadow'):this.groupDrawing(key).geometry,model?{shadowMaterial:this.groupDrawing(`wood-${key.slice(key.indexOf('-')+1)}`).material,lodM:TREE_NEAR_M,makeFar:(cap,fades)=>this.cellMesh(key,cap,fades,'far'),releaseFar:m=>{if(m.geometry?.userData?.treeFadeShared)releaseFadeGeometry(m.geometry);}}:null);c.bySegment=this.segCull;this.cellCulls.set(key,c);this.culls.push(c);this.meshes.push(c.mesh);this.scene.add(c.mesh);if(c.shadow)this.scene.add(c.shadow);continue;}
+      if(!c){const model=/^tree-/.test(key);c=new BatchCull(THREE,b,(cap,fades)=>this.cellMesh(key,cap,fades,model?'near':undefined),true,model?this.modelGeometry(key,'shadow'):this.groupDrawing(key).geometry,model?{shadowMaterial:this.groupDrawing(key,'shadow').material,lodM:TREE_NEAR_M,makeFar:(cap,fades)=>this.cellMesh(key,cap,fades,'far'),releaseFar:m=>{if(m.geometry?.userData?.treeFadeShared)releaseFadeGeometry(m.geometry);}}:null);c.bySegment=this.segCull;this.cellCulls.set(key,c);this.culls.push(c);this.meshes.push(c.mesh);this.scene.add(c.mesh);if(c.shadow)this.scene.add(c.shadow);continue;}
       const r=c.regrown();if(!r)continue;
       for(const m of r.old){this.scene.remove(m);m.dispose?.();if(m.geometry?.userData?.treeFadeShared)releaseFadeGeometry(m.geometry);}
       this.meshes=this.meshes.filter(m=>!r.old.includes(m));this.meshes.push(c.mesh);for(const m of r.now)this.scene.add(m);
@@ -656,20 +662,20 @@ export class InventoryTrees {
     t.mipmaps=levels;t.generateMipmaps=false;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.needsUpdate=true;
     return this.leafMap=t;
   }
-  // `lod` near or far, or `shadow`: the far clumps, closed (leaf cards in the shadow map only make noise on the leaves).
   modelGeometry(key,lod) {
     const id=`${key}/${lod}`;let g=this.geometries.get(id);
-    if(!g){const shadow=lod==='shadow',d=modelMesh(key,shadow?'clean':this.style??'clean',shadow?'far':lod);g=new THREE.BufferGeometry();
+    if(!g){const d=modelMesh(key,this.style??'clean',lod);g=new THREE.BufferGeometry();
       for(const [name,a] of [['position',d.positions],['normal',d.normals],['color',d.colours]])g.setAttribute(name,new THREE.BufferAttribute(a,3));
+      g.setAttribute('bark',new THREE.BufferAttribute(d.bark,1));
       if(d.uvs)g.setAttribute('uv',new THREE.BufferAttribute(d.uvs,2));
       this.geometries.set(id,g);}
     return g;
   }
   groupDrawing(key,lod='far') {
-    if(/^(?:wood|crown)-/.test(key)){
-const wood=key.startsWith('wood'),name=!wood&&this.style==='lush'?'leaves':'model';
-      if(!this.materials.has(name)){const mat=new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.93,vertexColors:true,...(name==='leaves'?{map:this.leafTexture(),alphaTest:LEAF_ALPHA_TEST}:{})});this.materials.set(name,this.fadeOn?patchTreeFadeMaterial(mat,this.fadeNow,TREE_FADE_MS):mat);}
-      return {wood,geometryKey:`${key}/${lod}`,geometry:this.modelGeometry(key,lod),material:this.materials.get(name)};
+    if(/^tree-/.test(key)){
+const name=this.style==='lush'&&lod!=='shadow'?'leaves':'model';
+      if(!this.materials.has(name)){const mat=new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.93,vertexColors:true,...(name==='leaves'?{map:this.leafTexture(),alphaTest:LEAF_ALPHA_TEST}:{})});barkColours(mat);this.materials.set(name,this.fadeOn?patchTreeFadeMaterial(mat,this.fadeNow,TREE_FADE_MS):mat);}
+      return {wood:false,geometryKey:`${key}/${lod}`,geometry:this.modelGeometry(key,lod),material:this.materials.get(name)};
     }
     const wood=key==='wood',cone=key.startsWith('cone-'),rose=key.startsWith('rose-');
     const geometryKey=wood?'wood':cone?'cone':rose?key:this.camera.zoom()>=18?'faceted-detail':'faceted';

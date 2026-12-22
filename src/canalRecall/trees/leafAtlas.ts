@@ -7,6 +7,8 @@
  */
 export const LEAF_ATLAS_PX = 256;
 export const LEAF_ALPHA_TEST = 0.5;
+/** Where bark points in the atlas: one white texel. */
+export const BARK_UV = 2 / LEAF_ATLAS_PX;
 export type LeafLevel = { data: Uint8Array; width: number; height: number };
 
 function rng(seed: number): () => number {
@@ -45,6 +47,9 @@ export function leafAtlas(): LeafLevel[] {
   }
   for (let y = 0; y < C; y++) for (let x = 0; x < C; x++) { const o = 4 * ((C + y) * N + C + x); px[o] = 0.6; px[o + 1] = 0.66; px[o + 2] = 0.6; px[o + 3] = 1; }
   for (let i = 0; i < 190; i++) leaf(1, 1, rand() * C, rand() * C, rand() * 6.283, C * (0.2 + 0.08 * rand()), 0.72 + 0.32 * (i / 190) + 0.08 * rand(), true);
+
+  // A plain white block in the clear margin: the bark's texture coordinate (BARK_UV), which reads this one texel only.
+  for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) px.fill(1.12, 4 * (y * N + x), 4 * (y * N + x) + 4);
 
   const share = (a: Float32Array, k: number) => { let n = 0; for (let i = 3; i < a.length; i += 4) if (a[i] * k > LEAF_ALPHA_TEST) n++; return n / (a.length / 4); };
   const want = share(px, 1), out: LeafLevel[] = [];
