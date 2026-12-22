@@ -33,7 +33,9 @@ squarest view). A coordinate gets the newest year, then the nearest. `aimDeg` is
     npm run pano:archive -- status
 
 - `copy` makes at most 3 requests a second, 2 at a time. It waits on 429 and 5xx, stops after five 429s or 20 failures in a row, and
-  stops with less than 50 GB free on the drive. Images already in the shared cache are taken from there.
+  stops with less than 50 GB free on the drive. Just before each download it looks
+  in the shared cache and takes the image from there if it is whole (`<sha1 of the image URL>.jpg` in `PAND_REFERENCE_CACHE`).
+  That is where `cachedBytes` and `fetchPanorama` leave what they fetch. Loose files put in the archive folder are not seen.
 - `year` is the city's mission year: captures of January 2025 belong to mission 2024.
 - Queued sets are copied one after the other, each outward from the Dam. Run one `copy` at a time.
 - The JPEGs lie end to end in 1 GB pack files because the drive's 1 MB allocation blocks would double the size of loose
