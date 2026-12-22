@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {eyeOver, gridSvg, localFrame, panoScore} from './frontPhoto.ts';
+import {eyeOver, gridSvg, hidden, localFrame, panoScore} from './frontPhoto.ts';
 
 test('the local frame is true east and south, and turns back to RD', () => {
   const f = localFrame([4.8852, 52.3745]), rd = f.toRd([12, -7]), [x, z] = f.fromRd(rd);
@@ -23,4 +23,9 @@ test('a boat looks from its own height, a car from about its mast', () => {
 test('the grid names every whole metre', () => {
   const svg = gridSvg([-0.8, 2.5], [0, 3], 50);
   for (const s of ['>0<', '>1<', '>2<']) assert.ok(svg.includes(s));
+});
+test('a house in between hides the front, the front itself does not', () => {
+  const box = (x: number) => [{x, y: -5}, {x: x + 4, y: -5}, {x: x + 4, y: 5}, {x, y: 5}];
+  assert.ok(hidden({x: 0, y: 0}, {x: 20, y: 0}, [box(8)]));
+  assert.ok(!hidden({x: 0, y: 0}, {x: 20, y: 0}, [box(19.9)]));
 });

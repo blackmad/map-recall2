@@ -1,9 +1,9 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
+import {buildHandBlock, drawHoistBeam, longBand, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
-import {neckGable} from './neck-gable';
+import {gableSeat, scrollNeckGable} from './canal-gables';
 import {stoop, stoopFront} from './canal-front-kit';
 import source from './kloveniersburgwal-47-55-footprints.json';
 
@@ -84,10 +84,12 @@ export function buildKloveniersburgwal4755(_w: number, _d: number, b: BuildingTo
   const N: P2 = [-U[1], U[0]];
   const street = {a: A, n: N};
   const rings = raw0.nativeRings.map(r => cutStoops(r, A, N));
+  // a gable stands on its house's cut-down front, 0.3 m past the party lines; the roof runs back from it
+  const seat = {across: true, acrossOnFront: true, steps: [gableSeat([A[0] + U[0] * 16.6, A[1] + U[1] * 16.6], [A[0] + U[0] * 24.05, A[1] + U[1] * 24.05], 14.3)]};
   const roofs = houseShells(feet, raw0.surfacePand, rings, street, {
     1: {depth: 14, eaves: 14.6, ridge: 15.8, run: 2, rear: 10},
     0: {depth: 12, eaves: 17.1, ridge: 18.4, run: 3, rear: 10},
-    2: {depth: 10, eaves: 14.35, ridge: 18.0, rear: 10},
+    2: {depth: 10, eaves: 14.35, ridge: 16.9, rear: 10, ...seat},
     3: {depth: 12, eaves: 15.0, ridge: 18.1, rear: 12.5},
     4: {depth: 99, eaves: 13.15, ridge: 17.25, across: true},
   });
@@ -100,7 +102,7 @@ export function buildKloveniersburgwal4755(_w: number, _d: number, b: BuildingTo
     a: A,
     b: [A[0] + U[0] * 39.2, A[1] + U[1] * 39.2],
     n: N,
-    ownEdge: true,
+    ownEdge: true, joinSplit: true,
     segs: [
       { // K47: the stone ground storey, four windows on two storeys
         s: [0, 11.55],
@@ -181,10 +183,9 @@ export function buildKloveniersburgwal4755(_w: number, _d: number, b: BuildingTo
       poly(tools, F.f, 14.35, 17.55, [[-0.8, 0], [0.8, 0], [0, 0.3]], 0.3, C.stone, 0);
       // K51: the lintel over the shop, white claws, the neck gable and its light
       longBand(tools, F, 16.9, 23.75, 2.6, 3.0, 0.12, C.stone);
-      neckGable(tools, F.f, {x0: 16.95, x1: 23.7, axis: 20.4, neckHalf: 1.07, shoulderY: 14.35, clawTopY: 15.0, corniceY: 17.0, corniceH: 0.15,
-        corniceHalf: 1.25, apexY: 17.7, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.k51, trim: C.stone});
-      for (const s of [17.3, 23.4]) slab(tools, F.f, s, 14.25, 0.6, 0.5, 0.3, C.stone, -0.15);
-      gableLight(tools, F, 20.4, 1.1, 14.4, 15.7, 0, 1);
+      scrollNeckGable(tools, F.f, {x0: 16.93, x1: 23.72, axis: 20.4, neckHalf: 1.0, shoulderY: 14.4, clawTopY: 16.4, corniceY: 17.0, corniceH: 0.24, corniceHalf: 1.22, apexY: 17.7, crown: 'segment', thick: 0.45},
+        {flush: true, brick: C.k51, stone: C.stone, frame: C.frame, footY: 14.3, scroll: 0.3, wingTop: 0.22, crownHalf: 0.72, ledge: true, tympanum: C.k51, crest: {kind: 'palmette', h: 0.4}, lights: [{s: 20.4, w: 1.15, y: [14.42, 15.65], cols: 2, rows: 2, sill: C.stone}]});
+      drawHoistBeam(tools, F, 20.4, 16.3, {c: C.stone, hookC: C.dark, hook: {}});
       // K53: the stoop, dentil sill courses, the cornice, the raised pediment with three oculi and the obelisk
       // one landing before both doors with its rail, the flight straight out before the north door (03186)
       stoopFront(tools, F.f, {t: 24.75, w: 1.5, top: 1.05, depth: 1.3, n: 3, stone: C.base, rail: C.slate});

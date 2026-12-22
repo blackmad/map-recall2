@@ -3,7 +3,7 @@ import {poly, slab} from './nearbar-kit';
 import type {Col} from './modern-front-kit';
 import {buildHandBlock, longBand, retailBay, type Win} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
-import {neckGable} from './neck-gable';
+import {gableSeat, scrollNeckGable} from './canal-gables';
 import {stoop} from './canal-front-kit';
 import type {BellCrestSpec} from './shell-gable-fit';
 import {bell, cells, cornice, faceWindow, front, gableEndsOn, line, nearestRing, onFront, pair, proud, puiFront, stripesBetween, windowKinds, type Line} from './canal-monument-row-kit';
@@ -83,11 +83,13 @@ export function buildHerengracht169177(_w: number, _d: number, b: BuildingTools)
   const gracht = {a: L171.A, n: L171.N};
   const jog = (F: Line) => ({a: F.A, n: F.N});
 
+  // a gable stands on its house's cut-down front, 0.3 m past the party lines; the roof runs back from it
+  const seat = {across: true, acrossOnFront: true, steps: [gableSeat([L171.A[0] - L171.U[0] * 0.3, L171.A[1] - L171.U[1] * 0.3], [L171.A[0] + L171.U[0] * (L171.L + 0.3), L171.A[1] + L171.U[1] * (L171.L + 0.3)], 13.45)]};
   const shells = houseShells(feet, raw0.surfacePand, rings, gracht, {
     0: {depth: 8, eaves: 11.5, ridge: 13.6, run: 1.5},
     1: {depth: 16, eaves: 15.5, ridge: 18.1, run: 2.0},
     6: {street: {a: LOL11.A, n: LOL11.N}, depth: 12, eaves: 12.47, ridge: 14.0, run: 2.0, rear: 10.0},
-    2: {depth: 12, eaves: 13.5, ridge: 16.6, across: true, acrossOnFront: true, rear: 10.5, jog: jog(L171)},
+    2: {depth: 12.2, eaves: 13.5, ridge: 16.2, rear: 10.5, jog: jog(L171), ...seat},
     3: {depth: 12, eaves: 18.35, ridge: 18.8, rear: 12.0, jog: jog(L173)},
     4: {depth: 11, eaves: 14.3, ridge: 17.5, across: true, acrossOnFront: true, rear: 11.0},
     5: {depth: 11, eaves: 14.1, ridge: 16.0, rear: 11.0},
@@ -170,9 +172,8 @@ export function buildHerengracht169177(_w: number, _d: number, b: BuildingTools)
     for (const s of [4.3, 5.58]) slab(t, F.f, s, 1.85, 0.28, 5.35 - 1.85, 0.14, C.white, 0);
     slab(t, F.f, 4.94, 5.0, 1.6, 0.4, 0.2, C.white, 0);
     stoop(t, F.f, {t0: 4.09, t1: Math.min(L171.L - 0.05, 5.79), top: 1.85, depth: 1.3, flights: [{t: 4.09, dir: -1, n: 6}], stone: C.hard, rail: C.slate});
-    neckGable(t, proud(F.f), {x0: 0.05, x1: L171.L - 0.05, axis: 3.2, neckHalf: 1.35, shoulderY: 13.5, clawTopY: 15.5, corniceY: 16.75,
-      corniceH: 0.25, corniceHalf: 1.5, apexY: 17.85, crown: 'segment', thick: 0.35}, {wall: C.white, trim: C.white, neck: C.h171});
-    faceWindow(t, F, 3.12, 13.8, 1.15, 1.2, 0.05, FD);
+    scrollNeckGable(t, F.f, {x0: 0.02, x1: L171.L - 0.02, axis: 3.12, neckHalf: 1.2, shoulderY: 13.5, clawTopY: 16.0, corniceY: 16.65, corniceH: 0.34, corniceHalf: 1.42, apexY: 17.7, crown: 'segment', thick: 0.45},
+        {flush: true, brick: C.h171, stone: C.white, frame: C.frame, footY: 13.45, scroll: 0.42, wingTop: 0.28, crownHalf: 0.95, shell: true, ledge: true, lights: [{s: 3.12, w: 1.05, y: [13.62, 14.95], cols: 3, rows: 3, sill: C.white}]});
   });
 
   // ---- 173: five floors under the deep pale cornice -----------------------------------------------------------------------

@@ -4,6 +4,7 @@ import {balcony, type Col, type FR} from './modern-front-kit';
 import {buildHandBlock, drawHoistBeam, longBand, squareFrontTops, type FrontTop, type Win} from './hand-block-kit';
 import {houseShells, isParty, type HouseShell} from './canal-ensemble-kit';
 import {neckGable, type NeckGableSpec} from './neck-gable';
+import {scrollNeckGable} from './canal-gables';
 import {cells, cornice, dateStone, faceWindow, footScroll, front, gableEndsOn, line, nearestRing, onFront, pair, proud,
   stripesBetween, windowKinds, type Line} from './canal-monument-row-kit';
 import source from './geldersekade-75-83-footprints.json';
@@ -161,7 +162,8 @@ export function buildGeldersekade7583(_w: number, _d: number, b: BuildingTools) 
   ], (t, F) => {
     for (const s of [0.08, 1.4, 3.0, F.len - 0.08]) slab(t, F.f, s, 0, 0.16, 4.0, 0.1, C.white, 0);
     cornice(t, F, 4.0, 4.3, 0.12, 0.22, C.white);
-    neck(t, F, {axis: 2.18, neckHalf: 1.03, shoulderY: 9.6, clawTopY: 10.5, corniceY: 12.35, corniceH: 0.2, corniceHalf: 1.2, apexY: 13.05, crown: 'segment'}, C.b83);
+    scrollNeckGable(t, F.f, {x0: 0.02, x1: F.len - 0.02, axis: 2.18, neckHalf: 0.93, shoulderY: 9.6, clawTopY: 11.9, corniceY: 12.4, corniceH: 0.24, corniceHalf: 1.12, apexY: 13.1, crown: 'segment', thick: 0.45},
+        {flush: true, brick: C.b83, stone: C.white, frame: C.frame, footY: 9.55, scroll: 0.38, wingTop: 0.24, crownHalf: 0.85, shell: true, ledge: true, lights: [{s: 2.18, w: 0.95, y: [9.65, 10.85], cols: 2, rows: 2, sill: C.white}]});
     faceWindow(t, F, 2.18, 9.75, 0.85, 1.25, 0.05, FD);
   });
 

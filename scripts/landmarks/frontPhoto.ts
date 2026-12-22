@@ -7,7 +7,7 @@
  */
 import sharp from 'sharp';
 import {directionToPixel, sampleEquirectangular} from '../../src/canalRecall/facade/rectify.ts';
-import {lngLatToRd, rdToLngLat, type Rd} from '../pand-reference/core.ts';
+import {lngLatToRd, neighbourhood, pointInRing, rdToLngLat, type Rd} from '../pand-reference/core.ts';
 import {listPanos, type PanoPick} from '../pand-reference/select.ts';
 import {loadPano} from '../pand-reference/rectify.ts';
 
@@ -48,15 +48,22 @@ export function panoScore(p: {out: number; aside: number; date: string; nap: num
   const month = Number(p.date.slice(5, 7)), bare = month === 12 || month <= 3;
   return Math.abs(p.aside) + Math.abs(p.out - 19) * 0.35 + (bare ? 0 : 8) + (p.nap === null ? 1.5 : 0) + (p.date < '2018' ? 2.5 : 0) + (p.out < 7 ? 4 : 0);
 }
-/** The panoramas in front of `line`, best first; `s` is the middle of the part to look at. */
+/** Does a house stand between the two points? The last metre before `wall` is left out: the front itself. */
+export function hidden(from: Rd, wall: Rd, rings: Rd[][]): boolean {
+  const d = Math.hypot(wall.x - from.x, wall.y - from.y), n = Math.ceil(d / 0.5);
+  for (let k = 0; k <= n; k++) { const t = k / n; if (d * (1 - t) < 1) break; const p = {x: from.x + (wall.x - from.x) * t, y: from.y + (wall.y - from.y) * t}; if (rings.some(r => pointInRing(p, r))) return true; }
+  return false;
+}
+/** The panoramas that see the front, best first; `s` is the middle of the part to look at. */
 export async function panosOfFront(f: LocalFrame, line: FrontLine, s: number, radius = 60): Promise<FrontPano[]> {
   const {u, n} = axes(line), mid: XZ = [line.a[0] + u[0] * s, line.a[1] + u[1] * s];
-  return (await listPanos(f.toRd(mid), radius)).map(record => {
+  const wall = f.toRd(mid), rings = (await neighbourhood(wall)).filter(o => o.ring.some(p => Math.hypot(p.x - wall.x, p.y - wall.y) < radius + 40)).map(o => o.ring);
+  return (await listPanos(wall, radius)).map(record => {
     const [lng, lat, z] = record.geometry.coordinates as number[], at = f.fromRd(lngLatToRd([lng, lat])), dx = at[0] - mid[0], dz = at[1] - mid[1];
     const p = {record, id: record.pano_id as string, date: String(record.timestamp).slice(0, 10), at, out: dx * n[0] + dz * n[1], aside: dx * u[0] + dz * u[1],
       boat: record.surface_type === 'W' || (record.tags ?? []).includes('surface-water'), nap: z > 0 ? z - GEOID_M : null};
     return {...p, score: panoScore(p)};
-  }).filter(p => p.out > 4).sort((p, q) => p.score - q.score);
+  }).filter(p => p.out > 4).sort((p, q) => p.score - q.score).filter(p => !hidden(f.toRd(p.at), wall, rings));
 }
 /** The street's height (NAP) in front of the house: the middle one of the cars' published heights, less the camera's mast. */
 export function streetNap(panos: FrontPano[]): number | null {
