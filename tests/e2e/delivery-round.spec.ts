@@ -11,8 +11,8 @@ test('a delivery shift: into the street, directions, help in steps, four doors a
   await page.waitForFunction(() => (window as any).canalRecallGame?._delivery?.phase === 'riding', null, { timeout: 200_000 });
   await expect(page.locator('#arrival-card'), 'no dispatch card').toHaveCount(0);
 
-  const ticket = page.locator('.delivery-ticket');
-  const line = page.locator('[data-delivery-line]');
+  const ticket = page.locator('.ride-goal[data-ride-goal="delivery"]');
+  const line = page.locator('.ride-goal-line');
   const help = page.locator('[data-delivery-help]');
   await expect(ticket).toHaveCount(1);
   const directions = await line.textContent();

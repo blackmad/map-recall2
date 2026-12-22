@@ -223,65 +223,21 @@
   color: var(--day-ink, #1f1c17);
 }
 
-/* The delivery shift's ticket (overlay/DeliveryTicket.tsx): the one panel of a round, top right; on a phone under the plaque. */
-.delivery-ticket {
-  position: fixed;
-  top: 18px;
-  right: 18px;
-  z-index: 30;
-  width: min(300px, calc(100vw - 24px));
-  pointer-events: none;
-  color: var(--day-ink, #1f1c17);
-  font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+/* The delivery round (game/deliveryRuntime.ts): the ticket's orders are a list of addresses, the nearest in copper. */
+.arrival-scrim:has(.arrival-card.delivery) { background: rgba(28, 24, 18, .34); }
+.arrival-card.delivery .arrival-actions { flex-direction: column; align-items: stretch; }
+.arrival-card.delivery .arrival-action {
+  justify-content: flex-start;
+  white-space: normal;
+  text-align: left;
+  min-height: 44px;
+  padding: 8px 14px;
+  font: 650 15px/1.25 system-ui, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
 }
-/* The canvas draws the needle's card in that corner; the ticket makes room. */
-.delivery-ticket.needle { top: 84px; }
-.delivery-ticket.compact, .delivery-ticket.compact.needle { top: 84px; left: 12px; right: 12px; width: auto; font-size: 14px; }
-/* A phone on its side: beside the plaque, out of the road, with the map under it. */
-@media (orientation: landscape) {
-  .delivery-ticket.compact, .delivery-ticket.compact.needle { top: 12px; left: auto; width: 270px; font-size: 13px; }
-  .delivery-ticket.compact.needle { top: 84px; }
+.arrival-card.delivery .arrival-action.primary.enamel-start { font: 700 16px/1.25 system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
+.arrival-card.delivery .arrival-action[data-arrival-action="delivery:end"] {
+  align-self: flex-end; justify-content: center; min-height: 36px; padding: 0 12px; font-size: 13px; order: 9;
 }
-.delivery-ticket-paper {
-  padding: 12px 14px;
-  border-radius: 10px;
-  background: var(--day-paper-raised, #fbf8f2);
-  box-shadow: 0 4px 14px rgba(31, 28, 23, .18);
-  animation: delivery-ticket-drop .5s cubic-bezier(.2, 1.2, .4, 1);
-}
-@keyframes delivery-ticket-drop { from { transform: translateY(-140%) rotate(-4deg); } }
-@media (prefers-reduced-motion: reduce) { .delivery-ticket-paper { animation: none; } }
-.delivery-ticket p { margin: 0; }
-.delivery-ticket-kicker { font-size: 12px; font-weight: 600; color: var(--day-ink-muted, #5f584d); }
-.delivery-ticket-address { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 6px 0 8px !important; }
-.delivery-ticket-sign.enamel-plaque {
-  padding: 6px 12px 5px;
-  font: 700 18px/1.15 var(--font-plaque);
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  color: #fff;
-  /* The longest street words (Weteringdwarsstraat) keep to one line. */
-  overflow-wrap: break-word;
-}
-.delivery-ticket-sign.long { font-size: 15px; letter-spacing: .02em; }
-.delivery-ticket-corner { font-size: 13px; color: var(--day-ink-muted, #5f584d); }
-.delivery-ticket.door .delivery-ticket-corner { font-weight: 700; color: var(--day-ink, #1f1c17); }
-.delivery-ticket-help {
-  pointer-events: auto;
-  display: inline-flex; align-items: center; gap: 8px;
-  min-height: 36px;
-  margin: 4px 0 -6px -6px;
-  padding: 0 6px;
-  border: 0;
-  background: none;
-  color: var(--day-ink-muted, #5f584d);
-  cursor: pointer;
-  font: 600 13px/1 system-ui, sans-serif;
-}
-.delivery-ticket.compact .delivery-ticket-help { min-height: 44px; }
-.delivery-ticket-help:hover { color: var(--day-ink, #1f1c17); }
-.delivery-ticket-help kbd {
-  font: 700 11px/1 "JetBrains Mono", Menlo, monospace;
-  padding: 4px 6px; border-radius: 5px;
-  background: rgba(31, 28, 23, .08);
-}
+.compact .arrival-card.delivery .arrival-action { flex: 0 0 auto; }

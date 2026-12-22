@@ -86,15 +86,15 @@ export type HudLayoutInput = {
   /** `radar` (default): the round riding radar, a square slot. `city`: the
    *  whole-city sheet (the M-key map), the older landscape slot. */
   minimapShape?: 'radar' | 'city';
-  /** Phones: the map stands low (portrait: above the pad on the left), because a
-   *  paper ticket (the delivery shift's) has its usual place. */
-  minimapLow?: boolean;
   /** Extra plaque lines under the two fixed rows (a feedback line, a cycling
    *  restriction). Only the merged portrait plaque sizes from this. */
   plaqueExtraLines?: number;
   /** The touch hint strip is up over the d-pad (hud.js drawTouchHint). On a
    *  portrait phone the bottom cards then stack above it, not under it (#286). */
   touchHintVisible?: boolean;
+  /** Heights of the overlay's riding cards as measured on the page (overlay/RideHud.tsx), in canvas units: the sign
+   *  with its notes, and the goal card. On a portrait phone they stack, so the slot is both. */
+  rideCards?: { here: number; goal: number };
 };
 
 const MARGIN = 12;
@@ -190,9 +190,9 @@ export function hudLayout({
   neighborhoodVisible = false,
   minimapVisible = true,
   minimapShape = 'radar',
-  minimapLow = false,
   plaqueExtraLines = feedbackVisible ? 1 : 0,
   touchHintVisible = false,
+  rideCards,
 }: HudLayoutInput): HudLayout {
   const band = hudBand(viewport);
   const width = band.width;
@@ -218,7 +218,7 @@ export function hudLayout({
       const extraLines = Math.max(0, Math.min(2, Math.round(plaqueExtraLines)));
       const recall = offsetRect({
         x: MARGIN, y: viewport.safeTop + MARGIN, width: rowWidth,
-        height: PORTRAIT_PLAQUE_H + extraLines * PORTRAIT_PLAQUE_LINE_H,
+        height: rideCards ? rideCards.here + rideCards.goal + (rideCards.here && rideCards.goal ? GAP : 0) : PORTRAIT_PLAQUE_H + extraLines * PORTRAIT_PLAQUE_LINE_H,
       }, left);
       const topBottom = recall.y + recall.height;
       // Compass top-right and the city overview top-left, one row under the
@@ -228,14 +228,13 @@ export function hudLayout({
         y: topBottom + GAP,
         width: COMPASS_SIZE_COMPACT, height: COMPASS_SIZE_COMPACT,
       }, left);
-      const mapH = radar ? RADAR_PORTRAIT : PORTRAIT_MINIMAP_H;
       const minimap = offsetRect({
-        x: MARGIN, y: minimapLow ? padTop - TOUCH_HINT_ROOM - GAP - mapH : topBottom + GAP,
-        width: radar ? RADAR_PORTRAIT : PORTRAIT_MINIMAP_W, height: mapH,
+        x: MARGIN, y: topBottom + GAP,
+        width: radar ? RADAR_PORTRAIT : PORTRAIT_MINIMAP_W, height: radar ? RADAR_PORTRAIT : PORTRAIT_MINIMAP_H,
       }, left);
       const upperBottom = Math.max(
         compass.y + compass.height,
-        minimapVisible && !minimapLow ? minimap.y + minimap.height : 0,
+        minimapVisible ? minimap.y + minimap.height : 0,
       );
 
       // The bottom stack is built upwards from the d-pad, so the controls are
@@ -279,7 +278,7 @@ export function hudLayout({
     }, left);
     const destination = offsetRect({
       x: width - MARGIN - columnWidth, y: viewport.safeTop + MARGIN,
-      width: columnWidth, height: COMPACT_DESTINATION_H,
+      width: columnWidth, height: rideCards?.goal || COMPACT_DESTINATION_H,
     }, left);
     const compass = {
       x: destination.x + destination.width - COMPASS_SIZE_COMPACT,
@@ -298,7 +297,7 @@ export function hudLayout({
       width: cardWidth, height: cardHeight,
     }, left);
     const minimap = offsetRect({
-      x: width - MARGIN - mapW, y: minimapLow ? height - viewport.safeBottom - MARGIN - mapH : landmark.y - GAP - mapH,
+      x: width - MARGIN - mapW, y: landmark.y - GAP - mapH,
       width: mapW, height: mapH,
     }, left);
     const postcardH = clampHeight(postcardHeight, height - viewport.safeBottom - MARGIN - cardTop);
@@ -329,7 +328,7 @@ export function hudLayout({
     left,
   );
   const destination = offsetRect(
-    { x: width - 350, y: 15, width: 335, height: 48 },
+    { x: width - 350, y: 15, width: 335, height: rideCards?.goal || 48 },
     left,
   );
   // Under the destination card on the right — next to where the finish arrow

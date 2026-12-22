@@ -20,7 +20,7 @@ import { inkMap, signStrip, type ArrivalCardModel } from './arrivalCard';
 import { drawEnamelSign, enamelSignLayout, signRevealPose } from '../enamelSign';
 import { worldToLatLng } from '../runShareCard';
 import type { DeliveryScene, ScenePlace } from '../engine/deliveryLayer';
-import type { DeliveryHud } from '../overlay/store.ts';
+import type { RideHudGoal } from './rideHud';
 import { t as tr } from '../../i18n/index.ts';
 
 /** An unattended door is marked from this close (the design's 40 m). */
@@ -127,7 +127,6 @@ interface DeliveryHost {
   _overlay?: { store: {
     setArrival?(model: ArrivalCardModel | null, compact?: boolean): void;
     setSetupOpen(open: boolean): void;
-    setDelivery?(hud: DeliveryHud | null): void;
   } } | null;
   _shareTrail?: { owner?: unknown; points: Point[] } | null;
   _skipNextIntro?: boolean;
@@ -207,7 +206,6 @@ class GameDeliveryRuntime {
     this.track.hideStartTag = false;
     this._delivery = null;
     this._deliveryHudKey = '';
-    this._overlay?.store.setDelivery?.(null);
   }
 
   /** Every frame while a shift is on. */
@@ -225,7 +223,6 @@ class GameDeliveryRuntime {
       const needle = this._deliveryNeedle();
       if (this.routeOptions.line || this.routeOptions.arrow !== needle) this.routeOptions = { ...this.routeOptions, line: false, arrow: needle };
     }
-    this._deliverySyncHud();
   }
 
   _deliveryNeedle(this: DeliveryHost): boolean {
@@ -394,34 +391,30 @@ class GameDeliveryRuntime {
     return true;
   }
 
-  /** The ticket in the overlay: the bag being ridden, or the customer at the door. */
-  _deliverySyncHud(this: Self): void {
+  /**
+   * The bag's ticket, as the riding screen's goal card (rideHud.ts): the address on its sign, one sentence, one quiet
+   * help button. At the door the same card says what the customer says, and that the sign is yours.
+   */
+  _deliveryGoal(this: Self, needleDeg: number | null): RideHudGoal | null {
     const round = this._delivery;
-    let hud: DeliveryHud | null = null;
-    if (round && this.state === GameState.RACING && (round.phase === 'riding' || round.phase === 'door')) {
-      const last = round.phase === 'door' ? round.results[round.results.length - 1] : null;
-      const number = last ? round.results.length : round.results.length + 1;
-      const step = nextHelp(round.help);
-      hud = {
-        kicker: last ? tr(`delivery.tip.${last.warmth}`) : tr('delivery.bagOf', { number, total: SHIFT_DOORS }),
-        address: round.current.street,
-        corner: tr('delivery.corner', { cross: round.current.cross }),
-        directions: round.way,
-        answer: round.answer,
-        // Once the steps are spent H gives the way from here again, so nobody is ever stuck.
-        help: last ? null : tr(`delivery.help.${step ?? 'ask'}`),
-        needle: this._deliveryNeedle(),
-        door: last ? {
-          line: tr(`delivery.door.${((number - 1) % 4) + 1}` as 'delivery.door.1'),
-          sign: last.grade !== 'exposure',
-        } : null,
-        compact: this.viewport.mode === 'compact',
-      };
-    }
-    const key = hud ? JSON.stringify(hud) : '';
-    if (key === this._deliveryHudKey) return;
-    this._deliveryHudKey = key;
-    this._overlay?.store.setDelivery?.(hud);
+    if (!round || (round.phase !== 'riding' && round.phase !== 'door')) return null;
+    const last = round.phase === 'door' ? round.results[round.results.length - 1] : null;
+    const number = last ? round.results.length : round.results.length + 1;
+    const earned = !!last && last.grade !== 'exposure';
+    const step = nextHelp(round.help);
+    return {
+      kind: 'delivery',
+      label: last ? tr(`delivery.tip.${last.warmth}`) : tr('delivery.bagOf', { number, total: SHIFT_DOORS }),
+      sign: {
+        name: round.current.street,
+        sub: earned ? `✓ ${tr('delivery.door.sign')}` : tr('delivery.corner', { cross: round.current.cross }),
+        reveal: earned || undefined,
+      },
+      needleDeg: this._deliveryNeedle() ? needleDeg : null,
+      line: last ? tr(`delivery.door.${((number - 1) % 4) + 1}` as 'delivery.door.1') : round.answer || round.way,
+      // Once the steps are spent H gives the way from here again, so nobody is ever stuck.
+      help: last ? null : { id: step ?? 'again', label: tr(`delivery.help.${step ?? 'ask'}`) },
+    };
   }
 
   /** The next help step: the way from here in words, the area lit on the minimap, the needle; then the words again. */

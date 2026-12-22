@@ -10,27 +10,7 @@ import {
 } from '../game/preferences.ts';
 import type { RoutePoi } from '../game/routeSelection';
 import type { ArrivalCardModel } from '../game/arrivalCard.ts';
-
-/** The delivery shift's one panel, the bag's ticket (game/deliveryRuntime.ts). */
-export interface DeliveryHud {
-  /** "Bag 2 of 4"; at the door, how the bag arrived. */
-  kicker: string;
-  /** The street to find, for the blue sign. */
-  address: string;
-  /** "corner Singel": which end of the street. */
-  corner: string;
-  /** The stallholder's directions, at most about 90 characters. */
-  directions: string;
-  /** What the last help step said, or ''. It takes the directions' place, so nothing stacks. */
-  answer: string;
-  /** The help button's label (key H); null at the door. */
-  help: string | null;
-  /** The last help step: a needle to the door may be drawn. */
-  needle: boolean;
-  /** A few seconds at the door: the customer's words, and whether the street's sign was earned. */
-  door: { line: string; sign: boolean } | null;
-  compact: boolean;
-}
+import type { RideHudModel } from '../game/rideHud.ts';
 
 export interface AccountState {
   visible: boolean;
@@ -74,8 +54,8 @@ export interface OverlayState {
   arrival: ArrivalCardModel | null;
   /** Phone layout for the arrival card (44 px targets, no keycaps). */
   arrivalCompact: boolean;
-  /** The delivery shift's ticket while it is ridden; null otherwise. */
-  delivery: DeliveryHud | null;
+  /** The riding screen's sign and goal card (game/rideHud.ts); null when no ride is on screen. */
+  ride: RideHudModel | null;
 }
 
 /**
@@ -113,7 +93,7 @@ export function createOverlayStore(initial: CanalPreferences) {
     account: { ...GUEST_ACCOUNT },
     arrival: null,
     arrivalCompact: false,
-    delivery: null,
+    ride: null,
   };
   const listeners = new Set<() => void>();
   const emit = (): void => {
@@ -175,9 +155,9 @@ export function createOverlayStore(initial: CanalPreferences) {
       state = { ...state, arrival, arrivalCompact };
       emit();
     },
-    setDelivery(delivery: DeliveryHud | null): void {
-      if (state.delivery === delivery) return;
-      state = { ...state, delivery };
+    setRide(ride: RideHudModel | null): void {
+      if (state.ride === ride) return;
+      state = { ...state, ride };
       emit();
     },
     setAccount(account: Partial<AccountState>): void {
