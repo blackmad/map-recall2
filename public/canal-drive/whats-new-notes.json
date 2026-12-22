@@ -3,6 +3,220 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "De Clercqstraat gets its own houses",
+      "text": "The row at De Clercqstraat 24–40 and the corner of Da Costakade now look like the real ones from 1901: brown, red and buff brick, gables with hoist beams, white cornices, iron balconies and a white bay window. All ten are built from one set of parts.",
+      "where": [
+        4.87145,
+        52.3713
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-clercq-block-before.jpg",
+          "alt": "Plain red-brown houses with odd empty window outlines",
+          "caption": "De Clercqstraat 24–38 — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.05,
+              0.9,
+              0.7
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-clercq-block-after.jpg",
+          "alt": "The row with its own gables, balconies and brick colours",
+          "caption": "De Clercqstraat 24–38 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The rest of De Clercqstraat gets today's shops",
+      "text": "Seventeen more shops on De Clercqstraat show who is there now. Kelly Phan Nails replaces a to-let sign, Schoonenberg replaces Makker, and Maurice Bikes, a shoe repairer, Mensplace barbers, Picture It and the Sterk night shop get their names. Closed shops at nos. 17 and 72 are drawn empty.",
+      "where": [
+        4.86985,
+        52.37083
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-clercq-rest-before.jpg",
+          "alt": "De Clercqstraat 48 to 54 with MAKKER and a TE HUUR sign",
+          "caption": "De Clercqstraat 48–54 — Before",
+          "guard": {
+            "target": [
+              0,
+              0.25,
+              0.7,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-clercq-rest-after.jpg",
+          "alt": "The same shops as Schoonenberg and Kelly Phan Nails",
+          "caption": "De Clercqstraat 48–54 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "No casino on Reguliersbreestraat",
+      "text": "Reguliersbreestraat 11 drew a black Flash Casino front. Its last listing is from April 2024, and the June 2025 street photo shows a plain wooden shopfront with no sign. It now shows an empty shop.",
+      "where": [
+        4.893934,
+        52.366892
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-flash-casino-before.jpg",
+          "alt": "A black Flash Casino front on Reguliersbreestraat",
+          "caption": "Reguliersbreestraat 11 — Before",
+          "guard": {
+            "target": [
+              0.33,
+              0.3,
+              0.17,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-flash-casino-after.jpg",
+          "alt": "The same front drawn as an empty shop",
+          "caption": "Reguliersbreestraat 11 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Shop signs no longer stop mid-name",
+      "text": "Long shop names used to be cut at 14 letters, so a sign could end on a joining word: EL RINCON DEL, BOEKHANDEL VAN, KINGDOM OF. Now a sign finishes the name when it is only a little longer, and otherwise stops before the joining word. 187 signs across the city were cut like this and none are now. Shops in the pre-built city change once it is rebuilt.",
+      "where": [
+        4.87812,
+        52.36375
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-sign-cuts.jpg",
+          "alt": "The El Rincon del Libro sign on Overtoom before (top, EL RINCON DEL) and after (bottom, EL RINCON DEL LIBRO)",
+          "caption": "Overtoom — Before (top) and after (bottom)",
+          "guard": {
+            "kind": "single",
+            "reason": "lettering only: one stacked before/after crop, since the pair guard cannot see one missing word on a fascia"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Shop signs keep their & and apostrophes",
+      "text": "Shop signs used to drop the ampersand and the apostrophe, so Mamas & Tapas read MAMAS TAPAS and Froda's read FRODA S. The sign letters always had both marks. 548 names across the city get them back, such as Bang & Olufsen, Toni & Guy, Rag & Bone, Charlie's Kitchen and Lion's Head Brewery. Shops in the pre-built city change once it is rebuilt.",
+      "where": [
+        4.87332,
+        52.37476
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-sign-punctuation.jpg",
+          "alt": "The Mamas & Tapas sign before (top, MAMAS TAPAS) and after (bottom, MAMAS & TAPAS)",
+          "caption": "Hugo de Grootplein — Before (top) and after (bottom)",
+          "guard": {
+            "kind": "single",
+            "reason": "lettering only: one stacked before/after crop, since the pair guard cannot see a single '&'"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Artizara and Hiddenbody on De Clercqstraat",
+      "text": "Two more De Clercqstraat shops get their names: Artizara, an oriental furniture and interiors shop at no. 111, and Hiddenbody at no. 121. Both were unnamed before.",
+      "where": [
+        4.86623,
+        52.36991
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-clercq-111-before.jpg",
+          "alt": "An unnamed shop at De Clercqstraat 111",
+          "caption": "De Clercqstraat 111 — Before",
+          "guard": {
+            "target": [
+              0,
+              0.3,
+              0.35,
+              0.28
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-clercq-111-after.jpg",
+          "alt": "Artizara's sign at De Clercqstraat 111",
+          "caption": "De Clercqstraat 111 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Today's shops on De Clercqstraat 79–109",
+      "text": "The other side of De Clercqstraat, between Kinkerstraat and the Wiltzanghlaan end, now shows today's shops. Golden Nails, WAXination and Personality replace an old Cuban restaurant name. Lyca Mobile has replaced a rotisserie, and Jinja Asian runs across nos. 79 and 81. The boarded-up shop at no. 97 is drawn empty.",
+      "where": [
+        4.86683,
+        52.37002
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-clercq-79-109-before.jpg",
+          "alt": "Old shop names on De Clercqstraat",
+          "caption": "De Clercqstraat 99–109 — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.3,
+              0.6,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-clercq-79-109-after.jpg",
+          "alt": "The same shops with today's names",
+          "caption": "De Clercqstraat 99–109 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "About 180 shops now show who's there today",
+      "text": "Many shop signs still named businesses that closed or moved. We already knew the new names from recent listings and licence notices, but the game never used them. Now about 180 shops across the city show the current business, such as Dorus on Da Costakade in place of an old coffee roaster. We only swap a name when the new listing is more recent than the last sighting of the old shop. 13 doubtful cases wait for a check.",
+      "where": [
+        4.872622,
+        52.371341
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-stale-tenants-dorus-before.jpg",
+          "alt": "A corner shop lettered Coffeeroastery Dacosta",
+          "caption": "Da Costakade / De Clercqstraat — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0.3,
+              0.4,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-stale-tenants-dorus-after.jpg",
+          "alt": "The same shop lettered Dorus",
+          "caption": "Da Costakade / De Clercqstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "No more bare concrete across the A10",
       "text": "Where the A10 slip road runs onto its viaduct over the Amstelveenseweg, a pale slab of bare road deck lay across the asphalt. The asphalt now runs on over the viaduct from one side to the other, and the same fix goes for the other motorway viaducts.",
       "where": [

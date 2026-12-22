@@ -1,5 +1,5 @@
 {
-  "toolchain": "539cd1b4215bd6f5f4ae6db9a951da7cf556f4bc7297fd38f911daad47d75ffb",
+  "toolchain": "533cb96ec1c842ad327cc6def9e23cf62a06945f15cc0b2d5a5a95a3f4a374c3",
   "models": {
     "abn-amro-hoofdkantoor": "7c4d295be5942aea3f67bb7e27173678ee012e79581cd7a1435885812e58482d",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -987,6 +987,7 @@
     "zuiderbad": "c13e7dbbf9b4c36163e1d894d6f2b918fd83b0a7e1e1785dba7b30a993ded341",
     "zuiderkerk": "6089905a4388a96e21775b4af58dd666750a84749ea68cf5d421634c52ce12b1",
     "zuiveringshal-west": "5426a4c0649d844ba6db3b31ed725f85429530909bb9953e6d4e64308480f683",
-    "zwembad-bijlmer": "e28df930f350d26766e9847d349e36ca659706f1df058b57bda7a95f80d54b5c"
+    "zwembad-bijlmer": "e28df930f350d26766e9847d349e36ca659706f1df058b57bda7a95f80d54b5c",
+    "clercq-24-40": "8b48b5c47bf22d3bb0275a2f3c26ca3c868a527922882efe105a9750399d1e05"
   }
 }

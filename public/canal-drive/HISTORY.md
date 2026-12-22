@@ -1,5 +1,53 @@
 # Canal Recall — what is built
 
+## De Clercqstraat 24-40 from reusable pieces (2026-12-22)
+
+David: why can't a street of near-identical houses be modelled quickly and cheaply? Earlier tries described a house and let a kit draw it. This one
+has no description: `scripts/landmarks/amsterdam-1900/pieces.ts` holds finished parts (sash window under its arch, balcony, console cornice,
+gable, mansard, bay window, shop front) and `clercq-row-builder.ts` places them, with sizes read off rectified panoramas. Ten houses, three designs
+and a corner: the first took 30 minutes, the other nine about 8 to write and 20 to fix. 39,763 triangles, 494 KB.
+
+- **Shops:** 12 live bays, approved by David on 2026-12-22 for this block only (`scripts/retail-bays/allow.json`).
+- **Slope:** the street climbs 0.7 m along the row, so it has a set lift and slope in `modelBases.json` (`SET` in `stage-model-bases.ts`).
+- **Arches:** a thin band near the wall colour. The first ones were too thick, heavy and overlapping.
+- **Limit:** in 96 random fronts of 1870-1910 no house was a twin of these. The pieces fit most, but each stretch needs its photo looked at.
+## Shop signs no longer stop mid-name (2026-12-22)
+
+- Cause: `signWord` (retailTemplates.ts) cut every name at 14 letters on a word boundary, so 187 staged words (147 building
+  rows, 40 units) ended on a joining word (BOEKHANDEL VAN, KINGDOM OF, EL RINCON DEL). Rows with a full name in `names`
+  already drew it, but unit words, rows without one and fascias too narrow for the full name (fitWord dropping words) did not.
+- Fix (`?signCuts=0` / SIGN_CUTS=0 off): signWord finishes a name cut after a joining word (CONNECTOR) when the whole stays
+  within SIGN_STRETCH 22 letters, else drops the joining word; fitWord (retailFront.ts) never stops a shortened name on one.
+- Data: scripts/retail-ground/sign-punctuation.ts now also finishes staged words: rows from the pand's `names`, units from an
+  FSQ place within 40 m whose old sign word it was, else the pand's name, else the joining word goes. 300 words changed
+  (cuts plus '&' names that only fit once the stretch allowed them); 0 words end on a joining word now. Idempotent.
+- Still odd, not from this cause: unit words `VAN` (12126364) and `C` (C&A, 12130520) were already broken in the source.
+
+## Shop signs keep their & and apostrophes (2026-12-22)
+
+`signWord` turned every character outside A-Z, 0-9 and space into a space, but the sign alphabet (retailLogos.ts
+GLYPH_CHARS) has had '&' and the apostrophe all along. So Mamas & Tapas read MAMAS TAPAS and Froda's FRODA S. signWord
+now keeps both (curly quotes fold to '), never starts or ends a word on '&', and `?signPunct=0` / SIGN_PUNCT=0 restores
+the old letters. Staged words were repaired without a rebuild (`scripts/retail-ground/sign-punctuation.ts`,
+`src/canalRecall/signPunctuation.ts`): a lone S after a word of two or more letters is a possessive (except stylised
+names, STYLISED_S: Balanz~S), and an '&' comes back where an FSQ place within 40 m has the name with it. 548 words:
+96 ampersands, the rest apostrophes. Note-fix words and the Ram's Roti pin follow. Same PR: Flash Casino (Reguliersbreestraat 11, both pands) drawn
+vacant, its listing (2024-04) older than the 2025-06 photo of a signless front (note fixes `flash-casino`).
+De Clercqstraat's other blocks (`clercq-rest`, 17 rows, read by the block thread, dated against FSQ): left unsettled
+48 (photo Pure Taste, FSQ Sugarbar 2025-12, drawn RUSTY GOLD), 74 (About Lifestyle vs Hans Struijk Fietsen 2026-07),
+78 (BAIXA, unsure), 108 (Cramer's vs FSQ camers 2025-07). Baked world-v1 cells need the batch
+compile.
+## Stale shop names: the found tenants finally ship (2026-12-22)
+
+David: "didn't we have a lane to update listings?" The 20 Dec work (#501) scored every named shop row and kept each stale
+row's successor in `data/retail-ground/staleness.json`, and the game swaps a row for its successor by default
+(`?shopStale=sure`), but nothing ever copied the `stale`/`staleSure`/`gapSure` maps into the published shop-templates
+extract (`staleness.ts --stage` writes the staging copy, and no publish step followed). 324 of 368 stale rows still drew
+the old name. `src/canalRecall/stalePublish.ts` + `scripts/retail-ground/publish-staleness.ts` copy them, with a date
+check learned at De Clercqstraat 40 (a July 2025 panorama read Pasta Bros, while FSQ had Froda's there in November 2026):
+a successor is held for review when FSQ saw the old business within 20 m after the successor's evidence (undated
+Overture counts as 2025-06-01). Result: 167 stale + 11 gap rows swap by default, 13 held, 2 taken by note fixes. Spot
+check of 24 against panoramas: 10 show the new tenant, none shows the old one on a photo newer than the new listing.
 ## The world compile bakes only what changed, on every core (2026-12-22)
 
 Measured on a 4-core cloud container: `world:compile -- --shell` took 13 min 45 s. The cells were about two minutes of it, the shells the rest: one
@@ -73,6 +121,9 @@ Keukenstudio just moved out), 30 Coffeeshop Cheech & Chong's (IJscuypje moved to
 26 Sunny Bites (new row), 24 Stacks Deli. 40 stays FRODA S: Froda's focaccia, FSQ 2026-11-13, is newer than the panorama's
 Pasta Bros, the case that taught the date check in the staleness write-back. A note fix now also drops any staleness
 successor on its pand (`shopNoteFixesApply.ts`), so a tenant read at the door can't be swapped back by an older listing.
+Nos. 79-109 followed the same day (`clercq-79-109`, read by the block thread and checked by date): Jinja Asian over 79-81,
+a greengrocer, Lyca Mobile, a tobacconist, Pazzi over 91-93, 97 vacant, Golden Nails, WAXination, Personality, Fabus.
+Then `clercq-111-129`: Artizara (111, furnishing) and Hiddenbody (121, trade unread, family front kept); the rest of 113-129 was already right.
 
 ## Windows the size they are, and the balconies the photos show (2026-12-22)
 
