@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import type { RoadCell } from './roadCells.js';
+import { flushVerges } from './roadVerges.js';
 import { cutOverhangs, type DmRect, type OverhangCell } from './overhangs.js';
 
 const rectOf = (key: string): DmRect => { const [i, j] = key.split('_').map(Number); return [i * 10000, j * 10000, (i + 1) * 10000, (j + 1) * 10000]; };
@@ -38,4 +40,19 @@ test('short overhangs and bridge decks stay whole; a second run changes nothing'
   const once = cutOverhangs(cells(), rectOf).cells, twice = cutOverhangs(once, rectOf);
   assert.equal(twice.stats.cut, 0);
   twice.cells.forEach((c, i) => assert.equal(c, once[i]));
+});
+
+test('the parts keep the flush verdict of the whole verge', () => {
+  // The whole verge has a footway along a tenth of its length, all of it in the second cell.
+  const at = (key: string, surfaces: object[]) => ({ version: 3, key, surfaces, kerbs: [], coverWays: [] }) as unknown as RoadCell;
+  const grass = enc([[0, 5000], [10000, 5000], [10900, 5000], [11000, 5000], [11000, 5030], [0, 5030]]);
+  const list = [
+    at('0_0', [{ k: 'grass', c: 'verge', h: 0, r: [grass] }, { k: 'asphalt', c: 'carriage', h: 0, r: [enc([[0, 5030], [11000, 5030], [11000, 5100], [0, 5100]])] }]),
+    at('1_0', [{ k: 'paving', c: 'foot', h: 0, r: [enc([[10000, 5000], [10900, 5000], [10900, 4970], [10000, 4970]])] }]),
+  ];
+  const whole = flushVerges(list).cells, cut = cutOverhangs(whole as unknown as OverhangCell[], rectOf).cells as unknown as RoadCell[];
+  const verges = (c: RoadCell[]) => c.flatMap(q => q.surfaces.filter(s => s.c === 'verge').map(s => s.f ?? 0));
+  assert.deepEqual(verges(whole), [1]);
+  assert.deepEqual(verges(cut), [1, 1]);
+  assert.deepEqual(verges(flushVerges(cut).cells), [1, 1]);
 });

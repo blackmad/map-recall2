@@ -73,6 +73,8 @@ export interface RoadSurface {
   r: EncodedLine[];
   /** Drawn at road level with no kerb though its class is a pavement-level one: a grass verge without a footway, a driveway through it (roadVerges.ts). */
   f?: 1;
+  /** A part of a polygon cut at the map square border (overhangs.ts): it keeps the flush verdict of the whole. */
+  p?: 1;
 }
 
 export interface RoadCell {

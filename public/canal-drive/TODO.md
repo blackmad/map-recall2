@@ -131,12 +131,9 @@ Free for Antigravity:
 - Not yet: the level model (`?levels=1`). It stays off and needs David's yes; don't build on lane/levels-default-on-20261218.
 
 ### P0 small broken road pieces (plan doc section 16; HISTORY 2026-12-22 has what is done)
-- Sharp raised corners where parking bays and driveways end (Jan Vrijmanstraat 52.34942, 5.00340): BGT draws an inrit's flared ends, we lift them 14 cm
-  with a kerb. On the aerial the bays, inrit and footway are one level.
 - 96 of 1,122 measured bridges still climb more than 16 % over 2 m (`scripts/own-ground/check-bridge-ramps.known.json`); not looked at one by one.
 - Small sideways steps at the quay corners of BRU0013, BRU0877 and BRU1331, new with the approach ramps (`deck-cliff-census.ts`: 4, 3 and 8 sample pairs).
 - Open steps that are left: 54 m in five test cells (3_-5, -3_-1, -1_0, 5_-1, 8_4), mostly ballast, track and deck tops.
-- Publish the cut road pieces (`npm run build:overhangs`, after flush-verges and road-tips on PR 601's cells); then add its check to the gate.
 - Small holes at 52.3830, 4.9723 (the two of 241 and 211 m2 near 52.3326, 5.0050 are slip roads that cell 6_-5 draws: only open from afar, see the cut pieces
   above); a sky sliver beside the kerb at the Erasmusgracht
   bridge (52.37512, 4.84325, heading 284). Seen from above nothing is open there: the red lane strip lies tilted up to 20 cm over the end of a

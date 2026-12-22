@@ -23,7 +23,7 @@ const MIN_PART_DM2 = 100;
 
 export interface OverhangCell {
   key: string;
-  surfaces: { r: EncodedLine[]; h?: number; k?: string }[];
+  surfaces: { r: EncodedLine[]; h?: number; k?: string; f?: 1; /** Set on the parts of a cut polygon. */ p?: 1 }[];
   kerbs?: EncodedLine[];
 }
 /** A cell's rectangle in whole decimetres: x0, y0, x1, y1. */
@@ -108,7 +108,9 @@ export function cutOverhangs<C extends OverhangCell>(cells: readonly C[], rectOf
       for (const p of m) {
         const rings = p.map(r => (r as P[]).slice(0, -1).map(([x, y]): P => [Math.round(x), Math.round(y)]));
         if (rings[0].length < 3 || area(rings[0]) < 1) continue;
-        extra[to].push({ ...s, r: rings.filter(r => r.length >= 3).map(encode) }); stats.parts++;
+        // `f` last, as roadVerges.ts writes it: its check compares the text.
+        const { f, ...rest } = s;
+        extra[to].push({ ...rest, r: rings.filter(r => r.length >= 3).map(encode), p: 1, ...(f ? { f } : {}) } as C['surfaces'][number]); stats.parts++;
       }
     };
     for (const i of into) {

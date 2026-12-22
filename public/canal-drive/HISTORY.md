@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Small broken road pieces, third round: rounded corners, and roads that vanished from afar (2026-12-22)
+
+Both rewrite roads-v1/cells-v3. The order after any rebuild of those cells is `build:flush-verges`, `build:road-tips`, `build:overhangs`; each has a check in the gate.
+
+- **Sharp raised corners (Jan Vrijmanstraat 52.34942, 5.00340):** the survey ends a pavement at a parking bay or a driveway in a needle or a square corner, and
+  we lift that 14 cm with a kerb. `roadTips.ts` rounds a pavement-level corner that lies between two pieces of road and gives the cut to the road: 28,610
+  corners in 247 cells, 5,025 m2. 929 stay sharp, because there is no room to round them.
+- **Roads that vanished from afar (Uitdammerdijk 52.38309, 5.00880; the slip roads at 52.3326, 5.0050):** the cell of a polygon's middle draws all of it, in full
+  only within 350 m of the rider. 1,944 polygons, 1.38 km2, reached over 50 m into another cell and left sky there while their own cell was far.
+  `overhangs.ts` cuts them on the borders; bridge decks stay whole. A part is marked `p: 1` and keeps the flush verdict of the whole verge: judged
+  alone, parts in 53 cells got another verdict and 1.7 km of kerb would have gone.
+
 ## Small broken road pieces, second round: bridge ramps, streets under high bridges (2026-12-22)
 
 Two causes found from David's 13 older ride notes about broken road (four of the places were neither kerbs nor land shards), and from Westerdokskade
@@ -44,8 +56,6 @@ Two causes found from David's 13 older ride notes about broken road (four of the
   red), and in ten streets whose lane has no colour in OSM and reads plain in the photos. 59 pieces, 6,200 m2. Lanes without a colour stay red otherwise:
   528 red pieces, 72,000 m2, lie along them; of a random 48, 45 photos were readable and 40 show red. Kinkerstraat reads grey in low sun and is red: look at
   every piece before adding a street. Four streets are pinned in check:ground-spots.
-- **Not published yet, for the cells after PR 601 (`build:overhangs`, `overhangs.ts`):** a road polygon is drawn whole by the cell of its middle, in full only within
-  350 m. 1,944 polygons reach over 50 m into another cell and leave sky there when their own is coarse (Uitdammerdijk 52.38309, 5.00880).
 
 ## Park paths in their own material (2026-12-22)
 
