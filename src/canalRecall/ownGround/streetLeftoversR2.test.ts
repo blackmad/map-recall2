@@ -60,7 +60,12 @@ function covered(m: PackedMesh | undefined, x: number, y: number): boolean {
 
 test('696a0b23 Eerste Constantijn Huygensstraat: one red strip runs on across the side-street mouth, with no klinker gap (laneStrips; off: the gap)', async () => {
   const lng = 4.874379, lat = 52.363695;
-  const { input, p, ways, index } = await cellAt(lng, lat);
+  const got = await cellAt(lng, lat), p = got.p, ways = got.ways;
+  // The lane itself is grey asphalt since 2026-12-22 (the city's paving register, and the aerial photo). The pin is
+  // about the red strip across the mouth, so it is built with this street's lanes red, as they were.
+  const red = (r: NonNullable<typeof got.input.roads>) => ({ ...r, surfaces: r.surfaces.map(s => s.c === 'cycle' ? { ...s, k: 'cycle' as const } : s) });
+  const input = { ...got.input, roads: red(got.input.roads!), roadsAround: got.input.roadsAround?.map(red) };
+  const index = new RoadIndex([input.roads, ...(input.roadsAround ?? [])]);
   const { strips, stats } = planLaneStrips(ways, index);
   assert.ok(stats.mouths > 0);
   // The strip past the rider: its centre stations within 14 m of the pose.
