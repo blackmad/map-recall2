@@ -43,7 +43,7 @@ function turningBars(b: IconSoup): void {
     for (let i = from; i < to; i++) b.bar(pts[i], pts[i + 1], 0.05, STEEL, 8);
   });
 }
-function disc(b: IconSoup, x: number, y: number, r: number, hex = RUBBER): void { b.drum(x, y, -0.2, 0.08, r, hex, 40); b.drum(x, y, -0.2, 0.065, r + 0.05, '#b3aa9a', 40); }
+function disc(b: IconSoup, x: number, y: number, r: number, hex = RUBBER): void { b.drum(x, y, -0.2, 0.13, r, hex, 40); b.drum(x, y, -0.2, 0.115, r + 0.05, '#b3aa9a', 40); }
 
 /** Rows of the mound's posts: [row j, first i, heights in cm (0: no post)]; post (i, j) stands at i along `turn` and j along `turn` + 60 degrees. */
 export const MOUND = { at: [-6.904, -2.137] as [number, number], pitch: 0.255, turn: 0.0466, rows: [
