@@ -115,3 +115,18 @@ export function hen(b: IconSoup, body: string, tail = body): void {
   b.box(0.12, -0.01, 0.42, 0.18, 0.01, 0.46, '#d23b33'); b.bar([0.18, 0, 0.385], [0.225, 0, 0.375], 0.025, '#e5a63a', 3, 0.005);
   for (const s of [-1, 1]) b.bar([0, s * 0.035, 0], [0, s * 0.035, 0.13], 0.018, '#d99a3c', 3);
 }
+
+/** A board cut to an outline in the upright x-z plane and `y0` to `y1` thick. */
+export function slab(b: IconSoup, ring: readonly [number, number][], y0: number, y1: number, hex: string, edge = hex): void {
+  const area = ring.reduce((s, p, i) => { const q = ring[(i + 1) % ring.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0), r = area > 0 ? ring : [...ring].reverse(), at = earcut(r.flat());
+  for (let i = 0; i < at.length; i += 3) {
+    const [p, q, s] = [r[at[i]], r[at[i + 1]], r[at[i + 2]]], turn = (q[0] - p[0]) * (s[1] - p[1]) - (q[1] - p[1]) * (s[0] - p[0]) > 0, [m, n] = turn ? [q, s] : [s, q];
+    b.tri([p[0], y0, p[1]], [m[0], y0, m[1]], [n[0], y0, n[1]], hex); b.tri([p[0], y1, p[1]], [n[0], y1, n[1]], [m[0], y1, m[1]], hex);
+  }
+  r.forEach((p, i) => { const q = r[(i + 1) % r.length]; b.quad([p[0], y0, p[1]], [p[0], y1, p[1]], [q[0], y1, q[1]], [q[0], y0, q[1]], edge); });
+}
+/** A spring standing on z0, wound round (x, y). */
+export function coil(b: IconSoup, x: number, y: number, z0: number, z1: number, r: number, wire: number, turns: number, hex: string): void {
+  const n = Math.round(turns * 12);
+  tube(b, Array.from({ length: n + 1 }, (_, i): V => [x + r * Math.cos(i / 6 * Math.PI), y + r * Math.sin(i / 6 * Math.PI), z0 + (z1 - z0) * i / n]), wire, hex, 5);
+}
