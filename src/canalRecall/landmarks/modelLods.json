@@ -685,11 +685,15 @@
   }
  },
  "van-gogh-museum": {
+  "sourceHash": "cae6b0ff0ef010ff",
+  "buildVersion": 2,
+  "bytes": 72016,
+  "triangles": 2022,
   "lod2": {
-   "sourceHash": "5c3b609e5dd4ba65",
+   "sourceHash": "cae6b0ff0ef010ff",
    "buildVersion": 6,
-   "bytes": 5964,
-   "triangles": 154
+   "bytes": 19960,
+   "triangles": 732
   }
  },
  "stedelijk-museum": {
@@ -1877,11 +1881,15 @@
   }
  },
  "eye-filmmuseum": {
+  "sourceHash": "71dd0dd3d659a115",
+  "buildVersion": 2,
+  "bytes": 56740,
+  "triangles": 2378,
   "lod2": {
-   "sourceHash": "72dc9cb8f009ae4e",
+   "sourceHash": "71dd0dd3d659a115",
    "buildVersion": 6,
-   "bytes": 8408,
-   "triangles": 332
+   "bytes": 10344,
+   "triangles": 275
   }
  },
  "royal-theater-carre": {
