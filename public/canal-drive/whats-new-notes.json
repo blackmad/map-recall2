@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The Wilhelmina statue reads WILHELMINA",
+      "text": "The tops of the letters on the Rokin statue were sunk into the bronze, so the last A looked like an H, and the name was wider than the pedestal. The pedestal, the lettering and the size now follow photos: a flared bronze head on a tall shaft, the name with 1880 and 1962 below it, and a horse and rider at two thirds of their old size.",
+      "where": [
+        4.8922921,
+        52.3691692
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-wilhelmina-statue-before.jpg",
+          "alt": "An oversized statue on a funnel-shaped pedestal with cut-off gold letters",
+          "caption": "Rokin — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-wilhelmina-statue-after.jpg",
+          "alt": "A smaller statue on a tall bronze pedestal with the name whole",
+          "caption": "Rokin — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Wind turbines over the harbour",
       "text": "The 46 large wind turbines of the harbour, Noord and the city's edge now stand where they really are, with their blades turning. You can see them from far off, for example by the Nieuwe Hemweg.",
       "where": [

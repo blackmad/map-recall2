@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## The Wilhelmina statue: whole letters, the real pedestal, the real size (2026-12-22)
+
+- **Fault (David, Rokin 52.36917, 4.89229):** the tops of WILHELMINA were missing (the last A read as H) and the W stuck out past the pedestal. Every pixel row was placed at the depth of the baseline while the face leans 11 degrees outward, so the upper rows sank in; the word was 2.71 m on a face 2.65 m wide.
+- **Photos showed more:** the pedestal is bronze down to the pavement, a flared head over a tapering shaft, not a funnel on a stone block; the years stand on two lines; nothing is gilded. Bearings from four panoramas meet within 0.1 m and give 2.4 m for the pedestal and 5.3 m to the hat, where the model was 7.9 m. The figure is now drawn at 0.664 (`scale` in `scripts/sculptures/installed/`), and the statue moved 1.2 m to the measured spot.
+- **Lettering:** each line is laid out flat and tilted as one piece (`letterBoxes`). `wilhelmina-lettering.test.ts` checks that every corner is in front of the face and inside its outline. The two other users of `pixel-font.ts` (Thorbecke, Sarphati) sit on upright faces and are whole.
+- **Too deep:** a model stands on the lowest relief within 3 m, here the steps to the water, so 0.6 m of it was in the pavement. `stage-model-bases.ts` skipped every model without a building outline; it now measures small monuments under their own foot (17 in the ring, only this one moved). Re-running it also added the missing lifts of `hugo-de-vries-laboratorium` and `hamer-en-bouwershofje`; the table was stale.
+- **Left:** at the old spot two paving sheets overlap, which showed as a dark sliver through the pavement at the shaft's foot; at the new spot a nick of a few centimetres remains on its west edge.
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
 30 random streets beside their panoramas (seed 771). Ground and shop faults went to their lanes; these three were fixed.
