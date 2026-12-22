@@ -28,6 +28,7 @@ import { boardWord, CHAIN_TEMPLATES, CONNECTOR, signCutsOn, TEMPLATE_LOOKS, type
 import { archRiseM, type GfFinish, type GfHead, type GfOpeningKind, type GfPier, type GroundFloorDraw } from './groundFloor/types.js';
 import { BLADE_CLEAR, TPL_BLADE } from './retailR3.js';
 import { frontPieces } from './spanDoors.js';
+import { HOME_DOOR, homeDoorHex, piecesBeside, type HomeBay } from './homeDoors.js';
 import { propPavementLift } from './shopPropGround.js';
 import { noEmptyBoardOn } from './shopFixFlags.js';
 import { logoTint, wordColours } from './signFlush.js';
@@ -605,6 +606,9 @@ export type RetailFrontInput = {
    *  between its posts: the fascia and glass stop for it and the house's door stands set back in it (houseDoorOpening),
    *  its leaf `hex`; over the door's transom the wall (`wallHex`) shows. Absent: the front as before. */
   spanDoor?: { a0: number; a1: number; hex: string; wallHex?: string };
+  /** homeDoors.ts (`?homeDoors=0` off): the street doors of the homes over the shop, along the wall. They stand under the
+   *  shop's own board, which runs on over them; the glass stops either side. */
+  homeDoors?: readonly HomeBay[];
   /** Lane r24-d (farFronts.ts): the coarse tier's far form, without letters, props, mullions and glazing bars. */
   far?: boolean;
   /** A traced door (row-front ground box) over [a0, a1] metres along the wall: drawn set back `depthM` into a hole the
@@ -706,12 +710,12 @@ export type RetailFrontInput = {
 /** Where the door's head stands: under the fascia, at most FRONT.doorHeadM. */
 /** The glass bays of a front over [s0, s1] (either side of its door, inside the end posts), as retailFrontTris lays
  *  them out; a red-light row has one. Lane retail-pass round 2: the mesher cuts the wall behind these for rooms. */
-export function retailWindowBays(input: Pick<RetailFrontInput, 'template' | 'door' | 'seed' | 'spanDoor' | 'sillM'>, s0: number, s1: number): Array<[number, number]> {
+export function retailWindowBays(input: Pick<RetailFrontInput, 'template' | 'door' | 'seed' | 'spanDoor' | 'homeDoors' | 'sillM'>, s0: number, s1: number): Array<[number, number]> {
   const door = retailDoor(input, s0, s1);
   if (TEMPLATE_LOOKS[input.template].content === 'redGlow') return [[s0 + 0.1, s1 - 0.1]];
   // Lane r25-h: a span member's street door splits the front in two pieces, each between its posts (an end post or the
   // door bay's); the shop door stands in one of them.
-  return frontPieces(s0, s1, input.spanDoor && [input.spanDoor.a0, input.spanDoor.a1]).flatMap(([p0, p1]): Array<[number, number]> =>
+  return (input.homeDoors?.length ? piecesBeside(s0, s1, input.homeDoors) : frontPieces(s0, s1, input.spanDoor && [input.spanDoor.a0, input.spanDoor.a1])).flatMap(([p0, p1]): Array<[number, number]> =>
     door && door.a0 >= p0 && door.a1 <= p1 ? [[p0 + FRONT.postM, door.a0 - FRONT.mullionM], [door.a1 + FRONT.mullionM, p1 - FRONT.postM]] : [[p0 + FRONT.postM, p1 - FRONT.postM]]);
 }
 
@@ -726,11 +730,24 @@ export function doorHead(base: number, groundM: number): number {
  * was the round-2 default and read as a painted panel). Window rows (red-light) have none. The mesher cuts the wall
  * over the returned span (threeBuildingMesh retailFrontOn), so the recess is open.
  */
-export function retailDoor(input: Pick<RetailFrontInput, 'template' | 'door' | 'seed' | 'spanDoor' | 'sillM' | 'windowOnly'>, s0: number, s1: number): { a0: number; a1: number; depthM: number } | null {
+export function retailDoor(input: Pick<RetailFrontInput, 'template' | 'door' | 'seed' | 'spanDoor' | 'homeDoors' | 'sillM' | 'windowOnly'>, s0: number, s1: number): { a0: number; a1: number; depthM: number } | null {
   const look = TEMPLATE_LOOKS[input.template];
   if (input.windowOnly) return null;
   // A raised bay's front has no street door: it stands on its sill, the model's own doors serve the shop.
   if (look.content === 'redGlow' || s1 - s0 < 1.2 || input.sillM) return null;
+  // homeDoors.ts: the shop's own door stands in the longest piece of glass beside the homes' doors.
+  if (input.homeDoors?.length) {
+    const clear = (d: { a0: number; a1: number }) => input.homeDoors!.every(h => d.a1 <= h.a0 - FRONT.postM + 1e-6 || d.a0 >= h.a1 + FRONT.postM - 1e-6);
+    const [p0, p1] = piecesBeside(s0, s1, input.homeDoors).sort((p, q) => (q[1] - q[0]) - (p[1] - p[0]))[0] ?? [s0, s0];
+    const traced = input.door && clear(input.door) ? input.door : undefined;
+    const d = retailDoor({ template: input.template, seed: input.seed, ...(traced ? { door: traced } : {}) }, traced ? s0 : p0, traced ? s1 : p1);
+    if (!d || !clear(d)) return null;
+    // At the end of that piece away from the homes' door (8 of 12 read fronts), unless a photo traced it.
+    const left = input.homeDoors.some(h => Math.abs(h.a1 - p0) < 1e-6), right = input.homeDoors.some(h => Math.abs(h.a0 - p1) < 1e-6);
+    if (traced || left === right) return d;
+    const w = d.a1 - d.a0, a0 = left ? p1 - FRONT.postM - w : p0 + FRONT.postM;
+    return { ...d, a0, a1: a0 + w };
+  }
   // Lane r25-h: with a span member's street door the shop door goes in the longer piece beside it (a traced door only
   // when it lies clear of the bay).
   if (input.spanDoor) {
@@ -1469,6 +1486,13 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     b.fin(sd.a1, sd.a1 + FRONT.postM, 0, FRONT.frameOutM, base, top, timber);
     houseDoor(b, sd, base, head, puiTop, top);
   }
+  if (input.homeDoors && !windows) for (const [i, h] of input.homeDoors.entries()) {
+    b.fin(h.a0 - HOME_DOOR.postM, h.a0, 0, FRONT.frameOutM - 0.02, base, puiTop, timber);
+    b.fin(h.a1, h.a1 + HOME_DOOR.postM, 0, FRONT.frameOutM - 0.02, base, puiTop, timber);
+    const hex = h.hex ?? homeDoorHex(`${input.seed}:home${i}`, timber), mid = (h.a0 + h.a1) / 2;
+    if (h.leaves === 2) { homeDoorLeaf(b, h.a0, mid, hex, base, head, puiTop); homeDoorLeaf(b, mid, h.a1, hex, base, head, puiTop); }
+    else homeDoorLeaf(b, h.a0, h.a1, hex, base, head, puiTop);
+  }
   const door = retailDoor(input, s0, s1);
   if (door) {
     const d = door.depthM, { a0: d0, a1: d1 } = door;
@@ -1604,13 +1628,15 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
       if (look.bladeGlyph && input.letters !== undefined) for (const side of [1, -1] as const) b.sideGlyph(look.bladeGlyph, at + side * 0.047, side, 0.42, (z0 + z1) / 2, Math.min(0.42, (z1 - z0) * 0.76), input.letters, look.bladeInk ?? '#d0101b', calibrateFasciaHex(look.blade), look.lit);
     }
   }
+  // homeDoors.ts: nothing of the shop's stands on the pavement before a home's door (De Nieuwe Boekhandel's A-board).
+  const street = input.homeDoors?.length ? piecesBeside(s0, s1, input.homeDoors) : pieces;
   if (props?.outside) {
-    const runs = pieces.flatMap(([p0, p1]) => door && door.a0 >= p0 && door.a1 <= p1 ? [[p0 + 0.1, door.a0 - 0.32], [door.a1 + 0.32, p1 - 0.1]] : [[p0 + 0.1, p1 - 0.1]] as Array<[number, number]>).filter(([r0, r1]) => r1 - r0 > 0.5) as Array<[number, number]>;
+    const runs = street.flatMap(([p0, p1]) => door && door.a0 >= p0 && door.a1 <= p1 ? [[p0 + 0.1, door.a0 - 0.32], [door.a1 + 0.32, p1 - 0.1]] : [[p0 + 0.1, p1 - 0.1]] as Array<[number, number]>).filter(([r0, r1]) => r1 - r0 > 0.5) as Array<[number, number]>;
     const fleet = input.bike?.cls === 'rental' ? input.bike.fleetHex : undefined, frames = new Set<string>(BIKE_HEXES);
     const pave = base + propPavementLift();
     b.put(outsideProps(props, runs, input.seed, input.pavementM), q => [q[0], q[1], pave + q[2]], fleet ? hex => (frames.has(hex) ? fleet : hex) : undefined);
   } else if (!far) {
-    const [p0, p1] = sd ? [...pieces].sort((p, q) => (q[1] - q[0]) - (p[1] - p[0]))[0] : [s0, s1];
+    const [p0, p1] = sd || input.homeDoors?.length ? [...street].sort((p, q) => (q[1] - q[0]) - (p[1] - p[0]))[0] : [s0, s1];
     pavement(b, look, p0, p1, base + propPavementLift(), input.seed);
   }
   return b.out;
@@ -1657,6 +1683,49 @@ function houseDoor(b: Builder, sd: NonNullable<RetailFrontInput['spanDoor']>, ba
   }
   // The wall over the bay, where the fascia stops (the wall cut ends at the pui's top).
   b.panel(a0, a1, 0.006, puiTop, top + FRONT.capM, sd.wallHex ?? '#8a6a58');
+}
+
+/** The openings the mesher cuts for the homes' doors (the whole bay, up to the pui's top). */
+export function homeDoorOpenings(input: Pick<RetailFrontInput, 'homeDoors'>, base: number, groundM: number): Array<{ a0: number; a1: number; depthM: number; z1: number }> {
+  return (input.homeDoors ?? []).map(h => ({ a0: h.a0, a1: h.a1, depthM: HOUSE_DOOR.recessM, z1: retailPuiTop(base, groundM) }));
+}
+/** A home's door in the wall beside the shopfront: its top, under the ground storey's own. */
+const wallDoorTop = (base: number, groundM: number) => Math.min(base + 2.95, retailPuiTop(base, groundM));
+export function wallDoorOpenings(bays: readonly HomeBay[], base: number, groundM: number): Array<{ a0: number; a1: number; depthM: number; z1: number }> {
+  return bays.map(h => ({ a0: h.a0, a1: h.a1, depthM: HOUSE_DOOR.recessM, z1: wallDoorTop(base, groundM) }));
+}
+/** The homes' doors beside a shopfront: the leaves in a pale stone or timber surround. */
+export function wallDoorTris(bays: readonly HomeBay[], e: WallFrame, base: number, groundM: number, seed: string, far = false): FrontTri[] {
+  const b = new Builder(e); b.far = far;
+  const top = wallDoorTop(base, groundM), head = Math.min(base + FRONT.doorHeadM, top), stone = '#dcd6c8', p = HOME_DOOR.postM;
+  for (const [i, h] of bays.entries()) {
+    b.fin(h.a0 - p, h.a0, 0, 0.05, base, top, stone); b.fin(h.a1, h.a1 + p, 0, 0.05, base, top, stone);
+    b.slab(h.a0 - p, h.a1 + p, 0, 0.06, top, top + 0.16, stone, 'bottom');
+    const hex = h.hex ?? homeDoorHex(`${seed}:wall${i}`, '#23252a'), mid = (h.a0 + h.a1) / 2;
+    if (h.leaves === 2) { homeDoorLeaf(b, h.a0, mid, hex, base, head, top); homeDoorLeaf(b, mid, h.a1, hex, base, head, top); }
+    else homeDoorLeaf(b, h.a0, h.a1, hex, base, head, top);
+  }
+  return b.out;
+}
+/** One leaf of a home's street door over [a0, a1], as houseDoor draws a span's: set back in its reveals, on a stone
+ *  threshold, two raised panels, a letterbox, and a fanlight up to the shopfront's top. The board above runs on. */
+function homeDoorLeaf(b: Builder, a0: number, a1: number, hex: string, base: number, head: number, puiTop: number): void {
+  const d = HOUSE_DOOR.recessM, f = 0.06, light = hexLuma(hex) > 0.4, rev = shadeHex(hex, 0.7), trim = shadeHex(hex, light ? 0.88 : 1.12);
+  b.face([b.P(a0, -d, base), b.P(a0, 0, base), b.P(a0, 0, puiTop), b.P(a0, -d, puiTop)], b.N(1, 0, 0), rev, false, 0.7);
+  b.face([b.P(a1, -d, base), b.P(a1, 0, base), b.P(a1, 0, puiTop), b.P(a1, -d, puiTop)], b.N(-1, 0, 0), rev, false, 0.7);
+  b.face([b.P(a0, -d, puiTop), b.P(a1, -d, puiTop), b.P(a1, 0, puiTop), b.P(a0, 0, puiTop)], [0, 0, -1], '#2a2622', false, 0.6);
+  b.face([b.P(a0, -d, base + 0.06), b.P(a1, -d, base + 0.06), b.P(a1, 0, base + 0.06), b.P(a0, 0, base + 0.06)], [0, 0, 1], '#8b8982');
+  b.panel(a0, a1, 0, base, base + 0.06, '#7d7b75');
+  b.panel(a0, a1, -d, base + 0.06, puiTop, trim);
+  const l0 = a0 + f, l1 = a1 - f, lw = l1 - l0, z0 = base + 0.08, lh = head - z0;
+  b.panel(l0, l1, -d + 0.01, z0, head, hex);
+  if (!b.far) {
+    const raised = shadeHex(hex, light ? 0.93 : 1.09);
+    b.panel(l0 + lw * 0.17, l1 - lw * 0.17, -d + 0.02, z0 + lh * 0.07, z0 + lh * 0.4, raised);
+    b.panel(l0 + lw * 0.17, l1 - lw * 0.17, -d + 0.02, z0 + lh * 0.5, z0 + lh * 0.92, raised);
+    b.panel(l0 + lw * 0.3, l1 - lw * 0.3, -d + 0.03, z0 + lh * 0.435, z0 + lh * 0.465, '#b9b2a0');
+  }
+  if (puiTop - head > 0.25) b.panel(l0, l1, -d + 0.015, head + FRONT.transomM, puiTop - f, glassTone('#7f8b93', 0.5));
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
