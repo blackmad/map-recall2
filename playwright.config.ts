@@ -19,6 +19,9 @@ export default defineConfig({
   forbidOnly: Boolean(process.env.CI),
   // One retry is enough once hidden-select helpers stop burning the job budget.
   retries: process.env.CI ? 1 : 0,
+  // On a pull request in Actions Playwright fetches the base commit with --depth=1 for the report's diff, which makes the
+  // full clone shallow: check:landmark-inventory, run after it in the same job, then failed on every pull request.
+  captureGitInfo: { diff: false },
   reporter: process.env.CI ? [['html', { open: 'never' }], ['github']] : 'list',
   use: {
     baseURL: `http://127.0.0.1:${port}`,
