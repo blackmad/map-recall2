@@ -1,3 +1,4 @@
+import { pieceOwnerId } from './buildingFacts.js';
 import { chainUnitsOn } from './chainFrontOnce.js';
 import { smoothJaggedPolygons } from './jaggedCurves.js';
 import { hotelPlainSkips } from './hotelFront.js';
@@ -352,7 +353,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   // Design units (`?designUnits=1`, designUnits/draw.ts): a segment member hashes every per-building prior on its
   // segment's seed and lays its bays out on its slice of the segment's frontage. Absent: `sid` is the pand id.
   // Post-war terraces outside the profiled buurten (`?terraceRows=1`, terraceRows.ts): the row's seed. Absent: the pand id.
-  const design = designUnitOf(p), sid = design ? design.seed : terraceSeedOf(p) ?? id;
+  const design = designUnitOf(p), sid = design ? design.seed : terraceSeedOf(p) ?? pieceOwnerId(id);
   let building: MeshBuilding;
   let archetype: string | undefined, plain: number, roofBase: number, layout: FacadeStyle, profileWall: string | undefined, spandrelAccent: string | undefined, quietGround: number | undefined, postwar: PostwarKit | undefined;
   const year = p.constructionYear === null || p.constructionYear === undefined || !Number.isFinite(Number(p.constructionYear)) ? null : Number(p.constructionYear);
@@ -368,7 +369,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   const wallRun = wallRunsOn() && !rowLook && !design && !specRecipeOf(p)?.wallHex ? wallRunOf(p) : null;
   const bay = bayLookFor(rowLook?.seed ?? (typeof p.rowSeries === 'string' ? p.rowSeries : sid), lookYear, rowLook?.heightM ?? (Number(p.height) || heightM), look as Look, shopfrontOf(p) ?? 'quiet', undefined, periodWallOf(p), rowLook ? null : profile,
     lookYear !== null && lookYear >= 1945 ? { footprintM2: footprintAreaM2(feature.geometry), buildingType: typeof p.buildingType === 'string' ? p.buildingType : p.industrial === 'office' ? 'office' : null, at: at ? [at[0], at[1]] as const : undefined } : undefined,
-    design?.look || design?.bays ? { ...design.look, ...(design.bays ? { bays: design.bays } : {}), ...specLookOf(p) } : specLookOf(p), rowLook ? undefined : design ? design.at : poolPointOf(polygons, at), rowLook || design ? null : id, wallRun,
+    design?.look || design?.bays ? { ...design.look, ...(design.bays ? { bays: design.bays } : {}), ...specLookOf(p) } : specLookOf(p), rowLook ? undefined : design ? design.at : poolPointOf(polygons, at), rowLook || design ? null : pieceOwnerId(id), wallRun,
     // Lane C: kit walls, hand-modelled fronts, the large tier and HouseSpec pands keep their draw under ?c19Windows / ?brickTone.
     !!(p.kitWall || p.frontCarrier || p.largeTier || p.specRecipe || p.houseSpec),
     // Lane C pass 4c: what the HouseSpec front states about its windows (houseSpec/decorate.ts stamps it only with the flags on).

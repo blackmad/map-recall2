@@ -330,7 +330,8 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 ## Random rides: what is left (P2, 2026-12-22) — HISTORY "Offices, schools and halls stop looking like houses"
 
 - One-storey schools, clubs and site offices now have a glazed front, but no blank walls: the Westpoort yard cabin (52.38, 4.85, pand 0363100012252846) is mostly closed panels in the photo.
-- Offices repeat one entrance per wall run; the photos show one main entrance per building.
+- An office drawn in pieces (`part:`, `passage:`, 184 buildings) gets one entrance per piece, not per building. Its place (the middle of the
+  longest wall on the nearest street) is a guess; no photo was read for it.
 - Sheds get no doors or office front from the register unless they are `works`.
 - Offices get house doors (David Ricardostraat).
 - Units with un-hipped ends in a hipped row (`hipFreeEnds`) have the gable-foot fix in the generator only; their published GLBs are not patched.
@@ -619,8 +620,8 @@ All 191 open notes are triaged by screenshot (lane per note, what is visible, la
 - **One front per business (landed 2026-12-17).** Left: Johnny at the Spot sits in a block-face chunk (retail-bays
   thread); long blocks with many units read busy (clutter); bad unit rows in `shop-templates.json` show as wrong fronts
   (fix with the shop-data publish). Kinkerstraat frames shot before meshing look blank (HOUSE_FRAMES_SETTLE_MS).
-- **Walk/carry the bike (landed 2026-12-17).** The v2 walk-link extract opens 25 bike-free parks (23.7 km of path); ways
-  with no access tag at all are treated as walkable and need a review pass (`public/data/extracts/amsterdam/staging/walk-bridges-v1/report.json`).
+- **Walk/carry the bike (landed 2026-12-17).** The v2 walk-link extract opens 25 bike-free parks (22.4 km of path). After
+  rebuilding the links run `scripts/routing/review-walk-access.ts --write`: it takes out ways that are closed to the public today.
 - **Storefronts.** Brick still showing at the Dirk van den Broek head (e8e48f37, 0.54 m, ratcheted); fit fixes for
   a9bb728f, df2059f4, 68427cca, dd242781 made but not confirmed by the audit; flat goods on 10 room-less templates per
   tile (famGoods, brownBar, famServices, coffeeBar, beautySalon, supermarket); interior fade is time-based, not by
@@ -629,8 +630,8 @@ All 191 open notes are triaged by screenshot (lane per note, what is visible, la
   started: 596f6b58 bikes, 9749f3b9 / c75f2445 / 06bc9b79 z-fight, ebb742c7 Foam door. No in-game frames were taken for
   this lane (memory pressure): ride the reported poses before closing those notes.
 - **Building faces.** Distant flicker class (7f9ec75c, aabfa8b4, 9a61e03a, 244c11dc, 4f960194) not reproduced: no faces
-  within 5 mm, so likely window aliasing or the far swap. Party-wall audit: 5,800 gaps over 5 cm left city-wide (4,025 in
-  the data, 1,775 drawn, mostly 2 m porch openings). Blank-wall census over 40366714, a31904f5, 652f792d, e98014f0,
+  within 5 mm, so likely window aliasing or the far swap. Gaps between neighbours: 92 left that show from outside
+  (`scripts/feedback/house-slits.known.json`; most are 10 cm, or upper floors of towers mapped in pieces). Blank-wall census over 40366714, a31904f5, 652f792d, e98014f0,
   49e18083 not run; 7c214fe8 (brown block before the Nieuwe Kerk) and adbec659 (pand 0363100012218491 as a box) open.
   Hand-offs: db01db2e slit inside `kinkerstraat-206-242`; c16f5a91 / 3b911726 gap beside `boom-chicago.glb`.
 - **Riding.** 48c3a4fe needs the BGT class of a 4 m strip (PDOK); 3364e549 waits on lane 0 (A10 over Heemstedestraat);

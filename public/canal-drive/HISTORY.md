@@ -1,5 +1,26 @@
 # Canal Recall — what is built
 
+## Gaps between houses, office entrances and closed gardens (random ride 6, 2026-12-22)
+
+Three open lines of the board, and a fault met on random ride 6 (`ride:random -- --seed 207` and `--seed 311`, 16 pictures looked at).
+
+- **Gaps between neighbouring houses: 1,495 that show from outside, now 92** (`check:house-slits`). The old audit's 5,800 measured how far apart
+  two buildings' nearest walls stand, which also counts places inside a block where neither draws its party wall. `slitAt`
+  (`partyWallGaps.ts`) looks instead: rays from a metre outside, between the two outlines, that cross no wall of any building.
+  The cause: `sliverSeams.ts` closes a slit with a strip at each mouth, but skipped the whole slit when one end was under 2 cm or the two
+  outlines crossed there. Two outlines are seldom parallel, so most were skipped. Each mouth is now judged alone, and up to 60 cm
+  (was 40): in the street photos of gaps that wide the fronts meet. In Durgerdam a few wooden houses really stand a hand apart; those close too.
+  The list `scripts/feedback/house-slits.known.json` covers the city, the gate runs two centre tiles, the whole city takes 11 minutes in four shards.
+- **One main entrance per office, school or hall** (`officeEntrance.ts`, `?officeEntrance=0` off). The house grammar gives every street wall a door,
+  and a long one a door every few bays: 20,620 on the city's offices, 5,213 now. It stands in the middle bay of the longest wall on the nearest
+  street, under a slab. Shops in the ground floor keep their own doors.
+- **Offices that stood as flats** (Ankerweg, pand 0363100012255036, 210,000 m2 of offices with sash windows and front doors). A pand cut
+  into pieces was judged piece by piece: a piece has no year in our facts, and one that starts above the street failed the rule. `extend-from-bag.ts` now takes
+  the register's year and judges the pieces as one building: 184 more buildings are offices.
+- **Closed gardens are off the walk links.** The v2 links came from an extract without access tags. `review-walk-access.ts` read the tags of all
+  657 ways from OpenStreetMap: 27 are private or for customers only. The Hortus (1.1 km of paths behind its ticket desk) and customers-only grounds at the
+  Kruislaan are gone, one link lost 6 paths, 90 links are left.
+
 ## Random rides that find holes by themselves (2026-12-22)
 
 Random ride 5 (20 places) had pale blue strips in three pictures: beside the dyke road (Uitdammerdijk), along a ditch (Golfbaanpad) and in the park at
