@@ -17,7 +17,7 @@ Gameplay pass 3, part 2 (https://claude.ai/artifact/Y3xY2Uk2TA9KuNce3v7DSJ; Davi
 - **A named place, always.** With it on, a review ride may not end on a due street with its name hidden ("the mystery street"); such a street
   waits for a ride that passes it. The start line says how many streets on the way the rider has met.
 - **Arrival.** Signs earned, streets met and distance; no ribbon, percentages, fraction, points, time or personal best.
-- **`?ride=go`** starts without route setup: saved settings, or the bike from behind on a surprise route for a new rider. Settings and route
+- **`?ride=go`** starts without route setup or the flight over the city: saved settings, or the bike from behind on a surprise route for a new rider. Settings and route
   setup stay on G. The parameter is dropped once used, so a reload is a plain reload. `?teach=` is kept for the tab, since route setup
   clears the address.
 - `tests/e2e/teach-first.spec.ts` walks a whole first ride, desktop and phone. Transit, Free Ride and delivery rounds are unchanged.

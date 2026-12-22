@@ -1402,6 +1402,8 @@ class GameRouteRuntime {
     const Route = window.CanalRecallRoute, Prefs = window.CanalRecallPreferences;
     let saved = null;
     try { saved = localStorage.getItem(Prefs.PREFERENCES_STORAGE_KEY) ? this._prefs() : null; } catch (_) { /* storage unavailable */ }
+    // "At once" also means no flight over the city first.
+    this._skipNextIntro = true;
     this._overlay.store.patchPrefs({ cityId: 'amsterdam', ...Route.quickStartPatch(saved) }, this._overlayZoom());
     this._applyPrefsToRuntime(this._prefs());
     // The loading screen at once: route setup never shows on the way in.
