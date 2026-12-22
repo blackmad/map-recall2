@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The row by Fort Negen is modelled",
+      "text": "Jan Evertsenstraat 7-41 was still a row of generic houses. It now has its own building: long bands of windows between pale brick, a deep canopy with sloping glass over the shops, dark red doors, and Fort Negen's sign standing on the canopy.",
+      "where": [
+        4.85735,
+        52.37121
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-fort-negen-row-before.jpg",
+          "alt": "Fort Negen in a row of generic brick houses, each with its own fascia",
+          "caption": "Jan Evertsenstraat 7-41 — Before",
+          "guard": {
+            "target": [
+              0,
+              0.2,
+              1,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-fort-negen-row-after.jpg",
+          "alt": "The same row as one building with a deep glass-topped canopy and Fort Negen's sign on it",
+          "caption": "Jan Evertsenstraat 7-41 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Ekoplaza on the Haarlemmerstraat corner",
       "text": "The Ekoplaza at the corner of the Haarlemmerstraat had a plain white board with its name in generic capitals. It now has the real Ekoplaza front: the green leaf logo and the purple lettering in its own typeface.",
       "where": [

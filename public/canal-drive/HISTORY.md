@@ -1,5 +1,8 @@
 # Canal Recall — what is built
 
+## Jan Evertsenstraat 7-41, the row by Fort Negen (2026-12-22)
+
+- **The row David missed** ("seems like we missed the part by fort negen?"): the block face, held out of #568 until David approved live shops in it, is installed as `chunk-face-evertsen-7-41`, with a dated row in `scripts/retail-bays/allow.json`, its shop bays published and the world recompiled. Each shop's sign stands on the canopy through the sign bays of the entry below.
 ## 18 Dec ride notes rechecked, Ekoplaza's own front, rooms first in the build queue (2026-12-22)
 
 - **The 18 Dec notes at their own poses** (`scripts/feedback/note-pose-shots.mjs`, default world): already right on main were Kruidvat beside UNLIMITED, Zizou's kiosk (name and room), Bloemenweelde as one green front, Sukha's name, Mamas Tapas' front, Mr Meat and Bank Hotel on their own windows, the Shop 30 bikes on the pavement and Grapedistrict in its slate and yellow chain colours. Left in TODO: the side-street glazing on the Ekoplaza pand.
