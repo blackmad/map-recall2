@@ -253,14 +253,6 @@ Free for Antigravity:
   AGB (Vektis) / LRZa bulk availability is still unchecked.
 - **`lane/heije-high-streets-20261214`** is fully on main as cherry-picks 970444a1b and e88c58eff; archive it.
 
-## Shop notes left from David's 18 Dec ride (P2)
-
-Notes and screenshots: `/mnt/project-files/reported-issues/feedback-20261219/`. Checked at each note's own pose on
-2026-12-22 (HISTORY); one left: on the Ekoplaza pand (12169278) the Ekoplaza board on Haarlemmerstraat is taller than the
-plain black glazing round the corner on the side street (note 0bbe3cc8, "unaligned bay heights, seams"). That side-street
-glazing is the pand's generic shop ground floor with no unit behind it; either give it a unit (is the Ekoplaza really round
-the corner?) or level its board with the chain front.
-
 ## Fresher shop tenants (P2, queued by David 2026-12-19)
 
 Plan reviewed with David on 2026-12-19. Only about 3 of the 20 shop notes from his 18 Dec ride were stale tenants. The rest were

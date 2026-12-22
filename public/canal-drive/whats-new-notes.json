@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Ekoplaza's windows run along Haarlemmerstraat to its corner door",
+      "text": "Street photos show Ekoplaza's glass running along the street from the bike shop to its door on the corner, and Snack Corner as a small kiosk at the far end under the Bikram Yoga arcade. The ride had a big FRITES front where Ekoplaza's windows are. The shops on this corner are now laid out as the photos show them.",
+      "where": [
+        4.88975,
+        52.38116
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-ekoplaza-corner-before.jpg",
+          "alt": "A yellow FRITES front where Ekoplaza's windows should be, Ekoplaza further round the corner",
+          "caption": "Haarlemmerstraat — Before",
+          "guard": {
+            "target": [
+              0,
+              0.1,
+              0.5,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-ekoplaza-corner-after.jpg",
+          "alt": "The Ekoplaza front with its logo and shelves along the street up to the corner",
+          "caption": "Haarlemmerstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Off the ferry and up the road",
       "text": "When a ferry docks, you now ride off facing the road into the neighbourhood. At Buiksloterweg you were put down facing along the waterfront, and holding forward took you straight back onto the ferry. The view also moves from boat to bike more slowly.",
       "where": [
@@ -13,12 +42,12 @@
         {
           "src": "whats-new/2026-12-22-ferry-landing-before.jpg",
           "alt": "Seconds after docking at Buiksloterweg, the rider is on the ferry again, heading out over the water",
-          "caption": "Seconds after docking \u2014 Before"
+          "caption": "Seconds after docking — Before"
         },
         {
           "src": "whats-new/2026-12-22-ferry-landing-after.jpg",
           "alt": "Seconds after docking at Buiksloterweg, the rider is on the bike, on the road into Noord",
-          "caption": "Seconds after docking \u2014 After"
+          "caption": "Seconds after docking — After"
         }
       ]
     },
@@ -34,7 +63,7 @@
         {
           "src": "whats-new/2026-12-22-round-corner-before.jpg",
           "alt": "A round brick corner without a single window between two houses",
-          "caption": "Jan van Galenstraat \u2014 Before",
+          "caption": "Jan van Galenstraat — Before",
           "guard": {
             "target": [
               0.5,
@@ -47,7 +76,7 @@
         {
           "src": "whats-new/2026-12-22-round-corner-after.jpg",
           "alt": "The same round corner with two windows on every floor",
-          "caption": "Jan van Galenstraat \u2014 After"
+          "caption": "Jan van Galenstraat — After"
         }
       ]
     },
