@@ -23,7 +23,7 @@ export function modelVerdict(id: string, allow: RetailBaysAllowList, entry: Cata
   if (!a) return { ok: false, why: 'not on the allow list' };
   if (!(ALLOWED_KINDS as readonly string[]).includes(a.kind)) return { ok: false, why: `kind ${a.kind} is not shop-bearing` };
   if (entry?.retailBays === false) return { ok: false, why: 'retailBays: false on the catalogue entry' };
-  if (isProtectedName(id) || (entry?.name && isProtectedName(entry.name))) return { ok: false, why: `protected building (${entry?.name ?? id})` };
+  if (!a.nameCleared && (isProtectedName(id) || (entry?.name && isProtectedName(entry.name)))) return { ok: false, why: `protected building (${entry?.name ?? id})` };
   if (a.mode === 'open' && !builderOpen) return { ok: false, why: 'open mode needs a builder that cut the void (retailBay() / retailSlot)' };
   return { ok: true, mode: a.mode };
 }

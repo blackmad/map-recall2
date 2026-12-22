@@ -1,6 +1,7 @@
 {
   "about": "The reviewed list for live retail in custom buildings (plan 2026-12-17, ?retailBays=1). A model takes part only when named here; scripts/retail-bays/build.ts refuses every other model, protected buildings (churches, museums, venues, hotels, stations, civic buildings, monuments) even if listed, and open mode where no builder cut the void. Landmarks take aperture mode: the tenant shows inside builder-tagged shop glass only. `approved` is the date David (first of each kind) or an independent reader passed the frame pair; models without it are pilot-only and never publish by default.",
   "models": {
+    "jan-van-galenstraat-168": {"mode": "open", "kind": "shop-row", "why": "Three shops in one corner by hand: Gideon, Kapsalon Intermode, Domino's; panoramas of 2025-09-26. David: \"Yes, add them\" on the card with the frames.", "approved": "2026-12-22", "nameCleared": "2026-12-22 David on the decision card: approve-list this one building, past the check that takes \"Amsterdam School\" (the style) for a school"},
     "chunk-face-ceintuurbaan-93-101": {
       "mode": "open",
       "kind": "shop-row",

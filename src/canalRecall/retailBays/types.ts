@@ -109,6 +109,8 @@ export interface RetailBaysAllowList {
     why: string;
     /** David's (or an independent reader's) approval of the frame pair, ISO date; absent = pilot only. */
     approved?: string;
+    /** David cleared this one model although its name matches a protected word (an architecture style, a street): his words and the date. */
+    nameCleared?: string;
   }>;
 }
 
