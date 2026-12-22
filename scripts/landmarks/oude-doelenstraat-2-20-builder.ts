@@ -68,7 +68,7 @@ export function buildOudeDoelenstraat220(_w: number, _d: number, b: BuildingTool
 
   // ---- 16: oval window and crest
   const H16 = q.house(rings[6], 8.38, 11.78), b16 = [0.88, 2.46], r16 = [pair(4.55, 6.55), pair(7.4, 9.4)], a16 = 1.62;
-  const f16 = front('n30', H16.L, [[4.05, C.white], [99, C.black]], [...cells(b16, 1.06, r16, SASHD(2, 2)), shopBay(0.35, 2.25, [0.12, 3.4], [3.5, 3.92]), at(2.85, 0.8, [0.1, 3.35], DOOR(2.6))], (t, F) => {
+  const f16 = front('n30', H16.L, [[4.05, C.white], [99, C.black]], [...cells(b16, 1.06, r16, SASHD(2, 2)), shopBay(0.35, 2.25, [0.12, 3.4], [3.6, 3.98]), at(2.85, 0.8, [0.1, 3.35], DOOR(2.6))], (t, F) => {
     shopFrame(t, F, [3.44, 3.96, 4.08], [[0.15, 0.26], [2.35, 0.12], [F.len - 0.1, 0.18]], {pier: C.white, fascia: C.white, cornice: C.white}, {proj: 0.2});
     for (const s of b16) for (const [y0, y1] of r16) { fan(t, F, s, y1 + 0.08, 1.06, C.black, 0.24); for (const sg of [-1, 1]) slab(t, F.f, s + sg * 0.58, y0, 0.08, y1 - y0, 0.05, C.white, 0); slab(t, F.f, s, y1, 1.24, 0.08, 0.05, C.white, 0); slab(t, F.f, s, y0 - 0.1, 1.28, 0.1, 0.13, C.white, 0); }
     longBand(t, F, 0, F.len, 9.95, 10.1, 0.13, C.white); longBand(t, F, 0, F.len, 10.1, 10.95, 0.06, C.white); for (const [x0, x1] of [[0, a16 - 0.72], [a16 + 0.72, F.len]] as V2[]) corniceRun(t, F.f, x0 + 0.02, x1 - 0.02, 10.95, 0.5, 0.55, C.white); for (const s of [0.18, F.len - 0.18]) { slab(t, F.f, s, 10.15, 0.24, 0.8, 0.3, C.white, 0); slab(t, F.f, s, 9.92, 0.2, 0.25, 0.22, C.white, 0); }

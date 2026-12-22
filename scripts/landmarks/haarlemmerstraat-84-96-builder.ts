@@ -54,7 +54,7 @@ export function buildHaarlemmerstraat8496(_w: number, _d: number, b: BuildingToo
 
   // ---- 94: grey-brown
   const H94 = q.house(rings[3], 4.85, 9.65), b94 = [1.02, 2.48, 3.92], r94 = [pair(4.14, 6.04), pair(7.3, 8.32), pair(9.49, 10.6)];
-  const f94 = front('w204', H94.L, [[3.81, C.white], [99, C.grey]], [...cells(b94, 1.1, r94, SASH(2, 2), 0.08), at(0.92, 0.85, [0.09, 3.07], DOOR(2.19)), shop(1.55, 4.5, 0.12, 3.09, [3.17, 3.58])], (t, F) => {
+  const f94 = front('w204', H94.L, [[3.81, C.white], [99, C.grey]], [...cells(b94, 1.1, r94, SASH(2, 2), 0.08), at(0.92, 0.85, [0.09, 3.07], DOOR(2.19)), shop(1.55, 4.5, 0.12, 3.09, [3.24, 3.6])], (t, F) => {
     shopFrame(t, F, [3.14, 3.61, 3.79], [[0.16, 0.28], [1.45, 0.12], [F.len - 0.14, 0.24]], {pier: C.white, fascia: C.white, cornice: C.white}, {proj: 0.3});
     heads(t, F, b94, 1.1, r94, C.grey);
     entablature(t, F, [11.16, 11.67, 12.18], C.white, {proj: 0.7}); drawHoistBeam(t, F, b94[1], 12.23, {c: C.white, reach: 1.2, out: 0});

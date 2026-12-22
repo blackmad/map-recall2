@@ -61,7 +61,7 @@ export function buildDamstraat3644(_w: number, _d: number, b: BuildingTools) {
     slab(t, F.f, 1.61, 6.9, 2.6, 0.75, 0.06, C.cream, 0); slab(t, F.f, 1.61, 9.72, 2.8, 0.18, 0.2, C.cream, 0); archBand(t, F, 1.61, 9.92, 0.5, 0.22, C.white, 0.1, 0.16); for (const y of [4.7, 5.6, 6.5, 8.0, 8.9]) for (const [x0, x1] of [[0.02, 0.28], [F.len - 0.28, F.len - 0.02]]) longBand(t, F, x0, x1, y, y + 0.04, 0.045, C.hard); crown(t, F);
   });
   const H36 = q.house(rings[4], 14.14, 17.34), r36 = [pair(5.05, 6.95), pair(7.85, 9.8)];
-  const f36 = front('n28', H36.L, [[4.0, C.white], [99, C.b36]], [...cells([0.92, 2.4], 0.98, r36, SASH(1, 2, {rows: 1, bars: [1.28]})), at(0.65, 0.78, [0.1, 3.4], DOOR(2.4)), shopBay(1.15, 2.95, [0.12, 3.4], [3.5, 3.9])], (t, F) => {
+  const f36 = front('n28', H36.L, [[4.0, C.white], [99, C.b36]], [...cells([0.92, 2.4], 0.98, r36, SASH(1, 2, {rows: 1, bars: [1.28]})), at(0.65, 0.78, [0.1, 3.4], DOOR(2.4)), shopBay(1.15, 2.95, [0.12, 3.4], [3.6, 3.96])], (t, F) => {
     shopFrame(t, F, [3.45, 3.98, 4.12], [[0.12, 0.2], [1.1, 0.08], [F.len - 0.12, 0.2]], {pier: C.white, fascia: C.white, cornice: C.white}, {proj: 0.22}); headsAndSills(t, F, [0.92, 2.4], 0.98, r36, C.b36, C.white); for (const s of [0.92, 2.4]) for (const [, y1] of r36) lightRow(t, F, s - 0.42, s + 0.42, y1 - 0.58, y1 - 0.08, 2, {frame: C.white, light: C.dark}, -0.14); crown(t, F);
   });
 

@@ -10,6 +10,8 @@
 - **One-word names were dropped on low sign places.** A slot under 0.53 m kept WOK TO WALK (several words may be small) and refused ARGENTINOS. One word may
   now be as small there; the board's margins shrink on a low slot and, before a long name is given up, at the shop's ends (`signBay.ts`,
   `retailFront.ts`). A first word of three letters is never lettered alone ("TER" of a longer name).
+- **Neighbouring shop signs** were compared pair by pair on one panorama each (35 stepped by more than 5 cm). Where the photo shows no step they now share
+  a level (15 pairs, mostly under 20 cm, my reading errors); the real ones are listed with their panorama in `scripts/row-levels/steps.json`.
 - **Gotchas:** a pand with two roofs goes in as two rings; a gable's loft light needs a `gableSeat` step in the roof behind it; a retail bay must be more
   than 1.8 m high, so draw it from the plinth and let the game draw the sill.
 
