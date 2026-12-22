@@ -3,10 +3,78 @@
  "id": "begijnhof",
  "signature": [
   "b-gables",
-  "b-lawn-trees",
-  "b-statue"
+  "b-gatehouse",
+  "b-book-shop"
  ],
  "walls": [
+  {
+   "tag": "spui-S",
+   "bearing": 155,
+   "lengthM": 58,
+   "centre": [
+    4.88989,
+    52.36897
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_00981",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "note": "The street front on the Spui, west to east; also 2019-01 (TMX7316010203-001054_pano_0000_000811) without leaves.",
+   "items": [
+    {
+     "id": "b-gatehouse",
+     "kind": "other",
+     "where": "tall brown brick gatehouse with stone bands, arched timber door in a stone frame, two round attic lights",
+     "approxSizeM": [
+      7.7,
+      17.6
+     ],
+     "plan": "modelled",
+     "how": "builder: gateFront",
+     "seenIn": "recording_2025-06-30_05-16-46_00983"
+    },
+    {
+     "id": "b-book-shop",
+     "kind": "sign",
+     "where": "white corner building with black shop base, blue letters 'The American Book Center' and 'abc.nl', glazed top floor under a thin oversailing roof",
+     "approxSizeM": [
+      14.5,
+      14.4
+     ],
+     "plan": "modelled",
+     "how": "builder: bookCenter, letters as strokes",
+     "seenIn": "recording_2025-06-30_05-16-46_00978"
+    }
+   ]
+  },
+  {
+   "tag": "voorburgwal-W",
+   "bearing": 272,
+   "lengthM": 5.4,
+   "centre": [
+    4.88945,
+    52.36914
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_00759",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "note": "Striped brick shop front beside the book shop.",
+   "items": [
+    {
+     "id": "b-striped-front",
+     "kind": "relief",
+     "where": "striped brick front with stone-pilastered shop, statue on a console between the windows, scrolled gable",
+     "approxSizeM": [
+      5.4,
+      16.3
+     ],
+     "plan": "simplified",
+     "how": "builder: stripedFront and stripedGable; the statue is a plain stone figure",
+     "seenIn": "recording_2025-06-30_05-16-46_00759"
+    }
+   ]
+  },
   {
    "tag": "south-row-N",
    "bearing": 20,
@@ -24,13 +92,13 @@
     {
      "id": "b-gables",
      "kind": "gable-stone",
-     "where": "tall brick gables with step, neck and bell silhouettes and stone scrolls on the court front of each house",
+     "where": "white painted spout gables on the Spui with a brown brick gatehouse between them; the court side is brick",
      "approxSizeM": [
       5,
       4
      ],
-     "plan": "simplified",
-     "how": "builder: one extruded brick gable per house cycling step, neck, bell and spout profiles to ridge height; scrolls, finials and cartouches omitted; gable type per pand (last four BAG digits), assigned by a fixed rule not by the photographed order: 5497 spout, 5502 bell, 5511 neck, 5035 step, 5503 spout, 5504 bell, 8061 neck, 8197 step, 5729 spout, 5667 bell, 5668 neck, 8146 step, 5500 spout, 5499 bell, 5501 neck, 5596 step, 5602 spout",
+     "plan": "modelled",
+     "how": "builder: every Spui front has its own measured shoulder, apex, coping and top block; court fronts repeat the outline in brick (inferred)",
      "seenIn": "Rabich 7220"
     },
     {
@@ -41,8 +109,8 @@
       1,
       1.75
      ],
-     "plan": "simplified",
-     "how": "builder: frame, glass and stone-lintel boxes per bay and storey from the measured frontage, a door with three concrete steps per house; glazing bars and shutters omitted",
+     "plan": "modelled",
+     "how": "builder: per house window table read from the 2019, 2023 and 2025 panoramas: small-paned sashes cut into the wall, loft shutters, basement windows in the blue-grey plinth, barred windows in the alley",
      "seenIn": "Rabich 7220"
     },
     {
@@ -53,9 +121,12 @@
       45,
       0.85
      ],
-     "plan": "simplified",
-     "how": "builder: posts and two rails per house frontage and a green hedge strip behind",
-     "seenIn": "Rabich 7220"
+     "plan": "skipped",
+     "seenIn": "Rabich 7220",
+     "skip": {
+      "reason": "not-visible",
+      "note": "court garden fences and hedges are garden, not part of the building model; the gated court cannot be seen from the street"
+     }
     }
    ]
   },
@@ -82,7 +153,7 @@
       12
      ],
      "plan": "simplified",
-     "how": "builder: green lawn polygon with a gravel ribbon, a sphere-crowned chestnut and trunks plus a cone-crowned dark beech",
+     "how": "builder: flat lawn; the trees are planting and are left to the game",
      "seenIn": "Rabich 7215-8"
     },
     {
@@ -105,9 +176,12 @@
       0.4,
       3.5
      ],
-     "plan": "simplified",
-     "how": "builder: three lamp posts with glass heads",
-     "seenIn": "Jarvis 4430"
+     "plan": "skipped",
+     "seenIn": "Jarvis 4430",
+     "skip": {
+      "reason": "not-visible",
+      "note": "street furniture is not part of the building model; the gated court cannot be seen from the street"
+     }
     }
    ]
   },
