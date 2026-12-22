@@ -7,7 +7,8 @@ taken. Code: `scripts/panoramas/archive/`.
 ## Using it
 
 Nothing to do: `cachedBytes` (`scripts/pand-reference/core.ts`) looks for a panorama image in the archive, then in the
-shared cache, then on the web. With the drive unplugged the first two miss and images come from the web.
+shared cache, then on the web. The archive keeps the 8000 px file only; a script that asks for 4000 or 2000 px gets it
+resized on the fly (the pilot area also has the city's own 4000 px files). With the drive unplugged the first two miss and images come from the web.
 `PANO_ARCHIVE=off` skips the archive; `PANO_ARCHIVE=<folder>` uses another one. Scripts that fetch images without
 `cachedBytes` (the Python ones and some older `.mjs`) do not use it.
 
@@ -26,7 +27,7 @@ squarest view). A coordinate gets the newest year, then the nearest. `aimDeg` is
 ## Adding to it
 
     npm run pano:archive -- list --from=2025-01-01 --to=2025-12-31
-    npm run pano:archive -- plan --years=2025 --gap=8 --sizes=4000,8000            # counts only; --write queues
+    npm run pano:archive -- plan --years=2025 --gap=8 --sizes=8000                 # counts only; --write queues
     npm run pano:archive -- copy                                                   # Ctrl-C is safe; run again to go on
     npm run pano:archive -- verify --sample=2000
     npm run pano:archive -- status
