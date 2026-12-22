@@ -15,6 +15,8 @@ Main was last fully green at 528aa2992 (19 Dec). Each red was a real fault or a 
 - **Bridge tops, baked and full ground** (`groundV2Runtime.test.ts` G2b): the OSM squares count as drawn street by their outlines, which both builds have.
 - **`check:viaducts` never finished:** it measured today's default as well, only to print it, and ran past CI's 120 min limit. The gate runs the judged state alone, in three shards.
 - **Rail joins:** 13 allow-listed crossings pass now and are off the list (342 left).
+- **`test:look-e2e` "photo look only"** ran out of its 240 s on CI: beside the gate's other steps each setting it read waited behind a frame drawn in
+  software. Once the city is up the spec stops the frame loop and asks for the frames it needs; with six busy processes beside it that part fell from 15 to 3.5 s.
 - `hitchRecorder` "allocates nothing" fails on Node 22 (cloud containers) and passes on Node 24, which CI uses.
 
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
