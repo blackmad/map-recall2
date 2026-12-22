@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Modern churches are no longer blank boxes (2026-12-22)
+
+- **Cause:** `worshipBuildings.ts` gives a worship building from after 1960 plain walls when its photo crops showed no window rows. 20 generic churches,
+  mosques and synagogues in Amsterdam stood without one window (first seen: the Andrieskerk, 52.33184, 4.86820).
+- **Fix:** `kitFacadesWorship.ts` holds 18 of them, each read off two or three panoramas: wall colour, window rows, cladding band. `KitFacade` gained
+  `blind` for a wall that really has no windows. The Compagnietheater and school De Apollo had the same fault and are in `kitFacades.ts`.
+- **Left out:** pand 126000 (inside a housing block) and 155663 (behind trees). Outside the municipality 13 more are unread.
+- **The kit cannot say:** the Andrieskerk's tapered windows and sloping roof line, Gunung Batu's pyramid roofs, pilasters on the Compagnietheater.
+
 ## Front windows of the shop blocks, measured under a ruler (2026-12-22)
 
 - **Cause:** the block builder gave an unread front its stock window, half of the wall wide with a middle bar. Of 289 fronts laid straight under a metre

@@ -13,38 +13,28 @@
         {
           "src": "whats-new/2026-12-22-front-windows-ceintuurbaan-before.jpg",
           "alt": "Small windows with a bar down the middle in a dark brick front",
-          "caption": "Ceintuurbaan — Before",
+          "caption": "Ceintuurbaan 117 — Before",
           "guard": {
-            "target": [
-              0,
-              0,
-              0.8,
-              0.33
-            ]
+            "target": [0.1, 0, 0.75, 0.55]
           }
         },
         {
           "src": "whats-new/2026-12-22-front-windows-ceintuurbaan-after.jpg",
           "alt": "The same front with wide windows and iron balconies",
-          "caption": "Ceintuurbaan — After"
+          "caption": "Ceintuurbaan 117 — After"
         },
         {
-          "src": "whats-new/2026-12-22-front-windows-bilder-before.jpg",
-          "alt": "Arched windows with a bar down the middle and flat railings",
-          "caption": "Bilderdijkstraat — Before",
+          "src": "whats-new/2026-12-22-front-windows-ceintuurbaan-137-before.jpg",
+          "alt": "Narrow upstairs windows with a bar down the middle, and flat railings",
+          "caption": "Ceintuurbaan 137 — Before",
           "guard": {
-            "target": [
-              0,
-              0,
-              0.75,
-              0.33
-            ]
+            "target": [0.1, 0, 0.75, 0.55]
           }
         },
         {
-          "src": "whats-new/2026-12-22-front-windows-bilder-after.jpg",
-          "alt": "The same front with wide plain windows and balconies on brackets",
-          "caption": "Bilderdijkstraat — After"
+          "src": "whats-new/2026-12-22-front-windows-ceintuurbaan-137-after.jpg",
+          "alt": "The same front with wide windows and balconies that stick out",
+          "caption": "Ceintuurbaan 137 — After"
         }
       ]
     },
