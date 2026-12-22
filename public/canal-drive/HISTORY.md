@@ -2,6 +2,8 @@
 
 ## Cycle paths in their own paving, garden hedges, and plants on eight more streets (2026-12-22)
 
+- **Paving that never arrived.** 45 of 285 cells were read before surfaces had keys, so 23,675 of 170,316 looks were saved under no surface and those streets
+  (part of IJburg among them) kept the default brick. Read again; `--merge` now refuses such cells and `looks.test.ts` checks every installed look.
 - **Cycle paths.** `roadMesh` puts every cycle path in the red `cycle` layer whatever it is made of. `build-paving.ts --cycle` reads the register's material and
   the aerial's redness ((r-g)/luma: the register's "Rood" has a median of 0.078, its "Grijs" 0.013) and `applyLooks.ts` moves a surface out of the red layer when
   it is known to be something else. 1,529 surfaces are grey by the register, 819 by the photo alone (the register does not list them; only below 0.02), 2,331

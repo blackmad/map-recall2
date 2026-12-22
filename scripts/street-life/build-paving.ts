@@ -192,6 +192,8 @@ if (argOf('--cycle')) {
   writeFileSync(SURVEY, JSON.stringify(out)); console.log(`${reg.size} survey polygons with a material`, count);
 } else if (process.argv.includes('--merge')) {
   const OUT = argOf('--out') ?? 'artifacts/street-life/staging/paving-v1', cells: ReadCell[] = readdirSync(READ).filter(f => f.endsWith('.json')).sort().map(f => JSON.parse(readFileSync(`${READ}/${f}`, 'utf8')));
+  const keyless = cells.filter(c => c.readings.some(r => !Number.isFinite(r.key)));
+  if (keyless.length) throw new Error(`${keyless.length} cells were read before surfaces had keys (${keyless.slice(0, 5).map(c => c.key).join(', ')}): read them again with --register`);
   mkdirSync(`${OUT}/cells`, { recursive: true });
   const kind = (r: Reading) => `${r.brick} ${r.use}`, all = new Map<string, RGB[]>(), area: Record<string, number> = {};
   for (const c of cells) for (const r of c.readings) { if (r.brick && r.seen) { const l = all.get(kind(r)); if (l) l.push(r.seen); else all.set(kind(r), [r.seen]); } const k = `${r.use}: ${r.brick ?? 'other'}`; area[k] = (area[k] ?? 0) + r.m2; }

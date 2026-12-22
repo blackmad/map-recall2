@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
+import { gunzipSync } from 'node:zlib';
 import type { PackedMesh } from '../ownGround/groundCell.js';
 import { tileScan } from '../look/tileScan.js';
 import { applyLooks, lookLayer } from './applyLooks.js';
@@ -89,4 +91,8 @@ test('the shadow at a kerb ends in the look of the surface beside it', () => {
   assert.deepEqual(tones(coverLook('asphalt')), [...ends.asphalt, 1, 1, 1, ...ends.asphalt]);
   assert.deepEqual(tones({ rgb: [90, 90, 90], mix: 0, bond: 'tile', turn: 0 }).slice(0, 6), [0.5, 0.5, 0.5, 1, 1, 1]);
   assert.deepEqual(tones(coverLook('asphalt'), 'foot').slice(0, 3), ends.cycle);
+});
+test('every look in the installed city names its surface', () => {
+  const dir = 'public/data/extracts/amsterdam/paving-v1/cells', bad = readdirSync(dir).filter(f => (JSON.parse(gunzipSync(readFileSync(`${dir}/${f}`)).toString()) as { looks: unknown[][] }).looks.some(l => !Number.isInteger(l[0])));
+  assert.deepEqual(bad, []);
 });
