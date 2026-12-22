@@ -72,6 +72,12 @@ class GameRouteRuntime {
       if (this._delivery && typeof this._deliveryAction === 'function' && this._deliveryAction(id)) return;
       if (this.state === GameState.FINISHED) this._runFinishTap(id);
     };
+    this._overlay.callbacks.onNotice = (what) => {
+      if (what === 'open') this._expandLandmarkNotice();
+      else if (what === 'close') this._clearLandmarkNotice();
+      else this._noticeLandmark();
+    };
+    this._overlay.callbacks.onPauseAction = (id) => { if (this.state === GameState.PAUSED) this._runPauseAction(id); };
     this._overlay.callbacks.onDeliveryHelp = () => { if (this._delivery) this._deliveryHelp(); };
     this._routeFrom = document.getElementById('route-from');
     this._routeTo = document.getElementById('route-to');

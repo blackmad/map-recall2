@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import '../../public/canal-drive/css/enamel.css';
 import '../../public/canal-drive/css/ride-hud.css';
+import '../../public/canal-drive/css/ui.css';
 import { RideHud } from '../../src/canalRecall/overlay/RideHud.tsx';
 import type { RideHudGoal, RideHudModel } from '../../src/canalRecall/game/rideHud.ts';
 

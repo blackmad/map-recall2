@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## One set of pieces for every card and button (2026-12-22)
+
+David: the UI "still feels inconsistent overall". Photographs of every state of a ride showed three copper buttons (riveted, gradient, flat), four
+kinds of quiet button, labels in capitals, monospace and coloured chips, card corners of 6, 8 and 16 px, and four cards painted on the canvas
+that could never match the page's.
+
+- **`css/ui.css`** holds card, title, label, button, keycap, street sign and numbers. It loads last and also names the older markup (arrival,
+  help, settings, setup, question), so one rule decides what a button looks like; the per-card copies are deleted.
+- **Pause and the place cards are in the overlay** (`overlay/PauseCard.tsx`, `overlay/NoticeCard.tsx`), so their buttons are buttons: focus, hover
+  and screen readers work, and the canvas hit-testing for them is gone. `game/noticeCard.ts` shapes the words. The place card says what it is, its
+  name, three lines and "Read more"; the chips "CURIOSITY" and "W WIKIPEDIA" are gone (the W key still opens the article), and bracketed
+  pronunciations are cut from the text. `?rideHud=canvas` still paints the old landmark and neighbourhood cards.
+- **On the map:** docks, the start and the ferry's edge arrow are one paper tag (`game/mapMarker.ts`) instead of teal pills with emoji and a green
+  START. The ferry notice is the paper card and has Dutch words; it was a bare cream box in English.
+- Capitals went from the word lists (`en.ts`, `nl.ts`) and the styles. The delivery round's own words are left to its rework.
+
 ## Delivery: one continuous shift (2026-12-22)
 
 David, playing v0 live: "the oliebollen dispatch screen is so weird", "doesn't feel like a game at all". The round was a form, then a needle that found

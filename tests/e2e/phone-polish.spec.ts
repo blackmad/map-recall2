@@ -224,38 +224,6 @@ test.describe('R2-5 phone 390x664, Dutch run arrival and plaque', () => {
   });
 });
 
-test.describe('R2-6 desktop pause card', () => {
-  for (const language of ['en', 'nl']) {
-    test(`keycap rows fit the card (${language})`, async ({ page }, testInfo) => {
-      test.skip(testInfo.project.name !== 'desktop', 'desktop keycap rows');
-      test.setTimeout(180_000);
-      await setLanguage(page, language);
-      await serveOriginals(page);
-      await openRoute(page, { travelMode: 'car', viewMode: 'chase' });
-      await page.waitForFunction(() => typeof (window as any).canalRecallGame._raceKey === 'string', null, { timeout: 30_000 });
-      await page.evaluate(() => { (window as any).canalRecallGame._shareUrl = 'https://example.invalid/r'; });
-      await page.keyboard.press('KeyP');
-      await page.waitForTimeout(900);
-      const m = await page.evaluate(() => {
-        const g = (window as any).canalRecallGame;
-        const b = g._pauseButtonBounds as Array<{ id: string; x: number; y: number; w: number }>;
-        const left = Math.min(...b.map(x => x.x)), right = Math.max(...b.map(x => x.x + x.w));
-        // #319: the card hugs its content; its inner box is the layout's (the old fixed 400 px card before).
-        const L = g._pauseCardLayout;
-        const cardW = L ? L.card.w : Math.min(400, g.viewport.width - 24);
-        const cx = g.viewport.width / 2;
-        const cardLeft = L ? L.inner.left : cx - cardW / 2 + 28, cardRight = L ? L.inner.right : cx + cardW / 2 - 28;
-        return { state: g.state, buttons: b.map(x => ({ id: x.id, x: Math.round(x.x), y: Math.round(x.y), w: Math.round(x.w) })), rowLeft: left, rowRight: right, cardLeft, cardRight, cardW };
-      });
-      console.log('R2-6 pause', language, JSON.stringify(m));
-      if (SHOTS) await page.screenshot({ path: `${SHOTS}/r2-6-pause-${language}-${process.env.R2C_BEFORE ? 'before' : 'after'}.png` });
-      expect(m.buttons.length, 'the pause card drew its actions').toBe(3);
-      expect(m.rowRight, 'every keycap action ends inside the card padding').toBeLessThanOrEqual(m.cardRight + 0.5);
-      expect(m.rowLeft).toBeGreaterThanOrEqual(m.cardLeft - 0.5);
-    });
-  }
-});
-
 // R3-B (#308, R2-12): on a short phone the question card keeps the vehicle visible. Measured in CSS px
 // on the iphone project: card top >= vehicle y + 24 and every choice >= 44 px tall, landmark and street cards.
 for (const size of [{ width: 390, height: 664 }, { width: 390, height: 844 }, { width: 414, height: 896 }]) {

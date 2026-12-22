@@ -3,6 +3,23 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Cards and buttons that match",
+      "text": "The pause screen, help, settings, the arrival card and the cards about places you pass are now made from the same pieces: one style of card, one copper button for the next step, plain buttons for the rest, and a blue sign for every street or neighbourhood name. The pause screen has a proper Resume button, and the place cards have \"Read more\" instead of a row of labels.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-one-set-of-cards-before.jpg",
+          "alt": "Pause, help, a landmark card and the arrival card, each with its own buttons and labels in capitals",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-one-set-of-cards-after.jpg",
+          "alt": "The same four with matching cards, buttons and blue signs",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The oliebollen round is one ride now (?delivery=1)",
       "text": "The order form is gone. You start on the bike beside the oliebollen stall with four bags in the crate, and one small ticket says where the first one goes and how a local would send you: every turn, by street name. Read the corner signs to find them; the bike rides slower on a delivery so you can. Someone waves at the door, and the next bag starts from there. Stuck? Ask the way, then see roughly where it is on the map, then follow the needle. There is still no clock. Add ?delivery=1 to the ride's address to try it.",
       "images": [
