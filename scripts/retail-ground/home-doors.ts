@@ -30,7 +30,7 @@ const arg = (k: string) => process.argv.find(a => a.startsWith(`--${k}=`))?.slic
 /** [unit id, pand, use, street, number, lng, lat] */
 type Unit = [string, string, string, string, number, number, number];
 /** t: the door's centre as a share of the front from its left end seen from the street; none: the photo shows no door. */
-type Read = { doors?: Array<{ t: number; leaves?: 2; hex?: string; porch?: HomePorch }>; /** The shop's own door, as `t`. */ shop?: number; none?: true; /** The shop fills the whole street run. */ whole?: true; pano: string; note?: string };
+type Read = { doors?: Array<{ t: number; leaves?: 2; hex?: string; porch?: HomePorch }>; /** The shop's own door, as `t`. */ shop?: number; /** The wall in the photo, its left end then its right seen from the street; `t` runs along it (else along the front the game draws). */ run?: [[number, number], [number, number]]; none?: true; /** The shop fills the whole street run. */ whole?: true; pano: string; note?: string };
 type Line = { id: string; L: number; s0: number; s1: number; line: { x0: number; y0: number; ux: number; uy: number } };
 
 async function box(w: number, s: number, e: number, n: number): Promise<any[]> {
@@ -58,10 +58,18 @@ async function tileUnits(x: number, y: number, fetchOk: boolean): Promise<Unit[]
 const staged = JSON.parse(fs.readFileSync(STAGING, 'utf8')) as { buildings: Record<string, [number, number, number]>; spans?: Record<string, unknown>; homeDoors?: Record<string, unknown>; homeWhole?: string[]; homeShopDoor?: Record<string, [number, number]> };
 const reads = (fs.existsSync(READS) ? JSON.parse(fs.readFileSync(READS, 'utf8')).reads : {}) as Record<string, Read>;
 const only = arg('only')?.split(',').map(p => `NL.IMBAG.Pand.${p}`), inBays = fs.readFileSync(BAYS, 'utf8');
-const lines = new Map<string, Line>();
+const lines = new Map<string, Line>(), KX = mPerDegLng(ORIGIN.lat);
+/** How far the shop's own point stands from a front (m). */
+const offFront = (l: Line): number => {
+  const b = staged.buildings[l.id]; if (!b) return 0;
+  const { x0, y0, ux, uy } = l.line, px = (b[1] - ORIGIN.lng) * KX - x0, py = (b[2] - ORIGIN.lat) * M_PER_DEG_LAT - y0, a = Math.max(l.s0, Math.min(l.s1, px * ux + py * uy));
+  return Math.hypot(px - a * ux, py - a * uy);
+};
 for (const f of (arg('lines') ?? '').split(',').filter(Boolean)) for (const l of JSON.parse(fs.readFileSync(f, 'utf8')) as Line[]) {
-  // A pand's front on its own shop's wall: the longest, where it wraps a corner or holds several units.
-  const had = lines.get(l.id); if (!had || l.s1 - l.s0 > had.s1 - had.s0 + 0.01) lines.set(l.id, l);
+  // A pand's front on its own shop's wall: the one by the shop's own point where it turns a corner or holds several
+  // units (Kaldi, Van Woustraat 199: its front on the side street is the longer), then the longest.
+  const had = lines.get(l.id), d = had ? offFront(l) - offFront(had) : 0;
+  if (!had || d < -0.5 || d < 0.5 && l.s1 - l.s0 > had.s1 - had.s0 + 0.01) lines.set(l.id, l);
 }
 if (!lines.size) throw new Error('--lines: run scripts/retail-ground/home-door-census.ts first');
 
@@ -77,7 +85,7 @@ await Promise.all(Array.from({ length: 6 }, async () => {
   }
 }));
 
-const kx = mPerDegLng(ORIGIN.lat), out: Record<string, Array<[number, number, number?, (string | 0)?, string?]>> = {}, shopDoor: Record<string, [number, number]> = {}, n: Record<string, number> = {};
+const kx = KX, out: Record<string, Array<[number, number, number?, (string | 0)?, string?]>> = {}, shopDoor: Record<string, [number, number]> = {}, n: Record<string, number> = {};
 const count = (k: string) => { n[k] = (n[k] ?? 0) + 1; };
 for (const id of Object.keys(staged.buildings).sort()) {
   const units = [...(byPand.get(id)?.values() ?? [])], bare = id.split('.').pop()!, shops = units.filter(u => !/woonfunctie/.test(u[2]));
@@ -95,7 +103,7 @@ for (const id of Object.keys(staged.buildings).sort()) {
   if (!doors.length) { count('.. block with shared stairs, or front too short'); continue; }
   count(read ? '.. door read on a photo' : '.. door by rule'); n.doors = (n.doors ?? 0) + doors.length;
   if (only && !only.includes(id)) continue;
-  const point = (t: number): [number, number] => [+(ORIGIN.lng + (x0 + ux * t * l.L) / kx).toFixed(7), +(ORIGIN.lat + (y0 + uy * t * l.L) / M_PER_DEG_LAT).toFixed(7)];
+  const run = read?.run, point = (t: number): [number, number] => run ? [+(run[0][0] + (run[1][0] - run[0][0]) * t).toFixed(7), +(run[0][1] + (run[1][1] - run[0][1]) * t).toFixed(7)] : [+(ORIGIN.lng + (x0 + ux * t * l.L) / kx).toFixed(7), +(ORIGIN.lat + (y0 + uy * t * l.L) / M_PER_DEG_LAT).toFixed(7)];
   if (read?.shop !== undefined) shopDoor[id] = point(read.shop);
   out[id] = doors.map(d => {
     const p = point(d.t), { hex, porch } = d as { hex?: string; porch?: HomePorch };
