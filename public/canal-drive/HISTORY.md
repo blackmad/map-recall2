@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Five more real playgrounds, the best photographed ones (2026-12-22)
+
+David on which to build next: "The best photographed, any designer" (decision card). The playgrounds with clear street photos were ranked by how many ride routes pass them, and the top five built.
+
+- **Zeeburgerdijk** (climbing net and swing), **Vrolikstraat** (tower and slide), **Willem Augustinpark** (mesh houses hung on tall poles), **Timorplein** (spider frame with slide, basket swing, climbing boar, carved crocodile) and the **Spinozastraat** lawn (flower tower, turtle, numbered snake, blue ball court). One file each in `playPlaces/`, 4,000 to 28,000 triangles.
+- **Method:** 20 to 100 clicks on feet, joints and corners over four to twelve panoramas in one fit that also solves each camera's place, height and turn; mean error 0.07 to 0.4 degrees, 2 to 10 cm. The model's edges are then drawn over every photo and corrected. Street names come from the routing extract: the Timorplein was first named after the wrong one.
+- **Swapped:** the sunken basin on the Nieuwezijds Voorburgwal ranked higher, but the ground has no way to draw a pit. The Spinozastraat took its place.
+- **Sloping ground:** a place reads one ground height, so a wide flat surface needs its own slope. Willem Augustinpark has the real level terrace with walls; the Spinozastraat lawn follows a surface fitted to the game's ground.
+- **Doubled walls:** the city's map also has the Timorplein seat wall, and a round wall on the Spinozastraat that no photo shows. A place's `noWall` ring takes those stretches out of parks-v1 and ground-extras-v1 (`clearWalls`, run by `clear-play-places.ts` and by `build-ground-extras.ts`).
+
 ## Upstairs windows above shops are back (2026-12-22)
 
 "No half windows beside shopfronts" (this morning, `partyWallStoreys.ts` cutColumns) draws a house window plain where a shopfront ends in the middle of it.
