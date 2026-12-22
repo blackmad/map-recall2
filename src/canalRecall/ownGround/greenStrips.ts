@@ -74,16 +74,18 @@ export function splitGreenStrips(land: MeshArrays, size: number, tests: StripTes
  */
 function openParts(p: ArrayLike<number>, green: readonly number[], tests: StripTests): MeshArrays | null {
   const out = emptyMesh(), n = STRIP_SPLIT, at = new Map<string, number>();
-  /** The points of a triangle, `n` steps a side: 0 one is open, 1 all under one surface, 2 under more than one. */
+  /** The points of a triangle, `n` steps a side: 0 one is open (or may be), 1 all under one surface, 2 under several greens. */
   const under = (tri: readonly number[][], n: number): 0 | 1 | 2 => {
-    let one = -2, seam = false;
+    let one = -2, seam = false, green = false, other = false;
     for (let i = 0; i <= n; i++) for (let j = 0; j <= n - i; j++) {
       const u = i / n, v = j / n, k = tests.piece(tri[0][0] + (tri[1][0] - tri[0][0]) * u + (tri[2][0] - tri[0][0]) * v, tri[0][1] + (tri[1][1] - tri[0][1]) * u + (tri[2][1] - tri[0][1]) * v);
       if (k < 0) return 0;
       if (one !== -2 && k !== one) seam = true;
+      if (tests.green(tri[0][0] + (tri[1][0] - tri[0][0]) * u + (tri[2][0] - tri[0][0]) * v, tri[0][1] + (tri[1][1] - tri[0][1]) * u + (tri[2][1] - tri[0][1]) * v)) green = true; else other = true;
       one = k;
     }
-    return seam ? 2 : 1;
+    // Beside a road the open sliver is a hand wide and slips between any probes: such a piece always stays.
+    return seam ? (green && other ? 0 : 2) : 1;
   };
   for (let t = 0; t < green.length; t += 3) {
     const a = green[t] * 3, b = green[t + 1] * 3, c = green[t + 2] * 3;
