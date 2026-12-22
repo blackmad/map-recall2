@@ -103,4 +103,16 @@ export function plain(b: BuildingTools, h: Plain) {
   }
   return {G, L, F, back: B, left: W, right: E};
 }
-export {addPolys};
+
+type Uv = ReturnType<typeof frontFrame>['G'];
+/** A body with the same outline all along `u` or `v`: `outline` in (across, height), from `from` to `to`. */
+export function extrude(b: BuildingTools, G: Uv, outline: P2[], along: 'u' | 'v', from: number, to: number, c: Col) {
+  const ring = (s: number) => outline.map(([q, y]): [number, number, number] => { const p = along === 'u' ? G.A(s, q) : G.A(q, s); return [p[0], y, p[1]]; });
+  solid(b, ring(from), ring(to), c);
+}
+/** A flat painted shape on a wall. */
+export const paint = (b: BuildingTools, F: FR, pts: P2[], c: Col, out: number) => addPolys(b, F.f, [{pts: pts.map(([t, y]) => [t, y, out])}], c);
+export const disc = (t: number, y: number, r: number, n = 18, ry = r): P2[] => Array.from({length: n}, (_, i) => [t + r * Math.cos(i * 2 * Math.PI / n), y + ry * Math.sin(i * 2 * Math.PI / n)]);
+export const box = (t0: number, t1: number, y0: number, y1: number): P2[] => [[t0, y0], [t1, y0], [t1, y1], [t0, y1]];
+/** A window or door given by its left and right end. */
+export const span = (t0: number, t1: number, y: number, h: number, o: Partial<Light> = {}): Light => ({t: (t0 + t1) / 2, w: t1 - t0, y, h, ...o});

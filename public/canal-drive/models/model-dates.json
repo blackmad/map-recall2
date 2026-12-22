@@ -14271,6 +14271,16 @@
       "version": "864bf473f6430a7d",
       "dateSource": "asset-update"
     },
+    "zeeburgerpad-bedrijven": {
+      "updatedAt": "2026-12-22T18:26:02.233Z",
+      "version": "fd0456dc13900d39",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerpad-hallen": {
+      "updatedAt": "2026-12-22T18:25:53.129Z",
+      "version": "764e12a134ce8980",
+      "dateSource": "asset-update"
+    },
     "zeeburgerpad-midden": {
       "updatedAt": "2026-12-22T18:17:03.101Z",
       "version": "8617c2946dfa84b4",
@@ -14279,6 +14289,16 @@
     "zeeburgerpad-oost": {
       "updatedAt": "2026-12-22T18:17:11.641Z",
       "version": "a9be67ef4b3591d3",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerpad-rij": {
+      "updatedAt": "2026-12-22T18:27:18.885Z",
+      "version": "85d99b18b859f38d",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerpad-studios": {
+      "updatedAt": "2026-12-22T18:26:46.409Z",
+      "version": "686fc070aaaae8f0",
       "dateSource": "asset-update"
     },
     "zeeburgerpad-west": {

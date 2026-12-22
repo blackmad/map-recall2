@@ -12383,5 +12383,94 @@
    "bytes": 9612,
    "triangles": 301
   }
+ },
+ "zeeburgerpad-west": {
+  "sourceHash": "834c8c1be610e862",
+  "buildVersion": 2,
+  "bytes": 41408,
+  "triangles": 1835,
+  "lod2": {
+   "sourceHash": "834c8c1be610e862",
+   "buildVersion": 6,
+   "bytes": 20732,
+   "triangles": 973
+  }
+ },
+ "zeeburgerpad-midden": {
+  "sourceHash": "8617c2946dfa84b4",
+  "buildVersion": 2,
+  "bytes": 40060,
+  "triangles": 1854,
+  "lod2": {
+   "sourceHash": "8617c2946dfa84b4",
+   "buildVersion": 6,
+   "bytes": 19948,
+   "triangles": 888
+  }
+ },
+ "zeeburgerpad-oost": {
+  "sourceHash": "a9be67ef4b3591d3",
+  "buildVersion": 2,
+  "bytes": 46088,
+  "triangles": 2191,
+  "lod2": {
+   "sourceHash": "a9be67ef4b3591d3",
+   "buildVersion": 6,
+   "bytes": 16532,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "zeeburgerpad-rij": {
+  "sourceHash": "85d99b18b859f38d",
+  "buildVersion": 2,
+  "bytes": 38320,
+  "triangles": 1792,
+  "lod2": {
+   "sourceHash": "85d99b18b859f38d",
+   "buildVersion": 6,
+   "bytes": 15672,
+   "triangles": 599,
+   "cap": 600
+  }
+ },
+ "zeeburgerpad-hallen": {
+  "sourceHash": "764e12a134ce8980",
+  "buildVersion": 2,
+  "bytes": 27824,
+  "triangles": 1221,
+  "lod2": {
+   "sourceHash": "764e12a134ce8980",
+   "buildVersion": 6,
+   "bytes": 14116,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "zeeburgerpad-bedrijven": {
+  "sourceHash": "fd0456dc13900d39",
+  "buildVersion": 2,
+  "bytes": 37728,
+  "triangles": 1962,
+  "lod2": {
+   "sourceHash": "fd0456dc13900d39",
+   "buildVersion": 6,
+   "bytes": 13656,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "zeeburgerpad-studios": {
+  "sourceHash": "686fc070aaaae8f0",
+  "buildVersion": 2,
+  "bytes": 47432,
+  "triangles": 2539,
+  "lod2": {
+   "sourceHash": "686fc070aaaae8f0",
+   "buildVersion": 6,
+   "bytes": 15524,
+   "triangles": 599,
+   "cap": 600
+  }
  }
 }

@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## Zeeburgerpad: the whole path, 41 buildings from their street photos (2026-12-22)
+
+A kilometre of workshops, studios and offices on the north side of the Zeeburgerpad, 1.5 % of all ride view, was kit houses. Every building still standing is now
+drawn from its own photo: the two red office towers with their fins, the tyre workshop, the hall under graffiti murals, the timber yard, the arched hall, number 54
+and the hundred-metre dark wall at the east end. Count 18,694 → 18,735.
+
+- **Models (7):** `zeeburgerpad-west`, `-midden`, `-oost` (`zeeburgerpad-builder.ts`), `-rij`, `-studios`, `-hallen`, `-bedrijven` (`zeeburgerpad-rijen-builder.ts`).
+- **Kit:** `plain-front-kit.ts` gained `skew` (back corners outside the front's), a coloured foot that doors and gates run through, `extrude` for any profile along or
+  across a front (arches, awnings, eaves), and the small helpers `span`, `paint`, `disc`. Fronts can be typed in RD, so a table checks against the BAG outline.
+- **Demolished:** panden 0363100012 153044, 090617, 079210, 102563 and 079555 are gone from the BAG; new buildings are going up there. The city extract still draws them.
+  They are not modelled. A photo of 2018 to 2021 shows them standing, so check the BAG status before building from an old photo.
+- **Signs:** names from photos older than 2020 are left off.
+
 ## Zeeburgerdijk: 22 buildings from their street photos (2026-12-22)
 
 The most-seen uncovered street of the coverage list (`npm run check:building-coverage -- --rides`): 22 buildings, 1.7 % of all ride view, were kit houses with a

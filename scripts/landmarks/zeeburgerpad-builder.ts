@@ -13,23 +13,12 @@
  */
 import type {BuildingTools} from './cultural-builders';
 import {wallLetters} from './houthavens-shell';
-import {addPolys, slab, type Col, type FR, type P2} from './modern-front-kit';
+import {slab, type Col, type P2} from './modern-front-kit';
 import {solid} from './timber-front-kit';
-import {each, frontFrame, plain, row, sunk, type Light} from './plain-front-kit';
+import {box, disc, each, extrude, frontFrame, paint, plain, row, span, sunk, type Light} from './plain-front-kit';
 
 const at = (dx: number, dz: number) => ([x, z]: P2): P2 => [x + dx, z + dz];
 type Size = Omit<Light, 't' | 'y'>;
-type Uv = ReturnType<typeof frontFrame>['G'];
-/** A body with the same outline all along `u` or `v`: `outline` in (across, height), from `from` to `to`. */
-function extrude(b: BuildingTools, G: Uv, outline: P2[], along: 'u' | 'v', from: number, to: number, c: Col) {
-  const ring = (s: number) => outline.map(([q, y]): [number, number, number] => { const p = along === 'u' ? G.A(s, q) : G.A(q, s); return [p[0], y, p[1]]; });
-  solid(b, ring(from), ring(to), c);
-}
-/** A flat painted shape on a wall. */
-const paint = (b: BuildingTools, F: FR, pts: P2[], c: Col, out: number) => addPolys(b, F.f, [{pts: pts.map(([t, y]) => [t, y, out])}], c);
-const disc = (t: number, y: number, r: number, n = 18, ry = r): P2[] => Array.from({length: n}, (_, i) => [t + r * Math.cos(i * 2 * Math.PI / n), y + ry * Math.sin(i * 2 * Math.PI / n)]);
-const box = (t0: number, t1: number, y0: number, y1: number): P2[] => [[t0, y0], [t1, y0], [t1, y1], [t0, y1]];
-const span = (t0: number, t1: number, y: number, h: number, o: Partial<Light> = {}): Light => ({t: (t0 + t1) / 2, w: t1 - t0, y, h, ...o});
 
 function kwikFit(tools: BuildingTools) {
   const b = sunk(tools, 0.7), xs = Array.from({length: 12}, (_, i) => 3.9 + i * 3.72), posts = Array.from({length: 10}, (_, i) => 2.3 + i * 3.7), two: Size = {w: 2.75, h: 1.45, at: [1.38], edge: 0.1};
