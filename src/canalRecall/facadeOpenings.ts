@@ -9,7 +9,7 @@
 // floor) for sills and heads, measured from the bottom.
 
 import { bayLookFor, bayPreset, bayStyleForRecipe } from './bayLook.js';
-import { bayDoorGeometry, bayDoorWindowGeometry, bayWindowGeometry, canalGroundGeometry, groundWideOf, pairLayout, type BayVariant, type Look } from './bayTextures.js';
+import { bayDoorGeometry, bayDoorWindowGeometry, bayWindowGeometry, canalGroundGeometry, groundWideOf, pairLayout, RIBBON_GROUND, type BayVariant, type Look } from './bayTextures.js';
 import type { ArchitecturalRecipe } from './streetAppearance.js';
 import type { FacadeStyle } from './genericFacades.js';
 
@@ -38,16 +38,14 @@ const BAY_W = 520, STOREY_H = 310, GROUND_H = 340;
 const rowPx = (n: number, y: number, h: number, H: number, widthPx: number): OpeningRow => ({
   axes: Array.from({ length: n }, (_, i) => (i + 0.5) / n), width: widthPx / BAY_W, sill: (H - y - h) / H, head: (H - y) / H,
 });
-/** `doorAt`: 118 px wide from 0.14 of the bay, 226 px tall standing 24 px above the foot. */
-const BAY_DOOR: DoorOpening = { axis: (0.14 * BAY_W + 59) / BAY_W, width: 118 / BAY_W, bottom: 24 / GROUND_H, top: (24 + 226) / GROUND_H, fanlight: true };
 
 /** Opening placement comes from the same bounded variant used to paint the cell. */
 export function bayVariantOpenings(v: BayVariant, look: Look = 'photo'): Openings {
   if (v.family === 'ribbon' || v.family === 'curtain') {
-    const curtain = v.family === 'curtain';
+    const curtain = v.family === 'curtain', band = RIBBON_GROUND[curtain ? 'curtain' : 'ribbon'], d = RIBBON_GROUND.door;
     return { upper: { axes: [0.5], width: 0.9, sill: curtain ? 16 / STOREY_H : 100 / STOREY_H, head: curtain ? 302 / STOREY_H : 240 / STOREY_H },
-      ground: rowPx(1, 80, 140, GROUND_H, 140), doorWindow: null,
-      door: { ...BAY_DOOR, axis: (0.62 * BAY_W + 59) / BAY_W }, ribbon: true };
+      ground: { axes: [0.5], width: 0.9, sill: (GROUND_H - band.y - band.height) / GROUND_H, head: (GROUND_H - band.y) / GROUND_H }, doorWindow: null,
+      door: { axis: (d.x + d.width / 2) / BAY_W, width: d.width / BAY_W, bottom: d.bottom / GROUND_H, top: (d.bottom + d.height) / GROUND_H, fanlight: d.fanlight }, ribbon: true };
   }
   const row = (n: 1 | 2 | 3, y: number, h: number, H: number, ground = false) => {
     const g = bayWindowGeometry({ ...v, windows: n }, y, h, look), base = { ...rowPx(n, g.y, g.height, H, g.width), arch: v.shape === 'arch' };
