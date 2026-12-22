@@ -4,6 +4,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import { lngLatToRd, rdToLngLat } from '../../src/canalRecall/facade/rdNew.ts';
+import { archivedImage } from '../panoramas/archive/store.ts';
 
 export type Rd = { x: number; y: number };
 /** Panorama/API cache; `PAND_REFERENCE_CACHE` points every worktree at one shared cache (the main checkout's is ~4 GB). */
@@ -67,14 +68,25 @@ export async function purgeFiles(files: Iterable<string>): Promise<{ files: numb
   for (const f of files) { try { bytes += (await fs.stat(f)).size; await fs.rm(f); n++; } catch { /* already gone */ } }
   return { files: n, bytes };
 }
+let cacheWarned = false;
+/** The panorama archive on the external drive first (images only, docs/panorama-archive.md), then the disk cache, then the web. */
 export async function cachedBytes(url: string, ext: string): Promise<Buffer> {
+  const archived = ext === '.jpg' ? archivedImage(url) : null;
+  if (archived) return archived;
   const file = cachePath(url, ext);
   if (ext === '.jpg') panoTracker.touched?.add(file);
   try { return await fs.readFile(file); } catch { /* miss */ }
   if (ext === '.jpg' && http.offlineImages) throw new Error(`offline images: panorama cache miss ${url}`);
   const bytes = await get(url);
-  await fs.mkdir(CACHE_DIR, { recursive: true });
-  await fs.writeFile(file, bytes);
+  try {
+    await fs.mkdir(CACHE_DIR, { recursive: true });
+    await fs.writeFile(file, bytes);
+  } catch (e) {
+    // `.cache/pand-reference` links to the external drive: with the drive away the fetched bytes are still good.
+    if (await fs.stat(CACHE_DIR).catch(() => null)) throw e;
+    if (!cacheWarned) console.warn(`panorama cache ${CACHE_DIR} is not there (drive not connected?): fetching without keeping`);
+    cacheWarned = true;
+  }
   return bytes;
 }
 export async function cachedJson<T = any>(url: string): Promise<T> { return JSON.parse((await cachedBytes(url, '.json')).toString('utf8')); }

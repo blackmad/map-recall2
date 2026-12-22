@@ -69,7 +69,7 @@ export const REACH_BANDS: readonly { fromM: number; keep: number }[] = [{ fromM:
  * shows covers about the same sky: the first cut (count only) read as gaps along the horizon tree line.
  */
 export const crownWiden = (keep: number): number => (keep < 1 ? 1 / Math.sqrt(keep) : 1);
-const isCrown = (key: string): boolean => key !== 'wood' && !key.startsWith('rose-');
+const isCrown = (key: string): boolean => !key.startsWith('wood') && !key.startsWith('rose-');
 export const REACH_EYE_REF_M = 30;
 /** A placed cell changes band only once it is this far past the band edge (no flicker on the edge). */
 export const REACH_HYST_M = 40;
@@ -550,7 +550,13 @@ export class BatchCull {
    * is the per-instance test's, exactly: a segment's sphere holds each of its instance spheres.
    */
   bySegment = true;
-  constructor(private readonly THREE: any, readonly batch: GroupBatch, private readonly make: (cap: number, fades: Float32Array | null) => any, private readonly castShadow: boolean, private shadowGeometry: any) {
+  /**
+   * Two meshes for one batch (trees/treeModels.ts): placements farther than `lodM` from the eye go to `far`, a child of
+   * `mesh` (added, removed and disposed with it). The whole segment (a cell) switches, LOD_HYST_M past the line.
+   */
+  far: any = null;
+  private segFar = new Map<number, boolean>();
+  constructor(private readonly THREE: any, readonly batch: GroupBatch, private readonly make: (cap: number, fades: Float32Array | null) => any, private readonly castShadow: boolean, private shadowGeometry: any, private readonly lod: { makeFar: (cap: number, fades: Float32Array | null) => any; lodM: number; releaseFar?: (mesh: any) => void; /** The shadow twin's material, where it is not the mesh's. */ shadowMaterial?: any } | null = null) {
     this.mesh = null;
     this.rebuildMeshes();
   }
@@ -564,9 +570,17 @@ export class BatchCull {
     this.mesh.instanceColor.setUsage?.(T.DynamicDrawUsage);
     this.mesh.geometry.attributes.treeFade?.setUsage?.(T.DynamicDrawUsage);
     this.mesh.frustumCulled = false; this.mesh.userData.groupKey = b.key; this.mesh.userData.treeCells = true;
+    this.far = null;
+    if (this.lod) {
+      const far = this.far = this.lod.makeFar(b.cap, b.fades ? new Float32Array(b.cap) : null), release = this.lod.releaseFar;
+      far.count = 0; far.instanceMatrix.setUsage?.(T.DynamicDrawUsage); far.instanceColor.setUsage?.(T.DynamicDrawUsage); far.geometry.attributes.treeFade?.setUsage?.(T.DynamicDrawUsage);
+      far.frustumCulled = false; far.castShadow = false; far.userData.groupKey = b.key; far.userData.treeCells = true; far.userData.treeFar = true;
+      this.mesh.add(far);
+      this.mesh.addEventListener('dispose', () => { far.dispose(); release?.(far); });
+    }
     this.shadow = null;
     if (this.castShadow) {
-      const twin = new T.InstancedMesh(this.shadowGeometry, this.mesh.material, b.cap);
+      const twin = new T.InstancedMesh(this.shadowGeometry, this.lod?.shadowMaterial ?? this.mesh.material, b.cap);
       twin.instanceMatrix = new T.InstancedBufferAttribute(b.matrices, 16);
       twin.instanceMatrix.setUsage?.(T.DynamicDrawUsage);
       twin.count = b.n;
@@ -598,7 +612,7 @@ export class BatchCull {
     const old = this.rebuildMeshes();
     return { old, now: [this.mesh, this.shadow].filter(Boolean) };
   }
-  update(clipFromLocal: any, frustum = new this.THREE.Frustum(), now = performance.now()): boolean {
+  update(clipFromLocal: any, frustum = new this.THREE.Frustum(), now = performance.now(), eye: { x: number; y: number; z: number } | null = null): boolean {
     const b = this.batch, n = b.n, s = b.spheres;
     this.stats.instances = n;
     const changed = b.version !== this.seenVersion;
@@ -611,8 +625,18 @@ export class BatchCull {
       if (n > from) a.needsUpdate = true;
     } else if (changed) b.takeDirty();
     frustum.setFromProjectionMatrix(clipFromLocal);
-    const planes = frustum.planes, segs = this.bySegment ? b.segs : null, flags = this.keptFlags;
+    const planes = frustum.planes, far = eye ? this.far : null, segs = this.bySegment || far ? b.segs : null, flags = this.keptFlags;
     let needed = 0, missing = false;
+    if (far) {
+      const was = this.segFar, is = new Map<number, boolean>();
+      for (const sg of b.segs) {
+        const had = was.get(sg.owner), d = sg.r < 0 ? 0 : Math.hypot(sg.cx - eye!.x, sg.cy - eye!.y, sg.cz - eye!.z) - sg.r;
+        const f = d > this.lod!.lodM + (had === true ? -LOD_HYST_M : had === false ? LOD_HYST_M : 0);
+        is.set(sg.owner, f);
+        if (had !== undefined && had !== f) missing = true;
+      }
+      this.segFar = is;
+    }
     if (segs) {
       let at = 0;
       for (const sg of segs) {
@@ -637,6 +661,7 @@ export class BatchCull {
     this.shrinkAt = now;
     const m = this.mesh.instanceMatrix.array as Float32Array, c = this.mesh.instanceColor.array as Float32Array;
     const fa = this.mesh.geometry.attributes.treeFade as any, f = fa ? (fa.array as Float32Array) : null;
+    if (far) { this.fill(planes, far, m, c, f); return true; }
     let k = 0;
     const one = (i: number) => {
       const keep = meets(planes, s[4 * i], s[4 * i + 1], s[4 * i + 2], s[4 * i + 3] + CULL_MARGIN);
@@ -668,7 +693,34 @@ export class BatchCull {
     if (fa) upload(fa, k);
     return true;
   }
+  /** The kept instances shared out between the near and the far mesh, each placement's run whole. */
+  private fill(planes: any[], far: any, m: Float32Array, c: Float32Array, f: Float32Array | null): void {
+    const b = this.batch, s = b.spheres, flags = this.keptFlags, fa = far.geometry.attributes.treeFade;
+    const to = [{ m, c, f, k: 0 }, { m: far.instanceMatrix.array as Float32Array, c: far.instanceColor.array as Float32Array, f: fa ? (fa.array as Float32Array) : null, k: 0 }];
+    let at = 0;
+    for (const sg of b.segs) {
+      const end = at + sg.count, side = segSide(planes, sg, CULL_MARGIN), o = to[this.segFar.get(sg.owner) ? 1 : 0];
+      for (let i = at; i < end; i++) {
+        const keep = side > 0 || (side === 0 && meets(planes, s[4 * i], s[4 * i + 1], s[4 * i + 2], s[4 * i + 3] + CULL_MARGIN));
+        flags[i] = keep ? 1 : 0;
+        if (!keep) continue;
+        for (let q = 0; q < 16; q++) o.m[16 * o.k + q] = b.matrices[16 * i + q];
+        for (let q = 0; q < 3; q++) o.c[3 * o.k + q] = b.colours[3 * i + q];
+        if (o.f && b.fades) o.f[o.k] = b.fades[i];
+        o.k++;
+      }
+      at = end;
+    }
+    this.mesh.count = to[0].k; far.count = to[1].k;
+    this.keptCount = this.stats.kept = to[0].k + to[1].k; this.stats.uploads++;
+    for (const [mesh, k] of [[this.mesh, to[0].k], [far, to[1].k]] as const) {
+      upload(mesh.instanceMatrix, k * 16); upload(mesh.instanceColor, k * 3);
+      if (mesh.geometry.attributes.treeFade) upload(mesh.geometry.attributes.treeFade, k);
+    }
+  }
 }
+/** A cell changes between the near and far tree meshes only this far past the line, metres. */
+export const LOD_HYST_M = 6;
 
 /**
  * Where segment `sg`'s sphere lies against the view grown by `margin`: -1 wholly outside (no instance sphere meets it),

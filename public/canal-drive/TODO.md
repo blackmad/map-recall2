@@ -314,24 +314,33 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
   void with lined sides, so one store still shows walls between bays. Decide whether those piers are real architecture;
   where they are only pane divisions, cut one void per business.
 - **Generic family fronts still left (2026-12-21)**: after the name routing (HISTORY "Casino fronts and generic shops routed by name") famServices 108, famHealth 11, famHoreca 120 (118 unnamed) and famFood 16 rows keep a family front; the unnamed horeca need a source (FSQ/Gemeenteblad) before a trade.
-- **Two models on one corner pand (2026-12-21)**: Kinkerstraat 49 (Mensink, 133467: kinkerstraat-49-63 + chunk-face-bilder-133467-159649) and 233580 (kinkerstraat-86-110 + chunk-face-bilder-233580-162444) are drawn by both models. The bays now show a pane instead of the brick (`clearM`), but the real fix is a model one: drop the corner pand's Kinkerstraat side from the face model (or the pand from the hand-built one) so the 3D room fits.
+- **Walls inside one business, citywide count** (2026-12-22): businessRooms.ts removed them per wall and round corners
+  (Kruidvat corner pinned in businessRooms.test.ts). Left: a citywide count in CI that may only fall (businessRoomProbe
+  over every shop building's walls chunk; the world compile does not mesh rooms, so it needs its own pass), and the
+  stock without shelving the coordinator saw in the Kruidvat "after" picture (props placed per pane, not per room).
+- **Two models on one corner pand (2026-12-21)**: Kinkerstraat 49 (Mensink, 133467: kinkerstraat-49-63 + chunk-face-bilder-133467-159649) and 233580 (kinkerstraat-86-110 + chunk-face-bilder-233580-162444) are drawn by both models. The bays now show a pane instead of the brick (`clearM`), but the real fix is a model one: drop the corner pand's Kinkerstraat side from the face model (or the pand from the hand-built one) so the 3D room fits. Mensink's pui is now dark as in the June 2025 photos (2026-12-22, HISTORY); still missing there: the black awnings and the "BAKERY CAFE MENSINK" fascia over both streets (a sign bay, `signs` on the bay, sign-bays lane), and the model cut (it breaks the pinned returnGrid.test.ts pilot, eb79eb08).
 - **Vacant bays left by the tenant split (2026-12-21)**: 43 bays on 36 pands had no unit; most were slivers that now join their shop. Kinkerstraat 227 (to let) and the two 1.3 m bays at the Nicolaas Beetsstraat end of 227-263 are vacant. A new tenant source (Gemeenteblad, BAG unit addresses) can fill them.
 - **Kinkerstraat 392** has a live shop and no bay.
 - Models with a baked sign label lose their lod2 on rebuild (galerij, NZV 159-177 and 20 others).
 - **Wall exposure**: the pilot faces' and the migrated faces' chunkWallExposureData entries need the strip archive to regenerate.
-## Sign bays and overhangs: what is left (P1, 2026-12-22) — HISTORY "Sign bays, rigid canopies, and the Kinkerstraat arcades"
+## Sign bays and overhangs: what is left (P2, 2026-12-22) — HISTORY "One row, one level"
 
-- **Jan Evertsenstraat 52-56, low end**: its upper storeys stand about 3 m back behind the canopy in the photo; the model has them on
-  the front line. 66: the box window at the left of the third storey is not drawn.
-- **Faces that gain their declared canopy at their next recompile**: kinker-142-178, kinker-206-242, kinker-244-332, schuyt-18-34.
-  Check each against its photo then.
-- Neighbouring canopies can meet in a step of a few centimetres where two pands' storey lines differ.
+- **Cornelis Schuytstraat 8-10**: the brasserie's one red awning is drawn 0.25 m lower on no. 8 than on no. 10 (`npm run check:row-steps -- --list`, the one step left; lower `scripts/row-levels/steps.json` when it is fixed).
+- **Jan Evertsenstraat 52-56**: the stair window on the row's end wall and the french windows on the quay side are not drawn.
+- House doors baked into a row model keep the row's level, so on the high side (Jan Evertsenstraat 33, 41, 43-45) their foot is up to 0.4 m under the pavement.
+
+## Leafy trees: what is left (P2, 2026-12-22) — HISTORY "Leafy trees, one model per kind"
+
+- No real phone has been timed in a park (52.35437, 4.8990 facing west). With phone settings on an M4 Pro the trees take about 0.7 ms there. The
+  near distance on phones is already 12 m; if one is slow, the pixels the leaves fill are what costs, so try a cheaper leaf material next.
+- Fan palms, trained-flat (espalier) rows and allotment trees still have the old faceted crowns.
 
 ## Random rides: what is left (P2, 2026-12-22) — HISTORY "Offices, schools and halls stop looking like houses"
 
 - One-storey schools, clubs and site offices now have a glazed front, but no blank walls: the Westpoort yard cabin (52.38, 4.85, pand 0363100012252846) is mostly closed panels in the photo.
 - Offices repeat one entrance per wall run; the photos show one main entrance per building.
 - Sheds get no doors or office front from the register unless they are `works`.
+- Offices get house doors (David Ricardostraat).
 - Units with un-hipped ends in a hipped row (`hipFreeEnds`) have the gable-foot fix in the generator only; their published GLBs are not patched.
 
 ## Low-poly landmark upgrade: what is left (2026-12-17, updated 2026-12-20)

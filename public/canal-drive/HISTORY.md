@@ -1,5 +1,88 @@
 # Canal Recall — what is built
 
+## De Clercqstraat 24-40: today's tenants (2026-12-22)
+
+David, on the new De Clercqstraat block: "a bunch of those businesses are gone". Read from the 2025-07-03 panoramas, David's
+December 2026 photo and his own list, as note fixes (`clercq-24-40` in `src/canalRecall/shopNoteFixes.ts`): 36-38 vacant (the
+Keukenstudio just moved out), 30 Coffeeshop Cheech & Chong's (IJscuypje moved to the Da Costakade corner), 28 A & Meer,
+26 Sunny Bites (new row), 24 Stacks Deli. 40 stays FRODA S: Froda's focaccia, FSQ 2026-11-13, is newer than the panorama's
+Pasta Bros, the case that taught the date check in the staleness write-back. A note fix now also drops any staleness
+successor on its pand (`shopNoteFixesApply.ts`), so a tenant read at the door can't be swapped back by an older listing.
+
+## Leafy trees, one model per kind (2026-12-22)
+
+David picked "Leafy" from three elm styles shown on Geldersekade; his look rule that day: near Bike NYC's richness, slightly simpler, brighter, more
+playful. The crowns were three faceted balls on a pole.
+
+- `src/canalRecall/trees/treeModels.ts` builds 14 kinds in code (elm, plane, round, dome, airy, spread, cone, column, upright, birch, weeping, fir,
+  pruned, globe): leaf clumps with gaps, on limbs, with light and shade in the vertex colours. `modelOf` picks one from species and archetype. Leaf
+  sprays come from a 256 px atlas drawn in code (`leafAtlas.ts`), nothing is downloaded. Height stays the municipal class, width the measured ratio.
+- Fan palms, trained-flat rows and allotment trees keep the old drawing. The darkest greens are lifted part way (`freshGreen`), purple leaves are not.
+- **Cost.** One mesh per kind, trunk included (`bark` attribute), near mesh within 60 m of the eye (at most 7,500 triangles), far mesh beyond (at most
+  900), closed clumps for the shadows. Tree layer, view triangles / draws, before → after: Geldersekade 25k / 4 → 129k / 8, Weteringschans 43k / 7 →
+  146k / 25, Valkenburgerstraat 84k / 4 → 286k / 15, Vondelpark 51k / 4 → 442k / 32, Sarphatipark 104k / 7 → 597k / 28. Shadow triangles
+  +13 to 39 %, shadow draws 4-7 → 5-20.
+  Graphics-chip time on an M4 Pro, trees shown minus hidden: Geldersekade about 0.3 ms against 0.1 (elms only, whole frame); Sarphatipark, all
+  kinds, about 1.3 ms (2048 x 1536), old crowns 0.1 to 0.2 (noisy). With phone settings (375 x 812, touch) about 0.7 ms. No real phone was timed.
+- **Phones** (`pointer: coarse`) take the near mesh within 12 m of a cell, not 60 (`treeNearM`, `?treeNear=`): Sarphatipark 546k → 360k tree
+  triangles at phone settings. The Mac's time hardly moves with the distance; most of the cost is the pixels the leaves fill, `clean` costs as much.
+- `?treeStyle=0` gives the old crowns, `clean` and `leafy` the two styles not picked.
+
+## The Gideon corner, and sign letters drawn as blocks (2026-12-22)
+
+David on the round-corner picture: "gideon is cutting into the building and not getting the vibe".
+
+- **Wrong pand:** Gideon was pinned to the corner pand (0363100012141954). The city panoramas (2025-09-26) show Gideon in the round tower beside it
+  (0363100012070659), a garage under a red board; the corner is Kapsalon Intermode. `shopNoteFixes.ts` now says so for both.
+- **Model:** the two and the low Domino's front with the round end are one Amsterdam School composition that a generic row cannot say: a drum whose
+  windows follow the curve, white window boxes wrapped round a corner, a one-storey shop with the flats set back. Hence one hand-built model,
+  `scripts/landmarks/jan-van-galenstraat-168-builder.ts`, `curvedWindow` being the new piece (one window over several facets, no jambs between them).
+- **Live rooms** in all three, approved by David from the frames. The safeguard read "Amsterdam School" in the model's name as a school; David cleared
+  this one building, recorded as `nameCleared` on its `allow.json` row, and every other protected name is still refused. The hairdresser's room opens
+  to the street side only: two rooms behind one corner cut through each other.
+- **Sign letters as solid blocks:** letters of `sign()` are cut from a font texture. Where a sign's colour also carried a look slot, the city look
+  replaced the material and dropped the texture, so every word was a plain bar. 28 other landmarks had it (Melkweg, Theater Bellevue, Escape, the Old
+  Bell, Van Gogh Museum). `slotForMaterial` now leaves `signLabel` materials alone; no model had to be exported again.
+
+## Bakery Cafe Mensink's front is dark again (2026-12-22)
+
+- Kinkerstraat 63 / Bilderdijkstraat 169 (pand 133467, kinkerstraat-49-63 builder): the hand-built model gave the corner
+  a dusty-rose pui on both streets; the panoramas of 2025-06-30 show a black front with wooden windows, black awnings
+  and a BAKERY CAFE MENSINK fascia wrapping the corner. The pui bands are now a new kit colour `paintBlack` #232527
+  (the builder's `dark` counts as glazing in the openings gate, and slate read blue-grey), the GLB rebuilt and the three
+  bays repainted in retail-bays.json; world-v1 recompiled. The awnings, the fascia and the two-model overlap stay in TODO.
+## One row, one level: canopies stop stepping with the pavement (2026-12-22)
+
+David on the What's New pictures of Jan Evertsenstraat 7-41 and 43-57: "why aren't these awnings continuous/level".
+
+- **Cause:** each house takes its base from its own ground. The pavement there climbs 1.3 m to the bridge, and that is right: the relief follows AHN's ground model at every house front. AHN's surface model has the canopy tops level to about 3 cm over it. In the street the shops get lower towards the bridge; in the game every canopy, glass-block band and window row rose house by house.
+- **One level per row (`ownGround/rowLevels.ts`, table from `scripts/row-levels/build.ts --write`):** houses joined by `continuity.canopy`, `continuity.level` (new, with its evidence) or `corniceGroups` (while their bases lie within 0.35 m) take the base of the row's middle house. This replaces the hand list with one entry. Walls drape down to a lower pavement as before. A live shop on the high side starts at its own pavement (`RetailBay.floorM`), so its door keeps its height. Most rows elsewhere move 1-5 cm.
+- **A measured check (`npm run check:row-steps`, `ownGround/rowSteps.ts`):** a picture reviewer had seen the steps and let them pass. This reads the canopy edge off the triangles of every installed row, and the sign bands off the live shops' places, at the base the game gives them. Of 175 meeting pairs 61 stepped more than 5 cm before (`--own-bases`), 1 does now. `steps.json` holds the number, which may only fall, and the steps that are real (`real`, with evidence). Generated houses' own fabric awnings are not measured. On its first run it found no. 121-125 left out of its row: the lookup gave up on outlines longer than 60 m.
+- **Names once:** the small sign under a canopy repeated the board above it on every shop. The September 2025 panoramas show one at Clear (71) only, so it is now stated per shop (`awning.luifel.under: true`).
+
+## Kinkerstraat 168-184: the long glass-block canopy, round the corner (2026-12-22)
+
+- `kinkerstraat-canopy-kit.ts` draws one canopy and its glass-block band over both hand-built models, 168-178 and 180-184, turning into the Ten Katestraat over a round column. The shops stand back under it, their names on the band's own beam. No. 180 (0363100012233545) had no model.
+- schuyt-18-34 no. 20 lost a rigid canopy its photo does not show; Kinkerstraat 230-232 and 244-248 have none either.
+
+## One business, one room (2026-12-22)
+
+- David on the Kruidvat / Unlimited corner (Jan van Galenstraat, pand 0363100012236159): "why are we still getting these
+  internal walls in multi-bay business?". Cause: shop-window rooms were joined only across piers inside one ground quad
+  (roomShell, ROOM_JOIN_PIER_M 1.6 m), so a house door cell or the template front's own bay between two quads ended each
+  quad's room in a side wall, and the front's room closed both its ends too. businessRooms.ts takes the rooms of one wall
+  together (cell panes and the front's own rooms): neighbours of the same business within BUSINESS_JOIN_M 5 m meet with no
+  wall, a room reaching a corner opens onto the same business round it, and walls stay between different businesses
+  (`?businessRooms=0`). Measured on the built walls chunk (businessRoomProbe): 17 internal walls on 7 pands in the
+  Jan van Galenstraat chunk, 8 of them at the Kruidvat, now 0; pinned in businessRooms.test.ts with the captured job.
+  Not yet a citywide count: the world compile does not mesh rooms, so a CI ratchet needs its own pass.
+## The Wilhelmina statue: whole letters, the real pedestal, the real size (2026-12-22)
+
+- **Fault (David, Rokin 52.36917, 4.89229):** the tops of WILHELMINA were missing (the last A read as H) and the W stuck out past the pedestal. Every pixel row was placed at the depth of the baseline while the face leans 11 degrees outward, so the upper rows sank in; the word was 2.71 m on a face 2.65 m wide.
+- **Photos showed more:** the pedestal is bronze down to the pavement, a flared head over a tapering shaft, not a funnel on a stone block; the years stand on two lines; nothing is gilded. Bearings from four panoramas meet within 0.1 m and give 2.4 m for the pedestal and 5.3 m to the hat, where the model was 7.9 m. The figure is now drawn at 0.664 (`scale` in `scripts/sculptures/installed/`), and the statue moved 1.2 m to the measured spot.
+- **Lettering:** each line is laid out flat and tilted as one piece (`letterBoxes`). `wilhelmina-lettering.test.ts` checks that every corner is in front of the face and inside its outline. The two other users of `pixel-font.ts` (Thorbecke, Sarphati) sit on upright faces and are whole.
+- **Too deep:** a model stands on the lowest relief within 3 m, here the steps to the water, so 0.6 m of it was in the pavement. `stage-model-bases.ts` skipped every model without a building outline; it now measures small monuments under their own foot (17 in the ring, only this one moved). Re-running it also added the missing lifts of `hugo-de-vries-laboratorium` and `hamer-en-bouwershofje`; the table was stale.
+- **Left:** at the old spot two paving sheets overlap, which showed as a dark sliver through the pavement at the shaft's foot; at the new spot a nick of a few centimetres remains on its west edge.
 ## The checks run on our own machines, and a landing needs their record (2026-12-22)
 
 David: "would it make more sense to have those checks be local checks and we enforce with local rules to keep the build green?" GitHub ran about

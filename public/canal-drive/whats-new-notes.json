@@ -3,6 +3,335 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Today's shops on De Clercqstraat",
+      "text": "Several shops on De Clercqstraat between Da Costakade and Bilderdijkstraat had moved on. Cheech & Chong's now has its own front at no. 30, since IJscuypje moved to the corner. Stacks Deli has replaced Flowers & Powers, A & Meer sells bikes and vintage at no. 28, and Sunny Bites is at no. 26. The kitchen studio at 36–38 has just left, so its windows are empty.",
+      "where": [
+        4.87145,
+        52.3713
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-clercq-tenants-before.jpg",
+          "alt": "Old shop names on De Clercqstraat",
+          "caption": "De Clercqstraat 24–32 — Before",
+          "guard": {
+            "target": [
+              0.12,
+              0.3,
+              0.83,
+              0.25
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-clercq-tenants-after.jpg",
+          "alt": "The same shops with today's names",
+          "caption": "De Clercqstraat 24–32 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Leafier trees, each kind in its own shape",
+      "text": "The trees along the streets and in the parks now have crowns of leaves with sky between them, on a real trunk and branches. Fourteen kinds have their own shape: the tall open elm of the canals, the broad plane with its pale trunk, round limes, slim poplars, white birches, weeping willows and more. Height and kind come from the city's own tree list.",
+      "where": [
+        4.90103,
+        52.37436
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-leafy-trees-geldersekade-before.jpg",
+          "alt": "Canal street with smooth faceted green balls for trees",
+          "caption": "Geldersekade — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-leafy-trees-geldersekade-after.jpg",
+          "alt": "The same canal street under tall elms with leafy crowns",
+          "caption": "Geldersekade — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-leafy-trees-vondelpark-before.jpg",
+          "alt": "Park path between trees with faceted crowns on thin poles",
+          "caption": "Vondelpark — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-leafy-trees-vondelpark-after.jpg",
+          "alt": "The same park path under leafy planes with pale trunks and branches",
+          "caption": "Vondelpark — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Bakery Cafe Mensink is black again",
+      "text": "The corner of Kinkerstraat and Bilderdijkstraat had a dusty-pink shop storey. Street photos from June 2025 show Bakery Cafe Mensink's black front wrapping both streets, so the corner is now painted black. The black awnings and the BAKERY CAFE MENSINK sign are still to come.",
+      "where": [
+        4.872469,
+        52.367199
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-mensink-black-before.jpg",
+          "alt": "A pink shop storey on the corner",
+          "caption": "Kinkerstraat / Bilderdijkstraat — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0.4,
+              0.45,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-mensink-black-after.jpg",
+          "alt": "The same corner with a black shop storey",
+          "caption": "Kinkerstraat / Bilderdijkstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-mensink-black-photo.jpg",
+          "alt": "Street photo of Bakery Cafe Mensink's black corner front",
+          "caption": "Street photo, June 2025 (Gemeente Amsterdam, CC BY 4.0)",
+          "guard": {
+            "kind": "single",
+            "reason": "reference street photo of the real shop, not a game frame"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Canopies run level along the shops",
+      "text": "The long canopies on the Jan Evertsenstraat stepped up house by house towards the bridge. Each one is now a single level line, with the glass blocks and windows above it, and the shops underneath get a little lower instead, as they do in the street. Shop names no longer appear twice.",
+      "where": [
+        4.85735,
+        52.37121
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-evertsen-7-41-level-before.jpg",
+          "alt": "The canopy by Fort Negen stepping up at every house, with each name shown twice",
+          "caption": "By Fort Negen — Before",
+          "guard": {
+            "target": [
+              0,
+              0.1,
+              1,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-evertsen-7-41-level-after.jpg",
+          "alt": "The same canopy as one level line, with each name once",
+          "caption": "By Fort Negen — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-evertsen-43-57-level-before.jpg",
+          "alt": "The canopy by the barbershop stepping at every shop",
+          "caption": "By the barbershop — Before",
+          "guard": {
+            "target": [
+              0,
+              0.1,
+              1,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-evertsen-43-57-level-after.jpg",
+          "alt": "The canopy, glass blocks and windows by the barbershop in level lines",
+          "caption": "By the barbershop — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The Kinkerstraat's glass-block canopy",
+      "text": "Kinkerstraat 168-184 now has the long canopy that shades its shops, with the band of glass blocks along the top. It turns the corner into the Ten Katestraat by the market, and the shops stand back under it.",
+      "where": [
+        4.86775,
+        52.36617
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-kinkerstraat-168-184-before.jpg",
+          "alt": "Three separate fronts with a dark band over the shops and no canopy",
+          "caption": "Kinkerstraat 168-184 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-kinkerstraat-168-184-after.jpg",
+          "alt": "One grey block with a long canopy and a band of glass blocks over set-back shops",
+          "caption": "Kinkerstraat 168-184 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The Admiralengracht corner has its windows",
+      "text": "The corner of the Jan Evertsenstraat and the Admiralengracht was mostly blank brick. No. 52 now has its rows of windows on both sides and its shop windows on the quay.",
+      "where": [
+        4.856,
+        52.3712
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-evertsen-52-corner-before.jpg",
+          "alt": "A blank brick corner block with six small windows",
+          "caption": "Jan Evertsenstraat 52 — Before",
+          "guard": {
+            "target": [
+              0.35,
+              0,
+              0.35,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-evertsen-52-corner-after.jpg",
+          "alt": "The same corner with rows of windows on both sides and shop windows below",
+          "caption": "Jan Evertsenstraat 52 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "One shop, one room behind all its windows",
+      "text": "A shop with several windows, like the Kruidvat on Jan van Galenstraat, showed grey walls inside it wherever a house door or the shop's own front split its windows, as if it were several small shops. Now the windows of one business look into one room, also round a corner, and walls stand only between different businesses.",
+      "where": [
+        4.85905,
+        52.37475
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-business-rooms-kruidvat-before.jpg",
+          "alt": "Kruidvat's windows with a grey wall closing the room at the house door",
+          "caption": "Kruidvat, Jan van Galenstraat — Before",
+          "guard": {
+            "target": [
+              0.24,
+              0.22,
+              0.12,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-business-rooms-kruidvat-after.jpg",
+          "alt": "The same windows looking into one continuous shop",
+          "caption": "Kruidvat, Jan van Galenstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The Wilhelmina statue reads WILHELMINA",
+      "text": "The tops of the letters on the Rokin statue were sunk into the bronze, so the last A looked like an H, and the name was wider than the pedestal. The pedestal, the lettering and the size now follow photos: a flared bronze head on a tall shaft, the name with 1880 and 1962 below it, and a horse and rider at two thirds of their old size.",
+      "where": [
+        4.8922921,
+        52.3691692
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-wilhelmina-statue-before.jpg",
+          "alt": "An oversized statue on a funnel-shaped pedestal with cut-off gold letters",
+          "caption": "Rokin — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-wilhelmina-statue-after.jpg",
+          "alt": "A smaller statue on a tall bronze pedestal with the name whole",
+          "caption": "Rokin — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The Gideon corner looks like itself",
+      "text": "The corner of Jan van Galenstraat by Gideon is rebuilt from street photos. Gideon was in the wrong building; it is now in the round brick tower, with Kapsalon Intermode on the corner under its white window boxes and Domino's in the low shop beside them. Other round corners in the city that were blank brick drums have windows too.",
+      "where": [
+        4.84945,
+        52.37293
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-gideon-corner-before.jpg",
+          "alt": "A bright red Gideon shop fills the corner house",
+          "caption": "Jan van Galenstraat — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              1,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-gideon-corner-after.jpg",
+          "alt": "Domino's in a low shop, Gideon in the round tower and Kapsalon Intermode on the corner",
+          "caption": "Jan van Galenstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-gideon-tower-before.jpg",
+          "alt": "A plain round wall beside a red corner shop",
+          "caption": "The round tower — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              0.75,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-gideon-tower-after.jpg",
+          "alt": "A round tower with curved windows and red Gideon banners, beside a hairdresser with white window boxes",
+          "caption": "The round tower — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Signs you can read again",
+      "text": "On 28 buildings the lettering showed as plain coloured bars. Melkweg, Theater Bellevue, Escape and the Old Bell on Rembrandtplein, and others, have their names back.",
+      "where": [
+        4.89634,
+        52.36624
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-signs-escape-before.jpg",
+          "alt": "Two plain blocks, blue and green, beside the name Escape",
+          "caption": "Escape, Rembrandtplein — Before",
+          "guard": {
+            "target": [
+              0.17,
+              0.26,
+              0.12,
+              0.07
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-signs-escape-after.jpg",
+          "alt": "The same front with the words Bavaria and Heineken",
+          "caption": "Escape, Rembrandtplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "No more bare concrete across the A10",
       "text": "Where the A10 slip road runs onto its viaduct over the Amstelveenseweg, a pale slab of bare road deck lay across the asphalt. The asphalt now runs on over the viaduct from one side to the other, and the same fix goes for the other motorway viaducts.",
       "where": [
@@ -250,35 +579,6 @@
     },
     {
       "date": "2026-12-22",
-      "title": "Round corners have windows again",
-      "text": "Many round corner buildings were blank brick drums, like the one beside Domino's on Jan van Galenstraat. The city register draws those curves as a jagged line, too narrow for a window. They are now smooth curves with windows on every floor.",
-      "where": [
-        4.84945,
-        52.37293
-      ],
-      "images": [
-        {
-          "src": "whats-new/2026-12-22-round-corner-before.jpg",
-          "alt": "A round brick corner without a single window between two houses",
-          "caption": "Jan van Galenstraat — Before",
-          "guard": {
-            "target": [
-              0.5,
-              0,
-              0.14,
-              0.6
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-22-round-corner-after.jpg",
-          "alt": "The same round corner with two windows on every floor",
-          "caption": "Jan van Galenstraat — After"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-22",
       "title": "Ditches lie in the fields again",
       "text": "In Noord and Waterland, and at the west and south edges of the city, about 5,000 ditches and ponds were drawn higher than their own banks, some above the road beside them. They now lie just below the grass. Ditches in the polders also have grass banks with a timber edge instead of brick canal walls.",
       "where": [
@@ -489,7 +789,7 @@
       ],
       "images": [
         {
-          "src": "whats-new/2026-12-22-fort-negen-row-before.jpg",
+          "src": "whats-new/2026-12-22-fort-negen-row-2-before.jpg",
           "alt": "Fort Negen in a row of generic brick houses, each with its own fascia",
           "caption": "Jan Evertsenstraat 7-41 — Before",
           "guard": {
@@ -502,7 +802,7 @@
           }
         },
         {
-          "src": "whats-new/2026-12-22-fort-negen-row-after.jpg",
+          "src": "whats-new/2026-12-22-fort-negen-row-2-after.jpg",
           "alt": "The same row as one building with a deep glass-topped canopy and Fort Negen's sign on it",
           "caption": "Jan Evertsenstraat 7-41 — After"
         }
@@ -612,7 +912,7 @@
           "caption": "By the Kruidvat — After"
         },
         {
-          "src": "whats-new/2026-12-22-evertsen-canopy-barbershop-before.jpg",
+          "src": "whats-new/2026-12-22-evertsen-canopy-barbershop-2-before.jpg",
           "alt": "A row of shops without signs under a dark band",
           "caption": "By the barbershop — Before",
           "guard": {
@@ -625,7 +925,7 @@
           }
         },
         {
-          "src": "whats-new/2026-12-22-evertsen-canopy-barbershop-after.jpg",
+          "src": "whats-new/2026-12-22-evertsen-canopy-barbershop-2-after.jpg",
           "alt": "The row with its canopy, glass blocks and a sign for every shop",
           "caption": "By the barbershop — After"
         }

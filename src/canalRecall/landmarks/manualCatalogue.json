@@ -38252,29 +38252,27 @@
     "spatialSuppression": false,
     "footprint": {
       "centre": [
-        4.8923071,
-        52.3691751
+        4.8922921,
+        52.3691692
       ],
       "headingDegrees": 0,
-      "lengthMetres": 3.8,
-      "widthMetres": 2.8
+      "lengthMetres": 3,
+      "widthMetres": 1.3
     },
     "surveyed": {
       "anchor": [
-        4.8923071,
-        52.3691751
+        4.8922921,
+        52.3691692
       ],
       "northOffsetDegrees": 0,
-      "source": "Backlog destination point (OSM memorial); statue position and facing read from Gemeente Amsterdam panoramas (2025-06-30, 2025-01-20); the facing is a visual estimate, not a surveyed bearing"
+      "source": "Position from the bearings of four Gemeente Amsterdam panoramas (2021-01-22, 2025-06-16 twice, 2025-06-30), which meet within 0.1 m, 1.2 m south-west of the OSM point; facing read from the panoramas: the facing is a visual estimate, not a surveyed bearing"
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "assetKind": "memorial",
     "materialOverrides": {
       "bronze": "#3b3f3a",
-      "concrete": "#8f9091",
-      "greyBrick": "#6e7073",
-      "gold": "#a38d4d"
+      "gold": "#8b8672"
     },
     "attribution": {
       "title": "Ruiterstandbeeld Wilhelmina - reconstruction from photographs",
@@ -38282,7 +38280,7 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Statue_of_Queen_Wilhelmina_of_the_Netherlands,_Amsterdam.jpg",
       "licence": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "modifications": "Figure reconstructed (TRELLIS.2 multi-view) from Wikimedia Commons photographs: \"Statue of Queen Wilhelmina of the Netherlands, Amsterdam.jpg\" by Stephencdickson (CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Statue_of_Queen_Wilhelmina_of_the_Netherlands,_Amsterdam.jpg); \"Wilhelmina Rokin door Theresia van der Pant.jpg\" by Gouwenaar (CC0, https://commons.wikimedia.org/wiki/File:Wilhelmina_Rokin_door_Theresia_van_der_Pant.jpg); \"File by Peteris P1170742 (3666927469).jpg\" by Pēteris (CC BY 2.0, https://commons.wikimedia.org/wiki/File:File_by_Peteris_P1170742_(3666927469).jpg); \"Wilhelmina2 Rokin door Theresia van der Pant.jpg\" by Gouwenaar (CC0, https://commons.wikimedia.org/wiki/File:Wilhelmina2_Rokin_door_Theresia_van_der_Pant.jpg). Decimated to about 6,000 triangles per figure in the kit's material, no photo colour; plinth, pier and setting are the original low-poly kit model. Provenance: scripts/sculptures/rebuild-sources/wilhelmina-ruiterstandbeeld.json."
+      "modifications": "Figure reconstructed (TRELLIS.2 multi-view) from Wikimedia Commons photographs: \"Statue of Queen Wilhelmina of the Netherlands, Amsterdam.jpg\" by Stephencdickson (CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Statue_of_Queen_Wilhelmina_of_the_Netherlands,_Amsterdam.jpg); \"Wilhelmina Rokin door Theresia van der Pant.jpg\" by Gouwenaar (CC0, https://commons.wikimedia.org/wiki/File:Wilhelmina_Rokin_door_Theresia_van_der_Pant.jpg); \"File by Peteris P1170742 (3666927469).jpg\" by Pēteris (CC BY 2.0, https://commons.wikimedia.org/wiki/File:File_by_Peteris_P1170742_(3666927469).jpg); \"Wilhelmina2 Rokin door Theresia van der Pant.jpg\" by Gouwenaar (CC0, https://commons.wikimedia.org/wiki/File:Wilhelmina2_Rokin_door_Theresia_van_der_Pant.jpg). Decimated to about 6,000 triangles per figure in the kit's material, no photo colour; scaled to the height measured from municipal panoramas; pedestal and lettering modelled from the same panoramas and photographs. Provenance: scripts/sculptures/rebuild-sources/wilhelmina-ruiterstandbeeld.json."
     }
   },
   {
@@ -287031,13 +287029,15 @@
     "bagYear": 1900,
     "materialOverrides": {
       "brick": "#8c5743",
-      "greyBrick": "#595346",
+      "greyBrick": "#7b7872",
       "ochre": "#6e5c4c",
       "stone": "#eceae0",
       "concrete": "#9c9d95",
       "frame": "#f1f0e8",
       "dark": "#26292b",
-      "slate": "#464a4e"
+      "slate": "#464a4e",
+      "blue": "#7d9189",
+      "copper": "#75645d"
     },
     "attribution": {
       "title": "Kinkerstraat 142-178 (even-side mixed commercial row)",
@@ -289407,31 +289407,53 @@
   },
   {
     "id": "kinkerstraat-182-184",
-    "name": "Kinkerstraat 182–184",
+    "name": "Kinkerstraat 180–184",
     "modelUrl": "./models/kinkerstraat-182-184.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012236981",
-      "NL.IMBAG.Pand.0363100012233470"
+      "NL.IMBAG.Pand.0363100012233470",
+      "NL.IMBAG.Pand.0363100012233545"
     ],
     "spatialSuppression": false,
     "footprint": {
       "centre": [
-        4.86760955,
-        52.36617432
+        4.86764376,
+        52.36619309
       ],
       "headingDegrees": 0,
-      "lengthMetres": 25.1,
-      "widthMetres": 19.8
+      "lengthMetres": 26,
+      "widthMetres": 25.3
     },
     "surveyed": {
       "anchor": [
-        4.86760955,
-        52.36617432
+        4.86764376,
+        52.36619309
       ],
-      "northOffsetDegrees": 0
+      "northOffsetDegrees": 0,
+      "source": "BAG panden 0363100012236981, 0363100012233470 and 0363100012233545 merged via block-pands-prepare.ts (PDOK BAG WFS CC0, 3DBAG LoD2.2 CC BY 4.0); fronts measured from Gemeente Amsterdam panoramas (CC BY 4.0, 2018-07-29, 2024-12-11, 2025-06-30)."
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
+    "heightMetres": 15.5,
+    "galleryView": {
+      "yawDeg": 155,
+      "pitchDeg": 16
+    },
+    "bagYear": 1989,
+    "materialOverrides": {
+      "greyBrick": "#7b7872",
+      "stone": "#eceae0",
+      "concrete": "#9c9d95",
+      "frame": "#f1f0e8",
+      "dark": "#26292b",
+      "slate": "#464a4e",
+      "blue": "#7d9189",
+      "copper": "#75645d"
+    },
+    "attribution": {
+      "title": "Kinkerstraat 180-184 (corner of the Ten Katestraat)",
+      "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+    },
     "buildingFootprint": {
       "type": "MultiPolygon",
       "coordinates": [
@@ -289500,6 +289522,58 @@
             [
               4.8676568,
               52.3661075
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.8677363,
+              52.3661288
+            ],
+            [
+              4.8677404,
+              52.3661228
+            ],
+            [
+              4.8678169,
+              52.3661433
+            ],
+            [
+              4.8678199,
+              52.3661441
+            ],
+            [
+              4.8678158,
+              52.3661502
+            ],
+            [
+              4.8677056,
+              52.3663134
+            ],
+            [
+              4.8676559,
+              52.3663001
+            ],
+            [
+              4.8676483,
+              52.3663108
+            ],
+            [
+              4.8676388,
+              52.366309
+            ],
+            [
+              4.8676382,
+              52.3663099
+            ],
+            [
+              4.8676175,
+              52.3663047
+            ],
+            [
+              4.8677363,
+              52.3661288
             ]
           ]
         ]
@@ -299491,5 +299565,254 @@
       "source": "Vertex average of BAG 0363100012168122 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above 0.491 m NAP (scripts/landmarks/villa-heineken-footprints.json)."
     },
     "heightMetres": 20.4
+  },
+ {
+  "id": "jan-van-galenstraat-168",
+  "name": "Jan van Galenstraat 168-176 (Amsterdam School corner)",
+  "modelUrl": "./models/jan-van-galenstraat-168.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012070659",
+   "NL.IMBAG.Pand.0363100012141954",
+   "NL.IMBAG.Pand.0363100012066117"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.84943954,
+    52.37301407
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 20.6,
+   "widthMetres": 25.2
+  },
+  "surveyed": {
+   "anchor": [
+    4.84943954,
+    52.37301407
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG panden 0363100012070659, 0363100012141954 and 0363100012066117 (PDOK BAG WFS, CC0); massing heights from 3DBAG LoD2.2 (CC BY 4.0); fronts read from Gemeente Amsterdam panoramas (CC BY 4.0): 2025_09_26_09_12_44_01004..01006, b_20241206_1245_Track24_Sphere_00048, TMX7316010203-001135_pano_0000_003210..003212."
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 15.7,
+  "galleryView": {
+   "yawDeg": 20,
+   "pitchDeg": 12
+  },
+  "materialOverrides": {
+   "brick": "#906c5e",
+   "stone": "#ebe7e2",
+   "copper": "#74503f",
+   "greyBrick": "#5b636d",
+   "ochre": "#a5876a",
+   "white": "#ebe7e2",
+   "frame": "#f0ede8",
+   "red": "#d3172b",
+   "dark": "#25282a",
+   "slate": "#5d5f61",
+   "concrete": "#8b9196"
+  },
+  "attribution": {
+   "title": "Jan van Galenstraat 168-176, Amsterdam (Amsterdam School corner with shops)",
+   "source": "BAG (CC0); 3DBAG (CC BY 4.0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8494374,
+       52.3730916
+      ],
+      [
+       4.8494281,
+       52.3731123
+      ],
+      [
+       4.8493385,
+       52.3730972
+      ],
+      [
+       4.8493338,
+       52.3730964
+      ],
+      [
+       4.8493772,
+       52.3730002
+      ],
+      [
+       4.8494278,
+       52.3730091
+      ],
+      [
+       4.8494375,
+       52.3729989
+      ],
+      [
+       4.8494386,
+       52.3729979
+      ],
+      [
+       4.8494398,
+       52.3729969
+      ],
+      [
+       4.8494412,
+       52.372996
+      ],
+      [
+       4.8494427,
+       52.3729951
+      ],
+      [
+       4.8494443,
+       52.3729943
+      ],
+      [
+       4.849446,
+       52.3729936
+      ],
+      [
+       4.8494478,
+       52.372993
+      ],
+      [
+       4.8494497,
+       52.3729925
+      ],
+      [
+       4.8494517,
+       52.3729921
+      ],
+      [
+       4.8494536,
+       52.3729918
+      ],
+      [
+       4.8494557,
+       52.3729915
+      ],
+      [
+       4.8494577,
+       52.3729914
+      ],
+      [
+       4.8494598,
+       52.3729914
+      ],
+      [
+       4.8494618,
+       52.3729915
+      ],
+      [
+       4.8494639,
+       52.3729917
+      ],
+      [
+       4.8494659,
+       52.372992
+      ],
+      [
+       4.8494772,
+       52.372994
+      ],
+      [
+       4.8494779,
+       52.3729941
+      ],
+      [
+       4.8494543,
+       52.3730464
+      ],
+      [
+       4.8494575,
+       52.373047
+      ],
+      [
+       4.8494374,
+       52.3730916
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8495392,
+       52.3730608
+      ],
+      [
+       4.8494575,
+       52.373047
+      ],
+      [
+       4.8494543,
+       52.3730464
+      ],
+      [
+       4.8494779,
+       52.3729941
+      ],
+      [
+       4.8494772,
+       52.372994
+      ],
+      [
+       4.8494991,
+       52.3729471
+      ],
+      [
+       4.849584,
+       52.3729614
+      ],
+      [
+       4.8495392,
+       52.3730608
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8493385,
+       52.3730972
+      ],
+      [
+       4.8493232,
+       52.3731311
+      ],
+      [
+       4.8492117,
+       52.3731107
+      ],
+      [
+       4.8492667,
+       52.3729888
+      ],
+      [
+       4.8492999,
+       52.3729886
+      ],
+      [
+       4.8493771,
+       52.3729892
+      ],
+      [
+       4.8493772,
+       52.3730002
+      ],
+      [
+       4.8493338,
+       52.3730964
+      ],
+      [
+       4.8493385,
+       52.3730972
+      ]
+     ]
+    ]
+   ]
   }
+ }
 ]

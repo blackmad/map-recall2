@@ -704,6 +704,7 @@ import {buildKinkerstraat32} from './kinkerstraat-32-builder';
 import {buildKinkerstraat89} from './kinkerstraat-89-builder';
 import {buildKinkerstraat265} from './kinkerstraat-265-builder';
 import {buildKinkerstraat227} from './kinkerstraat-227-builder';
+import {buildJanVanGalenstraat168} from './jan-van-galenstraat-168-builder';
 import {buildKinkerstraat109} from './kinkerstraat-109-builder';
 import {buildKinkerstraat173} from './kinkerstraat-173-builder';
 import {buildKinkerstraat49_63} from './kinkerstraat-49-63-builder';
@@ -864,7 +865,10 @@ const palette={brick:'#9a5240',stone:'#cfc2a6',sandstone:'#a09580',slate:'#4a525
  // An open retail bay's lining (hand-block-kit retailBay(), live retail plan 2026-12-17): drawn exactly as `slate` (matt dark grey) and
  // tagged `canalhouseSurface: 'void'` like a block-face retail slot's lining, so audit:glb reads a street ray into the bay as
  // closed (glbQuality retailBay) and the LOD and kit-dress passes know the void. Not `dark`: the openings gate reads that as glazing.
- voidLining:'#4a525d'};
+ voidLining:'#4a525d',
+ // Black-painted wood or render (a pui painted black, Bakery Cafe Mensink 2026-12-22, panorama 2025-06-30). Not `dark`: the
+ // openings gate reads that as glazing. Unused, every export is unchanged.
+ paintBlack:'#232527'};
 type Colour=keyof typeof palette;
 let parts: {g:T.BufferGeometry,c:Colour,hex?:string,unlit?:boolean,label?:boolean}[]=[];
 /** Native decal geometry is already transformed by its builder; do not translate it again. */
@@ -1597,6 +1601,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='kinkerstraat-89')buildKinkerstraat89(w,d,helpers);
     else if(id==='kinkerstraat-265')buildKinkerstraat265(w,d,helpers);
     else if(id==='kinkerstraat-227')buildKinkerstraat227(w,d,helpers);
+    else if(id==='jan-van-galenstraat-168')buildJanVanGalenstraat168(w,d,helpers);
     else if(id==='kinkerstraat-109')buildKinkerstraat109(w,d,helpers);
     else if(id==='kinkerstraat-173')buildKinkerstraat173(w,d,helpers);
     else if(id==='kinkerstraat-49-63')buildKinkerstraat49_63(w,d,helpers);

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';import fs from 'node:fs';import {execFileSync} from 'node:child_process';import {pathToFileURL} from 'node:url';import * as THREE from 'three';
 import {treeTypology} from '../public/canal-drive/da-costa-block/tree-typology.js';
-globalThis.window={CanalRecallThree:{THREE}};globalThis.location={search:'',href:'http://localhost/canal-drive/index.html'};
+/* The faceted crowns: `?treeStyle=0`, and what fan palms still use. The leafy models have treeModels.test.ts. */globalThis.__canalRecallTreeStyle='0';globalThis.window={CanalRecallThree:{THREE}};globalThis.location={search:'',href:'http://localhost/canal-drive/index.html'};
 const {InventoryTrees}=await import('../public/canal-drive/js/inventory-trees-source.js');
 const oldSource=fs.readFileSync('scripts/fixtures/tree-crown-orientation/inventory-trees-source.108ccf658.js','utf8').replace("'../da-costa-block/tree-typology.js'",JSON.stringify(pathToFileURL(process.cwd()+'/public/canal-drive/da-costa-block/tree-typology.js').href));
 const OldTrees=(await import('data:text/javascript;base64,'+Buffer.from(oldSource).toString('base64'))).InventoryTrees;

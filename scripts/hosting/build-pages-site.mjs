@@ -12,6 +12,9 @@
 //   directory instead.
 // - Firebase `**` globs become a trailing `*` splat; Pages allows one splat per rule.
 // - Pages has no ignore list: ignored files are deleted from the output instead.
+// - Cloudflare compresses by Content-Type, and `model/gltf-binary` is not on its list, so models would go out at
+//   full size (gzip takes about 60 % off them). They are labelled with a binary type that is on the list; the
+//   game's loader reads the bytes and never the type.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -116,6 +119,7 @@ const regexSources = (h) => {
 };
 const headerBlocks = (target.headers ?? []).flatMap((h) => (h.regex ? regexSources(h) : headerSources(h.source)).map((source) =>
   [source, ...h.headers.map(({ key, value }) => `  ${key}: ${value}`)].join('\n')));
+headerBlocks.push('/*.glb\n  Content-Type: application/x-protobuf');
 fs.writeFileSync(path.join(out, '_headers'), `${headerBlocks.join('\n')}\n`);
 
 const tooBig = files.filter((rel) => fs.statSync(path.join(out, rel)).size > MAX_FILE_BYTES);

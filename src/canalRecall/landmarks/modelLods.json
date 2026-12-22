@@ -4265,15 +4265,15 @@
   }
  },
  "wilhelmina-ruiterstandbeeld": {
-  "sourceHash": "f25096f25e831407",
+  "sourceHash": "ab425dfaeb12bfd8",
   "buildVersion": 2,
-  "bytes": 34660,
-  "triangles": 1526,
+  "bytes": 24608,
+  "triangles": 1070,
   "lod2": {
-   "sourceHash": "f25096f25e831407",
+   "sourceHash": "ab425dfaeb12bfd8",
    "buildVersion": 6,
-   "bytes": 6156,
-   "triangles": 158
+   "bytes": 5108,
+   "triangles": 140
   }
  },
  "sarphatimonument": {
@@ -11366,12 +11366,12 @@
   }
  },
  "kinkerstraat-49-63": {
-  "sourceHash": "b81f94197dce0ff4",
+  "sourceHash": "9ff3a192d0852ede",
   "buildVersion": 2,
-  "bytes": 70020,
+  "bytes": 70028,
   "triangles": 4037,
   "lod2": {
-   "sourceHash": "b81f94197dce0ff4",
+   "sourceHash": "9ff3a192d0852ede",
    "buildVersion": 6,
    "bytes": 12520,
    "triangles": 399,
@@ -11419,15 +11419,15 @@
   }
  },
  "kinkerstraat-142-178": {
-  "sourceHash": "235d36062e2ba7c7",
+  "sourceHash": "6da2aaa4ef405320",
   "buildVersion": 2,
-  "bytes": 74324,
-  "triangles": 4430,
+  "bytes": 78556,
+  "triangles": 4579,
   "lod2": {
-   "sourceHash": "235d36062e2ba7c7",
+   "sourceHash": "6da2aaa4ef405320",
    "buildVersion": 6,
-   "bytes": 12432,
-   "triangles": 399,
+   "bytes": 13004,
+   "triangles": 400,
    "cap": 400
   }
  },
@@ -11505,15 +11505,15 @@
   }
  },
  "kinkerstraat-182-184": {
-  "sourceHash": "375af9abe5a45931",
+  "sourceHash": "4babc7eab8a6dc36",
   "buildVersion": 2,
-  "bytes": 28288,
-  "triangles": 1470,
+  "bytes": 44544,
+  "triangles": 2132,
   "lod2": {
-   "sourceHash": "375af9abe5a45931",
+   "sourceHash": "4babc7eab8a6dc36",
    "buildVersion": 6,
-   "bytes": 14132,
-   "triangles": 581
+   "bytes": 19080,
+   "triangles": 803
   }
  },
  "kinkerstraat-186-202": {
@@ -12230,5 +12230,11 @@
    "bytes": 31156,
    "triangles": 1494
   }
+ },
+ "jan-van-galenstraat-168": {
+  "sourceHash": "8da8ec42293f4659",
+  "buildVersion": 2,
+  "bytes": 55736,
+  "triangles": 1525
  }
 }
