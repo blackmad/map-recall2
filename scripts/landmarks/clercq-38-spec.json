@@ -1,0 +1,13 @@
+{
+  "id": "clercq-38",
+  "name": "De Clercqstraat 38",
+  "heightMetres": 17.3,
+  "bagYear": 1901,
+  "galleryView": {"theta": 0.6, "phi": 1.2},
+  "surveyedSource": "BAG pand 0363100012166409 (CC0) for the outline; the front measured on the rectified Gemeente Amsterdam panorama recording_2025-07-03_08-35-58_00458 (CC BY 4.0)",
+  "materialOverrides": {"brick": "#6e5d57", "greyBrick": "#594842", "white": "#e4e1d6", "frame": "#e2e0d4", "green": "#27352e", "glass": "#3b4448", "dark": "#1f2422", "stone": "#77746e", "slate": "#3f4844", "concrete": "#50565a"},
+  "attribution": {
+    "title": "De Clercqstraat 38 (1901)", "author": "Map Recall", "sourceUrl": "https://data.amsterdam.nl/", "licence": "CC BY 4.0", "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "Original texture-free geometry on the BAG outline (CC0), measured from a Gemeente Amsterdam panorama (CC BY 4.0). No photo pixels or imported meshes."
+  }
+}

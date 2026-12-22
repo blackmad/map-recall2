@@ -343714,6 +343714,155 @@
         "bytes": 31156,
         "triangles": 1494
       }
+    },
+    "clercq-38": {
+      "id": "clercq-38",
+      "name": "De Clercqstraat 38",
+      "modelUrl": "./models/clercq-38.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012166409"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87107757,
+          52.37134233
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 19.3,
+        "widthMetres": 11.9
+      },
+      "surveyed": {
+        "anchor": [
+          4.87107757,
+          52.37134233
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012166409 (CC0) for the outline; the front measured on the rectified Gemeente Amsterdam panorama recording_2025-07-03_08-35-58_00458 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 17.3,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1901,
+      "materialOverrides": {
+        "brick": "#6e5d57",
+        "greyBrick": "#594842",
+        "white": "#e4e1d6",
+        "frame": "#e2e0d4",
+        "green": "#27352e",
+        "glass": "#3b4448",
+        "dark": "#1f2422",
+        "stone": "#77746e",
+        "slate": "#3f4844",
+        "concrete": "#50565a"
+      },
+      "attribution": {
+        "title": "De Clercqstraat 38 (1901)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outline (CC0), measured from a Gemeente Amsterdam panorama (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8711077,
+              52.3713682
+            ],
+            [
+              4.8710802,
+              52.3713619
+            ],
+            [
+              4.87107,
+              52.3713788
+            ],
+            [
+              4.8710975,
+              52.371385
+            ],
+            [
+              4.8710861,
+              52.3714038
+            ],
+            [
+              4.8710034,
+              52.371385
+            ],
+            [
+              4.8710148,
+              52.3713662
+            ],
+            [
+              4.8710286,
+              52.3713693
+            ],
+            [
+              4.8710388,
+              52.3713525
+            ],
+            [
+              4.8710251,
+              52.3713494
+            ],
+            [
+              4.8710972,
+              52.3712307
+            ],
+            [
+              4.8711796,
+              52.3712496
+            ],
+            [
+              4.8711794,
+              52.3712498
+            ],
+            [
+              4.8711077,
+              52.3713682
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -5.015999794006348,
+          0,
+          -6.836999893188477
+        ],
+        "max": [
+          7.067559242248535,
+          17.260000228881836,
+          12.932280540466309
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87107757,
+          52.37134233
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 19.769280433654785,
+        "heightMetres": 17.260000228881836,
+        "depthMetres": 12.083559036254883,
+        "depthCoverage": 1.0154251290970489
+      },
+      "triangles": 4968,
+      "bytes": 77976,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
 }

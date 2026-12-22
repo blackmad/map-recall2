@@ -508,6 +508,7 @@ import {buildEldering, ELDERING_DACOSTA_IDS} from './eldering-dacosta-builder';
 import {buildLoogman, LOOGMAN_IDS} from './loogman-amstelkade-builder';
 import {buildLammers, LAMMERS_IDS} from './lammers-amsteldijk-builder';
 import {buildLooy, LOOY_IDS} from './looy-reigersbergen-builder';
+import {buildClercq38} from './clercq-brown-house';
 import {buildRoodenburghSuriname, ROODENBURGH_SURINAME_IDS} from './roodenburgh-surinameplein-builder';
 import {buildDejongLairesse, DEJONG_LAIRESSE_IDS} from './dejong-lairesse-builder';
 import {buildVdMey, VDMEY_IDS} from './vdmey-hoofdweg-builder';
@@ -1741,6 +1742,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if((LOOGMAN_IDS as readonly string[]).includes(id))buildLoogman(id)(w,d,helpers);
     else if((LAMMERS_IDS as readonly string[]).includes(id))buildLammers(id)(w,d,helpers);
     else if((LOOY_IDS as readonly string[]).includes(id))buildLooy(id)(w,d,helpers);
+    else if(id==='clercq-38')buildClercq38(w,d,helpers);
     else if((ROODENBURGH_SURINAME_IDS as readonly string[]).includes(id))buildRoodenburghSuriname(id)(w,d,helpers);
     else if((DEJONG_LAIRESSE_IDS as readonly string[]).includes(id))buildDejongLairesse(id)(w,d,helpers);
     else if((VDMEY_IDS as readonly string[]).includes(id))buildVdMey(id)(w,d,helpers);

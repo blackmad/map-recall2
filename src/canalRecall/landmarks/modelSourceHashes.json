@@ -1,5 +1,5 @@
 {
-  "toolchain": "1848ecad32d0e65ab448cc6620c417027028f473413cb654c5e86821a371e6c1",
+  "toolchain": "ad92b1c0f7d60d22cb7c2a1eba4511acb703ba92220010b8a47cb339b6dfeba8",
   "models": {
     "abn-amro-hoofdkantoor": "7c4d295be5942aea3f67bb7e27173678ee012e79581cd7a1435885812e58482d",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -120,6 +120,7 @@
     "christ-church-groenburgwal": "f2fbcac924c711fa845454391fef5730db21951aae483305c7df2b0ccf520d92",
     "cinecenter": "acba4a42139909f334c5615ecb74296105536b3b6fc9100e7dda2e481320b4b3",
     "citroen-zuid": "aafa12f52ae2e416126b742d789b47fddeb3a39ef51a58be2a2f1d4099901977",
+    "clercq-38": "f5d533e641a63940993eda76aca76797c2b33eacd114999fa4a722a61ece7bcf",
     "club-panama": "651bdf980ee5850d0221b1dec78cad505aaaa30fb71ae5fea2853282009f9cef",
     "club-raum": "100367dc57ac8976442f82736abf162339420372441a361baa387a07c09b069d",
     "collectie-six": "c74e1f213981537438b1d2f7abbc107c386d6759d60d9f7bb6ab2c9c3d9cd42a",

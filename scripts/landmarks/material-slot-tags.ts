@@ -180,6 +180,20 @@ const LOOY_TAGS: Readonly<Record<string, SlotTag>> = {
   bronze: {slot: 'door', measured: '#2c4a3e', why: 'the dark green portiek doors and bell panels'},
   dark: {slot: 'paint', measured: '#1e1d1c', why: 'the iron gates of the gateway'},
 };
+/** De Clercqstraat 38 (1901), the brown house of the row (clercq-brown-house.ts). The panorama of 2025-07-03 is overcast with a blue
+ * cast; brick and slate are set between it and a phone photo of 2026-12-22. */
+const CLERCQ_BROWN_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#6e5d57', why: 'the dull brown brick of the front'},
+  greyBrick: {slot: 'brick', measured: '#594842', why: 'the darker headers of the window arches, the corbels'},
+  white: {slot: 'paint', measured: '#e4e1d6', why: 'the weathered white cornice and the shop fascia'},
+  frame: {slot: 'frame', measured: '#e2e0d4', why: 'the cream window frames'},
+  green: {slot: 'paint', measured: '#27352e', why: 'the dark green sashes and balcony doors'},
+  slate: {slot: 'slate', measured: '#3f4844', why: 'the green-grey mansard'},
+  stone: {slot: 'stone', measured: '#77746e', why: 'the sills, balcony slabs and zinc downpipe'},
+  concrete: {slot: 'paint', measured: '#50565a', why: 'the slate-blue shop piers and the gable copings'},
+  dark: {slot: 'paint', measured: '#1f2422', why: 'the balcony ironwork, hoist beam and roof-light frames'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 /** Lane blocks-roodenburgh-surinameplein-20261209: J.R. Roodenburgh's 1927 Surinameplein / Hoofdweg housing (ordekaart 15202), one
  * palette for the curved row and the southern block.
  * Brick read off the 2025 crops between the windows: w01-269 #5a3627 / #5e382a (overcast), its 2024 alternate #694b36 /
@@ -1644,6 +1658,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'lammers-amsteldijk-noord': LAMMERS_TAGS,
   'lammers-amsteldijk-zuid': LAMMERS_TAGS,
   'loogman-amstelkade': LOOGMAN_TAGS,
+  'clercq-38': CLERCQ_BROWN_TAGS,
   'looy-hugo-de-grootkade': LOOY_TAGS,
   'looy-van-reigersbergenstraat': LOOY_TAGS,
   'looy-van-houweningenstraat': LOOY_TAGS,
