@@ -15,6 +15,12 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ---
 
+## Street life: from one street to the city (Claude, lane street-realism, waits for David)
+
+The pilot (Van Houweningenstraat, HISTORY 2026-12-22) has cars and plants. Left: clinkers that differ by road, bay and pavement (paving register by BGT id; the
+texture is the lively-light lane's), stone gutters and bay lines; then cars citywide (about 200,000 bays, aerial photo at 0.25 m a pixel would do) and a
+panorama reader for what stands in front of the houses. Frame time with cars on a real phone is not measured.
+
 ## Antigravity pickup, night of 2026-12-19 (read this first)
 
 Self-contained packets for Antigravity (Gemini) while Claude is out of quota. Read `GEMINI.md`, `AGENTS.md`, `CLAUDE.md`;

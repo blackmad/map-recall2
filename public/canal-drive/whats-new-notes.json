@@ -3,6 +3,16 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Parked cars and front gardens, first street",
+      "text": "The streets around the Van Houweningenstraat now have cars in their real parking bays, in the colours an aerial photo shows. On the Van Houweningenstraat itself, the pots, climbing plants, benches and scooters stand where they stood on the street photos. The rest of the city comes later.",
+      "where": [4.87104, 52.37342],
+      "images": [
+        { "src": "whats-new/2026-12-22-street-life-before.jpg", "alt": "Van Houweningenstraat before: an empty street between brick fronts", "caption": "Before" },
+        { "src": "whats-new/2026-12-22-street-life-after.jpg", "alt": "Van Houweningenstraat after: cars parked on both sides, shrubs and a climber along the fronts", "caption": "After" }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Wind turbines over the harbour",
       "text": "The 46 large wind turbines of the harbour, Noord and the city's edge now stand where they really are, with their blades turning. You can see them from far off, for example by the Nieuwe Hemweg.",
       "where": [

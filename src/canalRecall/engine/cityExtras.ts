@@ -20,6 +20,7 @@ import { MarketLayer, marketsFlag } from './marketLayer';
 import { TerraceLayer, terraceLayerFlag } from './terraceLayer';
 import { FlagLayer, flagMastsOn } from './flagLayer';
 import { TurbineLayer, windTurbinesOn } from './turbineLayer';
+import { FRONT_GREENS, PARKED_CARS, StreetLifeLayer, frontGreensOn, parkedCarsOn } from './streetLifeLayer';
 import { chunkFrontsOn } from '../ownGround/chunkBases';
 import { segmentsOf, tilesPublishEnabled } from '../segmentedGrouping';
 
@@ -63,6 +64,8 @@ export class CityExtras {
   flags: FlagLayer | null = null;
   /** The wind turbines, their rotors turning (turbineLayer.ts); `?windTurbines=0` never builds it. */
   turbines: TurbineLayer | null = null;
+  /** Cars in the real parking bays, plants and benches along the fronts (streetLifeLayer.ts); `?parkedCars=0`, `?frontGreens=0` never build them. */
+  streetLife: StreetLifeLayer[] = [];
   private roofFeatures: any[] = [];
   /** KIT_HIDE_IDS as strings, built once per list (it was rebuilt on every tile flush). */
   private kitIds: { of: readonly unknown[]; ids: Set<string> } | null = null;
@@ -172,6 +175,13 @@ export class CityExtras {
         void this.turbines.load(h.extractPath());
       } catch (error) { h.fail('wind turbines', error); }
     }
+    if (three) for (const set of [...(parkedCarsOn() ? [PARKED_CARS] : []), ...(frontGreensOn() ? [FRONT_GREENS] : [])]) {
+      try {
+        const layer = new StreetLifeLayer(set, h.cameraMap, h.mercator, { sharedFrame: h.sharedFrame, camera: h.cameraMap.api, rider: h.rider ? () => h.rider!() : undefined });
+        this.streetLife.push(layer); W().__canalStreetLife = this.streetLife;
+        void layer.load(h.extractPath());
+      } catch (error) { h.fail(set.name, error); }
+    }
     this.syncEnabled();
   }
 
@@ -206,7 +216,7 @@ export class CityExtras {
 
   /** The start flight holds what the driving view loaded; landing resumes (vector-map.js sync). */
   setSuspended(suspended: boolean): void {
-    for (const s of [this.signature, this.trees, this.furniture, this.markets, this.terraces, this.flags, this.turbines]) s?.setSuspended?.(suspended);
+    for (const s of [this.signature, this.trees, this.furniture, this.markets, this.terraces, this.flags, this.turbines, ...this.streetLife]) s?.setSuspended?.(suspended);
   }
 
   /** Own ground: models and trees stand on the relief / decks (vector-map.js _syncOwnGroundConsumers). */
@@ -223,6 +233,7 @@ export class CityExtras {
       ...(this.terraces ? [() => this.terraces!.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat))] : []),
       ...(this.flags ? [() => this.flags!.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat))] : []),
       ...(this.turbines ? [() => this.turbines!.setGroundBase((lngLat) => ground.pointBase(lngLat))] : []),
+      ...this.streetLife.map(layer => () => layer.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat))),
       () => this.signature?.setGroundBase?.((anchor: [number, number], halfM: number, id?: string) => (id && ground.modelBase ? ground.modelBase(id, anchor, halfM) : ground.pointBase(anchor, halfM)), (id: string) => ground.modelSlope?.(id) ?? null,
         // Street chunks stand on the street side's level, as the buildings and their live shops do (ownGround/chunkBases.ts).
         chunkFrontsOn() ? { base: (ring: [number, number][]) => ground.footprintBase(ring), foot: (lngLat: [number, number]) => ground.pointBase(lngLat) } : null),
@@ -243,6 +254,7 @@ export class CityExtras {
     this.terraces?.refreshGroundBases();
     this.flags?.refreshGroundBases();
     this.turbines?.refreshGroundBases();
+    for (const layer of this.streetLife) layer.refreshGroundBases();
     this.landmarkRebaseDue = true;
     this.tick(now);
   }
