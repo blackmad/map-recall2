@@ -19352,6 +19352,7 @@ ${HIGHLIGHT_GLSL}`
     "bistrot-des-alpes-82275": [1],
     "brut-de-mer-57580": "all",
     "de-aardige-pers-58278": [2, 3],
+    "full-moon-garden-74474": "all",
     "la-cacerola-71888": [0],
     "la-fucina-81789": "all",
     "mama-makan-43487": [5],
