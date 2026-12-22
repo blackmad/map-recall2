@@ -1,5 +1,28 @@
 # Canal Recall — what is built
 
+## Brick in the photos' colours, cornices back on cut roofs, no empty window columns (2026-12-22)
+
+- **Colours (David picked them for the whole city, 2026-12-22):** three faults, none in the palette. Described houses (1 in 5 in the
+  canal belt) skipped the brick correction and drew scarlet. A house in no wall run hashed its id unmixed, so neighbours all drew
+  the palest buff: whole rows of peach. Some measured runs had their colour strength doubled. `look/wallFit.ts` (`?wallFit=0` off)
+  corrects every generated brick wall towards the photographed ones under the Bright light and the scanned brick; paint, render,
+  measured walls and house specs keep theirs. Five streets: seen distance 10.6 to 5.4, paint distance 7.8 to 6.2. Shells further
+  away hold their colour, so this needs a world recompile, and it should land together with the Bright light.
+- **Bare roof edges (note 3b59f783, "these tops look way too flat"):** a fitted roof that hangs over a skewed outline is cut at the
+  walls, and the cut also dropped everything standing proud of them: cornice, barge boards, eaves boards. `roofs/cutEdges.ts` and
+  `trimCutRoof` build a street gable's crown again on the wall it stands on and give other bare edges a thin board. One city-centre
+  tile: 1,014 roofs without most of their edge, now 95. `?cutTrim=0` off.
+- **Empty window columns (note 2ff4eeb2):** a flat front traced in two pieces was judged piece by piece, and the short one drew
+  blank or half a window. `straightPieces` (bentFrontFacets.ts) judges the whole stretch. Two tiles: 535 blank pieces, now 152. The
+  two houses David named had another cause, fixed in PR 605.
+- **`check:bare-fronts`** counts both on two tiles; the counts may only fall.
+- **Closed roller shutters ("what's with the grey windows here?"):** four hand-made fronts drew the shutter of the photo's evening.
+  Oudezijds Achterburgwal 47 and 49 and Cornelis Schuytstraat 29 now have the windows behind it, and
+  `noRollerShutters.test.ts` keeps new ones out. P.C. Hooftstraat 121 has one dark pane left, behind its live shop front.
+  Reinstalling a face drops its `kitRetail` and `lod2` files without a word: run `kit-retail.ts --stage`, `install-variant.ts` and
+  `build:landmark-lods -- --chunks --only=` after it, or a side window or live shop disappears.
+- `DEV_NO_WATCH=1 npm run dev` serves without file watching, so a long shoot survives edits.
+
 ## Windows the size they are, and the balconies the photos show (2026-12-22)
 
 - **Fault (David, 2026-12-22: "how much we're missing the vibe, textures, colors, window shapes"):** the generator's windows were

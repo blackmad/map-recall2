@@ -3,6 +3,58 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Brick streets in Amsterdam's browns and reds",
+      "text": "Whole rows of old houses were peach or bright scarlet. The game now picks brick colours that match street photos, a little lighter and cleaner than the real thing. Neighbouring houses vary again.",
+      "where": [
+        4.8817,
+        52.3759
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-brick-bloemgracht-before.jpg",
+          "alt": "A canal row with peach, yellow and scarlet houses",
+          "caption": "Bloemgracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-brick-bloemgracht-after.jpg",
+          "alt": "The same row in brown and red brick",
+          "caption": "Bloemgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-brick-singel-before.jpg",
+          "alt": "Scarlet brick houses on the Singel",
+          "caption": "Singel — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-brick-singel-after.jpg",
+          "alt": "The same houses in brown brick",
+          "caption": "Singel — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Roof edges, window columns and closed shutters",
+      "text": "Many old houses ended in a bare brick edge at the top; they have their white cornices back. Walls with an empty column where windows should be now have all their windows. Two house fronts on Oudezijds Achterburgwal and a shop on Cornelis Schuytstraat, drawn with grey shutters down, now show windows.",
+      "where": [
+        4.8957,
+        52.3641
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-roof-edges-before.jpg",
+          "alt": "Two red houses that end in a bare brick edge",
+          "caption": "Reguliersgracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-roof-edges-after.jpg",
+          "alt": "The same houses with white cornices along the top",
+          "caption": "Reguliersgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Taller windows, and balconies where they really are",
       "text": "Windows on old houses now have the sizes real ones have: taller and narrower on 19th-century streets, larger on the canals. The Bestseller corner on De Clercqstraat had wide, squat windows and now has its eight tall ones. On about 1,200 houses, the balconies and dormers now follow street photos.",
       "where": [
