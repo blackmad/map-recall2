@@ -1099,15 +1099,15 @@
     "triangles": 1028
   },
   "de-hallen": {
-    "sourceHash": "9e8db7f5ee0cd59e",
+    "sourceHash": "42fbbbf8b9da514c",
     "buildVersion": 2,
-    "bytes": 102924,
-    "triangles": 4735,
+    "bytes": 103204,
+    "triangles": 4754,
     "lod2": {
-      "sourceHash": "9e8db7f5ee0cd59e",
+      "sourceHash": "42fbbbf8b9da514c",
       "buildVersion": 6,
-      "bytes": 18228,
-      "triangles": 664,
+      "bytes": 18412,
+      "triangles": 669,
       "cap": 700
     }
   },
@@ -3688,12 +3688,12 @@
     }
   },
   "krasnapolsky": {
-    "sourceHash": "7507a88ba6354bf0",
+    "sourceHash": "764d9314b8eef503",
     "buildVersion": 3,
-    "bytes": 193720,
-    "triangles": 10373,
+    "bytes": 193552,
+    "triangles": 10357,
     "lod2": {
-      "sourceHash": "7507a88ba6354bf0",
+      "sourceHash": "764d9314b8eef503",
       "buildVersion": 6,
       "bytes": 23264,
       "triangles": 821,

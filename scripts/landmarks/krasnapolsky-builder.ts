@@ -102,7 +102,9 @@ function finWing(b: BuildingTools, f: Frame, len: number) {
     slab(b, f, p * i, 5.4, 0.22, i % 2 ? 2.4 : 2.0, 0.4, 'concrete');
   }
   slab(b, f, len / 2, 2.45, len, 0.1, 0.12, 'concrete');
+  setSink(0); // flush at the back: a back face inside the wall reads as a second wall behind the top windows
   slab(b, f, len / 2, 7.5, len, 0.35, 0.25, 'concrete');
+  setSink(0.1);
   flushFaces(b);
 }
 

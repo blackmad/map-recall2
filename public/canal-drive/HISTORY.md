@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Side walls of the rebuilt landmarks, and three walls that hid something (2026-12-22)
+
+The citywide checks for windowless walls and undrawn houses, run over this batch of rebuilt landmarks, showed what the front photos had not.
+
+- **Beurs van Berlage, Oudebrugsteeg** (`beurs-berlage-north.ts`): the mapping left a 0.7 m gap between the outline and the parts, filled with a brick
+  strip 14 m high. It hid that the café wing is one storey with a pierced parapet. The strip is gone; the corner block, the café with its nine lights
+  and the tower on the Damrak have their openings cut in (panoramas b_20250108_1349_Track28_Sphere_00050, _00055, _00057).
+- **Krasnapolsky** (`PHOTO_WALLS`, `finWing`): the corner house on the Damstraat, the hotel rooms and the low wing with fins on the Sint Jansstraat. Still
+  plain, no photo: the Servetsteeg, the back of the Oudezijds Voorburgwal houses, the courts behind the Dam.
+- **Compagnietheater:** five bays and a door on the Spinhuissteeg, one arched window over the yard gate.
+- **Mövenpick:** the street wall and the quay side have windows set into a wall 25 cm thick.
+- **De Hallen:** the last hall is 4 m wider at its south end, with a flat block in the corner (157 m² that nothing drew; 3DBAG).
+- Windows from `<id>-wall-windows.json` stand on the wall, so the sticker check counts them; these four are cut in by their builders instead.
+
 ## Upright signs in real letters (2026-12-22)
 
 - `scripts/landmarks/upright-letters.ts` sets a word upwards or downwards on a wall from the letter outlines; CREA and Zaal 100 use it.

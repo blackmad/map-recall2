@@ -290,7 +290,7 @@ const level = (b: BuildingTools, s0: number, s1: number, q0: number, q1: number,
 
 function roofs(b: BuildingTools) {
   level(b, 17.3, 127.2, 21.1, 22.12, EAVE);
-  for (const [q, q1, s, ridge] of HALLS) saddle(b, true, 17.3, s - 0.3, Math.max(q, 22.12), q1, ridge, EAVE, RIDGE, [s < 100 ? 50 : 56, s - 5]);
+  for (const [q, q1, s, ridge] of HALLS) saddle(b, true, q === 89.8 ? 47.9 : 17.3, s - 0.3, Math.max(q, 22.12), q1, ridge, EAVE, RIDGE, [s < 100 ? 50 : 56, s - 5]);
   level(b, 77.6, 84.44, 80.2, 89.8, 9.5); for (const [q, f] of [[80.2, east(b, 80.2, 77.6, 84.8)], [89.8, west(b, 89.8, 77.6, 84.8)]] as const) { void q; f.face(rect(0, f.len, EAVE - 0.6, 9.7), [], 0, BROWN); } south(b, 77.6, 80.2, 89.8).face(rect(0, 9.6, EAVE - 0.6, 9.7), [], 0, BROWN);
   // the passage hall, with its two glazed lanterns
   level(b, 36.75, 123.7, 0, 21.1, 7.35); saddle(b, true, 38, 122, 4, 8, 6, 7.4, 9.6, [39, 121]); saddle(b, true, 38, 122, 14, 18, 16, 7.4, 9.6, [39, 121]);
@@ -308,8 +308,12 @@ function roofs(b: BuildingTools) {
   block(b, 17.3, 54, 24, 40.5, 6, 11.9, RENDER); block(b, 30.2, 48, 62.5, 79, 6, 11.8, RENDER); block(b, 17.3, 29.8, 42, 80, 6, 11.6, RENDER);
 }
 function hiddenWalls(b: BuildingTools) {
+  // the last hall is wider at its south end, and a flat block closes the corner (3DBAG)
+  saddle(b, true, 17.32, 47.9, 89.8, 101.6, 95.5, EAVE, 9.8); west(b, 101.6, 17.32, 47.9).face(rect(0, 30.58, DEEP, EAVE), [], 0, BROWN);
+  north(b, 47.9, 89.8, 101.6).face([[0, EAVE], [7.8, EAVE], [7.8, DEEP], [11.8, DEEP], [11.8, EAVE], [5.7, 9.8]], [], 0, BROWN);
+  south(b, 17.32, 89.8, 101.6).face([[0, EAVE], [11.8, EAVE], [6.1, 9.8]], [], 0, BROWN);
+  block(b, 5.9, 17.35, 95.3, 101.9, DEEP, 8.7, RED);
   north(b, 6, 51.1, 102).face(rect(0, 50.9, DEEP, 6.2), [], 0, BROWN); north(b, 6, 1.6, 13.4).face(rect(0, 11.8, 4, 11.2), [], 0, RED);
   south(b, 0, 0, 23.3).face(rect(0, 23.3, FOOT - 0.6, 5.0), [], 0, RED); south(b, 0, 0, 13.4).face(rect(0, 13.4, 5.0, 11.2), [], 0, RED);
-  west(b, 95.5, 17.3, 20).face(rect(0, 2.7, DEEP, 4), [], -0.05, BROWN); west(b, 97.6, 17.3, 84.8).face(rect(0, 67.5, DEEP, EAVE), [], 0, BROWN);
-  south(b, 17.3, 95.5, 97.6).face(rect(0, 2.1, DEEP, EAVE), [], 0, BROWN);
+ west(b, 97.6, 47.9, 84.8).face(rect(0, 36.9, DEEP, EAVE), [], 0, BROWN);
 }
