@@ -10,7 +10,7 @@
  */
 import type {FrameRetailVoid} from '../buildingRecipe/retailSlot.ts';
 import {swatch} from '../buildingRecipe/intent.ts';
-import type {LngLat, RetailBaySidecar} from '../retailBays/types.ts';
+import {mapSignSlots, type LngLat, type RetailBaySidecar} from '../retailBays/types.ts';
 
 export interface ChunkInstance { anchor: [number, number]; northOffsetDegrees: number; mirror?: boolean }
 
@@ -44,7 +44,7 @@ export function chunkRetailBaySidecar(model: string, voids: readonly FrameRetail
     const paint = v.paint ? swatch(v.paint) : undefined;
     return {pandId: v.pandId, a, b, y0, y1: r2(y0 + v.heightM), depthM: r2(v.depthM),
       ...(paint && /^#[0-9a-f]{6}$/i.test(paint) ? {paint: paint.toLowerCase()} : {}), ...(v.storeys === 2 ? {storeys: 2 as const} : {}),
-      ...(v.canopySoffitM !== undefined ? {canopySoffitM: r2(v.canopySoffitM)} : {})};
+      ...(v.canopySoffitM !== undefined ? {canopySoffitM: r2(v.canopySoffitM)} : {}), ...(v.signs ? {signs: mapSignSlots(v.signs, r2)} : {})};
   });
   // Left to right along the street: by the projection on the face's own viewer-right direction (the first bay's).
   if (bays.length > 1) {

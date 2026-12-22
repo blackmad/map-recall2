@@ -8,6 +8,7 @@
  * terra/facade-component-contract: the model selects and classifies, a
  * compiler builds geometry.
  */
+import type {LuifelIntent} from './luifel.ts';
 import {ERKER_PLANS, type ErkerPlan} from './erkerPlan.ts';
 import type {RosetteIntent} from './rosettes.ts';
 import type {BoxBalconyIntent} from '../blockBuilding/boxBalcony.ts';
@@ -1255,7 +1256,9 @@ export interface ShopAwningIntent { style: typeof AWNING_STYLES[number]; colour:
    * window sills, measured on the strip; the canopy and the shop-glass head drop to keep it (Jan Evertsenstraat 9-33: the
    * sign band over the canopy). Default: the canopy sits 2 cm over the glass head the ground storey gives.
    */
-  wallCourses?: number }
+  wallCourses?: number;
+  /** Rigid canopy only: the deep 1925-27 shop canopy with its edge, rooflight and sign bays (luifel.ts). Absent = the plain slab. */
+  luifel?: LuifelIntent }
 
 /** `band`: a second brick colour for banding and relieving arches (lintel bands become brick stripes). */
 export interface PaletteIntent {

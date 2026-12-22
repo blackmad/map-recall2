@@ -19,6 +19,7 @@
 import { MarketLayer, marketsFlag } from './marketLayer';
 import { TerraceLayer, terraceLayerFlag } from './terraceLayer';
 import { FlagLayer, flagMastsOn } from './flagLayer';
+import { chunkFrontsOn } from '../ownGround/chunkBases';
 import { segmentsOf, tilesPublishEnabled } from '../segmentedGrouping';
 
 const W = () => globalThis as any;
@@ -212,7 +213,9 @@ export class CityExtras {
       // Terraces only when the flag built them: off, the staging is exactly as before (four steps).
       ...(this.terraces ? [() => this.terraces!.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat))] : []),
       ...(this.flags ? [() => this.flags!.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat))] : []),
-      () => this.signature?.setGroundBase?.((anchor: [number, number], halfM: number, id?: string) => (id && ground.modelBase ? ground.modelBase(id, anchor, halfM) : ground.pointBase(anchor, halfM)), (id: string) => ground.modelSlope?.(id) ?? null),
+      () => this.signature?.setGroundBase?.((anchor: [number, number], halfM: number, id?: string) => (id && ground.modelBase ? ground.modelBase(id, anchor, halfM) : ground.pointBase(anchor, halfM)), (id: string) => ground.modelSlope?.(id) ?? null,
+        // Street chunks stand on the street side's level, as the buildings and their live shops do (ownGround/chunkBases.ts).
+        chunkFrontsOn() ? { base: (ring: [number, number][]) => ground.footprintBase(ring), foot: (lngLat: [number, number]) => ground.pointBase(lngLat) } : null),
     ];
     do steps[this.hookStep++](); while (!staged && this.hookStep < steps.length);
     if (this.hookStep >= steps.length) { this.hookedGround = ground; this.hookingGround = null; }

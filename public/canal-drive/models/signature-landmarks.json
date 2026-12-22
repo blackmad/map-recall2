@@ -320226,7 +320226,9 @@
         "blue": "#6a7b89",
         "dark": "#2c2f32",
         "slate": "#525558",
-        "red": "#c43b31"
+        "red": "#c43b31",
+        "copper": "#46545f",
+        "ochre": "#75645d"
       },
       "attribution": {
         "title": "Kinkerstraat 265-313 (1992 housing-over-shops block)",
@@ -320404,9 +320406,9 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -52.10894012451172,
+          -51.919708251953125,
           0,
-          -34.022056579589844
+          -33.85676956176758
         ],
         "max": [
           49.878700256347656,
@@ -320425,24 +320427,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 101.98764038085938,
+        "widthMetres": 101.79840850830078,
         "heightMetres": 18.18600082397461,
-        "depthMetres": 78.7046890258789,
-        "depthCoverage": 0.7738907475504317
+        "depthMetres": 78.53940200805664,
+        "depthCoverage": 0.7722655064705668
       },
-      "triangles": 19627,
-      "bytes": 262452,
+      "triangles": 21007,
+      "bytes": 278560,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "4809a8303a67584a",
-        "buildVersion": 2,
-        "bytes": 101816,
-        "triangles": 6620
+        "sourceHash": "d6da91362de20514",
+        "buildVersion": 3,
+        "bytes": 118448,
+        "triangles": 7580,
+        "far": true
       },
       "lod2": {
-        "sourceHash": "4809a8303a67584a",
+        "sourceHash": "d6da91362de20514",
         "buildVersion": 6,
-        "bytes": 12688,
+        "bytes": 12980,
         "triangles": 396,
         "cap": 400
       }
@@ -320489,7 +320492,8 @@
         "ochre": "#c2a866",
         "greyBrick": "#9a8f8c",
         "dark": "#2d3234",
-        "slate": "#575a5c"
+        "slate": "#575a5c",
+        "copper": "#75645d"
       },
       "attribution": {
         "title": "Kinkerstraat 227-263 (1983 housing-over-shops arcade block)",
@@ -321095,20 +321099,20 @@
         "depthMetres": 57.023298263549805,
         "depthCoverage": 0.6280098927703723
       },
-      "triangles": 13451,
-      "bytes": 186880,
+      "triangles": 13893,
+      "bytes": 195528,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "104704cdd2206b24",
+        "sourceHash": "26dcb38f6995fdc7",
         "buildVersion": 2,
-        "bytes": 80120,
-        "triangles": 4738
+        "bytes": 83380,
+        "triangles": 4827
       },
       "lod2": {
-        "sourceHash": "104704cdd2206b24",
+        "sourceHash": "26dcb38f6995fdc7",
         "buildVersion": 6,
-        "bytes": 12848,
-        "triangles": 396,
+        "bytes": 12608,
+        "triangles": 393,
         "cap": 400
       }
     },
@@ -321164,7 +321168,9 @@
         "frame": "#eaede8",
         "blue": "#84a5b6",
         "dark": "#2d3033",
-        "slate": "#525558"
+        "slate": "#525558",
+        "ochre": "#75645d",
+        "copper": "#5b6570"
       },
       "attribution": {
         "title": "Kinkerstraat 109-161 (1989 two-storey arcade housing block)",
@@ -321772,20 +321778,20 @@
         "depthMetres": 62.88401222229004,
         "depthCoverage": 0.490897831555738
       },
-      "triangles": 14930,
-      "bytes": 203960,
+      "triangles": 15920,
+      "bytes": 219784,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "0758e799c9e16399",
+        "sourceHash": "77d4619a3e9fd6db",
         "buildVersion": 2,
-        "bytes": 85668,
-        "triangles": 5189
+        "bytes": 88540,
+        "triangles": 5248
       },
       "lod2": {
-        "sourceHash": "0758e799c9e16399",
+        "sourceHash": "77d4619a3e9fd6db",
         "buildVersion": 6,
-        "bytes": 15360,
-        "triangles": 526,
+        "bytes": 16224,
+        "triangles": 537,
         "cap": 400
       }
     },
@@ -321838,7 +321844,8 @@
         "frame": "#eeefe6",
         "red": "#7b3940",
         "dark": "#2d3033",
-        "slate": "#55585a"
+        "slate": "#55585a",
+        "ochre": "#75645d"
       },
       "attribution": {
         "title": "Kinkerstraat 173-225 (1982 arcade housing block with cream penthouse pavilions)",
@@ -322294,20 +322301,20 @@
         "depthMetres": 69.63611602783203,
         "depthCoverage": 0.5283468590882551
       },
-      "triangles": 14145,
-      "bytes": 197320,
+      "triangles": 14971,
+      "bytes": 209676,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "56145c072947227d",
+        "sourceHash": "b3879ea756db52a6",
         "buildVersion": 2,
-        "bytes": 77792,
-        "triangles": 4868
+        "bytes": 81452,
+        "triangles": 5060
       },
       "lod2": {
-        "sourceHash": "56145c072947227d",
+        "sourceHash": "b3879ea756db52a6",
         "buildVersion": 6,
-        "bytes": 12280,
-        "triangles": 379,
+        "bytes": 11872,
+        "triangles": 353,
         "cap": 400
       }
     },

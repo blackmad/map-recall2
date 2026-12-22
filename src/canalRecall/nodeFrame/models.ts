@@ -189,12 +189,12 @@ export function typeInstanceMatrices(f: GeoFrame, instances: readonly TypeInstan
  * signature-landmarks-source.js _chunkPandMeshes does), and per primitive the separated vertex → pand owner (null on a
  * primitive without `pandRanges`). The draws modelDraws makes from it come one per primitive, in order.
  */
-export async function separateChunkPands(g: GlbScene): Promise<{ scene: GlbScene; owners: (Int32Array | null)[] }> {
-  const { separatePands } = await import('../ownGround/chunkBases.ts');
-  const owners: (Int32Array | null)[] = [];
+export async function separateChunkPands(g: GlbScene): Promise<{ scene: GlbScene; owners: (Int32Array | null)[]; feet: number[][] }> {
+  const { separatePands, footVertices } = await import('../ownGround/chunkBases.ts');
+  const owners: (Int32Array | null)[] = [], feet: number[][] = [];
   const primitives = g.primitives.map(p => {
     const ranges = p.extras?.pandRanges as [number, number, number][] | undefined;
-    if (!Array.isArray(ranges) || !ranges.length) { owners.push(null); return p; }
+    if (!Array.isArray(ranges) || !ranges.length) { owners.push(null); feet.push([]); return p; }
     const sep = separatePands(p.indices, p.positions.length / 3, ranges);
     const remap = (a: Float32Array | null, n: number): Float32Array | null => {
       if (!a) return null;
@@ -203,19 +203,21 @@ export async function separateChunkPands(g: GlbScene): Promise<{ scene: GlbScene
       return out;
     };
     owners.push(sep.owner);
-    return { ...p, positions: remap(p.positions, 3)!, normals: remap(p.normals, 3), uvs: remap(p.uvs, 2), colors: remap(p.colors, 4), indices: sep.index };
+    const at = remap(p.positions, 3)!, n = remap(p.normals, 3);
+    feet.push(n ? footVertices(sep.owner, i => at[i * 3 + 1], i => n[i * 3 + 1]) : []);
+    return { ...p, positions: at, normals: n, uvs: remap(p.uvs, 2), colors: remap(p.colors, 4), indices: sep.index };
   });
-  return { scene: { ...g, primitives }, owners };
+  return { scene: { ...g, primitives }, owners, feet };
 }
 
 /**
  * Per-pand bases for a placed street chunk (signature-landmarks-source.js _applyChunkPandBases, full level): each pand
- * stands on the lowest relief under its ground-level vertices (chunkBases.ts groundVertices, `pointBase(lngLat, 0)`),
+ * stands on the street side's level (`front`), or the lowest relief under its ground-level vertices (chunkBases.ts groundVertices, `pointBase(lngLat, 0)`),
  * lifting its own vertices; the holder stays at street level. `draws` are modelDraws' output for the separated scene
  * placed at base 0. Returns false (nothing lifted) where a ground point has no relief yet, as the game waits.
  */
-export async function liftChunkPands(draws: readonly WorldDraw[], owners: readonly (Int32Array | null)[], base: (x: number, y: number) => number | undefined): Promise<boolean> {
-  const { groundVertices } = await import('../ownGround/chunkBases.ts');
+export async function liftChunkPands(draws: readonly WorldDraw[], owners: readonly (Int32Array | null)[], base: (x: number, y: number) => number | undefined, front?: { base: (pand: number) => number | null | undefined; feet: readonly (readonly number[])[] }): Promise<boolean> {
+  const { groundVertices, drapeFeet } = await import('../ownGround/chunkBases.ts');
   const bases = new Map<number, number>();
   for (let k = 0; k < draws.length; k++) {
     const owner = owners[k];
@@ -227,11 +229,14 @@ export async function liftChunkPands(draws: readonly WorldDraw[], owners: readon
       bases.set(pand, Math.min(bases.get(pand) ?? Infinity, z));
     }
   }
+  // The street side's level (chunkBases.ts, `?chunkFronts`), feet down to the relief, as the game does.
+  if (front) for (const [pand, low] of bases) { const z = front.base(pand); if (z === undefined) return false; if (z !== null && z > low) bases.set(pand, z); }
   for (let k = 0; k < draws.length; k++) {
     const owner = owners[k];
     if (!owner) continue;
-    const P = draws[k].positions;
+    const P = draws[k].positions, feet = front?.feet[k] ?? [];
     for (let i = 0; i < owner.length; i++) { const d = owner[i] >= 0 ? bases.get(owner[i]) ?? 0 : 0; if (d) P[i * 3 + 2] += d; }
+    if (feet.length) drapeFeet(P, feet, owner, [0, 0, 1], pand => bases.get(pand) ?? 0, j => base(P[feet[j] * 3], P[feet[j] * 3 + 1]) ?? NaN);
   }
   return true;
 }

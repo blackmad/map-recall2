@@ -14,7 +14,7 @@
 import * as T from 'three';
 import type {FitReport} from './fit.ts';
 import type {FrontIntent, RetailSlotIntent, ShopfrontIntent} from './intent.ts';
-import {RETAIL_BAY_DEFAULT_DEPTH_M} from '../retailBays/types.ts';
+import {RETAIL_BAY_DEFAULT_DEPTH_M, mapSignSlots, type SignSlots} from '../retailBays/types.ts';
 
 export const RETAIL_VOID = {
   /** Void depth behind the facade when the footprint allows (m): the contract's default. */
@@ -43,7 +43,7 @@ export const RETAIL_VOID = {
 } as const;
 
 /** One open retail bay of a front: facade x (`leftM`, `widthM`), heights over the facade's ground, as the fit lays it. */
-export interface RetailVoid {id: string; leftM: number; widthM: number; bottomM: number; heightM: number; depthM: number; storeys: 1 | 2; canopySoffitM?: number}
+export interface RetailVoid {id: string; leftM: number; widthM: number; bottomM: number; heightM: number; depthM: number; storeys: 1 | 2; canopySoffitM?: number; signs?: SignSlots}
 
 /** The slot's object form (`true` = every default). */
 export const slotOf = (s: RetailSlotIntent | true): RetailSlotIntent => (s === true ? {} : s);
@@ -122,7 +122,7 @@ export interface FrameRetailVoid {
   a: [number, number, number]; b: [number, number, number];
   /** Horizontal outward normal of the facade, [x, z] in the target frame. */
   outward: [number, number];
-  heightM: number; depthM: number; storeys: 1 | 2; canopySoffitM?: number; paint?: string;
+  heightM: number; depthM: number; storeys: 1 | 2; canopySoffitM?: number; signs?: SignSlots; paint?: string;
 }
 
 /**
@@ -140,7 +140,7 @@ export function retailVoidsInFrame(group: T.Object3D, fit: FitReport, toFrame: T
     const at = (x: number, y: number): [number, number, number] => { const v = new T.Vector3(x, y, 0).applyMatrix4(m); return [r4(v.x), r4(v.y), r4(v.z)]; };
     const n = new T.Vector3(0, 0, 1).transformDirection(m), l = Math.hypot(n.x, n.z) || 1;
     for (const v of f.retailVoids) out.push({pandId, frontId: f.id, id: v.id, a: at(v.leftM, v.bottomM), b: at(v.leftM + v.widthM, v.bottomM), outward: [r4(n.x / l), r4(n.z / l)],
-      heightM: v.heightM, depthM: v.depthM, storeys: v.storeys, ...(v.canopySoffitM !== undefined ? {canopySoffitM: r4(v.canopySoffitM - v.bottomM + at(v.leftM, v.bottomM)[1])} : {}), ...(paintOf(f.id) ? {paint: paintOf(f.id)} : {})});
+      heightM: v.heightM, depthM: v.depthM, storeys: v.storeys, ...(v.canopySoffitM !== undefined ? {canopySoffitM: r4(v.canopySoffitM - v.bottomM + at(v.leftM, v.bottomM)[1])} : {}), ...(v.signs ? {signs: mapSignSlots(v.signs, y => r4(y - v.bottomM + at(v.leftM, v.bottomM)[1]))} : {}), ...(paintOf(f.id) ? {paint: paintOf(f.id)} : {})});
   }
   return out;
 }

@@ -23,7 +23,7 @@ import {unobservedHouse, type GableType} from '../facade/houseRecord.ts';
 import {measured, type Observation} from '../facade/evidence.ts';
 import type {BuildingFacts, FrontFacts} from './facts.ts';
 import {pointInRing, roofHeightAt} from './facts.ts';
-import {PARTY_DORMER_FASCIA, PLATFORM_BALCONY_STYLES, groundPaint, ZINC_BAND, swatch, DIMINISHING_WINDOW_HEIGHTS, DARK_TYMPANUM_K, ORIEL, TIMBER_DORMER, type CanalHouseIntent, type OrielConsoleCorbel, type FrontIntent, type GableIntent, type ShopSign} from './intent.ts';
+import {PARTY_DORMER_FASCIA, PLATFORM_BALCONY_STYLES, groundPaint, ZINC_BAND, swatch, DIMINISHING_WINDOW_HEIGHTS, DARK_TYMPANUM_K, ORIEL, TIMBER_DORMER, type CanalHouseIntent, type OrielConsoleCorbel, type FrontIntent, type GableIntent, type ShopAwningIntent, type ShopSign} from './intent.ts';
 import {cleanRoof, type RoofCleanupReport} from './roofCleanup.ts';
 import {gableOrnaments} from './gableOrnament.ts';
 import {entablatureCornice} from './entablature.ts';
@@ -32,6 +32,7 @@ import type {CanalhouseOrnament} from '../canalhouseRecipes.ts';
 import {rosetteOrnaments, rosettesInPlaceOfWindows} from './rosettes.ts';
 import {planStoop, stoopBlocks, type StoopPlan} from './stoop.ts';
 import {RETAIL_VOID, retailFanlight, retailSlotShop, retailVoidFit, type RetailVoid} from './retailSlot.ts';
+import {LUIFEL, luifelSignSlots, type LuifelIntent} from './luifel.ts';
 
 /** Projection of a stone-faced tower's facing (`towers[].finish: 'stone'`): two of the kit's 4.5 cm relief steps (window sheets
  *  stand 4.5 / 9 / 13.5 cm proud, geometryAudit floatTol), past the audit's 2-8 cm near-z-fight band and its 3 cm zfight-tight. */
@@ -212,7 +213,9 @@ export interface FitReport {
         /** `palette.glassBlock`: the band's measured colour (its own material, a measured tint). */
         colour?: string;
         /** `awning.glassBlocks.panel`: the band is a flat painted panel of this measured colour (no glass, no grid). */
-        panel?: string}};
+        panel?: string};
+      /** `awning.luifel`: the deep canopy (luifel.ts), drawn in place of the plain slab. */
+      luifel?: LuifelIntent};
     /** Brick lisenes (`lisenes`), facade x; `party` marks the end whose outer face follows the party plane. */
     lisenes?: {leftM: number; widthM: number; bottomM: number; topM: number; party: 'start' | 'end' | null}[];
     /** Multi-bay erker (facade x): its stack's top, plan and cap. */
@@ -687,7 +690,7 @@ function layoutFront(f: FrontIntent, width: number, heightTop: number, era: {pre
       const sills = [...openings.filter(o => /^s1-b\d+[ab]?$/.test(o.id)).map(o => o.bottomM), ...(boxRows.has(1) ? [boxRows.get(1)!.bottom] : [])];
       if (sills.length) {
         const canopyTop = Math.min(...sills) - (aw.wallCourses ?? 0) * COURSE_M - (rows ? rows * DE_BAARSJES.glassBlockM + 0.02 : 0);
-        top = Math.min(top, canopyTop - RIGID_CANOPY.thicknessM - RIGID_CANOPY.clearM);
+        top = Math.min(top, canopyTop - RIGID_CANOPY.thicknessM - RIGID_CANOPY.clearM - luifelStripM(aw));
         if (top - bottom < 1.8) warnings.push(`${f.id}: the measured canopy line leaves ${round(top - bottom, 2)} m of shop glass`);
       } else warnings.push(`${f.id}: awning wallCourses/glassBlocks rows need first-storey windows; canopy left at the glass head`);
     }
@@ -1700,7 +1703,7 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
         ...(cornerEnd ? {corner: {role: cornerEnd.role, ...(cornerEnd.role === 'owner' ? {plan: corner!.plan, walls: corner!.walls} : {})}} : {})}))} : {}),
       ...(extraTowers.length ? {towers: [...(towerSpan ? Array.from({length: count}, (_, m) => ({leftM: round(flipX(place(m, towerSpan![0], towerSpan![1] - towerSpan![0]), towerSpan![1] - towerSpan![0])), widthM: round(towerSpan![1] - towerSpan![0]), bottomM: round(bodyEaves), topM: towerTop, cap: cornerEnd ? corner!.cap : front.tower!.cap, ...(cornerEnd ? {corner: {role: cornerEnd.role, ...(cornerEnd.role === 'owner' ? {plan: corner!.plan, walls: corner!.walls} : {})}} : {})})) : []), ...extraTowers.flatMap(x => Array.from({length: count}, (_, m) => ({leftM: round(flipX(place(m, x.span[0], x.span[1] - x.span[0]), x.span[1] - x.span[0])), widthM: round(x.span[1] - x.span[0]), bottomM: round(bodyEaves), topM: x.top, cap: x.t.cap, ...(x.t.finish === 'stone' ? {finish: 'stone' as const} : {})})))]} : {}), ...(measuredEaves !== undefined ? {measuredEaves: true} : {}),
       ...(canopy ? {canopy} : {}),
-      ...(retailVoids ? {retailVoids: canopy ? retailVoids.map(v => ({...v, canopySoffitM: canopy.bottomM})) : retailVoids} : {}),
+      ...(retailVoids ? {retailVoids: canopy ? retailVoids.map(v => ({...v, canopySoffitM: canopy.bottomM, ...(canopy.luifel ? {signs: luifelSignSlots(canopy.luifel.edge, canopy.bottomM)} : {})})) : retailVoids} : {}),
       ...(lisenes ? {lisenes} : {}),
       ...(erker?.oriel ? {erker: {leftM: round(flipX(erker.leftM, erker.widthM)), widthM: erker.widthM, frontWidthM: erker.oriel.frontWidthM, depthM: erker.oriel.depthM, topM: erker.topM, cap: 'none' as const,
         oriel: {paintedStoreys: erker.oriel.paintedStoreys, ...(erker.oriel.paintFrom !== undefined ? {paintFrom: erker.oriel.paintFrom} : {}), console: erker.oriel.console, footM: erker.oriel.footM, storeys: erker.storeys, ...(erker.oriel.consoleCorbel ? {consoleCorbel: erker.oriel.consoleCorbel} : {}), ...(erker.oriel.twinLeftM !== undefined ? {twinLeftM: round(flipX(erker.oriel.twinLeftM, erker.widthM))} : {})}}}
@@ -1909,7 +1912,7 @@ export function consoleSill(o: CanalhouseOpening, id: string, width: number) {
 /** Rigid canopy of one front (facade x): its own height at the shop-glass head, or its `continuity.canopy` group's (facts.canopyM). */
 function rigidCanopy(front: FrontIntent, layout: Layout, width: number, mirrored: boolean, fascia: FasciaRect | undefined, group: {bottomM: number; joinLeft: boolean; joinRight: boolean} | undefined, warnings: string[], glassBlockColour?: string): NonNullable<FitReport['fronts'][number]['canopy']> {
   const aw = front.shopfront!.awning!, c = RIGID_CANOPY;
-  const bottom = group?.bottomM ?? canopyHead(layout, fascia);
+  const bottom = group?.bottomM ?? round(canopyHead(layout, fascia) + luifelStripM(aw));
   const from = (aw.extent?.from ?? 0) * width, to = (aw.extent?.to ?? 1) * width;
   const left = group?.joinLeft ? 0 : Math.max(c.endInsetM, Math.min(from, to)), right = group?.joinRight ? width : Math.min(width - c.endInsetM, Math.max(from, to));
   const sill = Math.min(Infinity, ...layout.openings.filter(o => /^s1-/.test(o.id)).map(o => o.bottomM));
@@ -1920,13 +1923,16 @@ function rigidCanopy(front: FrontIntent, layout: Layout, width: number, mirrored
   if (aw.glassBlocks) {
     const rows = typeof aw.glassBlocks === 'object' ? aw.glassBlocks.rows : 0, panel = typeof aw.glassBlocks === 'object' ? aw.glassBlocks.panel : undefined;
     const b0 = bottom + c.thicknessM + 0.02, b1 = rows ? Math.min(b0 + rows * DE_BAARSJES.glassBlockM, (Number.isFinite(sill) ? sill : Infinity) - 0.05) : Math.min(b0 + 1.1, (Number.isFinite(sill) ? sill : b0 + 1.1) - 0.08);
-    const gl = left + (group?.joinLeft ? 0.25 : 0.05), gr = right - (group?.joinRight ? 0.25 : 0.05);
+    // The brick pier between two bands is half a brick wide on 43-73; the light-jointed bands and the white cladding run on past it.
+    const pier = aw.luifel && (panel || aw.luifel.joints !== 'dark') ? 0.07 : 0.25, gl = left + (group?.joinLeft ? pier : 0.05), gr = right - (group?.joinRight ? pier : 0.05);
     if (b1 - b0 < 0.4 || gr - gl < 0.6) warnings.push(`${front.id}: no room for the glass-block band (${round(b1 - b0, 2)} m high, ${round(gr - gl, 2)} m wide)`);
     else glassBlocks = {leftM: round(mirrored ? width - gr : gl), widthM: round(gr - gl), bottomM: round(b0), topM: round(b1), cellM: 0.2, ...(rows && glassBlockColour ? {colour: swatch(glassBlockColour)} : {}), ...(panel ? {panel: swatch(panel)} : {})};
   }
   return {leftM: round(mirrored ? width - right : left), widthM: round(right - left), bottomM: round(bottom), projectM: c.projectM, thicknessM: c.thicknessM, fasciaM: c.fasciaM, fasciaDepthM: c.fasciaDepthM,
-    partyStart: !!(mirrored ? group?.joinRight : group?.joinLeft), partyEnd: !!(mirrored ? group?.joinLeft : group?.joinRight), colour: swatch(aw.colour), fasciaColour: swatch(aw.fasciaColour ?? aw.colour), ...(glassBlocks ? {glassBlocks} : {})};
+    partyStart: !!(mirrored ? group?.joinRight : group?.joinLeft), partyEnd: !!(mirrored ? group?.joinLeft : group?.joinRight), colour: swatch(aw.colour), fasciaColour: swatch(aw.fasciaColour ?? aw.colour), ...(glassBlocks ? {glassBlocks} : {}), ...(aw.luifel ? {projectM: LUIFEL.projectM, luifel: aw.luifel} : {})};
 }
+/** The frosted strip a `nose` luifel keeps between the shop head and its soffit (0 for every other canopy). */
+const luifelStripM = (aw: ShopAwningIntent) => (aw.luifel?.edge === 'nose' ? LUIFEL.strip.heightM : 0);
 /** Underside of a rigid canopy: 2 cm over the shop-glass head, or over the fascia board when the shop has one. */
 const canopyHead = (layout: Layout, fascia: FasciaRect | undefined) => round((fascia ? fascia.bottomM + fascia.heightM : layout.shopGlass![1]) + RIGID_CANOPY.clearM);
 

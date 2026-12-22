@@ -373,7 +373,9 @@ export function houseIntents(face: BlockFaceIntent, load: TypeLoader = defaultTy
 }
 
 /** The street front of a face house that carries a rigid canopy, if any. */
-export const rigidCanopyFront = (intent: CanalHouseIntent, street: string) => intent.fronts.find(f => f.street === street && (f.shopfront?.awning ?? (typeof f.retailSlot === 'object' ? f.retailSlot.awning : undefined))?.style === 'rigid');
+export const rigidCanopyFront = (intent: CanalHouseIntent, street: string) => intent.fronts.find(f => f.street === street && hasRigidCanopy(f));
+/** A front with a rigid canopy, stated by its shopfront or by its open shop slot. */
+export const hasRigidCanopy = (f: CanalHouseIntent['fronts'][number] | undefined) => (f?.shopfront?.awning ?? (typeof f?.retailSlot === 'object' ? f.retailSlot.awning : undefined))?.style === 'rigid';
 
 /** Problems with `continuity.canopy`: adjacent members in street order, each with a rigid canopy on the face street, evidence. */
 function canopyProblems(face: BlockFaceIntent, intents: CanalHouseIntent[]): string[] {

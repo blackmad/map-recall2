@@ -12,6 +12,8 @@
  * The sun's shadow map covers the box the game fits about the view centre (shadow.ts).
  */
 import { modelBaseOf } from '../ownGround/modelBases.ts';
+import { chunkFrontsOn } from '../ownGround/chunkBases.ts';
+import { frontBase } from '../ownGround/placement.ts';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { CameraFrame } from '../ownMap/mapCamera.ts';
@@ -389,7 +391,11 @@ export async function renderNodeFrame(view: NodeView, opts: NodeFrameOptions): P
           const [lng, lat] = lngLatOfWorld(gf, x, y), [lx, ly] = toLocal(lng, lat);
           if (!ground.store.reliefCovered(lx, ly)) return 0;
           return ground.store.hasRelief(lx, ly) ? height(lx, ly) : undefined;
-        });
+        }, chunkFrontsOn() ? { feet: chunk.feet, base: pand => {
+          const ring = (spec as { chunkPands?: { footprint?: [number, number][][] }[] }).chunkPands?.[pand]?.footprint?.[0]?.map(p => toLocal(p[0], p[1]));
+          if (!ring || !ground.store.reliefCovered(ring[0][0], ring[0][1])) return null;
+          return ring.every(p => ground.store.hasRelief(p[0], p[1])) ? frontBase(ring, height).base : undefined;
+        } } : undefined);
         if (lifted) N.chunkPands = (N.chunkPands ?? 0) + 1;
         else for (const dr of md) for (let i = 2; i < dr.positions.length; i += 3) dr.positions[i] += base;
       }

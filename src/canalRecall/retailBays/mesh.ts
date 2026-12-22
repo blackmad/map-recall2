@@ -2,7 +2,8 @@
 // mesher (threeBuildingMesh.ts) hands each piece to retailFrontOn with the piece as the only wall.
 import { bayTenantsOn, retailBaysOn } from './flag.js';
 import { bayEdge, bayLengthM, clipUnitToBay, M_PER_DEG_LAT, mPerDegLng, pointOnBay, type BayEdge } from './frame.js';
-import type { RetailBay, LngLat } from './types.js';
+import { mapSignSlots, type RetailBay, type LngLat } from './types.js';
+import type { SignBayIn } from './signBay.js';
 
 /** The bay range's suffix in a walls chunk: drawn only while the covering model hides the pand. */
 export const RETAIL_BAY_SUFFIX = ':bay';
@@ -79,9 +80,9 @@ export function bayFronts(bays: readonly RetailBay[], front: BayFrontIn | undefi
   bays.forEach((bay, k) => {
     if (bay.mode !== 'open') return;
     const L = bayLengthM(bay);
-    const units = (front?.units ?? []).flatMap((u, i) => { const c = clipUnitToBay(bay, u.s); return c ? [{ u, i, s0: along(bay, [c[0], c[1]]), s1: along(bay, [c[2], c[3]]) }] : []; }).sort((p, q) => p.s0 - q.s0);
+    const units = (front?.units ?? []).flatMap((u, i) => { const c = clipUnitToBay(bay, u.s, undefined, bay.setbackM ? 4 + bay.setbackM : undefined); return c ? [{ u, i, s0: along(bay, [c[0], c[1]]), s1: along(bay, [c[2], c[3]]) }] : []; }).sort((p, q) => p.s0 - q.s0);
     if (!tenants) {
-      plan.push({ bay, k, pieces: front && units.length > 1 ? units.map(({ u, s0, s1 }) => ({ key: 'legacy', u, s0, s1 })) : [{ key: front ? 'own' : 'vacant', s0: 0, s1: L }] });
+      plan.push({ bay, k, pieces: front && units.length > (bay.setbackM && (front.units?.length ?? 0) > 1 ? 0 : 1) ? units.map(({ u, s0, s1 }) => ({ key: 'legacy', u, s0, s1 })) : [{ key: front ? 'own' : 'vacant', s0: 0, s1: L }] });
       return;
     }
     // Lane bay-tenants (`?bayTenants=0` off): a pand with units hands each bay to the units that reach it, stretched to
@@ -123,22 +124,25 @@ export function bayFronts(bays: readonly RetailBay[], front: BayFrontIn | undefi
     const raised = bay.y0 >= RAISED_BAY_SILL_M, y0 = raised ? 0 : bay.y0, sill = raised ? { sillM: bay.y0 } : {};
     const groundM = bay.y1 - y0, mid = (s0: number, s1: number) => pointOnBay(bay, (s0 + s1) / 2);
     const paint = bay.paint ? { paint: bay.paint } : {};
+    // The bay's sign slots, over the piece's own base; a piece whose sign hangs on another one keeps only its plain head.
+    const signs = (silent: boolean): { signBay?: SignBayIn } => bay.signs ? { signBay: { ...mapSignSlots(bay.signs, y => y - y0), ...(silent ? { quiet: true as const } : {}) } } : {};
     pieces.forEach((p, j) => {
-      let f: BayFrontIn;
+      let f: BayFrontIn, silent = !front || p.key === 'vacant';
       if (!front || p.key === 'vacant') f = { template: VACANT_BAY_TEMPLATE, at: mid(p.s0, p.s1), neutral: true, ...paint };
       else if (p.key === 'legacy' && p.u) {
         const u = p.u;
         f = isOwn(u) ? { ...strip(front), at: mid(p.s0, p.s1) } : { template: u.template, at: mid(p.s0, p.s1), ...(u.word ? { word: u.word } : {}), ...(u.logo ? { logo: u.logo } : {}), ...(front.letters !== undefined ? { letters: front.letters } : {}), ...(front.shopRoom !== undefined ? { shopRoom: front.shopRoom } : {}), ...paint };
       } else {
-        const sign = signOf.get(p.key), quiet = !tenants ? (signBay && signBay !== bay) : !(sign && sign.k === k && sign.j === j);
+        const sign = signOf.get(p.key), quiet = !bay.signs?.main?.each && !!(!tenants ? (signBay && signBay !== bay) : !(sign && sign.k === k && sign.j === j));
         const u = p.key === 'own' ? undefined : p.u!;
         const base: BayFrontIn = u
           ? { template: u.template, at: mid(p.s0, p.s1), ...(u.word ? { word: u.word } : {}), ...(u.logo ? { logo: u.logo } : {}), ...(front.letters !== undefined ? { letters: front.letters } : {}), ...(front.shopRoom !== undefined ? { shopRoom: front.shopRoom } : {}), ...paint }
           : { ...strip(front), at: mid(p.s0, p.s1), ...(front.paint || front.chain ? {} : paint) };
+        silent = quiet;
         f = quiet ? { ...base, ...quietFront(base, bayTenantsOn(), k) } : base;
         if (bayTenantsOn()) f = { ...f, bayAt: k };
       }
-      out.push({ edge: piece(bay, p.s0, p.s1, origin), front: { ...f, meet: 'both', minSpanM: BAY_MIN_SPAN_M, ...sill, ...(bay.clearM !== undefined ? { bayClearM: bay.clearM } : {}) }, y0, groundM, pandBay: k });
+      out.push({ edge: piece(bay, p.s0, p.s1, origin), front: { ...f, meet: 'both', minSpanM: BAY_MIN_SPAN_M, ...sill, ...signs(silent), ...(bay.clearM !== undefined ? { bayClearM: bay.clearM } : {}) }, y0, groundM, pandBay: k });
     });
   }
   return out;

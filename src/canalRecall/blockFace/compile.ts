@@ -24,7 +24,7 @@ import {compileChunk, chunkFrame} from '../streetChunks/compileChunk.ts';
 import {findContacts} from '../streetChunks/party.ts';
 import {fitEaves, shiftFactsHeights} from '../streetChunks/ground.ts';
 import type {ChunkResult} from '../streetChunks/types.ts';
-import {houseIntents, rigidCanopyFront, type BlockFaceIntent} from './intent.ts';
+import {hasRigidCanopy, houseIntents, rigidCanopyFront, type BlockFaceIntent} from './intent.ts';
 import type {CanalHouseIntent} from '../buildingRecipe/intent.ts';
 import {addInferredRear, type RearReport} from './rear.ts';
 import {flankOptions, kitFlanksOn, outsideRings} from './flankNeighbours.ts';
@@ -681,7 +681,7 @@ function facePlanner(face: BlockFaceIntent, factsByPand: Map<string, BuildingFac
       const idx = g.pands.map(p => face.houses.findIndex(h => h.pandId === p));
       // Every canopy front of a member on the face street (house modules of one pand, left to right), at its own height.
       const members = idx.flatMap(i => {
-        const street = intents[i].fronts.filter(f => f.street === face.street), rigid = (k: number) => street[k]?.shopfront?.awning?.style === 'rigid';
+        const street = intents[i].fronts.filter(f => f.street === face.street), rigid = (k: number) => hasRigidCanopy(street[k]);
         const fit = fitIntent(intents[i], plan.facts[i]).report;
         return street.flatMap((front, k) => {
           if (!rigid(k)) return [];

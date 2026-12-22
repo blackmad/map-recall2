@@ -7,9 +7,17 @@
 // stands on the lowest relief under its own ground-level vertices, the
 // buildings' rule (placement.ts footprintBase), by lifting its range alone.
 //
+// Fronts (2026-12-21, Jan Evertsenstraat 43-142; `?chunkFronts=0` off): the buildings' rule has been frontBase since lane F4
+// (the street side's level, not the yard's), and the live shop fronts in a chunk's open bays follow it. Under the lowest
+// relief a chunk whose yards lie a metre below its street stood a metre low in the pavement, its canopies cut the shops'
+// boards and its first floors came down with it. A pand now takes that same base, and its wall feet reach down to the
+// relief where it lies lower (`footVertices`, `drapeFeet`), as every other building's do.
+//
 // Vertices are welded per primitive, so two houses may share one (identical
 // position/normal/uv at a party wall). `separatePands` gives every pand its
 // own vertices first, so a lift never drags a neighbour's corner along.
+
+import { drapeFoot } from './placement.js';
 
 export type PandRange = readonly [pand: number, firstTriangle: number, triangleCount: number];
 
@@ -97,4 +105,31 @@ export function liftPands(base: Float32Array, owner: Int32Array, dirPerMetre: re
     out[i * 3] += dirPerMetre[0] * d; out[i * 3 + 1] += dirPerMetre[1] * d; out[i * 3 + 2] += dirPerMetre[2] * d;
   }
   return out;
+}
+
+/** `?chunkFronts=0` (CHUNK_FRONTS=0 in Node): chunk pands on the lowest relief under them, as before 2026-12-21. */
+export function chunkFrontsOn(): boolean {
+  const g = globalThis as { location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  return !/[?&]chunkFronts=0\b/.test(g.location?.search ?? '') && g.process?.env?.CHUNK_FRONTS !== '0';
+}
+/** A pand's wall feet: its vertices within this of its lowest one, metres. */
+export const CHUNK_FOOT_TOL_M = 0.02;
+/** The vertices a lowered relief may pull down: at the pand's own ground level, on a face that is not itself a floor
+ *  (`flat(i)`: the normal's share along world up; a shop floor stays level). */
+export function footVertices(owner: Int32Array, up: (i: number) => number, flat: (i: number) => number, tolM = CHUNK_FOOT_TOL_M): number[] {
+  const low = new Map<number, number>(), out: number[] = [];
+  for (let i = 0; i < owner.length; i++) if (owner[i] >= 0) { const z = up(i); if (!(z >= (low.get(owner[i]) ?? Infinity))) low.set(owner[i], z); }
+  for (let i = 0; i < owner.length; i++) if (owner[i] >= 0 && up(i) <= low.get(owner[i])! + tolM && Math.abs(flat(i)) < 0.5) out.push(i);
+  return out;
+}
+/** Lower the lifted feet to the relief under them (placement.ts drapeFoot), in place. Returns the vertices lowered. */
+export function drapeFeet(lifted: Float32Array | Float64Array, feet: readonly number[], owner: Int32Array, dirPerMetre: readonly [number, number, number], delta: (pand: number) => number, relief: (k: number) => number): number {
+  let n = 0;
+  for (let k = 0; k < feet.length; k++) {
+    const i = feet[k], base = delta(owner[i]), d = drapeFoot(0, 0, base, () => relief(k)) - base;
+    if (!(d < 0)) continue;
+    for (let c = 0; c < 3; c++) lifted[i * 3 + c] += dirPerMetre[c] * d;
+    n++;
+  }
+  return n;
 }

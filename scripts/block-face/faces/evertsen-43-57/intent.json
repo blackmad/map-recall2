@@ -58,8 +58,12 @@
        "paint": "black",
        "awning": {
         "style": "rigid",
-        "colour": "#4a4a3c",
-        "fasciaColour": "#4a4a3c"
+        "colour": "#b9b7ae",
+        "fasciaColour": "#d2cfc5",
+        "luifel": {
+         "edge": "gutter",
+         "joints": "dark"
+        }
        },
        "evidence": "strip.jpg 2024-12-06 pand 43: the canopy runs on over dark shop glass"
       }
@@ -117,7 +121,7 @@
      "brick": "#5a4730",
      "wallTint": "measured",
      "whitePoint": "#a8a890",
-     "glassBlock": "#424535"
+     "glassBlock": "#9aa5a3"
     },
     "overrides": {
      "windows": "casement-small-panes"
@@ -127,8 +131,12 @@
       "paint": "black",
       "awning": {
        "style": "rigid",
-       "colour": "#4a4a3c",
-       "fasciaColour": "#4a4a3c",
+       "colour": "#b9b7ae",
+       "fasciaColour": "#d2cfc5",
+       "luifel": {
+        "edge": "gutter",
+        "joints": "dark"
+       },
        "glassBlocks": {
         "rows": 6
        },
@@ -174,7 +182,7 @@
      "brick": "#5c4831",
      "wallTint": "measured",
      "whitePoint": "#a8a993",
-     "glassBlock": "#38392c"
+     "glassBlock": "#9aa5a3"
     },
     "overrides": {
      "windows": "casement-small-panes"
@@ -184,8 +192,12 @@
       "paint": "black",
       "awning": {
        "style": "rigid",
-       "colour": "#4a4a3c",
-       "fasciaColour": "#4a4a3c",
+       "colour": "#b9b7ae",
+       "fasciaColour": "#d2cfc5",
+       "luifel": {
+        "edge": "gutter",
+        "joints": "dark"
+       },
        "glassBlocks": {
         "rows": 6
        },
@@ -223,7 +235,7 @@
      "brick": "#5d4931",
      "wallTint": "measured",
      "whitePoint": "#a7a590",
-     "glassBlock": "#363829"
+     "glassBlock": "#9aa5a3"
     },
     "overrides": {
      "windows": "casement-small-panes"
@@ -233,8 +245,12 @@
       "paint": "black",
       "awning": {
        "style": "rigid",
-       "colour": "#4a4a3c",
-       "fasciaColour": "#4a4a3c",
+       "colour": "#b9b7ae",
+       "fasciaColour": "#d2cfc5",
+       "luifel": {
+        "edge": "gutter",
+        "joints": "dark"
+       },
        "glassBlocks": {
         "rows": 6
        },
@@ -279,7 +295,7 @@
      "brick": "#604c35",
      "wallTint": "measured",
      "whitePoint": "#a7a694",
-     "glassBlock": "#393928"
+     "glassBlock": "#9aa5a3"
     },
     "overrides": {
      "windows": "casement-small-panes"
@@ -289,8 +305,12 @@
       "paint": "black",
       "awning": {
        "style": "rigid",
-       "colour": "#4a4a3c",
-       "fasciaColour": "#4a4a3c",
+       "colour": "#b9b7ae",
+       "fasciaColour": "#d2cfc5",
+       "luifel": {
+        "edge": "gutter",
+        "joints": "dark"
+       },
        "glassBlocks": {
         "rows": 6
        },
@@ -328,7 +348,7 @@
      "brick": "#655139",
      "wallTint": "measured",
      "whitePoint": "#a2a796",
-     "glassBlock": "#474533"
+     "glassBlock": "#9aa5a3"
     },
     "overrides": {
      "windows": "casement-small-panes"
@@ -338,8 +358,12 @@
       "paint": "black",
       "awning": {
        "style": "rigid",
-       "colour": "#4a4a3c",
-       "fasciaColour": "#4a4a3c",
+       "colour": "#b9b7ae",
+       "fasciaColour": "#d2cfc5",
+       "luifel": {
+        "edge": "gutter",
+        "joints": "dark"
+       },
        "glassBlocks": {
         "rows": 6
        },
@@ -460,8 +484,12 @@
        "paint": "black",
        "awning": {
         "style": "rigid",
-        "colour": "#4a4a3c",
-        "fasciaColour": "#4a4a3c"
+        "colour": "#b9b7ae",
+        "fasciaColour": "#d2cfc5",
+        "luifel": {
+         "edge": "gutter",
+         "joints": "dark"
+        }
        },
        "evidence": "strip.jpg 2024-12-06 pand 55: dark shop glass under the canopy"
       }
