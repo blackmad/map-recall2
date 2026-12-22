@@ -4,11 +4,11 @@
 // bare grey wall over a bank that dipped away (David 2026-12-22, Pablo Nerudalaan 52.32323,4.938993: "viaduct still looks weird on the left").
 // Each strip holds the bank up to the track's bed (embankment.ts, as for the road bridges). The relief is only ever raised.
 //
-//   node --import tsx scripts/own-ground/stage-rail-banks.ts --shard=0/8 --out=<file>    # measures the built cells, one shard
+//   node --import tsx scripts/own-ground/stage-rail-banks.ts --shard=0/8 --out=<file>    # measures the built cells, one shard (--at=lat,lng: the cells there; --after: with the strips on)
 //   node --import tsx scripts/own-ground/stage-rail-banks.ts --merge=<file>,<file>,… [--write]
 import { readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { GroundStore, fromLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
+import { GroundStore, fromLocal, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
 import { buildCell } from '../../src/canalRecall/ownGround/groundCell.ts';
 import { RoadIndex } from '../../src/canalRecall/ownGround/roadSurfaces.ts';
 import { BANK_MAX_M, type Embankment } from '../../src/canalRecall/ownGround/embankment.ts';
@@ -21,6 +21,8 @@ const LONG_M = 80, NEAR_M = 8, LINK_M = 5;
 const HALF_M = 2.7, UNDER_BED_M = 0.4, PIECE_M = 12;
 /** The bank ends this far short of a street, a path or water beside it. */
 const CLEAR_M = 0.5;
+/** And short of a track this much lower. A stretch runs on up to RUN_ON_M while the track is still over the ground by its bed and a little. */
+const LOWER_M = 0.5, RUN_ON_M = 10, FLUSH_M = 0.5;
 const STREET = new Set(['carriage', 'parking', 'cycle', 'foot', 'pedestrian', 'driveway']);
 /** x, y, the bed, the bank's room left and right of the way's direction (m from its middle), the way, its station there, bridge. */
 interface Station { x: number; y: number; z: number; high: number; l: number; r: number; way: string; s: number; b: 0 | 1 }
@@ -43,9 +45,10 @@ function heights(layers: Record<string, Mesh | undefined>, names: readonly strin
 const inRing = (r: readonly (readonly number[])[], x: number, y: number): boolean => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; };
 
 async function measure(shard: number, of: number, out: string): Promise<void> {
-  const store = new GroundStore(read, { parks: true, roads: true, rails: true, railBanks: false }); await store.init();
+  const store = new GroundStore(read, { parks: true, roads: true, rails: true, railBanks: process.argv.includes('--after') }); await store.init();
   const list: Station[] = [], datum = -store.sceneZ(0);
-  for (const key of [...store.railCells].sort().filter((_, i) => i % of === shard)) {
+  const near = arg('at')?.split(',').map(Number), only = near && toLocal(near[1], near[0]);
+  for (const key of [...store.railCells].sort().filter((k, i) => { if (!only) return i % of === shard; const [a, b, c, d] = store.cellRect(k); return only[0] > a - 60 && only[0] < c + 60 && only[1] > b - 60 && only[1] < d + 60; })) {
     const cell = buildCell(await store.cellInput(key, 0)), layers = cell.layers as unknown as Record<string, Mesh | undefined>, [x0, y0, x1, y1] = cell.rect;
     const bed = heights(layers, ['ballast']), ground = heights(layers, GROUND), road = new RoadIndex([await store.roadCell(key)], [x0, y0, x1, y1]), water = (await store.waterCell(key))?.polygons ?? [];
     const taken = (x: number, y: number) => { const c = road.classAt(x, y); return (!!c && STREET.has(c)) || water.some(p => inRing(p[0], x, y)); };
@@ -58,7 +61,7 @@ async function measure(shard: number, of: number, out: string): Promise<void> {
           const x = P[i - 1][0] + dx * q / L, y = P[i - 1][1] + dy * q / L; if (x < x0 || x >= x1 || y < y0 || y >= y1) continue;
           const z = bed(x, y); if (z !== z) continue;
           const nx = -dy / L, ny = dx / L, a = ground(x + nx * SIDE_M, y + ny * SIDE_M), b = ground(x - nx * SIDE_M, y - ny * SIDE_M), high = a === a && b === b ? z - Math.max(a, b) : 0;
-          const room = (f: 1 | -1) => { for (let o = 0.5; o <= HALF_M + BANK_MAX_M; o += 0.5) if (taken(x + f * nx * o, y + f * ny * o)) return o - CLEAR_M; return HALF_M + BANK_MAX_M; };
+          const room = (f: 1 | -1) => { for (let o = 0.5; o <= HALF_M + BANK_MAX_M; o += 0.5) if (taken(x + f * nx * o, y + f * ny * o) || (o > HALF_M && bed(x + f * nx * o, y + f * ny * o) < z - LOWER_M)) return o - CLEAR_M; return HALF_M + BANK_MAX_M; };
           list.push({ x, y, z: z + datum, high: w.bridge ? 0 : high, l: high > 0.3 ? room(1) : 0, r: high > 0.3 ? room(-1) : 0, way: id, s: s + q, b: w.bridge ? 1 : 0 });
         }
         s += L;
@@ -71,6 +74,7 @@ async function measure(shard: number, of: number, out: string): Promise<void> {
 function plan(all: Station[]): Embankment[] {
   const grid = <T extends Station>(l: T[], c: number) => { const g = new Map<string, T[]>(); for (const p of l) { const k = `${Math.floor(p.x / c)},${Math.floor(p.y / c)}`, q = g.get(k); if (q) q.push(p); else g.set(k, [p]); } return (x: number, y: number, d: number) => { const o: T[] = []; for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const p of g.get(`${Math.floor(x / c) + i},${Math.floor(y / c) + j}`) ?? []) if (Math.hypot(p.x - x, p.y - y) <= d) o.push(p); return o; }; };
   const high = all.filter(p => p.high > HIGH_M), bridge = grid(all.filter(p => p.b), NEAR_M), near = grid(high, LINK_M), seen = new Set<Station>(), out: Embankment[] = [], stats = { places: 0, long: 0, lone: 0 };
+  const byWay = new Map<string, Station[]>(); for (const p of all) { const q = byWay.get(p.way); if (q) q.push(p); else byWay.set(p.way, [p]); } for (const q of byWay.values()) q.sort((a, b) => a.s - b.s);
   for (const first of high) {
     if (seen.has(first)) continue;
     const group = [first]; seen.add(first);
@@ -80,7 +84,9 @@ function plan(all: Station[]): Embankment[] {
     if (!group.some(p => bridge(p.x, p.y, NEAR_M).length)) { stats.lone++; continue; }
     stats.places++;
     for (const way of new Set(group.map(p => p.way))) {
-      const run = group.filter(p => p.way === way).sort((a, b) => a.s - b.s);
+      const own = group.filter(p => p.way === way), from = Math.min(...own.map(p => p.s)), to = Math.max(...own.map(p => p.s)), line = byWay.get(way)!, run = [...own];
+      for (const [side, edge] of [[-1, from], [1, to]] as const) for (const p of side < 0 ? [...line].reverse() : line) { const d = (p.s - edge) * side; if (d <= 0) continue; if (d > RUN_ON_M || !(p.high > FLUSH_M)) break; if (!own.includes(p)) run.push(p); }
+      run.sort((a, b) => a.s - b.s);
       for (let i = 0; i < run.length;) {
         let j = i; while (j + 1 < run.length && run[j + 1].s - run[j].s <= 3 * STEP_M && run[j + 1].s - run[i].s <= PIECE_M) j++;
         const piece = run.slice(i, j + 1); i = j > i ? j : j + 1; // pieces share their station

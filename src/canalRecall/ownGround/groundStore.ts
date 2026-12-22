@@ -666,10 +666,12 @@ export class GroundStore {
       const sunk = taper && untapered ? taper(floor(untapered)) : floor(unfloored);
       // The bridge records bring their own heights; without them the embankment runs on level to the bridge (embankment.ts),
       // after the floors: the bank of a street let down under the bridge would cut into it.
-      const strips = this.options.embankments === false ? [] : !this.registeredOn ? [...EMBANKMENTS, ...((this.options.stackFloors ?? this.stackDecksOn) ? STACK_RAMPS : []), ...(this.options.railBanks === false ? [] : RAIL_BANKS)] : this.options.levels === true ? embankmentsIn(this.records.filter(r => r.game?.levelsOff && r.reviewed && r.plan.decks.length).map(r => r.zone.map(p => toLocal(p[0], p[1]) as Vec2))) : [];
-      const floored = embankmentRelief(sunk, datumNAP, strips);
+      const strips = this.options.embankments === false ? [] : !this.registeredOn ? [...EMBANKMENTS, ...((this.options.stackFloors ?? this.stackDecksOn) ? STACK_RAMPS : [])] : this.options.levels === true ? embankmentsIn(this.records.filter(r => r.game?.levelsOff && r.reviewed && r.plan.decks.length).map(r => r.zone.map(p => toLocal(p[0], p[1]) as Vec2))) : [];
+      const railBanks = this.registeredOn || this.options.embankments === false || this.options.railBanks === false ? [] : RAIL_BANKS;
+      const level = embankmentRelief(sunk, datumNAP, strips), floored = embankmentRelief(level, datumNAP, railBanks);
       this.surface.relief = floored;
-      this.surface.nearFront = embankmentFront(strips);
+      this.surface.nearFront = embankmentFront(railBanks.length ? [...strips, ...railBanks] : strips);
+      if (railBanks.length) this.surface.railRise = (x, y) => floored(x, y) - level(x, y);
       if (floored !== unfloored) this.surface.floorDrop = this.registeredOn ? (x, y) => unfloored(x, y) - floored(x, y) : (x, y) => Math.max(0, unfloored(x, y) - floored(x, y));
     }
     if (trialOn(this.options.trials, 'deckBisect')) this.surface.bisectStations = true;

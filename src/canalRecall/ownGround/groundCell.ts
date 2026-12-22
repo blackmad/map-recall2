@@ -915,13 +915,17 @@ export function buildCell(input: CellInput): BuiltCell {
     // RAIL_UNDER_DECK_M over the ground off the water (the A10 Ringweg-Zuid over the Piet Kranenbergpad track: the profile
     // climbed onto the motorway deck at +5.5 and sloped back down for 60 m, 1-2 m over the path beside it, and railSpans
     // then decked that false clearance over the path). Over water a deck carries the tram (the canal bridges).
-    const railLand = (x: number, y: number) => {
+    // The banks raised to a track (railBanks.ts) never carry one: a low track beside them climbed onto the high track's bank.
+    // Off the land grid built without them: taken off point by point, what the grid smears past a bank's edge stayed.
+    const rise = surface.railRise, bare = rise && ((f: (x: number, y: number) => number) => (bound ? floatBoundGrid(f, step, FLOAT_BOUND_TOL_M).height : gridHeight(f, step)))((x, y) => landGround(x, y) - rise(x, y));
+    const railLand = bare ? (x: number, y: number) => { const up = landZ(x, y) - bare(x, y); return up > 1e-3 ? drawnLand(x, y) - up : drawnLand(x, y); } : (x: number, y: number) => drawnLand(x, y);
+    function drawnLand(x: number, y: number): number {
       const w = surface.deckWeight(x, y);
       if (!(w > 0)) return onLand(x, y);
       if (!(surface.deckWeight(x, y, DRY_WAY_DECK) > 0) && (overWater(x, y) || !(surface.height(x, y) - surface.ground(x, y) > RAIL_UNDER_DECK_M))) return onLand(x, y);
       if (cuts.length) { const f = surface.cutFloor(x, y); if (f === f) return f; }
       return landZ(x, y);
-    };
+    }
     // A street's floor under a rail bridge lowers the land beside it, never the track (the metro by Amstel station stepped 0.5 m).
     // Read off the drawn land's own grid, as the track read it before the floors.
     const drop = surface.floorDrop, levelLand = drop ? (() => {

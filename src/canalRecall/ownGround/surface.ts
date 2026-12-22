@@ -193,6 +193,8 @@ export class GroundSurface {
     return this.field.dataStepRd(rd[0], rd[1]);
   }
 
+  /** How far the banks under a railway (railBanks.ts) raise the relief: the tracks keep the level they had without them (they were planned from it). */
+  railRise?: (x: number, y: number) => number;
   /** How far a street floor under a rail bridge lowers the relief here (underRail.ts), metres; absent: no floors. The tracks keep the relief's own level. */
   floorDrop?: (x: number, y: number) => number;
   /** Beside the step where an embankment raised to its bridge ends (embankment.ts embankmentFront). */
