@@ -15395,7 +15395,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     const o = openingsOf(c), l = c.layout, bw = l.bayWidthM, g3 = l.gridStartM ?? 0, out = [];
     const doors = new Set(l.doorBays);
     for (let i = 0; i < l.bays; i++) {
-      const row = s >= 0 ? o.upper : doors.has(i) ? o.doorWindow : c.shopfront ? null : o.ground;
+      const row = s >= 0 ? o.upper : doors.has(i) ? o.doorWindow : c.shopfront || c.postwarFront?.ground && c.streetSide ? null : o.ground;
       if (!row) continue;
       const z = s >= 0 ? storeyZ(c, s) : c.base, h = s >= 0 ? l.storeyM : l.groundM;
       const share = s >= 0 ? c.rowDress?.windowShare : void 0;
@@ -20635,6 +20635,12 @@ ${HIGHLIGHT_GLSL}`
     "flat-1975": { balcony: 13 / 21, panelFront: 7 / 12, bands: 11 / 21, panels: 10 / 21 },
     row: { balcony: 0, panelFront: 0, bands: 3 / 31, panels: 11 / 31 }
   };
+  var GROUND_SHARES = {
+    "flat-1945": { garages: 0, stores: 5 / 19, lights: 5 / 19 },
+    "flat-1955": { garages: 5 / 22, stores: 2 / 22, lights: 8 / 22 },
+    "flat-1965": { garages: 5 / 11, stores: 0, lights: 2 / 11 },
+    "flat-1975": { garages: 0, stores: 0, lights: 3 / 20 }
+  };
   var DECK = { storeys: 6, lengthM: 35, depth: 1.2 };
   var STACK = { halfW: 1.45, depth: 1.1, framedDepth: 0.75, slab: 0.16, rail: 1, bars: 9, maxStacks: 6, maxStoreys: 8, trisPerFloor: 68 };
   var SLAB_HEX = "#cfccc3";
@@ -20741,11 +20747,47 @@ ${HIGHLIGHT_GLSL}`
       }
     }
   }
+  function closedGround(c, s) {
+    const front = c.postwarFront, l = c.layout;
+    if (!front?.ground || !front.groundHex || !c.groundLevel || c.shopfront) return;
+    const doors = new Set(l.doorBays), start = l.gridStartM ?? 0, axes2 = c.openings?.upper.axes ?? [0.5], hex3 = front.groundHex, line = shadeHex2(hex3, 0.8);
+    const spots = [];
+    for (let i = 0; i < l.bays; i++) if (!doors.has(i)) for (const a of axes2) spots.push(start + (i + a) * l.bayWidthM);
+    const pitch = l.bayWidthM / axes2.length, door = doorSpan(c);
+    const leaf = (x, half, top2, grooves) => {
+      if (x - half < 0.12 || x + half > c.f.len - 0.12 || door && Math.abs(x - door.x) < half + door.hw + 0.15 || s.room() < 12 + grooves * 2) return;
+      s.begin();
+      s.strip(c.f, x - half - 0.07, x + half + 0.07, 0.012, c.base + 0.02, c.base + top2 + 0.07, FRAME_HEX, 6e-3);
+      s.strip(c.f, x - half, x + half, 0.022, c.base + 0.02, c.base + top2, hex3, 6e-3);
+      for (let g3 = 1; g3 <= grooves; g3++) {
+        const z = c.base + top2 * g3 / (grooves + 1);
+        s.strip(c.f, x - half, x + half, 0.03, z - 0.012, z + 0.012, line, 4e-3);
+      }
+      s.commit();
+    };
+    const light2 = (x) => {
+      const top2 = Math.min(2.1, l.groundM - 0.45), half = 0.32;
+      if (top2 < 1.5 || x - half < 0.12 || x + half > c.f.len - 0.12 || s.room() < 12) return;
+      s.begin();
+      s.strip(c.f, x - half, x + half, 0.012, c.base + top2 - 0.62, c.base + top2, FRAME_HEX, 6e-3);
+      s.strip(c.f, x - half + 0.07, x + half - 0.07, 0.022, c.base + top2 - 0.55, c.base + top2 - 0.07, GLASS_HEX2, 6e-3);
+      s.commit();
+    };
+    const top = Math.min(2.15, l.groundM - 0.35);
+    spots.forEach((x, i) => {
+      if (front.ground === "garages") {
+        if (pitch >= 2.5) leaf(x, Math.min(1.15, pitch * 0.4), top, 4);
+        else if (i % 2 === 0) leaf(x, 1, top, 4);
+      } else if (front.ground === "stores" && i % 2 === 0) leaf(x, 0.45, top, 0);
+      else light2(x);
+    });
+  }
   var STYLES2 = ["postwar", "modern"];
   var POSTWAR_FRONT_COMPONENTS = [
     { id: "postwar-balcony-stacks", styles: STYLES2, p: 0, wide: true, street: true, group: "balcony", build: (c, s) => balconyStacks(c, s) },
     { id: "postwar-floor-bands", styles: STYLES2, p: 0, wide: true, build: (c, s) => floorBands(c, s) },
-    { id: "postwar-window-panels", styles: STYLES2, p: 0, wide: true, build: (c, s) => windowPanels(c, s) }
+    { id: "postwar-window-panels", styles: STYLES2, p: 0, wide: true, build: (c, s) => windowPanels(c, s) },
+    { id: "postwar-closed-ground", styles: STYLES2, p: 0, wide: true, street: true, build: (c, s) => closedGround(c, s) }
   ];
 
   // src/canalRecall/facadeExtras.ts

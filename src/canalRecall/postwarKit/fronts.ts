@@ -37,6 +37,8 @@ export type PostwarFront = {
   /** The stacks: standing free on their slabs, or between side walls as a loggia reads; `deck` a balustrade the length of every storey. */
   balcony?: 'slab' | 'framed' | 'deck'; front?: 'bars' | 'panel'; frontHex?: string;
   bands?: true; panelHex?: string;
+  /** A closed ground storey (storage or garages, no homes) on the street side: what stands in its bare brick. */
+  ground?: 'garages' | 'stores' | 'lights'; groundHex?: string;
 };
 type Shares = { balcony: number; panelFront: number; bands: number; panels: number };
 /** Shares of the read fronts; french balconies (a rail on a window) are not a stack and are left out. */
@@ -58,6 +60,22 @@ export function longestWallM(polygons: readonly number[][][][]): number {
     most = Math.max(most, Math.hypot((b[0] - a[0]) * kx, (b[1] - a[1]) * 110540));
   }
   return most;
+}
+
+/** The closed ground storeys of the read flats, by what stands in them: garage doors; storage doors between small windows; or
+ *  small high windows alone. Blank ones (8 of the 35) count as small windows. Never a shop's ground, never a low row's. */
+export const GROUND_SHARES: Readonly<Record<'flat-1945' | 'flat-1955' | 'flat-1965' | 'flat-1975', { garages: number; stores: number; lights: number }>> = {
+  'flat-1945': { garages: 0, stores: 5 / 19, lights: 5 / 19 }, 'flat-1955': { garages: 5 / 22, stores: 2 / 22, lights: 8 / 22 },
+  'flat-1965': { garages: 5 / 11, stores: 0, lights: 2 / 11 }, 'flat-1975': { garages: 0, stores: 0, lights: 3 / 20 },
+};
+const GROUND_DOORS = ['#7d8a90', '#7d8a90', '#3b4348', '#3b4348', '#c9ccc6', '#c9ccc6', '#d8cfae', '#8c4a3e', '#4a6d8f', '#5b7363'] as const;
+/** The front with its closed ground storey, when the block draws one. */
+export function withClosedGround(front: PostwarFront, year: number, storeys: number, blockSeed: string): PostwarFront {
+  if (storeys < 3) return front;
+  const p = GROUND_SHARES[year < 1955 ? 'flat-1945' : year < 1965 ? 'flat-1955' : year < 1975 ? 'flat-1965' : 'flat-1975'];
+  const at = (hashSeed(`ground|${blockSeed}`) >>> 5) % 10000 / 10000;
+  const ground = at < p.garages ? 'garages' : at < p.garages + p.stores ? 'stores' : at < p.garages + p.stores + p.lights ? 'lights' : null;
+  return ground ? { ...front, ground, groundHex: GROUND_DOORS[(hashSeed(`ground-hex|${blockSeed}`) >>> 9) % GROUND_DOORS.length] } : front;
 }
 
 /** A block's front, or an empty one: nothing to add, and the dice stay off. `storeys` counts the ground storey;
@@ -191,13 +209,46 @@ function windowPanels(c: ExtraContext, s: ExtraSink): void {
   }
 }
 
+/** What stands in a closed ground storey, on the window axes of the storeys above: the wall behind is bare brick (threeBuildingMesh.ts). */
+function closedGround(c: ExtraContext, s: ExtraSink): void {
+  const front = c.postwarFront, l = c.layout;
+  if (!front?.ground || !front.groundHex || !c.groundLevel || c.shopfront) return;
+  const doors = new Set(l.doorBays), start = l.gridStartM ?? 0, axes = c.openings?.upper.axes ?? [0.5], hex = front.groundHex, line = shadeHex(hex, 0.8);
+  const spots: number[] = [];
+  for (let i = 0; i < l.bays; i++) if (!doors.has(i)) for (const a of axes) spots.push(start + (i + a) * l.bayWidthM);
+  const pitch = l.bayWidthM / axes.length, door = doorSpan(c);
+  const leaf = (x: number, half: number, top: number, grooves: number) => {
+    if (x - half < 0.12 || x + half > c.f.len - 0.12 || (door && Math.abs(x - door.x) < half + door.hw + 0.15) || s.room() < 12 + grooves * 2) return;
+    s.begin();
+    s.strip(c.f, x - half - 0.07, x + half + 0.07, 0.012, c.base + 0.02, c.base + top + 0.07, FRAME_HEX, 0.006);
+    s.strip(c.f, x - half, x + half, 0.022, c.base + 0.02, c.base + top, hex, 0.006);
+    for (let g = 1; g <= grooves; g++) { const z = c.base + top * g / (grooves + 1); s.strip(c.f, x - half, x + half, 0.03, z - 0.012, z + 0.012, line, 0.004); }
+    s.commit();
+  };
+  const light = (x: number) => {
+    const top = Math.min(2.1, l.groundM - 0.45), half = 0.32;
+    if (top < 1.5 || x - half < 0.12 || x + half > c.f.len - 0.12 || s.room() < 12) return;
+    s.begin();
+    s.strip(c.f, x - half, x + half, 0.012, c.base + top - 0.62, c.base + top, FRAME_HEX, 0.006);
+    s.strip(c.f, x - half + 0.07, x + half - 0.07, 0.022, c.base + top - 0.55, c.base + top - 0.07, GLASS_HEX, 0.006);
+    s.commit();
+  };
+  const top = Math.min(2.15, l.groundM - 0.35);
+  spots.forEach((x, i) => {
+    if (front.ground === 'garages') { if (pitch >= 2.5) leaf(x, Math.min(1.15, pitch * 0.4), top, 4); else if (i % 2 === 0) leaf(x, 1.0, top, 4); }
+    else if (front.ground === 'stores' && i % 2 === 0) leaf(x, 0.45, top, 0);
+    else light(x);
+  });
+}
+
 const STYLES = ['postwar', 'modern'] as const;
 /** Never dice: a block's drawn front (threeBuildingFeatures.ts) forces the ones it has. */
 export const POSTWAR_FRONT_COMPONENTS: readonly WallComponent[] = [
   { id: 'postwar-balcony-stacks', styles: STYLES, p: 0, wide: true, street: true, group: 'balcony', build: (c, s) => balconyStacks(c, s) },
   { id: 'postwar-floor-bands', styles: STYLES, p: 0, wide: true, build: (c, s) => floorBands(c, s) },
   { id: 'postwar-window-panels', styles: STYLES, p: 0, wide: true, build: (c, s) => windowPanels(c, s) },
+  { id: 'postwar-closed-ground', styles: STYLES, p: 0, wide: true, street: true, build: (c, s) => closedGround(c, s) },
 ];
-export const postwarFrontIds = (f: PostwarFront): string[] => [...(f.balcony ? ['postwar-balcony-stacks'] : []), ...(f.bands ? ['postwar-floor-bands'] : []), ...(f.panelHex ? ['postwar-window-panels'] : [])];
+export const postwarFrontIds = (f: PostwarFront): string[] => [...(f.balcony ? ['postwar-balcony-stacks'] : []), ...(f.bands ? ['postwar-floor-bands'] : []), ...(f.panelHex ? ['postwar-window-panels'] : []), ...(f.ground ? ['postwar-closed-ground'] : [])];
 /** The dice a post-war front replaces: other balconies, access decks, floor bands of any year, flower boxes. */
 export const POSTWAR_FRONT_REPLACES: ReadonlySet<string> = new Set(['balcony-slabs', 'glass-balconies', 'gallery-walkway', 'floor-slab-edges', 'flower-boxes']);

@@ -34,5 +34,6 @@ for (const tile of tiles) for (const { styled } of await session.rows(tile)) {
   if (b.postwarFront?.balcony) add(`balcony ${b.postwarFront.balcony}`);
   if (b.postwarFront?.bands) add('bands');
   if (b.postwarFront?.panelHex) add('panels');
+  if (b.postwarFront?.ground) add(`ground ${b.postwarFront.ground}`);
 }
 console.log(JSON.stringify(n));

@@ -35,7 +35,7 @@ const FORCED_ONLY = new Set(['vertical-fins', 'rusticated-plinth', 'scaffolding'
   // A converted pakhuis' loading-door bays (Prinseneiland, #516): stated by a row's design, never rolled.
   'row-warehouse-bay',
   // Generated housing of 1945-1984 (2026-12-22): the block's own draw in postwarKit/fronts.ts, never generic probability.
-  'postwar-balcony-stacks', 'postwar-floor-bands', 'postwar-window-panels',
+  'postwar-balcony-stacks', 'postwar-floor-bands', 'postwar-window-panels', 'postwar-closed-ground',
   // Post-war colour kit (2026-11-20): placed only by a pand's read in postwarKit/kit.ts, never by generic probability.
   'postwar-balcony-band', 'postwar-round-balconies', 'postwar-projecting-balconies', 'postwar-arcade', 'postwar-dark-erkers',
   'postwar-white-erkers', 'postwar-brick-erkers', 'postwar-stair-glazing',
@@ -63,7 +63,7 @@ const rowDressFor = (c: ExtraContext): ExtraContext => {
     { x0: L / 2, x1: L, shape: 'round', dressing: 'arch-ring', storeys: [2] },
   ], warehouseBays: [{ x0: L * 0.3, x1: L * 0.7, shutterHex: '#2f4a3a', quoins: true, hoist: true, sideBays: 1 }], stoop: { end: 'start' }, balcony: { storeys: [1], axis: 'centre' }, erker: { storeys: [2], kind: 'canted', roofBalcony: true, side: 'right' }, floorsM: [3.4, 6.4], groundWalls: [{ x0: 0, x1: L, hex: '#e8e4da', top: 'scrolled' }], basements: [{ x0: 0, x1: L, hex: '#5a5a58', head: 'segmental', doors: [[0.5, 1.4]] }], glazing: { kind: 'sash', frameM: 0.08, barM: 0.03, panes: 8 }, doorcase: { material: 'stone', top: 'entablature', fanlight: true }, windowShare: 0.75, shopFront: { frameHex: '#2c2824', doorEnd: 'start' } } } as ExtraContext;
 };
-const STATED_FRONT: Readonly<Record<string, PostwarFront>> = { 'postwar-balcony-stacks': { balcony: 'framed', front: 'panel', frontHex: '#e4e2da' }, 'postwar-floor-bands': { bands: true }, 'postwar-window-panels': { panelHex: '#c3c8c8' } };
+const STATED_FRONT: Readonly<Record<string, PostwarFront>> = { 'postwar-balcony-stacks': { balcony: 'framed', front: 'panel', frontHex: '#e4e2da' }, 'postwar-floor-bands': { bands: true }, 'postwar-window-panels': { panelHex: '#c3c8c8' }, 'postwar-closed-ground': { ground: 'garages', groundHex: '#2f5f93' } };
 const componentWall = (id: string, style: FacadeStyle): ExtraContext => {
   const recipe = EXPLICIT_COMPONENTS[id];
   const c = wall(style, 'h1', recipe ? { recipe, openings: recipeBayOpenings('h1', recipe), streetSide: true } : {});

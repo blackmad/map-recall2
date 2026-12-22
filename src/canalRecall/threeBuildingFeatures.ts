@@ -68,7 +68,7 @@ import { GARDEN_ROOM_TONES } from './look/palette.js';
 import { buurtProfileAt } from './buurtProfiles/data.js';
 import { SETBACK_CLADDING_HEX, SETBACK_INSET_M, SETBACK_STOREY_M, insetRing } from './contemporaryFamily.js';
 import { postwarStoreys } from './look/postwarWindows.js';
-import { DECK, longestWallM, postwarFrontFor, postwarFrontIds, postwarFrontsOn } from './postwarKit/fronts.js';
+import { DECK, longestWallM, postwarFrontFor, postwarFrontIds, postwarFrontsOn, withClosedGround } from './postwarKit/fronts.js';
 import { profileWallBeatsMaterial, storeyScaleOf } from './buurtProfiles/profiles.js';
 import { levelWallHex } from './look/paletteLevel.js';
 import { fitWallHex } from './look/wallFit.js';
@@ -682,7 +682,9 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   // Generated flats of 1945-1984 (postwarKit/fronts.ts): the block's balcony stacks, floor bands and window panels. A read
   // balcony or a 1965+ kit read keeps its own.
   if (building.postwarGrid && building.extras && !building.postwarKit && !p.gardenShed && postwarFrontsOn()) {
-    const front = postwarFrontFor(Number(p.constructionYear), postwarStoreys(heightM - minHeightM), building.postwarGrid.seed, longestWallM(polygons) >= DECK.lengthM);
+    const year = Number(p.constructionYear), storeys = postwarStoreys(heightM - minHeightM), seed = building.postwarGrid.seed;
+    const drawn = postwarFrontFor(year, storeys, seed, longestWallM(polygons) >= DECK.lengthM);
+    const front = building.shop || building.shopfront || minHeightM > 0.5 || building.plainLayer === undefined ? drawn : withClosedGround(drawn, year, storeys, seed);
     if (building.readBalconies) { delete front.balcony; delete front.front; delete front.frontHex; }
     building.postwarFront = front;
     const ids = postwarFrontIds(front);

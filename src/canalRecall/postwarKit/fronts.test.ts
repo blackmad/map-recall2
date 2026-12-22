@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { FRONT_SHARES, longestWallM, POSTWAR_FRONT_COMPONENTS, postwarFrontFor, postwarFrontIds, postwarFrontsOn, stackAxes } from './fronts.ts';
+import { FRONT_SHARES, longestWallM, POSTWAR_FRONT_COMPONENTS, postwarFrontFor, postwarFrontIds, postwarFrontsOn, stackAxes, GROUND_SHARES, withClosedGround } from './fronts.ts';
 import { ExtraSink, type ExtraContext } from '../facadeExtraCore.ts';
 import { windowSpans } from '../facadeOrnaments.ts';
 import { WALL_COMPONENTS } from '../facadeExtras.ts';
@@ -89,5 +89,31 @@ test('a read balcony wins, and a short budget draws whole stacks or none', () =>
 test('never dice: every part is forced by the block\'s draw', () => {
   for (const p of POSTWAR_FRONT_COMPONENTS) { assert.equal(p.p, 0); assert.ok(WALL_COMPONENTS.includes(p)); }
   assert.deepEqual(postwarFrontIds({}), []);
-  assert.deepEqual(postwarFrontIds({ ...flat, bands: true, panelHex: '#fff' }), POSTWAR_FRONT_COMPONENTS.map(p => p.id));
+  assert.deepEqual(postwarFrontIds({ ...flat, bands: true, panelHex: '#fff', ground: 'lights', groundHex: '#fff' }), POSTWAR_FRONT_COMPONENTS.map(p => p.id));
+});
+
+test('closed grounds: the read shares, never on a low row, and only the drawn kind', () => {
+  const { fronts } = JSON.parse(fs.readFileSync(new URL('../../../scripts/postwar-fronts/readings.json', import.meta.url), 'utf8')) as { fronts: { stratum: string; ground?: string; groundKind?: string }[] };
+  for (const [key, p] of Object.entries(GROUND_SHARES)) {
+    const read = fronts.filter(f => f.stratum === key && (f.ground === 'closed' || f.ground === 'homes'));
+    for (const kind of ['garages', 'stores', 'lights'] as const) assert.ok(Math.abs(read.filter(f => f.groundKind === kind).length / read.length - p[kind]) < 1e-9, `${key} ${kind}`);
+  }
+  const n = 4000, draws = Array.from({ length: n }, (_, i) => withClosedGround({}, 1970, 5, `b${i}`));
+  assert.ok(Math.abs(draws.filter(d => d.ground === 'garages').length / n - 5 / 11) < 0.03);
+  assert.deepEqual(withClosedGround({}, 1970, 2, 'b1'), {});
+  assert.ok(!draws.some(d => d.ground === 'stores'));
+});
+
+test('a closed ground has no house windows on the street, its doors clear the front door, and every spot is used', () => {
+  const build = POSTWAR_FRONT_COMPONENTS.find(c => c.id === 'postwar-closed-ground')!.build;
+  for (const ground of ['garages', 'stores', 'lights'] as const) {
+    const c = wall({ ground, groundHex: '#2f5f93' }), sink = new ExtraSink(9999);
+    build(c, sink, 0.4);
+    const xs = sink.tris.flatMap(t => t.p.map(p => Math.abs(p[0])));
+    assert.ok(sink.tris.length > 0 && sink.tris.every(t => t.p.every(p => p[2] < c.layout.groundM)), ground);
+    assert.ok(Math.min(...xs) < 3 && Math.max(...xs) > 12, `${ground}: both ends of the wall`);
+    assert.equal(windowSpans(c, -1).length, 0);
+    assert.ok(windowSpans(c, 0).length > 0);
+  }
+  assert.ok(windowSpans(wall({ ground: 'lights', groundHex: '#2f5f93' }, { streetSide: false }), -1).length > 0, 'the back keeps its windows');
 });
