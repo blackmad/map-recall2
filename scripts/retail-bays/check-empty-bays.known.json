@@ -1,0 +1,6 @@
+{
+ "note": "Live shop bays the compiled world leaves empty, per building (check-empty-bays.ts, 2026-12-22). May only fall.",
+ "bays": {
+  "0363100012233580": 3
+ }
+}

@@ -149,6 +149,8 @@ export const LOD2_MAX_TRIANGLES = 1500;
  * outline, courts and roof forms read at 700. Absent: LOD2_MAX_TRIANGLES.
  */
 export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
+  // Beurs van Berlage and the Stadsschouwburg with cut-in windows (2026-12-22): ~30 KB each at the default cap
+  'de-beurs-van-berlage': 900, 'stadsschouwburg': 900,
   'sportstraat-gratama-west': 700, 'sportstraat-gratama-noord': 700, 'sportstraat-gratama-oost': 700,
   'theseusstraat-gratama-noord': 700, 'theseusstraat-gratama-zuid': 700,
   // De Clercqstraat rows (2026-12-22): fifteen plain fronts of one street; three to ten pands each, 19 to 33 KB at the default caps

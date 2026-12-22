@@ -19,3 +19,8 @@ test('the cockpit eye is under the floor, so its horizon never asks for the far 
   // A top edge under 86°: the reach is the plain view reach (the old ring).
   assert.equal(horizonReachM(388, 18, 60, LAT), Math.max(388, farReachM(18, 60, LAT)));
 });
+
+test('a phone in first person: the chase zoom with the eye-level pitch reads as aerial, so the frame must not ask it (ownWorldView, 2026-12-22)', () => {
+  assert.equal(isAerialView(16.1, 85, LAT), true);
+  assert.equal(isAerialView(20.5, 85, LAT), false);
+});

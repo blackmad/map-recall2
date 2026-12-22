@@ -167,7 +167,7 @@ export function buildClercq68Row(_w: number, _d: number, b: BuildingTools) {
     hip(p, k, ROOF, 0, ROOF.lean); awning(p, 0.2, 3.4);
     const s = new Pen(b, {a: back, b: c0}), L = length(s.f), h: Pt[][] = [];
     col(s, h, 1.15, 1.08); col(s, h, 4.3, 1.56, true); col(s, h, 6.87, 1.12); col(s, h, 9.0, 0.66); col(s, h, 11.02, 0.66);
-    finish(b, s, h, {k, floors: U, ...YELLOW_BANDS, top: {kind: 'dormer', t: -9}, wide: [{t: 4.45, w: 0.85}, {t: 6.85, w: 0.85}], pipe: 3.35, g: {street: side, shops: [{t0: 3.5, t1: 5.1, y0: 0.7, y1: 2.8, col: STONE, fascia: 0.1}, {t0: 8.55, t1: 10.9, y0: 0.7, y1: 2.8, col: STONE, fascia: 0.1}],
+    finish(b, s, h, {k, floors: U, ...YELLOW_BANDS, top: {kind: 'dormer', t: -9}, wide: [{t: 4.45, w: 0.85}, {t: 6.85, w: 0.85}], pipe: 3.35, g: {street: side, piers: true, shops: [{t0: 3.5, t1: 5.1, y0: 0.7, y1: 2.8, col: STONE, fascia: 0.1}, {t0: 8.55, t1: 10.9, y0: 0.7, y1: 2.8, col: STONE, fascia: 0.1}],
       windows: [{t: 1.15, w: 1.05, sill: 0.95, head: 2.85, arch: false}], doors: [{t0: 6.45, t1: 7.3}]}}, [0, ROOF.lean]);
     hip(s, k, ROOF, L, L - ROOF.lean); awning(s, 0.2, L - 0.15);
     for (const [t0, t1] of [[1.88, 3.22], [9.5, 10.75]]) { s.box(t0, t1, E - 0.6, 17.0, -0.75, 0.03, k.wall); s.box(t0 - 0.05, t1 + 0.05, 17.0, 17.12, -0.8, 0.08, STONE); }

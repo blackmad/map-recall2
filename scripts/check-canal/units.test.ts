@@ -80,6 +80,12 @@ test('decide: builds, chains, slots, the browser and wide units', () => {
   assert.equal(decide(unit({ after: ['left-out'] }), board()), 'start', '--only left the earlier part out');
   assert.equal(decide(unit(), board({ free: 0 })), 'stop');
   assert.equal(decide(unit({ browser: true }), board({ browserBusy: true })), 'wait');
+  assert.equal(decide(unit(), board({ memory: 2000, needs: 4000 })), 'wait', 'too big beside what runs');
   assert.equal(decide(unit({ slots: 4 }), board({ free: 3 })), 'stop', 'a wide unit keeps the slots that free up');
   assert.equal(decide(unit({ slots: 4 }), board({ free: 2, jobs: 2 })), 'start', 'never wider than the runner');
+});
+
+test('Playwright does not fetch the base commit: its --depth=1 made the whole CI clone shallow and failed check:landmark-inventory on every pull request (2026-12-22)', async () => {
+  const config = (await import('../../playwright.config.ts')).default;
+  assert.equal(config.captureGitInfo?.diff, false);
 });

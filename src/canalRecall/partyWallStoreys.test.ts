@@ -42,3 +42,22 @@ test('wholeColumnPieces: a cell a shopfront ends in part-way through its window 
   assert.deepEqual(split.map(p => [p.kind, +(p.along0 * 12).toFixed(2), +(p.along1 * 12).toFixed(2)]), [['upper-wall', 6.8, 8], ['ground', 8, 12]]);
   assert.equal(split[1].u0, 2);
 });
+
+test('wholeColumnPieces: the wall\'s own end is no cut (Spuistraat 37: a front over a wall traced in pieces)', async () => {
+  const { wholeColumnPieces } = await import('./partyWallStoreys.ts');
+  // The 2.2 m piece of a stepped wall holds the last 0.6 of a cell; the front covers the piece from end to end.
+  const upper = { kind: 'upper', layer: 3, z0: 3.8, z1: 10, v0: 0, v1: 2, u0: 0.4, u1: 1, along0: 0, along1: 1 };
+  assert.deepEqual(wholeColumnPieces([upper], 9, 2.2, [0, 2.2]), [upper]);
+  const first = { ...upper, u0: 0, u1: 0.4 };
+  assert.deepEqual(wholeColumnPieces([first], 9, 1.3, [0, 1.3]), [first]);
+});
+
+test('wholeColumnPieces: the wall\'s own end is no front end (A Sense Of Place, Willemsstraat: three windows, two to a cell)', async () => {
+  const { wholeColumnPieces } = await import('./partyWallStoreys.ts');
+  // The storeys above the shop: cells 0 to 1.5 over the whole 7.75 m wall, a front that runs to its end.
+  const upper = { kind: 'upper', layer: 91, z0: 3.4, z1: 11.76, v0: 0, v1: 3, u0: 0, u1: 1.5, along0: 0, along1: 1 };
+  assert.deepEqual(wholeColumnPieces([upper], 75, 7.75, [0, 0.22, 6.17, 7.75]), [upper]);
+  // A front that ends inside the wall still turns the part window beside it plain.
+  const beside = { ...upper, kind: 'ground', u0: 0.6, along0: 0.4 };
+  assert.equal(wholeColumnPieces([beside], 75, 7.75, [3.1, 7.75])[0].kind, 'upper-wall');
+});

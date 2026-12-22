@@ -45,7 +45,7 @@ function doors(p: Pen, holes: Pt[][], k: Look, t: number, s: Floor, o: {w?: numb
   balcony(p, k, {t, w: o.wide, top: s.floor, corbel: 'bracket'});
 }
 
-export interface Gable {l: number; r: number; shoulder: number; line: Pt[]; lights: (attic: Pt[][]) => void; hoist?: number; coping?: Col}
+export interface Gable {l: number; r: number; shoulder: number; line: Pt[]; lights: (attic: Pt[][]) => void; hoist?: number; coping?: Col; /** where its highest point stands, halfway by default */ peak?: number}
 /** Gable outlines between l and r: a point, a bell, a stepped crown. */
 export const point = (l: number, r: number, sh: number, top: number, e = E): Pt[] => [[l, e], [l, sh], [(l + r) / 2 - 0.16, top], [(l + r) / 2 + 0.16, top], [r, sh], [r, e]];
 const bell = (l: number, r: number, sh: number, top: number): Pt[] => { const m = (l + r) / 2, h = (r - l) / 2; return [[l, E], [l, sh - 0.5], ...([[0.86, sh], [0.66, sh + 0.45], [0.58, sh + 0.8], [0.2, top - 0.25], [0, top]] as Pt[]).flatMap(([u, y]) => u ? [[m - u * h, y] as Pt] : [[m, y] as Pt]), ...([[0.2, top - 0.25], [0.58, sh + 0.8], [0.66, sh + 0.45], [0.86, sh]] as Pt[]).map(([u, y]) => [m + u * h, y] as Pt), [r, sh - 0.5], [r, E]]; };
@@ -62,28 +62,32 @@ export function finish(p: Pen, holes: Pt[][], o: Rest) {
     spans = spans.flatMap(([a, z]) => ([[a, Math.min(z, q.l)], [Math.max(a, q.r), z]] as Pt[]).filter(([u, v]) => v - u > 0.12));
   }
   const line = [...(top.length && top[0][0] < x0 + 0.02 ? [] : [[x0, e] as Pt]), ...top, ...(top.length && top[top.length - 1][0] > W - 0.02 ? [] : [[W, e] as Pt])];
-  brickFront(p, k, [[x0, FOOT], [W, FOOT], ...line.reverse()], [...holes, ...attic]);
+  brickFront(p, k, [[x0, o.g.foot ?? FOOT], [W, o.g.foot ?? FOOT], ...line.reverse()], [...holes, ...attic]);
   for (const q of o.gables ?? []) {
     const own = attic.filter(h => h[0][0] > q.l && h[0][0] < q.r);
     gable(p, k, {top: q.line, foot: Math.min(e - 0.8, ...own.flat().map(v => v[1] - 0.15)), holes: own, coping: q.coping ?? STONE, ...(q.hoist ? {hoist: {t: (q.l + q.r) / 2, y: q.hoist}} : {})});
-    const y = q.line[1][1];
-    // cheeks and the roof behind, up to the ridge
-    p.quad([q.l, e - 0.2, -2.2], [q.l, e - 0.2, 0], [q.l, y, 0], [q.l, y, -2.2], k.wall); p.quad([q.r, e - 0.2, 0], [q.r, e - 0.2, -2.2], [q.r, y, -2.2], [q.r, y, 0], k.wall);
-    const m = (q.l + q.r) / 2, ridge = Math.max(...q.line.map(v => v[1])) - 0.35;
-    p.quad([q.l, y, -0.3], [m, ridge, -0.3], [m, ridge, -2.2], [q.l, y, -2.2], 'slate'); p.quad([m, ridge, -0.3], [q.r, y, -0.3], [q.r, y, -2.2], [m, ridge, -2.2], 'slate');
+    const y = q.line[1][1], yr = q.line[q.line.length - 2][1];
+    // cheeks and the roof behind, up to the ridge; at a street corner the next front closes the end, and a cheek would lie before its windows
+    if (!(e0 && q.l < x0 + 0.12)) p.quad([q.l, e - 0.2, -2.2], [q.l, e - 0.2, 0], [q.l, y, 0], [q.l, y, -2.2], k.wall);
+    if (!(e1 && q.r > W - 0.12)) p.quad([q.r, e - 0.2, 0], [q.r, e - 0.2, -2.2], [q.r, yr, -2.2], [q.r, yr, 0], k.wall);
+    const m = q.peak ?? (q.l + q.r) / 2, ridge = Math.max(...q.line.map(v => v[1])) - 0.35;
+    if (m > q.l + 0.05) p.quad([q.l, y, -0.3], [m, ridge, -0.3], [m, ridge, -2.2], [q.l, y, -2.2], 'slate');
+    if (m < q.r - 0.05) p.quad([m, ridge, -0.3], [q.r, yr, -0.3], [q.r, yr, -2.2], [m, ridge, -2.2], 'slate');
   }
   for (const [t0, t1] of spans) {
     if (o.lip) o.lip(p, t0, t1); else if (o.terra) brickEaves(p, {...k, trim: TRIM, arch: TERRA}, t0, t1, e, 0.5); else eaves(p, t0, t1, e);
-    mansard(p, k, slope, [[Math.max(t0, x0 + e0), Math.min(t1, W - e1)]]);
+    const a = Math.max(t0, x0 + e0), z = Math.min(t1, W - e1);
+    if (z > a) mansard(p, k, slope, [[a, z]]);
   }
-  if (e0) hip(p, k, slope, x0, x0 + e0);
-  if (e1) hip(p, k, slope, W, W - e1);
+  // a gable that runs up to the corner stands before the hip, which would cut through its windows
+  if (e0 && !o.gables?.some(q => q.l < x0 + 0.12)) hip(p, k, slope, x0, x0 + e0);
+  if (e1 && !o.gables?.some(q => q.r > W - 0.12)) hip(p, k, slope, W, W - e1);
   for (const v of o.dormers ?? []) if (o.plainDormers) flatDormer(p, k, v.t, v.w, 2, e + 0.15, e + 1.15); else dormer(p, {...k, trim: TRIM}, slope, {t: v.t, w: v.w, y0: e + 0.2, y1: e + 1.35});
   ground(p, W, {...o.g, open: o.open, wall: k.wall, doors: o.g.doors?.map(d => ({...d, flat: true}))});
   if (o.pipe !== undefined) downpipe(p, k, o.pipe, 0.3, e - 0.4);
 }
-export function body(b: BuildingTools, f: HouseFrame, k: Look, party: number[] = [], slope: Slope = ROOF) {
-  const l = length(f), d = 11.5, n: P2 = [-(f.b[1] - f.a[1]) / l * d, (f.b[0] - f.a[0]) / l * d];
+export function body(b: BuildingTools, f: HouseFrame, k: Look, party: number[] = [], slope: Slope = ROOF, d = 11.5) {
+  const l = length(f), n: P2 = [-(f.b[1] - f.a[1]) / l * d, (f.b[0] - f.a[0]) / l * d];
   blockBody(b, [f.a, f.b, [f.b[0] - n[0], f.b[1] - n[1]], [f.a[0] - n[0], f.a[1] - n[1]]], [0], {eaves: slope.eaves, roof: slope.roof, lean: slope.lean}, k.wall, 'copper', party);
 }
 export const light = (p: Pen, k: Look, t: number, w: number, sill = 14.1, head = 15.5, n = 1) => (attic: Pt[][]) => { for (let i = 0; i < n; i++) { const g = w / n; sashWindow(p, attic, k, {t: t - w / 2 + g * (i + 0.5), w: g - 0.02, sill, head, ...BARE}); } };
@@ -101,7 +105,7 @@ export function buildClercq84Row(_w: number, _d: number, b: BuildingTools) {
     }
     finish(F.p, F.holes, {k, dormers: [{t: 0.95, w: 0.85}], ends: [0, ROOF.lean], pipe: 0.08, g: {shops: [{t0: 1.55, t1: 4.35, y0: 0.5, y1: 2.85, col: GREY, fascia: 0.7}], doors: [{t0: 0.2, t1: 0.95}]}});
     finish(C.p, C.holes, {k, gables: [{l: 0, r: C.W, shoulder: 15.2, line: point(0, C.W, 15.2, 16.4), lights: light(C.p, k, C.W / 2, 0.95, 13.85, 15.0), hoist: 15.5}], g: {doors: [{t0: C.W / 2 - 0.48, t1: C.W / 2 + 0.48}]}});
-    finish(Z.p, Z.holes, {k, dormers: [{t: 4.4, w: 0.85}, {t: 8.8, w: 0.85}], ends: [ROOF.lean, 0], pipe: 9.4, g: {street: 'Bilderdijkkade', shops: [{t0: 0.8, t1: 3.4, y0: 0.5, y1: 2.85, col: GREY, fascia: 0.7}], windows: [win(6.2, 1.05), win(7.3, 1.05), win(10.75, 1.1), win(13.35, 1.05)]}});
+    finish(Z.p, Z.holes, {k, dormers: [{t: 4.4, w: 0.85}, {t: 8.8, w: 0.85}], ends: [ROOF.lean, 0], pipe: 9.4, g: {street: 'Bilderdijkkade', piers: true, shops: [{t0: 0.8, t1: 3.4, y0: 0.5, y1: 2.85, col: GREY, fascia: 0.7}], windows: [win(6.2, 1.05), win(7.3, 1.05), win(10.75, 1.1), win(13.35, 1.05)]}});
     blockBody(b, [west, c0, c1, back, [-9.38, -6.49]], [0, 1, 2], HOUSE, k.wall, 'copper');
   }
   // no. 86, homes down to the pavement
@@ -128,7 +132,7 @@ export function buildClercq84Row(_w: number, _d: number, b: BuildingTools) {
   {
     const k = WARM, {p, W, holes} = mk([-31.42, 18.0], [-23.83, 15.3]);
     for (const s of S) { for (const t of [0.78, 2.9]) arched(p, holes, k, t, 1.2, s); doors(p, holes, k, 5.8, s, {w: 2.2, wide: 3.2}); }
-    finish(p, holes, {k, terra: true, gables: [{l: 4.1, r: 7.6, shoulder: 16.2, line: stepped(4.1, 7.6, 16.2, 18.1), lights: light(p, k, 5.85, 1.8, 14.4, 15.8, 2), hoist: 17.2}], dormers: [{t: 1.9, w: 0.9}], g: {col: GREY, paint: [[0, W]], shops: [{t0: 1.55, t1: 3.65, y0: 0.5, y1: 2.6, col: GREY, fascia: 0.2}, {t0: 4.4, t1: 7.4, y0: 0.5, y1: 2.6, col: GREY, fascia: 0.2}], doors: [{t0: 0.1, t1: 0.9}]}});
+    finish(p, holes, {k, terra: true, gables: [{l: 4.1, r: 7.6, shoulder: 16.2, line: stepped(4.1, 7.6, 16.2, 18.1), lights: light(p, k, 5.85, 1.8, 14.4, 15.8, 2), hoist: 17.2}], dormers: [{t: 1.9, w: 0.9}], g: {col: GREY, paint: [[0, W]], piers: true, shops: [{t0: 1.55, t1: 3.65, y0: 0.5, y1: 2.6, col: GREY, fascia: 0.2}, {t0: 4.4, t1: 7.4, y0: 0.5, y1: 2.6, col: GREY, fascia: 0.2}], doors: [{t0: 0.1, t1: 0.9}]}});
     body(b, p.f, k);
   }
   // no. 94, the corner on the Agatha Dekenstraat side: a white bay runs up the cut-off corner
@@ -140,7 +144,7 @@ export function buildClercq84Row(_w: number, _d: number, b: BuildingTools) {
     }
     finish(F.p, F.holes, {k, terra: true, dormers: [{t: 1.5, w: 0.9}], ends: [ROOF.lean, 0], g: {col: GREY, paint: [[0, F.W]], shops: [{t0: 0.3, t1: 2.75, y0: 0.5, y1: 2.6, col: GREY, fascia: 0.2}], doors: [{t0: 3.35, t1: 4.15}]}});
     finish(Z.p, Z.holes, {k, terra: true, gables: [{l: 4.1, r: 7.85, shoulder: 16.4, line: stepped(4.1, 7.85, 16.4, 18.3), lights: light(Z.p, k, 5.97, 2.0, 14.5, 16.1, 3), hoist: 17.4}], dormers: [{t: 2.2, w: 0.9}, {t: 10.3, w: 0.9}], ends: [0, ROOF.lean],
-      g: {street: 'Agatha Dekenstraat', paint: [[0, Z.W]], shops: ([[0.7, 3.0], [4.8, 7.15], [8.8, 11.75]] as Pt[]).map(([t0, t1]) => ({t0, t1, y0: 0.5, y1: 2.6, col: PAINT, fascia: 0.2}))}});
+      g: {street: 'Agatha Dekenstraat', paint: [[0, Z.W]], piers: true, shops: ([[0.7, 3.0], [4.8, 7.15], [8.8, 11.75]] as Pt[]).map(([t0, t1]) => ({t0, t1, y0: 0.5, y1: 2.6, col: PAINT, fascia: 0.2}))}});
     bayWindow(C.p, {...k, trim: TRIM}, {t: c, w: C.W - 0.1, foot: 3.95, depth: 0.5, storeys: [{sill: 4.75, head: 6.8, top: 7.4}, {sill: 8.0, head: 10.1, top: 10.8}, {sill: 11.4, head: 13.6, top: 14.6}]});
     const tower: Pt[] = [[0, E], [0, 17.0], [0.12, 17.0], [0.12, 18.2], [C.W - 0.12, 18.2], [C.W - 0.12, 17.0], [C.W, 17.0], [C.W, E]];
     finish(C.p, [], {k, gables: [{l: 0, r: C.W, shoulder: 17.0, line: tower, lights: a => archedLight(C.p, a, k, {t: c, w: 0.8, sill: 14.95, spring: 15.7, crown: 16.05}, {bars: 'post'})}], g: {paint: [[0, C.W]], doors: [{t0: c - 0.48, t1: c + 0.48}]}});
@@ -161,7 +165,7 @@ export function buildClercq96Row(_w: number, _d: number, b: BuildingTools) {
     finish(F.p, F.holes, {k, gables: [{l: 3.6, r: 6.5, shoulder: 15.3, line: bell(3.6, 6.5, 15.3, 17.0), lights: light(F.p, k, 5.05, 1.25, 13.9, 15.1), hoist: 16.0}], ends: [0, ROOF.lean], g: {paint: [[0, F.W]], shops: [{t0: 3.05, t1: 6.5, y0: 0.6, y1: 2.85, col: PAINT, fascia: 0.7}], windows: [win(0.95, 0.95, 1.7, 3.1), win(2.2, 0.95, 1.7, 3.1)]}});
     finish(C.p, C.holes, {k, g: {paint: [[0, C.W]], doors: [{t0: c - 0.48, t1: c + 0.48, leaf: PAINT}]}});
     finish(Z.p, Z.holes, {k, gables: [{l: 1.2, r: 4.1, shoulder: 15.3, line: bell(1.2, 4.1, 15.3, 17.0), lights: light(Z.p, k, 2.65, 1.12, 13.9, 15.1)}], dormers: [{t: 7.2, w: 0.75}, {t: 11.1, w: 0.75}], ends: [ROOF.lean, 0], pipe: 9.5,
-      g: {street: 'Agatha Dekenstraat', paint: [[0, 4.7]], shops: [{t0: 0.8, t1: 4.4, y0: 0.6, y1: 2.85, col: PAINT, fascia: 0.7}], windows: [win(6.3, 1.12), win(8.05, 1.12), win(10.78, 0.8), win(11.62, 0.8)]}});
+      g: {street: 'Agatha Dekenstraat', paint: [[0, 4.7]], piers: true, shops: [{t0: 0.8, t1: 4.4, y0: 0.6, y1: 2.85, col: PAINT, fascia: 0.7}], windows: [win(6.3, 1.12), win(8.05, 1.12), win(10.78, 0.8), win(11.62, 0.8)]}});
     Z.p.box(4.15, 5.45, E - 0.6, 17.1, -0.75, 0.03, k.wall); Z.p.box(4.1, 5.5, 17.1, 17.22, -0.8, 0.08, STONE);
     blockBody(b, [west, c0, c1, back, [-6.73, -5.7]], [0, 1, 2], HOUSE, k.wall, 'copper');
   }

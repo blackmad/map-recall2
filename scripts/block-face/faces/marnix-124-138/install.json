@@ -3,15 +3,15 @@
  "face": "marnix-124-138",
  "chunks": [
   {
-   "seq": 204,
+   "seq": 246,
    "entry": {
     "id": "chunk-face-marnix-124-138",
     "category": "street-survey",
     "name": "face-marnix-124-138",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-marnix-124-138.glb?asset=0966a3ebe0fce1a8",
-    "sha256": "0966a3ebe0fce1a8c3853ff8b6221206a73617538870e772b5b711361524c1bc",
-    "bytes": 326584,
-    "triangles": 14939,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-marnix-124-138.glb?asset=82608d0a0d29d197",
+    "sha256": "82608d0a0d29d1974853519e395c0a9970c548ab22978edac6d7f7254beb8675",
+    "bytes": 326328,
+    "triangles": 14923,
     "primitives": 12,
     "instance": {
      "anchor": [
@@ -780,7 +780,7 @@
         0.174
        ]
       },
-      "triangles": 1840,
+      "triangles": 1824,
       "ranges": [
        {
         "primitive": 0,
@@ -795,7 +795,7 @@
        {
         "primitive": 4,
         "firstTriangle": 1128,
-        "triangleCount": 242
+        "triangleCount": 232
        },
        {
         "primitive": 5,
@@ -820,7 +820,7 @@
        {
         "primitive": 9,
         "firstTriangle": 122,
-        "triangleCount": 24
+        "triangleCount": 18
        },
        {
         "primitive": 10,
@@ -836,10 +836,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "0966a3ebe0fce1a8",
+     "sourceHash": "82608d0a0d29d197",
      "buildVersion": 4,
-     "bytes": 33592,
-     "triangles": 1483
+     "bytes": 33628,
+     "triangles": 1484
     }
    }
   }

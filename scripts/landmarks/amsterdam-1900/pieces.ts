@@ -155,13 +155,15 @@ export function sashWindow(p: Pen, holes: Pt[][], k: Look, s: {t: number; w: num
   ring?: Parameters<typeof archRing>[3]; fill?: Col}) {
   const rise = s.rise ?? 0.21, spring = s.head + (s.gap ?? 0.04), h: Hole = {t: s.t, w: s.w, sill: s.sill, spring, crown: spring + rise};
   const a = s.t - s.w / 2, z = s.t + s.w / 2, tr = s.head - (s.head - s.sill) * 0.315;
-  holes.push(holeRing(h));
+  // a rise of exactly 0 is a square opening with no brick arch of its own
+  holes.push(rise ? holeRing(h) : rect(a, z, s.sill, s.head));
   p.slab(rect(a, z, s.sill, s.head), -D - 0.12, -D, k.frame, [rect(a + 0.07, z - 0.07, s.sill + 0.07, s.head - 0.07)], {rim: false});
   p.slab(rect(a + 0.07, z - 0.07, tr - 0.05, s.head - 0.07), -D - 0.12, -D - 0.04, k.sash, [rect(a + 0.12, z - 0.12, tr + 0.04, s.head - 0.12)], {rim: false});
   p.slab(rect(a + 0.07, z - 0.07, s.sill + 0.07, tr - 0.05), -D - 0.14, -D - 0.07, k.sash, [rect(a + 0.12, z - 0.12, s.sill + 0.15, tr - 0.1)], {rim: false});
   p.face(rect(a + 0.06, z - 0.06, s.sill + 0.06, s.head - 0.06), [], -D - 0.115, k.glass);
   if (s.rail) p.box(a + 0.02, z - 0.02, s.sill + 0.26, s.sill + 0.3, -D, -D + 0.04, k.frame);
   p.box(a - 0.06, z + 0.06, s.sill - 0.13, s.sill, -D, 0.07, k.sill);
+  if (!rise) return;
   overFrame(p, h, s.head, s.fill ?? k.wall);
   archRing(p, h, k.arch, s.ring);
 }
@@ -176,24 +178,25 @@ export function balconyDoors(p: Pen, holes: Pt[][], k: Look, s: {t: number; w: n
   ring?: Parameters<typeof archRing>[3]; fill?: Col}) {
   const rise = s.rise ?? 0.21, h: Hole = {t: s.t, w: s.w, sill: s.foot, spring: s.head + 0.04, crown: s.head + 0.04 + rise};
   const a = s.t - s.w / 2, z = s.t + s.w / 2, tr = s.head - 0.7;
-  holes.push(holeRing(h));
+  holes.push(rise ? holeRing(h) : rect(a, z, s.foot, s.head));
   p.slab(rect(a, z, s.foot, s.head), -D - 0.12, -D, k.frame, [rect(a + 0.07, z - 0.07, s.foot + 0.04, s.head - 0.07)], {rim: false});
   p.slab(rect(a + 0.07, z - 0.07, tr - 0.05, s.head - 0.07), -D - 0.12, -D - 0.04, k.sash, [rect(a + 0.12, z - 0.12, tr + 0.05, s.head - 0.12)], {rim: false});
   for (const [l, r] of [[a + 0.07, s.t], [s.t, z - 0.07]] as Pt[]) {
     p.slab(rect(l, r, s.foot + 0.04, tr - 0.05), -D - 0.14, -D - 0.05, k.sash, [rect(l + 0.09, r - 0.09, s.foot + 0.45, tr - 0.14)], {rim: false});
   }
   p.face(rect(a + 0.06, z - 0.06, s.foot + 0.04, s.head - 0.06), [], -D - 0.115, k.glass);
+  if (!rise) return;
   overFrame(p, h, s.head, s.fill ?? k.wall);
   archRing(p, h, k.arch, s.ring);
 }
 
 /** Balcony doors between two side lights in one wide timber frame, a row of small panes over all three. Adds its hole. */
-export function tripleDoors(p: Pen, holes: Pt[][], k: Look, s: {t: number; w: number; foot: number; head: number}) {
+export function tripleDoors(p: Pen, holes: Pt[][], k: Look, s: {t: number; w: number; foot: number; head: number; /** no small panes over the doors */ plain?: boolean}) {
   const a = s.t - s.w / 2, z = s.t + s.w / 2, tr = s.head - 0.62, d = 0.52, ring = rect(a, z, s.foot, s.head), low = s.foot + 0.42;
   holes.push(ring);
   p.slab(ring, -D - 0.12, -D, k.frame, [rect(a + 0.08, s.t - d - 0.04, tr + 0.05, s.head - 0.08), rect(s.t - d + 0.04, s.t + d - 0.04, tr + 0.05, s.head - 0.08), rect(s.t + d + 0.04, z - 0.08, tr + 0.05, s.head - 0.08),
     rect(a + 0.08, s.t - d - 0.04, low, tr - 0.05), rect(s.t - d + 0.1, s.t - 0.06, low, tr - 0.05), rect(s.t + 0.06, s.t + d - 0.1, low, tr - 0.05), rect(s.t + d + 0.04, z - 0.08, low, tr - 0.05)], {rim: false});
-  for (let i = 1; i < 8; i++) p.box(a + s.w * i / 8 - 0.012, a + s.w * i / 8 + 0.012, tr + 0.05, s.head - 0.08, -D - 0.1, -D - 0.05, k.frame);
+  if (!s.plain) for (let i = 1; i < 8; i++) p.box(a + s.w * i / 8 - 0.012, a + s.w * i / 8 + 0.012, tr + 0.05, s.head - 0.08, -D - 0.1, -D - 0.05, k.frame);
   p.face(rect(a + 0.06, z - 0.06, low - 0.02, s.head - 0.06), [], -D - 0.115, k.glass);
   p.box(a - 0.05, z + 0.05, s.head, s.head + 0.22, 0, 0.04, k.arch);
 }
@@ -473,7 +476,7 @@ export function curvedCornice(p: Pen, c: Col, s: {t: number; w: number; side: nu
  * An open brick arch with the stairs to the homes above, and two small arched openings over it. Two neighbours often share one: each house then draws the half
  * on its own side of the party wall (`at` right or left, `t` the wall). Adds the openings above y = 4 to `holes` and returns the one below for the ground storey.
  */
-export function stairPorch(p: Pen, holes: Pt[][], k: Look, s: {at: 'left' | 'right' | 'middle'; t: number; w: number; /** the two small openings hold windows */ glazed?: boolean}): Pt[][] {
+export function stairPorch(p: Pen, holes: Pt[][], k: Look, s: {at: 'left' | 'right' | 'middle'; t: number; w: number; /** the two small openings hold windows */ glazed?: boolean; /** no small openings over it */ bare?: boolean}): Pt[][] {
   const {t, w} = s, F = 4, crown = F + 0.42, e = 0.001, a = s.at === 'left' ? t + e : t - w / 2, z = s.at === 'right' ? t - e : t + w / 2, cut = (q: Pt[]) => q.map(([x, y]) => [Math.max(a, Math.min(z, x)), y] as Pt).filter((v, i, l) => !i || Math.hypot(v[0] - l[i - 1][0], v[1] - l[i - 1][1]) > 1e-4);
   const inner = archPoints(t, w, F + e, crown), keep = (l: Pt[], m = 0) => l.filter(q => q[0] >= a - m - 1e-6 && q[0] <= z + m + 1e-6);
   const arc = cut([...(s.at === 'left' ? [[a, crown] as Pt] : []), ...keep(inner), ...(s.at === 'right' ? [[z, crown] as Pt] : [])]);
@@ -489,6 +492,7 @@ export function stairPorch(p: Pen, holes: Pt[][], k: Look, s: {at: 'left' | 'rig
   p.box(a, z, crown, crown + 0.04, B, -0.001, k.wall); p.box(a - 0.01, z + 0.01, 0, crown, B - 0.05, B, 'copper');
   for (let i = 0; i < 15; i++) { const y = i * 0.24, o = -0.12 - y; p.face(rect(a, z, y, y + 0.24), [], o, 'concrete'); p.quad([a, y + 0.24, o], [z, y + 0.24, o], [z, y + 0.24, o - 0.24], [a, y + 0.24, o - 0.24], k.sill); }
   // the two small openings above
+  if (s.bare) return [rect(a, z, e, F - e)];
   for (const c of s.at === 'middle' ? [t] : [s.at === 'left' ? t + 0.4 : t - 0.4]) {
     const h: Hole = {t: c, w: s.at === 'middle' ? 0.8 : 0.5, sill: 4.88, spring: 5.6, crown: 5.84}, r = holeRing(h);
     holes.push(r); archRing(p, h, k.arch, {th: 0.14}); reveal(p, r, s.glazed ? 0.2 : 0.6, k.wall);
@@ -507,12 +511,12 @@ export function hip(p: Pen, k: Look, s: Slope, t: number, to: number) {
 }
 
 /** A square-headed house door: a panelled leaf with a small light, a window over it. Adds its hole. */
-export function flatDoor(p: Pen, holes: Pt[][], k: Look, s: {t0: number; t1: number; leaf: Col}) {
-  const {t0, t1, leaf} = s, ring = rect(t0, t1, 0.12, 3.05);
+export function flatDoor(p: Pen, holes: Pt[][], k: Look, s: {t0: number; t1: number; leaf: Col; /** the top of the frame */ h?: number}) {
+  const {t0, t1, leaf} = s, h = s.h ?? 3.05, d = h - 3.05, ring = rect(t0, t1, 0.12, h);
   holes.push(ring);
-  p.slab(ring, -0.24, -0.12, k.frame, [rect(t0 + 0.06, t1 - 0.06, 0.14, 2.38), rect(t0 + 0.08, t1 - 0.08, 2.48, 2.97)], {rim: false});
-  p.slab(rect(t0 + 0.06, t1 - 0.06, 0.14, 2.38), -0.22, -0.16, leaf, [rect(t0 + 0.24, t1 - 0.24, 1.35, 2.1)], {rim: false});
+  p.slab(ring, -0.24, -0.12, k.frame, [rect(t0 + 0.06, t1 - 0.06, 0.14, 2.38 + d * 0.6), rect(t0 + 0.08, t1 - 0.08, 2.48 + d * 0.6, 2.97 + d)], {rim: false});
+  p.slab(rect(t0 + 0.06, t1 - 0.06, 0.14, 2.38 + d * 0.6), -0.22, -0.16, leaf, [rect(t0 + 0.24, t1 - 0.24, 1.35 + d * 0.3, 2.1 + d * 0.6)], {rim: false});
   p.box(t0 + 0.2, t1 - 0.2, 0.4, 1.1, -0.17, -0.14, leaf);
-  p.face(rect(t0 + 0.07, t1 - 0.07, 1.3, 2.98), [], -0.21, k.glass);
+  p.face(rect(t0 + 0.07, t1 - 0.07, 1.3 + d * 0.3, 2.98 + d), [], -0.21, k.glass);
   p.box(t0, t1, 0, 0.12, -0.24, 0.1, k.sill);
 }

@@ -11,7 +11,7 @@ import { GroundStore, toLocal } from '../../src/canalRecall/ownGround/groundStor
 import { a10Ring, inRingLL } from './levels/ringCells.ts';
 
 type V = [number, number];
-interface Spec { id: string; chunkPands?: boolean; suppressOsmIds?: string[]; surveyed?: { anchor?: V }; footprint: { centre: V; lengthMetres: number; widthMetres?: number }; buildingFootprint?: { type: string; coordinates: never } | null }
+interface Spec { id: string; assetKind?: string; chunkPands?: boolean; suppressOsmIds?: string[]; surveyed?: { anchor?: V }; footprint: { centre: V; lengthMetres: number; widthMetres?: number }; buildingFootprint?: { type: string; coordinates: never } | null }
 const FILE = 'src/canalRecall/ownGround/modelBases.json';
 const OUT_M = 0.75, STEP_M = 2, DEEP_M = 0.3, BURIED_SHARE = 0.3, GAIN = 0.15, HANG_SHARE = 0.1, LIFT_MAX_M = 3;
 /** Only a row of houses follows its street: at least this many buildings over this length, at most this steep. */
@@ -42,6 +42,7 @@ const NAMED = [
   { id: 'nieuwe-herengracht-181-235', note: 'east-west 7-pand row (45 m wide); 79 % under ground when lengthMetres alone gated slope' },
   { id: 'epen-hobbemakade', note: 'anchor 65 m from centroid; 70 % of walls under ground before lift' },
   { id: 'lammers-amsteldijk-noord', note: 'anchor 54 m from centroid; 60 % of walls under ground before sloped lift' },
+  { id: 'wilhelmina-ruiterstandbeeld', note: 'on the Rokin, beside the steps to the water: 0.6 m of its pedestal in the pavement (2026-12-22)' },
   { id: 'de-duif', note: '65 % of walls under ground; discrete quantile search missed the 0.18 m lift' },
 ];
 
@@ -51,11 +52,21 @@ await store.init();
 const ring = a10Ring(), specs = (JSON.parse(readFileSync('src/canalRecall/landmarks/manualCatalogue.json', 'utf8')) as Spec[]).filter(s => !s.chunkPands);
 interface Group { anchor: V; pands: number; len: number; b0: number; pts: [number, number, number][] }
 const groups = new Map<string, Group>(); let bare = 0;
+/** Statues and other small monuments: a model without a building outline, at most this long, has a foot instead of walls. */
+const MONUMENT_MAX_M = 6, monuments = new Map<string, number>();
 for (const s of specs) {
   const anchor = s.surveyed?.anchor ?? s.footprint.centre, g = s.buildingFootprint;
   if (!inRingLL(anchor, ring)) continue;
   const polys: V[][] = g?.type === 'MultiPolygon' ? (g.coordinates as V[][][]).map(p => p[0]) : g?.type === 'Polygon' ? [(g.coordinates as V[][])[0]] : [];
-  if (!polys.length) { bare++; continue; }
+  if (!polys.length) {
+    const half = Math.max(s.footprint.lengthMetres, s.footprint.widthMetres ?? 0) / 2;
+    if (s.assetKind !== 'memorial' || half * 2 > MONUMENT_MAX_M) { bare++; continue; }
+    // The lowest ground within 3 m can be the water steps beside it: it stands on the lowest ground under its own foot.
+    const [x, y] = toLocal(...anchor), r = Math.min(half / 2, 1); await store.ensureRelief([x - 20, y - 20, x + 20, y + 20]);
+    const low = (h: number) => { let z = Infinity; for (const dx of [-h, 0, h]) for (const dy of [-h, 0, h]) z = Math.min(z, store.surface.ground(x + dx, y + dy)); return z; };
+    monuments.set(s.id, low(r) - low(3));
+    continue;
+  }
   const [x, y] = toLocal(...anchor), rings = polys.map(r => r.map(q => toLocal(q[0], q[1]) as V)), all = [[x, y] as V, ...rings.flat()];
   await store.ensureRelief([Math.min(...all.map(p => p[0])) - 20, Math.min(...all.map(p => p[1])) - 20, Math.max(...all.map(p => p[0])) + 20, Math.max(...all.map(p => p[1])) + 20]);
   let b0 = Infinity; for (const dx of [-3, 0, 3]) for (const dy of [-3, 0, 3]) b0 = Math.min(b0, store.surface.ground(x + dx, y + dy));
@@ -121,13 +132,17 @@ for (const [key, g] of [...groups].sort((a, b) => a[0] < b[0] ? -1 : 1)) {
   }
   after.push(...use);
 }
+let raised = 0;
+for (const [id, lift] of monuments) if (lift > DEEP_M && lift <= LIFT_MAX_M) { raised++; out[id] = { lift: +lift.toFixed(2), gx: 0, gy: 0 }; console.log(`monument ${id}: raised ${lift.toFixed(2)} m`); }
 const dist = (v: number[]) => [2, 1, 0.5, 0.3, 0.1, -0.1, -0.3, -0.5, -1].map(t => `${t > 0 ? '>' : '<'}${t} m ${(100 * v.filter(w => t > 0 ? w > t : w < t).length / v.length).toFixed(1)} %`).join(', ');
 console.log(`${groups.size} models in the ring with a footprint (${bare} models without one, not measured), ${before.length} wall samples`);
 console.log(`ground over the floor, before: ${dist(before)}\n                        after: ${dist(after)}`);
 console.log(`${sunk} models with over ${BURIED_SHARE * 100} % of their walls over ${DEEP_M} m under the ground: ${sunk - left} moved, ${left} left as they are`);
 for (const r of rest) console.log(`  ${r}`);
+console.log(`${monuments.size} small monuments: ${raised} stood over ${DEEP_M} m in the ground under their own foot`);
 Object.assign(out, SET);
-const text = `${JSON.stringify(Object.fromEntries(Object.entries(out).sort((a, b) => a[0] < b[0] ? -1 : 1)), null, 0).replace(/\},/g, '},\n')}\n`;
+const sorted = Object.fromEntries(Object.entries(out).sort((a, b) => a[0] < b[0] ? -1 : 1));
+const text = `${JSON.stringify(sorted, null, 0).replace(/\},/g, '},\n')}\n`;
 if (process.argv.includes('--check')) {
   if (readFileSync(FILE, 'utf8') !== text) { console.log(`${FILE} is stale: npm run stage:model-bases`); process.exitCode = 1; }
   for (const n of NAMED) if (!out[n.id]) { console.log(`NAMED model stands in the ground: ${n.id} ${n.note}`); process.exitCode = 1; }

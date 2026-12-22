@@ -1,0 +1,127 @@
+{
+ "schemaVersion": 1,
+ "id": "carrousel-casino",
+ "pand": "0363100012170988",
+ "brief": "scripts/landmarks/carrousel-casino-brief.md",
+ "signature": [
+  "flaring-canopy",
+  "glass-bays",
+  "curved-flanks",
+  "casino-letters",
+  "slanted-sign"
+ ],
+ "walls": [
+  {
+   "tag": "w01-315",
+   "bearing": 315,
+   "lengthM": 15.5,
+   "centre": [
+    4.8944645,
+    52.3750315
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track02_Sphere_00010",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "flaring-canopy",
+     "kind": "canopy",
+     "where": "great plaster canopy that flares out over the Damrak front, with eight red lamps",
+     "approxSizeM": [
+      10,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250120_0926_Track02_Sphere_00010"
+    },
+    {
+     "id": "glass-bays",
+     "kind": "window-shape",
+     "where": "three tall bays of dark glass in brass frames between slim columns",
+     "approxSizeM": [
+      8.2,
+      8.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250120_0926_Track02_Sphere_00010"
+    },
+    {
+     "id": "curved-flanks",
+     "kind": "other",
+     "where": "cream tiled flanks with rounded noses that curve back to the glass",
+     "approxSizeM": [
+      1.3,
+      13.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250120_0926_Track02_Sphere_00010"
+    },
+    {
+     "id": "casino-letters",
+     "kind": "lettering",
+     "where": "red vertical CASINO letters on both flanks",
+     "approxSizeM": [
+      0.5,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250120_0926_Track02_Sphere_00010"
+    },
+    {
+     "id": "slanted-sign",
+     "kind": "sign",
+     "where": "black arrow sign with CASINO, leaning out from the roof",
+     "approxSizeM": [
+      5.1,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250120_0926_Track02_Sphere_00010"
+    },
+    {
+     "id": "brass-badges",
+     "kind": "sign",
+     "where": "winged brass badge on each flank and on the doors",
+     "approxSizeM": [
+      0.6,
+      0.35
+     ],
+     "plan": "simplified",
+     "how": "disc and two wings",
+     "seenIn": "b_20250120_0926_Track02_Sphere_00010"
+    },
+    {
+     "id": "alley-canopy",
+     "kind": "canopy",
+     "where": "flat canopy over the plastered ground floor at the back",
+     "approxSizeM": [
+      15.5,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250120_0926_Track02_Sphere_00010"
+    },
+    {
+     "id": "alley-poster",
+     "kind": "sign",
+     "where": "poster of the front beside the back door",
+     "approxSizeM": [
+      4.4,
+      2
+     ],
+     "plan": "simplified",
+     "how": "red panel with CASINO",
+     "seenIn": "b_20250120_0926_Track02_Sphere_00010"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

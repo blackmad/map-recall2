@@ -55,6 +55,8 @@ export function cutColumnsOn(): boolean {
 
 /** A cut this far into a cell (either side) lies in the pier beside the window: the window is whole or wholly gone. */
 export const COLUMN_PIER_SHARE = 0.15;
+/** A piece ending this near the wall's own end (m) ends with the wall, not at a front. */
+export const WALL_END_M = 0.02;
 /** Counts the part cells turned plain. */
 export const cutColumnProbe = { strips: 0 };
 
@@ -72,7 +74,9 @@ export function wholeColumnPieces<Q extends CellPiece>(pieces: Q[], plainLayer: 
     const strips: Q[] = [];
     for (const side of [0, 1] as const) {
       const a = (side === 0 ? p.along0 : p.along1) * edgeLenM;
-      if (!ends.some(e => Math.abs(e - a) < 0.01)) continue;
+      // The wall's own end is no cut: a front that runs to the corner ends there too, and an odd number of windows (two to a
+      // cell) ends its cells half-way, so the last window of every storey above was bricked up (over half of the shop pands).
+      if (a < WALL_END_M || a > edgeLenM - WALL_END_M || !ends.some(e => Math.abs(e - a) < 0.01)) continue;
       const uAt = side === 0 ? p.u0 : p.u1, uFar = side === 0 ? p.u1 : p.u0;
       const dir = Math.sign(uFar - uAt);
       if (!dir) continue;

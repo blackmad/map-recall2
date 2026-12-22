@@ -9,6 +9,7 @@
  * .cache/building-types/rh-sheets/. Crops are cached as .cache/building-types/crops/<pandId>.jpg (montage.ts / sample-colours.ts read them).
  * Flags: --area-bbox (anchor + street window from the members instead of Nieuw-West), --margin=<m> metres of context left/right of the house (default 4), --limit=N, --members=<ids.json> to survey only those terraces' panden.
  */
+import { fetchPanorama } from '../panoramas/archive/store.ts';
 import fs from 'node:fs';
 import {captureYear, isLeafOffMonth, orderRecencyFirst, panoramaListUrl} from '../../src/canalRecall/panoramas/recency.ts';
 import path from 'node:path';
@@ -89,7 +90,7 @@ async function bytes(url: string, file: string): Promise<Buffer> {
   if (fs.existsSync(file)) return fs.readFileSync(file);
   for (let attempt = 0; ; attempt++) {
     try {
-      const r = await fetch(url, {signal: AbortSignal.timeout(60000)});
+      const r = await fetchPanorama(url, {signal: AbortSignal.timeout(60000)});
       if (!r.ok) throw new Error(String(r.status));
       const b = Buffer.from(await r.arrayBuffer());
       fs.mkdirSync(path.dirname(file), {recursive: true}); fs.writeFileSync(file, b);

@@ -184,16 +184,16 @@ export function buildClercq111Row(_w: number, _d: number, b: BuildingTools) {
     flatTop(A.p, 0.3, 4.2, 16.6, {t: 2.25, w: 2.0}, A.W, A.holes);
     ground(A.p, A.W, {windows: [1.55, 3.25].map(t => ({t, w: 1.05, sill: 0.95, head: 3.2, arch: false})), doors: [{t0: 4.9, t1: 5.75, flat: true}]}); downpipe(A.p, L, A.W - 0.1, 0.3, E - 0.4);
     for (const s of S) { tripleDoors(B.p, B.holes, L, {t: 2.28, w: 2.25, foot: s.floor + 0.05, head: s.head}); balcony(B.p, L, {t: 2.28, w: 3.05, top: s.floor, corbel: 'bracket'}); }
-    ground(B.p, B.W, {shops: [{t0: 1.3, t1: 3.75, y0: 0.6, y1: 2.85, col: 'green', fascia: 0.15}]}); awning(B.p, B.W);
+    ground(B.p, B.W, {piers: true, shops: [{t0: 1.3, t1: 3.75, y0: 0.6, y1: 2.85, col: 'green', fascia: 0.15}]}); awning(B.p, B.W);
     archRing(C.p, {t: 1.95, w: 2.0, sill: 4.4, spring: 11.6, crown: 12.5}, L.arch, {th: 0.24}); C.p.box(0.85, 0.95, 4.4, 11.6, 0, 0.04, L.arch); C.p.box(2.95, 3.05, 4.4, 11.6, 0, 0.04, L.arch);
-    ground(C.p, C.W, {shops: [{t0: 0.95, t1: 2.95, y0: 0.7, y1: 2.85, col: 'green', fascia: 0.15}]}); awning(C.p, C.W);
+    ground(C.p, C.W, {piers: true, shops: [{t0: 0.95, t1: 2.95, y0: 0.7, y1: 2.85, col: 'green', fascia: 0.15}]}); awning(C.p, C.W);
     // ironwork in the door green on the narrow corner: in frame black the openings check takes balcony and doors for one window
     const c = D.W / 2;
     for (const s of S) { balconyDoors(D.p, D.holes, L, {t: c, w: 1.04, foot: s.floor + 0.02, head: s.head, ...FLAT(1.04)}); balcony(D.p, {...L, iron: 'green', sill: 'green'}, {t: c, w: D.W - 0.04, top: s.floor, corbel: 'bracket'}); }
     flatTop(D.p, 0, D.W, 16.1, {t: c, w: 1.04}, D.W, D.holes);
     ground(D.p, D.W, {doors: [{t0: c - 0.48, t1: c + 0.48}]});
     twins(F.p, F.holes, L, 1.1, 1.95, 0.84); windows(F.p, F.holes, L, 4.5, 1.05, S, false);
-    ground(F.p, F.W, {street: 'De Clercqstraat', shops: [{t0: 1.25, t1: 4.15, y0: 0.7, y1: 2.85, col: 'green', fascia: 0.15}]}); awning(F.p, F.W);
+    ground(F.p, F.W, {street: 'De Clercqstraat', piers: true, shops: [{t0: 1.25, t1: 4.15, y0: 0.7, y1: 2.85, col: 'green', fascia: 0.15}]}); awning(F.p, F.W);
     // the quay falls away from the bridge: the plinth goes on below the pavement line there
     for (const v of [C, D, F]) v.p.face(rect(0, v.W, -0.4, 0), [], 0.04, GREY);
     for (const v of [B, C, F]) brickFront(v.p, L, rect(0, v.W, FOOT, E), v.holes);
