@@ -3,39 +3,10 @@
 # The gate fails on a test file that is neither run by one of its steps nor named here, and on a line here whose
 # test is now run or gone (`npm run check:unrun-tests -- --prune` drops those). So this list only shrinks.
 #
-# Baseline of 2026-12-12: 259 of 1,103 test files. Nobody decided these should stay out; they were never wired
-# in. Each was run once that day (Node 26, at 78be2d5aad): 225 pass, 22 are red (marked below with the reason; 15
-# of them are scripts/review tests of data that is no longer in the checkout), 12 were not tried. A line with no
-# comment passed. To take one off: add it to the npm script that runs its neighbours, make it pass, and delete its
-# line. `npm run check:unrun-tests -- --list` shows which npm script, if any, names each (111 are in a script the
-# gate does not run, 148 in none).
-#
-# Round 46 (f2a62dd685) brought 13 more before this check was on main: 272 in all. Those 13 pass (2026-12-12).
-# Round 47 (6137e72717) put 9 of the list into gate steps, two of the red ones among them (contemporaryFamily,
-# contemporaryFamilyOn), and brought 2 more, which pass: 265 in all, 20 red.
-# Round 48 (6a2f715a57) brought 1 more, which passes: 266 in all.
-# 2026-12-12, first wiring batch: 21 npm scripts went into the gate with 45 of these files: 221 left, 21 red. A
-# line marked "passes; its script …" or "passes; stays out: …" names what keeps it out of the gate.
-#
-# A test that must stay out of the gate (it needs the network, the source archive, a browser) gets a comment on
-# its line saying so.
+# 2026-12-12: 259 files that were never wired in. 2026-12-22: the last 170 that need nothing but Node went into
+# `test:strays`; fifteen of them were red, and what each showed is in HISTORY.md. A test that must stay out (it needs
+# the network, the source archive, a server) gets a comment on its line saying so.
 functions/test/emulator.test.mjs  # not tried: mentions a browser, the network, a server or the emulator
 scripts/collection/rules.test.mjs  # not tried: mentions a browser, the network, a server or the emulator
 scripts/feedback/rules.test.mjs  # not tried: mentions a browser, the network, a server or the emulator
-scripts/haparandaweg/slot-tags.test.ts
-scripts/review/check-review-artifact-binding.test.mjs
 scripts/route-history/rules.test.mjs  # not tried: mentions a browser, the network, a server or the emulator
-scripts/street-appearance/marnixstraat-pilot.test.ts
-src/canalRecall/analytics/schema.test.ts  # red on 2026-12-12: assertion: "allow-lists match the game value lists they mirror"
-src/canalRecall/compoundNativeFrontage.test.ts  # passes; its script test:street-rendering-core holds surveyedEnvelopeTransport.test.ts, which is red
-src/canalRecall/designUnits/draw.test.ts  # red on 2026-12-12: assertion: "flag off: decorated features and mesh are byte-identical to the base"
-src/canalRecall/feedbackLate.test.ts
-src/canalRecall/gardenRooms.test.ts  # red on 2026-12-12: assertion: "byte-identical for every pand that is not a garden room"
-src/canalRecall/houseLine/frontRecord.test.ts
-src/canalRecall/houseSpec/beltHaarlemmer.test.ts  # red on 2026-12-12: assertion: "131: the register finish stucco does not turn the dark front white"
-src/canalRecall/modelFronts.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
-src/canalRecall/nodeFrame/nodeFrame.test.ts  # red on 2026-12-12: assertion: "fog: street ranges as the shared frame"
-src/canalRecall/regularCanalNative.test.ts  # passes; its script test:street-rendering-core holds surveyedEnvelopeTransport.test.ts, which is red
-src/canalRecall/shopProps/barberMirror.test.ts
-src/canalRecall/surveyedEnvelopeNative.test.ts  # passes; its script test:street-rendering-core holds surveyedEnvelopeTransport.test.ts, which is red
-src/canalRecall/surveyedEnvelopeTransport.test.ts  # red on 2026-12-12 (passed at 78be2d5aad): ReferenceError "capsMergeOn is not defined"; pyramidal-roofs-source.js imports it since 0856b4a276 and the test stubs only three names
