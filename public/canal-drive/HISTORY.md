@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## The Esso on the Marnixstraat (2026-12-22)
+
+David: "can you correctly model this esso?" The station in front of Europarking (Marnixstraat 250) had no canopy or pumps, and its shop pand
+(0363100012185421) was an ordinary generated box. `scripts/landmarks/esso-marnixstraat-builder.ts` draws the 32.8 x 10.9 m canopy, seven pumps on
+their islands, the shop, the piano showroom, and the garage's stair tower with its bridges. Outlines are BGT and BAG; heights were read off the
+2022 and 2025 street panoramas. 10,890 triangles, 160 KB.
+
+- **Height:** a model stands on the lowest relief within 3 m of its anchor, but this forecourt climbs 0.4 m under the canopy, which buried the pump
+  islands. `forecourt()` in the builder follows the measured slope; the roof stays level.
+- **Lettering:** `raisedLettering` takes an optional stroke `weight`; without it the letters are as before.
+- **The rest of the city:** of about 47 petrol stations, 32 have a canopy in the BGT (`overkapping` of 40 m2 or more), and nothing draws those
+  outlines. This is the only one built; the other 31 are TODO item 17.
+
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
 30 random streets beside their panoramas (seed 771). Ground and shop faults went to their lanes; these three were fixed.

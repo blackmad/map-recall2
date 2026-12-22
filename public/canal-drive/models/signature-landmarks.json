@@ -343714,6 +343714,133 @@
         "bytes": 31156,
         "triangles": 1494
       }
+    },
+    "esso-marnixstraat": {
+      "id": "esso-marnixstraat",
+      "category": "ordinary",
+      "name": "Esso petrol station, Marnixstraat 250",
+      "modelUrl": "./models/esso-marnixstraat.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012185421"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87707745,
+          52.36977811
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 75,
+        "widthMetres": 39
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "surveyed": {
+        "anchor": [
+          4.87707745,
+          52.36977811
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG footprint of 0363100012185421 and the BGT canopy outline (overkapping) in native east/south metres (scripts/landmarks/esso-marnixstraat-plan.json); levels read from Gemeente Amsterdam panoramas of 2022 and 2025."
+      },
+      "bagYear": 1972,
+      "heightMetres": 25.3,
+      "materialOverrides": {
+        "stone": "#eceeea",
+        "red": "#d8323a",
+        "slate": "#56636f",
+        "copper": "#5c6468",
+        "concrete": "#c6cac9",
+        "bronze": "#a9a69c",
+        "blue": "#1d57b0",
+        "glass": "#5b6d78",
+        "glassShop": "#46545c",
+        "frame": "#eef0ec",
+        "dark": "#24272a",
+        "greyBrick": "#4a3f3c",
+        "pink": "#e79ab6",
+        "ochre": "#f0703a",
+        "green": "#6fae3a"
+      },
+      "attribution": {
+        "title": "Esso petrol station and pavilion, Marnixstraat 250, Amsterdam",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-07-03_10-31-52_00233/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the BGT canopy outline and the BAG footprint of pand 0363100012185421 (CC0), with 3DBAG heights (CC BY 4.0): the Esso canopy, pumps and price board, the pavilion with the Esso shop and piano showroom, and the garage stair tower with its bridges. Sizes and colours read from Gemeente Amsterdam panoramas (CC BY 4.0); no pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.87717857,
+              52.3696671
+            ],
+            [
+              4.87739801,
+              52.36935438
+            ],
+            [
+              4.87728529,
+              52.36932513
+            ],
+            [
+              4.87706731,
+              52.36963786
+            ],
+            [
+              4.87717857,
+              52.3696671
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "ordinary",
+      "bounds": {
+        "min": [
+          -15.593954086303711,
+          -0.48050999641418457,
+          -22.904254913330078
+        ],
+        "max": [
+          22.817079544067383,
+          25.25,
+          51.85860061645508
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87707745,
+          52.36977811
+        ],
+        "altitudeMetres": -0.48050999641418457,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 74.76285552978516,
+        "heightMetres": 25.730509996414185,
+        "depthMetres": 38.411033630371094,
+        "depthCoverage": 0.9848982982146435
+      },
+      "triangles": 10916,
+      "bytes": 160220,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "7e70bd9acaa8bc9f",
+        "buildVersion": 2,
+        "bytes": 52240,
+        "triangles": 2056
+      },
+      "lod2": {
+        "sourceHash": "7e70bd9acaa8bc9f",
+        "buildVersion": 6,
+        "bytes": 14324,
+        "triangles": 578
+      }
     }
   }
 }
