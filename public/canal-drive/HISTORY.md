@@ -1,5 +1,28 @@
 # Canal Recall — what is built
 
+## The markets on the squares, placed from aerial photos (2026-12-22)
+
+David: "please fix and build as much as you can like wild in the next 48 hours or so"; the ask for this lane was every real street market in the city.
+
+- **Which markets.** The city's 2026 market fee ordinance (gmb-2025-501674) lists them. New: Plein '40-'45, Anton de Komplein, Buikslotermeerplein,
+  Waterlooplein, Nieuwmarkt, Van der Pekstraat, Spui (books), Haarlemmerplein, Van Eesterenlaan, Kraaiennest,
+  Amstelveld (plants), Lambertus Zijlplein. The Noordermarkt went from one row to
+  the fifteen that show on the 2022 aerial. 464 stalls and wagons in all.
+- **How a row is measured.** A square has no kerb to measure from (`build-lines.ts` does that on streets), but PDOK's orthophotos show the canvas on
+  market days. `scripts/data/markets/traced-rows.json` keeps every row as the canvas edge over the aisle, in pixels of a named photo, so it can be laid
+  over the same photo again: `scripts/markets/traced-rows.ts --overlay`. Trees, house fronts and the rider's lines cut the rows
+  (`markets/tracedRows.ts`). `--publish` replaces only the traced markets by id and refuses while any stall overlaps another, a front or a route.
+- **Which photo shows which day.** Most flights were on days without the Monday markets; the 2022 one was a Monday and is the only one that shows the
+  Amstelveld and Lambertus Zijlplein. Three of the Amstelveld's rows stand on its routed footways, so they are left out.
+- **Rows that step back.** The Van der Pekstraat's aisle is about 2 m wide and the routed way runs down its middle. A row may stand up to 1.25 m
+  further back than photographed to keep the 1 m clear. Where that is not enough the row is left out (one on Buikslotermeerplein).
+- **Buildings that are only a permit.** BAG holds an outline in the Van der Pekstraat's market strip and several on Anton de Komplein that do not
+  stand yet. Only outlines "in gebruik" or under renovation count as houses.
+- **New parts** (`markets/squareGoods.ts`): a sales wagon with an open side, the flea market's tables and standing clothes rails without canvas, books,
+  plants and chickens on the spit.
+- **Close-up goods are capped** at the nearest 48 stalls, 20 on a touch screen: a street shows about forty within reach, Plein '40-'45 over a hundred.
+- Goods per stall are a mix per market from the panoramas, not a record of who stands where. Boards still name trades, never firms.
+
 ## Street markets on every ride, with real goods, and the De Hallen entrance (2026-12-22)
 
 David: "what happened to modeling tenkatemarkt and albert cuyp markt", then "keep the stalls up on every ride, whatever the time? yes".

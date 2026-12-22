@@ -68,7 +68,7 @@ const ROOF_PART: Readonly<Record<RoofKind, MarketPartId>> = { plain: 'roof-plain
  * the share with a feather flag at the aisle end, and the flags' tones. Absent: none (every other market unchanged).
  */
 export type MarketExtras = { crates: number; flags: number; flagTones: readonly string[] };
-export type MarketPaletteId = 'cuyp' | 'tenkate' | 'dapper' | 'jordaan' | 'noorder' | 'linden' | 'plein' | 'komplein' | 'buiksloot' | 'waterloo' | 'nieuwmarkt' | 'pek' | 'spui' | 'haarlem' | 'eesteren' | 'kraai';
+export type MarketPaletteId = 'cuyp' | 'tenkate' | 'dapper' | 'jordaan' | 'noorder' | 'linden' | 'plein' | 'komplein' | 'buiksloot' | 'waterloo' | 'nieuwmarkt' | 'pek' | 'spui' | 'haarlem' | 'eesteren' | 'kraai' | 'amstel' | 'zijl';
 /** A sales wagon's paint and what it sells. */
 export type WagonLook = { hex: string; goods: GoodsKind };
 /** The wagons on any square whose own were never read off a photo: fish in blue, cheese in yellow, the grill in red. */
@@ -159,7 +159,7 @@ export const MARKET_PALETTES: Readonly<Record<MarketPaletteId, { roofs: readonly
   buiksloot: {
     roofs: [{ hex: '#f1efe8', kind: 'open', weight: 72 }, { hex: '#dcd9d0', kind: 'open', weight: 20 }, { hex: '#c0392f', kind: 'open-striped', weight: 8 }],
     goods: { rack: 32, fabric: 16, general: 18, produce: 16, flowers: 7, cheese: 5, fish: 4, bolts: 2 },
-    vans: ['#e8e8e4'], wagons: [{ hex: '#f0c22c', goods: 'snacks' }, { hex: '#e9ebe8', goods: 'fish' }, { hex: '#efc33a', goods: 'cheese' }],
+    vans: ['#e8e8e4'], wagons: [{ hex: '#f0c22c', goods: 'snacks' }],
   },
   // Waterlooplein: second-hand clothes on standing rails, tables of boxes and bric-a-brac, no canvas on most rows.
   waterloo: {
@@ -192,6 +192,14 @@ export const MARKET_PALETTES: Readonly<Record<MarketPaletteId, { roofs: readonly
     roofs: [{ hex: '#f1efe8', kind: 'open', weight: 84 }, { hex: '#7a5f9e', kind: 'open', weight: 8 }, { hex: '#e2ded2', kind: 'open', weight: 8 }],
     goods: { produce: 32, cheese: 14, flowers: 14, general: 12, fabric: 14, rack: 10, fish: 4 },
     vans: ['#e8e8e4'], wagons: [{ hex: '#2f5e9e', goods: 'fish' }, { hex: '#e9ebe8', goods: 'cheese' }, { hex: '#5d4a7e', goods: 'snacks' }],
+  },
+  // Amstelveld on Monday (2022 flight): the plant market, white canvas with pots set out before it.
+  amstel: { roofs: [{ hex: '#f1efe8', kind: 'open', weight: 90 }, { hex: '#efe0a8', kind: 'open', weight: 10 }], goods: { plants: 72, flowers: 28 }, vans: ['#e8e8e4'] },
+  // Lambertus Zijlplein on Monday (2022 flight): two long white rows back to back with the vans between them.
+  zijl: {
+    roofs: [{ hex: '#f1efe8', kind: 'open', weight: 88 }, { hex: '#e2ded2', kind: 'open', weight: 12 }],
+    goods: { produce: 28, rack: 24, fabric: 14, bolts: 6, general: 18, fish: 4, cheese: 3, flowers: 3 },
+    vans: ['#e8e8e4'], wagons: [{ hex: '#e6d3cf', goods: 'snacks' }],
   },
   // Kraaiennest beside the metro (2023 flight): white canvas, blue and grey tarps.
   kraai: {

@@ -459,6 +459,89 @@
      ]
     }
    ]
+  },
+  {
+   "id": "amstelveld",
+   "street": "Amstelveld",
+   "name": "Plantenmarkt Amstelveld",
+   "palette": "amstel",
+   "hours": {
+    "Mo": [9, 15]
+   },
+   "evidence": "traced on the 2022 aerial, the one flight that caught the Monday market",
+   "photos": "2022 aerial",
+   "traces": [
+    {
+     "image": {
+      "layer": "2022_orthoHR",
+      "at": [4.89775, 52.36245],
+      "halfW": 40,
+      "halfH": 35,
+      "pxPerM": 20
+     },
+     "rows": [
+      { "front": [525, 940, 770, 872], "serves": "s" },
+      { "front": [228, 1028, 463, 960], "serves": "s" },
+      { "front": [435, 645, 600, 597], "serves": "n" },
+      { "front": [329, 658, 417, 636], "serves": "n" },
+      { "front": [207, 693, 293, 671], "serves": "n" },
+      { "front": [802, 435, 845, 597], "serves": "w" },
+      { "front": [845, 602, 893, 768], "serves": "w" },
+      { "front": [943, 805, 980, 962], "serves": "w" },
+      { "front": [500, 1187, 668, 1145], "serves": "n" },
+      { "front": [772, 1108, 861, 1085], "serves": "n" },
+      { "front": [899, 1102, 1047, 1064], "serves": "n" },
+      { "front": [150, 1235, 319, 1187], "serves": "n" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lambertus-zijlplein",
+   "street": "Lambertus Zijlplein",
+   "name": "Markt Lambertus Zijlplein",
+   "palette": "zijl",
+   "hours": {
+    "Mo": [9, 17]
+   },
+   "evidence": "traced on the 2022 aerial, the one flight that caught the Monday market",
+   "photos": "2022 aerial",
+   "traces": [
+    {
+     "image": {
+      "layer": "2022_orthoHR",
+      "at": [4.8013, 52.3783],
+      "halfW": 45,
+      "halfH": 35,
+      "pxPerM": 18
+     },
+     "rows": [
+      { "front": [449, 580, 468, 1258], "serves": "w" },
+      { "front": [697, 572, 708, 1075], "serves": "e" },
+      { "front": [759, 656, 912, 612], "serves": "s" },
+      { "front": [964, 590, 1046, 567], "serves": "s" },
+      { "front": [1094, 541, 1243, 493], "serves": "s" }
+     ]
+    },
+    {
+     "image": {
+      "layer": "2022_orthoHR",
+      "at": [4.8013, 52.3776],
+      "halfW": 45,
+      "halfH": 45,
+      "pxPerM": 14
+     },
+     "rows": [
+      { "front": [367, 42, 370, 172], "serves": "w" },
+      { "front": [554, 2, 556, 170], "serves": "e" },
+      { "front": [372, 250, 374, 371], "serves": "w" },
+      { "front": [375, 418, 382, 644], "serves": "w" },
+      { "front": [385, 693, 388, 975], "serves": "w" },
+      { "front": [561, 249, 577, 970], "serves": "e" },
+      { "front": [600, 358, 597, 462], "serves": "w", "fill": "wagon" }
+     ]
+    }
+   ]
   }
  ]
 }

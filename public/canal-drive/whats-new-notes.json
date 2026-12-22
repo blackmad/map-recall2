@@ -3,6 +3,67 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Twelve more street markets",
+      "text": "Markets now stand on Nieuwmarkt, Waterlooplein, Spui, Haarlemmerplein, Van der Pekstraat, Plein '40-'45, Buikslotermeerplein, Anton de Komplein, Van Eesterenlaan, Amstelveld, Lambertus Zijlplein and at Kraaiennest, and the Noordermarkt fills its whole square. The rows stand where aerial photos show them on market days. Look for the long fruit wagon on Nieuwmarkt, the book stalls on the Spui, the plants on the Amstelveld and the second-hand tables on Waterlooplein.",
+      "where": [
+        4.90015,
+        52.37259
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-square-markets-nieuwmarkt-before.jpg",
+          "alt": "An empty Nieuwmarkt in front of canal houses",
+          "caption": "Nieuwmarkt — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-square-markets-nieuwmarkt-after.jpg",
+          "alt": "The same square with a long red fruit wagon and a flower stall",
+          "caption": "Nieuwmarkt — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-square-markets-spui-before.jpg",
+          "alt": "The empty Spui between its trees",
+          "caption": "Spui — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-square-markets-spui-after.jpg",
+          "alt": "Two long rows of book stalls under white canvas on the Spui",
+          "caption": "Spui — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-square-markets-amstelveld-before.jpg",
+          "alt": "The empty Amstelveld between its trees",
+          "caption": "Amstelveld — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-square-markets-amstelveld-after.jpg",
+          "alt": "Rows of plant stalls with pots set out on the ground",
+          "caption": "Amstelveld — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-square-markets-plein4045-before.jpg",
+          "alt": "An empty paved square",
+          "caption": "Plein '40-'45 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-square-markets-plein4045-after.jpg",
+          "alt": "An aisle between rows of clothes stalls under white canvas",
+          "caption": "Plein '40-'45 — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-square-markets-pek-before.jpg",
+          "alt": "The empty central strip of the Van der Pekstraat",
+          "caption": "Van der Pekstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-square-markets-pek-after.jpg",
+          "alt": "Market stalls with fruit and bags along both sides of the strip",
+          "caption": "Van der Pekstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The street markets are always open",
       "text": "The Albert Cuyp, Ten Kate, Dapper, Westerstraat, Noordermarkt and Lindengracht markets now stand on every ride, at any hour. The stalls have heaped fruit, flowers, cheese, fish and clothes, and the Cuyp has its poffertjes stand. On the Ten Katestraat you can find the entrance to De Hallen.",
       "where": [
