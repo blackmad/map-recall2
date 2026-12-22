@@ -3,6 +3,128 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Grass and road colours no longer break up at embankments",
+      "text": "Pale shards poked through the grass, banks turned white next to bridges, and the edges of motorways changed colour at every crossing. Nearly all the shards are gone and the grass is green, stone banks have the colour they have in the air photo, and motorway edges match the road. Some of the steep stone banks are still rough.",
+      "where": [
+        4.841,
+        52.3458
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-banks-a10-before.jpg",
+          "alt": "From the air: pale half circles, pale strips along the motorway, and pale bridge edges that start and stop",
+          "caption": "The A10 at the Sneevlietweg — Before",
+          "guard": {
+            "target": [
+              0.27,
+              0.38,
+              0.46,
+              0.46
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-banks-a10-after.jpg",
+          "alt": "From the air: the half circles are dull stone and the road runs on over the bridges in one colour",
+          "caption": "The A10 at the Sneevlietweg — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-banks-ring-before.jpg",
+          "alt": "A pale strip runs down the middle of the motorway and pale shapes lie across the road at each bridge",
+          "caption": "The A10 a little further north — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0.23,
+              0.48,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-banks-ring-after.jpg",
+          "alt": "The motorway is one colour from edge to edge, over the bridges too",
+          "caption": "The A10 a little further north — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-banks-schinkel-before.jpg",
+          "alt": "A jagged pale patch lies across the road where the bridge begins",
+          "caption": "The ring road at the Schinkel — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.52,
+              0.46,
+              0.46
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-banks-schinkel-after.jpg",
+          "alt": "The road runs onto the bridge without a patch",
+          "caption": "The ring road at the Schinkel — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Missing viaducts all over the city are back",
+      "text": "All over the city, roads that should cross over a street lay flat across it, and cycle paths climbed over motorways. More than 300 stretches of road bridge now stand at their real height, and you ride under them. The banks beside some of them are still rough. Bridges for bikes and walkers come next.",
+      "where": [
+        5.013084,
+        52.332365
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-measured-decks-kanaaldijk-before.jpg",
+          "alt": "The motorway lies across the street like a field of asphalt",
+          "caption": "Kanaaldijk, under the motorway — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-measured-decks-kanaaldijk-after.jpg",
+          "alt": "The motorway crosses overhead on piers and the street runs on under it",
+          "caption": "Kanaaldijk, under the motorway — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-measured-decks-molenwijk-before.jpg",
+          "alt": "The Stellingweg lies across the cycle path at street level, with no bridge",
+          "caption": "Molenwijk, under the Stellingweg — Before",
+          "guard": {
+            "target": [
+              0.33,
+              0.34,
+              0.5,
+              0.16
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-measured-decks-molenwijk-after.jpg",
+          "alt": "The Stellingweg crosses over the cycle path and the street on a bridge with railings",
+          "caption": "Molenwijk, under the Stellingweg — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-measured-decks-karspeldreef-before.jpg",
+          "alt": "The cycle path climbs over a hump with no bridge in sight",
+          "caption": "Abcouderpad, under the Karspeldreef — Before",
+          "guard": {
+            "target": [
+              0.33,
+              0.3,
+              0.6,
+              0.25
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-measured-decks-karspeldreef-after.jpg",
+          "alt": "The Karspeldreef crosses over the level cycle path on a bridge",
+          "caption": "Abcouderpad, under the Karspeldreef — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Wind turbines over the harbour",
       "text": "The 46 large wind turbines of the harbour, Noord and the city's edge now stand where they really are, with their blades turning. You can see them from far off, for example by the Nieuwe Hemweg.",
       "where": [

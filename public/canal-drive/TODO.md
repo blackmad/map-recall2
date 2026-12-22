@@ -53,9 +53,20 @@ Free for Antigravity:
    **Cycle paths, left after the red wedges (blind review 2026-12-22):** the Weteringschans path does not run on across the side street (52.359529, 4.890587);
    hard inside corners at the Rozengracht (52.372073, 4.875683) and the Jan van Galenstraat (52.371961, 4.841535); a loose red patch in the Nassaukade's median;
    a bite in the red between the rails at the Stadhouderskade (52.362767, 4.880712).
-   **P0: 741 bridge ways lie on the street they cross** (18.6 km, `npm run check:undecked-bridges`; Claude, lane undecked-bridges-20261222): 653 in no
-   crossing record. Next: decks in the default mode from the survey's raised polygon and the chain's own end heights, motor roads first
-   (Schiphol, Zuidoost, Westrandweg, Zuiderzeeweg are the longest); records stay as overrides.
+   **P0: 432 bridge ways still lie on the street they cross** (7.6 km, `npm run check:undecked-bridges`; were 741 and 18.6 km; Claude, lane
+   generated-decks-20261222). Next: the free-standing cycle and foot bridges (`stage:stack-decks -- --light`), then the motor road bridges left out,
+   each with its reason in `LEFT_OUT` (`stage-stack-decks.ts`): mostly a street that joins or passes under the deck would be blocked (Bijlmerdreef at
+   the Anton de Komplein, Oude Haagseweg, Dijkwater, Stellingweg 28389856), and the A10 over the Gooiseweg (17 pieces, ~900 m).
+   Left at the measured decks (blind reviews 2026-12-22): banks at the ends pulled up steep with pale shards in them (Oeverlandenweg 52.338557,4.82164;
+   Europaboulevard 52.33894,4.891103, beside the cycle path); torn or bare grey deck ends on the upper road (Gooiseweg 52.348638,4.923662; Ringweg-Oost
+   52.33495,4.936262; Langbroekdreef 52.303246,4.977396; Nieuwe Purmerweg 52.396752,4.928377); a pointed pillar (Jan Evertsenstraat 52.369193,4.842126);
+   spikes in the bank (Oosterlengte 52.406918,4.921686); 24 deck ends with a step of 0.4 to 1.24 m (`check-stack-ends.known.json`).
+   **P0, after the decks: loose kerbs and paving in the road** (named places from random rides, 2026-12-22; the shards in the green are fixed and all places
+   are pinned in `check:ground-mix`; these other causes are not traced). Grey wedges in road and slope: Oostzanerdijk 52.42530,4.87382; IJdoornlaan 52.402565,4.933162 (loose paving across the road at the
+   bridge). Paving in the carriageway: Willinklaan 52.37123,4.80246; Vechtstroomlaan 52.32080,5.05425; Kanaalpad 52.32545,5.01844. Red strip drawn as a
+   raised pavement: Hornweg 52.414654,4.800544. Pale-blue slivers: Provincialeweg 52.30274,5.01964; Spyridon Louisweg 52.40208,4.91850. Loose kerbs:
+   Westerhoofd 52.41102,4.86203; Westhavenweg 52.41557,4.82292; Ookmeerweg 52.361704,4.783396. Saw-tooth road edge: Meibergdreef 52.296607,4.955582.
+   Polder ditch drawn as a canal with quay walls: Santoriniweg 52.418164,4.793749.
 0b. **P0: open gaps between a wall and the bank and deck behind it, with sky showing**: landed in #514 (integrated 2026-12-20) — solid retaining walls (`WALL_DEPTH_M` top cap, closed end returns, buried foot) with `+2 m` wall-floor backing at `w37746966`, continuous deck-depth transition soffit on raised tracks, and Muiderpoort sky ray cleared (`1 → 0`).
 1. **Bridge railings folding in, the remaining cases** (after #473 lands, or branch from lane/footbridge-rails-20261219):
    `npm run check:rail-folds` lists 203. Most of the ones checked are decks that narrow over the water, where the rail
@@ -93,7 +104,12 @@ Free for Antigravity:
    Run `npm run check:bundles-fresh`; if you may not rebuild a bundle, say in the PR which are stale. Check the pictures from above as well.
    **Landed:** `lane/deck-ends-on-embankment-20261220` finished and landed in #519 (integrated 2026-12-20; `embankment.ts`, `embankments.json`, `stage-embankments.ts`), clearing all 5 Changiweg streets, Kranenbergpad busways, Europaboulevard, Carrascoplein footpath 437363914, slip 48748729, and `OSM474659915` in `bridgeGaps.test.ts`.
 5. **Ground heave under the ring-road decks**: Ringweg-West, Ringweg-Oost, Klimopbrug, Sloterdijk, Johan van Hasseltweg.
-6. **Green/grey ground patchiness**: landed behind `?groundSettle=1` (default off, #490); awaits David's frame review to decide whether to enable by default.
+6. **Ground at embankments, what is left** (`groundSettle` and `bankFacing` are on by default since 2026-12-22, HISTORY): the half-round banks at the A10
+   (52.345652,4.841392 and three beside it) are overgrown olive-brown in the photo and drawn as bare stone with a pale rim; the pale footway along the A10's
+   bridge decks is gone and one pale rectangle is left; a median by the lower road at the Amstelveenseweg has jagged asphalt teeth; thin broken kerb lines
+   where a shoulder was; steep stone banks are crumpled (Langbroekdreef). Unpaved berms still draw as pale paving (one-paving rule of 2026-10-29).
+   At the Barentszstraat (52.38683,4.88115, note 1bf42726) the pavement still climbs the railway bank: the survey does not mark it as a slope.
+   51,000 m2 of lower ground still comes through its cover (worst cells -4_3, 3_-2, 4_-8): `npm run check:ground-mix -- --city`.
 - Not yet: the level model (`?levels=1`). It stays off and needs David's yes; don't build on lane/levels-default-on-20261218.
 
 ### P1 bridges

@@ -1,5 +1,46 @@
 # Canal Recall — what is built
 
+## One ground at the embankments (2026-12-22)
+
+- **Fault (David: "the continuity of road colorings, grass, light grey etc is still weird at embankments"; frame: the A10 at the Sneevlietweg, 52.3458,4.841):**
+  three causes. (1) Land, park, lawn and paving are draped apart on a 5 m relief, so on a slope the lower layer came up through the upper one: 677,000 m2
+  over the city. (2) Every pavement-level class is one pale paving (rule of 2026-10-29, "why isn't the grey continuous?"), also on a bank: 200,000 m2 lay on
+  banks that are green or dull stone in the air photo. (3) A motorway's shoulder and median were that same pale paving, and stopped at every bridge.
+- **`groundSettle` is on by default** (`?groundSettle=0` off; it waited for a frame review since #490): the lower layer goes under its cover, the light follows
+  the slope, and the meadow has the park's green. New: `hangAt` also lays down a verge that hangs over the border of a narrow path (Uitdammerdijk, 25 to 35 cm).
+- **`bankFacing` is new, on by default** (`levels/slopePaving.ts`): paving the survey marks `op_talud` (`fetch-bgt-slopes.ts`; 1,174 banks) takes its material from
+  the PDOK air photo (`tone-bank-facings.ts`): 810 weathered stone, 23 green, 28 in shade (drawn as stone), 313 truly pale and kept. A motorway's shoulder and
+  median (survey classes berm and island only) are asphalt, and a bare deck top is toned toward the road.
+- **Phones** use a coarser cut (`SETTLE_TOUCH`): the desktop's cuts cost the phone cell 30 to 55 % more triangles, found by the detail-level test. Pieces are 5 m at
+  a border and a hidden one sinks whole: 4 to 6 % more triangles, 87 to 93 % less ground through its cover (five cells). Desktop: 2 to 10 % more triangles.
+- **Tried and dropped:** calling every paved face on a slope a bank (grass cut into cycle paths); brown brick for stone (it read as a brick floor); all paving
+  within 9 m of a motorway (footpaths and a plaza turned to asphalt).
+- **City count, before -> after:** lower ground through its cover 677,355 -> 50,993 m2; pale paving on green or stone banks 199,641 -> 0 m2.
+- **Gate: `npm run check:ground-mix`** holds 18 places people rode past or reported at their values, and `-- --city` every cell (`ground-mix-known.json`; may only fall).
+- **Pin:** `junctionSunk` counts a road corner that two materials share once (Ringweg-Noord 7376770: asphalt now meets paving there).
+- **Blind reviews by agents that did not build it**, 20 places (15 drawn at random), rider and aerial: first 14 better, 4 worse, 2 equal; after the fixes 19 better,
+  1 equal. The published pictures: 3 of 3. Named as the cost: the motorway's median is hard to see now.
+
+## Decks for bridges that lay on the street they cross (2026-12-22)
+
+- **Fault (David: "How do we still have missing viaducts"):** 741 bridge ways, 18.6 km, were drawn lying on the street under them; most are in no crossing record.
+- **Measured decks (`stackDecks.ts`, `stackDecks.json`, on by default):** 426 ways for cars get a deck (533 pieces, 39.4 km) at the height the national height model
+  gives the road surface. 37 low automatic decks go. The streets under them are lowered (`stackDeckFloors.json`), and 370 strips raise the road behind the
+  ends (`stackDeckRamps.json`). Reviewed crossing records keep priority; `dryWayDecks` is unchanged.
+- **Planning settles:** decks -> floors -> ramps -> decks (`npm run stage:stack-decks`, `stage:stack-floors`, `stage:stack-ramps`) until two passes are identical. A
+  floor stays while a bridge crosses it: without that, at the Ringweg-Oost (52.33495,4.936262) an older deck took over once the street was low, the floor went in
+  the next pass, and the cycle path ran up a wall. Found by a blind review, not by a check.
+- **`check-under-decks.ts` now covers the measured decks too** (it only knew rail and recorded decks). 30 decks came out because a street that joins them or
+  passes under them would have been blocked. Under the measured decks 153 of 2,376 crossings were blocked before, 103 now, 12 of them new: ten kerb or
+  paving slivers of 1 m or less on cycle and foot paths, and two motorway carriageways that lie beside a deck (Westrandweg 221381761, Ringweg-West 293658316).
+  Under the rail and recorded decks: 73 -> 72, none new.
+  `check:under-rail`: 21 -> 20, none new. It now judges a street on the lower line where a measured deck lowered it further.
+- **Ends:** the deck stops where the surveyed deck stops; the road surface is carried on over a slanted end (`endCarry`), the deck keeps its width (`squareEnds`).
+  Guard: `npm run check:stack-ends` (24 known steps over 0.4 m, at most 1.24 m).
+- **`check:undecked-bridges`:** 741 -> 432 ways, 18.6 -> 7.6 km. One way was added to the list by hand: 1175182752 (Geerdinkhofpad, 16 m) rode by accident on
+  a low automatic Gaasperdammerweg deck that is gone; a deck of its own would end in the air.
+- **Blind review by an agent that did not build it**, 15 places drawn at random over the city: new version better at 14, no difference at 1 (Bijlmerdreef, left out).
+
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
 30 random streets beside their panoramas (seed 771). Ground and shop faults went to their lanes; these three were fixed.

@@ -5,7 +5,7 @@ import { gunzipSync } from 'node:zlib';
 import { emptyMesh, vertex, type MeshArrays } from '../drape.js';
 import { GroundStore } from '../groundStore.js';
 import { buildCell } from '../groundCell.js';
-import { gradientNormals, settleLayers, slopeField, SETTLE_UNDER_M } from './settle.js';
+import { gradientNormals, settleLayers, SETTLE_TOUCH, slopeField, SETTLE_UNDER_M } from './settle.js';
 import { empty, measure, MIX_SPOTS, share } from '../../../../scripts/own-ground/ground-mix.js';
 import { toLocal } from '../groundStore.js';
 
@@ -32,6 +32,28 @@ test('settleLayers: land clear of its cover, or more than a metre over it, is un
   for (const z of [0.02, 1.5]) { const land = quad(0, 0, 40, 40, z), layers = { land, paving: quad(10, 10, 30, 30, 0.06) }; assert.equal(settleLayers(layers, [0, 0, 40, 40]), 0); assert.equal(layers.land.positions.length, 12); }
 });
 
+test('settleLayers: with `hang`, a verge standing over the edge of its cover comes down at the border; without, it stays', () => {
+  // A path 0.8 m wide: hardly a point on it has its four samples covered.
+  const at = (hang: boolean) => { const layers: Record<string, MeshArrays> = { lawn: quad(0, 0, 20, 40, 0.4), paving: quad(10.2, 0, 11, 40, 0.1) }; settleLayers(layers, [0, 0, 40, 40], hang); const { positions: p, indices: ix } = layers.lawn; let over = 0; for (const q of ix) if (p[q * 3] > 10.2 && p[q * 3] < 11 && p[q * 3 + 1] > 5 && p[q * 3 + 1] < 35 && p[q * 3 + 2] > 0.1) over++; return over; };
+  assert.ok(at(false) > 0);
+  assert.equal(at(true), 0);
+});
+
+test('settleLayers: `coarse` (phones) hides the land under a hump in its cover with far fewer pieces', () => {
+  const run = (coarse?: { edgeM: number; sinkM: number }) => {
+    // Paving that dips 10 cm in the middle, over flat land: a fold the land's one plane does not have.
+    const dip = quad(0, 0, 20, 40, 0.2), half = quad(20, 0, 40, 40, 0.2), layers: Record<string, MeshArrays> = { land: quad(4, 4, 36, 36, 0.15), paving: { positions: [...dip.positions, ...half.positions], uvs: [...dip.uvs, ...half.uvs], indices: [...dip.indices, ...half.indices.map(q => q + dip.positions.length / 3)] } };
+    const p = layers.paving.positions; for (let i = 0; i < p.length; i += 3) if (p[i] === 20) p[i + 2] = 0.1;
+    settleLayers(layers, [0, 0, 40, 40], true, coarse);
+    const { positions: q, indices: ix } = layers.land; let over = 0;
+    for (let t = 0; t < ix.length; t += 3) { const m = [0, 1, 2].map(e => (q[ix[t] * 3 + e] + q[ix[t + 1] * 3 + e] + q[ix[t + 2] * 3 + e]) / 3); if (m[2] > 0.1 + Math.abs(m[0] - 20) * 0.005) over++; }
+    return { over, faces: ix.length / 3 };
+  };
+  const fine = run(), coarse = run(SETTLE_TOUCH);
+  assert.equal(fine.over, 0); assert.equal(coarse.over, 0);
+  assert.ok(coarse.faces * 2 < fine.faces, `${coarse.faces} against ${fine.faces}`);
+});
+
 test('gradientNormals: the same normal from any triangle or cell; walls and decks keep their own', () => {
   const f = (x: number, y: number) => 0.1 * x + 0.02 * Math.sin(y), a = slopeField(f), b = slopeField(f);
   assert.deepEqual(a(12.3, 4.5), b(12.3, 4.5));
@@ -54,26 +76,24 @@ test('levels: the reported places keep one surface per point and smooth light', 
   }
 });
 
-test('groundSettle trial: byte-identical when off; settles poke-through and smooths normals when on without ?levels=1', { timeout: 120_000 }, async () => {
+test('groundSettle: the default is the trial on; it settles poke-through and smooths normals without ?levels=1', { timeout: 120_000 }, async () => {
   const read = async (p: string) => { const b = readFileSync(`public/data/extracts/amsterdam/${p}`); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
   const store = new GroundStore(read, { parks: true, roads: true, rails: true });
   await store.init();
   const [, lng, lat] = MIX_SPOTS.find(s => s[0] === '0949a52a')!, at = toLocal(lng, lat);
   const input = await store.cellInput(store.cellAt(at[0], at[1]), 0);
-  const offDefault = buildCell(input);
-  const offExplicit = buildCell({ ...input, trials: { groundSettle: false } });
-  // Byte-identical when off.
-  assert.deepEqual(Object.keys(offDefault.layers), Object.keys(offExplicit.layers));
-  for (const [layer, mesh] of Object.entries(offDefault.layers)) {
-    const other = offExplicit.layers[layer as keyof typeof offExplicit.layers]!;
+  const onDefault = buildCell(input);
+  const on = buildCell({ ...input, trials: { groundSettle: true } }), off = buildCell({ ...input, trials: { groundSettle: false } });
+  // The default is the trial on, byte for byte.
+  assert.deepEqual(Object.keys(onDefault.layers), Object.keys(on.layers));
+  for (const [layer, mesh] of Object.entries(onDefault.layers)) {
+    const other = on.layers[layer as keyof typeof on.layers]!;
     assert.deepEqual(mesh!.positions, other.positions, `${layer} positions`);
     assert.deepEqual(mesh!.normals, other.normals, `${layer} normals`);
     assert.deepEqual(mesh!.indices, other.indices, `${layer} indices`);
   }
-  // With ?groundSettle=1: settles poke-through and smooths normals without ?levels=1.
-  const on = buildCell({ ...input, trials: { groundSettle: true } });
   const rOff = empty(), rOn = empty();
-  measure(offDefault, (x, y) => (Math.hypot(x - at[0], y - at[1]) <= 60 ? [rOff] : []));
+  measure(off, (x, y) => (Math.hypot(x - at[0], y - at[1]) <= 60 ? [rOff] : []));
   measure(on, (x, y) => (Math.hypot(x - at[0], y - at[1]) <= 60 ? [rOn] : []));
   assert.ok(rOn.poke < rOff.poke && rOn.poke <= 5, `0949a52a poke: ${rOff.poke} -> ${rOn.poke} m2`);
   assert.ok(share(rOn.shade, 4) < share(rOff.shade, 4) && share(rOn.shade, 4) <= 3, `0949a52a shade > 4 deg: ${share(rOff.shade, 4).toFixed(1)} -> ${share(rOn.shade, 4).toFixed(1)} %`);
