@@ -470,16 +470,16 @@
   }
  },
  "de-beurs-van-berlage": {
-  "sourceHash": "3d15f8b152e40745",
+  "sourceHash": "0e3c9500ac2694a6",
   "buildVersion": 3,
-  "bytes": 260192,
-  "triangles": 17034,
+  "bytes": 288096,
+  "triangles": 17203,
   "far": true,
   "lod2": {
-   "sourceHash": "3d15f8b152e40745",
+   "sourceHash": "0e3c9500ac2694a6",
    "buildVersion": 6,
-   "bytes": 19088,
-   "triangles": 862,
+   "bytes": 21884,
+   "triangles": 873,
    "cap": 900
   }
  },

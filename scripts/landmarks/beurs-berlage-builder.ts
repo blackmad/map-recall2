@@ -56,35 +56,25 @@ export function buildBeursBerlage(_w:number,_d:number,b:BuildingTools){
   * Berlage's bay rhythm (Damrak panoramas recording_2025-07-03_03-29-47_02525-02550, 2025-07-03): bays of about
   * 7.2 m between brick pilaster strips, two low basement lights in stone surrounds, four storeys of paired
   * windows under stone lintels on stone sills, and a shallow segmental crest with a small light over every bay.
-  * The north half of the Damrak front has a ground-floor arcade of round-arched windows; the two Damrak
-  * entrances are deep round arches: one under the central tower, one per bay under the south tower.
+  * The Damrak front itself is drawn window by window in beurs-berlage-damrak.ts.
   */
- function facadeBays(edge:number,p:number[],q:number[],a:number,h:number){
+ function facadeBays(p:number[],q:number[],a:number,h:number){
   const dx=q[0]-p[0],dz=q[1]-p[1],len=Math.hypot(dx,dz),nx=Math.sin(a),nz=Math.cos(a),ux=dx/len,uz=dz/len;
   // Trim reaches from 3-7 cm behind the parent ring to 15-25 cm in front of it: the mapped parts' walls stand up to 10 cm
   // proud of the ring in places, so nothing hovers where the wall is on the ring and nothing is buried where it is not.
   const at=(t:number,off:number):[number,number]=>[p[0]+ux*t+nx*off,p[1]+uz*t+nz*off];
-  const top=Math.min(h,18),bearing=(Math.atan2(nx,-nz)*180/Math.PI+360)%360,damrak=Math.abs(bearing-307)<8;
-  const mz=(p[1]+q[1])/2,arcade=damrak&&mz>-47&&mz<-14,centralEntrance=damrak&&edge===110,southEntrance=damrak&&edge===162;
+  const top=Math.min(h,18);
   const nb=Math.max(1,Math.round(len/7.2)),bw=len/nb;
   // pilaster strips at the bay joints and the ends, rising 0.5 m past the eaves
   for(let k=0;k<=nb;k++){const t=Math.min(Math.max(k*bw,.25),len-.25),[x,z]=at(t,.07),local=wallTop(x-nx*.4,z-nz*.4);if(local<4)continue;box(x+nx*.13,0,z+nz*.13,.5,Math.min(local,top)+.5,.34,'brick',a);} // to 30 cm proud: past the bands (15) and lintels (25)
   for(let k=0;k<nb;k++){
    const c=(k+.5)*bw,[cx,cz]=at(c,0),local=Math.min(top,wallTop(cx-nx*.4,cz-nz*.4));if(local<4)continue;
    const ww=1.75,single=bw<4.5,gap=Math.min(1.5,bw/2-1.35); // one size per row on every bay (photo-spec rhythm)
-   const entrance=(centralEntrance&&Math.abs(c-len/2)<bw*.6)||(southEntrance);
    for(const s of single?[0]:[-1,1]){
     const t=c+s*gap,[x,z]=at(t,0);
-    if(!entrance)basement(x,z,a);
+    basement(x,z,a);
     const rows:[number,number][]=[[2.2,2.5],[6.0,2.3],[9.3,2.2],[12.4,1.6]];
-    rows.forEach(([y,hh],r)=>{if(y+hh+.4>local)return;if(r===0&&(arcade||entrance))return;bayWindow(x,y,z,a,ww,hh);});
-    // arcade lights share the ground row's sill and head lines within 0.35 m (one row in the photo)
-    if(arcade&&!entrance){const [ax,az]=at(t,.0);arch(ax+nx*.1,1.82,az+nz*.1,2.45,3.25,a,'stone',.25);arch(ax+nx*.24,1.9,az+nz*.24,2.15,3.1,a,'glass',.06);}
-   }
-   if(entrance){ // deep porches, shaded slate: not windows
-    const arches=southEntrance?[[c,3.6,4.8]]:[[c,4.4,5.6]];
-    for(const [t,w2,h2] of arches){const [x,z]=at(t,0);arch(x+nx*.1,0,z+nz*.1,w2+.7,h2+.35,a,'stone',.25);arch(x+nx*.24,0,z+nz*.24,w2,h2,a,'slate',.06);} // deep porch, shaded: not a window
-    const [sx,sz]=at(c,.9);if(!southEntrance)box(sx,0,sz,4.6,.45,1.6,'stone',a); // entrance steps
+    rows.forEach(([y,hh])=>{if(y+hh+.4>local)return;bayWindow(x,y,z,a,ww,hh);});
    }
    if(local>=13.5&&local<=18.5){ // segmental crest over the bay
     const cw=Math.min(3.4,bw*.5),shape=new T.Shape();shape.moveTo(-cw/2,0);shape.lineTo(cw/2,0);shape.lineTo(cw/2,.45);shape.absellipse(0,.45,cw/2,1.05,0,Math.PI,false);shape.lineTo(-cw/2,0);
@@ -98,7 +88,7 @@ export function buildBeursBerlage(_w:number,_d:number,b:BuildingTools){
  function bayWindow(x:number,y:number,z:number,a:number,w:number,h:number){
   const nx=Math.sin(a),nz=Math.cos(a);
   box(x+nx*.06,y,z+nz*.06,w,h,.18,'glass',a);
-  box(x+nx*.17,y,z+nz*.17,.07,h,.06,'white',a);
+  add(new T.PlaneGeometry(.07,h),'white',x+nx*.2,y+h/2,z+nz*.2,a);
   box(x+nx*.1,y+h,z+nz*.1,w+.3,.28,.3,'stone',a);box(x+nx*.09,y-.14,z+nz*.09,w+.24,.14,.26,'stone',a);
  }
  function inside(x:number,z:number,ring:number[][]){let yes=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const p=ring[i],q=ring[j];if((p[1]>z)!==(q[1]>z)&&x<(q[0]-p[0])*(z-p[1])/(q[1]-p[1])+p[0])yes=!yes;}return yes;}
@@ -131,7 +121,7 @@ export function buildBeursBerlage(_w:number,_d:number,b:BuildingTools){
    }
    continue;
   }
-  facadeBays(i,p,q,a,h);
+  facadeBays(p,q,a,h);
  }
  // Landmark clock tower: tiled blue/white border and red/gold dial are an
  // original flat-colour interpretation of the official restored-clock photo.

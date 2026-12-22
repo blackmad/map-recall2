@@ -11,19 +11,19 @@
  */
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
-import {letterBoxes} from './figure-kit';
+import {buildBeursDamrak, NORTH_CORNER} from './beurs-berlage-damrak';
 import {Front, outline, rect, round, type Col, type Hole, type P2} from './masonry-front-kit';
 
 export const DEEP = 1.6;
 const TOWER_CORNER: P2 = [-59.89, 55.32], SQUARE_CORNER: P2 = [-31.02, 77.59], STREET_END: P2 = [-27.4, 72.83], PORCH_START: P2 = [-50.9, 43.57], PORCH_END: P2 = [-55.85, 50.04];
 /** Distance of a native point outside a wall line (negative: inside the building). */
 const outside = (a: P2, e: P2, [x, z]: number[]) => { const l = Math.hypot(e[0] - a[0], e[1] - a[1]); return ((z - a[1]) * (e[0] - a[0]) - (x - a[0]) * (e[1] - a[1])) / l; };
-const LINES: readonly (readonly [P2, P2])[] = [[TOWER_CORNER, SQUARE_CORNER], [SQUARE_CORNER, STREET_END], [PORCH_START, PORCH_END]];
+const LINES: readonly (readonly [P2, P2])[] = [[TOWER_CORNER, SQUARE_CORNER], [SQUARE_CORNER, STREET_END], [NORTH_CORNER, PORCH_END]];
 const along = (a: P2, e: P2, [x, z]: number[]) => ((x - a[0]) * (e[0] - a[0]) + (z - a[1]) * (e[1] - a[1])) / Math.hypot(e[0] - a[0], e[1] - a[1]);
 /** Is this stretch of the outline one of the walls drawn here (the tower's own front included)? */
 export function drawnHere(p: number[], q: number[]) {
   const on = (a: P2, e: P2, t0: number, t1: number) => [p, q].every(v => Math.abs(outside(a, e, v)) < 0.35 && along(a, e, v) > t0 - 0.3 && along(a, e, v) < t1 + 0.3);
-  return on(TOWER_CORNER, SQUARE_CORNER, 0, 37) || on(SQUARE_CORNER, STREET_END, 0, 6.2) || on(PORCH_START, TOWER_CORNER, 0, 15);
+  return on(TOWER_CORNER, SQUARE_CORNER, 0, 37) || on(SQUARE_CORNER, STREET_END, 0, 6.2) || on(PORCH_START, TOWER_CORNER, 0, 15) || on(NORTH_CORNER, PORCH_END, 0, 136);
 }
 /** A mapped part's outline with the walls drawn here pulled `DEEP` metres in. */
 export function setBack(closed: number[][]): number[][] {
@@ -44,6 +44,7 @@ export function setBack(closed: number[][]): number[][] {
 const LANDING = 1.15;
 
 export function buildBeursFront(b: BuildingTools) {
+  buildBeursDamrak(b, PORCH_START);
   const f = new Front(b, TOWER_CORNER, SQUARE_CORNER), L = f.len;
   const T1 = 8.02, G0 = 13.3, G1 = 25.26, C0 = 30.5;
 
@@ -174,7 +175,7 @@ export function buildBeursFront(b: BuildingTools) {
   };
   banner(f, 1.75, 6.35, 7.8, 18.3); banner(side, 1.3, 3.5, 9.6, 18.3);
   // the escape room behind the Damrak wall: gold letters, no shop front
-  for (const q of letterBoxes('SHERLOCKED', 0.34, 2.3, 0.06)) side.put(q.translate(2.6, 2.75, 0.03), 'gold');
+  { const n = side.at(3.6, 0.07), m = side.at(4.6, 0.07); b.sign('SHERLOCKED', n[0], 2.8, n[1], 0.05, 'gold', 2.3, Math.atan2(-(m[1] - n[1]), m[0] - n[0])); }
   for (const y of [12.4, 15.9, 23.5]) anchor(side, S - 1.1, y);
   // Gijsbrecht van Aemstel (Lambertus Zijl) in his stone niche on the corner
   { const [cx, cz] = TOWER_CORNER, nx = -1, nz = 0.13, l = Math.hypot(nx, nz), q = new Front(b, [cx - nz / l * -1.15 + nx / l * -0.4, cz - 1.15 * 1], [cx + nz / l * -1.15 + nx / l * -0.4, cz + 1.15 * 1]), m = q.len / 2;

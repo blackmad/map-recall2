@@ -1797,13 +1797,13 @@
       "dateSource": "asset-update"
     },
     "compagnietheater.lod1": {
-      "updatedAt": "2026-10-29T19:23:54.822Z",
-      "version": "fe383db1c066e2e7",
+      "updatedAt": "2026-12-22T17:45:23.801Z",
+      "version": "ea5d36a3eaa7af2d",
       "dateSource": "asset-update"
     },
     "compagnietheater.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.141Z",
-      "version": "20a5362d130b4da3",
+      "updatedAt": "2026-12-22T17:47:22.589Z",
+      "version": "51c0af9b6ccded41",
       "dateSource": "asset-update"
     },
     "concertgebouw": {
@@ -2177,8 +2177,8 @@
       "dateSource": "asset-update"
     },
     "de-beurs-van-berlage": {
-      "updatedAt": "2026-12-22T12:53:09.504Z",
-      "version": "3d15f8b152e40745",
+      "updatedAt": "2026-12-22T18:32:49.493Z",
+      "version": "0e3c9500ac2694a6",
       "dateSource": "asset-update"
     },
     "de-beurs-van-berlage.lod1": {
@@ -2347,13 +2347,13 @@
       "dateSource": "asset-update"
     },
     "de-hallen.lod1": {
-      "updatedAt": "2026-12-22T17:28:04.229Z",
-      "version": "7b4e3d9081f9051f",
+      "updatedAt": "2026-12-22T17:45:23.521Z",
+      "version": "bff755a9126faf37",
       "dateSource": "asset-update"
     },
     "de-hallen.lod2": {
-      "updatedAt": "2026-12-22T17:28:34.729Z",
-      "version": "d59267d22e7bcb44",
+      "updatedAt": "2026-12-22T17:45:27.589Z",
+      "version": "af0b909d140bb748",
       "dateSource": "asset-update"
     },
     "de-jaren": {

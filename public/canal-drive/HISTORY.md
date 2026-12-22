@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Beurs van Berlage: the Damrak front from street photos (2026-12-22)
+
+- The whole 127 m front (`scripts/landmarks/beurs-berlage-damrak.ts`), bay by bay on panoramas rectified onto the pand's own wall: the arcade with its
+  blue awnings, the main entrance with three porches, name and relief, two towers, six bays of paired and grouped windows, cellar lights, stepped crests.
+- It replaces one window size repeated over the whole front. Beursplein's side was done earlier the same day; Beursstraat and the north end keep the old grid.
+- `de-beurs-van-berlage-elevations.json` now describes the front in eleven stretches, because the bays differ; lights that stand in pairs and threes are
+  declared as such with the photo that shows them, so the rhythm check does not ask for a window in the wall between two groups.
+
 ## De Hallen and the Compagnietheater from street photos (2026-12-22)
 
 - **De Hallen** (`de-hallen-builder.ts`): the castle front, the depot gables with their tram doors, both gateways, the offices and the sixteen bays of the long hall,

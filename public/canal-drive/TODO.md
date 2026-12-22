@@ -118,7 +118,7 @@ Free for Antigravity:
     Van Gogh Museum, EYE, De Kleine Komedie. De Hallen still lacks the brick piers and iron fence round its yard (outside the pand,
     2025 photos) and its walls towards the Kinkerstraat and the Ten Katestraat are plain. Escape's upper floors and side are still plain. Stadsschouwburg, Paradiso, De Papegaai, the
     Beurs' Beursplein side and the Carrousel casino are done (HISTORY).
-    The Beurs' water side, Beursstraat and north half still have the old window grid. The cruise terminal
+    The Beurs' Beursstraat side and its short north end still have the old window grid (the Damrak front is done). The cruise terminal
     and the Mövenpick hotel on Piet Heinkade are done too; the low restaurant pavilion before them (sloping dark roof in the photos) is still a brick box.
 16. **Low-poly leftovers** on existing models: see "Low-poly landmark upgrade: what is left" (Lane K Kinkerstraat
     kit fix, "still unlike the photo" list).

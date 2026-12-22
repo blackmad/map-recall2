@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The Beurs van Berlage has its real Damrak front",
+      "text": "Ride along the Damrak and the whole front of the old exchange is there: the arched windows under blue awnings, the three deep porches of the main entrance with the name above them, two towers, and the windows in the pairs and threes that Berlage drew.",
+      "where": [
+        4.89605,
+        52.3752
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-beurs-damrak-before.jpg",
+          "alt": "A brick front with one window size repeated and a single flat arch",
+          "caption": "Main entrance — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-beurs-damrak-after.jpg",
+          "alt": "Three deep porches with stone blocks, tall grouped windows and the name of the building",
+          "caption": "Main entrance — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-beurs-damrak-arcade-before.jpg",
+          "alt": "Flat repeated windows along a long brick wall",
+          "caption": "Along the arcade — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-beurs-damrak-arcade-after.jpg",
+          "alt": "Arched windows under a blue awning, with paired windows above",
+          "caption": "Along the arcade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The Compagnietheater has its real front",
       "text": "The old Lutheran church on the Kloveniersburgwal, now a theatre, is back as a full model: twelve tall church windows, the white pediment with its three figures and the year 1793 in Roman numerals, and two stone doorways between lanterns.",
       "where": [
