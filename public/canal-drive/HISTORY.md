@@ -1,5 +1,22 @@
 # Canal Recall — what is built
 
+## Main's checks green again: road decks that broke on 20 Dec (2026-12-22)
+
+Main was last fully green at 528aa2992 (19 Dec). Each red was a real fault or a check that could not finish; no limit was raised.
+
+- **A10 slip road at the Amstelveenseweg** (`check:bridge-gaps` ringweg-zuid-7381715, 609 m² of bare deck, limit 110; in the live game too). Since
+  20 Dec the default drawing takes some road decks from the crossing register, and those lost three things: `holeCarry` ran for the
+  registered mode only and then from one end only, so both approaches fell to the street under the deck top; the deck kept the way's
+  drawn width past the survey's edge (`narrowOnSurvey`); the approach was lifted and drawn at the way's width, not the deck's (`approachSides`).
+  Now 97 m², 0 m on the centre line. It holds for every road deck the default takes from the register.
+- **Five A10 crossings with `levels`** (`levelsOff.test.ts`): a `game.levelsOff` record must stand as the default draws it, and since 20 Dec the default draws
+  some of them from the register. `registeredDecks` now adds those decks in levels mode (Cornelis Lelylaan: 90 % of its deck was gone).
+- **Paving on the A10 bank** (`slopePaving.test.ts`): paving more than 1 m over a deck's structure is not on the bank beside it (a metro slab grew by a station).
+- **Bridge tops, baked and full ground** (`groundV2Runtime.test.ts` G2b): the OSM squares count as drawn street by their outlines, which both builds have.
+- **`check:viaducts` never finished:** it measured today's default as well, only to print it, and ran past CI's 120 min limit. The gate runs the judged state alone, in three shards.
+- **Rail joins:** 13 allow-listed crossings pass now and are off the list (342 left).
+- `hitchRecorder` "allocates nothing" fails on Node 22 (cloud containers) and passes on Node 24, which CI uses.
+
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
 30 random streets beside their panoramas (seed 771). Ground and shop faults went to their lanes; these three were fixed.
