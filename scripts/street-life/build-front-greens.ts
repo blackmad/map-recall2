@@ -15,6 +15,7 @@ import { fromLocal, toLocal } from '../../src/canalRecall/terraces/extract.ts';
 
 const o = process.argv.indexOf('--out'), OUT = o > 0 ? process.argv[o + 1] : 'artifacts/street-life/staging/front-greens-v1';
 const DIR = 'scripts/street-life/front-greens', TILES = 'public/data/extracts/amsterdam/building-tiles/14';
+const PROUD_M = 0.24;
 type P2 = [number, number];
 interface Reading { street: string; panos: { id: string; at: P2; items: [number, GreenModelId, { dist?: number; turn?: number; scale?: number; paint?: CarPaint }?][] }[] }
 
@@ -40,7 +41,8 @@ for (const f of readdirSync(DIR).filter(n => n.endsWith('.json')).sort()) {
     const from = toLocal(p.at[0], p.at[1]) as P2, t = bearing * Math.PI / 180, dir: P2 = [Math.sin(t), Math.cos(t)], wall = castWall(from, dir, wallsAt(p.at[0], p.at[1]));
     if (!wall) { missed++; console.log(`no wall: ${p.id} ${bearing} ${model}`); continue; }
     // Models have +y off the wall, so +x is the normal turned a quarter clockwise.
-    const d = opt.dist ?? wall.dist, [lng, lat] = fromLocal(from[0] + dir[0] * d, from[1] + dir[1] * d);
+    // The drawn wall stands proud of its footprint; the climber's own shape already allows for it.
+    const d = opt.dist ?? wall.dist, off = opt.dist || model === 'climber' ? 0 : PROUD_M, [lng, lat] = fromLocal(from[0] + dir[0] * d + wall.normal[0] * off, from[1] + dir[1] * d + wall.normal[1] * off);
     if (opt.dist && opt.dist > wall.dist) console.log(`behind the wall: ${p.id} ${bearing} ${model} (${wall.dist.toFixed(1)} m)`);
     // One thing seen from two panoramas is written down once.
     const at: P2 = [from[0] + dir[0] * d, from[1] + dir[1] * d], twin = model === 'climber' ? null : seen.find(q => q.pano !== p.id && Math.hypot(q.at[0] - at[0], q.at[1] - at[1]) < 1.2);

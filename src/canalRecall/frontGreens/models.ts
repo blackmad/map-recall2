@@ -121,12 +121,13 @@ const BUILD: Readonly<Record<GreenModelId, (k: Kit, lo: boolean) => void>> = {
     for (const [x, y, z, r] of [[-0.5, 0.05, 0.62, 0.72], [0.45, -0.1, 0.72, 0.78], [0, 0.4, 0.5, 0.6]] as const) k.leaves([x, y, z], [r, r * 0.9, r * 0.85], lo ? 16 : 74, lo ? 0.42 : 0.23, x < 0 ? LEAF.lime : LEAF.mid, -Infinity, 0.03);
   },
   // Trained along the wall over the ground floor's windows, hanging down at both ends (5 m).
+  // The drawn wall stands up to 0.2 m proud of the footprint: the plant hangs clear of its frames and bands.
   climber: (k, lo) => {
-    k.tube([1.9, 0.06, 0], [1.75, 0.06, 2.7], 0.03, 0.018, BARK, 5); k.tube([1.75, 0.07, 2.7], [-2.3, 0.07, 2.95], 0.018, 0.012, BARK, 4);
-    const n = lo ? 44 : 190;
+    k.tube([1.9, 0.24, 0], [1.75, 0.24, 2.7], 0.03, 0.018, BARK, 5); k.tube([1.75, 0.25, 2.7], [-2.3, 0.25, 2.95], 0.018, 0.012, BARK, 4);
+    const n = lo ? 70 : 300;
     for (let i = 0; i < n; i++) {
       const u = k.rnd(-2.5, 2.4), tail = Math.abs(u) > 1.7 ? k.rnd() ** 1.6 * 1.7 : k.rnd() ** 2 * 0.75, z = 3.12 - tail + 0.12 * Math.sin(u * 3), col = lin(LEAF.vine[i % 4]).map(v => v * k.rnd(0.72, 1.05)) as unknown as V3;
-      k.leaf([u, k.rnd(0.06, 0.26), z], [k.rnd(-0.5, 0.5), 1, k.rnd(-0.2, 0.7)], (lo ? 0.42 : 0.22) * k.rnd(0.8, 1.2), col, [k.rnd(-0.3, 0.3), 0.8, 0.5]);
+      k.leaf([u, k.rnd(0.2, 0.48), z], [k.rnd(-0.5, 0.5), 1, k.rnd(-0.2, 0.7)], (lo ? 0.42 : 0.22) * k.rnd(0.8, 1.2), col, [k.rnd(-0.3, 0.3), 0.8, 0.5]);
     }
   },
   // A planted bed round a street tree, 4 m by 2 m, stone-edged.
@@ -175,5 +176,5 @@ export function greenModel(id: GreenModelId, lo = false): CarMesh {
 /** The dark patch each stands on: length along the wall, depth, and how far its middle is off the wall. */
 export const GREEN_SHADE: Readonly<Record<GreenModelId, readonly [number, number, number]>> = {
   'pot-bamboo': [0.7, 0.6, 0.28], 'pot-conifer': [0.6, 0.6, 0.28], 'pot-flowers': [0.5, 0.45, 0.24], 'pot-tree': [0.8, 0.7, 0.28], 'grass-plume': [0.8, 0.7, 0.35], 'shrub-wall': [2.0, 0.75, 0.24], 'shrub-tall': [1.2, 0.75, 0.24],
-  'shrub-big': [2.4, 1.9, 0.1], climber: [0.3, 0.2, 0.06], bed: [4.2, 2.2, 0], bench: [1.6, 0.6, 0.35], picnic: [1.9, 1.7, 0], bistro: [1.8, 0.6, 0.3], scooter: [1.8, 0.5, 0],
+  'shrub-big': [2.4, 1.9, 0.1], climber: [0.3, 0.2, 0.24], bed: [4.2, 2.2, 0], bench: [1.6, 0.6, 0.35], picnic: [1.9, 1.7, 0], bistro: [1.8, 0.6, 0.3], scooter: [1.8, 0.5, 0],
 };
