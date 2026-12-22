@@ -34,6 +34,7 @@ export function archetypeFor(tpl: string, id = ''): string {
   if (tpl === 'queerBar') return 'queerBar';
   if (tpl === 'locksmith') return 'locksmith';
   if (tpl === 'vape') return 'vape';
+  if (tpl === 'casino') return 'casino';
   // Lane shopdata-20261217: bag shops take the luggage room (Freitag, Nortvi); yoga, carpet and kids' clothing their own.
   if (tpl === 'bags') return 'luggage';
   if (tpl === 'shoeShop') return 'shoes';
@@ -172,6 +173,7 @@ export function roomThemeFor(arch: string, v = 0): RoomTheme {
   if (arch === 'yoga') return { wall: 0xf4efe6, wainscot: 0, floor: 0xc8a47a, floorStyle: 'wood', light: 0xfff1d8, intensity: 2.7, frame: 0xd8cfc0 };
   if (arch === 'carpet') return { wall: 0xe8dccb, wainscot: 0x5a2a22, floor: 0x7a5a40, floorStyle: 'wood', light: 0xfff0d0, intensity: 2.8, frame: 0x2a1e1a };
   if (arch === 'kidsClothes') return { wall: 0xfaf4ea, wainscot: 0xf0b8a8, floor: 0xd8c4a4, floorStyle: 'wood', light: 0xfff6e4, intensity: 3.0, frame: 0xe6dccb };
+  if (arch === 'casino') return { wall: 0x3a1c22, wainscot: 0x1c1012, floor: 0x6a1e24, floorStyle: 'tile', light: 0xffd68a, intensity: 3.2, frame: 0x121014 };
   if (arch === 'vape') return { wall: 0x2c3240, wainscot: 0x1a1e28, floor: 0x3a404c, floorStyle: 'tile', light: 0x80e8ff, intensity: 3.1, frame: 0x181c24 };
   if (arch === 'musicStore') return { wall: 0xf2eadc, wainscot: 0x5c3c24, floor: 0x7c5838, floorStyle: 'wood', light: 0xffe8b4, intensity: 3.0, frame: 0x241c16, blade: { hex: 0x241c16, glyph: 'music' } };
   if (arch === 'queerBar') return { wall: 0xecdcd4, wainscot: 0x8c3c58, floor: 0x7c5c44, floorStyle: 'wood', light: 0xffd898, intensity: 3.2, frame: 0x2c2034, blade: { hex: 0xc83878, glyph: 'bar' } };

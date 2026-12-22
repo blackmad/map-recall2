@@ -146,6 +146,26 @@ export function interiorPart0(c: InteriorCtx): boolean {
     for (let k = -1; k <= 1; k++) box(0.08, 0.1, 0.04, hw * 0.38 + k * 0.13, z0 + 1.0, -0.69, brass);
     return true;
   }
+  if (tpl === 'casino') {
+    // Casino / amusement arcade (store backlog 2026-12-21: Flash Casino, Lucky Jack, Casino City): a dim red hall, a row of
+    // slot machines against the back wall with lit screens and gold trim, stools in front, a gold board over them.
+    box(hw * 1.8, 0.04, 0.12, 0, z1 - 0.12, -0.9, M(0xffd68a, 0xffc860, 0.9));
+    const cab = M(0x1c1a20), trim = M(0xe8b830, 0, 0, 0.3, 0.8), stool = M(0x8c1c24), steel = M(0x9aa0a6);
+    const screens = [M(0x3ad0ff, 0x3ad0ff, 0.9), M(0xff4a8a, 0xff4a8a, 0.9), M(0xffd23c, 0xffd23c, 0.9), M(0x58e078, 0x58e078, 0.9)];
+    addBoard(hw * 1.1, 0.32, 0, z1 - 0.42, -1.72, 'CASINO', [['SPEELAUTOMATEN', '18+']], '#121014', '#ffd23c', '#e8b830');
+    const n = Math.max(2, Math.min(6, Math.floor((hw * 1.7) / 0.62)));
+    for (let i = 0; i < n; i++) {
+      const x = -hw * 0.85 + (i + 0.5) * (hw * 1.7) / n;
+      box(0.54, 1.5, 0.5, x, z0 + 0.75, -1.45, cab);
+      box(0.44, 0.36, 0.02, x, z0 + 1.2, -1.19, screens[(i + vi) % screens.length]);
+      box(0.44, 0.16, 0.02, x, z0 + 0.86, -1.19, screens[(i + vi + 2) % screens.length]);
+      box(0.56, 0.05, 0.52, x, z0 + 1.52, -1.45, trim);
+      box(0.5, 0.04, 0.2, x, z0 + 0.66, -1.12, trim);
+      cyl(0.17, 0.17, 0.05, x, z0 + 0.62, -0.7, stool, 12);
+      cyl(0.025, 0.025, 0.6, x, z0 + 0.3, -0.7, steel, 6);
+    }
+    return true;
+  }
   if (tpl === 'vape') {
     // Vape / e-cigarette shop (feedback 92265097): glowing cyan & magenta LED accent strips, backlit tiered vitrines
     // stocked with colourful e-liquid bottles & pod kits, modern dark glass display counter.

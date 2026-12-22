@@ -35,7 +35,7 @@ export function shopTradesOn(): boolean {
 }
 
 /** The new trade templates (retailIndependents.ts INDIE_BREAKOUT_TEMPLATES, appended after shopKinds2's). */
-export const TRADE_TEMPLATES = ['locksmith', 'estateAgent', 'travelAgency', 'garage', 'copyShop', 'erotic', 'office', 'practice'] as const;
+export const TRADE_TEMPLATES = ['locksmith', 'estateAgent', 'travelAgency', 'garage', 'copyShop', 'erotic', 'office', 'practice', 'casino'] as const;
 export type TradeTemplate = (typeof TRADE_TEMPLATES)[number];
 
 /**
@@ -60,11 +60,36 @@ export function tradeTemplateForTags(tags: Readonly<Record<string, string>>): Tr
   // not the pink-lettered, blacked-out sex shop the erotic look draws: they take the boutique front.
   if ((shop === 'erotic' || shop === 'adult') && LEATHER_GEAR.test(name.trim())) return 'boutique';
   if (shop === 'erotic' || shop === 'adult') return 'erotic';
+  if (amenity === 'casino' || amenity === 'gambling' || tags.leisure === 'adult_gaming_centre' || tags.leisure === 'amusement_arcade') return 'casino';
   // The census's next two (category-census.ts, hosted rows on a family front): a health practice (physiotherapy,
   // alternative medicine, psychology: Fysio Beter, c544841b's neighbour) and an office at street level (companies,
   // lawyers, foundations, agencies: 270-odd rows drew a goods or services shop).
   if (healthcare && /^(physiotherapist|alternative|psychotherapist|podiatrist|speech_therapist|occupational_therapist|dietitian|counselling|audiologist|optometrist|rehabilitation)$/.test(healthcare)) return 'practice';
   if (office) return 'office';
+  return null;
+}
+
+/**
+ * Store backlog 2026-12-21: the rows still on a family front (famServices, famHoreca, famHealth, famFood) after the
+ * registers, read by their sign name. Run by scripts/retail-ground/build-family-trades.ts into the extract's `trade`
+ * map; a name matching none stays on its family. Order matters: shoe repair before the office words ("DR SHOE").
+ */
+export const FAMILY_NAME_TRADES: ReadonlyArray<readonly [RegExp, string]> = [
+  [/\b(CASINO|GOKHAL|SPEELHAL|GAMBLING|ARCADE|LUCKY JACK|NOVOPLAY|PLAY IN)\b/, 'casino'],
+  [/\b(CASA ROSSO|BANANENBAR|PEEP ?SHOW|SEX PALACE)\b/, 'erotic'],
+  [/\b(PARTOU|KINDER\w*|KIDS|KIDZ|BSO|KDV|PEUTER\w*|CRECHE|PLUIZENBOLLETJE|LIEVEHEERSBEESTJE|BOEFJES|KINDEROPVANG)\b/, 'daycare'],
+  [/\b(SCHOENMAKER\w*|DR SHOE|HAKKENBAR)\b/, 'locksmith'],
+  [/\b(RABOBANK|ING|ABN AMRO|SNS BANK|ASN BANK|TRIODOS|STADSBANK VAN LENING|HERTZ|SIXT|EUROPCAR|AVIS|\w*AUTOVERHUUR|UITVAART\w*|SHURGARD|SELF STORAGE|DHL SERVICEPOINT|PAKKETTENDIENST\w*)\b/, 'office'],
+  [/\b(FYSIO\w*|VERLOSKUNDIG\w*|RUGKLINIEK|DIEETPLANET)\b/, 'practice'],
+  [/\bBIERTUIN\b/, 'brownBar'],
+  [/\bHOOKAH\b/, 'cocktailBar'],
+];
+const FAMILIES = new Set(['famServices', 'famHoreca', 'famHealth', 'famFood', 'famGoods']);
+/** The trade a family row's sign name names, or null (not a family row, or no rule matches). */
+export function familyTradeForName(template: string, name: string | undefined): string | null {
+  if (!FAMILIES.has(template) || !name) return null;
+  const n = fold(name);
+  for (const [re, t] of FAMILY_NAME_TRADES) if (re.test(n)) return t;
   return null;
 }
 
