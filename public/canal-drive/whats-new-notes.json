@@ -3,23 +3,64 @@
   "notes": [
     {
       "date": "2026-12-22",
-      "title": "One shop behind all its windows",
-      "text": "In hand-made buildings, a shop with several windows side by side looked like a row of small boxes, each with its own little room between dark walls. The room now runs on behind the whole front, at 94 shops in the city.",
+      "title": "Every shop its own goods and front",
+      "text": "The HEMA looked like a souvenir shop. It is a white department store now, and Action, Zeeman, Blokker and other chains sell what they really sell too. Lingerie, bag, second-hand and children's clothes shops no longer share one interior, shops of one trade no longer all have the same front, and 77 more chains have their own logo on the sign.",
       "where": [
         4.862841,
         52.364617
       ],
       "images": [
         {
-          "src": "whats-new/2026-12-22-one-shop-hema-before.jpg",
-          "alt": "HEMA windows, each a small room of its own, one with a dark brick wall across it",
+          "src": "whats-new/2026-12-22-shop-trades-hema-before.jpg",
+          "alt": "HEMA windows full of teddy bears, stacking toys and orange shelves",
           "caption": "HEMA, Jan Pieter Heijestraat — Before"
         },
         {
-          "src": "whats-new/2026-12-22-one-shop-hema-after.jpg",
-          "alt": "The same windows look into one long shop",
+          "src": "whats-new/2026-12-22-shop-trades-hema-after.jpg",
+          "alt": "The same windows show white shelves with clothes, bread, crockery and towels under red signs",
           "caption": "HEMA, Jan Pieter Heijestraat — After"
         },
+        {
+          "src": "whats-new/2026-12-22-shop-trades-elandsgracht-before.jpg",
+          "alt": "Two dark green shopfronts side by side and a dark front lettered Burgermeester",
+          "caption": "Elandsgracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-trades-elandsgracht-after.jpg",
+          "alt": "The two fronts are brown and white, and Burgermeester has its red logo",
+          "caption": "Elandsgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-trades-swapfiets-before.jpg",
+          "alt": "A bike shop with Swapfiets in plain capitals on a dark board",
+          "caption": "Swapfiets, Ceintuurbaan — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-trades-swapfiets-after.jpg",
+          "alt": "The same shop with the blue Swapfiets logo on a pale board",
+          "caption": "Swapfiets, Ceintuurbaan — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-trades-gerard-douplein-before.jpg",
+          "alt": "A lingerie shop drawn as a clothes shop, with coats and trousers",
+          "caption": "Love Stories, Gerard Douplein — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-trades-gerard-douplein-after.jpg",
+          "alt": "The same shop with a pale pink front and lingerie inside",
+          "caption": "Love Stories, Gerard Douplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "One shop behind all its windows",
+      "text": "In hand-made buildings, a shop with several windows side by side looked like a row of small boxes, each with its own little room between dark walls. The room now runs on behind the whole front, at 94 shops in the city.",
+      "where": [
+        4.863668,
+        52.363537
+      ],
+      "images": [
         {
           "src": "whats-new/2026-12-22-one-shop-eko-before.jpg",
           "alt": "Three Ekoplaza windows with different goods and black edges",
