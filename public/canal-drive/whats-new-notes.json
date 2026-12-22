@@ -32,6 +32,35 @@
     },
     {
       "date": "2026-12-22",
+      "title": "Ekoplaza on the Haarlemmerstraat corner",
+      "text": "The Ekoplaza at the corner of the Haarlemmerstraat had a plain white board with its name in generic capitals. It now has the real Ekoplaza front: the green leaf logo and the purple lettering in its own typeface.",
+      "where": [
+        4.88961,
+        52.381195
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-ekoplaza-haarlemmerstraat-before.jpg",
+          "alt": "The corner block with a plain white board lettered EKOPLAZA in grey capitals",
+          "caption": "Ekoplaza, Haarlemmerstraat — Before",
+          "guard": {
+            "target": [
+              0.72,
+              0.28,
+              0.28,
+              0.32
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-ekoplaza-haarlemmerstraat-after.jpg",
+          "alt": "The same corner with the Ekoplaza leaf logo and purple lettering on its board",
+          "caption": "Ekoplaza, Haarlemmerstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Kinkerstraat's arcades are open again",
       "text": "Four blocks on the Kinkerstraat had their shopfronts pressed flat against the street, where in reality you walk under the building to reach them. The HEMA block now stands on round blue-grey columns with the glass set back behind them and HEMA in red on the beam on both streets, and numbers 109-161, 173-225 and 227-263 have their covered walk back too.",
       "where": [

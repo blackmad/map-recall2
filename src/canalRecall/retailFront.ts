@@ -679,7 +679,7 @@ export type RetailFrontInput = {
    *  its word in that face. Absent: the bold sans. */
   faces?: number;
   /** Lane retail-real: a chain's board and letter colours and its name (lettered when it has no logo). */
-  chain?: { fascia: string; letters: string; word: string; goods?: GoodsKind };
+  chain?: { fascia: string; letters: string; word: string; goods?: GoodsKind; /** An unlettered window's chain front (retailChainFront.ts blankChain). */ style?: string };
   /** Round 7 (`?retailBrand=1`): the chain's key in BRAND_STYLES (retailBrandStyles.ts), and the building's wall colour
    *  that shows behind letters on the wall. */
   brand?: string;
