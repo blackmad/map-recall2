@@ -617,7 +617,7 @@ All 191 open notes are triaged by screenshot (lane per note, what is visible, la
   49e18083 not run; 7c214fe8 (brown block before the Nieuwe Kerk) and adbec659 (pand 0363100012218491 as a box) open.
   Hand-offs: db01db2e slit inside `kinkerstraat-206-242`; c16f5a91 / 3b911726 gap beside `boom-chicago.glb`.
 - **Riding.** 48c3a4fe needs the BGT class of a 4 m strip (PDOK); 3364e549 waits on lane 0 (A10 over Heemstedestraat);
-  Cmd-K street rows say only "street"; the search has no button, so a phone cannot open it (`CanalPlaceJump.open()` is ready for one).
+  Cmd-K street rows say only "street".
   Condomerie beside its photo (2026-12-22): the hanging yellow sign is missing and the window displays are plain blocks; The Stroopist next door is black, its front is pale yellow.
 - **Custom models.** David's order is in `poi-work-queue.json` (`order`: 1 signature shopfronts, 2 Hirschgebouw, 3 neighbourhood
   landmarks, 4 institutional, 5 odd areas, 6 violin-case statue). Done 2026-12-17: Dijkman Muziek (new GLB), Condomerie

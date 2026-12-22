@@ -3,6 +3,8 @@
 // with the evidence that settled it. Foursquare OS Places (data/retail-ground/fsq-places-amsterdam-20261117.json) named
 // most of them. shopNoteFixes.test.ts checks that the published extract says what each fix says.
 
+import { NAMELESS_FIXES } from './shopNoteFixesNameless.js';
+
 export type NoteUnit = { template: string; word: string; /** Stretch the unit to end at another unit's far end (that unit is removed). */ through?: number };
 export type NoteFix = {
   note: string; place: string; pand: string; why: string;
@@ -60,4 +62,5 @@ export const NOTE_FIXES: readonly NoteFix[] = [
     row: { template: 'doner', word: 'UFUK' } },
   { note: 'evertsen-52-66', place: 'Jan Evertsenstraat 58 (Akdeniz Reizen)', pand: P('012134101'), why: 'panoramas 2024-12-06 and 2025-09-26: the board on the canopy reads Akdeniz Reizen; the pand had no row and drew the vacant front',
     row: { template: 'travelAgency', word: 'AKDENIZ REIZEN', at: [4.855841, 52.371146] } },
+  ...NAMELESS_FIXES,
 ];
