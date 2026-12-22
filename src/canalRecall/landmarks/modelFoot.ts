@@ -43,5 +43,10 @@ export function sinkFoot(three: FootThree, root: Object3D): number {
     geometry.setAttribute('position', new three.BufferAttribute(out, 3));
     geometry.boundingBox = null; geometry.boundingSphere = null; geometry.computeBoundingBox(); geometry.computeBoundingSphere();
   });
+  // The model still stands by its floor, not by the end of its foot: whoever sets it down reads this (standingMinY).
+  if (moved) root.userData.footLowest = lowest;
   return moved;
 }
+
+/** The height a model stands on: its lowest point as it was before its foot went down. `minY` is the lowest point now. */
+export const standingMinY = (root: Object3D, minY: number): number => typeof root.userData.footLowest === 'number' ? Math.max(minY, root.userData.footLowest) : minY;

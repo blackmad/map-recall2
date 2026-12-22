@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import { FOOT, sinkFoot } from './modelFoot.js';
+import { FOOT, sinkFoot, standingMinY } from './modelFoot.js';
 
 test('the walls of a model go down into the ground, its floor and everything over it stay', () => {
   const root = new THREE.Group(), node = new THREE.Group();
@@ -33,4 +33,12 @@ test('a model that stands on nothing at its zero is left as it is', () => {
 test('a model with a foundation of its own, or a bridge, is left as it is', () => {
   const box = new THREE.BoxGeometry(1, 1, 1), root = new THREE.Group(); root.add(new THREE.Mesh(box));
   assert.equal(sinkFoot(THREE, root), 0);
+});
+
+test('a model with a longer foot still stands at the height it stood at', () => {
+  const box = new THREE.BoxGeometry(1, 1, 1); box.translate(0, 0.49, 0); const root = new THREE.Group(); root.add(new THREE.Mesh(box));
+  const minY = () => new THREE.Box3().setFromObject(root).min.y, before = minY();
+  assert.ok(sinkFoot(THREE, root) > 0);
+  assert.ok(minY() < before - 0.5);
+  assert.ok(Math.abs(standingMinY(root.clone(true), minY()) - before) < 1e-6);
 });

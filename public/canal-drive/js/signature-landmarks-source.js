@@ -54,7 +54,7 @@ import { lowestPandBase } from '../../../src/canalRecall/streetChunks/mergeRange
 import { isDepthFadeOptOut, optOutFog } from '../../../src/canalRecall/look/depthFade.ts';
 // Lane R4-G (#250): a textured model's images resident at a capped size while they stay finer than the screen.
 import { cappedSize, landmarkTexCapFlag, nearestPixelsPerMetre, texelDensity, wantsCap } from '../../../src/canalRecall/landmarks/landmarkTexCap.ts';
-import { sinkFoot } from '../../../src/canalRecall/landmarks/modelFoot.ts';
+import { sinkFoot, standingMinY } from '../../../src/canalRecall/landmarks/modelFoot.ts';
 import { hitchBegin, hitchEnd } from '../../../src/canalRecall/engine/hitchRecorder.ts';
 const { THREE, GLTFLoader, MeshoptDecoder } = window.CanalRecallThree;
 const { SIGNATURE_MODELS, placementFor, basemapBuildingFilter } = window.CanalRecallSignatureLandmarks;
@@ -1445,6 +1445,8 @@ export class SignatureLandmarks {
   _add(spec, imported, map, url, level = 'full') {
     (this._arrivedAt ??= new Map()).set(spec.id, performance.now());
     const bounds = new THREE.Box3().setFromObject(imported);
+    // It stands by its floor, not by the end of the foot that runs on into the ground (modelFoot.ts).
+    bounds.min.y = standingMinY(imported, bounds.min.y);
     const min = bounds.min;
     const max = bounds.max;
     const placement = placementFor(spec, {
