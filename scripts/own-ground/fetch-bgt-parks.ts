@@ -21,7 +21,7 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 import { cellBounds, elevationIndex } from './game-cells.ts';
 import { cellKey, lngLatToLocal } from '../../src/canalRecall/elevation/elevationData.ts';
 import { fromLocal, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
-import { benchesAlong, bgtParkSurface, encodeLine, distToLine, inRings, interiorPoint, playgroundKit, playgroundPiece, polygonArea, type ParkPointKind, type ParkSurface, type ParksCell, type ParksManifest } from '../../src/canalRecall/ownGround/parks.ts';
+import { benchesAlong, bgtParkSurface, encodeLine, distToLine, inRings, interiorPoint, playgroundPiece, polygonArea, type ParkPointKind, type ParkSurface, type ParksCell, type ParksManifest } from '../../src/canalRecall/ownGround/parks.ts';
 import { clearGeneric } from '../../src/canalRecall/playPlaces/clearGeneric.ts';
 
 type Vec2 = [number, number];
@@ -405,24 +405,8 @@ async function main(): Promise<void> {
   // (a first run that filled them at the measured spacing invented 1,376 masts). The spacing is reported only.
   const lampsGenerated = 0;
 
-  // Playground kit where a playground maps no equipment.
-  let kits = 0, kitPieces = 0;
-  const playPieces = new Set<ParkPointKind>(['swing', 'slide', 'sandpit', 'climb', 'seesaw', 'springy', 'playhouse', 'structure']);
-  for (const park of parks) {
-    if (park.kind !== 'playground' || !parkGrid.near(park.bbox[0], park.bbox[1]).includes(park)) continue;
-    const mapped = points.some(pt => playPieces.has(pt.k) && inRings(park.rings, pt.p[0], pt.p[1]));
-    if (mapped || park.area < 80) continue;
-    const kit = playgroundKit(park.rings, (x, y) => !surfAt(x, y, [...PATHLIKE, 'pond']) && !inPand(x, y, 1));
-    if (!kit.length) continue;
-    kits++;
-    for (const piece of kit) {
-      points.push({ k: piece.k, p: piece.p, a: piece.a, gen: 1, park }); kitPieces++;
-      if (piece.k === 'sandpit') {
-        const ring: Vec2[] = Array.from({ length: 17 }, (_, i) => [piece.p[0] + Math.cos(i / 16 * Math.PI * 2) * 2.1, piece.p[1] + Math.sin(i / 16 * Math.PI * 2) * 2.1] as Vec2);
-        surfaces.push({ k: 'sand', rings: [ring], bbox: bboxOf([ring]), park, at: piece.p, area: 13.9 });
-      }
-    }
-  }
+  // A playground whose equipment nobody mapped stays empty: play pieces are never made up (David, 2026-12-22). Real ones are
+  // built from photos in src/canalRecall/playPlaces.
 
   // OSM path ways the BGT path polygons cover (≥ 80 % of 2 m samples on a path-like surface, inside a park).
   const dropWays = new Map<string, number[]>();
@@ -479,7 +463,7 @@ async function main(): Promise<void> {
   const report = {
     parks: { park: byKind('park'), garden: byKind('garden'), playground: byKind('playground') },
     named, counts,
-    benchSpacingM: benchSpacing, lampSpacingM: lampSpacing, benchesGenerated, lampsGenerated, playgroundKits: kits, kitPieces,
+    benchSpacingM: benchSpacing, lampSpacingM: lampSpacing, benchesGenerated, lampsGenerated,
     dropWays: [...dropWays.values()].reduce((s, v) => s + v.length, 0),
     pandsInParkCells: pands.length,
     cells: written.length, gzipKB: Math.round(bytes / 1024),

@@ -336,8 +336,9 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 
 ## Real playgrounds and children's farms (P2, 2026-12-22) — HISTORY "A real playground and a real children's farm"
 
-- **Waiting for David:** whether the Vondelpark playground and De Dierencapel are exact enough. No further places before that.
-- **Invented play pieces:** parks-v1 draws 1,232 swings, slides and sandpits that nobody mapped (`playgroundKit`, `gen: 1`), and 901 mapped ones in generic shapes. David wants none that are not really there; remove the invented ones once he says so.
+- David wants more of them (2026-12-22), other Aldo van Eyck playgrounds first. Built: Vondelpark, De Dierencapel, Westerpark climbing frame and stones. Next: Frederik Hendrikplantsoen, the Westerpark sandpit.
+- The Westerpark's sandy paths are drawn as grey tiles (seen round the climbing frame, 52.38616, 4.87783).
+- About 900 mapped play pieces are still drawn in generic shapes.
 
 ## Iconic things in the street and on the water: what is left (P2, 2026-12-22) — HISTORY "Harbour cranes and herring stalls"
 

@@ -1,11 +1,12 @@
 // Run: node --import tsx --test src/canalRecall/playPlaces/playPlaces.test.ts
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
 import { gunzipSync } from 'node:zlib';
 import { IconSoup } from '../streetIcons/soup';
 import { clearGeneric } from './clearGeneric';
 import { PLAY_PLACES } from './index';
+import { baysOf } from './westerpark';
 import { BARS, MOUND, SANDPIT } from './vondelVanEyck';
 
 const built = PLAY_PLACES.map(p => ({ p, parts: p.parts.map(q => { const b = new IconSoup(); q.build(b); return { id: q.id, a: b.done() }; }) }));
@@ -35,4 +36,15 @@ test('the published extract keeps no generic piece inside a real place', () => {
     let raw: Buffer; try { raw = readFileSync(`public/data/extracts/amsterdam/parks-v1/cells/${key}.json.gz`); } catch { continue; }
     const r = clearGeneric(JSON.parse(gunzipSync(raw).toString())); assert.equal(r.points + r.lines + r.hedge, 0, key);
   }
+});
+test('no play piece in the city is made up: the extract holds mapped ones only', () => {
+  const dir = 'public/data/extracts/amsterdam/parks-v1/cells';
+  for (const f of readdirSync(dir)) {
+    const cell = JSON.parse(gunzipSync(readFileSync(`${dir}/${f}`)).toString()) as { points: { k: string; gen?: 1 }[] };
+    assert.deepEqual(cell.points.filter(q => q.gen && q.k !== 'bench'), [], f);
+  }
+});
+test('the Westerpark frame: three ladders outside, three inside where the outside is open', () => {
+  const full = (ring: 'outer' | 'inner') => Array.from({ length: 12 }, (_, k) => k).filter(k => baysOf(ring, k).length === 3), open = (ring: 'outer' | 'inner') => Array.from({ length: 12 }, (_, k) => k).filter(k => !baysOf(ring, k).length);
+  assert.deepEqual(full('outer'), [1, 5, 9]); assert.deepEqual(open('outer'), full('inner')); assert.deepEqual(open('inner'), full('outer'));
 });

@@ -3,6 +3,64 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The real climbing frame in the Westerpark",
+      "text": "The round climbing frame on its blue circle and the eighteen concrete stepping stones along the path stand where they really are, each at its own height.",
+      "where": [
+        4.87783,
+        52.38616
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-westerpark-frame-before.jpg",
+          "alt": "A fork in the park paths with one square green and yellow climbing frame",
+          "caption": "Westerpark — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.35,
+              0.8,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-westerpark-frame-after.jpg",
+          "alt": "The same fork with the round steel climbing frame on a blue circle and concrete stones around it",
+          "caption": "Westerpark — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "No more made-up playgrounds",
+      "text": "1,232 swings, slides and sandpits across the city were placed by guess where nobody had mapped any. They are gone. Playgrounds now show only what is really there.",
+      "where": [
+        4.87539,
+        52.37783
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-no-invented-play-before.jpg",
+          "alt": "Two swings and two sandpits on Frederik Hendrikplantsoen that do not exist",
+          "caption": "Frederik Hendrikplantsoen — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.34,
+              1.0,
+              0.32
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-no-invented-play-after.jpg",
+          "alt": "The same square without them",
+          "caption": "Frederik Hendrikplantsoen — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Trees and lamps stand on the ground on phones",
       "text": "In the first-person view on a phone, trees, lamps and monuments could hang above low ground, up to three metres in the Vondelpark. They stand on it now.",
       "where": [

@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## No invented play pieces, and the Westerpark climbing frame (2026-12-22)
+
+David on the first playground and farm: "Yes, more, and drop invented ones" (decision card).
+
+- **Invented pieces gone:** parks-v1 lost 1,232 swings, slides and sandpits (`gen: 1`) and the 507 sand discs under those sandpits, in 143 cells. `playgroundKit` and its step in `fetch-bgt-parks.ts` are deleted, so a new fetch cannot bring them back, and `playPlaces.test.ts` fails on any made-up piece. The mapped pieces stay in generic shapes until a place is built from photos.
+- **Westerpark (`playPlaces/westerpark.ts`):** the round climbing frame on its blue circle with eleven stones, and seven stones up the path. The frame is twelve posts outside and twelve inside, with a three-fold pattern of bars read from six panoramas all round it. Stone places come from the 2026 aerial photo, heights from the panoramas, about 5 cm.
+- **Candidates looked at:** Frederik Hendrikplantsoen (2024 photos, under trees), the Westerpark sandpit (seen from 15 m), Mendes da Costahof (behind a hedge). Too far from a camera: Jonas Daniel Meijerplein, Lepelstraat, the Rijksmuseum garden.
+
 ## A real playground and a real children's farm (2026-12-22)
 
 David: "playgrounds would be cool but only if they were exact with what was there (ditto kinderboderijs)". One of each is built for him to judge; no more until he has.
