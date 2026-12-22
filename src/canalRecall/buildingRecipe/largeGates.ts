@@ -98,7 +98,7 @@ export function evaluateLargeGates(tris: Tri[], built: CompiledLargeBuilding, op
       g(`storey-height/walls[${grp.index}]`, uppers.every(h => h >= 2.3 && h <= LARGE_MAX_STOREY_M) && grp.storeyHeightsM[0] >= groundMin, grp.storeyHeightsM, `ground >= ${groundMin} m${grp.ground === 'mesh-plinth' ? ' (mesh plinth)' : ''}, upper storeys 2.3-${LARGE_MAX_STOREY_M} m`);
     }
   }
-  // Openings read off a photo are panes laid on the finished wall, not solids: the shell under them is what must be closed.
+  // Openings read off a photo that lie on the finished wall are panes, not solids: the shell under them is what must be closed. Those cut into it (`shell/cut-*`) count.
   const photo = built.photoOpenings?.placed ? photoOpeningKeys(built.group) : null;
   const topo = topology(photo ? tris.filter(t => !photo.has(centroidKey(t.a, t.b, t.c))) : tris);
   g('no-floating-parts', topo.floating.length === 0, topo.floating.length, '0 components detached from ground/shell');

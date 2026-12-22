@@ -571,9 +571,15 @@ export function compileLargeBuilding(intent: LargeBuildingIntent, inputFacts: Bu
   // Openings read off a street photo on walls no group describes (`facts.photoWindows`); without the field nothing here runs.
   const photoWalls = inputFacts.photoWindows, wrong = photoWalls ? windowWallProblems(photoWalls) : [];
   if (wrong.length) throw Error(`${intent.id}: photoWindows${wrong.join('; photoWindows')}`);
-  const photoOpenings = photoWalls ? addPhotoOpenings(group, intent.pandId, recipe.anchorRD, photoWalls, {trim: recipe.spec.palette.frame, glass: recipe.spec.palette.glass}) : null;
-  return {kind: 'large', group, ...(photoOpenings ? {photoOpenings} : {}), recipe, fit: report, anchorRD: recipe.anchorRD, facts, stats: res.stats, components: counts, blockGates, budgetTriangles, panels: res.panels, ...(crown ? {crown} : {}), ...(blockPlans.length ? {blockPlans} : {}), ...(intent.footprintParts ? {footprintParts: true as const} : {})};
+  // They are cut into the wall, all of them or (when the holes would break the house's own triangle budget) none.
+  const room = (intent.budgetTriangles ?? 12000) - trianglesOf(group), uncut = group.clone();
+  const openings = (g: T.Group, cut: boolean) => addPhotoOpenings(g, intent.pandId, recipe.anchorRD, photoWalls!, {trim: recipe.spec.palette.frame, glass: recipe.spec.palette.glass}, {cut});
+  let photoOpenings = photoWalls ? openings(group, true) : null, finished = group;
+  if (photoOpenings && trianglesOf(group) - trianglesOf(uncut) > room) { finished = uncut; photoOpenings = {...openings(uncut, false), onWall: {'triangle budget': photoOpenings.placed}}; }
+  return {kind: 'large', group: finished, ...(photoOpenings ? {photoOpenings} : {}), recipe, fit: report, anchorRD: recipe.anchorRD, facts, stats: res.stats, components: counts, blockGates, budgetTriangles, panels: res.panels, ...(crown ? {crown} : {}), ...(blockPlans.length ? {blockPlans} : {}), ...(intent.footprintParts ? {footprintParts: true as const} : {})};
 }
+
+const trianglesOf = (g: T.Object3D) => { let n = 0; g.traverse(o => { if (o instanceof T.Mesh) { const b = o.geometry as T.BufferGeometry; n += (b.index ?? b.getAttribute('position')).count / 3; } }); return n; };
 
 /** Runs of consecutive bays (each cell's left edge on the previous cell's right edge) among floor-0 garage cells. */
 export function garageRuns(cells: Cell[]): Cell[][] {

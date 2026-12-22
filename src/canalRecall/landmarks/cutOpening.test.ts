@@ -67,3 +67,10 @@ test('subtractOutline: a triangle clear of the outline comes back whole', () => 
   assert.equal(r.inside.length, 0);
   assert.equal(r.left.length, 1);
 });
+
+test('an outline whose sides are no whole millimetres is lined all round too', () => {
+  const w = 1.29 - 1e-7, odd: [number, number][] = [[-w, 0], [w, 0], [w, 2.5799999], [-w, 2.5799999]], r = cutOpening(wall(-4, 4, -3, 6), odd, -0.17);
+  assert.ok(typeof r !== 'string');
+  const run = r.reveal.reduce((s, [a, b]) => s + Math.hypot(b[0] - a[0], b[1] - a[1]), 0);
+  assert.ok(Math.abs(run - 2 * (2 * w + 2.5799999)) < 1e-6, String(run));
+});

@@ -96,7 +96,7 @@ export function cutOpening(faces: readonly CutFace[], outline: readonly P2[], ba
       const on = f.inside.map(p => ({t: ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l, d: Math.abs((p[0] - a[0]) * dy - (p[1] - a[1]) * dx) / l, z: p[2]})).filter(p => p.d < 1e-4).sort((p, q) => p.t - q.t);
       if (on.length > 1 && on[on.length - 1].t - on[0].t > 1e-3) spans.push({t0: on[0].t, t1: on[on.length - 1].t, z0: on[0].z, z1: on[on.length - 1].z});
     }
-    const stops = [...new Set([0, l, ...spans.flatMap(q => [q.t0, q.t1])].map(t => Math.round(t * 1000) / 1000))].filter(t => t >= 0 && t <= l).sort((p, q) => p - q);
+    const stops = [...new Set([0, l, ...spans.flatMap(q => [q.t0, q.t1])].map(t => Math.round(t * 1000) / 1000))].filter(t => t >= 0 && t <= l + 1e-3).sort((p, q) => p - q);
     for (let k = 1; k < stops.length; k++) {
       const t0 = stops[k - 1], t1 = stops[k], mid = (t0 + t1) / 2, zAt = (q: typeof spans[0], t: number) => q.z0 + (q.z1 - q.z0) * (t - q.t0) / (q.t1 - q.t0);
       const top = spans.filter(q => q.t0 <= mid && q.t1 >= mid).sort((p, q) => zAt(q, mid) - zAt(p, mid))[0], at = (t: number): P2 => (t <= 0 ? a : t >= l - 1e-3 ? b : [a[0] + dx * t / l, a[1] + dy * t / l]);

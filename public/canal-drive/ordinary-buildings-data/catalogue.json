@@ -25406,10 +25406,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012142138",
       "name": "Politiebureau Zuid (De Pijp), President Kennedylaan 11, Amsterdam (1995)",
-      "hash": "656bb5b5d738ba6762102c3bbe557ef5ec74f558047287ade3b702b8ca93591e",
-      "sha256": "a7015e3f7a5c59f267deb02fca1e9a82227a57d90f47c576768e1ee57d5337da",
-      "bytes": 53780,
-      "triangles": 1384,
+      "hash": "4629908904cacb019c6552510dabf870188fd176b1b0aa2d9b550dc4e02b3cd8",
+      "sha256": "00b315d2ceb6e068fbbf3198460c2a2bb2b422465cdd675ff574381db59d22f1",
+      "bytes": 63624,
+      "triangles": 1747,
       "materials": 12,
       "textures": 0,
       "scale": 1,
@@ -25526,7 +25526,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012142138",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T15:04:58.412Z",
+      "updatedAt": "2026-12-22T22:09:43.933Z",
       "aliases": [
         "w1267660411",
         "w1267660412",
@@ -25534,7 +25534,7 @@
         "w1267660414",
         "w1267660415"
       ],
-      "meshHash": "c7587c0701a446bd",
+      "meshHash": "1ef133d777c9a476",
       "plainMeshHash": "6f627861c9edbeb6"
     },
     {
@@ -26361,10 +26361,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012143903",
       "name": "Politiebureau Flierbosdreef, Flierbosdreef 15, Amsterdam (1985; a large industrial-looking complex with metal cladding)",
-      "hash": "e6df43824084e7d1b71016075fdc0ee2b53289391279fcd20826a6c1fde89753",
-      "sha256": "58459bfe3a3d361aa52a1a8fe96d2f305686037e5b042eb38da8c617dca7b8bf",
-      "bytes": 40868,
-      "triangles": 1013,
+      "hash": "3e374ff7efbf6b38da9731a30bbb6849ff95765f92bad8013f457e12d9f0c5ba",
+      "sha256": "f1d516ff3d80becbc1e2e4e144b2bed1bc176521e2c485c19b5b0ed726bf549c",
+      "bytes": 41560,
+      "triangles": 1037,
       "materials": 7,
       "textures": 0,
       "scale": 1,
@@ -26540,9 +26540,10 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012143903",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T16:20:50.921Z",
+      "updatedAt": "2026-12-22T22:09:47.095Z",
       "bagYear": 1985,
-      "meshHash": "dacb2bbe5573f00d"
+      "meshHash": "3f9abc668763ef90",
+      "plainMeshHash": "c01c797fdfacd792"
     },
     {
       "id": "ordinary-0363100012115571",
@@ -32043,10 +32044,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012073586",
       "name": "OBA Olympisch Kwartier, Laan der Hesperiden 18, Amsterdam (2005; library in the ground floor of a brick housing block, one pand)",
-      "hash": "273746cd8da2dd992d6ea048ba681183fdad5a50b7a03fd91a5d26870a7bb18d",
-      "sha256": "85d4ab10f0933ed44b7e825d1c077c6a6b2ccdde2ce75a334ce26801c67f1c39",
-      "bytes": 300260,
-      "triangles": 10979,
+      "hash": "e5bc4d53c84bba44cacf51c8a60496f228bb041d80e8b332f0181b0fafa0dd58",
+      "sha256": "a509c83fb3d091e927897c3ba93763e6376ccc79d3939a26eae547376e688289",
+      "bytes": 322044,
+      "triangles": 11930,
       "materials": 20,
       "textures": 0,
       "scale": 1,
@@ -32395,8 +32396,8 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012073586",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T15:04:57.715Z",
-      "meshHash": "2ea962b5a6c0fa1e",
+      "updatedAt": "2026-12-22T22:09:41.691Z",
+      "meshHash": "41792c06280cd5d2",
       "plainMeshHash": "5ce4001f9d22ae91"
     },
     {
@@ -33003,10 +33004,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012104378",
       "name": "Stadsloket Noord, Buikslotermeerplein 2000, Amsterdam (1999 black-brick office tower with the three St Andrew's crosses)",
-      "hash": "b76a28e9607e49804cd57b9d1798c1a1eb4fb3be86258ef1872738559df58053",
-      "sha256": "66eee9e0567f4acabe45d61a70f043dc863e46cce02ac8928353c4143a1374fe",
-      "bytes": 134984,
-      "triangles": 4371,
+      "hash": "448f055f68321bcea8cda389717b040c3edd68120aeb4a5ed8088f90c45f2c6e",
+      "sha256": "27a3af25f10ae244527e026a8fce2aa6e54ebd9bcbe4e2882a9120f4428bb17b",
+      "bytes": 184884,
+      "triangles": 6494,
       "materials": 13,
       "textures": 0,
       "scale": 1,
@@ -33206,8 +33207,8 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012104378",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T16:10:57.996Z",
-      "meshHash": "da924230e5ed6f4a",
+      "updatedAt": "2026-12-22T22:09:38.905Z",
+      "meshHash": "ee1395b88d83e724",
       "plainMeshHash": "2ce66d96ae72cbe7"
     },
     {
@@ -33364,10 +33365,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012076903",
       "name": "Stadsdeelkantoor Nieuw-West, Plein '40-'45 1, Amsterdam (1964 ten-storey slab with vertical fins on a glazed podium)",
-      "hash": "45e10e5f303d1ca740f44c7f6854d58112b9358953f74ea920d7dc3382009708",
-      "sha256": "617b5e9b486a775e8daa63347d6ad8a846bf9e7a5eb49d4a5a11005955d7b5cc",
-      "bytes": 263044,
-      "triangles": 10474,
+      "hash": "4002320b668630526e020cb01a944b122d983ea5333e9cf1183d29c18ddd4ca8",
+      "sha256": "677463cffd53317ef8cba83e48b8c94dfd9d2e3ffd2f035953f6de5f5bd57ddd",
+      "bytes": 285656,
+      "triangles": 11435,
       "materials": 8,
       "textures": 0,
       "scale": 1,
@@ -33503,8 +33504,8 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012076903",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T16:00:23.098Z",
-      "meshHash": "c2e9e3bbc8314d31",
+      "updatedAt": "2026-12-22T22:09:49.872Z",
+      "meshHash": "59df4f01232cd8cf",
       "plainMeshHash": "3ec5ea18c5657bd4"
     },
     {
@@ -33512,10 +33513,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012118358",
       "name": "Stadsloket West, Bos en Lommerplein 250, Amsterdam (2003; shops, housing and the stadsdeel office in one pand)",
-      "hash": "0c61f871bb87486053673078cde3e408a79de326612f3e2fde9c3919e40799d9",
-      "sha256": "d86c1e32715df9014b18ab823b6aff5129fd14d7ce0824f7673e9247d35b1a5e",
-      "bytes": 208620,
-      "triangles": 7803,
+      "hash": "a257c63cc73181699ea620034d493ed507a0cd8257ab256d66db8835d5fab790",
+      "sha256": "6fc72444f471ee878de78a3c8336e8bf4e8ac950ac95d819f9730ac3b1359b83",
+      "bytes": 253076,
+      "triangles": 9838,
       "materials": 14,
       "textures": 0,
       "scale": 1,
@@ -33767,8 +33768,8 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012118358",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T16:22:47.426Z",
-      "meshHash": "ffad6f2883662042",
+      "updatedAt": "2026-12-22T22:09:38.104Z",
+      "meshHash": "ff9617fac52665a8",
       "plainMeshHash": "e329907dc0d99838"
     },
     {
@@ -33776,10 +33777,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012243116",
       "name": "Gedempt Hamerkanaal 209, Amsterdam-Noord: 1908 Kromhout shipyard engine hall and workshops (Stork, now Kromhouthal and restaurant Stork)",
-      "hash": "c00b99b099bd2675012d0963c3c3609b6d0a97f5ee13826fa674b619fd73a6f0",
-      "sha256": "3cef32ea3820228484615db4c193f4aa72b520ffa67b07a0987f1ed808ed019a",
-      "bytes": 218072,
-      "triangles": 7719,
+      "hash": "5fcae0bf73f487308598d38781558720527653ac3bb3607cd84f5bbb6704172f",
+      "sha256": "98d43b30f469fdf5b989eddd964a4754adf25df15ea356b4fbebd53e9e6e6926",
+      "bytes": 233180,
+      "triangles": 8290,
       "materials": 13,
       "textures": 0,
       "scale": 1,
@@ -33989,8 +33990,8 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012243116",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T16:00:26.842Z",
-      "meshHash": "bcf91e44107c3f8a",
+      "updatedAt": "2026-12-22T22:09:46.661Z",
+      "meshHash": "4fb8e3206e01b941",
       "plainMeshHash": "c6119f6cfffbde55"
     },
     {
@@ -33998,10 +33999,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012114605",
       "name": "Distelweg 88, Amsterdam-Noord: 1948 distribution warehouse clad in grey sandwich panels on the Buiksloterkanaal side (BAG: one industrial unit)",
-      "hash": "f50d2e7f3960113f8df36b3e01c22633e52c6eb799d24fdf7b8a1b4fe2476063",
-      "sha256": "88d8e8f4754f219fe63f3e614fe9ee638db169b20f993621d513d70085d93a1b",
-      "bytes": 30004,
-      "triangles": 562,
+      "hash": "b395136c35a1a1d05fe7d777d1eeefde8ea47e184de11d824bec8dcc3c629a07",
+      "sha256": "efe495ed3e2eac89e4525126a82454f18382dfc44c0bcc471b445e872e19db99",
+      "bytes": 31236,
+      "triangles": 602,
       "materials": 7,
       "textures": 0,
       "scale": 1,
@@ -34155,18 +34156,19 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012114605",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T16:20:30.157Z",
-      "meshHash": "3dc825db5c8c005d"
+      "updatedAt": "2026-12-22T22:09:43.161Z",
+      "meshHash": "4124daf57c04f744",
+      "plainMeshHash": "4b2ecc20aa3edafe"
     },
     {
       "id": "ordinary-0363100012202277",
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012202277",
       "name": "Centrale Groothandelsmarkt 190, Amsterdam (Food Center, Jan van Galenstraat): 1935 wholesale market hall with loading docks (Miedema AGF, Gebr. de Mooij)",
-      "hash": "79bd13cf3d64020c275a01eef2c6511ed8f8a5f6eb833404b53b7e3aa4c514c9",
-      "sha256": "93d1c21ef570dc80c25491a970b5ba75aad8c830243702c101de208c580d5e61",
-      "bytes": 138820,
-      "triangles": 4565,
+      "hash": "3b819b623657c6502a6b0fb438282e5422f8cf2bfabe33e8c970222e2632892a",
+      "sha256": "ad02674792f479d25c55018e00938d4c0c6c6c61a7e9ecf8e64090b7e92fe9b7",
+      "bytes": 173356,
+      "triangles": 5887,
       "materials": 19,
       "textures": 0,
       "scale": 1,
@@ -34384,8 +34386,8 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012202277",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T16:20:05.372Z",
-      "meshHash": "491bdfd6886a7104",
+      "updatedAt": "2026-12-22T22:09:48.164Z",
+      "meshHash": "3a6b2cf346cb578f",
       "plainMeshHash": "974a7d3f30367d2b"
     },
     {
@@ -36803,10 +36805,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012202381",
       "name": "Centrale Groothandelsmarkt 114, Amsterdam (Food Center, Jan van Galenstraat): 1935 single-storey wholesale market hall of 13 trading units under a deep sign canopy",
-      "hash": "bdef102e4e5ab979703a69603b5967ec53f325a0246525868434c95d28b21333",
-      "sha256": "6c8adb2db4554117565dbdc9024e1c14b681c7a47a220ebd12200167e226fbc8",
-      "bytes": 92072,
-      "triangles": 3055,
+      "hash": "01409ca6f60dc3439771da2817fdcc36267947da319bbde8f51bb56d7758680a",
+      "sha256": "44ea627fab040e2a7e365d20d7896f2fea953c8c754400c0b2497c98b35ae275",
+      "bytes": 98676,
+      "triangles": 3302,
       "materials": 13,
       "textures": 0,
       "scale": 1,
@@ -36938,8 +36940,8 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012202381",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T16:10:57.345Z",
-      "meshHash": "2ee77846f6013792",
+      "updatedAt": "2026-12-22T22:09:44.796Z",
+      "meshHash": "78fb3f6ab12e763e",
       "plainMeshHash": "0539fdf77d6ec992"
     },
     {
@@ -40936,10 +40938,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012134024",
       "name": "Asterweg 17-19, Amsterdam-Noord (Buiksloterham): 2006 brick office-and-workshop block with a raised brick storey carried over an open steel-truss ground floor",
-      "hash": "9c17eb312a840c12ca52daaa684536bbb830a8d411648ad4851ed112578c159c",
-      "sha256": "09c4b65ab45e4733d11051c50d7561a92212c1d70263d0aed38b86ee73f3f60d",
-      "bytes": 49116,
-      "triangles": 1216,
+      "hash": "08fdd2060111afef72d64f1f1b7ee26c0ba2e6fb7edb502914a71cf920fecdb0",
+      "sha256": "33994d9927102846037a47c92e895d141b0825ef8614a1d2685e708f462fd033",
+      "bytes": 51456,
+      "triangles": 1301,
       "materials": 10,
       "textures": 0,
       "scale": 1,
@@ -41122,8 +41124,8 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012134024",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T15:05:10.838Z",
-      "meshHash": "1ca51f3d9158c373",
+      "updatedAt": "2026-12-22T22:09:43.741Z",
+      "meshHash": "93a0cca7941b37a5",
       "plainMeshHash": "8f74d38285bfa44c"
     },
     {
@@ -42574,10 +42576,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012251313",
       "name": "Hoogte Kadijk 400, Amsterdam-Centrum: 1903 brick industrial hall with giant arched windows and a small arched clerestory row, and a five-storey brick office wing with a stepped entrance",
-      "hash": "05efb8ccf9ece66770bf57a72016498c6582d9c1b7623872923fc9d443a232b0",
-      "sha256": "2377c5318dc5b1057b75568b4fbc9dbb7af9cd2fdf9dfa36a450a214a2120202",
-      "bytes": 182116,
-      "triangles": 5945,
+      "hash": "c335ae778b70417a1cb9feba9ef98a540b3db8144451b51627067492f217c530",
+      "sha256": "cb3e55464478cb1bcd75555aadf800e42b43330e355937aac26cb91840cb8a1f",
+      "bytes": 247992,
+      "triangles": 8753,
       "materials": 12,
       "textures": 0,
       "scale": 1,
@@ -42794,8 +42796,8 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012251313",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T15:04:58.325Z",
-      "meshHash": "9cfc0613972f1962",
+      "updatedAt": "2026-12-22T22:09:36.098Z",
+      "meshHash": "e7f6c4c62eebd6da",
       "plainMeshHash": "eba479ac55d3b377"
     },
     {
@@ -46082,10 +46084,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012202276",
       "name": "Centrale Groothandelsmarkt 183, Amsterdam-West (Food Center): 1935 wholesale food warehouse (De Kweker) with a 106 m west front of concrete-block piers under grey cladding, a loading canopy, an office ribbon and a raised centre block carrying the DE KWEKER sign",
-      "hash": "abd0fc931390c8c0fa21b0e1d6cca61cf72a0709c2ca1f614962c48a24b6c811",
-      "sha256": "4684af907be59ed088233163c767cac97f4b5852c7bb05ae30b9538ab61f3b10",
-      "bytes": 64816,
-      "triangles": 1984,
+      "hash": "452ac13d1768ba98273a097abd664ee6be969b9c6e168c178c5f97ad0779de0d",
+      "sha256": "cfc6a14b2d8af5bfbb38cd45da6e3f0a5a1ec9f45613c9579e1296cc240d6a5a",
+      "bytes": 88728,
+      "triangles": 2981,
       "materials": 10,
       "textures": 0,
       "scale": 1,
@@ -46187,8 +46189,9 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012202276",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T16:20:59.300Z",
-      "meshHash": "1800c41eb97093e0"
+      "updatedAt": "2026-12-22T22:09:34.591Z",
+      "meshHash": "9ecae9faaa2b15e1",
+      "plainMeshHash": "299381f90f835baa"
     },
     {
       "id": "ordinary-0363100012250186",
@@ -46529,10 +46532,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012099348",
       "name": "Archangelkade 3D, Amsterdam-West (Houthavens / Haparandaweg industrial strip): 1978 barrel-roofed warehouse hall, 75 m by 60 m, clad in pale vertical-ribbed sheet steel with a curved eaves line and downpipes at the bays",
-      "hash": "3fdf54408f5e537ecbcbde5a98746715717481f4e6a903c388b9049680a108c5",
-      "sha256": "3b3dda7369c4b39a03320776d5b31ed1ba31d9bca75d5486f6ed108b94be268f",
-      "bytes": 51348,
-      "triangles": 1518,
+      "hash": "658fa45a3b4ef75652f681b038fc8fe3cea1387b2645d14164b8498a0c306333",
+      "sha256": "8f34f2859c38820cf4ed65fe936ccddbacbadf79f85388021011711427c771ea",
+      "bytes": 57968,
+      "triangles": 1770,
       "materials": 8,
       "textures": 0,
       "scale": 1,
@@ -46616,18 +46619,19 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012099348",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T16:03:26.239Z",
-      "meshHash": "d0fe17dd7bc44f69"
+      "updatedAt": "2026-12-22T22:09:41.935Z",
+      "meshHash": "0f711f13b3b3e303",
+      "plainMeshHash": "9e54f4994a83742f"
     },
     {
       "id": "ordinary-0363100012240270",
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012240270",
       "name": "Asterweg 37, Amsterdam-Noord (Buiksloot business park): 2014 distribution hall, 70 m by 46 m, clad in grey horizontally ribbed sheet steel with a slightly curved roof edge and a stepped north front",
-      "hash": "de7517ddc8091e04b47a155220b335417910f22de8a6272ff27ee9b39e2cb602",
-      "sha256": "15e95d5e74f3e9f4d03463cec68dd939dadd28845562bcbb152cdf454c8c8d0d",
-      "bytes": 18072,
-      "triangles": 243,
+      "hash": "5b770e428960941147fb207b47e63b5116fddd3c682714a189125ce4f0ca214c",
+      "sha256": "1cc3daa86cef32d0ec00d841d564a6597adf0a40fd2665df5adbab52aada1ac7",
+      "bytes": 21488,
+      "triangles": 388,
       "materials": 6,
       "textures": 0,
       "scale": 1,
@@ -46711,8 +46715,9 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012240270",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T16:03:31.897Z",
-      "meshHash": "95b3c9ae81fa1f38"
+      "updatedAt": "2026-12-22T22:09:50.050Z",
+      "meshHash": "abb9d2fb8f68bb11",
+      "plainMeshHash": "56ea06c24f78ab24"
     },
     {
       "id": "ordinary-0363100012165821",
@@ -47405,10 +47410,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012078289",
       "name": "Rigakade 8, Amsterdam-West (Houthavens industrial strip): 1988 builders' merchant (Jongeneel) of pale ribbed-steel sheds, a four-gable saw-tooth north-east end with a blue loading gate and a south-west shop front with a blue HOUT PLAAT SHOP BOUWMATERIALEN fascia over a glazed entrance",
-      "hash": "44ca08d5cb4dd6864a167582fd58a8aa1f1d991a1bc80fe137144290a0a9e9ba",
-      "sha256": "d3bd645f5536b793432474694a1c3f0c6e0a92ea834bc6da4a5e93fdfdfa8341",
-      "bytes": 61828,
-      "triangles": 1801,
+      "hash": "e2fdd72011b182a0d30701aafa04de0293a65a2ad2fef485d8d1b2e073a96ca7",
+      "sha256": "f9a9d312518149988ad71cec1aa17da2526642b578f779cbb03c41d1abd91fce",
+      "bytes": 65644,
+      "triangles": 1953,
       "materials": 11,
       "textures": 0,
       "scale": 1,
@@ -47519,8 +47524,8 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012078289",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T16:19:25.325Z",
-      "meshHash": "d6d5ce31635ba2cb",
+      "updatedAt": "2026-12-22T22:09:48.630Z",
+      "meshHash": "883a3f97d814582f",
       "plainMeshHash": "38ecdf6896591caf"
     },
     {
@@ -76973,11 +76978,11 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012249736",
       "name": "Koivistokade, Houthavens: 2018 office building, a windowless black-panelled base of two tall storeys under two glazed storeys with balconies and a thin projecting roof",
-      "hash": "b0091d01e674a846627b96991a86ca9e1d0c42ade8cb6d7cfb3f8a06610c56c9",
-      "sha256": "90a8c0c52c8a6818c49d53232bf977c29cc0c90312d9ff358b18928b4c3641bb",
-      "meshHash": "159d6362844f6e94",
-      "bytes": 167000,
-      "triangles": 6083,
+      "hash": "648d64c6126fc9d15f866033d973353c7ea5d26279cbd1f5c71d7a13bdff6b21",
+      "sha256": "5147deacf9ab53df9bc867953f72cb1dab72476190a986b01116103911d1dea3",
+      "meshHash": "c16eeb210c140980",
+      "bytes": 174232,
+      "triangles": 6372,
       "materials": 11,
       "textures": 0,
       "scale": 1,
@@ -77142,7 +77147,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012249736",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T16:00:24.821Z",
+      "updatedAt": "2026-12-22T22:09:39.848Z",
       "plainMeshHash": "629dfa8990e0e22a"
     },
     {

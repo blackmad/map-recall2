@@ -55,7 +55,7 @@ for (const id of ids) {
   if (facts.photoWindows && meshHash !== expected) {
     const {gate} = openingsWithinWallsGate(built.group, m => m.userData.materialSlot as string);
     if (!gate.pass) { console.log(`${id}: REFUSED, ${gate.id} ${JSON.stringify(gate.value)}`); refused++; continue; }
-    console.log(`${id}: ${built.kind === 'large' ? `${built.photoOpenings?.placed} photo-read openings, ${built.photoOpenings?.triangles} triangles` : ''}`);
+    console.log(`${id}: ${built.kind === 'large' ? `${built.photoOpenings?.placed} photo-read openings, ${built.photoOpenings?.triangles} triangles, on the wall ${JSON.stringify(built.photoOpenings?.onWall ?? {})}, refused ${JSON.stringify(built.photoOpenings?.refused ?? {})}` : ''}`);
   }
   const glb = await canalhouseGroupToGlb(intent.id, built.group, {metreUvs: true, slotFor: (m: any) => m.userData.materialSlot as string, maxBytes: 2_000_000});
   if (built.kind === 'large' && built.photoOpenings) {

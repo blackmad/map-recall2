@@ -1409,13 +1409,13 @@
   }
  },
  "vredeskerk": {
-  "sourceHash": "37dac6e4e5345498",
+  "sourceHash": "4ae4a37d9d212e7d",
   "buildVersion": 2,
   "bytes": 52772,
   "triangles": 2586,
   "lod1SourceHash": "cb3a67bdc728474e",
   "lod2": {
-   "sourceHash": "37dac6e4e5345498",
+   "sourceHash": "4ae4a37d9d212e7d",
    "buildVersion": 6,
    "bytes": 7740,
    "triangles": 310,
@@ -1459,13 +1459,13 @@
   }
  },
  "groote-museum": {
-  "sourceHash": "8ad62050294c2e4a",
+  "sourceHash": "e9ed1d90d11cdff9",
   "buildVersion": 2,
   "bytes": 43724,
   "triangles": 2610,
   "lod1SourceHash": "a9010407f91c26a7",
   "lod2": {
-   "sourceHash": "8ad62050294c2e4a",
+   "sourceHash": "e9ed1d90d11cdff9",
    "buildVersion": 6,
    "bytes": 6896,
    "triangles": 264,
@@ -2290,13 +2290,13 @@
   }
  },
  "conservatorium": {
-  "sourceHash": "617b1fde4077af88",
+  "sourceHash": "567893de8436041b",
   "buildVersion": 2,
   "bytes": 134276,
   "triangles": 7705,
   "lod1SourceHash": "fa731d85b7dfe6ab",
   "lod2": {
-   "sourceHash": "617b1fde4077af88",
+   "sourceHash": "567893de8436041b",
    "buildVersion": 6,
    "bytes": 15324,
    "triangles": 702,
@@ -2356,13 +2356,13 @@
   }
  },
  "keith-haring-mural": {
-  "sourceHash": "a0dd186683455264",
+  "sourceHash": "3cdf00df6d5d4903",
   "buildVersion": 2,
   "bytes": 26288,
   "triangles": 935,
   "lod1SourceHash": "e8184dcbd8204b54",
   "lod2": {
-   "sourceHash": "a0dd186683455264",
+   "sourceHash": "3cdf00df6d5d4903",
    "buildVersion": 6,
    "bytes": 6948,
    "triangles": 199,
@@ -2383,13 +2383,13 @@
   }
  },
  "ndsm-warehouse-complex": {
-  "sourceHash": "6c27f76b48a78044",
+  "sourceHash": "5fc11b4f9dad51d4",
   "buildVersion": 2,
   "bytes": 46920,
   "triangles": 2433,
   "lod1SourceHash": "8eb69faab86d424f",
   "lod2": {
-   "sourceHash": "6c27f76b48a78044",
+   "sourceHash": "5fc11b4f9dad51d4",
    "buildVersion": 6,
    "bytes": 29768,
    "triangles": 1482,
@@ -3683,13 +3683,13 @@
   }
  },
  "artis-aquarium": {
-  "sourceHash": "5f61ae3ecdadaedb",
+  "sourceHash": "bff52fbf1a246140",
   "buildVersion": 2,
   "bytes": 67152,
   "triangles": 3222,
   "lod1SourceHash": "ec6ef291a52170da",
   "lod2": {
-   "sourceHash": "5f61ae3ecdadaedb",
+   "sourceHash": "bff52fbf1a246140",
    "buildVersion": 6,
    "bytes": 10648,
    "triangles": 303,
@@ -5195,13 +5195,13 @@
   }
  },
  "ziggo-dome": {
-  "sourceHash": "47efd3e1cf273ae2",
+  "sourceHash": "abbe63d99985d4ed",
   "buildVersion": 2,
   "bytes": 38452,
   "triangles": 1636,
   "lod1SourceHash": "c05213f48469ea17",
   "lod2": {
-   "sourceHash": "47efd3e1cf273ae2",
+   "sourceHash": "abbe63d99985d4ed",
    "buildVersion": 6,
    "bytes": 15960,
    "triangles": 642,
@@ -6081,13 +6081,13 @@
   "triangles": 940
  },
  "rijksakademie": {
-  "sourceHash": "eaa557619d0b14cb",
+  "sourceHash": "b041b9133ea141a5",
   "buildVersion": 2,
   "bytes": 147620,
   "triangles": 9188,
   "lod1SourceHash": "05582ea7ccd6ee94",
   "lod2": {
-   "sourceHash": "eaa557619d0b14cb",
+   "sourceHash": "b041b9133ea141a5",
    "buildVersion": 6,
    "bytes": 13080,
    "triangles": 482,

@@ -8,6 +8,10 @@
   returns the reveals; the glass sits 0.21 m back. Where the cut is refused, the window stays on the wall and the build prints the reason. 29 landmarks rebuilt.
 - **Far versions** of cut models are simplified from an uncut copy (`scripts/landmarks/lod1-sources/`): the simplifier tore see-through holes in the cut
   walls. A cut model needs 16-bit positions, except four in `CUT_14BIT_IDS`.
+- **Large ordinary buildings too:** `photoWindows` go through the same cut (`photoOpenings.ts`, `cut`); 17 re-exported. Where the holes would break a
+  house's own triangle budget all its windows stay on the wall (Cygnus, Kattenburgerstraat, WG-plein, Bos en Lommerplein 73). Shop blocks still take
+  them on the wall. `scripts/glb/compress-existing.ts` rewrites every uncompressed file in its folder: put the others back afterwards.
+- **Reveals:** a hole whose side was no whole number of millimetres lost that side of its reveal. Found by the open-edge gate; 8 landmarks rebuilt.
 - **Left alone:** nine models that the set-in lane owns, among them the Concertgebouw and the Haarlemmerpoort.
 - **Shop names:** a name the glass cannot hold whole goes on the board (`letterTheBoard`, O My Bag read "O MY"). An open bay may take 0.3 m more brick when
   the room behind it is at least 2 m deep.
