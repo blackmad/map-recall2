@@ -75,7 +75,8 @@ for (const tile of tiles) {
   assert.deepEqual(a.positions, b.positions, `${tile}: same positions (the fix only recolours)`);
   assert.deepEqual(a.indices, b.indices, `${tile}: same indices`);
   assert.deepEqual(a.layers, b.layers, `${tile}: same layers`);
-  const pilastered = new Set([...on.used].filter(([, u]) => u.includes('corner-pilasters')).map(([k]) => k.split('|')[0]));
+  // a building with more than one height meshes per piece (`<pand>:part1`, roofPartsMesh.ts); its vertices are the pand's range
+  const pilastered = new Set([...on.used].filter(([, u]) => u.includes('corner-pilasters')).map(([k]) => k.split('|')[0].replace(/:part\d+$/, '')));
   for (const r of b.ranges) {
     let same = true;
     for (let v = r.start; v < r.start + r.count && same; v++) for (let k = 0; k < 4; k++) if (a.tints[v * 4 + k] !== b.tints[v * 4 + k]) { same = false; break; }

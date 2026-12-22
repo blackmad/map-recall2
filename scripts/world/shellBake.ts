@@ -17,6 +17,7 @@ import { stripStoopRead } from '../../src/canalRecall/stoopEvidence.ts';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import { roofPartsOn, unpackRoofParts } from '../../src/canalRecall/roofParts.js';
 import { buildFeatureChunk, asPolygons, ORIGIN, type BuildingLook, type Feature } from '../../src/canalRecall/threeBuildingFeatures.js';
 import { FALLBACK_REACH_M, SegmentGrid, streetSegments } from '../../src/canalRecall/streetFronts.js';
 import { decodeRoadExtract } from '../../src/canalRecall/routing/roadExtract.js';
@@ -178,19 +179,22 @@ export function bakeFar(shel: ShellMesh, features: readonly Feature[], origin: r
   // One prism per polygon of a building (a multipolygon's parts share its colours and heights).
   const rings: (number[][][] | null)[] = [], heights: { eavesM: number; topM: number }[] = [], owner: number[] = [];
   const polys: number[][][][] = [];
+  // A building with more than one height (roofParts.ts): a prism per piece at its own top, not all at the tallest.
+  const pieceTop: (number | null)[] = [];
   features.forEach((f, b) => {
     if (!Number.isFinite(top[b]) || hidden.has(String(f.properties.id))) return;
-    for (const polygon of asPolygons(f.geometry)) {
+    const whole = asPolygons(f.geometry), pieces = roofPartsOn() ? unpackRoofParts(f.properties.roofParts, whole[0]?.[0]?.[0]) : null;
+    for (const [polygon, heightM] of pieces ? pieces.flatMap(p => p.polygons.map(q => [q, p.heightM ?? (Number(f.properties.height) || null)] as const)) : whole.map(q => [q, null] as const)) {
       const local = polygon.map(ring => { const pts = ring.map(([lng, lat]) => { const [x, y] = chunkMetres(lng, lat); return [x - origin[0], y - origin[1]]; }); if (pts.length > 1 && pts[0][0] === pts[pts.length - 1][0] && pts[0][1] === pts[pts.length - 1][1]) pts.pop(); return pts; }).filter(r => r.length >= 3);
       if (!local.length) continue;
-      polys.push(local.map(r => simplifyRing(r, SHL1_SIMPLIFY_M))); owner.push(b);
+      polys.push(local.map(r => simplifyRing(r, SHL1_SIMPLIFY_M))); owner.push(b); pieceTop.push(heightM);
     }
   });
   // farPrisms reads colours per bid; feed it per building, then fan the result out to the building's polygons.
   features.forEach((f, b) => { rings.push(Number.isFinite(top[b]) ? [[[0, 0]]] : null); heights.push({ eavesM: Math.min(wallTopHeightM(f.properties), top[b]), topM: top[b] }); });
   const perBuilding = farPrisms(shel, rings, heights);
   const out: FarPrism[] = [];
-  polys.forEach((poly, n) => { const pr = perBuilding[owner[n]]; if (pr) out.push({ ...pr, rings: poly, tile: groups[owner[n]] ?? groupTile(features[owner[n]]) }); });
+  polys.forEach((poly, n) => { const pr = perBuilding[owner[n]]; const t = pieceTop[n]; if (pr) out.push({ ...pr, ...(t === null ? {} : { topM: t, eavesM: Math.min(pr.eavesM, t) }), rings: poly, tile: groups[owner[n]] ?? groupTile(features[owner[n]]) }); });
   return quantisePrisms(out);
 }
 

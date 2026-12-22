@@ -630,6 +630,48 @@ parts on a plain box do not count. Per area the number may only rise (`scripts/c
   "large" models with shops use a different kit (asked of that thread). Ceiling test in retailBays/extracts.test.ts.
 - The default world shows the change after the world compile.
 
+## Large ordinary buildings: walls nobody described, roof scraps, brick by eye (2026-12-22)
+
+Part C of the building triage (all 1,562 custom models beside street photos). 124 of the 178 installed large models were poor or silly, mostly for
+the same three reasons, so those were fixed on all of them first.
+
+- **Walls no photo described** drew a painted grid of small square windows, the same on every building. `otherWalls: 'like-fronts'`
+  (`buildingRecipe/likeFronts.ts`) gives such a wall the storeys, bays, windows and colour of the nearest described front with a like bearing,
+  without its one-off parts (entrance, signs, shops, hoists). Lift boxes, party walls, walls under 1.8 m wide and fronts stated windowless stay
+  plain. Walls no street can see (`scripts/building-recipes/courtyard-walls.ts`, sight lines from the streets through the 3DBAG outlines) keep a
+  painted window of the same size, at no triangles; so do the few whose outline cannot hold a cut window.
+- **Ragged roof scraps** from the height scan: `roof.tidy` on, except on two buildings where it opened a wall edge (Piri Reisplein, Laing's Nekstraat).
+- **Too red brick:** colours nobody measured snapped to the city palette, which is vivid orange. They are now read by eye from municipal
+  panoramas and marked as measured (`measured.otherWalls` covers the copied walls).
+- Then the 124 one by one beside two street photos each: storeys, bays, window shapes, balconies, bands, roof edge. The other 54 looked at too.
+- 176 of 178 reinstalled. `pand-094874` and `pand-137174` have no recipe in the repository. `install-large.ts --reviewed=<note>` reinstalls a model
+  compared by eye instead of by the likeness gate; the geometry gates still have to pass. All are meshopt-compressed: 106 MB became 56 MB, though
+  they hold more triangles (63 have a higher budget of their own).
+- `likeFronts.test.ts` fails when more than the two known models show the generic grid. Kit tests that borrowed these buildings now read kept copies
+  (`kit-fixtures/`, `kitIntent`), so improving a building no longer breaks them.
+- Still wrong: Haarlemmerweg 325 (screens are one sheet), the Louise Wentstraat towers (no glass balconies), Windroosplein (roof slabs),
+  Akbarstraat (yellow brick in the courtyard), ground-floor shops (live retail thread).
+## Buildings with more than one height (2026-12-22)
+
+David rejected a picture of Daguerrestraat: its corner is 25 m tall and drew at 16.6 m. The cause was citywide. A pand was published with one height, 3DBAG's
+70th roof percentile, so a tall corner was cut off and a low wing was drawn up to the long roof.
+
+- **Count.** Of 10,500 buildings over 250 m2 whose 3DBAG LoD1.3 roof has two or more levels, 6,778 differ by 3 m or more over at least 30 m2 of roof;
+  6,203 of them are drawn by the generator (the rest have a model). Left at one height: 104 whose tower is already a feature of its own (`towerPodium.ts`),
+  23 with a height from another source, 787 that are not in the tiles.
+- **Data.** `scripts/roof-parts/read-3dbag.ts` reads the roof faces, `build-roof-parts.ts --faces=` cuts them (`src/canalRecall/roofParts.ts`) into pieces that tile
+  the published outline, kept in `scripts/data/roof-parts/parts.json.gz`; `--write` stamps them as one packed `roofParts` property on `building-tiles`
+  and `bag-tiles`. The feature stays whole, so covers, shops, addresses and picking by id do not notice. Seams are straightened (3DBAG's follow
+  its height raster) and leftovers under 30 m2 join the piece they lean on, else they stand as pillars.
+- **Drawing.** `roofPartsMesh.ts` `withRoofParts` gives the mesher one building per piece, under the pand's id. The piece with the most volume keeps the
+  roof; a shop stays on the piece it stands at. A pitched roof read off the whole block is dropped where the main piece is another height or under 60 %
+  of the ground. Landmark kits, house rows and walk-in shop walls keep one height. Far prisms get one per piece (`shellBake.ts` `bakeFar`).
+  `?roofParts=0` (`ROOF_PARTS=0`) restores.
+- **Found on the way:** `wholeColumnPieces` took the end of a wall for a cut and drew the storeys over a shop that runs to the corner without windows
+  (BBROOD, Rozengracht). Not tied to roof parts, so it is fixed everywhere.
+- **Kept in place** by `check:roof-parts` in the gate: a tile rebuild that drops the parts fails, `build-roof-parts.ts --write` puts them back.
+- **Size.** Whole city, compiled: cells +6 % (10.7 to 11.4 MB), far prisms +4 %, near shells +3 % (91.0 to 93.9 MB). A near shell grows by 0.7 KB in the median, 60 KB at most. `building-tiles` +5 % (15.4 to 16.1 MB).
+
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
 30 random streets beside their panoramas (seed 771). Ground and shop faults went to their lanes; these three were fixed.

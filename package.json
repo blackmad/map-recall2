@@ -628,6 +628,8 @@
     "check:osm-min-level": "tsx scripts/fix-osm-min-level.ts --check",
     "check:buildings-over-roads": "node --import tsx scripts/check-buildings-over-roads.ts",
     "check:guessed-heights": "node --import tsx scripts/measure-guessed-heights.ts --check",
+    "check:roof-parts": "node --import tsx scripts/roof-parts/build-roof-parts.ts --check",
+    "test:roof-parts": "node --import tsx --test src/canalRecall/roofParts.test.ts src/canalRecall/partyWallStoreys.test.ts",
     "check:building-passages": "node --import tsx scripts/cut-building-passages.ts --check",
     "check:mixed-gap-fills": "node --import tsx scripts/split-mixed-gap-fills.ts --check",
     "test:landmark-cards": "node --import tsx --test src/canalRecall/facts/landmarkCardAudit.test.ts",

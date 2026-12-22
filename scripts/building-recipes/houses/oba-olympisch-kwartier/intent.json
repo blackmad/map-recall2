@@ -82,10 +82,11 @@
    "hand": [
     "system",
     "baysPerStorey",
-    "windowShape"
+    "windowShape",
+    "palette"
    ],
    "palette": {
-    "brick": "#5c3d33"
+    "brick": "#7e655c"
    }
   },
   {
@@ -103,10 +104,11 @@
    "frames": false,
    "hand": [
     "system",
-    "baysPerStorey"
+    "baysPerStorey",
+    "palette"
    ],
    "palette": {
-    "brick": "#4a3537"
+    "brick": "#7e655c"
    },
    "windowShape": {
     "w": 0.535,
@@ -119,7 +121,14 @@
     5,
     127
    ],
-   "system": "blank"
+   "system": "curtain-wall",
+   "palette": {
+    "brick": "#7e655c"
+   },
+   "hand": [
+    "palette",
+    "system"
+   ]
   },
   {
    "wallSurfaces": [
@@ -136,10 +145,11 @@
    "hand": [
     "system",
     "baysPerStorey",
-    "windowShape"
+    "windowShape",
+    "palette"
    ],
    "palette": {
-    "brick": "#906553",
+    "brick": "#7e655c",
     "glass": "#493e3a"
    },
    "windowShape": {
@@ -164,10 +174,11 @@
    "hand": [
     "system",
     "baysPerStorey",
-    "windowShape"
+    "windowShape",
+    "palette"
    ],
    "palette": {
-    "brick": "#65493d",
+    "brick": "#7e655c",
     "glass": "#332c28"
    },
    "windowShape": {
@@ -189,10 +200,11 @@
    "sills": false,
    "hand": [
     "system",
-    "baysPerStorey"
+    "baysPerStorey",
+    "palette"
    ],
    "palette": {
-    "brick": "#8e5f49"
+    "brick": "#7e655c"
    },
    "windowShape": {
     "w": 0.371,
@@ -213,10 +225,11 @@
    "sills": false,
    "hand": [
     "system",
-    "baysPerStorey"
+    "baysPerStorey",
+    "palette"
    ],
    "palette": {
-    "brick": "#8c6858",
+    "brick": "#7e655c",
     "glass": "#47443c"
    },
    "windowShape": {
@@ -238,10 +251,11 @@
    "sills": false,
    "hand": [
     "system",
-    "baysPerStorey"
+    "baysPerStorey",
+    "palette"
    ],
    "palette": {
-    "brick": "#8b5946"
+    "brick": "#7e655c"
    },
    "windowShape": {
     "w": 0.376,
@@ -262,10 +276,11 @@
    "sills": false,
    "hand": [
     "system",
-    "baysPerStorey"
+    "baysPerStorey",
+    "palette"
    ],
    "palette": {
-    "brick": "#735b50"
+    "brick": "#7e655c"
    },
    "windowShape": {
     "w": 0.285,
@@ -274,15 +289,271 @@
    }
   }
  ],
- "otherWalls": "blank",
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  4,
+  10,
+  11,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  42,
+  46,
+  47,
+  48,
+  50,
+  51,
+  52,
+  53,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  82,
+  83,
+  84,
+  85,
+  87,
+  88,
+  89,
+  90,
+  94,
+  95,
+  96,
+  97,
+  98,
+  99,
+  100,
+  101,
+  102,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110,
+  111,
+  112,
+  114,
+  115,
+  116,
+  117,
+  118,
+  120,
+  121,
+  123,
+  125,
+  126,
+  128,
+  129,
+  131,
+  132,
+  133,
+  134,
+  135,
+  136,
+  137,
+  138,
+  139,
+  140,
+  141,
+  142,
+  143,
+  144,
+  145,
+  146,
+  148,
+  151,
+  152,
+  155,
+  157,
+  158,
+  159,
+  160,
+  163,
+  164,
+  166,
+  167,
+  168,
+  169,
+  170,
+  171,
+  172,
+  173,
+  174,
+  175,
+  176,
+  177,
+  178,
+  179,
+  180,
+  181,
+  182,
+  184,
+  185,
+  187,
+  188,
+  190,
+  191,
+  192,
+  193,
+  194,
+  200,
+  201,
+  202,
+  204,
+  206,
+  207,
+  208,
+  209,
+  210,
+  211,
+  212,
+  213,
+  214,
+  215,
+  216,
+  217,
+  218,
+  219,
+  220,
+  221,
+  222,
+  223,
+  224,
+  225,
+  226,
+  227,
+  228,
+  229,
+  230,
+  231,
+  232,
+  233,
+  234,
+  235,
+  236,
+  237,
+  238,
+  239,
+  240,
+  241,
+  242,
+  243,
+  244,
+  245,
+  246,
+  247,
+  249,
+  250,
+  251,
+  252,
+  253,
+  255,
+  256,
+  257,
+  259,
+  260,
+  263,
+  264,
+  266,
+  267,
+  268,
+  269,
+  270,
+  271,
+  272,
+  273,
+  274,
+  275,
+  276,
+  277,
+  279,
+  280,
+  281,
+  282,
+  283,
+  284,
+  285,
+  286,
+  287,
+  288,
+  291,
+  292,
+  293,
+  298,
+  299,
+  300,
+  302,
+  303,
+  304,
+  305,
+  306,
+  307,
+  308,
+  309,
+  310,
+  311,
+  312,
+  313,
+  314,
+  315,
+  316,
+  317,
+  318,
+  319
+ ],
  "closedBands": true,
  "roof": {
   "material": "bitumen",
   "flatHex": "#818387",
-  "pitchedHex": "#818387"
+  "pitchedHex": "#818387",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
  },
  "palette": {
-  "brick": "#8f3a2c",
+  "brick": "#7e655c",
   "frame": "#cfd2d0",
   "door": "#7a2a22",
   "stone": "#c9bfa4",
@@ -294,19 +565,23 @@
   "Courtyard walls have no panorama and stay blank; wall groups are split per 3DBAG panel because merged panels with slightly different planes failed the parts-attached gate (gap 8 cm). closedBands closes the string courses (open-edge gate). Eaves differ 16/19 m between wings; each group follows its own eaves.",
   "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 0, 1, 3, 4, 5, 6, 7, 8 take the photo's wall and glass colour, window shape, bay count and front class; walls[0] glass #483838 not used (not darker than the wall #5c3d33 by 10 L*, or tinted): kit glass kept; walls[1] glass #363132 not used (not darker than the wall #4a3537 by 10 L*, or tinted): kit glass kept; walls[5] glass #525f5b not used (not darker than the wall #8e5f49 by 10 L*, or tinted): kit glass kept; walls[7] glass #4e5f6d not used (not darker than the wall #8b5946 by 10 L*, or tinted): kit glass kept; walls[8] glass #465f65 not used (not darker than the wall #735b50 by 10 L*, or tinted): kit glass kept.",
   "roof.flatHex #818387: the PDOK orthophoto's reading of this pand (roof-facts 14/8412/5386: slot slate, rgb 132/132/132, confidence 1; roof-flat.ts), the colour the city drew it in before the install.",
-  "roof.pitchedHex #818387: the PDOK orthophoto's reading of this pand (roof-facts 14/8412/5386: slot slate, rgb 132/132/132, confidence 1; roof-flat.ts --pitched), the colour the city drew its pitched roofs in (issue #73)."
+  "roof.pitchedHex #818387: the PDOK orthophoto's reading of this pand (roof-facts 14/8412/5386: slot slate, rgb 132/132/132, confidence 1; roof-flat.ts --pitched), the colour the city drew its pitched roofs in (issue #73).",
+  "Triage pass 2026-12-22 (seen beside the street panorama): red-brown brick, glazed entrance hall."
  ],
  "measured": {
   "date": "2026-10-14",
   "groups": [
    0,
    1,
+   2,
    3,
    4,
    5,
    6,
    7,
    8
-  ]
- }
+  ],
+  "otherWalls": true
+ },
+ "budgetTriangles": 18000
 }

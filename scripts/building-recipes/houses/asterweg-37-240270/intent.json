@@ -22,30 +22,60 @@
     28,
     15
    ],
-   "system": "brick-bay-grid",
+   "system": "blank",
    "storeys": 3,
    "baysPerStorey": 3,
    "ground": "blank",
-   "blankStoreys": [
-    1,
-    2
-   ],
-   "stringCourses": true,
    "wallMaterial": "render",
    "palette": {
-    "brick": "#8e9296",
+    "brick": "#747a7d",
     "frame": "#7a8288",
     "stone": "#7a7e82"
-   }
+   },
+   "hand": [
+    "system",
+    "palette",
+    "blankStoreys",
+    "stringCourses"
+   ]
   }
  ],
- "otherWalls": "blank",
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  2,
+  6,
+  7,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  17,
+  18,
+  19,
+  20,
+  22,
+  23,
+  26,
+  27,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35
+ ],
  "roof": {
   "material": "zinc",
-  "flatHex": "#5f5f60"
+  "flatHex": "#5f5f60",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
  },
  "palette": {
-  "brick": "#8e9296",
+  "brick": "#747a7d",
   "frame": "#7a8288",
   "door": "#4a4e50",
   "stone": "#7a7e82",
@@ -56,6 +86,14 @@
  "notes": [
   "Asterweg 37 (BAG pand 0363100012240270, built 2014, 35 3DBAG wall surfaces, roof max 9.6 m): a grey sheet-steel distribution hall on the Buiksloot business park, about 70 m by 46 m. One panorama within 35 m shows it: the 70 m north flank (w02-344, one of the few views; the other three walls have none): a continuous wall of horizontally ribbed grey cladding with a curved roof edge, no openings, a few young street trees in front.",
   "walls[0] = panels 2, 3, 24 and 13 (N, 70 m, 21 m, 23 m and 6 m, eaves 9.2-9.6; surfaces 3, 4, 28, 15): drawn as a grey render wall with string-course bands (147 triangles; the audit sees the bands 5 cm off the wall, 19.8 m2 of zfight-near warning). Simplified: the real ribs are a few centimetres deep and 20 cm apart, two bands stand in for them; the curved roof edge is the 3DBAG roof. Not drawn: the other three walls (no panorama), which stay blank grey render.",
-  "roof.flatHex #5f5f60: the PDOK orthophoto's reading of this pand (roof-facts 14/8415/5382: slot bitumen-dark, rgb 115/115/115, confidence 1; roof-flat.ts), the colour the city drew it in before the install."
- ]
+  "roof.flatHex #5f5f60: the PDOK orthophoto's reading of this pand (roof-facts 14/8415/5382: slot bitumen-dark, rgb 115/115/115, confidence 1; roof-flat.ts), the colour the city drew it in before the install.",
+  "Triage pass 2026-12-22 (seen beside the street panorama): dark grey sheet hall."
+ ],
+ "measured": {
+  "date": "2026-12-22",
+  "groups": [
+   0
+  ],
+  "otherWalls": true
+ }
 }
