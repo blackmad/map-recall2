@@ -81,3 +81,12 @@ test('every correction is in the published road cells, the Van Houweningenstraat
   }
   assert.deepEqual(wrong.slice(0, 10), [], `${wrong.length} wrong`);
 });
+
+test('a cycle path that OSM draws as an area is grey where most of the survey under it is (Haarlemmerweg 52.3868,4.80345)', async () => {
+  const { greyCycleArea } = await import('./groundCell');
+  const roads = (greyTo: number) => ({ classAt: (x: number) => (x < 20 ? 'cycle' : null), greyCycleAt: (x: number) => x < greyTo }) as never;
+  const ring: [number, number][] = [[0, 0], [30, 0], [30, 4], [0, 4]];
+  assert.equal(greyCycleArea(roads(15), [ring]), true);
+  assert.equal(greyCycleArea(roads(5), [ring]), false);
+  assert.equal(greyCycleArea(roads(0), [ring.map(p => [p[0] + 40, p[1]] as [number, number])]), false, 'no survey under it: as OSM has it');
+});

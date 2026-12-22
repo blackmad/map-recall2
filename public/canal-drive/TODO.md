@@ -62,6 +62,8 @@ Free for Antigravity:
    52.33495,4.936262; Langbroekdreef 52.303246,4.977396; Nieuwe Purmerweg 52.396752,4.928377); a pointed pillar (Jan Evertsenstraat 52.369193,4.842126);
    spikes in the bank (Oosterlengte 52.406918,4.921686); 24 deck ends with a step of 0.4 to 1.24 m (`check-stack-ends.known.json`).
    **P0, measured against the survey** (`npm run ground:survey`, 2026-12-22, PDOK photo checked; causes not traced). After a fix: `check:ground-counters -- --all --update`.
+   - The small pieces, in the order of what a rider meets (HISTORY has the totals, `ground:survey` lists every one): gaps with no face 31 km, shards 14,290, kerbs in the
+     grass 305 km, land through the flush verges of PR 615 (52.331747,4.947994; 52.402491,4.952801), sharp corners 3,415, loose red 787, bridge paving on the ground 346.
    - The A10 between the blocks at Bos en Lommer is missing: 200 m of motorway drawn as a paved square (52.381132,4.844643; 6,200 m2 deckless).
    - Raised streets drawn as bare land: Zuidoost (52.316441,4.955357; 13,900 m2), Schiphol (52.309721,4.763656), Piet Heinkade (52.377773,4.909003), Sloterdijk (52.388984,4.837314).
    - Decks still flat on the street: 52.33666,4.940281; 52.337353,4.942862; 52.315145,4.956087; 52.331737,5.022656; 52.357796,4.827355.

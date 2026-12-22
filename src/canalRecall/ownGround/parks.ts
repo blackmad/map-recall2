@@ -366,9 +366,9 @@ export const PARK_LIFT: Record<ParkSurface, number> = {
 };
 /** Whether the road survey has a grey cycle path at a point (roads-v1 `asphalt`, pavingRegister.ts). */
 export type GreyCycle = (x: number, y: number) => boolean;
-/** parks-v1 repeats the fietspad polygons of roads-v1 and has no colour: a park cycle path is as grey as the road polygon it repeats, or its red showed through the grey in patches. */
+/** parks-v1 repeats the fietspad polygons of roads-v1 and has no colour: a park cycle path (or its paving: a tiled fietspad, 52.323868,4.846848) is as grey as the road polygon it repeats, or its red showed through the grey in patches. */
 export function isGreyCycle(k: ParkSurface, rings: readonly (readonly Vec2[])[], grey: GreyCycle): boolean {
-  const at = k === 'cycle' ? interiorPoint(rings) : null;
+  const at = k === 'cycle' || k === 'paving' ? interiorPoint(rings) : null;
   return !!at && grey(at[0], at[1]);
 }
 export const SURFACE_LAYER: Record<ParkSurface, ParkLayer | SharedLayer> = {
