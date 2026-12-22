@@ -169,6 +169,8 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'herengracht-458-460': 400,
   // Keizersgracht 529, 535 and 537 (2026-12-11): a cornice house and a pair of neck gables
   'keizersgracht-529-537': 400,
+  // Haarlemmerstraat 165 (2026-12-22): fourteen fronts on two streets, 30 KB at the default cap
+  'haarlemmerstraat-165': 450,
   // Prinsengracht 318-332 and Looiersgracht 2-10 (2026-12-11): eight houses on two fronts at the Looiersgracht corner
   'prinsengracht-318-332': 400,
   // Prinsengracht 791-807 and Nieuwe Spiegelstraat 60-68 (2026-12-11): twelve houses on two fronts at the corner

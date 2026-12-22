@@ -3567,6 +3567,18 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     red: {slot: 'door', measured: '#6b3a2e', why: 'red-brown door of 38-40'},
     glass: {slot: 'glass', why: 'sash and shop glazing'},
   },
+  // Haarlemmerstraat 165: crops w01-44, w02-300, w04-300 of haarlemmerstraat-165-inventory.json
+  'haarlemmerstraat-165': {
+    brick: {slot: 'brick', measured: '#6a5149', why: 'the dark brown brick (w01-44 in shade #5f4a44, sunlit #a07a5c; w02-300 under a blue sky #4a3c3e)'},
+    stone: {slot: 'paint', measured: '#e6e5de', why: 'palette name only: the white painted concrete and timber of windows, beams and columns'},
+    concrete: {slot: 'paint', measured: '#b4b5b0', why: 'palette name only: soffits, gutters, zinc edges and downpipes'},
+    sandstone: {slot: 'paint', measured: '#3a3a3c', why: 'palette name only: the dark tiled foot, window sills and hoist beams'},
+    copper: {slot: 'paint', measured: '#5d3426', why: 'palette name only: the varnished timber of the porches'},
+    gold: {slot: 'paint', measured: '#5c8069', why: 'palette name only: the green balcony doors and hand rails (w02-300)'},
+    blue: {slot: 'paint', measured: '#6d8494', why: 'the blue-grey panels of the snack bar (w07-30)'},
+    slate: {slot: 'bitumen', measured: '#6b6760', why: 'flat gravel roofs (PDOK orthophoto)'},
+    glass: {slot: 'glass', why: 'windows'},
+  },
   // Weteringschans 165: crops w01-6, w02-186, w03-186 of weteringschans-165-inventory.json
   'weteringschans-165': {
     stone: {slot: 'paint', measured: '#d6dee3', why: 'palette name only: the white enamelled steel panels (w02-186 and the 2025-07 views: cool off-white)'},

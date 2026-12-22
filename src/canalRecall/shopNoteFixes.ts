@@ -36,19 +36,14 @@ export const NOTE_FIXES: readonly NoteFix[] = [
   { note: 'b72d59e7', place: 'Haarlemmerdijk 21', pand: P('012177504'), why: 'Evenstars Lingerie: David 2026-12-19 "lingerie should be a generic category"', refine: 'lingerie' },
   { note: '23503e0d', place: 'Admiraal de Ruijterweg (Aldi)', pand: P('012233643'), why: 'Aldi is the pand\'s supermarket, drawn as a lettered minimarket unit beside Club 8; the chain front draws only on the pand\'s own row',
     row: { template: 'minimarket', word: 'ALDI' } },
-  { note: '186e6054', place: 'Haarlemmerstraat / Haarlemmerdijk corner (Ekoplaza)', pand: P('012169278'), why: 'David: Ekoplaza should own the corner, in its own lettering; the row was Snackcorner and Ekoplaza a small unit; bike unit "30" should letter SHOP 30',
-    // Round 2 (2026-12-22): written as the chain ('@ekoplaza' on supermarket), not a minimarket lettered EKOPLAZA, so every
-    // window of its unit, round the corner too, draws the Ekoplaza front instead of a plain black one.
-    // Round 3 (2026-12-22, note 0bbe3cc8 "unaligned bay heights", panoramas 2025-06-16): Ekoplaza's glass runs along the
-    // street from Shop 30 to its door on the chamfered corner (where Snackcorner was drawn); past the door its frontage is
-    // boarded with a mural and its OPEN 7 DAYS lettering, and Snack Corner is the small kiosk under the Bikram Yoga arcade
-    // at the Korte Prinsengracht end. The boarded stretch stays Ekoplaza's (a vacant unit drew a TE HUUR bill there).
-    row: { template: 'supermarket', word: '@ekoplaza' },
+  { note: '186e6054', place: 'Haarlemmerstraat 165 / Korte Prinsengracht corner (Ekoplaza)', pand: P('012169278'), why: "David: Ekoplaza should own the corner, in its own lettering. Re-laid 2026-12-22 for the hand-made model from the panoramas of 2024-12-11 and 2025-06-16: Ekoplaza's six windows on the Haarlemmerstraat, its door and sign under the glazed stairs and two bays in the arcade; Become Yoga behind them; Snack Corner under the corner. The stretch lettered SHOP 30 is the flats' porch with a display case; Shop 30 is at no. 30 (3f050446)",
+    // Written as the chain ('@ekoplaza' on supermarket), not a minimarket lettered EKOPLAZA, so every window draws the Ekoplaza front.
+    row: { template: 'supermarket', word: '@ekoplaza', at: [4.889635, 52.381187] },
     layout: [
-      { template: 'bike', word: 'SHOP 30', s: [4.889944, 52.381053, 4.8898158, 52.381125] },
-      { template: 'supermarket', word: '@ekoplaza', s: [4.8898158, 52.381125, 4.889684, 52.381199] },
-      { template: 'supermarket', word: '@ekoplaza', s: [4.889658, 52.381181, 4.889538, 52.381246] },
-      { template: 'frites', word: 'SNACKCORNER', s: [4.889538, 52.381246, 4.889493, 52.381261] },
+      { template: 'supermarket', word: '@ekoplaza', s: [4.889899, 52.381074, 4.889616, 52.381194] },
+      { template: 'snackbar', word: 'SNACK CORNER', s: [4.889580, 52.381222, 4.889520, 52.381243] },
+      { template: 'supermarket', word: '@ekoplaza', s: [4.889466, 52.381186, 4.889405, 52.381119] },
+      { template: 'fitness', word: 'BECOME YOGA', s: [4.889400, 52.381114, 4.889355, 52.381065] },
     ] },
   { note: '3f050446', place: 'Haarlemmerstraat 30 (Shop 30)', pand: P('012176125'), why: 'David 18 Dec ride: bike shop "30" beside Ekoplaza should letter SHOP 30',
     row: { template: 'bike', word: 'SHOP 30' } },

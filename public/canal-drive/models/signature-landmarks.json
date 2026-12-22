@@ -344203,6 +344203,272 @@
         "bytes": 18028,
         "triangles": 734
       }
+    },
+    "haarlemmerstraat-165": {
+      "id": "haarlemmerstraat-165",
+      "name": "Haarlemmerstraat 165",
+      "modelUrl": "./models/haarlemmerstraat-165.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012169278"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88954615,
+          52.38102074
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 58.5,
+        "widthMetres": 54.5
+      },
+      "surveyed": {
+        "anchor": [
+          4.88954615,
+          52.38102074
+        ],
+        "northOffsetDegrees": -0.394,
+        "source": "Vertex average of the BAG 0363100012169278 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the Haarlemmerstraat, 2.55 m NAP (AHN dtm_05m; scripts/landmarks/haarlemmerstraat-165-footprints.json, written by sarphati-plaza-prepare.ts). Roof heights from the 3DBAG LoD2.2 roof parts (CC BY 4.0). Fronts measured on Gemeente Amsterdam panoramas (CC BY 4.0), per wall in scripts/landmarks/haarlemmerstraat-165-inventory.json. North offset -0.394: RD grid north against true north here."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 22,
+      "bagYear": 1956,
+      "materialOverrides": {
+        "brick": "#6a5149",
+        "stone": "#e6e5de",
+        "frame": "#eeeeea",
+        "concrete": "#b4b5b0",
+        "sandstone": "#3a3a3c",
+        "copper": "#5d3426",
+        "gold": "#5c8069",
+        "blue": "#6d8494",
+        "slate": "#6b6760",
+        "glass": "#4a5a66"
+      },
+      "attribution": {
+        "title": "Haarlemmerstraat 165 (1956)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012169278",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): brown brick houses with white corner windows on the shopping street, gable fronts with white cornices and balconies over an arcade on the canal; read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.88937202,
+              52.38092935
+            ],
+            [
+              4.88939654,
+              52.38095597
+            ],
+            [
+              4.8894109,
+              52.38097159
+            ],
+            [
+              4.88967235,
+              52.38082822
+            ],
+            [
+              4.8897733,
+              52.3808954
+            ],
+            [
+              4.889776,
+              52.3808939
+            ],
+            [
+              4.88997727,
+              52.38103117
+            ],
+            [
+              4.88997405,
+              52.38103303
+            ],
+            [
+              4.88997118,
+              52.38103111
+            ],
+            [
+              4.88996587,
+              52.38103408
+            ],
+            [
+              4.88996469,
+              52.38103329
+            ],
+            [
+              4.88993731,
+              52.38104862
+            ],
+            [
+              4.88994127,
+              52.38105127
+            ],
+            [
+              4.88968099,
+              52.38119653
+            ],
+            [
+              4.88965483,
+              52.3811789
+            ],
+            [
+              4.88961459,
+              52.38119305
+            ],
+            [
+              4.88963031,
+              52.3812098
+            ],
+            [
+              4.88962469,
+              52.38121169
+            ],
+            [
+              4.88962318,
+              52.38121007
+            ],
+            [
+              4.8895837,
+              52.38122381
+            ],
+            [
+              4.88958531,
+              52.38122556
+            ],
+            [
+              4.88949038,
+              52.38125901
+            ],
+            [
+              4.88943328,
+              52.38119698
+            ],
+            [
+              4.88931687,
+              52.38107062
+            ],
+            [
+              4.88931468,
+              52.38106824
+            ],
+            [
+              4.889305,
+              52.38106801
+            ],
+            [
+              4.88928364,
+              52.38104439
+            ],
+            [
+              4.88928827,
+              52.38103957
+            ],
+            [
+              4.88925689,
+              52.38100551
+            ],
+            [
+              4.88924709,
+              52.38100533
+            ],
+            [
+              4.88922523,
+              52.38098193
+            ],
+            [
+              4.88923021,
+              52.38097653
+            ],
+            [
+              4.88914029,
+              52.38087891
+            ],
+            [
+              4.88940093,
+              52.38078823
+            ],
+            [
+              4.88944953,
+              52.38081864
+            ],
+            [
+              4.88947574,
+              52.38080294
+            ],
+            [
+              4.88950527,
+              52.38082143
+            ],
+            [
+              4.88947906,
+              52.38083712
+            ],
+            [
+              4.8895029,
+              52.38085204
+            ],
+            [
+              4.88937045,
+              52.38092764
+            ],
+            [
+              4.88937202,
+              52.38092935
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -28.303699493408203,
+          -1.899999976158142,
+          -26.84429168701172
+        ],
+        "max": [
+          29.35077476501465,
+          20.200000762939453,
+          25.804000854492188
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88954615,
+          52.38102074
+        ],
+        "altitudeMetres": -1.899999976158142,
+        "modelRotationDegrees": 89.606,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 57.65447425842285,
+        "heightMetres": 22.100000739097595,
+        "depthMetres": 52.648292541503906,
+        "depthCoverage": 0.9660237163578699
+      },
+      "triangles": 12864,
+      "bytes": 191388,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "4566a5c2f77c8b82",
+        "buildVersion": 2,
+        "bytes": 74168,
+        "triangles": 4171
+      },
+      "lod2": {
+        "sourceHash": "4566a5c2f77c8b82",
+        "buildVersion": 6,
+        "bytes": 12568,
+        "triangles": 450,
+        "cap": 450
+      }
     }
   }
 }

@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Ekoplaza on the Haarlemmerstraat corner",
+      "text": "The big brick block with Ekoplaza has its own face now: white corner windows over the shops on the Haarlemmerstraat, and gables, balconies and an arcade along the Korte Prinsengracht.",
+      "where": [
+        4.88955,
+        52.38115
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-ekoplaza-street-before.jpg",
+          "alt": "A plain red brick block with dark shop windows on the right of a shopping street",
+          "caption": "Haarlemmerstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-ekoplaza-street-after.jpg",
+          "alt": "The same street with a brown brick building, white corner windows and a white shop floor",
+          "caption": "Haarlemmerstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-ekoplaza-canal-before.jpg",
+          "alt": "A flat red brick block with even rows of windows behind the canal trees",
+          "caption": "Korte Prinsengracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-ekoplaza-canal-after.jpg",
+          "alt": "A row of brown brick gables with white cornices and green-railed balconies behind the canal trees",
+          "caption": "Korte Prinsengracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The white building on the Weteringcircuit",
       "text": "The long white building with Albert Heijn and WeWork looks like itself now, with its rows of round-cornered windows, dark ground floor and the back that stands in the Lijnbaansgracht.",
       "where": [

@@ -12255,5 +12255,18 @@
    "bytes": 18028,
    "triangles": 734
   }
+ },
+ "haarlemmerstraat-165": {
+  "sourceHash": "4566a5c2f77c8b82",
+  "buildVersion": 2,
+  "bytes": 74168,
+  "triangles": 4171,
+  "lod2": {
+   "sourceHash": "4566a5c2f77c8b82",
+   "buildVersion": 6,
+   "bytes": 12568,
+   "triangles": 450,
+   "cap": 450
+  }
  }
 }

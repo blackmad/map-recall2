@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Haarlemmerstraat 165: Ekoplaza on the corner (2026-12-22)
+
+- **The 1956 block on the corner of the Korte Prinsengracht** (BAG 0363100012169278) drew as a flat red brick block. `haarlemmerstraat-165-builder.ts`
+  draws it from panoramas of 2024 and 2025: white corner windows over the shopping street, the glazed stairs, five gables with balconies between them,
+  the arcade, the drive to the yard and the two old-style fronts at the south end. About 13,000 triangles. Inferred: depth of the arcade and drive, the yard side.
+- **The canal street falls 1.6 m.** A model on such a slope can now say where its zero is: `zeroAt` in its spec, a point on the pavement it was measured
+  from. `stage:model-bases` sets it on exactly that ground. The re-run also lifts two models added since it last ran: the Hugo de Vries laboratory (0.67 m)
+  and the Hamer en Bouwershofje (0.17 m), which stood in the ground.
+- **Tenants:** Ekoplaza has six windows, its door under the stairs and two bays in the arcade; Become Yoga and Snack Corner follow. The part lettered
+  SHOP 30 is the flats' porch, so that name stays at no. 30 only.
+
 ## Weteringschans 165: Albert Heijn and WeWork (2026-12-22)
 
 - **The white building on the Weteringcircuit** (BAG 0363100012168275, 1982, 51.7 x 18.6 m) drew as a generic glass office. `weteringschans-165-builder.ts`
