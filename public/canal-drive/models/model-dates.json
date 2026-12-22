@@ -1702,8 +1702,18 @@
       "dateSource": "asset-update"
     },
     "clercq-111-129": {
-      "updatedAt": "2026-12-22T12:08:20.897Z",
-      "version": "3adeb800ad8cca11",
+      "updatedAt": "2026-12-22T12:20:56.361Z",
+      "version": "17c75fac52f7a307",
+      "dateSource": "asset-update"
+    },
+    "clercq-111-129.lod1": {
+      "updatedAt": "2026-12-22T12:12:44.341Z",
+      "version": "154dce0e4d23a140",
+      "dateSource": "asset-update"
+    },
+    "clercq-111-129.lod2": {
+      "updatedAt": "2026-12-22T12:12:47.045Z",
+      "version": "af112315eb3c0260",
       "dateSource": "asset-update"
     },
     "clercq-24-40": {
@@ -1722,33 +1732,33 @@
       "dateSource": "asset-update"
     },
     "clercq-79-93": {
-      "updatedAt": "2026-12-22T12:06:39.553Z",
-      "version": "19f190e59f70d3b2",
+      "updatedAt": "2026-12-22T12:11:58.129Z",
+      "version": "4a1d21da46b9ac2e",
       "dateSource": "asset-update"
     },
     "clercq-79-93.lod1": {
-      "updatedAt": "2026-12-22T11:51:02.133Z",
-      "version": "72642dc213e6439e",
+      "updatedAt": "2026-12-22T12:12:48.009Z",
+      "version": "c0305a9d5aa0aa27",
       "dateSource": "asset-update"
     },
     "clercq-79-93.lod2": {
-      "updatedAt": "2026-12-22T11:51:03.873Z",
-      "version": "619f448fe536a93a",
+      "updatedAt": "2026-12-22T12:12:50.077Z",
+      "version": "f46932f74652b177",
       "dateSource": "asset-update"
     },
     "clercq-95-109": {
-      "updatedAt": "2026-12-22T11:50:19.585Z",
-      "version": "f12dddbf5a095f98",
+      "updatedAt": "2026-12-22T12:12:32.045Z",
+      "version": "6682178939f42050",
       "dateSource": "asset-update"
     },
     "clercq-95-109.lod1": {
-      "updatedAt": "2026-12-22T11:51:04.681Z",
-      "version": "05d155d9c6714c7e",
+      "updatedAt": "2026-12-22T12:12:50.973Z",
+      "version": "91b51fa9f3bca333",
       "dateSource": "asset-update"
     },
     "clercq-95-109.lod2": {
-      "updatedAt": "2026-12-22T11:51:06.317Z",
-      "version": "cf3057d15cfd8909",
+      "updatedAt": "2026-12-22T12:12:52.565Z",
+      "version": "bc417ee4cbfdc8d3",
       "dateSource": "asset-update"
     },
     "club-panama": {

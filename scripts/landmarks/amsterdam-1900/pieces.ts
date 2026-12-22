@@ -348,13 +348,16 @@ export function shopFront(p: Pen, k: Look, w: number, s: Pui, street: string) {
 }
 
 /** The open shop behind a hole already cut in the front: its dark lining, and the bay the live shop layer fills. */
-export function shopBay(p: Pen, s: {t0: number; t1: number}, y0: number, y1: number, street: string, wall: Col) {
+export function shopBay(p: Pen, s: {t0: number; t1: number; tenantPand?: string}, y0: number, y1: number, street: string, wall: Col) {
   const shop = rect(s.t0, s.t1, y0, y1), B = 3.2, f = p.f, l = Math.hypot(f.b[0] - f.a[0], f.b[1] - f.a[1]);
   const at = (t: number): P2 => [f.a[0] + (f.b[0] - f.a[0]) * t / l, f.a[1] + (f.b[1] - f.a[1]) * t / l];
   reveal(p, shop, B, 'voidLining');
   p.face(shop, [], -B, 'voidLining');
+  // the live front's board ends 0.12 m under the storey's top (never under 2.8 m): the shop's own lintel closes that
+  const lintel = Math.max(2.8, y1) - 0.16;
+  if (y1 - lintel > 0.03) p.box(s.t0, s.t1, lintel, y1, -0.3, 0.01, wall);
   const a = at(s.t0), b = at(s.t1), m = Math.hypot(b[0] - a[0], b[1] - a[1]);
-  declareRetailBay({front: street, s: [s.t0, s.t1], a, b, n: [-(b[1] - a[1]) / m, (b[0] - a[0]) / m], y0, y1, depthM: B, askedDepthM: B, wallCol: wall});
+  declareRetailBay({front: street, s: [s.t0, s.t1], a, b, n: [-(b[1] - a[1]) / m, (b[0] - a[0]) / m], y0, y1, depthM: B, askedDepthM: B, wallCol: wall, ...(s.tenantPand ? {tenantPand: s.tenantPand} : {})});
 }
 
 /** Grey stone blocks at both ends of an arch, each with a step outwards. */
@@ -420,7 +423,7 @@ export function archedDoor(p: Pen, holes: Pt[][], k: Look, s: {t0: number; t1: n
 
 /** Walls and flat roof of a block on its own outline. `street` marks the edges that carry a front (edge i runs from point i): there the
  *  walls are left out and the roof keeps back by the mansard's lean. */
-export function blockBody(b: BuildingTools, poly: P2[], street: number[], s: {eaves: number; roof: number; lean: number}, wall: Col, top: Col) {
+export function blockBody(b: BuildingTools, poly: P2[], street: number[], s: {eaves: number; roof: number; lean: number}, wall: Col, top: Col, party: number[] = []) {
   const n = poly.length, off = poly.map((q, i) => { const r = poly[(i + 1) % n], l = Math.hypot(r[0] - q[0], r[1] - q[1]), d = street.includes(i) ? s.lean : 0;
     return {q: [q[0] + (r[1] - q[1]) / l * d, q[1] - (r[0] - q[0]) / l * d] as P2, u: [(r[0] - q[0]) / l, (r[1] - q[1]) / l] as P2}; });
   // each corner of the roof is where its two moved edges cross
@@ -429,7 +432,8 @@ export function blockBody(b: BuildingTools, poly: P2[], street: number[], s: {ea
     const v = ((f.q[0] - e.q[0]) * f.u[1] - (f.q[1] - e.q[1]) * f.u[0]) / c; return [e.q[0] + e.u[0] * v, e.q[1] + e.u[1] * v] as P2; });
   const add = (v: number[], c: Col) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.computeVertexNormals(); b.add(g, c); };
   poly.forEach((q, i) => {
-    if (street.includes(i)) return;
+    // a party wall that a shared stair hall runs through is left out
+    if (street.includes(i) || party.includes(i)) return;
     const r = poly[(i + 1) % n], a = inner[i], z = inner[(i + 1) % n], E = s.eaves, R = s.roof;
     add([q[0], 0, q[1], r[0], 0, r[1], r[0], E, r[1], q[0], 0, q[1], r[0], E, r[1], q[0], E, q[1], q[0], E, q[1], r[0], E, r[1], z[0], R, z[1], q[0], E, q[1], z[0], R, z[1], a[0], R, a[1]], wall);
   });

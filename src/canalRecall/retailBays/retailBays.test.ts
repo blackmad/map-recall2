@@ -73,6 +73,8 @@ test("a hand-built model's bays take their ground base at its anchor; a block-fa
     const f = { type: 'Feature', properties: { id: `NL.IMBAG.Pand.${hand.pandId}`, height: 17 }, geometry: null };
     const g = retailBayGroundFeature(f, String(f.properties.id));
     assert.deepEqual((g.properties as { retailBayAnchor?: unknown }).retailBayAnchor, [4.85402363, 52.35877819]);
+    const at = (g.properties as { retailBayAt?: [number, number] }).retailBayAt!;
+    assert.ok(Math.abs(at[0] - (hand.a[0] + hand.b[0]) / 2) < 1e-9 && Math.abs(at[1] - (hand.a[1] + hand.b[1]) / 2) < 1e-9, 'on a sloping row the floor is read at the shop, not at the middle of the house');
     assert.equal(f.properties.height, 17); assert.ok(!('retailBayAnchor' in f.properties), 'the pand feature itself is untouched');
     const c = { type: 'Feature', properties: { id: bay.pandId } };
     assert.equal(retailBayGroundFeature(c, bay.pandId), c, 'no anchor: the same feature');

@@ -141,7 +141,7 @@ export function retailBaySidecar(spec: SurveyedSpec, fp: Footprints, bays: CutRe
   // cut order is wall-piece order: put each front's parts left to right (zoned walls' bays first, in cut order)
   const order = bays.map((bay, i) => ({bay, i})).sort((p, q) => (p.bay.front === null ? 0 : 1) - (q.bay.front === null ? 0 : 1)
     || (p.bay.front ?? '').localeCompare(q.bay.front ?? '') || (p.bay.front === null ? p.i - q.i : p.bay.s[0] - q.bay.s[0]));
-  const attributed = order.map(({bay}) => { const {pandId, near} = pandOfBay(fp, bay); return {...bay, pandId, near}; });
+  const attributed = order.map(({bay}) => { const {tenantPand, ...rest} = bay, {pandId, near} = tenantPand ? {pandId: tenantPand, near: undefined} : pandOfBay(fp, bay); return {...rest, pandId, near}; });
   const parts = joinBayParts(attributed);
   if (parts.length < bays.length) notes.push(`${bays.length} cut parts joined into ${parts.length} bays (shopfronts split by a wall piece's end)`);
   // a part under SLIVER_M that meets no neighbour (a 3DBAG jog between wall pieces) is no shopfront: its void stays lined

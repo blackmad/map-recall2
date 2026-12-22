@@ -36,7 +36,7 @@ export function doors(p: Pen, holes: Pt[][], t: number, w = 1.12, wide = 1.8, fl
   }
 }
 
-interface Shop {t0: number; t1: number; y0: number; y1: number; col: Col; fascia?: number; blocks?: boolean}
+interface Shop {t0: number; t1: number; y0: number; y1: number; col: Col; fascia?: number; blocks?: boolean; tenantPand?: string}
 interface Door {t0: number; t1: number; hood?: boolean; leaf?: Col}
 export interface Ground {paint?: Pt[]; col?: Col; shops?: Shop[]; doors?: Door[]; windows?: {t: number; w: number; sill: number; head: number; arch?: boolean}[]; street?: string; /** openings drawn elsewhere, such as a stair porch */ open?: Pt[][]}
 /** The ground storey: brick, painted where the photos show paint, a dark plinth, the shop's opening and the arched house doors. */

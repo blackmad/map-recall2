@@ -77,9 +77,9 @@ function sheet(p: Pen, k: Look, W: number, holes: Pt[][], roof: Col, top?: Top, 
   mansard(p, {...k, roof}, ROOF, spans.map(([t0, t1]) => [t0, Math.min(t1, end)]));
 }
 const loft = (p: Pen, k: Look, t: number, w = 1.05) => dormer(p, {...k, trim: TRIM}, ROOF, {t, w, y0: 14.3, y1: 15.5});
-function body(b: BuildingTools, f: HouseFrame, k: Look, depth: number) {
+function body(b: BuildingTools, f: HouseFrame, k: Look, depth: number, party: number[] = []) {
   const l = length(f), n: P2 = [-(f.b[1] - f.a[1]) / l * depth, (f.b[0] - f.a[0]) / l * depth];
-  blockBody(b, [f.a, f.b, [f.b[0] - n[0], f.b[1] - n[1]], [f.a[0] - n[0], f.a[1] - n[1]]], [0], HOUSE, k.wall, 'copper');
+  blockBody(b, [f.a, f.b, [f.b[0] - n[0], f.b[1] - n[1]], [f.a[0] - n[0], f.a[1] - n[1]]], [0], HOUSE, k.wall, 'copper', party);
 }
 type Porch = Parameters<typeof stairPorch>[3];
 
@@ -92,7 +92,7 @@ function curved(b: BuildingTools, f: HouseFrame, o: {c: [number, number, number]
   if (o.loft) roofLight(p, {...k, trim: TRIM}, ROOF, o.loft);
   ground(p, W, {...o.g, open});
   if (o.pipe !== undefined) downpipe(p, k, o.pipe, 0.3, E - 0.4);
-  body(b, f, k, 12.4);
+  body(b, f, k, 12.4, o.porch.at === 'right' ? [1] : o.porch.at === 'left' ? [3] : []);
 }
 /** Nos. 117 and 121: a window and a pair of balcony doors, a white dormer over the doors. */
 function paired(b: BuildingTools, f: HouseFrame, o: {win: number; l: number; r: number; porch: Porch; g: Ground; pipe?: number}) {
@@ -103,7 +103,7 @@ function paired(b: BuildingTools, f: HouseFrame, o: {win: number; l: number; r: 
   loft(p, k, (o.l + o.r) / 2, 1.35); roofLight(p, {...k, trim: TRIM}, ROOF, o.win);
   ground(p, W, {...o.g, open});
   if (o.pipe !== undefined) downpipe(p, k, o.pipe, 0.3, E - 0.4);
-  body(b, f, k, 12.4);
+  body(b, f, k, 12.4, o.porch.at === 'right' ? [1] : o.porch.at === 'left' ? [3] : []);
 }
 
 /** No. 125: broad arched doors on a balcony, twin windows, a pointed gable. */
