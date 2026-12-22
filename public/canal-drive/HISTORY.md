@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Random rides that find holes by themselves (2026-12-22)
+
+Random ride 5 (20 places) had pale blue strips in three pictures: beside the dyke road (Uitdammerdijk), along a ditch (Golfbaanpad) and in the park at
+E Goli. They look like water but are the sky, seen through a gap in the ground. Eyes miss them, so the frame command now looks for them.
+
+- **Every `npm run frame` picture is checked** (`scripts/frame/holes.ts`): after the picture, the sky is painted magenta for one more shot, and any magenta
+  below the horizon is a hole. It finds a missing shop back or wall as well as missing ground, and it needs no list of causes. The horizon follows from the camera; one degree is let
+  off for the end of the map. On six places it found exactly the three seen by eye.
+- **`npm run ride:random -- --seed 81`** rides 20 places spread over the city, on desktop and phone, and writes `faults.json` beside the pictures.
+- **Lamp posts in the road are not a fault.** 335 of some 82,000 stand more than 1.6 m inside a carriageway of `roads-v1`, but in 19 of 23 street photos the post is really there, on a
+  strip or a square the road register does not split off. Do not move or drop them by that rule.
+- **`npm run check:see-through`** shoots the places in `scripts/frame/see-through.known.json` again: each may only get better, and a mended one stays in the
+  list at 0. It needs a browser (about a minute a place), so it is not in the gate: run it after a world recompile or a ground change.
+
 ## Notes nobody owned: a false alley, petrol stations, and land under bridges (2026-12-22)
 
 Eight of David's older notes had no owner. Four were already right (the quay wall at Prins Hendrikkade, the WorkCycles bikes, Sweets hotel, the hitch

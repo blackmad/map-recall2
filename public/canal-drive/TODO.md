@@ -348,6 +348,8 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - `check:under-bridges`: 35 bridges still have land under them, mostly where a waterway's drawn line ends or bends at the bridge.
 - Petrol stations: 5 roofs have no street photo and 11 one from before 2021, so their brand comes from OSM. Kiosks still look like small shops or houses, and
   there is no price sign. OSM stations without a BGT roof draw nothing.
+- `check:see-through` (`scripts/frame/see-through.known.json`): places where the sky shows through the ground. All five are open, also with PR 615 (it takes
+  the kerb at Uitdammerdijk away and leaves the hole). Run it with `--update` once one is mended. The citywide count of such gaps is `check:ground-counters` (PR 601); this one sees what a rider sees.
 - Lead: one business drawn as two kinds of shop (Tours & Tickets, Chipsy King, Soup en Zo, Le Smash, Poke Perfect, Sushito).
 
 ## Low-poly landmark upgrade: what is left (2026-12-17, updated 2026-12-20)
