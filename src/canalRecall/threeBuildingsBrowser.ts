@@ -1,4 +1,5 @@
 import { stoopWorldOverlay } from './stoopWorldOverlay.js';
+import { glassCutGlsl } from './signFlush.js';
 import { drapeRange, FRONT_MAX_RAISE_M } from './ownGround/placement.js';
 import { SegmentedGrouper, changedBySegments, segmentsOf, tilesPublishEnabled, type GroupingInputs } from './segmentedGrouping.js';
 import type { HeightFn } from './ownGround/surface.js';
@@ -247,6 +248,7 @@ void main() {
   vec3 p = vec3(cellFootUv(vUv, vLayer), vLayer);
   vec3 c; vec2 m;
   cellTierSample(p, vDist, c, m);
+  ${glassCutGlsl('m')}
   c = roofTierColour(c, vUv, vLayer, vDist);
   c *= mix(vec3(1.0), vTint, m.r) * mix(vec3(1.0), vAccent, m.g);
   c = hlDesat(c, vHighlight);

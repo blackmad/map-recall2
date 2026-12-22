@@ -1,5 +1,57 @@
 # Canal Recall — what is built
 
+## Shops by trade: the right goods, several fronts, chain logos (2026-12-22)
+
+David on the HEMA of the Jan Pieter Heijestraat: "this hema interiror is bad - reads too much like a souveneer store". And from the 19 December backlog:
+split "Boutique", rework the butcher, deli, wine and book fronts.
+- **Goods that don't fit (about 55 buildings).** The room kit had one kind, `variety`, for every general store, stocked from the gift shop (printed shirts,
+  teddy bears, spinners). HEMA is now `department`, Action and Zeeman `discount`, Blokker, Dille & Kamille and Duikelman `housewares`
+  (`roomKit/trades/dept.ts`: white shelves, one product in one colour to a stretch). HEMA was checked against photos of the Stansted, Schiphol and
+  Amsterdam Centraal branches on Commons: red offer signs over steel trays, small clothes on the wall. Found by listing each kind's most common chains; the same list showed
+  Simon Meijssen, a bakery, with dresses, and a GP's practice with dentist's chairs.
+- **Chains in their own colours.** `roomKit/chainRooms.ts` fixes a known chain's kind, look and accent; Lidl's was green in one street, orange in the next.
+  `chainRooms.test.ts` holds them to the chain table.
+- **Boutique split.** `scripts/retail-ground/build-boutique-split.ts --stage` moved 360 of 1,016 to what they sell, by name and source category
+  (receipts in `data/retail-ground/boutique-split.json`). New rooms for children's clothes, second-hand, bags and lingerie (`trades/wear.ts`).
+- **MediaMarkt and Decathlon.** De Opgang's window bays stand 0.62 m before its entrances, so one shop had two rooms. Bays of a shop within 1 m in depth
+  (`BAY_STEP_M`, roomKit/slots.ts) share a room that starts at the inner line; both chains have their own goods, not an office.
+- **Tea, coffee and herbs.** 91 rows read as a deli; about 40 sell one thing. Two new rooms (`trades/brew.ts`: `teaShop` with tins and little drawers,
+  `roastery` with bean silos and a drum roaster), and `CHAIN_ROOMS` sends each by the name on its board, checked against its OSM shop tag: Jacob Hooy, 't Zonnetje,
+  Badeta; espresso bars, cheese shops and Holland & Barrett go to rooms that were there. The front stays the deli's; no template was added.
+- **Several fronts to a trade.** `tradeSchemes.ts`: 12 trades have four to eight schemes of board, letters, frame and face, chosen by the shop's name and
+  building. A colour measured on a photo, a chain and a board survey win. `?tradeSchemes=0` is the old way.
+- **Logos.** 77 from the chains' own sites and Commons (`import-own-site-logos.ts`, then `build-chain-logos.ts --publish --incremental`). A shop with a chain's
+  name of eight letters or more is that chain whatever trade its row has (`chainWords.ts`): 224 more signs. The logo pages are layers of one texture array
+  that ends at 255, so these logos are packed smaller, five pages; the next batch needs room made first.
+
+## One shop behind all its bays (2026-12-22)
+
+David on MediaMarkt and Decathlon: "this is still doing the thing where the bays don't look continuous". In hand-made buildings 94 shops have two or more
+open bays side by side (228 bays). Two causes, both in the shared code:
+- **A window without a sign did not know its shop.** `quietFront` drops the word so that nothing is lettered, and the room kit named the room after the
+  word: the second window was a nameless shop with its own room, goods and colours. 67 of the 94. The bay now carries `shopWord`, which is never drawn.
+- **The building's dark lining stood between the bays.** Every open bay is a lined box in the model, so a joined room was cut up by dark walls. The lining
+  (`canalhouseSurface: 'void'`) is now a backdrop: near the camera only its depth is pushed back 14 m along the view ray (`CITY_LINING`, look/cityLook.ts),
+  so the live room draws over it, and where no room stands it still closes the building. No model was rebuilt.
+A room also runs on past piers up to 8 m wide (`BAY_MERGE_GAP_M`), never past another shop. `?oneShop=0` is the old way. Counted by
+`scripts/retail-bays/one-shop-census.ts`; `retailBays/oneShop.test.ts` holds the counts.
+
+## Whole names on signs, kiosks as stalls, names on glass (2026-12-22)
+
+From going round David's older shopfront notes at their real spots. Each cause was counted over the city.
+- **Names (3,951 signs):** the first data builder folded a name to bare capitals and cut it at 14 letters, and the later full-word map reached only shops
+  with a building of their own. `boardNames.ts` makes the sign from the business's name (article, &, apostrophe, accents kept; no street, canal or bridge
+  names, which the game asks for), `scripts/retail-ground/build-board-names.ts --stage` matches each sign to its OSM or Foursquare name. Rerun it after any
+  rebuild of the extract. `fitWord` never ends a shortened name on VAN or &, and drops THE before it drops the name.
+- **Hand-made fronts (note eccff7f9, De Aardige Pers):** one pane that lands on no wall kept a whole front's windows shut. Now only that pane stays shut
+  (`SPEC_DEAD_PANES`): five fronts open, eleven shop windows.
+  On a building with a second business the painted shop cell behind the front no longer opens in the window's place, and the room is the front's own
+  trade, not the neighbour's (32 fronts: bread in a restaurant, a hairdresser in a snack bar).
+- **Kiosks (note 55d1d06d):** a shop on under 25 m2 of its own, touching nothing, up to 5 m by laser, was a brick house in small. `shopKiosk.ts` draws a
+  painted box, 3.2 m at most, coloured by trade (`?shopKiosk=0`).
+- **Names on glass:** each letter carried a dark plate that only showed once the rooms behind got light. The plate is cut away in the facade shaders
+  (`GLASS_CUT_HEX`), only over a furnished room.
+- **No shopfront (`notShops.ts`):** holiday flats beside a shop had a hotel lobby (3), and the student club at the Leidsegracht (f823b322) a café front.
 ## Arrivals cost the frame less: landmarks, street fronts, baked city cells (2026-12-22)
 
 Four things that arrive during a ride each held one frame. Same results, less work in the frame (4-core cloud, null GPU, one run each at the Dam):

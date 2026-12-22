@@ -3,6 +3,194 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Every shop its own goods and front",
+      "text": "The HEMA looked like a souvenir shop. It is a white department store now, and Action, Zeeman, Blokker and other chains sell what they really sell too. Lingerie, bag, second-hand and children's clothes shops no longer share one interior, shops of one trade no longer all have the same front, and 77 more chains have their own logo on the sign.",
+      "where": [
+        4.862841,
+        52.364617
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-shop-trades-hema-before.jpg",
+          "alt": "HEMA windows full of teddy bears, stacking toys and orange shelves",
+          "caption": "HEMA, Jan Pieter Heijestraat — Before",
+          "guard": {
+            "target": [
+              0,
+              0.32,
+              1,
+              0.34
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-trades-hema-after.jpg",
+          "alt": "The same windows show white shelves with clothes, bread, crockery and towels under red signs",
+          "caption": "HEMA, Jan Pieter Heijestraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-trades-elandsgracht-before.jpg",
+          "alt": "Two dark green shopfronts side by side and a dark front lettered Burgermeester",
+          "caption": "Elandsgracht — Before",
+          "guard": {
+            "target": [
+              0.16,
+              0.24,
+              0.79,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-trades-elandsgracht-after.jpg",
+          "alt": "The two fronts are brown and white, and Burgermeester has its red logo",
+          "caption": "Elandsgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-trades-swapfiets-before.jpg",
+          "alt": "A bike shop with Swapfiets in plain capitals on a dark board",
+          "caption": "Swapfiets, Ceintuurbaan — Before",
+          "guard": {
+            "target": [
+              0.37,
+              0.24,
+              0.31,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-trades-swapfiets-after.jpg",
+          "alt": "The same shop with the blue Swapfiets logo on a pale board",
+          "caption": "Swapfiets, Ceintuurbaan — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-trades-gerard-douplein-before.jpg",
+          "alt": "A lingerie shop drawn as a clothes shop, with coats and trousers",
+          "caption": "Love Stories, Gerard Douplein — Before",
+          "guard": {
+            "target": [
+              0.39,
+              0.27,
+              0.24,
+              0.29
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-trades-gerard-douplein-after.jpg",
+          "alt": "The same shop with a pale pink front and lingerie inside",
+          "caption": "Love Stories, Gerard Douplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "One shop behind all its windows",
+      "text": "In hand-made buildings, a shop with several windows side by side looked like a row of small boxes, each with its own little room between dark walls. The room now runs on behind the whole front, at 94 shops in the city.",
+      "where": [
+        4.863668,
+        52.363537
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-one-shop-eko-before.jpg",
+          "alt": "Three Ekoplaza windows with different goods and black edges",
+          "caption": "Ekoplaza, Jan Pieter Heijestraat — Before",
+          "guard": {
+            "target": [
+              0,
+              0.28,
+              1,
+              0.39
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-one-shop-eko-after.jpg",
+          "alt": "One supermarket runs on behind the three windows",
+          "caption": "Ekoplaza, Jan Pieter Heijestraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Shop signs with the whole name",
+      "text": "Almost 4,000 shop signs stopped short: \"A Sense Of\" now reads \"A Sense Of Place\", and \"Salvo Italian\" is \"Salvo Italian Bakehouse\" again. Names on shop windows stand on the glass, without dark plates behind the letters. A few restaurants with a flat, dark window can be looked into, and show their own tables, not the shop next door.",
+      "where": [
+        4.874275,
+        52.374275
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-shop-names-salvo-before.jpg",
+          "alt": "A sign reading Salvo Italian, beside a brown front with flat blue windows",
+          "caption": "Tweede Hugo de Grootstraat — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0.37,
+              0.39,
+              0.51
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-names-salvo-after.jpg",
+          "alt": "The sign reads Salvo Italian Bakehouse; the front beside it shows a laid table",
+          "caption": "Tweede Hugo de Grootstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-names-sense-before.jpg",
+          "alt": "An empty white sign, with A Sense Of in letters on dark plates on the window",
+          "caption": "Willemsstraat — Before",
+          "guard": {
+            "target": [
+              0.41,
+              0.4,
+              0.28,
+              0.31
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-names-sense-after.jpg",
+          "alt": "The sign reads A Sense Of Place above a clear window",
+          "caption": "Willemsstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Kiosks are small stalls",
+      "text": "Flower stalls and other kiosks on squares and bridges were drawn as little brick houses. They are now low painted stalls, up to 74 of them in the city.",
+      "where": [
+        4.89685,
+        52.371463
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-kiosk-stalls-before.jpg",
+          "alt": "A flower kiosk as a tall green brick house on a bridge",
+          "caption": "Paulusbroedersluis — Before",
+          "guard": {
+            "target": [
+              0.41,
+              0.31,
+              0.21,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-kiosk-stalls-after.jpg",
+          "alt": "The same kiosk as a low, dark green stall",
+          "caption": "Paulusbroedersluis — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Phones show your own street first",
       "text": "On a phone the houses, doors and shopfronts around your start now come before the rest of the city, and are no longer built twice. In a shopping street they used to be plain walls for the first seconds of the ride.",
       "where": [
@@ -198,12 +386,20 @@
       ],
       "images": [
         {
-          "src": "whats-new/2026-12-22-upstairs-windows-before.jpg",
+          "src": "whats-new/2026-12-22-upstairs-windows-close-before.jpg",
           "alt": "A coffee bar with two windows above it and an empty white frame on the brick beside them",
-          "caption": "Willemsstraat — Before"
+          "caption": "Willemsstraat — Before",
+          "guard": {
+            "target": [
+              0.62,
+              0.1,
+              0.22,
+              0.38
+            ]
+          }
         },
         {
-          "src": "whats-new/2026-12-22-upstairs-windows-after.jpg",
+          "src": "whats-new/2026-12-22-upstairs-windows-close-after.jpg",
           "alt": "The same coffee bar with three windows above it",
           "caption": "Willemsstraat — After"
         }
@@ -221,7 +417,15 @@
         {
           "src": "whats-new/2026-12-22-shop-interiors-bikes-before.jpg",
           "alt": "A bike shop with a dim, brown interior and a black door",
-          "caption": "Black Bikes, Nieuwezijds Voorburgwal — Before"
+          "caption": "Black Bikes, Nieuwezijds Voorburgwal — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0.37,
+              0.33,
+              0.21
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-22-shop-interiors-bikes-after.jpg",

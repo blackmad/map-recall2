@@ -37,6 +37,7 @@
  *
  * Flag off, nothing here runs: every adapter keeps its previous code path.
  */
+import { glassCutGlsl } from '../signFlush.js';
 import { modelWallFloorOn, modelWallTint } from './modelWallFloor.ts';
 import { contactShadeDefines, injectContactShade } from './contactShadeGlsl.ts';
 import { injectRoofDepth, roofDepthDefines } from './roofDepth.ts';
@@ -63,6 +64,7 @@ import { WALL_UV_UNIT_M } from '../world/shellMesh.ts';
 import { GLASS_DEBUG_CLASSES, GLASS_FINISH_EXTRA, GLASS_REFLECT_GLSL, GLASS_VIEW_COHERENT_GLSL, GLASS_VIEW_GLSL, GLASS_HOUSE_GRID_M, glassCoherentEnabled, glassDebugEnabled, glassCostEnabled, glassCostTrack, glassReflectEnabled, glassViewEnabled, isGlassFinish, type GlassFinish } from './glassReflect.ts';
 import { SHOP_INTERIOR_FRAGMENT_DECLS, SHOP_INTERIOR_VERTEX_BODY, SHOP_INTERIOR_VERTEX_DECLS } from './shopInteriorGlsl.ts';
 import { paneFillDefines } from '../shopCellRooms.ts';
+import { oneShopOn } from '../retailBays/flag.ts';
 
 // ---------------------------------------------------------------------------
 // Flag
@@ -397,6 +399,12 @@ export type CityVariant = {
   dim?: boolean;
   /** three.js side (FrontSide 0, BackSide 1, DoubleSide 2). */
   side?: number;
+  /**
+   * The dark lining of an open shop bay (`canalhouseSurface: 'void'`): a backdrop. Near the camera its depth is pushed
+   * back along the view ray, so the live shop's room, which runs on behind the piers from bay to bay, draws over the
+   * lining's side walls; where no room stands the lining still closes the building.
+   */
+  lining?: boolean;
   /** Drawn without the depth fade (look/depthFade.ts): catalogue landmarks stay crisp at any distance. */
   noFade?: boolean;
   /** Facade chunks under the complementary dissolve (SWAP_SLOTS): `swapSlot` attribute, `citySwapUnder` / `cityUnder` uniforms. */
@@ -446,7 +454,7 @@ export type CityVariant = {
   grid?: WindowGridLook;
 };
 
-export const variantKey = (v: CityVariant) => `${v.lit ? 'lit' : 'unlit'}|${v.kind}|${v.kind === 'slot' ? v.uv ?? 'uv' : '-'}|${v.highlight ? 'hl' : v.dim ? 'dim' : '-'}|${v.side ?? 0}${v.noFade ? '|nofade' : ''}${v.swap ? '|swap' : ''}${v.cellDebug ? `|dbg-${v.cellDebug}` : ''}${v.windows ? '|wsdf2' : ''}${v.farWindows && v.kind === 'chunk' ? '|fwin' : ''}${v.lodBias ? '|lodb' : ''}${v.aniso ? '|aniso' : ''}${v.taps ? '|taps' : ''}${recordsOn(v) ? '|frec' : ''}${reflectOn(v) ? '|grefl' : ''}${glassViewSuffix(v)}${v.grid ? `|grid:${v.grid.key}` : ''}`;
+export const variantKey = (v: CityVariant) => `${v.lit ? 'lit' : 'unlit'}|${v.kind}|${v.kind === 'slot' ? v.uv ?? 'uv' : '-'}|${v.highlight ? 'hl' : v.dim ? 'dim' : '-'}|${v.side ?? 0}${v.noFade ? '|nofade' : ''}${v.lining ? '|lining' : ''}${v.swap ? '|swap' : ''}${v.cellDebug ? `|dbg-${v.cellDebug}` : ''}${v.windows ? '|wsdf2' : ''}${v.farWindows && v.kind === 'chunk' ? '|fwin' : ''}${v.lodBias ? '|lodb' : ''}${v.aniso ? '|aniso' : ''}${v.taps ? '|taps' : ''}${recordsOn(v) ? '|frec' : ''}${reflectOn(v) ? '|grefl' : ''}${glassViewSuffix(v)}${v.grid ? `|grid:${v.grid.key}` : ''}`;
 /** The reflective-glass variant applies to lit slot meshes only (the unlit path is the legacy layers' baked shade). */
 export const reflectOn = (v: CityVariant): boolean => !!v.reflect && v.lit && v.kind === 'slot';
 /** The record variant applies to lit facade chunks only (the unlit path has no derivative shade yet). */
@@ -466,6 +474,7 @@ const glassViewSuffix = (v: CityVariant): string => `${glassViewText(v) ? '|gvie
 export function variantDefines(v: CityVariant): Record<string, string> {
   const d: Record<string, string> = { CITY_SLOT_COUNT: String(SLOT_LAYER_COUNT) };
   if (v.kind === 'slot') d.CITY_SLOT = '';
+  if (v.lining) d.CITY_LINING = '';
   if (v.swap) d.CITY_SWAP = '';
   if (v.cellDebug && v.kind === 'chunk') { d.CELL_TIER_PROBE = ''; d.CELL_DEBUG_RHO = ''; if (v.cellDebug === 'under') d.CELL_DEBUG_UNDER = ''; }
   if (v.windows && v.kind === 'chunk') { d.CELL_TIER_PROBE = ''; d.CITY_WINDOW_SDF = ''; }
@@ -503,7 +512,7 @@ export function cityGridUniforms(grid?: WindowGridLook): CityGridUniforms {
 }
 
 /** The program key of a variant: lit variants differ only in uniforms beyond their kind; side is a material parameter. */
-export const cityProgramKey = (v: CityVariant) => (v.lit ? `city-look-v4|lit|${v.kind}${v.swap ? '|swap' : ''}${v.cellDebug ? `|dbg-${v.cellDebug}` : ''}${v.windows ? '|wsdf2' : ''}${v.farWindows && v.kind === 'chunk' ? '|fwin' : ''}${v.lodBias ? '|lodb' : ''}${v.aniso ? '|aniso' : ''}${v.taps ? '|taps' : ''}${recordsOn(v) ? '|frec' : ''}${reflectOn(v) ? '|grefl' : ''}${glassViewSuffix(v)}` : `city-look-v3|${variantKey({ ...v, side: 0, grid: undefined })}`);
+export const cityProgramKey = (v: CityVariant) => (v.lit ? `city-look-v4|lit|${v.kind}${v.lining ? '|lining' : ''}${v.swap ? '|swap' : ''}${v.cellDebug ? `|dbg-${v.cellDebug}` : ''}${v.windows ? '|wsdf2' : ''}${v.farWindows && v.kind === 'chunk' ? '|fwin' : ''}${v.lodBias ? '|lodb' : ''}${v.aniso ? '|aniso' : ''}${v.taps ? '|taps' : ''}${recordsOn(v) ? '|frec' : ''}${reflectOn(v) ? '|grefl' : ''}${glassViewSuffix(v)}` : `city-look-v3|${variantKey({ ...v, side: 0, grid: undefined })}`);
 
 const HIGHLIGHT_SRGB = 'vec3(1.0, 0.824, 0.122)';
 const HIGHLIGHT_LINEAR = 'vec3(1.0, 0.637, 0.0137)';
@@ -733,8 +742,23 @@ vGrid = 0.0;
 ${SHOP_INTERIOR_VERTEX_BODY}`;
 
 /** Suppressed vertex (hidden = 1: a landmark replaces this facade) leaves the clip volume. */
+/** How far a bay's lining is pushed back near the camera (m): past the far end of a joined room. */
+const LINING_PUSH_M = 14;
+/** Between these distances (m) the push fades out: far off, the lining is the bay's own dark mouth again. */
+const LINING_NEAR_M = 60, LINING_FAR_M = 90;
+/** Only the depth moves: the point keeps its place on the screen. */
+const LINING_PUSH = /* glsl */ `
+#ifdef CITY_LINING
+{
+  vec3 lining = (modelViewMatrix * vec4(position, 1.0)).xyz;
+  float liningD = max(length(lining), 0.1);
+  vec4 liningClip = projectionMatrix * vec4(lining * (1.0 + ${glslFloat(LINING_PUSH_M)} * (1.0 - smoothstep(${glslFloat(LINING_NEAR_M)}, ${glslFloat(LINING_FAR_M)}, liningD)) / liningD), 1.0);
+  if (gl_Position.w > 0.0 && liningClip.w > 0.0) gl_Position.z = liningClip.z / liningClip.w * gl_Position.w;
+}
+#endif`;
 const VERTEX_HIDE = /* glsl */ `
 vFacDist = length((modelViewMatrix * vec4(position, 1.0)).xyz);
+${LINING_PUSH}
 if (hidden > 0.5 && hidden < 1.5) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);`;
 
 const fragmentDecls = (windowSdf: string) => /* glsl */ `
@@ -825,6 +849,7 @@ windowSdf(cityUv, vLayer, 1.0 - cellFar, wsGlassGain(vTint * (wallGain * ${glslF
 cityC = roofTierColour(cityC, cityUv, vLayer, vFacDist);
 #endif
 cityG = cityGrain(cityC);
+${glassCutGlsl('cityM')}
 cityC *= mix(vec3(1.0), vTint, cityM.r) * mix(vec3(1.0), vAccent, cityM.g);
 }`;
 
@@ -1282,7 +1307,7 @@ export function createCityLook(THREE: any, options: CityLookOptions = {}): CityL
         }
         if (found.inferred && found.slot === 'slate' && !found.source) levelFacesAsFlatRoof(THREE, root, o, geometry, found.tint, hints);
         const previous = o.material;
-        o.material = material({ lit, kind: 'slot', uv: hasUv ? 'uv' : 'box', side: previous.side, ...(found.glassFinish === 'reflective' && lit ? { reflect: true } : {}), ...(found.grid && found.windowGrid && WINDOW_GRID_CELLS.has(SLOT_CELL[found.slot]) ? { grid: found.grid } : {}) });
+        o.material = material({ lit, kind: 'slot', uv: hasUv ? 'uv' : 'box', side: previous.side, ...(previous.userData?.canalhouseSurface === 'void' && oneShopOn() ? { lining: true } : {}), ...(found.glassFinish === 'reflective' && lit ? { reflect: true } : {}), ...(found.grid && found.windowGrid && WINDOW_GRID_CELLS.has(SLOT_CELL[found.slot]) ? { grid: found.grid } : {}) });
         o.userData.citySlot = { slot: found.slot, tint: found.tint, ...(found.source ? { source: found.source } : {}), ...(found.glassFinish ? { glassFinish: found.glassFinish } : {}), inferred: found.inferred, from: previous.name, layer: slotLayerOf(found.slot, hints) };
         if (!previous.userData?.[CITY_LOOK_SHARED]) previous.dispose();
         changed++;
