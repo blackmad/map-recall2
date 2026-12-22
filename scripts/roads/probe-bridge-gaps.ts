@@ -15,11 +15,12 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { join } from 'node:path';
-import { GroundStore, fromLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
+import { GroundStore, fromLocal, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
 import { buildCell, type BuiltCell } from '../../src/canalRecall/ownGround/groundCell.ts';
 import { isBridgeWay, prepareWays } from '../../src/canalRecall/ownGround/streets.ts';
 import { carrierKind, deckRelation, HitIndex, histogram, probeWay, summarise, APPROACH_M, type Sample, type WayGapSummary } from '../../src/canalRecall/ownGround/bridgeGaps.ts';
 import { RoadIndex } from '../../src/canalRecall/ownGround/roadSurfaces.ts';
+import { decodeLine } from '../../src/canalRecall/ownGround/parks.ts';
 import { registerHint } from '../../src/canalRecall/ownGround/bridgeKit.ts';
 
 const ROOT = 'public/data/extracts/amsterdam';
@@ -78,6 +79,26 @@ async function probe(): Promise<void> {
   writeFileSync(join(dir, `shard-${si}.json`), JSON.stringify({ shard: [si, sn], cells: keys.length, rows }));
 }
 
+type Box = readonly [number, number, number, number];
+/** How far a cell's own parts (land, water, quays, bridge decks) are taken to reach past its edge, and a way or area past its line, m. */
+const EDGE_M = 60, SIDE_M = 15;
+
+/**
+ * Whether cell `k` can draw anything inside `box`. A road, path or green is drawn whole by the cell holding its middle,
+ * so a cell can reach hundreds of metres past its edge (463 m at -7_2): its edge alone does not answer, its maps do.
+ */
+export async function drawsInto(store: GroundStore, k: string, box: Box): Promise<boolean> {
+  const meets = (x0: number, y0: number, x1: number, y1: number, m: number) => x0 - m <= box[2] && x1 + m >= box[0] && y0 - m <= box[3] && y1 + m >= box[1];
+  if (meets(...store.cellRect(k), EDGE_M)) return true;
+  const line = (points: Iterable<readonly number[]>) => {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const [x, y] of points) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+    return meets(x0, y0, x1, y1, SIDE_M);
+  };
+  const [osm, roads] = await Promise.all([store.osmCell(k), store.roadCell(k)]), local = (ps: readonly (readonly number[])[]) => ps.map(p => toLocal(p[0], p[1]));
+  return !!osm?.ways.some(w => line(local(w.g))) || !!osm?.areas.some(a => a.rings.some(r => line(local(r)))) || !!roads?.surfaces.some(q => line(decodeLine(q.r[0])));
+}
+
 /**
  * The bridge ways whose middle lies in `key` (optionally only `only`), probed in the cell and its neighbours as built
  * by `cell` (a cache over buildCell). One row per way.
@@ -93,12 +114,13 @@ export async function probeCell(store: GroundStore, key: string, cell: (k: strin
       return mid[0] >= x0 && mid[0] < x1 && mid[1] >= y0 && mid[1] < y1; // each way once, in its middle's cell
     });
     if (!ways.length) return rows;
-    const near: BuiltCell[] = [];
-    for (const k of GroundStore.neighbours(key)) if (store.covers(k)) near.push(await cell(k));
     let bx0 = Infinity, by0 = Infinity, bx1 = -Infinity, by1 = -Infinity;
     for (const w of ways) for (const [x, y] of w.points) { bx0 = Math.min(bx0, x); by0 = Math.min(by0, y); bx1 = Math.max(bx1, x); by1 = Math.max(by1, y); }
-    const pad = APPROACH_M + 30;
-    const index = new HitIndex(near, 2, undefined, [bx0 - pad, by0 - pad, bx1 + pad, by1 + pad]);
+    const pad = APPROACH_M + 30, box = [bx0 - pad, by0 - pad, bx1 + pad, by1 + pad] as const;
+    // Only the cells that draw here: a cell is 1 km square and takes ~15 s to build, and most ways lie well inside one.
+    const near: BuiltCell[] = [];
+    for (const k of GroundStore.neighbours(key)) if (store.covers(k) && await drawsInto(store, k, box)) near.push(await cell(k));
+    const index = new HitIndex(near, 2, undefined, box);
     const decks = GroundStore.neighbours(key).flatMap(k => store.decks(k));
     const flats = GroundStore.neighbours(key).flatMap(k => store.flatDecks(k));
     const deckAt = (x: number, y: number) => deckRelation(decks, flats, x, y);
