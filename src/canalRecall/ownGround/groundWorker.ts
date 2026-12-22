@@ -42,7 +42,7 @@ import { buildCell, cellTransferables, type BuiltCell, type CellDetail } from '.
 import { buildFarBlock, farColours, farTransferables, type FarColours } from './farRing.js';
 import { buildRoadsStandIn } from './roadsFirst.js';
 import { groundPalette, isRoadLookId, type GroundLook } from './groundLook.js';
-import { setKerbShadowRoadLook } from './roadSurfaces.js';
+import { kerbEndTones, setKerbShadowRoadLook } from './roadSurfaces.js';
 import { GroundBuildQueue, type RoadsJob } from './buildQueue.js';
 import { cellTileGrid, layerTiles, tileTransferables } from './cellTiles.js';
 import { decodeRoadCell, type RoadCell } from './roadCells.js';
@@ -76,7 +76,7 @@ let paving: PavingLooks | null = null;
 let bays: BayLines | null = null;
 async function withLooks(cell: BuiltCell, roads: { surfaces: readonly unknown[] } | null | undefined): Promise<BuiltCell> {
   if (!paving || !roads) return cell;
-  const surfaces = decodeRoadCell(roads as RoadCell).surfaces, layers = applyLooks(cell.layers, surfaces, await paving.of(cell.key, surfaces));
+  const surfaces = decodeRoadCell(roads as RoadCell).surfaces, layers = applyLooks(cell.layers, surfaces, await paving.of(cell.key, surfaces), kerbEndTones());
   return layers === cell.layers ? cell : { ...cell, layers };
 }
 let colours: FarColours | undefined;

@@ -147,12 +147,12 @@ const BUILD: Readonly<Record<GreenModelId, (k: Kit, lo: boolean) => void>> = {
   'climber-rose': (k, lo) => upTheWall(k, lo, 0.06),
   // Two metres of clipped garden hedge.
   hedge: (k, lo) => {
-    const g = lin(LEAF.deep[2]); k.box(-1.02, -0.26, 0, 1.02, 0.26, 1.2, g.map(v => v * 0.55) as unknown as V3, g);
-    const n = lo ? 50 : 210;
+    const g = lin(LEAF.deep[2]); k.box(-1.02, -0.26, 0, 1.02, 0.26, 1.2, g.map(v => v * 0.75) as unknown as V3, g);
+    const n = lo ? 50 : 270;
     for (let i = 0; i < n; i++) {
       const top = k.rnd() < 0.3, end = !top && k.rnd() < 0.2, s = k.rnd() < 0.5 ? -1 : 1, z = top ? k.rnd(1.18, 1.26) : k.rnd(0.06, 1.2), x = end ? s * 1.03 : k.rnd(-1, 1), y = top || end ? k.rnd(-0.27, 0.27) : s * 0.28;
       const out: V3 = top ? [0, 0, 1] : end ? [s, 0, 0.3] : [0, s, 0.3], col = lin(LEAF.deep[i % 4]).map(v => v * (top ? 1.05 : 0.62 + 0.36 * z / 1.2)) as unknown as V3;
-      k.leaf([x, y, z], [out[0] + k.rnd(-0.4, 0.4), out[1] + k.rnd(-0.4, 0.4), out[2] + k.rnd(-0.2, 0.4)], (lo ? 0.36 : 0.18) * k.rnd(0.8, 1.2), col, [out[0], out[1], out[2] + 0.3]);
+      k.leaf([x, y, z], [out[0] + k.rnd(-0.4, 0.4), out[1] + k.rnd(-0.4, 0.4), out[2] + k.rnd(-0.2, 0.4)], (lo ? 0.36 : 0.145) * k.rnd(0.8, 1.2), col, [out[0], out[1], out[2] + 0.3]);
     }
   },
   // A planted bed round a street tree, 4 m by 2 m, stone-edged.

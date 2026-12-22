@@ -71,6 +71,24 @@ const TURN: Readonly<Record<Bond, number>> = { herringbone: 90, running: 90, til
 
 export const NUDGE_MAX = 0.12;
 
+/** How much redder than green a colour is for its brightness: red asphalt about 0.085 on the photo, grey 0.013. */
+export const redness = (c: RGB): number => (c[0] - c[1]) / Math.max(1, 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]);
+/**
+ * Whether a cycle path of asphalt is grey: the road cells draw every cycle path red. The register's colour is a reading
+ * here (of 1,606 it calls grey 83 % are below 0.05 on the photo, of 6,592 red ones 18 %), so grey takes both. Without a word
+ * from the register the photo decides alone, and has to be plain: below 0.02 lie 61 % of the grey ones and 7 % of the red.
+ */
+export function greyCycle(kleur: string | null, seen: RGB | null): boolean {
+  if (kleur === 'Grijs' || kleur === 'Zwart') return !seen || redness(seen) < 0.05;
+  return kleur !== 'Rood' && kleur !== 'Geel' && !!seen && redness(seen) < 0.02;
+}
+const ROSE: RGB = [161, 136, 129];
+/** A tiled cycle path: grey 30 cm tiles towards the city's rose ones, as far as the photo is redder than the grey pavements round it. */
+export function cycleTile(look: SurfaceLook, seen: RGB | null, tile: RGB | null): SurfaceLook {
+  const k = seen && tile ? Math.max(0, Math.min(1, (redness(seen) - redness(tile)) / 0.03)) : 0.6;
+  return { ...look, rgb: look.rgb.map((v, i) => Math.round(v + (ROSE[i] - v) * k)) as unknown as RGB };
+}
+
 /** How warm a colour is for its brightness: brick about 0.15, grey tiles about 0.08 on the photo. */
 export const warmth = (c: RGB): number => (c[0] - c[2]) / Math.max(1, 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]);
 /**

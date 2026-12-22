@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { PackedMesh } from '../ownGround/groundCell.js';
 import { tileScan } from '../look/tileScan.js';
-import { applyLooks } from './applyLooks.js';
-import { NUDGE_MAX, brickOf, coverLook, coverOf, decodePaving, encodeLook, lookBytes, lookOf, redOf, runOf, sunlitPaving, surfaceKey, surveyOf, useOf } from './looks.js';
+import { applyLooks, lookLayer } from './applyLooks.js';
+import { type RGB, NUDGE_MAX, brickOf, coverLook, coverOf, cycleTile, decodePaving, encodeLook, greyCycle, lookBytes, lookOf, redOf, redness, runOf, sunlitPaving, surfaceKey, surveyOf, useOf } from './looks.js';
 
 test('brick and tiles take a look of their own', () => {
   assert.equal(brickOf('Straatbaksteen'), 'baked'); assert.equal(brickOf('Betonstraatstenen'), 'concrete');
@@ -68,4 +68,23 @@ test('a park path is asphalt or gravel where the register or the survey says so'
 test('the drawn tile is neutral, so the colour is the surface\'s own', () => {
   const t = tileScan(128); let sum = 0; for (let i = 0; i < t.length; i += 4) sum += t[i];
   assert.ok(Math.abs(sum / (t.length / 4) - 128) < 1);
+});
+
+test('a cycle path is grey where the register and the photo agree, or where the photo alone is plain', () => {
+  const grey: RGB = [150, 149, 144], red: RGB = [160, 146, 130];
+  assert.equal(greyCycle('Grijs', grey), true); assert.equal(greyCycle('Grijs', null), true); assert.equal(greyCycle('Grijs', red), false);
+  assert.equal(greyCycle('Rood', grey), false); assert.equal(greyCycle(null, grey), true); assert.equal(greyCycle(null, null), false);
+  assert.equal(lookLayer('cycle', coverLook('asphalt')), 'asphalt'); assert.equal(lookLayer('cycle', lookOf('tile', 'road')), 'pavingTile'); assert.equal(lookLayer('cycle', lookOf('baked', 'road')), 'klinker');
+  const plain = cycleTile(lookOf('tile', 'road'), grey, grey), rose = cycleTile(lookOf('tile', 'road'), red, grey);
+  assert.ok(redness(rose.rgb) > redness(plain.rgb) + 0.1);
+});
+
+test('the shadow at a kerb ends in the look of the surface beside it', () => {
+  const f = (v: number[]) => Float32Array.from(v), ends = { cycle: [0.7, 0.3, 0.25], asphalt: [0.5, 0.5, 0.55] };
+  const kerb: PackedMesh = { positions: f([1, 1, 0, 1, 2, 0, 1, 1.5, 0]), normals: f([0, 0, 1, 0, 0, 1, 0, 0, 1]), uvs: f([0, 0, 0, 0, 0, 0]), indices: Uint32Array.from([0, 1, 2]), colors: f([...ends.cycle, 1, 1, 1, ...ends.cycle]) };
+  const ring = [[0, 0], [4, 0], [4, 4], [0, 4]] as const, path = [{ h: 0, c: 'cycle', rings: [ring] }];
+  const tones = (look: ReturnType<typeof coverLook>, c = 'cycle') => [...applyLooks({ kerb }, [{ ...path[0], c }], new Map([[0, look]]), { ends, kerb: [180, 180, 180] }).kerb!.colors!].map(v => +v.toFixed(2));
+  assert.deepEqual(tones(coverLook('asphalt')), [...ends.asphalt, 1, 1, 1, ...ends.asphalt]);
+  assert.deepEqual(tones({ rgb: [90, 90, 90], mix: 0, bond: 'tile', turn: 0 }).slice(0, 6), [0.5, 0.5, 0.5, 1, 1, 1]);
+  assert.deepEqual(tones(coverLook('asphalt'), 'foot').slice(0, 3), ends.cycle);
 });
