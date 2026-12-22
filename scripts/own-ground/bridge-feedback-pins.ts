@@ -347,7 +347,7 @@ async function wayDip(readExtract: Read, opts: Record<string, boolean>, reg: (ty
 }
 export async function bankDipRegressions(readExtract: Read, check: Check): Promise<void> {
   for (const reg of BANK_DIPS) {
-    const off = reg.off ?? { bankClimb: false }, d = await wayDip(readExtract, {}, reg), was = await wayDip(readExtract, off, reg);
+    const off = reg.off ?? { bankClimb: false }, d = await wayDip(readExtract, {}, reg), was = await wayDip(readExtract, { ...off, dryWayDecks: false }, reg); // a deck drawn from its crossing record has no climb to switch off (7382983)
     check(d !== null && d <= reg.maxDipM, `OSM ${reg.way} (${reg.label}): the crossing dips ${d?.toFixed(2) ?? 'n/a'} m under the bank tops' line (<= ${reg.maxDipM})`);
     check(was !== null && was >= reg.pinMinM, `OSM ${reg.way}: without ${Object.keys(off).join(', ')} ${was?.toFixed(2) ?? 'n/a'} m (>= ${reg.pinMinM}, the pin is live)`);
   }
@@ -466,10 +466,12 @@ export async function round396Regressions(readExtract: Read, check: Check): Prom
 
 /**
  * Lane fb-ground2-20261120 (4c1344ce, the Doelensluis terrace): where the drawn ground meets open water (a 'hole' beside a
- * drawn top on a 0.25 m grid), a quay face must stand within FACE_NEAR_M of the boundary. Returns the boundary points and
+ * drawn top on a 0.25 m grid), a quay face, or the bridge's own side, must stand within FACE_NEAR_M of the boundary. Returns the boundary points and
  * those with no face (the plein's edge read as a slab floating at street height).
  */
 export const FACE_NEAR_M = 0.4;
+/** A bridge body triangle counts as a face from this height on. */
+const FACE_STANDS_M = 0.4;
 /** The Doelensluis terrace's edge over the Amstel (BRU0220): measured 2026-11-20, 2 of 15 bare / 34 of 34 without wetFaces. */
 export const DOELENSLUIS_FACE = { label: 'Doelensluis, the terrace edge over the Amstel (4c1344ce)', at: [4.893858, 52.367682] as [number, number], half: 4, maxBare: 4, pinMin: 20 };
 export async function faceGaps(readExtract: Read, opts: Record<string, boolean>, at: [number, number], half: number): Promise<{ edge: number; bare: number }> {
@@ -480,11 +482,13 @@ export async function faceGaps(readExtract: Read, opts: Record<string, boolean>,
   const cells: { cell: ReturnType<typeof buildCell>; rect: readonly number[] }[] = [];
   for (const k of keys) if (st.covers(k)) cells.push({ cell: buildCell(await st.cellInput(k, 0)), rect: st.cellRect(k) });
   const segs: number[] = [];
-  for (const { cell } of cells) {
-    const m = cell.layers.quay;
+  for (const { cell } of cells) for (const layer of ['quay', 'deckBody'] as const) {
+    const m = cell.layers[layer];
     if (!m) continue;
     const p = m.positions, idx = m.indices;
-    for (let t = 0; t < idx.length; t += 3) for (const [u, v] of [[0, 1], [1, 2], [2, 0]]) {
+    // The bridge's own side closes the edge as a quay does, where it stands (since 2026-12-20 the ground runs up to the bridge there).
+    const stands = (t: number) => { const z = [0, 1, 2].map(v => p[idx[t + v] * 3 + 2]); return Math.max(...z) - Math.min(...z) >= FACE_STANDS_M; };
+    for (let t = 0; t < idx.length; t += 3) if (layer === 'quay' || stands(t)) for (const [u, v] of [[0, 1], [1, 2], [2, 0]]) {
       const a = idx[t + u] * 3, b = idx[t + v] * 3;
       if (Math.max(p[a], p[b]) < cx - half - 1 || Math.min(p[a], p[b]) > cx + half + 1 || Math.max(p[a + 1], p[b + 1]) < cy - half - 1 || Math.min(p[a + 1], p[b + 1]) > cy + half + 1) continue;
       segs.push(p[a], p[a + 1], p[b], p[b + 1]);

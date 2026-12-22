@@ -29,7 +29,10 @@ Main was last fully green at 528aa2992 (19 Dec). Each red was a real fault or a 
   - *Coentunnelcircuit 7377715:* one registered deck anywhere in a cell switched `carryLand` for the whole cell; now only near a registered deck or one over streets (BRU0095 over the Westerdokskade too).
   - *Piet Kranenbergpad (Jan Wilsbrug):* a light bridge's lift (#523) took the grass beside it up by 1 m. Green within a light bridge's
     reach lies on its bank (`onGreen`); paths keep the lift. Ground float 469 → 372 m2 (limit 400).
-  - *Lelylaan 7382983:* the slip is drawn from its record now, so the "without the fix" side of that pin switches the records off.
+  - *Lelylaan 7382983:* the slip is drawn from its record now, so the "without the fix" side of that pin switches the records off (7382973 the same).
+  - *Doelensluis:* since #509 the ground runs up to the bridge there; its own side closes the edge, and the check counts that as a face.
+- **`check:landmark-inventory` "shallow git clone" on every pull request:** in Actions, Playwright fetches a pull request's base commit with `--depth=1` for
+  its report, which makes the full clone shallow for whatever runs after it. `captureGitInfo: { diff: false }` in `playwright.config.ts`.
 
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
