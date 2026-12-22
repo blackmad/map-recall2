@@ -3,6 +3,47 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The street markets are always open",
+      "text": "The Albert Cuyp, Ten Kate, Dapper, Westerstraat, Noordermarkt and Lindengracht markets now stand on every ride, at any hour. The stalls have heaped fruit, flowers, cheese, fish and clothes, and the Cuyp has its poffertjes stand. On the Ten Katestraat you can find the entrance to De Hallen.",
+      "where": [
+        4.89362,
+        52.35558
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-street-markets-cuyp-before.jpg",
+          "alt": "Market stalls with plain boxes in front of blank white sheets",
+          "caption": "Albert Cuypmarkt — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-street-markets-cuyp-after.jpg",
+          "alt": "The same market with fruit, hats, bags, a cheese stall and coloured awnings",
+          "caption": "Albert Cuypmarkt — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-street-markets-tenkate-before.jpg",
+          "alt": "Green parasols over tables with coloured blocks",
+          "caption": "Ten Katemarkt — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-street-markets-tenkate-after.jpg",
+          "alt": "Green parasols over buckets of flowers and crates of fruit",
+          "caption": "Ten Katemarkt — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-street-markets-hallen-before.jpg",
+          "alt": "A plain passage through a brick house",
+          "caption": "De Hallen, Ten Katestraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-street-markets-hallen-after.jpg",
+          "alt": "The passage under a white board reading De Hallen Amsterdam, entree",
+          "caption": "De Hallen, Ten Katestraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Plants and benches along the Van Houweningenstraat",
       "text": "The pots, shrubs, climbing plants, benches and scooters on the Van Houweningenstraat now stand where they stood on the 2024 street photos. It is the first street to get them.",
       "where": [
