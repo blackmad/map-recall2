@@ -1,5 +1,23 @@
 # Canal Recall — what is built
 
+## Ride notes of 22 December: alleys, shops on the wrong street, floating terraces (2026-12-22)
+
+David's 11 notes from the ride on build ac11bc3; these three causes were nobody's, the rest went to their lanes.
+
+- **Alleys (9f736f75, Zwartehandsteeg, "let me bike here"):** a footway enters the cycling graph only when OSM grants bikes on it, so most
+  steegjes were closed. `routing/alleys.ts` admits public outdoor footways named -steeg or -gang, 15 m and up, joined to the graph at both ends (an end
+  on the pavement is carried up to 9 m on to the road's line): 25, plus the private Zwartehandsteeg and Blaeustraat by name. Not opened: 6,400
+  other named footways, private gangen, passages through buildings. `scripts/routing/stage-alleys.ts` writes `alleys-v1.json`; `?alleys=0` off.
+  Pinned in `check-canal-car.ts` (Zwartehandsteeg 66 of 70 m blocked before, 0 after; Zoutsteeg 54 of 67, 0).
+- **Shops on the wrong street (1e6caf10, "is this really a red light window here?"):** the window is real, on the Spuistraat (no. 37). BAG traces
+  that wall as 1.3 + 1.0 + 2.2 m, each under the 2.5 m a front needs, so it was drawn 19 m further, on Nieuwezijds Voorburgwal. A wall now counts by
+  its whole run (`retailHosting.ts` `frontWallLen`), the run's line comes from its longest piece, and a short piece's plain wall is split so no brick
+  shows through. A census on the footprints put the fault at 72 shops on the wrong wall and 118 with no front. On three centre tiles: 27 more
+  fronts, brick showing through fronts 152 to 129; fronts over 20 cm past their own building 99 to 116. `?shopRunWall=0` off.
+- **Floating terraces (3fee40d1, Beursplein):** every set stood 15 cm over the relief, the height of raised paving, also where none is drawn. Each
+  unit now carries its level (`terraces/level.ts`: paving, carriageway, bare ground): 4,905 of 16,950 units come down. Over 8 cm in the air in the
+  busiest cells: 26 % before, 6 % after. Run `scripts/terraces/level-units.ts` after a terraces build (`--check` fails on a stale level).
+
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
 30 random streets beside their panoramas (seed 771). Ground and shop faults went to their lanes; these three were fixed.
