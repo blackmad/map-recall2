@@ -1,5 +1,24 @@
 # Canal Recall — what is built
 
+## Random rides, round 4, and checks that only let faults fall (2026-12-22)
+
+David: "keep riding the city looking for faults, keep building up self-policing gates". 29 random streets (seed 20261). Shop, sign and ground faults
+went to their threads. Each fault fixed here came with a count over the city that may only fall (`scripts/lib/ratchet.ts`, `test:self-policing`).
+
+- **Floor bands that stop at a house edge (`check:band-steps`):** on Edmond Halleylaan, IJburg, one house (0363100012066012) had white slab edges and
+  its neighbours none; the panorama shows a row of single designs without any. David's note 85ec8220 was the same fault inside a terrace, fixed then
+  for `string-courses` and `floor-cornices` only. Now `floor-slab-edges` and `ribbon-bands` roll and sit on the terrace too (`RUN_BAND_IDS`), and a
+  house in no terrace that shares a party wall never rolls them (`loneInRow`, `LONE_BAND_IDS`; a stated band still draws). Two more causes the count
+  showed: a house one storey short under the same wall top lost its top band, and a house with two street walls spent its triangles on the first one.
+  On four tiles (6,237 party walls): 1,453 steps inside terraces before; 456 with the single houses counted as well; 293 after. What is left is mostly
+  described houses beside generic ones and houses of another period. The gate runs those four tiles (70 s); `-- --all` counts the city.
+- **Chains in made-up colours (`check:brand-looks`):** the chain table falls back on a black board when no logo or colour was found, and says so
+  nowhere. 18 chains read by eye on open panoramas (`EYE_READ_BOARDS`): eight are not white on black (RataPlan, De Stadsfiets, MultiVlaai, Manfield,
+  Yoyo, Joe & the Juice, Keukenconcurrent, Pieter Bas...). Six more had a known colour but drew their trade's look (`CHAINS_OWN_FRONT`). 38 chains, 105
+  shops are left on the list.
+- **Farms hanging over the fields (Bloemendalergouw 52.40784, 5.03363):** baked buildings are lifted within a radius the relief does not fill, and one
+  whose ground has not loaded stood at 0, 2.5 m over the polder. It now stands at its cell's median base until its own comes (`BakedCoarse.standIn`).
+
 ## The Gideon corner, and sign letters drawn as blocks (2026-12-22)
 
 David on the round-corner picture: "gideon is cutting into the building and not getting the vibe".

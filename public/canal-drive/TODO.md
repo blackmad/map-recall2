@@ -335,6 +335,13 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - Offices get house doors (David Ricardostraat).
 - Units with un-hipped ends in a hipped row (`hipFreeEnds`) have the gable-foot fix in the generator only; their published GLBs are not patched.
 
+## Checks that only let faults fall: what is left (P1, 2026-12-22) — HISTORY "Random rides, round 4"
+
+- `check:brand-looks`: 38 chains (105 shops) still have no colour we can state. Read their boards on open panoramas into `EYE_READ_BOARDS`.
+- `check:band-steps`: 293 steps left on the four gate tiles, mostly a described house beside generic ones. The whole city has not been counted yet (`--all`).
+- Empty shop bays in the prebuilt cells have no check: `scripts/retail-ground/seethrough-bay-census.ts` takes over five minutes for one busy tile.
+- Lead: one business drawn as two kinds of shop (Tours & Tickets, Chipsy King, Soup en Zo, Le Smash, Poke Perfect, Sushito).
+
 ## Low-poly landmark upgrade: what is left (2026-12-17, updated 2026-12-20)
 
 The 26 models are on main (HISTORY "Low-poly Antigravity landmarks upgraded"). Left:
