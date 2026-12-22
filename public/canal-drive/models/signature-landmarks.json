@@ -6435,22 +6435,22 @@
         "depthMetres": 87.82855987548828,
         "depthCoverage": 1.530114283545092
       },
-      "triangles": 37876,
-      "bytes": 490388,
+      "triangles": 38388,
+      "bytes": 497180,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "2ce875ac19bdd7c6",
+        "sourceHash": "87bbbc9adbe2d2b4",
         "buildVersion": 3,
-        "bytes": 253792,
-        "triangles": 15853,
+        "bytes": 255316,
+        "triangles": 15947,
         "far": true
       },
       "lod2": {
-        "sourceHash": "2ce875ac19bdd7c6",
+        "sourceHash": "87bbbc9adbe2d2b4",
         "buildVersion": 6,
-        "bytes": 23948,
-        "triangles": 882,
-        "cap": 900
+        "bytes": 21868,
+        "triangles": 761,
+        "cap": 800
       },
       "heightMetres": 36,
       "galleryView": {
@@ -6949,7 +6949,7 @@
         "max": [
           26.736995697021484,
           18.399999618530273,
-          15.180292129516602
+          19.899999618530273
         ]
       },
       "placement": {
@@ -6965,17 +6965,17 @@
       "extent": {
         "widthMetres": 49.20699501037598,
         "heightMetres": 18.399999618530273,
-        "depthMetres": 24.91777801513672,
-        "depthCoverage": 1.0513567925595564
+        "depthMetres": 29.63748550415039,
+        "depthCoverage": 1.2504955971694385
       },
-      "triangles": 3646,
-      "bytes": 58348,
+      "triangles": 3682,
+      "bytes": 58856,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "1fe8e3d60ca4e851",
+        "sourceHash": "10cc6c04f32e94c6",
         "buildVersion": 6,
-        "bytes": 11988,
-        "triangles": 418
+        "bytes": 12124,
+        "triangles": 454
       },
       "materialOverrides": {
         "brick": "#8f5f4c",
@@ -6995,10 +6995,10 @@
         "phi": 1.4
       },
       "lod1": {
-        "sourceHash": "1fe8e3d60ca4e851",
+        "sourceHash": "10cc6c04f32e94c6",
         "buildVersion": 2,
-        "bytes": 30192,
-        "triangles": 985
+        "bytes": 30832,
+        "triangles": 1028
       }
     },
     "de-hallen": {

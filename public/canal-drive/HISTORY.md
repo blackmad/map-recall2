@@ -150,6 +150,14 @@ From David's picture review of 22 December and his ride note 4f960194.
   toward the eye by a hair that grows with its material's rank (wall, stone, glass, door, frame), at most 1.8 cm, so the trim always wins. The audit still
   refuses new ones.
 
+## The Rabozaal's front stage and three back wings of De Papegaai (2026-12-22)
+
+`check:hidden-houses` failed after the rebuild of this morning: the old block of the Stadsschouwburg had covered the corner between it and the Melkweg, the
+exact model left it empty. 3DBAG and the photos from the Lijnbaansgracht (TMX7316010203-001974_pano_0000_000980, -000705_pano_0000_002155) show a stage of
+24 by 14 m and 31 m high there, in front of the tower and lower than it, with the window row the model had on the tower. It is in `stadsschouwburg-builder.ts`
+now, with the 28 m wing beside it, so the pand of the theatre leaves the known list (122 m² to none). The Melkweg's glass entrance on the quay (31 m²) is
+still not drawn. De Papegaai got its three lower back wings. The theatre skips the lod2 silhouette guard: broad blocks, 88 KB uncapped, 22 KB capped.
+
 ## Upstairs windows above shops are back (2026-12-22)
 
 "No half windows beside shopfronts" (this morning, `partyWallStoreys.ts` cutColumns) draws a house window plain where a shopfront ends in the middle of it.

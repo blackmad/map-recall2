@@ -1016,16 +1016,16 @@
     }
   },
   "stadsschouwburg": {
-    "sourceHash": "2ce875ac19bdd7c6",
+    "sourceHash": "87bbbc9adbe2d2b4",
     "buildVersion": 3,
-    "bytes": 253792,
-    "triangles": 15853,
+    "bytes": 255316,
+    "triangles": 15947,
     "lod2": {
-      "sourceHash": "2ce875ac19bdd7c6",
+      "sourceHash": "87bbbc9adbe2d2b4",
       "buildVersion": 6,
-      "bytes": 23948,
-      "triangles": 882,
-      "cap": 900
+      "bytes": 21868,
+      "triangles": 761,
+      "cap": 800
     },
     "far": true
   },
@@ -1088,15 +1088,15 @@
   },
   "de-papegaai": {
     "lod2": {
-      "sourceHash": "1fe8e3d60ca4e851",
+      "sourceHash": "10cc6c04f32e94c6",
       "buildVersion": 6,
-      "bytes": 11988,
-      "triangles": 418
+      "bytes": 12124,
+      "triangles": 454
     },
-    "sourceHash": "1fe8e3d60ca4e851",
+    "sourceHash": "10cc6c04f32e94c6",
     "buildVersion": 2,
-    "bytes": 30192,
-    "triangles": 985
+    "bytes": 30832,
+    "triangles": 1028
   },
   "de-hallen": {
     "sourceHash": "9e8db7f5ee0cd59e",

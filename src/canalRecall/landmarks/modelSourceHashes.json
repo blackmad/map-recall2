@@ -1,5 +1,5 @@
 {
-  "toolchain": "ebf68e66de9fa55c3418685b30e7955040bfe1ab848af67dc4cb1b045c38cc7f",
+  "toolchain": "5d4694f959d8d8054498b4a73aa069672c9c3c5895de052d56e5b65087370d88",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -173,7 +173,7 @@
     "de-nederlandsche-bank": "27c1391dc2e4fdbbf62e47cb75d854c9aa8ae2fa284c3132111a6fa364671e50",
     "de-nieuwe-liefde": "96c5389c98425d6eb9f2cb37e4dce5c06b594b8e7f9876950c90e60ab663edc8",
     "de-otter": "877b5d277ebfd2c7e35bee964b868c984e40798df39acff313d97617936f908a",
-    "de-papegaai": "fc7121e552f8da549c7a96dfb37fc6abd96194873250f173702235fe559684ab",
+    "de-papegaai": "ea0e5401c89746906abea00e759f885b0abaa5efd320df9c344db749623ae48a",
     "de-piramides": "b83a741b668c02b3bad83d712fa0b31097e462de2748786f80d2521834c1507e",
     "de-rede": "0570dbb598030c0826c18f4911ca3061495442f1a675ed8f1deb74996b77cb45",
     "de-roos": "298ffe21d2df8c386456f30b6540efafc65d66ac51adcfab52fccffa17c7eee5",
@@ -836,7 +836,7 @@
     "stadsbank-van-lening": "a22765492c7e00b1dd19acf2fbf4accb289556ed309254f7718df439216b891f",
     "stadsloket-nieuw-west": "84b8fcc8b221c651dffff6c37c9feab8b2af008c8a0853d9f0e159ce18ae3bb1",
     "stadsloket-zuid": "ba19a987c53505010e14e2e22065b0931109b04d3ff4812cff5fe63a73ddee3d",
-    "stadsschouwburg": "775088c7b938003c41a82caa3dafb195c14642d53bb27d70ffa3b4491474c6e6",
+    "stadsschouwburg": "14ee66e484788121ec180878df4c0d3432852f8d276b66e0b905ab05f1757c2a",
     "stationsplein-paviljoens": "72a3404ec761f02f8ae3a97bdccefd165b03140a24645d4ba71faaadbd4d0b4b",
     "stedelijk-museum": "8e507a1bbedc534f33924306974f11e2265e394797184765803fa668e98be6ff",
     "straat-museum": "f5e52d8895a42ebef097035e91391040336f392416d269b8e89370cfa3127546",
