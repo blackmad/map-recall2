@@ -925,16 +925,17 @@
   }
  },
  "scheepvaarthuis": {
-  "sourceHash": "cbaf7d141ccf0ad1",
+  "sourceHash": "79f751f449c3dedb",
   "buildVersion": 3,
-  "bytes": 253228,
-  "triangles": 15784,
+  "bytes": 323568,
+  "triangles": 22174,
   "far": true,
   "lod2": {
-   "sourceHash": "cbaf7d141ccf0ad1",
+   "sourceHash": "79f751f449c3dedb",
    "buildVersion": 6,
-   "bytes": 14824,
-   "triangles": 621
+   "bytes": 18880,
+   "triangles": 799,
+   "cap": 800
   }
  },
  "het-schip": {
@@ -1098,16 +1099,17 @@
   }
  },
  "hart-museum": {
-  "sourceHash": "1f84e022366dd79f",
+  "sourceHash": "bcbafc4a8257d491",
   "buildVersion": 3,
-  "bytes": 198228,
-  "triangles": 12594,
+  "bytes": 142592,
+  "triangles": 11395,
   "far": true,
   "lod2": {
-   "sourceHash": "1f84e022366dd79f",
+   "sourceHash": "bcbafc4a8257d491",
    "buildVersion": 6,
-   "bytes": 31288,
-   "triangles": 666
+   "bytes": 24804,
+   "triangles": 1103,
+   "cap": 700
   }
  },
  "amsterdam-museum": {
@@ -1160,15 +1162,17 @@
   }
  },
  "portuguese-synagogue": {
-  "sourceHash": "77a79d26675ebeba",
-  "buildVersion": 2,
-  "bytes": 54140,
-  "triangles": 2797,
+  "sourceHash": "469820cdef7365f6",
+  "buildVersion": 3,
+  "bytes": 170112,
+  "triangles": 10468,
+  "far": true,
   "lod2": {
-   "sourceHash": "77a79d26675ebeba",
+   "sourceHash": "469820cdef7365f6",
    "buildVersion": 6,
-   "bytes": 9528,
-   "triangles": 380
+   "bytes": 17296,
+   "triangles": 566,
+   "cap": 600
   }
  },
  "homomonument": {
@@ -3597,16 +3601,17 @@
   }
  },
  "hotel-de-l-europe": {
-  "sourceHash": "5a03c36f0be13141",
+  "sourceHash": "8789d7e3d8fa2c2b",
   "buildVersion": 3,
-  "bytes": 310260,
-  "triangles": 19830,
+  "bytes": 218380,
+  "triangles": 12596,
   "far": true,
   "lod2": {
-   "sourceHash": "5a03c36f0be13141",
+   "sourceHash": "8789d7e3d8fa2c2b",
    "buildVersion": 6,
-   "bytes": 20172,
-   "triangles": 746
+   "bytes": 13232,
+   "triangles": 405,
+   "cap": 700
   }
  },
  "trippenhuis": {
@@ -6063,15 +6068,17 @@
   }
  },
  "industrieele-groote-club": {
-  "sourceHash": "55d60746e50d2bff",
-  "buildVersion": 2,
-  "bytes": 71160,
-  "triangles": 3570,
+  "sourceHash": "88ab106e26deef42",
+  "buildVersion": 3,
+  "bytes": 259212,
+  "triangles": 15196,
+  "far": true,
   "lod2": {
-   "sourceHash": "55d60746e50d2bff",
+   "sourceHash": "88ab106e26deef42",
    "buildVersion": 6,
-   "bytes": 11360,
-   "triangles": 433
+   "bytes": 16816,
+   "triangles": 553,
+   "cap": 700
   }
  },
  "splendor": {
@@ -7327,16 +7334,17 @@
   }
  },
  "tweede-hugo-de-grootstraat-43": {
-  "sourceHash": "b8ad024bd72ab167",
+  "sourceHash": "9a8aaa7f47c88bdc",
   "buildVersion": 3,
-  "bytes": 130868,
-  "triangles": 7989,
+  "bytes": 122804,
+  "triangles": 7268,
   "far": true,
   "lod2": {
-   "sourceHash": "b8ad024bd72ab167",
+   "sourceHash": "9a8aaa7f47c88bdc",
    "buildVersion": 6,
-   "bytes": 32448,
-   "triangles": 1497
+   "bytes": 18048,
+   "triangles": 578,
+   "cap": 600
   }
  },
  "panamalaan-10": {

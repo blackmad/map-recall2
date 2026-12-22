@@ -27,7 +27,7 @@
   "groundAltitudeMetres": 0,
   "facingOffsetDegrees": 0,
   "materialOverrides": {
-    "brick": "#bb6a50",
+    "brick": "#af6858",
     "red": "#9a6955",
     "stone": "#e6dcc6",
     "frame": "#f4f1e8",

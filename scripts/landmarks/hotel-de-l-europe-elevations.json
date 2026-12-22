@@ -26,15 +26,15 @@
         {
           "row": 0,
           "rowSizes": "mixed",
-          "evidence": "TMX7316010203-001975_pano_0000_001289 (2021-01-22), heading 330",
+          "evidence": "TMX7316010203-001975_pano_0000_001289 (2021-01-22), heading 335: widths scaled from the picture against the 8.9 m section, frames included",
           "openings": [
             {
               "kind": "narrow window",
-              "w": 0.8
+              "w": 1.0
             },
             {
               "kind": "three-light window",
-              "w": 2.0
+              "w": 2.2
             },
             {
               "kind": "oriel glass",
@@ -45,15 +45,15 @@
         {
           "row": 1,
           "rowSizes": "mixed",
-          "evidence": "TMX7316010203-001975_pano_0000_001289 (2021-01-22), heading 330",
+          "evidence": "TMX7316010203-001975_pano_0000_001289 (2021-01-22), heading 335: widths scaled from the picture against the 8.9 m section, frames included",
           "openings": [
             {
               "kind": "narrow window",
-              "w": 0.8
+              "w": 1.0
             },
             {
               "kind": "three-light window",
-              "w": 2.0
+              "w": 2.2
             },
             {
               "kind": "oriel glass",
@@ -64,15 +64,15 @@
         {
           "row": 2,
           "rowSizes": "mixed",
-          "evidence": "TMX7316010203-001975_pano_0000_001289 (2021-01-22), heading 330",
+          "evidence": "TMX7316010203-001975_pano_0000_001289 (2021-01-22), heading 335: widths scaled from the picture against the 8.9 m section, frames included",
           "openings": [
             {
               "kind": "narrow window",
-              "w": 0.8
+              "w": 1.0
             },
             {
               "kind": "three-light window",
-              "w": 2.0
+              "w": 2.2
             },
             {
               "kind": "window over oriel",
@@ -264,11 +264,11 @@
         {
           "row": 0,
           "rowSizes": "mixed",
-          "evidence": "TMX7316010203-001975_pano_0000_001297 (2021-01-22), heading 100",
+          "evidence": "TMX7316010203-001975_pano_0000_001297 (2021-01-22), heading 100: an oblique view, so the order and kinds are read and the widths are estimates",
           "openings": [
             {
               "kind": "oriel front light",
-              "w": 0.9
+              "w": 1.0
             },
             {
               "kind": "canted side light",

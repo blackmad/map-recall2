@@ -349,10 +349,6 @@
    "poke": 1,
    "outside": 10
   },
-  "hotel-de-l-europe": {
-   "poke": 2,
-   "outside": 57
-  },
   "hotel-jakarta": {
    "poke": 14,
    "outside": 15
@@ -637,7 +633,7 @@
   },
   "portuguese-synagogue": {
    "poke": 1,
-   "outside": 3
+   "outside": 1
   },
   "posthoornkerk": {
    "poke": 1,
@@ -676,9 +672,6 @@
    "float": 7,
    "poke": 1,
    "outside": 8
-  },
-  "scheepvaarthuis": {
-   "outside": 87
   },
   "scheepvaartmuseum": {
    "outside": 11
