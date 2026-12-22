@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cameraFrame, metresPerPixel } from '../ownMap/mapCamera';
+import { isAerialView } from '../rendererShared/aerialView';
 import { easeSpeedToCap, fpsSpeedScaleFromQuery, FPS_SPEED_SCALE, camViewRequested, clearBackM, clearTowardRoad, fpsPose, fpsRequested, nextCamView, FPS_EYE_HEIGHT_M, headBobM, stepFpsYaw, wrapDeg, zoomForMetresPerPixel } from './fpsCamera';
 
 const LAT = 52.3702;
@@ -32,6 +33,16 @@ test('a lower pitch ceiling and a bob lift are honoured', () => {
   const pose = fpsPose({ rider: [4.88, LAT], bearingDeg: 0, viewportHeightPx: 900, maxPitchDeg: 80, bobM: 0.02 });
   assert.equal(pose.pitch, 80);
   close(pose.eye.heightM, FPS_EYE_HEIGHT_M + 0.02, 1e-9);
+});
+
+// Eggertstraat on a phone, 2026-12-22: the chase camera's zoom with first person's pitch read as a view from the air, and the
+// Nieuwe Kerk never rose to the ground that had arrived late (ownWorldView.ts `eyeZoom`).
+test('first person is never a view from the air, on any screen height', () => {
+  for (const h of [360, 640, 844, 900, 1600]) {
+    const pose = fpsPose({ rider: [4.8925, LAT], bearingDeg: 335, viewportHeightPx: h });
+    assert.equal(isAerialView(pose.zoom, pose.pitch, LAT), false, `${h} px`);
+  }
+  assert.equal(isAerialView(16.5, 85, LAT), true, 'a phone chase zoom at that pitch does, so the two must not be mixed');
 });
 
 test('zoom round-trips', () => {

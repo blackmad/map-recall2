@@ -15,6 +15,9 @@
 - **The foot follows the street (`landmarks/footDrape.ts`):** a model stands on the lowest ground under it, so on a slope its own floor is up to half
   a metre under the paving and the foot sank with it. The low brick vertices are measured against the relief once that is there (at most 3 ms
   for the largest model in the centre).
+- **Found on the way, phones in first person:** `ownWorldView` judged "is this a view from the air" by the chase camera's zoom and first person's level
+  pitch. On a phone's tall screen that says yes, and from the air the ground heights are held back. Models, furniture and trees that had loaded
+  before the ground then stood too low for the whole ride (the Nieuwe Kerk by 0.22 m). It now uses the zoom of the eye that draws.
 - `?edges=0` turns all of it off.
 
 ## Livelier light, compressed textures and scanned brick and clinker (2026-12-22, De Clercqstraat first)
