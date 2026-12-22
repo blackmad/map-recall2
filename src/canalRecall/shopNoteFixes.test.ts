@@ -30,6 +30,7 @@ test('the published shop extract carries every ride-note fix (re-run scripts/ret
     const r = ext.buildings[f.pand];
     if (f.row) assert.deepEqual([ext.templates[r[0]], r[3], ext.names[f.pand]], [f.row.template, f.row.word, f.row.word.startsWith('@') ? undefined : f.row.word], `${f.note} ${f.place}`);
     if (f.refine) assert.equal(ext.refine[f.pand], f.refine, f.note);
+    if (f.layout) assert.deepEqual(ext.units[f.pand].map((u: unknown[]) => [ext.templates[u[0] as number], ...u.slice(1)]), f.layout.map(u => [u.template, ...u.s, u.word]), `${f.note} layout`);
   }
 });
 

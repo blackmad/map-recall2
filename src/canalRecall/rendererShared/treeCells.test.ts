@@ -5,7 +5,7 @@ import test from 'node:test';
 import * as THREE from 'three';
 import { TreeInstanceCache, compileTreeSource, compileTreeSourceSliced, type TreeEmit, type TreeInstanceItem } from './treeInstances';
 import { treesReachFlag, treesSegCullFlag } from './treeHook';
-import { BatchCull, CellSource, GroupBatch, TreeCellSet, cellOf, segSide, reachKeep, treeRank, REACH_BANDS, compileCellSource, growBox, treesAerialCellsFlag, treesTilesFlag, TREE_CELL_M } from './treeCells';
+import { treeIdleBudgetMs, BatchCull, CellSource, GroupBatch, TreeCellSet, cellOf, segSide, reachKeep, treeRank, REACH_BANDS, compileCellSource, growBox, treesAerialCellsFlag, treesTilesFlag, TREE_CELL_M } from './treeCells';
 
 type Tree = { lng: number; lat: number; kind: number };
 const emit: TreeEmit<Tree> = (tree, push) => {
@@ -360,4 +360,13 @@ test('a sync deadline (?loadSlice trees) places one cell per late call and ends 
   // A deadline not reached: one call, as without it.
   const roomy = new TreeCellSet(false); roomy.addSource(src);
   assert.deepEqual(roomy.sync(view, view, null, null, null, 0, 600, null, true, Infinity, null, 10, () => 1), w);
+});
+
+test('a machine with no idle time still compiles its trees', () => {
+  const idle = (ms: number) => ({ didTimeout: false, timeRemaining: () => ms }), late = { didTimeout: true, timeRemaining: () => 0 };
+  assert.equal(treeIdleBudgetMs(idle(10), true, 16), 0.8, 'a frame with idle time: as before');
+  assert.equal(treeIdleBudgetMs(idle(10), false, 16), 3);
+  assert.equal(treeIdleBudgetMs(idle(0), true, 16), 0.3);
+  assert.equal(treeIdleBudgetMs(late, true, 250), 5, 'timed out: 2 % of the wait');
+  assert.equal(treeIdleBudgetMs(late, true, 5000), 12, 'and never a long hitch');
 });
