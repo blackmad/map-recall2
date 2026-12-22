@@ -16,6 +16,7 @@
 // `UNIMPLEMENTED` and answers as a no-op until its step lands (overlays,
 // labels, landmarks, trees: steps 4–5, lane L5).
 
+import { DEFAULT_CENTRE, headingCentre, linkedStart } from './startCentre.js';
 import { framePhases } from './framePhases';
 import { hitchBegin, hitchEnd, hitchRecorder, PH } from './hitchRecorder';
 import { chooseTier, retier, TIER_RECHECK_AFTER_MS, TIER_SETTINGS, type QualityTier } from '../renderGovernor';
@@ -515,7 +516,7 @@ export class OwnWorldView implements WorldViewOracles {
     console.info('[canal-recall] quality tier', tier, reasons.join(', ') || '-', probe ? `probe ${probe.frameMs} ms @${probe.fill.width}x${probe.fill.height}` : '');
     const prefs = W().CanalRecallPreferences;
     const maxPitch = prefs && Number.isFinite(prefs.MAP_MAX_PITCH) ? Math.max(60, prefs.MAP_MAX_PITCH) : 60;
-    this.cameraMap = new CameraMap(this.host, { center: [4.9041, 52.3676], zoom: 17, maxPitch });
+    this.cameraMap = new CameraMap(this.host, { center: linkedStart(W().location?.hash) ?? [...DEFAULT_CENTRE], zoom: 17, maxPitch });
     // Settled (WorldCamera.whenIdle, game-route.js _waitForMapSettle) means every loader has caught up with the view.
     // Once the cold-start hold is armed (holdRidePose), and until the loading screen goes, it owns the ground question: settle.ts's 300 m box, judged at
     // the racing pose, held 5/5 cold desktop starts to the 6 s cap with no ground cell built (R5-B2 #261).
@@ -1598,6 +1599,17 @@ export class OwnWorldView implements WorldViewOracles {
     this.pendingAim = { worldX, worldY, loader, options };
     if (Number.isFinite(options.pitch)) this.solver.pitchSmoothed = options.pitch!;
     this.applyPendingAim();
+  }
+  /**
+   * A ride's start is known, its streets are not (game-route.js _onLocationSelected): the camera goes there now, so
+   * the ground workers build the start's cells while the streets load (groundPrefetch.ts). aimAtWorld sets the real pose
+   * afterwards. The houses still wait for it: planned this early they shared the main thread with the street graph and
+   * the ride started 1-2 s later, with its walls no sooner (load lab, 2026-12-22).
+   */
+  headForStart(lat: unknown, lng: unknown): void {
+    const at = headingCentre(lat, lng);
+    if (!at) return;
+    this.cameraMap.jumpTo({ center: at });
   }
   private applyPendingAim(): void {
     const p = this.pendingAim;

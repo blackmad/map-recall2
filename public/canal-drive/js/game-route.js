@@ -1325,6 +1325,7 @@ class GameRouteRuntime {
 
   /** Leave the ride and show route setup (pause M, finish Esc, settings). */
   _openRouteSetup() {
+    document.documentElement.classList.remove('direct-start');
     this._closeUtilityPanels();
     if (this.sound && typeof this.sound.silence === 'function') this.sound.silence();
     // Drop an in-flight quiz so it does not sit invisible under the setup rail.
@@ -1829,6 +1830,8 @@ class GameRouteRuntime {
     if (!world) {
       this.state = GameState.LOADING;
       this._loadedWorld = null;
+      // The start's own surroundings load while its streets do (engine/startCentre.ts).
+      if (startLL && this.vectorMap && this.vectorMap.headForStart) this.vectorMap.headForStart(startLL.lat, startLL.lng);
     }
     markLoadStep(world ? 'ride:reuse' : 'ride:loading');
     this.loadingProgress = 0.03; // marks squeezed into 0-0.5: the start hold owns 0.5-0.94 (src/canalRecall/game/loadProgress.ts)
