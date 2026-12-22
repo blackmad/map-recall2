@@ -22,8 +22,8 @@ import type * as THREE from 'three';
 const released = new WeakSet<object>();
 const marked = new WeakSet<object>();
 
-/** Attribute names kept on the CPU. */
-export const KEEP_ON_CPU: ReadonlySet<string> = new Set(['position']);
+/** Attribute names kept on the CPU (`foot`: measured against the relief again when that arrives, footDrape.ts). */
+export const KEEP_ON_CPU: ReadonlySet<string> = new Set(['position', 'foot']);
 
 function release(this: THREE.BufferAttribute): void {
   const array = this.array as unknown as { constructor: new (n: number) => THREE.TypedArray } | null;

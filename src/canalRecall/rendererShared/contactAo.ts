@@ -27,6 +27,12 @@ vec3 worldAt(ivec2 at) {
   float d = texelFetch(uDepth, p, 0).r;
   vec4 w = uInv * vec4((vec2(p) + 0.5) / uSize * 2.0 - 1.0, d * 2.0 - 1.0, 1.0);
   return w.xyz / w.w;
+}
+/** The surface's normal toward the eye, from the nearer neighbour on each axis, so that it never spans a silhouette. */
+vec3 facing(ivec2 p, vec3 c) {
+  vec3 r = worldAt(p + ivec2(2, 0)) - c, l = c - worldAt(p - ivec2(2, 0)), u = worldAt(p + ivec2(0, 2)) - c, b = c - worldAt(p - ivec2(0, 2));
+  vec3 n = normalize(cross(dot(r, r) < dot(l, l) ? r : l, dot(u, u) < dot(b, b) ? u : b));
+  return dot(n, c) > 0.0 ? -n : n;
 }`;
 
 const OCCLUSION = `${COMMON}
@@ -42,10 +48,7 @@ void main() {
   vec3 c = worldAt(p);
   float dist = length(c);
   if (dist > ${FADE_M[1].toFixed(1)}) { o = vec4(1.0, 0.0, 0.0, 0.0); return; }
-  // The nearer neighbour on each axis, so a normal never spans a silhouette.
-  vec3 r = worldAt(p + ivec2(2, 0)) - c, l = c - worldAt(p - ivec2(2, 0)), u = worldAt(p + ivec2(0, 2)) - c, b = c - worldAt(p - ivec2(0, 2));
-  vec3 n = normalize(cross(dot(r, r) < dot(l, l) ? r : l, dot(u, u) < dot(b, b) ? u : b));
-  if (dot(n, c) > 0.0) n = -n;
+  vec3 n = facing(p, c);
   float px = min(uPxPerM * uReach / dist, uSize.y * 0.25);
   if (px < 2.0) { o = vec4(1.0, 0.0, 0.0, 0.0); return; }
   float turn = fract(52.9829189 * fract(dot(floor(gl_FragCoord.xy), vec2(0.06711056, 0.00583715)))) * 6.2831853;
@@ -68,7 +71,7 @@ void main() {
       float a = (float(i) + 0.5) / float(NEAR), t = turn + float(i) * 2.3999632;
       vec3 v = worldAt(p + ivec2(vec2(cos(t), sin(t)) * max(2.0, min(npx, uSize.y * 0.12) * a))) - c;
       float vv = dot(v, v), k = vv < 1e-6 ? 0.0 : max(0.0, 1.0 - vv / near2), s = dot(v, n) / sqrt(vv + 1e-6), slack = 0.35 + (0.002 + 0.0004 * dist) / sqrt(vv + 1e-6);
-      line += k * smoothstep(0.1, 0.2, dot(v, n)) * max(0.0, s - slack); proud += k * max(0.0, -s - slack);
+      line += k * smoothstep(0.16, 0.3, dot(v, n)) * max(0.0, s - slack); proud += k * max(0.0, -s - slack);
     }
     float fade = smoothstep(3.0, 8.0, npx) / float(NEAR);
     line *= fade; proud *= fade;
@@ -85,13 +88,16 @@ out vec4 o;
 void main() {
   ivec2 p = ivec2(gl_FragCoord.xy);
   if (texelFetch(uDepth, p, 0).r >= 1.0) discard;
-  float dist = length(worldAt(p));
+  vec3 c = worldAt(p);
+  float dist = length(c);
   if (dist > ${FADE_M[1].toFixed(1)}) discard;
+  vec3 n = facing(p, c);
   ivec2 h = p / 2, last = textureSize(uOpen, 0) - 1;
   vec2 sum = vec2(0.0); float w = 0.0;
   for (int y = -2; y <= 2; y++) for (int x = -2; x <= 2; x++) {
     ivec2 q = clamp(h + ivec2(x, y), ivec2(0), last);
-    float k = exp(-abs(length(worldAt(q * 2)) - dist) / (0.12 + 0.02 * dist));
+    // By distance off this pixel's own plane, not from the eye: on a road seen at a slant the next row is metres away.
+    float k = exp(-abs(dot(worldAt(q * 2) - c, n)) / (0.02 + 0.003 * dist));
     sum += texelFetch(uOpen, q, 0).rg * k; w += k;
   }
   vec2 got = w > 0.001 ? sum / w : vec2(1.0, 0.0);

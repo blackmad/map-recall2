@@ -15,10 +15,13 @@ let ms = 0, worst = 0, failed = 0;
 for (const file of files) {
   let scene;
   try { scene = await loadGlbFile(path.join(root, file)); } catch { failed++; continue; }
+  // The game stands a model on its lowest point.
+  let floor = Infinity;
+  for (const p of scene.primitives) for (let i = 1; i < p.positions.length; i += 3) floor = Math.min(floor, p.positions[i]);
   const parts: FootPart[] = scene.primitives.map(p => {
     const pick = slotPickFor(scene.materials[p.material], p), n = p.positions.length / 3;
     const x = new Float32Array(n), y = new Float32Array(n), z = new Float32Array(n);
-    for (let i = 0; i < n; i++) { x[i] = p.positions[i * 3]; y[i] = p.positions[i * 3 + 1]; z[i] = p.positions[i * 3 + 2]; }
+    for (let i = 0; i < n; i++) { x[i] = p.positions[i * 3]; y[i] = p.positions[i * 3 + 1] - floor; z[i] = p.positions[i * 3 + 2]; }
     return { kind: footKind(pick ? SLOT_LAYERS[pick.layer].cell : null), x, y, z, index: p.indices };
   });
   const t = performance.now(), m = measureFoot(parts), d = performance.now() - t;

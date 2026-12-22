@@ -5,11 +5,11 @@
 // foot in the shader; a model that already has a base of its own (stone, render, or a low brick course standing proud)
 // keeps it. The choice is per model and measured on its geometry, by cutting every wall at two heights.
 //
-// The height travels as a vertex attribute because a model's stored positions are quantised and turned per mesh. Every
-// slot mesh of a footed model carries it (0 on what is not brick), so that sibling meshes still merge into one draw.
+// The height travels as a vertex attribute, because a model's stored positions are quantised and turned per mesh, and
+// because the street in front of a long wall is rarely level (landmarks/footDrape.ts measures it).
 
-/** Top of the foot above the model's own ground plane (y = 0), metres. */
-export const FOOT_M = 0.45;
+/** Top of the foot above the relief, metres: 0.45 m over the pavement, which is drawn 0.12 m above the relief. */
+export const FOOT_M = 0.57;
 /** The foot fades out over these distances from the eye, before the batched far models (which carry none) take over. */
 export const FOOT_FADE_M: readonly [number, number] = [70, 120];
 /** Where walls are cut to see what stands at the street, and what stands above it. */
@@ -28,7 +28,7 @@ export const FOOT_PER_M = 200;
 export interface FootPart {
   /** What the part is: brick wall, another wall material that can be a base, or anything else (glass, doors, roofs). */
   kind: 'brick' | 'base' | 'other';
-  /** Metres above the model's ground plane, and the two horizontal coordinates, per vertex. */
+  /** Metres above the model's lowest point, and the two horizontal coordinates, per vertex. */
   x: ArrayLike<number>; y: ArrayLike<number>; z: ArrayLike<number>;
   index: ArrayLike<number> | null;
 }
@@ -65,7 +65,7 @@ export function measureFoot(parts: readonly FootPart[]): FootMeasure {
   return { brickLow, baseLow, brickHigh, foot: brickLow >= MIN_BRICK_M && brickHigh > 0 && baseLow < HAS_BASE_SHARE * (baseLow + brickLow) };
 }
 
-/** The attribute's value for a brick vertex `y` metres above the ground plane. */
+/** The attribute's value for a brick vertex `y` metres above the ground. */
 export const footValue = (y: number): number => Math.max(1, Math.min(65535, Math.round((y + FOOT_ZERO_M) * FOOT_PER_M)));
 
 /** `?edges=0`: no foot, no line of shade at corners, no lighter edges. */

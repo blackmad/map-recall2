@@ -225,7 +225,9 @@ export class CityExtras {
       ...(this.turbines ? [() => this.turbines!.setGroundBase((lngLat) => ground.pointBase(lngLat))] : []),
       () => this.signature?.setGroundBase?.((anchor: [number, number], halfM: number, id?: string) => (id && ground.modelBase ? ground.modelBase(id, anchor, halfM) : ground.pointBase(anchor, halfM)), (id: string) => ground.modelSlope?.(id) ?? null,
         // Street chunks stand on the street side's level, as the buildings and their live shops do (ownGround/chunkBases.ts).
-        chunkFrontsOn() ? { base: (ring: [number, number][]) => ground.footprintBase(ring), foot: (lngLat: [number, number]) => ground.pointBase(lngLat) } : null),
+        chunkFrontsOn() ? { base: (ring: [number, number][]) => ground.footprintBase(ring), foot: (lngLat: [number, number]) => ground.pointBase(lngLat) } : null,
+        // The street in front of a wall, for the brick foot (landmarks/footDrape.ts).
+        (lngLat: [number, number]) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat)),
     ];
     do steps[this.hookStep++](); while (!staged && this.hookStep < steps.length);
     if (this.hookStep >= steps.length) { this.hookedGround = ground; this.hookingGround = null; }

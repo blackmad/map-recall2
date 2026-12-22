@@ -1,8 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import * as THREE from 'three';
-import { FOOT_PER_M, FOOT_ZERO_M, footKind, footValue, measureFoot, softEdgesOn, type FootPart } from './brickFoot.ts';
-import { createCityLook, dressFoot, variantDefines } from './cityLook.ts';
+import { footKind, footValue, measureFoot, softEdgesOn, type FootPart } from './brickFoot.ts';
+import { variantDefines } from './cityLook.ts';
 
 /** An upright wall `w` metres wide from `y0` to `y1`. */
 const wall = (kind: FootPart['kind'], w: number, y0: number, y1: number): FootPart => ({ kind, x: [0, w, w, 0], y: [y0, y0, y1, y1], z: [0, 0, 0, 0], index: [0, 1, 2, 0, 2, 3] });
@@ -20,27 +19,6 @@ test('brick down to the street takes the foot; a base of its own keeps it off', 
 
 test('slot cells sort into brick, possible bases and the rest', () => {
   assert.deepEqual(['brick', 'brick20', 'stone', 'stucco', 'glass', 'door', null].map(footKind), ['brick', 'brick', 'base', 'base', 'other', 'other', 'base']);
-});
-
-test('dressing writes the height on every slot mesh, 0 off the brick, in the model\'s own metres', () => {
-  const look = createCityLook(THREE, { size: 8 }), root = new THREE.Group();
-  const mesh = (slot: string, y: number, scale: number) => {
-    const m = new THREE.Mesh(new THREE.BoxGeometry(10, 10, 1), new THREE.MeshLambertMaterial({ color: '#9a5240' }));
-    m.material.userData = { materialSlot: slot, tint: '#9a5240' }; m.position.y = y; m.scale.setScalar(scale); root.add(m); return m;
-  };
-  // Half-size mesh standing on the ground: its own coordinates are not metres, the attribute is.
-  const brick = mesh('brick', 2.5, 0.5), roof = mesh('slate', 20, 1);
-  root.position.set(100, 50, 7);
-  look.dress(root, { lit: true, foot: true });
-  const foot = brick.geometry.getAttribute('foot'), y = brick.geometry.getAttribute('position');
-  assert.equal(root.userData.brickFoot, true);
-  for (let i = 0; i < foot.count; i++) assert.ok(Math.abs(foot.getX(i) / FOOT_PER_M - FOOT_ZERO_M - (y.getY(i) * 0.5 + 2.5)) < 0.003);
-  assert.ok(Array.from(roof.geometry.getAttribute('foot').array).every(v => v === 0), 'same layout, no foot');
-  const plain = new THREE.Group(); plain.add(new THREE.Mesh(new THREE.BoxGeometry(10, 10, 1), new THREE.MeshLambertMaterial({ color: '#9a5240' })));
-  (plain.children[0] as THREE.Mesh<THREE.BufferGeometry, THREE.Material>).material.userData = { materialSlot: 'brick', tint: '#9a5240' };
-  look.dress(plain, { lit: true });
-  assert.equal((plain.children[0] as THREE.Mesh).geometry.getAttribute('foot'), undefined, 'only when asked');
-  assert.equal(dressFoot(THREE, new THREE.Group()).foot, false);
 });
 
 test('0 stays "no foot" and the range is held', () => {

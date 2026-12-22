@@ -18006,7 +18006,7 @@ void scanWall(inout vec3 c, float wall, float brick, float flatTone) {
   );
 
   // src/canalRecall/look/brickFoot.ts
-  var FOOT_M = 0.45;
+  var FOOT_M = 0.57;
   var FOOT_FADE_M = [70, 120];
   var FOOT_ZERO_M = 20;
   var FOOT_PER_M = 200;

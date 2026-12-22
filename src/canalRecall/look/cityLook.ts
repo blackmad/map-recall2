@@ -52,7 +52,7 @@ import { HIGH_ANISOTROPY, pageTextureParams } from './texturePolicy.ts';
 import { crispLettersOn } from './crispLetters.ts';
 import { FACADE_TIER_GLSL, FACADE_TIER_OFF, ROOF_LAYERS_OFF, ROOF_TIER_GLSL, cellTapsUniform, facadeTierAnisoUniform, roofTierUniform } from '../roofTier.ts';
 import { SCAN_RELIEF, SCAN_WALL_DECLS, scanTexture, scanOn } from './scannedSurfaces.ts';
-import { FOOT_FADE_M, FOOT_M, FOOT_PER_M, FOOT_ZERO_M, footKind, footValue, measureFoot, softEdgesOn, type FootMeasure, type FootPart } from './brickFoot.ts';
+import { FOOT_FADE_M, FOOT_M, FOOT_PER_M, FOOT_ZERO_M, softEdgesOn } from './brickFoot.ts';
 import { BAKED_SHADE_GLSL } from '../rendererShared/lightRig.ts';
 import { sceneLookFrom, sceneSlotHex, type SceneLook } from './sunny.ts';
 import { ruledSlotSource } from './wallRule.ts';
@@ -1220,36 +1220,6 @@ export function levelFacesAsFlatRoof(THREE: any, root: any, mesh: any, geometry:
   return moved;
 }
 
-/**
- * Measure a dressed model (glTF: y up, the ground at 0 in `root`'s frame) and, when its brick runs down to the street,
- * write the `foot` attribute on its slot meshes. Returns the measurement.
- */
-export function dressFoot(THREE: any, root: any): FootMeasure {
-  root.updateWorldMatrix(true, true);
-  const inverse = new THREE.Matrix4().copy(root.matrixWorld).invert(), v = new THREE.Vector3(), rel = new THREE.Matrix4();
-  const parts: (FootPart & { mesh: any })[] = [];
-  root.traverse((o: any) => {
-    const position = o.isMesh && o.geometry?.getAttribute('position');
-    if (!position || o.isInstancedMesh || Array.isArray(o.material)) return;
-    const layer = o.material?.userData?.cityLook ? o.geometry.getAttribute('layer') : null, ordinal = layer ? layer.getX(0) % WINDOW_GRID_LAYER_FLAG : -1;
-    const n = position.count, x = new Float32Array(n), y = new Float32Array(n), z = new Float32Array(n);
-    rel.copy(inverse).multiply(o.matrixWorld);
-    for (let i = 0; i < n; i++) { v.fromBufferAttribute(position, i).applyMatrix4(rel); x[i] = v.x; y[i] = v.y; z[i] = v.z; }
-    parts.push({ mesh: o, kind: footKind(SLOT_LAYERS[ordinal]?.cell ?? null), x, y, z, index: o.geometry.getIndex()?.array ?? null });
-  });
-  const measured = measureFoot(parts);
-  if (!measured.foot) return measured;
-  for (const { mesh, kind, y } of parts) {
-    if (!mesh.geometry.getAttribute('layer')) continue;
-    const values = new Uint16Array(y.length);
-    if (kind === 'brick') for (let i = 0; i < y.length; i++) values[i] = footValue(y[i]);
-    // One geometry drawn at two places in a model has two heights: the second mesh takes its own copy.
-    if (mesh.geometry.getAttribute('foot')) mesh.geometry = mesh.geometry.clone();
-    mesh.geometry.setAttribute('foot', new THREE.BufferAttribute(values, 1, false));
-  }
-  return measured;
-}
-
 export type CityLookOptions = {
   document?: Document;
   /** Decoded brick photo; undefined = load Bricks057, null = drawn bond. */
@@ -1269,9 +1239,9 @@ export interface CityLook {
   /**
    * Dress every slot-tagged mesh under `root` (with `infer`, untagged
    * landmark materials take the slot their name and colour say). Returns the
-   * number of meshes changed. `foot`: a brick model without a base of its own takes the darker foot (brickFoot.ts).
+   * number of meshes changed.
    */
-  dress(root: any, options: { lit: boolean; infer?: boolean; year?: number | null; wallExposure?: WallExposure | null; foot?: boolean }): number;
+  dress(root: any, options: { lit: boolean; infer?: boolean; year?: number | null; wallExposure?: WallExposure | null }): number;
   /** The same mesh's material with the highlight on or off. */
   highlighted(material: any, on: boolean): any;
   /** The same mesh's material desaturated (style c's neighbours) or not. */
@@ -1336,7 +1306,7 @@ export function createCityLook(THREE: any, options: CityLookOptions = {}): CityL
     uniforms,
     ready,
     material,
-    dress(root, { lit, infer = false, year = null, wallExposure = null, foot = false }) {
+    dress(root, { lit, infer = false, year = null, wallExposure = null }) {
       let changed = 0;
       root.traverse((o: any) => {
         if (!o.isMesh || Array.isArray(o.material) || o.material?.userData?.cityLook) return;
@@ -1362,7 +1332,6 @@ export function createCityLook(THREE: any, options: CityLookOptions = {}): CityL
         if (!previous.userData?.[CITY_LOOK_SHARED]) previous.dispose();
         changed++;
       });
-      if (changed && lit && foot && softEdgesOn()) root.userData.brickFoot = dressFoot(THREE, root).foot;
       return changed;
     },
     highlighted(current, on) {

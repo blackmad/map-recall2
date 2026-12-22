@@ -110,8 +110,7 @@ export interface RecipeLook {
   readonly ready?: Promise<void>;
 }
 
-/** `foot`: a brick model that runs down to the street without a base gets a darker one (look/brickFoot.ts, city look only). */
-export type RecipeLookContext = {year?: number | null; wallExposure?: WallExposure | null; foot?: boolean};
+export type RecipeLookContext = {year?: number | null; wallExposure?: WallExposure | null};
 
 export type RecipeLookOptions = {
   document?: Document;
@@ -144,7 +143,7 @@ export function createRecipeLook(THREE: any, options: RecipeLookOptions = {}): R
   if (options.cityLook ?? cityLookEnabled()) {
     // Thin adapter: callers keep `apply` / `enuFromWorld`; the city look does the work.
     const city = getCityLook(THREE, {document: options.document, brick: options.brick, anisotropy: options.anisotropy});
-    return {enuFromWorld: city.uniforms.enuFromWorld, lit, city, ready: city.ready, apply: (root, context) => city.dress(root, {lit, infer: !!options.inferSlots, year: context?.year ?? null, wallExposure: context?.wallExposure ?? null, foot: !!context?.foot})};
+    return {enuFromWorld: city.uniforms.enuFromWorld, lit, city, ready: city.ready, apply: (root, context) => city.dress(root, {lit, infer: !!options.inferSlots, year: context?.year ?? null, wallExposure: context?.wallExposure ?? null})};
   }
   const doc = options.document ?? document;
   const enuFromWorld = {value: new THREE.Matrix3()};
