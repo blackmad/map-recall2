@@ -34,7 +34,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002538_pano_0000_001765",
-     "how": "slab shafts with bases, capital blocks and abaci at Y 7.0-15.3"
+     "how": "pedestal, base, shaft and flared leaf capital with volutes and abacus, y 7.4-15.6"
     },
     {
      "id": "n-rusticated-ground",
@@ -44,9 +44,9 @@
       25.7,
       6.6
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "TMX7316010203-002538_pano_0000_001765",
-     "how": "sandstone face slab with 0.55 m horizontal joint strips; vertical joints not drawn"
+     "how": "separate sandstone courses with split joints over a grey joint face"
     },
     {
      "id": "n-festoons",
@@ -56,9 +56,9 @@
       1.4,
       0.9
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "TMX7316010203-002538_pano_0000_001765",
-     "how": "raised panel with one stone swag polygon per bay"
+     "how": "curved swag with drops in the middle bays, leaf relief in the end bays"
     },
     {
      "id": "n-entablature",
@@ -70,7 +70,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002538_pano_0000_001765",
-     "how": "frieze slab, cornice slabs and dentil blocks"
+     "how": "architrave, frieze, dentils and moulded cornice, the middle standing 0.2 m forward"
     },
     {
      "id": "n-balustrade",
@@ -82,7 +82,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002538_pano_0000_001765",
-     "how": "plinth, balusters, rail, dies; urns over the 3rd and 7th dies"
+     "how": "turned balusters between dies; the two finials stand on the mansard corners"
     },
     {
      "id": "n-windows",
@@ -94,7 +94,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002538_pano_0000_001765",
-     "how": "frame, glass, mullion, transom and two pane bars; sills and cornices"
+     "how": "openings cut 0.3 m into the wall, oak frame, six small panes over a tall light"
     },
     {
      "id": "n-train-more-sign",
@@ -104,12 +104,9 @@
       3.2,
       0.4
      ],
-     "plan": "skipped",
+     "plan": "modelled",
      "seenIn": "TMX7316010203-002538_pano_0000_001765",
-     "skip": {
-      "reason": "temporary",
-      "note": "tenant signage, changes with the lease"
-     }
+     "how": "cut-out white capitals (still there in recording_2025-06-16_03-46-32_00724)"
     }
    ]
   },
@@ -136,7 +133,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002865_pano_0020_000019",
-     "how": "as the Raadhuisstraat front, eight bays"
+     "how": "one front of sixteen bays with e2, as the Raadhuisstraat"
     },
     {
      "id": "e-cellar-grilles",
@@ -148,7 +145,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002865_pano_0020_000019",
-     "how": "dark opening with five bronze bars"
+     "how": "openings cut in the plinth with five bars"
     },
     {
      "id": "e-festoons",
@@ -158,9 +155,9 @@
       1.4,
       0.9
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "TMX7316010203-002865_pano_0020_000019",
-     "how": "raised panel with one swag polygon"
+     "how": "curved swag in the middle bays, leaf relief by the ends and entrance"
     },
     {
      "id": "e-rusticated-ground",
@@ -170,9 +167,9 @@
       22.6,
       4.4
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "TMX7316010203-002865_pano_0020_000019",
-     "how": "face slab with joint strips, windows applied in front"
+     "how": "separate courses with split joints"
     }
    ]
   },
@@ -199,7 +196,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002865_pano_0020_000024",
-     "how": "arch band surround, dark arched leaf field, frame, fanlight glass and steps"
+     "how": "recessed oak doors under a spoked fanlight, archivolt, garland and mask, flagpole"
     },
     {
      "id": "e2-giant-pilasters",
@@ -211,7 +208,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002865_pano_0020_000024",
-     "how": "as the north half, seven window bays"
+     "how": "one front of sixteen bays with e"
     },
     {
      "id": "e-balustrade",
@@ -265,7 +262,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002865_pano_0017_000017",
-     "how": "row-front.ts per edge: plinth, white sash windows (frame, glass, bars, sill), doors with fanlights and stoops, white cornice; per-house brick colour on the shell"
+     "how": "inferred plain window grid; court walls no street sees"
     },
     {
      "id": "w04-189-rest-door-surrounds",
@@ -275,9 +272,12 @@
       1.6,
       3.5
      ],
-     "plan": "simplified",
+     "plan": "skipped",
      "seenIn": "TMX7316010203-002865_pano_0017_000017",
-     "how": "plain white door frame and fanlight; the console carving and tracery are not drawn"
+     "skip": {
+      "reason": "not-visible",
+      "note": "the doors belong to the neighbouring canal houses (other BAG panden); this pand's walls here face closed courts"
+     }
     }
    ]
   },
@@ -302,9 +302,9 @@
       8.8,
       5.5
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "TMX7316010203-002976_pano_0004_000206",
-     "how": "brick, three windows; the tiled panels and the shop window are simplified to sashes"
+     "how": "three bays: tile pictures, picture windows, louvre, round balcony, glazed top"
     }
    ]
   },
@@ -331,7 +331,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002976_pano_0004_000195",
-     "how": "row-front.ts per edge: plinth, white sash windows (frame, glass, bars, sill), doors with fanlights and stoops, white cornice; per-house brick colour on the shell"
+     "how": "inferred plain window grid; court walls no street sees"
     },
     {
      "id": "w06-190-rest-door-surrounds",
@@ -341,9 +341,12 @@
       1.6,
       3.5
      ],
-     "plan": "simplified",
+     "plan": "skipped",
      "seenIn": "TMX7316010203-002976_pano_0004_000195",
-     "how": "plain white door frame and fanlight; the console carving and tracery are not drawn"
+     "skip": {
+      "reason": "not-visible",
+      "note": "the doors belong to the neighbouring canal houses (other BAG panden); this pand's walls here face closed courts"
+     }
     }
    ]
   },
@@ -370,7 +373,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002976_pano_0004_000199",
-     "how": "row-front.ts per edge: plinth, white sash windows (frame, glass, bars, sill), doors with fanlights and stoops, white cornice; per-house brick colour on the shell"
+     "how": "inferred plain window grid; court walls no street sees"
     },
     {
      "id": "w07-190-rest-door-surrounds",
@@ -380,9 +383,12 @@
       1.6,
       3.5
      ],
-     "plan": "simplified",
+     "plan": "skipped",
      "seenIn": "TMX7316010203-002976_pano_0004_000199",
-     "how": "plain white door frame and fanlight; the console carving and tracery are not drawn"
+     "skip": {
+      "reason": "not-visible",
+      "note": "the doors belong to the neighbouring canal houses (other BAG panden); this pand's walls here face closed courts"
+     }
     }
    ]
   },
@@ -409,7 +415,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-000355_pano_0000_000990",
-     "how": "row-front.ts on edge 4: plinth, two bays of white sashes, cornice"
+     "how": "three bays: tile pictures, picture windows, louvre, round balcony, glazed top"
     }
    ]
   },
@@ -463,7 +469,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002865_pano_0017_000015",
-     "how": "row-front.ts per edge: plinth, white sash windows (frame, glass, bars, sill), doors with fanlights and stoops, white cornice; per-house brick colour on the shell"
+     "how": "inferred plain window grid; court walls no street sees"
     },
     {
      "id": "w10-190-rest-door-surrounds",
@@ -473,9 +479,12 @@
       1.6,
       3.5
      ],
-     "plan": "simplified",
+     "plan": "skipped",
      "seenIn": "TMX7316010203-002865_pano_0017_000015",
-     "how": "plain white door frame and fanlight; the console carving and tracery are not drawn"
+     "skip": {
+      "reason": "not-visible",
+      "note": "the doors belong to the neighbouring canal houses (other BAG panden); this pand's walls here face closed courts"
+     }
     }
    ]
   },
@@ -500,9 +509,9 @@
       4.1,
       13.3
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "TMX7316010203-002865_pano_0020_000027",
-     "how": "stucco wall colour, one bay of white sashes, door and stoop; festoons and the octagonal fanlight not drawn"
+     "how": "neck gable, nine cut windows, carved panels, oval fanlight and stoop"
     }
    ]
   }
