@@ -6,6 +6,18 @@
 - **Fix:** `elevation/bankLevels.ts` + `scripts/own-ground/settle-bank-levels.ts` read the level from the relief 2.5 m outside the shore: low bank (10th percentile) less 0.25 m, touching waters within 0.4 m share a level. 5,014 polygons lowered, 101 left above half their bank. AGV levels are untouched, and so is water whose banks are mostly above the default (IJ, IJmeer, Nieuwe Meer). Run it again after `build-polder-levels.ts`. The real HHNK levels would be better; its server is not reachable from the cloud.
 - **Ditch banks:** polder water with less than 1.2 m of bank drew the canals' brick wall and coping. `water.ts DITCH` gives it grass, earth and a timber edge (`quayWallMesh`).
 - **Buildings 5 m too high (Etnastraat 52.35655, 4.76724; Valburgdreef 52.30153, 4.98272):** a baked cell more than 2.1 km behind the rider lets its CPU positions go (`bakedCoarse.ts settle`) but kept `liftable`, so `reliftNear` never fetched it again. A cell settled before its relief came kept its buildings at z 0 for the whole session. It is now fetched and lifted again on the way back. Seen in the game: 5_-8 with `lift: false` on return before, lifted after.
+## Rooms chunks see the buildings across the courtyard (2026-12-22)
+
+Note 536f9c62 (AH Karel du Jardinstraat, pand 0363100012134773): an empty grey room with the AH stickers. A store's
+front goes on the wall nearest its point among the walls that see a street, and a wall sees one when no building of the
+chunk stands in the way within `STREET_REACH_M` (32 m, streetFronts.ts). The walls chunk (`near:`, ~500 buildings) put
+the AH glass on the 8 m east wall; the rooms chunk (5 stores plus 17 touching neighbours from roomLayout.ts) missed the
+blocks 10-20 m north across the courtyard, so its north wall saw the plein and the room was built there. The walls
+chunk hid its pane because the rooms chunk held the pand, leaving the backstop's grey box. Room lists now also carry,
+layout-only, every building of the `near:` list within 32 m of a store's box (`TouchIndex.within`, `?roomFacing=0`).
+The room chunk here grew from 22 to 78 features with no measurable build cost (~0.5 s either way in Node). Found by
+replaying the captured worker jobs: one feature alone put the front on a third wall (the inner courtyard edge), so a
+single-feature replay is not evidence for which wall a front takes.
 
 ## The flat overview no longer hides polder streets (2026-12-22)
 

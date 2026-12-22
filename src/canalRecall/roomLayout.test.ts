@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { TouchIndex, layoutOnly, LAYOUT_RINGS } from './roomLayout.js';
+import { STREET_REACH_M } from './streetFronts.js';
 import { ROOM_LAYOUT_ONLY, type Feature } from './threeBuildingFeatures.js';
 
 const box = (id: string, x0: number, x1: number): Feature => ({ type: 'Feature', properties: { id }, geometry: { type: 'Polygon', coordinates: [[[x0, 52.38], [x1, 52.38], [x1, 52.3801], [x0, 52.3801], [x0, 52.38]]] } });
@@ -15,6 +16,16 @@ test('row neighbours: touching footprints out to LAYOUT_RINGS rings, the stores 
   assert.equal(LAYOUT_RINGS, 3);
   assert.deepEqual(around, ['h0', 'h1', 'h2', 'h4', 'h5', 'h6']);
   assert.ok(!around.includes('far'));
+});
+
+test('facing set (note 536f9c62, AH Karel du Jardinstraat): the buildings a street ray could meet, touching or not', () => {
+  // The store 6 m wide; a block across a courtyard 20 m east (no shared vertex) and one 45 m east.
+  const m = 1 / (111_320 * Math.cos(52.38 * Math.PI / 180));
+  const store = box('store', 4.88, 4.88 + 6 * m), across = box('across', 4.88 + 26 * m, 4.88 + 36 * m), far = box('far', 4.88 + 51 * m, 4.88 + 60 * m);
+  const index = new TouchIndex([store, across, far]);
+  assert.deepEqual(index.around([store]), [], 'not touching');
+  assert.equal(STREET_REACH_M, 32);
+  assert.deepEqual(index.within([store], STREET_REACH_M).map(f => f.properties.id), ['across']);
 });
 
 test('a layout-only copy is marked once and keeps its identity', () => {
