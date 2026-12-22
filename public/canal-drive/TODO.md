@@ -108,7 +108,7 @@ Free for Antigravity:
    (52.345652,4.841392 and three beside it) are overgrown olive-brown in the photo and drawn as bare stone with a pale rim; the pale footway along the A10's
    bridge decks is gone and one pale rectangle is left; a median by the lower road at the Amstelveenseweg has jagged asphalt teeth; thin broken kerb lines
    where a shoulder was; steep stone banks are crumpled (Langbroekdreef). Unpaved berms still draw as pale paving (one-paving rule of 2026-10-29).
-   At the Barentszstraat (52.38683,4.88115, note 1bf42726) the pavement still climbs the railway bank: the survey does not mark it as a slope.
+   At the Barentszstraat (52.38683,4.88115) the kerb between the planted railway bank and the cycle path is in pieces, with dark teeth at the path's edge.
    51,000 m2 of lower ground still comes through its cover (worst cells -4_3, 3_-2, 4_-8): `npm run check:ground-mix -- --city`.
 - Not yet: the level model (`?levels=1`). It stays off and needs David's yes; don't build on lane/levels-default-on-20261218.
 

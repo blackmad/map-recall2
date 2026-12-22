@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Bushes on the railway bank (2026-12-22)
+
+- **Fault (David's note 1bf42726, Barentszstraat 52.38683,4.88115):** paving stones on a 45 degree railway bank. The survey has it as a verge (`berm`), which
+  we draw in paving, and does not mark it as a slope.
+- **No general rule:** 389 verges and islands have 10 m2 or more steeper than 12 degrees (59 within 25 m of a track, 3,182 m2; 330 elsewhere, 17,563 m2). On the air
+  photo nearly all are carriageways, stairs, tunnel mouths and walls, where the climb is the height grid's own. Eight are planted banks (247 m2, three at the
+  Barentszstraat); `stage-steep-berms.ts` names them and fails when one is gone.
+- They draw as bushes (`bankFacings.json`, tone `bush`), with the bare land up to 2.5 m along their line: the survey leaves a strip there to nobody.
+- Blind review beside the street photo: better, high confidence. Left: the kerb along the path is in pieces, with dark teeth at the path's edge.
+
 ## One ground at the embankments (2026-12-22)
 
 - **Fault (David: "the continuity of road colorings, grass, light grey etc is still weird at embankments"; frame: the A10 at the Sneevlietweg, 52.3458,4.841):**

@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Bushes on the railway bank at the Barentszstraat",
+      "text": "The steep bank between the Barentszstraat and the railway was covered in paving stones. It is planted with bushes now, as it is in real life, and so are a few other banks beside the tracks. The kerb along the cycle path there is still broken.",
+      "where": [
+        4.88115,
+        52.38683
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-railway-bank-barentszstraat-before.jpg",
+          "alt": "Paving stones climb the steep railway bank beside the cycle path",
+          "caption": "Barentszstraat, beside the railway — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-railway-bank-barentszstraat-after.jpg",
+          "alt": "The railway bank beside the cycle path is covered in green bushes",
+          "caption": "Barentszstraat, beside the railway — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Grass and road colours no longer break up at embankments",
       "text": "Pale shards poked through the grass, banks turned white next to bridges, and the edges of motorways changed colour at every crossing. Nearly all the shards are gone and the grass is green, stone banks have the colour they have in the air photo, and motorway edges match the road. Some of the steep stone banks are still rough.",
       "where": [
