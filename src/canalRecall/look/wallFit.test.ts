@@ -73,6 +73,7 @@ test('a stated model brick is drawn no stronger than a photographed one; quiet b
   assert.equal(capModelBrick('#947360', '#7b6050', true), '#947360');
   assert.equal(capModelBrick('#b4423c', '#a8261f', true), '#b4423c');
   assert.equal(capModelBrick('#8c4c39', '#6b3a2c', false), '#8c4c39');
+  assert.equal(capModelBrick('#7a2a22', '#7a2a22', true), '#7a2a22', 'Geldersekade 114 is painted red');
 });
 
 test('a brick stated from memory gives way to the one read off the photo, and only that hex', () => {

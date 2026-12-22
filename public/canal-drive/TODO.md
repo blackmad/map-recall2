@@ -1555,6 +1555,9 @@ These older sections were moved verbatim to `TODO-archive-20261217.md`. Check an
 - Ongoing reliability work
 - **Wall colours still by chance:** offices on sheets 25-40 of each shard (small ones), 160 post-war complexes behind trees, 4,806 sheds and 812
   works. Same way: `scripts/industrial/front-photos.ts --class=works`, then read. Post-1984 buildings still use the pixel reader's "painted" walls.
+- **House blocks with one house in the wrong brick:** the walls marked as measured in the 254 block faces come from a pixel reader. On Cornelis
+  Schuytstraat 18-34 the photo has one orange-red house between grey-brown ones and the game draws them all alike. Read them by eye per house, as
+  the rows were (`scripts/look/prewar-fronts.ts`).
 - **Hand-made models drawn a shade off:** evertsen-139-143, evertsen-146-150, coppelstock and leijnsen draw olive brown where the photo is red-brown.
 - **Het Veem's windows** are in threes; the photo has small arched ones in pairs, and double stairs with railings at the doors.
 - **Door surrounds** on ordinary houses: 0 of 13 held readings were right, so they need reading by eye (`scripts/look/prewar-fronts.ts` shows how).

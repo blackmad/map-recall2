@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## House blocks no longer orange: the brick cap comes last (2026-12-22)
+
+Seen while checking Nassaukade 145: brown rows drew bright orange. The cap on brick colour (`wallFit.ts capModelBrick`) ran before the gain that
+matches a block to the brightness of its street photo, and the gain pushed bricks past it again; walls marked as measured had no cap at all.
+
+- **Fix:** `cityLook.ts slotTintBytes` caps after the gain, measured walls too, and takes back half the lightness above 58 on a red or orange brick
+  that needed it. 241 wall colours on 140 block and house models change, 85 of them clearly (Nassaukade 145-146, Cornelis Schuytstraat 18-34,
+  Jacob van Lennepkade 1-17, Eerste Helmersstraat 79-97). Each was over what any photographed brick shows; five were compared with their photo.
+- **Kept:** paint. Geldersekade 114 is painted dark red and an orange brick front on Bilderdijkstraat (`face-bilder-166802-235892`) is that orange in its photo.
+
 ## Thicker brackets under the balconies of Nassaukade 145 (2026-12-22)
 
 - **Note bf9e3654** ("balcony supports too narrow"): the timber brackets of `buildingRecipe/oudWest.ts` were 8 cm thick and are 16 cm on the panorama.

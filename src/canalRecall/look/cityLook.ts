@@ -324,7 +324,10 @@ export function slotTintBytes(slot: MaterialSlot, hex: string, source?: TintSour
   const tint = cityLookTint(slot, hex, source, look, white, brickLift, modelWall);
   // Since the re-level (2026-10-30) the city look's chunks take the sunny wall exposure (litFacadeWallGain), so an
   // unrecorded GLB's brick takes it too, as in the default look (#73): `photoMatchedWallTint` with no exposure record.
-  const [r, g, b] = hexToRgb(photoMatchedWallTint(slot, tint, exposure ?? null, source, look));
+  const gained = photoMatchedWallTint(slot, tint, exposure ?? null, source, look);
+  // The cap comes last (2026-12-22): a chunk's gain multiplies the capped colour, and its measured walls had no cap at all, so
+  // brown rows drew orange (Nassaukade 145). A measured wall is held to it too: no photo of a brick wall shows more.
+  const [r, g, b] = hexToRgb(modelWall && (slot === 'brick' || slot === 'accent') ? capModelBrick(gained, hex, undefined, true) : gained);
   return [r, g, b, 255];
 }
 

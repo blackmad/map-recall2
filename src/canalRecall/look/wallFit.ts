@@ -82,22 +82,27 @@ export function fitStockBrick(hex: string, on = wallFitOn()): string {
 
 /** Past this it is no brick at all but a painted or enamelled red (Klimhal, Volkshotel): those keep their colour. */
 const PAINT_FROM_C = 48;
+/** A dark, deep red is paint sooner: Geldersekade 114 is painted #7a2a22 in its photo. Red brick states a lighter or weaker one. */
+const RED_PAINT = { hueBelow: 38, fromC: 40, lightBelow: 33 } as const;
 /** The strongest chroma a fitted red brick wall is drawn with, after the city tint has lifted it. */
 export const DRAWN_BRICK_CAP = 27;
 const chromaHue = (hex: string) => {
   const n = parseInt(hex.slice(1), 16), [L, a, b] = rgbToLab([(n >> 16) & 255, (n >> 8) & 255, n & 255]);
   return { L, a, b, C: Math.hypot(a, b), h: Math.atan2(b, a) * 180 / Math.PI };
 };
+/** A red or orange brick over the cap that also came out this light was lifted twice: half of what lies above goes. */
+const BRIGHT_BRICK = { fromL: 58, keep: 0.5, hueBelow: 70 } as const;
 /**
  * The drawn colour of a brick the author of a hand-made model stated without measuring it, no stronger than the reddest wall
  * the city draws from photographs. 253 of the 1,219 models with a brick stated one past that on 2026-12-22, up to twice as
  * strong, and the lift of dark bricks (cityLook.ts) made them stronger still: Bilderdijkstraat's brown rows drew orange.
- * Lightness and hue stay as stated.
+ * Lightness and hue stay as stated. `trimL`: the last pass, after the wall gain of a street chunk (cityLook.ts slotTintBytes), which
+ * had pushed bricks past the cap again; it also trims the lightness that gain left (BRIGHT_BRICK).
  */
-export function capModelBrick(drawn: string, stated: string, on = wallFitOn()): string {
+export function capModelBrick(drawn: string, stated: string, on = wallFitOn(), trimL = false): string {
   if (!on || !/^#[0-9a-f]{6}$/i.test(stated) || !/^#[0-9a-f]{6}$/i.test(drawn)) return drawn;
   const s = chromaHue(stated), d = chromaHue(drawn);
-  if (d.C <= DRAWN_BRICK_CAP || s.C > PAINT_FROM_C || s.h < BRICK_HUES[0] || s.h > BRICK_HUES[1]) return drawn;
-  const k = DRAWN_BRICK_CAP / d.C;
-  return '#' + labToRgb([d.L, d.a * k, d.b * k]).map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+  if (d.C <= DRAWN_BRICK_CAP || s.C > PAINT_FROM_C || (s.h < RED_PAINT.hueBelow && s.C > RED_PAINT.fromC && s.L < RED_PAINT.lightBelow) || s.h < BRICK_HUES[0] || s.h > BRICK_HUES[1]) return drawn;
+  const k = DRAWN_BRICK_CAP / d.C, L = trimL && d.h < BRIGHT_BRICK.hueBelow && d.L > BRIGHT_BRICK.fromL ? BRIGHT_BRICK.fromL + (d.L - BRIGHT_BRICK.fromL) * BRIGHT_BRICK.keep : d.L;
+  return '#' + labToRgb([L, d.a * k, d.b * k]).map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
 }

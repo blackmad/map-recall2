@@ -4,7 +4,9 @@ import '../testing/glassViewOff.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { sunlitMeasuredWall } from './sunny.ts';
-import { fitStockBrick } from './wallFit.ts';
+import { DRAWN_BRICK_CAP, fitStockBrick } from './wallFit.ts';
+import { rgbToLab } from './brickTone.js';
+import { chunkWallExposure } from './chunkWallExposure.ts';
 import * as THREE from 'three';
 import { MATERIAL_SLOTS, CITY_ROOF, cityMeasuredGlassTint, cityTint, hexToRgb, rgbToHsl, PHOTO_WALL_CELL_MEAN, BRICK_CELL_MEAN, rgbToHex } from './palette.ts';
 import { BOX_PANE_UV, cityProgramKey, createCityLookMaterial, createCityUniforms, BRICK20_FROM, CITY_LIT_LEVEL, CITY_LIT_LEVELS, cityLitLevel, cityLookTint, SLOT_LAYERS, SLOT_LAYER_COUNT, cityLookEnabled, createCityLook, slotLayerOf, slotLayerBytes, slotParams, slotForMaterial, slotTintBytes, variantDefines, variantKey, type CityVariant } from './cityLook.ts';
@@ -351,4 +353,15 @@ test('window grid: the flag rides on wall slot ordinals only, and absent changes
   // The GLB extra reaches the hints; a material without it is read as before.
   assert.deepEqual(slotForMaterial({ userData: { materialSlot: 'brick', tint: '#884433', windowGrid: true } }, false), { slot: 'brick', tint: '#884433', inferred: false, windowGrid: true });
   assert.deepEqual(slotForMaterial({ userData: { materialSlot: 'brick', tint: '#884433' } }, false), { slot: 'brick', tint: '#884433', inferred: false });
+});
+
+test('a chunk wall stays under the brick cap after its photo gain, measured or not', () => {
+  const chroma = ([r, g, b]: readonly number[]) => { const [, a, c] = rgbToLab([r, g, b]); return Math.hypot(a, c); };
+  const nassau = chunkWallExposure('face-nassau-145-152');
+  for (const [hex, source] of [['#9c674a', 'measured'], ['#a77457', 'measured'], ['#9c674a', null]] as const) {
+    const free = slotTintBytes('brick', hex, source, 'sunny', '#b8b897', nassau), held = slotTintBytes('brick', hex, source, 'sunny', '#b8b897', nassau, false, true);
+    assert.ok(chroma(held) <= DRAWN_BRICK_CAP + 0.7, `${hex} draws chroma ${chroma(held).toFixed(1)}`);
+    if (source) assert.ok(chroma(free) > 35, 'the fault: the gain alone draws orange');
+  }
+  assert.deepEqual(slotTintBytes('brick', '#745243', 'measured', 'sunny', '#bbb99a', nassau, false, true), slotTintBytes('brick', '#745243', 'measured', 'sunny', '#bbb99a', nassau), 'a brown wall is untouched');
 });

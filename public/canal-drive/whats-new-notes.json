@@ -139,6 +139,28 @@
     },
     {
       "date": "2026-12-22",
+      "title": "Rows of houses no longer bright orange",
+      "text": "Many hand-made rows drew their brick far too orange, such as these on Cornelis Schuytstraat. 140 rows and buildings across the city now keep to the brick colours that street photos show.",
+      "where": [
+        4.871276,
+        52.355197
+      ],
+      "images": [
+        {
+          "guard": { "target": [0.486, 0.3, 0.05, 0.27] },
+          "src": "whats-new/2026-12-22-block-brick-before.jpg",
+          "alt": "Houses above shops on Cornelis Schuytstraat in bright orange brick",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-block-brick-after.jpg",
+          "alt": "The same houses in a calmer red-brown brick",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "47 landmarks in their own colour",
       "text": "The West-Indisch Huis is dark brown instead of orange. It is one of 47 hand-made buildings, with the Waldorf Astoria, Magna Plaza and the Zuiderkerk, that now have the wall colour of their street photo.",
       "where": [
