@@ -3,6 +3,71 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Five more real playgrounds",
+      "text": "The hanging houses in the Willem Augustinpark, the spider frame, boar and crocodile on the Timorplein, the flower tower and number snake on the Spinozastraat, the net tunnel on the Vrolikstraat and the climbing net on the Zeeburgerdijk now stand where they really are, measured from street photos.",
+      "where": [
+        4.91261,
+        52.36177
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-playground-spinozastraat-before.jpg",
+          "alt": "A paved square with a round brick wall that is not there in reality",
+          "caption": "Spinozastraat — Before",
+          "guard": {
+            "target": [
+              0,
+              0.25,
+              1,
+              0.75
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-playground-spinozastraat-after.jpg",
+          "alt": "The same corner as a green lawn with a flower tower, a turtle, coloured dots, a number snake and a blue ball court",
+          "caption": "Spinozastraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-playground-willem-augustinpark-before.jpg",
+          "alt": "An empty paved square with strips of grass",
+          "caption": "Willem Augustinpark — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.8
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-playground-willem-augustinpark-after.jpg",
+          "alt": "Steps up to a terrace with orange, yellow and pink houses hung between tall poles",
+          "caption": "Willem Augustinpark — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-playground-timorplein-before.jpg",
+          "alt": "The square with a low hedge and nothing to play on",
+          "caption": "Timorplein — Before",
+          "guard": {
+            "target": [
+              0,
+              0.25,
+              1,
+              0.75
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-playground-timorplein-after.jpg",
+          "alt": "The square with a steel spider frame and slide, a basket swing, a wooden boar and a carved crocodile",
+          "caption": "Timorplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Every window above a shop is back",
       "text": "Many houses with a shop on the ground floor had lost the last window of each floor above it: only the white frame was left on the wall. The windows are there again, on more than half of the shop houses in the centre.",
       "where": [

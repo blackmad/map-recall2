@@ -9,6 +9,7 @@ David on which to build next: "The best photographed, any designer" (decision ca
 - **Swapped:** the sunken basin on the Nieuwezijds Voorburgwal ranked higher, but the ground has no way to draw a pit. The Spinozastraat took its place.
 - **Sloping ground:** a place reads one ground height, so a wide flat surface needs its own slope. Willem Augustinpark has the real level terrace with walls; the Spinozastraat lawn follows a surface fitted to the game's ground.
 - **Doubled walls:** the city's map also has the Timorplein seat wall, and a round wall on the Spinozastraat that no photo shows. A place's `noWall` ring takes those stretches out of parks-v1 and ground-extras-v1 (`clearWalls`, run by `clear-play-places.ts` and by `build-ground-extras.ts`).
+- **Standing too low after a jump:** the street icon layer (playgrounds, cranes, herring stalls) waited for the ground's news, which comes after the buildings have re-based in slices and starts over with each piece of relief. In one run the Zeeburgerdijk net stood half a metre in the grass. What is near now reads its own ground four times a second, and nothing shows until its ground is known (`streetIcons.test.ts`).
 
 ## Upstairs windows above shops are back (2026-12-22)
 

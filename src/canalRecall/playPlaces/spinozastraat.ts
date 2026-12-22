@@ -14,7 +14,8 @@ const UP = 0.06; // the lawn lies this far over the game's own ground, whose bum
 
 /** The game's ground under the lawn, metres from the origin's: it falls to the south-east, as the real lawn does. */
 export const ground = (x: number, y: number): number => -0.0127 - 0.02015 * x + 0.0229 * y - 0.00108 * x * x + 0.00372 * x * y - 0.0018 * y * y - 0.00002 * x * x * y - 0.00009 * x * y * y + 0.00013 * x ** 3 - 0.00002 * y ** 3
-  + 0.1 * Math.max(0, Math.min(1, (-7.6 - y) / 1.2)); // up to the kerb the game draws across the gate
+  + 0.1 * Math.max(0, Math.min(1, (-7.6 - y) / 1.2)) // up to the kerb the game draws across the gate
+  + 0.05 * Math.max(0, Math.min(1, x - 5.2)); // and over the paving that stands up at the east side of the court
 const on = ([x, y]: P, lift = 0): V => [x, y, ground(x, y) + UP + lift];
 
 /** A flat shape laid over the sloping lawn, cut into squares of `cell` metres so that it follows it. */
