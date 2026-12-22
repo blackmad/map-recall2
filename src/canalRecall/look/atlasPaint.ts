@@ -1,6 +1,7 @@
 // Painting the facade atlas off the main thread (look/atlasWorker.ts), with the page's own painter as the fallback: a
-// browser without OffscreenCanvas 2D (Safari before 16.4), a worker that fails, or `?atlasWorker=0` paints here as before.
+// browser without OffscreenCanvas 2D (Safari before 16.4), a worker that fails, or a desktop (earlyLoad.ts; `?atlasWorker=1` or `0` sets it alone) paints here as before.
 import { BAY_BRICK_PX, type Look } from '../bayTextures.js';
+import { pageLoadsEarly } from '../earlyLoad.js';
 import { CITY_BRICK_PATH } from './cityLook.js';
 import { SLOT_BRICK_PX } from './slotCells.js';
 import type { AtlasWorkerEnv } from './atlasWorkerEnv.js';
@@ -35,7 +36,8 @@ export function atlasWorkerName(page: Record<string, unknown>, baseURI: string, 
 }
 
 const workerPaintOn = (search: string): boolean => {
-  try { return new URLSearchParams(search).get('atlasWorker') !== '0' && typeof Worker !== 'undefined' && typeof OffscreenCanvasRenderingContext2D !== 'undefined'; } catch { return false; }
+  const asked = /[?&]atlasWorker=([01])(?:&|$)/.exec(search)?.[1];
+  return (asked ? asked === '1' : pageLoadsEarly()) && typeof Worker !== 'undefined' && typeof OffscreenCanvasRenderingContext2D !== 'undefined';
 };
 
 /**

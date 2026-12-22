@@ -1491,6 +1491,8 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
 
 ## Loading the first street (P1, 2026-12-22) — HISTORY "The first street, sooner"
 - **Time it on a real desktop and phone.** All numbers so far come from a 4-core cloud machine. Lab: `scripts/perf/load-lab/README.md`.
+- **Early loading on desktop is off** (`earlyLoad.ts`): it made the ride start 2 to 7 s later on a cloud machine. Time `?earlyLoad=1` against `0` on a real desktop
+  (`scripts/perf/load-lab` with `--gpu`), then turn it on or leave it. The street graph in a worker, below, would take away the reason for it.
 - **The street graph takes 3 to 5 s of the main thread** before anything else can start (`world:segments` to `world:graph`); it could run in a worker.
 - **World shells (8.5 MB) are asked for only after the ride is set up**, 2 to 4 s after their cells; ask with the cells.
 - **One ground cell still costs 13 to 20 s of CPU in the cloud:** garbage collection, seamTears.ts, greenBeds.ts and surveyMarkings.ts lead the profile.

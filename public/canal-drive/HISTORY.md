@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## Early loading: phones only, until a desktop is timed (2026-12-22)
+
+Two of the changes below share the processor with the street graph and made a desktop ride start later on the cloud machine: the camera that
+heads for the start at once (1 to 2 s) and the facade pictures painted in a worker (2 to 7 s). `earlyLoad.ts` keeps both for touch devices;
+`?earlyLoad=1` turns them on anywhere, `?earlyLoad=0` off, `?atlasWorker=1|0` the second alone. The faster ground build, the preloaded street
+file and the setup picture stay on everywhere. Load lab, desktop as shipped, before and after in turns, two runs each:
+
+| Desktop, 50 Mbps | before | after |
+| --- | --- | --- |
+| Ride starts | 21.3 s; 20.5 s | 19.2 s; 20.2 s |
+| First ground cell drawn | 34.0 s; 41.9 s | 21.2 s; 22.1 s |
+
+So most of the desktop's gain came from the faster build. To turn it on there: `scripts/perf/load-lab` with `--gpu` on a real desktop,
+`--qs earlyLoad=1` against `--qs earlyLoad=0`.
+
 ## Regrouping nearby houses: the shops' neighbours are remembered (2026-12-22)
 
 Every few seconds of a ride the set of shops that get a room changes, and each time every such shop's neighbours were searched again: an index

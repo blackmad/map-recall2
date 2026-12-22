@@ -4,7 +4,7 @@
     {
       "date": "2026-12-22",
       "title": "Your first street is there sooner",
-      "text": "Paving, kerbs, cycle paths and quays around your start now load while the game is still starting, and are built almost twice as fast. On our slow test computer they were there half a minute after opening a shared ride; before, they were still missing after more than 36 seconds.",
+      "text": "Paving, kerbs, cycle paths and quays around your start are now built almost twice as fast, and on a phone they load while the game is still starting. On our slow test computer they were there half a minute after opening a shared ride; before, they were still missing after more than 36 seconds.",
       "where": [
         4.90115,
         52.37665
@@ -18,7 +18,7 @@
         {
           "src": "whats-new/2026-12-22-first-street-sooner-after.jpg",
           "alt": "The same start with paving, kerbs, a red cycle path, zebra crossings and brick quays",
-          "caption": "30 seconds after opening, on the same computer: After"
+          "caption": "About half a minute after opening, on the same computer: After"
         }
       ]
     },

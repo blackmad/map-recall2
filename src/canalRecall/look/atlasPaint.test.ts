@@ -19,7 +19,7 @@ const saved = ['Worker', 'OffscreenCanvasRenderingContext2D', 'document', 'Image
 afterEach(() => { for (const [k, d] of saved) if (d) Object.defineProperty(g, k, d); else delete g[k]; });
 
 /** A page whose brick photo does not load, and a worker that answers with `reply` (null: it fails). */
-function page(reply: AtlasPaintReply | null, search = ''): { make: (url: string) => Worker; jobs: AtlasWorkerJob[]; ended: () => number } {
+function page(reply: AtlasPaintReply | null, search = '?earlyLoad=1'): { make: (url: string) => Worker; jobs: AtlasWorkerJob[]; ended: () => number } {
   const jobs: AtlasWorkerJob[] = [];
   let ended = 0;
   const set = (k: string, value: unknown) => Object.defineProperty(g, k, { value, configurable: true, writable: true });
@@ -45,7 +45,7 @@ test('the painted arrays come back and the worker ends', async () => {
   assert.deepEqual(p.jobs, [{ ...JOB, brick: undefined }]);
 });
 
-test('null, so the page paints, when the worker fails, the painter throws or `?atlasWorker=0`', async () => {
+test('null, so the page paints, when the worker fails, the painter throws or a desktop has not asked', async () => {
   const warn = console.warn; console.warn = () => {};
   try {
     for (const reply of [null, { error: 'drum radius' }]) {
@@ -53,8 +53,10 @@ test('null, so the page paints, when the worker fails, the painter throws or `?a
       assert.equal(await paintAtlasInWorker(SRC, JOB, p.make), null);
       assert.equal(p.ended(), 1);
     }
-    const off = page({ error: 'unused' }, '?atlasWorker=0');
-    assert.equal(await paintAtlasInWorker(SRC, JOB, off.make), null);
-    assert.equal(off.jobs.length, 0);
+    for (const search of ['', '?earlyLoad=1&atlasWorker=0']) {
+      const off = page({ error: 'unused' }, search);
+      assert.equal(await paintAtlasInWorker(SRC, JOB, off.make), null);
+      assert.equal(off.jobs.length, 0);
+    }
   } finally { console.warn = warn; }
 });
