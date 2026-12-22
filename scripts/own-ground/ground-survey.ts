@@ -78,6 +78,8 @@ async function writeMap(file: string, r: Raster, panels: readonly Uint8Array[]):
     .composite(small.map((input, i) => ({ input, raw: { width: w, height: h, channels: 3 as const }, left: i * (w + gap), top: 0 }))).jpeg({ quality: 88 }).toFile(file);
 }
 
+/** The land grid of a cell at full detail (groundCell.ts). */
+const LAND_GRID_M = 5;
 const NEAR_M = 15, NOT_RIDDEN = /^(steps|footway|motorway|motorway_link|corridor|platform|proposed|construction)$/;
 /** The small pieces, on a raster twice as fine as the areas'. Only what stands in this cell counts for it. */
 function smallPieces(store: GroundStore, key: string, input: CellInput, cell: BuiltCell, steps: readonly (readonly [number, number][])[]): GroundPiece[] {
@@ -86,6 +88,9 @@ function smallPieces(store: GroundStore, key: string, input: CellInput, cell: Bu
   const around = [...new Map([input.roads, ...(input.roadsAround ?? [])].flatMap(c => (c ? [[c.key, c] as const] : []))).values()].flatMap(c => decodeRoadCell(c).surfaces);
   const elsewhere = new Uint8Array(r.w * r.h);
   for (const o of input.osmAround) for (const a of o.areas) for (const ring of a.rings) fillRings(r, [ring.map(p => toLocal(p[0], p[1]) as [number, number])], k => { elsewhere[k] = 1; });
+  // A 5 m square of the land grid is drawn by the cell of its middle: along the cell's edge that is the neighbour's.
+  const [ex0, ey0, ex1, ey1] = store.cellRect(key), mid = (v: number) => (Math.floor(v / LAND_GRID_M) + 0.5) * LAND_GRID_M;
+  for (let j = 0; j < r.h; j++) for (let i = 0; i < r.w; i++) { const x = mid(r.x0 + (i + 0.5) * r.res), y = mid(r.y0 + (j + 0.5) * r.res); if (x < ex0 || x >= ex1 || y < ey0 || y >= ey1) elsewhere[j * r.w + i] = 1; }
   return groundPieces(cell, r, s, d, q.drawn, q.fault.mismatch, around, own?.kerbs ?? [], relief, builtRaster(r), elsewhere).filter(p => p.x >= r.x0 && p.y >= r.y0 && p.x < r.x0 + r.w * r.res && p.y < r.y0 + r.h * r.res);
 }
 

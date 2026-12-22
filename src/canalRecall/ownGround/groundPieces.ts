@@ -75,7 +75,7 @@ const middle = (r: Raster, g: readonly number[]): Vec2 => { const k = g[g.length
 const thick = (r: Raster, flag: Uint8Array, g: readonly number[]) => g.some(k => flag[k + 1] && flag[k + r.w] && flag[k + r.w + 1]);
 
 /** `built`: samples under a building or within half a metre of one, where nobody sees the ground. `roads`, `kerbs`: the cell's road polygons and those around it.
- *  `elsewhere`: samples in a green area a neighbouring cell draws whole, over its edge into this one. */
+ *  `elsewhere`: samples a neighbouring cell draws: a green area over its edge into this one, a square of the land grid with its middle there. */
 export function groundPieces(cell: Pick<BuiltCell, 'layers'>, r: Raster, s: SurveyRaster, d: DrawnRaster, drawn: Uint8Array, wrong: Uint8Array, roads: readonly SurveyPolygon[], kerbs: readonly (readonly Vec2[])[], relief: (x: number, y: number) => number, built: Uint8Array, elsewhere?: Uint8Array): Piece[] {
   const n = r.w * r.h, out: Piece[] = [], a = r.res * r.res, name = (k: number) => (d.layer[k] === 255 ? 'nothing' : GROUND_LAYERS[d.layer[k]]);
   // A bridge or viaduct cuts what lies under it into pieces, as seen from above.
