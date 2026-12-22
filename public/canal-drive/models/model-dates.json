@@ -6196,6 +6196,11 @@
       "version": "39e0f030f93cea85",
       "dateSource": "asset-update"
     },
+    "keizersgracht-464-484": {
+      "updatedAt": "2026-12-22T18:22:57.467Z",
+      "version": "a8e65ea8e7809f99",
+      "dateSource": "asset-update"
+    },
     "keizersgracht-486-506": {
       "updatedAt": "2026-12-22T17:51:42.671Z",
       "version": "4afd0a7e39efb7e3",
@@ -10314,6 +10319,11 @@
     "prins-hendrikkade-96-107.lod2": {
       "updatedAt": "2026-12-17T23:56:20.965Z",
       "version": "4662bb1992fa423c",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-186-192": {
+      "updatedAt": "2026-12-22T18:21:29.979Z",
+      "version": "eb6f05fcbe00d1cf",
       "dateSource": "asset-update"
     },
     "prinsengracht-318-332": {
