@@ -36,14 +36,15 @@ const refused: string[] = [];
 for (const face of faces) {
   const entry = manifest.chunks.find((c: {name: string}) => c.name === `face-${face}`);
   if (!entry) throw Error(`${face}: no installed chunk`);
-  // A face whose every shop is a retail slot (buildingRecipe/retailSlot.ts) has nothing for the kit: the live retail-bay
-  // layer draws those shops, and a kit variant would only repeat the plain face.
+  // A face whose every shop is a retail slot (buildingRecipe/retailSlot.ts) has nothing for the kit unless a slot pand's
+  // photo-read side took a corner shop (note 1965242d): the live retail-bay layer draws the fronts, and a variant with no
+  // corner would only repeat the plain face.
+  const report = JSON.parse(fs.readFileSync(path.join(stageDir, face, 'after', 'report.json'), 'utf8'));
   const intentFile = path.join('scripts/block-face/faces', face, 'intent.json');
-  if (fs.existsSync(intentFile)) {
+  if (fs.existsSync(intentFile) && !report.kitRetail?.corners?.some((c: {panes?: number}) => (c.panes ?? 0) > 0)) {
     const text = fs.readFileSync(intentFile, 'utf8');
     if (text.includes('"retailSlot"') && !text.includes('"shopfront"')) { console.log(`SKIPPED ${variant} ${face}: every shop is a retail slot`); refused.push(face); continue; }
   }
-  const report = JSON.parse(fs.readFileSync(path.join(stageDir, face, 'after', 'report.json'), 'utf8'));
   const why = variantRefusal(report);
   if (why && !force.has(face)) { console.log(`REFUSED ${variant} ${face}: ${why}`); refused.push(face); continue; }
   if (why) console.log(`FORCED ${variant} ${face}: ${why}`);

@@ -3,15 +3,15 @@
  "face": "cuyp-130-168-r1",
  "chunks": [
   {
-   "seq": 151,
+   "seq": 183,
    "entry": {
     "id": "chunk-face-cuyp-130-168-r1",
     "category": "street-survey",
     "name": "face-cuyp-130-168-r1",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-cuyp-130-168-r1.glb?asset=577c59193c857785",
-    "sha256": "577c59193c857785bb95abd70d12bd68e2978442b69b785b5d468ed105076b60",
-    "bytes": 90096,
-    "triangles": 3134,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-cuyp-130-168-r1.glb?asset=4849bfd77fbc4e50",
+    "sha256": "4849bfd77fbc4e50240bf82736b6f7be3f85381bcdef2d321e2aa8492c8fe6f1",
+    "bytes": 88740,
+    "triangles": 3070,
     "primitives": 13,
     "instance": {
      "anchor": [
@@ -110,7 +110,7 @@
         0.507
        ]
       },
-      "triangles": 1551,
+      "triangles": 1515,
       "ranges": [
        {
         "primitive": 0,
@@ -125,7 +125,7 @@
        {
         "primitive": 4,
         "firstTriangle": 0,
-        "triangleCount": 130
+        "triangleCount": 100
        },
        {
         "primitive": 5,
@@ -155,7 +155,7 @@
        {
         "primitive": 10,
         "firstTriangle": 0,
-        "triangleCount": 13
+        "triangleCount": 7
        },
        {
         "primitive": 11,
@@ -191,7 +191,7 @@
         0.507
        ]
       },
-      "triangles": 1583,
+      "triangles": 1555,
       "ranges": [
        {
         "primitive": 0,
@@ -206,7 +206,7 @@
        {
         "primitive": 3,
         "firstTriangle": 0,
-        "triangleCount": 93
+        "triangleCount": 65
        },
        {
         "primitive": 5,
@@ -235,7 +235,7 @@
        },
        {
         "primitive": 10,
-        "firstTriangle": 13,
+        "firstTriangle": 7,
         "triangleCount": 7
        },
        {
@@ -252,10 +252,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "577c59193c857785",
+     "sourceHash": "4849bfd77fbc4e50",
      "buildVersion": 4,
-     "bytes": 36120,
-     "triangles": 1499
+     "bytes": 36020,
+     "triangles": 1500
     }
    }
   }

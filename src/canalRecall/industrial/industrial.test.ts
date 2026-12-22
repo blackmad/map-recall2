@@ -108,6 +108,29 @@ test('kit: wall colours from the measured palette; shed doors on the street wall
   assert.ok(tt.some(t => t.hex === tank.trim.rail));
 });
 
+test('kit: small halls have windows on every street wall, clear of the doors; large halls stay plain', () => {
+  const rect = (L: number, D: number): KitEdge[] => [[0, 0, L, 0], [L, 0, L, D], [L, D, 0, D], [0, D, 0, 0]].map(([x0, y0, x1, y1]) => { const len = Math.hypot(x1 - x0, y1 - y0); return { x0, y0, x1, y1, len, nx: (y1 - y0) / len, ny: -(x1 - x0) / len, hole: false }; });
+  for (const id of ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']) for (const h of [3.6, 4.5, 5.6, 7, 9, 14]) for (const kind of ['shed', 'works'] as const) for (const L of [5, 14, 40]) {
+    const edges = rect(L, 20), spec = industrialMeshSpec(id, kind, h, L * 20), label = `${id} ${kind} ${L} x 20 x ${h}`;
+    const tris = industrialTris({ id, spec, wallHex: '#a3a4a0', edges, street: new Set([edges[0], edges[1]]), hidden: () => false, base: 0, top: h });
+    const box = (t: { p: number[][] }, k: number) => [Math.min(...t.p.map(p => p[k])), Math.max(...t.p.map(p => p[k]))];
+    const glass = tris.filter(t => t.hex === spec.trim.glass);
+    assert.ok(glass.some(t => t.n[1] === -1) && glass.some(t => t.n[0] === 1), `${label}: glass on both street walls`);
+    assert.ok(tris.every(t => box(t, 2)[0] >= 0 && box(t, 2)[1] <= h + 1e-9), `${label}: inside the wall's height`);
+    assert.ok(glass.every(t => box(t, 2)[1] < h - 0.5), `${label}: glass below the coping`);
+    if (kind === 'works') continue; // the office front lays its own glass on its own panel
+    for (const [k, n] of [[0, 1], [1, 0]]) { // along x on the wall at y = 0, along y on the wall at x = L
+      const on = (t: typeof tris[number]) => Math.abs(t.n[n]) === 1;
+      const leaves = tris.filter(t => on(t) && t.hex !== spec.trim.glass && [0.1, 0.06].some(o => Math.abs(Math.min(...t.p.map(p => Math.abs(n === 1 ? p[1] : p[0] - L))) - o) < 1e-6));
+      for (const g of glass.filter(on)) for (const d of leaves) {
+        const [a0, a1] = box(g, k), [b0, b1] = box(d, k), [z0, z1] = box(g, 2), [y0, y1] = box(d, 2);
+        assert.ok(a1 <= b0 + 1e-6 || a0 >= b1 - 1e-6 || z1 <= y0 + 1e-6 || z0 >= y1 - 1e-6, `${label}: window over a door`);
+      }
+    }
+  }
+  assert.equal(industrialMeshSpec('big', 'shed', 12, 6000).windows, undefined);
+});
+
 // ------------------------------------------------------------- meshes
 const KX = 111_320 * Math.cos(ORIGIN.lat * Math.PI / 180), KY = 110_540;
 const box = (x: number, y: number, w: number, d: number): number[][] => [[x, y], [x + w, y], [x + w, y + d], [x, y + d], [x, y]].map(([a, b]) => [ORIGIN.lng + a / KX, ORIGIN.lat + b / KY]);

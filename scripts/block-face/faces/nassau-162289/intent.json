@@ -1031,7 +1031,7 @@
   },
   {
    "pandId": "0363100012162530",
-   "returns": {"upper": [{"street":"Potgieterstraat","read":"windows","evidence":{"source":"panorama","pano":"recording_2025-07-03_10-58-37_00849","capturedAt":"2025-07-03","readBy":"Claude (lane return-ground round 53)","read":"windows on every storey, some painted blind"}}]},
+   "returns": {"upper": [{"street": "Potgieterstraat", "read": "windows", "evidence": {"source": "panorama", "pano": "recording_2025-07-03_10-58-37_00849", "capturedAt": "2025-07-03", "readBy": "Claude (lane return-ground round 53)", "read": "windows on every storey, some painted blind"}}], "ground": [{"street": "Potgieterstraat", "finish": "brick", "openings": "p", "evidence": {"source": "panorama", "pano": "recording_2025-07-03_10-58-37_00657", "capturedAt": "2025-07-03", "readBy": "Claude (windowless walls 2026-12-22)", "read": "a shop window at the corner, then a window in every bay (drawn from wall-windows.json)"}}]},
    "slug": "nassau-162530",
    "address": "Nassaukade 300",
    "design": {

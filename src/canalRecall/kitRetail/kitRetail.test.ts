@@ -7,7 +7,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import {decidePand, decideShopSlot, fillIntentSlots, fillShopSlot, liveShopOf, nameChainFromOsm, nameKey, namesAgree, SIDE_EVIDENCE, sideShopEvidence, sideShopExtent, sideStreetFaces, type P2, type PandGroundUse, signTextOf, sourceDateOf, type KitRetailPand, type LiveShop, type ShopTemplateTable} from './kitRetail.ts';
+import {decidePand, decideShopSlot, fillIntentSlots, fillShopSlot, liveShopOf, nameChainFromOsm, nameKey, namesAgree, SIDE_EVIDENCE, sideHasShopGlass, sideShopEvidence, sideShopExtent, sideStreetFaces, type P2, type PandGroundUse, signTextOf, sourceDateOf, type KitRetailPand, type LiveShop, type ShopTemplateTable} from './kitRetail.ts';
 import {kitRetailEnabled} from './flag.ts';
 import {addCornerShop, clearOfNeighbours, CORNER_SHOP} from './cornerShop.ts';
 import {variantRefusal} from '../../../scripts/kit-retail/variantGate.ts';
@@ -306,4 +306,17 @@ test('a variant installs only on a passed staged report; a failed one names its 
   assert.doesNotMatch(why!, /holes/);
   assert.match(variantRefusal({passed: false, gates: [{pass: false, pand: '0363100012158272', id: 'triangles'}], audit: {passWithPartyExemption: true}})!, /^gates 158272\/triangles$/);
   assert.equal(variantRefusal({}), 'no staged report verdict');
+});
+
+test('a side already glazed from a photo (wall-windows "shop" rows) takes no kit corner shop (note 1965242d)', () => {
+  // A side facing east (normal +x), from (10, 0) to (10, 8); walls are placed by identity in the plane.
+  const side = {a: [10, 0] as P2, b: [10, 8] as P2, n: [1, 0] as P2, lengthM: 8, streetM: 10};
+  const id = (p: P2) => p;
+  const shop = {at: [10.4, 4] as [number, number], bearing: 92, rows: [{kind: 'shop'}]};
+  assert.equal(sideHasShopGlass(side, [shop], id), true);
+  // Plain windows only, the wrong bearing, or too far: the kit corner shop stays.
+  assert.equal(sideHasShopGlass(side, [{...shop, rows: [{}]}], id), false);
+  assert.equal(sideHasShopGlass(side, [{...shop, bearing: 180}], id), false);
+  assert.equal(sideHasShopGlass(side, [{...shop, at: [16, 4]}], id), false);
+  assert.equal(sideHasShopGlass(side, [], id), false);
 });

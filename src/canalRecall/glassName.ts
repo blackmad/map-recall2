@@ -31,6 +31,9 @@ function hash01(s: string): number {
   return ((h >>> 0) % 100000) / 100000;
 }
 
+/** Shops a street photo shows with their name on the board, by pand: O My Bag, Ceintuurbaan 117 (panorama June 2025). */
+export const NAME_ON_BOARD: ReadonlySet<string> = new Set(['0363100012164424']);
+
 let cached: boolean | undefined;
 export function glassNameOn(): boolean {
   const g = globalThis as { __canalRecallGlassName?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
@@ -40,7 +43,7 @@ export function glassNameOn(): boolean {
 
 /** The glass lettering for an independent shop's front, or null (its name stays on the fascia). */
 export function glassNameFor(template: string, seed: string, opts: { word?: string; chain?: boolean; fixed?: boolean; spanM?: number } = {}, on = glassNameOn()): { ink: string; ground: string; at: number } | null {
-  if (!on || !opts.word || opts.chain || opts.fixed || NEVER.test(template)) return null;
+  if (!on || !opts.word || opts.chain || opts.fixed || NEVER.test(template) || NAME_ON_BOARD.has(/\d{16}/.exec(seed)?.[0] ?? '')) return null;
   // The glass must hold the whole name beside the door (a bay of the front, about 0.32 m a letter at the glass's
   // letter height), or the name stays on the fascia: a name chosen for glass that no pane holds would go unlettered.
   if (opts.spanM !== undefined && opts.word.trim().length * GLASS_LETTER_W > opts.spanM - GLASS_DOOR_M) return null;

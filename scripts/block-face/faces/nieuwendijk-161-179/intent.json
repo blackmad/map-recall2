@@ -40,17 +40,27 @@
       },
       "cornice": "simple",
       "doorBay": null,
-      "windows": "cross-transom",
-      "bays": 4,
+      "windows": "sash-small-panes",
+      "bays": 3,
       "storeys": 3,
-      "storeyHeights": [4.2, 3.2, 3.1],
+      "storeyHeights": [
+       4.3,
+       3.2,
+       3.1
+      ],
       "bands": "storey",
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
        "paint": "#3a393c",
        "head": "round"
-      }
+      },
+      "windowShare": 0.7,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {
@@ -104,15 +114,27 @@
       "cornice": "bracketed",
       "crownCap": "segmental",
       "doorBay": null,
-      "windows": "t-window",
+      "windows": "sash-small-panes",
       "bays": 4,
       "storeys": 4,
-      "storeyHeights": [3.9, 3.6, 3.4, 3.2],
+      "storeyHeights": [
+       3.9,
+       3.6,
+       3.4,
+       3.2
+      ],
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
        "paint": "#49433b"
-      }
+      },
+      "windowShare": 0.66,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "palette": {
@@ -169,12 +191,23 @@
       "bays": 4,
       "windowShare": 0.72,
       "storeys": 4,
-      "storeyHeights": [4.2, 3.9, 3.8, 3.6],
+      "storeyHeights": [
+       4.2,
+       3.9,
+       3.8,
+       3.6
+      ],
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
        "paint": "#555250"
-      }
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "palette": {
@@ -231,15 +264,30 @@
       "bays": 3,
       "windowShare": 0.72,
       "storeys": 4,
-      "storeyHeights": [3.6, 3.4, 3.2, 3.0],
+      "storeyHeights": [
+       3.6,
+       3.4,
+       3.2,
+       3.0
+      ],
       "dormers": 1,
       "dormerStyle": "pediment",
       "dormerBody": "stone",
-      "dormerSize": {"sill": 0.15, "rise": 1.5, "setback": 0.8},
+      "dormerSize": {
+       "sill": 0.15,
+       "rise": 1.5,
+       "setback": 0.8
+      },
       "partyClip": true,
       "retailSlot": {
        "paint": "#2d3b54"
-      }
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "palette": {

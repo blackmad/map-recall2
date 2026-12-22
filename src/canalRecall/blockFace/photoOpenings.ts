@@ -14,6 +14,8 @@ import { seatOpenings, type WallRow, type WindowWall } from '../landmarks/wallOp
 
 export const PANE_M = 0.05, BAR_M = 0.09, FRAME_M = 0.09, REACH_M = 1.5;
 type P2 = [number, number];
+/** The recipe material slot of each surface (the exporter of the large recipes reads it; a block face goes by surface). */
+const SLOT: Record<string, string> = { trim: 'frame', glass: 'glass', door: 'door' };
 
 /** The opening's outline, anticlockwise from the bottom left, grown by `by` (a door's foot stays on the pavement). */
 export function outline(row: Pick<WallRow, 'kind' | 'w' | 'h' | 'sill'>, by = 0): P2[] {
@@ -76,7 +78,7 @@ export function addPhotoOpenings(group: T.Group, pandId: string, anchorRD: reado
   for (const { pos, colour, surface, name } of out.values()) {
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
     const mesh = new T.Mesh(g, new T.MeshStandardMaterial({ color: colour, roughness: surface === 'glass' ? 0.2 : 0.8 }));
-    mesh.name = name; mesh.userData = { component: 'shell', surface, pandId }; mesh.applyMatrix4(inv); group.add(mesh);
+    mesh.name = name; mesh.userData = { component: 'shell', surface, pandId, materialSlot: SLOT[surface] }; mesh.applyMatrix4(inv); group.add(mesh);
     triangles += pos.length / 9;
   }
   return { pandId, placed, triangles, ...(Object.keys(refused).length ? { refused } : {}) };

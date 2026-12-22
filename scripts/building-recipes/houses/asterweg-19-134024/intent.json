@@ -13,6 +13,13 @@
    "image": "source-data://pand-reference-walls/0363100012134024/w02-74L.jpg",
    "sha256": "6a8dd7e544ba3713d99936b4334b842ea04042846f1b6c09c441c0ca9e8e13bf",
    "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  },
+  {
+   "id": "pano-2024-10-21-walls",
+   "kind": "street-panorama",
+   "capturedAt": "2024-10-21",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2024-10-21_10-00-27_00756/",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
   }
  ],
  "walls": [
@@ -80,5 +87,9 @@
   "groups": [
    0
   ]
+ },
+ "blankWalls": {
+  "source": "pano-2024-10-21-walls",
+  "note": "The walls no group lists have no storey grid of windows; what they do have is in facts.json, photoWindows."
  }
 }

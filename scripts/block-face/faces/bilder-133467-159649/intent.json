@@ -61,13 +61,26 @@
       "dormers": 1,
       "dormerStyle": "pediment",
       "doorBay": null,
-      "windows": "sash",
+      "windows": "sash-1-over-1",
       "bands": "both",
       "windowSurround": "keystone",
       "retailSlot": {
        "paint": "black",
        "evidence": "strip 2024-11-29 rows 555-751: black fascia BAKERY CAFE MENSINK in white over a full-width black cafe front; OSM node 11411936971 Mensink (bakery)"
-      }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.67,
+       0.67,
+       0.67
+      ],
+      "storeyHeights": [
+       4.5,
+       3,
+       2.9,
+       2.8
+      ]
      }
     ],
     "roof": {
@@ -140,7 +153,7 @@
       "dormers": 1,
       "dormerStyle": "pediment",
       "doorBay": 0,
-      "windows": "sash",
+      "windows": "sash-1-over-1",
       "bands": "lintel",
       "windowSurround": "keystone",
       "retailSlot": {
@@ -150,7 +163,14 @@
         2
        ],
        "evidence": "strip 2024-11-29 rows 580-751: white fascia MUSSCHER VERLICHTING in dark capitals, grey awning, lamp-filled window, dark street door at the left; OSM node 11411933553 Musscher (lighting)"
-      }
+      },
+      "windowShare": 0.58,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "roof": {
@@ -218,7 +238,7 @@
       "bays": 3,
       "dormers": 0,
       "doorBay": 0,
-      "windows": "arched",
+      "windows": "sash-1-over-1",
       "bands": "none",
       "retailSlot": {
        "paint": "white",
@@ -227,7 +247,14 @@
         2
        ],
        "evidence": "strip 2024-11-29 rows 575-751: white-painted shop front with a pale fascia (lettering not legible), dark doors at both ends; OSM node 11411962826 Gallery 3 (restaurant)"
-      }
+      },
+      "windowShare": 0.55,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "roof": {

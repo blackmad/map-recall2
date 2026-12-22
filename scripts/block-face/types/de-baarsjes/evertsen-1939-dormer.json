@@ -54,7 +54,7 @@
       "gable": "cornice",
       "cornice": "simple",
       "dormers": 1,
-      "dormerStyle": "flat",
+      "dormerStyle": "flat", "dormerBody": "timber",
       "dormerAt": [
         {
           "from": 0.3,
@@ -67,7 +67,7 @@
       "gable": "cornice",
       "cornice": "simple",
       "dormers": 1,
-      "dormerStyle": "flat",
+      "dormerStyle": "flat", "dormerBody": "timber",
       "dormerAt": [
         {
           "from": 0.44,

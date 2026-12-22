@@ -252,11 +252,11 @@
   },
   "0363100012158770:246": {
    "v": "unreadable",
-   "conf": 0,
-   "pano": "recording_2025-07-30_09-59-09_01301",
+   "conf": 0.3,
+   "pano": "recording_2025-07-30_09-59-09_01300",
    "date": "2025-07-30",
-   "reader": "opus r25-l",
-   "note": "plaza face seen only from PC Hooftstraat at 40-45 deg and 25 m, behind a tree and parked bikes; the Saint Laurent glass bust window at the corner may turn onto it",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "trees and a kiosk hide the side",
    "address": "Pieter Cornelisz. Hooftstraat 99"
   },
   "0363100012236916:68": {
@@ -379,11 +379,11 @@
   },
   "0363100012173530:21": {
    "v": "unreadable",
-   "conf": 0,
-   "pano": "recording_2025-06-17_08-04-10_02171",
+   "conf": 0.3,
+   "pano": "recording_2025-06-17_08-04-10_02170",
    "date": "2025-06-17",
-   "reader": "opus r25-l",
-   "note": "control (bag-shop-on-side-street): side hidden behind scaffolding wrap and trees",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "scaffolding and trees",
    "address": "Marnixstraat 124"
   },
   "0363100012178865:343": {
@@ -394,6 +394,402 @@
    "reader": "opus r25-l",
    "note": "control (osm-shop-on-side): shop windows with posters, then a door",
    "address": "Utrechtsestraat 48"
+  },
+  "0363100012069069:159": {
+   "v": "wall",
+   "conf": 0.6,
+   "pano": "recording_2025-07-31_10-53-44_01610",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "plain grey ground floor with a house door and small windows; the ad glass is past the corner",
+   "address": "Jan Pieter Heijestraat 111"
+  },
+  "0363100012076072:136": {
+   "v": "shop",
+   "conf": 0.75,
+   "pano": "recording_2025-06-20_08-09-45_03053",
+   "date": "2025-06-20",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "shop windows with painted glass along the side",
+   "address": "Middenweg 40"
+  },
+  "0363100012090327:266": {
+   "v": "partial",
+   "conf": 0.6,
+   "pano": "2025_09_26_08_31_34_00987",
+   "date": "2025-09-26",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "garage door then glass under the Napoli canopy",
+   "address": "Jan Evertsenstraat 9-11",
+   "shopM": 3.0
+  },
+  "0363100012093654:161": {
+   "v": "shop",
+   "conf": 0.7,
+   "pano": "recording_2025-07-31_12-19-21_00074",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "red awnings and shop windows along the side",
+   "address": "Ten Katestraat 31"
+  },
+  "0363100012104660:159": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "recording_2025-07-31_08-29-06_00252",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "Makelaar Best glass front wraps the side",
+   "address": "Jan Pieter Heijestraat 108"
+  },
+  "0363100012109340:161": {
+   "v": "shop",
+   "conf": 0.85,
+   "pano": "recording_2025-09-26_12-26-58_00292",
+   "date": "2025-09-26",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "Baldev Juweliers windows along the side",
+   "address": "Linnaeusstraat 31-35"
+  },
+  "0363100012110457:157": {
+   "v": "shop",
+   "conf": 0.7,
+   "pano": "recording_2025-07-31_12-19-21_00079",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "cafe front and terrace along the side",
+   "address": "Ten Katestraat 14-16"
+  },
+  "0363100012116622:339": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "recording_2025-07-31_08-29-06_00235",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "MyCorner shop window on the side",
+   "address": "Jan Pieter Heijestraat 94A"
+  },
+  "0363100012120124:257": {
+   "v": "shop",
+   "conf": 0.7,
+   "pano": "2025_09_26_08_31_34_00793",
+   "date": "2025-09-26",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "shop fronts with awnings under the arcade",
+   "address": "Jan Evertsenstraat 39"
+  },
+  "0363100012131498:260": {
+   "v": "shop",
+   "conf": 0.7,
+   "pano": "2025_09_26_09_12_44_00522",
+   "date": "2025-09-26",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "Restaurant Wok red fascia and windows (container in front)",
+   "address": "Jan Evertsenstraat 66"
+  },
+  "0363100012149493:248": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "recording_2025-07-31_08-46-40_00172",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "shop windows the full side (HVNG)",
+   "address": "Overtoom 87"
+  },
+  "0363100012150064:260": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "b_20241211_0838_Track68_Sphere_00002",
+   "date": "2024-12-11",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "restaurant glass under awnings the full side",
+   "address": "Jan Evertsenstraat 41"
+  },
+  "0363100012152677:340": {
+   "v": "shop",
+   "conf": 0.85,
+   "pano": "recording_2025-07-31_10-53-44_01473",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "De Stadsbouwmarkt shopfront on the side",
+   "address": "Jan Pieter Heijestraat 97-103"
+  },
+  "0363100012153354:339": {
+   "v": "wall",
+   "conf": 0.6,
+   "pano": "recording_2025-07-31_10-03-10_00392",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "house doors and plain windows; only a poster at the corner",
+   "address": "Jan Pieter Heijestraat 121"
+  },
+  "0363100012154391:160": {
+   "v": "partial",
+   "conf": 0.6,
+   "pano": "recording_2025-07-31_08-29-06_00235",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "doors and dark wall, one shop window near the corner",
+   "address": "Jan Pieter Heijestraat 82-94",
+   "shopM": 2.8
+  },
+  "0363100012156732:156": {
+   "v": "partial",
+   "conf": 0.6,
+   "pano": "recording_2025-07-31_08-46-40_01653",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "narrow shop at the corner, house door beside it",
+   "address": "Bilderdijkstraat 203 (corner)",
+   "shopM": 3.2
+  },
+  "0363100012158391:84": {
+   "v": "shop",
+   "conf": 0.7,
+   "pano": "recording_2025-07-31_12-19-21_00933",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "door and shop window with fascia",
+   "address": "Witte de Withstraat 153 (corner, Jan Evertsenstraat front)"
+  },
+  "0363100012162048:339": {
+   "v": "shop",
+   "conf": 0.75,
+   "pano": "recording_2025-07-31_10-03-10_00081",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "dark shopfront with awning",
+   "address": "Jan Pieter Heijestraat 143A"
+  },
+  "0363100012162622:317": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "recording_2025-06-20_08-09-45_03069",
+   "date": "2025-06-20",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "restaurant glass under the canopy the full side",
+   "address": "Middenweg 32"
+  },
+  "0363100012163628:340": {
+   "v": "shop",
+   "conf": 0.75,
+   "pano": "recording_2025-07-31_10-03-10_00409",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "shop windows round the corner",
+   "address": "Jan Pieter Heijestraat 113"
+  },
+  "0363100012164235:153": {
+   "v": "shop",
+   "conf": 0.85,
+   "pano": "recording_2025-09-29_07-24-00_01360",
+   "date": "2025-09-29",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "Coffee Company glass on the side",
+   "address": "Van Woustraat 92"
+  },
+  "0363100012165079:192": {
+   "v": "partial",
+   "conf": 0.6,
+   "pano": "recording_2025-06-16_06-42-40_01256",
+   "date": "2025-06-16",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "green shopfront at the corner, then brick with house windows",
+   "address": "Vijzelstraat 105-111A",
+   "shopM": 3.1
+  },
+  "0363100012166730:158": {
+   "v": "shop",
+   "conf": 0.75,
+   "pano": "recording_2025-07-31_10-03-10_00098",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "cafe with awnings along the side",
+   "address": "Jan Pieter Heijestraat 131B"
+  },
+  "0363100012168644:250": {
+   "v": "shop",
+   "conf": 0.7,
+   "pano": "b_20241216_0911_Track02_Sphere_00022",
+   "date": "2024-12-16",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "red shopfront (2024 photo)",
+   "address": "Rozengracht 26"
+  },
+  "0363100012169212:163": {
+   "v": "partial",
+   "conf": 0.5,
+   "pano": "recording_2025-06-19_03-28-47_02173",
+   "date": "2025-06-19",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "small shop at the corner under greenery",
+   "address": "Utrechtsestraat 18A",
+   "shopM": 2.6
+  },
+  "0363100012171115:122": {
+   "v": "unreadable",
+   "conf": 0.3,
+   "pano": "recording_2025-06-16_03-46-32_02209",
+   "date": "2025-06-16",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "scaffolding",
+   "address": "Haarlemmerstraat 23-25"
+  },
+  "0363100012171116:302": {
+   "v": "shop",
+   "conf": 0.75,
+   "pano": "recording_2025-06-16_03-46-32_02203",
+   "date": "2025-06-16",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "shop windows with displays along the side",
+   "address": "Haarlemmerstraat 11"
+  },
+  "0363100012176702:313": {
+   "v": "partial",
+   "conf": 0.6,
+   "pano": "recording_2025-07-03_06-23-16_00014",
+   "date": "2025-07-03",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "one shop window (minita), rest brick",
+   "address": "Haarlemmerdijk 113",
+   "shopM": 4.5
+  },
+  "0363100012178784:165": {
+   "v": "shop",
+   "conf": 0.75,
+   "pano": "recording_2025-06-19_03-28-47_02299",
+   "date": "2025-06-19",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "cafe front with wooden windows",
+   "address": "Utrechtsestraat 76"
+  },
+  "0363100012179080:334": {
+   "v": "wall",
+   "conf": 0.7,
+   "pano": "recording_2025-06-16_03-46-32_01197",
+   "date": "2025-06-16",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "house doors and plain windows",
+   "address": "Nieuwendijk 1"
+  },
+  "0363100012179397:13": {
+   "v": "partial",
+   "conf": 0.55,
+   "pano": "recording_2025-06-19_03-28-47_01711",
+   "date": "2025-06-19",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "dark cafe front near the corner",
+   "address": "Vijzelstraat 39",
+   "shopM": 3.0
+  },
+  "0363100012179422:124": {
+   "v": "wall",
+   "conf": 0.7,
+   "pano": "recording_2025-06-16_03-46-32_01049",
+   "date": "2025-06-16",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "brick house with house windows",
+   "address": "Haarlemmerstraat 1"
+  },
+  "0363100012179549:299": {
+   "v": "wall",
+   "conf": 0.75,
+   "pano": "recording_2025-06-16_03-46-32_02682",
+   "date": "2025-06-16",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "blank black wall",
+   "address": "Haarlemmerstraat 47"
+  },
+  "0363100012180258:13": {
+   "v": "partial",
+   "conf": 0.55,
+   "pano": "recording_2025-06-16_06-42-40_00790",
+   "date": "2025-06-16",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "large ground-floor windows near the corner",
+   "address": "Vijzelstraat 81",
+   "shopM": 4.3
+  },
+  "0363100012233558:339": {
+   "v": "shop",
+   "conf": 0.75,
+   "pano": "recording_2025-07-31_08-29-06_00106",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "shop window under the Ydma sign",
+   "address": "Jan Pieter Heijestraat 76-78"
+  },
+  "0363100012235951:159": {
+   "v": "unreadable",
+   "conf": 0.3,
+   "pano": "recording_2025-07-31_10-03-10_00081",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "tree hides the side",
+   "address": "Jan Pieter Heijestraat 141"
+  },
+  "0363100012236189:158": {
+   "v": "shop",
+   "conf": 0.75,
+   "pano": "recording_2025-07-31_08-46-40_01876",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "Caravaan restaurant terrace and front",
+   "address": "Bilderdijkstraat 102-106"
+  },
+  "0363100012236959:67": {
+   "v": "unreadable",
+   "conf": 0.35,
+   "pano": "TMX7316010203-002374_pano_0003_000537",
+   "date": null,
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "open alley and bikes, unclear",
+   "address": "Overtoom 71"
+  },
+  "0363100012115017:260": {
+   "v": "shop",
+   "conf": 0.65,
+   "pano": "2025_09_26_09_12_44_00521",
+   "date": "2025-09-26",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "Restaurant Wok red fascia and window along the side (container in front)",
+   "address": "Jan Evertsenstraat 64"
+  },
+  "0363100012156137:159": {
+   "v": "shop",
+   "conf": 0.6,
+   "pano": "recording_2025-07-31_10-03-10_00393",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "pub glass and terrace round the corner into the Kanaalstraat (part under scaffolding)",
+   "address": "Jan Pieter Heijestraat 119D"
+  },
+  "0363100012160041:339": {
+   "v": "partial",
+   "conf": 0.55,
+   "pano": "recording_2025-07-31_10-03-10_00098",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "shop glass at the corner, then house doors",
+   "address": "Jan Pieter Heijestraat 133",
+   "shopM": 3.0
+  },
+  "0363100012160936:67": {
+   "v": "wall",
+   "conf": 0.5,
+   "pano": "TMX7316010203-000786_pano_0003_001548",
+   "date": null,
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "brick and closed panels on the Palamedesstraat side",
+   "address": "Overtoom 73"
+  },
+  "0363100012171667:43": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "recording_2025-06-16_06-42-40_00655",
+   "date": "2025-06-16",
+   "reader": "opus corner-shops 2026-12-22",
+   "note": "Cheese company dark shopfront wraps onto the Herengracht side",
+   "address": "Leidsestraat 2"
   }
  }
 }

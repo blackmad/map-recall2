@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as T from 'three';
 import { lngLatToRd, NSGI_ALIGNMENT_M } from '../facade/rdNew.ts';
+import { windowWallProblems } from '../landmarks/wallOpenings.ts';
 import { addPhotoOpenings, BAR_M, openingTriangles, PANE_M } from './photoOpenings.ts';
 
 const at: [number, number] = [4.8545, 52.3709], rd = lngLatToRd(at), anchorRD = [rd.x - NSGI_ALIGNMENT_M.east, rd.y - NSGI_ALIGNMENT_M.north];
@@ -38,4 +39,16 @@ test('no opening has parallel faces within 3 cm (z-fight bands), whatever its ki
     for (let i = 2; i < pane.length; i += 3) assert.equal(pane[i], PANE_M);
     for (let i = 2; i < frame.length; i += 3) assert.ok([0, PANE_M, BAR_M].includes(frame[i]));
   }
+});
+
+test('each part carries the material slot the large-recipe exporter needs', () => {
+  const g = pand(); addPhotoOpenings(g, 'x', anchorRD, [wall], colours);
+  assert.deepEqual((g.children.slice(1) as T.Mesh[]).map(m => m.userData.materialSlot).sort(), ['door', 'frame', 'glass']);
+});
+
+test('a wall without its photo, or a row without a size, is named', () => {
+  assert.deepEqual(windowWallProblems([wall]), []);
+  assert.match(windowWallProblems([{ ...wall, photo: '' }])[0], /^\[0\]\.photo/);
+  assert.match(windowWallProblems([{ ...wall, rows: [{ sill: 1, h: 0, w: 1, n: 1 }] }])[0], /^\[0\]\.rows\[0\]/);
+  assert.match(windowWallProblems([])[0], /non-empty/);
 });

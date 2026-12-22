@@ -3,15 +3,15 @@
  "face": "saenredam-62-66-r1",
  "chunks": [
   {
-   "seq": 189,
+   "seq": 237,
    "entry": {
     "id": "chunk-face-saenredam-62-66-r1",
     "category": "street-survey",
     "name": "face-saenredam-62-66-r1",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-saenredam-62-66-r1.glb?asset=b659045b499237a7",
-    "sha256": "b659045b499237a7c82a110eaa79acae82106567c10d796c04a1f97f92f84281",
-    "bytes": 103356,
-    "triangles": 3888,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-saenredam-62-66-r1.glb?asset=bdef42c9c7176c00",
+    "sha256": "bdef42c9c7176c002f97b8d71a9b19edc5cc73a61042382c6e2faae2cb02e709",
+    "bytes": 102116,
+    "triangles": 3826,
     "primitives": 14,
     "instance": {
      "anchor": [
@@ -114,7 +114,7 @@
         0.507
        ]
       },
-      "triangles": 1955,
+      "triangles": 1929,
       "ranges": [
        {
         "primitive": 0,
@@ -129,7 +129,7 @@
        {
         "primitive": 4,
         "firstTriangle": 0,
-        "triangleCount": 88
+        "triangleCount": 62
        },
        {
         "primitive": 5,
@@ -200,7 +200,7 @@
         0.507
        ]
       },
-      "triangles": 1933,
+      "triangles": 1897,
       "ranges": [
        {
         "primitive": 0,
@@ -215,7 +215,7 @@
        {
         "primitive": 2,
         "firstTriangle": 0,
-        "triangleCount": 112
+        "triangleCount": 82
        },
        {
         "primitive": 5,
@@ -250,7 +250,7 @@
        {
         "primitive": 11,
         "firstTriangle": 7,
-        "triangleCount": 11
+        "triangleCount": 14
        },
        {
         "primitive": 12,
@@ -260,16 +260,16 @@
        {
         "primitive": 13,
         "firstTriangle": 2,
-        "triangleCount": 12
+        "triangleCount": 3
        }
       ]
      }
     ],
     "lod2": {
-     "sourceHash": "b659045b499237a7",
+     "sourceHash": "bdef42c9c7176c00",
      "buildVersion": 4,
-     "bytes": 33336,
-     "triangles": 1495
+     "bytes": 33272,
+     "triangles": 1499
     }
    }
   }

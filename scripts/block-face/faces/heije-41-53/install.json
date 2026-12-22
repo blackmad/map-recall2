@@ -3,7 +3,7 @@
  "face": "heije-41-53",
  "chunks": [
   {
-   "seq": 132,
+   "seq": 113,
    "entry": {
     "id": "chunk-face-heije-41-53",
     "category": "street-survey",
@@ -645,7 +645,13 @@
        }
       ]
      }
-    ]
+    ],
+    "lod2": {
+     "sourceHash": "03b4fd103dba7e1a",
+     "buildVersion": 4,
+     "bytes": 29572,
+     "triangles": 954
+    }
    }
   }
  ]

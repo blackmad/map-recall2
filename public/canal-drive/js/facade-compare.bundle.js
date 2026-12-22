@@ -2817,7 +2817,7 @@
   }
 
   // src/canalRecall/buurtGenerator/kit/frontKit.ts
-  var erkerRowsOf = (k, rows) => Number.isInteger(k.storeys) && k.storeys >= 1 ? Math.min(rows, k.storeys) : rows;
+  var erkerRowsOf = (k, rows2) => Number.isInteger(k.storeys) && k.storeys >= 1 ? Math.min(rows2, k.storeys) : rows2;
   var KIT_MULLION_SHARE = 0.3;
   var KIT_FLAT_RISE_M = 0.55;
 
@@ -2904,8 +2904,8 @@
     const P2 = (c, o, z) => [e * (L / 2 + o), e * c, z];
     const H2 = (dc, doo, dz) => [e * doo, e * dc, dz];
     for (const k of kit.erkers) {
-      const rows = erkerRowsOf(k, kit.attic && kit.rows > 1 && !k.storeys ? kit.rows - 1 : kit.rows), partial = rows < kit.rows, timber = k.front === "timber";
-      const z1 = partial ? z0 + rows * kit.storeyM - T.partialCapGapM : zLine;
+      const rows2 = erkerRowsOf(k, kit.attic && kit.rows > 1 && !k.storeys ? kit.rows - 1 : kit.rows), partial = rows2 < kit.rows, timber = k.front === "timber";
+      const z1 = partial ? z0 + rows2 * kit.storeyM - T.partialCapGapM : zLine;
       const c0 = (k.a0 - 0.5) * W3, c1 = (k.a1 - 0.5) * W3, cm = (c0 + c1) / 2, d = Math.min(k.depthM, 1.2);
       if (k.plates) {
         const q2 = frontQuad(s, L, e);
@@ -2924,7 +2924,7 @@
         const at = (f7, out2, z) => P2(pc + (qc - pc) * f7 + nc / nl * out2, po + (qo - po) * f7 + no / nl * out2, z);
         s.quad(at(0, 0, z0), at(1, 0, z0), at(1, 0, z1), at(0, 0, z1), s.wallUv(0, z0), s.wallUv(sl, z0), s.wallUv(sl, z1), s.wallUv(0, z1), "plate", hint);
         if (timber) {
-          timberFace(s, at, hint, sl, kit.storeyM, z0, z1, rows, !!k.apron, i === 0 || i === 1 && openL, i === 2 || i === 1 && openR);
+          timberFace(s, at, hint, sl, kit.storeyM, z0, z1, rows2, !!k.apron, i === 0 || i === 1 && openL, i === 2 || i === 1 && openR);
           continue;
         }
         const m = kit.erkerBands ? 0 : Math.min(Lk.sideMarginM, sl * 0.12) / sl;
@@ -2964,11 +2964,11 @@
       slab2(z1, z1 + (ev && !partial && !kit.chequer ? ev.fasciaM ?? EAVES_LOOK.thickM : Lk.capM));
     }
   }
-  function timberFace(s, at, hint, sl, storeyM, z0, z1, rows, apron, postL, postR) {
+  function timberFace(s, at, hint, sl, storeyM, z0, z1, rows2, apron, postL, postR) {
     const T = TIMBER_LOOK, wh = ERKER_LOOK.white;
     const strip = (f0, f12, zz0, zz1, out = 0.04) => s.quad(at(f0, out, zz0), at(f12, out, zz0), at(f12, out, zz1), at(f0, out, zz1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", hint, wh);
     const pw = T.postM / sl, mw = T.mullionM / sl, bw = T.barM / sl;
-    for (let r = 0; r < rows; r++) {
+    for (let r = 0; r < rows2; r++) {
       const zf = z0 + r * storeyM, za = zf + T.footM, zb = Math.min(zf + storeyM - T.headM, z1 - 0.1);
       if (zb - za < 0.6) continue;
       if (apron && r === 0) {
@@ -3099,10 +3099,10 @@
   }
   var RAISED_LIGHT_LOOK = { footM: 0.7, maxHeightM: 1.4, headM: 0.5, maxWidthM: 1.3, gapM: 0.45, minRiseM: 1.9 };
   function raisedLights(s, kit, L, e, r, c0, c1, out) {
-    const P2 = RAISED_LIGHT_LOOK, n = r.lights, rows = r.riseM < P2.minRiseM ? 0 : Math.max(1, Math.floor((r.riseM - P2.headM) / kit.storeyM + 0.25));
+    const P2 = RAISED_LIGHT_LOOK, n = r.lights, rows2 = r.riseM < P2.minRiseM ? 0 : Math.max(1, Math.floor((r.riseM - P2.headM) / kit.storeyM + 0.25));
     const q2 = frontQuadAt(s, L, e, out), cw = (c1 - c0) / n, w = Math.min(P2.maxWidthM, cw - P2.gapM);
     if (w < 0.4) return;
-    for (let k = 0; k < rows; k++) {
+    for (let k = 0; k < rows2; k++) {
       const za = k * kit.storeyM + P2.footM, zb = Math.min(za + P2.maxHeightM, Math.min((k + 1) * kit.storeyM, r.riseM) - P2.headM);
       if (zb - za < 0.5) continue;
       for (let i = 0; i < n; i++) {
@@ -3282,12 +3282,12 @@
   }
   var PANES_LOOK = { footM: 0.9, headM: 0.3, rows: 2, paneM: 0.3, share: 0.42, widthShare: 0.62, barM: 0.035, mullionM: 0.08, overO: 0.045 };
   function drawPanes(s, kit, L, W3, e) {
-    const Pn = PANES_LOOK, p = kit.panes, wh = ERKER_LOOK.white, f7 = ERKER_LOOK.frameM, q2 = frontQuadAt(s, L, e, Pn.overO), rows = kit.rows - (kit.attic || kit.ribbon ? 1 : 0);
-    if (rows < 1) return;
-    q2(-W3 / 2, W3 / 2, kit.z0 + 0.05, kit.z0 + rows * kit.storeyM - 0.05, PLATE_O, "plate");
+    const Pn = PANES_LOOK, p = kit.panes, wh = ERKER_LOOK.white, f7 = ERKER_LOOK.frameM, q2 = frontQuadAt(s, L, e, Pn.overO), rows2 = kit.rows - (kit.attic || kit.ribbon ? 1 : 0);
+    if (rows2 < 1) return;
+    q2(-W3 / 2, W3 / 2, kit.z0 + 0.05, kit.z0 + rows2 * kit.storeyM - 0.05, PLATE_O, "plate");
     const cw = W3 / p.cells, ww = cw * (p.widthShare ?? Pn.widthShare), share = p.share ?? Pn.share, pr = p.rows ?? Pn.rows, pane = p.paneM ?? Pn.paneM;
     const spans = kit.erkers.map((k) => ({ c0: (Math.min(k.a0, ...(k.plates ?? []).map((x) => x[0])) - 0.5) * W3, c1: (Math.max(k.a1, ...(k.plates ?? []).map((x) => x[1])) - 0.5) * W3, rows: erkerRowsOf(k, kit.rows) }));
-    for (let r = 0; r < rows; r++) {
+    for (let r = 0; r < rows2; r++) {
       const za = kit.z0 + r * kit.storeyM + Pn.footM, zb = kit.z0 + (r + 1) * kit.storeyM - Pn.headM, zt = zb - (zb - za) * share;
       if (zb - za < 0.8) continue;
       for (let i = 0; i < p.cells; i++) {
@@ -3331,13 +3331,13 @@
     if (bar) q2((c0 + c1) / 2 - f7 / 2, (c0 + c1) / 2 + f7 / 2, za, zt, FRAME_O, "trim", wh);
   }
   function drawRhythm(s, kit, L, W3, e) {
-    const R = RHYTHM_LOOK, q2 = frontQuad(s, L, e), rows = kit.rows - (kit.ribbon || kit.attic ? 1 : 0);
-    if (rows < 1) return;
-    q2(-W3 / 2, W3 / 2, kit.z0 + 0.05, kit.z0 + rows * kit.storeyM - 0.05, PLATE_O, "plate");
+    const R = RHYTHM_LOOK, q2 = frontQuad(s, L, e), rows2 = kit.rows - (kit.ribbon || kit.attic ? 1 : 0);
+    if (rows2 < 1) return;
+    q2(-W3 / 2, W3 / 2, kit.z0 + 0.05, kit.z0 + rows2 * kit.storeyM - 0.05, PLATE_O, "plate");
     const pairL = kit.sides?.left === "pair", pairR = kit.sides?.right === "pair", reach = R.pairPanelM + R.pairLightM;
     const a = -W3 / 2 + (pairL ? reach : 0), b = W3 / 2 - (pairR ? reach : 0);
     const n = b - a > 1.2 ? Math.max(1, Math.round((b - a) / (R.singleM + R.singleGapM * 2))) : 0, sw = n ? Math.min(R.singleM, (b - a) / n - R.singleGapM) : 0;
-    for (let r = 0; r < rows; r++) {
+    for (let r = 0; r < rows2; r++) {
       const za = kit.z0 + r * kit.storeyM + R.footM, zb = za + Math.min(R.maxHeightM, kit.storeyM - 1.2);
       for (let i = 0; i < n; i++) {
         const c = a + (b - a) * (i + 0.5) / n;
@@ -3352,12 +3352,12 @@
   }
   var COUNTED_LOOK = { minGapM: 0.35 };
   function drawCounted(s, kit, L, W3, e) {
-    const R = RHYTHM_LOOK, k = kit.counted, q2 = frontQuad(s, L, e), rows = kit.rows - (kit.ribbon || kit.attic ? 1 : 0);
-    if (rows < 1) return;
+    const R = RHYTHM_LOOK, k = kit.counted, q2 = frontQuad(s, L, e), rows2 = kit.rows - (kit.ribbon || kit.attic ? 1 : 0);
+    if (rows2 < 1) return;
     const cw = W3 / k.n, sw = Math.min(k.widthM, cw - COUNTED_LOOK.minGapM);
     if (sw < 0.4) return;
-    q2(-W3 / 2, W3 / 2, kit.z0 + 0.05, kit.z0 + rows * kit.storeyM - 0.05, PLATE_O, "plate");
-    for (let r = 0; r < rows; r++) {
+    q2(-W3 / 2, W3 / 2, kit.z0 + 0.05, kit.z0 + rows2 * kit.storeyM - 0.05, PLATE_O, "plate");
+    for (let r = 0; r < rows2; r++) {
       const za = kit.z0 + r * kit.storeyM + R.footM, zb = za + Math.min(R.maxHeightM, kit.storeyM - 1.2);
       for (let i = 0; i < k.n; i++) {
         const m = -W3 / 2 + cw * (i + 0.5);
@@ -3367,16 +3367,16 @@
   }
   var STAIR_LOOK = { lightM: 0.6, heightM: 0.9, footM: 1.2, gapM: 0.5 };
   function drawStairAxis(s, kit, L, W3, e) {
-    const R = RHYTHM_LOOK, S = STAIR_LOOK, st = kit.stairAxis, q2 = frontQuad(s, L, e), rows = kit.rows - (kit.ribbon || kit.attic ? 1 : 0);
-    if (rows < 1) return;
-    q2(-W3 / 2, W3 / 2, kit.z0 + 0.05, kit.z0 + rows * kit.storeyM - 0.05, PLATE_O, "plate");
+    const R = RHYTHM_LOOK, S = STAIR_LOOK, st = kit.stairAxis, q2 = frontQuad(s, L, e), rows2 = kit.rows - (kit.ribbon || kit.attic ? 1 : 0);
+    if (rows2 < 1) return;
+    q2(-W3 / 2, W3 / 2, kit.z0 + 0.05, kit.z0 + rows2 * kit.storeyM - 0.05, PLATE_O, "plate");
     const c = Math.max(-W3 / 2 + S.lightM / 2 + 0.1, Math.min(W3 / 2 - S.lightM / 2 - 0.1, -W3 / 2 + st.a * W3));
     const segs = [[-W3 / 2, c - S.lightM / 2 - S.gapM], [c + S.lightM / 2 + S.gapM, W3 / 2]].filter(([a, b]) => b - a > 1);
     const total = segs.reduce((n, [a, b]) => n + b - a, 0);
     const counts = segs.map(([a, b]) => Math.round(st.wide * (b - a) / (total || 1)));
     if (counts.length === 2 && counts[0] + counts[1] !== st.wide) counts[(segs[0][1] - segs[0][0]) / Math.max(1, counts[0]) > (segs[1][1] - segs[1][0]) / Math.max(1, counts[1]) ? 0 : 1] += st.wide - counts[0] - counts[1];
     if (counts.length === 1) counts[0] = st.wide;
-    for (let r = 0; r < rows; r++) {
+    for (let r = 0; r < rows2; r++) {
       const za = kit.z0 + r * kit.storeyM + R.footM, zb = za + Math.min(R.maxHeightM, kit.storeyM - 1.2);
       segs.forEach(([a, b], k) => {
         const n = Math.max(0, counts[k]), sw = n ? Math.min(R.singleM, (b - a) / n - R.singleGapM) : 0;
@@ -3479,8 +3479,8 @@
         for (const [r0, r1] of free(-W3 / 2, W3 / 2)) q2(r0, r1, z1 - cm, z1, o, "trim", C.lightHex);
       }
     } else if (C.pattern === "chequer") {
-      const rows = Math.min(C.rows ?? Infinity, Math.floor(h / cm + 1e-6)), cols = Math.floor(W3 / cm + 1e-6);
-      for (let r = 0; r < rows; r++) for (let i = 0; i < cols; i++) {
+      const rows2 = Math.min(C.rows ?? Infinity, Math.floor(h / cm + 1e-6)), cols = Math.floor(W3 / cm + 1e-6);
+      for (let r = 0; r < rows2; r++) for (let i = 0; i < cols; i++) {
         const hex3 = (i + r) % 2 === 0 ? C.lightHex : C.darkHex;
         if (!hex3) continue;
         const c0 = -W3 / 2 + i * cm, c1 = c0 + cm;
@@ -6070,9 +6070,63 @@
     }
   };
 
+  // src/canalRecall/kitFacadesWorship.ts
+  var rows = (list) => list.map(([z0, z1, widthM, bayM, form]) => form === "ribbon" ? { z0, z1, widthM, bayM, ribbon: true } : { z0, z1, widthM, bayM, head: form ?? "flat" });
+  var church = (why, wallHex, list, more = {}) => ({ why, wallHex, rows: rows(list), glassHex: "#3d464b", frameHex: "#5a5f60", cladding: [], ...more });
+  var WORSHIP_FACADES = Object.fromEntries(Object.entries({
+    "069508": church("yellow brick, three storeys of small yellow-framed windows", "#b48e5c", [[1.2, 2.2, 1.5, 4], [4.7, 6.3, 1.2, 4], [8, 9.6, 1.2, 4], [11.3, 12.9, 1.2, 4], [14.4, 16, 1.2, 4]], { frameHex: "#cdb765" }),
+    "073895": church("synagogue of white block, few windows", "#b4b5b0", [[1, 2.3, 1.4, 5]], { frameHex: "#33475f" }),
+    "080392": church("red-brown brick, tall windows from floor to roof edge", "#7d4e42", [[0.6, 5.2, 1.1, 2.8]], { frameHex: "#3a3d3f" }),
+    "098124": church("brown brick, two storeys of wide windows", "#75655a", [[0.9, 2.7, 2.5, 3.4], [4.2, 6, 2.5, 3.4]], { frameHex: "#cfcabb" }),
+    "100328": church("white brick, narrow windows and a strip under the roof edge", "#aba69b", [[0.4, 2.5, 0.45, 3.4], [3.05, 3.6, 2, 2.4, "ribbon"]]),
+    "101255": church(
+      "dark ribbed brick, a strip of glass under a concrete roof band",
+      "#5b4a44",
+      [[3.7, 4.4, 2, 1.6, "ribbon"]],
+      { cladding: [{ kind: "panels", hex: "#8d8b83", z0: 4.6, pitchM: 6, rowM: 2, lineHex: "#77756e" }] }
+    ),
+    "109328": church("Gunung Batu, yellow brick with narrow upright windows", "#a58c66", [[0.9, 3.6, 0.45, 1.7]], { frameHex: "#e0ddd2" }),
+    "119483": church("low pavilion, glass and white panels between red posts", "#cbcac3", [[0.8, 2.9, 2, 1.5, "ribbon"]], { frameHex: "#e6e4dc" }),
+    "120748": church("Andrieskerk, brown brick with a row of large windows high in the wall", "#75695a", [[5, 7.2, 1.9, 3.4]], { frameHex: "#a9aaa3", blind: [[4.868385, 52.331858]] }),
+    "124248": church("red-brown brick under a strip of windows", "#6d4c42", [[3.4, 4.3, 2, 1.2, "ribbon"]], { frameHex: "#cfd2cc" }),
+    "124586": church("striped brick wall, a strip of windows above it", "#8d7a6c", [[5.7, 7.2, 2, 1.2, "ribbon"]], { frameHex: "#cfcdc4" }),
+    "125533": church("Taibah mosque, white brick with three rows of pointed windows", "#cdd3d6", [[0.6, 3, 1.8, 3.3, "pointed"], [3.9, 5.6, 1.8, 3.3], [6.2, 8.7, 1.8, 3.3, "pointed"]], { frameHex: "#eef0f0", glassHex: "#4c5f62" }),
+    "134386": church(
+      "Weerenkapel, white walls, a strip of windows under a green roof band",
+      "#dcdcd6",
+      [[2.7, 3.4, 2, 1.4, "ribbon"]],
+      { frameHex: "#2d3432", cladding: [{ kind: "boards", hex: "#23604c", z0: 3.6, pitchM: 0.4 }] }
+    ),
+    "146056": church("Jewish cultural centre, white brick with a strip of windows upstairs", "#c6caca", [[4.9, 6.4, 2, 1.7, "ribbon"]], { frameHex: "#7f8a8c" }),
+    "161733": church("village church, brown brick with tall round-headed windows", "#7d5c4b", [[2.6, 6.6, 1.5, 4.2, "round"]], { frameHex: "#d8d5ca" }),
+    "239394": church("Koninkrijkszaal, dark brick under a strip of glass", "#5f4841", [[3.3, 4.3, 2, 1.3, "ribbon"]], { frameHex: "#b9c0bb" }),
+    "240297": church("Wi Eegi Kerki, pale brick with a few wide windows", "#b8b2a8", [[0.9, 2.3, 2.4, 8]], { frameHex: "#4a4d4e" }),
+    "241807": church("Taqwa mosque, white with windows at street level and under the roof", "#e0e2e1", [[0.6, 2.3, 1.8, 4], [5.5, 6.8, 2, 1.4, "ribbon"]], { frameHex: "#5c686c" })
+  }).map(([pand, f7]) => [`NL.IMBAG.Pand.0363100012${pand}`, f7]));
+
   // src/canalRecall/kitFacades.ts
   var P = "NL.IMBAG.Pand.";
   var KIT_FACADES = {
+    ...WORSHIP_FACADES,
+    // Compagnietheater, Kloveniersburgwal 50 (1793): a sandstone ground floor in wide joints with paired sash windows, brick above with two rows of
+    // tall sashes between white pilasters (the pilasters are not expressible here). Panoramas of 2022.
+    [`${P}0363100012171200`]: {
+      why: "windowless-walls pass 2026-12-22: sandstone ground floor, brick upper floors, tall sash windows",
+      wallHex: "#7b5648",
+      rows: [{ z0: 1.6, z1: 4.6, widthM: 2.4, bayM: 4.6 }, { z0: 7, z1: 10, widthM: 1.5, bayM: 4.6 }, { z0: 11.6, z1: 14, widthM: 1.5, bayM: 4.6 }],
+      glassHex: "#3b4348",
+      frameHex: "#e6e2d6",
+      cladding: [{ kind: "panels", hex: "#a89e8b", z0: 0, z1: 5.6, pitchM: 1.8, rowM: 0.6, lineHex: "#8a806e" }]
+    },
+    // School De Apollo: BAG says 1900, the photos show a 1970s school in dark brick, two storeys with strips of windows. Panoramas of 2025.
+    [`${P}0363100012073434`]: {
+      why: "windowless-walls pass 2026-12-22: dark brick school with strips of windows on two storeys",
+      wallHex: "#6a5a50",
+      rows: [{ z0: 1, z1: 2.7, widthM: 2, bayM: 1.6, ribbon: true }, { z0: 4.9, z1: 6.5, widthM: 2, bayM: 1.6, ribbon: true }],
+      glassHex: "#3d464b",
+      frameHex: "#c9ccc8",
+      cladding: []
+    },
     // AFAS Live (2001, 19.8 m): silver vertical-ribbed metal over a ground storey of grey panel doors (0.39 of the crop's
     // wall), one band of narrow windows at 0.69-0.84 of it. Ribs #a4a19a (upper crop), doors #575b5a.
     [`${P}0363100012123240`]: {
@@ -6172,6 +6226,7 @@
       // the measured sash bars and top band belong to the brick front the facade replaces
       sash: void 0,
       topBand: void 0,
+      ...facade.blind ? { blindWalls: facade.blind } : {},
       cladding: facade.cladding
     };
     if (hall) return { ...kit, wall, halls: kit.halls.map((h) => h === hall ? { ...h, windows } : h) };
@@ -6757,21 +6812,21 @@
     const r1 = (v) => Math.round(v * 10) / 10;
     const floorH = era === "o" ? 4 : era === "e" ? 3.6 : 3.4;
     const floors = Math.max(1, Math.min(5, Math.round(eavesM / floorH)));
-    const step = eavesM / floors, rows = [];
+    const step = eavesM / floors, rows2 = [];
     const winH = era === "o" ? 2.5 : era === "e" ? 2.2 : 1.7, sill = era === "o" ? 0.9 : 0.8;
     const widthM = era === "o" ? 2 : era === "e" ? 2.2 : 3, bayM = era === "o" ? 3.1 : era === "e" ? 3.3 : 3.5;
     for (let i = 0; i < floors; i++) {
       const z0 = i * step + sill, z1 = Math.min(z0 + winH, (i + 1) * step - 0.3);
       if (z1 - z0 < 1.2) continue;
-      rows.push({ z0: r1(z0), z1: r1(z1), widthM, bayM, head: "flat" });
+      rows2.push({ z0: r1(z0), z1: r1(z1), widthM, bayM, head: "flat" });
     }
-    return rows;
+    return rows2;
   }
   var MEASURED_ROW_OVERLAP = 0.4;
-  function measuredRows(rows, facts) {
+  function measuredRows(rows2, facts) {
     const spans = facts?.windowSpans;
-    if (!spans) return rows;
-    return rows.filter((r) => spans.reduce((s, [a, b]) => s + Math.max(0, Math.min(b, r.z1) - Math.max(a, r.z0)), 0) >= MEASURED_ROW_OVERLAP * (r.z1 - r.z0));
+    if (!spans) return rows2;
+    return rows2.filter((r) => spans.reduce((s, [a, b]) => s + Math.max(0, Math.min(b, r.z1) - Math.max(a, r.z0)), 0) >= MEASURED_ROW_OVERLAP * (r.z1 - r.z0));
   }
   var RIBBON_MULLION_M = 1.5;
   var RIBBON_FRAME = "#e4e0d6";
@@ -6780,9 +6835,9 @@
   function measuredOpenings(eavesM, era, facts, glassHex) {
     if (!facts?.glazing) return null;
     const frame = measuredFrame(facts), ribbon2 = facts.glazing === "ribbon";
-    const rows = measuredRows(ribbon2 ? storeyWindows(eavesM, era).map((r) => ({ ...r, ribbon: true, bayM: RIBBON_MULLION_M })) : storeyWindows(eavesM, era), facts);
-    if (!rows.length) return null;
-    return { rows, glassHex, frameHex: ribbon2 ? frame ?? RIBBON_FRAME : frame ?? void 0, ...frame && !ribbon2 ? { sash: { hex: frame, ...SASH } } : {} };
+    const rows2 = measuredRows(ribbon2 ? storeyWindows(eavesM, era).map((r) => ({ ...r, ribbon: true, bayM: RIBBON_MULLION_M })) : storeyWindows(eavesM, era), facts);
+    if (!rows2.length) return null;
+    return { rows: rows2, glassHex, frameHex: ribbon2 ? frame ?? RIBBON_FRAME : frame ?? void 0, ...frame && !ribbon2 ? { sash: { hex: frame, ...SASH } } : {} };
   }
 
   // src/canalRecall/worshipBuildings.ts
@@ -6805,11 +6860,11 @@
     const name2 = `Generic ${KIND_NAME[kind]} ${id}`, hex3 = facts?.wallHex ? measuredWallDisplay(facts.wallHex) : WORSHIP_WALL[era];
     const hip = mode !== "h" && facts?.roofFits !== false ? pitchedHip(facts, eavesM, WORSHIP_PITCHED_MIN_EAVES_M) : null;
     const eaves = hip?.eavesM ?? eavesM, rise = hip?.riseM ?? riseM;
-    const rows = mode === "b" ? [] : worshipWindows(eaves);
-    const measured2 = rows.length ? null : measuredOpenings(eaves, era, facts, "#3a434c");
-    const windows = rows.length ? { rows, glassHex: "#3a434c" } : measured2 ?? void 0;
+    const rows2 = mode === "b" ? [] : worshipWindows(eaves);
+    const measured2 = rows2.length ? null : measuredOpenings(eaves, era, facts, "#3a434c");
+    const windows = rows2.length ? { rows: rows2, glassHex: "#3a434c" } : measured2 ?? void 0;
     const roofHex = facts?.roofHex && (hip || mode === "h") ? facts.roofHex : void 0;
-    if (!hip && (mode === "b" || mode === "w" && !rows.length) && !measured2) return { name: name2, wall: { plain: true, hex: hex3 }, tiers: [], stacks: [], roofs: [], body: [id], trim: plainBodyTrim(era) };
+    if (!hip && (mode === "b" || mode === "w" && !rows2.length) && !measured2) return { name: name2, wall: { plain: true, hex: hex3 }, tiers: [], stacks: [], roofs: [], body: [id], trim: plainBodyTrim(era) };
     return {
       name: name2,
       wall: { plain: true, hex: hex3 },
@@ -7553,13 +7608,13 @@
     const hip = mode === "f" && facts?.roofFits !== false ? schoolRoof(facts, eavesM) : null;
     const eaves = hip?.eavesM ?? eavesM, rise = hip?.riseM ?? riseM;
     const ribbon2 = facts?.glazing === "ribbon", frame = measuredFrame(facts);
-    const rows = measuredRows(ribbon2 ? schoolWindows(eaves, era).map((r) => ({ ...r, ribbon: true, bayM: SCHOOL_RIBBON_MULLION_M })) : schoolWindows(eaves, era), facts);
-    const windows = { rows, glassHex: "#3a4650", frameHex: ribbon2 ? SCHOOL_RIBBON_FRAME : frame ?? (era === "m" ? void 0 : "#d8d2c4"), plinth: era === "m" ? void 0 : { z1: 0.8, hex: "#8c877d" } };
+    const rows2 = measuredRows(ribbon2 ? schoolWindows(eaves, era).map((r) => ({ ...r, ribbon: true, bayM: SCHOOL_RIBBON_MULLION_M })) : schoolWindows(eaves, era), facts);
+    const windows = { rows: rows2, glassHex: "#3a4650", frameHex: ribbon2 ? SCHOOL_RIBBON_FRAME : frame ?? (era === "m" ? void 0 : "#d8d2c4"), plinth: era === "m" ? void 0 : { z1: 0.8, hex: "#8c877d" } };
     if (frame && !ribbon2) windows.sash = { hex: frame, ...SASH };
     if (facts?.topBandHex && !hip && mode === "f") {
       const m = era === "o" ? SCHOOL_TOP_BAND_M.o : SCHOOL_TOP_BAND_M.m, top = round12(eaves - m - 0.2);
       windows.topBand = { m, hex: cityStuccoTint(facts.topBandHex) };
-      windows.rows = rows.map((r) => r.z1 > top ? { ...r, z1: top } : r).filter((r) => r.z1 - r.z0 >= 1);
+      windows.rows = rows2.map((r) => r.z1 > top ? { ...r, z1: top } : r).filter((r) => r.z1 - r.z0 >= 1);
     }
     if (!windows.rows.length && !hip && mode === "f" && !windows.topBand) return { name: name2, wall: { plain: true, hex: schoolWall(id, era, facts).hex }, tiers: [], stacks: [], roofs: [], body: [id], trim: plainBodyTrim(era) };
     const roofHex = hip || mode === "h" ? facts?.roofHex ?? (hip ? SCHOOL_HIP_TILE : void 0) : void 0;
@@ -11792,9 +11847,9 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   var CODE = /^[bp][0-9a-f]{6}$/;
   var walls = validate(modern_pand_walls_default).walls;
   var CORRECTED = correctionWalls(modern_pand_wall_corrections_default.walls);
-  function correctionWalls(rows) {
+  function correctionWalls(rows2) {
     const out = {};
-    for (const [id, r] of Object.entries(rows)) {
+    for (const [id, r] of Object.entries(rows2)) {
       if (!/^\d{16}$/.test(id) || !CODE.test(r.wall) || !r.why || !r.source) throw new Error(`modern-pand-wall-corrections: bad row ${id}`);
       out[id] = r.wall;
     }
@@ -14427,9 +14482,9 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   var WINDOW_KINDS = ["punched", "wide", "tall", "strip", "arched", "grid"];
   var ERKER_KINDS = ["none", "dark-glass", "white-glass", "brick"];
   var ROWS = measured_fronts_default.fronts;
-  function validateFronts(rows) {
+  function validateFronts(rows2) {
     const out = [];
-    for (const r of rows) {
+    for (const r of rows2) {
       if (!/^\d{16}$/.test(r.id)) throw new Error(`postwar fronts: bad id ${r.id}`);
       if (r.usable === false) continue;
       if (!WALL_FAMILIES.includes(r.wall) || !BALCONY_KINDS.includes(r.balcony) || !GROUND_KINDS.includes(r.ground) || !WINDOW_KINDS.includes(r.window) || !ERKER_KINDS.includes(r.erker) || !["white", "dark", "colour"].includes(r.frames)) throw new Error(`postwar fronts: bad row ${r.id}`);
@@ -14439,13 +14494,13 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   }
   var MEASURED_FRONTS = validateFronts(ROWS);
   var BY_ID = new Map(MEASURED_FRONTS.map((r) => [r.id, r]));
-  var tally = (rows, key) => {
+  var tally = (rows2, key) => {
     const out = {};
-    for (const r of rows) out[key(r)] = (out[key(r)] ?? 0) + 1;
+    for (const r of rows2) out[key(r)] = (out[key(r)] ?? 0) + 1;
     return out;
   };
-  function distributionOf(rows) {
-    return { n: rows.length, wall: tally(rows, (r) => r.wall), balcony: tally(rows, (r) => r.balcony), ground: tally(rows, (r) => r.ground), window: tally(rows, (r) => r.window), frames: tally(rows, (r) => r.frames), erker: tally(rows, (r) => r.erker) };
+  function distributionOf(rows2) {
+    return { n: rows2.length, wall: tally(rows2, (r) => r.wall), balcony: tally(rows2, (r) => r.balcony), ground: tally(rows2, (r) => r.ground), window: tally(rows2, (r) => r.window), frames: tally(rows2, (r) => r.frames), erker: tally(rows2, (r) => r.erker) };
   }
   var CLUSTER_DISTRIBUTION = Object.fromEntries(["C1", "C2", "C4", "C5"].map((c) => [c, distributionOf(MEASURED_FRONTS.filter((r) => r.cluster === c))]));
 
@@ -15546,10 +15601,10 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     let best = [1, n], err = Infinity;
     for (let cols = 1; cols <= Math.min(4, n); cols++) {
       if (n % cols) continue;
-      const rows = n / cols, e = Math.abs(Math.log(h / rows / (w / cols) / 1.3));
+      const rows2 = n / cols, e = Math.abs(Math.log(h / rows2 / (w / cols) / 1.3));
       if (e < err - 1e-9) {
         err = e;
-        best = [cols, rows];
+        best = [cols, rows2];
       }
     }
     return best;
@@ -15573,9 +15628,9 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     if (g3.kind in ROW_SASH_PANES || g3.kind.startsWith("sash")) {
       const n = g3.panes ?? ROW_SASH_PANES[g3.kind] ?? 1, zm = gz0 + gh / 2;
       hbar(zm, 1.6);
-      const lower = g3.kind !== "small-over-one", [cols, rows] = sashGrid(n, gw, gh / 2);
+      const lower = g3.kind !== "small-over-one", [cols, rows2] = sashGrid(n, gw, gh / 2);
       for (let i = 1; i < cols; i++) vbar(gx0 + gw * i / cols, lower ? gz0 : zm, gz1);
-      for (const base of lower ? [gz0, zm] : [zm]) for (let j = 1; j < rows; j++) hbar(base + gh / 2 * j / rows);
+      for (const base of lower ? [gz0, zm] : [zm]) for (let j = 1; j < rows2; j++) hbar(base + gh / 2 * j / rows2);
     } else if (g3.kind === "casement") vbar(mid, gz0, gz1);
     else if (g3.kind === "cross") {
       const zt = gz1 - gh * 0.36;
@@ -15639,9 +15694,9 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   function erkerPlan(c) {
     const e = c.rowDress?.erker;
     if (!e) return null;
-    const rows = e.storeys.filter((k) => k >= 1 && k <= c.layout.storeys).sort((p, q2) => p - q2);
-    if (!rows.length) return null;
-    const E = ROW_ERKER, k0 = rows[0], k1 = rows[rows.length - 1];
+    const rows2 = e.storeys.filter((k) => k >= 1 && k <= c.layout.storeys).sort((p, q2) => p - q2);
+    if (!rows2.length) return null;
+    const E = ROW_ERKER, k0 = rows2[0], k1 = rows2[rows2.length - 1];
     const ws = windowSpans(c, k0 - 1), to = e.end === "start" ? 0 : e.end === "end" ? c.f.len : e.at;
     const w = ws.length ? ws.reduce((a, b) => Math.abs(b.x - to) < Math.abs(a.x - to) ? b : a) : { x: e.at, hw: 0.45 };
     const half = Math.max(E.minW / 2, w.hw + E.side);
@@ -15651,7 +15706,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     const zb = storeyZ(c, k0 - 1), top = c.top - (c.rowDress?.cornice ? 0.95 : 0.35);
     const zt = Math.min(storeyZ(c, k1) - (k1 < c.layout.storeys ? E.gap : 0), top);
     if (zt - zb < 1.2) return null;
-    return { xa, xb, fa: xa + cant, fb: xb - cant, d: E.depth, zb, zt, rows };
+    return { xa, xb, fa: xa + cant, fb: xb - cant, d: E.depth, zb, zt, rows: rows2 };
   }
   function rowErker(c, s) {
     const p = erkerPlan(c), e = c.rowDress?.erker;
@@ -18087,7 +18142,7 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
   var FR_BAR = 0.04;
   var FR_REVEAL_SHADE = 0.45;
   var FR_CORNICE_M = [0, 0.25, 0.4, 0.55, 0.5];
-  var vec4s = (rows) => rows.map((r) => `vec4(${r.map(f1).join(", ")})`).join(", ");
+  var vec4s = (rows2) => rows2.map((r) => `vec4(${r.map(f1).join(", ")})`).join(", ");
   var SURFACE_GLSL = (
     /* glsl */
     `
@@ -20170,6 +20225,9 @@ ${HIGHLIGHT_GLSL}`
   var FRONT_SNAP_M = 6;
   var NEAREST_STREET_M = FRONT_SNAP_M + 2;
 
+  // src/canalRecall/retailBays/frame.ts
+  var MODEL_M_PER_DEG = Math.PI * 63710088e-1 / 180;
+
   // src/canalRecall/archUnits.json
   var archUnits_default = {
     "NL.IMBAG.Pand.0363100012165207": { a: [-737.51, 1420.72], b: [-732.86, 1417.59], left: 0.79, right: 0.79, proudM: 0.74 },
@@ -20776,8 +20834,8 @@ ${HIGHLIGHT_GLSL}`
     return Array.from({ length: n }, (_, i) => -span2 / 2 + span2 * i / (n - 1));
   }
   function grilleSpans(c) {
-    const floor = storeyZ2(c, 0), rows = rowWindowsOf(c).filter((w) => w.z1 <= floor + 0.2);
-    if (c.rowDress) return rows.map((w) => ({ x: (w.x0 + w.x1) / 2, hw: (w.x1 - w.x0) / 2, z0: w.z0, z1: w.z1 }));
+    const floor = storeyZ2(c, 0), rows2 = rowWindowsOf(c).filter((w) => w.z1 <= floor + 0.2);
+    if (c.rowDress) return rows2.map((w) => ({ x: (w.x0 + w.x1) / 2, hw: (w.x1 - w.x0) / 2, z0: w.z0, z1: w.z1 }));
     return windowSpans(c, -1).map((w) => ({ x: w.x, hw: w.hw, z0: w.z0, z1: w.z1 }));
   }
   function basementWellSpan(c) {
@@ -21736,13 +21794,13 @@ ${HIGHLIGHT_GLSL}`
       const w = g1 - g0, hh = z1 - z0;
       if (w > 0.4 && hh > 0.6) faces.push({ points: [[g0 + 0.55 * w, z1 - 0.04], [g0 + 0.8 * w, z1 - 0.04], [g0 + 0.38 * w, z0 + 0.3 * hh], [g0 + 0.13 * w, z0 + 0.3 * hh]], out: out + 2e-3, hex: SHEEN });
     };
-    const paneGrid = (a, b, z0, z1, cols, rows, out) => {
+    const paneGrid = (a, b, z0, z1, cols, rows2, out) => {
       for (let i = 1; i < cols; i++) {
         const x = a + (b - a) * i / cols;
         boxes.push({ x0: x - 0.035, x1: x + 0.035, z0, z1, out0: out, out1: out + 0.03, hex: frame });
       }
-      for (let j = 1; j < rows; j++) {
-        const z = z0 + (z1 - z0) * j / rows;
+      for (let j = 1; j < rows2; j++) {
+        const z = z0 + (z1 - z0) * j / rows2;
         boxes.push({ x0: a, x1: b, z0: z - 0.035, z1: z + 0.035, out0: out, out1: out + 0.03, hex: frame });
       }
     };
@@ -21766,8 +21824,8 @@ ${HIGHLIGHT_GLSL}`
             boxes.push({ x0: g0, x1: g1, z0: glassTop - 0.35, z1: glassTop, out0: WALL, out1: OUT, hex: frame });
             faces.push({ points: [[g0, glassTop - 0.35], ...arch2(g1, g0, glassTop - 0.35, 0.3, 6).map(([x, z]) => [x, z])], out: OUT + 5e-3, hex: GLASS4 });
           } else glassPane(g0, g1, gBot, glassTop, REC, true);
-          const [cols, rows] = spec.grid ?? (style === "big" || style === "arched" ? [1, 1] : style === "split" ? [Math.max(1, Math.round(w / 1.4)), 1] : [Math.max(2, Math.round(w / 0.7)), 2]);
-          paneGrid(g0, g1, gBot, style === "arched" ? glassTop - 0.35 : glassTop, cols, rows, REC);
+          const [cols, rows2] = spec.grid ?? (style === "big" || style === "arched" ? [1, 1] : style === "split" ? [Math.max(1, Math.round(w / 1.4)), 1] : [Math.max(2, Math.round(w / 0.7)), 2]);
+          paneGrid(g0, g1, gBot, style === "arched" ? glassTop - 0.35 : glassTop, cols, rows2, REC);
           if (spec.transom) {
             const n = Math.max(2, Math.round(w / 0.55)), pw = (g1 - g0) / n;
             for (let i = 0; i < n; i++) boxes.push({ x0: g0 + i * pw + 0.04, x1: g0 + (i + 1) * pw - 0.04, z0: glassTop + 0.08, z1: openTop - 0.08, out0: WALL, out1: REC, hex: GLASS4 });

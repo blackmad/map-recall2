@@ -12,6 +12,13 @@
    "url": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-000353_pano_0000_000760/",
    "image": "staging/pand-reference-walls/0363100012114605/w03-33.jpg",
    "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  },
+  {
+   "id": "pano-2024-10-21-walls",
+   "kind": "street-panorama",
+   "capturedAt": "2024-10-21",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2024-10-21_10-00-27_00457/",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
   }
  ],
  "walls": [
@@ -56,5 +63,9 @@
   "Wall material (2026-10-14): the cladding is smooth grey sandwich panel, not brick, so the group is wallMaterial render and the house palette wallMaterial stucco (fine-grain plaster texture) instead of the brick texture.",
   "roof.flatHex #818387: the PDOK orthophoto's reading of this pand (roof-facts 14/8415/5382: slot slate, rgb 132/132/132, confidence 1; roof-flat.ts), the colour the city drew it in before the install.",
   "roof.pitchedHex #818387: the PDOK orthophoto's reading of this pand (roof-facts 14/8415/5382: slot slate, rgb 132/132/132, confidence 1; roof-flat.ts --pitched), the colour the city drew its pitched roofs in (issue #73)."
- ]
+ ],
+ "blankWalls": {
+  "source": "pano-2024-10-21-walls",
+  "note": "The walls no group lists have no storey grid of windows; what they do have is in facts.json, photoWindows."
+ }
 }

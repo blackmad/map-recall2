@@ -244,7 +244,8 @@ export interface PandGroundUse {
   osm?: {lngLat?: P2; tags?: Record<string, string>}[];
 }
 
-export type SideEvidence = 'osm-shop-on-side' | 'bag-shop-on-side-street' | 'bag-shop-corner';
+/** `photo-read-side`: a retail-slot pand's side a street photo read as shop or partial (scripts/kit-retail/kit-retail.ts). */
+export type SideEvidence = 'osm-shop-on-side' | 'bag-shop-on-side-street' | 'bag-shop-corner' | 'photo-read-side';
 const SHOP_USES = ['winkelfunctie', 'bijeenkomstfunctie'];
 const isShopTag = (t: Record<string, string> | undefined) => !!t && !!(t.shop || ['restaurant', 'cafe', 'bar', 'pub', 'fast_food', 'ice_cream', 'pharmacy', 'bank'].includes(t.amenity ?? '') || t.craft || t.office === 'estate_agent');
 
@@ -296,6 +297,18 @@ export function sideShopEvidence(side: SideFace, front: Seg, frontStreet: string
   return null;
 }
 
+/** A photographed wall (wall-windows.json, landmarks/wallOpenings.ts WindowWall) as far as this test needs it. */
+export interface GlassWall { at: [number, number]; bearing: number; rows: {kind?: string}[] }
+/**
+ * Whether a photographed wall with shop glass (`kind: "shop"` rows, the windowless-walls lane) already stands on this
+ * side face: its anchor within `nearM` of the side and its bearing within `gapDeg` of the side's outward normal. Such a
+ * side keeps the photo glass and takes no kit corner shop, or the two would stand in one another.
+ */
+export function sideHasShopGlass(side: SideFace, walls: readonly GlassWall[], toPlane: (lngLat: P2) => P2, nearM = 2.5, gapDeg = 25): boolean {
+  const b = (Math.atan2(side.n[0], side.n[1]) * 180 / Math.PI + 360) % 360;
+  return walls.some(w => w.rows.some(r => r.kind === 'shop') && Math.abs(((w.bearing - b) % 360 + 540) % 360 - 180) <= gapDeg && segDistance(toPlane(w.at), side.a, side.b) <= nearM);
+}
+
 /**
  * The side face as far as its evidence reaches: an OSM shop's side whole (the node stands on it); a BAG reason's side
  * the SIDE_EVIDENCE.wrapM from its corner with the front (null when that leaves under 2.6 m, cornerShop's minimum).
@@ -316,6 +329,12 @@ export interface KitRetailPand {
   live: LiveShop | null;
   /** Side faces in RD metres that draw a shopfront, with the reason. */
   sides: (SideFace & {why: SideEvidence})[];
+  /**
+   * The pand carries a retail slot (buildingRecipe/retailSlot.ts): its front is the live retail-bay layer's, and `sides`
+   * holds only the side street faces a street photo read as shop or partial (note 1965242d, "let retail wrap around
+   * corners"). The corner shop letters no name: the live tenant changes, the baked side would not.
+   */
+  slotSides?: true;
 }
 export interface KitRetailInput {
   pands: Map<string, KitRetailPand>;
