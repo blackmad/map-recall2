@@ -394,7 +394,6 @@ import {buildHolocaustNamenmonument} from './holocaust-namenmonument-builder';
 import {buildSchouwburgpoort} from './voormalige-schouwburgpoort-builder';
 import {buildHomoSapiensColonnade} from './homo-sapiens-colonnade-builder';
 import {buildAcademieTheaterDans} from './academie-theater-dans-builder';
-import hospitals from './hospital-footprints.json';
 import {ALL_MANUAL_LANDMARKS as MANUAL_LANDMARKS} from '../../src/canalRecall/landmarks/manualModels';
 import {placementFor, scaledExtent} from '../../src/canalRecall/landmarks/signaturePlacement';
 // Landmark queue lane 5 (2026-10-13)
@@ -472,6 +471,7 @@ import {buildRaadhuisNieuwerAmstel} from './raadhuis-nieuwer-amstel-builder';
 import {buildSoundgarden} from './soundgarden-builder';
 import {buildNieuweWaalseKerk} from './nieuwe-waalse-kerk-builder';
 import {buildOlvgWest} from './olvg-west-builder';
+import {buildOlvgOost} from './olvg-oost-builder';
 import {buildFoodCenterGate} from './food-center-gate-builder';
 import {buildRedLightSecrets} from './red-light-secrets-builder';
 import {buildBananaBar} from './banana-bar-builder';
@@ -918,15 +918,6 @@ function music(){box(0,0,0,70,1.1,43,'stone');box(0,1.1,0,66,18.7,40,'glass');bo
  sign('BIMHUIS',-18,17.2,41.9,.19);
  for(let i=0;i<7;i++)box(22,0,23+i*.9,22,(7-i)*.28,.95,'stone');box(25,1.2,23,13,.3,7,'slate');
 }
-function hospital(id:string){let s=hospitals.sites.find(s=>s.id===id)!;let spec=MANUAL_LANDMARKS.find(s=>s.id===id)!;let anchor=spec.surveyed!.anchor;let west=id==='olvg-west';let lon=111320*Math.cos(anchor[1]*Math.PI/180);let coord=(p:number[])=>new T.Vector2((p[0]-anchor[0])*lon,-(p[1]-anchor[1])*110540);
- for(let f of s.buildings){if(f.properties.building==='construction')continue;let main=f.properties.building==='hospital'||f.id==='w44451612';let height=Number(f.properties.height)|| (main?(west?9.5:19):4);for(let poly of f.geometry.coordinates){let shape=new T.Shape(poly[0].slice(0,-1).map(coord));shape.holes=poly.slice(1).map(r=>new T.Path(r.slice(0,-1).map(coord)));add(openTopPrism(shape,0,height),west?'white':'brick');
- add(upwardRoofPlane(shape,height+.04),'slate');
- for(let ring of poly){let r=ring.map(coord);for(let i=0;i<r.length-1;i++){let a=r[i],b=r[i+1],dx=b.x-a.x,dz=b.y-a.y,L=Math.hypot(dx,dz);if(L<3)continue;let angle=-Math.atan2(dz,dx);for(let y=2;y<height-1;y+=3.3){for(let u=1.7;u<L-1;u+=3.6){box(a.x+u*dx/L,y,a.y+u*dz/L,2.1,1.5,.24,west?'blue':'glass',angle);}}}}}}
- if(west){sign('OLVG WEST',66,6,46,.22,'blue'); // High ward wings around the rear courtyard; lower fingers retained from OSM outline.
- let angle=15*Math.PI/180;for(let [x,z,w,d] of [[68,6,17,48],[35,-15,53,15],[52,28,44,14]]){box(x,9.5,z,w,23,d,'white',angle);box(x,32.5,z,w+1,.45,d+1,'slate',angle);for(let y=11;y<31;y+=3.2)for(let u=-w/2+2;u<w/2-1;u+=3.3){let xx=x+u*Math.cos(angle),zz=z-u*Math.sin(angle);for(let side of [-1,1])box(xx+side*d/2*Math.sin(angle),y,zz+side*d/2*Math.cos(angle),1.8,1.45,.25,'blue',angle);}}
- }else{ // Oosterpark entrance: tall glazed hall framed by pale concrete columns.
- let p=coord([4.91615,52.35875]);sign('OLVG',p.x+18,9,p.y+6,.25,'blue');let angle=-24*Math.PI/180;box(p.x,0,p.y,33,12,8,'glass',angle);for(let u=-15;u<=15;u+=5)box(p.x+u*Math.cos(angle),0,p.y-u*Math.sin(angle),.9,13,8.5,'stone',angle);box(p.x,12.7,p.y,34,.6,9,'stone',angle);}
-}
 // Landmarks whose window/door assemblies are snapped onto their walls before export (src/canalRecall/landmarks/snapOpenings.ts): builder-time,
 // on the builder's own geometry. Batch 1 of the GLB cleanup pass (2026-10-13); extend as further batches are audited.
 // Windows placed across a wall step/corner of the survey outline are dropped for these (see snapOpenings dropOverhang); listed so the removals are deliberate.
@@ -1149,9 +1140,9 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
   if(id==='centraal-station'){buildCentraalCuypers(helpers);buildCentraalComplex(helpers);}
   // Replaced 2026-11-14 (venues round 3): measured fronts and the cantilevered Bimhuis on the 3DBAG shell; music() is kept unused.
   else if(id==='muziekgebouw-bimhuis')buildMuziekgebouwBimhuis(0,0,helpers);
-  // OLVG West moved to its 3DBAG shell with the Jan Tooropstraat front and entrance (2026-12-17, feedback 36515e24); hospital() keeps OLVG Oost.
+  // OLVG West moved to its 3DBAG shell with the Jan Tooropstraat front and entrance (2026-12-17, feedback 36515e24).
   else if(id==='olvg-west')buildOlvgWest(0,0,helpers);
-  else if(id.startsWith('olvg-'))hospital(id);
+  else if(id==='olvg-oost')buildOlvgOost(0,0,helpers);
   else {
     const w=spec.footprint!.lengthMetres,d=spec.footprint!.widthMetres;
     if(id==='radion')buildRadion(w,d,helpers);
