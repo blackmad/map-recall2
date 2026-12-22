@@ -5282,7 +5282,22 @@
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modifications": "Original texture-free low-poly facade, roof and ornament geometry; no imported mesh or image. Exact parent suppression retains neighboring buildings and public open space."
     },
-    "bagYear": 1927
+    "bagYear": 1927,
+    "materialOverrides": {
+      "brick": "#998c7a",
+      "bronze": "#bcb29c",
+      "greyBrick": "#7c7160",
+      "white": "#efece2",
+      "red": "#4b4f55",
+      "ochre": "#efece2",
+      "copper": "#2a57a5",
+      "slate": "#6c6b68",
+      "concrete": "#b3aa98",
+      "stone": "#ccd2d0",
+      "blue": "#2a57a5",
+      "dark": "#33363a",
+      "glass": "#5f7f8f"
+    }
   },
   {
     "id": "eye-filmmuseum",

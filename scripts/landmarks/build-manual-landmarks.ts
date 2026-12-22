@@ -474,6 +474,7 @@ import {buildDePapegaai} from './de-papegaai-builder';
 import {buildParadiso} from './paradiso-builder';
 import {buildAllardPierson} from './allard-pierson-builder';
 import {buildMelkweg} from './melkweg-builder';
+import {buildHuizeLydia} from './huize-lydia-builder';
 import {buildStadsschouwburg} from './stadsschouwburg-builder';
 import {buildHugoDeVriesLaboratorium} from './hugo-de-vries-laboratorium-builder';
 import {buildRaadhuisNieuwerAmstel} from './raadhuis-nieuwer-amstel-builder';
@@ -1355,7 +1356,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(['kattenkabinet','pianola-museum'].includes(id))buildSmallMuseumLandmark(id,w,d,helpers);
     else if(id==='sint-jorishof')buildSintJorishof(w,d,helpers);
     else if(id==='schreierstoren')buildSchreierstoren(helpers);
-    else if(['walloon-church','huize-lydia'].includes(id))buildHistoricCivicLandmark(id,w,d,helpers);
+    else if(id==='walloon-church')buildHistoricCivicLandmark(id,w,d,helpers);
     else if(id==='amsterdam-dungeon')buildDungeonLandmark(id,w,d,helpers);
     else if(id==='madame-tussauds')buildTussaudsLandmark(id,w,d,helpers);
     else if(['hash-marihuana-hemp-museum','hemp-gallery'].includes(id))buildHashHempLandmark(id,w,d,helpers);
@@ -1712,6 +1713,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='paradiso')buildParadiso(helpers);
     else if(id==='allard-pierson')buildAllardPierson(helpers);
     else if(id==='melkweg')buildMelkweg(helpers);
+    else if(id==='huize-lydia')buildHuizeLydia(helpers);
     else if(id==='stadsschouwburg')buildStadsschouwburg(helpers);
     else if(id==='hugo-de-vries-laboratorium')buildHugoDeVriesLaboratorium(helpers);
     else if(id==='raadhuis-nieuwer-amstel')buildRaadhuisNieuwerAmstel(w,d,helpers);
