@@ -12282,5 +12282,17 @@
       "bytes": 6708,
       "triangles": 102
     }
+  },
+  "esso-marnixstraat": {
+    "sourceHash": "7e70bd9acaa8bc9f",
+    "buildVersion": 2,
+    "bytes": 52240,
+    "triangles": 2056,
+    "lod2": {
+      "sourceHash": "7e70bd9acaa8bc9f",
+      "buildVersion": 6,
+      "bytes": 14324,
+      "triangles": 578
+    }
   }
 }

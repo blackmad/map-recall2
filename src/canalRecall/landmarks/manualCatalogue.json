@@ -42843,6 +42843,89 @@
     }
   },
   {
+    "id": "esso-marnixstraat",
+    "category": "ordinary",
+    "name": "Esso petrol station, Marnixstraat 250",
+    "modelUrl": "./models/esso-marnixstraat.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012185421"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.87707745,
+        52.36977811
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 75,
+      "widthMetres": 39
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "surveyed": {
+      "anchor": [
+        4.87707745,
+        52.36977811
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG footprint of 0363100012185421 and the BGT canopy outline (overkapping) in native east/south metres (scripts/landmarks/esso-marnixstraat-plan.json); levels read from Gemeente Amsterdam panoramas of 2022 and 2025."
+    },
+    "bagYear": 1972,
+    "heightMetres": 25.3,
+    "materialOverrides": {
+      "stone": "#eceeea",
+      "red": "#d8323a",
+      "slate": "#56636f",
+      "copper": "#5c6468",
+      "concrete": "#c6cac9",
+      "bronze": "#a9a69c",
+      "blue": "#1d57b0",
+      "glass": "#5b6d78",
+      "glassShop": "#46545c",
+      "frame": "#eef0ec",
+      "dark": "#24272a",
+      "greyBrick": "#4a3f3c",
+      "pink": "#e79ab6",
+      "ochre": "#f0703a",
+      "green": "#6fae3a"
+    },
+    "attribution": {
+      "title": "Esso petrol station and pavilion, Marnixstraat 250, Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-07-03_10-31-52_00233/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the BGT canopy outline and the BAG footprint of pand 0363100012185421 (CC0), with 3DBAG heights (CC BY 4.0): the Esso canopy, pumps and price board, the pavilion with the Esso shop and piano showroom, and the garage stair tower with its bridges. Sizes and colours read from Gemeente Amsterdam panoramas (CC BY 4.0); no pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.87717857,
+            52.3696671
+          ],
+          [
+            4.87739801,
+            52.36935438
+          ],
+          [
+            4.87728529,
+            52.36932513
+          ],
+          [
+            4.87706731,
+            52.36963786
+          ],
+          [
+            4.87717857,
+            52.3696671
+          ]
+        ]
+      ]
+    }
+  },
+  {
     "id": "de-bloem",
     "name": "De Bloem",
     "landmarkId": "n418044454",

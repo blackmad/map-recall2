@@ -10,12 +10,13 @@
 export type Pt = [number, number];
 /** One band of a roof edge, top down: share of the edge's height and colour. */
 export type Band = readonly [share: number, hex: string];
-export interface Livery { bands: readonly Band[]; pump: string }
+export interface Livery { bands: readonly Band[]; pump: string; /** Lower half of the pump, where it is not the usual pale grey. */ skirt?: string }
 
 const WHITE = '#eceae4';
 /** Read by eye from the city's street panoramas, 2024-25 where there is one (scripts/data/fuel-stations/canopies.json). */
 export const LIVERIES: Readonly<Record<string, Livery>> = {
-  esso: { bands: [[0.55, '#cf2b30'], [0.45, WHITE]], pump: '#c8282d' },
+  // Measured on the street photos of Marnixstraat 250.
+  esso: { bands: [[0.06, '#eceeea'], [0.6, '#d8323a'], [0.34, '#eceeea']], pump: '#c6cac9', skirt: '#1d57b0' },
   shell: { bands: [[0.35, WHITE], [0.45, '#f7c31c'], [0.2, '#d42a1e']], pump: '#f2bd18' },
   bp: { bands: [[0.25, WHITE], [0.55, '#1f8a45'], [0.2, WHITE]], pump: '#1c7a3e' },
   total: { bands: [[0.18, '#cf3a34'], [0.82, '#d9d8d3']], pump: '#d8d7d2' },
@@ -104,7 +105,7 @@ export function stationParts(ring: readonly Pt[], top: number, look: string): St
     out.push({ kind: 'island', ring: isle, from: 0, to: FUEL.island.high, hex: FUEL.kerbHex });
     for (const side of sides) {
       const at = u + side * FUEL.pump.offM, { long, wide, high, bodyM, screen } = FUEL.pump;
-      out.push({ kind: 'pump', ring: box(at, v, long, wide), from: 0, to: bodyM, hex: FUEL.bodyHex }, { kind: 'pump', ring: box(at, v, long, wide), from: bodyM, to: high, hex: livery.pump });
+      out.push({ kind: 'pump', ring: box(at, v, long, wide), from: 0, to: bodyM, hex: livery.skirt ?? FUEL.bodyHex }, { kind: 'pump', ring: box(at, v, long, wide), from: bodyM, to: high, hex: livery.pump });
       out.push({ kind: 'screen', ring: box(at, v, long * 0.6, wide + 0.06), from: screen[0], to: screen[1], hex: FUEL.screenHex });
     }
   });

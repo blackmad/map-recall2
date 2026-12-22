@@ -6352,12 +6352,12 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-109.lod1": {
-      "updatedAt": "2026-12-22T10:44:54.439Z",
+      "updatedAt": "2026-12-22T14:10:46.598Z",
       "version": "7df82d9884dc4dbe",
       "dateSource": "asset-update"
     },
     "kinkerstraat-109.lod2": {
-      "updatedAt": "2026-12-22T10:44:54.439Z",
+      "updatedAt": "2026-12-22T14:10:46.598Z",
       "version": "e69bf61b7ebfe3a1",
       "dateSource": "asset-update"
     },
@@ -6417,12 +6417,12 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-173.lod1": {
-      "updatedAt": "2026-12-22T10:44:54.443Z",
+      "updatedAt": "2026-12-22T14:10:46.602Z",
       "version": "45886d1d1a882b53",
       "dateSource": "asset-update"
     },
     "kinkerstraat-173.lod2": {
-      "updatedAt": "2026-12-22T10:44:54.443Z",
+      "updatedAt": "2026-12-22T14:10:46.602Z",
       "version": "65c402598f6ef81a",
       "dateSource": "asset-update"
     },
@@ -6492,12 +6492,12 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-227.lod1": {
-      "updatedAt": "2026-12-22T10:44:54.447Z",
+      "updatedAt": "2026-12-22T14:10:46.606Z",
       "version": "878f9c2e8f3f63f1",
       "dateSource": "asset-update"
     },
     "kinkerstraat-227.lod2": {
-      "updatedAt": "2026-12-22T10:44:54.447Z",
+      "updatedAt": "2026-12-22T14:10:46.606Z",
       "version": "e9366171c4c15567",
       "dateSource": "asset-update"
     },
@@ -6522,12 +6522,12 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-265.lod1": {
-      "updatedAt": "2026-12-22T10:44:54.451Z",
+      "updatedAt": "2026-12-22T14:10:46.610Z",
       "version": "86a2bccea846eb0d",
       "dateSource": "asset-update"
     },
     "kinkerstraat-265.lod2": {
-      "updatedAt": "2026-12-22T10:44:54.451Z",
+      "updatedAt": "2026-12-22T14:10:46.610Z",
       "version": "acba4b1760a15dd7",
       "dateSource": "asset-update"
     },
@@ -14264,6 +14264,21 @@
     "paradiso.lod1": {
       "updatedAt": "2026-12-22T11:55:21.444Z",
       "version": "0399d408926d3275",
+      "dateSource": "asset-update"
+    },
+    "esso-marnixstraat": {
+      "updatedAt": "2026-12-22T15:57:34.783Z",
+      "version": "7e70bd9acaa8bc9f",
+      "dateSource": "asset-update"
+    },
+    "esso-marnixstraat.lod1": {
+      "updatedAt": "2026-12-22T15:58:18.787Z",
+      "version": "89192107f4714ee0",
+      "dateSource": "asset-update"
+    },
+    "esso-marnixstraat.lod2": {
+      "updatedAt": "2026-12-22T15:58:21.831Z",
+      "version": "5382656b37acff25",
       "dateSource": "asset-update"
     }
   }

@@ -1,5 +1,32 @@
 # Canal Recall — what is built
 
+## The Esso on the Marnixstraat (2026-12-22)
+
+David: "can you correctly model this esso?" The station in front of Europarking (Marnixstraat 250) had no canopy or pumps, and its shop pand
+(0363100012185421) was an ordinary generated box. `scripts/landmarks/esso-marnixstraat-builder.ts` draws the 32.8 x 10.9 m canopy, seven pumps on
+their islands, the shop, the piano showroom, and the garage's stair tower with its bridges. Outlines are BGT and BAG; heights were read off the
+2022 and 2025 street panoramas. 10,890 triangles, 160 KB.
+
+- **Height:** a model stands on the lowest relief within 3 m of its anchor, but this forecourt climbs 0.4 m under the canopy, which buried the pump
+  islands. `forecourt()` in the builder follows the measured slope; the roof stays level.
+- **Lettering:** `raisedLettering` takes an optional stroke `weight`; without it the letters are as before.
+- **The rest of the city:** the other stations get a generated roof and pumps from their BGT outline (`fuelStations.ts`, PR 592). Its list also
+  holds this station, which must come out so that the roof is not drawn twice.
+
+## Random rides that find holes by themselves (2026-12-22)
+
+Random ride 5 (20 places) had pale blue strips in three pictures: beside the dyke road (Uitdammerdijk), along a ditch (Golfbaanpad) and in the park at
+E Goli. They look like water but are the sky, seen through a gap in the ground. Eyes miss them, so the frame command now looks for them.
+
+- **Every `npm run frame` picture is checked** (`scripts/frame/holes.ts`): after the picture, the sky is painted magenta for one more shot, and any magenta
+  below the horizon is a hole. It finds a missing shop back or wall as well as missing ground, and it needs no list of causes. The horizon follows from the camera; one degree is let
+  off for the end of the map. On six places it found exactly the three seen by eye.
+- **`npm run ride:random -- --seed 81`** rides 20 places spread over the city, on desktop and phone, and writes `faults.json` beside the pictures.
+- **Lamp posts in the road are not a fault.** 335 of some 82,000 stand more than 1.6 m inside a carriageway of `roads-v1`, but in 19 of 23 street photos the post is really there, on a
+  strip or a square the road register does not split off. Do not move or drop them by that rule.
+- **`npm run check:see-through`** shoots the places in `scripts/frame/see-through.known.json` again: each may only get better, and a mended one stays in the
+  list at 0. It needs a browser (about a minute a place), so it is not in the gate: run it after a world recompile or a ground change.
+
 ## The ground against the city survey, and counters that only fall (2026-12-22)
 
 - **Why:** ground faults were found by David riding past them. `npm run ground:survey` lays every built ground cell and the survey (BGT) it was built from on one
@@ -34,7 +61,7 @@ notes he withdrew). The other faults were traced to a cause and counted over the
   56 of them stand at an OSM fuel station inside our tiles. `src/canalRecall/fuelStations.ts` draws each as tile features: roof, the brand's bands,
   posts, islands, pumps, so they bake and fade like houses (`?fuelStations=0` off). Outline and height (AHN, 52 of 56; the others 5.1 m) are measured,
   the liveries read by eye from street panoramas of 51; where the posts and pumps stand is assumed. OSM's other stations have no roof in
-  the BGT and are not drawn.
+  the BGT and are not drawn. The Esso at Marnixstraat 250 has a landmark model of its own (`modelled` in `canopies.json`), so 55 are generated.
 - **"I unexpectedly turned back into a bike when I passed under this bridge" (b1da7fb7, Wielingenstraat; `check:under-bridges`):** he was sailing. The
   map's water polygons stop at some bridges, so `isWater` said land there, and Free Ride lands a vessel at any bank beside a street: the bridge itself.
   Earlier attempts rode over the bridge by bike and car and saw nothing. 178 of 1,076 bridges over a named water had such a hole, 35 have one now.
