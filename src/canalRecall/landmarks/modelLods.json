@@ -470,16 +470,16 @@
     }
   },
   "de-beurs-van-berlage": {
-    "sourceHash": "0e3c9500ac2694a6",
+    "sourceHash": "6afff69dded64aad",
     "buildVersion": 3,
-    "bytes": 288096,
-    "triangles": 17203,
+    "bytes": 286284,
+    "triangles": 17108,
     "far": true,
     "lod2": {
-      "sourceHash": "0e3c9500ac2694a6",
+      "sourceHash": "6afff69dded64aad",
       "buildVersion": 6,
-      "bytes": 21884,
-      "triangles": 873,
+      "bytes": 21832,
+      "triangles": 875,
       "cap": 900
     }
   },
@@ -611,12 +611,12 @@
     }
   },
   "heineken-experience-amsterdam": {
-    "sourceHash": "3535b69fda81b815",
+    "sourceHash": "6d906786c0f91efe",
     "buildVersion": 2,
-    "bytes": 74148,
-    "triangles": 3224,
+    "bytes": 74216,
+    "triangles": 3228,
     "lod2": {
-      "sourceHash": "3535b69fda81b815",
+      "sourceHash": "6d906786c0f91efe",
       "buildVersion": 6,
       "bytes": 17324,
       "triangles": 624,
@@ -3281,15 +3281,15 @@
     }
   },
   "compagnietheater": {
-    "sourceHash": "1a34933c813adfd6",
+    "sourceHash": "686887e5299fa9c8",
     "buildVersion": 2,
-    "bytes": 68136,
-    "triangles": 2163,
+    "bytes": 72548,
+    "triangles": 2330,
     "lod2": {
-      "sourceHash": "1a34933c813adfd6",
+      "sourceHash": "686887e5299fa9c8",
       "buildVersion": 6,
-      "bytes": 11012,
-      "triangles": 309,
+      "bytes": 11000,
+      "triangles": 308,
       "cap": 500
     }
   },
@@ -3688,17 +3688,18 @@
     }
   },
   "krasnapolsky": {
-    "sourceHash": "ac0c322ffa27d007",
-    "buildVersion": 2,
-    "bytes": 119104,
-    "triangles": 4938,
+    "sourceHash": "b8fb5e03eb283f33",
+    "buildVersion": 3,
+    "bytes": 192536,
+    "triangles": 10221,
     "lod2": {
-      "sourceHash": "ac0c322ffa27d007",
+      "sourceHash": "b8fb5e03eb283f33",
       "buildVersion": 6,
-      "bytes": 23548,
-      "triangles": 811,
+      "bytes": 24184,
+      "triangles": 835,
       "cap": 850
-    }
+    },
+    "far": true
   },
   "fatih-moskee": {
     "sourceHash": "c4626b9ef776e46b",
@@ -6326,8 +6327,7 @@
       "sourceHash": "848046a0952c874d",
       "buildVersion": 6,
       "bytes": 27248,
-      "triangles": 334,
-      "cap": 400
+      "triangles": 334
     }
   },
   "afas-live": {
@@ -12472,15 +12472,15 @@
     }
   },
   "movenpick-hotel": {
-    "sourceHash": "916649b6ecf9f706",
+    "sourceHash": "f4561b740850ad66",
     "buildVersion": 2,
-    "bytes": 56452,
-    "triangles": 2324,
+    "bytes": 59496,
+    "triangles": 2496,
     "lod2": {
-      "sourceHash": "916649b6ecf9f706",
+      "sourceHash": "f4561b740850ad66",
       "buildVersion": 6,
-      "bytes": 10756,
-      "triangles": 308
+      "bytes": 10580,
+      "triangles": 290
     }
   },
   "sluyswacht": {

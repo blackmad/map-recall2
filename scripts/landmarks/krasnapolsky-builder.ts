@@ -13,7 +13,8 @@ import source from './krasnapolsky-footprints.json';
 
 /**
  * Grand Hotel Krasnapolsky (Dam 9-15), BAG pand 0363100012165293: one 3DBAG shell for the whole hotel block (about 130 m across), with its
- * street fronts cut as masonry walls in front of it. The Sint Jansstraat alley, the Pijlsteeg and the courtyards are plain shell.
+ * street fronts cut as masonry walls in front of it. The Pijlsteeg and the courtyards are plain shell.
+ *  - The Damstraat corner house and the Sint Jansstraat hotel rooms: krasnapolsky-wall-windows.json; its low wing with fins: finWing() below.
  *  - The Dam (walls 63, 68, 64, 72, 73, 74): krasnapolsky-dam-front.ts.
  *  - The Warmoesstraat (walls 36 to 194): krasnapolsky-warmoesstraat.ts. Until 2026-12-22 these 47 m carried the grey granite wing with the
  *    names Majestic and Euro Pub, which is the building across the street.
@@ -32,12 +33,14 @@ import source from './krasnapolsky-footprints.json';
 const GLASS_FROM = 20.2;
 /** The 3DBAG wall of the Damstraat wing's front (46.1 m, 0..17.9 m). */
 const DAMSTRAAT = 129;
+/** The low concrete wing on the Sint Jansstraat (7.8 m high), behind upright fins. */
+const FIN_WALLS = [109, 106];
 /** 3DBAG walls drawn as cut masonry fronts instead of shell, with the slivers between them (69, 71, 255). */
 const DAM_WALLS = new Set([63, 68, 64, 72, 73, 74, 69, 71, 255, 62, 65, 36, 27, 30, 361, 32, 33, 259, 39, 194, 34, 35, 37, 38, 40, 41, 42, 43, 44, 45, 46, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 110, 269, 280, 281, 507]);
 export function buildKrasnapolsky(_w: number, _d: number, b: BuildingTools & {mark?: (n: string) => void}) {
   setSink(0.1);
   const high = (s: {type: string; rings: number[][][]}) => s.type === 'WallSurface' && Math.min(...s.rings[0].map(p => p[1])) >= GLASS_FROM && Math.max(...s.rings[0].map(p => p[1])) - Math.min(...s.rings[0].map(p => p[1])) >= 1.5;
-  addShell(b, source as never, {wall: 'stone', roof: 'slate', skip: (s: {type: string; rings: number[][][]}, i: number) => high(s) || i === DAMSTRAAT || DAM_WALLS.has(i)});
+  addShell(b, source as never, {wall: 'stone', roof: 'slate', skip: (s: {type: string; rings: number[][][]}, i: number) => high(s) || i === DAMSTRAAT || FIN_WALLS.includes(i) || DAM_WALLS.has(i)});
   for (const s of source.surfaces as never as {type: string; rings: number[][][]}[]) {
     if (!high(s)) continue;
     const g = planarPolygon(s.rings);
@@ -62,8 +65,34 @@ export function buildKrasnapolsky(_w: number, _d: number, b: BuildingTools & {ma
   buildWhiteRoom(b, line(17.15, 0.86), line(37.23, 0.98));
   buildBrownWarmoes(b, line(37.23, 0.82), start(63));
 
+  for (const i of FIN_WALLS) finWing(b, frameOf(W(i)), W(i).length);
+
   // ============ Damstraat wing (wall 129): glass bays with rounded jambs, concrete fascias, shopfronts ============
   damstraatWing(b, frameOf(W(DAMSTRAAT)), W(DAMSTRAAT).length);
+}
+
+/**
+ * The hotel's low wing on the Sint Jansstraat, read off panoramas TMX7316010203-000717_pano_0000_001134 to 001139 (2018) laid flat: dark
+ * openings along the pavement, two rows of windows and a pale roof edge, with concrete fins standing before the wall in three staggered rows.
+ */
+function finWing(b: BuildingTools, f: Frame, len: number) {
+  const TOP = 7.8, n = Math.max(2, Math.round(len / 1.87)), p = len / n;
+  resetFaces();
+  const wall = face({f, len}, 0, TOP, 'stone');
+  for (let i = 0; i < n; i++) {
+    const t = p * (i + 0.5);
+    opening(b, wall, t, 0.05, p - 0.45, 2.2, {depth: 0.25, frame: 'dark', edge: 0.07});
+    opening(b, wall, t, 3.3, p - 0.45, 1.5, {depth: 0.25, frame: 'dark', edge: 0.07});
+    opening(b, wall, t, 5.6, p - 0.45, 1.75, {depth: 0.25, frame: 'dark', edge: 0.07, bars: [1.25]});
+  }
+  for (let i = 1; i < n; i++) {
+    slab(b, f, p * i, 0, 0.22, 2.45, 0.3, 'concrete');
+    slab(b, f, p * i, 2.55, 0.22, 2.75, 0.5, 'concrete');
+    slab(b, f, p * i, 5.4, 0.22, i % 2 ? 2.4 : 2.0, 0.4, 'concrete');
+  }
+  slab(b, f, len / 2, 2.45, len, 0.1, 0.12, 'concrete');
+  slab(b, f, len / 2, 7.5, len, 0.35, 0.25, 'concrete');
+  flushFaces(b);
 }
 
 /** Bay axes of the Damstraat wing, metres from the wall's left end (photo: 41.5 px/m, first bay centred at 165 px). */

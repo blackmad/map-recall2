@@ -22,8 +22,12 @@ const at = (a: number, y: number, d: number) => new T.Vector3((a - A0) * C - d *
 const METAL = 'concrete';
 
 const FRONT = 27.4, BACK = -24, TOP = 11.3;
-/** The six windows along the quay, from `a0` to `a1` along the wall. */
-const QUAY_WINDOWS = Array.from({length: 6}, (_, i) => [-153 + i * 8.6, -150.2 + i * 8.6] as const);
+/**
+ * What is cut into the quay wall, read off panoramas TMX7316010203-002532_pano_0000_002525 to 002527 (2022) laid flat on the wall: two green
+ * ribbons, three deep bays with steel gates under a row of fans, and the big sliding gate. `x` counts metres from the terminal's end.
+ */
+const QUAY = ([[3.2, 36, 7, 7.95, 'ribbon'], [38.4, 55, 8.2, 9.3, 'ribbon'], [14.5, 19, 0.05, 4.4, 'bay'], [20.6, 27.2, 0.05, 4.4, 'bay'], [28.6, 35, 0.05, 4.4, 'bay'], [39, 49, 0.05, 5, 'gate']] as const)
+  .map(([x0, x1, y0, y1, kind]) => ({a0: -100.1 - x1, a1: -100.1 - x0, y0, y1, kind}));
 /** Where the Muziekgebouw's model begins (muziekgebouw-bimhuis-builder.ts draws the rest of the shared base). */
 const WEST = -155.95, WEST_TOP = 10.6;
 const TOWER = {a0: -130, a1: -112.8, d0: -29.3, d1: 32, foot: 19.8, top: 64.8, storey: 3};
@@ -49,8 +53,8 @@ export function buildMovenpickHotel(b: BuildingTools) {
   {
     const outline = new T.Shape([[WEST, 0], [-101.95, 0], [-101.95, TOP], [-151, TOP], [WEST, WEST_TOP]].map(([a, y]) => new T.Vector2(a, y)));
     put(b, SOUTH, new T.ExtrudeGeometry(outline, {depth: 26.2 - BACK - 0.25, bevelEnabled: false}), 0, 0, BACK + 0.25, 'brick');
-    // the quay wall, 25 cm thick, with its six windows cut out
-    const quay = outline.clone(); quay.holes = QUAY_WINDOWS.map(([a0, a1]) => new T.Path([[a0, 1.15], [a0, 3.1], [a1, 3.1], [a1, 1.15]].map(([a, y]) => new T.Vector2(a, y))));
+    // the quay wall, 25 cm thick, with its ribbons, bays and gate cut out
+    const quay = outline.clone(); quay.holes = QUAY.map(q => new T.Path([[q.a0, q.y0], [q.a0, q.y1], [q.a1, q.y1], [q.a1, q.y0]].map(([a, y]) => new T.Vector2(a, y))));
     put(b, SOUTH, new T.ExtrudeGeometry(quay, {depth: 0.25, bevelEnabled: false}), 0, 0, BACK, 'brick');
     const front = new T.Shape([[WEST, 0], [-104.5, 0], [-104.5, TOP], [-151, TOP], [WEST, WEST_TOP]].map(([a, y]) => new T.Vector2(a, y)));
     put(b, SOUTH, new T.ExtrudeGeometry(front, {depth: FRONT - 26, bevelEnabled: false}), 0, 0, 26, 'brick');
@@ -70,13 +74,26 @@ export function buildMovenpickHotel(b: BuildingTools) {
   slab(b, SOUTH, -137, 5.1, 10.6, 1.15, 2.2, METAL, FRONT);
   slab(b, SOUTH, -137.4, 0.1, 5, 2.9, 0.3, 'slate', FRONT); strip(SOUTH, -139.6, -135.2, 0.15, 2.75, FRONT + 0.3, 4);
   lettering(b, SOUTH, 'MÖVENPICK HOTEL', -134.4, 9.35, FRONT, 1.1, 13.4, 1.05, 'pink');
-  // Louvres towards the concert hall; dark plinth, white panels and windows along the quay.
+  // Louvres towards the concert hall; dark brick foot, steel doors and the cut openings along the quay.
   for (const a of [-151.4, -148.2]) for (let k = 0; k < 4; k++) slab(b, SOUTH, a, 4 + k * 0.28, 2.2, 0.14, 0.06, 'slate', FRONT);
-  slab(b, NORTH, 129.1, 0, 53, 0.95, 0.06, 'slate', -BACK);
-  // the white panels stop at the windows, whose glass lies back in the wall
-  slab(b, NORTH, 129.1, 0.95, 53, 0.2, 0.06, METAL, -BACK); slab(b, NORTH, 129.1, 3.1, 53, 0.15, 0.06, METAL, -BACK);
-  [-155.6, ...QUAY_WINDOWS.map(w => w[1])].forEach((a0, i) => { const a1 = QUAY_WINDOWS[i]?.[0] ?? -102.6; slab(b, NORTH, -(a0 + a1) / 2, 1.15, a1 - a0, 1.95, 0.06, METAL, -BACK); });
-  for (const [a0, a1] of QUAY_WINDOWS) { const m = -(a0 + a1) / 2; slab(b, NORTH, m, 1.15, a1 - a0, 1.95, 0.06, 'glass', -BACK - 0.2); for (const o of [-1.35, 0, 1.35]) slab(b, NORTH, m + o, 1.15, 0.1, 1.95, 0.12, 'dark', -BACK - 0.2); }
+  {
+    const wall = -BACK, back = wall - 0.2, low = QUAY.filter(q => q.kind !== 'ribbon').sort((p, q) => p.a0 - q.a0);
+    // the dark brick foot between the openings, with the pale steel doors at the terminal's end
+    [-155.6, ...low.map(q => q.a1)].forEach((a0, i) => { const a1 = low[i]?.a0 ?? -102.6; slab(b, NORTH, -(a0 + a1) / 2, 0, a1 - a0, 2.55, 0.06, 'slate', wall); });
+    for (const x of [3.4, 9.6, 12.8]) slab(b, NORTH, 100.1 + x, 0.05, 1.9, 2.4, 0.1, METAL, wall);
+    for (const q of QUAY) {
+      const m = -(q.a0 + q.a1) / 2, w = q.a1 - q.a0, h = q.y1 - q.y0;
+      slab(b, NORTH, m, q.y0, w, h, 0.06, q.kind === 'ribbon' ? 'glass' : 'slate', back);
+      const posts = Math.round(w / (q.kind === 'ribbon' ? 1.35 : q.kind === 'bay' ? 1.65 : 1.45)), post = q.kind === 'ribbon' ? 'dark' : METAL;
+      for (let i = 0; i <= posts; i++) slab(b, NORTH, m - w / 2 + 0.05 + (w - 0.1) * i / posts, q.y0, 0.08, h, 0.13, post, back);
+      if (q.kind === 'ribbon') continue;
+      for (const y of q.kind === 'bay' ? [1.45, 2.85] : [1.3, 2.6, 3.8]) slab(b, NORTH, m, y, w, 0.08, 0.12, post, back);
+      // the fans behind the mesh at the top of each bay
+      if (q.kind === 'bay') for (let i = 0; i < posts; i++) put(b, NORTH, new T.CylinderGeometry(0.5, 0.5, 0.08, 14).rotateX(Math.PI / 2), m - w / 2 + w * (i + 0.5) / posts, 3.6, back + 0.08, METAL);
+    }
+    // the rail the big gate slides on
+    slab(b, NORTH, 100.1 + 45, 5.25, 13.4, 0.18, 0.2, METAL, wall);
+  }
   // The terrace's glass balustrade.
   for (const [a0, a1, y] of [[-151, -104.6, TOP]]) for (const [f, d] of [[SOUTH, FRONT - 0.3], [NORTH, -BACK - 0.3]] as const) {
     const m = (f === SOUTH ? 1 : -1) * (a0 + a1) / 2;

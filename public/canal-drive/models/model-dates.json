@@ -1757,18 +1757,18 @@
       "dateSource": "asset-update"
     },
     "compagnietheater": {
-      "updatedAt": "2026-12-22T17:44:25.777Z",
-      "version": "1a34933c813adfd6",
+      "updatedAt": "2026-12-22T21:11:38.277Z",
+      "version": "686887e5299fa9c8",
       "dateSource": "asset-update"
     },
     "compagnietheater.lod1": {
-      "updatedAt": "2026-12-22T17:45:23.801Z",
-      "version": "ea5d36a3eaa7af2d",
+      "updatedAt": "2026-12-22T21:19:43.965Z",
+      "version": "e8b175990ed4895e",
       "dateSource": "asset-update"
     },
     "compagnietheater.lod2": {
-      "updatedAt": "2026-12-22T17:47:22.589Z",
-      "version": "51c0af9b6ccded41",
+      "updatedAt": "2026-12-22T21:19:49.497Z",
+      "version": "ac9d94441400c8ab",
       "dateSource": "asset-update"
     },
     "concertgebouw": {
@@ -2127,18 +2127,18 @@
       "dateSource": "asset-update"
     },
     "de-beurs-van-berlage": {
-      "updatedAt": "2026-12-22T18:32:49.493Z",
-      "version": "0e3c9500ac2694a6",
+      "updatedAt": "2026-12-22T21:19:31.161Z",
+      "version": "6afff69dded64aad",
       "dateSource": "asset-update"
     },
     "de-beurs-van-berlage.lod1": {
-      "updatedAt": "2026-12-22T18:33:20.973Z",
-      "version": "0b7dc460c57e7712",
+      "updatedAt": "2026-12-22T21:19:43.589Z",
+      "version": "4d450e0d260a81a5",
       "dateSource": "asset-update"
     },
     "de-beurs-van-berlage.lod2": {
-      "updatedAt": "2026-12-22T18:33:24.717Z",
-      "version": "c43f042b24e4ce44",
+      "updatedAt": "2026-12-22T21:19:48.545Z",
+      "version": "bd25763e64b5952a",
       "dateSource": "asset-update"
     },
     "de-bijenkorf": {
@@ -2437,8 +2437,8 @@
       "dateSource": "asset-update"
     },
     "de-papegaai.lod2": {
-      "updatedAt": "2026-12-22T12:17:46.664Z",
-      "version": "3efb8c79a2a2cf17",
+      "updatedAt": "2026-12-22T20:45:19.193Z",
+      "version": "56e714ebf4473aea",
       "dateSource": "asset-update"
     },
     "de-piramides": {
@@ -3617,13 +3617,13 @@
       "dateSource": "asset-update"
     },
     "foam.lod1": {
-      "updatedAt": "2026-12-22T15:52:01.841Z",
-      "version": "080b2fa19260f4a0",
+      "updatedAt": "2026-12-22T20:45:13.065Z",
+      "version": "d863b4afabb50d88",
       "dateSource": "asset-update"
     },
     "foam.lod2": {
-      "updatedAt": "2026-12-22T15:52:07.401Z",
-      "version": "ab1facd5a1b13005",
+      "updatedAt": "2026-12-22T20:48:01.609Z",
+      "version": "03b8d6f732d215a2",
       "dateSource": "asset-update"
     },
     "food-center-gate": {
@@ -4587,8 +4587,8 @@
       "dateSource": "asset-update"
     },
     "heineken-experience-amsterdam": {
-      "updatedAt": "2026-12-22T19:45:23.173Z",
-      "version": "3535b69fda81b815",
+      "updatedAt": "2026-12-22T21:21:37.697Z",
+      "version": "6d906786c0f91efe",
       "dateSource": "asset-update"
     },
     "heineken-experience-amsterdam.lod1": {
@@ -5882,13 +5882,13 @@
       "dateSource": "asset-update"
     },
     "ij-toren.lod1": {
-      "updatedAt": "2026-12-22T12:54:25.156Z",
-      "version": "bcfd6b47140020d7",
+      "updatedAt": "2026-12-22T20:45:13.457Z",
+      "version": "f6baeb34864074de",
       "dateSource": "asset-update"
     },
     "ij-toren.lod2": {
-      "updatedAt": "2026-12-22T12:54:53.736Z",
-      "version": "629e69caa5fa1ef9",
+      "updatedAt": "2026-12-22T20:45:27.789Z",
+      "version": "40b35b11309ad8a3",
       "dateSource": "asset-update"
     },
     "ijdock-office": {
@@ -6847,13 +6847,13 @@
       "dateSource": "asset-update"
     },
     "kleine-komedie.lod1": {
-      "updatedAt": "2026-12-22T20:03:07.477Z",
-      "version": "b15a12ee52e65d4f",
+      "updatedAt": "2026-12-22T20:45:13.657Z",
+      "version": "6e05c0da6d99213a",
       "dateSource": "asset-update"
     },
     "kleine-komedie.lod2": {
-      "updatedAt": "2026-12-22T20:03:08.653Z",
-      "version": "b8a1feb6b630e29c",
+      "updatedAt": "2026-12-22T20:45:29.253Z",
+      "version": "5290c0b1439ded28",
       "dateSource": "asset-update"
     },
     "kleine-trippenhuis": {
@@ -7162,18 +7162,18 @@
       "dateSource": "asset-update"
     },
     "krasnapolsky": {
-      "updatedAt": "2026-12-22T16:33:42.365Z",
-      "version": "ac0c322ffa27d007",
+      "updatedAt": "2026-12-22T21:19:17.521Z",
+      "version": "b8fb5e03eb283f33",
       "dateSource": "asset-update"
     },
     "krasnapolsky.lod1": {
-      "updatedAt": "2026-12-22T16:34:39.825Z",
-      "version": "7a07277e9ec70526",
+      "updatedAt": "2026-12-22T21:19:44.229Z",
+      "version": "0f8f07cf327c0d96",
       "dateSource": "asset-update"
     },
     "krasnapolsky.lod2": {
-      "updatedAt": "2026-12-22T16:42:42.465Z",
-      "version": "b8dd9e985dfa0034",
+      "updatedAt": "2026-12-22T21:19:56.937Z",
+      "version": "6fdec689fe617df2",
       "dateSource": "asset-update"
     },
     "krijtberg": {
@@ -7657,13 +7657,13 @@
       "dateSource": "asset-update"
     },
     "lloyd-prins-hendrikkade-33.lod1": {
-      "updatedAt": "2026-12-22T15:52:03.825Z",
-      "version": "a0417764730e3d07",
+      "updatedAt": "2026-12-22T20:45:14.001Z",
+      "version": "0401b08ed1c8f9d9",
       "dateSource": "asset-update"
     },
     "lloyd-prins-hendrikkade-33.lod2": {
-      "updatedAt": "2026-12-22T15:52:32.765Z",
-      "version": "d0d5702cca7f113d",
+      "updatedAt": "2026-12-22T20:45:31.017Z",
+      "version": "de80770cc088a17a",
       "dateSource": "asset-update"
     },
     "lofi": {
@@ -11047,13 +11047,13 @@
       "dateSource": "asset-update"
     },
     "sameplace.lod1": {
-      "updatedAt": "2026-12-22T15:52:03.133Z",
-      "version": "79506ff730e5c205",
+      "updatedAt": "2026-12-22T20:45:14.653Z",
+      "version": "00c4a729bef00845",
       "dateSource": "asset-update"
     },
     "sameplace.lod2": {
-      "updatedAt": "2026-12-22T15:52:25.297Z",
-      "version": "8cf45cd60d8a76fa",
+      "updatedAt": "2026-12-22T20:45:31.857Z",
+      "version": "a8cb57a45f02ac0a",
       "dateSource": "asset-update"
     },
     "sarphati-plaza": {
@@ -14247,18 +14247,18 @@
       "dateSource": "asset-update"
     },
     "carrousel-casino.lod1": {
-      "updatedAt": "2026-12-22T12:53:26.600Z",
-      "version": "b5b656f46090d51b",
+      "updatedAt": "2026-12-22T20:45:12.685Z",
+      "version": "9713bfe244bf1e0d",
       "dateSource": "asset-update"
     },
     "carrousel-casino.lod2": {
-      "updatedAt": "2026-12-22T12:53:38.152Z",
-      "version": "5596177fb0d7567f",
+      "updatedAt": "2026-12-22T20:45:15.525Z",
+      "version": "bfb8262caed85048",
       "dateSource": "asset-update"
     },
     "de-papegaai.lod1": {
-      "updatedAt": "2026-12-22T12:17:43.316Z",
-      "version": "b6eaf7549b68fc11",
+      "updatedAt": "2026-12-22T20:45:12.853Z",
+      "version": "2806af22885ab9dd",
       "dateSource": "asset-update"
     },
     "paradiso.lod1": {
@@ -14282,8 +14282,8 @@
       "dateSource": "asset-update"
     },
     "andreas-ensemble.lod2": {
-      "updatedAt": "2026-12-22T15:52:23.877Z",
-      "version": "cd97bf0a3bdd7644",
+      "updatedAt": "2026-12-22T20:47:59.789Z",
+      "version": "65b42401988eef26",
       "dateSource": "asset-update"
     },
     "astoria.lod2": {
@@ -14307,8 +14307,8 @@
       "dateSource": "asset-update"
     },
     "da-costakade-146.lod2": {
-      "updatedAt": "2026-12-22T15:52:15.813Z",
-      "version": "75209320d2416f1a",
+      "updatedAt": "2026-12-22T20:48:01.117Z",
+      "version": "aa546506e34303b0",
       "dateSource": "asset-update"
     },
     "da-costakade-49.lod2": {
@@ -14352,18 +14352,18 @@
       "dateSource": "asset-update"
     },
     "movenpick-hotel": {
-      "updatedAt": "2026-12-22T20:42:01.697Z",
-      "version": "916649b6ecf9f706",
+      "updatedAt": "2026-12-22T21:13:33.653Z",
+      "version": "f4561b740850ad66",
       "dateSource": "asset-update"
     },
     "movenpick-hotel.lod1": {
-      "updatedAt": "2026-12-22T14:58:26.821Z",
-      "version": "c2219c0809a9106f",
+      "updatedAt": "2026-12-22T21:19:44.605Z",
+      "version": "aeeb51de224ed860",
       "dateSource": "asset-update"
     },
     "movenpick-hotel.lod2": {
-      "updatedAt": "2026-12-22T14:58:27.413Z",
-      "version": "c336e6492b234754",
+      "updatedAt": "2026-12-22T21:19:58.193Z",
+      "version": "c8f89a0b84ffda45",
       "dateSource": "asset-update"
     },
     "muziekgebouw-bimhuis.lod2": {
@@ -14377,8 +14377,8 @@
       "dateSource": "asset-update"
     },
     "nieuwezijds-voorburgwal-159-177.lod2": {
-      "updatedAt": "2026-12-22T15:52:35.745Z",
-      "version": "fcdfbe0471e62806",
+      "updatedAt": "2026-12-22T20:48:02.209Z",
+      "version": "b3b56758efe17e51",
       "dateSource": "asset-update"
     },
     "old-bell-rembrandtplein.lod2": {
@@ -14402,8 +14402,8 @@
       "dateSource": "asset-update"
     },
     "sarphati-plaza.lod2": {
-      "updatedAt": "2026-12-22T15:52:11.441Z",
-      "version": "d089bd19bd7af088",
+      "updatedAt": "2026-12-22T20:48:02.669Z",
+      "version": "dfd0c3085edea4cf",
       "dateSource": "asset-update"
     },
     "sluyswacht.lod2": {
@@ -14439,6 +14439,11 @@
     "zaal-100.lod2": {
       "updatedAt": "2026-12-22T20:25:27.549Z",
       "version": "d01ae7a0b337c11f",
+      "dateSource": "asset-update"
+    },
+    "jan-van-galenstraat-168.lod2": {
+      "updatedAt": "2026-12-22T20:45:28.553Z",
+      "version": "5e1d939addebdfd8",
       "dateSource": "asset-update"
     }
   }
