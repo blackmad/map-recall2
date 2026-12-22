@@ -3,7 +3,7 @@
 // natural width, or plain wall.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { bentFrontFacet, facetSpan, facetU, mergeSteppedRuns, FACET_MAX_M, FACET_PIER_M } from './bentFrontFacets.js';
+import { bentFrontFacet, facetSpan, facetU, mergeSteppedRuns, shellCurveCells, FACET_MAX_M, FACET_PIER_M } from './bentFrontFacets.js';
 import { wallRuns } from './threeBuildingMesh.js';
 import { presetOpenings } from './facadeOpenings.js';
 import { STYLE_DIMS } from './facadeCells.js';
@@ -84,4 +84,11 @@ test('mergeSteppedRuns leaves fronts without jogs as they are', () => {
   const { runs: merged, jogs } = mergeSteppedRuns(runs, Math.cos(25 * Math.PI / 180));
   assert.equal(jogs.size, 0);
   assert.deepEqual(merged, runs);
+});
+
+test('the shell spreads whole cells over a curve instead of one squeezed cell per facet', () => {
+  const lens = [6, 0.5, 0.5, 0.5, 0.5, 6], cells = shellCurveCells(lens, 2, new Set([1, 2, 3, 4]));
+  assert.deepEqual([...cells.keys()], [1, 2, 3, 4], 'flat walls keep their own cells');
+  assert.deepEqual([...cells.values()].map(c => c.map(u => +u.toFixed(6))), [[0, 0.25], [0.25, 0.5], [0.5, 0.75], [0.75, 1]]);
+  assert.equal(shellCurveCells(lens, 2, new Set()).size, 0);
 });
