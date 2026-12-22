@@ -199,6 +199,7 @@ async function main(): Promise<void> {
   await feedbackPlaces(store);
   await seamTearPlaces(store);
   await streetsUnderBridges(store);
+  await wholeFloor(store);
   console.log(failed ? `${failed} ground spot pin(s) failed` : 'ground spot pins passed');
   if (failed) process.exitCode = 1;
 }
@@ -225,6 +226,19 @@ async function streetsUnderBridges(store: GroundStore): Promise<void> {
     const [x, y] = toLocal(s.lng, s.lat), key = store.cellAt(x, y), { hits } = layersAt(buildCell(await store.cellInput(key, 0)), x, y);
     const deck = hits.find(h => h.layer === 'deckBody')?.z ?? -Infinity, street = hits.find(h => h.layer === s.layer && h.z < deck - 2);
     check(!!street, `${s.id}: ${s.layer} under the bridge (${s.what}); found ${hits.map(h => `${h.layer}@${h.z.toFixed(2)}`).join(' ')}`);
+    store.forgetCells(new Set(GroundStore.neighbours(key)));
+  }
+}
+/** Strips between two greens that the coarse land grid stepped over: the sky showed there (edgeSquares.ts, 2026-12-22). */
+const FLOOR_SPOTS: readonly { id: string; lng: number; lat: number }[] = [
+  { id: 'bosch-van-drakesteinpad-strip', lng: 4.778539, lat: 52.372163 }, // 158 m2 open
+  { id: 'nigtevechtsepad-strip', lng: 5.022866, lat: 52.283985 }, // 104 m2
+  { id: 'meadow-strip-cell-7-3', lng: 4.809922, lat: 52.400182 }, // 108 m2
+];
+async function wholeFloor(store: GroundStore): Promise<void> {
+  for (const s of FLOOR_SPOTS) {
+    const [x, y] = toLocal(s.lng, s.lat), key = store.cellAt(x, y), { hits } = layersAt(buildCell(await store.cellInput(key, 0)), x, y);
+    check(hits.some(h => !h.cut), `${s.id}: a floor between the greens; found ${hits.map(h => h.layer).join(' ') || 'nothing'}`);
     store.forgetCells(new Set(GroundStore.neighbours(key)));
   }
 }

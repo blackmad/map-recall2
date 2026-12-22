@@ -102,6 +102,10 @@ Free for Antigravity:
 - 96 of 1,122 measured bridges still climb more than 16 % over 2 m (`scripts/own-ground/check-bridge-ramps.known.json`); not looked at one by one.
 - Small sideways steps at the quay corners of BRU0013, BRU0877 and BRU1331, new with the approach ramps (`deck-cliff-census.ts`: 4, 3 and 8 sample pairs).
 - Open steps that are left: 54 m in five test cells (3_-5, -3_-1, -1_0, 5_-1, 8_4), mostly ballast, track and deck tops.
+- Publish the cut road pieces (`npm run build:overhangs`, after flush-verges and road-tips on PR 601's cells); then add its check to the gate.
+- Two holes of 241 and 211 m2 near 52.3326, 5.0050 (cell 7_-5) and small ones at 52.3830, 4.9723; a sky sliver beside the kerb at the Erasmusgracht
+  bridge (52.37512, 4.84325, heading 284).
+- 6,984 gaps in height with no kerb face, 940 of them showing sky (PR 601's count): not started.
 - Then the finish test: 60 random rider frames, judged by someone who did not build it, under 1 in 20 with a broken piece.
 
 ### P1 bridges
