@@ -22,7 +22,6 @@ import { KIT_MULLION_SHARE } from './buurtGenerator/kit/frontKit.js';
 import { postwarKitEnabled } from './postwarKit/flag.js';
 import { postwarKitFor, type PostwarKit, type PostwarStyle } from './postwarKit/kit.js';
 import { labToRgb, rgbToLab } from './look/brickTone.js';
-import { eraPreset, eraWindowsOn } from './look/eraWindows.js';
 import { BRICK_TONE_FAMILIES, C19_CORRECTED, C19_DEFAULT_POOL, C19_KEYSTONE_OF_ARCH, brickToneHex, brickToneStrength, c19WindowsOn, statedPick, type StatedWindows } from './look/c19Windows.js';
 import { MODERN_CORRECTED, modernBlockSeed, modernFrameStyle, modernWindowsOn } from './look/modernWindows.js';
 
@@ -121,10 +120,7 @@ const ARCHETYPES = Object.keys(BAY_STYLES) as Archetype[];
 // Lane C pass 2 (`?modernWindows=1`, look/modernWindows.ts): modern presets 0-3 likewise, in place.
 const C19_FIX = c19WindowsOn();
 const MODERN_FIX = modernWindowsOn();
-// Lane street-look (`?eraWindows=1`, look/eraWindows.ts): the pre-1945 presets at their period's measured window shape, in place.
-const ERA_FIX = eraWindowsOn();
-const listedPreset = (archetype: Archetype, style: number): BayStyle => (C19_FIX && archetype === 'c19' && C19_CORRECTED[style]) || (MODERN_FIX && archetype === 'modern' && MODERN_CORRECTED[style]) || BAY_STYLES[archetype][style];
-export const bayPreset = (archetype: Archetype, style: number): BayStyle => ERA_FIX ? eraPreset(archetype, style, listedPreset(archetype, style)) : listedPreset(archetype, style);
+export const bayPreset = (archetype: Archetype, style: number): BayStyle => (C19_FIX && archetype === 'c19' && C19_CORRECTED[style]) || (MODERN_FIX && archetype === 'modern' && MODERN_CORRECTED[style]) || BAY_STYLES[archetype][style];
 
 type Entry = { archetype: Archetype; style: number; kind: (typeof BAY_KINDS)[number]; layer: number; restrainedShop?: boolean; originalMasonry?: boolean; smooth?: boolean };
 /**
@@ -482,7 +478,7 @@ export function bayLookFor(id: string, year: number | null, heightM: number, loo
   // The preset the same pand draws with the window flags at 0 (no corrected cells, no c19 or frame re-pick, no stated pick):
   // its openings decide every wall extra that is not window trim (facadeOpenings Openings.zeros), so the flags add or
   // remove no erker, balcony or canopy. Absent when the flags are off or change nothing about the preset.
-  const zStyle = (C19_FIX || MODERN_FIX || ERA_FIX) ? (() => {
+  const zStyle = (C19_FIX || MODERN_FIX) ? (() => {
     const zPick = measuredStyle !== null ? measuredStyle : painted ? PAINTED_BASE_STYLE[archetype]! : ownStyle();
     const zSashed = spec?.sash && !recipe && !vocab && !contemporary && !painted ? sashStyle(archetype, zPick, spec.sash, spec.bays) : zPick;
     return spec?.plainHead && !recipe && !vocab && !contemporary && !painted ? plainHeadStyle(archetype, zSashed, spec.bays) : zSashed;

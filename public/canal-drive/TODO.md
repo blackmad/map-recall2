@@ -335,15 +335,6 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
   near distance on phones is already 12 m; if one is slow, the pixels the leaves fill are what costs, so try a cheaper leaf material next.
 - Fan palms, trained-flat (espalier) rows and allotment trees still have the old faceted crowns.
 
-## Street look: what is left (P1, 2026-12-22) — HISTORY "Windows the size they are"
-
-- **Refit the brick colours to the photos** with `npm run look:street-colour` (`docs/street-colour.md`). Waits for the light option
-  David picks (thread "Try livelier light and street surfaces"). Aim: the right family per house, on the bright side of the photo.
-- **Arch rise.** The painted segmental arch rises 0.12 of the window width; De Clercqstraat 38 measures 0.21. One house is no default yet.
-- **Storey height.** Drawn 1860-1914 storeys are about 3.0 m, read ones 3.3-3.6 m; the storey prior was not touched.
-- **More balcony and dormer readings.** 1,173 houses have one; `scripts/look/build-read-fronts.ts` adds new answers to the table.
-- Door surrounds and bay windows stay held until a reader gets them right.
-
 ## Random rides: what is left (P2, 2026-12-22) — HISTORY "Offices, schools and halls stop looking like houses"
 
 - One-storey schools, clubs and site offices now have a glazed front, but no blank walls: the Westpoort yard cabin (52.38, 4.85, pand 0363100012252846) is mostly closed panels in the photo.
