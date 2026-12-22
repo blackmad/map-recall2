@@ -35,3 +35,17 @@ test('an undated successor beats only a sighting older than the FSQ window; a fa
   assert.equal(oldSeen('Old', [4.9003, 52.37], fsq), undefined, '20 m+ away');
   assert.equal(oldSeen('Old', [4.9, 52.37], [['c', 'Old', 52.37, 4.9, null, null, '2026-09-01', '2026-10-01']]), undefined, 'closed');
 });
+
+test('citywide ceiling: no default-tier successor in the published extract replaces a business FSQ saw after it (may only stay 0)', async () => {
+  const fs = await import('node:fs');
+  const ext = JSON.parse(fs.readFileSync('public/data/extracts/amsterdam/shop-templates.json', 'utf8')) as ShopTemplateExtract & { staleSure?: string[]; gapSure?: string[] };
+  const stF = JSON.parse(fs.readFileSync('data/retail-ground/staleness.json', 'utf8')) as StalenessFile;
+  const fsqFile = fs.readdirSync('data/retail-ground').filter((f: string) => /^fsq-places-amsterdam-\d+\.json$/.test(f)).sort().pop()!;
+  const places = (JSON.parse(fs.readFileSync(`data/retail-ground/${fsqFile}`, 'utf8')) as { places: FsqPlace[] }).places;
+  const bad = [...(ext.staleSure ?? []), ...(ext.gapSure ?? [])].filter(p => {
+    const r = stF.rows[p]; if (!r?.name || !r.successor) return false;
+    const seen = oldSeen(r.name, r.at, places);
+    return !!seen && seen > (r.successor.date || '2025-06-01');
+  });
+  assert.deepEqual(bad, [], 'run scripts/retail-ground/publish-staleness.ts instead of copying the staleness maps by hand');
+});
