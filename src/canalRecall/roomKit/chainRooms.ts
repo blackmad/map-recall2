@@ -1,0 +1,23 @@
+/**
+ * A chain everyone knows sells its own goods in its own colours. A room was picked from the chain's trade and a look by the
+ * shop's seed, so Lidl's fridges were green in one street and orange in the next, and a HEMA shelved teddy bears (David
+ * 2026-12-22). The colours are the chains' own (retailChains.gen.ts, retailTemplates.ts; chainRooms.test.ts compares them).
+ */
+import type { Kind } from './plans.js';
+
+export type ChainRoom = { kind?: Kind; /** Which of the kind's looks. */ look?: number; accent?: string; accent2?: string; wall?: string; fixture?: string };
+const c = (accent: string, accent2?: string, more: ChainRoom = {}): ChainRoom => ({ accent, ...(accent2 ? { accent2 } : {}), ...more });
+
+export const CHAIN_ROOMS: Readonly<Record<string, ChainRoom>> = {
+  hema: { kind: 'department', look: 0 },
+  action: { kind: 'discount', look: 0 }, zeeman: { kind: 'discount', look: 1 }, 'big-bazar': { kind: 'discount', look: 0 }, 'so-low': { kind: 'discount', look: 0 },
+  blokker: { kind: 'housewares', look: 0 }, 'dille-and-kamille': { kind: 'housewares', look: 1 }, dille: { kind: 'housewares', look: 1 }, duikelman: { kind: 'housewares', look: 2 },
+  ah: c('#3aa0e0', '#f0f4f6', { look: 0, wall: '#f3f5f5' }), 'albert-heijn': c('#3aa0e0', '#f0f4f6', { look: 0, wall: '#f3f5f5' }), jumbo: c('#ffcc00', '#2a2a28', { look: 0, wall: '#f7f3e6' }), dirk: c('#e30613', '#f4f2ee', { look: 0, wall: '#f6f3f0' }),
+  lidl: c('#0050aa', '#fff000', { look: 0, wall: '#f1f3f6' }), aldi: c('#00005f', '#1d6fb8', { look: 0, wall: '#f1f3f6' }), vomar: c('#d9262e', '#ffffff', { look: 0 }), dekamarkt: c('#e01010', '#ffffff', { look: 0 }), plus: c('#70b010', '#ffffff', { look: 0 }),
+  'spar-city': c('#e00030', '#2f7a44', { look: 0 }), spar: c('#e00030', '#2f7a44', { look: 0 }), ekoplaza: c('#702080', '#7fa052', { look: 0, wall: '#f4efe2', fixture: '#c49a68' }), 'ekoplaza-foodmarqt': c('#702080', '#7fa052', { look: 0, wall: '#f4efe2', fixture: '#c49a68' }), odin: c('#3f6f3a', '#d8a03c', { look: 0, wall: '#f4efe2', fixture: '#c49a68' }),
+  kruidvat: c('#e3061f', '#ffffff', { look: 1, wall: '#f7f5f3', fixture: '#f1efec' }), etos: c('#0b4f9c', '#dfeaf2', { look: 1, wall: '#f5f7f8', fixture: '#eef0f0' }), 'holland-and-barrett': c('#005040', '#d9e2c8', { look: 0, wall: '#f3f1e6' }),
+  benu: c('#103070', '#dfe6ee', { look: 1 }), 'service-apotheek': c('#002050', '#dfeaee', { look: 1 }),
+  gamma: c('#003878', '#f2f2f0'), praxis: c('#f4c818', '#3a3e42'),
+  // Filed under a trade whose goods they don't sell.
+  'simon-meijssen': { kind: 'bakery' }, huisartsenpraktijk: { kind: 'practice' }, 'de-japanner': { kind: 'japanese' }, wagamama: { kind: 'japanese' },
+};

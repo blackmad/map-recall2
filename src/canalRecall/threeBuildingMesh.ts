@@ -86,6 +86,7 @@ import { CORNICE_DROP_M, CORNICE_TOP_GAP_M, corniceOverShopBoard, shopCorniceRul
 import { shop3dInteriorsOn, shopInteriorsOn } from './shopProps/flags.js';
 import { ROOM, roomTemplate } from './shopProps/interiors.js';
 import { KIT_DEPTH_M, inBay, roomKitOn } from './roomKit/slots.js';
+import { tradeScheme } from './tradeSchemes.js';
 import type { GroundFloorDraw } from './groundFloor/types.js';
 import type { RedLightFront } from './groundParts/redLightFront.js';
 import type { BikeClass } from './retailBikes.js';
@@ -737,7 +738,7 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
   // frontage, not one shop's, so the host front takes RETAIL_FRONT.maxSpanM around the shop's point and does not turn
   // the corner; it filled the whole 40 m frontage round the corner.
   const hostRunM = hostFrontRunM(L - 0.04, RETAIL_FRONT.maxSpanM);
-  const hostGf = !front.groundFloor && !front.signOnly && hostPuiOn() && !front.redLight && !front.span && !historicPuiInput(b.id, !!(b.recipe || b.specRecipe)).host ? hostGroundFloor({ runM: hostRunM, groundM: Math.min(Math.max(2.8, groundM), 4.6), seed: b.id, ...(hostBoardHex(front) ? { boardHex: hostBoardHex(front) } : {}) }) : null;
+  const hostGf = !front.groundFloor && !front.signOnly && hostPuiOn() && !front.redLight && !front.span && !historicPuiInput(b.id, !!(b.recipe || b.specRecipe)).host ? hostGroundFloor({ runM: hostRunM, groundM: Math.min(Math.max(2.8, groundM), 4.6), seed: b.id, ...(hostBoardHex(front, b.id) ? { boardHex: hostBoardHex(front, b.id) } : {}) }) : null;
   const gf = front.groundFloor ?? (hostGf ? (hostRunM < L - 0.04 ? { ...hostGf, spanM: hostRunM } : hostGf) : undefined);
   if (gf) {
     const sd = front.template === 'bike' && streetM ? streetM(best) : Infinity;
@@ -745,7 +746,7 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
     // Lane shop-host-fit: a synthesised host front wraps the corner onto the pand's other street run (note 1965242d).
     const turn = !front.groundFloor && hostRunM >= L - 0.04 && main.tris.length ? cornerWall(run, candidates.filter(c => !c.hole), ring) : null;
     if (!turn) return main;
-    const run2 = steppedRun(turn, ring), gf2 = hostGroundFloor({ runM: run2.len - 0.04, groundM: Math.min(Math.max(2.8, groundM), 4.6), seed: `${b.id}:corner`, ...(hostBoardHex(front) ? { boardHex: hostBoardHex(front) } : {}) });
+    const run2 = steppedRun(turn, ring), gf2 = hostGroundFloor({ runM: run2.len - 0.04, groundM: Math.min(Math.max(2.8, groundM), 4.6), seed: `${b.id}:corner`, ...(hostBoardHex(front, b.id) ? { boardHex: hostBoardHex(front, b.id) } : {}) });
     if (!gf2) return main;
     const e2 = { x0: run2.x0, y0: run2.y0, ux: run2.ux, uy: run2.uy, nx: run2.nx, ny: run2.ny };
     const side = groundFloorFrontOn(front, gf2, b, run2, e2, base, groundM, run2.len / 2, undefined, { host: true, roomTier });
@@ -809,7 +810,7 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
   // house door the record's door (one door system), lettered only on the member holding the span's middle.
   if (spanRun && hostPuiOn() && !front.groundFloor && !historicPuiInput(b.id, !!(b.recipe || b.specRecipe)).host) {
     const W = s1 - s0, doorAt = spanDoor ? ((spanDoor.a0 + spanDoor.a1) / 2 - s0) / W : undefined;
-    const sgf = hostGroundFloor({ runM: W, groundM: Math.min(Math.max(2.8, groundM), 4.6), seed: b.id, ...(doorAt !== undefined ? { doorAt } : {}), ...(hostBoardHex(front) ? { boardHex: hostBoardHex(front) } : {}) });
+    const sgf = hostGroundFloor({ runM: W, groundM: Math.min(Math.max(2.8, groundM), 4.6), seed: b.id, ...(doorAt !== undefined ? { doorAt } : {}), ...(hostBoardHex(front, b.id) ? { boardHex: hostBoardHex(front, b.id) } : {}) });
     if (sgf) {
       const member = spanRun.word === null ? { ...front, word: undefined, logo: undefined, ...(front.chain ? { chain: blankChain(front.chain, front.template) } : {}) } : front;
       const sd = front.template === 'bike' && streetM ? streetM(best) : Infinity;
@@ -1021,7 +1022,7 @@ function unitFronts(front: NonNullable<MeshBuilding['retailFront']>, units: NonN
     const s0 = Math.min(on(ax, ay), on(bx, by)), s1 = Math.max(on(ax, ay), on(bx, by)), W = s1 - s0;
     if (W < 1.2) continue;
     const member: NonNullable<MeshBuilding['retailFront']> = u === own ? front : { template: u.template, at: [(u.s[0] + u.s[2]) / 2, (u.s[1] + u.s[3]) / 2], ...(u.word ? { word: u.word } : {}), ...(front.letters !== undefined ? { letters: front.letters } : {}), ...(front.shopRoom !== undefined ? { shopRoom: front.shopRoom } : {}) };
-    const boardHex = u === own ? hostBoardHex(front) : hostBoardHex(member);
+    const boardHex = u === own ? hostBoardHex(front, b.id) : hostBoardHex(member, b.id);
     const gf = hostGroundFloor({ runM: W, groundM: Math.min(Math.max(2.8, groundM), 4.6), seed: `${b.id}:${u.s[0]}`, ...(boardHex ? { boardHex } : {}) });
     if (!gf) continue;
     const r = groundFloorFrontOn(member, { ...gf, spanM: W }, b, run, e, base, groundM, (s0 + s1) / 2, undefined, { exact: { s0, s1 }, host: true, roomTier });
@@ -1031,10 +1032,10 @@ function unitFronts(front: NonNullable<MeshBuilding['retailFront']>, units: NonN
 }
 
 /** Lane shop-host-fit: a synthesised pui's board, the tenant's (a chain's own board is drawn from its chain row). */
-function hostBoardHex(front: NonNullable<MeshBuilding['retailFront']>): string | undefined {
+function hostBoardHex(front: NonNullable<MeshBuilding['retailFront']>, seed: string): string | undefined {
   if (front.chain) return undefined;
   const look = TEMPLATE_LOOKS[front.template];
-  return front.board?.fascia ?? front.paint ?? (look && look.board !== 'frame' && look.mount !== 'wall' ? look.fascia : undefined);
+  return front.board?.fascia ?? front.paint ?? (look && look.board !== 'frame' && look.mount !== 'wall' ? (front.logo || front.brand || front.frameHex || front.neutral ? undefined : tradeScheme(front.template, seed, front.word)?.fascia) ?? look.fascia : undefined);
 }
 const edgeKey = (x: number, y: number) => `${Math.round(x * 10)},${Math.round(y * 10)}`;
 

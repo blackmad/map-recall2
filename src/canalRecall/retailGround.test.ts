@@ -5,6 +5,7 @@
 (globalThis as { __canalRecallRetailIndie3?: boolean }).__canalRecallRetailIndie3 = false;
 // signFlush is default on since 2026-12-11; these pin the pre-flush lettering and atlas paths (signFlush*.test.ts pin the flush).
 (globalThis as { __canalRecallSignFlush?: boolean }).__canalRecallSignFlush = false;
+(globalThis as { __canalRecallTradeSchemes?: boolean }).__canalRecallTradeSchemes = false; // tradeSchemes.ts: these pin the template's own colours
 (globalThis as { __canalRecallGlassName?: boolean }).__canalRecallGlassName = false; // glassName.ts: these pin the fascia lettering
 import { chainFrontKey, chainFrontStyle } from './retailChainFront.js';
 import assert from 'node:assert/strict';

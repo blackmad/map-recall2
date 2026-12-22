@@ -135,6 +135,23 @@ const PLAN_LIST = {
   queerBar: { ...BROWN, looks: [
     { palette: P('#f8dbe6', '#8a5a44', '#d8407a', '#3f9ad0', '#b58a68', ['#e8413a', '#f08a2c', '#f6d23a', '#3fa85a', '#3f7ad8', '#8a4ac0', '#f7ecdc', '#f08ab8'], '#fae4ec'), floor: 'planks', wall: 'plain' },
   ] },
+  bags: { packs: ['wear'], back: ['wear-bag-shelves', 'wear-luggage-wall'], sides: ['wear-luggage-wall', 'wear-bag-shelves'], wallH: 2.3, floor: [['wear-luggage', 1.3, 0.9]], window: { ids: ['wear-bag-window'], d: 0.6, w: 1.6, each: 1.8, deck: true, fit: [0.8, 1.1] }, lamp: { id: 'any-track', each: 1.9 }, looks: [
+    { palette: P('#efe4d2', '#9a6a42', '#c8553a', '#2f5f6a', '#c49a6c', ['#8a4a2c', '#c8553a', '#2f5f6a', '#d9a441', '#2f2f3a', '#c49a78', '#6f7f4a', '#a83a4a'], '#f6eddf'), floor: 'planks', wall: 'panels' },
+    { palette: P('#dfeaea', '#e8e2d6', '#e0a030', '#c8486a', '#d5cfc4', ['#2f6f8a', '#e0a030', '#c8486a', '#3a3f4a', '#7ab0a4', '#f0ede4', '#d8643a', '#6a5a8a'], '#eef4f3'), floor: 'tiles', wall: 'plain' },
+  ] },
+  secondHand: { packs: ['wear'], back: ['wear-thrift-rail', 'wear-thrift-shelf'], sides: ['wear-thrift-shelf', 'wear-thrift-rail'], wallH: 2.3, floor: [['wear-thrift-round', 1.2, 0.7], ['wear-thrift-crates', 1.3, 0.8]], turn: 0.2, window: { ids: ['wear-thrift-window'], d: 0.6, w: 1.6, each: 1.8, deck: true, fit: [0.8, 1.1] }, lamp: { id: 'wear-soft-lamp', each: 1.6 }, looks: [
+    { palette: P('#f1dfb8', '#8a5a38', '#c8643a', '#2f7a72', '#a87848', ['#c8643a', '#2f7a72', '#e0b040', '#7a3f5a', '#4a6a9a', '#e8d8b8', '#8a9a4a', '#b8404a'], '#f6e9cc'), floor: 'planks', wall: 'plain' },
+    { palette: P('#cfe0d4', '#a87848', '#d8923a', '#a83a5a', '#b88a5c', ['#d8923a', '#a83a5a', '#3f6f8a', '#f0e4c8', '#5a7a4a', '#e07a5a', '#6a4a7a', '#c8b04a'], '#dce9df'), floor: 'planks', wall: 'panels' },
+    { palette: P('#f3d2c4', '#6a4a3a', '#2f6a7a', '#e8b84a', '#9a6e4a', ['#2f6a7a', '#e8b84a', '#b8483a', '#8ab09a', '#f3e6cf', '#5a3f6a', '#d87a8a', '#4a5a3a'], '#f7dfd4'), floor: 'checker', wall: 'plain' },
+  ] },
+  kids: { packs: ['wear'], back: ['wear-kids-wall', 'wear-kids-house'], sides: ['wear-kids-house', 'wear-kids-wall'], wallH: 2.3, floor: [['wear-kids-table', 1.2, 0.8]], window: { ids: ['a', 'b', 'c'].map(k => `wear-child-${k}`), d: 0.6, w: 0.8, each: 0.95, deck: true, figures: true }, lamp: { id: 'wear-soft-lamp', each: 1.6 }, looks: [
+    { palette: P('#d8ecf0', '#f3ead8', '#f0a03c', '#e8647a', '#e0c49a', ['#f0a03c', '#5aa8c0', '#e8647a', '#8ac07a', '#f7d85a', '#f6efe2', '#7a8ad0', '#e88a5a'], '#e6f3f5'), floor: 'planks', wall: 'plain' },
+    { palette: P('#fbe6c4', '#d9b48c', '#3f9a8a', '#f0785a', '#e3cda6', ['#f0785a', '#3f9a8a', '#f6c84a', '#5a7ac0', '#f3e8d8', '#e8a0b0', '#7ab86a', '#a87ac0'], '#fcefd8'), floor: 'planks', wall: 'panels' },
+  ] },
+  lingerie: { packs: ['wear'], back: ['wear-lingerie-wall', 'wear-lingerie-robes'], sides: ['wear-lingerie-robes', 'wear-lingerie-wall'], wallH: 2.3, floor: [['wear-lingerie-table', 1.2, 0.8]], window: { ids: ['wear-bust-a', 'wear-bust-b'], d: 0.5, w: 0.7, each: 0.9, deck: true, figures: true }, lamp: { id: 'wear-soft-lamp', each: 1.6 }, looks: [
+    { palette: P('#f6dcd8', '#d9b48c', '#b03a5a', '#e8c0a8', '#e0cdb8', ['#b03a5a', '#f3e4d4', '#2f2b33', '#e8a0a8', '#8a9ac0', '#f0c8b8', '#6a2f4a', '#d8d0c4'], '#fae8e4'), floor: 'planks', wall: 'panels' },
+    { palette: P('#e6e2ee', '#c8a070', '#5a4a8a', '#e8909a', '#d9cbb8', ['#5a4a8a', '#f3e8dc', '#c8486a', '#2f3040', '#e8909a', '#a8c0d0', '#f0d0b0', '#8a5a78'], '#efebf4'), floor: 'tiles', wall: 'plain' },
+  ] },
   boutique: { ...CLOTHES, looks: [
     { palette: P('#f3e6d8', '#c99b6d', '#b5524a', '#5f8f86', '#c9a27a', ['#b5524a', '#e8c9a0', '#5f8f86', '#2f4560', '#f0e8da', '#d99a4a', '#8a6a9a', '#7a8a5a'], '#f8efe4'), floor: 'planks', wall: 'panels' },
     { palette: P('#e4ece6', '#a87c52', '#2f6f6a', '#e8927c', '#cbb391', ['#e8927c', '#2f6f6a', '#f3e9d6', '#e8bd5a', '#3a4a6a', '#a8c0a8', '#b04a5a', '#5a4a42'], '#eef3ec'), floor: 'planks', wall: 'plain' },
@@ -240,7 +257,22 @@ const PLAN_LIST = {
     { palette: P('#f4e4cc', '#9a6a42', '#b5523a', '#4f8a7a', '#b98d62', ['#b5523a', '#e8b850', '#4f8a7a', '#f5ecd8', '#35566f', '#d88a5a', '#8a5a7a', '#7a8a4a'], '#f6ebd8'), floor: 'planks', wall: 'panels' },
     { palette: P('#f3ead6', '#b98552', '#d8502f', '#2f7f94', '#cbb089', ['#d8502f', '#f2b83a', '#2f7f94', '#f7efdc', '#5a9a5a', '#e8885a', '#7a5a9a', '#3a4a6a'], '#f8f0e0'), floor: 'planks', wall: 'plain' },
   ] },
-  variety: { packs: ['gifts', 'home'], back: ['gifts-shirts', 'home-shelves', 'gifts-toys'], sides: ['home-shelves', 'gifts-toys'], wallH: 2.3, floor: [['gifts-toy-table', 1.4, 0.8], ['gifts-spinner', 0.6, 0.6]], window: baskets('gifts-window-toys'), lamp: { id: 'any-track', each: 1.9 }, looks: [
+  // HEMA: white shelves, one product in one colour to a stretch, red headers, a bakery case.
+  department: { packs: ['dept'], back: ['dept-table', 'dept-paper', 'dept-bakery', 'dept-clothes', 'dept-linen'], sides: ['dept-clothes', 'dept-basics', 'dept-table', 'dept-paper'], wallH: 2.3, floor: [['dept-trays', 1.6, 0.8], ['dept-row', 1.7, 0.75]], pitch: [2.05, 1.45], turn: 0, window: { ...baskets('dept-window'), ids: ['dept-window', 'dept-window-b'] }, lamp: { id: 'any-track', each: 1.9 }, looks: [
+    { palette: P('#fbfaf8', '#f6f5f2', '#d9141e', '#e6e3dd', '#cdbb9f', ['#c9d3c4', '#e9b7a8', '#f3efe6', '#31486a', '#e6b84c', '#b9bfc4', '#8fb3c9', '#c8604a'], '#fdfcfa'), floor: 'planks', wall: 'plain' },
+  ] },
+  // Action, Zeeman: open cartons, bins, pallets in the aisle.
+  discount: { packs: ['dept'], back: ['dept-cartons', 'dept-basics', 'dept-cartons'], sides: ['dept-cartons', 'dept-linen', 'dept-cartons', 'dept-paper'], wallH: 2.3, floor: [['dept-bins', 1.6, 0.8], ['dept-pallet', 1.6, 0.8]], pitch: [2.05, 1.45], turn: 0, window: baskets('dept-window-cheap'), lamp: { id: 'any-track', each: 1.9 }, looks: [
+    { palette: P('#eef2f5', '#f1f3f4', '#0a62a8', '#f7f7f5', '#cfd0cd', ['#2f86c8', '#e8442e', '#f6c52f', '#57a84a', '#f1efe8', '#ef7f2f', '#7c5aa8', '#2e3a4c'], '#f6f8f9'), floor: 'tiles', wall: 'plain' },
+    { palette: P('#f6f2e4', '#f4f2ea', '#1c4c9a', '#ffd21f', '#d4cdbd', ['#ffd21f', '#1c4c9a', '#f3f0e8', '#e79aa6', '#7fae8e', '#c8473a', '#8fb6d6', '#4a4e58'], '#fbf9f1'), floor: 'tiles', wall: 'plain' },
+  ] },
+  // Blokker, Dille & Kamille, cookshops: pans, plates, linen, baskets.
+  housewares: { packs: ['dept', 'home'], back: ['dept-pans', 'dept-table', 'dept-linen'], sides: ['dept-table', 'dept-pans', 'dept-linen'], wallH: 2.3, floor: [['dept-row-home', 1.7, 0.75], ['dept-till', 1.7, 0.75]], pitch: [2.05, 1.45], turn: 0, window: { ...baskets('dept-window'), ids: ['dept-window', 'dept-window-b'] }, lamp: { id: 'any-track', each: 1.9 }, looks: [
+    { palette: P('#faf6ee', '#f3efe7', '#f07f1a', '#e9e4da', '#cdb898', ['#d8472f', '#f3ede0', '#4c8f8a', '#3c4a5a', '#f0b23c', '#8aa56a', '#c9d6da', '#b07a4c'], '#fcf8f0'), floor: 'planks', wall: 'plain' },
+    { palette: P('#f1ecdf', '#c9a374', '#4e6b4a', '#e3d8c0', '#b8926a', ['#7f9a72', '#efe6d2', '#c98d4e', '#54687a', '#d8c39a', '#a9532f', '#e7d7c6', '#6a4a34'], '#f5efe1'), floor: 'planks', wall: 'panels' },
+    { palette: P('#eef0ec', '#d8c2a0', '#2f4f7a', '#e4ded2', '#c9b290', ['#2f4f7a', '#f2eee4', '#d9943a', '#3a3f46', '#c8443a', '#7fa79a', '#d9cdb8', '#8a94a4'], '#f7f6f1'), floor: 'tiles', wall: 'plain' },
+  ] },
+  variety: { packs: ['gifts', 'dept'], back: ['dept-cartons', 'dept-table', 'gifts-toys'], sides: ['dept-table', 'gifts-toys', 'dept-paper'], wallH: 2.3, floor: [['dept-row-home', 1.7, 0.75], ['gifts-toy-table', 1.4, 0.8]], window: baskets('gifts-window-toys'), lamp: { id: 'any-track', each: 1.9 }, looks: [
     { palette: P('#f3ead6', '#b98552', '#d8502f', '#2f7f94', '#cbb089', ['#d8502f', '#f2b83a', '#2f7f94', '#f7efdc', '#5a9a5a', '#e8885a', '#7a5a9a', '#3a4a6a'], '#f8f0e0'), floor: 'planks', wall: 'plain' },
     { palette: P('#e2efe8', '#c49a68', '#2f8a7a', '#f0a04a', '#d2c4a8', ['#2f8a7a', '#f0a04a', '#d84a4a', '#f7f2e4', '#4a78b0', '#e8cc5a', '#a85a8a', '#4a4a50'], '#eef5f0'), floor: 'tiles', wall: 'plain' },
     { palette: P('#f2f1ec', '#d8c2a0', '#2f4f7a', '#e8a03a', '#d5d0c6', ['#2f4f7a', '#e8a03a', '#c8443a', '#f7f3ea', '#4f9a8a', '#e8b8a0', '#8a94b0', '#3a3a40'], '#f7f6f1'), floor: 'tiles', wall: 'plain' },

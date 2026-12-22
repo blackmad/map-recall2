@@ -35,6 +35,7 @@ import { GLASS_CUT_HEX, logoTint, wordColours } from './signFlush.js';
 import { encodeShopRoomAccent, roomFamilyForTemplate, roomOverGoods, SHOP_ROOM_WARMTH, shopRoomCell } from './look/shopRoomAtlas.js';
 import { frontCoplanarOn, paneGlassOn, shopUpgradesOn } from './shopProps/flags.js';
 import { bestsellerPaletteFor } from './bestsellerPalette.js';
+import { tradeScheme } from './tradeSchemes.js';
 import { separateCoplanar } from './shopProps/coplanar.js';
 import { chainFrontKey, chainFrontStyle, VINYL_WORD, vinylWordsOn } from './retailChainFront.js';
 import { frontToneOn, measuredDefaultFrame } from './frontTone.js';
@@ -1686,7 +1687,7 @@ export const GF_DEPTH = { pierOutStone: 0.08, pierOutPui: 0.04, recessMasonry: 0
 
 /** The template's look under a chain's board and letter colours (lane retail-real), and (lane shopfront-feedback-
  *  20261123) the chain's own goods kind where the template shows goods: Bever's sports gear, Samsonite's cases. */
-export function chainLook(input: Pick<RetailFrontInput, 'template' | 'chain'> & Partial<Pick<RetailFrontInput, 'seed' | 'neutral'>>): TemplateLook {
+export function chainLook(input: Pick<RetailFrontInput, 'template' | 'chain'> & Partial<Pick<RetailFrontInput, 'seed' | 'neutral' | 'word' | 'shopWord' | 'brand' | 'logo' | 'paint' | 'board' | 'frameHex'>>): TemplateLook {
   const t = TEMPLATE_LOOKS[input.template];
   if (input.chain) {
     return { ...t, fascia: input.chain.fascia, letters: input.chain.letters, cap: undefined, word: undefined, face: undefined, ...(input.chain.goods && t.goods ? { goods: input.chain.goods } : {}) };
@@ -1696,6 +1697,10 @@ export function chainLook(input: Pick<RetailFrontInput, 'template' | 'chain'> & 
   if (input.template === 'bestseller' && !input.neutral && input.seed && frontToneOn()) {
     const p = bestsellerPaletteFor(input.seed);
     return { ...t, fascia: p.fascia, letters: p.letters, frame: p.frame, ...(p.awning ? { awning: p.awning } : {}) };
+  }
+  if (!input.neutral && !input.brand && !input.logo && !input.paint && !input.board && !input.frameHex && input.seed) {
+    const p = tradeScheme(input.template, input.seed, input.shopWord ?? input.word);
+    if (p) return { ...t, fascia: p.fascia, letters: p.letters, frame: p.frame, ...(p.face ? { face: p.face } : {}) };
   }
   return t;
 }

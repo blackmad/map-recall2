@@ -1,5 +1,24 @@
 # Canal Recall — what is built
 
+## Shops by trade: the right goods, several fronts, chain logos (2026-12-22)
+
+David on the HEMA of the Jan Pieter Heijestraat: "this hema interiror is bad - reads too much like a souveneer store". And from the 19 December backlog:
+split "Boutique", rework the butcher, deli, wine and book fronts.
+- **Goods that don't fit (about 55 buildings).** The room kit had one kind, `variety`, for every general store, stocked from the gift shop (printed shirts,
+  teddy bears, spinners). HEMA is now `department`, Action and Zeeman `discount`, Blokker, Dille & Kamille and Duikelman `housewares`
+  (`roomKit/trades/dept.ts`: white shelves, one product in one colour to a stretch). HEMA was checked against photos of the Stansted, Schiphol and
+  Amsterdam Centraal branches on Commons: red offer signs over steel trays, small clothes on the wall. Found by listing each kind's most common chains; the same list showed
+  Simon Meijssen, a bakery, with dresses, and a GP's practice with dentist's chairs.
+- **Chains in their own colours.** `roomKit/chainRooms.ts` fixes a known chain's kind, look and accent; Lidl's was green in one street, orange in the next.
+  `chainRooms.test.ts` holds them to the chain table.
+- **Boutique split.** `scripts/retail-ground/build-boutique-split.ts --stage` moved 360 of 1,016 to what they sell, by name and source category
+  (receipts in `data/retail-ground/boutique-split.json`). New rooms for children's clothes, second-hand, bags and lingerie (`trades/wear.ts`).
+- **Several fronts to a trade.** `tradeSchemes.ts`: 12 trades have four to eight schemes of board, letters, frame and face, chosen by the shop's name and
+  building. A colour measured on a photo, a chain and a board survey win. `?tradeSchemes=0` is the old way.
+- **Logos.** 77 from the chains' own sites and Commons (`import-own-site-logos.ts`, then `build-chain-logos.ts --publish --incremental`). A shop with a chain's
+  name of eight letters or more is that chain whatever trade its row has (`chainWords.ts`): 224 more signs. The logo pages are layers of one texture array
+  that ends at 255, so these logos are packed smaller, five pages; the next batch needs room made first.
+
 ## One shop behind all its bays (2026-12-22)
 
 David on MediaMarkt and Decathlon: "this is still doing the thing where the bays don't look continuous". In hand-made buildings 94 shops have two or more

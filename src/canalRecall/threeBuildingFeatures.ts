@@ -1,3 +1,4 @@
+import { tradeScheme } from './tradeSchemes.js';
 import { chainUnitsOn } from './chainFrontOnce.js';
 import { smoothJaggedPolygons } from './jaggedCurves.js';
 import { hotelPlainSkips } from './hotelFront.js';
@@ -528,7 +529,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
       const f = building.retailFront;
       // Note e83e959d (Kruidvat + UNLIMITED bike shop, pand 12236159): on a multi-unit pand, never flood the other
       // businesses' shop cells with the primary shop's brand fascia colour (Kruidvat red over UNLIMITED).
-      building.accentHex = (f.units?.length ?? 0) > 1 ? BLOCK_RUN_ACCENT : frontBoardHex({ chainFascia: f.chain?.fascia, paint: f.board?.fascia ?? f.paint, hasLogo: !!f.logo, lookFascia: TEMPLATE_LOOKS[f.template].fascia });
+      building.accentHex = (f.units?.length ?? 0) > 1 ? BLOCK_RUN_ACCENT : frontBoardHex({ chainFascia: f.chain?.fascia, paint: f.board?.fascia ?? f.paint, hasLogo: !!f.logo, lookFascia: (f.logo || f.brand || f.frameHex || f.neutral ? undefined : tradeScheme(f.template, building.id, f.word)?.fascia) ?? TEMPLATE_LOOKS[f.template].fascia });
     }
   } else if (template && !redRow && (!p.frontCarrier || besideSpec) && !hotelPlainSkips(template[0]) && retailGroundOn() && groundFloorOn() && (RETAIL_TEMPLATES as readonly string[]).includes(template[0])) {
     // Lane ground-floor fix round: a pand whose template is held or not accepted still draws its ground-floor record,

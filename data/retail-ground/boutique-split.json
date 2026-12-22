@@ -1,0 +1,2255 @@
+{
+ "source": "© OpenStreetMap contributors (ODbL); data/retail-ground/boutique-refine.json",
+ "boutiques": 1016,
+ "trades": {
+  "secondHand": 80,
+  "shoeShop": 98,
+  "hairdresser": 2,
+  "tailor": 18,
+  "locksmith": 5,
+  "kidsClothes": 24,
+  "toyShop": 1,
+  "homeShop": 3,
+  "lingerie": 33,
+  "opticien": 5,
+  "jeweller": 15,
+  "stationery": 11,
+  "bags": 35,
+  "laundry": 2,
+  "sportsShop": 21,
+  "books": 2,
+  "furnishing": 1,
+  "souvenir": 1,
+  "smartshop": 1,
+  "recordShop": 1,
+  "drugstore": 1
+ },
+ "receipts": [
+  {
+   "pand": "NL.IMBAG.Pand.0362100001054173",
+   "name": "JUST2NDFASHION",
+   "trade": "secondHand",
+   "why": "first split: osm second_hand=only shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0362100001058609",
+   "name": "METS KINDERSCHOENEN",
+   "trade": "shoeShop",
+   "why": "node/1381993215 shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0362100001080246",
+   "name": "ADERANS HAIR",
+   "trade": "hairdresser",
+   "why": "read by hand"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0362100001111473",
+   "name": "MEYER & MEYER",
+   "trade": "tailor",
+   "why": "first split: osm clothes=suits shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012061660",
+   "name": "SARAH BRIDAL",
+   "trade": "tailor",
+   "why": "first split: osm clothes=wedding shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012062695",
+   "name": "SCHOENMAKERIJ PLATJE",
+   "trade": "locksmith",
+   "why": "read by hand"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012067068",
+   "name": "GRAY LABEL",
+   "trade": "kidsClothes",
+   "why": "first split: osm clothes=children shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012069765",
+   "name": "MASTER SCHOENEN",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012072617",
+   "name": "",
+   "trade": "toyShop",
+   "why": "first split: fsq \"Mikadospeelgoed\" (Retail > Toy Store) 0.5 m"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012073302",
+   "name": "BEYAZGELINCIK",
+   "trade": "tailor",
+   "why": "first split: osm clothes=wedding shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012074661",
+   "name": "LOVELY DAY",
+   "trade": "homeShop",
+   "why": "first split: overture home_goods_store \"A Lovely Day\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012076199",
+   "name": "RAAAL",
+   "trade": "secondHand",
+   "why": "first split: osm second_hand=only shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012077861",
+   "name": "QUINNIE'S",
+   "trade": "kidsClothes",
+   "why": "first split: osm clothes=babies shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012081388",
+   "name": "",
+   "trade": "tailor",
+   "why": "first split: overture tailor \"De Oost Bespoke Tailoring\" at Overtoom 373 (address)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012081773",
+   "name": "MAMA MARIA",
+   "trade": "lingerie",
+   "why": "first split: overture swimwear_store \"Mamamaria Swimwear\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012085412",
+   "name": "I DO I DO",
+   "trade": "tailor",
+   "why": "first split: osm clothes=wedding shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012086988",
+   "name": "",
+   "trade": "opticien",
+   "why": "first split: fsq \"Hans Anders\" at Buikslotermeerplein 90 (address)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012090699",
+   "name": "",
+   "trade": "jeweller",
+   "why": "first split: overture jewelry_store \"Avond Jurken Amsterdam\" at Burgemeester de Vlugtlaan 65 (address)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012092317",
+   "name": "C TUINDER & ZN",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012092589",
+   "name": "MILLER & CANEFIELD",
+   "trade": "lingerie",
+   "why": "first split: osm clothes=underwear shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012093212",
+   "name": "LINCHERIE",
+   "trade": "lingerie",
+   "why": "first split: osm clothes=underwear shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012099228",
+   "name": "SCHOENMAKERIJ VAN DIJK",
+   "trade": "locksmith",
+   "why": "read by hand"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012100597",
+   "name": "ROSA ROSAS",
+   "trade": "secondHand",
+   "why": "first split: fsq \"Rosa Rosas\" (Retail > Vintage and Thrift Store) (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012105932",
+   "name": "OPEN CLOSET BOUTIQUE",
+   "trade": "secondHand",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012111202",
+   "name": "LIVERA",
+   "trade": "lingerie",
+   "why": "first split: osm clothes=underwear;women shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012116676",
+   "name": "BODYLINE",
+   "trade": "lingerie",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012119126",
+   "name": "",
+   "trade": "shoeShop",
+   "why": "first split: overture shoe_store \"Ad Noyen Special Shoes B.v.\" at ZEILSTRAAT 7 (address)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012120712",
+   "name": "LIVERA",
+   "trade": "lingerie",
+   "why": "first split: osm clothes=underwear shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012123446",
+   "name": "'T STAMPERTJE",
+   "trade": "kidsClothes",
+   "why": "first split: overture childrens_clothing_store \"'t Stampertje\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012124290",
+   "name": "WOLFORD",
+   "trade": "lingerie",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012124411",
+   "name": "FIGO VINTAGE",
+   "trade": "secondHand",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012126620",
+   "name": "WORKSHOES 4 LESS",
+   "trade": "shoeShop",
+   "why": "read by hand"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012133005",
+   "name": "AQUARIUM VINTAGE",
+   "trade": "secondHand",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012136776",
+   "name": "HELLY",
+   "trade": "secondHand",
+   "why": "first split: osm second_hand=only shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012144881",
+   "name": "MOOI",
+   "trade": "secondHand",
+   "why": "first split: overture second_hand_clothing_store \"Mooi\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012145716",
+   "name": "TOGAMAKERIJ RHEBERGEN",
+   "trade": "tailor",
+   "why": "read by hand"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012149355",
+   "name": "PRINSES EN ERWTJE",
+   "trade": "kidsClothes",
+   "why": "first split: osm shop=baby_goods"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012151399",
+   "name": "",
+   "trade": "shoeShop",
+   "why": "first split: overture shoe_store \"Chaplin Shoes\" at Spaarndammerstraat 119 (address)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012151677",
+   "name": "WE ARE VINTAGE",
+   "trade": "secondHand",
+   "why": "first split: osm second_hand=yes shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012152290",
+   "name": "SUM TAILOR",
+   "trade": "tailor",
+   "why": "first split: overture tailor \"Sum Tailor\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012153405",
+   "name": "GEKAAPT",
+   "trade": "stationery",
+   "why": "first split: overture flowers_and_gifts_store \"Conceptstore Gekaapt Amsterdam\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012154115",
+   "name": "REINHARD FRANS",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012155433",
+   "name": "BOTTEGA VENETA",
+   "trade": "bags",
+   "why": "first split: fsq \"Bottega Veneta Amsterdam\" (Retail > Leather Goods Store) (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012155443",
+   "name": "HELLY",
+   "trade": "secondHand",
+   "why": "first split: osm clothes=men;women second_hand=only shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012155477",
+   "name": "BALLY",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012155721",
+   "name": "LOVE STORIES ARCHIVE",
+   "trade": "lingerie",
+   "why": "first split: osm clothes=women;underwear shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012155857",
+   "name": "BETTY'S BOOPS",
+   "trade": "lingerie",
+   "why": "first split: osm clothes=underwear shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012156055",
+   "name": "LONGCHAMP",
+   "trade": "bags",
+   "why": "first split: osm shop=fashion_accessories"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012156473",
+   "name": "EVERYDAY HERO",
+   "trade": "stationery",
+   "why": "first split: fsq \"Everyday Hero\" (Retail > Gift Store) (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012156593",
+   "name": "",
+   "trade": "jeweller",
+   "why": "first split: fsq \"Tourbillon\" (Retail > Fashion Retail > Jewelry Store) 2.7 m"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012157039",
+   "name": "AZZURRO KIDS",
+   "trade": "kidsClothes",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012157085",
+   "name": "SUITSUPPLY",
+   "trade": "tailor",
+   "why": "first split: osm clothes=suits shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012157454",
+   "name": "",
+   "trade": "shoeShop",
+   "why": "first split: fsq \"Schoenmakerij De Leeuw\" (Retail > Fashion Retail > Shoe Store) 5.0 m"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012157455",
+   "name": "HAIR WIGS",
+   "trade": "hairdresser",
+   "why": "read by hand"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012157756",
+   "name": "FIRST VINTAGE FASHION",
+   "trade": "secondHand",
+   "why": "first split: osm second_hand=only shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012158202",
+   "name": "PETIT BATEAU",
+   "trade": "kidsClothes",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012158363",
+   "name": "GENTS",
+   "trade": "tailor",
+   "why": "first split: osm clothes=suits shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012158462",
+   "name": "SUNNY CORDS",
+   "trade": "opticien",
+   "why": "first split: osm shop=fashion_accessories"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012158610",
+   "name": "JIMMY CHOO",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012159177",
+   "name": "RIPS VINTAGE",
+   "trade": "secondHand",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012159371",
+   "name": "DONSJE",
+   "trade": "kidsClothes",
+   "why": "first split: overture childrens_clothing_store \"Donsje Amsterdam\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012159412",
+   "name": "",
+   "trade": "shoeShop",
+   "why": "first split: overture shoe_store \"Hyp3\" at Cornelis Schuytstraat 15 (address)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012159597",
+   "name": "MONTBLANC",
+   "trade": "jeweller",
+   "why": "first split: osm shop=fashion_accessories"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012159635",
+   "name": "INDIANAWEG",
+   "trade": "secondHand",
+   "why": "first split: overture second_hand_clothing_store \"Indianaweg\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012160173",
+   "name": "WOLFORD",
+   "trade": "lingerie",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012160306",
+   "name": "",
+   "trade": "laundry",
+   "why": "first split: overture dry_cleaning \"De Schaar\" at Overtoom 123 (address)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012160599",
+   "name": "",
+   "trade": "lingerie",
+   "why": "first split: overture lingerie_store \"Chiviva Lingerie Amsterdam\" at Cornelis Schuytstraat 29 (address)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012160906",
+   "name": "",
+   "trade": "homeShop",
+   "why": "first split: osm bed \"Groenewoud Bedtextiel\" 4.8 m"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012161157",
+   "name": "DANIELE DENTICI",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012161299",
+   "name": "ATELIER MAJA KRTSIC ART DIARY",
+   "trade": "tailor",
+   "why": "first split: osm shop=fashion_accessories"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012161547",
+   "name": "",
+   "trade": "sportsShop",
+   "why": "first split: fsq \"Nutriplaza.nl\" (Retail > Sporting Goods Retail) 3.9 m"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012161622",
+   "name": "RIMOWA",
+   "trade": "bags",
+   "why": "first split: osm shop=bag"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012162069",
+   "name": "HIPPO",
+   "trade": "secondHand",
+   "why": "first split: overture furniture_store \"Hippo Vintage-design\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012162374",
+   "name": "TAG HEUER",
+   "trade": "jeweller",
+   "why": "first split: overture watch_store \"TAG Heuer\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012163410",
+   "name": "KIDSWANNAHAVES",
+   "trade": "kidsClothes",
+   "why": "first split: osm clothes=children shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012163484",
+   "name": "",
+   "trade": "shoeShop",
+   "why": "first split: overture shoe_store \"Manwood schoenenwinkel\" at Willemsparkweg 173 (address)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012164162",
+   "name": "RELOVE EXCHANGE",
+   "trade": "secondHand",
+   "why": "first split: osm second_hand=only shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012164204",
+   "name": "",
+   "trade": "jeweller",
+   "why": "first split: fsq \"XPX Horloges\" (Retail > Fashion Retail > Jewelry Store) 2.8 m"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012164424",
+   "name": "O MY BAG",
+   "trade": "bags",
+   "why": "first split: osm shop=bag"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012164455",
+   "name": "LUUKS",
+   "trade": "shoeShop",
+   "why": "first split: overture shoe_store \"Luuks\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012165321",
+   "name": "SANTULLI OTHOPEDISCHE SCHOENEN",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012165565",
+   "name": "ENSO",
+   "trade": "secondHand",
+   "why": "first split: osm second_hand=only shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012165639",
+   "name": "BASKÈTS",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012166099",
+   "name": "",
+   "trade": "books",
+   "why": "first split: fsq \"Premsela Boekhandel\" (Retail > Bookstore) 3.2 m"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012166614",
+   "name": "",
+   "trade": "jeweller",
+   "why": "first split: overture jewelry_store \"Cartier\" 4.5 m"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012166884",
+   "name": "SHOEBALOO",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012167348",
+   "name": "CALAND SCHOEN",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012167500",
+   "name": "FLORIS VAN BOMMEL",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012167509",
+   "name": "SACHA",
+   "trade": "shoeShop",
+   "why": "first split: fsq \"Sacha\" (Retail > Fashion Retail > Shoe Store) (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012167516",
+   "name": "SOLEBOX",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012167538",
+   "name": "RAINS",
+   "trade": "bags",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012167568",
+   "name": "CALZEDONIA",
+   "trade": "lingerie",
+   "why": "first split: fsq \"Calzedonia\" (Retail > Fashion Retail > Lingerie Store) (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012167785",
+   "name": "THE SWAP SHOP",
+   "trade": "secondHand",
+   "why": "first split: name"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012167818",
+   "name": "STUDIO ONRUST",
+   "trade": "secondHand",
+   "why": "first split: osm second_hand=only shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012168051",
+   "name": "DE AMSTERDAMSCHE SCHOENMAKER",
+   "trade": "locksmith",
+   "why": "read by hand"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012168145",
+   "name": "",
+   "trade": "opticien",
+   "why": "first split: overture sunglasses_store \"Oakley\" at Kalverstraat 136 (address)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012168200",
+   "name": "DR MARTENS",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012168263",
+   "name": "",
+   "trade": "shoeShop",
+   "why": "first split: overture shoe_store \"Clarks\" at NIEUWENDIJK 181 (address)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012168373",
+   "name": "FJÄLLRÄVEN",
+   "trade": "sportsShop",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012168397",
+   "name": "BIJ ONS VINTAGE",
+   "trade": "secondHand",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012168484",
+   "name": "UNDER ARMOUR",
+   "trade": "sportsShop",
+   "why": "first split: osm clothes=men;women shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012168589",
+   "name": "W21",
+   "trade": "shoeShop",
+   "why": "first split: overture shoe_store \"W-21\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012168805",
+   "name": "MOO ZO",
+   "trade": "secondHand",
+   "why": "first split: osm second_hand=only shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012168951",
+   "name": "BASKÈTS",
+   "trade": "shoeShop",
+   "why": "first split: overture shoe_store \"Baskets Stores\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012168956",
+   "name": "BASKÈTS",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012169069",
+   "name": "SOLITUDE",
+   "trade": "jeweller",
+   "why": "first split: overture jewelry_store \"Solitude The Label\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012169200",
+   "name": "",
+   "trade": "stationery",
+   "why": "first split: fsq \"Ko\" (Retail > Gift Store) 4.0 m"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012169201",
+   "name": "LAURA DOLS",
+   "trade": "secondHand",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012169202",
+   "name": "KO",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012169212",
+   "name": "PROPERTY OF",
+   "trade": "bags",
+   "why": "first split: osm shop=bag"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012169413",
+   "name": "ENSŌ",
+   "trade": "secondHand",
+   "why": "first split: osm second_hand=only shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012169416",
+   "name": "DANIELE DENTICI",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012169418",
+   "name": "GR8ACHT",
+   "trade": "furnishing",
+   "why": "first split: overture furniture_store \"Gr8acht\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012170072",
+   "name": "STUDIO NOOS",
+   "trade": "bags",
+   "why": "first split: osm shop=bag"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012170191",
+   "name": "TENUE DE NÎMES",
+   "trade": "shoeShop",
+   "why": "node/2721829315 shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012170192",
+   "name": "VINTAGE OF",
+   "trade": "secondHand",
+   "why": "first split: osm second_hand=only shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012170640",
+   "name": "",
+   "trade": "tailor",
+   "why": "first split: overture tailor \"Atelier Tulip\" at czaar peterstraat 116 (address)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012170888",
+   "name": "TAMAGO",
+   "trade": "secondHand",
+   "why": "first split: fsq \"Tamago Amsterdam\" (Retail > Fashion Retail > Women's Store) (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012170992",
+   "name": "SOUVENIRS",
+   "trade": "souvenir",
+   "why": "read by hand"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012171215",
+   "name": "LOVE STORIES ARCHIVE",
+   "trade": "lingerie",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012171358",
+   "name": "2ND CULTURE",
+   "trade": "secondHand",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012171594",
+   "name": "FALKE",
+   "trade": "lingerie",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012171633",
+   "name": "WEBERS HOLLAND",
+   "trade": "lingerie",
+   "why": "first split: overture lingerie_store \"Webers Holland\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012171664",
+   "name": "ECCO",
+   "trade": "shoeShop",
+   "why": "first split: fsq \"Ecco\" (Retail > Fashion Retail > Shoe Store) (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012171810",
+   "name": "DE KNOPENWINKEL",
+   "trade": "tailor",
+   "why": "first split: fsq \"De Knopenwinkel\" (Retail > Arts and Crafts Store) (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012171902",
+   "name": "MAISON RIKA",
+   "trade": "stationery",
+   "why": "first split: fsq \"Maison Rika\" (Travel and Transportation > Lodging > Bed and Breakfast) (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012171934",
+   "name": "DANIELE DENTICI",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012171992",
+   "name": "KILOSTORE",
+   "trade": "secondHand",
+   "why": "first split: osm clothes=women;men;unisex second_hand=only shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012172056",
+   "name": "MARGARETH M",
+   "trade": "stationery",
+   "why": "first split: overture gift_shop \"Margareth M\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012172142",
+   "name": "LUMIERE",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012172299",
+   "name": "HESTER VAN EEGHEN",
+   "trade": "bags",
+   "why": "first split: osm shop=bag"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012172308",
+   "name": "VIA VAI",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012172399",
+   "name": "RAUW STORE",
+   "trade": "lingerie",
+   "why": "first split: osm clothes=underwear shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012172448",
+   "name": "CAMPER",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012172450",
+   "name": "MAG BAG",
+   "trade": "bags",
+   "why": "first split: osm shop=bag"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012172592",
+   "name": "VINDIT VINTAGE",
+   "trade": "secondHand",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012172876",
+   "name": "SECOND HAND BY SAM SAM",
+   "trade": "secondHand",
+   "why": "first split: osm second_hand=only shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012172894",
+   "name": "BABYLON VINTAGE",
+   "trade": "secondHand",
+   "why": "first split: osm second_hand=only shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012172949",
+   "name": "IM MATERIAL",
+   "trade": "secondHand",
+   "why": "first split: osm second_hand=only shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012172950",
+   "name": "",
+   "trade": "secondHand",
+   "why": "first split: overture clothing_store \"Archive 1906 | Vintage Designer Fashion\" at Haarlemmerdijk 157 (address)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012173018",
+   "name": "MILLESIME VINTAGE",
+   "trade": "secondHand",
+   "why": "first split: osm second_hand=only shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012173117",
+   "name": "REVERSE",
+   "trade": "secondHand",
+   "why": "first split: overture second_hand_store \"Reverse Studio Amsterdam\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012173190",
+   "name": "SMOKING HUREN",
+   "trade": "tailor",
+   "why": "first split: name"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012173481",
+   "name": "GIMME GIMME VINTAGE",
+   "trade": "secondHand",
+   "why": "first split: osm second_hand=only shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012173548",
+   "name": "NORTVI",
+   "trade": "bags",
+   "why": "first split: osm shop=bag"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012173560",
+   "name": "",
+   "trade": "bags",
+   "why": "first split: fsq \"Nortvi\" (Retail > Luggage Store) 4.1 m"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012173611",
+   "name": "CHAMPION",
+   "trade": "sportsShop",
+   "why": "first split: osm clothes=sports shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012173613",
+   "name": "RED WING",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012173664",
+   "name": "TERRA",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012173676",
+   "name": "L'ÉTOILE DE SAINT HONORÉ",
+   "trade": "bags",
+   "why": "node/6491481212 shop=bag"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012173967",
+   "name": "SNEAKER ADDICT",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012173991",
+   "name": "BISQUE GOLF",
+   "trade": "sportsShop",
+   "why": "first split: overture womens_clothing_store \"Bisque Golf\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012173993",
+   "name": "SNEAKER DISTRICT",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012174006",
+   "name": "",
+   "trade": "secondHand",
+   "why": "first split: overture clothing_store \"Mokum Vintage\" at ROZENGRACHT 25 (address)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012174122",
+   "name": "",
+   "trade": "shoeShop",
+   "why": "first split: overture shoe_store \"Bronx Shoes\" at RUNSTRAAT 15 (address)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012174153",
+   "name": "",
+   "trade": "secondHand",
+   "why": "first split: overture clothing_store \"Ragtime Vintage\" at ELANDSGRACHT 107 (address)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012174411",
+   "name": "ZIVATU",
+   "trade": "jeweller",
+   "why": "first split: osm shop=jewelry"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012174486",
+   "name": "SAM FRIDAY",
+   "trade": "lingerie",
+   "why": "first split: fsq \"Sam Friday\" (Retail > Fashion Retail > Lingerie Store) (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012174682",
+   "name": "SMAAK",
+   "trade": "bags",
+   "why": "first split: osm shop=bag"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012174683",
+   "name": "MARLIES DEKKERS",
+   "trade": "lingerie",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012174854",
+   "name": "FREITAG STORE",
+   "trade": "bags",
+   "why": "first split: osm shop=bag"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012174856",
+   "name": "",
+   "trade": "kidsClothes",
+   "why": "first split: fsq \"Chabi’s\" (Retail > Fashion Retail > Children's Clothing Store) 5.0 m"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012174872",
+   "name": "FANNIE",
+   "trade": "lingerie",
+   "why": "first split: osm clothes=underwear shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012174941",
+   "name": "UNWIND",
+   "trade": "jeweller",
+   "why": "first split: fsq \"Unwind Jewelry\" (Retail > Fashion Retail > Jewelry Store) (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012174944",
+   "name": "ALOHAS",
+   "trade": "shoeShop",
+   "why": "first split: fsq \"Alohas\" (Retail > Fashion Retail > Shoe Store) (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175042",
+   "name": "ANTONIA'Z",
+   "trade": "stationery",
+   "why": "first split: overture flowers_and_gifts_store \"Antonia'z\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175141",
+   "name": "SHADY SHACK",
+   "trade": "opticien",
+   "why": "first split: fsq \"Shady Shack\" (Retail > Fashion Retail > Sunglasses Store) (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175142",
+   "name": "THRIFT SHOP",
+   "trade": "secondHand",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175160",
+   "name": "HANRO",
+   "trade": "lingerie",
+   "why": "first split: overture lingerie_store \"Hanro Store Amsterdam\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175224",
+   "name": "GUSTI LEDER",
+   "trade": "bags",
+   "why": "first split: osm shop=bag"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175225",
+   "name": "NIKE",
+   "trade": "sportsShop",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175232",
+   "name": "",
+   "trade": "sportsShop",
+   "why": "first split: fsq \"Cruyff\" (Retail > Sporting Goods Retail) 4.5 m"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175256",
+   "name": "BLUE TOMATO",
+   "trade": "sportsShop",
+   "why": "read by hand"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175299",
+   "name": "SIDESTEP",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175301",
+   "name": "INTIMISSIMI",
+   "trade": "lingerie",
+   "why": "first split: osm clothes=underwear shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175338",
+   "name": "TRIUMPH",
+   "trade": "lingerie",
+   "why": "first split: osm clothes=underwear shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175379",
+   "name": "KAPTEN & SON",
+   "trade": "bags",
+   "why": "first split: osm shop=bag"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175466",
+   "name": "SIZE",
+   "trade": "shoeShop",
+   "why": "first split: overture shoe_store \"Size\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175485",
+   "name": "GYMSHARK",
+   "trade": "sportsShop",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175585",
+   "name": "UNITED NUDE",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175621",
+   "name": "",
+   "trade": "secondHand",
+   "why": "first split: fsq \"Mor Store\" (Retail > Vintage and Thrift Store) 1.7 m"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175735",
+   "name": "MELLER",
+   "trade": "opticien",
+   "why": "first split: overture sunglasses_store \"Meller Store Amsterdam\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175736",
+   "name": "SNEAKERS",
+   "trade": "shoeShop",
+   "why": "first split: overture shoe_store \"Sneakers\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175737",
+   "name": "",
+   "trade": "shoeShop",
+   "why": "first split: overture shoe_store \"Sneakers\" 2.6 m"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175738",
+   "name": "SKECHERS",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175741",
+   "name": "ALYSA",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175744",
+   "name": "",
+   "trade": "shoeShop",
+   "why": "first split: fsq \"PRO in Amsterdam\" at Kalverstraat 147 (address)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175786",
+   "name": "PROPERTY OF",
+   "trade": "bags",
+   "why": "first split: osm shop=bag"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175836",
+   "name": "MUMAMI",
+   "trade": "kidsClothes",
+   "why": "first split: overture childrens_clothing_store \"Mumami\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175955",
+   "name": "LUCIES",
+   "trade": "jeweller",
+   "why": "first split: fsq \"Lucie's\" (Retail > Fashion Retail > Jewelry Store) (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175956",
+   "name": "FRED DE LA BRETONNIERE",
+   "trade": "shoeShop",
+   "why": "node/5752436074 shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175966",
+   "name": "",
+   "trade": "sportsShop",
+   "why": "first split: overture clothing_store \"New Amsterdam Surf Association\" at NIEUWEZIJDS VOORBURGWAL 252 (address)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175967",
+   "name": "OQIUM",
+   "trade": "shoeShop",
+   "why": "first split: fsq \"Oqium\" (Retail > Fashion Retail > Shoe Store) (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175980",
+   "name": "",
+   "trade": "homeShop",
+   "why": "first split: overture antique_store \"Archipelago Amsterdam\" at Prinsengracht 827 (address)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012176132",
+   "name": "L'ETOILE DE SAINT HONORÉ",
+   "trade": "bags",
+   "why": "node/2724039149 shop=bag"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012176133",
+   "name": "",
+   "trade": "jeweller",
+   "why": "first split: fsq \"Lyppens & Schipper\" (Retail > Fashion Retail > Jewelry Store) 3.2 m"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012176134",
+   "name": "SIDESTEP",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012176151",
+   "name": "L'ÉTOILE LUXURY VINTAGE",
+   "trade": "bags",
+   "why": "first split: osm shop=bag"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012176338",
+   "name": "MAG BAG",
+   "trade": "bags",
+   "why": "first split: osm shop=bag"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012176340",
+   "name": "PAUL WARMER",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012176396",
+   "name": "LULULEMON",
+   "trade": "sportsShop",
+   "why": "read by hand"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012176397",
+   "name": "NEW BALANCE",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012176609",
+   "name": "SQUARE FEET",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012176615",
+   "name": "LULULEMON ATHLETICA",
+   "trade": "sportsShop",
+   "why": "read by hand"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012176724",
+   "name": "LOVE STORIES",
+   "trade": "lingerie",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012176728",
+   "name": "LOVE STORIES",
+   "trade": "lingerie",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012176730",
+   "name": "THE NORTH FACE",
+   "trade": "sportsShop",
+   "why": "first split: overture clothing_store \"The North Face Amsterdam\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012176766",
+   "name": "ECCO",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012176768",
+   "name": "LEDER PALEIS",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012176770",
+   "name": "TAFT",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012176969",
+   "name": "DE TREK BAREFOOT",
+   "trade": "shoeShop",
+   "why": "first split: overture shoe_store \"De Trek Barefoot\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012177153",
+   "name": "DE WINKEL VAN NIJNTJE",
+   "trade": "stationery",
+   "why": "first split: fsq \"De winkel van nijntje\" (Retail > Gift Store) (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012177203",
+   "name": "",
+   "trade": "shoeShop",
+   "why": "first split: overture shoe_store \"O'quirey\" 3.6 m"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012177224",
+   "name": "FASHIAN",
+   "trade": "secondHand",
+   "why": "first split: fsq \"Fashian\" (Retail > Vintage and Thrift Store) (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012177226",
+   "name": "LULULEMON",
+   "trade": "sportsShop",
+   "why": "read by hand"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012177258",
+   "name": "DE GROTE TAS",
+   "trade": "bags",
+   "why": "first split: overture luggage_store \"De Grote Tas\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012177283",
+   "name": "AJ VAN ZEVENTER",
+   "trade": "locksmith",
+   "why": "first split: overture shoe_repair \"Schoenmakerij A J Van Zeventer\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012177348",
+   "name": "",
+   "trade": "stationery",
+   "why": "first split: osm gift \"Concrete Matter\" 4.6 m"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012177355",
+   "name": "",
+   "trade": "bags",
+   "why": "first split: overture handbag_store \"José Mollura\" at SINGEL 276 (address)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012177360",
+   "name": "ANTONIA",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012177449",
+   "name": "FJÄLL RAVEN",
+   "trade": "sportsShop",
+   "why": "first split: fsq \"Fjallraven\" (Retail > Fashion Retail > Clothing Store) (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012177459",
+   "name": "QURC",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012177509",
+   "name": "ADIDAS",
+   "trade": "sportsShop",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012177586",
+   "name": "MARBLES VINTAGE",
+   "trade": "secondHand",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012177588",
+   "name": "J'ADORE VINTAGE",
+   "trade": "secondHand",
+   "why": "first split: osm second_hand=only shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012177675",
+   "name": "POP18",
+   "trade": "secondHand",
+   "why": "first split: overture clothing_store \"POP18 Vintage, Brands & New\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012178157",
+   "name": "SEVENTYFIVE",
+   "trade": "shoeShop",
+   "why": "first split: overture shoe_store \"Seventyfive\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012178158",
+   "name": "",
+   "trade": "lingerie",
+   "why": "first split: fsq \"Robin's Bodywear\" (Retail > Fashion Retail > Lingerie Store) 3.0 m"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012178173",
+   "name": "ZIPPER",
+   "trade": "secondHand",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012178240",
+   "name": "TRÉSOR",
+   "trade": "bags",
+   "why": "first split: osm shop=bag"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012178306",
+   "name": "VANS",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012178415",
+   "name": "",
+   "trade": "shoeShop",
+   "why": "first split: fsq \"Crocs\" at Nieuwendijk 94 (address)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012178449",
+   "name": "DSIGN",
+   "trade": "stationery",
+   "why": "first split: overture flowers_and_gifts_store \"DSIGN\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012178630",
+   "name": "MARBLES VINTAGE",
+   "trade": "secondHand",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012178704",
+   "name": "BELLEROSE",
+   "trade": "kidsClothes",
+   "why": "first split: overture childrens_clothing_store \"Bellerose\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012178736",
+   "name": "DE GROTE TAS",
+   "trade": "bags",
+   "why": "first split: overture luggage_store \"De Grote Tas\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012178744",
+   "name": "HEMP STORY",
+   "trade": "smartshop",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012178962",
+   "name": "SALON DE LINGERIE",
+   "trade": "lingerie",
+   "why": "node/2737806668 shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012179186",
+   "name": "ECCO",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012179281",
+   "name": "THE BOOTS",
+   "trade": "shoeShop",
+   "why": "first split: name"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012179491",
+   "name": "MONO",
+   "trade": "bags",
+   "why": "first split: osm shop=bag"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012179493",
+   "name": "",
+   "trade": "books",
+   "why": "first split: fsq \"Paper Fetish\" at Droogbak 9 (address)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012179550",
+   "name": "VINTAGE ISLAND",
+   "trade": "secondHand",
+   "why": "first split: osm second_hand=only shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012179557",
+   "name": "RUMORS",
+   "trade": "secondHand",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012179893",
+   "name": "POPCULT",
+   "trade": "stationery",
+   "why": "first split: overture gift_shop \"PopCult Amsterdam\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012180104",
+   "name": "RUMORS VINTAGE & DESIGN",
+   "trade": "secondHand",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012180237",
+   "name": "HOLLAND BAGS",
+   "trade": "bags",
+   "why": "first split: overture luggage_store \"Holland Bags\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012180401",
+   "name": "ALYSA",
+   "trade": "shoeShop",
+   "why": "first split: fsq \"Alysa\" (Retail > Fashion Retail > Shoe Store) (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012180423",
+   "name": "THE SINGING TOES",
+   "trade": "kidsClothes",
+   "why": "first split: overture childrens_clothing_store \"The Singing Toes\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012182320",
+   "name": "RAINS",
+   "trade": "bags",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012182323",
+   "name": "",
+   "trade": "secondHand",
+   "why": "first split: overture clothing_store \"Mood Indigo\" at NIEUWE HOOGSTRAAT 8 (address)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012182329",
+   "name": "KINDERSCHOENENSPECIAALZAAK",
+   "trade": "shoeShop",
+   "why": "first split: fsq \"Kinderschoenenspeciaalzaak 't Klompenhuisje\" (Retail > Fashion Retail > Shoe Store) (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012182376",
+   "name": "PATTA",
+   "trade": "shoeShop",
+   "why": "first split: osm clothes=streetwear;men;women;fashion;sneakers shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012182377",
+   "name": "PATTA",
+   "trade": "shoeShop",
+   "why": "first split: osm clothes=streetwear;men;women;fashion;sneakers shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012182540",
+   "name": "STUDIO ARMIN VAN ZUTPHEN",
+   "trade": "tailor",
+   "why": "first split: fsq \"Studio Armin van Zutphen\" (Business and Professional Services > Tailor) (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012182663",
+   "name": "ZWARTJES VAN 1883",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012182715",
+   "name": "MARY GO WILD",
+   "trade": "recordShop",
+   "why": "first split: fsq \"Mary Go Wild\" (Retail > Record Store) (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012185592",
+   "name": "STADESIGN BABY",
+   "trade": "kidsClothes",
+   "why": "first split: fsq \"STAdesign Baby -en Kinderkleding\" (Retail > Fashion Retail > Children's Clothing Store) (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012185925",
+   "name": "KIPLING",
+   "trade": "bags",
+   "why": "first split: osm shop=bag"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012233439",
+   "name": "VINTAGE 20",
+   "trade": "secondHand",
+   "why": "first split: osm second_hand=only shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012233460",
+   "name": "JUST WALDO",
+   "trade": "secondHand",
+   "why": "first split: fsq \"Just Waldo\" (Retail > Fashion Retail > Clothing Store) (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012233677",
+   "name": "KILO STORE",
+   "trade": "secondHand",
+   "why": "first split: osm clothes=women;men second_hand=only shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012235945",
+   "name": "SHOELALA SHOES & MORE",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012235947",
+   "name": "",
+   "trade": "tailor",
+   "why": "first split: fsq \"Romeyn Tailors\" at Cornelis Schuytstraat 24 (address)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012236069",
+   "name": "MANWOOD",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012236097",
+   "name": "CHURCH'S",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012236156",
+   "name": "DE KINKER",
+   "trade": "laundry",
+   "why": "first split: osm shop=laundry"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012236167",
+   "name": "",
+   "trade": "drugstore",
+   "why": "first split: overture spa \"ICI PARIS XL (Nederland)\" 3.3 m"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012236189",
+   "name": "SUNIKA",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012236213",
+   "name": "SUPERBRA",
+   "trade": "lingerie",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012236216",
+   "name": "PENNY LANE VINTAGE",
+   "trade": "secondHand",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012236319",
+   "name": "DE KLEINE PARADE",
+   "trade": "kidsClothes",
+   "why": "first split: overture childrens_clothing_store \"De Kleine Parade\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012236359",
+   "name": "VINTAGE OUTLET",
+   "trade": "secondHand",
+   "why": "first split: osm second_hand=only shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012236671",
+   "name": "THE MERCER BRAND",
+   "trade": "shoeShop",
+   "why": "node/1736523951 shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012236685",
+   "name": "MARBLES VINTAGE",
+   "trade": "secondHand",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012236923",
+   "name": "OMODA",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012236979",
+   "name": "AISHA KIDS",
+   "trade": "kidsClothes",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012237096",
+   "name": "MICHAEL KORS",
+   "trade": "bags",
+   "why": "read by hand"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012237294",
+   "name": "TUTTI FRUTTI",
+   "trade": "secondHand",
+   "why": "first split: overture second_hand_store \"Tutti Frutti\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012243495",
+   "name": "NEW SURF",
+   "trade": "sportsShop",
+   "why": "first split: name"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012244669",
+   "name": "",
+   "trade": "kidsClothes",
+   "why": "first split: fsq \"Oilily\" (Retail > Fashion Retail > Children's Clothing Store) 2.8 m"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012249135",
+   "name": "TRAVEL BAG",
+   "trade": "bags",
+   "why": "first split: name"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012253551",
+   "name": "",
+   "trade": "shoeShop",
+   "why": "first split: fsq \"Boots Shoes\" at Kalverstraat 163 (address)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012253734",
+   "name": "TESSELSCHADE ARBEID ADELT",
+   "trade": "kidsClothes",
+   "why": "first split: osm clothes=children shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012254082",
+   "name": "CHRISTMAS PALACE",
+   "trade": "stationery",
+   "why": "first split: osm shop=christmas"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0437100000000236",
+   "name": "WIELEROUTFITS",
+   "trade": "sportsShop",
+   "why": "first split: overture sportswear_store \"Wieleroutfits Ouderkerk aan De Amstel | Fietskleding winkel\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0457100000054460",
+   "name": "HATSEFLATS",
+   "trade": "kidsClothes",
+   "why": "first split: osm clothes=children shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0457100000054723",
+   "name": "ZIPPER WOMEN",
+   "trade": "secondHand",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0457100000054852",
+   "name": "JOLANDA'S LEDERWAREN",
+   "trade": "bags",
+   "why": "first split: osm shop=bag"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0457100000054864",
+   "name": "STOUTE SCHOENEN",
+   "trade": "shoeShop",
+   "why": "first split: osm shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0457100000054954",
+   "name": "'T ZWAANTJE",
+   "trade": "lingerie",
+   "why": "first split: osm clothes=underwear shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0852100000010653",
+   "name": "LE CHIC BRUIDSMODE",
+   "trade": "tailor",
+   "why": "first split: osm shop=clothes"
+  },
+  {
+   "pand": "passage:NL.IMBAG.Pand.0394100000211336:3",
+   "name": "MONTBLANC",
+   "trade": "jeweller",
+   "why": "first split: osm shop=fashion_accessories"
+  },
+  {
+   "pand": "w267556332",
+   "name": "TRUST",
+   "trade": "kidsClothes",
+   "why": "first split: overture childrens_clothing_store \"Trust Amsterdam\" (name)"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012061660",
+   "unit": 0,
+   "name": "SARAH BRIDAL",
+   "trade": "tailor",
+   "why": "its building's own shop"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012063398",
+   "unit": 1,
+   "name": "VANHAREN",
+   "trade": "shoeShop",
+   "why": "node/2797047001 shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012067068",
+   "unit": 0,
+   "name": "GRAY LABEL",
+   "trade": "kidsClothes",
+   "why": "its building's own shop"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012077936",
+   "unit": 0,
+   "name": "STORMANY VINTAGE",
+   "trade": "secondHand",
+   "why": "node/2366113372 shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012078005",
+   "unit": 3,
+   "name": "HUNKEMOLLER",
+   "trade": "lingerie",
+   "why": "node/4876546223 shop=clothes clothes=underwear"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012080691",
+   "unit": 10,
+   "name": "REJOES",
+   "trade": "secondHand",
+   "why": "node/2862830140 shop=clothes second_hand=only"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012085412",
+   "unit": 1,
+   "name": "I DO I DO",
+   "trade": "tailor",
+   "why": "its building's own shop"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012092757",
+   "unit": 0,
+   "name": "JPH WOMEN & KIDS WEAR",
+   "trade": "kidsClothes",
+   "why": "node/4712834217 shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012105932",
+   "unit": 0,
+   "name": "OPEN CLOSET BOUTIQUE",
+   "trade": "secondHand",
+   "why": "its building's own shop"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012111255",
+   "unit": 10,
+   "name": "APINO",
+   "trade": "kidsClothes",
+   "why": "node/5842297728 shop=clothes clothes=children"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012112629",
+   "unit": 1,
+   "name": "TRETSOM",
+   "trade": "bags",
+   "why": "node/11898839282 shop=bag"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012114687",
+   "unit": 1,
+   "name": "BETTY JANE VINTAGE",
+   "trade": "secondHand",
+   "why": "node/14026130319 shop=clothes second_hand=yes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012119827",
+   "unit": 3,
+   "name": "VINTAGE PER KILO",
+   "trade": "secondHand",
+   "why": "name"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012137621",
+   "unit": 5,
+   "name": "THE ATHLETE'S FOOT",
+   "trade": "shoeShop",
+   "why": "node/2797097936 shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012151677",
+   "unit": 0,
+   "name": "WE ARE VINTAGE",
+   "trade": "secondHand",
+   "why": "its building's own shop"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012154498",
+   "unit": 3,
+   "name": "WE ARE VINTAGE",
+   "trade": "secondHand",
+   "why": "node/8043245693 shop=clothes second_hand=only"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012155555",
+   "unit": 3,
+   "name": "HELLY",
+   "trade": "secondHand",
+   "why": "node/2817614029 shop=clothes clothes=men;women second_hand=only"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012155824",
+   "unit": 1,
+   "name": "NOPPIES",
+   "trade": "kidsClothes",
+   "why": "name"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012162374",
+   "unit": 0,
+   "name": "TAG HEUER",
+   "trade": "jeweller",
+   "why": "its building's own shop"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012164390",
+   "unit": 0,
+   "name": "RESHARE STORE",
+   "trade": "secondHand",
+   "why": "node/11411949862 shop=clothes second_hand=only"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012165109",
+   "unit": 1,
+   "name": "BOAS VINTAGE",
+   "trade": "secondHand",
+   "why": "node/4212657853 shop=clothes second_hand=only"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012167348",
+   "unit": 1,
+   "name": "CALAND SCHOEN",
+   "trade": "shoeShop",
+   "why": "its building's own shop"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012167500",
+   "unit": 0,
+   "name": "FLORIS VAN BOMMEL",
+   "trade": "shoeShop",
+   "why": "its building's own shop"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012167785",
+   "unit": 1,
+   "name": "THE SWAP SHOP",
+   "trade": "secondHand",
+   "why": "its building's own shop"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012167897",
+   "unit": 2,
+   "name": "SILKWOOD",
+   "trade": "secondHand",
+   "why": "node/2736375336 shop=clothes second_hand=only"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012168047",
+   "unit": 1,
+   "name": "CALZEDONIA",
+   "trade": "lingerie",
+   "why": "node/2721722721 shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012168117",
+   "unit": 3,
+   "name": "BON DIA",
+   "trade": "bags",
+   "why": "node/3258052461 shop=bag"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012168348",
+   "unit": 1,
+   "name": "ECCO",
+   "trade": "shoeShop",
+   "why": "node/2724000379 shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012168484",
+   "unit": 0,
+   "name": "UNDER ARMOUR",
+   "trade": "sportsShop",
+   "why": "its building's own shop"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012168484",
+   "unit": 1,
+   "name": "THE PUMA STORE",
+   "trade": "sportsShop",
+   "why": "name"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012169215",
+   "unit": 2,
+   "name": "POP UP STORE MARCOUS VINTAGE",
+   "trade": "secondHand",
+   "why": "node/5752399162 shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012169677",
+   "unit": 0,
+   "name": "DO RE MI KINDERBOETIEK",
+   "trade": "kidsClothes",
+   "why": "node/4867453821 shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012170191",
+   "unit": 0,
+   "name": "TENUE DE NÎMES",
+   "trade": "shoeShop",
+   "why": "its building's own shop"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012170941",
+   "unit": 2,
+   "name": "HUNKEMOLLER",
+   "trade": "lingerie",
+   "why": "node/2721771262 shop=clothes clothes=underwear"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012171806",
+   "unit": 3,
+   "name": "CREAM VINTAGE FASHION",
+   "trade": "secondHand",
+   "why": "name"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012171934",
+   "unit": 0,
+   "name": "DANIELE DENTICI",
+   "trade": "shoeShop",
+   "why": "its building's own shop"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012173018",
+   "unit": 0,
+   "name": "MILLESIME",
+   "trade": "secondHand",
+   "why": "its building's own shop"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012173612",
+   "unit": 1,
+   "name": "BIJ ONS VINTAGE",
+   "trade": "secondHand",
+   "why": "node/2721938143 shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012174944",
+   "unit": 0,
+   "name": "ALOHAS",
+   "trade": "shoeShop",
+   "why": "its building's own shop"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175301",
+   "unit": 0,
+   "name": "INTIMISSIMI",
+   "trade": "lingerie",
+   "why": "its building's own shop"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175424",
+   "unit": 2,
+   "name": "REJOES",
+   "trade": "secondHand",
+   "why": "node/2721723086 shop=clothes second_hand=only"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175484",
+   "unit": 1,
+   "name": "VINTAGE CORNER",
+   "trade": "secondHand",
+   "why": "node/2724038644 shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175955",
+   "unit": 0,
+   "name": "LUCIES",
+   "trade": "jeweller",
+   "why": "its building's own shop"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012176151",
+   "unit": 0,
+   "name": "L'ÉTOILE LUXURY VINTAGE",
+   "trade": "bags",
+   "why": "its building's own shop"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012177283",
+   "unit": 0,
+   "name": "AJ VAN ZEVENTER",
+   "trade": "locksmith",
+   "why": "its building's own shop"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012178403",
+   "unit": 1,
+   "name": "SAMSONITE",
+   "trade": "bags",
+   "why": "node/3458361063 shop=bag"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012179557",
+   "unit": 0,
+   "name": "WINI VINTAGE",
+   "trade": "secondHand",
+   "why": "name"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012179557",
+   "unit": 1,
+   "name": "RUMORS",
+   "trade": "secondHand",
+   "why": "its building's own shop"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012179714",
+   "unit": 1,
+   "name": "SACHA",
+   "trade": "shoeShop",
+   "why": "node/2721722644 shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012182663",
+   "unit": 0,
+   "name": "ZWARTJES VAN 1883",
+   "trade": "shoeShop",
+   "why": "its building's own shop"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012183059",
+   "unit": 2,
+   "name": "BIS",
+   "trade": "secondHand",
+   "why": "node/2725749684 shop=clothes second_hand=only"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012185508",
+   "unit": 2,
+   "name": "SNIPES",
+   "trade": "shoeShop",
+   "why": "node/251147159 shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012233617",
+   "unit": 1,
+   "name": "SWAROVSKI",
+   "trade": "jeweller",
+   "why": "name"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012233666",
+   "unit": 1,
+   "name": "RIPS VINTAGE",
+   "trade": "secondHand",
+   "why": "node/2817610250 shop=clothes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012235945",
+   "unit": 0,
+   "name": "SHOELALA SHOES & MORE",
+   "trade": "shoeShop",
+   "why": "its building's own shop"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012236036",
+   "unit": 4,
+   "name": "THE MERCER BRAND",
+   "trade": "shoeShop",
+   "why": "node/1736523951 shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012236189",
+   "unit": 0,
+   "name": "SUNIKA",
+   "trade": "shoeShop",
+   "why": "its building's own shop"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012236671",
+   "unit": 0,
+   "name": "THE MERCER BRAND",
+   "trade": "shoeShop",
+   "why": "its building's own shop"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012236685",
+   "unit": 1,
+   "name": "MARBLES VINTAGE",
+   "trade": "secondHand",
+   "why": "its building's own shop"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012236776",
+   "unit": 1,
+   "name": "FLORIS VAN BOMMEL",
+   "trade": "shoeShop",
+   "why": "node/7380543006 shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012236923",
+   "unit": 0,
+   "name": "PAUL NOYEN",
+   "trade": "shoeShop",
+   "why": "node/11993668958 shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012236923",
+   "unit": 1,
+   "name": "OMODA",
+   "trade": "shoeShop",
+   "why": "its building's own shop"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012240375",
+   "unit": 4,
+   "name": "HUNKEMOLLER",
+   "trade": "lingerie",
+   "why": "node/2761455266 shop=clothes clothes=underwear"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012240375",
+   "unit": 8,
+   "name": "VANHAREN",
+   "trade": "shoeShop",
+   "why": "node/2754629499 shop=shoes"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012243495",
+   "unit": 0,
+   "name": "NEW SURF",
+   "trade": "sportsShop",
+   "why": "its building's own shop"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012253838",
+   "unit": 2,
+   "name": "VINTAGE OUTLET",
+   "trade": "secondHand",
+   "why": "name"
+  }
+ ]
+}
