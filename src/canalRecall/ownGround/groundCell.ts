@@ -927,6 +927,9 @@ export function buildCell(input: CellInput): BuiltCell {
       };
     })() : railLand;
     const profile = input.railLevels === false || input.railLegacy ? null : railLevels(input.rails, input.railsAround ?? [], levelLand, [x0 - PROFILE_PAD_M, y0 - PROFILE_PAD_M, x1 + PROFILE_PAD_M, y1 + PROFILE_PAD_M], measured, (x, y) => surface.deckWeight(x, y) > 0.5 && railLand(x, y) === onLand(x, y), input.railPlatforms, { ...(input.railIslands === false ? { islands: false } : {}), ...(input.railAbutments === false ? { abutments: false } : {}), ...(input.railGrades?.length ? { grades: input.railGrades } : {}) });
+    // A tunnel's bore (tunnels.ts slots) is a street under the tracks too, over its whole width. Its ways carry tunnel=yes,
+    // which the lists below leave out: twenty side walls of raised tracks stood across the Cuyperspassage (2026-12-22).
+    const bores = cuts.filter(c => c.kind === 'slot').map(c => { const n = c.x.length - 1; return { points: c.x.map((x, i): Vec2 => { const a = Math.max(0, i - 1), b = Math.min(n, i + 1), dx = c.x[b] - c.x[a], dy = c.y[b] - c.y[a], l = Math.hypot(dx, dy) || 1, off = (c.left[i] - c.right[i]) / 2; return [x - dy / l * off, c.y[i] + dx / l * off]; }), half: Math.max(...c.left.map((v, i) => (v + c.right[i]) / 2)) }; });
     // Under the bridge decks (railBridge.ts): water, the streets and the tracks at grade, where no pier may stand.
     // Union of PR 474 (at-grade streets and building passages) and PR 479 (low road/footway bridges, layer <= 1).
     const streetsUnder = ways.filter(w => (w.tags.highway && !isBridgeWay(w) && passesAtGrade(w.tags)) || isStreetUnderRail(w.tags as Record<string, string>)).map(w => ({ points: w.points, half: streetHalfWidth(w.section.bands) }));
@@ -937,13 +940,14 @@ export function buildCell(input: CellInput): BuiltCell {
       const low = e.ways.filter(w => Number(w.tags.layer) < 0 && !w.tags.bridge && !(w.tags.tunnel && w.tags.tunnel !== 'no') && !sunk.has(w.id)).map(w => (sunk.add(w.id), { ...w, tags: { ...w.tags, layer: '0' } }));
       for (const w of prepareWays(low, input.project)) streetsUnder.push({ points: w.points, half: streetHalfWidth(w.section.bands) });
     }
+    streetsUnder.push(...bores);
     const under = input.railBridges === false ? undefined : underTest(overWater, streetsUnder, (input.railsAround ?? input.rails).filter(w => !w.bridge).map(w => w.points));
     // The surveyed roadway and cycle paths, which the drawn street follows: at Ganzenhoef the red path runs 3 m beside its
     // mapped line and a column stood in it. Only where this cell's rail runs reach.
     const surveyed = under ? surveyedStreets([input.roads, ...(input.roadsAround ?? [])], input.rails.map(w => w.points)) : undefined;
     // Untagged viaducts (railSpans.ts): a track off the bridges is a deck where a street or station building passage passes under its bed.
     const spans = new Map<RailWay, RailSpan[]>();
-    const spanStreets = profile && input.railSpans !== false ? ways.filter(w => w.tags.highway && !isBridgeWay(w) && (!w.tags.tunnel || w.tags.tunnel === 'no' || w.tags.tunnel === 'building_passage')).map(w => ({ points: w.points, half: streetHalfWidth(w.section.bands), ...(w.tags.embedded_rails ? { embedded: true } : {}) })) : [];
+    const spanStreets = profile && input.railSpans !== false ? [...ways.filter(w => w.tags.highway && !isBridgeWay(w) && (!w.tags.tunnel || w.tags.tunnel === 'no' || w.tags.tunnel === 'building_passage')).map(w => ({ points: w.points, half: streetHalfWidth(w.section.bands), ...(w.tags.embedded_rails ? { embedded: true } : {}) })), ...bores] : [];
     // The crossing register (crossings.ts): a record's zone takes its spans from the record, not the inference.
     const register = input.crossings ? crossingIndex(CROSSINGS, input.project) : null;
     if (profile && input.railSpans !== false) for (const w of input.rails) {
@@ -959,7 +963,7 @@ export function buildCell(input: CellInput): BuiltCell {
     const meets = onStreet ? (a: Vec2, b: Vec2, za?: number, zb?: number) => { const c = crossing(a, b, za, zb), o = onStreet(a, b, za, zb); return c === false ? o : o === false ? c : typeof c === 'number' && typeof o === 'number' ? Math.max(c, o) : true; } : crossing;
     // Include pedestrian/footway building passages (e.g. Amstel Julianapassage w422954807) in openUnder so station
     // decks and platforms never drop curtain walls across them, while keeping passesAtGrade unchanged for masonry viaduct piers.
-    const passageWalkways = ways.filter(w => w.tags.highway && !isBridgeWay(w) && w.tags.tunnel === 'building_passage' && !passesAtGrade(w.tags)).map(w => ({ points: w.points, half: streetHalfWidth(w.section.bands) }));
+    const passageWalkways = [...ways.filter(w => w.tags.highway && !isBridgeWay(w) && w.tags.tunnel === 'building_passage' && !passesAtGrade(w.tags)).map(w => ({ points: w.points, half: streetHalfWidth(w.section.bands) })), ...bores];
     const passageUnder = passageWalkways.length ? underTest(() => false, passageWalkways, []) : undefined;
     const openUnder = under ? (x: number, y: number) => { const u = under(x, y); return u === 'road' || u === 'water' || !!surveyed?.(x, y) || passageUnder?.(x, y) === 'road'; } : undefined;
     const r = railMeshes({ ways: input.rails, /* nothing inside a plaza over the railway */ inCell: (x, y) => inCell(x, y) && !underRailLid(x, y), height: railLand, ...(drop ? { bedLand: levelLand } : {}), beforeWall: beforeWalls(input.underRail), ...(deckEnds?.size ? { bridgeEnd: (p: Vec2) => deckEnds.has(`${Math.round(p[0] * 10)},${Math.round(p[1] * 10)}`) } : {}), ...(spans.size ? { spans, ...(spanUnder ? { spanUnder } : {}) } : {}), atGrade: meets, far: lod === 1, ...(under && profile ? { under, ...(surveyed ? { surveyed } : {}), ...(openUnder ? { openUnder } : {}) } : {}), ...(profile ? { levels: profile.levels, ...(measured ? { measured } : {}), ...(input.railPlatforms?.length ? { onPlatform: platformTest(input.railPlatforms, PLATFORM_EDGE_M) } : {}) } : { floor: false }), ...(input.railLegacy ? { legacy: true } : {}), ...(input.railRamps === false ? { ramps: false } : {}) });
