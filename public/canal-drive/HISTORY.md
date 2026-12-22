@@ -44,6 +44,7 @@
 - **The area counters moved with it:** wrong surface 455,000 -> 411,000 m2, layers crossing 344,000 -> 322,000 m2, blocked 103 -> 101. 115 cells cross more (17,400 m2 in all):
   verges flush since PR 615 lie low enough for the bare land to come through them; those ceilings went up once, by hand.
 - **It does not see:** faults in the bridge and rail models, lane markings, and anything above the ground.
+  Every cell is built at full detail, so it also misses pieces that vanish when a far cell is drawn coarse.
 
 ## The ground against the city survey, and counters that only fall (2026-12-22)
 
