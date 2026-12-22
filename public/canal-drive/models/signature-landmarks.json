@@ -346385,7 +346385,7 @@
         "depthCoverage": 1.013886391579568
       },
       "triangles": 18935,
-      "bytes": 255156,
+      "bytes": 255152,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }

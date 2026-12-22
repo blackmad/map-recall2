@@ -49,7 +49,7 @@ export function buildKeizersgracht464484(_w: number, _d: number, b: BuildingTool
       for (const x of [0.4, f.len - 0.4]) crest(t, f.f, x, 17.45, 0.75, 'vase', C.stone, 0.1);
     }});
   // ---- 480: grey render, a crowstep gable with a little pediment, the red-brown wooden oriel over two storeys
-  const c480 = [0.95, 2.5, 3.98], steps: [number, number][] = [[2.42, 15.2], [2.0, 15.9], [1.55, 16.55], [1.1, 17.25], [0.65, 18.05]];
+  const c480 = [0.95, 2.5, 3.98], steps: [number, number][] = [[2.36, 15.2], [2.0, 15.9], [1.55, 16.55], [1.1, 17.25], [0.65, 18.05]];
   houses.push({k: 2, tag: 'w01-44', at: line([0.67, -17.73], [-2.93, -21.12]), wall: C.render, pui: [3.35, C.hard],
     wins: [...cells(c480, 1.1, [pair(7.3, 9.6), pair(10.65, 12.1)], SASH(2, 2)), ...cells([0.95, 3.98], 1.08, [pair(3.5, 6.15)], SASH(1, 2)), at(0.95, 0.95, [0.1, 2.5], DOOR(2.05)), at(2.5, 1.05, [0.75, 2.4], SHOP(2)), at(3.98, 0.95, [0.75, 2.4], SHOP(2))],
     shell: {ridge: 17.6, rear: 13},
