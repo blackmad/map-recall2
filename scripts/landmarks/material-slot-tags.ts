@@ -180,6 +180,28 @@ const LOOY_TAGS: Readonly<Record<string, SlotTag>> = {
   bronze: {slot: 'door', measured: '#2c4a3e', why: 'the dark green portiek doors and bell panels'},
   dark: {slot: 'paint', measured: '#1e1d1c', why: 'the iron gates of the gateway'},
 };
+/** De Clercqstraat 24-40 (1901, clercq-row-builder.ts). Bricks measured on the panoramas of 2025-07-03 against no. 38's white fascia, then set
+ * for the game's sun beside a phone photo of 2026-12-22. */
+const CLERCQ_ROW_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#6e5d57', why: 'the six brown fronts'},
+  greyBrick: {slot: 'brick', measured: '#62524c', why: 'arches, corbels and copings of the brown fronts'},
+  red: {slot: 'brick', measured: '#7f5247', why: 'the red fronts, nos. 40 and 28'},
+  ochre: {slot: 'brick', measured: '#998268', why: 'the buff front, no. 34'},
+  pink: {slot: 'brick', measured: '#938974', why: 'its paler upper gable'},
+  canopyGlass: {slot: 'paint', measured: '#a9bcc2', why: 'the corner shop'},
+  gold: {slot: 'brick', measured: '#a69070', why: 'yellow brick bands and arches'},
+  bronze: {slot: 'brick', measured: '#765f55', why: 'the corner block'},
+  blue: {slot: 'brick', measured: '#3f4a47', why: 'dark glazed bands of the red fronts'},
+  white: {slot: 'paint', measured: '#e4e1d6', why: 'cornices, bay windows, fascias'},
+  frame: {slot: 'frame', measured: '#e2e0d4', why: 'window frames'},
+  green: {slot: 'paint', measured: '#27352e', why: 'dark green sashes and doors'},
+  slate: {slot: 'slate', measured: '#3f4844', why: 'green-grey mansards'},
+  copper: {slot: 'slate', measured: '#55565a', why: 'grey mansards and flat roofs'},
+  stone: {slot: 'stone', measured: '#77746e', why: 'sills, balcony slabs, downpipes'},
+  concrete: {slot: 'paint', measured: '#3d4246', why: 'dark shop fronts'},
+  dark: {slot: 'paint', measured: '#1f2422', why: 'ironwork, hoist beams, roof-light frames'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 /** Lane blocks-roodenburgh-surinameplein-20261209: J.R. Roodenburgh's 1927 Surinameplein / Hoofdweg housing (ordekaart 15202), one
  * palette for the curved row and the southern block.
  * Brick read off the 2025 crops between the windows: w01-269 #5a3627 / #5e382a (overcast), its 2024 alternate #694b36 /
@@ -677,6 +699,21 @@ const GULDEN_NIGELLE: Readonly<Record<string, SlotTag>> = {
 };
 
 export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string, SlotTag>>>> = {
+  // Esso on the Marnixstraat: a sheet-metal building, so nearly every palette name is paint.
+  'esso-marnixstraat': {
+    stone: {slot: 'paint', measured: '#eceeea', why: 'the white sheet-metal fascia, columns and wall panels'},
+    red: {slot: 'paint', measured: '#d8323a', why: 'the red Esso band, letters and boards'},
+    slate: {slot: 'paint', measured: '#56636f', why: 'the blue-grey steel columns and roof edge of the pavilion'},
+    copper: {slot: 'paint', measured: '#5c6468', why: 'the grey-painted panels and hoses'},
+    concrete: {slot: 'paint', measured: '#c6cac9', why: 'the aluminium pump housings and lights'},
+    bronze: {slot: 'stone', measured: '#a9a69c', why: 'concrete pump islands and flat roof gravel'},
+    blue: {slot: 'paint', measured: '#1d57b0', why: 'the blue pump skirts and price board'},
+    greyBrick: {slot: 'stone', measured: '#4a3f3c', why: 'the dark glazed wall tiles'},
+    pink: {slot: 'paint', measured: '#e79ab6', why: 'posters'},
+    ochre: {slot: 'paint', measured: '#f0703a', why: 'pump adverts and price digits'},
+    green: {slot: 'paint', measured: '#6fae3a', why: 'the dot in the GO sign'},
+    dark: {slot: 'paint', measured: '#24272a', why: 'black boards, keys and steel'},
+  },
 
   // RAI rework (feedback 2a71d5b3 / 089363e3, 2026-12-18): the hall roofs were `greyBrick` and drew the city's brick texture
   // over 300 m of flat roof (the "speckled brick wing"); they are `slate` now, tagged bitumen. Panoramas around the complex
@@ -1710,6 +1747,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'lammers-amsteldijk-noord': LAMMERS_TAGS,
   'lammers-amsteldijk-zuid': LAMMERS_TAGS,
   'loogman-amstelkade': LOOGMAN_TAGS,
+  'clercq-24-40': CLERCQ_ROW_TAGS,
   'looy-hugo-de-grootkade': LOOY_TAGS,
   'looy-van-reigersbergenstraat': LOOY_TAGS,
   'looy-van-houweningenstraat': LOOY_TAGS,

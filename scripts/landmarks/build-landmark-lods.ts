@@ -76,8 +76,7 @@ function transformPoint(m: ArrayLike<number>, p: ArrayLike<number>, out: Float32
 export function hasRecipeSlots(document: Document): boolean {
   return document.getRoot().listMaterials().some(m => {
     const extras = m.getExtras() as { materialSlot?: unknown; materialSlotSource?: unknown; signLabel?: unknown };
-    // Sign labels built before 2026-12-22 carry an unsourced slot by accident; they are no recipe look.
-    return !extras?.signLabel && !!extras?.materialSlot && extras.materialSlotSource !== 'inferred';
+    return !!extras?.materialSlot && !extras.signLabel && extras.materialSlotSource !== 'inferred';
   });
 }
 

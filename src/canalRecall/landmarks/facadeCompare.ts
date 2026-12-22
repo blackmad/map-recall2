@@ -31,7 +31,11 @@ export type MaterialSoup = {
     /** glTF doubleSided: both sides are drawn, so a face can z-fight from behind (geometryAudit auditZFight). */
     doubleSided?: boolean;
     /** glTF extras `canalhouseSurface: "void"`: the lining of an open retail bay (buildingRecipe/retailSlot.ts), never a host wall. */
-    retailBay?: true}[];
+    retailBay?: true;
+    /** Has a base colour texture. */
+    textured?: true;
+    /** glTF extras `windowGrid`: the city look paints windows on this wall in the shader. */
+    windowGrid?: true}[];
 };
 
 export type FacadeInventory = {

@@ -1135,7 +1135,7 @@ export function slotForMaterial(material: any, infer: boolean, glassReflect: boo
   const ud = material?.userData ?? {};
   // Letters cut from the sign font's texture (build-manual-landmarks.ts `sign()`): a slot would drop the texture and draw
   // each word as a solid block (Melkweg, Meervaart, Muziekgebouw; found 2026-12-22 on Jan van Galenstraat).
-  if (ud.signLabel === true) return null;
+  if (ud.signLabel) return null;
   // `?glassReflect=1`: a material tagged reflective glass is glass whatever slot it falls back to without the flag
   // (Room Mate Aitana's curtain wall is a pale `paint` panel today because flat glass read as dark cladding).
   if (glassReflect && isGlassFinish(ud[GLASS_FINISH_EXTRA]) && isMaterialSlot(ud.materialSlot) && typeof ud.tint === 'string') {

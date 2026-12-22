@@ -220,7 +220,9 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'prins-hendrikkade-142-152': 300,
   // Hotel Krasnapolsky with its Dam and Warmoesstraat fronts cut in (2026-12-22): 33 KB uncapped put the set's average over 14.1 KB
   'krasnapolsky': 850,
-  'de-hallen': 700, 'het-veem': 700, 'compagnietheater': 500, 'escape-rembrandtplein': 300, 'kleine-komedie': 360, 'huis-marseille': 300, 'heineken-experience-amsterdam': 650,
+  'de-hallen': 700, 'het-veem': 700, 'compagnietheater': 500, 'escape-rembrandtplein': 300, 'kleine-komedie': 360, 'huis-marseille': 300, 'heineken-experience-amsterdam': 650, 'foam': 320,
+  // models that got their lod2 back when sign letters stopped counting as a recipe look (2026-12-22)
+  'da-costakade-146': 450, 'nieuwezijds-voorburgwal-159-177': 450, 'sarphati-plaza': 450, 'andreas-ensemble': 450,
   // Brede School De Kinkerbuurt (lane models-kinker-wg-20261211): flat-roofed 1982 school, the fleet's 14 KB average
   'brede-school-kinkerbuurt': 350,
   // LAB111 rebuilt on its 3DBAG shell (same lane): 8k triangles, cap with the fleet

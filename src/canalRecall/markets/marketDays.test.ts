@@ -5,8 +5,9 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
-import { MARKET_MODELS, MARKET_TRI_BUDGET, MARKET_TRI_CAPS, STALL, isSlot, roofZ } from './stallKit.ts';
+import { MARKET_TRI_BUDGET, MARKET_TRI_CAPS, STALL, isSlot, roofZ } from './stallKit.ts';
 import { marketState, parseMarketDay, placeAll, placeMarket, stallFootprint, SETUP_HOURS, type LngLat, type MarketLinesFile } from './placer.ts';
+import { MARKET_MODELS } from './marketModels.ts';
 import { distToLine, routeConflicts, routedLinesNear, ROUTE_CLEAR_M, type RoutingStreet } from './clearance.ts';
 
 const KX = (lat: number) => 111320 * Math.cos(lat * Math.PI / 180), KY = 110540;
@@ -70,7 +71,7 @@ test('schedule in placeAll: no schedule = every market open (Cuyp and Ten Kate u
   assert.ok(early.instances.length > 0);
   for (const i of early.instances) assert.ok(i.part === 'stall-bare' || i.part === 'van', i.part);
   // Bare frames stand exactly where the dressed ones do.
-  const open = new Map(placed.instances.filter(i => i.part === 'stall-frame' || i.part === 'stall-table').map(i => [i.stall, i]));
+  const open = new Map(placed.instances.filter(i => i.part === 'stall-frame' || i.part === 'stall-table' || i.part === 'poffertjes').map(i => [i.stall, i]));
   for (const i of early.instances.filter(x => x.part === 'stall-bare')) {
     const o = open.get(i.stall)!;
     assert.ok(o && o.lng === i.lng && o.lat === i.lat && o.yaw === i.yaw, i.stall);

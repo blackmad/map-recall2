@@ -49,3 +49,25 @@ jobs:
             artifacts/nightly-driving/
             test-results/
           retention-days: 30
+
+  # Every ground cell against the city survey: the counters that may only fall (scripts/own-ground/ground-survey.ts). Pull
+  # requests check the panel cells only (check:canal:joins). The maps and the worst spots are in the artifact.
+  ground-counters:
+    name: ground against the city survey
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check:ground-counters -- --all --maps --worst=20 | tee "$GITHUB_STEP_SUMMARY"
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ground-survey
+          path: artifacts/ground-survey/
+          retention-days: 14

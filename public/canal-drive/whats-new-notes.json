@@ -634,6 +634,471 @@
     },
     {
       "date": "2026-12-22",
+      "title": "Every window above a shop is back",
+      "text": "Many houses with a shop on the ground floor had lost the last window of each floor above it: only the white frame was left on the wall. The windows are there again, on more than half of the shop houses in the centre.",
+      "where": [
+        4.882579,
+        52.380972
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-upstairs-windows-before.jpg",
+          "alt": "A coffee bar with two windows above it and an empty white frame on the brick beside them",
+          "caption": "Willemsstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-upstairs-windows-after.jpg",
+          "alt": "The same coffee bar with three windows above it",
+          "caption": "Willemsstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Look inside the shops",
+      "text": "Shops, cafés and restaurants have new, brighter interiors: shelves of books, laid tables, bikes on the workbench. There are about 60 kinds, and you can look in through the glass door too. They are there sooner as well, together with the front they belong to.",
+      "where": [
+        4.891486,
+        52.374776
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-shop-interiors-bikes-before.jpg",
+          "alt": "A bike shop with a dim, brown interior and a black door",
+          "caption": "Black Bikes, Nieuwezijds Voorburgwal — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-interiors-bikes-after.jpg",
+          "alt": "The same shop, brightly lit: red bikes in the window, wheels and tools on an orange wall, the shop seen through its glass door",
+          "caption": "Black Bikes, Nieuwezijds Voorburgwal — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-interiors-orvieto-before.jpg",
+          "alt": "A restaurant window with lamps in front of a black hole",
+          "caption": "Ristorante Orvieto, Nieuwendijk — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-interiors-orvieto-after.jpg",
+          "alt": "The same window with wine racks, a kitchen hatch and orange lamps",
+          "caption": "Ristorante Orvieto, Nieuwendijk — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-shopfronts-in-openings-before.jpg",
+          "alt": "A furniture shop with dim lamps behind black glass",
+          "caption": "Mobilia, Utrechtsestraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-shopfronts-in-openings-after.jpg",
+          "alt": "The same shop with sofas, lamps and pictures, seen through the window and the door",
+          "caption": "Mobilia, Utrechtsestraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The Esso on the Marnixstraat",
+      "text": "The petrol station in front of the Europarking garage is there now: the red and white canopy, all seven pumps, the shop with the piano showroom beside it, and the garage's glass stair tower.",
+      "where": [
+        4.87672,
+        52.36975
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-esso-marnixstraat-before.jpg",
+          "alt": "The Europarking garage with an empty forecourt and a plain white block in front of it",
+          "caption": "Marnixstraat — Before",
+          "guard": {
+            "target": [
+              0.32,
+              0.07,
+              0.54,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-esso-marnixstraat-after.jpg",
+          "alt": "The same view with the Esso canopy, its pumps, the shop and the stair tower",
+          "caption": "Marnixstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Petrol stations have their roof and pumps",
+      "text": "A petrol station was a small shop beside an empty yard. 55 stations in and around the city now have their roof on posts, in the brand's own colours, with pumps underneath. The outline and height of each roof are the real ones; where the posts and pumps stand is a guess.",
+      "where": [
+        4.92667,
+        52.34755
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-petrol-shell-before.jpg",
+          "alt": "A small shop beside an empty yard",
+          "caption": "Gooiseweg — Before",
+          "guard": {
+            "target": [
+              0.22,
+              0.14,
+              0.61,
+              0.41
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-petrol-shell-after.jpg",
+          "alt": "A petrol station roof with a white, yellow and red edge, posts and pumps",
+          "caption": "Gooiseweg — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Two false alleys between canal houses are closed",
+      "text": "At Herengracht 180 and beside Prinsengracht 330 a house was missing and left an alley that does not exist. Houses that were once split from one address had all been given the outline of the whole block. 53 houses in 21 places have their own outline now.",
+      "where": [
+        4.88666,
+        52.37383
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-false-alley-before.jpg",
+          "alt": "A wide alley between two blank side walls",
+          "caption": "Herengracht 180 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-false-alley-after.jpg",
+          "alt": "A house front stands where the alley was",
+          "caption": "Herengracht 180 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Three black holes in shop fronts are shops again",
+      "text": "Three houses were missing from the city's building data, so their shops stood open as a black hole: Javastraat 99 and 103, and one beside Shanghai Soup in De Pijp. All three have a shop window and a room behind it now.",
+      "where": [
+        4.89073,
+        52.35714
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-black-shop-before.jpg",
+          "alt": "A row of shops; the middle one is a black hole",
+          "caption": "De Pijp, beside Shanghai Soup — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0.26,
+              0.29,
+              0.32
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-black-shop-after.jpg",
+          "alt": "The middle shop has a window, a door and a lit room",
+          "caption": "De Pijp, beside Shanghai Soup — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-black-shop-java-before.jpg",
+          "alt": "A brick row with a black hole where a shop should be",
+          "caption": "Javastraat 103 — Before",
+          "guard": {
+            "target": [
+              0.39,
+              0.34,
+              0.24,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-black-shop-java-after.jpg",
+          "alt": "The same row with a shop window and a room behind it",
+          "caption": "Javastraat 103 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "More chain shops in their own colours",
+      "text": "Chains whose colours we did not know were given a black sign, or a colour picked for their trade. Eighteen of them now have the sign they have on the street, among them RataPlan, De Stadsfiets, MultiVlaai and Manfield.",
+      "where": [
+        4.91367,
+        52.35707
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-chain-stadsfiets-before.jpg",
+          "alt": "A bicycle shop with a dark blue sign and orange window frames",
+          "caption": "De Stadsfiets — Before",
+          "guard": {
+            "target": [
+              0.09,
+              0.2,
+              0.64,
+              0.12
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-chain-stadsfiets-after.jpg",
+          "alt": "The same shop with a white sign, dark letters and black window frames",
+          "caption": "De Stadsfiets — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-chain-multivlaai-before.jpg",
+          "alt": "A cake shop with a black sign and white letters",
+          "caption": "MultiVlaai — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0.24,
+              0.42,
+              0.08
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-chain-multivlaai-after.jpg",
+          "alt": "The same shop with a cream sign and orange letters",
+          "caption": "MultiVlaai — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "No more white stripes on one house only",
+      "text": "In a row of newer houses, a single house could have white stripes across its front that stopped dead at the neighbours. A terrace now shares its stripes from end to end, and a house that stands on its own design in a row has none.",
+      "where": [
+        4.98126,
+        52.35998
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-lone-bands-before.jpg",
+          "alt": "A row of dark brick houses; one has a white stripe that stops at both neighbours",
+          "caption": "Edmond Halleylaan — Before",
+          "guard": {
+            "target": [
+              0.74,
+              0.06,
+              0.11,
+              0.14
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-lone-bands-after.jpg",
+          "alt": "The same row without the stray stripe",
+          "caption": "Edmond Halleylaan — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Windows round the corner",
+      "text": "On 34 shop-street blocks the side round the corner was bare brick: on the Mercatorplein, along the Bilderdijkstraat and on the Da Costakade, for example. Those sides have their windows, and the biggest ones also their shop fronts, as the street photos show them.",
+      "where": [
+        4.851671,
+        52.369389
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-mercatorplein-before.jpg",
+          "alt": "A corner block with a side of plain brown brick",
+          "caption": "Mercatorplein — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.03,
+              0.42,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-mercatorplein-after.jpg",
+          "alt": "The same side with rows of windows and three arched doors",
+          "caption": "Mercatorplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-bilderdijkstraat-corner-before.jpg",
+          "alt": "Red brick walls without windows behind young trees",
+          "caption": "Bilderdijkstraat — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0.01,
+              0.5,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-bilderdijkstraat-corner-after.jpg",
+          "alt": "The same walls with windows and shop fronts",
+          "caption": "Bilderdijkstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Windows back on blank walls",
+      "text": "The Nieuwe Kerk has its arch windows, its café and its little houses again on the side of the Dam, and the red block beside it is gone. We then looked for large blank walls on every specially modelled building in the city and compared the worst with street photos: 38 more buildings, such as the warehouses on the Veemkade, De Bazel and the Tropenmuseum, now have the windows and doors they really have.",
+      "where": [
+        4.891413,
+        52.373717
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-nieuwe-kerk-before.jpg",
+          "alt": "The Nieuwe Kerk with brick walls across its arch windows and a red block beside it",
+          "caption": "Nieuwe Kerk from the Dam — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-nieuwe-kerk-after.jpg",
+          "alt": "The Nieuwe Kerk with whole arch windows, a porch and small houses with a café",
+          "caption": "Nieuwe Kerk from the Dam — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-veemkade-before.jpg",
+          "alt": "A warehouse with a wide wall of plain dark brick",
+          "caption": "Veemkade — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-veemkade-after.jpg",
+          "alt": "The same warehouse with rows of arched and square windows",
+          "caption": "Veemkade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Names you can read again",
+      "text": "On 27 buildings the letters on the front had turned into a plain board: the Melkweg's name was a white rectangle. The letters are back.",
+      "where": [
+        4.88059,
+        52.36453
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-melkweg-sign-before.jpg",
+          "alt": "The Melkweg with a blank white board in its gable",
+          "caption": "Melkweg — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0.05,
+              0.24,
+              0.12
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-melkweg-sign-after.jpg",
+          "alt": "The Melkweg with its name in white letters in the gable",
+          "caption": "Melkweg — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Street doors for the homes above the shops",
+      "text": "Most Amsterdam shops have homes above them, and those homes have their own small door to the stairs, right beside the shop window. The ride left the doors out and filled the gap with plain wall. About 6,000 shop buildings now have them, and the shopfront runs right up to the door.",
+      "where": [
+        4.880876,
+        52.355228
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-home-doors-waxbar-before.jpg",
+          "alt": "A white shopfront with a strip of plain brick beside it",
+          "caption": "Wax Bar, Van Baerlestraat — Before",
+          "guard": {
+            "target": [
+              0.5,
+              0.28,
+              0.22,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-home-doors-waxbar-after.jpg",
+          "alt": "The same front with a white door at its left end and a pair of wooden doors where the brick was",
+          "caption": "Wax Bar, Van Baerlestraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-home-doors-sissyboy-before.jpg",
+          "alt": "A shopfront over half its building with an odd dark strip beside it",
+          "caption": "SISSY-BOY, Ceintuurbaan — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0.2,
+              0.3,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-home-doors-sissyboy-after.jpg",
+          "alt": "One white board across the whole building, with a dark house door between the shop windows",
+          "caption": "SISSY-BOY, Ceintuurbaan — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-home-doors-boekhandel-before.jpg",
+          "alt": "A green bookshop front, all glass",
+          "caption": "De Nieuwe Boekhandel, Bos en Lommerweg — Before",
+          "guard": {
+            "target": [
+              0.54,
+              0.35,
+              0.2,
+              0.26
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-home-doors-boekhandel-after.jpg",
+          "alt": "The same bookshop with a red pair of doors at its right end",
+          "caption": "De Nieuwe Boekhandel, Bos en Lommerweg — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Brand shops show what they sell",
+      "text": "Known brands now get the shop room of what they really sell, not what their sign family suggests. Gymshark and Nike show a sports shop, Timberland and other shoe brands a shoe shop, Captain Candy a sweet shop, and Rimowa and Freitag luggage. About 80 brands are covered. Shops in the pre-built city change once it is rebuilt.",
+      "where": [
+        4.89156,
+        52.36818
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-brand-rooms-before.jpg",
+          "alt": "Gymshark on Kalverstraat with a clothes shop room",
+          "caption": "Gymshark, Kalverstraat — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0.3,
+              0.32,
+              0.25
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-brand-rooms-after.jpg",
+          "alt": "Gymshark with a sports shop room",
+          "caption": "Gymshark, Kalverstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The Beurs van Berlage has its entrance back",
       "text": "The side on the Beursplein now has its three arches and wide steps, the café terrace, the two iron lanterns, the great window with the stone frieze, and the clock with its red and gold dial. Gijsbrecht van Aemstel stands on the corner of the tower again.",
       "where": [
@@ -731,6 +1196,934 @@
           "src": "whats-new/2026-12-22-paradiso-after.jpg",
           "alt": "Paradiso with arched windows, a stone entrance and coloured posters",
           "caption": "Paradiso, Weteringschans — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The street markets are always open",
+      "text": "The Albert Cuyp, Ten Kate, Dapper, Westerstraat, Noordermarkt and Lindengracht markets now stand on every ride, at any hour. The stalls have heaped fruit, flowers, cheese, fish and clothes, and the Cuyp has its poffertjes stand. On the Ten Katestraat you can find the entrance to De Hallen.",
+      "where": [
+        4.89362,
+        52.35558
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-street-markets-cuyp-before.jpg",
+          "alt": "Market stalls with plain boxes in front of blank white sheets",
+          "caption": "Albert Cuypmarkt — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-street-markets-cuyp-after.jpg",
+          "alt": "The same market with fruit, hats, bags, a cheese stall and coloured awnings",
+          "caption": "Albert Cuypmarkt — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-street-markets-tenkate-before.jpg",
+          "alt": "Green parasols over tables with coloured blocks",
+          "caption": "Ten Katemarkt — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-street-markets-tenkate-after.jpg",
+          "alt": "Green parasols over buckets of flowers and crates of fruit",
+          "caption": "Ten Katemarkt — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-street-markets-hallen-before.jpg",
+          "alt": "A plain passage through a brick house",
+          "caption": "De Hallen, Ten Katestraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-street-markets-hallen-after.jpg",
+          "alt": "The passage under a white board reading De Hallen Amsterdam, entree",
+          "caption": "De Hallen, Ten Katestraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Plants and benches along the Van Houweningenstraat",
+      "text": "The pots, shrubs, climbing plants, benches and scooters on the Van Houweningenstraat now stand where they stood on the 2024 street photos. It is the first street to get them.",
+      "where": [
+        4.87104,
+        52.37342
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-front-plants-before.jpg",
+          "alt": "Van Houweningenstraat before: bare pavement in front of the houses",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-front-plants-after.jpg",
+          "alt": "Van Houweningenstraat after: pots, shrubs, a climber and a scooter along the houses",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The real climbing frame in the Westerpark",
+      "text": "The round climbing frame on its blue circle and the eighteen concrete stepping stones along the path stand where they really are, each at its own height.",
+      "where": [
+        4.87783,
+        52.38616
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-westerpark-frame-before.jpg",
+          "alt": "A fork in the park paths with one square green and yellow climbing frame",
+          "caption": "Westerpark — Before",
+          "guard": {
+            "target": [
+              0,
+              0.3,
+              1,
+              0.7
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-westerpark-frame-after.jpg",
+          "alt": "The same fork with the round steel climbing frame on a blue circle and concrete stones around it",
+          "caption": "Westerpark — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "No more made-up playgrounds",
+      "text": "1,232 swings, slides and sandpits across the city were placed by guess where nobody had mapped any. They are gone. Playgrounds now show only what is really there.",
+      "where": [
+        4.87539,
+        52.37783
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-no-invented-play-before.jpg",
+          "alt": "Two swings and two sandpits on Frederik Hendrikplantsoen that do not exist",
+          "caption": "Frederik Hendrikplantsoen — Before",
+          "guard": {
+            "target": [
+              0.4,
+              0.34,
+              0.24,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-no-invented-play-after.jpg",
+          "alt": "The same square without them",
+          "caption": "Frederik Hendrikplantsoen — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Trees and lamps stand on the ground on phones",
+      "text": "In the first-person view on a phone, trees, lamps and monuments could hang above low ground, up to three metres in the Vondelpark. They stand on it now.",
+      "where": [
+        4.8711232,
+        52.3594485
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-phone-ground-before.jpg",
+          "alt": "On a phone, a tree trunk, the bandstand and the playground fence hang in the air",
+          "caption": "Vondelpark on a phone — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              1.0,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-phone-ground-after.jpg",
+          "alt": "The same view with everything standing on the ground",
+          "caption": "Vondelpark on a phone — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The real playground in the Vondelpark",
+      "text": "The Aldo van Eyck playground by the bandstand now has what is really there: the round concrete sandpit, the climbing mound of wooden posts, the climbing dome and the nine turning bars, each in its own spot.",
+      "where": [
+        4.87133,
+        52.35937
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-vondelpark-playground-before.jpg",
+          "alt": "The playground behind its hedge with only a few generic pieces",
+          "caption": "Vondelpark — Before",
+          "guard": {
+            "target": [
+              0,
+              0.3,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-vondelpark-playground-after.jpg",
+          "alt": "The same playground with its climbing mound, turning bars, sandpit wall, gate and sign",
+          "caption": "Vondelpark — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "De Dierencapel, with its animals",
+      "text": "The children's farm on the Bickersgracht has its own barn, sheds, fences and painted gate, with goats and sheep in the yard and hens beside the lawn.",
+      "where": [
+        4.88874,
+        52.38597
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-dierencapel-before.jpg",
+          "alt": "Plain brick houses where the farm stands",
+          "caption": "Bickersgracht — Before",
+          "guard": {
+            "target": [
+              0,
+              0.2,
+              1,
+              0.7
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-dierencapel-after.jpg",
+          "alt": "The farm's barn, tiled pavilion, fences, flower boxes, hens and goats",
+          "caption": "Bickersgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Harbour cranes along the water",
+      "text": "Sixteen real cranes now stand where they do in the city, from the old round one at the Entrepotdok to the big blue ones at the NDSM shipyard and the container bridges in the harbour. The big harbour cranes turn slowly.",
+      "where": [
+        4.916602,
+        52.367963
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-harbour-cranes-before.jpg",
+          "alt": "The Entrepotdok quay with trees and no crane",
+          "caption": "Entrepotdok — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0.05,
+              0.22,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-harbour-cranes-after.jpg",
+          "alt": "The same quay with a round grey crane with a red cabin standing on it",
+          "caption": "Entrepotdok — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Herring stalls under their own names",
+      "text": "Ten more of the city's fish stalls are open, each with its own name, striped awning, flags and tables to stand at. Look for Simon en Simon by the Utrechtsestraat, or Henk's Haring near the Dam.",
+      "where": [
+        4.899027,
+        52.362195
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-herring-stalls-before.jpg",
+          "alt": "A canal corner where the fish stall is a brick shop with a black front",
+          "caption": "Simon en Simon — Before",
+          "guard": {
+            "target": [
+              0.28,
+              0.12,
+              0.37,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-herring-stalls-after.jpg",
+          "alt": "The same corner with a white and blue herring stall with flags and an awning",
+          "caption": "Simon en Simon — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "De Clercqstraat gets its own houses",
+      "text": "The row at De Clercqstraat 24–40 and the corner of Da Costakade now look like the real ones from 1901: brown, red and buff brick, gables with hoist beams, white cornices, iron balconies and a white bay window. All ten are built from one set of parts.",
+      "where": [
+        4.87145,
+        52.3713
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-clercq-block-before.jpg",
+          "alt": "Plain red-brown houses with odd empty window outlines",
+          "caption": "De Clercqstraat 24–38 — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.05,
+              0.9,
+              0.7
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-clercq-block-after.jpg",
+          "alt": "The row with its own gables, balconies and brick colours",
+          "caption": "De Clercqstraat 24–38 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The rest of De Clercqstraat gets today's shops",
+      "text": "Seventeen more shops on De Clercqstraat show who is there now. Kelly Phan Nails replaces a to-let sign, Schoonenberg replaces Makker, and Maurice Bikes, a shoe repairer, Mensplace barbers, Picture It and the Sterk night shop get their names. Closed shops at nos. 17 and 72 are drawn empty.",
+      "where": [
+        4.86985,
+        52.37083
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-clercq-rest-before.jpg",
+          "alt": "De Clercqstraat 48 to 54 with MAKKER and a TE HUUR sign",
+          "caption": "De Clercqstraat 48–54 — Before",
+          "guard": {
+            "target": [
+              0,
+              0.25,
+              0.7,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-clercq-rest-after.jpg",
+          "alt": "The same shops as Schoonenberg and Kelly Phan Nails",
+          "caption": "De Clercqstraat 48–54 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "No casino on Reguliersbreestraat",
+      "text": "Reguliersbreestraat 11 drew a black Flash Casino front. Its last listing is from April 2024, and the June 2025 street photo shows a plain wooden shopfront with no sign. It now shows an empty shop.",
+      "where": [
+        4.893934,
+        52.366892
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-flash-casino-before.jpg",
+          "alt": "A black Flash Casino front on Reguliersbreestraat",
+          "caption": "Reguliersbreestraat 11 — Before",
+          "guard": {
+            "target": [
+              0.33,
+              0.3,
+              0.17,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-flash-casino-after.jpg",
+          "alt": "The same front drawn as an empty shop",
+          "caption": "Reguliersbreestraat 11 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Shop signs no longer stop mid-name",
+      "text": "Long shop names used to be cut at 14 letters, so a sign could end on a joining word: EL RINCON DEL, BOEKHANDEL VAN, KINGDOM OF. Now a sign finishes the name when it is only a little longer, and otherwise stops before the joining word. 187 signs across the city were cut like this and none are now. Shops in the pre-built city change once it is rebuilt.",
+      "where": [
+        4.87812,
+        52.36375
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-sign-cuts.jpg",
+          "alt": "The El Rincon del Libro sign on Overtoom before (top, EL RINCON DEL) and after (bottom, EL RINCON DEL LIBRO)",
+          "caption": "Overtoom — Before (top) and after (bottom)",
+          "guard": {
+            "kind": "single",
+            "reason": "lettering only: one stacked before/after crop, since the pair guard cannot see one missing word on a fascia"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Shop signs keep their & and apostrophes",
+      "text": "Shop signs used to drop the ampersand and the apostrophe, so Mamas & Tapas read MAMAS TAPAS and Froda's read FRODA S. The sign letters always had both marks. 548 names across the city get them back, such as Bang & Olufsen, Toni & Guy, Rag & Bone, Charlie's Kitchen and Lion's Head Brewery. Shops in the pre-built city change once it is rebuilt.",
+      "where": [
+        4.87332,
+        52.37476
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-sign-punctuation.jpg",
+          "alt": "The Mamas & Tapas sign before (top, MAMAS TAPAS) and after (bottom, MAMAS & TAPAS)",
+          "caption": "Hugo de Grootplein — Before (top) and after (bottom)",
+          "guard": {
+            "kind": "single",
+            "reason": "lettering only: one stacked before/after crop, since the pair guard cannot see a single '&'"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Artizara and Hiddenbody on De Clercqstraat",
+      "text": "Two more De Clercqstraat shops get their names: Artizara, an oriental furniture and interiors shop at no. 111, and Hiddenbody at no. 121. Both were unnamed before.",
+      "where": [
+        4.86623,
+        52.36991
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-clercq-111-before.jpg",
+          "alt": "An unnamed shop at De Clercqstraat 111",
+          "caption": "De Clercqstraat 111 — Before",
+          "guard": {
+            "target": [
+              0,
+              0.3,
+              0.35,
+              0.28
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-clercq-111-after.jpg",
+          "alt": "Artizara's sign at De Clercqstraat 111",
+          "caption": "De Clercqstraat 111 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Today's shops on De Clercqstraat 79–109",
+      "text": "The other side of De Clercqstraat, between Kinkerstraat and the Wiltzanghlaan end, now shows today's shops. Golden Nails, WAXination and Personality replace an old Cuban restaurant name. Lyca Mobile has replaced a rotisserie, and Jinja Asian runs across nos. 79 and 81. The boarded-up shop at no. 97 is drawn empty.",
+      "where": [
+        4.86683,
+        52.37002
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-clercq-79-109-before.jpg",
+          "alt": "Old shop names on De Clercqstraat",
+          "caption": "De Clercqstraat 99–109 — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.3,
+              0.6,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-clercq-79-109-after.jpg",
+          "alt": "The same shops with today's names",
+          "caption": "De Clercqstraat 99–109 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "About 180 shops now show who's there today",
+      "text": "Many shop signs still named businesses that closed or moved. We already knew the new names from recent listings and licence notices, but the game never used them. Now about 180 shops across the city show the current business, such as Dorus on Da Costakade in place of an old coffee roaster. We only swap a name when the new listing is more recent than the last sighting of the old shop. 13 doubtful cases wait for a check.",
+      "where": [
+        4.872622,
+        52.371341
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-stale-tenants-dorus-before.jpg",
+          "alt": "A corner shop lettered Coffeeroastery Dacosta",
+          "caption": "Da Costakade / De Clercqstraat — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0.3,
+              0.4,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-stale-tenants-dorus-after.jpg",
+          "alt": "The same shop lettered Dorus",
+          "caption": "Da Costakade / De Clercqstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Ride through the alleys",
+      "text": "You can now ride through 25 more public alleys, such as the Zoutsteeg and the Taksteeg, and through the Zwartehandsteeg to the Gravenstraat.",
+      "where": [
+        4.891657,
+        52.374443
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Shops face the right street",
+      "text": "Some shops in buildings with a stepped front were drawn on the street behind them, or not at all. They now stand on their own street.",
+      "where": [
+        4.892873,
+        52.376298
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-shop-own-street-before.jpg",
+          "alt": "Spuistraat houses with no shop at street level",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-own-street-after.jpg",
+          "alt": "The same houses with their shops at street level",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Windows are back above shops",
+      "text": "Some houses had lost a whole column of windows above the shop, with only the stone lintels left. They have their windows again.",
+      "where": [
+        4.89304,
+        52.376203
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-empty-window-column-before.jpg",
+          "alt": "A house front with lintels but no windows in one column",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-empty-window-column-after.jpg",
+          "alt": "The same house front with all its windows",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Terrace tables on the ground",
+      "text": "Café tables and chairs on squares and in parks no longer float above the ground.",
+      "where": [
+        4.895657,
+        52.3746
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Taller windows, and balconies where they really are",
+      "text": "Windows on old houses now have the sizes real ones have: taller and narrower on 19th-century streets, larger on the canals. The Bestseller corner on De Clercqstraat had wide, squat windows and now has its eight tall ones. On about 1,200 houses, the balconies and dormers now follow street photos.",
+      "where": [
+        4.86113,
+        52.35919
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-read-balconies-before.jpg",
+          "alt": "A brick row on Overtoom with wide windows and no balconies",
+          "caption": "Overtoom — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-read-balconies-after.jpg",
+          "alt": "The same row with taller windows and black iron balconies stacked up the middle of the houses",
+          "caption": "Overtoom — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-window-shapes-before.jpg",
+          "alt": "The Bestseller corner with windows wider than they are tall",
+          "caption": "De Clercqstraat 46 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-window-shapes-after.jpg",
+          "alt": "The same corner with twice as many windows, taller than wide",
+          "caption": "De Clercqstraat 46 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Today's shops on De Clercqstraat",
+      "text": "Several shops on De Clercqstraat between Da Costakade and Bilderdijkstraat had moved on. Cheech & Chong's now has its own front at no. 30, since IJscuypje moved to the corner. Stacks Deli has replaced Flowers & Powers, A & Meer sells bikes and vintage at no. 28, and Sunny Bites is at no. 26. The kitchen studio at 36–38 has just left, so its windows are empty.",
+      "where": [
+        4.87145,
+        52.3713
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-clercq-tenants-before.jpg",
+          "alt": "Old shop names on De Clercqstraat",
+          "caption": "De Clercqstraat 24–32 — Before",
+          "guard": {
+            "target": [
+              0.12,
+              0.3,
+              0.83,
+              0.25
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-clercq-tenants-after.jpg",
+          "alt": "The same shops with today's names",
+          "caption": "De Clercqstraat 24–32 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Leafier trees, each kind in its own shape",
+      "text": "The trees along the streets and in the parks now have crowns of leaves with sky between them, on a real trunk and branches. Fourteen kinds have their own shape: the tall open elm of the canals, the broad plane with its pale trunk, round limes, slim poplars, white birches, weeping willows and more. Height and kind come from the city's own tree list.",
+      "where": [
+        4.90103,
+        52.37436
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-leafy-trees-geldersekade-before.jpg",
+          "alt": "Canal street with smooth faceted green balls for trees",
+          "caption": "Geldersekade — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-leafy-trees-geldersekade-after.jpg",
+          "alt": "The same canal street under tall elms with leafy crowns",
+          "caption": "Geldersekade — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-leafy-trees-vondelpark-before.jpg",
+          "alt": "Park path between trees with faceted crowns on thin poles",
+          "caption": "Vondelpark — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-leafy-trees-vondelpark-after.jpg",
+          "alt": "The same park path under leafy planes with pale trunks and branches",
+          "caption": "Vondelpark — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Bakery Cafe Mensink is black again",
+      "text": "The corner of Kinkerstraat and Bilderdijkstraat had a dusty-pink shop storey. Street photos from June 2025 show Bakery Cafe Mensink's black front wrapping both streets, so the corner is now painted black. The black awnings and the BAKERY CAFE MENSINK sign are still to come.",
+      "where": [
+        4.872469,
+        52.367199
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-mensink-black-before.jpg",
+          "alt": "A pink shop storey on the corner",
+          "caption": "Kinkerstraat / Bilderdijkstraat — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0.4,
+              0.45,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-mensink-black-after.jpg",
+          "alt": "The same corner with a black shop storey",
+          "caption": "Kinkerstraat / Bilderdijkstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-mensink-black-photo.jpg",
+          "alt": "Street photo of Bakery Cafe Mensink's black corner front",
+          "caption": "Street photo, June 2025 (Gemeente Amsterdam, CC BY 4.0)",
+          "guard": {
+            "kind": "single",
+            "reason": "reference street photo of the real shop, not a game frame"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Canopies run level along the shops",
+      "text": "The long canopies on the Jan Evertsenstraat stepped up house by house towards the bridge. Each one is now a single level line, with the glass blocks and windows above it, and the shops underneath get a little lower instead, as they do in the street. Shop names no longer appear twice.",
+      "where": [
+        4.85735,
+        52.37121
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-evertsen-7-41-level-before.jpg",
+          "alt": "The canopy by Fort Negen stepping up at every house, with each name shown twice",
+          "caption": "By Fort Negen — Before",
+          "guard": {
+            "target": [
+              0,
+              0.1,
+              1,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-evertsen-7-41-level-after.jpg",
+          "alt": "The same canopy as one level line, with each name once",
+          "caption": "By Fort Negen — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-evertsen-43-57-level-before.jpg",
+          "alt": "The canopy by the barbershop stepping at every shop",
+          "caption": "By the barbershop — Before",
+          "guard": {
+            "target": [
+              0,
+              0.1,
+              1,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-evertsen-43-57-level-after.jpg",
+          "alt": "The canopy, glass blocks and windows by the barbershop in level lines",
+          "caption": "By the barbershop — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The Kinkerstraat's glass-block canopy",
+      "text": "Kinkerstraat 168-184 now has the long canopy that shades its shops, with the band of glass blocks along the top. It turns the corner into the Ten Katestraat by the market, and the shops stand back under it.",
+      "where": [
+        4.86775,
+        52.36617
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-kinkerstraat-168-184-before.jpg",
+          "alt": "Three separate fronts with a dark band over the shops and no canopy",
+          "caption": "Kinkerstraat 168-184 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-kinkerstraat-168-184-after.jpg",
+          "alt": "One grey block with a long canopy and a band of glass blocks over set-back shops",
+          "caption": "Kinkerstraat 168-184 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The Admiralengracht corner has its windows",
+      "text": "The corner of the Jan Evertsenstraat and the Admiralengracht was mostly blank brick. No. 52 now has its rows of windows on both sides and its shop windows on the quay.",
+      "where": [
+        4.856,
+        52.3712
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-evertsen-52-corner-before.jpg",
+          "alt": "A blank brick corner block with six small windows",
+          "caption": "Jan Evertsenstraat 52 — Before",
+          "guard": {
+            "target": [
+              0.35,
+              0,
+              0.35,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-evertsen-52-corner-after.jpg",
+          "alt": "The same corner with rows of windows on both sides and shop windows below",
+          "caption": "Jan Evertsenstraat 52 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "One shop, one room behind all its windows",
+      "text": "A shop with several windows, like the Kruidvat on Jan van Galenstraat, showed grey walls inside it wherever a house door or the shop's own front split its windows, as if it were several small shops. Now the windows of one business look into one room, also round a corner, and walls stand only between different businesses.",
+      "where": [
+        4.85905,
+        52.37475
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-business-rooms-kruidvat-before.jpg",
+          "alt": "Kruidvat's windows with a grey wall closing the room at the house door",
+          "caption": "Kruidvat, Jan van Galenstraat — Before",
+          "guard": {
+            "target": [
+              0.24,
+              0.22,
+              0.12,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-business-rooms-kruidvat-after.jpg",
+          "alt": "The same windows looking into one continuous shop",
+          "caption": "Kruidvat, Jan van Galenstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The Wilhelmina statue reads WILHELMINA",
+      "text": "The tops of the letters on the Rokin statue were sunk into the bronze, so the last A looked like an H, and the name was wider than the pedestal. The pedestal, the lettering and the size now follow photos: a flared bronze head on a tall shaft, the name with 1880 and 1962 below it, and a horse and rider at two thirds of their old size.",
+      "where": [
+        4.8922921,
+        52.3691692
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-wilhelmina-statue-before.jpg",
+          "alt": "An oversized statue on a funnel-shaped pedestal with cut-off gold letters",
+          "caption": "Rokin — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-wilhelmina-statue-after.jpg",
+          "alt": "A smaller statue on a tall bronze pedestal with the name whole",
+          "caption": "Rokin — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The Gideon corner looks like itself",
+      "text": "The corner of Jan van Galenstraat by Gideon is rebuilt from street photos. Gideon was in the wrong building; it is now in the round brick tower, with Kapsalon Intermode on the corner under its white window boxes and Domino's in the low shop beside them. Other round corners in the city that were blank brick drums have windows too.",
+      "where": [
+        4.84945,
+        52.37293
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-gideon-corner-before.jpg",
+          "alt": "A bright red Gideon shop fills the corner house",
+          "caption": "Jan van Galenstraat — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              1,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-gideon-corner-after.jpg",
+          "alt": "Domino's in a low shop, Gideon in the round tower and Kapsalon Intermode on the corner",
+          "caption": "Jan van Galenstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-gideon-tower-before.jpg",
+          "alt": "A plain round wall beside a red corner shop",
+          "caption": "The round tower — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              0.75,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-gideon-tower-after.jpg",
+          "alt": "A round tower with curved windows and red Gideon banners, beside a hairdresser with white window boxes",
+          "caption": "The round tower — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Signs you can read again",
+      "text": "On 28 buildings the lettering showed as plain coloured bars. Melkweg, Theater Bellevue, Escape and the Old Bell on Rembrandtplein, and others, have their names back.",
+      "where": [
+        4.89634,
+        52.36624
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-signs-escape-before.jpg",
+          "alt": "Two plain blocks, blue and green, beside the name Escape",
+          "caption": "Escape, Rembrandtplein — Before",
+          "guard": {
+            "target": [
+              0.17,
+              0.26,
+              0.12,
+              0.07
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-signs-escape-after.jpg",
+          "alt": "The same front with the words Bavaria and Heineken",
+          "caption": "Escape, Rembrandtplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "No more bare concrete across the A10",
+      "text": "Where the A10 slip road runs onto its viaduct over the Amstelveenseweg, a pale slab of bare road deck lay across the asphalt. The asphalt now runs on over the viaduct from one side to the other, and the same fix goes for the other motorway viaducts.",
+      "where": [
+        4.85811,
+        52.33779
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-a10-slip-before.jpg",
+          "alt": "A wide motorway with a pale grey band across the asphalt where the viaduct begins",
+          "caption": "A10 slip road at the Amstelveenseweg — Before",
+          "guard": {
+            "target": [
+              0.24,
+              0.42,
+              0.58,
+              0.12
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-a10-slip-after.jpg",
+          "alt": "The same motorway with dark asphalt running on over the viaduct",
+          "caption": "A10 slip road at the Amstelveenseweg — After"
         }
       ]
     },
@@ -954,35 +2347,6 @@
     },
     {
       "date": "2026-12-22",
-      "title": "Round corners have windows again",
-      "text": "Many round corner buildings were blank brick drums, like the one beside Domino's on Jan van Galenstraat. The city register draws those curves as a jagged line, too narrow for a window. They are now smooth curves with windows on every floor.",
-      "where": [
-        4.84945,
-        52.37293
-      ],
-      "images": [
-        {
-          "src": "whats-new/2026-12-22-round-corner-before.jpg",
-          "alt": "A round brick corner without a single window between two houses",
-          "caption": "Jan van Galenstraat — Before",
-          "guard": {
-            "target": [
-              0.5,
-              0,
-              0.14,
-              0.6
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-22-round-corner-after.jpg",
-          "alt": "The same round corner with two windows on every floor",
-          "caption": "Jan van Galenstraat — After"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-22",
       "title": "Ditches lie in the fields again",
       "text": "In Noord and Waterland, and at the west and south edges of the city, about 5,000 ditches and ponds were drawn higher than their own banks, some above the road beside them. They now lie just below the grass. Ditches in the polders also have grass banks with a timber edge instead of brick canal walls.",
       "where": [
@@ -1193,7 +2557,7 @@
       ],
       "images": [
         {
-          "src": "whats-new/2026-12-22-fort-negen-row-before.jpg",
+          "src": "whats-new/2026-12-22-fort-negen-row-2-before.jpg",
           "alt": "Fort Negen in a row of generic brick houses, each with its own fascia",
           "caption": "Jan Evertsenstraat 7-41 — Before",
           "guard": {
@@ -1206,7 +2570,7 @@
           }
         },
         {
-          "src": "whats-new/2026-12-22-fort-negen-row-after.jpg",
+          "src": "whats-new/2026-12-22-fort-negen-row-2-after.jpg",
           "alt": "The same row as one building with a deep glass-topped canopy and Fort Negen's sign on it",
           "caption": "Jan Evertsenstraat 7-41 — After"
         }
@@ -1316,7 +2680,7 @@
           "caption": "By the Kruidvat — After"
         },
         {
-          "src": "whats-new/2026-12-22-evertsen-canopy-barbershop-before.jpg",
+          "src": "whats-new/2026-12-22-evertsen-canopy-barbershop-2-before.jpg",
           "alt": "A row of shops without signs under a dark band",
           "caption": "By the barbershop — Before",
           "guard": {
@@ -1329,7 +2693,7 @@
           }
         },
         {
-          "src": "whats-new/2026-12-22-evertsen-canopy-barbershop-after.jpg",
+          "src": "whats-new/2026-12-22-evertsen-canopy-barbershop-2-after.jpg",
           "alt": "The row with its canopy, glass blocks and a sign for every shop",
           "caption": "By the barbershop — After"
         }

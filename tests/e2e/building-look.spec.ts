@@ -20,6 +20,10 @@ test('photo look only: a saved storybook look and a URL look load as photo, Sett
   });
   await openRoute(page, { travelMode: 'car', viewMode: 'chase', abortHeavyTiles: true, enterRacing: true, query: '?buildings3d=procedural' });
   await page.waitForFunction(() => (window as any).canalRecallGame.vectorMap._facadesActive?.() === true, null, { timeout: 90_000 });
+  // The city is up; from here the test reads settings and the page. Drawing on in software beside the gate's other steps
+  // held every read behind a whole frame until the 240 s ran out (main, 19-22 Dec), so frames are drawn on request.
+  await page.evaluate(() => (window as any).canalRecallGame.vectorMap.host.stop());
+  const frames = (n: number) => page.evaluate((count) => { for (let i = 0; i < count; i++) (window as any).canalRecallGame._frame(1 / 60); }, n);
   const look = () => page.evaluate(() => (window as any).canalRecallGame.vectorMap.buildingLook());
   const savedLook = () => page.evaluate(() => JSON.parse(localStorage.getItem('canalRecall.preferences.v1') || '{}').buildingLook);
   expect(await look()).toBe('photo');
@@ -39,7 +43,7 @@ test('photo look only: a saved storybook look and a URL look load as photo, Sett
       for (const type of ['keydown', 'keyup']) window.dispatchEvent(new KeyboardEvent(type, { key: 'b', code: 'KeyB', bubbles: true }));
     }
   });
-  await page.waitForTimeout(500);
+  await frames(3);
   expect(await look()).toBe('photo');
   expect(await savedLook()).toBeUndefined();
   await expect(page.locator('#canal-look-label')).toHaveCount(0);

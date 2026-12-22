@@ -150,6 +150,12 @@ export interface HousePlacement {
   visualSpan?: {from: number; to: number; evidence: string};
   /** Several house modules in this pand (one front each, left to right); the fields above are their defaults. */
   modules?: ModulePlacement[];
+  /**
+   * Fronts of this pand on its other walls, after the row's own: a corner house's side street, or a wing that stands back
+   * from the row (Jan Evertsenstraat 52-56). Written in full, `street` naming a front of the pand's facts
+   * (scripts/block-face/add-front.ts); the type's body, crown and mirroring do not apply. Absent = byte-identical.
+   */
+  extraFronts?: FrontIntent[];
   /** Pair module: this house is the left or right half of a pair whose crown straddles the party wall. */
   pair?: 'left' | 'right';
   /** Body fields this house changes; `null` removes the type's field (absent = the type's). */
@@ -343,11 +349,11 @@ export function resolvePlacement(t: HouseTypeIntent, place: HousePlacement, stre
   const tag = `type ${t.id}${modules.length > 1 ? ` x${modules.length} modules` : ''}: crown ${modules.map(m => m.crown ?? place.crown ?? Object.keys(t.crowns)[0]).join('/')}` +
     `${modules.some(m => (m.mirror ?? place.mirror)) ? ', mirrored' : ''}${place.pair ? `, pair ${place.pair}` : ''}, palette ${paletteName}${Object.keys(measured).length ? ` + measured ${Object.entries(measured).map(([k, v]) => `${k} ${v}`).join(', ')}` : ''}`;
   const roof = place.roof && Object.keys(place.roof).length ? {...t.roof, ...place.roof} : t.roof;
-  return {design: {fronts, roof, palette, notes: [tag, ...(deviations.length ? [`type deviations: ${deviations.join('; ')}`] : [])]}, rhythm: t.rhythm, deviations};
+  return {design: {fronts: place.extraFronts ? [...fronts, ...place.extraFronts] : fronts, roof, palette, notes: [tag, ...(deviations.length ? [`type deviations: ${deviations.join('; ')}`] : [])]}, rhythm: t.rhythm, deviations};
 }
 
 /** Problems with the placements of a face: unknown types, pairs that do not pair, visual spans without evidence. */
-export function placementProblems(types: Map<string, HouseTypeIntent>, houses: {pandId: string; type?: HousePlacement}[]): string[] {
+export function placementProblems(types: Map<string, HouseTypeIntent>, houses: {pandId: string; type?: HousePlacement}[], street?: string): string[] {
   const p: string[] = [];
   houses.forEach((h, i) => {
     const pl = h.type, at = `house ${h.pandId.slice(-6)}.type`;
@@ -381,6 +387,15 @@ export function placementProblems(types: Map<string, HouseTypeIntent>, houses: {
     }
     if (pl.modules && pl.modules.length < 2) p.push(`${at}.modules: two or more modules (one module is the placement itself)`);
     if (pl.modules && pl.visualSpan) p.push(`${at}: visualSpan and modules are alternatives`);
+    if (pl.extraFronts) {
+      const ids = new Set(pl.modules ? pl.modules.map((_, k) => `m${k}`) : ['front0']);
+      if (!Array.isArray(pl.extraFronts) || !pl.extraFronts.length) p.push(`${at}.extraFronts: one or more fronts`);
+      else for (const f of pl.extraFronts) {
+        if (!f.id || ids.has(f.id)) p.push(`${at}.extraFronts: front id "${f.id}" is missing or taken`);
+        ids.add(f.id);
+        if (street !== undefined && f.street === street) p.push(`${at}.extraFronts.${f.id}: is on the row's own street; use modules`);
+      }
+    }
     const shares = pl.modules?.filter(m => m.share !== undefined).map(m => m.share!) ?? [];
     if (shares.length && (shares.length !== pl.modules!.length || Math.abs(shares.reduce((a, b) => a + b, 0) - 1) > 0.01)) p.push(`${at}.modules: give every module a share (summing to 1) or none`);
     if (pl.pair) {

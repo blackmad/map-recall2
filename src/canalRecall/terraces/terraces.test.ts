@@ -209,3 +209,18 @@ test('82b42b7d Orontes West (Hugo de Grootplein 8-H): a two-polygon permit gets 
   const lay = (on: boolean) => { (globalThis as { __canalRecallTerracePerPolygon?: boolean }).__canalRecallTerracePerPolygon = on; return JSON.stringify(placeTerrace('x', 'bistro', one, () => 'pavement')); };
   try { assert.equal(lay(true), lay(false)); } finally { delete (globalThis as { __canalRecallTerracePerPolygon?: boolean }).__canalRecallTerracePerPolygon; }
 });
+
+// Ride note 3fee40d1 (2026-12-22): the Bistro Berlage tables on Beursplein hung 15 cm over ground with no raised paving.
+test('units stand on what is drawn under them: paving, the carriageway plane or bare ground', async () => {
+  const { unitLevelOf, withLevel } = await import('./level.ts');
+  assert.equal(unitLevelOf(['pedestrian']), 0);
+  assert.equal(unitLevelOf(['parking']), 1);
+  assert.equal(unitLevelOf(['carriage', 'foot']), 0, 'the higher surface wins');
+  assert.equal(unitLevelOf([]), 2);
+  assert.deepEqual(withLevel([1, 2, 3, 90, 4, 2], 0), [1, 2, 3, 90, 4]);
+  assert.deepEqual(withLevel([1, 2, 3, 90], 2), [1, 2, 3, 90, 0, 2]);
+  const { readFileSync } = await import('node:fs');
+  const extract = JSON.parse(readFileSync('public/data/extracts/amsterdam/terraces-v1/index.json', 'utf8'));
+  const beurs = extract.terraces.find((t: { id: string }) => t.id === '1764630380077042200');
+  assert.equal(beurs.units.filter((u: number[]) => u[5] === 2).length, 4, 'the four sets by the Beurs wall');
+});

@@ -93,7 +93,7 @@ function theatre(f: Front) {
   for (let i = 0; i < 4; i++) for (const y of [4.75, 8.35]) f.box(bays[i] + 1.13, bays[i] + 1.19, y, y + 0.7, 0, 0.05, TAR);
   // the glass porch before the middle door, on the steps
   steps(f, W); porch(f, W / 2);
-  cornice(f, 15.05, 16.45, 0.85, 26); dormer(f, 5.87, 16.4, 1.75, 2.45, -0.3, 2.7);
+  cornice(f, 15.05, 16.45, 0.85, 26); dormer(f, 5.87, 16.4, 1.75, 2.45, -0.46, 2.6);
   pipe(f, 0.08, 0.6, 15); pipe(f, W - 0.05, 0.6, 15);
 }
 const ringAt = (t: number, y: number, r: number): P2[] => Array.from({length: 14}, (_, k) => [t + r * Math.cos(k * Math.PI / 7), y + r * Math.sin(k * Math.PI / 7)] as P2);
@@ -133,7 +133,7 @@ function corner(n: Front, w: Front) {
 
 /** The narrow drab house next to it, two windows wide under a plain pointed gable. */
 function coffee(f: Front) {
-  const W = f.len, m = W / 2, holes = [m - 0.82, m + 0.82].flatMap(t => [win(t, 1.12, 4.25, 6.0), win(t, 1.12, 6.95, 8.35)]), top = win(m, 1.7, 9.45, 10.55), shop = win(m + 0.55, 2.6, 0.5, 2.9), door = win(0.62, 0.9, 0.1, 2.9);
+  const W = f.len, m = W / 2, holes = [-0.82, 0.82].flatMap(d => [win(m + d, 1.12, 4.25, 6.0), win(m + d * 1.06, 1.0, 7.0, 8.3)]), top = win(m, 1.7, 9.45, 10.55), shop = win(m + 0.55, 2.6, 0.5, 2.9), door = win(0.62, 0.9, 0.1, 2.9);
   slabWall(f, [[0, FOOT], [W, FOOT], [W, 11.3], [m + 0.45, 12.75], [m - 0.45, 12.75], [0, 11.3]], [...holes, top, shop, door], DRAB, 0.16);
   for (const h of holes) sash(f, h, 2, [h.y0 + (h.y1 - h.y0) * 0.6]); sash(f, top, 2, []);
   f.glaze(shop, {frame: DOOR, depth: 0.16, bar: 0.1, lights: 2, rail: true}); f.glaze(door, {frame: DOOR, depth: 0.16, bar: 0.12, lights: 1, transoms: [2.3], rail: true});

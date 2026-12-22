@@ -29,7 +29,7 @@ const src: Src = {
 };
 const C = {
   brick: 'brick', redBrick: 'ochre', white: 'stone', frame: 'frame',
-  oxblood: 'red', rose: 'pink', dark: 'dark', roof: 'slate',
+  oxblood: 'red', rose: 'pink', dark: 'dark', roof: 'slate', black: 'paintBlack',
 } as const satisfies Record<string, Col>;
 
 const TWIN: OpenOpts = {depth: 0.18, edge: 0.07, bar: 0.05, frame: C.frame, cols: 2, bars: [1.35]};
@@ -109,7 +109,7 @@ const W01: Front = {
     {s: [9.15, 22.4], bands: [[3.7, C.oxblood], [99, C.brick]], wins: W01_WINS},
     {s: [22.4, 31.0], bands: [[3.7, C.roof], [99, C.brick]], wins: W01_WINS},
     {s: [31.0, 54.9], bands: [[3.7, C.roof], [12.75, C.redBrick], [99, C.white]], wins: W01_WINS},
-    {s: [54.9, 60.32], bands: [[3.7, C.rose], [12.75, C.redBrick], [99, C.white]], wins: W01_WINS},
+    {s: [54.9, 60.32], bands: [[3.7, C.black], [12.75, C.redBrick], [99, C.white]], wins: W01_WINS},
   ],
   extra: (b, F) => {
     // White stone speklagen across the neo-renaissance half (49A-53A; 10 cm proud so clear of pand steps)
@@ -142,7 +142,7 @@ const W03_WINS: Win[] = [
 ];
 const W03: Front = {
   tag: 'w03-247', a: [-26.87, 5.03], b: [-22.12, 16.41], n: [-0.9228, 0.3852],
-  segs: [{s: [0, 12.33], bands: [[3.7, C.rose], [12.75, C.redBrick], [99, C.white]], wins: W03_WINS}],
+  segs: [{s: [0, 12.33], bands: [[3.7, C.black], [12.75, C.redBrick], [99, C.white]], wins: W03_WINS}],
   extra: (b, F) => {
     for (const y of [4.35, 7.35, 10.25, 12.2]) slab(b, F.f, 6.16, y, 12.2, 0.12, 0.06, C.white, 0);
     for (const s of [1.2, 3.2, ...W03_GLAZED]) for (const y of UPPER_YS) blockedHead(b, F, s, 1.15, y[1]);

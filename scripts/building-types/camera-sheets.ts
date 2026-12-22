@@ -16,6 +16,7 @@
  * FOV computed from the facade width and building height); the render uses the same numbers. No game server is needed:
  * the page script (render-page.ts) is bundled with esbuild and loaded into a blank Chromium page (SwiftShader).
  */
+import { fetchPanorama } from '../panoramas/archive/store.ts';
 import fs from 'node:fs';
 import {captureYear, isLeafOffMonth, orderRecencyFirst, panoramaListUrl} from '../../src/canalRecall/panoramas/recency.ts';
 import path from 'node:path';
@@ -43,7 +44,7 @@ async function bytes(url: string, file: string): Promise<Buffer> {
   if (fs.existsSync(file)) return fs.readFileSync(file);
   for (let attempt = 0; ; attempt++) {
     try {
-      const r = await fetch(url, {signal: AbortSignal.timeout(60000)});
+      const r = await fetchPanorama(url, {signal: AbortSignal.timeout(60000)});
       if (!r.ok) throw new Error(String(r.status));
       const b = Buffer.from(await r.arrayBuffer());
       fs.mkdirSync(path.dirname(file), {recursive: true}); fs.writeFileSync(file, b);

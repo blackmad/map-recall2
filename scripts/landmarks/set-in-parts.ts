@@ -28,6 +28,10 @@ export const SET_IN_IDS = new Map<string, Partial<SetInOptions>>([
   ['houseboat-najade', {}], ['houseboat-doris', {}], ['houseboat-angeline', {}], ['houseboat-mondrian-bilderdijk', {}], ['houseboat-martini', {}], ['museum-of-bags-and-purses', {}],
   // Rozengracht 133 (Roothaan house, PESCA) 2026-12-20: set facade and oriel windows into brick reveals
   ['rozengracht-133', {}],
+  // Esso on the Marnixstraat 2026-12-22: the two shop windows on the garage side
+  ['esso-marnixstraat', {}],
+  // landmarks from street photos 2026-12-22: Foam's 59 windows, the Carrousel casino's side windows, Sameplace, and 19 of art'otel's 64
+  ['foam', {}], ['carrousel-casino', {}], ['sameplace', {}], ['lloyd-prins-hendrikkade-33', {}],
 ]);
 /**
  * The reveal style: strips in the wall's own material (2026-12-05). A dark lining cost the same (identical triangles, bytes within
