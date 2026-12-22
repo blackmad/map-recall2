@@ -59,19 +59,11 @@
   "m": 0.64,
   "why": "the ground model lies lower or higher past the end than the road the surface model measured"
  },
- "489637687-0 0": {
-  "m": 0.64,
-  "why": "the ground model lies lower or higher past the end than the road the surface model measured"
- },
  "7039977-2 1": {
   "m": 0.55,
   "why": "the ground model lies lower or higher past the end than the road the surface model measured"
  },
  "7368912-0 1": {
-  "m": 0.52,
-  "why": "the ground model lies lower or higher past the end than the road the surface model measured"
- },
- "1549630176-0 0": {
   "m": 0.52,
   "why": "the ground model lies lower or higher past the end than the road the surface model measured"
  },

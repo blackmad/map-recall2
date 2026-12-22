@@ -3,6 +3,47 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Missing viaducts all over the city are back",
+      "text": "All over the city, roads that should cross over a street lay flat across it, and cycle paths climbed over motorways. More than 300 stretches of road bridge now stand at their real height, and you ride under them. The banks beside some of them are still rough. Bridges for bikes and walkers come next.",
+      "where": [
+        5.013084,
+        52.332365
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-measured-decks-kanaaldijk-before.jpg",
+          "alt": "The motorway lies across the street like a field of asphalt",
+          "caption": "Kanaaldijk, under the motorway — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-measured-decks-kanaaldijk-after.jpg",
+          "alt": "The motorway crosses overhead on piers and the street runs on under it",
+          "caption": "Kanaaldijk, under the motorway — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-measured-decks-molenwijk-before.jpg",
+          "alt": "The Stellingweg lies across the cycle path at street level, with no bridge",
+          "caption": "Molenwijk, under the Stellingweg — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-measured-decks-molenwijk-after.jpg",
+          "alt": "The Stellingweg crosses over the cycle path and the street on a bridge with railings",
+          "caption": "Molenwijk, under the Stellingweg — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-measured-decks-karspeldreef-before.jpg",
+          "alt": "The cycle path climbs over a hump with no bridge in sight",
+          "caption": "Abcouderpad, under the Karspeldreef — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-measured-decks-karspeldreef-after.jpg",
+          "alt": "The Karspeldreef crosses over the level cycle path on a bridge",
+          "caption": "Abcouderpad, under the Karspeldreef — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The row by Fort Negen is modelled",
       "text": "Jan Evertsenstraat 7-41 was still a row of generic houses. It now has its own building: long bands of windows between pale brick, a deep canopy with sloping glass over the shops, dark red doors, and Fort Negen's sign standing on the canopy.",
       "where": [

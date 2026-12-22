@@ -46,6 +46,8 @@ export const LEFT_OUT: ReadonlyMap<number, string> = new Map(([
   [[139155953, 139156018, 565513713, 1486896640, 1486896641, 1375575557, 1486901196, 1486901197, 1486901198, 1486901199, 33912477, 7044782, 7044784, 7044787, 7044795, 7046931], 'the A10 over the Gooiseweg: two decks share one surveyed outline, and the paving hangs between them'],
   [[35279864, 7038500], 'the Rijnkade: a bare trough across the road where its deck meets the drawbridge'],
   [[194902945, 270760758, 7370980], 'the Piet Heinkade beside the tram bridge: its piers and edges stand through the quay'],
+  // check-under-decks.ts, 2026-12-22: with these on, a street or path under or beside them got something across the rider.
+  [[1549630176, 7039650, 422941560, 324031775, 7362548, 1050601076, 1050601081, 584419987, 584419990, 792949606, 31427299, 319583938, 1377442868, 489637685, 28389856, 1233828601, 1566811034, 194345890, 7042879, 1136499565, 219528218, 73849938, 322903998, 7047777, 7049572, 325447127, 7051250, 194342218, 7385236, 531438246, 1221605945], 'blocks a street that joins it or passes under it'],
   [[7043170, 7043172, 1268223854, 1268223856, 1268223857, 762662220, 28658878, 604698474, 1489479680], 'the ground behind it climbs so slowly that no ramp is found'],
   [[7043151, 7043152, 707002638, 1142940877, 7041649, 1141513345, 26982270, 26982268, 7040584, 7040586, 852158263], 'a road or path beside it lies below: no room for its ramp'],
 ] as const).flatMap(([ids, why]) => ids.map(i => [i, why] as const)));

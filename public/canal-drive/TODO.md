@@ -53,9 +53,14 @@ Free for Antigravity:
    **Cycle paths, left after the red wedges (blind review 2026-12-22):** the Weteringschans path does not run on across the side street (52.359529, 4.890587);
    hard inside corners at the Rozengracht (52.372073, 4.875683) and the Jan van Galenstraat (52.371961, 4.841535); a loose red patch in the Nassaukade's median;
    a bite in the red between the rails at the Stadhouderskade (52.362767, 4.880712).
-   **P0: 741 bridge ways lie on the street they cross** (18.6 km, `npm run check:undecked-bridges`; Claude, lane undecked-bridges-20261222): 653 in no
-   crossing record. Next: decks in the default mode from the survey's raised polygon and the chain's own end heights, motor roads first
-   (Schiphol, Zuidoost, Westrandweg, Zuiderzeeweg are the longest); records stay as overrides.
+   **P0: 432 bridge ways still lie on the street they cross** (7.6 km, `npm run check:undecked-bridges`; were 741 and 18.6 km; Claude, lane
+   generated-decks-20261222). Next: the free-standing cycle and foot bridges (`stage:stack-decks -- --light`), then the motor road bridges left out,
+   each with its reason in `LEFT_OUT` (`stage-stack-decks.ts`): mostly a street that joins or passes under the deck would be blocked (Bijlmerdreef at
+   the Anton de Komplein, Oude Haagseweg, Dijkwater, Stellingweg 28389856), and the A10 over the Gooiseweg (17 pieces, ~900 m).
+   Left at the measured decks (blind reviews 2026-12-22): banks at the ends pulled up steep with pale shards in them (Oeverlandenweg 52.338557,4.82164;
+   Europaboulevard 52.33894,4.891103, beside the cycle path); torn or bare grey deck ends on the upper road (Gooiseweg 52.348638,4.923662; Ringweg-Oost
+   52.33495,4.936262; Langbroekdreef 52.303246,4.977396; Nieuwe Purmerweg 52.396752,4.928377); a pointed pillar (Jan Evertsenstraat 52.369193,4.842126);
+   spikes in the bank (Oosterlengte 52.406918,4.921686); 24 deck ends with a step of 0.4 to 1.24 m (`check-stack-ends.known.json`).
 0b. **P0: open gaps between a wall and the bank and deck behind it, with sky showing**: landed in #514 (integrated 2026-12-20) — solid retaining walls (`WALL_DEPTH_M` top cap, closed end returns, buried foot) with `+2 m` wall-floor backing at `w37746966`, continuous deck-depth transition soffit on raised tracks, and Muiderpoort sky ray cleared (`1 → 0`).
 1. **Bridge railings folding in, the remaining cases** (after #473 lands, or branch from lane/footbridge-rails-20261219):
    `npm run check:rail-folds` lists 203. Most of the ones checked are decks that narrow over the water, where the rail
