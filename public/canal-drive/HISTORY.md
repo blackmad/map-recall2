@@ -664,6 +664,14 @@ the same three reasons, so those were fixed on all of them first.
   (`kit-fixtures/`, `kitIntent`), so improving a building no longer breaks them.
 - Still wrong: Haarlemmerweg 325 (screens are one sheet), the Louise Wentstraat towers (no glass balconies), Windroosplein (roof slabs),
   Akbarstraat (yellow brick in the courtyard), ground-floor shops (live retail thread).
+
+Same day, after the merge with the plain-wall check: a copied front placed no window on a facet narrower than the window, so
+round corners cut into 0.7-1.6 m slices came out as plain drums (Celebesstraat / Valentijnkade 0363100012104501). The windows now
+run round the bend in slim lights (`runLights`, blockBuilding/curve.ts); `likeFronts: {minWidth, plainBends}` in an intent lets
+narrow bays take windows or keeps a concrete stair drum plain. 69 buildings reinstalled; walls that are blank on the photo are in
+blank-walls-confirmed.json. Still plain where the photo shows windows: the check's open list (Kattenburgerstraat ground floor,
+Veemkade 366-556 low wing, De Opgang's shop side, Vossius bow among them).
+
 ## Buildings with more than one height (2026-12-22)
 
 David rejected a picture of Daguerrestraat: its corner is 25 m tall and drew at 16.6 m. The cause was citywide. A pand was published with one height, 3DBAG's
