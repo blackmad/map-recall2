@@ -3,7 +3,7 @@
  "boutiques": 1016,
  "trades": {
   "secondHand": 80,
-  "shoeShop": 98,
+  "shoeShop": 97,
   "hairdresser": 2,
   "tailor": 18,
   "locksmith": 5,
@@ -717,9 +717,9 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012170192",
-   "name": "VINTAGE OF",
+   "name": "VINTAGE",
    "trade": "secondHand",
-   "why": "first split: osm second_hand=only shop=clothes"
+   "why": "name"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012170640",
@@ -2203,13 +2203,6 @@
    "why": "its building's own shop"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012236776",
-   "unit": 1,
-   "name": "FLORIS VAN BOMMEL",
-   "trade": "shoeShop",
-   "why": "node/7380543006 shop=shoes"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012236923",
    "unit": 0,
    "name": "PAUL NOYEN",
@@ -2250,6 +2243,13 @@
    "name": "VINTAGE OUTLET",
    "trade": "secondHand",
    "why": "name"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012236776",
+   "unit": 1,
+   "name": "FLORIS VAN BOMMEL",
+   "trade": "shoeShop",
+   "why": "node/7380543006 shop=shoes"
   }
  ]
 }

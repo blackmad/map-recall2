@@ -3,15 +3,15 @@
  "face": "bilder-153622-156732",
  "chunks": [
   {
-   "seq": 146,
+   "seq": 223,
    "entry": {
     "id": "chunk-face-bilder-153622-156732",
     "category": "street-survey",
     "name": "face-bilder-153622-156732",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bilder-153622-156732.glb?asset=037693a2ac4704cf",
-    "sha256": "037693a2ac4704cff343940289581ab8792eb64ead64c6e383280dbb718210ee",
-    "bytes": 139612,
-    "triangles": 4850,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bilder-153622-156732.glb?asset=c1bc819830cfbbf5",
+    "sha256": "c1bc819830cfbbf51556e7a1d4c472461d27927b849413c14b056280f091b2af",
+    "bytes": 139568,
+    "triangles": 4842,
     "primitives": 20,
     "instance": {
      "anchor": [
@@ -229,7 +229,7 @@
         0.301
        ]
       },
-      "triangles": 1207,
+      "triangles": 1203,
       "ranges": [
        {
         "primitive": 0,
@@ -244,7 +244,7 @@
        {
         "primitive": 6,
         "firstTriangle": 0,
-        "triangleCount": 83
+        "triangleCount": 79
        },
        {
         "primitive": 11,
@@ -300,7 +300,7 @@
         0.18
        ]
       },
-      "triangles": 1171,
+      "triangles": 1169,
       "ranges": [
        {
         "primitive": 0,
@@ -315,7 +315,7 @@
        {
         "primitive": 4,
         "firstTriangle": 0,
-        "triangleCount": 57
+        "triangleCount": 55
        },
        {
         "primitive": 10,
@@ -371,7 +371,7 @@
         0.405
        ]
       },
-      "triangles": 776,
+      "triangles": 774,
       "ranges": [
        {
         "primitive": 0,
@@ -386,7 +386,7 @@
        {
         "primitive": 7,
         "firstTriangle": 0,
-        "triangleCount": 93
+        "triangleCount": 91
        },
        {
         "primitive": 8,
@@ -422,10 +422,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "037693a2ac4704cf",
+     "sourceHash": "c1bc819830cfbbf5",
      "buildVersion": 4,
-     "bytes": 38528,
-     "triangles": 1472
+     "bytes": 38596,
+     "triangles": 1473
     }
    }
   }

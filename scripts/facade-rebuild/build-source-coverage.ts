@@ -1,4 +1,5 @@
 /** Rectify wider, pose-bound coverage for the two photo-lab source audits. */
+import { fetchPanorama } from '../panoramas/archive/store.ts';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -52,7 +53,7 @@ for (const record of manifest.records.filter((entry: any) => targets.has(entry.s
   let bytes: Buffer;
   try { bytes = await readFile(panoramaPath); }
   catch {
-    const response = await fetch(panorama.imageUrl, { headers: { 'User-Agent': 'MapRecallFacadeCoverage/1.0' }, signal: AbortSignal.timeout(120_000) });
+    const response = await fetchPanorama(panorama.imageUrl, { headers: { 'User-Agent': 'MapRecallFacadeCoverage/1.0' }, signal: AbortSignal.timeout(120_000) });
     if (!response.ok) throw new Error(`${source.address} panorama: HTTP ${response.status}`);
     bytes = Buffer.from(await response.arrayBuffer());
     await writeFile(panoramaPath, bytes);

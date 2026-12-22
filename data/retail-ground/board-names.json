@@ -5,10 +5,10 @@
   "fsq": "fsq-places-amsterdam-20261117.json"
  },
  "counts": {
-  "signs": 11809,
-  "matched": 11178,
-  "moreWords": 3051,
-  "marksOnly": 900
+  "signs": 11605,
+  "matched": 10897,
+  "moreWords": 2954,
+  "marksOnly": 576
  },
  "noShopfront": [
   "NL.IMBAG.Pand.0363100012161863",
@@ -44,13 +44,6 @@
    "now": "OOSTERBEEK AUTOCLEANSERVICE",
    "name": "Oosterbeek Autocleanservice",
    "source": "node/12396531446"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0362100000162514",
-   "was": "CAREL S CAFETARIA",
-   "now": "CAREL'S CAFETARIA",
-   "name": "Carel's Cafetaria",
-   "source": "node/2808263872"
   },
   {
    "pand": "NL.IMBAG.Pand.0362100000202034",
@@ -89,7 +82,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0362100001054271",
-   "was": "JACQUELINE S",
+   "was": "JACQUELINE'S",
    "now": "JACQUELINE'S HAIRSTYLING",
    "name": "Jacqueline's Hairstyling",
    "source": "node/2808318911"
@@ -151,13 +144,6 @@
    "source": "node/2806911138"
   },
   {
-   "pand": "NL.IMBAG.Pand.0362100001056721",
-   "was": "CIGO MARK S",
-   "now": "CIGO MARK'S",
-   "name": "Cigo Mark's",
-   "source": "node/2783660710"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0362100001057160",
    "was": "GRAND ALLSPORTS",
    "now": "GRAND CAFÉ ALLSPORTS",
@@ -215,7 +201,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0362100001067011",
-   "was": "AUTO S",
+   "was": "AUTO'S",
    "now": "AMSTERDAM AUTO'S",
    "name": "Amsterdam Auto's",
    "source": "node/13123020209"
@@ -243,7 +229,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0362100001068529",
-   "was": "TONY S MORE",
+   "was": "TONY'S MORE",
    "now": "TONY'S COFFEE & MORE",
    "name": "Tony's Coffee & More",
    "source": "node/12530063356"
@@ -271,7 +257,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0362100001070732",
-   "was": "JAY S BBQ",
+   "was": "JAY'S BBQ",
    "now": "JAY''S BBQ",
    "name": "Jay''s BBQ",
    "source": "node/2806912189"
@@ -354,20 +340,6 @@
    "source": "node/2783662891"
   },
   {
-   "pand": "NL.IMBAG.Pand.0362100001072304",
-   "was": "VAN KERKWIJK PIANO S",
-   "now": "VAN KERKWIJK PIANO'S",
-   "name": "Van Kerkwijk Piano's",
-   "source": "node/2783661359"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0362100001073421",
-   "was": "SYLVIA S HAARMODE",
-   "now": "SYLVIA'S HAARMODE",
-   "name": "Sylvia's Haarmode",
-   "source": "node/2783662180"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0362100001075721",
    "was": "ARNOLD",
    "now": "ARNOLD CORNELIS BANKETBAKKER",
@@ -389,15 +361,8 @@
    "source": "node/2809328413"
   },
   {
-   "pand": "NL.IMBAG.Pand.0362100001077157",
-   "was": "HALLY S HAIR",
-   "now": "HALLY'S HAIR",
-   "name": "Hally's Hair",
-   "source": "node/2808335802"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0362100001077158",
-   "was": "SARAH S",
+   "was": "SARAH'S",
    "now": "SARAH'S SNACKBAR",
    "name": "Sarah's Snackbar",
    "source": "node/2808318291"
@@ -613,15 +578,8 @@
    "source": "fsq/58d7e21c8ee5602ddfba0f3f"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012062120",
-   "was": "KOFFIE KATOEN",
-   "now": "KOFFIE & KATOEN",
-   "name": "Koffie & Katoen",
-   "source": "fsq/63e515445de9bd419f06eca3"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012062150",
-   "was": "JIMMY S",
+   "was": "JIMMY'S",
    "now": "JIMMY'S KAPSALON",
    "name": "Jimmy's Kapsalon",
    "source": "fsq/54390e75498e0492a1bfdc53"
@@ -660,13 +618,6 @@
    "now": "BURGER & ZN IJZERWAREN",
    "name": "Burger & Zn IJzerwaren",
    "source": "node/2848620101"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012063541",
-   "was": "DICK DICK",
-   "now": "DICK & DICK",
-   "name": "Dick & Dick",
-   "source": "fsq/6251eee40cfcd93f68ea62aa"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012063625",
@@ -810,7 +761,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012066270",
-   "was": "REMKO S BROOD TAARTJES",
+   "was": "REMKO'S BROOD TAARTJES",
    "now": "REMKO'S BROOD & TAARTJES",
    "name": "Remko's brood & taartjes",
    "source": "node/2818339689"
@@ -842,13 +793,6 @@
    "now": "THE GENTS BARBERSHOP",
    "name": "The Gents Barbershop",
    "source": "node/2795483983"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012067218",
-   "was": "AYA S BEAUTY",
-   "now": "AYA'S BEAUTY",
-   "name": "Aya's Beauty",
-   "source": "node/9188153710"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012067455",
@@ -956,13 +900,6 @@
    "source": "node/11160756920"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012068526",
-   "was": "SUMAKH ROSES",
-   "now": "SUMAKH & ROSES",
-   "name": "Sumakh & Roses",
-   "source": "node/2811995503"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012068593",
    "was": "HAAR IN WIND",
    "now": "HAAR IN DE WIND",
@@ -1019,13 +956,6 @@
    "source": "node/5842025467"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012069394",
-   "was": "POPPY S ZUID",
-   "now": "POPPY'S ZUID",
-   "name": "Poppy's Zuid",
-   "source": "node/2853649353"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012069443",
    "was": "WINTER MODE",
    "now": "DE WINTER MODE",
@@ -1061,13 +991,6 @@
    "source": "node/8712066315"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012070081",
-   "was": "ALADDIN S NOTENHOEK",
-   "now": "ALADDIN'S NOTENHOEK",
-   "name": "Aladdin's notenhoek",
-   "source": "node/1742803155"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012070116",
    "was": "HUISARTSEN OM HOEK",
    "now": "HUISARTSEN OM DE HOEK",
@@ -1096,6 +1019,13 @@
    "source": "node/2321881449"
   },
   {
+   "pand": "NL.IMBAG.Pand.0363100012070629",
+   "was": "NELLA",
+   "now": "NELLA DELLA",
+   "name": "Nella Della",
+   "source": "node/5579251842"
+  },
+  {
    "pand": "NL.IMBAG.Pand.0363100012070794",
    "was": "HUISARTSENPRAK",
    "now": "HUISARTSENPRAKTIJK",
@@ -1108,13 +1038,6 @@
    "now": "SIZZLER GRILL & MORE",
    "name": "Sizzler grill & more",
    "source": "node/2848702838"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012071010",
-   "was": "RENATO S PIZZERIA",
-   "now": "RENATO'S PIZZERIA",
-   "name": "Renato's Pizzeria",
-   "source": "node/2647227085"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012071135",
@@ -1201,6 +1124,13 @@
    "source": "node/927214963"
   },
   {
+   "pand": "NL.IMBAG.Pand.0363100012073528",
+   "was": "PRAKTIJK'S H JIAWAN",
+   "now": "PRAKTIJK S H JIAWAN",
+   "name": "Praktijk S. H. Jiawan",
+   "source": "node/12716361242"
+  },
+  {
    "pand": "NL.IMBAG.Pand.0363100012073539",
    "was": "BERLI",
    "now": "BERLI RESTAURANT",
@@ -1220,13 +1150,6 @@
    "now": "SPAGHETTERIA CAFFÈ",
    "name": "Spaghetteria Caffè Javaplein",
    "source": "node/2830049363"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012073905",
-   "was": "ISTANBUL",
-   "now": "ISTANBUL & CASABLANCA MEUBELEN",
-   "name": "Istanbul & Casablanca Meubelen",
-   "source": "node/5864122693"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012074056",
@@ -1446,13 +1369,6 @@
    "source": "node/1580946617"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012077861",
-   "was": "QUINNIE S",
-   "now": "QUINNIE'S",
-   "name": "Quinnie's",
-   "source": "node/11717081357"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012077925",
    "was": "COBRA",
    "now": "COBRA CAFÉ",
@@ -1507,13 +1423,6 @@
    "now": "PIDE DÜNYASI",
    "name": "Pide Dünyası",
    "source": "node/13620536688"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012078849",
-   "was": "XANDRA S HAIRSTYLING",
-   "now": "XANDRA'S HAIRSTYLING",
-   "name": "Xandra's hairstyling",
-   "source": "node/1044711285"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012079050",
@@ -1593,13 +1502,6 @@
    "source": "node/11395751151"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012080436",
-   "was": "IBO S",
-   "now": "IBO'S",
-   "name": "Ibo's",
-   "source": "node/11093639624"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012080520",
    "was": "FERMENT WINE BAR",
    "now": "FERMENT WINE & COFFEE BAR",
@@ -1657,10 +1559,17 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012081104",
-   "was": "ANNETTE S BED",
+   "was": "ANNETTE'S BED",
    "now": "ANNETTE'S BED & BREAKFAST",
    "name": "Annette's Bed & Breakfast",
    "source": "node/3181722602"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012081199",
+   "was": "BUON GUSTO",
+   "now": "BUON GUSTO D'ITALIA",
+   "name": "Buon Gusto D'italia",
+   "source": "fsq/5e4156973485cf0008564824"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012081222",
@@ -1668,13 +1577,6 @@
    "now": "HASTA LA VISTA BABY",
    "name": "Hasta La Vista, Baby",
    "source": "fsq/6591bcbd863dc03c10ce52b8"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012081229",
-   "was": "SUNNY S BEAUTY SPOT",
-   "now": "SUNNY'S BEAUTY SPOT",
-   "name": "Sunny’s Beauty Spot",
-   "source": "node/2817558849"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012081246",
@@ -1748,7 +1650,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012081782",
-   "was": "HUNTER S",
+   "was": "HUNTER'S",
    "now": "HUNTER'S COFFEESHOP",
    "name": "Hunter's Coffeeshop",
    "source": "node/9081961245"
@@ -1775,13 +1677,6 @@
    "source": "node/6860840386"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012083108",
-   "was": "PURPLE BY",
-   "now": "PURPLE BY NAOMI THE HAIR",
-   "name": "PURPLE by Naomi @ The Hair Compass",
-   "source": "node/2818067002"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012083212",
    "was": "L INCONTRO",
    "now": "L'INCONTRO ITALIAANS",
@@ -1794,13 +1689,6 @@
    "now": "THE STRING",
    "name": "The String",
    "source": "node/2817776235"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012083379",
-   "was": "HUGO S",
-   "now": "HUGO'S",
-   "name": "Hugo's",
-   "source": "node/4719445385"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012083381",
@@ -1845,13 +1733,6 @@
    "source": "node/2847026960"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012084581",
-   "was": "DORITA S HAIR PRODUCTS",
-   "now": "DORITA'S HAIR PRODUCTS",
-   "name": "Dorita's hair products",
-   "source": "node/4723341859"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012084636",
    "was": "KINDERCENTRUM BOEFJES",
    "now": "KINDERCENTRUM DE BOEFJES",
@@ -1864,13 +1745,6 @@
    "now": "KAPPER LOES DE KORT",
    "name": "Kapper Loes de Kort",
    "source": "node/4404616289"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012084876",
-   "was": "PINK S BAKERY",
-   "now": "PINK'S BAKERY",
-   "name": "Pink’s bakery",
-   "source": "fsq/5ca717ca67e5f2002c51cc8c"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012084878",
@@ -1978,13 +1852,6 @@
    "source": "node/4264472346"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012086177",
-   "was": "CARLA S LOOK",
-   "now": "CARLA'S LOOK",
-   "name": "Carla's Look",
-   "source": "node/2846858809"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012086455",
    "was": "HAPPY BULL",
    "now": "THE HAPPY BULL",
@@ -1999,22 +1866,15 @@
    "source": "node/2823878711"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012086813",
-   "was": "SUNDAY S",
-   "now": "SUNDAY'S",
-   "name": "Sunday's",
-   "source": "node/1712603255"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012086816",
-   "was": "CHUTIMA S THAI",
+   "was": "CHUTIMA'S THAI",
    "now": "CHUTIMA'S THAI FOOD HOUSE",
    "name": "Chutima's Thai Food House",
    "source": "node/4616222175"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012087018",
-   "was": "SPANNET CO",
+   "was": "SPANNET & CO",
    "now": "SPANNET & CO OOGADVISEUR",
    "name": "Spannet & Co Oogadviseur",
    "source": "fsq/4d5f97a85b276dcbe7f509c6"
@@ -2133,7 +1993,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012088455",
-   "was": "CUPS CHAPTERS",
+   "was": "CUPS & CHAPTERS",
    "now": "CUPS & CHAPTERS CAFE",
    "name": "Cups & Chapters Cafe",
    "source": "node/2848701180"
@@ -2221,13 +2081,6 @@
    "now": "FAYS THE BARBER",
    "name": "Fays the Barber",
    "source": "node/2364931838"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012089954",
-   "was": "YUAN S HOT POT",
-   "now": "YUAN'S HOT POT",
-   "name": "Yuan's Hot Pot",
-   "source": "node/2818166893"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012090063",
@@ -2356,13 +2209,6 @@
    "source": "node/2848299850"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012091684",
-   "was": "LUDWIG S DELI",
-   "now": "LUDWIG'S DELI",
-   "name": "Ludwig's Deli",
-   "source": "node/13319225419"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012091729",
    "was": "PARODONTOLOGIE",
    "now": "PARODONTOLOGIE PRAKTIJK",
@@ -2403,20 +2249,6 @@
    "now": "AMSTERDAM GRILL LAND",
    "name": "Amsterdam Grill Land",
    "source": "node/2848301278"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012092722",
-   "was": "SABINA S HAIRSHOP",
-   "now": "SABINA'S HAIRSHOP",
-   "name": "Sabina's hairshop",
-   "source": "node/2808523633"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012092764",
-   "was": "ZOET PEPER",
-   "now": "ZOET & PEPER",
-   "name": "Zoet & Peper",
-   "source": "node/2818062880"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012092775",
@@ -2489,13 +2321,6 @@
    "source": "node/1578695369"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012094050",
-   "was": "NO MAN S ART GALLERY",
-   "now": "NO MAN'S ART GALLERY",
-   "name": "No Man's Art Gallery",
-   "source": "node/2808553793"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012094082",
    "was": "VOOR WIND",
    "now": "VOOR DE WIND INTERIEUR",
@@ -2522,20 +2347,6 @@
    "now": "WG CAFE",
    "name": "WG Cafe",
    "source": "node/601508325"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012094430",
-   "was": "RICHEY S HAIRSTUDIO",
-   "now": "RICHEY'S HAIRSTUDIO",
-   "name": "Richey's Hairstudio",
-   "source": "node/7003385209"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012094524",
-   "was": "SAM S KOFFIE",
-   "now": "SAM'S KOFFIE",
-   "name": "Sam's Koffie",
-   "source": "node/12437674487"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012094732",
@@ -2567,17 +2378,10 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012095139",
-   "was": "POPPY S PIJP",
+   "was": "POPPY'S PIJP",
    "now": "POPPY'S DE PIJP",
    "name": "Poppy's de Pijp",
    "source": "node/11473944945"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012095170",
-   "was": "FRIENDS FOES",
-   "now": "FRIENDS & FOES",
-   "name": "Friends & Foes Amsterdam",
-   "source": "node/4051951350"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012095353",
@@ -2585,13 +2389,6 @@
    "now": "THINGS I LIKE THINGS I LOVE",
    "name": "Things I Like Things I Love",
    "source": "fsq/4fbfb5d2e4b0b559e900146d"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012095426",
-   "was": "FERRILI S",
-   "now": "FERRILI'S",
-   "name": "Ferrili's",
-   "source": "node/2816826762"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012095655",
@@ -2692,13 +2489,6 @@
    "source": "node/2816930731"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012097326",
-   "was": "RAYLEIGH",
-   "now": "RAYLEIGH & RAMSAY",
-   "name": "Rayleigh & Ramsay",
-   "source": "fsq/5f135bedf6267a35fd836c80"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012097731",
    "was": "T DIERENHOEKJE",
    "now": "'T DIERENHOEKJE",
@@ -2755,13 +2545,6 @@
    "source": "node/2818105116"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012098641",
-   "was": "WOLFF BEER",
-   "now": "WOLFF & BEER",
-   "name": "Wolff & Beer",
-   "source": "fsq/6a2ed51bc0ff3767d2532f96"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012098955",
    "was": "BAKING COMPANY",
    "now": "AMSTERDAM BAKING COMPANY",
@@ -2776,13 +2559,6 @@
    "source": "node/2819052969"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012099128",
-   "was": "JESSICA S HOOFDZAAK",
-   "now": "JESSICA'S HOOFDZAAK",
-   "name": "Jessica's Hoofdzaak",
-   "source": "node/4270404061"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012099265",
    "was": "KARDELEN",
    "now": "KARDELEN YAGMUR BEAUTY SALON",
@@ -2795,20 +2571,6 @@
    "now": "THE RING PIZZERIA & LUNCHROOM",
    "name": "The Ring pizzeria & lunchroom",
    "source": "node/2826203609"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012099365",
-   "was": "SHANTA S ROTI",
-   "now": "SHANTA'S ROTI'S AFHAALCENTER",
-   "name": "Shanta's Roti's Afhaalcenter",
-   "source": "node/2861998472"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012099560",
-   "was": "JEFFA S SCOOTERS",
-   "now": "JEFFA'S SCOOTERS",
-   "name": "Jeffa's Scooters",
-   "source": "node/13002041144"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012099620",
@@ -2888,13 +2650,6 @@
    "source": "node/2795486593"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012100916",
-   "was": "JAHAGIR S KITCHEN",
-   "now": "JAHAGIR'S KITCHEN",
-   "name": "Jahagir's Kitchen",
-   "source": "node/2816113558"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012100939",
    "was": "MOR TELECOM FINANCE",
    "now": "MOR TELECOM & FINANCE",
@@ -2951,13 +2706,6 @@
    "source": "node/12729261516"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012102216",
-   "was": "BUURMAN",
-   "now": "BUURMAN & BUURMAN EETWINKEL",
-   "name": "Buurman & Buurman Eetwinkel De With",
-   "source": "node/2814119489"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012102458",
    "was": "STERKLINIEK",
    "now": "STERKLINIEK DIERENARTSEN",
@@ -3007,13 +2755,6 @@
    "source": "node/2816951830"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012103663",
-   "was": "SUNDAY S",
-   "now": "SUNDAY'S",
-   "name": "Sunday's",
-   "source": "node/2816903629"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012103732",
    "was": "PIZZAPEZZI",
    "now": "PIZZA PEZZI",
@@ -3029,7 +2770,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012103802",
-   "was": "FRANK LYDIA S IJSSALON",
+   "was": "FRANK LYDIA'S IJSSALON",
    "now": "FRANK & LYDIA'S IJSSALON",
    "name": "Frank & Lydia's IJssalon",
    "source": "node/5830461375"
@@ -3147,13 +2888,6 @@
    "source": "node/2846850122"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012105972",
-   "was": "BASIC EXTREME",
-   "now": "BASIC & EXTREME",
-   "name": "Basic & Extreme",
-   "source": "node/12730987757"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012106052",
    "was": "FLOWERY",
    "now": "THE FLOWERY",
@@ -3245,13 +2979,6 @@
    "source": "node/12439100031"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012107743",
-   "was": "OUDER EN",
-   "now": "OUDER EN KINDCENTRUM",
-   "name": "Ouder en Kindcentrum",
-   "source": "fsq/57fcb34f498e3822f3b3a1c6"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012107767",
    "was": "RODAYNA",
    "now": "RODAYNA WASSALON",
@@ -3301,13 +3028,6 @@
    "source": "node/1556484511"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012109184",
-   "was": "OLIVER S",
-   "now": "OLIVER'S",
-   "name": "Oliver's",
-   "source": "node/5220611321"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012109461",
    "was": "MENORA",
    "now": "EETCAFÉ MENORA",
@@ -3343,13 +3063,6 @@
    "source": "fsq/64cfb535b22aae1012614dc1"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012110462",
-   "was": "SELMA S",
-   "now": "SELMA'S",
-   "name": "Selma's",
-   "source": "node/4294260140"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012110477",
    "was": "KAUFFMANN",
    "now": "KAUFFMANN FALAFEL & DRINKS",
@@ -3358,7 +3071,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012110500",
-   "was": "MARCO S",
+   "was": "MARCO'S",
    "now": "MARCO'S GROENTESPECIAALZAAK",
    "name": "Marco's Groentespeciaalzaak",
    "source": "node/1338117113"
@@ -3383,13 +3096,6 @@
    "now": "OSDORP KLEDINGREPARATIE",
    "name": "Osdorp Kledingreparatie",
    "source": "node/1992109480"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012111389",
-   "was": "YOYO S ICE CORNER",
-   "now": "YOYO'S ICE CORNER",
-   "name": "Yoyo's Ice Corner",
-   "source": "node/2818108619"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012111395",
@@ -3455,15 +3161,8 @@
    "source": "node/5804924769"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012112327",
-   "was": "SLEUTEL EN",
-   "now": "SLEUTEL EN DRANGER SERVICE",
-   "name": "Sleutel en Dranger Service Ootjers v.o.f.",
-   "source": "node/13715711530"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012112430",
-   "was": "LOGOPEDIE VOOR",
+   "was": "LOGOPEDIE",
    "now": "LOGOPEDIE VOOR STRUCTURELE",
    "name": "Logopedie voor Structurele Ontspanning",
    "source": "node/12851401375"
@@ -3519,7 +3218,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012113034",
-   "was": "SARAH JANE S",
+   "was": "SARAH JANE'S",
    "now": "SARAH JANE'S HAIRFASHION",
    "name": "Sarah Jane's Hairfashion",
    "source": "node/5827479099"
@@ -3537,13 +3236,6 @@
    "now": "LOT61 COFFEE ROASTERS",
    "name": "LOT61 Coffee Roasters",
    "source": "fsq/66af7741949cbd314c3f21fb"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012113386",
-   "was": "HUNTER S",
-   "now": "HUNTER'S",
-   "name": "Hunter's",
-   "source": "node/10589198689"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012113387",
@@ -3579,13 +3271,6 @@
    "now": "HERZEL KOL INTERNATIONAL HAIR",
    "name": "Herzel Kol International Hair Designer",
    "source": "node/11923120876"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012114104",
-   "was": "OLIVES MORE",
-   "now": "OLIVES & MORE",
-   "name": "Olives & More",
-   "source": "node/2810111268"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012114221",
@@ -3686,25 +3371,11 @@
    "source": "node/9913327507"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012115768",
-   "was": "CAI CAI",
-   "now": "CAI & CAI",
-   "name": "Cai & Cai",
-   "source": "node/734165823"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012115917",
    "was": "PUDU",
    "now": "PUDU CAFE",
    "name": "pudu cafe",
    "source": "fsq/6a08386150ac8143b38fff5a"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012115968",
-   "was": "TREVI S",
-   "now": "TREVI'S",
-   "name": "Trevi's",
-   "source": "node/3899082229"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012116023",
@@ -3768,13 +3439,6 @@
    "now": "HEADQUARTERS HAIR AND BEAUTY",
    "name": "Headquarters Hair and Beauty",
    "source": "fsq/4b3b87e4f964a520467525e3"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012116513",
-   "was": "LI S BEAUTY LOUNGE",
-   "now": "LI'S BEAUTY LOUNGE",
-   "name": "Li's Beauty Lounge",
-   "source": "node/12063319708"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012116526",
@@ -3861,20 +3525,6 @@
    "source": "node/9039148431"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012118011",
-   "was": "CLINIC LARA S",
-   "now": "CLINIC LARA'S",
-   "name": "Clinic Lara's",
-   "source": "node/12804183047"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012118115",
-   "was": "ANNIE S PLACE",
-   "now": "ANNIE'S PLACE",
-   "name": "Annie's Place",
-   "source": "node/2861998358"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012118181",
    "was": "HUISARTSENPRAK",
    "now": "HUISARTSENPRAKTIJK",
@@ -3908,13 +3558,6 @@
    "now": "CAFE MAURITS",
    "name": "Cafe Maurits",
    "source": "node/413624747"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012118480",
-   "was": "KIM S SO",
-   "now": "KIM'S SO",
-   "name": "Kim's So",
-   "source": "node/2826849939"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012118699",
@@ -3971,13 +3614,6 @@
    "now": "FIRM SPORT MASSAGE GALLERY",
    "name": "FIRM Sport Massage Gallery",
    "source": "node/2818736369"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012119480",
-   "was": "WENDY S KINDERKAPSALON",
-   "now": "WENDY'S KINDERKAPSALON",
-   "name": "Wendy's Kinderkapsalon",
-   "source": "node/2816953206"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012119682",
@@ -4085,13 +3721,6 @@
    "source": "node/2817834221"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012121118",
-   "was": "BOKA S",
-   "now": "BOKA'S",
-   "name": "Boka's",
-   "source": "node/12084583021"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012121273",
    "was": "FRATELLI D ITALIA",
    "now": "FRATELLI D'ITALIA",
@@ -4146,13 +3775,6 @@
    "now": "BAR BOTANIQUE CAFE TROPIQUE",
    "name": "Bar Botanique Cafe Tropique",
    "source": "node/31726005"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012122165",
-   "was": "WONNY S EETHUIS",
-   "now": "WONNY'S EETHUIS",
-   "name": "Wonny's Eethuis",
-   "source": "node/1300002688"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012122205",
@@ -4288,20 +3910,6 @@
    "source": "node/2846867639"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012124476",
-   "was": "ROBBA S HAIR DESIGN",
-   "now": "ROBBA'S HAIR DESIGN",
-   "name": "Robba's Hair Design",
-   "source": "node/4268735852"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012124494",
-   "was": "DOPEY S ELIXER",
-   "now": "DOPEY'S ELIXER",
-   "name": "Dopey's Elixer",
-   "source": "node/2506658548"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012124497",
    "was": "COLORS HOME",
    "now": "COLORS HOME SCHELTINGA WONEN",
@@ -4358,13 +3966,6 @@
    "source": "node/12750058730"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012125505",
-   "was": "GILL S",
-   "now": "GILL'S",
-   "name": "Gill's",
-   "source": "node/746910414"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012125756",
    "was": "SERRE",
    "now": "DE SERRE",
@@ -4407,20 +4008,6 @@
    "source": "node/2848622029"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012126450",
-   "was": "PEK KLEREN",
-   "now": "PEK&KLEREN",
-   "name": "Pek&Kleren",
-   "source": "node/2847191144"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012126789",
-   "was": "MADE S WARUNG",
-   "now": "MADE'S WARUNG",
-   "name": "Made's Warung",
-   "source": "node/4639582776"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012126811",
    "was": "AMSTERDAMS",
    "now": "AMSTERDAMS VLOERENCENTRUM",
@@ -4440,13 +4027,6 @@
    "now": "STOMERIJ PROPERSHOP",
    "name": "Stomerij Propershop",
    "source": "node/2848300906"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012127137",
-   "was": "XAVIERA S HAPPY HOUSE",
-   "now": "XAVIERA'S HAPPY HOUSE",
-   "name": "Xaviera's Happy House",
-   "source": "node/4449763691"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012127170",
@@ -4547,25 +4127,11 @@
    "source": "node/507913659"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012129863",
-   "was": "HUMMUS HABIBIS",
-   "now": "HUMMUS & HABIBIS",
-   "name": "Hummus & Habibis",
-   "source": "fsq/680ccf1ab60ff96a89f88d69"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012129919",
    "was": "PRIJS",
    "now": "COFFEESHOP DE PRIJS",
    "name": "Coffeeshop De Prijs",
    "source": "node/1538261143"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012129992",
-   "was": "LAUNDRY",
-   "now": "AMSTERDAM LAUNDRY",
-   "name": "Amsterdam Laundry",
-   "source": "fsq/5d03ceccc47cf9002ca6e755"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012130154",
@@ -4645,39 +4211,11 @@
    "source": "node/2847159734"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012132517",
-   "was": "OOG BRIL",
-   "now": "OOG & BRIL",
-   "name": "Oog & Bril",
-   "source": "node/2816826230"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012132656",
-   "was": "YEMAYA S VEGAN CORNER",
-   "now": "YEMAYA'S VEGAN CORNER",
-   "name": "Yemaya's Vegan Corner",
-   "source": "node/9051845389"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012132809",
    "was": "BUNK",
    "now": "BUNK RESTAURANT",
    "name": "Bunk Restaurant",
    "source": "node/7667608764"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012132891",
-   "was": "GLORIA S",
-   "now": "GLORIA'S",
-   "name": "Gloria's",
-   "source": "node/2506022419"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012132916",
-   "was": "RENATO S OSTERIA",
-   "now": "RENATO'S OSTERIA",
-   "name": "Renato's Osteria",
-   "source": "node/2817777876"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012132949",
@@ -4694,13 +4232,6 @@
    "source": "fsq/68fe326e03fb2f6f26022d8b"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012133087",
-   "was": "KENZA S BEAUTYROOM",
-   "now": "KENZA'S BEAUTYROOM",
-   "name": "Kenza's Beautyroom",
-   "source": "node/2814628055"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012133211",
    "was": "VAN DIJK CO",
    "now": "VAN DIJK & CO",
@@ -4713,27 +4244,6 @@
    "now": "CAFÉ TWEEDE THUYS",
    "name": "Café Tweede Thuys",
    "source": "node/7222044077"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012133377",
-   "was": "SIL S NATUURVLEES",
-   "now": "SIL'S NATUURVLEES",
-   "name": "Sil's Natuurvlees",
-   "source": "node/2811984964"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012133613",
-   "was": "BOY S",
-   "now": "BOY'S",
-   "name": "Boy's",
-   "source": "node/2788130540"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012133621",
-   "was": "KING S TAILOR",
-   "now": "KING'S TAILOR",
-   "name": "King's Tailor Amsterdam",
-   "source": "node/2814558103"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012133755",
@@ -4772,7 +4282,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012134132",
-   "was": "DANNY S BIKE",
+   "was": "DANNY'S BIKE",
    "now": "DANNY'S BIKE SHOP",
    "name": "Danny's Bike Shop",
    "source": "node/427989914"
@@ -4800,7 +4310,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012134678",
-   "was": "KARIN S",
+   "was": "KARIN'S",
    "now": "KARIN'S KLEDINGREPARATIE",
    "name": "Karin’s Kledingreparatie",
    "source": "fsq/59cfa58b6f706a36924ed311"
@@ -4835,7 +4345,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012135010",
-   "was": "HELIN S DONER",
+   "was": "HELIN'S DONER",
    "now": "HELIN'S DÖNER",
    "name": "Helin's Döner",
    "source": "node/8857065922"
@@ -4891,24 +4401,10 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012135866",
-   "was": "RON S",
+   "was": "RON'S",
    "now": "RON'S KRINGLOOPFIETSEN BEDRIJF",
    "name": "Ron's Kringloopfietsen Bedrijf",
    "source": "node/10940724176"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012136070",
-   "was": "SAB S DELI",
-   "now": "SAB'S DELI",
-   "name": "Sab's Deli",
-   "source": "node/2817924003"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012136095",
-   "was": "BERTRAM BROOD",
-   "now": "BERTRAM & BROOD",
-   "name": "Bertram & Brood",
-   "source": "fsq/4cdfba02df986ea89bd6e316"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012136254",
@@ -4958,13 +4454,6 @@
    "now": "HOTEL DE GOUDFAZANT",
    "name": "Hotel De Goudfazant",
    "source": "node/380792649"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012137243",
-   "was": "F F PARFUMERIE",
-   "now": "F&F PARFUMERIE",
-   "name": "F&F Parfumerie",
-   "source": "node/2364940128"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012137389",
@@ -5021,13 +4510,6 @@
    "now": "BAKKERIJ NOORD",
    "name": "Bakkerij Noord",
    "source": "node/2848703884"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012138110",
-   "was": "CHARLOTTE S HAARMODE",
-   "now": "CHARLOTTE'S HAARMODE",
-   "name": "Charlotte's Haarmode",
-   "source": "node/2277354592"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012138123",
@@ -5101,7 +4583,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012139630",
-   "was": "JOHNNY S PIZZA",
+   "was": "JOHNNY'S PIZZA",
    "now": "JOHNNY'S PIZZA EXPRESSE",
    "name": "Johnny's Pizza Expresse",
    "source": "fsq/4a27db24f964a5203f921fe3"
@@ -5247,13 +4729,6 @@
    "source": "node/2848620129"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012143018",
-   "was": "HOUSE OF",
-   "now": "THE HOUSE OF VILLEROY & BOCH",
-   "name": "The House of Villeroy & Boch",
-   "source": "fsq/537384bc11d2acf0ee057104"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012143036",
    "was": "ALLROUNDER",
    "now": "DE ALLROUNDER",
@@ -5310,25 +4785,11 @@
    "source": "node/2797339166"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012143777",
-   "was": "ATELIER KAP CO",
-   "now": "ATELIER KAP & CO",
-   "name": "Atelier Kap & Co.",
-   "source": "node/2817715721"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012143968",
    "was": "ATHENAEUM",
    "now": "ATHENAEUM BOEKHANDEL",
    "name": "Athenaeum Boekhandel Van Rossum",
    "source": "node/2816830917"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012144008",
-   "was": "NINI S COFFEEBAR",
-   "now": "NINI'S COFFEEBAR",
-   "name": "Nini's Coffeebar",
-   "source": "node/393225833"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012144205",
@@ -5408,25 +4869,11 @@
    "source": "node/12565719901"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012145523",
-   "was": "ANTONIO S BARBERSHOP",
-   "now": "ANTONIO'S BARBERSHOP",
-   "name": "Antonio's Barbershop",
-   "source": "node/12844412212"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012145558",
    "was": "KAAIMAN",
    "now": "CAFÉ DE KAAIMAN",
    "name": "Café de Kaaiman",
    "source": "node/11767364820"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012145777",
-   "was": "MORRIS BELLA",
-   "now": "MORRIS & BELLA",
-   "name": "Morris & Bella",
-   "source": "node/2788130173"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012145798",
@@ -5479,7 +4926,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012146877",
-   "was": "JOHNNY MARCIA",
+   "was": "JOHNNY & MARCIA",
    "now": "BAKKERIJ JOHNNY & MARCIA",
    "name": "Bakkerij Johnny & Marcia van der Horst",
    "source": "fsq/4dd388302271d21ebd3e6eb6"
@@ -5490,13 +4937,6 @@
    "now": "SALOMAO JUNIOR MASSAGE",
    "name": "Salomao Junior Massage",
    "source": "fsq/5b156fcdad910e002c995a8d"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012147193",
-   "was": "MARIO S PASTA",
-   "now": "MARIO'S PASTA",
-   "name": "Mario’s Pasta",
-   "source": "fsq/6a02491b74edbe387952c476"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012147298",
@@ -5528,7 +4968,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012147836",
-   "was": "LIGNE S",
+   "was": "LIGNE'S",
    "now": "LIGNE 'S' COIFFURES",
    "name": "Ligne 'S' Coiffures",
    "source": "fsq/4cffb9d275d3236accc3e6f7"
@@ -5553,13 +4993,6 @@
    "now": "BAKKERIJ WESTERPARK",
    "name": "Bakkerij Westerpark",
    "source": "node/920527911"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012148098",
-   "was": "SJOERD VAN",
-   "now": "SJOERD VAN WILLES & ZONEN",
-   "name": "Sjoerd van Willes & Zonen",
-   "source": "node/2848472228"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012148220",
@@ -5665,20 +5098,6 @@
    "now": "DE VERANDA",
    "name": "de Veranda",
    "source": "node/420564566"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012149847",
-   "was": "BILL S BURGER JOINT",
-   "now": "BILL'S BURGER JOINT",
-   "name": "Bill's burger joint",
-   "source": "node/2814628373"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012149861",
-   "was": "TOURS TICKETS",
-   "now": "TOURS & TICKETS",
-   "name": "Tours & Tickets",
-   "source": "node/11497907383"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012149865",
@@ -5808,7 +5227,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012152325",
-   "was": "NEIGHBOUR S MAGNOLIA",
+   "was": "NEIGHBOUR'S MAGNOLIA",
    "now": "THE NEIGHBOUR'S MAGNOLIA",
    "name": "The Neighbour's Magnolia",
    "source": "node/2816318158"
@@ -5826,13 +5245,6 @@
    "now": "YÊN DINING BAR",
    "name": "Yên Dining Bar",
    "source": "node/2817559364"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012152369",
-   "was": "BANG OLUFSEN",
-   "now": "BANG & OLUFSEN",
-   "name": "Bang & Olufsen",
-   "source": "node/2816569420"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012152384",
@@ -5975,11 +5387,11 @@
    "source": "node/12750067590"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012153142",
-   "was": "POKE PERFECT",
-   "now": "POKÉ PERFECT",
-   "name": "Poké Perfect",
-   "source": "node/1578739479"
+   "pand": "NL.IMBAG.Pand.0363100012153157",
+   "was": "STUDIO'S",
+   "now": "STUDIO S",
+   "name": "Studio S",
+   "source": "node/2348245298"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012153186",
@@ -6022,20 +5434,6 @@
    "now": "MIUZ GELATO ARTIGIANALE",
    "name": "Miuz Gelato Artigianale",
    "source": "node/2810111108"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012153352",
-   "was": "FONDUE FONDUE",
-   "now": "FONDUE & FONDUE",
-   "name": "Fondue & Fondue",
-   "source": "node/2810154190"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012153354",
-   "was": "FLO S APPETIZING",
-   "now": "FLO'S APPETIZING",
-   "name": "Flo's Appetizing",
-   "source": "node/4899547623"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012153465",
@@ -6136,32 +5534,11 @@
    "source": "node/2814047414"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012154044",
-   "was": "KOFFIE",
-   "now": "KOFFIE & KRINGLOOP",
-   "name": "Koffie & Kringloop",
-   "source": "fsq/666ac15e086df368b678f603"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012154066",
-   "was": "LA CUCINA DI",
-   "now": "LA CUCINA DI NONNA FRANCESCA",
-   "name": "La cucina di Nonna Francesca",
-   "source": "node/2816952595"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012154106",
    "was": "MANSRO",
    "now": "CAFÉ MANSRO",
    "name": "Café Mansro",
    "source": "node/2506127777"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012154207",
-   "was": "SAEED S CURRY HOUSE",
-   "now": "SAEED'S CURRY HOUSE",
-   "name": "Saeed's Curry House",
-   "source": "node/12437544847"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012154287",
@@ -6332,25 +5709,11 @@
    "source": "way/44451354"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012155417",
-   "was": "ONLY DIVA S",
-   "now": "ONLY DIVA'S",
-   "name": "Only Diva's",
-   "source": "node/11395775540"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012155420",
    "was": "NOTENSHOP",
    "now": "DE NOTENSHOP DAAMEN",
    "name": "De Notenshop Daamen",
    "source": "fsq/5298baeb498e88e3a455596f"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012155454",
-   "was": "RENZO S",
-   "now": "RENZO'S",
-   "name": "Renzo's",
-   "source": "node/2925632301"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012155509",
@@ -6361,17 +5724,10 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012155538",
-   "was": "FRODA S",
+   "was": "FRODA'S",
    "now": "FRODA'S SOURDOUGH FOCACCIA",
    "name": "Froda's - Sourdough Focaccia",
    "source": "fsq/6a24075e72ad7e52db97beb0"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012155579",
-   "was": "IDO S CUTTING CREW",
-   "now": "IDO'S CUTTING CREW",
-   "name": "Ido's Cutting Crew",
-   "source": "node/2817535304"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012155595",
@@ -6416,13 +5772,6 @@
    "source": "node/2348208251"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012155825",
-   "was": "MONTI S WORLD",
-   "now": "MONTI'S WORLD",
-   "name": "Monti's World",
-   "source": "node/2817611127"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012155829",
    "was": "BAR ULFET",
    "now": "CAFÉ BAR ÜLFET",
@@ -6437,46 +5786,11 @@
    "source": "node/2512986099"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012155857",
-   "was": "BETTY S BOOPS",
-   "now": "BETTY'S BOOPS",
-   "name": "Betty's Boops",
-   "source": "node/2817613380"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012155894",
    "was": "EULER ROCHA",
    "now": "EULER ROCHA DENTISTA",
    "name": "Euler Rocha - Dentista",
    "source": "fsq/5ab9f240e179102f681dd721"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012155901",
-   "was": "ZAZA S",
-   "now": "ZAZA'S",
-   "name": "Zaza's",
-   "source": "node/2248092355"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012155910",
-   "was": "ROSE VANILLA",
-   "now": "ROSE & VANILLA",
-   "name": "Rose & Vanilla",
-   "source": "node/12224158969"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012155914",
-   "was": "PERRY S EETHUIS",
-   "now": "PERRY'S EETHUIS",
-   "name": "Perry's Eethuis",
-   "source": "node/2817716456"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012155934",
-   "was": "LARRY S",
-   "now": "LARRY'S",
-   "name": "Larry's",
-   "source": "node/2809777639"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012156024",
@@ -6491,13 +5805,6 @@
    "now": "THUIS AAN DE AMSTEL",
    "name": "tHuis aan de Amstel",
    "source": "node/2801420145"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012156028",
-   "was": "INS OUTS",
-   "now": "INS & OUTS",
-   "name": "Ins & Outs",
-   "source": "fsq/4c44217cda2176b0a6b9627a"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012156029",
@@ -6661,13 +5968,6 @@
    "source": "node/2817713283"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012156682",
-   "was": "ROOTS RISE",
-   "now": "ROOTS & RISE",
-   "name": "Roots & Rise",
-   "source": "node/1578702308"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012156705",
    "was": "DIERENKLINIEK",
    "now": "DIERENKLINIEK VONDELPARK",
@@ -6680,13 +5980,6 @@
    "now": "DE JAPANNER",
    "name": "De Japanner",
    "source": "node/9207039660"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012156758",
-   "was": "FLOWERS POWERS",
-   "now": "FLOWERS & POWERS",
-   "name": "Flowers & Powers",
-   "source": "node/8482168109"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012156811",
@@ -6732,7 +6025,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012157002",
-   "was": "PATISSERIE VAN",
+   "was": "PATISSERIE",
    "now": "PATISSERIE VAN AVEZAATH BEUNE",
    "name": "Patisserie Van Avezaath Beune",
    "source": "fsq/4c0e27d37189c928f1f8d7b6"
@@ -6767,7 +6060,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012157275",
-   "was": "ZADIG VOLTAIRE",
+   "was": "ZADIG&VOLTAIRE",
    "now": "ZADIG & VOLTAIRE",
    "name": "Zadig & Voltaire",
    "source": "node/4706702940"
@@ -6829,13 +6122,6 @@
    "source": "node/2808998019"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012157455",
-   "was": "HAIR WIGS",
-   "now": "HAIR WIGS & COSMETICS CENTRE",
-   "name": "Hair- Wigs & Cosmetics Centre",
-   "source": "node/2817612825"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012157470",
    "was": "ROXY",
    "now": "COFFEESHOP ROXY",
@@ -6890,13 +6176,6 @@
    "now": "BRUT DE MER",
    "name": "Brut de Mer",
    "source": "node/2506067900"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012157585",
-   "was": "DRIPPY S",
-   "now": "DRIPPY'S",
-   "name": "Drippy's",
-   "source": "node/2817610128"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012157643",
@@ -6983,25 +6262,11 @@
    "source": "node/12750110534"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012158003",
-   "was": "FRITES FRITES",
-   "now": "FRITES & FRITES",
-   "name": "Frites & Frites",
-   "source": "node/12468019132"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012158020",
    "was": "ONS",
    "now": "CAFÉ ONS",
    "name": "Café Ons",
    "source": "way/1212388517"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012158049",
-   "was": "JUTKA RISKA",
-   "now": "JUTKA & RISKA",
-   "name": "Jutka & Riska",
-   "source": "node/11411992894"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012158054",
@@ -7016,13 +6281,6 @@
    "now": "DÖNER VAN OOST",
    "name": "Döner van Oost",
    "source": "node/12437575681"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012158112",
-   "was": "ERIK S DELICATESSEN",
-   "now": "ERIK'S DELICATESSEN",
-   "name": "Erik's Delicatessen",
-   "source": "node/2095611816"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012158113",
@@ -7046,15 +6304,8 @@
    "source": "fsq/6308d22362e99328be0995ac"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012158174",
-   "was": "TJIN S",
-   "now": "TJIN'S",
-   "name": "Tjin's",
-   "source": "node/2506127775"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012158181",
-   "was": "YONA S KIDS CUTS",
+   "was": "YONA'S KIDS CUTS",
    "now": "YONA'S KIDS&CUTS",
    "name": "Yona's Kids&Cuts",
    "source": "node/9161172183"
@@ -7117,7 +6368,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012158348",
-   "was": "S I C A",
+   "was": "S I C",
    "now": "SICA",
    "name": "S.I.C.A.",
    "source": "node/12754327107"
@@ -7149,13 +6400,6 @@
    "now": "DE MARKT",
    "name": "De Markt",
    "source": "node/2817610666"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012158662",
-   "was": "CRAFT DRAFT",
-   "now": "CRAFT & DRAFT",
-   "name": "Craft & Draft",
-   "source": "node/2810154191"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012158694",
@@ -7222,7 +6466,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012158922",
-   "was": "LION S HEAD BREWERY",
+   "was": "LION'S HEAD BREWERY",
    "now": "LION'S HEAD RESTAURANT",
    "name": "Lion's Head Restaurant & Brewery",
    "source": "node/11757698169"
@@ -7264,7 +6508,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012158985",
-   "was": "N N STOFFEN",
+   "was": "N & N STOFFEN",
    "now": "N&N STOFFEN",
    "name": "N&N Stoffen",
    "source": "node/2817556681"
@@ -7326,32 +6570,11 @@
    "source": "node/2817611276"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012159231",
-   "was": "YUAN S HOT POT",
-   "now": "YUAN'S HOT POT",
-   "name": "Yuan's Hot Pot",
-   "source": "node/2165936476"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012159249",
    "was": "CABRON",
    "now": "CABRÓN",
    "name": "Cabrón",
    "source": "node/2817557213"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012159284",
-   "was": "SASKIA S HUISKAMER",
-   "now": "SASKIA'S HUISKAMER",
-   "name": "Saskia's Huiskamer",
-   "source": "node/2817513820"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012159331",
-   "was": "LEONARDO S RAVIOLI BAR",
-   "now": "LEONARDO'S RAVIOLI BAR",
-   "name": "Leonardo's Ravioli Bar",
-   "source": "node/2817614004"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012159334",
@@ -7361,18 +6584,18 @@
    "source": "node/2506067247"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012159398",
-   "was": "HAQ S INTERNATIONAL",
-   "now": "HAQ'S INTERNATIONAL",
-   "name": "HAQ's International",
-   "source": "node/2827539555"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012159407",
    "was": "IKINARI",
    "now": "IKINARI COFFEE",
    "name": "Ikinari Coffee",
    "source": "node/13624885601"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012159424",
+   "was": "JUST RIDE",
+   "now": "JUST RIDE ON",
+   "name": "Just Ride On",
+   "source": "node/867507880"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012159426",
@@ -7383,7 +6606,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012159440",
-   "was": "D L",
+   "was": "D&L",
    "now": "COFFEESHOP D&L",
    "name": "Coffeeshop D&L",
    "source": "node/2506133344"
@@ -7411,17 +6634,10 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012159529",
-   "was": "L ENTRECOTE ET",
+   "was": "L ENTRECOTE",
    "now": "L'ENTRECOTE ET LES DAMES",
    "name": "L'Entrecote et les dames",
    "source": "node/2816521205"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012159533",
-   "was": "ESTHER S COOKERY",
-   "now": "ESTHER'S COOKERY",
-   "name": "Esther's Cookery",
-   "source": "node/2817454379"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012159547",
@@ -7537,7 +6753,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012160055",
-   "was": "CAN S BUNS",
+   "was": "CAN'S BUNS",
    "now": "ÇAN'S BUNS",
    "name": "Çan's Buns",
    "source": "node/2817556671"
@@ -7586,17 +6802,10 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012160301",
-   "was": "NAN WIJN EN",
+   "was": "NAN WIJN",
    "now": "NAN WIJN EN RELATIEGESCHENKEN",
    "name": "Nan Wijn En Relatiegeschenken",
    "source": "node/2816320502"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012160305",
-   "was": "BA SH",
-   "now": "BA&SH",
-   "name": "Ba&sh",
-   "source": "node/11273948930"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012160310",
@@ -7611,13 +6820,6 @@
    "now": "DE BESTE PRINTSHOP",
    "name": "De Beste Printshop",
    "source": "node/2817534319"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012160374",
-   "was": "SAMUEL S",
-   "now": "SAMUEL'S",
-   "name": "Samuel's",
-   "source": "node/2506128645"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012160429",
@@ -7669,13 +6871,6 @@
    "source": "node/2817534254"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012160710",
-   "was": "MARIJKE S GUESTROOM",
-   "now": "MARIJKE'S GUESTROOM",
-   "name": "Marijke's guestroom",
-   "source": "node/2827528318"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012160716",
    "was": "KLEDINGREPARAT",
    "now": "KLEDINGREPARATIE STOMERIJ",
@@ -7697,15 +6892,8 @@
    "source": "node/9036429964"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012160800",
-   "was": "MACEY S",
-   "now": "MACEY'S",
-   "name": "Macey's",
-   "source": "node/8932661541"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012160805",
-   "was": "CRAFT PASTRY",
+   "was": "CRAFT & PASTRY",
    "now": "CRAFT COFFEE & PASTRY",
    "name": "Craft Coffee & Pastry",
    "source": "node/2817508090"
@@ -7844,13 +7032,6 @@
    "source": "node/2809440820"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012161539",
-   "was": "SOWIESO ETEN",
-   "now": "SOWIESO ETEN&DRINKEN",
-   "name": "sOwiesO eten&drinken",
-   "source": "fsq/50fb31e6e4b05d9128ecfda2"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012161569",
    "was": "TOVERBAL",
    "now": "DE TOVERBAL",
@@ -7870,13 +7051,6 @@
    "now": "DE TOOG",
    "name": "De Toog",
    "source": "node/850593997"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012161628",
-   "was": "LARA HAIR AND",
-   "now": "LARA HAIR AND BEAUTY COSMETICS",
-   "name": "Lara Hair and Beauty Cosmetics",
-   "source": "node/2348193874"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012161630",
@@ -7998,13 +7172,6 @@
    "source": "node/12925558936"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012161918",
-   "was": "VOYEUR BY",
-   "now": "VOYEUR BY KAOSZ ATELIER",
-   "name": "Voyeur by Kaosz Atelier",
-   "source": "node/2817536597"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012161987",
    "was": "ZUID",
    "now": "SLAGERIJ ZUID",
@@ -8041,17 +7208,10 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012162257",
-   "was": "FLOOR S",
+   "was": "FLOOR'S",
    "now": "FLOOR'S CATERING",
    "name": "Floor's Catering",
    "source": "fsq/4a75ca65f964a5204ae11fe3"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012162270",
-   "was": "NICO S TRATTORIA",
-   "now": "NICO'S TRATTORIA",
-   "name": "Nico's Trattoria",
-   "source": "node/2364927923"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012162281",
@@ -8103,20 +7263,6 @@
    "source": "node/2625995268"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012162627",
-   "was": "ORESTI S TAVERNA",
-   "now": "ORESTI'S TAVERNA",
-   "name": "Oresti's Taverna",
-   "source": "node/2809443988"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012162637",
-   "was": "DOLCE GABBANA",
-   "now": "DOLCE & GABBANA",
-   "name": "Dolce & Gabbana",
-   "source": "node/4706702948"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012162766",
    "was": "ITALIANO GUSTATIO",
    "now": "RISTORANTE ITALIANO GUSTATIO",
@@ -8139,7 +7285,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012162858",
-   "was": "WASSERETTE VAN",
+   "was": "WASSERETTE",
    "now": "WASSERETTE VAN BEUNINGEN",
    "name": "Wasserette van Beuningen",
    "source": "fsq/4ce780330f196dcb11073fae"
@@ -8167,7 +7313,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012162941",
-   "was": "WOOF ME DOG",
+   "was": "WOOF & ME DOG",
    "now": "WOOF & ME DOG CAFE",
    "name": "Woof & Me Dog Cafe",
    "source": "node/13135693498"
@@ -8206,20 +7352,6 @@
    "now": "HET PAVILJOEN",
    "name": "Het Paviljoen",
    "source": "node/10178608272"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012163107",
-   "was": "RICARDO S",
-   "now": "RICARDO'S",
-   "name": "Ricardo's",
-   "source": "node/2348193876"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012163129",
-   "was": "MAMAS TAPAS",
-   "now": "MAMAS & TAPAS",
-   "name": "Mamas & Tapas",
-   "source": "node/2809593568"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012163134",
@@ -8271,13 +7403,6 @@
    "source": "node/393146305"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012163378",
-   "was": "NURA S BEAUTY",
-   "now": "NURA'S BEAUTY",
-   "name": "Nura's Beauty",
-   "source": "node/12693324382"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012163436",
    "was": "ZUID TAILORING",
    "now": "ZUID STOMERIJEN & TAILORING",
@@ -8286,7 +7411,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012163440",
-   "was": "RENZO S",
+   "was": "RENZO'S",
    "now": "RENZO'S DELICATESSEN",
    "name": "Renzo's Delicatessen",
    "source": "fsq/607af37909b5fb67b7bb3015"
@@ -8304,13 +7429,6 @@
    "now": "CAFE ORANJE",
    "name": "Cafe Oranje",
    "source": "node/504265769"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012163573",
-   "was": "BEAUTY BY",
-   "now": "BEAUTY BY MEGAN",
-   "name": "Beauty By Megan",
-   "source": "fsq/57190b38498e3ef5eb2efe0b"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012163578",
@@ -8426,7 +7544,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012163978",
-   "was": "LOUNGE L A",
+   "was": "LOUNGE L",
    "now": "LOUNGE CAFE LA",
    "name": "Lounge Cafe L.A.",
    "source": "node/8736208911"
@@ -8486,13 +7604,6 @@
    "now": "BAR RISTORANTE GALLIZIA",
    "name": "Bar Ristorante Gallizia",
    "source": "node/10969865077"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012164219",
-   "was": "TER BEEN VAN",
-   "now": "TER BEEN & VAN DER HEIDE",
-   "name": "Ter Been & van der Heide",
-   "source": "fsq/51c5d9bb498e0d1d93ca67a5"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012164269",
@@ -8587,7 +7698,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012164493",
-   "was": "MARGO S BELLAMY",
+   "was": "MARGO'S BELLAMY",
    "now": "MARGO'S AMSTERDAM BELLAMY",
    "name": "MARGO'S Amsterdam Bellamy",
    "source": "node/12218256601"
@@ -8605,13 +7716,6 @@
    "now": "SAFFRAAN AAN DE AMSTEL",
    "name": "Saffraan aan de Amstel",
    "source": "node/5024655629"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012164539",
-   "was": "OLIVE COOKIE",
-   "now": "OLIVE & COOKIE",
-   "name": "Olive & Cookie",
-   "source": "node/2817455676"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012164636",
@@ -8696,13 +7800,6 @@
    "now": "AFHAALCENTRUM TERANG BOELAN",
    "name": "Afhaalcentrum Terang Boelan",
    "source": "node/11191690178"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012165036",
-   "was": "MAIL FEMALE",
-   "now": "MAIL & FEMALE",
-   "name": "Mail & Female",
-   "source": "node/2737950284"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012165053",
@@ -8817,13 +7914,6 @@
    "source": "node/2816414704"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012165352",
-   "was": "DOLCE GABBANA",
-   "now": "DOLCE & GABBANA",
-   "name": "Dolce & Gabbana",
-   "source": "node/4706702954"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012165360",
    "was": "WIT AMBACHTELIJKE",
    "now": "DE WIT AMBACHTELIJKE SLAGER",
@@ -8859,13 +7949,6 @@
    "source": "node/10790684133"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012165567",
-   "was": "BRITTON S",
-   "now": "BRITTON'S",
-   "name": "Britton's",
-   "source": "node/2817630058"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012165614",
    "was": "KLEINE LOKAAL",
    "now": "HET KLEINE LOKAAL",
@@ -8878,13 +7961,6 @@
    "now": "BASKÈTS",
    "name": "Baskèts",
    "source": "node/3899063072"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012165739",
-   "was": "VAN CLEEF",
-   "now": "VAN CLEEF & ARPELS",
-   "name": "Van Cleef & Arpels (Amsterdam – P.C. Hooftstraat)",
-   "source": "fsq/6a74d96ac5fb9f02d8c76c9a"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012165749",
@@ -8909,7 +7985,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012165798",
-   "was": "L ENTRECOTE ET",
+   "was": "L ENTRECOTE",
    "now": "L'ENTRECOTE ET LES DAMES",
    "name": "L'Entrecote et les dames",
    "source": "node/2816521205"
@@ -8951,7 +8027,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012165931",
-   "was": "O DONNELL S",
+   "was": "O DONNELL'S",
    "now": "O'DONNELL'S",
    "name": "O'Donnell's",
    "source": "node/2506017794"
@@ -9006,22 +8082,8 @@
    "source": "node/11122045951"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012166100",
-   "was": "PIZZA TAXI DA",
-   "now": "PIZZA TAXI DA PAOLO & SEBA",
-   "name": "Pizza Taxi Da Paolo & Seba",
-   "source": "node/332642301"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012166101",
-   "was": "SUNDAY S",
-   "now": "SUNDAY'S",
-   "name": "Sunday's",
-   "source": "node/2817517215"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012166111",
-   "was": "GEORGE W P A",
+   "was": "GEORGE W P",
    "now": "GEORGE WPA",
    "name": "George W.P.A.",
    "source": "node/4307362198"
@@ -9083,13 +8145,6 @@
    "source": "node/13289096188"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012166482",
-   "was": "ANNA S OPTIEK",
-   "now": "ANNA'S OPTIEK",
-   "name": "Anna's Optiek",
-   "source": "node/2363281644"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012166484",
    "was": "T PODIUM",
    "now": "CAFE 'T PODIUM",
@@ -9137,13 +8192,6 @@
    "now": "JUWELIER KENNETH",
    "name": "Juwelier Kenneth",
    "source": "node/2817556652"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012166652",
-   "was": "ZIJLSTRA S IJZERWAREN",
-   "now": "ZIJLSTRA'S IJZERWAREN",
-   "name": "Zijlstra's IJzerwaren",
-   "source": "node/11304020170"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012166730",
@@ -9210,7 +8258,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012166982",
-   "was": "GEORGE W P A",
+   "was": "GEORGE W P",
    "now": "GEORGE WPA",
    "name": "George W.P.A.",
    "source": "node/4307362198"
@@ -9245,7 +8293,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012167234",
-   "was": "STONE S",
+   "was": "STONE'S",
    "now": "STONE'S COFFEESHOP",
    "name": "Stone’s Coffeeshop",
    "source": "node/2506629001"
@@ -9263,13 +8311,6 @@
    "now": "ÖZ YILDIZ",
    "name": "Öz Yildiz",
    "source": "node/2348245297"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012167250",
-   "was": "YUAN S HOT POT",
-   "now": "YUAN'S HOT POT",
-   "name": "Yuan's Hot Pot",
-   "source": "node/2165936476"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012167299",
@@ -9307,13 +8348,6 @@
    "source": "node/10804565709"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012167503",
-   "was": "RAG BONE",
-   "now": "RAG & BONE",
-   "name": "rag & bone",
-   "source": "fsq/688cda5dc13c4c10060f5e0d"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012167504",
    "was": "PINDAKAASWINKE",
    "now": "DE PINDAKAASWINKEL",
@@ -9336,7 +8370,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012167515",
-   "was": "O REILLY S",
+   "was": "O REILLY'S",
    "now": "O'REILLY'S",
    "name": "o'reilly's",
    "source": "node/4648726258"
@@ -9363,25 +8397,11 @@
    "source": "fsq/5db5fc54f4e2210008d6d005"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012167575",
-   "was": "PULL BEAR",
-   "now": "PULL & BEAR",
-   "name": "Pull & Bear",
-   "source": "node/2724000450"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012167604",
    "was": "BRUENS ANTIQUAIR",
    "now": "BRUENS ANTIQUAIR & JUWELIER",
    "name": "Bruens Antiquair & Juwelier",
    "source": "node/10891561775"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012167608",
-   "was": "FERN S GUITARS",
-   "now": "FERN'S GUITARS",
-   "name": "Fern's Guitars",
-   "source": "node/2737956344"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012167628",
@@ -9403,6 +8423,13 @@
    "now": "ARCHITECTURA & NATURA",
    "name": "Architectura & Natura",
    "source": "node/2061794303"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012167658",
+   "was": "PHO",
+   "now": "PHO LE",
+   "name": "Pho Le",
+   "source": "node/12117273194"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012167663",
@@ -9524,13 +8551,6 @@
    "source": "node/10922165567"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012167821",
-   "was": "OMA S FRIET",
-   "now": "OMA'S FRIET",
-   "name": "Oma's Friet Amsterdam",
-   "source": "node/10922165564"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012167833",
    "was": "STUDIO W A T",
    "now": "STUDIO WAT",
@@ -9566,13 +8586,6 @@
    "source": "node/2724249320"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012167914",
-   "was": "RENE S CROISSANTS",
-   "now": "RENE'S CROISSANTS",
-   "name": "Rene's Croissants",
-   "source": "node/2724249675"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012167926",
    "was": "POOLBAR",
    "now": "THE POOLBAR",
@@ -9585,13 +8598,6 @@
    "now": "GRILLROOM SHOARMA HILAL",
    "name": "Grillroom Shoarma \"Hilal\"",
    "source": "node/3400742540"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012167963",
-   "was": "MELLY S STROOPWAFELS",
-   "now": "MELLY'S STROOPWAFELS",
-   "name": "Melly's Stroopwafels",
-   "source": "node/2721722611"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012167965",
@@ -9692,20 +8698,6 @@
    "source": "node/4212657872"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012168132",
-   "was": "SEBASTIAN S",
-   "now": "SEBASTIAN'S",
-   "name": "Sebastian's",
-   "source": "node/2721354834"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012168170",
-   "was": "FREDDY S BAR",
-   "now": "FREDDY'S BAR",
-   "name": "Freddy's bar",
-   "source": "node/4212686670"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012168174",
    "was": "KATOEN",
    "now": "CAFÉ KATOEN",
@@ -9790,13 +8782,6 @@
    "source": "node/4194048115"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012168323",
-   "was": "BAR DU",
-   "now": "BAR DU CHAMPAGNE",
-   "name": "Bar Du Champagne",
-   "source": "fsq/62ade86cab3bde25c26e8dec"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012168331",
    "was": "BIG APPLE",
    "now": "THE BIG APPLE",
@@ -9825,13 +8810,6 @@
    "source": "node/10672646213"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012168349",
-   "was": "TOMMY HILFIGER",
-   "now": "TOMMY HILFIGER SHOWROOM",
-   "name": "Tommy Hilfiger Showroom",
-   "source": "fsq/4f8541fae4b0a3bc15d49859"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012168373",
    "was": "FJALLRAVEN",
    "now": "FJÄLLRÄVEN",
@@ -9844,13 +8822,6 @@
    "now": "PW AKKERMAN",
    "name": "P.W. Akkerman",
    "source": "node/2724219998"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012168383",
-   "was": "ADAM SIAM",
-   "now": "ADAM & SIAM",
-   "name": "Adam & Siam",
-   "source": "node/2724220545"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012168399",
@@ -9909,13 +8880,6 @@
    "source": "node/1310974709"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012168503",
-   "was": "TRATTORIA THAT S AMORE",
-   "now": "TRATTORIA THAT'S AMORE",
-   "name": "Trattoria That's Amore",
-   "source": "node/11945638127"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012168506",
    "was": "PHONE LAB",
    "now": "THE PHONE LAB",
@@ -9956,13 +8920,6 @@
    "now": "THE ENGLISH HATTER",
    "name": "The English Hatter",
    "source": "node/2724038873"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012168557",
-   "was": "LUK S SCHOENMAKERIJ",
-   "now": "LUK'S SCHOENMAKERIJ",
-   "name": "Luk's schoenmakerij",
-   "source": "node/13529673068"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012168570",
@@ -10168,13 +9125,6 @@
    "source": "node/2721941984"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012169022",
-   "was": "PULITZER S BAR",
-   "now": "PULITZER'S BAR",
-   "name": "Pulitzer's Bar",
-   "source": "node/6491481207"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012169037",
    "was": "PIPE",
    "now": "AMSTERDAM PIPE SHOP",
@@ -10236,6 +9186,13 @@
    "now": "DE SALON",
    "name": "De Salon",
    "source": "node/2721938148"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012169212",
+   "was": "PROPERTY",
+   "now": "PROPERTY OF",
+   "name": "Property Of...",
+   "source": "node/2725878508"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012169228",
@@ -10357,13 +9314,6 @@
    "source": "node/2720875568"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012169400",
-   "was": "GREEN FARMER S",
-   "now": "GREEN FARMER'S",
-   "name": "Green Farmer's",
-   "source": "node/10866005299"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012169401",
    "was": "RAKANG THAI",
    "now": "RAKANG THAÏ RESTAURANT",
@@ -10413,13 +9363,6 @@
    "source": "node/11191732048"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012169496",
-   "was": "66 CHINESE",
-   "now": "66 CHINESE RESTAURANT & HOTPOT",
-   "name": "66 Chinese Restaurant & Hotpot Bar",
-   "source": "fsq/6754929e07145062f6a9f331"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012169499",
    "was": "ODDER SIDE",
    "now": "THE ODDER SIDE",
@@ -10453,13 +9396,6 @@
    "now": "THE LUNCH CLUB",
    "name": "The Lunch Club",
    "source": "node/2925736201"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012169539",
-   "was": "JUTKA RISKA",
-   "now": "JUTKA & RISKA",
-   "name": "Jutka & Riska",
-   "source": "node/1223057254"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012169540",
@@ -10616,20 +9552,6 @@
    "source": "node/565692994"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012169780",
-   "was": "WARIE S THAI FOOD",
-   "now": "WARIE'S THAI FOOD",
-   "name": "Warie's Thai Food",
-   "source": "node/2531817767"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012169781",
-   "was": "TIME STYLE",
-   "now": "TIME & STYLE",
-   "name": "Time & Style",
-   "source": "fsq/5960de5c1ffe971b40b0a3e7"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012169784",
    "was": "AND JUST LIKE",
    "now": "AND JUST LIKE THAT",
@@ -10693,13 +9615,6 @@
    "source": "node/2721831423"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012169966",
-   "was": "DAVIE S",
-   "now": "DAVIE'S",
-   "name": "Davie's",
-   "source": "node/11377616764"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012170046",
    "was": "NIEUWE LELIE",
    "now": "DE NIEUWE LELIE",
@@ -10733,13 +9648,6 @@
    "now": "GALERIE CAROLIEN O'BREEN",
    "name": "Galerie Carolien O'Breen",
    "source": "node/12919288582"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012170138",
-   "was": "SANTI SANTINI",
-   "now": "SANTI & SANTINI",
-   "name": "Santi & Santini",
-   "source": "fsq/646114daf1ee303261e7a8e3"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012170140",
@@ -10789,13 +9697,6 @@
    "now": "COFFEESHOP DE OVERKANT",
    "name": "Coffeeshop De Overkant",
    "source": "node/2741083751"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012170276",
-   "was": "FRANK S SMOKE HOUSE",
-   "now": "FRANK'S SMOKE HOUSE",
-   "name": "Frank's Smoke House",
-   "source": "node/2743481707"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012170282",
@@ -10973,13 +9874,6 @@
    "source": "node/2721771705"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012170958",
-   "was": "IN OUT",
-   "now": "IN & OUT",
-   "name": "In & Out",
-   "source": "node/3303780669"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012170959",
    "was": "FLYING PIG DOWNTOWN",
    "now": "THE FLYING PIG DOWNTOWN",
@@ -11029,13 +9923,6 @@
    "source": "node/965293083"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012171059",
-   "was": "DIKHOFF VAN",
-   "now": "DIKHOFF VAN DONGEN ADVOCATEN",
-   "name": "Dikhoff van Dongen Advocaten",
-   "source": "node/2737806164"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012171066",
    "was": "KOEPELCAFE",
    "now": "KOEPELCAFÉ",
@@ -11051,7 +9938,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012171087",
-   "was": "FRANK VORK S EN",
+   "was": "FRANK VORK'S EN",
    "now": "FRANK VORK'S GROENTEN EN FRUIT",
    "name": "Frank Vork's Groenten en Fruit",
    "source": "node/3373237627"
@@ -11071,13 +9958,6 @@
    "source": "node/2721521740"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012171115",
-   "was": "IT S A PRESENT",
-   "now": "IT'S A PRESENT",
-   "name": "It's a present",
-   "source": "node/1223236844"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012171120",
    "was": "GIFT SOUVENIR",
    "now": "GIFT & SOUVENIR SHOP",
@@ -11086,14 +9966,14 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012171121",
-   "was": "HUNTER S BAR",
+   "was": "HUNTER'S BAR",
    "now": "HUNTER'S THE BAR",
    "name": "Hunter's The Bar",
    "source": "node/2725878434"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012171122",
-   "was": "HUNTER S",
+   "was": "HUNTER'S",
    "now": "HUNTER'S COFFEESHOP",
    "name": "Hunter's Coffeeshop",
    "source": "node/2725878222"
@@ -11111,13 +9991,6 @@
    "now": "KITCHEN & BAR VAN RIJN",
    "name": "Kitchen & Bar Van Rijn",
    "source": "node/251528279"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012171128",
-   "was": "HECK S",
-   "now": "HECK'S",
-   "name": "Heck's Amsterdam",
-   "source": "fsq/609cfc5df0967d29b8b94b0a"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012171141",
@@ -11188,13 +10061,6 @@
    "now": "GREKAS GREEK DELI",
    "name": "Grekas Greek Deli",
    "source": "fsq/4bf5681ae5eba5939bba2090"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012171290",
-   "was": "VAPE TABACCO",
-   "now": "VAPE TABACCO & MORE",
-   "name": "Vape Tabacco & More",
-   "source": "fsq/61895d668faf1139d93f65c8"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012171292",
@@ -11386,13 +10252,6 @@
    "source": "node/251168507"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012171705",
-   "was": "ROSALIA S MENAGERIE",
-   "now": "ROSALIA'S MENAGERIE",
-   "name": "Rosalia's Menagerie",
-   "source": "node/2724826844"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012171707",
    "was": "M FOOD DRINKS",
    "now": "M FOOD & DRINKS",
@@ -11419,13 +10278,6 @@
    "now": "DE KOFFIE SALON",
    "name": "De Koffie Salon",
    "source": "node/2086266380"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012171776",
-   "was": "FLO S APPETIZING",
-   "now": "FLO'S APPETIZING",
-   "name": "Flo's Appetizing",
-   "source": "node/2737854842"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012171790",
@@ -11533,20 +10385,6 @@
    "source": "node/2724285930"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012171873",
-   "was": "DURTY NELLY S",
-   "now": "DURTY NELLY'S",
-   "name": "Durty Nelly's",
-   "source": "node/251150454"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012171876",
-   "was": "ZIGGY S BAR",
-   "now": "ZIGGY'S BAR",
-   "name": "Ziggy‘s Bar",
-   "source": "fsq/4c8ff38d6fbf224b54924f8f"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012171942",
    "was": "ZIELINSKI ROZEN",
    "now": "ZIELINSKI & ROZEN",
@@ -11582,13 +10420,6 @@
    "source": "node/2721771806"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012171961",
-   "was": "DIRTY DICK S",
-   "now": "DIRTY DICK'S",
-   "name": "Dirty Dick's",
-   "source": "node/1757250543"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012171986",
    "was": "WETERING",
    "now": "CAFÉ DE WETERING",
@@ -11603,13 +10434,6 @@
    "source": "node/2725661561"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012172023",
-   "was": "BURGER BAR",
-   "now": "BURGER BAR EXPRESS",
-   "name": "Burger Bar Express",
-   "source": "fsq/56447d83498ee432f2f161b4"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012172024",
    "was": "CAFE40",
    "now": "CAFÉ40",
@@ -11622,13 +10446,6 @@
    "now": "DE KROON",
    "name": "De Kroon",
    "source": "node/2721771822"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012172029",
-   "was": "SAUL S",
-   "now": "SAUL'S",
-   "name": "Saul's",
-   "source": "node/4268044758"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012172030",
@@ -11673,13 +10490,6 @@
    "source": "node/4166609790"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012172051",
-   "was": "AU BOUT DU",
-   "now": "AU BOUT DU MONDE",
-   "name": "Au Bout du Monde",
-   "source": "fsq/4dee2d3aae6052cbed171bed"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012172052",
    "was": "D VIJFF VLIEGHEN",
    "now": "D'VIJFF VLIEGHEN",
@@ -11713,13 +10523,6 @@
    "now": "CAFÉ WOLF",
    "name": "Café Wolf",
    "source": "node/13509676701"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012172195",
-   "was": "CEPPI S",
-   "now": "CEPPI'S",
-   "name": "Ceppi's",
-   "source": "node/1477529611"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012172202",
@@ -11771,13 +10574,6 @@
    "source": "fsq/6594005aaa617c6de18529a8"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012172265",
-   "was": "TACOS TEQUILA",
-   "now": "TACOS & TEQUILA",
-   "name": "Tacos & Tequila",
-   "source": "node/2730038820"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012172267",
    "was": "MARGARITABAR",
    "now": "DE MARGARITABAR",
@@ -11827,25 +10623,11 @@
    "source": "node/1444572927"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012172372",
-   "was": "ANTONIO S RESTAURANTE",
-   "now": "ANTONIO'S RESTAURANTE",
-   "name": "Antonio's Restaurante",
-   "source": "node/1444572916"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012172376",
    "was": "JAZZ ALTO",
    "now": "JAZZ CAFE ALTO",
    "name": "Jazz Cafe Alto",
    "source": "node/2730033733"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012172379",
-   "was": "CHICANO S",
-   "now": "CHICANO'S",
-   "name": "Chicano's",
-   "source": "node/1444572921"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012172380",
@@ -11860,13 +10642,6 @@
    "now": "BOURBON STREET MUSIC CLUB",
    "name": "Bourbon Street Music Club",
    "source": "node/1486109767"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012172388",
-   "was": "POKE PERFECT",
-   "now": "POKÉ PERFECT",
-   "name": "Poké Perfect",
-   "source": "node/2730037424"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012172390",
@@ -11902,13 +10677,6 @@
    "now": "SUPERSKUNK COFFEESHOP",
    "name": "Superskunk Coffeeshop",
    "source": "node/524111724"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012172444",
-   "was": "TOURS TICKETS",
-   "now": "TOURS & TICKETS",
-   "name": "Tours & Tickets",
-   "source": "node/2729943780"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012172445",
@@ -11947,7 +10715,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012172473",
-   "was": "BRUNO S AND TEA",
+   "was": "BRUNO'S AND TEA",
    "now": "BRUNO'S COFFEE AND TEA",
    "name": "Bruno's coffee and tea",
    "source": "node/11210934284"
@@ -11967,13 +10735,6 @@
    "source": "node/11210934288"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012172478",
-   "was": "MAMA S KOELKAST",
-   "now": "MAMA'S KOELKAST",
-   "name": "Mama's Koelkast",
-   "source": "node/2720816133"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012172499",
    "was": "SVAHA YOGA",
    "now": "SVAHA YOGA JORDAAN SHALA",
@@ -11989,7 +10750,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012172538",
-   "was": "COSMETIEK EN",
+   "was": "COSMETIEK",
    "now": "COSMETIEK EN HOMEOPATHIE",
    "name": "Cosmetiek en Homeopathie",
    "source": "node/2720814000"
@@ -12003,7 +10764,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012172588",
-   "was": "TOM S BREAD MORE",
+   "was": "TOM'S BREAD MORE",
    "now": "TOM'S BREAD & MORE",
    "name": "Tom's bread & more",
    "source": "node/1590664278"
@@ -12035,13 +10796,6 @@
    "now": "'T PARELTJE",
    "name": "'t Pareltje",
    "source": "fsq/6aaea69261590220fa250c1b"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012172682",
-   "was": "A SENSE OF",
-   "now": "A SENSE OF PLACE",
-   "name": "a Sense of Place - Hi-Fidelity Coffee",
-   "source": "node/2720811648"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012172700",
@@ -12182,20 +10936,6 @@
    "now": "EETCAFE KOEVOET",
    "name": "Eetcafe Koevoet",
    "source": "node/11292958189"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012172942",
-   "was": "DITJES DATJES",
-   "now": "DITJES & DATJES",
-   "name": "Ditjes & Datjes",
-   "source": "node/11226730130"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012172946",
-   "was": "ZOET HARTIG",
-   "now": "ZOET & HARTIG",
-   "name": "Zoet & Hartig",
-   "source": "node/11416877932"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012172948",
@@ -12359,13 +11099,6 @@
    "source": "node/1427417003"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012173469",
-   "was": "DESIGN WIJN",
-   "now": "DESIGN & WIJN",
-   "name": "Design & Wijn",
-   "source": "node/11415060817"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012173480",
    "was": "KOOKBOEKHANDEL",
    "now": "DE KOOKBOEKHANDEL",
@@ -12464,13 +11197,6 @@
    "source": "node/6491481212"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012173681",
-   "was": "WHO S THAT GIRL",
-   "now": "WHO'S THAT GIRL",
-   "name": "Who's That Girl",
-   "source": "node/2721938620"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012173683",
    "was": "ARMAN",
    "now": "ARMAN TABAK SHOP",
@@ -12500,7 +11226,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012173820",
-   "was": "BILLY S THAI",
+   "was": "BILLY'S THAI",
    "now": "BILLY'S THAI RESTAURANT",
    "name": "Billy's Thai Restaurant",
    "source": "node/4544255992"
@@ -12576,13 +11302,6 @@
    "source": "node/2721817199"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012173995",
-   "was": "TONI GUY",
-   "now": "TONI & GUY",
-   "name": "Toni & Guy",
-   "source": "node/10692454659"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012174009",
    "was": "PIZZA DAM",
    "now": "PIZZA'DAM",
@@ -12618,13 +11337,6 @@
    "source": "node/11989696252"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012174161",
-   "was": "FLO S DELI",
-   "now": "FLO'S DELI",
-   "name": "Flo’s Deli",
-   "source": "fsq/606064feab44bb0ca4dfc868"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012174170",
    "was": "BRONX",
    "now": "COFFEESHOP BRONX",
@@ -12646,13 +11358,6 @@
    "source": "node/13103479792"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012174219",
-   "was": "WIL GRAANSTRA S FRITES",
-   "now": "WIL GRAANSTRA'S FRITES",
-   "name": "Wil Graanstra's Frites",
-   "source": "node/11449955959"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012174285",
    "was": "DIONIRY NAILS",
    "now": "DIONIRY NAILS & BEAUTY",
@@ -12667,25 +11372,11 @@
    "source": "node/11006113020"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012174319",
-   "was": "MONTY S",
-   "now": "MONTY'S",
-   "name": "Monty's",
-   "source": "node/10861044413"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012174339",
    "was": "KEIZER",
    "now": "KEIZER CULINAIR",
    "name": "Keizer Culinair",
    "source": "fsq/4b4e1f86f964a52007e226e3"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012174346",
-   "was": "BALTHAZAR S KEUKEN",
-   "now": "BALTHAZAR'S KEUKEN",
-   "name": "Balthazar's Keuken",
-   "source": "node/4149464204"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012174388",
@@ -12744,13 +11435,6 @@
    "source": "node/2730033193"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012174552",
-   "was": "VROOM NOBBE",
-   "now": "VROOM & NOBBE",
-   "name": "Vroom & Nobbe",
-   "source": "node/11989713707"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012174571",
    "was": "JORRIT HEINEN",
    "now": "JORRIT HEINEN ROYAL DELFTWARE",
@@ -12770,13 +11454,6 @@
    "now": "CAFÉ NOL",
    "name": "Café Nol",
    "source": "node/500841654"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012174601",
-   "was": "MARGO S",
-   "now": "MARGO'S",
-   "name": "Margo's",
-   "source": "node/11237972779"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012174606",
@@ -12814,13 +11491,6 @@
    "source": "node/2720971344"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012174784",
-   "was": "BETSY S",
-   "now": "BETSY'S",
-   "name": "betsy's",
-   "source": "node/11989977317"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012174785",
    "was": "DENTAL HOUSE",
    "now": "THE DENTAL HOUSE",
@@ -12828,46 +11498,11 @@
    "source": "node/11871485931"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012174812",
-   "was": "BOBBI S",
-   "now": "BOBBI'S",
-   "name": "Bobbi's",
-   "source": "node/10985042162"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012174813",
-   "was": "BOCKTING PIANO",
-   "now": "BOCKTING PIANO'S EN VLEUGELS",
-   "name": "Bockting Piano's en Vleugels",
-   "source": "node/11215486965"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012174836",
    "was": "MUURBLOEM",
    "now": "CAFE DE MUURBLOEM",
    "name": "Cafe de Muurbloem",
    "source": "node/3589870419"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012174852",
-   "was": "GERDA S BLOEMEN",
-   "now": "GERDA'S BLOEMEN",
-   "name": "Gerda's Bloemen",
-   "source": "node/2721938477"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012174860",
-   "was": "ASTRID MIYU",
-   "now": "ASTRID & MIYU",
-   "name": "Astrid & Miyu",
-   "source": "fsq/6734d3aecbcc6d3d3982339e"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012174875",
-   "was": "TOOS ROOS",
-   "now": "TOOS & ROOS",
-   "name": "Toos & Roos",
-   "source": "node/2721944930"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012174884",
@@ -13010,13 +11645,6 @@
    "source": "fsq/6a1acdd3bf31c964408d23cd"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012175113",
-   "was": "BURGERS N",
-   "now": "BURGERS N WINGS",
-   "name": "Burgers N Wings",
-   "source": "fsq/62d69fd69e32ab028330d24e"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012175116",
    "was": "DENNEBOOM",
    "now": "DE DENNEBOOM",
@@ -13071,13 +11699,6 @@
    "now": "INDEPENDENT OUTLET SKATEBOARD",
    "name": "Independent Outlet Skateboard Amsterdam",
    "source": "node/2736379187"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012175173",
-   "was": "TALES SPIRITS",
-   "now": "TALES & SPIRITS",
-   "name": "​Tales & Spirits",
-   "source": "node/2721522214"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012175182",
@@ -13185,13 +11806,6 @@
    "source": "node/2724000386"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012175303",
-   "was": "SUNDAY S",
-   "now": "SUNDAY'S",
-   "name": "Sunday's",
-   "source": "node/4212657860"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012175309",
    "was": "T MIRAKEL",
    "now": "'T MIRAKEL",
@@ -13206,25 +11820,11 @@
    "source": "fsq/4a2703b2f964a52017851fe3"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012175341",
-   "was": "E E",
-   "now": "E&E",
-   "name": "E&E",
-   "source": "fsq/67c1cc4d9d44526c07b14e18"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012175348",
    "was": "ITALIAN BAKERIJ",
    "now": "THE ITALIAN BAKERIJ",
    "name": "The Italian Bakerij",
    "source": "node/4212657856"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012175354",
-   "was": "TOURS TICKETS",
-   "now": "TOURS & TICKETS",
-   "name": "Tours & Tickets",
-   "source": "node/4212657866"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012175355",
@@ -13253,13 +11853,6 @@
    "now": "THE BAKERY SHOP",
    "name": "The Bakery Shop",
    "source": "node/2724000377"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012175384",
-   "was": "LUCY S",
-   "now": "LUCY'S",
-   "name": "Lucy's",
-   "source": "node/251528265"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012175388",
@@ -13354,7 +11947,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012175483",
-   "was": "LUUK S",
+   "was": "LUUK'S",
    "now": "LUUK'S COFFEE",
    "name": "Luuk's Coffee",
    "source": "node/2737964122"
@@ -13403,7 +11996,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012175577",
-   "was": "MELLY S COOKIEBAR",
+   "was": "MELLY'S COOKIEBAR",
    "now": "MELLY'S COOKIE BAR",
    "name": "Melly's Cookie Bar",
    "source": "node/3117006706"
@@ -13451,13 +12044,6 @@
    "source": "node/2725914031"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012175630",
-   "was": "FAT PHILL S",
-   "now": "FAT PHILL'S",
-   "name": "Fat Phill's",
-   "source": "node/2725913960"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012175670",
    "was": "SHAKE N STEAK",
    "now": "SHAKE 'N STEAK",
@@ -13494,7 +12080,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012175714",
-   "was": "LUCIEN S",
+   "was": "LUCIEN'S",
    "now": "LUCIËN'S",
    "name": "Luciën's",
    "source": "node/5752436075"
@@ -13547,6 +12133,13 @@
    "now": "COFFEESHOP TYSON 20",
    "name": "Coffeeshop Tyson 2.0",
    "source": "fsq/6441b5d9841b6766c48b94a3"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175786",
+   "was": "PROPERTY",
+   "now": "PROPERTY OF",
+   "name": "Property Of...",
+   "source": "node/2721355953"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012175794",
@@ -13668,15 +12261,8 @@
    "source": "node/5752436074"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012175958",
-   "was": "TER MARSCH CO",
-   "now": "TER MARSCH & CO",
-   "name": "Ter Marsch & Co",
-   "source": "node/2724001511"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012176013",
-   "was": "TUZKAPAN VAN",
+   "was": "TUZKAPAN",
    "now": "TUZKAPAN VAN DER LEE ADVOCATEN",
    "name": "Tuzkapan Van der Lee advocaten",
    "source": "node/10301022239"
@@ -13773,13 +12359,6 @@
    "source": "node/10829670652"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012176175",
-   "was": "I LOVE SUSHI",
-   "now": "I LOVE SUSHI & POKÉ BOWL",
-   "name": "I Love Sushi & Poké Bowl: Amsterdam Centrum",
-   "source": "node/2721296699"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012176210",
    "was": "HOME MAKELAARS",
    "now": "AMSTERDAM HOME MAKELAARS",
@@ -13799,13 +12378,6 @@
    "now": "THE OTHERSIDE",
    "name": "The Otherside",
    "source": "node/2725914350"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012176257",
-   "was": "LUNA S",
-   "now": "LUNA'S",
-   "name": "Luna's Amsterdam",
-   "source": "node/2725914032"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012176281",
@@ -13925,13 +12497,6 @@
    "now": "CAFÉ DE KLEPEL",
    "name": "Café de Klepel",
    "source": "node/2721357738"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012176561",
-   "was": "COMME DES",
-   "now": "COMME DES GARCONS POCKET",
-   "name": "Comme des Garcons Pocket",
-   "source": "node/2721358476"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012176574",
@@ -14116,13 +12681,6 @@
    "source": "node/2722212637"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012176935",
-   "was": "PAT S POFFERTJES",
-   "now": "PAT'S POFFERTJES",
-   "name": "Pat's Poffertjes",
-   "source": "node/2721472967"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012176969",
    "was": "TREK BAREFOOT",
    "now": "DE TREK BAREFOOT",
@@ -14214,25 +12772,11 @@
    "source": "fsq/6811f9454bba9516b2555aca"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012177163",
-   "was": "MAZINHO S HAIR",
-   "now": "MAZINHO'S HAIR",
-   "name": "Mazinho's Hair",
-   "source": "fsq/4c9dbcf98afca093e1cdf915"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012177165",
    "was": "SMIT OUWEKERK",
    "now": "SMIT & OUWEKERK",
    "name": "Smit & Ouwekerk bv",
    "source": "node/2722192032"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012177176",
-   "was": "LOTTI S DINNER",
-   "now": "LOTTI'S DINNER",
-   "name": "Lotti's Dinner",
-   "source": "node/6488569530"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012177178",
@@ -14333,20 +12877,6 @@
    "source": "node/13394944622"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012177337",
-   "was": "A N M VAN",
-   "now": "ANM VAN GRUNSVEN & FXWM HOFMAN",
-   "name": "A.N.M. van Grunsven & F.X.W.M. Hofman",
-   "source": "node/11499805658"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012177354",
-   "was": "IT S A PRESENT",
-   "now": "IT'S A PRESENT",
-   "name": "It's a present!",
-   "source": "node/6488536452"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012177358",
    "was": "KALPA BOER",
    "now": "KALPA DE BOER",
@@ -14439,7 +12969,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012177543",
-   "was": "PANCAKE S",
+   "was": "PANCAKE'S",
    "now": "DE PANCAKE'S",
    "name": "De Pancake's",
    "source": "fsq/4e221c84483b041af1f4900e"
@@ -14662,13 +13192,6 @@
    "source": "fsq/68a45f11ce1474071458fc1d"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012177888",
-   "was": "BUSTER S",
-   "now": "BUSTER'S",
-   "name": "Buster's",
-   "source": "node/2724317458"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012177889",
    "was": "REGENT",
    "now": "DE REGENT",
@@ -14709,13 +13232,6 @@
    "now": "SIGARENMAGAZIJN SIMONS",
    "name": "Sigarenmagazijn Simons",
    "source": "node/5531914340"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012177927",
-   "was": "KIM S SO",
-   "now": "KIM'S SO",
-   "name": "Kim's So",
-   "source": "node/5531920222"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012177931",
@@ -14796,7 +13312,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012178026",
-   "was": "HARRY S ALL",
+   "was": "HARRY'S ALL",
    "now": "HARRY'S ALL DAY ITALIAN",
    "name": "Harry's All Day Italian",
    "source": "fsq/6a0a041350ac8143b3cf8c58"
@@ -14842,13 +13358,6 @@
    "now": "CHINA SI CHUAN RESTAURANT",
    "name": "China Si Chuan Restaurant",
    "source": "node/13243317080"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012178069",
-   "was": "CHARLIE S KITCHEN",
-   "now": "CHARLIE'S KITCHEN",
-   "name": "Charlie's Kitchen",
-   "source": "node/13243317083"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012178081",
@@ -14940,13 +13449,6 @@
    "now": "AMSTERDAM IS MY STYLE",
    "name": "Amsterdam is My Style",
    "source": "node/463753651"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012178317",
-   "was": "TOURS TICKETS",
-   "now": "TOURS & TICKETS",
-   "name": "Tours & Tickets",
-   "source": "node/4212536375"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012178328",
@@ -15103,25 +13605,11 @@
    "source": "node/3414542011"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012178604",
-   "was": "KU KITCHEN BAR",
-   "now": "KU KITCHEN & BAR",
-   "name": "Ku Kitchen & Bar",
-   "source": "node/2737854524"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012178615",
    "was": "VAN BAKEL CAVE",
    "now": "VAN BAKEL & CAVÉ",
    "name": "Van Bakel & Cavé",
    "source": "node/2737806751"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012178660",
-   "was": "PSILOCYBE CBD",
-   "now": "PSILOCYBE CBD&SONJADELIGHT",
-   "name": "PsiloCybe CBD&SonjaDelight",
-   "source": "node/5531990526"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012178661",
@@ -15136,13 +13624,6 @@
    "now": "SLAGERIJ DE LEEUW",
    "name": "Slagerij de Leeuw",
    "source": "node/5071055281"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012178702",
-   "was": "DIK CUNNINGHAM",
-   "now": "DIK & CUNNINGHAM",
-   "name": "Dik & Cunningham",
-   "source": "node/5494034322"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012178736",
@@ -15243,13 +13724,6 @@
    "source": "node/1935816836"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012178842",
-   "was": "TOURS TICKETS",
-   "now": "TOURS & TICKETS",
-   "name": "Tours & Tickets",
-   "source": "node/4866716454"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012178850",
    "was": "O MAI VIETNAMEES",
    "now": "Ô MAI VIETNAMEES RESTAURANT",
@@ -15342,7 +13816,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012178981",
-   "was": "GUNEY S DELIGHTS",
+   "was": "GUNEY'S DELIGHTS",
    "now": "GÜNEY'S DELIGHTS",
    "name": "Güney's Delights",
    "source": "node/2737806361"
@@ -15418,32 +13892,11 @@
    "source": "node/2721521725"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012179065",
-   "was": "PAT S POFFERTJES",
-   "now": "PAT'S POFFERTJES",
-   "name": "Pat's Poffertjes",
-   "source": "node/5934188988"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012179070",
    "was": "CHILLS THRILLS",
    "now": "CHILLS & THRILLS SMARTSHOP",
    "name": "Chills & Thrills Smartshop",
    "source": "node/2721521269"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012179076",
-   "was": "POKE PERFECT",
-   "now": "POKÉ PERFECT",
-   "name": "Poké Perfect",
-   "source": "node/6761981954"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012179108",
-   "was": "WOODY S",
-   "now": "WOODY'S",
-   "name": "Woody's",
-   "source": "node/2725878712"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012179109",
@@ -15465,13 +13918,6 @@
    "now": "VAN STAPELE KOEKMAKERIJ",
    "name": "Van Stapele Koekmakerij",
    "source": "node/2724249411"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012179128",
-   "was": "L ATELIER DU",
-   "now": "L'ATELIER DU CHAMPAGNE",
-   "name": "L'Atelier du Champagne",
-   "source": "fsq/583f2c8f94c690045f4242bd"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012179131",
@@ -15510,7 +13956,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012179193",
-   "was": "V D BERG S BROODJESBAR",
+   "was": "V D BERG'S BROODJESBAR",
    "now": "VD BERG'S BROODJESBAR",
    "name": "V.d. Berg's Broodjesbar",
    "source": "node/4212657851"
@@ -15530,13 +13976,6 @@
    "source": "node/4212657887"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012179227",
-   "was": "TOURS TICKETS",
-   "now": "TOURS & TICKETS",
-   "name": "Tours & Tickets",
-   "source": "node/4212657859"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012179228",
    "was": "WAAL",
    "now": "DE WAAL",
@@ -15544,15 +13983,8 @@
    "source": "node/2721723305"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012179229",
-   "was": "HM NAILS",
-   "now": "HM NAILS & BEAUTY",
-   "name": "HM Nails & Beauty",
-   "source": "fsq/60dda0aca0bad77d79ec84ee"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012179233",
-   "was": "LA ZOCCOLA DEL",
+   "was": "LA ZOCCOLA",
    "now": "LA ZOCCOLA DEL PACIOCCONE",
    "name": "La Zoccola del Pacioccone",
    "source": "node/5682605321"
@@ -15577,20 +14009,6 @@
    "now": "BAGELS SANDWICH VILLAGE",
    "name": "Bagels Sandwich Village",
    "source": "node/2721773063"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012179321",
-   "was": "HUMPHREY S",
-   "now": "HUMPHREY'S",
-   "name": "Humphrey's",
-   "source": "node/2721771742"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012179329",
-   "was": "DAY S FOODBAR",
-   "now": "DAY'S FOODBAR",
-   "name": "Day's Foodbar",
-   "source": "node/2721522037"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012179333",
@@ -15619,13 +14037,6 @@
    "now": "BAR BACÁN",
    "name": "Bar Bacán",
    "source": "node/1742704487"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012179398",
-   "was": "REGULAR JACK",
-   "now": "REGULAR & JACK",
-   "name": "Regular & Jack",
-   "source": "node/2725879135"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012179400",
@@ -15670,13 +14081,6 @@
    "source": "node/5643369136"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012179484",
-   "was": "STUBBE S HARING",
-   "now": "STUBBE'S HARING",
-   "name": "Stubbe's Haring",
-   "source": "node/5203239222"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012179561",
    "was": "T KAASPUNT",
    "now": "'T KAASPUNT",
@@ -15703,13 +14107,6 @@
    "now": "WALKABOUT SHOOTERS",
    "name": "Walkabout Shooters",
    "source": "fsq/58c338427b88a758fa870512"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012179623",
-   "was": "COCO S OUTBACK",
-   "now": "COCO'S OUTBACK",
-   "name": "Coco's Outback",
-   "source": "node/1310911715"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012179626",
@@ -15747,13 +14144,6 @@
    "source": "node/2721771427"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012179709",
-   "was": "DRAKE S CRUISING",
-   "now": "DRAKE'S CRUISING",
-   "name": "Drake's Cruising",
-   "source": "node/2721723184"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012179713",
    "was": "CHINESE",
    "now": "CHINESE INDONESIAN RESTAURANT",
@@ -15761,15 +14151,8 @@
    "source": "fsq/50465a9de4b092e662634b1e"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012179723",
-   "was": "VROUW MET",
-   "now": "DE VROUW MET DE BAARD DELI",
-   "name": "De Vrouw met de Baard Deli",
-   "source": "fsq/58fa16e5419a9e56aa619f80"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012179724",
-   "was": "BARNEY S",
+   "was": "BARNEY'S",
    "now": "BARNEY'S COFFEESHOP",
    "name": "Barney's Coffeeshop",
    "source": "node/2721575087"
@@ -15808,13 +14191,6 @@
    "now": "BEYOND PERSONAL TRAINER",
    "name": "BEYOND Personal Trainer Amsterdam",
    "source": "node/2736376617"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012179962",
-   "was": "CUCKOO S NEST",
-   "now": "CUCKOO'S NEST",
-   "name": "Cuckoo's Nest",
-   "source": "node/1757247989"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012179964",
@@ -15866,25 +14242,11 @@
    "source": "node/2721581647"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012180023",
-   "was": "BARNEY S UPTOWN",
-   "now": "BARNEY'S UPTOWN",
-   "name": "Barney's Uptown Amsterdam",
-   "source": "node/4166630689"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012180028",
    "was": "STENEN TIJDPERK",
    "now": "HET STENEN TIJDPERK",
    "name": "Het Stenen Tijdperk",
    "source": "node/1223236768"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012180030",
-   "was": "SUSIE S SALOON",
-   "now": "SUSIE'S SALOON",
-   "name": "Susie's Saloon",
-   "source": "node/1310974786"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012180082",
@@ -15901,13 +14263,6 @@
    "source": "node/6894074285"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012180121",
-   "was": "SARA S BEAUTY SALON",
-   "now": "SARA'S BEAUTY SALON",
-   "name": "Sara's Beauty Salon",
-   "source": "node/12250722644"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012180142",
    "was": "MEXICAN",
    "now": "THE MEXICAN",
@@ -15916,14 +14271,14 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012180144",
-   "was": "RICK S",
+   "was": "RICK'S",
    "now": "RICK'S CAFE",
    "name": "Rick's Cafe",
    "source": "node/4212708433"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012180147",
-   "was": "BREDERO S",
+   "was": "BREDERO'S",
    "now": "BREDERO'S CAFE",
    "name": "Bredero's Cafe",
    "source": "node/4212708436"
@@ -15937,7 +14292,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012180161",
-   "was": "COCO S CORNER",
+   "was": "COCO'S CORNER",
    "now": "COCO'S CORNER SHOP",
    "name": "Coco's Corner Shop",
    "source": "node/5028358721"
@@ -16034,18 +14389,18 @@
    "source": "fsq/4bd1e2be462cb713fb19db07"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012180357",
-   "was": "DELI DINGEN",
-   "now": "DELI & DINGEN",
-   "name": "Deli & Dingen",
-   "source": "fsq/55252b7d498e5bfc5bd540ed"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012180371",
    "was": "PIZZA",
    "now": "PIZZA CAFE",
    "name": "Pizza Cafe",
    "source": "node/2721522123"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012180373",
+   "was": "FLAG",
+   "now": "FLAG IN",
+   "name": "Flag-in",
+   "source": "node/2721521947"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012180376",
@@ -16132,13 +14487,6 @@
    "source": "node/11021730184"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012180538",
-   "was": "TANJA S HAARMODE",
-   "now": "TANJA'S HAARMODE",
-   "name": "Tanja's Haarmode",
-   "source": "node/7251705125"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012180539",
    "was": "RICHARD SMITH",
    "now": "RICHARD SMITH FYSIOTERAPIE",
@@ -16209,13 +14557,6 @@
    "source": "node/5484594808"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012181194",
-   "was": "JEN S BING",
-   "now": "JEN'S BING",
-   "name": "Jen's Bing",
-   "source": "node/679749862"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012181273",
    "was": "BALLONNETJE",
    "now": "COFFEESHOP HET BALLONNETJE",
@@ -16245,7 +14586,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012181371",
-   "was": "SMIT VOOGT",
+   "was": "SMIT & VOOGT",
    "now": "CAFE SMIT & VOOGT",
    "name": "Cafe Smit & Voogt",
    "source": "node/2708539685"
@@ -16322,14 +14663,14 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012181871",
-   "was": "NOARA S",
+   "was": "NOARA'S",
    "now": "NOARA'S RESTURANT AND LOUNGE",
    "name": "Noara's resturant and lounge",
    "source": "fsq/52125103498e735d9902b699"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012181951",
-   "was": "HENDRICK S",
+   "was": "HENDRICK'S",
    "now": "THE HENDRICK'S",
    "name": "The Hendrick's",
    "source": "node/2725793817"
@@ -16419,13 +14760,6 @@
    "source": "node/9036344602"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012182327",
-   "was": "NILI S T SHIRT",
-   "now": "NILI'S T SHIRT",
-   "name": "Nili's t-shirt",
-   "source": "node/7084446160"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012182329",
    "was": "KINDERSCHOENEN",
    "now": "KINDERSCHOENENSPECIAALZAAK",
@@ -16475,13 +14809,6 @@
    "source": "node/10820211071"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012182506",
-   "was": "NILI S T SHIRT",
-   "now": "NILI'S T SHIRT",
-   "name": "Nili's t-shirt",
-   "source": "node/7084446159"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012182517",
    "was": "LUNCHCAFE WATERLOO",
    "now": "LUNCHCAFÉ WATERLOO",
@@ -16511,7 +14838,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012182546",
-   "was": "QUEEN S HEAD",
+   "was": "QUEEN'S HEAD",
    "now": "THE QUEEN'S HEAD",
    "name": "The Queen's Head",
    "source": "node/5027824025"
@@ -16587,13 +14914,6 @@
    "source": "node/2725753515"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012182716",
-   "was": "MOLLY MALONE S",
-   "now": "MOLLY MALONE'S",
-   "name": "Molly Malone's",
-   "source": "node/4598923239"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012182724",
    "was": "RODE LAARS",
    "now": "DE RODE LAARS",
@@ -16641,13 +14961,6 @@
    "now": "CAFÉ POCO LOCO",
    "name": "Café Poco Loco",
    "source": "node/251169840"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012182857",
-   "was": "JELLIEN S NAILSTUDIO",
-   "now": "JELLIEN'S NAILSTUDIO",
-   "name": "Jellien's Nailstudio",
-   "source": "node/2725662457"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012182864",
@@ -16713,13 +15026,6 @@
    "source": "node/5493994828"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012183032",
-   "was": "CAPTEIN CO",
-   "now": "CAPTEIN & CO",
-   "name": "Captein & Co",
-   "source": "node/2725794647"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012184747",
    "was": "AUTORITEIT",
    "now": "AUTORITEIT FINANCIËLE MARKTEN",
@@ -16763,7 +15069,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012185773",
-   "was": "LUUK S",
+   "was": "LUUK'S",
    "now": "LUUK'S COFFEE",
    "name": "Luuk's Coffee",
    "source": "node/5588589721"
@@ -16966,7 +15272,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012233579",
-   "was": "CEINTUUR S",
+   "was": "CEINTUUR'S",
    "now": "CEINTUUR'S GEBRUIKTE GOEDEREN",
    "name": "Ceintuur's Gebruikte Goederen",
    "source": "node/2817835857"
@@ -17126,13 +15432,6 @@
    "source": "node/2816538139"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012236097",
-   "was": "CHURCH S",
-   "now": "CHURCH'S",
-   "name": "Church's",
-   "source": "node/4706702951"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012236100",
    "was": "TANDARTSPRAKTI",
    "now": "TANDARTSPRAKTIJK DE ZUIDAS",
@@ -17196,39 +15495,11 @@
    "source": "node/2816385833"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012236190",
-   "was": "LIVING IN BY ROMY S",
-   "now": "LIVING IN BY ROMY'S",
-   "name": "Living-in By Romy's",
-   "source": "node/2817515746"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012236203",
-   "was": "GRAHAM S KITCHEN",
-   "now": "GRAHAM'S KITCHEN",
-   "name": "Graham's Kitchen",
-   "source": "node/2817535153"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012236225",
-   "was": "CARRERA Y",
-   "now": "CARRERA Y CARRERA",
-   "name": "Carrera y Carrera",
-   "source": "fsq/6a6c99806b63ed547cc45517"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012236243",
    "was": "J B CRAFT DRINKS",
    "now": "J&B CRAFT DRINKS",
    "name": "J&B craft drinks",
    "source": "node/4899547624"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012236247",
-   "was": "ROMIO S TAVERNA",
-   "now": "ROMIO'S TAVERNA",
-   "name": "Romio's Taverna",
-   "source": "node/2506660247"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012236248",
@@ -17302,17 +15573,10 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012236384",
-   "was": "BOON KOOT",
+   "was": "BOON & KOOT",
    "now": "BOON & DE KOOT",
    "name": "Boon & De Koot",
    "source": "node/14027062001"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012236402",
-   "was": "TON S FIETSMAKERIJ",
-   "now": "TON'S FIETSMAKERIJ",
-   "name": "Ton's Fietsmakerij",
-   "source": "node/3521438584"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012236433",
@@ -17362,20 +15626,6 @@
    "now": "EN JAPANESE KITCHEN & SAKE BAR",
    "name": "En Japanese kitchen & Sake bar",
    "source": "node/249327899"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012236489",
-   "was": "RIP VAN WINKEL S",
-   "now": "RIP VAN WINKEL'S",
-   "name": "Rip van Winkel's",
-   "source": "node/13994578511"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012236502",
-   "was": "SUNDAY S",
-   "now": "SUNDAY'S",
-   "name": "Sunday's",
-   "source": "node/12750153909"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012236504",
@@ -17435,7 +15685,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012236557",
-   "was": "LION S HEAD BREWERY",
+   "was": "LION'S HEAD BREWERY",
    "now": "LION'S HEAD RESTAURANT",
    "name": "Lion's Head Restaurant & Brewery",
    "source": "node/11757698169"
@@ -17446,13 +15696,6 @@
    "now": "LOCALS COFFEE",
    "name": "Locals Coffee",
    "source": "node/2817455441"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012236586",
-   "was": "USC BODY MIND",
-   "now": "USC BODY & MIND",
-   "name": "USC Body & Mind",
-   "source": "node/13319198842"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012236596",
@@ -17561,24 +15804,10 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012236809",
-   "was": "RUDI S",
+   "was": "RUDI'S",
    "now": "RUDI'S ORIGINAL STROOPWAFELS",
    "name": "Rudi's Original Stroopwafels",
    "source": "node/5975030785"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012236812",
-   "was": "VICTORY S FOTO EXPRES",
-   "now": "VICTORY'S FOTO EXPRES",
-   "name": "Victory's Foto Expres",
-   "source": "node/2814629373"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012236826",
-   "was": "ELSA S",
-   "now": "ELSA'S",
-   "name": "Elsa's",
-   "source": "node/1578705863"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012236832",
@@ -17679,6 +15908,13 @@
    "source": "node/4623774422"
   },
   {
+   "pand": "NL.IMBAG.Pand.0363100012237046",
+   "was": "YOGA",
+   "now": "YOGA DEN",
+   "name": "Yoga Den",
+   "source": "node/598561156"
+  },
+  {
    "pand": "NL.IMBAG.Pand.0363100012237098",
    "was": "IBIS STYLES CITY",
    "now": "IBIS STYLES AMSTERDAM CITY",
@@ -17707,13 +15943,6 @@
    "source": "node/2817556645"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012237184",
-   "was": "CIRO PASSAMI L",
-   "now": "CIRO PASSAMI L'OLIO",
-   "name": "Ciro Passami L'olio",
-   "source": "fsq/4a27086df964a520ad901fe3"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012237188",
    "was": "HARMAN TAPIJT VINYL",
    "now": "HARMAN TAPIJT & VINYL",
@@ -17733,13 +15962,6 @@
    "now": "FIETS & MEER",
    "name": "Fiets & Meer",
    "source": "node/2829436747"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012237209",
-   "was": "JAPONISM",
-   "now": "&JAPONISM",
-   "name": "&Japonism",
-   "source": "node/2810119911"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012237213",
@@ -17777,13 +15999,6 @@
    "source": "node/12162303904"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012237249",
-   "was": "BARBERSHOP",
-   "now": "BARBERSHOP MENSPLACE",
-   "name": "Barbershop Mensplace",
-   "source": "fsq/69da9c5b4b70af08a2e340c8"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012237263",
    "was": "COLLECTION",
    "now": "THE COLLECTION",
@@ -17796,13 +16011,6 @@
    "now": "THE COTTAGE",
    "name": "The Cottage",
    "source": "node/2323680643"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012237269",
-   "was": "FLAMINGO S",
-   "now": "FLAMINGO'S",
-   "name": "Flamingo's",
-   "source": "node/12006434566"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012237272",
@@ -17847,6 +16055,13 @@
    "source": "node/2842387066"
   },
   {
+   "pand": "NL.IMBAG.Pand.0363100012237788",
+   "was": "ICHI",
+   "now": "ICHI E",
+   "name": "ichi-E",
+   "source": "node/4691439570"
+  },
+  {
    "pand": "NL.IMBAG.Pand.0363100012237810",
    "was": "FAMILY HOME",
    "now": "THE FAMILY HOME RESTAURANT",
@@ -17868,13 +16083,6 @@
    "source": "way/57861342"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012238347",
-   "was": "BENJI S",
-   "now": "BENJI'S",
-   "name": "Benji's",
-   "source": "node/2455859843"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012238733",
    "was": "ALBERT CUYP",
    "now": "VISHANDEL ALBERT CUYP",
@@ -17887,13 +16095,6 @@
    "now": "AMADI PANORAMA HOTEL",
    "name": "Amadi Panorama Hotel",
    "source": "node/2842389219"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012239468",
-   "was": "ELMO S",
-   "now": "ELMO'S",
-   "name": "Elmo's",
-   "source": "node/2847285245"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012239476",
@@ -17981,7 +16182,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012240526",
-   "was": "PAVILJOEN VAN",
+   "was": "PAVILJOEN",
    "now": "PAVILJOEN VAN BEUNINGEN",
    "name": "Paviljoen van Beuningen",
    "source": "node/2808940913"
@@ -18029,27 +16230,6 @@
    "source": "node/2749072972"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012242750",
-   "was": "LAURA S POELIER",
-   "now": "LAURA'S POELIER",
-   "name": "Laura's Poelier",
-   "source": "node/4906585869"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012242751",
-   "was": "WIEBE S HARINGKAR",
-   "now": "WIEBE'S HARINGKAR",
-   "name": "Wiebe's Haringkar",
-   "source": "node/4906585870"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012242752",
-   "was": "ZUZA S DELI",
-   "now": "ZUZA'S DELI",
-   "name": "Zuza's Deli",
-   "source": "node/4906585868"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012242951",
    "was": "VANINA INNER",
    "now": "VANINA INNER BEAUTY",
@@ -18062,13 +16242,6 @@
    "now": "DE CEUVEL",
    "name": "de Ceuvel",
    "source": "node/5100489622"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012243118",
-   "was": "DAVID S NASJVILLE",
-   "now": "DAVID'S NASJVILLE",
-   "name": "David's Nasjville",
-   "source": "node/4906585871"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012243154",
@@ -18149,7 +16322,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012246428",
-   "was": "RAMON S KIOSK",
+   "was": "RAMON'S KIOSK",
    "now": "RAMON'S COFFEE KIOSK",
    "name": "Ramon's Coffee Kiosk",
    "source": "node/9047305243"
@@ -18181,13 +16354,6 @@
    "now": "THE VILLY RHAPSODY",
    "name": "The Villy Rhapsody",
    "source": "node/11143573846"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012248626",
-   "was": "FAT PHILL S",
-   "now": "FAT PHILL'S",
-   "name": "Fat Phill's",
-   "source": "node/12066901862"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012248627",
@@ -18223,13 +16389,6 @@
    "now": "BROUWERIJ DE 7 DEUGDEN",
    "name": "Brouwerij De 7 Deugden",
    "source": "node/6758834307"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012249472",
-   "was": "BALVERT S FRUITBAR",
-   "now": "BALVERT'S FRUITBAR",
-   "name": "Balvert's fruitbar",
-   "source": "node/5838663002"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012249519",
@@ -18272,20 +16431,6 @@
    "now": "DE ZEEVANG",
    "name": "De Zeevang",
    "source": "node/1419374859"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012252019",
-   "was": "ST CHRISTOPHER",
-   "now": "ST CHRISTOPHER'S",
-   "name": "St. Christopher's at The Winston",
-   "source": "node/251150453"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012252020",
-   "was": "ST CHRISTOPHER",
-   "now": "ST CHRISTOPHER'S",
-   "name": "St. Christopher's at The Winston",
-   "source": "node/251150453"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012252166",
@@ -18463,13 +16608,6 @@
    "source": "node/1477529685"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012570794",
-   "was": "ROSYL S",
-   "now": "ROSYL'S",
-   "name": "Rosyl's",
-   "source": "node/3762168709"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012571036",
    "was": "SAMAN HAIR COSMETICS",
    "now": "SAMAN HAIR & COSMETICS",
@@ -18503,13 +16641,6 @@
    "now": "FLAGSHIP BIKE TOURS",
    "name": "Flagship Bike Tours",
    "source": "fsq/689ef1a86503d3418aabf47d"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012571555",
-   "was": "LIKEUR EN",
-   "now": "LIKEUR EN GENEVER STOKER OUD",
-   "name": "Likeur en Genever Stoker Oud Amsterdam",
-   "source": "node/3458361050"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012571556",
@@ -18603,13 +16734,6 @@
    "source": "node/4714954355"
   },
   {
-   "pand": "NL.IMBAG.Pand.0393100000003753",
-   "was": "SOPHIA S ITALIAN",
-   "now": "SOPHIA'S ITALIAN",
-   "name": "Sophia's Italian",
-   "source": "node/4539458430"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0394100000206928",
    "was": "VAN OEVEREN",
    "now": "VAN OEVEREN TWEEWIELERS",
@@ -18678,13 +16802,6 @@
    "now": "PROFILE ALBERT VAN DER KOLK",
    "name": "Profile Albert van der Kolk",
    "source": "node/2541384574"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0394100001010151",
-   "was": "BROODY S",
-   "now": "BROODY'S",
-   "name": "Broody's",
-   "source": "node/2744755992"
   },
   {
    "pand": "NL.IMBAG.Pand.0394100001010312",
@@ -18912,7 +17029,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0457100000054843",
-   "was": "UYSAL S",
+   "was": "UYSAL'S",
    "now": "UYSAL'S STOMERIJ",
    "name": "Uysal's Stomerij",
    "source": "node/5124425613"
@@ -18923,13 +17040,6 @@
    "now": "SLAGERIJ VAN DONK",
    "name": "Slagerij van Donk",
    "source": "node/2860107719"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0457100000054852",
-   "was": "JOLANDA S LEDERWAREN",
-   "now": "JOLANDA'S LEDERWAREN",
-   "name": "Jolanda's Lederwaren",
-   "source": "node/2860108059"
   },
   {
    "pand": "NL.IMBAG.Pand.0457100000054853",
@@ -18988,13 +17098,6 @@
    "source": "node/2860108328"
   },
   {
-   "pand": "NL.IMBAG.Pand.0457100000057094",
-   "was": "SIMRAN S AFHAALHUIS",
-   "now": "SIMRAN'S AFHAALHUIS",
-   "name": "Simran's Afhaalhuis",
-   "source": "node/2860109489"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0457100000057827",
    "was": "EETERIJ SCHALKSE",
    "now": "EETERIJ DE SCHALKSE",
@@ -19014,13 +17117,6 @@
    "now": "SOMM BISTRO À VIN",
    "name": "SOMM Bistro à Vin",
    "source": "node/2860110949"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0457100000058783",
-   "was": "LILLY S THAI TAKE AWAY",
-   "now": "LILLY'S THAI TAKE AWAY",
-   "name": "Lilly's Thai Take Away",
-   "source": "node/2860113742"
   },
   {
    "pand": "NL.IMBAG.Pand.0457100000059092",
@@ -19073,7 +17169,7 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0457100000059734",
-   "was": "TONY S MORE",
+   "was": "TONY'S MORE",
    "now": "TONY'S COFFEE & MORE",
    "name": "Tony's Coffee & More",
    "source": "node/2860069045"
@@ -19226,13 +17322,6 @@
    "source": "node/2842171512"
   },
   {
-   "pand": "passage:NL.IMBAG.Pand.0363100012106486:0",
-   "was": "SEGIJN EN VAN",
-   "now": "SEGIJN EN VAN WEES",
-   "name": "Segijn en van Wees Fietsenmakers",
-   "source": "node/916367346"
-  },
-  {
    "pand": "passage:NL.IMBAG.Pand.0363100012122448:1",
    "was": "DIERENKLINIEK NOORD",
    "now": "DIERENKLINIEK AMSTERDAM NOORD",
@@ -19275,13 +17364,6 @@
    "source": "node/7731728670"
   },
   {
-   "pand": "passage:NL.IMBAG.Pand.0384100000011980:1",
-   "was": "TONY S STREET FOOD",
-   "now": "TONY'S STREET FOOD",
-   "name": "Tony's Street Food",
-   "source": "node/7335755347"
-  },
-  {
    "pand": "passage:r3724792:0",
    "was": "NEW CLASSIC",
    "now": "THE NEW CLASSIC",
@@ -19301,13 +17383,6 @@
    "now": "MEDITERRANEAN SANDWICH BAR",
    "name": "Mediterranean Sandwich Bar",
    "source": "node/1123272491"
-  },
-  {
-   "pand": "passage:w282331251:0",
-   "was": "CHARITHA S KAPSALON",
-   "now": "CHARITHA'S KAPSALON",
-   "name": "Charitha's Kapsalon",
-   "source": "node/2862573638"
   },
   {
    "pand": "passage:w282332320:0",
@@ -19359,6 +17434,13 @@
    "source": "node/4614237389"
   },
   {
+   "pand": "w1088839237",
+   "was": "DOT",
+   "now": "DOT IN",
+   "name": "Dot In",
+   "source": "node/4016646489"
+  },
+  {
    "pand": "w1088839241",
    "was": "BIKE RENT",
    "now": "AMSTERDAM BIKE RENT",
@@ -19385,13 +17467,6 @@
    "now": "BAR TOLHUISTUIN",
    "name": "Bar Tolhuistuin",
    "source": "node/1851306802"
-  },
-  {
-   "pand": "w1233868392",
-   "was": "THEJO S BLOEMEN",
-   "now": "THEJO'S BLOEMEN",
-   "name": "Thejo's Bloemen",
-   "source": "node/11449955960"
   },
   {
    "pand": "w1237824806",
@@ -19437,7 +17512,7 @@
   },
   {
    "pand": "w1391420900",
-   "was": "NOON CULTURE",
+   "was": "NOON & CULTURE",
    "now": "NOON COFFEE & CULTURE",
    "name": "Noon Coffee & Culture",
    "source": "node/12881424053"
@@ -19448,13 +17523,6 @@
    "now": "SMELTKROES 20",
    "name": "Smeltkroes 2.0",
    "source": "node/2862569343"
-  },
-  {
-   "pand": "w1486076096",
-   "was": "LAURA S",
-   "now": "LAURA'S",
-   "name": "Laura's",
-   "source": "node/2912936205"
   },
   {
    "pand": "w1486478941",
@@ -19492,13 +17560,6 @@
    "source": "node/2738007141"
   },
   {
-   "pand": "w1490152347",
-   "was": "TER MARSCH CO",
-   "now": "TER MARSCH & CO",
-   "name": "Ter Marsch & Co",
-   "source": "node/3087932808"
-  },
-  {
    "pand": "w1531896723",
    "was": "T ZAANSE VEER",
    "now": "'T ZAANSE VEER",
@@ -19534,20 +17595,6 @@
    "source": "node/2743728707"
   },
   {
-   "pand": "w266944849",
-   "was": "MCCARTHY S",
-   "now": "MCCARTHY'S",
-   "name": "McCarthy's",
-   "source": "node/2724334358"
-  },
-  {
-   "pand": "w268453153",
-   "was": "CINDERELLA S",
-   "now": "CINDERELLA'S",
-   "name": "Cinderella's",
-   "source": "node/10820210245"
-  },
-  {
    "pand": "w269263524",
    "was": "SPORTS MEDIA BAR",
    "now": "SPORTS & MEDIA BAR",
@@ -19576,13 +17623,6 @@
    "source": "node/2795482269"
   },
   {
-   "pand": "w274884061",
-   "was": "MARIO S PASTA OSDORP",
-   "now": "MARIO'S PASTA OSDORP",
-   "name": "Mario's pasta osdorp",
-   "source": "node/2351685080"
-  },
-  {
    "pand": "w276279510",
    "was": "TRAINERS",
    "now": "THE TRAINERS",
@@ -19597,15 +17637,8 @@
    "source": "node/2509637632"
   },
   {
-   "pand": "w277219386",
-   "was": "BOEF S BEESTENBAZAAR",
-   "now": "BOEF'S BEESTENBAZAAR",
-   "name": "Boef's Beestenbazaar",
-   "source": "node/2817512377"
-  },
-  {
    "pand": "w277219534",
-   "was": "JUNIOR S",
+   "was": "JUNIOR'S",
    "now": "THE JUNIOR'S",
    "name": "The Junior's",
    "source": "node/2817514742"
@@ -19737,13 +17770,6 @@
    "source": "node/5728572588"
   },
   {
-   "pand": "w666641695",
-   "was": "LUCIA S",
-   "now": "LUCIA'S",
-   "name": "Lucia's",
-   "source": "node/9209324036"
-  },
-  {
    "pand": "w747924620",
    "was": "T NIEUWE KAFE",
    "now": "'T NIEUWE KAFÉ",
@@ -19814,13 +17840,6 @@
    "source": "node/4499955095"
   },
   {
-   "pand": "w754594747",
-   "was": "SYMPHONY S",
-   "now": "SYMPHONY'S",
-   "name": "Symphony's",
-   "source": "node/1927265371"
-  },
-  {
    "pand": "w754894014",
    "was": "NIEUWE POORT",
    "now": "DE NIEUWE POORT",
@@ -19829,7 +17848,7 @@
   },
   {
    "pand": "w755464130",
-   "was": "IPO S GALLERY",
+   "was": "IPO'S GALLERY",
    "now": "IPO'S COFFEE GALLERY",
    "name": "Ipo's Coffee Gallery",
    "source": "node/2923123175"
@@ -19927,7 +17946,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012061883",
    "unit": 1,
-   "was": "DANIEL S",
+   "was": "DANIEL'S",
    "now": "DANIEL'S LUNCHROOM",
    "name": "Daniel's Lunchroom",
    "source": "fsq/4d78bcbbb706224bcd062d8d"
@@ -20055,7 +18074,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012064933",
    "unit": 3,
-   "was": "HUNTER S",
+   "was": "HUNTER'S",
    "now": "HUNTER'S COFFEE SHOP",
    "name": "Hunter's Coffee Shop",
    "source": "node/11092306073"
@@ -20111,7 +18130,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012066954",
    "unit": 2,
-   "was": "KOH KITCHEN OF",
+   "was": "KOH KITCHEN",
    "now": "KOH KITCHEN OF HAPPINESS",
    "name": "KOH - Kitchen of Happiness",
    "source": "node/2842385618"
@@ -20271,7 +18290,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012072136",
    "unit": 0,
-   "was": "EL RINCON DEL",
+   "was": "EL RINCON DEL LIBRO",
    "now": "EL RINCÓN DEL LIBRO",
    "name": "El Rincón Del Libro",
    "source": "fsq/4e05eebed4c03ae0b9c00fcf"
@@ -20343,18 +18362,10 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012074376",
    "unit": 3,
-   "was": "C C ASIAN",
+   "was": "C&C ASIAN",
    "now": "C&C ASIAN MARKET",
    "name": "C&C Asian Market",
    "source": "node/2826855628"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012074398",
-   "unit": 1,
-   "was": "NICE COPY MAIL",
-   "now": "NICE COPY & MAIL",
-   "name": "Nice Copy & Mail",
-   "source": "node/2480168201"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012074701",
@@ -20454,14 +18465,6 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012078155",
-   "unit": 1,
-   "was": "FOX SOLO",
-   "now": "FOX & SOLO",
-   "name": "Fox & Solo",
-   "source": "fsq/5aa554620a464d2cf7ef4bd7"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012078155",
    "unit": 3,
    "was": "MERCI",
    "now": "RESTAURANT MERCI",
@@ -20511,7 +18514,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012078849",
    "unit": 0,
-   "was": "XANDRA S",
+   "was": "XANDRA'S",
    "now": "XANDRA'S HAIRSTYLING",
    "name": "Xandra's hairstyling",
    "source": "node/1044711285"
@@ -20533,28 +18536,12 @@
    "source": "node/8988114103"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012079375",
-   "unit": 2,
-   "was": "LILI S KITCHEN",
-   "now": "LILI'S KITCHEN",
-   "name": "Lili's Kitchen",
-   "source": "node/8988114099"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012079426",
    "unit": 0,
    "was": "POLDERVOGEL",
    "now": "DE POLDERVOGEL",
    "name": "De Poldervogel",
    "source": "node/2829430761"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012079426",
-   "unit": 1,
-   "was": "STOOP ETEN EN",
-   "now": "STOOP ETEN EN DRINKEN",
-   "name": "Stoop eten en drinken",
-   "source": "fsq/4e5e0ac31838f725526fdbe2"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012079539",
@@ -20579,14 +18566,6 @@
    "now": "MARATHON DÖNER",
    "name": "Marathon Döner",
    "source": "node/921781904"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012079684",
-   "unit": 1,
-   "was": "MASTERS OF",
-   "now": "MASTERS OF HAIR",
-   "name": "Masters of Hair",
-   "source": "node/2819053169"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012079684",
@@ -20624,9 +18603,9 @@
    "pand": "NL.IMBAG.Pand.0363100012080520",
    "unit": 0,
    "was": "FERMENT WINE",
-   "now": "FERMENT WINE & COFFEE BAR",
-   "name": "Ferment Wine & Coffee bar",
-   "source": "node/9204846474"
+   "now": "FERMENT WINE & COFFEE",
+   "name": "Ferment wine & coffee",
+   "source": "fsq/68615308c7d7e14a05f2d0a9"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012080691",
@@ -20685,22 +18664,6 @@
    "source": "fsq/6a935a378e151e200a478a35"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012081031",
-   "unit": 0,
-   "was": "STEAN S BEANS",
-   "now": "STEAN'S BEANS",
-   "name": "Stean’s Beans",
-   "source": "fsq/6512b8a40666d33d0f615ac0"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012081198",
-   "unit": 2,
-   "was": "VEEL VOOR",
-   "now": "VEEL VOOR DE FIETS",
-   "name": "Veel voor de Fiets",
-   "source": "node/926571687"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012081229",
    "unit": 2,
    "was": "FESTIVAL PIJP",
@@ -20711,7 +18674,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012081229",
    "unit": 3,
-   "was": "SUNNY S BEAUTY",
+   "was": "SUNNY'S BEAUTY",
    "now": "SUNNY'S BEAUTY SPOT",
    "name": "Sunny’s Beauty Spot",
    "source": "node/2817558849"
@@ -20739,14 +18702,6 @@
    "now": "HERENKAPSALON SEDAT",
    "name": "Herenkapsalon Sedat",
    "source": "node/2795484455"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012081536",
-   "unit": 8,
-   "was": "SERHATSEN BY",
-   "now": "SERHATSEN BY MELIKE AKSU",
-   "name": "Serhatsen By Melike Aksu",
-   "source": "node/2795484458"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012081813",
@@ -20843,14 +18798,6 @@
    "now": "BUONGIORNO ESPRESSOBAR",
    "name": "Buongiorno Espressobar",
    "source": "fsq/50abad85e4b02adc86239a1d"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012085825",
-   "unit": 2,
-   "was": "FIETS ZO",
-   "now": "FIETS&ZO",
-   "name": "Fiets&zo",
-   "source": "fsq/557c2d12498e218727a5aeef"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012086530",
@@ -20973,14 +18920,6 @@
    "source": "node/2364931838"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012089681",
-   "unit": 4,
-   "was": "LUZA S",
-   "now": "LUZA'S",
-   "name": "Luza's",
-   "source": "fsq/5e5e4235d9b82c0008fcda1d"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012090063",
    "unit": 0,
    "was": "GEZONDHEIDSCEN",
@@ -21069,14 +19008,6 @@
    "source": "node/2848746067"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012091684",
-   "unit": 0,
-   "was": "LUDWIG S DELI",
-   "now": "LUDWIG'S DELI",
-   "name": "Ludwig's Deli",
-   "source": "node/13319225419"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012091722",
    "unit": 0,
    "was": "STUDIO YOGA",
@@ -21091,14 +19022,6 @@
    "now": "CETAS SATELLITE",
    "name": "Cetas Satellite",
    "source": "node/8711667099"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012091929",
-   "unit": 2,
-   "was": "ENORM VAN",
-   "now": "ENORM VAN DRIEL",
-   "name": "Enorm Van Driel",
-   "source": "node/1698524873"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012091929",
@@ -21119,26 +19042,10 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012092757",
    "unit": 0,
-   "was": "JPH WOMEN KIDS",
+   "was": "JPH WOMEN & KIDS",
    "now": "JPH WOMEN & KIDS WEAR",
    "name": "JPH Women & Kids Wear",
    "source": "node/4712834217"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012092757",
-   "unit": 1,
-   "was": "BIG BELG",
-   "now": "BIG&BELG",
-   "name": "Big&belg",
-   "source": "fsq/4dc007835da386e218be19d5"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012092757",
-   "unit": 4,
-   "was": "DOLORES DEL",
-   "now": "DOLORES DEL DIA",
-   "name": "Dolores del Dia",
-   "source": "node/4712834213"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012092757",
@@ -21163,22 +19070,6 @@
    "now": "THE PHOTO FACTORY",
    "name": "The Photo Factory",
    "source": "node/2521413220"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012092969",
-   "unit": 1,
-   "was": "BOEKHANDEL VAN",
-   "now": "BOEKHANDEL VAN PAMPUS",
-   "name": "Boekhandel van Pampus",
-   "source": "node/5183201035"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012092969",
-   "unit": 2,
-   "was": "THULL S DELI",
-   "now": "THULL'S DELI",
-   "name": "Thull's Deli",
-   "source": "node/1388835699"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012093767",
@@ -21221,30 +19112,6 @@
    "source": "node/601508325"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012094404",
-   "unit": 6,
-   "was": "TOKI SUSHI",
-   "now": "TOKI SUSHI & MORE",
-   "name": "Toki Sushi & More",
-   "source": "fsq/5fddf4616fbcfa198b51347d"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012094524",
-   "unit": 0,
-   "was": "SAM S KOFFIE",
-   "now": "SAM'S KOFFIE",
-   "name": "Sam's Koffie",
-   "source": "node/12437674487"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012095170",
-   "unit": 0,
-   "was": "FRIENDS FOES",
-   "now": "FRIENDS & FOES",
-   "name": "Friends & Foes Amsterdam",
-   "source": "node/4051951350"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012095518",
    "unit": 2,
    "was": "RIJWIELSPECIAL",
@@ -21278,14 +19145,6 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012096613",
-   "unit": 3,
-   "was": "POKE PERFECT",
-   "now": "POKÉ PERFECT",
-   "name": "Poké Perfect",
-   "source": "node/12195384047"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012096613",
    "unit": 4,
    "was": "OX BUCKS",
    "now": "OX & BUCKS",
@@ -21299,22 +19158,6 @@
    "now": "LE FOURNIL DE SÉBASTIEN",
    "name": "Le Fournil de Sébastien",
    "source": "node/2816930731"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012097326",
-   "unit": 0,
-   "was": "RAYLEIGH",
-   "now": "RAYLEIGH & RAMSAY",
-   "name": "Rayleigh & Ramsay",
-   "source": "fsq/5f135bedf6267a35fd836c80"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012097332",
-   "unit": 4,
-   "was": "HOLLAND",
-   "now": "HOLLAND & BARRETT",
-   "name": "Holland & Barrett",
-   "source": "node/5923548629"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012097332",
@@ -21389,14 +19232,6 @@
    "source": "node/2818009629"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012098641",
-   "unit": 0,
-   "was": "WOLFF BEER",
-   "now": "WOLFF & BEER",
-   "name": "Wolff & Beer",
-   "source": "fsq/6a2ed51bc0ff3767d2532f96"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012098955",
    "unit": 0,
    "was": "BAKING COMPANY",
@@ -21411,14 +19246,6 @@
    "now": "CENTRALE VISHANDEL",
    "name": "Centrale Vishandel",
    "source": "node/2816880598"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012098993",
-   "unit": 3,
-   "was": "HOLLAND",
-   "now": "HOLLAND & BARRETT",
-   "name": "Holland & Barrett",
-   "source": "node/2816880938"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012099001",
@@ -21447,7 +19274,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012099128",
    "unit": 0,
-   "was": "JESSICA S",
+   "was": "JESSICA'S",
    "now": "JESSICA'S HOOFDZAAK",
    "name": "Jessica's Hoofdzaak",
    "source": "node/4270404061"
@@ -21471,7 +19298,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012099690",
    "unit": 1,
-   "was": "C C ASIAN",
+   "was": "C&C ASIAN",
    "now": "C&C ASIAN MARKET",
    "name": "C&C Asian Market",
    "source": "node/8737015030"
@@ -21479,7 +19306,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012099690",
    "unit": 2,
-   "was": "C C ASIAN",
+   "was": "C&C ASIAN",
    "now": "C&C ASIAN MARKET",
    "name": "C&C Asian Market",
    "source": "node/8737015029"
@@ -21566,16 +19393,8 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012101665",
-   "unit": 6,
-   "was": "BURRO",
-   "now": "BURRO & PARMIGIANO",
-   "name": "Burro & Parmigiano",
-   "source": "node/2366101474"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012101665",
    "unit": 7,
-   "was": "HARTOG S",
+   "was": "HARTOG'S",
    "now": "HARTOG'S VOLKOREN",
    "name": "Hartog's Volkoren",
    "source": "node/1210293286"
@@ -21630,16 +19449,8 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012103663",
-   "unit": 0,
-   "was": "SUNDAY S",
-   "now": "SUNDAY'S",
-   "name": "Sunday's",
-   "source": "node/2816903629"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012103663",
    "unit": 1,
-   "was": "TILLY S",
+   "was": "TILLY'S",
    "now": "TILLY'S NAILSTUDIO",
    "name": "Tilly's Nailstudio",
    "source": "node/2816903633"
@@ -21709,14 +19520,6 @@
    "source": "node/2817453062"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012105340",
-   "unit": 1,
-   "was": "JACOB S JUICE",
-   "now": "JACOB'S JUICE",
-   "name": "Jacob’s Juice",
-   "source": "fsq/5cbb14673af988002cf47b59"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012105932",
    "unit": 0,
    "was": "OPEN CLOSET",
@@ -21767,7 +19570,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012106830",
    "unit": 1,
-   "was": "D A HUMMUS",
+   "was": "D&A HUMMUS",
    "now": "D&A HUMMUS BISTRO",
    "name": "d&a hummus bistro",
    "source": "node/4485090000"
@@ -21846,16 +19649,8 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012109184",
-   "unit": 0,
-   "was": "OLIVER S",
-   "now": "OLIVER'S",
-   "name": "Oliver's",
-   "source": "node/5220611321"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012109184",
    "unit": 2,
-   "was": "WILD MOON",
+   "was": "WILD & MOON",
    "now": "WILD & THE MOON",
    "name": "Wild & The Moon",
    "source": "fsq/6357aeaed07a9c4aabc331be"
@@ -21887,7 +19682,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012109726",
    "unit": 1,
-   "was": "TOM S REPAIR",
+   "was": "TOM'S REPAIR",
    "now": "TOM'S REPAIR SHOP",
    "name": "Tom's Repair Shop",
    "source": "node/2827520222"
@@ -21915,14 +19710,6 @@
    "now": "TROMM TWEEWIELERS",
    "name": "Tromm Tweewielers",
    "source": "node/2818008865"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012110801",
-   "unit": 1,
-   "was": "KNABBEL EN",
-   "now": "KNABBEL EN BABBEL",
-   "name": "Knabbel en Babbel",
-   "source": "node/2818009163"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012111255",
@@ -21973,20 +19760,20 @@
    "source": "node/1309523224"
   },
   {
+   "pand": "NL.IMBAG.Pand.0363100012112066",
+   "unit": 1,
+   "was": "KOOPER BOS",
+   "now": "CAFÉ KOOPER",
+   "name": "Café Kooper :: Bos en Lommerweg 218",
+   "source": "fsq/4a26ff77f964a520d47f1fe3"
+  },
+  {
    "pand": "NL.IMBAG.Pand.0363100012112179",
    "unit": 0,
    "was": "STAR HOLLYWOOD",
    "now": "STAR HOLLYWOOD NAILS",
    "name": "Star Hollywood Nails",
    "source": "node/5875264094"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012112179",
-   "unit": 1,
-   "was": "HOLLAND",
-   "now": "HOLLAND & BARRETT",
-   "name": "Holland & Barrett",
-   "source": "node/5875264087"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012112179",
@@ -22007,7 +19794,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012112430",
    "unit": 0,
-   "was": "LOGOPEDIE VOOR",
+   "was": "LOGOPEDIE",
    "now": "LOGOPEDIE VOOR STRUCTURELE",
    "name": "Logopedie voor Structurele Ontspanning",
    "source": "node/12851401375"
@@ -22043,14 +19830,6 @@
    "now": "THE MAGIC SPOT",
    "name": "The Magic Spot",
    "source": "node/2848300418"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012113386",
-   "unit": 0,
-   "was": "HUNTER S",
-   "now": "HUNTER'S",
-   "name": "Hunter's",
-   "source": "node/10589198689"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012113529",
@@ -22149,25 +19928,9 @@
    "source": "node/2818966842"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012116204",
-   "unit": 1,
-   "was": "BEAUTY BY",
-   "now": "BEAUTY BY ZEHRA",
-   "name": "Beauty by Zehra",
-   "source": "node/12729230544"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012116361",
-   "unit": 1,
-   "was": "USED PRODUCTS",
-   "now": "USED PRODUCTS AMSTERDAM NOORD",
-   "name": "Used Products Amsterdam Noord",
-   "source": "node/2848300675"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012116361",
    "unit": 3,
-   "was": "PAUL S",
+   "was": "PAUL'S",
    "now": "PAUL'S SCHOENREPARATIE",
    "name": "Paul's Schoenreparatie & Sleutelservice",
    "source": "node/2848300618"
@@ -22255,23 +20018,15 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012118358",
    "unit": 2,
-   "was": "RICARDO S",
+   "was": "RICARDO'S",
    "now": "RICARDO'S BLOEMEN EN PLANTEN",
    "name": "Ricardo's bloemen en planten",
    "source": "node/5923548632"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012118480",
-   "unit": 0,
-   "was": "KIM S SO",
-   "now": "KIM'S SO",
-   "name": "Kim's So",
-   "source": "node/2826849939"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012118480",
    "unit": 4,
-   "was": "KIM SO S",
+   "was": "KIM SO'S",
    "now": "KIM SO'S KOREAN FOOD",
    "name": "kim so’s korean food",
    "source": "fsq/65fdcdfc98c2cc69a134a119"
@@ -22309,28 +20064,12 @@
    "source": "node/11160893807"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012119537",
-   "unit": 1,
-   "was": "ROSA NAILS SPA",
-   "now": "ROSA NAILS & SPA",
-   "name": "Rosa Nails & Spa",
-   "source": "fsq/667a852f1d2d20080357e0b2"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012119827",
    "unit": 3,
    "was": "VINTAGE PER",
    "now": "VINTAGE PER KILO",
    "name": "Vintage Per Kilo",
    "source": "fsq/526be33d11d258e65dcea6dd"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012119910",
-   "unit": 1,
-   "was": "PAPA JOHN S",
-   "now": "PAPA JOHN'S",
-   "name": "Papa John's",
-   "source": "node/2788130971"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012120060",
@@ -22365,14 +20104,6 @@
    "source": "node/12052980019"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012120378",
-   "unit": 1,
-   "was": "SONIA MATCHA",
-   "now": "SÓNIA MATCHA & BEAUTY",
-   "name": "Sónia Matcha & Beauty",
-   "source": "node/13172828691"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012121409",
    "unit": 0,
    "was": "MAXWELL",
@@ -22387,22 +20118,6 @@
    "now": "BOULANGERIE MARRAKECH",
    "name": "Boulangerie Marrakech ",
    "source": "node/2797096632"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012121431",
-   "unit": 4,
-   "was": "OSDORP FOTO",
-   "now": "OSDORP FOTO & VIDEO",
-   "name": "Osdorp Foto & Video",
-   "source": "node/2797097018"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012121431",
-   "unit": 5,
-   "was": "RAVIOLI S",
-   "now": "RAVIOLI'S",
-   "name": "Ravioli's",
-   "source": "node/2797097679"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012121431",
@@ -22438,14 +20153,6 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012121431",
-   "unit": 11,
-   "was": "FRIETZZA S",
-   "now": "FRIETZZA'S",
-   "name": "Frietzza's",
-   "source": "node/2797099039"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012121431",
    "unit": 12,
    "was": "JJ SUSHI MORE",
    "now": "JJ SUSHI & MORE",
@@ -22467,14 +20174,6 @@
    "now": "COLORS HOME DEPI SCHELTINGA",
    "name": "Colors@Home Depi Scheltinga",
    "source": "node/2797100035"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012121431",
-   "unit": 15,
-   "was": "LILLY S",
-   "now": "LILLY'S",
-   "name": "Lilly's",
-   "source": "node/1698461402"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012121764",
@@ -22525,14 +20224,6 @@
    "source": "node/12736809112"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012122846",
-   "unit": 1,
-   "was": "MOKUM POOL",
-   "now": "MOKUM POOL & DARTS",
-   "name": "Mokum Pool & Darts",
-   "source": "node/13904200690"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012122913",
    "unit": 1,
    "was": "SICHUAN",
@@ -22555,14 +20246,6 @@
    "now": "VISHANDEL VOLENDAM",
    "name": "Vishandel Volendam",
    "source": "fsq/603791d158e20b2bc230b7bb"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012124357",
-   "unit": 1,
-   "was": "FLAVOURS OF",
-   "now": "FLAVOURS OF INDIA",
-   "name": "Flavours of India",
-   "source": "node/4934368328"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012124357",
@@ -22615,7 +20298,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012126283",
    "unit": 4,
-   "was": "VALENTINO S",
+   "was": "VALENTINO'S",
    "now": "DE VALENTINO'S",
    "name": "De Valentino's",
    "source": "node/2366101479"
@@ -22639,7 +20322,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012126807",
    "unit": 1,
-   "was": "DRBEYK S",
+   "was": "DRBEYK'S",
    "now": "DRBEYK'S FIETSENSTALLING",
    "name": "DrBeyk's Fietsenstalling Rivierenbuurt 2",
    "source": "node/2818256733"
@@ -22661,14 +20344,6 @@
    "source": "node/506494134"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012127643",
-   "unit": 1,
-   "was": "PIMMIE S PLACE",
-   "now": "PIMMIE'S PLACE",
-   "name": "Pimmie's Place",
-   "source": "fsq/4dd67cab7d8b322663d7ae85"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012127864",
    "unit": 2,
    "was": "SARA",
@@ -22686,16 +20361,8 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012129005",
-   "unit": 1,
-   "was": "BEST HAIR",
-   "now": "BEST HAIR & COSMETICS",
-   "name": "Best Hair & Cosmetics",
-   "source": "node/2848303820"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012129005",
    "unit": 3,
-   "was": "H B",
+   "was": "H&B",
    "now": "H & B KLEDINGREPARATIES",
    "name": "H & B Kledingreparaties",
    "source": "node/3773521959"
@@ -22774,14 +20441,6 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012131061",
-   "unit": 0,
-   "was": "ARCHIVE BY",
-   "now": "ARCHIVE BY PESTANA",
-   "name": "Archive by Pestana",
-   "source": "node/11025513468"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012131061",
    "unit": 1,
    "was": "ARC BY LUTE",
    "now": "ARC BY LUTÉ",
@@ -22835,14 +20494,6 @@
    "now": "HOCKEY DISTRICT",
    "name": "Hockey District Amsterdam",
    "source": "node/2818838916"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012132277",
-   "unit": 1,
-   "was": "EFEM PIZZA EN",
-   "now": "EFEM PIZZA EN DÖNER",
-   "name": "Efem Pizza en Döner",
-   "source": "node/2808379790"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012132277",
@@ -22903,7 +20554,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012134132",
    "unit": 0,
-   "was": "DANNY S BIKE",
+   "was": "DANNY'S BIKE",
    "now": "DANNY'S BIKE SHOP",
    "name": "Danny's Bike Shop",
    "source": "node/427989914"
@@ -22915,14 +20566,6 @@
    "now": "VAN HEEL RIJWIELEN",
    "name": "Van Heel Rijwielen",
    "source": "fsq/4d3470995017a093ea0f5b9b"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012134208",
-   "unit": 1,
-   "was": "RENATO S",
-   "now": "RENATO'S",
-   "name": "Renato's",
-   "source": "node/2788131374"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012134208",
@@ -22955,30 +20598,6 @@
    "now": "VEGAN BURGER BROTHERS",
    "name": "Vegan Burger Brothers - Amsterdam Oost",
    "source": "fsq/6a02453574edbe38794c0744"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012134929",
-   "unit": 0,
-   "was": "SAMEN LUNCH",
-   "now": "SAMEN LUNCH & JUICE",
-   "name": "Samen Lunch & Juice",
-   "source": "node/2808549581"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012135082",
-   "unit": 0,
-   "was": "BAKKERS VAN",
-   "now": "BAKKERS VAN OOST",
-   "name": "Bakkers van Oost",
-   "source": "node/2827533950"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012135676",
-   "unit": 0,
-   "was": "JAMSTUDIO S",
-   "now": "JAMSTUDIO'S",
-   "name": "JAMstudio's",
-   "source": "node/13942069791"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012135676",
@@ -23038,14 +20657,6 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012137008",
-   "unit": 2,
-   "was": "HOLLAND",
-   "now": "HOLLAND & BARRETT",
-   "name": "Holland & Barrett",
-   "source": "node/5922570551"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012137008",
    "unit": 5,
    "was": "BIKES BOARDS",
    "now": "BIKES & BOARDS",
@@ -23087,7 +20698,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012137621",
    "unit": 5,
-   "was": "ATHLETE S FOOT",
+   "was": "ATHLETE'S FOOT",
    "now": "THE ATHLETE'S FOOT",
    "name": "The Athlete's Foot",
    "source": "node/2797097936"
@@ -23107,14 +20718,6 @@
    "now": "THE ART OF WINES",
    "name": "The Art of Wines",
    "source": "node/1987306378"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012138352",
-   "unit": 1,
-   "was": "BIKES BOARDS",
-   "now": "BIKES & BOARDS",
-   "name": "Bikes & Boards",
-   "source": "fsq/4c207629eac020a1f5944cc2"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012138646",
@@ -23165,14 +20768,6 @@
    "source": "node/9051994488"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012140338",
-   "unit": 0,
-   "was": "JD NAILS AND",
-   "now": "JD NAILS AND SPA",
-   "name": "Jd Nails And Spa",
-   "source": "fsq/64b3d5fe9a627c06d4424524"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012141142",
    "unit": 0,
    "was": "AMSTEL",
@@ -23198,14 +20793,6 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012141955",
-   "unit": 2,
-   "was": "SUNDAY S",
-   "now": "SUNDAY'S",
-   "name": "Sunday's",
-   "source": "node/2848302941"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012141955",
    "unit": 3,
    "was": "MIX MARKT",
    "now": "MIXMARKT",
@@ -23227,14 +20814,6 @@
    "now": "DE KOMPASZAAL",
    "name": "De Kompaszaal",
    "source": "node/1556462429"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012142095",
-   "unit": 3,
-   "was": "BOEKHANDEL VAN",
-   "now": "BOEKHANDEL VAN PAMPUS",
-   "name": "Boekhandel Van Pampus",
-   "source": "fsq/4c188ee0834e2d7f29062980"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012142337",
@@ -23335,7 +20914,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012145175",
    "unit": 1,
-   "was": "NICO S",
+   "was": "NICO'S",
    "now": "NICO'S TRATTORIA",
    "name": "Nico's Trattoria",
    "source": "node/2364927923"
@@ -23343,7 +20922,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012145175",
    "unit": 2,
-   "was": "OME TOM S",
+   "was": "OME TOM'S",
    "now": "OME TOM'S POFFERTJES",
    "name": "Ome Tom's Poffertjes",
    "source": "node/13673735401"
@@ -23567,7 +21146,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012149847",
    "unit": 1,
-   "was": "BILL S BURGER",
+   "was": "BILL'S BURGER",
    "now": "BILL'S BURGER JOINT",
    "name": "Bill's burger joint",
    "source": "node/2814628373"
@@ -23647,7 +21226,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012152914",
    "unit": 1,
-   "was": "CLEEN CAKES",
+   "was": "CLEEN & CAKES",
    "now": "CLEEN COFFEE & CAKES",
    "name": "Cleen Coffee & Cakes",
    "source": "fsq/68ea5a300636ef1cdc45ecbf"
@@ -23685,36 +21264,12 @@
    "source": "fsq/4b1d28fff964a5206b0c24e3"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012154066",
-   "unit": 0,
-   "was": "LA CUCINA DI",
-   "now": "LA CUCINA DI NONNA FRANCESCA",
-   "name": "La cucina di Nonna Francesca",
-   "source": "node/2816952595"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012154391",
-   "unit": 0,
-   "was": "LEVAIN ET LE",
-   "now": "LEVAIN ET LE PAIN",
-   "name": "levain et le pain",
-   "source": "fsq/5d4d727aa3c43e00086a2edd"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012154391",
    "unit": 4,
    "was": "JOHNNY AT SPOT",
    "now": "JOHNNY AT THE SPOT",
    "name": "Johnny at the spot",
    "source": "node/4714011113"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012154498",
-   "unit": 4,
-   "was": "VERSMARKT VAN",
-   "now": "VERSMARKT VAN SWINDEN",
-   "name": "Versmarkt van Swinden",
-   "source": "node/2826851972"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012154509",
@@ -23766,14 +21321,6 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012155555",
-   "unit": 0,
-   "was": "MARCEL VAN",
-   "now": "MARCEL VAN LENT",
-   "name": "Marcel Van Lent",
-   "source": "node/2817609966"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012155555",
    "unit": 2,
    "was": "ROUM",
    "now": "ROUM CAFE",
@@ -23791,7 +21338,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012155648",
    "unit": 1,
-   "was": "NICK S",
+   "was": "NICK'S",
    "now": "NICK'S RIJWIELHERSTEL",
    "name": "Nick's Rijwielherstel",
    "source": "node/920527909"
@@ -23885,14 +21432,6 @@
    "source": "node/2809660812"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012159351",
-   "unit": 1,
-   "was": "HOLLAND",
-   "now": "HOLLAND & BARRETT",
-   "name": "Holland & Barrett",
-   "source": "node/4724996015"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012159442",
    "unit": 0,
    "was": "BINNEN BUITEN",
@@ -23909,20 +21448,12 @@
    "source": "node/2506116244"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012159927",
-   "unit": 1,
-   "was": "SUNDAY S",
-   "now": "SUNDAY'S",
-   "name": "Sunday's Amsterdam Kinkerstraat",
-   "source": "node/4688265763"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012160226",
    "unit": 0,
    "was": "BEST DONER",
-   "now": "BEST DONER & SNACKS",
-   "name": "Best doner & snacks",
-   "source": "node/2452226912"
+   "now": "BEST DÖNER",
+   "name": "Best Döner",
+   "source": "fsq/67b919351ff493726f7123ae"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012160226",
@@ -23975,26 +21506,10 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012161201",
    "unit": 0,
-   "was": "MULDER VAN",
+   "was": "MULDER VAN SCHIE",
    "now": "MULDER & VAN SCHIE",
    "name": "Mulder & van Schie",
    "source": "node/12088621614"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012161608",
-   "unit": 1,
-   "was": "RENATO S",
-   "now": "RENATO'S",
-   "name": "Renato's",
-   "source": "node/2788131374"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012161722",
-   "unit": 2,
-   "was": "TJIN S",
-   "now": "TJIN'S",
-   "name": "Tjin's",
-   "source": "node/2817534211"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012161883",
@@ -24063,7 +21578,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012164118",
    "unit": 1,
-   "was": "KOOY S",
+   "was": "KOOY'S",
    "now": "KOOY'S DELICATESSEN",
    "name": "Kooy's Delicatessen",
    "source": "node/2816178277"
@@ -24083,14 +21598,6 @@
    "now": "VIOLETTE ANNA ATELIER",
    "name": "Violette Anna Atelier",
    "source": "node/2817455619"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012164539",
-   "unit": 1,
-   "was": "OLIVE COOKIE",
-   "now": "OLIVE & COOKIE",
-   "name": "Olive & Cookie",
-   "source": "node/2817455676"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012164943",
@@ -24206,14 +21713,6 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012165086",
-   "unit": 4,
-   "was": "CALF BLOOM",
-   "now": "CALF & BLOOM",
-   "name": "Calf & Bloom",
-   "source": "node/3112546864"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012165086",
    "unit": 5,
    "was": "STING",
    "now": "THE STING",
@@ -24245,14 +21744,6 @@
    "source": "node/4649162825"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012165126",
-   "unit": 2,
-   "was": "PULL BEAR",
-   "now": "PULL & BEAR",
-   "name": "Pull & Bear",
-   "source": "node/2724000474"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012165129",
    "unit": 3,
    "was": "HOTEL TWENTY",
@@ -24277,17 +21768,9 @@
    "source": "fsq/4b07f2c7f964a520720123e3"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012165129",
-   "unit": 8,
-   "was": "LUCY S",
-   "now": "LUCY'S",
-   "name": "Lucy's",
-   "source": "node/251528265"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012165195",
    "unit": 2,
-   "was": "BURGERS N",
+   "was": "BURGERS N SWEETS",
    "now": "BURGERS 'N SWEETS",
    "name": "Burgers 'N Sweets",
    "source": "fsq/5bae104a872f7d0039655018"
@@ -24299,14 +21782,6 @@
    "now": "THE TAILOR",
    "name": "The Tailor",
    "source": "node/5469382621"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012165293",
-   "unit": 1,
-   "was": "WHITE ROOM BY",
-   "now": "THE WHITE ROOM BY JACOB JAN",
-   "name": "The White Room by Jacob Jan Boerma",
-   "source": "node/6295791085"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012165293",
@@ -24331,14 +21806,6 @@
    "now": "ENERGY COFFESHOP",
    "name": "Energy coffeshop",
    "source": "fsq/50856e31e4b0fedebf9f756d"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012165428",
-   "unit": 1,
-   "was": "SANTI SANTINI",
-   "now": "SANTI & SANTINI",
-   "name": "Santi & Santini",
-   "source": "fsq/646114daf1ee303261e7a8e3"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012165553",
@@ -24437,14 +21904,6 @@
    "source": "node/10712344317"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012167500",
-   "unit": 0,
-   "was": "FLORIS VAN",
-   "now": "FLORIS VAN BOMMEL",
-   "name": "Floris van Bommel",
-   "source": "node/4148628992"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012167506",
    "unit": 0,
    "was": "VAN WONDEREN",
@@ -24507,14 +21966,6 @@
    "now": "CROISSANTERIE HANS EGSTORF",
    "name": "Croissanterie Hans Egstorf",
    "source": "fsq/a329f3676f664f8a3c087753"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012167624",
-   "unit": 1,
-   "was": "CECCONI S",
-   "now": "CECCONI'S",
-   "name": "Cecconi's",
-   "source": "fsq/5b918a0460d11b002c3228e1"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012167624",
@@ -24587,14 +22038,6 @@
    "now": "BRASSERIE BLAZER",
    "name": "Brasserie Blazer",
    "source": "node/4771820427"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012167897",
-   "unit": 1,
-   "was": "CARTEL",
-   "now": "CARTEL COFFEE & COCKTAILS",
-   "name": "Cartel coffee & cocktails",
-   "source": "node/2736377286"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012167897",
@@ -24710,27 +22153,11 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012168113",
-   "unit": 2,
-   "was": "TOURS TICKETS",
-   "now": "TOURS & TICKETS",
-   "name": "Tours & Tickets",
-   "source": "node/2721723358"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012168113",
    "unit": 3,
    "was": "SWISSOTEL",
    "now": "SWISSÔTEL",
    "name": "Swissôtel",
    "source": "node/251149366"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012168170",
-   "unit": 0,
-   "was": "FREDDY S BAR",
-   "now": "FREDDY'S BAR",
-   "name": "Freddy's bar",
-   "source": "node/4212686670"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012168170",
@@ -24759,18 +22186,10 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012168198",
    "unit": 1,
-   "was": "LUCIE S",
+   "was": "LUCIE'S",
    "now": "LUCIES",
    "name": "Lucies Amsterdam",
    "source": "node/5752436069"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012168198",
-   "unit": 2,
-   "was": "TER MARSCH CO",
-   "now": "TER MARSCH & CO",
-   "name": "Ter Marsch & Co",
-   "source": "node/2724001511"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012168266",
@@ -24822,14 +22241,6 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012168350",
-   "unit": 1,
-   "was": "PREMSELA",
-   "now": "PREMSELA & HAMBURGER",
-   "name": "Premsela & Hamburger",
-   "source": "node/4212657857"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012168350",
    "unit": 2,
    "was": "B B",
    "now": "B&B",
@@ -24851,14 +22262,6 @@
    "now": "THE BLACK DOG",
    "name": "The Black Dog",
    "source": "node/8373466097"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012168464",
-   "unit": 1,
-   "was": "LYNK CO",
-   "now": "LYNK & CO",
-   "name": "Lynk & Co",
-   "source": "fsq/625539b7b6f53606d2a3d327"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012168467",
@@ -24883,14 +22286,6 @@
    "now": "CAREY INGREDIENTS",
    "name": "Carey Ingredients",
    "source": "fsq/56bbb2bc498e216f255c4f65"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012168482",
-   "unit": 4,
-   "was": "WOK SUSHI",
-   "now": "WOK & SUSHI",
-   "name": "Wok & Sushi",
-   "source": "fsq/53399b02498eb26e1c41ae8d"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012168482",
@@ -25061,14 +22456,6 @@
    "source": "node/497182332"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012168688",
-   "unit": 2,
-   "was": "MAX ETEN",
-   "now": "MAX ETEN & DRINKEN",
-   "name": "Max Eten & Drinken",
-   "source": "fsq/50d8838fe4b0252170042af6"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012168734",
    "unit": 1,
    "was": "AMERICAIN",
@@ -25141,14 +22528,6 @@
    "source": "node/1486109783"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012169022",
-   "unit": 0,
-   "was": "PULITZER S BAR",
-   "now": "PULITZER'S BAR",
-   "name": "Pulitzer's Bar",
-   "source": "node/6491481207"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012169060",
    "unit": 0,
    "was": "VESPER",
@@ -25206,6 +22585,14 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012169338",
+   "unit": 0,
+   "was": "SCANDAL",
+   "now": "SCANDAL E",
+   "name": "Scandal{e}",
+   "source": "fsq/4b277e07f964a520db8624e3"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012169338",
    "unit": 1,
    "was": "STAYOKAY",
    "now": "STAYOKAY AMSTERDAM STADSDOELEN",
@@ -25235,30 +22622,6 @@
    "now": "ISLAND BOOKSTORE",
    "name": "Island Bookstore",
    "source": "node/1590654742"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012169479",
-   "unit": 0,
-   "was": "HANS EN",
-   "now": "HANS EN GRIETJE",
-   "name": "Hans en Grietje",
-   "source": "node/2737953725"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012169479",
-   "unit": 1,
-   "was": "HANSEL AND",
-   "now": "HANSEL AND GRETEL",
-   "name": "Hansel And Gretel",
-   "source": "fsq/653190e136ea7d4f0306a11a"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012169496",
-   "unit": 0,
-   "was": "66 CHINESE",
-   "now": "66 CHINESE RESTAURANT & HOTPOT",
-   "name": "66 Chinese Restaurant & Hotpot Bar",
-   "source": "fsq/6754929e07145062f6a9f331"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012169545",
@@ -25319,7 +22682,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012169650",
    "unit": 1,
-   "was": "DIKKER THIJS",
+   "was": "DIKKER & THIJS",
    "now": "DIKKER & THIJS FENICE HOTEL",
    "name": "Dikker & Thijs Fenice Hotel",
    "source": "node/2730037011"
@@ -25589,14 +22952,6 @@
    "source": "node/2439059375"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012170961",
-   "unit": 2,
-   "was": "VIC S BAR",
-   "now": "VIC'S BAR",
-   "name": "Vic's Bar",
-   "source": "fsq/5914dbfff2905e48f79a438b"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012171031",
    "unit": 0,
    "was": "WESTCORD CITY",
@@ -25627,14 +22982,6 @@
    "now": "CAFE RESTAURANT MEYER",
    "name": "Cafe Restaurant Meyer",
    "source": "node/965293083"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012171063",
-   "unit": 1,
-   "was": "SUMO SUSHI",
-   "now": "SUMO SUSHI&GRILL RESTAURANT",
-   "name": "Sumo Sushi&grill Restaurant Nieuwezijds",
-   "source": "fsq/4bffb96518c642a5a7dda482"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012171066",
@@ -25671,18 +23018,10 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012171127",
    "unit": 0,
-   "was": "KITCHEN BAR",
+   "was": "KITCHEN & BAR",
    "now": "KITCHEN & BAR VAN RIJN",
    "name": "Kitchen & Bar Van Rijn",
    "source": "node/251528279"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012171128",
-   "unit": 1,
-   "was": "HECK S",
-   "now": "HECK'S",
-   "name": "Heck's Amsterdam",
-   "source": "fsq/609cfc5df0967d29b8b94b0a"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012171133",
@@ -25711,7 +23050,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012171133",
    "unit": 4,
-   "was": "MARTIN S",
+   "was": "MARTIN'S",
    "now": "MARTIN'S SOCIAL CLUB",
    "name": "Martin's Social Club",
    "source": "fsq/58bdbe3d5cab2f2d2cdd6e80"
@@ -25735,7 +23074,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012171155",
    "unit": 1,
-   "was": "ASRU S BEAUTY",
+   "was": "ASRU'S BEAUTY",
    "now": "ASRU'S BEAUTY SALON",
    "name": "Asru’s beauty salon",
    "source": "fsq/60fbf4a777fecc7ebcd6216e"
@@ -25779,14 +23118,6 @@
    "now": "VESTIUS ADVOCATEN",
    "name": "Vestius advocaten",
    "source": "node/10924947802"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012171414",
-   "unit": 2,
-   "was": "VAN DER",
-   "now": "VAN DER STEENHOVEN ADVOCATEN",
-   "name": "van der Steenhoven advocaten",
-   "source": "node/10924947801"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012171490",
@@ -25877,28 +23208,12 @@
    "source": "node/2724284865"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012171802",
-   "unit": 1,
-   "was": "BELUSHI S",
-   "now": "BELUSHI'S",
-   "name": "Belushi's Amsterdam",
-   "source": "node/2724283838"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012171806",
    "unit": 0,
    "was": "HIS SECRET",
    "now": "HIS SECRET BLUES",
    "name": "His Secret Blues",
    "source": "fsq/67374f17b1862761a05c316c"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012171806",
-   "unit": 2,
-   "was": "IVY BROS",
-   "now": "IVY & BROS",
-   "name": "Ivy & Bros",
-   "source": "node/2724286176"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012171806",
@@ -25981,14 +23296,6 @@
    "source": "node/2737853710"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012171961",
-   "unit": 0,
-   "was": "DIRTY DICK S",
-   "now": "DIRTY DICK'S",
-   "name": "Dirty Dick's",
-   "source": "node/1757250543"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012171963",
    "unit": 0,
    "was": "WHITE TULIP",
@@ -26027,14 +23334,6 @@
    "now": "SCREAMING BEANS",
    "name": "Screaming Beans",
    "source": "node/1310911737"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012172029",
-   "unit": 0,
-   "was": "SAUL S",
-   "now": "SAUL'S",
-   "name": "Saul's",
-   "source": "node/4268044758"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012172030",
@@ -26102,14 +23401,6 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012172143",
-   "unit": 0,
-   "was": "PAMPLING CO",
-   "now": "PAMPLING & CO",
-   "name": "Pampling & Co",
-   "source": "fsq/6994a08dc73f0554393e92d8"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012172143",
    "unit": 1,
    "was": "RHUMAA CACAO",
    "now": "RHUMAA CACAO BAR",
@@ -26151,18 +23442,10 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012172372",
    "unit": 1,
-   "was": "ANTONIO S",
+   "was": "ANTONIO'S",
    "now": "ANTONIO'S RESTAURANTE",
    "name": "Antonio's Restaurante",
    "source": "node/1444572916"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012172379",
-   "unit": 0,
-   "was": "CHICANO S",
-   "now": "CHICANO'S",
-   "name": "Chicano's",
-   "source": "node/1444572921"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012172390",
@@ -26195,14 +23478,6 @@
    "now": "ONE PEOPLE SERVICES",
    "name": "One People Services",
    "source": "node/3736233373"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012172516",
-   "unit": 1,
-   "was": "ROBBIE BROOD",
-   "now": "ROBBIE BROOD & TOSTI",
-   "name": "Robbie Brood & Tosti",
-   "source": "fsq/53402730498e9a7be75fe346"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012172617",
@@ -26349,14 +23624,6 @@
    "source": "fsq/61b360998165ae1a112795f5"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012174390",
-   "unit": 2,
-   "was": "CASA DI",
-   "now": "CASA DI ITALIANA",
-   "name": "Casa Di Italiana",
-   "source": "fsq/4c2f342416adc928cb17bd9c"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012174392",
    "unit": 1,
    "was": "RISTORANTE",
@@ -26419,22 +23686,6 @@
    "now": "ATELIER JÉRÔME SCHLOMOFF",
    "name": "Atelier Jérôme Schlomoff",
    "source": "node/2720888389"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012174784",
-   "unit": 0,
-   "was": "BETSY S",
-   "now": "BETSY'S",
-   "name": "betsy's",
-   "source": "node/11989977317"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012174875",
-   "unit": 0,
-   "was": "TOOS ROOS",
-   "now": "TOOS & ROOS",
-   "name": "Toos & Roos",
-   "source": "node/2721944930"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012174944",
@@ -26566,35 +23817,11 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012175378",
-   "unit": 0,
-   "was": "PEEK",
-   "now": "PEEK & CLOPPENBURG",
-   "name": "Peek & Cloppenburg",
-   "source": "node/2089361010"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012175378",
    "unit": 1,
    "was": "METALLICA POP",
    "now": "METALLICA POP UP STORE",
    "name": "Metallica pop up store",
    "source": "fsq/644ce47c96adb8577865048e"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012175412",
-   "unit": 1,
-   "was": "HICK S",
-   "now": "HICK'S",
-   "name": "Hick’s",
-   "source": "fsq/5eec8878787faf0008740951"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012175424",
-   "unit": 0,
-   "was": "ST PAUL S",
-   "now": "ST PAUL'S",
-   "name": "St. Paul's",
-   "source": "node/5752399165"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012175424",
@@ -26605,28 +23832,12 @@
    "source": "node/364040518"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012175459",
-   "unit": 4,
-   "was": "KAAGMAN",
-   "now": "KAAGMAN & KORTEKAAS",
-   "name": "Kaagman & Kortekaas",
-   "source": "node/1699862313"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012175469",
    "unit": 1,
    "was": "PILSENER CLUB",
    "now": "DE PILSENER CLUB",
    "name": "De Pilsener Club",
    "source": "fsq/4a26fffef964a520cc811fe3"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012175489",
-   "unit": 2,
-   "was": "HOUSE OF",
-   "now": "HOUSE OF RITUALS",
-   "name": "House of Rituals",
-   "source": "node/2724000369"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012175489",
@@ -26735,7 +23946,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012176162",
    "unit": 2,
-   "was": "ZEBREGS ROELL",
+   "was": "ZEBREGS & ROELL",
    "now": "ZEBREGS&ROELL",
    "name": "Zebregs&Roell",
    "source": "node/11010891193"
@@ -26751,7 +23962,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012176282",
    "unit": 1,
-   "was": "TEUN HOTEL",
+   "was": "TEUN & HOTEL",
    "now": "TEUN RESTAURANT & HOTEL",
    "name": "Teun Restaurant & Hotel",
    "source": "fsq/53485c4a498ed98253b2add5"
@@ -26814,14 +24025,6 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012177176",
-   "unit": 0,
-   "was": "LOTTI S DINNER",
-   "now": "LOTTI'S DINNER",
-   "name": "Lotti's Dinner",
-   "source": "node/6488569530"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012177176",
    "unit": 1,
    "was": "HOXTON",
    "now": "THE HOXTON",
@@ -26847,18 +24050,10 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012177283",
    "unit": 0,
-   "was": "A J VAN",
+   "was": "A J VAN ZEVENTER",
    "now": "AJ VAN ZEVENTER",
    "name": "A.J.van Zeventer",
    "source": "node/4405512260"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012177283",
-   "unit": 1,
-   "was": "SELMA S",
-   "now": "SELMA'S",
-   "name": "Selma's",
-   "source": "node/12117272566"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012177548",
@@ -26965,22 +24160,6 @@
    "source": "node/2721518038"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012178526",
-   "unit": 0,
-   "was": "MEN S ROOM",
-   "now": "MEN'S ROOM",
-   "name": "Men's Room",
-   "source": "node/12075696326"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012178526",
-   "unit": 1,
-   "was": "ELEMENTS OF",
-   "now": "ELEMENTS OF FREEDOM",
-   "name": "Elements Of Freedom",
-   "source": "node/3414542006"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012178620",
    "unit": 1,
    "was": "SMOKE",
@@ -27069,14 +24248,6 @@
    "source": "node/12159741026"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012179122",
-   "unit": 1,
-   "was": "STADSBANK VAN",
-   "now": "STADSBANK VAN LENING",
-   "name": "Stadsbank van Lening",
-   "source": "node/12159741027"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012179311",
    "unit": 0,
    "was": "KING",
@@ -27102,27 +24273,11 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012179571",
-   "unit": 3,
-   "was": "SUPERMARKT",
-   "now": "SUPERMARKT & SOUVENIRS",
-   "name": "Supermarkt & Souvenirs",
-   "source": "fsq/5262b333498ea08a54a24203"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012179571",
    "unit": 4,
    "was": "CANAL CO",
    "now": "CANAL COFFEE CO",
    "name": "Canal Coffee Co.",
    "source": "fsq/57249ca3498e33891f94f08f"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012179623",
-   "unit": 0,
-   "was": "COCO S OUTBACK",
-   "now": "COCO'S OUTBACK",
-   "name": "Coco's Outback",
-   "source": "node/1310911715"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012179623",
@@ -27157,17 +24312,9 @@
    "source": "node/2725878090"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012180156",
-   "unit": 1,
-   "was": "EETSALON VAN",
-   "now": "EETSALON VAN DOBBEN",
-   "name": "Eetsalon Van Dobben",
-   "source": "node/476448747"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012180161",
    "unit": 0,
-   "was": "COCO S CORNER",
+   "was": "COCO'S CORNER",
    "now": "COCO'S CORNER SHOP",
    "name": "Coco's Corner Shop",
    "source": "node/5028358721"
@@ -27245,14 +24392,6 @@
    "source": "node/252143918"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012181563",
-   "unit": 1,
-   "was": "NOAH S ARQ",
-   "now": "NOAH'S ARQ",
-   "name": "Noah's Arq",
-   "source": "fsq/4f82d17be4b0e160bb7430b5"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012181773",
    "unit": 0,
    "was": "CMC TASLY",
@@ -27309,14 +24448,6 @@
    "source": "fsq/4edf730de300bf196b299737"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012182663",
-   "unit": 0,
-   "was": "ZWARTJES VAN",
-   "now": "ZWARTJES VAN 1883",
-   "name": "Zwartjes van 1883",
-   "source": "node/2737854860"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012182681",
    "unit": 1,
    "was": "KOOI",
@@ -27327,7 +24458,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012182857",
    "unit": 0,
-   "was": "JELLIEN S",
+   "was": "JELLIEN'S",
    "now": "JELLIEN'S NAILSTUDIO",
    "name": "Jellien's Nailstudio",
    "source": "node/2725662457"
@@ -27365,14 +24496,6 @@
    "source": "fsq/682db756cf8fda706dadded4"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012184746",
-   "unit": 1,
-   "was": "KOFFIE ZO",
-   "now": "KOFFIE & ZO",
-   "name": "Koffie & Zo",
-   "source": "fsq/5610e931498e190f1c713e52"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012184747",
    "unit": 0,
    "was": "AUTORITEIT",
@@ -27395,14 +24518,6 @@
    "now": "MR BLOU I LOVE YOU",
    "name": "Mr Blou I Love You",
    "source": "fsq/5a3906181ffe9743dd3fcbb3"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012185504",
-   "unit": 1,
-   "was": "OXOCOCO HAIR",
-   "now": "OXOCOCO HAIR & BEAUTY ATELIER",
-   "name": "Oxococo Hair & Beauty Atelier",
-   "source": "fsq/52580611498e21779804a689"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012185508",
@@ -27491,30 +24606,6 @@
    "now": "ILOVE ILLUSTRATION GALLERY",
    "name": "Ilove Illustration Gallery",
    "source": "node/12006306952"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012233461",
-   "unit": 4,
-   "was": "FRED S KOFFIE",
-   "now": "FRED'S KOFFIE",
-   "name": "Fred's Koffie",
-   "source": "fsq/698317ff95659026dc65d46c"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012233471",
-   "unit": 2,
-   "was": "STRO KO",
-   "now": "STRO & KO",
-   "name": "Stro & Ko",
-   "source": "fsq/66a4c4c429a528791dabc872"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012233514",
-   "unit": 1,
-   "was": "CANE GRAIN",
-   "now": "CANE & GRAIN",
-   "name": "Cane & Grain",
-   "source": "node/12138025392"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012233523",
@@ -27679,7 +24770,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012236247",
    "unit": 1,
-   "was": "ROMIO S",
+   "was": "ROMIO'S",
    "now": "ROMIO'S TAVERNA",
    "name": "Romio's Taverna",
    "source": "node/2506660247"
@@ -27711,7 +24802,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012236384",
    "unit": 0,
-   "was": "BOON KOOT",
+   "was": "BOON & KOOT",
    "now": "BOON & DE KOOT",
    "name": "Boon & De Koot",
    "source": "node/14027062001"
@@ -27727,7 +24818,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012236402",
    "unit": 0,
-   "was": "TON S",
+   "was": "TON'S",
    "now": "TON'S FIETSMAKERIJ",
    "name": "Ton's Fietsmakerij",
    "source": "node/3521438584"
@@ -27797,14 +24888,6 @@
    "source": "node/30731918"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012236626",
-   "unit": 0,
-   "was": "GRACE GRAZIANI",
-   "now": "GRACE & GRAZIANI",
-   "name": "Grace & Graziani",
-   "source": "node/4485090097"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012236652",
    "unit": 2,
    "was": "KOMPLEET",
@@ -27819,14 +24902,6 @@
    "now": "THE MERCER BRAND",
    "name": "The Mercer Brand",
    "source": "node/1736523951"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012236671",
-   "unit": 1,
-   "was": "OLIVE COOKIE",
-   "now": "OLIVE & COOKIE",
-   "name": "Olive & Cookie",
-   "source": "node/2817455676"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012236685",
@@ -27861,25 +24936,9 @@
    "source": "node/2411445091"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012236776",
-   "unit": 1,
-   "was": "FLORIS VAN",
-   "now": "FLORIS VAN BOMMEL",
-   "name": "Floris Van Bommel",
-   "source": "node/7380543006"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012236799",
-   "unit": 4,
-   "was": "ROBIN VAN",
-   "now": "ROBIN VAN HOUTEN",
-   "name": "Robin van Houten Schoenontwerper",
-   "source": "node/13645616105"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012236809",
    "unit": 0,
-   "was": "RUDI S",
+   "was": "RUDI'S",
    "now": "RUDI'S ORIGINAL STROOPWAFELS",
    "name": "Rudi's Original Stroopwafels",
    "source": "node/5975030785"
@@ -27965,28 +25024,12 @@
    "source": "node/507094887"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012237013",
-   "unit": 0,
-   "was": "BISTROT DES",
-   "now": "BISTROT DES ALPES",
-   "name": "bistrot des Alpes",
-   "source": "node/13325151207"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012237043",
    "unit": 1,
    "was": "BLAUWE REIGER",
    "now": "DE BLAUWE REIGER",
    "name": "De Blauwe Reiger",
    "source": "node/4623774422"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012237049",
-   "unit": 1,
-   "was": "HILLIE S",
-   "now": "HILLIE'S",
-   "name": "Hillie's",
-   "source": "node/2348168301"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012237115",
@@ -28047,7 +25090,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012237171",
    "unit": 1,
-   "was": "EVERT S",
+   "was": "EVERT'S",
    "now": "EVERT'S VISHUISJE",
    "name": "Evert's Vishuisje",
    "source": "node/9861871717"
@@ -28101,14 +25144,6 @@
    "source": "node/2816385384"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012237282",
-   "unit": 3,
-   "was": "ACE DIK",
-   "now": "ACE & DIK",
-   "name": "Ace & Dik",
-   "source": "node/2816385048"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012237312",
    "unit": 1,
    "was": "SANDWICH BAR",
@@ -28123,14 +25158,6 @@
    "now": "FRENCH CONNECTION",
    "name": "French Connection",
    "source": "fsq/4b98c82df964a5205c4f35e3"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012237370",
-   "unit": 1,
-   "was": "BERTRAM BROOD",
-   "now": "BERTRAM & BROOD",
-   "name": "Bertram & Brood - Cornelis Schuytstraat",
-   "source": "fsq/4bab6b62f964a52006a83ae3"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012237370",
@@ -28191,7 +25218,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012239376",
    "unit": 2,
-   "was": "BURGER FRIES",
+   "was": "BURGER & FRIES",
    "now": "BURGER & FRIES 56",
    "name": "Burger & Fries 56",
    "source": "node/8335928776"
@@ -28215,7 +25242,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012239620",
    "unit": 2,
-   "was": "SAM S",
+   "was": "SAM'S",
    "now": "SAM'S COFFEE",
    "name": "Sam's Coffee",
    "source": "node/8710679539"
@@ -28245,22 +25272,6 @@
    "source": "node/2847346820"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012239949",
-   "unit": 1,
-   "was": "BOON S PITSTOP",
-   "now": "BOON'S PITSTOP",
-   "name": "Boon's Pitstop",
-   "source": "node/2847346662"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012240256",
-   "unit": 6,
-   "was": "HOLLAND",
-   "now": "HOLLAND & BARRETT",
-   "name": "Holland & Barrett",
-   "source": "node/2822146023"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012240375",
    "unit": 0,
    "was": "QUICK SHOE",
@@ -28285,46 +25296,6 @@
    "source": "node/3831345180"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012240376",
-   "unit": 8,
-   "was": "WORLD OF",
-   "now": "WORLD OF LIFESTYLE AND FASHION",
-   "name": "World of Lifestyle and Fashion",
-   "source": "node/4844301555"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012240376",
-   "unit": 11,
-   "was": "BQ CANTEEN",
-   "now": "BQ CANTEEN COFFEE & BRUNCH",
-   "name": "Bq Canteen. Coffee & Brunch",
-   "source": "fsq/68cfe5224c2c856909b0edeb"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012240381",
-   "unit": 0,
-   "was": "SIMON LEVELT",
-   "now": "SIMON LÉVELT",
-   "name": "Simon Lévelt",
-   "source": "node/2754629498"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012241501",
-   "unit": 3,
-   "was": "BENJI S",
-   "now": "BENJI'S",
-   "name": "Benji's",
-   "source": "node/5823830888"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012241555",
-   "unit": 3,
-   "was": "YUAN S HOT POT",
-   "now": "YUAN'S HOT POT",
-   "name": "Yuan's Hot Pot",
-   "source": "node/2818835702"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012241555",
    "unit": 6,
    "was": "CEDILLE",
@@ -28343,7 +25314,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012242951",
    "unit": 2,
-   "was": "BARBER S",
+   "was": "BARBER'S",
    "now": "THE BARBER'S PHILOSOPHY",
    "name": "The Barber's Philosophy",
    "source": "fsq/6038f760d44e4376e29d235d"
@@ -28387,14 +25358,6 @@
    "now": "DE BAKKERSZONEN",
    "name": "De Bakkerszonen",
    "source": "node/4249154720"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012244547",
-   "unit": 1,
-   "was": "KILO S KITCHEN",
-   "now": "KILO'S KITCHEN",
-   "name": "Kilo's Kitchen",
-   "source": "node/11764315582"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012246221",
@@ -28447,7 +25410,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012247342",
    "unit": 1,
-   "was": "BLUEY S",
+   "was": "BLUEY'S",
    "now": "BLUEY'S COFFEE&KITCHEN",
    "name": "Bluey's Coffee&Kitchen",
    "source": "node/5003012039"
@@ -28486,24 +25449,8 @@
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012250045",
-   "unit": 1,
-   "was": "YUAN S HOT POT",
-   "now": "YUAN'S HOT POT",
-   "name": "Yuan's Hot Pot",
-   "source": "node/9498699834"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012250045",
-   "unit": 2,
-   "was": "YUAN S HOT POT",
-   "now": "YUAN'S HOT POT",
-   "name": "Yuan's Hot Pot",
-   "source": "node/9498699834"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012250045",
    "unit": 3,
-   "was": "FERILLI S",
+   "was": "FERILLI'S",
    "now": "FERILLI'S SPECIALITÀ UPTOWN",
    "name": "Ferilli's Specialità UpTown",
    "source": "node/9498695225"
@@ -28581,22 +25528,6 @@
    "source": "node/6736381115"
   },
   {
-   "pand": "NL.IMBAG.Pand.0363100012252873",
-   "unit": 2,
-   "was": "BELLO GIO S BY",
-   "now": "BELLO GIO'S BY THE RIVER",
-   "name": "Bello Gio's by the River",
-   "source": "node/6736289339"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012252989",
-   "unit": 2,
-   "was": "LILO S",
-   "now": "LILO'S",
-   "name": "Lilo's",
-   "source": "node/12662750307"
-  },
-  {
    "pand": "NL.IMBAG.Pand.0363100012253730",
    "unit": 0,
    "was": "KANTOORVAKHAND",
@@ -28607,7 +25538,7 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012253832",
    "unit": 1,
-   "was": "WOLF S URBAN",
+   "was": "WOLF'S URBAN",
    "now": "WOLF'S URBAN GRILL & BAR",
    "name": "Wolf's - Urban Grill & Bar",
    "source": "fsq/5380a1e2498ef71aaae4fe3e"
@@ -28663,18 +25594,10 @@
   {
    "pand": "NL.IMBAG.Pand.0363100012255075",
    "unit": 1,
-   "was": "RAFFLE S",
+   "was": "RAFFLE'S",
    "now": "RAFFLE'S GRANDCAFÉ",
    "name": "Raffle's Grandcafé & Steakhouse",
    "source": "fsq/73634b1537e5454cf0ef332c"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012571036",
-   "unit": 0,
-   "was": "SAMAN HAIR",
-   "now": "SAMAN HAIR & COSMETICS",
-   "name": "Saman Hair & Cosmetics",
-   "source": "node/2862838649"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012571036",
@@ -28683,14 +25606,6 @@
    "now": "DE LEKKERE DINGEN BAKKER",
    "name": "De Lekkere Dingen Bakker",
    "source": "node/2862837964"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012571956",
-   "unit": 0,
-   "was": "EDUARD VAN",
-   "now": "EDUARD VAN DISHOECK",
-   "name": "Eduard van Dishoeck",
-   "source": "node/2722208444"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012572099",
@@ -28751,7 +25666,7 @@
   {
    "pand": "NL.IMBAG.Pand.0457100000057094",
    "unit": 0,
-   "was": "SIMRAN S",
+   "was": "SIMRAN'S",
    "now": "SIMRAN'S AFHAALHUIS",
    "name": "Simran's Afhaalhuis",
    "source": "node/2860109489"

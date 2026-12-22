@@ -43,6 +43,15 @@ test('wholeColumnPieces: a cell a shopfront ends in part-way through its window 
   assert.equal(split[1].u0, 2);
 });
 
+test('wholeColumnPieces: the wall\'s own end is no cut (Spuistraat 37: a front over a wall traced in pieces)', async () => {
+  const { wholeColumnPieces } = await import('./partyWallStoreys.ts');
+  // The 2.2 m piece of a stepped wall holds the last 0.6 of a cell; the front covers the piece from end to end.
+  const upper = { kind: 'upper', layer: 3, z0: 3.8, z1: 10, v0: 0, v1: 2, u0: 0.4, u1: 1, along0: 0, along1: 1 };
+  assert.deepEqual(wholeColumnPieces([upper], 9, 2.2, [0, 2.2]), [upper]);
+  const first = { ...upper, u0: 0, u1: 0.4 };
+  assert.deepEqual(wholeColumnPieces([first], 9, 1.3, [0, 1.3]), [first]);
+});
+
 test('wholeColumnPieces: the wall\'s own end is no front end (A Sense Of Place, Willemsstraat: three windows, two to a cell)', async () => {
   const { wholeColumnPieces } = await import('./partyWallStoreys.ts');
   // The storeys above the shop: cells 0 to 1.5 over the whole 7.75 m wall, a front that runs to its end.

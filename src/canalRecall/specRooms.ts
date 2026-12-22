@@ -26,7 +26,7 @@ export function specRoomsOn(): boolean {
  * shop windows, note eccff7f9). specRooms.test.ts recomputes the list from the tiles.
  */
 export const SPEC_DEAD_PANES: Readonly<Record<string, 'all' | readonly number[]>> = {
-  'balraj-67821': 'all', 'bistrot-des-alpes-82275': [1], 'brut-de-mer-57580': 'all', 'de-aardige-pers-58278': [2, 3], 'la-cacerola-71888': [0], 'mama-makan-43487': [5],
+  'balraj-67821': 'all', 'bistrot-des-alpes-82275': [1], 'brut-de-mer-57580': 'all', 'de-aardige-pers-58278': [2, 3], 'full-moon-garden-74474': 'all', 'la-cacerola-71888': [0], 'la-fucina-81789': 'all', 'mama-makan-43487': [5],
   'merza-45331': 'all', 'omg-burger-79311': [1], 'ristorante-papa-carlo-82585': 'all', 'sababa-58581': 'all', 'salento-latino-78584': 'all', 'sham-87688': 'all',
 };
 /** `opts.rooms` for a spec: which of its shop windows open (compileStorefront). */

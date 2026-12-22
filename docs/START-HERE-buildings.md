@@ -317,8 +317,8 @@ facades, C recipe GLBs) and for any per-house model.
    world before writing the note. The note's picture is the square view, and its text may not
    call a house with an open fail "close".
 7. Counts are a report line, never an acceptance.
-8. Acceptance frames are shot on the players' world: the default compiled cells (compile changed
-   cells locally with `world:compile --changed`), not `?world=live`; `world=live` is for iteration
+8. Acceptance frames are shot on the players' world: the default compiled cells (compile the
+   cells round the spot with `npm run world:compile -- --shell --at=<lat>,<lng> --install`, never commit them), not `?world=live`; `world=live` is for iteration
    only. Every caption names camera, FOV, pixel ratio, engine and world.
 9. Plot-true: every house the game draws, by any route (near chunk, baked shell, installed model,
    held fallback), keeps its walls on its BAG plot within 0.2 m, stated projecting parts excepted.

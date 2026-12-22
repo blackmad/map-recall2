@@ -24,7 +24,7 @@ export type BayFrontIn = { template: string; at: [number, number]; word?: string
 /** Fields that place a front on the pand's own footprint; on a bay the piece is the whole wall. Every piece then takes
  *  `meet: 'both'`, so it fills the bay end to end (the model's piers frame it) instead of keeping 0.3 m off each end,
  *  and a bay under 2.5 m still gets its front (Ceintuurbaan 99: TOVERSCHAAR lost its board in a 3.4 m bay). */
-const FOOTPRINT_KEYS = ['groundFloor', 'span', 'spanDoor', 'spanGround', 'redLight', 'units', 'meet', 'modelFront', 'signOnly', 'nearest', 'besideSpec', 'far'] as const;
+const FOOTPRINT_KEYS = ['groundFloor', 'span', 'spanDoor', 'homeDoors', 'homeWhole', 'spanGround', 'redLight', 'units', 'meet', 'modelFront', 'signOnly', 'nearest', 'besideSpec', 'far'] as const;
 const strip = (f: BayFrontIn): BayFrontIn => { const o: BayFrontIn = { ...f }; for (const k of FOOTPRINT_KEYS) delete o[k]; return o; };
 
 /**
@@ -127,7 +127,7 @@ export function bayFronts(bays: readonly RetailBay[], front: BayFrontIn | undefi
   });
   for (const { bay, k, pieces } of plan) {
     // A raised bay: drawn from the pavement (y0 0, the storey to the lintel) on its sill.
-    const raised = bay.y0 >= RAISED_BAY_SILL_M, y0 = raised ? 0 : bay.y0, sill = raised ? { sillM: bay.y0 } : {};
+    const raised = bay.y0 >= RAISED_BAY_SILL_M, y0 = raised ? 0 : Math.max(bay.y0, bay.floorM ?? bay.y0), sill = raised ? { sillM: bay.y0 } : {};
     const groundM = bay.y1 - y0, mid = (s0: number, s1: number) => pointOnBay(bay, (s0 + s1) / 2);
     const paint = bay.paint ? { paint: bay.paint } : {};
     // The bay's sign slots, over the piece's own base; a piece whose sign hangs on another one keeps only its plain head.
