@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Stair doors read on 1,726 more shops (2026-12-22)
+
+- Reads went from 1,462 to 3,188 shops, on 133 streets (the canal belt, the Nine Streets, De Wallen, West, Zuid, Noord). 2,641 buildings now
+  draw the doors of a photo and 545 draw none, because the photo shows none; 2,819 still have the rule's guess, which was right on 53 % of the new reads.
+- The new reads showed two doors that were dropped. A front of 4 to 5 m with a door at each end kept one, because the leaf (0.95 m)
+  and the least glass (1.4 m) did not fit twice: `layHomeDoors` now falls back to 0.8 m leaves and a metre of glass. A row of
+  red-light windows never took a home's door at all: the row now gives way and the door stands in the wall beside it, with fewer windows.
+- `check:home-doors` over the city: 159 of 6,309 not drawn (was 198 of 6,580), none covered, none under 0.7 m.
+
 ## Stair doors that were dropped, and 1,438 more shops read (2026-12-22)
 
 David on Ceintuurbaan 117 and 137: the front is "still cutting into the door", and the store "should go the whole length of
