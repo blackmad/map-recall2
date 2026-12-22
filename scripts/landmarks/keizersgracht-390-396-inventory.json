@@ -1,0 +1,170 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-390-396",
+ "pand": "0363100012174949",
+ "brief": "scripts/landmarks/keizersgracht-390-396-brief.md",
+ "signature": [
+  "k396-gable",
+  "k394-attic",
+  "k390-lijst"
+ ],
+ "walls": [
+  {
+   "tag": "w01-94",
+   "bearing": 94,
+   "lengthM": 20,
+   "centre": [
+    4.8842175,
+    52.3690695
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_00780",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k396-gable",
+     "kind": "crest",
+     "where": "396: dark timber gable under wide bargeboards behind a balcony",
+     "approxSizeM": [
+      3.9,
+      3.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000166",
+     "how": "poly, windowRail, faceWindow"
+    },
+    {
+     "id": "k394-attic",
+     "kind": "crest",
+     "where": "394: white wooden attic with three windows and a raised middle",
+     "approxSizeM": [
+      5,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000166",
+     "how": "slabs, faceWindow, poly"
+    },
+    {
+     "id": "k394-bands",
+     "kind": "other",
+     "where": "394: white plaster bands and a frieze of small diamonds",
+     "approxSizeM": [
+      5,
+      7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000166",
+     "how": "slabs, poly"
+    },
+    {
+     "id": "k392-lijst",
+     "kind": "crest",
+     "where": "392: white lijst on brackets",
+     "approxSizeM": [
+      5.7,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000167",
+     "how": "cornice"
+    },
+    {
+     "id": "k390-lijst",
+     "kind": "crest",
+     "where": "390: deep toothed lijst cut by the hoist window",
+     "approxSizeM": [
+      5.6,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000167",
+     "how": "lijst, slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w02-4",
+   "bearing": 4,
+   "lengthM": 10.4,
+   "centre": [
+    4.8839535,
+    52.369169
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-274",
+   "bearing": 274,
+   "lengthM": 5.9,
+   "centre": [
+    4.8838745,
+    52.3691455
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-273",
+   "bearing": 273,
+   "lengthM": 5,
+   "centre": [
+    4.883797,
+    52.3690995
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w05-4",
+   "bearing": 4,
+   "lengthM": 5,
+   "centre": [
+    4.8838354,
+    52.3691205
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w06-273",
+   "bearing": 273,
+   "lengthM": 4.6,
+   "centre": [
+    4.8839155,
+    52.3690475
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -13,7 +13,7 @@ import source from './prinsengracht-218-224-footprints.json';
  * picture over the canal of 20 February 2023 (TMX7316010203-002976_pano_0008_000051, right to the pavement); carving off the boat of January 2021
  * (001979_pano_0001_000270, 000271); the puien off the street cars of 2019, 2022 and 2023.
  */
-const C = {brown: 'brick', red: 'ochre', cream: 'pink', hard: 'concrete', stone: 'stone', frame: 'frame', dark: 'dark', tile: 'slate', iron: 'gold'} as const satisfies Record<string, Col>;
+const C = {brown: 'brick', red: 'ochre', cream: 'pink', hard: 'concrete', stone: 'stone', frame: 'frame', dark: 'dark', tile: 'slate', iron: 'gold', glass: 'glass'} as const satisfies Record<string, Col>;
 const {SASH, DOOR} = windowKinds(C.frame, C.dark), E = {edge: 0.1}, DF = {frame: C.dark, edge: 0.06};
 const at = (s: number, w: number, y: [number, number], o: Win['o'], more: Partial<Win> = {}): Win => ({s, w, y, o, ...more});
 const tag = 'w02-94', g = photoGrid(0, 0);
@@ -58,7 +58,7 @@ export function buildPrinsengracht218224(_w: number, _d: number, b: BuildingTool
       wins: [...cells(c, w, [g.p(3.85, 5.25), g.p(5.85, 7.35)], SASH(1, 2, E)), at(0.8, 0.72, [0.15, 2.35], DOOR()), at(0.8, 0.72, [2.5, 3.1], SASH(3, 3)), at(1.98, 0.8, [0.15, 2.35], DOOR()), at(1.98, 0.8, [2.5, 3.1], SASH(3, 3)), at(3.4, 1.5, [0.75, 3.1], SASH(6, 8, {edge: 0.06, bar: 0.03}))],
       shell: {ridge: 11.4, depth: 12.4}, gable: {axis: m, neckHalf: 0.84, shoulderY: 9.0, footY: 8.15, clawTopY: 11.4, corniceY: 11.6, corniceH: 0.1, corniceHalf: 0.84, apexY: 12.0, crown: 'segment', hoist: 10.85, step: {swept: true, coping: 0.07, steps: side}},
       extra: (t, f) => {
-        faceWindow(t, f, m, 8.25, 1.72, 1.17, 0, {frame: C.frame, dark: C.dark}); for (const e of [-0.42, 0.42]) slab(t, f.f, m + e, 8.3, 0.09, 1.05, 0.04, C.frame, 0.12); slab(t, f.f, m, 8.12, 1.9, 0.12, 0.12, C.frame, 0); slab(t, f.f, m, 9.85, 0.62, 0.7, 0.05, C.stone, 0); slab(t, f.f, m, 9.92, 0.48, 0.56, 0.04, C.red, 0.05); sills(t, f, c, w, [3.85, 5.85], C.frame);
+        faceWindow(t, f, m, 8.25, 1.72, 1.17, 0, {frame: C.stone, dark: C.glass}); for (const e of [-0.42, 0.42]) slab(t, f.f, m + e, 8.3, 0.09, 1.05, 0.04, C.stone, 0.1); slab(t, f.f, m, 8.12, 1.9, 0.12, 0.12, C.frame, 0); slab(t, f.f, m, 9.85, 0.62, 0.7, 0.05, C.stone, 0); slab(t, f.f, m, 9.92, 0.48, 0.56, 0.04, C.red, 0.05); sills(t, f, c, w, [3.85, 5.85], C.frame);
         anchors(t, f, [0.15, 1.57, 2.98, 4.32].flatMap(s => [5.5, 7.75].map((y): [number, number] => [s, y])), C.iron); longBand(t, f, 0, L, 3.15, 3.32, 0.12, C.cream); longBand(t, f, 0, L, 3.32, 3.46, 0.3, C.cream); longBand(t, f, 2.6, 4.2, 0.1, 0.6, 0.05, C.hard); for (const s of [0.14, 2.5, 4.35]) slab(t, f.f, s, 0.15, 0.2, 3.0, 0.1, C.cream, 0);
       }});
   }

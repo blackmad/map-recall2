@@ -12826,15 +12826,67 @@
   }
  },
  "prinsengracht-218-224": {
-  "sourceHash": "6d1c072576d88b95",
+  "sourceHash": "1e260702896e214a",
   "buildVersion": 2,
-  "bytes": 52580,
-  "triangles": 2403,
+  "bytes": 51804,
+  "triangles": 2407,
   "lod2": {
-   "sourceHash": "6d1c072576d88b95",
+   "sourceHash": "1e260702896e214a",
    "buildVersion": 6,
    "bytes": 11040,
    "triangles": 318,
+   "cap": 320
+  }
+ },
+ "prinsengracht-278-280": {
+  "sourceHash": "a768265a4e792ed1",
+  "buildVersion": 2,
+  "bytes": 31316,
+  "triangles": 1093,
+  "lod2": {
+   "sourceHash": "a768265a4e792ed1",
+   "buildVersion": 6,
+   "bytes": 10784,
+   "triangles": 306,
+   "cap": 320
+  }
+ },
+ "prinsengracht-285-287": {
+  "sourceHash": "83c4f8326a802c28",
+  "buildVersion": 2,
+  "bytes": 22884,
+  "triangles": 726,
+  "lod2": {
+   "sourceHash": "83c4f8326a802c28",
+   "buildVersion": 6,
+   "bytes": 9656,
+   "triangles": 300,
+   "cap": 320
+  }
+ },
+ "keizersgracht-640-646": {
+  "sourceHash": "56dc375d6e97de8b",
+  "buildVersion": 2,
+  "bytes": 59152,
+  "triangles": 2778,
+  "lod2": {
+   "sourceHash": "56dc375d6e97de8b",
+   "buildVersion": 6,
+   "bytes": 11708,
+   "triangles": 318,
+   "cap": 320
+  }
+ },
+ "keizersgracht-390-396": {
+  "sourceHash": "83dad51f7619f1bd",
+  "buildVersion": 2,
+  "bytes": 43312,
+  "triangles": 1765,
+  "lod2": {
+   "sourceHash": "83dad51f7619f1bd",
+   "buildVersion": 6,
+   "bytes": 11988,
+   "triangles": 319,
    "cap": 320
   }
  }

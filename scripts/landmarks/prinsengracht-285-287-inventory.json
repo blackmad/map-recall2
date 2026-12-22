@@ -1,0 +1,85 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-285-287",
+ "pand": "0363100012174130",
+ "brief": "scripts/landmarks/prinsengracht-285-287-brief.md",
+ "signature": [
+  "p287-spout",
+  "p285-door"
+ ],
+ "walls": [
+  {
+   "tag": "w01-183",
+   "bearing": 183,
+   "lengthM": 17.4,
+   "centre": [
+    4.8835045,
+    52.373819
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-273",
+   "bearing": 273,
+   "lengthM": 5.6,
+   "centre": [
+    4.883379,
+    52.373848
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_03152",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "p287-spout",
+     "kind": "crest",
+     "where": "287: spout gable with a white cap and hoist",
+     "approxSizeM": [
+      4.9,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000577",
+     "how": "step gable, swept"
+    },
+    {
+     "id": "p285-lijst",
+     "kind": "crest",
+     "where": "285: plain white lijst",
+     "approxSizeM": [
+      5.6,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000577",
+     "how": "cornice"
+    },
+    {
+     "id": "p285-door",
+     "kind": "other",
+     "where": "285: white door case",
+     "approxSizeM": [
+      1.9,
+      4.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000577",
+     "how": "slabs"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
