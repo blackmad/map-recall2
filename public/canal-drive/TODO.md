@@ -336,10 +336,10 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 
 ## New homepage and teaser video: what is left (P2, 2026-12-22) — HISTORY "Film a ride frame by frame"
 
-- **Homepage:** a draft with street-level pictures waits for David (https://claude.ai/artifact/3hWTnC8tAkmytQ8sdec7Bv). When it goes live: retake the
-  pictures on the new look, remake `share-landing.jpg` and `share-ride.jpg`, and delete the aerial pictures README and the 90s pages no longer use.
-- **Teaser:** the storyboard waits for David (https://claude.ai/artifact/GQBJQRjyKcYqMYpF9JPmdw). Then: the remaining shots, an edit script with street
-  sounds and no music, a wide and an upright version, and four silent loops for the homepage.
+- **Homepage:** David said yes (2026-12-22) to the draft (https://claude.ai/artifact/3hWTnC8tAkmytQ8sdec7Bv) with final pictures. Once the new light, brick
+  and trees are live: retake the pictures, remake `share-landing.jpg` and `share-ride.jpg`, and delete the aerial pictures README and the 90s pages no longer use.
+- **Teasers:** rough cuts of both exist. Left: David's remarks, the final film at full size on the new look, upright versions, and four silent loops for
+  the homepage from the same shots; then `capture.mjs`, `clean.mjs`, `lib.mjs`, `loops.mjs` and `verify.mjs` can go.
 
 ## Low-poly landmark upgrade: what is left (2026-12-17, updated 2026-12-20)
 

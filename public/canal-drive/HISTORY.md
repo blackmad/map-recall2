@@ -7,6 +7,10 @@
   seconds to draw still shows 1/30 s of riding. The October teaser was a live capture and dropped frames. Shots are named in `shots.ts`; the
   rider steers with the game's own physics and answers questions with real key presses. A 1440x900 frame costs 2.5 to 4 s after 2 to 5 min of loading.
 - Boat shots take their path from the game's own route (`ride`), not from typed coordinates: a hand-typed line put the boat on the quay.
+- **Two teasers from the same shots**, both without music: `npm run teaser:edit -- h --no-music` keeps October's 1990s CD-ROM look and now cuts from the
+  filmed shots instead of live captures; `npm run teaser:ride` is "the same corner, twice", with words, street signs and synthesised street sounds.
+  David asked for both (2026-12-22).
+- A shot without cards still gets asked for the street name. The rider answers at once; before, the bike stood still behind the blue question line.
 
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 

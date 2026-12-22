@@ -6,7 +6,6 @@
  *   npm run film -- --list
  *   npm run film -- boat question --size 1920x1080 --fps 30
  *   npm run film -- boat --seconds 1 --size 960x540      a quick look
- *   npm run film -- question --until-question --seconds 2  start filming the moment the game asks something
  *
  * Writes artifacts/film/<shot>/f00000.jpg ... and artifacts/film/<shot>.mp4, with a .json of what happened when.
  */
@@ -23,8 +22,6 @@ import { installRider } from './rider.ts';
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const args = process.argv.slice(2);
 const option = (name: string, fallback: string): string => { const i = args.indexOf(`--${name}`); return i < 0 ? fallback : args.splice(i, 2)[1]; };
-const flag = (name: string): boolean => { const i = args.indexOf(`--${name}`); if (i >= 0) args.splice(i, 1); return i >= 0; };
-const untilQuestion = flag('until-question');
 if (args.includes('--list') || !args.length) { for (const [name, s] of Object.entries(SHOTS)) console.log(`${name.padEnd(12)} ${s.seconds} s  ${s.what}`); process.exit(0); }
 const [width, height] = option('size', '1920x1080').split('x').map(Number);
 const fps = Number(option('fps', '30')), secondsOverride = Number(option('seconds', '0')), out = path.resolve(ROOT, option('out', 'artifacts/film'));
@@ -86,19 +83,19 @@ async function film(name: string, shot: Shot): Promise<void> {
     await page.goto(`${site.url}/canal-drive/${link}cam=${shot.cam}&tier=high&governor=0&detailNotch=0${shot.query ? `&${shot.query}` : ''}${race}`);
     await page.waitForFunction(() => { const g = (window as any).canalRecallGame; return g?.player && g.camera?.introOverview === 0 && g.state === 4; }, null, { timeout: 300_000, polling: 250 });
     await page.evaluate(installRider, { path: shot.path ?? null, speedKmh: shot.speedKmh ?? 18, boat: !!shot.boat, quiet: !!shot.quiet, hud: shot.hud !== false });
-    if (shot.hud === false) await page.addStyleTag({ content: 'body > *:not(#vector-map) { visibility: hidden !important; }' });
+    if (shot.hud === false) await page.addStyleTag({ content: 'body > *:not(#vector-map), .engine-labels { visibility: hidden !important; }' });
     // Load at a small size: software drawing spends its time on pixels, not on the city.
     await page.evaluate(() => { const w = window as any, h = w.canalRecallGame.vectorMap.host; w.__ratio = h.getPixelRatio(); h.setPixelRatio(0.25); });
     let left = await drawn(page, () => site.traffic().idleMs, 420_000, async () => {});
     if (left.length) console.log(`${name}: still waiting for ${left.join(', ')} at the start`);
     await page.evaluate(() => { const w = window as any; w.__film.hold(); w.__rider.go(); });
     // The ride up to where the film starts is stepped, not filmed.
-    const limit = Math.round((untilQuestion ? 90 : shot.runUpSeconds ?? 0) * fps);
+    const limit = Math.round((shot.untilQuestion ? 90 : shot.runUpSeconds ?? 0) * fps);
     let ran = 0;
     for (; ran < limit; ran++) {
       const at = await page.evaluate(ms => { const w = window as any; w.__film.step(ms); return w.__rider.state(); }, 1000 / fps);
       if (ran % (fps * 5) === 0) console.log(`${name}: ${ran / fps} s ridden, ${at.kmh.toFixed(0)} km/h`);
-      if (untilQuestion && at.question) break;
+      if (shot.untilQuestion && at.question) break;
     }
     if (limit) console.log(`${name}: rode ${(ran / fps).toFixed(1)} s before filming`);
     await page.evaluate(() => { const w = window as any; w.canalRecallGame.vectorMap.host.setPixelRatio(w.__ratio); });
@@ -115,8 +112,8 @@ async function film(name: string, shot: Shot): Promise<void> {
       const s = await page.evaluate(() => (window as any).__rider.state());
       if (s.question && s.question !== asked) { asked = s.question; askedAt = i; marks.push({ t: i / fps, what: `question: ${asked}` }); }
       if (s.question && i === askedAt + Math.round((shot.readSeconds ?? 1.8) * fps)) {
-        const k = s.choices.indexOf(s.question);
-        if (k >= 0) { await page.keyboard.press(`Digit${k + 1}`); marks.push({ t: i / fps, what: `answered: ${s.question}` }); }
+        const k = shot.noIdea ? 0 : s.choices.indexOf(s.question) + 1;
+        if (k || shot.noIdea) { await page.keyboard.press(`Digit${k}`); marks.push({ t: i / fps, what: shot.noIdea ? 'no idea' : `answered: ${s.question}` }); }
       }
       if (!s.question) asked = '';
       if (i % fps === 0) console.log(`${name}: ${i / fps} s of film, ${((Date.now() - t0) / 1000).toFixed(0)} s of work, ${s.kmh.toFixed(0)} km/h`);

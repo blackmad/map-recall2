@@ -16,6 +16,9 @@ export function installRider(o: RiderOptions): void {
   const wrap = (name: string): void => { const real = g[name]; if (typeof real === 'function') g[name] = function (...a: unknown[]) { if (rider.held) return undefined; return real.apply(this, a); }; };
   wrap('_update'); wrap('_tickFixed');
 
+  // A film without cards still gets asked: answered at once, or the bike stands still behind a blue line nobody explains.
+  if (!o.hud) { const tick = g._tickFixed; g._tickFixed = function (...a: unknown[]) { const r = tick.apply(this, a); if (g.quizPromptName) g._submitCanalAnswer(g.quizPromptName); return r; }; }
+
   if (o.path) {
     if (o.boat) g.travelMode = 'boat';
     const [a, b] = route();
@@ -23,6 +26,8 @@ export function installRider(o: RiderOptions): void {
     g.camera.resetForRide?.(p);
   }
   p.handleInput = function () {
+    // A phone's street-following waits for a tap and picks its own way: the film steers instead.
+    p._streetButtons = null; p._streetCommand = null; p._headingTarget = null; p._cruiseFraction = null;
     const line = route(), top = (o.speedKmh / 3.6) * ppm;
     if (!rider.on || line.length < 2) { p.throttle = 0; p.steerInput = 0; return; }
     let best = Infinity, along = 0;
