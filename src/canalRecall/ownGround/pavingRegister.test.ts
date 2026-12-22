@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { gunzipSync } from 'node:zlib';
 import { toLocal } from './gameFrame.ts';
@@ -66,12 +66,18 @@ test('every correction is in the published road cells, the Van Houweningenstraat
   const { fixes } = JSON.parse(readFileSync(`${root}/paving-fixes.json`, 'utf8')) as { fixes: { cell: string; at: [number, number]; class: string; level: number; to: string; street?: string }[] };
   // David's report, December 2026: clinkers the full width in the street photo, asphalt in the game.
   assert.equal(fixes.filter(f => f.street === 'Van Houweningenstraat' && f.to === 'klinker').length, 2);
+  // A polygon over a cell's border is cut there (overhangs), each part filed in its own cell: the point may lie next door.
+  const around = (dir: string, cell: string) => {
+    const [i, j] = cell.split('_').map(Number);
+    return [-1, 0, 1].flatMap(a => [-1, 0, 1].map(b => `${root}/${dir}/${i + a}_${j + b}.json.gz`)).filter(p => existsSync(p))
+      .flatMap(p => decodeRoadCell(JSON.parse(gunzipSync(readFileSync(p)).toString())).surfaces);
+  };
   // David 2026-12-22, a grey path with white dashes that the game drew red ("doesn't capture the real road surface color").
-  const grey = decodeRoadCell(JSON.parse(gunzipSync(readFileSync(`${root}/cells-v3/-10_0.json.gz`)).toString())).surfaces.find(s => inRings(s.rings, ...toLocal(4.768576, 52.372248)));
+  const grey = around('cells-v3', '-10_0').find(s => inRings(s.rings, ...toLocal(4.768576, 52.372248)));
   assert.deepEqual([grey?.c, grey?.k], ['cycle', 'asphalt'], 'Slibveldenweg');
   const wrong: string[] = []; let outside = 0;
   for (const dir of ['cells-v3', 'cells']) for (const cell of new Set(fixes.map(f => f.cell))) {
-    const { surfaces } = decodeRoadCell(JSON.parse(gunzipSync(readFileSync(`${root}/${dir}/${cell}.json.gz`)).toString()));
+    const surfaces = around(dir, cell);
     for (const f of fixes) {
       if (f.cell !== cell) continue;
       const [x, y] = toLocal(f.at[1], f.at[0]);
