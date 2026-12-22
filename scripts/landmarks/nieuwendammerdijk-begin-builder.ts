@@ -32,7 +32,7 @@ function zaan(b: BuildingTools, a: P2, c: P2, d: number, o: {wall: Col; low?: Co
   boards(b, v.F, 0, L, o.split + 0.05, top, [o.light], o.joint2 ?? o.joint, 0.45); return v;
 }
 /** A white lapped gable with straight slopes from a level shoulder up to a square top piece. */
-function squareTop(b: BuildingTools, v: Body, o: {t0: number; t1: number; y0: number; eave: number; apex: number; piece: [number, number, number]; light: Light; d: number; roof: Col}) {
+export function squareTop(b: BuildingTools, v: Body, o: {t0: number; t1: number; y0: number; eave: number; apex: number; piece: [number, number, number]; light: Light; d: number; roof: Col}) {
   const {G, F, L} = v, m = (o.t0 + o.t1) / 2, [w, y1, y2] = o.piece, h = (o.t1 - o.t0) / 2, at = (y: number) => y < o.eave ? h : h * (o.apex - y) / (o.apex - o.eave);
   for (const [q, r] of [[0, o.t0 - 0.005], [o.t1 + 0.005, L]]) if (r - q > 0.1) { tier(b, G, [[q, 0], [r, 0], [r, o.d], [q, o.d]], o.y0, o.eave, 'stone'); slab(b, F.f, (q + r) / 2, o.eave - 0.02, r - q + 0.02, 0.1, 0.12, 'stone', -0.04); }
   wallGable(b, G, {t0: o.t0, t1: o.t1, y0: o.y0, eave: o.eave, apex: o.apex, back: o.d, wall: 'stone', roof: o.roof, boards: 'stone', lights: [{...o.light, t: o.light.t - o.t0}]}); casing(b, F, [o.light]);
@@ -40,7 +40,7 @@ function squareTop(b: BuildingTools, v: Body, o: {t0: number; t1: number; y0: nu
   laps(b, F, y => m - at(y) + 0.1, y => m + at(y) - 0.1, o.y0 + 0.3, y1 - 0.3, [o.light], J as 'sandstone', 0.36);
 }
 /** White verge boards hung well in front of a gable, with a finial. */
-function deep(b: BuildingTools, G: Body['G'], m: number, w: number, eave: number, apex: number, o: {out?: number; over?: number; finial?: number} = {}) {
+export function deep(b: BuildingTools, G: Body['G'], m: number, w: number, eave: number, apex: number, o: {out?: number; over?: number; finial?: number} = {}) {
   const s = (apex - eave) / w, x = o.over ?? 0.35, v = o.out ?? 0.6; for (const z of [-1, 1]) { const E = m + z * (w + x), y = eave - x * s; extrude(b, G, [[E, y - 0.08], [m, apex - 0.08], [m, apex + 0.2], [E, y + 0.2]], 'v', -v - 0.12, -v, 'stone'); extrude(b, G, [[E, y + 0.04], [m, apex + 0.04], [m, apex + 0.14], [E, y + 0.14]], 'v', -v + 0.005, -0.205, 'stone'); }
   if (o.finial) extrude(b, G, [[m - 0.06, apex], [m + 0.06, apex], [m + 0.02, apex + o.finial], [m - 0.02, apex + o.finial]], 'v', -v - 0.2, -v - 0.125, 'stone');
 }

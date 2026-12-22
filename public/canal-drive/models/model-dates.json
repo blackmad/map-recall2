@@ -8921,9 +8921,24 @@
       "version": "121f2deef8d69e36",
       "dateSource": "asset-update"
     },
+    "nieuwendammerdijk-begin-noord-1.lod1": {
+      "updatedAt": "2026-12-22T21:29:58.246Z",
+      "version": "36ce3f3ae33b0a22",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-begin-noord-1.lod2": {
+      "updatedAt": "2026-12-22T21:30:01.070Z",
+      "version": "4c9415f4cb395cba",
+      "dateSource": "asset-update"
+    },
     "nieuwendammerdijk-begin-noord-2": {
       "updatedAt": "2026-12-22T21:28:02.758Z",
       "version": "b2a3aec3a05fdb6a",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-begin-noord-2.lod2": {
+      "updatedAt": "2026-12-22T21:30:01.362Z",
+      "version": "81c50b34d3fae399",
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-begin-noord-3": {
@@ -8931,9 +8946,29 @@
       "version": "fd527c967f0a0fdc",
       "dateSource": "asset-update"
     },
+    "nieuwendammerdijk-begin-noord-3.lod1": {
+      "updatedAt": "2026-12-22T21:29:58.338Z",
+      "version": "f9bb161f286a0b94",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-begin-noord-3.lod2": {
+      "updatedAt": "2026-12-22T21:30:01.778Z",
+      "version": "7c4e658e40cc059f",
+      "dateSource": "asset-update"
+    },
     "nieuwendammerdijk-begin-oost": {
       "updatedAt": "2026-12-22T21:28:19.790Z",
       "version": "38545656cfe2f639",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-begin-oost.lod1": {
+      "updatedAt": "2026-12-22T21:29:58.706Z",
+      "version": "0668da35958bf814",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-begin-oost.lod2": {
+      "updatedAt": "2026-12-22T21:30:04.162Z",
+      "version": "0661d8b5433f1380",
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-begin-zuid-1": {
@@ -8941,9 +8976,29 @@
       "version": "2354309fd218e479",
       "dateSource": "asset-update"
     },
+    "nieuwendammerdijk-begin-zuid-1.lod1": {
+      "updatedAt": "2026-12-22T21:29:58.434Z",
+      "version": "afd49788a37789ba",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-begin-zuid-1.lod2": {
+      "updatedAt": "2026-12-22T21:30:02.246Z",
+      "version": "301db4f7649370a3",
+      "dateSource": "asset-update"
+    },
     "nieuwendammerdijk-begin-zuid-2": {
       "updatedAt": "2026-12-22T21:24:55.618Z",
       "version": "7ce1a4a78e1b9539",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-begin-zuid-2.lod1": {
+      "updatedAt": "2026-12-22T21:29:58.522Z",
+      "version": "8d3ac8d9b0d9630b",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-begin-zuid-2.lod2": {
+      "updatedAt": "2026-12-22T21:30:02.562Z",
+      "version": "8a7c2977d53180f2",
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-begin-zuid-3": {
@@ -8951,9 +9006,24 @@
       "version": "ce1a7e490a618262",
       "dateSource": "asset-update"
     },
+    "nieuwendammerdijk-begin-zuid-3.lod1": {
+      "updatedAt": "2026-12-22T21:29:58.618Z",
+      "version": "4d488184256497b8",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-begin-zuid-3.lod2": {
+      "updatedAt": "2026-12-22T21:30:02.858Z",
+      "version": "de84fed70bacdfc2",
+      "dateSource": "asset-update"
+    },
     "nieuwendammerdijk-begin-zuid-4": {
       "updatedAt": "2026-12-22T21:25:11.234Z",
       "version": "08da81fddb3d88f9",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-begin-zuid-4.lod2": {
+      "updatedAt": "2026-12-22T21:30:03.342Z",
+      "version": "a96355b1c59a285b",
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-dijkeind-1": {
@@ -8962,8 +9032,8 @@
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-dijkeind-1.lod2": {
-      "updatedAt": "2026-12-22T21:12:34.798Z",
-      "version": "2ab92e6b66d8b311",
+      "updatedAt": "2026-12-22T21:29:59.282Z",
+      "version": "2da5df0300ee5609",
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-dijkeind-2": {
@@ -8972,13 +9042,13 @@
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-dijkeind-2.lod1": {
-      "updatedAt": "2026-12-22T21:12:33.074Z",
-      "version": "0f00e6e71c04fcbe",
+      "updatedAt": "2026-12-22T21:29:58.154Z",
+      "version": "a428acca69f66a6b",
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-dijkeind-2.lod2": {
-      "updatedAt": "2026-12-22T21:12:36.274Z",
-      "version": "f845cc227e5bd672",
+      "updatedAt": "2026-12-22T21:30:00.690Z",
+      "version": "5d2517dbf38f55bd",
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-dijkeind-3": {
@@ -8987,8 +9057,8 @@
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-dijkeind-3.lod2": {
-      "updatedAt": "2026-12-22T21:12:35.066Z",
-      "version": "170644c8c59657e4",
+      "updatedAt": "2026-12-22T21:29:59.538Z",
+      "version": "bdea6feb43738695",
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-dorp-1": {
@@ -9052,13 +9122,13 @@
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-erkers-1.lod1": {
-      "updatedAt": "2026-12-22T21:12:32.974Z",
-      "version": "3a4063128275510b",
+      "updatedAt": "2026-12-22T21:29:58.046Z",
+      "version": "9a1350112f46a10d",
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-erkers-1.lod2": {
-      "updatedAt": "2026-12-22T21:12:35.358Z",
-      "version": "0241a5b0b94b3952",
+      "updatedAt": "2026-12-22T21:29:59.834Z",
+      "version": "6ab499ae9ac972fa",
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-erkers-2": {
@@ -9067,8 +9137,8 @@
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-erkers-2.lod2": {
-      "updatedAt": "2026-12-22T21:12:35.622Z",
-      "version": "7e926fa8c23a2fb6",
+      "updatedAt": "2026-12-22T21:30:00.074Z",
+      "version": "e042c84f69a79095",
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-erkers-3": {
@@ -9077,8 +9147,8 @@
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-erkers-3.lod2": {
-      "updatedAt": "2026-12-22T21:12:35.842Z",
-      "version": "1e1d7358c066e3cd",
+      "updatedAt": "2026-12-22T21:30:00.302Z",
+      "version": "2c7b17ae67712d71",
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-houtrij": {
@@ -11494,6 +11564,251 @@
     "scheepvaartmuseum.lod2": {
       "updatedAt": "2026-11-07T14:08:58.182Z",
       "version": "6244e923a7787028",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-1": {
+      "updatedAt": "2026-12-22T22:07:13.202Z",
+      "version": "dd0794a00a7b9f65",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-1.lod1": {
+      "updatedAt": "2026-12-22T22:08:52.014Z",
+      "version": "05dd4925e382033d",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-1.lod2": {
+      "updatedAt": "2026-12-22T22:08:53.806Z",
+      "version": "401fb52b186aeff9",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-10": {
+      "updatedAt": "2026-12-22T22:02:37.614Z",
+      "version": "3ca703b014d05cdd",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-10.lod1": {
+      "updatedAt": "2026-12-22T22:08:52.578Z",
+      "version": "421363717e0c9bb1",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-10.lod2": {
+      "updatedAt": "2026-12-22T22:08:56.458Z",
+      "version": "fb32f14f76e4e101",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-11": {
+      "updatedAt": "2026-12-22T22:13:52.802Z",
+      "version": "37b46ddba6a56285",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-11.lod1": {
+      "updatedAt": "2026-12-22T22:08:52.666Z",
+      "version": "0008a4866ff25bc4",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-11.lod2": {
+      "updatedAt": "2026-12-22T22:08:56.894Z",
+      "version": "76b33b23109a70f3",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-12": {
+      "updatedAt": "2026-12-22T22:00:06.370Z",
+      "version": "850826e8832ed888",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-12.lod1": {
+      "updatedAt": "2026-12-22T22:08:52.754Z",
+      "version": "350bfb01924a8d9e",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-12.lod2": {
+      "updatedAt": "2026-12-22T22:08:57.174Z",
+      "version": "f9ae394d28d43864",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-13": {
+      "updatedAt": "2026-12-22T22:04:10.018Z",
+      "version": "86c50cee4a9dd8be",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-13.lod1": {
+      "updatedAt": "2026-12-22T22:08:52.838Z",
+      "version": "401daa230503bbac",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-13.lod2": {
+      "updatedAt": "2026-12-22T22:08:57.510Z",
+      "version": "a9a4933218c8f28d",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-14": {
+      "updatedAt": "2026-12-22T22:03:04.610Z",
+      "version": "0ae7d08d4308fe7c",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-14.lod1": {
+      "updatedAt": "2026-12-22T22:08:52.922Z",
+      "version": "8caccb4218949584",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-14.lod2": {
+      "updatedAt": "2026-12-22T22:08:57.818Z",
+      "version": "bf5cf1e4ff78a52d",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-15": {
+      "updatedAt": "2026-12-22T22:00:50.142Z",
+      "version": "a43cc53b237736f5",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-15.lod1": {
+      "updatedAt": "2026-12-22T22:08:53.002Z",
+      "version": "d624c68eae58d423",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-15.lod2": {
+      "updatedAt": "2026-12-22T22:08:58.154Z",
+      "version": "5ae0e5c60b9a0ea0",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-16": {
+      "updatedAt": "2026-12-22T22:03:13.502Z",
+      "version": "ab4797cfbacaf4f4",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-16.lod1": {
+      "updatedAt": "2026-12-22T22:08:53.086Z",
+      "version": "78a2454c9cab8b6a",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-16.lod2": {
+      "updatedAt": "2026-12-22T22:08:58.558Z",
+      "version": "7c91f9a9597d33ce",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-17": {
+      "updatedAt": "2026-12-22T22:14:02.194Z",
+      "version": "e53bcdae499df71d",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-17.lod2": {
+      "updatedAt": "2026-12-22T22:08:58.762Z",
+      "version": "922d035470fee522",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-2": {
+      "updatedAt": "2026-12-22T21:42:41.522Z",
+      "version": "527d9dfb6a57c385",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-2.lod1": {
+      "updatedAt": "2026-12-22T21:47:02.590Z",
+      "version": "ce033cb260eb67ff",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-2.lod2": {
+      "updatedAt": "2026-12-22T21:47:04.322Z",
+      "version": "3dc10c24b3d1ffcf",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-3": {
+      "updatedAt": "2026-12-22T22:07:29.146Z",
+      "version": "1efd1b2f08f48b1d",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-3.lod1": {
+      "updatedAt": "2026-12-22T22:08:52.114Z",
+      "version": "d13348b986cd848a",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-3.lod2": {
+      "updatedAt": "2026-12-22T22:08:54.202Z",
+      "version": "554478d319185e0b",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-4": {
+      "updatedAt": "2026-12-22T22:07:37.154Z",
+      "version": "a9b9bbbeda3f3b0c",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-4.lod1": {
+      "updatedAt": "2026-12-22T22:08:52.394Z",
+      "version": "6bc3b869d1c91182",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-4.lod2": {
+      "updatedAt": "2026-12-22T22:08:55.502Z",
+      "version": "cc8afd851693691b",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-5": {
+      "updatedAt": "2026-12-22T21:43:05.750Z",
+      "version": "219a6fa262511bf2",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-5.lod1": {
+      "updatedAt": "2026-12-22T21:47:02.758Z",
+      "version": "0221cf5a44d68fd1",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-5.lod2": {
+      "updatedAt": "2026-12-22T21:47:05.094Z",
+      "version": "e20ff84d24da7ecc",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-6": {
+      "updatedAt": "2026-12-22T22:07:53.318Z",
+      "version": "252d307c6138f7d4",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-6.lod1": {
+      "updatedAt": "2026-12-22T22:08:52.218Z",
+      "version": "bef7b23a760076b6",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-6.lod2": {
+      "updatedAt": "2026-12-22T22:08:54.570Z",
+      "version": "5036b761652aeb9e",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-7": {
+      "updatedAt": "2026-12-22T22:08:01.618Z",
+      "version": "0d72b09fc1a6d935",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-7.lod1": {
+      "updatedAt": "2026-12-22T22:08:52.306Z",
+      "version": "1da3a4a83c82d4fb",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-7.lod2": {
+      "updatedAt": "2026-12-22T22:08:54.946Z",
+      "version": "7f1ac7c054509f94",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-8": {
+      "updatedAt": "2026-12-22T22:08:09.966Z",
+      "version": "a8e88ea1a51f4ab4",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-8.lod1": {
+      "updatedAt": "2026-12-22T22:08:52.478Z",
+      "version": "69f891a7dff41d55",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-8.lod2": {
+      "updatedAt": "2026-12-22T22:08:55.918Z",
+      "version": "ebadf22f81e05573",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-9": {
+      "updatedAt": "2026-12-22T21:59:38.630Z",
+      "version": "61bdc04c74f3839a",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderdijk-9.lod2": {
+      "updatedAt": "2026-12-22T22:08:56.122Z",
+      "version": "41f9b98c4f16ecb8",
       "dateSource": "asset-update"
     },
     "scheltema": {

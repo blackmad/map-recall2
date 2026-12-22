@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Schellingwouderdijk: 109 dyke houses from their photos (2026-12-22)
+
+Count 18,990 → 19,099. `schellingwouderdijk-1` to `-17`, five to eight houses a model, in `-west-builder.ts` (1 to 4), `-midden-builder.ts` (5 to 8) and
+`-oost-builder.ts` (9 to 17): kinked white pairs of 1933, low brick rows with banded fronts, two pairs of 1960 with white balconies, the flat-topped terrace of 1927,
+white brick between brown piers of 1957 and the two pointed arches of 2018. 350 to 800 triangles a house.
+
+- **The street has its own small kit,** `schellingwouderdijk-kit.ts`: `row` (one low volume over one or two houses: walls, eave, roof, dormers, chimneys), `kink`, `dorm`,
+  `banded`, `door`, `verges` and `shot`, which turns metres read off the photo sheet into metres along the front. Most houses are one or two calls.
+- **Heights:** the road in the game lies 1 to 1.5 m lower than the real dyke, so everything counts from the road and the ridges are checked against the photos.
+  Five houses were photographed from the lower road across the grass; there 1.87 m is taken off, proved on a pair of twins seen from both roads.
+- **A wide flat eave** has to share its edge with the wall top (slabs at the sides), or the audit reads the roof as hovering.
+- **Guessed:** backs and most side windows; the ground floors of 125207 and 158101 are partly behind plants.
+- **Left out:** 085551 (behind a tree), sheds, and the buildings behind the boatyard hedge.
+
 ## Nieuwendammerdijk: the west end, 44 houses (2026-12-22)
 
 Count 18,946 → 18,990. `nieuwendammerdijk-begin-noord-1` to `-3`, `-oost` and `-zuid-1` to `-4`, all in `nieuwendammerdijk-begin-builder.ts`: ten old timber gables

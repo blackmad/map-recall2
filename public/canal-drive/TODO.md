@@ -332,8 +332,8 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 David: "continue to try to march towards 100% coverage of the city buildings". `npm run check:building-coverage -- --rides` ranks what is uncovered by what riders see.
 
 - **Zeeburgerdijk, three left:** the low round church hall (pand 0363100012119304), the gate lodge (0363100012184242) and a hut hidden in trees (0363100012186784).
-- **Nieuwendammerdijk:** 158 houses done (HISTORY). Left: the churches 0363100012166825 and 0363100012120986, set-back houses (145275, 190082, 249729, 249109, 156716, 135532,
-  135081, 159747) and the Schellingwouderdijk. Parts to reuse: `clock`, `steep`, `boards`, `casing`, `body` in `scripts/landmarks/nieuwendammerdijk-builder.ts`, `pediment`,
+- **Nieuwendammerdijk and Schellingwouderdijk:** 267 houses done (HISTORY). Left: the churches 0363100012166825 and 0363100012120986, set-back houses (145275, 190082, 249729,
+  249109, 156716, 135532, 135081, 159747) and 085551 behind a tree. Parts to reuse: `row`, `kink`, `dorm`, `banded` in `scripts/landmarks/schellingwouderdijk-kit.ts`, `clock`, `steep`, `boards`, `casing`, `body` in `scripts/landmarks/nieuwendammerdijk-builder.ts`, `pediment`,
   `scale` in `-oost-builder.ts`, `mansard`, `crown` in `-dorp-builder.ts`, `zaan`, `low1888` in `-begin-builder.ts`.
 - **Demolished buildings still drawn (citywide, not counted yet):** five on the Zeeburgerpad are gone from the BAG but still in our extract (HISTORY "Zeeburgerpad"). Compare
   every pand of the extract with the BAG's current list and drop the ones that are gone.
