@@ -1,9 +1,9 @@
 import type {BuildingTools} from './cultural-builders';
 import type {Col, FR} from './modern-front-kit';
-import {ringSlab, slab} from './nearbar-kit';
+import {poly, ringSlab, slab} from './nearbar-kit';
 import {buildHandBlock, drawHoistBeam, longBand, type Front, type Win} from './hand-block-kit';
 import {houseShells, isParty, type HouseShell} from './canal-ensemble-kit';
-import {along, front, gableEndsOn, nearestRing, onFront, type Line} from './canal-monument-row-kit';
+import {along, faceWindow, front, gableEndsOn, nearestRing, onFront, type Line} from './canal-monument-row-kit';
 import {bellGable, gableSeat, scrollNeckGable} from './canal-gables';
 import type {NeckGableSpec} from './neck-gable';
 
@@ -13,10 +13,12 @@ import type {NeckGableSpec} from './neck-gable';
  * on, windows whole across a neighbour's roof corner, party walls plain. Metres from the front's left end (seen from the street)
  * and from the pavement. Written for the Singel flower-market row (2026-12-22); no Node imports.
  */
-export type HouseGable = Omit<NeckGableSpec, 'x0' | 'x1' | 'thick'> & {
+type GableOutline = Omit<NeckGableSpec, 'thick' | 'x0' | 'x1'> & {/** the gable covers only this part of the front (default all of it) */ x0?: number; x1?: number};
+export type HouseGable = GableOutline & {
   /** the brick of the wall below ends here, under the sill of the lowest light (default 5 cm under the shoulder) */ footY?: number;
   /** a hoist beam at this height */ hoist?: number;
-} & ({bell: Omit<Parameters<typeof bellGable>[4], 'brick' | 'stone' | 'flush' | 'footY'>} | {neck: Omit<Parameters<typeof scrollNeckGable>[4], 'brick' | 'stone' | 'flush' | 'footY'>});
+} & ({bell: Omit<Parameters<typeof bellGable>[4], 'brick' | 'stone' | 'flush' | 'footY'>} | {neck: Omit<Parameters<typeof scrollNeckGable>[4], 'brick' | 'stone' | 'flush' | 'footY'>}
+  | {/** a crowstep gable: each step's half width and top, from the widest up; `coping` the height of its cap stones */ step: {steps: [number, number][]; coping?: number; lights?: {s: number; w: number; y: [number, number]}[]}});
 export type CanalHouse = {
   /** index of the house's outline in the footprints file; a second front of one outline names it again, with `shell: null` */ k: number;
   tag: string; at: Line; wall: Col;
@@ -61,11 +63,37 @@ export function windowRail(b: BuildingTools, F: FR, s: number, w: number, y0: nu
 
 type Surface = {type: string; rings: number[][][]};
 export type RowSource = {surfaces: Surface[]; nativeRings: number[][][]; surfacePand: number[]};
+/** A crowstep gable in one outline, cap stones on its steps, its lights on the face. */
+function stepGable(b: BuildingTools, F: FR, brick: Col, axis: number, foot: number, g: Extract<HouseGable, {step: unknown}>['step'], c: {stone: Col; dark: Col; frame?: Col}) {
+  const right = g.steps.flatMap(([w, y], i): [number, number][] => [[w, i ? g.steps[i - 1][1] : foot], [w, y]]), cap = g.coping ?? 0.12;
+  poly(b, F.f, axis, 0, [...right, ...[...right].reverse().map(([x, y]): [number, number] => [-x, y])], 0.45, brick, -0.45);
+  g.steps.forEach(([w, y], i) => {
+    const next = g.steps[i + 1]?.[0];
+    if (next === undefined) slab(b, F.f, axis, y, 2 * w + 0.12, cap, 0.57, c.stone, -0.51);
+    else for (const e of [-1, 1]) slab(b, F.f, axis + e * (w + next + 0.06) / 2, y, w - next + 0.06, cap, 0.57, c.stone, -0.51);
+  });
+  for (const l of g.lights ?? []) faceWindow(b, F, l.s, l.y[0], l.w, l.y[1] - l.y[0], 0, {frame: c.frame ?? c.stone, dark: c.dark});
+}
+/**
+ * Readings off one photo's metre grid as metres on the front: `ds` along it and `dy` up, where the grid stands off the house (a boat's
+ * camera height drifts, a car stands nearer than published). `g.p` is one storey's window, foot and head.
+ */
+export const photoGrid = (ds: number, dy: number) => {
+  const r = (v: number) => Math.round(v * 100) / 100;
+  return {s: (v: number) => r(v + ds), y: (v: number) => Math.max(0.06, r(v + dy)), p: (a: number, z: number): [number, number] => [Math.max(0.06, r(a + dy)), r(z + dy)], ss: (...v: number[]) => v.map(x => r(x + ds))};
+};
+/** An oval light in its carved cartouche, as beside the attic window of a neck gable. */
+export function ovalLight(b: BuildingTools, F: FR, s: number, y: number, c: {stone: Col; dark: Col}, h = 0.8) {
+  const w = h * 0.68;
+  poly(b, F.f, s, y, [[-0.36, -0.5], [0.36, -0.5], [0.5, -0.3], [0.42, 0], [0.5, 0.32], [0.3, 0.5], [-0.3, 0.5], [-0.5, 0.32], [-0.42, 0], [-0.5, -0.3]].map(([x, v]): [number, number] => [x * w, v * h]), 0.07, c.stone, 0);
+  poly(b, F.f, s, y, Array.from({length: 14}, (_, i): [number, number] => [0.23 * w * Math.cos(Math.PI * i / 7), 0.27 * h * Math.sin(Math.PI * i / 7)]), 0.02, c.dark, 0.07);
+  ringSlab(b, F.f, s, y - 0.42 * h, 0.04, 0.08, 0.04, c.stone, 0.07, 8);
+}
 /** The gable that stands on a house's cut-down front. */
-function standGable(b: BuildingTools, F: FR, h: CanalHouse, g: HouseGable, c: {stone: Col; dark: Col}) {
-  const spec = {x0: 0.02, x1: F.len - 0.02, thick: 0.45, axis: g.axis, neckHalf: g.neckHalf, shoulderY: g.shoulderY, clawTopY: g.clawTopY, corniceY: g.corniceY, corniceH: g.corniceH, corniceHalf: g.corniceHalf, apexY: g.apexY, crown: g.crown};
+function standGable(b: BuildingTools, F: FR, h: CanalHouse, g: HouseGable, c: {stone: Col; dark: Col; frame?: Col}) {
+  const spec = {x0: g.x0 ?? 0.02, x1: g.x1 ?? F.len - 0.02, thick: 0.45, axis: g.axis, neckHalf: g.neckHalf, shoulderY: g.shoulderY, clawTopY: g.clawTopY, corniceY: g.corniceY, corniceH: g.corniceH, corniceHalf: g.corniceHalf, apexY: g.apexY, crown: g.crown};
   const dress = {flush: true, brick: h.wall, stone: c.stone, footY: g.footY ?? g.shoulderY - 0.05};
-  if ('bell' in g) bellGable(b, F.f, spec, {...dress, ...g.bell}); else scrollNeckGable(b, F.f, spec, {...dress, ...g.neck});
+  if ('bell' in g) bellGable(b, F.f, spec, {...dress, ...g.bell}); else if ('step' in g) stepGable(b, F, h.wall, g.axis, dress.footY, g.step, c); else scrollNeckGable(b, F.f, spec, {...dress, ...g.neck});
   if (g.hoist !== undefined) drawHoistBeam(b, F, g.axis, g.hoist, {c: c.stone, hookC: c.dark, hood: {}, hook: {}});
 }
 /** Builds the row. `street`: the line most fronts share. */
