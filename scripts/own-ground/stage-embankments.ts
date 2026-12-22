@@ -60,7 +60,7 @@ async function main(): Promise<void> {
     const ways = new Map<number, Way>();
     for (const k of new Set([cell, ...GroundStore.neighbours(cell)])) { const o = await read(`own-ground-osm-v1/cells/${k}.json.gz`).then(b => JSON.parse(new TextDecoder().decode(b)) as { ways: Way[] }).catch(() => null); for (const w of o?.ways ?? []) if (w.tags.highway) ways.set(w.id, w); }
     // The bridges the game draws a deck for: never passed, they are bridges of their own.
-    const decked = new Set(store.surface.decks.map(d => Number(/^OSM(\d+)$/.exec(d.profile.id)?.[1] ?? 0)));
+    const decked = new Set(store.surface.decks.map(d => Number(/^OSM(\d+)(?:-\d+)?$/.exec(d.profile.id)?.[1] ?? 0)));
     const index = await RoadIndex.paced([null, ...await Promise.all(GroundStore.neighbours(cell).map(k => (store as unknown as { roadCell(k: string): Promise<RoadCell | null> }).roadCell(k)))], [cx - 130, cy - 130, cx + 130, cy + 130], async () => {}, false);
     const tracks = (await Promise.all(GroundStore.neighbours(cell).map(k => (store as unknown as { railCell(k: string): Promise<{ bridge?: boolean; points: V[] }[]> }).railCell(k).catch(() => [])))).flat().filter(t => !t.bridge).map(t => t.points);
     const local = (w: Way) => w.g.map(p => toLocal(p[0], p[1]) as V), all = [...ways.values()].map(w => ({ w, p: local(w) }));
@@ -69,6 +69,8 @@ async function main(): Promise<void> {
       if (!isBridge(w) || w.tags.highway === 'construction') continue;
       for (const r of [p, [...p].reverse()]) {
         const node = r[0]; if (Math.hypot(node[0] - cx, node[1] - cy) > NEAR_M) continue;
+        // Another bridge goes on from here: no embankment between the two.
+        if (process.argv.includes('--stack') && all.some(q => q.w !== w && isBridge(q.w) && decked.has(q.w.id) && [q.p[0], q.p[q.p.length - 1]].some(e => Math.hypot(e[0] - node[0], e[1] - node[1]) < 0.5))) continue;
         // The road behind the bridge, over as many ways as it takes.
         const line: V[] = [node], used = new Set([w.id]); let u: V = [node[0] - r[1][0], node[1] - r[1][1]], ul = Math.hypot(...u) || 1, len = 0; u = [u[0] / ul, u[1] / ul];
         while (len < BACK_M) { const n = next(line[line.length - 1], u, w, used); if (!n) break; used.add(n.w.id); for (let i = 1; i < n.r.length; i++) { const a = n.r[i - 1], b = n.r[i]; len += Math.hypot(b[0] - a[0], b[1] - a[1]); line.push(b); } const a = n.r[n.r.length - 2], b = n.r[n.r.length - 1]; ul = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; u = [(b[0] - a[0]) / ul, (b[1] - a[1]) / ul]; }

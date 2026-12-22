@@ -35,7 +35,7 @@ export const LEFT_OUT: ReadonlyMap<number, string> = new Map(([
   [[1245922252, 37614245], 'goes on into a building or a station'],
   [[7391533, 82951843], 'the raised drives of Schiphol, which go on beside the terminal without a bridge tag'],
   [[128818885, 128818880, 7051291, 7051288, 7051762, 7051767, 776070404, 686644154], 'the Burgemeester Stramanweg under the station: no surface to read under the tracks'],
-  [[1175182752, 409282361, 39884823], 'an older deck carries it, and its own would end in the air'],
+  [[1175182752, 409282361, 39884823, 440995083], 'an older deck carries it, and its own would end in the air'],
   [[7375020, 1302354772, 37009942, 762535210], 'trees over the road where the bridge ends'],
   [[1353178320, 1353178315, 7043505, 38524657, 1217522734, 22146875, 259179435, 738357523, 817147839], 'joins the side of a wider bridge drawn short of it'],
   [[127556173, 9082072, 1268223855, 852430565], 'the surface model shows another bridge or a roof beside it'],
@@ -44,9 +44,15 @@ export const LEFT_OUT: ReadonlyMap<number, string> = new Map(([
   [[1565876966, 1565876968, 1565876969, 94848140, 10211544, 10211542, 43281394], 'the Torontobrug over the Weesperzijde: a deck per lane, and holes between them'],
   [[49065734, 7051790, 9418902], 'the Burgemeester Stramanweg: its deck comes across the carriageway beside it (check-under-decks.ts)'],
   [[139155953, 139156018, 565513713, 1486896640, 1486896641, 1375575557, 1486901196, 1486901197, 1486901198, 1486901199, 33912477, 7044782, 7044784, 7044787, 7044795, 7046931], 'the A10 over the Gooiseweg: two decks share one surveyed outline, and the paving hangs between them'],
+  [[35279864, 7038500], 'the Rijnkade: a bare trough across the road where its deck meets the drawbridge'],
+  [[194902945, 270760758, 7370980], 'the Piet Heinkade beside the tram bridge: its piers and edges stand through the quay'],
   [[7043170, 7043172, 1268223854, 1268223856, 1268223857, 762662220, 28658878, 604698474, 1489479680], 'the ground behind it climbs so slowly that no ramp is found'],
   [[7043151, 7043152, 707002638, 1142940877, 7041649, 1141513345, 26982270, 26982268, 7040584, 7040586, 852158263], 'a road or path beside it lies below: no room for its ramp'],
 ] as const).flatMap(([ids, why]) => ids.map(i => [i, why] as const)));
+/** Viaducts kept to their own ends: run on for their far edge (SLANT_M), a triangle of the paving sags into the street below. */
+const KEPT_SHORT = new Set([35949854]);
+/** How far a way's end may lie past the surveyed deck and be trimmed to it. */
+const SLANT_W = 12, SLANT_M = 14, SLANT_LOW_M = 0.8, TRIM_M = 20, TRIM_STEP_M = 0.35;
 /** Viaducts whose road stands as high past the last bridge tag: the deck goes on to the ground there. */
 const RUNS_ON = new Set([130106320, 140826822]);
 interface Way { id: number; name?: string; light: boolean; layer: number; g: LngLat[] }
@@ -266,6 +272,24 @@ async function stage(ids: readonly number[], gone: ReadonlySet<string> = new Set
     // Beyond its own ends the deck goes as far as the survey's deck does; past that the road stands on its embankment (stackDeckRamps.json).
     const bx = [Math.min(...xs) - 5, Math.min(...ys) - 5, Math.max(...xs) + 5, Math.max(...ys) + 5] as [number, number, number, number], idx = await RoadIndex.paced([null, ...await Promise.all([...new Set([...cells].flatMap(k => GroundStore.neighbours(k)))].map(k => (store as unknown as { roadCell(k: string): Promise<RoadCell | null> }).roadCell(k)))], bx, async () => {}, false);
     if (!RUNS_ON.has(id)) for (const [e, dir] of [[first, -1], [last, 1]] as const) { let k = e + dir, gap = 0; for (; k >= 0 && k < st.length; k += dir) { if (idx.onDeck(st[k].p[0], st[k].p[1])) gap = 0; else if (++gap > 2) break; } for (let j = k - dir * (gap > 2 ? 2 : gap); j >= 0 && j < st.length; j += dir) if (!own(j)) carried[j] = true; }
+    // The road's far edge may leave the embankment first (a bridge at a slant): on until its whole width stands on the ground.
+    if (!RUNS_ON.has(id) && !KEPT_SHORT.has(id)) for (const [e, dir] of [[first, -1], [last, 1]] as const) {
+      let k = e; while (st[k + dir] && !carried[k + dir]) k += dir;
+      if (carried[k]) continue;
+      const hangs = (j: number): boolean => { const { p: [x, y], n } = st[j]; for (const sg of [1, -1]) for (let t = 0; t <= SLANT_W; t += 1) { const u = x + n[0] * t * sg, v = y + n[1] * t * sg; if (!idx.onDeck(u, v) && idx.classAt(u, v) !== 'carriage') break; if (z[j] - datum - store.surface.relief(u, v) > SLANT_LOW_M) return true; } return false; };
+      let to = k; for (let j = k + dir; st[j] && Math.abs(st[j].s - st[k].s) <= SLANT_M && hangs(j); j += dir) to = j;
+      if (Math.abs(z[to] - land[to]) > TRIM_STEP_M) to = k;
+      for (let j = k + dir; to !== k && j !== to + dir; j += dir) carried[j] = false;
+    }
+    // The mapped way often runs on past the surveyed deck onto the abutment: there the road's own paving shows, not a bare deck.
+    const joins = (p: LngLat) => (net.get(nodeKey(p)) ?? []).some(r => r.id !== id && r.bridge);
+    if (!RUNS_ON.has(id)) for (const [e, dir, p] of [[first, 1, w.g[0]], [last, -1, w.g[w.g.length - 1]]] as const) {
+      if (joins(p)) continue;
+      let k = e; while (k >= first && k <= last && Math.abs(st[k].s - st[e].s) <= TRIM_M && !idx.onDeck(st[k].p[0], st[k].p[1])) k += dir;
+      if (k < first || k > last || Math.abs(st[k].s - st[e].s) > TRIM_M) continue;
+      let level = true; for (let j = e; j !== k + dir; j += dir) level &&= Math.abs(z[j] - land[j]) < TRIM_STEP_M;
+      if (level) for (let j = e; j !== k; j += dir) carried[j] = true;
+    }
     const lift = z.map((v, i) => v - land[i]), step = s0 / (st.length - 1);
     let n = 0, total = 0, top = 0, grade = 0;
     for (const free of runsOf(carried.map(v => !v), 0)) for (const [a0, b0] of runsOf(lift.map((v, i) => v >= LIFT_M && i >= free[0] && i <= free[1]), Math.round(GAP_M / step))) {
@@ -310,6 +334,8 @@ async function main(): Promise<void> {
   })));
   let parts = await run([...all], []);
   // A deck that goes carried some ways in part at their level: those once more, without it.
+  // A way left out keeps the deck it has.
+  for (const p of parts) p.drop = p.drop.filter(k => !k.slice(3).split(/[+-]/).some(i => LEFT_OUT.has(Number(i))));
   const low = new Set(parts.flatMap(p => p.drop)), again = [...new Set(parts.flatMap(p => p.on).filter(([, k]) => k.some(v => low.has(v))).map(([i]) => i))];
   if (again.length) { const more = await run(again, [...low]), redo = new Set(again); parts = [...parts.map(p => ({ ...p, decks: p.decks.filter(d => !redo.has(Number(d.id.split('-')[0]))), report: p.report.filter(q => !redo.has(q.id)) })), ...more]; console.log(`${again.length} ways again without the decks that go`); }
   const light = (i: number) => ways.get(i)?.light ?? false, decks = ((d: StackDeckFile['decks']) => (process.argv.includes('--light') ? d : withRoads(d, i => light(i) && !again.includes(i))))([...new Map(parts.flatMap(p => p.decks).map(d => [d.id, d])).values()].sort((a, b) => a.id < b.id ? -1 : 1)), report = [...new Map(parts.flatMap(p => p.report).map(r => [r.id, r])).values()], laid = new Set(decks.map(d => d.id.split('-')[0])), drop = [...new Set(parts.flatMap(p => p.drop))].filter(k => { const i = k.slice(3).split(/[+-]/)[0]; return laid.has(i); }).sort();

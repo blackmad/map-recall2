@@ -106,7 +106,7 @@ import { CARRIED_PROBE_M, carriedStretches, claimSpan, cutWaterDeckAt, DEFAULT_R
 import { STACK_DECKS, STACK_FLOORS, STACK_RAMPS, STACK_DECK_REACH_M, placeStackDecks, stackDeckProfile, type PlacedStackDeck, type StackDeckFile } from './stackDecks.js';
 import { LIGHT_HIGHWAY, fitLightDeck, APPROACH_M, trackHoldStation, joinVoidEnds, deckLines, passesUnder, PASS_CLEAR_M, PASS_NO_EXTEND, OVER_FLAT_REACH_M, wayEndWindows, WAY_DECK_CLEAR_M, WAY_OPENING_REACH_M, bridgeWayBundles, capDeckSides, deckEdgeSides, setDeckSides, ROAD_EDGE_REACH_MAX_M, roadEdgeSides, joinChains, groupWayDecks, wayDeckCrossing, WAY_DECK_GROUP_M, dryWayDeckProfile, narrowDryDeck, isWayDeckFamily, crossesTrack, runOverEndHoles, wayDeckHighway, wayOpeningDeck, type WayDeckInput } from './wayDecks.js';
 import { RoadIndex } from './roadSurfaces.js';
-import { DRY_EDGE_M, edgesBox, holeCarry, holeCrossStations, surveyDeckCaps, surveyDeckEdges, surveyDeckEdgesSteps, taperDeckEdges } from './bridgeGaps.js';
+import { DRY_EDGE_M, edgesBox, holeCarry, holeCrossStations, surveyDeckCaps, endCarry, HOLE_CARRY_CROSS_M, squareEnds, surveyDeckEdges, surveyDeckEdgesSteps, taperDeckEdges } from './bridgeGaps.js';
 import { landedPlatformRings } from './landedPlatforms.js';
 import { TRAM_PLATFORMS_FILE, type Platform, type TramPlatformsExtract } from './stopIslands.js';
 import { placePiers, pierTopAt, type PiersExtract, type PlacedPier } from './piers.js';
@@ -1389,6 +1389,9 @@ export class GroundStore {
         passStreets ??= crossersFinder(osms.flatMap(o => o?.ways ?? []).filter(w => w.tags.highway && !(w.tags.bridge && w.tags.bridge !== 'no') && !(w.tags.tunnel && w.tags.tunnel !== 'no')), toLocal, groundSlicesOn());
         return dryTracks.length ? [...passStreets(box), ...dryTracks] : passStreets(box);
       };
+      // Streets for cars at ground level: where one passes under a measured deck's end, that carriageway is not the deck's own.
+      let carStreets: ((box: readonly number[]) => Vec2[][]) | null = null;
+      const carStreetsIn = (box: readonly number[]): Vec2[][] => (carStreets ??= crossersFinder(osms.flatMap(o => o?.ways ?? []).filter(w => w.tags.highway && !LIGHT_HIGHWAY.has(w.tags.highway) && !(w.tags.bridge && w.tags.bridge !== 'no') && !(w.tags.tunnel && w.tags.tunnel !== 'no')), toLocal, groundSlicesOn()))(box);
       const stepSurvey = loadSliceOn('ground') && pageFrameBudget() !== null;
       for (const profile of profiles) {
         // A dry way deck's edge also stops halfway to the next dry way deck (the bus station's lanes share one structure:
@@ -1406,6 +1409,7 @@ export class GroundStore {
           const steps = surveyDeckEdgesSteps(profile, onDeck, offDeck, dry.has(profile) ? DRY_EDGE_M : 0, this.options.medianEdges !== false);
           for (let r = steps.next(); ; r = steps.next()) { if (r.done) { edges = r.value; break; } await pace('waydecks-survey'); }
         } else edges = surveyDeckEdges(profile, onDeck, offDeck, dry.has(profile) ? DRY_EDGE_M : 0, this.options.medianEdges !== false);
+        if (edges && profile.heldEnds) edges = squareEnds(profile, edges, onDeck);
         if (edges) { profile.edges = edges; profile.bbox = edgesBox(profile, edges); }
         if (stepSurvey) await pace('waydecks-survey-edges');
         // Where a dry way deck stands over ground with a crossing street or railway track beneath it, mark those stretches
@@ -1451,7 +1455,12 @@ export class GroundStore {
           const ride = endLiftEdges(profile, (x, y) => END_LIFT_CLASSES.has(idx.classAt(x, y) ?? ''), this.deckGround, (x, y) => !!registeredDeckAt(this.registeredDecks, x, y), (x, y) => !!registeredDeckAt(this.railRings, x, y) || profiles.some(q => q !== profile && !!q.registered && stationDistance(q, x, y) <= Math.max(...q.halfWidth)));
           if (ride) { profile.rideEdges = ride; const b = edgesBox(profile, ride); profile.bbox = [Math.min(profile.bbox[0], b[0]), Math.min(profile.bbox[1], b[1]), Math.max(profile.bbox[2], b[2]), Math.max(profile.bbox[3], b[3])]; }
         }
-        if (profile.under && (!dry.has(profile) || (profile.registered && this.registeredOn)) && this.options.holeCarried !== false) { const carry = holeCarry(profile.registered && profile.wayEnds ? { ...profile, deck: profile.wayEnds[0] } : profile, (x, y) => idx.onGround(x, y) && !idx.onDeck(x, y), crossersIn(profile.bbox)); if (carry) profile.underCarry = carry; }
+        if (profile.heldEnds) {
+          // The road itself, not a path below: a path only where the ground lies at the deck's level already.
+          const last = profile.s.length - 1, g0 = this.deckGround(profile.x[0], profile.y[0]), g1 = this.deckGround(profile.x[last], profile.y[last]), top = (i: number) => g0 + (g1 - g0) * profile.s[i] / (profile.s[last] || 1) + profile.h[i];
+          const streets = holeCrossStations(profile, carStreetsIn(profile.bbox)), carry = endCarry(profile, (x, y, i) => { if (!idx.onGround(x, y) || streets.some(v => Math.abs(v - profile.s[i]) < HOLE_CARRY_CROSS_M)) return false; const c = idx.classAt(x, y) ?? ''; return c === 'carriage' || c === 'berm' || top(i) - this.deckGround(x, y) < (c === 'verge' ? 0.5 : 1.5); }, (x, y) => idx.onDeck(x, y)); if (carry) profile.underCarry = carry;
+        }
+        if (profile.under && (!dry.has(profile) || (profile.registered && this.registeredOn)) && !profile.heldEnds && this.options.holeCarried !== false) { const carry = holeCarry(profile.registered && profile.wayEnds ? { ...profile, deck: profile.wayEnds[0] } : profile, (x, y) => idx.onGround(x, y) && !idx.onDeck(x, y), crossersIn(profile.bbox)); if (carry) profile.underCarry = carry; }
         await pace('waydecks-survey');
       }
     }

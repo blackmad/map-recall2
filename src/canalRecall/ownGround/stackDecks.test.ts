@@ -43,3 +43,18 @@ test('the file: every piece is a line of three numbers, no longer than its ends 
     for (let i = 0; i + 1 < d.p.length; i++) { const l = Math.hypot((d.p[i + 1][0] - d.p[i][0]) * 68000, (d.p[i + 1][1] - d.p[i][1]) * 111000); if (l > 8) assert.ok(Math.abs(d.p[i + 1][2] - d.p[i][2]) / l < 0.12, `${d.id}: ${((d.p[i + 1][2] - d.p[i][2]) / l * 100).toFixed(0)} %`); }
   }
 });
+
+test('at a slanted end the road stays on the deck until the surveyed deck begins, a path below does not', async () => {
+  const { endCarry, squareEnds } = await import('./bridgeGaps');
+  const n = 31, x = Float64Array.from({ length: n }, (_, i) => i), y = new Float64Array(n), halfWidth = new Float64Array(n).fill(5), p = { x, y, s: x, halfWidth, under: [[0, 30]] as [number, number][] };
+  // The surveyed deck begins at 6 m on the line, a metre later per metre to the left; it goes on past the other end.
+  const onDeck = (u: number, v: number) => u >= 6 + v, c = endCarry(p, (_u, v) => v < 3.5, onDeck)!;
+  const at = (t: number) => c.lo[c.cols.findIndex(v => v === t)];
+  assert.equal(at(0), 6); assert.equal(at(-3), 3);
+  assert.ok(at(5) === -Infinity, 'the path beside the road stays below');
+  assert.ok([...c.hi].every(v => v === Infinity));
+  assert.equal(endCarry({ ...p, under: undefined }, () => true, onDeck), undefined);
+  const left = new Float64Array(n).fill(5), right = new Float64Array(n).fill(5); for (let i = 0; i < 6; i++) left[i] = right[i] = 1.5;
+  const e = squareEnds(p, { left, right }, onDeck);
+  assert.equal(e.left[0], 5); assert.equal(e.right[0], 5);
+});
