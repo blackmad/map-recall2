@@ -371,6 +371,7 @@ import {buildAgnietenkapel} from './agnieten-builder';
 import {buildIndependentCinemaLandmark} from './independent-cinemas-builders';
 import {buildEasternBankMuseumLandmark} from './eastern-bank-museum-builders';
 import {buildArtisHeritageLandmark} from './artis-heritage-builders';
+import {buildArtisLibrary} from './artis-library-builder';
 import {buildNeoChurchLandmark} from './neo-church-builders';
 import {buildNeighbourhoodVenueLandmark} from './neighbourhood-venues-builders';
 import {buildNesRozentheaterLandmark} from './nes-rozentheater-builders';
@@ -1373,7 +1374,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='agnietenkapel')buildAgnietenkapel(w,d,helpers);
     else if(['athenaeum','scheltema','haarlemmermeerstation'].includes(id))buildBookshopsStationLandmark(id,w,d,helpers);
     else if(['willet-holthuysen','amsterdam-pipe-museum'].includes(id))buildCanalCollectionLandmark(id,w,d,helpers);
-    else if(['groote-museum','artis-library'].includes(id))buildArtisHeritageLandmark(id,w,d,helpers);
+    else if(id==='artis-library')buildArtisLibrary(helpers);
+    else if(id==='groote-museum')buildArtisHeritageLandmark(id,w,d,helpers);
     else if(id==='dominicuskerk')buildDominicuskerk(w,d,helpers);
     else if(id==='vredeskerk')buildNeoChurchLandmark(id,w,d,helpers);
     else if(['badhuistheater','cinecenter','studiok'].includes(id))buildNeighbourhoodVenueLandmark(id,w,d,helpers);
