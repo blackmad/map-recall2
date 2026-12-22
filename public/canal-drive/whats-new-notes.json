@@ -11,76 +11,58 @@
       ],
       "images": [
         {
-          "src": "whats-new/2026-12-22-red-wedges-kinkerstraat-before.jpg",
-          "alt": "A red spike sticks out into the road between two kerb islands",
+          "src": "whats-new/2026-12-22-red-wedges-bike-kinkerstraat-1-before.jpg",
+          "alt": "A red spike sticks out into the road beside a small island",
           "caption": "Kinkerstraat at the Nassaukade — Before",
           "guard": {
             "target": [
-              0.13,
-              0.6,
-              0.12,
-              0.08
+              0.42,
+              0.64,
+              0.18,
+              0.22
             ]
           }
         },
         {
-          "src": "whats-new/2026-12-22-red-wedges-kinkerstraat-after.jpg",
-          "alt": "The red ends on a clean line between the islands",
+          "src": "whats-new/2026-12-22-red-wedges-bike-kinkerstraat-1-after.jpg",
+          "alt": "The red ends on a clean line at the island",
           "caption": "Kinkerstraat at the Nassaukade — After"
         },
         {
-          "src": "whats-new/2026-12-22-red-wedges-kinkerstraat-air-before.jpg",
-          "alt": "Red teeth beside the cycle paths",
-          "caption": "The same junction from the air — Before",
-          "guard": {
-            "target": [
-              0.39,
-              0.57,
-              0.06,
-              0.07
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-22-red-wedges-kinkerstraat-air-after.jpg",
-          "alt": "The same paths with straight edges",
-          "caption": "The same junction from the air — After"
-        },
-        {
-          "src": "whats-new/2026-12-22-red-wedges-rozengracht-before.jpg",
-          "alt": "A cycle crossing with a lumpy red edge",
-          "caption": "Rozengracht at the Marnixstraat — Before",
-          "guard": {
-            "target": [
-              0.69,
-              0.33,
-              0.14,
-              0.11
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-22-red-wedges-rozengracht-after.jpg",
-          "alt": "The crossing with one straight edge",
-          "caption": "Rozengracht at the Marnixstraat — After"
-        },
-        {
-          "src": "whats-new/2026-12-22-red-wedges-weteringschans-before.jpg",
-          "alt": "Red with a torn edge at a junction",
-          "caption": "Weteringschans — Before",
+          "src": "whats-new/2026-12-22-red-wedges-bike-kinkerstraat-2-before.jpg",
+          "alt": "A block of red juts into the road past the island",
+          "caption": "The same corner, the other way — Before",
           "guard": {
             "target": [
               0.42,
-              0.44,
-              0.12,
-              0.13
+              0.66,
+              0.2,
+              0.28
             ]
           }
         },
         {
-          "src": "whats-new/2026-12-22-red-wedges-weteringschans-after.jpg",
-          "alt": "The same red with straight edges",
-          "caption": "Weteringschans — After"
+          "src": "whats-new/2026-12-22-red-wedges-bike-kinkerstraat-2-after.jpg",
+          "alt": "The red stops between the two islands",
+          "caption": "The same corner, the other way — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-red-wedges-bike-rozengracht-before.jpg",
+          "alt": "A wide red wedge bulges into the road",
+          "caption": "Rozengracht at the Marnixstraat — Before",
+          "guard": {
+            "target": [
+              0.36,
+              0.6,
+              0.36,
+              0.38
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-red-wedges-bike-rozengracht-after.jpg",
+          "alt": "The cycle path has one straight edge",
+          "caption": "Rozengracht at the Marnixstraat — After"
         }
       ]
     },

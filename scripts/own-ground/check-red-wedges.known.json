@@ -1,13 +1,26 @@
 {
  "note": "Pieces of red on the carriageway check-red-wedges.ts knows of (2026-12-22): m2 is a ceiling, never raised.",
+ "lanes": [
+  {"at": [4.870872, 52.356136], "why": "a bend beside a side street: held to the survey here, the edge had a lump (2026-12-22)"}
+ ],
  "known": [
   {"at": [4.869787, 52.375352], "m2": 19.3, "why": "an older bridge band (cycleThrough.ts bridges), not a lane strip: the cycleway runs over a bridge at road level"},
   {"at": [4.869871, 52.375324], "m2": 0.6, "why": "an older bridge band (cycleThrough.ts bridges), not a lane strip: the cycleway runs over a bridge at road level"},
-  {"at": [4.872444, 52.374503], "m2": 2.8, "why": "the lane's outside curve rounded off beside its own red, joined at both ends"},
-  {"at": [4.847864, 52.384807], "m2": 2.8, "why": "the lane's outside curve rounded off beside its own red, joined at both ends"},
-  {"at": [4.876402, 52.379057], "m2": 1.6, "why": "the lane's outside curve rounded off beside its own red, joined at both ends"},
   {"at": [5.008199, 52.353054], "m2": 0.9, "why": "the lane's outside curve rounded off beside its own red, joined at both ends"},
   {"at": [5.006396, 52.354051], "m2": 0.8, "why": "the lane's outside curve rounded off beside its own red, joined at both ends"},
-  {"at": [4.980452, 52.316727], "m2": 0.5, "why": "the lane's outside curve rounded off beside its own red, joined at both ends"}
+  {"at": [4.980452, 52.316727], "m2": 0.5, "why": "the lane's outside curve rounded off beside its own red, joined at both ends"},
+  {"at": [4.728435, 52.39708], "m2": 0.49, "why": "beside a crossing the survey's red is narrower than the lane: the strip keeps the lane's width"},
+  {"at": [4.798923, 52.347329], "m2": 0.65, "why": "beside a crossing the survey's red is narrower than the lane: the strip keeps the lane's width"},
+  {"at": [4.800826, 52.397777], "m2": 1.05, "why": "beside a crossing the survey's red is narrower than the lane: the strip keeps the lane's width"},
+  {"at": [4.828399, 52.385256], "m2": 0.73, "why": "beside a crossing the survey's red is narrower than the lane: the strip keeps the lane's width"},
+  {"at": [4.852723, 52.358057], "m2": 0.53, "why": "beside a crossing the survey's red is narrower than the lane: the strip keeps the lane's width"},
+  {"at": [4.857941, 52.37717], "m2": 0.57, "why": "beside a crossing the survey's red is narrower than the lane: the strip keeps the lane's width"},
+  {"at": [4.859033, 52.34549], "m2": 0.45, "why": "beside a crossing the survey's red is narrower than the lane: the strip keeps the lane's width"},
+  {"at": [4.861687, 52.375044], "m2": 0.85, "why": "beside a crossing the survey's red is narrower than the lane: the strip keeps the lane's width"},
+  {"at": [4.891169, 52.352904], "m2": 0.93, "why": "beside a crossing the survey's red is narrower than the lane: the strip keeps the lane's width"},
+  {"at": [4.894633, 52.350554], "m2": 1.01, "why": "beside a crossing the survey's red is narrower than the lane: the strip keeps the lane's width"},
+  {"at": [4.895254, 52.347145], "m2": 1.01, "why": "beside a crossing the survey's red is narrower than the lane: the strip keeps the lane's width"},
+  {"at": [4.89807, 52.376822], "m2": 0.61, "why": "beside a crossing the survey's red is narrower than the lane: the strip keeps the lane's width"},
+  {"at": [4.915997, 52.350967], "m2": 0.81, "why": "beside a crossing the survey's red is narrower than the lane: the strip keeps the lane's width"}
  ]
 }

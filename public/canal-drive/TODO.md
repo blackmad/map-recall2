@@ -51,7 +51,8 @@ Free for Antigravity:
    (`VIADUCT_OPTS={"defaultRoadDecks":[...]}`): 98 blocked, 25 new. So clear those 25; do not switch `dryWayDecks` on.
    Left at the Naaldwijkstraat span (blind review): banks where the photo has upright abutments, bare thin deck ends, railing over the middle only.
    **Cycle paths, left after the red wedges (blind review 2026-12-22):** the Weteringschans path does not run on across the side street (52.359529, 4.890587);
-   hard inside corners at the Rozengracht (52.372073, 4.875683) and the Jan van Galenstraat (52.371961, 4.841535); a loose red patch in the Nassaukade's median.
+   hard inside corners at the Rozengracht (52.372073, 4.875683) and the Jan van Galenstraat (52.371961, 4.841535); a loose red patch in the Nassaukade's median;
+   a bite in the red between the rails at the Stadhouderskade (52.362767, 4.880712).
 0b. **P0: open gaps between a wall and the bank and deck behind it, with sky showing**: landed in #514 (integrated 2026-12-20) — solid retaining walls (`WALL_DEPTH_M` top cap, closed end returns, buried foot) with `+2 m` wall-floor backing at `w37746966`, continuous deck-depth transition soffit on raised tracks, and Muiderpoort sky ray cleared (`1 → 0`).
 1. **Bridge railings folding in, the remaining cases** (after #473 lands, or branch from lane/footbridge-rails-20261219):
    `npm run check:rail-folds` lists 203. Most of the ones checked are decks that narrow over the water, where the rail

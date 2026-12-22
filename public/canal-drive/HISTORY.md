@@ -4,8 +4,8 @@
 
 - **Fault (Kinkerstraat / Nassaukade: red spikes on the carriageway):** the lane strips (`laneStrips.ts`) follow the OSM cycleway at full width, the survey draws the fietspad itself; where the two part, the strip laid red on the road. In the city: 1,859 pieces at 1,340 places, 2,201 m2.
 - **Fix:** beside its own red a strip is held to the survey's edge (off class `carriage`); across a junction mouth it is drawn whole, or not at all when it has no red to reach; it tapers between the two (`STRIP_TAPER`).
-- **Kept on purpose:** a gap of a full lane's width with red at both ends counts as a crossing however small. Dropping those left notches in the lane.
-- **`npm run check:red-wedges`:** 0 new in the city, 8 known pieces under a ceiling (2 are an older bridge band, 6 rounded corners), 2,173 crossings (2,158 before). Four shards: about 10 minutes (`--shard=i/4`). Test: `redWedges.test.ts`.
+- **Kept on purpose:** a gap of a full lane's width with red at both ends counts as a crossing however small; dropping those left notches. And where the survey's red is narrower than the lane for a stretch, or beside a longer crossing, the strip keeps the lane's width (`STRIP_PINCH`): the first version held it there too and put lumps in smooth bends (4.870817,52.356135), seen only in pictures from the bike.
+- **`npm run check:red-wedges`:** 1,859 pieces -> 81 in the city: 63 that keep the lane's width, and 18 known ones under a ceiling (2 are an older bridge band, 3 rounded corners, 13 of 1 m2 or less beside crossings). 2,171 crossings (2,158 before). `lanes` in the known file pins that bend. Six shards: about 12 minutes (`--shard=i/6`). Test: `redWedges.test.ts`.
 
 ## The Henk Sneevlietweg's sixth span, over the Naaldwijkstraat (2026-12-21)
 

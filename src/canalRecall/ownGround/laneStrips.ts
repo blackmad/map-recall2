@@ -42,6 +42,12 @@ export const STRIP_MOUTH_EASE = 2;
 export const STRIP_MOUTH_SHORT = 2;
 /** The most a strip's side widens from one station to the next on its way into a mouth, metres. */
 export const STRIP_TAPER = 0.35;
+/**
+ * Where the survey's red across the lane is narrower than STRIP_PINCH of the lane's usual width for STRIP_PINCH_MIN stations
+ * or more, or beside a mouth of STRIP_PINCH_MOUTH, the polygon pinches the lane, the lane does not stray: the strip keeps its full width (the Overtoom's end,
+ * 4.870817,52.356135: held there, a smooth edge came out with a lump in it).
+ */
+export const STRIP_PINCH = 0.85, STRIP_PINCH_MIN = 5, STRIP_PINCH_LOOK_M = 2, STRIP_PINCH_MOUTH = 6, STRIP_PINCH_SPAN = 15;
 /** A strip held to a fietspad narrower than this at a station ends there, metres. */
 export const STRIP_HELD_MIN_M = 0.4;
 /** Crossing tags that end a strip (the road crossing's own marking takes over). */
@@ -320,6 +326,23 @@ function emit(m: MeshArrays, strip: Strip, height: HeightFn, index: RoadIndex, e
     return l + r < STRIP_HELD_MIN_M ? null : [l, r];
   };
   const reach = pts.map((p, i) => reachAt(p, i, strip.held[i]));
+  const redAcross = (i: number): number => {
+    const [p, [nx, ny]] = [pts[i], nrm[i]], far = wid[i] / 2 + STRIP_PINCH_LOOK_M; let w = 0;
+    if (index.classAt(p[0], p[1]) !== 'cycle') return Infinity;
+    for (const sg of [1, -1]) for (let t = 0.05; t <= far && index.classAt(p[0] + nx * t * sg, p[1] + ny * t * sg) === 'cycle'; t += 0.05) w += 0.05;
+    return w;
+  };
+  // The width the survey draws hereabouts: a strip wider than that (a lane's first metres, two lanes merging) is no measure.
+  const short = pts.map((_, i) => strip.held[i] && !!reach[i] && reach[i]![0] + reach[i]![1] < wid[i] * 0.98), red = short.some(Boolean) ? pts.map((_, i) => redAcross(i)) : [];
+  const usual = (i: number): number => { const v = red.slice(Math.max(0, i - STRIP_PINCH_SPAN), i + STRIP_PINCH_SPAN + 1).filter(Number.isFinite).sort((a, b) => a - b); return v.length ? v[v.length >> 1] : Infinity; };
+  const pinched = short.map((v, i) => v && red[i] < STRIP_PINCH * Math.min(wid[i], usual(i)));
+  const longMouth = (from: number, dir: 1 | -1): boolean => { let k = from; while (k >= 0 && k < n && !strip.held[k]) k += dir; return Math.abs(k - from) >= STRIP_PINCH_MOUTH; };
+  for (let i = 0; i < n; i++) {
+    if (!pinched[i]) continue;
+    let j = i; while (j + 1 < n && (pinched[j + 1] || (j + 2 < n && pinched[j + 2]))) j++;
+    if (j - i + 1 >= STRIP_PINCH_MIN || longMouth(i - 1, -1) || longMouth(j + 1, 1)) for (let k = i; k <= j; k++) reach[k] = [wid[k] / 2, wid[k] / 2];
+    i = j;
+  }
   // Three vertices per row (left, centre, right) cut transverse chord sag/float by 4x so wide strips hug road crowns
   // and hollows without poking through zebra paint (+6 mm above) or dipping under the asphalt/fietspad surface.
   const row = (i: number): [number, number, number] => {
