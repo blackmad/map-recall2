@@ -5,7 +5,6 @@
 import assert from 'node:assert/strict';
 import { ExtraSink, EXTRA_BUDGET, ORNAMENT_COMPONENTS, ROOF_COMPONENTS, WALL_COMPONENTS, COMPONENT_COUNT, chanceFor, wallExtras, extraUsage, type ExtraContext } from '../src/canalRecall/facadeExtras.ts';
 import { buildFeatureChunk, ORIGIN } from '../src/canalRecall/threeBuildingFeatures.ts';
-import { eraWindowsOn } from '../src/canalRecall/look/eraWindows.ts';
 import { bayLookOpenings, proceduralOpenings, recipeBayOpenings } from '../src/canalRecall/facadeOpenings.ts';
 import { doorSpan, windowSpans } from '../src/canalRecall/facadeOrnaments.ts';
 import { buildChunk, type MeshBuilding } from '../src/canalRecall/threeBuildingMesh.ts';
@@ -78,9 +77,7 @@ assert.equal(new Set([...WALL_COMPONENTS, ...ROOF_COMPONENTS].map(c => c.id)).si
 // Openings follow the painters (bayTextures.ts / facadeCells.ts).
 const two = Array.from({ length: 64 }, (_, i) => `b${i}`).map(id => bayLookOpenings(id, 'canal')).find(o => o.upper.axes.length === 2)!;
 assert.deepEqual(two.upper.axes, [0.25, 0.75], 'two bay-look canal windows on the quarter axes');
-// Era windows (look/eraWindows.ts, on by default since #594) draw the canal preset at its measured height, 0.67 of the storey.
-if (eraWindowsOn()) assert.ok(Math.abs(two.upper.sill - 0.16177) < 1e-4 && Math.abs(two.upper.head - two.upper.sill - 0.67) < 1e-6, 'bay-look era window from 0.16 to 0.83 of the storey');
-else assert.ok(Math.abs(two.upper.sill - 60 / 310) < 1e-9 && Math.abs(two.upper.head - 248 / 310) < 1e-9, 'bay-look window from 0.19 to 0.80 of the storey');
+assert.ok(Math.abs(two.upper.sill - 60 / 310) < 1e-9 && Math.abs(two.upper.head - 248 / 310) < 1e-9, 'bay-look window from 0.19 to 0.80 of the storey');
 assert.ok(new Set(Array.from({ length: 64 }, (_, i) => bayLookOpenings(`b${i}`, 'canal').upper.axes.length)).size >= 2, 'bay-look window count varies by house');
 assert.deepEqual(proceduralOpenings('c19').upper.axes, [0.5], 'one tall c19 window per bay');
 assert.ok(proceduralOpenings('school').ribbon, 'procedural School windows are ribbons');
