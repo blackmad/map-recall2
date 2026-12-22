@@ -30,6 +30,12 @@ test('a stated height, a roof and an outline drawn by its parts are left alone; 
   const fix = settlePiece(piece({ built: 2023, ahn4: roof(0.1), bag3d: 28.19 }));
   assert.ok(fix && 'height' in fix && fix.height === 28.19);
 });
+test('a building drawn from its storeys rises to the roof the laser saw, and never sinks (Science Park 904)', () => {
+  const tags = { building: 'university', 'building:levels': '5' };
+  const up = settlePiece(piece({ tags, areaM2: 3649, storeysM: 15, ahn4: roof(24.4) }));
+  assert.ok(up && 'height' in up && up.height === 24.4);
+  for (const over of [{ ahn4: roof(16) }, { ahn4: roof(4) }, { ahn4: roof(24), built: 2021 }, { ahn4: roof(24), storeysM: null }]) assert.equal(settlePiece(piece({ tags, areaM2: 3649, storeysM: 15, ...over })), null);
+});
 test('a piece belongs to the building with its register number, and draws as that building', () => {
   const tags = { building: 'house', 'ref:bag': '363100012125442' };
   assert.equal(isPieceOf(tags, 5, '0363100012125442', 60), true);

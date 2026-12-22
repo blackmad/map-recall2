@@ -6,8 +6,8 @@
  *
  * The survey (scripts/settle-osm-pieces.ts) hands each outline over with what surrounds it; the rule here decides.
  */
-import { osmHeightGuessed } from './bagGaps.js';
-import { chooseGuessedHeight } from './guessedHeights.js';
+import { MIXED_RIDGE_M, osmHeightGuessed } from './bagGaps.js';
+import { AHN4_FLIGHT_YEAR, chooseGuessedHeight } from './guessedHeights.js';
 import { SMALL_AREA_M2 } from './newBuildGaps.js';
 import type { AhnHeights } from './bagGaps.js';
 
@@ -19,6 +19,8 @@ export const CARRIES_WITHIN_M = 3;
 export const OVERHANG_MAX_M2 = 40;
 /** Where such a storey starts, and the lowest building that has one. */
 export const OVERHANG_START_M = 3, OVERHANG_MIN_TOP_M = 5.5;
+/** Storeys against the laser: from this size, and this far under the roof it saw. */
+export const STOREYS_MIN_M2 = 60, STOREYS_OFF_M = 3;
 /** Outlines filled this far by mapped parts are drawn by those parts; their own height is left alone. */
 export const DRAWN_BY_PARTS = 0.5;
 
@@ -35,6 +37,8 @@ export interface PieceInput {
   host: PieceHost | null;
   /** The underside of a raised part over or within CARRIES_WITHIN_M of a column. */
   raisedM: number | null;
+  /** Drawn from its storeys alone (3 m each, no stated height), nothing else mapped on or over it: that height. */
+  storeysM?: number | null;
   /** Share of the outline covered by other mapped outlines inside it. */
   partsShare: number;
 }
@@ -47,6 +51,11 @@ const isRoof = (t: Record<string, unknown>) => t.building === 'roof' || t['build
 /** null: nothing better than the default is known (or the outline states its height). */
 export function settlePiece(p: PieceInput): PieceFix | null {
   if (p.tags.building === 'lock_wall') return { drop: 'lock wall' };
+  // Storeys of offices, hospitals and labs are 3.6 to 4.5 m: Science Park 904 stood at 15 m for 24. Only ever up: a roof
+  // the flight saw lower than the storeys say is an older building, or an open court.
+  if (p.storeysM && p.ahn4 && p.areaM2 >= STOREYS_MIN_M2 && !(p.built >= AHN4_FLIGHT_YEAR) && p.ahn4.height - p.storeysM >= STOREYS_OFF_M && p.ahn4.ridge - p.ahn4.height < MIXED_RIDGE_M) {
+    return { height: r2(p.ahn4.height), heightSource: 'ahn-dsm-p70', ...(p.ahn4.eaves >= 2 ? { eaves: p.ahn4.eaves } : {}), ...(p.ahn4.ridge > p.ahn4.height ? { ridge: r2(p.ahn4.ridge) } : {}) };
+  }
   if (!osmHeightGuessed(p.tags) || isRoof(p.tags) || p.partsShare >= DRAWN_BY_PARTS) return null;
   if (p.areaM2 < COLUMN_M2 && !p.host) return p.raisedM ? { height: r2(p.raisedM), heightSource: 'osm-column' } : { drop: 'loose column' };
   const own = p.areaM2 < COLUMN_M2 ? null : chooseGuessedHeight({ tags: p.tags, built: p.built, areaM2: p.areaM2, ahn4: p.ahn4, ahn5: null, ahn5Year: 2023 });

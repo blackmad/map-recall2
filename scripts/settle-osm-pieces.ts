@@ -14,7 +14,7 @@ import { multiPolygonAreaM2 } from '../src/canalRecall/buildingPassages';
 import { AHN4_FLIGHT_YEAR, builtYear } from '../src/canalRecall/guessedHeights';
 import { osmHeightGuessed } from '../src/canalRecall/bagGaps';
 import { pointInRing, type Ring } from '../src/canalRecall/landmarks/osmUnderModels';
-import { CARRIES_WITHIN_M, COLUMN_M2, isPieceOf, settlePiece, type PieceFix } from '../src/canalRecall/osmPieces';
+import { CARRIES_WITHIN_M, COLUMN_M2, STOREYS_MIN_M2, isPieceOf, settlePiece, type PieceFix } from '../src/canalRecall/osmPieces';
 import { ahnForRings, bagPandUnder } from './lib/ahnFootprint';
 
 const ROOT = path.resolve(import.meta.dirname, '..'), EXTRACT = path.join(ROOT, 'public/data/extracts/amsterdam');
@@ -100,7 +100,17 @@ async function survey(): Promise<void> {
   const settledTop = (o: Outline) => outlines[o.id]?.height ?? Number(o.f.properties.height);
   const todo = mapped.filter(o => tags.has(o.id)).sort((a, b) => b.m2 - a.m2), hosts = new Map<string, Outline>(), facts = new Map<string, { ahn4: Awaited<ReturnType<typeof ahnForRings>>; built: number; bag3d: number | null }>();
   const guessed = (o: Outline) => osmHeightGuessed(tags.get(o.id)!) && (o.f.properties.height === 9 || !!old[o.id]?.height);
-  await inLanes(todo.filter(guessed), 8, async o => {
+  // Storeys but no height, on the street, alone on its plot: 3 m a storey is checked against the laser.
+  const byStoreys = new Map<string, number>();
+  for (const o of todo) {
+    const t = tags.get(o.id)!, n = Number(t['building:levels']);
+    if (!(n > 0) || (t.height !== undefined && t.height !== '') || o.m2 < STOREYS_MIN_M2 || Number(o.f.properties.minHeight) > 0 || /roof/.test(`${t.building} ${t['building:part']}`)) continue;
+    if (!old[o.id]?.height && Math.abs(Number(o.f.properties.height) - 3 * n) > 0.6) continue;
+    const by = near(o, 0);
+    if (by.some(b => b.m2 >= o.m2 && holds(b, o.mid)) || by.filter(b => b.m2 < o.m2 && holds(o, b.mid)).reduce((sum, b) => sum + b.m2, 0) > 0.08 * o.m2) continue;
+    byStoreys.set(o.id, 3 * n);
+  }
+  await inLanes(todo.filter(o => guessed(o) || byStoreys.has(o.id)), 8, async o => {
     const t = tags.get(o.id)!, rings = shapeOf(o.f.geometry).map(p => p[0]) as unknown as Ring[];
     const ahn4 = o.m2 < COLUMN_M2 ? null : await ahnForRings(rings);
     const bag = !Number.isFinite(Number.parseInt(String(t.start_date ?? ''), 10)) && !(ahn4 && ahn4.height >= 2) && o.m2 >= COLUMN_M2 ? await bagPandUnder(rings) : null;
@@ -112,14 +122,14 @@ async function survey(): Promise<void> {
     const host = touching[0];
     if (host) hosts.set(o.id, host);
     const row: Row = {};
-    if (guessed(o) || t.building === 'lock_wall') {
+    if (guessed(o) || byStoreys.has(o.id) || t.building === 'lock_wall') {
       const raised = o.m2 < COLUMN_M2 ? by.filter(n => Number(n.f.properties.minHeight) >= 2 && gap(o, n) <= CARRIES_WITHIN_M).map(n => Number(n.f.properties.minHeight)) : [];
       const inside = o.m2 < COLUMN_M2 ? 0 : by.filter(n => n.m2 < o.m2 && holds(o, n.mid)).reduce((s, n) => s + n.m2, 0) / o.m2;
-      const fix = settlePiece({ tags: t, areaM2: o.m2, built: facts.get(o.id)?.built ?? Number.NaN, ahn4: facts.get(o.id)?.ahn4 ?? null, bag3d: facts.get(o.id)?.bag3d ?? null, host: host ? { id: host.id, height: settledTop(host) } : null, raisedM: raised.length ? Math.min(...raised) : null, partsShare: inside });
+      const fix = settlePiece({ tags: t, areaM2: o.m2, built: facts.get(o.id)?.built ?? Number.NaN, ahn4: facts.get(o.id)?.ahn4 ?? null, bag3d: facts.get(o.id)?.bag3d ?? null, host: host ? { id: host.id, height: settledTop(host) } : null, storeysM: byStoreys.get(o.id) ?? null, raisedM: raised.length ? Math.min(...raised) : null, partsShare: inside });
       if (fix) Object.assign(row, fix);
-      const kind = !fix ? 'kept at 9 m' : 'drop' in fix ? fix.drop : `${fix.heightSource}${fix.minHeight ? ', raised' : ''}`;
+      const kind = byStoreys.has(o.id) ? (fix ? 'storeys too low' : 'storeys fit') : !fix ? 'kept at 9 m' : 'drop' in fix ? fix.drop : `${fix.heightSource}${fix.minHeight ? ', raised' : ''}`;
       tally[kind] = (tally[kind] ?? 0) + 1;
-      if (!fix && o.m2 >= 40) kept.push(`${o.id} ${Math.round(o.m2)} m2 ${t.building ?? t['building:part']} ${t.start_date ?? ''} parts ${inside.toFixed(1)}`);
+      if (!fix && o.m2 >= 40 && !byStoreys.has(o.id)) kept.push(`${o.id} ${Math.round(o.m2)} m2 ${t.building ?? t['building:part']} ${t.start_date ?? ''} parts ${inside.toFixed(1)}`);
     }
     if (host && !row.drop && (!o.f.properties.colour || old[o.id]?.colour)) {
       row.pieceOf = outlines[host.id]?.pieceOf ?? host.id;
@@ -133,7 +143,7 @@ async function survey(): Promise<void> {
   for (const [id, row] of Object.entries(old)) if (row.drop && !all.has(id)) outlines[id] = row;
   const rows = Object.entries(outlines).sort(([a], [b]) => a.localeCompare(b));
   fs.writeFileSync(LIST, `{"asOf":"${new Date().toISOString().slice(0, 10)}","source":"OpenStreetMap contributors (ODbL); AHN4 surface heights, PDOK (CC0); BAG, PDOK (public domain)","outlines":{\n${rows.map(([id, r]) => `${JSON.stringify(id)}:${JSON.stringify(r)}`).join(',\n')}\n}}\n`);
-  console.log(`${mapped.length} mapped outlines, ${facts.size} without a height: ${JSON.stringify(tally)}`);
+  console.log(`${mapped.length} mapped outlines, ${facts.size} judged: ${JSON.stringify(tally)}`);
   for (const k of kept) console.log(`  kept at 9 m: ${k}`);
 }
 
