@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The canal houses at Prins Hendrikkade 120-129",
+      "text": "The ten houses at Prins Hendrikkade 120-129 now look like the real ones: the neck gable of 124, the grey front of 126 with its bay window, the gable of 1675 above Café Pollux and the dark corner hotel. Letters on hand-made buildings are readable again too; on many of them the game drew an empty plate.",
+      "where": [
+        4.9053,
+        52.37427
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-prins-hendrikkade-120-129-before.jpg",
+          "alt": "A row of ten similar brick houses along the quay",
+          "caption": "Prins Hendrikkade 120-129 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-prins-hendrikkade-120-129-after.jpg",
+          "alt": "The same quay with ten different old canal houses, stoops, gables and a red awning",
+          "caption": "Prins Hendrikkade 120-129 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Every window above a shop is back",
       "text": "Many houses with a shop on the ground floor had lost the last window of each floor above it: only the white frame was left on the wall. The windows are there again, on more than half of the shop houses in the centre.",
       "where": [
