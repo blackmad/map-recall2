@@ -57,6 +57,9 @@ working behavior, and leave it easier for the next session to continue.
   commands are `npm run lint`, `npm run test:canal-car`,
   `npm run test:reachability`, `npm run test:canal-streets`, and focused
   Playwright specs.
+- Pictures of the game come from `npm run frame -- --at lat,lng,heading` (`--before` adds the same view before the
+  branch, beside the street photo; `--help` lists the rest). It uses the default compiled world on the bike and waits
+  until everything is drawn; a picture it calls `DO NOT USE` is not evidence. Don't write another screenshot script.
 - Playwright reuses any server already on its port, and other worktrees run
   dev servers. Set a private port (`PW_PORT=4388 npx playwright test …`) so
   e2e exercises this checkout, not someone else's.
