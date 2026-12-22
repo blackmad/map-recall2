@@ -75,7 +75,7 @@ export function withWorkerFlags(url: string, search: string = typeof location !=
   let flags: string[] = [];
   try {
     const q = new URLSearchParams(search);
-    flags = ['buurtProfiles', 'flatRoofTone', 'flatRoofSurface', 'newbuildFamily', 'paletteLevel', 'industrialKit', 'houthavensCommercial', 'look', 'roofFamily', 'treeCalm', 'brickLift', 'specWalls', 'wallPool', 'wallVariety', 'structurePrior', 'storeyGuard', 'specFields', 'specTemplateFill', 'wallExposure', 'wallFinish', 'modelWallFloor', 'pilasterTone', 'realLook', 'retailGround', 'retailReal', 'retailIndie', 'retailIndie2', 'retailIndie3', 'retailFsq', 'shopSpan', 'shopFill', 'spanDoors', 'spanEven', 'salon3', 'shopBoard', 'tplBlade', 'hbMark', 'signBlade', 'chainBoard', 'retailNotes', 'retailBrand', 'groundFloor', 'shopPass', 'shopInteriors', 'shopVariety', 'postwarKit', 'retailFit', 'shopRun', 'shopCornice', 'barberMirror', 'farFronts', 'shopStale', 'shedEaves', 'utilityKiosk', 'extrasGrid', 'signFlush', 'noEmptyBoard', 'propGround', 'shopGroundWall', 'shopHost', 'hostPui', 'shopRooms2', 'shop3dInteriors', 'shopKinds2', 'queerFlags', 'nearRooms', 'wallRuns', 'c19Windows', 'brickTone', 'modernWindows', 'flowerFit', 'doorHeadFit', 'cornerFit', 'streetAnnex', 'shopCornerWrap', 'shopCellRooms', 'cellCutPanes', 'bladeClear', 'shopTrades', 'garageFit', 'frontGround', 'oneRoom', 'roomCoplanar', 'flagCloth', 'houseFlagDice', 'frontCoplanar', 'shopGapSure', 'modelFronts', 'contactShade', 'contactShadeK', 'contactShadeUnder', 'wallOpenings', 'wallSurface', 'runBuff', 'runDesign', 'chunkReturns', 'curvedFronts', 'flatRoofs', 'annexes', 'narrowFacetWindows', 'paintedFronts', 'cellRoomCells', 'cellPaneGoods', 'roomGlass', 'roomClip', 'paneFill', 'chainFrontOnce', 'specFit', 'chainUnits', 'hotelPlain', 'cornerMeet', 'shopPilaster', 'shutterDoorClear', 'pilasterRunEnds', 'stoneAccents', 'stoops', 'shopUpgrades', 'windowRecess', 'sliverSeams', 'frontFit', 'paneGlass', 'doorRecess', 'roofDepth', 'retailBays', 'paintedShops', 'specRooms', 'bespokeRooms', 'glassName', 'cutColumns', 'storefrontPlanters'].flatMap(name => { const v = q.get(name); return v ? [`${name}=${encodeURIComponent(v)}`] : []; });
+    flags = ['buurtProfiles', 'flatRoofTone', 'flatRoofSurface', 'newbuildFamily', 'paletteLevel', 'industrialKit', 'houthavensCommercial', 'look', 'roofFamily', 'treeCalm', 'brickLift', 'specWalls', 'wallPool', 'wallVariety', 'structurePrior', 'storeyGuard', 'specFields', 'specTemplateFill', 'wallExposure', 'wallFinish', 'modelWallFloor', 'pilasterTone', 'realLook', 'retailGround', 'retailReal', 'retailIndie', 'retailIndie2', 'retailIndie3', 'retailFsq', 'shopSpan', 'shopFill', 'spanDoors', 'spanEven', 'salon3', 'shopBoard', 'tplBlade', 'hbMark', 'signBlade', 'chainBoard', 'retailNotes', 'retailBrand', 'groundFloor', 'shopPass', 'shopInteriors', 'shopVariety', 'postwarKit', 'retailFit', 'shopRun', 'shopCornice', 'barberMirror', 'farFronts', 'shopStale', 'shedEaves', 'utilityKiosk', 'extrasGrid', 'signFlush', 'noEmptyBoard', 'propGround', 'shopGroundWall', 'shopHost', 'hostPui', 'shopRooms2', 'shop3dInteriors', 'shopKinds2', 'queerFlags', 'nearRooms', 'wallRuns', 'c19Windows', 'brickTone', 'modernWindows', 'flowerFit', 'doorHeadFit', 'cornerFit', 'streetAnnex', 'shopCornerWrap', 'shopCellRooms', 'cellCutPanes', 'bladeClear', 'shopTrades', 'garageFit', 'frontGround', 'oneRoom', 'roomCoplanar', 'flagCloth', 'houseFlagDice', 'frontCoplanar', 'shopGapSure', 'modelFronts', 'contactShade', 'contactShadeK', 'contactShadeUnder', 'wallOpenings', 'wallSurface', 'runBuff', 'runDesign', 'chunkReturns', 'curvedFronts', 'flatRoofs', 'annexes', 'narrowFacetWindows', 'paintedFronts', 'cellRoomCells', 'cellPaneGoods', 'roomGlass', 'roomClip', 'paneFill', 'chainFrontOnce', 'specFit', 'chainUnits', 'hotelPlain', 'cornerMeet', 'shopPilaster', 'shutterDoorClear', 'pilasterRunEnds', 'stoneAccents', 'stoops', 'shopUpgrades', 'windowRecess', 'sliverSeams', 'frontFit', 'paneGlass', 'doorRecess', 'roofDepth', 'retailBays', 'paintedShops', 'specRooms', 'bespokeRooms', 'glassName', 'businessRooms'].flatMap(name => { const v = q.get(name); return v ? [`${name}=${encodeURIComponent(v)}`] : []; });
   } catch { /* no location */ }
   // Runs are on by default (look/wallFamilies.ts): a page that turns them off with the global tells its workers too.
   const runs = (globalThis as { __canalRecallWallRuns?: unknown }).__canalRecallWallRuns;
@@ -116,9 +116,11 @@ export function poolWorkerUrl(scriptSrc: string): string {
  * iphone-start-memory-20261127.md), which is what iOS counts against the tab's jetsam limit.
  */
 export const TOUCH_POOL_WORKERS = 1;
+/** The most workers `?poolWorkers=N` may ask for (the loading study of 2026-12-22 compares 3 against 6). */
+export const POOL_WORKERS_MAX = 8;
 
 /**
- * The pool's size for this page: `?poolWorkers=N` (1–3) first; a touch device (`pointer: coarse`) gets
+ * The pool's size for this page: `?poolWorkers=N` (1–POOL_WORKERS_MAX) first; a touch device (`pointer: coarse`) gets
  * TOUCH_POOL_WORKERS unless `?touchPool=0` (the off-switch: the desktop count); else `poolSize(cores)`.
  */
 export function pagePoolSize(env: { cores?: number; coarse?: boolean; search?: string } = {}): number {
@@ -127,7 +129,7 @@ export function pagePoolSize(env: { cores?: number; coarse?: boolean; search?: s
   let q: URLSearchParams | null = null;
   try { q = new URLSearchParams(env.search ?? g.location?.search ?? ''); } catch { /* no location */ }
   const asked = Number(q?.get('poolWorkers'));
-  if (Number.isInteger(asked) && asked >= 1 && asked <= 3) return asked;
+  if (Number.isInteger(asked) && asked >= 1 && asked <= POOL_WORKERS_MAX) return asked;
   let coarse = env.coarse;
   if (coarse === undefined) { try { coarse = !!g.matchMedia?.('(pointer: coarse)')?.matches; } catch { coarse = false; } }
   if (coarse && q?.get('touchPool') !== '0') return Math.min(TOUCH_POOL_WORKERS, poolSize(cores));

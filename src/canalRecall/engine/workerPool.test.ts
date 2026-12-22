@@ -68,4 +68,5 @@ test('pool size: a touch device starts TOUCH_POOL_WORKERS (iPhone start memory, 
   assert.equal(pagePoolSize({ cores: 6, coarse: true, search: '?poolWorkers=2' }), 2);
   assert.equal(pagePoolSize({ cores: 10, coarse: false, search: '?poolWorkers=1' }), 1);
   assert.equal(pagePoolSize({ cores: 10, coarse: false, search: '?poolWorkers=9' }), 3, 'out of range: ignored');
+  assert.equal(pagePoolSize({ cores: 10, coarse: false, search: '?poolWorkers=6' }), 6, 'the loading study asks for six');
 });
