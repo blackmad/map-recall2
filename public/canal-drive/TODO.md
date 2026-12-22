@@ -67,6 +67,11 @@ Free for Antigravity:
    Europaboulevard 52.33894,4.891103, beside the cycle path); torn or bare grey deck ends on the upper road (Gooiseweg 52.348638,4.923662; Ringweg-Oost
    52.33495,4.936262; Langbroekdreef 52.303246,4.977396; Nieuwe Purmerweg 52.396752,4.928377); a pointed pillar (Jan Evertsenstraat 52.369193,4.842126);
    spikes in the bank (Oosterlengte 52.406918,4.921686); 24 deck ends with a step of 0.4 to 1.24 m (`check-stack-ends.known.json`).
+   Cliffs (`check:deck-cliffs`, 2026-12-23): 272 pieces, 42 bridge ways. New with the measured decks, middle line of the road: Gooilandseweg cycle path
+   52.302803,5.022175 (8.9 m, a gap between two pieces); motorway 52.328569,4.916946; Schiphol 52.307227,4.760405 and 52.308319,4.763298; Nieuwe Haagseweg
+   52.338587,4.841564 (takes the deck above it); Gooiseweg 52.348568,4.92354, 52.348761,4.923922 and 52.346861,4.927346; Nieuwe Hemweg 52.393008,4.86509 and
+   52.39297,4.864844; 52.364674,4.977154; 52.306129,5.039653; Johan van Hasseltweg 52.389691,4.918243 and 52.389748,4.917925; IJdoornlaan 52.400023,4.938502;
+   Gaasperdammerweg 52.317797,4.997626.
    **P0, measured against the survey** (`npm run ground:survey`, 2026-12-22, PDOK photo checked; causes not traced). After a fix: `check:ground-counters -- --all --update`.
    - The A10 between the blocks at Bos en Lommer is missing: 200 m of motorway drawn as a paved square (52.381132,4.844643; 6,200 m2 deckless).
    - Raised streets drawn as bare land: Zuidoost (52.316441,4.955357; 13,900 m2), Schiphol (52.309721,4.763656), Piet Heinkade (52.377773,4.909003), Sloterdijk (52.388984,4.837314).

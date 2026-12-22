@@ -18,6 +18,11 @@
   Guard: `npm run check:stack-ends` (24 known steps over 0.4 m, at most 1.24 m).
 - **`check:undecked-bridges`:** 741 -> 432 ways, 18.6 -> 7.6 km. One way was added to the list by hand: 1175182752 (Geerdinkhofpad, 16 m) rode by accident on
   a low automatic Gaasperdammerweg deck that is gone; a deck of its own would end in the air.
+- **Undersides (`bridgeKit.ts` `keepSoffit`, 2026-12-23):** ragged deck edges gave railings of up to 1,750 triangles, the 600 a bridge may use were gone, and the
+  builder cut the underside first: 12 of 56 decks in four cells had sky under the road (25,536 of 84,192 sampled m2; now 109 of 86,103). A measured deck keeps
+  its underside at every level of detail, two triangles a station.
+- **Guard for cliffs, `npm run check:deck-cliffs`:** 272 raised pieces of road have a step over 1.5 m (144 before: a bridge lying flat has no edge to show), and 42
+  bridge ways meet one on their middle line (28 before; 16 new, 2 gone). Both may only fall.
 - **Blind review by an agent that did not build it**, 15 places drawn at random over the city: new version better at 14, no difference at 1 (Bijlmerdreef, left out).
 
 ## Upstairs windows above shops are back (2026-12-22)

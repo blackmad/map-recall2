@@ -605,6 +605,7 @@
     "ground:survey": "node --import tsx scripts/own-ground/ground-survey.ts",
     "check:ground-counters": "node --import tsx scripts/own-ground/ground-survey.ts --check",
     "check:undecked-bridges": "node --import tsx scripts/own-ground/check-undecked-bridges.ts",
+    "check:deck-cliffs": "node --max-old-space-size=4000 --import tsx scripts/own-ground/check-deck-cliffs.ts",
     "check:stack-ends": "node --max-old-space-size=9000 --import tsx scripts/own-ground/check-stack-ends.ts",
     "stage:stack-decks": "node --import tsx scripts/own-ground/stage-stack-decks.ts",
     "stage:stack-floors": "node --import tsx scripts/own-ground/stage-stack-floors.ts",
