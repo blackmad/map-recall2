@@ -64,8 +64,8 @@ export const BANKS_KEPT: readonly { at: Vec2; r: number; why: string }[] = [
 
 /** The paving a bank or a motorway's edge is drawn in; the carriageway and the cycle path stay. */
 export const FACED_LAYERS: readonly string[] = ['paving', 'square', 'gravel', 'parking'];
-/** What a marked bank draws in, by its tone on the air photo; a pale one is concrete and keeps its paving. */
-const FACING: Readonly<Record<string, string>> = { stone: 'klinker', green: BANK_LAYER };
+/** What a marked bank draws in, by its tone on the air photo; a pale one is concrete and keeps its paving. Weathered stone is the muted grey: the brown pavers read as earth beside the pavement (blind review 2026-12-22). */
+const FACING: Readonly<Record<string, string>> = { stone: 'brick', green: BANK_LAYER };
 
 /** A paved polygon the survey marks as lying on a slope, in scene metres; `tone` off the air photo (tone-bank-facings.ts), none in the shade of a deck. */
 export interface BankFacing { rings: [number, number][][]; box: [number, number, number, number]; tone?: string }
@@ -98,17 +98,17 @@ export const faceBanks = (layers: Partial<Record<string, MeshArrays>>, list: rea
 export const MOTOR_EDGE_M = 9, OTHER_WAY_M = 9, MOTOR_LANE_M = 3.5, ON_DECK_M = 2;
 /**
  * The paved strips along a motorway (its shoulders and median, the survey's `berm`) in the road's own asphalt, in place: nobody
- * walks there, and the air photo shows them in the road's tone. In pale paving they started and stopped at every bridge. On the
- * ground a strip near any other way keeps its paving; one on a deck (ON_DECK_M over the ground) has the motorway only.
+ * walks there, and the air photo shows them in the road's tone. In pale paving they started and stopped at every bridge. `edge`:
+ * the survey has the point as such a strip, not as a footway or a square. On the ground a strip near any other way keeps its paving; one on a deck (ON_DECK_M over the ground) has the motorway only.
  */
-export function motorEdges(layers: Partial<Record<string, MeshArrays>>, ground: (x: number, y: number) => number, ways: readonly { tags: Record<string, string>; points: readonly Vec2[] }[]): number {
+export function motorEdges(layers: Partial<Record<string, MeshArrays>>, ground: (x: number, y: number) => number, ways: readonly { tags: Record<string, string>; points: readonly Vec2[] }[], edge: (x: number, y: number, onDeck: boolean) => boolean): number {
   const motor = ways.filter(w => /^(motorway|trunk)(_link)?$/.test(w.tags.highway ?? ''));
   if (!motor.length) return 0;
   const by = new Near(1), other = new Near(1);
   const line = (pts: readonly Vec2[], to: Near, reach: number) => { for (let i = 1; i < pts.length; i++) { const [ax, ay] = pts[i - 1], [bx, by_] = pts[i], n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by_ - ay))); for (let k = 0; k <= n; k++) to.add(ax + (bx - ax) * k / n, ay + (by_ - ay) * k / n, reach); } };
   for (const w of motor) line(w.points, by, MOTOR_EDGE_M + (Number(w.tags.lanes) || 2) * MOTOR_LANE_M / 2);
   for (const w of ways) if (w.tags.highway && !motor.includes(w)) line(w.points, other, OTHER_WAY_M);
-  return repave(layers, (x, y, z) => (by.has(x, y) && (!other.has(x, y) || z - ground(x, y) >= ON_DECK_M) ? 'asphalt' : undefined));
+  return repave(layers, (x, y, z) => { if (!by.has(x, y)) return undefined; const up = z - ground(x, y) >= ON_DECK_M; return (up || !other.has(x, y)) && edge(x, y, up) ? 'asphalt' : undefined; });
 }
 
 export interface BankStats { faces: number; m2: number }
