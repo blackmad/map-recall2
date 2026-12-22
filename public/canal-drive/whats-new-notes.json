@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "One shop, one room behind all its windows",
+      "text": "A shop with several windows, like the Kruidvat on Jan van Galenstraat, showed grey walls inside it wherever a house door or the shop's own front split its windows, as if it were several small shops. Now the windows of one business look into one room, also round a corner, and walls stand only between different businesses.",
+      "where": [
+        4.85905,
+        52.37475
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-business-rooms-kruidvat-before.jpg",
+          "alt": "Kruidvat's windows with a grey wall closing the room at the house door",
+          "caption": "Kruidvat, Jan van Galenstraat — Before",
+          "guard": {
+            "target": [
+              0.24,
+              0.22,
+              0.12,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-business-rooms-kruidvat-after.jpg",
+          "alt": "The same windows looking into one continuous shop",
+          "caption": "Kruidvat, Jan van Galenstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Ditches lie in the fields again",
       "text": "In Noord and Waterland, and at the west and south edges of the city, about 5,000 ditches and ponds were drawn higher than their own banks, some above the road beside them. They now lie just below the grass. Ditches in the polders also have grass banks with a timber edge instead of brick canal walls.",
       "where": [

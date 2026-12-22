@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## One business, one room (2026-12-22)
+
+- David on the Kruidvat / Unlimited corner (Jan van Galenstraat, pand 0363100012236159): "why are we still getting these
+  internal walls in multi-bay business?". Cause: shop-window rooms were joined only across piers inside one ground quad
+  (roomShell, ROOM_JOIN_PIER_M 1.6 m), so a house door cell or the template front's own bay between two quads ended each
+  quad's room in a side wall, and the front's room closed both its ends too. businessRooms.ts takes the rooms of one wall
+  together (cell panes and the front's own rooms): neighbours of the same business within BUSINESS_JOIN_M 5 m meet with no
+  wall, a room reaching a corner opens onto the same business round it, and walls stay between different businesses
+  (`?businessRooms=0`). Measured on the built walls chunk (businessRoomProbe): 17 internal walls on 7 pands in the
+  Jan van Galenstraat chunk, 8 of them at the Kruidvat, now 0; pinned in businessRooms.test.ts with the captured job.
+  Not yet a citywide count: the world compile does not mesh rooms, so a CI ratchet needs its own pass.
+
 ## Ditches under their banks, and buildings that stayed in the air (2026-12-22, second random ride)
 
 - **Water above the land (Bloemendalergouw 52.40807, 5.02485; Slochterweg 52.41893, 4.94697):** a two-tone strip beside the road, half blue and half pale. `water-levels.json` has levels from AGV's peilgebieden only; Noord and Waterland belong to another waterschap, and so do strips west and south of the city, so 7,100 polygons sat at the canal belt's -0.40 m NAP. 5,115 of 12,779 polygons stood above half their own bank, up to 3.6 m. The pale strip was the flat overview, seen under the raised sheet through the cut land.
