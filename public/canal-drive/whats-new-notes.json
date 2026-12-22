@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Houses are back on phones",
+      "text": "On phones and tablets, streets had lost their ordinary houses and only showed landmarks and a few hand-made blocks. The houses are back.",
+      "where": [
+        4.86645,
+        52.3618
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-phone-houses-before.jpg",
+          "alt": "Brederodestraat on a phone: trees and lamp posts, but no houses along the street",
+          "caption": "Brederodestraat on a phone — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-phone-houses-after.jpg",
+          "alt": "Brederodestraat on a phone with its rows of brick houses on both sides",
+          "caption": "Brederodestraat on a phone — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Off the ferry and up the road",
       "text": "When a ferry docks, you now ride off facing the road into the neighbourhood. At Buiksloterweg you were put down facing along the waterfront, and holding forward took you straight back onto the ferry. The view also moves from boat to bike more slowly.",
       "where": [

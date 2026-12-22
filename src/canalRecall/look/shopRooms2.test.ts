@@ -121,3 +121,23 @@ test('every room paints on a real canvas, flag off and on, and the new rooms are
     assert.ok(rightLum / (colRight.length / 4) > 40, `${fam}: expected lit side/ceiling/floor`);
   }
 });
+
+// 2026-12-22: the appliance room's drum ring came out at radius -0.2 in the 128 px layers a phone uses. A browser canvas
+// throws on that, the whole facade atlas was rejected, and phones drew no ordinary house.
+test('every room page paints at every layer size without a radius a browser refuses', () => {
+  const strict = (ctx: object): Ctx2D => new Proxy(ctx, {
+    get(target, key) {
+      const value = Reflect.get(target, key);
+      if (typeof value !== 'function') return value;
+      return (...args: number[]) => {
+        const radii = key === 'arc' ? [args[2]] : key === 'ellipse' ? [args[2], args[3]] : key === 'createRadialGradient' ? [args[2], args[5]] : [];
+        for (const r of radii) assert.ok(r >= 0, `${String(key)} with radius ${r}`);
+        return value.apply(target, args);
+      };
+    },
+    set: (target, key, value) => Reflect.set(target, key, value),
+  }) as unknown as Ctx2D;
+  for (const size of [128, 256, 512]) for (let page = 0; page < shopRoomLayers(); page++) {
+    paintShopRoomLayer(strict(createCanvas(size, size).getContext('2d')), strict(createCanvas(size, size).getContext('2d')), page, size);
+  }
+});
