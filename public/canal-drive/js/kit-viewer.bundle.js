@@ -20557,10 +20557,11 @@ ${HIGHLIGHT_GLSL}`
     return [c.runStart !== false ? 0.5 : null, c.runEnd !== false ? c.f.len - 0.5 : null].filter((x) => x !== null);
   }
   var SHUTTER = {
-    /** Gap between the window's edge and its shutter, and the shutter's widest leaf (m). */
+    /** Gap between the window's edge and its shutter, the shutter's widest and narrowest leaf, and the narrowest one folded in two (m). */
     gapM: 0.03,
     maxM: 0.6,
     minM: 0.25,
+    foldedMinM: 0.14,
     /** Proud of the wall (m). */
     out: 0.06,
     /** Windows dressed per facet, as before. */
@@ -20576,12 +20577,14 @@ ${HIGHLIGHT_GLSL}`
     let drawn = 0;
     for (const w of spans) {
       if (drawn >= SHUTTER.perWall) break;
-      const leaf = Math.min(SHUTTER.maxM, w.hw);
-      if (leaf < SHUTTER.minM || w.z1 - w.z0 < 0.6) continue;
-      const l = [w.x - w.hw - SHUTTER.gapM - leaf, w.x - w.hw - SHUTTER.gapM];
-      const r = [w.x + w.hw + SHUTTER.gapM, w.x + w.hw + SHUTTER.gapM + leaf];
-      if (!free(l[0], l[1], w) || !free(r[0], r[1], w)) continue;
-      for (const [a, b] of [l, r]) s.box(c.f, a, b, 0, SHUTTER.out, w.z0, w.z1, hex3);
+      const full = Math.min(SHUTTER.maxM, w.hw);
+      if (full < SHUTTER.minM || w.z1 - w.z0 < 0.6) continue;
+      const sides = (leaf2) => [[w.x - w.hw - SHUTTER.gapM - leaf2, w.x - w.hw - SHUTTER.gapM], [w.x + w.hw + SHUTTER.gapM, w.x + w.hw + SHUTTER.gapM + leaf2]];
+      const fits = (leaf2) => sides(leaf2).every(([a, b]) => free(a, b, w));
+      const pier = Math.min(...spans.filter((o) => o !== w).map((o) => Math.abs(o.x - w.x) - o.hw - w.hw).filter((v) => v > 0));
+      const leaf = fits(full) || !c.registerForce?.includes("shutters-3d") ? full : Math.min(full / 2, pier / 2 - SHUTTER.gapM);
+      if (leaf < SHUTTER.foldedMinM || !fits(leaf)) continue;
+      for (const [a, b] of sides(leaf)) s.box(c.f, a, b, 0, leaf < full ? SHUTTER.out * 2 : SHUTTER.out, w.z0, w.z1, hex3);
       drawn++;
     }
     return drawn > 0;

@@ -22,6 +22,10 @@
 - The old look (`look=legacy`) keeps its own light however it is asked for: `lightLookFrom` read only the address, so a page
   that set `window.__canalRecallLook` got the old colours under the Bright light. The parity harness (`lookParity.ts`) now gives
   its generated wall the brick fit the game gives it, as models already had: 3.8 % apart became 0.2 % (`test:look-e2e`).
+- Found by the full gate on PR 594: the board along a cut roof's edge (`roofMesh.ts trimCutRoof`) was a front and a top only and is now a closed
+  box; shutters a source states hang folded in two where the measured, wider windows leave no pier for an open leaf (`wallDressFit.ts`), while dice
+  shutters are left off there (note 1122f31d). Het Veem's canal side has a 5 m stretch without its windows, hidden from `check:blank-walls` while
+  the wall was painted gold; the rebuilt model of the landmarks lane replaces it.
 
 ## Upstairs windows above shops are back (2026-12-22)
 

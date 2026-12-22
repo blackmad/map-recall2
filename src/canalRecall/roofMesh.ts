@@ -934,7 +934,9 @@ function trimCutRoof(before: readonly RoofTri[], cut: RoofTri[], ring: Vec2[], p
     if (len < 0.3 || crowned.some(c => onChord([g.a, g.b], c, 0.3, 0.3)) || has.some(t => triAreaM2(t.p) > 0.05 && onChord(t.p, edge, 0.35, 0.35, 0.5))) continue;
     const [nx, ny] = g.n, off = (p: V3, z: number): V3 => [p[0] + nx * CUT_BOARD_PROUD_M, p[1] + ny * CUT_BOARD_PROUD_M, p[2] + z], n: V3 = [nx, ny, 0], zero: V2 = [0, 0];
     const a = off(g.a, 0.02), b = off(g.b, 0.02), c = off(g.b, -CUT_BOARD_M), d = off(g.a, -CUT_BOARD_M), ia: V3 = [g.a[0], g.a[1], g.a[2] + 0.02], ib: V3 = [g.b[0], g.b[1], g.b[2] + 0.02];
-    for (const [p, q, r, m] of [[a, d, c, n], [a, c, b, n], [ia, a, b, [0, 0, 1]], [ia, b, ib, [0, 0, 1]]] as const) out.push({ p: windTo(p, q, r, m as V3), uv: [zero, zero, zero], part: 'trim', n: m as V3, hex });
+    // A closed box: from the street below, along the wall or over the slope behind it, an open board shows its hollow inside.
+    const ic: V3 = [g.b[0], g.b[1], c[2]], id: V3 = [g.a[0], g.a[1], d[2]], t: V3 = [(g.b[0] - g.a[0]) / len, (g.b[1] - g.a[1]) / len, 0], back: V3 = [-t[0], -t[1], 0], inward: V3 = [-nx, -ny, 0], up: V3 = [0, 0, 1], down: V3 = [0, 0, -1];
+    for (const [p, q, r, m] of [[a, d, c, n], [a, c, b, n], [ia, a, b, up], [ia, b, ib, up], [ia, id, d, back], [ia, d, a, back], [ib, b, c, t], [ib, c, ic, t], [id, ic, c, down], [id, c, d, down], [ia, ib, ic, inward], [ia, ic, id, inward]] as const) out.push({ p: windTo(p, q, r, m as V3), uv: [zero, zero, zero], part: 'trim', n: m as V3, hex });
   }
   return out;
 }
