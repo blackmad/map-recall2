@@ -12,6 +12,9 @@ six of our jobs at once, so a landing waited hours, and main had been red since 
   The pre-push hook asks it for any push to main.
 - **Memory:** the runner starts a unit only while the measured peaks of what runs fit the machine (`.cache/check-canal-memory.json`); several city-wide
   ground checks at once ended a 15 GB container.
+- **Faster ground checks (and cell builds in the game):** `railUnderpassCuts` compared every way with every rail segment of nine cells, and `wetGroundRings` ran a full
+  point-in-polygon test per grid point. With boxes and one crossing list per row, 71 cells' inputs took 91 s instead of 251 s, same cuts and rings to the bit. The
+  crossing audit builds each cell once, not twice.
 - **GitHub** runs every part uncached at 01:00 UTC and on demand; frame counts are nightly too. Pages deploys on each push to main, as Cloudflare did.
 
 ## Main's checks green again: road decks that broke on 20 Dec (2026-12-22)
