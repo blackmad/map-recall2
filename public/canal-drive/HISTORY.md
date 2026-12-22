@@ -1,5 +1,22 @@
 # Canal Recall — what is built
 
+## Softer edges: a shade line at the wall, lit corners, a darker brick foot (2026-12-22, Eggertstraat first)
+
+- **Why:** David on the Eggertstraat beside the Nieuwe Kerk: edges too "pixel-crisp, like where this building meets the road doesn't look right". A
+  clean brick wall ended in a bare line on clean paving. Shown four treatments beside a street photo, David picked B: shade and lighter corners plus a
+  darker foot. An edge course in the paving (C) was not picked.
+- **Shade line and lit corners, everywhere (`rendererShared/contactAo.ts`; `near`, `nearM`, `proud` in `livelyLight.ts`):** the contact shade gets a
+  second, 0.6 m reach with 8 more depth samples, and a corner that stands proud catches a little light. Kerbs are left out (a rise under 22 cm, or an
+  upright face that ends within 0.3 m, draws no line): the first version made them scruffy a few metres off. The blur now weighs a sample by its
+  distance off the surface, not from the eye. Desktop only, like the contact shade itself.
+- **Foot, 600 of the 1,410 brick models (`look/brickFoot.ts`; count with `scripts/look/brick-foot-census.ts`):** brick within 0.45 m of the pavement
+  is drawn about 45 % darker. A model is cut at 0.3 and 1.8 m: if 30 % of what stands at the street is stone, render or a low brick course, it has a
+  base already and is left alone. Phones too. Generated houses are not touched.
+- **The foot follows the street (`landmarks/footDrape.ts`):** a model stands on the lowest ground under it, so on a slope its own floor is up to half
+  a metre under the paving and the foot sank with it. The low brick vertices are measured against the relief once that is there (at most 3 ms
+  for the largest model in the centre).
+- `?edges=0` turns all of it off.
+
 ## Livelier light, compressed textures and scanned brick and clinker (2026-12-22, De Clercqstraat first)
 
 - **Why:** David on the De Clercqstraat comparison: "surprising how much we're missing the vibe, textures, colors". Look wanted: near Bike NYC's

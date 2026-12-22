@@ -73,9 +73,14 @@ void main() {
       float a = (float(i) + 0.5) / float(NEAR), t = turn + float(i) * 2.3999632;
       vec3 v = worldAt(p + ivec2(vec2(cos(t), sin(t)) * max(2.0, min(npx, uSize.y * 0.12) * a))) - c;
       float vv = dot(v, v), k = vv < 1e-6 ? 0.0 : max(0.0, 1.0 - vv / near2), s = dot(v, n) / sqrt(vv + 1e-6), slack = 0.35 + (0.002 + 0.0004 * dist) / sqrt(vv + 1e-6);
-      line += k * smoothstep(0.16, 0.3, dot(v, n)) * max(0.0, s - slack); proud += k * max(0.0, -s - slack);
+      line += k * smoothstep(0.22, 0.42, dot(v, n)) * max(0.0, s - slack); proud += k * max(0.0, -s - slack);
     }
     float fade = smoothstep(3.0, 8.0, npx) / float(NEAR);
+    // An upright face that ends within a foot both up and down is a kerb or a sill, not a wall: no line, it only flickers.
+    if (abs(n.z) < 0.5) {
+      ivec2 up = ivec2(0, int(max(2.0, uPxPerM * 0.3 / dist)));
+      if (min(abs(dot(worldAt(p + up) - c, n)), abs(dot(worldAt(p - up) - c, n))) > 0.03 + 0.002 * dist) line = 0.0;
+    }
     line *= fade; proud *= fade;
   }
   open *= 1.0 - clamp(line * uNear, 0.0, 0.75);

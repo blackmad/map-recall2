@@ -42,8 +42,8 @@ export interface LivelyLight {
 }
 
 export const LIVELY_LIGHTS: Readonly<Record<Exclude<LightLook, 'today'>, LivelyLight>> = {
-  soft: { skyWhite: 0.6, sunColour: '#ffe2bf', groundColour: '#d2c0a2', shadeRatio: 0.47, skyLean: 0.25, exposure: 1.14, contrast: 1.06, pivot: 0.22, saturation: 1.05, shoulder: 0.8, contact: 2.2, contactM: 1.8, near: 14, nearM: 0.5, proud: 0.3 },
-  bright: { skyWhite: 0.55, sunColour: '#ffe2bf', groundColour: '#dcc7a2', shadeRatio: 0.48, skyLean: 0.3, exposure: 1.35, contrast: 1.05, pivot: 0.25, saturation: 1.08, shoulder: 0.78, contact: 2.6, contactM: 2.2, near: 14, nearM: 0.5, proud: 0.3 },
+  soft: { skyWhite: 0.6, sunColour: '#ffe2bf', groundColour: '#d2c0a2', shadeRatio: 0.47, skyLean: 0.25, exposure: 1.14, contrast: 1.06, pivot: 0.22, saturation: 1.05, shoulder: 0.8, contact: 2.2, contactM: 1.8, near: 18, nearM: 0.6, proud: 0.3 },
+  bright: { skyWhite: 0.55, sunColour: '#ffe2bf', groundColour: '#dcc7a2', shadeRatio: 0.48, skyLean: 0.3, exposure: 1.35, contrast: 1.05, pivot: 0.25, saturation: 1.08, shoulder: 0.78, contact: 2.6, contactM: 2.2, near: 18, nearM: 0.6, proud: 0.3 },
 };
 
 /** David's pick, 2026-12-22 ("Bright" on the three De Clercqstraat views). */
