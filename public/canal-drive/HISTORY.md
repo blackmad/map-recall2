@@ -1,5 +1,31 @@
 # Canal Recall — what is built
 
+## Small broken road pieces, second round: bridge ramps, streets under high bridges (2026-12-22)
+
+Two causes found from David's 13 older ride notes about broken road (four of the places were neither kerbs nor land shards), and from Westerdokskade
+52.38215, 4.89025 heading 222: "better but still lots of little breaks/overlaps in the road".
+
+- **Buckled paving at bridges (Oude Hoogstraat 52.37096, 4.89889; Vondelpark 52.37349, 4.85234; Tooropstraat 52.37006, 4.83734; Prinsengracht 52.36463,
+  4.89598):** the relief has no ramps beside the canals, so all of a measured bridge's climb fell inside the 2.5 m where the deck eases into the street:
+  30 to 50 % steep, with the paving and kerbs folded over it. `surface.ts` `rampEnds` now starts the climb on the street before the bridge, at most 10 %
+  steep and never above the measured height; it leaves a bridge alone where the step at its end is under 10 cm. Of 1,122 measured bridges, 573 climbed
+  more than 16 % over 2 m, now 96. `check:bridge-ramps` lists those 96 and only lets the list shrink. `approachRamps: false` gives the old ground.
+  Beside a ramp the ground falls at 1:2, and that slope fades into the bridge's own side over 6 m; in one step it stood as a wall. A wide bridge in a bend
+  keeps its old end (`rampCrowding`): on the inside of the bend a ramp has no length left. That rule leaves 15 bridges steep that a ramp would have eased.
+  Sideways steps over the whole city (`deck-cliff-census.ts`): 36 torn bridges before, 26 after; three small new ones are in TODO.
+- **Streets cut away under high bridges (Westerdokskade 52.38207, 4.89024):** a road polygon under a bridge is cut when the bridge lies on the ground
+  there. The bridge's rise was measured from the riding surface, which on a high bridge is the bridge itself, so the rise was nil and the street below went.
+  The rise is now measured from the land for every measured deck (`groundCell.ts` `carryLand`; before, only for registered decks). All 78 cells
+  with such decks were compared: 21 change, about 12,150 m2 of road, path and pavement is back. Pinned in check:ground-spots (`westerdokskade-berm`).
+- `check:ground-spots` still fails at Piet Kranenbergpad, as on main: 469 m2 of ground above the bare relief against a limit of 400. Two of the new ramps
+  (BRU1696, BRU1697) are there and bring it to 511. They are 10 to 50 cm high and meant, so the limit is left for whoever repairs that place.
+- Three older pins show their fault only on the old, short ramps (BRU0407 capSmooth, Korte Prinsengracht kerbLevels, Ryckerbrug deckBisect); their
+  "before" now also turns `approachRamps` off.
+- **Loose scraps of red beside cycle paths:** the survey count (PR 601) found 958 red pieces of 0.4 to 4 m2 where the survey has no cycle path. In the 24
+  cells with most, 118 of 161 were the lane strip (`laneStrips.ts`): laid over the fietspad to carry it across side streets, held off the carriageway only,
+  so where the path narrows or bends it lay on the grass. It now stops where the red fietspad stops, and a path drawn grey gets none. Of the 56 such
+  scraps in grass, pavement or bare ground 7 are left. The other 62 lie on paths that turn grey with PR 601; 19 come from OSM area fills, not touched.
+
 ## Small broken road pieces, first round: kerbs in the grass, open steps, lines on clinkers (2026-12-22)
 
 David: "still some broken road surface", "make a real plan for the little broken pieces and prioritize it". The plan is section 16 of the ground plan doc. Three of its

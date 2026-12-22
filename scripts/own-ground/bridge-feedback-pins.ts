@@ -145,7 +145,7 @@ export async function lelylaanRegressions(readExtract: Read, check: Check): Prom
  */
 const RINGWEG_NOORD = { id: 'OSM7376770', at: [4.899239, 52.423753] as [number, number], maxMedianM: 2, maxInsideM: 15, pinMinM: 40 };
 const CAP_STEPS: readonly { id: string; at: [number, number]; pinMinM: number }[] = [
-  { id: 'BRU0407', at: [4.878785, 52.35112], pinMinM: 2 }, // 3.0 m before the approach ramps (surface.ts RAMP_GRADE), just under 2.5 m with them
+  { id: 'BRU0407', at: [4.878785, 52.35112], pinMinM: 2.5 },
   { id: 'BRU0415', at: [4.868152, 52.344118], pinMinM: 1.5 },
 ];
 const LELYLAAN_STREETS = { at: [4.842788, 52.356045] as [number, number], ids: ['OSM7382981', 'OSM7382983'], highM: 0.5, maxHigh: 0, pinMin: 40 }; // updated 2026-12-14 after deckLevelHeight end-ease lowered 2 abutment vertices (48 vs 0)
@@ -190,7 +190,7 @@ export async function f1bRegressions(readExtract: Read, check: Check): Promise<v
       const { lines } = await parapetLines(readExtract, opts, reg.at, [reg.id]);
       return [...lines.values()].flatMap(l => l.pieces).reduce((a, l) => a + parapetCrossings(l, () => false).turnM, 0);
     };
-    const t = await turns({}), was = await turns({ capSmooth: false });
+    const t = await turns({}), was = await turns({ capSmooth: false, approachRamps: false }); // the fault stood on the old, short ramps
     check(t === 0, `${reg.id} (survey caps smoothed): railing turns ${t.toFixed(1)} m (0)`);
     check(was >= reg.pinMinM, `${reg.id}: without capSmooth ${was.toFixed(1)} m of turns (>= ${reg.pinMinM}, the pin is live)`);
   }
@@ -582,7 +582,7 @@ export async function floatingDeckEnds(readExtract: Read, opts: Record<string, b
   return buildCell(await st.cellInput(st.cellAt(cx, cy), 0)).stats.bridges.floating.filter(f => f.startsWith(`${id}:`));
 }
 export async function fbNight20261130Regressions(readExtract: Read, check: Check): Promise<void> {
-  const k = FLYING_KERB, now = await kerbFloat(readExtract, {}, k.at, k.half), was = await kerbFloat(readExtract, { kerbLevels: false, deckLevelReach: false }, k.at, k.half);
+  const k = FLYING_KERB, now = await kerbFloat(readExtract, {}, k.at, k.half), was = await kerbFloat(readExtract, { kerbLevels: false, deckLevelReach: false, approachRamps: false }, k.at, k.half);
   const kerbOnly = await kerbFloat(readExtract, { deckLevelReach: false }, k.at, k.half);
   check(now <= k.maxM, `${k.label}: highest kerb/bollard vertex ${now.toFixed(2)} m over the riding surface (<= ${k.maxM})`);
   check(kerbOnly <= k.maxM, `${k.label}: kerbLevels alone (no deckLevelHeight reach bound) ${kerbOnly.toFixed(2)} m (<= ${k.maxM})`);

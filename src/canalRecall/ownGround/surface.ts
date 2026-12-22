@@ -59,6 +59,10 @@ const DECK_EASE_MAX_M = 6;
 export const RAMP_GRADE = 0.1;
 /** An end less than this over the ground beside it needs no ramp; a ramp ends within RAMP_MEET_M of the ground (m). */
 export const RAMP_MIN_JUMP_M = 0.1, RAMP_MEET_M = 0.02;
+/** The most of a ramp's length its inside edge may lose in a bend (rampCrowding). */
+export const RAMP_MAX_CROWDING = 0.45, RAMP_CROWDING_REACH_M = 3;
+/** The bridge's side goes from a ramp's slope to its own over this long, metres. */
+export const RAMP_SIDE_TAPER_M = 6;
 /**
  * Steepest grade a measured deck span may climb (1:8). The AHN DSM sees cars,
  * lamp posts and railings as deck; a lower envelope at this grade takes their
@@ -180,7 +184,30 @@ const deckPad = (p: DeckProfile): number => (p.banks ? BANK_SIDE_MAX_M : DECK_BL
 /** Is station `s` inside one of the deck's bank-climb ranges (DeckProfile.banks)? */
 const inBank = (p: DeckProfile, s: number): boolean => !!p.banks && p.banks.some(([a, b]) => s >= a && s <= b);
 /** The lateral blend at station `s`, `rise` metres of deck over the relief (BANK_SIDE_GRADE beside a bank climb). */
-const blendAt = (p: DeckProfile, s: number, rise: number): number => (p.banks && inBank(p, s) ? Math.min(BANK_SIDE_MAX_M, Math.max(DECK_BLEND_M, rise / BANK_SIDE_GRADE)) : DECK_BLEND_M);
+const blendAt = (p: DeckProfile, s: number, rise: number): number => {
+  if (!p.banks) return DECK_BLEND_M;
+  const side = () => Math.min(BANK_SIDE_MAX_M, Math.max(DECK_BLEND_M, rise / BANK_SIDE_GRADE));
+  if (inBank(p, s)) return side();
+  if (!p.ramped) return DECK_BLEND_M;
+  // Past the end of a ramp the bridge's own side is steep; from the one to the other in one step stood a wall.
+  const past = Math.min(...p.banks.map(([a, b]) => (s < a ? a - s : s - b)));
+  return past >= RAMP_SIDE_TAPER_M ? DECK_BLEND_M : side() + (DECK_BLEND_M - side()) * (past / RAMP_SIDE_TAPER_M);
+};
+
+/** How much shorter the climb at station `at` is along the bridge's inside edge than along its middle: turn per metre × half-width (0 straight, 1 no length left). */
+function rampCrowding(p: DeckProfile, at: number, core: readonly [number, number]): number {
+  const n = p.s.length, from = at === core[0] ? at - RAMP_CROWDING_REACH_M : at, to = from + RAMP_CROWDING_REACH_M;
+  let half = 0, a = -1, b = -1;
+  for (let i = 0; i < n; i++) {
+    if (p.s[i] >= core[0] && p.s[i] <= core[1]) half = Math.max(half, p.halfWidth[i]);
+    if (p.s[i] <= from) a = i;
+    if (p.s[i] <= to) b = i;
+  }
+  a = Math.max(1, a); b = Math.min(n - 2, Math.max(b, a + 1));
+  if (b <= a) return 0;
+  const dir = (i: number) => Math.atan2(p.y[i + 1] - p.y[i - 1], p.x[i + 1] - p.x[i - 1]), turn = Math.abs(dir(b) - dir(a));
+  return Math.min(turn, 2 * Math.PI - turn) / Math.max(1e-6, p.s[b] - p.s[a]) * half;
+}
 
 export class GroundSurface {
   readonly decks: DeckSurface[] = [];
@@ -482,6 +509,8 @@ export class GroundSurface {
     for (const e of [0, 1] as const) {
       const p = GroundSurface.at(profile, core[e]), top = GroundSurface.deckZ(profile, ends, core[e]);
       if (top - ground(p.x, p.y) < RAMP_MIN_JUMP_M) continue;
+      // In a bend a wide bridge's stations crowd together on the inside: there the climb would be a wall, so that end keeps its ease.
+      if (rampCrowding(profile, core[e], core) > RAMP_MAX_CROWDING) continue;
       const step = e ? 1 : -1;
       const from = profile.s.findIndex(s => (e ? s > core[1] : s >= core[0]));
       let i = e ? from : from - 1, out = core[e];
@@ -501,6 +530,7 @@ export class GroundSurface {
     profile.core = core;
     profile.deck = [span[0], span[1]];
     profile.banks = banks;
+    profile.ramped = true;
   }
 
   /**
@@ -739,7 +769,7 @@ export class GroundSurface {
       if (at.s < deck.span[0] - 1 || at.s > deck.span[1] + 1) continue;
       if (skipUnder && GroundSurface.inUnderStreets(deck, at.s, x, y)) continue;
       // Beside a bank climb the weight falls over the embankment's side (blendAt), as the surface does.
-      const blend = p.banks && inBank(p, at.s) ? blendAt(p, at.s, at.z - this.ground(x, y)) : DECK_BLEND_M;
+      const blend = p.banks && (p.ramped || inBank(p, at.s)) ? blendAt(p, at.s, at.z - this.ground(x, y)) : DECK_BLEND_M;
       best = Math.max(best, 1 - smoothstep((at.lateral - at.halfWidth) / blend));
     }
     return best;

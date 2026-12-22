@@ -88,6 +88,8 @@ export interface DeckProfile {
    * (surface.ts BANK_SIDE_GRADE), not over the deck's 0.75 m lateral blend.
    */
   banks?: [number, number][];
+  /** The climbs in `banks` are the approach ramps of a measured bridge (surface.ts rampEnds): the slope beside them fades into the bridge's own side. */
+  ramped?: true;
   /** With `banks`: the deck's range without the bank climb (the bridge itself), which the kit's body, top and parapets keep to (decks.ts deckReach). */
   core?: [number, number];
   /**
