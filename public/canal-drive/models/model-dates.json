@@ -1572,13 +1572,13 @@
       "dateSource": "asset-update"
     },
     "carrousel-casino.lod1": {
-      "updatedAt": "2026-12-22T12:43:44.620Z",
-      "version": "96a87bc0e28af943",
+      "updatedAt": "2026-12-22T20:24:29.397Z",
+      "version": "b5b656f46090d51b",
       "dateSource": "asset-update"
     },
     "carrousel-casino.lod2": {
-      "updatedAt": "2026-12-22T12:43:51.416Z",
-      "version": "6c7939e83335cb24",
+      "updatedAt": "2026-12-22T20:24:29.401Z",
+      "version": "5596177fb0d7567f",
       "dateSource": "asset-update"
     },
     "casa-rosso": {
@@ -1897,8 +1897,8 @@
       "dateSource": "asset-update"
     },
     "clercq-79-93": {
-      "updatedAt": "2026-12-22T20:25:18.805Z",
-      "version": "21f09a6b6fb25242",
+      "updatedAt": "2026-12-22T20:39:56.442Z",
+      "version": "77a2ed73e481fcd3",
       "dateSource": "asset-update"
     },
     "clercq-79-93.lod1": {
@@ -2387,13 +2387,13 @@
       "dateSource": "asset-update"
     },
     "de-beurs-van-berlage.lod1": {
-      "updatedAt": "2026-12-22T12:43:44.028Z",
-      "version": "9b7a791b070dc634",
+      "updatedAt": "2026-12-22T20:24:29.409Z",
+      "version": "f08c3f9b0b444971",
       "dateSource": "asset-update"
     },
     "de-beurs-van-berlage.lod2": {
-      "updatedAt": "2026-12-22T12:43:50.840Z",
-      "version": "3912f435e08b10f6",
+      "updatedAt": "2026-12-22T20:24:29.409Z",
+      "version": "9ddd7ee94c3a4914",
       "dateSource": "asset-update"
     },
     "de-bijenkorf": {
@@ -6276,6 +6276,11 @@
       "version": "8da8ec42293f4659",
       "dateSource": "asset-update"
     },
+    "jan-van-galenstraat-168.lod1": {
+      "updatedAt": "2026-12-22T20:24:29.425Z",
+      "version": "d5ef604a81d99d2d",
+      "dateSource": "asset-update"
+    },
     "jeruzalemkerk": {
       "updatedAt": "2026-10-20T10:14:46.815Z",
       "version": "e38452b4dd1f46f9",
@@ -6682,13 +6687,13 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-142-178.lod1": {
-      "updatedAt": "2026-12-22T09:06:32.151Z",
-      "version": "6c53f25138691362",
+      "updatedAt": "2026-12-22T20:24:29.429Z",
+      "version": "91e3a754b5153404",
       "dateSource": "asset-update"
     },
     "kinkerstraat-142-178.lod2": {
-      "updatedAt": "2026-12-22T09:06:33.879Z",
-      "version": "3d4e2a87424ef769",
+      "updatedAt": "2026-12-22T20:24:29.429Z",
+      "version": "6e79902abbe9903d",
       "dateSource": "asset-update"
     },
     "kinkerstraat-173": {
@@ -6712,13 +6717,13 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-182-184.lod1": {
-      "updatedAt": "2026-12-22T09:06:32.279Z",
-      "version": "edc7600017600429",
+      "updatedAt": "2026-12-22T20:24:29.433Z",
+      "version": "598b8c11ba8e855d",
       "dateSource": "asset-update"
     },
     "kinkerstraat-182-184.lod2": {
-      "updatedAt": "2026-12-22T09:06:34.759Z",
-      "version": "8c5747eca33f7afd",
+      "updatedAt": "2026-12-22T20:24:29.433Z",
+      "version": "382a03ca8a7e1b22",
       "dateSource": "asset-update"
     },
     "kinkerstraat-186-202": {
@@ -6947,13 +6952,13 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-49-63.lod1": {
-      "updatedAt": "2026-12-17T23:32:59.537Z",
-      "version": "10a38c1c42256dca",
+      "updatedAt": "2026-12-22T20:24:29.433Z",
+      "version": "fe4aacf5da975e14",
       "dateSource": "asset-update"
     },
     "kinkerstraat-49-63.lod2": {
-      "updatedAt": "2026-12-17T23:32:59.537Z",
-      "version": "b6b33c6d3fae5f4c",
+      "updatedAt": "2026-12-22T20:24:29.433Z",
+      "version": "41a6bfc2ae6bfd0b",
       "dateSource": "asset-update"
     },
     "kinkerstraat-56-84": {
@@ -12252,8 +12257,8 @@
       "dateSource": "asset-update"
     },
     "stadsschouwburg.lod2": {
-      "updatedAt": "2026-12-22T12:07:23.380Z",
-      "version": "7ddb353e8efd4cb3",
+      "updatedAt": "2026-12-22T20:24:29.553Z",
+      "version": "250061a2b47b78ac",
       "dateSource": "asset-update"
     },
     "stationsplein-paviljoens": {
