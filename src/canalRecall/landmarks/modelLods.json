@@ -4265,15 +4265,15 @@
   }
  },
  "wilhelmina-ruiterstandbeeld": {
-  "sourceHash": "f25096f25e831407",
+  "sourceHash": "ab425dfaeb12bfd8",
   "buildVersion": 2,
-  "bytes": 34660,
-  "triangles": 1526,
+  "bytes": 24608,
+  "triangles": 1070,
   "lod2": {
-   "sourceHash": "f25096f25e831407",
+   "sourceHash": "ab425dfaeb12bfd8",
    "buildVersion": 6,
-   "bytes": 6156,
-   "triangles": 158
+   "bytes": 5108,
+   "triangles": 140
   }
  },
  "sarphatimonument": {
