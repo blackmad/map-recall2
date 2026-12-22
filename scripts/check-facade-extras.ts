@@ -14,6 +14,7 @@ import { resetWallPaletteFlag } from '../src/canalRecall/look/wallFamilies.ts';
 import { BAY_ENTRIES, bayVariant, paintedLayers } from '../src/canalRecall/bayLook.ts';
 import { bayVariantOpenings } from '../src/canalRecall/facadeOpenings.ts';
 import { noHouseFlagDiceOn } from '../src/canalRecall/shopProps/flags.ts';
+import { ERA_SHAPE } from '../src/canalRecall/look/eraWindows.ts';
 import { extrasGridOn } from '../src/canalRecall/shopFixFlags.ts';
 import { garageFitOn } from '../src/canalRecall/feedbackLateFlags.ts';
 
@@ -77,7 +78,9 @@ assert.equal(new Set([...WALL_COMPONENTS, ...ROOF_COMPONENTS].map(c => c.id)).si
 // Openings follow the painters (bayTextures.ts / facadeCells.ts).
 const two = Array.from({ length: 64 }, (_, i) => `b${i}`).map(id => bayLookOpenings(id, 'canal')).find(o => o.upper.axes.length === 2)!;
 assert.deepEqual(two.upper.axes, [0.25, 0.75], 'two bay-look canal windows on the quarter axes');
-assert.ok(Math.abs(two.upper.sill - 60 / 310) < 1e-9 && Math.abs(two.upper.head - 248 / 310) < 1e-9, 'bay-look window from 0.19 to 0.80 of the storey');
+// The measured canal window (look/eraWindows.ts): 0.67 of the storey, on the painter's centre line at 154 of 310 px.
+assert.ok(Math.abs((two.upper.sill + two.upper.head) / 2 - 154 / 310) < 1e-9 && Math.abs(two.upper.head - two.upper.sill - ERA_SHAPE.canal.height) < 1e-9, 'bay-look window takes the measured share of the storey');
+assert.ok(Math.abs(two.upper.width - ERA_SHAPE.canal.occupancy / 2) < 1e-9, 'bay-look window takes the measured share of its axis');
 assert.ok(new Set(Array.from({ length: 64 }, (_, i) => bayLookOpenings(`b${i}`, 'canal').upper.axes.length)).size >= 2, 'bay-look window count varies by house');
 assert.deepEqual(proceduralOpenings('c19').upper.axes, [0.5], 'one tall c19 window per bay');
 assert.ok(proceduralOpenings('school').ribbon, 'procedural School windows are ribbons');
@@ -94,7 +97,7 @@ const DOOR_ITEMS = ['stoop', 'double-stoop', 'gable-stone', 'door-pediment', 'do
   // The expected axis is also the brick c19 door cell's. Wall palette v4 (look/wallFamilies.ts) draws this fixture a
   // painted family, which takes the painted c19 preset's smooth door cell, a different but equally consistent door
   // (checked below); so the brick regression pins the v3 palette, as it pins the prior.
-  const priorEnv = process.env.STRUCTURE_PRIOR;
+  const priorEnv = process.env.STRUCTURE_PRIOR, fit = globalThis as { __canalRecallWallFit?: boolean };
   process.env.STRUCTURE_PRIOR = '0'; resetStructurePriorFlag(); resetWallPaletteFlag(false);
   const feature = { type: 'Feature' as const, properties: { id: 'double-door-regression', height: 14, minHeight: 0, facade: 'c19-priorBrickRed', facadeStyle: 'c19', constructionYear: 1890, shopQuiet: true }, geometry: { type: 'Polygon', coordinates: [[ll(0, 0), ll(7, 0), ll(7, 12), ll(0, 12), ll(0, 0)]] } };
   try {
@@ -113,7 +116,9 @@ const DOOR_ITEMS = ['stoop', 'double-stoop', 'gable-stone', 'door-pediment', 'do
       }
     }
     // Palette v4: the painted door cell, and the extras still follow the painter.
-    resetWallPaletteFlag(true);
+    // The dice drew this lone fixture its paint; since the brick refit (look/wallFit.ts) an unmeasured house draws brick, so
+    // the block pins the refit off, as it pins the palette.
+    resetWallPaletteFlag(true); fit.__canalRecallWallFit = false;
     const paintedFeature = { ...feature, properties: { ...feature.properties, id: 'painted-door-regression-9' } };
     const contexts: ExtraContext[] = [];
     extraUsage.record = c => { if (c.layout.doorBays.length) contexts.push(c); };
@@ -123,7 +128,7 @@ const DOOR_ITEMS = ['stoop', 'double-stoop', 'gable-stone', 'door-pediment', 'do
     assert.ok(contexts.length, 'v4: entrance context reached the extras builder');
     for (const c of contexts) assert.ok(Math.abs(c.openings!.door.axis - paintedDoor.axis) < 1e-9 && Math.abs(c.openings!.door.width - paintedDoor.width) < 1e-9, 'v4: entrance details align with the painted door cell');
   } finally {
-    extraUsage.record = null;
+    extraUsage.record = null; delete fit.__canalRecallWallFit;
     if (priorEnv === undefined) delete process.env.STRUCTURE_PRIOR; else process.env.STRUCTURE_PRIOR = priorEnv;
     resetStructurePriorFlag(); resetWallPaletteFlag();
   }
