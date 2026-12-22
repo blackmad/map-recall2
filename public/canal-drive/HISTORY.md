@@ -1,5 +1,27 @@
 # Canal Recall — what is built
 
+## De Bogen's arches, boarded warehouse shutters, Boom Chicago's brick, and no more tearing on older models (2026-12-22)
+
+From David's picture review of 22 December and his ride note 4f960194.
+
+- **De Bogen, all 49 arches** (`archUnits.ts`): eight bays photographed along the row share one design, so the measures are fixed instead of taken from
+  the drawn viaduct's vault: a low, wide arch from the pavement (6 m wide, 2.25 m high) under a ring of redder voussoirs, a corbel table, the concrete edge
+  beam, and a gilded figure between every two arches. No name board: a shop's name stands small on its side pane. The brick now stands 0.47 m out, over
+  the drawn piers, which the real wall does not have.
+- **Warehouse shutters** (`facadeOrnaments.ts` `row-warehouse-bay`): horizontal boards with dark joints, a zinc strip over the curved head (now low at
+  the hinge, it was the wrong way round), strap hinges on white stones, the leaf 14 degrees open. The plainer closed doors (`warehouse-shutters`, 48
+  records of the centrum look, off by default) got joints and hinges too.
+- **Prinseneiland was never switched on.** Its two rows (11 buildings) landed on 20 December with a What's New note, but they were not in
+  `rows/signed-off.json`, so `row-front.json` never held them and the game drew ordinary orange houses there. David said yes on 22 December; the 11
+  records are published. `house:rows-publish` had to be mended first: it dropped every record whose source starts with `house-rows`, 6,557 of the 6,578.
+  It now replaces only the rows it publishes, and takes `--only=<row,row>`.
+- **Boom Chicago:** brick, stone and the show posters in the doors from the 2025 panorama. The `red` and `slate` poster panels had drawn as brick because
+  the model had no slot tags.
+- **Overlapping faces** (`look/cityLook.ts` `COPLANAR_RANK`): the Rijksmuseum has 103 spots where a trim and the wall behind it share a plane, and 253
+  landmark models have some (15,500 m2 in `geometry-audit-baseline.json`). Instead of rebuilding them, the shared landmark shader moves each vertex
+  toward the eye by a hair that grows with its material's rank (wall, stone, glass, door, frame), at most 1.8 cm, so the trim always wins. The audit still
+  refuses new ones.
+
 ## Beurs van Berlage's Beursplein side, and a model for the Carrousel casino (2026-12-22)
 
 Two of David's ride notes: 474a38e2 at the Beursplein ("I don't think this is what this side looks like, don't see the entrance or I think the

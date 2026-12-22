@@ -8220,8 +8220,8 @@
       ],
       "partyWallNote": "Model-local bearings: 268-269 deg (west flank, +X) abuts Rozengracht 133 / PESCA (BAG 0363100012175002); 89 deg (east flank, -X) abuts Rozengracht 115 / Dijkman (BAG 0363100012175000) and rear neighbors (BAG 0363100012174998). Only the Rozengracht street front and the recessed rear courtyard elevation are exposed.",
       "materialOverrides": {
-        "brick": "#6d4237",
-        "stone": "#c2b69d",
+        "brick": "#5f443b",
+        "stone": "#aca28f",
         "white": "#e8e3d6",
         "red": "#b82924",
         "dark": "#2c2e30",
@@ -8230,7 +8230,10 @@
         "bronze": "#5e574e",
         "slate": "#454b52",
         "concrete": "#9fa8ad",
-        "gold": "#c49e46"
+        "gold": "#c49e46",
+        "pink": "#5b3f8f",
+        "green": "#1f7a45",
+        "ochre": "#e0a53a"
       },
       "attribution": {
         "title": "Boom Chicago / Rozentheater",
@@ -8270,19 +8273,19 @@
         "depthMetres": 18.59099578857422,
         "depthCoverage": 1.0391700183450383
       },
-      "triangles": 8451,
-      "bytes": 106696,
+      "triangles": 8499,
+      "bytes": 110732,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "dfbe41b3359a82e0",
+        "sourceHash": "93b7c34ccd8260d2",
         "buildVersion": 2,
-        "bytes": 38040,
-        "triangles": 1496
+        "bytes": 43048,
+        "triangles": 1582
       },
       "lod2": {
-        "sourceHash": "dfbe41b3359a82e0",
+        "sourceHash": "93b7c34ccd8260d2",
         "buildVersion": 6,
-        "bytes": 6952,
+        "bytes": 7372,
         "triangles": 199
       }
     },

@@ -104,7 +104,7 @@ Free for Antigravity:
     in the project files, ask David if you cannot reach it). (Items 7–10 and the Dec 18 ride shop notes landed in the 2026-12-20 batch.)
 
 ### P2 buildings (follow the modeling guide; acceptance is likeness to the photo)
-12. **Prinseneiland warehouse type**: landed in #481 (integrated 2026-12-20) — reusable `row-warehouse-bay` house-row component (centred loading-door bays, curved-top paired shutters with iron strap hinges, Juliet railings, `boogvensters`, spout-gable hoist beams + dark coping) with `prinseneiland-63-83` and `prinseneiland-5-25` (11 surveyed pands / 19 fronts).
+12. **Prinseneiland warehouse type**: landed in #481 (integrated 2026-12-20) — reusable `row-warehouse-bay` house-row component (centred loading-door bays, curved-top paired shutters with iron strap hinges, Juliet railings, `boogvensters`, spout-gable hoist beams + dark coping) with `prinseneiland-63-83` and `prinseneiland-5-25` (11 surveyed pands / 19 fronts). Published 2026-12-22 after David's yes. The compiled world shows them only after `npm run world:compile` (integrator), with `house:specs -- --publish` for their 11 specs.
 15. **Next landmark models from the queue**: `public/canal-drive/landmark-backlog.json` (how to pick and build:
     `docs/START-HERE-buildings.md`), pending entries first, ordered by ride visibility
     (`scripts/building-recipes/ride-visibility.ts`). Includes the 49 Wikipedia buildings from PR 453; 8 of them are
@@ -117,11 +117,10 @@ Free for Antigravity:
     Ranked by how often they are ridden past and how well known they are (2026-12-22): Hotel Krasnapolsky (held: wrong windows), Heineken brewery,
     De Hallen (ask the street-markets lane what stands on the Ten Katestraat side first), Van Gogh Museum, EYE, De Kleine Komedie,
     Compagnietheater (held), Escape on the Rembrandtplein. Stadsschouwburg, Paradiso, De Papegaai, the
-    Beurs' Beursplein side and the Carrousel casino are done (HISTORY). From the picture review of 22 Dec: warehouse shutters look flat (Prinseneiland
-    63-69, every use of that part), Boom Chicago's brick is orange where the street is dark brown, De Bogen's arches are too tall and red.
-    The Beurs' water side, Beursstraat and north half still have the old window grid. David's older notes for this lane: ab794b31 (52.37278, 4.87885: beige building
-    with tall pilasters above Pesca wants a custom model), 507f1877 (52.37746, 4.91454: blank orange wall with a grey mass behind it), 1343dd2e
-    (52.37752, 4.91363: gap under the glass tower).
+    Beurs' Beursplein side and the Carrousel casino are done (HISTORY).
+    The Beurs' water side, Beursstraat and north half still have the old window grid. David's older notes
+    507f1877 and 1343dd2e (52.37746, 4.91454) are the Passenger Terminal Amsterdam and the Mövenpick tower beside it: neither has a model, build
+    them next (pands 0363100012090447 and 0363100012118833).
 16. **Low-poly leftovers** on existing models: see "Low-poly landmark upgrade: what is left" (Lane K Kinkerstraat
     kit fix, "still unlike the photo" list).
 

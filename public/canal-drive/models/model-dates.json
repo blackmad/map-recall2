@@ -1207,8 +1207,8 @@
       "dateSource": "asset-update"
     },
     "boom-chicago": {
-      "updatedAt": "2026-12-20T23:14:22.721Z",
-      "version": "dfbe41b3359a82e0",
+      "updatedAt": "2026-12-22T13:20:46.676Z",
+      "version": "93b7c34ccd8260d2",
       "dateSource": "asset-update"
     },
     "boom-chicago.lod1": {
@@ -1572,13 +1572,13 @@
       "dateSource": "asset-update"
     },
     "carrousel-casino.lod1": {
-      "updatedAt": "2026-12-22T12:43:44.620Z",
-      "version": "96a87bc0e28af943",
+      "updatedAt": "2026-12-22T12:53:26.600Z",
+      "version": "b5b656f46090d51b",
       "dateSource": "asset-update"
     },
     "carrousel-casino.lod2": {
-      "updatedAt": "2026-12-22T12:43:51.416Z",
-      "version": "6c7939e83335cb24",
+      "updatedAt": "2026-12-22T12:53:38.152Z",
+      "version": "5596177fb0d7567f",
       "dateSource": "asset-update"
     },
     "casa-rosso": {
@@ -2147,13 +2147,13 @@
       "dateSource": "asset-update"
     },
     "de-beurs-van-berlage.lod1": {
-      "updatedAt": "2026-12-22T12:43:44.028Z",
-      "version": "9b7a791b070dc634",
+      "updatedAt": "2026-12-22T12:53:26.084Z",
+      "version": "f08c3f9b0b444971",
       "dateSource": "asset-update"
     },
     "de-beurs-van-berlage.lod2": {
-      "updatedAt": "2026-12-22T12:43:50.840Z",
-      "version": "3912f435e08b10f6",
+      "updatedAt": "2026-12-22T13:00:08.756Z",
+      "version": "9ddd7ee94c3a4914",
       "dateSource": "asset-update"
     },
     "de-bijenkorf": {
@@ -11987,8 +11987,8 @@
       "dateSource": "asset-update"
     },
     "stadsschouwburg.lod2": {
-      "updatedAt": "2026-12-22T12:07:23.380Z",
-      "version": "7ddb353e8efd4cb3",
+      "updatedAt": "2026-12-22T13:00:13.216Z",
+      "version": "250061a2b47b78ac",
       "dateSource": "asset-update"
     },
     "stationsplein-paviljoens": {

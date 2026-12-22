@@ -125,7 +125,7 @@ export function groundWallOf(g: RowGroundWall | undefined): Omit<RowGroundWallDr
 }
 /** Named shutter colours for warehouse loading-door bays (Prinseneiland pakhuizen). */
 export const WAREHOUSE_SHUTTER_HEX: Readonly<Record<string, string>> = {
-  red: '#a8342c', oxblood: '#732e29', green: '#2c4234', charcoal: '#353736', dark: '#2e2c2a',
+  red: '#a8342c', oxblood: '#63403a', green: '#2c4234', charcoal: '#353736', dark: '#2e2c2a',
 };
 /** The stated warehouse loading-door bay (RowDesign.warehouseBay) as drawn; absent: null. */
 export function warehouseBayOf(w: RowWarehouseBay | undefined): Omit<RowWarehouseBayDraw, 'a0' | 'a1'> | null {

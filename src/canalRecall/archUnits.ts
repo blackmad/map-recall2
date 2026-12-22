@@ -4,11 +4,16 @@
 // BAG draws De Bogen's shops up to the viaduct's street side, so each was a 3.45 m flat-roofed box standing up to 0.9 m
 // in front of the arches with the dark vault over it. Panoramas (recording_2025-07-03_04-36-25_01829) show one glazed
 // front filling each arch up to its curve: slim pale frames, double doors in the middle, a low dark plinth, no fascia.
-// A listed unit (archUnits.json, from the drawn vaults: scripts/own-ground/build-arch-units.ts) draws that: a brick bay
-// on the viaduct's face with the vault's own rise (railBridge.ts archRise), glazed inside; its box steps back behind it.
+// A listed unit (archUnits.json, from the drawn vaults: scripts/own-ground/build-arch-units.ts) draws that front.
+//
+// The photographs of eight bays along the whole row (recording_2025-07-03_04-36-25_01788, _01808, _01823, _01834 and
+// recording_2025-06-16_03-46-32_02343, David's picture review 2026-12-22) agree on one design, so the measures below are
+// the same for all of them: a low, wide arch springing from the pavement (6 m wide, its crown 2.2 m up) in grey-brown
+// brick under a ring of redder voussoirs, a corbel table, the concrete edge beam over it, a gilded figure between every
+// two arches, and no name board: the shops letter their glass. The drawn viaduct's higher vault and its piers stand
+// behind this face.
 import { glyphLayout } from './retailLogos.js';
 import { wordColours } from './signFlush.js';
-import { archRise } from './ownGround/railBridge.js';
 import rows from './archUnits.json' with { type: 'json' };
 
 type V2 = [number, number];
@@ -20,25 +25,31 @@ export interface ArchTri { p: V3[]; hex: string; n: V3; layer?: number; uv?: V2[
 /** A unit front this wide (metres) is one bay of the row. */
 export const ARCH_UNIT_SPAN_M: readonly [number, number] = [4.5, 8.5];
 export const ARCH_UNIT = {
-  /** The opening's crown over the ground (the drawn vaults'), the brick's top (past the viaduct's vault where the street lies lower) and its foot. */
-  crownM: 4.5, topM: 5.1, footM: 0.4,
+  /** The opening's crown over the ground, the brick's top, the beam's top (the drawn deck's underside) and the bay's foot. */
+  crownM: 2.25, brickTopM: 3.6, topM: 5.1, footM: 0.4,
   /** Brick between the bay's side and the opening. */
-  jambM: 0.3, endM: 0.35,
+  jambM: 0.05, endM: 0.35,
   /** Neighbouring bays lap this much: no slit of light between them. */
   lapM: 0.04,
-  /** Outward from the viaduct's face: the brick and the glass (the piers stand 0.4 m out, so nothing is proud of them). */
-  brickOutM: 0.2, glassOutM: 0.05, frameM: 0.06,
+  /** Outward from the viaduct's face: the brick (past the drawn piers and their imposts, which the real wall does not have), the beam over it, the glass. */
+  brickOutM: 0.47, beamOutM: 0.56, glassOutM: 0.2, frameM: 0.06,
   /** The unit's own box and a row end's return stand back this far behind the face. */
   backM: 0.6,
-  plinthM: 0.35, transomM: 2.35, barM: 0.08, curveBarM: 0.1, doorHalfM: 0.95, /** The name: its letter quads' height at most (the caps are 0.725 of it), the clear glass round them, the least height still worth drawing. */ nameM: 0.5, namePadM: 0.06, nameMinM: 0.24, ringM: 0.3, segments: 16,
+  plinthM: 0.32, barAtM: 0.85, barM: 0.08, curveBarM: 0.09, doorHalfM: 0.95,
+  /** The name on the side pane: its letter quads' height at most and at least, the clear glass round them. */
+  nameM: 0.26, nameMinM: 0.07, namePadM: 0.08,
+  ringM: 0.55, corbelM: 0.8, segments: 14,
 } as const;
-/** Brick and trim as the viaduct's own (RAIL_BRIDGE_COLOURS.brick and archTrim), the rest from the panorama. */
-export const ARCH_UNIT_HEX = { brick: '#64362b', ring: '#764639', coping: '#ada696', plinth: '#34302e', glass: '#36434c', frame: '#d5d8d4', kick: '#5b6468', name: '#f6f4ea' } as const;
+/** From the panoramas above. */
+export const ARCH_UNIT_HEX = {
+  brick: '#6f645e', ring: '#80675d', ringDark: '#755c53', corbel: '#5d544f', niche: '#4b413c', sill: '#5a463c', beam: '#a29c91', beamJoint: '#777168', coping: '#ada696',
+  plinth: '#34302e', glass: '#36434c', frame: '#e6e8e4', door: '#59626a', name: '#f6f4ea', gold: '#d9a02c', goldDark: '#a97518',
+} as const;
 
 const ROWS = rows as unknown as Record<string, ArchUnitRow>;
 export { archRoomsOn } from './archRoomSpots.js';
-/** How high an arch shop's room reaches (m over its ground): the transom, or the springing on a low arch. */
-export const archRoomHead = (r: ArchUnitRow): number => { const { spring, rise } = archUnitShape(r); return Math.min(ARCH_UNIT.transomM, spring + rise - 0.3); };
+/** How high an arch shop's room reaches (m over its ground): the arch's crown, the brick hides the corners. */
+export const archRoomHead = (r: ArchUnitRow): number => archUnitShape(r).crown;
 export const archUnitIds = (): string[] => Object.keys(ROWS);
 export const archUnitOf = (id: string): ArchUnitRow | undefined => ROWS[id];
 
@@ -51,11 +62,15 @@ export function nameLines(name: string): string[] {
   return best;
 }
 
-/** The bay's frame: origin `a`, `u` along the wall, `n` to the street, the opening's half width, springing and rise. */
+/** The bay's frame: origin `a`, `u` along the wall, `n` to the street, the opening's half width, and its arch: a circle's
+ *  segment from the pavement (`radius` round `centre` metres over the ground) to the crown. */
 export function archUnitShape(r: ArchUnitRow) {
   const len = Math.hypot(r.b[0] - r.a[0], r.b[1] - r.a[1]), u: V2 = [(r.b[0] - r.a[0]) / len, (r.b[1] - r.a[1]) / len], n: V2 = [u[1], -u[0]];
-  const half = len / 2 - ARCH_UNIT.jambM, crown = ARCH_UNIT.crownM, rise = archRise(2 * half, crown, 0);
-  return { len, u, n, half, crown, rise, spring: crown - rise };
+  const half = len / 2 - ARCH_UNIT.jambM, crown = ARCH_UNIT.crownM, radius = (half * half + crown * crown) / (2 * crown), centre = crown - radius;
+  /** The opening's half width at a height, and its height at a distance from the middle. */
+  const chord = (z: number) => Math.min(half, Math.sqrt(Math.max(0, radius * radius - (Math.max(0, z) - centre) ** 2)));
+  const headAt = (x: number) => Math.max(0, centre + Math.sqrt(Math.max(0, radius * radius - x * x)));
+  return { len, u, n, half, crown, radius, centre, chord, headAt };
 }
 
 /** The outline stepped back behind the face (its street corners pulled in), local metres. */
@@ -66,7 +81,7 @@ export function archUnitRing(r: ArchUnitRow, ring: readonly V2[]): V2[] {
 
 /** The bay's triangles, local metres, z over the unit's ground. */
 export function archUnitTris(r: ArchUnitRow): ArchTri[] {
-  const A = ARCH_UNIT, H = ARCH_UNIT_HEX, { len, u, n, half, rise, spring } = archUnitShape(r), c = len / 2, out: ArchTri[] = [];
+  const A = ARCH_UNIT, H = ARCH_UNIT_HEX, { len, u, n, half, crown, radius, centre, chord, headAt } = archUnitShape(r), c = len / 2, out: ArchTri[] = [];
   // x from the bay's middle, o outward from the viaduct's face, z up.
   const P = (x: number, o: number, z: number): V3 => [r.a[0] + u[0] * (c + x) + n[0] * o, r.a[1] + u[1] * (c + x) + n[1] * o, z];
   const N = (x: number, o: number, z: number): V3 => [u[0] * x + n[0] * o, u[1] * x + n[1] * o, z];
@@ -78,70 +93,78 @@ export function archUnitTris(r: ArchUnitRow): ArchTri[] {
       out.push({ p: x[0] * nn[0] + x[1] * nn[1] + x[2] * nn[2] < 0 ? [a, d, b] : [a, b, d], hex, n: nn });
     }
   };
-  const face = (x0: number, x1: number, z0: number, z1: number, o: number, hex: string) => poly([P(x0, o, z0), P(x1, o, z0), P(x1, o, z1), P(x0, o, z1)], N(0, 1, 0), hex);
-  // The curve over the springing, left to right, and the height of the opening at x.
-  const curve = (grow = 0): V2[] => Array.from({ length: A.segments + 1 }, (_, i) => { const t = Math.PI * (1 - i / A.segments); return [(half + grow) * Math.cos(t), spring + (rise + grow) * Math.sin(t)]; });
-  const headAt = (x: number) => spring + rise * Math.sqrt(Math.max(0, 1 - (x / half) ** 2));
-  const K = curve(), B = A.brickOutM, G = A.glassOutM;
-  const x0 = -c - (r.left === null ? A.endM : r.left + A.lapM), x1 = c + (r.right === null ? A.endM : r.right + A.lapM);
-  // Brick: the jambs, the spandrel over the curve, the coping on its ledge, a row end's return.
-  face(x0, -half, -A.footM, A.topM, B, H.brick); face(half, x1, -A.footM, A.topM, B, H.brick);
-  for (let i = 0; i < A.segments; i++) poly([P(K[i][0], B, K[i][1]), P(K[i + 1][0], B, K[i + 1][1]), P(K[i + 1][0], B, A.topM), P(K[i][0], B, A.topM)], N(0, 1, 0), H.brick);
-  poly([P(x0, 0, A.topM), P(x1, 0, A.topM), P(x1, B, A.topM), P(x0, B, A.topM)], [0, 0, 1], H.coping);
-  for (const [x, open] of [[x0, r.left === null], [x1, r.right === null]] as const) if (open) poly([P(x, -A.backM, -A.footM), P(x, B, -A.footM), P(x, B, A.topM), P(x, -A.backM, A.topM)], N(Math.sign(x), 0, 0), H.brick);
-  // The arch ring's brick, 1 cm out, cut at the bay's top.
-  const R = curve(A.ringM).map(([x, z]) => [Math.max(x0, Math.min(x1, x)), Math.min(A.topM, z)] as V2);
-  for (let i = 0; i < A.segments; i++) poly([P(K[i][0], B + 0.01, K[i][1]), P(K[i + 1][0], B + 0.01, K[i + 1][1]), P(R[i + 1][0], B + 0.01, R[i + 1][1]), P(R[i][0], B + 0.01, R[i][1])], N(0, 1, 0), H.ring);
-  // The reveal: the jambs' and the curve's returns to the glass.
-  for (const s of [-1, 1] as const) poly([P(s * half, G, -A.footM), P(s * half, B, -A.footM), P(s * half, B, spring), P(s * half, G, spring)], N(-s, 0, 0), H.brick);
-  for (let i = 0; i < A.segments; i++) { const m = (K[i][0] + K[i + 1][0]) / 2, z = (K[i][1] + K[i + 1][1]) / 2 - spring, l = Math.hypot(m, z) || 1; poly([P(K[i][0], G, K[i][1]), P(K[i + 1][0], G, K[i + 1][1]), P(K[i + 1][0], B, K[i + 1][1]), P(K[i][0], B, K[i][1])], N(-m / l, 0, -z / l), H.brick); }
-  // Glass to the curve: a fan from the opening's middle, since the mesh fades thin slivers (threeBuildingMesh.ts `thin`).
-  const T = A.transomM, xT = half * Math.sqrt(Math.max(0, 1 - ((T - spring) / rise) ** 2));
-  // A shop with its room (retailFront.ts archRoomTris) is seen through the opening up to the transom; the lights over it
-  // stay dark glass, the name on them.
-  if (!r.room) {
-    face(-half, half, 0, spring, G, H.glass);
-    for (let i = 0; i < A.segments; i++) poly([P(0, G, spring), P(K[i + 1][0], G, K[i + 1][1]), P(K[i][0], G, K[i][1])], N(0, 1, 0), H.glass);
-  } else {
-    const h = archRoomHead(r), xh = half * Math.sqrt(Math.max(0, 1 - ((h - spring) / rise) ** 2));
-    if (h < spring) face(-half, half, h, spring, G, H.glass);
-    const top = [[-Math.min(half, xh), Math.max(h, spring)] as V2, ...K.filter(([, z]) => z > h + 1e-3), [Math.min(half, xh), Math.max(h, spring)] as V2];
-    for (let i = 0; i + 1 < top.length; i++) poly([P(0, G, Math.max(h, spring)), P(top[i + 1][0], G, top[i + 1][1]), P(top[i][0], G, top[i][1])], N(0, 1, 0), H.glass);
+  const OUT = N(0, 1, 0), DOWN: V3 = [0, 0, -1];
+  const face = (x0: number, x1: number, z0: number, z1: number, o: number, hex: string) => poly([P(x0, o, z0), P(x1, o, z0), P(x1, o, z1), P(x0, o, z1)], OUT, hex);
+  // The arch grown by `grow`, left to right.
+  const sweep = Math.atan2(half, -centre), curve = (grow = 0): V2[] => Array.from({ length: A.segments + 1 }, (_, i) => { const t = sweep * (2 * i / A.segments - 1); return [(radius + grow) * Math.sin(t), centre + (radius + grow) * Math.cos(t)]; });
+  const K = curve(), B = A.brickOutM, G = A.glassOutM, F = G + A.frameM, W = A.beamOutM, d = A.doorHalfM, w = A.barM;
+  const x0 = -c - (r.left === null ? A.endM : r.left + A.lapM), x1 = c + (r.right === null ? A.endM : r.right + A.lapM), T = A.brickTopM;
+  // Brick: beside the opening, the spandrel over the curve, a row end's return.
+  face(x0, -half, -A.footM, T, B, H.brick); face(half, x1, -A.footM, T, B, H.brick);
+  for (let i = 0; i < A.segments; i++) poly([P(K[i][0], B, K[i][1]), P(K[i + 1][0], B, K[i + 1][1]), P(K[i + 1][0], B, T), P(K[i][0], B, T)], OUT, H.brick);
+  for (const [x, open] of [[x0, r.left === null], [x1, r.right === null]] as const) if (open) {
+    poly([P(x, -A.backM, -A.footM), P(x, B, -A.footM), P(x, B, T), P(x, -A.backM, T)], N(Math.sign(x), 0, 0), H.brick);
+    poly([P(x, -A.backM, T), P(x, W, T), P(x, W, A.topM), P(x, -A.backM, A.topM)], N(Math.sign(x), 0, 0), H.beam);
   }
-  // Plinth (the doors' is their kick plate), frames: the curve's, the transom, the mullions, the doors' stiles.
-  const F = G + A.frameM, d = A.doorHalfM, w = A.barM;
-  face(-half, -d, -A.footM, A.plinthM, F, H.plinth); face(d, half, -A.footM, A.plinthM, F, H.plinth); face(-d, d, -A.footM, 0.04, F, H.plinth); face(-d, d, 0.04, 0.28, F - 0.01, H.kick);
-  const inner = curve(-A.curveBarM);
-  for (let i = 0; i < A.segments; i++) poly([P(inner[i][0], F, inner[i][1]), P(inner[i + 1][0], F, inner[i + 1][1]), P(K[i + 1][0], F, K[i + 1][1]), P(K[i][0], F, K[i][1])], N(0, 1, 0), H.frame);
-  for (const s of [-1, 1]) face(Math.min(s * half, s * (half - A.curveBarM)), Math.max(s * half, s * (half - A.curveBarM)), A.plinthM, spring, F, H.frame);
-  face(-xT, xT, T - w / 2, T + w / 2, F, H.frame);
-  // The name stands on clear glass over the transom: the mullions stop under it and go on over a second bar.
-  const lines = r.name && r.letters !== undefined ? nameLines(r.name).map(glyphLayout).filter(l => l.quads.length) : [], z0 = T + w / 2 + A.namePadM;
-  const chord = (z: number) => half * Math.sqrt(Math.max(0, 1 - (Math.max(0, z - spring) / rise) ** 2));
+  // The voussoirs, 1 cm out, in two reds, kept to the bay and over the pavement.
+  const R = curve(A.ringM).map(([x, z]) => [Math.max(x0, Math.min(x1, x)), Math.max(0, z)] as V2);
+  for (let i = 0; i < A.segments; i++) poly([P(K[i][0], B + 0.01, K[i][1]), P(K[i + 1][0], B + 0.01, K[i + 1][1]), P(R[i + 1][0], B + 0.01, R[i + 1][1]), P(R[i][0], B + 0.01, R[i][1])], OUT, i % 2 ? H.ringDark : H.ring);
+  // The corbel table: a band with stepped pendants, the sill over it, then the concrete beam and its joint.
+  const table = T - 0.22, bays = Math.max(1, Math.round((x1 - x0) / A.corbelM)), step = (x1 - x0) / bays;
+  face(x0, x1, table, T - 0.1, B + 0.05, H.corbel); face(x0, x1, T - 0.1, T, B + 0.07, H.sill);
+  for (let i = 0; i < bays; i++) { const x = x0 + (i + 0.5) * step; poly([P(x - 0.27, B + 0.05, table), P(x - 0.08, B + 0.05, table - 0.24), P(x + 0.08, B + 0.05, table - 0.24), P(x + 0.27, B + 0.05, table)], OUT, H.corbel); }
+  poly([P(x0, B, T), P(x1, B, T), P(x1, W, T), P(x0, W, T)], DOWN, H.beamJoint);
+  face(x0, x1, T, A.topM, W, H.beam); face(x1 - A.lapM - 0.03, x1 - A.lapM + 0.03, T, A.topM, W + 0.012, H.beamJoint);
+  poly([P(x0, 0, A.topM), P(x1, 0, A.topM), P(x1, W, A.topM), P(x0, W, A.topM)], [0, 0, 1], H.coping);
+  // The reveal: the curve's return to the glass.
+  for (let i = 0; i < A.segments; i++) {
+    const m = (K[i][0] + K[i + 1][0]) / 2, z = (K[i][1] + K[i + 1][1]) / 2 - centre, l = Math.hypot(m, z);
+    poly([P(K[i][0], G, K[i][1]), P(K[i + 1][0], G, K[i + 1][1]), P(K[i + 1][0], B, K[i + 1][1]), P(K[i][0], B, K[i][1])], N(-m / l, 0, -z / l), H.ringDark);
+  }
+  // Glass to the curve: a fan from the opening's middle, since the mesh fades thin slivers (threeBuildingMesh.ts `thin`).
+  // A shop with its room (retailFront.ts archRoomTris) is seen through the whole opening.
+  if (!r.room) for (let i = 0; i < A.segments; i++) poly([P(0, G, 0), P(K[i + 1][0], G, K[i + 1][1]), P(K[i][0], G, K[i][1])], OUT, H.glass);
+  // Under the side panes a dark brick plinth and a bench-high bar; the pale frame along the curve and beside the doors.
+  for (const s of [-1, 1] as const) {
+    const pane = (za: number, zb: number, o: number, hex: string) => poly([P(s * d, o, za), P(s * chord(za), o, za), P(s * chord(zb), o, zb), P(s * d, o, zb)], OUT, hex);
+    pane(-A.footM, A.plinthM, F, H.plinth); pane(A.barAtM - 0.06, A.barAtM + 0.06, F, H.door);
+    const x = s * (half + d) / 2; face(x - w / 2, x + w / 2, A.plinthM, A.barAtM, F + 0.002, H.door);
+    face(s * d - w / 2, s * d + w / 2, 0, headAt(d + w / 2), F + 0.004, H.frame);
+  }
+  const I = curve(-A.curveBarM).map(([x, z]) => [x, Math.max(0, z)] as V2);
+  for (let i = 0; i < A.segments; i++) poly([P(I[i][0], F, I[i][1]), P(I[i + 1][0], F, I[i + 1][1]), P(K[i + 1][0], F, K[i + 1][1]), P(K[i][0], F, K[i][1])], OUT, H.frame);
+  // The double doors: kick plates, the stiles and the head in the doors' grey.
+  face(-d, d, -A.footM, 0.04, F, H.plinth); face(-d, d, 0.04, 0.3, F - 0.01, H.door);
+  face(-0.1, 0.1, 0.3, crown - A.curveBarM, F + 0.002, H.door);
+  for (const s of [-1, 1]) face(s * (d - 0.1) - 0.06, s * (d - 0.1) + 0.06, 0.3, headAt(d) - A.curveBarM, F + 0.002, H.door);
+  // The name, small on the right-hand pane over its bar.
+  const lines = r.name && r.letters !== undefined ? nameLines(r.name).map(glyphLayout).filter(l => l.quads.length) : [], from = d + w / 2 + A.namePadM, z0 = A.barAtM + 0.06 + A.namePadM;
   let h = lines.length ? A.nameM : 0;
   // The letters' size and the arch's width at their top settle in a few rounds.
-  for (let k = 0; k < 6 && h; k++) h = Math.min(h, 2 * (chord(z0 + lines.length * h + A.namePadM) - A.curveBarM - A.namePadM) / Math.max(...lines.map(l => l.width)));
-  if (h < A.nameMinM) h = 0;
-  const z1 = z0 + lines.length * h, over = h ? z1 + A.namePadM : T;
-  if (h) {
-    const ink = wordColours(H.name, H.glass);
+  for (let k = 0; k < 12 && h; k++) h = Math.min(h, (chord(z0 + lines.length * h) - A.curveBarM - A.namePadM - from) / Math.max(...lines.map(l => l.width)));
+  if (h >= A.nameMinM) {
+    const ink = wordColours(H.name, H.glass), z1 = z0 + lines.length * h;
     lines.forEach((l, k) => {
-      const foot = z1 - (k + 1) * h, left = -l.width * h / 2;
+      const foot = z1 - (k + 1) * h;
       for (const q of l.quads) {
-        const [m0, m1] = q.z ?? [0, 1], x0 = left + q.a0 * h, x1 = left + q.a1 * h, y0 = foot + m0 * h, y1 = foot + m1 * h, o = F + (q.z ? 0.007 : 0.004), [u0, v0, u1, v1] = q.rect;
-        const at: V3[] = [P(x0, o, y0), P(x1, o, y0), P(x1, o, y1), P(x0, o, y1)], uv: V2[] = [[u0, v0], [u1, v0], [u1, v1], [u0, v1]], first = out.length;
-        poly(at, N(0, 1, 0), ink.hex);
+        const [m0, m1] = q.z ?? [0, 1], a0 = from + q.a0 * h, a1 = from + q.a1 * h, y0 = foot + m0 * h, y1 = foot + m1 * h, o = F + (q.z ? 0.007 : 0.004), [u0, v0, u1, v1] = q.rect;
+        const at: V3[] = [P(a0, o, y0), P(a1, o, y0), P(a1, o, y1), P(a0, o, y1)], uv: V2[] = [[u0, v0], [u1, v0], [u1, v1], [u0, v1]], first = out.length;
+        poly(at, OUT, ink.hex);
         for (const t of out.slice(first)) { t.layer = r.letters; t.accentHex = ink.accentHex; t.uv = t.p.map(p => uv[at.indexOf(p)]); }
       }
     });
-    face(-chord(over), chord(over), over, over + w, F, H.frame);
   }
-  const side = (half + d) / 2;
-  for (const x of [-side, -d, d, side]) {
-    const top = headAt(Math.abs(x) + w / 2), foot = Math.abs(x) === d ? 0.04 : A.plinthM;
-    if (!h) face(x - w / 2, x + w / 2, foot, top, F + 0.002, H.frame);
-    else { face(x - w / 2, x + w / 2, foot, T, F + 0.002, H.frame); if (top > over + w) face(x - w / 2, x + w / 2, over, top, F + 0.002, H.frame); }
+  // The gilded figure in its niche between this arch and the next: a ball, a swaying body, a head; no two next to each
+  // other lean alike (the real ones are all different; these only tell them apart).
+  if (r.right !== null && r.right > 0.3) {
+    const x = c + r.right, z = 2.42, v = Math.abs(Math.round(r.a[0] * 0.7)) % 4, lean = [-0.1, 0.07, 0.12, -0.05][v], tall = [0.5, 0.4, 0.55, 0.45][v];
+    poly([P(x - 0.28, B + 0.004, z), P(x + 0.28, B + 0.004, z), P(x + 0.28, B + 0.004, z + 0.55), P(x + 0.15, B + 0.004, z + 0.74), P(x - 0.15, B + 0.004, z + 0.74), P(x - 0.28, B + 0.004, z + 0.55)], OUT, H.niche);
+    const knob = (kx: number, kz: number, s: number, o: number) => {
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) poly([P(kx, o + s, kz), P(kx + sx * s, o, kz), P(kx, o, kz + sz * s)], N(sx * 0.58, 0.58, sz * 0.58), sz > 0 ? H.gold : H.goldDark);
+    };
+    const rail: [number, number, number][] = [[x, z + 0.02, 0.08], [x - lean, z + 0.12 + tall * 0.4, 0.17], [x + lean, z + 0.12 + tall, 0.1]], o = B + 0.05;
+    for (let i = 0; i < 2; i++) { const [xa, za, sa] = rail[i], [xb, zb, sb] = rail[i + 1]; for (const s of [-1, 1]) poly([P(xa + s * sa, o, za), P(xa, o + sa * 1.5, za), P(xb, o + sb * 1.5, zb), P(xb + s * sb, o, zb)], N(s * 0.7, 0.7, 0), s > 0 ? H.gold : H.goldDark); }
+    knob(x, z, 0.16, o + 0.08); knob(x + lean, z + 0.18 + tall, 0.14, o + 0.05);
   }
-  face(-w / 2, w / 2, 0.04, T, F + 0.002, H.frame);
   return out;
 }

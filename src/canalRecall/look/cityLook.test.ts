@@ -351,3 +351,15 @@ test('window grid: the flag rides on wall slot ordinals only, and absent changes
   assert.deepEqual(slotForMaterial({ userData: { materialSlot: 'brick', tint: '#884433', windowGrid: true } }, false), { slot: 'brick', tint: '#884433', inferred: false, windowGrid: true });
   assert.deepEqual(slotForMaterial({ userData: { materialSlot: 'brick', tint: '#884433' } }, false), { slot: 'brick', tint: '#884433', inferred: false });
 });
+
+test('coplanar parts: a trim always wins from the wall in its plane, by less than a real step (note 4f960194, Rijksmuseum)', async () => {
+  const { COPLANAR_MAX_M, coplanarShare } = await import('./cityLook.ts');
+  for (const wall of ['brick', 'brick20', 'stucco', 'whiteStucco'] as const) for (const trim of ['stone', 'glass', 'door', 'white'] as const) for (const d of [5, 30, 90, 400]) {
+    // The worst tints: the wall's pushes it forward most, the trim's not at all.
+    const gap = (coplanarShare(trim, d, 0) - coplanarShare(wall, d, 1)) * d;
+    assert.ok(gap > 0, `${trim} in front of ${wall} at ${d} m`);
+    // A 24-bit depth buffer with the near plane at 0.3 m steps d^2 / (0.3 * 2^24) metres.
+    if (d <= 90) assert.ok(gap > 2 * d * d / (0.3 * 2 ** 24), `${trim}/${wall} at ${d} m: ${(gap * 1000).toFixed(2)} mm is more than two depth steps`);
+    assert.ok(coplanarShare(trim, d, 1) * d <= COPLANAR_MAX_M + 1e-9 && COPLANAR_MAX_M < 0.025, `${trim} at ${d} m moves less than the audit's least step`);
+  }
+});

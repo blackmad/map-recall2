@@ -3578,6 +3578,13 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     slate: {slot: 'bitumen', measured: '#6b6a66', why: 'flat roofs'},
     brick: {slot: 'brick', measured: '#b08558', why: 'yellow brick walls behind the front and on the alley'},
   },
+  'boom-chicago': {
+    brick: {slot: 'brick', measured: '#5f443b', why: 'dark brown brick of the two towers, the drum and the hall (panoramas 2025-07-03)'},
+    red: {slot: 'paint', measured: '#b82924', why: 'letters, banner and show posters, not brick'},
+    pink: {slot: 'paint', measured: '#5b3f8f', why: 'palette name only: purple show poster'},
+    green: {slot: 'paint', measured: '#1f7a45', why: 'green show poster'},
+    ochre: {slot: 'paint', measured: '#e0a53a', why: 'palette name only: titles on the posters'},
+  },
   'de-beurs-van-berlage': {
     greyBrick: {slot: 'brick', measured: '#67402f', why: 'palette name only: the darker moulded brick of the arches'},
     pink: {slot: 'paint', measured: '#b8492f', why: 'palette name only: orange-red ironwork before the arched doors and windows, the red ring of the clock'},

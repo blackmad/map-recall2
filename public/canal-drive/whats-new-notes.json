@@ -3,6 +3,106 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The warehouses on Prinseneiland are really there now",
+      "text": "Prinseneiland 5–25 and 63–83 show their tall dark and red fronts with loading doors and hoist beams instead of plain orange houses. The shutters are made of boards, with a metal strip over the curved top and iron hinges, and stand a little open.",
+      "where": [
+        4.8867,
+        52.3861
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-prinseneiland-warehouses-before.jpg",
+          "alt": "A plain orange brick block",
+          "caption": "Prinseneiland 63–83 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-prinseneiland-warehouses-after.jpg",
+          "alt": "Dark warehouses with brown-red boarded shutters beside white loading doors",
+          "caption": "Prinseneiland 63–83 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "De Bogen has its low brick arches",
+      "text": "All 49 shop arches under the railway by the Westerdoksdijk and the Haarlemmer Houttuinen are low and wide now, in grey-brown brick with a ring of red brick over each one and a gold figure between them. The shops letter their names small on the glass.",
+      "where": [
+        4.8873,
+        52.3838
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-de-bogen-before.jpg",
+          "alt": "Tall red arches with a big name band",
+          "caption": "De Bogen, Westerdoksdijk — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-de-bogen-after.jpg",
+          "alt": "Low wide arches in grey-brown brick with gold figures between them",
+          "caption": "De Bogen, Westerdoksdijk — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Boom Chicago in its own dark brick",
+      "text": "The theatre on the Rozengracht has dark brown brick and grey stone, and its purple, green and red show posters in the doors.",
+      "where": [
+        4.87914,
+        52.37267
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-boom-chicago-before.jpg",
+          "alt": "Orange-red brick towers beside the theatre's drum",
+          "caption": "Boom Chicago, Rozengracht — Before",
+          "guard": {
+            "target": [
+              0.26,
+              0.0,
+              0.17,
+              0.98
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-boom-chicago-after.jpg",
+          "alt": "Dark brown brick towers, show posters in the doors",
+          "caption": "Boom Chicago, Rozengracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "No more tearing on the Rijksmuseum",
+      "text": "Stone trims that lay in the same plane as the brick behind them flickered as you rode by. They stay whole now, on the Rijksmuseum and on 252 other hand-made buildings.",
+      "where": [
+        4.8853,
+        52.3604
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-rijksmuseum-pilaster-before.jpg",
+          "alt": "A stone strip broken up by brick",
+          "caption": "Rijksmuseum, beside the passage — Before",
+          "guard": {
+            "target": [
+              0.585,
+              0.41,
+              0.05,
+              0.57
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-rijksmuseum-pilaster-after.jpg",
+          "alt": "The same stone strip, whole",
+          "caption": "Rijksmuseum, beside the passage — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The Beurs van Berlage has its entrance back",
       "text": "The side on the Beursplein now has its three arches and wide steps, the café terrace, the two iron lanterns, the great window with the stone frieze, and the clock with its red and gold dial. Gijsbrecht van Aemstel stands on the corner of the tower again.",
       "where": [
