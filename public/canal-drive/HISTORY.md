@@ -10,7 +10,7 @@
   by the shop's glass and nothing addressed the second part, so it stayed when the building was hidden. `threeBuildingMesh.ts` joins the range again. Of 25,102
   buildings checked 2 have such a storey, and 1 showed it.
 - **Things that hang in the air** get a check: `npm run check:floating-parts` finds parts of a building model that touch neither the ground nor another part.
-  34 of 1,739 models have one (worst: Micropia, 2,700 m2 of surface); ceilings per model, only falling. Many may be thin joints left open: look before fixing.
+  34 of 1,688 models have one (worst: Micropia, 2,700 m2 of surface); ceilings per model, only falling. Many may be thin joints left open: look before fixing.
 
 ## Clinkers, asphalt and grey cycle paths from the city's paving register (2026-12-22)
 
