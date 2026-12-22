@@ -3780,13 +3780,13 @@
   }
  },
  "de-bazel": {
-  "sourceHash": "eddd08113b36fb89",
+  "sourceHash": "bec2942962ca5174",
   "buildVersion": 3,
-  "bytes": 387904,
+  "bytes": 387908,
   "triangles": 31366,
   "far": true,
   "lod2": {
-   "sourceHash": "eddd08113b36fb89",
+   "sourceHash": "bec2942962ca5174",
    "buildVersion": 6,
    "bytes": 27368,
    "triangles": 1006,
@@ -5269,13 +5269,13 @@
   }
  },
  "de-makroon": {
-  "sourceHash": "95bc0d78c6d53860",
+  "sourceHash": "69314119168e1ef1",
   "buildVersion": 3,
   "bytes": 260656,
   "triangles": 16258,
   "far": true,
   "lod2": {
-   "sourceHash": "95bc0d78c6d53860",
+   "sourceHash": "69314119168e1ef1",
    "buildVersion": 6,
    "bytes": 21568,
    "triangles": 703,
@@ -10256,15 +10256,15 @@
   }
  },
  "raadhuisstraat-38-50": {
-  "sourceHash": "e0d2a2725261f7a3",
+  "sourceHash": "916cada3fd08a88c",
   "buildVersion": 2,
-  "bytes": 97528,
-  "triangles": 5095,
+  "bytes": 96380,
+  "triangles": 5003,
   "lod2": {
-   "sourceHash": "e0d2a2725261f7a3",
+   "sourceHash": "916cada3fd08a88c",
    "buildVersion": 6,
-   "bytes": 15960,
-   "triangles": 480,
+   "bytes": 15808,
+   "triangles": 470,
    "cap": 480
   }
  },

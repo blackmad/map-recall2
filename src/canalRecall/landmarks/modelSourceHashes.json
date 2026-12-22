@@ -1,5 +1,5 @@
 {
-  "toolchain": "5495bb1c30e97e34f2160b7645e99b20a39b8aa6299bd9295a8cecb1e9e84977",
+  "toolchain": "752c089573954d176b3de690a69884221726870195edc51e25dbee044375c6bf",
   "models": {
     "abn-amro-hoofdkantoor": "7c4d295be5942aea3f67bb7e27173678ee012e79581cd7a1435885812e58482d",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -149,7 +149,7 @@
     "danzigerkade-79": "46d1c68938d056d3e8d9ecc582c5a9cf865b1bf78cf81f696010a6df1a4224a9",
     "de-ateliers": "175aa0cffaf5eaa5d60f783500bbb87da56462390942e9d307358afde3af65f5",
     "de-balie": "5bbaaa1b0ff107d92e589a7dc3fe5407b4754baffd0c7133acfb0186b7c1cc0a",
-    "de-bazel": "ca8cbf7fd6396afa1facc0df2a9f61a239ab8a858c1a28097d7155f50a5f71b5",
+    "de-bazel": "b7469f42b6c25584a6b2bd6578c2e613dfeac5447e5e27bfd354efb7b4df53da",
     "de-beurs-van-berlage": "2e918179844f1b627460e2460879a06df9cd767abfab17c6dc01e9dfbf6c9308",
     "de-bijenkorf": "115d137903db0b5651171fc0ab2173eb94f55c19a73b2079d2b7d0e7ed8de70b",
     "de-bloem": "c9e175137807308111525167e996f0318ea6f819d8a87378b1bccb74f1b59999",
@@ -166,7 +166,7 @@
     "de-kandelaar-vening-meineszlaan": "e54c2c94cfa7c791a9d4ed1fdd3d9049e3e46eeb6bfe6376386253e0f0c24d4e",
     "de-krakeling": "c6830d55f4c130f8fa8bd9dd5004819d3fa806b707d7362b9e5d8f44c5f65680",
     "de-kroon-rembrandtplein": "61aa75881e3fa01312ecbb526f6f54e4a030256392c18e7095cc282e5dec5125",
-    "de-makroon": "f1220422457fc4130cf0876dd90689bdb5cdd41d6241190ed78cdd154b4014b8",
+    "de-makroon": "810d7f8c90ff75f79760ed077f1c951d6a447adf5b90f398c7e548f81b63ae2e",
     "de-mirandabad": "ddfb72312b4c9bb89d62829c111ffd5acd2f8b6d3203dccab405be8547b25ccf",
     "de-nederlandsche-bank": "27c1391dc2e4fdbbf62e47cb75d854c9aa8ae2fa284c3132111a6fa364671e50",
     "de-nieuwe-liefde": "96c5389c98425d6eb9f2cb37e4dce5c06b594b8e7f9876950c90e60ab663edc8",
@@ -723,7 +723,7 @@
     "pulitzer-amsterdam": "08fb035d5f9bf65fd5237802efb9307cc221bbbe0c20a38ca15fbc6b9b8a9f4f",
     "q-factory": "697dc46ebdeb2e9c9bd4051e43e761f838d1842d355a0034dbba106226a29eb3",
     "raadhuis-nieuwer-amstel": "2f913b7affce1f4318040ad4fb1804fb9a434cce2298ef449abb00f9bb3a0895",
-    "raadhuisstraat-38-50": "10b08d1c06b0fc245944c81c3431a17d7241fbb3116e361b743b9ce155bb827b",
+    "raadhuisstraat-38-50": "179e9ed5a26a8782bc4ce6495a775247758d2528cc3ea7e200c3d81306aaf087",
     "raadhuisstraat-52": "d58ba0221e5fd1c708b1b8c455bca599f67989efbbfc20db602d2b1f4ca5ece7",
     "raadhuisstraat-galerij": "6822b3081a2ff6b9a865c8fb01ac444209892cf6bef6a828b4bce7532686facc",
     "radion": "426a0e696765a9b9e73f82feac0ec80c0687c3e0e3ba1b34308034991941e97c",

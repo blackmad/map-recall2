@@ -3,7 +3,7 @@ import type {BuildingTools} from './cultural-builders';
 import {slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, retailBay, longBand, roofSlope, stripDormer, type Front, type P2, type Win, type Zone} from './hand-block-kit';
-import {Bow, Front as Wall, outline, rect, round, roof, strokeLetters, type Hole} from './masonry-front-kit';
+import {Bow, Front as Wall, outline, rect, round, roof, openShop, strokeLetters, type Hole} from './masonry-front-kit';
 import {clipSlab, houseShells, isParty, type HouseShell} from './canal-ensemble-kit';
 import {frontOnLine} from './herengracht-174-184-builder';
 import source from './raadhuisstraat-38-50-footprints.json';
@@ -23,7 +23,7 @@ const shopBay = (s0: number, s1: number, top: number): Win => retailBay((s0 + s1
  *  - 46-50, 't Binnenhuis (Kropholler and Staal 1906-07, rijksmonument 518375): brown brick; lower corner bays standing 0.45 m
  *    before the middle, with round stone porches; two pointed brick gables with shoulders and an apex block; sashes grouped
  *    narrow-wide-narrow under stone corner blocks; the tile tableau; three arched shop windows with stone foot blocks;
- *  - 44 (Caron, gemeentelijk monument 203046): cream stone; a shopfront standing in a wide porch; three sashes behind two big
+ *  - 44 (Caron, gemeentelijk monument 203046): cream stone; a wide shop porch, open for the live shop layer as in 42; three sashes behind two big
  *    consoles; a shallow round bay over the second floor with a balconette; a balcony on top before a columned loggia; three tall
  *    French windows;
  *  - 42 (Duncker 1910, gemeentelijk monument 203045): white-painted brick; two slim round bays from the pavement to small hoods; a basket-arched
@@ -216,24 +216,8 @@ function no44(b: BuildingTools, a: P2, e: P2) {
   F.wall(rect(0, L, 0, BB), [porch, ...first], W, 0, 0.3);
   F.wall(rect(0, B0, BB, BT), [], W); F.wall(rect(B1, L, BB, BT), [], W);
   F.wall(rect(0, L, BT - 0.001, TOP), [{...loggia, y0: BT + 0.02}, ...top], W, 0, 0.28);
-  // --- the porch with the shop in it (June 2025)
-  F.face(outline(porch), [], -1.0, W); F.quad([0.78, 0.02, -1.0], [0.78, 0.02, -0.3], [5.98, 0.02, -0.3], [5.98, 0.02, -1.0], C.base);
-  F.box(0.78, 0.8, 0.02, 3.8, -1.0, -0.25, W); F.box(5.96, 5.98, 0.02, 3.8, -1.0, -0.25, W); F.box(0.78, 5.98, 3.78, 3.8, -1.0, -0.25, W);
-  leaf(F, 0.86, 1.62, 0.06, 2.55, -0.62, C.dark, [1.45, 2.4]); F.box(0.8, 1.7, 2.55, 2.68, -0.75, -0.56, C.frame);
-  F.patch(0.86, 1.62, 2.68, 3.6, -0.62, 'glass'); F.box(0.8, 1.7, 3.6, 3.8, -0.75, -0.56, C.frame); F.box(0.8, 0.86, 0.06, 3.6, -0.75, -0.56, C.frame);
-  F.box(5.16, 5.96, 2.5, 3.8, -0.98, -0.6, C.frame); F.patch(5.22, 5.9, 0.35, 2.5, -0.72, 'glass');
-  for (const t of [5.16, 5.88]) F.box(t, t + 0.08, 0.06, 2.5, -0.98, -0.64, C.frame);
-  F.box(5.24, 5.88, 0.06, 0.4, -0.9, -0.66, C.frame); F.box(5.24, 5.88, 1.1, 1.18, -0.9, -0.66, C.frame);
-  const s0 = 1.72, s1 = 5.1, so = 0.04;
-  F.box(s0 + 0.04, s1 - 0.04, 0.03, 0.5, -0.95, so - 0.02, C.dark); F.box(s0, s1, 0.5, 0.6, -0.95, so + 0.05, C.frame);
-  F.patch(s0 + 0.06, s1 - 0.06, 0.6, 2.85, so - 0.03, 'glass');
-  F.quad([s0 + 0.03, 0.6, -0.95], [s0 + 0.03, 0.6, so - 0.05], [s0 + 0.03, 2.85, so - 0.05], [s0 + 0.03, 2.85, -0.95], 'glass');
-  F.quad([s1 - 0.03, 0.6, so - 0.05], [s1 - 0.03, 0.6, -0.95], [s1 - 0.03, 2.85, -0.95], [s1 - 0.03, 2.85, so - 0.05], 'glass');
-  for (const t of [s0, s0 + 0.34, 2.75, 3.5, 4.25, s1 - 0.08]) F.box(t, t + 0.08, 0.6, 2.85, so - 0.08, so + 0.02, C.frame);
-  F.box(s0 - 0.02, s1 + 0.02, 2.85, 3.78, -0.95, so + 0.04, C.frame); F.box(s0 - 0.05, s1 + 0.05, 2.82, 2.94, -0.95, so + 0.09, W);
-  strokeLetters(F, 'SOUVENIR & GIFTSHOP', (s0 + s1) / 2, 3.38, so + 0.08, 0.26, C.red, 3.1);
-  // rounded corbels in the porch's top corners
-  for (const k of [-1, 1]) { const x = k < 0 ? 0.78 : 5.98, d = -k; const q: P2[] = [[x, 3.2], [x + d * 0.12, 3.25], [x + d * 0.3, 3.42], [x + d * 0.36, 3.6], [x + d * 0.36, 3.8], [x, 3.8]]; F.slab(d > 0 ? q : q.reverse(), -0.28, 0.06, W); }
+  // --- the wide porch: an open bay, the live shop layer draws the tenant's front in it
+  openShop(F, 0.79, 5.97, [0.1, 3.72], W);
   F.box(0, 0.78, 0, 0.5, 0, 0.06, C.base); F.box(5.98, L, 0, 0.5, 0, 0.06, C.base);
   F.run([[0, 4.25], [0.1, 4.28], [0.24, 4.42], [0.26, 4.52], [0, 4.6]], 0, L, W); F.band(0, L, 3.98, 4.05, 0.03, W);
   // --- first floor
@@ -336,21 +320,19 @@ function no42(b: BuildingTools, a: P2, e: P2) {
     Y.box(-0.18, Y.len + 0.18, HT, HT + 0.1, -0.3, 0.3, G); Y.box(c - 0.35, c + 0.35, HT + 0.1, HT + 0.18, -0.3, 0.26, G);
     F.box(t - 0.6, t + 0.6, HT, HT + 0.18, 0, 0.12, G);
   }
-  // --- the shop: dado, stallriser, one big pane with the pizzeria's name on it, retracted awning, fan of lights under the arch
+  // --- the shop: dado, an open bay for the live shop layer, retracted awning, fan of lights under the arch
   F.box(m0, shop.t - shop.w / 2, 0, 0.86, 0, 0.06, C.dark); F.box(shop.t + shop.w / 2, m1, 0, 0.86, 0, 0.06, C.dark);
   F.box(m0, shop.t - shop.w / 2, 0.86, 2.3, 0, 0.04, G); F.box(shop.t + shop.w / 2, m1, 0.86, 2.3, 0, 0.04, G);
   for (const [t0, t1] of [[0, SIDE[0] - HW], [SIDE[1] + HW, L]]) { F.box(t0, t1, 0, 0.86, 0, 0.05, C.dark); F.box(t0, t1, 0.86, 2.3, 0, 0.035, G); }
   const x0 = shop.t - shop.w / 2, x1 = shop.t + shop.w / 2, z = -0.26;
-  F.box(x0, x1, 0.08, 0.88, z - 0.02, z + 0.12, G); F.box(x0 + 0.15, x1 - 0.15, 0.24, 0.74, z + 0.12, z + 0.15, G); F.box(x0, x1, 0.88, 0.98, z, z + 0.2, G);
-  F.face(outline({...shop, w: shop.w - 0.024, y0: 0.9, y1: shop.y1 - 0.012}), [], z - 0.03, 'glass');
-  for (const t of [x0, x1 - 0.09]) F.box(t, t + 0.09, 0.98, 3.4, z - 0.02, z + 0.08, G);
-  F.box(x0, x1, 3.02, 3.12, z - 0.02, z + 0.08, G); F.box(x0, x1, 3.36, 3.56, z - 0.02, z + 0.12, G);
+  openShop(F, x0 + 0.01, x1 - 0.01, [0.1, 3.3], W);
+  F.face(outline({...shop, w: shop.w - 0.024, y0: 3.4, y1: shop.y1 - 0.012}), [], z - 0.03, 'glass');
+  F.box(x0, x1, 3.31, 3.56, z - 0.02, z + 0.12, G);
   F.box(x0 - 0.1, x1 + 0.1, 3.3, 3.5, 0, 0.2, C.frame); F.box(SIDE[0] - 0.75, x0 - 0.16, 3.3, 3.5, 0.24, 0.42, C.frame);
   for (const [t, y] of [[-0.95, 4.02], [-0.32, 4.24], [0.32, 4.24], [0.95, 4.02]]) F.box(CX + t - 0.045, CX + t + 0.045, 3.56, y, z - 0.02, z + 0.07, G);
   F.box(CX - 0.95, CX + 0.95, 3.6, 3.68, z - 0.02, z + 0.07, G);
   { const inner = hole(CX, shop.w - 0.2, 3.5, shop.y1 - 0.1, 0.72); F.face(outline(hole(CX, shop.w, 3.42, shop.y1, shop.rise)), [outline(inner)], z + 0.05, G); }
   F.hood(shop, W, 0.16, 0.05, 0.03);
-  strokeLetters(F, 'PIZZA', CX, 2.25, z + 0.03, 0.28, C.letter, 1.2); strokeLetters(F, 'BEPPE', CX, 1.78, z + 0.03, 0.28, C.letter, 1.2);
   // --- three sashes in one wide opening under the bay
   F.box(trio.t - 1.3, trio.t + 1.3, 5.15, 7.42, -0.34, -0.3, W);
   for (const k of [-1, 0, 1]) sash(F, hole(CX + k * 0.87, 0.74, 5.17, 7.2), {...SASH42, split: 6.45, depth: 0.24, upper: [4, 3]});

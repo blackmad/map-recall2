@@ -2117,8 +2117,8 @@
       "dateSource": "asset-update"
     },
     "de-bazel": {
-      "updatedAt": "2026-12-22T17:30:36.496Z",
-      "version": "eddd08113b36fb89",
+      "updatedAt": "2026-12-22T18:02:28.624Z",
+      "version": "bec2942962ca5174",
       "dateSource": "asset-update"
     },
     "de-bazel.lod1": {
@@ -2127,8 +2127,8 @@
       "dateSource": "asset-update"
     },
     "de-bazel.lod2": {
-      "updatedAt": "2026-12-22T17:34:36.976Z",
-      "version": "afae0749f121a5a5",
+      "updatedAt": "2026-12-22T17:36:02.900Z",
+      "version": "22b23d93671f64a2",
       "dateSource": "asset-update"
     },
     "de-beurs-van-berlage": {
@@ -2372,8 +2372,8 @@
       "dateSource": "asset-update"
     },
     "de-makroon": {
-      "updatedAt": "2026-12-22T17:30:40.380Z",
-      "version": "95bc0d78c6d53860",
+      "updatedAt": "2026-12-22T18:03:13.352Z",
+      "version": "69314119168e1ef1",
       "dateSource": "asset-update"
     },
     "de-makroon.lod1": {
@@ -2382,8 +2382,8 @@
       "dateSource": "asset-update"
     },
     "de-makroon.lod2": {
-      "updatedAt": "2026-12-22T17:34:43.472Z",
-      "version": "17c5c3abc6db84f9",
+      "updatedAt": "2026-12-22T17:36:06.940Z",
+      "version": "c02e367716e781ba",
       "dateSource": "asset-update"
     },
     "de-mirandabad": {
@@ -9877,8 +9877,13 @@
       "dateSource": "asset-update"
     },
     "pentagon.lod1": {
-      "updatedAt": "2026-12-22T17:35:10.256Z",
-      "version": "a8d38d0e515ca5ba",
+      "updatedAt": "2026-12-22T17:35:59.828Z",
+      "version": "55a723d7c5d6d3b1",
+      "dateSource": "asset-update"
+    },
+    "pentagon.lod2": {
+      "updatedAt": "2026-12-22T17:36:08.368Z",
+      "version": "9bb3ff05c36530b4",
       "dateSource": "asset-update"
     },
     "perdu": {
@@ -10382,8 +10387,8 @@
       "dateSource": "asset-update"
     },
     "raadhuisstraat-38-50": {
-      "updatedAt": "2026-12-22T17:32:39.608Z",
-      "version": "e0d2a2725261f7a3",
+      "updatedAt": "2026-12-22T18:03:54.880Z",
+      "version": "916cada3fd08a88c",
       "dateSource": "asset-update"
     },
     "raadhuisstraat-38-50.lod1": {
@@ -11342,8 +11347,8 @@
       "dateSource": "asset-update"
     },
     "sint-jacob-plantage.lod2": {
-      "updatedAt": "2026-12-22T17:34:48.416Z",
-      "version": "bcd4f53eec7e946f",
+      "updatedAt": "2026-12-22T17:36:11.836Z",
+      "version": "f02f3b2a790d3e05",
       "dateSource": "asset-update"
     },
     "sint-jorishof": {

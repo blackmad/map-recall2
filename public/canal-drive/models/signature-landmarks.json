@@ -41243,7 +41243,7 @@
         "source": "PDOK BAG 0363100012165077 footprint and 3DBAG LoD2.2 surfaces, native east/south metres from the footprint vertex mean."
       },
       "materialOverrides": {
-        "brick": "#927e71",
+        "brick": "#7c685c",
         "stone": "#c2b8a6",
         "ochre": "#b8ad9b",
         "concrete": "#94897a",
@@ -41421,14 +41421,14 @@
       "bytes": 440480,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "eddd08113b36fb89",
+        "sourceHash": "bec2942962ca5174",
         "buildVersion": 3,
-        "bytes": 387904,
+        "bytes": 387908,
         "triangles": 31366,
         "far": true
       },
       "lod2": {
-        "sourceHash": "eddd08113b36fb89",
+        "sourceHash": "bec2942962ca5174",
         "buildVersion": 6,
         "bytes": 27368,
         "triangles": 1006,
@@ -78941,7 +78941,7 @@
       "heightMetres": 23.8,
       "bagYear": 2015,
       "materialOverrides": {
-        "brick": "#9c8472",
+        "brick": "#87705f",
         "ochre": "#ece3c4",
         "concrete": "#b3bfc1",
         "greyBrick": "#667073",
@@ -79182,14 +79182,14 @@
       "bytes": 447424,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "95bc0d78c6d53860",
+        "sourceHash": "69314119168e1ef1",
         "buildVersion": 3,
         "bytes": 260656,
         "triangles": 16258,
         "far": true
       },
       "lod2": {
-        "sourceHash": "95bc0d78c6d53860",
+        "sourceHash": "69314119168e1ef1",
         "buildVersion": 6,
         "bytes": 21568,
         "triangles": 703,
@@ -291054,20 +291054,20 @@
         "depthMetres": 53.01562023162842,
         "depthCoverage": 1.0021856376489304
       },
-      "triangles": 18598,
-      "bytes": 252888,
+      "triangles": 17998,
+      "bytes": 245312,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "e0d2a2725261f7a3",
+        "sourceHash": "916cada3fd08a88c",
         "buildVersion": 2,
-        "bytes": 97528,
-        "triangles": 5095
+        "bytes": 96380,
+        "triangles": 5003
       },
       "lod2": {
-        "sourceHash": "e0d2a2725261f7a3",
+        "sourceHash": "916cada3fd08a88c",
         "buildVersion": 6,
-        "bytes": 15960,
-        "triangles": 480,
+        "bytes": 15808,
+        "triangles": 470,
         "cap": 480
       }
     },

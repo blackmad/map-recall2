@@ -7,6 +7,7 @@
  */
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
+import {declareRetailBay, RETAIL_BAY_DEPTH_M} from './hand-block-kit';
 
 export type Col = Parameters<BuildingTools['add']>[1];
 export type P2 = [number, number];
@@ -263,4 +264,15 @@ export function strokeLetters(f: Front, text: string, t: number, y: number, o: n
       f.face([[p[0] - dx * e + dy, p[1] - dy * e - dx], [q[0] + dx * e + dy, q[1] + dy * e - dx], [q[0] + dx * e - dy, q[1] + dy * e + dx], [p[0] - dx * e - dy, p[1] - dy * e + dx]], [], o, c);
     }
   });
+}
+
+/** An open retail bay in a front whose wall already carries the hole: the lined void from t0 to t1 and its sidecar record (hand-block-kit
+ * `faceRetailBay` for a `Front`); the live shop layer draws the tenant's front in it. */
+export function openShop(f: Front, t0: number, t1: number, [y0, y1]: [number, number], wallCol: Col, depth = RETAIL_BAY_DEPTH_M) {
+  const v: Col = 'voidLining', d = -depth;
+  f.patch(t0, t1, y0, y1, d, v);
+  f.quad([t0, y0, d], [t0, y0, 0], [t0, y1, 0], [t0, y1, d], v); f.quad([t1, y0, 0], [t1, y0, d], [t1, y1, d], [t1, y1, 0], v);
+  f.quad([t0, y0, 0], [t0, y0, d], [t1, y0, d], [t1, y0, 0], v); f.quad([t0, y1, d], [t0, y1, 0], [t1, y1, 0], [t1, y1, d], v);
+  const a = f.at(t0), b = f.at(t1), o = f.at(t0, 1);
+  declareRetailBay({front: null, s: [t0, t1], a, b, n: [o[0] - a[0], o[1] - a[1]], y0, y1, depthM: depth, askedDepthM: depth, wallCol});
 }
