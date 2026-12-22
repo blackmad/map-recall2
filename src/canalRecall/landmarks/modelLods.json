@@ -12260,16 +12260,30 @@
   }
  },
  "clercq-79-93": {
-  "sourceHash": "5665d7d4ee3585a4",
+  "sourceHash": "19f190e59f70d3b2",
   "buildVersion": 3,
   "bytes": 178876,
   "triangles": 9836,
   "far": true,
   "lod2": {
-   "sourceHash": "5665d7d4ee3585a4",
+   "sourceHash": "19f190e59f70d3b2",
    "buildVersion": 6,
-   "bytes": 18228,
-   "triangles": 573,
+   "bytes": 18652,
+   "triangles": 575,
+   "cap": 600
+  }
+ },
+ "clercq-111-129": {
+  "sourceHash": "3adeb800ad8cca11",
+  "buildVersion": 3,
+  "bytes": 203048,
+  "triangles": 11933,
+  "far": true,
+  "lod2": {
+   "sourceHash": "3adeb800ad8cca11",
+   "buildVersion": 6,
+   "bytes": 19760,
+   "triangles": 557,
    "cap": 600
   }
  }

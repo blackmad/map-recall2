@@ -7,7 +7,7 @@
  */
 import type {BuildingTools} from './cultural-builders';
 import type {P2} from './hand-block-kit';
-import {archedLight, archRing, balcony, balconyDoors, bands, bayWindow, blockBody, brickFront, dormer, downpipe, gable, mansard, Pen, railing, rect, sashWindow, springers, tripleDoors,
+import {archedLight, archRing, balcony, balconyDoors, bands, bayWindow, blockBody, brickFront, dormer, downpipe, gable, hip, mansard, Pen, railing, rect, sashWindow, springers, tripleDoors,
   type Col, type HouseFrame, type Look, type Pt, type Slope} from './amsterdam-1900/pieces';
 import {cheeks, clip, doors, FOOT, ground, length, plinth, point, S, type Ground} from './clercq-95-builder';
 import source from './clercq-79-93-footprints.json';
@@ -16,7 +16,7 @@ const K: Look = {wall: 'brick', arch: 'greyBrick', frame: 'frame', sash: 'frame'
 const RED: Look = {...K, roof: 'red'};
 const STONE: Col = 'stone', PAINT: Col = 'white', GREY: Col = 'concrete', DOOR: Col = 'green';
 const BANDS = [4.42, 6.05, 7.7, 9.35, 10.95, 12.55];
-const E = 14.4, ROOF: Slope = {eaves: E, roof: 16.15, lean: 0.95};
+const EAVES = 14.4, E = EAVES, ROOF: Slope = {eaves: E, roof: 16.15, lean: 0.95};
 
 /** A plain window under a flat brick lintel. */
 const flat = (p: Pen, holes: Pt[][], t: number, w = 0.98, floors = S) => floors.forEach(s => sashWindow(p, holes, K, {t, w, ...s, rise: 0.03, ring: {th: 0.24, reach: w / 2 + 0.02}}));
@@ -30,7 +30,7 @@ function blind(p: Pen, holes: Pt[][], t: number, w = 0.9) {
 }
 // 'ochre' is the off-white of eaves and dormers: 'white' and 'frame' are read as windows by the openings check
 /** The white eaves of this row: a deep gutter on small white blocks, a toothed brick course under it. */
-function eaves(p: Pen, t0: number, t1: number) {
+export function eaves(p: Pen, t0: number, t1: number, E = EAVES) {
   p.run([[0, E - 0.34], [0.3, E - 0.34], [0.44, E - 0.12], [0.44, E], [0, E]], t0, t1, 'ochre');
   for (let i = 0, n = Math.max(1, Math.round((t1 - t0) / 1.0)); i < n; i++) { const x = t0 + (t1 - t0) * (i + 0.5) / n; p.box(x - 0.05, x + 0.05, E - 0.46, E - 0.34, 0, 0.3, 'ochre'); }
   p.box(t0, t1, E - 0.62, E - 0.34, 0, 0.07, K.arch);
@@ -71,9 +71,9 @@ function arched(b: BuildingTools, f: HouseFrame, o: {m: number; win: number; bay
   body(b, f);
 }
 /** The cheeks and flat roof of a brick attic standing on the front. */
-function attics(p: Pen, l: number, r: number, y: number) {
-  p.quad([l, E - 0.2, -2.2], [l, E - 0.2, 0], [l, y, 0], [l, y, -2.2], K.wall);
-  p.quad([r, E - 0.2, 0], [r, E - 0.2, -2.2], [r, y, -2.2], [r, y, 0], K.wall);
+export function attics(p: Pen, l: number, r: number, y: number, E = EAVES, wall: Col = K.wall) {
+  p.quad([l, E - 0.2, -2.2], [l, E - 0.2, 0], [l, y, 0], [l, y, -2.2], wall);
+  p.quad([r, E - 0.2, 0], [r, E - 0.2, -2.2], [r, y, -2.2], [r, y, 0], wall);
   p.quad([l, y - 0.05, 0], [r, y - 0.05, 0], [r, y - 0.05, -2.2], [l, y - 0.05, -2.2], 'copper');
 }
 
@@ -140,12 +140,12 @@ export function buildClercq79Row(_w: number, _d: number, b: BuildingTools) {
   {
     const back: P2 = R[0][7], cut0: P2 = R[0][10], P = meet(at[0], at[1], back, cut0), p = new Pen(b, {a: P, b: at[1]}), W = length(p.f), d = W - length(f(0)), holes: Pt[][] = [];
     flat(p, holes, d + 0.5, 0.98, [S[2]]); doors(p, holes, d + 2.42, 1.0, 2.15); flat(p, holes, d + 4.27, 0.96);
-    sheet(p, 0, W, holes); eaves(p, 0, W); mansard(p, K, ROOF, [[0.9, W]]); dormer(p, {...K, trim: 'ochre'}, ROOF, {t: d + 3.3, w: 1.25, y0: 14.45, y1: 15.95});
+    sheet(p, 0, W, holes); eaves(p, 0, W); mansard(p, K, ROOF, [[ROOF.lean, W]]); hip(p, K, ROOF, 0, ROOF.lean); dormer(p, {...K, trim: 'ochre'}, ROOF, {t: d + 3.3, w: 1.25, y0: 14.45, y1: 15.95});
     ground(p, W, {paint: [[d, W]], shops: [{t0: d + 1.2, t1: d + 3.62, y0: 0.75, y1: 3.0, col: PAINT, fascia: 0.55}], doors: [{t0: d + 4.15, t1: d + 4.95, leaf: PAINT}]}, d);
     oriel(b, {a: cut0, b: at[0]}, 0.85, {paint: 'ochre', leaf: PAINT});
     const s = new Pen(b, {a: back, b: P}), L = length(s.f), T = 6.15, v: Pt[][] = [], main = point(back, P, T), rear: P2 = [-1.55, 3.9];
     for (const t of [7.2, 9.9, 12.5, 14.8]) flat(s, v, t);
-    sheet(s, T, L, v); eaves(s, T, L); mansard(s, K, ROOF, [[T, L - 0.9]]);
+    sheet(s, T, L, v); eaves(s, T, L); mansard(s, K, ROOF, [[T, L - ROOF.lean]]); hip(s, K, ROOF, L, L - ROOF.lean);
     stack(s, 7.95, 9.15); stack(s, 17.1, 18.5, 17.3);
     const side = L - length({a: cut0, b: P});
     ground(s, side, {street: 'Bilderdijkkade', paint: [[T, side]], shops: [{t0: 12.9, t1: 15.0, y0: 0.6, y1: 2.75, col: PAINT, fascia: 0.2}, {t0: 16.6, t1: 18.8, y0: 0.6, y1: 2.75, col: PAINT, fascia: 0.2}],
@@ -170,12 +170,12 @@ export function buildClercq79Row(_w: number, _d: number, b: BuildingTools) {
   {
     const cut1: P2 = R[7][2], end: P2 = R[7][3], P = meet(at[7], at[8], end, cut1), p = new Pen(b, {a: at[7], b: P}), W = length(p.f), w0 = length(f(7)), holes: Pt[][] = [];
     flat(p, holes, 1.4, 0.92); doors(p, holes, 3.2, 1.02, 2.15); flat(p, holes, 5.08, 0.96, [S[2]]);
-    sheet(p, 0, W, holes); eaves(p, 0, W); mansard(p, RED, ROOF, [[0, W - 0.9]]); dormer(p, {...RED, trim: 'ochre'}, ROOF, {t: 2.4, w: 1.25, y0: 14.45, y1: 15.95});
+    sheet(p, 0, W, holes); eaves(p, 0, W); mansard(p, RED, ROOF, [[0, W - ROOF.lean]]); hip(p, RED, ROOF, W, W - ROOF.lean); dormer(p, {...RED, trim: 'ochre'}, ROOF, {t: 2.4, w: 1.25, y0: 14.45, y1: 15.95});
     ground(p, w0, {paint: [[0, w0]], col: GREY, shops: [{t0: 1.05, t1: 4.1, y0: 0.7, y1: 2.85, col: GREY, fascia: 0.75}]});
     oriel(b, {a: at[8], b: cut1}, 1.15, {paint: GREY, leaf: GREY});
     const s = new Pen(b, {a: P, b: end}), L = length(s.f), d = length({a: P, b: cut1}), v: Pt[][] = [];
     for (const t of [5.0, 7.4, 10.2]) flat(s, v, d + t);
-    sheet(s, 0, L, v); eaves(s, 0, L); mansard(s, RED, ROOF, [[0.9, L]]); stack(s, d + 1.05, d + 2.4, 17.4);
+    sheet(s, 0, L, v); eaves(s, 0, L); mansard(s, RED, ROOF, [[ROOF.lean, L]]); hip(s, RED, ROOF, 0, ROOF.lean); stack(s, d + 1.05, d + 2.4, 17.4);
     ground(s, L, {street: 'Elisabeth Wolffstraat', paint: [[d, L]], col: GREY, shops: [{t0: d + 1.2, t1: d + 5.3, y0: 0.7, y1: 3.0, col: GREY, fascia: 0.5}, {t0: d + 6.7, t1: d + 9.7, y0: 0.7, y1: 3.0, col: GREY, fascia: 0.5}]}, d);
     s.run([[0, 3.6], [1.3, 3.4], [1.3, 3.25], [0, 3.45]], d + 0.8, L - 0.2, 'dark');
     blockBody(b, [at[7], P, end, R[7][4]], [0, 1], HOUSE, K.wall, 'copper');

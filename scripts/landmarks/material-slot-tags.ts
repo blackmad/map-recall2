@@ -180,6 +180,27 @@ const LOOY_TAGS: Readonly<Record<string, SlotTag>> = {
   bronze: {slot: 'door', measured: '#2c4a3e', why: 'the dark green portiek doors and bell panels'},
   dark: {slot: 'paint', measured: '#1e1d1c', why: 'the iron gates of the gateway'},
 };
+/** De Clercqstraat 111-129 (1911, clercq-111-builder.ts). Set by eye beside nos. 79-109 on the panoramas of 2025-06-18 and 2025-07-31. */
+const CLERCQ_111_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#77655c', why: 'the brown fronts of nos. 115 to 123 and 127, arches of the darker ones'},
+  greyBrick: {slot: 'brick', measured: '#66564f', why: 'the darker fronts of nos. 111, 113 and 125, arches of the brown ones'},
+  red: {slot: 'paint', measured: '#94413d', why: 'the red shop front of no. 125 and the red of the cafe awning'},
+  blue: {slot: 'paint', measured: '#3f7a5c', why: 'the green of the cafe awning'},
+  bronze: {slot: 'roofTile', measured: '#7b5549', why: 'brown red tiles of nos. 113 and 115'},
+  slate: {slot: 'slate', measured: '#4a4a4b', why: 'the dark mansards'},
+  sandstone: {slot: 'paint', measured: '#8a5f45', why: 'the brown timber shop front of no. 111'},
+  gold: {slot: 'brick', measured: '#a08d68', why: 'small yellow brick blocks beside the windows'},
+  ochre: {slot: 'paint', measured: '#dfdccf', why: 'white eaves, dormers and curved gable cornices'},
+  white: {slot: 'paint', measured: '#e4e1d6', why: 'painted shop fronts'},
+  frame: {slot: 'frame', measured: '#e2e0d4', why: 'window frames'},
+  green: {slot: 'paint', measured: '#2b3230', why: 'house doors'},
+  copper: {slot: 'slate', measured: '#55565a', why: 'flat roofs, the dark of the stair halls'},
+  stone: {slot: 'stone', measured: '#a5a49c', why: 'grey stone blocks, sills, balcony slabs'},
+  concrete: {slot: 'paint', measured: '#4a4e52', why: 'grey shop fronts, plinths, stair treads'},
+  dark: {slot: 'paint', measured: '#1f2422', why: 'ironwork'},
+  pink: {slot: 'slate', measured: '#938974', why: 'lead edge along the flat roofs'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 /** De Clercqstraat 79-93 (1905, clercq-79-builder.ts). Set by eye beside nos. 95-109 on the same panoramas. */
 const CLERCQ_79_TAGS: Readonly<Record<string, SlotTag>> = {
   brick: {slot: 'brick', measured: '#77655c', why: 'the eight brown fronts of 1905'},
@@ -1706,6 +1727,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'clercq-24-40': CLERCQ_ROW_TAGS,
   'clercq-95-109': CLERCQ_95_TAGS,
   'clercq-79-93': CLERCQ_79_TAGS,
+  'clercq-111-129': CLERCQ_111_TAGS,
   'looy-hugo-de-grootkade': LOOY_TAGS,
   'looy-van-reigersbergenstraat': LOOY_TAGS,
   'looy-van-houweningenstraat': LOOY_TAGS,

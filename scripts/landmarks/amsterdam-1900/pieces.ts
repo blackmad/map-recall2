@@ -448,3 +448,54 @@ export function brickFront(p: Pen, k: Look, outline: Pt[], holes: Pt[][]) {
   p.face(outline, holes, 0, k.wall);
   for (const h of holes) reveal(p, h, 0.24, k.wall);
 }
+
+/** Small panes in a window's upper light: `posts` uprights and one bar across. `light` is the upper light's height where doors fix it. */
+export function glazingBars(p: Pen, k: Look, s: {t: number; w: number; sill: number; head: number}, light?: number, posts = 2) {
+  const y0 = s.head - (light ?? (s.head - s.sill) * 0.315) + 0.04, y1 = s.head - 0.12, a = s.t - s.w / 2 + 0.12, z = s.t + s.w / 2 - 0.12, o = -D - 0.06;
+  for (let i = 1; i <= posts; i++) { const x = a + (z - a) * i / (posts + 1); p.face(rect(x - 0.018, x + 0.018, y0, y1), [], o, k.sash); }
+  p.face(rect(a, z, (y0 + y1) / 2 - 0.018, (y0 + y1) / 2 + 0.018), [], o, k.sash);
+}
+
+/** The white cornice bent over a gable of width `w`: a deep arched band with level ends, on small consoles. */
+export function curvedCornice(p: Pen, c: Col, s: {t: number; w: number; side: number; crown: number}) {
+  const {t, w, side, crown} = s, over = 0.26, W = w + 2 * over, lift = 0.02, low = archPoints(t, W, side + lift, crown + lift), high = archPoints(t, W, side + 0.3, crown + 0.3);
+  p.slab([...low, ...[...high].reverse()], -0.35, 0.42, c, [], {back: true});
+  const a = low.map(q => [q[0], q[1] - 0.14] as Pt);
+  p.slab([...a, ...[...low].reverse()], 0, 0.2, c);
+  for (const q of a.filter((_, i) => i % 2 === 1)) p.box(q[0] - 0.05, q[0] + 0.05, q[1] - 0.3, q[1] + 0.02, 0, 0.14, c);
+}
+
+/**
+ * An open brick arch with the stairs to the homes above, and two small arched openings over it. Two neighbours often share one: each house then draws the half
+ * on its own side of the party wall (`at` right or left, `t` the wall). Adds the openings above y = 4 to `holes` and returns the one below for the ground storey.
+ */
+export function stairPorch(p: Pen, holes: Pt[][], k: Look, s: {at: 'left' | 'right' | 'middle'; t: number; w: number}): Pt[][] {
+  const {t, w} = s, F = 4, crown = F + 0.42, e = 0.001, a = s.at === 'left' ? t + e : t - w / 2, z = s.at === 'right' ? t - e : t + w / 2, cut = (q: Pt[]) => q.map(([x, y]) => [Math.max(a, Math.min(z, x)), y] as Pt).filter((v, i, l) => !i || Math.hypot(v[0] - l[i - 1][0], v[1] - l[i - 1][1]) > 1e-4);
+  const inner = archPoints(t, w, F + e, crown), keep = (l: Pt[], m = 0) => l.filter(q => q[0] >= a - m - 1e-6 && q[0] <= z + m + 1e-6);
+  const arc = cut([...(s.at === 'left' ? [[a, crown] as Pt] : []), ...keep(inner), ...(s.at === 'right' ? [[z, crown] as Pt] : [])]);
+  holes.push([...(s.at === 'left' ? [[a, F + e] as Pt] : []), ...arc, ...(s.at === 'right' ? [[z, F + e] as Pt] : [])]);
+  // the arch's brick band
+  const outer = archPoints(t, w + 0.44, F + e, crown + 0.2), oa = s.at === 'left' ? a : a - 0.22, oz = s.at === 'right' ? z : z + 0.22, o = outer.filter(q => q[0] >= oa - 1e-6 && q[0] <= oz + 1e-6);
+  p.slab([...arc, ...[...(s.at === 'left' ? [[a, crown + 0.2] as Pt] : []), ...o, ...(s.at === 'right' ? [[z, crown + 0.2] as Pt] : [])].reverse()], 0, 0.04, k.arch);
+  for (const x of [...(s.at === 'left' ? [] : [a - 0.24]), ...(s.at === 'right' ? [] : [z])]) for (const y of [3.0, 3.72]) p.box(x, x + 0.24, y, y + 0.28, 0, 0.05, k.sill);
+  // the stair hall: brick sides, a dark end, steps climbing away from the street
+  const B = -3.7;
+  if (s.at !== 'left') p.box(a - 0.04, a, 0, crown, B, -0.001, k.wall);
+  if (s.at !== 'right') p.box(z, z + 0.04, 0, crown, B, -0.001, k.wall);
+  p.box(a, z, crown, crown + 0.04, B, -0.001, k.wall); p.box(a, z, 0, crown, B - 0.05, B, 'copper');
+  for (let i = 0; i < 15; i++) { const y = i * 0.24, o = -0.12 - y; p.face(rect(a, z, y, y + 0.24), [], o, 'concrete'); p.quad([a, y + 0.24, o], [z, y + 0.24, o], [z, y + 0.24, o - 0.24], [a, y + 0.24, o - 0.24], k.sill); }
+  // the two small openings above
+  for (const c of s.at === 'middle' ? [t] : [s.at === 'left' ? t + 0.4 : t - 0.4]) {
+    const h: Hole = {t: c, w: s.at === 'middle' ? 0.8 : 0.5, sill: 4.88, spring: 5.6, crown: 5.84}, r = holeRing(h);
+    holes.push(r); archRing(p, h, k.arch, {th: 0.14}); p.face(r, [], -0.6, 'copper'); reveal(p, r, 0.6, k.wall);
+    p.box(c - h.w / 2 - 0.08, c + h.w / 2 + 0.08, 4.78, 4.88, 0, 0.06, k.sill);
+  }
+  p.box(s.at === 'left' ? a : a - 0.15, s.at === 'right' ? z : z + 0.15, 6.1, 6.24, 0, 0.1, k.sill);
+  return [rect(a, z, e, F - e)];
+}
+
+/** The slope's own corner where two mansards meet at a street corner: from the eaves at `t` back to `to`, where the straight part starts. */
+export function hip(p: Pen, k: Look, s: Slope, t: number, to: number) {
+  const a: [number, number, number] = [t, s.eaves, 0], z: [number, number, number] = [to, s.eaves, 0], top: [number, number, number] = [to, s.roof, -s.lean];
+  p.tris(to > t ? [a, z, top] : [z, a, top], k.roof);
+}

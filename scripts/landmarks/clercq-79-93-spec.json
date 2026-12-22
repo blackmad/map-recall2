@@ -3,6 +3,10 @@
  "name": "De Clercqstraat 79-93",
  "heightMetres": 18.2,
  "bagYear": 1905,
+ "extraSuppressOsmIds": [
+  "w276302812",
+  "w276303649"
+ ],
  "galleryView": {
   "theta": 0.6,
   "phi": 1.2

@@ -38,13 +38,14 @@ export function doors(p: Pen, holes: Pt[][], t: number, w = 1.12, wide = 1.8, fl
 
 interface Shop {t0: number; t1: number; y0: number; y1: number; col: Col; fascia?: number; blocks?: boolean}
 interface Door {t0: number; t1: number; hood?: boolean; leaf?: Col}
-export interface Ground {paint?: Pt[]; col?: Col; shops?: Shop[]; doors?: Door[]; windows?: {t: number; w: number; sill: number; head: number; arch?: boolean}[]; street?: string}
+export interface Ground {paint?: Pt[]; col?: Col; shops?: Shop[]; doors?: Door[]; windows?: {t: number; w: number; sill: number; head: number; arch?: boolean}[]; street?: string; /** openings drawn elsewhere, such as a stair porch */ open?: Pt[][]}
 /** The ground storey: brick, painted where the photos show paint, a dark plinth, the shop's opening and the arched house doors. */
 export function ground(p: Pen, W: number, g: Ground, t0 = 0) {
   const holes: Pt[][] = [];
   for (const d of g.doors ?? []) archedDoor(p, holes, K, {t0: d.t0, t1: d.t1, hood: d.hood, leaf: d.leaf ?? DOOR, tile: TILE, stone: STONE});
   for (const w of g.windows ?? []) { sashWindow(p, holes, K, {...w, rise: w.arch === false ? 0.03 : 0.3, fill: TILE, ring: {th: 0.16}}); if (w.arch !== false) springers(p, {t: w.t, w: w.w, sill: w.sill, spring: w.head + 0.04, crown: w.head + 0.34}, STONE); }
   const doorsAndWindows = [...holes];
+  holes.push(...g.open ?? []);
   for (const s of g.shops ?? []) holes.push(rect(s.t0, s.t1, s.y0, s.y1));
   p.face(rect(t0, W, 0, FOOT), holes, 0, K.wall);
   for (const h of doorsAndWindows) cheeks(p, h);

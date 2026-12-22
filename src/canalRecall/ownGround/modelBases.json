@@ -6,6 +6,7 @@
 "byzantium":{"lift":0.26,"gx":0.0024,"gy":0.0153},
 "cafe-riche-rokin":{"lift":0.23,"gx":0,"gy":0},
 "clercq-24-40":{"lift":0.16,"gx":0.0139,"gy":0.005},
+"clercq-111-129":{"lift":0.18,"gx":-0.0138,"gy":0.0208},
 "clercq-79-93":{"lift":0.29,"gx":0.0081,"gy":0.0247},
 "clercq-95-109":{"lift":0.04,"gx":-0.0062,"gy":0.0146},
 "de-ceuvel":{"lift":0.99,"gx":0,"gy":0},
