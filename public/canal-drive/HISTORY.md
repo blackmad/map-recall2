@@ -1,5 +1,30 @@
 # Canal Recall — what is built
 
+## Notes nobody owned: a false alley, petrol stations, and land under bridges (2026-12-22)
+
+Eight of David's older notes had no owner. Four were already right (the quay wall at Prins Hendrikkade, the WorkCycles bikes, Sweets hotel, the hitch
+notes he withdrew). The other faults were traced to a cause and counted over the city; each count is a gate that may only fall.
+
+- **"Is there really an alley here?" (5f6f820c, Prinsengracht 330; `check:shared-outlines`, `check:hidden-houses`):** no. When the register splits one
+  pand into two or three, 3DBAG files the old outline under every new id. The game drew one wide house, and a landmark standing on one of them hid the
+  others (`covers.json`): a gap in the row. Herengracht 176 had a wider one. 21 groups (53 pands) now have the register's own outlines
+  (`src/canalRecall/sharedOutlines.ts`, `scripts/split-shared-outlines.ts`), nine groups overlap in the register too or name a pand that is gone.
+  `build-covers.ts` also no longer covers a pand the model hardly touches (`TOUCH_SHARE`): one OSM id can name two houses, and the centre of an L-shaped
+  house can lie next door. That took four pands off the list; the game drew those already. `check:hidden-houses` measures the ground under each hidden
+  pand that no model stands on: 22 pands of 5,250 are left, judged in TODO.
+- **"Is there really a petrol station here?" (06126adc, Marnixstraat; `check:fuel-stations`):** yes, an Esso. The register holds the kiosk, never the
+  roof over the pumps, so every station in the city was a small house beside an empty yard. The BGT has the roofs ("overkapping", above ground level):
+  56 of them stand at an OSM fuel station inside our tiles. `src/canalRecall/fuelStations.ts` draws each as tile features: roof, the brand's bands,
+  posts, islands, pumps, so they bake and fade like houses (`?fuelStations=0` off). Outline and height (AHN, 52 of 56; the others 5.1 m) are measured,
+  the liveries read by eye from street panoramas of 51; where the posts and pumps stand is assumed. OSM's other stations have no roof in
+  the BGT and are not drawn.
+- **"I unexpectedly turned back into a bike when I passed under this bridge" (b1da7fb7, Wielingenstraat; `check:under-bridges`):** he was sailing. The
+  map's water polygons stop at some bridges, so `isWater` said land there, and Free Ride lands a vessel at any bank beside a street: the bridge itself.
+  Earlier attempts rode over the bridge by bike and car and saw nothing. 178 of 1,076 bridges over a named water had such a hole, 35 have one now.
+  `ownMap/underBridges.ts` finds each dry stretch of a waterway with water at both ends and a bridge over it, and adds the channel to
+  `overview.json.gz` (`underBridges`, read by `isWater`, not drawn). A dam or culvert without a bridge stays land.
+- White dots (828f903e) are not in today's picture at that place and could not be reproduced.
+
 ## Random rides, round 4, and checks that only let faults fall (2026-12-22)
 
 David: "keep riding the city looking for faults, keep building up self-policing gates". 29 random streets (seed 20261). Shop, sign and ground faults
