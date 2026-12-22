@@ -551,6 +551,13 @@
      "buildVersion": 4,
      "bytes": 42240,
      "triangles": 1436
+    },
+    "kitRetail": {
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-haarlemmer-1-17.kr.glb?asset=bed3625ab84e604f",
+     "sha256": "bed3625ab84e604fc903662a2d6a359bc0ecff016a9570b447dc7c3a4802e751",
+     "bytes": 242992,
+     "triangles": 9392,
+     "asOf": "2026-11-14"
     }
    }
   }

@@ -471,6 +471,13 @@
      "buildVersion": 4,
      "bytes": 39352,
      "triangles": 1479
+    },
+    "kitRetail": {
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-heije-76-94.kr.glb?asset=9be080ea88a7344b",
+     "sha256": "9be080ea88a7344b015a3aa2cac7b60fd581bcfb7299093ae9a53797852ad44a",
+     "bytes": 381756,
+     "triangles": 17771,
+     "asOf": "2026-11-14"
     }
    }
   }

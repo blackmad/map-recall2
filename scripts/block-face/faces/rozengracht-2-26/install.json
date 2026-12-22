@@ -931,6 +931,13 @@
      "buildVersion": 4,
      "bytes": 41560,
      "triangles": 1464
+    },
+    "kitRetail": {
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-rozengracht-2-26.kr.glb?asset=908d44dc34976c55",
+     "sha256": "908d44dc34976c5528e404029bfc2ccc4c1e8dffb62e7080f465847182f78dbf",
+     "bytes": 359176,
+     "triangles": 14493,
+     "asOf": "2026-11-14"
     }
    }
   }

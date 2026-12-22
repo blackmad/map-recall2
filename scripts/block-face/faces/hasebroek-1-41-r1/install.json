@@ -510,6 +510,13 @@
      "buildVersion": 4,
      "bytes": 39020,
      "triangles": 1185
+    },
+    "kitRetail": {
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hasebroek-1-41-r1.kr.glb?asset=346da9dd218ca904",
+     "sha256": "346da9dd218ca904334fe7940d55c9b7fcda748f63c034ef248f30c3e48028e3",
+     "bytes": 293464,
+     "triangles": 12088,
+     "asOf": "2026-11-14"
     }
    }
   }

@@ -687,6 +687,13 @@
      "buildVersion": 4,
      "bytes": 37456,
      "triangles": 1457
+    },
+    "kitRetail": {
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bilder-161259-236206.kr.glb?asset=29da9303338a2813",
+     "sha256": "29da9303338a2813b909fef9458e4586eb3aee69e0e471f955286587cfe6711c",
+     "bytes": 285816,
+     "triangles": 11997,
+     "asOf": "2026-11-14"
     }
    }
   }

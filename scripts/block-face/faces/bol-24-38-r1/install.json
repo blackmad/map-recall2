@@ -270,6 +270,13 @@
      "buildVersion": 4,
      "bytes": 37108,
      "triangles": 1496
+    },
+    "kitRetail": {
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bol-24-38-r1.kr.glb?asset=b0cc2f7b56630adc",
+     "sha256": "b0cc2f7b56630adc206d3e2ea2000ee20d87bf63a30a9dffb66bccd10ac1c03b",
+     "bytes": 81516,
+     "triangles": 2385,
+     "asOf": "2026-11-14"
     }
    }
   }

@@ -636,6 +636,13 @@
      "buildVersion": 4,
      "bytes": 39312,
      "triangles": 1211
+    },
+    "kitRetail": {
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-middenweg-32-38.kr.glb?asset=f05b5702b6b82c19",
+     "sha256": "f05b5702b6b82c19d30ff925bee425c9254db58c7a1bf69226292b405c4040a3",
+     "bytes": 198608,
+     "triangles": 6622,
+     "asOf": "2026-11-14"
     }
    }
   }

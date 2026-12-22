@@ -1404,6 +1404,13 @@
      "buildVersion": 4,
      "bytes": 47424,
      "triangles": 1497
+    },
+    "kitRetail": {
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-vijzel-83-103.kr.glb?asset=0bdbf54261173c70",
+     "sha256": "0bdbf54261173c700d8fed98c1d8d9086bae8af38e66178f6681a8be6cbabfdc",
+     "bytes": 475844,
+     "triangles": 18560,
+     "asOf": "2026-11-14"
     }
    }
   }

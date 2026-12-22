@@ -361,6 +361,13 @@
      "buildVersion": 4,
      "bytes": 40492,
      "triangles": 1491
+    },
+    "kitRetail": {
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-wou-74-92-r1.kr.glb?asset=f17a549195dfed8a",
+     "sha256": "f17a549195dfed8a0bd396e6336be98a7ff49d43d55a11b46d21a7b91ccca8bd",
+     "bytes": 132972,
+     "triangles": 4730,
+     "asOf": "2026-11-14"
     }
    }
   }

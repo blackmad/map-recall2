@@ -78347,6 +78347,13 @@
     "buildVersion": 4,
     "bytes": 34572,
     "triangles": 1074
+   },
+   "kitRetail": {
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-evertsen-7-41.kr.glb?asset=f5f0d1d2188a0de0",
+    "sha256": "f5f0d1d2188a0de0202307fd4d2ac4dc4ebd9df72012d1371fcbfc687f581ce4",
+    "bytes": 694344,
+    "triangles": 31883,
+    "asOf": "2026-11-14"
    }
   },
   {
@@ -125559,6 +125566,13 @@
     "buildVersion": 4,
     "bytes": 37456,
     "triangles": 1457
+   },
+   "kitRetail": {
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bilder-161259-236206.kr.glb?asset=29da9303338a2813",
+    "sha256": "29da9303338a2813b909fef9458e4586eb3aee69e0e471f955286587cfe6711c",
+    "bytes": 285816,
+    "triangles": 11997,
+    "asOf": "2026-11-14"
    }
   },
   {
@@ -128576,6 +128590,13 @@
     "buildVersion": 4,
     "bytes": 41136,
     "triangles": 1499
+   },
+   "kitRetail": {
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bilder-236189-166159.kr.glb?asset=ecdb7a68e801f8da",
+    "sha256": "ecdb7a68e801f8da5ca5ff601281d36f9f72c69a13ff44360086a6c6a2e8f7a2",
+    "bytes": 286416,
+    "triangles": 11439,
+    "asOf": "2026-11-14"
    }
   },
   {
@@ -129480,6 +129501,13 @@
     "buildVersion": 4,
     "bytes": 37108,
     "triangles": 1496
+   },
+   "kitRetail": {
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bol-24-38-r1.kr.glb?asset=b0cc2f7b56630adc",
+    "sha256": "b0cc2f7b56630adc206d3e2ea2000ee20d87bf63a30a9dffb66bccd10ac1c03b",
+    "bytes": 81516,
+    "triangles": 2385,
+    "asOf": "2026-11-14"
    }
   },
   {
@@ -139876,6 +139904,13 @@
     "buildVersion": 4,
     "bytes": 42240,
     "triangles": 1436
+   },
+   "kitRetail": {
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-haarlemmer-1-17.kr.glb?asset=bed3625ab84e604f",
+    "sha256": "bed3625ab84e604fc903662a2d6a359bc0ecff016a9570b447dc7c3a4802e751",
+    "bytes": 242992,
+    "triangles": 9392,
+    "asOf": "2026-11-14"
    }
   },
   {
@@ -141789,6 +141824,13 @@
     "buildVersion": 4,
     "bytes": 39020,
     "triangles": 1185
+   },
+   "kitRetail": {
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hasebroek-1-41-r1.kr.glb?asset=346da9dd218ca904",
+    "sha256": "346da9dd218ca904334fe7940d55c9b7fcda748f63c034ef248f30c3e48028e3",
+    "bytes": 293464,
+    "triangles": 12088,
+    "asOf": "2026-11-14"
    }
   },
   {
@@ -145605,6 +145647,13 @@
     "buildVersion": 4,
     "bytes": 49240,
     "triangles": 1498
+   },
+   "kitRetail": {
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-heije-123-131.kr.glb?asset=83821a42265529f2",
+    "sha256": "83821a42265529f263b11baf673587fc5ce48a7728c2e701bce26915e96a3ed7",
+    "bytes": 302196,
+    "triangles": 10827,
+    "asOf": "2026-11-14"
    }
   },
   {
@@ -148508,6 +148557,13 @@
     "buildVersion": 4,
     "bytes": 39352,
     "triangles": 1479
+   },
+   "kitRetail": {
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-heije-76-94.kr.glb?asset=9be080ea88a7344b",
+    "sha256": "9be080ea88a7344b015a3aa2cac7b60fd581bcfb7299093ae9a53797852ad44a",
+    "bytes": 381756,
+    "triangles": 17771,
+    "asOf": "2026-11-14"
    }
   },
   {
@@ -158180,6 +158236,13 @@
     "buildVersion": 4,
     "bytes": 39312,
     "triangles": 1211
+   },
+   "kitRetail": {
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-middenweg-32-38.kr.glb?asset=f05b5702b6b82c19",
+    "sha256": "f05b5702b6b82c19d30ff925bee425c9254db58c7a1bf69226292b405c4040a3",
+    "bytes": 198608,
+    "triangles": 6622,
+    "asOf": "2026-11-14"
    }
   },
   {
@@ -166088,6 +166151,13 @@
     "buildVersion": 4,
     "bytes": 41560,
     "triangles": 1464
+   },
+   "kitRetail": {
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-rozengracht-2-26.kr.glb?asset=908d44dc34976c55",
+    "sha256": "908d44dc34976c5528e404029bfc2ccc4c1e8dffb62e7080f465847182f78dbf",
+    "bytes": 359176,
+    "triangles": 14493,
+    "asOf": "2026-11-14"
    }
   },
   {
@@ -170902,6 +170972,13 @@
     "buildVersion": 4,
     "bytes": 47424,
     "triangles": 1497
+   },
+   "kitRetail": {
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-vijzel-83-103.kr.glb?asset=0bdbf54261173c70",
+    "sha256": "0bdbf54261173c700d8fed98c1d8d9086bae8af38e66178f6681a8be6cbabfdc",
+    "bytes": 475844,
+    "triangles": 18560,
+    "asOf": "2026-11-14"
    }
   },
   {
@@ -173042,6 +173119,13 @@
     "buildVersion": 4,
     "bytes": 40492,
     "triangles": 1491
+   },
+   "kitRetail": {
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-wou-74-92-r1.kr.glb?asset=f17a549195dfed8a",
+    "sha256": "f17a549195dfed8a0bd396e6336be98a7ff49d43d55a11b46d21a7b91ccca8bd",
+    "bytes": 132972,
+    "triangles": 4730,
+    "asOf": "2026-11-14"
    }
   },
   {
@@ -180926,6 +181010,13 @@
     "buildVersion": 4,
     "bytes": 34208,
     "triangles": 1155
+   },
+   "kitRetail": {
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-haarlemmerdijk-93-113.kr.glb?asset=73029818aee425c2",
+    "sha256": "73029818aee425c26fac8a35252e4c29ad9aad550bfc669293d870d9f96bc612",
+    "bytes": 221984,
+    "triangles": 8556,
+    "asOf": "2026-11-14"
    }
   }
  ]

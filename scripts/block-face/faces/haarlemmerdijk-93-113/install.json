@@ -642,6 +642,13 @@
      "buildVersion": 4,
      "bytes": 34208,
      "triangles": 1155
+    },
+    "kitRetail": {
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-haarlemmerdijk-93-113.kr.glb?asset=73029818aee425c2",
+     "sha256": "73029818aee425c26fac8a35252e4c29ad9aad550bfc669293d870d9f96bc612",
+     "bytes": 221984,
+     "triangles": 8556,
+     "asOf": "2026-11-14"
     }
    }
   }
