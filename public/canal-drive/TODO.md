@@ -50,6 +50,9 @@ Free for Antigravity:
    records' floor caps 24, the decks themselves 22, no level embankments 5, only in combination 5. All decks on in default mode, without the caps
    (`VIADUCT_OPTS={"defaultRoadDecks":[...]}`): 98 blocked, 25 new. So clear those 25; do not switch `dryWayDecks` on.
    Left at the Naaldwijkstraat span (blind review): banks where the photo has upright abutments, bare thin deck ends, railing over the middle only.
+   **P0: 741 bridge ways lie on the street they cross** (18.6 km, `npm run check:undecked-bridges`; Claude, lane undecked-bridges-20261222): 653 in no
+   crossing record. Next: decks in the default mode from the survey's raised polygon and the chain's own end heights, motor roads first
+   (Schiphol, Zuidoost, Westrandweg, Zuiderzeeweg are the longest); records stay as overrides.
 0b. **P0: open gaps between a wall and the bank and deck behind it, with sky showing**: landed in #514 (integrated 2026-12-20) — solid retaining walls (`WALL_DEPTH_M` top cap, closed end returns, buried foot) with `+2 m` wall-floor backing at `w37746966`, continuous deck-depth transition soffit on raised tracks, and Muiderpoort sky ray cleared (`1 → 0`).
 1. **Bridge railings folding in, the remaining cases** (after #473 lands, or branch from lane/footbridge-rails-20261219):
    `npm run check:rail-folds` lists 203. Most of the ones checked are decks that narrow over the water, where the rail
