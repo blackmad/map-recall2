@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-373-377",
+ "pand": "0363100012171736",
+ "brief": "scripts/landmarks/herengracht-373-377-brief.md",
+ "signature": [
+  "h373-dormer",
+  "h377-dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-272",
+   "bearing": 272,
+   "lengthM": 17.5,
+   "centre": [
+    4.8870675,
+    52.3685565
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002966_pano_0004_000226",
+   "capturedAt": "2023-02-13",
+   "checked": true,
+   "items": [
+    {
+     "id": "h373-dormer",
+     "kind": "crest",
+     "where": "373: hoist dormer under a round head with scrolls",
+     "approxSizeM": [
+      1.8,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000496",
+     "how": "slabs, volute"
+    },
+    {
+     "id": "h373-keystones",
+     "kind": "sculpture",
+     "where": "373 and 377: a keystone over every window",
+     "approxSizeM": [
+      0.3,
+      0.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000496",
+     "how": "slabs"
+    },
+    {
+     "id": "h375-front",
+     "kind": "other",
+     "where": "375: white wooden ground storey with a brown door",
+     "approxSizeM": [
+      5.3,
+      4.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000496",
+     "how": "puiPosts"
+    },
+    {
+     "id": "h377-dormers",
+     "kind": "crest",
+     "where": "377: three dormers in a dark mansard",
+     "approxSizeM": [
+      6.3,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000497",
+     "how": "slabs, poly"
+    },
+    {
+     "id": "h377-plant",
+     "kind": "other",
+     "where": "377: climbing plant over the ground floor",
+     "approxSizeM": [
+      6,
+      2
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001975_pano_0000_000497",
+     "skip": {
+      "reason": "temporary",
+      "note": "grows and is cut back"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-90",
+   "bearing": 90,
+   "lengthM": 5,
+   "centre": [
+    4.8872545,
+    52.3685845
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

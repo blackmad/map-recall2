@@ -1,0 +1,35 @@
+{
+ "id": "herengracht-293-297",
+ "name": "Herengracht 293-297 with Singel 340",
+ "heightMetres": 20.5,
+ "galleryView": {
+  "yawDeg": -95,
+  "pitchDeg": 10
+ },
+ "bagYear": 1965,
+ "surveyedSource": "BAG pand 0363100012164994 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012164994 Herengracht 293, 295 and 297 with Singel 340",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8f8b84",
+  "stone": "#b5aea2",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#6f6d6a",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#744339",
+  "ochre": "#78685f",
+  "green": "#6f8f82"
+ },
+ "attribution": {
+  "title": "Herengracht 293-297 with Singel 340",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  7,
+  187
+ ]
+}

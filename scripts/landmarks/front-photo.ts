@@ -12,6 +12,7 @@
  *     --closer=<m>   the car stood this much nearer than published: 0.2 m at 4 m is 5 % on every size, 0.7 m on a cornice. Check one
  *                    height against the 3DBAG roof (attributes in the footprints file) before measuring
  *     --lift=<m>     the camera's height over the pavement, when the grid stands off the ground in the photo
+ *     --line=x1,y1,x2,y2  this stretch of the outline instead (RD, the viewer's left end first): a block behind several old fronts
  * Prints one line a house: id, front length, height, the front's ends in RD, panorama. With a model: `front-pair.ts`.
  */
 import fs from 'node:fs';
@@ -29,7 +30,8 @@ const found = await findPands(ids);
 
 async function tile(id: string, fp: Footprint) {
   const mid = {x: fp.ring.reduce((t, p) => t + p.x, 0) / fp.ring.length, y: fp.ring.reduce((t, p) => t + p.y, 0) / fp.ring.length};
-  const {wall, note} = await pickWall(fp, await neighbourhood(mid));
+  const cut = arg('line')?.split(',').map(Number);
+  const {wall, note} = cut ? {wall: {a: {x: cut[0], y: cut[1]}, b: {x: cut[2], y: cut[3]}, len: Math.hypot(cut[2] - cut[0], cut[3] - cut[1])}, note: ''} : await pickWall(fp, await neighbourhood(mid));
   if (!wall) return {id, note};
   // the wall runs counter-clockwise round the outline: seen from outside, its first end is the viewer's left
   const f = localFrame(rdToLngLat(mid)), line: FrontLine = {a: f.fromRd(wall.a), b: f.fromRd(wall.b)};

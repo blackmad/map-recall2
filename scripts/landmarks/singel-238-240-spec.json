@@ -1,0 +1,36 @@
+{
+ "id": "singel-238-240",
+ "name": "Singel 238-240",
+ "heightMetres": 20,
+ "galleryView": {
+  "yawDeg": 90,
+  "pitchDeg": 10
+ },
+ "bagYear": 1730,
+ "surveyedSource": "BAG pand 0363100012177522 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden",
+ "identity": {
+  "addresses": "panden 0363100012177522 Singel 240 with Raadhuisstraat 8; 0363100012176311 Singel 238",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#9b9994",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#6e5148",
+  "ochre": "#e6e2d8",
+  "red": "#99572c"
+ },
+ "attribution": {
+  "title": "Singel 238-240",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  10,
+  280,
+  283
+ ]
+}

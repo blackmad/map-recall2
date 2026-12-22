@@ -249,7 +249,8 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'herengracht-441-453': 320, 'singel-480-500': 320, 'prinsengracht-186-192': 320, 'prinsengracht-230-246': 320,
   'keizersgracht-574-590': 320, 'keizersgracht-160-172': 320, 'singel-387-401': 320, 'keizersgracht-431-453': 320,
   'keizersgracht-486-506': 320, 'prinsengracht-336-350': 320, 'prinsengracht-375-411': 320, 'prinsengracht-646-652-vijzelgracht-1-7': 320,
-  'keizersgracht-464-484': 320, 'keizersgracht-514-524': 320, 'prinsengracht-533-551': 320, 'keizersgracht-557-565': 320,
+  'prinsengracht-289-293': 320, 'prinsengracht-241': 320, 'herengracht-205': 320, 'singel-238-240': 320,
+  'herengracht-293-297': 320, 'herengracht-448-456': 320, 'herengracht-551-561': 320, 'herengracht-607-615': 320, 'keizersgracht-385-397': 320, 'prinsengracht-194-204': 320, 'herengracht-373-377': 320, 'singel-420-424': 320, 'herengracht-574-584': 320, 'keizersgracht-281': 320, 'keizersgracht-406-416': 320, 'singel-390-408': 320, 'keizersgracht-464-484': 320, 'keizersgracht-514-524': 320, 'prinsengracht-533-551': 320, 'keizersgracht-557-565': 320,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**

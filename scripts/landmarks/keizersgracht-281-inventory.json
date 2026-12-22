@@ -1,0 +1,251 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-281",
+ "pand": "0363100012169023",
+ "brief": "scripts/landmarks/keizersgracht-281-brief.md",
+ "signature": [
+  "black-door",
+  "white-lijsten",
+  "lane-strips"
+ ],
+ "walls": [
+  {
+   "tag": "w01-94",
+   "bearing": 94,
+   "lengthM": 35.8,
+   "centre": [
+    4.8855215,
+    52.3708445
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-184",
+   "bearing": 184,
+   "lengthM": 31,
+   "centre": [
+    4.8852845,
+    52.370373
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002951_pano_0017_000385",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "lane-strips",
+     "kind": "other",
+     "where": "Wolvenstraat: two concrete stair strips with a notched top",
+     "approxSizeM": [
+      3.2,
+      13.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002951_pano_0017_000385",
+     "how": "slabs"
+    },
+    {
+     "id": "jumbo",
+     "kind": "sign",
+     "where": "name of the supermarket behind the glass",
+     "approxSizeM": [
+      2.2,
+      0.6
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-002951_pano_0017_000385",
+     "skip": {
+      "reason": "temporary",
+      "note": "a tenant's name"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w03-276",
+   "bearing": 276,
+   "lengthM": 25,
+   "centre": [
+    4.8850984,
+    52.370805
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_00920",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "black-door",
+     "kind": "sculpture",
+     "where": "black front: white door bay with relief and carving on top",
+     "approxSizeM": [
+      2.2,
+      7
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000185",
+     "how": "slabs, lumps"
+    },
+    {
+     "id": "white-lijsten",
+     "kind": "crest",
+     "where": "white cornices and dormers along the canal",
+     "approxSizeM": [
+      60,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000186",
+     "how": "cornice, dormers"
+    },
+    {
+     "id": "school",
+     "kind": "sign",
+     "where": "name of the school over the black door",
+     "approxSizeM": [
+      1.4,
+      0.3
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001975_pano_0000_000185",
+     "skip": {
+      "reason": "temporary",
+      "note": "a tenant's name"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w04-4",
+   "bearing": 4,
+   "lengthM": 17,
+   "centre": [
+    4.8856795,
+    52.3707435
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w05-184",
+   "bearing": 184,
+   "lengthM": 16.9,
+   "centre": [
+    4.885665,
+    52.3705925
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w06-274",
+   "bearing": 274,
+   "lengthM": 14.9,
+   "centre": [
+    4.8850734,
+    52.370607
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w07-274",
+   "bearing": 274,
+   "lengthM": 14.4,
+   "centre": [
+    4.885058,
+    52.3704485
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w08-94",
+   "bearing": 94,
+   "lengthM": 13.9,
+   "centre": [
+    4.885494,
+    52.3705855
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w09-273",
+   "bearing": 273,
+   "lengthM": 11.5,
+   "centre": [
+    4.885119,
+    52.3709685
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w10-274",
+   "bearing": 274,
+   "lengthM": 7.4,
+   "centre": [
+    4.885552,
+    52.370715
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w11-273",
+   "bearing": 273,
+   "lengthM": 5.5,
+   "centre": [
+    4.885543,
+    52.3706215
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
