@@ -63,7 +63,8 @@ test('templates: appended after every earlier one (indices unchanged), real-only
     // Lane shop-tenant-data (shopTrades.ts): agents, offices, practices, garages, copy and erotic shops show their glass or room too.
     if (t === 'famServices' || t === 'famHealth' || t === 'tailor' || t === 'fitness' || t === 'dentalClinic' || t === 'veterinary' || t === 'lighting'
       // Pass 3 Lane K (afbe03178, 2026-12-14): the daycare archetype shows its shelves behind glass, no goods cell.
-      || ['estateAgent', 'travelAgency', 'garage', 'copyShop', 'erotic', 'office', 'practice', 'daycare'].includes(t)) assert.equal(INDIE_LOOKS[t].goods, undefined, t);
+      // Store backlog 2026-12-21: a casino's glass is blacked out; its room (slot machines) is the read.
+      || ['estateAgent', 'travelAgency', 'garage', 'copyShop', 'erotic', 'office', 'practice', 'daycare', 'casino'].includes(t)) assert.equal(INDIE_LOOKS[t].goods, undefined, t);
     else assert.ok([...GOODS_KINDS, ...GOODS_KINDS_2].includes(INDIE_LOOKS[t].goods as never), `${t}: goods ${INDIE_LOOKS[t].goods}`);
     assert.equal(TEMPLATE_LOOKS[t].word, 'name');
   }

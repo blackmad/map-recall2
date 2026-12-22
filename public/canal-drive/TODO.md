@@ -53,6 +53,9 @@ Free for Antigravity:
    **Cycle paths, left after the red wedges (blind review 2026-12-22):** the Weteringschans path does not run on across the side street (52.359529, 4.890587);
    hard inside corners at the Rozengracht (52.372073, 4.875683) and the Jan van Galenstraat (52.371961, 4.841535); a loose red patch in the Nassaukade's median;
    a bite in the red between the rails at the Stadhouderskade (52.362767, 4.880712).
+   **P0: 741 bridge ways lie on the street they cross** (18.6 km, `npm run check:undecked-bridges`; Claude, lane undecked-bridges-20261222): 653 in no
+   crossing record. Next: decks in the default mode from the survey's raised polygon and the chain's own end heights, motor roads first
+   (Schiphol, Zuidoost, Westrandweg, Zuiderzeeweg are the longest); records stay as overrides.
 0b. **P0: open gaps between a wall and the bank and deck behind it, with sky showing**: landed in #514 (integrated 2026-12-20) — solid retaining walls (`WALL_DEPTH_M` top cap, closed end returns, buried foot) with `+2 m` wall-floor backing at `w37746966`, continuous deck-depth transition soffit on raised tracks, and Muiderpoort sky ray cleared (`1 → 0`).
 1. **Bridge railings folding in, the remaining cases** (after #473 lands, or branch from lane/footbridge-rails-20261219):
    `npm run check:rail-folds` lists 203. Most of the ones checked are decks that narrow over the water, where the rail
@@ -316,6 +319,9 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - **Multi-bay shops on hand-built Kinkerstraat blocks** (109's arcade grid, 227, 142-178, 1-29): each pier bay is its own
   void with lined sides, so one store still shows walls between bays. Decide whether those piers are real architecture;
   where they are only pane divisions, cut one void per business.
+- **Generic family fronts still left (2026-12-21)**: after the name routing (HISTORY "Casino fronts and generic shops routed by name") famServices 108, famHealth 11, famHoreca 120 (118 unnamed) and famFood 16 rows keep a family front; the unnamed horeca need a source (FSQ/Gemeenteblad) before a trade.
+- **Two models on one corner pand (2026-12-21)**: Kinkerstraat 49 (Mensink, 133467: kinkerstraat-49-63 + chunk-face-bilder-133467-159649) and 233580 (kinkerstraat-86-110 + chunk-face-bilder-233580-162444) are drawn by both models. The bays now show a pane instead of the brick (`clearM`), but the real fix is a model one: drop the corner pand's Kinkerstraat side from the face model (or the pand from the hand-built one) so the 3D room fits.
+- **Vacant bays left by the tenant split (2026-12-21)**: 43 bays on 36 pands had no unit; most were slivers that now join their shop. Kinkerstraat 227 (to let) and the two 1.3 m bays at the Nicolaas Beetsstraat end of 227-263 are vacant. A new tenant source (Gemeenteblad, BAG unit addresses) can fill them.
 - **Kinkerstraat 392** has a live shop and no bay.
 - Models with a baked sign label lose their lod2 on rebuild (galerij, NZV 159-177 and 20 others).
 - **Wall exposure**: the pilot faces' and the migrated faces' chunkWallExposureData entries need the strip archive to regenerate.

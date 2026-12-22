@@ -28,6 +28,11 @@ export interface RetailBay {
   y1: number;
   /** Depth of the lined void behind the facade plane (m). */
   depthM: number;
+  /** Lane bay-tenants (scripts/retail-bays/build.ts backedBays): another model's wall stands this close behind the bay
+   *  (m), inside the void (Kinkerstraat 49, Bakkerij Mensink: the Bilderdijkstraat face model walls the corner pand's
+   *  Kinkerstraat side 0.05-0.16 m behind the hand-built Kinkerstraat model's bays). No 3D room fits; the glass shows the
+   *  shop's pane instead of that wall's brick. */
+  clearM?: number;
   /** Measured pui paint (#rrggbb): the vacant front and independents use it; chains keep their brand colours. */
   paint?: string;
   /** A two-storey retail slot (1 when absent). */

@@ -48,6 +48,42 @@ export function interiorPart2(c: InteriorCtx): boolean {
     sGlass.position.set(-hw * 0.24, z0 + 0.9, -0.62); g.add(sGlass);
     for (let i = 0, x = -hw * 0.68; x <= hw * 0.2; x += 0.26, i++) cyl(0.09, 0.09, 0.1, x, z0 + 0.77, -0.62, [M(0xd89648), M(0xe87a90), M(0x6c4224), M(0xf2d888)][i % 4], 10);
     for (let i = 0, x = hw * 0.42; x <= hw * 0.7; x += 0.12, i++) cyl(0.038, 0.04, 0.2, x, z0 + 0.82, -0.6, bars[i % bars.length], 8);
+  } else if (tpl === 'hema' && vi !== 0) {
+    // Lane bay-tenants (David 2026-12-21, "for continuous stores we need to vary the windows"): a HEMA runs over many bays,
+    // and every window showed the same bakery vitrine under the same red board. Panoramas of HEMA Kinkerstraat show
+    // department displays instead: clothing and socks on rails and tables, stationery and party goods, home textiles.
+    // Variant 0 keeps the bakery window; 1-3 are the departments. White and oak, red only as an accent.
+    box(hw * 1.75, 0.04, 0.12, 0, z1 - 0.14, -0.82, M(0xf8fcff, 0xfff6e4, 0.95));
+    const oak = M(0xc8a87c), white = M(0xf8f6f2), red = M(0xe01e26), grey = M(0xb8bcc0);
+    if (vi === 1) {
+      // Clothing: a rail of shirts and dresses along the back, a table of folded socks and underwear in front.
+      box(hw * 1.6, 0.03, 0.03, 0, z0 + 1.62, -1.45, grey);
+      const cloth = [0xe8e4dc, 0x2a3a58, 0xc84848, 0x6a8aa8, 0x3a3a3c, 0xd8b8a0].map(h => M(h));
+      for (let i = 0, x = -hw * 0.74; x <= hw * 0.74; x += 0.16, i++) box(0.12, 0.62, 0.3, x, z0 + 1.28, -1.45, cloth[i % cloth.length]);
+      box(hw * 1.1, 0.7, 0.62, 0, z0 + 0.35, -0.7, white);
+      for (let i = 0, x = -hw * 0.46; x <= hw * 0.46; x += 0.18, i++) for (let k = 0; k < 2; k++) box(0.15, 0.05, 0.12, x, z0 + 0.73 + k * 0.05, -0.7 + (k - 0.5) * 0.18, cloth[(i + k * 3) % cloth.length]);
+    } else if (vi === 2) {
+      // Stationery and party: white wall shelves of notebooks and pens, a cube table of gift boxes, a red price strip.
+      const bright = [0xe01e26, 0x2868a8, 0xf4c820, 0x48a060, 0xf498b4, 0x242628].map(h => M(h));
+      for (let r = 0; r < 4; r++) {
+        const sy = z0 + 0.4 + r * 0.34;
+        box(hw * 1.7, 0.03, 0.28, 0, sy, -1.52, white);
+        for (let i = 0, x = -hw * 0.8; x <= hw * 0.8; x += 0.1, i++) box(0.07, 0.2 + 0.04 * ((i + r) % 3), 0.18, x, sy + 0.12, -1.5, bright[(i * 7 + r) % bright.length]);
+      }
+      box(hw * 0.9, 0.5, 0.5, -hw * 0.2, z0 + 0.25, -0.62, oak);
+      for (let i = 0; i < 4; i++) box(0.2, 0.14, 0.2, -hw * 0.5 + i * 0.26, z0 + 0.57, -0.62, bright[i]);
+      box(hw * 1.7, 0.06, 0.02, 0, z0 + 1.82, -1.4, red);
+    } else {
+      // Home textiles: towels and bedding in stacks on open oak shelving, a low table of mugs and vases.
+      const soft = [0xf2ece2, 0xd8c8b4, 0x9ab4c4, 0xe4b8a8, 0x8a9a7a, 0xf6f4f0].map(h => M(h));
+      for (let col = 0; col < 3; col++) {
+        const x = -hw * 0.6 + col * hw * 0.6;
+        box(0.04, 1.6, 0.4, x - hw * 0.28, z0 + 0.8, -1.48, oak);
+        for (let r = 0; r < 4; r++) for (let k = 0; k < 3; k++) box(hw * 0.5, 0.07, 0.34, x, z0 + 0.12 + r * 0.38 + k * 0.08, -1.48, soft[(col + r + k) % soft.length]);
+      }
+      box(hw * 1.2, 0.42, 0.5, 0, z0 + 0.21, -0.62, white);
+      for (let i = 0; i < 5; i++) cyl(0.05, 0.045, 0.1 + 0.06 * (i % 2), -hw * 0.45 + i * hw * 0.22, z0 + 0.48, -0.62, [white, red, soft[2], soft[4], soft[3]][i], 10);
+    }
   } else if (tpl === 'hema') {
     // REAL DUTCH HEMA: bright white & oak Dutch lifestyle store — iconic HEMA Bakkerij/Tompouce glass pastry counter on left,
     // clean folded towel/homeware bay on right, & bold red 'HEMA • ROOKWORST & TAART' header (ZERO generic rainbow-cube clone!)

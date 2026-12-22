@@ -1,7 +1,7 @@
 // The mesher's side of an open bay (`?retailBays=1`): which live front draws into which piece of the bay. Pure: the
 // mesher (threeBuildingMesh.ts) hands each piece to retailFrontOn with the piece as the only wall.
-import { retailBaysOn } from './flag.js';
-import { bayEdge, bayLengthM, clipUnitToBay, pointOnBay, type BayEdge } from './frame.js';
+import { bayTenantsOn, retailBaysOn } from './flag.js';
+import { bayEdge, bayLengthM, clipUnitToBay, M_PER_DEG_LAT, mPerDegLng, pointOnBay, type BayEdge } from './frame.js';
 import type { RetailBay, LngLat } from './types.js';
 
 /** The bay range's suffix in a walls chunk: drawn only while the covering model hides the pand. */
@@ -35,6 +35,10 @@ export const RAISED_BAY_SILL_M = 0.75;
 /** A bay piece draws its front down to this width (m): the template front's 1.2 m floor left 17 bays under it bare voids
  *  (Oude Hoogstraat 6's 1.18 m sign bay, Kinkerstraat's 0.6-1.2 m bays); a narrow one gets posts, riser and glass, no door. */
 export const BAY_MIN_SPAN_M = 0.5;
+/** Lane bay-tenants: a bay shorter than this no unit can reach (frame.ts clipUnitToBay: 0.3 m off each end, 1.2 m kept). */
+export const SLIVER_BAY_M = 1.8;
+/** ...and it joins a shop bay whose end lies this close (m). */
+export const SLIVER_REACH_M = 2.5;
 
 export interface BayPiece { edge: BayEdge; front: BayFrontIn; y0: number; groundM: number; pandBay: number }
 
@@ -45,6 +49,14 @@ function piece(bay: RetailBay, s0: number, s1: number, origin: { lng: number; la
   return { ...e, x0: e.x0 + dx, y0: e.y0 + dy, x1: e.x1 + dx, y1: e.y1 + dy };
 }
 const along = (bay: RetailBay, p: LngLat) => { const L = bayLengthM(bay); const d = [pointOnBay(bay, 0), pointOnBay(bay, L)]; const t = ((p[0] - d[0][0]) * (d[1][0] - d[0][0]) + (p[1] - d[0][1]) * (d[1][1] - d[0][1])) / ((d[1][0] - d[0][0]) ** 2 + (d[1][1] - d[0][1]) ** 2 || 1e-18); return t * L; };
+
+/** A business's bay other than its sign bay: its window. Before lane bay-tenants only the word and logo were dropped, so
+ *  a fixed-word look lettered its trade word on every window (PHONE x19); now nothing is lettered (`span.word` null)
+ *  and the window has no door of its own (`bayWindow`: threeBuildingMesh sets span.word null and windowOnly); `bayAt` varies its display. */
+function quietFront(f: BayFrontIn, tenants: boolean, k: number): Partial<BayFrontIn> {
+  const q: Partial<BayFrontIn> = { word: undefined, logo: undefined, ownWord: undefined, ...(f.chain ? { chain: { ...(f.chain as object), word: '' } } : {}) };
+  return tenants ? { ...q, bayWindow: `w${k}` } : q;
+}
 
 /**
  * Each open bay's pieces: one per live unit that reaches the bay (the pand's own row carries its chain, logo, paint and
@@ -57,25 +69,77 @@ export function bayFronts(bays: readonly RetailBay[], front: BayFrontIn | undefi
   // A pand with several bays and one business: its sign goes on the bay nearest the business's point; the other bays
   // are its windows (same front, no word or logo).
   const open = bays.filter(b => b.mode === 'open');
+  // The pand's own row among its units: same template and word, or (lane bay-tenants) the unit with no word, which
+  // template-units.ts writes only for the own row; its sign word may have come since from the extract's `names`
+  // (GSM WEST on Kinkerstraat 227) and its template from `trade`, so it no longer matches.
+  const isOwn = (u: Unit) => !!front && ((u.template === front.template && (u.word ?? '') === (front.word ?? '')) || (bayTenantsOn() && !u.word));
   const signBay = front && open.length > 1 ? open.reduce((best, b) => { const m = pointOnBay(b, bayLengthM(b) / 2), d = Math.hypot(m[0] - front.at[0], (m[1] - front.at[1]) * 1.6); return d < best.d ? { b, d } : best; }, { b: open[0], d: Infinity }).b : undefined;
+  const tenants = bayTenantsOn() && !!front?.units?.length;
+  const plan: Array<{ bay: RetailBay; k: number; pieces: Array<{ key: string; u?: Unit; s0: number; s1: number }> }> = [];
   bays.forEach((bay, k) => {
     if (bay.mode !== 'open') return;
-    // A raised bay: drawn from the pavement (y0 0, the storey to the lintel) on its sill.
-    const raised = bay.y0 >= RAISED_BAY_SILL_M, y0 = raised ? 0 : bay.y0, sill = raised ? { sillM: bay.y0 } : {};
-    const L = bayLengthM(bay), groundM = bay.y1 - y0, mid = (s0: number, s1: number) => pointOnBay(bay, (s0 + s1) / 2);
-    const paint = bay.paint ? { paint: bay.paint } : {};
-    const units = (front?.units ?? []).flatMap(u => { const c = clipUnitToBay(bay, u.s); return c ? [{ u, s0: along(bay, [c[0], c[1]]), s1: along(bay, [c[2], c[3]]) }] : []; }).sort((p, q) => p.s0 - q.s0);
-    if (front && units.length > 1) {
-      for (const { u, s0, s1 } of units) {
-        const own = u.template === front.template && (u.word ?? '') === (front.word ?? '');
-        const f: BayFrontIn = own ? { ...strip(front), at: mid(s0, s1) } : { template: u.template, at: mid(s0, s1), ...(u.word ? { word: u.word } : {}), ...(u.logo ? { logo: u.logo } : {}), ...(front.letters !== undefined ? { letters: front.letters } : {}), ...(front.shopRoom !== undefined ? { shopRoom: front.shopRoom } : {}), ...paint };
-        out.push({ edge: piece(bay, s0, s1, origin), front: { ...f, meet: 'both', minSpanM: BAY_MIN_SPAN_M, ...sill }, y0, groundM, pandBay: k });
-      }
+    const L = bayLengthM(bay);
+    const units = (front?.units ?? []).flatMap((u, i) => { const c = clipUnitToBay(bay, u.s); return c ? [{ u, i, s0: along(bay, [c[0], c[1]]), s1: along(bay, [c[2], c[3]]) }] : []; }).sort((p, q) => p.s0 - q.s0);
+    if (!tenants) {
+      plan.push({ bay, k, pieces: front && units.length > 1 ? units.map(({ u, s0, s1 }) => ({ key: 'legacy', u, s0, s1 })) : [{ key: front ? 'own' : 'vacant', s0: 0, s1: L }] });
       return;
     }
-    const quiet = signBay && signBay !== bay ? { word: undefined, logo: undefined, ownWord: undefined, ...(front?.chain ? { chain: { ...(front.chain as object), word: '' } } : {}) } : {};
-    const f: BayFrontIn = front ? { ...strip(front), at: mid(0, L), ...(front.paint || front.chain ? {} : paint), ...quiet } : { template: VACANT_BAY_TEMPLATE, at: mid(0, L), neutral: true, ...paint };
-    out.push({ edge: piece(bay, 0, L, origin), front: { ...f, meet: 'both', minSpanM: BAY_MIN_SPAN_M, ...sill }, y0, groundM, pandBay: k });
+    // Lane bay-tenants (`?bayTenants=0` off): a pand with units hands each bay to the units that reach it, stretched to
+    // meet each other and the bay's ends; a bay no unit reaches has no known tenant and gets the vacant front, never the
+    // pand's own business again (Kinkerstraat 227: 19 of 29 bays lettered PHONE, David 2026-12-21).
+    plan.push({ bay, k, pieces: units.length ? units.map(({ u, i }, j) => ({ key: isOwn(u) ? 'own' : `u${i}`, u, s0: j === 0 ? 0 : (units[j - 1].s1 + units[j].s0) / 2, s1: j === units.length - 1 ? L : (units[j].s1 + units[j + 1].s0) / 2 })) : [{ key: 'vacant', s0: 0, s1: L }] });
   });
+  // A sliver bay (too short for any unit to reach: clipUnitToBay keeps 0.3 m off each end and needs 1.2 m) beside a
+  // shop's bay is that shop's side window, not an unknown tenant: Kinkerstraat 227's pairs of 1.4 m bays between its
+  // 2.8 m shop bays. It joins the business at the nearest end of the nearest bay a unit reaches, within SLIVER_REACH_M.
+  for (let changed = tenants; changed;) {
+    changed = false;
+    for (const e of plan) {
+    if (e.pieces[0].key !== 'vacant' || bayLengthM(e.bay) >= SLIVER_BAY_M) continue;
+    let best: { key: string; u?: Unit; d: number } | undefined;
+    for (const o of plan) {
+      if (o === e || o.pieces[0].key === 'vacant') continue;
+      const L = bayLengthM(o.bay), ends = [[pointOnBay(o.bay, 0), o.pieces[0]], [pointOnBay(o.bay, L), o.pieces[o.pieces.length - 1]]] as const;
+      for (const [q, p] of ends) for (const m of [e.bay.a, e.bay.b]) {
+        const d = Math.hypot((q[0] - m[0]) * mPerDegLng(m[1]), (q[1] - m[1]) * M_PER_DEG_LAT);
+        if (d <= SLIVER_REACH_M && (!best || d < best.d)) best = { key: p.key, u: p.u, d };
+      }
+    }
+    if (best) { e.pieces = [{ key: best.key, u: best.u, s0: 0, s1: bayLengthM(e.bay) }]; changed = true; }
+    }
+  }
+  // One sign per business: the bay piece nearest its point (the pand's own business) or the longest piece (a unit)
+  // carries the word, logo and door; its other pieces are its windows.
+  const signOf = new Map<string, { k: number; j: number; d: number }>();
+  for (const { bay, k, pieces } of plan) pieces.forEach((p, j) => {
+    if (p.key === 'vacant' || p.key === 'legacy') return;
+    const m = pointOnBay(bay, (p.s0 + p.s1) / 2);
+    const d = p.key === 'own' && front ? Math.hypot(m[0] - front.at[0], (m[1] - front.at[1]) * 1.6) : -(p.s1 - p.s0);
+    const best = signOf.get(p.key);
+    if (!best || d < best.d) signOf.set(p.key, { k, j, d });
+  });
+  for (const { bay, k, pieces } of plan) {
+    // A raised bay: drawn from the pavement (y0 0, the storey to the lintel) on its sill.
+    const raised = bay.y0 >= RAISED_BAY_SILL_M, y0 = raised ? 0 : bay.y0, sill = raised ? { sillM: bay.y0 } : {};
+    const groundM = bay.y1 - y0, mid = (s0: number, s1: number) => pointOnBay(bay, (s0 + s1) / 2);
+    const paint = bay.paint ? { paint: bay.paint } : {};
+    pieces.forEach((p, j) => {
+      let f: BayFrontIn;
+      if (!front || p.key === 'vacant') f = { template: VACANT_BAY_TEMPLATE, at: mid(p.s0, p.s1), neutral: true, ...paint };
+      else if (p.key === 'legacy' && p.u) {
+        const u = p.u;
+        f = isOwn(u) ? { ...strip(front), at: mid(p.s0, p.s1) } : { template: u.template, at: mid(p.s0, p.s1), ...(u.word ? { word: u.word } : {}), ...(u.logo ? { logo: u.logo } : {}), ...(front.letters !== undefined ? { letters: front.letters } : {}), ...(front.shopRoom !== undefined ? { shopRoom: front.shopRoom } : {}), ...paint };
+      } else {
+        const sign = signOf.get(p.key), quiet = !tenants ? (signBay && signBay !== bay) : !(sign && sign.k === k && sign.j === j);
+        const u = p.key === 'own' ? undefined : p.u!;
+        const base: BayFrontIn = u
+          ? { template: u.template, at: mid(p.s0, p.s1), ...(u.word ? { word: u.word } : {}), ...(u.logo ? { logo: u.logo } : {}), ...(front.letters !== undefined ? { letters: front.letters } : {}), ...(front.shopRoom !== undefined ? { shopRoom: front.shopRoom } : {}), ...paint }
+          : { ...strip(front), at: mid(p.s0, p.s1), ...(front.paint || front.chain ? {} : paint) };
+        f = quiet ? { ...base, ...quietFront(base, bayTenantsOn(), k) } : base;
+        if (bayTenantsOn()) f = { ...f, bayAt: k };
+      }
+      out.push({ edge: piece(bay, p.s0, p.s1, origin), front: { ...f, meet: 'both', minSpanM: BAY_MIN_SPAN_M, ...sill, ...(bay.clearM !== undefined ? { bayClearM: bay.clearM } : {}) }, y0, groundM, pandBay: k });
+    });
+  }
   return out;
 }
