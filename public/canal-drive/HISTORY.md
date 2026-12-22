@@ -4,7 +4,7 @@
 
 Part two of the same plan. Medium only, off by default. Rules in `game/junctionCall.ts`, the ride's side in `junctionCallRuntime.ts`.
 
-- **The call.** 30 to 140 m before the route turns onto a street met on an earlier ride, the plaque holds that street's sign ("Your next turn"),
+- **The call.** 30 to 140 m before the route turns onto a street met on an earlier ride, the plaque holds "Next: Prinsengracht",
   every side street on the way to the corner has its own sign, and the route line stops at the first of them. The rider answers by riding into
   one. The bike never stops.
 - **Only a real choice.** At least two other streets are signed, the next corner is a bend of 35 degrees or more, and it is over 150 m from the

@@ -1306,7 +1306,8 @@ export class GamePresentationRuntime {
     // While a junction call is open the plaque holds the street to find, not the one underneath (junctionCallRuntime.ts).
     const called = this._junctionAsked();
     this.hud.drawPlaque(ctx, {
-      routeName: called ? displayBridgeName(bridgeDisplayNamesOf(this.bridges), called) : visibleRouteName,
+      // "Next" on the plate itself: a bare name there says where you are.
+      routeName: called ? tr('ride.call.plaque', { name: displayBridgeName(bridgeDisplayNamesOf(this.bridges), called) }) : visibleRouteName,
       neighborhood: called ? '' : this.currentNeighborhood,
       answerHidden: !called && routeAnswerHidden,
       correct: this.quizCorrect,

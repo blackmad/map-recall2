@@ -238,9 +238,15 @@ export class GameJunctionCallRuntime {
     const places = placeSigns(shown.map(({ at, layout }) => ({ x: at.x, y: at.y, width: layout.width })), corner.x, height, 26, CANVAS_W);
     // Posts first, so that no post crosses a plate.
     ctx.save();
-    ctx.strokeStyle = 'rgba(31,28,23,.6)';
-    ctx.lineWidth = 2.5;
-    shown.forEach(({ at }, i) => { ctx.beginPath(); ctx.moveTo(at.x, places[i].top + height); ctx.lineTo(at.x, at.y); ctx.stroke(); });
+    // A pale post with a foot at the corner: it says which side street the plate belongs to.
+    shown.forEach(({ at }, i) => {
+      for (const [style, width] of [['rgba(31,28,23,.75)', 6], ['#f4f1e8', 3]] as const) {
+        ctx.strokeStyle = ctx.fillStyle = style;
+        ctx.lineWidth = width;
+        ctx.beginPath(); ctx.moveTo(at.x, places[i].top + height); ctx.lineTo(at.x, at.y); ctx.stroke();
+        ctx.beginPath(); ctx.arc(at.x, at.y, width + 1, 0, Math.PI * 2); ctx.fill();
+      }
+    });
     ctx.restore();
     shown.forEach(({ layout }, i) => {
       const { left, top } = places[i];

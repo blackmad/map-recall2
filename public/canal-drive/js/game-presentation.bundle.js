@@ -647,6 +647,7 @@
     "hud.met.other": "{count} streets met",
     "hud.namedAndMet": "{named} named  \xB7  {count} new",
     "ride.call.next": "Which way to {name}?",
+    "ride.call.plaque": "Next: {name}",
     "ride.call.tally": "Your next turn",
     "ride.call.right": "Yes, {name}",
     "ride.call.wrong": "This is {street}. {name} is the lit sign.",
@@ -1528,6 +1529,7 @@
     "hud.met.other": "{count} straten ontmoet",
     "hud.namedAndMet": "{named} benoemd  \xB7  {count} nieuw",
     "ride.call.next": "Welke kant op naar {name}?",
+    "ride.call.plaque": "Straks: {name}",
     "ride.call.tally": "Je volgende afslag",
     "ride.call.right": "Ja, {name}",
     "ride.call.wrong": "Dit is {street}. {name} is het verlichte bordje.",
@@ -13953,7 +13955,8 @@
       const merged = this._hudRects().destinationInRecall;
       const called = this._junctionAsked();
       this.hud.drawPlaque(ctx, {
-        routeName: called ? displayBridgeName(bridgeDisplayNamesOf(this.bridges), called) : visibleRouteName,
+        // "Next" on the plate itself: a bare name there says where you are.
+        routeName: called ? t("ride.call.plaque", { name: displayBridgeName(bridgeDisplayNamesOf(this.bridges), called) }) : visibleRouteName,
         neighborhood: called ? "" : this.currentNeighborhood,
         answerHidden: !called && routeAnswerHidden,
         correct: this.quizCorrect,
