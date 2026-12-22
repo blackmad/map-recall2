@@ -181,6 +181,56 @@
     },
     {
       "date": "2026-12-22",
+      "title": "One canopy along Jan Evertsenstraat 52-66",
+      "text": "The shops between Fort Negen and the Admiralengracht were separate generic houses. They are now one block with a canopy running along it, a band of glass blocks above, and each shop's sign standing in its place on that band. No. 58 is Akdeniz Reizen, and no. 66 is Ufuk, on its own thin ledge.",
+      "where": [
+        4.85584,
+        52.37115
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-evertsen-52-66-before.jpg",
+          "alt": "Separate generic brick houses, one without a shop, each with its own fascia",
+          "caption": "Jan Evertsenstraat 52-66 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-evertsen-52-66-after.jpg",
+          "alt": "The same row as one block with a canopy, a glass-block band and the shop signs standing on it",
+          "caption": "Jan Evertsenstraat 52-66 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Houses are back on phones",
+      "text": "On phones and tablets, streets had lost their ordinary houses and only showed landmarks and a few hand-made blocks. The houses are back.",
+      "where": [
+        4.86645,
+        52.3618
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-phone-houses-before.jpg",
+          "alt": "Brederodestraat on a phone: trees and lamp posts, but no houses along the street",
+          "caption": "Brederodestraat on a phone — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-phone-houses-after.jpg",
+          "alt": "Brederodestraat on a phone with its rows of brick houses on both sides",
+          "caption": "Brederodestraat on a phone — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Off the ferry and up the road",
       "text": "When a ferry docks, you now ride off facing the road into the neighbourhood. At Buiksloterweg you were put down facing along the waterfront, and holding forward took you straight back onto the ferry. The view also moves from boat to bike more slowly.",
       "where": [
@@ -433,35 +483,6 @@
     },
     {
       "date": "2026-12-22",
-      "title": "One canopy along Jan Evertsenstraat 52-66",
-      "text": "The shops between Fort Negen and the Admiralengracht were separate generic houses. They are now one block with a canopy running along it, a band of glass blocks above, and each shop's sign standing in its place on that band. No. 58 is Akdeniz Reizen, and no. 66 is Ufuk, on its own thin ledge.",
-      "where": [
-        4.85584,
-        52.37115
-      ],
-      "images": [
-        {
-          "src": "whats-new/2026-12-22-evertsen-52-66-before.jpg",
-          "alt": "Separate generic brick houses, one without a shop, each with its own fascia",
-          "caption": "Jan Evertsenstraat 52-66 — Before",
-          "guard": {
-            "target": [
-              0,
-              0,
-              1,
-              0.6
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-22-evertsen-52-66-after.jpg",
-          "alt": "The same row as one block with a canopy, a glass-block band and the shop signs standing on it",
-          "caption": "Jan Evertsenstraat 52-66 — After"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-22",
       "title": "The row by Fort Negen is modelled",
       "text": "Jan Evertsenstraat 7-41 was still a row of generic houses. It now has its own building: long bands of windows between pale brick, a deep canopy with sloping glass over the shops, dark red doors, and Fort Negen's sign standing on the canopy.",
       "where": [
@@ -674,6 +695,53 @@
           "src": "whats-new/2026-12-22-red-wedges-bike-rozengracht-after.jpg",
           "alt": "The cycle path has one straight edge",
           "caption": "Rozengracht at the Marnixstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Muiderpoort embankment and smooth underpass ends",
+      "text": "Removed the floating grey rail slab beside Wijttenbachstraat at Muiderpoort, and smoothly blended lowered underpass floor ends in Zuidoost so they no longer end in a vertical cliff.",
+      "where": [
+        4.9309,
+        52.3612
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-21-ground-fixes-muiderpoort-wijttenbachstraat-desktop-before.jpg",
+          "guard": {
+            "target": [
+              0.09,
+              0.3,
+              0.11,
+              0.12
+            ]
+          },
+          "alt": "Wijttenbachstraat at Muiderpoort showing a floating grey rail slab beside the embankment before the fix",
+          "caption": "Muiderpoort / Wijttenbachstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-21-ground-fixes-muiderpoort-wijttenbachstraat-desktop-after.jpg",
+          "alt": "Wijttenbachstraat at Muiderpoort with the floating rail slab removed",
+          "caption": "Muiderpoort / Wijttenbachstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-21-ground-fixes-zuidoost-w37746966-desktop-before.jpg",
+          "guard": {
+            "target": [
+              0.46,
+              0.35,
+              0.11,
+              0.12
+            ]
+          },
+          "alt": "Underpass floor end in Zuidoost ending in an abrupt vertical step before the fix",
+          "caption": "Zuidoost underpass end — Before"
+        },
+        {
+          "src": "whats-new/2026-12-21-ground-fixes-zuidoost-w37746966-desktop-after.jpg",
+          "alt": "Underpass floor end in Zuidoost smoothly blending into the surrounding ground",
+          "caption": "Zuidoost underpass end — After"
         }
       ]
     },
@@ -956,53 +1024,6 @@
           "src": "whats-new/2026-12-21-houseboat-bow-mondrian-after.jpg",
           "alt": "Mondrian Houseboat starboard stern with planters contained inside the curved hull and recessed window reveals",
           "caption": "Mondrian Houseboat (starboard stern) — After"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-21",
-      "title": "Muiderpoort embankment and smooth underpass ends",
-      "text": "Removed the floating grey rail slab beside Wijttenbachstraat at Muiderpoort, and smoothly blended lowered underpass floor ends in Zuidoost so they no longer end in a vertical cliff.",
-      "where": [
-        4.9309,
-        52.3612
-      ],
-      "images": [
-        {
-          "src": "whats-new/2026-12-21-ground-fixes-muiderpoort-wijttenbachstraat-desktop-before.jpg",
-          "guard": {
-            "target": [
-              0.09,
-              0.3,
-              0.11,
-              0.12
-            ]
-          },
-          "alt": "Wijttenbachstraat at Muiderpoort showing a floating grey rail slab beside the embankment before the fix",
-          "caption": "Muiderpoort / Wijttenbachstraat — Before"
-        },
-        {
-          "src": "whats-new/2026-12-21-ground-fixes-muiderpoort-wijttenbachstraat-desktop-after.jpg",
-          "alt": "Wijttenbachstraat at Muiderpoort with the floating rail slab removed",
-          "caption": "Muiderpoort / Wijttenbachstraat — After"
-        },
-        {
-          "src": "whats-new/2026-12-21-ground-fixes-zuidoost-w37746966-desktop-before.jpg",
-          "guard": {
-            "target": [
-              0.46,
-              0.35,
-              0.11,
-              0.12
-            ]
-          },
-          "alt": "Underpass floor end in Zuidoost ending in an abrupt vertical step before the fix",
-          "caption": "Zuidoost underpass end — Before"
-        },
-        {
-          "src": "whats-new/2026-12-21-ground-fixes-zuidoost-w37746966-desktop-after.jpg",
-          "alt": "Underpass floor end in Zuidoost smoothly blending into the surrounding ground",
-          "caption": "Zuidoost underpass end — After"
         }
       ]
     },

@@ -12,6 +12,8 @@
     "test:glb-raster": "node --import tsx --test src/canalRecall/glbRaster/glbRaster.test.ts scripts/glb-raster/help.test.ts",
     "look:street-colour": "node --import tsx scripts/look/street-colour/compare.ts",
     "look:window-shapes": "node --import tsx scripts/look/window-shapes.ts",
+    "frame": "node --import tsx scripts/frame/frame.ts",
+    "test:frame": "node --import tsx --test scripts/frame/frame.test.ts",
     "house:frames": "node --import tsx scripts/house-frames/frames.ts",
     "house:block-page": "node --import tsx scripts/house-frames/block-page.ts",
     "house:specs": "node --import tsx scripts/house-specs/build-house-specs.ts",
