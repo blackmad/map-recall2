@@ -77,6 +77,8 @@ export const CORE_CHECKS = [
   'test:orientation-pois',
   'test:cycle-tracks',
   'test:own-pois',
+  // Files no step ran until 2026-12-23 (unrun-tests.txt); new tests go beside their neighbours, not here.
+  'test:strays',
   'test:building-facts',
   'test:street-articles',
   'test:street-art',
