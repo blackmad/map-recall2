@@ -101,7 +101,7 @@ import { CELL_PANE_SUFFIX, CELL_ROOM_TILE_ZOOM, CELL_ROOMS_PREFIX, cellPaneIdsOf
 import { MODEL_FRONT_SUFFIX, modelFrontBase as boardBase } from './modelFronts.js';
 import { RETAIL_BAY_SUFFIX, retailBayBase } from './retailBays/mesh.js';
 import { RoomKitLayer } from './roomKit/layer.js';
-import { roomKitOn, roomKitOnly } from './roomKit/slots.js';
+import { roomKitOn, roomKitAll } from './roomKit/slots.js';
 import { isTouchPointer } from './engine/startSettle.js';
 import { retailBayGroundFeature } from './retailBays/table.js';
 /** A range drawn only while its covering model shows: a model front's board (`:front`) or a retail bay (`:bay`). */
@@ -1988,8 +1988,8 @@ export class ThreeBuildings {
     // The near-room tier (nearRooms.ts): the z18 tiles whose shops build their rooms, with hysteresis on leave.
     // Room look-ahead (nearRooms.ts ROOM_LEAD_M): both room tiers centre ahead of the rider, so rooms are built before they are close.
     const lead = on && roomLeadOn() ? this.motion.direction : null;
-    const rooms = shop3dInteriorsOn() && nearRoomsOn() && !roomKitOnly() ? nearRoomTiles(ledPoint([lng, lat], lead, ROOM_LEAD_M), this.roomTiles) : new Set<string>();
-    const cells = shop3dInteriorsOn() && nearRoomsOn() && shopCellRoomsOn() && !roomKitOnly() ? nearCellRoomTiles(ledPoint([lng, lat], lead, CELL_ROOM_LEAD_M), this.cellRoomTiles) : new Set<string>();
+    const rooms = shop3dInteriorsOn() && nearRoomsOn() && !roomKitAll() ? nearRoomTiles(ledPoint([lng, lat], lead, ROOM_LEAD_M), this.roomTiles) : new Set<string>();
+    const cells = shop3dInteriorsOn() && nearRoomsOn() && shopCellRoomsOn() && !roomKitAll() ? nearCellRoomTiles(ledPoint([lng, lat], lead, CELL_ROOM_LEAD_M), this.cellRoomTiles) : new Set<string>();
     const cellsChanged = cells.size !== this.cellRoomTiles.size || [...cells].some(k => !this.cellRoomTiles.has(k));
     if (cellsChanged) this.cellRoomTiles = cells;
     const boatsNear = this.boatNearTiles.size ? nearBoatTiles([lng, lat], this.boatNearTiles, this.nearBoatKeys) : new Set<string>();

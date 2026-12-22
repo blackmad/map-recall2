@@ -19,10 +19,13 @@ type G = { __canalRecallRoomKit?: boolean; location?: { search?: string }; proce
 export function roomKitOn(): boolean {
   const g = globalThis as G;
   if (typeof g.__canalRecallRoomKit === 'boolean') return g.__canalRecallRoomKit;
-  return /[?&]roomKit=(1|only)\b/.test(g.location?.search ?? '') || g.process?.env?.ROOM_KIT === '1';
+  return /[?&]roomKit=(1|all)\b/.test(g.location?.search ?? '') || g.process?.env?.ROOM_KIT === '1';
 }
-/** `?roomKit=only` (measuring, scripts/room-kit/cost.mjs): no rooms chunks at all, the load once every trade is in the kit. */
-export const roomKitOnly = (): boolean => /[?&]roomKit=only\b/.test((globalThis as G).location?.search ?? '');
+/**
+ * `?roomKit=all` (measuring, scripts/room-kit/cost.mjs): every shop takes one of the kit's trades, whatever it sells, and no
+ * rooms chunk is built: the load and the drawing of a city whose trades are all in the kit, before they are made.
+ */
+export const roomKitAll = (): boolean => /[?&]roomKit=all\b/.test((globalThis as G).location?.search ?? '');
 /** How deep a kit room may be where the building has the space (m); the triangle rooms stop at 2.4. */
 export const KIT_DEPTH_M = 4.5;
 

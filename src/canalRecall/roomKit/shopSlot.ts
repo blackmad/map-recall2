@@ -2,9 +2,10 @@
 import type { RetailFrontInput } from '../retailFront.js';
 import { archetypeFor } from '../shopProps/archetypes/index.js';
 import { ROOM } from '../shopProps/interiors.js';
-import { collecting, recordSlot, roomKitOn, tradeOfArchetype } from './slots.js';
+import { collecting, recordSlot, roomKitAll, roomKitOn, tradeOfArchetype } from './slots.js';
 
 type Frame = { x0: number; y0: number; ux: number; uy: number; nx: number; ny: number };
+const STAND_INS = ['shoes', 'sports', 'candy', 'cafe'] as const;
 /** Shallower than this the kit's shelves meet its window display: the bay keeps today's room. */
 const MIN_DEPTH_M = 1.5;
 
@@ -16,7 +17,7 @@ const MIN_DEPTH_M = 1.5;
 export function kitSlot(input: RetailFrontInput, e: Frame, c0: number, c1: number, z0: number, z1: number, shell?: { r0: number; r1: number }, depthM?: number, glassZ0: number = z0): boolean {
   if (!roomKitOn() || !input.roomTier || !collecting()) return false;
   const key = (input.chain?.word ?? input.word ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const trade = tradeOfArchetype(archetypeFor(input.template, key)), depth = depthM ?? ROOM.depthM;
+  const own = tradeOfArchetype(archetypeFor(input.template, key)), trade = own ?? (roomKitAll() ? STAND_INS[input.seed.charCodeAt(input.seed.length - 1) % 4] : null), depth = depthM ?? ROOM.depthM;
   if (!trade || depth < MIN_DEPTH_M || z1 - z0 < 1.6) return false;
   // Behind the riser the floor stands a hand higher than the pavement, which climbs along the building and would show through.
   const step = Math.max(0, Math.min(0.16, glassZ0 - z0 - 0.08));
