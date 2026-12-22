@@ -21,7 +21,7 @@ export type BayFrontIn = { template: string; at: [number, number]; word?: string
 /** Fields that place a front on the pand's own footprint; on a bay the piece is the whole wall. Every piece then takes
  *  `meet: 'both'`, so it fills the bay end to end (the model's piers frame it) instead of keeping 0.3 m off each end,
  *  and a bay under 2.5 m still gets its front (Ceintuurbaan 99: TOVERSCHAAR lost its board in a 3.4 m bay). */
-const FOOTPRINT_KEYS = ['groundFloor', 'span', 'spanDoor', 'homeDoors', 'homeWhole', 'spanGround', 'redLight', 'units', 'meet', 'modelFront', 'signOnly', 'nearest', 'besideSpec', 'far'] as const;
+const FOOTPRINT_KEYS = ['groundFloor', 'span', 'spanDoor', 'homeDoors', 'homeShopDoor', 'homeWhole', 'spanGround', 'redLight', 'units', 'meet', 'modelFront', 'signOnly', 'nearest', 'besideSpec', 'far'] as const;
 const strip = (f: BayFrontIn): BayFrontIn => { const o: BayFrontIn = { ...f }; for (const k of FOOTPRINT_KEYS) delete o[k]; return o; };
 
 /**

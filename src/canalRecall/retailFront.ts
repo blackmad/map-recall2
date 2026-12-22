@@ -28,7 +28,7 @@ import { boardWord, CHAIN_TEMPLATES, TEMPLATE_LOOKS, type RetailTemplate, type T
 import { archRiseM, type GfFinish, type GfHead, type GfOpeningKind, type GfPier, type GroundFloorDraw } from './groundFloor/types.js';
 import { BLADE_CLEAR, TPL_BLADE } from './retailR3.js';
 import { frontPieces } from './spanDoors.js';
-import { HOME_DOOR, homeDoorHex, piecesBeside, type HomeBay } from './homeDoors.js';
+import { HOME_DOOR, homeDoorHex, piecesBeside, porchForm, type HomeBay } from './homeDoors.js';
 import { propPavementLift } from './shopPropGround.js';
 import { noEmptyBoardOn } from './shopFixFlags.js';
 import { logoTint, wordColours } from './signFlush.js';
@@ -1479,7 +1479,8 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     b.fin(h.a0 - HOME_DOOR.postM, h.a0, 0, FRONT.frameOutM - 0.02, base, puiTop, timber);
     b.fin(h.a1, h.a1 + HOME_DOOR.postM, 0, FRONT.frameOutM - 0.02, base, puiTop, timber);
     const hex = h.hex ?? homeDoorHex(`${input.seed}:home${i}`, timber), mid = (h.a0 + h.a1) / 2;
-    if (h.leaves === 2) { homeDoorLeaf(b, h.a0, mid, hex, base, head, puiTop); homeDoorLeaf(b, mid, h.a1, hex, base, head, puiTop); }
+    if (h.porch) homePorch(b, h, hex, timber, base, puiTop);
+    else if (h.leaves === 2) { homeDoorLeaf(b, h.a0, mid, hex, base, head, puiTop); homeDoorLeaf(b, mid, h.a1, hex, base, head, puiTop); }
     else homeDoorLeaf(b, h.a0, h.a1, hex, base, head, puiTop);
   }
   const door = retailDoor(input, s0, s1);
@@ -1676,12 +1677,12 @@ function houseDoor(b: Builder, sd: NonNullable<RetailFrontInput['spanDoor']>, ba
 
 /** The openings the mesher cuts for the homes' doors (the whole bay, up to the pui's top). */
 export function homeDoorOpenings(input: Pick<RetailFrontInput, 'homeDoors'>, base: number, groundM: number): Array<{ a0: number; a1: number; depthM: number; z1: number }> {
-  return (input.homeDoors ?? []).map(h => ({ a0: h.a0, a1: h.a1, depthM: HOUSE_DOOR.recessM, z1: retailPuiTop(base, groundM) }));
+  return (input.homeDoors ?? []).map(h => ({ a0: h.a0, a1: h.a1, depthM: porchForm(h.porch)?.depthM ?? HOUSE_DOOR.recessM, z1: retailPuiTop(base, groundM) }));
 }
 /** A home's door in the wall beside the shopfront: its top, under the ground storey's own. */
 const wallDoorTop = (base: number, groundM: number) => Math.min(base + 2.95, retailPuiTop(base, groundM));
 export function wallDoorOpenings(bays: readonly HomeBay[], base: number, groundM: number): Array<{ a0: number; a1: number; depthM: number; z1: number }> {
-  return bays.map(h => ({ a0: h.a0, a1: h.a1, depthM: HOUSE_DOOR.recessM, z1: wallDoorTop(base, groundM) }));
+  return bays.map(h => ({ a0: h.a0, a1: h.a1, depthM: porchForm(h.porch)?.depthM ?? HOUSE_DOOR.recessM, z1: wallDoorTop(base, groundM) }));
 }
 /** The homes' doors beside a shopfront: the leaves in a pale stone or timber surround. */
 export function wallDoorTris(bays: readonly HomeBay[], e: WallFrame, base: number, groundM: number, seed: string, far = false): FrontTri[] {
@@ -1691,10 +1692,50 @@ export function wallDoorTris(bays: readonly HomeBay[], e: WallFrame, base: numbe
     b.fin(h.a0 - p, h.a0, 0, 0.05, base, top, stone); b.fin(h.a1, h.a1 + p, 0, 0.05, base, top, stone);
     b.slab(h.a0 - p, h.a1 + p, 0, 0.06, top, top + 0.16, stone, 'bottom');
     const hex = h.hex ?? homeDoorHex(`${seed}:wall${i}`, '#23252a'), mid = (h.a0 + h.a1) / 2;
-    if (h.leaves === 2) { homeDoorLeaf(b, h.a0, mid, hex, base, head, top); homeDoorLeaf(b, mid, h.a1, hex, base, head, top); }
+    if (h.porch) homePorch(b, h, hex, stone, base, top);
+    else if (h.leaves === 2) { homeDoorLeaf(b, h.a0, mid, hex, base, head, top); homeDoorLeaf(b, mid, h.a1, hex, base, head, top); }
     else homeDoorLeaf(b, h.a0, h.a1, hex, base, head, top);
   }
   return b.out;
+}
+/** Rise and tread of a porch's stone steps (m). */
+const PORCH_STEP = { riseM: 0.19, treadM: 0.24, firstM: 0.12 } as const;
+/** A home's door set back in an open porch (homeDoors.ts porchForm): plastered sides, stone steps, and at the back the
+ *  raised leaves or the dark of the stairwell. The sides show both ways, since a shop's room may run past them. */
+function homePorch(b: Builder, h: HomeBay, hex: string, trim: string, base: number, top: number): void {
+  const f = porchForm(h.porch)!, d = f.depthM, { a0, a1 } = h, { riseM, treadM, firstM } = PORCH_STEP, wall = '#b9b1a2';
+  for (const [a, n] of [[a0, 1], [a1, -1]] as const) {
+    const q: V3[] = [b.P(a, -d, base), b.P(a, 0, base), b.P(a, 0, top), b.P(a, -d, top)];
+    b.face(q, b.N(n, 0, 0), wall, false, 0.62); b.face(q, b.N(-n, 0, 0), wall, false, 0.8);
+  }
+  b.face([b.P(a0, -d, base), b.P(a1, -d, base), b.P(a1, -d, top), b.P(a0, -d, top)], b.N(0, -1, 0), wall, false, 0.8);
+  b.face([b.P(a0, -d, top), b.P(a1, -d, top), b.P(a1, 0, top), b.P(a0, 0, top)], [0, 0, -1], '#8f887a', false, 0.5);
+  let z = base + 0.04, o = 0;
+  b.panel(a0, a1, 0, base, z, '#7d7b75');
+  for (let k = 0; k < f.steps && z + riseM < top - 0.2; k++) {
+    const from = o; o = Math.max(-d, k ? o - treadM : -firstM);
+    b.face([b.P(a0, o, z), b.P(a1, o, z), b.P(a1, from, z), b.P(a0, from, z)], [0, 0, 1], '#a5a196', false, 0.95 - 0.04 * k);
+    b.panel(a0, a1, o, z, z + riseM, '#77746c', false, 0.9 - 0.05 * k);
+    z += riseM;
+  }
+  b.face([b.P(a0, -d, z), b.P(a1, -d, z), b.P(a1, o, z), b.P(a0, o, z)], [0, 0, 1], '#8b8982', false, 0.8);
+  if (!f.door) b.panel(a0, a1, -d + 0.01, z, top, '#2a2724');
+  else {
+    const w = (a1 - a0) / h.leaves, head = Math.min(z + 2.05, top - 0.05), light = hexLuma(hex) > 0.4;
+    b.panel(a0, a1, -d + 0.01, z, top, shadeHex(hex, light ? 0.88 : 1.12));
+    for (let k = 0; k < h.leaves; k++) {
+      const l0 = a0 + w * k + 0.05, l1 = a0 + w * (k + 1) - 0.05, lw = l1 - l0, lh = head - z;
+      b.panel(l0, l1, -d + 0.02, z + 0.02, head, hex);
+      if (b.far) continue;
+      b.panel(l0 + lw * 0.17, l1 - lw * 0.17, -d + 0.03, z + lh * 0.09, z + lh * 0.42, shadeHex(hex, light ? 0.93 : 1.09));
+      b.panel(l0 + lw * 0.17, l1 - lw * 0.17, -d + 0.03, z + lh * 0.52, z + lh * 0.9, glassTone('#7f8b93', 0.4));
+    }
+    if (top - head > 0.2) b.panel(a0 + 0.05, a1 - 0.05, -d + 0.02, head + 0.05, top - 0.04, glassTone('#7f8b93', 0.5));
+  }
+  if (f.arch) {
+    const line = archLine(a0, a1, top - Math.min(0.55, (a1 - a0) / 2), Math.min(0.55, (a1 - a0) / 2));
+    for (let k = 1; k < line.length; k++) { const [x0, y0] = line[k - 1], [x1, y1] = line[k]; b.face([b.P(x0, 0.01, y0), b.P(x1, 0.01, y1), b.P(x1, 0.01, top), b.P(x0, 0.01, top)], b.N(0, 1, 0), trim); }
+  }
 }
 /** One leaf of a home's street door over [a0, a1], as houseDoor draws a span's: set back in its reveals, on a stone
  *  threshold, two raised panels, a letterbox, and a fanlight up to the shopfront's top. The board above runs on. */

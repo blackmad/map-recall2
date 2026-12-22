@@ -2,7 +2,7 @@
 //   node --import tsx --test src/canalRecall/homeDoors.test.ts
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { HOME_DOOR, homeDoorHex, homeDoorsEnabled, layHomeDoors, piecesBeside, planHomeDoors, type AddressUnit } from './homeDoors.js';
+import { HOME_DOOR, homeDoorHex, homeDoorsEnabled, layHomeDoors, HOME_PORCHES, piecesBeside, placeShopDoor, planHomeDoors, porchForm, type AddressUnit } from './homeDoors.js';
 import { retailDoor, retailFrontTris, retailWindowBays, wallDoorTris } from './retailFront.js';
 import { RETAIL_TEMPLATES } from './retailTemplates.js';
 
@@ -39,7 +39,7 @@ test('a front takes the narrow leftover beside it and keeps a wide one', () => {
   assert.ok(near.bays[0].a1 <= near.s1 - HOME_DOOR.postM + 1e-9);
   const far = layHomeDoors(12, 0.3, 6.2, [{ along: 1 }], { fill: true });
   assert.equal(far.s1, 6.2);
-  assert.deepEqual(layHomeDoors(8, 0.3, 6.2, [], { fill: true }), { s0: 0.3, s1: 6.2, bays: [], wall: [] }, 'no homes: the front as it was');
+  assert.deepEqual(layHomeDoors(8, 0.3, 6.2, [], { fill: true }), { s0: 0.3, s1: 8 - HOME_DOOR.endM, bays: [], wall: [] }, 'a photo shows no door: the shop takes the leftover');
 });
 
 test('Wax Bar: number 55\'s door in the front, 57\'s pair in the wall beside it', () => {
@@ -80,4 +80,25 @@ test('no shop puts its street goods in front of a home\'s door (the A-board of D
     if (tris.some(t => t.p.every(q => -q[1] > 0.25 && q[2] < 1.9) && Math.max(...t.p.map(q => q[0])) > a0 + 0.1 && Math.min(...t.p.map(q => q[0])) < a1 - 0.1)) bad.push(`${template}@${a0}`);
   }
   assert.deepEqual(bad, []);
+});
+
+test('the shop\'s own door stands where the photo has it, clear of the homes\' doors', () => {
+  const near = (d: [number, number] | null) => d && d.map(v => +v.toFixed(2));
+  assert.deepEqual(near(placeShopDoor(4, 1, 0.3, 6, [{ a0: 0.52, a1: 1.47 }])), [3.5, 4.5]);
+  assert.deepEqual(near(placeShopDoor(1.9, 1, 0.3, 6, [{ a0: 0.52, a1: 1.47 }])), [1.69, 2.69], 'beside the home\'s door, not in it');
+  assert.equal(placeShopDoor(0.5, 1, 0.3, 6, [{ a0: 0.52, a1: 3 }]), null, 'too far from where it was read');
+});
+
+test('porches: open stairs, raised doors and arches stay inside their opening (Overtoom 470, Van Baerlestraat 57)', () => {
+  const e = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1 };
+  for (const porch of HOME_PORCHES) for (const leaves of [1, 2] as const) {
+    const bay = { a0: 0.4, a1: leaves === 2 ? 2 : 1.35, leaves, porch }, form = porchForm(porch)!, tris = wallDoorTris([bay], e, 0, 3.6, 'x');
+    const pts = tris.flatMap(t => t.p);
+    assert.ok(pts.every(q => q.every(Number.isFinite)));
+    assert.ok(Math.max(...pts.map(q => q[1])) <= form.depthM + 1e-6, `${porch}: no deeper than the wall is cut for`);
+    // The treads climb inward: a higher one never starts nearer the street.
+    const treads = tris.filter(t => t.n[2] === 1 && t.hex === '#a5a196').map(t => [t.p[0][2], Math.max(...t.p.map(q => q[1]))]);
+    assert.equal(treads.length, form.steps * 2);
+    for (let k = 1; k < treads.length; k++) assert.ok(treads[k][0] >= treads[k - 1][0] - 1e-9 && treads[k][1] >= treads[k - 1][1] - 1e-9);
+  }
 });
