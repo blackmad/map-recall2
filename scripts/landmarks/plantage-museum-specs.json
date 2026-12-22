@@ -38,7 +38,7 @@
       "modifications": "Original texture-free low-poly reconstruction guided by Office Winhov and museum official imagery; current BAG contours fetched 2026-10-04, no imported meshes/textures."
     },
     "materialOverrides": {
-      "brick": "#9c7767",
+      "brick": "#8f6f62",
       "red": "#8a6152",
       "ochre": "#f4eddc",
       "frame": "#a39a89",

@@ -2470,7 +2470,7 @@
     },
     "bagYear": 1932,
     "materialOverrides": {
-      "brick": "#9c7767",
+      "brick": "#8f6f62",
       "red": "#8a6152",
       "ochre": "#f4eddc",
       "frame": "#a39a89",
@@ -46295,7 +46295,7 @@
     "heightMetres": 16.2,
     "bagYear": 1613,
     "materialOverrides": {
-      "brick": "#978779",
+      "brick": "#86766a",
       "stone": "#e9e5da",
       "white": "#efece4",
       "slate": "#66707a",
@@ -46304,7 +46304,7 @@
       "red": "#8c3034",
       "gold": "#d8b85e",
       "bronze": "#2b302f",
-      "greyBrick": "#9c8878",
+      "greyBrick": "#8b7869",
       "concrete": "#b1aea5",
       "copper": "#5d5e62",
       "ochre": "#a5654a",
@@ -71202,7 +71202,7 @@
     "heightMetres": 26.8,
     "bagYear": 1981,
     "materialOverrides": {
-      "brick": "#8b7c74",
+      "brick": "#75675f",
       "copper": "#7fa595",
       "concrete": "#b3b1a9",
       "stone": "#dedbd1",
@@ -131249,9 +131249,9 @@
     },
     "bagYear": 1924,
     "materialOverrides": {
-      "brick": "#bda981",
+      "brick": "#b3a485",
       "bronze": "#918475",
-      "red": "#7f6058",
+      "red": "#765e57",
       "greyBrick": "#7c665f",
       "stone": "#f1ecd8",
       "frame": "#f5f3ea",

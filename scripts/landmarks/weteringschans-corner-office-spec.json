@@ -24,7 +24,7 @@
  },
  "heightsFrom": "3DBAG LoD2.2 roof pieces (CC BY 4.0); storey grid from the w04-102 rectified crop",
  "materialOverrides": {
-  "brick": "#8b7c74",
+  "brick": "#75675f",
   "copper": "#7fa595",
   "concrete": "#b3b1a9",
   "stone": "#dedbd1",

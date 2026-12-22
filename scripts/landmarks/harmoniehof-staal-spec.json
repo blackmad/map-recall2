@@ -9,9 +9,9 @@
  },
  "surveyedSource": "3DBAG LoD2.2 shells (CC BY 4.0) of the BAG panden (CC0) of ordekaart object 10121 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/), merged by multi-pand-shell-prepare.ts into scripts/landmarks/harmoniehof-staal-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0): hs0 w01-326 (recording_2025-09-29_08-09-56_00175), hs2 w01-326, hs1 w01-146 (recording_2025-07-30_09-09-11_00326); the register description of rijksmonument 505677 (https://monumentenregister.cultureelerfgoed.nl/monumenten/505677). Per wall in scripts/landmarks/harmoniehof-staal-inventory.json.",
  "materialOverrides": {
-  "brick": "#bda981",
+  "brick": "#b3a485",
   "bronze": "#918475",
-  "red": "#7f6058",
+  "red": "#765e57",
   "greyBrick": "#7c665f",
   "stone": "#f1ecd8",
   "frame": "#f5f3ea",

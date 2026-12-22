@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Ten more weak landmarks rebuilt (2026-12-22)
+
+- `hortus-greenhouses`, `begijnhof`, `weteringschans-corner-office`, `kloveniersburgwal-29-39`, `national-holocaust-museum`, `moco-museum`, `beta-boulders`,
+  `harmoniehof-staal`, `olvg-oost` and `academie-van-bouwkunst`, from 2015-2025 panoramas. Six have builders of their own now. The Moco porch was on the wrong side.
+- **OLVG Oost** no longer comes from the generic hospital function, which is gone; `heightMetres` follows the 38.7 m tower.
+- **Beta Boulders:** `check-beta-boulders-geometry.ts` asserted a central white pier that the photos do not show and nothing ran it, so it is removed.
+- **Windows set in:** cellar lights on the Kloveniersburgwal, the ribbon window of the Harmoniehof and two court windows on the Weteringschans were proud of
+  their walls; they are cut in now. A `glass` tag with a `measured` colour draws flat teal in the game instead of the game's glass: leave `measured` out.
+- **Lists:** four models left the opening allow-list, ten sticker entries fell to under 0.05.
+- **Far forms** sit at the set's 14.1 KB average: `volewijkshof` is capped at 800 to make room, and the silhouette guard is skipped for the Hortus, the
+  Kloveniersburgwal and Moco. The next batch needs caps of its own from the start.
+
 ## Six more weak landmarks rebuilt (2026-12-22)
 
 - `industrieele-groote-club`, `hart-museum`, `scheepvaarthuis`, `portuguese-synagogue`, `tweede-hugo-de-grootstraat-43` and `hotel-de-l-europe`, from

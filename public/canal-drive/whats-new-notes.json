@@ -3,6 +3,136 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "White gables on the Spui, a real Moco villa",
+      "text": "The Begijnhof, the National Holocaust Museum, the Moco Museum, a canal row on the Kloveniersburgwal and the Academie van Bouwkunst are drawn again from street photos.",
+      "where": [
+        4.8901,
+        52.36877
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-begijnhof-before.jpg",
+          "alt": "One red-brown block with small even windows",
+          "caption": "Begijnhof, Spui — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-begijnhof-after.jpg",
+          "alt": "A row of white pointed gables on blue-grey plinths, with a tall brown gatehouse and an arched door",
+          "caption": "Begijnhof, Spui — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-national-holocaust-museum-before.jpg",
+          "alt": "A bright red school with two red triangles on its roof beside a blank blue wall",
+          "caption": "National Holocaust Museum, Plantage Middenlaan — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-national-holocaust-museum-after.jpg",
+          "alt": "The brick school with real gables, a white brick screen with a doorway, and a blue house with green awnings",
+          "caption": "National Holocaust Museum, Plantage Middenlaan — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-moco-museum-before.jpg",
+          "alt": "A red box with grey slabs for windows",
+          "caption": "Moco Museum, Museumplein — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-moco-museum-after.jpg",
+          "alt": "A brown villa with sandstone window frames, a porch with steps and the museum name",
+          "caption": "Moco Museum, Museumplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-kloveniersburgwal-29-39-before.jpg",
+          "alt": "Blank brick shafts standing between dark fronts",
+          "caption": "Kloveniersburgwal — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-kloveniersburgwal-29-39-after.jpg",
+          "alt": "A row of canal houses with large white windows, stoops and a white stone ground floor",
+          "caption": "Kloveniersburgwal — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-academie-van-bouwkunst-before.jpg",
+          "alt": "Red warehouses with black doors",
+          "caption": "Academie van Bouwkunst, Waterlooplein — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-academie-van-bouwkunst-after.jpg",
+          "alt": "Grey-brown warehouses with dark red shutters, white blocks and arched glass doors",
+          "caption": "Academie van Bouwkunst, Waterlooplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Five big buildings get their real faces",
+      "text": "The Hortus greenhouses and orangery, The Garage at the Stadionplein, the Harmoniehof flats, the OLVG Oost hospital and the office at the Weteringschans now have the walls, windows and doors you see from the street.",
+      "where": [
+        4.90742,
+        52.3672
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-hortus-greenhouses-before.jpg",
+          "alt": "A tan building with tall windows and no door",
+          "caption": "Orangery of the Hortus — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-hortus-greenhouses-after.jpg",
+          "alt": "A white orangery with a dark tiled roof, three small gables and a green door",
+          "caption": "Orangery of the Hortus — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-beta-boulders-before.jpg",
+          "alt": "A white building with a black box on its roof",
+          "caption": "The Garage, Stadionplein — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-beta-boulders-after.jpg",
+          "alt": "White bands with full-width glass, slate columns, a rooftop box and THE GARAGE in letters",
+          "caption": "The Garage, Stadionplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-harmoniehof-staal-before.jpg",
+          "alt": "A plain grey-brown wall with an even window grid",
+          "caption": "Harmoniehof, Joh. M. Coenenstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-harmoniehof-staal-after.jpg",
+          "alt": "Tan brick over a brown ground floor, with blue glazed stairs, white canopies and oak doors",
+          "caption": "Harmoniehof, Joh. M. Coenenstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-olvg-oost-before.jpg",
+          "alt": "A bright red wall with frameless windows",
+          "caption": "OLVG Oost — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-olvg-oost-after.jpg",
+          "alt": "Cream brick with dark bands, a glass hall and two blue round windows",
+          "caption": "OLVG Oost — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-weteringschans-corner-office-before.jpg",
+          "alt": "A square office corner with blank brown panels at street level",
+          "caption": "Vijzelgracht at the Weteringschans — Before",
+          "guard": {
+            "target": [
+              0.32,
+              0.0,
+              0.49,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-weteringschans-corner-office-after.jpg",
+          "alt": "A stepped brown office with green copper roofs, balconies and an open arcade",
+          "caption": "Vijzelgracht at the Weteringschans — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Six famous fronts, rebuilt from photos",
       "text": "The H'ART Museum, the Scheepvaarthuis, the Portuguese Synagogue, Hotel de l'Europe, the Groote Club on the Dam and the Dirk block on the Tweede Hugo de Grootstraat are drawn again, with the right brick, real doors, gables, towers and balconies.",
       "where": [
