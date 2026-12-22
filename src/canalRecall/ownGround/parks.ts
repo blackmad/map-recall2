@@ -12,8 +12,9 @@
 //   hedges     BGT `vegetatieobject` haag polygons and OSM `barrier=hedge`
 //   lines      BGT `scheiding` hek/muur and OSM `barrier=fence|wall`
 //   points     BGT light masts, OSM benches and playground equipment, plus
-//              benches and a playground kit placed by measured rules where
-//              the data has none (`gen: 1`, so a review can tell them apart)
+//              benches placed by measured rules where the data has none
+//              (`gen: 1`, so a review can tell them apart); play pieces are
+//              never made up
 //   dropWays   OSM path ways a BGT path polygon covers (the survey's width
 //              and surface replace the drawn band)
 //
@@ -241,36 +242,6 @@ export function benchesAlong(lines: readonly (readonly Vec2[])[], spacing: numbe
     }
   }
   return out;
-}
-
-/**
- * The default playground kit (sandpit ring, swing, slide) inside a playground
- * polygon that maps no equipment: the sandpit at the point deepest inside,
- * the swing and slide at the next deepest spots at least 6 m from the others,
- * each at least `clear` metres inside the edge. `ok` vetoes spots (paths).
- * Returns fewer pieces when the playground is too small.
- */
-export function playgroundKit(rings: readonly (readonly Vec2[])[], ok: (x: number, y: number) => boolean = () => true, clear = 2.2): { k: ParkPointKind; p: Vec2; a: number }[] {
-  const outer = rings[0];
-  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-  for (const [x, y] of outer) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
-  const step = Math.max(1, Math.min(3, Math.sqrt((x1 - x0) * (y1 - y0)) / 30));
-  const spots: { p: Vec2; d: number }[] = [];
-  for (let y = y0 + step / 2; y < y1; y += step) for (let x = x0 + step / 2; x < x1; x += step) {
-    if (!inRings(rings, x, y) || !ok(x, y)) continue;
-    const d = Math.min(...rings.map(r => distToLine(r, x, y, true)));
-    if (d >= clear) spots.push({ p: [x, y], d });
-  }
-  spots.sort((a, b) => b.d - a.d);
-  // Long axis of the bbox: the swing's beam and the slide's run follow it.
-  const a = x1 - x0 >= y1 - y0 ? 0 : Math.PI / 2;
-  const kit: { k: ParkPointKind; p: Vec2; a: number }[] = [];
-  for (const k of ['sandpit', 'swing', 'slide'] as const) {
-    const need = k === 'sandpit' ? 2.6 : clear;
-    const s = spots.find(s => s.d >= need && kit.every(q => Math.hypot(q.p[0] - s.p[0], q.p[1] - s.p[1]) >= 6));
-    if (s) kit.push({ k, p: s.p, a });
-  }
-  return kit;
 }
 
 // ------------------------------------------------------------------ meshes (worker)

@@ -77,7 +77,7 @@ test('templates from OSM tags (2026-11-14 Overpass samples)', () => {
 
 test('sign words fold to the block alphabet', () => {
   assert.equal(signWord('Café Wiener'), 'WIENER');
-  assert.equal(signWord("Cuckoo's Nest"), 'CUCKOO S NEST');
+  assert.equal(signWord("Cuckoo's Nest"), "CUCKOO'S NEST");
   assert.equal(signWord('Coffeeshop 420'), '420');
   assert.ok(signWord('A very long business name indeed').length <= 14);
   // Round 3b: the trade gives way to the own name (Utrechtsestraat 61 drew 'BAKKERIJ', cut at the pand edge).

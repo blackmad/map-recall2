@@ -233,6 +233,8 @@ test('measured brick/accent: cell x tint lands on the authored hex; every unmeas
   const base = { materialSlot: 'brick', tint: '#3a2a28' };
   assert.deepEqual(slotForMaterial({ userData: { ...base, tintSource: 'measured' } }, false), { slot: 'brick', tint: '#3a2a28', inferred: false, source: 'measured' });
   assert.deepEqual(slotForMaterial({ userData: base }, false), { slot: 'brick', tint: '#3a2a28', inferred: false });
+  // Sign lettering keeps its own texture, also on models exported with a slot on it (Holocaust museum, 2026-12-22: the name was a black board).
+  assert.equal(slotForMaterial({ userData: { ...base, signLabel: true } }, true), null);
   assert.equal(slotForMaterial({ userData: { ...base, tintSource: 'prior' } }, false)!.source, undefined);
   // dress writes the measured tint into the geometry attribute.
   const city = createCityLook(THREE, { brick: null });

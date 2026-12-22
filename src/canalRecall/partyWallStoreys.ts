@@ -72,7 +72,9 @@ export function wholeColumnPieces<Q extends CellPiece>(pieces: Q[], plainLayer: 
     const strips: Q[] = [];
     for (const side of [0, 1] as const) {
       const a = (side === 0 ? p.along0 : p.along1) * edgeLenM;
-      if (!ends.some(e => Math.abs(e - a) < 0.01)) continue;
+      // The wall's own end is no cut: a front across a whole piece of a wall traced in pieces ends there, and the cell grid
+      // runs on round the corner. Counted as one it blanked every storey above the front (Spuistraat 35-37, 2026-12-22).
+      if (a < 0.01 || a > edgeLenM - 0.01 || !ends.some(e => Math.abs(e - a) < 0.01)) continue;
       const uAt = side === 0 ? p.u0 : p.u1, uFar = side === 0 ? p.u1 : p.u0;
       const dir = Math.sign(uFar - uAt);
       if (!dir) continue;

@@ -7,9 +7,10 @@ taken. Code: `scripts/panoramas/archive/`.
 ## Using it
 
 Nothing to do: `cachedBytes` (`scripts/pand-reference/core.ts`) looks for a panorama image in the archive, then in the
-shared cache, then on the web. With the drive unplugged the first two miss and images come from the web.
-`PANO_ARCHIVE=off` skips the archive; `PANO_ARCHIVE=<folder>` uses another one. Scripts that fetch images without
-`cachedBytes` (the Python ones and some older `.mjs`) do not use it.
+shared cache, then on the web. The archive keeps the 8000 px file only; a script that asks for 4000 or 2000 px gets it
+resized on the fly (the pilot area also has the city's own 4000 px files). With the drive unplugged the first two miss and images come from the web.
+`PANO_ARCHIVE=off` skips the archive; `PANO_ARCHIVE=<folder>` uses another one. Scripts with their own downloader call
+`fetchPanorama` instead of `fetch` for the same effect. The few Python and `.mjs` ones still go to the web.
 
 Which captures exist near a place is still asked of the city's API (cached as before), so a newer capture that is not
 in the archive is never hidden.
@@ -26,15 +27,17 @@ squarest view). A coordinate gets the newest year, then the nearest. `aimDeg` is
 ## Adding to it
 
     npm run pano:archive -- list --from=2025-01-01 --to=2025-12-31
-    npm run pano:archive -- plan --years=2025 --gap=8 --sizes=4000,8000            # counts only; --write queues
+    npm run pano:archive -- plan --years=2025 --gap=8 --sizes=8000                 # counts only; --write queues
     npm run pano:archive -- copy                                                   # Ctrl-C is safe; run again to go on
     npm run pano:archive -- verify --sample=2000
     npm run pano:archive -- status
 
-- `copy` makes at most 3 requests a second, 2 at a time. It waits on 429 and 5xx, stops after 20 failures in a row, and
-  stops with less than 50 GB free on the drive. Images already in the shared cache are taken from there.
+- `copy` makes at most 3 requests a second, 2 at a time. It waits on 429 and 5xx, stops after five 429s or 20 failures in a row, and
+  stops with less than 50 GB free on the drive. Just before each download it looks
+  in the shared cache and takes the image from there if it is whole (`<sha1 of the image URL>.jpg` in `PAND_REFERENCE_CACHE`).
+  That is where `cachedBytes` and `fetchPanorama` leave what they fetch. Loose files put in the archive folder are not seen.
 - `year` is the city's mission year: captures of January 2025 belong to mission 2024.
-- Run one `copy` at a time.
+- Queued sets are copied one after the other, each outward from the Dam. Run one `copy` at a time.
 - The JPEGs lie end to end in 1 GB pack files because the drive's 1 MB allocation blocks would double the size of loose
   files. `index.sqlite` says where each one is, with its SHA-256.
 

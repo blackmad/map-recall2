@@ -292,6 +292,7 @@ import {buildOurLordAttic} from './our-lord-attic-builder';
 import {buildSilodam} from './silodam-builder';
 import {buildVenueLandmark} from './venue-builders';
 import {buildDelamar} from './delamar-builder';
+import {buildEssoMarnixstraat} from './esso-marnixstraat-builder';
 import {buildEuroparkingMarnixstraat} from './europarking-marnixstraat-builder';
 import {buildHirschgebouw} from './hirschgebouw-builder';
 import {buildKalvertoren} from './kalvertoren-builder';
@@ -464,6 +465,10 @@ import {buildNassaubioscoop} from './nassaubioscoop-builder';
 import {buildAdmiraliteitslijnbaan} from './admiraliteitslijnbaan-builder';
 import {buildTheCurve} from './the-curve-builder';
 import {buildHillehuis} from './hillehuis-builder';
+import {buildCarrouselCasino} from './carrousel-casino-builder';
+import {buildDePapegaai} from './de-papegaai-builder';
+import {buildParadiso} from './paradiso-builder';
+import {buildStadsschouwburg} from './stadsschouwburg-builder';
 import {buildHugoDeVriesLaboratorium} from './hugo-de-vries-laboratorium-builder';
 import {buildRaadhuisNieuwerAmstel} from './raadhuis-nieuwer-amstel-builder';
 import {buildSoundgarden} from './soundgarden-builder';
@@ -508,6 +513,7 @@ import {buildEldering, ELDERING_DACOSTA_IDS} from './eldering-dacosta-builder';
 import {buildLoogman, LOOGMAN_IDS} from './loogman-amstelkade-builder';
 import {buildLammers, LAMMERS_IDS} from './lammers-amsteldijk-builder';
 import {buildLooy, LOOY_IDS} from './looy-reigersbergen-builder';
+import {buildClercqRow} from './clercq-row-builder';
 import {buildRoodenburghSuriname, ROODENBURGH_SURINAME_IDS} from './roodenburgh-surinameplein-builder';
 import {buildDejongLairesse, DEJONG_LAIRESSE_IDS} from './dejong-lairesse-builder';
 import {buildVdMey, VDMEY_IDS} from './vdmey-hoofdweg-builder';
@@ -725,6 +731,7 @@ import {buildKinkerstraat386_392} from './kinkerstraat-386-392-builder';
 import {buildKinkerstraat1_29} from './kinkerstraat-1-29-builder';
 import {buildKinkerstraat2_30} from './kinkerstraat-2-30-builder';
 import {takeRetailBays} from './hand-block-kit';
+import {addWallWindows} from './wall-windows';
 import {writeRetailBaySidecar} from './retail-bay-sidecar';
 import {buildKinkerstraat56_84} from './kinkerstraat-56-84-builder';
 import {buildKinkerstraat86_110} from './kinkerstraat-86-110-builder';
@@ -1024,6 +1031,8 @@ async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=tr
  triReport(id);
  if(snap)dropNeedles(id);
  if(snap)snapPartOpenings(id);
+ // Openings a street photo shows on walls the builder left plain (wall-windows.ts, `<id>-wall-windows.json`; none: unchanged). After the snap, which judges the builder's own openings as a set.
+ if(snap){const added=addWallWindows(process.cwd(),MANUAL_LANDMARKS.find(s=>s.id===id)! as never,parts);if(added){const {at,...counts}=added;console.log(id,'wall windows',JSON.stringify(counts));if(process.env.WALL_WINDOWS_AT)fs.appendFileSync(process.env.WALL_WINDOWS_AT,JSON.stringify({id,at})+'\n');}}
  const spec=MANUAL_LANDMARKS.find(s=>s.id===id)!;
  // Window set-in pass (set-in-parts.ts): opted-in ids only; sticker glass goes into a reveal cut in its wall.
  if(setIn&&SET_IN_IDS.has(id)){const slotOf=(name:Colour)=>{const hex=spec.materialOverrides?.[name]??palette[name],tag=slotTagFor(id,name);return (tag?tagExtras(inferredSlotExtras(name,hex),tag):inferredSlotExtras(name,hex)).materialSlot;};
@@ -1058,7 +1067,7 @@ async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=tr
   const positions=Float32Array.from(group.geometries.flatMap(g=>Array.from(g.getAttribute('position').array)));
   const normals=Float32Array.from(group.geometries.flatMap(g=>Array.from(g.getAttribute('normal').array)));
   for(const value of positions)all.push(value);
-  const rgb=new T.Color(group.hex),material=doc.createMaterial(name).setBaseColorFactor([rgb.r,rgb.g,rgb.b,1]).setMetallicFactor(0).setRoughnessFactor(.9).setDoubleSided(true).setExtras(group.label?{signLabel:true,...(slotExtras(group.colour,group.hex)??{})}:slotExtras(name,group.hex)??{});
+  const rgb=new T.Color(group.hex),material=doc.createMaterial(name).setBaseColorFactor([rgb.r,rgb.g,rgb.b,1]).setMetallicFactor(0).setRoughnessFactor(.9).setDoubleSided(true).setExtras(group.label?{signLabel:true}:slotExtras(name,group.hex)??{});
   if(group.label&&fontTexture){material.setBaseColorTexture(fontTexture).setAlphaMode('MASK').setAlphaCutoff(0.45);}
   if(group.unlit)material.setExtension('KHR_materials_unlit',unlitExtension!.createUnlit());
   // Shared look (`?cityLook=1`, look/cityLook.ts): the slot follows from the palette name; audit:glb gates new exports at 100 %.
@@ -1099,10 +1108,10 @@ const houseMuseumIds=new Set(['anne-frank-house','rembrandt-house','moco-museum'
 const civicIds=new Set(['amstelkerk','he-hua-temple','haarlemmerpoort']);
 const amsterdamSchoolIds=new Set(['het-schip','scheepvaarthuis']);
 const retailCinemaIds=new Set(['rialto','kriterion','de-bijenkorf']);
-const industrialTheaterIds=new Set(['gashouder','stadsschouwburg']);
+const industrialTheaterIds=new Set(['gashouder']);
 const cinemaPalaceIds=new Set(['pathe-city']);
 const historicChurchIds=new Set(['oude-kerk','nieuwe-kerk']);
-const secondaryChurchIds=new Set(['buiksloterkerk','english-reformed-church','de-papegaai']);
+const secondaryChurchIds=new Set(['buiksloterkerk','english-reformed-church']);
 const hallenHouseIds=new Set(['de-hallen','huis-bartolotti']);
 const historicMuseumIds=new Set(['hart-museum','amsterdam-museum']);
 const plantageMuseumIds=new Set(['national-holocaust-museum','hollandsche-schouwburg']);
@@ -1295,6 +1304,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='ons-lieve-heer-op-solder')buildOurLordAttic(w,d,helpers);
     else if(id==='silodam')buildSilodam(w,d,helpers);
     else if(id==='delamar')buildDelamar(w,d,helpers);
+    else if(id==='esso-marnixstraat')buildEssoMarnixstraat(w,d,helpers);
     else if(id==='europarking-marnixstraat')buildEuroparkingMarnixstraat(w,d,helpers);
     else if(id==='hirschgebouw')buildHirschgebouw(w,d,helpers);
     else if(id==='kalvertoren')buildKalvertoren(w,d,helpers);
@@ -1697,6 +1707,10 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='admiraliteitslijnbaan')buildAdmiraliteitslijnbaan(helpers);
     else if(id==='the-curve')buildTheCurve(helpers);
     else if(id==='hillehuis')buildHillehuis(helpers);
+    else if(id==='carrousel-casino')buildCarrouselCasino(helpers);
+    else if(id==='de-papegaai')buildDePapegaai(helpers);
+    else if(id==='paradiso')buildParadiso(helpers);
+    else if(id==='stadsschouwburg')buildStadsschouwburg(helpers);
     else if(id==='hugo-de-vries-laboratorium')buildHugoDeVriesLaboratorium(helpers);
     else if(id==='raadhuis-nieuwer-amstel')buildRaadhuisNieuwerAmstel(w,d,helpers);
     else if(id==='soundgarden')buildSoundgarden(w,d,helpers);
@@ -1746,6 +1760,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if((LOOGMAN_IDS as readonly string[]).includes(id))buildLoogman(id)(w,d,helpers);
     else if((LAMMERS_IDS as readonly string[]).includes(id))buildLammers(id)(w,d,helpers);
     else if((LOOY_IDS as readonly string[]).includes(id))buildLooy(id)(w,d,helpers);
+    else if(id==='clercq-24-40')buildClercqRow(w,d,helpers);
     else if((ROODENBURGH_SURINAME_IDS as readonly string[]).includes(id))buildRoodenburghSuriname(id)(w,d,helpers);
     else if((DEJONG_LAIRESSE_IDS as readonly string[]).includes(id))buildDejongLairesse(id)(w,d,helpers);
     else if((VDMEY_IDS as readonly string[]).includes(id))buildVdMey(id)(w,d,helpers);

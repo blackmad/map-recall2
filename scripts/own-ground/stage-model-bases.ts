@@ -16,6 +16,11 @@ const FILE = 'src/canalRecall/ownGround/modelBases.json';
 const OUT_M = 0.75, STEP_M = 2, DEEP_M = 0.3, BURIED_SHARE = 0.3, GAIN = 0.15, HANG_SHARE = 0.1, LIFT_MAX_M = 3;
 /** Only a row of houses follows its street: at least this many buildings over this length, at most this steep. */
 const ROW_PANDS = 3, ROW_M = 40, SLOPE_MAX = 0.025;
+/** Rows set by the ground along their front, not by the walls all round: the street climbs, but under BURIED_SHARE of the walls drown. */
+const SET: Record<string, { lift: number; gx: number; gy: number }> = {
+  // De Clercqstraat climbs 0.7 m from Bilderdijkstraat to the Da Costakade bridge: level, the row hung 0.3 m over the pavement at one end
+  'clercq-24-40': { lift: 0.16, gx: 0.0139, gy: 0.005 },
+};
 const NAMED = [
   { id: 'vdmey-hoofdweg-noord', note: 'e383d4e5 Hoofdweg 449-493: doors and windows half under the pavement' },
   { id: 'roodenburgh-surinamestraat', note: 'anchor 58 m from centroid; 100 % of walls under ground without wall-rise check' },
@@ -120,6 +125,7 @@ console.log(`ground over the floor, before: ${dist(before)}\n                   
 console.log(`${sunk} models with over ${BURIED_SHARE * 100} % of their walls over ${DEEP_M} m under the ground: ${sunk - left} moved, ${left} left as they are`);
 for (const r of rest) console.log(`  ${r}`);
 console.log(`${monuments.size} small monuments: ${raised} stood over ${DEEP_M} m in the ground under their own foot`);
+Object.assign(out, SET);
 const sorted = Object.fromEntries(Object.entries(out).sort((a, b) => a[0] < b[0] ? -1 : 1));
 const text = `${JSON.stringify(sorted, null, 0).replace(/\},/g, '},\n')}\n`;
 if (process.argv.includes('--check')) {

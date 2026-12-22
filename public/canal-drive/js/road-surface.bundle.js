@@ -23,6 +23,7 @@ var CanalRecallRoadSurface = (() => {
   __export(roadSurface_exports, {
     ALIGNMENT_DISTANCE_SLACK: () => ALIGNMENT_DISTANCE_SLACK,
     ALIGNMENT_WIDTH_SLACK: () => ALIGNMENT_WIDTH_SLACK,
+    ALLEYS_EXTRACT: () => ALLEYS_EXTRACT,
     BGT_PLAZAS_EXTRACT: () => BGT_PLAZAS_EXTRACT,
     CARRY_LINK_COST_SCALE: () => CARRY_LINK_COST_SCALE,
     CORNER_FILLET_RADIUS: () => CORNER_FILLET_RADIUS,
@@ -39,6 +40,8 @@ var CanalRecallRoadSurface = (() => {
     WALK_BRIDGES_EXTRACT: () => WALK_BRIDGES_EXTRACT,
     WALK_LINK_COST_SCALE: () => WALK_LINK_COST_SCALE,
     WALK_SPEED_FRACTION: () => WALK_SPEED_FRACTION,
+    alleyWays: () => alleyWays,
+    alleysEnabled: () => alleysEnabled,
     bgtPlazasDefault: () => bgtPlazasDefault,
     bgtPlazasEnabled: () => bgtPlazasEnabled,
     buildPlazaIndex: () => buildPlazaIndex,
@@ -382,6 +385,21 @@ var CanalRecallRoadSurface = (() => {
       });
     }
     return ways;
+  }
+
+  // src/canalRecall/routing/alleys.ts
+  var ALLEYS_EXTRACT = "alleys-v1.json";
+  var ALLEY_HIGHWAY = "footway";
+  function alleysEnabled(search) {
+    return !/[?&]alleys=(0|false|off)\b/i.test(search || "");
+  }
+  function alleyWays(extract) {
+    return (extract?.ways ?? []).filter((way) => way.path?.length >= 2).map((way) => ({
+      id: `${way.id}:0`,
+      nodes: way.path.map(([lat, lon]) => ({ lat, lon })),
+      tags: { name: way.name, highway: ALLEY_HIGHWAY, ...way.bicycle ? { bicycle: way.bicycle, bicycleRestricted: "yes" } : {} },
+      highway: ALLEY_HIGHWAY
+    }));
   }
 
   // src/canalRecall/routing/roadSurface.ts
