@@ -53,6 +53,23 @@ export function cellGlassSpans(u0: number, u1: number, along0: number, along1: n
   return out;
 }
 
+/** Wall kept between a cell's glass and a homes' door beside it (m). */
+export const CELL_DOOR_GAP_M = 0.1;
+
+/**
+ * Cell panes [a0, a1] (m) kept clear of the homes' doors in the same wall (homeDoors.ts): a pane a door overlaps is
+ * narrowed to what is left on either side, each part at least `minM` wide. Without doors the panes come back as they are.
+ */
+export function clearOfDoors(spans: Array<[number, number]>, doors: ReadonlyArray<readonly [number, number]>, minM = CELL_GLASS_MIN_M): Array<[number, number]> {
+  let out = spans;
+  for (const [d0, d1] of doors) {
+    const lo = d0 - CELL_DOOR_GAP_M, hi = d1 + CELL_DOOR_GAP_M;
+    out = out.flatMap(([a0, a1]): Array<[number, number]> => (hi <= a0 || lo >= a1 ? [[a0, a1]]
+      : ([[a0, lo], [hi, a1]] as Array<[number, number]>).filter(([p, r]) => r - p >= minM)));
+  }
+  return out;
+}
+
 /** The glass's height on a cell [z0, z1] (the storey): from over the riser to under the band (PUI shares). */
 export function cellGlassZ(z0: number, z1: number, riser: number, glassTop: number): [number, number] {
   const h = z1 - z0;

@@ -2,10 +2,10 @@
   "city": "amsterdam",
   "zoom": 14,
   "generatedAt": "2026-09-03T21:20:05.136Z",
-  "features": 350963,
+  "features": 350959,
   "tiles": 295,
-  "totalBytes": 113222969,
-  "totalGzipBytes": 15734213,
+  "totalBytes": 113303802,
+  "totalGzipBytes": 15736185,
   "tileList": [
     "14/8405/5378",
     "14/8405/5379",
@@ -317,8 +317,9 @@
     "source": "scripts/data/bag-gaps/bag-gaps-supplement.geojson (BAG WFS footprint, AHN dsm/dtm 05m height)",
     "sources": [
       "scripts/data/bag-gaps/bag-gaps-supplement.geojson (BAG WFS footprint, AHN dsm/dtm 05m height)",
-      "scripts/data/bag-gaps/new-pands-supplement.geojson"
+      "scripts/data/bag-gaps/new-pands-supplement.geojson",
+      "scripts/data/bag-gaps/bay-hosts-supplement.geojson"
     ],
-    "features": 2904
+    "features": 2907
   }
 }

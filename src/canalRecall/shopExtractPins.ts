@@ -31,7 +31,7 @@ export const NOTE_PINS: readonly NotePin[] = [
   { note: '6bc0a2d5', place: 'Freitag, Runstraat 24-A', pand: P('0363100012174854'), expect: { template: 'bags' } },
   { note: 'ab430234', place: 'Simit Paleis, Postjesweg 103', pand: P('0363100012130557'), expect: { template: 'turkishBakery' } },
   // The pand's largest BAG unit (450 m2) is Blokker's: the row goes to it; Ram's Roti stays a unit, its word joined.
-  { note: 'fd4b1574', place: "Ram's Roti West, Jan van Galenstraat 107", pand: P('0363100012064954'), expect: { word: 'BLOKKER', unitWord: 'RAMS ROTI' } },
+  { note: 'fd4b1574', place: "Ram's Roti West, Jan van Galenstraat 107", pand: P('0363100012064954'), expect: { word: 'BLOKKER', unitWord: "RAM'S ROTI" } },
 ];
 
 /** The staleness rank's pins (shopStaleRank.ts): `top` true must rank within the review list's first 200, false must not

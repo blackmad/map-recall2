@@ -3,7 +3,11 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
-import { GOODS_KINDS, MARKET_MODELS, MARKET_PART_IDS, MARKET_TRI_CAPS, STALL, STALL_TRI_CAP, VAN, goodsPart, isSlot, roofZ } from './stallKit.ts';
+import { GOODS_KINDS, MARKET_PART_IDS, MARKET_TRI_CAPS, STALL, STALL_TRI_CAP, VAN, goodsPart, isSlot, roofZ } from './stallKit.ts';
+import { MARKET_MODELS } from './marketModels.ts';
+import { HALLEN_ENTRANCE, OPENING, hallenGateModel, hallenInstances } from './hallenEntrance.ts';
+import { NEAR_MODELS, NEAR_TRI_CAP } from './stallGoodsNear.ts';
+import { SIGN_CELLS, SIGN_OF_GOODS, paintSigns, signOffset, signTopModel, type Painter } from './stallSigns.ts';
 import {
   FRONT_SETBACK_M, MIN_DEPTH_M, PASSAGE_EVERY, PASSAGE_M, ROOF_CLEAR_M, STALL_GAP_M,
   localLine, marketOpenAt, parseMarketDay, placeAll, placeMarket, stallFootprint, stallSlots, type LngLat, type MarketLine, type MarketLinesFile,
@@ -19,7 +23,7 @@ test('every kit part stays under its triangle cap; a whole stall under STALL_TRI
   for (const id of MARKET_PART_IDS) {
     const m = MARKET_MODELS[id]();
     assert.equal(m.id, id);
-    assert.ok(m.triangles > 0 && m.triangles <= MARKET_TRI_CAPS[id], `${id}: ${m.triangles} > ${MARKET_TRI_CAPS[id]}`);
+    assert.ok((m.triangles > 0 || id === 'stall-dress') && m.triangles <= MARKET_TRI_CAPS[id], `${id}: ${m.triangles} > ${MARKET_TRI_CAPS[id]}`);
     assert.equal(m.positions.length, m.triangles * 9);
     assert.equal(m.colours.length, m.positions.length);
     assert.ok([...m.positions].every(Number.isFinite), id);
@@ -31,12 +35,13 @@ test('every kit part stays under its triangle cap; a whole stall under STALL_TRI
 });
 
 test('stall parts keep inside the frame footprint: nothing past the roof overhang toward the aisle, canvas only past the ends', () => {
-  for (const id of MARKET_PART_IDS.filter(i => i !== 'van')) {
-    const p = MARKET_MODELS[id]().positions;
+  const meshes = [...MARKET_PART_IDS.filter(i => i !== 'van' && !i.startsWith('hallen')).map(id => [id, MARKET_MODELS[id]()] as const), ...Object.entries(NEAR_MODELS).map(([id, f]) => [id, f()] as const)];
+  for (const [id, mesh] of meshes) {
+    const p = mesh.positions;
     // Canvas roofs span the whole frame pitch so neighbours butt into one tunnel; parasols overhang the table ends.
-    const half = id === 'roof-plain' || id === 'roof-striped' || id === 'roof-open' || id === 'roof-open-striped' || id === 'roof-flat' ? STALL.roofLength / 2 : id === 'roof-parasol' ? STALL.parasolW / 2 : STALL.length / 2;
+    const half = id === 'roof-plain' || id === 'roof-striped' || id === 'roof-open' || id === 'roof-open-striped' || id === 'roof-flat' ? STALL.roofLength / 2 : id === 'roof-parasol' ? STALL.parasolW / 2 : id === 'poffertjes' ? STALL.length / 2 + 0.1 : STALL.length / 2;
     // The feather flag's pole stands just clear of the canvas edge (lane tenkatemarkt-20261211): 0.15 m past it at most.
-    const front = STALL.overhang + (id === 'flag-feather' ? 0.15 : 0);
+    const front = STALL.overhang + (id === 'flag-feather' ? 0.15 : id === 'sign-top' ? 0.03 : 0);
     for (let i = 0; i < p.length; i += 3) {
       assert.ok(Math.abs(p[i]) <= half + 1e-6, `${id} x ${p[i]}`);
       assert.ok(p[i + 1] <= front + 1e-6 && p[i + 1] >= -STALL.depth - 0.1 - 1e-6, `${id} y ${p[i + 1]}`);
@@ -55,8 +60,9 @@ test('the canvas and the van paint take the instance colour (SLOT); striped roof
   const striped = slotShare('roof-striped');
   assert.ok(striped > 0.45 && striped < 0.7, `striped slot share ${striped}`);
   assert.ok(slotShare('van') > 0.3);
-  assert.equal(slotShare('stall-frame'), 0);
-  assert.equal(slotShare('stall-table'), 0);
+  // The cloth on the counter's front.
+  assert.ok(slotShare('stall-frame') > 0 && slotShare('stall-frame') < 0.1);
+  assert.ok(slotShare('stall-table') > 0 && slotShare('stall-table') < 0.1);
   const parasol = slotShare('roof-parasol');
   assert.ok(parasol > 0.7 && parasol < 1, `parasol slot share ${parasol}`);
 });
@@ -133,21 +139,57 @@ const file = JSON.parse(fs.readFileSync(DATA, 'utf8')) as MarketLinesFile;
 const placed = placeAll(file);
 const frames = (market: string) => placed.instances.filter(i => (i.part === 'stall-frame' || i.part === 'stall-table') && i.stall.startsWith(`${market}/`));
 
-test('schedule: the default reads the real Amsterdam clock (marketDay=now); ?markets=1 alone forces every market open; ?marketDay= wins', () => {
-  const sunday = () => new Date('2026-11-15T11:00:00Z'), monday = () => new Date('2026-11-16T11:00:00Z');
-  // Default: the clock, as `marketDay=now`.
-  assert.deepEqual(marketSchedule('', sunday), parseMarketDay('now', sunday));
-  assert.deepEqual(marketSchedule('', monday), { day: 'Mo', hour: 12 });
-  // Sunday noon: no register market trades, so the default draws no stalls at all.
-  assert.equal(placeAll(file, marketSchedule('', sunday)).instances.length, 0);
-  // `?markets=1` with no day: every market open, as before the flip.
+test('schedule: every market stands on every ride; ?marketDay=now brings the Amsterdam clock back, a weekday its hours', () => {
+  // David, 2026-12-22: "keep the stalls up on every ride, whatever the time? yes".
+  const sunday = () => new Date('2026-11-15T23:00:00Z');
+  assert.equal(marketSchedule('', sunday), null);
   assert.equal(marketSchedule('?markets=1', sunday), null);
-  // `?marketDay=` decides when given, with or without `?markets=1`.
+  assert.equal(marketSchedule('?marketDay=', sunday), null);
+  const up = new Set(placeAll(file, marketSchedule('', sunday)).stalls.map(s => s.market));
+  assert.deepEqual([...up], file.markets.map(m => m.id));
+  assert.deepEqual(marketSchedule('?marketDay=now', sunday), parseMarketDay('now', sunday));
+  assert.equal(placeAll(file, marketSchedule('?marketDay=now', sunday)).instances.length, 0);
   assert.deepEqual(marketSchedule('?markets=1&marketDay=Sa', sunday), { day: 'Sa' });
   assert.deepEqual(marketSchedule('?marketDay=Mo@8.5', sunday), { day: 'Mo', hour: 8.5 });
-  assert.equal(marketSchedule('?markets=1&marketDay=', sunday), null);
 });
 
+test('close-up goods: every kind has one, each under NEAR_TRI_CAP and richer than its plain block', () => {
+  for (const k of GOODS_KINDS) {
+    const near = NEAR_MODELS[goodsPart(k)]!(), far = MARKET_MODELS[goodsPart(k)]();
+    assert.equal(near.id, far.id);
+    assert.ok(near.triangles > 3 * far.triangles && near.triangles <= NEAR_TRI_CAP, `${k}: ${near.triangles}`);
+    assert.ok([...near.positions].every(Number.isFinite), k);
+  }
+});
+
+test('boards: each kind of goods names itself; cells stay on the texture, words inside their board', () => {
+  for (const k of GOODS_KINDS) assert.ok(SIGN_OF_GOODS[k].length > 0 && SIGN_OF_GOODS[k].every(c => SIGN_CELLS[c]), k);
+  const uv = signTopModel().uvs;
+  SIGN_CELLS.forEach((_, c) => { const [u, v] = signOffset(c); for (let i = 0; i < uv.length; i += 2) assert.ok(uv[i] + u >= 0 && uv[i] + u <= 1 && uv[i + 1] - v >= 0.5 && uv[i + 1] - v <= 1, `cell ${c}`); });
+  const words: string[] = [], noop = () => {};
+  paintSigns({ fillRect: noop, strokeRect: noop, beginPath: noop, moveTo: noop, lineTo: noop, closePath: noop, fill: noop, stroke: noop, fillText: (t: string) => { words.push(t); } } as unknown as Painter);
+  for (const t of ['KAAS', 'Poffertjes', 'DE HALLEN', 'ENTREE']) assert.ok(words.includes(t), t);
+  for (const i of placed.instances) if (i.part === 'sign-top' || i.part === 'sign-skirt') assert.ok(SIGN_CELLS[i.sign!], i.stall);
+});
+
+test('named place: the poffertjes stand is on the Cuyp\'s north row, once, within 5 m of its 2021-04-23 spot', () => {
+  const stands = placed.instances.filter(i => i.part === 'poffertjes');
+  assert.equal(stands.length, 1);
+  assert.ok(stands[0].stall.startsWith('albert-cuyp/left/') && metres([stands[0].lng, stands[0].lat], [4.89378, 52.355655]) < 5, stands[0].stall);
+});
+
+test('named place: De Hallen\'s entrance faces the Ten Katestraat, its opening is free and no stall stands in front of it', () => {
+  const p = hallenGateModel().positions;
+  // Nothing hangs or stands in the opening below head height (the runner lies on the paving).
+  for (let i = 0; i < p.length; i += 3) if (Math.abs(p[i]) < OPENING.half - 0.1 && p[i + 2] > 0.05) assert.ok(p[i + 2] >= 2.5, `${p[i]} ${p[i + 1]} ${p[i + 2]}`);
+  assert.equal(hallenInstances().length, 2);
+  const at = HALLEN_ENTRANCE.at, a = HALLEN_ENTRANCE.facingDeg * Math.PI / 180;
+  // The way from the opening to the street's middle, 1.2 m each side of its centre line.
+  for (const i of frames('ten-kate')) for (const q of stallFootprint(i)) {
+    const e = (q[0] - at[0]) * KX(at[1]), n = (q[1] - at[1]) * KY, out = e * Math.sin(a) + n * Math.cos(a), side = Math.abs(e * Math.cos(a) - n * Math.sin(a));
+    assert.ok(!(out > 0 && out < 8.5 && side < 1.2), `${i.stall} ${out.toFixed(1)} m out, ${side.toFixed(1)} m aside`);
+  }
+});
 
 test('canopies: the Cuyp is a canvas tunnel (no parasols), Ten Kate mostly green parasols over tables', () => {
   const of = (market: string) => placed.stalls.filter(s => s.market === market && s.goods !== 'van');

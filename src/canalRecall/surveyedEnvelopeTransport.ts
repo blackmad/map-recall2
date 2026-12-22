@@ -6,6 +6,7 @@ import {bindSurveyedEnvelopeToMesh} from './surveyedEnvelopeMeshBinding.js';
 import {buildFeatureChunk,ORIGIN,type Feature,type BuildingLook} from './threeBuildingFeatures.js';
 import type {StreetAppearanceProfile} from './streetAppearance.js';
 import type {ChunkHostOpeningConfig} from './hostWallOpenings.js';
+import {collectSlots,roomKitOn,roomsOfSlots} from './roomKit/slots.js';
 export type DiagnosticEnvelopePayload={schemaVersion:1;diagnosticOnly:true;envelopes:SurveyedBuildingEnvelope[]};
 export type EnvelopeTransport={revision:string;envelopes:readonly SurveyedBuildingEnvelope[]};
 export const EMPTY_ENVELOPE_TRANSPORT:EnvelopeTransport={revision:'[]',envelopes:[]};
@@ -43,7 +44,11 @@ export function buildTransportedEnvelopeChunk(features:readonly Feature[],option
       &&bound.nativeMetadata.constructionYear===Number(f.properties.constructionYear))bindings.set(id,bound);}
   }catch{/* malformed diagnostics retain stock geometry */}
  }
- const chunk=buildFeatureChunk(features,options.look,options.mode??'walls',options.streets,options.profiles,options.contextFeatures,options.hostOpenings,bindings,{...(options.shellRoofs?{shellRoofs:true}:{}),...(options.facadeRecord?{facadeRecord:true}:{}),...(options.specFor?{specFor:options.specFor}:{}),...(options.cellTile?{cellTile:options.cellTile}:{})});
+ const build=()=>buildFeatureChunk(features,options.look,options.mode??'walls',options.streets,options.profiles,options.contextFeatures,options.hostOpenings,bindings,{...(options.shellRoofs?{shellRoofs:true}:{}),...(options.facadeRecord?{facadeRecord:true}:{}),...(options.specFor?{specFor:options.specFor}:{}),...(options.cellTile?{cellTile:options.cellTile}:{})});
+ // `?roomKit=1`: the shop rooms the shared kit furnishes travel with the walls they stand behind (roomKit/slots.ts).
+ // The extras chunk lays out the same fronts without drawing them: its rooms would be the walls chunk's again.
+ const kit=roomKitOn()&&options.mode!=='extras'?collectSlots(build):null;
+ const chunk:ReturnType<typeof build>=kit?(kit.slots.length?{...kit.value,kitRooms:roomsOfSlots(kit.slots)}:kit.value):build();
  const sourceIds=new Set(features.map(f=>String(f.properties.id??'')));
  const boundParentIds=options.mode==='extras'||options.mode==='rooms'||options.mode==='cellRooms'?[]:[...bindings.keys()].filter(id=>sourceIds.has(id)&&chunk.ranges.some(r=>r.id===id&&r.count>0));
  return {chunk,boundParentIds};

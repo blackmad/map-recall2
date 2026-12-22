@@ -727,6 +727,7 @@ export class BakedCoarse {
       this.liftCount.scanned += out.done;
       if (out.lifted) { attribute.needsUpdate = true; lifted += out.lifted; if (lift.uvs) { const uv = r.mesh.geometry.getAttribute('uv'); if (uv) uv.needsUpdate = true; } }
       if (lift.pending.length) remaining = true;
+      if (out.done === before && lift.pending.length) this.standIn(r);
       if (token !== undefined && out.done === before && lift.pending.length === before) lift.stalled = token;
     }
     budget.done = !remaining;
@@ -734,6 +735,19 @@ export class BakedCoarse {
     c.calls++; if (budget.restart) c.restarts++; if (remaining) c.busy++; c.lifted += lifted; c.ms += this.now() - t0;
     if (lifted) this.host.repaint();
     return lifted;
+  }
+
+  /**
+   * Buildings whose ground has not loaded (relief reaches less far than the lift radius) stand at their neighbours'
+   * median base until it does, not at 0: over a polder 2 to 5 m down they hung above the fields for the whole ride
+   * (Bloemendalergouw, 2026-12-22). They stay pending, so their own base moves them by the difference.
+   */
+  private standIn(r: Resident): void {
+    const lift = r.lift!, waiting = lift.pending.filter(id => !lift.applied.has(id));
+    if (!waiting.length || !lift.applied.size) return;
+    const known = [...lift.applied.values()].sort((a, b) => a - b), base = known[known.length >> 1];
+    const { lifted } = liftRanges(lift.positions, r.ranges, waiting, lift.applied, () => base, Infinity, this.now, lift.unit, null, 31, lift.uvs ?? null);
+    if (lifted) { r.mesh.geometry.getAttribute('position').needsUpdate = true; this.host.repaint(); }
   }
 
   /**
