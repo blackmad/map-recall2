@@ -3,6 +3,7 @@
 //   node scripts/perf/load-lab/run.mjs --port 4871 --out <dir> [--device desktop|phone] [--mbps 50] [--rtt 30]
 //     [--null-gpu]  draw calls cost nothing (ANGLE's null device): stands in for a real GPU on a machine without one;
 //                   without it SwiftShader draws on the CPU and holds every start to its cap. Pictures are blank.
+//     [--gpu]       the machine's own graphics card, in a visible window (a real desktop).
 //     [--cpu 1] [--secs 60] [--qs a=1] [--profile] [--shots] [--runs 1] [--warm]
 import { chromium, devices } from 'playwright';
 import fs from 'node:fs';
@@ -84,7 +85,7 @@ async function once(browser, label) {
 }
 // The cloud image ships one Chromium at a fixed path; PW_CHROME overrides it.
 const chrome = process.env.PW_CHROME || (fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : '');
-const browser = await chromium.launch({ ...(chrome ? { executablePath: chrome } : {}), args: [...(has('null-gpu') ? ['--use-gl=angle', '--use-angle=null'] : ['--enable-unsafe-swiftshader', '--use-angle=swiftshader']), '--ignore-gpu-blocklist', `--ignore-certificate-errors-spki-list=${spki}`, '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1', '--no-proxy-server'] });
+const browser = await chromium.launch({ headless: !has('gpu'), ...(chrome ? { executablePath: chrome } : {}), args: [...(has('gpu') ? [] : has('null-gpu') ? ['--use-gl=angle', '--use-angle=null'] : ['--enable-unsafe-swiftshader', '--use-angle=swiftshader']), '--ignore-gpu-blocklist', `--ignore-certificate-errors-spki-list=${spki}`, '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1', '--no-proxy-server'] });
 const all = [];
 for (let i = 0; i < Number(opt('runs', '1')); i++) { const r = await once(browser, `${opt('label', device)}-${i}`); all.push(r); console.log(JSON.stringify(r)); }
 if (all.length > 1) { const med = f => { const v = all.map(f).filter(Number.isFinite).sort((a, b) => a - b); return v[v.length >> 1]; }; console.log('median', JSON.stringify({ fcp: med(r => r.paint['first-contentful-paint']), gameBuilt: med(r => r.marks.gameBuilt), racing: med(r => r.marks.racing), longMs: med(r => r.longMs), kB: med(r => r.kBTotal) })); }
