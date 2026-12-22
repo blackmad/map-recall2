@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Nieuwendammerdijk: the 58 houses east of the church (2026-12-22)
+
+Count 18,888 → 18,946. `nieuwendammerdijk-dorp-1` to `-4` (`-dorp-builder.ts`), `-dijkeind-1` to `-3` and `-erkers-1` to `-3` (`-oosteinde-builder.ts`): black, white and
+brick gables, low plastered pairs, and the terrace of 1933 with its sixteen bays. 450 to 900 triangles a house.
+
+- **One call for what repeats:** `mansard` (gable with a kink), `crown` (wide dormer with a taller middle), `pair1931`, `pair1956`, `shouldered` (brick front that stands
+  up above the roof, chimney on its point) and `erker` (a run of the 1933 terrace: give the door colours and which ends are hipped).
+- **Eaves:** 3DBAG carries a roof slope down to the outline's edge, so its lowest point lies up to 1 m under the real gutter. Eaves here come from the photo, ridges from 3DBAG.
+- **Deep verge boards** hang 0.6 m in front of the wall and read a fifth too wide and too high on a flat photo; the black pair (153752, 161944) is corrected for that.
+- **Guessed:** backs, most side windows, and the door colours of five terrace houses behind hedges.
+
 ## Nieuwendammerdijk: 56 dyke houses from their photos (2026-12-22)
 
 Count 18,832 → 18,888. From the black clock gable at the west end to the wide brick house by the church, both sides of the road, in nine models of 5 to 7 houses:

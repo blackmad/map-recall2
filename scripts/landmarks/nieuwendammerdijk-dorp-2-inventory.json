@@ -1,0 +1,180 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwendammerdijk-dorp-2",
+ "pand": "0363100012161565",
+ "brief": "scripts/landmarks/nieuwendammerdijk-dorp-2-brief.md",
+ "signature": [
+  "black-steep",
+  "three-dormers",
+  "white-gable",
+  "bay-terrace"
+ ],
+ "walls": [
+  {
+   "tag": "w01-141",
+   "bearing": 141,
+   "lengthM": 12.5,
+   "centre": [
+    4.9456955,
+    52.388277
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-02-41_00352",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-141",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      12.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000870_pano_0000_001429",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-323",
+   "bearing": 323,
+   "lengthM": 11.4,
+   "centre": [
+    4.945602,
+    52.388353
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-02-41_00362",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-323",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      11.4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000870_pano_0000_001429",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-50",
+   "bearing": 50,
+   "lengthM": 10.3,
+   "centre": [
+    4.9457175,
+    52.3883485
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w04-231",
+   "bearing": 231,
+   "lengthM": 5.9,
+   "centre": [
+    4.945598,
+    52.3882615
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000870_pano_0000_001429",
+   "capturedAt": "2018-07-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "black-steep",
+     "kind": "other",
+     "where": "black brick house with a steep white-edged gable and a canopy",
+     "approxSizeM": [
+      10,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000870_pano_0000_001429",
+     "how": "tier and extrude"
+    },
+    {
+     "id": "three-dormers",
+     "kind": "other",
+     "where": "low house with three dark dormers over a white cornice",
+     "approxSizeM": [
+      10.2,
+      7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000870_pano_0000_001429",
+     "how": "tier and cornice()"
+    },
+    {
+     "id": "white-gable",
+     "kind": "other",
+     "where": "white timber gable with a square top beside a small shop",
+     "approxSizeM": [
+      5.9,
+      7.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000870_pano_0000_001429",
+     "how": "steep() and boards"
+    },
+    {
+     "id": "bay-terrace",
+     "kind": "other",
+     "where": "terrace of four with bay windows and flat three-light dormers",
+     "approxSizeM": [
+      22.3,
+      8.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000870_pano_0000_001429",
+     "how": "tier and lidDormer()"
+    }
+   ]
+  },
+  {
+   "tag": "w05-231",
+   "bearing": 231,
+   "lengthM": 5,
+   "centre": [
+    4.9455585,
+    52.3883045
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-08-29_08-32-17_04112",
+   "capturedAt": "2024-08-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w05-231",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000870_pano_0000_001429",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

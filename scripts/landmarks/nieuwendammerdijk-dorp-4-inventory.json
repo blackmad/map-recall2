@@ -1,0 +1,140 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwendammerdijk-dorp-4",
+ "pand": "0363100012080673",
+ "brief": "scripts/landmarks/nieuwendammerdijk-dorp-4-brief.md",
+ "signature": [
+  "black-dormer",
+  "white-dormer",
+  "wide-dormer"
+ ],
+ "walls": [
+  {
+   "tag": "w01-231",
+   "bearing": 231,
+   "lengthM": 10,
+   "centre": [
+    4.9465265,
+    52.387617
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-02-41_00337",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "black-dormer",
+     "kind": "other",
+     "where": "dark dormer with a brown gabled middle over double doors",
+     "approxSizeM": [
+      4.6,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-02-41_00337",
+     "how": "crown()"
+    },
+    {
+     "id": "white-dormer",
+     "kind": "other",
+     "where": "white dormer with a gabled middle of three lights",
+     "approxSizeM": [
+      4.2,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-02-41_00337",
+     "how": "crown()"
+    },
+    {
+     "id": "wide-dormer",
+     "kind": "other",
+     "where": "wide white dormer of four windows",
+     "approxSizeM": [
+      5.5,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-02-41_00337",
+     "how": "tier and slab"
+    }
+   ]
+  },
+  {
+   "tag": "w02-52",
+   "bearing": 52,
+   "lengthM": 10,
+   "centre": [
+    4.946613,
+    52.387659
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w03-322",
+   "bearing": 322,
+   "lengthM": 7.5,
+   "centre": [
+    4.9465235,
+    52.387673
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-02-41_00343",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-322",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      7.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-02-41_00337",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-142",
+   "bearing": 142,
+   "lengthM": 7.5,
+   "centre": [
+    4.946616,
+    52.387603
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-02-41_00332",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-142",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      7.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-02-41_00337",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

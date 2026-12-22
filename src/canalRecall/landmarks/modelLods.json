@@ -12871,5 +12871,115 @@
    "triangles": 499,
    "cap": 500
   }
+ },
+ "nieuwendammerdijk-dorp-1": {
+  "sourceHash": "a2b286d8f05b3e58",
+  "buildVersion": 2,
+  "bytes": 31872,
+  "triangles": 1238,
+  "lod2": {
+   "sourceHash": "a2b286d8f05b3e58",
+   "buildVersion": 6,
+   "bytes": 14644,
+   "triangles": 499,
+   "cap": 500
+  }
+ },
+ "nieuwendammerdijk-dorp-2": {
+  "sourceHash": "48ace2a3105fdb5e",
+  "buildVersion": 2,
+  "bytes": 36784,
+  "triangles": 1459,
+  "lod2": {
+   "sourceHash": "48ace2a3105fdb5e",
+   "buildVersion": 6,
+   "bytes": 16048,
+   "triangles": 549,
+   "cap": 550
+  }
+ },
+ "nieuwendammerdijk-dorp-3": {
+  "sourceHash": "26c4845be43dfa1d",
+  "buildVersion": 2,
+  "bytes": 34340,
+  "triangles": 1251,
+  "lod2": {
+   "sourceHash": "26c4845be43dfa1d",
+   "buildVersion": 6,
+   "bytes": 15488,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "nieuwendammerdijk-dorp-4": {
+  "lod2": {
+   "sourceHash": "cdf198cc3dcff5a9",
+   "buildVersion": 6,
+   "bytes": 12172,
+   "triangles": 437,
+   "cap": 450
+  }
+ },
+ "nieuwendammerdijk-dijkeind-1": {
+  "lod2": {
+   "sourceHash": "817a78487137835a",
+   "buildVersion": 6,
+   "bytes": 13776,
+   "triangles": 449,
+   "cap": 450
+  }
+ },
+ "nieuwendammerdijk-dijkeind-3": {
+  "lod2": {
+   "sourceHash": "c712936a2e4cf39c",
+   "buildVersion": 6,
+   "bytes": 14140,
+   "triangles": 450,
+   "cap": 450
+  }
+ },
+ "nieuwendammerdijk-erkers-1": {
+  "sourceHash": "68bed0b72b4c0643",
+  "buildVersion": 2,
+  "bytes": 32168,
+  "triangles": 1291,
+  "lod2": {
+   "sourceHash": "68bed0b72b4c0643",
+   "buildVersion": 6,
+   "bytes": 13368,
+   "triangles": 450,
+   "cap": 450
+  }
+ },
+ "nieuwendammerdijk-erkers-2": {
+  "lod2": {
+   "sourceHash": "b57c09fe2b2f4a5c",
+   "buildVersion": 6,
+   "bytes": 11464,
+   "triangles": 400,
+   "cap": 400
+  }
+ },
+ "nieuwendammerdijk-erkers-3": {
+  "lod2": {
+   "sourceHash": "a81c98a8bbb2a3fa",
+   "buildVersion": 6,
+   "bytes": 12624,
+   "triangles": 400,
+   "cap": 400
+  }
+ },
+ "nieuwendammerdijk-dijkeind-2": {
+  "sourceHash": "e1a54585bafe13e9",
+  "buildVersion": 2,
+  "bytes": 43396,
+  "triangles": 1686,
+  "lod2": {
+   "sourceHash": "e1a54585bafe13e9",
+   "buildVersion": 6,
+   "bytes": 16444,
+   "triangles": 549,
+   "cap": 550
+  }
  }
 }

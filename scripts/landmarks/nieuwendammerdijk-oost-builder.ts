@@ -15,23 +15,23 @@ import {slab, type Col, type P2} from './modern-front-kit';
 import {archHead, box as rect, disc, extrude, frontFrame, lidDormer, paint, pitched, sunk, tier, wallGable, each, type Light} from './plain-front-kit';
 import {boards, body, casing, chimney, clock, from, steep, v0} from './nieuwendammerdijk-builder';
 
-const FLOOR = -0.46, S = {frame: 'stone', edge: 0.09, sill: 'stone'} as const, B = {frame: 'bronze', edge: 0.08, sill: 'stone'} as const;
+export const FLOOR = -0.46, S = {frame: 'stone', edge: 0.09, sill: 'stone'} as const, B = {frame: 'bronze', edge: 0.08, sill: 'stone'} as const;
 type G = ReturnType<typeof frontFrame>['G'];
 /** The photo's metres: `s0` is where the front begins in it, `k` the BAG's width over the photo's. */
-const scale = (s0: number, k: number) => { const t = (s: number) => (s - s0) * k, y = (h: number) => 2.4 + (h - 2.4) * k; return {t, y, l: (p: number, q: number, h0: number, h1: number, o: Partial<Light> = {}): Light => ({t: t((p + q) / 2), w: (q - p) * k, y: y(h0), h: (h1 - h0) * k, ...o})}; };
+export const scale = (s0: number, k: number) => { const t = (s: number) => (s - s0) * k, y = (h: number) => 2.4 + (h - 2.4) * k; return {t, y, l: (p: number, q: number, h0: number, h1: number, o: Partial<Light> = {}): Light => ({t: t((p + q) / 2), w: (q - p) * k, y: y(h0), h: (h1 - h0) * k, ...o})}; };
 /** A cornice over the whole front: flat board with a lid. */
-const cornice = (b: BuildingTools, g: G, L: number, y0: number, y1: number, out = 0.35, c: Col = 'stone') => { const f = g.fr([0, 0], [L, 0]).f; slab(b, f, L / 2, y0, L + 0.08, y1 - y0 - 0.17, 0.1, c); slab(b, f, L / 2, y1 - 0.16, L + 0.24, 0.16, out, c, -0.05); };
+export const cornice = (b: BuildingTools, g: G, L: number, y0: number, y1: number, out = 0.35, c: Col = 'stone') => { const f = g.fr([0, 0], [L, 0]).f; slab(b, f, L / 2, y0, L + 0.08, y1 - y0 - 0.17, 0.1, c); slab(b, f, L / 2, y1 - 0.16, L + 0.24, 0.16, out, c, -0.05); };
 /** A white dormer front with side scrolls and a pediment; `gap` leaves the pediment open round a finial. */
-function pediment(b: BuildingTools, g: G, m: number, w: number, y0: number, y1: number, y2: number, lights: Light[], o: {v?: number; back?: number; gap?: number; scroll?: number} = {}) {
+export function pediment(b: BuildingTools, g: G, m: number, w: number, y0: number, y1: number, y2: number, lights: Light[], o: {v?: number; back?: number; gap?: number; scroll?: number} = {}) {
   const v = o.v ?? 0.02, d = o.back ?? 2.4, q = w / 2; tier(b, g, [[m - q, v], [m + q, v], [m + q, v + d], [m - q, v + d]], y0, y1, 'stone', {0: lights}); if (o.scroll) for (const s of [-1, 1]) extrude(b, g, ([[q + 0.01, y0], [q + o.scroll, y0], [q + o.scroll * 0.9, y0 + 0.4], [q + 0.12, y0 + 0.7], [q + 0.01, y0 + 0.95]] as P2[]).map(([t, y]): P2 => [m + s * t, y]), 'v', v + 0.03, v + 0.16, 'stone');
   const gap = o.gap ?? 0; extrude(b, g, [[m - q - 0.1, y1 + 0.01], [m + q + 0.1, y1 + 0.01], [m + q * 0.3 + gap * 0.3, y1 + (y2 - y1) * 0.6], [m - q * 0.3 - gap * 0.3, y1 + (y2 - y1) * 0.6]], 'v', v - 0.06, v + d, 'stone');
   for (const s of [-1, 1]) extrude(b, g, [[m + s * gap, y2 - 0.16], [m + s * gap, y2], [m + s * (q + 0.28), y1 + 0.16], [m + s * (q + 0.28), y1 - 0.02]], 'v', v - 0.28, v + 0.3, 'stone'); if (gap) extrude(b, g, [[m - 0.09, y2 - 0.4], [m + 0.09, y2 - 0.4], [m + 0.03, y2 + 0.35], [m - 0.03, y2 + 0.35]], 'v', v - 0.12, v + 0.04, 'stone');
 }
 /** White lintel stones over a window: two ends and a key. */
-const stones = (b: BuildingTools, F: Parameters<typeof paint>[1], l: Light, h = 0.3) => { for (const s of [-1, 0, 1]) { const m = l.t + s * (l.w / 2 + 0.02), y = l.y + l.h + 0.04; paint(b, F, [[m - 0.09, y], [m + 0.09, y], [m + 0.12 + s * 0.04, y + h], [m - 0.12 + s * 0.04, y + h]], 'stone', 0.045); } };
+export const stones = (b: BuildingTools, F: Parameters<typeof paint>[1], l: Light, h = 0.3) => { for (const s of [-1, 0, 1]) { const m = l.t + s * (l.w / 2 + 0.02), y = l.y + l.h + 0.04; paint(b, F, [[m - 0.09, y], [m + 0.09, y], [m + 0.12 + s * 0.04, y + h], [m - 0.12 + s * 0.04, y + h]], 'stone', 0.045); } };
 
 /** Steps up to a door. */
-const steps = (b: BuildingTools, g: G, t0: number, t1: number, h: number, n: number) => { for (let i = 0; i < n; i++) g.prism(b, [[t0, -0.31 * (n - i)], [t1, -0.31 * (n - i)], [t1, -0.31 * (n - i) + 0.3], [t0, -0.31 * (n - i) + 0.3]], 0, h * (i + 1) / n, 'greyBrick', 'greyBrick'); };
+export const steps = (b: BuildingTools, g: G, t0: number, t1: number, h: number, n: number) => { for (let i = 0; i < n; i++) g.prism(b, [[t0, -0.31 * (n - i)], [t1, -0.31 * (n - i)], [t1, -0.31 * (n - i) + 0.3], [t0, -0.31 * (n - i) + 0.3]], 0, h * (i + 1) / n, 'greyBrick', 'greyBrick'); };
 
 export function buildNieuwendammerdijkOost1(tools: BuildingTools) {
   const b = sunk(tools, -1.52, FLOOR), at = from(790.591, 2606.63);
