@@ -21,6 +21,12 @@ Both faults come from a random ride over 40 streets, one per 1.1 km cell, frames
 ## Jan Evertsenstraat 7-41, the row by Fort Negen (2026-12-22)
 
 - **The row David missed** ("seems like we missed the part by fort negen?"): the block face, held out of #568 until David approved live shops in it, is installed as `chunk-face-evertsen-7-41`, with a dated row in `scripts/retail-bays/allow.json`, its shop bays published and the world recompiled. Each shop's sign stands on the canopy through the sign bays of the entry below.
+## 18 Dec ride notes rechecked, Ekoplaza's own front, rooms first in the build queue (2026-12-22)
+
+- **The 18 Dec notes at their own poses** (`scripts/feedback/note-pose-shots.mjs`, default world): already right on main were Kruidvat beside UNLIMITED, Zizou's kiosk (name and room), Bloemenweelde as one green front, Sukha's name, Mamas Tapas' front, Mr Meat and Bank Hotel on their own windows, the Shop 30 bikes on the pavement and Grapedistrict in its slate and yellow chain colours. Left in TODO: the side-street glazing on the Ekoplaza pand.
+- **Ekoplaza (note 186e6054):** the 19 Dec note fix wrote the row as a `minimarket` lettered EKOPLAZA, so it drew a plain board in generic capitals. `shopNoteFixes.ts` now writes the chain form (`supermarket`, `@ekoplaza`), which draws the Ekoplaza front with its logo and typeface. `shopNoteFixesApply.ts`: a chain row gets no `names` entry (no chain pand has one), and a merged unit (`through`) counts as applied once it is gone, so a fix can change a row's word and re-run. World-v1 recompiled.
+- **Chain windows keep their chain:** an unlettered window of a chain's front (bay-tenant quiet windows, span members) blanked the chain word, and `chainFrontKey` found the chain by its word, so the window lost the chain's front. `blankChain` (`retailChainFront.ts`) keeps it as `chain.style`.
+- **Room pop-in, measured:** a ride down Kalverstraat (490 m, 5 m/s, cloud headless) logged per room chunk the time it was wanted (`sourceGroups` key), posted to the worker, back and installed (`chunks` key), by wrapping `Worker.prototype.postMessage` in an init script and polling every 50 ms. Median 15 s wanted to drawn: 9 s in the queue, 1.5 s meshing, 4.6 s install. Room chunks ranked 40 m behind facades; they now rank 60 m ahead (`nearRooms.ts` ROOM_RANK_M, `?roomFirst=0` off): 12 s median on the same ride, within the noise. Needs the same ride on a real machine.
 
 ## Sign bays, rigid canopies, and the Kinkerstraat arcades (2026-12-22)
 
