@@ -29,6 +29,7 @@ import { RoofSink, type V2, type V3 } from './roofSink.js';
 import { buurtRoofKitOf, drawKitFront, kitDrawsFront, pitchBandM, type BuurtRoofKit } from './buurtGenerator/kit/roofKit.js';
 import { findChamfer, inscribedRects, insetRing, openRing, parapetRingOk, perimeterRoofInset, rectHangM, ringAreaM2, signedArea, uncoveredShare } from './roofFootprint.js';
 import { gableAccents, outlineBand, vergeBoards } from './gableTrim.js';
+import { cutTrimOn, frontChord, onChord, wallTopSegments, type FrontChord } from './roofs/cutEdges.js';
 import { repeatedTerraceRoofTriangles, type RepeatedTerraceRoof } from './repeatedTerraceRoof.js';
 import { streetGableEnds, type StreetFacing } from './streetGableEnds.js';
 import { turnRect, turnRidgeToAxis, turnRidgeToStreet, TURN_MAX_FRONT_M } from './streetRidge.js';
@@ -898,6 +899,54 @@ function buildTurret(s: RoofSink, tu: number, tv: number, r: number, R: number, 
   void st;
 }
 
+/** How deep a cut roof's edge board hangs and how far it stands off the wall (m). */
+const CUT_BOARD_M = 0.18, CUT_BOARD_PROUD_M = 0.06;
+const triAreaM2 = (p: RoofTri['p']) => { const a = p[1].map((v, i) => v - p[0][i]), b = p[2].map((v, i) => v - p[0][i]); return Math.hypot(a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]) / 2; };
+const trimAreaM2 = (tris: readonly RoofTri[]) => tris.reduce((sum, t) => sum + (t.part === 'trim' || t.part === 'decal' ? triAreaM2(t.p) : 0), 0);
+/**
+ * Puts back what the cut at the walls took off (roofs/cutEdges.ts): a street gable whose crown was cut is built again on the
+ * wall it stands on, and every other bare roof edge gets the thin board an uncut roof has. A roof that kept its trim is
+ * returned as it was.
+ */
+function trimCutRoof(before: readonly RoofTri[], cut: RoofTri[], ring: Vec2[], pieces: readonly { rect: Rect; plan: RoofPlan }[], h0: number, dims: RoofDims): RoofTri[] {
+  const trimmed = pieces.find(p => p.plan.accents);
+  if (!trimmed || trimAreaM2(cut) >= 0.6 * trimAreaM2(before)) return cut;
+  let out = [...cut]; const crowned: FrontChord[] = [];
+  for (const { rect, plan } of pieces) {
+    if (plan.kind !== 'gable' || !plan.accents || plan.rowCrown || plan.gable === 'plain') continue;
+    for (const e of [-1, 1]) {
+      const i = e < 0 ? 0 : 1;
+      if (plan.gableEnds?.[i] === false || plan.streetEnds?.[i] === false) continue;
+      const c = frontChord(ring, rect, e);
+      if (!c || crowned.some(k => k.a === c.a && k.b === c.b)) continue;
+      const atEnd = (t: RoofTri) => (t.part === 'plate' || t.part === 'trim' || t.part === 'decal') && onChord(t.p, c, 0.6, 0.6);
+      const s = new RoofSink({ cx: (c.a[0] + c.b[0]) / 2 - c.n[0] * 0.16, cy: (c.a[1] + c.b[1]) / 2 - c.n[1] * 0.16, ux: c.n[0], uy: c.n[1], len: 0.32, wid: c.len, coverage: 1, maxDev: 0 }, h0, dims);
+      const prof = gableProfile(plan.gable, c.len, plan.riseM), trim = plan.trimHex ?? TRIM_WHITE;
+      gableSlab(s, prof, 1, 0.32, 'trim', trim);
+      gableAccents(s, { shape: plan.gable, prof, f: 0.16, e: 1, W: c.len, R: plan.riseM, trimHex: trim, shutterHex: plan.shutterHex ?? '#2f4a3a', shutters: !!plan.shutters, claws: plan.gable === 'raisedNeck' ? clawArcs(c.len, plan.riseM) : undefined, crownBase: crownBaseOf(plan.gable, c.len, plan.riseM) });
+      out = [...out.filter(t => !atEnd(t)), ...s.out];
+      crowned.push(c);
+    }
+  }
+  const hex = trimmed.plan.trimHex ?? TRIM_WHITE, has = out.filter(t => t.part === 'trim' || t.part === 'decal');
+  for (const g of wallTopSegments(ring, cut.filter(t => t.part === 'slope').map(t => t.p), h0)) {
+    const len = Math.hypot(g.b[0] - g.a[0], g.b[1] - g.a[1]), edge: FrontChord = { a: [g.a[0], g.a[1]], b: [g.b[0], g.b[1]], n: g.n, len };
+    if (len < 0.3 || crowned.some(c => onChord([g.a, g.b], c, 0.3, 0.3)) || has.some(t => triAreaM2(t.p) > 0.05 && onChord(t.p, edge, 0.35, 0.35, 0.5))) continue;
+    const [nx, ny] = g.n, off = (p: V3, z: number): V3 => [p[0] + nx * CUT_BOARD_PROUD_M, p[1] + ny * CUT_BOARD_PROUD_M, p[2] + z], n: V3 = [nx, ny, 0], zero: V2 = [0, 0];
+    const a = off(g.a, 0.02), b = off(g.b, 0.02), c = off(g.b, -CUT_BOARD_M), d = off(g.a, -CUT_BOARD_M), ia: V3 = [g.a[0], g.a[1], g.a[2] + 0.02], ib: V3 = [g.b[0], g.b[1], g.b[2] + 0.02];
+    for (const [p, q, r, m] of [[a, d, c, n], [a, c, b, n], [ia, a, b, [0, 0, 1]], [ia, b, ib, [0, 0, 1]]] as const) out.push({ p: windTo(p, q, r, m as V3), uv: [zero, zero, zero], part: 'trim', n: m as V3, hex });
+  }
+  return out;
+}
+/** The triangle wound so its face looks along `n`. */
+const windTo = (p: V3, q: V3, r: V3, n: V3): RoofTri['p'] => {
+  const a = q.map((v, i) => v - p[i]), b = r.map((v, i) => v - p[i]), d = (a[1] * b[2] - a[2] * b[1]) * n[0] + (a[2] * b[0] - a[0] * b[2]) * n[1] + (a[0] * b[1] - a[1] * b[0]) * n[2];
+  return d >= 0 ? [p, q, r] : [p, r, q];
+};
+
+/** Census hook (scripts/look/gable-trim-census.ts): a roof cut at its walls, before and after. */
+export const roofCutProbe: { sink?: (plan: RoofPlan, before: readonly RoofTri[], after: readonly RoofTri[]) => void } = {};
+
 /** Roof geometry for one rectangle, in the same metre frame as the rect. `h0` is the eaves height. */
 function buildRoofTriangles(rect: Rect, plan: RoofPlan, h0: number, dims: RoofDims): RoofTri[] {
   const s = new RoofSink(rect, h0, dims);
@@ -1238,6 +1287,7 @@ function outlineRoof(outer: readonly number[][], origin: { lng: number; lat: num
   const out: RoofTri[] = [];
   // The admitted exact frontage owns its street crown. Inscribed roof ends
   // behind it are plain closures, never a second shaped crown in the sky.
+  const ends: { rect: Rect; plan: RoofPlan }[] = [];
   for (const piece of meshPieces(plan, plan.pieces, mapRect, facing)) {
     const rect=piece.rect;
     // House rows: the row roof's box is drawn inside the walls (a box skewed to a front stood past it and the cut closed it
@@ -1260,6 +1310,7 @@ function outlineRoof(outer: readonly number[][], origin: { lng: number; lat: num
     if (kitTurn) { out.push(...roofTriangles(kitTurn, { ...piece.plan, streetEnds: [false, true] }, h0, dims)); continue; }
     const innerPlan = plan.sourceCrownFront ? {...piece.plan, kind: piece.plan.kind === 'gable' ? 'pitched' as const : piece.plan.kind, accents:false, sourceCrownFront:undefined} : withStreetEnds(piece.plan, rect, facing);
     const triangles=roofTriangles(rect,innerPlan,h0,dims);
+    ends.push({rect,plan:innerPlan});
     out.push(...(!plan.sourceCrownFront&&['gable','pitched','halfHipped','mansard'].includes(piece.plan.kind)?gablePieceOnNativeWalls(triangles,rect,mesh,piece.plan):triangles));
   }
   if(plan.sourceCrownFront) {
@@ -1301,7 +1352,9 @@ function outlineRoof(outer: readonly number[][], origin: { lng: number; lat: num
     // end plates that stood on the old box edge outside the walls are dropped; those on the walls stay (0.05 m of slack).
     const wallRing = openRing(mesh), keepRing = insetRing(wallRing, -0.05) ?? wallRing;
     const clipped = sourceRoofWithinOutline(out, wallRing, h0, dims, keepRing);
-    out.length = 0; out.push(...clipped);
+    const finished = cutTrimOn() && ends.length ? trimCutRoof(out, clipped, wallRing, ends, h0, dims) : clipped;
+    roofCutProbe.sink?.(plan, out, finished);
+    out.length = 0; out.push(...finished);
   }
   out.push(...erkers);
   if (plan.turret) {
