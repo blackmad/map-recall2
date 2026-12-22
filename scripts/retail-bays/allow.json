@@ -1068,6 +1068,24 @@
       "kind": "shop-row",
       "why": "Retail slots (2D sweep n, 2026-12-18): the last baked Evertsen face; 26 shopfronts on 24 pands migrated to retailSlot. Pand 140699's rigid canopy and glass-block band stop at its neighbour 142's side return (awning.extent from 0.07): drawn to the BAG front they ran 0.25 m into No. 142's mass.",
       "approved": "2026-12-17"
+    },
+    "rokin-plaza": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "why": "Uniqlo and Pull & Bear on the Rokin and the Kalverstraat (David 2026-12-22, \"wtf?\"): the model carries both brands' own signs, the live layer their glass, doors and rooms.",
+      "approved": "2026-12-22"
+    },
+    "kalvertoren": {
+      "mode": "open",
+      "kind": "arcade",
+      "why": "Kalverstraat 200-222: The Sting's two houses, HEMA behind the passage columns, Fashion Deal's windows (David 2026-12-22).",
+      "approved": "2026-12-22"
+    },
+    "arti-et-amicitiae": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "why": "Only the old houses on the west side of the pand: Holland & Barrett and Rancho on the Kalverstraat, Rancho on the Spui (David 2026-12-22, a blank brick wall). Arti's own building keeps its front.",
+      "approved": "2026-12-22"
     }
   }
 }
