@@ -11,7 +11,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { depthInsideM, INSIDE_M, passable, seenThrough, type CameraShot, type LngLat } from '../src/canalRecall/seenPassages.ts';
 import { fullPandId } from '../src/canalRecall/bagTiles.ts';
-import { fetchRetry } from './lib/ahnFootprint.ts';
+import { listPanosNear } from './panoramas/pick.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..'), EXTRACT = path.join(ROOT, 'public/data/extracts/amsterdam'), SEEN = path.join(ROOT, 'scripts/data/passages/passage-seen.json');
 /** Shorter than this inside is a street that clips a corner. */
@@ -57,10 +57,8 @@ function closedStreets(): Hit[] {
   }
   return hits;
 }
-async function shotsNear([lng, lat]: LngLat, radius: number): Promise<CameraShot[]> {
-  const res = await fetchRetry(`https://api.data.amsterdam.nl/panorama/panoramas/?near=${lng.toFixed(6)},${lat.toFixed(6)}&radius=${radius}&srid=4326&page_size=200`, r => (r.headers.get('content-type') ?? '').includes('json'));
-  const json = await res.json() as { _embedded: { panoramas: Array<{ timestamp: string; geometry: { coordinates: number[] } }> } };
-  return json._embedded.panoramas.map(p => ({ at: [p.geometry.coordinates[0], p.geometry.coordinates[1]], year: Number(p.timestamp.slice(0, 4)) }));
+async function shotsNear(at: LngLat, radius: number): Promise<CameraShot[]> {
+  return (await listPanosNear([at[0], at[1]], radius)).map((p: { timestamp: string; geometry: { coordinates: number[] } }) => ({ at: [p.geometry.coordinates[0], p.geometry.coordinates[1]], year: Number(p.timestamp.slice(0, 4)) }));
 }
 
 const hits = closedStreets(), buildings = new Set(hits.map(h => h.id));
