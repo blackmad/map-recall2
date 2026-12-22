@@ -382,6 +382,8 @@ export class RoadIndex extends SurfaceIndex<RoadSurface> {
   get hasClassOverrides(): boolean { return this.classOver.size > 0; }
   /** The class polygon `k` is drawn and probed as (the extract's, unless overridden). */
   drawClass(k: number): RoadClass { return this.classOver.get(k) ?? this.records[k].c; }
+  /** Is polygon `k` drawn at the sidewalk top (a pavement-level class that is not flush with the road)? */
+  raised(k: number): boolean { return surfaceLift(this.drawClass(k), this.records[k].f === 1) === SIDEWALK_TOP; }
   /** zonePlateaus.ts (GROUND_TRIALS `zonePlateaus`): road-level polygons drawn as plateaus of their pedestrian zone → the layer they keep. */
   private readonly plateauLayer = new Map<number, RoadLayer>();
   /** The layer a plateau keeps (its road-level surface), or undefined for any other polygon. */

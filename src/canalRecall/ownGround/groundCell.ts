@@ -764,6 +764,7 @@ export function buildCell(input: CellInput): BuiltCell {
     const split = splitGreenStrips(landMesh, step, {
       green: (x, y) => grassAt(x, y) >= 0,
       covered: (x, y) => otherAt(x, y) >= 0 || (roadCover?.find(x, y) ?? -1) >= 0 || (cover?.find(x, y) ?? -1) >= 0,
+      raised: (x, y) => { const k = roadCover?.find(x, y) ?? -1; return k >= 0 && !!roadIndex?.raised(k); },
       edge: greenEdges, under: (x, y) => surface.height(x, y) - STRIP_SINK_M,
     });
     landMesh = split.land;

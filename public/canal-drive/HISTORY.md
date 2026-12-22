@@ -25,7 +25,9 @@ Two causes found from David's 13 older ride notes about broken road (four of the
 - What the fixed places found in the above before it landed: a ramp took the bridge's surveyed width over its first station, so the terrace at the Doelensluis lost
   2.7 m of quay (`decks.ts` `deckOver`: a ramp is ground); a grass strip ran 0 to 5 mm under the meadows of the Cornelis Lelylaan, so its covered corners now
   lie 15 cm lower; the strips left out the ground under any road or green polygon, but near a bridge or a railway those are not drawn whole, which opened the
-  floor under four viaducts (Naaldwijkstraat 52.34587, 4.84188), so now nothing is left out (`greenStrips.ts` `sunkParts`); `seamTears` took a side hung under one edge for the end of that border and reported its neighbour as torn; and
+  floor under four viaducts (Naaldwijkstraat 52.34587, 4.84188), so now nothing is left out
+  (`greenStrips.ts` `sunkParts`); beside a raised pavement a strip was a pit that kept a 74 m2 bed at the Haarlemmer Houttuinen 12 cm down (`greenBeds.test.ts`),
+  so there the land stays land (`raised`); `seamTears` took a side hung under one edge for the end of that border and reported its neighbour as torn; and
   `junctionSunk` counted the foot of a pavement's side as sunk road. No limit was raised.
 - **Loose scraps of red beside cycle paths:** the survey count (PR 601) found 958 red pieces of 0.4 to 4 m2 where the survey has no cycle path. In the 24
   cells with most, 118 of 161 were the lane strip (`laneStrips.ts`): laid over the fietspad to carry it across side streets, held off the carriageway only,
