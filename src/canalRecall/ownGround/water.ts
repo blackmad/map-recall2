@@ -202,8 +202,14 @@ export const DITCH_BANK_M = 1.2;
  * the relief at the bank down past the water plane: coping, brick, algae band.
  * Banks that are not above the water (beaches, reed edges) get no wall.
  */
-/** `skip(x, y)`: leave out a shore segment whose middle lies there (under a bridge deck, decks.ts underDeck). */
-export function quayWallMesh(geo: WaterGeometry, ground: HeightFn, defaultWaterZ: number, step = 2, capM = 0, skip?: (x: number, y: number) => boolean): MeshArrays {
+/** How far under the street a wall ends where a street runs over it, m (`crossed`). */
+const UNDER_STREET_M = 0.15;
+/**
+ * `skip(x, y)`: leave out a shore segment whose middle lies there (under a bridge deck, decks.ts underDeck).
+ * `crossed(x, y, nx, ny)`: a street runs over the shore here, on to the bridge (n points inland): the wall ends under it,
+ * without a coping; it drew a pale line across the road at both ends of a bridge (Lijnbaansgracht 52.37525,4.87778, feedback 70271a7e).
+ */
+export function quayWallMesh(geo: WaterGeometry, ground: HeightFn, defaultWaterZ: number, step = 2, capM = 0, skip?: (x: number, y: number) => boolean, crossed?: (x: number, y: number, nx: number, ny: number) => boolean): MeshArrays {
   const m = emptyMesh(true);
   const topAt = (p: Vec2, nx: number, ny: number) => Math.max(ground(p[0] + nx * 0.5, p[1] + ny * 0.5), ground(p[0], p[1]));
   for (let li = 0; li < geo.shores.length; li++) {
@@ -218,7 +224,7 @@ export function quayWallMesh(geo: WaterGeometry, ground: HeightFn, defaultWaterZ
         const nx = dy / len, ny = -dx / len, ta = topAt(a, nx, ny), tb = topAt(b, nx, ny);
         const mid: Vec2 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], tm = topAt(mid, nx, ny);
         // Nor may a segment half under a bridge be left out, or drawn, whole.
-        if (Math.abs(ta - tb) > 0.08 || Math.abs(tm - (ta + tb) / 2) > 0.03 || (skip && (skip(a[0], a[1]) !== skip(b[0], b[1]) || skip(a[0], a[1]) !== skip(mid[0], mid[1])))) {
+        if (Math.abs(ta - tb) > 0.08 || Math.abs(tm - (ta + tb) / 2) > 0.03 || (skip && (skip(a[0], a[1]) !== skip(b[0], b[1]) || skip(a[0], a[1]) !== skip(mid[0], mid[1]))) || (crossed && new Set([a, mid, b].map(p => crossed(p[0], p[1], nx, ny))).size > 1)) {
           const n = Math.ceil(len / 0.5);
           for (let k = 1; k < n; k++) pts.push([a[0] + dx * k / n, a[1] + dy * k / n]);
         }
@@ -230,7 +236,8 @@ export function quayWallMesh(geo: WaterGeometry, ground: HeightFn, defaultWaterZ
       if (len < 1e-3 || skip?.((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)) continue;
       // Sample the bank half a metre inland (right of a→b), so a filled canal never lowers the top.
       const nx = dy / len, ny = -dx / len;
-      const ta = topAt(a, nx, ny), tb = topAt(b, nx, ny);
+      const under = crossed?.((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, nx, ny) ? UNDER_STREET_M : 0;
+      const ta = topAt(a, nx, ny) - under, tb = topAt(b, nx, ny) - under;
       if (Math.max(ta, tb) < waterZ + 0.15) continue;
       const ditch = waterZ < defaultWaterZ - 0.1 && Math.max(ta, tb) < waterZ + DITCH_BANK_M;
       const cap = ditch ? DITCH.grass : QUAY.coping;
@@ -243,7 +250,7 @@ export function quayWallMesh(geo: WaterGeometry, ground: HeightFn, defaultWaterZ
       // discard (no MSAA), which left a stair-stepped seam between land and
       // wall top that showed the clear colour through it (phones, DPR 1.5);
       // the cap covers that seam with real geometry, smooth at any zoom.
-      if (capM > 0) {
+      if (capM > 0 && !under) {
         const ia: Vec2 = [a[0] + nx * capM, a[1] + ny * capM], ib: Vec2 = [b[0] + nx * capM, b[1] + ny * capM];
         const gia = ground(ia[0], ia[1]), gib = ground(ib[0], ib[1]);
         const za = Math.max(ta, gia) + 0.012, zb = Math.max(tb, gib) + 0.012;

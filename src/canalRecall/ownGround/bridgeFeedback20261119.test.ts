@@ -165,3 +165,13 @@ test('the quay wall is left out under the drawn deck only, not in the whole widt
   const left = Math.max(...xs.filter(x => x < 3)), right = Math.min(...xs.filter(x => x > 3));
   assert.ok(left > -1.5 && left <= 0.6 && right < 7.5 && right >= 5.5, `wall to ${left} and from ${right}`);
 });
+
+test('a street running over the shore on to its bridge has no quay coping across it (Lijnbaansgracht 52.37525,4.87778, feedback 70271a7e)', async () => {
+  const { quayWallMesh } = await import('./water');
+  // The shore runs east; the street crosses it between x = 4 and x = 8.
+  const build = (crossed?: (x: number, y: number, nx: number, ny: number) => boolean) => quayWallMesh({ polygons: [], shores: [[[0, 0], [12, 0]]] }, () => 1, -1.77, 4, 0.35, undefined, crossed);
+  const over = (m: { positions: ArrayLike<number> }) => Array.from({ length: m.positions.length / 3 }, (_, i) => [m.positions[i * 3], m.positions[i * 3 + 2]]).filter(([x, z]) => x > 4.6 && x < 7.4 && z > 0.9).length;
+  assert.equal(over(build(x => x > 4 && x < 8)), 0, 'nothing at street level across the street');
+  const wall = build(x => x > 4 && x < 8).positions; let beside = 0; for (let i = 0; i < wall.length; i += 3) if ((wall[i] < 3.6 || wall[i] > 8.4) && wall[i + 2] > 1) beside++;
+  assert.ok(beside > 0, 'the coping stays beside it');
+});

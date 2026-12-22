@@ -1029,7 +1029,7 @@ export function buildCell(input: CellInput): BuiltCell {
     const wetFaces = input.wetFaces !== false && !!input.wetGround?.length, inWet = wetFaces ? insideRings(input.wetGround!) : null;
     const quayStep = fine ? 4 : touch ? TOUCH_QUAY_STEP_M : 8;
     const quayShores = wetFaces ? splitShoresAtRings(input.water.shores, input.wetGround!) : input.water.shores;
-    add('quay', quayWallMesh({ polygons: [], shores: quayShores, shoreLevels: input.water.shoreLevels }, surface.height, CANAL_WATER_Z, quayStep, QUAY_CAP_M, (x, y) => onPlatform(x, y) || !!underDecks?.(x, y) || !!inWet?.(x, y)), 'quay');
+    add('quay', quayWallMesh({ polygons: [], shores: quayShores, shoreLevels: input.water.shoreLevels }, surface.height, CANAL_WATER_Z, quayStep, QUAY_CAP_M, (x, y) => onPlatform(x, y) || !!underDecks?.(x, y) || !!inWet?.(x, y), roadIndex ? (x, y, nx, ny) => streetOver(roadIndex, x, y, nx, ny) : undefined), 'quay');
     if (wetFaces) {
       // Tiny h ≥ 1 BGT quay overhangs/landings (< 12 m², e.g. the 3.5 m² pad beside Torensluis) carry no bridge kit
       // body underneath; letting them suppress wetGroundShores punches a vertical sky gap into the quay wall behind them.
@@ -1318,6 +1318,11 @@ export function underDrawnDeck(under: (x: number, y: number) => boolean, rings: 
   };
 }
 const DECK_NEAR_M = 8;
+/** Does the survey's street run on over a shore here: a street surface 0.6 m on both sides of it, for wheels (or the pavement beside them)? */
+function streetOver(roads: RoadIndex, x: number, y: number, nx: number, ny: number): boolean {
+  const on = (s: number) => roads.findAll(x + nx * s, y + ny * s).some(k => { const c = roads.drawClass(k); return c === 'carriage' || c === 'cycle' || c === 'foot' || c === 'parking'; });
+  return on(0.6) && on(-0.6);
+}
 
 type PocketSurface = 'asphalt' | 'klinker' | 'paving';
 /** Does a ground-level street surface of the survey (`bridge`: one on a deck) with a hard top lie here (railTracks.ts `paved`)? Its gravel tram beds, verges and grass are not. */
