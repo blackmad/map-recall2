@@ -361,8 +361,11 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 
 ## Street look: what is left (P1, 2026-12-22) — HISTORY "Windows the size they are"
 
-- **Refit the brick colours to the photos** with `npm run look:street-colour` (`docs/street-colour.md`). Waits for the light option
-  David picks (thread "Try livelier light and street surfaces"). Aim: the right family per house, on the bright side of the photo.
+- **World recompile for the brick colours and roof edges** (`world:compile -- --changed`): near houses have them, baked shells do not.
+- **Buildings with more than one height.** Each pand draws one height. Daguerrestraat's tall corner (pand 0363100012067441) is 26 m in
+  3DBAG over 250 m2 and draws at 16.6 m. Sample of 120 post-1945 buildings over 400 m2: 2 miss a tower, 31 have a quarter or more of
+  their roof at least 5 m lower than drawn. Needs the 3DBAG LoD2.2 roof parts in the building tiles.
+- **`check:bare-fronts` leftovers:** 152 blank wall pieces and 205 roofs without their edge on two tiles (`--list` names them).
 - **Arch rise.** The painted segmental arch rises 0.12 of the window width; De Clercqstraat 38 measures 0.21. One house is no default yet.
 - **Storey height.** Drawn 1860-1914 storeys are about 3.0 m, read ones 3.3-3.6 m; the storey prior was not touched.
 - **More balcony and dormer readings.** 1,173 houses have one; `scripts/look/build-read-fronts.ts` adds new answers to the table.
@@ -646,12 +649,15 @@ open, each checked again on main 32fb98d6e (in-game frames at the note poses, `s
 - **75698eb8** (slot beside L'Origine, house-spec spec-0363100012167804) did not reproduce frontally after the see-through
   fixes; check it at the note's oblique pose.
 - **House-spec fronts on Haarlemmerdijk 13-45:** afa819d5 "weird imposing windows" (tall dark glass on no. 41,
-  spec-0363100012177663). The front records do not
+  spec-0363100012177663; 2026-12-22: still so, next to Following and Stefs-type fronts: closed shop units beside a live one draw
+  storey-high dark panes; same on Nieuwe Spiegelstraat, note e7d76eca, with a heavy white frame round them; the photo has small
+  framed shop windows on a sill). The front records do not
   feed `facadeStyle` yet, so the same houses still take postwar facade extras from a grey wall prior (HISTORY 9d56fb6a).
 - **Da Costabuurt block face (face-nassau-145-152):** bf9e3654 balcony supports too narrow, landing on the white brick:
   the timber brackets of `buildingRecipe/oudWest.ts` timberBalconyGeometry are 8 cm thick. Widening them needs the face
   recompiled and installed (`scripts/block-face/compile.ts --face=nassau-145-152 --install`); in the cloud the compile
-  fails gate 160273/triangle-budget, so run it where the gate is settled. (85ec8220 stripes and db81c580 plinth: done,
+  fails gate 160273/triangle-budget (3,034 of 3,000), so run it where the gate is settled. 16 cm is right (panorama 2025-06-18);
+  four more faces use the bracket (concertgebouwplein-21-29, evertsen-337-403, evertsen-405-471, leliedwars-18-24). (85ec8220 stripes and db81c580 plinth: done,
   HISTORY 2026-12-19; both were city-chunk extras, not the face.)
 - 6fac7be6 "weird seam between two different building styles" (52.37608, 4.84809, block model
   hoofdweg-458-576-105724). The seam is real: panorama 2025_10_02_06_52_49_00106 (headings 320-10) shows a blank brick

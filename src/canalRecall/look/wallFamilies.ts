@@ -19,6 +19,7 @@
  * Pure: no DOM. The tables are JSON so the survey can rewrite them.
  */
 import TABLE from './wall-families.json' with { type: 'json' };
+import { wallFitOn } from './wallFit.ts';
 import { labToRgb, rgbToLab } from './brickTone.js';
 import { paintedFrontWall } from './paintedFrontsWall.ts';
 
@@ -393,7 +394,12 @@ export function wallFamilyFor(seed: string, pandId: string | null, year: number 
   const paint = paintedFrontWall(pandId);
   if (paint) return paint;
   const own = pandId ? measuredPandWall(pandId) : null;
-  if (!run || !wallRunsOn()) return own ?? familyDraw(seed, year, archetype, at);
+  if (!wallRunsOn()) return own ?? familyDraw(seed, year, archetype, at);
+  if (!run) {
+    // The refit (look/wallFit.ts): a house in no run draws like a run of one. Its own draw hashed the id twice without
+    // mixing, so neighbours with consecutive ids all landed on one swatch, the palest buff: whole canal rows stood peach.
+    return own ?? (wallFitOn() ? runFamilyDraw(seed, year, archetype, at) : null) ?? familyDraw(seed, year, archetype, at);
+  }
   const measured = runValue ? runMeasuredWall(runValue) : null;
   if (measured) return measured;
   if (own && (!own.painted || TRUST_LONE_PAINT_IN_RUN)) return own;

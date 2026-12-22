@@ -238,6 +238,36 @@ export function curvedFacets(edges: readonly { x0: number; y0: number; x1: numbe
   return out;
 }
 
+/** A joint turning less than this (degrees) is one straight wall traced in pieces: a window may lie across it. */
+export const STRAIGHT_JOINT_DEG = 6;
+/** The whole stretch may bend this far (degrees) from its first piece, so a slow curve is not taken for a straight wall. */
+export const STRAIGHT_STRETCH_DEG = 8;
+
+/**
+ * The pieces of a wall run that are part of one straight stretch wide enough for a window, and so keep the run's grid.
+ * The survey often puts a vertex in a flat front (a party wall behind it, a survey mark): windowlessFacet judged each
+ * piece alone and blanked the short one, a whole empty column beside full ones. David's ride note 2ff4eeb2 (2026-12-22):
+ * the 9 m front of Damrak pand 0363100012179709 is traced as two walls 2 degrees apart and showed two columns and a blank
+ * right side. A chamfer or a jog turns further than STRAIGHT_JOINT_DEG and stays with windowlessFacet.
+ */
+export function straightPieces(edges: readonly { x0: number; y0: number; x1: number; y1: number; len: number }[], bayM: number, row: OpeningRow | undefined): Set<number> {
+  const out = new Set<number>();
+  if (!row?.axes.length || !(bayM > 0) || edges.length < 2) return out;
+  const turn = (a: typeof edges[number], b: typeof edges[number]) => {
+    const ax = a.x1 - a.x0, ay = a.y1 - a.y0, bx = b.x1 - b.x0, by = b.y1 - b.y0;
+    return Math.abs(Math.atan2(ax * by - ay * bx, ax * bx + ay * by)) * 180 / Math.PI;
+  };
+  let start = 0;
+  for (let i = 0; i < edges.length;) {
+    let j = i, len = edges[i].len;
+    while (j + 1 < edges.length && turn(edges[j], edges[j + 1]) < STRAIGHT_JOINT_DEG && turn(edges[i], edges[j + 1]) < STRAIGHT_STRETCH_DEG) len += edges[++j].len;
+    if (j > i && !windowlessFacet(start, len, bayM, row)) for (let k = i; k <= j; k++) out.add(k);
+    start += len;
+    i = j + 1;
+  }
+  return out;
+}
+
 /**
  * `?narrowFacetWindows` (on by default, owner approved 2026-12-12; `?narrowFacetWindows=0`, NARROW_FACET_WINDOWS=0 or globalThis.__canalRecallNarrowFacetWindows = false turn it off; lane
  * blank-walls-20261212 pass 4): a facet that windowlessFacet blanks, NARROW_FACET_MIN_M wide or more, draws one window

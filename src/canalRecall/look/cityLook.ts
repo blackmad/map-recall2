@@ -56,6 +56,7 @@ import { BAKED_SHADE_GLSL } from '../rendererShared/lightRig.ts';
 import { sceneLookFrom, sceneSlotHex, type SceneLook } from './sunny.ts';
 import { ruledSlotSource } from './wallRule.ts';
 import { brickLiftV2Tint } from './brickLift.ts';
+import { fitStockBrick } from './wallFit.ts';
 import { photoMatchedWallTint, type WallExposure } from './chunkWallExposure.ts';
 import { accentGlsl, packMask } from './maskPacking.ts';
 import { CELL_DEBUG_GLSL, WINDOW_SDF_GLSL, windowSdfBandUniforms, windowSdfGlsl, type CellDebug } from './windowSdf.ts';
@@ -290,6 +291,7 @@ export function cityLookTint(slot: MaterialSlot, hex: string, source?: TintSourc
   // Sunny look: a measured wall is first brought from its crop's white point to a sunlit white (look/sunny.ts);
   // painted stone and glass keep their own rules.
   if (isMeasuredTint(slot, source)) return cityTint(slot, sceneSlotHex(slot, hex, source, look, white), source);
+  if (slot === 'brick' || slot === 'accent') hex = fitStockBrick(hex);
   const rgb = hexToRgb(hex), [h, s, l] = rgbToHsl(rgb);
   if (slot === 'slate' && isRedRoof(h, s)) return cityTint('roofTile', hex);
   // brickLift v2 (look/brickLift.ts), asked for by the generic building tiles only (writeTile.ts appendBuckets; recipes and landmarks keep

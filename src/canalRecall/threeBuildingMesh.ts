@@ -118,7 +118,7 @@ import { measuredRoofFurniture } from './roofs/roofFurniture.js';
 import { BOX_H_M, BOX_HEX, BOX_L_M, BOX_W_M, FLAT_SURFACE_BUDGET, LIP_H_M, parapetLipTris, roofBoxTris, stairCorePoint } from './roofs/flatRoofSurface.js';
 import type { FurnitureItem } from './roofs/roofSlots.js';
 import type { FacadeRecordInput, FacadeSpecInput } from './look/facadeRecord.js';
-import { bentFrontFacet, curvedFacets, curvedFrontsOn, facetSpan, facetU, mergeSteppedRuns, narrowFacetFit, narrowFacetWindowsOn, steppedFrontsOn, windowlessFacet, windowsOn, type FacetSpan, type NarrowFacetFit, shellCurveCells } from './bentFrontFacets.js';
+import { bentFrontFacet, curvedFacets, curvedFrontsOn, facetSpan, facetU, mergeSteppedRuns, narrowFacetFit, narrowFacetWindowsOn, steppedFrontsOn, windowlessFacet, windowsOn, type FacetSpan, type NarrowFacetFit, shellCurveCells, straightPieces } from './bentFrontFacets.js';
 import { narrowerUpperCells } from './narrowFacetCells.js';
 import { SeamIndex, sliverSeams, sliverSeamsOn } from './sliverSeams.js';
 import { computeWarehouseOpenings, type WarehouseOpening } from './warehouseBayLayout.js';
@@ -1764,6 +1764,8 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       // `?curvedFronts` (on by default; bentFrontFacets.ts curvedFacets): the narrow facets of a curve keep the run's grid.
       const windowRow = b.openings?.upper ?? (b.layers ? undefined : presetOpenings(b.id, b.style)?.upper);
       const curveSet = curvedFrontsOn() && !compound && !regular && !terrace && layout.storeys > 0 && !units && !edgeGrid && !b.recipe && !b.designSlice && !b.plainWalls && b.plainLayer !== undefined ? curvedFacets(run.map(r => r.e), bw, windowRow) : null;
+      // One flat front traced in pieces keeps its grid too: no empty column beside full ones (bentFrontFacets.ts straightPieces).
+      const straight = windowRow && run.length > 1 ? straightPieces(run.map(r => r.e), bw, windowRow) : null;
       run.forEach(({ e }, k) => {
         const curved = !!curvedK?.[k];
         walls++;
@@ -1866,7 +1868,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         else if (upperFacet && upperFacet !== 'plain' && layout.storeys > 0) quads.push({ kind: 'upper', e, u0: facetU(upperFacet, s, layout.lengthM), u1: facetU(upperFacet, s + e.len, layout.lengthM), v1: layout.storeys, layer: b.layers ? b.layers.upper : cellLayer(b.style, 'upper', variant), accent, z0: groundTop, z1: facadeTop, tint, along0: 0, along1: 1 });
         // A facet narrower than one window and its piers that takes in part of one draws plain wall, not a squeezed or
         // folded window (bentFrontFacets.ts windowlessFacet, pose c19-lennep-note).
-        else if (!compound&&!regular&&!terrace&&layout.storeys > 0&&!units&&!edgeGrid&&!b.recipe&&!b.designSlice&&!b.plainWalls&&b.plainLayer !== undefined&&windowlessFacet(s, e.len, bw, b.openings?.upper ?? (b.layers ? undefined : presetOpenings(b.id, b.style)?.upper))&&!(curveSet?.has(k)&&(curvedFacetProbe.sink?.(b.id, e.len, doorAllowed.has(e), windowsOn(s, e.len, bw, windowRow!)), true))) {
+        else if (!compound&&!regular&&!terrace&&layout.storeys > 0&&!units&&!edgeGrid&&!b.recipe&&!b.designSlice&&!b.plainWalls&&b.plainLayer !== undefined&&windowlessFacet(s, e.len, bw, b.openings?.upper ?? (b.layers ? undefined : presetOpenings(b.id, b.style)?.upper))&&!straight?.has(k)&&!(curveSet?.has(k)&&(curvedFacetProbe.sink?.(b.id, e.len, doorAllowed.has(e), windowsOn(s, e.len, bw, windowRow!)), true))) {
           const upperLayer = b.layers ? b.layers.upper : cellLayer(b.style, 'upper', variant);
           // `?narrowFacetWindows` (off by default; bentFrontFacets.ts narrowFacetFit): one window that fits, centred, uv only.
           const fit = narrowFacetWindowsOn() && !b.described && !b.specRecipe && !b.rowSeries ? narrowFacetFit(e.len, bw, upperLayer, windowRow, b.layers ? narrowerUpperCells(upperLayer) : []) : null;

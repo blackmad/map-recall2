@@ -9,6 +9,7 @@ import { GROUND_PAINTS, PERIOD_WALLS } from './look/palette.js';
 import { brickLiftOn, brickLiftV2ProfileWall, periodWallList } from './look/brickLift.js';
 import { measuredPoolDraw, measuredPoolDrawWide } from './look/measuredWallPool.js';
 import { labOf, rgbOf, wallFamilyFor, wallFamilyOf } from './look/wallFamilies.js';
+import { FIT_TONE, wallFitOn } from './look/wallFit.js';
 import { realDoorSwatch, realLookOn } from './look/realLook.js';
 import { hashSeed } from './wallBays.js';
 import type { ArchitecturalRecipe } from './streetAppearance.js';
@@ -513,9 +514,11 @@ export function bayLookFor(id: string, year: number | null, heightM: number, loo
   if (recipe?.wallHex) palette.wall = recipe.wallHex;
   // Lane C (`?brickTone=<s>`, look/c19Windows.ts brickToneHex): a drawn (not measured) brick family's swatch, on a pand
   // no recipe or HouseSpec describes, less chroma and a browner hue at strength s, its lightness kept. 0 (default): as before.
+  // A described house (a monument's gable, a trade) whose wall nothing states drew the raw swatch until the refit
+  // (look/wallFit.ts, `?wallFit=0`): scarlet beside corrected neighbours, one canal-belt house in five.
   const tone = brickToneStrength();
   if (tone > 0 && look === 'photo' && family && !family.painted && (family.source === 'family' || family.source === 'run-family') && BRICK_TONE_FAMILIES.includes(family.family)
-    && !recipe && !spec && !described && palette.wall === family.hex) palette.wall = brickToneHex(palette.wall, tone, family.family);
+    && !recipe && ((!spec && !described) || wallFitOn()) && palette.wall === family.hex) palette.wall = brickToneHex(palette.wall, tone, family.family, wallFitOn() ? FIT_TONE : undefined);
   // Lane E (`?wallSurface=1`): a front the finish rule moved to brick takes the same tone correction on its wall, whatever
   // the colour's source (era swatch, pool wall, contemporary wall, run median): a swatch by its own family, any other
   // colour by the brick family it classifies to (wallFamilies.ts wallFamilyOf; a paint reading as dark or brown brick by

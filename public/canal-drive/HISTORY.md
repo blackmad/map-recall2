@@ -1,5 +1,49 @@
 # Canal Recall — what is built
 
+## Offices without a year, corner houses in two bricks, and six of David's older notes (2026-12-22)
+
+- **Buildings with no building year (David Ricardostraat, "sand-coloured office drawn as a white house"):** the facts tiles take
+  the year from OSM's `start_date`; 7,846 drawn pieces had none, and the pieces the tile build cuts off (`passage:`, `tower:`,
+  `part:`) were never looked up. No year means no period, and the office rule passes the building by. `scripts/fill-bag-years.ts`
+  asks the building register and fills 6,286 (the other 1,560 are gone from the register or unknown there; `--check` holds that
+  number). `extend-from-bag.ts` then finds 195 more offices. Rows go last in the tile: `rows` counts positions. Run it after
+  every `build:building-facts -- --publish`.
+- **Corner houses in two bricks (f047e3ca, "really two diff colors?"):** a hand-made block has one `wall` colour for every wall
+  without a measured front, so a brown corner house got the row's red round the corner. 19 corner houses in 15 of the 141 blocks;
+  photos show one brick on all sixteen that have one. `BlockOpts.sidesFollowFront` (hand-block-kit.ts `sideColours`) gives side
+  walls the building's own front colour; rear walls keep the block's.
+- **Stock brick:** 153 of 1,738 models draw the builders' default `#9a5240` or `#ac624e`, which nobody read off a photo. They now take
+  the approved brick correction at draw time (`wallFit.ts` `fitStockBrick`); stated colours stay.
+- **Blank brown boxes over shops (886a199c):** three in ten Amsterdam School walls got a 2.4 m brick parapet in the middle, window or
+  not. `brickBalconySpots` hangs it at a window, as wide as that window, never on a wall too narrow for it or straight over a shop. Tile
+  8412/5384: 487 walls, now 348.
+- **Black slabs in the arched windows of Bilderdijkstraat 157-167 (33667bc3)** were four doors drawn as whole boards; they are glazed now.
+- **Stoops beside Foam (e7e3e669)** ended at a window, with posts and no rail: now solid steps, a landing, a front door and handrails.
+- Looked right already at the note's pose: 14dc637f (Danzigerkade), 5236dc41, 50b2a137, 4e6f7a9b (the crossed door is gone; the
+  real stoop is still missing), 487614c2 and e52afef2.
+
+## Brick in the photos' colours, cornices back on cut roofs, no empty window columns (2026-12-22)
+
+- **Colours (David picked them for the whole city, 2026-12-22):** three faults, none in the palette. Described houses (1 in 5 in the
+  canal belt) skipped the brick correction and drew scarlet. A house in no wall run hashed its id unmixed, so neighbours all drew
+  the palest buff: whole rows of peach. Some measured runs had their colour strength doubled. `look/wallFit.ts` (`?wallFit=0` off)
+  corrects every generated brick wall towards the photographed ones under the Bright light and the scanned brick; paint, render,
+  measured walls and house specs keep theirs. Five streets: seen distance 10.6 to 5.4, paint distance 7.8 to 6.2. Shells further
+  away hold their colour, so this needs a world recompile, and it should land together with the Bright light.
+- **Bare roof edges (note 3b59f783, "these tops look way too flat"):** a fitted roof that hangs over a skewed outline is cut at the
+  walls, and the cut also dropped everything standing proud of them: cornice, barge boards, eaves boards. `roofs/cutEdges.ts` and
+  `trimCutRoof` build a street gable's crown again on the wall it stands on and give other bare edges a thin board. One city-centre
+  tile: 1,014 roofs without most of their edge, now 95. `?cutTrim=0` off.
+- **Empty window columns (note 2ff4eeb2):** a flat front traced in two pieces was judged piece by piece, and the short one drew
+  blank or half a window. `straightPieces` (bentFrontFacets.ts) judges the whole stretch. Two tiles: 535 blank pieces, now 152. The
+  two houses David named had another cause, fixed in PR 605.
+- **`check:bare-fronts`** counts both on two tiles; the counts may only fall.
+- **Closed roller shutters ("what's with the grey windows here?"):** four hand-made fronts drew the shutter of the photo's evening.
+  Oudezijds Achterburgwal 47 and 49 and Cornelis Schuytstraat 29 now have the windows behind it, and
+  `noRollerShutters.test.ts` keeps new ones out. P.C. Hooftstraat 121 has one dark pane left, behind its live shop front.
+  Reinstalling a face drops its `kitRetail` and `lod2` files without a word: run `kit-retail.ts --stage`, `install-variant.ts` and
+  `build:landmark-lods -- --chunks --only=` after it, or a side window or live shop disappears.
+- `DEV_NO_WATCH=1 npm run dev` serves without file watching, so a long shoot survives edits.
 ## Livelier light, compressed textures and scanned brick and clinker (2026-12-22, De Clercqstraat first)
 
 - **Why:** David on the De Clercqstraat comparison: "surprising how much we're missing the vibe, textures, colors". Look wanted: near Bike NYC's
@@ -371,9 +415,10 @@ Then `clercq-111-129`: Artizara (111, furnishing) and Hiddenbody (121, trade unr
   dormers 85 of 97. They now draw on 1,173 houses in place of the dice. Door surrounds (0 of 13) and bay windows (1 example) stay
   held. One stack per three windows, on the middle one, ironwork 9 and 7 cm thick: at 6 and 4 cm it faded out across a street
   (`look/thinFade.ts`). No diced erker beside a read balcony. These come with the baked cells, so they need `world:compile -- --changed`; the window sizes do not.
-- **Colour, measured but not changed (`docs/street-colour.md`, `npm run look:street-colour`):** 48 ordinary houses shot from panorama spots give a paint
-  distance of 9.3 (walls against the white woodwork in their own picture), colour 2.6 times as strong as in the photos, slightly
-  darker, hue 4 degrees off, and the same colour family in 25 % of houses. The refit waits for the new light.
+- **Colour, measured but not changed (`docs/street-colour.md`, `npm run look:street-colour`):** 40 ordinary houses shot from panorama spots give a paint
+  distance of 9.0 (walls against the white woodwork in their own picture), colour about 1.5 times as strong as in the photos,
+  slightly darker, hue 6 degrees redder, and the same colour family in 30 % of houses (a first reading said 2.6 times: it took
+  brown brick in blue shade for grey). The refit waits for the new light.
 
 ## Leafy trees, one model per kind (2026-12-22)
 

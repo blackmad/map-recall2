@@ -1,0 +1,53 @@
+// The brick refit. node --import tsx --test src/canalRecall/look/wallFit.test.ts
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { bayLookFor } from '../bayLook.ts';
+import { brickToneHex } from './c19Windows.ts';
+import { FIT_TONE, WALL_FIT_CAP, fitStockBrick, fitWallHex, wallFitOn } from './wallFit.ts';
+import { labOf, wallFamilyFor } from './wallFamilies.ts';
+import TABLE from './wall-families.json' with { type: 'json' };
+
+const lab = (hex: string) => labOf(hex);
+const swatches = TABLE.swatches as Record<string, string[]>;
+const drawn = (family: string) => swatches[family].map(h => fitWallHex(brickToneHex(h, 1, family, FIT_TONE), true));
+const median = (v: number[]) => v.sort((a, b) => a - b)[v.length >> 1];
+
+test('off is the identity; paint, render and near-white walls pass through', () => {
+  assert.equal(wallFitOn('?wallFit=0'), false);
+  assert.equal(wallFitOn(''), true);
+  assert.equal(fitWallHex('#8f4833', false), '#8f4833');
+  for (const hex of ['#e4dfd3', '#7b7770', '#48423e', '#ffffff', '#4f7f9a']) assert.equal(fitWallHex(hex, true), hex);
+});
+
+test('no wall is stronger than brick: the doubled readings are folded in, and stay in order', () => {
+  for (const hex of ['#f58d73', '#dea07f', '#9f533a', '#ad7853']) assert.ok(lab(fitWallHex(hex, true)).C <= WALL_FIT_CAP.max + 0.6, hex);
+  assert.ok(lab(fitWallHex('#9f533a', true)).C > lab(fitWallHex('#8a6859', true)).C);
+});
+
+test('red brick reads redder than brown', () => {
+  const red = drawn('red-brick').map(lab), brown = drawn('brown-brick').map(lab);
+  assert.ok(median(red.map(c => c.C)) > median(brown.map(c => c.C)) + 2);
+  assert.ok(median(red.map(c => c.h)) < median(brown.map(c => c.h)) - 8);
+});
+
+test('a house in no run draws like a run of one: neighbours with consecutive ids differ, and nobody draws buff by chance', () => {
+  const at: [number, number] = [4.884, 52.376], ids = Array.from({ length: 40 }, (_, i) => `NL.IMBAG.Pand.03631000121748${String(i + 10)}`);
+  const walls = ids.map(id => wallFamilyFor(id, null, 1750, 'canal', at)!);
+  assert.ok(new Set(walls.map(w => w.hex)).size > 12);
+  assert.ok(walls.every(w => w.family !== 'buff-brick' && !w.painted));
+});
+
+test('a described house whose wall nothing states takes the same correction as its neighbours', () => {
+  // The scarlet canal house of the street-colour sample (0363100012175297): described, no wall stated.
+  const at: [number, number] = [4.8896, 52.3667], id = 'NL.IMBAG.Pand.0363100012175297';
+  const wall = (described: boolean) => bayLookFor(id, 1700, 14, 'photo', undefined, undefined, undefined, undefined, undefined, undefined, at, id, undefined, described).wallHex;
+  assert.equal(wall(true), wall(false));
+  assert.ok(!Object.values(swatches).flat().includes(wall(true)), `${wall(true)} is a raw swatch`);
+});
+
+test('a hand-made model with no stated colour draws the fitted brick, a stated one its own', () => {
+  assert.equal(fitStockBrick('#9a5240', true), fitWallHex('#9a5240', true));
+  assert.notEqual(fitStockBrick('#9a5240', true), '#9a5240');
+  assert.equal(fitStockBrick('#8c5b4d', true), '#8c5b4d');
+  assert.equal(fitStockBrick('#9a5240', false), '#9a5240');
+});

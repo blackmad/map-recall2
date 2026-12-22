@@ -69,6 +69,7 @@ import { buurtProfileAt } from './buurtProfiles/data.js';
 import { SETBACK_CLADDING_HEX, SETBACK_INSET_M, SETBACK_STOREY_M, insetRing } from './contemporaryFamily.js';
 import { profileWallBeatsMaterial, storeyScaleOf } from './buurtProfiles/profiles.js';
 import { levelWallHex } from './look/paletteLevel.js';
+import { fitWallHex } from './look/wallFit.js';
 import { heldBrickWall } from './houseSpec/wallColour.js';
 import { periodWallList } from './look/brickLift.js';
 import { hashSeed } from './wallBays.js';
@@ -726,7 +727,11 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   
   // The city-wide palette level (look/paletteLevel.ts, `?paletteLevel=0` for the before): generic photo-look walls only; a
   // landmark kit, a large recipe and a bare shed keep their authored colour.
-  if (look === 'photo' && !p.kitWall && !p.kitWallHex && !p.largeTier && !building.bare) building.wallHex = levelWallHex(building.wallHex);
+  if (look === 'photo' && !p.kitWall && !p.kitWallHex && !p.largeTier && !building.bare) {
+    building.wallHex = levelWallHex(building.wallHex);
+    // The brick refit (look/wallFit.ts, `?wallFit=0`): walls the generator chose; one somebody read or authored keeps its colour.
+    if (!rowLook && !design && !p.frontCarrier && !p.rowSeries && !p.facadeMappedColour && !specRecipe?.wallHex && !wallMeasured(p)) building.wallHex = fitWallHex(building.wallHex);
+  }
   // An OSM glass or mirror part (skybridge, oriel, atrium; glassParts.ts) is a curtain wall, not a blue slab. Absent tag = as before.
   const glazing = glazingOf(p);
   // A Museumplein pavilion the panoramas read as glazed on every side (pavilionFronts.ts, `?pavilions=0` off).

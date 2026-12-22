@@ -3,6 +3,118 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Offices that look like offices",
+      "text": "Some 6,300 building parts had no building year in the game, so it guessed how they look. They now have the year from the city's register. About 200 more offices, like the one on David Ricardostraat, have wide glass fronts instead of white walls with house windows.",
+      "where": [
+        4.8261,
+        52.3413
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-office-ricardostraat-before.jpg",
+          "alt": "A cycle path beside a long white wall with small house windows",
+          "caption": "David Ricardostraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-office-ricardostraat-after.jpg",
+          "alt": "The same path beside an office with rows of wide glass",
+          "caption": "David Ricardostraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "One brick round the corner, and front doors at Foam",
+      "text": "Nineteen corner houses changed colour halfway round the corner; now both sides have the same brick. The steps beside Foam lead to a front door, with a handrail, where they used to end at a window.",
+      "where": [
+        4.8656,
+        52.3655
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-corner-brick-before.jpg",
+          "alt": "A corner building with a brown front and a red side",
+          "caption": "Kinkerstraat — Before",
+          "guard": {
+            "target": [
+              0.49,
+              0.0,
+              0.26,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-corner-brick-after.jpg",
+          "alt": "The same corner in one brown brick",
+          "caption": "Kinkerstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-foam-stoop-before.jpg",
+          "alt": "Steps on Keizersgracht that end under a window",
+          "caption": "Keizersgracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-foam-stoop-after.jpg",
+          "alt": "The same steps with a handrail and a green front door",
+          "caption": "Keizersgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Brick streets in Amsterdam's browns and reds",
+      "text": "Whole rows of old houses were peach or bright scarlet. The game now picks brick colours that match street photos, a little lighter and cleaner than the real thing. Neighbouring houses vary again.",
+      "where": [
+        4.8817,
+        52.3759
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-brick-bloemgracht-before.jpg",
+          "alt": "A canal row with peach, yellow and scarlet houses",
+          "caption": "Bloemgracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-brick-bloemgracht-after.jpg",
+          "alt": "The same row in brown and red brick",
+          "caption": "Bloemgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-brick-singel-before.jpg",
+          "alt": "Scarlet brick houses on the Singel",
+          "caption": "Singel — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-brick-singel-after.jpg",
+          "alt": "The same houses in brown brick",
+          "caption": "Singel — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Roof edges, window columns and closed shutters",
+      "text": "Many old houses ended in a bare brick edge at the top; they have their white cornices back. Walls with an empty column where windows should be now have all their windows. Two house fronts on Oudezijds Achterburgwal and a shop on Cornelis Schuytstraat, drawn with grey shutters down, now show windows.",
+      "where": [
+        4.8957,
+        52.3641
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-roof-edges-before.jpg",
+          "alt": "Two red houses that end in a bare brick edge",
+          "caption": "Reguliersgracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-roof-edges-after.jpg",
+          "alt": "The same houses with white cornices along the top",
+          "caption": "Reguliersgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Petrol stations have their roof and pumps",
       "text": "A petrol station was a small shop beside an empty yard. 56 stations in and around the city now have their roof on posts, in the brand's own colours, with pumps underneath. The outline and height of each roof are the real ones; where the posts and pumps stand is a guess.",
       "where": [
