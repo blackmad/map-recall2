@@ -208,8 +208,9 @@ const UNDER_STREET_M = 0.15;
  * `skip(x, y)`: leave out a shore segment whose middle lies there (under a bridge deck, decks.ts underDeck).
  * `crossed(x, y, nx, ny)`: a street runs over the shore here, on to the bridge (n points inland): the wall ends under it,
  * without a coping; it drew a pale line across the road at both ends of a bridge (Lijnbaansgracht 52.37525,4.87778, feedback 70271a7e).
+ * `kept(x, y, nx, ny)`: drawn although `skip` holds (the bank a beam bridge lands on, decks.ts bankUnderDeck).
  */
-export function quayWallMesh(geo: WaterGeometry, ground: HeightFn, defaultWaterZ: number, step = 2, capM = 0, skip?: (x: number, y: number) => boolean, crossed?: (x: number, y: number, nx: number, ny: number) => boolean): MeshArrays {
+export function quayWallMesh(geo: WaterGeometry, ground: HeightFn, defaultWaterZ: number, step = 2, capM = 0, skip?: (x: number, y: number) => boolean, crossed?: (x: number, y: number, nx: number, ny: number) => boolean, kept?: (x: number, y: number, nx: number, ny: number) => boolean): MeshArrays {
   const m = emptyMesh(true);
   const topAt = (p: Vec2, nx: number, ny: number) => Math.max(ground(p[0] + nx * 0.5, p[1] + ny * 0.5), ground(p[0], p[1]));
   for (let li = 0; li < geo.shores.length; li++) {
@@ -233,9 +234,10 @@ export function quayWallMesh(geo: WaterGeometry, ground: HeightFn, defaultWaterZ
     }
     for (let i = 0; i + 1 < pts.length; i++) {
       const a = pts[i], b = pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
-      if (len < 1e-3 || skip?.((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)) continue;
+      if (len < 1e-3) continue;
       // Sample the bank half a metre inland (right of a→b), so a filled canal never lowers the top.
       const nx = dy / len, ny = -dx / len;
+      if (skip?.((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) && !kept?.((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, nx, ny)) continue;
       const under = crossed?.((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, nx, ny) ? UNDER_STREET_M : 0;
       const ta = topAt(a, nx, ny) - under, tb = topAt(b, nx, ny) - under;
       if (Math.max(ta, tb) < waterZ + 0.15) continue;

@@ -31,7 +31,7 @@ import { insideRings, liftLandInRings, wetGroundShores } from './wetGroundEdges.
 import { WET_CLEAR_M } from './wetGround.js';
 import { drapeTriangles, emptyMesh, floatBoundGrid, gridHeight, merge, reliefGrid, type MeshArrays } from './drape.js';
 import { buildStreets, isBridgeWay, prepareWays, resolvePriorSidewalks, LIFT, ROAD_MARK_LIFT, type LocalWay } from './streets.js';
-import { bandCorridor, capWidths, COVERED_TOP_SINK_M, DECK_REACH_MAX_M, deckReach, deckWidths, drawnOver, flatDeckBody, floatingEnds, footprintAxis, measuredDeckBody, measuredDeckTop, movableFrame, movableLeaves, pointInRing, bareBeside, sinkCoveredTop, TOP_KEPT, underDeck, type DeckBuildInfo, type WaterTest } from './decks.js';
+import { bandCorridor, capWidths, COVERED_TOP_SINK_M, DECK_REACH_MAX_M, deckReach, deckWidths, drawnOver, flatDeckBody, floatingEnds, footprintAxis, measuredDeckBody, measuredDeckTop, movableFrame, movableLeaves, pointInRing, bareBeside, sinkCoveredTop, TOP_KEPT, bankUnderDeck, underDeck, type DeckBuildInfo, type WaterTest } from './decks.js';
 import { crossingWays } from './railingRuns.js';
 import { inLandedPlatform } from './landedPlatforms.js';
 import { foreignDecks } from './ownDeck.js';
@@ -1029,9 +1029,10 @@ export function buildCell(input: CellInput): BuiltCell {
     // wetFaces (wetGroundEdges.ts, lane fb-ground2-20261120): the OSM shore under a wet-ground ring is buried, and the
     // ring's own edges over open water get the quay face (the Doelensluis terrace, 4c1344ce).
     const wetFaces = input.wetFaces !== false && !!input.wetGround?.length, inWet = wetFaces ? insideRings(input.wetGround!) : null;
+    const banks = input.decks.length ? bankUnderDeck(input.decks) : null;
     const quayStep = fine ? 4 : touch ? TOUCH_QUAY_STEP_M : 8;
     const quayShores = wetFaces ? splitShoresAtRings(input.water.shores, input.wetGround!) : input.water.shores;
-    add('quay', quayWallMesh({ polygons: [], shores: quayShores, shoreLevels: input.water.shoreLevels }, surface.height, CANAL_WATER_Z, quayStep, QUAY_CAP_M, (x, y) => onPlatform(x, y) || !!underDecks?.(x, y) || !!inWet?.(x, y), roadIndex ? (x, y, nx, ny) => streetOver(roadIndex, x, y, nx, ny) : undefined), 'quay');
+    add('quay', quayWallMesh({ polygons: [], shores: quayShores, shoreLevels: input.water.shoreLevels }, surface.height, CANAL_WATER_Z, quayStep, QUAY_CAP_M, (x, y) => onPlatform(x, y) || !!underDecks?.(x, y) || !!inWet?.(x, y), (x, y, nx, ny) => !!banks?.(x, y, nx, ny) || (!!roadIndex && streetOver(roadIndex, x, y, nx, ny)), banks ? (x, y, nx, ny) => !onPlatform(x, y) && !inWet?.(x, y) && banks(x, y, nx, ny) : undefined), 'quay');
     if (wetFaces) {
       // Tiny h ≥ 1 BGT quay overhangs/landings (< 12 m², e.g. the 3.5 m² pad beside Torensluis) carry no bridge kit
       // body underneath; letting them suppress wetGroundShores punches a vertical sky gap into the quay wall behind them.
@@ -1127,7 +1128,10 @@ export function buildCell(input: CellInput): BuiltCell {
   input.flatDecks.forEach((ring, k) => {
     const through = bridgeLines.filter(l => l.some(q => pointInRing(ring, q[0], q[1])) || l.some((q, i) => i > 0 && pointInRing(ring, (q[0] + l[i - 1][0]) / 2, (q[1] + l[i - 1][1]) / 2)));
     const axis = footprintAxis(ring, through).u, movingThrough = movableLines.filter(l => through.includes(l));
-    const { top, body, railingPosts, floating } = flatDeckBody(ring, surface.height, overWater, 0.02, 0.45, { railings: lod === 0, axis, movableWays: movingThrough, crossing, ...(plein ? { plein } : {}), ...(streetOn ? { covered: streetOn } : {}), ...(drawnStreet ? { drawn: drawnStreet } : {}) });
+    // A low bridge that ends beside a high one keeps to its own level (ownDeck.ts).
+    const flat = ring.flatMap(p => [p[0], p[1]]), foreign = foreignDecks(surface.decks, flat, earcut(flat), not => (not.size ? surface.ground : surface.height));
+    const height: HeightFn = foreign.size ? surface.ground : surface.height;
+    const { top, body, railingPosts, floating } = flatDeckBody(ring, height, overWater, 0.02, 0.45, { railings: lod === 0, axis, movableWays: movingThrough, crossing, ...(plein ? { plein } : {}), ...(streetOn ? { covered: streetOn } : {}), ...(drawnStreet ? { drawn: drawnStreet } : {}) });
     if (floating) bridges.floating.push(`${input.flatDeckMeta?.[k]?.id ?? 'flat'}:${floating} end(s) over water past ${DECK_REACH_MAX_M} m`);
     const bespoke = bespokeBridge(input.flatDeckMeta?.[k]?.id);
     if (bespoke) (bridges.bespoke ??= []).push(input.flatDeckMeta![k].id);
@@ -1136,7 +1140,7 @@ export function buildCell(input: CellInput): BuiltCell {
     bridges.tops++; bridges.railingPosts += posts; if (posts) bridges.railed++;
     let frames = 0;
     if (input.flatDeckMeta?.[k]?.movable && !bespoke) {
-      const frame = movableFrame(ring, surface.height, through, 0.02, lod === 0, movableLeaves(ring, axis, movingThrough));
+      const frame = movableFrame(ring, height, through, 0.02, lod === 0, movableLeaves(ring, axis, movingThrough));
       add('deckBody', frame.mesh, 'deck'); frames = frame.units; bridges.frames += frames;
     }
     bridges.flat.push({ id: input.flatDeckMeta?.[k]?.id ?? '', railingPosts: posts, frames });
