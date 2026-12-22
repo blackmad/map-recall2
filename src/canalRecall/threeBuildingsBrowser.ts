@@ -59,7 +59,7 @@ import { setGroundFloors, groundFloorOn } from './groundFloor/extract.js';
 import { boatForLandmark, houseboatGeometry, houseboatPartsOn, houseboatsByTile, nearbyBoatTiles, type Houseboat } from './houseboats.js';
 import { BOAT_NEAR_PREFIX, nearBoatTiles, nearBoatsOn, NEAR_BOAT_ZOOM } from './houseboatTiers.js';
 import { buildKitChunk, type Chunk } from './threeBuildingMesh.js';
-import { FALLBACK_REACH_M, SegmentGrid, streetSegments } from './streetFronts.js';
+import { FALLBACK_REACH_M, SegmentGrid, STREET_REACH_M, streetSegments } from './streetFronts.js';
 import { buildPrismGrid, buildPrismIndex, pickPrismGrid, type PrismEntry, type PrismGrid } from './prismPick.js';
 import { chunkKeyDistanceM } from './chunkKeyDistance.js';
 import { ORIGIN, asPolygons, type BuildingLook, type Feature } from './threeBuildingFeatures.js';
@@ -96,7 +96,7 @@ import { finishTiles, type PlannedTile } from './ownGround/cellTiles.js';
 import { MotionEstimate, aheadRank, lookAheadEnabled } from './streamingLookAhead.js';
 import { activeViewPriority, viewRank } from './engine/viewPriority.js';
 import { nearRoomTiles, nearRoomsOn, ledPoint, roomLeadOn, ROOM_LEAD_M, CELL_ROOM_LEAD_M, PANE_SUFFIX, paneIdsOf, ROOM_TILE_ZOOM, roomTileOfFeature, ROOMS_PREFIX, roomFirstOn, ROOM_RANK_M, ROOM_RANK_OLD_M } from './nearRooms.js';
-import { layoutOnly, roomLayoutOn, TouchIndex } from './roomLayout.js';
+import { layoutOnly, roomFacingOn, roomLayoutOn, TouchIndex } from './roomLayout.js';
 import { CELL_PANE_SUFFIX, CELL_ROOM_TILE_ZOOM, CELL_ROOMS_PREFIX, cellPaneIdsOf, cellRoomTileOfFeature, nearCellRoomTiles, shopCellRoomsOn, cellRoomCellsOn, cellRoomTilesOfFeature, cellPaneBase, cellPaneTileId } from './shopCellRooms.js';
 import { MODEL_FRONT_SUFFIX, modelFrontBase as boardBase } from './modelFronts.js';
 import { RETAIL_BAY_SUFFIX, retailBayBase } from './retailBays/mesh.js';
@@ -172,7 +172,9 @@ function withRoomGroups(groups: Map<string, Feature[]>, tiles: ReadonlySet<strin
         if (!list) continue;
         let index = indexes.get(list);
         if (!index) indexes.set(list, index = new TouchIndex(list));
-        for (const g of index.around(members)) extra.push(layoutOnly(g));
+        const near = index.around(members);
+        if (roomFacingOn()) { const seen = new Set(near); for (const g of index.within(members, STREET_REACH_M)) if (!seen.has(g)) near.push(g); }
+        for (const g of near) extra.push(layoutOnly(g));
       }
       if (extra.length) rooms.set(k, [...l, ...extra]);
     }

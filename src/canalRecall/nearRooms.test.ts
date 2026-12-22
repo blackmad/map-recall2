@@ -36,6 +36,10 @@ const e = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1 };
 const front = (roomTier?: 'walls' | 'rooms') => retailFrontTris({ template: 'laundry', seed: 'NL.IMBAG.Pand.test', word: 'WASH', rooms: [0, 1], ...(roomTier ? { roomTier } : {}) } as never, e, 0.3, 6.3, 0, 3.6);
 
 test('roomTier: the walls chunk draws the pane (tagged), the rooms chunk only the room, together the in-place front', () => with3d(() => {
+  // The dark back panel this counts is the `?roomBackstop=0` form; the backstop box has its own test (roomBackstop.test.ts).
+  const h = globalThis as { __canalRecallRoomBackstop?: boolean };
+  h.__canalRecallRoomBackstop = false;
+  try {
   const inPlace = front(), walls = front('walls'), rooms = front('rooms');
   const room = inPlace.filter(t => t.tag === 'room');
   assert.ok(room.length > 100, `${room.length} room tris`);
@@ -49,6 +53,7 @@ test('roomTier: the walls chunk draws the pane (tagged), the rooms chunk only th
   assert.ok(backs > 0 && backs % 2 === 0, `${backs} back triangles`);
   assert.equal(walls.filter(t => !t.tag).length - backs, inPlace.filter(t => !t.tag).length);
   assert.ok(!walls.some(t => t.tag === 'pane' && t.layer !== undefined), 'no flat picture on a room bay\'s pane');
+  } finally { delete h.__canalRecallRoomBackstop; }
 }));
 
 const origin = { lng: 4.89, lat: 52.355 }, kx = 111320 * Math.cos(origin.lat * Math.PI / 180);
@@ -103,7 +108,10 @@ test('the layer groups the shops of detailed tiles near the rider into rooms chu
   const rooms = run(true);
   assert.ok(rooms.length >= 2, `${rooms.length} rooms chunks`);
   for (const [k, list] of rooms) {
-    assert.ok(list.every(f => f.properties.shopTemplate), 'only shops');
+    // Beside its shops a list carries layout-only neighbours (roomLayout.ts: touching rings, and since 2026-12-22 every
+    // building within STREET_REACH_M, note 536f9c62); they draw nothing.
+    assert.ok(list.every(f => f.properties.shopTemplate || (f.properties as Record<string, unknown>).roomLayoutOnly), 'only shops and layout-only neighbours');
+    assert.ok(list.some(f => f.properties.shopTemplate && !(f.properties as Record<string, unknown>).roomLayoutOnly), 'a shop');
     assert.ok(roomTileDistM(ll(0, 0), k.slice('rooms:'.length)) <= ROOM_NEAR_M);
   }
   assert.equal(run(false).length, 0);
