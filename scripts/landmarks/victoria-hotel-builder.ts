@@ -157,8 +157,8 @@ export function buildVictoriaHotel(_w: number, _d: number, b: BuildingTools & {m
   {
     const a = 70 * Math.PI / 180, n: [number, number] = [Math.sin(a), -Math.cos(a)], f: Frame = {origin: [3.2, 1.0], tangent: [n[1], -n[0]], n};
     const base = (roofHeightAt(source.surfaces as never, 3.2, 1.0) ?? 25.5) + 0.7;
-    letters(b, f, 'VICTORIA', 0, base + 1.5, 0.1, 0.2, 0.18, 'gold');
-    letters(b, f, 'HOTEL', 0, base, 0.1, 0.13, 0.15, 'gold');
+    letters(b, f, 'VICTORIA', 0, base + 1.5, 0.13, 0.2, 0.18, 'gold');
+    letters(b, f, 'HOTEL', 0, base, 0.13, 0.13, 0.15, 'gold');
     slab(b, f, 0, base + 1.5 + 0.55, 9.6, 0.14, 0.26, 'dark', 0.0);      // letter rails
     slab(b, f, 0, base + 0.35, 3.9, 0.12, 0.22, 'dark', 0.0);
     for (const t of [-4.4, 0, 4.4]) slab(b, f, t, base - 0.7, 0.14, 3.0, 0.12, 'dark', 0.0);

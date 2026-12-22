@@ -38199,13 +38199,13 @@
       "bytes": 166796,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "32ab8c95dcec5756",
+        "sourceHash": "e402359d0f07ffdb",
         "buildVersion": 2,
-        "bytes": 60676,
+        "bytes": 60672,
         "triangles": 1803
       },
       "lod2": {
-        "sourceHash": "32ab8c95dcec5756",
+        "sourceHash": "e402359d0f07ffdb",
         "buildVersion": 6,
         "bytes": 10768,
         "triangles": 306
@@ -38244,6 +38244,14 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
+        "copper": "#4a3b38",
+        "ochre": "#9a6233",
+        "gold": "#b98a55",
+        "red": "#dcd9cc",
+        "blue": "#7a3f3a",
+        "green": "#474d51",
+        "pink": "#c4c8c0",
+        "sandstone": "#a9a183",
         "stone": "#b1ab9d",
         "concrete": "#8c8d88",
         "brick": "#7a4a3b",
@@ -38934,14 +38942,12 @@
           ]
         ]
       },
-      "status": "held",
-      "heldReason": "2026-10-13: user gallery review \"some incorrect windows\". Wing and old front now regular per-section grids, but the red-brick middle section was not reworked, the Dam-front rows (5,5,7,7,7) disagree with the photo count, the modern wing in game is unchecked, and three of four sides are blank 3DBAG massing at gallery size (Warmoesstraat / Oudezijds Voorburgwal fronts not modelled).",
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -54.63355255126953,
+          -55.08281707763672,
           0,
-          -58.797000885009766
+          -58.9307746887207
         ],
         "max": [
           79.22000122070312,
@@ -38960,28 +38966,27 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 138.05700302124023,
+        "widthMetres": 138.19077682495117,
         "heightMetres": 27.55699920654297,
-        "depthMetres": 133.85355377197266,
-        "depthCoverage": 1.2675525925376199
+        "depthMetres": 134.30281829833984,
+        "depthCoverage": 1.2718069914615515
       },
-      "triangles": 20362,
-      "bytes": 302648,
+      "triangles": 19742,
+      "bytes": 277960,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "2d18babbc859bbd2",
-        "buildVersion": 3,
-        "bytes": 134152,
-        "triangles": 7084,
-        "far": true
+        "sourceHash": "ac0c322ffa27d007",
+        "buildVersion": 2,
+        "bytes": 119104,
+        "triangles": 4938
       },
       "lod2": {
-        "sourceHash": "2d18babbc859bbd2",
+        "sourceHash": "ac0c322ffa27d007",
         "buildVersion": 6,
-        "bytes": 21852,
-        "triangles": 860
-      },
-      "held": true
+        "bytes": 23548,
+        "triangles": 811,
+        "cap": 850
+      }
     },
     "fatih-moskee": {
       "id": "fatih-moskee",
@@ -40294,14 +40299,14 @@
       "bytes": 312532,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "ee30fdc391017442",
+        "sourceHash": "1b849e803b76af72",
         "buildVersion": 3,
         "bytes": 254728,
         "triangles": 14945,
         "far": true
       },
       "lod2": {
-        "sourceHash": "ee30fdc391017442",
+        "sourceHash": "1b849e803b76af72",
         "buildVersion": 6,
         "bytes": 12936,
         "triangles": 464
@@ -106139,15 +106144,15 @@
       "bytes": 103472,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "07de04c63cf760cb",
+        "sourceHash": "12d3850c0244e25c",
         "buildVersion": 2,
-        "bytes": 49016,
+        "bytes": 49012,
         "triangles": 1094
       },
       "lod2": {
-        "sourceHash": "07de04c63cf760cb",
+        "sourceHash": "12d3850c0244e25c",
         "buildVersion": 6,
-        "bytes": 6828,
+        "bytes": 6840,
         "triangles": 192
       }
     },

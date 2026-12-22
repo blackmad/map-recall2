@@ -114,7 +114,7 @@ Free for Antigravity:
     walls while its own sheet marked 3, and its "street-level" frames were aerial. Every model PR needs real
     street-level frames (rider's eye height, in the game) beside the photos, and colour and glass likeness is part
     of the bar (there: ground-floor glass too dark, red brick too orange).
-    Ranked by how often they are ridden past and how well known they are (2026-12-22): Hotel Krasnapolsky (held: wrong windows), Heineken brewery,
+    Ranked by how often they are ridden past and how well known they are (2026-12-22): Hotel Krasnapolsky (rebuilt, held until David's yes), Heineken brewery,
     De Hallen (ask the street-markets lane what stands on the Ten Katestraat side first), Van Gogh Museum, EYE, De Kleine Komedie,
     Compagnietheater (held). Escape's upper floors and side are still plain. Stadsschouwburg, Paradiso, De Papegaai, the
     Beurs' Beursplein side and the Carrousel casino are done (HISTORY).
@@ -1070,7 +1070,6 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - **Landmark tone picks left:**
     - **Orange sweep:** about 194 landmarks still draw the default or a near-default orange brick (`orange-sweep.tsv` in the landmark-r6 lane). The front pick is fixed (`landmark-front.ts`), but Nassaukerk and De Hallen take named `FRONT_OVERRIDES`, which the test pins; neither has a usable white reference, so both stay untagged. The main blocker is now the white reference: most famous fronts have only cream or weathered stone as their lightest member. A stone-referenced ratio was tested on 2026-12-02 and does not work. On one building, stone-to-white is stable across dates (1–9 %). Across buildings the CV is 11 % (0.59–0.80), in two groups: dark weathered grey stone at about 0.6 and buff sandstone at about 0.75. Choosing the group is a judgement from the same photo, so it can't be the reference. Zuiderkerk, Oude Kerk, Walloon Church, Jewish Museum, Beurs van Berlage, Rijksmuseum, Huis met de Hoofden and others stay blocked until a white member or another reference is found. One clean date only: Frascati, Schreierstoren, Wijnkopersgildehuis, Coymanshuis, West-Indisch Pakhuis, Montelbaanstoren.
     - **Hard-coded builder colours:** brand-bij-ca, effectenbeurs, magna-plaza and waag need their own measured tags.
-    - **Krasnapolsky:** held; model its brick bays, then tag.
     - **Anne Frank House label:** sits about 26 m west and 22 m south of the house. The label comes from `landmarks.json` `extract_landmarks_614625734` `center`, while the model footprint centre is in `signature-landmarks.json`.
     - **audit:glb FAILs predating this work:** Munttoren (see-through, detached), Canals Museum (detached, opening-floating) and Anne Frank House (far-outside).
   - **Souterrains and stoops** (lane merged, see HISTORY): Koninginneweg 5–13 now draws its souterrains, stoop, street doors, white base and cornices, and flat roof. The judge passes every plot. It is held only on two kit gates: roof-under-crown 0.05 m on 162397, where the attic is squared to the chord; and a 0.04 m overhang at the 3.21 m eaves step between 159961 and 163144. A kit lane should loosen or fix those two gates.
@@ -1463,7 +1462,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - The low NW wing with the roof car park is a separate shell and isn't modelled.
   - Some windows are dropped at the joins between wall pieces.
 - **Bos en Lommerplein 281–307** (41 m offices, ride-visibility rank 56) is still unidentified; a brief and inventory were left untracked in the big-zuid-west lane worktree.
-- **krasnapolsky:** the model is still `held` (David's gallery review 2026-10-13: "some incorrect windows"; Dam-front row counts, the red-brick middle and the blank Warmoesstraat/OZ Voorburgwal sides), so the new Damstraat oriel wing is not in the game yet. Fix the held list, then ask David to lift the hold. Also, the 34 m of painted 19th-century Damstraat fronts and the buff-brick corner on the Oudezijds Voorburgwal are still plain shell.
+- **krasnapolsky:** the Dam and Warmoesstraat fronts were rebuilt on 2026-12-22 (HISTORY). The model stays `held` until David answers the card of that day; lifting it means dropping `status` and `heldReason` in `manualCatalogue.json`, a What's New note with its pair, and a compile of the world cells at 52.3727,4.8947 (they still hold the ordinary house). Still plain shell: the Sint Jansstraat alley, the Pijlsteeg, the courtyards, 34 m of painted 19th-century Damstraat fronts and the buff-brick corner on the Oudezijds Voorburgwal.
 - **sint-jacob-plantage:** the corner balconies are drawn straight; there are no mansard dormers or roof terraces.
 - **stadhouderskade-105-114:**
   - No lettering (uns, Albert Heijn, Blokker).

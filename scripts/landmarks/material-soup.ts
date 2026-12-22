@@ -19,6 +19,7 @@ export async function loadMaterialSoup(file: string): Promise<MaterialSoup> {
       ...(typeof extras.materialSlotSource === 'string' ? {materialSlotSource: extras.materialSlotSource} : {}),
       ...(extras.tintSource === 'measured' ? {tintSource: 'measured' as const} : {}),
       ...(m.getExtension('KHR_materials_unlit') ? {unlit: true} : {}),
+      ...((extras as {signLabel?: unknown}).signLabel === true ? {signLabel: true as const} : {}),
       ...(m.getDoubleSided() ? {doubleSided: true} : {}),
       ...(extras.canalhouseSurface === 'void' ? {retailBay: true as const} : {})};
   });

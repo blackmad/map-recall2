@@ -24827,6 +24827,14 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
+      "copper": "#4a3b38",
+      "ochre": "#9a6233",
+      "gold": "#b98a55",
+      "red": "#dcd9cc",
+      "blue": "#7a3f3a",
+      "green": "#474d51",
+      "pink": "#c4c8c0",
+      "sandstone": "#a9a183",
       "stone": "#b1ab9d",
       "concrete": "#8c8d88",
       "brick": "#7a4a3b",
@@ -25518,7 +25526,7 @@
       ]
     },
     "status": "held",
-    "heldReason": "2026-10-13: user gallery review \"some incorrect windows\". Wing and old front now regular per-section grids, but the red-brick middle section was not reworked, the Dam-front rows (5,5,7,7,7) disagree with the photo count, the modern wing in game is unchecked, and three of four sides are blank 3DBAG massing at gallery size (Warmoesstraat / Oudezijds Voorburgwal fronts not modelled)."
+    "heldReason": "2026-10-13: user gallery review \"some incorrect windows\". Dam and Warmoesstraat fronts rebuilt from street photos 2026-12-22; David is asked on a card whether it goes back in the game."
   },
   {
     "id": "fatih-moskee",

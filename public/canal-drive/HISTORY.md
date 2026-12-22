@@ -1,5 +1,25 @@
 # Canal Recall — what is built
 
+## Hotel Krasnapolsky, rebuilt on the Dam and the Warmoesstraat (2026-12-22)
+
+The model was held since David's gallery review of 2026-10-13 ("some incorrect windows"), so the game drew an ordinary seven-storey house there.
+
+- **Why the windows were wrong:** 47 m of the north-west side, which is the Warmoesstraat, carried a "modern granite wing" with the name Majestic. That is the
+  building across the street, read from a photo taken over the Dam. Nobody had looked along the street.
+- **Dam front** (`krasnapolsky-dam-front.ts`): Grand Café windows under blinds, bowed balconies, brick piers between 3x2-light windows, friezes, the
+  attic of wide balcony windows under the deep white eave with the roof letters, the vaulted entrance canopy between two lanterns; to its left the stone bay
+  and the dark-brown brick wing over tall shop windows.
+- **Warmoesstraat** (`krasnapolsky-warmoesstraat.ts`): the brown wing, the ochre-brick White Room front (four arches between two entrances under shell
+  balconies), the staff bay and the travertine shop building at the alley.
+- **Measures:** the city's panorama crops are equirectangular, so a feature's bearing met with the 3DBAG wall gives its place and its elevation angle its
+  height. 3DBAG's own small wall steps gave the pier and arch widths.
+- The Damstraat wing of 2026-12-06 is unchanged. The Pijlsteeg, the alley and the courtyards are still plain. The shop fronts carry no shop names: live
+  shops there need David's yes.
+- **Audit:** sign labels carry no material slot since today, so the slot-coverage counts leave them out.
+  The 23 landmarks relettered today were re-audited: letters on the Artis aquarium and the Victoria Hotel moved 2-3 cm further out. Victoria, Perdu,
+  De Balie, Pathé de Munt and the Muziekgebouw still have older findings that the letters did not cause.
+- **Still held:** David decides on a card whether the hotel goes back in the game.
+
 ## Foam, Escape and Cafe Sameplace; names set in real letters; signs that drew as solid blocks (2026-12-22)
 
 David's older ride notes 7c6d4726 (Escape), 56d184b2 (Cafe Sameplace) and ebb742c7 (Foam), each traced to its cause and counted over all landmark models.

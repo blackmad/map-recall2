@@ -3673,28 +3673,28 @@
   }
  },
  "artis-aquarium": {
-  "sourceHash": "32ab8c95dcec5756",
+  "sourceHash": "e402359d0f07ffdb",
   "buildVersion": 2,
-  "bytes": 60676,
+  "bytes": 60672,
   "triangles": 1803,
   "lod2": {
-   "sourceHash": "32ab8c95dcec5756",
+   "sourceHash": "e402359d0f07ffdb",
    "buildVersion": 6,
    "bytes": 10768,
    "triangles": 306
   }
  },
  "krasnapolsky": {
-  "sourceHash": "2d18babbc859bbd2",
-  "buildVersion": 3,
-  "bytes": 134152,
-  "triangles": 7084,
-  "far": true,
+  "sourceHash": "ac0c322ffa27d007",
+  "buildVersion": 2,
+  "bytes": 119104,
+  "triangles": 4938,
   "lod2": {
-   "sourceHash": "2d18babbc859bbd2",
+   "sourceHash": "ac0c322ffa27d007",
    "buildVersion": 6,
-   "bytes": 21852,
-   "triangles": 860
+   "bytes": 23548,
+   "triangles": 811,
+   "cap": 850
   }
  },
  "fatih-moskee": {
@@ -3734,13 +3734,13 @@
   }
  },
  "victoria-hotel": {
-  "sourceHash": "ee30fdc391017442",
+  "sourceHash": "1b849e803b76af72",
   "buildVersion": 3,
   "bytes": 254728,
   "triangles": 14945,
   "far": true,
   "lod2": {
-   "sourceHash": "ee30fdc391017442",
+   "sourceHash": "1b849e803b76af72",
    "buildVersion": 6,
    "bytes": 12936,
    "triangles": 464
@@ -6278,14 +6278,14 @@
   }
  },
  "perdu": {
-  "sourceHash": "07de04c63cf760cb",
+  "sourceHash": "12d3850c0244e25c",
   "buildVersion": 2,
-  "bytes": 49016,
+  "bytes": 49012,
   "triangles": 1094,
   "lod2": {
-   "sourceHash": "07de04c63cf760cb",
+   "sourceHash": "12d3850c0244e25c",
    "buildVersion": 6,
-   "bytes": 6828,
+   "bytes": 6840,
    "triangles": 192
   }
  },

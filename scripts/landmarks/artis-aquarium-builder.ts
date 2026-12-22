@@ -149,7 +149,7 @@ export function buildArtisAquarium(_w: number, _d: number, bld: BuildingTools & 
     slab(b, f, cc, eY + 1.1, 16.8, 0.5, DEP + 1.05, 'white');               // cornice, 0.8 m beyond the platform front (DEP + 0.25) as in the photos
     slab(b, f, cc, eY + 1.6, 17.0, 0.18, DEP + 1.15, 'stone');
     // gilded lettering on the frieze
-    letters(b, f, 'NATURA ARTIS MAGISTRA', cc, eY + 0.4, DEP + 0.28, 0.055, 0.05, 'gold');
+    letters(b, f, 'NATURA ARTIS MAGISTRA', cc, eY + 0.4, DEP + 0.3, 0.055, 0.05, 'gold');
     // pediment: roof prism with the three-quarter tympanum, raking cornices
     const PY = eY + 1.78, rise = 16.8 - PY - 0.1, hb = 8.1;
     poly(b, f, cc, PY, [[-hb, 0], [hb, 0], [0, rise]], DEP + 0.4, 'slate');
