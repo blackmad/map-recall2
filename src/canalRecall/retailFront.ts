@@ -30,6 +30,7 @@ import { BLADE_CLEAR, TPL_BLADE } from './retailR3.js';
 import { frontPieces } from './spanDoors.js';
 import { propPavementLift } from './shopPropGround.js';
 import { noEmptyBoardOn } from './shopFixFlags.js';
+import { namelessDress, namelessFrontsOn } from './namelessFronts.js';
 import { logoTint, wordColours } from './signFlush.js';
 import { encodeShopRoomAccent, roomFamilyForTemplate, roomOverGoods, SHOP_ROOM_WARMTH, shopRoomCell } from './look/shopRoomAtlas.js';
 import { frontCoplanarOn, paneGlassOn, shopUpgradesOn } from './shopProps/flags.js';
@@ -631,6 +632,8 @@ export type RetailFrontInput = {
   /** Live retail beside a sign bay (retailBays/signBay.ts): the sign stands in the building's own slot (heights over this
    *  front's base), so the front draws no fascia board, awning or blade and its glass runs up to a plain head. */
   signBay?: SignBayIn;
+  /** Another bay or wall of the same shop carries its name: this one is its window, not a nameless shop. */
+  quietSign?: boolean;
   /** Lane 2d-h (specRooms.ts): a storefront spec's own glass colour, for the open pane and the room behind it
    *  (shopCellFillTris). Absent: as before. */
   glassTint?: string;
@@ -1293,6 +1296,13 @@ export function frontFaceTop(input: Pick<RetailFrontInput, 'host' | 'signOnly'>,
   const effGroundM = Math.min(groundM < 2.8 ? Math.max(2.2, groundM) : Math.max(2.8, groundM), 4.6);
   return base + effGroundM - FRONT.fasciaGapM;
 }
+/** Ink for loose letters: they lose their board, so an ink chosen against it can vanish on what is behind (Rancho's cream
+ *  letters on white stucco, Spui 3). Then the board's own colour is the ink, else plain dark or pale. */
+export function looseInk(hex: { board: string; ink: string }, behind: string): string {
+  const far = (h: string) => { const a = hexLuma(h) + 0.05, c = hexLuma(behind) + 0.05; return Math.max(a / c, c / a) > 2.2; };
+  return far(hex.ink) ? hex.ink : far(hex.board) ? hex.board : hexLuma(behind) < 0.35 ? '#f4f1ea' : '#2b2724';
+}
+
 /** The tenant's signs in the building's own slots (retailBays/signBay.ts), in the look this front resolved: the logo when
  *  there is one, else the name in the template's face. */
 function signBaySigns(b: Builder, input: RetailFrontInput, look: TemplateLook, slot: SignBayIn, word: string | undefined, hex: { board: string; ink: string }, s0: number, s1: number, base: number): [number, number] | null {
@@ -1300,6 +1310,7 @@ function signBaySigns(b: Builder, input: RetailFrontInput, look: TemplateLook, s
   const text = word && face?.face === 'script' && (look.word === 'name' || (input.ownWord && input.word)) ? titleCase(word) : word;
   // Loose letters on a beam carry no card: a chain's name in its letter colour goes before its logo picture there.
   const letters = slot.main?.mount === 'letters', logo = letters && text ? undefined : input.logo, aspect = logo ? Math.max(0.05, logo.aspect) : 1;
+  const behind = slot.main?.behindHex ?? input.wallHex ?? '#cfc6b4';
   // A face's smallest legible size is taller than some slots: the bold sans, which reads smaller, takes over there.
   const setIn = (avail: number, maxH: number) => { const h = Math.min(MAX_LETTER_H, maxH), o = { keepFullMultiWord: true }; return face && (fitWord(text!, avail, h, face.face, o) || input.letters === undefined) ? face : undefined; };
   const content: SignContent | null = logo ? {
@@ -1309,7 +1320,7 @@ function signBaySigns(b: Builder, input: RetailFrontInput, look: TemplateLook, s
   } : text && (face || input.letters !== undefined) ? {
     boardHex: hex.board, lit: look.lit,
     fit: (avail, maxH) => fitWord(text, avail, Math.min(MAX_LETTER_H, maxH), setIn(avail, maxH)?.face, { keepFullMultiWord: true }),
-    draw: (a0, a1, zMid, o, maxH) => { b.word(text, a0, a1, zMid, o, Math.min(MAX_LETTER_H, maxH), hex.ink, letters ? (slot.main?.behindHex ?? input.wallHex ?? '#cfc6b4') : hex.board, look.lit, input.letters, setIn(a1 - a0, maxH), true); },
+    draw: (a0, a1, zMid, o, maxH) => { b.word(text, a0, a1, zMid, o, Math.min(MAX_LETTER_H, maxH), letters ? looseInk(hex, behind) : hex.ink, letters ? behind : hex.board, look.lit, input.letters, setIn(a1 - a0, maxH), true); },
   } : null;
   const drawn = slot.main && content && !b.far ? drawMainSign(b, slot.main, content, s0, s1, base) : null;
   // The small sign under the canopy's edge: the name again, on a plate in the board's colours.
@@ -1325,8 +1336,15 @@ function signBaySigns(b: Builder, input: RetailFrontInput, look: TemplateLook, s
   return drawn;
 }
 
+/** A front with no name to letter takes its trade's word, or an awning where the trade is unknown too (namelessFronts.ts).
+ *  A quiet bay (another bay of the shop has its sign) and a vacant or unreadable front (neutral) are not nameless. */
+export function namelessInput(input: RetailFrontInput): RetailFrontInput {
+  if (!noEmptyBoardOn() || !namelessFrontsOn() || input.neutral || input.quietSign || input.signBay?.quiet || !unnamedBoard(input, chainLook(input))) return input;
+  const dress = namelessDress(input.template, input.seed ?? '');
+  return !dress ? input : 'word' in dress ? { ...input, word: dress.word } : input.awning ? input : { ...input, awning: dress.awning };
+}
 export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number, base: number, groundM: number): FrontTri[] {
-  const out0 = frontTris(input, e, s0, s1, base, groundM);
+  const out0 = frontTris(namelessInput(input), e, s0, s1, base, groundM);
   // Feedback dbe03a9d: parts of the front in one plane with another colour z-fought; the later one moves 4 mm out.
   const out = frontCoplanarOn() ? separateCoplanar(out0) : out0;
   // The near-room tier's rooms chunk carries the rooms and nothing else of the front.

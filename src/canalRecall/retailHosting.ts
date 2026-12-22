@@ -219,3 +219,23 @@ export function cornerWall<E extends RunEdge>(run: SteppedRun<E>, candidates: re
   }
   return best?.e ?? null;
 }
+
+/** A front keeps at least this much wall (m) when its run is cut back to the open part, else the run stays whole. */
+const OPEN_RUN_MIN_M = 1.5;
+/**
+ * The part of a run no neighbour's own wall stands in front of (`shut`, metres along each edge), the one nearest the shop's
+ * point. Footprints of neighbours overlap in the register: the cocktail bar at Gravenstraat 24 drew its front over half of
+ * no. 26's, in the same plane, and the two flickered (feedback 3d969bc6).
+ */
+export function openRun<E extends { shut?: Array<[number, number]> }, R extends { x0: number; y0: number; ux: number; uy: number; len: number; parts: Array<{ e: E; t0: number; t1: number }> }>(run: R, at: readonly [number, number], origin: { lng: number; lat: number }): R {
+  const shut = run.parts.flatMap(p => (p.e.shut ?? []).map(([a, b]) => [p.t0 + a, p.t0 + b])).filter(([a, b]) => b - a > 0.3).sort((p, q) => p[0] - q[0]);
+  if (!shut.length) return run;
+  const open: Array<[number, number]> = [];
+  let from = 0;
+  for (const [a, b] of [...shut, [run.len, run.len]]) { if (a - from >= OPEN_RUN_MIN_M) open.push([from, a]); from = Math.max(from, b); }
+  if (!open.length) return run;
+  const along = (at[0] - origin.lng) * 111_320 * Math.cos(origin.lat * Math.PI / 180), north = (at[1] - origin.lat) * 110_540;
+  const t = (along - run.x0) * run.ux + (north - run.y0) * run.uy, off = ([a, b]: [number, number]) => Math.max(0, a - t, t - b);
+  const [lo, hi] = open.reduce((p, q) => off(q) < off(p) ? q : p);
+  return { ...run, x0: run.x0 + run.ux * lo, y0: run.y0 + run.uy * lo, len: hi - lo, parts: run.parts.map(p => ({ ...p, t0: p.t0 - lo, t1: p.t1 - lo })) };
+}

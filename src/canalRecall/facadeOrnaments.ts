@@ -52,6 +52,11 @@ export const storeyZ = (c: ExtraContext, s: number) => c.base + c.layout.groundM
 export type Span = { x: number; hw: number; z0: number; z1: number };
 /** The window openings of one row across the wall: upper storey `s`, or the ground floor (s = -1). */
 export function windowSpans(c: ExtraContext, s: number): Span[] {
+  const all = gridSpans(c, s), cells = c.glassCells;
+  return cells ? all.filter(w => { const z = (w.z0 + w.z1) / 2; return cells.some(([a0, a1, z0, z1]) => w.x > a0 && w.x < a1 && z > z0 && z < z1); }) : all;
+}
+/** The bay grid's windows, drawn on the wall or not. */
+function gridSpans(c: ExtraContext, s: number): Span[] {
   const o = openingsOf(c), l = c.layout, bw = l.bayWidthM, g = l.gridStartM ?? 0, out: Span[] = [];
   const doors = new Set(l.doorBays);
   for (let i = 0; i < l.bays; i++) {
@@ -80,7 +85,7 @@ export function doorSpans(c: ExtraContext): Span[] {
 }
 /** Piers: the wall between window columns (and near each end), where consoles and fins stand. */
 export function pierXs(c: ExtraContext): number[] {
-  const xs = windowSpans(c, 0).map(w => w.x).sort((a, b) => a - b), out = [Math.min(0.2, c.f.len / 4)];
+  const xs = gridSpans(c, 0).map(w => w.x).sort((a, b) => a - b), out = [Math.min(0.2, c.f.len / 4)];
   for (let i = 1; i < xs.length; i++) out.push((xs[i - 1] + xs[i]) / 2);
   out.push(c.f.len - Math.min(0.2, c.f.len / 4));
   return out;

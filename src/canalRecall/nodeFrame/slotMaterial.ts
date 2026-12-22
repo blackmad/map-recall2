@@ -23,7 +23,7 @@
 import * as THREE from 'three';
 import { SLOT_LAYERS, WINDOW_GRID_LAYER_FLAG, slotForMaterial, slotLayerOf, slotTintBytes, type SlotVariantHints } from '../look/cityLook.ts';
 import { isWhiteWord } from '../look/materialSlotInference.ts';
-import { glassCoherentEnabled, glassReflectInto, glassViewCoherentInto, glassViewEnabled, glassViewInto } from '../look/glassReflect.ts';
+import { glassCoherentEnabled, PANE_NONE, glassReflectInto, glassViewCoherentInto, glassViewEnabled, glassViewInto } from '../look/glassReflect.ts';
 import type { WallExposure } from '../look/chunkWallExposure.ts';
 import { sampleAtlas, type Atlas } from './atlas.ts';
 import { lambert, linearToSrgb, pow22, sunFacing } from './light.ts';
@@ -129,7 +129,7 @@ export function slotMaterial(pick: SlotPick, atlas: Atlas, env: SurfaceEnv, posi
       if (view && layer === STOCK_GLASS) {
         const ex = env.eye[0] - s.px, ey = env.eye[1] - s.py, ez = env.eye[2] - s.pz, el = Math.hypot(ex, ey, ez) || 1;
         rn[0] = nx; rn[1] = ny; rn[2] = nz; rv[0] = ex / el; rv[1] = ey / el; rv[2] = ez / el;
-        if (coherent) glassViewCoherentInto(rn, rv, 0.5, 0.5, radd); else glassViewInto(rn, rv, 0.5, radd);
+        if (coherent) glassViewCoherentInto(rn, rv, 0.5, 0.5, radd, { ...PANE_NONE, row: [s.px, s.py, s.pz, el] }); else glassViewInto(rn, rv, 0.5, radd);
         for (let k = 0; k < 3; k++) out[k] = linearToSrgb(radd[k]);
       } else if (pick.reflect && sky) {
         const ex = env.eye[0] - s.px, ey = env.eye[1] - s.py, ez = env.eye[2] - s.pz, el = Math.hypot(ex, ey, ez) || 1;

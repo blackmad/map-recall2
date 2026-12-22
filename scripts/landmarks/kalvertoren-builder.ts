@@ -18,7 +18,7 @@
  *  - Kalverstraat, w06 + w02: two grey-brown brick blocks (19 m and 16 m) with deep-set paired windows, balconies with
  *    glass parapets, a two-storey passage portal between them on two stone-clad columns with the illuminated lattice
  *    ceiling and the vertical KALVERPASSAGE sign (Wikipedia: "De gevels aan de twee hoofdingangen werden hoger").
- *  - Kalverstraat, w05 (10 m): the narrow dark glass curtain front with grey spandrels over a dark stone shop storey.
+ *  - Kalverstraat, w05 (10 m): The Sting's two old houses, brown brick and banded red brick over their own shopfronts.
  *  - Heiligeweg, w07: the passage mouth behind the Rasphuispoort (a separate additive model on this pand) under the
  *    diamond-lattice glass canopy; the mouth stays open below 6.4 m.
  *  - The glass tower in the middle of the block (Wikipedia: "de 30 meter hoge glazen toren in het midden van het
@@ -35,6 +35,10 @@ import {raisedLettering} from './ornament-kit';
 import {planarPolygon} from './worship-shell';
 import {setSink, slab, put, type Frame} from './nearbar-kit';
 import plan from './kalvertoren-footprints.json';
+import {Acc} from './tier-kit';
+import {bar, cutWall, faceOf, quad, rect} from './block-massing-kit';
+import {houseFront, ringPanel, type HouseWindow} from './shop-house-front-kit';
+import {declareRetailBay} from './hand-block-kit';
 
 type V = [number, number];
 type C = string;
@@ -373,12 +377,8 @@ function balcony(w: W, t0: number, t1: number) {
 function kalverstraat() {
   const w = wall(F.kalver), ws = wall(F.kalverS);
   // left block (t 0-12.8) and its south return (w06, 7.5 m)
-  sl(w, 3.45, 0, 6.9, KV.left, 0.5, 'greyBrick', -0.5);
   sl(w, 9.85, KV.open, 5.9, KV.left - KV.open, 0.5, 'greyBrick', -0.5);
-  sl(ws, ws.f.len / 2, 0, ws.f.len, KV.left, 2.0, 'greyBrick', -2.0);   // a solid 2 m mass: no 3DBAG wall behind this short return
-  sl(w, 3.15, 0.3, 4.7, 6.9, 0.05, 'glass'); sl(w, 3.15, 3.6, 4.7, 0.12, 0.1, 'dark'); sl(w, 3.15, 0.3, 0.08, 6.9, 0.1, 'dark');
-  sl(ws, 2.9, 0.3, 3.8, 3.3, 0.05, 'glass'); sl(ws, 2.9, 3.4, 4.0, 0.5, 0.12, 'dark');
-  for (const t of [1.6, 3.4, 5.2]) sl(ws, t, 4.6, 1.5, 2.8, 0.05, 'glass');
+  shopBlocks(ws);
   sl(w, 0, 0, 0.6, KV.left, 0.18, 'stone');                                  // stone corner pier between w06 and w02
   balcony(w, 0.3, 5.6); balcony(w, 6.6, 11.9); balcony(ws, 0.6, 6.4);
   for (const row of KV.rows) {
@@ -389,25 +389,107 @@ function kalverstraat() {
   sl(w, 6.4, KV.left - 0.3, 13.0, 0.3, 0.3, 'stone'); sl(ws, ws.f.len / 2, KV.left - 0.3, ws.f.len + 0.2, 0.3, 0.3, 'stone');
   // right block (t 15-26.7)
   sl(w, 18.2, KV.open, 6.4, KV.right - KV.open, 0.5, 'greyBrick', -0.5);
-  sl(w, 24.05, 0, 5.3, KV.right, 0.5, 'greyBrick', -0.5);
   balcony(w, 16.4, 21.6); balcony(w, 22.5, 26.0);
   for (const row of KV.rows.slice(0, 2)) for (const t of [17.3, 19.05, 20.8, 23.3, 25.1]) deepWindow(w, t, row[0], row[1]);
   ls(w, 20.8, 12.45, 11.7, 0.1, 0.06, 'stone');
   sl(w, 20.8, KV.right - 0.3, 11.9, 0.3, 0.3, 'stone');
-  for (const t of [22.6, 24.6]) sl(w, t, 4.2, 1.1, 3.1, 0.05, 'glass');
-  sl(w, 23.9, 0.3, 3.6, 3.3, 0.05, 'glass');
-  // the passage portal (t 6.9-21.4, 0-8.1) on two stone-clad columns: recess, soffit with the lattice light ceiling
-  const t0 = 6.9, t1 = 21.4, dep = 2.9;
-  sl(w, (t0 + t1) / 2, 0, t1 - t0, KV.open, 0.1, 'glass', -dep);
-  sl(w, (t0 + t1) / 2, KV.open - 0.25, t1 - t0, 0.25, dep, 'greyBrick', -dep);
-  sl(w, (t0 + t1) / 2, KV.open - 1.3, t1 - t0 - 0.2, 0.06, dep - 0.4, 'canopyGlass', -dep + 0.2);
-  for (const t of [t0, t1]) sl(w, t, 0, 0.25, KV.open, dep, 'greyBrick', -dep);
-  for (const t of [12.1, 15.8]) pt(w, new T.CylinderGeometry(0.55, 0.55, KV.open, 12, 1, true).translate(0, KV.open / 2, 0), t, 0, -0.3, 'stone');
+  passage(w);
   // the gap between the blocks above the portal: glass link set back
   sl(w, 13.9, KV.open, 2.4, 13.0 - KV.open, 0.3, 'bronze', -0.9);
   sign(w, 14.0);
   kalverNarrow();
 }
+/** A face of the plan as a cut-wall face, t from its first vertex (the viewer's left on the Kalverstraat). */
+const cutFace = (f: Face) => faceOf([f.P[0] + f.d[0] * f.len, f.P[1] + f.d[1] * f.len], f.P);
+/** The tenant's sign on a dark board or on the glass over the door. */
+const onDark = (y0: number, y1: number) => ({main: {y0, y1, outM: 0.09, mount: 'letters' as const, each: true as const, behindHex: '#1d1f22'}});
+
+/**
+ * The street storey of the two brick blocks (2025-06-30 panoramas _01262, _01263, _01267): Fashion Deal's window with a black
+ * board and a printed two-pane light box over it, its second window on the short south front, and The Sting's tall window in
+ * the right block. The walls are cut; the shops are live bays.
+ */
+function shopBlocks(ws: W) {
+  const acc = new Acc(b), f = cutFace(F.kalver), g = cutFace(F.kalverS);
+  const bay = (h: typeof f, t0: number, t1: number, y1: number, depthM: number, sign: [number, number]) => {
+    const a = h.P(t0, 0, 0), c = h.P(t1, 0, 0);
+    declareRetailBay({front: null, s: [t0, t1], a: [a[0], a[2]], b: [c[0], c[2]], n: [h.n[0], h.n[1]], y0: 0.12, y1, depthM, askedDepthM: depthM, wallCol: 'greyBrick', paint: '#2b2d2f', signs: onDark(...sign)});
+    return {t0, t1, y0: 0.12, y1, depth: depthM, back: 'voidLining' as const, rev: 'voidLining' as const};
+  };
+  const piece = (h: typeof f, a: number, c: number) => { const l = h.P(a, 0, 0), r = h.P(c, 0, 0); return faceOf([r[0], r[2]], [l[0], l[2]]); };
+  // left block, t 0-6.9
+  const left = piece(f, 0, 6.9), right = piece(f, 21.4, F.kalver.len);
+  cutWall(acc, left, 0, KV.left, 'greyBrick', [bay(left, 1.1, 5.9, 3.1, 4, [3.24, 3.72]), {t0: 1.1, t1: 5.9, y0: 3.9, y1: 7.5, depth: 0.12, back: 'white', rev: 'dark'}]);
+  bar(acc, 'dark', left, 1.1, 5.9, 3.1, 3.9, 0, 0.07);
+  bar(acc, 'dark', left, 3.48, 3.52, 3.9, 7.5, -0.12, -0.08);
+  // the light box's print: pale green and orange corners, picture panels and grey text lines
+  for (const [t0, t1] of [[1.3, 3.3], [3.7, 5.7]] as const) {
+    rect(acc, 'dark', left, t0 + 0.45, t1 - 0.45, 5.0, 5.75, -0.1);
+    for (const [y, w] of [[7.0, 0.6], [6.72, 0.75], [6.44, 0.6], [6.16, 0.8], [4.7, 0.7], [4.45, 0.5]] as const) rect(acc, 'concrete', left, (t0 + t1) / 2 - w * 0.75, (t0 + t1) / 2 + w * 0.75, y, y + 0.13, -0.1);
+    acc.tri('pink', left.P(t0 + 0.55, 3.98, -0.1), left.P(t1 - 0.55, 3.98, -0.1), left.P((t0 + t1) / 2, 4.3, -0.1));
+  }
+  // the short south front: 2 m deep, so its back, ends and top are its own
+  cutWall(acc, g, 0, KV.left, 'greyBrick', [bay(g, 1.0, 4.9, 3.3, 1.85, [3.4, 3.8])]);
+  bar(acc, 'dark', g, 1.0, 4.9, 3.3, 3.9, 0, 0.07);
+  sl(ws, ws.f.len / 2, 0, ws.f.len, KV.left, 0.06, 'greyBrick', -2.0);
+  for (const t of [0.03, ws.f.len - 0.03]) sl(ws, t, 0, 0.06, KV.left, 1.92, 'greyBrick', -1.94);
+  sl(ws, ws.f.len / 2, KV.left - 0.1, ws.f.len - 0.14, 0.08, 1.9, 'greyBrick', -1.94);
+  for (const t of [1.6, 3.4, 5.2]) { sl(ws, t, 4.6, 1.5, 2.8, 0.05, 'glass'); sl(ws, t, 4.6, 0.07, 2.8, 0.1, 'dark'); sl(ws, t, 6.6, 1.5, 0.07, 0.1, 'dark'); }
+  // right block, t 21.4-26.8: one tall window with a transom
+  cutWall(acc, right, 0, KV.right, 'greyBrick', [bay(right, 1.6, 4.6, 4.0, 4, [3.32, 3.72])]);
+  for (const [a, c, y0, y1] of [[1.48, 1.6, 0, 4.12], [4.6, 4.72, 0, 4.12], [1.6, 4.6, 4.0, 4.12]] as const) bar(acc, 'dark', right, a, c, y0, y1, 0, 0.08);
+  acc.flush();
+}
+
+/**
+ * The passage mouth (t 6.9-21.4, 0-8.1; 2025-06-30 _01265): two straight round columns clad in pale stone staves with dark
+ * joints, the steel housings of the rolled-up grilles between them, dark glazing with thin bars above, and the arcade behind:
+ * HEMA's shop windows either side of the bright way in, under the white lattice ceiling on two of its tree-shaped posts.
+ */
+function passage(w: W) {
+  const t0 = 6.9, t1 = 21.4, deep = 6.2, cols = [12.0, 16.7], cr = 0.58, at0 = -0.75, acc = new Acc(b), f = cutFace(F.kalver);
+  // housings and glazing in the columns' plane
+  const runs: [number, number][] = [[t0 + 0.25, cols[0] - cr], [cols[0] + cr, cols[1] - cr], [cols[1] + cr, t1 - 0.25]];
+  for (const [a, c] of runs) {
+    bar(acc, 'concrete', f, a, c, 3.55, 4.15, at0 - 0.25, at0 + 0.2);
+    for (const y of [3.68, 3.82, 3.96]) bar(acc, 'dark', f, a, c, y, y + 0.02, at0 + 0.2, at0 + 0.21);
+    const n = Math.max(2, Math.round((c - a) / 1.3));
+    for (let k = 1; k < n; k++) { const t = a + (c - a) * k / n; bar(acc, 'dark', f, t - 0.03, t + 0.03, 4.15, KV.open - 0.25, at0 - 0.06, at0); }
+  }
+  for (const t of cols) {
+    const n = 14, o = (a: number, r: number) => f.P(t + r * Math.cos(a), 0, at0 + r * Math.sin(a));
+    for (let k = 0; k < n; k++) {
+      const a = k / n * Math.PI * 2, c = (k + 1) / n * Math.PI * 2, j = 0.018, p = o(a + j, cr), q = o(c - j, cr), e = o(c + j, cr);
+      const up = (v: [number, number, number], y: number): [number, number, number] => [v[0], y, v[2]];
+      quad(acc, 'stone', up(q, 0.12), up(p, 0.12), up(p, KV.open - 0.25), up(q, KV.open - 0.25));
+      quad(acc, 'dark', up(e, 0.12), up(q, 0.12), up(q, KV.open - 0.25), up(e, KV.open - 0.25));
+    }
+    pt(w, new T.CylinderGeometry(cr + 0.05, cr + 0.05, 0.14, 20), t, 0.07, at0, 'dark');
+  }
+  // soffit over the mouth, side walls, floor and lattice ceiling
+  sl(w, (t0 + t1) / 2, KV.open - 0.25, t1 - t0, 0.25, 2.9, 'greyBrick', -2.9);
+  for (const t of [t0 + 0.12, t1 - 0.12]) sl(w, t, 0, 0.24, KV.open - 0.27, deep, 'greyBrick', -deep);
+  sl(w, (t0 + t1) / 2, 0.02, t1 - t0 - 0.5, 0.03, deep - 0.1, 'stone', -deep + 0.05);
+  sl(w, (t0 + t1) / 2, 6.75, t1 - t0 - 0.5, 0.06, deep - 1.2, 'concrete', -deep + 0.05);
+  for (let k = 1; k < 8; k++) { const t = t0 + 0.25 + (t1 - t0 - 0.5) * k / 8; bar(acc, 'dark', f, t - 0.03, t + 0.03, 6.68, 6.74, -deep + 0.1, -1.2); }
+  for (let k = 1; k < 4; k++) { const o = -1.2 - (deep - 1.4) * k / 4; bar(acc, 'dark', f, t0 + 0.25, t1 - 0.25, 6.66, 6.73, o - 0.03, o + 0.03); }
+  // back wall: a shop bay either side, the bright way in between them with its tree post and the red sign
+  const l = f.P(t0 + 0.24, 0, -deep), r = f.P(t1 - 0.24, 0, -deep), g = faceOf([r[0], r[2]], [l[0], l[2]]), m = g.L / 2;
+  const ops = ([[0.35, m - 1.9], [m + 1.9, g.L - 0.35]] as const).map(([a, c]) => {
+    const p = g.P(a, 0, 0), q = g.P(c, 0, 0);
+    declareRetailBay({front: null, s: [a, c], a: [p[0], p[2]], b: [q[0], q[2]], n: [g.n[0], g.n[1]], y0: 0.12, y1: 3.4, depthM: 4, askedDepthM: 4, wallCol: 'concrete', paint: '#c8ccce', setbackM: deep,
+      signs: {main: {y0: 3.6, y1: 4.3, outM: 0.05, mount: 'letters', each: true, behindHex: '#ddd8cc'}}});
+    return {t0: a, t1: c, y0: 0.12, y1: 3.4, depth: 4, back: 'voidLining' as const, rev: 'voidLining' as const};
+  });
+  cutWall(acc, g, 0, 6.8, 'concrete', [...ops, {t0: m - 1.5, t1: m + 1.5, y0: 0.06, y1: 6.2, depth: 5, back: 'concrete', rev: 'concrete'}]);
+  for (const sd of [-1, 1]) {
+    const t = (t0 + t1) / 2 + sd * 1.72;
+    pt(w, new T.CylinderGeometry(0.17, 0.17, 4.6, 12), t, 2.35, -deep + 0.6, 'concrete');
+    for (const dt of [-1.1, 1.1]) pt(w, new T.CylinderGeometry(0.08, 0.11, 2.4, 8).rotateZ(-Math.atan2(dt, 2.1) * w.s), t + dt / 2, 5.6, -deep + 0.6, 'concrete');
+  }
+  acc.flush();
+}
+
 /** The vertical KALVERPASSAGE board in the gap (w02-46: about 0.75 m wide, 7.0-15.5 m), letters turned 90 degrees. */
 function sign(w: W, t: number) {
   const y0 = 7.0, h = 8.5;
@@ -416,14 +498,38 @@ function sign(w: W, t: number) {
   const g = L.geometry; g.translate(-L.widthM / 2, -0.25, 0).rotateZ(-Math.PI / 2 * w.s);
   pt(w, g, t, y0 + h / 2, -0.4, 'stone');
 }
-/** w05: the narrow dark glass curtain front over a dark stone shop storey; a plain grey panel at its south end. */
+/**
+ * w05: Kalverstraat 200-202, The Sting. Two old houses (2025-06-30 panoramas _01270 to _01274): 202 is brown brick with three
+ * windows a storey over a black timber shopfront; 200 is red brick with white stone bands and pale green windows over a carved
+ * blue-grey hardstone shopfront. Until 2026-12-22 this front copied the dark curtain wall of no. 198 next door.
+ * House line at 4.5 m and roof heights from 3DBAG (a saddle roof 12.2 / 15.9 / 13.1 m, a flat one at 17.3 m).
+ */
 function kalverNarrow() {
-  const w = wall(F.kalverN), L = w.f.len, top = 17.0;
-  sl(w, L / 2, 0, L, top, 0.4, 'dark', -0.4);
-  sl(w, 1.1, 4.2, 2.2, top - 4.2, 0.12, 'concrete');
-  sl(w, 6.2, 0.3, 6.6, 3.5, 0.05, 'glass');
-  for (let y = 4.4; y < top - 0.5; y += 3.15) { sl(w, 6.17, y, 7.9, 1.6, 0.05, 'glass'); sl(w, 6.17, y + 1.6, 7.9, 1.5, 0.08, 'bronze'); }
-  for (let t = 2.2; t <= L + 0.01; t += 7.94 / 6) sl(w, t, 4.2, 0.1, top - 4.2, 0.16, 'dark');
+  const N = F.kalverN, end: V = [N.P[0] + N.d[0] * N.len, N.P[1] + N.d[1] * N.len], acc = new Acc(b), f = faceOf(end, N.P), S = 4.5;
+  houseFront(acc, f, {
+    t0: 0, t1: S, top: 12.2, gable: {t: 2.6, y: 15.9}, wall: 'ochre', frame: 'white', sill: 'white', cap: 'white',
+    surround: {top: 4.05, c: 'blue', piers: [[0.05, 0.4], [S - 0.4, S - 0.05]], cornice: 'blue'},
+    shops: [{t0: 0.45, t1: S - 0.45, y0: 0.12, y1: 3.4, depthM: 3, paint: '#23262a', signs: {main: {y0: 2.72, y1: 3.08, outM: 0.05, mount: 'letters', each: true, behindHex: '#2b3036'}}}],
+    windows: [
+      ...[0.85, 2.25, 3.65].flatMap((t): HouseWindow[] => [
+        {t, w: 1.0, y: [4.45, 6.75], transom: 0.7}, {t, w: 1.0, y: [7.75, 9.35], transom: 0.62}, {t, w: 1.0, y: [10.3, 11.45]}]),
+      {t: 2.6, w: 0.9, y: [12.9, 13.9]}],
+  });
+  const g = houseFront(acc, f, {
+    t0: S, t1: N.len, top: 17.2, wall: 'brick', frame: 'green', sill: 'white', cap: 'white',
+    surround: {top: 4.3, c: 'copper', piers: [[0.03, 0.55], [N.len - S - 0.55, N.len - S - 0.03]], plinth: 'copper', cornice: 'copper'},
+    shops: [{t0: 0.6, t1: N.len - S - 0.6, y0: 0.12, y1: 3.4, paint: '#23262a', signs: {main: {y0: 2.72, y1: 3.12, outM: 0.05, mount: 'letters', each: true, behindHex: '#2b3036'}}}],
+    bands: {c: 'white', at: [5.0, 5.5, 6.0, 6.5, 8.3, 8.8, 9.3, 9.8, 11.9, 12.4, 12.9, 15.0, 15.5].map((y): [number, number] => [y, y + 0.16])},
+    windows: [1.02, 2.82, 4.62].flatMap((t): HouseWindow[] => [
+      {t, w: 1.2, y: [4.65, 6.95], transom: 0.7}, {t, w: 1.2, y: [7.9, 10.1], transom: 0.68}, {t, w: 1.1, y: [11.5, 13.2]}, {t, w: 0.9, y: [14.4, 15.8]}]),
+  });
+  // the frieze's three ring panels, the balcony under the middle window of the second floor
+  const L = g.L;
+  for (const [a, c] of [[0.65, 1.85], [1.98, L - 1.98], [L - 1.85, L - 0.65]] as const) ringPanel(acc, g, a, c, 3.55, 4.05, 'stone');
+  bar(acc, 'white', g, 1.95, 3.69, 7.5, 7.68, 0, 0.6);
+  for (const y of [7.95, 8.45]) bar(acc, 'dark', g, 1.98, 3.66, y, y + 0.04, 0.54, 0.58);
+  for (let k = 0; k <= 10; k++) { const t = 2.0 + k * 0.164; bar(acc, 'dark', g, t - 0.012, t + 0.012, 7.68, 8.45, 0.55, 0.57); }
+  acc.flush();
 }
 
 /* ===================================================================================== Heiligeweg passage mouth */

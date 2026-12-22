@@ -657,6 +657,8 @@ flat varying float vHighlight;
 varying float vFacDist;
 #ifndef CITY_SLOT
 varying vec3 vFacPos;
+#elif defined(CITY_GLASS_VIEW)
+varying vec4 vSlotPos;
 #endif
 #ifdef CITY_VARIANT_UNIFORMS
 uniform float cityForce;
@@ -723,6 +725,10 @@ vGrid = 0.0;
   vLayer = layer;
   vFacUv = uv;
   vFacPos = position;
+#endif
+#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
+  // Metres from the model's own origin along the world's axes: what a pane reflects stays put as the rider moves (w: metres to the eye).
+  vSlotPos = vec4((modelMatrix * vec4(position, 0.0)).xyz, length((modelViewMatrix * vec4(position, 1.0)).xyz));
 #endif
 ${SHOP_INTERIOR_VERTEX_BODY}`;
 

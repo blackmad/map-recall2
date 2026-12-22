@@ -122,7 +122,7 @@ function julietAt(c: ExtraContext, s: ExtraSink, x: number, hw: number, z: numbe
 }
 function windowXs(c: ExtraContext): number[] {
   const xs = windowSpans(c, 0).map(w => w.x);
-  return xs.length ? xs : Array.from({ length: c.layout.bays }, (_, i) => bayCentre(c.layout, i));
+  return xs.length || c.glassCells ? xs : Array.from({ length: c.layout.bays }, (_, i) => bayCentre(c.layout, i));
 }
 /** `?extrasGrid=1`: the windows a French balcony stands before: the second upper storey's (its floor is the railing's
  *  foot, storeyZ(c, 1)), a described row's record boxes on that storey, else the bay grid's; each as wide as its window
