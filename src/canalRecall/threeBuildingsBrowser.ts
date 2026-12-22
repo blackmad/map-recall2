@@ -113,6 +113,7 @@ import { packMask } from './look/maskPacking.js';
 import { BaseRefreshSlicer, lngLatDistanceM, type SliceItem } from './rendererShared/baseRefreshBudget.js';
 import { cellDebugMode, farWindowsEnabled, windowSdfBandEnabled, windowSdfEnabled, WINDOW_SDF_LOD_BIAS } from './look/windowSdf.js';
 import { arrayMips, arrayRolloffMips, cellLodBiasFlag, cellTierBandFlag, cellTierFromBand, cellMipOptions, cellMipsEnabled, cellRolloffEnabled, cellRolloffOptions, debugLevels, layerDigitRgb, LEVEL_DEBUG_RGB, type CellRolloffOptions, type RolloffArrayLevels } from './look/cellMips.js';
+import { canCompress, compressPair, compressWorkerUrl, texCompressEnabled } from './look/atlasCompress.js';
 import { uploadArrayMips, type ArrayMipUploadResult } from './look/arrayMipUpload.js';
 import { AtlasAerialSwitch, atlasAerialEnabled, atlasAerialMeasureOnly, chunkLodEstimate, focalPxOf } from './look/atlasAerial.js';
 import { isAerialView } from './rendererShared/aerialView.js';
@@ -482,6 +483,8 @@ const NO_SOURCE: Feature[] = [];
 /** The chunk worker sits next to this bundle (three-buildings-worker.bundle.js). */
 /** This bundle's script URL: its `?v=` deploy stamp versions the stored atlas (look/lookAtlas.ts). */
 const BUNDLE_SRC = typeof document !== 'undefined' ? (document.currentScript as HTMLScriptElement | null)?.src ?? '' : '';
+/** The texture compressor's worker, beside this bundle (look/atlasCompress.ts). */
+const COMPRESS_WORKER_URL = BUNDLE_SRC ? compressWorkerUrl(BUNDLE_SRC) : '';
 const WORKER_URL = typeof document !== 'undefined' ? poolWorkerUrl((document.currentScript as HTMLScriptElement | null)?.src ?? '') : '';
 type ChunkReply = { key: string; gen: number; chunk: Chunk; ms: number; appearanceRevision: string; hostOpeningRevision: string; surveyedEnvelopeRevision: string; boundParentIds: string[]; /** The facade tiles' x/y partition, cut in the worker (cellTiles.ts planTiles) at `tiles` per side. */ tiles?: { n: number; plan: PlannedTile[] | null } };
 /** Worker-cut tile plans of the chunks waiting to install (finished after the ground lift: cellTiles.ts finishTiles). */
@@ -784,6 +787,10 @@ export class ThreeBuildings {
       // What it costs (GPU, full mips): read by the memory A/B (`__canalRecallCrispLetterMB`).
       (globalThis as Record<string, unknown>).__canalRecallCrispLetterMB = crispLetterBytes(crispPageCount(map), a.size, 1) / 1048576;
       bind(crispLetters.textures); this.map.triggerRepaint();
+      if (texCompressEnabled() && canCompress(this.renderer)) void compressPair(THREE, COMPRESS_WORKER_URL, t, twins => {
+        crispLetters.textures = { ...twins, map };
+        bind(crispLetters.textures); t.colour.dispose(); t.mask.dispose(); this.map.triggerRepaint();
+      });
     }).catch(() => { crispLetters.textures = null; });
   }
 
@@ -948,6 +955,7 @@ export class ThreeBuildings {
   private withColourMips<T extends { colour: any; mask?: any }>(set: T, atlas: LookAtlasArrays, sliceMs?: number, look?: Look): T {
     if (atlas.size & (atlas.size - 1)) return set;
     this.atlasAerialFor(set, atlas, look);
+    this.compressAtlas(set, look);
     if (!cellMipsEnabled()) return cellRolloffEnabled() ? this.withRolloffMips(set, atlas, sliceMs, look) : set;
     const texture = set.colour, colour = atlas.colour, mask = atlas.mask, { size, total } = atlas;
     const options = cellMipOptions(), keep = pageFlag('cellMipsKeep') === '1';
@@ -991,6 +999,26 @@ export class ThreeBuildings {
     this.atlasSwitches.set(set, sw);
     (globalThis as any).__canalRecallAtlasAerialSwitch = sw;
     void look;
+  }
+  /**
+   * Swap the painted pair for its compressed twins when a worker has made them (look/atlasCompress.ts). Not with the
+   * options that read or rewrite the plain arrays afterwards (custom mips, the roll-off chain, the aerial half atlas).
+   */
+  private compressAtlas(set: { colour: any; mask?: any }, look?: Look): void {
+    if (!texCompressEnabled() || !canCompress(this.renderer) || cellMipsEnabled() || cellRolloffEnabled() || atlasAerialEnabled()) return;
+    const plain = { colour: set.colour, mask: set.mask };
+    void compressPair(this.THREE, COMPRESS_WORKER_URL, plain, twins => {
+      const live = [...this.textureSets.values()];
+      void Promise.all(live).then(sets => {
+        // A context loss or a dispose replaced the set while the worker ran.
+        if (!sets.includes(set as any)) { twins.colour.dispose(); twins.mask.dispose(); return; }
+        set.colour = twins.colour; set.mask = twins.mask;
+        if (look !== undefined && look === this.look) this.bindLookMaterial(this.look, set as any);
+        else for (const m of this.materials.values()) if (m?.uniforms?.cells?.value === plain.colour) { m.uniforms.cells.value = twins.colour; m.uniforms.masks.value = twins.mask; }
+        plain.colour.dispose(); plain.mask.dispose();
+        this.map.triggerRepaint();
+      });
+    });
   }
   private atlasSwitches = new WeakMap<object, AtlasAerialSwitch>();
   private atlasAerial: AtlasAerialSwitch | null = null;
