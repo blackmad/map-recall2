@@ -20,7 +20,7 @@ import { MarketLayer, marketsFlag } from './marketLayer';
 import { TerraceLayer, terraceLayerFlag } from './terraceLayer';
 import { FlagLayer, flagMastsOn } from './flagLayer';
 import { TurbineLayer, windTurbinesOn } from './turbineLayer';
-import { StreetIconLayer, fishStallsOn, harbourCranesOn } from './streetIconLayer';
+import { StreetIconLayer, fishStallsOn, harbourCranesOn, playPlacesOn } from './streetIconLayer';
 import { chunkFrontsOn } from '../ownGround/chunkBases';
 import { segmentsOf, tilesPublishEnabled } from '../segmentedGrouping';
 
@@ -64,7 +64,7 @@ export class CityExtras {
   flags: FlagLayer | null = null;
   /** The wind turbines, their rotors turning (turbineLayer.ts); `?windTurbines=0` never builds it. */
   turbines: TurbineLayer | null = null;
-  /** The harbour cranes and the herring stalls (streetIconLayer.ts); `?harbourCranes=0`, `?fishStalls=0`. */
+  /** The harbour cranes, the herring stalls and the real playgrounds and farms (streetIconLayer.ts); `?harbourCranes=0`, `?fishStalls=0`, `?playPlaces=0`. */
   icons: StreetIconLayer | null = null;
   private roofFeatures: any[] = [];
   /** KIT_HIDE_IDS as strings, built once per list (it was rebuilt on every tile flush). */
@@ -175,7 +175,7 @@ export class CityExtras {
         void this.turbines.load(h.extractPath());
       } catch (error) { h.fail('wind turbines', error); }
     }
-    if ((harbourCranesOn() || fishStallsOn()) && three) {
+    if ((harbourCranesOn() || fishStallsOn() || playPlacesOn()) && three) {
       try {
         this.icons = new StreetIconLayer(h.cameraMap, h.mercator, { sharedFrame: h.sharedFrame, rider: h.rider ? () => h.rider!() : undefined });
         W().__canalStreetIcons = this.icons;

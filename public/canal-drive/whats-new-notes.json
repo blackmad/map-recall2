@@ -3,6 +3,151 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The real climbing frame in the Westerpark",
+      "text": "The round climbing frame on its blue circle and the eighteen concrete stepping stones along the path stand where they really are, each at its own height.",
+      "where": [
+        4.87783,
+        52.38616
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-westerpark-frame-before.jpg",
+          "alt": "A fork in the park paths with one square green and yellow climbing frame",
+          "caption": "Westerpark — Before",
+          "guard": {
+            "target": [
+              0,
+              0.3,
+              1,
+              0.7
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-westerpark-frame-after.jpg",
+          "alt": "The same fork with the round steel climbing frame on a blue circle and concrete stones around it",
+          "caption": "Westerpark — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "No more made-up playgrounds",
+      "text": "1,232 swings, slides and sandpits across the city were placed by guess where nobody had mapped any. They are gone. Playgrounds now show only what is really there.",
+      "where": [
+        4.87539,
+        52.37783
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-no-invented-play-before.jpg",
+          "alt": "Two swings and two sandpits on Frederik Hendrikplantsoen that do not exist",
+          "caption": "Frederik Hendrikplantsoen — Before",
+          "guard": {
+            "target": [
+              0.4,
+              0.34,
+              0.24,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-no-invented-play-after.jpg",
+          "alt": "The same square without them",
+          "caption": "Frederik Hendrikplantsoen — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Trees and lamps stand on the ground on phones",
+      "text": "In the first-person view on a phone, trees, lamps and monuments could hang above low ground, up to three metres in the Vondelpark. They stand on it now.",
+      "where": [
+        4.8711232,
+        52.3594485
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-phone-ground-before.jpg",
+          "alt": "On a phone, a tree trunk, the bandstand and the playground fence hang in the air",
+          "caption": "Vondelpark on a phone — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              1.0,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-phone-ground-after.jpg",
+          "alt": "The same view with everything standing on the ground",
+          "caption": "Vondelpark on a phone — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The real playground in the Vondelpark",
+      "text": "The Aldo van Eyck playground by the bandstand now has what is really there: the round concrete sandpit, the climbing mound of wooden posts, the climbing dome and the nine turning bars, each in its own spot.",
+      "where": [
+        4.87133,
+        52.35937
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-vondelpark-playground-before.jpg",
+          "alt": "The playground behind its hedge with only a few generic pieces",
+          "caption": "Vondelpark — Before",
+          "guard": {
+            "target": [
+              0,
+              0.3,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-vondelpark-playground-after.jpg",
+          "alt": "The same playground with its climbing mound, turning bars, sandpit wall, gate and sign",
+          "caption": "Vondelpark — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "De Dierencapel, with its animals",
+      "text": "The children's farm on the Bickersgracht has its own barn, sheds, fences and painted gate, with goats and sheep in the yard and hens beside the lawn.",
+      "where": [
+        4.88874,
+        52.38597
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-dierencapel-before.jpg",
+          "alt": "Plain brick houses where the farm stands",
+          "caption": "Bickersgracht — Before",
+          "guard": {
+            "target": [
+              0,
+              0.2,
+              1,
+              0.7
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-dierencapel-after.jpg",
+          "alt": "The farm's barn, tiled pavilion, fences, flower boxes, hens and goats",
+          "caption": "Bickersgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Harbour cranes along the water",
       "text": "Sixteen real cranes now stand where they do in the city, from the old round one at the Entrepotdok to the big blue ones at the NDSM shipyard and the container bridges in the harbour. The big harbour cranes turn slowly.",
       "where": [

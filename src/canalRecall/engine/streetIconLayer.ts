@@ -2,15 +2,17 @@
 // (streetIcons/ has the shapes and the places). One mesh each, built when the rider first comes near and drawn only
 // within its range; a working crane has a second mesh that turns or runs on the frame's own clock, as the wind turbines'
 // rotors do (a still frame costs nothing and nothing asks for repaints).
-// `?harbourCranes=0` and `?fishStalls=0` leave either out.
+// The real playgrounds and children's farms (playPlaces/) stand here too, one mesh a part so each finds its own ground.
+// `?harbourCranes=0`, `?fishStalls=0` and `?playPlaces=0` leave any of them out.
 import { RIDE_BASE_LIFT_M } from '../streetFurniture/models';
 import { FISH_STALLS, signRect, stallModel, type FishStall } from '../streetIcons/fishStalls';
 import { HARBOUR_CRANES, craneAt, craneModel, type CraneMotion } from '../streetIcons/harbourCranes';
-import { offsetFrom, yawOf, type IconArrays } from '../streetIcons/soup';
+import { PLAY_PLACES } from '../playPlaces';
+import { IconSoup, offsetFrom, yawOf, type IconArrays } from '../streetIcons/soup';
 
 const W = () => globalThis as any;
 /** Cranes stand over the flat harbour like the turbines; a stall is street furniture. */
-export const CRANE_RANGE_M = 3000, STALL_RANGE_M = 450, MIN_ZOOM = 13;
+export const CRANE_RANGE_M = 3000, STALL_RANGE_M = 450, PLAY_RANGE_M = 320, MIN_ZOOM = 13;
 type G = { location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
 const on = (flag: string, env: string): boolean => {
   const g = globalThis as G;
@@ -18,6 +20,7 @@ const on = (flag: string, env: string): boolean => {
 };
 export const harbourCranesOn = (): boolean => on('harbourCranes', 'HARBOUR_CRANES');
 export const fishStallsOn = (): boolean => on('fishStalls', 'FISH_STALLS');
+export const playPlacesOn = (): boolean => on('playPlaces', 'PLAY_PLACES');
 
 /** A stall's level is the pavement its customers stand on: behind it is often the canal, where the relief falls away. */
 export function stallFoot(s: FishStall): [number, number] {
@@ -57,11 +60,18 @@ export class StreetIconLayer {
       id: s.id, at: s.at, foot: stallFoot(s), yaw: yawOf(s.bearing) - Math.PI / 2, range: STALL_RANGE_M, phase: 0, built: null,
       build: () => { const b = this.assemble(s.id, stallModel(s), null, null), sign = this.sign(s, i); if (sign) b.group.add(sign); return b; },
     }));
+    if (playPlacesOn()) for (const p of PLAY_PLACES) for (const part of p.parts) {
+      const at = offsetFrom(p.origin[0], p.origin[1], ...part.foot), id = `${p.id}/${part.id}`;
+      this.icons.push({ id, at, foot: at, yaw: part.yaw ?? 0, range: PLAY_RANGE_M, phase: 0, built: null, build: () => { const b = new IconSoup(); part.build(b); return this.assemble(id, b.done(), null, null); } });
+    }
     this.debug.icons = this.icons.length;
     this.cameraMap.triggerRepaint?.();
   }
-  /** Register boxes a stall replaces, to hide. */
-  hiddenPands(): string[] { return this.icons.length && fishStallsOn() ? FISH_STALLS.flatMap(s => s.pand ? [s.pand] : []) : []; }
+  /** Register boxes a stall or a farm's own model replaces, to hide. */
+  hiddenPands(): string[] {
+    if (!this.icons.length) return [];
+    return [...(fishStallsOn() ? FISH_STALLS.flatMap(s => s.pand ? [s.pand] : []) : []), ...(playPlacesOn() ? PLAY_PLACES.flatMap(p => p.pands) : [])];
+  }
   setGroundBase(fn: GroundBase | null): void { this.groundBase = fn; this.refreshGroundBases(); }
   /** Stand every built icon on the ground known under it; one whose ground has not loaded keeps the height it had. */
   refreshGroundBases(): void { for (const i of this.icons) if (i.built) this.stand(i); }

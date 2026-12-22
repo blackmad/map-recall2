@@ -362,6 +362,12 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - Offices get house doors (David Ricardostraat).
 - Units with un-hipped ends in a hipped row (`hipFreeEnds`) have the gable-foot fix in the generator only; their published GLBs are not patched.
 
+## Real playgrounds and children's farms (P2, 2026-12-22) — HISTORY "A real playground and a real children's farm"
+
+- David wants more of them (2026-12-22), other Aldo van Eyck playgrounds first. Built: Vondelpark, De Dierencapel, Westerpark climbing frame and stones. Next: Frederik Hendrikplantsoen, the Westerpark sandpit.
+- The Westerpark's sandy paths are drawn as grey tiles (seen round the climbing frame, 52.38616, 4.87783).
+- About 900 mapped play pieces are still drawn in generic shapes.
+
 ## Iconic things in the street and on the water: what is left (P2, 2026-12-22) — HISTORY "Harbour cranes and herring stalls"
 
 - David said no to street organs, herons and opening drawbridges, and maybe to canal cruise boats with their departure booths. One mooring comes first;
