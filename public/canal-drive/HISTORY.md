@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Off the ferry and up the road (2026-12-22)
+
+- **Fault (backlog, David 2026-12-18 "ferry-to-bike feels awkward"; measured by docking at all 12 stops with forward held):** at Buiksloterweg the bike
+  was set down facing 6 degrees, along the waterfront, turned round at the point and was back on the ferry within seconds. The heading was the
+  access line's (stop to land point), which says how to reach the street and not where it goes. Reboarding was held off for 1.8 s only (#489).
+- **Fix:** `ferry/landingHeading.ts` faces the route where it follows a street from the landing, else the way along the streets there that gets
+  furthest from the pier. No water test: the rendered water covers the quay at Buiksloterweg and Zeeburgereiland. `landingHoldsBoarding` keeps the
+  rider ashore until they are 15 m away, have stopped, or 10 s have passed.
+- **Camera:** the landing is 19 to 51 m from the berth and #489's glide always took 0.75 s, up to 100 m/s. It now takes 0.75 to 2.2 s by distance
+  (`handoverCameraDuration`), and the first-person eye turns with the glide (`camera.targetAngle`) instead of snapping to the new heading.
+
 ## Round corners get their windows back (2026-12-22)
 
 - **Fault (note ef179f82, Jan van Galenstraat 52.37293, 4.84945, pand 0363100012070659):** the round corner tower beside Domino's was a blank brick

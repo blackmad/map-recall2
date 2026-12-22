@@ -164,7 +164,7 @@ test('disembark, landAshore, and board manage ferryHandover and roll-off speed',
   assert.equal(isReboardSuppressed(player.ferryHandover, 'other-pier'), true);
   // Once camera glide finishes, the same pier (including twin pontoons with the
   // same name) stays suppressed until the notice ends, while another pier can be boarded.
-  player.ferryHandover!.elapsed = HANDOVER_CAMERA_DURATION_S + 0.05;
+  player.ferryHandover!.elapsed = player.ferryHandover!.cameraDuration + 0.05;
   assert.equal(isReboardSuppressed(player.ferryHandover, pier.id, pier.name), true);
   assert.equal(isReboardSuppressed(player.ferryHandover, 'twin-berth', pier.name), true);
   assert.equal(isReboardSuppressed(player.ferryHandover, 'other-pier', 'NDSM-werf'), false);

@@ -1,6 +1,7 @@
 import { BERTH_RADIUS, connectedTerminals, type FerryLink, type Point, type Segment, type Terminal, type VesselKind } from './network';
 import { meanAngle, nearCluster, nearestBerth, onPierEdge, PIER_EDGE_WATER_AHEAD, pierClusters, pierEdge } from './pierEdge';
-import { createFerryHandover, isHandoverCameraActive, isReboardSuppressed, rollOffSpeed, type FerryHandoverState } from './handover';
+import { createFerryHandover, handoverCameraDuration, isHandoverCameraActive, isReboardSuppressed, landingHoldsBoarding, rollOffSpeed, type FerryHandoverState, type FerryLanding } from './handover';
+import { landingHeading } from './landingHeading';
 
 /**
  * Boarding, sailing and docking for the cycling IJ ferries. Cycling stays the
@@ -93,6 +94,8 @@ export interface FerryPlayer extends Point {
   ferryDestinations?: string;
   /** Active camera/HUD handover state right after docking back onto the bike. */
   ferryHandover?: FerryHandoverState | null;
+  /** Where the bike last came ashore, until it leaves the pier. */
+  ferryLanding?: FerryLanding | null;
   _bikeMaxSpeed?: number;
   _bikeSize?: { length: number; width: number };
 }
@@ -119,6 +122,8 @@ export interface FerryGame {
    * and shows no pier banner. Quiz modes keep the ferry a transit element.
    */
   freeRide?: boolean;
+  /** The route's line (host.ts), for the way to face on landing. */
+  routePath?: readonly Point[] | null;
   player: FerryPlayer;
   track: FerryTrack;
 }
@@ -338,8 +343,10 @@ export function ferryTerminalsOf(links: readonly FerryLink[]): Terminal[] {
   return [...found.values()];
 }
 
-/** Back on the bike at the pier's land access (GTFS stops can be offshore). */
-export function disembark(player: FerryPlayer, pier: Terminal): void {
+const nowS = () => performance.now() / 1000;
+
+/** Back on the bike at the pier's land access (GTFS stops can be offshore), facing `heading` (landingHeading.ts) or along the access. */
+export function disembark(player: FerryPlayer, pier: Terminal, heading: number | null = null): void {
   const from = { x: player.x, y: player.y, angle: player.angle };
   const entrySpeed = player.speed;
   const vessel = player.ferryVessel ?? 'ferry';
@@ -347,7 +354,7 @@ export function disembark(player: FerryPlayer, pier: Terminal): void {
   const dx = pier.land.x - pier.x, dy = pier.land.y - pier.y;
   player.x = pier.land.x;
   player.y = pier.land.y;
-  player.angle = Math.atan2(dy, dx);
+  player.angle = heading ?? Math.atan2(dy, dx);
   const rollSpeed = rollOffSpeed(entrySpeed, player.maxSpeed);
   player.speed = rollSpeed;
   player.vx = Math.cos(player.angle) * rollSpeed;
@@ -358,7 +365,9 @@ export function disembark(player: FerryPlayer, pier: Terminal): void {
     vessel,
     entrySpeed,
     rollSpeed,
+    cameraDuration: handoverCameraDuration(Math.hypot(player.x - from.x, player.y - from.y)),
   });
+  player.ferryLanding = { x: player.x, y: player.y, atS: nowS() };
 }
 
 /**
@@ -414,7 +423,9 @@ export function landAshore(player: FerryPlayer, at: Point & { angle: number }): 
     vessel,
     entrySpeed,
     rollSpeed,
+    cameraDuration: handoverCameraDuration(Math.hypot(player.x - from.x, player.y - from.y)),
   });
+  player.ferryLanding = { x: player.x, y: player.y, atS: nowS() };
 }
 
 function leaveVessel(player: FerryPlayer): void {
@@ -439,6 +450,8 @@ export function beginFerryFrame(game: FerryGame, isWater: WaterTest): boolean {
   if (game.travelMode !== 'car') return false;
   if (player.ferryOrigin) return true;
   if (isHandoverCameraActive(player.ferryHandover)) return false;
+  if (landingHoldsBoarding(player.ferryLanding, player, !!player.ferryHandover, nowS())) return false;
+  player.ferryLanding = null;
   const links = ferryLinksOf(game.track);
   const accesses = ferryAccessesOf(game.track);
   if (!links.length && !accesses.length) return false;
@@ -576,7 +589,7 @@ export function afterFerryMove(game: FerryGame, previous: Point, isWater: WaterT
     const towards = mx * (nearest.x - previous.x) + my * (nearest.y - previous.y)
       + mx * (nearest.land.x - previous.x) + my * (nearest.land.y - previous.y);
     if ((touching && d <= QUAY_DOCK_RADIUS) || (d <= DOCK_RADIUS && towards > 0)) {
-      disembark(p, nearest);
+      disembark(p, nearest, landingHeading(nearest.land, nearest, game.track.segments, game.routePath));
       return 'docked';
     }
   }

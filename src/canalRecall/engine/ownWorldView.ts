@@ -1916,7 +1916,8 @@ export class OwnWorldView implements WorldViewOracles {
   private solveFps(view: { subject: [number, number] }, elevation: number): FpsPose {
     const now = performance.now(), dt = this.fpsAt ? (now - this.fpsAt) / 1000 : 0;
     this.fpsAt = now;
-    this.fpsYaw = stepFpsYaw(this.fpsYaw, (this.riderAngle! + Math.PI / 2) * 180 / Math.PI, dt);
+    const gliding = W().canalRecallGame?.player?.ferryHandover ? Number(W().canalRecallGame?.camera?.targetAngle) : NaN;
+    this.fpsYaw = stepFpsYaw(this.fpsYaw, ((Number.isFinite(gliding) ? gliding : this.riderAngle!) + Math.PI / 2) * 180 / Math.PI, dt);
     const speed = Number(W().canalRecallGame?.player?.speed) || 0, pxPerM = 3;
     const bobM = this.fpsBob ? headBobM(Number(W().canalRecallGame?.player?.distancePx) / pxPerM || 0, speed / pxPerM) : 0;
     const vp = this.host.viewport(), maxPitchDeg = MAX_PITCH_DEG;

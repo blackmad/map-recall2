@@ -15,13 +15,19 @@ import type { Point, VesselKind } from './network';
  * This module provides:
  *   - `rollOffSpeed`: gentle carry-over speed onto the landing quay.
  *   - `cameraHandoverTarget`: smoothstep camera position/heading/speed glide
- *     from the vessel's docking pose to the live bike over 0.75 s (instant
+ *     from the vessel's docking pose to the live bike over 0.75 to 2.2 s by distance (instant
  *     under `reducedMotion`).
  *   - `handoverNoticeState`: brief "Docked at <pier> / Back on your bike"
  *     confirmation banner that holds for 1.0 s and fades out over 0.8 s.
  */
 
 export const HANDOVER_CAMERA_DURATION_S = 0.75;
+/**
+ * A landing sets the bike down 10 to 60 m from the berth (Buiksloterweg 32 m, NDSM-werf 42 m); in 0.75 s that carried
+ * the view at 65 to 85 m/s. Longer glides take longer, at this mean speed (px/s, 3 px = 1 m).
+ */
+export const HANDOVER_CAMERA_SPEED = 54;
+export const HANDOVER_CAMERA_MAX_S = 2.2;
 export const HANDOVER_NOTICE_HOLD_S = 1.0;
 export const HANDOVER_NOTICE_FADE_S = 0.8;
 export const HANDOVER_NOTICE_DURATION_S = HANDOVER_NOTICE_HOLD_S + HANDOVER_NOTICE_FADE_S;
@@ -34,6 +40,29 @@ export const ROLL_OFF_MIN_SPEED = 45;
 export const ROLL_OFF_SPEED_RATIO = 0.55;
 /** Cap on roll-off speed as a fraction of the bike's maxSpeed. */
 export const ROLL_OFF_MAX_FRACTION = 0.35;
+
+/** Seconds the camera takes over a landing of `distancePx`. */
+export function handoverCameraDuration(distancePx: number): number {
+  if (!Number.isFinite(distancePx)) return HANDOVER_CAMERA_DURATION_S;
+  return Math.min(HANDOVER_CAMERA_MAX_S, Math.max(HANDOVER_CAMERA_DURATION_S, distancePx / HANDOVER_CAMERA_SPEED));
+}
+
+/** A rider this far from where they landed (px, 15 m) has left the pier and may board again. */
+export const REBOARD_LEAVE = 45;
+/** ... as has one who stopped (px/s) once the landing notice is gone: riding at the water after that is a choice. */
+export const REBOARD_STOP_SPEED = 3;
+/** ... and nobody waits longer than this (s). */
+export const REBOARD_MAX_S = 10;
+
+/** Where the bike came ashore, kept until it has left the pier (FerryPlayer.ferryLanding). */
+export interface FerryLanding extends Point { atS: number }
+
+/** Whether a bike just landed may not board yet: held forward at the quay it went straight back on the ferry. */
+export function landingHoldsBoarding(landing: FerryLanding | null | undefined, player: Point & { speed: number }, noticeUp: boolean, nowS: number): boolean {
+  if (!landing) return false;
+  if (Math.hypot(player.x - landing.x, player.y - landing.y) > REBOARD_LEAVE || nowS - landing.atS > REBOARD_MAX_S) return false;
+  return noticeUp || Math.abs(player.speed) > REBOARD_STOP_SPEED;
+}
 
 export interface HandoverPose extends Point {
   angle: number;
@@ -131,7 +160,7 @@ export function createFerryHandover(
     rollSpeed: Number.isFinite(opts.rollSpeed) ? Math.max(0, opts.rollSpeed) : 0,
     elapsed: 0,
     cameraDuration: opts.cameraDuration ?? HANDOVER_CAMERA_DURATION_S,
-    noticeDuration: opts.noticeDuration ?? HANDOVER_NOTICE_DURATION_S,
+    noticeDuration: opts.noticeDuration ?? Math.max(HANDOVER_NOTICE_DURATION_S, (opts.cameraDuration ?? 0) + HANDOVER_NOTICE_FADE_S),
   };
 }
 
