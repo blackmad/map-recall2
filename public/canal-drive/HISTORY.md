@@ -1,5 +1,26 @@
 # Canal Recall — what is built
 
+## The world compile bakes only what changed, on every core (2026-12-22)
+
+Measured on a 4-core cloud container: `world:compile -- --shell` took 13 min 45 s. The cells were about two minutes of it, the shells the rest: one
+group tile at a time on one core, with a third of the whole run in garbage collection, because every collection walked the 350,000 buildings
+the process held.
+
+- **Shells bake in worker threads** (`scripts/world/pool.ts`, `bakeUnit.ts`), tiles decorate there too (`tileUnit.ts`). `--full` takes 3 to 4 min; all 604
+  cells, 564 shells and 604 far files are the bytes the old compiler gave. `WORLD_JOBS=n` sets the workers; the default is one a core, fewer when memory is short.
+- **A shell whose inputs did not change is kept** (`units.ts`). Its key is the bake code, the group tile's buildings and their neighbours as decorated,
+  the streets, and the cell's hide list. The bake code is the bundle the workers run, so there is no file list to forget. Keys are published in
+  `world-v1/units.json`, so a fresh checkout keeps the published shells. Nothing changed 42 s; one tenant's name 81 s (4 cells); a new custom model
+  72 s (1 cell); a decorator rule 1 to 3 min.
+- **What still bakes everything:** an edit to anything the mesher imports (`threeBuildingFeatures.ts`, `retailFront.ts`, the chain tables, the palette).
+  Nobody can tell from the code which buildings such an edit moves.
+- **A stopped run continues** when the same command is given again: finished cells are in `<out>/units.ndjson`, files are written whole or not at all.
+- **`--at=lat,lng --install`** compiles the cells round one spot over the published world, for a branch's own pictures. The index then says `partial`, and
+  `worldV1Inputs.test.ts` fails if that is ever committed.
+- **`--changed --shell` was wrong before this:** it baked a rebuilt cell's group tile without the buildings of the cells it had not rebuilt, and a
+  building's windows depend on its whole group. With `--shell`, `--changed` now means the same as the default.
+- **The safety check** is `npm run world:check-full`: a `--full` bake beside the published world, compared file by file.
+
 ## Main's checks green again: road decks that broke on 20 Dec (2026-12-22)
 
 Main was last fully green at 528aa2992 (19 Dec). Each red was a real fault or a check that could not finish; no limit was raised.
