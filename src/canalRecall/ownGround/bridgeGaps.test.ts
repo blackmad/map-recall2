@@ -440,3 +440,11 @@ test('embankments.json: every planned strip is well-formed, gentle, and keeps Ca
   const carrasco = strips.find(s => s.id.startsWith('w353497752@'));
   assert.ok(!carrasco || (carrasco.f?.[0] ?? 0) >= 1, 'w353497752 strip must stay behind Carrascoplein footpath 437363914');
 });
+
+test('bankPasses: a bank stays open only where a street crosses the road on it (Ringweg-Noord 7376548, Lelylaan 7382981; #528)', async () => {
+  const { bankPasses } = await import('./wayDecks.js');
+  // 7376548: the pass runs from bank to bank, the street crosses over the water and a path clips the far bank's corner.
+  assert.deepEqual(bankPasses([[12.5, 45.4]], [[35, 52.4]], [26.8], [26.8, 19.8, 31.9, 33.7, 36.1]), []);
+  // 7382981: Saskia van Uijlenburgkade crosses the south bank; the north bank is the carriageway coming down.
+  assert.deepEqual(bankPasses([[15.5, 70.7]], [[6, 24.9], [54.2, 81.6]], [22, 27.2, 32.3], [22, 21.9, 21.9, 27.2, 32.3]), [[16.9, 24.9]]);
+});
