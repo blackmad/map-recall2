@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { archivedImage, archivedNear, imageUrl, openForReading, openForWriting, PackWriter, parseImageUrl, resizedImage, toRecord } from './store.ts';
+import { archivedImage, archivedNear, fetchPanorama, imageUrl, openForReading, openForWriting, PackWriter, parseImageUrl, resizedImage, toRecord } from './store.ts';
 import { streetDistance, thin } from './select.ts';
 
 const jpeg = (fill: number, n = 5000) => { const b = Buffer.alloc(n, fill); b[0] = 0xff; b[1] = 0xd8; b[n - 2] = 0xff; b[n - 1] = 0xd9; return b; };
@@ -67,6 +67,16 @@ test('a smaller size is made from the stored 8000 px image', async () => {
   const w = new PackWriter(dir, db, 2025); w.add([{ path: P, size: 8000, bytes: full }]); w.close();
   const meta = await sharp((await resizedImage(imageUrl(P, 4000)))!).metadata();
   assert.deepEqual([meta.width, meta.height], [4000, 2000]);
+  const web = globalThis.fetch, asked: string[] = [];
+  globalThis.fetch = (async (u: string) => { asked.push(u); return new Response('web'); }) as typeof fetch;
+  try {
+    assert.deepEqual(Buffer.from(await (await fetchPanorama(imageUrl(P, 8000))).arrayBuffer()), full);
+    assert.equal((await fetchPanorama(imageUrl(P, 4000))).headers.get('content-type'), 'image/jpeg');
+    assert.deepEqual(asked, []);
+    await fetchPanorama(imageUrl(P, 4000), undefined, { exact: true });
+    await fetchPanorama('https://example.org/x.jpg');
+    assert.deepEqual(asked, [imageUrl(P, 4000), 'https://example.org/x.jpg']);
+  } finally { globalThis.fetch = web; }
   assert.equal(await resizedImage(imageUrl(P, 8000)), null);
   assert.equal(await resizedImage(imageUrl(Q, 4000)), null);
 });

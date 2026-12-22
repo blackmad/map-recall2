@@ -9,8 +9,8 @@ taken. Code: `scripts/panoramas/archive/`.
 Nothing to do: `cachedBytes` (`scripts/pand-reference/core.ts`) looks for a panorama image in the archive, then in the
 shared cache, then on the web. The archive keeps the 8000 px file only; a script that asks for 4000 or 2000 px gets it
 resized on the fly (the pilot area also has the city's own 4000 px files). With the drive unplugged the first two miss and images come from the web.
-`PANO_ARCHIVE=off` skips the archive; `PANO_ARCHIVE=<folder>` uses another one. Scripts that fetch images without
-`cachedBytes` (the Python ones and some older `.mjs`) do not use it.
+`PANO_ARCHIVE=off` skips the archive; `PANO_ARCHIVE=<folder>` uses another one. Scripts with their own downloader call
+`fetchPanorama` instead of `fetch` for the same effect. The few Python and `.mjs` ones still go to the web.
 
 Which captures exist near a place is still asked of the city's API (cached as before), so a newer capture that is not
 in the archive is never hidden.
@@ -32,10 +32,10 @@ squarest view). A coordinate gets the newest year, then the nearest. `aimDeg` is
     npm run pano:archive -- verify --sample=2000
     npm run pano:archive -- status
 
-- `copy` makes at most 3 requests a second, 2 at a time. It waits on 429 and 5xx, stops after 20 failures in a row, and
+- `copy` makes at most 3 requests a second, 2 at a time. It waits on 429 and 5xx, stops after five 429s or 20 failures in a row, and
   stops with less than 50 GB free on the drive. Images already in the shared cache are taken from there.
 - `year` is the city's mission year: captures of January 2025 belong to mission 2024.
-- Run one `copy` at a time.
+- Queued sets are copied one after the other, each outward from the Dam. Run one `copy` at a time.
 - The JPEGs lie end to end in 1 GB pack files because the drive's 1 MB allocation blocks would double the size of loose
   files. `index.sqlite` says where each one is, with its SHA-256.
 
