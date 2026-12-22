@@ -13,7 +13,15 @@
         {
           "src": "whats-new/2026-12-22-esso-marnixstraat-before.jpg",
           "alt": "The Europarking garage with an empty forecourt and a plain white block in front of it",
-          "caption": "Marnixstraat — Before"
+          "caption": "Marnixstraat — Before",
+          "guard": {
+            "target": [
+              0.32,
+              0.07,
+              0.54,
+              0.45
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-22-esso-marnixstraat-after.jpg",
