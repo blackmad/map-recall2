@@ -14216,6 +14216,16 @@
       "version": "0c87e6b7138a9c9f",
       "dateSource": "asset-update"
     },
+    "zeeburgerdijk-terras-oost": {
+      "updatedAt": "2026-12-22T18:36:31.889Z",
+      "version": "30ee1cb73849ef33",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-terras-west": {
+      "updatedAt": "2026-12-22T18:36:21.961Z",
+      "version": "edb8634f798b64ca",
+      "dateSource": "asset-update"
+    },
     "zeeburgerdijk-topgevel": {
       "updatedAt": "2026-12-22T17:59:10.781Z",
       "version": "6757655e5588ce8a",
@@ -14224,6 +14234,11 @@
     "zeeburgerdijk-topgevel.lod2": {
       "updatedAt": "2026-12-22T18:01:04.429Z",
       "version": "ffeccd3f1e107682",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-topgevels": {
+      "updatedAt": "2026-12-22T18:41:40.709Z",
+      "version": "fdf93c640461bb15",
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-toren": {
@@ -14276,9 +14291,29 @@
       "version": "fd0456dc13900d39",
       "dateSource": "asset-update"
     },
+    "zeeburgerpad-bedrijven.lod1": {
+      "updatedAt": "2026-12-22T18:27:43.453Z",
+      "version": "492d32787611e087",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerpad-bedrijven.lod2": {
+      "updatedAt": "2026-12-22T18:27:55.705Z",
+      "version": "4de8c0ad759f1846",
+      "dateSource": "asset-update"
+    },
     "zeeburgerpad-hallen": {
       "updatedAt": "2026-12-22T18:25:53.129Z",
       "version": "764e12a134ce8980",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerpad-hallen.lod1": {
+      "updatedAt": "2026-12-22T18:27:43.345Z",
+      "version": "3f4e92501ebb5e72",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerpad-hallen.lod2": {
+      "updatedAt": "2026-12-22T18:27:54.465Z",
+      "version": "71a9a9ba6a1941d8",
       "dateSource": "asset-update"
     },
     "zeeburgerpad-midden": {
@@ -14286,9 +14321,29 @@
       "version": "8617c2946dfa84b4",
       "dateSource": "asset-update"
     },
+    "zeeburgerpad-midden.lod1": {
+      "updatedAt": "2026-12-22T18:27:43.037Z",
+      "version": "e03bc81a135262b1",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerpad-midden.lod2": {
+      "updatedAt": "2026-12-22T18:27:49.137Z",
+      "version": "df3d021cbda913af",
+      "dateSource": "asset-update"
+    },
     "zeeburgerpad-oost": {
-      "updatedAt": "2026-12-22T18:17:11.641Z",
-      "version": "a9be67ef4b3591d3",
+      "updatedAt": "2026-12-22T18:45:54.569Z",
+      "version": "6aadebe38c236b8c",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerpad-oost.lod1": {
+      "updatedAt": "2026-12-22T18:27:43.137Z",
+      "version": "fc8b511fb549fe4b",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerpad-oost.lod2": {
+      "updatedAt": "2026-12-22T18:27:50.133Z",
+      "version": "5bdb932d914fa007",
       "dateSource": "asset-update"
     },
     "zeeburgerpad-rij": {
@@ -14296,14 +14351,44 @@
       "version": "85d99b18b859f38d",
       "dateSource": "asset-update"
     },
+    "zeeburgerpad-rij.lod1": {
+      "updatedAt": "2026-12-22T18:27:43.237Z",
+      "version": "1008e4f48de7b938",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerpad-rij.lod2": {
+      "updatedAt": "2026-12-22T18:27:53.669Z",
+      "version": "3ab2bfcc842a6a9c",
+      "dateSource": "asset-update"
+    },
     "zeeburgerpad-studios": {
       "updatedAt": "2026-12-22T18:26:46.409Z",
       "version": "686fc070aaaae8f0",
       "dateSource": "asset-update"
     },
+    "zeeburgerpad-studios.lod1": {
+      "updatedAt": "2026-12-22T18:27:43.557Z",
+      "version": "734a8d71946b973e",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerpad-studios.lod2": {
+      "updatedAt": "2026-12-22T18:27:57.821Z",
+      "version": "4d4c4c20d80b1059",
+      "dateSource": "asset-update"
+    },
     "zeeburgerpad-west": {
       "updatedAt": "2026-12-22T18:16:54.521Z",
       "version": "834c8c1be610e862",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerpad-west.lod1": {
+      "updatedAt": "2026-12-22T18:27:42.933Z",
+      "version": "7529d3f57296a347",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerpad-west.lod2": {
+      "updatedAt": "2026-12-22T18:27:46.269Z",
+      "version": "fc4339f3c39fb2d9",
       "dateSource": "asset-update"
     },
     "zevenlandenhuizen": {

@@ -12409,14 +12409,14 @@
   }
  },
  "zeeburgerpad-oost": {
-  "sourceHash": "a9be67ef4b3591d3",
+  "sourceHash": "6aadebe38c236b8c",
   "buildVersion": 2,
-  "bytes": 46088,
-  "triangles": 2191,
+  "bytes": 46316,
+  "triangles": 2206,
   "lod2": {
-   "sourceHash": "a9be67ef4b3591d3",
+   "sourceHash": "6aadebe38c236b8c",
    "buildVersion": 6,
-   "bytes": 16532,
+   "bytes": 16964,
    "triangles": 600,
    "cap": 600
   }
@@ -12470,6 +12470,45 @@
    "buildVersion": 6,
    "bytes": 15524,
    "triangles": 599,
+   "cap": 600
+  }
+ },
+ "zeeburgerdijk-terras-west": {
+  "sourceHash": "edb8634f798b64ca",
+  "buildVersion": 2,
+  "bytes": 40780,
+  "triangles": 2493,
+  "lod2": {
+   "sourceHash": "edb8634f798b64ca",
+   "buildVersion": 6,
+   "bytes": 13924,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "zeeburgerdijk-terras-oost": {
+  "sourceHash": "30ee1cb73849ef33",
+  "buildVersion": 2,
+  "bytes": 39924,
+  "triangles": 2433,
+  "lod2": {
+   "sourceHash": "30ee1cb73849ef33",
+   "buildVersion": 6,
+   "bytes": 13780,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "zeeburgerdijk-topgevels": {
+  "sourceHash": "fdf93c640461bb15",
+  "buildVersion": 2,
+  "bytes": 70248,
+  "triangles": 4621,
+  "lod2": {
+   "sourceHash": "fdf93c640461bb15",
+   "buildVersion": 6,
+   "bytes": 13776,
+   "triangles": 595,
    "cap": 600
   }
  }

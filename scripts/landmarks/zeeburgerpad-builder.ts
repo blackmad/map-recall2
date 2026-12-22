@@ -142,11 +142,13 @@ export function buildZeeburgerpadMidden(b: BuildingTools) { towerWest(b); canopy
 
 function boardedWorkshops(tools: BuildingTools) {
   const b = sunk(tools, 0.65), f = (t: number): P2 => [-17.43 + t, 8.88 - t * 0.0115], base = {depth: 19.9, top: 6.6, roofing: 'slate', roof: {kind: 'flat', edge: 'bronze', edgeH: 0.14}} as const, dark: Partial<Light> = {frame: 'bronze'};
-  plain(b, {...base, a: f(0), c: f(15.1), wall: 'stone', foot: {h: 1.55, c: 'bronze'}, back: row(2.5, 3.4, 4, [2], {w: 1.8, h: 1.2}), left: each([4, 9, 14], [4.4], {w: 2, h: 1.1}),
-    front: [span(0.3, 7.45, 4.8, 1.05, {...dark, at: [2, 3.1, 4.15, 5.5]}), span(0.3, 7.45, 1.6, 1.65, {...dark, at: [1.4, 2.8, 4.3, 5.8]}), span(8.5, 10.0, 0.68, 5.1, {...dark, bars: [2.1, 3.5], at: [0.9]}), span(11.0, 14.95, 0.68, 4.3, {...dark, depth: 0.5, back: 'bronze'})]});
+  const e = plain(b, {...base, a: f(0), c: f(15.1), wall: 'stone', foot: {h: 1.55, c: 'bronze'}, back: row(2.5, 3.4, 4, [2], {w: 1.8, h: 1.2}), left: each([4, 9, 14], [4.4], {w: 2, h: 1.1}),
+    front: [span(0.3, 7.45, 4.8, 1.05, {...dark, at: [2, 3.1, 4.15, 5.5]}), span(0.3, 7.45, 1.6, 1.65, {...dark, at: [1.4, 2.8, 4.3, 5.8]}), span(8.5, 10.0, 0.68, 5.1, {...dark, bars: [2.1, 3.5], at: [0.9]}), span(11.0, 14.95, 0.68, 4.3, {...dark, depth: 0.2, back: 'stone', bars: [0.72, 1.44, 2.16, 2.88, 3.6]})]});
   const w = plain(b, {...base, a: f(15.14), c: f(32.05), wall: 'ochre', foot: {h: 1.5, c: 'bronze'}, back: row(2.5, 3.4, 4, [2], {w: 1.8, h: 1.2}), right: each([4, 9, 14], [4.4], {w: 2, h: 1.1}),
-    front: [span(1.05, 2.6, 0.68, 5.15, {frame: 'gold', cols: 3, bars: [0.9, 2.1, 3.1, 4.1], edge: 0.1, bar: 0.1}), span(3.6, 10.6, 4.8, 1.05, {...dark, cols: 7}), span(3.6, 10.6, 1.8, 1.45, {...dark, at: [2.2, 3.2, 4.3, 5.4]}), span(11.8, 15.1, 0.68, 4.25, {...dark, depth: 0.5, back: 'bronze'})],
+    front: [span(1.05, 2.6, 0.68, 5.15, {frame: 'gold', cols: 3, bars: [0.9, 2.1, 3.1, 4.1], edge: 0.1, bar: 0.1}), span(3.6, 10.6, 4.8, 1.05, {...dark, cols: 7}), span(3.6, 10.6, 1.8, 1.45, {...dark, at: [2.2, 3.2, 4.3, 5.4]}), span(11.8, 15.1, 0.68, 4.25, {...dark, depth: 0.2, back: 'stone', bars: [0.72, 1.44, 2.16]})],
     slabs: [[13.45, 3.5, 3.4, 1.45, 0.05, 'sandstone']]});
+  // the row of small lights in both white doors
+  for (const [F, t0] of [[e.F, 11.62], [w.F, 12.35]] as const) for (let i = 0; i < 4; i++) slab(b, F.f, t0 + i * (F === e.F ? 0.9 : 0.73), 2.27, 0.5, 0.26, -0.13, 'bronze', -0.2);
   slab(b, w.F.f, 1.83, 2.85, 1.3, 0.85, 0.05, 'brick', -0.1); slab(b, w.F.f, 1.83, 0.78, 1.3, 0.72, 0.05, 'brick', -0.1);
   for (let t = 0.4; t < 16.8; t += 0.8) if (!(t > 0.9 && t < 2.8)) slab(b, w.F.f, t, 5.95, 0.05, 0.5, 0.04, 'bronze');
 }

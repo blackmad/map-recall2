@@ -116,3 +116,27 @@ export const disc = (t: number, y: number, r: number, n = 18, ry = r): P2[] => A
 export const box = (t0: number, t1: number, y0: number, y1: number): P2[] => [[t0, y0], [t1, y0], [t1, y1], [t0, y1]];
 /** A window or door given by its left and right end. */
 export const span = (t0: number, t1: number, y: number, h: number, o: Partial<Light> = {}): Light => ({t: (t0 + t1) / 2, w: t1 - t0, y, h, ...o});
+
+/** The wall left over an arched head: the two corners of a square opening, flush with the wall. `rise` is the arch's height. */
+export function archHead(b: BuildingTools, F: FR, t: number, w: number, top: number, rise: number, c: Col, out = -0.02) {
+  const r = w / 2;
+  for (const s of [-1, 1]) for (let i = 0; i < 6; i++) { const q = (k: number): P2 => { const a = k * Math.PI / 12; return [t + s * r * Math.cos(a), top - rise + rise * Math.sin(a)]; }, tri: P2[] = [[t + s * r, top], q(i), q(i + 1)]; paint(b, F, s > 0 ? [tri[0], tri[2], tri[1]] : tri, c, out); }
+}
+
+/**
+ * A gable flush with the wall under it, from `y0` (the top of that wall) over t0..t1: straight up to `eave`, then to a point at `apex`,
+ * with its windows cut in and its own little roof running `back` metres into the roof behind. `boards` edges it with a verge.
+ */
+export function wallGable(b: BuildingTools, G: Uv, o: {t0: number; t1: number; y0: number; eave: number; apex: number; back: number; wall: Col; roof: Col; boards?: Col; lights: Light[]}) {
+  const {t0, t1, y0, eave, apex, wall: c} = o, L = t1 - t0, m = L / 2, g = G.fr([t0, 0], [t1, 0]), k = Math.max(...o.lights.map(l => Math.abs(l.t - m) + l.w / 2)) + 0.12, yt = Math.max(...o.lights.map(l => l.y + l.h)) + 0.12;
+  resetFaces();
+  const F = face(G.fr([t0 + m - k, 0], [t0 + m + k, 0]), y0, yt, c);
+  for (const l of o.lights) light(b, F, {...l, t: l.t - m + k});
+  flushFaces(b);
+  const T = 0.2, poly = (...pts: [number, number, number?][]) => ({pts: pts.map(([t, y, z]): [number, number, number] => [t, y, z ?? 0])});
+  addPolys(b, g.f, [poly([0, y0], [m - k, y0], [m - k, yt], [0, eave]), poly([m + k, y0], [L, y0], [L, eave], [m + k, yt]), poly([0, eave], [m - k, yt], [m, apex]), poly([m - k, yt], [m + k, yt], [m, apex]), poly([m + k, yt], [L, eave], [m, apex]),
+    poly([0, y0, -T], [0, y0], [0, eave], [0, eave, -T]), poly([L, y0], [L, y0, -T], [L, eave, -T], [L, eave]), poly([0, eave], [m, apex], [m, apex, -T], [0, eave, -T]), poly([m, apex], [L, eave], [L, eave, -T], [m, apex, -T]), poly([0, y0], [0, y0, -T], [L, y0, -T], [L, y0])], c);
+  extrude(b, G, [[t0, y0], [t1, y0], [t1, eave], [t0 + m, apex], [t0, eave]], 'v', T, o.back, c);
+  const s = (apex - eave) / m, side = (dir: number, out: number, lo: number, hi: number): P2[] => { const e = t0 + m + dir * (m + out); return [[e, eave - out * s + lo], [t0 + m, apex + lo], [t0 + m, apex + hi], [e, eave - out * s + hi]]; };
+  for (const dir of [-1, 1]) { extrude(b, G, side(dir, 0.18, 0.02, 0.15), 'v', -0.2, o.back, o.roof); if (o.boards) extrude(b, G, side(dir, 0.18, -0.24, 0.17), 'v', -0.28, -0.21, o.boards); }
+}

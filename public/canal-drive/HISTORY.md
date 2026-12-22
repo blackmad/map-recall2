@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Zeeburgerdijk: the terrace of 1927 and the corner blocks of 1913 (2026-12-22)
+
+Twenty more buildings on the Zeeburgerdijk, both designs that repeat. Count 18,735 → 18,755.
+
+- **Terrace, 12 panden, 172 m** (`zeeburgerdijk-terras-west`/`-oost`): the whole front is one list of places along it, read from a flat strip of panoramas at one metre
+  a square; low part, high part and tower are one function each. 5,900 and 5,600 triangles.
+- **Corner blocks, 8 panden** (`zeeburgerdijk-topgevels`): half a front and one side street, typed once, mirrored and set down twice. 13,700 triangles, 1,700 a house.
+- **Kit:** `plain-front-kit.ts` gained `wallGable` (a gable flush with the wall, its windows cut in, with its own little roof and verge boards) and `archHead` (an arched
+  head over a square opening).
+- **Gotcha:** a roof whose eave stands over the wall line runs through the glass of a gable window that starts at the eave. Start that roof 0.3 m back; the gutter hides the strip.
+- **Zeeburgerpad, the boarded workshops:** the two big doors are white with a row of lights, not black holes.
+
 ## Zeeburgerpad: the whole path, 41 buildings from their street photos (2026-12-22)
 
 A kilometre of workshops, studios and offices on the north side of the Zeeburgerpad, 1.5 % of all ride view, was kit houses. Every building still standing is now
