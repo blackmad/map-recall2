@@ -43,5 +43,7 @@ export function typeLayout(face: TypeFace, text: string): { quads: TypeQuad[]; w
 /** Script names read in title case (bakkerij Vlaamsch Broodhuys -> Vlaamsch Broodhuys); a staged word is in capitals. */
 export function titleCase(word: string): string {
   // Dutch IJ is one letter: a word that starts with it keeps both capitals (IJsje, IJburg; not Ijsje).
-  return word.toLowerCase().replace(/(^|[\s'&.-])([a-z])/g, (_, a: string, b: string) => a + b.toUpperCase()).replace(/(^|[\s'&.-])Ij/g, '$1IJ');
+  // An apostrophe at a word's end keeps its S small (Hunter's), as does the article 't.
+  return word.toLowerCase().replace(/(^|[\s'&.-])(\p{Ll})/gu, (_, a: string, b: string) => a + b.toUpperCase()).replace(/(^|[\s'&.-])Ij/g, '$1IJ')
+    .replace(/(\p{L})'S(?=\s|$)/gu, "$1's").replace(/(^|\s)'([TN])(?=\s)/g, (_, a: string, b: string) => `${a}'${b.toLowerCase()}`);
 }

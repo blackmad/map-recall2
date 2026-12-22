@@ -1,0 +1,41 @@
+/**
+ * Businesses that have no shopfront. A holiday flat or a guest house on the map was given a hotel's glazed lobby on an
+ * ordinary house (Rembrandt workshop apartment, Bloemgracht 1: 17 m of lobby on a blank gable, beside note a9bb728f), and
+ * a student club a brown café's front on a house with tall windows (note f823b322). Their houses are houses.
+ * (A hotel alone in its building draws the house already, hotelFront.ts; this is for the ones beside a shop.)
+ * Applied to the shop-templates extract by scripts/retail-ground/build-board-names.ts.
+ */
+
+/** OSM tourism values that are somebody's home or let flat, not a hotel with a front of its own. */
+const HOMES = /^(apartment|guest_house|chalet|holiday_home)$/;
+/** Single buildings read off a street photo as having no shopfront. */
+export const NOT_SHOPS: Readonly<Record<string, string>> = {
+  'NL.IMBAG.Pand.0363100012169866': 'f823b322: Pylades, a student club at the Leidsegracht (panorama 2024): dark brick with tall sash windows, no shopfront, no sign',
+};
+export const isHomeStay = (tags: Readonly<Record<string, string>> | undefined): boolean => !!tags && HOMES.test(tags.tourism ?? '') && !tags.shop && !tags.amenity;
+
+type Row = [number, number, number, string?, ...unknown[]];
+type Unit = [number, number, number, number, number, string?, ...unknown[]];
+export type ShopRows = { buildings: Record<string, Row>; units?: Record<string, Unit[]>; names?: Record<string, string>; quiet?: string[]; fsqUnits?: Record<string, number[]>; spans?: Record<string, unknown> };
+
+/**
+ * Takes the rows and units `gone` names out of the extract, which it changes, and lists the pands. A pand left with no shop
+ * joins `quiet`, so nothing fills it with a neutral front; one left with a single unit draws its row again.
+ */
+export function dropShops(ext: ShopRows, gone: (pand: string, word: string, lng: number, lat: number, unit: boolean) => boolean): string[] {
+  const out: string[] = [];
+  for (const [pand, units] of Object.entries(ext.units ?? {})) {
+    // The Foursquare units are listed by index, so a pand with some keeps its list.
+    if (ext.fsqUnits?.[pand]?.length) continue;
+    const keep = units.filter(u => !gone(pand, u[5] ?? '', (u[1] + u[3]) / 2, (u[2] + u[4]) / 2, true));
+    if (keep.length === units.length) continue;
+    out.push(pand);
+    if (keep.length > 1) ext.units![pand] = keep; else delete ext.units![pand];
+  }
+  for (const [pand, row] of Object.entries(ext.buildings)) {
+    if (ext.units?.[pand] || ext.spans?.[pand] || !gone(pand, ext.names?.[pand] ?? row[3] ?? '', row[1], row[2], false)) continue;
+    delete ext.buildings[pand]; delete ext.names?.[pand];
+    ext.quiet = [...new Set([...(ext.quiet ?? []), pand])]; if (!out.includes(pand)) out.push(pand);
+  }
+  return out;
+}

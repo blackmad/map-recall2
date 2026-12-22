@@ -37,6 +37,7 @@
  *
  * Flag off, nothing here runs: every adapter keeps its previous code path.
  */
+import { glassCutGlsl } from '../signFlush.js';
 import { modelWallFloorOn, modelWallTint } from './modelWallFloor.ts';
 import { contactShadeDefines, injectContactShade } from './contactShadeGlsl.ts';
 import { injectRoofDepth, roofDepthDefines } from './roofDepth.ts';
@@ -819,6 +820,7 @@ windowSdf(cityUv, vLayer, 1.0 - cellFar, wsGlassGain(vTint * (wallGain * ${glslF
 cityC = roofTierColour(cityC, cityUv, vLayer, vFacDist);
 #endif
 cityG = cityGrain(cityC);
+${glassCutGlsl('cityM')}
 cityC *= mix(vec3(1.0), vTint, cityM.r) * mix(vec3(1.0), vAccent, cityM.g);
 }`;
 

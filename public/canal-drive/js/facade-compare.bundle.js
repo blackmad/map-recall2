@@ -17367,6 +17367,9 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   var noEmptyBoardOn = flagDefaultOn2("__canalRecallNoEmptyBoard", "noEmptyBoard", "NO_EMPTY_BOARD");
   var propGroundOn = flagDefaultOn2("__canalRecallPropGround", "propGround", "PROP_GROUND");
 
+  // src/canalRecall/signFlush.ts
+  var glassCutGlsl = (m) => `if (vTint.r > 0.99 && vTint.g < 0.01 && vTint.b > 0.99) { if (${m}.r > 0.5) discard; ${m}.r = 0.0; }`;
+
   // src/canalRecall/look/contactShadeGlsl.ts
   var CROWN_CODE = {
     off: { lo: -0.3, hi: 0.6 },
@@ -19080,6 +19083,7 @@ windowSdf(cityUv, vLayer, 1.0 - cellFar, wsGlassGain(vTint * (wallGain * ${glslF
 cityC = roofTierColour(cityC, cityUv, vLayer, vFacDist);
 #endif
 cityG = cityGrain(cityC);
+${glassCutGlsl("cityM")}
 cityC *= mix(vec3(1.0), vTint, cityM.r) * mix(vec3(1.0), vAccent, cityM.g);
 }`
   );
@@ -19309,7 +19313,24 @@ ${HIGHLIGHT_GLSL}`
     if (typeof g3.__canalRecallSpecRooms === "boolean") return g3.__canalRecallSpecRooms;
     return !/[?&]specRooms=0\b/.test(g3.location?.search ?? "") && g3.process?.env?.SPEC_ROOMS !== "0";
   }
-  var SPEC_ROOMS_SKIP = /* @__PURE__ */ new Set(["balraj-67821", "bistrot-des-alpes-82275", "brut-de-mer-57580", "de-aardige-pers-58278", "la-cacerola-71888", "mama-makan-43487", "merza-45331", "omg-burger-79311", "ristorante-papa-carlo-82585", "sababa-58581", "salento-latino-78584", "sham-87688"]);
+  var SPEC_DEAD_PANES = {
+    "balraj-67821": "all",
+    "bistrot-des-alpes-82275": [1],
+    "brut-de-mer-57580": "all",
+    "de-aardige-pers-58278": [2, 3],
+    "la-cacerola-71888": [0],
+    "mama-makan-43487": [5],
+    "merza-45331": "all",
+    "omg-burger-79311": [1],
+    "ristorante-papa-carlo-82585": "all",
+    "sababa-58581": "all",
+    "salento-latino-78584": "all",
+    "sham-87688": "all"
+  };
+  function specOpenPanes(slug) {
+    const dead = SPEC_DEAD_PANES[slug];
+    return dead === void 0 ? true : dead === "all" ? false : (k) => !dead.includes(k);
+  }
   function boxMinusHoles(x0, x1, z0, z1, holes) {
     const hs = holes.map(([a, b, c, d]) => [Math.max(x0, a), Math.min(x1, b), Math.max(z0, c), Math.min(z1, d)]).filter(([a, b, c, d]) => b > a && d > c).sort((p, q2) => p[0] - q2[0]);
     const out = [];
@@ -21711,8 +21732,9 @@ ${HIGHLIGHT_GLSL}`
     const glazed = [];
     const REC = OUT - 0.045, SHEEN = mixHex2(GLASS4, "#c8d4de", 0.3);
     const roomGlass = [];
+    let pane = 0;
     const glassPane = (g0, g1, z0, z1, out, room3 = false) => {
-      if (room3 && opts.rooms && !spec.rollers && !spec.facade) {
+      if (room3 && opts.rooms && !spec.rollers && !spec.facade && (opts.rooms === true || opts.rooms(pane++))) {
         roomGlass.push([g0, g1, z0, z1]);
         return;
       }
@@ -23048,7 +23070,7 @@ ${HIGHLIGHT_GLSL}`
   var STOREFRONT_BY_SLUG = new Map(Object.entries(STOREFRONT_SPECS).flatMap(([slug, spec]) => {
     const wall = STOREFRONT_WALLS[slug];
     if (!spec || !wall) return [];
-    const opts = specRoomsOn() && !SPEC_ROOMS_SKIP.has(slug) ? { rooms: true } : {};
+    const opts = specRoomsOn() ? { rooms: specOpenPanes(slug) } : {};
     if (!specFitOn()) return [[slug, compileStorefront(slug, spec, wall, opts)]];
     const fit = STOREFRONT_SPEC_FIT[slug], front2 = compileStorefront(slug, fit ? fitSpec(spec, fit) : spec, wall, opts);
     if (front2.storefront) SPEC_STAMP.set(front2, [wall.start[0], wall.start[1], wall.end[0], wall.end[1], front2.outline[0][0] / wall.lengthM, front2.outline[front2.outline.length - 1][0] / wall.lengthM, slug]);

@@ -17298,6 +17298,9 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   var noEmptyBoardOn = flagDefaultOn2("__canalRecallNoEmptyBoard", "noEmptyBoard", "NO_EMPTY_BOARD");
   var propGroundOn = flagDefaultOn2("__canalRecallPropGround", "propGround", "PROP_GROUND");
 
+  // src/canalRecall/signFlush.ts
+  var glassCutGlsl = (m) => `if (vTint.r > 0.99 && vTint.g < 0.01 && vTint.b > 0.99) { if (${m}.r > 0.5) discard; ${m}.r = 0.0; }`;
+
   // src/canalRecall/look/contactShadeGlsl.ts
   var CROWN_CODE = {
     off: { lo: -0.3, hi: 0.6 },
@@ -19011,6 +19014,7 @@ windowSdf(cityUv, vLayer, 1.0 - cellFar, wsGlassGain(vTint * (wallGain * ${glslF
 cityC = roofTierColour(cityC, cityUv, vLayer, vFacDist);
 #endif
 cityG = cityGrain(cityC);
+${glassCutGlsl("cityM")}
 cityC *= mix(vec3(1.0), vTint, cityM.r) * mix(vec3(1.0), vAccent, cityM.g);
 }`
   );

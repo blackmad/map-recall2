@@ -24,13 +24,14 @@ import { archetypeFor, interiorTris, roomThemeFor } from './shopProps/archetypes
 import { intoRoom, ROOM, roomTris } from './shopProps/interiors.js';
 import { cellPaneGoodsOn, ROOM_MIN_DEPTH_M, roomGlassOn } from './shopCellRooms.js';
 import { SPEC_GLASS_TINT, tintToward } from './specRooms.js';
+import { DANGLING } from './boardNames.js';
 import { boardWord, CHAIN_TEMPLATES, TEMPLATE_LOOKS, type RetailTemplate, type TemplateLook } from './retailTemplates.js';
 import { archRiseM, type GfFinish, type GfHead, type GfOpeningKind, type GfPier, type GroundFloorDraw } from './groundFloor/types.js';
 import { BLADE_CLEAR, TPL_BLADE } from './retailR3.js';
 import { frontPieces } from './spanDoors.js';
 import { propPavementLift } from './shopPropGround.js';
 import { noEmptyBoardOn } from './shopFixFlags.js';
-import { logoTint, wordColours } from './signFlush.js';
+import { GLASS_CUT_HEX, logoTint, wordColours } from './signFlush.js';
 import { encodeShopRoomAccent, roomFamilyForTemplate, roomOverGoods, SHOP_ROOM_WARMTH, shopRoomCell } from './look/shopRoomAtlas.js';
 import { frontCoplanarOn, paneGlassOn, shopUpgradesOn } from './shopProps/flags.js';
 import { bestsellerPaletteFor } from './bestsellerPalette.js';
@@ -321,12 +322,15 @@ export function fitWord(text: string, availM: number, maxH: number, face?: TypeF
     }
   }
   for (let k = words.length; k >= 1; k--) {
+    // A cut name never ends on VAN, OF or & (boardNames.ts): the word before it does.
+    if (k < words.length && DANGLING.test(words[k - 1])) continue;
     const t = words.slice(0, k).join(' '), { quads, width } = face ? typeLayout(face, t) : glyphLayout(t);
     if (!quads.length || width <= 0) continue;
     const heightM = Math.min(maxH, availM / width);
     if (heightM >= minH - 1e-9) return { text: t, heightM, widthM: width * heightM };
   }
-  return null;
+  // On a front too narrow for THE DUCHESS, the name goes on without its article.
+  return words.length > 1 && /^(THE|DE|HET|'T)$/i.test(words[0]) ? fitWord(words.slice(1).join(' '), availM, maxH, face, opts) : null;
 }
 
 const PRODUCT = ['#d8452f', '#f2b92e', '#3f8f4a', '#2f6fb0', '#e8e2d2', '#c0392b', '#7cb342', '#ee7f2c'];
@@ -1204,7 +1208,8 @@ function fillPanes(b: Builder, look: TemplateLook, input: RetailFrontInput, c0: 
  *  minimum) not lettered. */
 export const GLASS_LETTER_H = 0.5;
 function glassName(b: Builder, look: TemplateLook, input: RetailFrontInput, word: string, segs: ReadonlyArray<readonly [number, number]>, zr: number, head: number): void {
-  const g = look.glassWord!;
+  // Over a furnished room the letters stand on the glass itself, without their plate.
+  const g = kitFront(input) ? { ...look.glassWord!, ground: GLASS_CUT_HEX } : look.glassWord!;
   // The widest bay: fit the name cleanly inside one window pane if possible, or split multi-word names across two
   // adjacent panes so mullions never cut through letters (note 1c43a774, Mr Meat / Bank Hotel).
   let best: [number, number] | null = null;
