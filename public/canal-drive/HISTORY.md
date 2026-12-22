@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Tweede Nassaustraat 23: flats over an arcade, with a supermarket behind it (2026-12-22)
+
+- **The corner of the Tweede Nassaustraat and De Wittenstraat** (BAG 0363100012140258, 1987): `tweede-nassaustraat-23-builder.ts` has the arched stair
+  windows (green steel, yellow panels), the blue balconies on green posts, the white bay beside each side of the corner and the shared corner loggias.
+  About 14,000 triangles. Inferred: the courtyard and the set-back wall behind the roof terrace.
+- **An arcade's depth can be read from flat photos**: at the seam between two neighbouring panoramas everything on the back wall jumps by
+  `spacing * depth / (distance + depth)`. Here 1.05 m, so 2.6 m deep. Positions on the back wall are then enlarged about each camera's foot point.
+- One Dirk van den Broek draws behind six openings (the seventh, at the corner, is plain glass: two rooms would cross there); the front doors of the flats and the glued-over panels stay the building's own.
+
 ## Overtoom 2: a round corner with three long balconies (2026-12-22)
 
 - **The corner of the Overtoom and the Nassaukade** (BAG 0363100012072136, 1940) drew as a plain block. `overtoom-2-builder.ts` follows the BAG's own arc:

@@ -301403,5 +301403,157 @@
         ]
       ]
     }
+  },
+  {
+    "id": "tweede-nassaustraat-23",
+    "name": "Tweede Nassaustraat 23",
+    "modelUrl": "./models/tweede-nassaustraat-23.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012140258"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.87793486,
+        52.38245796
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 46,
+      "widthMetres": 46
+    },
+    "surveyed": {
+      "anchor": [
+        4.87793486,
+        52.38245796
+      ],
+      "northOffsetDegrees": -0.403,
+      "source": "Vertex average of the BAG 0363100012140258 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the pavement, 0.35 m NAP (scripts/landmarks/tweede-nassaustraat-23-footprints.json, written by sarphati-plaza-prepare.ts). Roof height from 3DBAG LoD2.2 (CC BY 4.0). Front measured on Gemeente Amsterdam panoramas (CC BY 4.0), listed in scripts/landmarks/tweede-nassaustraat-23-inventory.json. North offset -0.40: RD grid north against true north here."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 15.9,
+    "bagYear": 1987,
+    "materialOverrides": {
+      "brick": "#80705f",
+      "stone": "#e4e6e3",
+      "concrete": "#b4b3ad",
+      "copper": "#2f3d4c",
+      "slate": "#22395c",
+      "bronze": "#4676ae",
+      "green": "#3f8562",
+      "gold": "#efcf3c",
+      "blue": "#2c5d9b",
+      "red": "#d63a34",
+      "greyBrick": "#7d7f80",
+      "frame": "#e4e6e3",
+      "glass": "#5d7180"
+    },
+    "attribution": {
+      "title": "Tweede Nassaustraat 23 (1987)",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012140258",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): brown brick over an arcade, arched stair windows in green and yellow, blue balconies, white bays at the corner; read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.8781799,
+            52.3824252
+          ],
+          [
+            4.87811614,
+            52.38246249
+          ],
+          [
+            4.87794664,
+            52.38256276
+          ],
+          [
+            4.87794657,
+            52.38257148
+          ],
+          [
+            4.87792938,
+            52.38258169
+          ],
+          [
+            4.87791443,
+            52.38258164
+          ],
+          [
+            4.87785158,
+            52.38261817
+          ],
+          [
+            4.87779166,
+            52.38257999
+          ],
+          [
+            4.87777674,
+            52.38257991
+          ],
+          [
+            4.87776042,
+            52.38256945
+          ],
+          [
+            4.8777607,
+            52.38256038
+          ],
+          [
+            4.87769429,
+            52.38251804
+          ],
+          [
+            4.87761982,
+            52.38247027
+          ],
+          [
+            4.87761844,
+            52.382471
+          ],
+          [
+            4.87761709,
+            52.38247016
+          ],
+          [
+            4.87788406,
+            52.38231203
+          ],
+          [
+            4.8780617,
+            52.38220681
+          ],
+          [
+            4.87808207,
+            52.38221973
+          ],
+          [
+            4.87815378,
+            52.38226519
+          ],
+          [
+            4.8782667,
+            52.38233679
+          ],
+          [
+            4.87829773,
+            52.38235583
+          ],
+          [
+            4.87829711,
+            52.38235607
+          ],
+          [
+            4.8781799,
+            52.3824252
+          ]
+        ]
+      ]
+    }
   }
 ]

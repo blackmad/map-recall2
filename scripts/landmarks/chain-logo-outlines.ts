@@ -21,6 +21,7 @@ const DIR = 'data/retail-ground/chain-logos', OUT = path.resolve(import.meta.dir
 const LOGOS: Record<string, {file: string; ink: (r: number, g: number, b: number) => boolean}> = {
   decathlon: {file: 'decathlon.png', ink: (r, g, b) => Math.max(r, g, b) < 90},
   mediamarkt: {file: 'mediamarkt.png', ink: () => true},
+  'dirk-wordmark': {file: 'dirk-wordmark.png', ink: () => true},
   kfc: {file: 'kfc.png', ink: () => true},
   kruidvat: {file: 'kruidvat.png', ink: (r, g, b) => Math.min(r, g, b) > 150},
   ekoplaza: {file: 'ekoplaza.png', ink: (r, g, b) => g < 80 && b > 90}, 'ekoplaza-leaf': {file: 'ekoplaza.png', ink: (r, g) => g > r},

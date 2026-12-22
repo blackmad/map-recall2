@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Yellow stairs and blue balconies at the Tweede Nassaustraat",
+      "text": "The flats on the corner of the Tweede Nassaustraat and De Wittenstraat have their arched green and yellow stair windows, blue balconies and white bays. Dirk van den Broek is open behind the arcade.",
+      "where": [
+        4.87793,
+        52.38258
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-nassaustraat23-corner-before.jpg",
+          "alt": "A plain brick corner block",
+          "caption": "The corner — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-nassaustraat23-corner-after.jpg",
+          "alt": "A brown brick corner with open balconies, white bays and a red supermarket sign over an arcade",
+          "caption": "The corner — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-nassaustraat23-street-before.jpg",
+          "alt": "A plain brick front along the Tweede Nassaustraat",
+          "caption": "Tweede Nassaustraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-nassaustraat23-street-after.jpg",
+          "alt": "A brick front with arched yellow stair windows and blue balconies over an arcade",
+          "caption": "Tweede Nassaustraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The round corner of the Overtoom",
       "text": "Where the Overtoom meets the Nassaukade, the yellow brick flats have their square bays, their deep white eave and three long balconies round the corner. Sports World and Urban E-bikes are in the shops below.",
       "where": [

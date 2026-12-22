@@ -70,6 +70,12 @@ export const NOTE_FIXES: readonly NoteFix[] = [
       // the word is stated: a unit without one is taken for the pand's own row (Ekoplaza)
       { template: 'kruidvat', word: '@kruidvat', s: [4.902729, 52.368778, 4.902472, 52.368885] },
     ] },
+  { note: 'big-stores-20261222h', place: 'Tweede Nassaustraat 23', pand: P('012140258'), why: 'Dirk van den Broek is on the boards of both streets on the panoramas of 2025-06-18 (and of 2019-01-07); one supermarket behind the whole arcade',
+    row: { template: 'dirk', word: '', at: [4.877895, 52.38256] },
+    layout: [
+      { template: 'dirk', word: '', s: [4.878155, 52.382407, 4.877881, 52.382569] },
+      { template: 'dirk', word: '', s: [4.877851, 52.382585, 4.877793, 52.382548] },
+    ] },
   { note: 'big-stores-20261222g', place: 'Overtoom 2', pand: P('012072136'), why: 'Sports World (Perry Sport before) and Urban E-bikes (Plantage Boekhandel before) are lettered on the panoramas of 2025-07-31; Sports World holds the corner and both shop windows on the Nassaukade, where Perry was in 2022',
     row: { template: 'sportsShop', word: 'SPORTS WORLD', at: [4.87846, 52.363858] },
     layout: [

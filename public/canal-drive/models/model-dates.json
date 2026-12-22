@@ -9767,13 +9767,13 @@
       "dateSource": "asset-update"
     },
     "overtoom-2.lod1": {
-      "updatedAt": "2026-12-22T22:55:18.124Z",
-      "version": "2e5e2d4959e206d2",
+      "updatedAt": "2026-12-22T23:03:16.160Z",
+      "version": "5c2e8ee9126b0cdd",
       "dateSource": "asset-update"
     },
     "overtoom-2.lod2": {
-      "updatedAt": "2026-12-22T22:55:19.048Z",
-      "version": "21361ca6bd8e9305",
+      "updatedAt": "2026-12-22T23:03:16.988Z",
+      "version": "8f3d8c3e9a06d2d5",
       "dateSource": "asset-update"
     },
     "pakhuis-afrika": {
@@ -12709,6 +12709,21 @@
     "tweede-hugo-de-grootstraat-43.lod2": {
       "updatedAt": "2026-11-27T20:55:01.577Z",
       "version": "e6e4c5df7c3ffcbf",
+      "dateSource": "asset-update"
+    },
+    "tweede-nassaustraat-23": {
+      "updatedAt": "2026-12-22T23:30:29.116Z",
+      "version": "7c7d74c0d7ed2f0b",
+      "dateSource": "asset-update"
+    },
+    "tweede-nassaustraat-23.lod1": {
+      "updatedAt": "2026-12-22T23:24:04.484Z",
+      "version": "8698bd4906eb871b",
+      "dateSource": "asset-update"
+    },
+    "tweede-nassaustraat-23.lod2": {
+      "updatedAt": "2026-12-22T23:24:05.032Z",
+      "version": "7f004f2ff122e1b2",
       "dateSource": "asset-update"
     },
     "uilenburger-synagoge": {

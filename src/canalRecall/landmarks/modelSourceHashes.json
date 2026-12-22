@@ -1,5 +1,5 @@
 {
-  "toolchain": "a56536e56b1f982a1468f9a9b28b7a72eca63c316b47b957f2801a41abb1bf9a",
+  "toolchain": "6b07b06ea26c7b41ee2bbfe31a2f96044fbb8e3893e391afdab49fb5e2649744",
   "models": {
     "abn-amro-hoofdkantoor": "7c4d295be5942aea3f67bb7e27173678ee012e79581cd7a1435885812e58482d",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -883,6 +883,7 @@
     "tuschinski": "b97c40c78a7859da4912f992b329629ccb583985256c490622d713494f7d5a43",
     "tweede-atjehstraat-2": "8d2c33b44cd12b7fb94da26297e0ab6f85ce8d94474e8170566d29f12b9070fa",
     "tweede-hugo-de-grootstraat-43": "e65279f81afc336ef4908bbacf282153227797670a99087b8aefbd354bb56d2c",
+    "tweede-nassaustraat-23": "9e5a528a9ed59364873113e5e1668a05be99057ca849ae5a77979742c65e85be",
     "uilenburger-synagoge": "3b5748d3ce6c932aff97817844b0e7f75eb007f700763d11ce005fa4305216ae",
     "universiteitstheater": "58cd2bc75ae8aa32d9df6ade3cd90a5ee44e1bf77b32898bee1056b7a3caae24",
     "utrechtsestraat-9-17": "b89721f4b85d98a8c32e82f8e67365843603c1f2820cbeab0adabb8e16849821",

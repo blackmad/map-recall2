@@ -1069,6 +1069,11 @@
       "why": "Retail slots (2D sweep n, 2026-12-18): the last baked Evertsen face; 26 shopfronts on 24 pands migrated to retailSlot. Pand 140699's rigid canopy and glass-block band stop at its neighbour 142's side return (awning.extent from 0.07): drawn to the BAG front they ran 0.25 m into No. 142's mass.",
       "approved": "2026-12-17"
     },
+    "tweede-nassaustraat-23": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "why": "Tweede Nassaustraat 23 (2026-12-22): the glass of Dirk van den Broek behind the arcade is open and draws as one live supermarket; the front doors, the glued-over red panels and the red boards under the beam are the building's own."
+    },
     "overtoom-2": {
       "mode": "open",
       "kind": "mixed-block",

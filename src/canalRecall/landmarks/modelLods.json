@@ -12346,5 +12346,18 @@
    "triangles": 499,
    "cap": 500
   }
+ },
+ "tweede-nassaustraat-23": {
+  "sourceHash": "7c7d74c0d7ed2f0b",
+  "buildVersion": 2,
+  "bytes": 70940,
+  "triangles": 3604,
+  "lod2": {
+   "sourceHash": "7c7d74c0d7ed2f0b",
+   "buildVersion": 6,
+   "bytes": 13212,
+   "triangles": 500,
+   "cap": 500
+  }
  }
 }
