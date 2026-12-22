@@ -10,7 +10,10 @@
         {
           "src": "whats-new/2026-12-22-large-shop-bays-before.jpg",
           "alt": "A modern block on the Stadhouderskade with plain grey shop windows",
-          "caption": "Stadhouderskade 25 — Before"
+          "caption": "Stadhouderskade 25 — Before",
+          "guard": {
+            "target": [0.45, 0.42, 0.55, 0.38]
+          }
         },
         {
           "src": "whats-new/2026-12-22-large-shop-bays-after.jpg",
