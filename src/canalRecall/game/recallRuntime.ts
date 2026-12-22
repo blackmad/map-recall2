@@ -63,6 +63,8 @@ import { bridgeNameAskable } from './notableBridges';
 import { bridgeWayNetwork, carriedStreetName, isBridgeWayName, routeQuestionRoadName } from './bridgeStreetName';
 import { nearestRouteIndex } from './routeSelection';
 import { findSecondMeeting } from './secondChance';
+import { installJunctionCalls, type JunctionCallMethods } from './junctionCallRuntime';
+import { TEACH_ASKS_PER_MINUTE, teachFirstBriefKey, teachFirstEnabled } from './teachFirst';
 import { acceptedBridgeAnswers, bridgeDisplayNamesOf, displayBridgeName } from '../bridgeDisplayNames';
 import { clearLandmarkReviews } from './landmarkReview';
 
@@ -80,7 +82,7 @@ function shuffle<T>(items: T[]): T[] {
   return items.sort(() => Math.random() - 0.5);
 }
 
-export interface GameRecallRuntime extends RecallHost {}
+export interface GameRecallRuntime extends RecallHost, JunctionCallMethods {}
 
 
 /** The quiz chip's words, by subject; the icon and kind stay in `QUIZ_SUBJECTS`. */
@@ -94,12 +96,15 @@ const SUBJECT_I18N = {
   landmark: { label: 'prompt.label.landmark', placeholder: 'prompt.placeholder.landmark' },
 } as const;
 
-/** `?teach=1` turns teach-then-test on while David tries it (off by default: a fresh profile's first ride asks
- *  nothing with it on, and the question specs assume asks on a fresh profile). */
+/** Read once per page: route setup drops the query from the address (teachFirst.ts). */
 let teachOnFlag: boolean | undefined;
-function teachOff(): boolean {
-  teachOnFlag ??= new URLSearchParams(globalThis.location?.search ?? '').get('teach') === '1';
-  return !teachOnFlag;
+function teachOn(): boolean {
+  if (teachOnFlag === undefined) {
+    let tab: Storage | null = null;
+    try { tab = globalThis.sessionStorage ?? null; } catch { /* private mode */ }
+    teachOnFlag = teachFirstEnabled(globalThis.location?.search ?? '', tab);
+  }
+  return teachOnFlag;
 }
 
 export class GameRecallRuntime {
@@ -302,23 +307,118 @@ export class GameRecallRuntime {
    * A street the rider has never met anywhere in the city (no shown, passed,
    * asked or answered record) is taught, not asked: its sign shows on the plaque
    * and it is filed as exposure. It is asked from the second meeting on, once
-   * the exposure's first interval has passed. On with `?teach=1` for now.
+   * the exposure's first interval has passed. Behind `?teach=1` (teachFirst.ts).
    * Not in a delivery round, which asks nothing, nor without a review store.
    */
   _teachesFirstMeeting(name: string): boolean {
-    if (!name || !this.recall?.hasMet || teachOff()) return false;
-    if ((this as { _delivery?: unknown })._delivery) return false;
+    if (!name || !this._teachRide) return false;
     if (this.learnedNames.has(name) || this.revealedNames.has(name)) return false;
-    return !this.recall.hasMet(name, this.cityId || 'amsterdam');
+    return !this._hasMetName(name);
+  }
+
+  /** Whether the plaque prints this street from the first frame on it: never met, or met with no card to spare for it. */
+  _showsNameUnasked(name: string): boolean {
+    if (!name || !this._teachRide || name === this.quizPromptName) return false;
+    return this._teachesFirstMeeting(name) || this._junctionCallsOn() || this._budgetForRouteName(name).action !== 'ask';
+  }
+
+  /** `recall.hasMet`, remembered for the ride: the plaque asks on every frame and the store walks every name. */
+  _hasMetName(name: string): boolean {
+    const memo = (this._metMemo ||= new Map<string, boolean>());
+    let met = memo.get(name);
+    if (met === undefined) memo.set(name, met = !!this.recall?.hasMet?.(name, this.cityId || 'amsterdam'));
+    return met;
+  }
+
+  /** Whether the teach-first rules are on for this page (game-route.js reads it when it picks a ride). */
+  _teachFirstOn(): boolean {
+    return teachOn();
+  }
+
+  /**
+   * Set up teach first for the ride about to start; the last question state `_setupRace` touches. Decides
+   * whether this is the rider's first ride, puts up the sign of the street they start on, and says what the
+   * way holds (the destination card says where it goes). Free Ride, delivery rounds and transit keep their own rules.
+   */
+  _beginTeachFirstRide(): void {
+    this._teachRide = null;
+    this._metMemo = null;
+    this._junctionCall = null;
+    if (!teachOn() || !this.recall?.hasMet || !this.player || isTransit(this.travelMode)) return;
+    if ((this as { routePattern?: string }).routePattern === 'free' || (this as { _delivery?: unknown })._delivery) return;
+    const firstRide = this.recall.hasMetAny ? !this.recall.hasMetAny(this.cityId || 'amsterdam') : false;
+    this._teachRide = { firstRide, metNames: [] };
+    const metOnRoute = firstRide ? 0
+      : new Set(this._routeNamesAhead(20).names.filter(name => name && this._hasMetName(name))).size;
+    this.quizFeedback = t(teachFirstBriefKey({ firstRide, metOnRoute }), { count: metOnRoute });
+    const start = this.quizCurrentName;
+    if (start && this._teachesFirstMeeting(start)) this._teachName(start);
+    this._beginJunctionCalls();
+  }
+
+  /** The plaque's tally: streets met on a first ride, then names given and streets new. Null: the usual score. */
+  _teachTally(): string | null {
+    const ride = this._teachRide;
+    if (!ride) return null;
+    if (this._junctionAsked()) return t('ride.call.tally');
+    const count = ride.metNames.length;
+    if (this.quizAttempts > 0) return t('hud.namedAndMet', { named: this.quizCorrect, count });
+    // Nothing to count yet: an empty line, not a nought.
+    return count === 0 ? '' : t(count === 1 ? 'hud.met.one' : 'hud.met.other', { count });
+  }
+
+  /** Name a crossing instead of asking about it: the rider has never met it, or it is their first ride. */
+  _teachesCrossing(kind: 'water' | 'bridge', feature: RecallFeature): boolean {
+    if (!this._teachRide) return false;
+    if (!this._teachRide.firstRide && this._hasMetName(feature.name)) return false;
+    this._revealName(feature.name);
+    this._metMemo?.set(feature.name, true);
+    this.recall?.expose?.(feature);
+    this.quizFeedback = t(kind === 'bridge' ? 'ride.teach.bridge' : isBoat(this.travelMode) ? 'ride.teach.waterUnder' : 'ride.teach.waterCrossed',
+      { name: this._shownName(feature.name) });
+    return true;
   }
 
   /** Name the street now (the sign goes up as it would after a right answer) and file the meeting as exposure. */
   _teachName(name: string): void {
+    this._showSign(name);
+    if (this._teachRide && !this._teachRide.metNames.includes(name)) this._teachRide.metNames.push(name);
+  }
+
+  /** Put a street's sign up unasked: revealed for the ride, and filed as exposure. */
+  _showSign(name: string): void {
     this.quizCurrentName = name;
     this._revealName(name);
     this._signReveal = { name, at: performance.now() };
     const feature = this.player ? this._recallFeatureAt(name, this.player.x, this.player.y) : null;
     if (feature) this.recall?.expose?.(feature);
+    this._metMemo?.set(name, true);
+  }
+
+  /** A way's name as the street a rider would say: a deck named after its bridge gives the street it carries, or ''. */
+  _streetNamed(raw: string, at: WorldPoint, heading: number): string {
+    return isCar(this.travelMode) && isBridgeWayName(raw) ? this._carriedStreetAt(at.x, at.y, heading) : raw;
+  }
+
+  /** Street names along the planned route from the rider on, one every `stepM` metres, with the route index of each. */
+  _routeNamesAhead(stepM: number, max = 600): { names: string[]; at: number[]; points: WorldPoint[] } {
+    const names: string[] = [], at: number[] = [], points: WorldPoint[] = [];
+    const path = this.routePath;
+    if (!path || path.length < 2 || !this.player) return { names, at, points };
+    const stepPx = stepM * PIXELS_PER_METER;
+    for (let i = nearestRouteIndex(path, this.player).index; i < path.length - 1 && names.length < max; i++) {
+      const a = path[i], b = path[i + 1];
+      const len = Math.hypot(b.x - a.x, b.y - a.y);
+      const heading = Math.atan2(b.y - a.y, b.x - a.x);
+      for (let d = 0; d < len; d += stepPx) {
+        const point = { x: a.x + (b.x - a.x) * (d / len), y: a.y + (b.y - a.y) * (d / len) };
+        const road = this.track.getNearestRoad(point.x, point.y, heading);
+        names.push(this._streetNamed((road && this.track.segments?.[road.segIdx]?.name) || '', point, heading));
+        at.push(i);
+        points.push(point);
+      }
+    }
+    return { names, at, points };
   }
 
   /** Find where the planned route meets `name` again after leaving it; remember it for this route. */
@@ -326,21 +426,7 @@ export class GameRecallRuntime {
     const path = this.routePath;
     this._secondChance = null;
     if (!name || !path || path.length < 2 || !this.player) return false;
-    const stepPx = 8 * PIXELS_PER_METER;
-    const from = nearestRouteIndex(path, this.player).index;
-    const names: string[] = [];
-    const at: number[] = [];
-    for (let i = from; i < path.length - 1 && names.length < 600; i++) {
-      const a = path[i], b = path[i + 1];
-      const len = Math.hypot(b.x - a.x, b.y - a.y);
-      const heading = Math.atan2(b.y - a.y, b.x - a.x);
-      for (let d = 0; d < len; d += stepPx) {
-        const x = a.x + (b.x - a.x) * (d / len), y = a.y + (b.y - a.y) * (d / len);
-        const road = this.track.getNearestRoad(x, y, heading);
-        names.push((road && this.track.segments?.[road.segIdx]?.name) || '');
-        at.push(i);
-      }
-    }
+    const { names, at } = this._routeNamesAhead(8);
     const hit = findSecondMeeting(names, name, 8);
     if (hit < 0) return false;
     this._secondChance = { name, afterIndex: at[hit], path };
@@ -480,6 +566,8 @@ export class GameRecallRuntime {
       this._updateSilentPass(dt);
       return;
     }
+    // An open junction call is the question: the rider answers it by steering (junctionCallRuntime.ts).
+    if (this._updateJunctionCall()) return;
     if (this._tryColdOpenReview()) return;
     const transitReady = !isTransit(this.travelMode) || this._transitQuizzesReady();
     if (isTransit(this.travelMode) && transitReady) {
@@ -598,12 +686,16 @@ export class GameRecallRuntime {
     // ridden past silently and said once the street is left.
     if (lineChoices === null) {
       // Teach, then test (design rethink change 1): a street met for the first time is named, not asked.
-      if (!routeBridge && this._teachesFirstMeeting(decision.name)) {
+      if (this._teachesFirstMeeting(decision.name)) {
         this._teachName(decision.name);
         return;
       }
+      // With junction calls a met street is asked at the turn onto it or not at all: no card stops the bike for it.
+      if (this._junctionCallsOn()) { this._showSign(decision.name); return; }
       const verdict = this._budgetForRouteName(decision.name);
       if (verdict.action !== 'ask') {
+        // Teach first: a met street that is not asked shows its sign at once, not "???" and its name afterwards.
+        if (this._teachRide) { this._showSign(decision.name); return; }
         this.quizCurrentName = decision.name;
         if (verdict.action === 'reveal-after-pass') this._beginSilentPass(decision.name);
         return;
@@ -675,6 +767,7 @@ export class GameRecallRuntime {
    * on the route or shown. Asking the name of an unseen place teaches false.
    */
   _tryColdOpenReview(): boolean {
+    if ((this as { _delivery?: unknown })._delivery) return false;
     if (!COLD_OPEN_ENABLED) {
       this._coldOpenDone = true;
       return false;
@@ -1008,7 +1101,8 @@ export class GameRecallRuntime {
     segmentIndex?: number;
     pointIndex?: number;
   }): void {
-    if (!this.player) return;
+    // A delivery asks nothing, whichever kind of question comes by: a card would freeze the bike on every bridge.
+    if (!this.player || (this as { _delivery?: unknown })._delivery) return;
     // A new question outlives the last answer's hold: its timer must not hide
     // this card (see the token in _submitCanalAnswer).
     this._answerHoldToken = (this._answerHoldToken || 0) + 1;
@@ -1078,8 +1172,11 @@ export class GameRecallRuntime {
   _askBudgetPerMinute(): number | undefined {
     // A delivery round asks nothing on the way: its question is where, not what (deliveryRuntime.ts).
     if ((this as { _delivery?: unknown })._delivery) return 0;
+    // Nor does a rider's first ride (teachFirst.ts).
+    if (this._teachRide?.firstRide) return 0;
     if (typeof this.maxAsksPerMinute === 'number') return this.maxAsksPerMinute;
     const prefs = (this._overlay ?? window.CanalRecallOverlay?.getOverlay?.())?.store.getState().prefs;
+    if (this._teachRide) return Math.min(TEACH_ASKS_PER_MINUTE, prefs?.maxAsksPerMinute ?? TEACH_ASKS_PER_MINUTE);
     return prefs?.maxAsksPerMinute;
   }
 
@@ -1197,6 +1294,7 @@ export class GameRecallRuntime {
    * crosses the bridge's mapped centreline.
    */
   _updateBridgeQuiz(previousPosition: WorldPoint | null): void {
+    if ((this as { _delivery?: unknown })._delivery) return;
     if (isTransit(this.travelMode)) return;
     // The recent track, kept every frame (questions or not), so a crossing is
     // judged on how the rider moved over the last CROSSING_TRAIL_METRES.
@@ -1206,7 +1304,7 @@ export class GameRecallRuntime {
       if (Math.hypot(this.player.x - previousPosition.x, this.player.y - previousPosition.y) > 40 * PIXELS_PER_METER) trail.reset();
       trail.push(previousPosition);
     }
-    if (this.quizPromptName || !this.bridges.length || !previousPosition || !this.player) return;
+    if (this.quizPromptName || this._junctionLineEnd() || !this.bridges.length || !previousPosition || !this.player) return;
     if (Math.abs(this.player.speed) < 5) return;
     // Bridge questions are rationed. Crossing five bridges in a minute along a
     // canal ring produced five prompts, each one stopping the vehicle dead,
@@ -1279,6 +1377,7 @@ export class GameRecallRuntime {
     labelled.labelPoint = { x: this.player.x, y: this.player.y };
 
     const answer = kind === 'water' && water ? water.name : closest.name;
+    if (this._teachesCrossing(kind, kind === 'water' && water ? water : bridgeFeature)) return;
     const pool = kind === 'water' ? crossing.waterDistractors : closest.distractors;
     const alternatives = pickDistractors(pool, answer, DISTRACTOR_COUNT, shuffle);
     this._openQuizPrompt({
@@ -1567,6 +1666,8 @@ export class GameRecallRuntime {
     }, correct ? ANSWER_HOLD_CORRECT : ANSWER_HOLD_WRONG);
   }
 }
+
+installJunctionCalls(GameRecallRuntime);
 
 window.CanalRecallGameModules = window.CanalRecallGameModules || [];
 window.CanalRecallGameModules.push(GameRecallRuntime);

@@ -37,6 +37,7 @@ type HarnessGame = {
   _renderNeighborhoodNotice: () => void;
   ctx: CanvasRenderingContext2D;
   hud: { drawCurrentLocation: (...args: unknown[]) => void; drawPlaque: (...args: unknown[]) => void };
+  _syncRideHud: (...args: unknown[]) => void;
   camera: { x: number; y: number; detached: boolean; panX: number; pan(dx: number, dy: number): void; resetPan(): void; update(target: unknown, dt: number): void };
   viewport: import('../../src/canalRecall/viewport').Viewport;
   neighborhoods: Array<{ name: string; kind: string; rank: number; rings: Array<Array<{ x: number; y: number }>> }>;
@@ -86,7 +87,7 @@ test('HUD hides a new street before the delayed question opens', async ({ page }
     game.quizCandidateName = 'Secret New Street';
     game.quizPromptName = '';
     let captured: { routeName?: string; answerHidden?: boolean } | null = null;
-    game.hud.drawPlaque = (_ctx: unknown, opts: { routeName?: string; answerHidden?: boolean }) => {
+    game._syncRideHud = (opts: { routeName?: string; answerHidden?: boolean }) => {
       captured = { routeName: opts.routeName, answerHidden: opts.answerHidden };
     };
     game._render();
@@ -124,7 +125,7 @@ test('HUD withholds an unanswered street even when the bike is turned across it'
     game.learnedNames.delete(road);
     game.revealedNames.delete(road);
     let captured: { routeName?: string; answerHidden?: boolean } | null = null;
-    game.hud.drawPlaque = (_ctx: unknown, opts: { routeName?: string; answerHidden?: boolean }) => {
+    game._syncRideHud = (opts: { routeName?: string; answerHidden?: boolean }) => {
       captured = { routeName: opts.routeName, answerHidden: opts.answerHidden };
     };
     game._render();
@@ -281,46 +282,22 @@ test('a click opens the building clicked, not the landmark next door', async ({ 
 // locator dot has to survive detailed mode.
 // The old minimap showed ~450 m of network, where every part of Amsterdam looks
 // like every other part. This one is framed on the whole city.
-// The returning-player badge referenced an undefined `cx` inside a try/catch,
-// so it threw on every menu frame and silently never drew.
-test('a returning player sees what they have collected', async ({ page }) => {
-  await page.addInitScript(() => {
-    localStorage.setItem('canalRecall.exploration.v1', JSON.stringify({
-      learnedWaterways: ['Singel', 'Amstel'], learnedStreets: ['Nes'],
-      visitedNeighborhoods: ['Centrum'], seenLandmarks: ['Dam', 'Beurs'],
-      totalRoutes: 7, totalCorrect: 12, totalAttempts: 20,
-    }));
-  });
+// The old canvas title page (rules, film quote, city row) showed through behind the delivery ticket (2026-12-22).
+test('behind a start card the canvas is plain paper', async ({ page }) => {
   await page.goto('/canal-drive/');
   await expect.poll(() => page.evaluate(() => Boolean(window.canalRecallGame))).toBe(true);
-
-  const badge = await page.evaluate(() => {
+  const drawn = await page.evaluate(() => {
     const game = window.canalRecallGame;
     game.state = 0; // MENU
-    // Enamel setup owns MENU; hide it so the canvas attract screen (and badge) draw.
     const setup = document.getElementById('route-setup');
     if (setup) setup.style.display = 'none';
-    const drawn: Array<{ text: string; x: number }> = [];
+    const texts: string[] = [];
     const original = game.ctx.fillText.bind(game.ctx);
-    game.ctx.fillText = ((text: string, x: number, y: number) => {
-      drawn.push({ text, x });
-      return original(text, x, y);
-    }) as typeof game.ctx.fillText;
-    try {
-      game._render();
-    } finally {
-      game.ctx.fillText = original;
-    }
-    return drawn.find(entry => entry.text.startsWith('Amsterdam:')) ?? null;
+    game.ctx.fillText = ((text: string, x: number, y: number) => { texts.push(text); return original(text, x, y); }) as typeof game.ctx.fillText;
+    try { game._render(); } finally { game.ctx.fillText = original; }
+    return texts;
   });
-  expect(badge?.text, 'the menu tells a returning player what they already know')
-    .toBe('Amsterdam: 3 names · 1 hoods · 2 landmarks · 7 routes');
-  // Not just that the call happened: the badge is centred. An undefined x here
-  // is how the original bug looked once its ReferenceError was swallowed. The
-  // centre is the logical canvas centre, which is 640 on desktop and half the
-  // screen width on a phone — the assertion is "centred", not "640".
-  const centre = await page.evaluate(() => window.canalRecallGame.viewport.width / 2);
-  expect(badge?.x).toBe(centre);
+  expect(drawn).toEqual([]);
 });
 
 test('the city overview draws the whole city, not a local scrap', async ({ page }) => {
@@ -467,14 +444,14 @@ test('panning the map leaves the vehicle to drive across it', async ({ page }) =
   expect(Math.abs(result.panX)).toBeGreaterThan(40);
 });
 
-test('the first neighborhood entered also gets a postcard', async ({ page }, testInfo) => {
+// The one the ride starts in is on the street sign (2026-12-22); the photo is for riding into the next.
+test('riding into a neighborhood gets a postcard, starting in one does not', async ({ page }, testInfo) => {
   // Drive-by cards are off on the phone layout (user request 2026-09-28).
   test.skip(testInfo.project.name === 'iphone', 'no drive-by cards on the phone');
   await openCarRoute(page);
   const notice = await page.evaluate(() => {
     const game = window.canalRecallGame;
     game.raceTime = 12;
-    game._previousNeighborhood = '';
     game._neighborhoodNotice = null;
     game._neighborhoodNoticeTimer = 0;
     // Clear teaching-gate owners so the postcard is allowed to show.
@@ -483,13 +460,23 @@ test('the first neighborhood entered also gets a postcard', async ({ page }, tes
     game._utilityOpen = false;
     const prompt = document.getElementById('canal-prompt') || (game as unknown as { _prompt?: HTMLElement })._prompt;
     if (prompt) prompt.style.display = 'none';
+    // A landmark question or card opening meanwhile would hold the postcard back.
+    const other = game as unknown as { _tryLandmarkQuestion: () => boolean; _landmarkNotice: unknown };
+    other._tryLandmarkQuestion = () => false;
+    game._previousNeighborhood = '';
+    for (let i = 0; i < 9; i++) game._updateLandmarks(0.1);
+    const atStart = game._neighborhoodNotice;
+    other._landmarkNotice = null;
+    game._previousNeighborhood = 'somewhere else';
     for (let i = 0; i < 9; i++) game._updateLandmarks(0.1);
     return {
+      atStart,
       name: game._neighborhoodNotice && game._neighborhoodNotice.name,
       timer: game._neighborhoodNoticeTimer,
       kinds: [...new Set(game.neighborhoods.map(hood => hood.kind))].sort(),
     };
   });
+  expect(notice.atStart).toBeNull();
   expect(notice.name).toBeTruthy();
   expect(notice.timer).toBeGreaterThan(0);
   // Districts and quarters count as places too, which is what lifted postcard
