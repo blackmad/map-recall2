@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Ekoplaza's windows run along Haarlemmerstraat to its corner door",
+      "text": "Street photos show Ekoplaza's glass running along the street from the bike shop to its door on the corner, and Snack Corner as a small kiosk at the far end under the Bikram Yoga arcade. The ride had a big FRITES front where Ekoplaza's windows are. The shops on this corner are now laid out as the photos show them.",
+      "where": [
+        4.88975,
+        52.38116
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-ekoplaza-corner-before.jpg",
+          "alt": "A yellow FRITES front where Ekoplaza's windows should be, Ekoplaza further round the corner",
+          "caption": "Haarlemmerstraat — Before",
+          "guard": {
+            "target": [
+              0,
+              0.1,
+              0.5,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-ekoplaza-corner-after.jpg",
+          "alt": "The Ekoplaza front with its logo and shelves along the street up to the corner",
+          "caption": "Haarlemmerstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The Albert Heijn on Karel du Jardinstraat has shelves behind its glass",
       "text": "The supermarket's window showed an empty grey room with two stickers. Its shelves were being built behind a different wall of the store, because the part of the game that furnishes shop interiors did not know about the buildings across the courtyard, which decide which wall faces the street. It now sees the same neighbours as the walls, so the room is built behind the glass you look through.",
       "where": [
@@ -26,15 +55,7 @@
         {
           "src": "whats-new/2026-12-22-ah-karel-du-jardin-after.jpg",
           "alt": "The same shopfront with lit shelves of groceries and a fruit counter behind the glass",
-          "caption": "Karel du Jardinstraat — After",
-          "guard": {
-            "target": [
-              0.4,
-              0.33,
-              0.27,
-              0.2
-            ]
-          }
+          "caption": "Karel du Jardinstraat — After"
         }
       ]
     },

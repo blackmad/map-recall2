@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Ekoplaza owns its Haarlemmerstraat corner (2026-12-22)
+
+Note 0bbe3cc8 ("unaligned bay heights, seams") and 186e6054. Panoramas of 2025-06-16 show Ekoplaza's glass running along
+the street from Shop 30 to its door on the chamfered corner, its frontage past the door boarded with a mural and OPEN 7
+DAYS lettering, and Snack Corner a small kiosk under the Bikram Yoga arcade at the Korte Prinsengracht end. The extract
+had drawn Snackcorner where Ekoplaza's windows are and Ekoplaza on the boarded stretch, with plain dark glass between
+them at a lower head. Pand 0363100012169278's units are now laid from the photos (`NoteFix.layout`, a whole unit list
+with stretches): Shop 30, Ekoplaza, Ekoplaza on the boarded stretch (a vacant unit there letters TE HUUR, which the
+mural is not), Snack Corner on the last 3.5 m. Also checked: the Heijestraat 108 board (MIDI MAKELAAR BERT) letters
+MAKELAAR BERT alone since the one-sign-per-shop split; the florist keeps its awning.
+
 ## Rooms chunks see the buildings across the courtyard (2026-12-22)
 
 Note 536f9c62 (AH Karel du Jardinstraat, pand 0363100012134773): an empty grey room with the AH stickers. A store's
