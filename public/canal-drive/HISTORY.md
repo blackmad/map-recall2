@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## Beurs van Berlage's Beursplein side, and a model for the Carrousel casino (2026-12-22)
+
+Two of David's ride notes: 474a38e2 at the Beursplein ("I don't think this is what this side looks like, don't see the entrance or I think the
+restaurant") and 7bc94695 on the Damrak ("what's with this curve of a different color?").
+
+- **Beurs** (`beurs-berlage-front.ts`, called from `beurs-berlage-builder.ts`): the Beursplein front had the same grid of paired windows as the
+  water side. It now has the three porch arches, the landing with its steps and lanterns, the café terrace, the frieze, the great window, the two
+  narrow bays and the plain corner block, from square-on 2025 panoramas. The tower has its red and gold dial, one small window per side of the
+  photo, Gijsbrecht on the corner and the festival banners; the Damrak porch beside it has its two arches. `setBack` pulls the mapped massing 1.6 m in
+  behind these walls, so the porches are hollow. The other sides are as they were.
+- **"Sherlocked":** it is an escape room behind the Damrak wall, with small gold letters there and no shop front. The letters are on the model. Its row
+  in `shop-templates.json` (and Bistro Berlage's) sits on parts this model hides, so it draws nothing; it is still typed as a café there.
+- **Carrousel casino** (`carrousel-casino-builder.ts`, 5.2k triangles, new): the recess is in the BAG outline, so the ordinary house drew a dark curve
+  between two brick stubs. Now cream flanks, three bays of dark glass, the flaring canopy with red lamps, CASINO letters and the slanted sign. The
+  long sides are party walls; the back on the alley off the Nieuwendijk has its canopy and yellow brick.
+
 ## Stadsschouwburg, Paradiso and De Papegaai built again from street photos (2026-12-22)
 
 First batch of the "most ridden past, least like the real thing" list (David, 22 Dec: "feel free to spin up a landmark or kit lane"; De Papegaai

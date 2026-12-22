@@ -5749,6 +5749,331 @@
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modifications": "Original texture-free shared-palette reconstruction from exact current mapped parent/forty parts and official restored-exterior photographs. Brick facades, stone-framed paired windows, entrance arches, low inner roofs and 40 m clock tower with original blue/red/gold dial interpretation. Window/ornament details approximate. No imported mesh or photo pixels; adjacent streets and buildings retained."
+    },
+    "materialOverrides": {
+      "brick": "#734a3e",
+      "stone": "#b9ad93",
+      "greyBrick": "#67402f",
+      "pink": "#b8492f",
+      "green": "#262b2d",
+      "bronze": "#7a3c26",
+      "ochre": "#a8743f"
+    }
+  },
+  {
+    "id": "carrousel-casino",
+    "name": "Carrousel casino",
+    "modelUrl": "./models/carrousel-casino.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012170988"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.8949,
+        52.3749
+      ],
+      "headingDegrees": 35,
+      "lengthMetres": 43.0,
+      "widthMetres": 22.0
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "bagYear": 1938,
+    "heightMetres": 16.6,
+    "galleryView": {
+      "theta": 0.9,
+      "phi": 1.4
+    },
+    "materialOverrides": {
+      "stone": "#e3dbc9",
+      "concrete": "#d3c5a0",
+      "glass": "#1d1f26",
+      "glassShop": "#5a6470",
+      "gold": "#b9923f",
+      "red": "#e8452f",
+      "green": "#24262a",
+      "slate": "#6b6a66",
+      "brick": "#b08558"
+    },
+    "attribution": {
+      "title": "Carrousel casino, Damrak 72, Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://bagviewer.kadaster.nl/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free geometry on the BAG outline of pand 0363100012170988 and 3DBAG heights (CC BY 4.0): curved cream flanks, three bays of dark glass, flaring canopy with red lamps, CASINO letters and the slanted roof sign, read from Gemeente Amsterdam panoramas of 2024 and 2025 (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.8948936,
+            52.3749603
+          ],
+          [
+            4.8948345,
+            52.3749859
+          ],
+          [
+            4.8945414,
+            52.3750788
+          ],
+          [
+            4.8945066,
+            52.3750577
+          ],
+          [
+            4.8943807,
+            52.3749799
+          ],
+          [
+            4.8946582,
+            52.3748817
+          ],
+          [
+            4.8947267,
+            52.3748575
+          ],
+          [
+            4.8947619,
+            52.374889
+          ],
+          [
+            4.895,
+            52.3748047
+          ],
+          [
+            4.8950008,
+            52.3748052
+          ],
+          [
+            4.8950015,
+            52.3748057
+          ],
+          [
+            4.8950021,
+            52.3748063
+          ],
+          [
+            4.8950027,
+            52.3748069
+          ],
+          [
+            4.8950032,
+            52.3748075
+          ],
+          [
+            4.8950036,
+            52.3748082
+          ],
+          [
+            4.8950039,
+            52.3748089
+          ],
+          [
+            4.8950041,
+            52.3748095
+          ],
+          [
+            4.8950042,
+            52.3748102
+          ],
+          [
+            4.8950042,
+            52.3748109
+          ],
+          [
+            4.8950041,
+            52.3748116
+          ],
+          [
+            4.895004,
+            52.3748123
+          ],
+          [
+            4.8950037,
+            52.374813
+          ],
+          [
+            4.8950033,
+            52.3748137
+          ],
+          [
+            4.8950028,
+            52.3748144
+          ],
+          [
+            4.8950022,
+            52.374815
+          ],
+          [
+            4.8950015,
+            52.3748157
+          ],
+          [
+            4.8950007,
+            52.3748162
+          ],
+          [
+            4.8949999,
+            52.3748167
+          ],
+          [
+            4.894999,
+            52.3748172
+          ],
+          [
+            4.894998,
+            52.3748176
+          ],
+          [
+            4.8949842,
+            52.3748298
+          ],
+          [
+            4.8949971,
+            52.3748349
+          ],
+          [
+            4.8950092,
+            52.3748407
+          ],
+          [
+            4.8950203,
+            52.3748472
+          ],
+          [
+            4.8950304,
+            52.3748543
+          ],
+          [
+            4.8950391,
+            52.3748618
+          ],
+          [
+            4.8950467,
+            52.3748698
+          ],
+          [
+            4.895053,
+            52.3748781
+          ],
+          [
+            4.895058,
+            52.3748868
+          ],
+          [
+            4.8950815,
+            52.3748821
+          ],
+          [
+            4.8950823,
+            52.3748816
+          ],
+          [
+            4.8950832,
+            52.3748812
+          ],
+          [
+            4.8950841,
+            52.3748808
+          ],
+          [
+            4.8950851,
+            52.3748805
+          ],
+          [
+            4.8950861,
+            52.3748802
+          ],
+          [
+            4.8950872,
+            52.37488
+          ],
+          [
+            4.8950883,
+            52.3748798
+          ],
+          [
+            4.8950894,
+            52.3748797
+          ],
+          [
+            4.8950905,
+            52.3748797
+          ],
+          [
+            4.8950916,
+            52.3748797
+          ],
+          [
+            4.8950927,
+            52.3748797
+          ],
+          [
+            4.8950939,
+            52.3748799
+          ],
+          [
+            4.895095,
+            52.3748801
+          ],
+          [
+            4.8950961,
+            52.3748803
+          ],
+          [
+            4.8950972,
+            52.3748806
+          ],
+          [
+            4.8950982,
+            52.374881
+          ],
+          [
+            4.8950991,
+            52.3748814
+          ],
+          [
+            4.8951,
+            52.3748819
+          ],
+          [
+            4.8951008,
+            52.3748824
+          ],
+          [
+            4.8951016,
+            52.374883
+          ],
+          [
+            4.8951022,
+            52.3748836
+          ],
+          [
+            4.8951039,
+            52.3748851
+          ],
+          [
+            4.8949442,
+            52.3749384
+          ],
+          [
+            4.8948936,
+            52.3749603
+          ]
+        ]
+      ]
+    },
+    "surveyed": {
+      "anchor": [
+        4.8949,
+        52.3749
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG pand 0363100012170988 (CC0) and 3DBAG LoD2.2 (CC BY 4.0; ground +1.29 m NAP) in native east/south metres."
     }
   },
   {

@@ -1566,6 +1566,21 @@
       "version": "ce6a36378678e3f6",
       "dateSource": "asset-update"
     },
+    "carrousel-casino": {
+      "updatedAt": "2026-12-22T12:52:50.368Z",
+      "version": "2c1462d0bceeebd4",
+      "dateSource": "asset-update"
+    },
+    "carrousel-casino.lod1": {
+      "updatedAt": "2026-12-22T12:43:44.620Z",
+      "version": "96a87bc0e28af943",
+      "dateSource": "asset-update"
+    },
+    "carrousel-casino.lod2": {
+      "updatedAt": "2026-12-22T12:43:51.416Z",
+      "version": "6c7939e83335cb24",
+      "dateSource": "asset-update"
+    },
     "casa-rosso": {
       "updatedAt": "2026-11-21T13:46:51.314Z",
       "version": "3f6b29b913982ff7",
@@ -2127,18 +2142,18 @@
       "dateSource": "asset-update"
     },
     "de-beurs-van-berlage": {
-      "updatedAt": "2026-10-29T15:04:37.605Z",
-      "version": "ac59800ea37889ed",
+      "updatedAt": "2026-12-22T12:53:09.504Z",
+      "version": "3d15f8b152e40745",
       "dateSource": "asset-update"
     },
     "de-beurs-van-berlage.lod1": {
-      "updatedAt": "2026-12-13T08:51:16.268Z",
-      "version": "e3cad0e1a4970774",
+      "updatedAt": "2026-12-22T12:43:44.028Z",
+      "version": "9b7a791b070dc634",
       "dateSource": "asset-update"
     },
     "de-beurs-van-berlage.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.143Z",
-      "version": "f63560c0b406c211",
+      "updatedAt": "2026-12-22T12:43:50.840Z",
+      "version": "3912f435e08b10f6",
       "dateSource": "asset-update"
     },
     "de-bijenkorf": {
@@ -2437,13 +2452,13 @@
       "dateSource": "asset-update"
     },
     "de-papegaai.lod1": {
-      "updatedAt": "2026-12-22T12:02:15.880Z",
-      "version": "5dfba28cc942a093",
+      "updatedAt": "2026-12-22T12:17:43.316Z",
+      "version": "b6eaf7549b68fc11",
       "dateSource": "asset-update"
     },
     "de-papegaai.lod2": {
-      "updatedAt": "2026-12-22T12:02:19.624Z",
-      "version": "df2c7579668c1cf3",
+      "updatedAt": "2026-12-22T12:17:46.664Z",
+      "version": "3efb8c79a2a2cf17",
       "dateSource": "asset-update"
     },
     "de-piramides": {

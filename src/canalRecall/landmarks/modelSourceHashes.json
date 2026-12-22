@@ -1,5 +1,5 @@
 {
-  "toolchain": "9a7681eb106b3fb456bcbce8c035cc222799d96029c34f7824aa88bcbe2a6da1",
+  "toolchain": "e7a20c96f7f5b336c4661a64f0cdb6f643897795c1c850f92e74f2e10a870b09",
   "models": {
     "abn-amro-hoofdkantoor": "7c4d295be5942aea3f67bb7e27173678ee012e79581cd7a1435885812e58482d",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -111,6 +111,7 @@
     "canals-museum": "f0cb117122c9eaef8ed661b193d66eed0f2348ca45b73fb1a5a67f1b5f7d6e1f",
     "carlton-hotel": "e134d2a75705312196ac141809d621d34e6eb41eccc4366a86e4c84bac596438",
     "carmiggelt-borstbeeld": "b3fd3674b5e12eef24e55b4228726bd3dcfa5ac1aa24b98fec40f09e665ea595",
+    "carrousel-casino": "a43317c21d2712f6920e0b651a8c2b922a831196965922c17047698d0a4ad3fa",
     "casa-rosso": "49e3d631eeff060c351d4c0dc4c095382455d11961f348588e304bdd14108c46",
     "cavia": "2e491292148f853825d5eac6d6fc0a8d27c04c28c04adeaa515a41e2d0876514",
     "centraal-station": "6380056563f2750b09cb98e7f6271ed840c1172a7bb6e866a365baf9e638c98c",
@@ -150,7 +151,7 @@
     "de-ateliers": "175aa0cffaf5eaa5d60f783500bbb87da56462390942e9d307358afde3af65f5",
     "de-balie": "5bbaaa1b0ff107d92e589a7dc3fe5407b4754baffd0c7133acfb0186b7c1cc0a",
     "de-bazel": "63cc7a3d2fd1ab1a92f76d04458f10da864ee14d3a02a0fd3fa008d7896fb719",
-    "de-beurs-van-berlage": "2e918179844f1b627460e2460879a06df9cd767abfab17c6dc01e9dfbf6c9308",
+    "de-beurs-van-berlage": "15758f78dada0da0dd12c2ef707ea0b61bcd1a55e16c1b437e5dae157135178f",
     "de-bijenkorf": "115d137903db0b5651171fc0ab2173eb94f55c19a73b2079d2b7d0e7ed8de70b",
     "de-bloem": "c9e175137807308111525167e996f0318ea6f819d8a87378b1bccb74f1b59999",
     "de-bonte-zwaan": "6a4ab1371b005ad24931ca08a15eb5e4d9f09c444a0e203af7c9f41b0350bd04",

@@ -3,6 +3,48 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The Beurs van Berlage has its entrance back",
+      "text": "The side on the Beursplein now has its three arches and wide steps, the café terrace, the two iron lanterns, the great window with the stone frieze, and the clock with its red and gold dial. Gijsbrecht van Aemstel stands on the corner of the tower again.",
+      "where": [
+        4.895394,
+        52.374392
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-beursplein-before.jpg",
+          "alt": "A brick front with rows of the same window and no entrance",
+          "caption": "Beurs van Berlage, Beursplein — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-beursplein-after.jpg",
+          "alt": "A gabled brick front with three arches, steps, lanterns and one great window",
+          "caption": "Beurs van Berlage, Beursplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The casino on the Damrak looks like itself",
+      "text": "The Carrousel casino has its cream curved front, the three tall windows in brass frames, the big canopy with red lamps, and the slanted sign over the street.",
+      "where": [
+        4.895099,
+        52.374868
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-casino-before.jpg",
+          "alt": "An ordinary brick house with a dark curved shop front",
+          "caption": "Damrak 72 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-casino-after.jpg",
+          "alt": "A cream curved front with three tall dark windows, a flaring canopy and red CASINO letters",
+          "caption": "Damrak 72 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "De Papegaai looks like a church again",
       "text": "The little church between the shops on the Kalverstraat has its real stone front: red-brown doors with iron hinges, the pointed gable, the big stained-glass window, the parrot on the left and Saint Joseph on the right.",
       "where": [

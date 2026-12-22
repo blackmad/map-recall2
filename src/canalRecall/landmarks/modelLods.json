@@ -470,16 +470,17 @@
   }
  },
  "de-beurs-van-berlage": {
-  "sourceHash": "ac59800ea37889ed",
+  "sourceHash": "3d15f8b152e40745",
   "buildVersion": 3,
-  "bytes": 234432,
-  "triangles": 15975,
+  "bytes": 260192,
+  "triangles": 17034,
   "far": true,
   "lod2": {
-   "sourceHash": "ac59800ea37889ed",
+   "sourceHash": "3d15f8b152e40745",
    "buildVersion": 6,
-   "bytes": 20172,
-   "triangles": 1039
+   "bytes": 19088,
+   "triangles": 862,
+   "cap": 900
   }
  },
  "national-monument-on-the-dam": {
@@ -1010,8 +1011,9 @@
   "lod2": {
    "sourceHash": "2ce875ac19bdd7c6",
    "buildVersion": 6,
-   "bytes": 31652,
-   "triangles": 1408
+   "bytes": 23948,
+   "triangles": 882,
+   "cap": 900
   }
  },
  "tuschinski": {
@@ -12239,6 +12241,18 @@
    "buildVersion": 6,
    "bytes": 31156,
    "triangles": 1494
+  }
+ },
+ "carrousel-casino": {
+  "sourceHash": "2c1462d0bceeebd4",
+  "buildVersion": 2,
+  "bytes": 26376,
+  "triangles": 826,
+  "lod2": {
+   "sourceHash": "2c1462d0bceeebd4",
+   "buildVersion": 6,
+   "bytes": 6708,
+   "triangles": 102
   }
  }
 }

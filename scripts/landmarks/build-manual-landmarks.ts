@@ -464,6 +464,7 @@ import {buildNassaubioscoop} from './nassaubioscoop-builder';
 import {buildAdmiraliteitslijnbaan} from './admiraliteitslijnbaan-builder';
 import {buildTheCurve} from './the-curve-builder';
 import {buildHillehuis} from './hillehuis-builder';
+import {buildCarrouselCasino} from './carrousel-casino-builder';
 import {buildDePapegaai} from './de-papegaai-builder';
 import {buildParadiso} from './paradiso-builder';
 import {buildStadsschouwburg} from './stadsschouwburg-builder';
@@ -1695,6 +1696,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='admiraliteitslijnbaan')buildAdmiraliteitslijnbaan(helpers);
     else if(id==='the-curve')buildTheCurve(helpers);
     else if(id==='hillehuis')buildHillehuis(helpers);
+    else if(id==='carrousel-casino')buildCarrouselCasino(helpers);
     else if(id==='de-papegaai')buildDePapegaai(helpers);
     else if(id==='paradiso')buildParadiso(helpers);
     else if(id==='stadsschouwburg')buildStadsschouwburg(helpers);
