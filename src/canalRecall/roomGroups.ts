@@ -1,0 +1,72 @@
+// The near-room tiers' groups (threeBuildingsBrowser.ts setFeaturesNow), worked out on every regroup. The rider crosses into
+// another z20 tile every few seconds, and each time only a few stores come or go; what the rest of a `near:` list says
+// about them (who touches whom, who stands across the street) is kept with the list, which stays the same array until its
+// buildings change (segmentedGrouping.ts).
+import type { Feature } from './threeBuildingFeatures.js';
+import { ROOMS_PREFIX, roomTileOfFeature } from './nearRooms.js';
+import { TouchIndex, layoutOnly, roomFacingOn, roomLayoutOn } from './roomLayout.js';
+import { CELL_ROOMS_PREFIX, cellRoomCellsOn, cellRoomTileOfFeature, cellRoomTilesOfFeature } from './shopCellRooms.js';
+import { specRoomsOn } from './specRooms.js';
+import { STREET_REACH_M } from './streetFronts.js';
+
+interface HeldList { index: TouchIndex; geometries: unknown[]; extras: Map<string, { members: readonly Feature[]; facing: boolean; extra: Feature[] }> }
+
+const sameItems = (a: readonly unknown[], b: readonly unknown[]): boolean => a.length === b.length && a.every((x, i) => x === b[i]);
+
+export class RoomGrouper {
+  private readonly held = new WeakMap<readonly Feature[], HeldList>();
+  /** Neighbour searches made (tests and diagnostics). */
+  searches = 0;
+
+  /** `groups` plus a `rooms:<z18>` and `cellrooms:<z20>` list of the shops of its `near:` lists whose tile is in `tiles` / `cellTiles`. */
+  group(groups: Map<string, Feature[]>, tiles: ReadonlySet<string>, cellTiles: ReadonlySet<string> = new Set()): Map<string, Feature[]> {
+    // Room key -> its stores, by the `near:` list they came from.
+    const rooms = new Map<string, Map<Feature[], Feature[]>>();
+    const specs = specRoomsOn(), byCell = cellRoomCellsOn(), layout = roomLayoutOn(), facing = roomFacingOn();
+    for (const [key, list] of groups) {
+      if (!key.startsWith('near:')) continue;
+      const add = (k: string, f: Feature) => {
+        let lists = rooms.get(k);
+        if (!lists) rooms.set(k, lists = new Map());
+        const l = lists.get(list);
+        if (l) l.push(f); else lists.set(list, [f]);
+      };
+      for (const f of list) {
+        // Lane 2d-f (specRooms.ts): a storefront spec's open windows have cell rooms only (no template room).
+        const specGlass = !!f.properties.frontGlass && specs;
+        if (!f.properties.shopTemplate && !specGlass) continue;
+        const rk = f.properties.shopTemplate ? roomTileOfFeature(f) : null;
+        if (rk && tiles.has(rk)) add(ROOMS_PREFIX + rk, f);
+        // The cell-room tier (shopCellRooms.ts): the store's cell rooms, by its footprint centre's z20 tile; with
+        // `?cellRoomCells` in every near z20 tile its rings touch (each chunk builds the cells whose glass is in its tile).
+        if (cellTiles.size && byCell) { for (const ck of cellRoomTilesOfFeature(f)) if (cellTiles.has(ck)) add(CELL_ROOMS_PREFIX + ck, f); continue; }
+        const ck = cellTiles.size ? cellRoomTileOfFeature(f) : null;
+        if (ck && cellTiles.has(ck)) add(CELL_ROOMS_PREFIX + ck, f);
+      }
+    }
+    if (!rooms.size) return groups;
+    const out = new Map(groups);
+    for (const [k, lists] of rooms) {
+      const stores = [...lists.values()].flat();
+      // roomLayout.ts: each room list also carries its stores' row neighbours from the same `near:` list (layout only), so
+      // the stores' cells are cut in the walls chunk where the rooms chunk builds them.
+      if (layout) for (const [list, members] of lists) stores.push(...this.neighbours(k, list, members, facing));
+      out.set(k, stores);
+    }
+    return out;
+  }
+
+  private neighbours(key: string, list: Feature[], members: Feature[], facing: boolean): Feature[] {
+    let held = this.held.get(list);
+    // A feature may be given another geometry in place (ThreeBuildings.groupOf checks the same).
+    if (!held || !list.every((f, i) => f.geometry === held!.geometries[i])) this.held.set(list, held = { index: new TouchIndex(list), geometries: list.map(f => f.geometry), extras: new Map() });
+    const known = held.extras.get(key);
+    if (known && known.facing === facing && sameItems(known.members, members)) return known.extra;
+    this.searches++;
+    const near = held.index.around(members);
+    if (facing) { const seen = new Set(near); for (const g of held.index.within(members, STREET_REACH_M)) if (!seen.has(g)) near.push(g); }
+    const extra = near.map(layoutOnly);
+    held.extras.set(key, { members, facing, extra });
+    return extra;
+  }
+}

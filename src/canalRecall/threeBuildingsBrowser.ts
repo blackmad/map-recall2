@@ -97,7 +97,7 @@ import { finishTiles, type PlannedTile } from './ownGround/cellTiles.js';
 import { MotionEstimate, aheadRank, lookAheadEnabled } from './streamingLookAhead.js';
 import { activeViewPriority, viewRank } from './engine/viewPriority.js';
 import { nearRoomTiles, nearRoomsOn, ledPoint, roomLeadOn, ROOM_LEAD_M, CELL_ROOM_LEAD_M, PANE_SUFFIX, paneIdsOf, ROOM_TILE_ZOOM, roomTileOfFeature, ROOMS_PREFIX, roomFirstOn, ROOM_RANK_M, ROOM_RANK_OLD_M } from './nearRooms.js';
-import { layoutOnly, roomFacingOn, roomLayoutOn, TouchIndex } from './roomLayout.js';
+import { RoomGrouper } from './roomGroups.js';
 import { CELL_PANE_SUFFIX, CELL_ROOM_TILE_ZOOM, CELL_ROOMS_PREFIX, cellPaneIdsOf, cellRoomTileOfFeature, nearCellRoomTiles, shopCellRoomsOn, cellRoomCellsOn, cellRoomTilesOfFeature, cellPaneBase, cellPaneTileId } from './shopCellRooms.js';
 import { MODEL_FRONT_SUFFIX, modelFrontBase as boardBase } from './modelFronts.js';
 import { RETAIL_BAY_SUFFIX, retailBayBase } from './retailBays/mesh.js';
@@ -141,54 +141,6 @@ const TILE_ZOOM = 14;
 const DETAIL_ZOOM = 16;
 const EXTRAS_PREFIX = 'extras:';
 const COARSE_PREFIX = 'coarse:';
-/** The near-room tier: `groups` plus a `rooms:<z18>` list of the shops of its `near:` lists whose z18 tile is in `tiles`. */
-function withRoomGroups(groups: Map<string, Feature[]>, tiles: ReadonlySet<string>, cellTiles: ReadonlySet<string> = new Set()): Map<string, Feature[]> {
-  const rooms = new Map<string, Feature[]>();
-  const add = (k: string, f: Feature) => { const l = rooms.get(k); if (l) l.push(f); else rooms.set(k, [f]); };
-  for (const [key, list] of groups) {
-    if (!key.startsWith('near:')) continue;
-    for (const f of list) {
-      // Lane 2d-f (specRooms.ts): a storefront spec's open windows have cell rooms only (no template room).
-      const specGlass = !!f.properties.frontGlass && specRoomsOn();
-      if (!f.properties.shopTemplate && !specGlass) continue;
-      const rk = f.properties.shopTemplate ? roomTileOfFeature(f) : null;
-      if (rk && tiles.has(rk)) add(ROOMS_PREFIX + rk, f);
-      // The cell-room tier (shopCellRooms.ts): the store's cell rooms, by its footprint centre's z20 tile; with
-      // `?cellRoomCells` in every near z20 tile its rings touch (each chunk builds the cells whose glass is in its tile).
-      if (cellTiles.size && cellRoomCellsOn()) { for (const ck of cellRoomTilesOfFeature(f)) if (cellTiles.has(ck)) add(CELL_ROOMS_PREFIX + ck, f); continue; }
-      const ck = cellTiles.size ? cellRoomTileOfFeature(f) : null;
-      if (ck && cellTiles.has(ck)) add(CELL_ROOMS_PREFIX + ck, f);
-    }
-  }
-  if (!rooms.size) return groups;
-  // roomLayout.ts: each room list also carries its stores' row neighbours from the same `near:` list (layout only), so
-  // the stores' cells are cut in the walls chunk where the rooms chunk builds them.
-  if (roomLayoutOn()) {
-    const home = new Map<Feature, Feature[]>();
-    for (const [key, list] of groups) if (key.startsWith('near:')) for (const f of list) home.set(f, list);
-    const indexes = new Map<Feature[], TouchIndex>();
-    for (const [k, l] of rooms) {
-      const extra: Feature[] = [];
-      for (const [list, members] of groupBy(l, f => home.get(f))) {
-        if (!list) continue;
-        let index = indexes.get(list);
-        if (!index) indexes.set(list, index = new TouchIndex(list));
-        const near = index.around(members);
-        if (roomFacingOn()) { const seen = new Set(near); for (const g of index.within(members, STREET_REACH_M)) if (!seen.has(g)) near.push(g); }
-        for (const g of near) extra.push(layoutOnly(g));
-      }
-      if (extra.length) rooms.set(k, [...l, ...extra]);
-    }
-  }
-  const out = new Map(groups);
-  for (const [k, l] of rooms) out.set(k, l);
-  return out;
-}
-function groupBy<T, K>(items: readonly T[], key: (t: T) => K): Map<K, T[]> {
-  const out = new Map<K, T[]>();
-  for (const t of items) { const k = key(t), l = out.get(k); if (l) l.push(t); else out.set(k, [t]); }
-  return out;
-}
 /** A near-room tier chunk: a shop's template rooms (`rooms:`) or a store's cell rooms (`cellrooms:`). */
 /** A pane range's building id (`<id>:pane`, `<id>:cellpane`), or null for any other range. */
 const paneBase = (id: string): string | null => id.endsWith(PANE_SUFFIX) ? id.slice(0, -PANE_SUFFIX.length) : cellPaneBase(id);
@@ -1372,7 +1324,7 @@ export class ThreeBuildings {
     for (const tile of this.nearBoatKeys) groups.set(BOAT_NEAR_PREFIX + tile, NO_SOURCE);
     // The near-room tier (nearRooms.ts): a shop of a detailed tile whose z18 tile is near the rider also builds its room
     // there. Derived from the near lists after either grouping path (the segmented grouper's maps are its cache: copied).
-    if (this.roomTiles.size || this.cellRoomTiles.size) groups = withRoomGroups(groups, this.roomTiles, this.cellRoomTiles);
+    if (this.roomTiles.size || this.cellRoomTiles.size) groups = this.roomGrouper.group(groups, this.roomTiles, this.cellRoomTiles);
     const t2 = performance.now();
     this.lastFeatures = features;
     this.sourceGroups = groups;
@@ -1505,6 +1457,7 @@ export class ThreeBuildings {
   }
   /** `?tilesPublish=0` regroups the whole resident list on every call (segmentedGrouping.ts). */
   private readonly tilesPublish = tilesPublishEnabled();
+  private readonly roomGrouper = new RoomGrouper();
   private grouper: SegmentedGrouper<Feature> | null = null;
   private segmentGrouper(): SegmentedGrouper<Feature> { return this.grouper ??= new SegmentedGrouper<Feature>(f => this.groupOf(f), KIT_SHARDED ? KIT_PREFIX : KIT_KEY, BOAT_PREFIX, NO_SOURCE, this.regroupSliced); }
   private readonly groupInfo = new WeakMap<Feature, FeatureGroupInfo>();
