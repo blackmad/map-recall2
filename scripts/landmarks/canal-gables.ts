@@ -186,7 +186,7 @@ export function gableFace(b: BuildingTools, f: Frame, outline: V2[], thick: numb
   poly(b, f, 0, 0, ring, thick + out, c, -thick, holes);
   for (const l of lights) {
     const y0 = Math.max(l.y[0], foot), vis: GableLight = {...l, y: [y0, l.y[1]]}, z = out - (l.depth ?? 0.16), fc = l.frame ?? frame;
-    poly(b, f, 0, 0, lightOutline(vis, 0.015), 0.03, l.glass ?? 'glass', z - 0.03);
+    poly(b, f, 0, 0, lightOutline(vis, 0.015), 0.05, l.glass ?? 'glass', z - 0.05);
     if (l.ring) poly(b, f, 0, 0, lightOutline(vis, l.ring.w), 0.09, l.ring.c, out - 0.05, [lightOutline(vis)]);
     if (l.shared) continue;
     const e = 0.075, inner = lightOutline(vis, -e);
@@ -265,7 +265,7 @@ export function bellGable(b: BuildingTools, f: Frame, g: NeckGableSpec, o: Gable
 function carvedFoot(b: BuildingTools, f: Frame, edge: number, dir: -1 | 1, y: number, w: number, h: number, th: number, c: Col) {
   const out = 0.1, bk = th - STONE_BACK, X = (u: number) => edge + dir * (0.04 + u * (w - 0.04)), top: V2[] = [[0, 0.62], [0.06, 0.8], [0.16, 0.9], [0.3, 0.88], [0.42, 0.95], [0.58, 0.93], [0.72, 1], [0.86, 1.02], [1, 1.12], [1.05, 0.85], [0.92, 0.55], [0.98, 0.18]];
   poly(b, f, 0, 0, [[X(0), y], ...top.map(([u, v]) => [X(u), y + v * h] as V2), [X(1), y]], bk + out, c, -bk);
-  corniceRun(b, f, Math.min(X(-0.02), X(1.04)), Math.max(X(-0.02), X(1.04)), y - 0.1, 0.26, 0.22, c, bk);
+  corniceRun(b, f, Math.min(X(0), X(1.04)), Math.max(X(0), X(1.04)), y - 0.1, 0.26, 0.22, c, bk);
   volute(b, f, X(0.2), y + h * 0.5, h * 0.26, dir, c, {out, d: 0.1, back: 0.1, from: Math.PI / 2});
   const go = dir > 0 ? 0 : Math.PI;
   for (const [u, v, len, a, k] of [[0.36, 0.42, 0.5, 0.55, 0.3], [0.38, 0.4, 0.55, 0.2, 0.3], [0.4, 0.36, 0.5, -0.12, 0.26], [0.7, 0.55, 0.36, 0.75, 0.26]]) leaf(b, f, X(u), y + v * h, len * w * 0.95, k * h, dir > 0 ? a : go - a, 0.08, c, out + 0.01, 0.05);
@@ -314,7 +314,9 @@ function neckCrown(b: BuildingTools, f: Frame, g: NeckGableSpec, o: GableDress &
   corniceRun(b, f, g.axis - g.corniceHalf, g.axis + g.corniceHalf, g.corniceY, g.corniceH, out + 0.26, o.stone, bk);
   if (g.apexY - y > 0.12) {
     const arc: V2[] = g.crown === 'segment' ? headArc(g, half - 0.02, y) : [[g.axis + half - 0.02, y], [g.axis, g.apexY], [g.axis - half + 0.02, y]];
-    poly(b, f, 0, 0, arc, bk + out, o.tympanum ?? o.stone, -bk);
+    // a brick field goes to the brick's own back, a stone one to the stone's
+    const fb = o.tympanum ? th : bk;
+    poly(b, f, 0, 0, arc, fb + out, o.tympanum ?? o.stone, -fb);
     // the arched moulding is cut off level where it meets the cornice
     moulding(b, f, arc, corniceSection(band, out + 0.26, bk).map(([x, d]) => [x - band * 0.75, d] as V2), o.stone);
     if (o.shell) {

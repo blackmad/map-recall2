@@ -1,5 +1,5 @@
 {
-  "toolchain": "c3bc2150de95490f8c106aca45dbc3c1a758221238822ef1290db2c5f09c29b5",
+  "toolchain": "b805f64554fb6683f086dd2ac9e1f7ecd25702d600f2ac927cde8878950abe38",
   "models": {
     "abn-amro-hoofdkantoor": "7c4d295be5942aea3f67bb7e27173678ee012e79581cd7a1435885812e58482d",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -672,8 +672,8 @@
     "oudemanhuispoort": "84c99a2f8d214177c63c6d743608785c8e158afa747a3d94670dcc8d8d1793ce",
     "oudezijds-achterburgwal-133-149": "7d71c1ff30bd76f66b88a8a0ec0cf810c3d6b28287b1eb80b89a17ee8a0c8e90",
     "oudezijds-achterburgwal-151-155": "26084e73054b0d0372d982b0cbdadf0563a0771ba00b2bc885eef73ce317b0b0",
-    "oudezijds-achterburgwal-74-82": "7da2be3f60540343eca20ac36b5bb1d267bee8e1bf909646455719d33ebc9e6c",
-    "oudezijds-voorburgwal-92-160": "9b4449e15c33a639ccbbfafbecd0b473268dc19be4895acabd3800a9a498e4d8",
+    "oudezijds-achterburgwal-74-82": "46fa8003e2eaf864f4848b50cad61298506d3c5d2cb30c9b516cddb811505c5a",
+    "oudezijds-voorburgwal-92-160": "4359ebf3c6add670d1233c4ca71063cbef273fb3f4886b61f410e3c284801e9a",
     "overtoom-197": "818f8486b937ad83a2c09dcfa1611bb8c37e493a0dd0fdea89cfeed4f804ee91",
     "overtoom-1982-hollandsche-manege": "d6c37b86f319b91d567d807a03a3b397c44b6a8e32388145094cad5c14068ef2",
     "pakhuis-afrika": "2c5755fca2ef7121112ad6186facc5605ed9f09cbb3ce07a0bf2b2cd4f373f24",
