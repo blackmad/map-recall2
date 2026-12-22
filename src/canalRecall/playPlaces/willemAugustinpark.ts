@@ -7,7 +7,7 @@
 import { IconSoup, type V } from '../streetIcons/soup';
 import type { PlayPlace } from './types';
 
-const WOOD = '#a79a89', WOOD_DARK = '#94877a', STEEL = '#aab3b6', ROPE = '#262a2c', CHAIN = '#8f979a', RUBBER = '#3f4246';
+export const WOOD = '#a79a89', WOOD_DARK = '#94877a', STEEL = '#aab3b6', ROPE = '#262a2c', CHAIN = '#8f979a', RUBBER = '#3f4246';
 const WALL = '#a9a698', WALL_TOP = '#c4c1b3', STEP = '#b7b4a6';
 /** The game's ground falls evenly here, from the path to the street; the rubber lies level, this far over it at the middle. */
 export const LIFT = 0.16;
@@ -56,15 +56,15 @@ function house(b: IconSoup, h: House): void {
 
 /** The point of pole `i` at height z. */
 export function onPole(i: number, z: number): V { const [a, c] = POLES[i], t = (z - a[2]) / (c[2] - a[2]); return [a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t, z]; }
-function rope(b: IconSoup, p: V, q: V, sag: number, w = 0.02, hex = ROPE, n = 8): V[] {
+export function rope(b: IconSoup, p: V, q: V, sag: number, w = 0.02, hex = ROPE, n = 8): V[] {
   const at = Array.from({ length: n + 1 }, (_, i): V => { const t = i / n; return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, p[2] + (q[2] - p[2]) * t - sag * 4 * t * (1 - t)]; });
   for (let i = 0; i < n; i++) b.bar(at[i], at[i + 1], w, hex, 5);
   return at;
 }
-function poles(b: IconSoup): void {
-  POLES.forEach(([a, c], i) => {
+export function poles(b: IconSoup, all: readonly [V, V][] = POLES, shoe = 0.55): void {
+  all.forEach(([a, c], i) => {
     const l = c[2] - a[2], up = (z: number): V => [a[0] + (c[0] - a[0]) * z / l, a[1] + (c[1] - a[1]) * z / l, a[2] + z];
-    b.bar(up(-0.35), up(l), 0.2, i % 3 ? WOOD : WOOD_DARK, 4); b.bar(up(-0.35), up(0.55), 0.225, STEEL, 4);
+    b.bar(up(-0.35), up(l), 0.2, i % 3 ? WOOD : WOOD_DARK, 4); b.bar(up(-0.35), up(shoe), 0.225, STEEL, 4);
   });
 }
 /** A rope ladder from under a door to the ground: `n` wooden rungs. */
@@ -112,7 +112,7 @@ export const EDGE = {
 const RUBBER_EDGE: [number, number][] = [...EDGE.west, ...EDGE.east, ...EDGE.north.flat().reverse()];
 
 /** A wall along `line`, `t` thick to its left (minus: right). */
-function wall(b: IconSoup, line: [number, number][], t: number, z0: number, z1: number): void {
+export function wall(b: IconSoup, line: [number, number][], t: number, z0: number, z1: number): void {
   const n = line.map((_, i) => { const p = line[Math.max(0, i - 1)], q = line[Math.min(line.length - 1, i + 1)], l = Math.hypot(q[0] - p[0], q[1] - p[1]); return [-(q[1] - p[1]) / l, (q[0] - p[0]) / l]; });
   const o = (i: number, k: number, z: number): V => [line[i][0] + n[i][0] * k * t, line[i][1] + n[i][1] * k * t, z];
   const face = (i: number, k: number, j: number, m: number, hex: string): void => b.sheet(o(i, k, z0), o(j, m, z0), o(j, m, z1), o(i, k, z1), hex);
@@ -120,28 +120,30 @@ function wall(b: IconSoup, line: [number, number][], t: number, z0: number, z1: 
   face(0, 0, 0, 1, WALL); face(line.length - 1, 0, line.length - 1, 1, WALL);
 }
 /** The steps down to the street, between two sloping cheeks. `u` runs along the wall, `v` out to the street. */
-export const STEPS = { at: [-2.23, -2.2], u: [0.96, -0.28], v: [-0.28, -0.96], wide: 3.75, treads: 4, tread: 0.455, rise: 0.2, cheek: 0.32 } as const;
-function steps(b: IconSoup): void {
-  const S = STEPS, P = (u: number, v: number, z: number): V => [S.at[0] + S.u[0] * u + S.v[0] * v, S.at[1] + S.u[1] * u + S.v[1] * v, z], low = -1.2;
+export interface Steps { at: readonly [number, number]; u: readonly [number, number]; v: readonly [number, number]; wide: number; treads: number; tread: number; rise: number; cheek: number; side: readonly (readonly [number, number])[] }
+export const STEPS: Steps = { at: [-2.23, -2.2], u: [0.96, -0.28], v: [-0.28, -0.96], wide: 3.75, treads: 4, tread: 0.455, rise: 0.2, cheek: 0.32, side: [[-0.35, 0.22], [0.3, 0.22], [2.25, -0.45], [2.25, -1.2], [-0.35, -1.2]] };
+export function steps(b: IconSoup, S: Steps = STEPS): void {
+  const P = (u: number, v: number, z: number): V => [S.at[0] + S.u[0] * u + S.v[0] * v, S.at[1] + S.u[1] * u + S.v[1] * v, z];
   for (let i = 0; i < S.treads; i++) {
     const v0 = i ? i * S.tread : -0.4, v1 = (i + 1) * S.tread, z = 0.02 - i * S.rise;
     b.quad(P(0, v1, z), P(S.wide, v1, z), P(S.wide, v0, z), P(0, v0, z), STEP); b.quad(P(0, v1, z - S.rise - 0.3), P(S.wide, v1, z - S.rise - 0.3), P(S.wide, v1, z), P(0, v1, z), WALL);
   }
   for (const u of [-S.cheek, S.wide]) {
-    const side = [[-0.35, 0.22], [0.3, 0.22], [2.25, -0.45], [2.25, low], [-0.35, low]] as const, at = (k: number, w: number): V => P(u + w, side[k % 5][0], side[k % 5][1]);
+    const { side } = S, at = (k: number, w: number): V => P(u + w, side[k % 5][0], side[k % 5][1]);
     for (const w of [0, S.cheek]) { b.sheet(at(4, w), at(3, w), at(2, w), at(1, w), WALL); const [p, q, r] = [at(4, w), at(1, w), at(0, w)]; b.tri(p, q, r, WALL); b.tri(p, r, q, WALL); }
     for (let k = 0; k < 3; k++) b.sheet(at(k, 0), at(k + 1, 0), at(k + 1, S.cheek), at(k, S.cheek), k < 2 ? WALL_TOP : WALL);
   }
 }
-/** Three low steps up to the path, between two walls that climb with them. */
-function parkSteps(b: IconSoup): void {
-  const rows: [V, V][] = [[[-0.72, 2.77, 0.15], [2.74, 2.34, 0.15]], [[-0.58, 3.13, 0.35], [2.95, 2.78, 0.35]], [[-0.43, 3.45, 0.55], [3.17, 3.17, 0.55]], [[-0.4, 3.85, 0.55], [3.3, 3.6, 0.55]]];
+/** Three low steps up to the path, and the two walls that climb with them: [x, y] at the terrace, half way and at the path. */
+const PARK_ROWS: [V, V][] = [[[-0.72, 2.77, 0.15], [2.74, 2.34, 0.15]], [[-0.58, 3.13, 0.35], [2.95, 2.78, 0.35]], [[-0.43, 3.45, 0.55], [3.17, 3.17, 0.55]], [[-0.4, 3.85, 0.55], [3.3, 3.6, 0.55]]];
+const PARK_WALLS = [[-0.86, 2.8, -0.86, 4.35, -0.58, 5.73], [2.9, 2.32, 3.4, 3.5, 3.8, 4.42]];
+export function parkSteps(b: IconSoup, rows: [V, V][] = PARK_ROWS, walls = PARK_WALLS): void {
   const low = (p: V, z: number): V => [p[0], p[1], z];
   for (let i = 0; i < 3; i++) {
     const [l, r] = rows[i], [l1, r1] = rows[i + 1], z = l[2];
     b.quad(low(l, z - 0.35), low(r, z - 0.35), r, l, WALL); b.quad(l, r, low(r1, z), low(l1, z), STEP);
   }
-  for (const [x0, y0, x1, y1, x2, y2] of [[-0.86, 2.8, -0.86, 4.35, -0.58, 5.73], [2.9, 2.32, 3.4, 3.5, 3.8, 4.42]]) for (const [p, q] of [[[x0, y0, 0.36], [x1, y1, 0.8]], [[x1, y1, 0.8], [x2, y2, 0.82]]] as [V, V][]) {
+  for (const [x0, y0, x1, y1, x2, y2] of walls) for (const [p, q] of [[[x0, y0, 0.36], [x1, y1, 0.8]], [[x1, y1, 0.8], [x2, y2, 0.82]]] as [V, V][]) {
     const w = 0.15, P = (v: V, k: number, z: number): V => [v[0] + k * w, v[1], z];
     for (const k of [-1, 1]) b.sheet(P(p, k, -0.4), P(q, k, -0.4), P(q, k, q[2]), P(p, k, p[2]), WALL);
     b.sheet(P(p, -1, p[2]), P(p, 1, p[2]), P(q, 1, q[2]), P(q, -1, q[2]), WALL_TOP); b.sheet(P(q, -1, -0.4), P(q, 1, -0.4), P(q, 1, q[2]), P(q, -1, q[2]), WALL);
@@ -160,7 +162,7 @@ function sign(b: IconSoup): void {
   b.sheet(P(0, z0, 0.02), P(1, z0, 0.02), P(1, z1, 0.02), P(0, z1, 0.02), '#1f66b1');
   b.sheet(P(0.05, z0 + 0.09, 0.025), P(0.94, z0 + 0.09, 0.025), P(0.94, z0 + 0.145, 0.025), P(0.05, z0 + 0.145, 0.025), '#dfe9f4'); // its line of white letters
 }
-const lifted = (draw: (b: IconSoup) => void) => (b: IconSoup): void => { const s = new IconSoup(); draw(s); b.add(s, 0, 0, LIFT); };
+export const lifted = (draw: (b: IconSoup) => void) => (b: IconSoup): void => { const s = new IconSoup(); draw(s); b.add(s, 0, 0, LIFT); };
 
 export const WILLEM_AUGUSTINPARK: PlayPlace = {
   id: 'willem-augustinpark', name: 'Willem Augustinpark mesh houses', kind: 'playground', origin: [52.37561, 4.8391], outline: RUBBER_EDGE, pands: [],
