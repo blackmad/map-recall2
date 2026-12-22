@@ -4,7 +4,7 @@
 
 - **The pale line across bridges** (note 70271a7e, "can we please fix these broken textures city wide?", Lijnbaansgracht) was the quay's coping: the shore line runs on
   under the street at both ends of a bridge, and the coping was drawn on top of the paving there. `quayWallMesh` takes `crossed` (the road survey has street
-  on both sides of the shore): the wall ends 15 cm under the street, without a coping. 4,400 places, 32 km of line; in cell -2_0 587 m became 2.
+  on both sides of the shore): the wall ends just under the street, without a coping. 4,400 places, 32 km of line; in cell -2_0 587 m became 2.
 - **Open wall beside and under bridges** (Prins Hendrikkade 52.37805,4.90490: sky under the pavement): the wall was left out under a bridge's reach, 1 to 3 m wider than what is
   drawn of it. `underDrawnDeck` leaves it out only under the drawn deck, and a segment is split at that edge: 110 places over 2 m, 650 m of wall. Under the deck itself the bank
   a beam bridge lands on gets its wall too, without a coping (`bankUnderDeck`: the shore lies across the bridge's axis). Arch bridges bring their own abutments, and a shore

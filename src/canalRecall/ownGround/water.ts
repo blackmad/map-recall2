@@ -203,7 +203,7 @@ export const DITCH_BANK_M = 1.2;
  * Banks that are not above the water (beaches, reed edges) get no wall.
  */
 /** How far under the street a wall ends where a street runs over it, m (`crossed`). */
-const UNDER_STREET_M = 0.15;
+const UNDER_STREET_M = 0.03;
 /**
  * `skip(x, y)`: leave out a shore segment whose middle lies there (under a bridge deck, decks.ts underDeck).
  * `crossed(x, y, nx, ny)`: a street runs over the shore here, on to the bridge (n points inland): the wall ends under it,
