@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Road bridges are solid again",
+      "text": "For a few hours today 119 road bridges stood as thin footbridges: no underside, a double set of railings, and daylight between the roads on them. They are full bridges again when you ride under them.",
+      "where": [
+        4.952748,
+        52.312533
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-road-bridges-before.jpg",
+          "alt": "A road bridge over a path with nothing between its two edges, so that the railing on the far side shows through",
+          "caption": "Hoogoorddreef — Before",
+          "guard": {
+            "target": [
+              0,
+              0.25,
+              1,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-road-bridges-after.jpg",
+          "alt": "The same bridge with a solid edge and a dark underside",
+          "caption": "Hoogoorddreef — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Every window above a shop is back",
       "text": "Many houses with a shop on the ground floor had lost the last window of each floor above it: only the white frame was left on the wall. The windows are there again, on more than half of the shop houses in the centre.",
       "where": [
@@ -13,7 +42,15 @@
         {
           "src": "whats-new/2026-12-22-upstairs-windows-before.jpg",
           "alt": "A coffee bar with two windows above it and an empty white frame on the brick beside them",
-          "caption": "Willemsstraat — Before"
+          "caption": "Willemsstraat — Before",
+          "guard": {
+            "target": [
+              0.65,
+              0.02,
+              0.15,
+              0.38
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-22-upstairs-windows-after.jpg",
@@ -34,7 +71,15 @@
         {
           "src": "whats-new/2026-12-22-shop-interiors-bikes-before.jpg",
           "alt": "A bike shop with a dim, brown interior and a black door",
-          "caption": "Black Bikes, Nieuwezijds Voorburgwal — Before"
+          "caption": "Black Bikes, Nieuwezijds Voorburgwal — Before",
+          "guard": {
+            "target": [
+              0.36,
+              0.36,
+              0.36,
+              0.26
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-22-shop-interiors-bikes-after.jpg",

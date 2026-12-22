@@ -1,5 +1,23 @@
 # Canal Recall — what is built
 
+## Road bridges stood as footbridges (2026-12-22)
+
+PR 618 keeps a recorded road deck to a 3 m core and lets the survey set its sides (`narrowOnSurvey`, Ringweg-Zuid 7381715). The bridge kit takes its
+kind from the same width, so 119 of the 130 decks it touched came out as 3 m footbridges: a thinner edge, footbridge railings, and those used up the
+triangles, so a longer one lost its underside and a rider under the Hoogoorddreef saw through it. The profile now keeps the road's own width
+(`DeckProfile.roadHalfWidth`) and `decks.ts` builds from that. Found because `check:ground-counters` rose at 3_-7.
+
+That rise itself was a miscount: a pavement on a deck is drawn 14 cm over the road and the hidden top lies 12 to 18 cm under it, and the counter
+called more than 25 cm two layers crossing. `STREET_OVER_TOP_M` is now 0.33 m, the sum of the two. The whole city was measured again and the ceilings of `cut`
+were lowered with it, from 344,553 to 281,246 m² together (188 cells); none was raised.
+
+## A road over its abutment is on the bridge (2026-12-22)
+
+`check:undecked-bridges` called motorway link 7047878 (52.32958, 4.91988) a new bridge without a deck. The deck is there and the road runs level over
+it; at the abutment the bank rises to the road, so the road stood less than 1.5 m over the ground and counted as undecked. A false strip of paving
+11 cm above it had hidden that until PR 618 removed it. A station now counts as decked too where the road runs on within 0.3 m of the level of a decked
+station (`undecked`, tested both ways: a road that slopes down to the street still counts). The known list was measured again and only shrank.
+
 ## 170 tests nobody ran, and the three faults they knew about (2026-12-22)
 
 `unrun-tests.txt` still named 174 test files that no gate step ran. 170 need nothing but Node and are now `test:strays` in the core part (2 minutes);
