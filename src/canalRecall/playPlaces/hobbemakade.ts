@@ -150,9 +150,9 @@ function bin(b: IconSoup): void {
   for (let i = 0; i < 8; i++) { const [p, q] = [lid[i], lid[i + 1]]; b.quad([-D, p[0], p[1]], [D, p[0], p[1]], [D, q[0], q[1]], [-D, q[0], q[1]], '#a3b1b5'); b.quad([D, p[0], p[1] - 0.012], [-D, p[0], p[1] - 0.012], [-D, q[0], q[1] - 0.012], [D, q[0], q[1] - 0.012], '#5a6b6e'); }
 }
 
-/** The paving inside is level; the game's ground under it rises 14 cm from the street to the far wall, so all of it hangs from one height just over that, read on the paving well away from the sunk sand. */
-const UP = 0.045, READ: P = [3, 0.5];
-const on = (id: string, at: P, draw: (b: IconSoup) => void): PlayPart => ({ id, foot: READ, build: b => { const s = new IconSoup(); draw(s); b.add(s, at[0] - READ[0], at[1] - READ[1], UP); } });
+/** The game's paving rises about 1 cm a metre from the street to the far wall. All parts take one height, read on the paving well away from the sunk sand, and the same slight rise. */
+const UP = 0.06, RISE = 0.011, READ: P = [3, 0.5];
+const on = (id: string, at: P, draw: (b: IconSoup) => void): PlayPart => ({ id, foot: READ, build: b => { const s = new IconSoup(); draw(s); b.add(s, at[0] - READ[0], at[1] - READ[1], UP, 0, RISE); } });
 
 export const HOBBEMAKADE: PlayPlace = {
   id: 'hobbemakade', name: 'Hobbemakade sandpit', kind: 'playground', origin: [52.35121, 4.88566], pands: [],
