@@ -46,15 +46,14 @@
   },
   "amsterdam-tulip-museum": {
    "float": 1,
-   "outside": 3
+   "outside": 1
   },
   "anne-frank-house": {
-   "poke": 4,
-   "outside": 1
+   "poke": 4
   },
   "aron-schuster-synagoge": {
    "poke": 5,
-   "outside": 34
+   "outside": 20
   },
   "artis-aquarium": {
    "outside": 2
@@ -67,7 +66,7 @@
   },
   "athenaeum": {
    "poke": 1,
-   "outside": 17
+   "outside": 9
   },
   "beest-boulders": {
    "float": 14,
@@ -100,7 +99,7 @@
    "outside": 1
   },
   "brouwerij-het-ij": {
-   "outside": 18
+   "outside": 14
   },
   "centrale-markthal": {
    "float": 2
@@ -128,7 +127,7 @@
   },
   "compagnietheater": {
    "poke": 4,
-   "outside": 19
+   "outside": 18
   },
   "concertgebouw": {
    "poke": 11,
@@ -174,7 +173,7 @@
    "outside": 2
   },
   "delamar": {
-   "outside": 51
+   "outside": 41
   },
   "electric-ladyland": {
    "float": 4,
@@ -187,7 +186,7 @@
   },
   "faralda-crane-hotel": {
    "poke": 5,
-   "outside": 20
+   "outside": 6
   },
   "fatih-moskee": {
    "outside": 7
@@ -198,7 +197,7 @@
   },
   "fire-station-dirk": {
    "poke": 5,
-   "outside": 13
+   "outside": 8
   },
   "fire-station-driemond": {
    "outside": 3
@@ -229,7 +228,7 @@
   },
   "fire-station-victor": {
    "poke": 2,
-   "outside": 9
+   "outside": 6
   },
   "fire-station-weesp": {
    "poke": 2,
@@ -265,7 +264,7 @@
   },
   "groot-melkhuis": {
    "poke": 1,
-   "outside": 10
+   "outside": 6
   },
   "groote-museum": {
    "float": 5,
@@ -372,7 +371,7 @@
   },
   "ij-toren": {
    "poke": 4,
-   "outside": 18
+   "outside": 13
   },
   "ing-house": {
    "outside": 12
@@ -408,7 +407,7 @@
    "poke": 1
   },
   "krasnapolsky": {
-   "outside": 7
+   "outside": 5
   },
   "lekstraat-synagoge": {
    "poke": 8,
@@ -441,10 +440,7 @@
    "outside": 1
   },
   "mercatorplein-noordtoren": {
-   "outside": 3
-  },
-  "mercatorplein-zuidtoren": {
-   "outside": 2
+   "outside": 1
   },
   "micropia-ledenlokalen": {
    "poke": 12
@@ -486,7 +482,7 @@
   },
   "museum-amsterdam-noord": {
    "poke": 5,
-   "outside": 10
+   "outside": 6
   },
   "museum-van-loon": {
    "poke": 1
@@ -530,7 +526,7 @@
   },
   "oba-oosterdok": {
    "poke": 4,
-   "outside": 13
+   "outside": 8
   },
   "obrechtkerk": {
    "outside": 10
@@ -573,9 +569,6 @@
   "oude-lutherse-kerk": {
    "float": 2,
    "outside": 4
-  },
-  "oudemanhuispoort": {
-   "outside": 1
   },
   "overtoom-197": {
    "poke": 45,
@@ -636,9 +629,6 @@
   },
   "rijksmuseum": {
    "poke": 24
-  },
-  "rode-hoed": {
-   "outside": 1
   },
   "ronde-lutherse-kerk": {
    "poke": 4,

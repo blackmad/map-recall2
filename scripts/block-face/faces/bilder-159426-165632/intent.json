@@ -32,12 +32,19 @@
       "dormers": 1,
       "dormerStyle": "pediment",
       "doorBay": null,
-      "windows": "sash",
+      "windows": "sash-1-over-1",
       "bands": "none",
       "retailSlot": {
        "paint": "#4f7a4a",
        "evidence": "strip 2024-11-29 rows 640-764: green-framed shop front, two display windows either side of a central door, lettering in the left window not legible; OSM node 11411974224 MastroSuppli (restaurant)"
-      }
+      },
+      "windowShare": 0.52,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "roof": {
@@ -109,12 +116,19 @@
       "dormers": 1,
       "dormerStyle": "pediment",
       "doorBay": null,
-      "windows": "sash",
+      "windows": "plain",
       "retailSlot": {
        "paint": "#2a2a2a",
        "storeys": 2,
        "evidence": "strip 2024-11-29 rows 540-764: two-storey dark shop front with a leaded transom grid over one large pane, WoodHouse lettering on the glass; dark street door with a grille at the right; OSM node 11411962635 WoodHouse (beauty)"
-      }
+      },
+      "windowShare": 0.63,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "roof": {

@@ -53,7 +53,14 @@
       "retailSlot": {
        "paint": "black",
        "evidence": "pano 2023-01-12: one black Intertoys fascia over the three houses"
-      }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      },
      {
       "id": "b",
@@ -89,7 +96,14 @@
       "retailSlot": {
        "paint": "black",
        "evidence": "pano 2023-01-12: one black Intertoys fascia over the three houses"
-      }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      },
      {
       "id": "c",
@@ -128,7 +142,14 @@
       "retailSlot": {
        "paint": "black",
        "evidence": "pano 2023-01-12 + OSM node 9437347215"
-      }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "roof": {
@@ -201,7 +222,7 @@
       "bays": 3,
       "atticWindows": 1,
       "doorBay": 0,
-      "windows": "sash",
+      "windows": "casement-transom",
       "archRings": "band",
       "bands": "storey",
       "balconies": {
@@ -212,7 +233,8 @@
        ],
        "bays": [
         1
-       ]
+       ],
+       "style": "iron-bracketed"
       },
       "retailSlot": {
        "paint": "dark-green",
@@ -221,7 +243,17 @@
         2
        ],
        "evidence": "pano 2023-01-12 + OSM node 2809205497"
-      }
+      },
+      "windowShare": 0.64,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "roof": {
@@ -290,7 +322,7 @@
       "bays": 3,
       "atticWindows": 1,
       "doorBay": 0,
-      "windows": "arched",
+      "windows": "casement-transom",
       "archRings": "band",
       "bands": "storey",
       "balconies": {
@@ -301,7 +333,8 @@
        ],
        "bays": [
         1
-       ]
+       ],
+       "style": "iron-bracketed"
       },
       "retailSlot": {
        "paint": "black",
@@ -310,7 +343,17 @@
         2
        ],
        "evidence": "pano 2023-01-12 + OSM node 11381115950"
-      }
+      },
+      "windowShare": 0.62,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "roof": {
@@ -481,7 +524,7 @@
       "bays": 3,
       "atticWindows": 1,
       "doorBay": 2,
-      "windows": "arched",
+      "windows": "casement-transom",
       "archRings": "band",
       "bands": "storey",
       "balconies": {
@@ -491,7 +534,8 @@
        ],
        "bays": [
         1
-       ]
+       ],
+       "style": "iron-bracketed"
       },
       "retailSlot": {
        "paint": "white",
@@ -505,7 +549,17 @@
        "from": 1,
        "to": 1
       },
-      "crownRise": 0.8
+      "crownRise": 0.8,
+      "windowShare": 0.6,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "roof": {
@@ -722,7 +776,7 @@
       "bays": 3,
       "atticWindows": 1,
       "doorBay": 1,
-      "windows": "arched",
+      "windows": "casement-transom",
       "archRings": "band",
       "bands": "storey",
       "balconies": {
@@ -732,7 +786,8 @@
        ],
        "bays": [
         1
-       ]
+       ],
+       "style": "iron-bracketed"
       },
       "retailSlot": {
        "paint": "dark-green",
@@ -742,7 +797,17 @@
        "from": 1,
        "to": 1
       },
-      "crownRise": 0.8
+      "crownRise": 0.8,
+      "windowShare": 0.62,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "roof": {

@@ -11,6 +11,11 @@
   the top of the measured name board (`dapper-1882-plain-dormer` 3.0 to 3.7 m). The compiled cells hold the old bays until the next world recompile,
   which shows as a dark strip above those shops.
 - `roof-golden.json` recorded again: also 38 faces it did not know yet.
+- **Six more blocks unlocked** (bilder-159426-165632, bilder-236022-167243, wallen-ozv-115-125, schuyt-8-16, evertsen-152-160, evertsen-145-155), each
+  by a cause and not an exemption: a flat dormer without `dormerBody` is a white box in window material (now timber in `evertsen-1939-dormer`); the
+  audit judged a long solid cornice board as a window (`corniceShape()` in geometryAudit.ts); storey courses stood 1 cm and the stone cap facing 0 cm
+  in front of a brick facing, so they flickered (7 cm and 5 cm in fit.ts).
+- `check:stale-installs` compared five large buildings under other terrain than they were installed with; it now compiles them the same way (0 stale).
 
 ## Windowless walls, fourth batch: real windows on the side streets of the shop blocks (2026-12-22)
 

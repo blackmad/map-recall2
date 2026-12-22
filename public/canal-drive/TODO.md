@@ -796,11 +796,10 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
 - **Windowless walls** (`npm run check:blank-walls`, HISTORY 2026-12-22): 2,686 plain walls on custom models are not yet compared with a photo. Next: the
   large ordinary buildings left in `held-installs.json` (halls and car parks need their own wall type, not the window grid); polderweg-3's openings
   land out of sight; pand-137174's tower has no intent. pand-094874 (De Boelelaan, 52.3343, 4.8838) looks demolished on the 2025 photos.
-  Shop-street blocks that wait for the install gate, all on older faults. A dormer without `dormerBody` is a white box in window material, so the audit
-  counts it as a window outside its wall (`dormerBody: "timber"` fixes most of it): nassau-162289, evertsen-152-160, utrechtse-48-76, bilder-233580-162444.
-  A white cornice is judged as a window too: bilder-159426-165632, evertsen-7-41, utrechtse-48-76. Overlapping faces: bilder-236022-167243, schuyt-7-15,
-  wallen-ozv-115-125. Houses overlapping: evertsen-52-66, evertsen-43-57. Also evertsen-94-142, hooft-114-142, hooft-29-63, hooft-67-99, baerle-56-88, and
-  schuyt-8-16 (a dormer without room for its window). Their front windows keep the old size. Windows on a rounded corner are only
+  Shop-street blocks that wait for the install gate, all on older faults: utrechtse-48-76 (black brick over roof tile on the gables of 169207 and
+  178707), nassau-162289, bilder-233580-162444 (slate over brick at a corner), evertsen-7-41 (thin sides of shop canopies counted outside the wall),
+  evertsen-52-66 and evertsen-43-57 (houses overlapping), evertsen-94-142, schuyt-7-15, hooft-114-142, hooft-29-63, hooft-67-99, baerle-56-88.
+  Their front windows keep the old size. Windows on a rounded corner are only
   drawn where the wall is flat enough (heije-97-107).
 - **Walls that draw no windows** (`lane/blank-walls-20261212`, brief
   `docs/handoffs/lane-depth-blank-walls-20261212.md`). What David's notes of 2026-12-11 turned out to be, and where

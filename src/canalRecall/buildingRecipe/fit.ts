@@ -1151,7 +1151,7 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
       }
       bottoms.forEach((bottom, s) => {
         if (s === 0 || front.bands === 'speklagen') return;
-        if (front.bands === 'storey' || front.bands === 'both') courses.push({id: `course-s${s}`, leftM: 0, bottomM: round(bottom - 0.06), widthM: Math.floor(width * 1000) / 1000, heightM: 0.12, depthM: 0.04, surface: 'stone'});
+        if (front.bands === 'storey' || front.bands === 'both') courses.push({id: `course-s${s}`, leftM: 0, bottomM: round(bottom - 0.06), widthM: Math.floor(width * 1000) / 1000, heightM: 0.12, depthM: front.palette?.brick ? COURSE_OVER_FACING_M : 0.04, surface: 'stone'});
         // With a band brick in the palette, lintel courses are stripes of that brick (two-colour banding), not stone.
         if (front.bands === 'lintel' || front.bands === 'both') courses.push(bandBrick
           ? {id: `lintel-s${s}`, leftM: 0, bottomM: round(bottom + layout.storeyHeights[s + (layout.groundBase > 0 ? 1 : 0)] * 0.8), widthM: Math.floor(width * 1000) / 1000, heightM: 0.26, depthM: 0.02, surface: 'accent'}
@@ -1306,7 +1306,7 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
           const ledgeBottom = round(capBase - ledge), faceBottom = round(ledgeBottom - (k.frieze ?? 0) * neck);
           const shoulderTop = Math.max(...rawProfile.filter(([x]) => x < (crownW - neck) / 2 - 1e-6).map(([, y]) => y), eaves);
           if (faceBottom <= shoulderTop + 0.05) warnings.push(`${front.id}: crownCapCornice reaches below the neck (${faceBottom} m vs shoulder ${round(shoulderTop)} m); skipped`);
-          else elevation.crown.value = {...elevation.crown.value, capFacing: {bottomM: faceBottom, depthM: 0.03, surface: 'stone'}, capCornice: {leftM: round(clamp(flipX(place(0, local, w), w), 0, width - w)), widthM: round(w), bottomM: ledgeBottom, heightM: round(ledge), depthM: round(clamp(project, 0.06, 0.3)), surface: 'stone'}};
+          else elevation.crown.value = {...elevation.crown.value, capFacing: {bottomM: faceBottom, depthM: 0.05, surface: 'stone'}, capCornice: {leftM: round(clamp(flipX(place(0, local, w), w), 0, width - w)), widthM: round(w), bottomM: ledgeBottom, heightM: round(ledge), depthM: round(clamp(project, 0.06, 0.3)), surface: 'stone'}};
         }
       }
       // Attic windows inside the crown.
@@ -1775,6 +1775,8 @@ export function shopPierUnderCanopy<B extends {id: string; bottomM: number; heig
   return b.id.startsWith('shop-pier') && b.bottomM + b.heightM > canopyBottomM + 1e-9 && canopyBottomM - b.bottomM > 1 ? {...b, heightM: round(canopyBottomM - b.bottomM)} : b;
 }
 
+/** A storey course on a front with its own brick lies on that 3 cm facing, not on the wall: 4 cm would leave them 1 cm apart. */
+const COURSE_OVER_FACING_M = 0.07;
 /** Depth of a painted-storey facing: 1 cm proud of the 3 cm per-front facing, so the two never share a face. */
 export const PAINTED_STOREY_DEPTH_M = 0.04;
 /** Band id of a painted storey (oudWest.ts `paintStoreys` finds its meshes by it). */

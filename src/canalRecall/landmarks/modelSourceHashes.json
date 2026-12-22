@@ -1,5 +1,5 @@
 {
-  "toolchain": "fce2d9847332cb87e705672c6acfaca55429b8be01bf44900731744f1d87f6ed",
+  "toolchain": "72ccd7672b822e315abc2316667fced59359afbfcb61db619b52e81b0700aa9e",
   "models": {
     "abn-amro-hoofdkantoor": "332b38d8f1afabc3dcfbb7ff8626e00707640c764ba19f9c90d6ab62fdd8d161",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -749,7 +749,7 @@
     "rietveld-academie-2006": "0b15b243e2d90a14fdaf0f5ed9adfac6d3f7502def2bc256449ef216c6774c2f",
     "rijksakademie": "86c0c0e463943a89ed696df97f6a55ea325e5ff23453dbab5eb0409763be07a9",
     "rijksmuseum": "0a429f17eb4411a97ce8ab53725323699ff1d0160ae639e05dac64296eeded4b",
-    "rinus-michelslaan-1": "15af6e15dd33324efc124ded05455025b765a851771621bca38b20d90f5e9936",
+    "rinus-michelslaan-1": "300151db6ad8536710d9d3a487859acc7a58bcfa26fbd5be148b5da1530b78d0",
     "rioolgemaal-zeeburgerdijk": "dffa40bab7a395c7ab70b7549060a7d3030e957646edc9efd63a7ad40ced94ab",
     "rode-hoed": "53b85d29a605279a4f05aabddac4150477aa81e2f40809c029699dd3d9cc4184",
     "roeterseiland-rec-a": "019700c74ece909e53d2024a19f9677ea922f48643582b06a46c0e545acab421",

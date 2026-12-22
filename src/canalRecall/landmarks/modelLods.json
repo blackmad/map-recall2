@@ -6900,15 +6900,15 @@
   }
  },
  "rinus-michelslaan-1": {
-  "sourceHash": "a515e0aeb45de887",
+  "sourceHash": "2646671f9d6db1ba",
   "buildVersion": 3,
-  "bytes": 279984,
-  "triangles": 20799,
+  "bytes": 278528,
+  "triangles": 20687,
   "far": true,
   "lod2": {
-   "sourceHash": "a515e0aeb45de887",
+   "sourceHash": "2646671f9d6db1ba",
    "buildVersion": 6,
-   "bytes": 27852,
+   "bytes": 28176,
    "triangles": 1494
   }
  },
