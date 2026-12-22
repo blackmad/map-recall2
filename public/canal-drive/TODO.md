@@ -806,6 +806,10 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
   colour by an untraced path: 0362100001060419, w266944042, w1430202039, w1464936589, 0363100012131438,
   0363100012185528); measured post-war walls sit on a darker exposure scale than the swatches, so they cannot become
   weights yet. Census: `scripts/look/wall-finish-census.ts` (in-game counts first; `scripts/look/modelCovered.ts`).
+- **Post-war housing, left over** (fronts shipped 2026-12-22, HISTORY; sample and readings in `scripts/postwar-fronts/`): the closed
+  ground floor with storage or garages (25 of 43 flats of 1945-64) still draws house windows; stair glazing is not drawn; low rows
+  have flat roofs where photos show tiles; three-light windows are drawn as two; modern presets 2, 3 and 6 (smooth walls,
+  ribbons) are unchanged. Wall colours belong to the finish item above.
 - **Walls that draw no windows** (`lane/blank-walls-20261212`, brief
   `docs/handoffs/lane-depth-blank-walls-20261212.md`). What David's notes of 2026-12-11 turned out to be, and where
   each stands (the notes carry the same text in the feedback queue):

@@ -3,6 +3,47 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Post-war flats look like post-war flats",
+      "text": "Flats and houses built between 1945 and 1984 had tall, narrow windows like a canal house. About 72,000 of them now have the wide, low windows you see on the street, divided into a large and a small pane. Many flats also have stacks of balconies, pale floor bands or coloured panels under the windows, about as often as in street photos.",
+      "where": [
+        4.8194,
+        52.3834
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-postwar-vlugtlaan-before.jpg",
+          "alt": "Grey-brick flats with tall narrow windows",
+          "caption": "Burgemeester De Vlugtlaan — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-postwar-vlugtlaan-after.jpg",
+          "alt": "The same flats with wide divided windows and two stacks of balconies",
+          "caption": "Burgemeester De Vlugtlaan — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-postwar-nieuwersluishof-before.jpg",
+          "alt": "Brick flats with narrow upright windows",
+          "caption": "Nieuwersluishof — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-postwar-nieuwersluishof-after.jpg",
+          "alt": "The same flats with square windows, pale panels and green balcony fronts",
+          "caption": "Nieuwersluishof — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-postwar-dalsteindreef-before.jpg",
+          "alt": "A brown brick block with narrow windows",
+          "caption": "Dalsteindreef — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-postwar-dalsteindreef-after.jpg",
+          "alt": "The same block with wide windows and pale panels under them",
+          "caption": "Dalsteindreef — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Offices that look like offices",
       "text": "Some 6,300 building parts had no building year in the game, so it guessed how they look. They now have the year from the city's register. About 200 more offices, like the one on David Ricardostraat, have wide glass fronts instead of white walls with house windows.",
       "where": [

@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## Post-war housing drawn from street photos (2026-12-22)
+
+- **What was wrong:** generated housing of 1945-1984 took the "modern" windows, about 1.1 m wide and upright, 2.1 m apart, with the
+  canal belt's ornaments. A seeded sample of 150 such houses beside city panoramas (`scripts/postwar-fronts/`, 106 fronts
+  readable, 28 straightened and measured): flats have windows 2.2 m wide and 1.6 m high, 3.0 m apart; low rows 1.55 by 1.35 m.
+- **Windows (`look/postwarWindows.ts`, `?postwarWindows=0`):** two divided windows, a wide pane beside a narrow one and two equal
+  lights, one draw per block. The atlas is full (256 layers), so they take the place of modern presets 4 and 5, which 19 of
+  23,894 modern buildings drew. Storeys come from the height at 3.15 m each: right on 28 of 33 counted fronts.
+- **Fronts (`postwarKit/fronts.ts`, `?postwarFronts=0`):** balcony stacks beside the stair door, free on their slabs or between side
+  walls, with bars or panels; a balustrade along every storey of a long slab of six storeys or more; thin floor bands; panels
+  under windows. Shares are the photos' own, per period (`FRONT_SHARES`). A read balcony always wins, described houses are untouched.
+- **City count** (`scripts/postwar-fronts/census.ts`; buildings on a tile edge can count twice): 72,754 buildings get the windows,
+  24,488 panels, 9,702 bands, 7,695 balconies. 31,461 sheds and garages of the period keep their bare walls.
+- **Preview fix:** the Node preview (`houseSpec/softRaster.ts`) interpolated depth without perspective, so a band 6 cm off a wall
+  came and went. Depth is now perspective-correct, with a test.
+
 ## Offices without a year, corner houses in two bricks, and six of David's older notes (2026-12-22)
 
 - **Buildings with no building year (David Ricardostraat, "sand-coloured office drawn as a white house"):** the facts tiles take
