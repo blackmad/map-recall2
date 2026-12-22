@@ -20,6 +20,9 @@ Keukenstudio just moved out), 30 Coffeeshop Cheech & Chong's (IJscuypje moved to
 26 Sunny Bites (new row), 24 Stacks Deli. 40 stays FRODA S: Froda's focaccia, FSQ 2026-11-13, is newer than the panorama's
 Pasta Bros, the case that taught the date check in the staleness write-back. A note fix now also drops any staleness
 successor on its pand (`shopNoteFixesApply.ts`), so a tenant read at the door can't be swapped back by an older listing.
+Nos. 79-109 followed the same day (`clercq-79-109`, read by the block thread and checked by date): Jinja Asian over 79-81,
+a greengrocer, Lyca Mobile, a tobacconist, Pazzi over 91-93, 97 vacant, Golden Nails, WAXination, Personality, Fabus.
+Then `clercq-111-129`: Artizara (111, furnishing) and Hiddenbody (121, trade unread, family front kept); the rest of 113-129 was already right.
 
 ## Windows the size they are, and the balconies the photos show (2026-12-22)
 

@@ -3,6 +3,64 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Artizara and Hiddenbody on De Clercqstraat",
+      "text": "Two more De Clercqstraat shops get their names: Artizara, an oriental furniture and interiors shop at no. 111, and Hiddenbody at no. 121. Both were unnamed before.",
+      "where": [
+        4.86623,
+        52.36991
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-clercq-111-before.jpg",
+          "alt": "An unnamed shop at De Clercqstraat 111",
+          "caption": "De Clercqstraat 111 — Before",
+          "guard": {
+            "target": [
+              0,
+              0.3,
+              0.35,
+              0.28
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-clercq-111-after.jpg",
+          "alt": "Artizara's sign at De Clercqstraat 111",
+          "caption": "De Clercqstraat 111 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Today's shops on De Clercqstraat 79–109",
+      "text": "The other side of De Clercqstraat, between Kinkerstraat and the Wiltzanghlaan end, now shows today's shops. Golden Nails, WAXination and Personality replace an old Cuban restaurant name. Lyca Mobile has replaced a rotisserie, and Jinja Asian runs across nos. 79 and 81. The boarded-up shop at no. 97 is drawn empty.",
+      "where": [
+        4.86683,
+        52.37002
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-clercq-79-109-before.jpg",
+          "alt": "Old shop names on De Clercqstraat",
+          "caption": "De Clercqstraat 99–109 — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.3,
+              0.6,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-clercq-79-109-after.jpg",
+          "alt": "The same shops with today's names",
+          "caption": "De Clercqstraat 99–109 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "About 180 shops now show who's there today",
       "text": "Many shop signs still named businesses that closed or moved. We already knew the new names from recent listings and licence notices, but the game never used them. Now about 180 shops across the city show the current business, such as Dorus on Da Costakade in place of an old coffee roaster. We only swap a name when the new listing is more recent than the last sighting of the old shop. 13 doubtful cases wait for a check.",
       "where": [
