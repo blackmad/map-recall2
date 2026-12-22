@@ -282,6 +282,8 @@ import {buildStadhuis,setStoperaOpeningsMode} from './stadhuis-builder';
 import {lod1SourcePath} from './lod1-sources';
 import {SET_IN_IDS, SET_IN_FLAT_LOD1_IDS, setInPartsGated} from './set-in-parts';
 import {buildHeinekenExperience} from './heineken-builder';
+import {buildKleineKomedie} from './kleine-komedie-builder';
+import {buildHuisMarseille} from './huis-marseille-builder';
 import {buildFaralda} from './faralda-builder';
 import {buildIngHouse} from './ing-house-builder';
 import {buildMuiderpoort} from './muiderpoort-builder';
@@ -1096,7 +1098,7 @@ async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=tr
 const manifest=JSON.parse(fs.readFileSync(path.join(out,'signature-landmarks.json'),'utf8'));
 const helpers={add,box,prism,gableRoof,hip,window,clock,sign};
 const venueIds=new Set(['embassy-free-mind','the-movies']);
-const theaterIds=new Set(['felix-meritis','kleine-komedie','de-balie']);
+const theaterIds=new Set(['felix-meritis','de-balie']);
 const houseMuseumIds=new Set(['anne-frank-house','rembrandt-house','moco-museum','museum-van-loon']);
 const civicIds=new Set(['amstelkerk','he-hua-temple','haarlemmerpoort']);
 const amsterdamSchoolIds=new Set(['het-schip','scheepvaarthuis']);
@@ -1286,7 +1288,9 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='nieuwe-kerk')buildNieuweKerk(w,d,helpers);
     else if(id==='concertgebouw')buildConcertgebouw(w,d,helpers);
     else if(id==='stadhuis')buildStadhuis(w,d,helpers);
-    else if(id==='heineken-experience-amsterdam')buildHeinekenExperience(id,w,d,helpers);
+    else if(id==='kleine-komedie')buildKleineKomedie(helpers);
+    else if(id==='huis-marseille')buildHuisMarseille(helpers);
+    else if(id==='heineken-experience-amsterdam')buildHeinekenExperience(helpers);
     else if(id==='faralda-crane-hotel')buildFaralda(w,d,helpers);
     else if(id==='canals-museum')buildCanalsMuseum(w,d,helpers);
     else if(id==='ing-house')buildIngHouse(w,d,helpers);
@@ -1378,7 +1382,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(['occii','ketelhuis'].includes(id))buildIndependentCinemaLandmark(id,w,d,helpers);
     else if(['wereldmuseum-amsterdam','dutch-resistance-museum','allard-pierson'].includes(id))buildEasternBankMuseumLandmark(id,w,d,helpers);
     else if(['brakke-grond','frascati','boom-chicago'].includes(id))buildNesRozentheaterLandmark(id,w,d,helpers);
-    else if(['foam','huis-marseille','ons-lieve-heer-op-solder'].includes(id))buildCanalMuseumLandmark(id,w,d,helpers);
+    else if(['foam','ons-lieve-heer-op-solder'].includes(id))buildCanalMuseumLandmark(id,w,d,helpers);
     else if(id==='rem-eiland')buildRemEiland(w,d,helpers);
     else if(id==='midwest')buildMidwest(w,d,helpers);
     else if(id==='de-gooyer')buildDeGooyer(w,d,helpers);

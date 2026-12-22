@@ -3,6 +3,115 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The Heineken brewery looks like the brewery",
+      "text": "The old brewery on the Stadhouderskade is rebuilt from street photos: the brew house with its yellow brick arches, the tall glass entrance, the dark hall with its white letters, and the green name with its red star on the roof.",
+      "where": [
+        4.8917,
+        52.35785
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-heineken-corner-before.jpg",
+          "alt": "A flat bright red box with a strip of beige",
+          "caption": "From the Ferdinand Bolstraat — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.0,
+              0.62,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-heineken-corner-after.jpg",
+          "alt": "The dark brick hall with white glazing, a tall name and a clock of dots",
+          "caption": "From the Ferdinand Bolstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-heineken-east-before.jpg",
+          "alt": "A red wall with plain windows",
+          "caption": "From the east — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-heineken-east-after.jpg",
+          "alt": "A brew house with yellow arches, a glass entrance and the green roof letters",
+          "caption": "From the east — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "De Kleine Komedie and its neighbours are separate houses",
+      "text": "The oldest theatre in the city was one long brick block. It now has its own front with five arched doors, posters, a glass porch and red letters, between black Hotel Oscar and the brown corner house. The twin stepped gables in the alley behind are there too.",
+      "where": [
+        4.89603,
+        52.36679
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-kleine-komedie-street-before.jpg",
+          "alt": "One long brick block with six arches",
+          "caption": "Along the Amstel — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-kleine-komedie-street-after.jpg",
+          "alt": "A black hotel, then the theatre with its five arches, posters and iron porch",
+          "caption": "Along the Amstel — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-kleine-komedie-before.jpg",
+          "alt": "A brick block with a sign",
+          "caption": "From the corner — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-kleine-komedie-after.jpg",
+          "alt": "Hotel, theatre and corner house, each with its own front",
+          "caption": "From the corner — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Huis Marseille gets its two real fronts",
+      "text": "The photography museum on the Keizersgracht fills two very different canal houses: a brown brick one with a cream neck gable, and a stone one with tall pilasters, garlands and a high gable. Both now have their real windows, door cases and stoops.",
+      "where": [
+        4.88502,
+        52.36766
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-huis-marseille-before.jpg",
+          "alt": "A plain stone foot with a dark slab for a door",
+          "caption": "On the Keizersgracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-huis-marseille-after.jpg",
+          "alt": "A brown brick house on a stone foot, with a stoop, iron rails and tall windows",
+          "caption": "On the Keizersgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-huis-marseille-street-before.jpg",
+          "alt": "A flat stone front with two dark slabs",
+          "caption": "From the other side — Before",
+          "guard": {
+            "target": [
+              0.24,
+              0,
+              0.24,
+              0.56
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-huis-marseille-street-after.jpg",
+          "alt": "A stone front with a cornice, tall windows, a door above its stoop and a red banner",
+          "caption": "From the other side — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Fifteen landmarks stand on the pavement again",
       "text": "Huis Marseille, the H'ART Museum, the Bijenkorf and twelve others had sunk into their streets, by up to a metre. Each one now stands at the height of the pavement in front of it, so the lowest steps and the foot of the walls are back.",
       "where": [

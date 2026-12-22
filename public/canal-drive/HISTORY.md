@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Heineken brewery, De Kleine Komedie and Huis Marseille from photos (2026-12-22)
+
+- `heineken-builder.ts`: brew house, glass entrance, fermenting hall, gable, silo block and roof letters, each a front of its own. The old model was
+  one red box with a floating sign and stood 35 cm too high.
+- `kleine-komedie-builder.ts`: six BAG pands that were one block. Theatre front, Hotel Oscar, the corner house, the narrow house, the twin stepped
+  gables and the theatre's second front in the Halvemaansteeg.
+- `huis-marseille-builder.ts`: Keizersgracht 399 is brown brick and 401 is sandstone; the old model had both in stone and too low.
+  Heights come from winter photos across the canal, because the trees hide the front in summer.
+- `shell-front-kit.ts` holds what they share. A 3DBAG shell with fronts drawn before it only closes when the shell steps back 0.4 m behind the
+  street line (`setBackShell`) and each front is a slab with its own back (`slabWall`).
+- Three far stand-ins have their own triangle cap, because the average for all landmarks is at its limit.
+
 ## Fifteen landmarks lifted out of the pavement (2026-12-22)
 
 - A hand-built model stands on the lowest ground near its centre, often a garden or a courtyard, so its doors can end up under the street.

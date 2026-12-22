@@ -611,15 +611,16 @@
   }
  },
  "heineken-experience-amsterdam": {
-  "sourceHash": "ed859c74479852cd",
+  "sourceHash": "3535b69fda81b815",
   "buildVersion": 2,
-  "bytes": 57900,
-  "triangles": 1891,
+  "bytes": 74148,
+  "triangles": 3224,
   "lod2": {
-   "sourceHash": "ed859c74479852cd",
+   "sourceHash": "3535b69fda81b815",
    "buildVersion": 6,
-   "bytes": 34492,
-   "triangles": 620
+   "bytes": 17324,
+   "triangles": 624,
+   "cap": 650
   }
  },
  "montelbaanstoren-amsterdam": {
@@ -850,12 +851,16 @@
   }
  },
  "kleine-komedie": {
+  "sourceHash": "3ab69cfd6d4d3fff",
+  "buildVersion": 2,
+  "bytes": 75112,
+  "triangles": 3233,
   "lod2": {
-   "sourceHash": "f5a1376d85fcade7",
+   "sourceHash": "3ab69cfd6d4d3fff",
    "buildVersion": 6,
-   "bytes": 2960,
-   "triangles": 36,
-   "cap": 600
+   "bytes": 12712,
+   "triangles": 353,
+   "cap": 360
   }
  },
  "de-balie": {
@@ -1297,15 +1302,16 @@
   }
  },
  "huis-marseille": {
-  "sourceHash": "fd2b9d0989d560f2",
+  "sourceHash": "10257c543d3a5049",
   "buildVersion": 2,
-  "bytes": 58884,
-  "triangles": 2161,
+  "bytes": 45484,
+  "triangles": 1757,
   "lod2": {
-   "sourceHash": "fd2b9d0989d560f2",
+   "sourceHash": "10257c543d3a5049",
    "buildVersion": 6,
-   "bytes": 7728,
-   "triangles": 252
+   "bytes": 10260,
+   "triangles": 300,
+   "cap": 300
   }
  },
  "ons-lieve-heer-op-solder": {

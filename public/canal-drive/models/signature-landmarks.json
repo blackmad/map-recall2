@@ -2178,7 +2178,7 @@
           4.891634499471685,
           52.35771184229546
         ],
-        "headingDegrees": 275.66,
+        "headingDegrees": 95.6,
         "lengthMetres": 96.73778031683932,
         "widthMetres": 44.705812770835806
       },
@@ -2187,30 +2187,52 @@
           4.891634499471685,
           52.35771184229546
         ],
-        "northOffsetDegrees": 185.66000000000003
+        "northOffsetDegrees": 0,
+        "source": "BAG 0363100012166152 (CC0) in native east/south metres above the pavement (0.87 m NAP); the street front and the gable are drawn from rectified Gemeente Amsterdam panoramas of 2025 (CC BY 4.0), roofs and back from 3DBAG LoD2.2 (CC BY 4.0)"
       },
       "groundAltitudeMetres": 0,
-      "facingOffsetDegrees": 90,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 33.1,
+      "materialOverrides": {
+        "brick": "#b5705a",
+        "ochre": "#b69672",
+        "greyBrick": "#805f50",
+        "copper": "#61524e",
+        "concrete": "#d08e68",
+        "stone": "#dcd6c8",
+        "white": "#efece4",
+        "frame": "#1d5648",
+        "slate": "#454a50",
+        "bronze": "#6f6353",
+        "pink": "#9a4a3a",
+        "green": "#168a45",
+        "red": "#c4262b",
+        "gold": "#e3d8bd",
+        "dark": "#22201f",
+        "glass": "#33424a",
+        "glassShop": "#46606a",
+        "canopyGlass": "#a9b8b8"
+      },
       "attribution": {
         "title": "Heineken Experience",
         "author": "Map Recall",
         "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/complexen/527808",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original manual facade details and regional massing. AHN5 2023 roof-plane samples calibrate rebuilt roof patch surfaces; no imported asset mesh. Current single BAG parent encloses three surviving historic fronts and low museum wings; surrounding 1990s residences/retail stay outside exact suppression. BAG nominal 1886 does not date all present parts: RCE identifies 1911–13/1925/1933–34."
+        "modifications": "Original texture-free geometry: the malt silo, brew house, glass entrance and hall of the Stadhouderskade front and the Ferdinand Bolstraat gable read from Gemeente Amsterdam panoramas of 2025; roofs and low buildings behind squared up from 3DBAG LoD2.2. The back is not visible from a street and stays plain."
       },
       "bagYear": 1886,
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -47.375,
-          -9.155273232863692e-7,
-          -25.049999237060547
+          -49.028221130371094,
+          -0.3000003695487976,
+          -25.123653411865234
         ],
         "max": [
-          49.630001068115234,
-          31.141000747680664,
-          20.096193313598633
+          49.305519104003906,
+          33.05000305175781,
+          24.309999465942383
         ]
       },
       "placement": {
@@ -2218,31 +2240,32 @@
           4.891634499471685,
           52.35771184229546
         ],
-        "altitudeMetres": 0,
-        "modelRotationDegrees": 275.6600000000001,
-        "facadeBearingDegrees": 5.660000000000025,
+        "altitudeMetres": -0.3000003695487976,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 95.60000000000002,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 97.00500106811523,
-        "heightMetres": 31.141001663207987,
-        "depthMetres": 45.14619255065918,
-        "depthCoverage": 1.0098506156700646
+        "widthMetres": 98.333740234375,
+        "heightMetres": 33.35000342130661,
+        "depthMetres": 49.43365287780762,
+        "depthCoverage": 1.105754482782965
       },
-      "triangles": 9659,
-      "bytes": 147968,
+      "triangles": 15536,
+      "bytes": 194004,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "ed859c74479852cd",
+        "sourceHash": "3535b69fda81b815",
         "buildVersion": 2,
-        "bytes": 57900,
-        "triangles": 1891
+        "bytes": 74148,
+        "triangles": 3224
       },
       "lod2": {
-        "sourceHash": "ed859c74479852cd",
+        "sourceHash": "3535b69fda81b815",
         "buildVersion": 6,
-        "bytes": 34492,
-        "triangles": 620
+        "bytes": 17324,
+        "triangles": 624,
+        "cap": 650
       }
     },
     "montelbaanstoren-amsterdam": {
@@ -5052,54 +5075,86 @@
         "widthMetres": 24.22524092603205
       },
       "groundAltitudeMetres": 0,
-      "facingOffsetDegrees": 270,
+      "surveyed": {
+        "anchor": [
+          4.896025822037456,
+          52.36678815648692
+        ],
+        "northOffsetDegrees": 0,
+        "source": "Six BAG pands (CC0) in native east/south metres above the pavement; the Amstel fronts and the Halvemaansteeg side drawn from rectified Gemeente Amsterdam panoramas of 2020 and 2022 (CC BY 4.0), roofs and party walls from 3DBAG LoD2.2 (CC BY 4.0) (scripts/landmarks/kleine-komedie-footprints.json)"
+      },
+      "facingOffsetDegrees": 0,
+      "heightMetres": 20.2,
+      "materialOverrides": {
+        "brick": "#867265",
+        "copper": "#34353b",
+        "ochre": "#6b5a50",
+        "red": "#8d5140",
+        "stone": "#e6e0d1",
+        "white": "#f3f0e8",
+        "concrete": "#8d8b86",
+        "slate": "#4b4f55",
+        "green": "#1f2d29",
+        "bronze": "#4a332a",
+        "pink": "#c22535",
+        "gold": "#d8ab4a",
+        "dark": "#1d1e20",
+        "glass": "#33404a",
+        "glassShop": "#4c6068"
+      },
       "attribution": {
         "title": "De Kleine Komedie",
         "author": "Map Recall",
         "sourceUrl": "https://www.dekleinekomedie.nl/over-de-kleine-komedie-q9t1",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free low-poly reconstruction guided by official venue imagery; approximate architectural details aligned to the OpenStreetMap building footprint."
+        "modifications": "Original texture-free geometry: the theatre front on the Amstel, Hotel Oscar, the corner house, the narrow house, the twin stepped gables and the theatre's second front in the Halvemaansteeg, read from Gemeente Amsterdam panoramas; roofs and party walls are the 3DBAG LoD2.2 shell."
       },
       "bagYear": 1788,
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -16.049999237060547,
-          0,
-          -12.312620162963867
+          -14.022268295288086,
+          -0.30000001192092896,
+          -19.542112350463867
         ],
         "max": [
-          18.291513442993164,
-          18.5,
-          12.312620162963867
+          13.291000366210938,
+          20.084999084472656,
+          16.604000091552734
         ]
       },
       "placement": {
         "anchor": [
-          4.896025930435051,
-          52.3667881633722
+          4.896025822037456,
+          52.36678815648692
         ],
-        "altitudeMetres": 0,
-        "modelRotationDegrees": 354.06110855527527,
-        "facadeBearingDegrees": 84.06110855527527,
-        "scale": 0.9831548842669796
+        "altitudeMetres": -0.30000001192092896,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 174.06110855527527,
+        "scale": 1
       },
       "extent": {
-        "widthMetres": 34.34151268005371,
-        "heightMetres": 18.5,
-        "depthMetres": 24.625240325927734,
-        "depthCoverage": 1.0165116789185717
+        "widthMetres": 36.1461124420166,
+        "heightMetres": 20.384999096393585,
+        "depthMetres": 27.313268661499023,
+        "depthCoverage": 1.1274714973896762
       },
-      "triangles": 1810,
-      "bytes": 48156,
+      "triangles": 11978,
+      "bytes": 162740,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "3ab69cfd6d4d3fff",
+        "buildVersion": 2,
+        "bytes": 75112,
+        "triangles": 3233
+      },
       "lod2": {
-        "sourceHash": "f5a1376d85fcade7",
+        "sourceHash": "3ab69cfd6d4d3fff",
         "buildVersion": 6,
-        "bytes": 2960,
-        "triangles": 36,
-        "cap": 600
+        "bytes": 12712,
+        "triangles": 353,
+        "cap": 360
       }
     },
     "de-balie": {
@@ -8441,30 +8496,46 @@
           4.885023211366768,
           52.367655981132486
         ],
-        "northOffsetDegrees": 93.19999999999999
+        "northOffsetDegrees": 0,
+        "source": "Two BAG pands (CC0) in native east/south metres above the pavement; both fronts drawn from rectified Gemeente Amsterdam panoramas of 2020-2022 (CC BY 4.0), roofs and party walls from 3DBAG LoD2.2 (CC BY 4.0) (scripts/landmarks/huis-marseille-footprints.json)"
       },
       "groundAltitudeMetres": 0,
-      "facingOffsetDegrees": 179.50081966245807,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 21.8,
+      "materialOverrides": {
+        "brick": "#73594e",
+        "greyBrick": "#80604f",
+        "stone": "#8f8272",
+        "concrete": "#857865",
+        "ochre": "#ddd3bb",
+        "white": "#eee9dc",
+        "green": "#20282a",
+        "red": "#b8282c",
+        "slate": "#4b4f55",
+        "gold": "#d8ab4a",
+        "dark": "#1d1e20",
+        "glass": "#33404a"
+      },
       "attribution": {
         "title": "Huis Marseille — two canal houses",
         "author": "Map Recall",
         "sourceUrl": "https://huismarseille.nl/en/history/the-house/",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free reconstruction of precisely scoped historic canal museum buildings using actual OpenStreetMap/current BAG geometry and official museum/architect exterior photographs. Original window, gable, doorcase and stair geometry; rear courtyard/lightwell rings and the OnsSolder public alley preserved. Foam light courts represented with low glass covers as described by its architect. Dimensions and ornament approximate."
+        "modifications": "Texture-free reconstruction. Both fronts, their gables, door cases and stoops measured on Gemeente Amsterdam panoramas (CC BY 4.0) of 2020-2022; roofs, party walls and backs from 3DBAG LoD2.2 (CC BY 4.0) and BAG (CC0)."
       },
       "bagYear": 1905,
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -6.829017639160156,
-          -1.9073486612342094e-7,
-          -15.93256950378418
+          -17.42756462097168,
+          -0.30000004172325134,
+          -7.758772850036621
         ],
         "max": [
-          6.571066856384277,
-          19.18996810913086,
-          16.954999923706055
+          16.47100067138672,
+          21.540000915527344,
+          6.951000213623047
         ]
       },
       "placement": {
@@ -8472,31 +8543,32 @@
           4.885023211366768,
           52.367655981132486
         ],
-        "altitudeMetres": 0,
-        "modelRotationDegrees": 183.20000000000005,
-        "facadeBearingDegrees": 273.20000000000005,
+        "altitudeMetres": -0.30000004172325134,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 93.69918033754192,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 32.887569427490234,
-        "heightMetres": 19.189968299865725,
-        "depthMetres": 13.400084495544434,
-        "depthCoverage": 1.0193989323618697
+        "widthMetres": 33.8985652923584,
+        "heightMetres": 21.840000957250595,
+        "depthMetres": 14.709773063659668,
+        "depthCoverage": 1.1190322688909893
       },
-      "triangles": 12785,
-      "bytes": 185740,
+      "triangles": 4535,
+      "bytes": 72028,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "fd2b9d0989d560f2",
+        "sourceHash": "10257c543d3a5049",
         "buildVersion": 2,
-        "bytes": 58884,
-        "triangles": 2161
+        "bytes": 45484,
+        "triangles": 1757
       },
       "lod2": {
-        "sourceHash": "fd2b9d0989d560f2",
+        "sourceHash": "10257c543d3a5049",
         "buildVersion": 6,
-        "bytes": 7728,
-        "triangles": 252
+        "bytes": 10260,
+        "triangles": 300,
+        "cap": 300
       }
     },
     "ons-lieve-heer-op-solder": {

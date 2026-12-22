@@ -3381,9 +3381,14 @@
       "version": "585e89069862f830",
       "dateSource": "asset-update"
     },
+    "escape-rembrandtplein.lod1": {
+      "updatedAt": "2026-12-22T18:50:47.073Z",
+      "version": "9faa46b8f15c8345",
+      "dateSource": "asset-update"
+    },
     "escape-rembrandtplein.lod2": {
-      "updatedAt": "2026-12-22T15:52:25.917Z",
-      "version": "d765f23794617a16",
+      "updatedAt": "2026-12-22T18:52:37.853Z",
+      "version": "b13474322d470be9",
       "dateSource": "asset-update"
     },
     "europarking-marnixstraat": {
@@ -4657,18 +4662,18 @@
       "dateSource": "asset-update"
     },
     "heineken-experience-amsterdam": {
-      "updatedAt": "2026-12-13T19:09:29.820Z",
-      "version": "ed859c74479852cd",
+      "updatedAt": "2026-12-22T19:45:23.173Z",
+      "version": "3535b69fda81b815",
       "dateSource": "asset-update"
     },
     "heineken-experience-amsterdam.lod1": {
-      "updatedAt": "2026-12-13T21:26:32.106Z",
-      "version": "902cbec75b9bc7dd",
+      "updatedAt": "2026-12-22T19:47:57.697Z",
+      "version": "c2529ce8a1905dfd",
       "dateSource": "asset-update"
     },
     "heineken-experience-amsterdam.lod2": {
-      "updatedAt": "2026-12-13T21:26:33.699Z",
-      "version": "38dea1669ab4cc56",
+      "updatedAt": "2026-12-22T19:50:08.589Z",
+      "version": "09380a74b5928161",
       "dateSource": "asset-update"
     },
     "heinekenplein-block": {
@@ -5767,18 +5772,18 @@
       "dateSource": "asset-update"
     },
     "huis-marseille": {
-      "updatedAt": "2026-12-13T21:28:25.231Z",
-      "version": "fd2b9d0989d560f2",
+      "updatedAt": "2026-12-22T20:14:44.861Z",
+      "version": "10257c543d3a5049",
       "dateSource": "asset-update"
     },
     "huis-marseille.lod1": {
-      "updatedAt": "2026-12-13T22:08:44.244Z",
-      "version": "21e9cc80fb453ae0",
+      "updatedAt": "2026-12-22T20:03:07.629Z",
+      "version": "f891125fe6a49cfd",
       "dateSource": "asset-update"
     },
     "huis-marseille.lod2": {
-      "updatedAt": "2026-12-13T22:08:57.005Z",
-      "version": "299a7907650aef57",
+      "updatedAt": "2026-12-22T20:03:25.857Z",
+      "version": "38b0b53592d6b987",
       "dateSource": "asset-update"
     },
     "huis-met-de-hoofden": {
@@ -6912,13 +6917,18 @@
       "dateSource": "asset-update"
     },
     "kleine-komedie": {
-      "updatedAt": "2026-12-22T15:51:41.205Z",
-      "version": "f5a1376d85fcade7",
+      "updatedAt": "2026-12-22T20:02:39.745Z",
+      "version": "3ab69cfd6d4d3fff",
+      "dateSource": "asset-update"
+    },
+    "kleine-komedie.lod1": {
+      "updatedAt": "2026-12-22T20:03:07.477Z",
+      "version": "b15a12ee52e65d4f",
       "dateSource": "asset-update"
     },
     "kleine-komedie.lod2": {
-      "updatedAt": "2026-12-22T15:52:06.705Z",
-      "version": "36ce8dbdefad9415",
+      "updatedAt": "2026-12-22T20:03:08.653Z",
+      "version": "b8a1feb6b630e29c",
       "dateSource": "asset-update"
     },
     "kleine-trippenhuis": {
