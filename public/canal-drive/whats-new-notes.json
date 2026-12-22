@@ -73,6 +73,7 @@
           "alt": "Albert Heijn shopfront with an empty grey room and two blue stickers behind the glass",
           "caption": "Karel du Jardinstraat — Before",
           "guard": {
+            "after": "whats-new/2026-12-22-ah-karel-du-jardin-after.jpg",
             "target": [
               0.4,
               0.33,
@@ -84,15 +85,7 @@
         {
           "src": "whats-new/2026-12-22-ah-karel-du-jardin-after.jpg",
           "alt": "The same shopfront with lit shelves of groceries and a fruit counter behind the glass",
-          "caption": "Karel du Jardinstraat — After",
-          "guard": {
-            "target": [
-              0.4,
-              0.33,
-              0.27,
-              0.2
-            ]
-          }
+          "caption": "Karel du Jardinstraat — After"
         }
       ]
     },
