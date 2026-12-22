@@ -75,7 +75,7 @@ import { hostFrontRunM, runAccentHex, hostGroundFloor, hostPuiOn, shopHostOn, HO
 import { nearRoomsOn, PANE_SUFFIX } from './nearRooms.js';
 import { cornerWrap, shopCornerWrapOn, WRAP_POINT_M, WRAP_REACH_M } from './shopCornerWrap.js';
 import { MODEL_FRONT_SUFFIX, modelFrontsOn } from './modelFronts.js';
-import { RETAIL_BAY_SUFFIX, bayFronts } from './retailBays/mesh.js';
+import { BAY_INSET_M, BAY_ROOM_CLEAR_M, RETAIL_BAY_SUFFIX, bayFronts } from './retailBays/mesh.js';
 import { CHAMFER_FRONT_MIN_M, cornerEnd, cornerMeetOn } from './cornerMeet.js';
 import { CHAIN_UNIT_MIN_M, chainFrontOnceOn, chainUnitsBeside, chainUnitsOn } from './chainFrontOnce.js';
 import { UNIT } from './groundFloor/units.js';
@@ -87,6 +87,7 @@ import { CHAIN_TEMPLATES, TEMPLATE_LOOKS } from './retailTemplates.js';
 import { CORNICE_DROP_M, CORNICE_TOP_GAP_M, corniceOverShopBoard, shopCorniceRuleOn } from './shopCornice.js';
 import { shop3dInteriorsOn, shopInteriorsOn } from './shopProps/flags.js';
 import { ROOM, roomTemplate } from './shopProps/interiors.js';
+import { KIT_DEPTH_M, inBay, roomKitOn } from './roomKit/slots.js';
 import type { GroundFloorDraw } from './groundFloor/types.js';
 import type { RedLightFront } from './groundParts/redLightFront.js';
 import type { BikeClass } from './retailBikes.js';
@@ -305,6 +306,8 @@ export type Chunk = {
    */
   thin?: Uint8Array;
   ranges: VertexRange[];
+  /** `?roomKit=1`: the shop rooms the shared kit draws behind this chunk's walls (roomKit/slots.ts). */
+  kitRooms?: readonly import('./roomKit/slots.js').KitRoom[];
   vertexCount: number;
   quadCount: number;
   wallCount: number;
@@ -935,7 +938,7 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
     const end = (bay: number, side: 0 | 1) => { const c = bays[bay][side]; const p = fparts.find(q => q.t0 <= c + 1e-6 && q.t1 >= c - 1e-6); return !!p && frontRoomJoin!(p.e, c - p.t0, side ? 1 : -1, key); };
     return [end(rooms[0], 0), end(rooms[rooms.length - 1], 1)] as [boolean, boolean];
   })() : undefined;
-  const placed = rooms.length ? { ...placed0, rooms, ...(roomOpen && (roomOpen[0] || roomOpen[1]) ? { roomOpen } : {}), ...(roomTier && shop3dInteriorsOn() ? { roomTier } : {}), ...(roomClipOn() ? { roomDepthM: (r0: number, r1: number) => roomDepthIn(e, r0, r1, ring, ROOM.depthM) } : {}) } : placed0;
+  const placed = rooms.length ? { ...placed0, rooms, ...(roomOpen && (roomOpen[0] || roomOpen[1]) ? { roomOpen } : {}), ...(roomTier && shop3dInteriorsOn() ? { roomTier } : {}), ...(roomClipOn() ? { roomDepthM: (r0: number, r1: number) => roomDepthIn(e, r0, r1, ring, roomKitOn() ? KIT_DEPTH_M : ROOM.depthM) } : {}) } : placed0;
   // `?noEmptyBoard=1` (note 4c8f913e): an unnamed front's blank band is drawn in the pand's wall colour, so it needs it.
   const tris0 = retailFrontTris(front.brand ? { ...placed, brand: front.brand, ...(b.wallHex ? { wallHex: b.wallHex } : {}) } : noEmptyBoardOn() && b.wallHex ? { ...placed, wallHex: b.wallHex } : placed, e, s0, s1, base, groundM);
   // Lane storefront-20261217 (frontFit.ts clipTrisAlong): nothing of the front past its run's ends, but where a span
@@ -2038,7 +2041,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
           if (businessRoomProbe.sink && shell && rooms && ri >= 0 && mode === 'walls') businessRoomProbe.sink(b.id, internalWalls(rooms, ri, shell.sides));
           // A curve's facet glass reaching its quad's end joins the next facet's room: no side wall at the joint.
           if (shell && minM !== undefined) { if (a0 < q.along0 * q.e.len + 0.05) shell.sides[0] = false; if (a1 > q.along1 * q.e.len - 0.05) shell.sides[1] = false; }
-          const depth = depthClip ? roomDepthIn(fr, shell?.r0 ?? a0, shell?.r1 ?? a1, ringAll, ROOM.depthM, q.e) : undefined;
+          const depth = depthClip ? roomDepthIn(fr, shell?.r0 ?? a0, shell?.r1 ?? a1, ringAll, roomKitOn() ? KIT_DEPTH_M : ROOM.depthM, q.e) : undefined;
           // Note f80c544f (cellUnits.ts, `?cellUnits=0`): on a pand of several businesses the cell's room is its unit's.
           const unit = unitsOn ? unitOfCell(fr.x0 + fr.ux * (a0 + a1) / 2, fr.y0 + fr.uy * (a0 + a1) / 2, f.units, toLocal) : null;
           const cellInput = unit && !(unit.template === f.template && (unit.word ?? '') === (f.word ?? '')) ? { template: unit.template as RetailTemplate, seed: b.id, ...(unit.word ? { word: unit.word } : {}), ...(input.roomTier ? { roomTier: input.roomTier } : {}) } : input;
@@ -2064,7 +2067,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         if (onlyTile !== undefined && tile !== onlyTile) continue;
         const own = panes.filter(o => o.e === g.e).map(o => [o.a0, o.a1] as [number, number]).sort((p, q) => p[0] - q[0]);
         const shell = oneRoomOn() ? roomShell(own, () => true, own.findIndex(o => o[0] === g.a0), roomGlassOn() ? ROOM_JOIN_PIER_M : undefined) : undefined;
-        const depth = roomClipOn() ? roomDepthIn(fr, shell?.r0 ?? g.a0, shell?.r1 ?? g.a1, ringAll, ROOM.depthM, g.e) : undefined;
+        const depth = roomClipOn() ? roomDepthIn(fr, shell?.r0 ?? g.a0, shell?.r1 ?? g.a1, ringAll, roomKitOn() ? KIT_DEPTH_M : ROOM.depthM, g.e) : undefined;
         const tris = shopCellFillTris(input, fr, g.a0, g.a1, base, z0, z1, 200 + g.k, shell, depth) as SignTri[];
         if (tile !== undefined) for (const t of tris) t.paneTile = tile;
         specTris.push(...tris);
@@ -2131,7 +2134,15 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     if (mode === 'walls' && b.retailBays?.length && b.lid) {
       for (const bf of bayFronts(b.retailBays, b.retailFront, origin)) {
         const e = bf.edge as Edge;
-        const drawn = retailFrontOn(bf.front as NonNullable<MeshBuilding['retailFront']>, b, [e], [e], b.minHeightM + bf.y0, bf.groundM, origin, undefined, undefined, false);
+        // The model's lined void bounds the room, and so do the pand's walls behind it; the front wall itself, near the bay's own line, does not.
+        const own = b.retailBays[bf.pandBay], voidM = Math.min(own.depthM, own.clearM ?? Infinity) - BAY_INSET_M - BAY_ROOM_CLEAR_M;
+        const off = (x: number, y: number): number => Math.abs((x - e.x0) * e.nx + (y - e.y0) * e.ny), behind = edges.filter(w => !w.hole && !(off(w.x0, w.y0) < 1 && off(w.x1, w.y1) < 1));
+        // The front's own frame may stand behind the bay's line (a recessed pui): the void is measured from the line.
+        const drawn = inBay({ id: `${b.id}${RETAIL_BAY_SUFFIX}`, limits: (fr, r0, r1) => {
+          const dx = e.x0 - fr.x0, dy = e.y0 - fr.y0, at = dx * fr.ux + dy * fr.uy, back = Math.max(0, dx * fr.nx + dy * fr.ny);
+          return { a0: at + BAY_ROOM_CLEAR_M, a1: at + e.len - BAY_ROOM_CLEAR_M, depthM: Math.min(voidM - back, roomDepthIn(fr, r0, r1, behind, KIT_DEPTH_M)) };
+        } },
+          () => retailFrontOn(bf.front as NonNullable<MeshBuilding['retailFront']>, b, [e], [e], b.minHeightM + bf.y0, bf.groundM, origin, undefined, undefined, false));
         for (const t of drawn.tris) sign.push({ ...t, tag: 'bay' });
       }
     }

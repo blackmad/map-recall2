@@ -3,6 +3,68 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Every window above a shop is back",
+      "text": "Many houses with a shop on the ground floor had lost the last window of each floor above it: only the white frame was left on the wall. The windows are there again, on more than half of the shop houses in the centre.",
+      "where": [
+        4.882579,
+        52.380972
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-upstairs-windows-before.jpg",
+          "alt": "A coffee bar with two windows above it and an empty white frame on the brick beside them",
+          "caption": "Willemsstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-upstairs-windows-after.jpg",
+          "alt": "The same coffee bar with three windows above it",
+          "caption": "Willemsstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Look inside the shops",
+      "text": "Shops, cafés and restaurants have new, brighter interiors: shelves of books, laid tables, bikes on the workbench. There are about 60 kinds, and you can look in through the glass door too. They are there sooner as well, together with the front they belong to.",
+      "where": [
+        4.891486,
+        52.374776
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-shop-interiors-bikes-before.jpg",
+          "alt": "A bike shop with a dim, brown interior and a black door",
+          "caption": "Black Bikes, Nieuwezijds Voorburgwal — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-interiors-bikes-after.jpg",
+          "alt": "The same shop, brightly lit: red bikes in the window, wheels and tools on an orange wall, the shop seen through its glass door",
+          "caption": "Black Bikes, Nieuwezijds Voorburgwal — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-interiors-orvieto-before.jpg",
+          "alt": "A restaurant window with lamps in front of a black hole",
+          "caption": "Ristorante Orvieto, Nieuwendijk — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-interiors-orvieto-after.jpg",
+          "alt": "The same window with wine racks, a kitchen hatch and orange lamps",
+          "caption": "Ristorante Orvieto, Nieuwendijk — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-shopfronts-in-openings-before.jpg",
+          "alt": "A furniture shop with dim lamps behind black glass",
+          "caption": "Mobilia, Utrechtsestraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-shopfronts-in-openings-after.jpg",
+          "alt": "The same shop with sofas, lamps and pictures, seen through the window and the door",
+          "caption": "Mobilia, Utrechtsestraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The Esso on the Marnixstraat",
       "text": "The petrol station in front of the Europarking garage is there now: the red and white canopy, all seven pumps, the shop with the piano showroom beside it, and the garage's glass stair tower.",
       "where": [

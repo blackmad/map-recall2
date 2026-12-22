@@ -1,5 +1,59 @@
 # Canal Recall — what is built
 
+## Upstairs windows above shops are back (2026-12-22)
+
+"No half windows beside shopfronts" (this morning, `partyWallStoreys.ts` cutColumns) draws a house window plain where a shopfront ends in the middle of it.
+The end of the wall counted as such an end. A house with an odd number of windows has two windows to a cell, so its last cell stops half-way at the
+corner, and the last window of every storey was bricked up with its white frame left standing: 2,809 of the first 5,433 shop pands from the centre out.
+A piece that ends with the wall is no longer cut (`WALL_END_M`). Far shells carry it from the next world compile.
+
+## Chain branches that share a building get their logo (2026-12-22)
+
+Notes 742b1c63 ("why this sign?") and 8f3de6a5 (logos for local chains). 127 branches of some 65 chains whose board, colours and logo we have (Starbucks,
+Lidl, Domino's, Zeeman) were lettered in plain type: the data builder writes a shop with a building of its own as '@starbucks', a unit in a shared building
+as 'STARBUCKS'. `chainWords.ts` turns such a name into its chain when the shop templates are installed, if the shop is of the chain's own family (a bar called
+Hermes stays a bar; Bloem and Coco are left out as ordinary names). Compiled world cells carry the old words until the next world compile.
+
+## Room kit: every shop, on by default (2026-12-22)
+
+David on a card: convert every shop, after a ride on their Mac. That ride (M4 Pro, two rounds): shops at the start drawn 4.5 s after it appears, 11.7 s before;
+the typical frame 9 ms either way; the worst single frame longer with the kit (0.4-0.5 s against 0.23), since then spread over frames (`warm`, `NEW_MESHES`)
+but not timed again. `?roomKit=0` draws the rooms of before.
+
+- **Every trade:** about 60 kinds in `plans.ts` over 16 packs. `scripts/room-kit/coverage.ts` lists what has none: four single shops.
+- **Slanted plots (`fit.ts`):** 71 shops on three test streets were refused, nearly all because one side wall leaves the street at a slant and a square
+  room takes the corner's depth. The depth is now read every 15 cm along the glass, and a side wall may follow the slant (`tl`, `tr`). With this and
+  `noteRoomWaits` (only a building whose walls still show a waiting pane builds a rooms chunk) those streets build no room chunk; the Kalverstraat ride built 74.
+- **Hand-made buildings:** the kit furnishes their open bays too (`inBay`). A room stands inside the model's lined void, so a bay beside its opening shows as a
+  strip of black: PR 617 moves the 753 bays that were (`scripts/retail-bays/build.ts`). The mesher reads them as written; don't correct for it twice.
+- **Doors:** a shop's door was a near-black panel. Its leaf is now a frame round glass (`kitDoor`), and shows the room behind it or an aisle of its own.
+- **Shallow bays** (0.6-1.5 m, some 50) get a back wall and lamps: a lit window, no longer a dark hole.
+
+## Room kit: restaurants and bars (2026-12-22)
+
+David on Mamas & Tapas: "sit down restaurants, don't have an order sign, menu looks like a digital display". A restaurant now has laid tables, benches along
+the wall, a back bar and a kitchen hatch, and nowhere to order. Tapas, pizza, Japanese, Asian, Indian and grill rooms share that floor and differ in their
+back wall, lamps and colours (`trades/cuisine.ts`); brown cafes, cocktail and queer bars share a bar (`trades/bar.ts`). What a kind is furnished with moved
+out of `layout.ts` into `plans.ts`, so a kind can use several module files. The menu case by the door (every template that has one, switch or no switch) is a
+paper card in a wooden frame, no longer a lit box.
+
+## Room kit: shop interiors from shared goods, a pilot behind `?roomKit=1` (2026-12-22)
+
+David asked for shops that look better and load faster. Off by default until David has seen it.
+
+- **Why today's rooms look dark:** their colours are pulled toward glass-dark (`glassTone`) and shaded as an outside wall. **Why they come late:** each
+  room is a second worker job that lays the whole block's walls out again; on the Kalverstraat those jobs are 82 % of the workers' time.
+- **The kit** (`src/canalRecall/roomKit/`): 31 modules (a wall of shoes, a rail of shirts, a sweet barrel, a cafe bar) modelled once in code at three levels,
+  their light baked into the vertices, one file a trade (`npx tsx scripts/room-kit/build.ts` -> `public/canal-drive/room-kit/`). A shop is a recipe:
+  palette row, layout, seed (`layout.ts`). `layer.ts` draws every module as one instanced mesh a level.
+- **No second job:** the walls chunk records each window bay (`shopSlot.ts`, `slots.ts`) and the rooms travel with it (`Chunk.kitRooms`), so a room is there
+  when its wall is. `threeBuildingMesh.ts` and `retailFront.ts` draw neither pane nor room for such a bay. Rooms are up to 4.5 m deep, not 2.4.
+- **Far view, tested both ways** (`scripts/room-kit/far-test.mjs`): a 256x128 picture projected on the room box against the kit's own simple level at 15, 25
+  and 40 m. The picture stretches whatever stands in front of the walls as soon as the shop is seen aslant, which on a street is always. Simple 3D won.
+- **Measured** (`scripts/room-kit/cost.mjs`, cloud, drawing off, 60 s from the ride's start and down the Kalverstraat): worker time 165 s today, 132 s with four
+  trades, 27 s with no room jobs left; the first interiors 32 s, 32 s and 20 s after the ride appears. Riding, today's rooms drew 82 m ahead of the rider;
+  the kit's were all in before the ride began. At most 490,000 triangles in 18 draws, four shops at full detail. Not yet timed on a real graphics card.
+- Gotcha: a new flag has to be in every bundle that can start the worker pool (`build:canal-3d` too): phones ignored the switch until it was.
 ## The Esso on the Marnixstraat (2026-12-22)
 
 David: "can you correctly model this esso?" The station in front of Europarking (Marnixstraat 250) had no canopy or pumps, and its shop pand

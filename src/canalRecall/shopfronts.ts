@@ -8,6 +8,7 @@
 // stamps `shopKind` (a shopfront) or `shopQuiet` (no shop) onto each feature, so the mesh
 // builder, which runs in a worker, needs nothing but the feature.
 
+import { withChainWords } from './chainWords.js';
 import type { ShopKind } from './bayTextures.js';
 
 /**
@@ -167,7 +168,7 @@ export function withoutStaleLabels<T extends { text: string; lngLat: [number, nu
 }
 
 export function setShopTemplates(data: ShopTemplateExtract | null): void {
-  templates = data && Array.isArray(data.templates) && data.buildings ? data : null;
+  templates = data && Array.isArray(data.templates) && data.buildings ? withChainWords(data) : null;
   darkReads = new Set(templates?.dark ?? []);
   neutralReads = new Set(templates?.neutral ?? []); quietReads = new Set(templates?.quiet ?? []);
   fsqRows = new Set(templates?.fsq ?? []);

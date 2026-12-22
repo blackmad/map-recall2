@@ -27,6 +27,8 @@ const MAX_FILE_BYTES = 25 * 1024 * 1024;
 
 const target = JSON.parse(fs.readFileSync('firebase.json', 'utf8')).hosting.find((h) => h.target === 'canalrecall');
 if (!target) throw new Error('firebase.json has no canalrecall hosting target');
+// The shop interiors' goods (canal-drive/room-kit/*.bin, 11 MB): Cloudflare compresses by Content-Type and an unknown binary is not on its list.
+target.headers = [...(target.headers ?? []), { source: '/canal-drive/room-kit/**', headers: [{ key: 'Content-Type', value: 'application/x-protobuf' }] }];
 if (!fs.existsSync(path.join(src, 'index.html'))) throw new Error(`${src}/index.html missing: run the site build and assemble-canalrecall-site first`);
 
 fs.rmSync(out, { recursive: true, force: true });
