@@ -2,14 +2,27 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
-  nextTrend,
-  addressLine, assistFor, coolness, dealTicket, decodeCorners, directions, gradeFor, nextHelp, pickStand,
-  roundSummary, sayDirections, seededRandom, STANDS, warmthOf, type DeliveryCornersFile, type RouteSample,
+  dealOrder, decodeCorners, gradeFor, metresBetween, nextHelp, pathFromRider, pickStand, routeWay, sayFromHere, sayWay, seededRandom,
+  SHIFT_DOORS, shiftSummary, signPosts, STANDS, streetWeights, warmthOf, wayTrouble,
+  type DeliveryCornersFile, type Order, type RouteSample, type StreetKnowledge, type WaySay,
 } from './delivery.ts';
 
 const file = JSON.parse(readFileSync('public/data/extracts/amsterdam/delivery-corners.json', 'utf8')) as DeliveryCornersFile;
 const corners = decodeCorners(file);
-const say = { corner: (s: string, c: string) => `${s}, corner ${c}`, inBuurt: (s: string, b: string) => `${s}, in ${b}` };
+const weights = streetWeights(corners);
+const NEW_RIDER: StreetKnowledge = { mastery: {}, due: {} };
+
+/** A whole shift, each bag dealt from the last door. */
+function shift(from: { lat: number; lng: number }, knowledge: StreetKnowledge, seed: number): Order[] {
+  const rand = seededRandom(seed), used = new Set<string>(), out: Order[] = [];
+  let at = from;
+  for (let index = 0; index < SHIFT_DOORS; index++) {
+    const order = dealOrder({ corners, weights, at, index, knowledge, used, rand });
+    if (!order) break;
+    out.push(order); used.add(order.street); used.add(order.cross); at = order;
+  }
+  return out;
+}
 
 test('the extract decodes into corners of two named streets around every stand', () => {
   assert.ok(corners.length > 500, `${corners.length} corners`);
@@ -21,101 +34,131 @@ test('the extract decodes into corners of two named streets around every stand',
   assert.deepEqual(decodeCorners({ ...file, version: 99 }), []);
 });
 
-test('a fresh profile still gets four orders, all new and at Apprentice', () => {
-  const ticket = dealTicket(corners, STANDS[0], { mastery: {}, due: {} }, seededRandom(1));
-  assert.equal(ticket.length, 4);
-  assert.ok(ticket.every(order => order.familiarity === 'new' && assistFor(order) === 'apprentice' && order.form === 'buurt'));
-  assert.equal(new Set(ticket.map(o => o.street)).size, 4);
-});
-
-test('a ticket mixes one due, two half known and one new street next to a known one', () => {
-  const stand = STANDS[0];
-  const nearby = corners.filter(c => Math.hypot((c.lat - stand.lat) * 111, (c.lng - stand.lng) * 68) < 1.0);
-  const names = [...new Set(nearby.flatMap(c => [c.a, c.b]))].sort();
-  const mastery: Record<string, number> = {};
-  const due: Record<string, true> = {};
-  names.slice(0, 6).forEach(n => { mastery[n] = 0.4; });
-  names.slice(6, 14).forEach(n => { mastery[n] = 0.9; });
-  due[names[14]] = true; mastery[names[14]] = 0.5;
-  const ticket = dealTicket(corners, stand, { mastery, due }, seededRandom(7));
-  assert.equal(ticket.length, 4);
-  const kinds = ticket.map(o => o.familiarity);
-  assert.equal(kinds.filter(k => k === 'due').length, 1, kinds.join());
-  assert.ok(kinds.filter(k => k === 'half').length >= 1, kinds.join());
-  const fresh = ticket.find(o => o.familiarity === 'new');
-  if (fresh) assert.notEqual(mastery[fresh.cross] ?? 0, 0, 'the new street is dealt at a corner the rider knows');
-  for (let i = 0; i < ticket.length; i++) for (let j = i + 1; j < ticket.length; j++) {
-    const d = Math.hypot((ticket[i].lat - ticket[j].lat) * 111_320, (ticket[i].lng - ticket[j].lng) * 68_000);
-    assert.ok(d >= 140, `${ticket[i].street} and ${ticket[j].street} are ${d.toFixed(0)} m apart`);
+test('every stand deals a new rider a full shift, near doors first, no street twice', () => {
+  for (const stand of STANDS) for (let seed = 1; seed <= 20; seed++) {
+    const orders = shift(stand, NEW_RIDER, seed);
+    assert.equal(orders.length, SHIFT_DOORS, `${stand.name} seed ${seed}`);
+    assert.ok(metresBetween(stand, orders[0]) <= 420, 'the first door is close by');
+    const names = orders.flatMap(o => [o.street, o.cross]);
+    assert.equal(new Set(names).size, names.length, names.join());
+    assert.ok((weights.get(orders[0].cross) ?? 0) >= 5, `${orders[0].cross}: a new rider's first corner is on a big street`);
   }
-  // The same seed deals the same ticket.
-  assert.deepEqual(dealTicket(corners, stand, { mastery, due }, seededRandom(7)), ticket);
 });
 
-test('an address reads the way a resident says it', () => {
-  assert.equal(addressLine({ street: 'Elandsgracht', cross: 'Prinsengracht', buurt: 'Jordaan', form: 'corner' }, say), 'Elandsgracht, corner Prinsengracht');
-  assert.equal(addressLine({ street: 'Tuinstraat', cross: 'Eerste Tuindwarsstraat', buurt: 'Jordaan', form: 'buurt' }, say), 'Tuinstraat, in Jordaan');
+test('a shift asks for what is due first and is repeatable by its seed', () => {
+  const stand = STANDS[0];
+  const near = corners.filter(c => { const d = metresBetween(c, stand); return d > 240 && d < 400; });
+  const due = near[0].a;
+  const knowledge = { mastery: { [due]: 0.5 }, due: { [due]: true as const } };
+  assert.equal(shift(stand, knowledge, 7)[0].street, due);
+  assert.deepEqual(shift(stand, knowledge, 7), shift(stand, knowledge, 7));
+});
+
+test('no corner in reach deals nothing', () => {
+  assert.equal(dealOrder({ corners, weights, at: { lat: 52.5, lng: 5 }, index: 0, knowledge: NEW_RIDER, used: new Set(), rand: seededRandom(1) }), null);
 });
 
 test('warmth cools with detour and help, never with time', () => {
-  assert.equal(warmthOf({ riddenM: 1200, shortestM: 1000 }), 'hot');
   assert.equal(warmthOf({ riddenM: 1300, shortestM: 1000 }), 'hot');
   assert.equal(warmthOf({ riddenM: 1800, shortestM: 1000 }), 'warm');
   assert.equal(warmthOf({ riddenM: 2600, shortestM: 1000 }), 'cold');
-  assert.equal(warmthOf({ riddenM: 1000, shortestM: 1000, askedWay: true }), 'warm');
-  assert.equal(warmthOf({ riddenM: 1800, shortestM: 1000, askedWay: true }), 'cold');
-  assert.equal(warmthOf({ riddenM: 900, shortestM: 1000, shownRoute: true }), 'cold');
-  assert.equal(coolness({ riddenM: 1000, shortestM: 1000 }), 0);
-  assert.equal(coolness({ riddenM: 5000, shortestM: 1000 }), 1);
-  assert.ok(coolness({ riddenM: 1300, shortestM: 1000 }) > 0.33 - 1e-9 && coolness({ riddenM: 1300, shortestM: 1000 }) < 0.34);
+  assert.equal(warmthOf({ riddenM: 1000, shortestM: 1000, help: ['ask'] }), 'hot');
+  assert.equal(warmthOf({ riddenM: 1000, shortestM: 1000, help: ['ask', 'area'] }), 'warm');
+  assert.equal(warmthOf({ riddenM: 900, shortestM: 1000, help: ['ask', 'area', 'needle'] }), 'cold');
 });
 
-test('grades: hot is clean, warm or asked is hard, shown or Apprentice is exposure', () => {
-  assert.equal(gradeFor('hot', {}, 'courier'), 'clean');
-  assert.equal(gradeFor('warm', {}, 'courier'), 'hard');
-  assert.equal(gradeFor('warm', { askedWay: true }, 'courier'), 'hard');
-  assert.equal(gradeFor('cold', {}, 'courier'), 'exposure');
-  assert.equal(gradeFor('cold', { shownRoute: true }, 'courier'), 'exposure');
-  assert.equal(gradeFor('hot', {}, 'apprentice'), 'exposure');
-  assert.equal(nextHelp([]), 'buurt');
-  assert.equal(nextHelp(['buurt']), 'ask');
-  assert.equal(nextHelp(['buurt', 'ask', 'show']), null);
+test('a street found without the needle is recalled; with it, only shown', () => {
+  assert.equal(gradeFor('hot', [], 'half'), 'clean');
+  assert.equal(gradeFor('hot', [], 'new'), 'hard', 'a first meeting is found by directions, not from memory');
+  assert.equal(gradeFor('cold', [], 'known'), 'hard');
+  assert.equal(gradeFor('hot', ['ask'], 'known'), 'hard');
+  assert.equal(gradeFor('cold', ['ask', 'area', 'needle'], 'known'), 'exposure');
+  assert.equal(nextHelp([]), 'ask');
+  assert.equal(nextHelp(['ask']), 'area');
+  assert.equal(nextHelp(['ask', 'area', 'needle']), null);
 });
 
-test('asking the way names the turns ahead (y points south)', () => {
-  const samples: RouteSample[] = [];
-  // East along A for 80 m, then south (a right turn) along B for 80 m, then east (a left turn) along C.
-  for (let i = 0; i <= 10; i++) samples.push({ x: i * 8, y: 0, name: 'A' });
-  for (let i = 1; i <= 10; i++) samples.push({ x: 80, y: i * 8, name: 'B' });
-  for (let i = 1; i <= 10; i++) samples.push({ x: 80 + i * 8, y: 80, name: 'C' });
-  const steps = directions(samples, 8);
-  assert.deepEqual(steps.map(s => [s.turn, s.name]), [['right', 'B'], ['left', 'C']]);
-  const words = sayDirections(steps, {
-    left: n => `left onto ${n}`, right: n => `right onto ${n}`, straight: n => `straight on into ${n}`, then: ', then ', arrive: "you're there",
-  });
-  assert.equal(words, "right onto B, then left onto C, then you're there");
+const say: WaySay = {
+  start: (how, n) => n ? `${{ straight: 'straight on', left: 'left', right: 'right', back: 'turn round and go' }[how]} along ${n}` : how === 'back' ? 'turn round' : '',
+  turn: (turn, n) => `${turn === 'straight' ? 'straight on into' : `${turn} onto`} ${n}`.trim(),
+  off: n => `It is off ${n}.`, past: n => `Where ${n} ends.`, here: how => how === 'back' ? 'Behind you.' : 'Ahead.', arrive: 'you are there', then: ', then ', corner: 'At the corner.',
+};
+/** A route as legs [street, dx, dy] of 8 m samples. */
+const ride = (...legs: Array<[string, number, number]>): RouteSample[] => {
+  const out: RouteSample[] = [{ x: 0, y: 0, name: legs[0][0] }];
+  for (const [name, dx, dy] of legs) {
+    const { x, y } = out[out.length - 1], n = Math.round(Math.hypot(dx, dy) / 8);
+    for (let i = 1; i <= n; i++) out.push({ x: x + dx * i / n, y: y + dy * i / n, name });
+  }
+  return out;
+};
+
+test('the way names every turn with its side, and leaves the door to the signs (y points south)', () => {
+  // East, then south (right), then east (left), and the door's street is off that one.
+  const way = routeWay(ride(['A', 160, 0], ['B', 0, 160], ['C', 160, 0], ['Doel', 0, -40]), 8, 0, 'Doel');
+  assert.deepEqual(way, { start: 'straight', first: 'A', steps: [{ turn: 'right', name: 'B' }, { turn: 'left', name: 'C' }], off: 'C', last: 'left', clear: true });
+  assert.equal(sayWay(way, say), 'Straight on along A, right onto B, then left onto C. It is off C.');
+  assert.equal(sayFromHere(way, 'Doel', say), 'Straight on along A, right onto B, then left onto C.');
 });
 
-test('a round sums its orders and the signs they earned', () => {
-  const order = (street: string) => ({ id: street, street, cross: 'X', buurt: 'J', lat: 0, lng: 0, familiarity: 'half' as const, form: 'corner' as const });
-  const summary = roundSummary([
+test('a street that only changes its name is no turn, and a short link is ridden through', () => {
+  const way = routeWay(ride(['A', 160, 0], ['A2', 160, 0], ['Brug', 0, 16], ['C', 0, 160], ['Doel', 40, 0]), 8, 0, 'Doel');
+  assert.deepEqual(way.steps, [{ turn: 'right', name: 'C' }]);
+  assert.equal(wayTrouble(way), 0);
+});
+
+test('the way starts from how the rider stands, and says so when the door is in this street', () => {
+  const legs = ride(['A', 160, 0], ['Doel', 0, 32]);
+  assert.equal(sayWay(routeWay(legs, 8, Math.PI, 'Doel'), say), 'Turn round and go along A. It is off A.');
+  assert.equal(sayWay(routeWay(legs, 8, Math.PI / 2, 'Doel'), say), 'Left along A. It is off A.');
+  assert.equal(sayWay(routeWay(ride(['Doel', 160, 0]), 8, Math.PI, 'Doel'), say), 'Behind you.');
+  assert.equal(sayFromHere(routeWay(legs, 8, 0, 'Doel'), 'Doel', say), 'Straight on along A, right onto Doel, then you are there.');
+  // A few metres to the corner: the rider is at it already.
+  assert.equal(sayWay(routeWay(ride(['A', 16, 0], ['B', 0, 160], ['Doel', 40, 0]), 8, 0, 'Doel'), say), 'Right along B. It is off B.');
+});
+
+test("a longer ride down the door's own street names the turn into it", () => {
+  const way = routeWay(ride(['A', 160, 0], ['Doel', 0, -200]), 8, 0, 'Doel');
+  assert.equal(sayWay(way, say), 'Straight on along A, then left onto Doel. At the corner.');
+  assert.equal(sayFromHere(way, 'Doel', say), 'Straight on along A, left onto Doel, then you are there.');
+});
+
+test('a way with too many turns, or a turn onto a nameless path, is trouble', () => {
+  const zigzag = ride(['A', 80, 0], ['B', 0, 80], ['C', 80, 0], ['D', 0, 80], ['E', 80, 0], ['Doel', 0, 40]);
+  assert.equal(wayTrouble(routeWay(zigzag, 8, 0, 'Doel')), 1);
+  assert.equal(wayTrouble(routeWay(ride(['A', 80, 0], ['', 0, 80], ['C', 80, 0], ['Doel', 0, 40]), 8, 0, 'Doel')), 2);
+});
+
+test('a turn without a sign to read is trouble too, and the end is told by what the route does there', () => {
+  const legs = ride(['A', 160, 0], ['B', 0, 160], ['Doel', 40, 0]);
+  assert.equal(wayTrouble(routeWay(legs, 8, 0, 'Doel', () => false)), 2);
+  // The route stops at the corner without entering the door's street: off B, not where B ends.
+  assert.equal(sayWay(routeWay(ride(['A', 160, 0], ['B', 0, 160]), 8, 0, 'Doel'), say), 'Straight on along A, then right onto B. It is off B.');
+  // A runs on as the door's street: that is not "in this same street".
+  assert.equal(sayWay(routeWay(ride(['A', 160, 0], ['Doel', 160, 0]), 8, 0, 'Doel'), say), 'Straight on along A. Where A ends.');
+});
+
+test('a route that starts at the junction behind the rider is taken up where the rider stands', () => {
+  // The junction is 53 m behind; the route comes back past the rider.
+  assert.deepEqual(pathFromRider([{ x: 53, y: 0 }, { x: -60, y: 0 }, { x: -60, y: 90 }], { x: 0, y: 4 }, 15), [{ x: 0, y: 0 }, { x: -60, y: 0 }, { x: -60, y: 90 }]);
+  assert.deepEqual(pathFromRider([{ x: 53, y: 0 }, { x: 53, y: 90 }], { x: 0, y: 0 }, 15), [{ x: 0, y: 0 }, { x: 53, y: 0 }, { x: 53, y: 90 }]);
+  assert.deepEqual(pathFromRider([], { x: 0, y: 0 }, 15), []);
+});
+
+test('a shift sums its doors and the signs they earned', () => {
+  const order = (street: string) => ({ id: street, street, cross: 'X', buurt: 'J', lat: 0, lng: 0, familiarity: 'half' as const });
+  const summary = shiftSummary([
     { order: order('A'), warmth: 'hot', grade: 'clean', riddenM: 1000, shortestM: 900, help: [] },
-    { order: order('B'), warmth: 'warm', grade: 'hard', riddenM: 1500, shortestM: 900, help: ['buurt'] },
-    { order: order('C'), warmth: 'cold', grade: 'exposure', riddenM: 900, shortestM: 900, help: ['buurt', 'ask', 'show'] },
+    { order: order('B'), warmth: 'cold', grade: 'exposure', riddenM: 900, shortestM: 900, help: ['ask', 'area', 'needle'] },
   ]);
-  assert.deepEqual({ ...summary, signs: summary.signs.join() }, { delivered: 3, hot: 1, warm: 1, cold: 1, signs: 'A,B', detour: 1.26 });
+  assert.deepEqual(summary, { doors: 2, signs: ['A'], riddenM: 1900 });
   assert.equal(pickStand({ lat: 52.3725, lng: 4.9 }, seededRandom(1)).name, 'Nieuwmarkt');
 });
 
-test('warmer or colder by the straight line to the door, judged every 30 m ridden', () => {
-  let t = nextTrend(null, 500, 0);
-  assert.equal(t.trend, 'steady');
-  t = nextTrend(t, 480, 20);
-  assert.equal(t.trend, 'steady', 'not yet 30 m ridden');
-  t = nextTrend(t, 470, 30);
-  assert.equal(t.trend, 'warmer');
-  t = nextTrend(t, 472, 60);
-  assert.equal(t.trend, 'steady', 'riding across the line to the door is no closer');
-  t = nextTrend(t, 500, 90);
-  assert.equal(t.trend, 'colder');
+test('three streets that meet share one sign post, with every name on it', () => {
+  const door = corners.find(c => [c.a, c.b].includes('Tweede Boomdwarsstraat') && [c.a, c.b].includes('Lindenstraat'))!;
+  const posts = signPosts(corners, door, 60);
+  assert.ok(posts[0].names.includes('Tweede Boomdwarsstraat') && posts[0].names.includes('Lindenstraat'));
+  assert.equal(new Set(posts.map(p => `${p.lat},${p.lng}`)).size, posts.length);
+  for (const post of posts) assert.equal(new Set(post.names).size, post.names.length);
 });

@@ -10,18 +10,7 @@ import {
 } from '../game/preferences.ts';
 import type { RoutePoi } from '../game/routeSelection';
 import type { ArrivalCardModel } from '../game/arrivalCard.ts';
-
-/** The delivery round's help strip while an order is ridden (game/deliveryRuntime.ts). */
-export interface DeliveryHud {
-  title: string;
-  /** The order being ridden, kept on screen for the whole ride (David, 2026-12-18: "I've already forgotten"). */
-  address?: { label: string; line: string };
-  /** Warmer or colder than 30 m ago, by the straight line to the door: a hint, never an arrow. */
-  trend?: { state: 'warmer' | 'colder' | 'steady'; label: string };
-  next: { id: 'buurt' | 'ask' | 'show'; label: string; cost: string } | null;
-  said: string;
-  compact: boolean;
-}
+import type { RideHudModel } from '../game/rideHud.ts';
 
 export interface AccountState {
   visible: boolean;
@@ -65,8 +54,8 @@ export interface OverlayState {
   arrival: ArrivalCardModel | null;
   /** Phone layout for the arrival card (44 px targets, no keycaps). */
   arrivalCompact: boolean;
-  /** The delivery round's help strip, while an order is ridden; null otherwise. */
-  delivery: DeliveryHud | null;
+  /** The riding screen's sign and goal card (game/rideHud.ts); null when no ride is on screen. */
+  ride: RideHudModel | null;
 }
 
 /**
@@ -104,7 +93,7 @@ export function createOverlayStore(initial: CanalPreferences) {
     account: { ...GUEST_ACCOUNT },
     arrival: null,
     arrivalCompact: false,
-    delivery: null,
+    ride: null,
   };
   const listeners = new Set<() => void>();
   const emit = (): void => {
@@ -166,9 +155,9 @@ export function createOverlayStore(initial: CanalPreferences) {
       state = { ...state, arrival, arrivalCompact };
       emit();
     },
-    setDelivery(delivery: DeliveryHud | null): void {
-      if (state.delivery === delivery) return;
-      state = { ...state, delivery };
+    setRide(ride: RideHudModel | null): void {
+      if (state.ride === ride) return;
+      state = { ...state, ride };
       emit();
     },
     setAccount(account: Partial<AccountState>): void {
