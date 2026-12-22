@@ -1420,14 +1420,17 @@ export class GroundStore {
           for (const [a, b] of all) { const prev = merged[merged.length - 1]; if (prev && a <= prev[1]) prev[1] = Math.max(prev[1], b); else merged.push([a, b]); }
           profile.under = merged;
         };
+        let bankOpen = false;
         if (dry.has(profile) && !this.byRegister(profile)) {
           addUnder(passesUnder(profile, this.deckGround, (x, y) => idx.onDeck(x, y) && idx.onGround(x, y), deckLines(profile).flatMap(l => holeCrossStations(l, passCrossersIn(profile.bbox))), (profile.registered || (this.registeredOn && PASS_NO_EXTEND.has(profile.id))) ? PASS_CLEAR_M : undefined));
         } else if (!dry.has(profile) && profile.banks?.length) {
           // A way-deck's bank-climb stretch can still clear a crossing street or cycle path (Saskia van Uijlenburgkade
           // cycleway w667342070 under OSM7382981 at s=21.9, 3.5 m below the deck): mark those high-clearance stretches under.
-          // Only as far as a street really crosses that bank (wayDecks.ts bankPasses): the rest is the deck's own approach.
-          const [mid, left, right] = deckLines(profile).map(l => holeCrossStations(l, passCrossersIn(profile.bbox))), crossS = [...mid, ...left, ...right];
-          addUnder(bankPasses(passesUnder(profile, this.deckGround, (x, y) => idx.onDeck(x, y) && idx.onGround(x, y), crossS, PASS_CLEAR_M), profile.banks, mid, crossS));
+          // Only on a bank a street really crosses (wayDecks.ts bankPasses): the other bank is the deck's own approach.
+          const crossS = deckLines(profile).flatMap(l => holeCrossStations(l, passCrossersIn(profile.bbox)));
+          const open = bankPasses(passesUnder(profile, this.deckGround, (x, y) => idx.onDeck(x, y) && idx.onGround(x, y), crossS, PASS_CLEAR_M), profile.banks, crossS);
+          bankOpen = open.length > 0;
+          addUnder(open);
         }
         // wayEnds: hole windows where a street crosses under the deck's way-end stretches (wayDecks.ts wayEndWindows).
         // On an overFlat deck (e.g. Haarlemmer Houttuinen 7376117 over BRU0095), the dry way-end stretches are under
@@ -1453,7 +1456,7 @@ export class GroundStore {
           const ride = endLiftEdges(profile, (x, y) => END_LIFT_CLASSES.has(idx.classAt(x, y) ?? ''), this.deckGround, (x, y) => !!registeredDeckAt(this.registeredDecks, x, y), (x, y) => !!registeredDeckAt(this.railRings, x, y) || profiles.some(q => q !== profile && !!q.registered && stationDistance(q, x, y) <= Math.max(...q.halfWidth)));
           if (ride) { profile.rideEdges = ride; const b = edgesBox(profile, ride); profile.bbox = [Math.min(profile.bbox[0], b[0]), Math.min(profile.bbox[1], b[1]), Math.max(profile.bbox[2], b[2]), Math.max(profile.bbox[3], b[3])]; }
         }
-        if (profile.under && (!dry.has(profile) || profile.registered) && this.options.holeCarried !== false) { const carry = holeCarry(profile.registered && profile.wayEnds ? { ...profile, deck: profile.wayEnds[0] } : profile, (x, y) => idx.onGround(x, y) && !idx.onDeck(x, y), crossersIn(profile.bbox), !!profile.registered && !this.byRegister(profile)); if (carry) profile.underCarry = carry; }
+        if (profile.under && (!dry.has(profile) || profile.registered) && this.options.holeCarried !== false) { const carry = holeCarry(profile.registered && profile.wayEnds ? { ...profile, deck: profile.wayEnds[0] } : profile, (x, y) => idx.onGround(x, y) && !idx.onDeck(x, y), crossersIn(profile.bbox), !!profile.registered && !this.byRegister(profile), bankOpen ? (x, y) => !idx.onGround(x, y) && !idx.onDeck(x, y) : undefined); if (carry) profile.underCarry = carry; }
         await pace('waydecks-survey');
       }
     }

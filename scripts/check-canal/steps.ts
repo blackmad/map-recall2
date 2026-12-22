@@ -1,7 +1,7 @@
 /**
  * The steps of the pre-integration gate (`npm run check:canal`), run by scripts/check-canal.ts.
  *
- * Five parts, the same five CI runs as separate jobs (`check:canal:core|rail|rest|joins|ground`):
+ * Six parts; the nightly CI runs each as its own job (`check:canal -- --part=<name>`):
  *
  *   core   lint and the builds (in order, fail-fast), then the typed checks and the Storybook build;
  *   rail   the bridge-gap and rail-street ground regressions;
@@ -10,13 +10,15 @@
  *   joins  the city-wide rail join check.
  *   ground check:ground-spots and check:viaducts, out of rest (2026-12-18): beside them on CI's 4-core runner the
  *          look specs timed out (3 of 4 main runs, 12-17/18), and rest ran 44–56 min of a 60 min job timeout.
+ *   smoke  the game boots and a route starts, in a browser (its own CI job until 2026-12-22, when the gate moved to
+ *          our own machines and one command had to cover everything a landing needs).
  *
  * Until 2026-11-29 `check:canal` ran the four one after another (~30 min on the Mac); now one runner takes every
  * step of every part, several at a time, the long poles split into shards. Nothing was dropped:
  * scripts/check-canal/coverage.ts compares the leaf commands with the old chain's (`npm run test:check-canal`).
  */
-export type Part = 'core' | 'rail' | 'rest' | 'joins' | 'ground';
-export const PARTS: readonly Part[] = ['core', 'rail', 'rest', 'joins', 'ground'];
+export type Part = 'core' | 'rail' | 'rest' | 'joins' | 'ground' | 'smoke';
+export const PARTS: readonly Part[] = ['core', 'rail', 'rest', 'joins', 'ground', 'smoke'];
 
 export interface Step {
   /** Label in the progress lines and the summary; unique. */
@@ -219,7 +221,7 @@ export const REST_CHECKS = [
 export const GROUND_CHECKS = ['check:ground-spots', 'check:viaducts -- --registered-only'];
 
 /** Playwright specs. Run one at a time: two specs on one port share (and then kill) one dev server. */
-export const BROWSER = new Set(['test:look-e2e', 'test:baked-fabric']);
+export const BROWSER = new Set(['test:look-e2e', 'test:baked-fabric', 'test:e2e:smoke']);
 
 /** Typed sources and extracts only (GroundStore checks), so they may start while lint and the builds run.
  *  test:own-ground is the gate's long pole (its city-wide crossing audit alone ran 591 s of 624 s, 2026-11-29). */
@@ -233,14 +235,21 @@ export const EARLY = new Set(['check:bridge-gaps', 'check:rail-street', 'check:r
 // check:bundles-fresh: esbuild is a native binary, so the tracer cannot see which sources it read.
 export const NO_CACHE = new Set<string>(['check:bundles-fresh']);
 
+/** Memory of a unit of these scripts before it was ever measured here, MB (check-canal.ts keeps the measured peaks). */
+export const MEMORY_MB: Readonly<Record<string, number>> = {
+  'check:viaducts': 4500, 'check:rail-joins': 11000, 'check:ground-spots': 4500, 'check:bridge-gaps': 4000, 'check:rail-street': 3000, 'check:tunnels': 3000,
+  'test:own-ground': 2000, 'test:look-e2e': 3000, 'test:baked-fabric': 3000, 'test:e2e:smoke': 2500,
+};
+
 export interface StepOptions {
-  /** Runner slots: shard counts never exceed it. */
+  /** Runner slots. The shards of bridge-gaps and viaducts do not depend on it: a shard is a cached unit, and a pass
+   *  from one machine must answer on another. */
   jobs: number;
-  /** Shards of check:bridge-gaps (default min(6, jobs)). */
+  /** Shards of check:bridge-gaps (default 6). */
   bridgeShards?: number;
-  /** Shards of check:viaducts (default min(3, jobs): about 4 GB each). */
+  /** Shards of check:viaducts (default 3). */
   viaductShards?: number;
-  /** Shard processes of check:rail-joins (default min(4, jobs)). */
+  /** Shard processes of check:rail-joins (default 4; 2 on a small machine, where it leaves a slot and memory for the rest). */
   railJoinJobs?: number;
   /** The production Storybook build (part core; default on). */
   storybook?: boolean;
@@ -264,9 +273,9 @@ export function steps(parts: readonly Part[], options: StepOptions): Step[] {
     seen.add(key);
     out.push({ name: entry, script, ...(args ? { args } : {}), part, ...(BROWSER.has(script) ? { browser: true } : {}), ...(EARLY.has(script) ? { early: true } : {}), ...extra });
   };
-  const bridgeShards = Math.max(1, Math.min(options.bridgeShards ?? 6, options.jobs));
-  const viaductShards = Math.max(1, Math.min(options.viaductShards ?? 3, options.jobs));
-  const railJoinJobs = Math.max(1, Math.min(options.railJoinJobs ?? 4, options.jobs));
+  const bridgeShards = options.bridgeShards ?? 6;
+  const viaductShards = options.viaductShards ?? 3;
+  const railJoinJobs = Math.max(1, Math.min(options.railJoinJobs ?? (options.jobs < 6 ? 2 : 4), options.jobs));
   for (const part of parts) {
     if (part === 'core') {
       for (const name of CORE_CHECKS) add('core', name);
@@ -279,6 +288,7 @@ export function steps(parts: readonly Part[], options: StepOptions): Step[] {
       }
       add('rail', 'check:rail-street');
     }
+    if (part === 'smoke') add('smoke', 'test:e2e:smoke');
     if (part === 'rest') for (const entry of REST_CHECKS) add('rest', entry);
     if (part === 'ground') for (const entry of GROUND_CHECKS) {
       const { script, args = [] } = parse(entry);

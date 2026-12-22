@@ -391,7 +391,7 @@ export function holeCrossStations(p: Pick<DeckProfile, 'x' | 'y' | 's'>, crosser
   }
   return out;
 }
-export function holeCarry(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | 'edges' | 'deck' | 'under' | 'water'>, groundRoad: (x: number, y: number) => boolean, crossers: readonly (readonly (readonly [number, number])[])[] = [], approaches = false): HoleCarry | undefined {
+export function holeCarry(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | 'edges' | 'deck' | 'under' | 'water'>, groundRoad: (x: number, y: number) => boolean, crossers: readonly (readonly (readonly [number, number])[])[] = [], approaches = false, empty?: (x: number, y: number) => boolean): HoleCarry | undefined {
   if (!p.under?.length) return undefined;
   const n = p.s.length;
   let reach = 0;
@@ -432,6 +432,8 @@ export function holeCarry(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | '
           const i = idx[k];
           if (start ? p.s[i] > stop : p.s[i] < stop) break;
           if (groundRoad(...at(i, cols[c]))) { last = k; gapFrom = -1; continue; }
+          // `empty` (a deck with an open bank): nothing surveyed there, so no street to lift by walking on across it.
+          if (empty?.(...at(i, cols[c]))) continue;
           if (last < 0) break;
           if (gapFrom < 0) gapFrom = k;
           if (Math.abs(p.s[i] - p.s[idx[gapFrom]]) > HOLE_CARRY_GAP_M) break;

@@ -45,6 +45,23 @@ kinds are done here; the pale shards of land mesh go with the ground lane's emba
   clinker ways, 23.4 km. None of 25 looked up on the aerial photo has one, so clinkers get no dashes.
 - Not fixed: the sharp raised corners at parking bays (also Jan Vrijmanstraat). They are in the survey; the aerial shows them flush.
 
+## The checks run on our own machines, and a landing needs their record (2026-12-22)
+
+David: "would it make more sense to have those checks be local checks and we enforce with local rules to keep the build green?" GitHub ran about
+six of our jobs at once, so a landing waited hours, and main had been red since 20 Dec without anything stopping the next merge.
+
+- **`npm run gate`** runs all six parts (the boot smoke test is a part now) on a committed checkout and writes one record per part under the git tree it
+  judged. Several machines can share a tree with `--part`. Records and remembered passes go through the project's shared folder (`GATE_SHARED`).
+- **`npm run gate:land`** is the rule: the head contains current main, every part has a record for exactly that tree, and nothing fails that main's own
+  record does not fail, down to the failing test. The merged tree is the judged tree, so the record becomes main's; after a green landing nothing may fail.
+  The pre-push hook asks it for any push to main.
+- **Memory:** the runner starts a unit only while the measured peaks of what runs fit the machine (`.cache/check-canal-memory.json`); several city-wide
+  ground checks at once ended a 15 GB container.
+- **Faster ground checks (and cell builds in the game):** `railUnderpassCuts` compared every way with every rail segment of nine cells, and `wetGroundRings` ran a full
+  point-in-polygon test per grid point. With boxes and one crossing list per row, 71 cells' inputs took 91 s instead of 251 s, same cuts and rings to the bit. The
+  crossing audit builds each cell once, not twice.
+- **GitHub** runs every part uncached at 01:00 UTC and on demand; frame counts are nightly too. Pages deploys on each push to main, as Cloudflare did.
+
 ## Main's checks green again: road decks that broke on 20 Dec (2026-12-22)
 
 Main was last fully green at 528aa2992 (19 Dec). Each red was a real fault or a check that could not finish; no limit was raised.
@@ -66,15 +83,21 @@ Main was last fully green at 528aa2992 (19 Dec). Each red was a real fault or a 
   `wayOnRiderLevel` which ways are at the rider's height; undefined read as none, and the bike could not leave the way it started on. It answers true now.
 - **Nightly bridge sweep** (red since 14 Dec): one drive ended aboard the Prins Hendrikkade ferry and the next 13 bridges were driven by a boat on land. The
   sweep puts the rider ashore first: 2,928 crossings, 0 pins, 0 traps.
-- `hitchRecorder` "allocates nothing" fails on Node 22 (cloud containers) and passes on Node 24, which CI uses.
+- `hitchRecorder` "allocates nothing" fails on Node 22 (cloud containers) and passes on Node 24, which `npm run gate` and CI use.
 - **`check:ground-spots` (red since 20 Dec, hidden behind `check:viaducts`), found by bisecting:**
   - *Ringweg-Noord 7376548:* #528 marked a way deck's whole bank climb as "a street passes under" as soon as a street crossed anywhere
-    between the banks, and laid the deck's own carriageway on the relief (3.8 m step). `bankPasses` opens a bank only where a street
-    crosses the road on that bank. 38 way decks citywide have a high stretch touching a bank climb and go through this rule.
+    between the banks, and laid the deck's own carriageway on the relief (3.8 m step). `bankPasses` opens a bank only on the
+    stretch a street crosses. 38 way decks citywide have a high stretch touching a bank climb and go through this rule.
   - *Coentunnelcircuit 7377715:* one registered deck anywhere in a cell switched `carryLand` for the whole cell; now only near a registered deck or one over streets (BRU0095 over the Westerdokskade too).
+    A way deck counts as over streets when the survey has a street polygon under a deck polygon on any of five lines across it (`surveyedUnder`, with the
+    lane "Fix the little broken road pieces"): by its hole ranges alone the streets under the Ringweg-Noord and Erasmusgracht decks were cut away.
+    The junction pin leaves out such stations: it had read the road under the Coentunnelcircuit, seen in the open median, as the deck's own sunk road.
   - *Piet Kranenbergpad (Jan Wilsbrug):* a light bridge's lift (#523) took the grass beside it up by 1 m. Green within a light bridge's
     reach lies on its bank (`onGreen`); paths keep the lift. Ground float 469 → 372 m2 (limit 400).
-  - *Lelylaan 7382983:* the slip is drawn from its record now, so the "without the fix" side of that pin switches the records off.
+  - *Lelylaan 7382983:* the slip is drawn from its record now, so the "without the fix" side of that pin switches the records off (7382973 the same).
+  - *Doelensluis:* since #509 the ground runs up to the bridge there; its own side closes the edge, and the check counts that as a face.
+- **`check:landmark-inventory` "shallow git clone" on every pull request:** in Actions, Playwright fetches a pull request's base commit with `--depth=1` for
+  its report, which makes the full clone shallow for whatever runs after it. `captureGitInfo: { diff: false }` in `playwright.config.ts`.
 
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
