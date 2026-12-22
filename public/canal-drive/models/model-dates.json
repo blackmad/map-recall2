@@ -4786,6 +4786,11 @@
       "version": "4144c80c0210ace3",
       "dateSource": "asset-update"
     },
+    "herengracht-205": {
+      "updatedAt": "2026-12-22T21:30:50.556Z",
+      "version": "dd6c97325fb088cf",
+      "dateSource": "asset-update"
+    },
     "herengracht-411-435": {
       "updatedAt": "2026-12-22T17:11:40.399Z",
       "version": "a84f0607953dd7cd",
@@ -10524,6 +10529,16 @@
     "prinsengracht-241": {
       "updatedAt": "2026-12-22T21:27:38.488Z",
       "version": "d1e2556ec0092212",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-241.lod1": {
+      "updatedAt": "2026-12-22T21:27:45.604Z",
+      "version": "a8a8d1ca3b12315a",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-241.lod2": {
+      "updatedAt": "2026-12-22T21:27:46.200Z",
+      "version": "4ded02b3fa12fea0",
       "dateSource": "asset-update"
     },
     "prinsengracht-289-293": {

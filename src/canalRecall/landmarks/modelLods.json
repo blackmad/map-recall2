@@ -12599,5 +12599,17 @@
    "bytes": 15316,
    "triangles": 539
   }
+ },
+ "herengracht-205": {
+  "sourceHash": "dd6c97325fb088cf",
+  "buildVersion": 2,
+  "bytes": 50628,
+  "triangles": 2795,
+  "lod2": {
+   "sourceHash": "dd6c97325fb088cf",
+   "buildVersion": 6,
+   "bytes": 20796,
+   "triangles": 915
+  }
  }
 }
