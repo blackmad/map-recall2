@@ -327,6 +327,12 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
   Check each against its photo then.
 - Neighbouring canopies can meet in a step of a few centimetres where two pands' storey lines differ.
 
+## Leafy trees: what is left (P2, 2026-12-22) — HISTORY "Leafy trees, one model per kind"
+
+- Frame time after the rollout to every kind is not measured in a park on a phone (Sarphatipark: 597k tree triangles, 28 draws, before 104k and 7).
+  If a phone is slow there, shorten `TREE_NEAR_M` first.
+- Fan palms, trained-flat (espalier) rows and allotment trees still have the old faceted crowns.
+
 ## Random rides: what is left (P2, 2026-12-22) — HISTORY "Offices, schools and halls stop looking like houses"
 
 - One-storey schools, clubs and site offices now have a glazed front, but no blank walls: the Westpoort yard cabin (52.38, 4.85, pand 0363100012252846) is mostly closed panels in the photo.

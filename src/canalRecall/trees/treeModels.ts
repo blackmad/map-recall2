@@ -1,5 +1,5 @@
 /**
- * Authored tree models (lane trees-20261222, `?treeStyle=clean|leafy|lush`, default off).
+ * Authored tree models (lane trees-20261222, `?treeStyle=clean|leafy|lush`, default lush, David 2026-12-22; `0` the old crowns).
  *
  * The inventory trees drew every crown as three faceted balls on a pole. A model here is one instanced mesh: a crown of
  * separate leaf clumps with sky between them, and the trunk and limbs that carry them (`bark` 1: the vertex colour is the
@@ -22,7 +22,7 @@ import { BARK_UV } from './leafAtlas.ts';
 export const TREE_STYLES = ['clean', 'leafy', 'lush'] as const;
 export type TreeStyle = (typeof TREE_STYLES)[number];
 /** The style drawn when nothing is asked (null: the three-lobe crowns, as before). */
-export const TREE_STYLE_DEFAULT: TreeStyle | null = null;
+export const TREE_STYLE_DEFAULT: TreeStyle | null = 'lush';
 
 /** `?treeStyle=`, or `globalThis.__canalRecallTreeStyle`; `0`/`off` gives the old crowns. Tolerates a non-browser global. */
 export function treeStyle(search?: string, g: any = globalThis): TreeStyle | null {
@@ -97,7 +97,7 @@ function hex(h: string): V3 {
 type KindSpec = { r: number; base: number; /** Where the limbs start. */ fork: number; /** One stem to the top, limbs off it; else the stem ends in the fork. */ leader: boolean; trunk: number; bark: string; n: number; size: number; flat: number; variants: number; profile: (t: number) => number };
 const KINDS: Record<string, KindSpec> = {
   /** Plane: a broad, high round crown on a stout pale stem. */
-  plane: { r: 5.3, base: 4.6, fork: 4.4, leader: false, trunk: 0.32, bark: '#aaa68a', n: 21, size: 1.7, flat: 0.84, variants: 2, profile: t => Math.sin(Math.PI * (0.16 + 0.74 * t)) },
+  plane: { r: 5.3, base: 4.6, fork: 4.4, leader: false, trunk: 0.24, bark: '#8f8c74', n: 21, size: 1.7, flat: 0.84, variants: 2, profile: t => Math.sin(Math.PI * (0.16 + 0.74 * t)) },
   /** Maple, cherry, hawthorn, and any tree whose species is not known. */
   round: { r: 4.4, base: 3.9, fork: 3.8, leader: false, trunk: 0.23, bark: '#665741', n: 17, size: 1.6, flat: 0.88, variants: 2, profile: t => Math.sin(Math.PI * (0.18 + 0.7 * t)) },
   /** Lime, horse chestnut, beech: a full dome, widest low down, on one stem. */
@@ -105,7 +105,7 @@ const KINDS: Record<string, KindSpec> = {
   /** Ash, robinia, honey locust: small clumps far apart, much sky. */
   airy: { r: 4.4, base: 5.2, fork: 4.6, leader: false, trunk: 0.21, bark: '#70624c', n: 17, size: 1.2, flat: 0.74, variants: 2, profile: t => Math.sin(Math.PI * (0.2 + 0.66 * t)) },
   /** Oak, wingnut, tree of heaven: wide, on heavy low limbs. */
-  spread: { r: 5.8, base: 4.4, fork: 3.5, leader: false, trunk: 0.33, bark: '#5f5544', n: 21, size: 1.65, flat: 0.72, variants: 1, profile: t => Math.sin(Math.PI * (0.3 + 0.55 * t)) },
+  spread: { r: 5.8, base: 4.4, fork: 3.5, leader: false, trunk: 0.29, bark: '#5f5544', n: 21, size: 1.65, flat: 0.72, variants: 1, profile: t => Math.sin(Math.PI * (0.3 + 0.55 * t)) },
   /** Callery pear, alder, hornbeam, sweet gum, dawn redwood. */
   cone: { r: 3.7, base: 2.9, fork: 3, leader: true, trunk: 0.21, bark: '#665741', n: 20, size: 1.25, flat: 0.88, variants: 1, profile: t => (1 - t) ** 0.62 * 0.97 + 0.03 },
   /** Lombardy poplar, 'Columella' elm, fastigiate oak. */
@@ -119,7 +119,7 @@ const KINDS: Record<string, KindSpec> = {
   /** Spruce, thuja, redwood. */
   fir: { r: 3.1, base: 1.4, fork: 1.5, leader: true, trunk: 0.22, bark: '#5d4a38', n: 24, size: 1.1, flat: 0.8, variants: 1, profile: t => 1 - 0.95 * t },
   /** Pollards and candelabra pruning: thick bare arms ending in fists of leaf. */
-  pruned: { r: 3.3, base: 8.8, fork: 6, leader: false, trunk: 0.33, bark: '#6d6250', n: 9, size: 1.35, flat: 0.95, variants: 1, profile: t => Math.sin(Math.PI * (0.35 + 0.5 * t)) },
+  pruned: { r: 3.3, base: 8.8, fork: 6, leader: false, trunk: 0.27, bark: '#6d6250', n: 9, size: 1.35, flat: 0.95, variants: 1, profile: t => Math.sin(Math.PI * (0.35 + 0.5 * t)) },
   /** Grafted globes: a tight ball on a pole. */
   globe: { r: 3.4, base: 8.4, fork: 8.2, leader: true, trunk: 0.2, bark: '#665741', n: 13, size: 1.7, flat: 1, variants: 1, profile: t => Math.sin(Math.PI * (0.15 + 0.7 * t)) },
 };

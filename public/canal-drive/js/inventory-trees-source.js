@@ -1,7 +1,7 @@
 import {treeTypology,setTreeShaper,normalizedTreeName} from '../da-costa-block/tree-typology.js';
 // `?treeShape=1` (lane T-shape #371): measured crown silhouettes with per-tree jitter; off, the typology is unchanged.
 import {treeShaper,heightClassRange,measuredWidthRatio} from '../../../src/canalRecall/trees/treeShape.ts';
-// `?treeStyle=clean|leafy|lush` (trees/treeModels.ts, default off): authored trees, a crown of leaf clumps on limbs, one model per kind of tree.
+// `?treeStyle=clean|leafy|lush` (trees/treeModels.ts, default lush, `0` the old crowns): authored trees, a crown of leaf clumps on limbs, one model per kind of tree.
 import {treeStyle,modelOf,modelMesh,modelScale,variantsOf,TREE_NEAR_M} from '../../../src/canalRecall/trees/treeModels.ts';
 import {leafAtlas,LEAF_ALPHA_TEST} from '../../../src/canalRecall/trees/leafAtlas.ts';
 setTreeShaper(treeShaper);
@@ -73,6 +73,11 @@ function roseBushMaterial() {
   return material;
 }
 
+// The darkest greens (some limes, oaks) go black under their own shade on a leafy crown: lifted part way. Purple leaves stay.
+function freshGreen(c) {
+  const o=c.getHSL({},THREE.SRGBColorSpace);
+  return o.h>.15&&o.h<.5&&o.l<.42?c.setHSL(o.h,o.s,o.l+(.42-o.l)*.6,THREE.SRGBColorSpace):c;
+}
 // Where `bark` is 1 the vertex colour is the bark itself, so the species colour tints the leaves only.
 function barkColours(material) {
   material.onBeforeCompile=shader=>{shader.vertexShader='attribute float bark;\n'+shader.vertexShader.replace('#include <color_vertex>','#include <color_vertex>\n vColor.rgb = mix(vColor.rgb, color.rgb, bark);');};
@@ -323,7 +328,7 @@ export class InventoryTrees {
     const u=s=>((h>>>s)&255)/255,range=tree.height>0?heightClassRange(tree.heightClass):null;
     const height=range?t.height+(u(0)-.5)*.6*(range[1]-range[0]):t.height*(.93+.14*u(0));
     const ratio=measuredWidthRatio(species,t.archetype),[side,up]=modelScale(kind,height,ratio);
-    return {kind:`${kind}-${h%variantsOf(kind)}`,side:side*(.92+.16*u(8)),up,yaw:-u(16)*Math.PI*2,colour:new THREE.Color(crownHex).multiplyScalar(.93+.16*u(23))};
+    return {kind:`${kind}-${h%variantsOf(kind)}`,side:side*(.92+.16*u(8)),up,yaw:-u(16)*Math.PI*2,colour:freshGreen(new THREE.Color(crownHex)).multiplyScalar(.93+.16*u(23))};
   }
   rebuild() {
     // In cell mode the coalescer still carries setting / thin requests: their inputs are in buildKey, so syncCells resets.

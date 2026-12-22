@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## Leafy trees, one model per kind (2026-12-22)
+
+David picked "Leafy" from three elm styles shown on Geldersekade; his look rule that day: near Bike NYC's richness, slightly simpler, brighter, more
+playful. The crowns were three faceted balls on a pole.
+
+- `src/canalRecall/trees/treeModels.ts` builds 14 kinds in code (elm, plane, round, dome, airy, spread, cone, column, upright, birch, weeping, fir,
+  pruned, globe): leaf clumps with gaps, on limbs, with light and shade in the vertex colours. `modelOf` picks one from species and archetype. Leaf
+  sprays come from a 256 px atlas drawn in code (`leafAtlas.ts`), nothing is downloaded. Height stays the municipal class, width the measured ratio.
+- Fan palms, trained-flat rows and allotment trees keep the old drawing. The darkest greens are lifted part way (`freshGreen`), purple leaves are not.
+- **Cost.** One mesh per kind, trunk included (`bark` attribute), near mesh within 60 m of the eye (at most 7,500 triangles), far mesh beyond (at most
+  900), closed clumps for the shadows. Tree layer, view triangles / draws, before → after: Geldersekade 25k / 4 → 129k / 8, Weteringschans 43k / 7 →
+  146k / 25, Valkenburgerstraat 84k / 4 → 286k / 15, Vondelpark 51k / 4 → 442k / 32, Sarphatipark 104k / 7 → 597k / 28. Shadow triangles
+  +13 to 39 %, shadow draws 4-7 → 5-20.
+  Frame time on an M4 Pro, Geldersekade, trees shown minus hidden: about 0.3 ms against 0.1 (elms only, before the other kinds were added).
+- `?treeStyle=0` gives the old crowns, `clean` and `leafy` the two styles not picked.
+
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
 30 random streets beside their panoramas (seed 771). Ground and shop faults went to their lanes; these three were fixed.

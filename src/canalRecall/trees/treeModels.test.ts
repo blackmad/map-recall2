@@ -6,7 +6,7 @@ import { leafAtlas } from './leafAtlas.ts';
 import { BatchCull, GroupBatch } from '../rendererShared/treeCells.ts';
 
 test('the style flag: off by default, unknown values off', () => {
-  assert.equal(treeStyle('', {}), null);
+  assert.equal(treeStyle('', {}), 'lush');
   assert.equal(treeStyle('?treeStyle=lush', {}), 'lush');
   assert.equal(treeStyle('?treeStyle=0', {}), null);
   assert.equal(treeStyle('', { __canalRecallTreeStyle: 'leafy' }), 'leafy');
