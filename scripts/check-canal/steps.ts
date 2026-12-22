@@ -212,7 +212,7 @@ export const REST_CHECKS = [
   'test:facade-eval-crop', 'test:machine-load',
   'test:map-recall-units', 'test:ordinary-backlog', 'test:panorama-file-cache', 'test:poi-collection',
   'test:poi-notability', 'test:roofs', 'test:route-history', 'test:sculptures',
-  'test:site-links', 'test:tours', 'test:wall-material-library', 'test:feedback',
+  'test:site-links', 'test:tours', 'test:wall-material-library', 'test:feedback', 'test:frame',
 ];
 
 /** Part ground: the two long city-wide ground audits (~17–25 min each on CI), apart from the browser specs in rest. */
