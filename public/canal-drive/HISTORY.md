@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Six more weak landmarks rebuilt (2026-12-22)
+
+- `industrieele-groote-club`, `hart-museum`, `scheepvaarthuis`, `portuguese-synagogue`, `tweede-hugo-de-grootstraat-43` and `hotel-de-l-europe`, from
+  2020-2025 panoramas. `hart-museum`, `scheepvaarthuis` and `portuguese-synagogue` have builders of their own now; the old shared ones stay for the
+  other models they draw. Most of the old models were far too red in the game; brick is now fitted on game frames, not only on the drawings.
+- **Scheepvaarthuis:** the Buiten Bantammerstraat side is a low wing of house fronts, as in the photos; the old model had a full-height block there.
+- **`stroke-label.ts`** draws a word as stroke capitals on a `masonry-front-kit` front.
+- **Hotel de l'Europe window rows:** the `mixedRows` widths of the Amstel front are scaled from the 2021 boat panorama; those of the oriel bay on the
+  Nieuwe Doelenstraat are estimates, because the only clear view is oblique.
+- **Lists:** `scheepvaarthuis` (87) and `hotel-de-l-europe` (59) left the opening allow-list; sticker shares fell from about 1 to under 0.1 for
+  `hart-museum`, `scheepvaarthuis`, `portuguese-synagogue` and `hotel-de-l-europe`. Far forms are capped at 600-800 triangles.
+
 ## Five more weak landmarks rebuilt (2026-12-22)
 
 - `de-bazel`, `sint-jacob-plantage`, `de-makroon`, `pentagon` (18 m high now, was 19.6) and `raadhuisstraat-38-50`, from 2019-2025 panoramas. They came

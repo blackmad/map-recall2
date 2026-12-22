@@ -5695,7 +5695,7 @@
       "bagYear": 1916,
       "materialOverrides": {
         "brick": "#867769",
-        "greyBrick": "#93847a",
+        "greyBrick": "#90826f",
         "stone": "#a9a99c",
         "concrete": "#aeb9bd",
         "slate": "#8a959a",
@@ -5741,17 +5741,17 @@
         "depthCoverage": 0.9954386403228253
       },
       "triangles": 39416,
-      "bytes": 483040,
+      "bytes": 483140,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "79f751f449c3dedb",
+        "sourceHash": "c5a1dc47a3def740",
         "buildVersion": 3,
-        "bytes": 323568,
+        "bytes": 323720,
         "triangles": 22174,
         "far": true
       },
       "lod2": {
-        "sourceHash": "79f751f449c3dedb",
+        "sourceHash": "c5a1dc47a3def740",
         "buildVersion": 6,
         "bytes": 18880,
         "triangles": 799,
@@ -7056,7 +7056,7 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 90,
       "materialOverrides": {
-        "brick": "#a89073",
+        "brick": "#a48c78",
         "white": "#efe9da",
         "stone": "#e3dcc9",
         "slate": "#636763",
@@ -7115,14 +7115,14 @@
       "bytes": 288456,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "bcbafc4a8257d491",
+        "sourceHash": "1ba3d5ba10eb07c7",
         "buildVersion": 3,
         "bytes": 142592,
         "triangles": 11395,
         "far": true
       },
       "lod2": {
-        "sourceHash": "bcbafc4a8257d491",
+        "sourceHash": "1ba3d5ba10eb07c7",
         "buildVersion": 6,
         "bytes": 24804,
         "triangles": 1103,
@@ -36156,9 +36156,9 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "brick": "#af6858",
+        "brick": "#a4645a",
         "red": "#9a6955",
-        "stone": "#e6dcc6",
+        "stone": "#e2dbcc",
         "frame": "#f4f1e8",
         "pink": "#f2eee2",
         "slate": "#5a616c",
@@ -36728,14 +36728,14 @@
       "bytes": 496092,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "8789d7e3d8fa2c2b",
+        "sourceHash": "fb06c81254ad60b8",
         "buildVersion": 3,
         "bytes": 218380,
         "triangles": 12596,
         "far": true
       },
       "lod2": {
-        "sourceHash": "8789d7e3d8fa2c2b",
+        "sourceHash": "fb06c81254ad60b8",
         "buildVersion": 6,
         "bytes": 13232,
         "triangles": 405,

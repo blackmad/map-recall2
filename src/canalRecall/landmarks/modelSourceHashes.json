@@ -1,5 +1,5 @@
 {
-  "toolchain": "ed4a815e4b4129f8a6061dee923ee216eb337e85f5ebf0d0981bffa64db9aa1a",
+  "toolchain": "1cb00a5bcdce88b85f226d9ff16dd228d4e0a90970279e2aa32258aec0ec99a2",
   "models": {
     "abn-amro-hoofdkantoor": "7c4d295be5942aea3f67bb7e27173678ee012e79581cd7a1435885812e58482d",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -318,7 +318,7 @@
     "harmoniehof-staal": "d3879815b749e3786c223ab6e82bf917f1eacbb530da28fbdcd98837d5e398fb",
     "harmoniehof-west": "bab51dde84ea10d2307ba6229775a1aba4821c98e174e2ba80e8379487025964",
     "harmoniehof-zuid": "ce8dab55af70dbc12b6924c1eab50efb133e2283a12c106a092fbbb2dbf74abe",
-    "hart-museum": "4c839711e22f35461bb081cea78f3938c147d9fa3396fafd660ebe21b21e5068",
+    "hart-museum": "f371e203d9e8aefeed26d01b008cc2e0c151bb18ef1655e6836c0d82d4450b9c",
     "hash-marihuana-hemp-museum": "7df8ce46b99751a71622703fa371b2fc96579671918bc1074933e0becb8146ee",
     "havengebouw": "6e3cf93e26cecb60284945155a0a9fbbd1f2e85e62c249c1ebd524e07a935c43",
     "he-hua-temple": "84e9c394c682cf1a0a9fbde99a277104c0aae3e1c7252b5313dc2c6afd092112",
@@ -361,7 +361,7 @@
     "hortus-greenhouses": "eb5d78a3d768deb0af6487968deec4ed0c61777d4ee0880f55105cca4f2eab98",
     "hotel-arena": "2daade27cc90ab1b835324a5fcd3311568e793e26805131b6964bdc32edbb570",
     "hotel-boat-and-co": "92279bacaa61436929734e911a99ad9d857e2b13bd9b46bd2d2ac5e20c9f60f2",
-    "hotel-de-l-europe": "c333411344d5205ac62f0dd138a2b1ea4c99a88de22683fc9f3f24add8f1c394",
+    "hotel-de-l-europe": "ec5bbed98010bcc5e3c7609323f7382e785d642855e4278064dc0d8b17de8ccd",
     "hotel-jakarta": "e9b15b502dbb11b553b9c40cf2793e16a19ba66aa36ef1b6e51726af36eccfee",
     "hotel-notting-hill": "01565db24cd919341e9e0c022fe34c2ef22c30e77474ef94ef690272796739b0",
     "hotel-okura": "3f9f9a08bfbd53bc09e2a8c399540aa2a141d23e372aa923a1842d5654ec8edf",
@@ -771,7 +771,7 @@
     "sarphati-plaza": "740f8371cfe173d0933ec272297de94cee32664bcb36b9206e830d2e2438bf66",
     "sarphatimonument": "6d376600796ed0ed29039196b57dcf1661c443b0a4f1c1e1c29d2688b23975a3",
     "sarphatistraat-47": "b3f83dfc5d34559c786dfba236c741601896645439f1f946f373c0f904b5bb9b",
-    "scheepvaarthuis": "c241943049d9498319f2e442ab396bfbb2393e853ee3c183880c7546a820f3f9",
+    "scheepvaarthuis": "801e72be6277e3ef3a95fd75f2a78d792d4a8be57afc261c8d893b619624f5ed",
     "scheepvaartmuseum": "604346d60be05577e934f65f45dd14bbc39592e40323dae091eeee816ea29246",
     "scheltema": "7385d037ba27cdeab65dbb1817f5411205bc8ea9852c6700f0f4f5d31ba05db1",
     "schiller-rembrandtplein": "28610bf7c27bad69ebcd5cae11f80426316433708de80fddbbdbf38e2ae23bc7",

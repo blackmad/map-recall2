@@ -3,6 +3,101 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Six famous fronts, rebuilt from photos",
+      "text": "The H'ART Museum, the Scheepvaarthuis, the Portuguese Synagogue, Hotel de l'Europe, the Groote Club on the Dam and the Dirk block on the Tweede Hugo de Grootstraat are drawn again, with the right brick, real doors, gables, towers and balconies.",
+      "where": [
+        4.90209,
+        52.36527
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-hart-museum-before.jpg",
+          "alt": "A bright red front with a black square door and floating stair rails",
+          "caption": "H'ART Museum, Amstel — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-hart-museum-after.jpg",
+          "alt": "The same front in buff brick with a white portal, a double stair, tall small-paned windows and cellar hatches",
+          "caption": "H'ART Museum, Amstel — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-scheepvaarthuis-before.jpg",
+          "alt": "A bright red block with white stripes and a plain attic",
+          "caption": "Scheepvaarthuis, Prins Hendrikkade — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-scheepvaarthuis-after.jpg",
+          "alt": "The same building in grey-brown brick with stone figures, a pointed centre, zinc dormers and flags",
+          "caption": "Scheepvaarthuis, Prins Hendrikkade — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-portuguese-synagogue-before.jpg",
+          "alt": "A red box behind a low red wall with a scrolled gable",
+          "caption": "Portuguese Synagogue, Mr. Visserplein — Before",
+          "guard": {
+            "target": [
+              0.29,
+              0.08,
+              0.36,
+              0.32
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-portuguese-synagogue-after.jpg",
+          "alt": "A brown brick hall with a deep cream cornice behind low grey ranges with white windows and a round gate",
+          "caption": "Portuguese Synagogue, Mr. Visserplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-hotel-de-l-europe-before.jpg",
+          "alt": "A hotel with a broken roof and flat windows",
+          "caption": "Hotel de l'Europe, Amstel — Before",
+          "guard": {
+            "target": [
+              0.34,
+              0.0,
+              0.42,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-hotel-de-l-europe-after.jpg",
+          "alt": "The same hotel with striped brick, a balustraded round corner, iron balconies and glass dining rooms",
+          "caption": "Hotel de l'Europe, Amstel — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-industrieele-groote-club-before.jpg",
+          "alt": "A red brick building with a blank side",
+          "caption": "Industrieele Groote Club, Dam — Before",
+          "guard": {
+            "target": [
+              0.28,
+              0.0,
+              0.35,
+              0.47
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-industrieele-groote-club-after.jpg",
+          "alt": "The same building in purple-brown brick with grouped windows, a corner bay and a stone shop floor",
+          "caption": "Industrieele Groote Club, Dam — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-tweede-hugo-de-grootstraat-43-before.jpg",
+          "alt": "A supermarket block with dark fins sticking up",
+          "caption": "Tweede Hugo de Grootstraat 43 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-tweede-hugo-de-grootstraat-43-after.jpg",
+          "alt": "The same block with pale stone bands, galleries, glass stair towers and rounded shop bays",
+          "caption": "Tweede Hugo de Grootstraat 43 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Five more buildings look like themselves",
       "text": "De Bazel has its stripes of brick and granite, and the Sint Jacob its white balconies and open colonnade. Het Pentagon has blue balconies and a zigzag shop arcade, De Makroon its yellow awnings, and the houses at Raadhuisstraat 38-50 their round bays and arched windows.",
       "where": [

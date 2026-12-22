@@ -925,13 +925,13 @@
   }
  },
  "scheepvaarthuis": {
-  "sourceHash": "79f751f449c3dedb",
+  "sourceHash": "c5a1dc47a3def740",
   "buildVersion": 3,
-  "bytes": 323568,
+  "bytes": 323720,
   "triangles": 22174,
   "far": true,
   "lod2": {
-   "sourceHash": "79f751f449c3dedb",
+   "sourceHash": "c5a1dc47a3def740",
    "buildVersion": 6,
    "bytes": 18880,
    "triangles": 799,
@@ -1099,13 +1099,13 @@
   }
  },
  "hart-museum": {
-  "sourceHash": "bcbafc4a8257d491",
+  "sourceHash": "1ba3d5ba10eb07c7",
   "buildVersion": 3,
   "bytes": 142592,
   "triangles": 11395,
   "far": true,
   "lod2": {
-   "sourceHash": "bcbafc4a8257d491",
+   "sourceHash": "1ba3d5ba10eb07c7",
    "buildVersion": 6,
    "bytes": 24804,
    "triangles": 1103,
@@ -3601,13 +3601,13 @@
   }
  },
  "hotel-de-l-europe": {
-  "sourceHash": "8789d7e3d8fa2c2b",
+  "sourceHash": "fb06c81254ad60b8",
   "buildVersion": 3,
   "bytes": 218380,
   "triangles": 12596,
   "far": true,
   "lod2": {
-   "sourceHash": "8789d7e3d8fa2c2b",
+   "sourceHash": "fb06c81254ad60b8",
    "buildVersion": 6,
    "bytes": 13232,
    "triangles": 405,

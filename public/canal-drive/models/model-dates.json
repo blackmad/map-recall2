@@ -4532,18 +4532,18 @@
       "dateSource": "asset-update"
     },
     "hart-museum": {
-      "updatedAt": "2026-12-22T19:08:48.528Z",
-      "version": "bcbafc4a8257d491",
+      "updatedAt": "2026-12-22T19:38:52.944Z",
+      "version": "1ba3d5ba10eb07c7",
       "dateSource": "asset-update"
     },
     "hart-museum.lod1": {
-      "updatedAt": "2026-12-13T22:08:43.938Z",
-      "version": "7a0b57329c0012d7",
+      "updatedAt": "2026-12-22T19:12:32.380Z",
+      "version": "ba99bf52ca63322d",
       "dateSource": "asset-update"
     },
     "hart-museum.lod2": {
-      "updatedAt": "2026-12-13T22:08:56.211Z",
-      "version": "91992c133ee746f5",
+      "updatedAt": "2026-12-22T19:13:35.860Z",
+      "version": "c201e051e2cbee04",
       "dateSource": "asset-update"
     },
     "hash-marihuana-hemp-museum": {
@@ -5167,18 +5167,18 @@
       "dateSource": "asset-update"
     },
     "hotel-de-l-europe": {
-      "updatedAt": "2026-12-22T19:11:43.708Z",
-      "version": "8789d7e3d8fa2c2b",
+      "updatedAt": "2026-12-22T19:39:24.120Z",
+      "version": "fb06c81254ad60b8",
       "dateSource": "asset-update"
     },
     "hotel-de-l-europe.lod1": {
-      "updatedAt": "2026-12-13T08:51:16.466Z",
-      "version": "01563c39139a1159",
+      "updatedAt": "2026-12-22T19:12:32.724Z",
+      "version": "59a5adc70f367795",
       "dateSource": "asset-update"
     },
     "hotel-de-l-europe.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.159Z",
-      "version": "114df8e8e5854296",
+      "updatedAt": "2026-12-22T19:13:38.016Z",
+      "version": "9fecdde2b91a560d",
       "dateSource": "asset-update"
     },
     "hotel-jakarta": {
@@ -5947,13 +5947,13 @@
       "dateSource": "asset-update"
     },
     "industrieele-groote-club.lod1": {
-      "updatedAt": "2026-11-15T10:29:50.746Z",
-      "version": "90af570968bada42",
+      "updatedAt": "2026-12-22T19:12:32.880Z",
+      "version": "ec41a2459a3b9a3c",
       "dateSource": "asset-update"
     },
     "industrieele-groote-club.lod2": {
-      "updatedAt": "2026-11-15T10:29:50.757Z",
-      "version": "69bf66f0c47ad382",
+      "updatedAt": "2026-12-22T19:13:39.716Z",
+      "version": "1d63c88c06e9fd5c",
       "dateSource": "asset-update"
     },
     "ing-house": {
@@ -10187,13 +10187,13 @@
       "dateSource": "asset-update"
     },
     "portuguese-synagogue.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.692Z",
-      "version": "7a82c470084063d4",
+      "updatedAt": "2026-12-22T19:12:32.532Z",
+      "version": "ad34de8796e7b276",
       "dateSource": "asset-update"
     },
     "portuguese-synagogue.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.179Z",
-      "version": "a45e4aa86b4b7970",
+      "updatedAt": "2026-12-22T19:13:36.996Z",
+      "version": "0ef399dc5889919d",
       "dateSource": "asset-update"
     },
     "posthoornkerk": {
@@ -11087,18 +11087,18 @@
       "dateSource": "asset-update"
     },
     "scheepvaarthuis": {
-      "updatedAt": "2026-12-22T19:08:59.160Z",
-      "version": "79f751f449c3dedb",
+      "updatedAt": "2026-12-22T19:39:05.104Z",
+      "version": "c5a1dc47a3def740",
       "dateSource": "asset-update"
     },
     "scheepvaarthuis.lod1": {
-      "updatedAt": "2026-12-13T08:51:17.375Z",
-      "version": "0405e799b41b5f58",
+      "updatedAt": "2026-12-22T19:12:32.120Z",
+      "version": "76da72860f3bfb9b",
       "dateSource": "asset-update"
     },
     "scheepvaarthuis.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.182Z",
-      "version": "7c405d8263624fe0",
+      "updatedAt": "2026-12-22T19:13:33.484Z",
+      "version": "6fa0d311b68d8722",
       "dateSource": "asset-update"
     },
     "scheepvaartmuseum": {
@@ -12607,13 +12607,13 @@
       "dateSource": "asset-update"
     },
     "tweede-hugo-de-grootstraat-43.lod1": {
-      "updatedAt": "2026-12-13T08:51:17.485Z",
-      "version": "def9bf7f071eb231",
+      "updatedAt": "2026-12-22T19:12:33.008Z",
+      "version": "5f413d50d176623b",
       "dateSource": "asset-update"
     },
     "tweede-hugo-de-grootstraat-43.lod2": {
-      "updatedAt": "2026-11-27T20:55:01.577Z",
-      "version": "e6e4c5df7c3ffcbf",
+      "updatedAt": "2026-12-22T19:13:41.256Z",
+      "version": "c23827237427722d",
       "dateSource": "asset-update"
     },
     "uilenburger-synagoge": {

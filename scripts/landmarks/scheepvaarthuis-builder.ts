@@ -91,7 +91,7 @@ export function buildScheepvaarthuis(b: BuildingTools) {
     if (!figures) return;
     f.box(t0 - 0.06, t1 + 0.06, 0, 0.55, 0.15, 0.31, 'stone');
     for (const s of [-1, 1]) { const t = c + s * h * 0.62; f.run([[0.15, 5.35], [0.24, 5.35], [0.42, 5.9], [0.4, 6.55], [0.15, 6.55]], t - 0.18, t + 0.18, 'stone'); f.box(t - 0.1, t + 0.1, 6.55, 6.8, 0.15, 0.36, 'stone'); f.box(t - 0.035, t + 0.035, 3.9, 5.35, 0.15, 0.22, 'stone'); }
-    f.box(t0 - 0.1, t1 + 0.1, 6.86, 6.95, 0.1, 0.5, 'dark');
+    f.box(t0 - 0.1, t1 + 0.1, 6.86, 6.95, 0.1, 0.5, 'stone');
     f.box(c - 0.2, c + 0.2, 3.35, 3.85, 0.24, 0.72, 'stone');
   };
   /** The roof over a bay: a zinc dormer with splayed cheeks and, behind it, the stepped fin. */
@@ -163,7 +163,7 @@ export function buildScheepvaarthuis(b: BuildingTools) {
     north.run([[GO, 18.9], [GO + 0.2, 19.0], [GO + 0.42, 20.9], [GO, 20.9]], c - 0.24, c + 0.24, 'stone');
     for (const s of [-1, 1]) { const r: P2[] = [[c + s * 0.12, 16.9], [c + s * 0.24, 16.9], [c + s * 1.0, 20.6], [c + s * 0.88, 20.6]]; north.slab(s < 0 ? r.map(p => p).reverse() : r, GO, GO + 0.08, 'stone'); }
   }
-  strokeWord(north, 'HET', M - 5.25, M - 3.55, 15.5, 0.72, GO + 0.08, 'gold'); strokeWord(north, 'SCHEEPVAART', M - 2.1, M + 2.15, 15.45, 0.8, GO + 0.08, 'gold'); strokeWord(north, 'HUIS', M + 3.4, M + 5.45, 15.5, 0.72, GO + 0.08, 'gold');
+  strokeWord(north, 'HET', M - 5.25, M - 3.55, 15.5, 0.72, GO + 0.08, 'gold'); strokeWord(north, 'SCHEEPVAART', M - 2.95, M + 3.1, 15.45, 0.8, GO + 0.08, 'gold'); strokeWord(north, 'HUIS', M + 3.4, M + 5.45, 15.5, 0.72, GO + 0.08, 'gold');
   for (const i of [5, 6, 7]) if (i !== 6) fin(north, at(i));
   fence(north, 0.4, at(8) - 2.45, Array.from({length: 8}, (_, i) => at(i) + STEP / 2)); fence(north, at(8) + 2.45, at(10) + 2.4, [at(9) + STEP / 2]);
   // house flags of the six shipping lines and their neighbours, one mast to a fin
