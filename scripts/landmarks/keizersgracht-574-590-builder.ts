@@ -4,8 +4,7 @@ import type {Col} from './modern-front-kit';
 import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
 import {cells, line, windowKinds, type FR} from './canal-monument-row-kit';
 import {crest, garland} from './canal-gables';
-import {stoop} from './canal-front-kit';
-import {anchors, canalRow, ovalLight, photoGrid, puiPosts, sweptEdge, type CanalHouse, type RowSource} from './canal-house';
+import {anchors, canalRow, framedDoor as doorFrame, ovalLight, photoGrid, sweptEdge, type CanalHouse, type RowSource} from './canal-house';
 import source from './keizersgracht-574-590-footprints.json';
 
 /**
@@ -17,14 +16,9 @@ const C = {brown: 'brick', red: 'pink', stucco: 'ochre', black: 'bronze', orange
 const {SASH, DOOR} = windowKinds(C.frame, C.dark), DF = {frame: C.dark};
 const at = (s: number, w: number, y: [number, number], o: Win['o'], more: Partial<Win> = {}): Win => ({s, w, y, o, ...more});
 const arc = (r: number, h: number, n = 14) => Array.from({length: n + 1}, (_, i): [number, number] => [r * Math.cos(Math.PI * i / n), h * Math.sin(Math.PI * i / n)]);
+const framedDoor = (t: BuildingTools, f: FR, s: number, w: number, foot: number, top: number, side: -1 | 1, ring?: number) => doorFrame(t, f, s, w, foot, top, side, {stone: C.stone, hard: C.hard, iron: C.iron}, ring);
 const tag = 'w02-43', g = photoGrid(0, 0.35);
 
-/** The door of a canal house in its white frame: posts, an entablature in two steps, the ring in its light, a stoop. */
-function framedDoor(t: BuildingTools, f: FR, s: number, w: number, foot: number, top: number, side: -1 | 1, ring?: number) {
-  puiPosts(t, f, [[s - w / 2 - 0.14, 0.24], [s + w / 2 + 0.14, 0.24]], foot - 0.05, top, C.stone, 0.14); longBand(t, f, Math.max(0, s - w / 2 - 0.3), s + w / 2 + 0.3, top, top + 0.18, 0.2, C.stone); longBand(t, f, Math.max(0, s - w / 2 - 0.38), s + w / 2 + 0.38, top + 0.18, top + 0.32, 0.36, C.stone);
-  if (ring) ringSlab(t, f.f, s, ring, 0.27, 0.33, 0.04, C.iron, -0.14);
-  stoop(t, f.f, {t0: Math.max(0.05, s - w / 2 - 0.35), t1: s + w / 2 + 0.35, top: foot - 0.1, depth: 1.15, flights: [{t: side > 0 ? s + w / 2 + 0.35 : s - w / 2 - 0.35, dir: side, n: 6}], stone: C.hard, rail: C.iron});
-}
 /** The carved swept gable that 582 and 580 share: edging and hanging garlands, vases on the shoulders, a moulded round head, two oval lights. */
 function twinGable(t: BuildingTools, f: FR, m: number, side: [number, number][], oval: boolean) {
   sweptEdge(t, f, m, side, C.stone);

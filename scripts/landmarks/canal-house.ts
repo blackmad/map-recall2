@@ -5,6 +5,7 @@ import {buildHandBlock, drawHoistBeam, longBand, type Front, type Win} from './h
 import {houseShells, isParty, type HouseShell} from './canal-ensemble-kit';
 import {along, faceWindow, front, gableEndsOn, nearestRing, onFront, type Line} from './canal-monument-row-kit';
 import {bellGable, gableSeat, scrollNeckGable} from './canal-gables';
+import {stoop} from './canal-front-kit';
 import type {NeckGableSpec} from './neck-gable';
 
 /**
@@ -96,6 +97,13 @@ export function sweptEdge(t: BuildingTools, f: FR, m: number, side: [number, num
     const [x, y] = side[k], [u, v] = side[k + 1], l = Math.hypot(u - x, v - y), nx = (v - y) / l * 0.1, ny = (x - u) / l * 0.1, q: [number, number][] = [[e * x, y], [e * (x + nx), y + ny], [e * (u + nx), v + ny], [e * u, v]];
     poly(t, f.f, m, 0, e > 0 ? q : q.reverse(), 0.53, col, -0.46);
   }
+}
+
+/** The door of a canal house in its white frame: posts, an entablature in two steps, the ring in its light, a stoop. */
+export function framedDoor(t: BuildingTools, f: FR, s: number, w: number, foot: number, top: number, side: -1 | 1, c: {stone: Col; hard: Col; iron: Col}, ring?: number) {
+  puiPosts(t, f, [[s - w / 2 - 0.14, 0.24], [s + w / 2 + 0.14, 0.24]], foot - 0.05, top, c.stone, 0.14); longBand(t, f, Math.max(0, s - w / 2 - 0.3), s + w / 2 + 0.3, top, top + 0.18, 0.2, c.stone); longBand(t, f, Math.max(0, s - w / 2 - 0.38), s + w / 2 + 0.38, top + 0.18, top + 0.32, 0.36, c.stone);
+  if (ring) ringSlab(t, f.f, s, ring, 0.27, 0.33, 0.04, c.iron, -0.14);
+  stoop(t, f.f, {t0: Math.max(0.05, s - w / 2 - 0.35), t1: s + w / 2 + 0.35, top: foot - 0.1, depth: 1.15, flights: [{t: side > 0 ? s + w / 2 + 0.35 : s - w / 2 - 0.35, dir: side, n: 6}], stone: c.hard, rail: c.iron});
 }
 
 type Surface = {type: string; rings: number[][][]};
