@@ -18074,6 +18074,12 @@ void scanWall(inout vec3 c, float wall, float brick, float flatTone) {
 #endif`
   );
 
+  // src/canalRecall/look/brickFoot.ts
+  var FOOT_M = 0.45;
+  var FOOT_FADE_M = [70, 120];
+  var FOOT_ZERO_M = 20;
+  var FOOT_PER_M = 200;
+
   // src/canalRecall/look/facadeShader.ts
   var f1 = (v) => Number.isInteger(v) ? v.toFixed(1) : String(v);
   var hexV32 = (hex3) => `vec3(${[1, 3, 5].map((i) => (parseInt(hex3.slice(i, i + 2), 16) / 255).toFixed(5)).join(", ")})`;
@@ -18972,6 +18978,10 @@ varying vec3 vTint;
 varying vec3 vAccent;
 flat varying float vHighlight;
 varying float vFacDist;
+#ifdef CITY_FOOT
+attribute float foot;
+varying float vFoot;
+#endif
 #ifndef CITY_SLOT
 varying vec3 vFacPos;
 #endif
@@ -18999,6 +19009,9 @@ vHighlight = 1.0;
 vHighlight = 2.0;
 #endif
 vGrid = 0.0;
+#ifdef CITY_FOOT
+vFoot = foot;
+#endif
 #ifdef CITY_SLOT
   if (layer >= 128.0) {
     // Storefronts 2.0: direct atlas layer (ShopRoomAtlas / lettering) inside the shared slot program (0 extra programs).
@@ -19068,6 +19081,10 @@ varying vec3 vTint;
 varying vec3 vAccent;
 flat varying float vHighlight;
 varying float vFacDist;
+#ifdef CITY_FOOT
+varying float vFoot;
+float footK = 0.0;
+#endif
 #ifndef CITY_SLOT
 varying vec3 vFacPos;
 #endif
@@ -19145,6 +19162,9 @@ scanWall(cityC, cityM.r * (1.0 - vGrid), abs(scanSlot - ${CELL_ORDINAL.brick.toF
 #else
 scanWall(cityC, cityM.r, texelFetch(windowTable, ivec2(0, int(vLayer + 0.5)), 0).z, ${glslFloat2(PHOTO_WALL_CELL_MEAN / 255)});
 #endif
+#endif
+#ifdef CITY_FOOT
+if (vFoot > 0.5) footK = cityM.r * (1.0 - vGrid) * (1.0 - smoothstep(-0.006, 0.006, vFoot / ${glslFloat2(FOOT_PER_M)} - ${glslFloat2(FOOT_ZERO_M + FOOT_M)})) * (1.0 - smoothstep(${FOOT_FADE_M.map(glslFloat2).join(", ")}, vFacDist));
 #endif
 cityG = cityGrain(cityC);
 cityC *= mix(vec3(1.0), vTint, cityM.r) * mix(vec3(1.0), vAccent, cityM.g);

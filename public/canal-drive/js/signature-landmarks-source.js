@@ -1002,7 +1002,7 @@ export class SignatureLandmarks {
         // Shared mesh: decode once, then clone per instance (geometry and materials stay shared).
         this._sharedAssets.acquire(url, () => loader.loadAsync(url).then(gltf => this._dress(gltf, spec) ?? gltf).then(gltf => this._mergeSharedMaster(this._shade(gltf))))
           .then(gltf => onLoadedTimed({ scene: gltf.scene.clone(true) }), onError);
-      } else loader.load(url, gltf => { hitchBegin(); try { const dressing = this._dress(gltf, spec); if (dressing) dressing.then(dressed => onLoadedTimed(this._shade(dressed)), onError); else onLoaded(this._shade(gltf)); } finally { hitchEnd('landmark-parse', 0, spec.id); } }, undefined, onError);
+      } else loader.load(url, gltf => { hitchBegin(); try { const dressing = this._dress(gltf, spec, level); if (dressing) dressing.then(dressed => onLoadedTimed(this._shade(dressed)), onError); else onLoaded(this._shade(gltf)); } finally { hitchEnd('landmark-parse', 0, spec.id); } }, undefined, onError);
     }
   }
 
@@ -1146,7 +1146,7 @@ export class SignatureLandmarks {
    * one rig instead of the baked shade. Other models pass through untouched (returns null:
    * they keep the synchronous load path).
    */
-  _dress(gltf, spec = null) {
+  _dress(gltf, spec = null, level = 'full') {
     // `?cityLook=1`: every model takes the city look (look/cityLook.ts); untagged landmark materials take the slot
     // their name and colour say. Flag off, slots inferred into a GLB (`materialSlotSource: 'inferred'`) are ignored.
     const city = cityLookEnabled();
@@ -1186,15 +1186,16 @@ export class SignatureLandmarks {
         // When asked (`window.__canalRecallSoftGlareLog = []`): which chunks softened how many triangles.
         window.__canalRecallSoftGlareLog?.push([spec.id, gltf.scene.userData.softGlare]);
       }
-      look.apply(gltf.scene, { year: spec?.bagYear ?? null, wallExposure: spec?.wallExposure ?? null }); gltf.scene.userData.recipeLook = true;
+      look.apply(gltf.scene, { year: spec?.bagYear ?? null, wallExposure: spec?.wallExposure ?? null, foot: !!spec && level !== 'lod2' }); gltf.scene.userData.recipeLook = true;
       if (kitDress) gltf.scene.userData.kitDress = dressKitChunk(THREE, gltf.scene, kitDress, spec.chunkPands, retailLogoLayer() + shopRoomBase(), look.city?.uniforms);
       return gltf;
     });
   }
 
   /** LOD levels load synchronously into place: dress them too once the city look exists (`?cityLook=1` only). */
-  _dressLevel(gltf, spec = null) {
-    if (this._recipeLook?.city) { this._recipeLook.apply(gltf.scene, { year: spec?.bagYear ?? null, wallExposure: spec?.wallExposure ?? null }); gltf.scene.userData.recipeLook = true; }
+  _dressLevel(gltf, spec = null, level = 'full') {
+    // The brick foot (look/brickFoot.ts) stays off lod2: those share one batch, which wants one attribute layout.
+    if (this._recipeLook?.city) { this._recipeLook.apply(gltf.scene, { year: spec?.bagYear ?? null, wallExposure: spec?.wallExposure ?? null, foot: !!spec && level !== 'lod2' }); gltf.scene.userData.recipeLook = true; }
     return gltf;
   }
 
@@ -1971,7 +1972,7 @@ export class SignatureLandmarks {
     const done = () => { if (generation === this._generation) { entry.levelLoading = false; this._lodLoads--; } };
     this._loader.load(url, gltf => {
       if (this._removed || generation !== this._generation || !this._entries.includes(entry)) { this._disposeResources(gltf.scene); done(); return; }
-      const scene = this._shade(this._dressLevel(gltf, spec)).scene;
+      const scene = this._shade(this._dressLevel(gltf, spec, level)).scene;
       if (level === 'lod1') this._mergeLevel(scene);
       this._fadeOptOut(spec, scene);
       if (level === 'lod2') this._prepareLod2(scene);

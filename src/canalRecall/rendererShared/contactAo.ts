@@ -9,6 +9,7 @@
 // A browser that can resolve none of the formats draws the frame without it.
 
 const SAMPLES = 10;
+const NEAR_SAMPLES = 8;
 const FADE_M: readonly [number, number] = [70, 140];
 
 const VERTEX = `#version 300 es
@@ -29,21 +30,24 @@ vec3 worldAt(ivec2 at) {
 }`;
 
 const OCCLUSION = `${COMMON}
+#define NEAR ${NEAR_SAMPLES}
 uniform float uReach;
 uniform float uPxPerM;
+uniform float uNear;
+uniform float uNearReach;
 out vec4 o;
 void main() {
   ivec2 p = ivec2(gl_FragCoord.xy) * 2;
-  if (texelFetch(uDepth, p, 0).r >= 1.0) { o = vec4(1.0); return; }
+  if (texelFetch(uDepth, p, 0).r >= 1.0) { o = vec4(1.0, 0.0, 0.0, 0.0); return; }
   vec3 c = worldAt(p);
   float dist = length(c);
-  if (dist > ${FADE_M[1].toFixed(1)}) { o = vec4(1.0); return; }
+  if (dist > ${FADE_M[1].toFixed(1)}) { o = vec4(1.0, 0.0, 0.0, 0.0); return; }
   // The nearer neighbour on each axis, so a normal never spans a silhouette.
   vec3 r = worldAt(p + ivec2(2, 0)) - c, l = c - worldAt(p - ivec2(2, 0)), u = worldAt(p + ivec2(0, 2)) - c, b = c - worldAt(p - ivec2(0, 2));
   vec3 n = normalize(cross(dot(r, r) < dot(l, l) ? r : l, dot(u, u) < dot(b, b) ? u : b));
   if (dot(n, c) > 0.0) n = -n;
   float px = min(uPxPerM * uReach / dist, uSize.y * 0.25);
-  if (px < 2.0) { o = vec4(1.0); return; }
+  if (px < 2.0) { o = vec4(1.0, 0.0, 0.0, 0.0); return; }
   float turn = fract(52.9829189 * fract(dot(floor(gl_FragCoord.xy), vec2(0.06711056, 0.00583715)))) * 6.2831853;
   float sum = 0.0, reach2 = uReach * uReach;
   for (int i = 0; i < ${SAMPLES}; i++) {
@@ -56,12 +60,27 @@ void main() {
     sum += k * max(0.0, dot(v, n) / sqrt(vv + 1e-4) - 0.22 - (0.004 + 0.0004 * dist) / sqrt(vv + 1e-4));
   }
   float open = 1.0 - clamp(sum / ${SAMPLES}.0 * 1.8, 0.0, 1.0);
-  o = vec4(mix(open, 1.0, smoothstep(${FADE_M[0].toFixed(1)}, ${FADE_M[1].toFixed(1)}, dist)));
+  // The last hand's breadth before a corner (uNear), and the way out of one (y): a corner that stands proud.
+  float line = 0.0, proud = 0.0;
+  float npx = uPxPerM * uNearReach / dist, near2 = uNearReach * uNearReach;
+  if (uNear > 0.0 && npx >= 3.0) {
+    for (int i = 0; i < NEAR; i++) {
+      float a = (float(i) + 0.5) / float(NEAR), t = turn + float(i) * 2.3999632;
+      vec3 v = worldAt(p + ivec2(vec2(cos(t), sin(t)) * max(2.0, min(npx, uSize.y * 0.12) * a))) - c;
+      float vv = dot(v, v), k = vv < 1e-6 ? 0.0 : max(0.0, 1.0 - vv / near2), s = dot(v, n) / sqrt(vv + 1e-6), slack = 0.35 + (0.002 + 0.0004 * dist) / sqrt(vv + 1e-6);
+      line += k * smoothstep(0.1, 0.2, dot(v, n)) * max(0.0, s - slack); proud += k * max(0.0, -s - slack);
+    }
+    float fade = smoothstep(3.0, 8.0, npx) / float(NEAR);
+    line *= fade; proud *= fade;
+  }
+  open *= 1.0 - clamp(line * uNear, 0.0, 0.75);
+  o = vec4(mix(vec2(open, clamp(proud * 3.0, 0.0, 1.0) * (1.0 - smoothstep(12.0, 40.0, dist))).xyxy, vec4(1.0, 0.0, 1.0, 0.0), smoothstep(${FADE_M[0].toFixed(1)}, ${FADE_M[1].toFixed(1)}, dist)));
 }`;
 
 const APPLY = `${COMMON}
 uniform sampler2D uOpen;
 uniform float uStrength;
+uniform float uProud;
 out vec4 o;
 void main() {
   ivec2 p = ivec2(gl_FragCoord.xy);
@@ -69,19 +88,26 @@ void main() {
   float dist = length(worldAt(p));
   if (dist > ${FADE_M[1].toFixed(1)}) discard;
   ivec2 h = p / 2, last = textureSize(uOpen, 0) - 1;
-  float sum = 0.0, w = 0.0;
+  vec2 sum = vec2(0.0); float w = 0.0;
   for (int y = -2; y <= 2; y++) for (int x = -2; x <= 2; x++) {
     ivec2 q = clamp(h + ivec2(x, y), ivec2(0), last);
     float k = exp(-abs(length(worldAt(q * 2)) - dist) / (0.12 + 0.02 * dist));
-    sum += texelFetch(uOpen, q, 0).r * k; w += k;
+    sum += texelFetch(uOpen, q, 0).rg * k; w += k;
   }
-  float open = w > 0.001 ? sum / w : 1.0;
+  vec2 got = w > 0.001 ? sum / w : vec2(1.0, 0.0);
   // Shade is never black: a corner keeps its colour, only deeper and a touch cooler than the wall.
-  float k = pow(open, uStrength);
-  o = vec4(mix(vec3(0.5, 0.49, 0.53), vec3(1.0), k), 1.0);
+  float k = pow(got.x, uStrength);
+  // Drawn doubled (2 x source x canvas), so that an edge can also catch a little light.
+  o = vec4(0.5 * mix(vec3(0.5, 0.49, 0.53), vec3(1.0), k) * (1.0 + uProud * got.y), 1.0);
 }`;
 
-export interface ContactAoOptions { strength: number; reachM: number }
+export interface ContactAoOptions {
+  strength: number; reachM: number;
+  /** The line where two surfaces meet: strength (0 none) and reach in metres. */
+  near?: number; nearM?: number;
+  /** Light on corners that stand proud, a share of the colour under it (0 none). */
+  proud?: number;
+}
 
 interface Resources {
   occlusion: WebGLProgram; apply: WebGLProgram; vao: WebGLVertexArrayObject;
@@ -89,8 +115,8 @@ interface Resources {
   width: number; height: number;
 }
 
-/** Bytes the pass holds at a drawing-buffer size: the depth copy (4 a pixel) and the half-size result (1 a pixel). */
-export const contactAoBytes = (width: number, height: number): number => width * height * 4 + Math.ceil(width / 2) * Math.ceil(height / 2);
+/** Bytes the pass holds at a drawing-buffer size: the depth copy (4 a pixel) and the half-size result (2 a pixel). */
+export const contactAoBytes = (width: number, height: number): number => width * height * 4 + Math.ceil(width / 2) * Math.ceil(height / 2) * 2;
 
 export class ContactAo {
   /** null until the first draw; 0 when no depth format could be resolved here. */
@@ -151,7 +177,7 @@ export class ContactAo {
       }
       if (!depth) { this.depthFormat = 0; this.res = null; return null; }
     }
-    const [open, openFbo] = this.target(gl, gl.R8, Math.ceil(width / 2), Math.ceil(height / 2), gl.COLOR_ATTACHMENT0);
+    const [open, openFbo] = this.target(gl, gl.RG8, Math.ceil(width / 2), Math.ceil(height / 2), gl.COLOR_ATTACHMENT0);
     return this.res = {
       occlusion: this.res?.occlusion ?? this.program(gl, OCCLUSION), apply: this.res?.apply ?? this.program(gl, APPLY),
       vao: this.res?.vao ?? gl.createVertexArray()!, depth: depth[0], depthFbo: depth[1], open, openFbo, width, height,
@@ -188,12 +214,15 @@ export class ContactAo {
     const pxPerM = Math.hypot(clipFromWorld[1], clipFromWorld[5], clipFromWorld[9]) / Math.hypot(clipFromWorld[3], clipFromWorld[7], clipFromWorld[11]) * height / 2;
     gl.uniform1f(gl.getUniformLocation(r.occlusion, 'uReach'), options.reachM);
     gl.uniform1f(gl.getUniformLocation(r.occlusion, 'uPxPerM'), pxPerM);
+    gl.uniform1f(gl.getUniformLocation(r.occlusion, 'uNear'), options.near || options.proud ? Math.max(options.near ?? 0, 1e-4) : 0);
+    gl.uniform1f(gl.getUniformLocation(r.occlusion, 'uNearReach'), options.nearM ?? 0.4);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     pass(r.apply, null, width, height);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, r.open); gl.bindSampler(1, null);
     gl.uniform1i(gl.getUniformLocation(r.apply, 'uOpen'), 1);
     gl.uniform1f(gl.getUniformLocation(r.apply, 'uStrength'), options.strength);
-    gl.enable(gl.BLEND); gl.blendEquation(gl.FUNC_ADD); gl.blendFuncSeparate(gl.ZERO, gl.SRC_COLOR, gl.ZERO, gl.ONE);
+    gl.uniform1f(gl.getUniformLocation(r.apply, 'uProud'), options.proud ?? 0);
+    gl.enable(gl.BLEND); gl.blendEquation(gl.FUNC_ADD); gl.blendFuncSeparate(gl.DST_COLOR, gl.SRC_COLOR, gl.ZERO, gl.ONE);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.bindVertexArray(null);
     return true;

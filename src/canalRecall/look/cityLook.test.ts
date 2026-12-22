@@ -66,7 +66,7 @@ test('variants: one program per (lit, kind, uv, highlight); side does not split 
   const own = (v: CityVariant) => Object.keys(variantDefines(v)).filter(k => !k.startsWith('HL_')).sort();
   assert.deepEqual(own({ lit: false, kind: 'slot', uv: 'box', highlight: true }), ['CITY_BOX_UV', 'CITY_HIGHLIGHT', 'CITY_SLOT', 'CITY_SLOT_COUNT']);
   // Lit: box UVs and the highlight state are uniforms (cityVariantUniforms), not defines.
-  assert.deepEqual(own({ lit: true, kind: 'slot', uv: 'box', highlight: true }), ['CITY_SCAN', 'CITY_SLOT', 'CITY_SLOT_COUNT', 'CITY_VARIANT_UNIFORMS']);
+  assert.deepEqual(own({ lit: true, kind: 'slot', uv: 'box', highlight: true }), ['CITY_FOOT', 'CITY_SCAN', 'CITY_SLOT', 'CITY_SLOT_COUNT', 'CITY_VARIANT_UNIFORMS']);
   assert.deepEqual(own({ lit: false, kind: 'chunk' }), ['CITY_SLOT_COUNT']);
 });
 
