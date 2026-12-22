@@ -61,6 +61,21 @@ them at a lower head. Pand 0363100012169278's units are now laid from the photos
 with stretches): Shop 30, Ekoplaza, Ekoplaza on the boarded stretch (a vacant unit there letters TE HUUR, which the
 mural is not), Snack Corner on the last 3.5 m. Also checked: the Heijestraat 108 board (MIDI MAKELAAR BERT) letters
 MAKELAAR BERT alone since the one-sign-per-shop split; the florist keeps its awning.
+## Phones draw ordinary houses again, and one command for game pictures (2026-12-22)
+
+- **Fault (found by the first phone picture of `npm run frame`):** phones drew landmarks and hand-made blocks but no
+  ordinary house. The facade atlas is painted at 128 px a layer on a touch screen, and there the appliance shop room's drum ring had a radius of
+  -0.2 px. A browser canvas throws on that, the atlas promise was rejected and every building chunk waited for it for
+  good. Desktop paints at 256 px and never saw it. **Fix:** the radius stops at 0. `shopRooms2.test.ts` paints every room
+  page at 128, 256 and 512 px and refuses a negative radius (the test's own canvas accepts one, so it says so itself).
+- **`npm run frame` (`scripts/frame/`):** each lane kept its own screenshot recipe and met the same traps. The rules are
+  in `ride.ts`: the compiled world, the bike (checked at the shot), full quality with the detail governor off, one clock
+  and one set of dice, and a view counts as drawn when every loader is idle, no request is open and two shots agree.
+  Otherwise the picture is marked `DO NOT USE` and the command exits 1.
+- **Before and after without a second checkout:** the before page is this checkout with the files that differ under
+  `public/` served from the merge base (`site.ts`). Bundles older than their sources stop the run.
+- `scripts/feedback/note-pose-shots.mjs` stays for what it alone does: staged GLBs, hidden landmarks, off-tree bundles.
+
 ## Off the ferry and up the road (2026-12-22)
 
 - **Fault (backlog, David 2026-12-18 "ferry-to-bike feels awkward"; measured by docking at all 12 stops with forward held):** at Buiksloterweg the bike
