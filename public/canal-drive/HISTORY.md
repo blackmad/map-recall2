@@ -1,5 +1,30 @@
 # Canal Recall — what is built
 
+## Clinkers, asphalt and grey cycle paths from the city's paving register (2026-12-22)
+
+- **Faults (David: the Van Houweningenstraat is clinkers and the game drew asphalt; the Slibveldenweg "doesn't capture the real road surface color"):** the survey
+  (BGT) only says closed or open paving and is often old (the Van Houweningenstraat reads closed since 2014, brick since 1992), and it has no colour at all, so
+  every cycle path was drawn red.
+- **Source:** Amsterdam's register of the paving it maintains (`objectenopenbareruimte` v2, `verhardingen`): the product under a carriageway or bay, the colour under a
+  cycle path (`ownGround/pavingRegister.ts`). `npm run build:road-paving` lays it on the published roads-v1 cells and writes `paving-fixes.json`, one line per
+  changed polygon. Run it last after any rebuild of roads-v1, then `check:flush-verges`.
+- **The spring photo has the casting vote.** Carriageways: 705 to clinkers (206,000 m2, 368 streets), 271 to asphalt, 494 left alone because the photo sided with the
+  survey; 302 parking bays to clinkers. Cycle paths: 2,741 pieces to grey (716,000 m2 of 2.91 million). The register says red: red (where the photo read
+  grey there, it was looking at a viaduct, a tree or a shadow). It says grey: grey unless the photo is plainly red. It says nothing (paths of other owners): only a
+  10 cm photo counts, because at 50 cm a 2 m path takes the colour of the grass beside it.
+- **Red across a junction** follows: a strip is drawn only on red paths, and over a mouth only between two red ones (`laneStrips.ts`, `cycleThrough.ts`).
+- **Checked by eye:** 30 carriageways and about 100 cycle paths beside the 8 cm photo. Of 15 streets set to asphalt 2 or 3 looked doubtful.
+- **Not known:** 5.9 million m2 of asphalt carriageway has no product in the register. 286 cycle paths (68,000 m2) have no register colour and lie in the shade: still red
+  (`colourUnknown` in `paving-fixes.json`). Far-away paths (far ring) and paths only OSM knows are still drawn red.
+
+## The small broken pieces, counted (2026-12-22)
+
+- **Why:** "make a real plan for the little broken pieces". The area counters of `ground:survey` saw three of David's six example places. `ownGround/groundPieces.ts` counts what
+  is too small, thin or upright for them, on 25 cm samples: holes, steps with no face, faces that stop short, shards, bridge paving on the ground, kerbs on
+  verges, sharp pavement corners, loose red. They are columns of `check:ground-counters` with a ceiling per cell; `ground:survey` lists each piece in `pieces.json`.
+- **False alarms taken out by looking:** edges that face a garden or a house, pieces under rail bridges, holes a neighbouring cell fills (parks are drawn whole by one cell).
+- **It does not see:** faults in the bridge and rail models, lane markings, and anything above the ground.
+
 ## The ground against the city survey, and counters that only fall (2026-12-22)
 
 - **Why:** ground faults were found by David riding past them. `npm run ground:survey` lays every built ground cell and the survey (BGT) it was built from on one
@@ -35,6 +60,26 @@
 - **`check:undecked-bridges`:** 741 -> 432 ways, 18.6 -> 7.6 km. One way was added to the list by hand: 1175182752 (Geerdinkhofpad, 16 m) rode by accident on
   a low automatic Gaasperdammerweg deck that is gone; a deck of its own would end in the air.
 - **Blind review by an agent that did not build it**, 15 places drawn at random over the city: new version better at 14, no difference at 1 (Bijlmerdreef, left out).
+
+## Small broken road pieces, first round: kerbs in the grass, open steps, lines on clinkers (2026-12-22)
+
+David: "still some broken road surface", "make a real plan for the little broken pieces and prioritize it". The plan is section 16 of the ground plan doc. Three of its
+kinds are done here; the pale shards of land mesh go with the ground lane's embankment work.
+
+- **Kerbs in the grass (Uitdammerdijk 52.38279, 5.00768; Buikslotermeerdijk 52.41052, 4.94102):** every grass verge was drawn as pavement, 14 cm up
+  with a granite kerb, about 1,290 km of it, polder dykes included. BGT does not say where a kerb is. On about 100 street photos taken at random along
+  those edges, a verge with no footway beside it lay flush wherever the edge could be seen, except small beds in town. `ownGround/roadVerges.ts`
+  decides from the verge's neighbours: under a quarter footway in its border means flush (`f: 1` on the polygon in roads-v1/cells-v3, kerbs taken out);
+  verges under 150 m2 within 15 m of a footway keep theirs. 6,532 of 34,629 verges are flush, with 2,510 farm drives, paved berms and yards beside
+  them; kerbs fall from 5,543 to 4,452 km. `npm run build:flush-verges` runs after build-road-slivers.ts; `check:flush-verges` is in the gate.
+  Street furniture now reaches 14 cm under its foot, so a lamp post stands in flush grass and does not hang over it.
+- **Sky-blue bands beside pavement (Dickenslaan 52.32378, 4.94575):** the seam skirts test an edge at its ends and at the neighbour's corners. A step
+  that begins and ends at a kerb is closed at both, so the whole step was read as closed and the sky showed through. `tearOf` now also looks half-way
+  between those points. Open steps over 6 cm in five test cells: 265 to 54 m, most of the rest along railway ballast. Pinned in check:ground-spots
+  (2.38 m2 before, 0 after).
+- **White centre lines on clinkers (Jan Vrijmanstraat 52.34942, 5.00340):** `surveyMarkings.ts` painted dashes on any two-way road wide enough: 834
+  clinker ways, 23.4 km. None of 25 looked up on the aerial photo has one, so clinkers get no dashes.
+- Not fixed: the sharp raised corners at parking bays (also Jan Vrijmanstraat). They are in the survey; the aerial shows them flush.
 
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 

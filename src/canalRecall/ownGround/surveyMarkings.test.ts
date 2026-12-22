@@ -112,6 +112,13 @@ test('unsignalised junction (guessed paint on): the side arms give way with teet
   assert.ok(centre.length > 0 && centre.every(c => Math.abs(c[1]) > 4 + CENTRE_CUT_M - 0.5), 'no centre dash at the junction');
 });
 
+test('no centre dashes on clinkers (Jan Vrijmanstraat): the asphalt arm has them, the clinker arm of the same road not', () => {
+  const ways = prepareWays([{ id: 1, tags: { highway: 'tertiary' }, g: [[-50, 0], [50, 0]] }], p => p as Vec2);
+  const x = centroids(build([], ways, true).paint).map(c => c[0]);
+  assert.ok(x.length > 0 && Math.min(...x) < -20, 'dashes on the asphalt');
+  assert.ok(x.every(v => v < 4), `a dash on the clinkers at x = ${Math.max(...x).toFixed(1)}`);
+});
+
 test('a one-way arm merging into a road gives way up to that road\'s lane, not across it (Oostertoegang)', () => {
   // Both run north on one 8 m carriageway: the arm 3 m right of the through road, joining it at y = -5.
   const ways = prepareWays([

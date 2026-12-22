@@ -115,6 +115,13 @@ Free for Antigravity:
 6. **Green/grey ground patchiness**: landed behind `?groundSettle=1` (default off, #490); awaits David's frame review to decide whether to enable by default.
 - Not yet: the level model (`?levels=1`). It stays off and needs David's yes; don't build on lane/levels-default-on-20261218.
 
+### P0 small broken road pieces (plan doc section 16; HISTORY 2026-12-22 has what is done)
+- Sharp raised corners where parking bays and driveways end (Jan Vrijmanstraat 52.34942, 5.00340): BGT draws an inrit's flared ends, we lift them 14 cm
+  with a kerb. On the aerial the bays, inrit and footway are one level.
+- Toothed paving edge on the Westerdokskade (52.38215, 4.89025, heading 222), 0.5 to 0.9 m notches in the survey polygon.
+- Open steps that are left: 54 m in five test cells (3_-5, -3_-1, -1_0, 5_-1, 8_4), mostly ballast, track and deck tops.
+- Then the finish test: 60 random rider frames, judged by someone who did not build it, under 1 in 20 with a broken piece.
+
 ### P1 bridges
 - **6a. Small gap at the Westerdok drawbridge (BRU0317):** landed in #509 (integrated 2026-12-20).
 
