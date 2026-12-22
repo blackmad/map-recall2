@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
-  dealOrder, decodeCorners, directions, gradeFor, localWay, metresBetween, nextHelp, pickStand, sayDirections, sayLocalWay,
-  seededRandom, SHIFT_DOORS, shiftSummary, signPosts, STANDS, streetWeights, warmthOf,
-  type DeliveryCornersFile, type Order, type RouteSample, type StreetKnowledge,
+  dealOrder, decodeCorners, gradeFor, metresBetween, nextHelp, pathFromRider, pickStand, routeWay, sayFromHere, sayWay, seededRandom,
+  SHIFT_DOORS, shiftSummary, signPosts, STANDS, streetWeights, warmthOf, wayTrouble,
+  type DeliveryCornersFile, type Order, type RouteSample, type StreetKnowledge, type WaySay,
 } from './delivery.ts';
 
 const file = JSON.parse(readFileSync('public/data/extracts/amsterdam/delivery-corners.json', 'utf8')) as DeliveryCornersFile;
@@ -78,43 +78,71 @@ test('a street found without the needle is recalled; with it, only shown', () =>
   assert.equal(nextHelp(['ask', 'area', 'needle']), null);
 });
 
-test('asking the way names the turns ahead (y points south)', () => {
-  const samples: RouteSample[] = [];
-  // East along A for 80 m, then south (a right turn) along B for 80 m, then east (a left turn) along C.
-  for (let i = 0; i <= 10; i++) samples.push({ x: i * 8, y: 0, name: 'A' });
-  for (let i = 1; i <= 10; i++) samples.push({ x: 80, y: i * 8, name: 'B' });
-  for (let i = 1; i <= 10; i++) samples.push({ x: 80 + i * 8, y: 80, name: 'C' });
-  const steps = directions(samples, 8);
-  assert.deepEqual(steps.map(s => [s.turn, s.name]), [['right', 'B'], ['left', 'C']]);
-  const words = sayDirections(steps, {
-    left: n => `left onto ${n}`, right: n => `right onto ${n}`, straight: n => `straight on into ${n}`, then: ', then ', arrive: "you're there",
-  });
-  assert.equal(words, "right onto B, then left onto C, then you're there");
-});
-
-const say = {
-  along: (n: string) => `along ${n}`, over: (n: string) => `cross ${n}`, then: ', then ', off: (n: string) => `It is off ${n}.`,
-  justOff: (n: string) => `It is just off ${n}.`, here: 'It is here.',
+const say: WaySay = {
+  start: (how, n) => n ? `${{ straight: 'straight on', left: 'left', right: 'right', back: 'turn round and go' }[how]} along ${n}` : how === 'back' ? 'turn round' : '',
+  turn: (turn, n) => `${turn === 'straight' ? 'straight on into' : `${turn} onto`} ${n}`.trim(),
+  off: n => `It is off ${n}.`, past: n => `Where ${n} ends.`, here: how => how === 'back' ? 'Behind you.' : 'Ahead.', arrive: 'you are there', then: ', then ', corner: 'At the corner.',
+};
+/** A route as legs [street, dx, dy] of 8 m samples. */
+const ride = (...legs: Array<[string, number, number]>): RouteSample[] => {
+  const out: RouteSample[] = [{ x: 0, y: 0, name: legs[0][0] }];
+  for (const [name, dx, dy] of legs) {
+    const { x, y } = out[out.length - 1], n = Math.round(Math.hypot(dx, dy) / 8);
+    for (let i = 1; i <= n; i++) out.push({ x: x + dx * i / n, y: y + dy * i / n, name });
+  }
+  return out;
 };
 
-test("a local's directions name the big streets on the way, in order, and the street the door is off", () => {
-  // East along Start 80 m, along Damstraat 240 m (crossing Rokin and an alley), south along Kade 80 m, then into Doel.
-  const samples: RouteSample[] = [];
-  for (let i = 0; i < 10; i++) samples.push({ x: i * 8, y: 0, name: 'Start' });
-  for (let i = 10; i < 40; i++) samples.push({ x: i * 8, y: 0, name: 'Damstraat' });
-  for (let i = 1; i < 11; i++) samples.push({ x: 312, y: i * 8, name: 'Kade' });
-  for (let i = 1; i < 8; i++) samples.push({ x: 312 + i * 8, y: 80, name: 'Doel' });
-  const big = new Map([['Rokin', 9], ['Damstraat', 6], ['Steeg', 1], ['Kade', 7], ['Doel', 2]]);
-  const at = [
-    { a: 'Damstraat', b: 'Rokin', x: 160, y: 2 }, { a: 'Damstraat', b: 'Steeg', x: 200, y: 0 },
-    { a: 'Rokin', b: 'Ver Weg', x: 160, y: 900 },
-  ];
-  const way = localWay(samples, 8, 1, at, big, 'Doel');
-  assert.deepEqual(way, { marks: [{ how: 'along', name: 'Damstraat' }, { how: 'over', name: 'Rokin' }], off: 'Kade' });
-  assert.equal(sayLocalWay(way, say), 'Along Damstraat, then cross Rokin. It is off Kade.');
-  assert.equal(sayLocalWay(way, say, 40), 'Cross Rokin. It is off Kade.');
-  assert.equal(sayLocalWay({ marks: [], off: 'Kade' }, say), 'It is just off Kade.');
-  assert.equal(sayLocalWay(localWay(samples.slice(-6), 8, 1, at, big, 'Doel'), say), 'It is here.');
+test('the way names every turn with its side, and leaves the door to the signs (y points south)', () => {
+  // East, then south (right), then east (left), and the door's street is off that one.
+  const way = routeWay(ride(['A', 160, 0], ['B', 0, 160], ['C', 160, 0], ['Doel', 0, -40]), 8, 0, 'Doel');
+  assert.deepEqual(way, { start: 'straight', first: 'A', steps: [{ turn: 'right', name: 'B' }, { turn: 'left', name: 'C' }], off: 'C', last: 'left', clear: true });
+  assert.equal(sayWay(way, say), 'Straight on along A, right onto B, then left onto C. It is off C.');
+  assert.equal(sayFromHere(way, 'Doel', say), 'Straight on along A, right onto B, then left onto C.');
+});
+
+test('a street that only changes its name is no turn, and a short link is ridden through', () => {
+  const way = routeWay(ride(['A', 160, 0], ['A2', 160, 0], ['Brug', 0, 16], ['C', 0, 160], ['Doel', 40, 0]), 8, 0, 'Doel');
+  assert.deepEqual(way.steps, [{ turn: 'right', name: 'C' }]);
+  assert.equal(wayTrouble(way), 0);
+});
+
+test('the way starts from how the rider stands, and says so when the door is in this street', () => {
+  const legs = ride(['A', 160, 0], ['Doel', 0, 32]);
+  assert.equal(sayWay(routeWay(legs, 8, Math.PI, 'Doel'), say), 'Turn round and go along A. It is off A.');
+  assert.equal(sayWay(routeWay(legs, 8, Math.PI / 2, 'Doel'), say), 'Left along A. It is off A.');
+  assert.equal(sayWay(routeWay(ride(['Doel', 160, 0]), 8, Math.PI, 'Doel'), say), 'Behind you.');
+  assert.equal(sayFromHere(routeWay(legs, 8, 0, 'Doel'), 'Doel', say), 'Straight on along A, right onto Doel, then you are there.');
+  // A few metres to the corner: the rider is at it already.
+  assert.equal(sayWay(routeWay(ride(['A', 16, 0], ['B', 0, 160], ['Doel', 40, 0]), 8, 0, 'Doel'), say), 'Right along B. It is off B.');
+});
+
+test("a longer ride down the door's own street names the turn into it", () => {
+  const way = routeWay(ride(['A', 160, 0], ['Doel', 0, -200]), 8, 0, 'Doel');
+  assert.equal(sayWay(way, say), 'Straight on along A, then left onto Doel. At the corner.');
+  assert.equal(sayFromHere(way, 'Doel', say), 'Straight on along A, left onto Doel, then you are there.');
+});
+
+test('a way with too many turns, or a turn onto a nameless path, is trouble', () => {
+  const zigzag = ride(['A', 80, 0], ['B', 0, 80], ['C', 80, 0], ['D', 0, 80], ['E', 80, 0], ['Doel', 0, 40]);
+  assert.equal(wayTrouble(routeWay(zigzag, 8, 0, 'Doel')), 1);
+  assert.equal(wayTrouble(routeWay(ride(['A', 80, 0], ['', 0, 80], ['C', 80, 0], ['Doel', 0, 40]), 8, 0, 'Doel')), 2);
+});
+
+test('a turn without a sign to read is trouble too, and the end is told by what the route does there', () => {
+  const legs = ride(['A', 160, 0], ['B', 0, 160], ['Doel', 40, 0]);
+  assert.equal(wayTrouble(routeWay(legs, 8, 0, 'Doel', () => false)), 2);
+  // The route stops at the corner without entering the door's street: off B, not where B ends.
+  assert.equal(sayWay(routeWay(ride(['A', 160, 0], ['B', 0, 160]), 8, 0, 'Doel'), say), 'Straight on along A, then right onto B. It is off B.');
+  // A runs on as the door's street: that is not "in this same street".
+  assert.equal(sayWay(routeWay(ride(['A', 160, 0], ['Doel', 160, 0]), 8, 0, 'Doel'), say), 'Straight on along A. Where A ends.');
+});
+
+test('a route that starts at the junction behind the rider is taken up where the rider stands', () => {
+  // The junction is 53 m behind; the route comes back past the rider.
+  assert.deepEqual(pathFromRider([{ x: 53, y: 0 }, { x: -60, y: 0 }, { x: -60, y: 90 }], { x: 0, y: 4 }, 15), [{ x: 0, y: 0 }, { x: -60, y: 0 }, { x: -60, y: 90 }]);
+  assert.deepEqual(pathFromRider([{ x: 53, y: 0 }, { x: 53, y: 90 }], { x: 0, y: 0 }, 15), [{ x: 0, y: 0 }, { x: 53, y: 0 }, { x: 53, y: 90 }]);
+  assert.deepEqual(pathFromRider([], { x: 0, y: 0 }, 15), []);
 });
 
 test('a shift sums its doors and the signs they earned', () => {

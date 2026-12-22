@@ -645,9 +645,10 @@ Design: "Rethinking gameplay, UI and building consistency", https://claude.ai/ar
 closer camera and the arrival card in the overlay", "Delivery round v0", "Delivery: one continuous shift"). Left, in order:
 
 - **Delivery shift, after David rides it** (`?delivery=1`, HISTORY "Delivery: one continuous shift"). It stays behind the switch until he has. Not
-  built: the minimap still shows every name; streets ridden on the way are not filed as seen; a reload starts a new shift; the customer says one of
+  built: streets ridden on the way are not filed as seen; a reload starts a new shift; the customer says one of
   four fixed lines and does not walk up to take the bag; no sound at the hand-over; no landmark addresses ("Prinsengracht, by the Westerkerk") and no
-  boat rounds. Watch whether directions with only crossings ("Cross Prinsengracht, then cross Keizersgracht") are enough to ride on.
+  boat rounds. Watch whether 15 m/s feels right (`?deliverySpeed=`), and whether
+  people read the corner signs in time.
 - **Classic changes, after David tries them** (HISTORY "Teach then test and a second chance"). Teach then test is
   behind `?teach=1`: on by default, a fresh profile's first ride would ask nothing, and the question specs assume
   asks on a fresh profile; turn it on once David has ridden it and the specs seed a met street. Its routing part

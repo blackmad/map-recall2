@@ -12,15 +12,16 @@
  * between doors. After the last door the arrival card sums up the shift.
  */
 import {
-  dealOrder, decodeCorners, deliveryEnabled, directions, DELIVERY_CORNERS_FILE, gradeFor, localWay, metresBetween,
-  nextHelp, pickStand, sayDirections, sayLocalWay, seededRandom, SHIFT_DOORS, shiftSummary, signPosts, streetWeights, warmthOf,
-  type Corner, type DeliveryCornersFile, type HelpStep, type Order, type OrderResult, type RouteSample, type Stand,
+  dealOrder, decodeCorners, deliveryEnabled, DELIVERY_CORNERS_FILE, gradeFor, metresBetween, nextHelp, pathFromRider, pickStand, routeWay,
+  sayFromHere, sayWay, seededRandom, SHIFT_DOORS, shiftSummary, signPosts, streetWeights, warmthOf, wayTrouble,
+  type Corner, type DeliveryCornersFile, type HelpStep, type Order, type OrderResult, type RouteSample, type RouteWay, type Stand, type WaySay,
 } from './delivery';
 import { inkMap, signStrip, type ArrivalCardModel } from './arrivalCard';
 import { drawEnamelSign, enamelSignLayout, signRevealPose } from '../enamelSign';
 import { worldToLatLng } from '../runShareCard';
 import type { DeliveryScene, ScenePlace } from '../engine/deliveryLayer';
 import type { RideHudGoal } from './rideHud';
+import { rideWords, type RiderNetwork } from './wordRider';
 import { t as tr } from '../../i18n/index.ts';
 
 /** An unattended door is marked from this close (the design's 40 m). */
@@ -29,6 +30,32 @@ export const CUSTOMER_VISIBLE_M = 40;
 const CORNER_SIGN_M = 70;
 /** At most this many corner signs at once. */
 const MAX_CORNER_SIGNS = 3;
+/** A route that passes this close to the rider is taken up there. */
+const ON_ROUTE_M = 15;
+/**
+ * Top speed on a shift, m/s; `?deliverySpeed=` overrides it. At the ordinary first-person 64 m/s a corner sign, up from
+ * 70 m, was gone in a second (first whole ride, 2026-12-22); this leaves four to five to read it and turn.
+ */
+const TOP_SPEED = 15;
+/** A turn can be read when a sign with its street stands this close to it. */
+const SIGN_AT_TURN_M = 30;
+/** Doors tried for the next bag before the easiest of them is taken. */
+const PLAN_TRIES = 40;
+/** What it counts for when a rider with only the ticket never gets there: more than any other trouble. */
+const ASTRAY = 10;
+
+/** Read at use: the language can change after this file has loaded. */
+const waySay = (): WaySay => ({
+  start: (how, name) => name ? tr(`delivery.way.start.${how}`, { name }) : how === 'back' ? tr('delivery.way.turnRound') : '',
+  turn: (turn, name) => name ? tr(`delivery.dir.${turn}`, { name }) : tr(`delivery.dir.${turn}.unnamed`),
+  off: name => tr('delivery.way.off', { name }),
+  past: name => tr('delivery.way.past', { name }),
+  here: how => tr(`delivery.way.here.${how === 'back' ? 'back' : 'ahead'}`),
+  corner: tr('delivery.way.corner'),
+  arrive: tr('delivery.dir.arrive'),
+  then: tr('delivery.dir.then'),
+});
+
 /** The customer steps out when the rider is this close; the stall stands at the first of these distances that has room. */
 const CUSTOMER_OUT_M = 110;
 const STALL_AHEAD_M = [13, 17, 22, 28];
@@ -69,6 +96,10 @@ export interface DeliveryRound {
   shortestM: number;
   /** The ride odometer when the leg started, in px. */
   startPx: number;
+  /** The next door, planned while the customer talks: the easiest so far, the tries made and the doors passed over. */
+  plan: { order: Order; finish: Point; trouble: number } | null;
+  tries: number;
+  passed: Set<string>;
   /** The customer has been put on the pavement (once the buildings there are loaded). */
   waiting: boolean;
   /** Someone stands there, so the door needs no other mark. */
@@ -87,7 +118,7 @@ interface DeliveryHost {
   viewport: { mode: string };
   ctx: CanvasRenderingContext2D;
   cityId?: string;
-  player?: (Point & { angle: number; speed: number }) | null;
+  player?: (Point & { angle: number; speed: number; speedLimit?: number | null }) | null;
   routePath?: Point[] | null;
   _liveRoutePath?: Point[] | null;
   _liveRouteIndex?: number;
@@ -102,6 +133,7 @@ interface DeliveryHost {
     setEndpoints(start: Point, finish: Point): void;
     clearFrameCache(): void;
     findRoute(from: Point, to: Point): Point[];
+    _routingGraph(): { storage: RiderNetwork };
   };
   vectorMap: {
     setDeliveryScene?(scene: DeliveryScene | null): void;
@@ -134,6 +166,7 @@ interface DeliveryHost {
   _skipNextIntro?: boolean;
   _arrivalKey?: string | null;
   _delivery?: DeliveryRound | null;
+  _faceTo?: number | null;
   _deliveryCorners?: CornerSet | null;
   _deliveryLoading?: Promise<CornerSet> | null;
   _deliveryHudKey?: string;
@@ -182,19 +215,19 @@ class GameDeliveryRuntime {
     if (!order) { this._runFinishAction('route'); return; }
     this._delivery = {
       stand, rand, results: [], current: order, phase: 'loading',
-      help: [], way: '', answer: '', shortestM: 0, startPx: 0, waiting: false, atDoor: false, stall: null, doorUntil: 0, camera: null,
+      help: [], way: '', answer: '', shortestM: 0, startPx: 0, plan: null, tries: 0, passed: new Set(), waiting: false, atDoor: false, stall: null, doorUntil: 0, camera: null,
     };
     // The fly-over intro shows the whole route, door included: a shift never plays it.
     this._skipNextIntro = true;
     this._launchPoiRoute(stand, deliveryPlace(order), { explicitDestination: true });
   }
 
-  _deliveryDeal(this: Self, at: LatLngPoint, index: number, results: readonly OrderResult[], rand: () => number): Order | null {
+  _deliveryDeal(this: Self, at: LatLngPoint, index: number, results: readonly OrderResult[], rand: () => number, passed?: ReadonlySet<string>): Order | null {
     const set = this._deliveryCorners;
     if (!set) return null;
     const city = this.cityId || 'amsterdam';
     return dealOrder({
-      ...set, at, index, rand,
+      ...set, at, index, rand, passed,
       knowledge: { mastery: this.recall?.routeMastery?.(city) ?? {}, due: this.recall?.routeReviewDue?.(city) ?? {} },
       used: new Set(results.flatMap(r => [r.order.street, r.order.cross])),
     });
@@ -206,6 +239,7 @@ class GameDeliveryRuntime {
     this.vectorMap.setDeliveryScene?.(null);
     this.vectorMap.setDeliveryCargo?.(null);
     this.track.hideStartTag = false;
+    if (this.player) this.player.speedLimit = null;
     this._delivery = null;
     this._deliveryHudKey = '';
   }
@@ -217,7 +251,15 @@ class GameDeliveryRuntime {
     // Back at route setup (pause, Escape, a failed load): the shift is over.
     if (this.state === GameState.MENU) { this._deliveryStop(); this._overlay?.store.setSetupOpen(true); return; }
     if (this.state === GameState.RACING) {
-      if (round.phase === 'loading') { this._deliveryOpen(); this._deliverySetOff(); }
+      if (round.phase === 'loading') {
+        // The first door was dealt before there was a route to judge: a hard one is swapped now, and the bike faces its way.
+        this.routePath = pathFromRider(this.routePath ?? [], this.player!, ON_ROUTE_M * PIXELS_PER_METER);
+        this._deliveryFace(this.routePath);
+        if (this._deliveryTrouble(this.routePath, this.track.finishPoint ?? this.player!, round.current.street)) this._deliveryNext();
+        this._deliveryOpen();
+        this._deliverySetOff();
+      }
+      if (round.phase === 'door' && round.tries < PLAN_TRIES) this._deliveryPlan();
       if (round.phase === 'riding') this._deliveryCustomer();
       if (round.phase === 'riding' && this.input.wasPressed('KeyH')) this._deliveryHelp();
       if (round.phase === 'door' && this.raceTime >= round.doorUntil) this._deliveryNext();
@@ -231,6 +273,12 @@ class GameDeliveryRuntime {
     return this._delivery?.phase === 'riding' && this._delivery.help.includes('needle');
   }
 
+  /** Turn the bike to face the way it will go; game.js sets it again after the drawing pose is put back. */
+  _deliveryFace(this: DeliveryHost, path: readonly Point[]): void {
+    const player = this.player, ahead = pointAlong(path, 15 * PIXELS_PER_METER);
+    if (player && ahead) player.angle = this._faceTo = Math.atan2(ahead.y - player.y, ahead.x - player.x);
+  }
+
   /** The ride has just opened at the stand: through the rider's eyes, where the signs are read and the bags are seen. */
   _deliveryOpen(this: Self): void {
     const round = this._delivery!;
@@ -239,6 +287,8 @@ class GameDeliveryRuntime {
       round.camera = this.vectorMap.camViewNow?.() ?? null;
       this.vectorMap.setCamView?.('fps', false);
     }
+    const speed = Number(new URLSearchParams(globalThis.location?.search ?? '').get('deliverySpeed')) || TOP_SPEED;
+    this.player!.speedLimit = speed * PIXELS_PER_METER;
     this.vectorMap.setDeliveryCargo?.(SHIFT_DOORS);
     // A narrow street has no room for a stall on its pavement: then half on the kerb, as a real one would be.
     round.stall = this._deliveryInView(this.player!, this.player!.angle, STALL_AHEAD_M, 3, [{ roadM: 1.6, wallM: 2.4 }, { roadM: 0, wallM: 1.2 }, { roadM: -1.5, wallM: 1 }]);
@@ -315,54 +365,61 @@ class GameDeliveryRuntime {
     round.answer = '';
     round.shortestM = pathLengthPx(path) / PIXELS_PER_METER;
     round.startPx = this._playerDistancePx();
-    const loader = this.osmLoader;
-    const corners = (this._deliveryCorners?.corners ?? [])
-      .filter(corner => metresBetween(corner, round.current) < round.shortestM + 100)
-      .map(({ a, b, lat, lng }) => ({ a, b, ...(loader?.latLngToWorld?.(lat, lng) ?? { x: Infinity, y: Infinity }) }));
-    const way = localWay(this._deliverySamples(path), SAMPLE_M, PIXELS_PER_METER, corners, this._deliveryCorners?.weights ?? new Map(), round.current.street);
-    round.way = sayLocalWay(way, {
-      along: name => tr('delivery.way.along', { name }),
-      over: name => tr('delivery.way.over', { name }),
-      then: tr('delivery.dir.then'),
-      off: name => tr('delivery.way.off', { name }),
-      justOff: name => tr('delivery.way.justOff', { name }),
-      here: tr('delivery.way.here'),
-    });
+    round.plan = null;
+    round.tries = 0;
+    round.passed = new Set([round.current.id]);
+    round.way = sayWay(this._deliveryWay(path, this.player!.angle, round.current.street), waySay());
     round.waiting = round.atDoor = false;
     this.vectorMap.setDeliveryScene?.({ stall: round.stall, customer: null });
   }
 
-  /** The next bag, from where the rider is: only the route's ends move, so nothing reloads and the bike rolls on. */
+  /**
+   * One more try at the next door: dealt from where the rider stands, routed, and kept when its way in words is the
+   * easiest so far. One try a frame, while the customer talks, so no frame carries them all.
+   */
+  _deliveryPlan(this: Self): void {
+    const round = this._delivery!;
+    const player = this.player, world = this._loadedWorld, loader = this.osmLoader;
+    const here = player && this._deliveryLatLng(player);
+    if (!player || !world || !loader || !here || round.results.length >= SHIFT_DOORS) { round.tries = PLAN_TRIES; return; }
+    round.tries += 1;
+    const order = this._deliveryDeal(here, round.results.length, round.results, round.rand, round.passed);
+    if (!order) { round.tries = PLAN_TRIES; return; }
+    round.passed.add(order.id);
+    const finish = loader.latLngToGamePoint(order.lat, order.lng, world.lat, world.lng, world.segments, 60 * PIXELS_PER_METER);
+    const path = finish ? this._deliveryRoute(finish) : [];
+    // A corner the network cannot reach.
+    if (!finish || path.length < 2) return;
+    // At the stall the bike is put the right way for its first door; later it stands as it was ridden.
+    if (round.phase === 'loading') this._deliveryFace(path);
+    const trouble = this._deliveryTrouble(path, finish, order.street);
+    if (!round.plan || trouble < round.plan.trouble) round.plan = { order, finish, trouble };
+    if (!trouble) round.tries = PLAN_TRIES;
+  }
+
+  /** The next bag, from where the rider stands: new endpoints on the loaded network, nothing is reloaded. */
   _deliveryNext(this: Self): void {
     const round = this._delivery;
     const player = this.player;
-    const world = this._loadedWorld;
-    if (!round || !player || !world || !this.osmLoader) return;
-    const here = this._deliveryLatLng(player);
-    if (round.results.length >= SHIFT_DOORS || !here) { this._deliveryFinish(); return; }
-    // A corner the network cannot reach is passed over; a few tries, then the shift ends early.
-    const skipped: OrderResult[] = [];
-    for (let attempt = 0; attempt < 4; attempt++) {
-      const order = this._deliveryDeal(here, round.results.length, [...round.results, ...skipped], round.rand);
-      if (!order) break;
-      const finish = this.osmLoader.latLngToGamePoint(order.lat, order.lng, world.lat, world.lng, world.segments, 60 * PIXELS_PER_METER);
-      const start = { x: player.x, y: player.y };
-      const path = finish ? this.track.findRoute(start, finish) : [];
-      if (!finish || path.length < 2) {
-        skipped.push({ order, warmth: 'cold', grade: 'exposure', riddenM: 0, shortestM: 0, help: [] });
-        continue;
-      }
-      this.track.setEndpoints(start, finish);
-      this.track.clearFrameCache();
-      this.routePath = path;
-      this._liveRoutePath = null;
-      this._liveRouteIndex = -1;
-      this.routeTo = deliveryPlace(order);
-      round.current = order;
-      this._deliverySetOff();
+    if (!round || !player) return;
+    while (round.tries < PLAN_TRIES) this._deliveryPlan();
+    const plan = round.plan;
+    const start = { x: player.x, y: player.y };
+    const path = plan ? this._deliveryRoute(plan.finish) : [];
+    if (!plan || path.length < 2) {
+      // Before the first bag there is still the door the ride was loaded for.
+      if (round.phase !== 'loading') this._deliveryFinish();
       return;
     }
-    this._deliveryFinish();
+    this.track.setEndpoints(start, plan.finish);
+    this.track.clearFrameCache();
+    this.routePath = path;
+    this._liveRoutePath = null;
+    this._liveRouteIndex = -1;
+    this.routeTo = deliveryPlace(plan.order);
+    round.current = plan.order;
+    if (round.phase === 'loading') this._deliveryFace(path);
+    this._deliverySetOff();
   }
 
   /** The shift's card, on the ordinary finish state. */
@@ -434,14 +491,34 @@ class GameDeliveryRuntime {
   /** The next turns from where the rider is now, in words. */
   _deliveryDirections(this: Self): string {
     const player = this.player, finish = this.track.finishPoint;
-    const path = player && finish ? this.track.findRoute({ x: player.x, y: player.y }, finish) : [];
-    return sayDirections(directions(this._deliverySamples(path), SAMPLE_M), {
-      left: name => tr('delivery.dir.left', { name }),
-      right: name => tr('delivery.dir.right', { name }),
-      straight: name => tr('delivery.dir.straight', { name }),
-      then: tr('delivery.dir.then'),
-      arrive: tr('delivery.dir.arrive'),
-    });
+    const path = player && finish ? this._deliveryRoute(finish) : [];
+    const street = this._delivery!.current.street;
+    return player ? sayFromHere(this._deliveryWay(path, player.angle, street), street, waySay()) : '';
+  }
+
+  /** The route from the rider's own place to `finish`; empty when there is none. */
+  _deliveryRoute(this: Self, finish: Point): Point[] {
+    const { x, y } = this.player!;
+    return pathFromRider(this.track.findRoute({ x, y }, finish), { x, y }, ON_ROUTE_M * PIXELS_PER_METER);
+  }
+
+  /** A route in turns and street names, for a rider facing `angle`. */
+  _deliveryWay(this: Self, path: readonly Point[], angle: number, dest: string): RouteWay {
+    return routeWay(this._deliverySamples(path), SAMPLE_M, angle, dest, (at, name) => this._deliverySigned(at, name));
+  }
+
+  /** Whether a sign with this street stands at the corner `at`. */
+  _deliverySigned(this: Self, at: Point, name: string): boolean {
+    const ll = this._deliveryLatLng(at);
+    return !!ll && !!this._deliveryCorners?.corners.some(corner => (corner.a === name || corner.b === name) && metresBetween(corner, ll) < SIGN_AT_TURN_M);
+  }
+
+  /** How hard the ticket for this route would be, and whether a rider who follows only its words gets to the door. */
+  _deliveryTrouble(this: Self, path: readonly Point[], finish: Point, street: string): number {
+    const player = this.player!, way = this._deliveryWay(path, player.angle, street);
+    const ride = rideWords(this.track._routingGraph().storage, way, player, player.angle, finish, pathLengthPx(path) / PIXELS_PER_METER, PIXELS_PER_METER,
+      (at, name) => this._deliverySigned(at, name));
+    return wayTrouble(way) + (ride.reached ? 0 : ASTRAY);
   }
 
   /** A route as evenly spaced points with the street each is on. */
@@ -620,6 +697,17 @@ function pointBefore(path: readonly Point[], end: Point, gapPx: number): Point |
     if (a < gapPx && b >= gapPx) { const t = (gapPx - a) / (b - a); return { x: near.x + (far.x - near.x) * t, y: near.y + (far.y - near.y) * t }; }
   }
   return null;
+}
+
+/** The point `px` along a path, or its end. */
+function pointAlong(path: readonly Point[], px: number): Point | null {
+  let left = px;
+  for (let i = 1; i < path.length; i++) {
+    const a = path[i - 1], b = path[i], len = Math.hypot(b.x - a.x, b.y - a.y);
+    if (len >= left && len > 0) return { x: a.x + (b.x - a.x) * left / len, y: a.y + (b.y - a.y) * left / len };
+    left -= len;
+  }
+  return path.length > 1 ? path[path.length - 1] : null;
 }
 
 function pathLengthPx(path: readonly Point[]): number {

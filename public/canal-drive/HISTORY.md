@@ -8,8 +8,17 @@ the door for you. Item 1 of the gameplay plan of 22 Dec (chosen on a card) repla
 - **No screens between doors.** `deliveryRuntime.ts` loads into first person beside a stall (`deliveryScene/kit.ts`, `engine/deliveryLayer.ts`) with four
   bags in the crate (`bikeHud.ts` `bikeCargoGeometry`). Each next bag is dealt and routed where the rider stands (10 to 90 ms), without a reload. One
   arrival card after the fourth door.
-- **Directions are the game.** `localWay` (`delivery.ts`) names the two or three biggest streets the route follows or crosses, by how many corners a
-  street has, in at most 90 characters: "Along Utrechtsestraat, then cross Prinsengracht. It is off Keizersgracht." No distance, no needle, no route line.
+- **Directions are the game, and they must work.** `routeWay` (`delivery.ts`) names every turn with its side, from the way the bike faces, and never
+  drops one; a street that only changes its name is no turn: "Right along Herengracht, then left onto Nieuwe Spiegelstraat. It is off Spiegelgracht."
+  The first version named big streets without their turns, and on the first whole ride nobody could have followed it.
+- **A door is only handed out when the words lead there.** `wordRider.ts` sends a rider ahead who knows just the ticket and the corner signs; the
+  next door is picked from up to 40 while the customer talks (about 1 ms each). Before it 18 of 42 doors were reached, after it 59 of 60, at most
+  three turns each. Then four whole shifts with the bike's own physics, signed out, no jumping: 16 of 16 doors, 0.97 to 1.07 times the shortest
+  way, 19 to 57 s a door. That check reads the signs by the same rule as the game does, so it says nothing about a person missing one.
+- **Found by riding instead of jumping to doors:** a "Which waterway are you crossing?" card froze the bike on every bridge (`_openQuizPrompt` now
+  opens nothing on a delivery); routes began at the junction behind the rider, so the ticket opened with a false "turn round" (`pathFromRider`); the
+  bike was turned to face its way while drawing and turned back after it (`_faceTo` in game.js); and at 64 m/s a corner sign was gone in a second,
+  so a shift rides at 15 m/s (`?deliverySpeed=`).
 - **Help in steps, never spent:** the next turns in words, a 170 m circle on the minimap (off centre, so its middle is not the answer), the needle.
   Only the needle costs the sign: the street is then filed as seen, not known. After it, H gives the words again.
 - **The door is a person.** They step out at 110 m, once the buildings there are loaded, and stand in view of where the bag changes hands (12 m): on the

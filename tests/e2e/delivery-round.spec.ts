@@ -17,9 +17,14 @@ test('a delivery shift: into the street, directions, help in steps, four doors a
   await expect(ticket).toHaveCount(1);
   const directions = await line.textContent();
   expect(directions!.length).toBeGreaterThan(10);
-  expect(directions!.length).toBeLessThanOrEqual(90);
+  // Three named turns and the street to look along; long Dutch names are not cut.
+  expect(directions!.length).toBeLessThanOrEqual(200);
   expect(await game('[g.routeOptions.line, g.routeOptions.arrow, g._deliveryHidesDoor(), g._askBudgetPerMinute()]'), 'no route, no needle, no door, no questions')
     .toEqual([false, false, true, 0]);
+  expect(await game(`(() => { const [a, b] = g.routePath, d = Math.atan2(b.y - a.y, b.x - a.x) - g.player.angle; return Math.cos(d); })()`),
+    'the bike faces the way the ticket sends it').toBeGreaterThan(0.7);
+  await game(`g._openQuizPrompt({ kind: 'crossing-water', name: 'Amstel', subject: 'canal', question: 'Which waterway?', context: '' })`);
+  expect(await game('[g.quizPromptKind, g._quizFreezesRide()]'), 'a bridge asks nothing and never stops the bike').not.toEqual(['crossing-water', true]);
 
   await help.click();
   await expect(line, 'the answer takes the directions\' place').not.toHaveText(directions!);

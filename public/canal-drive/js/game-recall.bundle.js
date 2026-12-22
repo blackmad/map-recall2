@@ -823,11 +823,16 @@
     "delivery.corner": "corner {cross}",
     "delivery.end": "Stop for today",
     "delivery.again": "Four more bags",
-    "delivery.way.along": "along {name}",
-    "delivery.way.over": "cross {name}",
+    "delivery.way.start.straight": "straight on along {name}",
+    "delivery.way.start.left": "left along {name}",
+    "delivery.way.start.right": "right along {name}",
+    "delivery.way.start.back": "turn round and go along {name}",
+    "delivery.way.turnRound": "turn round",
     "delivery.way.off": "It is off {name}.",
-    "delivery.way.justOff": "It is just off {name}.",
-    "delivery.way.here": "It is on the street you are standing in.",
+    "delivery.way.past": "It is where {name} ends.",
+    "delivery.way.corner": "It is at the corner on your ticket.",
+    "delivery.way.here.ahead": "It is straight ahead, in this same street.",
+    "delivery.way.here.back": "It is behind you, in this same street.",
     "delivery.help.ask": "Ask the way",
     "delivery.help.area": "Show me roughly where",
     "delivery.help.needle": "Point me there",
@@ -837,6 +842,9 @@
     "delivery.dir.right": "right onto {name}",
     "delivery.dir.straight": "straight on into {name}",
     "delivery.dir.then": ", then ",
+    "delivery.dir.left.unnamed": "left",
+    "delivery.dir.right.unnamed": "right",
+    "delivery.dir.straight.unnamed": "straight on",
     "delivery.dir.arrive": "you are there",
     "delivery.tip.hot": "Delivered, still hot",
     "delivery.tip.warm": "Delivered, still warm",
@@ -1662,11 +1670,16 @@
     "delivery.corner": "hoek {cross}",
     "delivery.end": "Stoppen voor vandaag",
     "delivery.again": "Nog vier zakken",
-    "delivery.way.along": "langs {name}",
-    "delivery.way.over": "steek {name} over",
+    "delivery.way.start.straight": "rechtdoor over {name}",
+    "delivery.way.start.left": "linksaf over {name}",
+    "delivery.way.start.right": "rechtsaf over {name}",
+    "delivery.way.start.back": "keer om en ga over {name}",
+    "delivery.way.turnRound": "keer om",
     "delivery.way.off": "Het is een zijstraat van {name}.",
-    "delivery.way.justOff": "Het is een zijstraat van {name}.",
-    "delivery.way.here": "Het is in de straat waar je nu staat.",
+    "delivery.way.past": "Het is waar {name} ophoudt.",
+    "delivery.way.corner": "Het is op de hoek die op je bon staat.",
+    "delivery.way.here.ahead": "Het is rechtdoor, in deze zelfde straat.",
+    "delivery.way.here.back": "Het is achter je, in deze zelfde straat.",
     "delivery.help.ask": "Vraag de weg",
     "delivery.help.area": "Laat zien waar ongeveer",
     "delivery.help.needle": "Wijs me de weg",
@@ -1676,6 +1689,9 @@
     "delivery.dir.right": "rechtsaf de {name} in",
     "delivery.dir.straight": "rechtdoor de {name} in",
     "delivery.dir.then": ", dan ",
+    "delivery.dir.left.unnamed": "linksaf",
+    "delivery.dir.right.unnamed": "rechtsaf",
+    "delivery.dir.straight.unnamed": "rechtdoor",
     "delivery.dir.arrive": "je bent er",
     "delivery.tip.hot": "Bezorgd, nog heet",
     "delivery.tip.warm": "Bezorgd, nog warm",
@@ -6919,6 +6935,7 @@ Learned names, exploration collection, personal bests, route settings and the ho
      * on the route or shown. Asking the name of an unseen place teaches false.
      */
     _tryColdOpenReview() {
+      if (this._delivery) return false;
       if (!COLD_OPEN_ENABLED) {
         this._coldOpenDone = true;
         return false;
@@ -7204,7 +7221,7 @@ Learned names, exploration collection, personal bests, route settings and the ho
      * situation is the caption under it.
      */
     _openQuizPrompt({ kind, name, subject, question, context, choices = null, segmentIndex = -1, pointIndex = 0 }) {
-      if (!this.player) return;
+      if (!this.player || this._delivery) return;
       this._answerHoldToken = (this._answerHoldToken || 0) + 1;
       this._pendingCrossing = null;
       this.quizPromptKind = kind;
@@ -7373,6 +7390,7 @@ Learned names, exploration collection, personal bests, route settings and the ho
      * crosses the bridge's mapped centreline.
      */
     _updateBridgeQuiz(previousPosition) {
+      if (this._delivery) return;
       if (isTransit(this.travelMode)) return;
       const trail = this._crossingTrail || (this._crossingTrail = new TrackTrail(CROSSING_TRAIL_METRES * PIXELS_PER_METER * 1.5));
       if (previousPosition && this.player) {

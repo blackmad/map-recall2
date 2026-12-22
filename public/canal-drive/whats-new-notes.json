@@ -4,7 +4,7 @@
     {
       "date": "2026-12-22",
       "title": "The oliebollen round is one ride now (?delivery=1)",
-      "text": "The order form is gone. You start on the bike beside the oliebollen stall with four bags in the crate, and one small ticket says where the first one goes and how a local would send you: along this street, over that canal, then off the next. Look for the name on the corner signs. Someone waves at the door, and the next bag starts from there. Stuck? Ask the way, then see roughly where it is on the map, then follow the needle. There is still no clock. Add ?delivery=1 to the ride's address to try it.",
+      "text": "The order form is gone. You start on the bike beside the oliebollen stall with four bags in the crate, and one small ticket says where the first one goes and how a local would send you: every turn, by street name. Read the corner signs to find them; the bike rides slower on a delivery so you can. Someone waves at the door, and the next bag starts from there. Stuck? Ask the way, then see roughly where it is on the map, then follow the needle. There is still no clock. Add ?delivery=1 to the ride's address to try it.",
       "images": [
         {
           "src": "whats-new/2026-12-22-delivery-shift-before.jpg",

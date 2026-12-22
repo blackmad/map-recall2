@@ -1039,11 +1039,16 @@
     "delivery.corner": "corner {cross}",
     "delivery.end": "Stop for today",
     "delivery.again": "Four more bags",
-    "delivery.way.along": "along {name}",
-    "delivery.way.over": "cross {name}",
+    "delivery.way.start.straight": "straight on along {name}",
+    "delivery.way.start.left": "left along {name}",
+    "delivery.way.start.right": "right along {name}",
+    "delivery.way.start.back": "turn round and go along {name}",
+    "delivery.way.turnRound": "turn round",
     "delivery.way.off": "It is off {name}.",
-    "delivery.way.justOff": "It is just off {name}.",
-    "delivery.way.here": "It is on the street you are standing in.",
+    "delivery.way.past": "It is where {name} ends.",
+    "delivery.way.corner": "It is at the corner on your ticket.",
+    "delivery.way.here.ahead": "It is straight ahead, in this same street.",
+    "delivery.way.here.back": "It is behind you, in this same street.",
     "delivery.help.ask": "Ask the way",
     "delivery.help.area": "Show me roughly where",
     "delivery.help.needle": "Point me there",
@@ -1053,6 +1058,9 @@
     "delivery.dir.right": "right onto {name}",
     "delivery.dir.straight": "straight on into {name}",
     "delivery.dir.then": ", then ",
+    "delivery.dir.left.unnamed": "left",
+    "delivery.dir.right.unnamed": "right",
+    "delivery.dir.straight.unnamed": "straight on",
     "delivery.dir.arrive": "you are there",
     "delivery.tip.hot": "Delivered, still hot",
     "delivery.tip.warm": "Delivered, still warm",
@@ -1878,11 +1886,16 @@
     "delivery.corner": "hoek {cross}",
     "delivery.end": "Stoppen voor vandaag",
     "delivery.again": "Nog vier zakken",
-    "delivery.way.along": "langs {name}",
-    "delivery.way.over": "steek {name} over",
+    "delivery.way.start.straight": "rechtdoor over {name}",
+    "delivery.way.start.left": "linksaf over {name}",
+    "delivery.way.start.right": "rechtsaf over {name}",
+    "delivery.way.start.back": "keer om en ga over {name}",
+    "delivery.way.turnRound": "keer om",
     "delivery.way.off": "Het is een zijstraat van {name}.",
-    "delivery.way.justOff": "Het is een zijstraat van {name}.",
-    "delivery.way.here": "Het is in de straat waar je nu staat.",
+    "delivery.way.past": "Het is waar {name} ophoudt.",
+    "delivery.way.corner": "Het is op de hoek die op je bon staat.",
+    "delivery.way.here.ahead": "Het is rechtdoor, in deze zelfde straat.",
+    "delivery.way.here.back": "Het is achter je, in deze zelfde straat.",
     "delivery.help.ask": "Vraag de weg",
     "delivery.help.area": "Laat zien waar ongeveer",
     "delivery.help.needle": "Wijs me de weg",
@@ -1892,6 +1905,9 @@
     "delivery.dir.right": "rechtsaf de {name} in",
     "delivery.dir.straight": "rechtdoor de {name} in",
     "delivery.dir.then": ", dan ",
+    "delivery.dir.left.unnamed": "linksaf",
+    "delivery.dir.right.unnamed": "rechtsaf",
+    "delivery.dir.straight.unnamed": "rechtdoor",
     "delivery.dir.arrive": "je bent er",
     "delivery.tip.hot": "Bezorgd, nog heet",
     "delivery.tip.warm": "Bezorgd, nog warm",
@@ -9307,7 +9323,7 @@
     return out;
   }
   var BIG_STREET_CORNERS = 5;
-  function dealOrder({ corners, weights, at, index: index2, knowledge, used, rand }) {
+  function dealOrder({ corners, weights, at, index: index2, knowledge, used, passed, rand }) {
     const [minM, maxM] = LEG_M[Math.min(index2, LEG_M.length - 1)];
     for (const reach of [maxM, maxM * 2]) {
       const best = /* @__PURE__ */ new Map();
@@ -9315,7 +9331,7 @@
         const d = metresBetween(corner, at);
         if (d < minM || d > reach) continue;
         for (const [street, cross] of [[corner.a, corner.b], [corner.b, corner.a]]) {
-          if (used.has(street) || used.has(cross)) continue;
+          if (used.has(street) || used.has(cross) || passed?.has(`${street}|${cross}`)) continue;
           const fam = familiarity(street, knowledge);
           const findable = familiarity(cross, knowledge) !== "new" || (weights.get(cross) ?? 0) >= BIG_STREET_CORNERS;
           const score = rand() + (findable ? 0 : 1);
@@ -9360,101 +9376,99 @@
   function nextHelp(used) {
     return HELP_STEPS.find((step) => !used.includes(step)) ?? null;
   }
-  var TURN_DEG = 32;
-  function streetRuns(samples, stepM, minRunM) {
+  var TURN_DEG = 38;
+  var LINK_M = 25;
+  var DOWN_STREET_M = 40;
+  var LOOK_M = 20;
+  function pathFromRider(path, at, reach) {
+    let best = null, ridden = 0;
+    for (let i = 0; i + 1 < path.length && ridden < reach * 12; i++) {
+      const a = path[i], b = path[i + 1], dx = b.x - a.x, dy = b.y - a.y, len2 = dx * dx + dy * dy;
+      const t2 = len2 ? Math.max(0, Math.min(1, ((at.x - a.x) * dx + (at.y - a.y) * dy) / len2)) : 0;
+      const x = a.x + dx * t2, y = a.y + dy * t2, d = Math.hypot(at.x - x, at.y - y);
+      if (d < reach && (!best || d < best.d)) best = { i, x, y, d };
+      ridden += Math.sqrt(len2);
+    }
+    return best ? [{ x: best.x, y: best.y }, ...path.slice(best.i + 1)] : path.length ? [{ x: at.x, y: at.y }, ...path] : [];
+  }
+  function streetRuns(samples, stepM) {
     const runs = [];
     for (let i = 0; i < samples.length; i++) {
-      const name = samples[i].name;
       const last = runs[runs.length - 1];
-      if (last && (last.name === name || !name)) last.to = i;
-      else runs.push({ name, from: i, to: i });
+      if (last && last.name === samples[i].name) last.to = last.end = i;
+      else runs.push({ name: samples[i].name, from: i, to: i, end: i });
     }
     const kept = [];
-    for (const run of runs) {
+    runs.forEach((run, i) => {
       const prev = kept[kept.length - 1];
-      if (prev && (run.to - run.from) * stepM < minRunM && run !== runs[runs.length - 1]) {
+      const link = (run.to - run.from + 1) * stepM < LINK_M && (i < runs.length - 1 || !run.name);
+      if (prev && link) {
         prev.to = run.to;
-        continue;
+        return;
       }
       if (prev && prev.name === run.name) {
-        prev.to = run.to;
-        continue;
+        prev.to = prev.end = run.to;
+        return;
       }
       kept.push({ ...run });
-    }
+    });
     return kept;
   }
-  function directions(samples, stepM, { max = 3, minRunM = 25 } = {}) {
-    if (samples.length < 3) return [];
-    const kept = streetRuns(samples, stepM, minRunM);
+  function turnBetween(before, after) {
+    let deg = (after - before) * 180 / Math.PI;
+    while (deg > 180) deg -= 360;
+    while (deg < -180) deg += 360;
+    return { deg, turn: Math.abs(deg) < TURN_DEG ? "straight" : deg > 0 ? "right" : "left" };
+  }
+  function routeWay(samples, stepM, facing, dest, signed = () => true) {
+    const runs = streetRuns(samples, stepM);
+    const look = Math.max(1, Math.round(LOOK_M / stepM));
     const heading = (from, to) => {
-      const a = samples[Math.max(0, Math.min(samples.length - 1, from))];
-      const b = samples[Math.max(0, Math.min(samples.length - 1, to))];
+      const a = samples[Math.max(0, from)], b = samples[Math.min(samples.length - 1, to)];
       return Math.atan2(b.y - a.y, b.x - a.x);
     };
-    const look = Math.max(1, Math.round(20 / stepM));
-    const out = [];
-    for (let k = 1; k < kept.length && out.length < max; k++) {
-      const at = kept[k].from;
-      const before = heading(at - look, at);
-      const after = heading(at, at + look);
-      let delta = (after - before) * 180 / Math.PI;
-      while (delta > 180) delta -= 360;
-      while (delta < -180) delta += 360;
-      const turn = Math.abs(delta) < TURN_DEG ? "straight" : delta > 0 ? "right" : "left";
-      out.push({ turn, name: kept[k].name, afterM: Math.round(at * stepM) });
-    }
-    return out;
-  }
-  function sayDirections(steps, say) {
-    if (!steps.length) return say.arrive;
-    const words2 = steps.slice(0, 2).map((step) => say[step.turn](step.name));
-    return words2.join(say.then) + (steps.length <= 2 ? say.then + say.arrive : "");
-  }
-  var CORNER_ON_ROUTE_M = 14;
-  function localWay(samples, stepM, pxPerM, corners, weights, dest, max = 2) {
-    const runs = streetRuns(samples, stepM, 25).filter((run) => run.name);
-    const off = [...runs].reverse().find((run) => run.name !== dest)?.name ?? "";
-    const ridden = new Set(runs.map((run) => run.name));
-    const found = /* @__PURE__ */ new Map();
-    const offer = (c) => {
-      if (!c.name || c.name === dest || c.name === off) return;
-      const had = found.get(c.name);
-      if (!had || c.score > had.score) found.set(c.name, c);
-    };
-    runs.forEach((run, i) => {
-      const lengthM = (run.to - run.from) * stepM;
-      if (i === 0 && lengthM < 120) return;
-      if ((weights.get(run.name) ?? 0) < BIG_STREET_CORNERS && lengthM < 120) return;
-      offer({ how: "along", name: run.name, at: run.from, score: (weights.get(run.name) ?? 0) + lengthM / 25 });
-    });
-    const near = CORNER_ON_ROUTE_M * pxPerM;
-    for (const corner of corners) {
-      let at = -1, best = near;
-      for (let i = 0; i < samples.length; i++) {
-        const d = Math.hypot(samples[i].x - corner.x, samples[i].y - corner.y);
-        if (d < best) {
-          best = d;
-          at = i;
-        }
+    const way = { start: "straight", first: "", steps: [], off: "", last: null, clear: true };
+    if (samples.length < 2) return way;
+    const skip = runs.length > 1 && (runs[0].to - runs[0].from + 1) * stepM < LINK_M ? 1 : 0;
+    const set = turnBetween(facing, heading(runs[skip].from, runs[skip].from + look));
+    way.start = Math.abs(set.deg) > 120 ? "back" : set.turn;
+    way.first = runs[skip].name;
+    let on = way.first;
+    for (let k = skip + 1; k < runs.length; k++) {
+      const prev = runs[k - 1], run = runs[k];
+      const { turn } = turnBetween(heading(prev.end - look, prev.end), heading(run.from, run.from + look));
+      if (run.name === dest && k === runs.length - 1 && (turn === "straight" || (run.to - run.from) * stepM < DOWN_STREET_M)) {
+        way.off = on;
+        way.last = turn;
+        return way;
       }
-      if (at < 0 || at * stepM < 30 || (samples.length - 1 - at) * stepM < 30) continue;
-      for (const [on, other] of [[corner.a, corner.b], [corner.b, corner.a]]) {
-        const weight = weights.get(other) ?? 0;
-        if (ridden.has(on) && !ridden.has(other) && weight >= BIG_STREET_CORNERS) offer({ how: "over", name: other, at, score: weight * 0.8 });
+      if (turn !== "straight") {
+        way.steps.push({ turn, name: run.name });
+        if (!run.name || !signed(samples[run.from], run.name)) way.clear = false;
       }
+      if (run.name) on = run.name;
     }
-    const marks = [...found.values()].sort((x, y) => y.score - x.score).slice(0, max).sort((x, y) => x.at - y.at).map(({ how, name }) => ({ how, name }));
-    return { marks, off };
+    way.off = on === dest ? "" : on;
+    return way;
   }
-  function sayLocalWay(way, say, maxChars = 90) {
-    if (!way.off) return say.here;
-    for (let from = 0; from < way.marks.length; from++) {
-      const words2 = way.marks.slice(from).map((mark2) => say[mark2.how](mark2.name)).join(say.then);
-      const line = `${words2[0].toUpperCase()}${words2.slice(1)}. ${say.off(way.off)}`;
-      if (line.length <= maxChars) return line;
-    }
-    return say.justOff(way.off);
+  var MAX_TURNS = 3;
+  function wayTrouble(way) {
+    return Math.max(0, way.steps.length - MAX_TURNS) + (way.clear ? 0 : 2);
+  }
+  var sentence = (parts, then) => {
+    const words2 = (parts.length > 1 ? [parts.slice(0, -1).join(", "), parts[parts.length - 1]] : [...parts]).join(then);
+    return words2 && `${words2[0].toUpperCase()}${words2.slice(1)}.`;
+  };
+  function sayWay(way, say) {
+    if (!way.off && !way.steps.length) return say.here(way.start);
+    const parts = [say.start(way.start, way.first), ...way.steps.map((step) => say.turn(step.turn, step.name))].filter(Boolean);
+    return [sentence(parts, say.then), way.off ? (way.last === "straight" ? say.past : say.off)(way.off) : say.corner].filter(Boolean).join(" ");
+  }
+  function sayFromHere(way, dest, say) {
+    const steps = [...way.steps, ...way.off && way.last ? [{ turn: way.last, name: dest }] : []];
+    const parts = [say.start(way.start, way.first), ...steps.slice(0, 2).map((step) => say.turn(step.turn, step.name))].filter(Boolean);
+    if (steps.length < 2) parts.push(say.arrive);
+    return sentence(parts, say.then);
   }
   function shiftSummary(results2) {
     return {
@@ -9679,10 +9693,161 @@
     ctx.restore();
   }
 
+  // src/canalRecall/game/wordRider.ts
+  var SEEN_M = 20;
+  var EYE_M = 20;
+  var START_M = 25;
+  var CROSSING_M = 30;
+  var SIDE_MIN = 30;
+  var SIDE_MAX = 165;
+  var LOST_FACTOR = 1.3;
+  var LOST_SLACK_M = 50;
+  function between(a, b) {
+    const deg = (b - a) * 180 / Math.PI % 360;
+    return deg > 180 ? deg - 360 : deg <= -180 ? deg + 360 : deg;
+  }
+  function onLine(at, a, b) {
+    const dx = b.x - a.x, dy = b.y - a.y, len2 = dx * dx + dy * dy;
+    const t2 = len2 ? Math.max(0, Math.min(1, ((at.x - a.x) * dx + (at.y - a.y) * dy) / len2)) : 0;
+    return { x: a.x + dx * t2, y: a.y + dy * t2 };
+  }
+  function rideWords(net, way, at, facing, door, shortestM, perM, signed) {
+    const node = (i) => ({ x: net.x[i], y: net.y[i] });
+    const metres = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) / perM;
+    const heading = (a, b) => Math.atan2(b.y - a.y, b.x - a.x);
+    const edgesOf = (i) => Array.from({ length: net.offsets[i + 1] - net.offsets[i] }, (_, k) => net.offsets[i] + k);
+    const nameOf = (edge2) => {
+      const link = net.edgeLink[edge2];
+      for (let i = net.linkSegOffsets[link]; i < net.linkSegOffsets[link + 1]; i++) {
+        const name = net.metadata[net.linkSegIndexes[i]]?.name;
+        if (name) return name;
+      }
+      return "";
+    };
+    const eye = (from2, edge2) => {
+      const name = nameOf(edge2);
+      let a = from2, b = net.targets[edge2], len = metres(node(a), node(b));
+      while (len < EYE_M) {
+        const h = heading(node(a), node(b));
+        let next = -1, least = 50;
+        for (const e of edgesOf(b)) {
+          if (net.targets[e] === a) continue;
+          const bend = Math.abs(between(h, heading(node(b), node(net.targets[e])))) + (nameOf(e) === name ? 0 : 20);
+          if (bend < least) {
+            least = bend;
+            next = net.targets[e];
+          }
+        }
+        if (next < 0) break;
+        len += metres(node(b), node(next));
+        a = b;
+        b = next;
+      }
+      return heading(node(from2), node(b));
+    };
+    const wanted = { straight: 0, left: -90, right: 90, back: 180 }[way.start];
+    let first = null;
+    for (let i = 0; i < net.nodeCount; i++) {
+      if (Math.abs(net.x[i] - at.x) > 200 * perM || Math.abs(net.y[i] - at.y) > 200 * perM) continue;
+      for (const edge2 of edgesOf(i)) {
+        const on = onLine(at, node(i), node(net.targets[edge2])), off = metres(at, on);
+        if (off > START_M || way.first && nameOf(edge2) !== way.first) continue;
+        const wrong = Math.abs((between(facing, eye(i, edge2)) - wanted + 540) % 360 - 180);
+        const cost = wrong + off * 2;
+        if (wrong < 75 && (!first || cost < first.cost)) first = { cost, from: i, edge: edge2, at: on };
+      }
+    }
+    if (!first) return { reached: false, riddenM: 0 };
+    const steps = [...way.steps], limit = shortestM * LOST_FACTOR + LOST_SLACK_M;
+    let { from, edge } = first, here = first.at, ridden = metres(at, here), sinceTurn = 0, facingNow = eye(from, edge);
+    let through = [];
+    while (ridden < limit) {
+      const to = net.targets[edge], corner = node(to), pass = onLine(door, here, corner);
+      if (metres(pass, door) < SEEN_M) return { reached: true, riddenM: ridden + metres(here, pass) };
+      const len = metres(here, corner), name = nameOf(edge);
+      ridden += len;
+      sinceTurn += len;
+      if (len > 2) facingNow += between(facingNow, heading(here, corner)) * Math.PI / 180 * Math.min(1, len / 10);
+      const came = from;
+      from = to;
+      here = corner;
+      if (through.length) {
+        edge = through[0];
+        through = through.slice(1);
+        if (!through.length) {
+          sinceTurn = 0;
+          facingNow = eye(from, edge);
+        }
+        continue;
+      }
+      const step = steps[0];
+      const turn = step && sinceTurn > 4 ? turnHere(step.turn === "left" ? -1 : 1, step.name, came) : null;
+      if (turn) {
+        steps.shift();
+        edge = turn[0];
+        through = turn.slice(1);
+        if (!through.length) {
+          sinceTurn = 0;
+          facingNow = eye(from, edge);
+        }
+        continue;
+      }
+      let next = -1, least = Infinity;
+      for (const e of edgesOf(from)) {
+        if (net.targets[e] === came) continue;
+        const other = nameOf(e), cost = Math.abs(between(facingNow, eye(from, e))) + (other === name ? 0 : other ? 25 : 45);
+        if (cost < least) {
+          least = cost;
+          next = e;
+        }
+      }
+      if (next < 0) break;
+      edge = next;
+    }
+    return { reached: false, riddenM: ridden };
+    function turnHere(side, name, came) {
+      const seen = /* @__PURE__ */ new Set([came, from]);
+      const queue = [{ at: from, len: 0, edges: [] }];
+      while (queue.length) {
+        queue.sort((a, b) => a.len - b.len);
+        const spot = queue.shift();
+        for (const e of edgesOf(spot.at)) {
+          const to = net.targets[e];
+          if (to === came) continue;
+          if (nameOf(e) === name) {
+            const bend = between(facingNow, eye(spot.at, e)) * side;
+            if (bend > SIDE_MIN && bend < SIDE_MAX && signed(node(spot.at), name)) return [...spot.edges, e];
+          }
+          const len = spot.len + metres(node(spot.at), node(to));
+          if (len < CROSSING_M && !seen.has(to)) {
+            seen.add(to);
+            queue.push({ at: to, len, edges: [...spot.edges, e] });
+          }
+        }
+      }
+      return null;
+    }
+  }
+
   // src/canalRecall/game/deliveryRuntime.ts
   var CUSTOMER_VISIBLE_M = 40;
   var CORNER_SIGN_M = 70;
   var MAX_CORNER_SIGNS = 3;
+  var ON_ROUTE_M = 15;
+  var TOP_SPEED = 15;
+  var SIGN_AT_TURN_M = 30;
+  var PLAN_TRIES = 40;
+  var ASTRAY = 10;
+  var waySay = () => ({
+    start: (how, name) => name ? t(`delivery.way.start.${how}`, { name }) : how === "back" ? t("delivery.way.turnRound") : "",
+    turn: (turn, name) => name ? t(`delivery.dir.${turn}`, { name }) : t(`delivery.dir.${turn}.unnamed`),
+    off: (name) => t("delivery.way.off", { name }),
+    past: (name) => t("delivery.way.past", { name }),
+    here: (how) => t(`delivery.way.here.${how === "back" ? "back" : "ahead"}`),
+    corner: t("delivery.way.corner"),
+    arrive: t("delivery.dir.arrive"),
+    then: t("delivery.dir.then")
+  });
   var CUSTOMER_OUT_M = 110;
   var STALL_AHEAD_M = [13, 17, 22, 28];
   var CUSTOMER_AHEAD_M = [13, 15, 17, 11, 20, 23];
@@ -9731,6 +9896,9 @@
         answer: "",
         shortestM: 0,
         startPx: 0,
+        plan: null,
+        tries: 0,
+        passed: /* @__PURE__ */ new Set(),
         waiting: false,
         atDoor: false,
         stall: null,
@@ -9740,7 +9908,7 @@
       this._skipNextIntro = true;
       this._launchPoiRoute(stand, deliveryPlace(order), { explicitDestination: true });
     }
-    _deliveryDeal(at, index2, results2, rand) {
+    _deliveryDeal(at, index2, results2, rand, passed) {
       const set = this._deliveryCorners;
       if (!set) return null;
       const city = this.cityId || "amsterdam";
@@ -9749,6 +9917,7 @@
         at,
         index: index2,
         rand,
+        passed,
         knowledge: { mastery: this.recall?.routeMastery?.(city) ?? {}, due: this.recall?.routeReviewDue?.(city) ?? {} },
         used: new Set(results2.flatMap((r) => [r.order.street, r.order.cross]))
       });
@@ -9759,6 +9928,7 @@
       this.vectorMap.setDeliveryScene?.(null);
       this.vectorMap.setDeliveryCargo?.(null);
       this.track.hideStartTag = false;
+      if (this.player) this.player.speedLimit = null;
       this._delivery = null;
       this._deliveryHudKey = "";
     }
@@ -9773,9 +9943,13 @@
       }
       if (this.state === GameState.RACING) {
         if (round.phase === "loading") {
+          this.routePath = pathFromRider(this.routePath ?? [], this.player, ON_ROUTE_M * PIXELS_PER_METER);
+          this._deliveryFace(this.routePath);
+          if (this._deliveryTrouble(this.routePath, this.track.finishPoint ?? this.player, round.current.street)) this._deliveryNext();
           this._deliveryOpen();
           this._deliverySetOff();
         }
+        if (round.phase === "door" && round.tries < PLAN_TRIES) this._deliveryPlan();
         if (round.phase === "riding") this._deliveryCustomer();
         if (round.phase === "riding" && this.input.wasPressed("KeyH")) this._deliveryHelp();
         if (round.phase === "door" && this.raceTime >= round.doorUntil) this._deliveryNext();
@@ -9786,6 +9960,11 @@
     _deliveryNeedle() {
       return this._delivery?.phase === "riding" && this._delivery.help.includes("needle");
     }
+    /** Turn the bike to face the way it will go; game.js sets it again after the drawing pose is put back. */
+    _deliveryFace(path) {
+      const player = this.player, ahead = pointAlong(path, 15 * PIXELS_PER_METER);
+      if (player && ahead) player.angle = this._faceTo = Math.atan2(ahead.y - player.y, ahead.x - player.x);
+    }
     /** The ride has just opened at the stand: through the rider's eyes, where the signs are read and the bags are seen. */
     _deliveryOpen() {
       const round = this._delivery;
@@ -9794,6 +9973,8 @@
         round.camera = this.vectorMap.camViewNow?.() ?? null;
         this.vectorMap.setCamView?.("fps", false);
       }
+      const speed = Number(new URLSearchParams(globalThis.location?.search ?? "").get("deliverySpeed")) || TOP_SPEED;
+      this.player.speedLimit = speed * PIXELS_PER_METER;
       this.vectorMap.setDeliveryCargo?.(SHIFT_DOORS);
       round.stall = this._deliveryInView(this.player, this.player.angle, STALL_AHEAD_M, 3, [{ roadM: 1.6, wallM: 2.4 }, { roadM: 0, wallM: 1.2 }, { roadM: -1.5, wallM: 1 }]);
     }
@@ -9859,53 +10040,62 @@
       round.answer = "";
       round.shortestM = pathLengthPx(path) / PIXELS_PER_METER;
       round.startPx = this._playerDistancePx();
-      const loader = this.osmLoader;
-      const corners = (this._deliveryCorners?.corners ?? []).filter((corner) => metresBetween(corner, round.current) < round.shortestM + 100).map(({ a, b, lat, lng }) => ({ a, b, ...loader?.latLngToWorld?.(lat, lng) ?? { x: Infinity, y: Infinity } }));
-      const way = localWay(this._deliverySamples(path), SAMPLE_M, PIXELS_PER_METER, corners, this._deliveryCorners?.weights ?? /* @__PURE__ */ new Map(), round.current.street);
-      round.way = sayLocalWay(way, {
-        along: (name) => t("delivery.way.along", { name }),
-        over: (name) => t("delivery.way.over", { name }),
-        then: t("delivery.dir.then"),
-        off: (name) => t("delivery.way.off", { name }),
-        justOff: (name) => t("delivery.way.justOff", { name }),
-        here: t("delivery.way.here")
-      });
+      round.plan = null;
+      round.tries = 0;
+      round.passed = /* @__PURE__ */ new Set([round.current.id]);
+      round.way = sayWay(this._deliveryWay(path, this.player.angle, round.current.street), waySay());
       round.waiting = round.atDoor = false;
       this.vectorMap.setDeliveryScene?.({ stall: round.stall, customer: null });
     }
-    /** The next bag, from where the rider is: only the route's ends move, so nothing reloads and the bike rolls on. */
+    /**
+     * One more try at the next door: dealt from where the rider stands, routed, and kept when its way in words is the
+     * easiest so far. One try a frame, while the customer talks, so no frame carries them all.
+     */
+    _deliveryPlan() {
+      const round = this._delivery;
+      const player = this.player, world = this._loadedWorld, loader = this.osmLoader;
+      const here = player && this._deliveryLatLng(player);
+      if (!player || !world || !loader || !here || round.results.length >= SHIFT_DOORS) {
+        round.tries = PLAN_TRIES;
+        return;
+      }
+      round.tries += 1;
+      const order = this._deliveryDeal(here, round.results.length, round.results, round.rand, round.passed);
+      if (!order) {
+        round.tries = PLAN_TRIES;
+        return;
+      }
+      round.passed.add(order.id);
+      const finish = loader.latLngToGamePoint(order.lat, order.lng, world.lat, world.lng, world.segments, 60 * PIXELS_PER_METER);
+      const path = finish ? this._deliveryRoute(finish) : [];
+      if (!finish || path.length < 2) return;
+      if (round.phase === "loading") this._deliveryFace(path);
+      const trouble = this._deliveryTrouble(path, finish, order.street);
+      if (!round.plan || trouble < round.plan.trouble) round.plan = { order, finish, trouble };
+      if (!trouble) round.tries = PLAN_TRIES;
+    }
+    /** The next bag, from where the rider stands: new endpoints on the loaded network, nothing is reloaded. */
     _deliveryNext() {
       const round = this._delivery;
       const player = this.player;
-      const world = this._loadedWorld;
-      if (!round || !player || !world || !this.osmLoader) return;
-      const here = this._deliveryLatLng(player);
-      if (round.results.length >= SHIFT_DOORS || !here) {
-        this._deliveryFinish();
+      if (!round || !player) return;
+      while (round.tries < PLAN_TRIES) this._deliveryPlan();
+      const plan = round.plan;
+      const start = { x: player.x, y: player.y };
+      const path = plan ? this._deliveryRoute(plan.finish) : [];
+      if (!plan || path.length < 2) {
+        if (round.phase !== "loading") this._deliveryFinish();
         return;
       }
-      const skipped = [];
-      for (let attempt = 0; attempt < 4; attempt++) {
-        const order = this._deliveryDeal(here, round.results.length, [...round.results, ...skipped], round.rand);
-        if (!order) break;
-        const finish = this.osmLoader.latLngToGamePoint(order.lat, order.lng, world.lat, world.lng, world.segments, 60 * PIXELS_PER_METER);
-        const start = { x: player.x, y: player.y };
-        const path = finish ? this.track.findRoute(start, finish) : [];
-        if (!finish || path.length < 2) {
-          skipped.push({ order, warmth: "cold", grade: "exposure", riddenM: 0, shortestM: 0, help: [] });
-          continue;
-        }
-        this.track.setEndpoints(start, finish);
-        this.track.clearFrameCache();
-        this.routePath = path;
-        this._liveRoutePath = null;
-        this._liveRouteIndex = -1;
-        this.routeTo = deliveryPlace(order);
-        round.current = order;
-        this._deliverySetOff();
-        return;
-      }
-      this._deliveryFinish();
+      this.track.setEndpoints(start, plan.finish);
+      this.track.clearFrameCache();
+      this.routePath = path;
+      this._liveRoutePath = null;
+      this._liveRouteIndex = -1;
+      this.routeTo = deliveryPlace(plan.order);
+      round.current = plan.order;
+      if (round.phase === "loading") this._deliveryFace(path);
+      this._deliverySetOff();
     }
     /** The shift's card, on the ordinary finish state. */
     _deliveryFinish() {
@@ -9974,14 +10164,38 @@
     /** The next turns from where the rider is now, in words. */
     _deliveryDirections() {
       const player = this.player, finish = this.track.finishPoint;
-      const path = player && finish ? this.track.findRoute({ x: player.x, y: player.y }, finish) : [];
-      return sayDirections(directions(this._deliverySamples(path), SAMPLE_M), {
-        left: (name) => t("delivery.dir.left", { name }),
-        right: (name) => t("delivery.dir.right", { name }),
-        straight: (name) => t("delivery.dir.straight", { name }),
-        then: t("delivery.dir.then"),
-        arrive: t("delivery.dir.arrive")
-      });
+      const path = player && finish ? this._deliveryRoute(finish) : [];
+      const street = this._delivery.current.street;
+      return player ? sayFromHere(this._deliveryWay(path, player.angle, street), street, waySay()) : "";
+    }
+    /** The route from the rider's own place to `finish`; empty when there is none. */
+    _deliveryRoute(finish) {
+      const { x, y } = this.player;
+      return pathFromRider(this.track.findRoute({ x, y }, finish), { x, y }, ON_ROUTE_M * PIXELS_PER_METER);
+    }
+    /** A route in turns and street names, for a rider facing `angle`. */
+    _deliveryWay(path, angle, dest) {
+      return routeWay(this._deliverySamples(path), SAMPLE_M, angle, dest, (at, name) => this._deliverySigned(at, name));
+    }
+    /** Whether a sign with this street stands at the corner `at`. */
+    _deliverySigned(at, name) {
+      const ll = this._deliveryLatLng(at);
+      return !!ll && !!this._deliveryCorners?.corners.some((corner) => (corner.a === name || corner.b === name) && metresBetween(corner, ll) < SIGN_AT_TURN_M);
+    }
+    /** How hard the ticket for this route would be, and whether a rider who follows only its words gets to the door. */
+    _deliveryTrouble(path, finish, street) {
+      const player = this.player, way = this._deliveryWay(path, player.angle, street);
+      const ride = rideWords(
+        this.track._routingGraph().storage,
+        way,
+        player,
+        player.angle,
+        finish,
+        pathLengthPx(path) / PIXELS_PER_METER,
+        PIXELS_PER_METER,
+        (at, name) => this._deliverySigned(at, name)
+      );
+      return wayTrouble(way) + (ride.reached ? 0 : ASTRAY);
     }
     /** A route as evenly spaced points with the street each is on. */
     _deliverySamples(path) {
@@ -10153,6 +10367,15 @@
       }
     }
     return null;
+  }
+  function pointAlong(path, px) {
+    let left = px;
+    for (let i = 1; i < path.length; i++) {
+      const a = path[i - 1], b = path[i], len = Math.hypot(b.x - a.x, b.y - a.y);
+      if (len >= left && len > 0) return { x: a.x + (b.x - a.x) * left / len, y: a.y + (b.y - a.y) * left / len };
+      left -= len;
+    }
+    return path.length > 1 ? path[path.length - 1] : null;
   }
   function pathLengthPx(path) {
     let total = 0;
@@ -11322,9 +11545,9 @@
         break;
       }
     }
-    const sentence = (end > 0 ? trimmed.slice(0, end) : trimmed).trim();
-    if (sentence.length <= maxChars) return sentence;
-    const window2 = sentence.slice(0, maxChars);
+    const sentence2 = (end > 0 ? trimmed.slice(0, end) : trimmed).trim();
+    if (sentence2.length <= maxChars) return sentence2;
+    const window2 = sentence2.slice(0, maxChars);
     let boundary = -1;
     for (const match of window2.matchAll(/[.!?](?=\s|$)/g)) {
       if (isSentenceEnd(match.index)) boundary = match.index + 1;
@@ -14749,16 +14972,16 @@
           const storyLines = [];
           const passportFresh = this._finishPassportFresh || [];
           const stampCard = passportFresh.length > 0;
-          for (const sentence of [story.headline, story.detail, stampCard ? null : story.passport, story.streak, story.guestTease]) {
-            if (!sentence) continue;
+          for (const sentence2 of [story.headline, story.detail, stampCard ? null : story.passport, story.streak, story.guestTease]) {
+            if (!sentence2) continue;
             const room2 = lineBudget - storyLines.length;
-            if (!storyLines.length && wrapText(ctx, sentence, innerW, 2).length > room2 && sentence.includes(" \xB7 ")) {
-              storyLines.push(...wrapText(ctx, sentence.split(" \xB7 ")[0], innerW, room2));
+            if (!storyLines.length && wrapText(ctx, sentence2, innerW, 2).length > room2 && sentence2.includes(" \xB7 ")) {
+              storyLines.push(...wrapText(ctx, sentence2.split(" \xB7 ")[0], innerW, room2));
               if (storyLines.length >= lineBudget) break;
               continue;
             }
-            const wrapped = wrapText(ctx, sentence, innerW, Math.min(2, room2));
-            if (!storyLines.length || wrapText(ctx, sentence, innerW, 2).length <= room2) storyLines.push(...wrapped);
+            const wrapped = wrapText(ctx, sentence2, innerW, Math.min(2, room2));
+            if (!storyLines.length || wrapText(ctx, sentence2, innerW, 2).length <= room2) storyLines.push(...wrapped);
             if (storyLines.length >= lineBudget) break;
           }
           const knowledgeH = (knowledgeStacked ? 34 : 18) + (fresh.length ? 18 : 0) + storyLines.length * 16 + 10;

@@ -115,6 +115,8 @@ export interface DealInput {
   knowledge: StreetKnowledge;
   /** Streets this shift has used, as an address or its corner. */
   used: ReadonlySet<string>;
+  /** Doors already passed over for this bag, by id. */
+  passed?: ReadonlySet<string>;
   rand: () => number;
 }
 
@@ -124,7 +126,7 @@ export interface DealInput {
  * others. Among equals, a door is likelier where its cross street is known or
  * big, so the corner can be found. Null when no corner is in reach.
  */
-export function dealOrder({ corners, weights, at, index, knowledge, used, rand }: DealInput): Order | null {
+export function dealOrder({ corners, weights, at, index, knowledge, used, passed, rand }: DealInput): Order | null {
   const [minM, maxM] = LEG_M[Math.min(index, LEG_M.length - 1)];
   // Nothing in this ring (the edge of the extract): widen it before giving up.
   for (const reach of [maxM, maxM * 2]) {
@@ -133,7 +135,7 @@ export function dealOrder({ corners, weights, at, index, knowledge, used, rand }
       const d = metresBetween(corner, at);
       if (d < minM || d > reach) continue;
       for (const [street, cross] of [[corner.a, corner.b], [corner.b, corner.a]] as const) {
-        if (used.has(street) || used.has(cross)) continue;
+        if (used.has(street) || used.has(cross) || passed?.has(`${street}|${cross}`)) continue;
         const fam = familiarity(street, knowledge);
         const findable = familiarity(cross, knowledge) !== 'new' || (weights.get(cross) ?? 0) >= BIG_STREET_CORNERS;
         const score = rand() + (findable ? 0 : 1);
@@ -205,162 +207,162 @@ export function nextHelp(used: readonly HelpStep[]): HelpStep | null {
 export interface RouteSample { x: number; y: number; name: string }
 
 export type Turn = 'left' | 'right' | 'straight';
-export interface Direction { turn: Turn; name: string; afterM: number }
+export interface Step { turn: Turn; name: string }
 
 /** Turns sharper than this read as left or right; gentler ones carry on. */
-const TURN_DEG = 32;
+const TURN_DEG = 38;
+/** A link shorter than this (a bridge deck, a crossing, a kink) is ridden through without a word. */
+const LINK_M = 25;
+/** Ridden down the door's own street for longer than this, the turn into it is part of the way. */
+const DOWN_STREET_M = 40;
+/** How far either side of a corner the heading is taken. */
+const LOOK_M = 20;
 
-/** A stretch of the route on one street, as sample indices. */
-interface StreetRun { name: string; from: number; to: number }
+/**
+ * A planned route from the rider's own place. The router starts at the nearest junction, which can lie behind the
+ * rider: the way would begin "turn round", go there and come straight back. Where the route passes within `reach` of
+ * the rider in its first stretch, it starts there; else at the rider, then on to the junction.
+ */
+export function pathFromRider<P extends { x: number; y: number }>(path: readonly P[], at: { x: number; y: number }, reach: number): Array<{ x: number; y: number }> {
+  let best: { i: number; x: number; y: number; d: number } | null = null, ridden = 0;
+  for (let i = 0; i + 1 < path.length && ridden < reach * 12; i++) {
+    const a = path[i], b = path[i + 1], dx = b.x - a.x, dy = b.y - a.y, len2 = dx * dx + dy * dy;
+    const t = len2 ? Math.max(0, Math.min(1, ((at.x - a.x) * dx + (at.y - a.y) * dy) / len2)) : 0;
+    const x = a.x + dx * t, y = a.y + dy * t, d = Math.hypot(at.x - x, at.y - y);
+    if (d < reach && (!best || d < best.d)) best = { i, x, y, d };
+    ridden += Math.sqrt(len2);
+  }
+  return best ? [{ x: best.x, y: best.y }, ...path.slice(best.i + 1)] : path.length ? [{ x: at.x, y: at.y }, ...path] : [];
+}
 
-/** The route as streets; a run shorter than `minRunM` (a bridge deck, a kink) is folded into the one before. */
-function streetRuns(samples: readonly RouteSample[], stepM: number, minRunM: number): StreetRun[] {
+/** A stretch of the route on one street, as sample indices; `end` is where the links after it begin. */
+interface StreetRun { name: string; from: number; to: number; end: number }
+
+/** The route as streets; a link is folded into the run before it, and a long unnamed stretch stays a run without a name. */
+function streetRuns(samples: readonly RouteSample[], stepM: number): StreetRun[] {
   const runs: StreetRun[] = [];
   for (let i = 0; i < samples.length; i++) {
-    const name = samples[i].name;
     const last = runs[runs.length - 1];
-    if (last && (last.name === name || !name)) last.to = i;
-    else runs.push({ name, from: i, to: i });
+    if (last && last.name === samples[i].name) last.to = last.end = i;
+    else runs.push({ name: samples[i].name, from: i, to: i, end: i });
   }
   const kept: StreetRun[] = [];
-  for (const run of runs) {
+  runs.forEach((run, i) => {
     const prev = kept[kept.length - 1];
-    if (prev && (run.to - run.from) * stepM < minRunM && run !== runs[runs.length - 1]) { prev.to = run.to; continue; }
-    if (prev && prev.name === run.name) { prev.to = run.to; continue; }
+    const link = (run.to - run.from + 1) * stepM < LINK_M && (i < runs.length - 1 || !run.name);
+    if (prev && link) { prev.to = run.to; return; }
+    if (prev && prev.name === run.name) { prev.to = prev.end = run.to; return; }
     kept.push({ ...run });
-  }
+  });
   return kept;
 }
 
+/** The turn from one heading to another, radians; y points south, so clockwise is to the right. */
+function turnBetween(before: number, after: number): { turn: Turn; deg: number } {
+  let deg = (after - before) * 180 / Math.PI;
+  while (deg > 180) deg -= 360;
+  while (deg < -180) deg += 360;
+  return { deg, turn: Math.abs(deg) < TURN_DEG ? 'straight' : deg > 0 ? 'right' : 'left' };
+}
+
+/** The way to a door in the words a local would use. */
+export interface RouteWay {
+  /** How to set off, from the way the rider faces. */
+  start: Turn | 'back';
+  /** The street set off along; '' where it has no name. */
+  first: string;
+  /** Every real turn on the way, up to the street the door is off. A street that only changes its name is no turn. */
+  steps: Step[];
+  /** The street the door's street is off; '' when the way ends down the door's own street. */
+  off: string;
+  /** From there into the door's street; null when the way stops at its corner. */
+  last: Turn | null;
+  /** False when a turn leads onto a street without a name or without a sign to read: the words cannot carry the rider there. */
+  clear: boolean;
+}
+
 /**
- * "Ask the way": the next turns along the route ahead, in words. `samples`
- * run from the rider to the door, evenly spaced `stepM` apart, in world
- * coordinates with y pointing south.
+ * Every turn between the rider and the door. `samples` run along the route, evenly spaced `stepM` apart, with y
+ * pointing south; `facing` is the rider's own heading. No turn is ever left out: with one missing the rider stands at a
+ * corner with nothing to go on (the first test ride, 2026-12-22: "along Gerard Doustraat, then along Stadhouderskade").
+ * `signed` says whether a sign with that name stands at that corner.
  */
-export function directions(samples: readonly RouteSample[], stepM: number, { max = 3, minRunM = 25 } = {}): Direction[] {
-  if (samples.length < 3) return [];
-  const kept = streetRuns(samples, stepM, minRunM);
+export function routeWay(
+  samples: readonly RouteSample[], stepM: number, facing: number, dest: string,
+  signed: (at: RouteSample, name: string) => boolean = () => true,
+): RouteWay {
+  const runs = streetRuns(samples, stepM);
+  const look = Math.max(1, Math.round(LOOK_M / stepM));
   const heading = (from: number, to: number) => {
-    const a = samples[Math.max(0, Math.min(samples.length - 1, from))];
-    const b = samples[Math.max(0, Math.min(samples.length - 1, to))];
+    const a = samples[Math.max(0, from)], b = samples[Math.min(samples.length - 1, to)];
     return Math.atan2(b.y - a.y, b.x - a.x);
   };
-  const look = Math.max(1, Math.round(20 / stepM));
-  const out: Direction[] = [];
-  for (let k = 1; k < kept.length && out.length < max; k++) {
-    const at = kept[k].from;
-    const before = heading(at - look, at);
-    const after = heading(at, at + look);
-    let delta = (after - before) * 180 / Math.PI;
-    while (delta > 180) delta -= 360;
-    while (delta < -180) delta += 360;
-    // y points south, so a positive turn is clockwise: to the right.
-    const turn: Turn = Math.abs(delta) < TURN_DEG ? 'straight' : delta > 0 ? 'right' : 'left';
-    out.push({ turn, name: kept[k].name, afterM: Math.round(at * stepM) });
-  }
-  return out;
-}
-
-export interface DirectionsSay {
-  left: (name: string) => string;
-  right: (name: string) => string;
-  straight: (name: string) => string;
-  then: string;
-  arrive: string;
-}
-
-/** The passer-by's answer: the first two turns, then "and you're there" when that is all. */
-export function sayDirections(steps: readonly Direction[], say: DirectionsSay): string {
-  if (!steps.length) return say.arrive;
-  const words = steps.slice(0, 2).map(step => say[step.turn](step.name));
-  return words.join(say.then) + (steps.length <= 2 ? say.then + say.arrive : '');
-}
-
-/** A signed corner in the samples' coordinates. */
-export interface RouteCorner { a: string; b: string; x: number; y: number }
-
-/** One street a local would name on the way: ridden along, or crossed. */
-export interface WayMark { how: 'along' | 'over'; name: string }
-export interface LocalWay {
-  marks: WayMark[];
-  /** The street the door's street is a side street of; '' when the route starts on the door's street. */
-  off: string;
-}
-
-/** A corner this close to the route is one the rider passes through, metres. */
-const CORNER_ON_ROUTE_M = 14;
-
-/**
- * The way a local gives it: at most `max` big streets, in riding order, and
- * the street the address is off. Big is by signed corners, so the marks are
- * streets the rider will need again, not every alley on the way.
- */
-export function localWay(
-  samples: readonly RouteSample[],
-  stepM: number,
-  pxPerM: number,
-  corners: readonly RouteCorner[],
-  weights: ReadonlyMap<string, number>,
-  dest: string,
-  max = 2,
-): LocalWay {
-  const runs = streetRuns(samples, stepM, 25).filter(run => run.name);
-  const off = [...runs].reverse().find(run => run.name !== dest)?.name ?? '';
-  const ridden = new Set(runs.map(run => run.name));
-  type Candidate = WayMark & { at: number; score: number };
-  const found = new Map<string, Candidate>();
-  const offer = (c: Candidate) => {
-    if (!c.name || c.name === dest || c.name === off) return;
-    const had = found.get(c.name);
-    if (!had || c.score > had.score) found.set(c.name, c);
-  };
-  runs.forEach((run, i) => {
-    const lengthM = (run.to - run.from) * stepM;
-    // The street the rider already stands on is worth naming only when it is ridden for a while.
-    if (i === 0 && lengthM < 120) return;
-    if ((weights.get(run.name) ?? 0) < BIG_STREET_CORNERS && lengthM < 120) return;
-    offer({ how: 'along', name: run.name, at: run.from, score: (weights.get(run.name) ?? 0) + lengthM / 25 });
-  });
-  const near = CORNER_ON_ROUTE_M * pxPerM;
-  for (const corner of corners) {
-    let at = -1, best = near;
-    for (let i = 0; i < samples.length; i++) {
-      const d = Math.hypot(samples[i].x - corner.x, samples[i].y - corner.y);
-      if (d < best) { best = d; at = i; }
+  const way: RouteWay = { start: 'straight', first: '', steps: [], off: '', last: null, clear: true };
+  if (samples.length < 2) return way;
+  // A few metres to the first corner: the rider stands at it, and sets off along the street after it.
+  const skip = runs.length > 1 && (runs[0].to - runs[0].from + 1) * stepM < LINK_M ? 1 : 0;
+  const set = turnBetween(facing, heading(runs[skip].from, runs[skip].from + look));
+  way.start = Math.abs(set.deg) > 120 ? 'back' : set.turn;
+  way.first = runs[skip].name;
+  let on = way.first;
+  for (let k = skip + 1; k < runs.length; k++) {
+    const prev = runs[k - 1], run = runs[k];
+    const { turn } = turnBetween(heading(prev.end - look, prev.end), heading(run.from, run.from + look));
+    // A door just round the corner is left to its sign. A longer ride down the door's own street needs the turn into it.
+    // One that the last street simply runs into is found where that street's name ends, however long it is.
+    if (run.name === dest && k === runs.length - 1
+      && (turn === 'straight' || (run.to - run.from) * stepM < DOWN_STREET_M)) { way.off = on; way.last = turn; return way; }
+    if (turn !== 'straight') {
+      way.steps.push({ turn, name: run.name });
+      if (!run.name || !signed(samples[run.from], run.name)) way.clear = false;
     }
-    // The first and last few metres are the corner stood on and the door's own.
-    if (at < 0 || at * stepM < 30 || (samples.length - 1 - at) * stepM < 30) continue;
-    for (const [on, other] of [[corner.a, corner.b], [corner.b, corner.a]]) {
-      const weight = weights.get(other) ?? 0;
-      if (ridden.has(on) && !ridden.has(other) && weight >= BIG_STREET_CORNERS) offer({ how: 'over', name: other, at, score: weight * 0.8 });
-    }
+    if (run.name) on = run.name;
   }
-  const marks = [...found.values()].sort((x, y) => y.score - x.score).slice(0, max)
-    .sort((x, y) => x.at - y.at).map(({ how, name }) => ({ how, name }));
-  return { marks, off };
+  way.off = on === dest ? '' : on;
+  return way;
 }
 
-export interface LocalWaySay {
-  along: (name: string) => string;
-  over: (name: string) => string;
-  /** Between two marks: ", then ". */
-  then: string;
+/** The most turns a local gives before saying "ask again there"; a door that needs more is passed over. */
+export const MAX_TURNS = 3;
+
+/** How hard a way is to ride by its words: 0 for one that is fine. */
+export function wayTrouble(way: RouteWay): number {
+  return Math.max(0, way.steps.length - MAX_TURNS) + (way.clear ? 0 : 2);
+}
+
+export interface WaySay {
+  /** Setting off, along a named street or without a word of it. */
+  start: (how: RouteWay['start'], name: string) => string;
+  turn: (turn: Turn, name: string) => string;
+  /** The door is a side street of the last one named. */
   off: (name: string) => string;
-  /** Only the last step is left: "Just off Singel." */
-  justOff: (name: string) => string;
-  /** The door is on the street the rider stands on. */
-  here: string;
+  /** The last street runs straight on into the door's. */
+  past: (name: string) => string;
+  here: (how: RouteWay['start']) => string;
+  /** The way already ends in the door's street: look for its corner. */
+  corner: string;
+  arrive: string;
+  then: string;
 }
 
-/** The directions in words, at most `maxChars`, dropping the first mark while they are too long. */
-export function sayLocalWay(way: LocalWay, say: LocalWaySay, maxChars = 90): string {
-  if (!way.off) return say.here;
-  for (let from = 0; from < way.marks.length; from++) {
-    const words = way.marks.slice(from).map(mark => say[mark.how](mark.name)).join(say.then);
-    const line = `${words[0].toUpperCase()}${words.slice(1)}. ${say.off(way.off)}`;
-    if (line.length <= maxChars) return line;
-  }
-  return say.justOff(way.off);
+const sentence = (parts: readonly string[], then: string): string => {
+  const words = (parts.length > 1 ? [parts.slice(0, -1).join(', '), parts[parts.length - 1]] : [...parts]).join(then);
+  return words && `${words[0].toUpperCase()}${words.slice(1)}.`;
+};
+
+/** The ticket: every turn, and the street to look along. The door's own corner is left to the signs. */
+export function sayWay(way: RouteWay, say: WaySay): string {
+  if (!way.off && !way.steps.length) return say.here(way.start);
+  const parts = [say.start(way.start, way.first), ...way.steps.map(step => say.turn(step.turn, step.name))].filter(Boolean);
+  return [sentence(parts, say.then), way.off ? (way.last === 'straight' ? say.past : say.off)(way.off) : say.corner].filter(Boolean).join(' ');
+}
+
+/** "Ask the way", from wherever the rider is now: the next two turns, and the last one too once it is near. */
+export function sayFromHere(way: RouteWay, dest: string, say: WaySay): string {
+  const steps = [...way.steps, ...(way.off && way.last ? [{ turn: way.last, name: dest }] : [])];
+  const parts = [say.start(way.start, way.first), ...steps.slice(0, 2).map(step => say.turn(step.turn, step.name))].filter(Boolean);
+  if (steps.length < 2) parts.push(say.arrive);
+  return sentence(parts, say.then);
 }
 
 /** One delivered order, as the shift remembers it. */

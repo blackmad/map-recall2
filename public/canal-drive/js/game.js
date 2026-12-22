@@ -380,6 +380,12 @@ class Game {
       this._reportFrameError(error);
     } finally {
       if (savedPose && this.player) Object.assign(this.player, savedPose);
+      // A delivery turned the bike to face its way while drawing: the pose just put back must not undo it.
+      if (this._faceTo != null && this.player) {
+        this.player.angle = this._faceTo;
+        if (this._prevPose) this._prevPose.angle = this._faceTo;
+        this._faceTo = null;
+      }
       this._fixedStepped = false;
       this._inFixedLoop = false;
       this._deferCameraUpdate = false;
