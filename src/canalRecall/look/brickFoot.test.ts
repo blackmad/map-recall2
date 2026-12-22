@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { footKind, footValue, measureFoot, softEdgesOn, type FootPart } from './brickFoot.ts';
+import { footKind, footValue, measureFoot, SOFT_EDGES_DEFAULT, softEdgesOn, type FootPart } from './brickFoot.ts';
 import { variantDefines } from './cityLook.ts';
 
 /** An upright wall `w` metres wide from `y0` to `y1`. */
@@ -26,12 +26,16 @@ test('0 stays "no foot" and the range is held', () => {
   assert.equal(footValue(1000), 65535);
 });
 
-test('`?edges=0` takes the foot out of the shader', () => {
-  assert.equal(softEdgesOn(''), true);
+test('`?edges=` decides whether the shader has the foot', () => {
+  assert.equal(softEdgesOn(''), SOFT_EDGES_DEFAULT);
   assert.equal(softEdgesOn('?a=1&edges=0'), false);
+  assert.equal(softEdgesOn('?edges=1'), true);
   const g = globalThis as { location?: { search?: string } }, before = g.location;
-  assert.ok('CITY_FOOT' in variantDefines({ lit: true, kind: 'slot' }));
-  assert.ok(!('CITY_FOOT' in variantDefines({ lit: true, kind: 'chunk' })));
-  g.location = { search: '?edges=0' };
-  try { assert.ok(!('CITY_FOOT' in variantDefines({ lit: true, kind: 'slot' }))); } finally { g.location = before; }
+  try {
+    g.location = { search: '?edges=1' };
+    assert.ok('CITY_FOOT' in variantDefines({ lit: true, kind: 'slot' }));
+    assert.ok(!('CITY_FOOT' in variantDefines({ lit: true, kind: 'chunk' })));
+    g.location = { search: '?edges=0' };
+    assert.ok(!('CITY_FOOT' in variantDefines({ lit: true, kind: 'slot' })));
+  } finally { g.location = before; }
 });

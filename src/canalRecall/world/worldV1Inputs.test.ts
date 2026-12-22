@@ -13,7 +13,7 @@ import crypto from 'node:crypto';
 
 const ROOT = path.resolve(import.meta.dirname, '../../..');
 const EXTRACT = 'public/data/extracts/amsterdam';
-const index = JSON.parse(fs.readFileSync(path.join(ROOT, EXTRACT, 'world-v1/index.json'), 'utf8')) as { sources: Record<string, string> };
+const index = JSON.parse(fs.readFileSync(path.join(ROOT, EXTRACT, 'world-v1/index.json'), 'utf8')) as { sources: Record<string, string>; partial?: string[] };
 
 /** Extracts ownWorldView fetches that the cells need not bake, and why. */
 const RUNTIME_ONLY: Record<string, string> = {
@@ -41,4 +41,8 @@ test("world-v1 is fresh against its data extracts (else: npm run world:compile -
     if (now !== sha) stale.push(path.basename(rel));
   }
   assert.deepEqual(stale, [], `changed since world-v1 was compiled: ${stale.join(', ')}`);
+});
+
+test('world-v1 is a whole compile, not one spot of it (world:compile --at)', () => {
+  assert.equal(index.partial, undefined, `only cells ${index.partial?.join(', ')} were compiled, for a branch's own pictures: git checkout -- ${EXTRACT}/world-v1`);
 });

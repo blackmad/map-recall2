@@ -6,6 +6,9 @@ import { createCityLook } from '../look/cityLook.ts';
 import { drapeFoot, prepareFoot, remapFoot } from './footDrape.ts';
 import { mergeSiblingsByMaterial } from './landmarkBatch.ts';
 
+// The foot is behind `?edges=1` until the softer edges are timed.
+(globalThis as { location?: { search: string } }).location = { search: '?edges=1' };
+
 const heights = (g: THREE.BufferGeometry) => Array.from(g.getAttribute('foot').array, v => (v ? v / FOOT_PER_M - FOOT_ZERO_M : NaN));
 /** A dressed model: boxes of a slot, `h` high from `y0` up, 10 m along x. */
 function model(boxes: [slot: string, y0: number, h: number][]) {

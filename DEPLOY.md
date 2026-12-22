@@ -31,7 +31,11 @@ Firebase and Pages; `scripts/hosting/build-pages-site.mjs` turns
 `dist-canalrecall/` into `dist-pages/` and translates `firebase.json`'s
 redirects, rewrites and headers into `_redirects` / `_headers` (catch-alls get
 pass-through rules for real files, because Pages applies `_redirects` before
-static files; a `404.html` stops Pages' SPA fallback). Secrets:
+static files; a `404.html` stops Pages' SPA fallback). It also labels `.glb`
+files `application/x-protobuf`, because Cloudflare compresses by content type
+and `model/gltf-binary` is not on its list; check with
+`curl -s -o /dev/null -D - -H 'Accept-Encoding: gzip' https://rideamsterdam.nl/models/westerkerk.glb`
+(expect `content-encoding`). Secrets:
 `CLOUDFLARE_API_TOKEN` (Pages Edit + DNS Edit), `CLOUDFLARE_ACCOUNT_ID`.
 `rideamsterdam.nl` is registered at Porkbun with nameservers
 `hassan`/`paloma.ns.cloudflare.com`; the Cloudflare zone has proxied CNAMEs

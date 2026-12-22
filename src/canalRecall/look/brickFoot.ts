@@ -68,10 +68,12 @@ export function measureFoot(parts: readonly FootPart[]): FootMeasure {
 /** The attribute's value for a brick vertex `y` metres above the ground. */
 export const footValue = (y: number): number => Math.max(1, Math.min(65535, Math.round((y + FOOT_ZERO_M) * FOOT_PER_M)));
 
-/** `?edges=0`: no foot, no line of shade at corners, no lighter edges. */
+/** `?edges=1`: the foot, the line of shade at corners, the lighter edges. Off until timed on a real graphics card: flip SOFT_EDGES_DEFAULT. */
+export const SOFT_EDGES_DEFAULT = false;
 export function softEdgesOn(search?: string): boolean {
   const q = search ?? (globalThis as { location?: { search?: string } }).location?.search ?? '';
-  return !/[?&]edges=0\b/.test(q);
+  const asked = /[?&]edges=([01])\b/.exec(q)?.[1];
+  return asked ? asked === '1' : SOFT_EDGES_DEFAULT;
 }
 
 /** What a slot cell (cityLook SLOT_LAYERS) is to the foot; an unslotted material can be a base. */
