@@ -18,6 +18,8 @@ test('the null world view answers like an idle, empty view and never throws on a
   assert.equal(view.applyTheme('day'), undefined);
   assert.equal(view.sync({}, {}, {}), undefined);
   assert.equal(view.someFutureMethod(1, 2), undefined);
+  // Every way is on the rider's level: undefined read as "none is", and the bike could not leave the way it started on.
+  assert.equal(view.wayOnRiderLevel(0, 0, true), true);
   // Not a thenable, so `await view` and Promise.resolve(view) keep the view.
   assert.equal(await Promise.resolve(view), view);
   view.custom = 3;

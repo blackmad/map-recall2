@@ -21,32 +21,40 @@ const ROAD = new Set<GroundLayer>(['asphalt', 'klinker', 'cycle']);
 const GROUND = new Set<GroundLayer>(['land', 'square', 'paving', 'gravel']);
 const BIN = 8;
 
-export interface TriIndex { grid: Map<string, { layer: GroundLayer; a: number; b: number; c: number; pos: Float32Array }[]> }
+/** The triangles of some layers by BIN square: a square's list holds a mesh number and a first index per triangle. (An object per
+ *  triangle and square made 24 cells take gigabytes, 2026-12-22.) */
+export interface TriIndex { grid: Map<number, number[]>; meshes: { layer: GroundLayer; pos: Float32Array; idx: ArrayLike<number> }[] }
+const binKey = (gx: number, gy: number) => (gx + 32768) * 65536 + gy + 32768;
 export function triIndex(cell: BuiltCell, layers: ReadonlySet<GroundLayer>): TriIndex {
-  const grid: TriIndex['grid'] = new Map();
+  const grid: TriIndex['grid'] = new Map(), meshes: TriIndex['meshes'] = [];
   for (const [layer, m] of Object.entries(cell.layers) as [GroundLayer, NonNullable<BuiltCell['layers'][GroundLayer]>][]) {
     if (!m || !layers.has(layer)) continue;
-    const p = m.positions, idx = m.indices;
+    const p = m.positions, idx = m.indices, mesh = meshes.push({ layer, pos: p, idx }) - 1;
     for (let t = 0; t < idx.length; t += 3) {
       const a = idx[t] * 3, b = idx[t + 1] * 3, c = idx[t + 2] * 3;
       const x0 = Math.floor(Math.min(p[a], p[b], p[c]) / BIN), x1 = Math.floor(Math.max(p[a], p[b], p[c]) / BIN);
       const y0 = Math.floor(Math.min(p[a + 1], p[b + 1], p[c + 1]) / BIN), y1 = Math.floor(Math.max(p[a + 1], p[b + 1], p[c + 1]) / BIN);
       if ((x1 - x0 + 1) * (y1 - y0 + 1) > 64) continue;
-      for (let gx = x0; gx <= x1; gx++) for (let gy = y0; gy <= y1; gy++) { const k = `${gx}:${gy}`; (grid.get(k) ?? grid.set(k, []).get(k)!).push({ layer, a, b, c, pos: p }); }
+      for (let gx = x0; gx <= x1; gx++) for (let gy = y0; gy <= y1; gy++) {
+        const k = binKey(gx, gy);
+        let list = grid.get(k);
+        if (!list) grid.set(k, list = []);
+        list.push(mesh, t);
+      }
     }
   }
-  return { grid };
+  return { grid, meshes };
 }
 export function hitsAt(ix: TriIndex, x: number, y: number): { layer: GroundLayer; z: number }[] {
-  const out: { layer: GroundLayer; z: number }[] = [];
-  for (const t of ix.grid.get(`${Math.floor(x / BIN)}:${Math.floor(y / BIN)}`) ?? []) {
-    const p = t.pos, { a, b, c } = t;
+  const out: { layer: GroundLayer; z: number }[] = [], list = ix.grid.get(binKey(Math.floor(x / BIN), Math.floor(y / BIN))) ?? [];
+  for (let i = 0; i < list.length; i += 2) {
+    const { layer, pos: p, idx } = ix.meshes[list[i]], t = list[i + 1], a = idx[t] * 3, b = idx[t + 1] * 3, c = idx[t + 2] * 3;
     const d = (p[b + 1] - p[c + 1]) * (p[a] - p[c]) + (p[c] - p[b]) * (p[a + 1] - p[c + 1]);
     if (Math.abs(d) < 1e-12) continue;
     const u = ((p[b + 1] - p[c + 1]) * (x - p[c]) + (p[c] - p[b]) * (y - p[c + 1])) / d;
     const v = ((p[c + 1] - p[a + 1]) * (x - p[c]) + (p[a] - p[c]) * (y - p[c + 1])) / d;
     if (u < -1e-6 || v < -1e-6 || u + v > 1 + 1e-6) continue;
-    out.push({ layer: t.layer, z: u * p[a + 2] + v * p[b + 2] + (1 - u - v) * p[c + 2] });
+    out.push({ layer, z: u * p[a + 2] + v * p[b + 2] + (1 - u - v) * p[c + 2] });
   }
   return out;
 }

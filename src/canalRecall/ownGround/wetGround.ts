@@ -27,14 +27,27 @@ export const WET_NEAR_M = 3;
 export const WET_NEAR_SAMPLES = 2;
 export const WET_NEAR_ROUNDS = 4;
 
-const inRing = (r: readonly Vec2[], x: number, y: number): boolean => {
-  let c = false;
-  for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
-    const [xi, yi] = r[i], [xj, yj] = r[j];
-    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c;
-  }
-  return c;
-};
+/**
+ * The even-odd point-in-ring test for one ring asked at many points of a grid: its crossings with a line of constant y
+ * are found once per y, not once per point (a fifth of a cell's build went there, 2026-12-22).
+ */
+function ringTest(r: readonly Vec2[]): (x: number, y: number) => boolean {
+  const rows = new Map<number, number[]>();
+  return (x, y) => {
+    let row = rows.get(y);
+    if (!row) {
+      row = [];
+      for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+        const [xi, yi] = r[i], [xj, yj] = r[j];
+        if ((yi > y) !== (yj > y)) row.push(((xj - xi) * (y - yi)) / (yj - yi) + xi);
+      }
+      rows.set(y, row);
+    }
+    let c = false;
+    for (const at of row) if (x < at) c = !c;
+    return c;
+  };
+}
 
 export interface WetGroundInput {
   /** Inside a mapped water polygon. */
@@ -69,7 +82,10 @@ export function wetGroundRings(surfaces: readonly RoadSurface[], input: WetGroun
     for (const [x, y] of o) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
     if (x1 - x0 < 2 * WET_INSET_M || y1 - y0 < 2 * WET_INSET_M) continue;
     if (wb && (x1 < wb[0] || x0 > wb[2] || y1 < wb[1] || y0 > wb[3])) continue;
-    const inside = (x: number, y: number) => inRing(o, x, y) && !rings.slice(1).some(h => inRing(h, x, y));
+    const [outer, ...holes] = rings.map(ringTest);
+    const inside = (x: number, y: number) => outer(x, y) && !holes.some(h => h(x, y));
+    // No sample outside the water's box is wet.
+    if (wb) { x0 = Math.max(x0, wb[0]); y0 = Math.max(y0, wb[1]); x1 = Math.min(x1, wb[2]); y1 = Math.min(y1, wb[3]); }
     const deep = (x: number, y: number) => inside(x, y) && input.wet(x, y);
     let n = 0;
     for (let x = Math.ceil(x0 / WET_STEP_M) * WET_STEP_M; x <= x1 && n < WET_MIN_SAMPLES; x += WET_STEP_M) {
@@ -88,8 +104,10 @@ export function wetGroundRings(surfaces: readonly RoadSurface[], input: WetGroun
   // beside the carriageway deck), at most WET_NEAR_ROUNDS times.
   const boxOf = (r: readonly Vec2[]) => r.reduce((b, [x, y]) => [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)], [Infinity, Infinity, -Infinity, -Infinity]);
   const decks = [...out, ...seeds].map(r => ({ r, box: boxOf(r) }));
+  const tests = new Map<readonly Vec2[], ReturnType<typeof ringTest>>();
+  const within = (ring: readonly Vec2[], x: number, y: number) => { let t = tests.get(ring); if (!t) tests.set(ring, t = ringTest(ring)); return t(x, y); };
   const nearDeck = (x: number, y: number) => decks.some(({ r, box }) => x >= box[0] - WET_NEAR_M && x <= box[2] + WET_NEAR_M && y >= box[1] - WET_NEAR_M && y <= box[3] + WET_NEAR_M
-    && [[0, 0], [WET_NEAR_M, 0], [-WET_NEAR_M, 0], [0, WET_NEAR_M], [0, -WET_NEAR_M]].some(([dx, dy]) => inRing(r, x + dx, y + dy)));
+    && [[0, 0], [WET_NEAR_M, 0], [-WET_NEAR_M, 0], [0, WET_NEAR_M], [0, -WET_NEAR_M]].some(([dx, dy]) => within(r, x + dx, y + dy)));
   const rest = surfaces.filter(s => s.h === 0 && s.r.length).map(s => s.r.map(decodeRoadLine)).filter(rings => rings[0].length >= 3 && !out.some(f => f.length === rings[0].length && f[0][0] === rings[0][0][0] && f[0][1] === rings[0][0][1]));
   for (let round = 0; round < WET_NEAR_ROUNDS; round++) {
     let grew = false;
@@ -98,7 +116,7 @@ export function wetGroundRings(surfaces: readonly RoadSurface[], input: WetGroun
       if (!decks.some(({ box }) => !(x1 < box[0] - WET_NEAR_M || x0 > box[2] + WET_NEAR_M || y1 < box[1] - WET_NEAR_M || y0 > box[3] + WET_NEAR_M))) continue;
       let n = 0;
       for (let x = Math.ceil(x0); x <= x1 && n < WET_NEAR_SAMPLES; x++) for (let y = Math.ceil(y0); y <= y1 && n < WET_NEAR_SAMPLES; y++) {
-        if (!inRing(o, x, y) || rings.slice(1).some(h => inRing(h, x, y)) || !input.wet(x, y)) continue;
+        if (!within(o, x, y) || rings.some((h, k) => k > 0 && within(h, x, y)) || !input.wet(x, y)) continue;
         if (input.ground(x, y) - input.waterZ(x, y) >= clear && nearDeck(x, y)) n++;
       }
       if (n < WET_NEAR_SAMPLES) continue;
