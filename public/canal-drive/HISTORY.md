@@ -1,5 +1,10 @@
 # Canal Recall — what is built
 
+## Upright signs in real letters (2026-12-22)
+
+- `scripts/landmarks/upright-letters.ts` sets a word upwards or downwards on a wall from the letter outlines; CREA and Zaal 100 use it.
+  Arti et Amicitiae still has the dot letters of `verticalLettering`.
+
 ## Heineken brewery, De Kleine Komedie and Huis Marseille from photos (2026-12-22)
 
 - `heineken-builder.ts`: brew house, glass entrance, fermenting hall, gable, silo block and roof letters, each a front of its own. The old model was

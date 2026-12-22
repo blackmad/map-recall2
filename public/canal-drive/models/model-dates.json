@@ -1937,18 +1937,18 @@
       "dateSource": "asset-update"
     },
     "crea": {
-      "updatedAt": "2026-12-22T15:51:42.633Z",
-      "version": "0757b7b8f089c732",
+      "updatedAt": "2026-12-22T20:24:13.693Z",
+      "version": "c4979341f400ca67",
       "dateSource": "asset-update"
     },
     "crea.lod1": {
-      "updatedAt": "2026-12-22T15:52:03.533Z",
-      "version": "d2f3158b7d7ddb98",
+      "updatedAt": "2026-12-22T20:24:41.009Z",
+      "version": "924fe55afcedeffe",
       "dateSource": "asset-update"
     },
     "crea.lod2": {
-      "updatedAt": "2026-12-22T15:52:29.837Z",
-      "version": "c1e1514f6c205e60",
+      "updatedAt": "2026-12-22T20:24:43.641Z",
+      "version": "9afdb1ccb5654393",
       "dateSource": "asset-update"
     },
     "cristofori": {
@@ -5777,13 +5777,13 @@
       "dateSource": "asset-update"
     },
     "huis-marseille.lod1": {
-      "updatedAt": "2026-12-22T20:03:07.629Z",
-      "version": "f891125fe6a49cfd",
+      "updatedAt": "2026-12-22T20:14:49.121Z",
+      "version": "73aaae485aa71080",
       "dateSource": "asset-update"
     },
     "huis-marseille.lod2": {
-      "updatedAt": "2026-12-22T20:03:25.857Z",
-      "version": "38b0b53592d6b987",
+      "updatedAt": "2026-12-22T20:14:49.973Z",
+      "version": "cc4646070f93c47c",
       "dateSource": "asset-update"
     },
     "huis-met-de-hoofden": {
@@ -14177,18 +14177,18 @@
       "dateSource": "asset-update"
     },
     "zaal-100": {
-      "updatedAt": "2026-12-14T08:06:27.521Z",
-      "version": "d9cdc2527ca289aa",
+      "updatedAt": "2026-12-22T20:25:19.201Z",
+      "version": "848046a0952c874d",
       "dateSource": "asset-update"
     },
     "zaal-100.lod1": {
-      "updatedAt": "2026-12-14T08:06:27.521Z",
-      "version": "27b44b4dcac893dc",
+      "updatedAt": "2026-12-22T20:24:41.149Z",
+      "version": "43dab1f0fdd85d56",
       "dateSource": "asset-update"
     },
     "zaal-100.lod2": {
-      "updatedAt": "2026-12-22T15:52:30.737Z",
-      "version": "ba93801382af8531",
+      "updatedAt": "2026-12-22T20:24:44.057Z",
+      "version": "29c9719d6f3934da",
       "dateSource": "asset-update"
     },
     "zaandammerplein-blok-a-oost": {

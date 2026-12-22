@@ -3,6 +3,53 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Zaal 100 and CREA have real letters on their upright signs",
+      "text": "The banner of Zaal 100 in the De Wittenstraat and the black sign of CREA on the Nieuwe Achtergracht were spelled in dots. They now use the same solid letters as the other landmarks.",
+      "where": [
+        4.87811,
+        52.38311
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-zaal-100-banner-before.jpg",
+          "alt": "A banner with letters made of dots",
+          "caption": "Zaal 100 — Before",
+          "guard": {
+            "target": [
+              0.45,
+              0,
+              0.1,
+              0.36
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-zaal-100-banner-after.jpg",
+          "alt": "The same banner with real letters",
+          "caption": "Zaal 100 — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-crea-sign-before.jpg",
+          "alt": "A small sign with letters made of dots",
+          "caption": "CREA — Before",
+          "guard": {
+            "target": [
+              0.475,
+              0.22,
+              0.05,
+              0.18
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-crea-sign-after.jpg",
+          "alt": "The same sign with real letters",
+          "caption": "CREA — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The Heineken brewery looks like the brewery",
       "text": "The old brewery on the Stadhouderskade is rebuilt from street photos: the brew house with its yellow brick arches, the tall glass entrance, the dark hall with its white letters, and the green name with its red star on the roof.",
       "where": [

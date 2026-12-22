@@ -1464,7 +1464,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - The low NW wing with the roof car park is a separate shell and isn't modelled.
   - Some windows are dropped at the joins between wall pieces.
 - **Bos en Lommerplein 281–307** (41 m offices, ride-visibility rank 56) is still unidentified; a brief and inventory were left untracked in the big-zuid-west lane worktree.
-- **Upright signs of CREA and Zaal 100:** `verticalLettering` still draws dots; use `letter-outlines.ts`.
+- **Upright sign of Arti et Amicitiae:** `verticalLettering` still draws dots; use `uprightLetters` (upright-letters.ts).
 - **krasnapolsky:** switched on (2026-12-22, HISTORY); it shows once the world cells at 52.3727,4.8947 are compiled. Still plain shell: the Sint Jansstraat alley, the Pijlsteeg, the courtyards, 34 m of painted 19th-century Damstraat fronts and the buff-brick corner on the Oudezijds Voorburgwal.
 - **sint-jacob-plantage:** the corner balconies are drawn straight; there are no mansard dormers or roof terraces.
 - **stadhouderskade-105-114:**

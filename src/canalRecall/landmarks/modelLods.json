@@ -6304,16 +6304,16 @@
   }
  },
  "crea": {
-  "sourceHash": "0757b7b8f089c732",
+  "sourceHash": "c4979341f400ca67",
   "buildVersion": 3,
-  "bytes": 147992,
-  "triangles": 7922,
+  "bytes": 149488,
+  "triangles": 7968,
   "far": true,
   "lod2": {
-   "sourceHash": "0757b7b8f089c732",
+   "sourceHash": "c4979341f400ca67",
    "buildVersion": 6,
-   "bytes": 16988,
-   "triangles": 1037
+   "bytes": 17452,
+   "triangles": 1043
   }
  },
  "roode-bioscoop": {
@@ -6341,15 +6341,15 @@
   }
  },
  "zaal-100": {
-  "sourceHash": "d9cdc2527ca289aa",
+  "sourceHash": "848046a0952c874d",
   "buildVersion": 2,
-  "bytes": 65276,
-  "triangles": 2098,
+  "bytes": 61860,
+  "triangles": 1815,
   "lod2": {
-   "sourceHash": "d9cdc2527ca289aa",
+   "sourceHash": "848046a0952c874d",
    "buildVersion": 6,
-   "bytes": 28452,
-   "triangles": 323
+   "bytes": 27248,
+   "triangles": 334
   }
  },
  "afas-live": {
