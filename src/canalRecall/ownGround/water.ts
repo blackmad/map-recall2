@@ -189,6 +189,13 @@ export function waterSurfaceMesh(geo: WaterGeometry, z: number): MeshArrays {
 }
 
 export const QUAY = { coping: [0.64, 0.61, 0.56] as [number, number, number], brick: [0.48, 0.35, 0.29] as [number, number, number], algae: [0.24, 0.29, 0.25] as [number, number, number] };
+/**
+ * A ditch's bank: grass over the edge, earth, and the timber edging (beschoeiing) at the water. Polder water (a level
+ * under the canal belt's) with less than DITCH_BANK_M of bank over it; with canal brick and coping every field ditch
+ * read as a gracht (Bloemendalergouw 52.40807, 5.02485).
+ */
+export const DITCH = { grass: [0.38, 0.54, 0.23] as [number, number, number], earth: [0.38, 0.34, 0.21] as [number, number, number], timber: [0.32, 0.26, 0.19] as [number, number, number] };
+export const DITCH_BANK_M = 1.2;
 
 /**
  * Quay walls along every shoreline (water on the left), facing the water, from
@@ -224,6 +231,8 @@ export function quayWallMesh(geo: WaterGeometry, ground: HeightFn, defaultWaterZ
       const nx = dy / len, ny = -dx / len;
       const ta = topAt(a, nx, ny), tb = topAt(b, nx, ny);
       if (Math.max(ta, tb) < waterZ + 0.15) continue;
+      const ditch = waterZ < defaultWaterZ - 0.1 && Math.max(ta, tb) < waterZ + DITCH_BANK_M;
+      const cap = ditch ? DITCH.grass : QUAY.coping;
       const rows = (t: number) => {
         const coping = Math.max(t - 0.25, waterZ + 0.36), algae = waterZ + 0.35;
         return [t, Math.min(t, coping), Math.min(t, algae), waterZ - 0.25];
@@ -237,21 +246,21 @@ export function quayWallMesh(geo: WaterGeometry, ground: HeightFn, defaultWaterZ
         const ia: Vec2 = [a[0] + nx * capM, a[1] + ny * capM], ib: Vec2 = [b[0] + nx * capM, b[1] + ny * capM];
         const gia = ground(ia[0], ia[1]), gib = ground(ib[0], ib[1]);
         const za = Math.max(ta, gia) + 0.012, zb = Math.max(tb, gib) + 0.012;
-        const c0 = vertex(m, a[0], a[1], ta + 0.012, QUAY.coping), c1 = vertex(m, b[0], b[1], tb + 0.012, QUAY.coping);
-        const c2 = vertex(m, ib[0], ib[1], zb, QUAY.coping), c3 = vertex(m, ia[0], ia[1], za, QUAY.coping);
+        const c0 = vertex(m, a[0], a[1], ta + 0.012, cap), c1 = vertex(m, b[0], b[1], tb + 0.012, cap);
+        const c2 = vertex(m, ib[0], ib[1], zb, cap), c3 = vertex(m, ia[0], ia[1], za, cap);
         // Facing up: land (and the cap) lies right of a→b, so a, b, ib, ia runs clockwise from above.
         m.indices.push(c0, c2, c1, c0, c3, c2);
         // Where the bank slopes down away from the coping (e.g. beside a lifted deck corner), close the inland edge
         // down into the ground so no sky slit opens behind the coping.
         if (za - gia > 0.02 || zb - gib > 0.02) {
           const ba = Math.min(gia, ta) - 0.15, bb = Math.min(gib, tb) - 0.15;
-          const s0 = vertex(m, ia[0], ia[1], za, QUAY.coping), s1 = vertex(m, ib[0], ib[1], zb, QUAY.coping);
-          const s2 = vertex(m, ib[0], ib[1], bb, QUAY.coping), s3 = vertex(m, ia[0], ia[1], ba, QUAY.coping);
+          const s0 = vertex(m, ia[0], ia[1], za, cap), s1 = vertex(m, ib[0], ib[1], zb, cap);
+          const s2 = vertex(m, ib[0], ib[1], bb, cap), s3 = vertex(m, ia[0], ia[1], ba, cap);
           // Facing inland (right of a→b).
           m.indices.push(s0, s1, s2, s0, s2, s3);
         }
       }
-      const ra = rows(ta + (capM > 0 ? 0.012 : 0)), rb = rows(tb + (capM > 0 ? 0.012 : 0)), colours = [QUAY.coping, QUAY.brick, QUAY.algae];
+      const ra = rows(ta + (capM > 0 ? 0.012 : 0)), rb = rows(tb + (capM > 0 ? 0.012 : 0)), colours = ditch ? [DITCH.grass, DITCH.earth, DITCH.timber] : [QUAY.coping, QUAY.brick, QUAY.algae];
       for (let r = 0; r < 3; r++) {
         if (ra[r] - ra[r + 1] < 1e-3 && rb[r] - rb[r + 1] < 1e-3) continue;
         const v0 = vertex(m, a[0], a[1], ra[r], colours[r]), v1 = vertex(m, b[0], b[1], rb[r], colours[r]);

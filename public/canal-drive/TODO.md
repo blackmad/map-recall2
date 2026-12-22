@@ -588,6 +588,10 @@ open, each checked again on main 32fb98d6e (in-game frames at the note poses, `s
   end wall meeting a curved front of grey-green metal panels with full-height glass and railings. The model draws the
   brick part with windows and the grid in cream with small dark panes, so the join reads as a mistake. Rework the
   model's grid (grey-green panels, storey-high glass, rails) and leave the brick end blank.
+- Etnastraat (random ride 2026-12-22): thin pale lines in the verges, no ground layer at all in a strip about 2 m wide at 52.35650, 4.76719
+  (`probe-transect.ts 4.76640 52.35650 4.76790 52.35650 2`, 54 m). For the ground lane.
+- Baked buildings more than about 1 km off in the polders wait at z 0 until the facade layer lists them (`liftPending`): 5 m too high on the
+  horizon. A rough base from the relief at the cell would do.
 - ef179f82 windowless building beside Domino's (Jan van Galenstraat, 52.37293, 4.84945): pand 0363100012070659, the
   round corner tower in panorama recording_2025-06-18_10-57-50_01230 (windows all round it). BAG files the curve as a
   jagged chain of 0.14-1.4 m edges whose joints turn both ways (-58, -39, -58, 0, -39, -28, 0, ... 15 degrees), so
