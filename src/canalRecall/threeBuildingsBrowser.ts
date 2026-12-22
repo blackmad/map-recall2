@@ -349,6 +349,12 @@ const KIT_SHARDED = (() => {
 const KIT_FADE = kitFadeFlag();
 /** chunkRank: an uninstalled coarse shell builds before detail up to this much nearer (metres of ahead rank). */
 const COARSE_HOLE_BONUS_M = 400;
+/**
+ * A touch device builds with one worker (engine/workerPool.ts TOUCH_POOL_WORKERS) and takes 1.3-2.7 s per shell tile
+ * against 0.2-0.5 s per detail tile (4-core cloud, 2026-12-22): shells first, the rider's own street had not begun when
+ * the ride did. There a hole gets no head start: the shell the rider stands in, then whatever is nearest.
+ */
+const coarseHoleBonusM = (touch: boolean): number => (touch ? 0 : COARSE_HOLE_BONUS_M);
 const CHUNK_FADE = (() => {
   try {
     const g = globalThis as { __canalRecallChunkFade?: boolean; location?: { search?: string } };
@@ -2026,15 +2032,27 @@ export class ThreeBuildings {
       box = [(x / n) * 360 - 180, latOf(y + 1), ((x + 1) / n) * 360 - 180, latOf(y)];
     }
     const [west, south, east, north] = box;
+    // One worker (touch): a room whose houses are not drawn yet stands in the open, so it waits for their shell.
+    if (this.detailZoom >= 17 && isRoomKey(key) && this.shellMissingAt((west + east) / 2, (south + north) / 2)) extra = ROOM_RANK_OLD_M;
     // A tile with no shell drawn yet is a hole in the city, detail only refines one: its coarse shell goes before
     // detail up to ~400 m nearer.
-    const hole = key.startsWith(COARSE_PREFIX) && !this.chunks.has(key) ? COARSE_HOLE_BONUS_M : 0;
+    const hole = key.startsWith(COARSE_PREFIX) && !this.chunks.has(key) ? coarseHoleBonusM(this.detailZoom >= 17) : 0;
     // View priority (engine/viewPriority.ts, the camera panned off the rider): chunks on screen first, the largest share
     // first; off screen by distance from the view. The rider's own chunks are already built; they wait behind the view.
     const priority = activeViewPriority();
     if (priority) return viewRank([west, south, east, north], priority.view) + extra - hole;
     const nearest: [number, number] = [Math.max(west, Math.min(east, at[0])), Math.max(south, Math.min(north, at[1]))];
     return aheadRank(at, nearest, this.motion.direction) + extra - hole;
+  }
+
+  /** Is there a requested coarse shell over this point that is not drawn yet? */
+  private shellMissingAt(lng: number, lat: number): boolean {
+    for (const key of this.sourceGroups.keys()) {
+      if (!key.startsWith(COARSE_PREFIX) || this.chunks.has(key)) continue;
+      const box = coarseBoxOf(key);
+      if (box && lng >= box[0] && lng <= box[2] && lat >= box[1] && lat <= box[3]) return true;
+    }
+    return false;
   }
 
   /**
@@ -2303,6 +2321,23 @@ export class ThreeBuildings {
     }
     this.refreshGroundBases();
   }
+  /**
+   * The own ground is on its way (engine/ownWorldView.ts loadOwnGround): a chunk installed before it is ready keeps its
+   * CPU positions with every building pending, and setGroundBase lifts it in place. Without this each was built a second
+   * time: on a phone's one worker the whole start neighbourhood, 6 s or more (2026-12-22). False: it failed to load.
+   */
+  expectGround(on: boolean): void {
+    this.groundExpected = on;
+    if (on || this.groundBase) return;
+    for (const entry of this.chunks.values()) {
+      const geometry = entry.lift && entry.mesh?.geometry;
+      if (!geometry) continue;
+      entry.lift = undefined;
+      if (!KEEP_VERTS) for (const name of ['position', 'uv']) { const a = geometry.getAttribute(name); if (a?.array) { a.needsUpdate = true; a.onUpload(function (this: any) { this.array = null; }); } }
+    }
+  }
+  private groundExpected = false;
+  private liftsToGround(): boolean { return !!this.groundBase || this.groundExpected; }
   /** Chunks rebuilt because they were installed before the ground base was set (specs read it). */
   groundLateRebuilds = 0;
 
@@ -2410,7 +2445,7 @@ export class ThreeBuildings {
       if ((k & 31) === 31 && performance.now() > deadline) break;
       const id = ids[k];
       const feature = lift.features.get(id);
-      const base = feature ? this.groundBase!(feature) : null;
+      const base = !this.groundBase ? undefined : feature ? this.groundBase(feature) : null;
       if (base === undefined) continue;
       lift.pending.delete(id);
       const z = base ?? 0, delta = z - (lift.applied.get(id) ?? 0), range = ranges.get(id);
@@ -2447,7 +2482,7 @@ export class ThreeBuildings {
     while (this.staged.length) {
       const job = this.staged[0];
       if (!this.THREE || this.look !== this.requestedLook || !this.currentSource(job.key, job.source)) { this.staged.shift(); continue; }
-      if (this.groundBase && !job.key.startsWith(BOAT_PREFIX) && !job.lift) {
+      if (this.liftsToGround() && !job.key.startsWith(BOAT_PREFIX) && !job.lift) {
         const features = new Map<string, Feature>();
         for (const f of job.source) { const id = String((f.properties as any)?.id ?? (f as any).id ?? ''); if (id) { features.set(id, f); features.set(id + PANE_SUFFIX, f); features.set(id + CELL_PANE_SUFFIX, f); features.set(id + MODEL_FRONT_SUFFIX, f); features.set(id + RETAIL_BAY_SUFFIX, retailBayGroundFeature(f, id)); } }
         for (const r of job.chunk.ranges) { const base = r.id.includes(CELL_PANE_SUFFIX + '@') ? cellPaneBase(r.id) : null; const f = base !== null ? features.get(base) : undefined; if (f) features.set(r.id, f); }
@@ -2499,7 +2534,7 @@ export class ThreeBuildings {
     // Own ground: lift each building onto its relief before upload. Houseboats
     // follow the water level instead (mesh.position.z below).
     let lift: GroundLift | undefined = staged;
-    if (!lift && this.groundBase && !key.startsWith(BOAT_PREFIX)) {
+    if (!lift && this.liftsToGround() && !key.startsWith(BOAT_PREFIX)) {
       const features = new Map<string, Feature>();
       for (const f of source) { const id = String((f.properties as any)?.id ?? (f as any).id ?? ''); if (id) { features.set(id, f); features.set(id + PANE_SUFFIX, f); features.set(id + CELL_PANE_SUFFIX, f); features.set(id + MODEL_FRONT_SUFFIX, f); features.set(id + RETAIL_BAY_SUFFIX, retailBayGroundFeature(f, id)); } }
       for (const r of chunk.ranges) { const base = r.id.includes(CELL_PANE_SUFFIX + '@') ? cellPaneBase(r.id) : null; const f = base !== null ? features.get(base) : undefined; if (f) features.set(r.id, f); }

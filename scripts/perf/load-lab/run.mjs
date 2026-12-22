@@ -4,7 +4,7 @@
 //     [--null-gpu]  draw calls cost nothing (ANGLE's null device): stands in for a real GPU on a machine without one;
 //                   without it SwiftShader draws on the CPU and holds every start to its cap. Pictures are blank.
 //     [--gpu]       the machine's own graphics card, in a visible window (a real desktop).
-//     [--cpu 1] [--secs 60] [--qs a=1] [--profile] [--shots] [--runs 1] [--warm]
+//     [--cpu 1] [--dpr 1] [--secs 60] [--qs a=1] [--profile] [--shots] [--runs 1] [--warm]
 import { chromium, devices } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,7 +17,8 @@ fs.mkdirSync(out, { recursive: true });
 const spki = fs.readFileSync(path.join(os.tmpdir(), 'load-lab/spki'), 'utf8');
 const hash = opt('hash', '#race=52.37665,4.90115,52.37665,4.90115,52.37265,4.90035');
 const url = `${origin}/ride?travel=car${opt('qs', '') ? `&${opt('qs', '')}` : ''}${hash}`;
-const ctxOpts = device === 'phone' ? { ...devices['iPhone 13'], deviceScaleFactor: 1 } : { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 };
+const dpr = Number(opt('dpr', '1'));
+const ctxOpts = device === 'phone' ? { ...devices['iPhone 13'], deviceScaleFactor: dpr } : { viewport: { width: 1280, height: 720 }, deviceScaleFactor: dpr };
 export const kindOf = u => {
   const p = u.replace(/\?.*/, '');
   if (/\.(m?js)$/.test(p)) return /worker/.test(p) ? 'js-worker' : 'js';

@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Phones show your own street first",
+      "text": "On a phone the houses, doors and shopfronts around your start now come before the rest of the city, and are no longer built twice. In a shopping street they used to be plain walls for the first seconds of the ride.",
+      "where": [
+        4.9003,
+        52.3745
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-phone-shopfronts-sooner-before.jpg",
+          "alt": "A narrow street on a phone with plain rows of windows down to the street",
+          "caption": "Korte Stormsteeg on a phone, about 26 seconds after opening on our slow test computer: Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-phone-shopfronts-sooner-after.jpg",
+          "alt": "The same street with doors, dark shopfronts and signs",
+          "caption": "The same moment: After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Your first street is there sooner",
       "text": "Paving, kerbs, cycle paths and quays around your start are now built almost twice as fast, and on a phone they load while the game is still starting. On our slow test computer they were there half a minute after opening a shared ride; before, they were still missing after more than 36 seconds.",
       "where": [

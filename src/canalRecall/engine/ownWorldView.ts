@@ -950,6 +950,7 @@ export class OwnWorldView implements WorldViewOracles {
 
   private async loadOwnGround(): Promise<void> {
     try {
+      this._threeBuildings?.expectGround?.(true); // loadBuildings has made it by now
       const three = W().CanalRecallThree;
       if (!W().CanalRecallOwnGround) {
         await new Promise((resolve, reject) => {
@@ -980,7 +981,7 @@ export class OwnWorldView implements WorldViewOracles {
       if (s.highlight !== undefined) this._ownGround.setHighlight(s.highlight);
       if (s.destination !== undefined) this._ownGround.setDestination(s.destination);
       this.status.ownGround = true;
-    } catch (error) { this.fail('ownGround', error); this._ownGround = null; }
+    } catch (error) { this.fail('ownGround', error); this._ownGround = null; this._threeBuildings?.expectGround?.(false); }
   }
 
   /** Create the far tier once the facades and a compiled world (with far prisms) are up; feed it the far radius. */
@@ -1143,7 +1144,7 @@ export class OwnWorldView implements WorldViewOracles {
       return;
     }
     if (this.groundBasesAerialOn && this.syncGroundBasesAerial(ground, tb, aerial, centre, lap)) return;
-    if (ground.surfaceRevision === this.groundRevision) return;
+    if (ground.surfaceRevision === this.groundRevision) { this.liftArrivedRelief(ground, tb, centre); return; }
     const now = performance.now();
     if (this.groundRefreshAt && now - this.groundRefreshAt < 400) return;
     this.groundRefreshAt = now;
@@ -1155,6 +1156,23 @@ export class OwnWorldView implements WorldViewOracles {
     hitchBegin(); this.extras.refreshGroundBases(); hitchEnd('bases-extras');
     lap?.('ground update: extras bases');
   }
+
+  /**
+   * Buildings installed before their relief was here (ThreeBuildings.expectGround) are lifted as its tiles arrive, in
+   * slices, nearest first: `surfaceRevision` moves only once a whole cell is prepared, which a phone reaches late.
+   */
+  private liftArrivedRelief(ground: any, tb: any, centre: readonly [number, number]): void {
+    const tiles = ground.reliefTiles, now = performance.now();
+    const restart = tiles !== undefined && tiles !== this.reliefSeen && now - this.reliefLiftAt >= 400;
+    if (!tb || !(restart || this.reliefSlicing)) return;
+    if (restart) { this.reliefSeen = tiles; this.reliefLiftAt = now; }
+    const budget: { ms: number; centre: readonly [number, number]; restart: boolean; done?: boolean } = { ms: this.baseSliceMs(), centre, restart };
+    hitchBegin(); tb.refreshGroundBases?.(budget); hitchEnd('bases-buildings', 0, 'relief');
+    this.reliefSlicing = budget.done === false;
+  }
+  private reliefSeen = 0;
+  private reliefLiftAt = 0;
+  private reliefSlicing = false;
 
   /**
    * `?groundBasesAerial` (default on): hold the re-base while aerial, then catch up in slices. True when this frame's

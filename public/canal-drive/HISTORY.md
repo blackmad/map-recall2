@@ -1,5 +1,28 @@
 # Canal Recall — what is built
 
+## Phones build the rider's street first, and once (2026-12-22)
+
+A touch device builds houses with one worker. It took the far shells first (1.3 to 2.7 s a tile), then the shop rooms, then the rider's own
+detail tiles (0.2 to 0.5 s), and once the ground was ready it built everything drawn so far again, to stand on it. Now:
+
+- A far shell gets no head start on touch (`coarseHoleBonusM`), and a room waits for the shell of the houses it belongs to (`shellMissingAt`);
+  without that second rule a shopping street had its rooms 15 s before its houses.
+- `ThreeBuildings.expectGround`: a chunk installed while the ground loads keeps its positions and is lifted in place. `ownWorldView`
+  `liftArrivedRelief` lifts as each relief tile arrives, in slices; `surfaceRevision` alone moved too late and left rooms too low.
+
+Load lab, phone size, 20 Mbps, null GPU, shipped branch before and this after: at Prins Hendrikkade 0 of 5 detail tiles were there when the ride
+started, now 3 to 5 (4 runs); on the Korte Stormsteeg 0 of 6, now 2 of 4 (one run each); houses built again 2 to 6 chunks, now none.
+The ride itself starts at the same time. The finished picture differs by 0.3 %, and all 871 buildings compared stand at the same height.
+The price: far shells other than the rider's own come later (1 of 4 at the start, was all 4); the compiled city draws them meanwhile.
+`groundLateLift.test.ts` pins the lifting. Desktop order is unchanged.
+
+## The street network is built in a worker (2026-12-22)
+
+`routing/roadWorldWorker.ts` turns the street file into the road graph, the surface index, the ferry links and the walking links, which took the
+main thread 3 to 5 s at every start. The record is byte-identical over the whole city (72,739 segments, 34 ferry links, 507 walking links); if
+the worker fails, the page builds it as before. `?roadWorker=0` turns it off. Load lab: a phone's ride starts at 19.2 and 19.3 s, before
+19.6 and 20.3; no change on desktop, where loading waits for the ground instead.
+
 ## Early loading: phones only, until a desktop is timed (2026-12-22)
 
 Two of the changes below share the processor with the street graph and made a desktop ride start later on the cloud machine: the camera that
