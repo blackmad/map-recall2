@@ -6396,6 +6396,16 @@
       "version": "b6cac93a9ad09811",
       "dateSource": "asset-update"
     },
+    "keizersgracht-385-397.lod1": {
+      "updatedAt": "2026-12-22T22:52:44.936Z",
+      "version": "e1cda173b864e858",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-385-397.lod2": {
+      "updatedAt": "2026-12-22T22:52:45.564Z",
+      "version": "771fce421ec53686",
+      "dateSource": "asset-update"
+    },
     "keizersgracht-406-416": {
       "updatedAt": "2026-12-22T21:50:21.332Z",
       "version": "a66e03643b0d0dd9",
@@ -10629,6 +10639,11 @@
     "prinsengracht-186-192.lod2": {
       "updatedAt": "2026-12-22T20:45:17.491Z",
       "version": "5dfa635255829c45",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-194-204": {
+      "updatedAt": "2026-12-22T22:55:10.388Z",
+      "version": "def7057b480bb6aa",
       "dateSource": "asset-update"
     },
     "prinsengracht-230-246": {

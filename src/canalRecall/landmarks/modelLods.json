@@ -12746,5 +12746,18 @@
    "triangles": 319,
    "cap": 320
   }
+ },
+ "prinsengracht-194-204": {
+  "sourceHash": "def7057b480bb6aa",
+  "buildVersion": 2,
+  "bytes": 44624,
+  "triangles": 2032,
+  "lod2": {
+   "sourceHash": "def7057b480bb6aa",
+   "buildVersion": 6,
+   "bytes": 11164,
+   "triangles": 320,
+   "cap": 320
+  }
  }
 }

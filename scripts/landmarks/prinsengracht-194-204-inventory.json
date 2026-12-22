@@ -1,0 +1,194 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-194-204",
+ "pand": "0363100012173977",
+ "brief": "scripts/landmarks/prinsengracht-194-204-brief.md",
+ "signature": [
+  "p200-hoist-doors",
+  "p196-balconies",
+  "p194-lid"
+ ],
+ "walls": [
+  {
+   "tag": "w01-93",
+   "bearing": 93,
+   "lengthM": 18.2,
+   "centre": [
+    4.8826885,
+    52.3733675
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002939_pano_0000_000000",
+   "capturedAt": "2023-01-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "p204-lijst",
+     "kind": "crest",
+     "where": "204 and 202: one white lijst with a hoist dormer over each house",
+     "approxSizeM": [
+      10.8,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000275",
+     "how": "cornice, slabs"
+    },
+    {
+     "id": "p204-front",
+     "kind": "other",
+     "where": "204: white wooden shop front",
+     "approxSizeM": [
+      5.3,
+      4.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000275",
+     "how": "puiPosts, slabs"
+    },
+    {
+     "id": "p204-name",
+     "kind": "sign",
+     "where": "204: name of the toy shop on the glass",
+     "approxSizeM": [
+      2.4,
+      0.7
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001979_pano_0001_000275",
+     "skip": {
+      "reason": "temporary",
+      "note": "live shop signs on canal rows wait for approval"
+     }
+    },
+    {
+     "id": "p202-tablet",
+     "kind": "sculpture",
+     "where": "202: small tablet with a figure",
+     "approxSizeM": [
+      0.3,
+      0.4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001974_pano_0000_000582",
+     "how": "slab, crest"
+    },
+    {
+     "id": "p200-hoist-doors",
+     "kind": "other",
+     "where": "200: hoist doors on every floor behind rails",
+     "approxSizeM": [
+      1.6,
+      8.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000276",
+     "how": "windows, windowRail"
+    },
+    {
+     "id": "p196-balconies",
+     "kind": "other",
+     "where": "196: French windows on small balconies between two piers",
+     "approxSizeM": [
+      1.6,
+      9.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000277",
+     "how": "windowRail, slabs"
+    },
+    {
+     "id": "p194-lid",
+     "kind": "crest",
+     "where": "194: deep white lid on brackets",
+     "approxSizeM": [
+      5.7,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000580",
+     "how": "cornice with consoles"
+    },
+    {
+     "id": "p194-arches",
+     "kind": "other",
+     "where": "194: three round-headed windows with pale arches",
+     "approxSizeM": [
+      4.4,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000580",
+     "how": "window heads, poly"
+    }
+   ]
+  },
+  {
+   "tag": "w02-338",
+   "bearing": 338,
+   "lengthM": 18.1,
+   "centre": [
+    4.8825715,
+    52.373418
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-274",
+   "bearing": 274,
+   "lengthM": 7.2,
+   "centre": [
+    4.882446,
+    52.3733545
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-338",
+   "bearing": 338,
+   "lengthM": 7.2,
+   "centre": [
+    4.882394,
+    52.3733095
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w05-247",
+   "bearing": 247,
+   "lengthM": 4.5,
+   "centre": [
+    4.88236,
+    52.3732745
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "id": "prinsengracht-194-204",
+ "name": "Prinsengracht 194-204",
+ "heightMetres": 16.5,
+ "galleryView": {
+  "yawDeg": 92,
+  "pitchDeg": 10
+ },
+ "bagYear": 1850,
+ "surveyedSource": "BAG pand 0363100012173977 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 5 panden",
+ "identity": {
+  "addresses": "panden 0363100012173977 Prinsengracht 204; 0363100012173978 Prinsengracht 202; 0363100012240299 Prinsengracht 200; 0363100012173984 Prinsengracht 196; 0363100012173980 Prinsengracht 194",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#4f4844",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#6e5a51",
+  "ochre": "#7d564a",
+  "red": "#24423a"
+ },
+ "attribution": {
+  "title": "Prinsengracht 194-204",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  158,
+  247,
+  274,
+  338
+ ]
+}
