@@ -544,9 +544,40 @@
       "sourceUrl": "https://www.melkweg.nl/en/info/about-us/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original flat-colour low-poly reconstruction using visual references and OpenStreetMap footprint alignment. Approximate architectural dimensions, no reference image textures or imported geometry."
+      "modifications": "Original texture-free geometry on the BAG outline and 3DBAG heights: the hall with its blind arches, the gable with the neon script and glass foyer, the wing, and the six houses on the Marnixstraat, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
     },
-    "bagYear": 1905
+    "bagYear": 1905,
+    "spatialSuppression": false,
+    "surveyed": {
+      "anchor": [
+        4.88123052,
+        52.36474916
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG panden 0363100012168735 and 0363100012169859 (CC0) and 3DBAG LoD2.2 (CC BY 4.0; ground +0.226 m NAP) in native east/south metres from the vertex average of the first ring. Fronts measured on rectified Gemeente Amsterdam panoramas (CC BY 4.0) of 2024-12-03 and 2025-07-14."
+    },
+    "heightMetres": 24.9,
+    "galleryView": {
+      "theta": 0.95,
+      "phi": 1.2
+    },
+    "materialOverrides": {
+      "brick": "#ab7a62",
+      "greyBrick": "#a27c6b",
+      "red": "#96654f",
+      "stone": "#bab9ad",
+      "white": "#eceadf",
+      "concrete": "#9aa0a1",
+      "ochre": "#e8dfb4",
+      "slate": "#6e6458",
+      "blue": "#7f8f9f",
+      "copper": "#dfe2dc",
+      "bronze": "#33383a",
+      "dark": "#2c3235",
+      "gold": "#d2a548",
+      "canopyGlass": "#465a62",
+      "glass": "#6f8f9e"
+    }
   },
   {
     "id": "embassy-free-mind",

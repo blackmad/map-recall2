@@ -472,6 +472,7 @@ import {buildCarrouselCasino} from './carrousel-casino-builder';
 import {buildDePapegaai} from './de-papegaai-builder';
 import {buildParadiso} from './paradiso-builder';
 import {buildAllardPierson} from './allard-pierson-builder';
+import {buildMelkweg} from './melkweg-builder';
 import {buildStadsschouwburg} from './stadsschouwburg-builder';
 import {buildHugoDeVriesLaboratorium} from './hugo-de-vries-laboratorium-builder';
 import {buildRaadhuisNieuwerAmstel} from './raadhuis-nieuwer-amstel-builder';
@@ -1714,6 +1715,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='de-papegaai')buildDePapegaai(helpers);
     else if(id==='paradiso')buildParadiso(helpers);
     else if(id==='allard-pierson')buildAllardPierson(helpers);
+    else if(id==='melkweg')buildMelkweg(helpers);
     else if(id==='stadsschouwburg')buildStadsschouwburg(helpers);
     else if(id==='hugo-de-vries-laboratorium')buildHugoDeVriesLaboratorium(helpers);
     else if(id==='raadhuis-nieuwer-amstel')buildRaadhuisNieuwerAmstel(w,d,helpers);
