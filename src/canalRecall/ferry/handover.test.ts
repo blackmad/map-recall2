@@ -8,7 +8,7 @@ import {
   HANDOVER_NOTICE_HOLD_S,
   handoverNoticeState,
   isHandoverCameraActive,
-  isReboardSuppressed,
+  landingHoldsBoarding,
   lerpAngle,
   ROLL_OFF_MAX_FRACTION,
   ROLL_OFF_MIN_SPEED,
@@ -158,16 +158,10 @@ test('disembark, landAshore, and board manage ferryHandover and roll-off speed',
   assert.equal(player.ferryHandover?.pierName, 'Buiksloterweg');
   assert.equal(player.ferryHandover?.fromX, 15);
   assert.equal(player.ferryHandover?.fromY, -570);
-  // Immediately after docking, re-boarding is suppressed so rolling off the ramp
-  // does not bounce the rider straight back onto the ferry.
-  assert.equal(isReboardSuppressed(player.ferryHandover, pier.id), true);
-  assert.equal(isReboardSuppressed(player.ferryHandover, 'other-pier'), true);
-  // Once camera glide finishes, the same pier (including twin pontoons with the
-  // same name) stays suppressed until the notice ends, while another pier can be boarded.
-  player.ferryHandover!.elapsed = player.ferryHandover!.cameraDuration + 0.05;
-  assert.equal(isReboardSuppressed(player.ferryHandover, pier.id, pier.name), true);
-  assert.equal(isReboardSuppressed(player.ferryHandover, 'twin-berth', pier.name), true);
-  assert.equal(isReboardSuppressed(player.ferryHandover, 'other-pier', 'NDSM-werf'), false);
+  // Rolling off the ramp does not bounce the rider straight back onto the ferry; a pier elsewhere is not held.
+  const landing = player.ferryLanding, now = landing!.atS + 1;
+  assert.equal(landingHoldsBoarding(landing, player, now), true);
+  assert.equal(landingHoldsBoarding(landing, { x: 900, y: 900, speed: 40 }, now), false);
 
   // Boarding a new ferry clears any leftover handover state
   board(player, { terminal: pier, berth: { x: 0, y: -580, angle: Math.PI / 2 } }, []);

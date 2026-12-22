@@ -49,8 +49,9 @@ export function handoverCameraDuration(distancePx: number): number {
 
 /** A rider this far from where they landed (px, 15 m) has left the pier and may board again. */
 export const REBOARD_LEAVE = 45;
-/** ... as has one who stopped (px/s) once the landing notice is gone: riding at the water after that is a choice. */
-export const REBOARD_STOP_SPEED = 3;
+/** ... as has one going slower than this (px/s, half the least roll-off speed) after REBOARD_HOLD_S: turning back is a choice. */
+export const REBOARD_SLOW_SPEED = 22;
+export const REBOARD_HOLD_S = 1.8;
 /** ... and nobody waits longer than this (s). */
 export const REBOARD_MAX_S = 10;
 
@@ -58,10 +59,11 @@ export const REBOARD_MAX_S = 10;
 export interface FerryLanding extends Point { atS: number }
 
 /** Whether a bike just landed may not board yet: held forward at the quay it went straight back on the ferry. */
-export function landingHoldsBoarding(landing: FerryLanding | null | undefined, player: Point & { speed: number }, noticeUp: boolean, nowS: number): boolean {
+export function landingHoldsBoarding(landing: FerryLanding | null | undefined, player: Point & { speed: number }, nowS: number): boolean {
   if (!landing) return false;
-  if (Math.hypot(player.x - landing.x, player.y - landing.y) > REBOARD_LEAVE || nowS - landing.atS > REBOARD_MAX_S) return false;
-  return noticeUp || Math.abs(player.speed) > REBOARD_STOP_SPEED;
+  const waited = nowS - landing.atS;
+  if (Math.hypot(player.x - landing.x, player.y - landing.y) > REBOARD_LEAVE || waited > REBOARD_MAX_S) return false;
+  return waited < REBOARD_HOLD_S || Math.abs(player.speed) > REBOARD_SLOW_SPEED;
 }
 
 export interface HandoverPose extends Point {
@@ -167,22 +169,6 @@ export function createFerryHandover(
 /** True while the camera glide from the docking berth to the bike is still running. */
 export function isHandoverCameraActive(handover: FerryHandoverState | null | undefined): boolean {
   return !!handover && handover.cameraDuration > 0 && handover.elapsed < handover.cameraDuration;
-}
-
-/**
- * True while immediate re-boarding should be suppressed so a bike rolling off a
- * ferry onto a quay-edge pier does not bounce straight back onto the water.
- */
-export function isReboardSuppressed(
-  handover: FerryHandoverState | null | undefined,
-  terminalId?: string,
-  terminalName?: string,
-): boolean {
-  if (!handover || handover.elapsed >= handover.noticeDuration) return false;
-  if (isHandoverCameraActive(handover)) return true;
-  if (terminalId && handover.pierId && handover.pierId === terminalId) return true;
-  if (terminalName && handover.pierName && handover.pierName === terminalName) return true;
-  return false;
 }
 
 /**

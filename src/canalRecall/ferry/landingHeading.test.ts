@@ -28,12 +28,12 @@ test('the glide takes longer over a longer landing', () => {
   assert.ok(Math.abs(handoverCameraDuration(96) - 96 / 54) < 1e-9);
   assert.equal(handoverCameraDuration(400), HANDOVER_CAMERA_MAX_S);
 });
-test('a rider just landed does not board again until they leave the pier, stop, or time runs out', () => {
+test('a rider just landed does not board again until they leave the pier, slow down, or time runs out', () => {
   const landing = { x: 0, y: 0, atS: 100 };
-  assert.equal(landingHoldsBoarding(landing, { x: 10, y: 0, speed: 80 }, false, 104), true);
-  assert.equal(landingHoldsBoarding(landing, { x: 10, y: 0, speed: 0 }, true, 101), true);
-  assert.equal(landingHoldsBoarding(landing, { x: 10, y: 0, speed: 0 }, false, 104), false);
-  assert.equal(landingHoldsBoarding(landing, { x: REBOARD_LEAVE + 1, y: 0, speed: 80 }, false, 104), false);
-  assert.equal(landingHoldsBoarding(landing, { x: 10, y: 0, speed: 80 }, false, 101 + REBOARD_MAX_S), false);
-  assert.equal(landingHoldsBoarding(null, { x: 10, y: 0, speed: 80 }, true, 104), false);
+  assert.equal(landingHoldsBoarding(landing, { x: 10, y: 0, speed: 80 }, 104), true);
+  assert.equal(landingHoldsBoarding(landing, { x: 10, y: 0, speed: 0 }, 101), true);
+  assert.equal(landingHoldsBoarding(landing, { x: 10, y: 0, speed: 15 }, 102), false, 'nosing back at the pier boards');
+  assert.equal(landingHoldsBoarding(landing, { x: REBOARD_LEAVE + 1, y: 0, speed: 80 }, 104), false);
+  assert.equal(landingHoldsBoarding(landing, { x: 10, y: 0, speed: 80 }, 101 + REBOARD_MAX_S), false);
+  assert.equal(landingHoldsBoarding(null, { x: 10, y: 0, speed: 80 }, 104), false);
 });

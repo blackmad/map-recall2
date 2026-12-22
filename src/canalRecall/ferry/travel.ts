@@ -1,6 +1,6 @@
 import { BERTH_RADIUS, connectedTerminals, type FerryLink, type Point, type Segment, type Terminal, type VesselKind } from './network';
 import { meanAngle, nearCluster, nearestBerth, onPierEdge, PIER_EDGE_WATER_AHEAD, pierClusters, pierEdge } from './pierEdge';
-import { createFerryHandover, handoverCameraDuration, isHandoverCameraActive, isReboardSuppressed, landingHoldsBoarding, rollOffSpeed, type FerryHandoverState, type FerryLanding } from './handover';
+import { createFerryHandover, handoverCameraDuration, landingHoldsBoarding, rollOffSpeed, type FerryHandoverState, type FerryLanding } from './handover';
 import { landingHeading } from './landingHeading';
 
 /**
@@ -449,8 +449,8 @@ export function beginFerryFrame(game: FerryGame, isWater: WaterTest): boolean {
   const player = game.player;
   if (game.travelMode !== 'car') return false;
   if (player.ferryOrigin) return true;
-  if (isHandoverCameraActive(player.ferryHandover)) return false;
-  if (landingHoldsBoarding(player.ferryLanding, player, !!player.ferryHandover, nowS())) return false;
+  // Only the pier just left holds the rider ashore: while the landing glide ran, every pier in the city did.
+  if (landingHoldsBoarding(player.ferryLanding, player, nowS())) return false;
   player.ferryLanding = null;
   const links = ferryLinksOf(game.track);
   const accesses = ferryAccessesOf(game.track);
@@ -462,12 +462,12 @@ export function beginFerryFrame(game: FerryGame, isWater: WaterTest): boolean {
   // facing the water stayed on the bike (feedback 05a7d02a, 2026-10-23).
   for (const access of accesses) {
     const boarding = boardingTerminal(player, access, isWater);
-    if (!boarding || isReboardSuppressed(player.ferryHandover, boarding.terminal.id, boarding.terminal.name)) continue;
+    if (!boarding) continue;
     board(player, boarding, links, all);
     return true;
   }
   const boarding = edgeBoarding(player, game.track, isWater);
-  if (!boarding || isReboardSuppressed(player.ferryHandover, boarding.terminal.id, boarding.terminal.name)) return false;
+  if (!boarding) return false;
   board(player, boarding, links, all);
   return true;
 }

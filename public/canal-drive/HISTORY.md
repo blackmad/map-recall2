@@ -7,7 +7,7 @@
   access line's (stop to land point), which says how to reach the street and not where it goes. Reboarding was held off for 1.8 s only (#489).
 - **Fix:** `ferry/landingHeading.ts` faces the route where it follows a street from the landing, else the way along the streets there that gets
   furthest from the pier. No water test: the rendered water covers the quay at Buiksloterweg and Zeeburgereiland. `landingHoldsBoarding` keeps the
-  rider ashore until they are 15 m away, have stopped, or 10 s have passed.
+  rider ashore until they are 15 m away, slow down (turning back is a choice) or 10 s have passed; other piers are never held.
 - **Camera:** the landing is 19 to 51 m from the berth and #489's glide always took 0.75 s, up to 100 m/s. It now takes 0.75 to 2.2 s by distance
   (`handoverCameraDuration`), and the first-person eye turns with the glide (`camera.targetAngle`) instead of snapping to the new heading.
 
