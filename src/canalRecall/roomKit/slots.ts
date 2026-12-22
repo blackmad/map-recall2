@@ -1,0 +1,72 @@
+/**
+ * Where a shop's room goes. The mesh worker finds a shop's window bays while it builds the street wall; with the kit on
+ * it records each bay here in place of building the room's triangles, and the slots travel back with the wall's chunk.
+ * So a room needs no job of its own: it is there when its wall is (roomKit/layer.ts).
+ */
+import type { Trade } from './modules.js';
+
+export type RoomSlot = {
+  /** The pand (its ground lift moves the room), and the shop: its name's key, or its template. */
+  id: string; key: string; trade: Trade; seed: string;
+  /** Wall frame: a point of the wall line, along it, out of it (chunk metres). */
+  e: { x0: number; y0: number; ux: number; uy: number; nx: number; ny: number };
+  /** The bay's glass and its share of the room along the wall, floor and window head, depth behind the glass. */
+  c0: number; c1: number; r0: number; r1: number; z0: number; z1: number; depth: number;
+};
+
+type G = { __canalRecallRoomKit?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+/** `?roomKit=1` (ROOM_KIT=1): off until David has seen the pilot. */
+export function roomKitOn(): boolean {
+  const g = globalThis as G;
+  if (typeof g.__canalRecallRoomKit === 'boolean') return g.__canalRecallRoomKit;
+  return /[?&]roomKit=1\b/.test(g.location?.search ?? '') || g.process?.env?.ROOM_KIT === '1';
+}
+/** How deep a kit room may be where the building has the space (m); the triangle rooms stop at 2.4. */
+export const KIT_DEPTH_M = 4.5;
+
+/** Which room archetypes (shopProps/archetypes/theme.ts) the kit furnishes. */
+const TRADE_OF: Readonly<Record<string, Trade>> = { shoes: 'shoes', sports: 'sports', candy: 'candy', coffeeBar: 'cafe', cafe: 'cafe', bagels: 'cafe', starbucks: 'cafe' };
+export const tradeOfArchetype = (arch: string): Trade | null => TRADE_OF[arch] ?? null;
+
+let sink: RoomSlot[] | null = null;
+/** Collect the slots of one chunk build. */
+export function collectSlots<T>(run: () => T): { value: T; slots: RoomSlot[] } {
+  const before = sink, slots: RoomSlot[] = []; sink = slots;
+  try { return { value: run(), slots }; } finally { sink = before; }
+}
+export const collecting = (): boolean => sink !== null;
+export function recordSlot(s: RoomSlot): void { sink?.push(s); }
+
+/** One room of a shop: the bays of one front that share a wall line, floor and depth. */
+export type KitRoom = { id: string; key: string; trade: Trade; seed: string; /** The back-left corner's wall point is `at`; x runs along `ax`, y along `ay` (out to the street). */ at: [number, number]; ax: [number, number]; ay: [number, number]; z0: number; W: number; D: number; H: number; bays: Array<[number, number]> };
+/** Bays of one shop closer than this along the wall look into one room (a door or a pier between them). */
+export const ROOM_MERGE_GAP_M = 2.2;
+
+export function roomsOfSlots(slots: readonly RoomSlot[]): KitRoom[] {
+  const groups = new Map<string, RoomSlot[]>(), f = (v: number, k = 10): string => (Math.round(v * k) / k).toFixed(1);
+  for (const s of slots) { const k = [s.id, s.key, f(s.e.nx), f(s.e.ny), f(s.e.x0 * s.e.nx + s.e.y0 * s.e.ny, 4), f(s.z0)].join('|'), l = groups.get(k); if (l) l.push(s); else groups.set(k, [s]); }
+  const out: KitRoom[] = [];
+  for (const list of groups.values()) {
+    // Along-wall positions on the first slot's line.
+    const e = list[0].e, along = (s: RoomSlot, a: number): number => (s.e.x0 + s.e.ux * a - e.x0) * e.ux + (s.e.y0 + s.e.uy * a - e.y0) * e.uy;
+    const bays = list.map(s => ({ s, c: [along(s, s.c0), along(s, s.c1)].sort((a, b) => a - b), r: [along(s, s.r0), along(s, s.r1)].sort((a, b) => a - b) })).sort((a, b) => a.c[0] - b.c[0]);
+    let run: typeof bays = [];
+    const flush = (): void => {
+      if (!run.length) return;
+      const r0 = Math.min(...run.map(b => b.r[0])), r1 = Math.max(...run.map(b => b.r[1])), mid = (r0 + r1) / 2, D = Math.min(...run.map(b => b.s.depth)), z0 = Math.min(...run.map(b => b.s.z0)), H = Math.max(...run.map(b => b.s.z1)) - z0;
+      // Kit x is y (out) crossed with z (up); it may run against the wall's own direction.
+      const ax: [number, number] = [e.ny, -e.nx], s = ax[0] * e.ux + ax[1] * e.uy < 0 ? -1 : 1;
+      out.push({ id: run[0].s.id, key: run[0].s.key, trade: run[0].s.trade, seed: run[0].s.seed, at: [e.x0 + e.ux * mid - e.nx * D, e.y0 + e.uy * mid - e.ny * D], ax, ay: [e.nx, e.ny], z0, W: r1 - r0, D, H,
+        bays: run.map(b => [(b.c[0] - mid) * s, (b.c[1] - mid) * s].sort((p, q) => p - q) as [number, number]).sort((p, q) => p[0] - q[0]) });
+      run = [];
+    };
+    for (const b of bays) {
+      const last = run[run.length - 1];
+      if (last && Math.abs(b.c[0] - last.c[0]) < 0.02 && Math.abs(b.c[1] - last.c[1]) < 0.02) continue; // one bay met twice
+      if (last && b.c[0] - Math.max(...run.map(q => q.c[1])) > ROOM_MERGE_GAP_M) flush();
+      run.push(b);
+    }
+    flush();
+  }
+  return out;
+}

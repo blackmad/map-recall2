@@ -85,6 +85,7 @@ import { CHAIN_TEMPLATES, TEMPLATE_LOOKS } from './retailTemplates.js';
 import { CORNICE_DROP_M, CORNICE_TOP_GAP_M, corniceOverShopBoard, shopCorniceRuleOn } from './shopCornice.js';
 import { shop3dInteriorsOn, shopInteriorsOn } from './shopProps/flags.js';
 import { ROOM, roomTemplate } from './shopProps/interiors.js';
+import { KIT_DEPTH_M, roomKitOn } from './roomKit/slots.js';
 import type { GroundFloorDraw } from './groundFloor/types.js';
 import type { RedLightFront } from './groundParts/redLightFront.js';
 import type { BikeClass } from './retailBikes.js';
@@ -303,6 +304,8 @@ export type Chunk = {
    */
   thin?: Uint8Array;
   ranges: VertexRange[];
+  /** `?roomKit=1`: the shop rooms the shared kit draws behind this chunk's walls (roomKit/slots.ts). */
+  kitRooms?: readonly import('./roomKit/slots.js').KitRoom[];
   vertexCount: number;
   quadCount: number;
   wallCount: number;
@@ -905,7 +908,7 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
     });
   }
   // Lane shop-glass-20261212 (`?roomClip`, shopCellRooms.ts roomDepthIn; note 2a6c7f00): each room no deeper than the footprint.
-  const placed = rooms.length ? { ...placed0, rooms, ...(roomTier && shop3dInteriorsOn() ? { roomTier } : {}), ...(roomClipOn() ? { roomDepthM: (r0: number, r1: number) => roomDepthIn(e, r0, r1, ring, ROOM.depthM) } : {}) } : placed0;
+  const placed = rooms.length ? { ...placed0, rooms, ...(roomTier && shop3dInteriorsOn() ? { roomTier } : {}), ...(roomClipOn() ? { roomDepthM: (r0: number, r1: number) => roomDepthIn(e, r0, r1, ring, roomKitOn() ? KIT_DEPTH_M : ROOM.depthM) } : {}) } : placed0;
   // `?noEmptyBoard=1` (note 4c8f913e): an unnamed front's blank band is drawn in the pand's wall colour, so it needs it.
   const tris0 = retailFrontTris(front.brand ? { ...placed, brand: front.brand, ...(b.wallHex ? { wallHex: b.wallHex } : {}) } : noEmptyBoardOn() && b.wallHex ? { ...placed, wallHex: b.wallHex } : placed, e, s0, s1, base, groundM);
   // Lane storefront-20261217 (frontFit.ts clipTrisAlong): nothing of the front past its run's ends, but where a span
@@ -1959,7 +1962,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
           const shell = oneRoomOn() ? roomShell(spans, () => true, k, joinGap) : undefined;
           // A curve's facet glass reaching its quad's end joins the next facet's room: no side wall at the joint.
           if (shell && minM !== undefined) { if (a0 < q.along0 * q.e.len + 0.05) shell.sides[0] = false; if (a1 > q.along1 * q.e.len - 0.05) shell.sides[1] = false; }
-          const depth = depthClip ? roomDepthIn(fr, shell?.r0 ?? a0, shell?.r1 ?? a1, ringAll, ROOM.depthM, q.e) : undefined;
+          const depth = depthClip ? roomDepthIn(fr, shell?.r0 ?? a0, shell?.r1 ?? a1, ringAll, roomKitOn() ? KIT_DEPTH_M : ROOM.depthM, q.e) : undefined;
           // Note f80c544f (cellUnits.ts, `?cellUnits=0`): on a pand of several businesses the cell's room is its unit's.
           const unit = unitsOn ? unitOfCell(fr.x0 + fr.ux * (a0 + a1) / 2, fr.y0 + fr.uy * (a0 + a1) / 2, f.units, toLocal) : null;
           const cellInput = unit && !(unit.template === f.template && (unit.word ?? '') === (f.word ?? '')) ? { template: unit.template as RetailTemplate, seed: b.id, ...(unit.word ? { word: unit.word } : {}), ...(input.roomTier ? { roomTier: input.roomTier } : {}) } : input;
@@ -1985,7 +1988,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         if (onlyTile !== undefined && tile !== onlyTile) continue;
         const own = panes.filter(o => o.e === g.e).map(o => [o.a0, o.a1] as [number, number]).sort((p, q) => p[0] - q[0]);
         const shell = oneRoomOn() ? roomShell(own, () => true, own.findIndex(o => o[0] === g.a0), roomGlassOn() ? ROOM_JOIN_PIER_M : undefined) : undefined;
-        const depth = roomClipOn() ? roomDepthIn(fr, shell?.r0 ?? g.a0, shell?.r1 ?? g.a1, ringAll, ROOM.depthM, g.e) : undefined;
+        const depth = roomClipOn() ? roomDepthIn(fr, shell?.r0 ?? g.a0, shell?.r1 ?? g.a1, ringAll, roomKitOn() ? KIT_DEPTH_M : ROOM.depthM, g.e) : undefined;
         const tris = shopCellFillTris(input, fr, g.a0, g.a1, base, z0, z1, 200 + g.k, shell, depth) as SignTri[];
         if (tile !== undefined) for (const t of tris) t.paneTile = tile;
         specTris.push(...tris);

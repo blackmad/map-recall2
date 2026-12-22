@@ -100,6 +100,9 @@ import { layoutOnly, roomFacingOn, roomLayoutOn, TouchIndex } from './roomLayout
 import { CELL_PANE_SUFFIX, CELL_ROOM_TILE_ZOOM, CELL_ROOMS_PREFIX, cellPaneIdsOf, cellRoomTileOfFeature, nearCellRoomTiles, shopCellRoomsOn, cellRoomCellsOn, cellRoomTilesOfFeature, cellPaneBase, cellPaneTileId } from './shopCellRooms.js';
 import { MODEL_FRONT_SUFFIX, modelFrontBase as boardBase } from './modelFronts.js';
 import { RETAIL_BAY_SUFFIX, retailBayBase } from './retailBays/mesh.js';
+import { RoomKitLayer } from './roomKit/layer.js';
+import { roomKitOn } from './roomKit/slots.js';
+import { isTouchPointer } from './engine/startSettle.js';
 import { retailBayGroundFeature } from './retailBays/table.js';
 /** A range drawn only while its covering model shows: a model front's board (`:front`) or a retail bay (`:bay`). */
 const modelFrontBase = (id: string): string | null => boardBase(id) ?? retailBayBase(id);
@@ -2627,6 +2630,7 @@ export class ThreeBuildings {
     this.chunks.set(key, entry);
     if (key.startsWith('near:')) this.nearTilesDirty = true;
     this.scene.add(mesh);
+    if (chunk.kitRooms) this.roomKit?.setChunk(key, chunk.kitRooms);
     if (isRoomKey(key)) this.refreshRoomPanes();
     if (arriving || crossFade) this.fadeIn(key, mesh);
     if (crossFade && !this.fading.has(key)) this.dropOutgoing(key);
@@ -2884,6 +2888,7 @@ export class ThreeBuildings {
     if (!keepOutgoing) this.dropOutgoing(key);
     const held = this.chunks.get(key);
     if (!held) return;
+    this.roomKit?.setChunk(key, []);
     if (held.mesh && !(fadeOut && this.fades(key) && this.fadeOut(held.mesh, key.startsWith('near:') ? new Set(held.ranges.keys()) : undefined))) this.disposeMesh(held.mesh);
     this.chunks.delete(key);
     this.refreshSurveyedRoofOwnership();
@@ -2959,6 +2964,14 @@ export class ThreeBuildings {
     this.camera = camera;
     this.scene = scene;
     this.renderer = renderer;
+    if (roomKitOn() && !this.roomKit) {
+      // `?roomKit=1`: a shop's room stands at its building's lift, and only while its building draws.
+      this.roomKit = new RoomKitLayer(THREE, {
+        base: 'room-kit', nearM: isTouchPointer(window as never) ? 6 : undefined, repaint: () => this.map.triggerRepaint(),
+        liftOf: (chunk, id) => { const entry = this.chunks.get(chunk); return !entry || this.hidden.has(id) || entry.lift?.pending.has(id) ? undefined : entry.lift?.applied.get(id) ?? 0; },
+      });
+    }
+    if (this.roomKit) scene.add(this.roomKit.root);
     // CPU copies are freed after upload, so a restored context needs fresh meshes: the shared frame calls
     // rebuildAfterContextLoss once its new renderer exists (onContextRestored).
     this.material = this.newMaterial();
@@ -3148,6 +3161,18 @@ export class ThreeBuildings {
     return true;
   }
 
+  /** The kit's rooms for this frame's eye and view (roomKit/layer.ts). */
+  private roomKit: RoomKitLayer | null = null;
+  private roomClip: any = null; private roomClipInverse: any = null;
+  private updateRoomKit(ctx: any): void {
+    if (!this.roomKit) return;
+    const clip = this.roomClip ??= new this.THREE.Matrix4();
+    clip.multiplyMatrices(ctx.clipFromWorld, ctx.worldFromMercator).multiply(this.transform);
+    // The eye is the one point the projection sends to x = y = w = 0: the inverse's third column.
+    const v = (this.roomClipInverse ??= new this.THREE.Matrix4()).copy(clip).invert().elements;
+    this.roomKit.update({ x: v[8] / v[11], y: v[9] / v[11], z: v[10] / v[11] }, clip);
+  }
+
   /**
    * Draw in the page's shared three.js frame instead of an own custom layer:
    * one renderer, scene and light rig with the landmarks, trees and vehicles,
@@ -3174,6 +3199,7 @@ export class ThreeBuildings {
         if (this.atlasAerial) this.tickAtlasAerial(ctx);
         // Picking (inspectAtScreen) raycasts world-space meshes with this projection.
         camera.projectionMatrix.copy(ctx.clipFromWorld);
+        this.updateRoomKit(ctx);
         return true;
       },
     }, { order: options.order ?? 0 });
