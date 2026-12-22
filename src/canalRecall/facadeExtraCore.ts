@@ -60,6 +60,8 @@ export type ExtraContext = {
   statedFirst?: readonly string[];
   /** Lane 1 step e (houseLine/rowFront.ts ROW_FRONT_EXTRAS): only these extras may draw (subtract before adding); absent, all. */
   onlyExtras?: readonly string[];
+  /** Nobody lives here (threeBuildingMesh.ts `notHome`): the dice draw no part of a home (facadeExtras.ts HOME_EXTRAS). */
+  notHome?: boolean;
   /** Lane WG step 2 (houseSpec/routeAFields.ts): a stated band's height (m); floor-cornices and string-courses draw it. */
   bandM?: number;
   /** The house spec's stoop (decorate.ts `specStoop`, buildingRecipe/stoop.ts): the 'stoop' component draws it typed. */
@@ -145,7 +147,7 @@ export type RowDressContext = {
   /** One stated shop opening (row-shopfront): its frame colour and the entrance's end of this wall as laid out. */
   shopFront?: { frameHex: string; doorEnd: 'start' | 'end' | 'centre' };
 };
-export type RoofContext = { id: string; style: FacadeStyle; rect: { cx: number; cy: number; ux: number; uy: number; len: number; wid: number }; z: number; wallHex: string };
+export type RoofContext = { id: string; style: FacadeStyle; rect: { cx: number; cy: number; ux: number; uy: number; len: number; wid: number }; z: number; wallHex: string; notHome?: boolean };
 
 export function hash01(text: string): number {
   let h = 2166136261;

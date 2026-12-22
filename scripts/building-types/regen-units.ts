@@ -18,6 +18,8 @@
  * key (frame, stone and stucco whites -> paint) share one material afterwards. A unit whose wall shared a trim material
  * is skipped and listed (it needs a full regeneration).
  *
+ * --verge-foot (2026-12-22): add the missing wall strip under each overhanging gable end in place (verge-foot.ts), nothing else.
+ *
  * The unit file's node extras hold {key: "type|variant|storeys|roofForm|ridge|groundMode", nominal: {L0, W0, E0, R0}} (build.ts writes them).
  */
 import fs from 'node:fs';
@@ -29,6 +31,7 @@ import {generate} from '../../src/canalRecall/buildingTypes/generate.ts';
 import {validateSpec, type TypeSpec} from '../../src/canalRecall/buildingTypes/spec.ts';
 import {writeTypeGlb} from '../../src/canalRecall/buildingTypes/glb.ts';
 import {geometryOf, recolourWhiteTrim} from './white-trim.ts';
+import {closeVergeFoot} from './verge-foot.ts';
 
 const arg = (n: string, d = '') => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3) ?? d;
 const dir = arg('dir', 'public/canal-drive/building-types'), only = arg('only'), ROOF_ONLY = process.argv.includes('--roof-only'), MOTTLE_ONLY = process.argv.includes('--mottle-only'), WHITE_ONLY = process.argv.includes('--white-only');
@@ -53,6 +56,12 @@ for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.glb') && (!only 
   const [type, variant, storeys, roofForm, ridge, groundMode, ...rest] = extras.key.split('|'), mirror = rest.includes('mirror'), sides = rest.find(r => r !== 'mirror' && !/^f\d+d\d+$/.test(r)); // size-class token (spec.sizeClassesM) is not a sides token
   const spec = specs.get(type);
   if (!spec) { console.warn('skip (unknown type)', file, type); continue; }
+  if (process.argv.includes('--verge-foot')) {
+    if (roofForm !== 'gable') continue;
+    const n = closeVergeFoot(doc, ridge as 'long' | 'short', spec.roof.eavesOverhangM, spec.roof.vergeOverhangM, extras.nominal);
+    if (n) { fs.writeFileSync(path.join(dir, file), await io.writeBinary(doc)); changed++; console.log('verge foot', file, `${n} end(s)`); }
+    continue;
+  }
   if (WHITE_ONLY) {
     const palette = spec.variants[variant]?.palette;
     if (!palette) { console.warn('skip (unknown variant)', file, variant); continue; }

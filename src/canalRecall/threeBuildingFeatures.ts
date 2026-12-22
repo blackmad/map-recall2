@@ -589,6 +589,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   // grammar; offices on an estate keep their windows but not a guessed shopfront. Without the stamp, nothing changes.
   const industrial = typeof p.industrial === 'string' && !p.kitWall && !p.frontCarrier && !p.gardenShed && industrialKitEnabled() ? p.industrial : null;
   if (industrial === 'office') {
+    building.notHome = true;
     if (!building.shopfront && !p.largeTier) { building.shop = false; if (building.layers && quietGround !== undefined) building.layers = { ...building.layers, ground: quietGround }; building.groundHex = undefined; }
   } else if (industrial === 'tank' || industrial === 'silo' || industrial === 'shed' || industrial === 'works') {
     const cells = look, tone = (hex: string) => hex;

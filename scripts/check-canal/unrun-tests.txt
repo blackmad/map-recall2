@@ -108,7 +108,6 @@ src/canalRecall/houseSpec/beltHaarlemmer.test.ts  # red on 2026-12-12: assertion
 src/canalRecall/houseSpec/streetTemplate.test.ts
 src/canalRecall/houseSpec/wallExposure.test.ts
 src/canalRecall/hypot2.test.ts
-src/canalRecall/industrial/industrial.test.ts
 src/canalRecall/kitRetail/kitBoards.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
 src/canalRecall/kitRetail/kitDress.test.ts
 src/canalRecall/labels/labelFade.test.ts
