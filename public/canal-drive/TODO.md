@@ -138,6 +138,8 @@ Free for Antigravity:
   above); a sky sliver beside the kerb at the Erasmusgracht
   bridge (52.37512, 4.84325, heading 284). Seen from above nothing is open there: the red lane strip lies tilted up to 20 cm over the end of a
   fietspad polygon, about 1.3 m ahead of that point and 1.7 m to the left, so it is a gap in height between the two.
+- **Streets under works** (`routing/roadworks.ts`): take the walk-your-bike notice off the Linnaeusstraat when the works end (late 2027). Still missing, 44 to
+  77 m each, no word found on whether a bike can pass: Emmakade, Hettenheuvelweg, Leo Hornstraat, Daniël Goedkoopstraat, Palarstraat, Vondelstraat (closed).
 - Gaps in height with no kerb face (PR 601 counted 6,984, before `seamTears.ts` `free`): recount with its counters, then trace what is left.
 - Bike lanes: Frederiksplein is part plain, part red (107 m2 plain at 52.3606, 4.8996), all drawn red. Not readable in the photos: Westermarkt,
   Frans de Wollantstraat. Separate paths OSM calls black or grey (1,105 pieces) are left to the paving register (PR 601).

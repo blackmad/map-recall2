@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## The Linnaeusstraat is back in the street data (2026-12-22)
+
+- **What was wrong:** between 52.3572 and 52.3623 the Linnaeusstraat had pavement and a cycle path but no street: no route, no name, no question, and shops
+  there faced a side street. OSM tags it highway=construction while it is dug up (until late 2027), and the extract skips that tag.
+- **Counted over the city:** 138 named streets carry the tag. Set against the city's road survey nearly all are streets still to be built; only the
+  Linnaeusstraat (965 m of carriageway lines) is a big gap, then seven bits of 44 to 77 m. The De Boelelaan has the tag too but the extract is older than its works.
+- **Fix:** no tag tells a dug-up street from an unbuilt one, so the ones to keep are listed with the reason (`routing/roadworks.ts`): the Linnaeusstraat, shown as
+  "Walk bikes in real life" because signs tell cyclists to get off, and the J.H. van Heekweg (an open cycle path runs beside it). The full extract build uses the
+  same rule; `scripts/routing/patch-roadworks.ts` put 11 ways into the published files. `roadworks.test.ts` holds the street unbroken.
+
 ## Small broken road pieces, third round: rounded corners, and roads that vanished from afar (2026-12-22)
 
 Both rewrite roads-v1/cells-v3. The order after any rebuild of those cells is `build:flush-verges`, `build:road-tips`, `build:overhangs`; each has a check in the gate.

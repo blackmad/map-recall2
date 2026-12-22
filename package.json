@@ -69,7 +69,7 @@
     "block-face:auto-place": "node --import tsx scripts/block-face/auto-place.ts",
     "block-face:auto-place-calibrate": "node --import tsx scripts/block-face/auto-place-calibrate.ts",
     "check:bridge-houses": "node --import tsx scripts/own-ground/bridge-houses.ts --check",
-    "test:walk-bridges": "node --import tsx --test src/canalRecall/routing/walkBridges.test.ts",
+    "test:walk-bridges": "node --import tsx --test src/canalRecall/routing/walkBridges.test.ts src/canalRecall/routing/roadworks.test.ts",
     "build:walk-bridges": "node --max-old-space-size=12000 --import tsx scripts/routing/build-walk-bridges.ts",
     "build:road-tips": "node --import tsx scripts/own-ground/build-road-tips.ts",
     "check:road-tips": "node --import tsx scripts/own-ground/build-road-tips.ts --check",
