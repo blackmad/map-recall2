@@ -112,12 +112,12 @@ export function stationParts(ring: readonly Pt[], top: number, look: string): St
 }
 
 interface Feature { type?: string; properties: Record<string, unknown>; geometry: { type: string; coordinates: unknown } | null }
-/** The station as tile features (kitWall 'flat': bare walls in one colour, no windows). */
+/** The station as tile features on the 1e-7 degree grid the baked cells store (kitWall 'flat': bare walls in one colour, no windows). */
 export function stationFeatures(s: FuelStation): Feature[] {
   const [lng0, lat0] = s.ring[0], kx = M_LAT * Math.cos((lat0 * Math.PI) / 180);
   const local = s.ring.map(([x, y]) => [(x - lng0) * kx, (y - lat0) * M_LAT] as Pt);
   return stationParts(local, s.top, s.look).map((p, i) => {
-    const r = p.ring.map(([x, y]) => [+(lng0 + x / kx).toFixed(8), +(lat0 + y / M_LAT).toFixed(8)]), cap = p.kind === 'roof' ? FUEL.capHex : p.hex;
+    const r = p.ring.map(([x, y]) => [+(lng0 + x / kx).toFixed(7), +(lat0 + y / M_LAT).toFixed(7)]), cap = p.kind === 'roof' ? FUEL.capHex : p.hex;
     return { type: 'Feature', properties: { id: `fuel:${s.id}:${i}`, tier: 0, minHeight: +p.from.toFixed(3), height: +p.to.toFixed(3), fuelStation: p.kind, kitWall: 'flat', kitWallHex: p.hex, roofColour: cap, colour: p.hex }, geometry: { type: 'Polygon', coordinates: [[...r, r[0]]] } };
   });
 }

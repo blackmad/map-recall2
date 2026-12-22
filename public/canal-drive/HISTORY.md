@@ -7,7 +7,7 @@ notes he withdrew). The other faults were traced to a cause and counted over the
 
 - **"Is there really an alley here?" (5f6f820c, Prinsengracht 330; `check:shared-outlines`, `check:hidden-houses`):** no. When the register splits one
   pand into two or three, 3DBAG files the old outline under every new id. The game drew one wide house, and a landmark standing on one of them hid the
-  others (`covers.json`): a gap in the row. Herengracht 176 had a wider one. 21 groups (53 pands) now have the register's own outlines
+  others (`covers.json`): a gap in the row. Herengracht 180 had a wider one. 21 groups (53 pands) now have the register's own outlines
   (`src/canalRecall/sharedOutlines.ts`, `scripts/split-shared-outlines.ts`), nine groups overlap in the register too or name a pand that is gone.
   `build-covers.ts` also no longer covers a pand the model hardly touches (`TOUCH_SHARE`): one OSM id can name two houses, and the centre of an L-shaped
   house can lie next door. That took four pands off the list; the game drew those already. `check:hidden-houses` measures the ground under each hidden

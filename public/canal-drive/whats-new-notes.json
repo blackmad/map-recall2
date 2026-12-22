@@ -3,6 +3,48 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Petrol stations have their roof and pumps",
+      "text": "A petrol station was a small shop beside an empty yard. 56 stations in and around the city now have their roof on posts, in the brand's own colours, with pumps underneath. The outline and height of each roof are the real ones; where the posts and pumps stand is a guess.",
+      "where": [
+        4.87702,
+        52.36982
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-petrol-before.jpg",
+          "alt": "An empty paved yard in front of a car park",
+          "caption": "Marnixstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-petrol-after.jpg",
+          "alt": "A petrol station roof with a red and white edge, posts and pumps",
+          "caption": "Marnixstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Two false alleys between canal houses are closed",
+      "text": "At Herengracht 180 and beside Prinsengracht 330 a house was missing and left an alley that does not exist. Houses that were once split from one address had all been given the outline of the whole block. 53 houses in 21 places have their own outline now.",
+      "where": [
+        4.88666,
+        52.37383
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-false-alley-before.jpg",
+          "alt": "A wide alley between two blank side walls",
+          "caption": "Herengracht 180 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-false-alley-after.jpg",
+          "alt": "A house front stands where the alley was",
+          "caption": "Herengracht 180 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Three black holes in shop fronts are shops again",
       "text": "Three houses were missing from the city's building data, so their shops stood open as a black hole: Javastraat 99 and 103, and one beside Shanghai Soup in De Pijp. All three have a shop window and a room behind it now.",
       "where": [
