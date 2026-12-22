@@ -86,6 +86,7 @@ export const NOTE_FIXES: readonly NoteFix[] = [
   { note: 'kalverstraat', place: 'Kalverstraat 219-223 (Zeekr)', pand: P('012165110'), why: 'the car maker\'s showroom fills the ground floor of this pand; its name was filed on the pand across the street',
     row: { template: 'gallery', word: 'ZEEKR', at: [4.892674, 52.367457] } },
   { note: 'kalverstraat', place: 'Kalverstraat 226-230 (Kruidvat, Xenos, Intertoys)', pand: P('012175221'), why: 'the middle shop is Xenos; Zeekr is across the street', units: { 1: { template: 'variety', word: 'XENOS' } } },
+  { note: 'kalverstraat', place: 'Kalverstraat (Gymshark)', pand: P('012175485'), why: 'a gym clothing shop, its name in big solid letters over the door (panorama 2025); the row said boutique', row: { template: 'sportsShop', word: 'GYMSHARK' } },
   { note: 'kalverstraat', place: 'Kalverstraat 107 (Miniso)', pand: P('012175463'), why: 'red Miniso front; the row was an unnamed souvenir shop', row: { template: 'variety', word: 'MINISO' } },
   { note: 'kalverstraat', place: 'Kalverstraat 147 (Miracle Cash & More)', pand: P('012175744'), why: 'black front lettered Miracle Cash & More, a currency exchange; the row was an unnamed goods shop', row: { template: 'exchange', word: 'MIRACLE CASH MORE' } },
   { note: 'kalverstraat', place: 'Kalverstraat 27 (no shop)', pand: P('012175349'), why: 'a grey stone front of five frosted windows, no trade and no name; the wine bar came from the register\'s "bijeenkomstfunctie" (a meeting room)', row: { template: 'office', word: '' } },

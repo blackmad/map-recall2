@@ -31,6 +31,7 @@ David rode the Kalverstraat and sent ten pictures; his rule is to look for the c
 - **Loose letters** without contrast to what is behind them take the board's colour (`looseInk`; Rancho's cream letters on white stucco).
 - Counted by `npm run check:facade-faults`, which may only fall. In the centre sample (570 houses): smeared triangles 1,610 to 0, painted strips 496 to
   2, loose trims 138 to 11.
+- A name lettered on the glass (glassName.ts, at most 1,936 of 9,320 named rows) kept a blank board above it, Gymshark among them. It now gets the plain wall band an unnamed shop gets (`noEmptyBoard`). A sports shop never letters its glass; Gymshark is a sports shop with its name over the door.
 
 ## Upstairs windows above shops are back (2026-12-22)
 

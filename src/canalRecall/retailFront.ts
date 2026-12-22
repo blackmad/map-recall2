@@ -1445,7 +1445,9 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   const onWall = look.mount === 'wall', wallHex = input.wallHex ?? '#cfc6b4';
   // Lane r25-h (spanDoors.ts): a span member's street door: the board, cap and bead stop either side of its bay.
   const sd = input.spanDoor, pieces = frontPieces(s0, s1, sd && [sd.a0, sd.a1]);
-  const unnamed = noEmptyBoardOn() && unnamedBoard(input, look);
+  // A name on the glass leaves no blank board above it either (David 2026-12-22, Gymshark, Kalverstraat: "leaving space
+  // for a sign when the text is now on the window").
+  const unnamed = noEmptyBoardOn() && (unnamedBoard(input, look) || (!!onGlass && look.board !== 'frame' && look.mount !== 'wall'));
   for (const [pi, [p0, p1]] of pieces.entries()) {
     // Lane fb-shop-extent-20261213 (note 769be519 Wiel tot Wiel): at a span join end, suppress interior fascia end-caps
     // and cornice overhang so adjacent pands form one seamless continuous fascia run without vertical seams or z-fighting.
