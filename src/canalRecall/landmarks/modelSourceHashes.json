@@ -1,5 +1,5 @@
 {
-  "toolchain": "418b2c610d5143b5db74f2cbc3a287aeb3d66a1eb736ad0165f810b06114d47d",
+  "toolchain": "d58bc5080648dd276e7e12ae57dd55cdf2131df2996186999dc45ce5981e2ecd",
   "models": {
     "abn-amro-hoofdkantoor": "7c4d295be5942aea3f67bb7e27173678ee012e79581cd7a1435885812e58482d",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -724,6 +724,9 @@
     "prinsengracht-186-192": "208367f0ccf8cf2045fc43fb2a883777d9812394411ee696f213e1e8420fff07",
     "prinsengracht-318-332": "6a5e9b3715a8d7a55691acaf86fd9f98fabff0bc7e0350a8d2834a01b84bbb55",
     "prinsengracht-375-411": "5148af6701462e85354f3fba298ab8adbf0552bb8ceddc344da4bdb9a4c87a1d",
+    "prinsengracht-499": "db4297906eac05ba7af24cf12e9d6abc4fd46db19879a89e83140df5496f7fdb",
+    "prinsengracht-505-509": "9c13c1a8498f5f0b058b2497d8ecda72cf469ad94442ca6f43c02c2452a7c647",
+    "prinsengracht-525-531": "862fbd264aeac74c577e8ea8449a50b83ad0519de78ed44481ba83ef31bcd2ae",
     "prinsengracht-533-551": "a0cf730a4b815b992b7450cf13bec3b13e90afd00d02bcb6b7ae1c06e17b5c99",
     "prinsengracht-555": "aac841b3a816b5a147fe6ee461785de67e4f62a03ac1dc60e9d0a4d4231cadc7",
     "prinsengracht-571-573": "1e5f2ad1e054b8494227161070b583836c04d943f037b95c31fd1d62d9ce0668",

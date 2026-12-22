@@ -304198,5 +304198,539 @@
     ]
    ]
   }
+ },
+ {
+  "id": "prinsengracht-525-531",
+  "name": "Prinsengracht 525-531",
+  "modelUrl": "./models/prinsengracht-525-531.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012173563",
+   "NL.IMBAG.Pand.0363100012173555",
+   "NL.IMBAG.Pand.0363100012173554",
+   "NL.IMBAG.Pand.0363100012173553"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88305844,
+    52.36912118
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 22.1,
+   "widthMetres": 21.3
+  },
+  "surveyed": {
+   "anchor": [
+    4.88305844,
+    52.36912118
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012173563 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 17,
+  "galleryView": {
+   "yawDeg": -90,
+   "pitchDeg": 10
+  },
+  "bagYear": 1780,
+  "materialOverrides": {
+   "brick": "#6d5b52",
+   "pink": "#75534a",
+   "ochre": "#ddd6c4",
+   "red": "#6d4038",
+   "concrete": "#8e8b85",
+   "stone": "#e9e4d6",
+   "frame": "#ece8de",
+   "dark": "#25282a",
+   "slate": "#57483f",
+   "gold": "#2b2d2e",
+   "glass": "#4e5f68"
+  },
+  "attribution": {
+   "title": "Prinsengracht 525-531",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.883194,
+       52.3691389
+      ],
+      [
+       4.8830422,
+       52.3691446
+      ],
+      [
+       4.8829545,
+       52.3691483
+      ],
+      [
+       4.8829531,
+       52.3691064
+      ],
+      [
+       4.8830383,
+       52.3691034
+      ],
+      [
+       4.8830386,
+       52.3691059
+      ],
+      [
+       4.8831885,
+       52.3691007
+      ],
+      [
+       4.883194,
+       52.3691389
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8832464,
+       52.3690991
+      ],
+      [
+       4.8832454,
+       52.3690991
+      ],
+      [
+       4.8831885,
+       52.3691007
+      ],
+      [
+       4.8830386,
+       52.3691059
+      ],
+      [
+       4.8830383,
+       52.3691034
+      ],
+      [
+       4.8829531,
+       52.3691064
+      ],
+      [
+       4.882953,
+       52.369106
+      ],
+      [
+       4.8829515,
+       52.3690903
+      ],
+      [
+       4.8829499,
+       52.3690751
+      ],
+      [
+       4.8829481,
+       52.3690571
+      ],
+      [
+       4.882948,
+       52.3690567
+      ],
+      [
+       4.8830783,
+       52.3690521
+      ],
+      [
+       4.8831165,
+       52.3690508
+      ],
+      [
+       4.8831189,
+       52.3690766
+      ],
+      [
+       4.8831841,
+       52.3690744
+      ],
+      [
+       4.8831819,
+       52.3690505
+      ],
+      [
+       4.8831998,
+       52.3690499
+      ],
+      [
+       4.8832417,
+       52.3690484
+      ],
+      [
+       4.8832464,
+       52.3690991
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8830783,
+       52.3690521
+      ],
+      [
+       4.882948,
+       52.3690567
+      ],
+      [
+       4.8829462,
+       52.3690436
+      ],
+      [
+       4.8829417,
+       52.3690106
+      ],
+      [
+       4.8830618,
+       52.3690064
+      ],
+      [
+       4.8831163,
+       52.3690045
+      ],
+      [
+       4.8831725,
+       52.3690025
+      ],
+      [
+       4.883174,
+       52.3690181
+      ],
+      [
+       4.8831768,
+       52.3690487
+      ],
+      [
+       4.8831165,
+       52.3690508
+      ],
+      [
+       4.8831139,
+       52.3690227
+      ],
+      [
+       4.8830757,
+       52.3690241
+      ],
+      [
+       4.8830783,
+       52.3690521
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8830618,
+       52.3690064
+      ],
+      [
+       4.8829417,
+       52.3690106
+      ],
+      [
+       4.8829407,
+       52.3690106
+      ],
+      [
+       4.8829355,
+       52.3689628
+      ],
+      [
+       4.8829473,
+       52.3689546
+      ],
+      [
+       4.8830566,
+       52.3689505
+      ],
+      [
+       4.8830618,
+       52.3690064
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "prinsengracht-505-509",
+  "name": "Prinsengracht 505-509",
+  "modelUrl": "./models/prinsengracht-505-509.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012173558",
+   "NL.IMBAG.Pand.0363100012173557",
+   "NL.IMBAG.Pand.0363100012173556"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88301683,
+    52.36927588
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 15.7,
+   "widthMetres": 15.9
+  },
+  "surveyed": {
+   "anchor": [
+    4.88301683,
+    52.36927588
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012173558 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 16.3,
+  "galleryView": {
+   "yawDeg": -90,
+   "pitchDeg": 10
+  },
+  "bagYear": 1750,
+  "materialOverrides": {
+   "bronze": "#46434a",
+   "red": "#6d4038",
+   "concrete": "#8e8b85",
+   "stone": "#e9e4d6",
+   "frame": "#ece8de",
+   "dark": "#25282a",
+   "slate": "#57483f",
+   "gold": "#2b2d2e",
+   "glass": "#4e5f68"
+  },
+  "attribution": {
+   "title": "Prinsengracht 505-509",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8829633,
+       52.3692561
+      ],
+      [
+       4.8831184,
+       52.3692507
+      ],
+      [
+       4.8831222,
+       52.3692918
+      ],
+      [
+       4.8829667,
+       52.3692973
+      ],
+      [
+       4.8829659,
+       52.3692883
+      ],
+      [
+       4.8829645,
+       52.369271
+      ],
+      [
+       4.8829633,
+       52.3692561
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8831741,
+       52.3692488
+      ],
+      [
+       4.8829633,
+       52.3692561
+      ],
+      [
+       4.8829618,
+       52.3692382
+      ],
+      [
+       4.8829609,
+       52.3692269
+      ],
+      [
+       4.8829593,
+       52.3692073
+      ],
+      [
+       4.883115,
+       52.3692019
+      ],
+      [
+       4.8831305,
+       52.3692014
+      ],
+      [
+       4.8831336,
+       52.369234
+      ],
+      [
+       4.8831726,
+       52.3692326
+      ],
+      [
+       4.8831741,
+       52.3692488
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.883115,
+       52.3692019
+      ],
+      [
+       4.8829593,
+       52.3692073
+      ],
+      [
+       4.8829587,
+       52.3691997
+      ],
+      [
+       4.8829575,
+       52.3691846
+      ],
+      [
+       4.8829559,
+       52.3691659
+      ],
+      [
+       4.8831856,
+       52.3691572
+      ],
+      [
+       4.8831895,
+       52.3691993
+      ],
+      [
+       4.8831451,
+       52.3692009
+      ],
+      [
+       4.883143,
+       52.3691788
+      ],
+      [
+       4.8831129,
+       52.3691799
+      ],
+      [
+       4.883115,
+       52.3692019
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "prinsengracht-499",
+  "name": "Prinsengracht 499",
+  "modelUrl": "./models/prinsengracht-499.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012173559"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88300775,
+    52.36932195
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 6,
+   "widthMetres": 10.9
+  },
+  "surveyed": {
+   "anchor": [
+    4.88300775,
+    52.36932195
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012173559 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 13.4,
+  "galleryView": {
+   "yawDeg": -90,
+   "pitchDeg": 10
+  },
+  "bagYear": 1740,
+  "materialOverrides": {
+   "bronze": "#46434a",
+   "concrete": "#8e8b85",
+   "stone": "#e9e4d6",
+   "frame": "#ece8de",
+   "dark": "#25282a",
+   "slate": "#57483f",
+   "gold": "#2b2d2e",
+   "glass": "#4e5f68"
+  },
+  "attribution": {
+   "title": "Prinsengracht 499",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8831267,
+      52.3693408
+     ],
+     [
+      4.8829706,
+      52.3693455
+     ],
+     [
+      4.8829703,
+      52.369342
+     ],
+     [
+      4.8829693,
+      52.3693296
+     ],
+     [
+      4.8829686,
+      52.3693211
+     ],
+     [
+      4.8829675,
+      52.3693076
+     ],
+     [
+      4.8829667,
+      52.3692973
+     ],
+     [
+      4.8831222,
+      52.3692918
+     ],
+     [
+      4.8831267,
+      52.3693408
+     ]
+    ]
+   ]
+  }
  }
 ]
