@@ -6,7 +6,7 @@
  */
 import type {BuildingTools} from './cultural-builders';
 import type {P2} from './hand-block-kit';
-import {archedLight, archPoints, archRing, balcony, balconyDoors, bands, brickFront, dormer, glazingBars, mansard, Pen, railing, rect, sashWindow, tripleDoors, type Col, type Look, type Pt, type Slope} from './amsterdam-1900/pieces';
+import {archedLight, archPoints, archRing, balcony, balconyDoors, bands, brickFront, dormer, glazingBars, mansard, Pen, railing, rect, sashWindow, stairPorch, tripleDoors, type Col, type Look, type Pt, type Slope} from './amsterdam-1900/pieces';
 import {length, type Ground} from './clercq-95-builder';
 import {eaves} from './clercq-79-builder';
 import {flatDormer} from './clercq-even-builder';
@@ -16,17 +16,17 @@ export const STONE: Col = 'stone', PAINT: Col = 'white', GREY: Col = 'concrete',
 export const BRICK: Look = {wall: 'brick', arch: 'greyBrick', frame: 'frame', sash: 'frame', sill: 'stone', iron: 'dark', trim: 'white', roof: 'slate', glass: 'glass'};
 const BARE = {rise: 0.03, ring: {th: 0.02}};
 
-/** The head over an opening: a flat brick course, a white block, a half round of patterned brick, a round-headed window, cream blocks at both ends. */
-export type Head = 'flat' | 'lintel' | 'white' | 'field' | 'round' | 'blocks';
+/** The head over an opening: a flat brick course, a white block, a half round of patterned brick, a round-headed window, cream blocks at both ends, a shallow relieving arch with the wall's own brick under it. */
+export type Head = 'flat' | 'lintel' | 'white' | 'field' | 'round' | 'blocks' | 'arch';
 /** `t` along the front from the viewer's left; `door` the lowest floor with balcony doors; `side` narrow lights to both sides, their distance from t. */
-export interface Bay {t: number; w?: number; door?: number; wide?: number; side?: number; grid?: boolean; /** one window under a round-cornered arch on every floor */ arched?: boolean; /** another head on the top floor */ top?: Head; /** only these floors */ floors?: number[]}
+export interface Bay {t: number; w?: number; door?: number; wide?: number; side?: number; grid?: boolean; /** one window under a round-cornered arch on every floor */ arched?: boolean; /** another head on the top floor */ top?: Head; /** only these floors */ floors?: number[]; /** two narrow windows this far to both sides of t, under one stone lintel each floor */ pair?: number; /** the sill this much higher, for a small window over a stair */ raise?: number}
 /** A brick bay standing out on canted sides over the floors `on`, with a railing on its flat top. */
 export interface Oriel {t: number; w: number; on: number[]; depth?: number; /** runs up into the gutter, which turns round it */ up?: number; /** boarded white, its middle light in three */ white?: boolean}
 /** A gable from its shoulder up to its top, one half: [distance from the middle, height]. */
-export interface Top {m: number; half: Pt[]; /** its window */ w?: number; y: [number, number]; n?: number; /** more windows beside it: place and width */ also?: Pt[]; round?: boolean; at?: number; coping?: Col; hoist?: boolean; /** white boards along the slopes */ barge?: boolean}
-export interface Front {S: Floor[]; slope: Slope; bays: Bay[]; heads?: Head[]; tops?: Top[]; g: Ground; k?: Look; band?: Col | null; bandYs?: number[]; dormers?: number[]; /** tall white dormers over the doors: a pointed roof, or a flat one */ lucarnes?: {t: number; w?: number; flat?: boolean}[]; /** broad dormers of three lights */ broad?: number[];
+export interface Top {m: number; half: Pt[]; /** the whole outline from left to right in place of `half`, for a gable that two houses share */ line?: Pt[]; /** its window */ w?: number; y: [number, number]; n?: number; /** more windows beside it: place and width */ also?: Pt[]; round?: boolean; at?: number; coping?: Col; hoist?: boolean; /** white boards along the slopes */ barge?: boolean}
+export interface Front {S: Floor[]; slope: Slope; bays: Bay[]; heads?: Head[]; tops?: Top[]; g: Ground; k?: Look; band?: Col | null; bandYs?: number[]; dormers?: number[]; /** tall white dormers over the doors: a pointed roof, or a flat one */ lucarnes?: {t: number; w?: number; flat?: boolean; /** height of a flat one */ h?: number}[]; /** broad dormers of three lights */ broad?: number[];
   gutter?: 'arcade' | 'rail' | 'blocks' | 'coping'; oriels?: Oriel[]; /** half-timbered attic from this height up */ attic?: number; /** round arches over a pair of doors */ arches?: number[]; /** the top of the ground storey, 4 m by default */ foot?: number; /** chimneys on the wall's edge: place and top */ chimneys?: Pt[];
-  pipe?: number; ends?: [number, number]; bare?: boolean; party?: number[]; iron?: number; more?: (p: Pen, W: number) => void}
+  /** an open stair behind a brick arch: its middle and width */ porch?: Pt; pipe?: number; ends?: [number, number]; bare?: boolean; party?: number[]; iron?: number; more?: (p: Pen, W: number) => void}
 
 function head(p: Pen, k: Look, t: number, w: number, y: number, kind: Head) {
   const a = t - w / 2, z = t + w / 2;
@@ -36,13 +36,14 @@ function head(p: Pen, k: Look, t: number, w: number, y: number, kind: Head) {
   if (kind === 'blocks') { p.face(rect(a, z, y + 0.06, y + 0.3), [], 0.012, k.arch); p.face([[a - 0.2, y - 0.05], [a, y - 0.05], [a, y + 0.3], [a - 0.1, y + 0.42]], [], 0.02, STONE); p.face([[z, y - 0.05], [z + 0.2, y - 0.05], [z + 0.1, y + 0.42], [z, y + 0.3]], [], 0.02, STONE); }
 }
 /** A wide opening's patterned field under one shallow arch. */
-function field(p: Pen, k: Look, t: number, w: number, y: number) {
+function field(p: Pen, k: Look, t: number, w: number, y: number, fill: Col = TILE) {
   const r = 0.46, n = 10, arc = Array.from({length: n + 1}, (_, i): Pt => { const x = -1 + 2 * i / n; return [t + x * w / 2, y + 0.05 + r * (1 - x * x)]; });
-  p.face([[t - w / 2, y], [t + w / 2, y], ...[...arc].reverse()], [], 0.012, TILE);
+  p.face([[t - w / 2, y], [t + w / 2, y], ...[...arc].reverse()], [], 0.012, fill);
   archRing(p, {t, w: w + 0.04, sill: y - 1, spring: y + 0.05, crown: y + 0.05 + r}, k.arch, {th: 0.2});
 }
 function opening(p: Pen, holes: Pt[][], k: Look, c: Bay, s: Floor, i: number, kind: Head) {
-  const w = c.w ?? 1.15, wide = w > 1.75, door = c.door !== undefined && i >= c.door, sill = door ? s.floor + 0.02 : s.sill, up = kind === 'field' && !wide ? {rise: w * 0.46, fill: TILE, ring: {th: 0.16}} : BARE;
+  if (c.pair) { const w = c.w ?? 0.6, sill = s.sill + 0.35; for (const e of [-1, 1]) { const t = c.t + e * c.pair; sashWindow(p, holes, k, {t, w, sill, head: s.head - 0.1, ...BARE}); if (kind === 'blocks') head(p, k, t, w, s.head - 0.1, kind); } if (kind !== 'blocks') p.box(c.t - c.pair - w / 2 - 0.12, c.t + c.pair + w / 2 + 0.12, s.head - 0.08, s.head + 0.16, 0, 0.04, STONE); return; }
+  const w = c.w ?? 1.15, wide = w > 1.75, door = c.door !== undefined && i >= c.door, sill = door ? s.floor + 0.02 : s.sill + (c.raise ?? 0), up = kind === 'arch' && !wide ? {rise: 0.24, ring: {th: 0.2}} : kind === 'field' && !wide ? {rise: w * 0.46, fill: TILE, ring: {th: 0.16}} : BARE;
   if (kind === 'round' && !wide && !door) { archedLight(p, holes, k, {t: c.t, w, sill, spring: s.head - w * 0.42, crown: s.head + w * 0.06}, {bars: 'transom', ring: {th: 0.22}}); return; }
   if (wide && !door && kind === 'round') { archedLight(p, holes, k, {t: c.t, w, sill, spring: s.head - w * 0.22, crown: s.head + 0.05}, {bars: 'transom', posts: [c.t - w / 6, c.t + w / 6], ring: {th: 0.24}}); return; }
   if (wide && !door) { for (const j of [-1, 0, 1]) sashWindow(p, holes, k, {t: c.t + j * w / 3, w: w / 3 - 0.02, sill, head: s.head, ...BARE}); }
@@ -51,7 +52,7 @@ function opening(p: Pen, holes: Pt[][], k: Look, c: Bay, s: Floor, i: number, ki
   else sashWindow(p, holes, k, {t: c.t, w, sill, head: s.head, ...up});
   if (c.grid && !wide) glazingBars(p, k, {t: c.t, w, sill: s.sill, head: s.head}, door ? 0.7 : undefined);
   if (c.side) for (const e of [-1, 1]) { const q = {t: c.t + e * c.side, w: 0.5, sill: s.sill, head: s.head - 0.28}; sashWindow(p, holes, k, {...q, ...BARE}); p.box(q.t - 0.3, q.t + 0.3, q.head + 0.04, q.head + 0.2, 0, 0.04, STONE); }
-  if (kind === 'field') { if (wide) field(p, k, c.t, w, s.head); } else head(p, k, c.t, w, s.head, kind === 'round' ? 'flat' : kind);
+  if (kind === 'field' || kind === 'arch') { if (wide) field(p, k, c.t, w, s.head, kind === 'arch' ? k.wall : TILE); } else head(p, k, c.t, w, s.head, kind === 'round' ? 'flat' : kind);
 }
 /** The gutter on its row of small brick arches, or the brick balustrade that stands in for it. */
 function arcade(p: Pen, t0: number, t1: number, e: number, c: Col) {
@@ -65,7 +66,7 @@ function rail(p: Pen, k: Look, t0: number, t1: number, e: number) {
   const n = Math.max(1, Math.round((t1 - t0) / 0.3));
   for (let i = 0; i <= n; i++) { const t = t0 + 0.06 + (t1 - t0 - 0.12) * i / n; p.box(t - 0.06, t + 0.06, e, e + 0.46, -0.2, -0.04, k.arch); }
 }
-export const outline = (v: Top, e: number): Pt[] => [[v.m - v.half[0][0], e], ...v.half.map(([d, y]): Pt => [v.m - d, y]), ...[...v.half].reverse().map(([d, y]): Pt => [v.m + d, y]), [v.m + v.half[0][0], e]];
+export const outline = (v: Top, e: number): Pt[] => v.line ? [[v.line[0][0], e], ...v.line, [v.line[v.line.length - 1][0], e]] : [[v.m - v.half[0][0], e], ...v.half.map(([d, y]): Pt => [v.m - d, y]), ...[...v.half].reverse().map(([d, y]): Pt => [v.m + d, y]), [v.m + v.half[0][0], e]];
 
 /** White boards standing out along a timber gable's two slopes, on short brackets. */
 function barge(p: Pen, v: Top) {
@@ -110,17 +111,18 @@ export function front(b: BuildingTools, a: P2, z: P2, o: Front) {
   for (const c of o.arches ?? []) { const y = foot - 0.86, r = archPoints(c, 1.5, y, y + 0.66); p.face([[c - 0.75, y - 0.04], [c + 0.75, y - 0.04], ...[...r].reverse()], [], 0.012, 'slate'); p.box(c - 0.05, c + 0.05, y - 0.06, y + 0.62, 0, 0.05, TRIM); archRing(p, {t: c, w: 1.52, sill: 2, spring: y, crown: y + 0.66}, k.arch, {th: 0.2}); }
   o.more?.(p, W);
   const gables = (o.tops ?? []).map((v): Gable => { const line = outline(v, e), t = v.at ?? v.m, w = v.w ?? 0.95, [y0, y1] = v.y;
-    return {l: line[0][0], r: line[line.length - 1][0], shoulder: line[1][1], line, coping: v.coping ?? k.arch, ...(v.hoist === false ? {} : {hoist: Math.max(...v.half.map(q => q[1])) - 0.6}),
+    return {l: line[0][0], r: line[line.length - 1][0], shoulder: line[1][1], line, coping: v.coping ?? k.arch, ...(v.hoist === false ? {} : {hoist: Math.max(...v.half.map(q => q[1])) - 0.6}), ...(v.line ? {peak: v.line.reduce((a, q) => q[1] > a[1] ? q : a)[0]} : {}),
       lights: attic => { for (const [x, u] of v.also ?? []) sashWindow(p, attic, k, {t: x, w: u, sill: y0, head: y1, ...BARE}); if (v.round) archedLight(p, attic, k, {t, w, sill: y0, spring: y1 - w * 0.42, crown: y1}, {bars: 'post'}); else for (let i = 0, n = v.n ?? 1; i < n; i++) sashWindow(p, attic, k, {t: t - w / 2 + w / n * (i + 0.5), w: w / n - 0.02, sill: y0, head: y1, ...BARE}); }}; });
-  const rest: Rest = {k, slope: o.slope, gables, plainDormers: true, dormers: (o.dormers ?? []).map(t => ({t, w: 0.75})), pipe: o.pipe, ends: o.ends, g,
+  const open = o.porch ? stairPorch(p, holes, k, {at: 'middle', t: o.porch[0], w: o.porch[1], bare: true}) : undefined;
+  const rest: Rest = {k, open, slope: o.slope, gables, plainDormers: true, dormers: (o.dormers ?? []).map(t => ({t, w: 0.75})), pipe: o.pipe, ends: o.ends, g,
     lip: (q, t0, t1) => { if (o.gutter === 'rail') rail(q, k, t0, t1, e); else if (o.gutter === 'blocks') eaves(q, t0, t1, e); else if (o.gutter === 'coping') q.box(t0, t1, e - 0.02, e + 0.1, -0.25, 0.06, k.arch); else arcade(q, t0, t1, e, k.wall === 'greyBrick' ? 'brick' : TERRA); }};
   finish(p, holes, rest);
   // where a gable's shoulders lie below the roof edge the roof runs on behind them
-  for (const v of o.tops ?? []) { const i = v.half.findIndex(q => q[1] >= o.slope.roof), d = v.half[0][0]; if (i < 1) continue;
+  for (const v of o.tops ?? []) { if (v.line) continue; const i = v.half.findIndex(q => q[1] >= o.slope.roof), d = v.half[0][0]; if (i < 1) continue;
     const [d0, y0] = v.half[i - 1], [d1, y1] = v.half[i], cut = d - (d0 + (d1 - d0) * (o.slope.roof - y0) / (y1 - y0)) + 0.1; mansard(p, k, o.slope, [[Math.max(0, v.m - d), v.m - d + cut], [v.m + d - cut, Math.min(W, v.m + d)]]); }
   for (const v of o.tops ?? []) if (v.barge) barge(p, v);
   if (o.attic) timber(p, W, o.attic, e, o.tops ?? []);
-  for (const v of o.lucarnes ?? []) if (v.flat) flatDormer(p, k, v.t, v.w ?? 1.3, 2, e + 0.12, e + 2.1); else dormer(p, {...k, trim: TRIM}, o.slope, {t: v.t, w: v.w ?? 1.25, y0: e + 0.1, y1: e + 1.6});
+  for (const v of o.lucarnes ?? []) if (v.flat) flatDormer(p, k, v.t, v.w ?? 1.3, 2, e + 0.12, e + 0.12 + (v.h ?? 1.98)); else dormer(p, {...k, trim: TRIM}, o.slope, {t: v.t, w: v.w ?? 1.25, y0: e + 0.1, y1: e + 1.6});
   for (const t of o.broad ?? []) flatDormer(p, k, t, 1.75, 3, e + 0.2, e + 1.05);
   for (const [t, y] of o.chimneys ?? []) { p.box(t - 0.55, t + 0.55, e - 2.4, y, -0.5, 0.09, k.wall); p.box(t - 0.6, t + 0.6, y - 0.02, y + 0.1, -0.55, 0.14, k.arch); }
   if (!o.bare) body(b, p.f, k, o.party ?? [], o.slope);

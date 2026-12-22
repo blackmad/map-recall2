@@ -473,7 +473,7 @@ export function curvedCornice(p: Pen, c: Col, s: {t: number; w: number; side: nu
  * An open brick arch with the stairs to the homes above, and two small arched openings over it. Two neighbours often share one: each house then draws the half
  * on its own side of the party wall (`at` right or left, `t` the wall). Adds the openings above y = 4 to `holes` and returns the one below for the ground storey.
  */
-export function stairPorch(p: Pen, holes: Pt[][], k: Look, s: {at: 'left' | 'right' | 'middle'; t: number; w: number; /** the two small openings hold windows */ glazed?: boolean}): Pt[][] {
+export function stairPorch(p: Pen, holes: Pt[][], k: Look, s: {at: 'left' | 'right' | 'middle'; t: number; w: number; /** the two small openings hold windows */ glazed?: boolean; /** no small openings over it */ bare?: boolean}): Pt[][] {
   const {t, w} = s, F = 4, crown = F + 0.42, e = 0.001, a = s.at === 'left' ? t + e : t - w / 2, z = s.at === 'right' ? t - e : t + w / 2, cut = (q: Pt[]) => q.map(([x, y]) => [Math.max(a, Math.min(z, x)), y] as Pt).filter((v, i, l) => !i || Math.hypot(v[0] - l[i - 1][0], v[1] - l[i - 1][1]) > 1e-4);
   const inner = archPoints(t, w, F + e, crown), keep = (l: Pt[], m = 0) => l.filter(q => q[0] >= a - m - 1e-6 && q[0] <= z + m + 1e-6);
   const arc = cut([...(s.at === 'left' ? [[a, crown] as Pt] : []), ...keep(inner), ...(s.at === 'right' ? [[z, crown] as Pt] : [])]);
@@ -489,6 +489,7 @@ export function stairPorch(p: Pen, holes: Pt[][], k: Look, s: {at: 'left' | 'rig
   p.box(a, z, crown, crown + 0.04, B, -0.001, k.wall); p.box(a - 0.01, z + 0.01, 0, crown, B - 0.05, B, 'copper');
   for (let i = 0; i < 15; i++) { const y = i * 0.24, o = -0.12 - y; p.face(rect(a, z, y, y + 0.24), [], o, 'concrete'); p.quad([a, y + 0.24, o], [z, y + 0.24, o], [z, y + 0.24, o - 0.24], [a, y + 0.24, o - 0.24], k.sill); }
   // the two small openings above
+  if (s.bare) return [rect(a, z, e, F - e)];
   for (const c of s.at === 'middle' ? [t] : [s.at === 'left' ? t + 0.4 : t - 0.4]) {
     const h: Hole = {t: c, w: s.at === 'middle' ? 0.8 : 0.5, sill: 4.88, spring: 5.6, crown: 5.84}, r = holeRing(h);
     holes.push(r); archRing(p, h, k.arch, {th: 0.14}); reveal(p, r, s.glazed ? 0.2 : 0.6, k.wall);

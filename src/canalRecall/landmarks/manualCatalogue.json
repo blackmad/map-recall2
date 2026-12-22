@@ -311534,5 +311534,2079 @@
     ]
    ]
   }
+ },
+ {
+  "id": "zee-27-41",
+  "name": "Zeeburgerdijk 27-41",
+  "modelUrl": "./models/zee-27-41.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012074546",
+   "NL.IMBAG.Pand.0363100012083957",
+   "NL.IMBAG.Pand.0363100012123330",
+   "NL.IMBAG.Pand.0363100012141494",
+   "NL.IMBAG.Pand.0363100012107958",
+   "NL.IMBAG.Pand.0363100012153934",
+   "NL.IMBAG.Pand.0363100012128400",
+   "NL.IMBAG.Pand.0363100012125164"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.92944325,
+    52.36614137
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 12.2,
+   "widthMetres": 67
+  },
+  "surveyed": {
+   "anchor": [
+    4.92944325,
+    52.36614137
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 17.5,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1914,
+  "materialOverrides": {
+   "brick": "#8d6b5a",
+   "greyBrick": "#7a6157",
+   "sandstone": "#a8805f",
+   "red": "#a0563f",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#e4e1d6",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#7a5136",
+   "copper": "#55565a",
+   "stone": "#a5a49c",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#3f6552",
+   "glass": "#3b4448",
+   "blue": "#454c4c"
+  },
+  "attribution": {
+   "title": "Zeeburgerdijk 27-41 (1914)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.9295023,
+       52.3661858
+      ],
+      [
+       4.9293778,
+       52.3661823
+      ],
+      [
+       4.9293842,
+       52.366097
+      ],
+      [
+       4.9295087,
+       52.3661005
+      ],
+      [
+       4.9295023,
+       52.3661858
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.9296239,
+       52.3661892
+      ],
+      [
+       4.9295023,
+       52.3661858
+      ],
+      [
+       4.9295087,
+       52.3661005
+      ],
+      [
+       4.9296303,
+       52.3661039
+      ],
+      [
+       4.9296239,
+       52.3661892
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.9297458,
+       52.3661927
+      ],
+      [
+       4.9296239,
+       52.3661892
+      ],
+      [
+       4.9296303,
+       52.3661039
+      ],
+      [
+       4.9297522,
+       52.3661074
+      ],
+      [
+       4.9297458,
+       52.3661927
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.9298679,
+       52.3661961
+      ],
+      [
+       4.9297458,
+       52.3661927
+      ],
+      [
+       4.9297522,
+       52.3661074
+      ],
+      [
+       4.9298744,
+       52.3661108
+      ],
+      [
+       4.9298679,
+       52.3661961
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.9299898,
+       52.3661996
+      ],
+      [
+       4.9298679,
+       52.3661961
+      ],
+      [
+       4.9298744,
+       52.3661108
+      ],
+      [
+       4.9299962,
+       52.3661142
+      ],
+      [
+       4.9299898,
+       52.3661996
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.9301112,
+       52.366203
+      ],
+      [
+       4.9299898,
+       52.3661996
+      ],
+      [
+       4.9299962,
+       52.3661142
+      ],
+      [
+       4.9301177,
+       52.3661177
+      ],
+      [
+       4.9301112,
+       52.366203
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.9302336,
+       52.3662065
+      ],
+      [
+       4.9301112,
+       52.366203
+      ],
+      [
+       4.9301177,
+       52.3661177
+      ],
+      [
+       4.93024,
+       52.3661211
+      ],
+      [
+       4.9302336,
+       52.3662065
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.9303554,
+       52.36621
+      ],
+      [
+       4.9302336,
+       52.3662065
+      ],
+      [
+       4.93024,
+       52.3661211
+      ],
+      [
+       4.9303619,
+       52.3661246
+      ],
+      [
+       4.9303554,
+       52.36621
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "zee-43-49",
+  "name": "Zeeburgerdijk 43-49",
+  "modelUrl": "./models/zee-43-49.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012073961",
+   "NL.IMBAG.Pand.0363100012233489",
+   "NL.IMBAG.Pand.0363100012091478"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.93041974,
+    52.36616899
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 10.8,
+   "widthMetres": 33.8
+  },
+  "surveyed": {
+   "anchor": [
+    4.93041974,
+    52.36616899
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 17.5,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1914,
+  "materialOverrides": {
+   "brick": "#8d6b5a",
+   "greyBrick": "#7a6157",
+   "sandstone": "#a8805f",
+   "red": "#a0563f",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#e4e1d6",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#7a5136",
+   "copper": "#55565a",
+   "stone": "#a5a49c",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#3f6552",
+   "glass": "#3b4448",
+   "blue": "#454c4c"
+  },
+  "attribution": {
+   "title": "Zeeburgerdijk 43-49 (1914)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.9304776,
+       52.3662134
+      ],
+      [
+       4.9303554,
+       52.36621
+      ],
+      [
+       4.9303619,
+       52.3661246
+      ],
+      [
+       4.930484,
+       52.366128
+      ],
+      [
+       4.9304776,
+       52.3662134
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.9307218,
+       52.3662203
+      ],
+      [
+       4.9304776,
+       52.3662134
+      ],
+      [
+       4.930484,
+       52.366128
+      ],
+      [
+       4.9307282,
+       52.3661349
+      ],
+      [
+       4.9307218,
+       52.3662203
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.9308461,
+       52.3662238
+      ],
+      [
+       4.9307218,
+       52.3662203
+      ],
+      [
+       4.9307282,
+       52.3661349
+      ],
+      [
+       4.9308524,
+       52.3661384
+      ],
+      [
+       4.9308517,
+       52.3661482
+      ],
+      [
+       4.9308461,
+       52.3662238
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "zee-56-68",
+  "name": "Zeeburgerdijk 56-68",
+  "modelUrl": "./models/zee-56-68.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012119301",
+   "NL.IMBAG.Pand.0363100012139587",
+   "NL.IMBAG.Pand.0363100012093210",
+   "NL.IMBAG.Pand.0363100012123386",
+   "NL.IMBAG.Pand.0363100012074063",
+   "NL.IMBAG.Pand.0363100012081210",
+   "NL.IMBAG.Pand.0363100012126786"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.93423751,
+    52.36591691
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 12.7,
+   "widthMetres": 43.4
+  },
+  "surveyed": {
+   "anchor": [
+    4.93423751,
+    52.36591691
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 17.5,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1913,
+  "materialOverrides": {
+   "brick": "#8d6b5a",
+   "greyBrick": "#7a6157",
+   "sandstone": "#a8805f",
+   "red": "#a0563f",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#e4e1d6",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#7a5136",
+   "copper": "#55565a",
+   "stone": "#a5a49c",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#3f6552",
+   "glass": "#3b4448",
+   "blue": "#454c4c"
+  },
+  "attribution": {
+   "title": "Zeeburgerdijk 56-68 (1913)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.9342788,
+       52.3659745
+      ],
+      [
+       4.9341858,
+       52.3659735
+      ],
+      [
+       4.934188,
+       52.3658943
+      ],
+      [
+       4.9342454,
+       52.3658948
+      ],
+      [
+       4.9342458,
+       52.365882
+      ],
+      [
+       4.9342813,
+       52.3658824
+      ],
+      [
+       4.9342788,
+       52.3659745
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.9343696,
+       52.3659755
+      ],
+      [
+       4.9342788,
+       52.3659745
+      ],
+      [
+       4.9342813,
+       52.3658824
+      ],
+      [
+       4.9343168,
+       52.3658827
+      ],
+      [
+       4.9343165,
+       52.3658956
+      ],
+      [
+       4.9343717,
+       52.3658961
+      ],
+      [
+       4.9343696,
+       52.3659755
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.9344596,
+       52.3659764
+      ],
+      [
+       4.9343696,
+       52.3659755
+      ],
+      [
+       4.9343717,
+       52.3658961
+      ],
+      [
+       4.9344262,
+       52.3658967
+      ],
+      [
+       4.9344265,
+       52.3658838
+      ],
+      [
+       4.9344621,
+       52.3658842
+      ],
+      [
+       4.9344596,
+       52.3659764
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.9345495,
+       52.3659773
+      ],
+      [
+       4.9344596,
+       52.3659764
+      ],
+      [
+       4.9344621,
+       52.3658842
+      ],
+      [
+       4.9344976,
+       52.3658845
+      ],
+      [
+       4.9344972,
+       52.3658974
+      ],
+      [
+       4.9345517,
+       52.3658979
+      ],
+      [
+       4.9345495,
+       52.3659773
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.9346401,
+       52.3659781
+      ],
+      [
+       4.9345495,
+       52.3659773
+      ],
+      [
+       4.9345517,
+       52.3658979
+      ],
+      [
+       4.9346067,
+       52.3658985
+      ],
+      [
+       4.9346071,
+       52.3658856
+      ],
+      [
+       4.9346426,
+       52.365886
+      ],
+      [
+       4.9346401,
+       52.3659781
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.9346401,
+       52.3659781
+      ],
+      [
+       4.9346426,
+       52.365886
+      ],
+      [
+       4.9346431,
+       52.3658648
+      ],
+      [
+       4.9347334,
+       52.3658655
+      ],
+      [
+       4.9347328,
+       52.3658869
+      ],
+      [
+       4.9347324,
+       52.3658997
+      ],
+      [
+       4.9347303,
+       52.3659788
+      ],
+      [
+       4.9346401,
+       52.3659781
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.934822,
+       52.36598
+      ],
+      [
+       4.9347303,
+       52.3659788
+      ],
+      [
+       4.9347324,
+       52.3658997
+      ],
+      [
+       4.9347871,
+       52.3659003
+      ],
+      [
+       4.9347875,
+       52.3658874
+      ],
+      [
+       4.9348245,
+       52.3658878
+      ],
+      [
+       4.934822,
+       52.36598
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "zee-72-82",
+  "name": "Zeeburgerdijk 72-82",
+  "modelUrl": "./models/zee-72-82.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012083849",
+   "NL.IMBAG.Pand.0363100012120631",
+   "NL.IMBAG.Pand.0363100012088199",
+   "NL.IMBAG.Pand.0363100012103977",
+   "NL.IMBAG.Pand.0363100012119824",
+   "NL.IMBAG.Pand.0363100012102651"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.93519586,
+    52.3659276
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 10.5,
+   "widthMetres": 37.4
+  },
+  "surveyed": {
+   "anchor": [
+    4.93519586,
+    52.3659276
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 17.5,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1914,
+  "materialOverrides": {
+   "brick": "#8d6b5a",
+   "greyBrick": "#7a6157",
+   "sandstone": "#a8805f",
+   "red": "#a0563f",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#e4e1d6",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#7a5136",
+   "copper": "#55565a",
+   "stone": "#a5a49c",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#3f6552",
+   "glass": "#3b4448",
+   "blue": "#454c4c"
+  },
+  "attribution": {
+   "title": "Zeeburgerdijk 72-82 (1914)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.9352378,
+       52.3659848
+      ],
+      [
+       4.9351434,
+       52.3659839
+      ],
+      [
+       4.9351453,
+       52.3659051
+      ],
+      [
+       4.9352042,
+       52.3659056
+      ],
+      [
+       4.9352045,
+       52.3658929
+      ],
+      [
+       4.93524,
+       52.3658932
+      ],
+      [
+       4.9352378,
+       52.3659848
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.935328,
+       52.3659857
+      ],
+      [
+       4.9352378,
+       52.3659848
+      ],
+      [
+       4.93524,
+       52.3658932
+      ],
+      [
+       4.9352755,
+       52.3658935
+      ],
+      [
+       4.9352752,
+       52.3659063
+      ],
+      [
+       4.9353299,
+       52.3659068
+      ],
+      [
+       4.935328,
+       52.3659857
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.9354183,
+       52.3659865
+      ],
+      [
+       4.9354041,
+       52.3659864
+      ],
+      [
+       4.935328,
+       52.3659857
+      ],
+      [
+       4.9353299,
+       52.3659068
+      ],
+      [
+       4.9353847,
+       52.3659073
+      ],
+      [
+       4.935385,
+       52.3658945
+      ],
+      [
+       4.9354205,
+       52.3658949
+      ],
+      [
+       4.9354183,
+       52.3659865
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.935508,
+       52.3659873
+      ],
+      [
+       4.9354183,
+       52.3659865
+      ],
+      [
+       4.9354205,
+       52.3658949
+      ],
+      [
+       4.935456,
+       52.3658952
+      ],
+      [
+       4.9354557,
+       52.3659079
+      ],
+      [
+       4.9355099,
+       52.3659084
+      ],
+      [
+       4.935508,
+       52.3659873
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.9355994,
+       52.3659881
+      ],
+      [
+       4.935508,
+       52.3659873
+      ],
+      [
+       4.9355099,
+       52.3659084
+      ],
+      [
+       4.9355659,
+       52.3659089
+      ],
+      [
+       4.9355662,
+       52.3658962
+      ],
+      [
+       4.9356017,
+       52.3658965
+      ],
+      [
+       4.9355994,
+       52.3659881
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.9356916,
+       52.365989
+      ],
+      [
+       4.9355994,
+       52.3659881
+      ],
+      [
+       4.9356017,
+       52.3658965
+      ],
+      [
+       4.9356372,
+       52.3658968
+      ],
+      [
+       4.9356369,
+       52.3659096
+      ],
+      [
+       4.9356936,
+       52.3659101
+      ],
+      [
+       4.9356916,
+       52.365989
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "dac-53-65",
+  "name": "Da Costakade 53-65",
+  "modelUrl": "./models/dac-53-65.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012167334",
+   "NL.IMBAG.Pand.0363100012152977",
+   "NL.IMBAG.Pand.0363100012152562",
+   "NL.IMBAG.Pand.0363100012236917",
+   "NL.IMBAG.Pand.0363100012160912",
+   "NL.IMBAG.Pand.0363100012159131",
+   "NL.IMBAG.Pand.0363100012163843"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87259162,
+    52.37117112
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 43.3,
+   "widthMetres": 26.9
+  },
+  "surveyed": {
+   "anchor": [
+    4.87259162,
+    52.37117112
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 19.5,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1902,
+  "materialOverrides": {
+   "brick": "#8f6453",
+   "greyBrick": "#715d54",
+   "sandstone": "#9a7461",
+   "red": "#85543f",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#e4e1d6",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#7b4632",
+   "copper": "#55565a",
+   "stone": "#a5a49c",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#a3806c",
+   "glass": "#3b4448",
+   "blue": "#454c4c"
+  },
+  "attribution": {
+   "title": "Da Costakade 53-65 (1902)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8726732,
+       52.3711952
+      ],
+      [
+       4.8726545,
+       52.371197
+      ],
+      [
+       4.8724778,
+       52.3712145
+      ],
+      [
+       4.872474,
+       52.371208
+      ],
+      [
+       4.8724593,
+       52.3711825
+      ],
+      [
+       4.8724464,
+       52.3711602
+      ],
+      [
+       4.8725439,
+       52.3711505
+      ],
+      [
+       4.8726126,
+       52.3711437
+      ],
+      [
+       4.8726584,
+       52.3711392
+      ],
+      [
+       4.8726896,
+       52.3711361
+      ],
+      [
+       4.8726975,
+       52.3711353
+      ],
+      [
+       4.8727123,
+       52.3711913
+      ],
+      [
+       4.8726732,
+       52.3711952
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8726512,
+       52.3711399
+      ],
+      [
+       4.8724464,
+       52.3711602
+      ],
+      [
+       4.8724455,
+       52.3711587
+      ],
+      [
+       4.8724208,
+       52.3711065
+      ],
+      [
+       4.8726294,
+       52.3710859
+      ],
+      [
+       4.8726367,
+       52.3710852
+      ],
+      [
+       4.8726751,
+       52.3710814
+      ],
+      [
+       4.8726896,
+       52.3711361
+      ],
+      [
+       4.8726512,
+       52.3711399
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8726294,
+       52.3710859
+      ],
+      [
+       4.8724208,
+       52.3711065
+      ],
+      [
+       4.8723983,
+       52.3710593
+      ],
+      [
+       4.8726167,
+       52.3710377
+      ],
+      [
+       4.8726294,
+       52.3710859
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8726427,
+       52.3710347
+      ],
+      [
+       4.8726428,
+       52.3710351
+      ],
+      [
+       4.8726167,
+       52.3710377
+      ],
+      [
+       4.8723983,
+       52.3710593
+      ],
+      [
+       4.8723744,
+       52.3710036
+      ],
+      [
+       4.8725873,
+       52.3709825
+      ],
+      [
+       4.8725945,
+       52.3709818
+      ],
+      [
+       4.8726277,
+       52.3709779
+      ],
+      [
+       4.8726427,
+       52.3710347
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8725873,
+       52.3709825
+      ],
+      [
+       4.8723744,
+       52.3710036
+      ],
+      [
+       4.8723533,
+       52.3709513
+      ],
+      [
+       4.8725515,
+       52.3709317
+      ],
+      [
+       4.8725733,
+       52.3709295
+      ],
+      [
+       4.8725873,
+       52.3709825
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8725515,
+       52.3709317
+      ],
+      [
+       4.8723533,
+       52.3709513
+      ],
+      [
+       4.8723358,
+       52.3708993
+      ],
+      [
+       4.8725358,
+       52.3708795
+      ],
+      [
+       4.8725515,
+       52.3709317
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8725358,
+       52.3708795
+      ],
+      [
+       4.8723358,
+       52.3708993
+      ],
+      [
+       4.8723211,
+       52.3708455
+      ],
+      [
+       4.8725197,
+       52.3708258
+      ],
+      [
+       4.8725358,
+       52.3708795
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "dac-67-81",
+  "name": "Da Costakade 67-81",
+  "modelUrl": "./models/dac-67-81.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012166084",
+   "NL.IMBAG.Pand.0363100012164050",
+   "NL.IMBAG.Pand.0363100012164129",
+   "NL.IMBAG.Pand.0363100012157742",
+   "NL.IMBAG.Pand.0363100012161828",
+   "NL.IMBAG.Pand.0363100012154205",
+   "NL.IMBAG.Pand.0363100012164499",
+   "NL.IMBAG.Pand.0363100012156172"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87241292,
+    52.37080907
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 52.3,
+   "widthMetres": 16.9
+  },
+  "surveyed": {
+   "anchor": [
+    4.87241292,
+    52.37080907
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 19.5,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1902,
+  "materialOverrides": {
+   "brick": "#8f6453",
+   "greyBrick": "#715d54",
+   "sandstone": "#9a7461",
+   "red": "#85543f",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#e4e1d6",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#7b4632",
+   "copper": "#55565a",
+   "stone": "#a5a49c",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#a3806c",
+   "glass": "#3b4448",
+   "blue": "#454c4c"
+  },
+  "attribution": {
+   "title": "Da Costakade 67-81 (1902)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8725197,
+       52.3708258
+      ],
+      [
+       4.8723211,
+       52.3708455
+      ],
+      [
+       4.8723073,
+       52.3707922
+      ],
+      [
+       4.8725037,
+       52.3707727
+      ],
+      [
+       4.8725197,
+       52.3708258
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8725109,
+       52.370772
+      ],
+      [
+       4.8725037,
+       52.3707727
+      ],
+      [
+       4.8723073,
+       52.3707922
+      ],
+      [
+       4.8722974,
+       52.3707385
+      ],
+      [
+       4.872495,
+       52.370719
+      ],
+      [
+       4.8725109,
+       52.370772
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8725022,
+       52.3707182
+      ],
+      [
+       4.872495,
+       52.370719
+      ],
+      [
+       4.8722974,
+       52.3707385
+      ],
+      [
+       4.8722875,
+       52.3706843
+      ],
+      [
+       4.8724861,
+       52.3706645
+      ],
+      [
+       4.8725022,
+       52.3707182
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8724861,
+       52.3706645
+      ],
+      [
+       4.8722875,
+       52.3706843
+      ],
+      [
+       4.8722824,
+       52.3706306
+      ],
+      [
+       4.8724702,
+       52.370612
+      ],
+      [
+       4.8724861,
+       52.3706645
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8724702,
+       52.370612
+      ],
+      [
+       4.8722824,
+       52.3706306
+      ],
+      [
+       4.872277,
+       52.3705763
+      ],
+      [
+       4.8724542,
+       52.3705587
+      ],
+      [
+       4.8724702,
+       52.370612
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8724614,
+       52.3705579
+      ],
+      [
+       4.8724542,
+       52.3705587
+      ],
+      [
+       4.872277,
+       52.3705763
+      ],
+      [
+       4.8722758,
+       52.3705136
+      ],
+      [
+       4.8724477,
+       52.3705124
+      ],
+      [
+       4.8724614,
+       52.3705579
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8724477,
+       52.3705124
+      ],
+      [
+       4.8722758,
+       52.3705136
+      ],
+      [
+       4.8722758,
+       52.3704517
+      ],
+      [
+       4.8722765,
+       52.3704517
+      ],
+      [
+       4.8724306,
+       52.3704556
+      ],
+      [
+       4.8724477,
+       52.3705124
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8725138,
+       52.3704273
+      ],
+      [
+       4.8724862,
+       52.3704694
+      ],
+      [
+       4.8724306,
+       52.3704556
+      ],
+      [
+       4.8722765,
+       52.3704517
+      ],
+      [
+       4.8722808,
+       52.3703891
+      ],
+      [
+       4.8722799,
+       52.3703881
+      ],
+      [
+       4.8722809,
+       52.3703876
+      ],
+      [
+       4.8723118,
+       52.3703755
+      ],
+      [
+       4.8723128,
+       52.3703766
+      ],
+      [
+       4.8724589,
+       52.3704127
+      ],
+      [
+       4.8724583,
+       52.3704136
+      ],
+      [
+       4.8725138,
+       52.3704273
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "dac-83-87",
+  "name": "Da Costakade 83-87",
+  "modelUrl": "./models/dac-83-87.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012153319",
+   "NL.IMBAG.Pand.0363100012161223",
+   "NL.IMBAG.Pand.0363100012156171",
+   "NL.IMBAG.Pand.0363100012156735",
+   "NL.IMBAG.Pand.0363100012158443",
+   "NL.IMBAG.Pand.0363100012161304",
+   "NL.IMBAG.Pand.0363100012166335"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87244424,
+    52.37024042
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 45.5,
+   "widthMetres": 22
+  },
+  "surveyed": {
+   "anchor": [
+    4.87244424,
+    52.37024042
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 19.5,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1903,
+  "materialOverrides": {
+   "brick": "#8f6453",
+   "greyBrick": "#715d54",
+   "sandstone": "#9a7461",
+   "red": "#85543f",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#e4e1d6",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#7b4632",
+   "copper": "#55565a",
+   "stone": "#a5a49c",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#a3806c",
+   "glass": "#3b4448",
+   "blue": "#454c4c"
+  },
+  "attribution": {
+   "title": "Da Costakade 83-87 (1903)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8725501,
+       52.3702352
+      ],
+      [
+       4.8725193,
+       52.3702819
+      ],
+      [
+       4.8724635,
+       52.3702681
+      ],
+      [
+       4.8724629,
+       52.3702689
+      ],
+      [
+       4.8723027,
+       52.3702295
+      ],
+      [
+       4.872317,
+       52.3701779
+      ],
+      [
+       4.8724943,
+       52.3702214
+      ],
+      [
+       4.8725501,
+       52.3702352
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8724943,
+       52.3702214
+      ],
+      [
+       4.872317,
+       52.3701779
+      ],
+      [
+       4.872332,
+       52.3701264
+      ],
+      [
+       4.8725256,
+       52.3701739
+      ],
+      [
+       4.8724943,
+       52.3702214
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8725573,
+       52.3701258
+      ],
+      [
+       4.8725256,
+       52.3701739
+      ],
+      [
+       4.872332,
+       52.3701264
+      ],
+      [
+       4.8723493,
+       52.3700747
+      ],
+      [
+       4.8725437,
+       52.3701224
+      ],
+      [
+       4.8725573,
+       52.3701258
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8725749,
+       52.3700751
+      ],
+      [
+       4.8725437,
+       52.3701224
+      ],
+      [
+       4.8723493,
+       52.3700747
+      ],
+      [
+       4.8723662,
+       52.3700239
+      ],
+      [
+       4.8725612,
+       52.3700718
+      ],
+      [
+       4.8725749,
+       52.3700751
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.872593,
+       52.3700236
+      ],
+      [
+       4.8725612,
+       52.3700718
+      ],
+      [
+       4.8723662,
+       52.3700239
+      ],
+      [
+       4.872387,
+       52.369973
+      ],
+      [
+       4.8725794,
+       52.3700203
+      ],
+      [
+       4.872593,
+       52.3700236
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8726112,
+       52.369972
+      ],
+      [
+       4.8725794,
+       52.3700203
+      ],
+      [
+       4.872387,
+       52.369973
+      ],
+      [
+       4.8724078,
+       52.369922
+      ],
+      [
+       4.8725976,
+       52.3699686
+      ],
+      [
+       4.8726112,
+       52.369972
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8725976,
+       52.3699686
+      ],
+      [
+       4.8724079,
+       52.369922
+      ],
+      [
+       4.8724325,
+       52.3698724
+      ],
+      [
+       4.8726292,
+       52.3699207
+      ],
+      [
+       4.8725976,
+       52.3699686
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "dac-91-95",
+  "name": "Da Costakade 91-95",
+  "modelUrl": "./models/dac-91-95.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012159032",
+   "NL.IMBAG.Pand.0363100012160415",
+   "NL.IMBAG.Pand.0363100012166736",
+   "NL.IMBAG.Pand.0363100012166397"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87257742,
+    52.36977295
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 38.3,
+   "widthMetres": 23.6
+  },
+  "surveyed": {
+   "anchor": [
+    4.87257742,
+    52.36977295
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 19.5,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1903,
+  "materialOverrides": {
+   "brick": "#8f6453",
+   "greyBrick": "#715d54",
+   "sandstone": "#9a7461",
+   "red": "#85543f",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#e4e1d6",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#7b4632",
+   "copper": "#55565a",
+   "stone": "#a5a49c",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#a3806c",
+   "glass": "#3b4448",
+   "blue": "#454c4c"
+  },
+  "attribution": {
+   "title": "Da Costakade 91-95 (1903)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.872679,
+       52.3698212
+      ],
+      [
+       4.8724934,
+       52.3697751
+      ],
+      [
+       4.8724848,
+       52.3697731
+      ],
+      [
+       4.8725183,
+       52.3697237
+      ],
+      [
+       4.8727116,
+       52.3697717
+      ],
+      [
+       4.872679,
+       52.3698212
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8727116,
+       52.3697717
+      ],
+      [
+       4.8725183,
+       52.3697237
+      ],
+      [
+       4.8725495,
+       52.3696765
+      ],
+      [
+       4.8727426,
+       52.3697246
+      ],
+      [
+       4.8727116,
+       52.3697717
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8728325,
+       52.3696916
+      ],
+      [
+       4.872801,
+       52.3697391
+      ],
+      [
+       4.8727426,
+       52.3697246
+      ],
+      [
+       4.8725495,
+       52.3696765
+      ],
+      [
+       4.8725529,
+       52.3696728
+      ],
+      [
+       4.8725539,
+       52.3696731
+      ],
+      [
+       4.8725846,
+       52.3696298
+      ],
+      [
+       4.8725856,
+       52.3696301
+      ],
+      [
+       4.8726678,
+       52.3696506
+      ],
+      [
+       4.872751,
+       52.3696713
+      ],
+      [
+       4.8728325,
+       52.3696916
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8726678,
+       52.3696506
+      ],
+      [
+       4.8725856,
+       52.3696301
+      ],
+      [
+       4.8726839,
+       52.3694839
+      ],
+      [
+       4.8727113,
+       52.3694773
+      ],
+      [
+       4.8727121,
+       52.3694779
+      ],
+      [
+       4.8727127,
+       52.3694769
+      ],
+      [
+       4.8727731,
+       52.3694919
+      ],
+      [
+       4.8726678,
+       52.3696506
+      ]
+     ]
+    ]
+   ]
+  }
  }
 ]

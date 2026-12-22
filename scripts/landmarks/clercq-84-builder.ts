@@ -45,7 +45,7 @@ function doors(p: Pen, holes: Pt[][], k: Look, t: number, s: Floor, o: {w?: numb
   balcony(p, k, {t, w: o.wide, top: s.floor, corbel: 'bracket'});
 }
 
-export interface Gable {l: number; r: number; shoulder: number; line: Pt[]; lights: (attic: Pt[][]) => void; hoist?: number; coping?: Col}
+export interface Gable {l: number; r: number; shoulder: number; line: Pt[]; lights: (attic: Pt[][]) => void; hoist?: number; coping?: Col; /** where its highest point stands, halfway by default */ peak?: number}
 /** Gable outlines between l and r: a point, a bell, a stepped crown. */
 export const point = (l: number, r: number, sh: number, top: number, e = E): Pt[] => [[l, e], [l, sh], [(l + r) / 2 - 0.16, top], [(l + r) / 2 + 0.16, top], [r, sh], [r, e]];
 const bell = (l: number, r: number, sh: number, top: number): Pt[] => { const m = (l + r) / 2, h = (r - l) / 2; return [[l, E], [l, sh - 0.5], ...([[0.86, sh], [0.66, sh + 0.45], [0.58, sh + 0.8], [0.2, top - 0.25], [0, top]] as Pt[]).flatMap(([u, y]) => u ? [[m - u * h, y] as Pt] : [[m, y] as Pt]), ...([[0.2, top - 0.25], [0.58, sh + 0.8], [0.66, sh + 0.45], [0.86, sh]] as Pt[]).map(([u, y]) => [m + u * h, y] as Pt), [r, sh - 0.5], [r, E]]; };
@@ -66,11 +66,12 @@ export function finish(p: Pen, holes: Pt[][], o: Rest) {
   for (const q of o.gables ?? []) {
     const own = attic.filter(h => h[0][0] > q.l && h[0][0] < q.r);
     gable(p, k, {top: q.line, foot: Math.min(e - 0.8, ...own.flat().map(v => v[1] - 0.15)), holes: own, coping: q.coping ?? STONE, ...(q.hoist ? {hoist: {t: (q.l + q.r) / 2, y: q.hoist}} : {})});
-    const y = q.line[1][1];
+    const y = q.line[1][1], yr = q.line[q.line.length - 2][1];
     // cheeks and the roof behind, up to the ridge
-    p.quad([q.l, e - 0.2, -2.2], [q.l, e - 0.2, 0], [q.l, y, 0], [q.l, y, -2.2], k.wall); p.quad([q.r, e - 0.2, 0], [q.r, e - 0.2, -2.2], [q.r, y, -2.2], [q.r, y, 0], k.wall);
-    const m = (q.l + q.r) / 2, ridge = Math.max(...q.line.map(v => v[1])) - 0.35;
-    p.quad([q.l, y, -0.3], [m, ridge, -0.3], [m, ridge, -2.2], [q.l, y, -2.2], 'slate'); p.quad([m, ridge, -0.3], [q.r, y, -0.3], [q.r, y, -2.2], [m, ridge, -2.2], 'slate');
+    p.quad([q.l, e - 0.2, -2.2], [q.l, e - 0.2, 0], [q.l, y, 0], [q.l, y, -2.2], k.wall); p.quad([q.r, e - 0.2, 0], [q.r, e - 0.2, -2.2], [q.r, yr, -2.2], [q.r, yr, 0], k.wall);
+    const m = q.peak ?? (q.l + q.r) / 2, ridge = Math.max(...q.line.map(v => v[1])) - 0.35;
+    if (m > q.l + 0.05) p.quad([q.l, y, -0.3], [m, ridge, -0.3], [m, ridge, -2.2], [q.l, y, -2.2], 'slate');
+    if (m < q.r - 0.05) p.quad([m, ridge, -0.3], [q.r, yr, -0.3], [q.r, yr, -2.2], [m, ridge, -2.2], 'slate');
   }
   for (const [t0, t1] of spans) {
     if (o.lip) o.lip(p, t0, t1); else if (o.terra) brickEaves(p, {...k, trim: TRIM, arch: TERRA}, t0, t1, e, 0.5); else eaves(p, t0, t1, e);

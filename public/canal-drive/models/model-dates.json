@@ -97,8 +97,8 @@
       "dateSource": "asset-update"
     },
     "adr-118-132.lod1": {
-      "updatedAt": "2026-12-22T15:59:57.517Z",
-      "version": "f1d9039c8d994abd",
+      "updatedAt": "2026-12-22T16:16:54.441Z",
+      "version": "6ff57a659b06fb6a",
       "dateSource": "asset-update"
     },
     "adr-118-132.lod2": {
@@ -127,13 +127,13 @@
       "dateSource": "asset-update"
     },
     "adr-134-146.lod1": {
-      "updatedAt": "2026-12-22T15:59:57.609Z",
-      "version": "48372b1565a380ce",
+      "updatedAt": "2026-12-22T16:16:54.545Z",
+      "version": "b014313d347a3afa",
       "dateSource": "asset-update"
     },
     "adr-134-146.lod2": {
-      "updatedAt": "2026-12-22T16:15:30.621Z",
-      "version": "230c40b9c8292461",
+      "updatedAt": "2026-12-22T16:16:59.069Z",
+      "version": "1c75ae61f40d984f",
       "dateSource": "asset-update"
     },
     "adr-139-149": {
@@ -442,8 +442,8 @@
       "dateSource": "asset-update"
     },
     "adr-98-116.lod1": {
-      "updatedAt": "2026-12-22T15:59:57.417Z",
-      "version": "92f179af1a1335be",
+      "updatedAt": "2026-12-22T16:16:54.333Z",
+      "version": "6985dc87e72e7c1c",
       "dateSource": "asset-update"
     },
     "adr-98-116.lod2": {
@@ -457,8 +457,8 @@
       "dateSource": "asset-update"
     },
     "adr-99-109.lod1": {
-      "updatedAt": "2026-12-22T15:59:56.937Z",
-      "version": "9b2284d75f54b2a2",
+      "updatedAt": "2026-12-22T16:16:54.209Z",
+      "version": "7bf0eee7183f7166",
       "dateSource": "asset-update"
     },
     "adr-99-109.lod2": {
@@ -2619,6 +2619,26 @@
     "da-costakade-49.lod1": {
       "updatedAt": "2026-12-14T18:15:30.890Z",
       "version": "927b1249725e98c5",
+      "dateSource": "asset-update"
+    },
+    "dac-53-65": {
+      "updatedAt": "2026-12-22T16:28:17.393Z",
+      "version": "8ada4b847f6efd02",
+      "dateSource": "asset-update"
+    },
+    "dac-67-81": {
+      "updatedAt": "2026-12-22T16:28:17.573Z",
+      "version": "abe1e39a10ba7696",
+      "dateSource": "asset-update"
+    },
+    "dac-83-87": {
+      "updatedAt": "2026-12-22T16:28:17.689Z",
+      "version": "3df2ee62318b83cd",
+      "dateSource": "asset-update"
+    },
+    "dac-91-95": {
+      "updatedAt": "2026-12-22T16:28:17.765Z",
+      "version": "6356e86846947795",
       "dateSource": "asset-update"
     },
     "dageraad": {
@@ -14709,6 +14729,26 @@
     "zaandammerplein-blok-c-houtrijk.lod2": {
       "updatedAt": "2026-12-07T22:13:43.546Z",
       "version": "a1af1672d49d3572",
+      "dateSource": "asset-update"
+    },
+    "zee-27-41": {
+      "updatedAt": "2026-12-22T16:23:57.541Z",
+      "version": "76ee7ec4e1cb825f",
+      "dateSource": "asset-update"
+    },
+    "zee-43-49": {
+      "updatedAt": "2026-12-22T16:23:57.713Z",
+      "version": "ec196f5d700f8154",
+      "dateSource": "asset-update"
+    },
+    "zee-56-68": {
+      "updatedAt": "2026-12-22T16:23:57.893Z",
+      "version": "1b00904ff8867ece",
+      "dateSource": "asset-update"
+    },
+    "zee-72-82": {
+      "updatedAt": "2026-12-22T16:23:58.061Z",
+      "version": "765fced96c8bed24",
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-59-109": {

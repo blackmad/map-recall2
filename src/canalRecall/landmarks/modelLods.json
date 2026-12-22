@@ -12804,5 +12804,113 @@
    "triangles": 307,
    "cap": 320
   }
+ },
+ "zee-27-41": {
+  "sourceHash": "76ee7ec4e1cb825f",
+  "buildVersion": 3,
+  "bytes": 186900,
+  "triangles": 11624,
+  "far": true,
+  "lod2": {
+   "sourceHash": "76ee7ec4e1cb825f",
+   "buildVersion": 6,
+   "bytes": 11696,
+   "triangles": 337,
+   "cap": 320
+  }
+ },
+ "zee-43-49": {
+  "sourceHash": "ec196f5d700f8154",
+  "buildVersion": 2,
+  "bytes": 93708,
+  "triangles": 4774,
+  "lod2": {
+   "sourceHash": "ec196f5d700f8154",
+   "buildVersion": 6,
+   "bytes": 12072,
+   "triangles": 309,
+   "cap": 320
+  }
+ },
+ "zee-56-68": {
+  "sourceHash": "1b00904ff8867ece",
+  "buildVersion": 3,
+  "bytes": 144072,
+  "triangles": 8384,
+  "far": true,
+  "lod2": {
+   "sourceHash": "1b00904ff8867ece",
+   "buildVersion": 6,
+   "bytes": 12096,
+   "triangles": 309,
+   "cap": 320
+  }
+ },
+ "zee-72-82": {
+  "sourceHash": "765fced96c8bed24",
+  "buildVersion": 3,
+  "bytes": 129616,
+  "triangles": 7328,
+  "far": true,
+  "lod2": {
+   "sourceHash": "765fced96c8bed24",
+   "buildVersion": 6,
+   "bytes": 10640,
+   "triangles": 237,
+   "cap": 320
+  }
+ },
+ "dac-53-65": {
+  "sourceHash": "8ada4b847f6efd02",
+  "buildVersion": 2,
+  "bytes": 115176,
+  "triangles": 5747,
+  "lod2": {
+   "sourceHash": "8ada4b847f6efd02",
+   "buildVersion": 6,
+   "bytes": 12512,
+   "triangles": 315,
+   "cap": 320
+  }
+ },
+ "dac-67-81": {
+  "sourceHash": "abe1e39a10ba7696",
+  "buildVersion": 3,
+  "bytes": 151684,
+  "triangles": 8349,
+  "far": true,
+  "lod2": {
+   "sourceHash": "abe1e39a10ba7696",
+   "buildVersion": 6,
+   "bytes": 11600,
+   "triangles": 300,
+   "cap": 320
+  }
+ },
+ "dac-83-87": {
+  "sourceHash": "3df2ee62318b83cd",
+  "buildVersion": 2,
+  "bytes": 112164,
+  "triangles": 5496,
+  "lod2": {
+   "sourceHash": "3df2ee62318b83cd",
+   "buildVersion": 6,
+   "bytes": 11012,
+   "triangles": 303,
+   "cap": 320
+  }
+ },
+ "dac-91-95": {
+  "sourceHash": "6356e86846947795",
+  "buildVersion": 2,
+  "bytes": 93416,
+  "triangles": 4328,
+  "lod2": {
+   "sourceHash": "6356e86846947795",
+   "buildVersion": 6,
+   "bytes": 12564,
+   "triangles": 315,
+   "cap": 320
+  }
  }
 }

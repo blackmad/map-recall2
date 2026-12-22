@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "zee-56-68",
+ "pand": "0363100012119301",
+ "brief": "scripts/landmarks/zeeburgerdijk-builder.ts",
+ "signature": [
+  "street-gables",
+  "narrow-stair-windows",
+  "stone-corner-blocks",
+  "white-hoist-dormers",
+  "iron-balconies",
+  "paired-front-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 359,
+   "lengthM": 43.3,
+   "centre": [
+    4.9345051,
+    52.3659757
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_13-53-26_00526",
+   "capturedAt": "2025-09-26T14:05:23Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "low pointed gables shared by two houses",
+     "approxSizeM": [
+      3.6,
+      2.8
+     ],
+     "seenIn": "recording_2025-09-26_13-53-26_00526",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "narrow-stair-windows",
+     "kind": "other",
+     "where": "pairs of narrow windows over the front doors under one stone lintel",
+     "approxSizeM": [
+      1.4,
+      2.0
+     ],
+     "seenIn": "recording_2025-09-26_13-53-26_00526",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "stone-corner-blocks",
+     "kind": "other",
+     "where": "pale stone blocks at the upper corners of the windows",
+     "approxSizeM": [
+      0.2,
+      0.5
+     ],
+     "seenIn": "recording_2025-09-26_13-53-26_00526",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-hoist-dormers",
+     "kind": "other",
+     "where": "white dormers with a flat top",
+     "approxSizeM": [
+      1.2,
+      1.4
+     ],
+     "seenIn": "recording_2025-09-26_13-53-26_00526",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-09-26_13-53-26_00526",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "paired-front-doors",
+     "kind": "other",
+     "where": "pairs of wooden front doors with a light above",
+     "approxSizeM": [
+      1.6,
+      2.8
+     ],
+     "seenIn": "recording_2025-09-26_13-53-26_00526",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts doors"
+    }
+   ]
+  }
+ ]
+}

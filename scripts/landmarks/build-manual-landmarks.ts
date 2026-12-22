@@ -512,7 +512,7 @@ import {buildClercqRow} from './clercq-row-builder';
 import {buildClercq95Row} from './clercq-95-builder';
 import {buildClercq79Row} from './clercq-79-builder';
 import {buildClercq111Row} from './clercq-111-builder';
-import {ADMIRAAL} from './admiraal-builder';
+import {ROWS_1910} from './rows-1910';
 import {buildClercq1Row, buildClercq17Row, buildClercq29Row, buildClercq43Row, buildClercq59Row} from './clercq-odd-builder';
 import {buildClercq110Row, buildClercq126Row} from './clercq-110-builder';
 import {buildClercq42Row} from './clercq-42-builder';
@@ -1751,7 +1751,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if((LOOGMAN_IDS as readonly string[]).includes(id))buildLoogman(id)(w,d,helpers);
     else if((LAMMERS_IDS as readonly string[]).includes(id))buildLammers(id)(w,d,helpers);
     else if((LOOY_IDS as readonly string[]).includes(id))buildLooy(id)(w,d,helpers);
-    else if(id in ADMIRAAL)ADMIRAAL[id](w,d,helpers);
+    else if(id in ROWS_1910)ROWS_1910[id](w,d,helpers);
     else if(id==='clercq-24-40')buildClercqRow(w,d,helpers);
     else if(id==='clercq-84-94')buildClercq84Row(w,d,helpers);
     else if(id==='clercq-96-108')buildClercq96Row(w,d,helpers);
