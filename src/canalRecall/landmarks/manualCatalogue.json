@@ -312303,5 +312303,336 @@
     ]
    ]
   }
+ },
+ {
+  "id": "herengracht-373-377",
+  "name": "Herengracht 373-377",
+  "modelUrl": "./models/herengracht-373-377.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012171736",
+   "NL.IMBAG.Pand.0363100012171735",
+   "NL.IMBAG.Pand.0363100012171734"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88718397,
+    52.36862388
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 18.9,
+   "widthMetres": 13.5
+  },
+  "surveyed": {
+   "anchor": [
+    4.88718397,
+    52.36862388
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012171736 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 17.5,
+  "galleryView": {
+   "yawDeg": -88,
+   "pitchDeg": 10
+  },
+  "bagYear": 1885,
+  "materialOverrides": {
+   "concrete": "#8e8b85",
+   "stone": "#e9e4d6",
+   "frame": "#ece8de",
+   "dark": "#25282a",
+   "slate": "#4b4644",
+   "gold": "#2b2d2e",
+   "glass": "#4e5f68",
+   "brick": "#6e5a51",
+   "ochre": "#76503f",
+   "red": "#6a4630"
+  },
+  "attribution": {
+   "title": "Herengracht 373-377",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8872491,
+       52.3686245
+      ],
+      [
+       4.8872506,
+       52.3686466
+      ],
+      [
+       4.8872203,
+       52.3686459
+      ],
+      [
+       4.8871944,
+       52.3686431
+      ],
+      [
+       4.8871441,
+       52.368639
+      ],
+      [
+       4.887069,
+       52.3686328
+      ],
+      [
+       4.8870662,
+       52.3685832
+      ],
+      [
+       4.8872163,
+       52.3685989
+      ],
+      [
+       4.8872168,
+       52.3686028
+      ],
+      [
+       4.8872129,
+       52.3686221
+      ],
+      [
+       4.8872491,
+       52.3686245
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8872509,
+       52.3686047
+      ],
+      [
+       4.8872168,
+       52.3686028
+      ],
+      [
+       4.8872163,
+       52.3685989
+      ],
+      [
+       4.8870662,
+       52.3685832
+      ],
+      [
+       4.8870635,
+       52.3685358
+      ],
+      [
+       4.8872486,
+       52.3685569
+      ],
+      [
+       4.8872523,
+       52.36856
+      ],
+      [
+       4.8872509,
+       52.3686047
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8872581,
+       52.3685286
+      ],
+      [
+       4.8872486,
+       52.3685569
+      ],
+      [
+       4.8870635,
+       52.3685358
+      ],
+      [
+       4.8870601,
+       52.3684763
+      ],
+      [
+       4.8872581,
+       52.3685286
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "singel-420-424",
+  "name": "Singel 420-424 with the Heisteeg",
+  "modelUrl": "./models/singel-420-424.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012253902",
+   "NL.IMBAG.Pand.0363100012171808",
+   "NL.IMBAG.Pand.0363100012171817"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88754501,
+    52.36840483
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 26,
+   "widthMetres": 27.2
+  },
+  "surveyed": {
+   "anchor": [
+    4.88754501,
+    52.36840483
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012253902 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 16.5,
+  "galleryView": {
+   "yawDeg": 54,
+   "pitchDeg": 10
+  },
+  "bagYear": 1700,
+  "materialOverrides": {
+   "concrete": "#8e8b85",
+   "stone": "#e9e4d6",
+   "frame": "#ece8de",
+   "dark": "#25282a",
+   "slate": "#57483f",
+   "gold": "#2b2d2e",
+   "glass": "#4e5f68",
+   "brick": "#6e5a51",
+   "pink": "#cfc09b",
+   "bronze": "#453d39",
+   "red": "#6b3038"
+  },
+  "attribution": {
+   "title": "Singel 420-424 with the Heisteeg",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8874236,
+       52.368393
+      ],
+      [
+       4.8874666,
+       52.3683468
+      ],
+      [
+       4.8876709,
+       52.3684199
+      ],
+      [
+       4.887619,
+       52.3684596
+      ],
+      [
+       4.8874236,
+       52.368393
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8872719,
+       52.3684502
+      ],
+      [
+       4.8873643,
+       52.3683102
+      ],
+      [
+       4.8874666,
+       52.3683468
+      ],
+      [
+       4.8874235,
+       52.368393
+      ],
+      [
+       4.887619,
+       52.3684596
+      ],
+      [
+       4.8875729,
+       52.3684982
+      ],
+      [
+       4.8874238,
+       52.3684473
+      ],
+      [
+       4.8873853,
+       52.3684342
+      ],
+      [
+       4.8873725,
+       52.3684478
+      ],
+      [
+       4.8873462,
+       52.3684762
+      ],
+      [
+       4.8872719,
+       52.3684502
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8875729,
+       52.3684982
+      ],
+      [
+       4.8875532,
+       52.3685267
+      ],
+      [
+       4.887541,
+       52.3685444
+      ],
+      [
+       4.8873462,
+       52.3684762
+      ],
+      [
+       4.8873725,
+       52.3684478
+      ],
+      [
+       4.887411,
+       52.368461
+      ],
+      [
+       4.8874238,
+       52.3684473
+      ],
+      [
+       4.8875729,
+       52.3684982
+      ]
+     ]
+    ]
+   ]
+  }
  }
 ]

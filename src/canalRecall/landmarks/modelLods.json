@@ -12759,5 +12759,31 @@
    "triangles": 320,
    "cap": 320
   }
+ },
+ "herengracht-373-377": {
+  "sourceHash": "29652f494cbdbc5e",
+  "buildVersion": 2,
+  "bytes": 30204,
+  "triangles": 1169,
+  "lod2": {
+   "sourceHash": "29652f494cbdbc5e",
+   "buildVersion": 6,
+   "bytes": 11056,
+   "triangles": 320,
+   "cap": 320
+  }
+ },
+ "singel-420-424": {
+  "sourceHash": "9a525041cd20d1b3",
+  "buildVersion": 2,
+  "bytes": 46820,
+  "triangles": 1996,
+  "lod2": {
+   "sourceHash": "9a525041cd20d1b3",
+   "buildVersion": 6,
+   "bytes": 10852,
+   "triangles": 319,
+   "cap": 320
+  }
  }
 }
