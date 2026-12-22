@@ -13,7 +13,15 @@
         {
           "src": "whats-new/2026-12-22-roof-parts-daguerrestraat-before.jpg",
           "alt": "A brick block with one flat roof on a street corner",
-          "caption": "Daguerrestraat — Before"
+          "caption": "Daguerrestraat — Before",
+          "guard": {
+            "target": [
+              0.29,
+              0.03,
+              0.12,
+              0.15
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-22-roof-parts-daguerrestraat-after.jpg",
@@ -23,7 +31,15 @@
         {
           "src": "whats-new/2026-12-22-roof-parts-rozengracht-before.jpg",
           "alt": "A row of shops under one long, level brick front",
-          "caption": "Rozengracht — Before"
+          "caption": "Rozengracht — Before",
+          "guard": {
+            "target": [
+              0.41,
+              0.02,
+              0.28,
+              0.3
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-22-roof-parts-rozengracht-after.jpg",
