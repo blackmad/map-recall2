@@ -194,6 +194,10 @@ export type TemplateLook = {
   fascia: string; letters: string;
   /** The word on the fascia; `name` uses the POI's name (staged with the extract), else no lettering. */
   word?: string | 'name';
+  /** A fixed-word look that letters the row's own name when it has one, the fixed word only when it has none
+   *  (souvenir: Star Souvenirs, Kruithof Souvenirs and SVNRS each read as themselves; a nameless one still reads
+   *  SOUVENIRS). Before, every souvenir front in the city lettered SOUVENIRS, named or not (lane souvenir-fronts 2026-12-22). */
+  ownName?: true;
   content: Content;
   /** Lit interior: the content draws in lit (unshaded) colours. */
   lit: boolean;
@@ -296,7 +300,7 @@ const LOOKS_N: Record<RetailTemplate, TemplateLook> = {
   cheese: { fascia: '#f2c230', letters: '#3b2a12', word: 'KAAS', content: 'cheese', lit: true },
   waffle: { fascia: '#ff6fa8', letters: '#ffffff', word: 'name', content: 'waffles', lit: true },
   pancake: { fascia: '#7a1f12', letters: '#f3e7c9', word: 'name', content: 'curtains', lit: true, blade: '#c9a227', paneM: 1.2 },
-  souvenir: { fascia: '#c4161c', letters: '#ffffff', word: 'SOUVENIRS', content: 'souvenirs', lit: true, pavement: 'racks' },
+  souvenir: { fascia: '#c4161c', letters: '#ffffff', word: 'SOUVENIRS', ownName: true, content: 'souvenirs', lit: true, pavement: 'racks' },
   books: { fascia: '#1e382e', letters: '#f4ede0', word: 'name', content: 'books', lit: true, frame: '#22362e', pavement: 'boards' },
   tobacco: { fascia: '#6e1216', letters: '#ffd200', word: 'TABAK LOTTO', content: 'placards', lit: true, blade: '#1a3a8f', doorM: 0.8, frame: '#2a2420' },
   phone: { fascia: '#1d1d1b', letters: '#ffdd00', word: 'PHONE', content: 'stickers', lit: true },
@@ -393,10 +397,11 @@ export const signText = (word: string): string => ownWords(word.split(/\s+/).fil
 /**
  * The board's lettering: a 'name' look letters the row's word, any other look its fixed word (GELATO). `ownWord` (a stale
  * row's successor under `?shopStale=1`, shopfronts.ts) letters the row's own word on a fixed-word look too, so Jan
- * Pieter IJsje reads as itself rather than GELATO; without a word the fixed word stays.
+ * Pieter IJsje reads as itself rather than GELATO; without a word the fixed word stays. An `ownName` look does the
+ * same for every row that has a name.
  */
 export function boardWord(look: TemplateLook, word: string | undefined, ownWord?: boolean): string | undefined {
-  return look.word === 'name' || (ownWord && word) ? (word ? signText(word) : word) : look.word;
+  return look.word === 'name' || ((ownWord || look.ownName) && word?.trim()) ? (word ? signText(word) : word) : look.word;
 }
 /** The lettering for a POI's name on a fascia: the block-letter alphabet's characters only (A-Z, 0-9, space), accents
  *  folded, generic words ("Coffeeshop", "Café") dropped, at most 14 characters; '' when nothing is left. */
