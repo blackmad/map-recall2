@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Today's shops on De Clercqstraat 79–109",
+      "text": "The other side of De Clercqstraat, between Kinkerstraat and the Wiltzanghlaan end, now shows today's shops. Golden Nails, WAXination and Personality replace an old Cuban restaurant name. Lyca Mobile has replaced a rotisserie, and Jinja Asian runs across nos. 79 and 81. The boarded-up shop at no. 97 is drawn empty.",
+      "where": [
+        4.86683,
+        52.37002
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-clercq-79-109-before.jpg",
+          "alt": "Old shop names on De Clercqstraat",
+          "caption": "De Clercqstraat 99–109 — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.3,
+              0.6,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-clercq-79-109-after.jpg",
+          "alt": "The same shops with today's names",
+          "caption": "De Clercqstraat 99–109 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Today's shops on De Clercqstraat",
       "text": "Several shops on De Clercqstraat between Da Costakade and Bilderdijkstraat had moved on. Cheech & Chong's now has its own front at no. 30, since IJscuypje moved to the corner. Stacks Deli has replaced Flowers & Powers, A & Meer sells bikes and vintage at no. 28, and Sunny Bites is at no. 26. The kitchen studio at 36–38 has just left, so its windows are empty.",
       "where": [

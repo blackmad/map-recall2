@@ -76,4 +76,19 @@ export const NOTE_FIXES: readonly NoteFix[] = [
     row: { template: 'takeaway', word: 'SUNNY BITES', at: [4.871627, 52.371352] } },
   { note: 'clercq-24-40', place: 'De Clercqstraat 24 (Stacks Deli)', pand: P('012156758'), why: 'panorama 2025-07-03: brown awning, Stacks DELI on the glass (Overture Stacks Deli, 24H); Flowers & Powers is gone',
     row: { template: 'deli', word: 'STACKS DELI' } },
+  // De Clercqstraat 79-109 (2026-12-22, for the block thread modelling these rows): its reads of the July 2025 panoramas and
+  // FSQ, checked by date. 87 Freddy Fryday, 95 Van 't Spit and 107 Aquarium Vintage were already right; 109 not checked.
+  { note: 'clercq-79-109', place: 'De Clercqstraat 79 (Jinja Asian)', pand: P('012086076'), why: 'FSQ "Jinja Asian", De Clercqstraat 79, 2026-11-06; one business over 79 and 81, keyed before to an old OSM outline (w276302812) the new model removes',
+    row: { template: 'asian', word: 'JINJA ASIAN', at: [4.867998, 52.370198] } },
+  { note: 'clercq-79-109', place: 'De Clercqstraat 81 (Jinja Asian)', pand: P('012125896'), why: 'the same restaurant as 79',
+    row: { template: 'asian', word: 'JINJA ASIAN', at: [4.867905, 52.370177] } },
+  { note: 'clercq-79-109', place: 'De Clercqstraat 83 (greengrocer)', pand: P('012114631'), why: 'panorama 2025-07: a greengrocer under a blue awning, name unread', row: { template: 'greengrocer', word: '' } },
+  { note: 'clercq-79-109', place: 'De Clercqstraat 85 (Lyca Mobile)', pand: P('012148915'), why: 'panorama 2025-07: a Lyca Mobile phone shop; ROTISSERIE has no dated source', row: { template: 'phone', word: 'LYCA MOBILE' } },
+  { note: 'clercq-79-109', place: 'De Clercqstraat 89 (tobacco and lottery)', pand: P('012138402'), why: 'panorama 2025-07: a tobacco and lottery shop, sign unread (Primera last listed 2022)', row: { template: 'tobacco', word: '' } },
+  { note: 'clercq-79-109', place: 'De Clercqstraat 91 (Pazzi)', pand: P('012141698'), why: 'FSQ "Pazzi" 2024-09-02; one dark grey cafe over 91 and 93 on the 2025-07 panorama', row: { template: 'eatery', word: 'PAZZI' } },
+  { note: 'clercq-79-109', place: 'De Clercqstraat 97 (vacant)', pand: P('012074050'), why: 'boarded up on the 2025-07 panorama; JunJun last listed 2023-10', row: { template: 'vacant', word: '' } },
+  { note: 'clercq-79-109', place: 'De Clercqstraat 99 (Golden Nails)', pand: P('012063125'), why: 'panorama 2025-06: Golden Nails', row: { template: 'beautySalon', word: 'GOLDEN NAILS' } },
+  { note: 'clercq-79-109', place: 'De Clercqstraat 101 (WAXination)', pand: P('012088314'), why: 'panorama 2025-06: WAXination; SABOR CUBANO has no dated source', row: { template: 'beautySalon', word: 'WAXINATION' } },
+  { note: 'clercq-79-109', place: 'De Clercqstraat 103 (Personality)', pand: P('012118921'), why: 'panorama 2025-06: Personality', row: { template: 'boutique', word: 'PERSONALITY' } },
+  { note: 'clercq-79-109', place: 'De Clercqstraat 105 (Fabus)', pand: P('012125629'), why: 'FSQ "Fabus", 2026-10-31', row: { template: 'famHoreca', word: 'FABUS' } },
 ];
