@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## The checks run on our own machines, and a landing needs their record (2026-12-22)
+
+David: "would it make more sense to have those checks be local checks and we enforce with local rules to keep the build green?" GitHub ran about
+six of our jobs at once, so a landing waited hours, and main had been red since 20 Dec without anything stopping the next merge.
+
+- **`npm run gate`** runs all six parts (the boot smoke test is a part now) on a committed checkout and writes one record per part under the git tree it
+  judged. Several machines can share a tree with `--part`. Records and remembered passes go through the project's shared folder (`GATE_SHARED`).
+- **`npm run gate:land`** is the rule: the head contains current main, every part has a record for exactly that tree, and nothing fails that main's own
+  record does not fail, down to the failing test. The merged tree is the judged tree, so the record becomes main's; after a green landing nothing may fail.
+  The pre-push hook asks it for any push to main.
+- **Memory:** the runner starts a unit only while the measured peaks of what runs fit the machine (`.cache/check-canal-memory.json`); several city-wide
+  ground checks at once ended a 15 GB container.
+- **GitHub** runs every part uncached at 01:00 UTC and on demand; frame counts are nightly too. Pages deploys on each push to main, as Cloudflare did.
+
 ## Main's checks green again: road decks that broke on 20 Dec (2026-12-22)
 
 Main was last fully green at 528aa2992 (19 Dec). Each red was a real fault or a check that could not finish; no limit was raised.
@@ -21,7 +35,7 @@ Main was last fully green at 528aa2992 (19 Dec). Each red was a real fault or a 
   `wayOnRiderLevel` which ways are at the rider's height; undefined read as none, and the bike could not leave the way it started on. It answers true now.
 - **Nightly bridge sweep** (red since 14 Dec): one drive ended aboard the Prins Hendrikkade ferry and the next 13 bridges were driven by a boat on land. The
   sweep puts the rider ashore first: 2,928 crossings, 0 pins, 0 traps.
-- `hitchRecorder` "allocates nothing" fails on Node 22 (cloud containers) and passes on Node 24, which CI uses.
+- `hitchRecorder` "allocates nothing" fails on Node 22 (cloud containers) and passes on Node 24, which `npm run gate` and CI use.
 - **`check:ground-spots` (red since 20 Dec, hidden behind `check:viaducts`), found by bisecting:**
   - *Ringweg-Noord 7376548:* #528 marked a way deck's whole bank climb as "a street passes under" as soon as a street crossed anywhere
     between the banks, and laid the deck's own carriageway on the relief (3.8 m step). `bankPasses` opens a bank only where a street
