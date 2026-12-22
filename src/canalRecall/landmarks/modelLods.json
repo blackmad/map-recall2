@@ -12785,5 +12785,31 @@
    "triangles": 319,
    "cap": 320
   }
+ },
+ "herengracht-487-491": {
+  "sourceHash": "987963616487f5f2",
+  "buildVersion": 2,
+  "bytes": 49496,
+  "triangles": 2196,
+  "lod2": {
+   "sourceHash": "987963616487f5f2",
+   "buildVersion": 6,
+   "bytes": 11400,
+   "triangles": 317,
+   "cap": 320
+  }
+ },
+ "keizersgracht-202-206": {
+  "sourceHash": "c1d9dbde92264b17",
+  "buildVersion": 2,
+  "bytes": 38636,
+  "triangles": 1607,
+  "lod2": {
+   "sourceHash": "c1d9dbde92264b17",
+   "buildVersion": 6,
+   "bytes": 11268,
+   "triangles": 319,
+   "cap": 320
+  }
  }
 }
