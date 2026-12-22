@@ -38,6 +38,11 @@
   is too small, thin or upright for them, on 25 cm samples: holes, steps with no face, faces that stop short, shards, bridge paving on the ground, kerbs on
   verges, sharp pavement corners, loose red. They are columns of `check:ground-counters` with a ceiling per cell; `ground:survey` lists each piece in `pieces.json`.
 - **False alarms taken out by looking:** edges that face a garden or a house, pieces under rail bridges, holes a neighbouring cell fills (parks are drawn whole by one cell).
+- **The city, 291 cells (584 + 615 + 601), all / within 15 m of a way for cycling or cars:** gaps 6,984 = 31.3 km / 29.2 km, 940 of them open to the sky (2.1 km); faces that
+  stop short 1,289 = 2.9 km / 2.5 km; shards 14,290 = 41,000 m2 / 29,500 m2; raised bridge paving 346 = 4,200 m2; sharp corners 3,415; loose red 787 = 1,077 m2;
+  kerbs left in the grass 305 km (1,290 km before PR 615); holes 9,428 = 60,800 m2 / 21,200 m2.
+- **The area counters moved with it:** wrong surface 455,000 -> 411,000 m2, layers crossing 344,000 -> 322,000 m2, blocked 103 -> 101. 115 cells cross more (17,400 m2 in all):
+  verges flush since PR 615 lie low enough for the bare land to come through them; those ceilings went up once, by hand.
 - **It does not see:** faults in the bridge and rail models, lane markings, and anything above the ground.
 
 ## The ground against the city survey, and counters that only fall (2026-12-22)
