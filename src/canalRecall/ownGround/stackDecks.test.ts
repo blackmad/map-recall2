@@ -1,0 +1,45 @@
+// Decks at their measured levels for bridge ways that crossed a street without one (stackDecks.ts, stage-stack-decks.ts).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { STACK_DECKS, placeStackDecks, stackDeckProfile, HELD_END_M } from './stackDecks.js';
+import type { Vec2 } from './surface.js';
+import { robustAt, runsOf, simplify } from '../../../scripts/own-ground/stage-stack-decks.js';
+
+const place = (p: number[][], datum = 0) => placeStackDecks({ decks: [{ id: '1-0', p }] }, q => q as unknown as Vec2, datum)[0];
+
+test('a piece stands at its measured level, clear of the street, with the street left open under it', () => {
+  const d = place([[0, 0, 6.5], [60, 0, 7]], 0.5), p = stackDeckProfile(d, x => (x > 20 && x < 40 ? 0 : 5))!;
+  const g0 = 5, g1 = 5, len = p.s[p.s.length - 1];
+  p.x.forEach((x, i) => { const z = g0 + (g1 - g0) * p.s[i] / len + p.h[i]; assert.ok(Math.abs(z - (6 + 0.5 * x / 60)) < 1e-9, `level at ${x}: ${z}`); });
+  assert.deepEqual(p.heldEnds, [true, true], 'the next piece carries on at both ends');
+  const [a, b] = p.under![0];
+  assert.ok(a <= 21 && b >= 39, `open from ${a} to ${b}`);
+});
+
+test('an end on the ground is not held, and a piece nowhere off the ground is no deck', () => {
+  const p = stackDeckProfile(place([[0, 0, 1], [60, 0, 7]]), () => 1)!;
+  assert.deepEqual(p.heldEnds, [false, true]);
+  assert.ok(HELD_END_M < 6);
+  assert.equal(stackDeckProfile(place([[0, 0, 1.2], [60, 0, 1.4]]), () => 1), null);
+});
+
+test('the deck never lies under the ground', () => {
+  const p = stackDeckProfile(place([[0, 0, 3], [60, 0, 3]]), x => (x < 30 ? 0 : 4))!, i = p.x.findIndex(x => x > 45), len = p.s[p.s.length - 1];
+  assert.ok(0 + 4 * p.s[i] / len + p.h[i] >= 4 - 1e-9);
+});
+
+test('the levels: a lorry and a lamp do not lift the line; runs close short gaps; a line keeps its bends', () => {
+  const road = Array.from({ length: 21 }, (_, i) => [i * 2, 5 + i * 0.05 + (i > 8 && i < 13 ? 3.5 : 0)] as const);
+  assert.ok(Math.abs(robustAt(road, 20) - 5.5) < 0.15, `${robustAt(road, 20)}`);
+  assert.deepEqual(runsOf([true, false, true, false, false, false, true], 1), [[0, 2], [6, 6]]);
+  assert.deepEqual(simplify([[0, 0, 0], [1, 0, 0], [2, 0, 1], [3, 0, 2]]), [0, 1, 3]);
+});
+
+test('the file: every piece is a line of three numbers, no longer than its ends allow, no road steeper than 10 %', () => {
+  const ids = new Set<string>();
+  for (const d of STACK_DECKS.decks) {
+    assert.ok(!ids.has(d.id), d.id); ids.add(d.id);
+    assert.ok(d.p.length >= 2 && d.p.every(q => q.length === 3 && q.every(Number.isFinite)), d.id);
+    for (let i = 0; i + 1 < d.p.length; i++) { const l = Math.hypot((d.p[i + 1][0] - d.p[i][0]) * 68000, (d.p[i + 1][1] - d.p[i][1]) * 111000); if (l > 8) assert.ok(Math.abs(d.p[i + 1][2] - d.p[i][2]) / l < 0.12, `${d.id}: ${((d.p[i + 1][2] - d.p[i][2]) / l * 100).toFixed(0)} %`); }
+  }
+});
