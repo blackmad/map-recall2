@@ -3,6 +3,93 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The Linnaeusstraat is a street again",
+      "text": "The Linnaeusstraat is dug up in real life, so our map had dropped its middle part: no name on the sign, no routes and blank walls where the shops are. It is back, with its shop fronts. The sign says to walk your bike, because outside you have to until the works end.",
+      "where": [
+        4.92575,
+        52.3595
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-linnaeusstraat-before.jpg",
+          "alt": "A broad street with blank brick ground floors and question marks on the street sign",
+          "caption": "Linnaeusstraat — Before",
+          "guard": {
+            "target": [
+              0,
+              0.4,
+              0.2,
+              0.12
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-linnaeusstraat-after.jpg",
+          "alt": "The same street with its name on the sign and a row of shop fronts",
+          "caption": "Linnaeusstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Kerb corners without a point",
+      "text": "Where a pavement ends beside a parking bay, its corner stuck out into the street as sharp as a knife. About 28,600 of those corners all over the city are now rounded off.",
+      "where": [
+        5.0034,
+        52.34942
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-kerb-corner-before.jpg",
+          "alt": "A pale pavement ending in a sharp point on the brick street",
+          "caption": "Jan Vrijmanstraat — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0.72,
+              0.1,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-kerb-corner-after.jpg",
+          "alt": "The same pavement with a blunt, rounded corner",
+          "caption": "Jan Vrijmanstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "No more sky beside the dyke road",
+      "text": "On the Uitdammerdijk a pale strip of sky ran along the road until you came close. Long pieces of road and verge like that one are now there from far away too, in about 1,900 places.",
+      "where": [
+        5.0088,
+        52.38309
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-dyke-road-before.jpg",
+          "alt": "A dyke road with a flat pale blue strip between the asphalt and the grass",
+          "caption": "Uitdammerdijk — Before",
+          "guard": {
+            "target": [
+              0.075,
+              0.8,
+              0.1,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-dyke-road-after.jpg",
+          "alt": "The same dyke road with grass right up to the asphalt",
+          "caption": "Uitdammerdijk — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Bike lanes in their real colour",
       "text": "The Haarlemmerstraat had a wide red bike lane that stopped dead where the street turns to brick. Outside it is plain asphalt with a bike sign, and now it is here too. So are the lanes in 21 other streets where the street photos show no red.",
       "where": [
