@@ -647,6 +647,22 @@
     "mission.reviewMany": "Review ride: {count} overdue names on the way",
     "mission.reviewFirstMinute": "A review waits in the first minute",
     "mission.warmUp": "Warm up with one overdue name",
+    // --- Teach first (gameplay pass 3, 2026-12-22): where to, and what the way holds ---
+    "mission.teach.first": "Every street shows you its sign",
+    "mission.teach.new": "Every street on the way is new to you",
+    "mission.teach.metOne": "You have met one street on the way",
+    "mission.teach.metMany": "You have met {count} streets on the way",
+    "hud.met.one": "{count} street met",
+    "hud.met.other": "{count} streets met",
+    "hud.namedAndMet": "{named} named  \xB7  {count} new",
+    "ride.call.next": "Which way to {name}?",
+    "ride.call.tally": "Your next turn",
+    "ride.call.right": "Yes, {name}",
+    "ride.call.wrong": "This is {street}. {name} is the lit sign.",
+    "ride.call.passed": "You rode past it. {name} is the lit sign.",
+    "ride.teach.bridge": "This bridge is {name}",
+    "ride.teach.waterCrossed": "You are crossing {name}",
+    "ride.teach.waterUnder": "You are on {name}",
     "mission.arrive": "Arrive knowing more of {city}",
     // --- Map Quest quiz ------------------------------------------------------
     // Answer feedback (R2-2, #303): answerPath.ts composes these.
@@ -1040,6 +1056,7 @@
     "kind.suburb": "DISTRICT",
     // --- Arrival card in the overlay (design rethink 2026-12-17) ------------------
     "arrival.signsEarned": "SIGNS YOU EARNED",
+    "arrival.streetsMet": "STREETS YOU MET",
     "arrival.noSigns": "Name a street on the way and its sign goes up here.",
     "arrival.inkedRoute": "Your route, inked on the map",
     "arrival.stamp": "Passport stamp: {name}",
@@ -1511,6 +1528,22 @@
     "mission.reviewMany": "Herhaalrit: {count} namen te laat onderweg",
     "mission.reviewFirstMinute": "In de eerste minuut wacht een herhaling",
     "mission.warmUp": "Warm op met \xE9\xE9n naam die te laat is",
+    // --- Teach first (gameplay pass 3, 2026-12-22) ---
+    "mission.teach.first": "Elke straat laat je zijn bordje zien",
+    "mission.teach.new": "Elke straat onderweg is nieuw voor je",
+    "mission.teach.metOne": "E\xE9n straat onderweg ken je al",
+    "mission.teach.metMany": "{count} straten onderweg ken je al",
+    "hud.met.one": "{count} straat ontmoet",
+    "hud.met.other": "{count} straten ontmoet",
+    "hud.namedAndMet": "{named} benoemd  \xB7  {count} nieuw",
+    "ride.call.next": "Welke kant op naar {name}?",
+    "ride.call.tally": "Je volgende afslag",
+    "ride.call.right": "Ja, {name}",
+    "ride.call.wrong": "Dit is {street}. {name} is het verlichte bordje.",
+    "ride.call.passed": "Je reed erlangs. {name} is het verlichte bordje.",
+    "ride.teach.bridge": "Deze brug heet {name}",
+    "ride.teach.waterCrossed": "Je steekt {name} over",
+    "ride.teach.waterUnder": "Je vaart op {name}",
     "mission.arrive": "Kom aan met meer kennis van {city}",
     // --- Map Quest-quiz ------------------------------------------------------
     // Antwoordfeedback (R2-2, #303).
@@ -1902,6 +1935,7 @@
     "kind.suburb": "STADSDEEL",
     // --- Aankomstkaart in de overlay (2026-12-17) -----------------------------------
     "arrival.signsEarned": "VERDIENDE BORDJES",
+    "arrival.streetsMet": "NIEUWE STRATEN",
     "arrival.noSigns": "Noem onderweg een straat en het bordje komt hier te hangen.",
     "arrival.inkedRoute": "Je route, ingekleurd op de kaart",
     "arrival.stamp": "Paspoortstempel: {name}",
@@ -8141,6 +8175,11 @@ ${register}` : detail,
   var A_LIST_GROUP = /* @__PURE__ */ new Map();
   for (const entry of A_LIST) for (const name of [entry.name, ...entry.aliases ?? []]) A_LIST_GROUP.set(normaliseAnswer(name), entry.name);
 
+  // src/canalRecall/game/teachFirst.ts
+  function landmarkMet(landmark, known) {
+    return !!known.reviews[landmark.id] || !!known.sightings[landmark.id] || known.seenNames.includes(landmark.name);
+  }
+
   // src/canalRecall/game/routeSelection.ts
   function nearestRouteIndex(route, player) {
     if (route.length === 1) return { index: 0, distance: Math.hypot(route[0].x - player.x, route[0].y - player.y) };
@@ -8524,6 +8563,47 @@ ${register}` : detail,
     return holdIsCurrent && !questionFreezesRide(questionOpen, silent);
   }
 
+  // src/canalRecall/game/progressStore.ts
+  var EXPLORATION_STORAGE_KEY = "canalRecall.exploration.v1";
+  function readJson(store, key, fallback) {
+    try {
+      const raw = store.getItem(key);
+      if (!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return parsed ?? fallback;
+    } catch {
+      return fallback;
+    }
+  }
+  function emptyExploration() {
+    return {
+      learnedWaterways: [],
+      learnedStreets: [],
+      learnedTransitLines: [],
+      learnedTransitStops: [],
+      visitedNeighborhoods: [],
+      seenLandmarks: [],
+      totalRoutes: 0,
+      totalCorrect: 0,
+      totalAttempts: 0
+    };
+  }
+  function readExploration(store) {
+    const stored = readJson(store, EXPLORATION_STORAGE_KEY, {});
+    const base = emptyExploration();
+    return {
+      learnedWaterways: stored.learnedWaterways ?? base.learnedWaterways,
+      learnedStreets: stored.learnedStreets ?? base.learnedStreets,
+      learnedTransitLines: stored.learnedTransitLines ?? base.learnedTransitLines,
+      learnedTransitStops: stored.learnedTransitStops ?? base.learnedTransitStops,
+      visitedNeighborhoods: stored.visitedNeighborhoods ?? base.visitedNeighborhoods,
+      seenLandmarks: stored.seenLandmarks ?? base.seenLandmarks,
+      totalRoutes: stored.totalRoutes ?? base.totalRoutes,
+      totalCorrect: stored.totalCorrect ?? base.totalCorrect,
+      totalAttempts: stored.totalAttempts ?? base.totalAttempts
+    };
+  }
+
   // src/canalRecall/game/landmarkQuestionRuntime.ts
   var AHEAD_HALF_ANGLE = 15 * Math.PI / 180;
   var LANDMARK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 4l9 6"/><path d="M5 10v9M19 10v9M9.5 19v-5h5v5M3 20h18"/></svg>';
@@ -8551,6 +8631,8 @@ ${register}` : detail,
   var GameLandmarkQuestionRuntime = class {
     /** Whether this ride asks landmark questions (flag, Free Ride opt-in). */
     _landmarkQuestionsOn() {
+      if (this._teachRide?.firstRide) return false;
+      if (this._junctionLineEnd?.()) return false;
       const prefs = (this._overlay ?? window.CanalRecallOverlay?.getOverlay?.())?.store.getState().prefs;
       return landmarkQuestionsEnabled(search(), { freeRide: !!this.freeRide, freeRideQuiz: !!prefs?.landmarkQuiz });
     }
@@ -8644,6 +8726,16 @@ ${register}` : detail,
       bumpSessionCounter(window, "landmarksAsked");
       return true;
     }
+    /** Landmark names shown on earlier rides, read once per ride (this ride's own are saved on arrival). */
+    _landmarkNamesSeenBefore() {
+      const ride = this._teachRide;
+      if (!ride) return [];
+      if (this._landmarkSeenMemo?.ride !== ride) {
+        const store = storage2();
+        this._landmarkSeenMemo = { ride, names: store ? readExploration(store).seenLandmarks : [] };
+      }
+      return this._landmarkSeenMemo.names;
+    }
     /** Drop the approached candidate; its labels fade back in (#281). */
     _releaseLandmarkApproach() {
       if (!this._landmarkApproach && !this.landmarkApproachWithheld?.length) return;
@@ -8669,12 +8761,14 @@ ${register}` : detail,
       if (destination) skip.add(destination);
       const ledger = sharedLedger(window);
       const now = performance.now();
+      const met = this._teachRide ? { reviews, sightings: this._landmarkSightings(), seenNames: this._landmarkNamesSeenBefore() } : null;
       const session = window;
       const skipped = this._landmarkSkipsSeen ||= /* @__PURE__ */ new Set();
       const candidates = this.landmarks.filter((landmark) => {
         if (skip.has(landmark.id) || this._seenLandmarks.has(landmark.id) || reviewKind(reviews[landmark.id], wallNow) === "known") return false;
         if (Math.abs(landmark.x - player.x) > bandPx || Math.abs(landmark.y - player.y) > bandPx) return false;
         if (!isWorthACard(landmark) || !isBuildingLandmark(landmark) || !this._landmarkIsModelled(landmark.id)) return false;
+        if (met && !landmarkMet(landmark, met)) return false;
         if (landmark.name === this.routeTo?.name) return false;
         if (!inViewCone(player, landmark, bandPx) && !besideLandmark(player, landmark, PIXELS_PER_METER)) return false;
         const shown = landmarkDisplayName2(landmark.name, language());
@@ -8887,7 +8981,7 @@ ${register}` : detail,
   }
 
   // src/canalRecall/game/landmarkRuntime.ts
-  async function readJson(response, fallback) {
+  async function readJson2(response, fallback) {
     if (!response.ok) return fallback;
     try {
       return await response.json();
@@ -9213,11 +9307,11 @@ ${register}` : detail,
         ] = await Promise.all([
           landmarkResponse.json(),
           boundaryResponse.json(),
-          readJson(neighborhoodEnrichedResponse, []),
-          readJson(bridgeResponse, []),
-          readJson(crossingResponse, { bridges: {} }),
-          readJson(streetResponse, []),
-          readJson(waterResponse, [])
+          readJson2(neighborhoodEnrichedResponse, []),
+          readJson2(bridgeResponse, []),
+          readJson2(crossingResponse, { bridges: {} }),
+          readJson2(streetResponse, []),
+          readJson2(waterResponse, [])
         ]);
         const features = withDisplayNames(mergeManualPoiFeatures(rawFeatures, this.cityId || "amsterdam"));
         const streetKnowledge = [];
@@ -9228,7 +9322,7 @@ ${register}` : detail,
         const normalise = (name) => this._normaliseCanalName(name);
         const knowledge = buildRouteKnowledgeIndex(streetKnowledge, streetFeatures, waterFeatures, normalise, [], {}, bridgeFeatures);
         this.streetKnowledge = knowledge;
-        const deferredJson = (name) => fetch(url(name)).then((response) => readJson(response, null)).catch(() => null);
+        const deferredJson = (name) => fetch(url(name)).then((response) => readJson2(response, null)).catch(() => null);
         void Promise.all([
           deferredJson("street-name-origins.json"),
           deferredJson("bridge-register.json"),

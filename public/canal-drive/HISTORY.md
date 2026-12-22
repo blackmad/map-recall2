@@ -562,6 +562,46 @@ Main was last fully green at 528aa2992 (19 Dec). Each red was a real fault or a 
   - *Doelensluis:* since #509 the ground runs up to the bridge there; its own side closes the edge, and the check counts that as a face.
 - **`check:landmark-inventory` "shallow git clone" on every pull request:** in Actions, Playwright fetches a pull request's base commit with `--depth=1` for
   its report, which makes the full clone shallow for whatever runs after it. `captureGitInfo: { diff: false }` in `playwright.config.ts`.
+## Junction calls: a street you have met is asked with the handlebars (2026-12-22, behind `?teach=1&calls=1`)
+
+Part two of the same plan. Medium only, off by default. Rules in `game/junctionCall.ts`, the ride's side in `junctionCallRuntime.ts`.
+
+- **The call.** 30 to 140 m before the route turns onto a street met on an earlier ride, the plaque holds that street's sign ("Your next turn"),
+  every side street on the way to the corner has its own sign, and the route line stops at the first of them. The rider answers by riding into
+  one. The bike never stops.
+- **Only a real choice.** At least two other streets are signed, the next corner is a bend of 35 degrees or more, and it is over 150 m from the
+  destination, whose pin and arrow would answer it. Each street once a ride. 24 random routes of 0.9 to 2.7 km in the centre gave 36 calls.
+- **A wrong turn costs nothing.** The right sign lights for 8 s and the route is planned again from where the rider is. No attempt is counted.
+- **A right turn earns the sign** on the arrival card, and is filed as exposure rather than a name recalled: the signs were up.
+- **No street cards at all with it on.** A street entered without a call shows its sign. The asked name is withheld from map labels, the
+  destination and place names while the call is open; landmark and bridge questions wait.
+- The line is drawn on these rides even where the difficulty hides it, since where it stops is the question.
+- **Bridge names are not streets.** The route names a deck after its bridge ("Brug 69"); a first version called that a turn, and following the
+  route was then judged wrong. Route names now give the street the deck carries.
+- `tests/e2e/junction-calls.spec.ts`: Weteringstraat to the Prinsengracht, one right and one wrong turn, and ten random rides that follow
+  the route exactly and may never be told they turned wrong.
+
+## Teach first, and a ride that starts at once (2026-12-22, behind `?teach=1` and `?ride=go`)
+
+Gameplay pass 3, part 2 (https://claude.ai/artifact/Y3xY2Uk2TA9KuNce3v7DSJ; David picked it on a card), with change 7 of the
+17 December rethink. Off by default until David has played `/ride?teach=1&ride=go`. Rules in `game/teachFirst.ts`.
+
+- **Why.** Most streets read "???" on the plaque while the rider was on them, and the name came only after they had left. Cards asked
+  about streets the game had never shown, and the arrival card closed with a ribbon and percentages.
+- **A first ride asks nothing.** "First" is a recall store that holds nothing for the city when the ride is set up (`hasMetAny`). No street,
+  crossing or landmark question opens; the plaque counts streets met in place of "0 / 0 named, 0 pts".
+- **Only what was met is asked.** A street never met shows its name from the first frame on it, and its sign goes up where the question would
+  have opened. Bridges and the water under them are named the same way. A landmark counts as met once asked, noticed, or on a card on an
+  earlier ride.
+- **At most one street card a minute** (`TEACH_ASKS_PER_MINUTE`), or fewer if the rider set fewer: a first ride meets about ten streets, and the
+  ordinary five a minute would ask them all on the second. A met street that is not asked shows its sign at once, never "???" and the name later.
+- **A named place, always.** With it on, a review ride may not end on a due street with its name hidden ("the mystery street"); such a street
+  waits for a ride that passes it. The start line says how many streets on the way the rider has met.
+- **Arrival.** Signs earned, streets met and distance; no ribbon, percentages, fraction, points, time or personal best.
+- **`?ride=go`** starts without route setup or the flight over the city: saved settings, or the bike from behind on a surprise route for a new rider. Settings and route
+  setup stay on G. The parameter is dropped once used, so a reload is a plain reload. `?teach=` is kept for the tab, since route setup
+  clears the address.
+- `tests/e2e/teach-first.spec.ts` walks a whole first ride, desktop and phone. Transit, Free Ride and delivery rounds are unchanged.
 
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 

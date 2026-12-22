@@ -655,8 +655,8 @@ export class GamePresentationRuntime {
     const panel = document.getElementById('landmark-panel');
     const landmarkPanelOpen = !!panel && getComputedStyle(panel).display !== 'none';
     return {
-      // A silent pass has no card; only its name is withheld.
-      quizOpen: !!this.quizPromptName && !this._silentPass,
+      // A silent pass has no card; only its name is withheld. A junction call has no card either, but it is a question.
+      quizOpen: (!!this.quizPromptName && !this._silentPass) || !!this._junctionAsked(),
       feedbackVisible: !!this.quizFeedback,
       promptVisible,
       utilityOpen: !!this._utilityOpen || landmarkPanelOpen,
@@ -713,7 +713,7 @@ export class GamePresentationRuntime {
     // street in the ride cut most destinations to "…kerk" for the whole ride
     // (user report 2026-09-28, "this should not cut off my destination");
     // the spoiler only matters while that street is being asked.
-    const asking = this.quizPromptName || '';
+    const asking = this.quizPromptName || this._junctionAsked();
     const key = `${name}|${asking}`;
     if (this._destinationLabelKey !== key) {
       this._destinationLabelKey = key;
@@ -949,6 +949,10 @@ export class GamePresentationRuntime {
   declare _deliveryDistanceText: () => string | null;
   declare _deliveryHidesDoor: () => boolean;
   declare _renderDeliveryCornerSigns: () => void;
+  // junctionCallRuntime.ts (mixed onto the recall runtime)
+  declare _renderJunctionSigns: () => void;
+  declare _routeLineShown: () => boolean;
+  declare _junctionAsked: () => string;
   declare _renderDeliveryFinish: () => void;
   _sightlineEngaged?: boolean;
 
@@ -1093,7 +1097,7 @@ export class GamePresentationRuntime {
     }
     // Free Ride has no route: its finish point is plumbing (freeRide.ts).
     const free = !!this.freeRide;
-    this.vectorMap.setRoute(free ? null : this._liveRoutePath || this.routePath, this.osmLoader, !free && this.routeOptions.line);
+    this.vectorMap.setRoute(free ? null : this._liveRoutePath || this.routePath, this.osmLoader, !free && this._routeLineShown());
     // While a question is open this is the feature being asked about; for the
     // answer hold it is the feature just answered, so a miss shows where the
     // right one runs.
@@ -1109,7 +1113,7 @@ export class GamePresentationRuntime {
       this.vectorMap.setStreetHighlights(
         this.track, this.osmLoader, this.learnedNames,
         litName, litSegment,
-        this.routeOptions.line ? (this._liveRoutePath || this.routePath) : null,
+        this._routeLineShown() ? (this._liveRoutePath || this.routePath) : null,
         !doorHidden);
     }
     if (!boatMode) {
@@ -1119,6 +1123,7 @@ export class GamePresentationRuntime {
 
     if (!free && !doorHidden) this.renderer.drawTrack(this.camera, this.track);
     if (this._delivery) this._renderDeliveryCornerSigns();
+    this._renderJunctionSigns();
     if (boatMode && !draped) {
       this.renderer.drawQuestionFeature(
         this.camera, this.track, litName,
@@ -1276,6 +1281,7 @@ export class GamePresentationRuntime {
         learned: !!roadName && this.learnedNames.has(roadName),
         // A bridge deck prints under its official spelling once it may show.
         shownName: roadName ? displayBridgeName(bridgeDisplayNamesOf(this.bridges), roadName) : '',
+        teaches: !!roadName && !!(this as unknown as { _showsNameUnasked?(name: string): boolean })._showsNameUnasked?.(roadName),
       });
       visibleRouteName = plaque.routeName;
       routeAnswerHidden = plaque.answerHidden;
@@ -1297,10 +1303,12 @@ export class GamePresentationRuntime {
     // In a delivery round the readout is the bag's warmth, not the distance: no beacon across the city.
     const deliveryText = this._delivery ? this._deliveryDistanceText() : null;
     const merged = this._hudRects().destinationInRecall;
+    // While a junction call is open the plaque holds the street to find, not the one underneath (junctionCallRuntime.ts).
+    const called = this._junctionAsked();
     this.hud.drawPlaque(ctx, {
-      routeName: visibleRouteName,
-      neighborhood: this.currentNeighborhood,
-      answerHidden: routeAnswerHidden,
+      routeName: called ? displayBridgeName(bridgeDisplayNamesOf(this.bridges), called) : visibleRouteName,
+      neighborhood: called ? '' : this.currentNeighborhood,
+      answerHidden: !called && routeAnswerHidden,
       correct: this.quizCorrect,
       attempts: this.quizAttempts,
       points: this.quizPoints,
@@ -1309,9 +1317,9 @@ export class GamePresentationRuntime {
       trip: this.hud.tripText(player.speed, this._playerDistancePx()),
       feedback: free ? '' : feedback,
       restrictionNote,
-      tally: free ? this._freeRideTally() : null,
+      tally: free ? this._freeRideTally() : (this as unknown as { _teachTally?(): string | null })._teachTally?.() ?? null,
       // The sign goes up once, for the street just named; the plaque shows it by its shown spelling.
-      signRevealMs: this._signReveal && !routeAnswerHidden && (this._signReveal.name === roadName || this._signReveal.name === visibleRouteName)
+      signRevealMs: this._signReveal && !routeAnswerHidden && (this._signReveal.name === (called || roadName) || (!called && this._signReveal.name === visibleRouteName))
         ? performance.now() - this._signReveal.at : null,
       destination: merged && !free ? {
         // "to your destination" says nothing; only a real name earns room.
@@ -1976,12 +1984,16 @@ export class GamePresentationRuntime {
     // The signs: every street named right this ride, by its shown spelling.
     const shown = (name: string) => displayBridgeName(bridgeDisplayNamesOf(this.bridges), name) || name;
     const strip = signStrip((this._rideNamedNames || []).map(shown), compact ? 4 : 6);
+    // Teach first: what the ride showed for the first time, and no grade (teachFirst.ts).
+    const taught = this._teachRide || null;
+    const metStrip = taught ? signStrip(taught.metNames.map(shown), compact ? 4 : 6) : null;
 
     const profile = travelProfile(this.travelMode);
     const stats = [];
-    if (this.quizAttempts > 0) stats.push({ label: profile.recallNoun.toLowerCase(), value: `${this.quizCorrect}/${this.quizAttempts}` });
-    if (gamey && this.quizAttempts > 0) stats.push({ label: tr('ride.stat.points').toLowerCase(), value: String(this._runArrivalPoints() ?? this.quizPoints) });
-    stats.push({ label: '', value: this.hud.formatTime(this.raceTime).slice(0, -2) });
+    if (!taught && this.quizAttempts > 0) stats.push({ label: profile.recallNoun.toLowerCase(), value: `${this.quizCorrect}/${this.quizAttempts}` });
+    if (!taught && gamey && this.quizAttempts > 0) stats.push({ label: tr('ride.stat.points').toLowerCase(), value: String(this._runArrivalPoints() ?? this.quizPoints) });
+    // No stopwatch on a ride that teaches: a time is a grade too.
+    if (!taught) stats.push({ label: '', value: this.hud.formatTime(this.raceTime).slice(0, -2) });
     stats.push({ label: '', value: `${(this._playerDistancePx() / PIXELS_PER_METER / 1000).toFixed(2)} km` });
 
     const trail = this._shareTrail?.points && this._shareTrail.points.length >= 2 ? this._shareTrail.points : this.routePath;
@@ -1999,7 +2011,7 @@ export class GamePresentationRuntime {
     });
 
     // Details: what the old card spread over seven blocks.
-    const ribbon = gamey && this._ribbon ? {
+    const ribbon = !taught && gamey && this._ribbon ? {
       label: tr(`ribbon.${this._ribbon.id}` as MessageKey),
       score: this._ribbon.score,
       color: this._ribbon.color,
@@ -2029,7 +2041,7 @@ export class GamePresentationRuntime {
       if (this._finishPlaceStreakLabel) knowledge.push(this._finishPlaceStreakLabel);
     }
     let best: string | null = null;
-    if (this._raceKey) {
+    if (!taught && this._raceKey) {
       const stored = getBestTime(localStorage, this._raceKey);
       if (stored && (this._bestJustSet || this.raceTime <= stored.time)) best = tr('ride.personalBest.new');
       else if (stored) best = tr('ride.personalBest.old', { time: this.hud.formatTime(stored.time) });
@@ -2041,7 +2053,7 @@ export class GamePresentationRuntime {
       known(difficultyKey) ? tr(difficultyKey) : String(this.routeDifficulty || ''),
       profile.label,
       known(viewKey) ? tr(viewKey) : String(this.viewMode || ''),
-      gamey && this.quizBestStreak >= 2 ? tr('ride.bestStreak', { count: this.quizBestStreak }) : '',
+      !taught && gamey && this.quizBestStreak >= 2 ? tr('ride.bestStreak', { count: this.quizBestStreak }) : '',
     ].filter(Boolean).join('  ·  ');
     const passportFresh = this._finishPassportFresh || [];
 
@@ -2052,10 +2064,11 @@ export class GamePresentationRuntime {
       story,
       signs: strip.signs,
       moreSigns: strip.more,
+      met: metStrip?.signs.length ? { signs: metStrip.signs, more: metStrip.more } : null,
       ink: inkMap(trail),
       numbers: numbersLine(stats),
       actions,
-      details: { ribbon, run: runText, visit, knowledge, best, settings },
+      details: { ribbon, run: taught ? null : runText, visit, knowledge, best, settings },
       stamp: passportFresh.length ? { name: passportFresh[0], more: passportFresh.length - 1 } : null,
     };
   }
