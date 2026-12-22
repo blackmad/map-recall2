@@ -53,11 +53,13 @@ for (const [id, s] of Object.entries(SCANNED_SURFACES) as [ScannedSurfaceId, (ty
   // Stains: whatever varies over more than about two bricks.
   const wide = blur(lum, n, Math.round(n * s.brickM * 1.5 / s.metres)), warmWide = blur(warm, n, Math.round(n * s.brickM * 1.5 / s.metres));
   const tone = lum.map((v, i) => (1 + (v / wide[i] - 1) * prep.contrast) * (1 - prep.ao + prep.ao * ao[i] / 255));
+  // A scan taken a little askew leans everywhere the same way, which would dim or light the whole wall: centre it.
+  const lean = [0, 1].map(c => { let v = 0; for (let i = 0; i < n * n; i++) v += nor[i * 3 + c]; return 128 - v / (n * n); });
   const mean = tone.reduce((a, v) => a + v, 0) / tone.length;
   const out = Buffer.alloc(n * n * 4), byte = (v: number) => Math.max(0, Math.min(255, Math.round(v)));
   for (let i = 0; i < n * n; i++) {
     out[i] = byte(Math.max(prep.floor, tone[i] / mean) * SCAN_TONE_ONE);
-    out[n * n + i] = byte(nor[i * 3]); out[n * n * 2 + i] = byte(nor[i * 3 + 1]);
+    out[n * n + i] = byte(nor[i * 3] + lean[0]); out[n * n * 2 + i] = byte(nor[i * 3 + 1] + lean[1]);
     out[n * n * 3 + i] = byte(128 + (warm[i] - warmWide[i]) / SCAN_WARMTH_GAIN * 128);
   }
   const to = path.join('public/canal-drive', s.file);
