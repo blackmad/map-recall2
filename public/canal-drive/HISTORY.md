@@ -24,6 +24,10 @@ David rode the Kalverstraat and sent ten pictures; his rule is to look for the c
 - **Shops without a name.** The 18 Dec trade refinement read a listing for the trade and never lettered its name: about 850 blank boards. 455 have their
   name back (`fill-by-address.ts`, exact address; 23 of them stand in hand-built blocks whose boards carry no letters yet), 286 show their trade in Dutch, about 109 an awning and no board (`namelessFronts.ts`).
   In an opening of a custom model a nameless front's band takes the shopfront's frame colour (`bandInFrame`), not the hidden pand's wall.
+- **Fronts beside their opening (Taft, Kalverstraat 109).** Every live bay in a custom model was up to 0.69 m off: 753 of 1,061 bays by over 10 cm. Two
+  slips: the sidecars use 110,540 m a degree where models stand on 111,195, and a street chunk's anchor is moved 0.3 m onto the tiles' datum, its bays
+  were not. `scripts/retail-bays/build.ts` now places them (`placedPoint`); the sidecars keep the frame they were written in.
+  `npm run check:bay-fit` measures every bay against its model's opening: 296 of 684 measurable ones slipped before, none of 1,051 now.
 - **Loose letters** without contrast to what is behind them take the board's colour (`looseInk`; Rancho's cream letters on white stucco).
 - Counted by `npm run check:facade-faults`, which may only fall. In the centre sample (570 houses): smeared triangles 1,610 to 0, painted strips 496 to
   2, loose trims 138 to 11.

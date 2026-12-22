@@ -61,6 +61,35 @@
     },
     {
       "date": "2026-12-22",
+      "title": "Shopfronts that fill their openings",
+      "text": "In many hand-built blocks the shopfront stood a little to one side, with a black gap beside it. More than 700 of them now sit where they belong.",
+      "where": [
+        4.89116,
+        52.36966
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-fronts-fit-openings-before.jpg",
+          "alt": "Two shopfronts with a black gap on their left",
+          "caption": "Taft, Kalverstraat — Before",
+          "guard": {
+            "target": [
+              0.24,
+              0.22,
+              0.06,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-fronts-fit-openings-after.jpg",
+          "alt": "The same shopfronts filling their openings",
+          "caption": "Taft, Kalverstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Hundreds of shops have their names back",
       "text": "More than 400 shops with an empty sign board show their name again. Where the name isn't known, the sign says what kind of shop it is.",
       "where": [
