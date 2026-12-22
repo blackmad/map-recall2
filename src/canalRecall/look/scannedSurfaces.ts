@@ -1,6 +1,6 @@
 /**
- * Scanned street clinker and wall brick with relief (lane lively-light, 2026-12-22; `?scans=`, the brick on by default,
- * the clinker not yet). Two surfaces from Poly Haven (CC0), cleaned and packed by scripts/look/build-scanned-surfaces.ts.
+ * Scanned street clinker and wall brick with relief (lane lively-light, 2026-12-22; `?scans=`, on by default).
+ * Two surfaces from Poly Haven (CC0), cleaned and packed by scripts/look/build-scanned-surfaces.ts.
  *
  * A scan gives shape, not colour: a tone around 1, a surface normal, and how warm or cool each brick is beside its
  * neighbours. The game's own palette still sets the hue and the brightness, so a street keeps its colour and the light
@@ -10,8 +10,8 @@
  * street's mips average to its flat tone.
  */
 export type ScannedSurfaceId = 'klinker' | 'brick';
-/** On by default: the brick (David, 2026-12-22: "brick is way better"). The clinker waits for lighter joints ("a little heavy"). */
-export const SCANS_DEFAULT: readonly ScannedSurfaceId[] = ['brick'];
+/** On by default: both (David, 2026-12-22: "brick is way better"; the clinker once its joints were lightened). */
+export const SCANS_DEFAULT: readonly ScannedSurfaceId[] = ['brick', 'klinker'];
 
 /** `?scans=0|1|brick|klinker` (or `window.__canalRecallScans`): whether a surface draws its scan; 1 is both. */
 export function scanOn(id: ScannedSurfaceId, search?: string): boolean {
@@ -69,7 +69,7 @@ export function scanTexture(THREE: any, id: ScannedSurfaceId, anisotropy: number
 }
 
 /** How far a scan's normals tilt the lit surface: more than the scan's own, because the sun is the only strong light. */
-export const SCAN_RELIEF = { klinker: 0.55, brick: 1.1 } as const;
+export const SCAN_RELIEF = { klinker: 0.4, brick: 1.1 } as const;
 
 /** `scanApply`: tone and warmth on a linear colour; `scanBend`: the view normal tilted along the texture's own axes. */
 export const SCAN_GLSL = /* glsl */ `

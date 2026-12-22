@@ -19,7 +19,7 @@ import { SCANNED_SURFACES, SCAN_TONE_ONE, SCAN_WARMTH_GAIN, type ScannedSurfaceI
 const PREP: Record<ScannedSurfaceId, { contrast: number; floor: number; ao: number; mix?: { joint: number; tone: number; warmth: number } }> = {
   // Van Houweningenstraat in the city panorama of 2024: hardly a joint to see, and no two bricks the same tone. The scan
   // has it the other way round, so its joints go nearly flat and every brick (`mix`) gets a tone and a warmth of its own.
-  klinker: { contrast: 0.5, floor: 0.86, ao: 0, mix: { joint: 0.86, tone: 0.09, warmth: 0.05 } },
+  klinker: { contrast: 0.5, floor: 0.94, ao: 0, mix: { joint: 0.86, tone: 0.09, warmth: 0.05 } },
   brick: { contrast: 0.7, floor: 0.72, ao: 0.25 },
 };
 
@@ -77,15 +77,18 @@ for (const [id, s] of Object.entries(SCANNED_SURFACES) as [ScannedSurfaceId, (ty
   const wide = blur(lum, n, Math.round(n * s.brickM * 1.5 / s.metres)), warmWide = blur(warm, n, Math.round(n * s.brickM * 1.5 / s.metres));
   const tone = lum.map((v, i) => (1 + (v / wide[i] - 1) * prep.contrast) * (1 - prep.ao + prep.ao * ao[i] / 255));
   const each = prep.mix && perBrick(blur(lum, n, 1).map((v, i) => v / wide[i]), n, prep.mix.joint);
+  // The floor lifts the joints first, so that it cannot flatten the bricks that are meant to be darker.
+  const level = tone.reduce((a, v) => a + v, 0) / tone.length;
+  for (let i = 0; i < n * n; i++) tone[i] = Math.max(prep.floor * level, tone[i]);
   if (each) { console.log(`${id}: ${each.bricks} bricks`); for (let i = 0; i < n * n; i++) tone[i] *= 1 + each.value[i] * prep.mix!.tone; }
   // A scan taken a little askew leans everywhere the same way, which would dim or light the whole wall: centre it.
   const lean = [0, 1].map(c => { let v = 0; for (let i = 0; i < n * n; i++) v += nor[i * 3 + c]; return 128 - v / (n * n); });
   const mean = tone.reduce((a, v) => a + v, 0) / tone.length;
   const out = Buffer.alloc(n * n * 4), byte = (v: number) => Math.max(0, Math.min(255, Math.round(v)));
   for (let i = 0; i < n * n; i++) {
-    out[i] = byte(Math.max(prep.floor, tone[i] / mean) * SCAN_TONE_ONE);
+    out[i] = byte(tone[i] / mean * SCAN_TONE_ONE);
     out[n * n + i] = byte(nor[i * 3] + lean[0]); out[n * n * 2 + i] = byte(nor[i * 3 + 1] + lean[1]);
-    out[n * n * 3 + i] = byte(128 + (warm[i] - warmWide[i] + (each ? each.value[i] * prep.mix!.warmth : 0)) / SCAN_WARMTH_GAIN * 128);
+    out[n * n * 3 + i] = byte(128 + ((warm[i] - warmWide[i]) * (each && !each.value[i] ? 0.4 : 1) + (each ? each.value[i] * prep.mix!.warmth : 0)) / SCAN_WARMTH_GAIN * 128);
   }
   const to = path.join('public/canal-drive', s.file);
   fs.mkdirSync(path.dirname(to), { recursive: true });

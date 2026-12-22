@@ -31,10 +31,10 @@ Rules for every packet:
 - Report in the PR: what changed, the frames, checks run with results, and what is still wrong.
 
 ### Light and surfaces (Claude, lane lively-light-20261222)
-- David picks the light (`?light=soft|bright`); then flip `lightLookFrom`'s default, add the What's New pair, and tell the wall-colour lane, whose brick
-  refit waits for it.
-- `?scans=1` (clinker, one brick): David sees De Clercqstraat first; then the default, the pavement, and a second brick. Its frame time has not been
-  measured on a real GPU, and records-variant walls (`CITY_FACADE_RECORD`) do not take the scan.
+- Next scans: the pavement, then a second wall brick.
+- Frame time of the Bright light and the scans has not been measured on a real GPU.
+- Walls of the records variant (`CITY_FACADE_RECORD`) do not take the scan. Under Bright the pale paving gets close to white.
+- Van Houweningenstraat's carriageway is clinker in the 2024 panorama and asphalt in the game.
 
 ### P0 ground (David's top priority; details in "Under rail bridges", "Lane 0" and "Footbridge decks" below)
 State as of 2026-12-20. Claude's ground lane has stopped for the week; nothing in this section is claimed any more. PRs #472, #473, #474,

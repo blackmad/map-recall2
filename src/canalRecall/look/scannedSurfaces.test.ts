@@ -7,7 +7,7 @@ import { windowTableData, lookWindowLayers, WINDOW_TABLE_WIDTH } from './windowT
 
 test('the brick is on, the clinker waits; the flag takes either', () => {
   const on = (q: string) => (['brick', 'klinker'] as const).filter(id => scanOn(id, q)).join('+');
-  assert.deepEqual(['', '?scans=1', '?scans=0', '?scans=klinker', '?scans=brick'].map(on), ['brick', 'brick+klinker', '', 'klinker', 'brick']);
+  assert.deepEqual(['', '?scans=1', '?scans=0', '?scans=klinker', '?scans=brick'].map(on), ['brick+klinker', 'brick+klinker', '', 'klinker', 'brick']);
 });
 
 test('four stacked tiles become the channels of one, bottom row first', () => {
