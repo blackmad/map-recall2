@@ -111,8 +111,10 @@ test('De Aardige Pers gives Salvo Italian its 4.4 m (notes 093d1931, eccff7f9)',
 test('a spec re-read under a new tenant keeps its own (stale) unit: Golden Chopsticks on oriental-city', () => {
   const b = specBeside('Golden Chopsticks', stampOf('oriental-city-78751'), unitsOf('oriental-city-78751'), rowOf('oriental-city-78751'))!;
   assert.deepEqual(b.units.map(u => u[5]), ['XIANG HUNAN']);
-  // Kafe Kontrast's slug names the pand's one row: no neighbour.
-  assert.equal(specBeside('Things I Like', stampOf('kafe-kontrast-36508'), unitsOf('kafe-kontrast-36508'), rowOf('kafe-kontrast-36508')), null);
+  // Kafe Kontrast (Ceintuurbaan 71h) is open next door to Things I Like (69h): FSQ 2026-10-25. Since #508 (note 14ff83ed)
+  // a row outside the spec's span is a neighbour even when the slug names it, so it gets the wall's last 2.9 m.
+  const kk = specBeside('Things I Like', stampOf('kafe-kontrast-36508'), unitsOf('kafe-kontrast-36508'), rowOf('kafe-kontrast-36508'))!;
+  assert.deepEqual(kk.units.map(u => u[5]), ['KAFE KONTRAST']);
 });
 
 test('El Torado is cut to its host ground storey (note 5b5469d3); double-height fronts and facades are kept', () => {

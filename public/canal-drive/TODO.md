@@ -253,14 +253,13 @@ Free for Antigravity:
   AGB (Vektis) / LRZa bulk availability is still unchecked.
 - **`lane/heije-high-streets-20261214`** is fully on main as cherry-picks 970444a1b and e88c58eff; archive it.
 
-## Shop notes left from David's 18 Dec ride (P2, paused 2026-12-19 for the ground budget)
+## Shop notes left from David's 18 Dec ride (P2)
 
-Notes and screenshots: `/mnt/project-files/reported-issues/feedback-20261219/` (triage section "Live retail thread").
-Open: the bike unit "30" on the Ekoplaza pand should letter SHOP 30; row 12179732 beside grapedistrict is Sukha (FSQ,
-Haarlemmerstraat 110); the Mamas & Tapas row 12163129 draws an empty dark bay; the Zizou kiosk 12243802 draws a blank box;
-Kruidvat's red front runs over the bike unit UNLIMITED (pand 12236159, note e83e959d); grapedistrict reads as a saloon;
-the Mr Meat / Bank Hotel names should fit one window or split cleanly; the two Bloemenweelde pands (12132346, 12111602) use
-two colours; bikes sink into the pavement; uneven bay heights and seams on the Ekoplaza block. Not done for this PR: world-v1 recompile, in-game frames, a What's New screenshot.
+Notes and screenshots: `/mnt/project-files/reported-issues/feedback-20261219/`. Checked at each note's own pose on
+2026-12-22 (HISTORY); one left: on the Ekoplaza pand (12169278) the Ekoplaza board on Haarlemmerstraat is taller than the
+plain black glazing round the corner on the side street (note 0bbe3cc8, "unaligned bay heights, seams"). That side-street
+glazing is the pand's generic shop ground floor with no unit behind it; either give it a unit (is the Ekoplaza really round
+the corner?) or level its board with the chain front.
 
 ## Fresher shop tenants (P2, queued by David 2026-12-19)
 
@@ -288,21 +287,21 @@ Goal (David 2026-12-17): no 2D storefront look anywhere. Inventory of ~1,900 fla
 raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in retail-bays.json).
 
 - Dark void on the grey corner model near Haarlemmerplein (first person at 4.886088,52.383067, heading 0): the same in default and `world=live` after the 2026-12-18 world-v1 recompile, so not the bay table. Find which model's void it is (finding-stray-geometry recipe) and give it a bay or close it.
-- Storefronts rez in at close range (David 2026-12-18): room tiers now lead the rider (nearRooms.ts ROOM_LEAD_M 30, CELL_ROOM_LEAD_M 25; request distance on a straight approach 110 -> 140 m template rooms, 39 -> 64 m cell rooms, nearRoomsLead.test.ts). Not yet measured on a real ride: on-screen pop-in also includes the worker's meshing time for `rooms:`/`cellrooms:` chunks; measure it (time from tile wanted to chunk installed) and check the room-triangle line (60k) on Kalverstraat with the lead on.
+- Storefronts rez in at close range (David 2026-12-18): room tiers lead the rider (nearRooms.ts ROOM_LEAD_M 30, CELL_ROOM_LEAD_M 25). Measured 2026-12-22 on a 490 m Kalverstraat ride at 5 m/s in the cloud (headless, 4 cores, software GL): wanted to drawn 15 s median (queue 9 s, worker 1.5 s, install 4.6 s), so rooms drew 25-60 m off. Rooms now rank before facades/extras up to 60 m nearer (ROOM_RANK_M, `?roomFirst=0`): 12 s median (queue 6.7 s, install 2.9 s), within the noise of n=13. Room triangles resident stayed about 8k, far under the 60k line. A longer lead (60/50 m) changed nothing measurable (14 s). Next: the same ride on a real machine (recipe in HISTORY); in the cloud the CPU is the limit (rooms wait for one of at most 3 workers behind facade builds).
 - **Bespoke block-face fronts**: the ~145 kept displays open onto furnished rooms (`?bespokeRooms=0`, 2026-12-18);
   57 baked past tenants stripped to live slots (Heijestraat 108, Nieuwendijk 15/161). Left: schuyt-8-16 (base intent
   does not compile: "Dormer front wall leaves no window"); the rooms behind P.C. Hooftstraat glass are sparse (grey back
   wall, lamps, a rail). Kept on purpose: same-brand aliases (`aliasMatches`), Celine 71, Omoda Van Baerlestraat, hoardings.
-- **Storefront notes left (feedback 2026-12-18, paused by David for budget, next week)**: frames in
-  `/mnt/project-files/retail-bays/frames-v7/` (q-*), triage in `/mnt/project-files/reported-issues/feedback-20261218-triage.md`.
-  Bike shop out-front bikes (zwfp-b shows proper bikes; likely the dark wall display); AH 536f9c62; ca3b5a57 black front
-  with planter cubes; cut windows 615d5496/ab7186f3/db34cca0/0560d7e1/f65f4e97 (SISSY-BOY: narrow window squeezed between
-  two shop boxes, neighbour repeats the interior); f80c544f Happy Bodies: both units draw the gym (unit path in
-  `shopfronts.ts`); 28579dad Hazenstraat bench/planters stand on the raised shop base (pass pavement height to outside
-  props); Kinkerstraat custom models e958c711, 8e888d83, ca5ce614, 09fec58d, cebbb5b2; interiors pop in (preload).
-  Not reproduced: 446a7891, 487614c2. Gall & Gall posters: only 3 are lettered; lettering every chain poster pushes Jumbo
-  and Kruidvat past the shopfront triangle budget. Gallery thumbnails of stripped fronts are dark
-  (`scripts/street-surveys/build.ts` renders bare GLBs).
+- **Storefront notes left (feedback 2026-12-18)**: notes and screenshots now in `/mnt/project-files/reported-issues/feedback-20261218a/`
+  (notes.json; frames at each note's pose via `note-pose-shots.mjs --queue`). Rechecked 2026-12-22: Hazenstraat bench (28579dad) is
+  fixed on main. Still wrong: **AH Karel du Jardinstraat (536f9c62, pand 12134773)**: its front is a 3.6 m edge of a 70 m
+  inner-block supermarket. In game the rooms chunk holds the pand (8,439 vertices, pane id present, room depth 3 m by roomDepthIn, `interiorTris('ah')` gives ~980 tris at this width), yet the frame shows only an empty grey room and the AH glass stickers (the two blue squares). The front runs across the tip of a wedge-shaped footprint, so `roomDepthIn` leaves its 7 m room 0.19 m deep (pressed to ROOM_MIN_DEPTH_M). Skipping that room changed nothing in the frame, so what shows is the glass pane's painted room, and its goods cell is empty: check the pand's ground layer (`shopKind: shopWindow`, is it in SHOP_KINDS so `shopCell` is set?) and the AH chain's `interior.goods: 'grocery'` pane.
+  **ca3b5a57** Gerard Doustraat black front with planter cubes; **615d5496** Van Baerlestraat cut window (Wax Bar);
+  **f80c544f** Happy Bodies: the template fronts are right per unit (dental clinic 7-16 m, gym 29-38 m of the 43 m edge) and
+  the windows between them now take their unit's room (cellUnits.ts), but the note may be about the gym's unit length
+  (20 m); check the real shop width. Also open: bike shop out-front bikes, cut windows ab7186f3/db34cca0/0560d7e1/f65f4e97,
+  Kinkerstraat models e958c711, 8e888d83, ca5ce614, 09fec58d, cebbb5b2. Gall & Gall posters: only 3 are lettered (lettering
+  every chain poster pushes Jumbo and Kruidvat past the triangle budget). Gallery thumbnails of stripped fronts are dark.
 - **Dead glass in ~440 more custom models** (608 pands under 484 models; ~50 models done). Skipped on purpose: monumental
   shopfronts (Geldersekade 39, Westermarkt 1/11-15, Raadhuisstraat 46-50, Oude Hoogstraat 2, Herengracht 169A,
   Herengracht 184, Singel 184-208, Nieuwe Spiegelstraat 8-10, Intercodam, Ship Chandlers, zuiveringshal-west, ...) want
@@ -332,6 +331,13 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - **Faces that gain their declared canopy at their next recompile**: kinker-142-178, kinker-206-242, kinker-244-332, schuyt-18-34.
   Check each against its photo then.
 - Neighbouring canopies can meet in a step of a few centimetres where two pands' storey lines differ.
+
+## Random rides: what is left (P2, 2026-12-22) — HISTORY "Offices, schools and halls stop looking like houses"
+
+- One-storey schools, clubs and site offices now have a glazed front, but no blank walls: the Westpoort yard cabin (52.38, 4.85, pand 0363100012252846) is mostly closed panels in the photo.
+- Offices repeat one entrance per wall run; the photos show one main entrance per building.
+- Sheds get no doors or office front from the register unless they are `works`.
+- Units with un-hipped ends in a hipped row (`hipFreeEnds`) have the gable-foot fix in the generator only; their published GLBs are not patched.
 
 ## Low-poly landmark upgrade: what is left (2026-12-17, updated 2026-12-20)
 
@@ -580,6 +586,10 @@ open, each checked again on main 32fb98d6e (in-game frames at the note poses, `s
   end wall meeting a curved front of grey-green metal panels with full-height glass and railings. The model draws the
   brick part with windows and the grid in cream with small dark panes, so the join reads as a mistake. Rework the
   model's grid (grey-green panels, storey-high glass, rails) and leave the brick end blank.
+- Etnastraat (random ride 2026-12-22): thin pale lines in the verges, no ground layer at all in a strip about 2 m wide at 52.35650, 4.76719
+  (`probe-transect.ts 4.76640 52.35650 4.76790 52.35650 2`, 54 m). For the ground lane.
+- Baked buildings more than about 1 km off in the polders wait at z 0 until the facade layer lists them (`liftPending`): 5 m too high on the
+  horizon. A rough base from the relief at the cell would do.
 - ef179f82 windowless building beside Domino's (Jan van Galenstraat, 52.37293, 4.84945): pand 0363100012070659, the
   round corner tower in panorama recording_2025-06-18_10-57-50_01230 (windows all round it). BAG files the curve as a
   jagged chain of 0.14-1.4 m edges whose joints turn both ways (-58, -39, -58, 0, -39, -28, 0, ... 15 degrees), so

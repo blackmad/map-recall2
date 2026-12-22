@@ -35,7 +35,9 @@ export const NOTE_FIXES: readonly NoteFix[] = [
   { note: '23503e0d', place: 'Admiraal de Ruijterweg (Aldi)', pand: P('012233643'), why: 'Aldi is the pand\'s supermarket, drawn as a lettered minimarket unit beside Club 8; the chain front draws only on the pand\'s own row',
     row: { template: 'minimarket', word: 'ALDI' } },
   { note: '186e6054', place: 'Haarlemmerstraat / Haarlemmerdijk corner (Ekoplaza)', pand: P('012169278'), why: 'David: Ekoplaza should own the corner, in its own lettering; the row was Snackcorner and Ekoplaza a small unit; bike unit "30" should letter SHOP 30',
-    row: { template: 'minimarket', word: 'EKOPLAZA' }, units: { 0: { template: 'bike', word: 'SHOP 30' }, 1: { template: 'frites', word: 'SNACKCORNER' }, 2: { template: 'minimarket', word: 'EKOPLAZA', through: 3 } } },
+    // Round 2 (2026-12-22): written as the chain ('@ekoplaza' on supermarket), not a minimarket lettered EKOPLAZA, so every
+    // window of its unit, round the corner too, draws the Ekoplaza front instead of a plain black one.
+    row: { template: 'supermarket', word: '@ekoplaza' }, units: { 0: { template: 'bike', word: 'SHOP 30' }, 1: { template: 'frites', word: 'SNACKCORNER' }, 2: { template: 'supermarket', word: '@ekoplaza', through: 3 } } },
   { note: '3f050446', place: 'Haarlemmerstraat 30 (Shop 30)', pand: P('012176125'), why: 'David 18 Dec ride: bike shop "30" beside Ekoplaza should letter SHOP 30',
     row: { template: 'bike', word: 'SHOP 30' } },
   { note: '1c1ccd84', place: 'Haarlemmerstraat 110 (Sukha)', pand: P('012179732'), why: 'David 18 Dec ride ("why no name?"): FSQ puts Sukha at Haarlemmerstraat 110 beside grapedistrict',

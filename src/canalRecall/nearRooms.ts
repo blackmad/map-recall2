@@ -93,3 +93,16 @@ export function ledPoint(at: readonly [number, number], direction: readonly [num
   if (!direction || !(leadM > 0) || !Number.isFinite(direction[0]) || !Number.isFinite(direction[1])) return [at[0], at[1]];
   return [at[0] + direction[0] * leadM / mPerDegLng(at[1]), at[1] + direction[1] * leadM / M_PER_DEG_LAT];
 }
+
+/**
+ * Build-order bias (m, threeBuildingsBrowser chunkRank) of a room chunk against a facade chunk at the same distance.
+ * Measured 2026-12-22 on a 490 m Kalverstraat ride at 5 m/s: a room tile waited 9 s (median) in the queue behind
+ * facade, extras and coarse chunks, and drew 25-60 m from the rider. Rooms are small (1-4 s in the worker) and only
+ * wanted within ROOM_NEAR_M, so they now go before chunks up to this far nearer (`?roomFirst=0`: the old +40 m after).
+ */
+export const ROOM_RANK_M = -60;
+export const ROOM_RANK_OLD_M = 40;
+export function roomFirstOn(): boolean {
+  const g = globalThis as G;
+  return !/[?&]roomFirst=0\b/.test(g.location?.search ?? '') && g.process?.env?.ROOM_FIRST !== '0';
+}
