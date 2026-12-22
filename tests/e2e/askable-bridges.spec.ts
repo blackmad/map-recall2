@@ -67,7 +67,7 @@ async function ride(page: Page, from: [number, number], to: [number, number], de
     // Ask on every street: rationing is not the subject.
     game._budgetForRouteName = () => ({ action: 'ask' });
     let plaque: string | null = null;
-    game.hud.drawPlaque = (_ctx: unknown, opts: { routeName?: string }) => { plaque = opts.routeName || ''; };
+    game._syncRideHud = (opts: { routeName?: string }) => { plaque = opts.routeName || ''; };
     const STEP = 1 / 30;
     const from = snap(fromLatLng), to = snap(toLatLng);
     const path = game.track.findRoute(from, to);

@@ -72,6 +72,14 @@ Plaque chrome is HTML/CSS/SVG. No AI-generated shipping text or AI raster
 plaque frames. Photographic backdrops are real CC0 (or the live map): see
 `public/canal-drive/assets/media/ATTRIBUTION.md`.
 
+## One language (rules, 2026-12-22)
+
+1. Blue enamel is a place name, and only that. Written as on the real signs: capitals and small letters, the neighbourhood small underneath.
+2. Copper is the one next thing to do (one stamp per screen) and the needle. Every other action is a quiet paper button.
+3. Barlow Condensed for names and stamps, the system sans for sentences, monospace only for numbers that tick.
+4. Text is 15 px (12 px only on a keycap); signs 22 and 28 px. Corners: 6 px controls and signs, 10 px cards. One shadow.
+5. One card, one message. A second message replaces the first.
+
 ## Surfaces
 
 - **Canal Recall route setup** — map-led asymmetric: left paper rail (phones:
@@ -86,15 +94,10 @@ plaque frames. Photographic backdrops are real CC0 (or the live map): see
   During an active round the header collapses to brand + modes + score
   (filters live in the overflow menu); phone play uses a shorter header,
   icon-only modes, and capped quiz cards so the map stays the hero.
-- **In-drive HUD** — daylight paper plates (`hudSurface`,
-  `rgba(251,248,242,.9)`), ink type, copper-ink accent (distance, streak,
-  compass north), bright copper only for the finish arrow and the held
-  thumbstick knob. Two pieces: the left plaque (street name
-  headline → neighbourhood + speed/odometer → score → feedback; no kicker
-  labels) and the destination card with the finish arrow inside it. No
-  separate arrow box, no trip pill. Utility FABs use the same plate. Setup,
-  recall prompt, help/settings panels, knowledge review and arrival card are
-  paper too; only the title plaque is cobalt.
+- **In-drive HUD** — two pieces, drawn by the overlay (`overlay/RideHud.tsx`, `css/ride-hud.css`): the street sign you are on, top left, and one
+  goal card, top right (under the sign on a portrait phone). The minimap is the third thing on screen, and it carries north. A readout appears when
+  it has something to say: no score before the first answer, no odometer, no compass beside the radar, no key strip. A help answer replaces the
+  card's sentence; it never adds a plate.
 - **Map Quest** — paper header, dialogs and tiles; map reveal labels stay
   enamel street plaques. Map Quest–only classes live in `src/index.css`: `app-dialog`,
   `enamel-chip`, `enamel-segment`, `enamel-float`, `button-primary` /
