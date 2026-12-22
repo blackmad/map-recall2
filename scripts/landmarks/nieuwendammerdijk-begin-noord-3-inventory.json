@@ -1,0 +1,193 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwendammerdijk-begin-noord-3",
+ "pand": "0363100012156421",
+ "brief": "scripts/landmarks/nieuwendammerdijk-begin-noord-3-brief.md",
+ "signature": [
+  "broad-dormers",
+  "shop-front",
+  "cream-clock",
+  "tall-clock",
+  "blue-house"
+ ],
+ "walls": [
+  {
+   "tag": "w01-279",
+   "bearing": 279,
+   "lengthM": 12.3,
+   "centre": [
+    4.9372145,
+    52.3914035
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00719",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-279",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      12.3,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00713",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-99",
+   "bearing": 99,
+   "lengthM": 9.5,
+   "centre": [
+    4.9372895,
+    52.391365
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00709",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-99",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      9.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00713",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-210",
+   "bearing": 210,
+   "lengthM": 6.2,
+   "centre": [
+    4.9372385,
+    52.3913325
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00713",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "broad-dormers",
+     "kind": "other",
+     "where": "two brick houses under a broad flat dormer roof",
+     "approxSizeM": [
+      12.8,
+      7.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00713",
+     "how": "broad()"
+    },
+    {
+     "id": "shop-front",
+     "kind": "other",
+     "where": "small brick front with a wide white shop window and a red roof",
+     "approxSizeM": [
+      6.1,
+      6.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00713",
+     "how": "openings, slabs and pediment()"
+    },
+    {
+     "id": "cream-clock",
+     "kind": "other",
+     "where": "cream clock gable with a square top",
+     "approxSizeM": [
+      5.8,
+      7.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00713",
+     "how": "zaan()"
+    },
+    {
+     "id": "tall-clock",
+     "kind": "other",
+     "where": "tall white clock gable with a round window",
+     "approxSizeM": [
+      6.8,
+      9.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00713",
+     "how": "zaan()"
+    },
+    {
+     "id": "blue-house",
+     "kind": "other",
+     "where": "light blue boards under a white clock gable",
+     "approxSizeM": [
+      7,
+      9.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00713",
+     "how": "zaan()"
+    }
+   ]
+  },
+  {
+   "tag": "w04-12",
+   "bearing": 12,
+   "lengthM": 5.1,
+   "centre": [
+    4.937265,
+    52.3914535
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w05-94",
+   "bearing": 94,
+   "lengthM": 4.7,
+   "centre": [
+    4.9373,
+    52.391428
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00708",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w05-94",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.7,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00713",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

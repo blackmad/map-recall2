@@ -112,6 +112,7 @@ import {buildNieuwendammerdijkMidden, buildNieuwendammerdijkWest, buildNieuwenda
 import {buildNieuwendammerdijkOost1, buildNieuwendammerdijkOost2, buildNieuwendammerdijkOost3} from './nieuwendammerdijk-oost-builder';
 import {buildNieuwendammerdijkDorp1, buildNieuwendammerdijkDorp2, buildNieuwendammerdijkDorp3, buildNieuwendammerdijkDorp4} from './nieuwendammerdijk-dorp-builder';
 import {buildNieuwendammerdijkDijkeind1, buildNieuwendammerdijkDijkeind2, buildNieuwendammerdijkDijkeind3, buildNieuwendammerdijkErkers1, buildNieuwendammerdijkErkers2, buildNieuwendammerdijkErkers3} from './nieuwendammerdijk-oosteinde-builder';
+import {buildNieuwendammerdijkBeginNoord1, buildNieuwendammerdijkBeginNoord2, buildNieuwendammerdijkBeginNoord3, buildNieuwendammerdijkBeginOost, buildNieuwendammerdijkBeginZuid1, buildNieuwendammerdijkBeginZuid2, buildNieuwendammerdijkBeginZuid3, buildNieuwendammerdijkBeginZuid4} from './nieuwendammerdijk-begin-builder';
 import {buildZeeburgerdijkToren} from './zeeburgerdijk-toren-builder';
 import {buildZeeburgerdijkRijen} from './zeeburgerdijk-rijen-builder';
 import {buildZeeburgerdijk59109} from './zeeburgerdijk-59-109-builder';
@@ -2026,6 +2027,14 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='nieuwendammerdijk-erkers-1')buildNieuwendammerdijkErkers1(helpers);
     else if(id==='nieuwendammerdijk-erkers-2')buildNieuwendammerdijkErkers2(helpers);
     else if(id==='nieuwendammerdijk-erkers-3')buildNieuwendammerdijkErkers3(helpers);
+    else if(id==='nieuwendammerdijk-begin-noord-1')buildNieuwendammerdijkBeginNoord1(helpers);
+    else if(id==='nieuwendammerdijk-begin-noord-2')buildNieuwendammerdijkBeginNoord2(helpers);
+    else if(id==='nieuwendammerdijk-begin-noord-3')buildNieuwendammerdijkBeginNoord3(helpers);
+    else if(id==='nieuwendammerdijk-begin-oost')buildNieuwendammerdijkBeginOost(helpers);
+    else if(id==='nieuwendammerdijk-begin-zuid-1')buildNieuwendammerdijkBeginZuid1(helpers);
+    else if(id==='nieuwendammerdijk-begin-zuid-2')buildNieuwendammerdijkBeginZuid2(helpers);
+    else if(id==='nieuwendammerdijk-begin-zuid-3')buildNieuwendammerdijkBeginZuid3(helpers);
+    else if(id==='nieuwendammerdijk-begin-zuid-4')buildNieuwendammerdijkBeginZuid4(helpers);
     else if(id==='zeeburgerdijk-toren')buildZeeburgerdijkToren(helpers);
     else if(id==='zeeburgerdijk-59-109')buildZeeburgerdijk59109(w,d,helpers);
     else if(id==='prins-hendrikkade-96-107')buildPrinsHendrikkade96107(w,d,helpers);

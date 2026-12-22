@@ -8916,19 +8916,79 @@
       "version": "8ccf89e582035f64",
       "dateSource": "asset-update"
     },
+    "nieuwendammerdijk-begin-noord-1": {
+      "updatedAt": "2026-12-22T21:24:06.922Z",
+      "version": "121f2deef8d69e36",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-begin-noord-2": {
+      "updatedAt": "2026-12-22T21:28:02.758Z",
+      "version": "b2a3aec3a05fdb6a",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-begin-noord-3": {
+      "updatedAt": "2026-12-22T21:28:11.826Z",
+      "version": "fd527c967f0a0fdc",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-begin-oost": {
+      "updatedAt": "2026-12-22T21:28:19.790Z",
+      "version": "38545656cfe2f639",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-begin-zuid-1": {
+      "updatedAt": "2026-12-22T21:24:47.590Z",
+      "version": "2354309fd218e479",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-begin-zuid-2": {
+      "updatedAt": "2026-12-22T21:24:55.618Z",
+      "version": "7ce1a4a78e1b9539",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-begin-zuid-3": {
+      "updatedAt": "2026-12-22T21:25:03.598Z",
+      "version": "ce1a7e490a618262",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-begin-zuid-4": {
+      "updatedAt": "2026-12-22T21:25:11.234Z",
+      "version": "08da81fddb3d88f9",
+      "dateSource": "asset-update"
+    },
     "nieuwendammerdijk-dijkeind-1": {
-      "updatedAt": "2026-12-22T21:08:54.874Z",
-      "version": "817a78487137835a",
+      "updatedAt": "2026-12-22T21:28:34.742Z",
+      "version": "75860c38e9048723",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-dijkeind-1.lod2": {
+      "updatedAt": "2026-12-22T21:12:34.798Z",
+      "version": "2ab92e6b66d8b311",
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-dijkeind-2": {
-      "updatedAt": "2026-12-22T21:09:56.570Z",
-      "version": "e1a54585bafe13e9",
+      "updatedAt": "2026-12-22T21:28:43.614Z",
+      "version": "55d7df710f6fc0b1",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-dijkeind-2.lod1": {
+      "updatedAt": "2026-12-22T21:12:33.074Z",
+      "version": "0f00e6e71c04fcbe",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-dijkeind-2.lod2": {
+      "updatedAt": "2026-12-22T21:12:36.274Z",
+      "version": "f845cc227e5bd672",
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-dijkeind-3": {
-      "updatedAt": "2026-12-22T21:10:05.058Z",
-      "version": "c712936a2e4cf39c",
+      "updatedAt": "2026-12-22T21:28:53.366Z",
+      "version": "02baf4c7c265e150",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-dijkeind-3.lod2": {
+      "updatedAt": "2026-12-22T21:12:35.066Z",
+      "version": "170644c8c59657e4",
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-dorp-1": {
@@ -8937,13 +8997,13 @@
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-dorp-1.lod1": {
-      "updatedAt": "2026-12-22T21:03:18.722Z",
-      "version": "7f263fc2f5ed6f83",
+      "updatedAt": "2026-12-22T21:12:32.786Z",
+      "version": "c4935437df439ac0",
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-dorp-1.lod2": {
-      "updatedAt": "2026-12-22T21:03:19.638Z",
-      "version": "6285e6e7ce22e7d4",
+      "updatedAt": "2026-12-22T21:12:33.874Z",
+      "version": "05f629fec2f04392",
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-dorp-2": {
@@ -8967,8 +9027,8 @@
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-dorp-3.lod1": {
-      "updatedAt": "2026-12-22T21:03:18.910Z",
-      "version": "2f60b4856107477b",
+      "updatedAt": "2026-12-22T21:12:32.882Z",
+      "version": "83c6a7aa1983050e",
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-dorp-3.lod2": {
@@ -8982,23 +9042,43 @@
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-dorp-4.lod2": {
-      "updatedAt": "2026-12-22T21:03:20.738Z",
-      "version": "745fcf839053036a",
+      "updatedAt": "2026-12-22T21:12:34.534Z",
+      "version": "d5c7018d24ffd487",
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-erkers-1": {
-      "updatedAt": "2026-12-22T21:10:13.258Z",
-      "version": "68bed0b72b4c0643",
+      "updatedAt": "2026-12-22T21:29:01.090Z",
+      "version": "9b7a85e6ccf4f00e",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-erkers-1.lod1": {
+      "updatedAt": "2026-12-22T21:12:32.974Z",
+      "version": "3a4063128275510b",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-erkers-1.lod2": {
+      "updatedAt": "2026-12-22T21:12:35.358Z",
+      "version": "0241a5b0b94b3952",
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-erkers-2": {
-      "updatedAt": "2026-12-22T21:10:21.690Z",
-      "version": "b57c09fe2b2f4a5c",
+      "updatedAt": "2026-12-22T21:29:09.126Z",
+      "version": "89858f9e4d22e570",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-erkers-2.lod2": {
+      "updatedAt": "2026-12-22T21:12:35.622Z",
+      "version": "7e926fa8c23a2fb6",
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-erkers-3": {
-      "updatedAt": "2026-12-22T21:10:29.918Z",
-      "version": "a81c98a8bbb2a3fa",
+      "updatedAt": "2026-12-22T21:29:16.990Z",
+      "version": "2326e6187c9fc077",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-erkers-3.lod2": {
+      "updatedAt": "2026-12-22T21:12:35.842Z",
+      "version": "1e1d7358c066e3cd",
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-houtrij": {

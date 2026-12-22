@@ -13,7 +13,7 @@
  */
 import type {BuildingTools} from './cultural-builders';
 import {slab, type Col, type P2} from './modern-front-kit';
-import {archHead, box as rect, each, extrude, type frontFrame, lidDormer, paint, pitched, sunk, tier, type Light} from './plain-front-kit';
+import {archHead, box as rect, each, extrude, type frontFrame, gableMiddle, lidDormer, paint, pitched, sunk, tier, type Light} from './plain-front-kit';
 import {boards, body, casing, chimney, from, steep, v0} from './nieuwendammerdijk-builder';
 import {B, cornice, FLOOR, pediment, S, scale, steps} from './nieuwendammerdijk-oost-builder';
 
@@ -24,11 +24,14 @@ export const up = (tools: BuildingTools, base: number, road: number) => sunk(too
 export const side = (vs: number[], y = 1.2): Light[] => each(vs, [y], {w: 1.0, h: 1.4, ...S});
 
 /** A mansard gable over a body: foot, shoulder and top on each side; an upright side (foot over shoulder) meets a neighbour. */
-export function mansard(b: BuildingTools, g: G, F: Face, o: {foot: [number, number]; knee: [number, number]; apex: number; y0: number; yk: number; ya: number; d: number; wall: Col; roof: Col; lights: Light[]; board?: Col}) {
+export function mansard(b: BuildingTools, g: G, F: Face, o: {foot: [number, number]; knee: [number, number]; apex: number; y0: number; yk: number; ya: number; d: number; wall: Col; roof: Col; lights: Light[]; board?: Col; attic?: Light}) {
   const [e0, e1] = o.foot, [k0, k1] = o.knee, {y0, yk, ya, d} = o, W = o.board ?? 'stone';
   tier(b, g, [[k0, 0], [k1, 0], [k1, d], [k0, d]], y0 + 0.01, yk, o.wall, {0: o.lights.map(l => ({...l, t: l.t - k0})), 2: each([(k1 - k0) * 0.3, (k1 - k0) * 0.7], [y0 + 0.6], {w: 0.9, h: 1.3, ...S})});
   for (const [e, k] of [[e0, k0], [e1, k1]]) if (Math.abs(e - k) > 0.05) { const s = Math.sign(k - e) * 0.005; extrude(b, g, [[e, y0 + 0.01], [k - s, y0 + 0.01], [k - s, yk]], 'v', 0, d, o.wall); }
-  extrude(b, g, [[k0, yk + 0.01], [k1, yk + 0.01], [o.apex, ya]], 'v', 0, d, o.wall);
+  if (o.attic) {
+    const l = o.attic, k = l.w / 2 + 0.14, yt = l.y + l.h + 0.12, m = o.apex, s = (t: number) => yk + (ya - yk) * (t < m ? (t - k0) / (m - k0) : (k1 - t) / (k1 - m)); gableMiddle(b, g, {m, k, y0: yk + 0.01, y1: yt, wall: o.wall, lights: [{...l, t: m}]});
+    extrude(b, g, [[k0, yk + 0.01], [m - k - 0.005, yk + 0.01], [m - k - 0.005, s(m - k)]], 'v', 0, 0.35, o.wall); extrude(b, g, [[m + k + 0.005, yk + 0.01], [k1, yk + 0.01], [m + k + 0.005, s(m + k)]], 'v', 0, 0.35, o.wall); extrude(b, g, [[m - k, yt + 0.01], [m + k, yt + 0.01], [m + k, s(m + k)], [m, ya], [m - k, s(m - k)]], 'v', 0, 0.35, o.wall); extrude(b, g, [[k0, yk + 0.01], [k1, yk + 0.01], [m, ya]], 'v', 0.36, d, o.wall);
+  } else extrude(b, g, [[k0, yk + 0.01], [k1, yk + 0.01], [o.apex, ya]], 'v', 0, d, o.wall);
   const E: [P2, P2][] = [[[k0, yk + 0.02], [o.apex, ya + 0.03]], [[o.apex, ya + 0.03], [k1, yk + 0.02]]]; if (k0 - e0 > 0.05) E.unshift([[e0, y0 - 0.12], [k0, yk + 0.02]]); if (e1 - k1 > 0.05) E.push([[k1, yk + 0.02], [e1, y0 - 0.12]]);
   for (const [c, v0_, v1, t0, t1] of [[o.roof, 0.12, d + 0.1, 0.02, 0.14], [W, -0.28, 0.11, -0.1, 0.17]] as [Col, number, number, number, number][]) for (const [q, r] of E) { const n = Math.hypot(r[0] - q[0], r[1] - q[1]), nx = -(r[1] - q[1]) / n, ny = (r[0] - q[0]) / n; extrude(b, g, [[q[0] + nx * t0, q[1] + ny * t0], [q[0] + nx * t1, q[1] + ny * t1], [r[0] + nx * t1, r[1] + ny * t1], [r[0] + nx * t0, r[1] + ny * t0]], 'v', v0_, v1, c); }
   void F; return (t: number) => t < k0 ? y0 + (yk - y0) * (t - e0) / Math.max(0.01, k0 - e0) : t > k1 ? y0 + (yk - y0) * (e1 - t) / Math.max(0.01, e1 - k1) : t < o.apex ? yk + (ya - yk) * (t - k0) / (o.apex - k0) : yk + (ya - yk) * (k1 - t) / (k1 - o.apex);

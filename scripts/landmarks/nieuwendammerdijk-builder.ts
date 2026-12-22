@@ -42,7 +42,7 @@ export function boards(b: BuildingTools, F: Face, t0: number, t1: number, y0: nu
 export const casing = (b: BuildingTools, F: Face, ls: Light[], c: Col = W) => { for (const l of ls) { slab(b, F.f, l.t, l.y + l.h, l.w + 0.26, 0.13, 0.07, c); for (const s of [-1, 1]) slab(b, F.f, l.t + s * (l.w / 2 + 0.065), l.y, 0.13, l.h - 0.005, 0.05, c); } };
 
 /** A timber clock gable: hollow sides from the shoulders (eave height) up to a neck, a carved top piece. */
-export function clock(b: BuildingTools, g: G, F: Face, L: number, o: {y0: number; eave: number; neck: number; yn: number; top: number; wall: Col; light: Light; m?: number; round: boolean; back: number; ridge: number; roof?: Col}) {
+export function clock(b: BuildingTools, g: G, F: Face, L: number, o: {y0: number; eave: number; neck: number; yn: number; top: number; wall: Col; light: Light; m?: number; round: boolean; /** a square cap that flares outwards instead of a round or pointed top */ flat?: boolean; back: number; ridge: number; roof?: Col}) {
   const m = o.m ?? L / 2, k = o.light.w / 2 + 0.16, yt = o.light.y + o.light.h + 0.14, h = o.yn - o.eave;
   // one side, from the shoulder to the neck: a hollow quarter
   const side = (dir: number): P2[] => { const w = (dir < 0 ? m : L - m) - o.neck, r: P2[] = [[m + dir * (o.neck + w), o.eave - 0.35]]; for (let i = 0; i <= 6; i++) { const a = i * Math.PI / 12; r.push([m + dir * (o.neck + w * (1 - Math.sin(a))), o.eave + h * (1 - Math.cos(a))]); } return r; };
@@ -59,7 +59,8 @@ export function clock(b: BuildingTools, g: G, F: Face, L: number, o: {y0: number
   S.forEach((r, i) => { for (let j = 2; j < r.length; j++) { const [p, q] = [r[j - 1], r[j]], s = i ? 1 : -1; extrude(b, g, [[p[0] - s * 0.02, p[1]], [p[0] + s * 0.13, p[1] + 0.04], [q[0] + s * 0.13, q[1] + 0.04], [q[0] - s * 0.02, q[1]]], 'v', -0.1, 0.32, W); } });
   const n = o.neck, y = o.yn;
   slab(b, F.f, m, y, 2 * n + 0.5, 0.2, 0.22, W, -0.3);
-  extrude(b, g, o.round ? [[m - n - 0.2, y + 0.21], [m + n + 0.2, y + 0.21], ...disc(m, y + 0.21, n + 0.1, 16, o.top - y - 0.21).slice(1, 8)] : [[m - n - 0.15, y + 0.21], [m + n + 0.15, y + 0.21], [m + n * 0.55, y + 0.34], [m, o.top], [m - n * 0.55, y + 0.34]], 'v', -0.16, 0.3, W);
+  if (o.flat) extrude(b, g, [[m - n - 0.1, y + 0.21], [m + n + 0.1, y + 0.21], [m + n + 0.14, y + (o.top - y) * 0.6], [m + n + 0.34, o.top - 0.14], [m + n + 0.34, o.top], [m - n - 0.34, o.top], [m - n - 0.34, o.top - 0.14], [m - n - 0.14, y + (o.top - y) * 0.6]], 'v', -0.22, 0.3, W);
+  else extrude(b, g, o.round ? [[m - n - 0.2, y + 0.21], [m + n + 0.2, y + 0.21], ...disc(m, y + 0.21, n + 0.1, 16, o.top - y - 0.21).slice(1, 8)] : [[m - n - 0.15, y + 0.21], [m + n + 0.15, y + 0.21], [m + n * 0.55, y + 0.34], [m, o.top], [m - n * 0.55, y + 0.34]], 'v', -0.16, 0.3, W);
   const e = o.eave - 0.35; tier(b, g, [[0, 0.31], [L, 0.31], [L, o.back], [0, o.back]], o.y0, e, o.wall); extrude(b, g, [[0.06, e + 0.01], [L - 0.06, e + 0.01], [m, Math.min(o.ridge, o.yn - 0.1)]], 'v', 0.32, o.back, o.roof ?? 'copper'); for (const s of [0, 1]) slab(b, g.fr(s ? [L, 0.32] : [0, o.back], s ? [L, o.back] : [0, 0.32]).f, (o.back - 0.32) / 2, e - 0.12, o.back - 0.34, 0.14, 0.12, W);
   return (t: number) => { const r = t < m ? S[0] : S[1]; if (Math.abs(t - m) <= n) return o.yn; for (let i = 1; i < r.length; i++) { const [p, q] = [r[i - 1], r[i]]; if ((p[0] - t) * (q[0] - t) <= 0) return p[1] + (q[1] - p[1]) * (t - p[0]) / (q[0] - p[0] || 1); } return o.eave; };
 }

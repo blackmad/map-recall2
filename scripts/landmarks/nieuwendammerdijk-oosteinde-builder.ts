@@ -24,8 +24,8 @@ function slopes(b: BuildingTools, g: Body['G'], L: number, eave: number, m: numb
 }
 
 /** A low pair of 1931: windows, two doors and windows again under a dark gutter, one tall dormer with a gable and a finial in the middle. */
-function pair1931(b: BuildingTools, a: P2, c: P2, d: number, o: {wall: Col; s0: number; win: [number, number][]; doors: [number, number][]; y: [number, number]; door: Col; dormer: [number, number]; head?: Col}) {
-  const L = v0(a, c), p = scale(o.s0, 0.98), W = o.win.map(([q, r]) => p.l(q, r, o.y[0], o.y[1], {...S, frame: 'stone', bars: [1.55]})), D = o.doors.map(([q, r]) => p.l(q, r, 0.75, 3.45, {frame: 'stone', back: o.door, bars: [2.1], sill: false})), v = body(b, a, c, d, 4.2, o.wall, [...W, ...D], {left: side([2.5, 5.5]), right: side([2.5, 5.5])});
+function pair1931(b: BuildingTools, a: P2, c: P2, d: number, o: {wall: Col; s0: number; win: [number, number][]; doors: [number, number][]; y: [number, number]; door: Col; dormer: [number, number]; head?: Col; sash?: Col}) {
+  const L = v0(a, c), p = scale(o.s0, 0.98), W = o.win.map(([q, r]) => p.l(q, r, o.y[0], o.y[1], {...S, frame: o.sash ?? 'stone', bars: [1.55]})), D = o.doors.map(([q, r]) => p.l(q, r, 0.75, 3.45, {frame: 'stone', back: o.door, bars: [2.1], sill: false})), v = body(b, a, c, d, 4.2, o.wall, [...W, ...D], {left: side([2.5, 5.5]), right: side([2.5, 5.5])});
   if (o.head) for (const l of [...W, ...D]) archHead(b, v.F, l.t, l.w, l.y + l.h, 0.12, o.head, 0.012);
   slab(b, v.F.f, L / 2, 4.12, L + 0.24, 0.2, 0.32, 'bronze', -0.04); pitched(b, v.G, [0, L, 0, d], 4.21, {kind: 'pitched', ridge: 6.7, c: 'slate', over: 0.04, hipL: 3, hipR: 3, run: 3}, o.wall); steps(b, v.G, p.t(o.doors[0][0] - 0.1), p.t(o.doors[1][1] + 0.1), 0.72, 2);
   const [q, r] = o.dormer.map(p.t), m = (q + r) / 2, w = r - q; tier(b, v.G, [[q, -0.12], [r, -0.12], [r, 3], [q, 3]], 4.36, 6.15, 'stone', {0: [{t: w / 2, y: 4.5, w: w - 0.22, h: 1.55, ...S, cols: 2, bars: [1.05], sill: false, edge: 0.07}]});
@@ -35,7 +35,7 @@ function pair1931(b: BuildingTools, a: P2, c: P2, d: number, o: {wall: Col; s0: 
 
 export function buildNieuwendammerdijkDijkeind1(tools: BuildingTools) {
   const base = -1.79, at = from(1029.399, 2330.199);
-  pair1931(up(tools, base, 0.84), at(1011.8, 2338.6), at(1019.8, 2329.6), 7.9, {wall: 'stone', s0: 1, win: [[2.35, 3.4], [4.05, 5.1], [9.6, 10.6], [11.25, 12.3]], doors: [[6.1, 7.05], [7.5, 8.45]], y: [1.5, 3.5], door: 'greyBrick', dormer: [6.15, 8.5]});
+  pair1931(up(tools, base, 0.84), at(1011.8, 2338.6), at(1019.8, 2329.6), 7.9, {wall: 'stone', s0: 1, win: [[2.35, 3.4], [4.05, 5.1], [9.6, 10.6], [11.25, 12.3]], doors: [[6.1, 7.05], [7.5, 8.45]], y: [1.5, 3.5], door: 'greyBrick', dormer: [6.15, 8.5], sash: 'greyBrick'});
   pair1931(up(tools, base, 0.86), at(1021.3, 2327.9), at(1029.4, 2318.9), 8.4, {wall: 'sandstone', s0: 1, win: [[1.9, 3.0], [3.75, 4.85], [9.55, 10.7], [11.55, 12.7]], doors: [[6.15, 7.05], [7.4, 8.25]], y: [1.65, 3.5], door: 'bronze', dormer: [6.05, 8.2], head: 'sandstone'});
   { // two storeys under a wide eave
     const b = up(tools, base, 0.92), a = at(1030.1, 2318), c = at(1037.7, 2309.4), L = v0(a, c), p = scale(0.95, 0.965), hi = [[1.6, 2.75], [3.3, 4.5], [5.15, 6.45], [7.15, 8.45], [9.1, 10.35], [10.9, 12.15]].map(([q, r]) => p.l(q, r, 4.7, 6.1, {...S, cols: 2})), v = body(b, a, c, 8, 6.7, 'brick', [...hi, p.l(1.6, 3.55, 1.45, 3.3, {...S, cols: 3, bars: [1.35]}), p.l(9.5, 11.9, 1.45, 3.3, {...S, cols: 3, bars: [1.35]}), p.l(5.3, 6.3, 0.7, 3.25, {frame: 'stone', back: 'green', bars: [1.95], sill: false}), p.l(7.3, 8.3, 0.7, 3.25, {frame: 'stone', back: 'green', bars: [1.95], sill: false})], {left: each([2.5, 5.5], [1.2, 4.4], {w: 1, h: 1.4, ...S}), right: each([2.5, 5.5], [1.2, 4.4], {w: 1, h: 1.4, ...S})});

@@ -12922,16 +12922,16 @@
  },
  "nieuwendammerdijk-dijkeind-1": {
   "lod2": {
-   "sourceHash": "817a78487137835a",
+   "sourceHash": "75860c38e9048723",
    "buildVersion": 6,
-   "bytes": 13776,
+   "bytes": 13800,
    "triangles": 449,
    "cap": 450
   }
  },
  "nieuwendammerdijk-dijkeind-3": {
   "lod2": {
-   "sourceHash": "c712936a2e4cf39c",
+   "sourceHash": "02baf4c7c265e150",
    "buildVersion": 6,
    "bytes": 14140,
    "triangles": 450,
@@ -12939,12 +12939,12 @@
   }
  },
  "nieuwendammerdijk-erkers-1": {
-  "sourceHash": "68bed0b72b4c0643",
+  "sourceHash": "9b7a85e6ccf4f00e",
   "buildVersion": 2,
   "bytes": 32168,
   "triangles": 1291,
   "lod2": {
-   "sourceHash": "68bed0b72b4c0643",
+   "sourceHash": "9b7a85e6ccf4f00e",
    "buildVersion": 6,
    "bytes": 13368,
    "triangles": 450,
@@ -12953,7 +12953,7 @@
  },
  "nieuwendammerdijk-erkers-2": {
   "lod2": {
-   "sourceHash": "b57c09fe2b2f4a5c",
+   "sourceHash": "89858f9e4d22e570",
    "buildVersion": 6,
    "bytes": 11464,
    "triangles": 400,
@@ -12962,7 +12962,7 @@
  },
  "nieuwendammerdijk-erkers-3": {
   "lod2": {
-   "sourceHash": "a81c98a8bbb2a3fa",
+   "sourceHash": "2326e6187c9fc077",
    "buildVersion": 6,
    "bytes": 12624,
    "triangles": 400,
@@ -12970,16 +12970,112 @@
   }
  },
  "nieuwendammerdijk-dijkeind-2": {
-  "sourceHash": "e1a54585bafe13e9",
+  "sourceHash": "55d7df710f6fc0b1",
   "buildVersion": 2,
   "bytes": 43396,
   "triangles": 1686,
   "lod2": {
-   "sourceHash": "e1a54585bafe13e9",
+   "sourceHash": "55d7df710f6fc0b1",
    "buildVersion": 6,
    "bytes": 16444,
    "triangles": 549,
    "cap": 550
+  }
+ },
+ "nieuwendammerdijk-begin-noord-1": {
+  "sourceHash": "121f2deef8d69e36",
+  "buildVersion": 2,
+  "bytes": 35852,
+  "triangles": 1281,
+  "lod2": {
+   "sourceHash": "121f2deef8d69e36",
+   "buildVersion": 6,
+   "bytes": 15532,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "nieuwendammerdijk-begin-noord-2": {
+  "lod2": {
+   "sourceHash": "b2a3aec3a05fdb6a",
+   "buildVersion": 6,
+   "bytes": 12148,
+   "triangles": 399,
+   "cap": 400
+  }
+ },
+ "nieuwendammerdijk-begin-noord-3": {
+  "sourceHash": "fd527c967f0a0fdc",
+  "buildVersion": 2,
+  "bytes": 38020,
+  "triangles": 1506,
+  "lod2": {
+   "sourceHash": "fd527c967f0a0fdc",
+   "buildVersion": 6,
+   "bytes": 16284,
+   "triangles": 550,
+   "cap": 550
+  }
+ },
+ "nieuwendammerdijk-begin-zuid-1": {
+  "sourceHash": "2354309fd218e479",
+  "buildVersion": 2,
+  "bytes": 41120,
+  "triangles": 1731,
+  "lod2": {
+   "sourceHash": "2354309fd218e479",
+   "buildVersion": 6,
+   "bytes": 15164,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "nieuwendammerdijk-begin-zuid-2": {
+  "sourceHash": "7ce1a4a78e1b9539",
+  "buildVersion": 2,
+  "bytes": 31772,
+  "triangles": 1105,
+  "lod2": {
+   "sourceHash": "7ce1a4a78e1b9539",
+   "buildVersion": 6,
+   "bytes": 13068,
+   "triangles": 397,
+   "cap": 450
+  }
+ },
+ "nieuwendammerdijk-begin-zuid-3": {
+  "sourceHash": "ce1a7e490a618262",
+  "buildVersion": 2,
+  "bytes": 35356,
+  "triangles": 1396,
+  "lod2": {
+   "sourceHash": "ce1a7e490a618262",
+   "buildVersion": 6,
+   "bytes": 13820,
+   "triangles": 449,
+   "cap": 450
+  }
+ },
+ "nieuwendammerdijk-begin-zuid-4": {
+  "lod2": {
+   "sourceHash": "08da81fddb3d88f9",
+   "buildVersion": 6,
+   "bytes": 11784,
+   "triangles": 389,
+   "cap": 400
+  }
+ },
+ "nieuwendammerdijk-begin-oost": {
+  "sourceHash": "38545656cfe2f639",
+  "buildVersion": 2,
+  "bytes": 43732,
+  "triangles": 1957,
+  "lod2": {
+   "sourceHash": "38545656cfe2f639",
+   "buildVersion": 6,
+   "bytes": 16844,
+   "triangles": 600,
+   "cap": 600
   }
  }
 }

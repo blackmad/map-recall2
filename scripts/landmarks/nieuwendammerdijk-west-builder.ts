@@ -22,7 +22,7 @@ type G = ReturnType<typeof frontFrame>['G'];
 /** Steps up to a door. */
 const steps = (b: BuildingTools, g: G, t0: number, t1: number, h: number, n: number) => { for (let i = 0; i < n; i++) g.prism(b, [[t0, -0.31 * (n - i)], [t1, -0.31 * (n - i)], [t1, -0.31 * (n - i) + 0.3], [t0, -0.31 * (n - i) + 0.3]], 0, h * (i + 1) / n, 'greyBrick', 'greyBrick'); };
 /** Boards lying flat: thin dark joints between y0 and y1, kept clear of the openings. */
-function laps(b: BuildingTools, F: Parameters<typeof paint>[1], t0: (y: number) => number, t1: (y: number) => number, y0: number, y1: number, ls: Light[], c: 'greyBrick' | 'sandstone' | 'stone' | 'ochre', step = 0.4) {
+export function laps(b: BuildingTools, F: Parameters<typeof paint>[1], t0: (y: number) => number, t1: (y: number) => number, y0: number, y1: number, ls: Light[], c: 'greyBrick' | 'sandstone' | 'stone' | 'ochre', step = 0.4) {
   for (let y = y0 + step; y < y1 - 0.1; y += step) {
     const cut = ls.filter(l => y > l.y - 0.16 && y < l.y + l.h + 0.18).sort((p, q) => p.t - q.t); let t = t0(y) + 0.06;
     for (const [p, q] of [...cut.map(l => [l.t - l.w / 2 - 0.16, l.t + l.w / 2 + 0.16]), [t1(y) - 0.06, 99]]) { if (p - t > 0.2) paint(b, F, rect(t, p, y - 0.012, y + 0.012), c, 0.045); t = Math.max(t, q); }

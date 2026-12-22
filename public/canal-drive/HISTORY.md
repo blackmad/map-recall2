@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Nieuwendammerdijk: the west end, 44 houses (2026-12-22)
+
+Count 18,946 → 18,990. `nieuwendammerdijk-begin-noord-1` to `-3`, `-oost` and `-zuid-1` to `-4`, all in `nieuwendammerdijk-begin-builder.ts`: ten old timber gables
+(square, round and scrolled tops), low brick rows of 1888 and 1962, mansard gables and a boarded barn with raised flaps. 500 to 1,250 triangles a house.
+
+- **One call for what repeats:** `zaan` (timber clock gable with its boards, casings and top), `squareTop`, `deep` (brick gable under deep boards), `row1962`, `broad` (flat
+  dormer roof over two houses) and `low1888` (low front with a corniced eave and a dormer).
+- **Dormers on a low, flat roof:** the sill has to clear the slope in front of it. Start the front on the wall line and raise the glass, not the other way round.
+- **Colours:** the bricks of the six models at the east end were redder than the photos and are corrected here; the first house of 1931 has its dark sashes.
+- **Guessed:** backs and most side windows.
+- **Left out:** the two churches and seven houses that stand back from the road.
+
 ## Nieuwendammerdijk: the 58 houses east of the church (2026-12-22)
 
 Count 18,888 → 18,946. `nieuwendammerdijk-dorp-1` to `-4` (`-dorp-builder.ts`), `-dijkeind-1` to `-3` and `-erkers-1` to `-3` (`-oosteinde-builder.ts`): black, white and
