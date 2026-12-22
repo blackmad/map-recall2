@@ -116,8 +116,6 @@ Free for Antigravity:
     of the bar (there: ground-floor glass too dark, red brick too orange).
 16. **Low-poly leftovers** on existing models: see "Low-poly landmark upgrade: what is left" (Lane K Kinkerstraat
     kit fix, "still unlike the photo" list).
-17. **Petrol station canopies**: 31 more stations have a canopy outline in the BGT (`overkapping`, 40 m2 or more, near an OSM `amenity=fuel`) and are
-    drawn without one. Generate canopy, columns and pumps from the outline; `esso-marnixstraat-builder.ts` has the parts and the measured sizes.
 
 
 ## Footbridge decks that sag between their banks (2026-12-19, updated 2026-12-20)

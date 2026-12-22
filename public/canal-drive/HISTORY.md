@@ -10,8 +10,8 @@ their islands, the shop, the piano showroom, and the garage's stair tower with i
 - **Height:** a model stands on the lowest relief within 3 m of its anchor, but this forecourt climbs 0.4 m under the canopy, which buried the pump
   islands. `forecourt()` in the builder follows the measured slope; the roof stays level.
 - **Lettering:** `raisedLettering` takes an optional stroke `weight`; without it the letters are as before.
-- **The rest of the city:** of about 47 petrol stations, 32 have a canopy in the BGT (`overkapping` of 40 m2 or more), and nothing draws those
-  outlines. This is the only one built; the other 31 are TODO item 17.
+- **The rest of the city:** the other stations get a generated roof and pumps from their BGT outline (`fuelStations.ts`, PR 592). Its list also
+  holds this station, which must come out so that the roof is not drawn twice.
 
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
