@@ -1,5 +1,5 @@
 // Which carriageways and parking bays are clinkers and which are asphalt, and which cycle paths are grey instead of red,
-// corrected from Amsterdam's own paving register.
+// corrected from Amsterdam's own paving register. Footpaths through the green take its asphalt or gravel instead of tiles.
 //
 //   npx tsx scripts/own-ground/build-road-paving.ts [--out=artifacts/roads-v1-paving] [--refresh]
 //
@@ -16,7 +16,7 @@ import { cellBounds, elevationIndex } from './game-cells.ts';
 import { fromLocal, toLocal } from '../../src/canalRecall/ownGround/gameFrame.ts';
 import { fillRings, rasterOf, type Raster } from '../../src/canalRecall/ownGround/groundSurvey.ts';
 import { inRings } from '../../src/canalRecall/ownGround/parks.ts';
-import { PavingRegister, REGISTER_CLASSES, cycleMesh, PHOTO_GREY, photoRedness, registerCycleMesh, registerMesh, settle, type RegisterArea } from '../../src/canalRecall/ownGround/pavingRegister.ts';
+import { edgeApart, PATH_APART, PavingRegister, REGISTER_CLASSES, cycleMesh, PHOTO_GREY, photoRedness, registerCycleMesh, registerMesh, registerPathMesh, settle, type RegisterArea } from '../../src/canalRecall/ownGround/pavingRegister.ts';
 import { decodeRoadCell, roadCellProblems, ROAD_CELLS_V3_DIR, type RoadCell, type RoadsManifest } from '../../src/canalRecall/ownGround/roadCells.ts';
 import { closePhoto, photoOf } from './aerial-photo.ts';
 
@@ -41,7 +41,7 @@ async function registerRows(use: string): Promise<RegisterArea[]> {
   }
   const areas: RegisterArea[] = [];
   for (const f of JSON.parse(gunzipSync(readFileSync(file)).toString()).features) {
-    const mesh = use === 'Fietspad' ? registerCycleMesh(f.properties.kleur) : registerMesh(f.properties.typeObject, f.properties.typePlus);
+    const mesh = use === 'Fietspad' ? registerCycleMesh(f.properties.kleur) : use === 'Voetpad' ? registerPathMesh(f.properties.typeObject) : registerMesh(f.properties.typeObject, f.properties.typePlus);
     if (!mesh || !f.geometry) continue;
     const polygons = (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates) as [number, number][][][];
     for (const p of polygons) areas.push({ mesh, h: Number(f.properties.relatieveHoogteligging) || 0, street: f.properties.bagOpenbareRuimteNaam ?? undefined, rings: p.map(r => r.map(([x, y]) => { const [lng, lat] = rdToLngLat(x, y); return toLocal(lng, lat) as [number, number]; })) });
@@ -78,7 +78,7 @@ async function closeRedness(rings: Rings, at: [number, number]): Promise<number 
 
 async function main(): Promise<void> {
   const register = new PavingRegister((await Promise.all(USES.map(registerRows))).flat());
-  const cycleRegister = new PavingRegister(await registerRows('Fietspad'));
+  const cycleRegister = new PavingRegister(await registerRows('Fietspad')), pathRegister = new PavingRegister(await registerRows('Voetpad'));
   const manifest = JSON.parse(readFileSync(`${FROM}/cells.json`, 'utf8')) as RoadsManifest;
   rmSync(OUT, { recursive: true, force: true });
   for (const dir of ['cells', ROAD_CELLS_V3_DIR]) mkdirSync(`${OUT}/${dir}`, { recursive: true });
@@ -86,6 +86,25 @@ async function main(): Promise<void> {
   const earlier = existsSync(`${FROM}/paving-fixes.json`) ? (JSON.parse(readFileSync(`${FROM}/paving-fixes.json`, 'utf8')) as { fixes: PavingFix[] }).fixes : [];
   const fixes: PavingFix[] = [];
   const index = elevationIndex();
+  // The paving of a cell, and of the eight round it: a polygon is filed in the cell of its middle, so a neighbour can lie in the next one.
+  interface Paving { rings: Rings; box: [number, number, number, number]; h: number; index: number; path: 'asphalt' | 'gravel' | null }
+  const pavings = new Map<string, Paving[]>();
+  const pavingOf = (key: string): Paving[] => {
+    let list = pavings.get(key);
+    if (list) return list;
+    pavings.set(key, list = []);
+    if (!existsSync(`${FROM}/${ROAD_CELLS_V3_DIR}/${key}.json.gz`)) return list;
+    const cell = readCell(`${FROM}/${ROAD_CELLS_V3_DIR}/${key}.json.gz`);
+    cell.surfaces.forEach((raw, index) => {
+      if (raw.k === 'grass' || raw.c === 'verge') return;
+      const rings = decodeRoadCell({ ...cell, surfaces: [raw], kerbs: [], coverWays: [] }).surfaces[0]?.rings as Rings | undefined;
+      if (!rings) return;
+      const xs = rings[0].map(p => p[0]), ys = rings[0].map(p => p[1]), said = raw.c === 'foot' && raw.h === 0 ? pathRegister.under(rings, raw.h)?.mesh : null;
+      list!.push({ rings, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], h: raw.h, index, path: said === 'asphalt' || said === 'gravel' ? said : null });
+    });
+    return list;
+  };
+  const aroundOf = (key: string): Paving[] => { const [i, j] = key.split('_').map(Number); return [-1, 0, 1].flatMap(a => [-1, 0, 1].flatMap(b => pavingOf(`${i + a}_${j + b}`))); };
   let kept = 0;
   // Cycle paths nobody could tell the colour of: drawn red as before.
   const open = { polygons: 0, m2: 0 };
@@ -93,7 +112,7 @@ async function main(): Promise<void> {
     const cell = readCell(`${FROM}/${ROAD_CELLS_V3_DIR}/${key}.json.gz`);
     const box = cellBounds(index, key), a = toLocal(box[0], box[1]), b = toLocal(box[2], box[3]), r = rasterOf([a[0], a[1], b[0], b[1]]);
     let photo: Uint8Array | null = null;
-    const changed: { rings: Rings; c: string; h: number; from: string; to: 'asphalt' | 'klinker' | 'cycle' }[] = [];
+    const changed: { rings: Rings; c: string; h: number; from: string; to: 'asphalt' | 'klinker' | 'cycle' | 'gravel' }[] = [];
     for (const raw of cell.surfaces) {
       if (!REGISTER_CLASSES.includes(raw.c) || (raw.k !== 'asphalt' && raw.k !== 'klinker')) continue;
       const rings = decodeRoadCell({ ...cell, surfaces: [raw], kerbs: [], coverWays: [] }).surfaces[0]?.rings as Rings | undefined;
@@ -138,6 +157,22 @@ async function main(): Promise<void> {
         raw.k = to;
       }
     }));
+    // Footpaths through the green: asphalt or gravel by the register, where no other paving lies along them.
+    const around = aroundOf(key);
+    for (const p of pavingOf(key)) {
+      if (p.path === null) continue;
+      const near = around.filter(q => q !== p && !(q.path !== null && q.h === p.h)), [x0, y0, x1, y1] = p.box;
+      const close = near.filter(q => q.box[0] < x1 + 1 && q.box[2] > x0 - 1 && q.box[1] < y1 + 1 && q.box[3] > y0 - 1);
+      const raw = cell.surfaces[p.index];
+      if (raw.k === p.path || edgeApart(p.rings, (x, y) => close.some(q => x > q.box[0] && x < q.box[2] && y > q.box[1] && y < q.box[3] && inRings(q.rings, x, y))) < PATH_APART) continue;
+      const samples: number[] = [];
+      fillRings(r, p.rings, k => samples.push(k));
+      const at = pointIn(p.rings, r, samples);
+      if (!at) continue;
+      changed.push({ rings: p.rings, c: 'foot', h: raw.h, from: raw.k, to: p.path });
+      fixes.push({ cell: key, at, class: 'foot', level: raw.h, from: raw.k, to: p.path, redness: null, m2: Math.round(areaOf(p.rings)) });
+      raw.k = p.path;
+    }
     if (!changed.length) continue;
     writeCell(`${OUT}/${ROAD_CELLS_V3_DIR}/${key}.json.gz`, cell);
     // The version-2 cells hold the same polygons before their slivers were merged: each follows the one it lies in.
@@ -157,7 +192,7 @@ async function main(): Promise<void> {
   const same = (a: PavingFix, b: PavingFix) => a.cell === b.cell && a.class === b.class && a.level === b.level && a.at[0] === b.at[0] && a.at[1] === b.at[1];
   const all = [...earlier.filter(e => !fixes.some(f => same(e, f))), ...fixes].sort((a, b) => (a.cell < b.cell ? -1 : a.cell > b.cell ? 1 : a.at[0] - b.at[0] || a.at[1] - b.at[1]));
   writeFileSync(`${OUT}/paving-fixes.json`, `{"source":"Gemeente Amsterdam, Beheerobjecten openbare ruimte (verhardingen); photo PDOK","colourUnknown":${JSON.stringify({ polygons: open.polygons, m2: Math.round(open.m2) })},"fixes":[\n${all.map(f => JSON.stringify(f)).join(',\n')}\n]}\n`);
-  for (const to of ['klinker', 'asphalt']) for (const c of [...REGISTER_CLASSES, 'cycle']) {
+  for (const to of ['klinker', 'asphalt', 'gravel']) for (const c of [...REGISTER_CLASSES, 'cycle', 'foot']) {
     const f = fixes.filter(x => x.to === to && x.class === c);
     if (!f.length) continue;
     console.log(`${c} to ${to}: ${f.length} polygons, ${f.reduce((t, x) => t + x.m2, 0)} m², ${new Set(f.map(x => x.street).filter(Boolean)).size} streets`);

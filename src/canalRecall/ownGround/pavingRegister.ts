@@ -12,7 +12,7 @@
 import { inRings } from './parks.ts';
 import type { RoadClass, RoadMesh } from './roadCells.ts';
 
-export type RegisterMesh = Extract<RoadMesh, 'asphalt' | 'klinker' | 'cycle'>;
+export type RegisterMesh = Extract<RoadMesh, 'asphalt' | 'klinker' | 'cycle' | 'gravel'>;
 
 /** One register polygon in local metres. `h` is the survey's relative level, so a street is not given its viaduct's paving. */
 export interface RegisterArea { mesh: RegisterMesh; h: number; street?: string; rings: [number, number][][] }
@@ -27,6 +27,32 @@ export function registerMesh(typeObject: string | null | undefined, typePlus: st
     case 'Elementenverharding': return typePlus === 'Betonelement' ? null : 'klinker';
     default: return null;
   }
+}
+
+/** What a footpath of the register is made of where that is not tiles: a park path of asphalt, or of gravel, shells or earth. */
+export function registerPathMesh(typeObject: string | null | undefined): Extract<RegisterMesh, 'asphalt' | 'gravel'> | null {
+  if (typeObject === 'Asfaltverharding') return 'asphalt';
+  return typeObject === 'Halfverharding' || typeObject === 'Onverhard' ? 'gravel' : null;
+}
+
+/** A footpath draws in its own material only where this much of its edge lies in the green: along a street the pavement stays one grey (roadSurfaces.ts surfaceLayer). */
+export const PATH_APART = 0.6;
+const EDGE_STEP_M = 2, EDGE_OUT_M = 0.6;
+/** The part of a polygon's edge with no other paving just outside it. `paved(x, y)`: is there any, other than a path like this one? */
+export function edgeApart(rings: [number, number][][], paved: (x: number, y: number) => boolean): number {
+  let n = 0, free = 0;
+  for (const ring of rings) for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [ax, ay] = ring[j], dx = ring[i][0] - ax, dy = ring[i][1] - ay, len = Math.hypot(dx, dy);
+    for (let s = Math.min(len, EDGE_STEP_M) / 2; s < len; s += EDGE_STEP_M) {
+      const x = ax + dx * s / len, y = ay + dy * s / len, nx = -dy / len * EDGE_OUT_M, ny = dx / len * EDGE_OUT_M;
+      const out = inRings(rings, x + nx, y + ny) ? [x - nx, y - ny] : [x + nx, y + ny];
+      if (inRings(rings, out[0], out[1])) continue;
+      // A short side stands for its own length, so a ragged edge does not outvote a straight one.
+      const w = Math.min(len, EDGE_STEP_M);
+      n += w; if (!paved(out[0], out[1])) free += w;
+    }
+  }
+  return n ? free / n : 0;
 }
 
 /** The register only settles roads for cars and their parking: every other class has its own surface rule (roadSurfaces.ts). */
@@ -61,7 +87,7 @@ export class PavingRegister {
     // A narrow bay can fall between the points of the normal grid, so the step halves until some land inside.
     for (let step = STEP_M; step > 0.15; step /= 2) {
       let n = 0;
-      const count: Record<RegisterMesh, number> = { asphalt: 0, klinker: 0, cycle: 0 }, streets = new Map<string, number>();
+      const count: Record<RegisterMesh, number> = { asphalt: 0, klinker: 0, cycle: 0, gravel: 0 }, streets = new Map<string, number>();
       for (let x = x0 + step / 2; x < x1; x += step) for (let y = y0 + step / 2; y < y1; y += step) {
         if (!inRings(rings, x, y)) continue;
         n++;
@@ -71,7 +97,7 @@ export class PavingRegister {
         if (area.street) streets.set(area.street, (streets.get(area.street) ?? 0) + 1);
       }
       if (n < 5) continue;
-      const mesh = (['cycle', 'klinker', 'asphalt'] as const).reduce((a, b) => (count[b] > count[a] ? b : a));
+      const mesh = (['cycle', 'klinker', 'gravel', 'asphalt'] as const).reduce((a, b) => (count[b] > count[a] ? b : a));
       if (count[mesh] / n < REGISTER_SHARE) return null;
       return { mesh, street: [...streets].sort((a, b) => b[1] - a[1])[0]?.[0] };
     }

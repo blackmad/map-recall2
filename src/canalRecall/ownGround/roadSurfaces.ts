@@ -660,7 +660,8 @@ export function surfaceLayer(cls: RoadClass, mesh: RoadMesh): RoadLayer {
   // inritten drew asphalt, brick and paving at the sidewalk top, and the joins between them read as pale wedges at
   // every corner. The kerb (the level step) is the edge the rider reads; the survey's surface under a pavement is not.
   // Issue #52's island rule (asphalt islands as raised paving) is the special case of this one.
-  if (PAVEMENT_LEVEL.has(cls)) return 'paving';
+  // A footpath through the green touches no other paving, and roads-v1 gives it a material of its own (build-road-paving.ts).
+  if (PAVEMENT_LEVEL.has(cls)) return cls === 'foot' && (mesh === 'asphalt' || mesh === 'gravel') ? mesh : 'paving';
   // Carriage level: asphalt or klinker by surface alone, parking bays included (no separate brick, which drew a third
   // grey beside the road and the pavement); a fietsstraat section stays red, gravel stays gravel.
   return mesh === 'paving' ? 'asphalt' : mesh;

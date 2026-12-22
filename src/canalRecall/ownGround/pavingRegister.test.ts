@@ -4,7 +4,7 @@ import test from 'node:test';
 import { gunzipSync } from 'node:zlib';
 import { toLocal } from './gameFrame.ts';
 import { inRings } from './parks.ts';
-import { cycleMesh, PavingRegister, photoRedness, registerCycleMesh, registerMesh, settle } from './pavingRegister.ts';
+import { cycleMesh, edgeApart, PATH_APART, PavingRegister, photoRedness, registerCycleMesh, registerMesh, registerPathMesh, settle } from './pavingRegister.ts';
 import { decodeRoadCell } from './roadCells.ts';
 
 const square = (x: number, y: number, w: number, h = w): [number, number][] => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
@@ -89,4 +89,21 @@ test('a cycle path that OSM draws as an area is grey where most of the survey un
   assert.equal(greyCycleArea(roads(15), [ring]), true);
   assert.equal(greyCycleArea(roads(5), [ring]), false);
   assert.equal(greyCycleArea(roads(0), [ring.map(p => [p[0] + 40, p[1]] as [number, number])]), false, 'no survey under it: as OSM has it');
+});
+
+test('a footpath is asphalt or gravel by the register; tiles are not named', () => {
+  assert.equal(registerPathMesh('Asfaltverharding'), 'asphalt');
+  assert.equal(registerPathMesh('Halfverharding'), 'gravel');
+  assert.equal(registerPathMesh('Onverhard'), 'gravel');
+  assert.equal(registerPathMesh('Elementenverharding'), null);
+  const register = new PavingRegister([{ mesh: 'gravel', h: 0, rings: [square(0, 0, 40, 3)] }]);
+  assert.equal(register.under([square(1, 0.2, 30, 2.5)], 0)?.mesh, 'gravel');
+});
+
+test('a path through the park lies apart, a pavement along the road does not', () => {
+  const path = [square(0, 0, 60, 2)], road = square(-10, 2, 80, 6), end = square(60, -5, 6, 12);
+  const paved = (...rings: [number, number][][]) => (x: number, y: number) => rings.some(r => inRings([r], x, y));
+  assert.equal(edgeApart(path, paved()), 1);
+  assert.ok(edgeApart(path, paved(end)) >= PATH_APART, 'it may end on a street');
+  assert.ok(edgeApart(path, paved(road)) < PATH_APART, 'a road along one side makes it a pavement');
 });

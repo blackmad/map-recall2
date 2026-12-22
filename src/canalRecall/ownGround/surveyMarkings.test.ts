@@ -51,7 +51,8 @@ test('one material per level: every pavement class draws paving, the carriage le
   // Lane road-look-continuity 2026-10-29 (user: "why isn't the grey continuous?"): no brick layer, no asphalt at the
   // sidewalk top; grass stays lawn, a fietsstraat section red, gravel gravel.
   for (const cls of ['foot', 'pedestrian', 'driveway', 'island', 'berm', 'verge', 'square'] as const) {
-    for (const mesh of ['asphalt', 'klinker', 'paving', 'gravel'] as const) assert.equal(surfaceLayer(cls, mesh), 'paving', `${cls}/${mesh}`);
+    // A footpath with a material of its own lies in the green, away from every pavement (build-road-paving.ts, 2026-12-22).
+    for (const mesh of ['asphalt', 'klinker', 'paving', 'gravel'] as const) assert.equal(surfaceLayer(cls, mesh), cls === 'foot' && (mesh === 'asphalt' || mesh === 'gravel') ? mesh : 'paving', `${cls}/${mesh}`);
     assert.equal(surfaceLayer(cls, 'grass'), 'lawn');
   }
   assert.equal(surfaceLayer('parking', 'klinker'), 'klinker');
