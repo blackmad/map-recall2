@@ -437,6 +437,7 @@
     "hud.met.other": "{count} streets met",
     "hud.namedAndMet": "{named} named  \xB7  {count} new",
     "ride.call.next": "Which way to {name}?",
+    "ride.call.plaque": "Next: {name}",
     "ride.call.tally": "Your next turn",
     "ride.call.right": "Yes, {name}",
     "ride.call.wrong": "This is {street}. {name} is the lit sign.",
@@ -1303,6 +1304,7 @@
     "hud.met.other": "{count} straten ontmoet",
     "hud.namedAndMet": "{named} benoemd  \xB7  {count} nieuw",
     "ride.call.next": "Welke kant op naar {name}?",
+    "ride.call.plaque": "Straks: {name}",
     "ride.call.tally": "Je volgende afslag",
     "ride.call.right": "Ja, {name}",
     "ride.call.wrong": "Dit is {street}. {name} is het verlichte bordje.",
@@ -6987,13 +6989,18 @@
       ) }));
       const places = placeSigns(shown.map(({ at, layout }) => ({ x: at.x, y: at.y, width: layout.width })), corner.x, height, 26, CANVAS_W);
       ctx.save();
-      ctx.strokeStyle = "rgba(31,28,23,.6)";
-      ctx.lineWidth = 2.5;
       shown.forEach(({ at }, i) => {
-        ctx.beginPath();
-        ctx.moveTo(at.x, places[i].top + height);
-        ctx.lineTo(at.x, at.y);
-        ctx.stroke();
+        for (const [style, width] of [["rgba(31,28,23,.75)", 6], ["#f4f1e8", 3]]) {
+          ctx.strokeStyle = ctx.fillStyle = style;
+          ctx.lineWidth = width;
+          ctx.beginPath();
+          ctx.moveTo(at.x, places[i].top + height);
+          ctx.lineTo(at.x, at.y);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(at.x, at.y, width + 1, 0, Math.PI * 2);
+          ctx.fill();
+        }
       });
       ctx.restore();
       shown.forEach(({ layout }, i) => {

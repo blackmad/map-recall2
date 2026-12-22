@@ -1327,7 +1327,8 @@ export class GamePresentationRuntime {
     const merged = this._hudRects().destinationInRecall;
     // While a junction call is open the sign holds the street to find, not the one underneath (junctionCallRuntime.ts).
     const called = this._junctionAsked();
-    const signName = called ? displayBridgeName(bridgeDisplayNamesOf(this.bridges), called) : visibleRouteName;
+    // "Next" on the sign itself: a bare name there says where you are.
+    const signName = called ? tr('ride.call.plaque', { name: displayBridgeName(bridgeDisplayNamesOf(this.bridges), called) }) : visibleRouteName;
     const signHidden = !called && routeAnswerHidden;
     const signRevealed = !!this._signReveal && !routeAnswerHidden
       && (this._signReveal.name === (called || roadName) || (!called && this._signReveal.name === visibleRouteName));

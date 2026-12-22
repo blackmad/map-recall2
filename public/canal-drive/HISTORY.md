@@ -1,5 +1,98 @@
 # Canal Recall — what is built
 
+## Delivery: one continuous shift (2026-12-22)
+
+David, playing v0 live: "the oliebollen dispatch screen is so weird", "doesn't feel like a game at all". The round was a form, then a needle that found
+the door for you. Item 1 of the gameplay plan of 22 Dec (chosen on a card) replaces it, still behind `?delivery=1`; `&deliverySeed=N` repeats a shift.
+
+- **No screens between doors.** `deliveryRuntime.ts` loads into first person beside a stall (`deliveryScene/kit.ts`, `engine/deliveryLayer.ts`) with four
+  bags in the crate (`bikeHud.ts` `bikeCargoGeometry`). Each next bag is dealt and routed where the rider stands (10 to 90 ms), without a reload. One
+  arrival card after the fourth door.
+- **Directions are the game, and they must work.** `routeWay` (`delivery.ts`) names every turn with its side, from the way the bike faces, and never
+  drops one; a street that only changes its name is no turn: "Right along Herengracht, then left onto Nieuwe Spiegelstraat. It is off Spiegelgracht."
+  The first version named big streets without their turns, and on the first whole ride nobody could have followed it.
+- **A door is only handed out when the words lead there.** `wordRider.ts` sends a rider ahead who knows just the ticket and the corner signs; the
+  next door is picked from up to 40 while the customer talks (about 1 ms each). Before it 18 of 42 doors were reached, after it 59 of 60, at most
+  three turns each. Then four whole shifts with the bike's own physics, signed out, no jumping: 16 of 16 doors, 0.97 to 1.07 times the shortest
+  way, 19 to 57 s a door. That check reads the signs by the same rule as the game does, so it says nothing about a person missing one.
+- **Found by riding instead of jumping to doors:** a "Which waterway are you crossing?" card froze the bike on every bridge (`_openQuizPrompt` now
+  opens nothing on a delivery); routes began at the junction behind the rider, so the ticket opened with a false "turn round" (`pathFromRider`); the
+  bike was turned to face its way while drawing and turned back after it (`_faceTo` in game.js); and at 64 m/s a corner sign was gone in a second,
+  so a shift rides at 15 m/s (`?deliverySpeed=`).
+- **Help in steps, never spent:** the next turns in words, a 170 m circle on the minimap (off centre, so its middle is not the answer), the needle.
+  Only the needle costs the sign: the street is then filed as seen, not known. After it, H gives the words again.
+- **The door is a person.** They step out at 110 m, once the buildings there are loaded, and stand in view of where the bag changes hands (12 m): on the
+  pavement, else the edge of the carriageway, else the side of a lane. 16 of 16 doors placed in two test shifts; with pavement only, 5 of 8 Jordaan
+  doors had nobody. Without a place the finish marks the door as before.
+- **Corner signs:** the corner file has one entry per pair of streets, so where three meet the plates were drawn on top of each other and the address
+  itself could be hidden (Tweede Boomdwarsstraat at Lindenstraat). `signPosts` makes one post with all names.
+- The ticket is the riding screen's goal card (`_deliveryGoal`); the bag's heat, warmer/colder and the help strip with its costs are gone.
+
+## The riding screen: one sign, one card (2026-12-22)
+
+David on a delivery round: "look at this fuckin' UI", and on the destination card "what is the mystery street?". About ten plates in as many
+styles: the address twice, the compass beside a minimap with its own N, "0 / 0 named · 0 pts" and "0.00 km" before anything had happened.
+
+- **What a rider needs:** where am I, where am I going, and the map. `overlay/RideHud.tsx` draws the first two in the React overlay: the street
+  sign (blue enamel, the neighbourhood small on it as on the real ones) and one goal card (label, the place on a sign, needle and distance, one
+  sentence, one help button). `game/rideHud.ts` builds the model; the canvas keeps the minimap and what lives in the world.
+- **Said only when there is something to say:** the score after the first answer; the odometer is on the pause and arrival cards; the compass only
+  when no radar shows; keys in the help panel; boat docks within 40 m on a ride with a destination and never on an order; the neighbourhood's
+  photo card on riding into one, not at the start.
+- **Delivery:** the address is on the card once, help answers in place. "Bag hot" and "No closer" are gone from the screen (the warmth still
+  grades the order). The radar's rim arrow was a needle to a door the round hides, so it shows only when the needle does.
+- **The mystery street** was a review stop with its name withheld. The card now says "Ride to a street you have met" and that its name will be
+  asked there.
+- `hudLayout` takes the cards' measured heights (`rideCards`), so the phone's minimap and notices sit under them. `?rideHud=canvas` draws the old
+  plaque, destination card, compass and key strip.
+- **Faults found while playing, same change:** the old canvas title page (rules, a film quote) showed behind the delivery ticket: behind a start card
+  the canvas is now plain paper and the page is gone. Ferry stops, dock markers, the aboard notice and the neighbourhood on the street sign drop
+  a name that gives the open question away (the stop "Buiksloterweg" stood on screen while the Buiksloterweg was asked; `_placeNameNow`). Route
+  setup says which camera a ride opens in (first person, close, chase) instead of always "behind the vehicle". Ride times leave out the seconds
+  a question holds the bike still (`_rideSeconds`); `raceTime` itself still runs, the question budget and pacing count on it.
+- States in Storybook: Canal Drive / Riding screen.
+
+## Junction calls: a street you have met is asked with the handlebars (2026-12-22, behind `?teach=1&calls=1`)
+
+Part two of the same plan. Medium only, off by default. Rules in `game/junctionCall.ts`, the ride's side in `junctionCallRuntime.ts`.
+
+- **The call.** 30 to 140 m before the route turns onto a street met on an earlier ride, the plaque holds "Next: Prinsengracht",
+  every side street on the way to the corner has its own sign, and the route line stops at the first of them. The rider answers by riding into
+  one. The bike never stops.
+- **Only a real choice.** At least two other streets are signed, the next corner is a bend of 35 degrees or more, and it is over 150 m from the
+  destination, whose pin and arrow would answer it. Each street once a ride. 24 random routes of 0.9 to 2.7 km in the centre gave 36 calls.
+- **A wrong turn costs nothing.** The right sign lights for 8 s and the route is planned again from where the rider is. No attempt is counted.
+- **A right turn earns the sign** on the arrival card, and is filed as exposure rather than a name recalled: the signs were up.
+- **No street cards at all with it on.** A street entered without a call shows its sign. The asked name is withheld from map labels, the
+  destination and place names while the call is open; landmark and bridge questions wait.
+- The line is drawn on these rides even where the difficulty hides it, since where it stops is the question.
+- **Bridge names are not streets.** The route names a deck after its bridge ("Brug 69"); a first version called that a turn, and following the
+  route was then judged wrong. Route names now give the street the deck carries.
+- `tests/e2e/junction-calls.spec.ts`: Weteringstraat to the Prinsengracht, one right and one wrong turn, and ten random rides that follow
+  the route exactly and may never be told they turned wrong.
+
+## Teach first, and a ride that starts at once (2026-12-22, behind `?teach=1` and `?ride=go`)
+
+Gameplay pass 3, part 2 (https://claude.ai/artifact/Y3xY2Uk2TA9KuNce3v7DSJ; David picked it on a card), with change 7 of the
+17 December rethink. Off by default until David has played `/ride?teach=1&ride=go`. Rules in `game/teachFirst.ts`.
+
+- **Why.** Most streets read "???" on the plaque while the rider was on them, and the name came only after they had left. Cards asked
+  about streets the game had never shown, and the arrival card closed with a ribbon and percentages.
+- **A first ride asks nothing.** "First" is a recall store that holds nothing for the city when the ride is set up (`hasMetAny`). No street,
+  crossing or landmark question opens; the plaque counts streets met in place of "0 / 0 named, 0 pts".
+- **Only what was met is asked.** A street never met shows its name from the first frame on it, and its sign goes up where the question would
+  have opened. Bridges and the water under them are named the same way. A landmark counts as met once asked, noticed, or on a card on an
+  earlier ride.
+- **At most one street card a minute** (`TEACH_ASKS_PER_MINUTE`), or fewer if the rider set fewer: a first ride meets about ten streets, and the
+  ordinary five a minute would ask them all on the second. A met street that is not asked shows its sign at once, never "???" and the name later.
+- **A named place, always.** With it on, a review ride may not end on a due street with its name hidden ("the mystery street"); such a street
+  waits for a ride that passes it. The start line says how many streets on the way the rider has met.
+- **Arrival.** Signs earned, streets met and distance; no ribbon, percentages, fraction, points, time or personal best.
+- **`?ride=go`** starts without route setup or the flight over the city: saved settings, or the bike from behind on a surprise route for a new rider. Settings and route
+  setup stay on G. The parameter is dropped once used, so a reload is a plain reload. `?teach=` is kept for the tab, since route setup
+  clears the address.
+- `tests/e2e/teach-first.spec.ts` walks a whole first ride, desktop and phone. Transit, Free Ride and delivery rounds are unchanged.
+
 ## Upstairs windows above shops are back (2026-12-22)
 
 "No half windows beside shopfronts" (this morning, `partyWallStoreys.ts` cutColumns) draws a house window plain where a shopfront ends in the middle of it.
@@ -562,97 +655,6 @@ Main was last fully green at 528aa2992 (19 Dec). Each red was a real fault or a 
   - *Doelensluis:* since #509 the ground runs up to the bridge there; its own side closes the edge, and the check counts that as a face.
 - **`check:landmark-inventory` "shallow git clone" on every pull request:** in Actions, Playwright fetches a pull request's base commit with `--depth=1` for
   its report, which makes the full clone shallow for whatever runs after it. `captureGitInfo: { diff: false }` in `playwright.config.ts`.
-## Junction calls: a street you have met is asked with the handlebars (2026-12-22, behind `?teach=1&calls=1`)
-
-Part two of the same plan. Medium only, off by default. Rules in `game/junctionCall.ts`, the ride's side in `junctionCallRuntime.ts`.
-
-- **The call.** 30 to 140 m before the route turns onto a street met on an earlier ride, the plaque holds that street's sign ("Your next turn"),
-  every side street on the way to the corner has its own sign, and the route line stops at the first of them. The rider answers by riding into
-  one. The bike never stops.
-- **Only a real choice.** At least two other streets are signed, the next corner is a bend of 35 degrees or more, and it is over 150 m from the
-  destination, whose pin and arrow would answer it. Each street once a ride. 24 random routes of 0.9 to 2.7 km in the centre gave 36 calls.
-- **A wrong turn costs nothing.** The right sign lights for 8 s and the route is planned again from where the rider is. No attempt is counted.
-- **A right turn earns the sign** on the arrival card, and is filed as exposure rather than a name recalled: the signs were up.
-- **No street cards at all with it on.** A street entered without a call shows its sign. The asked name is withheld from map labels, the
-  destination and place names while the call is open; landmark and bridge questions wait.
-- The line is drawn on these rides even where the difficulty hides it, since where it stops is the question.
-- **Bridge names are not streets.** The route names a deck after its bridge ("Brug 69"); a first version called that a turn, and following the
-  route was then judged wrong. Route names now give the street the deck carries.
-- `tests/e2e/junction-calls.spec.ts`: Weteringstraat to the Prinsengracht, one right and one wrong turn, and ten random rides that follow
-  the route exactly and may never be told they turned wrong.
-
-## Teach first, and a ride that starts at once (2026-12-22, behind `?teach=1` and `?ride=go`)
-
-Gameplay pass 3, part 2 (https://claude.ai/artifact/Y3xY2Uk2TA9KuNce3v7DSJ; David picked it on a card), with change 7 of the
-17 December rethink. Off by default until David has played `/ride?teach=1&ride=go`. Rules in `game/teachFirst.ts`.
-
-- **Why.** Most streets read "???" on the plaque while the rider was on them, and the name came only after they had left. Cards asked
-  about streets the game had never shown, and the arrival card closed with a ribbon and percentages.
-- **A first ride asks nothing.** "First" is a recall store that holds nothing for the city when the ride is set up (`hasMetAny`). No street,
-  crossing or landmark question opens; the plaque counts streets met in place of "0 / 0 named, 0 pts".
-- **Only what was met is asked.** A street never met shows its name from the first frame on it, and its sign goes up where the question would
-  have opened. Bridges and the water under them are named the same way. A landmark counts as met once asked, noticed, or on a card on an
-  earlier ride.
-- **At most one street card a minute** (`TEACH_ASKS_PER_MINUTE`), or fewer if the rider set fewer: a first ride meets about ten streets, and the
-  ordinary five a minute would ask them all on the second. A met street that is not asked shows its sign at once, never "???" and the name later.
-- **A named place, always.** With it on, a review ride may not end on a due street with its name hidden ("the mystery street"); such a street
-  waits for a ride that passes it. The start line says how many streets on the way the rider has met.
-- **Arrival.** Signs earned, streets met and distance; no ribbon, percentages, fraction, points, time or personal best.
-- **`?ride=go`** starts without route setup or the flight over the city: saved settings, or the bike from behind on a surprise route for a new rider. Settings and route
-  setup stay on G. The parameter is dropped once used, so a reload is a plain reload. `?teach=` is kept for the tab, since route setup
-  clears the address.
-- `tests/e2e/teach-first.spec.ts` walks a whole first ride, desktop and phone. Transit, Free Ride and delivery rounds are unchanged.
-## Delivery: one continuous shift (2026-12-22)
-
-David, playing v0 live: "the oliebollen dispatch screen is so weird", "doesn't feel like a game at all". The round was a form, then a needle that found
-the door for you. Item 1 of the gameplay plan of 22 Dec (chosen on a card) replaces it, still behind `?delivery=1`; `&deliverySeed=N` repeats a shift.
-
-- **No screens between doors.** `deliveryRuntime.ts` loads into first person beside a stall (`deliveryScene/kit.ts`, `engine/deliveryLayer.ts`) with four
-  bags in the crate (`bikeHud.ts` `bikeCargoGeometry`). Each next bag is dealt and routed where the rider stands (10 to 90 ms), without a reload. One
-  arrival card after the fourth door.
-- **Directions are the game, and they must work.** `routeWay` (`delivery.ts`) names every turn with its side, from the way the bike faces, and never
-  drops one; a street that only changes its name is no turn: "Right along Herengracht, then left onto Nieuwe Spiegelstraat. It is off Spiegelgracht."
-  The first version named big streets without their turns, and on the first whole ride nobody could have followed it.
-- **A door is only handed out when the words lead there.** `wordRider.ts` sends a rider ahead who knows just the ticket and the corner signs; the
-  next door is picked from up to 40 while the customer talks (about 1 ms each). Before it 18 of 42 doors were reached, after it 59 of 60, at most
-  three turns each. Then four whole shifts with the bike's own physics, signed out, no jumping: 16 of 16 doors, 0.97 to 1.07 times the shortest
-  way, 19 to 57 s a door. That check reads the signs by the same rule as the game does, so it says nothing about a person missing one.
-- **Found by riding instead of jumping to doors:** a "Which waterway are you crossing?" card froze the bike on every bridge (`_openQuizPrompt` now
-  opens nothing on a delivery); routes began at the junction behind the rider, so the ticket opened with a false "turn round" (`pathFromRider`); the
-  bike was turned to face its way while drawing and turned back after it (`_faceTo` in game.js); and at 64 m/s a corner sign was gone in a second,
-  so a shift rides at 15 m/s (`?deliverySpeed=`).
-- **Help in steps, never spent:** the next turns in words, a 170 m circle on the minimap (off centre, so its middle is not the answer), the needle.
-  Only the needle costs the sign: the street is then filed as seen, not known. After it, H gives the words again.
-- **The door is a person.** They step out at 110 m, once the buildings there are loaded, and stand in view of where the bag changes hands (12 m): on the
-  pavement, else the edge of the carriageway, else the side of a lane. 16 of 16 doors placed in two test shifts; with pavement only, 5 of 8 Jordaan
-  doors had nobody. Without a place the finish marks the door as before.
-- **Corner signs:** the corner file has one entry per pair of streets, so where three meet the plates were drawn on top of each other and the address
-  itself could be hidden (Tweede Boomdwarsstraat at Lindenstraat). `signPosts` makes one post with all names.
-- The ticket is the riding screen's goal card (`_deliveryGoal`); the bag's heat, warmer/colder and the help strip with its costs are gone.
-
-## The riding screen: one sign, one card (2026-12-22)
-
-David on a delivery round: "look at this fuckin' UI", and on the destination card "what is the mystery street?". About ten plates in as many
-styles: the address twice, the compass beside a minimap with its own N, "0 / 0 named · 0 pts" and "0.00 km" before anything had happened.
-
-- **What a rider needs:** where am I, where am I going, and the map. `overlay/RideHud.tsx` draws the first two in the React overlay: the street
-  sign (blue enamel, the neighbourhood small on it as on the real ones) and one goal card (label, the place on a sign, needle and distance, one
-  sentence, one help button). `game/rideHud.ts` builds the model; the canvas keeps the minimap and what lives in the world.
-- **Said only when there is something to say:** the score after the first answer; the odometer is on the pause and arrival cards; the compass only
-  when no radar shows; keys in the help panel; boat docks within 40 m on a ride with a destination and never on an order; the neighbourhood's
-  photo card on riding into one, not at the start.
-- **Delivery:** the address is on the card once, help answers in place. "Bag hot" and "No closer" are gone from the screen (the warmth still
-  grades the order). The radar's rim arrow was a needle to a door the round hides, so it shows only when the needle does.
-- **The mystery street** was a review stop with its name withheld. The card now says "Ride to a street you have met" and that its name will be
-  asked there.
-- `hudLayout` takes the cards' measured heights (`rideCards`), so the phone's minimap and notices sit under them. `?rideHud=canvas` draws the old
-  plaque, destination card, compass and key strip.
-- **Faults found while playing, same change:** the old canvas title page (rules, a film quote) showed behind the delivery ticket: behind a start card
-  the canvas is now plain paper and the page is gone. Ferry stops, dock markers, the aboard notice and the neighbourhood on the street sign drop
-  a name that gives the open question away (the stop "Buiksloterweg" stood on screen while the Buiksloterweg was asked; `_placeNameNow`). Route
-  setup says which camera a ride opens in (first person, close, chase) instead of always "behind the vehicle". Ride times leave out the seconds
-  a question holds the bike still (`_rideSeconds`); `raceTime` itself still runs, the question budget and pacing count on it.
-- States in Storybook: Canal Drive / Riding screen.
 
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 

@@ -441,6 +441,7 @@ export const nl: Record<MessageKey, string> = {
   'hud.met.other': '{count} straten ontmoet',
   'hud.namedAndMet': '{named} benoemd  ·  {count} nieuw',
   'ride.call.next': 'Welke kant op naar {name}?',
+  'ride.call.plaque': 'Straks: {name}',
   'ride.call.tally': 'Je volgende afslag',
   'ride.call.right': 'Ja, {name}',
   'ride.call.wrong': 'Dit is {street}. {name} is het verlichte bordje.',

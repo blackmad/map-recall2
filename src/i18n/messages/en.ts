@@ -439,6 +439,7 @@ export const en = {
   'hud.met.other': '{count} streets met',
   'hud.namedAndMet': '{named} named  ·  {count} new',
   'ride.call.next': 'Which way to {name}?',
+  'ride.call.plaque': 'Next: {name}',
   'ride.call.tally': 'Your next turn',
   'ride.call.right': 'Yes, {name}',
   'ride.call.wrong': 'This is {street}. {name} is the lit sign.',
