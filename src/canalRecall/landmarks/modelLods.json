@@ -12244,5 +12244,19 @@
    "triangles": 540,
    "cap": 600
   }
+ },
+ "clercq-95-109": {
+  "sourceHash": "b5023e6a977c6bf0",
+  "buildVersion": 3,
+  "bytes": 212976,
+  "triangles": 12357,
+  "far": true,
+  "lod2": {
+   "sourceHash": "b5023e6a977c6bf0",
+   "buildVersion": 6,
+   "bytes": 19108,
+   "triangles": 560,
+   "cap": 600
+  }
  }
 }

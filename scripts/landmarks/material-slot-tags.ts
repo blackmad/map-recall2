@@ -180,6 +180,24 @@ const LOOY_TAGS: Readonly<Record<string, SlotTag>> = {
   bronze: {slot: 'door', measured: '#2c4a3e', why: 'the dark green portiek doors and bell panels'},
   dark: {slot: 'paint', measured: '#1e1d1c', why: 'the iron gates of the gateway'},
 };
+/** De Clercqstraat 95-109 (1905, clercq-95-builder.ts). Measured on the panoramas of 2025-06-18 and 2025-07-31 against white paint in the same picture. */
+const CLERCQ_95_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#80645a', why: 'the eight fronts of 1905'},
+  greyBrick: {slot: 'brick', measured: '#6e564c', why: 'their arches and brick eaves blocks'},
+  red: {slot: 'roofTile', measured: '#7a5146', why: 'red-brown pantiles of the mansards'},
+  sandstone: {slot: 'paint', measured: '#b3a893', why: 'the painted ground storey of no. 95'},
+  gold: {slot: 'brick', measured: '#c2b184', why: 'yellow glazed tile fields under the arches'},
+  blue: {slot: 'brick', measured: '#465049', why: 'dark green glazed bands'},
+  white: {slot: 'paint', measured: '#e4e1d6', why: 'painted shop fronts, gutters, dormers'},
+  frame: {slot: 'frame', measured: '#e2e0d4', why: 'window frames'},
+  green: {slot: 'paint', measured: '#2b3230', why: 'house doors and the shop front of no. 105'},
+  copper: {slot: 'slate', measured: '#55565a', why: 'flat roofs'},
+  stone: {slot: 'stone', measured: '#85837b', why: 'grey springer blocks, door hoods, copings'},
+  concrete: {slot: 'paint', measured: '#3d4246', why: 'dark plinths, fascias, the terrace awning'},
+  dark: {slot: 'paint', measured: '#1f2422', why: 'ironwork and sills'},
+  pink: {slot: 'slate', measured: '#938974', why: 'lead edge along the flat roofs'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 /** De Clercqstraat 24-40 (1901, clercq-row-builder.ts). Bricks measured on the panoramas of 2025-07-03 against no. 38's white fascia, then set
  * for the game's sun beside a phone photo of 2026-12-22. */
 const CLERCQ_ROW_TAGS: Readonly<Record<string, SlotTag>> = {
@@ -1667,6 +1685,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'lammers-amsteldijk-zuid': LAMMERS_TAGS,
   'loogman-amstelkade': LOOGMAN_TAGS,
   'clercq-24-40': CLERCQ_ROW_TAGS,
+  'clercq-95-109': CLERCQ_95_TAGS,
   'looy-hugo-de-grootkade': LOOY_TAGS,
   'looy-van-reigersbergenstraat': LOOY_TAGS,
   'looy-van-houweningenstraat': LOOY_TAGS,

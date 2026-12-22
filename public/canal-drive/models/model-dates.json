@@ -1707,13 +1707,18 @@
       "dateSource": "asset-update"
     },
     "clercq-24-40.lod1": {
-      "updatedAt": "2026-12-22T10:45:12.847Z",
-      "version": "1b2ab1f0a9135e2e",
+      "updatedAt": "2026-12-22T10:54:12.095Z",
+      "version": "28cb02eac509c136",
       "dateSource": "asset-update"
     },
     "clercq-24-40.lod2": {
-      "updatedAt": "2026-12-22T10:41:10.679Z",
-      "version": "9bc290b100274ffb",
+      "updatedAt": "2026-12-22T10:54:14.531Z",
+      "version": "bb42c5d64da43704",
+      "dateSource": "asset-update"
+    },
+    "clercq-95-109": {
+      "updatedAt": "2026-12-22T11:29:43.909Z",
+      "version": "b5023e6a977c6bf0",
       "dateSource": "asset-update"
     },
     "club-panama": {

@@ -332,11 +332,99 @@ export function shopFront(p: Pen, k: Look, w: number, s: Pui, street: string) {
   p.face(rect(0, w, 0, y1 + 0.07), holes, 0, s.col);
   p.face(rect(0, w, y1 + 0.07, s.top), [], 0.02, s.fascia);
   p.box(0, w, s.top - 0.08, s.top + 0.02, -0.02, 0.1, s.fascia);
-  const B = 3.2, f = p.f, l = Math.hypot(f.b[0] - f.a[0], f.b[1] - f.a[1]), at = (t: number): P2 => [f.a[0] + (f.b[0] - f.a[0]) * t / l, f.a[1] + (f.b[1] - f.a[1]) * t / l];
+  shopBay(p, s.shop, y0, y1, street, s.col);
+}
+
+/** The open shop behind a hole already cut in the front: its dark lining, and the bay the live shop layer fills. */
+export function shopBay(p: Pen, s: {t0: number; t1: number}, y0: number, y1: number, street: string, wall: Col) {
+  const shop = rect(s.t0, s.t1, y0, y1), B = 3.2, f = p.f, l = Math.hypot(f.b[0] - f.a[0], f.b[1] - f.a[1]);
+  const at = (t: number): P2 => [f.a[0] + (f.b[0] - f.a[0]) * t / l, f.a[1] + (f.b[1] - f.a[1]) * t / l];
   reveal(p, shop, B, 'voidLining');
   p.face(shop, [], -B, 'voidLining');
-  const a = at(s.shop.t0), b = at(s.shop.t1), m = Math.hypot(b[0] - a[0], b[1] - a[1]);
-  declareRetailBay({front: street, s: [s.shop.t0, s.shop.t1], a, b, n: [-(b[1] - a[1]) / m, (b[0] - a[0]) / m], y0, y1, depthM: B, askedDepthM: B, wallCol: s.col});
+  const a = at(s.t0), b = at(s.t1), m = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  declareRetailBay({front: street, s: [s.t0, s.t1], a, b, n: [-(b[1] - a[1]) / m, (b[0] - a[0]) / m], y0, y1, depthM: B, askedDepthM: B, wallCol: wall});
+}
+
+/** Grey stone blocks at both ends of an arch, each with a step outwards. */
+export function springers(p: Pen, h: Hole, c: Col) {
+  for (const e of [-1, 1]) {
+    const x = h.t + e * h.w / 2, [a, z] = e < 0 ? [x - 0.24, x] : [x, x + 0.24], [u, v] = e < 0 ? [x - 0.24, x - 0.1] : [x + 0.1, x + 0.24];
+    p.box(a, z, h.spring - 0.12, h.spring + 0.12, 0, 0.03, c);
+    p.box(u, v, h.spring + 0.12, h.spring + 0.34, 0, 0.03, c);
+  }
+}
+
+/** A row of small dark triangles in the tiled field over a window (`y` their foot). */
+export function zigzag(p: Pen, t: number, w: number, y: number, c: Col, n = 5) {
+  const s = w / n;
+  for (let i = 0; i < n; i++) { const a = t - w / 2 + s * i; p.tris([[a + s * 0.15, y, -0.08], [a + s * 0.85, y, -0.08], [a + s * 0.5, y + 0.13, -0.08]], c); }
+}
+
+/** Plain eaves of about 1905: a white gutter board, and brick blocks under it. `y` is its top edge. */
+export function brickEaves(p: Pen, k: Look, t0: number, t1: number, y: number, step = 1.02) {
+  p.run([[0, y - 0.3], [0.28, y - 0.3], [0.4, y - 0.12], [0.4, y], [0, y]], t0, t1, k.trim);
+  const n = Math.max(1, Math.round((t1 - t0) / step));
+  for (let i = 0; i < n; i++) { const x = t0 + (t1 - t0) * (i + 0.5) / n; p.box(x - 0.11, x + 0.11, y - 0.52, y - 0.3, 0, 0.24, k.arch); p.box(x - 0.09, x + 0.09, y - 0.74, y - 0.52, 0, 0.12, k.arch); }
+}
+
+/** A white timber dormer on the mansard under its own pointed roof, with a hoist beam. */
+export function dormer(p: Pen, k: Look, s: Slope, d: {t: number; w: number; y0: number; y1: number}) {
+  const {t, w, y0, y1} = d, a = t - w / 2, z = t + w / 2, o = -0.18, back = -s.lean - 1.2, ridge = y1 + 0.42, e = 0.24;
+  p.slab([[a, y0], [z, y0], [z, y1], [t, ridge - 0.08], [a, y1]], o - 0.1, o, k.trim, [rect(a + 0.13, z - 0.13, y0 + 0.12, y1 - 0.1)]);
+  p.face(rect(a + 0.12, z - 0.12, y0 + 0.1, y1 - 0.08), [], o - 0.08, k.glass);
+  p.box(t - 0.04, t + 0.04, y0 + 0.1, y1 - 0.1, o - 0.07, o - 0.01, k.frame);
+  p.quad([a, y0, back], [a, y0, o], [a, y1, o], [a, y1, back], k.trim);
+  p.quad([z, y0, o], [z, y0, back], [z, y1, back], [z, y1, o], k.trim);
+  for (const q of [-1, 1]) {
+    const f = q < 0 ? a - e : z + e, y = y1 - 0.1, r: [number, number, number][] = [[f, y, o + 0.35], [t, ridge, o + 0.35], [t, ridge, back], [f, y, back]];
+    p.quad(...(q < 0 ? r : r.reverse()) as [any, any, any, any], k.roof);
+    const v: Pt[] = [[f, y - 0.1], [t, ridge - 0.1], [t, ridge], [f, y]];
+    p.slab(q < 0 ? v : v.reverse(), o + 0.27, o + 0.35, k.trim);
+    p.quad([f, y - 0.1, q < 0 ? back : o + 0.27], [f, y - 0.1, q < 0 ? o + 0.27 : back], [t, ridge - 0.1, q < 0 ? o + 0.27 : back], [t, ridge - 0.1, q < 0 ? back : o + 0.27], k.trim);
+  }
+  hoistBeam(p, k, t, ridge - 0.12);
+}
+
+/** A house door in an arched opening: the leaf, a light over it, a tiled field under the arch; `hood` adds the grey stone lintel. */
+export function archedDoor(p: Pen, holes: Pt[][], k: Look, s: {t0: number; t1: number; leaf: Col; tile: Col; stone: Col; hood?: boolean; foot?: number; spring?: number}) {
+  const t = (s.t0 + s.t1) / 2, w = s.t1 - s.t0, foot = s.foot ?? 0.12, spring = s.spring ?? 3.32, h: Hole = {t, w, sill: foot, spring, crown: spring + Math.min(0.32, w * 0.3)}, ring = holeRing(h);
+  // wide openings hold one leaf and a glazed side light
+  const leaf = Math.min(0.92, w), side = w - leaf > 0.3 ? s.t0 + leaf : s.t1;
+  holes.push(ring);
+  p.face(ring, [], -0.24, s.tile);
+  p.box(s.t0, s.t1, spring - 0.12, spring, -0.24, -0.1, k.frame);
+  p.slab(rect(s.t0, side, foot, 2.5), -0.24, -0.16, s.leaf, [rect(s.t0 + 0.22, side - 0.22, foot + 1.25, 2.3)]);
+  p.box(s.t0 + 0.14, side - 0.14, foot + 0.12, foot + 1.05, -0.17, -0.13, s.leaf);
+  // glass only where it shows: the light over the door, the leaf's own pane, the side light
+  p.face(rect(s.t0, s.t1, 2.6, spring - 0.12), [], -0.21, k.glass);
+  p.face(rect(s.t0 + 0.2, side - 0.2, foot + 1.23, 2.32), [], -0.21, k.glass);
+  if (side < s.t1) p.face(rect(side + 0.1, s.t1, foot + 0.7, 2.5), [], -0.21, k.glass);
+  p.box(s.t0, s.t1, 2.5, 2.6, -0.24, -0.12, k.frame);
+  if (side < s.t1) { p.box(side, side + 0.1, foot, spring - 0.12, -0.24, -0.12, k.frame); p.box(side + 0.1, s.t1, foot, foot + 0.7, -0.2, -0.14, k.frame); }
+  if (s.hood) { p.box(s.t0 - 0.2, s.t1 + 0.2, spring - 0.2, spring - 0.02, 0, 0.1, s.stone); for (const x of [s.t0 - 0.2, s.t1]) { p.box(x, x + 0.2, spring - 0.02, spring + 0.42, 0, 0.06, s.stone); p.box(x, x + 0.2, 2.35, 2.55, 0, 0.06, s.stone); } }
+  else springers(p, h, s.stone);
+  archRing(p, h, k.arch, {th: 0.18});
+}
+
+/** Walls and flat roof of a block on its own outline. `street` marks the edges that carry a front (edge i runs from point i): there the
+ *  walls are left out and the roof keeps back by the mansard's lean. */
+export function blockBody(b: BuildingTools, poly: P2[], street: number[], s: {eaves: number; roof: number; lean: number}, wall: Col, top: Col) {
+  const n = poly.length, off = poly.map((q, i) => { const r = poly[(i + 1) % n], l = Math.hypot(r[0] - q[0], r[1] - q[1]), d = street.includes(i) ? s.lean : 0;
+    return {q: [q[0] + (r[1] - q[1]) / l * d, q[1] - (r[0] - q[0]) / l * d] as P2, u: [(r[0] - q[0]) / l, (r[1] - q[1]) / l] as P2}; });
+  // each corner of the roof is where its two moved edges cross
+  const inner = poly.map((q, i) => { const e = off[(i + n - 1) % n], f = off[i], c = e.u[0] * f.u[1] - e.u[1] * f.u[0];
+    if (Math.abs(c) < 0.05) return f.q;
+    const v = ((f.q[0] - e.q[0]) * f.u[1] - (f.q[1] - e.q[1]) * f.u[0]) / c; return [e.q[0] + e.u[0] * v, e.q[1] + e.u[1] * v] as P2; });
+  const add = (v: number[], c: Col) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.computeVertexNormals(); b.add(g, c); };
+  poly.forEach((q, i) => {
+    if (street.includes(i)) return;
+    const r = poly[(i + 1) % n], a = inner[i], z = inner[(i + 1) % n], E = s.eaves, R = s.roof;
+    add([q[0], 0, q[1], r[0], 0, r[1], r[0], E, r[1], q[0], 0, q[1], r[0], E, r[1], q[0], E, q[1], q[0], E, q[1], r[0], E, r[1], z[0], R, z[1], q[0], E, q[1], z[0], R, z[1], a[0], R, a[1]], wall);
+  });
+  const g = new T.ShapeGeometry(new T.Shape(inner.map(q => new T.Vector2(q[0], -q[1])))).rotateX(-Math.PI / 2).translate(0, s.roof, 0).toNonIndexed();
+  g.deleteAttribute('uv');
+  b.add(g, top);
+  return inner;
 }
 
 export function downpipe(p: Pen, k: Look, t: number, y0: number, y1: number) {
