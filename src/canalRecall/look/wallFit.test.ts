@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { bayLookFor } from '../bayLook.ts';
 import { brickToneHex } from './c19Windows.ts';
 import { FIT_TONE, WALL_FIT_CAP, DRAWN_BRICK_CAP, capModelBrick, fitStockBrick, fitWallHex, readStockBrick, wallFitOn } from './wallFit.ts';
-import { STOCK_BRICK_MODELS, STOCK_BRICK_TONES, readBrickOf } from './stockBrickRead.ts';
+import { STATED_BRICK_MODELS, STOCK_BRICK_MODELS, STOCK_BRICK_TONES, readBrickOf } from './stockBrickRead.ts';
 import { rgbToLab } from './brickTone.ts';
 import { cityLookTint } from './cityLook.ts';
 import fs from 'node:fs';
@@ -73,4 +73,15 @@ test('a stated model brick is drawn no stronger than a photographed one; quiet b
   assert.equal(capModelBrick('#947360', '#7b6050', true), '#947360');
   assert.equal(capModelBrick('#b4423c', '#a8261f', true), '#b4423c');
   assert.equal(capModelBrick('#8c4c39', '#6b3a2c', false), '#8c4c39');
+});
+
+test('a brick stated from memory gives way to the one read off the photo, and only that hex', () => {
+  const read = readBrickOf('waldorf-astoria-herengracht');
+  assert.equal(readStockBrick('#6E4A3E', read), STOCK_BRICK_TONES.B.brick);
+  assert.equal(readStockBrick('#c4bca9', read), '#c4bca9');
+  assert.equal(readStockBrick('#9a5240', read), '#9a5240', 'its stock bricks stay with the fit');
+  for (const [id, { stated }] of STATED_BRICK_MODELS) {
+    assert.ok(fs.existsSync(`public/canal-drive/models/${id}.glb`), id);
+    assert.match(stated, /^#[0-9a-f]{6}$/, id);
+  }
 });

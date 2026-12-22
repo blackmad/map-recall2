@@ -16,6 +16,7 @@
 // walls are not brick and pass through. `?wallFit=0` is the walls as they were.
 
 import { labToRgb, rgbToLab } from './brickTone.js';
+import type { ReadBrick } from './stockBrickRead.ts';
 
 type FlagGlobals = { __canalRecallWallFit?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
 
@@ -69,8 +70,9 @@ export function fitWallHex(hex: string, on = wallFitOn()): string {
  *  of the 986 models on 2026-12-22, Foam's houses among them. Nobody read them off a photo. */
 const STOCK_BRICKS: ReadonlySet<string> = new Set(['#9a5240', '#ac624e']);
 /** The same model's wall when somebody read its brick off a photo (stockBrickRead.ts); a stated colour is returned as it is. */
-export function readStockBrick(hex: string, read: { brick: string; accent: string } | null | undefined): string {
+export function readStockBrick(hex: string, read: ReadBrick | null | undefined): string {
   const h = hex.toLowerCase();
+  if (read?.stated?.hex === h) return read.stated.brick;
   return !read || !STOCK_BRICKS.has(h) ? hex : h === '#9a5240' ? read.brick : read.accent;
 }
 /** A model's stock brick, fitted like a generated wall, so it does not stand orange beside its neighbours. Stated colours stay. */
