@@ -149,6 +149,8 @@ export const LOD2_MAX_TRIANGLES = 1500;
  * outline, courts and roof forms read at 700. Absent: LOD2_MAX_TRIANGLES.
  */
 export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
+  // Beurs van Berlage and the Stadsschouwburg with cut-in windows (2026-12-22): ~30 KB each at the default cap
+  'de-beurs-van-berlage': 900, 'stadsschouwburg': 900,
   'sportstraat-gratama-west': 700, 'sportstraat-gratama-noord': 700, 'sportstraat-gratama-oost': 700,
   'theseusstraat-gratama-noord': 700, 'theseusstraat-gratama-zuid': 700,
   // Peters' Amstelveenseweg complex (2026-12-07): two of its three pieces have under 6 pands, ~28 KB each at 1,500
@@ -243,6 +245,11 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'oba-waterlandplein': 500, 'oba-postjesweg': 450, 'oba-bijlmerplein': 450, 'oba-ganzenhoef': 450,
   'stadsloket-nieuw-west': 450, 'hva-wibauthuis': 500, 'oba-buitenveldert': 450, 'oba-reigersbos': 450,
   'danzigerkade-165': 500, 'moermanskkade-241b': 450, 'huis-met-de-kabouters': 500, 'spinoza20first': 450,
+  // Canal rows of block D (2026-12-22): six to twelve houses each, 16-27 KB at the automatic cap; the roofs and gables' outlines read at 320
+  'herengracht-441-453': 320, 'singel-480-500': 320, 'prinsengracht-186-192': 320, 'prinsengracht-230-246': 320,
+  'keizersgracht-574-590': 320, 'keizersgracht-160-172': 320, 'singel-387-401': 320, 'keizersgracht-431-453': 320,
+  'keizersgracht-486-506': 320, 'prinsengracht-336-350': 320, 'prinsengracht-375-411': 320, 'prinsengracht-646-652-vijzelgracht-1-7': 320,
+  'keizersgracht-464-484': 320, 'keizersgracht-514-524': 320, 'prinsengracht-533-551': 320, 'keizersgracht-557-565': 320,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**

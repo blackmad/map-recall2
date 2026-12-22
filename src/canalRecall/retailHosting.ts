@@ -140,6 +140,25 @@ export function steppedRun<E extends RunEdge>(best: E, ring: readonly E[]): Step
   };
 }
 
+/** `?shopRunWall=0`, SHOP_RUN_WALL=0 in Node: a front's wall counts by its single piece again. On by default. */
+export function shopRunWallOn(): boolean {
+  const g = globalThis as { __canalRecallShopRunWall?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallShopRunWall === 'boolean') return g.__canalRecallShopRunWall;
+  return !/[?&]shopRunWall=0\b/.test(g.location?.search ?? '') && g.process?.env?.SHOP_RUN_WALL !== '0';
+}
+/** The shortest piece of a stepped wall that may carry its run's front (m): under this it is a jog or a corner cut. */
+export const RUN_PIECE_MIN_M = 0.5;
+/**
+ * The length that decides whether a wall is wide enough for a shopfront: its own, or its whole run's when it is one of
+ * several short pieces of a street wall. A ride note of 2026-12-22 (1e6caf10): the red-light window of Spuistraat 37
+ * (pand 0363100012170997) stood on Nieuwezijds Voorburgwal, 19 m through the block, because its own street wall is
+ * traced as 1.3 + 1.0 + 2.2 m and each piece alone is under the 2.5 m a front needs. Where every street wall is traced
+ * like that the shop had no front at all.
+ */
+export function frontWallLen<E extends RunEdge>(e: E, ring: readonly E[], minM: number, on: boolean = shopRunWallOn()): number {
+  return !on || e.len >= minM || e.len < RUN_PIECE_MIN_M ? e.len : steppedRun(e, ring).len;
+}
+
 /**
  * Lane shops-ride-review-20261211 (`?shopGroundWall=0`, SHOP_GROUND_WALL=0 in Node: off): a shopfront needs its ground
  * storey open. A `front: 'nearest'` POI (no mapped street wall within FRONT_SNAP_M at build time: every pand on the

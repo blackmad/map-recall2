@@ -68,7 +68,7 @@ test('an arcade\'s shop: units on the pand\'s outline reach the set-back bay, an
 });
 
 test('slots a sign can stand in: the canopy\'s own are, a sliver or one at head height is not', () => {
-  for (const e of ['gutter', 'nose'] as const) assert.deepEqual(signSlotProblems(luifelSignSlots(e, 3.0), e), []);
+  for (const e of ['gutter', 'nose'] as const) assert.deepEqual(signSlotProblems(luifelSignSlots({ edge: e, under: true }, 3.0), e), []);
   assert.equal(signSlotProblems({ main: { ...board, y1: 3.55 } }, 'x').length, 1);
   assert.equal(signSlotProblems({ main: { ...board, y0: 1.2, y1: 1.7 } }, 'x').length, 1);
   assert.equal(signSlotProblems({ main: { ...board, outM: 7 } }, 'x').length, 1);

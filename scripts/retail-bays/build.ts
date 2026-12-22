@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { bayProblems, modelVerdict, type CatalogueEntry } from '../../src/canalRecall/retailBays/safeguard.ts';
+import { rowFloorM } from '../../src/canalRecall/ownGround/rowLevels.ts';
 import { RETAIL_BAY_DEFAULT_DEPTH_M, type RetailBay, type RetailBaySidecar, type RetailBaysAllowList, type RetailBaysExtract } from '../../src/canalRecall/retailBays/types.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
@@ -63,7 +64,8 @@ export function buildRetailBays(sidecars: RetailBaySidecar[], allow: RetailBaysA
     for (const b0 of sc.bays) {
       const bay0: RetailBay = { ...b0, model: sc.model, mode: v.mode, depthM: b0.depthM ?? RETAIL_BAY_DEFAULT_DEPTH_M };
       const clearM = others.length ? backedClearM(bay0, others.filter(o => !o.pands || o.pands.includes(bay0.pandId))) : undefined;
-      const bay: RetailBay = clearM === undefined ? bay0 : { ...bay0, clearM };
+      const floorM = entry?.chunkPands || sc.model.startsWith('chunk-face-') ? rowFloorM(bay0.pandId) : undefined;
+      const bay: RetailBay = { ...bay0, ...(floorM !== undefined ? { floorM } : {}), ...(clearM !== undefined ? { clearM } : {}) };
       const p = bayProblems(bay);
       if (p.length) { problems.push(...p); continue; }
       (out.bays[bay.pandId] ??= []).push(bay);

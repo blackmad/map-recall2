@@ -11,6 +11,7 @@
  * images to be measured and discarded, not assets: what ships is the numbers
  * taken off them, with the panorama id kept as the observation.
  */
+import { fetchPanorama } from '../panoramas/archive/store.ts';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import jpeg from 'jpeg-js';
@@ -73,7 +74,7 @@ async function loadPanorama(view: PanoramaView): Promise<EquirectangularImage> {
   try {
     bytes = await readFile(file);
   } catch {
-    const response = await fetch(view.imageUrl, { headers: { 'User-Agent': 'MapRecallFacadeTwin/1.0' }, signal: AbortSignal.timeout(120_000) });
+    const response = await fetchPanorama(view.imageUrl, { headers: { 'User-Agent': 'MapRecallFacadeTwin/1.0' }, signal: AbortSignal.timeout(120_000) });
     if (!response.ok) throw new Error(`panorama image: HTTP ${response.status}`);
     bytes = Buffer.from(await response.arrayBuffer());
     await writeFile(file, bytes);
