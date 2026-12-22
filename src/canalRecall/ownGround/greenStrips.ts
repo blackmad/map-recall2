@@ -15,6 +15,8 @@ import { emptyMesh, vertex, type MeshArrays } from './drape.js';
 export const STRIP_REACH_M = 3;
 /** Probe distance from the square's middle, as a share of its half side (just past the edge, as groundCell probes it). */
 const PROBE = 1.1;
+/** A strip's triangle is cut in this many parts a side (a 5 m square: 1.25 m pieces). */
+const STRIP_SPLIT = 4;
 const AXES: readonly (readonly [number, number])[] = [[1, 0], [0, 1], [0.7071, 0.7071], [0.7071, -0.7071]];
 
 export interface StripTests {
@@ -56,12 +58,30 @@ export function splitGreenStrips(land: MeshArrays, size: number, tests: StripTes
     (strip ? green : keep).push(idx[t], idx[t + 1], idx[t + 2]);
   }
   if (!green.length) return { land, strips: null };
-  // The strips' own vertices: the two meshes go into different layers.
-  const at = new Map<number, number>(), strips = emptyMesh();
-  for (const v of green) {
-    let n = at.get(v);
-    if (n === undefined) at.set(v, n = vertex(strips, p[v * 3], p[v * 3 + 1], p[v * 3 + 2]));
-    strips.indices.push(n);
+  return { land: { ...land, indices: keep }, strips: openParts(p, green, tests) };
+}
+
+/**
+ * The strips' own mesh (it goes into another layer than the land): each triangle cut in STRIP_SPLIT² and only the pieces
+ * that show between the greens kept, so no strip lies under a lawn or a bare lot and mixes with it.
+ */
+function openParts(p: ArrayLike<number>, green: readonly number[], tests: StripTests): MeshArrays | null {
+  const out = emptyMesh(), n = STRIP_SPLIT, at = new Map<string, number>(), hidden = (x: number, y: number) => tests.green(x, y) || tests.covered(x, y);
+  for (let t = 0; t < green.length; t += 3) {
+    const a = green[t] * 3, b = green[t + 1] * 3, c = green[t + 2] * 3;
+    const point = (i: number, j: number) => [0, 1, 2].map(k => p[a + k] + (p[b + k] - p[a + k]) * i / n + (p[c + k] - p[a + k]) * j / n);
+    for (let i = 0; i < n; i++) for (let j = 0; j < n - i; j++) for (const up of [true, false]) {
+      if (!up && i + j > n - 2) continue;
+      const tri = up ? [point(i, j), point(i + 1, j), point(i, j + 1)] : [point(i + 1, j), point(i + 1, j + 1), point(i, j + 1)];
+      const mid = [0, 1].map(k => (tri[0][k] + tri[1][k] + tri[2][k]) / 3);
+      if (hidden(mid[0], mid[1]) && tri.every(q => hidden(q[0], q[1])) && tri.every((q, k) => hidden((q[0] + tri[(k + 1) % 3][0]) / 2, (q[1] + tri[(k + 1) % 3][1]) / 2))) continue;
+      for (const q of tri) {
+        const key = q.map(v => v.toFixed(3)).join(' ');
+        let v = at.get(key);
+        if (v === undefined) at.set(key, v = vertex(out, q[0], q[1], q[2]));
+        out.indices.push(v);
+      }
+    }
   }
-  return { land: { ...land, indices: keep }, strips };
+  return out.indices.length ? out : null;
 }

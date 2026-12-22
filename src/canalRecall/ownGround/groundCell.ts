@@ -64,6 +64,8 @@ const STREET_REACH_M = 300;
 export const HOLE_FINE_PAD_M = 10;
 /** The land under green fills is asked this densely where a fill's edge runs through (m): a strip this wide is seen. */
 const GREEN_GAP_M = 0.5;
+/** How far land under a green goes down where it is kept only for a strip beside it, metres (their triangles differ by up to 5 cm). */
+const GREEN_SINK_M = 0.06;
 /** A road deck over land this far over the ground (metres) is one a track off the bridges passes under (groundCell railLand). */
 export const RAIL_UNDER_DECK_M = 2.5;
 import { ANCILLARY_CLASSES, type RoadCell } from './roadCells.js';
@@ -638,18 +640,28 @@ export function buildCell(input: CellInput): BuiltCell {
     .flatMap(c => c.areas.map(a => { const r = a.r.map(decodeLine); return { pts: r[0], holes: r.slice(1) }; }));
   // Open ground (open-ground-v1) likewise: drawn with its holes, so the land under it goes too.
   const openRings = [input.openGround, ...(input.openGroundAround ?? [])].filter((c, i, all): c is OpenGroundCell => !!c && all.indexOf(c) === i)
-    .flatMap(c => c.areas.map(a => { const r = a.r.map(decodeLine); return { pts: r[0], holes: r.slice(1) }; }));
-  const greenRings = [...greenAreas.filter(a => areaLayer[a.kind] === 'park').flatMap(a => a.rings.map(r => ({ pts: r.slice(0, -1).map(input.project), holes: [] as Vec2[][] }))), ...courtyardRings, ...openRings]
-    .filter(r => r.pts.length >= 3).map(({ pts, holes }) => ({ pts, holes, bb: [Math.min(...pts.map(p => p[0])), Math.min(...pts.map(p => p[1])), Math.max(...pts.map(p => p[0])), Math.max(...pts.map(p => p[1]))] }))
-    .filter(g => g.bb[2] > x0 && g.bb[0] < x1 && g.bb[3] > y0 && g.bb[1] < y1 && g.bb[2] - g.bb[0] >= step + 0.5 && g.bb[3] - g.bb[1] >= step + 0.5);
+    .flatMap(c => c.areas.map(a => { const r = a.r.map(decodeLine); return { pts: r[0], holes: r.slice(1), bare: OPEN_GROUND_LAYER[a.k] === 'bare' }; }));
+  const drawnRings = [...greenAreas.filter(a => areaLayer[a.kind] === 'park').flatMap(a => a.rings.map(r => ({ pts: r.slice(0, -1).map(input.project), holes: [] as Vec2[][], bare: false }))), ...courtyardRings.map(r => ({ ...r, bare: false })), ...openRings]
+    .filter(r => r.pts.length >= 3).map(({ pts, holes, bare }) => ({ pts, holes, bare, bb: [Math.min(...pts.map(p => p[0])), Math.min(...pts.map(p => p[1])), Math.max(...pts.map(p => p[0])), Math.max(...pts.map(p => p[1]))] }))
+    .filter(g => g.bb[2] > x0 && g.bb[0] < x1 && g.bb[3] > y0 && g.bb[1] < y1);
+  const greenRings = drawnRings.filter(g => g.bb[2] - g.bb[0] >= step + 0.5 && g.bb[3] - g.bb[1] >= step + 0.5);
   let greenCulled = 0;
-  const inGreenUnion = (x: number, y: number) => {
-    for (const g of greenRings) {
-      if (x < g.bb[0] || x > g.bb[2] || y < g.bb[1] || y > g.bb[3]) continue;
-      if (pointInRing(g.pts, x, y) && !g.holes.some(h => pointInRing(h, x, y))) return true;
+  /** Lies a point in one of the rings? Asked a few hundred thousand times a cell, so the rings are filed by 40 m square. */
+  const inRingsOf = (rings: typeof greenRings) => {
+    const size = 40, filed = new Map<number, typeof greenRings>(), key = (i: number, j: number) => (i + 32768) * 65536 + (j + 32768);
+    for (const g of rings) {
+      const from = (v: number, lo: number) => Math.floor(Math.max(v, lo) / size), to = (v: number, hi: number) => Math.floor(Math.min(v, hi) / size);
+      for (let i = from(g.bb[0], x0 - size); i <= to(g.bb[2], x1 + size); i++) for (let j = from(g.bb[1], y0 - size); j <= to(g.bb[3], y1 + size); j++) (filed.get(key(i, j)) ?? filed.set(key(i, j), []).get(key(i, j))!).push(g);
     }
-    return false;
+    return (x: number, y: number) => {
+      for (const g of filed.get(key(Math.floor(x / size), Math.floor(y / size))) ?? []) {
+        if (x < g.bb[0] || x > g.bb[2] || y < g.bb[1] || y > g.bb[3]) continue;
+        if (pointInRing(g.pts, x, y) && !g.holes.some(h => pointInRing(h, x, y))) return true;
+      }
+      return false;
+    };
   };
+  const inGreenUnion = inRingsOf(greenRings);
   /**
    * Is part of a box no green ring's? The probes below stand 2.75 m apart, and a strip between two meadows (a path, a
    * bank) fits between them: the land under it went too, and the sky showed (2026-12-22, 52.400182, 4.809922: 108 m²).
@@ -724,11 +736,24 @@ export function buildCell(input: CellInput): BuiltCell {
     }
     if (keep.length !== idx.length) landMesh = { ...landMesh, indices: keep };
   }
+  // The land kept only for a strip between greens (greenGap) lies under those greens for the rest: both drape the same
+  // relief on their own triangles, and the land's came up to 5 cm through the grass (Amstelveenseweg 52.3421, 4.85748: 2,167 m²).
+  if (greenEdges && landMesh.indices.length) {
+    const p = landMesh.positions, idx = landMesh.indices, sink = new Set<number>();
+    for (let t = 0; t < idx.length; t += 3) {
+      const vs = [idx[t], idx[t + 1], idx[t + 2]], mx = (p[vs[0] * 3] + p[vs[1] * 3] + p[vs[2] * 3]) / 3, my = (p[vs[0] * 3 + 1] + p[vs[1] * 3 + 1] + p[vs[2] * 3 + 1]) / 3;
+      if (!greenEdges(Math.min(...vs.map(v => p[v * 3])), Math.min(...vs.map(v => p[v * 3 + 1])), Math.max(...vs.map(v => p[v * 3])), Math.max(...vs.map(v => p[v * 3 + 1])))) continue;
+      if (underDeckQuads.has(mx, my) || !inGreenUnion(mx, my) || !vs.every(v => inGreenUnion(p[v * 3], p[v * 3 + 1]))) continue;
+      for (const v of vs) sink.add(v);
+    }
+    if (sink.size) { const positions = Array.from(p); for (const v of sink) positions[v * 3 + 2] -= GREEN_SINK_M; landMesh = { ...landMesh, positions }; }
+  }
   // What is left of it in a narrow strip between two greens is grass, not paving (greenStrips.ts).
   if (greenEdges && landMesh.indices.length) {
-    const split = splitGreenStrips(landMesh, step, { green: inGreenUnion, covered: (x, y) => (!!roadCover && roadCover.find(x, y) >= 0) || (!!cover && cover.find(x, y) >= 0), edge: greenEdges });
+    const inGrass = inRingsOf(greenRings.filter(g => !g.bare)), kept = new Set(greenRings), inOther = inRingsOf(drawnRings.filter(g => g.bare || !kept.has(g)));
+    const split = splitGreenStrips(landMesh, step, { green: inGrass, covered: (x, y) => (!!roadCover && roadCover.find(x, y) >= 0) || (!!cover && cover.find(x, y) >= 0) || inOther(x, y), edge: greenEdges });
     landMesh = split.land;
-    if (split.strips) add('park', split.strips, 'park'); // the lowest green: where it lies under another one it does not show
+    if (split.strips) add('garden', split.strips, 'land'); // under the greens (GREEN_SINK_M): where one covers it, it does not show
   }
   add('land', landMesh, 'land');
   phase('land');

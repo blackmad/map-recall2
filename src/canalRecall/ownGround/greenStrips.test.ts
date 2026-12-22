@@ -26,12 +26,14 @@ test('the edge of a wide bare place stays bare, and so does open land', () => {
   assert.equal(isGreenStrip(22.5, 2.5, 5, field(2, 40)), false);
 });
 
-test('the split keeps every triangle once', () => {
+test('the split takes the strip square out of the land and draws only what shows between the greens', () => {
   const m = emptyMesh();
   for (let i = 0; i <= 4; i++) for (const y of [0, 5]) vertex(m, i * 5, y, 1);
   for (let i = 0; i < 4; i++) { const v = i * 2; m.indices.push(v, v + 2, v + 3, v, v + 3, v + 1); }
   const { land, strips } = splitGreenStrips(m, 5, field(6, 8));
-  assert.equal(strips!.indices.length / 3, 2);
   assert.equal(land.indices.length / 3, 6);
-  assert.deepEqual([...new Set(strips!.positions.filter((_, i) => i % 3 === 0))].sort((a, b) => a - b), [5, 10]);
+  const xs = strips!.positions.filter((_, i) => i % 3 === 0);
+  assert.ok(Math.min(...xs) <= 6 && Math.max(...xs) >= 8, 'the whole strip is covered');
+  assert.ok(Math.max(...xs) < 10, 'and it does not run on under the meadow');
+  assert.ok(strips!.positions.every((v, i) => i % 3 !== 2 || v === 1), 'at the height of the land');
 });
