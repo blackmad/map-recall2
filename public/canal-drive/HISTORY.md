@@ -1,5 +1,28 @@
 # Canal Recall — what is built
 
+## Main's checks green again: road decks that broke on 20 Dec (2026-12-22)
+
+Main was last fully green at 528aa2992 (19 Dec). Each red was a real fault or a check that could not finish; no limit was raised.
+
+- **A10 slip road at the Amstelveenseweg** (`check:bridge-gaps` ringweg-zuid-7381715, 609 m² of bare deck, limit 110; in the live game too). Since
+  20 Dec the default drawing takes some road decks from the crossing register, and those lost three things: `holeCarry` ran for the
+  registered mode only and then from one end only, so both approaches fell to the street under the deck top; the deck kept the way's
+  drawn width past the survey's edge (`narrowOnSurvey`); the approach was lifted and drawn at the way's width, not the deck's (`approachSides`).
+  Now 97 m², 0 m on the centre line. It holds for every road deck the default takes from the register.
+- **Five A10 crossings with `levels`** (`levelsOff.test.ts`): a `game.levelsOff` record must stand as the default draws it, and since 20 Dec the default draws
+  some of them from the register. `registeredDecks` now adds those decks in levels mode (Cornelis Lelylaan: 90 % of its deck was gone).
+- **Paving on the A10 bank** (`slopePaving.test.ts`): paving more than 1 m over a deck's structure is not on the bank beside it (a metro slab grew by a station).
+- **Bridge tops, baked and full ground** (`groundV2Runtime.test.ts` G2b): the OSM squares count as drawn street by their outlines, which both builds have.
+- **`check:viaducts` never finished:** it measured today's default as well, only to print it, and ran past CI's 120 min limit. The gate runs the judged state alone, in three shards.
+- **Rail joins:** 13 allow-listed crossings pass now and are off the list (342 left).
+- **`test:look-e2e` "photo look only"** ran out of its 240 s on CI: beside the gate's other steps each setting it read waited behind a frame drawn in
+  software. Once the city is up the spec stops the frame loop and asks for the frames it needs; with six busy processes beside it that part fell from 15 to 3.5 s.
+- **Nightly keyboard rides:** a browser that refuses WebGL rides on `nullWorldView`, whose unlisted members answer undefined. Since 20 Dec the road network asks
+  `wayOnRiderLevel` which ways are at the rider's height; undefined read as none, and the bike could not leave the way it started on. It answers true now.
+- **Nightly bridge sweep** (red since 14 Dec): one drive ended aboard the Prins Hendrikkade ferry and the next 13 bridges were driven by a boat on land. The
+  sweep puts the rider ashore first: 2,928 crossings, 0 pins, 0 traps.
+- `hitchRecorder` "allocates nothing" fails on Node 22 (cloud containers) and passes on Node 24, which CI uses.
+
 ## Ride notes of 22 December: alleys, shops on the wrong street, floating terraces (2026-12-22)
 
 David's 11 notes from the ride on build ac11bc3; these three causes were nobody's, the rest went to their lanes.

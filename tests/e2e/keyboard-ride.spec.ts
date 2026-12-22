@@ -85,7 +85,7 @@ const legs = rides.filter(r => (everySpot || r.core) && (!filter || filter.test(
 // in every setup tried (buildings off, 640x400, ?engine=own); locally under SwiftShader 1.4–3, without the basemap
 // 23, and without it plus --disable-gpu 119.
 const NO_BASEMAP = process.env.KEYBOARD_RIDE_BASEMAP === '0';
-if (NO_BASEMAP) test.use({ launchOptions: { args: ['--disable-gpu'] } });
+if (NO_BASEMAP) test.use({ launchOptions: { args: ['--disable-gpu'], ...(process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {}) } });
 
 const TICK_MS = 80;
 const RIDE_SECONDS = 60;

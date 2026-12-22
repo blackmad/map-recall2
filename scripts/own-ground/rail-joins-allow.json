@@ -2,10 +2,6 @@
  "note": "check:rail-joins ratchet (lane R2-A 2026-11-13). May only shrink: fix a join and delete its line; add one only with an orthophoto verdict in its reason.",
  "allow": [
   {
-   "id": "join:rail:12049,-25884:12025,-25816",
-   "reason": "baseline 4.91773,52.34658: step 2.31 m; slope 1.176 > 0.045"
-  },
-  {
    "id": "crossing:road:subway:25429,-50799",
    "reason": "baseline 4.93741,52.32404: road deck -4.44 m over the ballast"
   },
@@ -94,22 +90,6 @@
    "reason": "baseline 4.84900,52.40044: road deck -0.32 m over the ballast"
   },
   {
-   "id": "crossing:road:rail:-34452,33622",
-   "reason": "baseline 4.84931,52.40042: road deck -0.32 m over the ballast"
-  },
-  {
-   "id": "crossing:road:rail:-34418,33667",
-   "reason": "baseline 4.84936,52.40046: road deck -0.32 m over the ballast"
-  },
-  {
-   "id": "crossing:road:rail:-35085,33953",
-   "reason": "baseline 4.84838,52.40072: road deck -0.32 m over the ballast"
-  },
-  {
-   "id": "crossing:road:rail:-35026,34032",
-   "reason": "baseline 4.84847,52.40079: road deck -0.32 m over the ballast"
-  },
-  {
    "id": "crossing:road:subway:45898,-44443",
    "reason": "baseline 4.96753,52.32979: road deck -0.32 m over the ballast"
   },
@@ -144,22 +124,6 @@
   {
    "id": "crossing:road:rail:-34830,33963",
    "reason": "baseline 4.84875,52.40072: road deck -0.31 m over the ballast"
-  },
-  {
-   "id": "crossing:road:rail:-34479,33586",
-   "reason": "baseline 4.84927,52.40038: road deck -0.31 m over the ballast"
-  },
-  {
-   "id": "crossing:road:rail:-34512,33542",
-   "reason": "baseline 4.84922,52.40034: road deck -0.31 m over the ballast"
-  },
-  {
-   "id": "crossing:road:rail:-35052,33997",
-   "reason": "baseline 4.84843,52.40076: road deck -0.31 m over the ballast"
-  },
-  {
-   "id": "crossing:road:rail:-34991,34079",
-   "reason": "baseline 4.84852,52.40083: road deck -0.31 m over the ballast"
   },
   {
    "id": "crossing:road:rail:-45253,24272",
@@ -330,24 +294,8 @@
    "reason": "baseline 4.92460,52.33598: no road deck over the track"
   },
   {
-   "id": "crossing:rail:rail:40782,-24327",
-   "reason": "baseline 4.96000,52.34799: ballast 0.01 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:40511,-24141",
-   "reason": "baseline 4.95960,52.34816: ballast 0.02 m over the road"
-  },
-  {
    "id": "crossing:rail:rail:99178,-64868",
    "reason": "baseline 5.04592,52.31132: ballast 0.02 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:40655,-24239",
-   "reason": "baseline 4.95982,52.34807: ballast 0.03 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:40970,-24406",
-   "reason": "baseline 4.96028,52.34792: ballast 0.03 m over the road"
   },
   {
    "id": "crossing:rail:rail:100997,-67125",
