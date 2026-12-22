@@ -55,7 +55,8 @@ import { BAKED_SHADE_GLSL } from '../rendererShared/lightRig.ts';
 import { sceneLookFrom, sceneSlotHex, type SceneLook } from './sunny.ts';
 import { ruledSlotSource } from './wallRule.ts';
 import { brickLiftV2Tint } from './brickLift.ts';
-import { fitStockBrick } from './wallFit.ts';
+import { fitStockBrick, readStockBrick } from './wallFit.ts';
+import type { ReadBrick } from './stockBrickRead.ts';
 import { photoMatchedWallTint, type WallExposure } from './chunkWallExposure.ts';
 import { accentGlsl, packMask } from './maskPacking.ts';
 import { CELL_DEBUG_GLSL, WINDOW_SDF_GLSL, windowSdfBandUniforms, windowSdfGlsl, type CellDebug } from './windowSdf.ts';
@@ -1189,7 +1190,7 @@ export interface CityLook {
    * landmark materials take the slot their name and colour say). Returns the
    * number of meshes changed.
    */
-  dress(root: any, options: { lit: boolean; infer?: boolean; year?: number | null; wallExposure?: WallExposure | null }): number;
+  dress(root: any, options: { lit: boolean; infer?: boolean; year?: number | null; wallExposure?: WallExposure | null; /** stockBrickRead.ts */ readBrick?: ReadBrick | null }): number;
   /** The same mesh's material with the highlight on or off. */
   highlighted(material: any, on: boolean): any;
   /** The same mesh's material desaturated (style c's neighbours) or not. */
@@ -1254,12 +1255,13 @@ export function createCityLook(THREE: any, options: CityLookOptions = {}): CityL
     uniforms,
     ready,
     material,
-    dress(root, { lit, infer = false, year = null, wallExposure = null }) {
+    dress(root, { lit, infer = false, year = null, wallExposure = null, readBrick = null }) {
       let changed = 0;
       root.traverse((o: any) => {
         if (!o.isMesh || Array.isArray(o.material) || o.material?.userData?.cityLook) return;
         const found = slotForMaterial(o.material, infer);
         if (!found) return;
+        if (!found.source && (found.slot === 'brick' || found.slot === 'accent')) found.tint = readStockBrick(found.tint, readBrick);
         let geometry = o.geometry;
         if (!geometry?.getAttribute('position')) return;
         const hasUv = !!geometry.getAttribute('uv');

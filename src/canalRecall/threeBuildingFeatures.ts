@@ -69,6 +69,7 @@ import { buurtProfileAt } from './buurtProfiles/data.js';
 import { SETBACK_CLADDING_HEX, SETBACK_INSET_M, SETBACK_STOREY_M, insetRing } from './contemporaryFamily.js';
 import { profileWallBeatsMaterial, storeyScaleOf } from './buurtProfiles/profiles.js';
 import { levelWallHex } from './look/paletteLevel.js';
+import { officeFront } from './industrial/officeFronts.js';
 import { fitWallHex } from './look/wallFit.js';
 import { heldBrickWall } from './houseSpec/wallColour.js';
 import { periodWallList } from './look/brickLift.js';
@@ -611,14 +612,16 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   }
   // The industrial kit (industrial/industrialKit.ts): tanks, silos and sheds the industrial table names lose the house
   // grammar; offices on an estate keep their windows but not a guessed shopfront. Without the stamp, nothing changes.
-  const industrial = typeof p.industrial === 'string' && !p.kitWall && !p.frontCarrier && !p.gardenShed && industrialKitEnabled() ? p.industrial : null;
+  // An office whose photo shows a panel hall with hardly a window (industrial/officeFronts.ts) is drawn as one, in its own colour.
+  const hall = p.industrial === 'office' && !building.shopfront && !p.largeTier ? officeFront(String(p.id)) : null;
+  const industrial = typeof p.industrial === 'string' && !p.kitWall && !p.frontCarrier && !p.gardenShed && industrialKitEnabled() ? hall?.hall ? 'works' : p.industrial : null;
   if (industrial === 'office') {
     building.notHome = true;
     if (!building.shopfront && !p.largeTier) { building.shop = false; if (building.layers && quietGround !== undefined) building.layers = { ...building.layers, ground: quietGround }; building.groundHex = undefined; }
   } else if (industrial === 'tank' || industrial === 'silo' || industrial === 'shed' || industrial === 'works') {
     const cells = look, tone = (hex: string) => hex;
     building.bare = true; building.plainWalls = false;
-    building.wallHex = sourcedWall ?? tone(industrialWallHex(id, industrial));
+    building.wallHex = sourcedWall ?? (hall?.hall ? hall.wall : tone(industrialWallHex(id, industrial)));
     const surface = (industrial === 'shed' || industrial === 'works') && flatRoofSurfaceEnabled() ? flatRoofSurfaceLayer() : null;
     building.plainLayer = surface ?? roofBase + 3;
     building.layers = undefined; building.groundHex = undefined; building.openings = undefined; building.parapetM = undefined; building.layoutScale = undefined;
@@ -728,7 +731,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   if (look === 'photo' && !p.kitWall && !p.kitWallHex && !p.largeTier && !building.bare) {
     building.wallHex = levelWallHex(building.wallHex);
     // The brick refit (look/wallFit.ts, `?wallFit=0`): walls the generator chose; one somebody read or authored keeps its colour.
-    if (!rowLook && !design && !p.frontCarrier && !p.rowSeries && !p.facadeMappedColour && !specRecipe?.wallHex && !wallMeasured(p)) building.wallHex = fitWallHex(building.wallHex);
+    if (!rowLook && !design && !p.frontCarrier && !p.rowSeries && !p.facadeMappedColour && !specRecipe?.wallHex && !wallMeasured(p) && officeFront(String(p.id))?.brick !== false) building.wallHex = fitWallHex(building.wallHex);
   }
   // An OSM glass or mirror part (skybridge, oriel, atrium; glassParts.ts) is a curtain wall, not a blue slab. Absent tag = as before.
   const glazing = glazingOf(p);

@@ -68,6 +68,11 @@ export function fitWallHex(hex: string, on = wallFitOn()): string {
 /** The brick and red brick a hand-made model draws when its author stated no colour (build-manual-landmarks.ts `palette`): 166
  *  of the 986 models on 2026-12-22, Foam's houses among them. Nobody read them off a photo. */
 const STOCK_BRICKS: ReadonlySet<string> = new Set(['#9a5240', '#ac624e']);
+/** The same model's wall when somebody read its brick off a photo (stockBrickRead.ts); a stated colour is returned as it is. */
+export function readStockBrick(hex: string, read: { brick: string; accent: string } | null | undefined): string {
+  const h = hex.toLowerCase();
+  return !read || !STOCK_BRICKS.has(h) ? hex : h === '#9a5240' ? read.brick : read.accent;
+}
 /** A model's stock brick, fitted like a generated wall, so it does not stand orange beside its neighbours. Stated colours stay. */
 export function fitStockBrick(hex: string, on = wallFitOn()): string {
   return on && STOCK_BRICKS.has(hex.toLowerCase()) ? fitWallHex(hex, true) : hex;

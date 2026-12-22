@@ -30,6 +30,7 @@ import {INFERRED_SLOT_SOURCE} from '../look/materialSlotInference.ts';
 import {MATERIAL_SLOTS, SLOT_CELL, SLOT_TILE_M, cityTint, hexToRgb, type MaterialSlot, type TintSource} from '../look/palette.ts';
 import {sceneSlotHex} from '../look/sunny.ts';
 import {photoMatchedWallTint, type WallExposure} from '../look/chunkWallExposure.ts';
+import type { ReadBrick } from '../look/stockBrickRead.ts';
 import {assignBrickTones, mottleGain, mottleKey, mottleRatios, validateMottle, type Mottle} from '../buildingTypes/mottle.ts';
 import {BRICK_CELL} from '../look/slotCells.ts';
 
@@ -110,7 +111,7 @@ export interface RecipeLook {
   readonly ready?: Promise<void>;
 }
 
-export type RecipeLookContext = {year?: number | null; wallExposure?: WallExposure | null};
+export type RecipeLookContext = {year?: number | null; wallExposure?: WallExposure | null; /** The brick read for a model that states none (look/stockBrickRead.ts); city look only. */ readBrick?: ReadBrick | null};
 
 export type RecipeLookOptions = {
   document?: Document;
@@ -143,7 +144,7 @@ export function createRecipeLook(THREE: any, options: RecipeLookOptions = {}): R
   if (options.cityLook ?? cityLookEnabled()) {
     // Thin adapter: callers keep `apply` / `enuFromWorld`; the city look does the work.
     const city = getCityLook(THREE, {document: options.document, brick: options.brick, anisotropy: options.anisotropy});
-    return {enuFromWorld: city.uniforms.enuFromWorld, lit, city, ready: city.ready, apply: (root, context) => city.dress(root, {lit, infer: !!options.inferSlots, year: context?.year ?? null, wallExposure: context?.wallExposure ?? null})};
+    return {enuFromWorld: city.uniforms.enuFromWorld, lit, city, ready: city.ready, apply: (root, context) => city.dress(root, {lit, infer: !!options.inferSlots, year: context?.year ?? null, wallExposure: context?.wallExposure ?? null, readBrick: context?.readBrick ?? null})};
   }
   const doc = options.document ?? document;
   const enuFromWorld = {value: new THREE.Matrix3()};

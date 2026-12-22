@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { bayLookFor } from '../bayLook.ts';
 import { brickToneHex } from './c19Windows.ts';
-import { FIT_TONE, WALL_FIT_CAP, fitStockBrick, fitWallHex, wallFitOn } from './wallFit.ts';
+import { FIT_TONE, WALL_FIT_CAP, fitStockBrick, fitWallHex, readStockBrick, wallFitOn } from './wallFit.ts';
+import { STOCK_BRICK_MODELS, STOCK_BRICK_TONES, readBrickOf } from './stockBrickRead.ts';
+import fs from 'node:fs';
 import { labOf, wallFamilyFor } from './wallFamilies.ts';
 import TABLE from './wall-families.json' with { type: 'json' };
 
@@ -50,4 +52,14 @@ test('a hand-made model with no stated colour draws the fitted brick, a stated o
   assert.notEqual(fitStockBrick('#9a5240', true), '#9a5240');
   assert.equal(fitStockBrick('#8c5b4d', true), '#8c5b4d');
   assert.equal(fitStockBrick('#9a5240', false), '#9a5240');
+});
+
+test('a model that states no brick draws the one read off its photo; a stated brick stays', () => {
+  const read = readBrickOf('portuguese-synagogue');
+  assert.equal(readStockBrick('#9A5240', read), STOCK_BRICK_TONES.B.brick);
+  assert.equal(readStockBrick('#ac624e', read), STOCK_BRICK_TONES.B.accent);
+  assert.equal(readStockBrick('#8c5b4d', read), '#8c5b4d');
+  assert.equal(readBrickOf('het-schip'), null, 'Het Schip is red brick: it keeps the fitted stock brick');
+  assert.equal(readStockBrick('#9a5240', null), '#9a5240');
+  for (const id of STOCK_BRICK_MODELS) assert.ok(fs.existsSync(`public/canal-drive/models/${id}.glb`), id);
 });

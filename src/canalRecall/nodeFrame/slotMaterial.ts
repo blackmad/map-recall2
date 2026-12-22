@@ -29,6 +29,8 @@ import { sampleAtlas, type Atlas } from './atlas.ts';
 import { lambert, linearToSrgb, pow22, sunFacing } from './light.ts';
 import type { SurfaceEnv } from './surfaceMaterial.ts';
 import type { ShadeInput, WorldMaterial } from './worldRaster.ts';
+import { readStockBrick } from '../look/wallFit.ts';
+import type { ReadBrick } from '../look/stockBrickRead.ts';
 import type { GlbScene } from '../glbRaster/load.ts';
 
 const SKY_TINT = [0.035, 0.05, 0.07];
@@ -42,7 +44,7 @@ type GlbPrimitive = GlbScene['primitives'][number];
 export type SlotPick = { layer: number; tint: [number, number, number]; flat?: { layer: number; tint: [number, number, number] }; reflect?: true };
 
 /** The slot a GLB material takes under the city look (dress with `infer`), or null when it keeps its own material. */
-export function slotPickFor(m: GlbMaterial, prim: Pick<GlbPrimitive, 'colors'>, context: { year?: number | null; exposure?: WallExposure | null } = {}): SlotPick | null {
+export function slotPickFor(m: GlbMaterial, prim: Pick<GlbPrimitive, 'colors'>, context: { year?: number | null; exposure?: WallExposure | null; readBrick?: ReadBrick | null } = {}): SlotPick | null {
   // GLTFLoader's material as slotForMaterial reads it: the linear factor as a Color (hex in sRGB), BLEND transparent.
   const fake = {
     name: m.name, userData: { ...(m.extras ?? {}) }, color: new THREE.Color().setRGB(m.baseColor[0], m.baseColor[1], m.baseColor[2], THREE.LinearSRGBColorSpace),
@@ -51,6 +53,7 @@ export function slotPickFor(m: GlbMaterial, prim: Pick<GlbPrimitive, 'colors'>, 
   };
   const found = slotForMaterial(fake, true);
   if (!found) return null;
+  if (!found.source && (found.slot === 'brick' || found.slot === 'accent')) found.tint = readStockBrick(found.tint, context.readBrick);
   const hints: SlotVariantHints = { year: context.year ?? null, white: found.inferred && isWhiteWord(m.name), source: found.source,
     ...(found.white ? { whitePoint: found.white } : {}), ...(context.exposure ? { exposure: context.exposure } : {}), ...(found.windowGrid ? { windowGrid: true } : {}) };
   const t = slotTintBytes(found.slot, found.tint, hints.source, undefined, hints.whitePoint, hints.exposure, false, true);
