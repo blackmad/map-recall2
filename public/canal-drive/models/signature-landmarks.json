@@ -41243,14 +41243,24 @@
         "source": "PDOK BAG 0363100012165077 footprint and 3DBAG LoD2.2 surfaces, native east/south metres from the footprint vertex mean."
       },
       "materialOverrides": {
-        "brick": "#8a7566",
-        "sandstone": "#a89a8c",
-        "greyBrick": "#2c2f31",
-        "glass": "#6f8796",
-        "frame": "#5b3326",
-        "dark": "#1f2123",
-        "ochre": "#7d6a5c",
-        "slate": "#585c5e"
+        "brick": "#927e71",
+        "stone": "#c2b8a6",
+        "ochre": "#b8ad9b",
+        "concrete": "#94897a",
+        "greyBrick": "#8b8d84",
+        "glass": "#7d99a8",
+        "canopyGlass": "#8fa6ad",
+        "blue": "#5f7f96",
+        "frame": "#95503c",
+        "dark": "#3a3d3e",
+        "copper": "#c9ccbd",
+        "bronze": "#83604a",
+        "green": "#48565a",
+        "pink": "#c4beb0",
+        "red": "#d2473a",
+        "white": "#e9e6dc",
+        "slate": "#8d8d88",
+        "gold": "#a99a8a"
       },
       "preservePositionPrecision": true,
       "attribution": {
@@ -41381,14 +41391,14 @@
       "buildingCategory": "ordinary",
       "bounds": {
         "min": [
-          -24.77899932861328,
+          -24.787134170532227,
           0,
-          -44.366790771484375
+          -44.49943542480469
         ],
         "max": [
-          25.261999130249023,
-          40.51499938964844,
-          62.77299880981445
+          25.692764282226562,
+          45,
+          63.190673828125
         ]
       },
       "placement": {
@@ -41402,26 +41412,27 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 107.13978958129883,
-        "heightMetres": 40.51499938964844,
-        "depthMetres": 50.040998458862305,
-        "depthCoverage": 1.5672094725606736
+        "widthMetres": 107.69010925292969,
+        "heightMetres": 45,
+        "depthMetres": 50.47989845275879,
+        "depthCoverage": 1.5809551660745
       },
-      "triangles": 34679,
-      "bytes": 498788,
+      "triangles": 39916,
+      "bytes": 440480,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "4b306c902d74445a",
+        "sourceHash": "eddd08113b36fb89",
         "buildVersion": 3,
-        "bytes": 363232,
-        "triangles": 27799,
+        "bytes": 387904,
+        "triangles": 31366,
         "far": true
       },
       "lod2": {
-        "sourceHash": "4b306c902d74445a",
+        "sourceHash": "eddd08113b36fb89",
         "buildVersion": 6,
-        "bytes": 16684,
-        "triangles": 692
+        "bytes": 27368,
+        "triangles": 1006,
+        "cap": 700
       }
     },
     "overtoom-197": {
@@ -78923,22 +78934,29 @@
           52.36679106
         ],
         "northOffsetDegrees": 0,
-        "source": "Vertex average of the BAG 0363100012242951 outline (RD, 3DBAG LoD0); volumes from the 3DBAG LoD2.2 roof and wall planes of that pand (CC BY 4.0): main roof 21.3 m, corner pieces to 23.8 m, courtyard deck 4.7 / 8.0 m, in native east/south metres (scripts/landmarks/de-makroon-prepare.ts). Storeys, window columns, bands, the slate entrance tower and the canopy measured on rectified Gemeente Amsterdam panorama crops (CC BY 4.0); palette and notes cross-checked with the uninstalled recipe scripts/building-recipes/houses/passeerdersstraat-242951 (scripts/landmarks/de-makroon-inventory.json)."
+        "source": "Vertex average of the BAG 0363100012242951 outline (RD, 3DBAG LoD0); volumes from the 3DBAG LoD2.2 roof and wall planes of that pand (CC BY 4.0): main roof 21.3 m, corner pieces to 23.8 m, courtyard deck 4.7 / 8.0 m, in native east/south metres (scripts/landmarks/de-makroon-prepare.ts). The canal front and the open corner by the bridge follow the LoD2.2 roof edge; storeys, window columns, bands, zinc slices, shops and awnings measured on Gemeente Amsterdam panoramas (CC BY 4.0) rectified on each wall plane (scripts/landmarks/de-makroon-builder.ts)."
       },
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "heightMetres": 23.8,
       "bagYear": 2015,
       "materialOverrides": {
-        "red": "#8d4a38",
-        "ochre": "#d2b48a",
-        "concrete": "#7a7c7a",
-        "stone": "#9a9792",
-        "glass": "#4f6570",
-        "frame": "#e8e6df",
-        "dark": "#2e3133",
-        "bronze": "#4a4c4e",
-        "slate": "#8a8782"
+        "brick": "#9c8472",
+        "ochre": "#ece3c4",
+        "concrete": "#b3bfc1",
+        "greyBrick": "#667073",
+        "bronze": "#525b5e",
+        "stone": "#93989a",
+        "gold": "#f0d98f",
+        "slate": "#8a8c8a",
+        "frame": "#efede5",
+        "glass": "#7295a2",
+        "dark": "#2e3437",
+        "white": "#f0efea",
+        "red": "#d5d8d5",
+        "pink": "#6d574c",
+        "green": "#5fc0b0",
+        "blue": "#27303f"
       },
       "attribution": {
         "title": "De Makroon, Nieuwe Passeerdersstraat / Marnixstraat (2015-16, Architekten Cie. with Pi de Bruijn)",
@@ -78946,7 +78964,7 @@
         "sourceUrl": "https://nl.wikipedia.org/wiki/Nieuwe_Passeerdersstraat",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free flat-colour geometry on the BAG outline (CC0) and 3DBAG LoD2.2 volumes (CC BY 4.0): the U-shaped red-brown brick block with its yellow-brick top storeys, stone bands, French windows with balconettes, top-floor balcony boxes, shopfronts on Nieuwe Passeerdersstraat and Marnixstraat, and the slate-clad entrance tower with its canopy lettered 'de MAKROON'; read for proportion only from Gemeente Amsterdam panoramas (CC BY 4.0)."
+        "modifications": "Original texture-free flat-colour geometry on the BAG outline (CC0) and 3DBAG LoD2.2 volumes (CC BY 4.0): the U-shaped brown brick block with its pale yellow brick piers and corner pieces, set-back top storey, French windows with bowed railings and yellow awnings, shops, and the two zinc-clad slices, the entrance one with its canopy lettered 'de MAKROON'; read for proportion only from Gemeente Amsterdam panoramas (CC BY 4.0)."
       },
       "buildingFootprint": {
         "type": "Polygon",
@@ -79134,14 +79152,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -19.009624481201172,
-          -9.536743306171047e-8,
-          -45.0629997253418
+          -20.12887191772461,
+          0,
+          -45.02984619140625
         ],
         "max": [
-          86.21391296386719,
-          23.816999435424805,
-          39.61881637573242
+          86.23992156982422,
+          23.799999237060547,
+          33.58635330200195
         ]
       },
       "placement": {
@@ -79155,25 +79173,27 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 105.22353744506836,
-        "heightMetres": 23.816999530792238,
-        "depthMetres": 84.68181610107422,
-        "depthCoverage": 0.9224598703820721
+        "widthMetres": 106.36879348754883,
+        "heightMetres": 23.799999237060547,
+        "depthMetres": 78.6161994934082,
+        "depthCoverage": 0.8563856153966035
       },
-      "triangles": 8610,
-      "bytes": 130912,
+      "triangles": 36782,
+      "bytes": 447424,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "dec21658543084fe",
-        "buildVersion": 2,
-        "bytes": 65568,
-        "triangles": 3237
+        "sourceHash": "95bc0d78c6d53860",
+        "buildVersion": 3,
+        "bytes": 260656,
+        "triangles": 16258,
+        "far": true
       },
       "lod2": {
-        "sourceHash": "dec21658543084fe",
+        "sourceHash": "95bc0d78c6d53860",
         "buildVersion": 6,
-        "bytes": 28492,
-        "triangles": 1498
+        "bytes": 21568,
+        "triangles": 703,
+        "cap": 700
       }
     },
     "tolhuis-paviljoen": {
@@ -118338,23 +118358,29 @@
       },
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
-      "heightMetres": 19.6,
+      "heightMetres": 18,
       "galleryView": {
         "theta": 0.55,
         "phi": 1.05
       },
       "bagYear": 1983,
       "materialOverrides": {
-        "concrete": "#cbc7bd",
-        "blue": "#b3bccd",
-        "green": "#9bb394",
-        "frame": "#e4e3dd",
-        "glass": "#8a96a1",
-        "slate": "#56585b",
-        "greyBrick": "#9d988e",
-        "red": "#b3362e",
-        "stone": "#e3e2dc",
-        "bronze": "#3c4145"
+        "concrete": "#cdc6b8",
+        "pink": "#e9f3f1",
+        "blue": "#9fcbe0",
+        "green": "#abd4b0",
+        "glass": "#7b929e",
+        "slate": "#77787a",
+        "greyBrick": "#c6c2b8",
+        "brick": "#dcd5c4",
+        "red": "#d2443a",
+        "stone": "#f3f2ec",
+        "bronze": "#5a98c6",
+        "copper": "#7fadc8",
+        "ochre": "#fbf2d6",
+        "dark": "#aab6c0",
+        "gold": "#34488c",
+        "white": "#c3cfd2"
       },
       "attribution": {
         "title": "Het Pentagon, Sint Antoniesbreestraat / Zwanenburgwal, Amsterdam (Theo Bosch, 1983)",
@@ -118362,7 +118388,7 @@
         "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/b_20250108_1349_Track02_Sphere_00036/",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of BAG panden 0363100012171628 and 0363100012178153 (CC0): the exposed concrete frame with white-framed glazing and pale spandrel panels on every exposed wall, the Sint Antoniesbreestraat shop arcade with its raking white struts, clerestories, red shop frames and round columns, the curved and half-round balconies on round columns, read from Gemeente Amsterdam panoramas (CC BY 4.0) and the municipal monument register text. No pixels or meshes imported."
+        "modifications": "Original texture-free flat-colour geometry on the BAG outlines of panden 0363100012171628 and 0363100012178153 (CC0) as in 3DBAG LoD2.2 (CC BY 4.0): a slim concrete frame with a round column at the middle of every outer panel, white-framed glazing over pale mint, blue and green panels, recessed and stepped-out bays, rounded balconies with blue railings on every floor, two open passages to the courtyard, and the Sint Antoniesbreestraat arcade with its zigzag hanging glass screen, red, white and dark shopfronts and two shop signs, read from Gemeente Amsterdam panoramas (CC BY 4.0) and the municipal monument register text. No pixels or meshes imported."
       },
       "buildingFootprint": {
         "type": "MultiPolygon",
@@ -119276,14 +119302,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -44.23450469970703,
-          -4.4957351974517223e-7,
-          -35.740455627441406
+          -44.20070266723633,
+          -1.1444091541079615e-7,
+          -34.51017761230469
         ],
         "max": [
-          19.463768005371094,
-          19.610000610351562,
-          34.488460540771484
+          18.08677864074707,
+          17.979999542236328,
+          33.25184631347656
         ]
       },
       "placement": {
@@ -119291,32 +119317,33 @@
           4.90055722,
           52.36973444
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -1.1444091541079615e-7,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 70.22891616821289,
-        "heightMetres": 19.610001059925082,
-        "depthMetres": 63.698272705078125,
-        "depthCoverage": 1.0257370805970711
+        "widthMetres": 67.76202392578125,
+        "heightMetres": 17.979999656677244,
+        "depthMetres": 62.2874813079834,
+        "depthCoverage": 1.0030190226728406
       },
-      "triangles": 26371,
-      "bytes": 347864,
+      "triangles": 34449,
+      "bytes": 460564,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "5e96b1fe8862140b",
+        "sourceHash": "7c7dafcc8e488e3e",
         "buildVersion": 3,
-        "bytes": 164632,
-        "triangles": 11104,
+        "bytes": 180708,
+        "triangles": 11652,
         "far": true
       },
       "lod2": {
-        "sourceHash": "5e96b1fe8862140b",
+        "sourceHash": "7c7dafcc8e488e3e",
         "buildVersion": 6,
-        "bytes": 21068,
-        "triangles": 877
+        "bytes": 18460,
+        "triangles": 662,
+        "cap": 700
       }
     },
     "spiegelhof": {
@@ -148747,16 +148774,19 @@
       },
       "bagYear": 2022,
       "materialOverrides": {
-        "greyBrick": "#9c9488",
-        "brick": "#ddd6c9",
-        "red": "#4e4844",
-        "stone": "#efede6",
-        "dark": "#2f3336",
-        "glass": "#4f5a60",
-        "bronze": "#2b2d2f",
-        "concrete": "#6e6b66",
-        "slate": "#8a8f91",
-        "frame": "#2f3336"
+        "brick": "#96887b",
+        "red": "#8a6f63",
+        "stone": "#efeadd",
+        "bronze": "#5f5650",
+        "copper": "#4b4a4b",
+        "glass": "#6f8b99",
+        "concrete": "#ddd6c9",
+        "ochre": "#b7aa94",
+        "blue": "#80868a",
+        "pink": "#c3d6d8",
+        "green": "#a3a19b",
+        "gold": "#a89f94",
+        "slate": "#5f666d"
       },
       "attribution": {
         "title": "De Nieuwe Sint Jacob, Plantage Middenlaan 50-54, Amsterdam (Pi de Bruijn, 2022)",
@@ -148924,14 +148954,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -72.48355102539062,
+          -72.66002655029297,
           0,
-          -62.16734313964844
+          -62.351043701171875
         ],
         "max": [
-          67.31476593017578,
-          24.368999481201172,
-          71.21765899658203
+          67.48704528808594,
+          24.25,
+          71.38903045654297
         ]
       },
       "placement": {
@@ -148945,26 +148975,27 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 139.7983169555664,
-        "heightMetres": 24.368999481201172,
-        "depthMetres": 133.38500213623047,
-        "depthCoverage": 0.9561648898654513
+        "widthMetres": 140.1470718383789,
+        "heightMetres": 24.25,
+        "depthMetres": 133.74007415771484,
+        "depthCoverage": 0.958710209015877
       },
-      "triangles": 34431,
-      "bytes": 461620,
+      "triangles": 36575,
+      "bytes": 487216,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "07bdc1f84c2d187e",
+        "sourceHash": "61b175436ee2a08b",
         "buildVersion": 3,
-        "bytes": 317536,
-        "triangles": 23787,
+        "bytes": 318140,
+        "triangles": 24130,
         "far": true
       },
       "lod2": {
-        "sourceHash": "07bdc1f84c2d187e",
+        "sourceHash": "61b175436ee2a08b",
         "buildVersion": 6,
-        "bytes": 25704,
-        "triangles": 1451
+        "bytes": 25284,
+        "triangles": 984,
+        "cap": 800
       }
     },
     "stadhouderskade-105-114": {
@@ -290724,21 +290755,22 @@
       },
       "bagYear": 1754,
       "materialOverrides": {
-        "brick": "#684d3c",
-        "stone": "#b9ad94",
-        "ochre": "#c4bdad",
-        "greyBrick": "#3d3129",
-        "concrete": "#8c857a",
-        "frame": "#efeee8",
-        "dark": "#24272b",
-        "bronze": "#2b2b2b",
-        "green": "#5f7058",
-        "gold": "#c9a65a",
-        "pink": "#5e4b43",
-        "slate": "#47494c",
-        "red": "#6b3a2e",
-        "copper": "#d9d7cf",
-        "white": "#e8e6de"
+        "brick": "#94705c",
+        "stone": "#d6ccb3",
+        "ochre": "#f1ebdb",
+        "copper": "#f6f4ee",
+        "greyBrick": "#8a7565",
+        "concrete": "#aca69b",
+        "frame": "#f4eedb",
+        "dark": "#2b2e33",
+        "bronze": "#2f3435",
+        "green": "#7f9c86",
+        "gold": "#d8b04e",
+        "pink": "#6b5348",
+        "slate": "#5a5d60",
+        "red": "#a0593a",
+        "blue": "#87929a",
+        "white": "#f0ede4"
       },
       "attribution": {
         "title": "Raadhuisstraat 38-50: 't Binnenhuis (Kropholler & Staal 1907, Rijksmonument 518375), Caron's no. 44, Duncker's no. 42, Ouendag's 38-40 (gemeentelijke monumenten 203044-203046)",
@@ -290996,14 +291028,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -13.792206764221191,
+          -13.813815116882324,
           0,
           -9.853638648986816
         ],
         "max": [
           39.201805114746094,
           22.399999618530273,
-          43.38888168334961
+          43.365997314453125
         ]
       },
       "placement": {
@@ -291017,25 +291049,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 53.242520332336426,
+        "widthMetres": 53.21963596343994,
         "heightMetres": 22.399999618530273,
-        "depthMetres": 52.994011878967285,
-        "depthCoverage": 1.0017771621732947
+        "depthMetres": 53.01562023162842,
+        "depthCoverage": 1.0021856376489304
       },
-      "triangles": 12364,
-      "bytes": 180416,
+      "triangles": 18598,
+      "bytes": 252888,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "fb1c7ab33846ceda",
+        "sourceHash": "e0d2a2725261f7a3",
         "buildVersion": 2,
-        "bytes": 73164,
-        "triangles": 3829
+        "bytes": 97528,
+        "triangles": 5095
       },
       "lod2": {
-        "sourceHash": "fb1c7ab33846ceda",
+        "sourceHash": "e0d2a2725261f7a3",
         "buildVersion": 6,
-        "bytes": 14408,
-        "triangles": 478,
+        "bytes": 15960,
+        "triangles": 480,
         "cap": 480
       }
     },

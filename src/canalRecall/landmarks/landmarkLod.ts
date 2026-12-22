@@ -191,7 +191,7 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'oudezijds-achterburgwal-133-149': 400,
   // monument ensembles (lane mon-herengracht-178-20261209): two corner runs of canal and street fronts, ~32 KB each at
   // 1,500 triangles, which lifted the set's average over its 14 KB budget; from the air their outline and roofs read at 600
-  'herengracht-174-184': 500, 'raadhuisstraat-38-50': 480,
+  'herengracht-174-184': 500,
   // Prins Hendrikkade quay ensembles (2026-12-09): 16.7-16.9 KB at the automatic 600 for six and seven pands
   'prins-hendrikkade-171-175': 480, 'prins-hendrikkade-162-170': 480,
   // Keizersgracht 208-216 (2026-12-09): five canal houses; the guard re-baked 1.25 m at 0.75 m (983 triangles, 25.6 KB) and
@@ -243,6 +243,8 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'oba-waterlandplein': 500, 'oba-postjesweg': 450, 'oba-bijlmerplein': 450, 'oba-ganzenhoef': 450,
   'stadsloket-nieuw-west': 450, 'hva-wibauthuis': 500, 'oba-buitenveldert': 450, 'oba-reigersbos': 450,
   'danzigerkade-165': 500, 'moermanskkade-241b': 450, 'huis-met-de-kabouters': 500, 'spinoza20first': 450,
+  // Weak-model pass, round 2 (2026-12-22): blocks of 34-40k triangles that hit the 1,500 cap at 30-36 KB
+  'de-bazel': 700, 'sint-jacob-plantage': 800, 'de-makroon': 700, 'pentagon': 700, 'raadhuisstraat-38-50': 480,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**

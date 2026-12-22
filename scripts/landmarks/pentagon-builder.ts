@@ -1,6 +1,7 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
-import {letters, type Frame} from './nearbar-kit';
+import {Front, strokeLetters} from './masonry-front-kit';
+import {type Frame} from './nearbar-kit';
 import {upwardRoofPlane} from './house-geometry';
 import source from './pentagon-footprints.json';
 
@@ -489,7 +490,8 @@ function hangingSign(d: Draw, r: Run, t: number, y: number, w: number, h: number
     const g = new Run([p[0], p[1]], [p[0] + f.tangent[0], p[1] + f.tangent[1]]), k = new Face(d, g);
     k.rect(board, -w / 2, w / 2, y, y + h, th); k.d.quad(board, k.v(-w / 2, y + h, th), k.v(w / 2, y + h, th), k.v(w / 2, y + h, 0), k.v(-w / 2, y + h, 0));
     k.d.quad(board, k.v(s > 0 ? w / 2 : -w / 2, y, -th), k.v(s > 0 ? w / 2 : -w / 2, y, th), k.v(s > 0 ? w / 2 : -w / 2, y + h, th), k.v(s > 0 ? w / 2 : -w / 2, y + h, -th));
-    lines.forEach((text, i) => letters(d.b, f, text, 0, y + (glasses ? 0.12 : h - 0.12 - (i + 1) * px * 8.2), th + 0.005, px, 0.02, 'stone'));
+    const plate = new Front(d.b, p, [p[0] + f.tangent[0], p[1] + f.tangent[1]]), cap = 6.4 * px;
+    lines.forEach((text, i) => strokeLetters(plate, text, 0, y + (glasses ? 0.12 : h - 0.12 - (i + 1) * px * 8.2) + 3.5 * px, th + 0.03, cap, 'stone', w - 0.1));
     if (glasses) for (const q of [-0.25, 0.25]) for (let i = 0; i < 12; i++) { // the optician's round spectacles
       const a = i * Math.PI / 6, z = a + Math.PI / 6, v = (an: number, rr: number) => k.v(q + Math.cos(an) * rr, y + h * 0.66 + Math.sin(an) * rr, th + 0.02);
       d.quad('stone', v(a, 0.16), v(a, 0.22), v(z, 0.22), v(z, 0.16));

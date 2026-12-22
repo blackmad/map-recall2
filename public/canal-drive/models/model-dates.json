@@ -2117,18 +2117,18 @@
       "dateSource": "asset-update"
     },
     "de-bazel": {
-      "updatedAt": "2026-10-13T20:14:29.703Z",
-      "version": "4b306c902d74445a",
+      "updatedAt": "2026-12-22T17:30:36.496Z",
+      "version": "eddd08113b36fb89",
       "dateSource": "asset-update"
     },
     "de-bazel.lod1": {
-      "updatedAt": "2026-12-13T08:51:16.267Z",
-      "version": "0617531c01cbd893",
+      "updatedAt": "2026-12-22T17:34:31.344Z",
+      "version": "41353acbd54dafeb",
       "dateSource": "asset-update"
     },
     "de-bazel.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.143Z",
-      "version": "8e10f61961a5c4a6",
+      "updatedAt": "2026-12-22T17:34:36.976Z",
+      "version": "afae0749f121a5a5",
       "dateSource": "asset-update"
     },
     "de-beurs-van-berlage": {
@@ -2372,18 +2372,18 @@
       "dateSource": "asset-update"
     },
     "de-makroon": {
-      "updatedAt": "2026-11-02T03:19:12.523Z",
-      "version": "dec21658543084fe",
+      "updatedAt": "2026-12-22T17:30:40.380Z",
+      "version": "95bc0d78c6d53860",
       "dateSource": "asset-update"
     },
     "de-makroon.lod1": {
-      "updatedAt": "2026-11-02T03:22:51.424Z",
-      "version": "ef32a386eed11dc2",
+      "updatedAt": "2026-12-22T17:34:31.544Z",
+      "version": "c8b6dd47019caa7a",
       "dateSource": "asset-update"
     },
     "de-makroon.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.144Z",
-      "version": "645d3cc2790be159",
+      "updatedAt": "2026-12-22T17:34:43.472Z",
+      "version": "17c5c3abc6db84f9",
       "dateSource": "asset-update"
     },
     "de-mirandabad": {
@@ -6037,8 +6037,8 @@
       "dateSource": "asset-update"
     },
     "jodenbreestraat-11.lod1": {
-      "updatedAt": "2026-12-22T16:25:52.751Z",
-      "version": "e6f80b9036a2af1a",
+      "updatedAt": "2026-12-22T16:48:00.495Z",
+      "version": "543140f9d4a07c95",
       "dateSource": "asset-update"
     },
     "john-blankenstein-toren": {
@@ -9872,18 +9872,13 @@
       "dateSource": "asset-update"
     },
     "pentagon": {
-      "updatedAt": "2026-11-22T21:56:42.502Z",
-      "version": "5e96b1fe8862140b",
+      "updatedAt": "2026-12-22T17:35:36.860Z",
+      "version": "7c7dafcc8e488e3e",
       "dateSource": "asset-update"
     },
     "pentagon.lod1": {
-      "updatedAt": "2026-12-13T08:51:17.292Z",
-      "version": "828280a4be99e136",
-      "dateSource": "asset-update"
-    },
-    "pentagon.lod2": {
-      "updatedAt": "2026-11-22T21:56:46.444Z",
-      "version": "a2e92e57145c8627",
+      "updatedAt": "2026-12-22T17:35:10.256Z",
+      "version": "a8d38d0e515ca5ba",
       "dateSource": "asset-update"
     },
     "perdu": {
@@ -10387,18 +10382,18 @@
       "dateSource": "asset-update"
     },
     "raadhuisstraat-38-50": {
-      "updatedAt": "2026-12-18T00:04:23.249Z",
-      "version": "fb1c7ab33846ceda",
+      "updatedAt": "2026-12-22T17:32:39.608Z",
+      "version": "e0d2a2725261f7a3",
       "dateSource": "asset-update"
     },
     "raadhuisstraat-38-50.lod1": {
-      "updatedAt": "2026-12-18T00:17:51.317Z",
-      "version": "352b7bff21472635",
+      "updatedAt": "2026-12-22T17:34:32.196Z",
+      "version": "b94e2ddb47163c75",
       "dateSource": "asset-update"
     },
     "raadhuisstraat-38-50.lod2": {
-      "updatedAt": "2026-12-18T00:17:53.237Z",
-      "version": "5c8f0982c6edbf4f",
+      "updatedAt": "2026-12-22T17:34:49.716Z",
+      "version": "6890207e6386a876",
       "dateSource": "asset-update"
     },
     "raadhuisstraat-52": {
@@ -11337,18 +11332,18 @@
       "dateSource": "asset-update"
     },
     "sint-jacob-plantage": {
-      "updatedAt": "2026-12-06T11:40:16.407Z",
-      "version": "07bdc1f84c2d187e",
+      "updatedAt": "2026-12-22T17:30:37.992Z",
+      "version": "61b175436ee2a08b",
       "dateSource": "asset-update"
     },
     "sint-jacob-plantage.lod1": {
-      "updatedAt": "2026-12-13T08:51:17.409Z",
-      "version": "8ea94076d02d06c2",
+      "updatedAt": "2026-12-22T17:34:32.028Z",
+      "version": "9bc958e8a2052d8d",
       "dateSource": "asset-update"
     },
     "sint-jacob-plantage.lod2": {
-      "updatedAt": "2026-12-06T15:02:16.915Z",
-      "version": "301049c8c0f22b76",
+      "updatedAt": "2026-12-22T17:34:48.416Z",
+      "version": "bcd4f53eec7e946f",
       "dateSource": "asset-update"
     },
     "sint-jorishof": {
@@ -12982,13 +12977,13 @@
       "dateSource": "asset-update"
     },
     "volewijkshof.lod1": {
-      "updatedAt": "2026-12-22T16:23:21.223Z",
-      "version": "d2ea951771406f76",
+      "updatedAt": "2026-12-22T16:48:00.691Z",
+      "version": "55e488dac175c62a",
       "dateSource": "asset-update"
     },
     "volewijkshof.lod2": {
-      "updatedAt": "2026-12-22T16:23:33.127Z",
-      "version": "37bead00aabd135f",
+      "updatedAt": "2026-12-22T16:48:10.911Z",
+      "version": "2bb3d67f01382fe6",
       "dateSource": "asset-update"
     },
     "volkshotel": {

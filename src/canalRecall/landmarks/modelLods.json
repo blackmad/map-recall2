@@ -3780,16 +3780,17 @@
   }
  },
  "de-bazel": {
-  "sourceHash": "4b306c902d74445a",
+  "sourceHash": "eddd08113b36fb89",
   "buildVersion": 3,
-  "bytes": 363232,
-  "triangles": 27799,
+  "bytes": 387904,
+  "triangles": 31366,
   "far": true,
   "lod2": {
-   "sourceHash": "4b306c902d74445a",
+   "sourceHash": "eddd08113b36fb89",
    "buildVersion": 6,
-   "bytes": 16684,
-   "triangles": 692
+   "bytes": 27368,
+   "triangles": 1006,
+   "cap": 700
   }
  },
  "overtoom-197": {
@@ -5268,15 +5269,17 @@
   }
  },
  "de-makroon": {
-  "sourceHash": "dec21658543084fe",
-  "buildVersion": 2,
-  "bytes": 65568,
-  "triangles": 3237,
+  "sourceHash": "95bc0d78c6d53860",
+  "buildVersion": 3,
+  "bytes": 260656,
+  "triangles": 16258,
+  "far": true,
   "lod2": {
-   "sourceHash": "dec21658543084fe",
+   "sourceHash": "95bc0d78c6d53860",
    "buildVersion": 6,
-   "bytes": 28492,
-   "triangles": 1498
+   "bytes": 21568,
+   "triangles": 703,
+   "cap": 700
   }
  },
  "tolhuis-paviljoen": {
@@ -6593,16 +6596,17 @@
   }
  },
  "pentagon": {
-  "sourceHash": "5e96b1fe8862140b",
+  "sourceHash": "7c7dafcc8e488e3e",
   "buildVersion": 3,
-  "bytes": 164632,
-  "triangles": 11104,
+  "bytes": 180708,
+  "triangles": 11652,
   "far": true,
   "lod2": {
-   "sourceHash": "5e96b1fe8862140b",
+   "sourceHash": "7c7dafcc8e488e3e",
    "buildVersion": 6,
-   "bytes": 21068,
-   "triangles": 877
+   "bytes": 18460,
+   "triangles": 662,
+   "cap": 700
   }
  },
  "spiegelhof": {
@@ -7835,16 +7839,17 @@
   }
  },
  "sint-jacob-plantage": {
-  "sourceHash": "07bdc1f84c2d187e",
+  "sourceHash": "61b175436ee2a08b",
   "buildVersion": 3,
-  "bytes": 317536,
-  "triangles": 23787,
+  "bytes": 318140,
+  "triangles": 24130,
   "far": true,
   "lod2": {
-   "sourceHash": "07bdc1f84c2d187e",
+   "sourceHash": "61b175436ee2a08b",
    "buildVersion": 6,
-   "bytes": 25704,
-   "triangles": 1451
+   "bytes": 25284,
+   "triangles": 984,
+   "cap": 800
   }
  },
  "stadhouderskade-105-114": {
@@ -10251,15 +10256,15 @@
   }
  },
  "raadhuisstraat-38-50": {
-  "sourceHash": "fb1c7ab33846ceda",
+  "sourceHash": "e0d2a2725261f7a3",
   "buildVersion": 2,
-  "bytes": 73164,
-  "triangles": 3829,
+  "bytes": 97528,
+  "triangles": 5095,
   "lod2": {
-   "sourceHash": "fb1c7ab33846ceda",
+   "sourceHash": "e0d2a2725261f7a3",
    "buildVersion": 6,
-   "bytes": 14408,
-   "triangles": 478,
+   "bytes": 15960,
+   "triangles": 480,
    "cap": 480
   }
  },

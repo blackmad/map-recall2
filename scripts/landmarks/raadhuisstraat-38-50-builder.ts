@@ -3,7 +3,7 @@ import type {BuildingTools} from './cultural-builders';
 import {slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, retailBay, longBand, roofSlope, stripDormer, type Front, type P2, type Win, type Zone} from './hand-block-kit';
-import {Bow, Front as Wall, outline, rect, round, roof, type Hole} from './masonry-front-kit';
+import {Bow, Front as Wall, outline, rect, round, roof, strokeLetters, type Hole} from './masonry-front-kit';
 import {clipSlab, houseShells, isParty, type HouseShell} from './canal-ensemble-kit';
 import {frontOnLine} from './herengracht-174-184-builder';
 import source from './raadhuisstraat-38-50-footprints.json';
@@ -87,10 +87,6 @@ const ledge = (F: Wall, t: number, w: number, y0: number, y1: number, out: numbe
 /** The rear face of a wall that stands free above the roofs. */
 function back(F: Wall, ring: P2[], o: number, c: Col) {
   F.tris(T.ShapeUtils.triangulateShape(ring.map(p => new T.Vector2(...p)), []).flatMap(([i, j, k]) => [i, k, j].map(v => [ring[v][0], ring[v][1], o] as [number, number, number])), c);
-}
-/** Lettering on a front, its middle at t, `o` out. */
-function sign(b: BuildingTools, F: Wall, text: string, t: number, y: number, o: number, px: number, c: Col, max: number) {
-  const p = F.at(t, o); b.sign(text, p[0], y, p[1], px, c, max, Math.atan2(F.a[1] - F.e[1], F.e[0] - F.a[0]));
 }
 /** Straight iron railing before a flat front. */
 function rails(F: Wall, t0: number, t1: number, y: number, h: number, out: number, pitch = 0.13) {
@@ -191,7 +187,7 @@ function binnenhuis(b: BuildingTools, a: P2, e: P2) {
   F.dentils(G[0].b + 0.05, G[1].a - 0.05, PAR - 0.28, PAR - 0.04, 0.3, 0.55, 0.08, S, M);
   F.band(G[0].b, G[1].a, PAR - 0.36, PAR - 0.28, 0.05, S, M);
   F.box(6.98, 13.08, 16.75, 17.32, M, M + 0.035, C.letter); F.box(7.04, 13.02, 16.8, 17.27, M, M + 0.09, C.tableau);
-  sign(b, F, 'T BINNENHUIS', 10.03, 16.86, M + 0.115, 0.045, C.red, 4.6);
+  strokeLetters(F, 'T BINNENHUIS', 10.03, 17.035, M + 0.12, 0.3, C.red, 4.6);
   // downpipes with their hoppers
   for (const t of [6.55, 13.52]) { F.box(t - 0.06, t + 0.06, 0.2, 17.2, M + 0.03, M + 0.13, C.trim); F.box(t - 0.2, t + 0.2, 17.1, 17.55, M + 0.02, M + 0.24, C.trim); }
   // shop windows: dark steel frames, a transom, many panes above it; brick ring over the arch, stone blocks at the feet
@@ -235,7 +231,7 @@ function no44(b: BuildingTools, a: P2, e: P2) {
   F.quad([s1 - 0.03, 0.6, so - 0.05], [s1 - 0.03, 0.6, -0.95], [s1 - 0.03, 2.85, -0.95], [s1 - 0.03, 2.85, so - 0.05], 'glass');
   for (const t of [s0, s0 + 0.34, 2.75, 3.5, 4.25, s1 - 0.08]) F.box(t, t + 0.08, 0.6, 2.85, so - 0.08, so + 0.02, C.frame);
   F.box(s0 - 0.02, s1 + 0.02, 2.85, 3.78, -0.95, so + 0.04, C.frame); F.box(s0 - 0.05, s1 + 0.05, 2.82, 2.94, -0.95, so + 0.09, W);
-  sign(b, F, 'SOUVENIR & GIFTSHOP', (s0 + s1) / 2, 3.3, so + 0.08, 0.04, C.red, 3.1);
+  strokeLetters(F, 'SOUVENIR & GIFTSHOP', (s0 + s1) / 2, 3.38, so + 0.08, 0.26, C.red, 3.1);
   // rounded corbels in the porch's top corners
   for (const k of [-1, 1]) { const x = k < 0 ? 0.78 : 5.98, d = -k; const q: P2[] = [[x, 3.2], [x + d * 0.12, 3.25], [x + d * 0.3, 3.42], [x + d * 0.36, 3.6], [x + d * 0.36, 3.8], [x, 3.8]]; F.slab(d > 0 ? q : q.reverse(), -0.28, 0.06, W); }
   F.box(0, 0.78, 0, 0.5, 0, 0.06, C.base); F.box(5.98, L, 0, 0.5, 0, 0.06, C.base);
@@ -354,7 +350,7 @@ function no42(b: BuildingTools, a: P2, e: P2) {
   F.box(CX - 0.95, CX + 0.95, 3.6, 3.68, z - 0.02, z + 0.07, G);
   { const inner = hole(CX, shop.w - 0.2, 3.5, shop.y1 - 0.1, 0.72); F.face(outline(hole(CX, shop.w, 3.42, shop.y1, shop.rise)), [outline(inner)], z + 0.05, G); }
   F.hood(shop, W, 0.16, 0.05, 0.03);
-  sign(b, F, 'PIZZA', CX, 2.1, z + 0.03, 0.045, C.letter, 1.2); sign(b, F, 'BEPPE', CX, 1.62, z + 0.03, 0.045, C.letter, 1.2);
+  strokeLetters(F, 'PIZZA', CX, 2.25, z + 0.03, 0.28, C.letter, 1.2); strokeLetters(F, 'BEPPE', CX, 1.78, z + 0.03, 0.28, C.letter, 1.2);
   // --- three sashes in one wide opening under the bay
   F.box(trio.t - 1.3, trio.t + 1.3, 5.15, 7.42, -0.34, -0.3, W);
   for (const k of [-1, 0, 1]) sash(F, hole(CX + k * 0.87, 0.74, 5.17, 7.2), {...SASH42, split: 6.45, depth: 0.24, upper: [4, 3]});

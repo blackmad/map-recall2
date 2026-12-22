@@ -19,7 +19,7 @@ import type {BuildingTools} from './cultural-builders';
 import type {Surf} from './canal-front-kit';
 import type {Face} from './ijdock-builder';
 import {upwardRoofPlane} from './house-geometry';
-import {Front, outline, rect, type Col, type Hole, type P2} from './masonry-front-kit';
+import {Front, outline, rect, strokeLetters, type Col, type Hole, type P2} from './masonry-front-kit';
 
 /**
  * One frame per distinct wall plane of the shell (its own Newell normal; walls within 0.5 deg and 5 cm share a plane), from the
@@ -116,17 +116,6 @@ const E_SHOPS: Shop[] = [
   {t0: 53.9, t1: 63.9, door: [56.4, 58.6], name: 'ALBERT HEIJN', panel: 'blue', film: 'blue', cap: 0.35},
 ];
 
-/** Capitals as strokes on a unit cell (x from the left, y from the foot). */
-const STROKES: Record<string, P2[][]> = {
-  A: [[[0, 0], [0.5, 1], [1, 0]], [[0.2, 0.35], [0.8, 0.35]]], B: [[[0, 0], [0, 1], [0.8, 0.95], [0.85, 0.6], [0, 0.52]], [[0.85, 0.5], [1, 0.25], [0.8, 0], [0, 0]]],
-  D: [[[0, 0], [0, 1], [0.65, 1], [1, 0.7], [1, 0.3], [0.65, 0], [0, 0]]], E: [[[1, 1], [0, 1], [0, 0], [1, 0]], [[0, 0.5], [0.8, 0.5]]], F: [[[1, 1], [0, 1], [0, 0]], [[0, 0.5], [0.8, 0.5]]],
-  G: [[[1, 0.85], [0.7, 1], [0.2, 1], [0, 0.75], [0, 0.25], [0.2, 0], [0.8, 0], [1, 0.2], [1, 0.45], [0.6, 0.45]]], H: [[[0, 0], [0, 1]], [[1, 0], [1, 1]], [[0, 0.5], [1, 0.5]]], I: [[[0.5, 0], [0.5, 1]]],
-  J: [[[0.9, 1], [0.9, 0.2], [0.65, 0], [0.3, 0], [0.1, 0.2]]], K: [[[0, 0], [0, 1]], [[1, 1], [0, 0.42]], [[0.35, 0.6], [1, 0]]], L: [[[0, 1], [0, 0], [1, 0]]], M: [[[0, 0], [0, 1], [0.5, 0.35], [1, 1], [1, 0]]],
-  N: [[[0, 0], [0, 1], [1, 0], [1, 1]]], O: [[[0.25, 0], [0, 0.25], [0, 0.75], [0.25, 1], [0.75, 1], [1, 0.75], [1, 0.25], [0.75, 0], [0.25, 0]]], P: [[[0, 0], [0, 1], [0.8, 1], [1, 0.8], [0.8, 0.48], [0, 0.48]]],
-  R: [[[0, 0], [0, 1], [0.8, 1], [1, 0.8], [0.8, 0.48], [0, 0.48]], [[0.5, 0.48], [1, 0]]], S: [[[1, 0.85], [0.75, 1], [0.2, 1], [0, 0.75], [0.2, 0.52], [0.8, 0.48], [1, 0.25], [0.8, 0], [0.25, 0], [0, 0.15]]],
-  T: [[[0, 1], [1, 1]], [[0.5, 1], [0.5, 0]]], U: [[[0, 1], [0, 0.25], [0.25, 0], [0.75, 0], [1, 0.25], [1, 1]]], V: [[[0, 1], [0.5, 0], [1, 1]]], W: [[[0, 1], [0.25, 0], [0.5, 0.7], [0.75, 0], [1, 1]]], Z: [[[0, 1], [1, 1], [0, 0], [1, 0]]],
-};
-
 export function buildVolewijkshof(_w: number, _d: number, b: BuildingTools) {
   const A: P2 = [-94, -25.75], C: P2 = [-11.8, 22.4], D: P2 = [40.38, 60.34], S1: P2 = [71.55, 82.4], S2: P2 = [77.36, 73.27];
   const G: P2 = [50.73, 54.09], H: P2 = [2.83, 19.6], I: P2 = [-6.28, 13.03], J: P2 = [-53, -14.18], K: P2 = [-85.2, -33.4], H0: P2 = [39.96, 66.7], H1: P2 = [69.54, 85.58];
@@ -141,17 +130,7 @@ export function buildVolewijkshof(_w: number, _d: number, b: BuildingTools) {
     if (down) { const x = g.index!; for (let i = 0; i < x.count; i += 3) { const k = x.getX(i + 1); x.setX(i + 1, x.getX(i + 2)); x.setX(i + 2, k); } g.computeVertexNormals(); }
     b.add(g, c);
   };
-  /** Cut-out capitals centred on t: `cap` high, squeezed to `max` metres. */
-  const label = (f: Front, text: string, t: number, y: number, o: number, cap: number, c: Col, max: number) => {
-    const step = 0.95 * cap, w = Math.min(0.62 * cap, 0.62 * cap * max / (text.length * step)), adv = Math.min(step, max / text.length), th = cap * 0.09;
-    [...text].forEach((ch, k) => {
-      const x0 = t + (k - (text.length - 1) / 2) * adv - w / 2;
-      for (const line of STROKES[ch] ?? []) for (let i = 1; i < line.length; i++) {
-        const [p, q] = [line[i - 1], line[i]].map(([u, v]) => [x0 + u * w, y + (v - 0.5) * cap]), L = Math.hypot(q[0] - p[0], q[1] - p[1]), dx = (q[0] - p[0]) / L * th, dy = (q[1] - p[1]) / L * th, e = 0.9;
-        f.face([[p[0] - dx * e + dy, p[1] - dy * e - dx], [q[0] + dx * e + dy, q[1] + dy * e - dx], [q[0] + dx * e - dy, q[1] + dy * e + dx], [p[0] - dx * e - dy, p[1] - dy * e + dx]], [], o, c);
-      }
-    });
-  };
+  const label = strokeLetters;
   /** Bar railing in the plane `o` between t0 and t1, standing on y. */
   const railing = (f: Front, t0: number, t1: number, y: number, o: number, kind: 'bars' | 'dark' | 'reed' = 'bars', h = 1.02) => {
     f.box(t0, t1, y + h - 0.06, y + h, o - 0.03, o + 0.03, 'bronze');
