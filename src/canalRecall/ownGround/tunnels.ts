@@ -687,19 +687,23 @@ export function slotCut(run: { ways: CutWay[]; points: Vec2[]; ends: [boolean, b
   const excess = Math.max(...st.p.map((p, i) => ground(p[0], p[1]) - floor[i]));
   if (excess < SLOT_MIN_EXCESS_M) return null;
   // Portal sanity: the parallel runs merged into this slot lie inside it (their farthest point off the axis plus their half).
-  const coverHalf = sanity?.cover.length ? Math.max(...sanity.cover.map(o => Math.max(...o.points.map(q => polylineDistance(run.points, q[0], q[1]))) + Math.max(...o.ways.map(w => w.half)))) : 0;
+  // A foot side widens the slot on its own side only.
+  const foot = (sanity?.cover ?? []).filter(o => !rideableTags(o.ways[0].tags)), cover = (sanity?.cover ?? []).filter(o => rideableTags(o.ways[0].tags));
+  const coverHalf = cover.length ? Math.max(...cover.map(o => Math.max(...o.points.map(q => polylineDistance(run.points, q[0], q[1]))) + Math.max(...o.ways.map(w => w.half)))) : 0;
   const half = Math.max(SLOT_MIN_HALF_M, Math.max(...run.ways.map(w => w.half)) + SLOT_MARGIN_M, coverHalf + SLOT_MARGIN_M);
+  const reach = { 1: half, [-1]: half } as Record<number, number>;
+  for (const o of foot) { const w = Math.max(...o.ways.map(q => q.half)); for (const q of o.points) { let k = 0; for (let i = 1; i < n; i++) if (Math.hypot(st.p[i][0] - q[0], st.p[i][1] - q[1]) < Math.hypot(st.p[k][0] - q[0], st.p[k][1] - q[1])) k = i; const off = (q[0] - st.p[k][0]) * -st.t[k][1] + (q[1] - st.p[k][1]) * st.t[k][0], sg = off > 0 ? 1 : -1; reach[sg] = Math.max(reach[sg], Math.min(PASSAGE_MAX_HALF_M, Math.abs(off) + w + SLOT_MARGIN_M)); } }
   const sides: [SideScan | null, SideScan | null][] = st.p.map((p, i) => {
     const nx = -st.t[i][1], ny = st.t[i][0];
     const side = (sg: number): SideScan => {
-      const rim = median([1, 1.5, 2, 3].map(d => ground(p[0] + nx * sg * (half + d), p[1] + ny * sg * (half + d))));
-      return { reach: half, wall: true, rim: Math.max(rim, floor[i]), depth: Math.max(0, rim - floor[i]) };
+      const rim = median([1, 1.5, 2, 3].map(d => ground(p[0] + nx * sg * (reach[sg] + d), p[1] + ny * sg * (reach[sg] + d))));
+      return { reach: reach[sg], wall: true, rim: Math.max(rim, floor[i]), depth: Math.max(0, rim - floor[i]) };
     };
     return [side(1), side(-1)];
   });
   const cut = buildCut(`slot:${run.ways.map(w => w.id).join('+')}`, 'slot', false, st.p, st.s, floor, sides, half);
   // A slot's floor is the line, unsmoothed; its reach the fixed half.
-  cut.floor = floor; cut.left = cut.left.map(() => half); cut.right = cut.right.map(() => half);
+  cut.floor = floor; cut.left = cut.left.map(() => reach[1]); cut.right = cut.right.map(() => reach[-1]);
   // Its portals: where the embankment over the tunnel's end stands a real headwall above the floor, a lintel spans
   // the slot there (open: no dark mouth, the passage stays in view).
   for (const [sAt, sg] of [[SLOT_EXT_M, 1], [SLOT_EXT_M + L, -1]] as const) {
@@ -716,20 +720,28 @@ export function slotCut(run: { ways: CutWay[]; points: Vec2[]; ends: [boolean, b
 const lowerMedian = (v: number[]): number => { const s = v.filter(x => x === x).sort((a, b) => a - b); return s.length ? s[(s.length - 1) >> 1] : NaN; };
 
 type Run = ReturnType<typeof tunnelRuns>[number];
+/** A foot tunnel on the same level as the ride beside it: its pavement (`footway=sidewalk`) or of its name. */
+const footBeside = (ride: Run, foot: Run): boolean => {
+  const a = ride.ways[0].tags, b = foot.ways[0].tags;
+  return rideableTags(a) && !rideableTags(b) && (b.highway === 'footway' || b.highway === 'pedestrian' || b.highway === 'path') && (a.layer ?? '0') === (b.layer ?? '0')
+    && (b.footway === 'sidewalk' || (!!a.name && a.name === b.name));
+};
 /**
  * Portal sanity: tunnel runs side by side (Overschiestraat's road, cycleway and footway, 6 m apart) grouped: a run joins
  * the widest run's group when every one of its points lies within PORTAL_SANITY.slotParallelM of that run and its
- * length agrees within half. Each group draws one slot.
+ * length agrees within half. Each group draws one slot. The foot side of a cycle passage joins it too (`footBeside`), as
+ * the Cuyperspassage's: without a bore of its own the bank stood 4 m high right beside the cycle path (David 2026-12-22,
+ * "a lot of walls when you go through the tunnel"), and the question street's band lay on top of it.
  */
 export function parallelRuns(runs: readonly Run[]): { run: Run; others: Run[] }[] {
-  const order = runs.map((r, i) => ({ r, i, half: Math.max(...r.ways.map(w => w.half)), len: lengthOf(r.points) })).sort((a, b) => b.half - a.half || b.len - a.len || a.i - b.i);
+  const order = runs.map((r, i) => ({ r, i, half: Math.max(...r.ways.map(w => w.half)), len: lengthOf(r.points) })).sort((a, b) => Number(rideableTags(b.r.ways[0].tags)) - Number(rideableTags(a.r.ways[0].tags)) || b.half - a.half || b.len - a.len || a.i - b.i);
   const taken = new Set<number>(), out: { run: Run; others: Run[] }[] = [];
   for (const a of order) {
     if (taken.has(a.i)) continue;
     taken.add(a.i);
     const others: Run[] = [];
     for (const b of order) {
-      if (taken.has(b.i) || !a.len || Math.abs(b.len - a.len) > a.len / 2 || rideableTags(a.r.ways[0].tags) !== rideableTags(b.r.ways[0].tags)) continue;
+      if (taken.has(b.i) || !a.len || Math.abs(b.len - a.len) > a.len / 2 || (rideableTags(a.r.ways[0].tags) !== rideableTags(b.r.ways[0].tags) && !footBeside(a.r, b.r))) continue;
       if (b.r.points.every(q => polylineDistance(a.r.points, q[0], q[1]) <= PORTAL_SANITY.slotParallelM)) { taken.add(b.i); others.push(b.r); }
     }
     out.push({ run: a.r, others });
