@@ -2738,9 +2738,20 @@
       "sourceUrl": "https://www.renevanzuuk.nl/arcam",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original simplified curved shell and window reconstruction. Footprint and height sourced; folds, seams and glass-opening contours approximate. No imported mesh or photo texture."
+      "modifications": "Built from measurements in municipal panoramas (contours, mullions, heights in arcam-survey.json). The street level is taken as ground; the quay side is 2.2 m shorter than in reality. No imported mesh or photo texture."
     },
-    "bagYear": 1996
+    "bagYear": 1996,
+    "materialOverrides": {
+      "copper": "#a3a6a3",
+      "bronze": "#8f9391",
+      "slate": "#6d7274",
+      "concrete": "#c3c5c0",
+      "dark": "#4b5255",
+      "red": "#d3d4d0",
+      "pink": "#f1eee4",
+      "stone": "#b9b2a2",
+      "glass": "#648290"
+    }
   },
   {
     "id": "brakke-grond",
@@ -33371,19 +33382,24 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "brick": "#7a6258",
-      "stone": "#f6e2c0",
-      "slate": "#5e6168",
-      "glass": "#2a3036",
-      "frame": "#e6e1d6",
-      "dark": "#2b2724",
-      "concrete": "#b9aba4",
-      "greyBrick": "#7a726c",
-      "pink": "#8d8780",
-      "copper": "#d8d4cc",
-      "blue": "#8e90a8",
-      "bronze": "#a1a7b9",
-      "gold": "#c9a24a"
+      "brick": "#a38f7c",
+      "greyBrick": "#c6b6ad",
+      "red": "#8e7a69",
+      "stone": "#f5e8c8",
+      "canopyGlass": "#dcc39a",
+      "white": "#f1efe6",
+      "concrete": "#aca8a5",
+      "pink": "#a3a19a",
+      "ochre": "#9a9c99",
+      "copper": "#e2ddd0",
+      "blue": "#7482a6",
+      "bronze": "#8f97a3",
+      "slate": "#666b71",
+      "green": "#33433f",
+      "dark": "#34383a",
+      "frame": "#e6e9e4",
+      "gold": "#d0a94f",
+      "glass": "#8ea8a6"
     },
     "attribution": {
       "title": "Mozes en Aäronkerk",
@@ -35656,15 +35672,24 @@
       "source": "PDOK BAG 0363100012185418 footprint and 3DBAG LoD2.2 surfaces, native east/south metres from the footprint vertex mean."
     },
     "materialOverrides": {
-      "brick": "#9a5a47",
-      "red": "#7f4a3c",
-      "stone": "#3f4246",
-      "concrete": "#b4a999",
-      "white": "#c9c2b6",
-      "slate": "#454848",
-      "dark": "#2c3236",
-      "glass": "#6a7d8a",
-      "frame": "#4a5358"
+      "brick": "#a8786a",
+      "red": "#7d4c3f",
+      "greyBrick": "#62686d",
+      "stone": "#e6e3d8",
+      "concrete": "#cfc5b0",
+      "ochre": "#dedacb",
+      "slate": "#7b7d7d",
+      "copper": "#74838c",
+      "bronze": "#4b5459",
+      "pink": "#b89a7a",
+      "gold": "#f4bd22",
+      "blue": "#2f95c9",
+      "green": "#86dcc0",
+      "canopyGlass": "#4d9f97",
+      "white": "#f5f4ef",
+      "frame": "#5c6b76",
+      "dark": "#2b3034",
+      "glass": "#7d97a6"
     },
     "preservePositionPrecision": true,
     "attribution": {
@@ -35673,7 +35698,7 @@
       "sourceUrl": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012185418",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free native metre geometry on the 3DBAG LoD2.2 massing; facade rhythm counted by eye from municipal panoramas, no pixels or meshes imported. Ordinary large building, no POI or route destination."
+      "modifications": "Original texture-free native metre geometry on the 3DBAG LoD2.2 massing; fronts measured on rectified municipal panoramas, no pixels or meshes imported. Ordinary large building, no POI or route destination."
     },
     "buildingFootprint": {
       "type": "Polygon",
@@ -121079,23 +121104,33 @@
         52.39102771
       ],
       "northOffsetDegrees": 0,
-      "source": "3DBAG LoD2.2 shell of BAG pand 0363100012243823 (3DBAG CC BY 4.0, BAG CC0: Volewijkshof 1-45) in native east/south metres (scripts/landmarks/volewijkshof-footprints.json, bag-shell-prepare.ts); facades from Gemeente Amsterdam panoramas (CC BY 4.0) rectified by landmark-brief.ts: recording_2025-06-30_10-32-24_00471 and _00388, recording_2025-06-30_07-34-08_00596 and _00607, recording_2025-10-01_11-02-55_00245, recording_2025-06-30_11-38-09_01500, _01822 and _01828 (2025), recording_2024-10-21_11-57-59_01423 and _01375 (2024); the tower above the 3DBAG roof read off the w05-298 panorama thumbnail. Window system in scripts/landmarks/volewijkshof-builder.ts; per wall in scripts/landmarks/volewijkshof-inventory.json."
+      "source": "Plan and heights: BAG pand 0363100012243823 (CC0) and 3DBAG LoD2.2 (CC BY 4.0). Fronts: Gemeente Amsterdam panoramas (CC BY 4.0) of 2025-06-30, 2025-10-01, 2021-12-24 and 2019-12-12, listed in scripts/landmarks/volewijkshof-builder.ts; per wall in scripts/landmarks/volewijkshof-inventory.json."
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
-    "heightMetres": 21,
+    "heightMetres": 18.8,
     "galleryView": {
       "theta": 0.9,
       "phi": 1.1
     },
     "bagYear": 2016,
     "materialOverrides": {
-      "brick": "#6a4f49",
-      "glass": "#3d5463",
-      "frame": "#2e3133",
+      "brick": "#7d6157",
+      "glass": "#4f7288",
+      "canopyGlass": "#a9c0c9",
+      "frame": "#363d41",
+      "bronze": "#3b4245",
       "dark": "#26282a",
-      "concrete": "#8e908c",
-      "slate": "#5d5f5c"
+      "slate": "#33383b",
+      "concrete": "#9b9d98",
+      "stone": "#cbcac3",
+      "copper": "#b5b2aa",
+      "ochre": "#b98a58",
+      "gold": "#dfb377",
+      "red": "#d63a2f",
+      "blue": "#3d8fbe",
+      "green": "#6b9152",
+      "pink": "#f2efe8"
     },
     "attribution": {
       "title": "Volewijkshof 1-45, Amsterdam-Noord (2016): shops and housing with its brick tower",
@@ -121103,7 +121138,7 @@
       "sourceUrl": "https://bag.basisregistraties.overheid.nl/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of the BAG outline (CC0): dark red-brown brick, the glazed shop plinth and the all-glass shop front, tall punched windows, recessed loggias and wide windows set into the walls with reveals, and the flared brick tower with its sloping top and oval holes. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+      "modifications": "Original flat-colour geometry on the BAG outline (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): warm red-brown brick, tall dark-framed windows, recessed loggias, a glazed shop floor, the open passage with stairs and escalators under a timber ceiling, and the leaning brick tower with its oval holes. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
     },
     "buildingFootprint": {
       "type": "Polygon",

@@ -7874,20 +7874,31 @@
         "sourceUrl": "https://www.renevanzuuk.nl/arcam",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original simplified curved shell and window reconstruction. Footprint and height sourced; folds, seams and glass-opening contours approximate. No imported mesh or photo texture."
+        "modifications": "Built from measurements in municipal panoramas (contours, mullions, heights in arcam-survey.json). The street level is taken as ground; the quay side is 2.2 m shorter than in reality. No imported mesh or photo texture."
       },
       "bagYear": 1996,
+      "materialOverrides": {
+        "copper": "#a3a6a3",
+        "bronze": "#8f9391",
+        "slate": "#6d7274",
+        "concrete": "#c3c5c0",
+        "dark": "#4b5255",
+        "red": "#d3d4d0",
+        "pink": "#f1eee4",
+        "stone": "#b9b2a2",
+        "glass": "#648290"
+      },
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -14.61358642578125,
-          -2.9802322831784522e-9,
-          -8.647258758544922
+          -14.704801559448242,
+          -0.05456308275461197,
+          -9.138348579406738
         ],
         "max": [
-          12.159832954406738,
-          14.524975776672363,
-          3.3136322498321533
+          12.346567153930664,
+          12.100611686706543,
+          5.45767068862915
         ]
       },
       "placement": {
@@ -7895,25 +7906,31 @@
           4.912601916666667,
           52.37145868333334
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -0.05456308275461197,
         "modelRotationDegrees": 134.5,
         "facadeBearingDegrees": 224.5,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 26.77341938018799,
-        "heightMetres": 14.524975779652596,
-        "depthMetres": 11.960891008377075,
-        "depthCoverage": 1.0237004010049648
+        "widthMetres": 27.051368713378906,
+        "heightMetres": 12.155174769461155,
+        "depthMetres": 14.596019268035889,
+        "depthCoverage": 1.2492339213942845
       },
-      "triangles": 1640,
-      "bytes": 28924,
+      "triangles": 17998,
+      "bytes": 324356,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "14011d4bd844b10e",
+        "sourceHash": "25acd5436a32e714",
         "buildVersion": 6,
-        "bytes": 4744,
-        "triangles": 98
+        "bytes": 15272,
+        "triangles": 590
+      },
+      "lod1": {
+        "sourceHash": "25acd5436a32e714",
+        "buildVersion": 2,
+        "bytes": 68856,
+        "triangles": 2919
       }
     },
     "brakke-grond": {
@@ -48339,19 +48356,24 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "brick": "#7a6258",
-        "stone": "#f6e2c0",
-        "slate": "#5e6168",
-        "glass": "#2a3036",
-        "frame": "#e6e1d6",
-        "dark": "#2b2724",
-        "concrete": "#b9aba4",
-        "greyBrick": "#7a726c",
-        "pink": "#8d8780",
-        "copper": "#d8d4cc",
-        "blue": "#8e90a8",
-        "bronze": "#a1a7b9",
-        "gold": "#c9a24a"
+        "brick": "#a38f7c",
+        "greyBrick": "#c6b6ad",
+        "red": "#8e7a69",
+        "stone": "#f5e8c8",
+        "canopyGlass": "#dcc39a",
+        "white": "#f1efe6",
+        "concrete": "#aca8a5",
+        "pink": "#a3a19a",
+        "ochre": "#9a9c99",
+        "copper": "#e2ddd0",
+        "blue": "#7482a6",
+        "bronze": "#8f97a3",
+        "slate": "#666b71",
+        "green": "#33433f",
+        "dark": "#34383a",
+        "frame": "#e6e9e4",
+        "gold": "#d0a94f",
+        "glass": "#8ea8a6"
       },
       "attribution": {
         "title": "Mozes en Aäronkerk",
@@ -48608,14 +48630,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -20.35025405883789,
-          -1.1920929132713809e-8,
-          -30.124935150146484
+          -21.19707489013672,
+          0,
+          -30.74866485595703
         ],
         "max": [
-          23.860973358154297,
-          40.29999923706055,
-          19.57762908935547
+          24.665950775146484,
+          40.209999084472656,
+          20.592208862304688
         ]
       },
       "placement": {
@@ -48629,25 +48651,20 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 49.70256423950195,
-        "heightMetres": 40.29999924898148,
-        "depthMetres": 44.21122741699219,
-        "depthCoverage": 1.8421344757080078
+        "widthMetres": 51.34087371826172,
+        "heightMetres": 40.209999084472656,
+        "depthMetres": 45.8630256652832,
+        "depthCoverage": 1.9109594027201335
       },
-      "triangles": 7734,
-      "bytes": 111684,
+      "triangles": 39255,
+      "bytes": 463240,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "577638b6f78be191",
-        "buildVersion": 2,
-        "bytes": 42548,
-        "triangles": 1384
-      },
-      "lod2": {
-        "sourceHash": "577638b6f78be191",
-        "buildVersion": 6,
-        "bytes": 8560,
-        "triangles": 252
+        "sourceHash": "54f1a3d994b1ca21",
+        "buildVersion": 3,
+        "bytes": 202296,
+        "triangles": 9660,
+        "far": true
       }
     },
     "de-duif": {
@@ -51629,15 +51646,24 @@
         "source": "PDOK BAG 0363100012185418 footprint and 3DBAG LoD2.2 surfaces, native east/south metres from the footprint vertex mean."
       },
       "materialOverrides": {
-        "brick": "#9a5a47",
-        "red": "#7f4a3c",
-        "stone": "#3f4246",
-        "concrete": "#b4a999",
-        "white": "#c9c2b6",
-        "slate": "#454848",
-        "dark": "#2c3236",
-        "glass": "#6a7d8a",
-        "frame": "#4a5358"
+        "brick": "#a8786a",
+        "red": "#7d4c3f",
+        "greyBrick": "#62686d",
+        "stone": "#e6e3d8",
+        "concrete": "#cfc5b0",
+        "ochre": "#dedacb",
+        "slate": "#7b7d7d",
+        "copper": "#74838c",
+        "bronze": "#4b5459",
+        "pink": "#b89a7a",
+        "gold": "#f4bd22",
+        "blue": "#2f95c9",
+        "green": "#86dcc0",
+        "canopyGlass": "#4d9f97",
+        "white": "#f5f4ef",
+        "frame": "#5c6b76",
+        "dark": "#2b3034",
+        "glass": "#7d97a6"
       },
       "preservePositionPrecision": true,
       "attribution": {
@@ -51646,7 +51672,7 @@
         "sourceUrl": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012185418",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free native metre geometry on the 3DBAG LoD2.2 massing; facade rhythm counted by eye from municipal panoramas, no pixels or meshes imported. Ordinary large building, no POI or route destination."
+        "modifications": "Original texture-free native metre geometry on the 3DBAG LoD2.2 massing; fronts measured on rectified municipal panoramas, no pixels or meshes imported. Ordinary large building, no POI or route destination."
       },
       "buildingFootprint": {
         "type": "Polygon",
@@ -52382,14 +52408,14 @@
       "buildingCategory": "ordinary",
       "bounds": {
         "min": [
-          -76.59300231933594,
-          -9.536743306171047e-8,
-          -61.551998138427734
+          -78.17430877685547,
+          0,
+          -62.54694366455078
         ],
         "max": [
-          51.93199920654297,
-          25.899999618530273,
-          32.66699981689453
+          53.272945404052734,
+          28.600000381469727,
+          36.07197189331055
         ]
       },
       "placement": {
@@ -52403,25 +52429,20 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 128.5250015258789,
-        "heightMetres": 25.899999713897706,
-        "depthMetres": 94.21899795532227,
-        "depthCoverage": 2.0625875209133597
+        "widthMetres": 131.4472541809082,
+        "heightMetres": 28.600000381469727,
+        "depthMetres": 98.61891555786133,
+        "depthCoverage": 2.1589079587973146
       },
-      "triangles": 4227,
-      "bytes": 56720,
+      "triangles": 35729,
+      "bytes": 478904,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "d4bc7ab02f1432d5",
-        "buildVersion": 2,
-        "bytes": 24344,
-        "triangles": 911
-      },
-      "lod2": {
-        "sourceHash": "d4bc7ab02f1432d5",
-        "buildVersion": 6,
-        "bytes": 12556,
-        "triangles": 542
+        "sourceHash": "f3db45afbaf8e18c",
+        "buildVersion": 3,
+        "bytes": 213336,
+        "triangles": 12850,
+        "far": true
       }
     },
     "maagdenhuis": {
@@ -150032,23 +150053,33 @@
           52.39102771
         ],
         "northOffsetDegrees": 0,
-        "source": "3DBAG LoD2.2 shell of BAG pand 0363100012243823 (3DBAG CC BY 4.0, BAG CC0: Volewijkshof 1-45) in native east/south metres (scripts/landmarks/volewijkshof-footprints.json, bag-shell-prepare.ts); facades from Gemeente Amsterdam panoramas (CC BY 4.0) rectified by landmark-brief.ts: recording_2025-06-30_10-32-24_00471 and _00388, recording_2025-06-30_07-34-08_00596 and _00607, recording_2025-10-01_11-02-55_00245, recording_2025-06-30_11-38-09_01500, _01822 and _01828 (2025), recording_2024-10-21_11-57-59_01423 and _01375 (2024); the tower above the 3DBAG roof read off the w05-298 panorama thumbnail. Window system in scripts/landmarks/volewijkshof-builder.ts; per wall in scripts/landmarks/volewijkshof-inventory.json."
+        "source": "Plan and heights: BAG pand 0363100012243823 (CC0) and 3DBAG LoD2.2 (CC BY 4.0). Fronts: Gemeente Amsterdam panoramas (CC BY 4.0) of 2025-06-30, 2025-10-01, 2021-12-24 and 2019-12-12, listed in scripts/landmarks/volewijkshof-builder.ts; per wall in scripts/landmarks/volewijkshof-inventory.json."
       },
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
-      "heightMetres": 21,
+      "heightMetres": 18.8,
       "galleryView": {
         "theta": 0.9,
         "phi": 1.1
       },
       "bagYear": 2016,
       "materialOverrides": {
-        "brick": "#6a4f49",
-        "glass": "#3d5463",
-        "frame": "#2e3133",
+        "brick": "#7d6157",
+        "glass": "#4f7288",
+        "canopyGlass": "#a9c0c9",
+        "frame": "#363d41",
+        "bronze": "#3b4245",
         "dark": "#26282a",
-        "concrete": "#8e908c",
-        "slate": "#5d5f5c"
+        "slate": "#33383b",
+        "concrete": "#9b9d98",
+        "stone": "#cbcac3",
+        "copper": "#b5b2aa",
+        "ochre": "#b98a58",
+        "gold": "#dfb377",
+        "red": "#d63a2f",
+        "blue": "#3d8fbe",
+        "green": "#6b9152",
+        "pink": "#f2efe8"
       },
       "attribution": {
         "title": "Volewijkshof 1-45, Amsterdam-Noord (2016): shops and housing with its brick tower",
@@ -150056,7 +150087,7 @@
         "sourceUrl": "https://bag.basisregistraties.overheid.nl/",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of the BAG outline (CC0): dark red-brown brick, the glazed shop plinth and the all-glass shop front, tall punched windows, recessed loggias and wide windows set into the walls with reveals, and the flared brick tower with its sloping top and oval holes. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+        "modifications": "Original flat-colour geometry on the BAG outline (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): warm red-brown brick, tall dark-framed windows, recessed loggias, a glazed shop floor, the open passage with stairs and escalators under a timber ceiling, and the leaning brick tower with its oval holes. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
       },
       "buildingFootprint": {
         "type": "Polygon",
@@ -150312,14 +150343,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -94,
+          -94.05337524414062,
           0,
-          -34.924800872802734
+          -35.8658332824707
         ],
         "max": [
-          77.36399841308594,
-          21,
-          84.92900085449219
+          77.41064453125,
+          18.799999237060547,
+          85.63057708740234
         ]
       },
       "placement": {
@@ -150333,25 +150364,26 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 171.36399841308594,
-        "heightMetres": 21,
-        "depthMetres": 119.85380172729492,
-        "depthCoverage": 0.6520881486795154
+        "widthMetres": 171.46401977539062,
+        "heightMetres": 18.799999237060547,
+        "depthMetres": 121.49641036987305,
+        "depthCoverage": 0.6610250836228131
       },
-      "triangles": 6208,
-      "bytes": 89648,
+      "triangles": 26962,
+      "bytes": 322752,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "131a74838b6327ae",
-        "buildVersion": 2,
-        "bytes": 63628,
-        "triangles": 3804
+        "sourceHash": "986a7bd3dc44892b",
+        "buildVersion": 3,
+        "bytes": 167852,
+        "triangles": 10717,
+        "far": true
       },
       "lod2": {
-        "sourceHash": "131a74838b6327ae",
+        "sourceHash": "986a7bd3dc44892b",
         "buildVersion": 6,
-        "bytes": 29836,
-        "triangles": 1444
+        "bytes": 32232,
+        "triangles": 1500
       }
     },
     "parnassusweg-220": {

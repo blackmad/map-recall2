@@ -1212,11 +1212,15 @@
   }
  },
  "arcam": {
+  "sourceHash": "25acd5436a32e714",
+  "buildVersion": 2,
+  "bytes": 68856,
+  "triangles": 2919,
   "lod2": {
-   "sourceHash": "14011d4bd844b10e",
+   "sourceHash": "25acd5436a32e714",
    "buildVersion": 6,
-   "bytes": 4744,
-   "triangles": 98
+   "bytes": 15272,
+   "triangles": 590
   }
  },
  "brakke-grond": {
@@ -4044,16 +4048,11 @@
   }
  },
  "mozes-en-aaronkerk": {
-  "sourceHash": "577638b6f78be191",
-  "buildVersion": 2,
-  "bytes": 42548,
-  "triangles": 1384,
-  "lod2": {
-   "sourceHash": "577638b6f78be191",
-   "buildVersion": 6,
-   "bytes": 8560,
-   "triangles": 252
-  }
+  "sourceHash": "54f1a3d994b1ca21",
+  "buildVersion": 3,
+  "bytes": 202296,
+  "triangles": 9660,
+  "far": true
  },
  "de-duif": {
   "sourceHash": "d13aee0a7677b4d9",
@@ -4167,16 +4166,11 @@
   }
  },
  "jodenbreestraat-11": {
-  "sourceHash": "d4bc7ab02f1432d5",
-  "buildVersion": 2,
-  "bytes": 24344,
-  "triangles": 911,
-  "lod2": {
-   "sourceHash": "d4bc7ab02f1432d5",
-   "buildVersion": 6,
-   "bytes": 12556,
-   "triangles": 542
-  }
+  "sourceHash": "f3db45afbaf8e18c",
+  "buildVersion": 3,
+  "bytes": 213336,
+  "triangles": 12850,
+  "far": true
  },
  "maagdenhuis": {
   "sourceHash": "9a287efd327a952f",
@@ -7902,15 +7896,16 @@
   }
  },
  "volewijkshof": {
-  "sourceHash": "131a74838b6327ae",
-  "buildVersion": 2,
-  "bytes": 63628,
-  "triangles": 3804,
+  "sourceHash": "986a7bd3dc44892b",
+  "buildVersion": 3,
+  "bytes": 167852,
+  "triangles": 10717,
+  "far": true,
   "lod2": {
-   "sourceHash": "131a74838b6327ae",
+   "sourceHash": "986a7bd3dc44892b",
    "buildVersion": 6,
-   "bytes": 29836,
-   "triangles": 1444
+   "bytes": 32232,
+   "triangles": 1500
   }
  },
  "parnassusweg-220": {
