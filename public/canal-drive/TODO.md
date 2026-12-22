@@ -294,7 +294,7 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
   (615d5496, ab7186f3, db34cca0) fixed 2026-12-22 (HISTORY). Still open:
   **f80c544f** Happy Bodies: the template fronts are right per unit (dental clinic 7-16 m, gym 29-38 m of the 43 m edge) and
   the windows between them now take their unit's room (cellUnits.ts), but the note may be about the gym's unit length
-  (20 m); check the real shop width. Also open: bike shop out-front bikes, cut windows 0560d7e1/f65f4e97 (not yet checked against the cutColumns fix),
+  (20 m); check the real shop width. Also open: bike shop out-front bikes,
   Kinkerstraat models e958c711, 8e888d83, ca5ce614, 09fec58d, cebbb5b2. Gall & Gall posters: only 3 are lettered (lettering
   every chain poster pushes Jumbo and Kruidvat past the triangle budget). Gallery thumbnails of stripped fronts are dark.
 - **Dead glass in ~440 more custom models** (608 pands under 484 models; ~50 models done). Skipped on purpose: monumental
@@ -617,10 +617,13 @@ All 191 open notes are triaged by screenshot (lane per note, what is visible, la
   tile (famGoods, brownBar, famServices, coffeeBar, beautySalon, supermarket); interior fade is time-based, not by
   distance; per-pand frame tone from panorama reads (ddb99b55 & co. use the measured mix only). Model-drawn fronts
   (029bcfd1, 0f9921f7, dbe03a9d, 3c966152, 26ad24b2, 340ca81f, 56d184b2, 886ea946, 7c6d4726) need their owners. Not
-  started: 596f6b58 bikes, 9749f3b9 / c75f2445 / 06bc9b79 z-fight, ebb742c7 Foam door. No in-game frames were taken for
+  started: 596f6b58 bikes, ebb742c7 Foam door. No in-game frames were taken for
   this lane (memory pressure): ride the reported poses before closing those notes.
-- **Building faces.** Distant flicker class (7f9ec75c, aabfa8b4, 9a61e03a, 244c11dc, 4f960194) not reproduced: no faces
-  within 5 mm, so likely window aliasing or the far swap. Party-wall audit: 5,800 gaps over 5 cm left city-wide (4,025 in
+- **Building faces.** Flicker, measured 2026-12-22 (`scripts/frame/flicker.ts`): 7f9ec75c, aabfa8b4, 244c11dc,
+  9749f3b9, 06bc9b79, f65f4e97, 5be13f74 and 4d29f506 show under 100 fighting pixels standing still; what moves is detail smaller than
+  a pixel (window bars, railings, cornices), about 2 % of the picture. Fading that detail with distance trades sharpness: David's call. 4f960194 is
+  real: two pilasters of `rijksmuseum.glb` left of the passage share a plane (2,074 pixels; `facade()` meets `passageFront`). Party walls and
+  cornices at roof level still overlap in places (15 m2 at 4.894216,52.365198). Party-wall audit: 5,800 gaps over 5 cm left city-wide (4,025 in
   the data, 1,775 drawn, mostly 2 m porch openings). Blank-wall census over 40366714, a31904f5, 652f792d, e98014f0,
   49e18083 not run; 7c214fe8 (brown block before the Nieuwe Kerk) and adbec659 (pand 0363100012218491 as a box) open.
   Hand-offs: db01db2e slit inside `kinkerstraat-206-242`; c16f5a91 / 3b911726 gap beside `boom-chicago.glb`.

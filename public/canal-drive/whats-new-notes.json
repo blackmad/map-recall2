@@ -3,6 +3,78 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Shop fronts at the right height",
+      "text": "Near the start of a ride, some houses stood up to 0.9 m too high or too low, so a shop front could run into the window above it. They now stand at street level.",
+      "where": [
+        4.881157,
+        52.369934
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-shop-height-before.jpg",
+          "alt": "A black shop front on the Hazenstraat pushed up into the window above it",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-height-after.jpg",
+          "alt": "The same shop front at street level, clear of the window",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Shops sell what they sell",
+      "text": "305 shops drawn as clothes shops now show their real trade, such as shoes, bags or second-hand. Meneer van Galen has its café on the Jan van Galenstraat.",
+      "where": [
+        4.88319,
+        52.368948
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-shop-trades-before.jpg",
+          "alt": "Nortvi and Freitag on the Runstraat with clothes in the window",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-trades-after.jpg",
+          "alt": "The same two shops with bags and suitcases in the window",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "More tables on the terraces",
+      "text": "577 terraces made up of several separate strips had tables on only some of them. Every strip now has its own.",
+      "where": [
+        4.873264,
+        52.37479
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-terrace-strips-before.jpg",
+          "alt": "Hugo de Grootplein with one or two tables per terrace",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-terrace-strips-after.jpg",
+          "alt": "The same terraces with tables on both strips",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Steadier shop fronts",
+      "text": "The red window fronts around the Oudezijds Voorburgwal and two shops on the Gravenstraat no longer flicker as you ride past.",
+      "where": [
+        4.898575,
+        52.373762
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Ride through the alleys",
       "text": "You can now ride through 25 more public alleys, such as the Zoutsteeg and the Taksteeg, and through the Zwartehandsteeg to the Gravenstraat.",
       "where": [

@@ -2337,9 +2337,11 @@ export class ThreeBuildings {
     // Lane R4-A (#243): a chunk installed before the ground was known has no lift and no CPU positions left, so it
     // would stay at z 0 under lifted neighbours for good (the swap-zfight excess at s1-hoftuin: the slab's extras sat
     // 0.6 m off its detail chunk once the baked shells let the city start before the ground). Rebuild those once.
+    // Kit chunks too (note 0560d7e1, Hazenstraat: "business crashing into window"): left out here, the kit fronts of the
+    // tile a ride starts in stood at z 0 all ride long, up to 0.9 m off the house behind them.
     if (fn && !had) {
       let queued = 0;
-      for (const [key, entry] of this.chunks) if (entry.mesh && !entry.lift && !isKitKey(key) && !key.startsWith(BOAT_PREFIX)) { this.pending.push(key, () => this.rebuild(key, entry.source)); queued++; }
+      for (const [key, entry] of this.chunks) if (entry.mesh && !entry.lift && !key.startsWith(BOAT_PREFIX)) { this.pending.push(key, () => this.rebuild(key, entry.source)); queued++; }
       this.groundLateRebuilds += queued;
       if (queued) this.pump();
     }

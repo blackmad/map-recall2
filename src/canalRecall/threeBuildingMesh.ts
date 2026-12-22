@@ -91,7 +91,7 @@ import type { BikeClass } from './retailBikes.js';
 import { annexDoorKind, annexDoorTris, depthBehind } from './annexDoors.js';
 import { clipTrisAlong, frontFitOn, frontLineBack, trimSetBackEnds } from './frontFit.js';
 import { ARCH_UNIT, archRoomHead, archUnitShape, archUnitTris, type ArchUnitRow } from './archUnits.js';
-import { cornerWall, retailFrontCandidates, shopRunWallOn, retailPointDistM, shutsGround, frontWallLen, steppedRun } from './retailHosting.js';
+import { clearOfOtherWalls, cornerWall, retailFrontCandidates, shopRunWallOn, retailPointDistM, shutsGround, frontWallLen, steppedRun } from './retailHosting.js';
 import { shopRunsFor } from './shopRun.js';
 import { puiInteriorUv, PUI } from './retailTemplates.js';
 import { SHOP_KINDS } from './bayTextures.js';
@@ -665,7 +665,7 @@ export function roomPieces<P extends { t0: number; t1: number; backM: number }>(
   return at >= c1 - 0.05 && out.length ? out : null;
 }
 
-function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshBuilding, candidates: readonly Edge[], ring: readonly Edge[], base: number, groundM: number, origin: Origin, streetM?: (e: Edge) => number, roomTier?: 'walls' | 'rooms', wrapOk = true): { tris: SignTri[]; placed?: boolean; cut?: { e: Edge; cut: WallCut }; cuts?: Array<{ e: Edge; cut: WallCut }>; spans?: FrontSpan<Edge>[]; storeSpans?: FrontSpan<Edge>[] } {
+function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshBuilding, candidates: readonly Edge[], ring: readonly Edge[], base: number, groundM: number, origin: Origin, streetM?: (e: Edge) => number, roomTier?: 'walls' | 'rooms', wrapOk = true, wallCuts?: { get(e: Edge): readonly WallCut[] | undefined }): { tris: SignTri[]; placed?: boolean; cut?: { e: Edge; cut: WallCut }; cuts?: Array<{ e: Edge; cut: WallCut }>; spans?: FrontSpan<Edge>[]; storeSpans?: FrontSpan<Edge>[] } {
   const kx = mPerDegLng(origin.lat), px = (front.at[0] - origin.lng) * kx, py = (front.at[1] - origin.lat) * M_PER_DEG_LAT;
   const minWallM = front.minSpanM ?? (front.meet === 'both' ? CHAMFER_FRONT_MIN_M : 2.5);
   let best: Edge | null = null, bestD = Infinity;
@@ -853,6 +853,13 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
   }
   // Lane storefront-20261217 (note a9bb728f, front-fit audit): no front over a run's end piece set back behind its line.
   if (frontFitOn() && !front.signOnly && !front.redLight) { const t = trimSetBackEnds(run.parts, s0, s1); if (t && t[1] - t[0] >= 1.2) [s0, s1] = t; }
+  // Note 3d969bc6 (Gravenstraat): where two outlines overlap, the wall of one is cut and the other's is drawn; the front
+  // stops there too, or two shops stand in one plane.
+  if (wallCuts && !front.signOnly && shopRunWallOn()) {
+    const clear = clearOfOtherWalls(run.parts, wallCuts, b.id, s0, s1, along, base);
+    // A wall that is wholly the neighbour's: the shop keeps its own front, but does not turn a corner onto it.
+    if (clear) [s0, s1] = clear; else if (!wrapOk) return { tris: [] };
+  }
   // `shopHost`: a business beside the pand's own left narrower than a usable front (UNIT.minM: door, glass and posts) is not drawn.
   if (front.unitOwn && s1 - s0 < UNIT.minM - 1e-6) return { tris: [] };
   // Lane storefront-20261217 (notes 12562a0a Tailor, e0ecf6b0 Club 204; front-fit audit): a front whose whole stretch is
@@ -948,7 +955,7 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
     const w = meetWrap ?? cornerWrap(run, s0, s1, filledRun && Math.min(along, L - along) <= WRAP_POINT_M + CORNER_SNAP_M ? (along <= L / 2 ? Math.min(along, WRAP_POINT_M) : Math.max(along, L - WRAP_POINT_M)) : wrapAlong, candidates, ring, filledRun);
     if (!w || unitOnWrap(w.e)) return r;
     const at: [number, number] = [origin.lng + w.at[0] / kx, origin.lat + w.at[1] / M_PER_DEG_LAT];
-    const r2 = retailFrontOn({ ...front, at, ...(meetWrap ? { meet: 'near' as const } : {}) }, b, [w.e], ring, base, groundM, origin, streetM, roomTier, false);
+    const r2 = retailFrontOn({ ...front, at, ...(meetWrap ? { meet: 'near' as const } : {}) }, b, [w.e], ring, base, groundM, origin, streetM, roomTier, false, wallCuts);
     if (!r2.placed && !r2.tris.length) return r;
     if (meetWrap) {
       // The chamfer pieces: a narrow front each, unlettered, over the whole piece; their cells are its backing.
@@ -1890,7 +1897,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       const street = exposed.filter(e => doorAllowed.has(e) || inPieces(e));
       // Lane shops-ride-review (retailHosting.ts retailFrontCandidates, `?shopGroundWall=0` off): no front on a wall whose ground storey a neighbour shuts.
       const groundShut = (e: Edge) => !!shared.get(`${edgeKey(e.x1, e.y1)}>${edgeKey(e.x0, e.y0)}`)?.some(o => shutsGround(o, b.minHeightM));
-      return retailFrontOn(b.retailFront!, b, retailFrontCandidates({ street, exposed, edges }, !!b.retailFront!.nearest, groundShut, e => retailPointDistM(b.retailFront!.at, e, origin)), edges.filter(e => !e.hole), b.minHeightM, groundSeen < Infinity ? groundSeen : 3.2, origin, wallStreetM, nearRoomsOn() ? (mode === 'rooms' || mode === 'cellRooms' ? 'rooms' : 'walls') : undefined);
+      return retailFrontOn(b.retailFront!, b, retailFrontCandidates({ street, exposed, edges }, !!b.retailFront!.nearest, groundShut, e => retailPointDistM(b.retailFront!.at, e, origin)), edges.filter(e => !e.hole), b.minHeightM, groundSeen < Infinity ? groundSeen : 3.2, origin, wallStreetM, nearRoomsOn() ? (mode === 'rooms' || mode === 'cellRooms' ? 'rooms' : 'walls') : undefined, true, wallCuts);
     })() : null;
     // Lane shop-interiors-20261211 (frontGround.ts, `?frontGround=0` off): the house's ground and door cells under the
     // template front become a dark backing, and a cell its end cuts becomes plain wall (a pier), so none shows round it.
@@ -1959,7 +1966,9 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         if (q.kind !== 'ground' || q.layer !== ground || q.e.hole || !(doorAllowed.has(q.e) || curveFacet(q.e)) || hiddenByNeighbour(q.e, b)) continue;
         // The band stays the run's (runAccentHex: the store's board on a shop-sized run, the plain dark pui on a block's).
         q.tint = [frameRgb[0], frameRgb[1], frameRgb[2], q.tint[3]];
-        const taken = [...(retail.cut?.e === q.e ? [retail.cut.cut] : []), ...(retail.cuts?.filter(c => c.e === q.e).map(c => c.cut) ?? [])];
+        // Note 3d969bc6: no glass or room on a stretch of wall a neighbour's overlapping outline draws (its shop has its own).
+        const others = shopRunWallOn() ? (wallCuts.get(q.e) ?? []).filter(c => c.other !== b.id && c.z0 <= q.z0 + 0.3 && c.z1 >= q.z0 + 2.2) : [];
+        const taken = [...(retail.cut?.e === q.e ? [retail.cut.cut] : []), ...(retail.cuts?.filter(c => c.e === q.e).map(c => c.cut) ?? []), ...others];
         const minM = clip && q.e.len < CURVE_FACET_MAX_M ? CURVE_GLASS_MIN_M : undefined;
         const fr = { x0: q.e.x0, y0: q.e.y0, ux: (q.e.x1 - q.e.x0) / q.e.len, uy: (q.e.y1 - q.e.y0) / q.e.len, nx: q.e.nx, ny: q.e.ny };
         const spans0 = cellGlassSpans(q.u0, q.u1, q.along0, q.along1, q.e.len, PUI.glassShare, undefined, minM).filter(([a0, a1]) => !taken.some(c => c.a1 * q.e.len > a0 - 0.05 && c.a0 * q.e.len < a1 + 0.05));

@@ -147,7 +147,6 @@ src/canalRecall/repeatedTerraceRoof.test.ts  # passes; its script test:street-re
 src/canalRecall/retailBoardColour.test.ts
 src/canalRecall/retailChainLook.test.ts
 src/canalRecall/retailFit/apertureFit.test.ts
-src/canalRecall/retailHostingGroundWall.test.ts
 src/canalRecall/retailLogoLetterbox.test.ts
 src/canalRecall/retailNoEmptyBoard.test.ts
 src/canalRecall/retailPandBoards.test.ts

@@ -2765,6 +2765,8 @@
     postM: 0.13,
     barM: 0.08,
     frameOutM: 0.06,
+    /** A shop front stands this far off the bare wall it covers (the kit's sink brings its own plate). */
+    offWallM: 0.02,
     tubeM: 0.07,
     tubeGapM: 0.1,
     tubeOutM: 0.08,

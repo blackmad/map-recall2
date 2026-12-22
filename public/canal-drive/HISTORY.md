@@ -1,5 +1,26 @@
 # Canal Recall — what is built
 
+## Ride notes, second round: flicker, shops never published, terrace strips (2026-12-22)
+
+The older open notes: 13 on flicker, and six shop corrections made on 17 December that never went live.
+
+- **What flickers, measured:** `scripts/frame/flicker.ts` holds a note's view still and moves only the near plane (a pixel that changes is two surfaces
+  the depth buffer cannot order) and then only the picture by a fraction of a pixel (detail smaller than a pixel), and names the surfaces. Offline,
+  `scripts/feedback/front-overlap-audit.ts` lists surfaces in one plane on the finished chunk.
+- **Red-light fronts (9a61e03a, c75f2445):** `drawRedLightFront` stood at 0 cm from the wall, so kick panels, transoms and dark rooms shared its plane
+  on every such house. 146 m2 of overlap within 120 m of Oudezijds Voorburgwal, 2 m2 within 150 m now; 1,641 fighting pixels at the note's view, now 48.
+- **Two shops in one plane (3d969bc6, Gravenstraat):** where two BAG outlines overlap, one wall is cut, but its shop front and glazed cells were drawn
+  all the same. Fronts and cells now stop where the neighbour's wall is drawn (`clearOfOtherWalls`; `?shopRunWall=0` off). 3,921 pixels, now 71.
+- **"Business crashing into window" (0560d7e1, Hazenstraat):** not a front fault. The kit chunk of the tile a ride starts in could install before the
+  ground heights were known, and `setGroundBase` left kit chunks out of its one-time rebuild: those houses stood at z 0 all ride long (14 of 16
+  compared were off, by up to 0.9 m). They are rebuilt like the rest. It shows only when riding in from elsewhere, so a frame at the note misses it.
+- **Shop corrections:** Nortvi and Freitag (bags), Balanzs (yoga), Simit Paleis (Turkish bakery) as `NOTE_FIXES`; 91bd835d changed tenant since, from
+  Jantje to Meneer van Galen (licence 2026-08-26). `boutique-refine.json`, staged 2026-12-20, had never been merged: 0 of its 305 shops were
+  live. `build-boutique-refine.ts --publish-staged` merges it. They show once the world is compiled (seen with `?world=live`).
+- **Terrace strips (82b42b7d, Orontes West):** a permit of several polygons gets a grid per polygon since 17 December, but the extract was older.
+  `scripts/terraces/relay-multi.ts` lays only those permits again: 1,474 more tables on 577 permits, none closer than 0.9 m to another. A full
+  rebuild also brings in changed permits and still needs its own review.
+
 ## Ride notes of 22 December: alleys, shops on the wrong street, floating terraces (2026-12-22)
 
 David's 11 notes from the ride on build ac11bc3; these three causes were nobody's, the rest went to their lanes.
