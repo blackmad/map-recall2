@@ -3,6 +3,108 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The Beurs van Berlage has its entrance back",
+      "text": "The side on the Beursplein now has its three arches and wide steps, the café terrace, the two iron lanterns, the great window with the stone frieze, and the clock with its red and gold dial. Gijsbrecht van Aemstel stands on the corner of the tower again.",
+      "where": [
+        4.895394,
+        52.374392
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-beursplein-before.jpg",
+          "alt": "A brick front with rows of the same window and no entrance",
+          "caption": "Beurs van Berlage, Beursplein — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-beursplein-after.jpg",
+          "alt": "A gabled brick front with three arches, steps, lanterns and one great window",
+          "caption": "Beurs van Berlage, Beursplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The casino on the Damrak looks like itself",
+      "text": "The Carrousel casino has its cream curved front, the three tall windows in brass frames, the big canopy with red lamps, and the slanted sign over the street.",
+      "where": [
+        4.895099,
+        52.374868
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-casino-before.jpg",
+          "alt": "An ordinary brick house with a dark curved shop front",
+          "caption": "Damrak 72 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-casino-after.jpg",
+          "alt": "A cream curved front with three tall dark windows, a flaring canopy and red CASINO letters",
+          "caption": "Damrak 72 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "De Papegaai looks like a church again",
+      "text": "The little church between the shops on the Kalverstraat has its real stone front: red-brown doors with iron hinges, the pointed gable, the big stained-glass window, the parrot on the left and Saint Joseph on the right.",
+      "where": [
+        4.891868,
+        52.371232
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-papegaai-before.jpg",
+          "alt": "A flat dark arch between two shops, with loose white bars above it",
+          "caption": "Kalverstraat 58 — Before",
+          "guard": {
+            "target": [
+              0.18,
+              0.0,
+              0.45,
+              0.7
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-papegaai-after.jpg",
+          "alt": "A grey stone church front with wooden doors, a pointed gable and a large window",
+          "caption": "Kalverstraat 58 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Stadsschouwburg and Paradiso, rebuilt",
+      "text": "Two of the best-known buildings by the Leidseplein now look like themselves. The Stadsschouwburg has its two towers, the balcony with three arches, the iron canopy, the Marnixstraat side and the dark Rabozaal at the back. Paradiso has its arched windows, stone entrance and rows of posters.",
+      "where": [
+        4.8823,
+        52.36399
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-stadsschouwburg-before.jpg",
+          "alt": "A plain red box with three dark windows and the word Stadsschouwburg",
+          "caption": "Stadsschouwburg, Leidseplein — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-stadsschouwburg-after.jpg",
+          "alt": "Red brick towers with stone corners, three arched windows and an iron canopy on columns",
+          "caption": "Stadsschouwburg, Leidseplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-paradiso-before.jpg",
+          "alt": "A plain red building with three dark windows",
+          "caption": "Paradiso, Weteringschans — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-paradiso-after.jpg",
+          "alt": "Paradiso with arched windows, a stone entrance and coloured posters",
+          "caption": "Paradiso, Weteringschans — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The street markets are always open",
       "text": "The Albert Cuyp, Ten Kate, Dapper, Westerstraat, Noordermarkt and Lindengracht markets now stand on every ride, at any hour. The stalls have heaped fruit, flowers, cheese, fish and clothes, and the Cuyp has its poffertjes stand. On the Ten Katestraat you can find the entrance to De Hallen.",
       "where": [

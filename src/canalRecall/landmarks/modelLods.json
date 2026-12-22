@@ -470,16 +470,17 @@
     }
   },
   "de-beurs-van-berlage": {
-    "sourceHash": "ac59800ea37889ed",
+    "sourceHash": "3d15f8b152e40745",
     "buildVersion": 3,
-    "bytes": 234432,
-    "triangles": 15975,
+    "bytes": 260192,
+    "triangles": 17034,
     "far": true,
     "lod2": {
-      "sourceHash": "ac59800ea37889ed",
+      "sourceHash": "3d15f8b152e40745",
       "buildVersion": 6,
-      "bytes": 20172,
-      "triangles": 1039
+      "bytes": 19088,
+      "triangles": 862,
+      "cap": 900
     }
   },
   "national-monument-on-the-dam": {
@@ -741,11 +742,16 @@
   },
   "paradiso": {
     "lod2": {
-      "sourceHash": "a558c5ec9983b429",
+      "sourceHash": "2f83b913e3d45011",
       "buildVersion": 6,
-      "bytes": 4244,
-      "triangles": 64
-    }
+      "bytes": 10892,
+      "triangles": 239
+    },
+    "sourceHash": "2f83b913e3d45011",
+    "buildVersion": 3,
+    "bytes": 143156,
+    "triangles": 7206,
+    "far": true
   },
   "melkweg": {
     "sourceHash": "94ef7d2cb1f0f4c5",
@@ -997,16 +1003,18 @@
     }
   },
   "stadsschouwburg": {
-    "sourceHash": "4d6bb742edb9367e",
-    "buildVersion": 2,
-    "bytes": 39076,
-    "triangles": 950,
+    "sourceHash": "2ce875ac19bdd7c6",
+    "buildVersion": 3,
+    "bytes": 253792,
+    "triangles": 15853,
     "lod2": {
-      "sourceHash": "4d6bb742edb9367e",
+      "sourceHash": "2ce875ac19bdd7c6",
       "buildVersion": 6,
-      "bytes": 10132,
-      "triangles": 424
-    }
+      "bytes": 23948,
+      "triangles": 882,
+      "cap": 900
+    },
+    "far": true
   },
   "tuschinski": {
     "sourceHash": "d13f2d9facd54834",
@@ -1067,11 +1075,15 @@
   },
   "de-papegaai": {
     "lod2": {
-      "sourceHash": "e8bc3274432beae2",
+      "sourceHash": "e9632ef0fbfc2eb5",
       "buildVersion": 6,
-      "bytes": 4252,
-      "triangles": 76
-    }
+      "bytes": 10868,
+      "triangles": 405
+    },
+    "sourceHash": "e9632ef0fbfc2eb5",
+    "buildVersion": 2,
+    "bytes": 29744,
+    "triangles": 965
   },
   "de-hallen": {
     "sourceHash": "131dd7c8da9baf24",
@@ -12249,6 +12261,18 @@
       "bytes": 19532,
       "triangles": 540,
       "cap": 600
+    }
+  },
+  "carrousel-casino": {
+    "sourceHash": "2c1462d0bceeebd4",
+    "buildVersion": 2,
+    "bytes": 26376,
+    "triangles": 826,
+    "lod2": {
+      "sourceHash": "2c1462d0bceeebd4",
+      "buildVersion": 6,
+      "bytes": 6708,
+      "triangles": 102
     }
   }
 }

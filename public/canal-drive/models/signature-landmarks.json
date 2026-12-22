@@ -1095,14 +1095,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -60.18007278442383,
+          -60.227264404296875,
           0,
           -58.21932601928711
         ],
         "max": [
           69.24337005615234,
           40,
-          77.93659210205078
+          78.17908477783203
         ]
       },
       "placement": {
@@ -1116,26 +1116,36 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 136.1559181213379,
+        "widthMetres": 136.39841079711914,
         "heightMetres": 40,
-        "depthMetres": 129.42344284057617,
-        "depthCoverage": 0.9546930941772268
+        "depthMetres": 129.47063446044922,
+        "depthCoverage": 0.955041203550668
       },
-      "triangles": 30320,
-      "bytes": 419524,
+      "triangles": 36740,
+      "bytes": 496624,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "ac59800ea37889ed",
+        "sourceHash": "3d15f8b152e40745",
         "buildVersion": 3,
-        "bytes": 234432,
-        "triangles": 15975,
+        "bytes": 260192,
+        "triangles": 17034,
         "far": true
       },
       "lod2": {
-        "sourceHash": "ac59800ea37889ed",
+        "sourceHash": "3d15f8b152e40745",
         "buildVersion": 6,
-        "bytes": 20172,
-        "triangles": 1039
+        "bytes": 19088,
+        "triangles": 862,
+        "cap": 900
+      },
+      "materialOverrides": {
+        "brick": "#734a3e",
+        "stone": "#b9ad93",
+        "greyBrick": "#67402f",
+        "pink": "#b8492f",
+        "green": "#262b2d",
+        "bronze": "#7a3c26",
+        "ochre": "#a8743f"
       }
     },
     "national-monument-on-the-dam": {
@@ -3875,58 +3885,96 @@
           4.883800679368446,
           52.36216899080454
         ],
-        "headingDegrees": 37.75613184714064,
-        "lengthMetres": 38.545097684005455,
-        "widthMetres": 20.61145838101024
+        "headingDegrees": 38,
+        "lengthMetres": 38.4,
+        "widthMetres": 20.6
       },
       "groundAltitudeMetres": 0,
-      "facingOffsetDegrees": 90,
+      "facingOffsetDegrees": 0,
       "attribution": {
         "title": "Paradiso",
         "author": "Map Recall",
         "sourceUrl": "https://www.paradiso.nl/en/info/about-us/paradiso-vandaag",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original flat-colour low-poly reconstruction using visual references and OpenStreetMap footprint alignment. Approximate architectural dimensions, no reference image textures or imported geometry."
+        "modifications": "Original texture-free geometry on the BAG outline and 3DBAG heights: front block with clock gable and stone portal, nave, round canal end and the steel side annex, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
       },
       "bagYear": 1880,
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -18.694372177124023,
+          -17.471813201904297,
           0,
-          -10.305728912353516
+          -22.07223129272461
         ],
         "max": [
-          19.973634719848633,
-          17,
-          10.345728874206543
+          20.571435928344727,
+          21.219999313354492,
+          19.068479537963867
         ]
       },
       "placement": {
         "anchor": [
-          4.883800828485565,
-          52.36216892028193
+          4.883800679368446,
+          52.36216899080454
         ],
         "altitudeMetres": 0,
-        "modelRotationDegrees": 37.75613184714064,
-        "facadeBearingDegrees": 127.75613184714064,
-        "scale": 0.9968214236307891
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 38,
+        "scale": 1
       },
       "extent": {
-        "widthMetres": 38.668006896972656,
-        "heightMetres": 17,
-        "depthMetres": 20.65145778656006,
-        "depthCoverage": 1.0019406392701775
+        "widthMetres": 41.14071083068848,
+        "heightMetres": 21.219999313354492,
+        "depthMetres": 38.04324913024902,
+        "depthCoverage": 1.8467596665169428
       },
-      "triangles": 2060,
-      "bytes": 49288,
+      "triangles": 27063,
+      "bytes": 331988,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "a558c5ec9983b429",
+        "sourceHash": "2f83b913e3d45011",
         "buildVersion": 6,
-        "bytes": 4244,
-        "triangles": 64
+        "bytes": 10892,
+        "triangles": 239
+      },
+      "spatialSuppression": false,
+      "surveyed": {
+        "anchor": [
+          4.883800679368446,
+          52.36216899080454
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012169473 (CC0) and 3DBAG LoD2.2 (CC BY 4.0; ground +0.475 m NAP, front eaves 18.5 m, nave eaves 13.7 m, ridge 19.1 m) in native east/south metres. Fronts read from Gemeente Amsterdam panoramas (CC BY 4.0) of 2024-12-11 and 2025-07-14."
+      },
+      "heightMetres": 21.2,
+      "galleryView": {
+        "theta": 0.75,
+        "phi": 1.2
+      },
+      "materialOverrides": {
+        "brick": "#8c6653",
+        "ochre": "#c9925c",
+        "red": "#8a4a3a",
+        "stone": "#c3bca9",
+        "white": "#e6e0d0",
+        "concrete": "#8f918e",
+        "bronze": "#9a5f36",
+        "slate": "#5f666b",
+        "greyBrick": "#5b6164",
+        "dark": "#2f3638",
+        "copper": "#3d4649",
+        "pink": "#d65a9b",
+        "blue": "#3f6fae",
+        "green": "#3f8f63",
+        "glass": "#6f98a6"
+      },
+      "lod1": {
+        "sourceHash": "2f83b913e3d45011",
+        "buildVersion": 3,
+        "bytes": 143156,
+        "triangles": 7206,
+        "far": true
       }
     },
     "melkweg": {
@@ -6268,39 +6316,40 @@
           4.881898232685734,
           52.36435694049734
         ],
-        "headingDegrees": 52.40783486526533,
-        "lengthMetres": 54.077617043745775,
-        "widthMetres": 104.27101523772704
+        "headingDegrees": 143,
+        "lengthMetres": 104.4,
+        "widthMetres": 57.4
       },
       "surveyed": {
         "anchor": [
           4.881898232685734,
           52.36435694049734
         ],
-        "northOffsetDegrees": -37.59216513473467
+        "northOffsetDegrees": 0,
+        "source": "BAG panden 0363100012168738 and 0363100012173457 (CC0) and 3DBAG LoD2.2 (CC BY 4.0; ground +1.27 m NAP, front cornice 16 m, auditorium 26 m, Rabozaal 36 m) in native east/south metres. Fronts read from Gemeente Amsterdam panoramas (CC BY 4.0) of 2020-2025."
       },
       "groundAltitudeMetres": 0,
-      "facingOffsetDegrees": 90,
+      "facingOffsetDegrees": 0,
       "attribution": {
         "title": "Stadsschouwburg Amsterdam",
         "author": "Map Recall",
         "sourceUrl": "https://ita.nl/nl/stadsschouwburg-amsterdam/geschiedenis-van-het-huis",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original flat-colour low-poly reconstruction using museum and venue photographs for architectural silhouette and OpenStreetMap polygons for placement. Includes the full mapped venue footprint; dimensions and roof ornament are approximate."
+        "modifications": "Original texture-free geometry on the BAG outlines and 3DBAG heights: Leidseplein front with lantern towers and loggia, turrets, Marnixstraat side, foyer pavilion, service wings, former fire station and Rabozaal, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
       },
       "bagYear": 1894,
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -26.88364601135254,
-          -1.9073486612342094e-07,
-          -51.893428802490234
+          -44.174781799316406,
+          0,
+          -53.02900314331055
         ],
         "max": [
-          27.088218688964844,
-          37.20000076293945,
-          54.73550796508789
+          43.653778076171875,
+          35.599998474121094,
+          52.17607879638672
         ]
       },
       "placement": {
@@ -6309,30 +6358,55 @@
           52.36435694049734
         ],
         "altitudeMetres": 0,
-        "modelRotationDegrees": 52.40783486526533,
-        "facadeBearingDegrees": 142.40783486526533,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 143,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 106.62893676757812,
-        "heightMetres": 37.20000095367432,
-        "depthMetres": 53.97186470031738,
-        "depthCoverage": 0.5176113858416661
+        "widthMetres": 105.20508193969727,
+        "heightMetres": 35.599998474121094,
+        "depthMetres": 87.82855987548828,
+        "depthCoverage": 1.530114283545092
       },
-      "triangles": 4756,
-      "bytes": 82628,
+      "triangles": 37876,
+      "bytes": 490388,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "4d6bb742edb9367e",
-        "buildVersion": 2,
-        "bytes": 39076,
-        "triangles": 950
+        "sourceHash": "2ce875ac19bdd7c6",
+        "buildVersion": 3,
+        "bytes": 253792,
+        "triangles": 15853,
+        "far": true
       },
       "lod2": {
-        "sourceHash": "4d6bb742edb9367e",
+        "sourceHash": "2ce875ac19bdd7c6",
         "buildVersion": 6,
-        "bytes": 10132,
-        "triangles": 424
+        "bytes": 23948,
+        "triangles": 882,
+        "cap": 900
+      },
+      "heightMetres": 36,
+      "galleryView": {
+        "theta": 0.9,
+        "phi": 1.2
+      },
+      "materialOverrides": {
+        "brick": "#a95c47",
+        "ochre": "#d3a567",
+        "red": "#9c4d3b",
+        "greyBrick": "#8d6b62",
+        "stone": "#d9cfb9",
+        "white": "#eee9dc",
+        "concrete": "#8f979a",
+        "slate": "#59636d",
+        "copper": "#5b3d40",
+        "frame": "#ece5d2",
+        "dark": "#2e3638",
+        "green": "#2f4a42",
+        "bronze": "#22322d",
+        "canopyGlass": "#3f9c86",
+        "glass": "#6f98ae",
+        "gold": "#4d565c"
       }
     },
     "tuschinski": {
@@ -6784,7 +6858,7 @@
           52.3712251052276
         ],
         "northOffsetDegrees": 0,
-        "source": "Actual OSM church outline and tower part; local east/south metre coordinates"
+        "source": "BAG pand 0363100012253747 (CC0) and 3DBAG LoD2.2 (CC BY 4.0; ground +1.33 m NAP) in native east/south metres. Front read from Gemeente Amsterdam panoramas (CC BY 4.0) of 2020-2025."
       },
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 90,
@@ -6794,20 +6868,20 @@
         "sourceUrl": "https://www.nicolaas-parochie.nl/papegaai/over-ons/gebouw/",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free reconstruction from official church photographs and OSM footprints (ODbL). Mapped maximum height from 3DBAG; wall/roof division and decorative details approximate. No reference pixels or model geometry imported."
+        "modifications": "Original texture-free geometry on the BAG outline and 3DBAG heights: neo-gothic Kalverstraat front with doors, traceried window, parrot and Saint Joseph, passage and hidden hall, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
       },
       "bagYear": 1848,
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -22.44135284423828,
-          -1.9073486612342094e-07,
-          -9.43953800201416
+          -22.469999313354492,
+          0,
+          -9.737485885620117
         ],
         "max": [
-          27.047311782836914,
-          18.07481575012207,
-          20.008317947387695
+          26.736995697021484,
+          18.399999618530273,
+          15.180292129516602
         ]
       },
       "placement": {
@@ -6821,19 +6895,42 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 49.488664627075195,
-        "heightMetres": 18.074815940856936,
-        "depthMetres": 29.447855949401855,
-        "depthCoverage": 1.2424945498716495
+        "widthMetres": 49.20699501037598,
+        "heightMetres": 18.399999618530273,
+        "depthMetres": 24.91777801513672,
+        "depthCoverage": 1.0513567925595564
       },
-      "triangles": 1824,
-      "bytes": 29980,
+      "triangles": 3556,
+      "bytes": 57732,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "e8bc3274432beae2",
+        "sourceHash": "e9632ef0fbfc2eb5",
         "buildVersion": 6,
-        "bytes": 4252,
-        "triangles": 76
+        "bytes": 10868,
+        "triangles": 405
+      },
+      "materialOverrides": {
+        "brick": "#8f5f4c",
+        "stone": "#a9a9a4",
+        "concrete": "#83847f",
+        "white": "#c3c3bd",
+        "dark": "#33302d",
+        "gold": "#d6a53c",
+        "blue": "#3d63a8",
+        "green": "#7c8c70",
+        "slate": "#5a626b",
+        "glass": "#7d948c",
+        "bronze": "#7a3f2f"
+      },
+      "galleryView": {
+        "theta": 1.35,
+        "phi": 1.4
+      },
+      "lod1": {
+        "sourceHash": "e9632ef0fbfc2eb5",
+        "buildVersion": 2,
+        "bytes": 29744,
+        "triangles": 965
       }
     },
     "de-hallen": {
@@ -344552,6 +344649,366 @@
         "bytes": 19532,
         "triangles": 540,
         "cap": 600
+      }
+    },
+    "carrousel-casino": {
+      "id": "carrousel-casino",
+      "name": "Carrousel casino",
+      "modelUrl": "./models/carrousel-casino.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012170988"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.8949,
+          52.3749
+        ],
+        "headingDegrees": 35,
+        "lengthMetres": 43,
+        "widthMetres": 22
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "bagYear": 1938,
+      "heightMetres": 16.6,
+      "galleryView": {
+        "theta": 0.9,
+        "phi": 1.4
+      },
+      "materialOverrides": {
+        "stone": "#e3dbc9",
+        "concrete": "#d3c5a0",
+        "glass": "#1d1f26",
+        "glassShop": "#5a6470",
+        "gold": "#b9923f",
+        "red": "#e8452f",
+        "green": "#24262a",
+        "slate": "#6b6a66",
+        "brick": "#b08558"
+      },
+      "attribution": {
+        "title": "Carrousel casino, Damrak 72, Amsterdam",
+        "author": "Map Recall",
+        "sourceUrl": "https://bagviewer.kadaster.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outline of pand 0363100012170988 and 3DBAG heights (CC BY 4.0): curved cream flanks, three bays of dark glass, flaring canopy with red lamps, CASINO letters and the slanted roof sign, read from Gemeente Amsterdam panoramas of 2024 and 2025 (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8948936,
+              52.3749603
+            ],
+            [
+              4.8948345,
+              52.3749859
+            ],
+            [
+              4.8945414,
+              52.3750788
+            ],
+            [
+              4.8945066,
+              52.3750577
+            ],
+            [
+              4.8943807,
+              52.3749799
+            ],
+            [
+              4.8946582,
+              52.3748817
+            ],
+            [
+              4.8947267,
+              52.3748575
+            ],
+            [
+              4.8947619,
+              52.374889
+            ],
+            [
+              4.895,
+              52.3748047
+            ],
+            [
+              4.8950008,
+              52.3748052
+            ],
+            [
+              4.8950015,
+              52.3748057
+            ],
+            [
+              4.8950021,
+              52.3748063
+            ],
+            [
+              4.8950027,
+              52.3748069
+            ],
+            [
+              4.8950032,
+              52.3748075
+            ],
+            [
+              4.8950036,
+              52.3748082
+            ],
+            [
+              4.8950039,
+              52.3748089
+            ],
+            [
+              4.8950041,
+              52.3748095
+            ],
+            [
+              4.8950042,
+              52.3748102
+            ],
+            [
+              4.8950042,
+              52.3748109
+            ],
+            [
+              4.8950041,
+              52.3748116
+            ],
+            [
+              4.895004,
+              52.3748123
+            ],
+            [
+              4.8950037,
+              52.374813
+            ],
+            [
+              4.8950033,
+              52.3748137
+            ],
+            [
+              4.8950028,
+              52.3748144
+            ],
+            [
+              4.8950022,
+              52.374815
+            ],
+            [
+              4.8950015,
+              52.3748157
+            ],
+            [
+              4.8950007,
+              52.3748162
+            ],
+            [
+              4.8949999,
+              52.3748167
+            ],
+            [
+              4.894999,
+              52.3748172
+            ],
+            [
+              4.894998,
+              52.3748176
+            ],
+            [
+              4.8949842,
+              52.3748298
+            ],
+            [
+              4.8949971,
+              52.3748349
+            ],
+            [
+              4.8950092,
+              52.3748407
+            ],
+            [
+              4.8950203,
+              52.3748472
+            ],
+            [
+              4.8950304,
+              52.3748543
+            ],
+            [
+              4.8950391,
+              52.3748618
+            ],
+            [
+              4.8950467,
+              52.3748698
+            ],
+            [
+              4.895053,
+              52.3748781
+            ],
+            [
+              4.895058,
+              52.3748868
+            ],
+            [
+              4.8950815,
+              52.3748821
+            ],
+            [
+              4.8950823,
+              52.3748816
+            ],
+            [
+              4.8950832,
+              52.3748812
+            ],
+            [
+              4.8950841,
+              52.3748808
+            ],
+            [
+              4.8950851,
+              52.3748805
+            ],
+            [
+              4.8950861,
+              52.3748802
+            ],
+            [
+              4.8950872,
+              52.37488
+            ],
+            [
+              4.8950883,
+              52.3748798
+            ],
+            [
+              4.8950894,
+              52.3748797
+            ],
+            [
+              4.8950905,
+              52.3748797
+            ],
+            [
+              4.8950916,
+              52.3748797
+            ],
+            [
+              4.8950927,
+              52.3748797
+            ],
+            [
+              4.8950939,
+              52.3748799
+            ],
+            [
+              4.895095,
+              52.3748801
+            ],
+            [
+              4.8950961,
+              52.3748803
+            ],
+            [
+              4.8950972,
+              52.3748806
+            ],
+            [
+              4.8950982,
+              52.374881
+            ],
+            [
+              4.8950991,
+              52.3748814
+            ],
+            [
+              4.8951,
+              52.3748819
+            ],
+            [
+              4.8951008,
+              52.3748824
+            ],
+            [
+              4.8951016,
+              52.374883
+            ],
+            [
+              4.8951022,
+              52.3748836
+            ],
+            [
+              4.8951039,
+              52.3748851
+            ],
+            [
+              4.8949442,
+              52.3749384
+            ],
+            [
+              4.8948936,
+              52.3749603
+            ]
+          ]
+        ]
+      },
+      "surveyed": {
+        "anchor": [
+          4.8949,
+          52.3749
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012170988 (CC0) and 3DBAG LoD2.2 (CC BY 4.0; ground +1.29 m NAP) in native east/south metres."
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -35.919002532958984,
+          0,
+          -20.53377914428711
+        ],
+        "max": [
+          13.874719619750977,
+          17.5,
+          10.251188278198242
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.8949,
+          52.3749
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 35,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 49.79372215270996,
+        "heightMetres": 17.5,
+        "depthMetres": 30.78496742248535,
+        "depthCoverage": 1.3993167010220615
+      },
+      "triangles": 5208,
+      "bytes": 79668,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "2c1462d0bceeebd4",
+        "buildVersion": 2,
+        "bytes": 26376,
+        "triangles": 826
+      },
+      "lod2": {
+        "sourceHash": "2c1462d0bceeebd4",
+        "buildVersion": 6,
+        "bytes": 6708,
+        "triangles": 102
       }
     }
   }
