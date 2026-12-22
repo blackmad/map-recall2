@@ -151,6 +151,9 @@ export const LOD2_MAX_TRIANGLES = 1500;
 export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'sportstraat-gratama-west': 700, 'sportstraat-gratama-noord': 700, 'sportstraat-gratama-oost': 700,
   'theseusstraat-gratama-noord': 700, 'theseusstraat-gratama-zuid': 700,
+  // Zeeburgerdijk and Flevoparkweg (2026-12-22): long rows and blocks of one height, 23-32 KB each at 1,500 triangles
+  'zeeburgerdijk-rijen-west': 500, 'zeeburgerdijk-rijen-oost': 500, 'zeeburgerdijk-glasblok-oost': 600, 'zeeburgerdijk-glasblok-west': 600,
+  'zeeburgerdijk-werkplaatsen': 500, 'zeeburgerdijk-toren': 600, 'zeeburgerdijk-hoekblok': 500, 'flevoparkweg-hout': 500, 'sporthal-zeeburg': 500,
   // Peters' Amstelveenseweg complex (2026-12-07): two of its three pieces have under 6 pands, ~28 KB each at 1,500
   'peters-amstelveenseweg': 600, 'peters-eosstraat': 600,
   // Stuyt's Jozef Israëlskade blocks (2026-12-07): 140 m fronts of one height, 26 KB each at 1,500 triangles

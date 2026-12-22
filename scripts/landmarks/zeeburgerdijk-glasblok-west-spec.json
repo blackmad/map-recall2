@@ -14,15 +14,15 @@
  },
  "materialOverrides": {
   "stone": "#e4e5e1",
-  "sandstone": "#bfc3c6",
+  "sandstone": "#cdd0d2",
   "concrete": "#9b9b95",
-  "greyBrick": "#46433f",
-  "bronze": "#77706a",
+  "greyBrick": "#5b5956",
+  "bronze": "#857e76",
   "slate": "#6d6c68",
-  "frame": "#4a4744",
+  "frame": "#5f5d5a",
   "white": "#d9dad5",
   "blue": "#3f6f9f",
-  "glass": "#6a7c82"
+  "glass": "#7d9098"
  },
  "attribution": {
   "title": "Zeeburgerdijk glass block, west",

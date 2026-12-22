@@ -3611,6 +3611,21 @@
       "version": "d10cbf0f7311f563",
       "dateSource": "asset-update"
     },
+    "flevoparkweg-hout": {
+      "updatedAt": "2026-12-22T17:46:38.541Z",
+      "version": "c648e7c041b247de",
+      "dateSource": "asset-update"
+    },
+    "flevoparkweg-hout.lod1": {
+      "updatedAt": "2026-12-22T17:49:05.013Z",
+      "version": "ba4a1c907490b330",
+      "dateSource": "asset-update"
+    },
+    "flevoparkweg-hout.lod2": {
+      "updatedAt": "2026-12-22T17:49:15.297Z",
+      "version": "88c77bcd166357a5",
+      "dateSource": "asset-update"
+    },
     "foam": {
       "updatedAt": "2026-12-13T21:28:25.192Z",
       "version": "90bae2c0c451ff1a",
@@ -11691,6 +11706,16 @@
       "version": "9dd4ea14ac9bd115",
       "dateSource": "asset-update"
     },
+    "sporthal-zeeburg": {
+      "updatedAt": "2026-12-22T17:56:34.801Z",
+      "version": "73ee88185f92ec63",
+      "dateSource": "asset-update"
+    },
+    "sporthal-zeeburg.lod2": {
+      "updatedAt": "2026-12-22T17:49:14.449Z",
+      "version": "adde0a5610dbb8af",
+      "dateSource": "asset-update"
+    },
     "sportplaza-mercator": {
       "updatedAt": "2026-12-13T21:53:05.779Z",
       "version": "802a8938e597d034",
@@ -14096,44 +14121,129 @@
       "version": "4b99f90701048a66",
       "dateSource": "asset-update"
     },
+    "zeeburgerdijk-blauwehuis": {
+      "updatedAt": "2026-12-22T17:57:00.973Z",
+      "version": "6bfa9b0e41ea4c3f",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-dakwoningen": {
+      "updatedAt": "2026-12-22T17:59:20.257Z",
+      "version": "5232f77bdba77fc0",
+      "dateSource": "asset-update"
+    },
     "zeeburgerdijk-glasblok-oost": {
       "updatedAt": "2026-12-22T17:24:15.637Z",
       "version": "425adcbfc1ce4180",
       "dateSource": "asset-update"
     },
+    "zeeburgerdijk-glasblok-oost.lod1": {
+      "updatedAt": "2026-12-22T17:24:54.249Z",
+      "version": "618c43cfa2035ada",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-glasblok-oost.lod2": {
+      "updatedAt": "2026-12-22T17:49:12.377Z",
+      "version": "8a606c84340cfcbc",
+      "dateSource": "asset-update"
+    },
     "zeeburgerdijk-glasblok-west": {
-      "updatedAt": "2026-12-22T17:23:31.709Z",
-      "version": "d39f9daca1ef6c5a",
+      "updatedAt": "2026-12-22T17:32:16.201Z",
+      "version": "56fd9bd02de60cb6",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-glasblok-west.lod1": {
+      "updatedAt": "2026-12-22T17:34:49.225Z",
+      "version": "7327e0029e6964ce",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-glasblok-west.lod2": {
+      "updatedAt": "2026-12-22T17:49:13.157Z",
+      "version": "80c520e264488250",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-hoekblok": {
+      "updatedAt": "2026-12-22T17:59:49.425Z",
+      "version": "7071248bb667aeb8",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-hoekblok.lod1": {
+      "updatedAt": "2026-12-22T17:49:05.125Z",
+      "version": "f4f5e12e593ea950",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-hoekblok.lod2": {
+      "updatedAt": "2026-12-22T17:49:15.865Z",
+      "version": "02ae429bbf4f74c2",
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-rijen-oost": {
-      "updatedAt": "2026-12-22T17:11:46.017Z",
-      "version": "ac051d7ea178d232",
+      "updatedAt": "2026-12-22T17:32:05.901Z",
+      "version": "99bb451889b46900",
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-rijen-oost.lod1": {
-      "updatedAt": "2026-12-22T17:12:12.373Z",
-      "version": "c6159f282cf15d9b",
+      "updatedAt": "2026-12-22T17:34:49.089Z",
+      "version": "d105e0edb1657f71",
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-rijen-oost.lod2": {
-      "updatedAt": "2026-12-22T17:12:30.033Z",
-      "version": "e6955a4b7b35a947",
+      "updatedAt": "2026-12-22T17:49:11.617Z",
+      "version": "a874b49b01d1b098",
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-rijen-west": {
-      "updatedAt": "2026-12-22T17:11:02.093Z",
-      "version": "49d83b4bc4fc6ac5",
+      "updatedAt": "2026-12-22T17:31:55.389Z",
+      "version": "e45175dfa6489401",
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-rijen-west.lod1": {
-      "updatedAt": "2026-12-22T17:12:12.241Z",
-      "version": "ba4742c413ce403d",
+      "updatedAt": "2026-12-22T17:34:48.941Z",
+      "version": "7d03da7bdc1a007a",
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-rijen-west.lod2": {
-      "updatedAt": "2026-12-22T17:12:23.313Z",
-      "version": "0d44221bcdbb9055",
+      "updatedAt": "2026-12-22T17:49:08.673Z",
+      "version": "0c87e6b7138a9c9f",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-topgevel": {
+      "updatedAt": "2026-12-22T17:59:10.781Z",
+      "version": "6757655e5588ce8a",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-toren": {
+      "updatedAt": "2026-12-22T17:45:18.737Z",
+      "version": "61b3c35e4fccd59c",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-toren.lod1": {
+      "updatedAt": "2026-12-22T17:49:04.885Z",
+      "version": "e6a3eb63881495b7",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-toren.lod2": {
+      "updatedAt": "2026-12-22T17:49:14.293Z",
+      "version": "31fce142dbb9de12",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-werkplaatsen": {
+      "updatedAt": "2026-12-22T17:45:28.121Z",
+      "version": "c997d14f33c1039f",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-werkplaatsen.lod1": {
+      "updatedAt": "2026-12-22T17:49:04.761Z",
+      "version": "6321cf4ea61e9395",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-werkplaatsen.lod2": {
+      "updatedAt": "2026-12-22T17:49:13.861Z",
+      "version": "1e2f18e0335bf3a3",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerdijk-woningen": {
+      "updatedAt": "2026-12-22T17:58:52.829Z",
+      "version": "b94bd3bbc9fdd90d",
       "dateSource": "asset-update"
     },
     "zevenlandenhuizen": {

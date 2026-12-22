@@ -12232,29 +12232,31 @@
   }
  },
  "zeeburgerdijk-rijen-west": {
-  "sourceHash": "49d83b4bc4fc6ac5",
+  "sourceHash": "e45175dfa6489401",
   "buildVersion": 3,
-  "bytes": 124932,
+  "bytes": 124936,
   "triangles": 8146,
   "far": true,
   "lod2": {
-   "sourceHash": "49d83b4bc4fc6ac5",
+   "sourceHash": "e45175dfa6489401",
    "buildVersion": 6,
-   "bytes": 28516,
-   "triangles": 1398
+   "bytes": 13504,
+   "triangles": 348,
+   "cap": 500
   }
  },
  "zeeburgerdijk-rijen-oost": {
-  "sourceHash": "ac051d7ea178d232",
+  "sourceHash": "99bb451889b46900",
   "buildVersion": 3,
   "bytes": 95604,
   "triangles": 6964,
   "far": true,
   "lod2": {
-   "sourceHash": "ac051d7ea178d232",
+   "sourceHash": "99bb451889b46900",
    "buildVersion": 6,
-   "bytes": 24480,
-   "triangles": 1450
+   "bytes": 14508,
+   "triangles": 481,
+   "cap": 500
   }
  },
  "zeeburgerdijk-glasblok-oost": {
@@ -12266,21 +12268,120 @@
   "lod2": {
    "sourceHash": "425adcbfc1ce4180",
    "buildVersion": 6,
-   "bytes": 32376,
-   "triangles": 1500
+   "bytes": 15492,
+   "triangles": 600,
+   "cap": 600
   }
  },
  "zeeburgerdijk-glasblok-west": {
-  "sourceHash": "d39f9daca1ef6c5a",
+  "sourceHash": "56fd9bd02de60cb6",
   "buildVersion": 3,
-  "bytes": 94008,
+  "bytes": 94004,
   "triangles": 6247,
   "far": true,
   "lod2": {
-   "sourceHash": "d39f9daca1ef6c5a",
+   "sourceHash": "56fd9bd02de60cb6",
    "buildVersion": 6,
-   "bytes": 29708,
-   "triangles": 1485
+   "bytes": 13048,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "zeeburgerdijk-werkplaatsen": {
+  "sourceHash": "c997d14f33c1039f",
+  "buildVersion": 2,
+  "bytes": 48756,
+  "triangles": 2319,
+  "lod2": {
+   "sourceHash": "c997d14f33c1039f",
+   "buildVersion": 6,
+   "bytes": 13432,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "zeeburgerdijk-toren": {
+  "sourceHash": "61b3c35e4fccd59c",
+  "buildVersion": 2,
+  "bytes": 107528,
+  "triangles": 6853,
+  "lod2": {
+   "sourceHash": "61b3c35e4fccd59c",
+   "buildVersion": 6,
+   "bytes": 13752,
+   "triangles": 537,
+   "cap": 600
+  }
+ },
+ "sporthal-zeeburg": {
+  "lod2": {
+   "sourceHash": "73ee88185f92ec63",
+   "buildVersion": 6,
+   "bytes": 6044,
+   "triangles": 120,
+   "cap": 500
+  }
+ },
+ "flevoparkweg-hout": {
+  "sourceHash": "c648e7c041b247de",
+  "buildVersion": 2,
+  "bytes": 62984,
+  "triangles": 3570,
+  "lod2": {
+   "sourceHash": "c648e7c041b247de",
+   "buildVersion": 6,
+   "bytes": 11928,
+   "triangles": 454,
+   "cap": 500
+  }
+ },
+ "zeeburgerdijk-hoekblok": {
+  "sourceHash": "7071248bb667aeb8",
+  "buildVersion": 2,
+  "bytes": 63616,
+  "triangles": 4499,
+  "lod2": {
+   "sourceHash": "7071248bb667aeb8",
+   "buildVersion": 6,
+   "bytes": 9864,
+   "triangles": 494,
+   "cap": 500
+  }
+ },
+ "zeeburgerdijk-woningen": {
+  "sourceHash": "b94bd3bbc9fdd90d",
+  "buildVersion": 2,
+  "bytes": 43528,
+  "triangles": 2419,
+  "lod2": {
+   "sourceHash": "b94bd3bbc9fdd90d",
+   "buildVersion": 6,
+   "bytes": 20352,
+   "triangles": 1080
+  }
+ },
+ "zeeburgerdijk-blauwehuis": {
+  "lod2": {
+   "sourceHash": "6bfa9b0e41ea4c3f",
+   "buildVersion": 6,
+   "bytes": 9136,
+   "triangles": 257
+  }
+ },
+ "zeeburgerdijk-topgevel": {
+  "lod2": {
+   "sourceHash": "6757655e5588ce8a",
+   "buildVersion": 6,
+   "bytes": 11768,
+   "triangles": 455
+  }
+ },
+ "zeeburgerdijk-dakwoningen": {
+  "lod2": {
+   "sourceHash": "5232f77bdba77fc0",
+   "buildVersion": 6,
+   "bytes": 9612,
+   "triangles": 301
   }
  }
 }

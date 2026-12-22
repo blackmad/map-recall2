@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Zeeburgerdijk: 22 buildings from their street photos (2026-12-22)
+
+The most-seen uncovered street of the coverage list (`npm run check:building-coverage -- --rides`): 22 buildings, 1.7 % of all ride view, were kit houses with a
+guessed front. The sports hall stood there as a three-storey office. Count 18,672 → 18,694.
+
+- **Models (13):** `zeeburgerdijk-rijen-west`/`-oost` (six timber rows), `-glasblok-oost`/`-west`, `-toren`, `-werkplaatsen` (213 and the murals), `-hoekblok` (420-524),
+  `-woningen`, `-blauwehuis`, `-topgevel`, `-dakwoningen`, `flevoparkweg-hout`, `sporthal-zeeburg`.
+- **Shared parts, for the next streets:** `plain-front-kit.ts` (a plain twentieth-century building as one table: windows in rows, doors, bands, balconies, dormers, flat,
+  gabled or hipped roof; `sunk` lets the table keep the photo's own heights while the model starts at the pavement), `timber-front-kit.ts` (boarded walls with
+  planks standing proud, casings), `gallery-block-kit.ts` (storeys of glass, panels and balustrades round an outline). Eight buildings on the first took under an hour.
+- **Colour:** brick measured on a photo in the shade comes out orange in the game's light. Greyer hexes (`#8d8172` for a buff brick, `#7a6a60` for brown) read right.
+- **Far versions:** long rows of one height get a lod2 cap of 500 or 600 triangles (`LOD2_MAX_TRIANGLES_BY_ID`), else the set's 14.1 KB average is passed.
+- **Not seen, so plain:** courtyard sides, party walls, and the lower floors of Flevoparkweg 74-114 behind the dyke, which repeat the visible storey.
+
 ## How much of the city is real: a count that may only rise (2026-12-22)
 
 David: "continue to try to march towards 100% coverage of the city buildings". `npm run check:building-coverage` counts the buildings drawn from evidence about

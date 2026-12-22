@@ -14,10 +14,10 @@
  },
  "materialOverrides": {
   "bronze": "#978f84",
-  "sandstone": "#a8a095",
-  "ochre": "#8f6f4c",
-  "gold": "#7a5d42",
-  "pink": "#a08058",
+  "sandstone": "#a49c91",
+  "ochre": "#8b745c",
+  "gold": "#7d6852",
+  "pink": "#9a836a",
   "brick": "#57504c",
   "stone": "#dcd9cc",
   "white": "#a9aaa7",
@@ -29,7 +29,7 @@
   "green": "#a8cf62",
   "dark": "#2f3335",
   "glass": "#56666e",
-  "greyBrick": "#857d72"
+  "greyBrick": "#898177"
  },
  "attribution": {
   "title": "Zeeburgerdijk timber rows, west",
