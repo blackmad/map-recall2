@@ -7,6 +7,7 @@ import { BOAT, CRUISE_MOORINGS, cruiseBoat, cruiseBooth, cruiseJetty } from './c
 import { FISH_STALLS, signRect, stallModel } from './fishStalls';
 import { HARBOUR_CRANES, craneAt, craneModel } from './harbourCranes';
 import { SLOOP, SLOOP_SPOTS, sloopFleet } from './rentalSloops';
+import { PLAY_PLACES } from '../playPlaces';
 import { IconSoup, yawOf, type IconArrays } from './soup';
 
 const size = (a: IconArrays) => {
@@ -99,8 +100,8 @@ test('the layer builds what is near one a frame, turns it to its bearing, stands
   let rider: [number, number] = HARBOUR_CRANES[0].at;
   const layer: any = new StreetIconLayer({ triggerRepaint() {} }, mercator, { rider: () => rider });
   layer.load('/data/extracts/amsterdam');
-  assert.equal(layer.debug.icons, HARBOUR_CRANES.length + FISH_STALLS.length + CRUISE_MOORINGS.length * 3 + SLOOP_SPOTS.length + 1);
-  assert.equal(layer.hiddenPands().length, 3);
+  assert.equal(layer.debug.icons, HARBOUR_CRANES.length + FISH_STALLS.length + CRUISE_MOORINGS.length * 3 + SLOOP_SPOTS.length + 1 + PLAY_PLACES.reduce((n, p) => n + p.parts.length, 0));
+  assert.equal(layer.hiddenPands().length, 3 + PLAY_PLACES.flatMap(p => p.pands).length);
   assert.equal(layer.update(0), 1);
   for (let i = 0; i < 40; i++) layer.update(i);
   const crane = layer.icons[0].built.group;

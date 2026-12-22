@@ -103,9 +103,9 @@ import { DIP_BLEND_M, DIP_FOOT_REACH_M, DIP_MAX_M, DIP_PAD_M, DIP_STEP_M, emptyD
 import { FLOORS_OFF, UNDER_RAIL_FLOORS, fillOnFloor, floorsOffRecords, underRailRelief, type UnderRailFloor } from './underRail.js';
 import { allFloorCaps, capZ, reliefCapIndex, taperedCapIndex, underFloorCap, type FloorCap } from './groundV2Caps.js';
 import { CARRIED_PROBE_M, carriedStretches, claimSpan, cutWaterDeckAt, DEFAULT_ROAD_DECK_RECORDS, decksOverFloors, ROAD_CARRIES, endLiftFor, END_LIFT_CLASSES, END_LIFT_REACH_M, endLiftEdges, registeredDeckAt, REGISTERED_WATER_MAX_M, waterDeckUnder, nearRegistered, registeredDeckProfile, registeredRoadDecks, slicePolyline, type RegisteredDeck } from './registeredDecks.js';
-import { LIGHT_HIGHWAY, fitLightDeck, APPROACH_M, trackHoldStation, joinVoidEnds, deckLines, passesUnder, PASS_CLEAR_M, PASS_NO_EXTEND, OVER_FLAT_REACH_M, wayEndWindows, WAY_DECK_CLEAR_M, WAY_OPENING_REACH_M, bridgeWayBundles, capDeckSides, deckEdgeSides, setDeckSides, ROAD_EDGE_REACH_MAX_M, roadEdgeSides, joinChains, groupWayDecks, wayDeckCrossing, WAY_DECK_GROUP_M, dryWayDeckProfile, narrowDryDeck, isWayDeckFamily, crossesTrack, runOverEndHoles, wayDeckHighway, wayOpeningDeck, type WayDeckInput } from './wayDecks.js';
+import { bankPasses, LIGHT_HIGHWAY, fitLightDeck, APPROACH_M, trackHoldStation, joinVoidEnds, deckLines, passesUnder, PASS_CLEAR_M, PASS_NO_EXTEND, OVER_FLAT_REACH_M, wayEndWindows, WAY_DECK_CLEAR_M, WAY_OPENING_REACH_M, bridgeWayBundles, capDeckSides, deckEdgeSides, setDeckSides, ROAD_EDGE_REACH_MAX_M, roadEdgeSides, joinChains, groupWayDecks, wayDeckCrossing, WAY_DECK_GROUP_M, dryWayDeckProfile, narrowDryDeck, narrowOnSurvey, isWayDeckFamily, crossesTrack, runOverEndHoles, wayDeckHighway, wayOpeningDeck, type WayDeckInput } from './wayDecks.js';
 import { RoadIndex } from './roadSurfaces.js';
-import { DRY_EDGE_M, edgesBox, holeCarry, holeCrossStations, surveyDeckCaps, surveyDeckEdges, surveyDeckEdgesSteps, taperDeckEdges } from './bridgeGaps.js';
+import { approachSides, DRY_EDGE_M, edgesBox, holeCarry, holeCrossStations, surveyDeckCaps, surveyDeckEdges, surveyDeckEdgesSteps, taperDeckEdges } from './bridgeGaps.js';
 import { landedPlatformRings } from './landedPlatforms.js';
 import { TRAM_PLATFORMS_FILE, type Platform, type TramPlatformsExtract } from './stopIslands.js';
 import { placePiers, pierTopAt, type PiersExtract, type PlacedPier } from './piers.js';
@@ -534,10 +534,25 @@ export class GroundStore {
   }
   get registeredDecks(): readonly RegisteredDeck[] {
     if (this.options.crossings === false || !this.relief) return [];
-    if (this.registeredOn) return (this.registeredList ??= registeredRoadDecks(this.drawnRecords, p => toLocal(p[0], p[1]), this.relief.sceneDatumNAP));
+    if (this.registeredList) return this.registeredList;
+    const datum = this.relief.sceneDatumNAP, L = (p: readonly [number, number]) => toLocal(p[0], p[1]) as Vec2;
+    /** The road decks the default drawing takes from these records: over a lowered street floor, or on the reviewed list. */
+    const byDefault = (records: readonly CrossingRuntime[], floors: readonly UnderRailFloor[]) => decksOverFloors(registeredRoadDecks(records, L, datum), floors, L, this.options.defaultRoadDecks ? new Set(this.options.defaultRoadDecks) : DEFAULT_ROAD_DECK_RECORDS);
+    if (this.registeredOn) {
+      // With `levels` a record marked `game.levelsOff` stands as the default draws it, and the default draws some of them
+      // from the register since 2026-12-20 (levels/levelsOff.test.ts: the Cornelis Lelylaan lost 90 % of its deck).
+      const asDefault = this.options.levels === true && this.options.underRail !== false ? byDefault(this.records.filter(r => r.game?.levelsOff), UNDER_RAIL_FLOORS) : [];
+      if (!asDefault.length) return (this.registeredList = registeredRoadDecks(this.drawnRecords, L, datum));
+      // In the register's order: the first ring over a point rules (registeredDeckAt), as in the default.
+      const order = new Map(this.records.map((r, i) => [r.id, i]));
+      return (this.registeredList = [...registeredRoadDecks(this.drawnRecords, L, datum), ...asDefault].sort((a, b) => order.get(a.id)! - order.get(b.id)!));
+    }
     if (this.options.underRail === false || this.options.dryWayDecks === false) return [];
-    return (this.registeredList ??= decksOverFloors(registeredRoadDecks(this.drawnRecords, p => toLocal(p[0], p[1]), this.relief.sceneDatumNAP), this.underRailFloors ?? UNDER_RAIL_FLOORS, p => toLocal(p[0], p[1]), this.options.defaultRoadDecks ? new Set(this.options.defaultRoadDecks) : DEFAULT_ROAD_DECK_RECORDS));
+    return (this.registeredList = byDefault(this.drawnRecords, this.underRailFloors ?? UNDER_RAIL_FLOORS));
   }
+  /** A deck the registered drawing holds: not one the default draws, nor (with `levels`) a `game.levelsOff` record's, which stands as the default draws it. */
+  private byRegister(p: DeckProfile): boolean { return !!p.registered && this.registeredOn && !(this.options.levels === true && (this.levelsOffIds ??= new Set(this.records.filter(r => r.game?.levelsOff).map(r => r.id))).has(p.registered)); }
+  private levelsOffIds: ReadonlySet<string> | undefined;
   private railGradeList: { at: [number, number]; z: number }[] | undefined;
   /** The rail-carrying reviewed records' gradeSides (scene z) for railProfile.ts `grades`; read with `dryWayDecks: 'registered'`. */
   get railGrades(): { at: [number, number]; z: number }[] {
@@ -1380,6 +1395,7 @@ export class GroundStore {
           return others.some(q => stationDistance(q, x, y) < own);
         };
         const onDeck = (x: number, y: number) => idx.onDeck(x, y), offDeck = (x: number, y: number) => (idx.onGround(x, y) && !idx.onDeck(x, y)) || nearer(x, y);
+        if (dry.has(profile) && profile.registered && !this.byRegister(profile)) narrowOnSurvey(profile, onDeck);
         let edges: ReturnType<typeof surveyDeckEdges>;
         if (stepSurvey) {
           // `?loadSlice` ground: station by station under the pacer (a long deck's walk was one 20-27 ms slice).
@@ -1387,6 +1403,12 @@ export class GroundStore {
           for (let r = steps.next(); ; r = steps.next()) { if (r.done) { edges = r.value; break; } await pace('waydecks-survey'); }
         } else edges = surveyDeckEdges(profile, onDeck, offDeck, dry.has(profile) ? DRY_EDGE_M : 0, this.options.medianEdges !== false);
         if (edges) { profile.edges = edges; profile.bbox = edgesBox(profile, edges); }
+        if (dry.has(profile) && profile.registered && !this.byRegister(profile)) {
+          // Up to another deck's half, but not one along the same line (a carriageway mapped twice: Ringweg-Zuid 7381715 and 495529526).
+          const taken = (x: number, y: number) => { const own = stationDistance(profile, x, y) - 1; return others.some(q => stationDistance(q, x, y) < own); };
+          const sides = approachSides(profile, onDeck, (x, y) => END_LIFT_CLASSES.has(idx.classAt(x, y) ?? ''), taken);
+          if (sides) { profile.edges = sides.edges; profile.caps = sides.caps; profile.bbox = edgesBox(profile, sides.edges); }
+        }
         if (stepSurvey) await pace('waydecks-survey-edges');
         // Where a dry way deck stands over ground with a crossing street or railway track beneath it, mark those stretches
         // `under` after surveyDeckEdges and joinVoidEnds so widened edges and joined void ends are included (station RAI,
@@ -1398,14 +1420,17 @@ export class GroundStore {
           for (const [a, b] of all) { const prev = merged[merged.length - 1]; if (prev && a <= prev[1]) prev[1] = Math.max(prev[1], b); else merged.push([a, b]); }
           profile.under = merged;
         };
-        if (dry.has(profile) && (!profile.registered || !this.registeredOn)) {
+        let bankOpen = false;
+        if (dry.has(profile) && !this.byRegister(profile)) {
           addUnder(passesUnder(profile, this.deckGround, (x, y) => idx.onDeck(x, y) && idx.onGround(x, y), deckLines(profile).flatMap(l => holeCrossStations(l, passCrossersIn(profile.bbox))), (profile.registered || (this.registeredOn && PASS_NO_EXTEND.has(profile.id))) ? PASS_CLEAR_M : undefined));
         } else if (!dry.has(profile) && profile.banks?.length) {
           // A way-deck's bank-climb stretch can still clear a crossing street or cycle path (Saskia van Uijlenburgkade
           // cycleway w667342070 under OSM7382981 at s=21.9, 3.5 m below the deck): mark those high-clearance stretches under.
-          const bankUnder = passesUnder(profile, this.deckGround, (x, y) => idx.onDeck(x, y) && idx.onGround(x, y), deckLines(profile).flatMap(l => holeCrossStations(l, passCrossersIn(profile.bbox))), PASS_CLEAR_M)
-            .flatMap(([a, b]) => profile.banks!.map(([ba, bb]): [number, number] => [Math.max(a, ba), Math.min(b, bb)]).filter(([x, y]) => y > x));
-          addUnder(bankUnder);
+          // Only on a bank a street really crosses (wayDecks.ts bankPasses): the other bank is the deck's own approach.
+          const crossS = deckLines(profile).flatMap(l => holeCrossStations(l, passCrossersIn(profile.bbox)));
+          const open = bankPasses(passesUnder(profile, this.deckGround, (x, y) => idx.onDeck(x, y) && idx.onGround(x, y), crossS, PASS_CLEAR_M), profile.banks, crossS);
+          bankOpen = open.length > 0;
+          addUnder(open);
         }
         // wayEnds: hole windows where a street crosses under the deck's way-end stretches (wayDecks.ts wayEndWindows).
         // On an overFlat deck (e.g. Haarlemmer Houttuinen 7376117 over BRU0095), the dry way-end stretches are under
@@ -1431,7 +1456,7 @@ export class GroundStore {
           const ride = endLiftEdges(profile, (x, y) => END_LIFT_CLASSES.has(idx.classAt(x, y) ?? ''), this.deckGround, (x, y) => !!registeredDeckAt(this.registeredDecks, x, y), (x, y) => !!registeredDeckAt(this.railRings, x, y) || profiles.some(q => q !== profile && !!q.registered && stationDistance(q, x, y) <= Math.max(...q.halfWidth)));
           if (ride) { profile.rideEdges = ride; const b = edgesBox(profile, ride); profile.bbox = [Math.min(profile.bbox[0], b[0]), Math.min(profile.bbox[1], b[1]), Math.max(profile.bbox[2], b[2]), Math.max(profile.bbox[3], b[3])]; }
         }
-        if (profile.under && (!dry.has(profile) || (profile.registered && this.registeredOn)) && this.options.holeCarried !== false) { const carry = holeCarry(profile.registered && profile.wayEnds ? { ...profile, deck: profile.wayEnds[0] } : profile, (x, y) => idx.onGround(x, y) && !idx.onDeck(x, y), crossersIn(profile.bbox)); if (carry) profile.underCarry = carry; }
+        if (profile.under && (!dry.has(profile) || profile.registered) && this.options.holeCarried !== false) { const carry = holeCarry(profile.registered && profile.wayEnds ? { ...profile, deck: profile.wayEnds[0] } : profile, (x, y) => idx.onGround(x, y) && !idx.onDeck(x, y), crossersIn(profile.bbox), !!profile.registered && !this.byRegister(profile), bankOpen ? (x, y) => !idx.onGround(x, y) && !idx.onDeck(x, y) : undefined); if (carry) profile.underCarry = carry; }
         await pace('waydecks-survey');
       }
     }

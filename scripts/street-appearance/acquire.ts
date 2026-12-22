@@ -2,6 +2,7 @@
  * node --import tsx scripts/street-appearance/acquire.ts [--model=qwen3.5:9b] [--limit=2]
  * With --model, writes observations and compiled municipal pilot profiles.
  */
+import { fetchPanorama } from '../panoramas/archive/store.ts';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { storePanoramaFile } from '../da-costa-block/panorama-file-cache.ts';
@@ -40,7 +41,7 @@ for(const p of seeds.profiles) {
    }
    const url=camera._links.equirectangular_medium.href;
    const sourceFile=path.join(root,'panoramas',camera.pano_id+'.jpg');let source:Buffer;
-   try{source=await fs.readFile(sourceFile);}catch{const r=await fetch(url,{signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error(`panorama HTTP ${r.status}`);source=Buffer.from(await r.arrayBuffer());if(source[0]!==255||source[1]!==216)throw Error('panorama is not JPEG');await storePanoramaFile(sourceFile,source);}
+   try{source=await fs.readFile(sourceFile);}catch{const r=await fetchPanorama(url,{signal:AbortSignal.timeout(30000)}, { exact: true });if(!r.ok)throw Error(`panorama HTTP ${r.status}`);source=Buffer.from(await r.arrayBuffer());if(source[0]!==255||source[1]!==216)throw Error('panorama is not JPEG');await storePanoramaFile(sourceFile,source);}
    const perspective={version:2,width:1200,height:p.reachM<=12?900:750,fovDeg:p.reachM<=12?110:90,pitchDeg:p.reachM<=12?35:8};
    const renderKey=sha256(JSON.stringify({panoramaSha256:sha256(source),heading,perspective})).slice(0,12);
    const file=path.join(root,'images',key+'-'+renderKey+'-perspective-v2.jpg');let bytes:Buffer;

@@ -56,7 +56,7 @@ export const GLYPHS: Record<string, {w: number; s: Stroke[]}> = {
 };
 const GAP = 1.6, STROKE = 0.85;
 
-export interface LetteringOptions { text: string; heightM: number; /** Maximum width of the text block. */ maxWidthM: number; align?: 'left' | 'centre' | 'right' }
+export interface LetteringOptions { text: string; heightM: number; /** Maximum width of the text block. */ maxWidthM: number; align?: 'left' | 'centre' | 'right'; /** Stroke width as a fraction of the letter height, for heavy lettering (default the thin sign stroke). */ weight?: number }
 export interface Lettering { positions: number[]; widthM: number; heightM: number; triangles: number }
 
 /** Quads (two triangles each, facing +z) in sign-plane metres, origin at the block's centre. `mirrorX` reverses x and the winding (text on a mirrored elevation frame). */
@@ -66,7 +66,7 @@ export function letteringGeometry(o: LetteringOptions, mirrorX = false): Letteri
   for (const c of chars) units += GLYPHS[c].w + GAP;
   units -= GAP;
   const unit = Math.min(o.heightM / 6, o.maxWidthM / Math.max(units, 1)), widthM = units * unit, h = 6 * unit;
-  const stroke = STROKE * unit, positions: number[] = [];
+  const stroke = o.weight === undefined ? STROKE * unit : o.weight * h, positions: number[] = [];
   const x0 = -widthM / 2;
   const quad = (ax: number, ay: number, bx: number, by: number) => {
     const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len, nx = -uy * stroke / 2, ny = ux * stroke / 2, ex = ux * stroke / 2, ey = uy * stroke / 2;
