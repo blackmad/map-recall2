@@ -8,10 +8,11 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { GroundStore, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
+import { modelFootprint, outsidePoints, type Placed } from './modelOutline.ts';
 import { a10Ring, inRingLL } from './levels/ringCells.ts';
 
 type V = [number, number];
-interface Spec { id: string; chunkPands?: boolean; suppressOsmIds?: string[]; surveyed?: { anchor?: V }; footprint: { centre: V; lengthMetres: number; widthMetres?: number }; buildingFootprint?: { type: string; coordinates: never } | null }
+interface Spec { id: string; chunkPands?: boolean; suppressOsmIds?: string[]; surveyed?: Partial<Placed>; modelUrl: string; assetKind?: string; footprint: { centre: V; lengthMetres: number; widthMetres?: number }; buildingFootprint?: { type: string; coordinates: never } | null }
 const FILE = 'src/canalRecall/ownGround/modelBases.json';
 const OUT_M = 0.75, STEP_M = 2, DEEP_M = 0.3, BURIED_SHARE = 0.3, GAIN = 0.15, HANG_SHARE = 0.1, LIFT_MAX_M = 3;
 /** Only a row of houses follows its street: at least this many buildings over this length, at most this steep. */
@@ -29,18 +30,24 @@ const read = async (p: string) => { const b = readFileSync(`public/data/extracts
 const store = new GroundStore(read, { parks: true, roads: true, rails: true });
 await store.init();
 const ring = a10Ring(), specs = (JSON.parse(readFileSync('src/canalRecall/landmarks/manualCatalogue.json', 'utf8')) as Spec[]).filter(s => !s.chunkPands);
+/** Bridges stand on their banks over the water, not on the ground beside them. */
+const NOT_GROUNDED = new Set(['blauwbrug', 'magere-brug', 'dorus-theus-brug']);
 interface Group { anchor: V; pands: number; len: number; b0: number; pts: [number, number, number][] }
-const groups = new Map<string, Group>(); let bare = 0;
+const groups = new Map<string, Group>(); let bare = 0, traced = 0;
 for (const s of specs) {
   const anchor = s.surveyed?.anchor ?? s.footprint.centre, g = s.buildingFootprint;
   if (!inRingLL(anchor, ring)) continue;
   const polys: V[][] = g?.type === 'MultiPolygon' ? (g.coordinates as V[][][]).map(p => p[0]) : g?.type === 'Polygon' ? [(g.coordinates as V[][])[0]] : [];
-  if (!polys.length) { bare++; continue; }
-  const [x, y] = toLocal(...anchor), rings = polys.map(r => r.map(q => toLocal(q[0], q[1]) as V)), all = [[x, y] as V, ...rings.flat()];
+  if (NOT_GROUNDED.has(s.id)) { bare++; continue; }
+  // No footprint in the catalogue: the outline comes off the model itself.
+  const fp = polys.length ? null : await modelFootprint(`public/canal-drive/${s.modelUrl.replace('./', '')}`, { ...s.surveyed, anchor });
+  if (!polys.length && !fp) { bare++; continue; }
+  const [x, y] = toLocal(...anchor), rings = polys.map(r => r.map(q => toLocal(q[0], q[1]) as V)), outside = fp ? outsidePoints(fp, toLocal, STEP_M) : [];
+  const all = [[x, y] as V, ...rings.flat(), ...outside];
   await store.ensureRelief([Math.min(...all.map(p => p[0])) - 20, Math.min(...all.map(p => p[1])) - 20, Math.max(...all.map(p => p[0])) + 20, Math.max(...all.map(p => p[1])) + 20]);
   let b0 = Infinity; for (const dx of [-3, 0, 3]) for (const dy of [-3, 0, 3]) b0 = Math.min(b0, store.surface.ground(x + dx, y + dy));
   const inside = (px: number, py: number) => rings.some(r => { let o = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > py) !== (yj > py) && px < (xj - xi) * (py - yi) / (yj - yi) + xi) o = !o; } return o; });
-  const pts: [number, number, number][] = [];
+  const pts = outside.map(([px, py]) => [px - x, py - y, store.surface.ground(px, py)] as [number, number, number]);
   for (const r of rings) {
     const side = r.reduce((a, p, i) => a + p[0] * r[(i + 1) % r.length][1] - r[(i + 1) % r.length][0] * p[1], 0) > 0 ? 1 : -1;
     for (let i = 0; i < r.length; i++) {
@@ -52,8 +59,10 @@ for (const s of specs) {
     }
   }
   if (pts.length < 8) { bare++; continue; }
+  if (fp) traced++;
   // By id: the two halves of the Hoofdweg block share one anchor. Use the longer footprint axis so east-west rows qualify.
-  groups.set(s.id, { anchor, pands: s.suppressOsmIds?.length ?? 1, len: Math.max(s.footprint.lengthMetres, s.footprint.widthMetres ?? 0), b0, pts });
+  // One traced on its own outline is a landmark, not a row: it is lifted level, its cornice never follows the street.
+  groups.set(s.id, { anchor, pands: fp ? 1 : s.suppressOsmIds?.length ?? 1, len: Math.max(s.footprint.lengthMetres, s.footprint.widthMetres ?? 0), b0, pts });
 }
 /** Share of the walls the ground stands over DEEP_M above the floor (buried), and as far under it (hanging). */
 const shares = (over: number[]): [number, number] => [over.filter(v => v > DEEP_M).length / over.length, over.filter(v => v < -DEEP_M).length / over.length];
@@ -102,7 +111,7 @@ for (const [key, g] of [...groups].sort((a, b) => a[0] < b[0] ? -1 : 1)) {
   after.push(...use);
 }
 const dist = (v: number[]) => [2, 1, 0.5, 0.3, 0.1, -0.1, -0.3, -0.5, -1].map(t => `${t > 0 ? '>' : '<'}${t} m ${(100 * v.filter(w => t > 0 ? w > t : w < t).length / v.length).toFixed(1)} %`).join(', ');
-console.log(`${groups.size} models in the ring with a footprint (${bare} models without one, not measured), ${before.length} wall samples`);
+console.log(`${groups.size} models in the ring measured, ${traced} of them on their own outline (${bare} left out: bridges, and monuments under 2.5 m), ${before.length} wall samples`);
 console.log(`ground over the floor, before: ${dist(before)}\n                        after: ${dist(after)}`);
 console.log(`${sunk} models with over ${BURIED_SHARE * 100} % of their walls over ${DEEP_M} m under the ground: ${sunk - left} moved, ${left} left as they are`);
 for (const r of rest) console.log(`  ${r}`);

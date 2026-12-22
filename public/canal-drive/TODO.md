@@ -118,7 +118,8 @@ Free for Antigravity:
     Van Gogh Museum, EYE, De Kleine Komedie. De Hallen still lacks the brick piers and iron fence round its yard (outside the pand,
     2025 photos) and its walls towards the Kinkerstraat and the Ten Katestraat are plain. Stadsschouwburg, Paradiso, De Papegaai, the
     Beurs' Beursplein side and the Carrousel casino are done (HISTORY).
-    The Beurs' Beursstraat side and its short north end still have the old window grid (the Damrak front is done). The cruise terminal
+    The Beurs' Beursstraat side and its short north end still have the old window grid (the Damrak front is done). The model is at its size limit (499 of 500 KB), so that side needs a second
+    model or a lighter Damrak front; photos of all of it are in recording_2025-07-03_03-29-47_02715 to 02741. The cruise terminal
     and the Mövenpick hotel on Piet Heinkade are done too; the low restaurant pavilion before them (sloping dark roof in the photos) is still a brick box.
 16. **Low-poly leftovers** on existing models: see "Low-poly landmark upgrade: what is left" (Lane K Kinkerstraat
     kit fix, "still unlike the photo" list).
@@ -132,8 +133,9 @@ Free for Antigravity:
 
 ## Hand-built models in the ground: what is left (updated 2026-12-20)
 
-- 78 models still have over 30 % of their walls more than 0.3 m under the drawn ground (down from 94/95 after #530 in Wave 8; 68 models moved, up from 51; `stage-model-bases.ts` lists why each is left).
-- 261 models in the ring have no footprint and were not measured.
+- 105 models of 908 still have over 30 % of their walls more than 0.3 m under the drawn ground (83 moved; more than the 78 of 2026-12-20 because 234 more are measured; `stage-model-bases.ts` lists why each is left).
+- Models without a catalogue footprint are measured on their own outline since 2026-12-22 (234 of them, 15 lifted). The 22 of those still low are the ones where one lift for
+  the whole building leaves another side hanging (mondriaan-tower, rembrandt-tower, the-movies, koivistokade-24, madame-tussauds): they need a floor per street side, as Het Veem has.
 - Seen in street frames: the 18 most-moved of the initial 51, before and after for 15 (not de-ceuvel, prins-hendrikkade-96-107, wittenburgergracht-5-71), plus #530's 17 newly moved bases.
 ## Paving still under a bridge's grey top (updated 2026-12-20)
 
@@ -1462,9 +1464,6 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - The low NW wing with the roof car park is a separate shell and isn't modelled.
   - Some windows are dropped at the joins between wall pieces.
 - **Bos en Lommerplein 281–307** (41 m offices, ride-visibility rank 56) is still unidentified; a brief and inventory were left untracked in the big-zuid-west lane worktree.
-- **Sunken models nobody measures (P1, 2026-12-22):** `stage-model-bases.ts` skips the 261 models inside the ring that have no `buildingFootprint`. Het Veem was one: its
-  stairs and cellar windows were a metre under the pavement. Take the outline from the model or its pand, then run `npm run stage:model-bases`. The staged file is
-  also stale by two models (hamer-en-bouwershofje, hugo-de-vries-laboratorium).
 - **Upright signs of CREA and Zaal 100:** `verticalLettering` still draws dots; use `letter-outlines.ts`.
 - **krasnapolsky:** switched on (2026-12-22, HISTORY); it shows once the world cells at 52.3727,4.8947 are compiled. Still plain shell: the Sint Jansstraat alley, the Pijlsteeg, the courtyards, 34 m of painted 19th-century Damstraat fronts and the buff-brick corner on the Oudezijds Voorburgwal.
 - **sint-jacob-plantage:** the corner balconies are drawn straight; there are no mansard dormers or roof terraces.

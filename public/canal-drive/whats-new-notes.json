@@ -3,6 +3,45 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Fifteen landmarks stand on the pavement again",
+      "text": "Huis Marseille, the H'ART Museum, the Bijenkorf and twelve others had sunk into their streets, by up to a metre. Each one now stands at the height of the pavement in front of it, so the lowest steps and the foot of the walls are back.",
+      "where": [
+        4.88502,
+        52.36766
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-lifted-huis-marseille-before.jpg",
+          "alt": "A stone front whose stairs start halfway in the pavement",
+          "caption": "Huis Marseille — Before",
+          "guard": {
+            "target": [
+              0.18,
+              0.04,
+              0.26,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-lifted-huis-marseille-after.jpg",
+          "alt": "The same front with its lowest steps on the pavement",
+          "caption": "Huis Marseille — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-lifted-hart-museum-before.jpg",
+          "alt": "A long brick front without a visible foot",
+          "caption": "H'ART Museum — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-lifted-hart-museum-after.jpg",
+          "alt": "The same front with its stone foot above the pavement",
+          "caption": "H'ART Museum — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The back of Escape on the Amstel has a real front",
       "text": "The club on the Rembrandtplein reaches all the way to the Amstel, and its brick front there is now in the game: a wide band of glass over the stage door, a pointed bay up each side, concrete porches and a deep eave.",
       "where": [

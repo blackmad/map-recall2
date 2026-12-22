@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Fifteen landmarks lifted out of the pavement (2026-12-22)
+
+- A hand-built model stands on the lowest ground near its centre, often a garden or a courtyard, so its doors can end up under the street.
+  `stage-model-bases.ts` lifts such models, but only measured the ones with a footprint in the catalogue. The oldest and best-known landmarks have none.
+- `scripts/own-ground/modelOutline.ts` reads the outline off the model itself, seen from above, courtyards left out. 234 more models are measured, 15 of them are
+  lifted by 9 cm to 97 cm: Huis Marseille, H'ART Museum, the Bijenkorf, KattenKabinet, Rialto, Scheltema, Willet-Holthuysen, OCCII and others.
+- A single landmark is only ever lifted level. The slope fit is for rows of houses; on a theatre it tilted the cornice.
+- Bridges are left out: they stand on their banks.
+
 ## Escape: the back on the Amstel (2026-12-22)
 
 - `scripts/landmarks/escape-amstel-front.ts`: a brick front of 16 m with concrete dressings, which was a blank white wall in the model. Low block with
