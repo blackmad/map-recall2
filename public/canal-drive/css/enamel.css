@@ -134,8 +134,6 @@
 .enamel-brand {
   font-family: var(--font-plaque);
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 /* Copper stamp shared stops — ink colour is product-local (dark vs white). */
@@ -197,7 +195,6 @@
     min-height: 40px;
     padding: 4px 2px;
     font-size: 11px;
-    letter-spacing: 0.04em;
   }
 }
 

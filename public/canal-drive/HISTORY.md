@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## Map Quest, My progress, Buildings and What's New in the ride's look (2026-12-22)
+
+Same rules as `css/ui.css`: sentence case, Barlow for titles, one flat copper button, 6 px controls and 10 px cards. What's New had its own palette
+(slate ink, rust, Georgia, a dark mode no other page has); it now reads the tokens of `css/enamel.css`. The landing page belongs to the homepage
+work and is not in this change.
+
 ## The start map was inside its own haze (2026-12-22)
 
 The start flight looks straight down from up to 4 km. The draw limit (`engine/drawLimit.ts`) makes the haze opaque at 2.8 km of eye distance unless
