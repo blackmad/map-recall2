@@ -116,6 +116,7 @@ import {buildNieuwendammerdijkBeginNoord1, buildNieuwendammerdijkBeginNoord2, bu
 import {buildSchellingwouderdijk1, buildSchellingwouderdijk2, buildSchellingwouderdijk3, buildSchellingwouderdijk4} from './schellingwouderdijk-west-builder';
 import {buildSchellingwouderdijk5, buildSchellingwouderdijk6, buildSchellingwouderdijk7, buildSchellingwouderdijk8} from './schellingwouderdijk-midden-builder';
 import {buildSchellingwouderdijk10, buildSchellingwouderdijk11, buildSchellingwouderdijk12, buildSchellingwouderdijk13, buildSchellingwouderdijk14, buildSchellingwouderdijk15, buildSchellingwouderdijk16, buildSchellingwouderdijk17, buildSchellingwouderdijk9} from './schellingwouderdijk-oost-builder';
+import {buildMarnixstraat1980, buildMarnixstraat1994Noord, buildMarnixstraat1994Zuid, buildMarnixstraat1996Noord, buildMarnixstraat1996Zuid, buildMarnixstraat1998Hoek, buildMarnixstraat1998Noord, buildMarnixstraat1998Zuid} from './marnixstraat-1980-1999-builder';
 import {buildZeeburgerdijkToren} from './zeeburgerdijk-toren-builder';
 import {buildZeeburgerdijkRijen} from './zeeburgerdijk-rijen-builder';
 import {buildZeeburgerdijk59109} from './zeeburgerdijk-59-109-builder';
@@ -2055,6 +2056,14 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='schellingwouderdijk-15')buildSchellingwouderdijk15(helpers);
     else if(id==='schellingwouderdijk-16')buildSchellingwouderdijk16(helpers);
     else if(id==='schellingwouderdijk-17')buildSchellingwouderdijk17(helpers);
+    else if(id==='marnixstraat-1980')buildMarnixstraat1980(helpers);
+    else if(id==='marnixstraat-1994-noord')buildMarnixstraat1994Noord(helpers);
+    else if(id==='marnixstraat-1994-zuid')buildMarnixstraat1994Zuid(helpers);
+    else if(id==='marnixstraat-1996-noord')buildMarnixstraat1996Noord(helpers);
+    else if(id==='marnixstraat-1996-zuid')buildMarnixstraat1996Zuid(helpers);
+    else if(id==='marnixstraat-1998-noord')buildMarnixstraat1998Noord(helpers);
+    else if(id==='marnixstraat-1998-zuid')buildMarnixstraat1998Zuid(helpers);
+    else if(id==='marnixstraat-1998-hoek')buildMarnixstraat1998Hoek(helpers);
     else if(id==='zeeburgerdijk-toren')buildZeeburgerdijkToren(helpers);
     else if(id==='zeeburgerdijk-59-109')buildZeeburgerdijk59109(w,d,helpers);
     else if(id==='prins-hendrikkade-96-107')buildPrinsHendrikkade96107(w,d,helpers);

@@ -1,5 +1,5 @@
 {
-  "toolchain": "1fa3e4e71d9d554e6109ecbc642ddd14aca5a0a8c74f344513f547d310d90190",
+  "toolchain": "389530f5ef78cf0c33d97997f8b26ec5c963b29fd38be7f4fcd1038325b5ca51",
   "models": {
     "abn-amro-hoofdkantoor": "7c4d295be5942aea3f67bb7e27173678ee012e79581cd7a1435885812e58482d",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -556,6 +556,14 @@
     "mama-baranka": "adbc107a8b234f4e249775ccfab6ecdb141f437a31c38a818b62aa3505384c05",
     "marinekazerne-kattenburgerstraat": "f32b598892cbed062b4b3967d485cd3dc83f9a4498691b38e5f57802b9f4a4f9",
     "marnixbad": "d6d863bae01ef1682ff8fd60ef0cebd283de76efca738a7e92d1fa3bb37e18ae",
+    "marnixstraat-1980": "06237a5df43ad08960f3877ecc42bbb8be1f322865cf64a4414663a8ee76caa0",
+    "marnixstraat-1994-noord": "78d3db15c29509f4ec23116435d8432b205e82deab6fbb7008b638c50c4c815e",
+    "marnixstraat-1994-zuid": "193643e28eb4792f908b2c8639ae4fbdca66f08313869df1916684f25a752b43",
+    "marnixstraat-1996-noord": "46930d2ed734f5fa2fd0192c5b0a54d98cb9fa6b528d056cc42821a2e4912553",
+    "marnixstraat-1996-zuid": "751b980bc1a516bbd02c8f9560f39d8eedfa971d3ac45316df0b0ee8bb63c659",
+    "marnixstraat-1998-hoek": "3143f3d8c2c3b162e7e1af26a695ff56f1bec7c29ee1abb5e9d820e957cc991d",
+    "marnixstraat-1998-noord": "d049e12c0c3bed92715447007ec0254a2d165df7258f068f99aed3f8b8dc7ef5",
+    "marnixstraat-1998-zuid": "433331d4a29f6e075d044a72f0d97f5f270942fc8b31fdfcd9799a08e311d769",
     "mauritskade-61": "16714b36fe8fdb211a57196513f571369c2e805645cab951ffd9d79e75c03763",
     "max-euwe-centrum": "769b51bfa720d6acd3ffb22018de76e9771d762c0109079b71ac0876dcb58fa2",
     "mediamatic": "19fe1728d59579870dc86eac5379681c5493aff3f93fc4fac7d572f55d9ffe18",

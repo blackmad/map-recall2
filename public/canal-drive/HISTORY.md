@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## Marnixstraat: the long row of 1980 to 1999, both sides (2026-12-22)
+
+Count 19,099 → 19,125. Eight models `marnixstraat-1980` to `marnixstraat-1998-hoek`, 26 buildings, all in `marnixstraat-1980-1999-builder.ts`: brick towers between green
+stair fronts, brown fronts under a wide flat eave with orange garden sides, pairs with a pointed grey bay and a tipping roof, red blocks with a striped attic, and three old houses.
+
+- **One building is a few `slice` calls:** a stretch along the street and a depth, with windows listed as seen from the street (`w`) and from the garden (`e`).
+  A design is one function (`front94`, `back94`, `pair96`, `block98`) that the next building calls with shifted windows.
+- **Both sides are read from photos:** the street in January 2020, the canal side from the boat in February 2023 and December 2024.
+- **Trim stands 5 cm proud:** `slab` counts its depth from where it starts, so a strip that starts inside the wall needs that much more (it flickered otherwise).
+- **Top flats behind a gutter** get a `ribbon` of equal panes that ends 20 cm under the tipping roof.
+- **Guessed:** doors behind shop glass, the end walls against neighbours.
+- **Not live:** the shop fronts are plain glass; which shops open is a separate choice.
+
 ## Schellingwouderdijk: 109 dyke houses from their photos (2026-12-22)
 
 Count 18,990 → 19,099. `schellingwouderdijk-1` to `-17`, five to eight houses a model, in `-west-builder.ts` (1 to 4), `-midden-builder.ts` (5 to 8) and

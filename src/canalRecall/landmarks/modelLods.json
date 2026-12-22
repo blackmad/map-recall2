@@ -13290,5 +13290,109 @@
    "triangles": 255,
    "cap": 500
   }
+ },
+ "marnixstraat-1980": {
+  "sourceHash": "52869e315d0f68f5",
+  "buildVersion": 2,
+  "bytes": 50356,
+  "triangles": 2648,
+  "lod2": {
+   "sourceHash": "52869e315d0f68f5",
+   "buildVersion": 6,
+   "bytes": 12232,
+   "triangles": 449,
+   "cap": 450
+  }
+ },
+ "marnixstraat-1994-zuid": {
+  "sourceHash": "bd39d871067cb9bb",
+  "buildVersion": 2,
+  "bytes": 40936,
+  "triangles": 1990,
+  "lod2": {
+   "sourceHash": "bd39d871067cb9bb",
+   "buildVersion": 6,
+   "bytes": 12304,
+   "triangles": 450,
+   "cap": 450
+  }
+ },
+ "marnixstraat-1996-noord": {
+  "sourceHash": "cd7a31838b4ad978",
+  "buildVersion": 2,
+  "bytes": 57360,
+  "triangles": 3031,
+  "lod2": {
+   "sourceHash": "cd7a31838b4ad978",
+   "buildVersion": 6,
+   "bytes": 13756,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "marnixstraat-1996-zuid": {
+  "sourceHash": "414d5143a8563351",
+  "buildVersion": 2,
+  "bytes": 61796,
+  "triangles": 3312,
+  "lod2": {
+   "sourceHash": "414d5143a8563351",
+   "buildVersion": 6,
+   "bytes": 13904,
+   "triangles": 499,
+   "cap": 500
+  }
+ },
+ "marnixstraat-1998-noord": {
+  "sourceHash": "34e1709dfa2229d3",
+  "buildVersion": 2,
+  "bytes": 80136,
+  "triangles": 4882,
+  "lod2": {
+   "sourceHash": "34e1709dfa2229d3",
+   "buildVersion": 6,
+   "bytes": 15468,
+   "triangles": 549,
+   "cap": 550
+  }
+ },
+ "marnixstraat-1998-zuid": {
+  "sourceHash": "58047ad1908ac43d",
+  "buildVersion": 2,
+  "bytes": 53152,
+  "triangles": 2908,
+  "lod2": {
+   "sourceHash": "58047ad1908ac43d",
+   "buildVersion": 6,
+   "bytes": 13476,
+   "triangles": 450,
+   "cap": 450
+  }
+ },
+ "marnixstraat-1998-hoek": {
+  "sourceHash": "540fdbb3575294a7",
+  "buildVersion": 2,
+  "bytes": 58640,
+  "triangles": 3338,
+  "lod2": {
+   "sourceHash": "540fdbb3575294a7",
+   "buildVersion": 6,
+   "bytes": 14000,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "marnixstraat-1994-noord": {
+  "sourceHash": "db97bd05b3c87572",
+  "buildVersion": 2,
+  "bytes": 64548,
+  "triangles": 3593,
+  "lod2": {
+   "sourceHash": "db97bd05b3c87572",
+   "buildVersion": 6,
+   "bytes": 14596,
+   "triangles": 598,
+   "cap": 600
+  }
  }
 }

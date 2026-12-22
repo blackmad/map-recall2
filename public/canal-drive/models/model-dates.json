@@ -7981,6 +7981,126 @@
       "version": "9cd8eb4ab7f8271b",
       "dateSource": "asset-update"
     },
+    "marnixstraat-1980": {
+      "updatedAt": "2026-12-22T22:27:12.542Z",
+      "version": "52869e315d0f68f5",
+      "dateSource": "asset-update"
+    },
+    "marnixstraat-1980.lod1": {
+      "updatedAt": "2026-12-22T22:34:29.798Z",
+      "version": "04795a1cc65cc4f8",
+      "dateSource": "asset-update"
+    },
+    "marnixstraat-1980.lod2": {
+      "updatedAt": "2026-12-22T22:34:31.074Z",
+      "version": "1694f36086ddf6cb",
+      "dateSource": "asset-update"
+    },
+    "marnixstraat-1994-noord": {
+      "updatedAt": "2026-12-22T22:41:23.326Z",
+      "version": "db97bd05b3c87572",
+      "dateSource": "asset-update"
+    },
+    "marnixstraat-1994-noord.lod1": {
+      "updatedAt": "2026-12-22T22:34:30.438Z",
+      "version": "1eb674397128042d",
+      "dateSource": "asset-update"
+    },
+    "marnixstraat-1994-noord.lod2": {
+      "updatedAt": "2026-12-22T22:34:34.150Z",
+      "version": "830535494ccb2e4a",
+      "dateSource": "asset-update"
+    },
+    "marnixstraat-1994-zuid": {
+      "updatedAt": "2026-12-22T22:41:31.982Z",
+      "version": "bd39d871067cb9bb",
+      "dateSource": "asset-update"
+    },
+    "marnixstraat-1994-zuid.lod1": {
+      "updatedAt": "2026-12-22T22:34:29.894Z",
+      "version": "28ba6687444243e3",
+      "dateSource": "asset-update"
+    },
+    "marnixstraat-1994-zuid.lod2": {
+      "updatedAt": "2026-12-22T22:34:31.378Z",
+      "version": "fdc5495c41a1a3f6",
+      "dateSource": "asset-update"
+    },
+    "marnixstraat-1996-noord": {
+      "updatedAt": "2026-12-22T22:41:41.094Z",
+      "version": "cd7a31838b4ad978",
+      "dateSource": "asset-update"
+    },
+    "marnixstraat-1996-noord.lod1": {
+      "updatedAt": "2026-12-22T22:34:29.982Z",
+      "version": "d6ef4d17f2e495fe",
+      "dateSource": "asset-update"
+    },
+    "marnixstraat-1996-noord.lod2": {
+      "updatedAt": "2026-12-22T22:34:31.778Z",
+      "version": "fb3885b18fae94b0",
+      "dateSource": "asset-update"
+    },
+    "marnixstraat-1996-zuid": {
+      "updatedAt": "2026-12-22T22:41:50.438Z",
+      "version": "414d5143a8563351",
+      "dateSource": "asset-update"
+    },
+    "marnixstraat-1996-zuid.lod1": {
+      "updatedAt": "2026-12-22T22:34:30.066Z",
+      "version": "948e691a3ea2070e",
+      "dateSource": "asset-update"
+    },
+    "marnixstraat-1996-zuid.lod2": {
+      "updatedAt": "2026-12-22T22:34:32.262Z",
+      "version": "e505486c53008d5f",
+      "dateSource": "asset-update"
+    },
+    "marnixstraat-1998-hoek": {
+      "updatedAt": "2026-12-22T22:42:18.082Z",
+      "version": "540fdbb3575294a7",
+      "dateSource": "asset-update"
+    },
+    "marnixstraat-1998-hoek.lod1": {
+      "updatedAt": "2026-12-22T22:34:30.346Z",
+      "version": "d71d3864e1a40c24",
+      "dateSource": "asset-update"
+    },
+    "marnixstraat-1998-hoek.lod2": {
+      "updatedAt": "2026-12-22T22:34:33.650Z",
+      "version": "6076688eddc08df8",
+      "dateSource": "asset-update"
+    },
+    "marnixstraat-1998-noord": {
+      "updatedAt": "2026-12-22T22:41:59.966Z",
+      "version": "34e1709dfa2229d3",
+      "dateSource": "asset-update"
+    },
+    "marnixstraat-1998-noord.lod1": {
+      "updatedAt": "2026-12-22T22:34:30.162Z",
+      "version": "fce024db82cae923",
+      "dateSource": "asset-update"
+    },
+    "marnixstraat-1998-noord.lod2": {
+      "updatedAt": "2026-12-22T22:34:32.954Z",
+      "version": "21d74586c89869c8",
+      "dateSource": "asset-update"
+    },
+    "marnixstraat-1998-zuid": {
+      "updatedAt": "2026-12-22T22:42:09.202Z",
+      "version": "58047ad1908ac43d",
+      "dateSource": "asset-update"
+    },
+    "marnixstraat-1998-zuid.lod1": {
+      "updatedAt": "2026-12-22T22:34:30.258Z",
+      "version": "ac224401efcbf7e3",
+      "dateSource": "asset-update"
+    },
+    "marnixstraat-1998-zuid.lod2": {
+      "updatedAt": "2026-12-22T22:34:33.262Z",
+      "version": "38e5af2555fabf68",
+      "dateSource": "asset-update"
+    },
     "mauritskade-61": {
       "updatedAt": "2026-11-15T22:56:39.817Z",
       "version": "0a28c8c3db29a13f",
@@ -11602,8 +11722,8 @@
       "dateSource": "asset-update"
     },
     "schellingwouderdijk-11.lod1": {
-      "updatedAt": "2026-12-22T22:08:52.666Z",
-      "version": "0008a4866ff25bc4",
+      "updatedAt": "2026-12-22T22:14:09.350Z",
+      "version": "da42dc88d53695eb",
       "dateSource": "asset-update"
     },
     "schellingwouderdijk-11.lod2": {
@@ -11692,8 +11812,8 @@
       "dateSource": "asset-update"
     },
     "schellingwouderdijk-17.lod2": {
-      "updatedAt": "2026-12-22T22:08:58.762Z",
-      "version": "922d035470fee522",
+      "updatedAt": "2026-12-22T22:14:10.310Z",
+      "version": "b7f9917222a3e79a",
       "dateSource": "asset-update"
     },
     "schellingwouderdijk-2": {

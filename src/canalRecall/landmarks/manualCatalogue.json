@@ -323360,5 +323360,1704 @@
     ]
    ]
   }
+ },
+ {
+  "id": "marnixstraat-1980",
+  "name": "Marnixstraat: three blocks of 1980 with green stair fronts",
+  "modelUrl": "./models/marnixstraat-1980.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012168725",
+   "NL.IMBAG.Pand.0363100012168724",
+   "NL.IMBAG.Pand.0363100012172807"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88261598,
+    52.38361259
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 46.9,
+   "widthMetres": 28.6
+  },
+  "surveyed": {
+   "anchor": [
+    4.88261598,
+    52.38361259
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012168725 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1980,
+  "materialOverrides": {
+   "brick": "#6d5449",
+   "stone": "#e9e5da",
+   "bronze": "#2b2d31",
+   "slate": "#4f4f50",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#6c6f6e",
+   "green": "#2f6b57",
+   "blue": "#2c4a6e"
+  },
+  "attribution": {
+   "title": "Marnixstraat: three blocks of 1980 with green stair fronts",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8826609,
+       52.3836734
+      ],
+      [
+       4.8825972,
+       52.3836885
+      ],
+      [
+       4.8825677,
+       52.383642
+      ],
+      [
+       4.8825692,
+       52.3836416
+      ],
+      [
+       4.8825591,
+       52.3836258
+      ],
+      [
+       4.8825576,
+       52.3836262
+      ],
+      [
+       4.8825526,
+       52.3836182
+      ],
+      [
+       4.8825348,
+       52.3835903
+      ],
+      [
+       4.8825166,
+       52.3835616
+      ],
+      [
+       4.8826889,
+       52.3835206
+      ],
+      [
+       4.8827075,
+       52.3835497
+      ],
+      [
+       4.8827257,
+       52.3835782
+      ],
+      [
+       4.8827699,
+       52.3836475
+      ],
+      [
+       4.8826609,
+       52.3836734
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8826889,
+       52.3835206
+      ],
+      [
+       4.8825166,
+       52.3835616
+      ],
+      [
+       4.8825157,
+       52.3835602
+      ],
+      [
+       4.882488,
+       52.3835165
+      ],
+      [
+       4.8824895,
+       52.3835161
+      ],
+      [
+       4.8824886,
+       52.3835146
+      ],
+      [
+       4.8824795,
+       52.3835003
+      ],
+      [
+       4.882478,
+       52.3835006
+      ],
+      [
+       4.882436,
+       52.3834346
+      ],
+      [
+       4.882608,
+       52.3833937
+      ],
+      [
+       4.8826271,
+       52.3834238
+      ],
+      [
+       4.8826445,
+       52.3834509
+      ],
+      [
+       4.8826889,
+       52.3835206
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8825892,
+       52.3833644
+      ],
+      [
+       4.8825992,
+       52.3833799
+      ],
+      [
+       4.882608,
+       52.3833937
+      ],
+      [
+       4.882436,
+       52.3834346
+      ],
+      [
+       4.8823949,
+       52.3833697
+      ],
+      [
+       4.8823964,
+       52.3833693
+      ],
+      [
+       4.8823863,
+       52.3833534
+      ],
+      [
+       4.8823835,
+       52.3833541
+      ],
+      [
+       4.8823613,
+       52.3833188
+      ],
+      [
+       4.8823537,
+       52.3833066
+      ],
+      [
+       4.8823699,
+       52.3833028
+      ],
+      [
+       4.8823707,
+       52.383304
+      ],
+      [
+       4.8825266,
+       52.3832669
+      ],
+      [
+       4.8825274,
+       52.383267
+      ],
+      [
+       4.8825384,
+       52.3832847
+      ],
+      [
+       4.8825719,
+       52.3833372
+      ],
+      [
+       4.8825892,
+       52.3833644
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "marnixstraat-1994-noord",
+  "name": "Marnixstraat: the orange tower and the shops under a flat eave",
+  "modelUrl": "./models/marnixstraat-1994-noord.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012173745",
+   "NL.IMBAG.Pand.0363100012184744",
+   "NL.IMBAG.Pand.0363100012168722"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88243011,
+    52.38321038
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 63.4,
+   "widthMetres": 34.9
+  },
+  "surveyed": {
+   "anchor": [
+    4.88243011,
+    52.38321038
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012173745 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1994,
+  "materialOverrides": {
+   "brick": "#6a5a52",
+   "stone": "#e9e5da",
+   "bronze": "#2b2d31",
+   "slate": "#4f4f50",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#6c6f6e",
+   "concrete": "#b9b8b3",
+   "ochre": "#b8845c"
+  },
+  "attribution": {
+   "title": "Marnixstraat: the orange tower and the shops under a flat eave",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8825199,
+       52.3831494
+      ],
+      [
+       4.8824617,
+       52.3831755
+      ],
+      [
+       4.8824748,
+       52.3831966
+      ],
+      [
+       4.882511,
+       52.3831882
+      ],
+      [
+       4.8825227,
+       52.3832067
+      ],
+      [
+       4.8825197,
+       52.3832073
+      ],
+      [
+       4.8825373,
+       52.3832354
+      ],
+      [
+       4.8825107,
+       52.3832417
+      ],
+      [
+       4.8825266,
+       52.3832669
+      ],
+      [
+       4.8823707,
+       52.383304
+      ],
+      [
+       4.8823699,
+       52.3833028
+      ],
+      [
+       4.8823359,
+       52.3832487
+      ],
+      [
+       4.8823368,
+       52.3832483
+      ],
+      [
+       4.8823283,
+       52.3832349
+      ],
+      [
+       4.8823132,
+       52.3832411
+      ],
+      [
+       4.8823122,
+       52.3832409
+      ],
+      [
+       4.8822698,
+       52.3831737
+      ],
+      [
+       4.8822812,
+       52.383171
+      ],
+      [
+       4.8825007,
+       52.3831192
+      ],
+      [
+       4.8825051,
+       52.3831181
+      ],
+      [
+       4.8825238,
+       52.3831476
+      ],
+      [
+       4.8825199,
+       52.3831494
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8822163,
+       52.3830885
+      ],
+      [
+       4.8821947,
+       52.383055
+      ],
+      [
+       4.8821929,
+       52.3830522
+      ],
+      [
+       4.8821982,
+       52.3830509
+      ],
+      [
+       4.8824236,
+       52.3829977
+      ],
+      [
+       4.8824283,
+       52.3829966
+      ],
+      [
+       4.882463,
+       52.3830515
+      ],
+      [
+       4.8825051,
+       52.3831181
+      ],
+      [
+       4.8825007,
+       52.3831192
+      ],
+      [
+       4.8822812,
+       52.383171
+      ],
+      [
+       4.8822698,
+       52.3831737
+      ],
+      [
+       4.8822321,
+       52.3831136
+      ],
+      [
+       4.882232,
+       52.3831136
+      ],
+      [
+       4.8822318,
+       52.3831135
+      ],
+      [
+       4.8822317,
+       52.3831134
+      ],
+      [
+       4.8822316,
+       52.3831134
+      ],
+      [
+       4.8822314,
+       52.3831133
+      ],
+      [
+       4.8822313,
+       52.3831132
+      ],
+      [
+       4.8822312,
+       52.3831132
+      ],
+      [
+       4.8822312,
+       52.3831131
+      ],
+      [
+       4.8822311,
+       52.383113
+      ],
+      [
+       4.882231,
+       52.3831129
+      ],
+      [
+       4.882231,
+       52.3831128
+      ],
+      [
+       4.882231,
+       52.3831127
+      ],
+      [
+       4.882231,
+       52.3831126
+      ],
+      [
+       4.882231,
+       52.3831125
+      ],
+      [
+       4.882231,
+       52.3831124
+      ],
+      [
+       4.8822172,
+       52.38309
+      ],
+      [
+       4.882217,
+       52.3830899
+      ],
+      [
+       4.8822168,
+       52.3830898
+      ],
+      [
+       4.8822167,
+       52.3830898
+      ],
+      [
+       4.8822166,
+       52.3830897
+      ],
+      [
+       4.8822165,
+       52.3830896
+      ],
+      [
+       4.8822164,
+       52.3830895
+      ],
+      [
+       4.8822163,
+       52.3830894
+      ],
+      [
+       4.8822162,
+       52.3830893
+      ],
+      [
+       4.8822162,
+       52.3830891
+      ],
+      [
+       4.8822162,
+       52.383089
+      ],
+      [
+       4.8822162,
+       52.3830889
+      ],
+      [
+       4.8822161,
+       52.3830889
+      ],
+      [
+       4.8822162,
+       52.3830888
+      ],
+      [
+       4.8822162,
+       52.3830887
+      ],
+      [
+       4.8822162,
+       52.3830886
+      ],
+      [
+       4.8822163,
+       52.3830885
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8824283,
+       52.3829966
+      ],
+      [
+       4.8824236,
+       52.3829977
+      ],
+      [
+       4.8821982,
+       52.3830509
+      ],
+      [
+       4.8821929,
+       52.3830522
+      ],
+      [
+       4.8821567,
+       52.3829948
+      ],
+      [
+       4.8821565,
+       52.3829946
+      ],
+      [
+       4.8821565,
+       52.3829943
+      ],
+      [
+       4.8821565,
+       52.3829941
+      ],
+      [
+       4.8821566,
+       52.3829938
+      ],
+      [
+       4.8821568,
+       52.3829936
+      ],
+      [
+       4.8821424,
+       52.3829709
+      ],
+      [
+       4.882142,
+       52.3829708
+      ],
+      [
+       4.8821417,
+       52.3829706
+      ],
+      [
+       4.8821414,
+       52.3829704
+      ],
+      [
+       4.8821412,
+       52.3829702
+      ],
+      [
+       4.8821411,
+       52.3829699
+      ],
+      [
+       4.8820813,
+       52.3828754
+      ],
+      [
+       4.8820814,
+       52.3828742
+      ],
+      [
+       4.8820296,
+       52.3827921
+      ],
+      [
+       4.882186,
+       52.3827552
+      ],
+      [
+       4.8821841,
+       52.3827522
+      ],
+      [
+       4.8822621,
+       52.3827337
+      ],
+      [
+       4.8824283,
+       52.3829966
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "marnixstraat-1994-zuid",
+  "name": "Marnixstraat: brown fronts under a flat eave with an orange garden side",
+  "modelUrl": "./models/marnixstraat-1994-zuid.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012172798",
+   "NL.IMBAG.Pand.0363100012172598",
+   "NL.IMBAG.Pand.0363100012172597"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88205444,
+    52.38271752
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 43.6,
+   "widthMetres": 26.1
+  },
+  "surveyed": {
+   "anchor": [
+    4.88205444,
+    52.38271752
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012172798 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1993,
+  "materialOverrides": {
+   "brick": "#6a5a52",
+   "stone": "#e9e5da",
+   "bronze": "#2b2d31",
+   "slate": "#4f4f50",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#6c6f6e",
+   "concrete": "#b9b8b3",
+   "ochre": "#b8845c"
+  },
+  "attribution": {
+   "title": "Marnixstraat: brown fronts under a flat eave with an orange garden side",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.882186,
+       52.3827552
+      ],
+      [
+       4.8820296,
+       52.3827921
+      ],
+      [
+       4.88199,
+       52.3827292
+      ],
+      [
+       4.8819552,
+       52.382674
+      ],
+      [
+       4.8821114,
+       52.3826371
+      ],
+      [
+       4.882186,
+       52.3827552
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8821114,
+       52.3826371
+      ],
+      [
+       4.8819552,
+       52.382674
+      ],
+      [
+       4.8818807,
+       52.382556
+      ],
+      [
+       4.8820369,
+       52.3825191
+      ],
+      [
+       4.8821114,
+       52.3826371
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8820369,
+       52.3825191
+      ],
+      [
+       4.8818807,
+       52.382556
+      ],
+      [
+       4.8818425,
+       52.3824953
+      ],
+      [
+       4.8818286,
+       52.3824733
+      ],
+      [
+       4.8818059,
+       52.3824374
+      ],
+      [
+       4.8818065,
+       52.3824373
+      ],
+      [
+       4.881806,
+       52.3824366
+      ],
+      [
+       4.8819614,
+       52.3823996
+      ],
+      [
+       4.8819623,
+       52.3824011
+      ],
+      [
+       4.8820369,
+       52.3825191
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "marnixstraat-1996-noord",
+  "name": "Marnixstraat: the corner block and two pairs with tilted roofs",
+  "modelUrl": "./models/marnixstraat-1996-noord.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012173278",
+   "NL.IMBAG.Pand.0363100012173276",
+   "NL.IMBAG.Pand.0363100012173373"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88088871,
+    52.38074228
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 50.4,
+   "widthMetres": 34
+  },
+  "surveyed": {
+   "anchor": [
+    4.88088871,
+    52.38074228
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012173278 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1996,
+  "materialOverrides": {
+   "brick": "#73493e",
+   "stone": "#e9e5da",
+   "bronze": "#2b2d31",
+   "slate": "#4f4f50",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#5a636b",
+   "concrete": "#b9b8b3",
+   "pink": "#7a2a28",
+   "sandstone": "#cdb891"
+  },
+  "attribution": {
+   "title": "Marnixstraat: the corner block and two pairs with tilted roofs",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8810239,
+       52.380766
+      ],
+      [
+       4.8810203,
+       52.3807669
+      ],
+      [
+       4.8810144,
+       52.3807749
+      ],
+      [
+       4.8810159,
+       52.3807771
+      ],
+      [
+       4.8808022,
+       52.3808273
+      ],
+      [
+       4.8808007,
+       52.3808251
+      ],
+      [
+       4.8807876,
+       52.3808216
+      ],
+      [
+       4.8807839,
+       52.3808225
+      ],
+      [
+       4.8806883,
+       52.3806705
+      ],
+      [
+       4.8808722,
+       52.3806271
+      ],
+      [
+       4.8809266,
+       52.3806143
+      ],
+      [
+       4.8809285,
+       52.3806139
+      ],
+      [
+       4.8810239,
+       52.380766
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8808722,
+       52.3806271
+      ],
+      [
+       4.8806883,
+       52.3806705
+      ],
+      [
+       4.8806087,
+       52.3805441
+      ],
+      [
+       4.8807929,
+       52.3805007
+      ],
+      [
+       4.8808722,
+       52.3806271
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8807929,
+       52.3805007
+      ],
+      [
+       4.8806087,
+       52.3805441
+      ],
+      [
+       4.8805292,
+       52.3804176
+      ],
+      [
+       4.8807135,
+       52.3803742
+      ],
+      [
+       4.8807929,
+       52.3805007
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "marnixstraat-1996-zuid",
+  "name": "Marnixstraat: four pairs with grey bays and tilted roofs",
+  "modelUrl": "./models/marnixstraat-1996-zuid.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012173372",
+   "NL.IMBAG.Pand.0363100012169399",
+   "NL.IMBAG.Pand.0363100012169398",
+   "NL.IMBAG.Pand.0363100012173178"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88058162,
+    52.3803327
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 60.9,
+   "widthMetres": 34.5
+  },
+  "surveyed": {
+   "anchor": [
+    4.88058162,
+    52.3803327
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012173372 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1996,
+  "materialOverrides": {
+   "brick": "#73493e",
+   "stone": "#e9e5da",
+   "bronze": "#2b2d31",
+   "slate": "#4f4f50",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#5a636b",
+   "concrete": "#b9b8b3",
+   "pink": "#7a2a28",
+   "sandstone": "#cdb891"
+  },
+  "attribution": {
+   "title": "Marnixstraat: four pairs with grey bays and tilted roofs",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8807135,
+       52.3803742
+      ],
+      [
+       4.8805292,
+       52.3804176
+      ],
+      [
+       4.8804497,
+       52.3802912
+      ],
+      [
+       4.8806341,
+       52.3802477
+      ],
+      [
+       4.8807135,
+       52.3803742
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8806341,
+       52.3802477
+      ],
+      [
+       4.8804497,
+       52.3802912
+      ],
+      [
+       4.8803701,
+       52.3801648
+      ],
+      [
+       4.8805548,
+       52.3801213
+      ],
+      [
+       4.8806341,
+       52.3802477
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8805548,
+       52.3801213
+      ],
+      [
+       4.8803701,
+       52.3801648
+      ],
+      [
+       4.8802906,
+       52.3800384
+      ],
+      [
+       4.8804754,
+       52.3799949
+      ],
+      [
+       4.8805548,
+       52.3801213
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8804754,
+       52.3799949
+      ],
+      [
+       4.8802906,
+       52.3800384
+      ],
+      [
+       4.8802751,
+       52.3800138
+      ],
+      [
+       4.880212,
+       52.3799134
+      ],
+      [
+       4.880213,
+       52.3799131
+      ],
+      [
+       4.8802122,
+       52.3799117
+      ],
+      [
+       4.8803805,
+       52.3798738
+      ],
+      [
+       4.880397,
+       52.3798699
+      ],
+      [
+       4.8804754,
+       52.3799949
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "marnixstraat-1998-noord",
+  "name": "Marnixstraat: three old houses and three blocks with a striped attic",
+  "modelUrl": "./models/marnixstraat-1998-noord.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012173177",
+   "NL.IMBAG.Pand.0363100012173176",
+   "NL.IMBAG.Pand.0363100012173175",
+   "NL.IMBAG.Pand.0363100012173174",
+   "NL.IMBAG.Pand.0363100012173179",
+   "NL.IMBAG.Pand.0363100012173255"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.8802557,
+    52.37987995
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 71,
+   "widthMetres": 37.9
+  },
+  "surveyed": {
+   "anchor": [
+    4.8802557,
+    52.37987995
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012173177 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1998,
+  "materialOverrides": {
+   "brick": "#74584a",
+   "stone": "#e9e5da",
+   "bronze": "#2b2d31",
+   "slate": "#4f4f50",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#6b6f70",
+   "concrete": "#b9b8b3",
+   "red": "#82493b",
+   "blue": "#27407a",
+   "pink": "#c0392f"
+  },
+  "attribution": {
+   "title": "Marnixstraat: three old houses and three blocks with a striped attic",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8803805,
+       52.3798738
+      ],
+      [
+       4.8802122,
+       52.3799117
+      ],
+      [
+       4.8802113,
+       52.3799103
+      ],
+      [
+       4.8802101,
+       52.3799106
+      ],
+      [
+       4.8801759,
+       52.3798568
+      ],
+      [
+       4.8803442,
+       52.3798165
+      ],
+      [
+       4.8803805,
+       52.3798738
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8803442,
+       52.3798165
+      ],
+      [
+       4.8801759,
+       52.3798568
+      ],
+      [
+       4.880109,
+       52.3797512
+      ],
+      [
+       4.8802772,
+       52.3797109
+      ],
+      [
+       4.8803442,
+       52.3798165
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8802772,
+       52.3797109
+      ],
+      [
+       4.880109,
+       52.3797512
+      ],
+      [
+       4.8800698,
+       52.3796894
+      ],
+      [
+       4.8802382,
+       52.3796494
+      ],
+      [
+       4.8802772,
+       52.3797109
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8802382,
+       52.3796494
+      ],
+      [
+       4.8800698,
+       52.3796894
+      ],
+      [
+       4.8800424,
+       52.3796461
+      ],
+      [
+       4.8800468,
+       52.3796452
+      ],
+      [
+       4.8800309,
+       52.3796194
+      ],
+      [
+       4.880026,
+       52.3796206
+      ],
+      [
+       4.8799987,
+       52.3795776
+      ],
+      [
+       4.87999,
+       52.3795638
+      ],
+      [
+       4.8801584,
+       52.3795237
+      ],
+      [
+       4.8802382,
+       52.3796494
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8801584,
+       52.3795237
+      ],
+      [
+       4.87999,
+       52.3795638
+      ],
+      [
+       4.8799624,
+       52.3795203
+      ],
+      [
+       4.879967,
+       52.3795195
+      ],
+      [
+       4.879951,
+       52.3794939
+      ],
+      [
+       4.8799464,
+       52.379495
+      ],
+      [
+       4.8799103,
+       52.3794381
+      ],
+      [
+       4.8800787,
+       52.3793981
+      ],
+      [
+       4.8801584,
+       52.3795237
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8800787,
+       52.3793981
+      ],
+      [
+       4.8799103,
+       52.3794381
+      ],
+      [
+       4.8798827,
+       52.3793948
+      ],
+      [
+       4.8798863,
+       52.3793943
+      ],
+      [
+       4.879871,
+       52.3793682
+      ],
+      [
+       4.8798665,
+       52.3793694
+      ],
+      [
+       4.8798305,
+       52.3793124
+      ],
+      [
+       4.8799989,
+       52.3792724
+      ],
+      [
+       4.8800787,
+       52.3793981
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "marnixstraat-1998-zuid",
+  "name": "Marnixstraat: three blocks with blue doors and a striped attic",
+  "modelUrl": "./models/marnixstraat-1998-zuid.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012168354",
+   "NL.IMBAG.Pand.0363100012168313",
+   "NL.IMBAG.Pand.0363100012168304"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.8798359,
+    52.37924228
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 46.4,
+   "widthMetres": 28
+  },
+  "surveyed": {
+   "anchor": [
+    4.8798359,
+    52.37924228
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012168354 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1998,
+  "materialOverrides": {
+   "brick": "#75594b",
+   "stone": "#e9e5da",
+   "bronze": "#2b2d31",
+   "slate": "#4f4f50",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#6b6f70",
+   "concrete": "#b9b8b3",
+   "red": "#82493b",
+   "blue": "#27407a",
+   "pink": "#c0392f"
+  },
+  "attribution": {
+   "title": "Marnixstraat: three blocks with blue doors and a striped attic",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8799989,
+       52.3792724
+      ],
+      [
+       4.8798305,
+       52.3793124
+      ],
+      [
+       4.8798026,
+       52.3792683
+      ],
+      [
+       4.8798079,
+       52.3792671
+      ],
+      [
+       4.8797908,
+       52.3792417
+      ],
+      [
+       4.8797864,
+       52.3792428
+      ],
+      [
+       4.8797509,
+       52.3791868
+      ],
+      [
+       4.8799192,
+       52.3791467
+      ],
+      [
+       4.8799989,
+       52.3792724
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8799192,
+       52.3791467
+      ],
+      [
+       4.8797509,
+       52.3791868
+      ],
+      [
+       4.8797228,
+       52.3791426
+      ],
+      [
+       4.8797271,
+       52.3791416
+      ],
+      [
+       4.8797111,
+       52.3791161
+      ],
+      [
+       4.8797067,
+       52.3791172
+      ],
+      [
+       4.8796711,
+       52.3790611
+      ],
+      [
+       4.8798395,
+       52.3790211
+      ],
+      [
+       4.8799192,
+       52.3791467
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8798395,
+       52.3790211
+      ],
+      [
+       4.8796711,
+       52.3790611
+      ],
+      [
+       4.8796432,
+       52.379017
+      ],
+      [
+       4.8796476,
+       52.379016
+      ],
+      [
+       4.8796314,
+       52.3789905
+      ],
+      [
+       4.879627,
+       52.3789916
+      ],
+      [
+       4.8795915,
+       52.3789354
+      ],
+      [
+       4.8797597,
+       52.3788954
+      ],
+      [
+       4.8798395,
+       52.3790211
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "marnixstraat-1998-hoek",
+  "name": "Marnixstraat: the long red block with sunken balconies and a glass stair",
+  "modelUrl": "./models/marnixstraat-1998-hoek.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012173503"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87949187,
+    52.37871731
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 57.5,
+   "widthMetres": 32.4
+  },
+  "surveyed": {
+   "anchor": [
+    4.87949187,
+    52.37871731
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012173503 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1998,
+  "materialOverrides": {
+   "brick": "#75594b",
+   "stone": "#e9e5da",
+   "bronze": "#2b2d31",
+   "slate": "#4f4f50",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#6b6f70",
+   "concrete": "#b9b8b3",
+   "red": "#82493b",
+   "blue": "#27407a"
+  },
+  "attribution": {
+   "title": "Marnixstraat: the long red block with sunken balconies and a glass stair",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8797597,
+      52.3788954
+     ],
+     [
+      4.8795915,
+      52.3789354
+     ],
+     [
+      4.8795177,
+      52.3788189
+     ],
+     [
+      4.8794734,
+      52.3787494
+     ],
+     [
+      4.8794789,
+      52.3787481
+     ],
+     [
+      4.8794731,
+      52.3787196
+     ],
+     [
+      4.8794637,
+      52.3787219
+     ],
+     [
+      4.8794563,
+      52.3787125
+     ],
+     [
+      4.879451,
+      52.3787137
+     ],
+     [
+      4.8792886,
+      52.3784578
+     ],
+     [
+      4.8794568,
+      52.3784178
+     ],
+     [
+      4.8797597,
+      52.3788954
+     ]
+    ]
+   ]
+  }
  }
 ]
