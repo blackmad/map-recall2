@@ -11,7 +11,11 @@
 - **Buildings that no longer stand** (`check:torn-down`, `scripts/remove-torn-down.ts`, list in `scripts/data/torn-down.json`). 1,372 buildings in our tiles are gone from the
   register: 710 left nothing, 129 stood inside the building that replaced them, 273 are building sites. On 24 aerial photos about 18 plots are bare; the rest is newer than the photo.
   260 are held: the register shows a finished new building there that we do not draw yet.
-- **The grey squares in the sky at the Radioweg** were a hall seen from inside: a street runs through 327 buildings that have no passage. On the board.
+- **Streets through solid buildings** (`check:street-passages`, `seenPassages.ts`, `scripts/find-street-passages.ts`). Grey squares in the sky at the Radioweg were a hall seen from inside. 349 stretches of street
+  run through 176 solid buildings with no passage tag in OpenStreetMap. A street panorama taken inside a building's outline proves the street goes through: 50 buildings, opened by `cut-building-passages.ts`
+  (Meerhuizenstraat, Potvisstraat, Slotermeerlaan, Discusstraat, Burgemeester Stramanweg). The other 126 are on the board.
+- **The split outlines of the false alleys are back** (held out of group 587). The overlap at pand 0363100012099406 was two closing strips on one line, one for each neighbour stacked on the same footprint. `sliverSeams.ts` now
+  draws one strip a mouth: none where a slit hands over to the next pair, none behind another building's wall, the tallest where strips lie on one line.
 
 ## Gaps between houses, office entrances and closed gardens (random ride 6, 2026-12-22)
 

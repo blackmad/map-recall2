@@ -3,6 +3,64 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Streets that run through a building are open",
+      "text": "Some streets ended against a house front although they really go on through an archway. Where the city's own camera car has driven through, the building is open now, with its upper floors over the street. That is so at 50 buildings.",
+      "where": [
+        4.884009,
+        52.422727
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-street-through-before.jpg",
+          "alt": "The street ends at a closed row of houses",
+          "caption": "Potvisstraat — Before",
+          "guard": {
+            "target": [
+              0.45,
+              0.2,
+              0.2,
+              0.33
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-street-through-after.jpg",
+          "alt": "The street goes on through an archway under the upper floors",
+          "caption": "Potvisstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Buildings that were torn down are gone",
+      "text": "1,112 buildings in the game no longer stand, according to the city's building register. Most left an empty plot or a building site, and 129 were drawn inside the building that replaced them.",
+      "where": [
+        4.85968,
+        52.38405
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-torn-down-before.jpg",
+          "alt": "A dark brown block at the end of the street",
+          "caption": "Nieuwpoortstraat — Before",
+          "guard": {
+            "target": [
+              0.48,
+              0.02,
+              0.51,
+              0.47
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-torn-down-after.jpg",
+          "alt": "An empty plot",
+          "caption": "Nieuwpoortstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "New homes no longer stand in green brick",
       "text": "Homes built since 2005 without a colour reading of their own borrowed one from another new building, and some of those readings were shade, not brick. 7,635 buildings came out grey-green. In 48 street photos not one was green, so they now have a brick of their period.",
       "where": [
