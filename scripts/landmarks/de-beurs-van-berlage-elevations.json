@@ -1019,9 +1019,118 @@
       ]
     },
     {
-      "name": "water side",
+      "name": "Oudebrugsteeg side, arched door and loggia",
       "bearing": 37.5,
-      "photo": "artifacts/landmark-lanes/de-beurs-van-berlage/ref-c.jpg"
+      "photo": "artifacts/landmark-lanes/de-beurs-van-berlage/ref-c.jpg",
+      "rows": [
+        1,
+        2,
+        3
+      ],
+      "countedBy": "rebuild 2026-12-22, from the rectified panoramas named in beurs-berlage-north.ts",
+      "alongM": [
+        3.9,
+        9
+      ],
+      "heightM": [
+        -0.2,
+        26
+      ]
+    },
+    {
+      "name": "Oudebrugsteeg side, five-light windows",
+      "bearing": 37.5,
+      "photo": "artifacts/landmark-lanes/de-beurs-van-berlage/ref-c.jpg",
+      "rows": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "countedBy": "rebuild 2026-12-22, from the rectified panoramas named in beurs-berlage-north.ts",
+      "alongM": [
+        9,
+        18
+      ],
+      "heightM": [
+        -0.2,
+        26
+      ]
+    },
+    {
+      "name": "Oudebrugsteeg side, three-light windows",
+      "bearing": 37.5,
+      "photo": "artifacts/landmark-lanes/de-beurs-van-berlage/ref-c.jpg",
+      "rows": [
+        1,
+        1,
+        2
+      ],
+      "countedBy": "rebuild 2026-12-22, from the rectified panoramas named in beurs-berlage-north.ts",
+      "alongM": [
+        18,
+        24
+      ],
+      "heightM": [
+        -0.2,
+        26
+      ]
+    },
+    {
+      "name": "Oudebrugsteeg side, side door",
+      "bearing": 37.5,
+      "photo": "artifacts/landmark-lanes/de-beurs-van-berlage/ref-c.jpg",
+      "rows": [
+        1,
+        1
+      ],
+      "countedBy": "rebuild 2026-12-22, from the rectified panoramas named in beurs-berlage-north.ts",
+      "alongM": [
+        24,
+        30
+      ],
+      "heightM": [
+        -0.2,
+        26
+      ]
+    },
+    {
+      "name": "Oudebrugsteeg side, café wing",
+      "bearing": 37.5,
+      "photo": "artifacts/landmark-lanes/de-beurs-van-berlage/ref-c.jpg",
+      "rows": [
+        1,
+        2
+      ],
+      "countedBy": "rebuild 2026-12-22, from the rectified panoramas named in beurs-berlage-north.ts",
+      "alongM": [
+        30,
+        47
+      ],
+      "heightM": [
+        -0.2,
+        26
+      ]
+    },
+    {
+      "name": "Oudebrugsteeg side, tower on the Damrak corner",
+      "bearing": 37.5,
+      "photo": "artifacts/landmark-lanes/de-beurs-van-berlage/ref-c.jpg",
+      "rows": [
+        1,
+        3,
+        3,
+        3
+      ],
+      "countedBy": "rebuild 2026-12-22, from the rectified panoramas named in beurs-berlage-north.ts",
+      "alongM": [
+        47,
+        54
+      ],
+      "heightM": [
+        -0.2,
+        26
+      ]
     }
   ]
 }

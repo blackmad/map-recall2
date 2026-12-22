@@ -28,6 +28,8 @@ const FRONT = 27.4, BACK = -24, TOP = 11.3;
  */
 const QUAY = ([[3.2, 36, 7, 7.95, 'ribbon'], [38.4, 55, 8.2, 9.3, 'ribbon'], [14.5, 19, 0.05, 4.4, 'bay'], [20.6, 27.2, 0.05, 4.4, 'bay'], [28.6, 35, 0.05, 4.4, 'bay'], [39, 49, 0.05, 5, 'gate']] as const)
   .map(([x0, x1, y0, y1, kind]) => ({a0: -100.1 - x1, a1: -100.1 - x0, y0, y1, kind}));
+/** The street windows: from `a0` to `a1`, sill, head and number of panes (restaurant, slit under the name, strip along the pavement). */
+const STREET_WINDOWS = [[-121.7, -106.9, 6.2, 9.7, 10], [-155.6, -130.6, 7.2, 8.2, 12], [-145.5, -105, 0.35, 2.8, 22]] as const;
 /** Where the Muziekgebouw's model begins (muziekgebouw-bimhuis-builder.ts draws the rest of the shared base). */
 const WEST = -155.95, WEST_TOP = 10.6;
 const TOWER = {a0: -130, a1: -112.8, d0: -29.3, d1: 32, foot: 19.8, top: 64.8, storey: 3};
@@ -57,7 +59,10 @@ export function buildMovenpickHotel(b: BuildingTools) {
     const quay = outline.clone(); quay.holes = QUAY.map(q => new T.Path([[q.a0, q.y0], [q.a0, q.y1], [q.a1, q.y1], [q.a1, q.y0]].map(([a, y]) => new T.Vector2(a, y))));
     put(b, SOUTH, new T.ExtrudeGeometry(quay, {depth: 0.25, bevelEnabled: false}), 0, 0, BACK, 'brick');
     const front = new T.Shape([[WEST, 0], [-104.5, 0], [-104.5, TOP], [-151, TOP], [WEST, WEST_TOP]].map(([a, y]) => new T.Vector2(a, y)));
-    put(b, SOUTH, new T.ExtrudeGeometry(front, {depth: FRONT - 26, bevelEnabled: false}), 0, 0, 26, 'brick');
+    put(b, SOUTH, new T.ExtrudeGeometry(front, {depth: FRONT - 26.25, bevelEnabled: false}), 0, 0, 26, 'brick');
+    // the street wall, 25 cm thick, with its three windows cut out
+    const street = front.clone(); street.holes = STREET_WINDOWS.map(([a0, a1, y0, y1]) => new T.Path([[a0, y0], [a0, y1], [a1, y1], [a1, y0]].map(([a, y]) => new T.Vector2(a, y))));
+    put(b, SOUTH, new T.ExtrudeGeometry(street, {depth: 0.25, bevelEnabled: false}), 0, 0, FRONT - 0.25, 'brick');
     box(-150.8, -104.7, TOP, TOP + 0.12, BACK + 0.2, FRONT - 0.4, METAL);
   }
   /** Glass let into the tiles, with upright bars. */
@@ -67,9 +72,7 @@ export function buildMovenpickHotel(b: BuildingTools) {
     for (let i = 0; i <= bars; i++) slab(b, f, m - (a1 - a0 - 0.18) / 2 + (a1 - a0 - 0.18) * i / bars, y0, 0.1, y1 - y0, 0.16, 'dark', d);
   };
   // Hotel side: the big restaurant window, the slit under the name, the glass strip along the pavement, the white canopy.
-  strip(SOUTH, -121.7, -106.9, 6.2, 9.7, FRONT, 10);
-  strip(SOUTH, -155.6, -130.6, 7.2, 8.2, FRONT, 12);
-  strip(SOUTH, -145.5, -105, 0.35, 2.8, FRONT, 22);
+  for (const [a0, a1, y0, y1, bars] of STREET_WINDOWS) strip(SOUTH, a0, a1, y0, y1, FRONT - 0.2, bars);
   slab(b, SOUTH, -125.25, 0, 40.5, 0.35, 0.1, 'dark', FRONT);
   slab(b, SOUTH, -137, 5.1, 10.6, 1.15, 2.2, METAL, FRONT);
   slab(b, SOUTH, -137.4, 0.1, 5, 2.9, 0.3, 'slate', FRONT); strip(SOUTH, -139.6, -135.2, 0.15, 2.75, FRONT + 0.3, 4);

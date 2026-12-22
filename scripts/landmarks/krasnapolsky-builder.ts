@@ -5,7 +5,7 @@ import {wallsOf} from './worship-walls';
 import type {Wall} from './worship-walls';
 import {frameOf, setSink, slab} from './nearbar-kit';
 import type {Frame} from './nearbar-kit';
-import {face, flushFaces, opening, resetFaces} from './modern-front-kit';
+import {face, flushFaces, opening, resetFaces, type Col} from './modern-front-kit';
 import {roundedGlassJamb} from './glazing-systems-kit';
 import {buildBrownWing, buildDamFront, buildStoneBay} from './krasnapolsky-dam-front';
 import {buildBrownWarmoes, buildServiceBay, buildShopHouse, buildWhiteRoom} from './krasnapolsky-warmoesstraat';
@@ -14,7 +14,7 @@ import source from './krasnapolsky-footprints.json';
 /**
  * Grand Hotel Krasnapolsky (Dam 9-15), BAG pand 0363100012165293: one 3DBAG shell for the whole hotel block (about 130 m across), with its
  * street fronts cut as masonry walls in front of it. The Pijlsteeg and the courtyards are plain shell.
- *  - The Damstraat corner house and the Sint Jansstraat hotel rooms: krasnapolsky-wall-windows.json; its low wing with fins: finWing() below.
+ *  - The Damstraat corner house and the Sint Jansstraat hotel rooms: PHOTO_WALLS below; its low wing with fins: finWing().
  *  - The Dam (walls 63, 68, 64, 72, 73, 74): krasnapolsky-dam-front.ts.
  *  - The Warmoesstraat (walls 36 to 194): krasnapolsky-warmoesstraat.ts. Until 2026-12-22 these 47 m carried the grey granite wing with the
  *    names Majestic and Euro Pub, which is the building across the street.
@@ -35,12 +35,22 @@ const GLASS_FROM = 20.2;
 const DAMSTRAAT = 129;
 /** The low concrete wing on the Sint Jansstraat (7.8 m high), behind upright fins. */
 const FIN_WALLS = [109, 106];
+/** Rows of windows read off flat photos: `n` windows of `w` metres on an even pitch, or doors and shop glass at the pavement. */
+type Row = {y: number; h: number; w: number; n: number; door?: true};
+const cornerRows = (w: number[], n: number): Row[] => [{y: 0.3, h: 3.5, w: w[0], n}, {y: 5.7, h: 3.2, w: w[1], n}, {y: 9.7, h: 3.2, w: w[1], n}, {y: 14.2, h: 1.7, w: 1.5, n}];
+const PHOTO_WALLS: Readonly<Record<number, {frame: Col; rows: Row[]}>> = {
+  // the corner house of Damstraat and Oudezijds Voorburgwal: recording_2025-06-16_06-42-40_02117 and _02255
+  576: {frame: 'dark', rows: cornerRows([2.3, 2.1], 3)}, 296: {frame: 'dark', rows: cornerRows([2.8, 2.5], 4)}, 237: {frame: 'dark', rows: cornerRows([2.2, 1.7], 1)},
+  // hotel rooms over the service doors on the Sint Jansstraat: TMX7316010203-000717_pano_0000_001130 and _001133 (2018)
+  615: {frame: 'white', rows: [{y: 0.3, h: 3.7, w: 1.3, n: 12, door: true}, {y: 5.7, h: 1.8, w: 1.55, n: 12}, {y: 8.4, h: 2.4, w: 1.55, n: 12}]},
+  24: {frame: 'white', rows: [{y: 0.3, h: 2, w: 1.5, n: 2, door: true}, {y: 8.6, h: 1.9, w: 1.4, n: 2}, {y: 11.2, h: 1.7, w: 1.4, n: 2}]},
+};
 /** 3DBAG walls drawn as cut masonry fronts instead of shell, with the slivers between them (69, 71, 255). */
 const DAM_WALLS = new Set([63, 68, 64, 72, 73, 74, 69, 71, 255, 62, 65, 36, 27, 30, 361, 32, 33, 259, 39, 194, 34, 35, 37, 38, 40, 41, 42, 43, 44, 45, 46, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 110, 269, 280, 281, 507]);
 export function buildKrasnapolsky(_w: number, _d: number, b: BuildingTools & {mark?: (n: string) => void}) {
   setSink(0.1);
   const high = (s: {type: string; rings: number[][][]}) => s.type === 'WallSurface' && Math.min(...s.rings[0].map(p => p[1])) >= GLASS_FROM && Math.max(...s.rings[0].map(p => p[1])) - Math.min(...s.rings[0].map(p => p[1])) >= 1.5;
-  addShell(b, source as never, {wall: 'stone', roof: 'slate', skip: (s: {type: string; rings: number[][][]}, i: number) => high(s) || i === DAMSTRAAT || FIN_WALLS.includes(i) || DAM_WALLS.has(i)});
+  addShell(b, source as never, {wall: 'stone', roof: 'slate', skip: (s: {type: string; rings: number[][][]}, i: number) => high(s) || i === DAMSTRAAT || FIN_WALLS.includes(i) || i in PHOTO_WALLS || DAM_WALLS.has(i)});
   for (const s of source.surfaces as never as {type: string; rings: number[][][]}[]) {
     if (!high(s)) continue;
     const g = planarPolygon(s.rings);
@@ -66,6 +76,7 @@ export function buildKrasnapolsky(_w: number, _d: number, b: BuildingTools & {ma
   buildBrownWarmoes(b, line(37.23, 0.82), start(63));
 
   for (const i of FIN_WALLS) finWing(b, frameOf(W(i)), W(i).length);
+  for (const [i, spec] of Object.entries(PHOTO_WALLS)) photoWall(b, W(+i), spec);
 
   // ============ Damstraat wing (wall 129): glass bays with rounded jambs, concrete fascias, shopfronts ============
   damstraatWing(b, frameOf(W(DAMSTRAAT)), W(DAMSTRAAT).length);
@@ -92,6 +103,13 @@ function finWing(b: BuildingTools, f: Frame, len: number) {
   }
   slab(b, f, len / 2, 2.45, len, 0.1, 0.12, 'concrete');
   slab(b, f, len / 2, 7.5, len, 0.35, 0.25, 'concrete');
+  flushFaces(b);
+}
+
+function photoWall(b: BuildingTools, w: Wall, {frame, rows}: {frame: Col; rows: Row[]}) {
+  resetFaces();
+  const wall = face({f: frameOf(w), len: w.length}, 0, Math.max(...w.poly.map(p => p[1])), 'stone');
+  for (const r of rows) for (let i = 0; i < r.n; i++) opening(b, wall, w.length * (i + 0.5) / r.n, r.y, r.w, r.h, r.door ? {depth: 0.25, back: 'dark', frame: 'dark', edge: 0.08} : {depth: 0.2, frame, edge: 0.08, bars: r.h > 1.9 ? [r.h * 0.68] : []});
   flushFaces(b);
 }
 

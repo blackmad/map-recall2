@@ -470,16 +470,16 @@
     }
   },
   "de-beurs-van-berlage": {
-    "sourceHash": "6afff69dded64aad",
+    "sourceHash": "47708948bb897bc2",
     "buildVersion": 3,
-    "bytes": 286284,
-    "triangles": 17108,
+    "bytes": 291828,
+    "triangles": 17418,
     "far": true,
     "lod2": {
-      "sourceHash": "6afff69dded64aad",
+      "sourceHash": "47708948bb897bc2",
       "buildVersion": 6,
-      "bytes": 21832,
-      "triangles": 875,
+      "bytes": 21440,
+      "triangles": 856,
       "cap": 900
     }
   },
@@ -3281,15 +3281,15 @@
     }
   },
   "compagnietheater": {
-    "sourceHash": "686887e5299fa9c8",
+    "sourceHash": "ebb71a9ae94732d8",
     "buildVersion": 2,
-    "bytes": 72548,
-    "triangles": 2330,
+    "bytes": 72904,
+    "triangles": 2429,
     "lod2": {
-      "sourceHash": "686887e5299fa9c8",
+      "sourceHash": "ebb71a9ae94732d8",
       "buildVersion": 6,
-      "bytes": 11000,
-      "triangles": 308,
+      "bytes": 14300,
+      "triangles": 477,
       "cap": 500
     }
   },
@@ -3688,15 +3688,15 @@
     }
   },
   "krasnapolsky": {
-    "sourceHash": "b8fb5e03eb283f33",
+    "sourceHash": "7507a88ba6354bf0",
     "buildVersion": 3,
-    "bytes": 192536,
-    "triangles": 10221,
+    "bytes": 193720,
+    "triangles": 10373,
     "lod2": {
-      "sourceHash": "b8fb5e03eb283f33",
+      "sourceHash": "7507a88ba6354bf0",
       "buildVersion": 6,
-      "bytes": 24184,
-      "triangles": 835,
+      "bytes": 23264,
+      "triangles": 821,
       "cap": 850
     },
     "far": true
@@ -12472,15 +12472,15 @@
     }
   },
   "movenpick-hotel": {
-    "sourceHash": "f4561b740850ad66",
+    "sourceHash": "e645b64bb0600704",
     "buildVersion": 2,
-    "bytes": 59496,
-    "triangles": 2496,
+    "bytes": 60252,
+    "triangles": 2528,
     "lod2": {
-      "sourceHash": "f4561b740850ad66",
+      "sourceHash": "e645b64bb0600704",
       "buildVersion": 6,
-      "bytes": 10580,
-      "triangles": 290
+      "bytes": 11216,
+      "triangles": 318
     }
   },
   "sluyswacht": {

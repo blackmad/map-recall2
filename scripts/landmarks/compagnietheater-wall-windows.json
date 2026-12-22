@@ -1,4 +1,0 @@
-{"walls": [
-  {"at": [4.897463, 52.370264], "bearing": 211.2, "width": 23, "photo": "TMX7316010203-002973_pano_0000_000193", "date": "2023-02-20", "note": "Spinhuissteeg", "frame": "white", "rows": [{"sill": 6.55, "h": 5.4, "w": 2, "n": 5, "kind": "arch"}, {"sill": 1.95, "h": 2.75, "w": 1.95, "n": 5, "omit": [2]}, {"sill": 0.5, "h": 3.9, "w": 1.7, "n": 1, "kind": "arch", "fill": "dark", "from": 0.4, "to": 0.6}]},
-  {"at": [4.897848, 52.370533], "bearing": 31.2, "width": 9.5, "photo": "TMX7316010203-002973_pano_0000_000184", "date": "2023-02-20", "note": "Over the gate to the yard", "frame": "white", "rows": [{"sill": 6.55, "h": 5.4, "w": 1.9, "n": 1, "kind": "arch", "from": 0.35, "to": 0.85}]}
-]}

@@ -4,7 +4,7 @@
  * The canal front from Gemeente Amsterdam panoramas (CC BY 4.0) rectified onto the pand's own wall: the whole front from across the
  * water, TMX7316010203-001975_pano_0000_001247 (2021) and -000354_pano_0001_001431 (2017); doors and ground floor from the quay,
  * -001178_pano_0000_000056 (2019) and -002031_pano_0000_001190 (2021). Roof lines from 3DBAG, their tiles from the national aerial photo.
- * The walls to the alleys and the neighbours are plain: no photo shows them.
+ * The Spinhuissteeg side and the window over the yard gate: -002973_pano_0000_000193 and _000184 (2023). The other walls are plain: no photo shows them.
  *
  * Local metres: x (`t`) runs along the canal front from the viewer's left, -z into the block (`q` = depth behind the wings), y = 0 the pavement.
  */
@@ -185,8 +185,15 @@ function body(b: BuildingTools) {
   // side walls with their gables, back walls, the two stair blocks at the north end
   const line = (q: number[]): P2[] => q.map(d => [d, d === g0 || d === g1 ? H : d === m ? P : d === z ? RIDGE : V]);
   const south = new Front(b, [-3.1, -23.4], [0, 0]), kq = south.len / 23.4;
-  south.face([[0, FOOT], [south.len, FOOT], [south.len, EAVE], ...line([v, g0, m, g1, w, z, 23.4]).map(([d, h]) => [south.len - d * kq, h] as P2)], [], 0, BRICK);
-  const north = new Front(b, [N, 0], [N, -26]); north.face([[0, FOOT], [26, FOOT], [26, V], ...line([v, g0, m, g1, w, z]).reverse(), [0, EAVE]], [], 0, BRICK);
+  const sideWall: P2[] = [[0, 13], [south.len, 13], [south.len, EAVE], ...line([v, g0, m, g1, w, z, 23.4]).map(([d, h]) => [south.len - d * kq, h] as P2)];
+  // Spinhuissteeg: five bays like the front's, a door in the middle (TMX7316010203-002973_pano_0000_000193, 2023)
+  { const S = south.len, ts = [0, 1, 2, 3, 4].map(i => S * (i + 0.5) / 5), low = ts.filter((_, i) => i !== 2).map((t): Hole => ({t, w: 1.95, y0: 1.95, y1: 4.72})), up = ts.map(t => round(t, 2.12, 6.55, 12.0)), gate = round(ts[2], 1.75, 0.5, 4.67);
+    south.face(sideWall, [], 0, BRICK); south.wall(rect(0, S, FOOT, 13), [...low, ...up, gate], BRICK, 0, 0.24);
+    for (const h of low) { casements(south, h, 0, 5); south.box(h.t - 1.12, h.t + 1.12, 1.8, 1.95, 0, 0.1, WORN); }
+    for (const t of ts) tall(south, t, 0);
+    south.glaze({...gate, y0: 3.45}, {frame: WHITE, depth: 0.24, bar: 0.08, lights: 3, rail: true}); south.face(rect(gate.t - 0.875, gate.t + 0.875, 0.5, 3.5), [], -0.2, PAINT); south.box(gate.t - 0.03, gate.t + 0.03, 0.5, 3.45, -0.2, -0.14, PAINT); south.surround(gate, STONE, 0.24, 0.05);
+    south.box(0, gate.t - 1.2, 5.62, 5.95, 0, 0.1, WORN); south.box(gate.t + 1.2, S, 5.62, 5.95, 0, 0.1, WORN); }
+  const north = new Front(b, [N, 0], [N, -26]); { const win = round(5.6, 2.12, 6.55, 12.0); north.face([[0, 13], [26, 13], [26, V], ...line([v, g0, m, g1, w, z]).reverse(), [0, EAVE]], [], 0, BRICK); north.wall(rect(0, 26, FOOT, 13), [win], BRICK, 0, 0.24); tall(north, 5.6, 0); }
   for (const [p, q] of [[[N, -26], [8, -25.4]], [[8, -25.4], [-3.1, -23.4]]] as [P2, P2][]) { const f = new Front(b, p, q); f.face(rect(0, f.len, FOOT, V), [], 0, BRICK); }
   for (const [t0, t1, q0, q1, h] of [[N - 0.05, 41.05, 9.75, 15.35, 14.8], [28.7, 40.7, 23.4, 30, 14.4]]) {
     const c: P2[] = [[t0, -q0], [t1, -q0], [t1, -q1], [t0, -q1]]; c.forEach((p, i) => { const f = new Front(b, c[(i + 3) % 4], p); void f; const g = new Front(b, p, c[(i + 3) % 4]); g.face(rect(0, g.len, FOOT, h), [], 0, BRICK); });

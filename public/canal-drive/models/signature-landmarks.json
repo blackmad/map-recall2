@@ -1121,21 +1121,21 @@
         "depthMetres": 129.47063446044922,
         "depthCoverage": 0.955041203550668
       },
-      "triangles": 37011,
-      "bytes": 499388,
+      "triangles": 37594,
+      "bytes": 497404,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "6afff69dded64aad",
+        "sourceHash": "47708948bb897bc2",
         "buildVersion": 3,
-        "bytes": 286284,
-        "triangles": 17108,
+        "bytes": 291828,
+        "triangles": 17418,
         "far": true
       },
       "lod2": {
-        "sourceHash": "6afff69dded64aad",
+        "sourceHash": "47708948bb897bc2",
         "buildVersion": 6,
-        "bytes": 21832,
-        "triangles": 875,
+        "bytes": 21440,
+        "triangles": 856,
         "cap": 900
       },
       "materialOverrides": {
@@ -28000,7 +28000,7 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -27.52985191345215,
+          -27.570016860961914,
           -0.4000000059604645,
           -34.99433135986328
         ],
@@ -28023,23 +28023,23 @@
       "extent": {
         "widthMetres": 50.840128898620605,
         "heightMetres": 21.032173544168472,
-        "depthMetres": 41.64223575592041,
-        "depthCoverage": 1.4197830124759772
+        "depthMetres": 41.682400703430176,
+        "depthCoverage": 1.4211524276655363
       },
-      "triangles": 12074,
-      "bytes": 174132,
+      "triangles": 12162,
+      "bytes": 166100,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "686887e5299fa9c8",
+        "sourceHash": "ebb71a9ae94732d8",
         "buildVersion": 2,
-        "bytes": 72548,
-        "triangles": 2330
+        "bytes": 72904,
+        "triangles": 2429
       },
       "lod2": {
-        "sourceHash": "686887e5299fa9c8",
+        "sourceHash": "ebb71a9ae94732d8",
         "buildVersion": 6,
-        "bytes": 11000,
-        "triangles": 308,
+        "bytes": 14300,
+        "triangles": 477,
         "cap": 500
       }
     },
@@ -39057,7 +39057,7 @@
         "max": [
           79.3337631225586,
           27.55699920654297,
-          79.2904052734375
+          79.26000213623047
         ]
       },
       "placement": {
@@ -39071,26 +39071,26 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 138.2211799621582,
+        "widthMetres": 138.19077682495117,
         "heightMetres": 27.556999230384825,
         "depthMetres": 134.4165802001953,
         "depthCoverage": 1.2728842821988193
       },
-      "triangles": 25010,
-      "bytes": 353908,
+      "triangles": 24634,
+      "bytes": 340036,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "b8fb5e03eb283f33",
+        "sourceHash": "7507a88ba6354bf0",
         "buildVersion": 3,
-        "bytes": 192536,
-        "triangles": 10221,
+        "bytes": 193720,
+        "triangles": 10373,
         "far": true
       },
       "lod2": {
-        "sourceHash": "b8fb5e03eb283f33",
+        "sourceHash": "7507a88ba6354bf0",
         "buildVersion": 6,
-        "bytes": 24184,
-        "triangles": 835,
+        "bytes": 23264,
+        "triangles": 821,
         "cap": 850
       }
     },
@@ -345588,7 +345588,7 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -42.16691970825195,
+          -42.16691207885742,
           0,
           -33.076778411865234
         ],
@@ -345609,25 +345609,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 66.19600868225098,
+        "widthMetres": 66.19600105285645,
         "heightMetres": 69.75,
         "depthMetres": 65.9205436706543,
         "depthCoverage": 1.080664650338595
       },
-      "triangles": 13852,
-      "bytes": 207160,
+      "triangles": 13928,
+      "bytes": 208024,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "f4561b740850ad66",
+        "sourceHash": "e645b64bb0600704",
         "buildVersion": 2,
-        "bytes": 59496,
-        "triangles": 2496
+        "bytes": 60252,
+        "triangles": 2528
       },
       "lod2": {
-        "sourceHash": "f4561b740850ad66",
+        "sourceHash": "e645b64bb0600704",
         "buildVersion": 6,
-        "bytes": 10580,
-        "triangles": 290
+        "bytes": 11216,
+        "triangles": 318
       }
     }
   }

@@ -2,15 +2,17 @@ import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import mapped from './beurs-berlage-footprints.json';
 import {buildBeursFront,drawnHere,setBack} from './beurs-berlage-front';
+import {buildBeursNorth,onNorthSide} from './beurs-berlage-north';
 type Colour=Parameters<BuildingTools['add']>[1];
 /** Original Berlage exchange, built from forty current mapped roof/tower parts. */
 export function buildBeursBerlage(_w:number,_d:number,b:BuildingTools){
  const {add,box}=b;
  // The Beursplein front, the corner on the Beursstraat and the Damrak porch have walls of their own (beurs-berlage-front.ts):
  // the massing stops behind them, and the slivers of the 14 m residual along them go.
+ const area=(r:number[][])=>Math.abs(r.reduce((s,p,i)=>{const q=r[(i+1)%r.length];return s+p[0]*q[1]-q[0]*p[1];},0))/2;
  const rings=(polys:number[][][][])=>polys.map(p=>p.map(setBack));
  const source={...mapped,parts:mapped.parts.map(part=>part.osmId==='w749918639'?part:{...part,localPolygons:rings(part.localPolygons),roofPolygons:rings(part.roofPolygons)}),
-  residualParentPolygons:mapped.residualParentPolygons.filter(p=>!p[0].some((q,i)=>i&&Math.hypot(q[0]-p[0][i-1][0],q[1]-p[0][i-1][1])>1.5&&drawnHere(p[0][i-1],q)))} as unknown as typeof mapped;
+  residualParentPolygons:mapped.residualParentPolygons.filter(p=>!p[0].some((q,i)=>i&&Math.hypot(q[0]-p[0][i-1][0],q[1]-p[0][i-1][1])>4&&onNorthSide(p[0][i-1],q)&&area(p[0])>5)&&!p[0].some((q,i)=>i&&Math.hypot(q[0]-p[0][i-1][0],q[1]-p[0][i-1][1])>1.5&&drawnHere(p[0][i-1],q)))} as unknown as typeof mapped;
  function shape(rings:number[][][]){const s=new T.Shape(rings[0].map(p=>new T.Vector2(p[0],p[1])));for(const ring of rings.slice(1))s.holes.push(new T.Path(ring.map(p=>new T.Vector2(p[0],p[1]))));return s;}
  function mesh(v:number[],c:Colour){if(!v.length)return;const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.computeVertexNormals();add(g,c);}
  // Explicit roof panels own the top surface. Retain extrusion walls/bottoms,
@@ -108,7 +110,7 @@ export function buildBeursBerlage(_w:number,_d:number,b:BuildingTools){
  // Exterior facade only. Source partitions and low interior courts are not
  // decorated or raised to the external wall height.
  for(let i=0;i<ring.length-1;i++){
-  const p=ring[i],q=ring[i+1],dx=q[0]-p[0],dz=q[1]-p[1],len=Math.hypot(dx,dz);if(len<2.3||drawnHere(p,q))continue;
+  const p=ring[i],q=ring[i+1],dx=q[0]-p[0],dz=q[1]-p[1],len=Math.hypot(dx,dz);if(len<2.3||drawnHere(p,q)||onNorthSide(p,q))continue;
   const a=-Math.atan2(dz,dx)+(winding>0?Math.PI:0),nx=Math.sin(a),nz=Math.cos(a),mx=(p[0]+q[0])/2,mz=(p[1]+q[1])/2;
   const covering=source.parts.filter(part=>!part.properties.min_height&&part.localPolygons.some(poly=>inside(mx-nx*.25,mz-nz*.25,poly[0])));
   const h=covering.length?Math.max(...covering.map(part=>Number(part.properties.height)-Number(part.properties['roof:height']||0))):14,tower=h>=30;
@@ -142,5 +144,5 @@ export function buildBeursBerlage(_w:number,_d:number,b:BuildingTools){
   arch(x,33,z,3.2,5.2,a,'stone',.17);arch(x+nx*.12,33.15,z+nz*.12,2.9,4.95,a,'dark',.05);
   for(let j=0;j<5;j++)box(p[0]+dx*(j+.5)/5,38.8,p[1]+dz*(j+.5)/5,.75,.65,.35,'stone',a);
  }
- buildBeursFront(b);
+ buildBeursFront(b);buildBeursNorth(b);
 }
