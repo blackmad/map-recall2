@@ -89,6 +89,9 @@ export type ExtraContext = {
    *  seed and draws them at the run's nominal floor lines (groundM, storeyM: the style's pitch times the run's scale), cut
    *  around its own windows, so one builder's terrace has one set of stripes. Absent: per-house dice and lines, as before. */
   bandRun?: { seed: string; groundM: number; storeyM: number };
+  /** A house in no wall run that shares a party wall: a row of single designs. Its own dice put no pale floor bands on it
+   *  (LONE_BAND_IDS): they stop at both party walls, and no neighbour has them (Edmond Halleylaan, 2026-12-22). */
+  loneInRow?: true;
   /** Design units (`?designUnits=1`): a segment member's street wall; it takes the row budget so a wide plot dresses every
    *  window as its narrow neighbours do (one design per segment). */
   designMember?: true;

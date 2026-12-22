@@ -1,0 +1,294 @@
+{
+ "schemaVersion": 1,
+ "id": "esso-marnixstraat",
+ "pand": "0363100012185421",
+ "signature": [
+  "canopy",
+  "esso-letters",
+  "pumps",
+  "shop-band",
+  "stair-tower"
+ ],
+ "walls": [
+  {
+   "tag": "street-67",
+   "bearing": 67,
+   "lengthM": 71,
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_10-31-52_00228",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "canopy",
+     "kind": "canopy",
+     "where": "33 x 11 m flat canopy on eight columns, red band over a white band",
+     "approxSizeM": [
+      32.8,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_10-31-52_00228",
+     "how": "BGT outline; soffit 4.45 m, top 5.66 m; white end strips"
+    },
+    {
+     "id": "pumps",
+     "kind": "other",
+     "where": "three pumps along the street, four along the garage side, on concrete islands",
+     "approxSizeM": [
+      1.75,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_10-31-52_00228",
+     "how": "tall aluminium housing, display head, blue skirt with SYNERGY, hoses"
+    },
+    {
+     "id": "synergy-boards",
+     "kind": "sign",
+     "where": "red Synergy boards on the columns",
+     "approxSizeM": [
+      1.1,
+      0.4
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-03_10-31-52_00225",
+     "how": "boards with lettering; the logo swirl is not drawn"
+    },
+    {
+     "id": "shop-band",
+     "kind": "other",
+     "where": "red band under white panels on the Esso end of the pavilion",
+     "approxSizeM": [
+      11.4,
+      0.84
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_10-31-52_00222",
+     "how": "red cladding from the north corner to the third column"
+    },
+    {
+     "id": "posters",
+     "kind": "other",
+     "where": "poster frames on the grey panels",
+     "approxSizeM": [
+      0.9,
+      1.3
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-03_10-31-52_00222",
+     "how": "frames with plain coloured sheets; the posters change"
+    },
+    {
+     "id": "showroom",
+     "kind": "window-shape",
+     "where": "piano showroom glazing with a piano-key frieze and striped awnings",
+     "approxSizeM": [
+      26,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_10-31-52_00219",
+     "how": "shop glass, white posts, frieze with black keys, two awnings"
+    },
+    {
+     "id": "upper-glazing",
+     "kind": "window-shape",
+     "where": "glazed upper storey between blue-grey columns under a wide roof slab",
+     "approxSizeM": [
+      31,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_10-31-52_00219",
+     "how": "two panes per 4.44 m bay"
+    },
+    {
+     "id": "qpark-board",
+     "kind": "sign",
+     "where": "black Q-Park board hanging off the stair tower",
+     "approxSizeM": [
+      2.25,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_10-31-52_00233",
+     "how": "board with lettering and a red line"
+    },
+    {
+     "id": "bins",
+     "kind": "other",
+     "where": "rubbish containers, portable toilets and road works on the pavement",
+     "approxSizeM": [
+      10,
+      2
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-03_10-31-52_00231",
+     "skip": {
+      "reason": "temporary",
+      "note": "site equipment and containers, different in 2022"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "north-337",
+   "bearing": 337,
+   "lengthM": 11,
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_10-31-52_00236",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "esso-letters",
+     "kind": "lettering",
+     "where": "red ESSO on a white panel at the street corner of the canopy, both short ends",
+     "approxSizeM": [
+      2.1,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_10-31-52_00236",
+     "how": "essoLetters(): solid heavy capitals"
+    },
+    {
+     "id": "price-board",
+     "kind": "sign",
+     "where": "blue price board on the garage-side column: Euro 2.209, Diesel 1.969",
+     "approxSizeM": [
+      1.1,
+      1.15
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_10-31-52_00236",
+     "how": "board with lettering; prices as photographed"
+    },
+    {
+     "id": "go-sign",
+     "kind": "sign",
+     "where": "GO The Fresh Way over the shop door",
+     "approxSizeM": [
+      3.5,
+      0.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-03_10-31-52_00225",
+     "how": "red board, GO capitals and a plain stroke font for the script"
+    },
+    {
+     "id": "shop-front",
+     "kind": "window-shape",
+     "where": "shop windows and sliding door, two service doors with dark lights over them",
+     "approxSizeM": [
+      8.3,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002637_pano_0000_000018",
+     "how": "shop glass and white posts, grey doors"
+    },
+    {
+     "id": "stair-tower",
+     "kind": "tower",
+     "where": "25 m stair tower, white on two sides, glazed to north and south",
+     "approxSizeM": [
+      3.8,
+      17
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_10-31-52_00228",
+     "how": "3DBAG plan; glass with steel grid, landings and rails"
+    }
+   ]
+  },
+  {
+   "tag": "garage-247",
+   "bearing": 247,
+   "lengthM": 38,
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002637_pano_0000_000016",
+   "capturedAt": "2022-06-28",
+   "checked": true,
+   "items": [
+    {
+     "id": "bridges",
+     "kind": "other",
+     "where": "bridges from the stair tower to the parking decks",
+     "approxSizeM": [
+      6,
+      17.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002637_pano_0000_000016",
+     "how": "the garage bands carried across at BAG width"
+    },
+    {
+     "id": "tiles",
+     "kind": "other",
+     "where": "dark tiled ground storey with staff doors and a bus map",
+     "approxSizeM": [
+      38,
+      2.9
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002637_pano_0000_000016",
+     "how": "dark cladding, doors, two window units; the tile joints are not drawn"
+    }
+   ]
+  },
+  {
+   "tag": "south-157",
+   "bearing": 157,
+   "lengthM": 8.3,
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_10-31-52_00257",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "maene-piano",
+     "kind": "sign",
+     "where": "black grand piano with MAENE on the white panel",
+     "approxSizeM": [
+      1.2,
+      1.4
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-03_10-31-52_00257",
+     "how": "flat black piano outline; the 12 cm letters on it are not drawn"
+    },
+    {
+     "id": "south-awning",
+     "kind": "canopy",
+     "where": "striped awning over the showroom corner",
+     "approxSizeM": [
+      8.3,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_10-31-52_00257",
+     "how": "red and white stripes"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas (2022, 2025)",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BGT overige bouwwerken",
+   "url": "https://api.data.amsterdam.nl/v1/bgt/overigebouwwerken/",
+   "licence": "CC0"
+  },
+  {
+   "name": "3DBAG",
+   "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012185421",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

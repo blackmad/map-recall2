@@ -29,8 +29,12 @@ export const REBUILD_M = 20;
 export const BUCKET_M = 50;
 /** Carriageway-level units (a terrace on a parking bay): roadSurfaces ROAD_LIFT.parking (LIFT.carriageway). */
 export const PARKING_LIFT_M = 0.03;
+/** Bare-ground units (terraces/level.ts: no raised paving is drawn there): on the relief itself, not the pavement's 0.15 m over it. */
+export const BARE_LIFT_M = 0;
+/** What a unit stands over the relief, by its level. */
+export const unitLiftM = (level: number): number => (level === 1 ? PARKING_LIFT_M : level === 2 ? BARE_LIFT_M : RIDE_BASE_LIFT_M);
 
-/** One decoded unit: model index, lng/lat, yaw (radians, ccw from east), slot colour index (-1 none), level (0 pavement, 1 carriageway). */
+/** One decoded unit: model index, lng/lat, yaw (radians, ccw from east), slot colour index (-1 none), level (0 pavement, 1 carriageway, 2 bare ground). */
 export interface DecodedUnit { m: number; lng: number; lat: number; yaw: number; c: number; level: number }
 
 /** Per-terrace cap on table sets decoded at runtime (keeps large permits from flooding the pavement with tables, c1695b30). */
@@ -250,7 +254,7 @@ export class TerraceLayer {
     for (const [ids, lo] of [[near, false], [far, true]] as const) for (const i of ids) {
       const u = this.units[i], id = TERRACE_MODEL_IDS[u.m], key = `${id}${lo ? '-lo' : ''}`;
       byModel[key] = (byModel[key] ?? 0) + 1;
-      const z = this.groundBase ? (this.groundBase([u.lng, u.lat]) ?? 0) + (u.level ? PARKING_LIFT_M : RIDE_BASE_LIFT_M) : 0;
+      const z = this.groundBase ? (this.groundBase([u.lng, u.lat]) ?? 0) + unitLiftM(u.level) : 0;
       const slot = u.c >= 0 && this.colours[u.c] ? col.set(this.colours[u.c]) : col.setRGB(1, 1, 1);
       list.push({ model: terraceModel(id, lo), x: this.pos[2 * i], y: this.pos[2 * i + 1], z, yaw: u.yaw, slot: [slot.r, slot.g, slot.b] });
     }
@@ -293,7 +297,7 @@ export class TerraceLayer {
       const geometry = this.geometry(g.id, g.lo), mesh = new THREE.InstancedMesh(geometry, this.material, g.items.length);
       mesh.name = `terraces/${key}`;
       g.items.forEach((i, j) => {
-        const u = this.units[i], base = this.groundBase ? (this.groundBase([u.lng, u.lat]) ?? 0) + (u.level ? PARKING_LIFT_M : RIDE_BASE_LIFT_M) : 0;
+        const u = this.units[i], base = this.groundBase ? (this.groundBase([u.lng, u.lat]) ?? 0) + unitLiftM(u.level) : 0;
         pos.set(this.pos[2 * i], this.pos[2 * i + 1], base); q.setFromAxisAngle(z, u.yaw);
         m4.compose(pos, q, one); mesh.setMatrixAt(j, m4);
         mesh.setColorAt(j, u.c >= 0 && this.colours[u.c] ? col.set(this.colours[u.c]) : white);

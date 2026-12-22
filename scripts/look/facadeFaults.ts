@@ -10,8 +10,9 @@ const steep = (t: WallTri) => {
   const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(...n);
   return { n: n.map(x => x / (l || 1)), area: l / 2 };
 };
-/** The dark backing under a shopfront: no brick to see on it. */
-const dark = (t: WallTri) => Math.max(...t.tint) < 40;
+/** The dark backing under a shopfront: no brick to see on it. It is written as [28, 26, 24] and the city look lifts it to
+ *  [43, 39, 36]; a home's stair door cuts it into pieces narrow enough to pass for a pier. */
+const dark = (t: WallTri) => Math.max(...t.tint) < 48;
 const span = (xs: number[]) => Math.max(...xs) - Math.min(...xs);
 const widthOf = (t: WallTri) => Math.hypot(span(t.p.map(p => p[0])), span(t.p.map(p => p[1])));
 

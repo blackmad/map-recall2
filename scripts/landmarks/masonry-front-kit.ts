@@ -1,0 +1,167 @@
+/**
+ * Hand-placed masonry fronts for round-arched brick landmarks (Paradiso, Stadsschouwburg): walls with openings really cut in, glazing set
+ * back in its reveal, brick and stone surrounds, hoods and keystones, corbel arcades, dentils and mouldings.
+ *
+ * A Front is one wall seen from outside: `t` runs from the viewer's left, `y` up from the pavement, `o` out of the wall. Points on the
+ * ground are native metres [x east, z south]. Nothing here describes a building; a builder calls the pieces where the photo shows them.
+ */
+import * as T from 'three';
+import type {BuildingTools} from './cultural-builders';
+
+export type Col = Parameters<BuildingTools['add']>[1];
+export type P2 = [number, number];
+type P3 = [number, number, number];
+
+/** An opening: `rise` is the height of its arch (0 flat, w/2 round), `y1` the crown. */
+export interface Hole {t: number; w: number; y0: number; y1: number; rise?: number}
+
+const ARC = 10;
+/** Points of a hole's arch from left spring to right spring, grown outward by `g`. */
+function archLine(h: Hole, g = 0, seg = ARC): P2[] {
+  const rise = h.rise ?? 0, w = h.w / 2;
+  if (rise < 1e-3) return [[h.t - w - g, h.y1 + g], [h.t + w + g, h.y1 + g]];
+  const r = (w * w + rise * rise) / (2 * rise), cy = h.y1 - r, half = rise >= w - 1e-6 ? Math.PI / 2 : Math.asin(Math.min(1, w / r));
+  return Array.from({length: seg + 1}, (_, k) => { const a = -half + 2 * half * k / seg; return [h.t + (r + g) * Math.sin(a), cy + (r + g) * Math.cos(a)] as P2; });
+}
+/** Outline of a hole, counter-clockwise from its lower left, grown by `g` at the sides and top. */
+export const outline = (h: Hole, g = 0, seg = ARC): P2[] => [[h.t - h.w / 2 - g, h.y0], [h.t + h.w / 2 + g, h.y0], ...archLine(h, g, seg).reverse()];
+export const round = (t: number, w: number, y0: number, y1: number): Hole => ({t, w, y0, y1, rise: w / 2});
+export const rect = (t0: number, t1: number, y0: number, y1: number): P2[] => [[t0, y0], [t1, y0], [t1, y1], [t0, y1]];
+
+export interface Glazing {frame?: Col; glass?: Col; depth?: number; lights?: number; transoms?: number[]; bar?: number; oculus?: boolean}
+
+export class Front {
+  readonly len: number;
+  private readonly m: T.Matrix4;
+  constructor(private readonly b: BuildingTools, readonly a: P2, readonly e: P2) {
+    this.len = Math.hypot(e[0] - a[0], e[1] - a[1]);
+    const tx = (e[0] - a[0]) / this.len, tz = (e[1] - a[1]) / this.len;
+    this.m = new T.Matrix4().makeBasis(new T.Vector3(tx, 0, tz), new T.Vector3(0, 1, 0), new T.Vector3(-tz, 0, tx)).setPosition(a[0], 0, a[1]);
+  }
+  /** Native ground point at (t, o). */
+  at(t: number, o = 0): P2 { const v = new T.Vector3(t, 0, o).applyMatrix4(this.m); return [v.x, v.z]; }
+  put(g: T.BufferGeometry, c: Col) {
+    const n = g.index ? g.toNonIndexed() : g;
+    n.deleteAttribute('uv'); n.applyMatrix4(this.m); this.b.add(n, c);
+  }
+  tris(p: P3[], c: Col) {
+    if (!p.length) return;
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p.flat(), 3)); g.computeVertexNormals(); this.put(g, c);
+  }
+  quad(p: P3, q: P3, r: P3, s: P3, c: Col) { this.tris([p, q, r, p, r, s], c); }
+  /** A box; the side against the wall is left out when it starts at or behind the wall face. */
+  box(t0: number, t1: number, y0: number, y1: number, o0: number, o1: number, c: Col) {
+    const f: P3[] = [], q = (...v: P3[]) => f.push(v[0], v[1], v[2], v[0], v[2], v[3]);
+    q([t0, y0, o1], [t1, y0, o1], [t1, y1, o1], [t0, y1, o1]);
+    if (o0 > 0) q([t1, y0, o0], [t0, y0, o0], [t0, y1, o0], [t1, y1, o0]);
+    q([t0, y1, o1], [t1, y1, o1], [t1, y1, o0], [t0, y1, o0]); q([t0, y0, o0], [t1, y0, o0], [t1, y0, o1], [t0, y0, o1]);
+    q([t1, y0, o1], [t1, y0, o0], [t1, y1, o0], [t1, y1, o1]); q([t0, y0, o0], [t0, y0, o1], [t0, y1, o1], [t0, y1, o0]);
+    this.tris(f, c);
+  }
+  /** A flat sheet facing the street at depth `o`. */
+  face(ring: P2[], holes: P2[][], o: number, c: Col) {
+    const s = new T.Shape(ring.map(p => new T.Vector2(...p))); s.holes = holes.map(h => new T.Path(h.map(p => new T.Vector2(...p))));
+    this.put(new T.ShapeGeometry(s).translate(0, 0, o), c);
+  }
+  /** Edges of a ring from depth o0 (back) to o1 (front), facing out of the ring (`inward`: into it, a reveal). */
+  rim(ring: P2[], o0: number, o1: number, c: Col, inward = false, skip: (p: P2, q: P2) => boolean = () => false) {
+    const f: P3[] = [];
+    ring.forEach((p, i) => {
+      const n = ring[(i + 1) % ring.length]; if (skip(p, n)) return;
+      const [u, v] = inward ? [n, p] : [p, n];
+      f.push([u[0], u[1], o1], [u[0], u[1], o0], [v[0], v[1], o0], [u[0], u[1], o1], [v[0], v[1], o0], [v[0], v[1], o1]);
+    });
+    this.tris(f, c);
+  }
+  /** A counter-clockwise ring given thickness. */
+  slab(ring: P2[], o0: number, o1: number, c: Col, holes: P2[][] = []) {
+    this.face(ring, holes, o1, c); this.rim(ring, o0, o1, c); for (const h of holes) this.rim(h, o0, o1, c, true);
+  }
+  /** A wall with its openings cut through to `depth`. */
+  wall(ring: P2[], holes: Hole[], c: Col, o = 0, depth = 0.24) {
+    const rings = holes.map(h => outline(h)); this.face(ring, rings, o, c); for (const r of rings) this.rim(r, o - depth, o, c, true);
+  }
+  /** Glass at the back of a reveal, its frame, mullions and transoms. */
+  glaze(h: Hole, g: Glazing = {}, o = 0) {
+    const {frame = 'dark', glass = 'glass', depth = 0.24, lights = 2, transoms = [], bar = 0.07} = g, z = o - depth, inner: Hole = {t: h.t, w: h.w - 2 * bar, y0: h.y0 + bar, y1: h.y1 - bar, rise: h.rise ? h.rise - (h.rise >= h.w / 2 - 1e-6 ? bar : 0) : 0};
+    this.face(outline(h), [], z, glass);
+    this.face(outline(h), [outline(inner)], z + 0.06, frame);
+    const spring = h.y1 - (h.rise ?? 0), top = g.oculus ? spring + 0.05 : h.y1 - bar;
+    for (let i = 1; i < lights; i++) {
+      const t = h.t - h.w / 2 + h.w * i / lights, dt = Math.abs(t - h.t), r = h.w / 2;
+      const y = h.rise && !g.oculus ? spring + (h.rise / r) * Math.sqrt(Math.max(0, r * r - dt * dt)) - bar / 2 : top;
+      this.face(rect(t - bar / 2, t + bar / 2, h.y0 + bar, y), [], z + 0.065, frame);
+    }
+    for (const y of transoms) this.face(rect(h.t - h.w / 2 + bar, h.t + h.w / 2 - bar, y - bar / 2, y + bar / 2), [], z + 0.07, frame);
+    if (g.oculus) {
+      // two arched lights under a round one
+      const r = h.w * 0.17, cy = spring + h.w / 2 - r - bar * 1.6, ring = (q: number) => Array.from({length: 10}, (_, k) => [h.t + q * Math.cos(k * Math.PI / 5), cy + q * Math.sin(k * Math.PI / 5)] as P2);
+      this.face(ring(r), [ring(r - bar * 0.8)], z + 0.075, frame);
+      for (const s of [-1, 1]) { const l: Hole = round(h.t + s * h.w / 4, h.w / 2 - bar, spring - 0.05, spring + h.w / 4 - bar); const a = archLine(l, bar * 0.4, 6), n = archLine(l, -bar * 0.4, 6); this.face([...n, ...a.reverse()].reverse(), [], z + 0.075, frame); }
+    }
+  }
+  /** Cut-out filled with more wall: a blind panel. Its wall must carry the hole. */
+  blind(h: Hole, c: Col, depth = 0.12, o = 0) { this.face(outline(h), [], o - depth, c); }
+  /** A band round an opening's jambs and head, `w` wide, standing `out` proud. */
+  surround(h: Hole, c: Col, w = 0.18, out = 0.05, o = 0) {
+    const outer = outline(h, w), inner = outline(h), [ol, or, ...oa] = outer, [il, ir, ...ia] = inner;
+    const ring: P2[] = [il, ol, ...oa.reverse(), or, ir, ...ia].reverse();
+    this.face(ring, [], o + out, c); this.rim(ring, o, o + out, c, false, (p, q) => Math.abs(p[1] - h.y0) < 1e-6 && Math.abs(q[1] - h.y0) < 1e-6);
+  }
+  /** The arch alone, `gap` outside the opening. */
+  hood(h: Hole, c: Col, w = 0.2, out = 0.08, gap = 0, o = 0) {
+    const i = archLine(h, gap), a = archLine(h, gap + w), ring = [...i, ...a.reverse()].reverse();
+    this.face(ring, [], o + out, c); this.rim(ring, o, o + out, c);
+  }
+  keystone(h: Hole, c: Col, w = 0.3, y0 = -0.05, y1 = 0.45, out = 0.14, o = 0) {
+    this.slab([[h.t - w * 0.38, h.y1 + y0], [h.t + w * 0.38, h.y1 + y0], [h.t + w / 2, h.y1 + y1], [h.t - w / 2, h.y1 + y1]], o, o + out, c);
+  }
+  /** Blocks in the jambs and head of an opening: striped stone and brick. */
+  voussoirs(h: Hole, c: Col, n: number, r0 = 0, r1 = 0.45, out = 0.07, o = 0) {
+    const w = h.w / 2, rise = h.rise ?? 0; if (rise < 1e-3) return;
+    const r = (w * w + rise * rise) / (2 * rise), cy = h.y1 - r, half = rise >= w - 1e-6 ? Math.PI / 2 : Math.asin(w / r), step = 2 * half / (2 * n - 1);
+    for (let k = 0; k < n; k++) { const a0 = -half + 2 * k * step, a1 = a0 + step, p = (a: number, q: number): P2 => [h.t + (r + q) * Math.sin(a), cy + (r + q) * Math.cos(a)]; this.slab([p(a1, r0), p(a1, r1), p(a0, r1), p(a0, r0)], o, o + out, c); }
+  }
+  /** Flat lintel of three splayed stones. */
+  splayed(h: Hole, c: Col, th = 0.45, out = 0.06, o = 0, w = 0.26) {
+    for (const s of [-1, 0, 1]) { const t = h.t + s * (h.w / 2 - 0.05), k = s * 0.1; this.slab([[t - w / 2, h.y1], [t + w / 2, h.y1], [t + w / 2 + k + 0.05, h.y1 + th], [t - w / 2 + k - 0.05, h.y1 + th]], o, o + out, c); }
+  }
+  /** Repeated small blocks: dentils, toothed friezes, corbel tables. */
+  dentils(t0: number, t1: number, y0: number, y1: number, pitch: number, fill: number, out: number, c: Col, o = 0) {
+    const n = Math.max(1, Math.round((t1 - t0) / pitch)), p = (t1 - t0) / n;
+    for (let i = 0; i < n; i++) { const t = t0 + (i + 0.5) * p; this.box(t - p * fill / 2, t + p * fill / 2, y0, y1, o, o + out, c); }
+  }
+  /** One corbel-table bay: a sheet with a round notch below, between white brackets at its ends. `lift` raises it (a raking gable). */
+  corbelArches(t0: number, t1: number, y0: number, y1: number, pitch: number, wall: Col, bracket: Col | null, out = 0.14, o = 0, lift: (t: number) => number = () => 0) {
+    const n = Math.max(1, Math.round((t1 - t0) / pitch)), p = (t1 - t0) / n, r = p * 0.36;
+    for (let i = 0; i < n; i++) {
+      const a = t0 + i * p, m = a + p / 2, y = lift(m), s = y0 + y, top = y1 + y;
+      const arc = Array.from({length: 7}, (_, k) => { const g = Math.PI * k / 6; return [m + r * Math.cos(g), s + r * Math.sin(g)] as P2; });
+      const ring: P2[] = [[a, s], [m - r, s], ...arc.reverse().slice(1, -1), [m + r, s], [a + p, s], [a + p, top], [a, top]];
+      this.face(ring, [], o + out, wall); this.rim(ring, o, o + out, wall, false, (u, v) => Math.abs(u[0] - v[0]) < 1e-6 && Math.abs(u[1] - v[1]) > 0.1);
+    }
+    if (bracket) for (let i = 0; i <= n; i++) { const t = Math.min(t1 - 0.09, Math.max(t0 + 0.09, t0 + i * p)), y = lift(Math.min(t1 - p / 2, Math.max(t0 + p / 2, t))); this.box(t - 0.09, t + 0.09, y0 + y - 0.42, y0 + y + 0.02, o, o + out + 0.03, bracket); }
+  }
+  /** A moulding: the profile [o, y] run from t0 to t1, with its ends closed. */
+  run(profile: P2[], t0: number, t1: number, c: Col) {
+    const f: P3[] = [];
+    profile.forEach((p, i) => { const q = profile[(i + 1) % profile.length]; if (p[0] <= 0 && q[0] <= 0) return; f.push([t0, p[1], p[0]], [t1, p[1], p[0]], [t1, q[1], q[0]], [t0, p[1], p[0]], [t1, q[1], q[0]], [t0, q[1], q[0]]); });
+    this.tris(f, c);
+    for (const [t, s] of [[t0, -1], [t1, 1]] as const) for (const k of T.ShapeUtils.triangulateShape(profile.map(p => new T.Vector2(...p)), [])) { const v = k.map(i => [t, profile[i][1], profile[i][0]] as P3); this.tris(s < 0 ? v : v.reverse(), c); }
+  }
+  /** A square-edged string course. */
+  band(t0: number, t1: number, y0: number, y1: number, out: number, c: Col, o = 0) { this.box(t0, t1, y0, y1, o, o + out, c); }
+  /** Cylinder standing at (t, o). */
+  column(t: number, o: number, y0: number, y1: number, r: number, c: Col, seg = 8) { this.put(new T.CylinderGeometry(r, r, y1 - y0, seg, 1, true).translate(t, (y0 + y1) / 2, o), c); }
+  disc(t: number, y: number, r: number, o: number, c: Col, seg = 14) { this.put(new T.CircleGeometry(r, seg).translate(t, y, o), c); }
+}
+
+/** A roof sheet through native points (x, y, z), turned to face up. */
+export function roof(b: BuildingTools, pts: P3[], c: Col) {
+  const f: number[] = [];
+  for (let i = 1; i + 1 < pts.length; i++) {
+    const [p, q, r] = [pts[0], pts[i], pts[i + 1]], ny = (q[2] - p[2]) * (r[0] - p[0]) - (q[0] - p[0]) * (r[2] - p[2]);
+    f.push(...p, ...(ny >= 0 ? [...q, ...r] : [...r, ...q]));
+  }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(f, 3)); g.computeVertexNormals(); b.add(g, c);
+}

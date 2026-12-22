@@ -49,14 +49,14 @@ const inside = (p: LngLat, poly: readonly LngLat[]): boolean => {
 };
 
 /**
- * Stalls (frames, tables, bare frames) and vans closer than `clearM` to a routed line: the footprint's edges are sampled
+ * Stalls (frames, tables, bare frames, the poffertjes stand) and vans closer than `clearM` to a routed line: the footprint's edges are sampled
  * every ~0.25 m, a line vertex inside the footprint counts as 0. Empty = the corridor is clear.
  */
 export function routeConflicts(instances: readonly MarketInstance[], lines: readonly { id: string; name: string; highway: string; line: LngLat[] }[], clearM = ROUTE_CLEAR_M): RouteHit[] {
   const hits: RouteHit[] = [];
   for (const i of instances) {
     const isVan = i.part === 'van';
-    if (!isVan && i.part !== 'stall-frame' && i.part !== 'stall-table' && i.part !== 'stall-bare') continue;
+    if (!isVan && i.part !== 'stall-frame' && i.part !== 'stall-table' && i.part !== 'stall-bare' && i.part !== 'poffertjes') continue;
     const poly = isVan ? vanFootprint(i) : stallFootprint(i), samples: LngLat[] = [];
     for (let k = 0; k < 4; k++) {
       const a = poly[k], b = poly[(k + 1) % 4], n = 20;

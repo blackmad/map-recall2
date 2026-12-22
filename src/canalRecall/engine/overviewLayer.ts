@@ -167,7 +167,7 @@ export class OverviewLayer implements FrameParticipant {
     // water, which then failed the depth test: at zoom 14.2 (presence 0.11) the view showed the clear colour through
     // a 10 % ground, ΔE>20 on 17.7 % of the frame (overview-transition:101 under ?engine=own).
     this.root.renderOrder = OVERVIEW_GROUP_ORDER;
-    this.water = new WaterIndex(data.water);
+    this.water = new WaterIndex(data.water, data.underBridges);
     for (const r of overviewRecipes(data)) this.recipes.set(r.id, r.make);
     for (const g of prebuilt ?? []) if (this.recipes.has(g.id)) this.prebuilt.set(g.id, g);
     this.land = new THREE.Mesh(this.built('land'), fillMaterial(PALETTE.land, OVERVIEW_Z));
