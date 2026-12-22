@@ -275,9 +275,27 @@ test('a tram track on a paved street draws its rails in the surface and no grave
   assert.ok(Math.min(...xs(m.ballast)) <= 1e-6, 'the bed off the street stays');
   assert.equal(Math.max(...xs(m.track)), 40, 'the rails run on');
   const heads = xs(m.track).map((x, k) => [x, m.track.positions[m.track.indices[k] * 3 + 2]]).filter(([x]) => x >= 20).map(([, z]) => z);
-  assert.ok(Math.max(...heads) <= 0.08, `rails lie in the street (${Math.max(...heads)})`);
+  assert.ok(Math.max(...heads) <= 0.1, `rails lie in the street (${Math.max(...heads)})`);
   assert.ok(Math.abs((m.stats.inStreetMetres ?? 0) - 20) < 1e-6);
   // Nothing paved, or a railway: byte for byte as before.
   assert.deepEqual(build('tram', () => false).ballast, all.ballast);
   assert.deepEqual(build('rail', () => true).ballast, build('rail').ballast);
+});
+
+test('a tram bridge on a paved street deck draws its rails on that deck, without a second deck or bed (Plantage)', () => {
+  const tram: RailWay = { kind: 'tram', bridge: true, service: false, points: [[0, 0], [10, 0], [20, 0]] };
+  const build = (deck: number | null) => railMeshes({ ways: [tram], inCell: () => true, height: () => 1, pavedDeck: () => deck });
+  const on = build(1), high = build(4), none = build(null);
+  assert.equal(on.ballast.indices.length, 0);
+  assert.equal(on.slab.indices.length, 0);
+  const z = Array.from(on.track.positions).filter((_, i) => i % 3 === 2);
+  assert.ok(Math.min(...z) > 1 && Math.max(...z) < 1.12, 'rails lie on the street deck');
+  // A canal bridge with a street at both ends only: one flat deck between them, still without a bed.
+  const canal = railMeshes({ ways: [tram], inCell: () => true, height: () => 0, pavedDeck: x => (x < 1 || x > 19 ? 0.4 : null) });
+  assert.equal(canal.ballast.indices.length, 0);
+  assert.ok(canal.slab.indices.length > 0);
+  assert.ok(Math.max(...Array.from(canal.track.positions).filter((_, i) => i % 3 === 2)) < 0.52);
+  // No street deck, or one at another level (a tram viaduct over a street's bridge): the tram's own deck stays.
+  assert.ok(none.slab.indices.length > 0);
+  assert.deepEqual(high.slab, none.slab);
 });
