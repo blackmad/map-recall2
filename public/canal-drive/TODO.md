@@ -137,7 +137,8 @@ Free for Antigravity:
 - Small sideways steps at the quay corners of BRU0013, BRU0877 and BRU1331, new with the approach ramps (`deck-cliff-census.ts`: 4, 3 and 8 sample pairs).
 - Open steps that are left: 54 m in five test cells (3_-5, -3_-1, -1_0, 5_-1, 8_4), mostly ballast, track and deck tops.
 - Publish the cut road pieces (`npm run build:overhangs`, after flush-verges and road-tips on PR 601's cells); then add its check to the gate.
-- Two holes of 241 and 211 m2 near 52.3326, 5.0050 (cell 7_-5) and small ones at 52.3830, 4.9723; a sky sliver beside the kerb at the Erasmusgracht
+- Small holes at 52.3830, 4.9723 (the two of 241 and 211 m2 near 52.3326, 5.0050 are slip roads that cell 6_-5 draws: only open from afar, see the cut pieces
+  above); a sky sliver beside the kerb at the Erasmusgracht
   bridge (52.37512, 4.84325, heading 284). Seen from above nothing is open there: the red lane strip lies tilted up to 20 cm over the end of a
   fietspad polygon, about 1.3 m ahead of that point and 1.7 m to the left, so it is a gap in height between the two.
 - Gaps in height with no kerb face (PR 601 counted 6,984, before `seamTears.ts` `free`): recount with its counters, then trace what is left.
