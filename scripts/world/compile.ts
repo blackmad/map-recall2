@@ -16,6 +16,16 @@
  *   npm run world:compile -- --shell      # also bake the shells (format 6, lane R2-B #229): shells/<i_j>.bin (SHEL, the
  *                                         # coarse chunk of the cell) and far/<i_j>.bin (SHL1, the far ring's prisms)
  *   npm run world:compile -- --shell=far  # only the far ring's SHL1 files
+ *   npm run world:compile -- --shell --full   # bake every shell again instead of keeping the ones whose inputs are
+ *                                         # unchanged (the safety check: the output must be the same bytes)
+ *   npm run world:compile -- --shell --at=52.3667,4.8702   # only the cells within --radius=250 metres of a spot, the rest
+ *                                         # as published (repeat --at); for a branch's own pictures, never to commit
+ *   ... --install                         # afterwards copy the result over public/data/extracts/amsterdam/world-v1
+ *
+ * Shells are the slow part (12 of 14 minutes), so a --shell run keeps every published shell whose key is unchanged
+ * (units.ts: the bake code, the buildings, their neighbours, the streets) and bakes the others on all cores
+ * (WORLD_JOBS=n sets how many). A stopped run continues where it was when the same command is given again.
+ * A change to the mesh code (anything threeBuildingFeatures.ts imports) changes every key: that is a whole bake.
  * The building cells are the same bytes with or without --shell (BUILDING_FORMAT_VERSION 5: v6 only adds shell streams).
  * Format 4 also writes strings.bin, the shared string table (strings two or more cells use).
  *
@@ -39,16 +49,20 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
-import { ROOT, EXTRACT, gameChain, loadTile, readJson, tileFile, tileInputs, inputHash, CODE, GLOBAL_INPUTS, houseSpecsIndexStamp, houseSpecsDir, COVERS, tileCoversHashes, tileIdsCacheFile, type Feature, type Row, type TileStats } from './pipeline.js';
+import { ROOT, EXTRACT, readJson, tileFile, tileInputs, inputHash, CODE, GLOBAL_INPUTS, houseSpecsIndexStamp, houseSpecsDir, COVERS, tileCoversHashes, tileIdsCacheFile, type Feature, type Row, type TileStats } from './pipeline.js';
 import { roofPlanForFeature } from '../../src/canalRecall/roofMesh.js';
 import { KIT_HIDE_IDS } from '../../src/canalRecall/landmarkKits.js';
 import { BuildingContextIndex } from '../../src/canalRecall/buildingContextIndex.js';
 import { asPolygons } from '../../src/canalRecall/threeBuildingFeatures.js';
-import { encodeCell, decodeCell, sameValue, rawFeature, styledFeature, sharedStringList, encodeGlobalStrings, GLOBAL_STRINGS_FILE, type GlobalStrings, HIDE_KIT, HIDE_COVER_OSM, HIDE_COVER_PAND, BUILDING_FORMAT_VERSION, encodeShellCell, decodeShellCell, type Cell, type CellBuilding, type HideEntry, type Geometry } from '../../src/canalRecall/world/cellFormat.js';
-import { bakeCellShell, bakeGroupChunk, subsetShellChunk, SHELL_LOOK, bakeCellRecordShell, bakeGroupRecordChunk, loadHouseSpecTable, subsetRecordChunk, type RecordPart } from './shellBake.js';
+import { encodeCell, decodeCell, sameValue, rawFeature, styledFeature, sharedStringList, encodeGlobalStrings, GLOBAL_STRINGS_FILE, type GlobalStrings, HIDE_KIT, HIDE_COVER_OSM, HIDE_COVER_PAND, BUILDING_FORMAT_VERSION, type Cell, type CellBuilding, type HideEntry, type Geometry } from '../../src/canalRecall/world/cellFormat.js';
+import { SHELL_LOOK, shellStreets } from './shellBake.js';
+import type { CellResult, CellTask, GroupPart, GroupTask } from './bakeUnit.js';
+import type { TileResult } from './tileUnit.js';
+import { bundleUnit, jobCount, Pool } from './pool.js';
+import { digest, keyOf, namedEnv, readUnits, unitFiles, writeUnit, writeUnitsIndex, writeWhole, type Unit } from './units.js';
+import { cellsNear, installWorld, tilesAround } from './spot.js';
 import { FACADE_RECORD_VERSION } from '../../src/canalRecall/look/facadeRecord.js';
 import { FACADE_SHELL_DIR } from '../../src/canalRecall/world/worldCells.js';
-import type { ShellChunk } from '../../src/canalRecall/world/shellMesh.js';
 import { CELL_GRID, cellBounds, parseCellKey } from '../../src/canalRecall/world/cellGrid.js';
 import { applyPolicy, emptyPolicyReport, summarisePolicy, policyOptionsOf, policyOptionsFromArgs, POLICY_VERSION, type PolicyOptions } from '../../src/canalRecall/world/cellPolicy.js';
 import { readGlobalStrings } from './cellFiles.js';
@@ -68,7 +82,7 @@ const WORLD_FORMAT_VERSION = BUILDING_FORMAT_VERSION;
 const args = process.argv.slice(2);
 const flag = (name: string) => args.find(a => a === `--${name}` || a.startsWith(`--${name}=`));
 const value = (name: string) => flag(name)?.split('=').slice(1).join('=');
-const OUT = path.resolve(value('out') ?? path.join(ROOT, 'artifacts/world/staging'));
+const OUT = path.resolve(value('out') ?? path.join(ROOT, args.some(a => a.startsWith('--at=')) ? 'artifacts/world/spot' : 'artifacts/world/staging'));
 const CHANGED = !!flag('changed');
 const WITH_ROOF = !!flag('roof');
 const DEBUG = !!flag('debug');
@@ -85,12 +99,19 @@ if (FACADE_RECORDS && SHELL !== 'all') throw Error('--facade-records needs --she
 // baked coarse tier holds the ~96 cells nearest the camera (desktop; ~5.5 km in the outskirts), and the camera stays
 // over the ridable city, so those cells never draw baked; the far ring (SHL1) still covers them. 0 keeps every cell.
 const SHELL_REACH_KM = Number(value('shell-reach-km') ?? 5);
+/** Bake every shell again (units.ts keys ignored). */
+const FULL = !!flag('full');
+/** --at=lat,lng: only the cells round these spots; everything else is the published world's. */
+const SPOTS = args.filter(a => a.startsWith('--at=')).map(a => a.slice(5).split(',').map(Number) as [number, number]);
+const RADIUS_M = Number(value('radius') ?? 250);
+if (SPOTS.some(s => s.length !== 2 || !(s[0] > 52 && s[0] < 53) || !(s[1] > 4 && s[1] < 6))) throw Error('--at=lat,lng: latitude first, in Amsterdam');
+if (SPOTS.length && (flag('changed') || flag('debug') || flag('tiles') || flag('no-policy') || SHELL !== 'all' || FACADE_RECORDS)) throw Error('--at goes with --shell, and not with --changed, --debug, --tiles, --no-policy or --facade-records');
+const PUBLISHED = path.join(EXTRACT, 'world-v1');
+if (flag('install') && (OUT === PUBLISHED || (ONLY_TILES && !SPOTS.length))) throw Error('--install copies a whole compile from another --out');
 const AGAINST = value('against') === 'none' ? null : path.resolve(value('against') ?? path.join(EXTRACT, 'world-v1'));
 
 const sha = (b: Uint8Array | string) => crypto.createHash('sha256').update(b).digest('hex');
 const gz = (b: Uint8Array) => zlib.gzipSync(b, { level: 6 }); // Node writes mtime 0, so output is reproducible
-/** SHEL files at gzip level 9 (lane R4-A #243: −3.6 % over level 6 on the 604 cells, decoded the same). */
-const gz9 = (b: Uint8Array) => zlib.gzipSync(b, { level: 9 });
 const exists = (p: string) => fs.existsSync(p);
 void tileFile;
 
@@ -109,7 +130,9 @@ async function main() {
   // (<out>.tile-ids.json remembers each tile's ids while its file is unchanged), so an install rebuilds only its cells.
   const tc = tileCoversHashes(tileList, tileIdsCacheFile(OUT)), tileCovers = tc.hashes;
   console.log(`covers slices: ${tc.parsed} of ${tileList.length} tile files parsed for ids`);
-  const previous = CHANGED && exists(path.join(OUT, 'index.json')) ? readJson(path.join(OUT, 'index.json')) : null;
+  // With --shell every cell is encoded again (a minute) and the shells are kept by key: the tile-level shortcut below left
+  // a group tile's other cells out of the bake, and a building's windows depend on every building of its group.
+  const previous = CHANGED && !SHELL && exists(path.join(OUT, 'index.json')) ? readJson(path.join(OUT, 'index.json')) : null;
 
   // --changed: which cells must be rebuilt, and which tiles to load for them (their own + neighbouring cells', for context).
   let rebuild: Set<string> | null = null, load = tileList;
@@ -131,9 +154,23 @@ async function main() {
     if (!rebuild.size && !newTiles.length) { console.log('nothing changed'); return; }
   }
 
+  // --at: the cells round the spots, and every tile that holds a building of their group tiles or a neighbour of one.
+  const base = SPOTS.length ? readJson(path.join(PUBLISHED, 'index.json')) : null;
+  const spotCells = base ? new Set(cellsNear(SPOTS, RADIUS_M).filter(k => base.cells[k])) : null;
+  if (spotCells) {
+    if (!spotCells.size) throw Error('--at: no buildings there');
+    const strings = readGlobalStrings(PUBLISHED), groups = new Set<string>();
+    for (const key of spotCells) for (const b of decodeCell(zlib.gunzipSync(fs.readFileSync(path.join(PUBLISHED, 'cells', `${key}.bin`))), key, strings).buildings) groups.add(b.group ?? b.tile);
+    const want = tilesAround(groups);
+    load = tileList.filter(t => want.has(t));
+    fs.rmSync(OUT, { recursive: true, force: true });
+    fs.cpSync(PUBLISHED, OUT, { recursive: true });
+    console.log(`--at: ${spotCells.size} cells (${[...spotCells].join(' ')}), loading ${load.length} tiles`);
+  }
+
   // The reference cells (published world-v1) and which of them came from the inputs this run reads.
   // Not on a --tiles subset: party walls into tiles that were not loaded are missing there, so cells legitimately differ.
-  const reference = AGAINST && AGAINST !== OUT && !ONLY_TILES && exists(path.join(AGAINST, 'index.json')) ? readJson(path.join(AGAINST, 'index.json')) : null;
+  const reference = AGAINST && AGAINST !== OUT && !ONLY_TILES && !SPOTS.length && exists(path.join(AGAINST, 'index.json')) ? readJson(path.join(AGAINST, 'index.json')) : null;
   const ownSources: Record<string, string> = {};
   for (const f of GLOBAL_INPUTS) ownSources[path.relative(ROOT, f)] = exists(f) ? sha(fs.readFileSync(f)) : 'absent';
   // covers.json feeds only the hidden ids: when a cell's slice of it differs from the reference's, its buildings are
@@ -144,16 +181,24 @@ async function main() {
   const referenceCoversMatch = !!reference && reference.sources?.[coversKey] === coversSha;
   const coversMatchFor = (tiles: string[]): boolean => !!reference && (referenceCoversMatch || (!!reference.tileCovers && tiles.every(t => reference.tileCovers[t] === tileCovers.get(t))));
   const against = { dir: reference ? path.relative(ROOT, AGAINST!) : null, referenceFormat: reference?.format ?? null, globalInputsMatch: referenceGlobalsMatch, coversMatch: referenceCoversMatch, hideCompared: 0, compared: 0, buildings: 0, skippedStale: [] as string[], missing: [] as string[] };
-  const chain = gameChain();
   // 1. Tiles -> raw (enriched) features and their styled copies, as BuildingTileStreamer adopts and styles them.
   const rows: Row[] = [];
   const stats: TileStats & { styledChanged: number } = { sourceFeatures: 0, droppedNested: 0, noCell: 0, geometryChangedByDecorator: 0, styledChanged: 0 };
-  let ti = 0;
   const td = performance.now();
-  for (const tile of load) {
-    for (const row of await loadTile(tile, chain, stats)) { if (row.styled !== row.raw) stats.styledChanged++; rows.push(row); }
-    if (++ti % 50 === 0) console.log(`  ${ti}/${load.length} tiles, ${rows.length} buildings`);
-  }
+  const tileBundle = await bundleUnit(ROOT, 'scripts/world/tileUnit.ts');
+  const tilePool = new Pool(tileBundle, Math.min(load.length, jobCount(1.5, 4)), { root: ROOT, sourceBags: DEBUG || NO_POLICY }, 3000);
+  try {
+    const results = load.map(t => tilePool.run<TileResult>(t));
+    let ti = 0;
+    // In the order of `load`, whichever worker is done first: row order decides building order in a cell.
+    for (const r of results) {
+      const t = await r;
+      stats.styledChanged += t.styledChanged;
+      for (const k of ['sourceFeatures', 'droppedNested', 'noCell', 'geometryChangedByDecorator'] as const) stats[k] += t.stats[k];
+      for (const row of t.rows) rows.push(row);
+      if (++ti % 50 === 0) console.log(`  ${ti}/${load.length} tiles, ${rows.length} buildings`);
+    }
+  } finally { await tilePool.close(); }
   const pipelineMs = performance.now() - td;
   let roofMs = 0;
   if (stats.geometryChangedByDecorator) throw Error(`${stats.geometryChangedByDecorator} buildings had their geometry replaced by a decorator; FOOT would not be the drawn footprint`);
@@ -180,7 +225,7 @@ async function main() {
   const localIndex = new Map<Feature, { cell: string; index: number }>();
   for (const [cell, list] of byCell) list.forEach((r, index) => localIndex.set(r.styled, { cell, index }));
   fs.mkdirSync(path.join(OUT, 'cells'), { recursive: true });
-  const cellsOut: Record<string, any> = previous && rebuild ? { ...previous.cells } : {};
+  const cellsOut: Record<string, any> = base ? { ...base.cells } : previous && rebuild ? { ...previous.cells } : {};
   const streamTotals: Record<string, { raw: number; gz: number }> = {};
   const hiddenPlaced = new Set<string>();
   const built: { key: string; list: Row[]; cell: Cell }[] = [], policyReport = emptyPolicyReport();
@@ -221,13 +266,18 @@ async function main() {
   // change to their buildings). Kept, a cell is byte-identical unless its own buildings change; a string the table
   // lacks stays in its cell, and a string no cell uses any more costs only its bytes in strings.bin.
   let globals: GlobalStrings | undefined, globalsBytes: Uint8Array | undefined;
-  const keepTable = !!rebuild && previous?.strings && exists(path.join(OUT, GLOBAL_STRINGS_FILE));
-  const referenceGlobals = reference ? readGlobalStrings(AGAINST!) : undefined;
+  const keepTable = !!base || !!rebuild && previous?.strings && exists(path.join(OUT, GLOBAL_STRINGS_FILE));
+  // --against=none skips the check, not the table: the published one is kept, so unchanged cells keep their bytes.
+  const tableFrom = reference ? AGAINST! : AGAINST || ONLY_TILES || FRESH_STRINGS || OUT === PUBLISHED ? null : PUBLISHED;
+  const referenceGlobals = tableFrom ? readGlobalStrings(tableFrom) : undefined;
   if (keepTable) globals = readGlobalStrings(OUT);
-  else ({ bytes: globalsBytes, table: globals } = encodeGlobalStrings(sharedStringList(built.map(b => encodeCell(b.cell).strings), FRESH_STRINGS ? undefined : referenceGlobals)));
+  else ({ bytes: globalsBytes, table: globals } = encodeGlobalStrings(FRESH_STRINGS || !referenceGlobals ? sharedStringList(built.map(b => encodeCell(b.cell).strings)) : sharedStringList([], referenceGlobals)));
 
+  // What the shells are baked from: the cells as compiled, which every written cell is checked to decode to.
   const decoded = new Map<string, Cell>();
+  if (SHELL) for (const { key, cell } of built) decoded.set(key, cell);
   for (const { key, list, cell } of built) {
+    if (spotCells && !spotCells.has(key)) continue;
     const [i, j] = parseCellKey(key), buildings = cell.buildings, hide = cell.hide;
     const encoded = encodeCell(cell, WORLD_FORMAT_VERSION, globals);
     // Verify before writing: the decoded cell must give back exactly the cell (the default path's raw and styled
@@ -235,7 +285,6 @@ async function main() {
     const back = decodeCell(encoded.bytes, key, globals);
     back.buildings.forEach((b, k) => { if (!sameValue(b, buildings[k])) throw Error(`${key}: ${b.id} does not round-trip`); });
     if (!sameValue(back, cell)) throw Error(`${key}: the cell does not round-trip`);
-    if (SHELL) decoded.set(key, back);
     if (NO_POLICY) back.buildings.forEach((b, k) => {
       const src = list[k], raw = rawFeature(b), styled = styledFeature(b, raw);
       // A runtime cell gives back the styled bag only (raw === styled); a DEBUG cell also the source bag.
@@ -264,7 +313,7 @@ async function main() {
       }
     }
     const zipped = gz(encoded.bytes);
-    fs.writeFileSync(path.join(OUT, 'cells', `${key}.bin`), zipped);
+    writeWhole(path.join(OUT, 'cells', `${key}.bin`), zipped);
     const streams: Record<string, { offset: number; bytes: number; gz: number }> = {};
     for (const s of encoded.streams) {
       const g = gz(encoded.bytes.subarray(s.offset, s.offset + s.bytes)).length;
@@ -277,88 +326,121 @@ async function main() {
 
   // 5. Shells (--shell): from the decoded cells (what the runtime reads), each cell's buildings with their party-wall
   // neighbours in other cells as context, through the runtime coarse build (shellBake.ts).
-  const shellReport = SHELL ? { look: SHELL_LOOK, cells: 0, beyondReach: 0, reachKm: SHELL_REACH_KM, coarseTriangles: 0, farPrisms: 0, bakeMs: 0, farMs: 0, shelGz: [] as number[], farGz: [] as number[] } : null;
+  const shellReport = SHELL ? { look: SHELL_LOOK, cells: 0, kept: 0, baked: 0, groupsBaked: 0, jobs: 0, bakeCode: '', beyondReach: 0, reachKm: SHELL_REACH_KM, coarseTriangles: 0, farPrisms: 0, wallMs: 0, shelGz: [] as number[], farGz: [] as number[] } : null;
   // The mesher's sources and (lane R4-A #243) the facade atlas layer table the SHEL `layers` bytes index.
   const layerHash = shellLayerHash(), shellHash = sha(`${inputHash(SHELL_CODE)}:${layerHash}:reach${SHELL_REACH_KM}`);
-  if (SHELL && previous?.shells && previous.shells.hash !== shellHash && rebuild) throw Error('--shell --changed: the shell code changed since the last run; run --shell without --changed');
-  if (SHELL) {
-    const byId = new Map<string, any>();
-    for (const c of decoded.values()) for (const b of c.buildings) byId.set(b.id, styledFeature(b, rawFeature(b)));
+  const units = new Map<string, Unit>();
+  if (shellReport) {
+    const ts = performance.now();
     for (const sub of SHELL === 'all' ? ['shells', 'far'] : ['far']) fs.mkdirSync(path.join(OUT, sub), { recursive: true });
     if (FACADE_RECORDS) fs.mkdirSync(path.join(OUT, FACADE_SHELL_DIR), { recursive: true });
-    const specTable = FACADE_RECORDS ? loadHouseSpecTable(EXTRACT, houseSpecsDir()) : null, recordChunks = new Map<string, RecordPart>();
+    const byId = new Map<string, Feature>(), digests = new Map<string, string>();
+    for (const c of decoded.values()) for (const b of c.buildings) byId.set(b.id, styledFeature(b, rawFeature(b)) as Feature);
+    const digestOf = (id: string): string => { let d = digests.get(id); if (!d) digests.set(id, d = digest(byId.get(id)!)); return d; };
     const roadKeys = Object.entries<any>(cellsOut).filter(([, c]) => c.inRoadsV1).map(([k]) => k.split('_').map(Number));
     // Lane R4-A (#243): the runtime's coarse chunk is a z14 group tile, and its composition sets window layers, so the
     // bake builds each group tile's chunk as the runtime does (shellBake.ts bakeGroupChunk) and gives every cell its
     // own buildings' ranges. Members in (source tile, ordinal) order, as the tile streamer delivers them; context by
-    // the runtime rule (contextFor: neighbours not in the group, not kit-hidden). A chunk is kept until its last cell.
-    const groupMembers = new Map<string, { f: Feature; tile: string; ordinal: number }[]>(), groupUses = new Map<string, number>();
-    for (const cell of decoded.values()) {
-      const seenGroups = new Set<string>();
-      for (const b of cell.buildings) {
-        const g = b.group ?? b.tile;
-        if (!kitHide.has(b.id)) { let list = groupMembers.get(g); if (!list) groupMembers.set(g, list = []); list.push({ f: byId.get(b.id), tile: b.tile, ordinal: b.ordinal }); }
-        seenGroups.add(g);
-      }
-      for (const g of seenGroups) groupUses.set(g, (groupUses.get(g) ?? 0) + 1);
+    // the runtime rule (contextFor: neighbours not in the group, not kit-hidden).
+    const groupMembers = new Map<string, { id: string; tile: string; ordinal: number }[]>();
+    for (const cell of decoded.values()) for (const b of cell.buildings) if (!kitHide.has(b.id)) {
+      const g = b.group ?? b.tile;
+      let list = groupMembers.get(g); if (!list) groupMembers.set(g, list = []);
+      list.push({ id: b.id, tile: b.tile, ordinal: b.ordinal });
     }
     for (const list of groupMembers.values()) list.sort((a, b) => a.tile < b.tile ? -1 : a.tile > b.tile ? 1 : a.ordinal - b.ordinal);
-    const shellCtx = new BuildingContextIndex([...byId.values()], bounds), groupChunks = new Map<string, ShellChunk>();
-    const groupChunk = (g: string): ShellChunk | null => {
-      let chunk = groupChunks.get(g);
-      if (!chunk) {
-        const source = (groupMembers.get(g) ?? []).map(m => m.f);
-        if (!source.length) return null;
-        const ids = new Set(source.map(f => String(f.properties.id)));
-        const context = shellCtx.neighbors(source, f => ids.has(String(f.properties.id)) || kitHide.has(String(f.properties.id)));
-        groupChunks.set(g, chunk = bakeGroupChunk(source, context, ROOT));
-        if (specTable) recordChunks.set(g, bakeGroupRecordChunk(source, context, ROOT, id => specTable.get(id)));
+
+    // What each cell's shells depend on (units.ts). `code`: the bundle the workers run, the catalogue it reads, the flags.
+    const bundle = await bundleUnit(ROOT, 'scripts/world/bakeUnit.ts'), profilesFile = path.join(ROOT, 'public/data/street-appearance/profiles.json');
+    const env = namedEnv(bundle.code, process.env);
+    if (env.length) console.log(`flags the shell bake sees: ${env.join(' ')}`);
+    const code = keyOf([bundle.hash, exists(profilesFile) ? sha(fs.readFileSync(profilesFile)) : 'absent', env, SHELL === 'all' ? 'all' : 'far']);
+    shellReport.bakeCode = code;
+    const shellCtx = new BuildingContextIndex([...byId.values()], bounds);
+    type Group = { key: string; source: Feature[]; context: Feature[] };
+    const groups = new Map<string, Group | null>();
+    const groupOf = (g: string): Group | null => {
+      let made = groups.get(g);
+      if (made === undefined) {
+        const ids = (groupMembers.get(g) ?? []).map(m => m.id), own = new Set(ids), source = ids.map(id => byId.get(id)!);
+        const context = source.length ? shellCtx.neighbors(source, f => own.has(String(f.properties.id)) || kitHide.has(String(f.properties.id))) as Feature[] : [];
+        const streets = source.length ? shellStreets(ROOT, source as any) : undefined;
+        groups.set(g, made = source.length ? { source, context, key: keyOf([code, ids.map(digestOf), context.map(f => digestOf(String(f.properties.id))), streets ? sha(new Uint8Array(streets.buffer)) : 'none']) } : null);
       }
-      return chunk;
+      return made;
+    };
+    // Kept shells: this directory's own (a stopped run, or the last one), then the published world's.
+    const stores = FULL || FACADE_RECORDS ? [] : [...new Set([OUT, PUBLISHED])].map(dir => ({ dir, units: readUnits(dir) }));
+    if (FULL) fs.rmSync(path.join(OUT, 'units.ndjson'), { force: true });
+    type Bake = { cell: string; key: string; groups: string[]; shell: boolean; parts: Map<string, GroupPart>; missing: number };
+    const bakes: Bake[] = [];
+    const finish = (key: string, unit: Unit) => {
+      const entry = cellsOut[key];
+      units.set(key, unit);
+      delete entry.shell; delete entry.far;
+      if (unit.shell) entry.shell = unit.shell;
+      if (unit.far) entry.far = unit.far;
     };
     for (const [key, cell] of decoded) {
-      const features = cell.buildings.map(b => byId.get(b.id));
-      const context: any[] = [], seen = new Set<string>();
-      for (const b of cell.buildings) for (const n of b.neighbours ?? []) if (typeof n === 'string' && !seen.has(n)) { seen.add(n); const f = byId.get(n); if (f) context.push(f); }
+      if (spotCells && !spotCells.has(key)) continue;
+      const own = [...new Set(cell.buildings.map(b => b.group ?? b.tile))];
+      const reach = SHELL === 'all' && SHELL_REACH_KM > 0 ? roadKeys.reduce((d, [a, b]) => Math.min(d, Math.hypot(cell.i - a, cell.j - b)), Infinity) : 0;
+      if (reach > SHELL_REACH_KM) shellReport.beyondReach++;
+      const shell = SHELL === 'all' && reach <= SHELL_REACH_KM;
       // The far level leaves out what an installed model or kit replaces (HIDE): the model draws there, and a prism
       // the size of the footprint covered it (S4 Zuidas towers, lane R2-B #229).
-      const own = new Set(cell.buildings.map(b => b.id)), parts: ShellChunk[] = [], cellGroups = [...new Set(cell.buildings.map(b => b.group ?? b.tile))];
-      for (const g of cellGroups) { const chunk = groupChunk(g); if (chunk) parts.push(subsetShellChunk(chunk, id => own.has(id))); }
-      const recordParts: RecordPart[] = [];
-      if (FACADE_RECORDS) for (const g of cellGroups) { const rc = recordChunks.get(g); if (rc) recordParts.push(subsetRecordChunk(rc, id => own.has(id))); }
-      for (const g of cellGroups) { const left = (groupUses.get(g) ?? 1) - 1; groupUses.set(g, left); if (left <= 0) { groupChunks.delete(g); recordChunks.delete(g); } }
-      const bake = bakeCellShell(cell.i, cell.j, features, context, ROOT, cell.buildings.map(b => b.group ?? b.tile), new Set(cell.hide.map(h => h.id)), parts);
-      const entry = cellsOut[key];
-      delete entry.shell; delete entry.far;
-      if (FACADE_RECORDS) {
-        delete entry.facade;
-        const rec = bakeCellRecordShell(cell.i, cell.j, features, recordParts);
-        if (rec) {
-          const part = { i: cell.i, j: cell.j, rshel: rec.rshel, records: rec.records, crowns: [] };
-          const enc = encodeShellCell(part), back = decodeShellCell(enc.bytes, `facade ${key}`);
-          if (!sameValue(back, part)) throw Error(`facade ${key}: the record shell does not round-trip`);
-          const zipped = gz9(enc.bytes);
-          fs.writeFileSync(path.join(OUT, FACADE_SHELL_DIR, `${key}.bin`), zipped);
-          entry.facade = { bytes: enc.bytes.length, gzBytes: zipped.length, sha256: sha(zipped), records: rec.records.count, streams: Object.fromEntries(enc.streams.map(s => [s.tag.trim(), { offset: s.offset, bytes: s.bytes, gz: gz9(enc.bytes.subarray(s.offset, s.offset + s.bytes)).length }])) };
-        }
+      const unitKey = keyOf([code, cell.i, cell.j, shell ? 1 : 0, own.map(g => groupOf(g)?.key ?? 'empty'), cell.buildings.map(b => digestOf(b.id)), cell.buildings.map(b => b.group ?? b.tile), cell.hide.map(h => h.id)]);
+      let kept = false;
+      for (const { dir, units: known } of stores) {
+        const unit = known.get(key), files = unit?.key === unitKey ? unitFiles(dir, key, unit) : null;
+        if (!files) continue;
+        if (dir !== OUT) writeUnit(OUT, key, unit!, files);
+        finish(key, unit!); kept = true; shellReport.kept++;
+        break;
       }
-      if (!bake) continue;
-      shellReport!.cells++; shellReport!.coarseTriangles += bake.coarseTriangles; shellReport!.farPrisms += bake.far.length; shellReport!.bakeMs += bake.ms; shellReport!.farMs += bake.farMs;
-      const reach = SHELL === 'all' && SHELL_REACH_KM > 0 ? roadKeys.reduce((d, [a, b]) => Math.min(d, Math.hypot(cell.i - a, cell.j - b)), Infinity) : 0;
-      if (reach > SHELL_REACH_KM) { shellReport!.beyondReach++; fs.rmSync(path.join(OUT, 'shells', `${key}.bin`), { force: true }); }
-      const files: ['shell' | 'far', string, any][] = SHELL === 'all' && reach <= SHELL_REACH_KM ? [['shell', 'shells', { shel: bake.shel }], ['far', 'far', { far: bake.far }]] : [['far', 'far', { far: bake.far }]];
-      for (const [field, sub, part] of files) {
-        const enc = encodeShellCell({ i: cell.i, j: cell.j, ...part }), back = decodeShellCell(enc.bytes, `${sub} ${key}`);
-        if (!sameValue(back, { i: cell.i, j: cell.j, ...part })) throw Error(`${sub} ${key}: the shell does not round-trip`);
-        // SHEL at level 9; the published far files keep level 6 (their bytes, and so their published sha, unchanged).
-        const zip = field === 'shell' ? gz9 : gz, zipped = zip(enc.bytes), s0 = enc.streams[0];
-        fs.writeFileSync(path.join(OUT, sub, `${key}.bin`), zipped);
-        const tag = s0.tag.trim(), sg = zip(enc.bytes.subarray(s0.offset, s0.offset + s0.bytes)).length;
-        entry[field] = { bytes: enc.bytes.length, gzBytes: zipped.length, sha256: sha(zipped), streams: { [tag]: { offset: s0.offset, bytes: s0.bytes, gz: sg } } };
-        const t = streamTotals[tag] ??= { raw: 0, gz: 0 }; t.raw += s0.bytes; t.gz += sg;
-        (field === 'shell' ? shellReport!.shelGz : shellReport!.farGz).push(zipped.length);
-      }
+      if (!kept) bakes.push({ cell: key, key: unitKey, groups: own.filter(g => groupOf(g)), shell, parts: new Map(), missing: 0 });
     }
+    const needed = new Map<string, Bake[]>();
+    for (const b of bakes) { b.missing = b.groups.length; for (const g of b.groups) { const l = needed.get(g); if (l) l.push(b); else needed.set(g, [b]); } }
+    const jobs = bakes.length ? Math.min(Math.max(needed.size, 1), jobCount(1.5)) : 0;
+    shellReport.baked = bakes.length; shellReport.groupsBaked = needed.size; shellReport.jobs = jobs;
+    console.log(`shells: ${shellReport.kept} cells kept, ${bakes.length} to bake from ${needed.size} group tiles on ${jobs} workers${FULL ? ' (--full)' : ''}`);
+    if (jobs) {
+      const pool = new Pool(bundle, jobs, { root: ROOT, extract: EXTRACT, specsDir: FACADE_RECORDS ? houseSpecsDir() : null }, 4000);
+      let done = 0;
+      const bakeCell = async (b: Bake): Promise<void> => {
+        const cell = decoded.get(b.cell)!, parts = b.groups.map(g => b.parts.get(g)!);
+        b.parts.clear();
+        const task: CellTask = { kind: 'cell', cell: b.cell, i: cell.i, j: cell.j, features: cell.buildings.map(x => byId.get(x.id)!) as any, groups: cell.buildings.map(x => x.group ?? x.tile), hidden: cell.hide.map(h => h.id), parts: parts.map(p => p.chunk), records: parts.flatMap(p => p.record ? [p.record] : []), shell: b.shell };
+        const r = await pool.run<CellResult>(task, parts.flatMap(p => Object.values(p.chunk).filter(ArrayBuffer.isView).map(v => (v as Uint8Array).buffer as ArrayBuffer)), true);
+        const unit: Unit = { key: b.key, ...r.unit };
+        writeUnit(OUT, b.cell, unit, r.files);
+        delete cellsOut[b.cell].facade;
+        if (r.facade) { writeWhole(path.join(OUT, FACADE_SHELL_DIR, `${b.cell}.bin`), r.facade.bytes); cellsOut[b.cell].facade = r.facade.entry; }
+        finish(b.cell, unit);
+        if (++done % 50 === 0) console.log(`  ${done}/${bakes.length} cells baked, ${Math.round((performance.now() - ts) / 1000)} s`);
+      };
+      try {
+        // Group tiles in the order the cells first need them, a finished cell before the next group: few parts wait at a time.
+        await Promise.all([...bakes.filter(b => !b.missing).map(bakeCell), ...[...needed].map(async ([g, users]) => {
+          const { source, context } = groupOf(g)!;
+          const task: GroupTask = { kind: 'group', source: source as any, context: context as any, cells: users.map(b => ({ cell: b.cell, ids: decoded.get(b.cell)!.buildings.map(x => x.id) })) };
+          const parts = await pool.run<GroupPart[]>(task);
+          await Promise.all(users.map((b, k) => { b.parts.set(g, parts[k]); return --b.missing ? undefined : bakeCell(b); }));
+        })]);
+      } finally { await pool.close(); }
+    }
+    if (base) for (const [key, unit] of readUnits(PUBLISHED)) if (!units.has(key)) units.set(key, unit);
+    for (const [key, u] of units) {
+      if (!u.far && !u.shell) continue;
+      shellReport.cells++; shellReport.coarseTriangles += u.triangles; shellReport.farPrisms += u.prisms;
+      for (const [field, entry] of [['shell', u.shell], ['far', u.far]] as const) if (entry) {
+        for (const [tag, x] of Object.entries(entry.streams)) { const t = streamTotals[tag] ??= { raw: 0, gz: 0 }; t.raw += x.bytes; t.gz += x.gz; }
+        (field === 'shell' ? shellReport.shelGz : shellReport.farGz).push(entry.gzBytes);
+      }
+      void key;
+    }
+    shellReport.wallMs = Math.round(performance.now() - ts);
   }
   const shells = SHELL ? { format: 6, look: SHELL_LOOK, hash: shellHash, layers: layerHash, shel: SHELL === 'all', far: true, ...(FACADE_RECORDS ? { records: true, recordVersion: FACADE_RECORD_VERSION } : {}) } : undefined;
 
@@ -372,18 +454,27 @@ async function main() {
   sources['building-tiles+building-facts+roof-facts (per tile, combined)'] = sha([...tileHash.entries()].sort().map(e => e.join(':')).join('\n'));
   sources['code'] = inputHash(CODE);
   sources[coversKey] = coversSha; // not a global input (tileCovers below): recorded so an older compiler's reference check can read it
-  if (globalsBytes) fs.writeFileSync(path.join(OUT, GLOBAL_STRINGS_FILE), gz(globalsBytes));
+  if (globalsBytes) writeWhole(path.join(OUT, GLOBAL_STRINGS_FILE), gz(globalsBytes));
   const stringsFile = path.join(OUT, GLOBAL_STRINGS_FILE);
   const strings = globals ? { file: GLOBAL_STRINGS_FILE, count: globals.list.length, hash: globals.hash, gzBytes: fs.statSync(stringsFile).size, sha256: sha(fs.readFileSync(stringsFile)) } : undefined;
   const policy = NO_POLICY ? undefined : POLICY_VERSION, policyOptions = NO_POLICY ? undefined : POLICY_OPTIONS;
-  const indexOut = { version: 1, format: WORLD_FORMAT_VERSION, ...(policy ? { policy, policyOptions } : {}), ...(strings ? { strings } : {}), ...(shells ? { shells } : {}), debug: DEBUG, compiler: COMPILER_VERSION, grid: CELL_GRID, generatedFrom: 'building-tiles', ...houseSpecsIndexStamp(), sources, globalHash, tileHashes: Object.fromEntries(tileHash), tileCovers: Object.fromEntries(tileCovers), tileCells, cells: cellsOut };
-  fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify(indexOut));
+  const compiled = { version: 1, format: WORLD_FORMAT_VERSION, ...(policy ? { policy, policyOptions } : {}), ...(strings ? { strings } : {}), ...(shells ? { shells } : {}), debug: DEBUG, compiler: COMPILER_VERSION, grid: CELL_GRID, generatedFrom: 'building-tiles', ...houseSpecsIndexStamp(), sources, globalHash, tileHashes: Object.fromEntries(tileHash), tileCovers: Object.fromEntries(tileCovers), tileCells, cells: cellsOut };
+  // --at: the published index with these cells' entries. Its hashes stay the published compile's, so the world still reads
+  // as stale, and `partial` makes worldV1Inputs.test.ts refuse it if it is ever committed.
+  const indexOut = base ? { ...base, partial: [...new Set([...(base.partial ?? []), ...spotCells!])].sort(), tileCells, cells: cellsOut } : compiled;
+  // Files of cells that no longer exist, or no longer have a shell.
+  if (!ONLY_TILES) for (const [sub, has] of [['cells', () => true], ['shells', (c: any) => !!c.shell], ['far', (c: any) => !!c.far]] as const) {
+    const dir = path.join(OUT, sub);
+    if (exists(dir) && (sub === 'cells' || SHELL === 'all')) for (const f of fs.readdirSync(dir)) { const c = cellsOut[f.replace(/\.bin$/, '')]; if (!f.endsWith('.bin') || !c || !has(c)) fs.rmSync(path.join(dir, f)); }
+  }
+  writeWhole(path.join(OUT, 'index.json'), JSON.stringify(indexOut));
+  if (SHELL) writeUnitsIndex(OUT, units);
   if (!ONLY_TILES) fs.writeFileSync(tileIdsCacheFile(OUT), JSON.stringify(tc.cache));
   // The runtime's probe reads only this (tileCells and the cell list, ~5 % of index.json): the 400 KB index cost
   // world-v1 ~150 ms against the default path at page start (lane L4 time-to-resident).
   // The far tier (engine/farShells.ts) reads `far` (gzip bytes of far/<key>.bin) to know which cells have prisms.
-  const runtime = { version: 1, format: WORLD_FORMAT_VERSION, ...(policy ? { policy, policyOptions } : {}), ...(strings ? { strings } : {}), ...(shells ? { shells: { format: shells.format, look: shells.look, layers: shells.layers, shel: shells.shel, far: shells.far, ...(FACADE_RECORDS ? { records: true, recordVersion: FACADE_RECORD_VERSION } : {}) } } : {}), compiler: COMPILER_VERSION, globalHash, tileCells, cells: Object.fromEntries(Object.entries<any>(cellsOut).map(([k, c]) => [k, { buildings: c.buildings, gzBytes: c.gzBytes, ...(c.far ? { far: c.far.gzBytes } : {}), ...(c.shell ? { shell: c.shell.gzBytes } : {}), ...(c.facade ? { facade: c.facade.gzBytes } : {}) }])) };
-  fs.writeFileSync(path.join(OUT, 'tiles.json'), JSON.stringify(runtime));
+  const runtime = { version: 1, format: WORLD_FORMAT_VERSION, ...(policy ? { policy, policyOptions } : {}), ...(strings ? { strings } : {}), ...(shells ? { shells: { format: shells.format, look: shells.look, layers: shells.layers, shel: shells.shel, far: shells.far, ...(FACADE_RECORDS ? { records: true, recordVersion: FACADE_RECORD_VERSION } : {}) } } : {}), compiler: COMPILER_VERSION, globalHash: indexOut.globalHash, tileCells, cells: Object.fromEntries(Object.entries<any>(cellsOut).map(([k, c]) => [k, { buildings: c.buildings, gzBytes: c.gzBytes, ...(c.far ? { far: c.far.gzBytes } : {}), ...(c.shell ? { shell: c.shell.gzBytes } : {}), ...(c.facade ? { facade: c.facade.gzBytes } : {}) }])) };
+  writeWhole(path.join(OUT, 'tiles.json'), JSON.stringify(runtime));
 
   const allGz = Object.values<any>(cellsOut).reduce((s, c) => s + c.gzBytes, 0);
   const report = {
@@ -392,11 +483,15 @@ async function main() {
     buildings: rows.length, ...stats, pipelineMs: Math.round(pipelineMs), roofMs: Math.round(roofMs), hiddenIds: hides.size, hiddenPlaced: hiddenPlaced.size,
     against, policy: NO_POLICY ? null : summarisePolicy(policyReport), strings: strings ?? null,
     bytes: { writtenRaw: rawTotal, writtenGz: gzTotal, maxCellGz: maxGz, allCellsGz: allGz, stringsGz: strings?.gzBytes ?? 0, cityTotalGz: allGz + (strings?.gzBytes ?? 0), perStream: streamTotals },
-    shells: shellReport ? (() => { const med = (v: number[]) => { const o = [...v].sort((a, b) => a - b); return o.length ? o[Math.floor(o.length / 2)] : 0; }; const { shelGz, farGz, ...rest } = shellReport; return { ...rest, bakeMs: Math.round(rest.bakeMs), farMs: Math.round(rest.farMs), shelGzMedian: med(shelGz), shelGzMax: Math.max(0, ...shelGz), shelGzTotal: shelGz.reduce((a, b) => a + b, 0), farGzMedian: med(farGz), farGzMax: Math.max(0, ...farGz), farGzTotal: farGz.reduce((a, b) => a + b, 0) }; })() : null,
+    shells: shellReport ? (() => { const med = (v: number[]) => { const o = [...v].sort((a, b) => a - b); return o.length ? o[Math.floor(o.length / 2)] : 0; }; const { shelGz, farGz, ...rest } = shellReport; return { ...rest, shelGzMedian: med(shelGz), shelGzMax: Math.max(0, ...shelGz), shelGzTotal: shelGz.reduce((a, b) => a + b, 0), farGzMedian: med(farGz), farGzMax: Math.max(0, ...farGz), farGzTotal: farGz.reduce((a, b) => a + b, 0) }; })() : null,
     ms: Math.round(performance.now() - t0),
   };
   fs.writeFileSync(path.join(OUT, 'report.json'), JSON.stringify(report, null, 2));
   console.log(JSON.stringify(report, null, 2));
+  if (flag('install')) {
+    installWorld(OUT, PUBLISHED);
+    console.log(base ? `installed for this checkout's own pictures; do not commit it (git checkout -- ${path.relative(ROOT, PUBLISHED)} puts the published world back)` : `installed into ${path.relative(ROOT, PUBLISHED)}`);
+  }
 }
 
 main().catch(error => { console.error(error); process.exit(1); });

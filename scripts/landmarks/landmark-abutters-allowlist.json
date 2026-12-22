@@ -61,11 +61,6 @@
       "reason": "One-storey brick annex with white stone cornice wrapped round the choir (Gravenstraat side); same rijksmonument rce:5940 and shared verblijfsobjecten.",
       "evidence": "ortho artifacts/landmark-abutters/crops/nieuwe-kerk__NL_IMBAG_Pand_0363100012176224__ortho.jpg; pano recording_2025-06-16_06-42-40_02401 (2025, 8 m, heading 352) artifacts/landmark-abutters/crops/nieuwe-kerk__NL_IMBAG_Pand_0363100012176224__pano1.jpg; pano recording_2025-06-16_06-42-40_02398 (2025, 16 m, heading 59) artifacts/landmark-abutters/crops/nieuwe-kerk__NL_IMBAG_Pand_0363100012176224__pano2.jpg"
     },
-    "w747924620": {
-      "verdict": "separate-but-wrong",
-      "reason": "Separate stone-clad 3-storey building with slate mansard and dormers (cafe on the Dam side); OSM building:part drawn as a 19 m flat box vs 3DBAG ridge 13.6 m.",
-      "evidence": "ortho artifacts/landmark-abutters/crops/nieuwe-kerk__w747924620__ortho.jpg; pano TMX7316010203-001659_pano_0000_000317 (2020, 9 m, heading 319) artifacts/landmark-abutters/crops/nieuwe-kerk__w747924620__pano1.jpg; pano recording_2025-06-16_06-42-40_02410 (2025, 19 m, heading 1) artifacts/landmark-abutters/crops/nieuwe-kerk__w747924620__pano2.jpg"
-    },
     "NL.IMBAG.Pand.0363100012175576": {
       "verdict": "fine",
       "reason": "Separate black-painted house (rijksmonument gm:5938) built against the church on Gravenstraat; ordinary house, kit-drawn.",

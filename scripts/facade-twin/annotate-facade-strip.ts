@@ -14,6 +14,7 @@
  *
  * Usage: npx tsx scripts/facade-twin/annotate-facade-strip.ts --id=<pandId> [--span=40]
  */
+import { fetchPanorama } from '../panoramas/archive/store.ts';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import jpeg from 'jpeg-js';
@@ -107,7 +108,7 @@ console.log(`${merged.length} plot boundaries from BAG within the ${SPAN_M} m st
 const file = path.join(CACHE, 'panoramas', `${pose.view.panoramaId}.jpg`);
 let bytes: Buffer;
 try { bytes = await readFile(file); } catch {
-  const response = await fetch(pose.view.imageUrl, { headers: { 'User-Agent': 'MapRecallFacadeTwin/1.0' }, signal: AbortSignal.timeout(120_000) });
+  const response = await fetchPanorama(pose.view.imageUrl, { headers: { 'User-Agent': 'MapRecallFacadeTwin/1.0' }, signal: AbortSignal.timeout(120_000) });
   bytes = Buffer.from(await response.arrayBuffer());
   await mkdir(path.dirname(file), { recursive: true });
   await writeFile(file, bytes);

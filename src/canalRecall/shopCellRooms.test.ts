@@ -2,7 +2,7 @@
 // Regression: note 816c73b2, HEMA Kinkerstraat 313 at Jan Pieter Heijestraat, pand 0363100012093995.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cellPaneBase, CELL_GLASS_MIN_M, CELL_PANE_SUFFIX, CELL_ROOM_LEAVE_M, CELL_ROOM_NEAR_M, cellGlassSpans, cellGlassZ, cellRoomTileBox, cellRoomTileOf, cellRoomTileOfFeature, nearCellRoomTiles, roomDepthIn } from './shopCellRooms.js';
+import { cellPaneBase, CELL_GLASS_MIN_M, CELL_PANE_SUFFIX, CELL_ROOM_LEAVE_M, CELL_ROOM_NEAR_M, cellGlassSpans, cellGlassZ, cellRoomTileBox, clearOfDoors, cellRoomTileOf, cellRoomTileOfFeature, nearCellRoomTiles, roomDepthIn } from './shopCellRooms.js';
 import { buildChunk } from './threeBuildingMesh.js';
 import { PANE_SUFFIX } from './nearRooms.js';
 
@@ -23,6 +23,15 @@ test('cell glass: the whole panes inside a ground quad, in metres along the edge
   assert.equal(cellGlassSpans(0, 1, 0, 1, CELL_GLASS_MIN_M * 0.9, 0.9).length, 0);
   const [z0, z1] = cellGlassZ(0, 4, 0.15, 0.24);
   assert.ok(Math.abs(z0 - 0.6) < 1e-9 && Math.abs(z1 - 3.04) < 1e-9);
+});
+
+test('a homes\' door beside a shop cell narrows its glass, it does not take the room (Wax Bar, Van Baerlestraat)', () => {
+  const near = (got: Array<[number, number]>) => got.map(([a, b]) => [+a.toFixed(2), +b.toFixed(2)]);
+  assert.deepEqual(near(clearOfDoors([[8.06, 11.9]], [[6.96, 8.5]])), [[8.6, 11.9]]);
+  assert.deepEqual(near(clearOfDoors([[2, 6]], [[3.5, 4.4]])), [[2, 3.4], [4.5, 6]]);
+  assert.deepEqual(clearOfDoors([[2, 3]], [[2.4, 3.4]]), [], 'a sliver stays painted');
+  const panes: Array<[number, number]> = [[1, 2], [3, 4]];
+  assert.equal(clearOfDoors(panes, []), panes);
 });
 
 const g = globalThis as { __canalRecallShopCellRooms?: boolean; __canalRecallShop3dInteriors?: boolean; __canalRecallShopCornerWrap?: boolean };

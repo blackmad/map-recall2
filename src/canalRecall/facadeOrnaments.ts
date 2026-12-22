@@ -929,7 +929,8 @@ export function fitBandToSpandrel(c: ExtraContext, k: number, z0: number, z1: nu
 /** A run's floor line k (ExtraContext.bandRun): the run's nominal ground and storey pitch, the same on every member. */
 const runFloorZ = (c: ExtraContext, k: number) => c.base + c.bandRun!.groundM + k * c.bandRun!.storeyM;
 /** A run band at [z0, z1]: across the wall at the run's height, broken around this house's own openings, never refitted to
- *  its spandrel (that refit is what stepped the stripes at every party wall). Above the wall top or in the ground floor: none. */
+ *  its spandrel (that refit is what stepped the stripes at every party wall). Above the wall top or in the ground floor:
+ *  none, so callers count floors on the run, never this house's own storeys (one fewer dropped the top band). */
 function runBand(c: ExtraContext, s: ExtraSink, z0: number, z1: number, out: number, hex: string): void {
   if (z1 > c.top - 0.3 || z0 < c.base + c.layout.groundM - 0.5) return;
   const m = 0.02, holes: Array<readonly [number, number, number, number]> = [];
@@ -1475,7 +1476,7 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
     // A white band course at every floor line, aligned strictly inside the spandrel clear of windows.
     const hex = r < 0.7 ? WHITE : STONE;
     if (rowBands(c, s, 'floor-cornices', ROW_BANDS.floorHex)) return;
-    if (c.bandRun && !c.bandM) { for (let k = 0; k < Math.min(6, c.layout.storeys); k++) { const z = runFloorZ(c, k); runBand(c, s, z - 0.03, z + 0.04, 0.08, hex); } return; }
+    if (c.bandRun && !c.bandM) { for (let k = 0; k < 6; k++) { const z = runFloorZ(c, k); runBand(c, s, z - 0.03, z + 0.04, 0.08, hex); } return; }
     // A stated band (c.bandM, houseSpec/routeAFields.ts) is centred on the floor line at its height, clamped to the spandrel.
     for (let k = 0; k < Math.min(6, c.layout.storeys); k++) {
       const z = storeyZ(c, k);
@@ -1502,7 +1503,7 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
     // 19th century: a thin proud stone ledge running through the sills of each storey, strictly inside the spandrel.
     if (rowBands(c, s, 'string-courses', CREAM)) return;
     const o = openingsOf(c);
-    if (c.bandRun && !c.bandM) { for (let k = 0; k < Math.min(6, c.layout.storeys); k++) { const z = runFloorZ(c, k) + o.upper.sill * c.bandRun.storeyM; runBand(c, s, z - 0.1, z - 0.04, 0.06, CREAM); } return; }
+    if (c.bandRun && !c.bandM) { for (let k = 0; k < 6; k++) { const z = runFloorZ(c, k) + o.upper.sill * c.bandRun.storeyM; runBand(c, s, z - 0.1, z - 0.04, 0.06, CREAM); } return; }
     for (let k = 0; k < Math.min(6, c.layout.storeys); k++) {
       const z = storeyZ(c, k) + o.upper.sill * c.layout.storeyM;
       drawClearBand(c, s, k, c.bandM ? z - 0.04 - c.bandM : z - 0.1, z - 0.04, 0.06, CREAM);
@@ -1511,6 +1512,12 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
   { id: 'ribbon-bands', styles: ['school'], p: 0.35, wide: true, build: (c, s, r) => {
     // The School's horizontal emphasis: pale bands above and below every window row, clamped to spandrels.
     const hex = r < 0.6 ? CREAM : WHITE;
+    // One terrace, one set of bands (as string-courses): at the run's own sill and head lines, not this house's.
+    if (c.bandRun) {
+      const o = openingsOf(c).upper, m = c.bandRun.storeyM;
+      for (let k = 0; k < 5; k++) { const z = runFloorZ(c, k); runBand(c, s, z + o.sill * m - 0.14, z + o.sill * m - 0.02, 0.06, hex); runBand(c, s, z + o.head * m + 0.04, z + o.head * m + 0.14, 0.06, hex); }
+      return;
+    }
     for (let k = 0; k < Math.min(5, c.layout.storeys); k++) {
       const w = windowSpans(c, k)[0]; if (!w) continue;
       drawClearBand(c, s, k, w.z0 - 0.14, w.z0 - 0.02, 0.06, hex);
@@ -1519,6 +1526,8 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
   } },
   { id: 'floor-slab-edges', styles: ['postwar', 'modern', 'tower'], p: { postwar: 0.4, modern: 0.25, tower: 0.3 }, wide: true, build: (c, s) => {
     // Strokenbouw and later: the white concrete floor-slab edges read as bands across the front, clear of glass.
+    // A terrace's slabs run through its party walls: rolled and placed on the run (IJburg, 2026-12-22).
+    if (c.bandRun) { for (let k = 0; k < 10; k++) { const z = runFloorZ(c, k); runBand(c, s, z - 0.12, z + 0.1, 0.1, WHITE); } return; }
     for (let k = 0; k < Math.min(10, c.layout.storeys); k++) {
       const z = storeyZ(c, k);
       drawClearBand(c, s, k, z - 0.12, z + 0.1, 0.1, WHITE);
