@@ -11,6 +11,7 @@
 // Stands on the own ground's riding surface like the street furniture: pavement units at RIDE_BASE_LIFT_M, units on a
 // parking bay at the carriageway plane. Registered with the shared frame (order 33, after the furniture's 32).
 import { RebuildCoalescer, extrasRebuildSync } from '../rendererShared/rebuildCoalescer';
+import { onKnownGround } from '../rendererShared/knownGround';
 import { InstanceCull } from '../rendererShared/instanceCull';
 import { radiusCentre } from '../rendererShared/riderViewBox';
 import { RIDE_BASE_LIFT_M } from '../streetFurniture/models';
@@ -277,7 +278,9 @@ export class TerraceLayer {
     const { THREE } = W().CanalRecallThree;
     const merge = terraceMergeOn();
     this.material ??= terraceMaterial(THREE, this.riderUniform, merge);
-    const { near, far } = selectUnits(this.pos, this.buckets, c[0], c[1]);
+    const picked = selectUnits(this.pos, this.buckets, c[0], c[1]);
+    const known = (ids: number[]) => ids.filter(i => onKnownGround([this.units[i]], this.groundBase).length > 0);
+    const near = known(picked.near), far = known(picked.far);
     if (merge) { this.rebuildMerged(THREE, near, far, t0); return; }
     const groups = new Map<string, { id: TerraceModelId; lo: boolean; items: number[] }>();
     for (const [list, lo] of [[near, false], [far, true]] as const) for (const i of list) {

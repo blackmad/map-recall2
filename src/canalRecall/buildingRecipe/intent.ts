@@ -1258,7 +1258,9 @@ export interface ShopAwningIntent { style: typeof AWNING_STYLES[number]; colour:
    */
   wallCourses?: number;
   /** Rigid canopy only: the deep 1925-27 shop canopy with its edge, rooflight and sign bays (luifel.ts). Absent = the plain slab. */
-  luifel?: LuifelIntent }
+  luifel?: LuifelIntent;
+  /** Rigid canopy only: a thin shallow slab over the shop with the tenant's board on it (luifel.ts). Absent = the plain slab. */
+  ledge?: true }
 
 /** `band`: a second brick colour for banding and relieving arches (lintel bands become brick stripes). */
 export interface PaletteIntent {
