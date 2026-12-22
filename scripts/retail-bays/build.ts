@@ -27,7 +27,30 @@ export function sidecarPaths(root = ROOT): string[] {
   return out.sort();
 }
 
-export function buildRetailBays(sidecars: RetailBaySidecar[], allow: RetailBaysAllowList, catalogue: Map<string, CatalogueEntry>, generated: string) {
+type Footprint = { model: string; polys: number[][][][]; pands?: string[] };
+/** Within this of a bay's line, another model's footprint wall counts as standing in the bay's void (m). */
+export const BACKED_REACH_M = 0.4;
+/** Distance (m) from the bay's midpoint to the nearest wall of another model's footprint that holds that point or
+ *  lies within BACKED_REACH_M of it; undefined when none does. Two models claiming one corner pand put one model's
+ *  plain wall a few centimetres behind the other's shop bay (Kinkerstraat 49 Mensink, Kinkerstraat 86-110 corner). */
+export function backedClearM(bay: Pick<RetailBay, 'a' | 'b' | 'model'>, others: readonly Footprint[]): number | undefined {
+  const m = [(bay.a[0] + bay.b[0]) / 2, (bay.a[1] + bay.b[1]) / 2], kx = 111_320 * Math.cos(m[1] * Math.PI / 180), ky = 110_540;
+  let best: number | undefined;
+  for (const o of others) {
+    if (o.model === bay.model) continue;
+    for (const poly of o.polys) for (const ring of poly) {
+      for (let i = 0; i < ring.length; i++) {
+        const q = ring[i], r = ring[(i + 1) % ring.length];
+        const ax = (q[0] - m[0]) * kx, ay = (q[1] - m[1]) * ky, dx = (r[0] - q[0]) * kx, dy = (r[1] - q[1]) * ky;
+        const t = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (dx * dx + dy * dy || 1))), d = Math.hypot(ax + t * dx, ay + t * dy);
+        if (d <= BACKED_REACH_M && (best === undefined || d < best)) best = d;
+      }
+    }
+  }
+  return best === undefined ? undefined : Math.round(best * 100) / 100;
+}
+
+export function buildRetailBays(sidecars: RetailBaySidecar[], allow: RetailBaysAllowList, catalogue: Map<string, CatalogueEntry>, generated: string, others: readonly Footprint[] = []) {
   const out: RetailBaysExtract = { version: 1, generated, models: {}, bays: {} };
   const refused: Record<string, string> = {}, problems: string[] = [];
   for (const sc of sidecars) {
@@ -38,7 +61,9 @@ export function buildRetailBays(sidecars: RetailBaySidecar[], allow: RetailBaysA
     const entry = catalogue.get(sc.model), anchor = entry?.chunkPands ? undefined : entry?.placement?.anchor;
     if (anchor && sc.bays.length) (out.anchors ??= {})[sc.model] = [anchor[0], anchor[1]];
     for (const b0 of sc.bays) {
-      const bay: RetailBay = { ...b0, model: sc.model, mode: v.mode, depthM: b0.depthM ?? RETAIL_BAY_DEFAULT_DEPTH_M };
+      const bay0: RetailBay = { ...b0, model: sc.model, mode: v.mode, depthM: b0.depthM ?? RETAIL_BAY_DEFAULT_DEPTH_M };
+      const clearM = others.length ? backedClearM(bay0, others.filter(o => !o.pands || o.pands.includes(bay0.pandId))) : undefined;
+      const bay: RetailBay = clearM === undefined ? bay0 : { ...bay0, clearM };
       const p = bayProblems(bay);
       if (p.length) { problems.push(...p); continue; }
       (out.bays[bay.pandId] ??= []).push(bay);
@@ -53,7 +78,20 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const lms = read('public/canal-drive/models/signature-landmarks.json').models as Record<string, CatalogueEntry>;
   const catalogue = new Map(Object.entries(lms));
   const sidecars = sidecarPaths().map(f => JSON.parse(fs.readFileSync(f, 'utf8')) as RetailBaySidecar);
-  const { extract, refused, problems } = buildRetailBays(sidecars, allow, catalogue, new Date().toISOString().slice(0, 10));
+  // Block-face models' footprints (install.json), each with the pands it suppresses: a bay of another model on one of
+  // those pands may be walled behind (backedClearM).
+  const faces = path.join(ROOT, 'scripts/block-face/faces'), others: Footprint[] = [];
+  for (const d of fs.readdirSync(faces)) {
+    const f = path.join(faces, d, 'install.json');
+    if (!fs.existsSync(f)) continue;
+    for (const c of (JSON.parse(fs.readFileSync(f, 'utf8')).chunks ?? []) as Array<{ entry: { id: string; footprint?: { type: string; coordinates: unknown }; suppress?: string[] } }>) {
+      const fp = c.entry.footprint;
+      if (!fp) continue;
+      others.push({ model: c.entry.id, polys: (fp.type === 'Polygon' ? [fp.coordinates] : fp.coordinates) as number[][][][], pands: (c.entry.suppress ?? []).map(id => id.split('.').pop()!) });
+    }
+  }
+  const { extract, refused, problems } = buildRetailBays(sidecars, allow, catalogue, new Date().toISOString().slice(0, 10), others);
+  console.log('backed bays', Object.values(extract.bays).flat().filter(b => b.clearM !== undefined).map(b => `${b.pandId} ${b.model} ${b.clearM}`));
   // Coverage: live shops (shop-templates.json) under each model's pands, with and without a bay.
   const templates = read('public/data/extracts/amsterdam/shop-templates.json') as { buildings: Record<string, unknown> };
   const live = new Set(Object.keys(templates.buildings).map(k => k.split('.').pop()!));

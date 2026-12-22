@@ -26,9 +26,9 @@
     mod
   ));
 
-  // ../../map-recall2/node_modules/polygon-clipping/dist/polygon-clipping.umd.js
+  // node_modules/polygon-clipping/dist/polygon-clipping.umd.js
   var require_polygon_clipping_umd = __commonJS({
-    "../../map-recall2/node_modules/polygon-clipping/dist/polygon-clipping.umd.js"(exports, module) {
+    "node_modules/polygon-clipping/dist/polygon-clipping.umd.js"(exports, module) {
       (function(global, factory) {
         typeof exports === "object" && typeof module !== "undefined" ? module.exports = factory() : typeof define === "function" && define.amd ? define(factory) : (global = typeof globalThis !== "undefined" ? globalThis : global || self, global.polygonClipping = factory());
       })(exports, (function() {
@@ -9636,7 +9636,9 @@
     // David 2026-12-19 (note b72d59e7 Evenstars): lingerie is its own generic kind, not a boutique. Appended last.
     "lingerie",
     // P1 #7 (lane storefronts-boutique-20261219): independent shoe shops refined out of generic boutique. Appended last.
-    "shoeShop"
+    "shoeShop",
+    // Store backlog 2026-12-21 (family census: 13 casinos and arcades drew a generic horeca or services front). Appended last.
+    "casino"
   ];
   var RETAIL_INDIE_DEFAULT = true;
   function retailIndieEnabled(search, env) {
@@ -9790,7 +9792,10 @@
     // dressed forms (shopProps 'lingerie' archetype).
     lingerie: { fascia: "#1c181a", letters: "#f2cfd6", word: "name", content: "shelves", lit: true, goods: "lingerie", face: "script", frame: "#1c181a" },
     // Independent shoe shops (P1 #7): dark espresso board, warm cream serif letters, shoe display shelves (shopProps 'shoes' archetype).
-    shoeShop: { fascia: "#26211e", letters: "#f2eadc", word: "name", content: "shelves", lit: true, goods: "shoes", face: "serif", frame: "#26211e" }
+    shoeShop: { fascia: "#26211e", letters: "#f2eadc", word: "name", content: "shelves", lit: true, goods: "shoes", face: "serif", frame: "#26211e" },
+    // Casinos and amusement arcades (Flash Casino, Lucky Jack, Casino City on the Damrak and Rembrandtplein): a black board,
+    // gold lit letters and blacked-out lower glass; the room behind is slot machines in a dim red hall (shopProps 'casino').
+    casino: { fascia: "#121014", letters: "#ffd23c", word: "name", content: "frosted", lit: true, face: "condensed", frame: "#121014" }
   };
   var INDIE_R2_LOOKS = {
     // Round 2's blind (artifacts/retail-r2, sheets 01-04): the dark front won 4/4, but the name on the glass "reads as

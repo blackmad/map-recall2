@@ -143,7 +143,7 @@ export function roomFamily2(template: string, goods?: string): ShopRoomFamily | 
     case 'lighting': return 'lightingShop';
     case 'appliance': return 'applianceShowroom';
     case 'coffeeBar': case 'daycare': return 'specialtyCoffee';
-    case 'cocktailBar': case 'queerBar': case 'vape': return 'cocktailGlow';
+    case 'cocktailBar': case 'queerBar': case 'vape': case 'casino': return 'cocktailGlow';
     case 'deli': case 'organic': case 'toko': case 'famFood': return 'organicMarket';
     case 'hema': return 'supermarketAisle';
     case 'fitness': return 'gymFitness';
@@ -209,7 +209,7 @@ export function roomFamilyForTemplate(template: RetailTemplate | string, goods?:
       return 'bikeWorkshop';
     case 'estateAgent': case 'travelAgency': case 'copyShop': case 'office': case 'practice':
       return 'pharmacyClean';
-    case 'erotic':
+    case 'erotic': case 'casino':
       return 'redlightVelvet';
     default:
       return 'boutiqueMinimal';

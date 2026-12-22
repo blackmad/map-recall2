@@ -143,3 +143,22 @@ test("Oude Hoogstraat 6's 1.18 m sign bay: a bay under the template's 1.2 m stil
     assert.equal(p.front.minSpanM, 0.5);
   } finally { delete g.__canalRecallRetailBays; }
 });
+
+test('Kinkerstraat 227 (David 2026-12-21, "phone phone phone"): bays no unit reaches are vacant, a unit owns its whole bay, one sign per business', () => {
+  g.__canalRecallRetailBays = true;
+  const gt = globalThis as { __canalRecallBayTenants?: boolean };
+  try {
+    const u = (template: string, x0: number, x1: number, word: string) => ({ template, s: [...ll(x0, -0.1), ...ll(x1, -0.1)] as [number, number, number, number], word });
+    // Five 4 m bays: the phone shop's own unit over bays 0-1, a shoe shop's unit inside bay 2, nothing known for 3 and 4.
+    const five = [0, 1, 2, 3, 4].map(i => ({ ...bay, a: ll(1 + i * 4.2, 0), b: ll(5 + i * 4.2, 0) }));
+    const front = { template: 'phone', at: ll(2, -0.2), units: [u('phone', 1, 9.2, ''), u('shoes', 10, 12.5, 'SCHOEN')] };
+    const p = bayFronts(five, front, origin);
+    assert.deepEqual(p.map(x => x.front.template), ['phone', 'phone', 'shoes', 'clothes', 'clothes']);
+    assert.deepEqual(p.map(x => !!x.front.neutral), [false, false, false, true, true], 'unknown tenants: the vacant front');
+    assert.deepEqual(p.map(x => x.front.bayWindow), [undefined, 'w1', undefined, undefined, undefined], 'one sign; the other bay is its window');
+    assert.ok(Math.abs(p[2].edge.len - 4) < 0.1, `the shoe shop fills its bay (${p[2].edge.len.toFixed(2)} m)`);
+    gt.__canalRecallBayTenants = false;
+    const old = bayFronts(five, front, origin);
+    assert.deepEqual(old.map(x => x.front.template), ['phone', 'phone', 'phone', 'phone', 'phone'], 'off: the pand\'s one business in every bay, as before');
+  } finally { delete g.__canalRecallRetailBays; delete gt.__canalRecallBayTenants; }
+});
