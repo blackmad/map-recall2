@@ -1,5 +1,29 @@
 # Canal Recall — what is built
 
+## Whole names on signs, kiosks as stalls, names on glass (2026-12-22)
+
+From going round David's older shopfront notes at their real spots. Each cause was counted over the city.
+- **Names (3,951 signs):** the first data builder folded a name to bare capitals and cut it at 14 letters, and the later full-word map reached only shops
+  with a building of their own. `boardNames.ts` makes the sign from the business's name (article, &, apostrophe, accents kept; no street, canal or bridge
+  names, which the game asks for), `scripts/retail-ground/build-board-names.ts --stage` matches each sign to its OSM or Foursquare name. Rerun it after any
+  rebuild of the extract. `fitWord` never ends a shortened name on VAN or &, and drops THE before it drops the name.
+- **Hand-made fronts (note eccff7f9, De Aardige Pers):** one pane that lands on no wall kept a whole front's windows shut. Now only that pane stays shut
+  (`SPEC_DEAD_PANES`): five fronts open, eleven shop windows.
+  On a building with a second business the painted shop cell behind the front no longer opens in the window's place, and the room is the front's own
+  trade, not the neighbour's (32 fronts: bread in a restaurant, a hairdresser in a snack bar).
+- **Kiosks (note 55d1d06d):** a shop on under 25 m2 of its own, touching nothing, up to 5 m by laser, was a brick house in small. `shopKiosk.ts` draws a
+  painted box, 3.2 m at most, coloured by trade (`?shopKiosk=0`).
+- **Names on glass:** each letter carried a dark plate that only showed once the rooms behind got light. The plate is cut away in the facade shaders
+  (`GLASS_CUT_HEX`), only over a furnished room.
+- **No shopfront (`notShops.ts`):** holiday flats beside a shop had a hotel lobby (3), and the student club at the Leidsegracht (f823b322) a café front.
+
+## Upstairs windows above shops are back (2026-12-22)
+
+"No half windows beside shopfronts" (this morning, `partyWallStoreys.ts` cutColumns) draws a house window plain where a shopfront ends in the middle of it.
+The end of the wall counted as such an end. A house with an odd number of windows has two windows to a cell, so its last cell stops half-way at the
+corner, and the last window of every storey was bricked up with its white frame left standing: 2,809 of the first 5,433 shop pands from the centre out.
+A piece that ends with the wall is no longer cut (`WALL_END_M`). Far shells carry it from the next world compile.
+
 ## Chain branches that share a building get their logo (2026-12-22)
 
 Notes 742b1c63 ("why this sign?") and 8f3de6a5 (logos for local chains). 127 branches of some 65 chains whose board, colours and logo we have (Starbucks,

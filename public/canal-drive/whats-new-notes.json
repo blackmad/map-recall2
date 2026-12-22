@@ -3,6 +3,79 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Shop signs with the whole name",
+      "text": "Almost 4,000 shop signs stopped short: \"A Sense Of\" now reads \"A Sense Of Place\", and \"Salvo Italian\" is \"Salvo Italian Bakehouse\" again. Names on shop windows stand on the glass, without dark plates behind the letters. A few restaurants with a flat, dark window can be looked into, and show their own tables, not the shop next door.",
+      "where": [
+        4.874275,
+        52.374275
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-shop-names-salvo-before.jpg",
+          "alt": "A sign reading Salvo Italian, beside a brown front with flat blue windows",
+          "caption": "Tweede Hugo de Grootstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-names-salvo-after.jpg",
+          "alt": "The sign reads Salvo Italian Bakehouse; the front beside it shows a laid table",
+          "caption": "Tweede Hugo de Grootstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-names-sense-before.jpg",
+          "alt": "An empty white sign, with A Sense Of in letters on dark plates on the window",
+          "caption": "Willemsstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-names-sense-after.jpg",
+          "alt": "The sign reads A Sense Of Place above a clear window",
+          "caption": "Willemsstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Kiosks are small stalls",
+      "text": "Flower stalls and other kiosks on squares and bridges were drawn as little brick houses. They are now low painted stalls, up to 74 of them in the city.",
+      "where": [
+        4.89685,
+        52.371463
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-kiosk-stalls-before.jpg",
+          "alt": "A flower kiosk as a tall green brick house on a bridge",
+          "caption": "Paulusbroedersluis — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-kiosk-stalls-after.jpg",
+          "alt": "The same kiosk as a low, dark green stall",
+          "caption": "Paulusbroedersluis — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Every window above a shop is back",
+      "text": "Many houses with a shop on the ground floor had lost the last window of each floor above it: only the white frame was left on the wall. The windows are there again, on more than half of the shop houses in the centre.",
+      "where": [
+        4.882579,
+        52.380972
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-upstairs-windows-before.jpg",
+          "alt": "A coffee bar with two windows above it and an empty white frame on the brick beside them",
+          "caption": "Willemsstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-upstairs-windows-after.jpg",
+          "alt": "The same coffee bar with three windows above it",
+          "caption": "Willemsstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Look inside the shops",
       "text": "Shops, cafés and restaurants have new, brighter interiors: shelves of books, laid tables, bikes on the workbench. There are about 60 kinds, and you can look in through the glass door too. They are there sooner as well, together with the front they belong to.",
       "where": [
