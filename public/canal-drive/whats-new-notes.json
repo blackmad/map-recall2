@@ -930,31 +930,13 @@
     },
     {
       "date": "2026-12-21",
-      "title": "A10 Sneevlietweg viaduct spans, Muiderpoort embankment, and smooth underpass ends",
-      "text": "Restored the missing Henk Sneevlietweg viaduct sibling spans over the A10 Ringweg-West (and the sibling span at Amstelveenseweg), removed the floating grey rail slab beside Wijttenbachstraat at Muiderpoort, and smoothly blended lowered underpass floor ends in Zuidoost so they no longer end in a vertical cliff.",
+      "title": "Muiderpoort embankment and smooth underpass ends",
+      "text": "Removed the floating grey rail slab beside Wijttenbachstraat at Muiderpoort, and smoothly blended lowered underpass floor ends in Zuidoost so they no longer end in a vertical cliff.",
       "where": [
-        4.8414,
-        52.3455
+        4.9309,
+        52.3612
       ],
       "images": [
-        {
-          "src": "whats-new/2026-12-21-ground-fixes-a10-sneevlietweg-desktop-before.jpg",
-          "guard": {
-            "target": [
-              0.74,
-              0.25,
-              0.11,
-              0.12
-            ]
-          },
-          "alt": "Henk Sneevlietweg over the A10 Ringweg-West before restoring its missing sibling viaduct spans",
-          "caption": "A10 Henk Sneevlietweg viaduct — Before"
-        },
-        {
-          "src": "whats-new/2026-12-21-ground-fixes-a10-sneevlietweg-desktop-after.jpg",
-          "alt": "Henk Sneevlietweg over the A10 Ringweg-West with all sibling viaduct spans intact",
-          "caption": "A10 Henk Sneevlietweg viaduct — After"
-        },
         {
           "src": "whats-new/2026-12-21-ground-fixes-muiderpoort-wijttenbachstraat-desktop-before.jpg",
           "guard": {
