@@ -1184,11 +1184,6 @@
       "kind": "shop-row",
       "why": "Per-house recipe model, Zeedijk 97: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
     },
-    "ordinary-0363100012171144": {
-      "mode": "open",
-      "kind": "shop-row",
-      "why": "Per-house recipe model, Haarlemmerstraat 54: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
-    },
     "ordinary-0363100012171324": {
       "mode": "open",
       "kind": "shop-row",

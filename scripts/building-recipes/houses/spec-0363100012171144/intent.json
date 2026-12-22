@@ -35,6 +35,15 @@
    "hoist": true,
    "id": "front0",
    "partyClip": true,
+   "shopfront": {
+    "colour": "#585b4d",
+    "fascia": true,
+    "name": "The Lebanese Sajeria",
+    "entrance": "centre",
+    "glazing": "split",
+    "stallriser": "low",
+    "evidence": "auto-place: osm-only (bijeenkomstfunctie, amenity=restaurant); fascia colour measured on the strip 2024-11-21 span 3442-3634"
+   },
    "storeyHeights": [
     4.4,
     2.8,
@@ -51,11 +60,7 @@
    ],
    "windowShare": 0.52,
    "windowSurround": "sill",
-   "windows": "sash-6-over-6",
-   "retailSlot": {
-    "paint": "#585b4d",
-    "evidence": "auto-place: osm-only (bijeenkomstfunctie, amenity=restaurant); fascia colour measured on the strip 2024-11-21 span 3442-3634"
-   }
+   "windows": "sash-6-over-6"
   }
  ],
  "roof": {

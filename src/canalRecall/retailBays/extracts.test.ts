@@ -63,8 +63,8 @@ test('Haarlemmerdijk 41 and 45 (per-house models) have live open bays', () => {
 });
 
 // The count of installed per-house models whose pand has a live shop row but whose intent still bakes a plain
-// shopfront may only fall (2026-12-22: 168 shop pands under per-house models, 98 with a convertible shopfront; after the migration 4 Bilderdijkstraat houses keep it: their slot fails the open-edges gate).
-export const BAKED_SHOPFRONT_HOUSES_CEILING = 4;
+// shopfront may only fall (2026-12-22: 168 shop pands under per-house models, 98 with a convertible shopfront; after the migration 4 Bilderdijkstraat houses keep it: their slot fails the open-edges gate; Haarlemmerstraat 54 stays as it was, the monument-rows row model for 46-56 replaces it).
+export const BAKED_SHOPFRONT_HOUSES_CEILING = 5;
 test('installed per-house recipe shops still baking a plain shopfront stay under the ceiling', () => {
   const shops = read('public/data/extracts/amsterdam/shop-templates.json') as { buildings: Record<string, unknown> };
   const models = (read('public/canal-drive/ordinary-buildings-data/catalogue.json') as { models: Array<{ source?: string; recipe?: { id?: string } }> }).models;

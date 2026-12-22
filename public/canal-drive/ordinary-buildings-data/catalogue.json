@@ -3587,7 +3587,7 @@
       "bounds": {
         "min": [
           -19.2172908782959,
-          -9.536743306171047e-8,
+          -9.536743306171047e-08,
           -13.932360649108887
         ],
         "max": [
@@ -9275,7 +9275,7 @@
       "bounds": {
         "min": [
           -19.893112182617188,
-          -9.536743306171047e-8,
+          -9.536743306171047e-08,
           -17.881860733032227
         ],
         "max": [
@@ -9942,7 +9942,7 @@
       "bounds": {
         "min": [
           -17.276670455932617,
-          -5.2452087118126656e-8,
+          -5.2452087118126656e-08,
           -19.4085750579834
         ],
         "max": [
@@ -19715,7 +19715,7 @@
       "bounds": {
         "min": [
           -14.545639991760254,
-          9.536743306171047e-8,
+          9.536743306171047e-08,
           -16.488889694213867
         ],
         "max": [
@@ -19815,7 +19815,7 @@
       "bounds": {
         "min": [
           -19.340869903564453,
-          -1.9073486612342094e-7,
+          -1.9073486612342094e-07,
           -29.3840274810791
         ],
         "max": [
@@ -20052,7 +20052,7 @@
       "bounds": {
         "min": [
           -22.37699317932129,
-          -1.9073486612342094e-7,
+          -1.9073486612342094e-07,
           -50.65300750732422
         ],
         "max": [
@@ -20269,7 +20269,7 @@
       "bounds": {
         "min": [
           -23.991369247436523,
-          -9.536743306171047e-8,
+          -9.536743306171047e-08,
           -15.057171821594238
         ],
         "max": [
@@ -20385,7 +20385,7 @@
       "bounds": {
         "min": [
           -14.917290687561035,
-          -3.814697322468419e-7,
+          -3.814697322468419e-07,
           -12.036028861999512
         ],
         "max": [
@@ -20492,7 +20492,7 @@
       "bounds": {
         "min": [
           -22.194652557373047,
-          -4.7683716530855236e-8,
+          -4.7683716530855236e-08,
           -8.861071586608887
         ],
         "max": [
@@ -84260,10 +84260,10 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012171144",
       "name": "Haarlemmerstraat 54",
-      "hash": "98557904360c6653c1100042ea65b03f12dff934e579ab57bc2b4e8408468220",
-      "sha256": "98557904360c6653c1100042ea65b03f12dff934e579ab57bc2b4e8408468220",
-      "bytes": 118548,
-      "triangles": 1664,
+      "hash": "508b4a6f59bee143430e32018f78ee18813044f3a6413e61b28c2bfc30c6a401",
+      "sha256": "508b4a6f59bee143430e32018f78ee18813044f3a6413e61b28c2bfc30c6a401",
+      "bytes": 127852,
+      "triangles": 1813,
       "materials": 7,
       "textures": 0,
       "scale": 1,
@@ -84329,8 +84329,8 @@
           "scripts-block-face-faces-haarlemmer-46-96-r1-strip-json",
           "scripts-block-face-buurten-haarlemmerbuurt-review-eaves-json"
         ],
-        "shareFootprintIoU": 1,
-        "shareFrontZoneIoU": 1,
+        "footprintIoU": 1,
+        "frontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -84345,7 +84345,7 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Haarlemmerstraat: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
         "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
@@ -84355,7 +84355,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012171144",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-22T16:39:17.690Z"
+      "updatedAt": "2026-11-13T06:58:47.943Z"
     },
     {
       "id": "ordinary-0363100012171704",
