@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "35 cycle paths are red again",
+      "text": "When grey cycle paths got their real colour, a few red ones went grey too, because the city's list has them wrong. The path along the Cornelis Lelylaan is one of them. All 2,079 larger grey paths are now checked against a sharp aerial photo, and the 35 that are red there are red in the game.",
+      "where": [
+        4.8179,
+        52.35751
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-red-path-lelylaan-before.jpg",
+          "alt": "A grey cycle path beside the road, with a red one further on",
+          "caption": "Cornelis Lelylaan — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-red-path-lelylaan-after.jpg",
+          "alt": "The same cycle path in red all the way",
+          "caption": "Cornelis Lelylaan — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "You ride straight over the low cycle bridge",
       "text": "The cycle bridge below the Haarlemmer Houttuinen climbed up to the big bridge above it, like a wall across the cycle path. A low bridge now keeps its own height. The same happened at 14 other places in the city, and they are fixed too.",
       "where": [

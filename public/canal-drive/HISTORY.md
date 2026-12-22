@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Cycle paths wrongly made grey (2026-12-22)
+
+- The register calls some red cycle paths grey, and the photo test looked at one 20 m spot, under trees at the Cornelis Lelylaan. All 2,079 grey pieces over 60 m² were measured
+  again on PDOK's 10 cm photo, at up to six spots each: the share of sunlit pixels that are pink ((r-g)/light over 0.08 with g close to b; bare branches have g far over b).
+  Paths known to be red mostly score 0.4 to 0.95, grey ones 0. 53 candidates were looked at, 35 (10,300 m²) are plainly red: `scripts/own-ground/cycle-paths-read-red.json`.
+- 77 more pieces have one pink spot on an otherwise grey path: the path turns red near a junction. They stay grey, because a survey piece has one material.
+
 ## The land under flush verges, and grey cycle paths draped like red ones (2026-12-22)
 
 - `check:viaducts` failed at 13 viaducts on PR 601. Two causes, both in the drawing; no limit went up.
