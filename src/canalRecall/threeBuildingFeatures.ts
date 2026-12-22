@@ -669,6 +669,12 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   }
   if (design) { building.seed = design.seed; building.designSlice = { fromM: design.fromM, toM: design.toM, moduleM: design.moduleM }; if (design.bays) building.designBays = design.bays; if (design.bayPitchM) building.designPitchM = design.bayPitchM; }
   if (Array.isArray(p.registerForce) && p.registerForce.length && building.extras) building.registerForce = p.registerForce as string[];
+  // Balconies read from a street photo (houseLine/readFronts.ts): the read decides instead of the dice, on the read rows.
+  // A described house, a row record, a design unit and the post-1965 kit state their own.
+  if (Array.isArray(p.readBalconies) && building.extras && !specRecipe && !design && typeof p.rowFront !== 'string' && !postwar && !industrial) {
+    building.readBalconies = p.readBalconies as number[];
+    if (building.readBalconies.some(r => r > 0) && !building.registerForce?.includes('iron-balconies')) building.registerForce = [...(building.registerForce ?? []), 'iron-balconies'];
+  }
   // A spec-stated stoop (houseSpec/decorate.ts specStoop, K-stoep #360): the extras draw it typed, first, on the door
   // wall nearest the street (threeBuildingMesh.ts stoopFor).
   if (p.specStoop && typeof p.specStoop === 'object' && building.extras) building.stoop = p.specStoop as StoopIntent;

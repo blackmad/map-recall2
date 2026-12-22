@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Taller windows, and balconies where they really are",
+      "text": "Windows on old houses now have the sizes real ones have: taller and narrower on 19th-century streets, larger on the canals. The Bestseller corner on De Clercqstraat had wide, squat windows and now has its eight tall ones. On about 1,200 houses, the balconies and dormers now follow street photos.",
+      "where": [
+        4.86113,
+        52.35919
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-read-balconies-before.jpg",
+          "alt": "A brick row on Overtoom with wide windows and no balconies",
+          "caption": "Overtoom — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-read-balconies-after.jpg",
+          "alt": "The same row with taller windows and black iron balconies stacked up the middle of the houses",
+          "caption": "Overtoom — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-window-shapes-before.jpg",
+          "alt": "The Bestseller corner with windows wider than they are tall",
+          "caption": "De Clercqstraat 46 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-window-shapes-after.jpg",
+          "alt": "The same corner with twice as many windows, taller than wide",
+          "caption": "De Clercqstraat 46 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Off the ferry and up the road",
       "text": "When a ferry docks, you now ride off facing the road into the neighbourhood. At Buiksloterweg you were put down facing along the waterfront, and holding forward took you straight back onto the ferry. The view also moves from boat to bike more slowly.",
       "where": [
