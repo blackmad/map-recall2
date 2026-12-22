@@ -3302,7 +3302,26 @@
           52.3582
         ],
         "northOffsetDegrees": 0,
-        "source": "OSM building rings; local east/south metres"
+        "source": "3DBAG LoD2.2 roof outlines and heights of BAG pand 0363100012124921 (scripts/landmarks/olvg-oost-footprints.json, olvg-oost-prepare.ts) in local east/south metres; fronts read from Gemeente Amsterdam panoramas of 2024-10-02 and 2025-06-20 (CC BY 4.0), per wall in olvg-oost-inventory.json."
+      },
+      "materialOverrides": {
+        "brick": "#806a62",
+        "concrete": "#a29a8f",
+        "gold": "#e4e1d3",
+        "copper": "#c4bfb5",
+        "greyBrick": "#8a8b8a",
+        "ochre": "#b5a283",
+        "stone": "#d9d6ca",
+        "pink": "#eeefeb",
+        "white": "#eff0ea",
+        "dark": "#40464b",
+        "bronze": "#2f3336",
+        "red": "#b8404a",
+        "blue": "#2a63ad",
+        "green": "#33476f",
+        "canopyGlass": "#98c9cd",
+        "glass": "#557883",
+        "slate": "#7d8080"
       },
       "attribution": {
         "title": "OLVG Oost",
@@ -3314,14 +3333,14 @@
       },
       "bounds": {
         "min": [
-          -127.53434753417969,
-          0,
-          -90.67596435546875
+          -130.1240692138672,
+          -0.15000000596046448,
+          -91.16194152832031
         ],
         "max": [
-          130.65489196777344,
-          19.040000915527344,
-          101.70785522460938
+          131.40281677246094,
+          38.70000076293945,
+          101.72895050048828
         ]
       },
       "placement": {
@@ -3329,27 +3348,28 @@
           4.9153,
           52.3582
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -0.15000000596046448,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": null,
-      "triangles": 21944,
-      "bytes": 333616,
+      "triangles": 38487,
+      "bytes": 448920,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "29e2003feb383753",
+        "sourceHash": "ede217b4c3720a21",
         "buildVersion": 3,
-        "bytes": 282324,
-        "triangles": 21614,
+        "bytes": 262476,
+        "triangles": 19368,
         "far": true
       },
       "lod2": {
-        "sourceHash": "29e2003feb383753",
+        "sourceHash": "ede217b4c3720a21",
         "buildVersion": 6,
-        "bytes": 10520,
-        "triangles": 564
+        "bytes": 27412,
+        "triangles": 1071,
+        "cap": 700
       }
     },
     "van-gogh-museum": {
@@ -5312,17 +5332,33 @@
       },
       "spatialSuppression": false,
       "bagYear": 1906,
+      "materialOverrides": {
+        "brick": "#92766d",
+        "concrete": "#d0c9b8",
+        "ochre": "#cdbb95",
+        "stone": "#f2ebda",
+        "red": "#8c4b44",
+        "frame": "#f3efe4",
+        "glass": "#5f8494",
+        "dark": "#33302e",
+        "slate": "#87939a",
+        "copper": "#8a9c9b",
+        "bronze": "#5a656b",
+        "green": "#93ab79",
+        "pink": "#fb86c2",
+        "gold": "#fbf8f0"
+      },
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -11.281264305114746,
-          -4.7683716530855236e-8,
-          -7.7933268547058105
+          -11.779999732971191,
+          0,
+          -11.399999618530273
         ],
         "max": [
-          11.281264305114746,
-          22.899999618530273,
-          10.9495267868042
+          11.829999923706055,
+          19.770000457763672,
+          8.069999694824219
         ]
       },
       "placement": {
@@ -5336,25 +5372,26 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 22.562528610229492,
-        "heightMetres": 22.89999966621399,
-        "depthMetres": 18.74285364151001,
-        "depthCoverage": 1.2024937732170768
+        "widthMetres": 23.609999656677246,
+        "heightMetres": 19.770000457763672,
+        "depthMetres": 19.469999313354492,
+        "depthCoverage": 1.2491455883215932
       },
-      "triangles": 3366,
-      "bytes": 50136,
+      "triangles": 16335,
+      "bytes": 196316,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "e969f768f954c70c",
+        "sourceHash": "35d55550419445dd",
         "buildVersion": 2,
-        "bytes": 18744,
-        "triangles": 652
+        "bytes": 80084,
+        "triangles": 4212
       },
       "lod2": {
-        "sourceHash": "e969f768f954c70c",
+        "sourceHash": "35d55550419445dd",
         "buildVersion": 6,
-        "bytes": 4608,
-        "triangles": 66
+        "bytes": 12420,
+        "triangles": 479,
+        "cap": 500
       }
     },
     "museum-van-loon": {
@@ -7251,17 +7288,36 @@
         "modifications": "Original texture-free low-poly reconstruction guided by Office Winhov and museum official imagery; current BAG contours fetched 2026-10-04, no imported meshes/textures."
       },
       "bagYear": 1932,
+      "materialOverrides": {
+        "brick": "#9c7767",
+        "red": "#8a6152",
+        "ochre": "#f4eddc",
+        "frame": "#a39a89",
+        "dark": "#666155",
+        "glass": "#5f8290",
+        "canopyGlass": "#b7c8c9",
+        "slate": "#7f8a91",
+        "greyBrick": "#f0eadf",
+        "stone": "#dfd9cc",
+        "concrete": "#b5ab9e",
+        "bronze": "#76675b",
+        "pink": "#8f918d",
+        "blue": "#4279b5",
+        "green": "#58ac8b",
+        "gold": "#ecc63f",
+        "copper": "#8fc455"
+      },
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -22.600000381469727,
-          -4.7683716530855236e-8,
-          -23.549163818359375
+          -22.43000030517578,
+          0,
+          -23.399999618530273
         ],
         "max": [
-          22.097951889038086,
-          18.329999923706055,
-          23.735000610351562
+          20,
+          17.799999237060547,
+          23.920000076293945
         ]
       },
       "placement": {
@@ -7275,25 +7331,26 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 47.28416442871094,
-        "heightMetres": 18.32999997138977,
-        "depthMetres": 44.69795227050781,
-        "depthCoverage": 1.0086559486247384
+        "widthMetres": 47.31999969482422,
+        "heightMetres": 17.799999237060547,
+        "depthMetres": 42.43000030517578,
+        "depthCoverage": 0.9574772452429128
       },
-      "triangles": 10755,
-      "bytes": 154428,
+      "triangles": 11406,
+      "bytes": 134076,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "c3c936ab52ebc1e9",
+        "sourceHash": "fe2a2cee1a63eb0d",
         "buildVersion": 2,
-        "bytes": 57308,
-        "triangles": 1914
+        "bytes": 59368,
+        "triangles": 2812
       },
       "lod2": {
-        "sourceHash": "c3c936ab52ebc1e9",
+        "sourceHash": "fe2a2cee1a63eb0d",
         "buildVersion": 6,
-        "bytes": 7792,
-        "triangles": 231
+        "bytes": 14192,
+        "triangles": 493,
+        "cap": 500
       }
     },
     "hollandsche-schouwburg": {
@@ -7847,20 +7904,40 @@
         "sourceUrl": "https://www.dehortus.nl/en/garden-and-greenhouses/climate-house/",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free reconstruction of three separate surveyed buildings with no garden parcel fill: the 1911 Palm House circular dome/perpendicular wings, 2025 Climate House ETFE canopy and retained external steel cable skeleton, and historic orangery. Actual OpenStreetMap building outlines; official Hortus aerial photography and ZJA 2025 architect plan/section references. Heights and ornamental details approximate."
+        "modifications": "Original texture-free reconstruction of three separate surveyed buildings with no garden parcel fill: the white orangery, the brick and steel Palm House with its round corner, and the Climate House with its folded cushion roof on masts. OpenStreetMap building outlines; fronts and heights read from Gemeente Amsterdam panoramas (CC BY 4.0). Garden sides inferred."
+      },
+      "materialOverrides": {
+        "white": "#faf8f2",
+        "stone": "#e4dcc6",
+        "slate": "#54575d",
+        "greyBrick": "#83867f",
+        "glass": "#5f8790",
+        "frame": "#f3f2ec",
+        "green": "#33433d",
+        "brick": "#a08878",
+        "ochre": "#cfa664",
+        "concrete": "#bccbc8",
+        "copper": "#b7d2cc",
+        "blue": "#c6dfec",
+        "pink": "#b0cfe0",
+        "bronze": "#d9e3df",
+        "dark": "#4a5256",
+        "red": "#aebcc6",
+        "sandstone": "#f7f5ef",
+        "gold": "#485054"
       },
       "bagYear": 1992,
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -74.05695343017578,
-          -1.9073486612342094e-7,
-          -48.26625061035156
+          -74.09069061279297,
+          0,
+          -48.549503326416016
         ],
         "max": [
-          58.9463996887207,
-          14.086104393005371,
-          55.87484359741211
+          58.915767669677734,
+          16.079999923706055,
+          56.10485076904297
         ]
       },
       "placement": {
@@ -7874,25 +7951,27 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 133.00335311889648,
-        "heightMetres": 14.086104583740237,
-        "depthMetres": 104.14109420776367,
-        "depthCoverage": 1.5939132757849588
+        "widthMetres": 133.0064582824707,
+        "heightMetres": 16.079999923706055,
+        "depthMetres": 104.65435409545898,
+        "depthCoverage": 1.6017688850922065
       },
-      "triangles": 15640,
-      "bytes": 213452,
+      "triangles": 21104,
+      "bytes": 305704,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "f35af2e1c1817ee3",
-        "buildVersion": 2,
-        "bytes": 51800,
-        "triangles": 2645
+        "sourceHash": "5e4a6aba05259d66",
+        "buildVersion": 3,
+        "bytes": 110088,
+        "triangles": 5696,
+        "far": true
       },
       "lod2": {
-        "sourceHash": "f35af2e1c1817ee3",
+        "sourceHash": "5e4a6aba05259d66",
         "buildVersion": 6,
-        "bytes": 16372,
-        "triangles": 737
+        "bytes": 15968,
+        "triangles": 554,
+        "cap": 600
       }
     },
     "arcam": {
@@ -16026,20 +16105,32 @@
         "sourceUrl": "https://betaboulders.nl/",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original native texture-free surveyed shared building and photo-guided curtain walls. No imported mesh/photo pixels. Exact BAG parent only; other tenants retained."
+        "modifications": "Original texture-free geometry on the BAG outline and 3DBAG heights; fronts read from municipal street panoramas of 2019-2025. No imported mesh or photo pixels."
       },
       "bagYear": 1964,
+      "materialOverrides": {
+        "stone": "#f8f7f2",
+        "frame": "#eef2f2",
+        "pink": "#b4c6cc",
+        "glass": "#83abbc",
+        "bronze": "#77818a",
+        "copper": "#566069",
+        "concrete": "#b4b3ac",
+        "ochre": "#d5dada",
+        "slate": "#6b6f71",
+        "gold": "#f2c230"
+      },
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -32.64948654174805,
-          2.670288097306184e-7,
-          -41.38105392456055
+          -32.43000030517578,
+          0,
+          -40.41999816894531
         ],
         "max": [
-          32.26690673828125,
-          18.889949798583984,
-          38.895111083984375
+          31.729999542236328,
+          21.25,
+          38.66999816894531
         ]
       },
       "placement": {
@@ -16053,25 +16144,26 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 80.27616500854492,
-        "heightMetres": 18.889949531555175,
-        "depthMetres": 64.9163932800293,
-        "depthCoverage": 0.8094313376562257
+        "widthMetres": 79.08999633789062,
+        "heightMetres": 21.25,
+        "depthMetres": 64.15999984741211,
+        "depthCoverage": 0.7999999980974078
       },
-      "triangles": 16756,
-      "bytes": 231804,
+      "triangles": 9502,
+      "bytes": 147116,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "9db01712475e16f6",
+        "sourceHash": "44e6adc352beb532",
         "buildVersion": 2,
-        "bytes": 60404,
-        "triangles": 2842
+        "bytes": 48584,
+        "triangles": 2463
       },
       "lod2": {
-        "sourceHash": "9db01712475e16f6",
+        "sourceHash": "44e6adc352beb532",
         "buildVersion": 6,
-        "bytes": 14208,
-        "triangles": 521
+        "bytes": 12036,
+        "triangles": 400,
+        "cap": 400
       }
     },
     "beest-boulders": {
@@ -53100,14 +53192,22 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "brick": "#8a5445",
-        "red": "#b3694f",
-        "white": "#e6dfcf",
-        "stone": "#cdbfa0",
-        "green": "#6d8a4f",
-        "bronze": "#3f3a42",
-        "dark": "#262b2f",
-        "concrete": "#a7a49c"
+        "sandstone": "#f6f4ec",
+        "greyBrick": "#8e9aa8",
+        "brick": "#92786a",
+        "bronze": "#987866",
+        "red": "#a66c5a",
+        "stone": "#d3c8b2",
+        "slate": "#66625f",
+        "ochre": "#8c6656",
+        "concrete": "#8f918f",
+        "copper": "#9c6539",
+        "gold": "#3c4147",
+        "dark": "#33383b",
+        "frame": "#fbfaf5",
+        "glass": "#5f7f92",
+        "green": "#7f9a62",
+        "blue": "#2b41c4"
       },
       "attribution": {
         "title": "Begijnhof court houses - original low-poly interpretation",
@@ -53115,20 +53215,20 @@
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amsterdam_(NL),_Begijnhof_--_2015_--_7220.jpg",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free houses extruded from BAG footprints and 3DBAG heights. Gable types, window rhythm, fences, trees and statue read from CC BY-SA photographs by Dietmar Rabich and Dennis G. Jarvis and Gemeente Amsterdam panoramas (CC BY 4.0); no pixels or third-party meshes imported."
+        "modifications": "Original texture-free houses on their BAG footprints with 3DBAG heights. Street fronts read house by house from Gemeente Amsterdam panoramas (CC BY 4.0); court fronts, which no street photo shows, are plain brick gables (inferred). No pixels or third-party meshes imported."
       },
       "siteModel": true,
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -76.48119354248047,
-          -4.322157280967076e-7,
-          -19.030609130859375
+          -73.05000305175781,
+          0,
+          -19.07988166809082
         ],
         "max": [
-          -2.1854002475738525,
-          18.102876663208008,
-          55.58250045776367
+          -2.1464006900787354,
+          17.84000015258789,
+          54.900001525878906
         ]
       },
       "placement": {
@@ -53142,25 +53242,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 74.61310958862305,
-        "heightMetres": 18.102877095423736,
-        "depthMetres": 74.29579329490662,
-        "depthCoverage": 1.0177505930809125
+        "widthMetres": 73.97988319396973,
+        "heightMetres": 17.84000015258789,
+        "depthMetres": 70.90360236167908,
+        "depthCoverage": 0.9712822241325901
       },
-      "triangles": 9972,
-      "bytes": 147308,
+      "triangles": 19919,
+      "bytes": 241120,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "f4572b102b6d517e",
+        "sourceHash": "aac6a54b7b5d9e07",
         "buildVersion": 2,
-        "bytes": 42680,
-        "triangles": 1788
+        "bytes": 119024,
+        "triangles": 6222
       },
       "lod2": {
-        "sourceHash": "f4572b102b6d517e",
+        "sourceHash": "aac6a54b7b5d9e07",
         "buildVersion": 6,
-        "bytes": 12216,
-        "triangles": 482,
+        "bytes": 16524,
+        "triangles": 514,
         "cap": 600
       }
     },
@@ -62911,15 +63011,20 @@
       "heightMetres": 16.2,
       "bagYear": 1613,
       "materialOverrides": {
-        "brick": "#6e4c40",
-        "stone": "#d9d5ca",
-        "white": "#e8e5dc",
-        "slate": "#55595b",
-        "glass": "#3e494f",
-        "dark": "#2b2b2d",
-        "red": "#6e2e28",
-        "gold": "#a88d4f",
-        "bronze": "#242628"
+        "brick": "#978779",
+        "stone": "#e9e5da",
+        "white": "#efece4",
+        "slate": "#66707a",
+        "glass": "#46525a",
+        "dark": "#2f3a38",
+        "red": "#8c3034",
+        "gold": "#d8b85e",
+        "bronze": "#2b302f",
+        "greyBrick": "#9c8878",
+        "concrete": "#b1aea5",
+        "copper": "#5d5e62",
+        "ochre": "#a5654a",
+        "pink": "#70757a"
       },
       "attribution": {
         "title": "Academie van Bouwkunst: Oudezijds Huiszittenhuis and Stadsturfpakhuizen (1610)",
@@ -63011,14 +63116,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -37.68500900268555,
-          -2.3841858265427618e-8,
-          -26.1908016204834
+          -37.685035705566406,
+          0,
+          -26.058853149414062
         ],
         "max": [
-          26.790000915527344,
-          16.6776123046875,
-          34.84797286987305
+          28.219451904296875,
+          16.719999313354492,
+          34.81757736206055
         ]
       },
       "placement": {
@@ -63032,26 +63137,27 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 64.47500991821289,
-        "heightMetres": 16.677612328529356,
-        "depthMetres": 61.038774490356445,
-        "depthCoverage": 1.0173129081726073
+        "widthMetres": 65.90448760986328,
+        "heightMetres": 16.719999313354492,
+        "depthMetres": 60.87643051147461,
+        "depthCoverage": 1.0146071751912435
       },
-      "triangles": 24741,
-      "bytes": 326712,
+      "triangles": 35720,
+      "bytes": 428988,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "65954ae0ec76278e",
+        "sourceHash": "fb7ad3fc12e527d9",
         "buildVersion": 3,
-        "bytes": 167352,
-        "triangles": 10043,
+        "bytes": 227740,
+        "triangles": 13375,
         "far": true
       },
       "lod2": {
-        "sourceHash": "65954ae0ec76278e",
+        "sourceHash": "fb7ad3fc12e527d9",
         "buildVersion": 6,
-        "bytes": 13556,
-        "triangles": 486
+        "bytes": 16808,
+        "triangles": 463,
+        "cap": 500
       }
     },
     "hollandsche-manege": {
@@ -91432,14 +91538,15 @@
       "heightMetres": 26.8,
       "bagYear": 1981,
       "materialOverrides": {
-        "brick": "#574c48",
-        "white": "#e6eaea",
-        "slate": "#56585b",
-        "concrete": "#92908a",
-        "copper": "#6f8c86",
-        "glass": "#7d8a8e",
-        "dark": "#2a2c2b",
-        "frame": "#e6eaea"
+        "brick": "#8b7c74",
+        "copper": "#7fa595",
+        "concrete": "#b3b1a9",
+        "stone": "#dedbd1",
+        "bronze": "#5b595c",
+        "frame": "#ebe8de",
+        "dark": "#3a3d3d",
+        "glass": "#7d929b",
+        "slate": "#77777a"
       },
       "attribution": {
         "title": "Het Noortse Bosch, Vijzelgracht 46-58, Amsterdam (Cornelis Wegener Sleeswijk, 1981)",
@@ -91452,14 +91559,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -55.856300354003906,
+          -54.34206008911133,
           0,
-          -33.16862487792969
+          -32.78763961791992
         ],
         "max": [
-          62.25111389160156,
-          27.621000289916992,
-          38.177024841308594
+          62.260005950927734,
+          26.399999618530273,
+          37.936771392822266
         ]
       },
       "placement": {
@@ -91473,26 +91580,27 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 118.10741424560547,
-        "heightMetres": 27.621000289916992,
-        "depthMetres": 71.34564971923828,
-        "depthCoverage": 1.011995031478557
+        "widthMetres": 116.60206604003906,
+        "heightMetres": 26.399999618530273,
+        "depthMetres": 70.72441101074219,
+        "depthCoverage": 1.0031831349041445
       },
-      "triangles": 27914,
-      "bytes": 369120,
+      "triangles": 24936,
+      "bytes": 281388,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "f610c7dd12f32de1",
+        "sourceHash": "ec2d3d4994ef35f1",
         "buildVersion": 3,
-        "bytes": 182184,
-        "triangles": 13177,
+        "bytes": 219944,
+        "triangles": 15371,
         "far": true
       },
       "lod2": {
-        "sourceHash": "f610c7dd12f32de1",
+        "sourceHash": "ec2d3d4994ef35f1",
         "buildVersion": 6,
-        "bytes": 27536,
-        "triangles": 1480
+        "bytes": 26000,
+        "triangles": 1021,
+        "cap": 600
       }
     },
     "barlaeus-gymnasium": {
@@ -150488,8 +150596,9 @@
       "lod2": {
         "sourceHash": "2d88a6fc134db7ae",
         "buildVersion": 6,
-        "bytes": 32232,
-        "triangles": 1500
+        "bytes": 19984,
+        "triangles": 794,
+        "cap": 800
       }
     },
     "parnassusweg-220": {
@@ -171433,13 +171542,18 @@
       },
       "bagYear": 1924,
       "materialOverrides": {
-        "brick": "#8e877a",
-        "greyBrick": "#6a625c",
-        "stone": "#e6e3da",
-        "frame": "#ebe9e2",
-        "slate": "#6f7376",
-        "dark": "#222527",
-        "glass": "#3e474c"
+        "brick": "#bda981",
+        "bronze": "#918475",
+        "red": "#7f6058",
+        "greyBrick": "#7c665f",
+        "stone": "#f1ecd8",
+        "frame": "#f5f3ea",
+        "ochre": "#ece6bf",
+        "copper": "#b8692f",
+        "blue": "#2f86aa",
+        "glass": "#7390a0",
+        "slate": "#7e8589",
+        "pink": "#77797a"
       },
       "attribution": {
         "title": "Housing block on the Joh. M. Coenenstraat and the Harmoniehof, Amsterdam (J.F. Staal jr., 1922-24)",
@@ -171447,7 +171561,7 @@
         "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/505677",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of light-brown brick over a dark brick base to the ground-window sills, the modular grid of small two-light windows set into the brick, a white canopy over the tower door, round stair towers corbelled out over the entrances and rising above the roof with a slit of glass and a white base ring, the cementijzer block stair light on the court side. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0) and 3DBAG heights (CC BY 4.0); fronts read from Gemeente Amsterdam panoramas (CC BY 4.0) of 2025. No photo pixels or imported meshes."
       },
       "buildingFootprint": {
         "type": "MultiPolygon",
@@ -172717,14 +172831,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -24.713985443115234,
+          -24.810840606689453,
           -7.450580707946131e-10,
-          -58.19300079345703
+          -58.109596252441406
         ],
         "max": [
-          103.4058609008789,
-          17.677000045776367,
-          50.569000244140625
+          103.27993774414062,
+          15.399999618530273,
+          50.49473190307617
         ]
       },
       "placement": {
@@ -172732,33 +172846,33 @@
           4.87968863,
           52.3523014
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -7.450580707946131e-10,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 128.11984634399414,
-        "heightMetres": 17.677000046521425,
-        "depthMetres": 108.76200103759766,
-        "depthCoverage": 0.8497031331062317
+        "widthMetres": 128.09077835083008,
+        "heightMetres": 15.39999961927533,
+        "depthMetres": 108.60432815551758,
+        "depthCoverage": 0.8484713137149811
       },
-      "triangles": 37283,
-      "bytes": 469272,
+      "triangles": 35603,
+      "bytes": 462144,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "99cc48b34551ec2b",
+        "sourceHash": "825fb7e2c8a76230",
         "buildVersion": 3,
-        "bytes": 238924,
-        "triangles": 17687,
+        "bytes": 218396,
+        "triangles": 15492,
         "far": true
       },
       "lod2": {
-        "sourceHash": "99cc48b34551ec2b",
+        "sourceHash": "825fb7e2c8a76230",
         "buildVersion": 6,
-        "bytes": 18508,
-        "triangles": 713,
-        "cap": 600
+        "bytes": 13508,
+        "triangles": 444,
+        "cap": 450
       }
     },
     "cooperatiehof": {
@@ -251936,11 +252050,21 @@
       },
       "bagYear": 1597,
       "materialOverrides": {
-        "brick": "#664d44",
-        "red": "#7d4c3e",
-        "greyBrick": "#2e2c2a",
-        "stone": "#e8e5dc",
-        "concrete": "#8a8d8f"
+        "brick": "#8a766a",
+        "red": "#987262",
+        "greyBrick": "#4a4341",
+        "ochre": "#b3805f",
+        "stone": "#ece7da",
+        "concrete": "#a3a6a5",
+        "frame": "#f1ecdf",
+        "dark": "#3a3f42",
+        "bronze": "#3d4a45",
+        "slate": "#696668",
+        "sandstone": "#85837f",
+        "glass": "#8197a1",
+        "blue": "#566673",
+        "green": "#6f7f70",
+        "gold": "#d8b35c"
       },
       "attribution": "BAG (CC0) & 3DBAG (CC BY 4.0) & Gemeente Amsterdam panoramas (CC BY 4.0)",
       "buildingFootprint": {
@@ -252563,14 +252687,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -20.492151260375977,
+          -20.68706703186035,
           0,
-          -21.764101028442383
+          -22.041000366210938
         ],
         "max": [
-          28.856000900268555,
-          19.075000762939453,
-          16.487092971801758
+          28.955101013183594,
+          19.739999771118164,
+          16.883752822875977
         ]
       },
       "placement": {
@@ -252584,26 +252708,27 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 49.34815216064453,
-        "heightMetres": 19.075000762939453,
-        "depthMetres": 38.25119400024414,
-        "depthCoverage": 0.7758862880374066
+        "widthMetres": 49.642168045043945,
+        "heightMetres": 19.739999771118164,
+        "depthMetres": 38.924753189086914,
+        "depthCoverage": 0.7895487462289436
       },
-      "triangles": 10633,
-      "bytes": 158656,
+      "triangles": 22931,
+      "bytes": 285904,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "2577391977e7a95c",
-        "buildVersion": 2,
-        "bytes": 80484,
-        "triangles": 4708
+        "sourceHash": "f09abcb23032694b",
+        "buildVersion": 3,
+        "bytes": 158736,
+        "triangles": 8912,
+        "far": true
       },
       "lod2": {
-        "sourceHash": "2577391977e7a95c",
+        "sourceHash": "f09abcb23032694b",
         "buildVersion": 6,
-        "bytes": 16812,
-        "triangles": 599,
-        "cap": 600
+        "bytes": 19920,
+        "triangles": 611,
+        "cap": 650
       }
     },
     "bloemgracht-63-87": {

@@ -3475,7 +3475,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     copper: {slot: 'paint', measured: '#8fc455', why: 'palette name only: the lime green sun awnings (2025-06-19)'},
   },
   'moco-museum': {
-    brick: {slot: 'brick', measured: '#a67f6f', why: 'brown brick with a purple cast (sunlit garden side 2025-09-29, wet porch side 2025-01-15)'},
+    brick: {slot: 'brick', measured: '#92766d', why: 'brown brick with a purple cast (sunlit garden side 2025-09-29, wet porch side 2025-01-15)'},
     concrete: {slot: 'stone', measured: '#d0c9b8', why: 'palette name only: the rough pale stone of the basement'},
     ochre: {slot: 'stone', measured: '#cdbb95', why: 'palette name only: the sandstone crosses, bay, porch and chimney heads'},
     stone: {slot: 'stucco', measured: '#f2ebda', why: 'palette name only: the cream plaster between the timbers'},

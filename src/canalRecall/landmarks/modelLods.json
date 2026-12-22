@@ -665,16 +665,17 @@
   }
  },
  "olvg-oost": {
-  "sourceHash": "29e2003feb383753",
+  "sourceHash": "ede217b4c3720a21",
   "buildVersion": 3,
-  "bytes": 282324,
-  "triangles": 21614,
+  "bytes": 262476,
+  "triangles": 19368,
   "far": true,
   "lod2": {
-   "sourceHash": "29e2003feb383753",
+   "sourceHash": "ede217b4c3720a21",
    "buildVersion": 6,
-   "bytes": 10520,
-   "triangles": 564
+   "bytes": 27412,
+   "triangles": 1071,
+   "cap": 700
   }
  },
  "stedelijk-museum": {
@@ -869,15 +870,16 @@
   }
  },
  "moco-museum": {
-  "sourceHash": "e969f768f954c70c",
+  "sourceHash": "35d55550419445dd",
   "buildVersion": 2,
-  "bytes": 18744,
-  "triangles": 652,
+  "bytes": 80084,
+  "triangles": 4212,
   "lod2": {
-   "sourceHash": "e969f768f954c70c",
+   "sourceHash": "35d55550419445dd",
    "buildVersion": 6,
-   "bytes": 4608,
-   "triangles": 66
+   "bytes": 12420,
+   "triangles": 479,
+   "cap": 500
   }
  },
  "museum-van-loon": {
@@ -1126,15 +1128,16 @@
   }
  },
  "national-holocaust-museum": {
-  "sourceHash": "c3c936ab52ebc1e9",
+  "sourceHash": "fe2a2cee1a63eb0d",
   "buildVersion": 2,
-  "bytes": 57308,
-  "triangles": 1914,
+  "bytes": 59368,
+  "triangles": 2812,
   "lod2": {
-   "sourceHash": "c3c936ab52ebc1e9",
+   "sourceHash": "fe2a2cee1a63eb0d",
    "buildVersion": 6,
-   "bytes": 7792,
-   "triangles": 231
+   "bytes": 14192,
+   "triangles": 493,
+   "cap": 500
   }
  },
  "hollandsche-schouwburg": {
@@ -1204,15 +1207,17 @@
   }
  },
  "hortus-greenhouses": {
-  "sourceHash": "f35af2e1c1817ee3",
-  "buildVersion": 2,
-  "bytes": 51800,
-  "triangles": 2645,
+  "sourceHash": "5e4a6aba05259d66",
+  "buildVersion": 3,
+  "bytes": 110088,
+  "triangles": 5696,
+  "far": true,
   "lod2": {
-   "sourceHash": "f35af2e1c1817ee3",
+   "sourceHash": "5e4a6aba05259d66",
    "buildVersion": 6,
-   "bytes": 16372,
-   "triangles": 737
+   "bytes": 15968,
+   "triangles": 554,
+   "cap": 600
   }
  },
  "arcam": {
@@ -2291,15 +2296,16 @@
   }
  },
  "beta-boulders": {
-  "sourceHash": "9db01712475e16f6",
+  "sourceHash": "44e6adc352beb532",
   "buildVersion": 2,
-  "bytes": 60404,
-  "triangles": 2842,
+  "bytes": 48584,
+  "triangles": 2463,
   "lod2": {
-   "sourceHash": "9db01712475e16f6",
+   "sourceHash": "44e6adc352beb532",
    "buildVersion": 6,
-   "bytes": 14208,
-   "triangles": 521
+   "bytes": 12036,
+   "triangles": 400,
+   "cap": 400
   }
  },
  "beest-boulders": {
@@ -4215,15 +4221,15 @@
   }
  },
  "begijnhof": {
-  "sourceHash": "f4572b102b6d517e",
+  "sourceHash": "aac6a54b7b5d9e07",
   "buildVersion": 2,
-  "bytes": 42680,
-  "triangles": 1788,
+  "bytes": 119024,
+  "triangles": 6222,
   "lod2": {
-   "sourceHash": "f4572b102b6d517e",
+   "sourceHash": "aac6a54b7b5d9e07",
    "buildVersion": 6,
-   "bytes": 12216,
-   "triangles": 482,
+   "bytes": 16524,
+   "triangles": 514,
    "cap": 600
   }
  },
@@ -4682,16 +4688,17 @@
   }
  },
  "academie-van-bouwkunst": {
-  "sourceHash": "65954ae0ec76278e",
+  "sourceHash": "fb7ad3fc12e527d9",
   "buildVersion": 3,
-  "bytes": 167352,
-  "triangles": 10043,
+  "bytes": 227740,
+  "triangles": 13375,
   "far": true,
   "lod2": {
-   "sourceHash": "65954ae0ec76278e",
+   "sourceHash": "fb7ad3fc12e527d9",
    "buildVersion": 6,
-   "bytes": 13556,
-   "triangles": 486
+   "bytes": 16808,
+   "triangles": 463,
+   "cap": 500
   }
  },
  "hollandsche-manege": {
@@ -5689,16 +5696,17 @@
   }
  },
  "weteringschans-corner-office": {
-  "sourceHash": "f610c7dd12f32de1",
+  "sourceHash": "ec2d3d4994ef35f1",
   "buildVersion": 3,
-  "bytes": 182184,
-  "triangles": 13177,
+  "bytes": 219944,
+  "triangles": 15371,
   "far": true,
   "lod2": {
-   "sourceHash": "f610c7dd12f32de1",
+   "sourceHash": "ec2d3d4994ef35f1",
    "buildVersion": 6,
-   "bytes": 27536,
-   "triangles": 1480
+   "bytes": 26000,
+   "triangles": 1021,
+   "cap": 600
   }
  },
  "barlaeus-gymnasium": {
@@ -7917,8 +7925,9 @@
   "lod2": {
    "sourceHash": "2d88a6fc134db7ae",
    "buildVersion": 6,
-   "bytes": 32232,
-   "triangles": 1500
+   "bytes": 19984,
+   "triangles": 794,
+   "cap": 800
   }
  },
  "parnassusweg-220": {
@@ -8263,17 +8272,17 @@
   }
  },
  "harmoniehof-staal": {
-  "sourceHash": "99cc48b34551ec2b",
+  "sourceHash": "825fb7e2c8a76230",
   "buildVersion": 3,
-  "bytes": 238924,
-  "triangles": 17687,
+  "bytes": 218396,
+  "triangles": 15492,
   "far": true,
   "lod2": {
-   "sourceHash": "99cc48b34551ec2b",
+   "sourceHash": "825fb7e2c8a76230",
    "buildVersion": 6,
-   "bytes": 18508,
-   "triangles": 713,
-   "cap": 600
+   "bytes": 13508,
+   "triangles": 444,
+   "cap": 450
   }
  },
  "cooperatiehof": {
@@ -9563,16 +9572,17 @@
   }
  },
  "kloveniersburgwal-29-39": {
-  "sourceHash": "2577391977e7a95c",
-  "buildVersion": 2,
-  "bytes": 80484,
-  "triangles": 4708,
+  "sourceHash": "f09abcb23032694b",
+  "buildVersion": 3,
+  "bytes": 158736,
+  "triangles": 8912,
+  "far": true,
   "lod2": {
-   "sourceHash": "2577391977e7a95c",
+   "sourceHash": "f09abcb23032694b",
    "buildVersion": 6,
-   "bytes": 16812,
-   "triangles": 599,
-   "cap": 600
+   "bytes": 19920,
+   "triangles": 611,
+   "cap": 650
   }
  },
  "bloemgracht-63-87": {

@@ -59,10 +59,13 @@ export function buildKloveniersburgwal2939(_w: number, _d: number, b: BuildingTo
     const n = Math.max(2, Math.round(y / 0.24)); for (let i = 1; i < n; i++) { const a = (dir < 0 ? t0 : t1) + dir * (i - 1) * 0.27; f.box(Math.min(a, a + dir * 0.27), Math.max(a, a + dir * 0.27), 0, y * (1 - i / n), 0.08, out, PLINTH); }
     for (const t of [t0 + 0.06, t1 - 0.06]) f.box(t - 0.03, t + 0.03, y + 0.08, y + 0.95, out - 0.09, out - 0.03, DOOR); f.box(t0 + 0.03, t1 - 0.03, y + 0.92, y + 0.98, out - 0.1, out - 0.02, DOOR);
   };
-  /** Grey foot of a front with cellar lights. */
+  /** Cellar lights in the foot of a front `y` high, for the wall and its plinth alike. */
+  const cellar = (y: number, ts: number[]): Hole[] => ts.map(t => w(t, 0.92, 0.38, y - 0.33));
+  /** Grey foot of a front with its cellar lights cut in. */
   const plinth = (f: Front, t0: number, t1: number, y: number, cellars: number[], c: Col = PLINTH) => {
-    f.box(t0, t1, 0, y, 0, 0.08, c); f.box(t0, t1, y, y + 0.1, 0, 0.13, c);
-    for (const t of cellars) { f.box(t - 0.55, t + 0.55, 0.3, y - 0.25, 0.08, 0.13, 'frame'); f.patch(t - 0.46, t + 0.46, 0.38, y - 0.33, 0.18, 'glass'); f.box(t - 0.03, t + 0.03, 0.38, y - 0.33, 0.13, 0.2, 'frame'); }
+    const hs = cellar(y, cellars);
+    f.slab(rect(t0, t1, 0, y), 0, 0.08, c, hs.map(h => outline(h))); f.box(t0, t1, y, y + 0.1, 0, 0.13, c);
+    for (const h of hs) { f.surround(h, 'frame', 0.09, 0.05, 0.08); f.patch(h.t - 0.46, h.t + 0.46, h.y0, h.y1, -0.12, 'glass'); f.box(h.t - 0.03, h.t + 0.03, h.y0, h.y1, -0.11, -0.05, 'frame'); }
   };
   /** The part of a front above the roof edge: its rim and back. */
   const parapet = (f: Front, ring: P2[], y: number, c: Col, th = 0.35) => {
@@ -115,7 +118,7 @@ export function buildKloveniersburgwal2939(_w: number, _d: number, b: BuildingTo
   // --- north corner: brown brick, stone porch, neck gable ------------------------------------------------------------------------------------------
   { const f = canal(0), L = f.len, E = 14.2, top = 17.75, m = 2.98, g = neck(L, E, m, 2.5, top);
     const side = [1.02, 4.88], tall = [...row(side, 0.85, 4.8, 8.1), w(m, 1.5, 4.8, 8.3)], second = [...row(side, 0.85, 9.6, 11.8), w(m, 1.5, 9.7, 12.0)], attic = [w(m, 1.35, 12.9, 14.4), w(m, 0.95, 15.2, 16.3)], ground = row([2.95, 4.72], 1.15, 1.7, 3.95, 0.575), d = w(1.2, 1.05, 1.35, 3.95, 0.525);
-    f.wall([[0, 0], [L, 0], ...g], [...tall, ...second, ...attic, ...ground, d], BROWN, 0, 0.2); parapet(f, g, E, BROWN); claws(f, E, m, 2.5, top, true); body(quad(0), E, 17.5, BROWN, ['left']);
+    f.wall([[0, 0], [L, 0], ...g], [...tall, ...second, ...attic, ...ground, d, ...cellar(1.2, [3.65, 4.95])], BROWN, 0, 0.2); parapet(f, g, E, BROWN); claws(f, E, m, 2.5, top, true); body(quad(0), E, 17.5, BROWN, ['left']);
     tall.forEach(h => sash(f, h, {lights: h.w > 1 ? 4 : 2, at: [0.3, 0.6, 0.8]})); second.forEach(h => sash(f, h, {lights: h.w > 1 ? 4 : 2, at: [0.33, 0.66]})); attic.forEach(h => sash(f, h, {lights: h.w > 1 ? 3 : 2, at: [0.5]})); ground.forEach(h => sash(f, h, {lights: 3, at: [0.45]})); door(f, d, 0.1, null);
     for (const t of [0.85, 5.1]) { f.put(new T.CylinderGeometry(0.4, 0.4, 0.1, 14).scale(0.72, 1, 1).rotateX(Math.PI / 2).translate(t, 13.35, 0.05), WHITE); f.put(new T.CylinderGeometry(0.2, 0.2, 0.06, 12).scale(0.75, 1, 1).rotateX(Math.PI / 2).translate(t, 13.35, 0.13), 'dark'); }
     for (const s of [-1, 1]) for (let i = 0; i < 5; i++) f.box(m + s * 0.92 - 0.13, m + s * 0.92 + 0.13, 15.0 + i * 0.4, 15.28 + i * 0.4, 0, 0.09, WHITE);
@@ -141,7 +144,7 @@ export function buildKloveniersburgwal2939(_w: number, _d: number, b: BuildingTo
     f.surround(hatch, WHITE, 0.14, 0.08, 0.14); for (const s of [-1, 1]) f.put(new T.CylinderGeometry(0.22, 0.22, 0.12, 10).rotateX(Math.PI / 2).translate(L / 2 + s * hw * 0.86, y1 + 0.3, 0.16), WHITE); f.put(new T.SphereGeometry(0.2, 8, 6).translate(L / 2, top - 0.28, 0.2), WHITE);
   };
   { const f = canal(1), L = f.len, ts = [1.1, 3.05, 4.98], E = 14.4, rows = [...row(ts, 1.2, 6.75, 8.85, 0.16), ...row(ts, 1.2, 9.7, 11.6, 0.16), ...row(ts, 1.2, 12.35, 14.0, 0.14)], d = w(1.1, 1.15, 1.4, 5.35, 0.575), gs = row([3.05, 4.98], 1.2, 1.85, 5.35, 0.6);
-    f.wall(rect(0, L, 0, E), [...rows, ...gs, d], BROWN, 0, 0.2); body(quad(1), E, 17.6, BROWN);
+    f.wall(rect(0, L, 0, E), [...rows, ...gs, d, ...cellar(1.2, [3.8, 5.05])], BROWN, 0, 0.2); body(quad(1), E, 17.6, BROWN);
     rows.forEach(h => { sash(f, h, {lights: 2, at: [0.62]}); f.hood(h, BLACK, 0.12, 0.06, 0.12); });
     const o = 0.12; f.slab(rect(0, L, 1.35, 6.2), 0, o, WHITE, [...gs, d].map(h => outline(h))); f.box(0, L, 6.2, 6.42, 0, 0.3, WHITE); for (const y of [2.1, 2.9, 3.7]) for (const [a, c] of [[0.03, 0.4], [1.8, 2.3], [3.78, 4.25], [5.68, L - 0.03]]) f.box(a, c, y, y + 0.72, o, o + 0.05, WHITE);
     for (const h of [...gs, d]) { f.hood(h, WHITE, 0.26, 0.06, 0.02, o); f.keystone(h, WHITE, 0.3, 0, 0.42, 0.13, o); }
@@ -152,7 +155,7 @@ export function buildKloveniersburgwal2939(_w: number, _d: number, b: BuildingTo
   // --- the black pair under one white cornice --------------------------------------------------------------------------------------------------------
   for (const i of [2, 3]) {
     const f = canal(i), L = f.len, E = 14.1, ts = i === 2 ? [1.2, 3.15, 5.08] : [1.3, 3.35, 5.32], dt = i === 2 ? ts[2] : ts[0], rows = [...row(ts, 1.28, 5.95, 8.3), ...row(ts, 1.28, 9.15, 11.05), ...row(ts, 1.28, 11.95, 13.55)], gs = row(ts.filter(t => t !== dt), 1.4, 1.75, 4.8), d = w(dt, 1.35, 1.35, 4.8);
-    f.wall(rect(0, L, 0, E), [...rows, ...gs, d], BLACK, 0, 0.2); body(quad(i), E, i === 2 ? 17.0 : 17.3, BLACK);
+    f.wall(rect(0, L, 0, E), [...rows, ...gs, d, ...cellar(1.2, i === 2 ? [0.9, 2.2] : [4.1, 5.4])], BLACK, 0, 0.2); body(quad(i), E, i === 2 ? 17.0 : 17.3, BLACK);
     rows.forEach((h, k) => sash(f, h, {sash: k < 6 ? 'frame' : 'dark', lights: 2, at: [k < 3 ? 0.66 : 0.6]})); gs.forEach(h => sash(f, h, {lights: 2, at: [0.68]})); door(f, d, 1.0);
     // cornice: frieze with dark lights between brackets
     const hatches = ts.filter((_, k) => i === 3 || k !== 1).map(t => w(t, 1.0, 15.2, 15.6)); f.slab(rect(0, L, E, 16.25), 0, 0.12, WHITE, hatches.map(h => outline(h))); hatches.forEach(h => { f.face(outline(h), [], 0.02, 'dark'); f.surround(h, WHITE, 0.09, 0.05, 0.12); });
@@ -165,7 +168,7 @@ export function buildKloveniersburgwal2939(_w: number, _d: number, b: BuildingTo
 
   // --- brown house with the carved crest and porch -----------------------------------------------------------------------------------------------------
   { const f = canal(4), L = f.len, ts = [0.95, 2.72, 4.5], E = 13.7, rows = [...row(ts, 1.15, 5.8, 8.1), ...row(ts, 1.15, 9.05, 11.05), ...row(ts, 1.15, 11.8, 13.35)], gs = row(ts.slice(0, 2), 1.3, 1.85, 4.5), d = w(ts[2], 1.05, 1.35, 4.15);
-    f.wall(rect(0, L, 0, E), [...rows, ...gs, d], BROWN, 0, 0.2); body(quad(4), E, 17.6, BROWN);
+    f.wall(rect(0, L, 0, E), [...rows, ...gs, d, ...cellar(1.2, [0.95])], BROWN, 0, 0.2); body(quad(4), E, 17.6, BROWN);
     rows.forEach(h => sash(f, h, {sash: 'frame', lights: 2, at: [0.33, 0.66]})); gs.forEach(h => sash(f, h, {sash: 'frame', lights: 1, at: [0.7]})); door(f, d, 0.7, null);
     f.slab([[ts[2] - 0.8, 1.35], [ts[2] - 0.525, 1.35], [ts[2] - 0.525, 4.15], [ts[2] + 0.525, 4.15], [ts[2] + 0.525, 1.35], [ts[2] + 0.8, 1.35], [ts[2] + 0.8, 4.3], [ts[2] + 0.86, 4.5], [ts[2] + 0.62, 4.75], [ts[2] + 0.5, 5.15], [ts[2] + 0.18, 5.35], [ts[2] - 0.18, 5.35], [ts[2] - 0.5, 5.15], [ts[2] - 0.62, 4.75], [ts[2] - 0.86, 4.5], [ts[2] - 0.8, 4.3]], 0, 0.17, WHITE); f.disc(ts[2], 4.75, 0.22, 0.23, 'gold', 10);
     crest(f, E, 14.6, 17.3, 2.3, w(L / 2, 0.95, 14.6, 15.7, 0.4)); for (const s of [-1, 1]) for (const [k, y, r] of [[1.05, 16.0, 0.24], [0.75, 16.6, 0.2]]) f.put(new T.CylinderGeometry(r, r, 0.12, 10).rotateX(Math.PI / 2).translate(L / 2 + s * k, y, 0.18), WHITE);
@@ -188,13 +191,13 @@ export function buildKloveniersburgwal2939(_w: number, _d: number, b: BuildingTo
   // --- Raamgracht: the twin neck gables ---------------------------------------------------------------------------------------------------------------------
   for (const i of [1, 2]) {
     const f = new Front(b, S[i], S[i + 1]), L = f.len, E = 12.45, m = L / 2, top = 15.1, g = neck(L, E, m, 1.95, top), ts = [0.82, L / 2, L - 0.82], dt = i === 1 ? ts[0] : ts[2], rows = [...row(ts, 1.0, 5.55, 7.45), ...row(ts, 1.0, 8.2, 9.9), ...row(ts, 1.0, 10.55, 11.95)], up = w(m, 0.95, 12.9, 13.9), gs = row(ts.filter(t => t !== dt), 1.0, 2.2, 4.6), d = w(dt, 1.0, 1.95, 4.6);
-    f.wall([[0, 0], [L, 0], ...g], [...rows, up, ...gs, d], BROWN, 0, 0.2); parapet(f, g, E, BROWN); claws(f, E, m, 1.95, top, true);
+    f.wall([[0, 0], [L, 0], ...g], [...rows, up, ...gs, d, ...cellar(1.75, [i === 1 ? L - 0.62 : 0.62])], BROWN, 0, 0.2); parapet(f, g, E, BROWN); claws(f, E, m, 1.95, top, true);
     const back: P2[] = [[-9.543, 12.087], [-6.457, 7.421], [-2.125, 8.777], [2.195, 10.128]], q = {fl: S[i], fr: S[i + 1], rr: back[i + 1], rl: back[i]}; body(q, E, 14.9, BROWN);
     [...rows, up].forEach(h => sash(f, h, {lights: 2, at: [0.6]})); gs.forEach(h => sash(f, h, {lights: 2, at: [0.65]})); door(f, d, 0.75); plinth(f, 0, L, 1.75, [i === 1 ? L - 0.62 : 0.62]); stoop(f, dt - 0.7, dt + 0.7, 1.85, i === 1 ? 1 : -1, 1.1);
   }
   // --- the taller house beside them, tiled roof along the street ------------------------------------------------------------------------------------------------
   { const f = new Front(b, S[3], S[4]), L = f.len, E = 16.2, ts = [1.0, 2.87, 4.75], rows = [...row(ts, 1.2, 5.6, 7.7), ...row(ts, 1.2, 8.7, 10.8), ...row(ts, 1.2, 11.5, 13.3), ...row(ts, 1.2, 14.0, 15.3)], gs = row([2.87, 4.75], 1.2, 2.3, 4.7), d = w(1.0, 1.1, 1.95, 4.7);
-    f.wall(rect(0, L, 0, E), [...rows, ...gs, d], BROWN, 0, 0.2); [...rows, ...gs].forEach(h => sash(f, h, {sash: 'frame', lights: 2, at: [0.6]})); door(f, d, 0.8); plinth(f, 0, L, 1.75, [4.85]); stoop(f, 0.3, 1.7, 1.85, 1, 1.1); f.run([[0, E - 0.5], [0.15, E - 0.5], [0.42, E - 0.15], [0.42, E + 0.08], [0, E + 0.12]], 0, L, WHITE);
+    f.wall(rect(0, L, 0, E), [...rows, ...gs, d, ...cellar(1.75, [4.85])], BROWN, 0, 0.2); [...rows, ...gs].forEach(h => sash(f, h, {sash: 'frame', lights: 2, at: [0.6]})); door(f, d, 0.8); plinth(f, 0, L, 1.75, [4.85]); stoop(f, 0.3, 1.7, 1.85, 1, 1.1); f.run([[0, E - 0.5], [0.15, E - 0.5], [0.42, E - 0.15], [0.42, E + 0.08], [0, E + 0.12]], 0, L, WHITE);
     const rl: P2 = [2.195, 10.128], rr: P2 = [8.56, 10.201], prof: [number, number][] = [[0, E], [0.22, 18.6], [0.55, 17.4], [1, 12.2]], pt = (k: number, r: boolean): P2 => mix(r ? S[4] : S[3], r ? rr : rl, k);
     for (let i = 0; i < 3; i++) { const [a, ya] = prof[i], [c, yc] = prof[i + 1]; roof(b, [at(pt(a, false), ya), at(pt(a, true), ya), at(pt(c, true), yc), at(pt(c, false), yc)], TILE); }
     for (const r of [true, false]) { const k = r ? new Front(b, S[4], rr) : new Front(b, rl, S[3]); k.face([[0, 0], [k.len, 0], ...(r ? [...prof].reverse().map(([u, y]) => [u * k.len, y] as P2) : prof.map(([u, y]) => [(1 - u) * k.len, y] as P2))], [], 0, BROWN); }

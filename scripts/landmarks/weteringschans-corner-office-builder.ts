@@ -40,8 +40,8 @@ export function buildWeteringschansCornerOffice(_w: number, _d: number, b: Build
   };
   const win = (t: number, r: number, w = 1.38): Hole => ({t, w, y0: ROWS[r][0], y1: ROWS[r][1]});
   /** Brick wall over a (t, y) ring with its windows and deeper recesses. */
-  const wall = (f: Front, ring: P2[], wins: [number, number][], c: Col = 'brick') => {
-    const hs = wins.map(([t, r]) => win(t, r)); f.wall(ring, hs, c); hs.forEach((h, i) => sash(f, h, wins[i][1] === 1));
+  const wall = (f: Front, ring: P2[], wins: [number, number][], c: Col = 'brick', extra: Hole[] = []) => {
+    const hs = wins.map(([t, r]) => win(t, r)); f.wall(ring, [...hs, ...extra], c); hs.forEach((h, i) => sash(f, h, wins[i][1] === 1));
   };
   const cope = (f: Front, t0: number, t1: number, y: number) => { f.box(t0, t1, y - 0.12, y + 0.12, -0.35, 0.08, 'bronze'); f.quad([t1, y - 0.12, -0.35], [t0, y - 0.12, -0.35], [t0, y + 0.12, -0.35], [t1, y + 0.12, -0.35], 'bronze'); };
   /** Evenly spaced axes between t0 and t1. */
@@ -199,8 +199,9 @@ export function buildWeteringschansCornerOffice(_w: number, _d: number, b: Build
   { stretch([51.2, 80.3], [51.2, 105.5], BASE, LOW, [1, 2, 3]).box(0, 25, BASE, 4.42, 0, 0.06, 'concrete'); stretch([51.2, 105.5], [48.9, 105.4], BASE, LOW, []); stretch([48.9, 105.4], [45.7, 107], BASE, LOW, [1, 2, 3], 0.1); stretch([45.7, 107], [47.5, 110.6], BASE, LOW, []);
     const a: P2 = [48.1, 111.9], c: P2 = [36.9, 115.6], d: P2 = [31.7, 105], ai: P2 = [47.5, 110.6], ci: P2 = [37.6, 114.2], di: P2 = [33.4, 104.3], Y = 12.4;
     F(ai, a).tris([[0, BASE, 0], [1.43, BASE, 0], [1.43, Y, 0], [0, BASE, 0], [1.43, Y, 0], [0, LOW, 0]], 'brick');
-    const f = F(a, c), L = f.len; const ts = [L - 5.6, L - 3.6, L - 1.6]; wall(f, rect(0, L, BASE, Y), grid(ts, [1, 2])); f.box(0, L, BASE, 4.42, 0, 0.08, 'concrete'); f.box(0, L, Y - 0.1, Y + 0.12, 0, 0.1, 'bronze');
-    for (const y of [6.2, 9.4]) { f.box(1.2, 1.95, y, y + 0.8, 0, 0.06, 'frame'); f.patch(1.3, 1.85, y + 0.1, y + 0.7, 0.1, 'glass'); }
+    const f = F(a, c), L = f.len; const ts = [L - 5.6, L - 3.6, L - 1.6]; const small: Hole[] = [6.2, 9.4].map(y => ({t: 1.575, w: 0.65, y0: y + 0.05, y1: y + 0.75}));
+    wall(f, rect(0, L, BASE, Y), grid(ts, [1, 2]), 'brick', small); f.box(0, L, BASE, 4.42, 0, 0.08, 'concrete'); f.box(0, L, Y - 0.1, Y + 0.12, 0, 0.1, 'bronze');
+    for (const h of small) f.glaze(h, {frame: 'frame', depth: 0.2, lights: 1, bar: 0.06});
     const g = F(c, d); wall(g, rect(0, g.len, BASE, Y), grid(axes(0.4, g.len - 0.4), [1, 2])); g.box(0, g.len, Y - 0.1, Y + 0.12, 0, 0.1, 'bronze');
     quad3([[a, Y], [c, Y], [ci, LOW], [ai, LOW]], 'copper'); quad3([[c, Y], [d, Y], [di, LOW], [ci, LOW]], 'copper');
     const n1: P2 = [37.7, 96.5], n2: P2 = [43.5, 94]; const k = F(d, n1); k.tris([[0, BASE, 0], [k.len, BASE, 0], [k.len, LOW, 0], [0, BASE, 0], [k.len, LOW, 0], [Math.hypot(1.7, 0.7), LOW, 0], [0, BASE, 0], [Math.hypot(1.7, 0.7), LOW, 0], [0, Y, 0]], 'brick');

@@ -85,9 +85,6 @@
    "poke": 15,
    "outside": 1
   },
-  "beta-boulders": {
-   "outside": 3
-  },
   "booking-hq": {
    "poke": 3
   },
@@ -345,10 +342,6 @@
   "hoofdbureau-elandsgracht": {
    "outside": 1
   },
-  "hortus-greenhouses": {
-   "poke": 1,
-   "outside": 10
-  },
   "hotel-jakarta": {
    "poke": 14,
    "outside": 15
@@ -464,11 +457,6 @@
    "float": 12,
    "poke": 2
   },
-  "moco-museum": {
-   "float": 6,
-   "poke": 14,
-   "outside": 9
-  },
   "mondriaan-tower": {
    "poke": 6
   },
@@ -510,10 +498,6 @@
   },
   "nassaukerk": {
    "poke": 1
-  },
-  "national-holocaust-museum": {
-   "float": 20,
-   "poke": 4
   },
   "national-monument-on-the-dam": {
    "poke": 1

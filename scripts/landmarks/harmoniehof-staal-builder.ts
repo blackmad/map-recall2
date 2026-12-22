@@ -188,18 +188,19 @@ export function buildHarmoniehofStaal(_w: number, _d: number, b: BuildingTools):
   });
   // forward ground block with the ribbon window
   const fw0 = lowS, Z = fr([fw0, FWD], [STEP, FWD]);
-  face(Z, 0, 0.75, 'greyBrick'); const zUp = face(Z, 0.75, 6.0, 'bronze');
+  face(Z, 0, 0.75, 'greyBrick'); const zUp = face(Z, 0.75, 4.05, 'bronze');
   wall(b, fr([STEP, FWD], [STEP, SE_D]), 0, 6.0, 'bronze'); wall(b, fr([fw0, 48.5], [fw0, FWD]), 0, 2.95, 'greyBrick');
   wall(b, fr([fw0, SE_D], [fw0, FWD]), 2.95, 6.0, 'bronze');
   capUp(b, [[fw0, FWD], [STEP, FWD], [STEP, SE_D], [fw0, SE_D]], 6.0, 'slate');
   opening(b, zUp, 0.95, 0.95, 1.35, 1.85, {depth: 0.15, frame: 'ochre', edge: 0.1, cols: 2, rows: 4, bar: 0.07});
   for (const s of seq(6.0, 1.62, 8)) win(zUp, s - fw0, [0.95, 2.75], 1.12, {frame: 'ochre'});
   band(b, Z, 3.0, Z.len, 0.75, 0.88, 0.1, 'ochre');
-  const rib0 = 4.95 - fw0, rib1 = STEP - fw0 + 0.1, R = sub(Z, rib0, rib1 - rib0, 0.28), ribF = face(R, 4.05, 5.85, 'ochre');
-  wall(b, fr([4.95, FWD], [4.95, FWD + 0.28]), 4.05, 5.85, 'ochre'); wall(b, fr([STEP + 0.1, FWD + 0.28], [STEP + 0.1, FWD]), 4.05, 5.85, 'ochre');
-  capDown(b, [[4.95, FWD + 0.28], [STEP + 0.1, FWD + 0.28], [STEP + 0.1, FWD], [4.95, FWD]], 4.05, 'ochre');
+  const rib0 = 4.95 - fw0, rib1 = STEP - fw0 + 0.1, R = sub(Z, rib0, rib1 - rib0, 0.1), ribF = face(R, 4.05, 5.85, 'ochre');
+  wall(b, fr([4.95, FWD], [4.95, FWD + 0.1]), 4.05, 5.85, 'ochre'); wall(b, fr([STEP + 0.1, FWD + 0.1], [STEP + 0.1, FWD]), 4.05, 5.85, 'ochre');
+  capDown(b, [[4.95, FWD + 0.1], [STEP + 0.1, FWD + 0.1], [STEP + 0.1, FWD], [4.95, FWD]], 4.05, 'ochre');
   band(b, Z, rib0 - 0.08, rib1 + 0.08, 5.85, 5.98, 0.4, 'slate');
-  const nr = 9, pr = R.len / nr; for (let k = 0; k < nr; k++) opening(b, ribF, (k + 0.5) * pr, 4.4, pr - 0.34, 1.15, {depth: 0.13, frame: 'ochre', edge: 0.06, cols: 2, rows: 3, bar: 0.07});
+  const nr = 9, pr = R.len / nr; for (let k = 0; k < nr; k++) opening(b, ribF, (k + 0.5) * pr, 4.4, pr - 0.34, 1.15, {depth: 0.16, frame: 'ochre', edge: 0.06, cols: 2, rows: 3, bar: 0.07});
+  face(sub(Z, 0, rib0), 4.05, 6.0, 'bronze'); face(sub(Z, rib0, Z.len - rib0), 5.85, 6.0, 'bronze');
   // low round dark corner at the far end
   const far: P2[] = [[116.4, SE_D], ...Array.from({length: 7}, (_, k) => { const x = k / 6; return [116.7 + 4.05 * x, SE_D + 1.2 * Math.sin(Math.PI * (0.1 + 0.42 * x))] as P2; }), [120.75, SE_D]];
   block(far, 0, 2.62, 'greyBrick', 'pink', undefined, [far.length - 1]); block(far.map(([s, d]) => [s, d > SE_D ? d + 0.08 : d] as P2), 2.62, 2.86, 'stone', 'pink', 'stone', [far.length - 1]);

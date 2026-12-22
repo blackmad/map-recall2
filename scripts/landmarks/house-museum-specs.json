@@ -107,7 +107,7 @@
     },
     "spatialSuppression": false,
     "materialOverrides": {
-      "brick": "#a67f6f",
+      "brick": "#92766d",
       "concrete": "#d0c9b8",
       "ochre": "#cdbb95",
       "stone": "#f2ebda",
