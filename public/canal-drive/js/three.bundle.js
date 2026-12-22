@@ -4112,8 +4112,9 @@ precision highp sampler2D;
 uniform sampler2D uDepth;
 uniform mat4 uInv;
 uniform vec2 uSize;
-vec3 worldAt(ivec2 p) {
-  float d = texelFetch(uDepth, clamp(p, ivec2(0), ivec2(uSize) - 1), 0).r;
+vec3 worldAt(ivec2 at) {
+  ivec2 p = clamp(at, ivec2(0), ivec2(uSize) - 1);
+  float d = texelFetch(uDepth, p, 0).r;
   vec4 w = uInv * vec4((vec2(p) + 0.5) / uSize * 2.0 - 1.0, d * 2.0 - 1.0, 1.0);
   return w.xyz / w.w;
 }`,FT=`${cx}
@@ -4139,6 +4140,8 @@ void main() {
     vec3 v = worldAt(p + ivec2(vec2(cos(t), sin(t)) * max(2.0, px * a))) - c;
     float vv = dot(v, v), k = max(0.0, 1.0 - vv / reach2);
     // The sine of the angle over the surface, less a floor: a road's gentle dips and depth rounding are not corners.
+    // Nor is a fold of a few centimetres in the paving: it would draw a dark line across open ground.
+    k *= smoothstep(0.05, 0.14, dot(v, n));
     sum += k * max(0.0, dot(v, n) / sqrt(vv + 1e-4) - 0.22 - (0.004 + 0.0004 * dist) / sqrt(vv + 1e-4));
   }
   float open = 1.0 - clamp(sum / 10.0 * 1.8, 0.0, 1.0);
