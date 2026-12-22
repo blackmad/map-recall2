@@ -81352,21 +81352,28 @@
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
-    "heightMetres": 42.6,
+    "heightMetres": 41.8,
     "galleryView": {
       "theta": 0.35,
       "phi": 1.1
     },
     "bagYear": 1916,
     "materialOverrides": {
-      "brick": "#6b4a43",
-      "stone": "#cbbfa6",
-      "white": "#e6e0d2",
-      "slate": "#45484d",
-      "glass": "#3a4547",
-      "frame": "#2f3433",
-      "dark": "#2c2b2a",
-      "gold": "#b8994a"
+      "brick": "#8f7a73",
+      "stone": "#d6cdb9",
+      "white": "#e9e4d6",
+      "slate": "#565c66",
+      "glass": "#526874",
+      "frame": "#5c4a3f",
+      "dark": "#34322f",
+      "gold": "#c9a552",
+      "ochre": "#cdbd98",
+      "copper": "#7c6560",
+      "concrete": "#847a70",
+      "bronze": "#77736d",
+      "greyBrick": "#3a3733",
+      "pink": "#7d8187",
+      "green": "#2d7a5c"
     },
     "attribution": {
       "title": "Koninklijke Industrieele Groote Club, Dam 27, Amsterdam: the club building of 1913-1916 with its tower and gable on the Dam",
