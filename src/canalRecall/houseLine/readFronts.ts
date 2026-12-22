@@ -3,18 +3,40 @@
  *
  * The describer's v4.3 answers were held (houseSpec/spec.ts SPEC_HELD_READS) because their first test had 1-13 examples
  * a class. Scored again on the 186 pands that also have a hand-made front: balconies right on 25 of 28 (the rows exact
- * on 22 of 25), dormers on 85 of 97 (the count exact on 71 of 85). Those two draw. Door surrounds (0 of 13) stay held, and
- * so do bay windows (one example).
+ * on 22 of 25), dormers on 85 of 97 (the count exact on 71 of 85). Those two draw. Door surrounds (0 of 13) stay held.
+ * Bay windows (one example there) come from the rows read by eye (`rows` below).
  *
  * `read-fronts.json` (scripts/look/build-read-fronts.ts) lists them per pand; the enricher stamps `readBalconies` and
  * the roof planner's own `roofDormer`. It is composed into gameTileEnricher.ts, so live tiles and baked cells agree.
  */
+import { unpackIds } from '../look/packedIds.js';
+
 export const READ_FRONTS_FILE = 'read-fronts.json';
 export const READ_FRONTS_DEFAULT: boolean = true;
 
-/** Rows with balconies (0 = ground, [] = seen, none; null = not read) and whether the roof shows a dormer. */
-export type ReadFront = { b: number[] | null; d: boolean | null };
-export interface ReadFrontsTable { version: 1; source: string; ids: Record<string, ReadFront> }
+/** Rows with balconies (0 = ground, [] = seen, none; null = not read), whether the roof shows a dormer, and a bay window. */
+export type ReadFront = { b: number[] | null; d: boolean | null; e?: boolean };
+/**
+ * Whole rows of 1870-1944 read by eye, one photograph a row (scripts/look/prewar-fronts.ts): their homes by what the
+ * front carries, as packed ids (look/packedIds.ts). `bare` is as good as the others: seen, and nothing there.
+ */
+export interface ReadRows { bays: string; balconies: string; both: string; bare: string }
+export interface ReadFrontsTable { version: 1; source: string; ids: Record<string, ReadFront>; rows?: ReadRows }
+/** Every storey over the ground; the wall's own storeys cut it (balconyStoreys). */
+const UPPER_ROWS = [1, 2, 3, 4, 5, 6];
+const ROW_FRONTS: Record<keyof ReadRows, ReadFront> = {
+  bays: { b: [], d: null, e: true }, balconies: { b: UPPER_ROWS, d: null, e: false },
+  both: { b: UPPER_ROWS, d: null, e: true }, bare: { b: [], d: null, e: false } };
+const unpacked = new WeakMap<ReadRows, Map<string, ReadFront>>();
+function rowFront(rows: ReadRows, id: string): ReadFront | undefined {
+  let fronts = unpacked.get(rows);
+  if (!fronts) {
+    fronts = new Map();
+    for (const [kind, read] of Object.entries(ROW_FRONTS)) for (const pand of unpackIds(rows[kind as keyof ReadRows] ?? '')) fronts.set(pand, read);
+    unpacked.set(rows, fronts);
+  }
+  return fronts.get(id.slice(-16));
+}
 
 type FlagGlobals = { __canalRecallReadFronts?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
 /** `?readFronts=0|1`, else globalThis `__canalRecallReadFronts`, else env READ_FRONTS, else the default. */
@@ -35,8 +57,11 @@ interface Feature { properties: Record<string, unknown> }
 export function applyReadFronts(features: Feature[], table: ReadFrontsTable): number {
   let n = 0;
   for (const f of features) {
-    const read = table.ids[String(f.properties?.id ?? '')];
-    if (!read) continue;
+    const id = String(f.properties?.id ?? ''), own = table.ids[id], row = table.rows && rowFront(table.rows, id);
+    if (!own && !row) continue;
+    // A house's own reading beats its row's; only the row reading says anything of bay windows.
+    const read: ReadFront = { b: own?.b ?? row?.b ?? null, d: own?.d ?? null, e: row?.e };
+    if (read.e !== undefined) f.properties.readBay = read.e;
     if (read.b) f.properties.readBalconies = read.b;
     if (read.d !== null) f.properties.roofDormer = read.d;
     n++;

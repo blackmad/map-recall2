@@ -31,4 +31,12 @@ lightness a little above zero; hue and family should agree.
 
 | date | game | houses | paint | seen | family | lightness | chroma | hue |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2026-12-22 | main 79ab7f89f | 48 | 9.3 | 10.5 | 25 % | -2.8 | x2.59 | -4 deg |
+| 2026-12-22 | main 79ab7f89f | 40 | 9.0 | 10.2 | 30 % | -4.1 | x1.45 | -6 deg |
+| 2026-12-22 | Bright light, scanned brick, old colours | 4 | 7.8 | 10.6 | 0 % | -4.9 | x4.52 | -7 deg |
+| 2026-12-22 | the same with `look/wallFit.ts` | 5 | 6.2 | 5.4 | 20 % | -5.7 | x1.77 | +5 deg |
+
+The last two rows are five streets, too few for family or chroma: judge them by the pictures, and shoot the full list after the recompile.
+
+The first version of this table said x2.59. That was the reader's fault: it matched only the brightness of the white woodwork, so
+fronts in blue open shade read as grey walls. The woodwork now sets all three channels, and eight houses whose photo shows a tree,
+scaffolding or the neighbour are left out (`hidden` in `candidates.json`).

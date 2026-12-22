@@ -87,7 +87,7 @@ const isCornerReturn = (g: {n: P2; cx: number; cz: number}) => g.n[0] * -U[0] + 
 
 export function buildKinkerstraat2_30(_w: number, _d: number, b: BuildingTools) {
   const rowZone = defaultRowZone(C.brick, C.frame, UPPER);
-  buildHandBlock(b, {
+  buildHandBlock(b, {sidesFollowFront: true,
     src, fronts: [W01], wall: C.brick, roof: C.roof, ledge: C.white, setbackAbove: 17.5,
     defaults: {edge: 0.06}, gridDefaults: {edge: 0.06},
     zoned: g => {

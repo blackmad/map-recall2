@@ -23,7 +23,7 @@ import { rectifyFromFrame, type Rgb8 } from '../../house-frames/photo.ts';
 import { dominantWallColour } from '../../../src/canalRecall/facade/dominantWallColour.ts';
 import { rgbToLab } from '../../../src/canalRecall/look/brickTone.ts';
 import { groundCast, type Gains } from '../../../src/canalRecall/look/panoWallReading.ts';
-import { hexOf, sunlitDisplay, wallFamilyOf } from '../../../src/canalRecall/look/wallFamilies.ts';
+import { hexOf, wallFamilyOf } from '../../../src/canalRecall/look/wallFamilies.ts';
 
 type Prepared = { key: string; pandId: string; street?: string; wall: WallQuad; pose: FramePose };
 export type Lch = { L: number; C: number; h: number };
@@ -49,6 +49,16 @@ const EXPOSURE_BOUNDS: readonly [number, number] = [0.7, 4];
 /** Linear luminance white woodwork is brought to (sRGB 219, the panoramas' sunlit white: wallFamilies.ts SUNLIT_WHITE_LUMA). */
 const WHITE_Y = lin(219);
 const lumY = (c: readonly number[]) => 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
+
+const unlin = (c: number) => 255 * (c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055);
+/**
+ * A wall in white light: the gains, one per channel, that turn its own white woodwork into neutral sunlit white.
+ * Brightness alone is not enough. A front in open shade is lit by the blue sky, which turned brown brick into grey-blue
+ * readings; the street's asphalt, which the ground cast is read from, is lit differently from a wall.
+ */
+export function balanceOnTrim(wall: readonly number[], trim: readonly number[]): [number, number, number] {
+  return [0, 1, 2].map(k => unlin(Math.min(1, lin(wall[k]) * WHITE_Y / Math.max(1e-4, lin(trim[k]))))) as [number, number, number];
+}
 
 /**
  * One half's wall. `gains` takes the camera's colour cast out (the photo's, off its street pixels; the game has none).
@@ -90,9 +100,13 @@ function readHalf(img: Rgb8, p: Prepared, gains: Gains): HalfReading | null {
   const wall = dominantWallColour({ data, width, height, channels: 3 }, mask);
   if (!wall || wall.fraction < 0.2) return null;
   const g = trim ? WHITE_Y / Math.max(1e-4, lumY(trim)) : NaN;
-  const paint = g >= EXPOSURE_BOUNDS[0] && g <= EXPOSURE_BOUNDS[1] ? hexOf(sunlitDisplay(wall.rgb, g)) : null;
+  const paint = g >= EXPOSURE_BOUNDS[0] && g <= EXPOSURE_BOUNDS[1] ? hexOf(balanceOnTrim(wall.rgb, trim!)) : null;
   return { seen: hexOf(wall.rgb), paint, trim: trim ? hexOf(trim) : null, family: wallFamilyOf(rgbOfHex(paint ?? hexOf(wall.rgb))) };
 }
+
+/** Candidates whose photo shows something else than the wall (`hidden` in candidates.json, each looked at by eye). */
+const HIDDEN = new Map((JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'candidates.json'), 'utf8')) as { key: string; hidden?: string }[])
+  .flatMap(c => c.hidden ? [[c.key, c.hidden] as const] : []));
 
 const load = async (file: string): Promise<Rgb8 | null> => {
   if (!fs.existsSync(file)) return null;
@@ -105,6 +119,7 @@ export async function readDirs(dirs: string[]): Promise<{ rows: Row[]; unread: s
   for (const dir of dirs) {
     const prepared = (JSON.parse(fs.readFileSync(path.join(dir, 'prepared.json'), 'utf8')) as { prepared: Prepared[] }).prepared;
     for (const p of prepared) {
+      if (HIDDEN.has(p.key)) { unread.push(`${p.key}: ${HIDDEN.get(p.key)}`); continue; }
       const photo = await load(path.join(dir, p.key, 'photo.jpg')), game = await load(path.join(dir, p.key, 'game.png'));
       if (!photo || !game) { unread.push(`${p.key}: no ${photo ? 'game frame' : 'photo'}`); continue; }
       const a = readHalf(photo, p, groundCast(photo.data, photo.width, photo.height, 3, [0.55, 0.75]) ?? [1, 1, 1]), b = readHalf(game, p, [1, 1, 1]);
