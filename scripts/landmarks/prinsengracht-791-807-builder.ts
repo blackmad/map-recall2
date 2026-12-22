@@ -3,6 +3,7 @@ import {poly, slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, longBand, retailBay, type Front, type P2, type Win} from './hand-block-kit';
 import {houseShells, isParty, mansardPerPand} from './canal-ensemble-kit';
+import {stoop} from './canal-front-kit';
 import {neckGable} from './neck-gable';
 import {bellCrestOutline, gableWall, type GableOpening} from './shell-gable-fit';
 import source from './prinsengracht-791-807-footprints.json';
@@ -76,6 +77,10 @@ const front = (tag: string, F: Line, bands: [number, Col][], wins: Win[], extra:
   ({tag, a: F.A, b: [F.A[0] + F.U[0] * F.L, F.A[1] + F.U[1] * F.L], n: F.N, ownEdge: true, segs: [{s: [0, F.L], bands, wins}], extra});
 /** Prinsengracht heights from the boat crop's labels (see the header) */
 const H = (label: number) => Math.round((label - 2.8) * 1.12 * 100) / 100;
+/** Window and door heights of 791-803 from the same boat drive laid flat over the model (pano_0000_001077 to _001080, `y` over its quay line):
+ *  the scale that puts the cornices on 3DBAG's roofs and the ground storeys on the street panoramas (TMX7316010203-003002_pano_0007_000116 to
+ *  _000122, March 2023). `H` fits the roofs alone and drew the storeys under them up to a metre low. */
+const P = (y: number) => Math.round((0.6 + 1.05 * y) * 100) / 100;
 /** Nieuwe Spiegelstraat heights from its crop's labels (the street at label 0.2) */
 const N = (label: number) => Math.round((label - 0.2) * 100) / 100;
 /** An open retail bay from s0 to s1 (live retail, 2D sweep 2026-12-17): the shop's lights become one lined void the live
@@ -150,24 +155,26 @@ export function buildPrinsengracht791807(_w: number, _d: number, b: BuildingTool
 
   // ---- 791: three bays, the bell top, the door case on the right -------------------------------------------------------
   const ax791 = L791.L / 2, b791 = [ax791 - 1.5, ax791, ax791 + 1.5];
-  const f791 = front('w01-228', L791, [[1.0, C.hard], [99, C.dk]], [
-    ...cells(b791.slice(0, 2), 1.0, [pair(H(3.7), H(5.0))], SASH(2, 2)),
-    {s: b791[2], w: 1.0, y: [0.1, H(5.0)], o: DOOR(1.9)},
-    ...cells(b791, 1.0, [pair(H(6.0), H(8.25)), pair(H(8.9), H(10.6))], SASH(2, 3)),
+  const f791 = front('w01-228', L791, [[99, C.dk]], [
+    ...cells(b791.slice(0, 2), 1.05, [[1.15, 3.4]], SASH(2, 2)),
+    {s: b791[2], w: 1.0, y: [0.1, 3.2], o: DOOR(2.45)},
+    ...cells(b791, 1.05, [pair(P(3.65), P(5.9)), pair(P(6.8), P(8.25))], SASH(2, 3)),
     // the bell window, across the bell's foot: one opening through the wall and the bell solid (gableWall openings)
-    {s: ax791, w: 0.95, y: [H(11.2), H(12.7)], o: SASH(2, 2), gable: true},
+    {s: ax791, w: 0.95, y: [9.85, 11.35], o: SASH(2, 2), gable: true},
   ], (t, F) => {
-    for (const s of [b791[2] - 0.72, b791[2] + 0.72]) slab(t, F.f, s, 0, 0.24, H(5.4), 0.12, C.white, 0);
-    slab(t, F.f, b791[2], H(5.4), 1.7, 0.25, 0.2, C.white, 0);
-    bell(t, F, L791.L, ax791, 1.0, H(11.6), 12.0, H(15.5), C.dk, [{s: ax791, w: 0.95, y: [H(11.2), H(12.7)]}]);
-    faceWindow(t, F, ax791, H(13.2), 0.55, H(14.3) - H(13.2), 0.05);
+    for (const s of [b791[2] - 0.72, b791[2] + 0.72]) slab(t, F.f, s, 0, 0.24, 3.4, 0.12, C.white, 0);
+    slab(t, F.f, b791[2], 3.4, 1.9, 0.3, 0.25, C.white, 0);
+    bell(t, F, L791.L, ax791, 1.0, H(11.6), 12.0, H(15.5), C.dk, [{s: ax791, w: 0.95, y: [9.85, 11.35]}]);
+    faceWindow(t, F, ax791, 12.05, 0.55, 0.9, 0.05);
   });
 
   // ---- 793: two bays under the white cornice and dormer --------------------------------------------------------------------
-  const b793 = [0.98, 2.72];
-  const f793 = front('w01-228', L793, [[1.0, C.hard], [99, C.dk]], [
-    ...cells(b793, 1.1, [pair(H(3.7), H(4.9))], SASH(2, 1)),
-    ...cells(b793, 1.1, [pair(H(5.3), H(8.0)), pair(H(8.8), H(10.5))], SASH(2, 3)),
+  const b793 = [0.98, 2.68];
+  const f793 = front('w01-228', L793, [[99, C.dk]], [
+    {s: b793[0], w: 1.3, y: [0.45, 3.0], o: SASH(1, 1, {bars: [1.75]})},
+    // the salmon-red double door
+    {s: b793[1], w: 1.2, y: [0.05, 3.0], o: {...DOOR(2.35), cols: 2, back: C.red}},
+    ...cells(b793, 1.1, [pair(P(2.95), P(5.75)), pair(P(6.45), 9.05)], SASH(2, 3)),
   ], (t, F) => {
     longBand(t, F, 0, L793.L, H(11.0), H(11.4), 0.1, C.white);
     longBand(t, F, 0, L793.L, H(11.4), H(11.9), 0.38, C.white);
@@ -176,14 +183,14 @@ export function buildPrinsengracht791807(_w: number, _d: number, b: BuildingTool
   });
 
   // ---- 795-797: the carved cornice and dormer; 797's oriel ------------------------------------------------------------------
-  const b795 = [1.2, 2.9, 4.6], b797 = [6.55, 8.25];
-  const f795 = front('w01-228', L795, [[1.0, C.hard], [99, C.brick]], [
-    ...cells(b795.slice(0, 2), 1.05, [pair(H(3.7), H(4.85))], SASH(2, 1)),
-    {s: b795[2], w: 0.95, y: [0.1, H(4.7)], o: DOOR()},
-    ...cells(b795, 1.05, [pair(H(5.6), H(8.1)), pair(H(8.9), H(10.6)), pair(H(11.5), H(12.9))], SASH(2, 3)),
-    {s: b797[0], w: 1.0, y: [0.4, 2.0], o: SASH(2, 2)},
-    {s: b797[1], w: 0.95, y: [0.05, 2.0], o: DOOR()},
-    ...cells(b797, 1.05, [pair(H(5.1), H(7.8))], SASH(2, 3)),
+  const b795 = [1.05, 2.72, 4.4], b797 = [6.5, 8.2];
+  const f795 = front('w01-228', L795, [[0.55, C.dk], [99, C.brick]], [
+    ...cells(b795.slice(0, 2), 1.15, [[1.05, 3.0]], SASH(2, 2)),
+    {s: b795[2], w: 1.05, y: [0.1, 2.95], o: DOOR(2.25)},
+    ...cells(b795, 1.15, [pair(P(3.15), P(5.55)), pair(P(6.4), P(8.05)), pair(P(8.95), P(10.25))], SASH(2, 3)),
+    {s: b797[0], w: 1.15, y: [0.65, 2.7], o: SASH(2, 2)},
+    {s: b797[1], w: 0.95, y: [0.05, 2.65], o: DOOR(2.1)},
+    ...cells(b797, 1.05, [pair(P(2.65), P(5.4))], SASH(2, 3)),
   ], (t, F) => {
     // 795: the frieze on consoles and its cornice
     longBand(t, F, 0, 5.4, H(13.5), H(14.5), 0.1, C.white);
@@ -194,37 +201,39 @@ export function buildPrinsengracht791807(_w: number, _d: number, b: BuildingTool
     poly(t, F.f, 2.65, H(17.2) + 0.55, [[-0.8, 0], [0.8, 0], [0.3, 0.6], [-0.3, 0.6]], 0.3, C.white, -0.2);
     // 797: the white oriel on the third floor, its roof, the dormer above
     const o0 = 5.5, o1 = L795.L - 0.1, oc = (o0 + o1) / 2;
-    slab(t, F.f, oc, H(8.0), o1 - o0, H(11.0) - H(8.0), 0.6, C.white, 0);
-    slab(t, F.f, oc, H(11.0), o1 - o0 + 0.2, 0.3, 0.75, C.white, 0);
-    for (const s of [6.75, 8.05]) { slab(t, F.f, s, H(9.2), 1.12, H(10.6) - H(9.2), 0.05, C.frame, 0.6); slab(t, F.f, s, H(9.2) + 0.08, 0.96, H(10.6) - H(9.2) - 0.16, 0.1, C.dark, 0.6); }
+    slab(t, F.f, oc, 6.55, o1 - o0, 2.75, 0.6, C.white, 0);
+    slab(t, F.f, oc, 9.3, o1 - o0 + 0.2, 0.25, 0.75, C.white, 0);
+    for (const s of [6.75, 8.05]) { slab(t, F.f, s, 7.2, 1.12, 1.6, 0.05, C.frame, 0.6); slab(t, F.f, s, 7.28, 0.96, 1.44, 0.1, C.dark, 0.6); }
     dormer(t, F, 7.55, H(11.5) + 0.3, 1.5, 1.6, C.white);
   });
 
   // ---- 799: pui cornice, three bays, the cornice and dormer ---------------------------------------------------------------
-  const b799 = [1.4, 2.95, 4.55];
-  const f799 = front('w01-228', L799, [[1.0, C.hard], [99, C.dk]], [
-    {s: 2.15, w: 0.9, y: [0.05, H(4.4)], o: DOOR()},
-    ...cells(b799.slice(1), 1.1, [pair(H(3.7), H(5.1))], SHOP(2)),
-    ...cells(b799, 1.1, [pair(H(6.4), H(8.9)), pair(H(9.6), H(11.8))], SASH(2, 3)),
+  const b799 = [1.4, 3.15, 4.85];
+  const f799 = front('w01-228', L799, [[99, C.dk]], [
+    // the gallery's one wide window in its white frame, the orange house door beside it
+    {s: 2.65, w: 4.0, y: [0.25, 3.75], o: {...SHOP(1), edge: 0.16}},
+    {s: 5.35, w: 1.0, y: [0.05, 3.3], o: {...DOOR(2.55), back: C.wood}},
+    ...cells(b799, 1.15, [pair(P(4.0), P(6.35)), pair(P(7.2), P(9.15))], SASH(2, 3)),
   ], (t, F) => {
-    longBand(t, F, 0, L799.L, H(5.2), H(5.6), 0.16, C.white);
+    longBand(t, F, 0, L799.L, 3.95, 4.3, 0.16, C.white);
     longBand(t, F, 0, L799.L, H(12.2), H(12.8), 0.1, C.white);
     longBand(t, F, 0, L799.L, H(12.8), H(13.4), 0.4, C.white);
     dormer(t, F, 1.75, H(13.4), 1.9, H(14.7) - H(13.4) + 0.2, C.white);
   });
 
   // ---- 801: the tall house --------------------------------------------------------------------------------------------------
-  const b801 = [1.05, 3.1, 5.1];
-  const f801 = front('w01-228', L801, [[1.0, C.hard], [99, C.dk]], [
-    ...cells(b801.slice(0, 2), 1.15, [pair(H(3.0), H(3.9))], SASH(2, 1)),
-    ...cells(b801.slice(0, 2), 1.25, [pair(H(4.1), H(6.8))], SASH(2, 3)),
-    {s: b801[2], w: 1.1, y: [H(3.0), H(6.8)], o: DOOR(2.6)},
-    ...cells(b801, 1.25, [pair(H(7.6), H(9.9)), pair(H(10.6), H(12.9)), pair(H(13.8), H(15.5))], SASH(2, 3)),
+  const b801 = [1.3, 3.25, 5.15];
+  const f801 = front('w01-228', L801, [[99, C.dk]], [
+    ...cells(b801.slice(0, 1), 1.2, [[0.15, 1.25]], SASH(2, 1)),
+    ...cells(b801.slice(0, 2), 1.25, [pair(P(1.65), P(4.3))], SASH(2, 3)),
+    // two doors side by side in one door case, at the top of the stoop
+    ...[4.7, 5.7].map((s): Win => ({s, w: 0.85, y: [1.5, 4.95], o: DOOR(2.6)})),
+    ...cells(b801, 1.25, [pair(P(5.15), P(7.35)), pair(P(8.15), P(10.35)), pair(P(11.35), 14.4)], SASH(2, 3)),
   ], (t, F) => {
-    // the door case and the stoop (BAG's 1.3 m before the front)
-    for (const s of [b801[2] - 0.75, b801[2] + 0.75]) slab(t, F.f, s, H(3.0), 0.26, H(7.2) - H(3.0), 0.14, C.white, 0);
-    slab(t, F.f, b801[2], H(7.2), 1.85, 0.3, 0.25, C.white, 0);
-    slab(t, F.f, b801[2], 0, 1.9, H(3.0), 1.3, C.hard, 0);
+    // the door case and the stoop (BAG's 1.3 m before the front), its flight down along the front to the left
+    for (const s of [4.12, 5.2, 6.28]) slab(t, F.f, s, 1.45, s === 5.2 ? 0.1 : 0.24, 3.55, 0.14, C.white, 0);
+    slab(t, F.f, 5.2, 5.0, 2.5, 0.35, 0.25, C.white, 0);
+    stoop(t, F.f, {t0: 3.95, t1: 6.4, top: 1.45, depth: 1.1, flights: [{t: 3.95, dir: -1, n: 6}], stone: C.hard, rail: C.slate});
     // the frieze with consoles and the cornice
     longBand(t, F, 0, L801.L, H(15.7), H(16.8), 0.1, C.white);
     for (const s of [0.2, 2.1, 4.1, 6.3]) slab(t, F.f, s, H(15.6), 0.3, H(16.8) - H(15.6), 0.32, C.white, 0.1);
@@ -234,15 +243,16 @@ export function buildPrinsengracht791807(_w: number, _d: number, b: BuildingTool
 
   // ---- 803: the high wooden pui, the small bell -------------------------------------------------------------------------------
   const ax803 = 1.88, b803 = [1.1, 2.55];
-  const f803 = front('w01-228', L803, [[0.4, C.hard], [99, C.light]], [
-    {s: 0.55, w: 0.75, y: [0.05, H(5.4)], o: DOOR(H(5.4) - 0.05 - 0.7)},
-    {s: 2.3, w: 2.4, y: [0.4, H(5.8)], o: SHOP(3)},
-    ...cells([0.55, 1.85, 3.15], 0.7, [pair(H(6.0), H(7.2))], SASH(1, 1)),
-    ...cells(b803, 0.9, [pair(H(8.1), H(9.9))], SASH(2, 2)),
+  const f803 = front('w01-228', L803, [[5.7, C.white], [99, C.light]], [
+    // the white wooden pui to the pavement: two windows over panels, the dark door on the right, three top lights
+    ...cells([0.75, 1.98], 1.0, [[1.85, 4.1]], SASH(1, 1)),
+    {s: 3.2, w: 0.8, y: [0.05, 4.1], o: DOOR(3.2)},
+    ...cells([0.75, 1.98, 3.2], 0.8, [[4.4, 5.55]], SASH(1, 1)),
+    ...cells(b803, 0.95, [pair(P(5.45), P(7.05))], SASH(2, 2)),
   ], (t, F) => {
-    for (const s of [0.17, 1.0, 3.6]) slab(t, F.f, s, 0, 0.2, H(7.35), 0.19, C.white, 0);
-    longBand(t, F, 0, L803.L, H(5.8), H(6.0), 0.16, C.white);
-    longBand(t, F, 0, L803.L, H(7.2), H(7.6), 0.16, C.white);
+    for (const s of [0.1, 1.37, 2.62, 3.68]) slab(t, F.f, s, 0, 0.16, 5.65, 0.12, C.white, 0);
+    longBand(t, F, 0, L803.L, 4.15, 4.32, 0.16, C.white);
+    longBand(t, F, 0, L803.L, 5.65, 6.0, 0.22, C.white);
     bell(t, F, L803.L, ax803, 0.8, H(10.3), H(12.8) - 0.3, H(13.9), C.light);
     slab(t, F.f, ax803, H(13.6), 1.8, 0.25, 0.25, C.white, 0.05);
     faceWindow(t, F, 1.85, H(10.75), 0.85, H(11.8) - H(10.75), 0.05);

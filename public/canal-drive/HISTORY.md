@@ -1,5 +1,22 @@
 # Canal Recall — what is built
 
+## Hand-made blocks read against street photos: doors, bases, switched-off cuts (2026-12-22)
+
+- **Prinsengracht 791-803** was measured from a boat photo with the wrong scale: its windows stood up to a metre too low, a grey 1 m base covered
+  doors that no photo shows covered, and three doors were missing. Heights are now `0.6 + 1.05 * y` (`P` in the builder), checked on six houses. 799 has
+  its wide shop window and orange door, 801 its stoop with a double door. The stoop is 1.1 m deep: at 1.25 m its front lines up with the oriel of 797
+  and the openings gate reads the oriel's windows as buried.
+- **Doors from photos:** Stadhouderskade 105-114 (the school hall with slit windows and two glazed double doors, the concrete ground storey with a garage
+  on the Gerard Doustraat, stairwell windows half a storey off), Sumatrakade 1101 (quay entrance, the 196 doors), Wilhelmina Gasthuis west wing (four
+  glazed doors, and its gallery now has a floor: `wgGallery(..., floor)`).
+- **`bandCut: false`** was hiding real openings on Driekoningenstraat 1-17 (doors and barred windows in the rustica) and on the glass halls of the school
+  in the Kinkerbuurt. Both are cut now. Leliman's Tugela keeps it on
+  purpose: there it drops generated windows that would break the frieze.
+- **Checked and right as built:** of 14 blocks with a grey base, 13 have real stone there. 37 front pieces away from the canals without a door: most have
+  none on that side. Look at `groundAltitudeMetres` before reading heights off an overlay: Reade Overtoom 283 is sunk 2.3 m and only looked wrong.
+- **Far models:** Prinsengracht 791-807 and Driekoningenstraat 1-17 joined `LOD2_GUARD_SKIP_IDS`; the tower guard read a stoop and window bars as lost
+  spires and tripled their size.
+
 ## Fronts turned round, lost openings back (2026-12-22)
 
 - **Two canal blocks wore their fronts back to front.** Kloveniersburgwal 29-39 and Bloemgracht 63-87 wrote all their 23 measured fronts from right

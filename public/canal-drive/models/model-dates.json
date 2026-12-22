@@ -1302,18 +1302,18 @@
       "dateSource": "asset-update"
     },
     "brede-school-kinkerbuurt": {
-      "updatedAt": "2026-12-22T20:57:10.713Z",
-      "version": "7fb3c420f42e9a57",
+      "updatedAt": "2026-12-22T21:50:27.217Z",
+      "version": "13504a53c1f11d9b",
       "dateSource": "asset-update"
     },
     "brede-school-kinkerbuurt.lod1": {
-      "updatedAt": "2026-12-22T19:26:21.309Z",
-      "version": "186a777fe3787d46",
+      "updatedAt": "2026-12-22T21:50:38.393Z",
+      "version": "cc9f7f7e88de3959",
       "dateSource": "asset-update"
     },
     "brede-school-kinkerbuurt.lod2": {
-      "updatedAt": "2026-12-11T12:32:29.148Z",
-      "version": "eb36f978d8dfcd81",
+      "updatedAt": "2026-12-22T21:50:42.185Z",
+      "version": "a83a1a139a425e03",
       "dateSource": "asset-update"
     },
     "brediusbad": {
@@ -2887,18 +2887,18 @@
       "dateSource": "asset-update"
     },
     "driekoningenstraat-1-17": {
-      "updatedAt": "2026-12-12T12:25:10.292Z",
-      "version": "7dd71b50b9a71ee7",
+      "updatedAt": "2026-12-22T21:50:16.437Z",
+      "version": "a04e2108b72c2b5a",
       "dateSource": "asset-update"
     },
     "driekoningenstraat-1-17.lod1": {
-      "updatedAt": "2026-12-13T08:51:16.312Z",
-      "version": "10d2bfb0521c46a2",
+      "updatedAt": "2026-12-22T21:50:38.285Z",
+      "version": "e26e1a37c48eea15",
       "dateSource": "asset-update"
     },
     "driekoningenstraat-1-17.lod2": {
-      "updatedAt": "2026-12-13T08:51:16.312Z",
-      "version": "55732b58507eb241",
+      "updatedAt": "2026-12-22T22:04:43.529Z",
+      "version": "3584596b123b5416",
       "dateSource": "asset-update"
     },
     "droogbak": {
@@ -6106,6 +6106,11 @@
       "version": "d5ef604a81d99d2d",
       "dateSource": "asset-update"
     },
+    "jan-van-galenstraat-168.lod2": {
+      "updatedAt": "2026-12-22T22:03:59.453Z",
+      "version": "5e1d939addebdfd8",
+      "dateSource": "asset-update"
+    },
     "jeruzalemkerk": {
       "updatedAt": "2026-10-20T10:14:46.815Z",
       "version": "e38452b4dd1f46f9",
@@ -7017,13 +7022,13 @@
       "dateSource": "asset-update"
     },
     "kloveniersburgwal-29-39.lod1": {
-      "updatedAt": "2026-12-22T21:10:10.289Z",
-      "version": "097093d94639ec6e",
+      "updatedAt": "2026-12-22T21:17:10.817Z",
+      "version": "4d92e99718f3a6a8",
       "dateSource": "asset-update"
     },
     "kloveniersburgwal-29-39.lod2": {
-      "updatedAt": "2026-12-22T21:10:10.817Z",
-      "version": "619ddb8776bac7c9",
+      "updatedAt": "2026-12-22T21:17:11.381Z",
+      "version": "f15e17eba82bb1be",
       "dateSource": "asset-update"
     },
     "kloveniersburgwal-39-45": {
@@ -10472,18 +10477,18 @@
       "dateSource": "asset-update"
     },
     "prinsengracht-791-807": {
-      "updatedAt": "2026-12-22T20:57:11.745Z",
-      "version": "2aa7b0c4adf31086",
+      "updatedAt": "2026-12-22T22:01:44.349Z",
+      "version": "9406d738c4758cec",
       "dateSource": "asset-update"
     },
     "prinsengracht-791-807.lod1": {
-      "updatedAt": "2026-12-22T19:26:21.425Z",
-      "version": "931814f0b919e41a",
+      "updatedAt": "2026-12-22T22:01:52.141Z",
+      "version": "b5f49e0b8959c4a1",
       "dateSource": "asset-update"
     },
     "prinsengracht-791-807.lod2": {
-      "updatedAt": "2026-12-22T19:26:35.949Z",
-      "version": "994246b9b25c609a",
+      "updatedAt": "2026-12-22T22:04:44.145Z",
+      "version": "53f4adfbe336b06f",
       "dateSource": "asset-update"
     },
     "prinsengracht-808": {
@@ -10637,18 +10642,18 @@
       "dateSource": "asset-update"
     },
     "rapenburgerstraat-220": {
-      "updatedAt": "2026-12-18T01:19:43.694Z",
+      "updatedAt": "2026-12-22T22:25:54.861Z",
       "version": "69c9523d301afb34",
       "dateSource": "asset-update"
     },
     "rapenburgerstraat-220.lod1": {
-      "updatedAt": "2026-12-18T01:26:41.239Z",
-      "version": "f75ef31b4f0d539b",
+      "updatedAt": "2026-12-22T21:48:43.925Z",
+      "version": "2eea82f2738c22b2",
       "dateSource": "asset-update"
     },
     "rapenburgerstraat-220.lod2": {
-      "updatedAt": "2026-12-18T01:26:45.875Z",
-      "version": "f63855b9698eb867",
+      "updatedAt": "2026-12-22T21:48:46.549Z",
+      "version": "318d2d7d9f36b31a",
       "dateSource": "asset-update"
     },
     "rapenburgerstraat-4": {
@@ -12062,18 +12067,18 @@
       "dateSource": "asset-update"
     },
     "stadhouderskade-105-114": {
-      "updatedAt": "2026-12-18T01:19:44.818Z",
-      "version": "a1f2d9b46baf10f1",
+      "updatedAt": "2026-12-22T21:51:40.241Z",
+      "version": "c2f6e0d37258b92c",
       "dateSource": "asset-update"
     },
     "stadhouderskade-105-114.lod1": {
-      "updatedAt": "2026-12-18T01:26:41.675Z",
-      "version": "06270013d6c20413",
+      "updatedAt": "2026-12-22T22:01:51.893Z",
+      "version": "c792ee9b8e2b0a4d",
       "dateSource": "asset-update"
     },
     "stadhouderskade-105-114.lod2": {
-      "updatedAt": "2026-12-18T01:26:51.675Z",
-      "version": "33c6df9b88007958",
+      "updatedAt": "2026-12-22T22:01:54.405Z",
+      "version": "c04482448b7a99e7",
       "dateSource": "asset-update"
     },
     "stadhuis": {
@@ -12302,18 +12307,18 @@
       "dateSource": "asset-update"
     },
     "sumatrakade-1101": {
-      "updatedAt": "2026-11-21T15:55:57.592Z",
-      "version": "f20cdc2214411113",
+      "updatedAt": "2026-12-22T21:48:36.057Z",
+      "version": "440ab35276ea3617",
       "dateSource": "asset-update"
     },
     "sumatrakade-1101.lod1": {
-      "updatedAt": "2026-11-22T15:06:27.937Z",
-      "version": "706fb7fc366503a7",
+      "updatedAt": "2026-12-22T21:48:44.069Z",
+      "version": "8becc81cae6d6d6e",
       "dateSource": "asset-update"
     },
     "sumatrakade-1101.lod2": {
-      "updatedAt": "2026-11-22T15:06:27.937Z",
-      "version": "0713abf16e79b5c8",
+      "updatedAt": "2026-12-22T21:48:48.305Z",
+      "version": "d649c24a49018b16",
       "dateSource": "asset-update"
     },
     "sweederijck": {
@@ -13887,13 +13892,13 @@
       "dateSource": "asset-update"
     },
     "wg-bastiaansestraat-2-10": {
-      "updatedAt": "2026-12-11T13:08:16.267Z",
-      "version": "43a948c580fa8cd1",
+      "updatedAt": "2026-12-22T22:01:44.229Z",
+      "version": "0d848c9f8aa4b327",
       "dateSource": "asset-update"
     },
     "wg-bastiaansestraat-2-10.lod1": {
-      "updatedAt": "2026-12-11T13:08:56.014Z",
-      "version": "4b750ac0068785f2",
+      "updatedAt": "2026-12-22T22:01:52.021Z",
+      "version": "f2d2fde8ac74689e",
       "dateSource": "asset-update"
     },
     "wg-bastiaansestraat-2-10.lod2": {
@@ -13902,18 +13907,18 @@
       "dateSource": "asset-update"
     },
     "wg-helmersplantsoen-1-11": {
-      "updatedAt": "2026-12-11T13:05:37.026Z",
-      "version": "e61dddb76995caa9",
+      "updatedAt": "2026-12-22T21:48:36.585Z",
+      "version": "3af6cc8279f088bb",
       "dateSource": "asset-update"
     },
     "wg-helmersplantsoen-1-11.lod1": {
-      "updatedAt": "2026-12-13T08:51:17.555Z",
-      "version": "a95b2d7795ca535d",
+      "updatedAt": "2026-12-22T21:48:44.525Z",
+      "version": "747aa75095b41717",
       "dateSource": "asset-update"
     },
     "wg-helmersplantsoen-1-11.lod2": {
-      "updatedAt": "2026-12-11T13:08:58.001Z",
-      "version": "021b181c536175c5",
+      "updatedAt": "2026-12-22T21:48:52.301Z",
+      "version": "16dc9d52607cb2b0",
       "dateSource": "asset-update"
     },
     "wg-pesthuislaan-2-88": {

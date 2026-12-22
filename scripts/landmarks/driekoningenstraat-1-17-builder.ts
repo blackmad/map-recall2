@@ -127,11 +127,9 @@ export function buildDriekoningenstraat117(_w: number, _d: number, b: BuildingTo
   for (let y = 0.5; y < 4.0; y += 0.55) rustica.push([y, C.grey], [y + 0.05, C.dark]);
   rustica.push([4.0, C.grey]);
   const ax201 = [58.2, 60.65, 63.1, 65.5, 67.95, 70.4];
-  // bandCut false: the openings through the rustica courses (here a door and ten barred windows, four more on the other fronts)
-  // were dropped until lane model-fixes-20261212; cut, a door frame fails the openings gate (poke) and the lod2 silhouette
-  // guard re-bakes the model to 38-39 KB, so they stay dropped and wait for a photo check
+  // the door in its porch and the barred windows are cut through the rustica courses: they are there (TMX7316010203-002936_pano_0004_000002,
+  // January 2023, and for the Herengracht front -002950_pano_0000_000013)
   const fDK: Front = {
-    bandCut: false,
     tag: 'w-dk',
     a: A,
     b: [A[0] + U[0] * L, A[1] + U[1] * L],
@@ -243,7 +241,7 @@ export function buildDriekoningenstraat117(_w: number, _d: number, b: BuildingTo
         wins: [
           {s: 57.8, w: 0.4, y: [1.4, 2.8], o: BARRED(1)},
           {s: 58.8, w: 0.4, y: [1.4, 2.8], o: BARRED(1)},
-          {s: 60.95, w: 0.9, y: [0.6, 2.9], o: DOOR(2.3)},
+          {s: 61.1, w: 1.1, y: [0.6, 3.0], o: DOOR(2.3)},
           {s: 63.2, w: 0.8, y: [1.4, 2.8], o: BARRED(2)},
           {s: 65.5, w: 1.0, y: [1.4, 2.8], o: BARRED(3)},
           ...cells([67.9, 70.4], 0.8, [[1.4, 2.8]], BARRED(2)),
@@ -334,7 +332,6 @@ export function buildDriekoningenstraat117(_w: number, _d: number, b: BuildingTo
   const c212 = [6.72, 8.57, 10.47];
   const side210 = [12.42, 16.28];
   const fS: Front = {
-    bandCut: false, // as w-dk: its rustica openings wait for a photo check (lane model-fixes-20261212)
     tag: 'w-singel',
     a: AS,
     b: [AS[0] + US[0] * LS, AS[1] + US[1] * LS],
@@ -407,7 +404,6 @@ export function buildDriekoningenstraat117(_w: number, _d: number, b: BuildingTo
   // ---- the Herengracht front of 201 (s from the Driekoningenstraat corner, south) -------------------------------------------
   const cH = [1.88, 3.88, 5.83, 7.88, 9.88];
   const fH: Front = {
-    bandCut: false, // as w-dk: its rustica openings wait for a photo check (lane model-fixes-20261212)
     tag: 'w-heren',
     a: AH,
     b: [AH[0] + UH[0] * LH, AH[1] + UH[1] * LH],

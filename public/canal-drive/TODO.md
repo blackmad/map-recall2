@@ -783,17 +783,8 @@ closer camera and the arrival card in the overlay", "Delivery round v0"). Left, 
   54) — decided anchor-only 2026-12-17, see "Decisions" above. Unmeasured type palettes draw too light (zaanhof-1-20 front 202 vs 85): palette-tone lane running. 9 FORCE
   faces (dormers through the roof behind; HISTORY round 53). Blank-wall features (anchors, vents, blind panels,
   oculi, bands). A screen-wide 1 px line at eye height at the Evertsen 97 pose (predates r53; not glass).
-- **Grey bases (stoops done in round 51).** 14 builders on the grey-band list are untouched: herengracht-491-505,
-  prinsengracht-791-807, westermarkt-1-17, nieuwe-spiegelstraat-2-18, bloemgracht-20-36, bloemgracht-63-87,
-  kloveniersburgwal-117-143, kloveniersburgwal-29-39, kromme-waal-9-38, oudezijds-voorburgwal-92-160, geldersekade-3-55,
-  nieuwe-herengracht-181-235, prins-hendrikkade-162-170, brede-school-kinkerbuurt. Several look like real stone storeys
-  or base slabs, not bands (herengracht-411-435's ashlar basement stays): check that before a lane.
-- **Doorless fronts.** `HAND_BLOCK_DOORLESS_LOG=1` names 78 measured segments without an entrance in 33 blocks. The 19 on a canal were checked against
-  street photos on 2026-12-22: two really missed a door (fixed), the rest have none there, or one shorter than the 1.9 m the count asks for, or stand
-  on a party wall. So the count is a list to look at, not a fault count. Unread: the blocks away from the canals (lab111 6, reade-overtoom-283 5,
-  transvaal-kraaipan-noord 4). Photo of any BAG front under a metre grid: `front-photo.ts` (PR 627).
-- **Band-cut opt-outs** to photo-check: driekoningenstraat-1-17 rustica, brede-school-kinkerbuurt glass halls,
-  Leliman Tugela frieze windows.
+- **Doorless fronts** (`HAND_BLOCK_DOORLESS_LOG=1`) are all read against photos (HISTORY 2026-12-22). Left: houthavenkade-26 has no usable photo, and
+  klapmutsenveem's doors are known to be missing. The log is a list to look at, not a fault count.
 - **FSQ adds set aside at second-sources** (P3): 1,559 `addsOnOsmPand` are treated as the same place as the OSM shop;
   apply `otherAddressUnit` there too so a different-address business reaches template-units.
 - **Health practices source**: BAG health-care units as the base layer, names from OSM/FSQ by address; check whether

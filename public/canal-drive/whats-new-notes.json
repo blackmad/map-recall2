@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Prinsengracht 791 to 803 as photographed",
+      "text": "Six canal houses beside the Nieuwe Spiegelstraat were measured again from street photos. The windows sat up to a metre too low and a grey base covered doors. Now there are proper front doors, a wide shop window at 799 and a stoop at 801. Doors and windows also came back on Stadhouderskade 105, Sumatrakade 1101 and Driekoningenstraat.",
+      "where": [
+        4.88771,
+        52.36306
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-prinsengracht-791-before.jpg",
+          "alt": "Canal houses with small square windows and doors above a grey base",
+          "caption": "Prinsengracht 791-803 — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.3,
+              0.9,
+              0.24
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-prinsengracht-791-after.jpg",
+          "alt": "The same houses with front doors down to the pavement, a shop window and a stoop",
+          "caption": "Prinsengracht 791-803 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Two front doors found",
       "text": "Prins Hendrikkade 168 has its front door and garage doors, and the grey blocks that stood in front of it and its neighbours are gone. Herengracht 474 has its brown front door. We checked 19 canal fronts without a door against street photos: most of them really have none.",
       "where": [

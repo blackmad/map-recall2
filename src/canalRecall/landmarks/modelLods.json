@@ -6886,15 +6886,15 @@
   }
  },
  "sumatrakade-1101": {
-  "sourceHash": "f20cdc2214411113",
+  "sourceHash": "440ab35276ea3617",
   "buildVersion": 2,
-  "bytes": 117696,
-  "triangles": 7284,
+  "bytes": 118572,
+  "triangles": 7343,
   "lod2": {
-   "sourceHash": "f20cdc2214411113",
+   "sourceHash": "440ab35276ea3617",
    "buildVersion": 6,
-   "bytes": 30828,
-   "triangles": 1499
+   "bytes": 30708,
+   "triangles": 1500
   }
  },
  "albatrospad-1": {
@@ -8009,14 +8009,14 @@
   }
  },
  "stadhouderskade-105-114": {
-  "sourceHash": "a1f2d9b46baf10f1",
+  "sourceHash": "c2f6e0d37258b92c",
   "buildVersion": 2,
-  "bytes": 101984,
-  "triangles": 6313,
+  "bytes": 102312,
+  "triangles": 6319,
   "lod2": {
-   "sourceHash": "a1f2d9b46baf10f1",
+   "sourceHash": "c2f6e0d37258b92c",
    "buildVersion": 6,
-   "bytes": 32384,
+   "bytes": 32228,
    "triangles": 1500
   }
  },
@@ -10630,15 +10630,15 @@
   }
  },
  "driekoningenstraat-1-17": {
-  "sourceHash": "7dd71b50b9a71ee7",
+  "sourceHash": "a04e2108b72c2b5a",
   "buildVersion": 2,
-  "bytes": 73836,
-  "triangles": 3824,
+  "bytes": 75640,
+  "triangles": 3961,
   "lod2": {
-   "sourceHash": "7dd71b50b9a71ee7",
+   "sourceHash": "a04e2108b72c2b5a",
    "buildVersion": 6,
-   "bytes": 13856,
-   "triangles": 295,
+   "bytes": 13636,
+   "triangles": 280,
    "cap": 300
   }
  },
@@ -10683,39 +10683,38 @@
   }
  },
  "brede-school-kinkerbuurt": {
-  "sourceHash": "7fb3c420f42e9a57",
+  "sourceHash": "13504a53c1f11d9b",
   "buildVersion": 2,
-  "bytes": 47384,
-  "triangles": 2390,
+  "bytes": 47884,
+  "triangles": 2413,
   "lod2": {
-   "sourceHash": "7fb3c420f42e9a57",
+   "sourceHash": "13504a53c1f11d9b",
    "buildVersion": 6,
-   "bytes": 10992,
-   "triangles": 350,
+   "bytes": 11208,
+   "triangles": 348,
    "cap": 350
   }
  },
  "wg-helmersplantsoen-1-11": {
-  "sourceHash": "e61dddb76995caa9",
-  "buildVersion": 3,
-  "bytes": 81620,
-  "triangles": 4498,
-  "far": true,
+  "sourceHash": "3af6cc8279f088bb",
+  "buildVersion": 2,
+  "bytes": 68864,
+  "triangles": 3759,
   "lod2": {
-   "sourceHash": "e61dddb76995caa9",
+   "sourceHash": "3af6cc8279f088bb",
    "buildVersion": 6,
-   "bytes": 11240,
-   "triangles": 346,
+   "bytes": 11164,
+   "triangles": 347,
    "cap": 350
   }
  },
  "wg-bastiaansestraat-2-10": {
-  "sourceHash": "43a948c580fa8cd1",
+  "sourceHash": "0d848c9f8aa4b327",
   "buildVersion": 2,
   "bytes": 69176,
   "triangles": 3786,
   "lod2": {
-   "sourceHash": "43a948c580fa8cd1",
+   "sourceHash": "0d848c9f8aa4b327",
    "buildVersion": 6,
    "bytes": 11328,
    "triangles": 348,
@@ -10788,15 +10787,15 @@
   }
  },
  "prinsengracht-791-807": {
-  "sourceHash": "2aa7b0c4adf31086",
+  "sourceHash": "9406d738c4758cec",
   "buildVersion": 2,
-  "bytes": 62016,
-  "triangles": 2873,
+  "bytes": 61852,
+  "triangles": 2903,
   "lod2": {
-   "sourceHash": "2aa7b0c4adf31086",
+   "sourceHash": "9406d738c4758cec",
    "buildVersion": 6,
-   "bytes": 14772,
-   "triangles": 400,
+   "bytes": 13960,
+   "triangles": 366,
    "cap": 400
   }
  },
@@ -12426,7 +12425,13 @@
   "sourceHash": "8da8ec42293f4659",
   "buildVersion": 2,
   "bytes": 55736,
-  "triangles": 1525
+  "triangles": 1525,
+  "lod2": {
+   "sourceHash": "8da8ec42293f4659",
+   "buildVersion": 6,
+   "bytes": 18324,
+   "triangles": 664
+  }
  },
  "clercq-24-40": {
   "sourceHash": "b1b1732660a489e1",
