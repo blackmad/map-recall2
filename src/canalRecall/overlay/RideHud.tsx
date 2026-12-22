@@ -16,7 +16,7 @@ export function StreetSign({ sign, size = 'large' }: { sign: RideHudSign; size?:
     );
   }
   return (
-    <span className={`street-sign ${size}`} title={sign.name}>
+    <span className={`street-sign ${size}${size === 'medium' && sign.reveal ? ' reveal' : ''}`} title={sign.name}>
       <span className="street-sign-name">{sign.name}</span>
       {sign.sub ? <span className="street-sign-sub">{sign.sub}</span> : null}
     </span>
@@ -42,7 +42,7 @@ export function RideHud({ hud, onHelp }: { hud: RideHudModel; onHelp?: (id: stri
         </section>
       ) : null}
       {goal ? (
-        <section className="ride-goal" data-ride-goal={goal.kind}>
+        <section className="ride-goal" data-ride-goal={goal.kind} key={goal.kind === 'delivery' ? goal.sign.name : goal.kind}>
           <div className="ride-goal-top">
             <span className="ride-goal-label">{goal.label}</span>
             {goal.distance || goal.needleDeg != null ? (

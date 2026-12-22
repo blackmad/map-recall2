@@ -767,6 +767,7 @@ export class GameRecallRuntime {
    * on the route or shown. Asking the name of an unseen place teaches false.
    */
   _tryColdOpenReview(): boolean {
+    if ((this as { _delivery?: unknown })._delivery) return false;
     if (!COLD_OPEN_ENABLED) {
       this._coldOpenDone = true;
       return false;
@@ -1100,7 +1101,8 @@ export class GameRecallRuntime {
     segmentIndex?: number;
     pointIndex?: number;
   }): void {
-    if (!this.player) return;
+    // A delivery asks nothing, whichever kind of question comes by: a card would freeze the bike on every bridge.
+    if (!this.player || (this as { _delivery?: unknown })._delivery) return;
     // A new question outlives the last answer's hold: its timer must not hide
     // this card (see the token in _submitCanalAnswer).
     this._answerHoldToken = (this._answerHoldToken || 0) + 1;
@@ -1292,6 +1294,7 @@ export class GameRecallRuntime {
    * crosses the bridge's mapped centreline.
    */
   _updateBridgeQuiz(previousPosition: WorldPoint | null): void {
+    if ((this as { _delivery?: unknown })._delivery) return;
     if (isTransit(this.travelMode)) return;
     // The recent track, kept every frame (questions or not), so a crossing is
     // judged on how the rider moved over the last CROSSING_TRAIL_METRES.

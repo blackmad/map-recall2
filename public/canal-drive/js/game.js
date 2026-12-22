@@ -380,6 +380,12 @@ class Game {
       this._reportFrameError(error);
     } finally {
       if (savedPose && this.player) Object.assign(this.player, savedPose);
+      // A delivery turned the bike to face its way while drawing: the pose just put back must not undo it.
+      if (this._faceTo != null && this.player) {
+        this.player.angle = this._faceTo;
+        if (this._prevPose) this._prevPose.angle = this._faceTo;
+        this._faceTo = null;
+      }
       this._fixedStepped = false;
       this._inFixedLoop = false;
       this._deferCameraUpdate = false;
@@ -453,8 +459,7 @@ class Game {
 
     switch (this.state) {
       case GameState.MENU:
-        // Route setup is a DOM form layered above the canvas. A delivery round's ticket takes Enter and 1–4.
-        if (this._delivery && this._delivery.phase === 'ticket') this._deliveryCardKeys();
+        // Route setup is a DOM form layered above the canvas.
         break;
 
       case GameState.LOADING:
@@ -495,7 +500,7 @@ class Game {
           this._closeUtilityPanels();
           this._reclaimKeyboardFocus();
         }
-        // A delivery round's card has its own keys: Enter, 1–4 and E (deliveryRuntime.ts).
+        // A delivery shift's card has its own keys: Enter and E (deliveryRuntime.ts).
         if (this._delivery && this._deliveryCardKeys()) break;
         if (this.input.wasPressed('Enter') || this.input.wasPressed('Space')) {
           this._runFinishAction('again');
@@ -562,6 +567,11 @@ class Game {
     this.sound.update(this.player.speed, this.player.throttle, this.player.maxSpeed);
 
     if (!this.freeRide && !this.player.ferryOrigin && this.track.getDistanceToFinish(this.player.x, this.player.y) < FINISH_RADIUS) {
+      // A delivery shift hands the bag over and rides on to the next door (deliveryRuntime.ts).
+      if (this._delivery && this._deliveryDoor()) {
+        this.player.finished = false;
+        return;
+      }
       if (typeof this._tryAdvanceTransitLeg === 'function' && this._tryAdvanceTransitLeg()) {
         this.player.finished = false;
         return;

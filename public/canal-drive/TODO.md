@@ -729,17 +729,13 @@ All 191 open notes are triaged by screenshot (lane per note, what is visible, la
 
 Design: "Rethinking gameplay, UI and building consistency", https://claude.ai/artifact/7jH8kNA7XKMTeGqZSQhrzz
 (memory note design-rethink). The shared polish pieces and delivery round v0 are done (HISTORY "Enamel signs, a
-closer camera and the arrival card in the overlay", "Delivery round v0"). Left, in order:
+closer camera and the arrival card in the overlay", "Delivery round v0", "Delivery: one continuous shift"). Left, in order:
 
-- **Delivery round, after David plays v0** (`?delivery=1`, HISTORY "Delivery round v0"; his first play fixed in
-  HISTORY "Delivery: the address stays on screen"). Open in v0, by the doc's
-  list: the minimap still shows every name (the doc wants names only on known streets); "Which buurt?" says the
-  buurt in words instead of lighting it on the minimap; a never-met street's address names a coarse buurt where the
-  knowledge-map outline is a whole stadsdeel ("Spiegelgracht, in Centrum"); streets ridden on the way are not filed as
-  exposure; a reload mid-round starts a new ticket; no ticket check (two naming questions after a round); no boat
-  rounds; no landmark-form addresses ("Prinsengracht, by the Westerkerk"). A clock is one switch away (cool by
-  seconds, arrow on) if David wants to compare. Watch detour ratio per street across days. Then 3D corner signs and
-  a lower camera for rounds, if the round earns it.
+- **Delivery shift, after David rides it** (`?delivery=1`, HISTORY "Delivery: one continuous shift"). It stays behind the switch until he has. Not
+  built: streets ridden on the way are not filed as seen; a reload starts a new shift; the customer says one of
+  four fixed lines and does not walk up to take the bag; no sound at the hand-over; no landmark addresses ("Prinsengracht, by the Westerkerk") and no
+  boat rounds. Watch whether 15 m/s feels right (`?deliverySpeed=`), and whether
+  people read the corner signs in time.
 - **Teach first and start at once: David plays it, then it becomes the default** (`/ride?teach=1&ride=go`, HISTORY
   "Teach first, and a ride that starts at once"; plan: https://claude.ai/artifact/Y3xY2Uk2TA9KuNce3v7DSJ, part 2).
   Before the default flips (`TEACH_FIRST_DEFAULT` in game/teachFirst.ts): the question specs assume asks on a fresh

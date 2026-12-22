@@ -9,8 +9,12 @@ import type { RideHudGoal, RideHudModel } from '../../src/canalRecall/game/rideH
 const ride: RideHudGoal = { kind: 'ride', label: 'Ride to', sign: { name: 'Apollobuurt' }, distance: '1.7 km', needleDeg: 56 };
 const base: RideHudModel = { compact: false, stacked: false, here: { name: 'Overtoom', sub: 'Vondelparkbuurt' }, notes: [], goal: ride };
 const order: RideHudGoal = {
-  kind: 'delivery', label: 'Deliver to', sign: { name: 'Korte Leidsedwarsstraat' },
-  line: 'Off the Leidsestraat, near the corner of the Leidseplein.', help: { id: 'direction', label: 'Which way?' },
+  kind: 'delivery', label: 'Bag 1 of 4', sign: { name: 'Eerste Weteringdwarsstraat', sub: 'corner Spiegelgracht' },
+  line: 'Along Korte Leidsedwarsstraat, then along Lijnbaansgracht. It is off Spiegelgracht.', help: { id: 'ask', label: 'Ask the way' },
+};
+const atDoor: RideHudGoal = {
+  ...order, label: 'Delivered, still warm', sign: { name: order.sign.name, sub: '✓ On your sign wall', reveal: true },
+  line: '“You found us! Here, keep the change.”', help: null,
 };
 
 const Screen = (hud: RideHudModel) => (
@@ -29,7 +33,9 @@ export const DueStreet: Story = {
   args: { goal: { kind: 'ride', label: 'Ride to a street you have met', sign: { name: '', hidden: true }, distance: '6.8 km', needleDeg: 300, line: 'You will be asked its name when you get there.' } },
 };
 export const Delivery: Story = { args: { goal: order } };
-export const DeliveryWithNeedle: Story = { args: { goal: { ...order, line: 'The needle points to the door.', help: null, distance: '240 m', needleDeg: 20 } } };
+export const DeliveryWithNeedle: Story = { args: { goal: { ...order, line: 'Follow the needle.', needleDeg: 20 } } };
+export const DeliveryAtTheDoor: Story = { args: { goal: atDoor } };
+export const PhoneDeliveryAtTheDoor: Story = { args: { compact: true, stacked: true, goal: atDoor }, parameters: phone };
 export const FreeRide: Story = { args: { goal: null } };
 export const Phone: Story = { args: { compact: true, stacked: true }, parameters: phone };
 export const PhoneDeliveryLongNames: Story = {
