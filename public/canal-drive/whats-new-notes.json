@@ -3,6 +3,53 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Low-lying streets no longer vanish under a white sheet",
+      "text": "In neighbourhoods more than three metres below sea level, such as parts of Geuzenveld and Zuidoost, a pale sheet could cover everything below the horizon, the street included. It was the flat city map, lying higher than the streets themselves. It now stays underneath.",
+      "where": [
+        4.78955,
+        52.38007
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-polder-suurhoffstraat-before.jpg",
+          "alt": "Houses cut off at eye level by a flat pale sheet, no street visible",
+          "caption": "J.G. Suurhoffstraat — Before",
+          "guard": {
+            "target": [
+              0,
+              0.43,
+              1,
+              0.57
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-polder-suurhoffstraat-after.jpg",
+          "alt": "The same view with the street, pavements and house fronts down to the street",
+          "caption": "J.G. Suurhoffstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-polder-kantershofpad-before.jpg",
+          "alt": "Flats cut off at eye level by a flat pale sheet",
+          "caption": "Kantershofpad — Before",
+          "guard": {
+            "target": [
+              0,
+              0.43,
+              1,
+              0.57
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-polder-kantershofpad-after.jpg",
+          "alt": "The same view with a red cycle path between lawns",
+          "caption": "Kantershofpad — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Offices, schools and sports halls look the part",
       "text": "Outside the centre, thousands of offices, schools and halls were drawn as brick houses, some with flower boxes. The city's building register says what each one is for, so 3,268 more of them now get bands of windows or plain hall walls. Office blocks also have glass and a proper entrance at street level instead of a cottage door. On the same ride: about 4,600 terraced houses no longer show a strip of sky between the end wall and the roof.",
       "where": [

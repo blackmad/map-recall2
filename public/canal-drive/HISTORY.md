@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## The flat overview no longer hides polder streets (2026-12-22)
+
+- **Fault (random ride, 2 of 40 streets: J.G. Suurhoffstraat 52.38007, 4.78955 and Kantershofpad 52.31730, 4.98566):** everything below the horizon was a pale sheet, for good, in a settled frame at 1280 x 800; at 640 x 400 the same spot was fine. It looks like ground that has not loaded, and was first taken for that.
+- **Cause:** the engine's flat overview (`overviewLayer.ts`, land, water, streets) lies at -3 m, "under the own ground's sunken water", but polder roads lie at -4 m and lower. A rider's eye there is about 0.7 m above that sheet, so it covers the street. It is only cut away inside the disc the own ground fully covers (`coveredRadius`, 250 m at least), and with no such disc nothing cuts it.
+- **Fix:** `overviewZ(zoom)`: -12 m at street level (zoom 16.5 and in), -3 m for city views (zoom 15 and out), where a deeper sheet would show as a shift. Test: `engine/overviewDepth.test.ts`.
+- Found by hiding half the scene's meshes at a time and reading one pixel.
+
 ## Offices, schools and halls stop looking like houses; the gable foot is closed (2026-12-22)
 
 Both faults come from a random ride over 40 streets, one per 1.1 km cell, frames beside street panoramas.
