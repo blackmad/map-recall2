@@ -1,5 +1,5 @@
 {
-  "toolchain": "8e8e2f31e199d79f13eeefaf20ea83d484f0daf92bc9e112dc6378e865ae3ada",
+  "toolchain": "9374d84f874e5e1e6878d12a119d797a4ec22ad217e4ff707b95f5bb4c65c515",
   "models": {
     "abn-amro-hoofdkantoor": "7c4d295be5942aea3f67bb7e27173678ee012e79581cd7a1435885812e58482d",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -430,6 +430,7 @@
     "kalvertoren": "3e9dfcef62ccd486bfb4b0b989a2e1c3c61ae2540c7db766937274a5c03683b1",
     "kattenkabinet": "def0fb3317fdf90b1aae2ffb6994d0d74f5904862f300412a79a9e2ff6a721b9",
     "keith-haring-mural": "ad15e0000f4ddd81d3c98bb893976a8c3a82118843871a278946712c1bbba5c1",
+    "keizersgracht-160-172": "ba8ab2d565bce7a983eecca0528ba7190c099d51a75cee30486e7474ebcdf717",
     "keizersgracht-181-183": "2eed512b819b421195455312ea2085405baaf633847a73169c6bf8f7291278fd",
     "keizersgracht-208-216": "534854f0a9cc11b8cfd79103f5f3afda04955036e1dc294d0045c7bc048e45a1",
     "keizersgracht-431-453": "be93d46f5f3d85bd4db27cbb6333c2c497752ab354b26a6aa460a07e4227b998",

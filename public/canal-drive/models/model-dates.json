@@ -6181,6 +6181,11 @@
       "version": "ee611859bf395710",
       "dateSource": "asset-update"
     },
+    "keizersgracht-160-172": {
+      "updatedAt": "2026-12-22T20:38:48.295Z",
+      "version": "9bfd540f99ab1cb4",
+      "dateSource": "asset-update"
+    },
     "keizersgracht-181-183": {
       "updatedAt": "2026-12-09T19:01:59.486Z",
       "version": "06ad795b2ee0a5f6",
@@ -6254,6 +6259,16 @@
     "keizersgracht-514-524": {
       "updatedAt": "2026-12-22T20:31:25.107Z",
       "version": "7e1767cc60fc8a2d",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-514-524.lod1": {
+      "updatedAt": "2026-12-22T20:31:51.755Z",
+      "version": "39852eb144629eed",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-514-524.lod2": {
+      "updatedAt": "2026-12-22T20:31:53.027Z",
+      "version": "96fc595da7cb8046",
       "dateSource": "asset-update"
     },
     "keizersgracht-529-537": {

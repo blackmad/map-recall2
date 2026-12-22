@@ -12482,5 +12482,19 @@
    "triangles": 599,
    "cap": 600
   }
+ },
+ "keizersgracht-160-172": {
+  "sourceHash": "9bfd540f99ab1cb4",
+  "buildVersion": 3,
+  "bytes": 91344,
+  "triangles": 4897,
+  "far": true,
+  "lod2": {
+   "sourceHash": "9bfd540f99ab1cb4",
+   "buildVersion": 6,
+   "bytes": 17332,
+   "triangles": 599,
+   "cap": 600
+  }
  }
 }
