@@ -5,6 +5,7 @@
  *   node --import tsx scripts/roof-parts/build-roof-parts.ts --faces=<faces.json.gz>   # cut: writes scripts/data/roof-parts/parts.json.gz and a report
  *   node --import tsx scripts/roof-parts/build-roof-parts.ts --write                   # stamp the parts on building-tiles and bag-tiles
  *   node --import tsx scripts/roof-parts/build-roof-parts.ts --check                   # exit 1 unless both tile sets carry exactly these parts
+ *   node --import tsx scripts/roof-parts/build-roof-parts.ts --prune                   # drop the parts of pands whose outline changed since, then --write
  *
  * `--faces` comes from read-3dbag.ts. The committed parts file is enough to
  * stamp the tiles again after a tile rebuild. Left with one height, and listed
@@ -69,6 +70,23 @@ if (facesFile) {
   writeFileSync(PARTS, bytes);
   writeFileSync(REPORT, JSON.stringify({ source, left, rows }));
   console.log(`${Object.keys(pands).length} pands read, ${rows.length} cut into parts (${(bytes.length / 1024).toFixed(0)} KB); left as one height: ${Object.entries(left).map(([k, v]) => `${k} ${v.length}`).join(', ')}`);
+}
+
+if (process.argv.includes('--prune')) {
+  const file = readGz<PartsFile>(PARTS), gone = new Set<string>();
+  for (const dir of ['building-tiles', 'bag-tiles']) {
+    const seen = new Set<string>();
+    for (const tile of tilesOf(dir)) for (const f of readGz<{ features: Feature[] }>(tile).features) {
+      const id = String(f.properties.id), part = file.pands[id], at = polygonsOf(f.geometry)[0]?.[0]?.[0];
+      if (!part) continue;
+      seen.add(id);
+      if (!at || at[0] !== part.at[0] || at[1] !== part.at[1]) gone.add(id);
+    }
+    for (const id of Object.keys(file.pands)) if (!seen.has(id)) gone.add(id);
+  }
+  for (const id of gone) delete file.pands[id];
+  writeFileSync(PARTS, gzipSync(JSON.stringify(file), { level: 9 }));
+  console.log(`${gone.size} pands back to one height: ${[...gone].join(', ')}`);
 }
 
 if (write || check) {
