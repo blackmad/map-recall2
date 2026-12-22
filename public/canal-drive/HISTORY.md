@@ -12,6 +12,10 @@
 - **Six walls in the same two blocks** stayed blank shell because an end leans 6 cm or carries a corner where a lower roof meets it. A wall that a
   measured front claims may now do both (`wallInfo`, `measured`); applied to every wall it would have changed a dozen models nobody had looked at.
 - **The door count** (`HAND_BLOCK_DOORLESS_LOG=1`) knows a door at the top of a stoop.
+- **Canal fronts without a door, against street photos.** 19 fronts in seven blocks. Prins Hendrikkade 168 had three basement lights for its front door and
+  garage doors, and 168-170 stood behind three solid 2.3 m "stoops" that no photo shows; Herengracht 474's brown front door was a window. The rest is right:
+  166, 169 and 170 have no door on the quay, nor has Herengracht 466 on the canal. When reading photos of a corner block, give the tool the front's
+  bearing: it showed Geldersekade 8's door for a Prins Hendrikkade front.
 - **Letters on 29 landmarks** (Melkweg, Van Gogh Museum, Astoria, SportCity and others, 39 signs) were a blank slab. Their sign material carried a wall
   tag (`materialSlot`), so the shared look put plaster or brick over the lettering texture (`cityLook.ts` `slotForMaterial` now leaves `signLabel`
   alone, and the export no longer writes the tag). The same tag made `build-landmark-lods.ts` take them for recipe houses, which get no far model:
@@ -22,6 +26,109 @@
   another world cell takes its level once that cell is there. Their colours and windows are the street markets thread's `splitPands.ts`.
 - **Corner pilasters** were dropped where a wide window left less than their 0.42 m of brick, often at one end of a front only. They narrow to what
   is there, down to 0.2 m (`pilasterFit`): 649 houses on tiles 8413/5384 and 8414/5383 have them, 437 before.
+
+## The hitch rides of 30 November 2026, moved off the board (2026-12-22)
+
+What is still open from them is one item on the board. The windowless hall in ride 7 (Felix Meritis) was rebuilt on 2026-12-01, and the cream plinth
+panels at Brederodestraat 32-60 (a round-3 harm of `runDesign=houses`) are gone: checked in two game pictures on 2026-12-22.
+
+- **David's seventh H ride (2026-11-30 20:13 local, a879e11f0f, deployed site, street level, 3 presses 5–115 s after load): "much smoother".** First ride with the hold set before it started. Lanes were paused and in-flight lane browser runs were killed; Spotlight (`mds`) and Plex still ran.
+  - **Presses 2–3 (quiet, steal p90 1.0–1.5 ms):** 24 and 36 frames ≥ 34 ms a minute, against 86 for ride 5's quietest stretch and 120 for ride 5 as a whole. The longest frames were a 100 ms GPU submit (84 ms of driver submit) and a 75 ms late start (idle 64 ms).
+  - **Press 1 (5–15 s after load):** 138 a minute, with pressure critical and steal p90 9.9 ms. This is first-load work: tiles-publish plus features-set at about 30 ms, ground-slice waydecks 13 ms, and a 22 MB chunk install.
+  - **Caveat:** this is 29 s of judged frames on the same build as ride 6. The gain is the quiet machine plus the fixes since 0fa834e462 (bases, trees); this ride cannot split the two.
+  - **Over all three presses:** tree-rebuild (1.3 s a minute) and landmark-add (1.2 s a minute) are still the largest repeat costs.
+  - **His note:** "these windowless cylinders look weird" (note 4b33e0e6, camera near x −3398, y −4677). This is Felix Meritis's oval concert hall, a bare 19 m brick `CylinderGeometry` in `scripts/landmarks/theater-builders.ts:24`, unchanged since 49e4ef44cb. It is not a regression. It belongs to the landmark owner, whose session ("Start from here") is archived. The item is parked in the planner's notes folder (`felix-meritis-cylinder-20261130.md`), with a sweep of the other round drums.
+  - **Ride hold is now automatic:** `scripts/ride-watch/ride-watch.sh start` (running as a nohup process, `RIDE_WATCH_LOCAL=0`; see HISTORY). It stops at reboot; restart it after one.
+- **David's sixth H ride (2026-11-30 20:04 local, a879e11f0f, street level, 4 presses 25–77 s after load): not rankable.**
+  - **The Mac was busy:** pressure critical 61 % of the time, main-thread steal p90 9–15 ms, and a load average of 24 over 15 minutes.
+  - **Cause:** the roads lane's timed screenshot runs were going during presses 1–3. The queue's timing lock keeps lanes apart from each other, not from David's browser.
+  - **Fix:** `/tmp/canal-pw.sh` now waits while `/tmp/canal-ride-hold` exists, and ignores a hold older than 45 minutes (`CANAL_PW_RIDE_HOLD_MAX`). It is installed and its tests pass. David starts a judged ride with `touch /tmp/canal-ride-hold`.
+  - **Seen anyway:**
+    - the unmarked game-frame step again (139 ms at 37.8 s);
+    - world sync 91 ms at 15 s;
+    - a 139 ms GPU submit;
+    - bases-baked at 868 calls a minute with a 90.7 ms maximum, in the first 75 s after load, when new cells really do arrive.
+  - **Next:** sub-marks inside the game frame, once the ranking lane reports.
+- **David's fifth H ride (2026-11-30 17:05 local, 0fa834e462, street level, presses 11–273 s after load):** ranking in `docs/handoffs/hitch-ranking-ride5-20261130.md`. This is the first dump with machine load.
+  - **The Mac was not quiet for presses 1–8.** The bases lane's Playwright rides ran until 17:07, before the ride hold took effect. Main-thread steal p90 was 14 ms (max 60 ms) and pressure reached serious or critical 29 % of the time.
+  - **Presses 9–12 were quieter** (steal p90 5.6 ms): 86 frames ≥34 ms a minute and 7.7 long-frame s a minute. That is the best street reading so far, though only 35 s. The whole ride came to 120 and 11.6, against ride 2's 122 and 8.7 and ride 4's 158 and 12.4.
+  - **Repeat cost ranking:**
+    1. tree-rebuild: about 1.9 s a minute, 31 slices a second;
+    2. label-place: about 1.6 s;
+    3. bases-baked: about 1.5 s, which the bases fix cuts about 80 %;
+    4. ground-slice: about 1.4 s.
+  - **Spikes (corrected):** all the big ones are our own main-thread work.
+    - The trees layer's `beforeRender` hook took 229, 153, 76 and 65 ms, outside any `tree-rebuild` mark.
+    - An unmarked game-frame step took 295 and 74 ms.
+    - Labels took 58.6 ms (a 108 ms frame).
+    - Only the late-start frames (lag 88–184 ms, cpu under 17 ms) are outside our code.
+  - **Bases fix merged** (`lane/hitch-bases-baked-20261130`, off switch `?basesIdleSkip=0`):
+    - Each own-ground revision used to re-queue all of the roughly 25,000 lifted buildings. Per-cell ground stamps and a restart scan now queue only those whose ground changed.
+    - Harness on/off runs: slices 1,001–1,077 → 177–230 a minute; share of long-frame ms 4.7–5.4 % → 1.6–1.9 %.
+    - `--stale` found 0 of about 26,000 bases stale.
+  - **Next lanes:**
+    1. tree-rebuild cadence at street level;
+    2. the label-place maximum;
+    3. the facade base memo, which is still invalidated by the global `cutVersion`;
+    4. the `featureById` rebuild on every features publish.
+  - **For the next judged ride,** put the hold in place before David starts.
+  - **Street-trees lane merged; not yet proven on the recorder** (`lane/hitch-street-trees-20261130`, 29bc71984f). David's next ride confirms or reverts it.
+    - **`?treesHandoffCap=0`:** the first switch into cell mode handed off with an uncapped sync, placing every cell in one frame. That was the 73.5, 62.7 and 31.1 ms `cells` marks at 15.5 s. The sync is now capped like any other.
+    - **`?treesRedetailSwap=0`:** the z18 crown-detail crossing re-made every batch mesh and shadow twin at full capacity. It now swaps geometry in place. This is the inferred cause of the unmarked 229 and 153 ms hooks.
+    - **Bench** (`scripts/perf/tree-hook-bench.ts`, 40 k trees): crossing 15–34 ms + 47 MB → 2.1 ms + 0 MB; first-fill worst frame 66.6 → 8.8 ms.
+    - **Browser harness:** no difference, because it holds only about 500 trees.
+    - **New marks:** `tree-rebuild` ids `cells-redetail`, `hook-*` and `cells-sync*` will name the step on his next ride.
+    - **`?treesAerialCells=0` A/B, settled on the realistic harness: not a street regression.** With it off, frames ≥34 ms rise from 65–76 to 72–97 a minute, and a 54 ms landing rebuild comes back.
+    - **Harness `--real`** (`lane/harness-real-trees-20261130`, 71a62637f0) reproduces ride 5's tree load: 1,878–1,903 tree marks a minute against his ~1,813.
+      - The gap was the camera. David's eye is about 99 m behind the view centre at pitch 75 and zoom ×1.43, so the view reaches the horizon and holds about 4.5 k placed trees, against about 800 at the old harness pose.
+      - The other `--real` settings: his ride-5 route, start from spawn, stops, his viewport and cruise speed.
+      - Still different: no landing hand-off, and about 0.6x his frames ≥34 ms (his Mac was loaded).
+    - **Hand-off cap: unsettled** (no hand-off from spawn). **Redetail swap:** about 1 ms a crossing at this load, and David at zoom about 19 doesn't cross z18, so his 229 and 153 ms hooks were probably not crossings.
+    - **Leading tree cost now:** the trees `beforeRender` hook, about 1.05 ms every frame, about 3.4 s a minute.
+      - It is the cells sync over a need-box out to the horizon plus per-batch culls over about 27 k instances.
+      - Rare 135–277 ms spikes come from `cells-sync-evict` and `hook-cull:wood`.
+      - Next lane: cap tree reach by distance from the eye, and make the scan incremental.
+    - **Open:**
+      - the 1,000 `cells` + 1,000 `cells-idle` a minute in David's dumps (the harness can't reproduce them);
+      - a harness that holds David's tree load (start flight, wider view, longer ride);
+      - batch capacity never shrinks.
+- **David's fourth H ride (2026-11-30 12:56, 2676902702, street level, presses 52–153 s after load):** ranking in `docs/handoffs/hitch-ranking-ride4-20261130.md`.
+  - **Not better than ride 2 at street level.** Frames ≥34 ms a minute 122 → 158; long-frame time 8.7 → 12.4 s a minute.
+  - The fixed causes fell per call (publish share 12.9 → 7.6 %, features-set p50 10.6 → 3.8 ms, no tree rebuilds).
+  - Every frame phase was uniformly 20–30 % slower (median main thread 6.7 → 8.5 ms, submit included). The Mac was shared with gates and Playwright runs (load 29 at 14:00).
+  - No cause is above 8 %.
+  - David: "I want this to be responsive quickly". The first minutes after load are the bar, so we no longer ask for presses after 3 minutes.
+  - Machine-load field: merged (`lane/hitch-pressure-20261130`, dump v3). The dump carries Compute Pressure 'cpu' states (nominal/fair/serious/critical, stored on change) and a main-thread steal probe: 4 samples a second, our own frame time subtracted, per-second median and max. It also records `hardwareConcurrency`. `decode-hitch-dump` prints a `machine:` line; v1/v2 dumps still decode.
+  - Next: one ride with lanes and gates paused, then bases-baked cadence and the landmark-add (98 ms) and baked-install (136 ms) spikes.
+- **David's third H ride (2026-11-30 late morning, 50c7a04329; "recorded some hitches"):** ranking in `docs/handoffs/hitch-ranking-ride3-20261130.md`.
+  - Nine dumps, one load, no press past 3 minutes.
+  - The ride was 95 % aerial, so it does not test the ride-2 street fixes.
+  - From the air: 95 frames ≥33 ms a minute, and 4.8 s of long frames a minute.
+  - Leading causes:
+    1. Trees: 16 % marked, about 28 % with the unmarked `inventory-trees` idle callbacks. The trees-by-cell change covers street level only.
+    2. Ground slices: 14 %, p90 7 ms, max 118 ms.
+  - Trees from the air by cell: merged (`lane/hitch-aerial-trees-20261130`, `?treesAerialCells=0`). This fixes David's "all the trees disappear at once": the street/air path swap dropped the old set for 2 frames at every aerial crossing. It was new since 51810456f0, the trees-tiles merge. Any whole replacement is now handed off until the new set draws.
+    - Harness (centre, tilt 20, 3 interleaved pairs): tree-rebuild p90 4.1–4.9 → 1.2–1.3 ms, max 51–193 → 10–14 ms, tree share 5.8–6.4 % → 1.2–1.6 %, frames ≥34 ms a minute 266–295 → 242–244.
+    - **Confirm on David's next aerial dumps.** A cells reset (rose zoom, canopy switch, notch-3 thinning) still re-places up to 1,500 trees in one frame (`cells` max 9–14 ms).
+  - Ground slices from the air: merged (`lane/hitch-aerial-ground-20261130`, `?groundSlices=0`). The way-deck claim test walked every footprint per station (slices of 112–144 ms); it now uses boxed footprints, cached bridge decodes and crossing streets converted lazily. Over 3 aerial pairs: ground-slice ms −34 %, p90 6.6 → 3.5 ms, frames ≥50 ms −10 %. Left: `waydecks-survey` (`surveyDeckEdges`, 20–27 ms per profile; split by station range next) and `parse:osm` (up to ~80 ms, cannot be split on the page; parse in the pool).
+  - "Roads pop in late, water first" (David, ride 3): **not a regression**. Against 0bf3db16fa, ask→install latency (p50 about 0.9 s) and catch-up are the same, and nothing shares the ground's install budget. What he sees is the 3x3 filling over 1–3 s after a start, and the far ring (water, no roads) from the air. A faster 3x3 fill would be its own lane if he wants it.
+  - Next ride: street and air, with H past 3 minutes.
+- **David's second H ride (2026-11-30 morning; "does feel smoother but still tons of hitches"):**
+  - Ranking: `docs/handoffs/hitch-ranking-ride2-20261130.md`. 5 dumps on 42c010b, which has both fixes. One load; every press is within 100 s of it, so steady riding is still not covered. No machine-load field exists in production dumps.
+  - Against ride 1:
+    - frames ≥34 ms a minute: 250 → 122;
+    - long-frame ms a minute: 18.3 → 8.7 s;
+    - tree rebuilds' share: 21 % → 0.6 % (the trees change is confirmed);
+    - the governor held notch 0 and dpr 2 throughout.
+  - Now leading, as shares of long-frame time:
+    1. building-tile publish (`features-set` and `detail-regroup`, whole-set `setFeaturesNow`, plus the streamer's unmarked rAF flush and style): 16.5 % marked, about 30 % with the unmarked part;
+    2. `label-place`: 7.8 %;
+    3. `bases-baked` slices: 5.3 %, tied with one 267 ms GC.
+  - Lanes running:
+    - `lane/hitch-tiles-publish-20261130`, merged: `tiles-publish` marks (style/flush/deliver; kind bit 31, the last free bit, so the next kind needs a wider mask) plus a per-tile publish (`segmentedGrouping.ts`; `?tilesPublish=0` turns it off). At David's scale (`free-ride-hitches --route centre`, about 33 k resident buildings) over 3 interleaved pairs: the publish share of long-frame time fell from 2.9–4.4 % to 0.7–1.0 %, features-set p50 from about 7 to 2 ms, and deliver from 6.5 to 1.7 ms. Whole-frame rates were mixed under load. Left: the features-set and detail-regroup p90 is still 5–7 ms (context recompute for changed groups, chunk drop/fade). The harness shows a smaller publish share (about 4 %) than David's ride (16.5 %); confirm on his next dump. Cold routes hold about 3 k buildings and cannot show publish work.
+    - `lane/hitch-labels-20261130`, merged: POI occlusion is now tested in the placement pass (`?labelOcclusionInline=0` restores the old rounds), with identical labels. label-place p90 fell 10–27 % and label ms a minute fell 7–17 % over 4 interleaved pairs at 1x and 4x CPU. Frames ≥34 ms did not move measurably at the harness share. Inline runs read larger single maxima (41–101 ms against 19 ms at 4x), unattributed and probably GC in the label slot: **watch label-place max on David's next dump**. Left: in-frame occlusion re-index spikes of 10–18 ms at 4x (slicing them showed nothing, so it was dropped), and caching sightlines while the eye moves only a few metres. `free-ride-hitches --cpu N` matches David's label costs at 4x.
+    - Each is to be proven on `perf:free-ride-hitches` with an off switch, or reverted.
+  - Next ride: press H at least 3 minutes after a load.
 
 ## Ground checks build each cell once, landmark labels on their buildings (2026-12-22)
 

@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Two front doors found",
+      "text": "Prins Hendrikkade 168 has its front door and garage doors, and the grey blocks that stood in front of it and its neighbours are gone. Herengracht 474 has its brown front door. We checked 19 canal fronts without a door against street photos: most of them really have none.",
+      "where": [
+        4.9095,
+        52.37192
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-doors-hendrikkade-before.jpg",
+          "alt": "A brown canal house with two small basement windows and grey blocks in front of it",
+          "caption": "Prins Hendrikkade 168 — Before",
+          "guard": {
+            "target": [
+              0.36,
+              0.4,
+              0.28,
+              0.25
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-doors-hendrikkade-after.jpg",
+          "alt": "The same house with a front door and two garage doors",
+          "caption": "Prins Hendrikkade 168 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Canal houses get their own fronts back",
       "text": "On the Bloemgracht and the Kloveniersburgwal, two rows of canal houses had their fronts the wrong way round: gables and shop windows sat on the neighbours, and some walls had no window at all. Every front is on its own house again. Twelve other hand-made blocks got back doors and windows that had gone missing, such as a front door on the Singel.",
       "where": [

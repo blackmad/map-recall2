@@ -23,7 +23,7 @@ import source from './prins-hendrikkade-162-170-footprints.json';
  *  - 166 (12.54..18.72): charcoal, three bays on four storeys, a white attic with two small lights, the round-headed middle
  *    light and a curved crest;
  *  - 167 (18.72..23.41): the neck gable with white claws and crown, the round-arched door case on the west bay;
- *  - 168 (23.41..28.21): brown brick, three bays, a grey basement, the white cornice with rosettes;
+ *  - 168 (23.41..28.21): brown brick, three bays, a grey ground storey with its door and garage doors, the white cornice with rosettes;
  *  - 169, 170 (28.21..37.49): brown brick, two bays each, a grey basement, white cornices at 15.4.
  * Roofs: one per house (`houseShells`). Not drawn: lamps, the hoist hooks, the carving of the neck gable and the crest.
  */
@@ -160,11 +160,12 @@ export function buildPrinsHendrikkade162170(_w: number, _d: number, b: BuildingT
           ...cells([k167[1]], 1.4, [[5.85, 7.9], [8.6, 10.3], [11.1, 12.7]], SASH(2, 2)),
         ],
       },
-      { // 168: brown brick over a grey basement, three bays
+      { // 168: brown brick over a grey ground storey: the front door on the east side, two garage doors beside it (b_20250108_1041_Track12_Sphere_00013)
         s: [23.41, 28.21],
-        bands: [[2.4, C.base], [99, C.b168]],
+        bands: [[2.9, C.base], [99, C.b168]],
         wins: [
-          ...cells(k168, 1.0, [[0.4, 1.9]], DOOR(C.dark)),
+          {s: 25.2, w: 2.3, y: [0.05, 2.25], o: DOOR(C.dark, undefined, 2)},
+          {s: 27.45, w: 0.8, y: [0.05, 2.25], o: DOOR(C.dark)},
           ...cells(k168, 1.0, [[3.2, 5.9]], SASH(2, 3)),
           ...cells(k168, 1.0, [[6.9, 9.2], [10.2, 11.9], [12.9, 14.1]], SASH(2, 2)),
         ],
@@ -213,13 +214,13 @@ export function buildPrinsHendrikkade162170(_w: number, _d: number, b: BuildingT
       // the door case's round arch over the fanlight
       poly(tools, F.f, m(k167[0]), 4.2, Array.from({length: 13}, (_, k) => { const a = Math.PI * k / 12; return [0.7 * Math.cos(a), 0.7 * Math.sin(a)] as [number, number]; })
         .concat(Array.from({length: 13}, (_, k) => { const a = Math.PI * (12 - k) / 12; return [0.48 * Math.cos(a), 0.48 * Math.sin(a)] as [number, number]; })), 0.12, C.stone, 0);
-      // 168: grey basement, the cornice with rosettes; 169-170: white cornices; stoops
+      // 168: the cornice with rosettes; 169-170: white cornices; the stoops of 165 and 167 (168-170 have none, and no door on the quay at 169-170)
       longBand(tools, F, m(28.21), m(23.41), 14.8, 16.0, 0.1, C.stone);
       for (const t of [24.0, 25.2, 26.6, 27.8]) slab(tools, F.f, m(t), 15.2, 0.35, 0.35, 0.1, C.slate, 0.1);
       longBand(tools, F, m(28.21), m(23.41), 16.0, 16.3, 0.4, C.stone);
       longBand(tools, F, m(37.49), m(28.21), 14.6, 15.2, 0.1, C.stone);
       longBand(tools, F, m(37.49), m(28.21), 15.2, 15.5, 0.4, C.stone);
-      for (const t of [k165[3], k167[0], k168[0], k169[0], k170[0]]) slab(tools, F.f, m(t), 0, 1.6, t === k165[3] || t === k167[0] ? 1.3 : 2.3, 1.2, C.base, 0);
+      for (const t of [k165[3], k167[0]]) slab(tools, F.f, m(t), 0, 1.6, 1.3, 1.2, C.base, 0);
     },
   });
 

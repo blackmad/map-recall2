@@ -10429,14 +10429,14 @@
   }
  },
  "prins-hendrikkade-162-170": {
-  "sourceHash": "070283ba87bbbbd7",
+  "sourceHash": "f063e5e42d8cc120",
   "buildVersion": 2,
-  "bytes": 47812,
-  "triangles": 2557,
+  "bytes": 47396,
+  "triangles": 2519,
   "lod2": {
-   "sourceHash": "070283ba87bbbbd7",
+   "sourceHash": "f063e5e42d8cc120",
    "buildVersion": 6,
-   "bytes": 14268,
+   "bytes": 14296,
    "triangles": 479,
    "cap": 480
   }
@@ -10656,14 +10656,14 @@
   }
  },
  "herengracht-464-474": {
-  "sourceHash": "e65a9c0b0d924239",
+  "sourceHash": "d59a7af152a37cfd",
   "buildVersion": 2,
-  "bytes": 55920,
-  "triangles": 2913,
+  "bytes": 57280,
+  "triangles": 2918,
   "lod2": {
-   "sourceHash": "e65a9c0b0d924239",
+   "sourceHash": "d59a7af152a37cfd",
    "buildVersion": 6,
-   "bytes": 13788,
+   "bytes": 14192,
    "triangles": 399,
    "cap": 400
   }

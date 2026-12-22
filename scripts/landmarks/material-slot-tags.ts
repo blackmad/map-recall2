@@ -949,6 +949,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     glass: {slot: 'glass', why: 'window glass'},
   },
   'herengracht-464-474': {
+    copper: {slot: 'door', measured: '#4a2a1f', why: 'brown front door of 474 (TMX7316010203-000714_pano_0001_001994, May 2018)'},
     bronze: {slot: 'stone', measured: '#8a8578', why: 'weathered sandstone front of Herengracht 474 (b_20241203_0939_Track01_Sphere_00154, December 2024 across the canal)'},
     brick: {slot: 'brick', measured: '#6a4438', why: 'red-brown brick of 472 (b_20241203_0939_Track01_Sphere_00161, December 2024 across the canal)'},
     red: {slot: 'brick', measured: '#4f4440', why: 'dark brown brick of 470 (same view)'},
