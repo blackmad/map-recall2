@@ -1,5 +1,25 @@
 # Canal Recall — what is built
 
+## Fronts turned round, lost openings back, one look for a building over a street (2026-12-22)
+
+- **Two canal blocks wore their fronts back to front.** Kloveniersburgwal 29-39 and Bloemgracht 63-87 wrote all their 23 measured fronts from right
+  to left. The kit laid each wall from the far end, so most windows and doors fell past it and were dropped without a word: a black house on the
+  Kloveniersburgwal had no window at all, and gables and shop fronts sat on the neighbours. `hand-block-kit.ts` `turnedFront` reads such a front along
+  its wall. All 96 hand-made blocks were run through it: no other has the fault. 22 of the 23 fronts now sit on their wall; Bloemgracht's w05-70 faces
+  a wall that looks the other way and is still unused.
+- **48 openings in 13 blocks** stood exactly on a band line (a stoop door on the plinth, a sash on a string course) and were dropped for want of 5 cm
+  of wall under them, a front door of singel-20-34 (w05-123) among them. `clearOfFoot` lifts them clear. Measured fronts only; a grid row is drawn as before.
+- **Six walls in the same two blocks** stayed blank shell because an end leans 6 cm or carries a corner where a lower roof meets it. A wall that a
+  measured front claims may now do both (`wallInfo`, `measured`); applied to every wall it would have changed a dozen models nobody had looked at.
+- **The door count** (`HAND_BLOCK_DOORLESS_LOG=1`) knows a door at the top of a stoop.
+- **A building with a street through it** is cut into pieces: its sides and the deck over the street. Each piece took its own street level, wall
+  colour, windows and roof. Of the city's 466, 84 stood with pieces more than 0.3 m apart, 118 in more than one wall colour, and 286 would plan a
+  roof per piece. Now they share the highest level among the larger ground pieces (`placement.ts` `pieceBase`; 8 are left, decks that keep their
+  headroom over a higher street), and the smaller pieces wear the largest one's walls and windows (`pieceLook.ts`): one building is left in two
+  colours, a described one. No roof is planned on a piece. A piece in another world cell takes its level once that cell is there.
+- **Corner pilasters** were dropped where a wide window left less than their 0.42 m of brick, often at one end of a front only. They narrow to what
+  is there, down to 0.2 m (`pilasterFit`): 649 houses on tiles 8413/5384 and 8414/5383 have them, 437 before.
+
 ## Ground checks build each cell once, landmark labels on their buildings (2026-12-22)
 
 - **Checks.** A 1 km ground cell takes about 15 s to build, and three checks built the same ones again and again.

@@ -7115,16 +7115,16 @@
   }
  },
  "klapmutsenveem-30": {
-  "sourceHash": "12ead2f0f3c5aca3",
+  "sourceHash": "77de544547f5f453",
   "buildVersion": 3,
-  "bytes": 262584,
-  "triangles": 19774,
+  "bytes": 263000,
+  "triangles": 19803,
   "far": true,
   "lod2": {
-   "sourceHash": "12ead2f0f3c5aca3",
+   "sourceHash": "77de544547f5f453",
    "buildVersion": 6,
-   "bytes": 24428,
-   "triangles": 1499
+   "bytes": 24536,
+   "triangles": 1500
   }
  },
  "depot-scheepvaartmuseum": {
@@ -8041,16 +8041,16 @@
   }
  },
  "zaandammerplein-blok-a-oost": {
-  "sourceHash": "ecaf2982dedd1d91",
+  "sourceHash": "e9371f43685886be",
   "buildVersion": 3,
-  "bytes": 161700,
-  "triangles": 11311,
+  "bytes": 161944,
+  "triangles": 11335,
   "far": true,
   "lod2": {
-   "sourceHash": "ecaf2982dedd1d91",
+   "sourceHash": "e9371f43685886be",
    "buildVersion": 6,
-   "bytes": 16232,
-   "triangles": 576,
+   "bytes": 16292,
+   "triangles": 579,
    "cap": 600
   }
  },
@@ -9555,28 +9555,28 @@
   }
  },
  "kloveniersburgwal-29-39": {
-  "sourceHash": "2577391977e7a95c",
+  "sourceHash": "e5e8332be45f0a61",
   "buildVersion": 2,
-  "bytes": 80484,
-  "triangles": 4708,
+  "bytes": 91756,
+  "triangles": 5537,
   "lod2": {
-   "sourceHash": "2577391977e7a95c",
+   "sourceHash": "e5e8332be45f0a61",
    "buildVersion": 6,
-   "bytes": 16812,
+   "bytes": 16708,
    "triangles": 599,
    "cap": 600
   }
  },
  "bloemgracht-63-87": {
-  "sourceHash": "011c0a656c39672d",
+  "sourceHash": "f9e6c4b7add5e0c0",
   "buildVersion": 2,
-  "bytes": 58824,
-  "triangles": 3098,
+  "bytes": 64480,
+  "triangles": 3561,
   "lod2": {
-   "sourceHash": "011c0a656c39672d",
+   "sourceHash": "f9e6c4b7add5e0c0",
    "buildVersion": 6,
-   "bytes": 17080,
-   "triangles": 595,
+   "bytes": 17076,
+   "triangles": 598,
    "cap": 600
   }
  },
@@ -9594,28 +9594,28 @@
   }
  },
  "oudezijds-voorburgwal-92-160": {
-  "sourceHash": "8b8443a859b09c85",
+  "sourceHash": "24f3fb08f478f2d9",
   "buildVersion": 2,
-  "bytes": 47060,
-  "triangles": 2152,
+  "bytes": 47708,
+  "triangles": 2198,
   "lod2": {
-   "sourceHash": "8b8443a859b09c85",
+   "sourceHash": "24f3fb08f478f2d9",
    "buildVersion": 6,
-   "bytes": 17572,
-   "triangles": 595,
+   "bytes": 17556,
+   "triangles": 596,
    "cap": 600
   }
  },
  "herengracht-411-435": {
-  "sourceHash": "50d52b64c38e5313",
+  "sourceHash": "bd9d3f2f63655f1a",
   "buildVersion": 2,
-  "bytes": 43616,
-  "triangles": 2024,
+  "bytes": 43792,
+  "triangles": 2039,
   "lod2": {
-   "sourceHash": "50d52b64c38e5313",
+   "sourceHash": "bd9d3f2f63655f1a",
    "buildVersion": 6,
-   "bytes": 21396,
-   "triangles": 790
+   "bytes": 21596,
+   "triangles": 800
   }
  },
  "herengracht-491-505": {
@@ -10269,15 +10269,15 @@
   }
  },
  "prins-hendrikkade-171-175": {
-  "sourceHash": "3e67c3e1d9ab7999",
+  "sourceHash": "ff6155592b2740ef",
   "buildVersion": 2,
-  "bytes": 40208,
-  "triangles": 1768,
+  "bytes": 40368,
+  "triangles": 1778,
   "lod2": {
-   "sourceHash": "3e67c3e1d9ab7999",
+   "sourceHash": "ff6155592b2740ef",
    "buildVersion": 6,
-   "bytes": 14664,
-   "triangles": 479,
+   "bytes": 14728,
+   "triangles": 480,
    "cap": 480
   }
  },
@@ -10380,15 +10380,15 @@
   }
  },
  "singel-20-34": {
-  "sourceHash": "2df5889edf125424",
+  "sourceHash": "3fcf4e17fbc1f97d",
   "buildVersion": 2,
-  "bytes": 99376,
-  "triangles": 5732,
+  "bytes": 99520,
+  "triangles": 5743,
   "lod2": {
-   "sourceHash": "2df5889edf125424",
+   "sourceHash": "3fcf4e17fbc1f97d",
    "buildVersion": 6,
-   "bytes": 13376,
-   "triangles": 300,
+   "bytes": 13396,
+   "triangles": 302,
    "cap": 290
   }
  },
@@ -10496,15 +10496,15 @@
   }
  },
  "westermarkt-1-17": {
-  "sourceHash": "adb54d26f1b7b65f",
+  "sourceHash": "3b2946c1bbef15e6",
   "buildVersion": 2,
-  "bytes": 61044,
-  "triangles": 2705,
+  "bytes": 61288,
+  "triangles": 2742,
   "lod2": {
-   "sourceHash": "adb54d26f1b7b65f",
+   "sourceHash": "3b2946c1bbef15e6",
    "buildVersion": 6,
-   "bytes": 15004,
-   "triangles": 353,
+   "bytes": 15056,
+   "triangles": 355,
    "cap": 360
   }
  },
@@ -10522,12 +10522,12 @@
   }
  },
  "brede-school-kinkerbuurt": {
-  "sourceHash": "6488206b888009e8",
+  "sourceHash": "7fb3c420f42e9a57",
   "buildVersion": 2,
   "bytes": 47384,
   "triangles": 2390,
   "lod2": {
-   "sourceHash": "6488206b888009e8",
+   "sourceHash": "7fb3c420f42e9a57",
    "buildVersion": 6,
    "bytes": 10992,
    "triangles": 350,
@@ -10627,15 +10627,15 @@
   }
  },
  "prinsengracht-791-807": {
-  "sourceHash": "a8973d570bfa82ea",
+  "sourceHash": "2aa7b0c4adf31086",
   "buildVersion": 2,
-  "bytes": 60344,
-  "triangles": 2739,
+  "bytes": 62016,
+  "triangles": 2873,
   "lod2": {
-   "sourceHash": "a8973d570bfa82ea",
+   "sourceHash": "2aa7b0c4adf31086",
    "buildVersion": 6,
-   "bytes": 33420,
-   "triangles": 1509,
+   "bytes": 14772,
+   "triangles": 400,
    "cap": 400
   }
  },
@@ -10679,18 +10679,11 @@
   }
  },
  "jan-swammerdam-complex": {
-  "sourceHash": "22d5eaeacce28d4b",
+  "sourceHash": "b4e19d599c995638",
   "buildVersion": 3,
-  "bytes": 208424,
-  "triangles": 12942,
-  "far": true,
-  "lod2": {
-   "sourceHash": "22d5eaeacce28d4b",
-   "buildVersion": 6,
-   "bytes": 16272,
-   "triangles": 558,
-   "cap": 400
-  }
+  "bytes": 210608,
+  "triangles": 13142,
+  "far": true
  },
  "reade-overtoom-283": {
   "sourceHash": "4a5809b36136a8a9",
@@ -10800,16 +10793,16 @@
   }
  },
  "kromme-waal-9-38": {
-  "sourceHash": "69b341ad71f1a03c",
+  "sourceHash": "0e73f2c032a4446c",
   "buildVersion": 3,
-  "bytes": 139556,
-  "triangles": 8414,
+  "bytes": 139852,
+  "triangles": 8432,
   "far": true,
   "lod2": {
-   "sourceHash": "69b341ad71f1a03c",
+   "sourceHash": "0e73f2c032a4446c",
    "buildVersion": 6,
-   "bytes": 19792,
-   "triangles": 597,
+   "bytes": 19180,
+   "triangles": 568,
    "cap": 600
   }
  },
@@ -11327,15 +11320,15 @@
   }
  },
  "kinkerstraat-227": {
-  "sourceHash": "26dcb38f6995fdc7",
+  "sourceHash": "c7b53628855070b0",
   "buildVersion": 2,
-  "bytes": 83380,
-  "triangles": 4827,
+  "bytes": 84036,
+  "triangles": 4882,
   "lod2": {
-   "sourceHash": "26dcb38f6995fdc7",
+   "sourceHash": "c7b53628855070b0",
    "buildVersion": 6,
-   "bytes": 12608,
-   "triangles": 393,
+   "bytes": 12644,
+   "triangles": 395,
    "cap": 400
   }
  },

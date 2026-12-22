@@ -15393,6 +15393,21 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     }
     return out;
   }
+  var PILASTER_M = 0.42;
+  var PILASTER_MIN_M = 0.2;
+  var PILASTER_CAP_M = 0.05;
+  var PILASTER_CLEAR_M = 0.03;
+  function pilasterFit(c, x) {
+    const a0 = Math.max(0, Math.min(c.f.len - PILASTER_M, x - PILASTER_M / 2)), a1 = a0 + PILASTER_M, mid = (a0 + a1) / 2;
+    let lo = -Infinity, hi = Infinity;
+    for (let k = 0; k < c.layout.storeys; k++) for (const w of windowSpans(c, k)) {
+      if (w.x < mid) lo = Math.max(lo, w.x + w.hw);
+      else hi = Math.min(hi, w.x - w.hw);
+    }
+    if (a0 - PILASTER_CAP_M >= lo && a1 + PILASTER_CAP_M <= hi) return { a0, a1, cap: PILASTER_CAP_M };
+    const b0 = Math.max(a0, lo + PILASTER_CLEAR_M), b1 = Math.min(a1, hi - PILASTER_CLEAR_M);
+    return b1 - b0 >= PILASTER_MIN_M ? { a0: b0, a1: b1, cap: PILASTER_CLEAR_M / 2 } : null;
+  }
   var ROW_FRAME_M = 0.07;
   function doorSpan(c) {
     return doorSpans(c)[0] ?? null;
@@ -16675,9 +16690,11 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       const hex3 = pilasterHex(c, r < 0.6 ? WHITE : STONE), z0 = storeyZ(c, 0) - 0.15, z1 = c.top - 0.45;
       const xs = pilasterRunXs(c.f.len >= 9 && r < 0.3 ? pierXs(c) : [0, c.f.len], c.runStart, c.runEnd);
       for (const x of xs.slice(0, 6)) {
-        const a0 = Math.max(0, Math.min(c.f.len - 0.42, x - 0.21)), a1 = a0 + 0.42;
+        const fit = pilasterFit(c, x);
+        if (!fit) continue;
+        const { a0, a1, cap } = fit;
         s.box(c.f, a0, a1, 0, 0.1, z0, z1, hex3, true);
-        s.box(c.f, a0 - 0.05, a1 + 0.05, 0, 0.16, z1, z1 + 0.18, hex3, true);
+        s.box(c.f, a0 - cap, a1 + cap, 0, 0.16, z1, z1 + 0.18, hex3, true);
       }
     } },
     { id: "brick-fins", styles: ["school"], p: 0.35, wide: true, street: true, build: (c, s) => {

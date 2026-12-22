@@ -65,6 +65,23 @@ export function windowSpans(c: ExtraContext, s: number): Span[] {
   }
   return out;
 }
+/** A pilaster's width, the least it narrows to, how far its capital stands out each side, and its distance to a window (m). */
+const PILASTER_M = 0.42, PILASTER_MIN_M = 0.2, PILASTER_CAP_M = 0.05, PILASTER_CLEAR_M = 0.03;
+/**
+ * The pilaster at `x` along the wall: 0.42 m wide, narrowed to the brick the upper windows leave beside it. Its full
+ * width reached their glass on 32 of 445 walls of four centre tiles and the whole pilaster was dropped, one end of the
+ * front without its partner. Null under 0.2 m of brick.
+ */
+export function pilasterFit(c: ExtraContext, x: number): { a0: number; a1: number; cap: number } | null {
+  const a0 = Math.max(0, Math.min(c.f.len - PILASTER_M, x - PILASTER_M / 2)), a1 = a0 + PILASTER_M, mid = (a0 + a1) / 2;
+  let lo = -Infinity, hi = Infinity;
+  for (let k = 0; k < c.layout.storeys; k++) for (const w of windowSpans(c, k)) {
+    if (w.x < mid) lo = Math.max(lo, w.x + w.hw); else hi = Math.min(hi, w.x - w.hw);
+  }
+  if (a0 - PILASTER_CAP_M >= lo && a1 + PILASTER_CAP_M <= hi) return { a0, a1, cap: PILASTER_CAP_M };
+  const b0 = Math.max(a0, lo + PILASTER_CLEAR_M), b1 = Math.min(a1, hi - PILASTER_CLEAR_M);
+  return b1 - b0 >= PILASTER_MIN_M ? { a0: b0, a1: b1, cap: PILASTER_CLEAR_M / 2 } : null;
+}
 /** The frame width a widened row window keeps inside its share (m). */
 const ROW_FRAME_M = 0.07;
 /** The front door of this wall, if it has one. */
@@ -1533,9 +1550,10 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
     // pilasterRunEnds (shopVerticals.ts, note efe909ed): none at a facet joint in mid-run.
     const xs = pilasterRunXs(c.f.len >= 9 && r < 0.3 ? pierXs(c) : [0, c.f.len], c.runStart, c.runEnd);
     for (const x of xs.slice(0, 6)) {
-      const a0 = Math.max(0, Math.min(c.f.len - 0.42, x - 0.21)), a1 = a0 + 0.42;
+      const fit = pilasterFit(c, x); if (!fit) continue;
+      const { a0, a1, cap } = fit;
       s.box(c.f, a0, a1, 0, 0.1, z0, z1, hex, true);
-      s.box(c.f, a0 - 0.05, a1 + 0.05, 0, 0.16, z1, z1 + 0.18, hex, true);
+      s.box(c.f, a0 - cap, a1 + cap, 0, 0.16, z1, z1 + 0.18, hex, true);
     }
   } },
   { id: 'brick-fins', styles: ['school'], p: 0.35, wide: true, street: true, build: (c, s) => {

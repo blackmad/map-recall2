@@ -378,9 +378,11 @@ export function buildBloemgracht6387(_w: number, _d: number, b: BuildingTools) {
   const zoneForWall = (w: {n: P2; cx: number; cz: number; len: number; yb: number; yt: number}): Zone | null => {
     if (isPlain(w)) return null;
     const baseWall: Col = w.cx < -8 ? C.brick : C.red;
+    // Bloemgracht 87's court side: its third row stood three quarters behind the next wall (openings gate)
+    const courtSide = w.n[0] < -0.9 && w.cx > -3 && w.len > 9;
     return {
       bands: [[99, baseWall]],
-      rows: [R1, R2, ...(w.yt > 12.2 ? [R3] : [])].map(y => ({y, pitch: 2.7, w: 1.00, o: {...SASH(2), depth: 0.10}})),
+      rows: [R1, R2, ...(w.yt > 12.2 && !courtSide ? [R3] : [])].map(y => ({y, pitch: 2.7, w: 1.00, o: {...SASH(2), depth: 0.10}})),
     };
   };
 

@@ -701,9 +701,10 @@ closer camera and the arrival card in the overlay", "Delivery round v0"). Left, 
   kloveniersburgwal-117-143, kloveniersburgwal-29-39, kromme-waal-9-38, oudezijds-voorburgwal-92-160, geldersekade-3-55,
   nieuwe-herengracht-181-235, prins-hendrikkade-162-170, brede-school-kinkerbuurt. Several look like real stone storeys
   or base slabs, not bands (herengracht-411-435's ashlar basement stays): check that before a lane.
-- **Doorless fronts.** `HAND_BLOCK_DOORLESS_LOG=1` finds 100 numbered-address segments without an entrance (heaviest:
-  kloveniersburgwal-29-39, singel-20-34, reade-overtoom-283, prins-hendrikkade-162-170, herengracht-464-474,
-  bloemgracht-63-87). Read them; make the log a warning in `audit:glb` once the count is down.
+- **Doorless fronts.** `HAND_BLOCK_DOORLESS_LOG=1` names 80 measured segments without an entrance in 33 blocks (2026-12-22, doors on a stoop counted;
+  westerdoksdijk-215, hoofdweg-kramer, cooperatiehof and the zaandammerplein blocks draw their doors another way). Side and back walls are among them.
+  On a canal and worth a look at the photo first: prins-hendrikkade-162-170 (5), herengracht-464-474 (4), singel-20-34 (3), kromme-waal-9-38 (3),
+  geldersekade-2-16 (3), bloemgracht-121-129 (3), kloveniersburgwal-29-39 (3).
 - **Band-cut opt-outs** to photo-check: driekoningenstraat-1-17 rustica, brede-school-kinkerbuurt glass halls,
   Leliman Tugela frieze windows.
 - **FSQ adds set aside at second-sources** (P3): 1,559 `addsOnOsmPand` are treated as the same place as the OSM shop;
@@ -897,8 +898,7 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
   - A generic 1860–1914 front among canal houses draws large panes where its neighbours have small-paned sashes:
     the one pose of ten the blind judge gave to the old draw (`canal-front-row`, twice). A glazing-bar variant for
     fronts in the canal belt is the candidate; no rule made on one pose.
-  - Corner pilasters (408 on four census tiles), rusticated plinths (204) and door lanterns (13) are dropped where
-    the wider windows reach them, instead of the window stopping at the pier.
+  - Door lanterns (3 of 281 on four centre tiles) are dropped where a wide window stands on both sides of the door.
   - The window flags change the storey height on most walls by a little: the eaves band
     (`threeBuildingMesh.ts` 1340–1342, from the wall-mesh lane) is sized from the drawn window's head and sill, and
     the storeys share what is left. Tile 8413/5385: 2,739 of 3,656 pands, median 2.0 cm, 90th percentile 6.1 cm, max
@@ -939,8 +939,6 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
       - frame and fix 60 of 1,580 bridge decks whose ends float;
       - reconcile `height` against 3DBAG ridge and eaves (10 % of drawn tops are more than 2 m high, 8 % more than 2 m low);
       - the four OSM buildings at the 3 m base cap;
-      - buildings with a street through them (`passage:` pieces): each piece stands on its own base, so 88 of 457 are stepped by more than 0.3 m, the
-        worst 3 m (pand 0363100012253919). One base per building, and the deck must keep its headroom over the street.
   - **Load stretch:** merged 24639a9120, off with `?loadSlice=0`; ground and trees are on by default, bases opt-in with `?loadSlice=all`.
     - **Slices:** ground slices over 8 ms per load window fell from 21–29 to 3–7. Waydecks-chains is now 2.5 ms for 150 pieces, down from 97 ms (the `joinChains` scan was cubic). The tree cell max fell from 6–36 ms to about 3–5 ms.
     - **Frames ≥34 ms a minute in the load window:** 89 off, 85 on. That is inside the noise, and every run was above the 6 ms steal rule, so no frame gain is claimed until David rides it.

@@ -23,7 +23,7 @@
  */
 
 /** The lift constants (OKLab L, 0..1). Measured on the easy-houses set and Kinkerstraat 244-332 (docs/house-line.md §1). */
-export const SPEC_WALL_LIFT = { k: 0.2, minL: 0.34, maxL: 0.93, chroma: 2.4, maxC: 0.12, hue: { pull: 0.5, toward: 40, warm: [20, 85], capAt: [45, 70], capC: [0.12, 0.06] }, neutralC: [0.015, 0.03], coolKeep: 0.35, darkL: [0.38, 0.46], darkGain: 0.35, darkLift: [0.3, 0.5], paleL: [0.65, 0.72], paint: { c0: 0.01, c1: 0.018, l0: 0.45, l1: 0.6 } } as const;
+export const SPEC_WALL_LIFT = { k: 0.2, minL: 0.34, maxL: 0.93, hue: { pull: 0.5, toward: 40, warm: [20, 85], capAt: [45, 70], capC: [0.12, 0.06] }, coolKeep: 0.35, darkLift: [0.3, 0.5], paint: { c0: 0.01, c1: 0.018, l0: 0.45, l1: 0.6 } } as const;
 /**
  * How much of the lift a reading takes: all of it, except a dark neutral (black or charcoal paint), which takes none.
  * The readings are normalised to the crop's white trim (measureFacade's light-trim rule), so a painted black front

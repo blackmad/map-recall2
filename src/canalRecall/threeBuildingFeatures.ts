@@ -30,7 +30,8 @@ import type {SurveyedMeshBinding} from './surveyedEnvelopeMeshBinding.js';
 import type { ChunkHostOpeningConfig } from './hostWallOpenings.js';
 import { CELL_LAYER_COUNT, STYLE_DIMS, cellLayer } from './facadeCells.js';
 import { ROOF_CELL_M } from './roofCells.js';
-import { designUnitOf } from './designUnits/drawProps.js';
+import { designUnitOf, pieceOf } from './designUnits/drawProps.js';
+import { pieceDressed, pieceHosts } from './pieceLook.js';
 import { replanTerraceRoof, roofPlanForFeature, roofTrianglesForOutline, roofTrianglesForOutlineUncut, type RoofDims, type RoofPlan } from './roofMesh.js';
 import { sourceVisualRoof } from './sourceVisualRoof.js';
 import { BAY_LAYER_COUNT, BAY_STYLES, FATIH_MASONRY_LAYER, bayLayer, bayLookFor, bayPreset } from './bayLook.js';
@@ -353,7 +354,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   // Design units (`?designUnits=1`, designUnits/draw.ts): a segment member hashes every per-building prior on its
   // segment's seed and lays its bays out on its slice of the segment's frontage. Absent: `sid` is the pand id.
   // Post-war terraces outside the profiled buurten (`?terraceRows=1`, terraceRows.ts): the row's seed. Absent: the pand id.
-  const design = designUnitOf(p), sid = design ? design.seed : terraceSeedOf(p) ?? id;
+  const design = designUnitOf(p), sid = design ? design.seed : terraceSeedOf(p) ?? pieceOf(p) ?? id;
   let building: MeshBuilding;
   let archetype: string | undefined, plain: number, roofBase: number, layout: FacadeStyle, profileWall: string | undefined, spandrelAccent: string | undefined, quietGround: number | undefined, postwar: PostwarKit | undefined;
   const year = p.constructionYear === null || p.constructionYear === undefined || !Number.isFinite(Number(p.constructionYear)) ? null : Number(p.constructionYear);
@@ -1010,7 +1011,16 @@ export function buildFeatureChunk(features: readonly Feature[], look: BuildingLo
     const eligible = !b.bare && !b.industrial && !p.gardenShed && !p.utilityKiosk && (b.polygons[0]?.[0]?.length ?? 0) >= 3;
     return { id: b.id, ring: b.polygons[0]?.[0] ?? [], year: yr, heightM: b.heightM, style: b.style, wallHex: b.wallHex, ...(b.wallRun ? { wallRun: b.wallRun } : {}), authored, eligible };
   }), ORIGIN.lat) : null;
-  const builtWalls = complexOverrides?.size ? builtRaw.map(b => { const ov = complexOverrides.get(b.id); return ov ? { ...b, wallHex: ov.wallHex, ...(ov.wallRun ? { wallRun: ov.wallRun } : {}) } : b; }) : builtRaw;
+  const complexWalls = complexOverrides?.size ? builtRaw.map(b => { const ov = complexOverrides.get(b.id); return ov ? { ...b, wallHex: ov.wallHex, ...(ov.wallRun ? { wallRun: ov.wallRun } : {}) } : b; }) : builtRaw;
+  // A building cut open for a street wears one look (pieceLook.ts): its largest piece's, also from the next chunk.
+  const hosts = pieceHosts(marked, contextFeatures), hostLooks = new Map<string, MeshBuilding | null>();
+  const hostLook = (f: Feature): MeshBuilding | null => {
+    const id = String(f.properties.id);
+    let b = complexWalls.find(x => x.id === id) ?? hostLooks.get(id);
+    if (b === undefined) hostLooks.set(id, b = meshBuildingFor(f, look));
+    return b;
+  };
+  const builtWalls = hosts.size ? complexWalls.map(b => { const host = hosts.get(b.id); return host ? pieceDressed(b, hostLook(host)) : b; }) : complexWalls;
   // `shopHost` (groundFloor/unitClear.ts): a unit naming the business a pand nearby draws as its own row is that pand's.
   const built = shopHostOn() && !hostPuiOn() && builtWalls.some(b => (b.retailFront?.units?.length ?? 0) > 1) ? withoutRowedUnits(builtWalls, [...marked, ...contextFeatures]) : builtWalls;
   const layoutOnly = new Set(mode === 'rooms' || mode === 'cellRooms' ? features.filter(f => f.properties[ROOM_LAYOUT_ONLY] === true).map(f => String(f.properties.id)) : []);

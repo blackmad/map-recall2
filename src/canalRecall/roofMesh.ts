@@ -1612,6 +1612,9 @@ export function decorateRoof<T extends GeoFeature>(feature: T): T {
   // A measured eaves height is never overridden; an OSM roof shape we can draw is honoured, others left alone.
   const tagged = p.roofShape !== undefined && p.roofShape !== null && p.roofShape !== '' && p.roofShape !== 'flat';
   if (Number(p.roofEavesHeightM) > 0 || (tagged && !honouredRoofTag(p.roofShape) && !p.monumentGable)) return feature;
+  // The pieces of a building cut open for a street (buildingPassages.ts) are not outlines a roof can be planned on: each drew
+  // its own ridge, 286 of the city's 466 with a step or a gap over the street. They keep the plain lid at the building's height.
+  if (p.passage === true && !tagged && !p.monumentGable) return feature;
   const plan = decoratedRoofPlan(feature);
   if (!plan) return feature;
   // `?flatRoofs` (look/flatRoofs.ts): a mapped 'flat' is a tag, so the dice may draw only what planRoof draws for a flat

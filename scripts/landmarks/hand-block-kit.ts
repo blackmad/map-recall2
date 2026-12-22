@@ -297,7 +297,8 @@ export type ZoneRow = {y: [number, number]; pitch: number; w?: number; gap?: num
 export type Zone = {bands: [number, Col][]; rows: ZoneRow[]; wins?: Win[]; extra?: (b: BuildingTools, F: FR, w: WallGeom) => void};
 
 export type WallInfo = {i: number; f: Frame; len: number; yb: number; yt: number; cx: number; cz: number; rect: boolean; stepTop?: number; stepped?: boolean};
-export function wallInfo(src: Src, s: Surface, i: number): WallInfo | null {
+/** `measured`: a wall a measured front claims may lean 8 cm at its ends (5 otherwise) and carry a vertex part-way up an end. */
+export function wallInfo(src: Src, s: Surface, i: number, measured = false): WallInfo | null {
   const r = s.rings[0], ys = r.map(p => p[1]), yt = Math.max(...ys), yb = Math.min(...ys);
   let nx = 0, nz = 0;
   for (let k = 0; k < r.length; k++) { const a = r[k], c = r[(k + 1) % r.length]; nx += (a[1] - c[1]) * (a[2] + c[2]); nz += (a[0] - c[0]) * (a[1] + c[1]); }
@@ -313,14 +314,17 @@ export function wallInfo(src: Src, s: Surface, i: number): WallInfo | null {
   const f: Frame = {origin: [tangent[0] * t0 + n[0] * off, tangent[1] * t0 + n[1] * off], tangent, n};
   let area = 0;
   for (let k = 0; k < r.length; k++) { const c = (k + 1) % r.length; area += ts[k] * r[c][1] - ts[c] * r[k][1]; }
-  const rect = r.every((_, k) => Math.abs(ts[k] - t0) < 0.05 || Math.abs(ts[k] - t1) < 0.05)
+  const lean = measured ? 0.08 : 0.05;
+  const rect = r.every((_, k) => Math.abs(ts[k] - t0) < lean || Math.abs(ts[k] - t1) < lean)
     && Math.abs(area / 2) > 0.985 * len * (yt - yb) && r.every(p => Math.abs(p[0] * n[0] + p[2] * n[1] - off) < 0.08);
   // a stepped or sloped top over a flat foot spanning the whole wall: the rectangle up to the lowest top vertex is rebuilt,
   // the rest of the ring above it is drawn as shell (the Valkenburgerstraat fix, generalised)
   let stepTop: number | undefined;
   if (!rect && r.every(p => Math.abs(p[0] * n[0] + p[2] * n[1] - off) < 0.08)) {
     const foot = r.map((p, k) => (p[1] < yb + 0.05 ? ts[k] : null)).filter((t): t is number => t !== null);
-    const tops = r.filter(p => p[1] >= yb + 0.05).map(p => p[1]);
+    // a vertex part-way up a wall's end (a lower neighbour's roof meets it there) is no top: only the end's highest counts
+    const partWay = (k: number) => measured && r.some((q, j) => Math.abs(ts[j] - ts[k]) < 0.05 && q[1] > r[k][1] + 0.05) && (Math.abs(ts[k] - t0) < 0.05 || Math.abs(ts[k] - t1) < 0.05);
+    const tops = r.filter((p, k) => p[1] >= yb + 0.05 && !partWay(k)).map(p => p[1]);
     if (foot.length >= 2 && Math.min(...foot) < t0 + 0.05 && Math.max(...foot) > t1 - 0.05 && tops.length && Math.min(...tops) - yb > 2.5
       && risesAtBothEnds(r.map((p, k): P2 => [ts[k], p[1]]), t0, t1, yb)) stepTop = Math.min(...tops);
   }
@@ -395,8 +399,19 @@ export function facesCrossed<Fc extends {y0: number; y1: number}>(faceAt: (y: nu
   }
   return out;
 }
+/**
+ * A measured opening standing on its band's own line (a stoop door on the plinth, a sash on a string course), lifted the
+ * 5 cm a hole needs off the face's foot. It was dropped without a word: 48 openings in 13 blocks, among them the front door
+ * of singel-20-34's side front w05-123. Pure.
+ */
+export function clearOfFoot<W extends Pick<Win, 'y'>>(win: W, foot: number): W {
+  const y0 = foot + 0.05;
+  return win.y[0] < y0 && win.y[0] > foot - 0.02 && win.y[1] - y0 >= 0.6 ? {...win, y: [y0, win.y[1]]} : win;
+}
 function cut(b: BuildingTools, faceAt: (y: number) => Face, t: number, win: Win, defaults: OpenOpts, straddle = false): boolean {
-  const F = faceAt(win.y[0] + 0.01), w = win.w, edge = win.head || win.across ? -1e-6 : 0.05;
+  const F = faceAt(win.y[0] + 0.01);
+  if (straddle) win = clearOfFoot(win, F.y0);
+  const w = win.w, edge = win.head || win.across ? -1e-6 : 0.05;
   if (win.y[0] < F.y0 + 0.05 - 1e-6 || t - w / 2 < edge || t + w / 2 > F.len - edge) return false;
   // an opening over its foot face's top: a gable window (the gable carries the rest), a measured opening crossing a band line
   // (cut through every face it crosses), or dropped (a grid or zoned row)
@@ -640,6 +655,8 @@ const coping = (b: BuildingTools, w: WallInfo, c: Col) => { if (!w.stepped && w.
 
 /** A cut opening a rider could walk through: foot under 1.8 m (a stoop's top), at least 1.9 m tall (a door, a portiek, a shop pui). */
 export const isEntrance = (win: Pick<Win, 'y'>) => win.y[0] <= 1.8 && win.y[1] - win.y[0] >= 1.9;
+/** A door at the top of a stoop: a narrow, tall opening on a door's own colour, its foot above `isEntrance`'s 1.8 m. */
+export const isStoopDoor = (win: Pick<Win, 'y' | 'w' | 'o'>) => win.y[0] > 1.8 && win.y[0] <= 3.3 && win.y[1] - win.y[0] >= 1.9 && win.w <= 1.7 && ['dark', 'bronze', 'green'].includes(win.o?.back as string);
 /** Front segments that got an entrance in this build (HAND_BLOCK_DOORLESS_LOG audit, lane model-fixes-20261212). */
 const ENTERED = new Set<Seg>();
 function frontWall(b: BuildingTools, w: WallInfo, F: Front, s0: number, o: BlockOpts) {
@@ -660,7 +677,7 @@ function frontWall(b: BuildingTools, w: WallInfo, F: Front, s0: number, o: Block
       // middle hangs both leaves at the whole opening's jambs, the other pieces none
       const split = win.shutters && c - a < win.w - 1e-6 ? {shutters: undefined} : {};
       const made = cut(b, faceAt, (a + c) / 2 - s0 - p0, {...win, s: (a + c) / 2, w: c - a, o: {...win.o, ...(cols ? {cols} : {})}, ...head, ...split}, o.defaults ?? {}, F.bandCut !== false);
-      if (made && isEntrance(win)) ENTERED.add(seg);
+      if (made && (isEntrance(win) || isStoopDoor(win))) ENTERED.add(seg);
       if (win.shutters && 'shutters' in split && a <= win.s && win.s < c) drawShutters(b, faceAt(win.y[0] + 0.01), win.s - s0 - p0, win.w, win.y, win.shutters);
     }
   }
@@ -752,9 +769,23 @@ export function notchShellRing(ring: number[][], w: WallInfo, own: {F: Front; s0
   });
 }
 
+/**
+ * A front whose a and b run against its walls. Seen from the street the walls run left to right (a front's `s` does too),
+ * so its ends are swapped and its `s` kept. Two blocks (Kloveniersburgwal 29-39, Bloemgracht 63-87) had all their 23 fronts
+ * this way round: the wall started at `s` = its own length, so the kit dropped every window and door past its end unsaid.
+ */
+export function turnedFront(F: Front): Front {
+  // a wall's own direction is (n.z, -n.x): wallInfo
+  return (F.b[0] - F.a[0]) * F.n[1] - (F.b[1] - F.a[1]) * F.n[0] < 0 ? {...F, a: F.b, b: F.a} : F;
+}
+
 export function buildHandBlock(b: BuildingTools, o: BlockOpts) {
-  const {fronts} = o;
-  const raw = o.src.surfaces.map((s, i) => (s.type === 'WallSurface' ? wallInfo(o.src, s, i) : null));
+  const fronts = o.fronts.map(turnedFront);
+  const raw = o.src.surfaces.map((s, i) => {
+    const w = s.type === 'WallSurface' ? wallInfo(o.src, s, i) : null;
+    // a measured front's wall that is no rectangle and no step was left as blank shell, its openings dropped
+    return w && !w.rect && w.stepTop === undefined && frontOf(fronts, w) ? wallInfo(o.src, s, i, true) : w;
+  });
   // stepped walls: the shell keeps only the ring above the lowest top; the rectangle below is rebuilt (and, under a gable
   // opening running on through its top, notched: notchShellRing)
   const surfaces = o.src.surfaces.map((s, i) => {

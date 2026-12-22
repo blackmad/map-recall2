@@ -423,13 +423,18 @@ export function buildKloveniersburgwal2939(_w: number, _d: number, b: BuildingTo
     segs: [{
       s: [0, 4.5],
       bands: [[99, C.brick]],
+      // the house runs from the party line at s 1.03: both bays stand on it
       wins: [
-        {s: 1.35, w: 1.20, y: DG, o: DOOR()},
-        {s: 3.15, w: 1.20, y: DG, o: DOOR()},
-        ...[1.35, 3.15].flatMap(s => [R1, R2].map(y => ({s, w: 1.22, y, o: SASH(2)}))),
+        {s: 1.80, w: 1.20, y: DG, o: DOOR()},
+        {s: 3.40, w: 1.20, y: DG, o: DOOR()},
+        ...[1.80, 3.40].flatMap(s => [R1, R2].map(y => ({s, w: 1.22, y, o: SASH(2)}))),
       ],
     }],
-    extra: (tools, F) => slab(tools, F.f, 1.35, 1.65, 1.55, 3.35, 0.14, C.stone, 0.04),
+    // the cream surround of the left door: two jambs and a lintel round the opening
+    extra: (tools, F) => {
+      for (const t of [1.12, 2.48]) slab(tools, F.f, t, 0, 0.16, 2.92, 0.10, C.stone);
+      slab(tools, F.f, 1.80, 2.92, 1.65, 0.28, 0.14, C.stone);
+    },
   };
 
   const fW09: Front = {

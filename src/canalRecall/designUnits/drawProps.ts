@@ -77,8 +77,18 @@ export function segmentBayM(moduleM: number, nominalM: number): number {
   return moduleM / Math.max(1, Math.round(moduleM / nominalM));
 }
 
-/** The id every per-building prior hashes on: the segment seed for a segment member, else the pand id. */
+/**
+ * The pand a tile feature is a piece of: a tower over its podium (towerPodium.ts), or one side of a street through the
+ * building or the deck over it (buildingPassages.ts); null for a whole building.
+ */
+export function pieceOf(p: Record<string, unknown> | null | undefined): string | null {
+  return typeof p?.pand === 'string' && (p.passage === true || String(p.id ?? '').startsWith('tower:')) ? p.pand : null;
+}
+/**
+ * The id every per-building prior hashes on: the segment seed for a segment member, the pand for a piece of one (the
+ * sides and deck of a building with a street through it rolled their own colours and windows), else the feature's id.
+ */
 export function seedIdOf(p: Record<string, unknown> | null | undefined): string {
   const d = p?.designUnit as { seed?: unknown } | undefined;
-  return d && typeof d.seed === 'string' && d.seed ? d.seed : String(p?.id ?? '');
+  return d && typeof d.seed === 'string' && d.seed ? d.seed : pieceOf(p) ?? String(p?.id ?? '');
 }

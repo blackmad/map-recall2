@@ -32,7 +32,7 @@ import { buildFarBlock, farBlockCells, farBlockOf, farBlocksWithin, farRadiusM, 
 import type { OsmGroundExtract, OsmWay } from './osmGround';
 import { bridgeWayBundles, capDeckSides, deckEdgeSides, roadEdgeSides, joinChains, setDeckSides, crossingDipOn, wayDeckGroups, wayDeckProfile, wayEndWindows, wayOpeningDeck, WAY_OPENING_PAST_M, WAY_OPENING_REACH_M } from './wayDecks';
 import { pointInRing, canalMouth, mouthFacts, parapetRuns, BAND_MARGIN_M, DECK_TOP_LIFT, FRAME, RAILING, WIDEN_PAST_WATER_M, WIDTH_PROBE_M, bandCorridor, deckWidths, flatDeckBody, isFlushDeck, movableLeaves, measuredDeckBody, measuredDeckTop, movableApproaches, movableFrame, APPROACH_MAX_M, type DeckBuildInfo } from './decks';
-import { binByBase, drapeFoot, drapeRange, DRAPE_MIN_M, DRAPE_SINK_M, footprintBase, frontBase, FRONT_MAX_RAISE_M, liftRanges, standsOn } from './placement';
+import { binByBase, drapeFoot, drapeRange, DRAPE_MIN_M, DRAPE_SINK_M, footprintBase, frontBase, FRONT_MAX_RAISE_M, liftRanges, pieceBase, standsOn } from './placement';
 import { CAP_M, RAIL_VIADUCTS, STRIP_M, TOP_LIFT_M, capViaductFloor, floorZone, insideRing, planarRing, viaductMesh, type RailViaduct } from './railViaducts';
 import { routeAhead } from './route';
 import { PINNED_CROWNS, crownOverHigherEnd } from './bridgeCrowns';
@@ -1067,6 +1067,18 @@ test('standsOn: a tower takes the base of the building under it, everything else
   assert.equal(standsOn(tower, () => undefined), tower);
   assert.equal(standsOn(deck, byId), deck);
   assert.equal(standsOn(podium, byId), podium);
+});
+
+test('pieceBase: a building cut open for a street stands at one level, its deck clear of the street', () => {
+  const piece = (id: string, side: number, base: number | null | undefined, minHeight = 0) => ({ id, base, properties: { minHeight }, geometry: { type: 'Polygon', coordinates: [[[4.9, 52.3], [4.9 + side, 52.3], [4.9 + side, 52.3 + side], [4.9, 52.3 + side], [4.9, 52.3]]] } });
+  const base = (p: ReturnType<typeof piece>, all: ReturnType<typeof piece>[]) => pieceBase(p, all, f => f.base);
+  const a = piece('a', 4e-4, -1.16), b = piece('b', 3e-4, -4.04), sliver = piece('s', 4e-5, 2), deck = piece('d', 1e-4, -3.9, 4.5), high = piece('h', 1e-4, 0.5, 4.5);
+  const all = [a, b, sliver, deck, high];
+  assert.deepEqual([a, b, sliver, deck].map(p => base(p, all)), [-1.16, -1.16, -1.16, -1.16]);
+  assert.equal(base(high, all), 0.5, 'a street above the building keeps its headroom');
+  assert.equal(base(deck, [deck]), -3.9, 'no piece on the ground');
+  assert.equal(base(b, [piece('a', 4e-4, undefined), b]), undefined, 'waits for the relief');
+  assert.equal(base(piece('n', 4e-4, null), all), null);
 });
 
 test('shared-frame adapter maps the ground frame to Mercator like the facades', () => {
