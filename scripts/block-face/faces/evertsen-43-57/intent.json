@@ -656,6 +656,7 @@
  "continuity": {
   "streetLevel": "shared",
   "partyClip": true,
+  "level": [{"pands": ["0363100012120095", "0363100012126620"], "evidence": "AHN surface model: the roofs of 55 and 57 at 18.85 and 18.87 m (game heights); strip.jpg: one coping"}],
   "corniceGroups": [],
   "identical": [],
   "streetLevelPands": {

@@ -60,6 +60,34 @@ export const MEASURED_BOARDS: Readonly<Record<string, { fascia: string; letters:
   },
 };
 
+/**
+ * Chains the table drew on a black board only because nothing was known (fetch-chain-logos.ts found no logo and
+ * chain-overrides.json states no colour): read by eye on one branch's open data.amsterdam.nl panorama (CC BY 4.0),
+ * 2026-12-22. `box` in the 1400x933 thumbnail aimed at the shop (fov 60); `hex` its raw median, so a shaded white board
+ * reads grey. A dark read that is black in the light is kept black: then the row only records that the colour is known.
+ * scripts/retail-ground/check-brand-looks.ts counts the chains that still have no such source.
+ */
+export const EYE_READ_BOARDS: Readonly<Record<string, { fascia: string; letters: string; receipts: ReadonlyArray<{ pand: string; pano: string; date: string; box: readonly [number, number, number, number]; hex: string; note: string }> }>> = {
+  'rataplan': { fascia: '#ffffff', letters: '#3a3a38', receipts: [{ pand: '0363100012083416', pano: '2025_10_02_08_06_04_00397', date: '2025-10-02', box: [1040, 284, 1122, 355], hex: '#fefff9', note: 'white board, dark grey word (the coloured dots are the mark)' }] },
+  'de-stadsfiets': { fascia: '#ffffff', letters: '#1d1d1b', receipts: [{ pand: '0363100012118444', pano: 'recording_2025-06-20_10-43-25_00017', date: '2025-06-20', box: [327, 530, 375, 601], hex: '#6c7783', note: 'white board in shade, black word' }] },
+  'multivlaai': { fascia: '#ffffff', letters: '#e27a2b', receipts: [{ pand: '0363100012130970', pano: 'recording_2025-09-09_08-44-18_00490', date: '2025-09-09', box: [345, 478, 485, 512], hex: '#c6f6fd', note: 'white board, orange word; the Ceintuurbaan branch still has its older green one' }] },
+  'manfield': { fascia: '#ffffff', letters: '#6b6a67', receipts: [{ pand: '0363100012167994', pano: 'recording_2025-06-30_05-16-46_01290', date: '2025-06-30', box: [943, 310, 1073, 348], hex: '#ecfefd', note: 'grey metal letters on the white front' }] },
+  'keukenconcurrent': { fascia: '#1d1d1b', letters: '#ffd800', receipts: [{ pand: '0362100001054150', pano: 'TMX7316010203-000686_pano_0001_001058', date: '2018-04-16', box: [644, 441, 961, 463], hex: '#39383d', note: 'dark board, yellow word' }] },
+  'pieter-bas': { fascia: '#1d1d1b', letters: '#c8323a', receipts: [{ pand: '0363100012158407', pano: 'recording_2025-07-14_07-34-51_01556', date: '2025-07-14', box: [1055, 441, 1139, 488], hex: '#353d44', note: 'black board, red word' }] },
+  'used-products': { fascia: '#25313d', letters: '#d0703a', receipts: [{ pand: '0363100012163387', pano: 'recording_2025-06-20_08-09-45_02495', date: '2025-06-20', box: [971, 441, 1002, 497], hex: '#25313d', note: 'blue-black board, orange word' }] },
+  'yoyo': { fascia: '#ffffff', letters: '#d6177f', receipts: [{ pand: '0363100012175490', pano: 'recording_2025-06-30_05-16-46_01310', date: '2025-06-30', box: [401, 301, 887, 329], hex: '#becec6', note: 'white front, pink mark' }] },
+  'joe-and-the-juice': { fascia: '#ffffff', letters: '#1d1d1b', receipts: [{ pand: '0363100012158360', pano: 'recording_2025-07-31_08-46-40_00269', date: '2025-07-31', box: [756, 469, 961, 506], hex: '#a7babb', note: 'white front, black word' }] },
+  'kwekkeboom': { fascia: '#242d35', letters: '#b9a88a', receipts: [{ pand: '0363100012086323', pano: 'recording_2025-07-15_12-19-22_00606', date: '2025-07-15', box: [812, 590, 868, 613], hex: '#242d35', note: 'slate board, tan word' }] },
+  'eye-wish': { fascia: '#1d1d1b', letters: '#ffffff', receipts: [{ pand: '0363100012074306', pano: 'recording_2025-07-14_11-54-16_02255', date: '2025-07-14', box: [784, 534, 821, 547], hex: '#292e35', note: 'black board, white word, yellow ring' }] },
+  'zuivelhoeve': { fascia: '#1d1d1b', letters: '#ffffff', receipts: [{ pand: '0363100012069798', pano: 'recording_2025-07-15_08-32-06_01617', date: '2025-07-15', box: [308, 516, 327, 534], hex: '#353b3c', note: 'black board, white word' }] },
+  'siebel': { fascia: '#1d1d1b', letters: '#ffffff', receipts: [{ pand: '0363100012167576', pano: 'TMX7316010203-002858_pano_0000_000164', date: '2022-12-15', box: [700, 236, 812, 245], hex: '#1b1818', note: 'black board, pale word' }] },
+  'hizi-hair': { fascia: '#1d1d1b', letters: '#ffffff', receipts: [{ pand: '0363100012128748', pano: 'TMX7316010203-002576_pano_0000_000186', date: '2022-05-12', box: [485, 534, 588, 572], hex: '#020102', note: 'black board, white word' }] },
+  'menspire': { fascia: '#1d1d1b', letters: '#ffffff', receipts: [{ pand: '0363100012157566', pano: 'recording_2025-09-29_09-14-27_01787', date: '2025-09-29', box: [551, 441, 719, 478], hex: '#485355', note: 'black pui, white word' }] },
+  'schoonenberg': { fascia: '#1d1d1b', letters: '#ffffff', receipts: [{ pand: '0363100012131797', pano: 'TMX7316010203-002576_pano_0000_000115', date: '2022-05-12', box: [765, 474, 784, 486], hex: '#19120d', note: 'dark board, white word' }] },
+  'the-sting': { fascia: '#1d1d1b', letters: '#ffffff', receipts: [{ pand: '0363100012175382', pano: 'recording_2025-06-30_05-16-46_01076', date: '2025-06-30', box: [532, 460, 569, 516], hex: '#272e33', note: 'dark board, white word' }] },
+  'pauw': { fascia: '#1d1d1b', letters: '#ffffff', receipts: [{ pand: '0363100012105112', pano: 'recording_2025-07-15_11-16-59_01300', date: '2025-07-15', box: [551, 506, 849, 544], hex: '#1d2127', note: 'black pui, pale word; its luxury-denim branch beside it is pale' }] },
+};
+
 /** One branch's board as read on its own street panorama: the chain or template key it was read for (a new tenant's front
  *  does not take it), the board and its letters, and the receipts. */
 export type PandBoard = { key: string; fascia: string; letters: string; receipts: ReadonlyArray<{ node: number; pano: string; date: string; box: readonly [number, number, number, number]; hex: string; note?: string }> };
@@ -115,7 +143,7 @@ export function measuredBoard(key: string, styles: Readonly<Record<string, Brand
   const m = MEASURED_BOARDS[key];
   if (m) return { fascia: m.fascia, letters: m.letters, source: 'pixels' };
   // Lane shop-host-fit: the chain's own fronts read on panoramas (scripts/retail-ground/chain-boards.ts), a majority agreeing.
-  const g = MEASURED_CHAIN_BOARDS[key];
+  const g = MEASURED_CHAIN_BOARDS[key] ?? EYE_READ_BOARDS[key];
   if (g) return { fascia: g.fascia, letters: g.letters, source: 'pixels' };
   const s = styles[key];
   if (!s || s.seenIn < 2 || s.conf < BRAND_MIN_CONF || s.mount === 'wall' || !s.fascia || !HEX.test(s.fascia)) return undefined;
@@ -126,9 +154,11 @@ export function measuredBoard(key: string, styles: Readonly<Record<string, Brand
  *  board already matches. A fix drops the logo (its cell is painted on the table's board). */
 export function chainBoardFix(key: string, chain: { fascia: string; letters: string }, styles?: Readonly<Record<string, BrandStyle>>): { fascia: string; letters: string } | undefined {
   const m = measuredBoard(key, styles);
-  if (!m || rgbDiff(m.fascia, chain.fascia) <= CHAIN_BOARD.minDiff) return undefined;
+  // An eye-read chain has no logo to lose, so its letters count too (Pieter Bas: the table's black board, red letters).
+  const letterFix = !!m?.letters && key in EYE_READ_BOARDS && rgbDiff(m.letters, chain.letters) > CHAIN_BOARD.minDiff;
+  if (!m || (rgbDiff(m.fascia, chain.fascia) <= CHAIN_BOARD.minDiff && !letterFix)) return undefined;
   const ok = (ink: string | undefined) => !!ink && HEX.test(ink) && Math.abs(luma(ink) - luma(m.fascia)) >= CHAIN_BOARD.minContrast;
-  const letters = ok(m.letters) ? m.letters! : ok(chain.letters) ? chain.letters : luma(m.fascia) > 0.5 ? '#1d1d1b' : '#ffffff';
+  const letters = key in EYE_READ_BOARDS || ok(m.letters) ? m.letters! : ok(chain.letters) ? chain.letters : luma(m.fascia) > 0.5 ? '#1d1d1b' : '#ffffff';
   return { fascia: m.fascia, letters };
 }
 

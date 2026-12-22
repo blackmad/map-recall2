@@ -223,6 +223,7 @@ export function createRecipeLook(THREE: any, options: RecipeLookOptions = {}): R
         if (!o.isMesh || Array.isArray(o.material)) return;
         const slot = o.material?.userData?.materialSlot as RecipeSlot | undefined, tint = o.material?.userData?.tint as string | undefined;
         if (!slot || !RECIPE_SLOTS.includes(slot) || !tint || !o.geometry.getAttribute('uv')) return;
+        if (o.material.userData.signLabel) return; // lettering keeps its own texture (27 models exported from 2026-12-14 on declare a slot on it)
         // Slots inferred into a legacy GLB (look/materialSlotInference.ts) only take part in the city look (`?cityLook=1`).
         if (o.material.userData.materialSlotSource === INFERRED_SLOT_SOURCE) return;
         const previous = o.material;

@@ -20,6 +20,7 @@
  * The run is resumable: API listings, panorama bytes (keyed by sha256) and crop
  * renders (keyed by a render key) are all reused when they already exist.
  */
+import { fetchPanorama } from '../../panoramas/archive/store.ts';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -145,7 +146,7 @@ async function fetchRetry(url: string, { binary = false, attempts = 4 }: { binar
   for (let attempt = 0; attempt < attempts; attempt++) {
     let response: Response | undefined;
     try {
-      response = await fetch(url, { signal: AbortSignal.timeout(120_000), headers: { 'User-Agent': USER_AGENT } });
+      response = await fetchPanorama(url, { signal: AbortSignal.timeout(120_000), headers: { 'User-Agent': USER_AGENT } }, { exact: true });
     } catch (error) {
       lastError = error;
       if (attempt === attempts - 1) break;

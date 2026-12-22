@@ -15,6 +15,7 @@ import fs from 'node:fs';
 import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
 import sharp from 'sharp';
 import type { Cam, Device, Pose } from './options.ts';
+import { holesInShot, holesNote, SKY_MARK, type Holes } from './holes.ts';
 import type { Site } from './site.ts';
 
 const CHROMES = [process.env.PW_CHROME, process.env.PW_CHROMIUM, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/opt/pw-browsers/chromium'];
@@ -76,7 +77,7 @@ export function changedShare(a: Uint8Array, b: Uint8Array, tolerance = 14): numb
   return n / a.length;
 }
 
-export interface Shot { image: Buffer; /** Why the picture cannot be trusted; empty when it can. */ problems: string[]; notes: string[]; buildings: number | null; seconds: number; vfovDeg: number | null }
+export interface Shot { image: Buffer; /** Why the picture cannot be trusted; empty when it can. */ problems: string[]; notes: string[]; buildings: number | null; seconds: number; vfovDeg: number | null; /** Sky showing below the horizon (holes.ts); null when the view has no sky to mark. */ holes: Holes | null }
 export interface RideOptions { site: Site; device: Device; cam: Cam; query: string; hud: boolean; boat: boolean; timeoutMs: number }
 
 export class Ride {
@@ -168,6 +169,21 @@ export class Ride {
     return this.page.evaluate(r => { const w = window as any, h = w.canalRecallGame.vectorMap.host; h.setPixelRatio(r ?? w.__frameRatio); w.__frameLoading = r !== null; h.triggerRepaint(); }, ratio);
   }
 
+  /** The same view with the sky painted a colour nothing else has: what of it shows below the horizon is a hole. */
+  private async holes(): Promise<Holes | null> {
+    const view = await this.page.evaluate(mark => {
+      const vm = (window as any).canalRecallGame.vectorMap, u = vm._sharedFrame?.scene?.getObjectByName?.('sky-gradient')?.material?.uniforms, c = vm.cameraMap?.camera;
+      if (!u?.uZenith || !u.uHorizon || !Number.isFinite(c?.pitch) || !Number.isFinite(c?.fovDeg)) return null;
+      const was = [u.uZenith.value.clone(), u.uHorizon.value.clone()];
+      for (const k of [u.uZenith, u.uHorizon]) k.value.setRGB(mark[0] / 255, mark[1] / 255, mark[2] / 255);
+      (window as any).__skyBack = () => { u.uZenith.value.copy(was[0]); u.uHorizon.value.copy(was[1]); vm.host.triggerRepaint(); };
+      vm.host.redraw();
+      return { pitch: c.pitch as number, vfov: c.fovDeg as number };
+    }, [...SKY_MARK]);
+    if (!view) return null;
+    try { return await holesInShot(await this.page.screenshot({ type: 'png' }), view.pitch, view.vfov); } finally { await this.page.evaluate(() => (window as any).__skyBack()); }
+  }
+
   async shoot(p: Pose): Promise<Shot> {
     const t0 = Date.now(), deadline = t0 + this.o.timeoutMs, problems: string[] = [], notes: string[] = [];
     this.errors.length = 0;
@@ -195,6 +211,8 @@ export class Ride {
     }
     if (state.pending.length) problems.push(`not finished drawing, still waiting for ${[...new Set(state.pending)].join(', ')}`);
     else if (moved > STILL_SHARE) problems.push(`the picture was still changing (${(moved * 100).toFixed(1)} % between the last two shots)`);
+    const holes = await this.holes(), see = holes && holesNote(holes);
+    if (see) notes.push(see);
     await this.pixelRatio(LOADING_PIXEL_RATIO);
     const end = await this.page.evaluate(() => {
       const g = (window as any).canalRecallGame, [x, y, a] = g.__framePose, c = g.vectorMap.cameraMap?.camera;
@@ -204,6 +222,6 @@ export class Ride {
     if (end.driftM > 0.5 || end.turnedDeg > 1) problems.push(`the rider moved ${end.driftM.toFixed(1)} m and turned ${end.turnedDeg.toFixed(0)} degrees`);
     if (Array.isArray(end.failed) && end.failed.length) problems.push(`failed to load: ${end.failed.join(', ')}`);
     if (this.errors.length) notes.push(`page errors: ${[...new Set(this.errors)].join(' | ')}`);
-    return { image, problems, notes, buildings: state.buildings, seconds: (Date.now() - t0) / 1000, vfovDeg: end.vfovDeg };
+    return { image, problems, notes, buildings: state.buildings, seconds: (Date.now() - t0) / 1000, vfovDeg: end.vfovDeg, holes };
   }
 }

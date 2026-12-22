@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, roofHeightAt, slab, type Frame} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts, flushFaces, resetFaces} from './modern-front-kit';
-import {buildHandBlock, longBand, mergeGableHalves, roofSlope, stripDormer, type Front, type P2, type Win, type Zone} from './hand-block-kit';
+import {buildHandBlock, longBand, mergeGableHalves, roofSlope, stripDormer, type Front, type P2, type Win, type Zone, rows} from './hand-block-kit';
 import {dropDoubledWalls} from './leliman-tugela-builder';
 import {weldTJunctions} from './canal-front-kit';
 import {snapAcrossPands, splitSteppedWalls} from './multi-pand-shell-prepare';
@@ -91,9 +91,9 @@ function addNeckGable(b: BuildingTools, f: Frame, sCenter: number, yBase: number
     [-neckW, height * 0.85], [-neckW, height * 0.28], [-halfW, height * 0.22],
   ], 0.30, brickCol, off);
   // Cream carved sandstone side claw scrolls & top pediment cap
-  poly(b, f, sCenter, yBase, [[-halfW - 0.12, 0.02], [-neckW, 0.02], [-neckW, height * 0.42], [-halfW - 0.12, 0.24]], 0.34, C.stone, off - 0.02);
-  poly(b, f, sCenter, yBase, [[neckW, 0.02], [halfW + 0.12, 0.02], [halfW + 0.12, 0.24], [neckW, height * 0.42]], 0.34, C.stone, off - 0.02);
-  poly(b, f, sCenter, yBase + height * 0.80, [[-neckW - 0.10, 0], [neckW + 0.10, 0], [neckW, height * 0.22], [0, height * 0.32], [-neckW, height * 0.22]], 0.34, C.stone, off - 0.02);
+  poly(b, f, sCenter, yBase, [[-halfW - 0.12, 0.02], [-neckW, 0.02], [-neckW, height * 0.42], [-halfW - 0.12, 0.24]], 0.40, C.stone, off - 0.05);
+  poly(b, f, sCenter, yBase, [[neckW, 0.02], [halfW + 0.12, 0.02], [halfW + 0.12, 0.24], [neckW, height * 0.42]], 0.40, C.stone, off - 0.05);
+  poly(b, f, sCenter, yBase + height * 0.80, [[-neckW - 0.10, 0], [neckW + 0.10, 0], [neckW, height * 0.22], [0, height * 0.32], [-neckW, height * 0.22]], 0.40, C.stone, off - 0.05);
   slab(b, f, sCenter, yBase + height * 0.48, neckW * 0.9, Math.min(1.15, height * 0.38), 0.06, C.frame, off + 0.30);
 }
 
@@ -236,6 +236,8 @@ export function buildKloveniersburgwal2939(_w: number, _d: number, b: BuildingTo
     },
   };
 
+  // Kloveniersburgwal's corner house (pand 0363100012178216) stands on two wall planes, 1.2 m apart. Photo (boat, 2021): from the left
+  // the sandstone door with a narrow light above it, then the wide lights, then a narrow column.
   const fW12: Front = {
     tag: 'w12-300',
     a: [-7.42, -15.70],
@@ -246,17 +248,32 @@ export function buildKloveniersburgwal2939(_w: number, _d: number, b: BuildingTo
       s: [0, 4.6],
       bands: [[1.40, C.plinth], [99, C.brick]],
       wins: [
-        {s: 1.05, w: 0.95, y: [1.55, 3.85], o: SASH(2)},
-        {s: 2.30, w: 0.95, y: [1.55, 3.85], o: SASH(2)},
-        {s: 3.65, w: 1.08, y: [0.35, 4.05], o: DOOR()},
-        ...[1.05, 2.30, 3.65].flatMap(s => [[4.75, 7.05], [7.65, 9.75], [10.35, 12.10]].map(y => ({s, w: 0.95, y: y as [number, number], o: SASH(2)}))),
+        {s: 0.95, w: 1.25, y: [1.55, 3.85], o: SASH(2)},
+        {s: 2.25, w: 0.72, y: [1.55, 3.85], o: SASH(1)},
+        ...([[4.75, 7.05], [7.65, 9.75], [10.35, 12.10]] as [number, number][]).flatMap(y => [
+          {s: 0.95, w: 1.25, y, o: SASH(2)}, {s: 2.25, w: 0.72, y, o: SASH(1)}]),
+      ],
+    }],
+    extra: (tools, F) => addNeckGable(tools, F.f, 1.45, 12.45, 1.36, 3.70, C.brick),
+  };
+  const fW12door: Front = {
+    tag: 'w12-door',
+    a: [-2.52, -21.76],
+    b: [-3.92, -19.35],
+    n: norm2(-0.8660, -0.5000),
+    ownEdge: true,
+    segs: [{
+      s: [0, 2.79],
+      bands: [[1.40, C.plinth], [99, C.brick]],
+      wins: [
+        {s: 1.30, w: 1.08, y: [0.35, 4.05], o: DOOR()},
+        ...rows(1.30, 0.90, [[5.20, 7.60], [9.00, 11.20]], SASH(2)),
       ],
     }],
     extra: (tools, F) => {
-      // White rusticated entrance arch surround & sandstone neck gable
-      slab(tools, F.f, 3.65, 2.25, 1.48, 3.95, 0.14, C.stone, 0.04);
-      slab(tools, F.f, 2.30, 11.45, 0.88, 1.02, 0.08, C.stone, 0.05);
-      addNeckGable(tools, F.f, 2.30, 12.45, 2.10, 3.70, C.brick);
+      for (const s of [0.66, 1.94]) slab(tools, F.f, s, 0, 0.18, 4.10, 0.12, C.stone);
+      slab(tools, F.f, 1.30, 4.10, 1.46, 0.30, 0.16, C.stone);
+      slab(tools, F.f, 1.30, 4.40, 0.80, 0.40, 0.12, C.stone);
     },
   };
 
@@ -409,8 +426,8 @@ export function buildKloveniersburgwal2939(_w: number, _d: number, b: BuildingTo
     }],
     extra: (tools, F) => {
       // Cantilevered cream wooden erker bay over ground door (uses stone cladding key so iron/timber box isn't audited as window)
-      slab(tools, F.f, 3.65, 5.05, 1.85, 2.35, 0.65, C.stone, 0.30);
-      slab(tools, F.f, 3.65, 3.85, 1.92, 0.22, 0.72, C.stone, 0.32);
+      slab(tools, F.f, 3.65, 5.05, 1.85, 2.35, 0.95, C.stone);
+      slab(tools, F.f, 3.65, 3.85, 1.92, 0.22, 1.04, C.stone);
     },
   };
 
@@ -467,7 +484,7 @@ export function buildKloveniersburgwal2939(_w: number, _d: number, b: BuildingTo
 
   buildHandBlock(b, {
     src: src as never,
-    fronts: [fW07, fW04, fW11, fW03, fW12, fW08, fW02, fW05, fW06, fW01, fW10, fW13, fW09],
+    fronts: [fW07, fW04, fW11, fW03, fW12, fW12door, fW08, fW02, fW05, fW06, fW01, fW10, fW13, fW09],
     wall: C.brick,
     roof: C.tile,
     ledge: C.stone,

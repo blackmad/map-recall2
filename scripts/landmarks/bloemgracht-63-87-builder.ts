@@ -79,9 +79,9 @@ function addNeckGable(b: BuildingTools, f: Frame, sCenter: number, yBase: number
     [neckW, height * 0.28], [neckW, height * 0.85], [0, height],
     [-neckW, height * 0.85], [-neckW, height * 0.28], [-halfW, height * 0.22],
   ], 0.30, brickCol, off);
-  poly(b, f, sCenter, yBase, [[-halfW - 0.10, 0.02], [-neckW, 0.02], [-neckW, height * 0.42], [-halfW - 0.10, 0.24]], 0.34, C.stone, off - 0.02);
-  poly(b, f, sCenter, yBase, [[neckW, 0.02], [halfW + 0.10, 0.02], [halfW + 0.10, 0.24], [neckW, height * 0.42]], 0.34, C.stone, off - 0.02);
-  poly(b, f, sCenter, yBase + height * 0.80, [[-neckW - 0.08, 0], [neckW + 0.08, 0], [neckW, height * 0.22], [0, height * 0.30], [-neckW, height * 0.22]], 0.34, C.stone, off - 0.02);
+  poly(b, f, sCenter, yBase, [[-halfW - 0.10, 0.02], [-neckW, 0.02], [-neckW, height * 0.42], [-halfW - 0.10, 0.24]], 0.40, C.stone, off - 0.05);
+  poly(b, f, sCenter, yBase, [[neckW, 0.02], [halfW + 0.10, 0.02], [halfW + 0.10, 0.24], [neckW, height * 0.42]], 0.40, C.stone, off - 0.05);
+  poly(b, f, sCenter, yBase + height * 0.80, [[-neckW - 0.08, 0], [neckW + 0.08, 0], [neckW, height * 0.22], [0, height * 0.30], [-neckW, height * 0.22]], 0.40, C.stone, off - 0.05);
   slab(b, f, sCenter, yBase + height * 0.46, neckW * 0.88, Math.min(1.10, height * 0.36), 0.06, C.frame, off + 0.30);
 }
 
@@ -91,8 +91,8 @@ function addSpoutGable(b: BuildingTools, f: Frame, sCenter: number, yBase: numbe
     [-halfW, 0], [halfW, 0], [spoutW, height * 0.72], [spoutW, height * 0.94],
     [0, height], [-spoutW, height * 0.94], [-spoutW, height * 0.72],
   ], 0.30, brickCol, off);
-  poly(b, f, sCenter, yBase, [[-halfW - 0.10, 0], [-spoutW, height * 0.72], [-spoutW, height * 0.79], [-halfW - 0.10, 0.08]], 0.34, C.stone, off - 0.02);
-  poly(b, f, sCenter, yBase, [[spoutW, height * 0.72], [halfW + 0.10, 0], [halfW + 0.10, 0.08], [spoutW, height * 0.79]], 0.34, C.stone, off - 0.02);
+  poly(b, f, sCenter, yBase, [[-halfW - 0.10, 0], [-spoutW, height * 0.72], [-spoutW, height * 0.79], [-halfW - 0.10, 0.08]], 0.40, C.stone, off - 0.05);
+  poly(b, f, sCenter, yBase, [[spoutW, height * 0.72], [halfW + 0.10, 0], [halfW + 0.10, 0.08], [spoutW, height * 0.79]], 0.40, C.stone, off - 0.05);
   slab(b, f, sCenter, yBase + height * 0.28, spoutW * 1.4, 1.35, 0.06, C.frame, off + 0.30);
   slab(b, f, sCenter, yBase + height * 0.82, 0.16, 0.18, 0.95, C.crimson, off + 0.32);
 }

@@ -1105,7 +1105,8 @@ export function slotIneligible(material: any): string | null {
 const gridOf = (ud: Record<string, unknown>): { grid?: WindowGridLook } => { const grid = windowGridLook(ud); return grid ? { grid } : {}; };
 export function slotForMaterial(material: any, infer: boolean, glassReflect: boolean = glassReflectEnabled()): { slot: MaterialSlot; tint: string; inferred: boolean; source?: TintSource; white?: string; windowGrid?: true; grid?: WindowGridLook; glassFinish?: GlassFinish } | null {
   const ud = material?.userData ?? {};
-  // Letters on a sign are cut from the lettering texture (build-manual-landmarks.ts `sign`): in a wall's cells they become a blank slab.
+  // Letters cut from the sign font's texture (build-manual-landmarks.ts `sign()`): a slot would drop the texture and draw
+  // each word as a solid block (Melkweg, Meervaart, Muziekgebouw; found 2026-12-22 on Jan van Galenstraat).
   if (ud.signLabel) return null;
   // `?glassReflect=1`: a material tagged reflective glass is glass whatever slot it falls back to without the flag
   // (Room Mate Aitana's curtain wall is a pale `paint` panel today because flat glass read as dark cladding).

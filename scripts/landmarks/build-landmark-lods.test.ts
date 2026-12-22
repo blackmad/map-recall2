@@ -62,8 +62,8 @@ test('hasRecipeSlots: explicit slots (recipe look at runtime) yes, inferred no',
   const doc = new Document();
   doc.createMaterial().setExtras({ materialSlot: 'brick', materialSlotSource: 'inferred' });
   assert.equal(hasRecipeSlots(doc), false);
-  doc.createMaterial().setExtras({ materialSlot: 'stucco', signLabel: true });
-  assert.equal(hasRecipeSlots(doc), false, 'letters on a sign are no recipe');
+  doc.createMaterial().setExtras({ signLabel: true, materialSlot: 'door' });
+  assert.equal(hasRecipeSlots(doc), false, 'lettering is drawn as it is');
   doc.createMaterial().setExtras({ materialSlot: 'brick' });
   assert.equal(hasRecipeSlots(doc), true);
 });

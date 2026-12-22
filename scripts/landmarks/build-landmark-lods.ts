@@ -76,7 +76,6 @@ function transformPoint(m: ArrayLike<number>, p: ArrayLike<number>, out: Float32
 export function hasRecipeSlots(document: Document): boolean {
   return document.getRoot().listMaterials().some(m => {
     const extras = m.getExtras() as { materialSlot?: unknown; materialSlotSource?: unknown; signLabel?: unknown };
-    // letters on a sign keep their own texture (cityLook.ts slotForMaterial): 29 landmarks had no lod2 because of them
     return !!extras?.materialSlot && !extras.signLabel && extras.materialSlotSource !== 'inferred';
   });
 }

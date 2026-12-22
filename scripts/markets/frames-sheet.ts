@@ -6,6 +6,7 @@
  *
  *   node --import tsx scripts/markets/frames-sheet.ts [--frames artifacts/markets/frames]
  */
+import { fetchPanorama } from '../panoramas/archive/store.ts';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -24,7 +25,7 @@ async function pano(id: string): Promise<Buffer> {
   const file = path.join(PANOS, `${id}.jpg`);
   if (!fs.existsSync(file)) {
     const meta: any = await (await fetch(`https://api.data.amsterdam.nl/panorama/panoramas/${id}/`, { headers: { 'User-Agent': UA } })).json();
-    const r = await fetch(meta._links.equirectangular_medium.href, { headers: { 'User-Agent': UA } });
+    const r = await fetchPanorama(meta._links.equirectangular_medium.href, { headers: { 'User-Agent': UA } });
     fs.mkdirSync(PANOS, { recursive: true }); fs.writeFileSync(file, Buffer.from(await r.arrayBuffer()));
   }
   return fs.readFileSync(file);

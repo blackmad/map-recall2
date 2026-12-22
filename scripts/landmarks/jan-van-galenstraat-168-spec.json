@@ -1,0 +1,25 @@
+{
+ "id": "jan-van-galenstraat-168",
+ "name": "Jan van Galenstraat 168-176 (Amsterdam School corner)",
+ "category": "ordinary",
+ "heightMetres": 15.7,
+ "galleryView": {"yawDeg": 20, "pitchDeg": 12},
+ "surveyedSource": "BAG panden 0363100012070659, 0363100012141954 and 0363100012066117 (PDOK BAG WFS, CC0); massing heights from 3DBAG LoD2.2 (CC BY 4.0); fronts read from Gemeente Amsterdam panoramas (CC BY 4.0): 2025_09_26_09_12_44_01004..01006, b_20241206_1245_Track24_Sphere_00048, TMX7316010203-001135_pano_0000_003210..003212.",
+ "materialOverrides": {
+  "brick": "#906c5e",
+  "stone": "#ebe7e2",
+  "copper": "#74503f",
+  "greyBrick": "#5b636d",
+  "ochre": "#a5876a",
+  "white": "#ebe7e2",
+  "frame": "#f0ede8",
+  "red": "#d3172b",
+  "dark": "#25282a",
+  "slate": "#5d5f61",
+  "concrete": "#8b9196"
+ },
+ "attribution": {
+  "title": "Jan van Galenstraat 168-176, Amsterdam (Amsterdam School corner with shops)",
+  "source": "BAG (CC0); 3DBAG (CC BY 4.0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

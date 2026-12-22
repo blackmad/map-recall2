@@ -1,4 +1,5 @@
 /** Source-only historical balcony cohort investigation; no runtime writes. */
+import { fetchPanorama } from '../panoramas/archive/store.ts';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { perspectiveCrop } from './perspective.ts';
@@ -13,7 +14,7 @@ const evidence=[];
 for(const id of ids){
  const camera=discovery._embedded.panoramas.find((p:any)=>p.pano_id===id);if(!camera)throw Error(`Missing ${id}`);
  const sourceUrl=camera._links.equirectangular_medium.href,sourceFile=path.join(output,id+'.jpg');let bytes:Buffer;
- try{bytes=await fs.readFile(sourceFile);}catch{const response=await fetch(sourceUrl,{signal:AbortSignal.timeout(30000)});if(!response.ok)throw Error(`Source HTTP ${response.status}`);bytes=Buffer.from(await response.arrayBuffer());if(bytes[0]!==255||bytes[1]!==216)throw Error('Not JPEG');await fs.writeFile(sourceFile,bytes);}
+ try{bytes=await fs.readFile(sourceFile);}catch{const response=await fetchPanorama(sourceUrl,{signal:AbortSignal.timeout(30000)}, { exact: true });if(!response.ok)throw Error(`Source HTTP ${response.status}`);bytes=Buffer.from(await response.arrayBuffer());if(bytes[0]!==255||bytes[1]!==216)throw Error('Not JPEG');await fs.writeFile(sourceFile,bytes);}
  const perspective={headingDeg:337.32489261987223,width:1200,height:900,fovDeg:90,pitchDeg:15};
  const crop=perspectiveCrop(bytes,perspective.headingDeg,perspective.width,perspective.height,perspective.fovDeg,perspective.pitchDeg);
  const cropFile=path.join(output,id+'-side.jpg');await fs.writeFile(cropFile,crop);
