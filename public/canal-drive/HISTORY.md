@@ -12,6 +12,8 @@
   `retailFront.ts`). A first word of three letters is never lettered alone ("TER" of a longer name).
 - **Neighbouring shop signs** were compared pair by pair on one panorama each (35 stepped by more than 5 cm). Where the photo shows no step they now share
   a level (15 pairs, mostly under 20 cm, my reading errors); the real ones are listed with their panorama in `scripts/row-levels/steps.json`.
+- **Damstraat 20's alley wall** (Pieter Jacobszdwarsstraat) was 275 m2 of plain brick: `check:blank-walls` found it. It now has the windows, the red
+  corner and the shop front of recording_2025-06-16_06-42-40_02264. A corner house's side counts as a front: look for its photo before the PR.
 - **Gotchas:** a pand with two roofs goes in as two rings; a gable's loft light needs a `gableSeat` step in the roof behind it; a retail bay must be more
   than 1.8 m high, so draw it from the plinth and let the game draw the sill.
 

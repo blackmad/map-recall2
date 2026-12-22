@@ -12434,15 +12434,15 @@
   }
  },
  "damstraat-18-20": {
-  "sourceHash": "cf333e6789cc8dae",
+  "sourceHash": "a5d5cc2a674df68a",
   "buildVersion": 2,
-  "bytes": 35364,
-  "triangles": 1118,
+  "bytes": 45740,
+  "triangles": 1685,
   "lod2": {
-   "sourceHash": "cf333e6789cc8dae",
+   "sourceHash": "a5d5cc2a674df68a",
    "buildVersion": 6,
-   "bytes": 10000,
-   "triangles": 242
+   "bytes": 14624,
+   "triangles": 457
   }
  },
  "damstraat-1-7": {

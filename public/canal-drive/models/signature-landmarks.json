@@ -352292,7 +352292,7 @@
           -11.420114517211914
         ],
         "max": [
-          7.682355880737305,
+          7.839621543884277,
           16.822906494140625,
           11.296009063720703
         ]
@@ -352310,23 +352310,23 @@
       "extent": {
         "widthMetres": 22.716123580932617,
         "heightMetres": 16.822906494140625,
-        "depthMetres": 17.351004600524902,
-        "depthCoverage": 1.0146786316096432
+        "depthMetres": 17.508270263671875,
+        "depthCoverage": 1.023875454015899
       },
-      "triangles": 4771,
-      "bytes": 81792,
+      "triangles": 7019,
+      "bytes": 113072,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "cf333e6789cc8dae",
+        "sourceHash": "a5d5cc2a674df68a",
         "buildVersion": 2,
-        "bytes": 35364,
-        "triangles": 1118
+        "bytes": 45740,
+        "triangles": 1685
       },
       "lod2": {
-        "sourceHash": "cf333e6789cc8dae",
+        "sourceHash": "a5d5cc2a674df68a",
         "buildVersion": 6,
-        "bytes": 10000,
-        "triangles": 242
+        "bytes": 14624,
+        "triangles": 457
       }
     },
     "damstraat-1-7": {
