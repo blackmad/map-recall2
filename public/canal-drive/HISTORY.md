@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Park paths in their own material (2026-12-22)
+
+- Every footpath drew as the one pale paving, whatever it is made of. The city's paving register (`Voetpad` rows) names asphalt, half paving (gravel, shells) and unpaved
+  paths; at 16 sampled paths the aerial photo agreed each time. `build-road-paving.ts` now gives 3,748 `foot` polygons (94 ha) their material: 2,335 asphalt, 1,413 gravel.
+- Only a path through the green takes it: at least 60 % of its edge touches no other paving (`edgeApart`, `PATH_APART`). Along a street the pavement stays the one continuous
+  grey of 2026-10-29 ("why isn't the grey continuous?"), also where the register says asphalt: about 1,400 pieces.
+- `surfaceLayer` draws a `foot` polygon by its own mesh when that is asphalt or gravel; every other pavement-level class still draws paving. Run the builder last after any
+  rebuild of roads-v1, as before.
+
 ## Quays at bridges, buildings sunk in the street, a bridge that climbed on to another (2026-12-22)
 
 - **The pale line across bridges** (note 70271a7e, "can we please fix these broken textures city wide?", Lijnbaansgracht) was the quay's coping: the shore line runs on

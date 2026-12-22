@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Park paths of gravel and asphalt",
+      "text": "Every footpath in the city was drawn as light tiles, also in the parks. Now 3,748 paths through the green look as they do in the city's own register: 2,335 are asphalt and 1,413 are gravel.",
+      "where": [
+        4.871255,
+        52.360069
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-park-paths-vondelpark-before.jpg",
+          "alt": "A path of light tiles between the trees of the Vondelpark",
+          "caption": "Vondelpark — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-park-paths-vondelpark-after.jpg",
+          "alt": "The same path in sandy gravel",
+          "caption": "Vondelpark — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-park-paths-oosterpark-before.jpg",
+          "alt": "Light tiles between the round planters of the Oosterpark",
+          "caption": "Oosterpark — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-park-paths-oosterpark-after.jpg",
+          "alt": "The same place in dark asphalt",
+          "caption": "Oosterpark — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Tram rails lie in the street",
       "text": "In some streets the tram rails lay on a long heap of gravel on top of the asphalt, and the heap stopped dead in the middle of the road. That was so for 16 kilometres of track, in about 370 places. The rails now lie flush in the street.",
       "where": [
