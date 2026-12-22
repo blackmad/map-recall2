@@ -9,6 +9,7 @@ export function applyNoteFixes(ext: Ext, fixes: readonly NoteFix[]): string[] {
   const idx = (t: string) => { let i = ext.templates.indexOf(t); if (i < 0) { ext.templates.push(t); i = ext.templates.length - 1; log.push(`template ${t} appended at ${i}`); } return i; };
   for (const f of fixes) {
     const p = f.pand;
+    if (f.layout) (ext.units ??= {})[p] = f.layout.map(u => [idx(u.template), u.s[0], u.s[1], u.s[2], u.s[3], u.word]);
     if (f.units === 'drop') delete ext.units?.[p];
     else if (f.units) {
       const list = ext.units?.[p];

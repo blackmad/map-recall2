@@ -272,14 +272,6 @@ Free for Antigravity:
   AGB (Vektis) / LRZa bulk availability is still unchecked.
 - **`lane/heije-high-streets-20261214`** is fully on main as cherry-picks 970444a1b and e88c58eff; archive it.
 
-## Shop notes left from David's 18 Dec ride (P2)
-
-Notes and screenshots: `/mnt/project-files/reported-issues/feedback-20261219/`. Checked at each note's own pose on
-2026-12-22 (HISTORY); one left: on the Ekoplaza pand (12169278) the Ekoplaza board on Haarlemmerstraat is taller than the
-plain black glazing round the corner on the side street (note 0bbe3cc8, "unaligned bay heights, seams"). That side-street
-glazing is the pand's generic shop ground floor with no unit behind it; either give it a unit (is the Ekoplaza really round
-the corner?) or level its board with the chain front.
-
 ## Fresher shop tenants (P2, queued by David 2026-12-19)
 
 Plan reviewed with David on 2026-12-19. Only about 3 of the 20 shop notes from his 18 Dec ride were stale tenants. The rest were
@@ -305,19 +297,23 @@ Goal (David 2026-12-17): no 2D storefront look anywhere. Inventory of ~1,900 fla
 (`?paintedShops=0`), storefront specs -> rooms (`?specRooms=0`), 7 baked faces + ~45 dead-glass models opened,
 raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in retail-bays.json).
 
+- **Buikslotermeerplein Decathlon and MediaMarkt** (city ride round 3, 2026-12-22, photo vs game in
+  `/mnt/project-files/city-rides/round3/b.jpg` second row; pose 52.397837, 4.937038, facing 123): the dark brick block
+  carries both stores' big signs high on the wall and a red MediaMarkt entrance strip; the game draws a plain house front
+  with a door and small shop bays, and neither name. Needs a big-box front (signs high on the wall, not a shop-row fascia).
 - Dark void on the grey corner model near Haarlemmerplein (first person at 4.886088,52.383067, heading 0): the same in default and `world=live` after the 2026-12-18 world-v1 recompile, so not the bay table. Find which model's void it is (finding-stray-geometry recipe) and give it a bay or close it.
-- Storefronts rez in at close range (David 2026-12-18): room tiers lead the rider (nearRooms.ts ROOM_LEAD_M 30, CELL_ROOM_LEAD_M 25). Measured 2026-12-22 on a 490 m Kalverstraat ride at 5 m/s in the cloud (headless, 4 cores, software GL): wanted to drawn 15 s median (queue 9 s, worker 1.5 s, install 4.6 s), so rooms drew 25-60 m off. Rooms now rank before facades/extras up to 60 m nearer (ROOM_RANK_M, `?roomFirst=0`): 12 s median (queue 6.7 s, install 2.9 s), within the noise of n=13. Room triangles resident stayed about 8k, far under the 60k line. A longer lead (60/50 m) changed nothing measurable (14 s). Next: the same ride on a real machine (recipe in HISTORY); in the cloud the CPU is the limit (rooms wait for one of at most 3 workers behind facade builds).
+- Storefronts rez in at close range (David 2026-12-18): room tiers lead the rider (nearRooms.ts ROOM_LEAD_M 30, CELL_ROOM_LEAD_M 25). Measured 2026-12-22 on a 490 m Kalverstraat ride at 5 m/s in the cloud (headless, 4 cores, software GL): wanted to drawn 15 s median (queue 9 s, worker 1.5 s, install 4.6 s), so rooms drew 25-60 m off. Rooms now rank before facades/extras up to 60 m nearer (ROOM_RANK_M, `?roomFirst=0`): 12 s median (queue 6.7 s, install 2.9 s), within the noise of n=13. Room triangles resident stayed about 8k, far under the 60k line. A longer lead (60/50 m) changed nothing measurable (14 s). Real machine 2026-12-22 (David's M4 Pro, loaded at ~20, origin/main 84e1c2d472, `/mnt/project-files/retail-bays/popin-ride.mjs`): rooms 13.6 s median (queue 11.0 s, worker 2.5 s), all chunks 6.3 s, 3 room chunks never drawn; that run rode the boat (camera under the street), the script now forces the bike. Repeat on a quiet machine before calling it a baseline; in the cloud the CPU is the limit (rooms wait for one of at most 3 workers behind facade builds).
 - **Bespoke block-face fronts**: the ~145 kept displays open onto furnished rooms (`?bespokeRooms=0`, 2026-12-18);
   57 baked past tenants stripped to live slots (Heijestraat 108, Nieuwendijk 15/161). Left: schuyt-8-16 (base intent
   does not compile: "Dormer front wall leaves no window"); the rooms behind P.C. Hooftstraat glass are sparse (grey back
   wall, lamps, a rail). Kept on purpose: same-brand aliases (`aliasMatches`), Celine 71, Omoda Van Baerlestraat, hoardings.
 - **Storefront notes left (feedback 2026-12-18)**: notes and screenshots now in `/mnt/project-files/reported-issues/feedback-20261218a/`
   (notes.json; frames at each note's pose via `note-pose-shots.mjs --queue`). Rechecked 2026-12-22: Hazenstraat bench (28579dad) is
-  fixed on main. AH Karel du Jardinstraat (536f9c62) fixed 2026-12-22 (rooms chunks see the courtyard, HISTORY). Still open:
-  **ca3b5a57** Gerard Doustraat black front with planter cubes; **615d5496** Van Baerlestraat cut window (Wax Bar);
+  fixed on main. AH Karel du Jardinstraat (536f9c62), Carletto planters (ca3b5a57) and the cut windows beside fronts
+  (615d5496, ab7186f3, db34cca0) fixed 2026-12-22 (HISTORY). Still open:
   **f80c544f** Happy Bodies: the template fronts are right per unit (dental clinic 7-16 m, gym 29-38 m of the 43 m edge) and
   the windows between them now take their unit's room (cellUnits.ts), but the note may be about the gym's unit length
-  (20 m); check the real shop width. Also open: bike shop out-front bikes, cut windows ab7186f3/db34cca0/0560d7e1/f65f4e97,
+  (20 m); check the real shop width. Also open: bike shop out-front bikes, cut windows 0560d7e1/f65f4e97 (not yet checked against the cutColumns fix),
   Kinkerstraat models e958c711, 8e888d83, ca5ce614, 09fec58d, cebbb5b2. Gall & Gall posters: only 3 are lettered (lettering
   every chain poster pushes Jumbo and Kruidvat past the triangle budget). Gallery thumbnails of stripped fronts are dark.
 - **Dead glass in ~440 more custom models** (608 pands under 484 models; ~50 models done). Skipped on purpose: monumental
@@ -344,10 +340,8 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - **Wall exposure**: the pilot faces' and the migrated faces' chunkWallExposureData entries need the strip archive to regenerate.
 ## Sign bays and overhangs: what is left (P1, 2026-12-22) — HISTORY "Sign bays, rigid canopies, and the Kinkerstraat arcades"
 
-- **Jan Evertsenstraat 7-41 (by Fort Negen) is modelled but held out**: it needs David's approval for live shops (a dated row in
-  `scripts/retail-bays/allow.json`). The intent is in `scripts/block-face/faces/evertsen-7-41/`; the GLB, `install.json` and shop
-  bays are in commit `8369e953d`. Then republish `retail-bays.json` and recompile the world.
-- **Jan Evertsenstraat 52-66**: canopy and signs are in the intent, not compiled or installed.
+- **Jan Evertsenstraat 52-56, low end**: its upper storeys stand about 3 m back behind the canopy in the photo; the model has them on
+  the front line. 66: the box window at the left of the third storey is not drawn.
 - **Faces that gain their declared canopy at their next recompile**: kinker-142-178, kinker-206-242, kinker-244-332, schuyt-18-34.
   Check each against its photo then.
 - Neighbouring canopies can meet in a step of a few centimetres where two pands' storey lines differ.

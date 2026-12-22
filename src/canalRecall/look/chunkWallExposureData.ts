@@ -261,4 +261,5 @@ export const CHUNK_WALL_EXPOSURE_DATA: Readonly<Record<string, {readonly white: 
   'face-evertsen-43-57': {white: [168, 169, 149], stripOverDrawn: 0.998},
   'face-evertsen-7-41': {white: [164, 163, 157], stripOverDrawn: 1.075},
   'face-evertsen-94-142': {white: [173, 171, 147], stripOverDrawn: 1.001},
+  'face-evertsen-52-66': {white: [172, 172, 151], stripOverDrawn: 1.002},
 };
