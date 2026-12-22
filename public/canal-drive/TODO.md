@@ -31,6 +31,8 @@ Rules for every packet:
 - Report in the PR: what changed, the frames, checks run with results, and what is still wrong.
 
 ### Light and surfaces (Claude, lane lively-light-20261222)
+- What's New note for the Bright light, brick and clinker: held back. The ground verdict guard refuses it and David is asked whether it is a ground
+  note; its pictures are in the screenshots repository (`whats-new/2026-12-22-{bright-light,wall-brick,clinkers}-*`).
 - Next scans: the pavement, then a second wall brick.
 - Frame time of the Bright light and the scans has not been measured on a real GPU.
 - Walls of the records variant (`CITY_FACADE_RECORD`) do not take the scan. Under Bright the pale paving gets close to white.
