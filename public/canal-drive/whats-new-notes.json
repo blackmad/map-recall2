@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Buildings you ride through are one building again",
+      "text": "Where a street or path runs through a building, the game drew each part of it in a colour of its own: 312 buildings had two or more. They are one building now, with the right age and roof, and 165 of the newer ones have the wall colour of their street photo. The flats on Kattenburg are white, as they should be.",
+      "where": [
+        4.911505,
+        52.382069
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-split-buildings-kattenburg-before.jpg",
+          "alt": "A long block of flats in white, black, grey and dark red pieces around the cycle path",
+          "caption": "Kattenburg — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-split-buildings-kattenburg-after.jpg",
+          "alt": "The same block all in white, with the cycle path running under it",
+          "caption": "Kattenburg — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-split-buildings-hogendorp-before.jpg",
+          "alt": "A block over a street, each side in another colour",
+          "caption": "Van Hogendorpstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-split-buildings-hogendorp-after.jpg",
+          "alt": "The same block in one colour",
+          "caption": "Van Hogendorpstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The sheds on Waterlooplein, and markets in Reigersbos, Osdorp and Weesp",
       "text": "The 28 market sheds on Waterlooplein were plain grey walls. They are now ribbed bronze-green boxes, and seven stand open with coats or books. Three more markets have come out too: 74 stalls through the Reigersbos shopping street, a long row on Tussen Meer in Osdorp, and a small one by the church in Weesp.",
       "where": [

@@ -84,6 +84,7 @@ import { terraceSeedOf, withTerraceSeeds } from './terraceRows.js';
 import { kitRoofEdge, lipMinAreaM2 } from './roofs/roofEdge.js';
 import { bikeFromCode } from './retailBikes.js';
 import { postwarExtraIds, type PostwarKit } from './postwarKit/kit.js';
+import { handReadWall } from './buurtProfiles/modernPandWalls.js';
 import { pandAreaOf, pandAtOf, wholePandId } from './splitPands.js';
 
 /** The Building look: photo for every player (look/palette.ts, #405). */
@@ -1011,7 +1012,7 @@ export function buildFeatureChunk(features: readonly Feature[], look: BuildingLo
     const yr = p.constructionYear == null || !Number.isFinite(Number(p.constructionYear)) ? null : Number(p.constructionYear);
     const authored = !!(p.kitWall || p.largeTier || p.frontCarrier || p.rowSeries || p.facadeMappedColour || specRecipeOf(p)?.wallHex || wallMeasured(p) || b.recipe?.wallHex);
     const eligible = !b.bare && !b.industrial && !p.gardenShed && !p.utilityKiosk && (b.polygons[0]?.[0]?.length ?? 0) >= 3;
-    return { id: b.id, ring: b.polygons[0]?.[0] ?? [], year: yr, heightM: b.heightM, style: b.style, wallHex: b.wallHex, ...(b.wallRun ? { wallRun: b.wallRun } : {}), authored, eligible };
+    return { id: b.id, ring: b.polygons[0]?.[0] ?? [], year: yr, heightM: b.heightM, style: b.style, wallHex: b.wallHex, ...(b.wallRun ? { wallRun: b.wallRun } : {}), authored, eligible, ...(handReadWall(wholePandId(p)) ? { fixed: true } : {}) };
   }), ORIGIN.lat) : null;
   const builtWalls = complexOverrides?.size ? builtRaw.map(b => { const ov = complexOverrides.get(b.id); return ov ? { ...b, wallHex: ov.wallHex, ...(ov.wallRun ? { wallRun: ov.wallRun } : {}) } : b; }) : builtRaw;
   // `shopHost` (groundFloor/unitClear.ts): a unit naming the business a pand nearby draws as its own row is that pand's.

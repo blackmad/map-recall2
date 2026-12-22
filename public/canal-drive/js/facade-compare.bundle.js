@@ -12181,9 +12181,9 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
         source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-20_07-01-07_02428/?width=480&fov=75&heading=281&aspect=1.5 (captured 2025-06-20, CC BY 4.0)"
       },
       "0363100012098626": {
-        wall: "b574b46",
-        why: "A road runs through this 2006 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: near-black brick or cladding.",
-        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-002929_pano_0007_000039/?width=480&fov=75&heading=136&aspect=1.5 (captured 2023-01-12, CC BY 4.0)"
+        wall: "b4b4a4b",
+        why: "A road runs through this 2006 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: charcoal brick, greyer than the shared near-black brick, which drew brown here.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-000879_pano_0000_001603/?width=900&fov=90&heading=67&aspect=1.2&pitch=12 (captured 2018-07-29, CC BY 4.0)"
       },
       "0363100012249549": {
         wall: "b945543",

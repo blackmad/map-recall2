@@ -17,6 +17,9 @@ Started as "Ten Katestraat 73-99 draws brown, the photo is charcoal". The cause 
 - **Read from photos.** One colour is not yet the right colour: Hollandia Kattenburg went from four colours to brown brick, and it is white plaster. So
   the 210 of these buildings in the city from after 1945 were photographed at their passage and read by eye: 165 have their wall in
   `modern-pand-wall-corrections.json`, each with its panorama; 45 were too dark, overexposed or hidden. The 107 older ones keep their period's brick.
+- **Read walls stay read.** The rule that gives touching buildings of one year one brick (`unifyComplexWalls`) painted over 77 hand-read walls; the
+  near-black block on the Bogortuin drew orange. A wall in the corrections table is now `fixed` there: never repainted, and not spread to neighbours
+  either (as a preferred donor it would have changed 377 other houses).
 - **Left.** Five of the 13 straddle a tile edge, and the facts tile next door does not name them; the others are large new-build blocks.
 - A piece takes its roof's colour, not its furniture: the placements count from the whole outline's first vertex.
 - Shows only after `npm run world:compile`.

@@ -41,5 +41,8 @@ export function modernPandWall(id: string): OwnWall | null {
   return code ? { hex: `#${code.slice(1)}`, painted: code[0] === 'p' } : null;
 }
 
+/** Was the pand's wall read by hand? Then no rule about its neighbours may repaint it (wallRows.ts unifyComplexWalls). */
+export const handReadWall = (id: string): boolean => (id.startsWith('NL.IMBAG.Pand.') ? id.slice(14) : id) in CORRECTED;
+
 /** Tests and tools: replace the set. */
 export function setModernPandWalls(set: ModernPandWallSet): void { walls = validate(set).walls; }
