@@ -27,15 +27,16 @@ test('a delivery round: ticket, an order with help, four doors and the round car
     expect(riding.budget, 'nothing is asked on a round').toBe(0);
     expect(riding.bag).toMatch(/HOT/);
     expect(await page.evaluate(() => (window as any).canalRecallGame.freeRide), 'an order is never a free ride').toBeFalsy();
-    await expect(page.locator('[data-delivery-address]'), 'the address stays on screen').toBeVisible();
+    await expect(page.locator('.ride-goal .street-sign'), 'the address stays on screen, once').toHaveCount(1);
+    await expect(page.locator('.ride-notes'), 'nothing is counted on an order').toHaveCount(0);
     if (riding.doorHidden === false) console.log(`leg ${leg}: the door was already within 40 m`);
     if (leg === 0) {
-      const help = page.locator('.delivery-help-button');
-      await expect(help).toHaveAttribute('data-delivery-help', 'buurt');
-      await help.click();
+      const help = page.locator('.ride-goal-help');
+      // An address given by its neighbourhood skips the first step.
+      if (await help.getAttribute('data-delivery-help') === 'buurt') await help.click();
       await expect(help).toHaveAttribute('data-delivery-help', 'ask');
       await help.click();
-      await expect(page.locator('.delivery-help-said')).toContainText('“');
+      await expect(page.locator('.ride-goal-line')).toContainText('“');
       await expect(help).toHaveAttribute('data-delivery-help', 'show');
       await help.click();
       expect(await page.evaluate(() => (window as any).canalRecallGame.routeOptions.line), 'Show me draws the route').toBe(true);

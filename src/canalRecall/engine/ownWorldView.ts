@@ -69,6 +69,7 @@ import { boatHudFromQuery } from './boatHud';
 import { COVER_POLL_MS, isCoveredState } from '../labels/coveredState';
 import { AERIAL_POI_MAX, LabelLayer, type PointLabel } from './overlays/labelLayer';
 import { gameLabelContext, type LabelContext } from '../ownMap/labelPolicy';
+import { cardWithheldNames, textSpoils } from '../game/cardSpoilers';
 import { buildSpoilerIndex, type SpoilerIndex } from '../orientationPois';
 import type { MarkedPlace } from '../labels/labelDedupe';
 import { ownPoiFeatures, type OrientationPoiFile } from '../ownPois';
@@ -385,6 +386,7 @@ export class OwnWorldView implements WorldViewOracles {
   private loader: LoaderFrame | null = null;
   private answeredKey = '';
   private ferryTrack: unknown = null;
+  private ferryWithheld = '';
   private poisLoading = false;
   private brandedPois: PointLabel[] = [];
   private placePois: PointLabel[] = [];
@@ -2350,13 +2352,17 @@ export class OwnWorldView implements WorldViewOracles {
   }
 
   setFerryTerminals(track: any, loader: LoaderFrame): void {
-    if (!this.ready || !track || !loader || this.ferryTrack === track) return;
+    if (!this.ready || !track || !loader) return;
+    // A stop named after the street under question drops its name until the answer (2026-12-22, stop Buiksloterweg).
+    const withheld = cardWithheldNames(W().canalRecallGame ?? {}), withheldKey = withheld.join('\u0000');
+    if (this.ferryTrack === track && this.ferryWithheld === withheldKey) return;
     this.ferryTrack = track;
+    this.ferryWithheld = withheldKey;
     const terminals = new Map<string, any>();
     for (const segment of track.segments) if (segment.ferryLink) for (const t of [segment.ferryLink.from, segment.ferryLink.to]) terminals.set(t.id, t);
     const merge = W().CanalRecallFerry?.terminalLabels;
     const list = merge ? merge([...terminals.values()], 150 * 3) : [...terminals.values()];
-    this._labels.setPoints('ferry', list.map((t: any, i: number) => ({ id: `f${i}`, text: `${t.name} ⛴`, kind: 'poi' as const, priority: 100, lngLat: worldToLngLat(t.x, t.y, loader) })));
+    this._labels.setPoints('ferry', list.map((t: any, i: number) => ({ id: `f${i}`, text: withheld.length && textSpoils(t.name, withheld) ? '⛴' : `${t.name} ⛴`, kind: 'poi' as const, priority: 100, lngLat: worldToLngLat(t.x, t.y, loader) })));
   }
 
   setCycleTracks(ways: unknown[]): void {

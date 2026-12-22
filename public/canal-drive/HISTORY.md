@@ -602,6 +602,29 @@ Gameplay pass 3, part 2 (https://claude.ai/artifact/Y3xY2Uk2TA9KuNce3v7DSJ; Davi
   setup stay on G. The parameter is dropped once used, so a reload is a plain reload. `?teach=` is kept for the tab, since route setup
   clears the address.
 - `tests/e2e/teach-first.spec.ts` walks a whole first ride, desktop and phone. Transit, Free Ride and delivery rounds are unchanged.
+## The riding screen: one sign, one card (2026-12-22)
+
+David on a delivery round: "look at this fuckin' UI", and on the destination card "what is the mystery street?". About ten plates in as many
+styles: the address twice, the compass beside a minimap with its own N, "0 / 0 named · 0 pts" and "0.00 km" before anything had happened.
+
+- **What a rider needs:** where am I, where am I going, and the map. `overlay/RideHud.tsx` draws the first two in the React overlay: the street
+  sign (blue enamel, the neighbourhood small on it as on the real ones) and one goal card (label, the place on a sign, needle and distance, one
+  sentence, one help button). `game/rideHud.ts` builds the model; the canvas keeps the minimap and what lives in the world.
+- **Said only when there is something to say:** the score after the first answer; the odometer is on the pause and arrival cards; the compass only
+  when no radar shows; keys in the help panel; boat docks within 40 m on a ride with a destination and never on an order; the neighbourhood's
+  photo card on riding into one, not at the start.
+- **Delivery:** the address is on the card once, help answers in place. "Bag hot" and "No closer" are gone from the screen (the warmth still
+  grades the order). The radar's rim arrow was a needle to a door the round hides, so it shows only when the needle does.
+- **The mystery street** was a review stop with its name withheld. The card now says "Ride to a street you have met" and that its name will be
+  asked there.
+- `hudLayout` takes the cards' measured heights (`rideCards`), so the phone's minimap and notices sit under them. `?rideHud=canvas` draws the old
+  plaque, destination card, compass and key strip.
+- **Faults found while playing, same change:** the old canvas title page (rules, a film quote) showed behind the delivery ticket: behind a start card
+  the canvas is now plain paper and the page is gone. Ferry stops, dock markers, the aboard notice and the neighbourhood on the street sign drop
+  a name that gives the open question away (the stop "Buiksloterweg" stood on screen while the Buiksloterweg was asked; `_placeNameNow`). Route
+  setup says which camera a ride opens in (first person, close, chase) instead of always "behind the vehicle". Ride times leave out the seconds
+  a question holds the bike still (`_rideSeconds`); `raceTime` itself still runs, the question budget and pacing count on it.
+- States in Storybook: Canal Drive / Riding screen.
 
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 

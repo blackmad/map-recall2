@@ -65,6 +65,8 @@ export interface GameCoreHost {
 
   player: Vehicle | null;
   raceTime: number;
+  /** Seconds of `raceTime` the ride stood still for an open question. */
+  _heldTime?: number;
   currentNeighborhood: string;
   travelMode: TravelMode;
   /** 'street' (follow the street, choose at junctions), 'relative'
@@ -575,7 +577,6 @@ export interface PresentationHost extends GameCoreHost {
   _copiedTimer: number;
   /** The ridden path, sampled for the share card (shareCard.ts). */
   _shareTrail?: import('../shareCard').ShareTrail | null;
-  _menuQuote: { text: string; character: string } | null;
   _debugMode: boolean;
   /** Hit targets for the debug overlay's tool links, recomputed as it draws. */
   _debugLinkBounds: DebugLinkBounds[] | null;
@@ -590,8 +591,6 @@ export interface PresentationHost extends GameCoreHost {
   cars?: Array<{ x: number; y: number; angle: number; width: number; length: number; isDrifting: boolean; throttle: number; speed: number; surfaceType: string }>;
 
   /** Canvas hit targets, recomputed as they are drawn. */
-  _alanLinkBounds: LinkBounds | null;
-  _githubLinkBounds: LinkBounds | null;
   _recenterBtnBounds: LinkBounds | null;
   _landmarkCardBounds: LinkBounds | null;
   _landmarkCloseBounds?: LinkBounds | null;
