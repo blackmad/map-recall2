@@ -1,5 +1,26 @@
 # Canal Recall — what is built
 
+## De Clercqstraat 24-40 from reusable pieces (2026-12-22)
+
+David: why can't a street of near-identical houses be modelled quickly and cheaply? Earlier tries described a house and let a kit draw it. This one
+has no description: `scripts/landmarks/amsterdam-1900/pieces.ts` holds finished parts (sash window under its arch, balcony, console cornice,
+gable, mansard, bay window, shop front) and `clercq-row-builder.ts` places them, with sizes read off rectified panoramas. Ten houses, three designs
+and a corner: the first took 30 minutes, the other nine about 8 to write and 20 to fix. 39,763 triangles, 494 KB.
+
+- **Shops:** 12 live bays, approved by David on 2026-12-22 for this block only (`scripts/retail-bays/allow.json`).
+- **Slope:** the street climbs 0.7 m along the row, so it has a set lift and slope in `modelBases.json` (`SET` in `stage-model-bases.ts`).
+- **Arches:** a thin band near the wall colour. The first ones were too thick, heavy and overlapping.
+- **Limit:** in 96 random fronts of 1870-1910 no house was a twin of these. The pieces fit most, but each stretch needs its photo looked at.
+
+## De Clercqstraat 24-40: today's tenants (2026-12-22)
+
+David, on the new De Clercqstraat block: "a bunch of those businesses are gone". Read from the 2025-07-03 panoramas, David's
+December 2026 photo and his own list, as note fixes (`clercq-24-40` in `src/canalRecall/shopNoteFixes.ts`): 36-38 vacant (the
+Keukenstudio just moved out), 30 Coffeeshop Cheech & Chong's (IJscuypje moved to the Da Costakade corner), 28 A & Meer,
+26 Sunny Bites (new row), 24 Stacks Deli. 40 stays FRODA S: Froda's focaccia, FSQ 2026-11-13, is newer than the panorama's
+Pasta Bros, the case that taught the date check in the staleness write-back. A note fix now also drops any staleness
+successor on its pand (`shopNoteFixesApply.ts`), so a tenant read at the door can't be swapped back by an older listing.
+
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
 30 random streets beside their panoramas (seed 771). Ground and shop faults went to their lanes; these three were fixed.
