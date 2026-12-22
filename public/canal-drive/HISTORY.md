@@ -15,6 +15,12 @@ biggest rows first) is read by eye for its brick, bay windows and balconies, and
   neighbour's colour.
 - **Windows before 1860** were too narrow: 0.55 of the front, against 0.66 on 31 random fronts under a ruler (`scripts/look/front-rulers.ts`). The first
   figure came from hand-made fronts, and 97 of the 180 widths stated there are the kit's own fallback. The figures for 1860-1944 held.
+- **The window beside a front door** took the width of the whole pair and lay over the door; it is now one window wide, under the windows above
+  (`bayDoorWindowGeometry`, `look/doorCells.test.ts` checks every door cell). Open shutters stay on the one design whose piers have room.
+- **Offices with window bands** drew blank wall on every piece shorter than one bay. A band can be cut anywhere (`windowlessFacet`): walls with an
+  empty column fell from 33 to 23 and from 119 to 58 on the two counted tiles.
+- **Het Veem in the sticker baseline, 0 to 0.863:** the model did not change shape. Its walls were tagged as paint, so the audit matched 28 of 231
+  panes to a wall; as brick it matches 205 and sees that they stand proud. For the window set-in lane.
 - **Diced out on the way:** orange window bars, navy and green tile feet and blue bay glass. None shows on the photographs.
 - Iron balconies now also draw on 1906-1944 houses that were read with them; the style table kept them to the 19th century.
 

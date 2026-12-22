@@ -1567,5 +1567,6 @@ These older sections were moved verbatim to `TODO-archive-20261217.md`. Check an
 - **Hand-made models drawn a shade off:** evertsen-139-143, evertsen-146-150, coppelstock and leijnsen draw olive brown where the photo is red-brown.
 - **Het Veem's windows** are in threes; the photo has small arched ones in pairs, and double stairs with railings at the doors.
 - **Door surrounds** on ordinary houses: 0 of 13 held readings were right, so they need reading by eye (`scripts/look/prewar-fronts.ts` shows how).
+- **Het Veem's windows stand 23 cm proud of the wall** (sticker share 0.863): take it along in the window set-in batch.
 - **1870-1944 rows still diced:** the smaller rows nobody photographed (`prewar-fronts.ts --list=2000`), and which house of a mixed row has the bay.
 - **Read bay windows** are one shape; the photos also show rounded, square and two-storey ones.

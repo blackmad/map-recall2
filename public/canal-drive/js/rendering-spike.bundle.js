@@ -29345,9 +29345,10 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     }
     if (v.entranceAssembly === "raised-plain") return { axis: 0.335, width: BAY_PX * 0.205, y: 78, height: 166 };
     if (v.entranceAssembly === "raised-pilaster") return { axis: 0.68, width: BAY_PX * 0.205, y: 78, height: 166 };
+    if (v.facadeAssembly === "stacked-open-balcony") return { axis: 0.83, width: BAY_PX * 0.145, y: 88, height: 166 };
     if (quiet || v.head) return { axis: 0.66, width: v.family === "punched" ? 160 : 170, y: 88, height: 166 };
-    const g = bayWindowGeometry({ ...v, windows: 1 }, 76, 150, look2);
-    return { axis: 0.64, ...g };
+    const g = bayWindowGeometry({ ...v, windows: 1, ...v.openingOccupancy === void 0 ? {} : { openingOccupancy: v.openingOccupancy / v.windows } }, 76, 150, look2);
+    return { axis: v.openingOccupancy !== void 0 && v.windows === 2 ? 0.75 : 0.64, ...g };
   }
   function quietDoorAt(p, v, groundY) {
     const { ctx } = p, g = bayDoorGeometry(v), y = GROUND_PX - g.bottom - g.height;

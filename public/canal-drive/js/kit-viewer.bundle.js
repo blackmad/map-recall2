@@ -10773,9 +10773,10 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     }
     if (v.entranceAssembly === "raised-plain") return { axis: 0.335, width: BAY_PX * 0.205, y: 78, height: 166 };
     if (v.entranceAssembly === "raised-pilaster") return { axis: 0.68, width: BAY_PX * 0.205, y: 78, height: 166 };
+    if (v.facadeAssembly === "stacked-open-balcony") return { axis: 0.83, width: BAY_PX * 0.145, y: 88, height: 166 };
     if (quiet || v.head) return { axis: 0.66, width: v.family === "punched" ? 160 : 170, y: 88, height: 166 };
-    const g3 = bayWindowGeometry({ ...v, windows: 1 }, 76, 150, look);
-    return { axis: 0.64, ...g3 };
+    const g3 = bayWindowGeometry({ ...v, windows: 1, ...v.openingOccupancy === void 0 ? {} : { openingOccupancy: v.openingOccupancy / v.windows } }, 76, 150, look);
+    return { axis: v.openingOccupancy !== void 0 && v.windows === 2 ? 0.75 : 0.64, ...g3 };
   }
   var RIBBON_GROUND = {
     ribbon: { y: 80, height: 170 },

@@ -2,11 +2,11 @@
  "note": "Ceilings of check-bare-fronts.ts: lowered by --update, never raised.",
  "tiles": {
   "8414/5384": {
-   "emptyColumns": 119,
+   "emptyColumns": 58,
    "bareRoofs": 41
   },
   "8413/5384": {
-   "emptyColumns": 33,
+   "emptyColumns": 23,
    "bareRoofs": 70
   }
  }

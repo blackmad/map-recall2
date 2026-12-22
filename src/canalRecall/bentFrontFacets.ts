@@ -132,11 +132,15 @@ export const resetSteppedFronts = () => { steppedNow = undefined; };
  * pier either side) whose stretch of the run's repeating cell, from `startM` along the run, takes in part of a window:
  * drawn, that window is squeezed onto the facet or folded round its corners (lane F, pose c19-lennep-note: a 0.7 m
  * chamfer). Such a facet draws plain wall; a facet that only takes in pier keeps its cell.
+ * A window band (BAND_SHARE of the bay or more: ribbon and curtain offices) runs from end to end and can be cut anywhere,
+ * so its facets keep it; blanked, a 3 m piece of a banded office front stood without a window (pand 0363100012237064).
  */
+export const BAND_SHARE = 0.9;
 export function windowlessFacet(startM: number, lenM: number, bayM: number, row: OpeningRow | undefined): boolean {
   if (!row?.axes.length || !(bayM > 0) || !(lenM > 0)) return false;
   const widths = row.axes.map((_, i) => row.widths?.[i] ?? row.width);
-  if (lenM >= Math.max(...widths) * bayM + 2 * FACET_PIER_M) return false;
+  const widest = Math.max(...widths);
+  if (widest >= BAND_SHARE || lenM >= widest * bayM + 2 * FACET_PIER_M) return false;
   const u0 = startM / bayM, u1 = (startM + lenM) / bayM;
   for (let cell = Math.floor(u0) - 1; cell <= Math.ceil(u1); cell++) {
     for (let i = 0; i < row.axes.length; i++) {
