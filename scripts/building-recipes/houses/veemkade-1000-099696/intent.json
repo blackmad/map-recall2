@@ -33,19 +33,21 @@
    "license": "Gemeente Amsterdam panorama, CC BY 4.0"
   }
  ],
- "otherWalls": "window-grid",
  "palette": {
-  "brick": "#8ea6b0",
+  "brick": "#a0a6a8",
   "frame": "#3e4c54",
   "stone": "#9aa4a8",
   "door": "#6a3a28"
  },
  "roof": {
-  "material": "bitumen"
+  "material": "bitumen",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
  },
  "shellRepair": true,
  "closedBands": true,
- "budgetTriangles": 16000,
+ "budgetTriangles": 24000,
  "walls": [
   {
    "wallSurfaces": [
@@ -69,7 +71,7 @@
     "sill": 0.32
    },
    "palette": {
-    "brick": "#8ea6b0",
+    "brick": "#a0a6a8",
     "frame": "#3e4c54",
     "stone": "#9aa4a8"
    },
@@ -80,7 +82,7 @@
     ],
     "w": 0.95,
     "h": 0.8,
-    "sill": 0.0,
+    "sill": 0,
     "deep": 0.6,
     "rail": "solid",
     "lights": 3,
@@ -137,7 +139,7 @@
     "sill": 0.32
    },
    "palette": {
-    "brick": "#8ea6b0",
+    "brick": "#a0a6a8",
     "frame": "#3e4c54",
     "stone": "#9aa4a8"
    },
@@ -148,7 +150,7 @@
     ],
     "w": 0.95,
     "h": 0.8,
-    "sill": 0.0,
+    "sill": 0,
     "deep": 0.6,
     "rail": "solid",
     "lights": 3,
@@ -201,7 +203,7 @@
     "sill": 0.35
    },
    "palette": {
-    "brick": "#8a959a",
+    "brick": "#a0a6a8",
     "frame": "#363b41",
     "stone": "#9aa4a8"
    },
@@ -270,7 +272,7 @@
     "sill": 0.32
    },
    "palette": {
-    "brick": "#8ea6b0",
+    "brick": "#a0a6a8",
     "frame": "#3e4c54",
     "stone": "#9aa4a8"
    },
@@ -281,7 +283,7 @@
     ],
     "w": 0.95,
     "h": 0.8,
-    "sill": 0.0,
+    "sill": 0,
     "deep": 0.6,
     "rail": "solid",
     "lights": 3,
@@ -336,7 +338,7 @@
     "sill": 0.32
    },
    "palette": {
-    "brick": "#8ea6b0",
+    "brick": "#a0a6a8",
     "frame": "#3e4c54",
     "stone": "#9aa4a8"
    },
@@ -347,7 +349,7 @@
     ],
     "w": 0.95,
     "h": 0.8,
-    "sill": 0.0,
+    "sill": 0,
     "deep": 0.6,
     "rail": "solid",
     "lights": 3,
@@ -383,10 +385,123 @@
    "baysPerStorey": 1
   }
  ],
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  2,
+  7,
+  16,
+  19,
+  20,
+  27,
+  33,
+  34,
+  38,
+  39,
+  41,
+  42,
+  44,
+  45,
+  47,
+  50,
+  54,
+  55,
+  56,
+  57,
+  60,
+  61,
+  62,
+  64,
+  65,
+  68,
+  69,
+  72,
+  73,
+  74,
+  75,
+  78,
+  81,
+  82,
+  83,
+  84,
+  86,
+  87,
+  90,
+  91,
+  92,
+  94,
+  95,
+  97,
+  98,
+  99,
+  101,
+  102,
+  103,
+  104,
+  107,
+  108,
+  109,
+  114,
+  115,
+  116,
+  117,
+  118,
+  121,
+  122,
+  123,
+  124,
+  126,
+  127,
+  128,
+  129,
+  130,
+  131,
+  132,
+  133,
+  134,
+  135,
+  136,
+  137,
+  141,
+  142,
+  147,
+  153,
+  155,
+  157,
+  158,
+  159,
+  162,
+  163,
+  166,
+  167,
+  168,
+  169,
+  171,
+  174,
+  175,
+  176,
+  177,
+  179,
+  180,
+  189,
+  190,
+  193
+ ],
  "notes": [
   "Kit batch kit-batch-8504-20261121 (2026-11-21), group 1 (Eastern docklands). Twin of Veemkade 1106-1210 (veemkade-1106-068169): the same system and colours, re-read on this pand's own crops, which agree bay for bay.",
   "Groups: 0 the west 38 m of the street wall (w02-196 2025-06-16): seven bays of a grey fibre-cement panel storey with one wide three-light window per bay between two recessed balcony storeys with dark mesh balustrades and dark soffits, the grey fins at the bay joints left as wall between per-bay loggias; ground a tall glazed storey with timber frames under the cantilevered slab; 1 the east 22 m (w03-196 2024-10-16), four bays, aligned with 0; 2 the 68 m quay wall (w01-16 2025-06-16, 45 % foliage): ribbed grey metal bands with ribbon windows on six upper storeys over the same glazed timber ground.",
   "mainSurface: the street panels are cut into many 3DBAG surfaces (some only to 12-13 m); the widest full-height surface carries the bay grid.",
-  "otherWalls: the stepped set-back walls behind the street front (15-23 m, sawtooth timber roof pavilions) and the short east and west ends have no straight crop; they stay in the shader window grid."
- ]
+  "otherWalls: the stepped set-back walls behind the street front (15-23 m, sawtooth timber roof pavilions) and the short east and west ends have no straight crop; they stay in the shader window grid.",
+  "Triage pass 2026-12-22 (seen beside the street panorama): light grey panels."
+ ],
+ "measured": {
+  "date": "2026-12-22",
+  "groups": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "otherWalls": true
+ }
 }

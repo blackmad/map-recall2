@@ -1,5 +1,26 @@
 # Canal Recall — what is built
 
+## Large ordinary buildings: walls nobody described, roof scraps, brick by eye (2026-12-22)
+
+Part C of the building triage (all 1,562 custom models beside street photos). 124 of the 178 installed large models were poor or silly, mostly for
+the same three reasons, so those were fixed on all of them first.
+
+- **Walls no photo described** drew a painted grid of small square windows, the same on every building. `otherWalls: 'like-fronts'`
+  (`buildingRecipe/likeFronts.ts`) gives such a wall the storeys, bays, windows and colour of the nearest described front with a like bearing,
+  without its one-off parts (entrance, signs, shops, hoists). Lift boxes, party walls, walls under 1.8 m wide and fronts stated windowless stay
+  plain. Walls no street can see (`scripts/building-recipes/courtyard-walls.ts`, sight lines from the streets through the 3DBAG outlines) keep a
+  painted window of the same size, at no triangles; so do the few whose outline cannot hold a cut window.
+- **Ragged roof scraps** from the height scan: `roof.tidy` on, except on two buildings where it opened a wall edge (Piri Reisplein, Laing's Nekstraat).
+- **Too red brick:** colours nobody measured snapped to the city palette, which is vivid orange. They are now read by eye from municipal
+  panoramas and marked as measured (`measured.otherWalls` covers the copied walls).
+- Then the 124 one by one beside two street photos each: storeys, bays, window shapes, balconies, bands, roof edge. The other 54 looked at too.
+- 176 of 178 reinstalled. `pand-094874` and `pand-137174` have no recipe in the repository. `install-large.ts --reviewed=<note>` reinstalls a model
+  compared by eye instead of by the likeness gate; the geometry gates still have to pass. All are meshopt-compressed: 106 MB became 56 MB, though
+  they hold more triangles (63 have a higher budget of their own).
+- `likeFronts.test.ts` fails when more than the two known models show the generic grid. Kit tests that borrowed these buildings now read kept copies
+  (`kit-fixtures/`, `kitIntent`), so improving a building no longer breaks them.
+- Still wrong: Haarlemmerweg 325 (screens are one sheet), the Louise Wentstraat towers (no glass balconies), Windroosplein (roof slabs),
+  Akbarstraat (yellow brick in the courtyard), ground-floor shops (live retail thread).
 ## Buildings with more than one height (2026-12-22)
 
 David rejected a picture of Daguerrestraat: its corner is 25 m tall and drew at 16.6 m. The cause was citywide. A pand was published with one height, 3DBAG's

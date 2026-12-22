@@ -113,6 +113,9 @@ Free for Antigravity:
 
 ### P2 buildings (follow the modeling guide; acceptance is likeness to the photo)
 12. **Prinseneiland warehouse type**: landed in #481 (integrated 2026-12-20) — reusable `row-warehouse-bay` house-row component (centred loading-door bays, curved-top paired shutters with iron strap hinges, Juliet railings, `boogvensters`, spout-gable hoist beams + dark coping) with `prinseneiland-63-83` and `prinseneiland-5-25` (11 surveyed pands / 19 fronts).
+14. **Large ordinary buildings, what is left** (HISTORY "Large ordinary buildings", 2026-12-22): Haarlemmerweg 325 screens as separate decks,
+    glass balconies on the Louise Wentstraat towers, Windroosplein roof slabs, yellow brick in the Akbarstraat courtyard; recipes for `pand-094874`
+    and `pand-137174`, the last two with the generic window grid. Then the poor and silly single houses, once PR 632 (live shops in them) is in.
 15. **Next landmark models from the queue**: `public/canal-drive/landmark-backlog.json` (how to pick and build:
     `docs/START-HERE-buildings.md`), pending entries first, ordered by ride visibility
     (`scripts/building-recipes/ride-visibility.ts`). Includes the 49 Wikipedia buildings from PR 453; 8 of them are

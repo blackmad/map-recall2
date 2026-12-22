@@ -9039,6 +9039,53 @@
   // src/canalRecall/canalhouseRecipes.ts
   var CANALHOUSE_COMPONENT_VERSIONS = Object.freeze({ shell: "3", roof: "11", frontage: "4", opening: "20", glazedBay: "1", facadeDetail: "11", ornament: "2", dormer: "8", nativeAperture: "1", cornice: "6", crown: "5", entrance: "9", hoist: "1" });
 
+  // src/canalRecall/look/windowGridGlsl.ts
+  var glslF = (v) => Number.isInteger(v) ? v.toFixed(1) : String(v);
+  var WINDOW_GRID_BAY_M = 3;
+  var WINDOW_GRID_STOREY_M = 3.2;
+  var WINDOW_GRID_BOX = { x0: 0.28, x1: 0.72, y0: 0.3, y1: 0.8, frame: 0.035 };
+  var WINDOW_GRID_GLSL = (
+    /* glsl */
+    `
+void cityWindowGrid(vec2 m, inout vec3 c, inout vec2 mk) {
+  vec2 cell = fract(m / vec2(${glslF(WINDOW_GRID_BAY_M)}, ${glslF(WINDOW_GRID_STOREY_M)}));
+  vec2 lo = vec2(${glslF(WINDOW_GRID_BOX.x0)}, ${glslF(WINDOW_GRID_BOX.y0)}), hi = vec2(${glslF(WINDOW_GRID_BOX.x1)}, ${glslF(WINDOW_GRID_BOX.y1)});
+  vec2 aa = max(fwidth(cell), vec2(1e-4));
+  vec2 inO = smoothstep(lo - aa, lo + aa, cell) * (1.0 - smoothstep(hi - aa, hi + aa, cell));
+  vec2 lg = lo + ${glslF(WINDOW_GRID_BOX.frame)}, hg = hi - ${glslF(WINDOW_GRID_BOX.frame)};
+  vec2 inG = smoothstep(lg - aa, lg + aa, cell) * (1.0 - smoothstep(hg - aa, hg + aa, cell));
+  float outer = inO.x * inO.y, glass = inG.x * inG.y;
+  // far away the cells shrink under a pixel: fade the grid to the wall rather than shimmer
+  float fade = 1.0 - smoothstep(0.08, 0.2, max(aa.x, aa.y));
+  vec3 win = mix(vec3(0.86, 0.85, 0.82), mix(vec3(0.17, 0.21, 0.25), vec3(0.33, 0.39, 0.44), cell.y), glass);
+  float k = outer * fade;
+  c = mix(c, win, k);
+  mk.r *= 1.0 - k;
+  mk.g *= 1.0 - k;
+}`
+  );
+  var WINDOW_GRID_BOX_GLSL = (
+    /* glsl */
+    `
+uniform vec4 cityGridBox;
+uniform vec3 cityGridFrame;
+void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
+  vec2 cell = fract(m / vec2(${glslF(WINDOW_GRID_BAY_M)}, ${glslF(WINDOW_GRID_STOREY_M)}));
+  vec2 lo = cityGridBox.xy, hi = cityGridBox.zw;
+  vec2 aa = max(fwidth(cell), vec2(1e-4));
+  vec2 inO = smoothstep(lo - aa, lo + aa, cell) * (1.0 - smoothstep(hi - aa, hi + aa, cell));
+  vec2 lg = lo + ${glslF(WINDOW_GRID_BOX.frame)}, hg = hi - ${glslF(WINDOW_GRID_BOX.frame)};
+  vec2 inG = smoothstep(lg - aa, lg + aa, cell) * (1.0 - smoothstep(hg - aa, hg + aa, cell));
+  float outer = inO.x * inO.y, glass = inG.x * inG.y;
+  float fade = 1.0 - smoothstep(0.08, 0.2, max(aa.x, aa.y));
+  vec3 win = mix(cityGridFrame, mix(vec3(0.17, 0.21, 0.25), vec3(0.33, 0.39, 0.44), cell.y), glass);
+  float k = outer * fade;
+  c = mix(c, win, k);
+  mk.r *= 1.0 - k;
+  mk.g *= 1.0 - k;
+}`
+  );
+
   // src/canalRecall/buildingRecipe/signLogos.ts
   var isNode = typeof process !== "undefined" && !!process.versions?.node;
   var nodeFs = isNode ? process.getBuiltinModule("node:fs") : void 0;
@@ -17898,53 +17945,6 @@ void main() {
 }`
   );
   var POOL_KEY = Symbol("highlightPassPool");
-
-  // src/canalRecall/look/windowGridGlsl.ts
-  var glslF = (v) => Number.isInteger(v) ? v.toFixed(1) : String(v);
-  var WINDOW_GRID_BAY_M = 3;
-  var WINDOW_GRID_STOREY_M = 3.2;
-  var WINDOW_GRID_BOX = { x0: 0.28, x1: 0.72, y0: 0.3, y1: 0.8, frame: 0.035 };
-  var WINDOW_GRID_GLSL = (
-    /* glsl */
-    `
-void cityWindowGrid(vec2 m, inout vec3 c, inout vec2 mk) {
-  vec2 cell = fract(m / vec2(${glslF(WINDOW_GRID_BAY_M)}, ${glslF(WINDOW_GRID_STOREY_M)}));
-  vec2 lo = vec2(${glslF(WINDOW_GRID_BOX.x0)}, ${glslF(WINDOW_GRID_BOX.y0)}), hi = vec2(${glslF(WINDOW_GRID_BOX.x1)}, ${glslF(WINDOW_GRID_BOX.y1)});
-  vec2 aa = max(fwidth(cell), vec2(1e-4));
-  vec2 inO = smoothstep(lo - aa, lo + aa, cell) * (1.0 - smoothstep(hi - aa, hi + aa, cell));
-  vec2 lg = lo + ${glslF(WINDOW_GRID_BOX.frame)}, hg = hi - ${glslF(WINDOW_GRID_BOX.frame)};
-  vec2 inG = smoothstep(lg - aa, lg + aa, cell) * (1.0 - smoothstep(hg - aa, hg + aa, cell));
-  float outer = inO.x * inO.y, glass = inG.x * inG.y;
-  // far away the cells shrink under a pixel: fade the grid to the wall rather than shimmer
-  float fade = 1.0 - smoothstep(0.08, 0.2, max(aa.x, aa.y));
-  vec3 win = mix(vec3(0.86, 0.85, 0.82), mix(vec3(0.17, 0.21, 0.25), vec3(0.33, 0.39, 0.44), cell.y), glass);
-  float k = outer * fade;
-  c = mix(c, win, k);
-  mk.r *= 1.0 - k;
-  mk.g *= 1.0 - k;
-}`
-  );
-  var WINDOW_GRID_BOX_GLSL = (
-    /* glsl */
-    `
-uniform vec4 cityGridBox;
-uniform vec3 cityGridFrame;
-void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
-  vec2 cell = fract(m / vec2(${glslF(WINDOW_GRID_BAY_M)}, ${glslF(WINDOW_GRID_STOREY_M)}));
-  vec2 lo = cityGridBox.xy, hi = cityGridBox.zw;
-  vec2 aa = max(fwidth(cell), vec2(1e-4));
-  vec2 inO = smoothstep(lo - aa, lo + aa, cell) * (1.0 - smoothstep(hi - aa, hi + aa, cell));
-  vec2 lg = lo + ${glslF(WINDOW_GRID_BOX.frame)}, hg = hi - ${glslF(WINDOW_GRID_BOX.frame)};
-  vec2 inG = smoothstep(lg - aa, lg + aa, cell) * (1.0 - smoothstep(hg - aa, hg + aa, cell));
-  float outer = inO.x * inO.y, glass = inG.x * inG.y;
-  float fade = 1.0 - smoothstep(0.08, 0.2, max(aa.x, aa.y));
-  vec3 win = mix(cityGridFrame, mix(vec3(0.17, 0.21, 0.25), vec3(0.33, 0.39, 0.44), cell.y), glass);
-  float k = outer * fade;
-  c = mix(c, win, k);
-  mk.r *= 1.0 - k;
-  mk.g *= 1.0 - k;
-}`
-  );
 
   // src/canalRecall/look/facadeShader.ts
   var f1 = (v) => Number.isInteger(v) ? v.toFixed(1) : String(v);

@@ -48,8 +48,8 @@
    "windows": "wide",
    "deepBars": true,
    "palette": {
-    "brick": "#bfa271",
-    "frame": "#4a3e32",
+    "brick": "#9f8c62",
+    "frame": "#6b5d42",
     "stone": "#c8b890"
    },
    "hand": [
@@ -57,12 +57,13 @@
     "palette",
     "plinth",
     "system",
-    "windowShape"
+    "windowShape",
+    "dressings"
    ],
    "windowShape": {
-    "w": 0.4,
-    "h": 0.52,
-    "sill": 0.3
+    "w": 0.78,
+    "h": 0.76,
+    "sill": 0.1
    },
    "plinth": {
     "storeys": [
@@ -72,6 +73,10 @@
     "sill": 0.02,
     "h": 0.9,
     "pier": 0.5
+   },
+   "dressings": {
+    "colour": "#b09a6c",
+    "surrounds": {}
    }
   },
   {
@@ -85,20 +90,25 @@
    "windows": "wide",
    "deepBars": true,
    "palette": {
-    "brick": "#bfa271",
-    "frame": "#4a3e32",
+    "brick": "#9f8c62",
+    "frame": "#6b5d42",
     "stone": "#c8b890"
    },
    "hand": [
     "baysPerStorey",
     "palette",
     "system",
-    "windowShape"
+    "windowShape",
+    "dressings"
    ],
    "windowShape": {
-    "w": 0.48,
-    "h": 0.62,
-    "sill": 0.15
+    "w": 0.78,
+    "h": 0.76,
+    "sill": 0.1
+   },
+   "dressings": {
+    "colour": "#b09a6c",
+    "surrounds": {}
    }
   },
   {
@@ -121,21 +131,33 @@
     "band": "brick"
    },
    "palette": {
-    "brick": "#352e2a",
-    "frame": "#2a2e32",
-    "stone": "#e0d8c0"
+    "brick": "#6a5a50",
+    "frame": "#e9e6de",
+    "stone": "#e8e3d6"
    },
    "entrance": {
     "bay": 2
    },
    "hand": [
     "system",
-    "baysPerStorey"
+    "baysPerStorey",
+    "palette",
+    "cornice",
+    "dressings"
    ],
    "windowShape": {
     "w": 0.334,
     "h": 0.55,
     "sill": 0
+   },
+   "dressings": {
+    "colour": "#e8e3d6",
+    "quoins": {
+     "ends": true
+    },
+    "heads": {
+     "kind": "lintel"
+    }
    }
   },
   {
@@ -156,20 +178,25 @@
    "windows": "wide",
    "deepBars": true,
    "palette": {
-    "brick": "#bfa271",
-    "frame": "#4a3e32",
+    "brick": "#9f8c62",
+    "frame": "#6b5d42",
     "stone": "#c8b890"
    },
    "hand": [
     "baysPerStorey",
     "palette",
     "system",
-    "windowShape"
+    "windowShape",
+    "dressings"
    ],
    "windowShape": {
-    "w": 0.48,
-    "h": 0.62,
-    "sill": 0.15
+    "w": 0.78,
+    "h": 0.76,
+    "sill": 0.1
+   },
+   "dressings": {
+    "colour": "#b09a6c",
+    "surrounds": {}
    }
   },
   {
@@ -183,20 +210,25 @@
    "windows": "wide",
    "deepBars": true,
    "palette": {
-    "brick": "#bfa271",
-    "frame": "#4a3e32",
+    "brick": "#9f8c62",
+    "frame": "#6b5d42",
     "stone": "#c8b890"
    },
    "hand": [
     "baysPerStorey",
     "palette",
     "system",
-    "windowShape"
+    "windowShape",
+    "dressings"
    ],
    "windowShape": {
-    "w": 0.48,
-    "h": 0.62,
-    "sill": 0.15
+    "w": 0.78,
+    "h": 0.76,
+    "sill": 0.1
+   },
+   "dressings": {
+    "colour": "#b09a6c",
+    "surrounds": {}
    }
   },
   {
@@ -249,26 +281,221 @@
     "band": "brick"
    },
    "palette": {
-    "brick": "#352e2a",
-    "frame": "#2a2e32",
-    "stone": "#e0d8c0"
+    "brick": "#6a5a50",
+    "frame": "#e9e6de",
+    "stone": "#e8e3d6"
    },
    "hand": [
     "system",
-    "baysPerStorey"
+    "baysPerStorey",
+    "palette",
+    "cornice",
+    "dressings"
    ],
    "windowShape": {
     "w": 0.334,
     "h": 0.55,
     "sill": 0
+   },
+   "dressings": {
+    "colour": "#e8e3d6",
+    "quoins": {
+     "ends": true
+    },
+    "heads": {
+     "kind": "lintel"
+    }
    }
   }
  ],
- "otherWalls": "blank",
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  1,
+  6,
+  7,
+  8,
+  10,
+  11,
+  13,
+  14,
+  18,
+  20,
+  26,
+  30,
+  32,
+  36,
+  38,
+  39,
+  42,
+  44,
+  45,
+  47,
+  49,
+  51,
+  52,
+  53,
+  54,
+  57,
+  58,
+  59,
+  63,
+  64,
+  65,
+  67,
+  68,
+  69,
+  70,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  80,
+  83,
+  85,
+  87,
+  88,
+  89,
+  90,
+  91,
+  92,
+  93,
+  94,
+  96,
+  97,
+  98,
+  99,
+  100,
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110,
+  111,
+  112,
+  114,
+  118,
+  119,
+  120,
+  121,
+  123,
+  124,
+  125,
+  126,
+  127,
+  128,
+  129,
+  131,
+  132,
+  133,
+  134,
+  135,
+  136,
+  137,
+  138,
+  139,
+  141,
+  143,
+  144,
+  145,
+  146,
+  149,
+  150,
+  151,
+  152,
+  153,
+  154,
+  155,
+  156,
+  157,
+  158,
+  159,
+  160,
+  161,
+  162,
+  166,
+  167,
+  168,
+  169,
+  170,
+  171,
+  172,
+  173,
+  174,
+  175,
+  176,
+  177,
+  178,
+  179,
+  180,
+  181,
+  182,
+  183,
+  184,
+  185,
+  186,
+  187,
+  188,
+  189,
+  190,
+  192,
+  193,
+  194,
+  195,
+  196,
+  201,
+  202,
+  204,
+  206,
+  207,
+  208,
+  209,
+  210,
+  211,
+  212,
+  213,
+  214,
+  215,
+  216,
+  217,
+  218,
+  219,
+  220,
+  221,
+  222,
+  223,
+  224,
+  225,
+  226,
+  227,
+  228,
+  230,
+  231,
+  233,
+  235,
+  236,
+  238,
+  240,
+  241,
+  242,
+  243,
+  246,
+  248,
+  249
+ ],
  "roof": {
   "material": "slate",
   "flatHex": "#81898d",
-  "pitchedHex": "#81898d"
+  "pitchedHex": "#81898d",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
  },
  "palette": {
   "brick": "#bfa271",
@@ -286,7 +513,8 @@
   "Refit 2026-10-25 (issue #59): the Hyatt Regency (2021) is a grid of deep splayed brick frames in a golden glazed brick, a window of about half the cell's width at the back of each cell. Brick #bfa271 from the sunlit piers of w02-342L (#d0af81 sunlit, #a18a64 shaded spandrel); the gate's crops are overcast or shaded (#6a6350, #594f3b) and FAIL on wall lightness only: a misread of light, allowed as inferred. walls[1] (w02-342L, Spinozastraat): 12 cells of 3.8 m (was 8), windows w 0.48, h 0.62, sill 0.15: glazing and columns now match (0.32 vs 0.32, 12 vs 13). walls[0] (w01-162): its crop is the left wing, a frame grid of large loggia-like cells beside green glazed-tile cladding: 3 cells (was 8), windows w 0.4, the ground as a one-light plinth. Kit cannot say: the deep splayed (chamfered) reveals of the frame grid, the green mottled tile cladding of the side wings, the mansard skylights.",
   "roof.flatHex #81898d: the PDOK orthophoto's reading of this pand (roof-facts 14/8415/5385: slot slate, rgb 132/140/140, confidence 1; roof-flat.ts), the colour the city drew it in before the install.",
   "roof.pitchedHex #81898d: the PDOK orthophoto's reading of this pand (roof-facts 14/8415/5385: slot slate, rgb 132/140/140, confidence 1; roof-flat.ts --pitched), the colour the city drew its pitched roofs in (issue #73).",
-  "Lane large-buildings-20261120 (2026-11-20): four photographed walls joined groups. 3 the SE yellow grid front (w03-122, 2019-05-14, five bays) and 4 the E front (w06-72, 2021-03-19, four bays), both in group 1's measured brick and window shape; 5 the 1890s warehouse on the N (w07-341L, 2021-03-19), brick #534943 sampled, its proud box windows drawn as plain dark-framed windows (the kit's windowBox is one span per storey, it cannot place single scattered boxes); 6 the dark-brick corner house (w09-341, 2024-12-10) in group 2's palette, three bays."
+  "Lane large-buildings-20261120 (2026-11-20): four photographed walls joined groups. 3 the SE yellow grid front (w03-122, 2019-05-14, five bays) and 4 the E front (w06-72, 2021-03-19, four bays), both in group 1's measured brick and window shape; 5 the 1890s warehouse on the N (w07-341L, 2021-03-19), brick #534943 sampled, its proud box windows drawn as plain dark-framed windows (the kit's windowBox is one span per storey, it cannot place single scattered boxes); 6 the dark-brick corner house (w09-341, 2024-12-10) in group 2's palette, three bays.",
+  "Triage pass 2026-12-22 (seen beside the street panorama): hotel with deep square frames, villa with white corner blocks."
  ],
  "measured": {
   "date": "2026-10-14",
@@ -296,7 +524,10 @@
    2,
    3,
    4,
-   5
-  ]
- }
+   5,
+   6
+  ],
+  "otherWalls": true
+ },
+ "budgetTriangles": 22000
 }

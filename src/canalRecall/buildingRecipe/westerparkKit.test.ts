@@ -7,6 +7,7 @@
  * Haarlemmerweg 91-109. Every addition is opt-in: absent, the mesh is unchanged.
  */
 import {test} from 'node:test';
+import {kitIntent} from './recipeFixtures.ts';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {validateLargeIntent} from './largeIntent.ts';
@@ -17,7 +18,7 @@ import {WINDOW_BOX, fitWindowBox, windowBoxProblems, windowBoxRect} from '../blo
 import {meshHashOf} from '../../../scripts/building-recipes/mesh-hash.ts';
 
 const HOUSES = 'scripts/building-recipes/houses';
-const raw = (id: string) => JSON.parse(fs.readFileSync(`${HOUSES}/${id}/intent.json`, 'utf8'));
+const raw = (id: string) => kitIntent(id);
 const facts = (id: string): BuildingFacts => JSON.parse(fs.readFileSync(`${HOUSES}/${id}/facts.json`, 'utf8'));
 const GWL = 'haarlemmerweg-217-101656', CORNER = 'haarlemmerweg-285-097137';
 
@@ -72,7 +73,7 @@ test('mainSurface: names the main panel (Haarlemmerweg 285-303 west wing); must 
 });
 
 test('gateways.keepRow: the other ground bays keep the ground row and hall doors may join', () => {
-  const base = JSON.parse(fs.readFileSync('scripts/building-recipes/houses/haarlemmerweg-315-135676/intent.json', 'utf8'));
+  const base = kitIntent('haarlemmerweg-315-135676');
   assert.doesNotThrow(() => validateLargeIntent(base));
   const noKeep = structuredClone(base); delete noKeep.walls[0].gateways.keepRow;
   assert.throws(() => validateLargeIntent(noKeep), /hallDoors: not with hoist, entrance or gateways/);

@@ -50,6 +50,8 @@ export function evaluateLargeGates(tris: Tri[], built: CompiledLargeBuilding, op
   // Panel frames are rebuilt from the recipe (same buildHost as compose).
   for (const p of built.panels) panels.set(p.index, p);
   for (const grp of recipe.groups) {
+    // a wall that repeats a described front (`like-fronts`) stands on the 3DBAG shell as it is: no reading of its own to check
+    if (grp.likeFront) continue;
     const p = grp.mainPanel === null ? undefined : panels.get(grp.mainPanel);
     if (!p) { g(`eaves-vs-3dbag/walls[${grp.index}]`, false, 'no panel', 'the group owns at least one panel'); continue; }
     const roofP10 = (u0: number, u1: number, d = 0.08) => {
