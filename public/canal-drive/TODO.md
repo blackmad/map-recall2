@@ -260,7 +260,9 @@ wrong bays or categories (BAG unit matching) and drawing bugs. Order, each step 
 `src/canalRecall/retailStaleness.ts`:
 1. Gemeenteblad horeca notices (repository.overheid.nl/sru, public domain, so names may be drawn). "(Nieuw)" exploitatievergunning
    notices name the business and the exact unit (e.g. Poyito, Kinkerstraat 142-H, 2026-12-18), months before the licence register.
-2. `npm run retail:refresh`, run monthly: newest Overture (operating_status + confidence), FSQ (open + closed), Overpass with meta,
+2. Shipping landed 2026-12-22 (`publish-staleness.ts`, HISTORY "Stale shop names"); the 13 held rows are in its log. Left:
+   run the refresh monthly, then `publish-staleness.ts` and a world compile. The refresh needs `.cache/retail-ground`
+   (Overpass, Overture), absent in fresh cloud clones. `npm run retail:refresh`, run monthly: newest Overture (operating_status + confidence), FSQ (open + closed), Overpass with meta,
    ATP chains and horeca licences, then staleness with a diff. Add the FSQ recency rule: a place refreshed in the last 18 months
    beats OSM. The BAG unit decides the bay, because recency alone can't separate neighbours (Dubble and Monks at Bilderdijkstraat 46
    were refreshed 5 days apart).
