@@ -178,6 +178,8 @@ export async function settleForShot(page: Page, where = 'shot', timeoutMs = 120_
       if (vm?.settleTick) vm.settleTick(); else vm?.host?.triggerRepaint?.();
       const w = vm?.worldSettled?.() ?? { settled: true };
       const pending: string[] = vm?.pendingWork?.() ?? [];
+      // Trees load in idle slices, outside every settle check: a picture taken without them shows a bare street.
+      if (vm?._inventoryTrees?.busy?.()) pending.push('trees');
       const stats = vm?._threeBuildings?.stats?.();
       return { settled: !!w.settled, pending, buildings: typeof stats?.buildings === 'number' ? stats.buildings : null };
     });

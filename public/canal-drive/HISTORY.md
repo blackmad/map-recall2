@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
+
+30 random streets beside their panoramas (seed 771). Ground and shop faults went to their lanes; these three were fixed.
+
+- **Trees minutes late on a slow machine:** 17 of 30 frames had no trees a minute after arriving, though the municipal data has 14 to 149 in view. Tree
+  tiles compile in idle callbacks; a machine that never goes idle only gets the 250 ms timeout call, with no time remaining, and `cellIdle` then
+  worked 0.3 ms of every 250. `treeIdleBudgetMs` gives a timed-out call 2 % of the time since the last one, 3 to 12 ms; frames with idle time are
+  as before. First trees after a jump, software renderer: Czaar Peterstraat 112 → 4 s, Spaarndammerdijk 60 → 5 s, 's-Gravendijkdreef 24 → 7 s.
+  The test helper `settleForShot` now also waits for trees (`InventoryTrees.busy`), so frames no longer show bare streets.
+- **Terraces a storey up (Ookmeerweg 52.36170, 4.78340; Buikslotermeerplein):** until relief has loaded a point has no height, and terraces, markets,
+  street furniture and flag masts took 0 for it, 2 to 4 m over the polder streets. `rendererShared/knownGround.ts` leaves such things out until the
+  height is known; the arriving relief already asks for the rebuild.
+- **Wind turbines (Hornweg 52.41465, 4.80054):** none were drawn. 46 from OpenStreetMap (`scripts/turbines/build-wind-turbines.ts`; four small ones in
+  pairs left out), hub and rotor from the tags or model, else 78 and 80 m. `engine/turbineLayer.ts`: three instanced draws, about 10,000 triangles
+  for all of them, rotors turning in the shader on the frame clock. `?windTurbines=0` never builds it.
+
 ## Storefront planters and half windows beside fronts (2026-12-22)
 
 - **Storefront planters and half windows beside fronts** (2026-12-22, David on the 18 Dec notes: "planters look terrible",

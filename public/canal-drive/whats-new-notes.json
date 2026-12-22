@@ -3,6 +3,66 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Wind turbines over the harbour",
+      "text": "The 46 large wind turbines of the harbour, Noord and the city's edge now stand where they really are, with their blades turning. You can see them from far off, for example by the Nieuwe Hemweg.",
+      "where": [
+        4.842,
+        52.4062
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-wind-turbines-before.jpg",
+          "alt": "A harbour road under an empty sky",
+          "caption": "Nieuwe Hemweg — Before",
+          "guard": {
+            "target": [
+              0.23,
+              0.08,
+              0.15,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-wind-turbines-after.jpg",
+          "alt": "The same harbour road with a tall white wind turbine at the end of it",
+          "caption": "Nieuwe Hemweg — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Trees show up right away",
+      "text": "On a slow phone or laptop, a new street could stay bare for a minute or two before its trees appeared. They now show up within seconds. Café terraces also no longer hang in the air while a street is still loading.",
+      "where": [
+        4.92951,
+        52.37009
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-trees-arrive-before.jpg",
+          "alt": "Czaar Peterstraat with its shops and tram track, without a single tree",
+          "caption": "Czaar Peterstraat, one minute after arriving — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-trees-arrive-after.jpg",
+          "alt": "The same view with a row of tall trees on both sides",
+          "caption": "Czaar Peterstraat, one minute after arriving — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-terrace-floats-before.jpg",
+          "alt": "A café's parasols and glass screens hang in the air, a floor above the pavement",
+          "caption": "Ookmeerweg — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-terrace-floats-after.jpg",
+          "alt": "The same parasols and screens stand on the pavement, behind a row of trees",
+          "caption": "Ookmeerweg — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Café planters hold small olive trees",
       "text": "Restaurants and cafés that stand planters at their door, like Carletto on Gerard Doustraat, drew a brown box under a green cube. They now draw the square grey planter with a small olive or bay tree that the street photos show, a little different at each door.",
       "where": [
