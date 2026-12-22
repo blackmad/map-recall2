@@ -783,7 +783,7 @@ export function withSetbackCrown(b: MeshBuilding, look: BuildingLook): MeshBuild
   const crown: MeshBuilding = {
     ...b, id: `${b.id}:setback`, rangeOwner: b.id, polygons: [[inset]], minHeightM: bodyTop, heightM: top, setbackCrown: false,
     wallHex: cladding, accentHex: cladding, groundHex: undefined, layers: { upper: bayLayer('modern', 7, 'upper'), ground: bayLayer('modern', 7, 'upper'), door: bayLayer('modern', 7, 'upper') },
-    shop: false, shopfront: false, signature: undefined, chain: undefined, extras: false, streetAppearance: undefined, gardenRoom: undefined,
+    shop: false, shopfront: false, signature: undefined, chain: undefined, retailFront: undefined, retailBays: undefined, shopRun: undefined, specGlass: undefined, extras: false, streetAppearance: undefined, gardenRoom: undefined,
     flatRoof: b.flatRoof ? { ...b.flatRoof, lip: false } : undefined, period: undefined,
   };
   return [body, crown];

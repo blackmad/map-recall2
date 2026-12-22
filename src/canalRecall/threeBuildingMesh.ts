@@ -2412,6 +2412,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
   const addKind = (kind: string, tris: number) => { if (tris) kinds[kind] = (kinds[kind] ?? 0) + tris; };
   addKind('sliver-seam', sliverSeamQuads);
   let v = 0, q = 0, ti = wallIndices, wi = 0;
+  let held: (() => void) | undefined;
   for (const [bi, { b, quads, roof, lid, under, sign, extraTris, recInput, shade }] of quadsByBuilding.entries()) {
     // Contact shade: every wall vertex of the building carries its foot (tint.a) and crown/ao (accent.a) codes.
     const contactWalls = contacts && shade ? shade : null;
@@ -2738,15 +2739,21 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     const last = ranges[ranges.length - 1];
     if (b.rangeOwner && last?.id === b.rangeOwner && last.start + last.count === start) last.count += v - start;
     else if (!(v === start && (mode === 'rooms' || mode === 'cellRooms') && options.layoutOnly?.has(b.id))) ranges.push({ id: b.id, start, count: v - start });
-    if (panes.length) { const paneStart = v; for (const t of panes) emitSign(t, 0); ranges.push({ id: `${b.id}${PANE_SUFFIX}`, start: paneStart, count: v - paneStart }); }
-    if (cellPanes.length && cellPanes[0].paneTile !== undefined) {
-      // `?cellRoomCells` (shopCellRooms.ts): one range per z20 tile, hidden as that tile's cellrooms chunk draws.
-      const byTile = new Map<string, SignTri[]>();
-      for (const t of cellPanes) { const l = byTile.get(t.paneTile!); if (l) l.push(t); else byTile.set(t.paneTile!, [t]); }
-      for (const [tile, list] of byTile) { const paneStart = v; for (const t of list) emitSign(t, 0); ranges.push({ id: cellPaneTileId(b.id, tile), start: paneStart, count: v - paneStart }); }
-    } else if (cellPanes.length) { const paneStart = v; for (const t of cellPanes) emitSign(t, 0); ranges.push({ id: `${b.id}${CELL_PANE_SUFFIX}`, start: paneStart, count: v - paneStart }); }
-    if (boards.length) { const boardStart = v; for (const t of boards) emitSign(t, 0); ranges.push({ id: `${b.id}${MODEL_FRONT_SUFFIX}`, start: boardStart, count: v - boardStart }); }
-    if (bayTris.length) { const bayStart = v; for (const t of bayTris) emitSign(t, 0); ranges.push({ id: `${b.id}${RETAIL_BAY_SUFFIX}`, start: bayStart, count: v - bayStart }); }
+    const ownRanges = () => {
+      if (panes.length) { const paneStart = v; for (const t of panes) emitSign(t, 0); ranges.push({ id: `${b.id}${PANE_SUFFIX}`, start: paneStart, count: v - paneStart }); }
+      if (cellPanes.length && cellPanes[0].paneTile !== undefined) {
+        // `?cellRoomCells` (shopCellRooms.ts): one range per z20 tile, hidden as that tile's cellrooms chunk draws.
+        const byTile = new Map<string, SignTri[]>();
+        for (const t of cellPanes) { const l = byTile.get(t.paneTile!); if (l) l.push(t); else byTile.set(t.paneTile!, [t]); }
+        for (const [tile, list] of byTile) { const paneStart = v; for (const t of list) emitSign(t, 0); ranges.push({ id: cellPaneTileId(b.id, tile), start: paneStart, count: v - paneStart }); }
+      } else if (cellPanes.length) { const paneStart = v; for (const t of cellPanes) emitSign(t, 0); ranges.push({ id: `${b.id}${CELL_PANE_SUFFIX}`, start: paneStart, count: v - paneStart }); }
+      if (boards.length) { const boardStart = v; for (const t of boards) emitSign(t, 0); ranges.push({ id: `${b.id}${MODEL_FRONT_SUFFIX}`, start: boardStart, count: v - boardStart }); }
+      if (bayTris.length) { const bayStart = v; for (const t of bayTris) emitSign(t, 0); ranges.push({ id: `${b.id}${RETAIL_BAY_SUFFIX}`, start: bayStart, count: v - bayStart }); }
+    };
+    // The part that follows joins this building's range, so it is drawn before the ranges for the shop's panes and
+    // boards: after them it kept a range of its own that nothing hid (a glass storey in the air over the model at
+    // Houthavenkade 26, feedback e9b18f19).
+    if (quadsByBuilding[bi + 1]?.b.rangeOwner === b.id) held = ownRanges; else { ownRanges(); held?.(); held = undefined; }
   }
   addKind('frontage', signTotal - extrasTotal - gardenTotal);
   addKind('garden-room', gardenTotal);

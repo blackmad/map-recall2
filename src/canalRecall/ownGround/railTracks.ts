@@ -158,6 +158,9 @@ export const LEVEL_TOL_M = { fine: 0.1, far: 0.3 } as const;
 export const FLOOR_SAMPLE_M = 2;
 /** The sleeper texture's tile (metres): the bed top's u runs 0..2·topHalf across it, v along the track. */
 export const SLEEPER_TILE_M = 3.1;
+/** Tram rails set into a paved street: the rail's foot and head over the ground (the street's own rails lie at ROAD_MARK_LIFT.rail, 6.6 cm), and how far the track's level may stand over the ground before it is a bank after all, m; `maxBridge`: the same for a bridge piece over the street drawn there (without a deck of its own that street sags to the relief); `maxSpan`: the longest bridge laid straight from street to street; `gapM`: the longest stretch between two paved pieces taken as street (half of it at a track's end). */
+export const PAVED_RAIL = { foot: 0.05, head: 0.095, maxRise: 0.6, maxBridge: 1.2, maxSpan: 40, gapM: 9 } as const;
+
 /** Tones (sRGB 0..255): the ballast's grey-brown gravel, the concrete sleepers on it, the rails (also the flat overview tones). */
 // Issue #145: the sleepers were +44 levels over the ballast and read as a grey hatch from the chase camera (5-10 px a
 // sleeper at 40-80 m); now +16, a texture up close that the mips average away, and the rails are what stays dark.
@@ -247,7 +250,7 @@ export interface RailBuildStats {
   /** The decks' closed area between the slabs and their outline's own edge (railDecks.ts). */
   deckFillM2?: number;
   deckEdgeM?: number;
- /** Bridge runs split where their pieces change structural style (railBridge.ts MasonryViaductBox.archMaxX). */ styleSplits?: number; ways: number; metres: number; bridgeMetres: number; levelCrossingMetres: number; byKind: Record<string, number>; /** Bridge metres drawn on the relief without a slab (railProfile.ts `plain`: no approach places the deck). */ plainBridgeMetres?: number; /** Metres on a slab off a bridge (the envelope lifted the track over RAISED_M). */ raisedMetres?: number; /** railProfile.ts stats. */ profile?: import('./railProfile.js').RailProfileStats; /** platformMeshes stats. */ platforms?: PlatformBuildStats; /** railBridge.ts stats, summed over the runs. */ structure?: RailBridgeStats; /** railSpans.ts: deck spans over streets on tracks off the bridges, their own metres. */ spans?: number; spanMetres?: number; /** groundCell.ts: the deck spans whose street crossing is the cell's own: where, the street's clearance under the floor, the span's length. */ spanList?: { at: Vec2; clear: number; length: number }[] }
+ /** Bridge runs split where their pieces change structural style (railBridge.ts MasonryViaductBox.archMaxX). */ styleSplits?: number; ways: number; metres: number; bridgeMetres: number; levelCrossingMetres: number; /** Tram metres laid in a paved street, without a bed. */ inStreetMetres?: number; byKind: Record<string, number>; /** Bridge metres drawn on the relief without a slab (railProfile.ts `plain`: no approach places the deck). */ plainBridgeMetres?: number; /** Metres on a slab off a bridge (the envelope lifted the track over RAISED_M). */ raisedMetres?: number; /** railProfile.ts stats. */ profile?: import('./railProfile.js').RailProfileStats; /** platformMeshes stats. */ platforms?: PlatformBuildStats; /** railBridge.ts stats, summed over the runs. */ structure?: RailBridgeStats; /** railSpans.ts: deck spans over streets on tracks off the bridges, their own metres. */ spans?: number; spanMetres?: number; /** groundCell.ts: the deck spans whose street crossing is the cell's own: where, the street's clearance under the floor, the span's length. */ spanList?: { at: Vec2; clear: number; length: number }[] }
 
 export interface RailBuildInput {
   ways: readonly RailWay[];
@@ -263,6 +266,10 @@ export interface RailBuildInput {
   bridgeEnd?: (p: Vec2) => boolean;
   /** Does this piece of track cross a street at grade (a level crossing): flat bed, rails only, at both its ends. `za`, `zb`: the bed's floor (the profile's level) at its ends, so a street far under it is not a crossing (UNDER_STREET_M). */
   atGrade?: AtGradeTest;
+  /** Is this point a paved street surface of the survey (asphalt, clinkers, slabs)? A tram's piece lying on one draws only its rails, set into the street (PAVED_RAIL). */
+  paved?: (x: number, y: number) => boolean;
+  /** The riding height of a paved street (its deck, or the ground where it has none) at this point, null where there is no such street: a tram's bridge piece on one draws only its rails, on that street. */
+  pavedDeck?: (x: number, y: number) => number | null;
   /** Far build (LOD 1): coarser pieces, no rails. */
   far?: boolean;
   /** Draw the rails (default true; off far away on touch devices). */
@@ -407,6 +414,47 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
       const deck = nearDeck(i);
       streetLevel(i, g, deck); streetLevel(i + 1, g, deck);
     }
+    // Tram track in a paved street (a junction's connecting curve, a stop on asphalt): no bed of its own. rail-v1 keeps
+    // these pieces where no street beside them carries `embedded_rails`, and each drew a gravel bank that stopped dead in
+    // the asphalt (Frederik Hendrikplantsoen; 14 km at 299 places, 2026-12-22).
+    const inStreet = pts.map(() => false), onDeck = pts.map(() => false);
+    if (input.paved && way.kind === 'tram' && !way.bridge) for (let i = 0; i + 1 < n; i++) {
+      if (onSpan && (onSpan[i] || onSpan[i + 1])) continue;
+      if (Math.max(z[i] - ground[i], z[i + 1] - ground[i + 1]) > PAVED_RAIL.maxRise) continue;
+      const [a, b] = [pts[i], pts[i + 1]];
+      if (!input.paved(a[0], a[1]) || !input.paved(b[0], b[1]) || !input.paved((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)) continue;
+      inStreet[i] = true;
+      flat[i] = flat[i + 1] = true;
+    }
+    // A few metres between two such pieces (an island's nose, a kerb stone, a seam of the survey) are street too: a stub of
+    // bed there stood up out of the paving as a dark splinter.
+    if (input.paved && way.kind === 'tram' && !way.bridge && inStreet.some(Boolean)) for (let i = 0; i + 1 < n; i++) {
+      if (inStreet[i]) continue;
+      let j = i;
+      while (j + 1 < n && !inStreet[j]) j++;
+      const open = i === 0 || j === n - 1, len = along[j] - along[i];
+      let rise = 0, spanned = false;
+      for (let q = i; q <= j; q++) { rise = Math.max(rise, z[q] - ground[q]); spanned ||= !!onSpan && onSpan[q]; }
+      if (len <= (open ? PAVED_RAIL.gapM / 2 : PAVED_RAIL.gapM) && rise <= PAVED_RAIL.maxRise && !spanned) for (let q = i; q < j; q++) { inStreet[q] = true; flat[q] = flat[q + 1] = true; }
+      i = j - 1;
+    }
+    // On a bridge the street's deck carries the rails: a second deck with its own bed stood 0.3-0.5 m over the street and
+    // ended in a step at both quays (the Plantage bridge, 52.36738,4.90690).
+    if (input.pavedDeck && way.kind === 'tram' && way.bridge) {
+      const deck = pts.map(p => input.pavedDeck!(p[0], p[1]));
+      // The way may end on the quay's coping, a step short of the street behind it.
+      for (const [e, q] of [[0, 1], [n - 1, n - 2]]) { const d = Math.hypot(pts[e][0] - pts[q][0], pts[e][1] - pts[q][1]) || 1; for (const m of [1, 2, 3]) deck[e] ??= input.pavedDeck!(pts[e][0] + (pts[e][0] - pts[q][0]) / d * m, pts[e][1] + (pts[e][1] - pts[q][1]) / d * m); }
+      const on = (i: number) => deck[i] !== null && Math.abs(deck[i]! - z[i]) <= PAVED_RAIL.maxBridge;
+      for (let i = 0; i + 1 < n; i++) onDeck[i] = on(i) && on(i + 1) && input.pavedDeck((pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2) !== null;
+      // A bridge from street to street (the water between has no street of its own): its deck spans straight between the
+      // two, the rails set in it. A longer one keeps its bed where no street carries it.
+      const whole = on(0) && on(n - 1) && total <= PAVED_RAIL.maxSpan;
+      for (let i = 0; i + 1 < n; i++) inStreet[i] = onDeck[i] || whole;
+      const line = (i: number) => deck[0]! + (deck[n - 1]! - deck[0]!) * (total > 0 ? along[i] / total : 0);
+      for (let i = 0; i < n; i++) if (inStreet[i] || (i > 0 && inStreet[i - 1])) z[i] = whole ? Math.max(line(i), on(i) ? deck[i]! : -Infinity) : deck[i]!;
+    }
+    /** Is this station's rail set into a street, on either side of it? */
+    const sunk = (i: number) => inStreet[i] || (i > 0 && inStreet[i - 1]);
     if (onSpan) for (let i = 0; i < n; i++) if (onSpan[i]) flat[i] = false;
     // Crossing ramps (lane rails-uncover 2026-11-10): a level crossing pulls the bed onto the street (`flat`); the pieces
     // either side come down to it at the track's grade (RAIL_GRADE) instead of in one 6 m piece, which drew a V up to
@@ -455,7 +503,8 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
     // A flat end meeting a bridge's deck keeps the bed's full lift (lane R2-A): the deck's bed stands topLift over its
     // floor, and the two beds meet at one top instead of a 0.27 m lip.
     const deckEnd = (i: number) => !way.bridge && (i === 0 || i === n - 1) && !!input.bridgeEnd?.(pts[i]);
-    const top = (i: number) => base(i) + (flat[i] && !deckEnd(i) ? S.flatLift : S.topLift - (way.service ? S.serviceDrop : 0));
+    const lift = (i: number) => (flat[i] && !deckEnd(i) ? S.flatLift : S.topLift - (way.service ? S.serviceDrop : 0));
+    const top = (i: number) => base(i) + lift(i);
     // On a slab: a bridge, or a track lifted clear of the land across its bed (an approach over the fill's dip).
     // Extend by one station at every slab transition so the slab + soffit run continuously into the embankment instead of
     // dropping the transition segment (leaving one-sided ballast invisible from below with sky between the rails).
@@ -502,10 +551,12 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
       bedReach.push([lr, rr]);
       if (drawRails) {
         const r: number[] = [];
+        // In a paved street on either side of the station: the rail lies in the surface, the next piece of bed starts from it.
+        const foot = sunk(i) ? t - lift(i) + PAVED_RAIL.foot : t, head = sunk(i) ? t - lift(i) + PAVED_RAIL.head : t + S.railHeight;
         for (const c of [S.gauge / 2, -S.gauge / 2]) {
           // A low-poly rail: a ridge (two faces) over the bed, its head at the centre.
           const o = at(i, c + S.railWidth / 2), m = at(i, c), ii = at(i, c - S.railWidth / 2);
-          r.push(v(track, o[0], o[1], t, 0, vv), v(track, m[0], m[1], t + S.railHeight, 0, vv), v(track, ii[0], ii[1], t, 0, vv));
+          r.push(v(track, o[0], o[1], foot, 0, vv), v(track, m[0], m[1], head, 0, vv), v(track, ii[0], ii[1], foot, 0, vv));
         }
         railIdx.push(r);
       } else railIdx.push([]);
@@ -595,12 +646,15 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
       // Left normal is +offset: a[0] toe left, a[1] top left, a[2] top right, a[3] toe right. CCW from above.
       // Left: the yard run (top edge → run edge), then the shoulder (run edge → toe); right mirrored. A run or
       // shoulder that is degenerate at both ends (no neighbour / merged on that side) is skipped.
-      quad(ballast, a[2], b[2], b[1], a[1]);
-      const [ra0, rb0] = [bedReach[i], bedReach[i + 1]];
-      if (ra0[0] != null || rb0[0] != null) quad(ballast, a[4], b[4], b[6], a[6]);
-      if (ra0[0] == null || rb0[0] == null) quad(ballast, a[6], b[6], b[0], a[0]);
-      if (ra0[1] != null || rb0[1] != null) quad(ballast, a[7], b[7], b[5], a[5]);
-      if (ra0[1] == null || rb0[1] == null) quad(ballast, a[3], b[3], b[7], a[7]);
+      if (inStreet[i]) stats.inStreetMetres = (stats.inStreetMetres ?? 0) + len;
+      else {
+        quad(ballast, a[2], b[2], b[1], a[1]);
+        const [ra0, rb0] = [bedReach[i], bedReach[i + 1]];
+        if (ra0[0] != null || rb0[0] != null) quad(ballast, a[4], b[4], b[6], a[6]);
+        if (ra0[0] == null || rb0[0] == null) quad(ballast, a[6], b[6], b[0], a[0]);
+        if (ra0[1] != null || rb0[1] != null) quad(ballast, a[7], b[7], b[5], a[5]);
+        if (ra0[1] == null || rb0[1] == null) quad(ballast, a[3], b[3], b[7], a[7]);
+      }
       const ra = railIdx[i], rb = railIdx[i + 1];
       if (ra.length && rb.length) for (const o of [0, 3]) {
         // Per rail: the face towards +normal, the face towards -normal.
@@ -615,7 +669,7 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
         return [s[0], low(s[1], RAIL_COLOURS.foot), s[2], low(s[3], RAIL_COLOURS.foot), low(s[4], c), low(s[5], c), ...s.slice(6)];
       };
       const crosses = onStreetSide.has(i) !== onStreetSide.has(i + 1), sa = crosses ? level(i, slabIdx[i]) : slabIdx[i], sb = crosses ? level(i + 1, slabIdx[i + 1]) : slabIdx[i + 1];
-      if (sa.length && sb.length) {
+      if (sa.length && sb.length && !onDeck[i]) {
         quad(slab, sa[0], sa[1], sb[1], sb[0]); // left side (faces +normal)
         quad(slab, sa[3], sa[2], sb[2], sb[3]); // right side
         quad(slab, sa[4], sb[4], sb[5], sa[5]); // soffit: wound to face down (until 2026-12-19 it faced up, and from below the sky showed through every slab)
