@@ -1,5 +1,22 @@
 # Canal Recall — what is built
 
+## Souvenir shops letter their own names; 77 that were another trade moved (2026-12-22)
+
+A ride frame of the Ceintuurbaan drew O MY BAG's second front as SOUVENIRS with clogs and tulips in the window. Its nameless
+row had been refined to souvenir by a Foursquare gift store ("Sticks And Stones") last seen in 2019. Counting citywide, all 240
+fronts that drew the souvenir template (203 rows, 37 units) lettered SOUVENIRS: the look had a fixed word, so even Kruithof
+Souvenirs and Star Souvenirs lost their names, and OSM shop=gift and old gift listings had put Gassan, Gucci, Louis Vuitton,
+cigar shops, museum shops and a WIZO charity shop under it.
+
+- **Census** of the 240 against Foursquare (2026-11 release, nearest places within 25 m), their names and a street photo of each
+  pand. 77 moved to their trade (`src/canalRecall/shopNoteFixesSouvenir.ts`, spread into `NOTE_FIXES`, each with its evidence):
+  jewellers, boutiques, tobacco, smartshops, museum shops as books, home and gift shops, sports, toys, a pet shop, two food units.
+- **`ownName`** on a template look letters the row's own name over its fixed word; the souvenir look has it, so 85 of the 163
+  souvenir fronts left now read as themselves and 78 nameless ones still read SOUVENIRS.
+- Left: the 78 nameless souvenir fronts are mostly on the Damrak, Nieuwendijk and Warmoesstraat beside a listed souvenir shop;
+  many street photos the tool picks are 2017-2022, so a newer reading ("Read shop details from street photos") can still find
+  mismatches. The compiled world cells need the integrator's recompile to show it in the default game.
+
 ## The checks run on our own machines, and a landing needs their record (2026-12-22)
 
 David: "would it make more sense to have those checks be local checks and we enforce with local rules to keep the build green?" GitHub ran about

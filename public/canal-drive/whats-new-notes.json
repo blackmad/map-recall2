@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Souvenir shops that were not souvenir shops",
+      "text": "Every souvenir shop in the city lettered the same word, SOUVENIRS, and some were not souvenir shops at all: O MY BAG on the Ceintuurbaan had clogs in its window because of a listing from 2019. All 240 were checked against this year's listings and street photos. 77 are now drawn as what they are, from jewellers and cigar shops to museum shops and fashion houses, and the real souvenir shops carry their own names.",
+      "where": [
+        4.89266,
+        52.353135
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-souvenir-fronts-before.jpg",
+          "alt": "A row of shops on the Ceintuurbaan; one front is lettered SOUVENIRS with red and blue goods in the window",
+          "caption": "Ceintuurbaan, O MY BAG — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-souvenir-fronts-after.jpg",
+          "alt": "The same front lettered O MY BAG with shelves of bags",
+          "caption": "Ceintuurbaan, O MY BAG — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "No more bare concrete across the A10",
       "text": "Where the A10 slip road runs onto its viaduct over the Amstelveenseweg, a pale slab of bare road deck lay across the asphalt. The asphalt now runs on over the viaduct from one side to the other, and the same fix goes for the other motorway viaducts.",
       "where": [
