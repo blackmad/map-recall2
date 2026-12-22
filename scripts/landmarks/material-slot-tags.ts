@@ -180,18 +180,26 @@ const LOOY_TAGS: Readonly<Record<string, SlotTag>> = {
   bronze: {slot: 'door', measured: '#2c4a3e', why: 'the dark green portiek doors and bell panels'},
   dark: {slot: 'paint', measured: '#1e1d1c', why: 'the iron gates of the gateway'},
 };
-/** De Clercqstraat 38 (1901), the brown house of the row (clercq-brown-house.ts). The panorama of 2025-07-03 is overcast with a blue
- * cast; brick and slate are set between it and a phone photo of 2026-12-22. */
-const CLERCQ_BROWN_TAGS: Readonly<Record<string, SlotTag>> = {
-  brick: {slot: 'brick', measured: '#6e5d57', why: 'the dull brown brick of the front'},
-  greyBrick: {slot: 'brick', measured: '#594842', why: 'the darker headers of the window arches, the corbels'},
-  white: {slot: 'paint', measured: '#e4e1d6', why: 'the weathered white cornice and the shop fascia'},
-  frame: {slot: 'frame', measured: '#e2e0d4', why: 'the cream window frames'},
-  green: {slot: 'paint', measured: '#27352e', why: 'the dark green sashes and balcony doors'},
-  slate: {slot: 'slate', measured: '#3f4844', why: 'the green-grey mansard'},
-  stone: {slot: 'stone', measured: '#77746e', why: 'the sills, balcony slabs and zinc downpipe'},
-  concrete: {slot: 'paint', measured: '#50565a', why: 'the slate-blue shop piers and the gable copings'},
-  dark: {slot: 'paint', measured: '#1f2422', why: 'the balcony ironwork, hoist beam and roof-light frames'},
+/** De Clercqstraat 24-40 (1901, clercq-row-builder.ts). Bricks measured on the panoramas of 2025-07-03 against no. 38's white fascia, then set
+ * for the game's sun beside a phone photo of 2026-12-22. */
+const CLERCQ_ROW_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#6e5d57', why: 'the six brown fronts'},
+  greyBrick: {slot: 'brick', measured: '#62524c', why: 'arches, corbels and copings of the brown fronts'},
+  red: {slot: 'brick', measured: '#7f5247', why: 'the red fronts, nos. 40 and 28'},
+  ochre: {slot: 'brick', measured: '#998268', why: 'the buff front, no. 34'},
+  pink: {slot: 'brick', measured: '#938974', why: 'its paler upper gable'},
+  canopyGlass: {slot: 'paint', measured: '#a9bcc2', why: 'the corner shop'},
+  gold: {slot: 'brick', measured: '#a69070', why: 'yellow brick bands and arches'},
+  bronze: {slot: 'brick', measured: '#765f55', why: 'the corner block'},
+  blue: {slot: 'brick', measured: '#3f4a47', why: 'dark glazed bands of the red fronts'},
+  white: {slot: 'paint', measured: '#e4e1d6', why: 'cornices, bay windows, fascias'},
+  frame: {slot: 'frame', measured: '#e2e0d4', why: 'window frames'},
+  green: {slot: 'paint', measured: '#27352e', why: 'dark green sashes and doors'},
+  slate: {slot: 'slate', measured: '#3f4844', why: 'green-grey mansards'},
+  copper: {slot: 'slate', measured: '#55565a', why: 'grey mansards and flat roofs'},
+  stone: {slot: 'stone', measured: '#77746e', why: 'sills, balcony slabs, downpipes'},
+  concrete: {slot: 'paint', measured: '#3d4246', why: 'dark shop fronts'},
+  dark: {slot: 'paint', measured: '#1f2422', why: 'ironwork, hoist beams, roof-light frames'},
   glass: {slot: 'glass', why: 'window glass'},
 };
 /** Lane blocks-roodenburgh-surinameplein-20261209: J.R. Roodenburgh's 1927 Surinameplein / Hoofdweg housing (ordekaart 15202), one
@@ -1658,7 +1666,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'lammers-amsteldijk-noord': LAMMERS_TAGS,
   'lammers-amsteldijk-zuid': LAMMERS_TAGS,
   'loogman-amstelkade': LOOGMAN_TAGS,
-  'clercq-38': CLERCQ_BROWN_TAGS,
+  'clercq-24-40': CLERCQ_ROW_TAGS,
   'looy-hugo-de-grootkade': LOOY_TAGS,
   'looy-van-reigersbergenstraat': LOOY_TAGS,
   'looy-van-houweningenstraat': LOOY_TAGS,
