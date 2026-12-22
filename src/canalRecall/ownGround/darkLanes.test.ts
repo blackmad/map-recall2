@@ -23,3 +23,10 @@ test('red, or no colour at all, changes nothing', () => {
 test('a path of its own, and a street the photos show red, are left alone', () => {
   assert.equal(darkLanes([{ tags: { highway: 'cycleway', 'surface:colour': 'grey' }, points: street }, { tags: { highway: 'tertiary', name: 'Olympiaweg', 'cycleway:both': 'lane', 'cycleway:both:surface:colour': 'black' }, points: street }]).length, 0);
 });
+
+test('a lane without a colour is plain only in the streets read from the photos', () => {
+  const lane = (name: string) => darkLanes([{ tags: { highway: 'tertiary', name, 'cycleway:right': 'lane' }, points: street }]);
+  assert.deepEqual(lane('Distelweg').map(l => l.side), [-1]);
+  assert.equal(lane('Kinkerstraat').length, 0);
+  assert.equal(darkLanes([{ tags: { highway: 'tertiary', name: 'Distelweg', 'cycleway:right': 'track' }, points: street }]).length, 0);
+});

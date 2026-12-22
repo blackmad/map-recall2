@@ -200,6 +200,7 @@ async function main(): Promise<void> {
   await seamTearPlaces(store);
   await streetsUnderBridges(store);
   await wholeFloor(store);
+  await laneColours(store);
   console.log(failed ? `${failed} ground spot pin(s) failed` : 'ground spot pins passed');
   if (failed) process.exitCode = 1;
 }
@@ -239,6 +240,20 @@ async function wholeFloor(store: GroundStore): Promise<void> {
   for (const s of FLOOR_SPOTS) {
     const [x, y] = toLocal(s.lng, s.lat), key = store.cellAt(x, y), { hits } = layersAt(buildCell(await store.cellInput(key, 0)), x, y);
     check(hits.some(h => !h.cut), `${s.id}: a floor between the greens; found ${hits.map(h => h.layer).join(' ') || 'nothing'}`);
+    store.forgetCells(new Set(GroundStore.neighbours(key)));
+  }
+}
+/** Bike strips by street photo: plain ones carry no red layer, really red ones keep it (darkLanes.ts). */
+const LANE_SPOTS: readonly { id: string; lng: number; lat: number; red: boolean }[] = [
+  { id: 'haarlemmerstraat-ekoplaza', lng: 4.889975, lat: 52.381124, red: false }, // David 2026-12-22: "broken bike lane"
+  { id: 'tweede-nassaustraat', lng: 4.877483, lat: 52.38297, red: false },
+  { id: 'kinkerstraat', lng: 4.861649, lat: 52.364592, red: true },
+  { id: 'olympiaweg', lng: 4.860824, lat: 52.347073, red: true }, // OSM still says black
+];
+async function laneColours(store: GroundStore): Promise<void> {
+  for (const s of LANE_SPOTS) {
+    const [x, y] = toLocal(s.lng, s.lat), key = store.cellAt(x, y), { hits } = layersAt(buildCell(await store.cellInput(key, 0)), x, y);
+    check(hits.length > 0 && hits.some(h => h.layer === 'cycle') === s.red, `${s.id}: a ${s.red ? 'red' : 'plain'} bike strip; found ${hits.map(h => h.layer).join(' ') || 'nothing'}`);
     store.forgetCells(new Set(GroundStore.neighbours(key)));
   }
 }

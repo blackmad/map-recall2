@@ -105,7 +105,10 @@ Free for Antigravity:
 - Publish the cut road pieces (`npm run build:overhangs`, after flush-verges and road-tips on PR 601's cells); then add its check to the gate.
 - Two holes of 241 and 211 m2 near 52.3326, 5.0050 (cell 7_-5) and small ones at 52.3830, 4.9723; a sky sliver beside the kerb at the Erasmusgracht
   bridge (52.37512, 4.84325, heading 284).
-- 6,984 gaps in height with no kerb face, 940 of them showing sky (PR 601's count): not started.
+- Gaps in height with no kerb face (PR 601 counted 6,984, before `seamTears.ts` `free`): recount with its counters, then trace what is left.
+- Bike lanes: Frederiksplein is part plain, part red (107 m2 plain at 52.3606, 4.8996), all drawn red. Not readable in the photos: Westermarkt,
+  Frans de Wollantstraat. Separate paths OSM calls black or grey (1,105 pieces) are left to the paving register (PR 601).
+- A pale hairline of bare land beside some paths (Golfbaanpad 52.28129, 4.95413, right edge 5 to 20 m ahead): look again after PR 614.
 - Then the finish test: 60 random rider frames, judged by someone who did not build it, under 1 in 20 with a broken piece.
 
 ### P1 bridges

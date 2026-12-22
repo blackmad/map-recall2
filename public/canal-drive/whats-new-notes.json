@@ -3,6 +3,64 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Bike lanes in their real colour",
+      "text": "The Haarlemmerstraat had a wide red bike lane that stopped dead where the street turns to brick. Outside it is plain asphalt with a bike sign, and now it is here too. So are the lanes in 21 other streets where the street photos show no red.",
+      "where": [
+        4.88973,
+        52.38128
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-bike-lane-haarlemmerstraat-before.jpg",
+          "alt": "A shopping street with a wide red bike lane along the left kerb",
+          "caption": "Haarlemmerstraat — Before",
+          "guard": {
+            "target": [
+              0.575,
+              0.68,
+              0.2,
+              0.32
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-bike-lane-haarlemmerstraat-after.jpg",
+          "alt": "The same street in plain grey asphalt from kerb to kerb",
+          "caption": "Haarlemmerstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Pavements with a side",
+      "text": "Where a raised pavement ran along a car park or a yard, its edge had no side, so the paving seemed to float over the asphalt. Those edges now have a stone side down to the ground.",
+      "where": [
+        4.839095,
+        52.370146
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-pavement-side-before.jpg",
+          "alt": "A pale pavement lying on dark asphalt like a flat cut-out",
+          "caption": "Car park in Nieuw-West — Before",
+          "guard": {
+            "target": [
+              0.025,
+              0.8,
+              0.2,
+              0.12
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-pavement-side-after.jpg",
+          "alt": "The same pavement with a stone side down to the asphalt",
+          "caption": "Car park in Nieuw-West — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Bridges climb gently",
       "text": "Many canal bridges rose so steeply at their ends that the paving folded up like a carpet. The street now starts to climb before the bridge, as it does outside. Of the 1,122 measured bridges, 573 were too steep; 96 still are.",
       "where": [

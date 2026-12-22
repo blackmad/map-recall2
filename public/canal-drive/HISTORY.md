@@ -33,6 +33,17 @@ Two causes found from David's 13 older ride notes about broken road (four of the
   `greenStrips.ts` gives a bare strip with green within 3 m on one side and green or a road on the other the grass; wide bare places keep theirs.
 - **Sky under ditch walls (Golfbaanpad 52.28129, 4.95413):** water-levels.json gives polygons and shores their levels apart, and 117 of 12,484
   shorelines (52 km) had another level than their own water; where higher, the wall ended above it. `shoreLevelsFromWater` takes the level from the water.
+  They lie 6 cm under the greens and only where nothing covers them; laid level with the greens they fought them (Lelylaan, Amstelveenseweg viaduct).
+- **Pavements without a side (6,984 height gaps counted by PR 601):** the seam pass closes a step between two neighbours that meet. A pavement 8 to 16 cm
+  over an OSM car park or yard meets nobody, because the fill runs on under it (52.37015, 4.83910; 52.29473, 4.97387). `seamTears.ts` `free` reads the
+  ground 6 cm outside each such edge and hangs a side over a drop of 4 cm or more; near cells only, 2 to 3 % more triangles. Of the counted gaps in
+  three cells 380 were open, now about 58.
+- **Red bike lanes that are not red (Haarlemmerstraat by the Ekoplaza 52.38128, 4.88973; David: "broken bike lane"):** BGT files the lane as a fietspad and
+  every fietspad was drawn red, so a red band filled half the road and stopped where the street turns to brick. Outside it is plain asphalt. `darkLanes.ts`
+  gives such strips the street's own surface: where OSM calls the lane black or grey (16 streets, of which four are red in the 2025 street photos and stay
+  red), and in ten streets whose lane has no colour in OSM and reads plain in the photos. 59 pieces, 6,200 m2. Lanes without a colour stay red otherwise:
+  528 red pieces, 72,000 m2, lie along them; of a random 48, 45 photos were readable and 40 show red. Kinkerstraat reads grey in low sun and is red: look at
+  every piece before adding a street. Four streets are pinned in check:ground-spots.
 - **Not published yet, for the cells after PR 601 (`build:overhangs`, `overhangs.ts`):** a road polygon is drawn whole by the cell of its middle, in full only within
   350 m. 1,944 polygons reach over 50 m into another cell and leave sky there when their own is coarse (Uitdammerdijk 52.38309, 5.00880).
 

@@ -5,13 +5,18 @@
 // sign, and OSM says so too: `cycleway:left:surface:colour=black`. So the streets that say it are walked, and the
 // fietspad polygons lying along the side they name take the street's own surface (RoadIndex.greyLanes). OSM is out of
 // date on some: all 16 streets it calls black or grey were looked up in the 2025 street photos, one photo each, and four
-// are red now (LANES_READ_RED). A lane without a colour stays as it was, and so do paths of their own
+// are red now (LANES_READ_RED). A lane without a colour stays red: 528 red pieces lie along such lanes, and of a random 48 looked up in the photos 40 of
+// the 45 readable ones are red. One photo in nearly every one of their 94 streets, and every piece of the doubtful ones,
+// gave the streets that are not (LANES_READ_PLAIN). Paths of their own stay too
 // (`highway=cycleway`): the paving register and the aerial photo decide those (build:road-paving). Pure.
 
 import { pointAt, stations } from './drape.js';
 import type { Vec2 } from './surface.js';
 
 const DARK = new Set(['black', 'grey', 'gray', 'dark_grey', 'dark_gray']);
+/** Lanes without a colour in OSM that the photos of 2025 show in the street's own asphalt, brick or concrete. Mixed, so not
+ *  here: Frederiksplein (107 m2 plain at 52.3606,4.8996, red beyond) and Zuideinde (plain by the ring road only). */
+export const LANES_READ_PLAIN: ReadonlySet<string> = new Set(['Anna Pavlovastraat', 'Distelweg', 'Haarlemmer Houttuinen', 'Jan van Galenstraat', 'Koningsplein', 'Oosteinde', 'Prinses Irenelaan', 'Tweede Nassaustraat', 'Van Limburg Stirumstraat', 'Wingerdweg']);
 /** Lanes OSM calls black or grey that the street photos of 2025 show red. */
 export const LANES_READ_RED: ReadonlySet<string> = new Set(['Beethovenstraat', 'Olympiaweg', 'Paulus Potterstraat', 'Beemsterstraat']);
 /** Stations along a way, and how far out from it a lane's polygon is looked for (a wide street's half, m). */
@@ -22,9 +27,17 @@ export const DARK_LANE_SHARE = 0.5;
 type Tags = Record<string, string>;
 export interface DarkLane { points: readonly Vec2[]; /** Left (1) or right (-1) of the way. */ side: 1 | -1 }
 
+const laneColour = (tags: Tags, side: 'left' | 'right') => tags[`cycleway:${side}:surface:colour`] ?? tags['cycleway:both:surface:colour'] ?? tags['cycleway:surface:colour'];
+
+/** A lane without a colour in a street read as plain. Only for the surveyed strips: a lane ribbon is drawn where the aerial photo reads red. */
+function readPlain(tags: Tags, side: 'left' | 'right'): boolean {
+  const kind = tags[`cycleway:${side}`] ?? tags['cycleway:both'] ?? tags.cycleway;
+  return kind === 'lane' && !laneColour(tags, side) && LANES_READ_PLAIN.has(tags.name ?? '');
+}
+
 /** Is a street's cycle lane on one side black or grey? */
 export function isDarkLane(tags: Tags, side: 'left' | 'right'): boolean {
-  const colour = tags[`cycleway:${side}:surface:colour`] ?? tags['cycleway:both:surface:colour'] ?? tags['cycleway:surface:colour'];
+  const colour = laneColour(tags, side);
   return !!colour && DARK.has(colour) && !LANES_READ_RED.has(tags.name ?? '');
 }
 
@@ -32,8 +45,8 @@ export function darkLanes(ways: readonly { tags: Tags; points: readonly Vec2[] }
   const out: DarkLane[] = [];
   for (const w of ways) {
     if (w.points.length < 2) continue;
-    if (isDarkLane(w.tags, 'left')) out.push({ points: w.points, side: 1 });
-    if (isDarkLane(w.tags, 'right')) out.push({ points: w.points, side: -1 });
+    if (isDarkLane(w.tags, 'left') || readPlain(w.tags, 'left')) out.push({ points: w.points, side: 1 });
+    if (isDarkLane(w.tags, 'right') || readPlain(w.tags, 'right')) out.push({ points: w.points, side: -1 });
   }
   return out;
 }
