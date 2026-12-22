@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Storefront planters and half windows beside fronts (2026-12-22)
+
+- **Storefront planters and half windows beside fronts** (2026-12-22, David on the 18 Dec notes: "planters look terrible",
+  "one of the windows in the brick is being cut in half by the inserted storefront"). Spec fronts with `plants: true`
+  (62 of them, Carletto ca3b5a57) drew a brown box under a green cube; they now draw a square grey planter with a small
+  olive or bay tree, three faceted clumps, 92 triangles each (storefrontPlanter.ts, `?storefrontPlanters=0`), through a new
+  `Front.tris` (free wall-frame triangles). The half window: a template front covers [s0, s1] and the wall beside it keeps
+  the ground storey's cell grid, so where the front's end lands inside a cell (Wax Bar: s1 6.8 m in a 4 m door cell at
+  0.69) half a window showed against the frame. partyWallStoreys.ts `wholeColumnPieces` draws that part cell plain when
+  the end lands between 0.15 and 0.85 of the cell (the window, not the pier); front ends are the front's cuts and the
+  ground-under/ground-wall pieces behind it (`?cutColumns=0`). 45 part cells in the Van Baerlestraat walls chunk; fixes
+  615d5496, ab7186f3 and db34cca0 (SISSY-BOY). shopGlass.test.ts byte identity runs with cutColumns off.
 ## Ekoplaza owns its Haarlemmerstraat corner (2026-12-22)
 
 Note 0bbe3cc8 ("unaligned bay heights, seams") and 186e6054. Panoramas of 2025-06-16 show Ekoplaza's glass running along

@@ -40,3 +40,58 @@ export function wholeCellPieces<Q extends CellPiece>(q: Q, pieces: Q[], plainLay
   }
   return out;
 }
+
+// --- Window columns cut by a shopfront (David 2026-12-22 on note 615d5496, Wax Bar, Van Baerlestraat: "one of the
+// windows in the brick is being cut in half by the inserted storefront"; also db34cca0 / ab7186f3, Ceintuurbaan).
+// A template front covers [s0, s1] of the wall and cuts the ground storey there; the wall left beside it keeps the cell
+// grid, so a cell the front's end lands in showed half a house window against the front's frame. The part cell is
+// drawn as plain wall instead, the whole cells beyond keep their windows. `?cutColumns=0` (CUT_COLUMNS=0) restores.
+
+export function cutColumnsOn(): boolean {
+  const g = globalThis as { __canalRecallCutColumns?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallCutColumns === 'boolean') return g.__canalRecallCutColumns;
+  return !/[?&]cutColumns=0\b/.test(g.location?.search ?? '') && g.process?.env?.CUT_COLUMNS !== '0';
+}
+
+/** A cut this far into a cell (either side) lies in the pier beside the window: the window is whole or wholly gone. */
+export const COLUMN_PIER_SHARE = 0.15;
+/** Counts the part cells turned plain. */
+export const cutColumnProbe = { strips: 0 };
+
+/**
+ * `pieces` what the cuts left of a wall quad, `ends` the front cuts' ends on this wall in metres along the edge
+ * (`edgeLenM` long). A cell piece that starts or stops at a front end part-way through a window has that part cell drawn
+ * plain (the plain layer, plain-wall UVs); a piece with no such end comes back unchanged.
+ */
+export function wholeColumnPieces<Q extends CellPiece>(pieces: Q[], plainLayer: number | undefined, edgeLenM: number, ends: readonly number[]): Q[] {
+  if (plainLayer === undefined || !ends.length) return pieces;
+  const out: Q[] = [];
+  for (const p0 of pieces) {
+    if (!CELL_KINDS.has(p0.kind) || Math.abs(p0.along1 - p0.along0) < 1e-9) { out.push(p0); continue; }
+    let p = p0;
+    const strips: Q[] = [];
+    for (const side of [0, 1] as const) {
+      const a = (side === 0 ? p.along0 : p.along1) * edgeLenM;
+      if (!ends.some(e => Math.abs(e - a) < 0.01)) continue;
+      const uAt = side === 0 ? p.u0 : p.u1, uFar = side === 0 ? p.u1 : p.u0;
+      const dir = Math.sign(uFar - uAt);
+      if (!dir) continue;
+      // How far into its cell the cut lands, counted from the side kept.
+      const f = dir > 0 ? uAt - Math.floor(uAt) : Math.ceil(uAt) - uAt;
+      if (f < COLUMN_PIER_SHARE || f > 1 - COLUMN_PIER_SHARE) continue;
+      const uEdge = dir > 0 ? Math.ceil(uAt) : Math.floor(uAt);
+      if ((uEdge - uFar) * dir >= 0) { strips.push(plainPiece(p, p.along0, p.along1, edgeLenM, plainLayer)); p = { ...p, along0: p.along1 }; break; }
+      const t = (uEdge - p.u0) / (p.u1 - p.u0), aEdge = p.along0 + (p.along1 - p.along0) * t;
+      if (side === 0) { strips.push(plainPiece(p, p.along0, aEdge, edgeLenM, plainLayer)); p = { ...p, along0: aEdge, u0: uEdge }; }
+      else { strips.push(plainPiece(p, aEdge, p.along1, edgeLenM, plainLayer)); p = { ...p, along1: aEdge, u1: uEdge }; }
+    }
+    cutColumnProbe.strips += strips.length;
+    out.push(...strips);
+    if (Math.abs(p.along1 - p.along0) > 1e-9) out.push(p);
+  }
+  return out;
+}
+
+function plainPiece<Q extends CellPiece>(p: Q, along0: number, along1: number, edgeLenM: number, plainLayer: number): Q {
+  return { ...p, kind: 'upper-wall', layer: plainLayer, along0, along1, u0: along0 * edgeLenM / 5, u1: along1 * edgeLenM / 5, v0: p.z0 / 3, v1: p.z1 / 3 };
+}
