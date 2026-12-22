@@ -217,20 +217,27 @@ function lowShop(b: BuildingTools) {
   const roof: P2[] = [sw, ...bend, seBack, mainE, mainW];
   capUp(b, roof, L_FRONT - 0.7, C.roof);
   face(fr(mainW, sw), 0, L_FRONT, C.brick);
-  // the round end hangs over a straight white panel and grey shutters on the chord
+  // the round end hangs over a white panel on the chord, dark grey below
   const under = face(fr(bend[0], bend.at(-1)!), 0, 3.5, C.white);
-  opening(b, under, under.len / 2, 0.45, under.len - 0.3, 2.0, {depth: 0.14, edge: 0.07});
+  band(b, under, 0, under.len, 0, 2.3, 0.06, C.painted);
   // doors to the flats at the west end, diamonds over them
   for (const t of [0.6, 1.6]) {
     opening(b, F, t, 0.04, 0.78, 2.3, {depth: 0.25, back: C.dark, frame: C.white, edge: 0.05});
     for (const s of [-0.09, 0.09]) band(b, F, t + s * 5 - 0.03, t + s * 5 + 0.03, 0, 2.5, 0.08, C.white);
     opening(b, F, t, 2.75, 0.5, 0.32, {depth: 0.08, edge: 0.07});
   }
-  // Domino's glazed front under its blue board
-  const w = F.len - 0.12 - 2.2, mid = 2.2 + w / 2;
-  opening(b, F, mid, 0.15, w, 2.55, {depth: 0.18, cols: 4, edge: 0.08, bars: [2.0]});
-  band(b, F, 2.2, F.len - 0.12, 2.78, 3.45, 0.14, C.blue);
-  letters(b, F, "DOMINO'S", mid, 2.94, 0.36, C.white, 0.16, w - 0.6);
+  // Domino's (panorama 2025-09-26): a dark-framed window with white blinds in its top lights, white letters straight on
+  // the brick, and the red and blue tile beside them
+  const w = F.len - 0.12 - 2.2, mid = 2.2 + w / 2, HEAD = 3.3;
+  opening(b, F, mid, 0.15, w, HEAD - 0.15, {depth: 0.18, cols: 3, edge: 0.1, bar: 0.08, frame: C.dark, bars: [2.05]});
+  for (let k = 0; k < 3; k++) slab(b, F.f, 2.2 + w * (2 * k + 1) / 6, HEAD - 0.55, w / 3 - 0.16, 0.42, 0.03, C.white, -0.18);
+  letters(b, F, "Domino's", mid + 0.25, 3.5, 0.42, C.white, 0.05, w - 1);
+  const tile = (t: number, y: number, r: number, out: number) => {
+    // a square on its corner, its upper right half red and its lower left half blue
+    addPolys(b, F.f, [{pts: [[t - r / 2, y + r / 2, out], [t + r / 2, y - r / 2, out], [t + r, y, out], [t, y + r, out]]}], C.red);
+    addPolys(b, F.f, [{pts: [[t - r, y, out], [t, y - r, out], [t + r / 2, y - r / 2, out], [t - r / 2, y + r / 2, out]]}], C.blue);
+  };
+  tile(mid - 1.0, 3.74, 0.27, 0.05);
 }
 
 export function buildJanVanGalenstraat168(_w: number, _d: number, b: BuildingTools) {

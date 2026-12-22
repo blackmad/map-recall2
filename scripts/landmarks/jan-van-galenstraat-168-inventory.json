@@ -202,6 +202,18 @@
      "plan": "simplified",
      "seenIn": "TMX7316010203-001135_pano_0000_003210",
      "how": "small white-framed windows"
+    },
+    {
+     "id": "dominos-front",
+     "kind": "sign",
+     "where": "white Domino's letters on the brick with the red and blue tile, over a dark-framed window with white blinds; a second tile sign square to the wall",
+     "approxSizeM": [
+      2.6,
+      3.9
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_09_12_44_01006",
+     "how": "letters and flat tile on the wall, dark frame, three lights, blinds; the sign square to the wall and the window stickers are left out"
     }
    ]
   }
