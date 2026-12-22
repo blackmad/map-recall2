@@ -117,6 +117,7 @@ import {buildSchellingwouderdijk1, buildSchellingwouderdijk2, buildSchellingwoud
 import {buildSchellingwouderdijk5, buildSchellingwouderdijk6, buildSchellingwouderdijk7, buildSchellingwouderdijk8} from './schellingwouderdijk-midden-builder';
 import {buildSchellingwouderdijk10, buildSchellingwouderdijk11, buildSchellingwouderdijk12, buildSchellingwouderdijk13, buildSchellingwouderdijk14, buildSchellingwouderdijk15, buildSchellingwouderdijk16, buildSchellingwouderdijk17, buildSchellingwouderdijk9} from './schellingwouderdijk-oost-builder';
 import {buildMarnixstraat1980, buildMarnixstraat1994Noord, buildMarnixstraat1994Zuid, buildMarnixstraat1996Noord, buildMarnixstraat1996Zuid, buildMarnixstraat1998Hoek, buildMarnixstraat1998Noord, buildMarnixstraat1998Zuid} from './marnixstraat-1980-1999-builder';
+import {buildSpaarndammerbuurt1975, buildSpaarndammerbuurt1980, buildSpaarndammerbuurt1984Noord1, buildSpaarndammerbuurt1984Noord2, buildSpaarndammerbuurt1984Oost, buildSpaarndammerbuurt1988Noord1, buildSpaarndammerbuurt1988Noord2, buildSpaarndammerbuurt1988West1, buildSpaarndammerbuurt1988West2, buildSpaarndammerbuurt1988Zuid1, buildSpaarndammerbuurt1988Zuid2, buildSpaarndammerbuurt1991West} from './spaarndammerbuurt-builder';
 import {buildZeeburgerdijkToren} from './zeeburgerdijk-toren-builder';
 import {buildZeeburgerdijkRijen} from './zeeburgerdijk-rijen-builder';
 import {buildZeeburgerdijk59109} from './zeeburgerdijk-59-109-builder';
@@ -2064,6 +2065,18 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='marnixstraat-1998-noord')buildMarnixstraat1998Noord(helpers);
     else if(id==='marnixstraat-1998-zuid')buildMarnixstraat1998Zuid(helpers);
     else if(id==='marnixstraat-1998-hoek')buildMarnixstraat1998Hoek(helpers);
+    else if(id==='spaarndammerbuurt-1988-west-1')buildSpaarndammerbuurt1988West1(helpers);
+    else if(id==='spaarndammerbuurt-1988-west-2')buildSpaarndammerbuurt1988West2(helpers);
+    else if(id==='spaarndammerbuurt-1991-west')buildSpaarndammerbuurt1991West(helpers);
+    else if(id==='spaarndammerbuurt-1988-zuid-1')buildSpaarndammerbuurt1988Zuid1(helpers);
+    else if(id==='spaarndammerbuurt-1988-zuid-2')buildSpaarndammerbuurt1988Zuid2(helpers);
+    else if(id==='spaarndammerbuurt-1984-noord-1')buildSpaarndammerbuurt1984Noord1(helpers);
+    else if(id==='spaarndammerbuurt-1984-noord-2')buildSpaarndammerbuurt1984Noord2(helpers);
+    else if(id==='spaarndammerbuurt-1988-noord-1')buildSpaarndammerbuurt1988Noord1(helpers);
+    else if(id==='spaarndammerbuurt-1988-noord-2')buildSpaarndammerbuurt1988Noord2(helpers);
+    else if(id==='spaarndammerbuurt-1984-oost')buildSpaarndammerbuurt1984Oost(helpers);
+    else if(id==='spaarndammerbuurt-1980')buildSpaarndammerbuurt1980(helpers);
+    else if(id==='spaarndammerbuurt-1975')buildSpaarndammerbuurt1975(helpers);
     else if(id==='zeeburgerdijk-toren')buildZeeburgerdijkToren(helpers);
     else if(id==='zeeburgerdijk-59-109')buildZeeburgerdijk59109(w,d,helpers);
     else if(id==='prins-hendrikkade-96-107')buildPrinsHendrikkade96107(w,d,helpers);

@@ -1,0 +1,35 @@
+{
+ "id": "spaarndammerbuurt-1991-west",
+ "name": "Spaarndammerbuurt: the long front of 1991 with pointed balconies",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1991,
+ "surveyedSource": "BAG pand 0363100012094781 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012094781, 0363100012096892, 0363100012154907 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#94765f",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#59615f",
+  "sandstone": "#54453f",
+  "concrete": "#d9dcd2",
+  "ochre": "#d8cba2",
+  "pink": "#d9b23c",
+  "blue": "#5f4d86"
+ },
+ "attribution": {
+  "title": "Spaarndammerbuurt: the long front of 1991 with pointed balconies",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "3 BAG panden of the same rebuilt streets"
+}

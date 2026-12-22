@@ -1,0 +1,35 @@
+{
+ "id": "spaarndammerbuurt-1988-noord-1",
+ "name": "Spaarndammerbuurt: red-brown blocks with orange doors and red stairs",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1988,
+ "surveyedSource": "BAG pand 0363100012122451 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 5 panden",
+ "identity": {
+  "addresses": "panden 0363100012122451, 0363100012138881, 0363100012084323, 0363100012072791, 0363100012110173 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7d5244",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#59615f",
+  "sandstone": "#54453f",
+  "concrete": "#d9dcd2",
+  "ochre": "#8c3a33",
+  "pink": "#cf6d2c",
+  "blue": "#5f4d86"
+ },
+ "attribution": {
+  "title": "Spaarndammerbuurt: red-brown blocks with orange doors and red stairs",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "5 BAG panden of the same rebuilt streets"
+}

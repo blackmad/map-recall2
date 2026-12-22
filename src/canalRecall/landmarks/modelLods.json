@@ -13394,5 +13394,161 @@
    "triangles": 598,
    "cap": 600
   }
+ },
+ "spaarndammerbuurt-1988-zuid-1": {
+  "sourceHash": "99c4adaeb4927bdc",
+  "buildVersion": 2,
+  "bytes": 47796,
+  "triangles": 2569,
+  "lod2": {
+   "sourceHash": "99c4adaeb4927bdc",
+   "buildVersion": 6,
+   "bytes": 14240,
+   "triangles": 550,
+   "cap": 550
+  }
+ },
+ "spaarndammerbuurt-1988-noord-1": {
+  "sourceHash": "45ec78e3d281ed54",
+  "buildVersion": 2,
+  "bytes": 68892,
+  "triangles": 4467,
+  "lod2": {
+   "sourceHash": "45ec78e3d281ed54",
+   "buildVersion": 6,
+   "bytes": 14456,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "spaarndammerbuurt-1984-noord-1": {
+  "sourceHash": "b3dd7914ca77e812",
+  "buildVersion": 2,
+  "bytes": 60232,
+  "triangles": 3734,
+  "lod2": {
+   "sourceHash": "b3dd7914ca77e812",
+   "buildVersion": 6,
+   "bytes": 10584,
+   "triangles": 447,
+   "cap": 450
+  }
+ },
+ "spaarndammerbuurt-1988-west-1": {
+  "sourceHash": "5390c62a9b120f06",
+  "buildVersion": 2,
+  "bytes": 66660,
+  "triangles": 3951,
+  "lod2": {
+   "sourceHash": "5390c62a9b120f06",
+   "buildVersion": 6,
+   "bytes": 16960,
+   "triangles": 700,
+   "cap": 700
+  }
+ },
+ "spaarndammerbuurt-1988-west-2": {
+  "sourceHash": "4dd4fdf6b164f5a5",
+  "buildVersion": 2,
+  "bytes": 59504,
+  "triangles": 3412,
+  "lod2": {
+   "sourceHash": "4dd4fdf6b164f5a5",
+   "buildVersion": 6,
+   "bytes": 14396,
+   "triangles": 549,
+   "cap": 550
+  }
+ },
+ "spaarndammerbuurt-1991-west": {
+  "sourceHash": "97bc35be2e75448c",
+  "buildVersion": 2,
+  "bytes": 72344,
+  "triangles": 4674,
+  "lod2": {
+   "sourceHash": "97bc35be2e75448c",
+   "buildVersion": 6,
+   "bytes": 11868,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "spaarndammerbuurt-1984-noord-2": {
+  "sourceHash": "ad8ccb53be006a95",
+  "buildVersion": 2,
+  "bytes": 66692,
+  "triangles": 4150,
+  "lod2": {
+   "sourceHash": "ad8ccb53be006a95",
+   "buildVersion": 6,
+   "bytes": 11276,
+   "triangles": 498,
+   "cap": 500
+  }
+ },
+ "spaarndammerbuurt-1980": {
+  "sourceHash": "47010395865d5087",
+  "buildVersion": 2,
+  "bytes": 84180,
+  "triangles": 5462,
+  "lod2": {
+   "sourceHash": "47010395865d5087",
+   "buildVersion": 6,
+   "bytes": 14336,
+   "triangles": 699,
+   "cap": 700
+  }
+ },
+ "spaarndammerbuurt-1975": {
+  "sourceHash": "b8c753bb85a1291a",
+  "buildVersion": 2,
+  "bytes": 31896,
+  "triangles": 1564,
+  "lod2": {
+   "sourceHash": "b8c753bb85a1291a",
+   "buildVersion": 6,
+   "bytes": 9568,
+   "triangles": 300,
+   "cap": 300
+  }
+ },
+ "spaarndammerbuurt-1984-oost": {
+  "sourceHash": "65646e7a8b7ff13b",
+  "buildVersion": 2,
+  "bytes": 85344,
+  "triangles": 5690,
+  "lod2": {
+   "sourceHash": "65646e7a8b7ff13b",
+   "buildVersion": 6,
+   "bytes": 15000,
+   "triangles": 694,
+   "cap": 700
+  }
+ },
+ "spaarndammerbuurt-1988-zuid-2": {
+  "sourceHash": "0f3bbe8b03c726f3",
+  "buildVersion": 2,
+  "bytes": 67736,
+  "triangles": 4201,
+  "lod2": {
+   "sourceHash": "0f3bbe8b03c726f3",
+   "buildVersion": 6,
+   "bytes": 14708,
+   "triangles": 596,
+   "cap": 600
+  }
+ },
+ "spaarndammerbuurt-1988-noord-2": {
+  "sourceHash": "2dd9b63fb8ec5932",
+  "buildVersion": 2,
+  "bytes": 54504,
+  "triangles": 3289,
+  "lod2": {
+   "sourceHash": "2dd9b63fb8ec5932",
+   "buildVersion": 6,
+   "bytes": 11620,
+   "triangles": 448,
+   "cap": 450
+  }
  }
 }

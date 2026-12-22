@@ -1,0 +1,35 @@
+{
+ "id": "spaarndammerbuurt-1984-noord-2",
+ "name": "Spaarndammerbuurt: red-brown corner blocks with glass corners",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1984,
+ "surveyedSource": "BAG pand 0363100012113141 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012113141, 0363100012113143, 0363100012130732 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7d5244",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#4b5a64",
+  "sandstone": "#54453f",
+  "concrete": "#d9dcd2",
+  "ochre": "#d8cba2",
+  "pink": "#2f6b50",
+  "blue": "#38725c"
+ },
+ "attribution": {
+  "title": "Spaarndammerbuurt: red-brown corner blocks with glass corners",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "3 BAG panden of the same rebuilt streets"
+}

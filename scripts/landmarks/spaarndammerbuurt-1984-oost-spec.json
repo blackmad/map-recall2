@@ -1,0 +1,35 @@
+{
+ "id": "spaarndammerbuurt-1984-oost",
+ "name": "Spaarndammerbuurt: red-brown blocks round a yard with red porches",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1984,
+ "surveyedSource": "BAG pand 0363100012075138 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden",
+ "identity": {
+  "addresses": "panden 0363100012075138, 0363100012150227, 0363100012153882, 0363100012140621, 0363100012106465, 0363100012079817 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7d5244",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#59615f",
+  "sandstone": "#54453f",
+  "concrete": "#d9dcd2",
+  "ochre": "#a63f35",
+  "pink": "#b5412f",
+  "blue": "#5f4d86"
+ },
+ "attribution": {
+  "title": "Spaarndammerbuurt: red-brown blocks round a yard with red porches",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "6 BAG panden of the same rebuilt streets"
+}

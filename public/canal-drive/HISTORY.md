@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Spaarndammerbuurt: the blocks of 1975 to 1991, drawn from their outlines (2026-12-22)
+
+Count 19,125 → 19,173. Twelve models `spaarndammerbuurt-*`, 49 buildings, in `spaarndammerbuurt-builder.ts`: pale brown blocks with glass corners and stair glass, red-brown blocks
+with orange or green doors and cut-corner balconies, five equal houses with a tower over a passage, the shop block of 1975 and two old fronts kept in the new corner.
+
+- **A new shared kit, `outline-block-kit.ts`:** give it the building's outline and, for each street wall, a list of `[left, right, floors, kind]` in metres read off the photo sheet.
+  It cuts windows, doors, stairs and glass corners, hangs balconies (square, round, cut corners, bar rail), sinks loggias and sets back a stretch of wall between two heights.
+  A corner building is about six lines; a yard side without a list gets plain pairs. Two openings that overlap stop the build with the wall and the metre.
+- **Heights** of window rows were read once per design and shared; flat roofs come from 3DBAG.
+- **Guessed:** the yard sides, which no street sees. **Not live:** shop fronts are plain glass.
+
 ## Marnixstraat: the long row of 1980 to 1999, both sides (2026-12-22)
 
 Count 19,099 → 19,125. Eight models `marnixstraat-1980` to `marnixstraat-1998-hoek`, 26 buildings, all in `marnixstraat-1980-1999-builder.ts`: brick towers between green

@@ -332,6 +332,8 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 David: "continue to try to march towards 100% coverage of the city buildings". `npm run check:building-coverage -- --rides` ranks what is uncovered by what riders see.
 
 - **Zeeburgerdijk, three left:** the low round church hall (pand 0363100012119304), the gate lodge (0363100012184242) and a hut hidden in trees (0363100012186784).
+- **Spaarndammerbuurt:** the blocks of 1975 to 1991 are done (HISTORY). Left: 156474, 162590, 153400 (old fronts), 245770 (2017), 127052 (1981), 134214, 130356, 089186, and the care home 065969.
+  New blocks with a complicated outline: use `outline-block-kit.ts`.
 - **Marnixstraat:** 1 to 199 done (HISTORY). Left: 185421 (1972), 169858 (2010), 251648 (2021), 170795 and 170732 (1962), 172600 (old front of 1956), 168446, 169798, and the 27 equal
   houses of 1872. Reuse `slice`, `ribbon` and `strip` in `scripts/landmarks/marnixstraat-1980-1999-builder.ts`.
 - **Nieuwendammerdijk and Schellingwouderdijk:** 267 houses done (HISTORY). Left: the churches 0363100012166825 and 0363100012120986, set-back houses (145275, 190082, 249729,
