@@ -146,6 +146,35 @@
     },
     {
       "date": "2026-12-22",
+      "title": "No more bare concrete across the A10",
+      "text": "Where the A10 slip road runs onto its viaduct over the Amstelveenseweg, a pale slab of bare road deck lay across the asphalt. The asphalt now runs on over the viaduct from one side to the other, and the same fix goes for the other motorway viaducts.",
+      "where": [
+        4.85811,
+        52.33779
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-a10-slip-before.jpg",
+          "alt": "A wide motorway with a pale grey band across the asphalt where the viaduct begins",
+          "caption": "A10 slip road at the Amstelveenseweg — Before",
+          "guard": {
+            "target": [
+              0.24,
+              0.42,
+              0.58,
+              0.12
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-a10-slip-after.jpg",
+          "alt": "The same motorway with dark asphalt running on over the viaduct",
+          "caption": "A10 slip road at the Amstelveenseweg — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Wind turbines over the harbour",
       "text": "The 46 large wind turbines of the harbour, Noord and the city's edge now stand where they really are, with their blades turning. You can see them from far off, for example by the Nieuwe Hemweg.",
       "where": [
