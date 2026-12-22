@@ -17,7 +17,11 @@
   "meibergdreef": {"poke": 4, "pale": 0},
   "akersluis": {"poke": 3, "pale": 0},
   "hornweg": {"poke": 3, "pale": 0},
-  "ookmeerweg": {"poke": 4, "pale": 0}
+  "ookmeerweg": {"poke": 4, "pale": 0},
+  "barentszstraat": {"poke": 6, "pale": 0},
+  "warmoesstraat": {"poke": 0, "pale": 0},
+  "prinsengracht": {"poke": 2, "pale": 0},
+  "park-entrance": {"poke": 2, "pale": 0}
  },
  "cells": {
   "-10_-1": {"poke": 154, "pale": 0},

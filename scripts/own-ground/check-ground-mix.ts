@@ -25,6 +25,8 @@ const PLACES: readonly [string, number, number][] = [
   ['provincialeweg', 5.01964, 52.30274], ['spyridon-louisweg', 4.9185, 52.40208], ['westerhoofd', 4.86203, 52.41102], ['westhavenweg', 4.82292, 52.41557],
   ['ijdoornlaan', 4.933162, 52.402565], ['santoriniweg', 4.793749, 52.418164], ['meibergdreef', 4.955582, 52.296607], ['akersluis', 4.793733, 52.34375],
   ['hornweg', 4.800544, 52.414654], ['ookmeerweg', 4.783396, 52.361704],
+  // David's older notes on shards and paving over a bank: 1bf42726, 66ca4509, 01e0bffd, c972cefb.
+  ['barentszstraat', 4.88115, 52.38683], ['warmoesstraat', 4.8965, 52.37421], ['prinsengracht', 4.888, 52.36272], ['park-entrance', 4.85227, 52.37365],
 ];
 interface Value { poke: number; pale: number }
 interface Known { places: Record<string, Value>; cells: Record<string, Value> }
