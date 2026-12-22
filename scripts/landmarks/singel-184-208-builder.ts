@@ -1,9 +1,9 @@
 import type {BuildingTools} from './cultural-builders';
 import {awning, letters, poly, slab, archBand} from './nearbar-kit';
 import {type Col, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, stripDormer, type Front, type P2, type Win} from './hand-block-kit';
+import {buildHandBlock, drawHoistBeam, longBand, stripDormer, type Front, type P2, type Win} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
-import {neckGable} from './neck-gable';
+import {gableSeat, scrollNeckGable} from './canal-gables';
 import {stoop} from './canal-front-kit';
 import source from './singel-184-208-footprints.json';
 
@@ -39,11 +39,12 @@ import source from './singel-184-208-footprints.json';
  *    in the south bay over the stoop, carved cartouches over the middle windows, an arched attic window, corner vases and the
  *    raised middle cornice crowned by the bust;
  *  - 188 (10.59..16.05): dark red-brown brick, a white shopfront with red doors and the gable stone over it, three bays of white
- *    sashes on three storeys, the neck gable with white claws, the hoist window and a triangular pediment;
+ *    sashes on three storeys, the neck gable between tall carved wings with its window, the hooded hoist beam, an arched crown filled with a
+ *    shell;
  *  - 190 (16.05..21.84): cream stucco, rusticated pilasters, the arched door and bel-etage window over the souterrain, three
  *    storeys of three-light windows, sill bands, the entablature and the slate mansard with its pedimented dormer;
  *  - 192 (21.84..26.81): near-black brick, the door with its transom over the stoop, three bays of small-paned white sashes, the
- *    neck gable with white claws and a segmental crown with its cartouche, the chimney behind it;
+ *    neck gable between scrolled wings with its window and hoist beam, a segmental crown under a palmette, the chimney behind it;
  *  - the 1.2 m gang between 192 and 194 (no BAG pand: the tiles leave a slot): brick to the entablature, a white door and the
  *    stone plaque over it;
  *  - 194-198 (28.02..50.3): red-brown brick, eight axes on BAG's recessed window bays, segment-headed ground and first-floor
@@ -55,7 +56,7 @@ import source from './singel-184-208-footprints.json';
  *    brick piers between the windows, then the two lower wings with their paired windows.
  * Roofs: one per house (`houseShells`): 184 a mansard across the corner, 186/188/192 saddles behind their cornice and gables,
  * 190 and 194-198 flat-topped mansards, 200-208 a hipped roof (drawn as a deep saddle) with flat lower wings. Not drawn: the
- * carving itself (bust, cartouches, claws and vases are plain solids at their measured size), lamps, house
+ * carving itself (bust, cartouches and vases are plain solids at their measured size), lamps, house
  * numbers, the painted ghost signs on 190, shop lettering on 184's awnings, roller shutters, roof railings and roof lights.
  */
 const C = {
@@ -81,6 +82,8 @@ type Surface = {type: string; rings: number[][][]};
 type Src = {surfaces: Surface[]; nativeRing: number[][]; nativeRings: number[][][]; surfacePand: number[]; bagId: string; extraBagIds: string[]};
 
 const WHITE = (cols = 2, rows = 2): OpenOpts => ({depth: 0.17, edge: 0.07, bar: 0.045, frame: C.frame, cols, rows});
+/** 194-198: white sashes with a dark mullion under a dark transom */
+const TBAR = (h: number): OpenOpts => ({depth: 0.17, edge: 0.09, bar: 0.07, frame: C.frame, barCol: C.dark, cols: 2, bars: [h * 0.66]});
 const DARKW = (cols = 2, rows = 3): OpenOpts => ({depth: 0.17, edge: 0.07, bar: 0.045, frame: C.dark, cols, rows});
 const DOOR = (transom?: number, frame: Col = C.frame): OpenOpts =>
   ({depth: 0.24, edge: 0.08, bar: 0.06, frame, cols: 1, bars: transom === undefined ? [] : [transom], back: C.dark});
@@ -88,7 +91,7 @@ const norm2 = (x: number, z: number): P2 => { const L = Math.hypot(x, z) || 1; r
 const cells = (cols: number[], w: number, ys: [number, number][], o: OpenOpts, head?: Win['head']): Win[] =>
   ys.flatMap(y => cols.map(s => ({s, w, y, o, ...(head ? {head: {...head, spring: y[1] - (head.spring as number)}} : {})})));
 /** a shallow segmental head `rise` m over the opening's springing (rise well under half the width: no arc flip) */
-const SEG = (rise: number): Win['head'] => ({spring: rise, segmental: true});
+const SEG = (rise: number): Win['head'] => ({spring: rise, segmental: true, sash: {c: C.frame, w: 0.09}});
 
 /** drop the stoop jogs standing more than `tol` before the front line, snap the pilaster notches onto it */
 function cutStoops(ring: number[][], a: P2, n: P2, tol = 0.4): number[][] {
@@ -117,17 +120,18 @@ export function buildSingel184208(_w: number, _d: number, b: BuildingTools) {
   const AC: P2 = [3.09, 0.44];
   const BC: P2 = [2.6, -0.63];
   const NC: P2 = [0.907, -0.415];
+  const on = (s: number): P2 => [A[0] + U[0] * s, A[1] + U[1] * s];
   const rings = raw0.nativeRings.map(r => cutStoops(cutStoops(cutStoops(r, A, N), AO, NO), AD, ND));
   const roofs = houseShells(feet, raw0.surfacePand, rings, {a: A, n: N}, {
     // 184: the mansard runs along the Oude Leliestraat (its own street line); the Singel front is its end, the two slopes the
     // trapezoid the photo shows
     0: {street: {a: AO, n: NO}, depth: 5.95, eaves: 12.5, ridge: 14.7, run: 0.75},
     1: {depth: 12, eaves: 19.2, ridge: 21.0, run: 2.5, rear: 17.3},
-    2: {depth: 14, eaves: 14.1, ridge: 17.2, rear: 12.8},
+    2: {depth: 14, eaves: 14.1, ridge: 17.2, rear: 12.8, across: true, steps: [gableSeat(on(10.5), on(16.15), 14.1)]},
     3: {depth: 14, eaves: 16.5, ridge: 19.2, run: 1.0, rear: 11},
-    4: {depth: 16, eaves: 14.6, ridge: 16.9, rear: 13},
+    4: {depth: 16, eaves: 14.6, ridge: 16.9, rear: 13, across: true, steps: [gableSeat(on(21.75), on(26.9), 14.6)]},
     5: {depth: 13, eaves: 15.6, ridge: 20.5, run: 3.5, rear: 19.5},
-    6: {depth: 15, eaves: 21.3, ridge: 25.9, run: 5, rear: 13.6},
+    6: {depth: 15, eaves: 21.3, ridge: 25.9, run: 5, rear: 13.6, hip: {left: 5}},
   });
   const partyWall = isParty(roofs.party);
   const src: Src = {...raw0, surfacePand: roofs.pands, surfaces: roofs.surfaces};
@@ -183,8 +187,6 @@ export function buildSingel184208(_w: number, _d: number, b: BuildingTools) {
           {s: 12.6, w: 1.45, y: [0.45, 4.4], o: {depth: 0.2, edge: 0.09, bar: 0.06, frame: C.frame, cols: 1, bars: [3.3]}},
           {s: 14.65, w: 2.2, y: [0.15, 4.4], o: {depth: 0.22, edge: 0.09, bar: 0.06, frame: C.frame, cols: 2, bars: [3.3], back: C.shop}},
           ...cells(c188, 1.15, [[5.9, 8.25], [9.25, 11.5], [12.25, 13.9]], WHITE(2, 2)),
-          {s: 13.32, w: 1.2, y: [14.4, 15.7], o: WHITE(2, 1)},
-          {s: 13.37, w: 0.4, y: [16.25, 16.75], o: WHITE(1, 1)},
         ],
       },
       { // 190
@@ -207,17 +209,16 @@ export function buildSingel184208(_w: number, _d: number, b: BuildingTools) {
           ...cells(c192.slice(1), 1.0, [[1.15, 1.85]], {...WHITE(2, 1), back: C.dark}),
           ...cells(c192, 1.15, [[5.85, 8.5]], WHITE(3, 4)),
           ...cells(c192, 1.15, [[9.5, 11.4], [12.3, 14.0]], WHITE(3, 3)),
-          {s: c192[1], w: 1.1, y: [14.6, 15.7], o: WHITE(2, 2)},
         ],
       },
       { // 194-198
         s: [28.02, 50.3],
         bands: [[99, C.b194]],
         wins: [
-          ...cells(ax194.filter((_, i) => i !== 3), 1.35, [[2.0, 5.7]], WHITE(2, 3), SEG(0.25)),
+          ...cells(ax194.filter((_, i) => i !== 3), 1.35, [[2.0, 5.7]], TBAR(3.7), SEG(0.25)),
           {s: ax194[3], w: 1.35, y: [0.6, 5.7], o: DOOR(3.4, C.frame), head: {spring: 5.45, segmental: true}},
-          ...cells(ax194, 1.35, [[7.1, 9.85]], WHITE(2, 3), SEG(0.22)),
-          ...cells(ax194, 1.35, [[11.0, 13.4]], WHITE(2, 3), SEG(0.4)),
+          ...cells(ax194, 1.35, [[7.1, 9.85]], TBAR(2.75), SEG(0.22)),
+          ...cells(ax194, 1.35, [[11.0, 13.4]], TBAR(2.4), SEG(0.28)),
         ],
       },
       { // 200-208
@@ -266,10 +267,10 @@ export function buildSingel184208(_w: number, _d: number, b: BuildingTools) {
       longBand(tools, F, L - (16.05), L - (10.59), 4.5, 4.9, 0.18, C.frame);
       slab(tools, F.f, L - (13.32), 4.95, 1.4, 0.55, 0.08, C.stone, 0);
       slab(tools, F.f, L - (13.32), 5.05, 1.0, 0.35, 0.05, C.dark, 0.06);
-      neckGable(tools, F.f, {x0: L - 15.92, x1: L - 10.72, axis: L - 13.32, neckHalf: 1.18, shoulderY: 14.1, clawTopY: 15.4,
-        corniceY: 17.2, corniceH: 0.2, corniceHalf: 1.4, apexY: 18.3, crown: 'triangle', thick: 0.4, footScroll: false},
-      {wall: C.stone, trim: C.stone, neck: C.b188});
-      slab(tools, F.f, L - (13.32), 15.85, 0.16, 0.16, 0.8, C.dark, 0);
+      scrollNeckGable(tools, F.f, {x0: L - 16.0, x1: L - 10.64, axis: L - 13.32, neckHalf: 1.25, shoulderY: 14.1, clawTopY: 17.4,
+        corniceY: 17.5, corniceH: 0.28, corniceHalf: 1.45, apexY: 18.6, crown: 'segment', thick: 0.45}, {flush: true, brick: C.b188, stone: C.stone,
+        frame: C.frame, scroll: 0.36, crownHalf: 0.98, shell: true, lights: [{s: L - 13.32, w: 1.25, y: [14.45, 15.75], cols: 2, rows: 2, sill: C.stone}]});
+      drawHoistBeam(tools, F, L - 13.32, 16.5, {c: C.stone, hookC: C.dark, hood: {}, hook: {}});
       // ---- 190: rusticated pilasters, plinth, sill bands, entablature and cornice, the dormer and its pediment
       for (const s of [16.3, 21.59]) slab(tools, F.f, L - (s), 0, 0.5, 15.6, 0.12, C.c190, 0);
       longBand(tools, F, L - (21.84), L - (16.05), 0, 0.9, 0.08, C.base);
@@ -284,10 +285,10 @@ export function buildSingel184208(_w: number, _d: number, b: BuildingTools) {
       stoop(tools, F.f, {t0: L - 23.6, t1: L - 22.0, top: 1.15, depth: 1.3, flights: [{t: L - 23.6, dir: -1, n: 4}], stone: C.base, rail: C.slate});
       slab(tools, F.f, L - 22.8, 0, 1.2, 0.93, 1.15, C.base, 0); // the landing's front is a solid carved panel, no cellar door
       slab(tools, F.f, L - (c192[0]), 4.8, 1.35, 0.3, 0.15, C.stone, 0);
-      neckGable(tools, F.f, {x0: L - 26.68, x1: L - 21.97, axis: L - c192[1], neckHalf: 1.04, shoulderY: 14.6, clawTopY: 16.2,
-        corniceY: 17.1, corniceH: 0.2, corniceHalf: 1.25, apexY: 17.95, crown: 'segment', thick: 0.4, footScroll: false},
-      {wall: C.stone, trim: C.stone, neck: C.b192});
-      slab(tools, F.f, L - (c192[1]), 17.25, 0.9, 0.75, 0.3, C.stone, 0);
+      scrollNeckGable(tools, F.f, {x0: L - 26.76, x1: L - 21.89, axis: L - c192[1], neckHalf: 1.0, shoulderY: 14.6, clawTopY: 16.9,
+        corniceY: 17.2, corniceH: 0.28, corniceHalf: 1.35, apexY: 18.1, crown: 'segment', thick: 0.45}, {flush: true, brick: C.b192, stone: C.stone,
+        frame: C.frame, scroll: 0.32, crownHalf: 0.85, shell: true, crest: {kind: 'palmette', h: 0.35}, lights: [{s: L - c192[1], w: 1.15, y: [14.8, 16.0], cols: 2, rows: 2, sill: C.stone}]});
+      drawHoistBeam(tools, F, L - c192[1], 16.55, {c: C.stone, hookC: C.dark, hood: {}, hook: {}});
       slab(tools, F.f, L - (26.1), 15.0, 0.7, 3.0, 0.6, C.b192, -1.0);
       // ---- the gang between 192 and 194: brick to the entablature, its door and the plaque over it
       slab(tools, F.f, L - (27.415), 0, 1.21, 15.6, 3.0, C.b194, -3.05);
@@ -424,6 +425,7 @@ export function buildSingel184208(_w: number, _d: number, b: BuildingTools) {
   const onFront = (w: {n: P2; cx: number; cz: number}) => fronts.some(F =>
     w.n[0] * F.n[0] + w.n[1] * F.n[1] > (F.facing ?? 0.95) && Math.abs((w.cx - F.a[0]) * F.n[0] + (w.cz - F.a[1]) * F.n[1]) < 0.5);
   // houseShells splits a front wall at its neighbours' roof corners: an opening across such a split is cut on both pieces
+  for (const F of fronts) F.joinSplit = true;
   for (const F of fronts) for (const seg of F.segs) seg.wins = seg.wins.map(w => ({...w, across: true}));
   buildHandBlock(b, {
     src: src as never,
