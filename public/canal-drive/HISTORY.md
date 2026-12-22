@@ -29,6 +29,8 @@ that could never match the page's.
 - **On the map:** docks, the start and the ferry's edge arrow are one paper tag (`game/mapMarker.ts`) instead of teal pills with emoji and a green
   START. The ferry notice is the paper card and has Dutch words; it was a bare cream box in English.
 - Capitals went from the word lists (`en.ts`, `nl.ts`) and the styles. The delivery round's own words are left to its rework.
+- **A junction call** (`?teach=1&calls=1`) put "Next: Prinsengracht" on the enamel and "Your next turn" where the score stands. The sign holds the
+  street's name alone, and the words stand above it (`lead` in `game/rideHud.ts`).
 
 ## Delivery: one continuous shift (2026-12-22)
 

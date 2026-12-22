@@ -20,6 +20,8 @@
 @keyframes ride-sign-up { from { transform: scale(.9) rotate(-2deg); opacity: 0; } to { transform: none; opacity: 1; } }
 .ride-notes { padding: 7px 12px; border-radius: 10px; background: var(--day-paper-raised); box-shadow: 0 2px 8px rgba(31, 28, 23, .2); }
 .ride-notes p { margin: 0; }
+.ride-here-lead { margin: 0 0 -2px; padding: 5px 10px; border-radius: 6px; background: var(--day-paper-raised); box-shadow: 0 2px 8px rgba(31, 28, 23, .2); }
+.stacked .ride-here-lead + .ride-here-sign { margin-right: auto; }
 
 .ride-goal {
   flex: none; box-sizing: border-box; width: 320px; margin-left: auto; padding: 12px 14px 14px; border-radius: 10px;

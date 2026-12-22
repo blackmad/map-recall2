@@ -12,6 +12,7 @@ export function RideHud({ hud, onHelp }: { hud: RideHudModel; onHelp?: (id: stri
     <div className={`ride-hud${hud.compact ? ' compact' : ''}${hud.stacked ? ' stacked' : ''}`}>
       {here || notes.length ? (
         <section className="ride-here">
+          {hud.lead ? <p className="ride-here-lead ui-label">{hud.lead}</p> : null}
           {here ? (
             <span className={`ride-here-sign${here.reveal ? ' reveal' : ''}`} key={here.hidden ? '?' : here.name}>
               <StreetSign sign={here} />

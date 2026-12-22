@@ -1265,8 +1265,9 @@ export class GamePresentationRuntime {
     const merged = this._hudRects().destinationInRecall;
     // While a junction call is open the sign holds the street to find, not the one underneath (junctionCallRuntime.ts).
     const called = this._junctionAsked();
-    // "Next" on the sign itself: a bare name there says where you are.
-    const signName = called ? tr('ride.call.plaque', { name: displayBridgeName(bridgeDisplayNamesOf(this.bridges), called) }) : visibleRouteName;
+    const calledName = called ? displayBridgeName(bridgeDisplayNamesOf(this.bridges), called) : '';
+    // The canvas plaque has no room above its name, so "Next" stands on it; the overlay says so above the sign.
+    const signName = !called ? visibleRouteName : rideHudOn() ? calledName : tr('ride.call.plaque', { name: calledName });
     const signHidden = !called && routeAnswerHidden;
     const signRevealed = !!this._signReveal && !routeAnswerHidden
       && (this._signReveal.name === (called || roadName) || (!called && this._signReveal.name === visibleRouteName));
@@ -1275,7 +1276,7 @@ export class GamePresentationRuntime {
     // A delivery shift has only the goal card, also with the older canvas readouts asked for.
     if (rideHudOn() || this._delivery) {
       this._syncRideHud({
-        routeName: signName, answerHidden: signHidden, signRevealed, neighborhood, tally: teachTally,
+        routeName: signName, answerHidden: signHidden, signRevealed, neighborhood, tally: called ? '' : teachTally, lead: called ? tr('ride.call.tally') : '',
         feedback: free ? '' : feedback, restrictionNote, finishAngle, destinationLabel, distanceToFinish,
       });
     } else this.hud.drawPlaque(ctx, {
@@ -1351,7 +1352,7 @@ export class GamePresentationRuntime {
 
   /** What the riding screen says this frame, to the overlay (overlay/RideHud.tsx), and where its cards are, to the canvas. */
   _syncRideHud(view: {
-    routeName: string; answerHidden: boolean; signRevealed: boolean; neighborhood: string; tally: string | null; feedback: string; restrictionNote: string;
+    routeName: string; answerHidden: boolean; signRevealed: boolean; neighborhood: string; tally: string | null; lead: string; feedback: string; restrictionNote: string;
     finishAngle: number | null; destinationLabel: string; distanceToFinish: number;
   }): void {
     const store = this._overlay?.store;
@@ -1370,7 +1371,7 @@ export class GamePresentationRuntime {
     const streak = this.gameyFeatures && this.quizStreak >= 2 ? `  ·  ${tr('hud.streakCompact', { streak: this.quizStreak })}` : '';
     const model = rideHudModel({
       compact, stacked: this._hudRects().destinationInRecall,
-      street: view.routeName, hidden: view.answerHidden, neighborhood: this._placeNameNow(view.neighborhood || '', ''), reveal: view.signRevealed,
+      street: view.routeName, hidden: view.answerHidden, neighborhood: this._placeNameNow(view.neighborhood || '', ''), lead: view.lead, reveal: view.signRevealed,
       // On a ride that teaches, the streets met; it has nothing to say before the first one.
       score: free || this._delivery ? null : view.tally !== null ? view.tally
         : window.CanalRecallUi.scoreTally({ correct: this.quizCorrect, attempts: this.quizAttempts, points: this.quizPoints, gamey: this.gameyFeatures }) + streak,
