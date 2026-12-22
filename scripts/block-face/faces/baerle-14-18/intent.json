@@ -51,7 +51,7 @@
  "houses": [
   {
    "pandId": "0363100012155878",
-   "returns": {"upper": [{"street":"Pieter Cornelisz. Hooftstraat","read":"windows","evidence":{"source":"panorama","pano":"recording_2025-07-30_09-59-09_01668","capturedAt":"2025-07-30","readBy":"Claude (lane return-ground round 53)","read":"dark-painted brick; per storey one sash window and one blind (bricked) niche"}}]},
+   "returns": {"upper": [{"street": "Pieter Cornelisz. Hooftstraat", "read": "windows", "evidence": {"source": "panorama", "pano": "recording_2025-07-30_09-59-09_01668", "capturedAt": "2025-07-30", "readBy": "Claude (lane return-ground round 53)", "read": "dark-painted brick; per storey one sash window and one blind (bricked) niche"}}], "ground": [{"street": "Pieter Cornelisz. Hooftstraat", "finish": "brick", "openings": "p", "evidence": {"source": "panorama", "pano": "TMX7316010203-002920_pano_0000_000256", "capturedAt": "2023-01-10", "readBy": "Claude (windowless walls 2026-12-22)", "read": "two bricked-up arches with grey panels (drawn from wall-windows.json)"}}]},
    "slug": "hface-155878",
    "address": "Van Baerlestraat 18",
    "design": {

@@ -65,6 +65,7 @@
  "houses": [
   {
    "pandId": "0363100012179422",
+   "returns": {"upper": [{"street": "Singel", "read": "blank", "evidence": {"source": "panorama", "pano": "recording_2025-06-16_03-46-32_01050", "capturedAt": "2025-06-16", "readBy": "Claude (windowless walls 2026-12-22)", "read": "two windows a storey and a round light at the corner end"}}]},
    "slug": "haarlemmer-179422",
    "address": "Haarlemmerstraat 1",
    "design": {
@@ -96,7 +97,13 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#d8d4ca"
-      }
+      },
+      "windowShare": 0.65,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {
@@ -160,7 +167,7 @@
       "gable": "cornice",
       "cornice": "frieze",
       "doorBay": null,
-      "windows": "t-window",
+      "windows": "sash-1-over-1",
       "bays": 3,
       "storeys": 4,
       "storeyHeights": [
@@ -174,7 +181,14 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#dcd8ce"
-      }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "palette": {
@@ -269,7 +283,11 @@
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
-       "paint": "#dcd8ce"
+       "paint": "#dcd8ce",
+       "residentialDoor": {
+        "side": "right",
+        "colour": "#1c211e"
+       }
       }
      }
     ],
@@ -336,7 +354,7 @@
       "gable": "cornice",
       "cornice": "bracketed",
       "doorBay": null,
-      "windows": "t-window",
+      "windows": "plain",
       "bays": 3,
       "storeys": 4,
       "storeyHeights": [
@@ -350,7 +368,14 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#dcd8ce"
-      }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      },
      {
       "id": "b",
@@ -366,7 +391,7 @@
       "crownShoulderRise": 0.55,
       "cornice": "simple",
       "doorBay": null,
-      "windows": "t-window",
+      "windows": "plain",
       "bays": 3,
       "storeys": 3,
       "storeyHeights": [
@@ -387,7 +412,13 @@
       },
       "retailSlot": {
        "paint": "#2e2928"
-      }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {
@@ -472,8 +503,18 @@
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
-       "paint": "#2e312c"
-      }
+       "paint": "#2e312c",
+       "residentialDoor": {
+        "side": "right",
+        "colour": "#4a3022"
+       }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {

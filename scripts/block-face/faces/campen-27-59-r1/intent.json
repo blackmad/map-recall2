@@ -52,11 +52,11 @@
     "ground": {
      "retailSlot": {
       "paint": "#998167",
+      "evidence": "auto-place: osm-only (industriefunctie, shop=massage); fascia colour measured on the strip 2021-04-23 span 1517-1745",
       "residentialDoor": {
-       "side": "right",
-       "colour": "#2a2a2a"
-      },
-      "evidence": "auto-place: osm-only (industriefunctie, shop=massage); fascia colour measured on the strip 2021-04-23 span 1517-1745"
+       "side": "left",
+       "colour": "#17191b"
+      }
      }
     },
     "measuredPalette": {

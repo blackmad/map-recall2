@@ -30,6 +30,12 @@ export const RETAIL_VOID = {
   lintelDepthM: 0.06,
   /** Brick piers beside each void (the shopfront's pier width), standing this far proud of the wall. */
   pierM: 0.3,
+  /** Wall kept at the ends of the front itself: photographed shops run from party wall to party wall. */
+  endPierM: 0.12,
+  /** A void's sides stay this far inside the footprint all the way back: a party wall that runs askew met the lining (z-fight). */
+  partyClearM: 0.06,
+  /** A strip of wall narrower than this beside a void gets no pier. */
+  minPierM: 0.06,
   pierDepthM: 0.08,
   /** Nominal trim of the void opening (no frame is drawn; the library's bounds checks read it). */
   trimM: 0.04,
@@ -41,6 +47,24 @@ export const RETAIL_VOID = {
   /** A head whose rise would come out under this (m) for want of room is left off: the bay stays square. */
   fanMinRiseM: 0.15,
 } as const;
+
+/**
+ * The pier each side of a void: `pierM`, or as much as the wall there holds. It used to be 0.3 m wherever the void stood,
+ * so beside a stair door (0.1-0.18 m of wall) the pier, 8 cm proud, covered the door's frame and part of its leaf
+ * (Ceintuurbaan 117 and 137, David 2026-12-22).
+ */
+export function retailPiers(v: PierOpening, openings: readonly PierOpening[], frontM: number): {leftM: number; rightM: number} {
+  let leftM = v.leftM, rightM = frontM - v.leftM - v.widthM;
+  for (const o of openings) {
+    if (o === v || o.bottomM >= v.bottomM + v.heightM || o.bottomM + o.heightM <= v.bottomM) continue;
+    const trim = o.void ? 0 : o.trimWidthM ?? 0;
+    if (o.leftM + o.widthM / 2 < v.leftM + v.widthM / 2) leftM = Math.min(leftM, v.leftM - o.leftM - o.widthM - trim);
+    else rightM = Math.min(rightM, o.leftM - trim - v.leftM - v.widthM);
+  }
+  const fit = (room: number) => { const w = Math.floor(Math.min(RETAIL_VOID.pierM, room) * 1000 + 1e-6) / 1000; return w >= RETAIL_VOID.minPierM ? w : 0; };
+  return {leftM: fit(leftM), rightM: fit(rightM)};
+}
+interface PierOpening {leftM: number; widthM: number; bottomM: number; heightM: number; trimWidthM?: number; void?: boolean}
 
 /** One open retail bay of a front: facade x (`leftM`, `widthM`), heights over the facade's ground, as the fit lays it. */
 export interface RetailVoid {id: string; leftM: number; widthM: number; bottomM: number; heightM: number; depthM: number; storeys: 1 | 2; canopySoffitM?: number; signs?: SignSlots}
@@ -89,13 +113,17 @@ export function retailVoidDepth(_slot: RetailSlotIntent | true, fits: (depthM: n
 
 /** How far a void may narrow (from either end, in 0.1 m steps) when no depth fits across its whole span, as a share of its width. */
 export const RETAIL_VOID_MAX_NARROW_SHARE = 0.4;
+/** A shop shallower than this reads as a cupboard, and how much more width (m) a narrowed void may give up to reach it. */
+export const RETAIL_VOID_ROOM_M = 2, RETAIL_VOID_ROOM_TRIM_M = 0.3;
 
 /**
  * The void's depth, and how far it narrows when it must. A void whose whole span takes some depth keeps its span
  * (`retailVoidDepth`, unchanged). When none does (a footprint notch behind a jamb, a BAG sliver between neighbours:
  * Haarlemmerdijk 93-113's pand 176702 bites 0.3 x 0.8 m out of the shop's corner), the void narrows by the least total in
  * 0.1 m steps, up to `RETAIL_VOID_MAX_NARROW_SHARE` of its width and never under `minWidthM`; among the splits of that
- * total the deepest wins, then the one that trims the left least. The wall it gives up stays wall beside the pier.
+ * total the deepest wins, then the one that trims the left least. When that least trim leaves a cupboard (under
+ * `RETAIL_VOID_ROOM_M` deep), up to `RETAIL_VOID_ROOM_TRIM_M` more is given up for a real room. The wall it gives up stays
+ * wall beside the pier.
  * `fits(depthM, trimLeftM, trimRightM)` is the footprint test over the narrowed span. Nothing fits: the old answer
  * (`minDepthM`, full span), which the recess check refuses.
  */
@@ -104,15 +132,18 @@ export function retailVoidFit(slot: RetailSlotIntent | true, widthM: number, fit
   const full = deepest(0, 0);
   if (full !== null) return {depthM: full, trimLeftM: 0, trimRightM: 0};
   const maxTrim = Math.min(widthM * RETAIL_VOID_MAX_NARROW_SHARE, widthM - RETAIL_VOID.minWidthM);
+  let least: {depthM: number; trimLeftM: number; trimRightM: number} | null = null;
   for (let n = 1; n * 0.1 <= maxTrim + 1e-9; n++) {
     let best: {depthM: number; trimLeftM: number; trimRightM: number} | null = null;
     for (let i = 0; i <= n; i++) {
       const l = Math.round(i) / 10, r = Math.round(n - i) / 10, d = deepest(l, r);
       if (d !== null && (!best || d > best.depthM)) best = {depthM: d, trimLeftM: l, trimRightM: r};
     }
-    if (best) return best;
+    if (best && best.depthM >= RETAIL_VOID_ROOM_M) return best;
+    least ??= best;
+    if (least && n * 0.1 >= least.trimLeftM + least.trimRightM + RETAIL_VOID_ROOM_TRIM_M - 1e-9) break;
   }
-  return {depthM: RETAIL_VOID.minDepthM, trimLeftM: 0, trimRightM: 0};
+  return least ?? {depthM: RETAIL_VOID.minDepthM, trimLeftM: 0, trimRightM: 0};
 }
 
 /** A void's mouth in another frame (a street chunk's): its two ends on the facade plane in facade-x order, the outward normal. */

@@ -88,7 +88,7 @@
       "gable": "cornice",
       "cornice": "bracketed",
       "doorBay": null,
-      "windows": "sash",
+      "windows": "casement-transom",
       "bays": 2,
       "storeys": 3,
       "storeyHeights": [
@@ -132,7 +132,8 @@
        "stallriser": "low",
        "stallriserColour": "#ecebe4"
       },
-      "partyClip": true
+      "partyClip": true,
+      "windowShare": 0.57
      }
     ],
     "roof": {
@@ -199,7 +200,7 @@
       "gable": "cornice",
       "cornice": "bracketed",
       "doorBay": null,
-      "windows": "sash",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 3,
       "storeyHeights": [
@@ -239,7 +240,7 @@
        "bays": [
         1
        ],
-       "style": "guard"
+       "style": "iron-bracketed"
       },
       "shopfront": {
        "colour": "#3a2422",
@@ -252,7 +253,11 @@
        "stallriser": "low",
        "stallriserColour": "#3a2422"
       },
-      "partyClip": true
+      "partyClip": true,
+      "windowShare": 0.57,
+      "axisWindows": {
+       "1": "casement-toplight"
+      }
      }
     ],
     "roof": {
@@ -319,7 +324,7 @@
       "gable": "step",
       "cornice": "none",
       "doorBay": null,
-      "windows": "sash",
+      "windows": "casement-transom",
       "crownSteps": 3,
       "crownFinial": true,
       "crownRise": 1.0,
@@ -352,7 +357,7 @@
        "bays": [
         1
        ],
-       "style": "guard"
+       "style": "iron-bracketed"
       },
       "shopfront": {
        "colour": "#f0efe8",
@@ -370,7 +375,11 @@
        "stallriser": "low",
        "stallriserColour": "#f0efe8"
       },
-      "partyClip": true
+      "partyClip": true,
+      "windowShare": 0.57,
+      "axisWindows": {
+       "1": "casement-toplight"
+      }
      }
     ],
     "roof": {
@@ -431,7 +440,7 @@
       "gable": "cornice",
       "cornice": "bracketed",
       "doorBay": null,
-      "windows": "sash",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 3,
       "storeyHeights": [
@@ -471,7 +480,7 @@
        "bays": [
         1
        ],
-       "style": "guard"
+       "style": "iron-bracketed"
       },
       "shopfront": {
        "colour": "#2a2826",
@@ -484,7 +493,11 @@
        "stallriser": "low",
        "stallriserColour": "#2a2826"
       },
-      "partyClip": true
+      "partyClip": true,
+      "windowShare": 0.57,
+      "axisWindows": {
+       "1": "casement-toplight"
+      }
      }
     ],
     "roof": {
@@ -551,7 +564,7 @@
       "gable": "cornice",
       "cornice": "bracketed",
       "doorBay": null,
-      "windows": "sash",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 3,
       "storeyHeights": [
@@ -592,7 +605,7 @@
        "bays": [
         1
        ],
-       "style": "guard"
+       "style": "iron-bracketed"
       },
       "shopfront": {
        "colour": "#3a2226",
@@ -610,7 +623,11 @@
        "stallriser": "low",
        "stallriserColour": "#3a2226"
       },
-      "partyClip": true
+      "partyClip": true,
+      "windowShare": 0.57,
+      "axisWindows": {
+       "1": "casement-toplight"
+      }
      }
     ],
     "roof": {
@@ -677,7 +694,7 @@
       "gable": "step",
       "cornice": "none",
       "doorBay": null,
-      "windows": "sash",
+      "windows": "casement-transom",
       "crownSteps": 3,
       "crownFinial": true,
       "crownRise": 1.0,
@@ -713,7 +730,8 @@
        "stallriser": "low",
        "stallriserColour": "#2c2420"
       },
-      "partyClip": true
+      "partyClip": true,
+      "windowShare": 0.57
      }
     ],
     "roof": {
@@ -881,7 +899,7 @@
       "gable": "cornice",
       "cornice": "bracketed",
       "doorBay": null,
-      "windows": "sash",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 3,
       "storeyHeights": [
@@ -914,7 +932,7 @@
        "bays": [
         1
        ],
-       "style": "guard"
+       "style": "iron-bracketed"
       },
       "shopfront": {
        "colour": "#1c1c1a",
@@ -926,7 +944,11 @@
        "stallriser": "low",
        "stallriserColour": "#1c1c1a"
       },
-      "partyClip": true
+      "partyClip": true,
+      "windowShare": 0.57,
+      "axisWindows": {
+       "1": "casement-toplight"
+      }
      }
     ],
     "roof": {

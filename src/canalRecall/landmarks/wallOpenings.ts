@@ -26,6 +26,25 @@ export type WindowWall = {at: [number, number]; bearing: number; width: number; 
   /** Palette name of the wall when the builder painted it in a glazing colour (De Bazel's dark stone foot is `dark`). */
   base?: string; rows: WallRow[]};
 
+const KINDS = ['window', 'arch', 'round', 'door', 'shop', 'band', 'board'];
+/** What is wrong with a list of photo-read walls, each problem starting with its place in the list. */
+export function windowWallProblems(walls: unknown): string[] {
+  if (!Array.isArray(walls) || !walls.length) return [': a non-empty list of walls'];
+  const out: string[] = [], num = (v: unknown, lo: number, hi: number) => typeof v === 'number' && v >= lo && v <= hi;
+  walls.forEach((w: WindowWall, i) => {
+    if (!(Array.isArray(w?.at) && num(w.at[0], 4, 6) && num(w.at[1], 52, 53))) out.push(`[${i}].at: [lng, lat]`);
+    if (!num(w?.bearing, 0, 360)) out.push(`[${i}].bearing: 0..360`);
+    if (!num(w?.width, 1, 400)) out.push(`[${i}].width: metres`);
+    if (typeof w?.photo !== 'string' || !w.photo) out.push(`[${i}].photo: the panorama id the openings were read from`);
+    if (!Array.isArray(w?.rows) || !w.rows.length) { out.push(`[${i}].rows: at least one row`); return; }
+    w.rows.forEach((r, j) => {
+      if (!(num(r.sill, 0, 100) && num(r.h, 0.2, 20) && num(r.w, 0.2, 20) && num(r.n, 1, 200) && Number.isInteger(r.n))) out.push(`[${i}].rows[${j}]: sill, h, w in metres and a whole n`);
+      if (r.kind !== undefined && !KINDS.includes(r.kind)) out.push(`[${i}].rows[${j}].kind: ${KINDS.join(', ')}`);
+    });
+  });
+  return out;
+}
+
 const OPENING = /^(glass|dark|door|frame|greyframe)/, KY = 110_574, OUT_M = 9, IN_M = 9, UNEVEN_M = 0.1;
 const NUDGES = [[0, 0], [0, 0.25], [0, -0.25], [0.35, 0], [-0.35, 0], [0, 0.5], [0, -0.5], [0.7, 0], [-0.7, 0]] as const;
 

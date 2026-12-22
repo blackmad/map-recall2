@@ -61,7 +61,7 @@ test('bayFill and axisWindows validate; misuse is rejected', () => {
 
 test('mirrorFront reverses bayFill and flips the axisWindows keys', () => {
   const f = intentOf('155048').fronts[0];
-  const m = mirrorFront({...f, axisWindows: {'1': 'casement-pair'}});
+  const m = mirrorFront({...f, retailSlot: true, axisWindows: {'1': 'casement-pair'}}); // 105's own stair door is per house, never mirrored
   assert.deepEqual(m.bayFill, [...f.bayFill!].reverse());
   assert.deepEqual(m.axisWindows, {'3': 'casement-pair'});
 });

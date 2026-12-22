@@ -3,6 +3,270 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Modern churches and mosques have windows",
+      "text": "Eighteen churches, mosques and synagogues built after 1960 stood in the game as plain boxes. Each now has the walls and windows of its own street photos, such as the pointed windows of the Taibah mosque.",
+      "where": [
+        4.979867,
+        52.315325
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-church-windows-taibah-before.jpg",
+          "alt": "A plain brown brick box without windows beside the metro line",
+          "caption": "Taibah mosque — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.1,
+              0.65,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-church-windows-taibah-after.jpg",
+          "alt": "The same building in white with three rows of windows, two of them pointed",
+          "caption": "Taibah mosque — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Shops fill their whole front, with bigger windows above",
+      "text": "Shops beside a stair door left a strip of brick next to the glass, or stood across the door. On 93 shop blocks, among them on the Ceintuurbaan, the Bilderdijkstraat and the Jan Pieter Heijestraat, the shop now runs from wall to wall and stops at the stair door, and about 110 stair doors were put right on street photos. The windows above are as wide as on the photos, and iron balconies stick out over the street.",
+      "where": [
+        4.892653,
+        52.353013
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-front-windows-ceintuurbaan-before.jpg",
+          "alt": "A shop on part of its front, with a stair door beside it that the photo does not show",
+          "caption": "Ceintuurbaan 117 — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0,
+              0.75,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-front-windows-ceintuurbaan-after.jpg",
+          "alt": "The same shop filling the whole front, with wide windows and an iron balcony above",
+          "caption": "Ceintuurbaan 117 — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-front-windows-ceintuurbaan-137-before.jpg",
+          "alt": "Shops with brick beside the glass, and narrow windows upstairs",
+          "caption": "Ceintuurbaan 137 — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0,
+              0.75,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-front-windows-ceintuurbaan-137-after.jpg",
+          "alt": "The same shops running from wall to stair door, with wide windows upstairs",
+          "caption": "Ceintuurbaan 137 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Real side streets on 59 shop blocks",
+      "text": "Where a shop street turns a corner, the windows on the side were only painted on, and at street level there was bare brick. On 59 blocks, among them on the Linnaeusstraat, the Overtoom and the Ferdinand Bolstraat, the side now has real windows and shop windows, placed where the street photos show them.",
+      "where": [
+        4.924439,
+        52.362019
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-side-windows-linnaeus-before.jpg",
+          "alt": "A brown side wall with bare brick at street level",
+          "caption": "Linnaeusstraat corner — Before",
+          "guard": {
+            "target": [
+              0.19,
+              0.3,
+              0.56,
+              0.21
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-side-windows-linnaeus-after.jpg",
+          "alt": "The same side with a row of shop windows under a dark sign board",
+          "caption": "Linnaeusstraat corner — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-side-windows-bol-before.jpg",
+          "alt": "A side wall of plain brown brick behind a tree",
+          "caption": "Ferdinand Bolstraat corner — Before",
+          "guard": {
+            "target": [
+              0.29,
+              0.36,
+              0.36,
+              0.15
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-side-windows-bol-after.jpg",
+          "alt": "The same side with shop windows behind the café terrace",
+          "caption": "Ferdinand Bolstraat corner — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Windows on 67 more large buildings",
+      "text": "The backs and sides of 67 more landmarks and large buildings had bare walls that really have windows and doors. The Olympic Stadium and the Concertgebouw are two of them. Each one was filled in from street photos.",
+      "where": [
+        4.855159,
+        52.344243
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-side-windows-olympisch-before.jpg",
+          "alt": "A tall brick wall with an empty stretch at street level",
+          "caption": "Olympic Stadium — Before",
+          "guard": {
+            "target": [
+              0.24,
+              0.34,
+              0.38,
+              0.12
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-side-windows-olympisch-after.jpg",
+          "alt": "The same wall with a row of windows at street level",
+          "caption": "Olympic Stadium — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-side-windows-concertgebouw-before.jpg",
+          "alt": "A pale stone and red brick wall without windows",
+          "caption": "Side of the Concertgebouw — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0,
+              0.5,
+              0.44
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-side-windows-concertgebouw-after.jpg",
+          "alt": "The same wall with windows on both floors",
+          "caption": "Side of the Concertgebouw — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Workshops with windows",
+      "text": "Small workshops and business units were plain metal boxes with a few big doors. We compared them with street photos: nearly all of them have windows. Some 2,000 of them across the city now do too, on every side you can see from the street. The big warehouses in the port stay closed, as they really are.",
+      "where": [
+        4.808348,
+        52.391398
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-workshops-westpoort-before.jpg",
+          "alt": "Pale metal halls with doors but no windows",
+          "caption": "Workshops in Westpoort — Before",
+          "guard": {
+            "target": [
+              0,
+              0.15,
+              0.95,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-workshops-westpoort-after.jpg",
+          "alt": "The same halls with a row of windows above the doors",
+          "caption": "Workshops in Westpoort — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-workshops-zuidoost-before.jpg",
+          "alt": "A grey metal hall with loading doors and no windows",
+          "caption": "Business units in Zuidoost — Before",
+          "guard": {
+            "target": [
+              0.22,
+              0.2,
+              0.38,
+              0.13
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-workshops-zuidoost-after.jpg",
+          "alt": "The same hall with windows above its doors",
+          "caption": "Business units in Zuidoost — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Windows on more large buildings",
+      "text": "Thirteen large buildings had whole walls of bare brick. The Stadsloket on the Bos en Lommerplein, the Cygnus building on the Wibautstraat, the housing at Funenpark and ten more now have the windows, shop fronts and doors that the street photos show.",
+      "where": [
+        4.845805,
+        52.377787
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-bos-en-lommerplein-before.jpg",
+          "alt": "A brown brick wall seven storeys high without a window",
+          "caption": "Bos en Lommerplein — Before",
+          "guard": {
+            "target": [
+              0.36,
+              0,
+              0.28,
+              0.26
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-bos-en-lommerplein-after.jpg",
+          "alt": "The same wall with three columns of windows and a shop front",
+          "caption": "Bos en Lommerplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-wibautstraat-cygnus-before.jpg",
+          "alt": "A large building with bare brick walls",
+          "caption": "Wibautstraat — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0,
+              0.21,
+              0.47
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-wibautstraat-cygnus-after.jpg",
+          "alt": "The same building with rows of windows",
+          "caption": "Wibautstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Every window above a shop is back",
       "text": "Many houses with a shop on the ground floor had lost the last window of each floor above it: only the white frame was left on the wall. The windows are there again, on more than half of the shop houses in the centre.",
       "where": [

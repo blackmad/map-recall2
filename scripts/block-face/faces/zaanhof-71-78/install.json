@@ -3,7 +3,7 @@
  "face": "zaanhof-71-78",
  "chunks": [
   {
-   "seq": 129,
+   "seq": 111,
    "entry": {
     "id": "chunk-face-zaanhof-71-78",
     "category": "street-survey",
@@ -520,7 +520,13 @@
        }
       ]
      }
-    ]
+    ],
+    "lod2": {
+     "sourceHash": "d3605ff2be8e5387",
+     "buildVersion": 4,
+     "bytes": 38524,
+     "triangles": 1500
+    }
    }
   }
  ]

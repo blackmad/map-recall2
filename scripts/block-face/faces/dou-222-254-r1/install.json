@@ -3,15 +3,15 @@
  "face": "dou-222-254-r1",
  "chunks": [
   {
-   "seq": 157,
+   "seq": 190,
    "entry": {
     "id": "chunk-face-dou-222-254-r1",
     "category": "street-survey",
     "name": "face-dou-222-254-r1",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-dou-222-254-r1.glb?asset=1d17613ddad36667",
-    "sha256": "1d17613ddad3666738a364eb13cfaf4a3488e0a2cf880fcc965d8b1210626618",
-    "bytes": 160864,
-    "triangles": 6119,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-dou-222-254-r1.glb?asset=afdcd27aad4ba9b1",
+    "sha256": "afdcd27aad4ba9b106bc2d1b8a24dcb421be51bbc05263b0b6812b1c3107b750",
+    "bytes": 160324,
+    "triangles": 6092,
     "primitives": 19,
     "instance": {
      "anchor": [
@@ -148,7 +148,7 @@
         0.507
        ]
       },
-      "triangles": 1880,
+      "triangles": 1853,
       "ranges": [
        {
         "primitive": 0,
@@ -163,7 +163,7 @@
        {
         "primitive": 7,
         "firstTriangle": 0,
-        "triangleCount": 127
+        "triangleCount": 100
        },
        {
         "primitive": 11,
@@ -381,9 +381,9 @@
      }
     ],
     "lod2": {
-     "sourceHash": "1d17613ddad36667",
+     "sourceHash": "afdcd27aad4ba9b1",
      "buildVersion": 4,
-     "bytes": 43168,
+     "bytes": 43128,
      "triangles": 1496
     }
    }

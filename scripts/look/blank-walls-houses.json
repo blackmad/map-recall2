@@ -1,0 +1,9 @@
+{
+ "about": "Plain street walls (25 m2 or more, no window) of generated houses in the gate tiles, per cause; may only fall. scripts/look/blank-walls-census.ts --gate",
+ "walls": {
+  "bare:noFacade": 13,
+  "industrial:shed": 2,
+  "other": 27,
+  "upperOnly": 6
+ }
+}

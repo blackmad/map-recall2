@@ -301,7 +301,7 @@
       "crownRise": 0.47,
       "cornice": "none",
       "doorBay": 0,
-      "windows": "casement-toplight",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 4,
       "storeyHeights": [
@@ -345,7 +345,17 @@
        "form": "portiek",
        "deep": 0.6
       },
-      "partyClip": true
+      "partyClip": true,
+      "windowShare": 0.57,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "roof": {
@@ -470,7 +480,7 @@
       },
       "cornice": "simple",
       "doorBay": 0,
-      "windows": "casement-toplight",
+      "windows": "sash-1-over-1",
       "bays": 3,
       "storeys": 4,
       "storeyHeights": [
@@ -523,7 +533,14 @@
       },
       "atticWindows": 3,
       "atticShape": "rectangular",
-      "partyClip": true
+      "partyClip": true,
+      "windowShare": 0.57,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "roof": {

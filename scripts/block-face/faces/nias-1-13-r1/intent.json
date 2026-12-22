@@ -177,7 +177,7 @@
   },
   {
    "pandId": "0363100012125631",
-   "returns": {"upper": [{"street":"Menadostraat","read":"windows","evidence":{"source":"panorama","pano":"recording_2025-09-26_07-29-39_00451","capturedAt":"2025-09-26","readBy":"Claude (lane return-ground round 53)","read":"windows on every storey"}}]},
+   "returns": {"upper": [{"street": "Menadostraat", "read": "windows", "evidence": {"source": "panorama", "pano": "recording_2025-09-26_07-29-39_00451", "capturedAt": "2025-09-26", "readBy": "Claude (lane return-ground round 53)", "read": "windows on every storey"}}], "ground": [{"street": "Menadostraat", "finish": "brick", "openings": "p", "evidence": {"source": "panorama", "pano": "recording_2025-09-26_07-29-39_00451", "capturedAt": "2025-09-26", "readBy": "Claude (windowless walls 2026-12-22)", "read": "shop window, door, shop window (drawn from wall-windows.json)"}}]},
    "slug": "nias-125631",
    "address": "Niasstraat 13",
    "type": {

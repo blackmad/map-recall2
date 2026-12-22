@@ -26,6 +26,8 @@ import type {LargeBuildingIntent, RoofMaterial} from './intent.ts';
 import {ROOF_COLOURS} from './fit.ts';
 import {FLAT_ROOF_TONES} from '../look/palette.ts';
 import {isPartyPanel} from './otherWalls.ts';
+import {addPhotoOpenings, type PhotoOpeningReport} from '../blockFace/photoOpenings.ts';
+import {windowWallProblems} from '../landmarks/wallOpenings.ts';
 import {WINDOW_GRID_WALL_SLOT, fitLarge, panelEaves, type LargeBuildingRecipe, type LargeFitReport, type LargeGroupFit, type LargeRoofFit} from './fitLarge.ts';
 import {applyCrownCantilever, type CrownReport} from './crownCantilever.ts';
 
@@ -33,6 +35,8 @@ export interface LargeComponentCounts { facePanels?: number; claddingLines?: num
 export interface CompiledLargeBuilding {
   kind: 'large'; group: T.Group; recipe: LargeBuildingRecipe; fit: LargeFitReport; anchorRD: [number, number]; facts: BuildingFacts;
   stats: Record<string, number>; components: LargeComponentCounts; blockGates: GateReport;
+  /** what `facts.photoWindows` placed, for the report */
+  photoOpenings?: PhotoOpeningReport;
   /** the crown cantilever this house opted into (`intent.crown`), for the report */
   crown?: CrownReport;
   /** plan rectangles (local x, z) of the stacked blocks (`walls[].stackedBlocks`), which the footprint gate adds to the core */
@@ -563,7 +567,12 @@ export function compileLargeBuilding(intent: LargeBuildingIntent, inputFacts: Bu
   let crown: CrownReport | undefined;
   if (intent.crown) { crown = applyCrownCantilever(res.mesh, recipe, intent.crown, res.panels); counts.crowns = (counts.crowns ?? 0) + 1; }
   const blockGates = runGates(res.mesh, recipe.set, {budget: budgetTriangles});
-  return {kind: 'large', group: largeMeshToGroup(res.mesh, recipe), recipe, fit: report, anchorRD: recipe.anchorRD, facts, stats: res.stats, components: counts, blockGates, budgetTriangles, panels: res.panels, ...(crown ? {crown} : {}), ...(blockPlans.length ? {blockPlans} : {}), ...(intent.footprintParts ? {footprintParts: true as const} : {})};
+  const group = largeMeshToGroup(res.mesh, recipe);
+  // Openings read off a street photo on walls no group describes (`facts.photoWindows`); without the field nothing here runs.
+  const photoWalls = inputFacts.photoWindows, wrong = photoWalls ? windowWallProblems(photoWalls) : [];
+  if (wrong.length) throw Error(`${intent.id}: photoWindows${wrong.join('; photoWindows')}`);
+  const photoOpenings = photoWalls ? addPhotoOpenings(group, intent.pandId, recipe.anchorRD, photoWalls, {trim: recipe.spec.palette.frame, glass: recipe.spec.palette.glass}) : null;
+  return {kind: 'large', group, ...(photoOpenings ? {photoOpenings} : {}), recipe, fit: report, anchorRD: recipe.anchorRD, facts, stats: res.stats, components: counts, blockGates, budgetTriangles, panels: res.panels, ...(crown ? {crown} : {}), ...(blockPlans.length ? {blockPlans} : {}), ...(intent.footprintParts ? {footprintParts: true as const} : {})};
 }
 
 /** Runs of consecutive bays (each cell's left edge on the previous cell's right edge) among floor-0 garage cells. */
