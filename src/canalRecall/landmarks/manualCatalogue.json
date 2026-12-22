@@ -94297,23 +94297,29 @@
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
-    "heightMetres": 19.6,
+    "heightMetres": 18,
     "galleryView": {
       "theta": 0.55,
       "phi": 1.05
     },
     "bagYear": 1983,
     "materialOverrides": {
-      "concrete": "#cbc7bd",
-      "blue": "#b3bccd",
-      "green": "#9bb394",
-      "frame": "#e4e3dd",
-      "glass": "#8a96a1",
-      "slate": "#56585b",
-      "greyBrick": "#9d988e",
-      "red": "#b3362e",
-      "stone": "#e3e2dc",
-      "bronze": "#3c4145"
+      "concrete": "#cdc6b8",
+      "pink": "#e9f3f1",
+      "blue": "#9fcbe0",
+      "green": "#abd4b0",
+      "glass": "#7b929e",
+      "slate": "#77787a",
+      "greyBrick": "#c6c2b8",
+      "brick": "#dcd5c4",
+      "red": "#d2443a",
+      "stone": "#f3f2ec",
+      "bronze": "#5a98c6",
+      "copper": "#7fadc8",
+      "ochre": "#fbf2d6",
+      "dark": "#aab6c0",
+      "gold": "#34488c",
+      "white": "#c3cfd2"
     },
     "attribution": {
       "title": "Het Pentagon, Sint Antoniesbreestraat / Zwanenburgwal, Amsterdam (Theo Bosch, 1983)",
@@ -94321,7 +94327,7 @@
       "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/b_20250108_1349_Track02_Sphere_00036/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of BAG panden 0363100012171628 and 0363100012178153 (CC0): the exposed concrete frame with white-framed glazing and pale spandrel panels on every exposed wall, the Sint Antoniesbreestraat shop arcade with its raking white struts, clerestories, red shop frames and round columns, the curved and half-round balconies on round columns, read from Gemeente Amsterdam panoramas (CC BY 4.0) and the municipal monument register text. No pixels or meshes imported."
+      "modifications": "Original texture-free flat-colour geometry on the BAG outlines of panden 0363100012171628 and 0363100012178153 (CC0) as in 3DBAG LoD2.2 (CC BY 4.0): a slim concrete frame with a round column at the middle of every outer panel, white-framed glazing over pale mint, blue and green panels, recessed and stepped-out bays, rounded balconies with blue railings on every floor, two open passages to the courtyard, and the Sint Antoniesbreestraat arcade with its zigzag hanging glass screen, red, white and dark shopfronts and two shop signs, read from Gemeente Amsterdam panoramas (CC BY 4.0) and the municipal monument register text. No pixels or meshes imported."
     },
     "buildingFootprint": {
       "type": "MultiPolygon",
