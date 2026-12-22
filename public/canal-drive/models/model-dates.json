@@ -2626,9 +2626,29 @@
       "version": "8ada4b847f6efd02",
       "dateSource": "asset-update"
     },
+    "dac-53-65.lod1": {
+      "updatedAt": "2026-12-22T16:29:25.569Z",
+      "version": "1712f7bd9bdf3f50",
+      "dateSource": "asset-update"
+    },
+    "dac-53-65.lod2": {
+      "updatedAt": "2026-12-22T16:29:29.885Z",
+      "version": "ecc3c948416b92e8",
+      "dateSource": "asset-update"
+    },
     "dac-67-81": {
       "updatedAt": "2026-12-22T16:28:17.573Z",
       "version": "abe1e39a10ba7696",
+      "dateSource": "asset-update"
+    },
+    "dac-67-81.lod1": {
+      "updatedAt": "2026-12-22T16:29:25.693Z",
+      "version": "6cbdb64836f1c07f",
+      "dateSource": "asset-update"
+    },
+    "dac-67-81.lod2": {
+      "updatedAt": "2026-12-22T16:29:30.485Z",
+      "version": "ee42a1b88aa34d46",
       "dateSource": "asset-update"
     },
     "dac-83-87": {
@@ -2636,9 +2656,29 @@
       "version": "3df2ee62318b83cd",
       "dateSource": "asset-update"
     },
+    "dac-83-87.lod1": {
+      "updatedAt": "2026-12-22T16:29:25.793Z",
+      "version": "e9b7b81592541618",
+      "dateSource": "asset-update"
+    },
+    "dac-83-87.lod2": {
+      "updatedAt": "2026-12-22T16:29:31.033Z",
+      "version": "3178a50161e96d63",
+      "dateSource": "asset-update"
+    },
     "dac-91-95": {
       "updatedAt": "2026-12-22T16:28:17.765Z",
       "version": "6356e86846947795",
+      "dateSource": "asset-update"
+    },
+    "dac-91-95.lod1": {
+      "updatedAt": "2026-12-22T16:29:25.881Z",
+      "version": "40723dd8650c5be5",
+      "dateSource": "asset-update"
+    },
+    "dac-91-95.lod2": {
+      "updatedAt": "2026-12-22T16:29:31.417Z",
+      "version": "dae4b5be1c5a55fa",
       "dateSource": "asset-update"
     },
     "dageraad": {
@@ -14736,9 +14776,29 @@
       "version": "76ee7ec4e1cb825f",
       "dateSource": "asset-update"
     },
+    "zee-27-41.lod1": {
+      "updatedAt": "2026-12-22T16:29:25.141Z",
+      "version": "5ab462220a69ce85",
+      "dateSource": "asset-update"
+    },
+    "zee-27-41.lod2": {
+      "updatedAt": "2026-12-22T16:29:27.697Z",
+      "version": "87d879a09de3ba4b",
+      "dateSource": "asset-update"
+    },
     "zee-43-49": {
       "updatedAt": "2026-12-22T16:23:57.713Z",
       "version": "ec196f5d700f8154",
+      "dateSource": "asset-update"
+    },
+    "zee-43-49.lod1": {
+      "updatedAt": "2026-12-22T16:29:25.265Z",
+      "version": "92be5a9970c72242",
+      "dateSource": "asset-update"
+    },
+    "zee-43-49.lod2": {
+      "updatedAt": "2026-12-22T16:29:28.241Z",
+      "version": "0875500bf4eaf0e4",
       "dateSource": "asset-update"
     },
     "zee-56-68": {
@@ -14746,9 +14806,29 @@
       "version": "1b00904ff8867ece",
       "dateSource": "asset-update"
     },
+    "zee-56-68.lod1": {
+      "updatedAt": "2026-12-22T16:29:25.377Z",
+      "version": "024c6c263eb0c94d",
+      "dateSource": "asset-update"
+    },
+    "zee-56-68.lod2": {
+      "updatedAt": "2026-12-22T16:29:28.937Z",
+      "version": "d42f6ecc3e08cffb",
+      "dateSource": "asset-update"
+    },
     "zee-72-82": {
       "updatedAt": "2026-12-22T16:23:58.061Z",
       "version": "765fced96c8bed24",
+      "dateSource": "asset-update"
+    },
+    "zee-72-82.lod1": {
+      "updatedAt": "2026-12-22T16:29:25.473Z",
+      "version": "d18c0dd1c7992257",
+      "dateSource": "asset-update"
+    },
+    "zee-72-82.lod2": {
+      "updatedAt": "2026-12-22T16:29:29.393Z",
+      "version": "18875963466b97dd",
       "dateSource": "asset-update"
     },
     "zeeburgerdijk-59-109": {
