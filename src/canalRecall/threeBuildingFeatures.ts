@@ -1,4 +1,5 @@
 import { chainUnitsOn } from './chainFrontOnce.js';
+import { smoothJaggedPolygons } from './jaggedCurves.js';
 import { hotelPlainSkips } from './hotelFront.js';
 import { PAINTED_TEMPLATE, paintedShopColour, paintedShopsOn } from './paintedShops.js';
 import { specRoomsOn, type SpecGlassStamp } from './specRooms.js';
@@ -319,9 +320,31 @@ function unitChainLogo(template: string, id: string): { logo?: { layer: number; 
   const logo = cl ? { rect: cl.rect, aspect: cl.aspect, page: CHAIN_LOGO_BASE + cl.page } : parts.ownBoard ? null : logoFor(template as RetailTemplate);
   return logo ? { logo: { layer: layer + logo.page, rect: logo.rect, aspect: logo.aspect } } : {};
 }
-export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = false, sourceRoofPlan?: RoofPlan): MeshBuilding | null {
+/**
+ * The outline a pand draws with: a round corner filed as a zigzag as its arc (jaggedCurves.ts). Not where walls were read
+ * or traced edge by edge (a street survey's `profiles` name their houses, and match them by wall), and never a corner
+ * another of `pool` (the chunk's features and its context) stands on.
+ */
+export function drawnOutline(feature: Feature, pool: readonly Feature[], profiles: readonly StreetAppearanceProfile[] = []): number[][][][] {
+  const p = feature.properties, filed = asPolygons(feature.geometry);
+  if (p.specRecipe || p.houseSpec || p.kitWall || p.largeTier || p.frontCarrier || p.streetAppearance || p.rowFront || p.rowSeries || p.archUnit) return filed;
+  if (profiles.some(s => s.buildingIds?.includes(String(p.id)) || s.frontages?.some(front => front.buildingId === p.id))) return filed;
+  return smoothJaggedPolygons(filed, () => {
+    const [x0, y0, x1, y1] = lngLatBox(filed), pad = 1e-5;
+    return pool.filter(f => f.properties.id !== p.id).map(f => asPolygons(f.geometry)).filter(q => {
+      const [a0, b0, a1, b1] = lngLatBox(q);
+      return a0 <= x1 + pad && a1 >= x0 - pad && b0 <= y1 + pad && b1 >= y0 - pad;
+    });
+  });
+}
+function lngLatBox(polygons: number[][][][]): [number, number, number, number] {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const polygon of polygons) for (const [x, y] of polygon[0] ?? []) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+  return [x0, y0, x1, y1];
+}
+export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = false, sourceRoofPlan?: RoofPlan, outline?: number[][][][]): MeshBuilding | null {
   const p = feature.properties;
-  const polygons = asPolygons(feature.geometry);
+  const polygons = outline ?? asPolygons(feature.geometry);
   const minHeightM = Number(p.minHeight) || 0;
   const heightM = wallTopHeightM(p);
   if (!polygons.length || !Number.isFinite(heightM)) return null;
@@ -932,13 +955,14 @@ export function buildFeatureChunk(features: readonly Feature[], look: BuildingLo
   const roomContext = mode === 'walls' && marked.some(f => f.properties.gardenRoom) ? gardenRoomContext([...marked, ...contextFeatures]) : null;
   const featureById = new Map<string, Feature>();
   for (const f of marked) featureById.set(String(f.properties.id), f);
+  const outlinePool = [...features, ...contextFeatures];
   const builtRaw = marked.filter(f => !(mode === 'coarse' && f.properties.gardenShed)).map(f => {
     const flat = mode === 'coarse' || mode === 'shell';
     // Shell roofs: the same roof decision as the detail chunk (its visual roof from the street profiles included).
     const shellRoof = flat && !!chunkOptions.shellRoofs && !f.properties.gardenShed && !f.properties.kitRoof;
     // House rows: a series member's roof is its series' (no surveyed visual roof in place of it).
     const visualRoof = (!flat || shellRoof) && profiles.length && typeof f.properties.rowSeries !== 'string' ? sourceVisualRoof(f, profiles) : undefined;
-    const building = meshBuildingFor(visualRoof?.feature ?? f, look, flat && !shellRoof, visualRoof?.plan);
+    const building = meshBuildingFor(visualRoof?.feature ?? f, look, flat && !shellRoof, visualRoof?.plan, surveyedEnvelopes.has(String(f.properties.id)) ? undefined : drawnOutline(visualRoof?.feature ?? f, outlinePool, profiles));
     if (building && roomContext && f.properties.gardenRoom) building.gardenRoom = { tris: gardenRoomTrisFor(f, building, look, roomContext, shedStreets) };
     if(building){
       const binding=surveyedEnvelopes.get(building.id),geometry=f.geometry as {type?:string;coordinates?:number[][][]};
