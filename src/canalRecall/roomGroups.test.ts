@@ -10,7 +10,7 @@ import { specRoomsOn } from './specRooms.js';
 import { STREET_REACH_M } from './streetFronts.js';
 
 /** The same answer worked out afresh, as ThreeBuildings did before RoomGrouper. */
-function withRoomGroups(groups: Map<string, Feature[]>, tiles: ReadonlySet<string>, cellTiles: ReadonlySet<string> = new Set()): Map<string, Feature[]> {
+function withRoomGroups(groups: Map<string, Feature[]>, tiles: ReadonlySet<string>, cellTiles: ReadonlySet<string> = new Set(), waits: ReadonlySet<string> | null = null): Map<string, Feature[]> {
   const rooms = new Map<string, Feature[]>();
   const add = (k: string, f: Feature) => { const l = rooms.get(k); if (l) l.push(f); else rooms.set(k, [f]); };
   for (const [key, list] of groups) {
@@ -19,6 +19,7 @@ function withRoomGroups(groups: Map<string, Feature[]>, tiles: ReadonlySet<strin
       // Lane 2d-f (specRooms.ts): a storefront spec's open windows have cell rooms only (no template room).
       const specGlass = !!f.properties.frontGlass && specRoomsOn();
       if (!f.properties.shopTemplate && !specGlass) continue;
+      if (waits && !waits.has(String(f.properties.id ?? ''))) continue;
       const rk = f.properties.shopTemplate ? roomTileOfFeature(f) : null;
       if (rk && tiles.has(rk)) add(ROOMS_PREFIX + rk, f);
       // The cell-room tier (shopCellRooms.ts): the store's cell rooms, by its footprint centre's z20 tile; with
@@ -90,4 +91,15 @@ test('a ride down a shopping street gets the rooms worked out afresh, with few n
 test('no shop near: the groups come back as they were', () => {
   const groups = new Map<string, Feature[]>([['near:a', street(0, 9)]]);
   assert.equal(new RoomGrouper().group(groups, new Set(['1/1']), new Set()), groups);
+});
+
+test('with the shared kit only the shops that still wait for a room get one, also when that changes on the way', () => {
+  const groups = new Map<string, Feature[]>([['near:a', street(0, 30)]]), rooms = new RoomGrouper(), waits = new Set<string>();
+  const at = ll(60, 20), tiles = nearRoomTiles(at, new Set<string>()), cells = nearCellRoomTiles(at, new Set<string>());
+  const shops = groups.get('near:a')!.filter(f => f.properties.shopTemplate).map(f => String(f.properties.id));
+  assert.equal(rooms.group(groups, tiles, cells, waits), groups, 'every bay is furnished: no room list');
+  for (const id of [...shops, shops[4], shops[7]]) {
+    if (!waits.delete(id)) waits.add(id);
+    assert.deepEqual(flat(rooms.group(groups, tiles, cells, waits)), flat(withRoomGroups(groups, tiles, cells, waits)));
+  }
 });
