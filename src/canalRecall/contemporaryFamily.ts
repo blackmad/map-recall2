@@ -151,9 +151,10 @@ export function contemporaryLookFor(f: { id: string; year: number | null; height
   }
   // Away from the measured new districts their bricks say little: a third are IJburg's greys, and the photographed fronts
   // are red-brown, dark brown or buff. The run's own measured brick, else a brick of the period.
+  // The run speaks only under the finish rule (`?wallSurface=1`), as above: without it no post-1945 pand reads its run.
   if (!own && !areaWalls && code[0] === 'b') {
-    const runWall = postwarRunBrick(f.run), runCode = runWall ? `b${runWall.hex.slice(1)}` : null;
-    code = runCode && !greenBrick(runCode) ? runCode : `b${postwarBrickSwatch(f.run ?? f.id, 'contemporary').wall.slice(1)}`;
+    const run = finishRule ? f.run : null, runWall = postwarRunBrick(run), runCode = runWall ? `b${runWall.hex.slice(1)}` : null;
+    code = runCode && !greenBrick(runCode) ? runCode : `b${postwarBrickSwatch(run ?? f.id, 'contemporary').wall.slice(1)}`;
   }
   const painted = code[0] === 'p', wall = `#${code.slice(1)}`;
   const setback = f.heightM >= SETBACK_MIN_HEIGHT_M && SETBACK.has(shortId(f.id));
