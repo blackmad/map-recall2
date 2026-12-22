@@ -19,6 +19,32 @@ export interface WaterGeometry {
   levels?: readonly number[]; shoreLevels?: readonly number[];
 }
 
+/**
+ * The shore levels a cell's quays are built from, taken from the water each shore bounds: the lowest level of the
+ * polygons it shares at least two vertices with. water-levels.json reads polygons and shores apart, and 117 of 12,484
+ * shorelines (52 km, 2026-12-22) said another level than their own water. Where the shore said higher, the wall stopped
+ * above the water and the sky showed under it (the ditch beside the Golfbaanpad, 52.28129, 4.95413). A shore that meets
+ * no polygon (cut by a bridge opening or a cell edge) keeps its own.
+ */
+export function shoreLevelsFromWater(polygons: readonly Vec2[][][], levels: readonly number[], shores: readonly Vec2[][], shoreLevels: readonly number[]): number[] {
+  if (levels.every(z => z === levels[0]) && shoreLevels.every(z => z === levels[0])) return [...shoreLevels];
+  const key = (p: Vec2) => `${Math.round(p[0] * 10)},${Math.round(p[1] * 10)}`;
+  const at = new Map<string, number[]>();
+  polygons.forEach((poly, i) => {
+    for (const ring of poly) for (const p of ring) {
+      const k = key(p), own = at.get(k);
+      if (!own) at.set(k, [i]); else if (!own.includes(i)) own.push(i);
+    }
+  });
+  return shores.map((shore, si) => {
+    const met = new Map<number, number>();
+    for (const p of shore) for (const i of at.get(key(p)) ?? []) met.set(i, (met.get(i) ?? 0) + 1);
+    let low = Infinity;
+    for (const [i, n] of met) if (n >= 2) low = Math.min(low, levels[i]);
+    return low === Infinity ? shoreLevels[si] : low;
+  });
+}
+
 /** Scene z of the water polygon containing (x, y) (even-odd over its rings), else `fallback`. */
 export function waterZAt(geos: readonly WaterGeometry[], x: number, y: number, fallback: number): number {
   for (const g of geos) {

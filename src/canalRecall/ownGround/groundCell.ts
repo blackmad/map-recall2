@@ -62,6 +62,8 @@ const STREET_TOPS: readonly GroundLayer[] = ['asphalt', 'klinker', 'brick', 'cyc
 const STREET_REACH_M = 300;
 
 export const HOLE_FINE_PAD_M = 10;
+/** The land under green fills is asked this densely where a fill's edge runs through (m): a strip this wide is seen. */
+const GREEN_GAP_M = 0.5;
 /** A road deck over land this far over the ground (metres) is one a track off the bridges passes under (groundCell railLand). */
 export const RAIL_UNDER_DECK_M = 2.5;
 import { ANCILLARY_CLASSES, type RoadCell } from './roadCells.js';
@@ -80,6 +82,8 @@ import { V2_SURFACE_LAYERS } from './groundV2Loader.js';
 import type { PhotoEvidence } from './photoEvidence.js';
 import { buildSurveyMarkings, crossingStripPoints, SURVEY_MARKINGS, type SurveyMarkingStats } from './surveyMarkings.js';
 import { deckPad, type DeckSurface, type GroundSurface, type HeightFn, type Vec2 } from './surface.js';
+import { surveyedUnder } from './surveyedUnder.js';
+import { edgeSquares } from './edgeSquares.js';
 import { sourceTracing, triangleSources, type GroundSource } from './sourceTrace.js';
 import type { Rect } from './groundStore.js';
 import { RAIL_VIADUCTS, viaductMesh, type ViaductBuild } from './railViaducts.js';
@@ -562,7 +566,9 @@ export function buildCell(input: CellInput): BuiltCell {
   // the lift. By place: asked of the whole cell, one registered deck laid the approach of a canal way deck 300 m off on
   // the relief, 2.9 m under its own deck end (Coentunnelcircuit 7377715, once w404740726 got a street level; #528).
   // A measured bridge over a quay street counts too (Westerdokskade under BRU0095), a canal's way deck does not: its hole ranges are its banks.
-  const streetDecks = surface.decks.filter(d => (d.profile.registered || (d.profile.under?.length && d.profile.family !== 'way-deck')) && reachesCell(d.profile.bbox)).map(d => d.profile.bbox);
+  // Except where the survey itself has a street on the ground below its deck polygon in such a range: the cycle path under
+  // the Ringweg-West's bridge over the Erasmusgracht was cut away as if it were the bridge's bank (52.37512, 4.84325).
+  const streetDecks = surface.decks.filter(d => (d.profile.registered || (d.profile.under?.length && (d.profile.family !== 'way-deck' || (!!roadIndex && surveyedUnder(d, roadIndex))))) && reachesCell(d.profile.bbox)).map(d => d.profile.bbox);
   const carryLand = (x: number, y: number) => (streetDecks.some(b => x >= b[0] - HOLE_FINE_PAD_M && x <= b[2] + HOLE_FINE_PAD_M && y >= b[1] - HOLE_FINE_PAD_M && y <= b[3] + HOLE_FINE_PAD_M) ? onStreet : onLand)(x, y);
   if (roadIndex && input.roads) {
     const built = buildRoadSurfaces(input.roads, roadIndex, { height: onLand, ...(holeStreets ? { streetHeight: onStreet } : {}), ...(holeStreets && streetDecks.length ? { carryLand } : {}), deckHeight: deckLevelHeight(surface, rect, 60, input.deckLevelReach !== false, onLand), ...(coverRings.length ? { covers: { rings: coverRings, floor: surface.coverFloor } } : {}), deckWeight: surface.deckWeight, ...(input.deckSideFine !== false && lod === 0 ? { decksNear: (a: number, b: number, c: number, d: number) => surface.decksIn(a, b, c, d) && !holeDeckBoxes.some(q => q[0] <= c + HOLE_FINE_PAD_M && q[2] >= a - HOLE_FINE_PAD_M && q[1] <= d + HOLE_FINE_PAD_M && q[3] >= b - HOLE_FINE_PAD_M) } : {}), overWater, lod, ...(input.bridgeGaps !== false && input.flatDecksAround?.length ? { onFlatDeck: flatDeckTest(input.flatDecksAround) } : {}), ...(input.bridgeGaps !== false ? { bridgeGaps: true } : {}), ...(input.bridgeGaps !== false && input.bridgeCarry !== false ? { bridgeCarry: true } : {}), ...(input.redDedupe !== false ? { redDedupe: true } : {}), canalSide, dataStep: (x, y) => surface.dataStepAt(x, y), ...(input.roadStrips !== false ? { roadStrips: true } : {}), ...(input.kerbLevels !== false ? { kerbLevels: true } : {}), ...(trialOn(input.trials, 'kerbGutter') ? { kerbGutter: true } : {}), ...(trialOn(input.trials, 'kerbEnds') ? { kerbEnds: true } : {}), ...(trialOn(input.trials, 'drapeSeal') ? { drapeSeal: true } : {}), ...(touch ? { detail: 'touch' as const } : {}), ...(input.drape ?? {}) });
@@ -641,13 +647,27 @@ export function buildCell(input: CellInput): BuiltCell {
     }
     return false;
   };
+  /**
+   * Is part of a box no green ring's? The probes below stand 2.75 m apart, and a strip between two meadows (a path, a
+   * bank) fits between them: the land under it went too, and the sky showed (2026-12-22, 52.400182, 4.809922: 108 m²).
+   * Only a box that a ring's edge runs through can have one (greenEdges); it is asked every GREEN_GAP_M.
+   */
+  const greenEdges = greenRings.length ? edgeSquares(greenRings.flatMap(g => [g.pts, ...g.holes]), step) : null;
+  const greenGap = (ax: number, ay: number, bx: number, by: number): boolean => {
+    if (!greenEdges?.(ax, ay, bx, by)) return false;
+    const nx = Math.ceil((bx - ax) / GREEN_GAP_M), ny = Math.ceil((by - ay) / GREEN_GAP_M);
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) if (!inGreenUnion(ax + (i + 0.5) * (bx - ax) / nx, ay + (j + 0.5) * (by - ay) / ny)) return true;
+    return false;
+  };
   const underGreen = (x: number, y: number) => {
     if (!greenRings.length || underDeckQuads.has(x, y)) return false;
     const h = step / 2 + 0.25, probes: Vec2[] = [];
     for (const dx of [-h, 0, h]) for (const dy of [-h, 0, h]) probes.push([x + dx, y + dy]);
     if (cover && probes.some(q => cover!.find(q[0], q[1]) >= 0)) return false;
-    if (probes.every(([px, py]) => inGreenUnion(px, py))) { greenCulled++; return true; }
-    return false;
+    if (!probes.every(([px, py]) => inGreenUnion(px, py))) return false;
+    if (greenGap(x - step / 2, y - step / 2, x + step / 2, y + step / 2)) return false;
+    greenCulled++;
+    return true;
   };
   const keepLand = (x: number, y: number) => inCell(x, y) && (!mask || maskDistance(mask, x, y) > -(step * 0.71 + 0.2)) && (!cutMask || maskDistance(cutMask, x, y) > -(step * 0.71 + 0.2)) && !underOwnSurface(x, y) && !underGreen(x, y);
   // Ground v2 (groundV2Keep.ts): only the quads near where the worker keeps its own surface.
@@ -695,7 +715,8 @@ export function buildCell(input: CellInput): BuiltCell {
       const mx = (ax + bx + cx) / 3, my = (ay + by + cy) / 3;
       if (greenRings.length
         && !(cover && (cover.find(ax, ay) >= 0 || cover.find(bx, by) >= 0 || cover.find(cx, cy) >= 0 || cover.find(mx, my) >= 0))
-        && inGreenUnion(ax, ay) && inGreenUnion(bx, by) && inGreenUnion(cx, cy) && inGreenUnion(mx, my)) continue;
+        && inGreenUnion(ax, ay) && inGreenUnion(bx, by) && inGreenUnion(cx, cy) && inGreenUnion(mx, my)
+        && !greenGap(Math.min(ax, bx, cx), Math.min(ay, by, cy), Math.max(ax, bx, cx), Math.max(ay, by, cy))) continue;
       keep.push(idx[t], idx[t + 1], idx[t + 2]);
     }
     if (keep.length !== idx.length) landMesh = { ...landMesh, indices: keep };

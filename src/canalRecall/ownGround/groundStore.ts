@@ -32,7 +32,7 @@ import { decodePlatforms, decodeRail, isRailCell, RAIL_EXTRACT, type RailManifes
 import type { CourtyardsCell, CourtyardsManifest } from './courtyards.js';
 import { GROUND_EXTRAS_EXTRACT, type GroundExtrasCell, type GroundExtrasManifest } from './groundExtras.js';
 import { OPEN_GROUND_CLIPPED_EXTRACT, OPEN_GROUND_EXTRACT, type OpenGroundCell, type OpenGroundManifest } from './groundSurface.js';
-import { openUnderFootbridges, waterZAt, type OpeningDeck, type WaterGeometry } from './water.js';
+import { openUnderFootbridges, shoreLevelsFromWater, waterZAt, type OpeningDeck, type WaterGeometry } from './water.js';
 import { openUnderHouseboats, type Boat } from './moorings.js';
 import type { CellDetail, CellInput } from './groundCell.js';
 import { farBlockCells, type FarBlockInput } from './farRing.js';
@@ -1654,6 +1654,7 @@ export class GroundStore {
     const p = expand(e.p, geo.polygons.length), s = expand(e.s, geo.shores.length);
     if (p) geo.levels = p.map(v => this.sceneZ(v));
     if (s) geo.shoreLevels = s.map(v => this.sceneZ(v));
+    if (geo.levels && geo.shoreLevels) geo.shoreLevels = shoreLevelsFromWater(geo.polygons, geo.levels, geo.shores, geo.shoreLevels);
   }
 
   /** Water surface (scene z) at a game-frame point if it lies on resident water, else the canal level. */
