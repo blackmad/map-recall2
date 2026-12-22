@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## Shops wrap round the corner on live-shop houses (2026-12-22, note 1965242d)
+
+- **Cause:** a pand whose front is a live retail slot was skipped whole by `scripts/kit-retail/kit-retail.ts` and by `cornerShops` in
+  `blockFace/compile.ts`, so its side street wall stayed brick even where the shop's glass wraps the corner (Jan Pieter Heijestraat 119D).
+- **Fix:** slot pands now get their side faces, kept only where `data/kit-retail/side-face-reads.json` reads the side as shop or partial
+  (`photo-read-side` evidence: OSM and BAG put the shop at the front door) and where the windowless-walls lane has no "shop" row in the
+  block's `wall-windows.json` (`sideHasShopGlass`). The corner shop letters no name, since the live tenant changes.
+  `--slot-corners=candidates` lists unread sides for `side-face-photos.ts`; `--slot-corners=0` restores the old skip.
+- **Counts:** 63 slot pands have a side street face; 45 sides were read from 2025 photos (27 shop, 9 partial, 6 wall, 5 unreadable).
+  After the windowless-walls photo glass (PR 619), 15 houses and 19 sides in 14 blocks were left; 13 blocks installed
+  (evertsen-68-92's corner stands on a party wall; evertsen-7-41 forced, same audit failures before and after).
+- **Left:** Haarlemmerstraat 11's side frame pose landed in a courtyard, not checked by eye.
+
 ## Photographed windows are cut into the wall (2026-12-22)
 
 - **Cause:** `scripts/landmarks/wall-windows.ts` laid the windows it read from photos a few centimetres in front of the wall, so they looked like stickers
