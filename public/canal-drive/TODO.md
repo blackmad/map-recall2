@@ -61,6 +61,13 @@ Free for Antigravity:
    Europaboulevard 52.33894,4.891103, beside the cycle path); torn or bare grey deck ends on the upper road (Gooiseweg 52.348638,4.923662; Ringweg-Oost
    52.33495,4.936262; Langbroekdreef 52.303246,4.977396; Nieuwe Purmerweg 52.396752,4.928377); a pointed pillar (Jan Evertsenstraat 52.369193,4.842126);
    spikes in the bank (Oosterlengte 52.406918,4.921686); 24 deck ends with a step of 0.4 to 1.24 m (`check-stack-ends.known.json`).
+   **P0, after the decks: paving on banks, shards through the green, loose kerbs** (named places from random rides, 2026-12-22, causes not traced; fix by
+   cause, city-wide, and use these in the blind sheets). Shards in a green slope: Spoorpad 52.32013,5.02859; Uitdammerdijk 52.38554,5.01833; Akersluis
+   52.343750,4.793733. Grey wedges in road and slope: Oostzanerdijk 52.42530,4.87382; IJdoornlaan 52.402565,4.933162 (loose paving across the road at the
+   bridge). Paving in the carriageway: Willinklaan 52.37123,4.80246; Vechtstroomlaan 52.32080,5.05425; Kanaalpad 52.32545,5.01844. Red strip drawn as a
+   raised pavement: Hornweg 52.414654,4.800544. Pale-blue slivers: Provincialeweg 52.30274,5.01964; Spyridon Louisweg 52.40208,4.91850. Loose kerbs:
+   Westerhoofd 52.41102,4.86203; Westhavenweg 52.41557,4.82292; Ookmeerweg 52.361704,4.783396. Saw-tooth road edge: Meibergdreef 52.296607,4.955582.
+   Polder ditch drawn as a canal with quay walls: Santoriniweg 52.418164,4.793749.
 0b. **P0: open gaps between a wall and the bank and deck behind it, with sky showing**: landed in #514 (integrated 2026-12-20) — solid retaining walls (`WALL_DEPTH_M` top cap, closed end returns, buried foot) with `+2 m` wall-floor backing at `w37746966`, continuous deck-depth transition soffit on raised tracks, and Muiderpoort sky ray cleared (`1 → 0`).
 1. **Bridge railings folding in, the remaining cases** (after #473 lands, or branch from lane/footbridge-rails-20261219):
    `npm run check:rail-folds` lists 203. Most of the ones checked are decks that narrow over the water, where the rail
