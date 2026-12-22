@@ -11,8 +11,11 @@ import { FOOT_M, footKind, footValue, measureFoot, softEdgesOn, type FootMeasure
 /** Vertices of brick triangles reaching below this are measured against the ground; the rest cannot show a foot. */
 const LOW_M = FOOT_M + 1;
 
-/** Kept on `geometry.userData.foot`: the vertices to measure. */
-export interface FootData { low: Uint32Array }
+/** Kept on `geometry.userData.foot`: the vertices to measure, and what a few of them stood at when all were last measured. */
+export interface FootData { low: Uint32Array; seen?: string }
+
+/** Vertices asked first on a new pass: relief can arrive, or sharpen, without the model moving. */
+const PROBES = 12;
 
 /**
  * Measure a dressed model (glTF: y up; the layer stands its lowest point on the ground) and, when its brick runs down
@@ -72,13 +75,17 @@ export function remapFoot(geometry: any, source: ArrayLike<number>): void {
 
 /**
  * Measure a mesh's low brick against the street: `ground(x, y)` in metres at a Mercator point, undefined while that
- * relief is not resident. Returns false when some of it was not (those vertices keep the model's own floor).
+ * relief is not resident. Cheap when nothing changed since the last call. Returns false when some of it was not (those vertices keep the model's own floor).
  */
 export function drapeFoot(THREE: any, geometry: any, toMercator: any, units: number, ground: (x: number, y: number) => number | null | undefined): boolean {
   const data = geometry.userData?.foot as FootData | undefined, foot = geometry.getAttribute('foot'), position = geometry.getAttribute('position');
   if (!data || !foot?.array?.length || !position) return true;
   const v = new THREE.Vector3(), seen = new Map<string, number | null | undefined>();
-  let whole = true;
+  const probe: string[] = [], step = Math.max(1, Math.floor(data.low.length / PROBES));
+  for (let k = 0; k < data.low.length; k += step) { v.fromBufferAttribute(position, data.low[k]).applyMatrix4(toMercator); probe.push(((ground(v.x, v.y) ?? NaN) - v.z / units).toFixed(3)); }
+  const now = probe.join();
+  if (now === data.seen) return true;
+  let whole = true, changed = false;
   for (const i of data.low) {
     v.fromBufferAttribute(position, i).applyMatrix4(toMercator);
     // A wall's corners share their point on the ground: one lookup each 10 cm.
@@ -86,8 +93,9 @@ export function drapeFoot(THREE: any, geometry: any, toMercator: any, units: num
     if (!seen.has(key)) seen.set(key, ground(v.x, v.y));
     const z = seen.get(key);
     if (z === undefined) whole = false;
-    else foot.array[i] = footValue(v.z / units - (z ?? 0));
+    else { const value = footValue(v.z / units - (z ?? 0)); if (foot.array[i] !== value) { foot.array[i] = value; changed = true; } }
   }
-  foot.needsUpdate = true;
+  if (changed) foot.needsUpdate = true;
+  data.seen = whole ? now : undefined;
   return whole;
 }

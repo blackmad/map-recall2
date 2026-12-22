@@ -50,6 +50,14 @@ test('the foot follows a street that climbs along the wall, and waits where the 
   const h = heights(g);
   // The walls; the box's own top (8-11) never reaches the foot.
   for (let i = 0; i < p.count; i++) if (i < 8 || i > 11) assert.ok(Math.abs(h[i] - (p.getY(i) - 0.05 * (p.getX(i) + 5))) < 0.004, `vertex ${i}`);
+  // Nothing changed: no new upload. The relief sharpens under a model that stays where it is: measured again.
+  const version = (g.getAttribute('foot') as THREE.BufferAttribute).version;
+  let asked = 0;
+  drapeFoot(THREE, g, world, units, x => { asked++; return 0.05 * (metres(x) + 5); });
+  assert.equal((g.getAttribute('foot') as THREE.BufferAttribute).version, version);
+  assert.ok(asked <= 24, `${asked} lookups`);
+  drapeFoot(THREE, g, world, units, () => 0.2);
+  assert.ok(Math.abs(heights(g)[0] - (p.getY(0) - 0.2)) < 0.004);
 });
 
 test('a street chunk whose pands got their own vertices keeps measuring the right ones', () => {

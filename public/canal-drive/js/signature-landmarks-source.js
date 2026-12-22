@@ -1269,25 +1269,25 @@ export class SignatureLandmarks {
   }
 
   _applyGroundBase(entry) {
-    const moved = this._standOnGround(entry);
-    this._drapeFoot(entry, moved);
-    return moved;
+    const moved = this._standOnGround(entry), draped = this._drapeFoot(entry);
+    return moved || draped;
   }
 
-  /** The brick foot follows the street: measured once a level stands on whole relief, again when it moves. */
-  _drapeFoot(entry, moved) {
-    if (!this._streetHeight || !entry.holder || entry.spec.sharedModel || !entry.imported?.userData.brickFoot) return;
-    if (!moved && entry.footLevel === entry.imported) return;
+  /** The brick foot follows the street: measured again whenever the relief under the wall changed. */
+  _drapeFoot(entry) {
+    if (!this._streetHeight || !entry.holder || entry.spec.sharedModel || !entry.imported?.userData.brickFoot) return false;
     entry.group.updateMatrixWorld(true);
     const inverse = new THREE.Matrix4().copy(entry.group.matrixWorld).invert(), toMercator = new THREE.Matrix4();
     const ground = (x, y) => { const at = new this.maplibregl.MercatorCoordinate(x, y, 0).toLngLat(); return this._streetHeight([at.lng, at.lat]); };
-    let whole = true;
+    let changed = false;
     entry.imported.traverse(o => {
       if (!o.isMesh || !o.geometry?.userData.foot) return;
       toMercator.copy(entry.holder.matrix).multiply(entry.group.matrix).multiply(inverse).multiply(o.matrixWorld);
-      if (!drapeFoot(THREE, o.geometry, toMercator, entry.units, ground)) whole = false;
+      const before = o.geometry.attributes.foot.version;
+      drapeFoot(THREE, o.geometry, toMercator, entry.units, ground);
+      if (o.geometry.attributes.foot.version !== before) changed = true;
     });
-    entry.footLevel = whole ? entry.imported : null;
+    return changed;
   }
 
   _standOnGround(entry) {
@@ -2053,7 +2053,7 @@ export class SignatureLandmarks {
     if (this.sharedFrame) this.sharedFrame.constructor.setShadows(entry.group, true, true);
     // A street chunk changes how it stands on the relief with its level (lane R4-C #245): per pand at full, one lift at lod2.
     if (entry.spec.chunkPands && this._groundBase && window.CanalRecallOwnGround?.separatePands) this._applyChunkPandBases(entry);
-    this._drapeFoot(entry, false);
+    this._drapeFoot(entry);
     this._syncBatch(entry);
     if (entry.level === 'full') this._attachEntryApertures(entry.spec, entry.group, entry.imported, entry.holder?.matrix || entry.transform);
     else this._apertureBatch?.setVisible(entry.spec.id, false);
