@@ -15,9 +15,10 @@
   dormers 85 of 97. They now draw on 1,173 houses in place of the dice. Door surrounds (0 of 13) and bay windows (1 example) stay
   held. One stack per three windows, on the middle one, ironwork 9 and 7 cm thick: at 6 and 4 cm it faded out across a street
   (`look/thinFade.ts`). No diced erker beside a read balcony. These come with the baked cells, so they need `world:compile -- --changed`; the window sizes do not.
-- **Colour, measured but not changed (`docs/street-colour.md`, `npm run look:street-colour`):** 48 ordinary houses shot from panorama spots give a paint
-  distance of 9.3 (walls against the white woodwork in their own picture), colour 2.6 times as strong as in the photos, slightly
-  darker, hue 4 degrees off, and the same colour family in 25 % of houses. The refit waits for the new light.
+- **Colour, measured but not changed (`docs/street-colour.md`, `npm run look:street-colour`):** 40 ordinary houses shot from panorama spots give a paint
+  distance of 9.0 (walls against the white woodwork in their own picture), colour about 1.5 times as strong as in the photos,
+  slightly darker, hue 6 degrees redder, and the same colour family in 30 % of houses (a first reading said 2.6 times: it took
+  brown brick in blue shade for grey). The refit waits for the new light.
 
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 

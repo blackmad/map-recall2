@@ -21,7 +21,8 @@
  },
  {
   "pandId": "0363100012169109",
-  "key": "canal-169109"
+  "key": "canal-169109",
+  "hidden": "too close, wall cut off"
  },
  {
   "pandId": "0363100012093119",
@@ -29,7 +30,8 @@
  },
  {
   "pandId": "0363100012245831",
-  "key": "modern-245831"
+  "key": "modern-245831",
+  "hidden": "tree in front"
  },
  {
   "pandId": "0363100012080391",
@@ -45,7 +47,8 @@
  },
  {
   "pandId": "0363100012158668",
-  "key": "c19-158668"
+  "key": "c19-158668",
+  "hidden": "tree and bus in front"
  },
  {
   "pandId": "0363100012179303",
@@ -57,7 +60,8 @@
  },
  {
   "pandId": "0363100012097305",
-  "key": "postwar-097305"
+  "key": "postwar-097305",
+  "hidden": "tree in front"
  },
  {
   "pandId": "0363100012109788",
@@ -153,7 +157,8 @@
  },
  {
   "pandId": "0363100012171328",
-  "key": "c19-171328"
+  "key": "c19-171328",
+  "hidden": "photo shows the shop next door"
  },
  {
   "pandId": "0363100012181275",
@@ -177,7 +182,8 @@
  },
  {
   "pandId": "0363100012172886",
-  "key": "c19-172886"
+  "key": "c19-172886",
+  "hidden": "tree in front"
  },
  {
   "pandId": "0363100012171014",
@@ -185,7 +191,8 @@
  },
  {
   "pandId": "0363100012174487",
-  "key": "canal-174487"
+  "key": "canal-174487",
+  "hidden": "photo is blurred"
  },
  {
   "pandId": "0363100012175270",
@@ -201,6 +208,7 @@
  },
  {
   "pandId": "0363100012172173",
-  "key": "canal-172173"
+  "key": "canal-172173",
+  "hidden": "scaffolding"
  }
 ]
