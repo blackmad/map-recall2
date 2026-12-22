@@ -1,5 +1,27 @@
 # Canal Recall — what is built
 
+## Het Veem: windows, stairs and towers from street photos (2026-12-22)
+
+David's ride note 707193ab: wrong window grouping, wrong double stairs.
+
+- **Street front** (`het-veem-builder.ts`): five loading bays, two of them white shafts under hoist towers; between them windows in groups of 3, 3, 2, 2, 3, 3
+  with a slim one beside each bay. Solid concrete double stairs under the shafts, steel ones at the brown doors, cellar windows, the names in relief brick.
+- **Quay front:** five gables over the loading doors, the round and the square stair turret, the glazed slope.
+- **Why the stairs were missing even in the new model:** the game sets a model on the lowest ground near its centre, 1.06 m under this street. Street and
+  quay now stand each on its own level. `stage-model-bases.ts` lifts sunken models but only measures the ones with a stored outline (TODO).
+- `Front.glaze` has a `rail` option that ties glass and frame together, so windows with many bars are not read as hidden glass.
+- The quay heights are stretched to fit between the quay and the eaves; the west side is drawn blank.
+
+## Real letters on 15 more landmarks (2026-12-22)
+
+`flatLetters` and `blockLetters` in `tier-kit.ts` drew names from a 5x7 dot font or a stroke font. Both now cut the outlines of Archivo Black
+(`scripts/landmarks/letter-outlines.ts`), at the same place and size as before.
+
+- **Rebuilt:** Antoni van Leeuwenhoek, Apollohal, Flesseman, Rietveld Academie, the Homo Sapiens colonnade, Houtveemloods, Koivistokade 24, Leonardo
+  (Rembrandtpark), Moermanskkade 241b, Onderstation Westerpark, Parnassusweg 220, Strawinskylaan 10, Strawinskypad 100, Volkshotel, WTC.
+- **Volkshotel:** the roof letters hung above their rail; they rest on it now.
+- **Left:** the upright signs of CREA and Zaal 100 (`verticalLettering`) are still dots.
+
 ## Hotel Krasnapolsky, rebuilt on the Dam and the Warmoesstraat (2026-12-22)
 
 The model was held since David's gallery review of 2026-10-13 ("some incorrect windows"), so the game drew an ordinary seven-storey house there.

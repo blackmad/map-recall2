@@ -4698,6 +4698,19 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 89.99429174458243,
     "spatialSuppression": false,
+    "materialOverrides": {
+      "gold": "#a39463",
+      "brick": "#5b4a40",
+      "concrete": "#a5a59c",
+      "stone": "#9b998e",
+      "white": "#d5dadb",
+      "red": "#46302a",
+      "frame": "#23303b",
+      "green": "#23303a",
+      "slate": "#4f545a",
+      "pink": "#8d9496",
+      "sandstone": "#6f6547"
+    },
     "surveyed": {
       "anchor": [
         4.8872008000000005,

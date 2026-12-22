@@ -1741,16 +1741,16 @@
   }
  },
  "het-veem": {
-  "sourceHash": "3ed4305345b052f9",
+  "sourceHash": "1d4e4940ec6a9356",
   "buildVersion": 3,
-  "bytes": 121688,
-  "triangles": 6783,
+  "bytes": 182540,
+  "triangles": 13367,
   "far": true,
   "lod2": {
-   "sourceHash": "3ed4305345b052f9",
+   "sourceHash": "1d4e4940ec6a9356",
    "buildVersion": 6,
-   "bytes": 30724,
-   "triangles": 472
+   "bytes": 25564,
+   "triangles": 1325
   }
  },
  "tobacco-theater": {
@@ -5203,23 +5203,23 @@
   }
  },
  "wtc-amsterdam": {
-  "sourceHash": "e4b09cd91bd03199",
+  "sourceHash": "e70066ff914e45b4",
   "buildVersion": 3,
-  "bytes": 311824,
-  "triangles": 26022,
+  "bytes": 313800,
+  "triangles": 26263,
   "far": true,
   "lod2": {
-   "sourceHash": "e4b09cd91bd03199",
+   "sourceHash": "e70066ff914e45b4",
    "buildVersion": 6,
-   "bytes": 24752,
-   "triangles": 1374
+   "bytes": 25564,
+   "triangles": 1500
   }
  },
  "volkshotel": {
   "lod2": {
-   "sourceHash": "19a4a6dae2dcf93e",
+   "sourceHash": "34d4827cfb0399ed",
    "buildVersion": 6,
-   "bytes": 7436,
+   "bytes": 7440,
    "triangles": 263
   }
  },
@@ -5474,15 +5474,15 @@
   }
  },
  "gerrit-rietveld-academie": {
-  "sourceHash": "ebf32f1166d5c4d5",
+  "sourceHash": "27e9384006714c76",
   "buildVersion": 2,
-  "bytes": 25692,
-  "triangles": 810,
+  "bytes": 26400,
+  "triangles": 861,
   "lod2": {
-   "sourceHash": "ebf32f1166d5c4d5",
+   "sourceHash": "27e9384006714c76",
    "buildVersion": 6,
-   "bytes": 8988,
-   "triangles": 181
+   "bytes": 9200,
+   "triangles": 193
   }
  },
  "heinekenplein-block": {
@@ -7875,15 +7875,15 @@
   }
  },
  "homo-sapiens-colonnade": {
-  "sourceHash": "d29b25d32835037b",
+  "sourceHash": "5d07f7ee4c20ea89",
   "buildVersion": 2,
-  "bytes": 14640,
-  "triangles": 664,
+  "bytes": 17668,
+  "triangles": 820,
   "lod2": {
-   "sourceHash": "d29b25d32835037b",
+   "sourceHash": "5d07f7ee4c20ea89",
    "buildVersion": 6,
-   "bytes": 4568,
-   "triangles": 122
+   "bytes": 3984,
+   "triangles": 94
   }
  },
  "paleis-van-justitie": {
@@ -7963,15 +7963,15 @@
   }
  },
  "leonardo-rembrandtpark": {
-  "sourceHash": "b91159745dd11fa1",
+  "sourceHash": "e353e6d855249326",
   "buildVersion": 3,
-  "bytes": 412412,
-  "triangles": 32657,
+  "bytes": 413512,
+  "triangles": 32772,
   "far": true,
   "lod2": {
-   "sourceHash": "b91159745dd11fa1",
+   "sourceHash": "e353e6d855249326",
    "buildVersion": 6,
-   "bytes": 27840,
+   "bytes": 27896,
    "triangles": 1500
   }
  },
@@ -8062,39 +8062,39 @@
   }
  },
  "parnassusweg-220": {
-  "sourceHash": "5a9d5f10b23f5ea2",
+  "sourceHash": "3250580bd30cdfb6",
   "buildVersion": 2,
-  "bytes": 69220,
-  "triangles": 4745,
+  "bytes": 69144,
+  "triangles": 4739,
   "lod2": {
-   "sourceHash": "5a9d5f10b23f5ea2",
+   "sourceHash": "3250580bd30cdfb6",
    "buildVersion": 6,
    "bytes": 20924,
    "triangles": 1391
   }
  },
  "strawinskylaan-10": {
-  "sourceHash": "789f64405680b9ea",
+  "sourceHash": "17c20abeae123b39",
   "buildVersion": 2,
   "bytes": 53616,
   "triangles": 3215,
   "lod2": {
-   "sourceHash": "789f64405680b9ea",
+   "sourceHash": "17c20abeae123b39",
    "buildVersion": 6,
-   "bytes": 11388,
-   "triangles": 488
+   "bytes": 11392,
+   "triangles": 489
   }
  },
  "strawinskypad-100": {
-  "sourceHash": "7ea747bf7461b229",
+  "sourceHash": "0b24e8603d4bb1a4",
   "buildVersion": 2,
-  "bytes": 32192,
-  "triangles": 1858,
+  "bytes": 28888,
+  "triangles": 1386,
   "lod2": {
-   "sourceHash": "7ea747bf7461b229",
+   "sourceHash": "0b24e8603d4bb1a4",
    "buildVersion": 6,
-   "bytes": 8036,
-   "triangles": 261
+   "bytes": 8180,
+   "triangles": 299
   }
  },
  "republica": {
@@ -11029,15 +11029,15 @@
   }
  },
  "apollohal": {
-  "sourceHash": "3ce292245257b5f4",
+  "sourceHash": "9bc269b6790dcac2",
   "buildVersion": 2,
-  "bytes": 39236,
-  "triangles": 1640,
+  "bytes": 38592,
+  "triangles": 1548,
   "lod2": {
-   "sourceHash": "3ce292245257b5f4",
+   "sourceHash": "9bc269b6790dcac2",
    "buildVersion": 6,
-   "bytes": 8744,
-   "triangles": 254
+   "bytes": 8828,
+   "triangles": 258
   }
  },
  "huis-met-de-kabouters": {
@@ -11322,41 +11322,41 @@
   }
  },
  "moermanskkade-241b": {
-  "sourceHash": "097f78b5ad9eaaf7",
+  "sourceHash": "9b160150e1eb27d3",
   "buildVersion": 2,
-  "bytes": 56660,
-  "triangles": 3928,
+  "bytes": 49076,
+  "triangles": 2946,
   "lod2": {
-   "sourceHash": "097f78b5ad9eaaf7",
+   "sourceHash": "9b160150e1eb27d3",
    "buildVersion": 6,
-   "bytes": 11444,
+   "bytes": 11436,
    "triangles": 449,
    "cap": 450
   }
  },
  "houtveemloods": {
-  "sourceHash": "7f5a5954e2e17fde",
+  "sourceHash": "ae39020986eb93fb",
   "buildVersion": 3,
-  "bytes": 59072,
-  "triangles": 3493,
+  "bytes": 59924,
+  "triangles": 3535,
   "far": true,
   "lod2": {
-   "sourceHash": "7f5a5954e2e17fde",
+   "sourceHash": "ae39020986eb93fb",
    "buildVersion": 6,
-   "bytes": 9240,
-   "triangles": 425
+   "bytes": 9580,
+   "triangles": 423
   }
  },
  "koivistokade-24": {
-  "sourceHash": "57eeb6a0a3440f67",
+  "sourceHash": "053103ab1bf1ce74",
   "buildVersion": 2,
-  "bytes": 91496,
-  "triangles": 5481,
+  "bytes": 93096,
+  "triangles": 5583,
   "lod2": {
-   "sourceHash": "57eeb6a0a3440f67",
+   "sourceHash": "053103ab1bf1ce74",
    "buildVersion": 6,
-   "bytes": 14152,
-   "triangles": 701
+   "bytes": 14192,
+   "triangles": 704
   }
  },
  "haparandadam-2": {
@@ -11386,16 +11386,16 @@
   }
  },
  "antoni-van-leeuwenhoek": {
-  "sourceHash": "32676f97be448c90",
+  "sourceHash": "24687f59ddd8373f",
   "buildVersion": 3,
-  "bytes": 365188,
-  "triangles": 30653,
+  "bytes": 366436,
+  "triangles": 30774,
   "far": true,
   "lod2": {
-   "sourceHash": "32676f97be448c90",
+   "sourceHash": "24687f59ddd8373f",
    "buildVersion": 6,
-   "bytes": 36800,
-   "triangles": 1820
+   "bytes": 36772,
+   "triangles": 1819
   }
  },
  "oba-molenwijk": {
@@ -12195,15 +12195,15 @@
   }
  },
  "flesseman": {
-  "sourceHash": "a6723f0d365a709d",
+  "sourceHash": "38750ac6881658ff",
   "buildVersion": 2,
-  "bytes": 67912,
-  "triangles": 3403,
+  "bytes": 63944,
+  "triangles": 2989,
   "lod2": {
-   "sourceHash": "a6723f0d365a709d",
+   "sourceHash": "38750ac6881658ff",
    "buildVersion": 6,
-   "bytes": 11456,
-   "triangles": 381
+   "bytes": 11864,
+   "triangles": 383
   }
  },
  "rokin-plaza": {
@@ -12231,12 +12231,12 @@
   }
  },
  "onderstation-westerpark": {
-  "sourceHash": "0de81d4aa4332b6e",
+  "sourceHash": "3a2c09b8628e1c88",
   "buildVersion": 2,
-  "bytes": 55612,
-  "triangles": 2485,
+  "bytes": 54748,
+  "triangles": 2441,
   "lod2": {
-   "sourceHash": "0de81d4aa4332b6e",
+   "sourceHash": "3a2c09b8628e1c88",
    "buildVersion": 6,
    "bytes": 11836,
    "triangles": 440

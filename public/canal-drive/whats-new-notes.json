@@ -3,6 +3,66 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Het Veem has its real windows and stairs",
+      "text": "The big warehouse on the Van Diemenstraat had windows in the wrong groups and doorsteps sunk in the pavement. Now the windows stand in threes and twos between the five loading bays, the stairs climb to the doors from both sides, and the cellar windows are above ground. The quay side has its row of gables too.",
+      "where": [
+        4.8872,
+        52.39037
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-het-veem-before.jpg",
+          "alt": "A bright yellow wall with wide grey windows and brick-filled arches",
+          "caption": "Van Diemenstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-het-veem-after.jpg",
+          "alt": "A yellow brick warehouse with dark small-paned windows and a double stair to a brown door",
+          "caption": "Van Diemenstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-het-veem-stairs-before.jpg",
+          "alt": "The same wall with its doors at pavement level and no stairs",
+          "caption": "Loading doors — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-het-veem-stairs-after.jpg",
+          "alt": "Loading doors on raised platforms with steel and concrete stairs over cellar windows",
+          "caption": "Loading doors — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Names on 15 more landmarks in real letters",
+      "text": "The names on buildings such as the Volkshotel, the WTC, the Apollohal and the colonnade at the Max Euweplein were built from little squares, like an old computer screen. They are proper printed letters now.",
+      "where": [
+        4.88335,
+        52.36288
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-landmark-letters-before.jpg",
+          "alt": "A stone colonnade with a Latin line in blocky pixel letters",
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.13,
+              0.155,
+              0.76,
+              0.06
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-landmark-letters-after.jpg",
+          "alt": "The same colonnade with the line in solid printed capitals",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Hotel Krasnapolsky is back on the Dam",
       "text": "The Dam showed an ordinary brown block where the grand hotel stands. Its pale stone front is there now, with brick piers, bowed balconies, dark blinds and the arched entrance. Ride round the corner for the White Room's striped arches in the Warmoesstraat.",
       "where": [
