@@ -457,6 +457,15 @@ function asymGable(c: Ctx, p: {L: number; W: number; ef: number; eb: number; rid
   }
 }
 
+/**
+ * The foot of a gable end that stands out over the wall (vergeOverhangM): from the soffit (`y0`) up to the wall top. The
+ * gable triangle starts at the wall top, so without this strip a rider looking up under it saw the sky through the roof
+ * (J.G. Suurhoffstraat, pand 0363100012102831, 2026-12-22). Flush verges have the wall itself there: nothing is added.
+ */
+function vergeFoot(mb: MeshBuilder, key: MaterialKey, inside: V3, to: (s: number, t: number, y: number) => V3, s: number, hw: number, b: number, eaves: number, y0: number, vergeOv: number): void {
+  if (vergeOv > 0 && eaves - y0 > 1e-6) quadAway(mb, key, inside, to(s, -b, y0), to(s, b, y0), to(s, hw, eaves), to(s, -hw, eaves));
+}
+
 function roofSolid(c: Ctx, p: {form: 'gable' | 'hip' | 'flat'; ridge: 'long' | 'short'; L: number; W: number; eaves: number; ridgeH: number; eavesOv: number; vergeOv: number; flatThickness: number; hipEnds?: {lo: boolean; hi: boolean}; flatVerge?: boolean}): void {
   const {mb, k} = c;
   if (p.form === 'flat') {
@@ -482,6 +491,7 @@ function roofSolid(c: Ctx, p: {form: 'gable' | 'hip' | 'flat'; ridge: 'long' | '
       // from the wall top (eaves line) up to the ridge: starting at the overhang's y0 / width b would lie in the side wall's plane (coplanar overlap, z-fighting)
       const tri = [to(sAt, -hw, p.eaves), to(sAt, hw, p.eaves), to(sAt, 0, p.ridgeH)];
       quadAway(mb, k.wall, inside, tri[0], tri[1], tri[2], tri[2]);
+      vergeFoot(mb, k.wall, inside, to, sAt, hw, b, p.eaves, y0, p.vergeOv);
     }
   } else if (p.hipEnds) {
     // Terraced row end (spec.roof.hipFreeEnds, #77): hipped only at the free end(s), a gable against the neighbour, so a hipped
@@ -495,7 +505,7 @@ function roofSolid(c: Ctx, p: {form: 'gable' | 'hip' | 'flat'; ridge: 'long' | '
     quadAway(mb, k.roof, inside, A, B, C, D);
     for (const [hipped, sAt, edge, corner0, corner1, r] of [[p.hipEnds.lo, -S / 2, -a, A, D, r0], [p.hipEnds.hi, S / 2, a, B, C, r1]] as const) {
       if (hipped) quadAway(mb, k.roof, inside, corner0, corner1, r, r);
-      else { const tri = [to(edge, -hw, p.eaves), to(edge, hw, p.eaves), to(edge, 0, p.ridgeH)]; quadAway(mb, k.wall, inside, tri[0], tri[1], tri[2], tri[2]); void sAt; }
+      else { const tri = [to(edge, -hw, p.eaves), to(edge, hw, p.eaves), to(edge, 0, p.ridgeH)]; quadAway(mb, k.wall, inside, tri[0], tri[1], tri[2], tri[2]); vergeFoot(mb, k.wall, inside, to, edge, hw, b, p.eaves, y0, p.vergeOv); void sAt; }
     }
   } else {
     const rl = Math.max(0, S / 2 - hw); // hip ridge half-length (45 degree hips, equal pitch)

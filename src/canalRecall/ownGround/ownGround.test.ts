@@ -27,7 +27,7 @@ import { BgtIndex, classOf, polygonBox, sectionWidths, toDm, wayWidths, type Bgt
 import { buildStreets, prepareWays, resolvePriorSidewalks, routeRibbon, shadowedWays, LIFT } from './streets';
 import { benchesAlong, bgtParkSurface, buildParks, cullCovered, decodeLine, encodeLine, playgroundKit, playgroundPiece, CULL_RES_M, PARK_LIFT, SURFACE_LAYER, SurfaceIndex, type ParksCell } from './parks';
 import { closedRays, courtyardSurface, inBlockInterior, pixelVegetated, segmentsOf, vegetatedShare, BED_SHARE, COURTYARD_SURFACES, LAWN_SHARE, RAYS, SegmentIndex, type CourtyardsCell, type Segment as CourtyardSegment } from './courtyards';
-import { bandedInPolygon, buildWaterMask, maskDistance, midSpanLand, openUnderFootbridges, quayWallMesh, splitAtRings, waterSurfaceMesh, waterZAt, type WaterGeometry } from './water';
+import { bandedInPolygon, buildWaterMask, maskDistance, midSpanLand, openUnderFootbridges, quayWallMesh, DITCH, QUAY, splitAtRings, waterSurfaceMesh, waterZAt, type WaterGeometry } from './water';
 import { buildFarBlock, farBlockCells, farBlockOf, farBlocksWithin, farRadiusM, simplify, FAR_BLOCK_BUDGET, FAR_LIFT, FAR_MAX_M } from './farRing';
 import type { OsmGroundExtract, OsmWay } from './osmGround';
 import { bridgeWayBundles, capDeckSides, deckEdgeSides, roadEdgeSides, joinChains, setDeckSides, crossingDipOn, wayDeckGroups, wayDeckProfile, wayEndWindows, wayOpeningDeck, WAY_OPENING_PAST_M, WAY_OPENING_REACH_M } from './wayDecks';
@@ -969,6 +969,14 @@ test('routeAhead leaves along the facing direction and prefers the named street'
 });
 
 // ------------------------------------------------------------- water + placement
+test('quay walls: a polder ditch gets a grass bank, a deep polder quay and the canal belt keep the brick', () => {
+  const shore: Vec2[] = [[0, 0], [10, 0]];
+  const tones = (bank: number, level: number) => { const c = quayWallMesh({ polygons: [], shores: [shore], shoreLevels: [level] }, () => bank, -1.77, 4, 0.35).colors!; return new Set(Array.from({ length: c.length / 3 }, (_, i) => c[3 * i].toFixed(2))); };
+  const has = (s: Set<string>, rgb: readonly number[]) => s.has(rgb[0].toFixed(2));
+  assert.ok(has(tones(-2.6, -3.1), DITCH.grass) && !has(tones(-2.6, -3.1), QUAY.brick));
+  assert.ok(has(tones(-1.2, -3.1), QUAY.brick) && has(tones(-1, -1.77), QUAY.brick));
+});
+
 test('water mask: exact signed distance at the shore; quay walls face the water and follow the bank', () => {
   // A 10 m canal along x between y = 0 and y = 10; shores run with the water on their left.
   const geo = { polygons: [[[[-50, 0], [50, 0], [50, 10], [-50, 10]] as Vec2[]]], shores: [[[-50, 0], [50, 0]] as Vec2[], [[50, 10], [-50, 10]] as Vec2[]] };

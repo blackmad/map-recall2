@@ -6,6 +6,10 @@ import {bearingDeg, freeSides, lngLatToLocal, localToLngLat, minimumRotatedRecta
 import {frontSide, frontTowardBearing, frontYaw, type Street} from './orientation.ts';
 import {asymSlope, generate, layoutBays, mirrorBays, type FacadeCount} from './generate.ts';
 import {bakeWorld} from './glb.ts';
+import {NodeIO} from '@gltf-transform/core';
+import {ALL_EXTENSIONS} from '@gltf-transform/extensions';
+import {MeshoptDecoder} from 'meshoptimizer';
+import {closeVergeFoot} from '../../../scripts/building-types/verge-foot.ts';
 import {FACADE_IDS, sizeClass, validateSpec, type TypeSpec} from './spec.ts';
 import {bodyRectFromRoof, fallSideFromItem, paramsFromFacts, ridgeAlongOf, roofFactsFromPlanes, slopeEavesFromItem, type CityJsonItem} from './facts.ts';
 import {solarPosition} from '../../../scripts/building-types/solar.ts';
@@ -1387,4 +1391,26 @@ test('stoop (#85): a door with steps and no stoop field draws as before; stepRis
   assert.ok(top >= (door.steps ?? 0) * door.stepRiseM! + (door.h ?? 0), 'door lifted by steps x rise');
   assert.ok(validateSpec(withFront(S, [{...door, steps: 0}])).some(x => /stoop/.test(x)), 'stoop without steps');
   assert.ok(validateSpec(withFront(S, [{...door, stepRiseM: 0.5}])).some(x => /stepRiseM/.test(x)), 'rise out of range');
+});
+
+test('an overhanging gable end is closed down to the eaves soffit (J.G. Suurhoffstraat, pand 0363100012102831: sky through the gable, ride of 2026-12-22)', () => {
+  const S = load('nw-ee-band-row.json'), p = {...r8Params(S), roofForm: 'gable' as const}, tris = (vergeOverhangM: number) => generate({...S, roof: {...S.roof, form: 'gable', eavesOverhangM: 0.3, vergeOverhangM}}, p).mesh.triangles;
+  assert.equal(tris(0.2) - tris(0), 4, 'one wall strip (two triangles) at each end, none on a flush verge');
+});
+
+test('every published gable unit has its gable foot: closing it again adds nothing', async () => {
+  await MeshoptDecoder.ready;
+  const dir = path.join(import.meta.dirname, '../../../public/canal-drive/building-types'), io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder': MeshoptDecoder});
+  const specs = new Map(fs.readdirSync(TYPES).filter(f => f.endsWith('.json')).map(f => [f.replace('.json', ''), f]));
+  const open: string[] = [];
+  let checked = 0;
+  for (const file of fs.readdirSync(dir).filter(f => f.includes('__gable__') && f.endsWith('.glb'))) {
+    const type = file.split('__')[0]; if (!specs.has(type)) continue;
+    const {roof} = load(specs.get(type)!), doc = await io.read(path.join(dir, file));
+    const {key, nominal} = doc.getRoot().listNodes().map(n => n.getExtras() as {key?: string; nominal?: {L0: number; W0: number}}).find(e => e.key && e.nominal) as {key: string; nominal: {L0: number; W0: number}};
+    if (closeVergeFoot(doc, key.split('|')[4] as 'long' | 'short', roof.eavesOverhangM, roof.vergeOverhangM, nominal)) open.push(file);
+    checked++;
+  }
+  assert.ok(checked > 150, `${checked} units`);
+  assert.deepEqual(open, []);
 });

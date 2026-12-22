@@ -4,7 +4,8 @@
 //
 // A slot is a descriptor: `bayVariant(entry)` (bayLook.ts) fixes window count, axes, shape, sash and frame tone, and
 // the rect fractions come from the painter's own `bayWindowGeometry`, `canalGroundGeometry` and
-// `bayDoorWindowGeometry`. No per-building data. Door, shop and plain cells and the roofs get no analytic windows.
+// `bayDoorWindowGeometry`. No per-building data. Door (but a ribbon front's), shop and plain cells and the roofs get no
+// analytic windows.
 //
 // Packed as a small RGBA float DataTexture, WINDOW_TABLE_WIDTH texels per layer row, read with texelFetch by layer
 // (not a uniform array: iOS fragment-uniform limits). Layout of a row:
@@ -16,7 +17,7 @@
 //     t3  head rise (uv y; segmental), glass lift (look's calm), 0, 0
 // All lengths are fractions of the cell (u of BAY_PX, v of the cell's canvas height).
 
-import { BALCONY_BAND_TOP_PX, BAY_PX, GROUND_PX, STOREY_PX, SHOP_KINDS, bayDoorWindowGeometry, bayWindowGeometry, canalGroundGeometry, groundWideOf, pairLayout, type BayVariant, type Look } from '../bayTextures.js';
+import { BALCONY_BAND_TOP_PX, BAY_PX, GROUND_PX, STOREY_PX, SHOP_KINDS, bayDoorWindowGeometry, bayWindowGeometry, canalGroundGeometry, groundWideOf, pairLayout, RIBBON_GROUND, type BayVariant, type Look } from '../bayTextures.js';
 import { BAY_ENTRIES, bayVariant } from '../bayLook.js';
 import { LOOK_VARIANTS } from './palette.js';
 import { PROCEDURAL_RECIPE_LAYER_OFFSET } from '../streetFacadeRendering.js';
@@ -78,11 +79,14 @@ export function canvasWindows(v: BayVariant, look: Look = 'photo'): { cellH: num
   const none = (reason: string) => ({ cellH: h, windows: [], reason });
   if (v.kind === 'plain') return none('plain');
   if (isShop(v.kind)) return none('shop');
+  // The glazing beside a ribbon front's entrance is the band's own glass; every other door cell stays painted.
+  if (v.kind === 'groundDoor' && (v.family === 'ribbon' || v.family === 'curtain')) { const band = RIBBON_GROUND[v.family]; return { cellH: h, windows: [ribbonOf(w * RIBBON_GROUND.doorCellGlazing, band.y, band.height)] }; }
   if (v.kind === 'groundDoor') return none('door');
   const ground = v.kind === 'ground';
   if (v.family === 'ribbon' || v.family === 'curtain') {
     if (!ground) return { cellH: h, windows: [ribbonOf(w, v.family === 'curtain' ? 8 : v.kind === 'attic' ? 120 : 70, v.family === 'curtain' ? h - 24 : v.kind === 'attic' ? 90 : 140)] };
-    return { cellH: h, windows: [windowOf(w * 0.2, 80, 140, 140, { ...v, shape: 'rect', archetype: 'modern' })] };
+    const band = RIBBON_GROUND[v.family];
+    return { cellH: h, windows: [ribbonOf(w, band.y, band.height)] };
   }
   if (ground) {
     if (v.groundAssembly) {

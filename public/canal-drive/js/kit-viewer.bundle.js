@@ -10777,6 +10777,13 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     const g3 = bayWindowGeometry({ ...v, windows: 1 }, 76, 150, look);
     return { axis: 0.64, ...g3 };
   }
+  var RIBBON_GROUND = {
+    ribbon: { y: 80, height: 170 },
+    curtain: { y: 36, height: 250 },
+    /** Share of the door cell the glazing keeps, the entrance stands in the rest. */
+    doorCellGlazing: 0.62,
+    door: { x: BAY_PX * 0.64, width: 156, height: 244, bottom: 12, fanlight: false }
+  };
   var PAIR_WIDE = 0.62;
   var PAIR_GAP = 0.12;
   function pairLayout(w, ww) {
@@ -14749,15 +14756,14 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     sill: (H2 - y - h) / H2,
     head: (H2 - y) / H2
   });
-  var BAY_DOOR = { axis: (0.14 * BAY_W + 59) / BAY_W, width: 118 / BAY_W, bottom: 24 / GROUND_H, top: (24 + 226) / GROUND_H, fanlight: true };
   function bayVariantOpenings(v, look = "photo") {
     if (v.family === "ribbon" || v.family === "curtain") {
-      const curtain = v.family === "curtain";
+      const curtain = v.family === "curtain", band = RIBBON_GROUND[curtain ? "curtain" : "ribbon"], d = RIBBON_GROUND.door;
       return {
         upper: { axes: [0.5], width: 0.9, sill: curtain ? 16 / STOREY_H : 100 / STOREY_H, head: curtain ? 302 / STOREY_H : 240 / STOREY_H },
-        ground: rowPx(1, 80, 140, GROUND_H, 140),
+        ground: { axes: [0.5], width: 0.9, sill: (GROUND_H - band.y - band.height) / GROUND_H, head: (GROUND_H - band.y) / GROUND_H },
         doorWindow: null,
-        door: { ...BAY_DOOR, axis: (0.62 * BAY_W + 59) / BAY_W },
+        door: { axis: (d.x + d.width / 2) / BAY_W, width: d.width / BAY_W, bottom: d.bottom / GROUND_H, top: (d.bottom + d.height) / GROUND_H, fanlight: d.fanlight },
         ribbon: true
       };
     }

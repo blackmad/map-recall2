@@ -19,6 +19,48 @@
   a low automatic Gaasperdammerweg deck that is gone; a deck of its own would end in the air.
 - **Blind review by an agent that did not build it**, 15 places drawn at random over the city: new version better at 14, no difference at 1 (Bijlmerdreef, left out).
 
+## Ditches under their banks, and buildings that stayed in the air (2026-12-22, second random ride)
+
+- **Water above the land (Bloemendalergouw 52.40807, 5.02485; Slochterweg 52.41893, 4.94697):** a two-tone strip beside the road, half blue and half pale. `water-levels.json` has levels from AGV's peilgebieden only; Noord and Waterland belong to another waterschap, and so do strips west and south of the city, so 7,100 polygons sat at the canal belt's -0.40 m NAP. 5,115 of 12,779 polygons stood above half their own bank, up to 3.6 m. The pale strip was the flat overview, seen under the raised sheet through the cut land.
+- **Fix:** `elevation/bankLevels.ts` + `scripts/own-ground/settle-bank-levels.ts` read the level from the relief 2.5 m outside the shore: low bank (10th percentile) less 0.25 m, touching waters within 0.4 m share a level. 5,014 polygons lowered, 101 left above half their bank. AGV levels are untouched, and so is water whose banks are mostly above the default (IJ, IJmeer, Nieuwe Meer). Run it again after `build-polder-levels.ts`. The real HHNK levels would be better; its server is not reachable from the cloud.
+- **Ditch banks:** polder water with less than 1.2 m of bank drew the canals' brick wall and coping. `water.ts DITCH` gives it grass, earth and a timber edge (`quayWallMesh`).
+- **Buildings 5 m too high (Etnastraat 52.35655, 4.76724; Valburgdreef 52.30153, 4.98272):** a baked cell more than 2.1 km behind the rider lets its CPU positions go (`bakedCoarse.ts settle`) but kept `liftable`, so `reliftNear` never fetched it again. A cell settled before its relief came kept its buildings at z 0 for the whole session. It is now fetched and lifted again on the way back. Seen in the game: 5_-8 with `lift: false` on return before, lifted after.
+## Rooms chunks see the buildings across the courtyard (2026-12-22)
+
+Note 536f9c62 (AH Karel du Jardinstraat, pand 0363100012134773): an empty grey room with the AH stickers. A store's
+front goes on the wall nearest its point among the walls that see a street, and a wall sees one when no building of the
+chunk stands in the way within `STREET_REACH_M` (32 m, streetFronts.ts). The walls chunk (`near:`, ~500 buildings) put
+the AH glass on the 8 m east wall; the rooms chunk (5 stores plus 17 touching neighbours from roomLayout.ts) missed the
+blocks 10-20 m north across the courtyard, so its north wall saw the plein and the room was built there. The walls
+chunk hid its pane because the rooms chunk held the pand, leaving the backstop's grey box. Room lists now also carry,
+layout-only, every building of the `near:` list within 32 m of a store's box (`TouchIndex.within`, `?roomFacing=0`).
+The room chunk here grew from 22 to 78 features with no measurable build cost (~0.5 s either way in Node). Found by
+replaying the captured worker jobs: one feature alone put the front on a third wall (the inner courtyard edge), so a
+single-feature replay is not evidence for which wall a front takes.
+
+## The flat overview no longer hides polder streets (2026-12-22)
+
+- **Fault (random ride, 2 of 40 streets: J.G. Suurhoffstraat 52.38007, 4.78955 and Kantershofpad 52.31730, 4.98566):** everything below the horizon was a pale sheet, for good, in a settled frame at 1280 x 800; at 640 x 400 the same spot was fine. It looks like ground that has not loaded, and was first taken for that.
+- **Cause:** the engine's flat overview (`overviewLayer.ts`, land, water, streets) lies at -3 m, "under the own ground's sunken water", but polder roads lie at -4 m and lower. A rider's eye there is about 0.7 m above that sheet, so it covers the street. It is only cut away inside the disc the own ground fully covers (`coveredRadius`, 250 m at least), and with no such disc nothing cuts it.
+- **Fix:** `overviewZ(zoom)`: -12 m at street level (zoom 16.5 and in), -3 m for city views (zoom 15 and out), where a deeper sheet would show as a shift. Test: `engine/overviewDepth.test.ts`.
+- Found by hiding half the scene's meshes at a time and reading one pixel.
+
+## Offices, schools and halls stop looking like houses; the gable foot is closed (2026-12-22)
+
+Both faults come from a random ride over 40 streets, one per 1.1 km cell, frames beside street panoramas.
+
+- **Offices drawn as brick houses:** `modernFacades.ts` picks the office vocabulary from the OSM building type, and only about 4 % of the 341,770 pands have one. The register (BAG gebruiksdoel) knows the use of all of them: `industrial/publicUse.ts` is the rule (built from 1945, no dwelling registered, at least 200 m2; 300 m2 when it is only shops or 'overige'; never a landmark, kit pand, monument, church or station) and `scripts/industrial/extend-from-bag.ts` adds the pands to `industrial-buildings.json`: 2,899 offices, 155 works, 214 sheds on top of the 6,652 rows. It only adds. **A rebuild of the base table (`build-industrial-buildings.ts`) drops these rows until `extend-from-bag.ts --publish` runs again;** `publicUse.test.ts` fails if they are gone.
+- **Ribbon and curtain fronts stood on a cottage window and a fanlight door:** the ground cells of those two presets never had a design of their own. `bayTextures.ts ribbonGround` runs the band on at the street, with a flush two-leaf glazed entrance beside it. The same numbers (`RIBBON_GROUND`) feed the shader's window table and the openings the extras read: the painter alone is not enough, the shader draws its own windows over the cell.
+- **Flower boxes on offices:** `notHome` keeps the dice from putting parts of a home (`HOME_EXTRAS`) on an `office` pand; a stated part still draws.
+- **Sky through the gable (J.G. Suurhoffstraat, pand 0363100012102831):** on a building-type unit whose gable stands out over the wall, the gable began at the wall top and the roof's soffit lies lower, which left a slit. `generate.ts vergeFoot` closes it. A full regeneration would have moved other vertices of the units, so 151 published ones were patched in place (`regen-units.ts --verge-foot`, two triangles per end, about 4,600 houses).
+- **Two reds on main without an owner:** `check-facade-extras.ts` now knows `row-warehouse-bay` (#516) as a stated-only part that sits in a 0.26 m cut opening, and the neighbourhood pages are rebuilt. The industrial tests run in `test:building-types`; no gate step ran them before.
+- Tests: `industrial/publicUse.test.ts`, `buildingTypes.test.ts` (every published gable unit), `look/windowTable.test.ts`.
+## Shop windows take their own unit's room (2026-12-22)
+
+- **Cell rooms per unit (`cellUnits.ts`, `?cellUnits=0`):** a pand's shop cells beyond its template fronts took the pand's own template for their 3D rooms, so on a pand of several businesses every window showed the first one's interior (note f80c544f, Happy Bodies beside a dental clinic; Kruidvat beside Unlimited). A cell now takes the business whose unit is nearest its middle within 4 m; with no unit near, or one business, nothing changes. Test: `cellUnits.test.ts`.
+- **18 Dec storefront notes** staged from David's Mac to project files (`reported-issues/feedback-20261218a/`) and rechecked at their poses; what is left is in TODO.
+- **Pop-in, second try:** room lead 30/25 m to 60/50 m gave no measurable change on the Kalverstraat ride (14 s vs 12 s median), so it was not kept.
+
 ## Jan Evertsenstraat 7-41, the row by Fort Negen (2026-12-22)
 
 - **The row David missed** ("seems like we missed the part by fort negen?"): the block face, held out of #568 until David approved live shops in it, is installed as `chunk-face-evertsen-7-41`, with a dated row in `scripts/retail-bays/allow.json`, its shop bays published and the world recompiled. Each shop's sign stands on the canopy through the sign bays of the entry below.

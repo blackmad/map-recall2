@@ -1,6 +1,6 @@
 "use strict";
 (() => {
-  // ../../map-recall2/node_modules/three/build/three.core.js
+  // node_modules/three/build/three.core.js
   var REVISION = "185";
   var CullFaceNone = 0;
   var CullFaceBack = 1;
@@ -15919,7 +15919,7 @@
     }
   }
 
-  // ../../map-recall2/node_modules/three/build/three.module.js
+  // node_modules/three/build/three.module.js
   function WebGLAnimation() {
     let context = null;
     let isAnimating = false;
@@ -29838,6 +29838,31 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     p.fill("accent", "#ffffff");
     ctx.fillRect(14, y + h + 10, w - 28, 44);
   }
+  var RIBBON_GROUND = {
+    ribbon: { y: 80, height: 170 },
+    curtain: { y: 36, height: 250 },
+    /** Share of the door cell the glazing keeps, the entrance stands in the rest. */
+    doorCellGlazing: 0.62,
+    door: { x: BAY_PX * 0.64, width: 156, height: 244, bottom: 12, fanlight: false }
+  };
+  function ribbonGround(p, w, h, v) {
+    const { ctx } = p, band = RIBBON_GROUND[v.family === "curtain" ? "curtain" : "ribbon"];
+    if (v.kind !== "groundDoor") {
+      ribbon(p, w, band.y, band.height);
+      return;
+    }
+    ribbon(p, w * RIBBON_GROUND.doorCellGlazing, band.y, band.height);
+    const d = RIBBON_GROUND.door, y = h - d.bottom - d.height, leaf = (d.width - 24) / 2;
+    p.fill("ink", "#aeb4b6");
+    ctx.fillRect(d.x, y, d.width, d.height);
+    for (const x of [d.x + 8, d.x + 16 + leaf]) glassRect(p, x, y + 10, leaf, d.height - 26, 1);
+    p.fill("ink", "#e4e6e6");
+    for (const x of [d.x + leaf - 4, d.x + 24 + leaf]) ctx.fillRect(x, y + d.height * 0.42, 4, 54);
+    if (DOOR_RECESS) {
+      doorReveal(p, d.x - 4, y - 4, d.width + 8, d.x, y, d.width, y + d.height);
+      doorThreshold(p, d.x - 4, d.width + 8, y + d.height);
+    }
+  }
   var PAIR_WIDE = 0.62;
   var PAIR_GAP = 0.12;
   function pairLayout(w, ww) {
@@ -29940,10 +29965,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
         else if (v.trimDensity === "restrained") quietShopAt(p, w, h, v.kind);
         else if (v.kind === "groundShop") shopAt(p, w, h);
         else shopVariantAt(p, w, h, v.kind);
-      } else {
-        windowAt(p, w * 0.2, 80, 140, 140, { ...v, shape: "rect", archetype: "modern" });
-        if (v.kind === "groundDoor") doorAt(p, w * 0.62, h - 24, v);
-      }
+      } else ribbonGround(p, w, h, v);
     } else if (ground) {
       if (v.groundAssembly) {
         const row = canalGroundGeometry(v), door = v.kind === "groundDoor" || v.groundAssembly === "tall-side-entry";
