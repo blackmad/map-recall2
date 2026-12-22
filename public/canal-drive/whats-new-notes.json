@@ -3,6 +3,26 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Shop signs keep their & and apostrophes",
+      "text": "Shop signs used to drop the ampersand and the apostrophe, so Mamas & Tapas read MAMAS TAPAS and Froda's read FRODA S. The sign letters always had both marks. 548 names across the city get them back, such as Bang & Olufsen, Toni & Guy, Rag & Bone, Charlie's Kitchen and Lion's Head Brewery. Shops in the pre-built city change once it is rebuilt.",
+      "where": [
+        4.87332,
+        52.37476
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-sign-punctuation.jpg",
+          "alt": "The Mamas & Tapas sign before (top, MAMAS TAPAS) and after (bottom, MAMAS & TAPAS)",
+          "caption": "Hugo de Grootplein — Before (top) and after (bottom)",
+          "guard": {
+            "kind": "single",
+            "reason": "lettering only: one stacked before/after crop, since the pair guard cannot see a single '&'"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Artizara and Hiddenbody on De Clercqstraat",
       "text": "Two more De Clercqstraat shops get their names: Artizara, an oriental furniture and interiors shop at no. 111, and Hiddenbody at no. 121. Both were unnamed before.",
       "where": [

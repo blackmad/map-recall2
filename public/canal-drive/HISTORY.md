@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Shop signs keep their & and apostrophes (2026-12-22)
+
+`signWord` turned every character outside A-Z, 0-9 and space into a space, but the sign alphabet (retailLogos.ts
+GLYPH_CHARS) has had '&' and the apostrophe all along. So Mamas & Tapas read MAMAS TAPAS and Froda's FRODA S. signWord
+now keeps both (curly quotes fold to '), never starts or ends a word on '&', and `?signPunct=0` / SIGN_PUNCT=0 restores
+the old letters. Staged words were repaired without a rebuild (`scripts/retail-ground/sign-punctuation.ts`,
+`src/canalRecall/signPunctuation.ts`): a lone S after a word of two or more letters is a possessive (except stylised
+names, STYLISED_S: Balanz~S), and an '&' comes back where an FSQ place within 40 m has the name with it. 548 words:
+96 ampersands, the rest apostrophes. Note-fix words and the Ram's Roti pin follow. Baked world-v1 cells need the batch
+compile.
+
 ## De Clercqstraat 24-40: today's tenants (2026-12-22)
 
 David, on the new De Clercqstraat block: "a bunch of those businesses are gone". Read from the 2025-07-03 panoramas, David's
