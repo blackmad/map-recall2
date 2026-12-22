@@ -3,6 +3,64 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The row by Fort Negen is modelled",
+      "text": "Jan Evertsenstraat 7-41 was still a row of generic houses. It now has its own building: long bands of windows between pale brick, a deep canopy with sloping glass over the shops, dark red doors, and Fort Negen's sign standing on the canopy.",
+      "where": [
+        4.85735,
+        52.37121
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-fort-negen-row-before.jpg",
+          "alt": "Fort Negen in a row of generic brick houses, each with its own fascia",
+          "caption": "Jan Evertsenstraat 7-41 — Before",
+          "guard": {
+            "target": [
+              0,
+              0.2,
+              1,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-fort-negen-row-after.jpg",
+          "alt": "The same row as one building with a deep glass-topped canopy and Fort Negen's sign on it",
+          "caption": "Jan Evertsenstraat 7-41 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Ekoplaza on the Haarlemmerstraat corner",
+      "text": "The Ekoplaza at the corner of the Haarlemmerstraat had a plain white board with its name in generic capitals. It now has the real Ekoplaza front: the green leaf logo and the purple lettering in its own typeface.",
+      "where": [
+        4.88961,
+        52.381195
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-ekoplaza-haarlemmerstraat-before.jpg",
+          "alt": "The corner block with a plain white board lettered EKOPLAZA in grey capitals",
+          "caption": "Ekoplaza, Haarlemmerstraat — Before",
+          "guard": {
+            "target": [
+              0.72,
+              0.28,
+              0.28,
+              0.32
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-ekoplaza-haarlemmerstraat-after.jpg",
+          "alt": "The same corner with the Ekoplaza leaf logo and purple lettering on its board",
+          "caption": "Ekoplaza, Haarlemmerstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Kinkerstraat's arcades are open again",
       "text": "Four blocks on the Kinkerstraat had their shopfronts pressed flat against the street, where in reality you walk under the building to reach them. The HEMA block now stands on round blue-grey columns with the glass set back behind them and HEMA in red on the beam on both streets, and numbers 109-161, 173-225 and 227-263 have their covered walk back too.",
       "where": [
@@ -92,6 +150,71 @@
           "src": "whats-new/2026-12-22-evertsen-canopy-barbershop-after.jpg",
           "alt": "The row with its canopy, glass blocks and a sign for every shop",
           "caption": "By the barbershop — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Cycle paths keep their red to themselves",
+      "text": "At many junctions the red of a cycle path stuck out over the asphalt in spikes and lumps, as on the Kinkerstraat at the Nassaukade. The red now stops where the cycle path stops, and still runs on where the path crosses a side street.",
+      "where": [
+        4.87619,
+        52.36845
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-red-wedges-bike-kinkerstraat-1-before.jpg",
+          "alt": "A red spike sticks out into the road beside a small island",
+          "caption": "Kinkerstraat at the Nassaukade — Before",
+          "guard": {
+            "target": [
+              0.42,
+              0.64,
+              0.18,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-red-wedges-bike-kinkerstraat-1-after.jpg",
+          "alt": "The red ends on a clean line at the island",
+          "caption": "Kinkerstraat at the Nassaukade — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-red-wedges-bike-kinkerstraat-2-before.jpg",
+          "alt": "A block of red juts into the road past the island",
+          "caption": "The same corner, the other way — Before",
+          "guard": {
+            "target": [
+              0.42,
+              0.66,
+              0.2,
+              0.28
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-red-wedges-bike-kinkerstraat-2-after.jpg",
+          "alt": "The red stops between the two islands",
+          "caption": "The same corner, the other way — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-red-wedges-bike-rozengracht-before.jpg",
+          "alt": "A wide red wedge bulges into the road",
+          "caption": "Rozengracht at the Marnixstraat — Before",
+          "guard": {
+            "target": [
+              0.36,
+              0.6,
+              0.36,
+              0.38
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-red-wedges-bike-rozengracht-after.jpg",
+          "alt": "The cycle path has one straight edge",
+          "caption": "Rozengracht at the Marnixstraat — After"
         }
       ]
     },

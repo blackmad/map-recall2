@@ -28,7 +28,7 @@ test('the published shop extract carries every ride-note fix (re-run scripts/ret
   assert.equal(JSON.stringify(ext), before, 'applying the fixes again changed the extract');
   for (const f of NOTE_FIXES) {
     const r = ext.buildings[f.pand];
-    if (f.row) assert.deepEqual([ext.templates[r[0]], ext.names[f.pand]], [f.row.template, f.row.word], `${f.note} ${f.place}`);
+    if (f.row) assert.deepEqual([ext.templates[r[0]], r[3], ext.names[f.pand]], [f.row.template, f.row.word, f.row.word.startsWith('@') ? undefined : f.row.word], `${f.note} ${f.place}`);
     if (f.refine) assert.equal(ext.refine[f.pand], f.refine, f.note);
   }
 });

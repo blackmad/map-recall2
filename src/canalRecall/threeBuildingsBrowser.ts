@@ -95,7 +95,7 @@ import { cutMesh, disposeTiles, growTileSpheres } from './rendererShared/tiledGe
 import { finishTiles, type PlannedTile } from './ownGround/cellTiles.js';
 import { MotionEstimate, aheadRank, lookAheadEnabled } from './streamingLookAhead.js';
 import { activeViewPriority, viewRank } from './engine/viewPriority.js';
-import { nearRoomTiles, nearRoomsOn, ledPoint, roomLeadOn, ROOM_LEAD_M, CELL_ROOM_LEAD_M, PANE_SUFFIX, paneIdsOf, ROOM_TILE_ZOOM, roomTileOfFeature, ROOMS_PREFIX } from './nearRooms.js';
+import { nearRoomTiles, nearRoomsOn, ledPoint, roomLeadOn, ROOM_LEAD_M, CELL_ROOM_LEAD_M, PANE_SUFFIX, paneIdsOf, ROOM_TILE_ZOOM, roomTileOfFeature, ROOMS_PREFIX, roomFirstOn, ROOM_RANK_M, ROOM_RANK_OLD_M } from './nearRooms.js';
 import { layoutOnly, roomLayoutOn, TouchIndex } from './roomLayout.js';
 import { CELL_PANE_SUFFIX, CELL_ROOM_TILE_ZOOM, CELL_ROOMS_PREFIX, cellPaneIdsOf, cellRoomTileOfFeature, nearCellRoomTiles, shopCellRoomsOn, cellRoomCellsOn, cellRoomTilesOfFeature, cellPaneBase, cellPaneTileId } from './shopCellRooms.js';
 import { MODEL_FRONT_SUFFIX, modelFrontBase as boardBase } from './modelFronts.js';
@@ -2054,8 +2054,8 @@ export class ThreeBuildings {
     else if (key.startsWith(COARSE_PREFIX)) { box = coarseBoxOf(key); if (!box) return 0; }
     else if (key.startsWith('near:')) { zoom = this.detailZoom; tile = key.slice(5); }
     else if (key.startsWith(EXTRAS_PREFIX)) { zoom = this.detailZoom; tile = key.slice(EXTRAS_PREFIX.length); extra = 60; }
-    else if (key.startsWith(ROOMS_PREFIX)) { zoom = ROOM_TILE_ZOOM; tile = key.slice(ROOMS_PREFIX.length); extra = 40; }
-    else if (key.startsWith(CELL_ROOMS_PREFIX)) { zoom = CELL_ROOM_TILE_ZOOM; tile = key.slice(CELL_ROOMS_PREFIX.length); extra = 40; }
+    else if (key.startsWith(ROOMS_PREFIX)) { zoom = ROOM_TILE_ZOOM; tile = key.slice(ROOMS_PREFIX.length); extra = roomFirstOn() ? ROOM_RANK_M : ROOM_RANK_OLD_M; }
+    else if (key.startsWith(CELL_ROOMS_PREFIX)) { zoom = CELL_ROOM_TILE_ZOOM; tile = key.slice(CELL_ROOMS_PREFIX.length); extra = roomFirstOn() ? ROOM_RANK_M : ROOM_RANK_OLD_M; }
     else if (isNearBoatKey(key)) { zoom = NEAR_BOAT_ZOOM; tile = key.slice(BOAT_NEAR_PREFIX.length); extra = 20; }
     else if (key.startsWith(BOAT_PREFIX)) { tile = key.slice(BOAT_PREFIX.length); extra = 30; }
     else return 0;
