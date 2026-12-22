@@ -1,8 +1,14 @@
+// One side of a street in 180 degree pictures with a ruler, to read long hedges and garden walls from (front-notes.ts takes them):
+//
+//   npx tsx scripts/street-life/front-wide.ts <street-slug> <panorama numbers, comma separated> <R|L> <out.jpg>
+//
+// The numbers are those of artifacts/street-life/front-sheets/<street-slug>/panos.json (front-sheet.ts --street writes it).
+// 0 on the ruler is square to the street, minus is behind the camera's way of travel.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import sharp from 'sharp';
-import { panoramaThumbnailUrl } from '/home/user/map-recall2/scripts/panoramas/pick.ts';
-import { lngLatToRd } from '/home/user/map-recall2/src/canalRecall/facade/rdNew.ts';
-const [,, slug, list, side, out] = process.argv, dir = `/home/user/map-recall2/artifacts/street-life/front-sheets/${slug}`;
+import { panoramaThumbnailUrl } from '../panoramas/pick.ts';
+import { lngLatToRd } from '../../src/canalRecall/facade/rdNew.ts';
+const [,, slug, list, side, out] = process.argv, dir = `artifacts/street-life/front-sheets/${slug}`;
 const P = JSON.parse(readFileSync(`${dir}/panos.json`, 'utf8')); const S = side === 'L' ? -90 : 90;
 const rd = (p: any) => lngLatToRd(p.at) as any; const rows: Buffer[] = [];
 for (const n of list.split(',').map(Number)) {
