@@ -2432,13 +2432,13 @@
       "dateSource": "asset-update"
     },
     "de-papegaai": {
-      "updatedAt": "2026-12-22T12:17:33.144Z",
-      "version": "e9632ef0fbfc2eb5",
+      "updatedAt": "2026-12-22T21:33:38.685Z",
+      "version": "20a0b239945b4102",
       "dateSource": "asset-update"
     },
     "de-papegaai.lod2": {
-      "updatedAt": "2026-12-22T12:17:46.664Z",
-      "version": "3efb8c79a2a2cf17",
+      "updatedAt": "2026-12-22T21:34:24.373Z",
+      "version": "5ee63717c532f845",
       "dateSource": "asset-update"
     },
     "de-piramides": {
@@ -11957,18 +11957,18 @@
       "dateSource": "asset-update"
     },
     "stadsschouwburg": {
-      "updatedAt": "2026-12-22T12:07:11.524Z",
-      "version": "2ce875ac19bdd7c6",
+      "updatedAt": "2026-12-22T21:49:25.006Z",
+      "version": "87bbbc9adbe2d2b4",
       "dateSource": "asset-update"
     },
     "stadsschouwburg.lod1": {
-      "updatedAt": "2026-12-22T12:07:18.328Z",
-      "version": "32c4a08511e73b20",
+      "updatedAt": "2026-12-22T21:37:17.257Z",
+      "version": "ac183a721b4f56ad",
       "dateSource": "asset-update"
     },
     "stadsschouwburg.lod2": {
-      "updatedAt": "2026-12-22T12:07:23.380Z",
-      "version": "7ddb353e8efd4cb3",
+      "updatedAt": "2026-12-22T21:42:56.090Z",
+      "version": "44eedaa8303e4774",
       "dateSource": "asset-update"
     },
     "stationsplein-paviljoens": {
@@ -14257,8 +14257,8 @@
       "dateSource": "asset-update"
     },
     "de-papegaai.lod1": {
-      "updatedAt": "2026-12-22T12:17:43.316Z",
-      "version": "b6eaf7549b68fc11",
+      "updatedAt": "2026-12-22T21:33:54.305Z",
+      "version": "a7cb04bfc9bc5f09",
       "dateSource": "asset-update"
     },
     "paradiso.lod1": {

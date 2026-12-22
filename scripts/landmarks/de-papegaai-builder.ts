@@ -117,4 +117,9 @@ export function buildDePapegaai(b: BuildingTools) {
   for (const [p, q] of [[E1, W1], [W2, E2]] as const) { const w = new Front(b, p, q); w.run([[0, EAVE - 0.35], [0.12, EAVE - 0.35], [0.3, EAVE - 0.08], [0.3, EAVE + 0.02], [0, EAVE + 0.02]], 0, w.len, 'stone'); }
   // low sacristy buildings at the west end
   const west: P2[] = [[-13.0, -2.0], [-22.47, 1.49], [-20.65, 6.84], [-22.0, 11.5], [-18.78, 14.89], [-11.5, 12.2]]; wallOf(west, 13.4, 'brick'); roof(b, west.map(([x, z]) => [x, 13.4, z]), 'slate');
+  // three lower back wings, seen only over the roofs (3DBAG: 7.7, 9 and 11.9 m)
+  const wing = (r: P2[], y: number) => { wallOf(r, y, 'brick'); roof(b, r.map(([x, z]) => [x, y, z]), 'slate'); };
+  wing([[-5.3, -1.4], [-8.0, -9.0], [-13.4, -6.97], [-11.4, -1.0]], 7.7);
+  wing([[-21.0, 13.3], [-18.6, 14.7], [-16.8, 19.9], [-12.0, 18.0], [-13.6, 12.3]], 9.0);
+  wing([[-13.0, 14.6], [-12.0, 18.0], [-4.4, 14.9], [-5.3, 11.6], [-12.0, 12.0]], 11.9);
 }

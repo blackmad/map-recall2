@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The Rabozaal's missing front",
+      "text": "The dark concert hall behind the Stadsschouwburg was missing its front part, the wide block with a row of windows that stands over the corner of the Melkweg. It is there now, with the lower wing beside it.",
+      "where": [
+        4.88105,
+        52.3653
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-rabozaal-before.jpg",
+          "alt": "The dark tower of the Rabozaal at the end of the Lijnbaansgracht with an empty corner beside it",
+          "caption": "Lijnbaansgracht — Before",
+          "guard": {
+            "target": [
+              0.42,
+              0.1,
+              0.24,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-rabozaal-after.jpg",
+          "alt": "The same view with a wider dark block in front of the tower, a row of windows and a lower wing",
+          "caption": "Lijnbaansgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Every window above a shop is back",
       "text": "Many houses with a shop on the ground floor had lost the last window of each floor above it: only the white frame was left on the wall. The windows are there again, on more than half of the shop houses in the centre.",
       "where": [
