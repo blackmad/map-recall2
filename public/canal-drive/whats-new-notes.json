@@ -3,6 +3,55 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "No casino on Reguliersbreestraat",
+      "text": "Reguliersbreestraat 11 drew a black Flash Casino front. Its last listing is from April 2024, and the June 2025 street photo shows a plain wooden shopfront with no sign. It now shows an empty shop.",
+      "where": [
+        4.893934,
+        52.366892
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-flash-casino-before.jpg",
+          "alt": "A black Flash Casino front on Reguliersbreestraat",
+          "caption": "Reguliersbreestraat 11 — Before",
+          "guard": {
+            "target": [
+              0.33,
+              0.3,
+              0.17,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-flash-casino-after.jpg",
+          "alt": "The same front drawn as an empty shop",
+          "caption": "Reguliersbreestraat 11 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Shop signs keep their & and apostrophes",
+      "text": "Shop signs used to drop the ampersand and the apostrophe, so Mamas & Tapas read MAMAS TAPAS and Froda's read FRODA S. The sign letters always had both marks. 548 names across the city get them back, such as Bang & Olufsen, Toni & Guy, Rag & Bone, Charlie's Kitchen and Lion's Head Brewery. Shops in the pre-built city change once it is rebuilt.",
+      "where": [
+        4.87332,
+        52.37476
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-sign-punctuation.jpg",
+          "alt": "The Mamas & Tapas sign before (top, MAMAS TAPAS) and after (bottom, MAMAS & TAPAS)",
+          "caption": "Hugo de Grootplein — Before (top) and after (bottom)",
+          "guard": {
+            "kind": "single",
+            "reason": "lettering only: one stacked before/after crop, since the pair guard cannot see a single '&'"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Artizara and Hiddenbody on De Clercqstraat",
       "text": "Two more De Clercqstraat shops get their names: Artizara, an oriental furniture and interiors shop at no. 111, and Hiddenbody at no. 121. Both were unnamed before.",
       "where": [

@@ -398,16 +398,28 @@ export const signText = (word: string): string => ownWords(word.split(/\s+/).fil
 export function boardWord(look: TemplateLook, word: string | undefined, ownWord?: boolean): string | undefined {
   return look.word === 'name' || (ownWord && word) ? (word ? signText(word) : word) : look.word;
 }
-/** The lettering for a POI's name on a fascia: the block-letter alphabet's characters only (A-Z, 0-9, space), accents
- *  folded, generic words ("Coffeeshop", "Café") dropped, at most 14 characters; '' when nothing is left. */
+/** The lettering for a POI's name on a fascia: the sign alphabet's characters only (A-Z, 0-9, '&', the apostrophe and
+ *  space; retailLogos.ts GLYPH_CHARS), accents folded, generic words ("Coffeeshop", "Café") dropped, at most 14
+ *  characters; '' when nothing is left. `?signPunct=0` drops '&' and the apostrophe as before (MAMAS TAPAS, FRODA S). */
 export function signWord(name: string): string {
-  const folded = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9 ]+/g, ' ');
+  const keep = signPunctOn() ? /[^A-Z0-9 &']+/g : /[^A-Z0-9 ]+/g;
+  const folded = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019\u02bc`´]/g, "'").toUpperCase().replace(keep, ' ')
+    .replace(/(^|\s)'+|'+(?=\s|$)/g, '$1');
   const all = folded.split(/\s+/).filter(w => w && !/^(COFFEESHOP|COFFEE|SHOP|CAFE|EETCAFE|AMSTERDAM|BV|THE|DE|HET)$/.test(w));
   // Round 3b: a trade word (Bakkerij Verhagen, Keurslagerij Pouw) gives way to the business's own name when there is one;
   // a name that is only the trade keeps it.
   const words = ownWords(all);
+  while (words[0] === '&') words.shift();
   let out = '';
   for (const w of words) { const next = out ? `${out} ${w}` : w; if (next.length > 14) break; out = next; }
-  return out || (words[0] ?? '').slice(0, 14);
+  // A name cut after its '&' (or one that is only '&') never ends on it: HOLLAND & BARRETT is never HOLLAND &.
+  out = out.replace(/(^|\s)&$/, '').trim();
+  return out || (words.find(w => w !== '&') ?? '').slice(0, 14);
+}
+/** `?signPunct=0` / SIGN_PUNCT=0: sign words drop '&' and the apostrophe, as before 2026-12-22. */
+export function signPunctOn(): boolean {
+  const g = globalThis as { __canalRecallSignPunct?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallSignPunct === 'boolean') return g.__canalRecallSignPunct;
+  return !/[?&]signPunct=0\b/.test(g.location?.search ?? '') && g.process?.env?.SIGN_PUNCT !== '0';
 }
 
