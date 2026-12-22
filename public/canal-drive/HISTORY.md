@@ -1,5 +1,26 @@
 # Canal Recall — what is built
 
+## Buildings with a road through them are one building again (2026-12-22)
+
+Started as "Ten Katestraat 73-99 draws brown, the photo is charcoal". The cause was not that house.
+
+- **Cause.** A pand a road runs through is stored in the tiles as pieces (`passage:<pand>:n`), as are towers on a podium (`tower:`) and pands cut in
+  measured parts (`part:`): 589 buildings on the ride map. The construction year, the row's brick, the measured roof and every pick by lot were looked
+  up by the piece's id, which no table knows. So none of the 589 had a year, and 312 of the 466 with more than one piece drew more than one wall
+  colour: one left of the road, another right of it, a third over it.
+- **Fix.** `src/canalRecall/splitPands.ts`: a piece answers to its building (`wholePandId`) wherever something is known of or drawn by lot for the
+  building; it keeps its own id for hiding and picking. The tile enricher stamps the whole building's middle and floor area on each piece
+  (`stampPandPieces`), because the measured wall pool and the housing/office guess look at those. The deck over a passage takes its house's style, and a
+  piece the industrial table leaves out is what its named pieces agree on.
+- **Counts.** With a year: 0 -> 539 of 589 (the rest have none on file). More than one colour: 312 -> 13 of 466. Ten Katestraat 73-99 (2006) drew charcoal
+  as soon as its year arrived.
+- **Read from photos.** One colour is not yet the right colour: Hollandia Kattenburg went from four colours to brown brick, and it is white plaster. So
+  the 210 of these buildings in the city from after 1945 were photographed at their passage and read by eye: 165 have their wall in
+  `modern-pand-wall-corrections.json`, each with its panorama; 45 were too dark, overexposed or hidden. The 107 older ones keep their period's brick.
+- **Left.** Five of the 13 straddle a tile edge, and the facts tile next door does not name them; the others are large new-build blocks.
+- A piece takes its roof's colour, not its furniture: the placements count from the whole outline's first vertex.
+- Shows only after `npm run world:compile`.
+
 ## Waterlooplein's market sheds; Reigersbos, Tussen Meer and Weesp (2026-12-22)
 
 - **The sheds** (`markets/waterlooSheds.ts`). BAG has the 28 steel boxes of 2022 as buildings without a use, so the tiles drew four grey or brick

@@ -84,6 +84,7 @@ import { terraceSeedOf, withTerraceSeeds } from './terraceRows.js';
 import { kitRoofEdge, lipMinAreaM2 } from './roofs/roofEdge.js';
 import { bikeFromCode } from './retailBikes.js';
 import { postwarExtraIds, type PostwarKit } from './postwarKit/kit.js';
+import { pandAreaOf, pandAtOf, wholePandId } from './splitPands.js';
 
 /** The Building look: photo for every player (look/palette.ts, #405). */
 export type { BuildingLook };
@@ -352,11 +353,11 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   // Design units (`?designUnits=1`, designUnits/draw.ts): a segment member hashes every per-building prior on its
   // segment's seed and lays its bays out on its slice of the segment's frontage. Absent: `sid` is the pand id.
   // Post-war terraces outside the profiled buurten (`?terraceRows=1`, terraceRows.ts): the row's seed. Absent: the pand id.
-  const design = designUnitOf(p), sid = design ? design.seed : terraceSeedOf(p) ?? id;
+  const design = designUnitOf(p), pandId = wholePandId(p), sid = design ? design.seed : terraceSeedOf(p) ?? pandId;
   let building: MeshBuilding;
   let archetype: string | undefined, plain: number, roofBase: number, layout: FacadeStyle, profileWall: string | undefined, spandrelAccent: string | undefined, quietGround: number | undefined, postwar: PostwarKit | undefined;
   const year = p.constructionYear === null || p.constructionYear === undefined || !Number.isFinite(Number(p.constructionYear)) ? null : Number(p.constructionYear);
-  const at = polygons[0]?.[0]?.[0];
+  const pandAt = pandAtOf(p), at = pandAt ?? polygons[0]?.[0]?.[0];
   const profile = at ? buurtProfileAt(at[0], at[1]) : null;
   // House rows (lane R): a series member's bay preset is the series' (one preset per series, seeded by its id).
   // The series' look (rowLook): its year, cornice line and bays per front, and no positional pool draw.
@@ -367,8 +368,8 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   // A house with its own spec wall (houseSpec/decorate.ts specRecipe.wallHex) keeps drawing it, as today: no run.
   const wallRun = wallRunsOn() && !rowLook && !design && !specRecipeOf(p)?.wallHex ? wallRunOf(p) : null;
   const bay = bayLookFor(rowLook?.seed ?? (typeof p.rowSeries === 'string' ? p.rowSeries : sid), lookYear, rowLook?.heightM ?? (Number(p.height) || heightM), look as Look, shopfrontOf(p) ?? 'quiet', undefined, periodWallOf(p), rowLook ? null : profile,
-    lookYear !== null && lookYear >= 1945 ? { footprintM2: footprintAreaM2(feature.geometry), buildingType: typeof p.buildingType === 'string' ? p.buildingType : p.industrial === 'office' ? 'office' : null, at: at ? [at[0], at[1]] as const : undefined } : undefined,
-    design?.look || design?.bays ? { ...design.look, ...(design.bays ? { bays: design.bays } : {}), ...specLookOf(p) } : specLookOf(p), rowLook ? undefined : design ? design.at : poolPointOf(polygons, at), rowLook || design ? null : id, wallRun,
+    lookYear !== null && lookYear >= 1945 ? { footprintM2: pandAreaOf(p) ?? footprintAreaM2(feature.geometry), buildingType: typeof p.buildingType === 'string' ? p.buildingType : p.industrial === 'office' ? 'office' : null, at: at ? [at[0], at[1]] as const : undefined } : undefined,
+    design?.look || design?.bays ? { ...design.look, ...(design.bays ? { bays: design.bays } : {}), ...specLookOf(p) } : specLookOf(p), rowLook ? undefined : design ? design.at : pandAt ?? poolPointOf(polygons, at), rowLook || design ? null : pandId, wallRun,
     // Lane C: kit walls, hand-modelled fronts, the large tier and HouseSpec pands keep their draw under ?c19Windows / ?brickTone.
     !!(p.kitWall || p.frontCarrier || p.largeTier || p.specRecipe || p.houseSpec),
     // Lane C pass 4c: what the HouseSpec front states about its windows (houseSpec/decorate.ts stamps it only with the flags on).
@@ -547,7 +548,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
     const rects = (p.frontGlass as unknown[]).filter((r): r is SpecGlassStamp => Array.isArray(r) && r.length === 6 && r.every(Number.isFinite));
     if (rects.length) building.specGlass = { rects, template: (own ?? PAINTED_TEMPLATE[p.shopKind as ShopKind] ?? 'famGoods') as RetailTemplate, word: p.frontCarrier, ...(typeof p.frontGlassHex === 'string' && /^#[0-9a-f]{6}$/i.test(p.frontGlassHex) ? { glassHex: p.frontGlassHex } : {}) };
   }
-  if (p.largeTier && typeof p.facade === 'string') { const q = applyLargeTier(building, p, look, id); if (quietRun) quietRun = q; }
+  if (p.largeTier && typeof p.facade === 'string') { const q = applyLargeTier(building, p, look, pandId); if (quietRun) quietRun = q; }
   if (typeof p.facade !== 'string' || !p.facadeStyle) {
     // No facade (a shed, a landmark part, a building with no style or colour): bare walls in its mapped colour.
     building.bare = true;
@@ -619,13 +620,13 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   } else if (industrial === 'tank' || industrial === 'silo' || industrial === 'shed' || industrial === 'works') {
     const cells = look, tone = (hex: string) => hex;
     building.bare = true; building.plainWalls = false;
-    building.wallHex = sourcedWall ?? tone(industrialWallHex(id, industrial));
+    building.wallHex = sourcedWall ?? tone(industrialWallHex(pandId, industrial));
     const surface = (industrial === 'shed' || industrial === 'works') && flatRoofSurfaceEnabled() ? flatRoofSurfaceLayer() : null;
     building.plainLayer = surface ?? roofBase + 3;
     building.layers = undefined; building.groundHex = undefined; building.openings = undefined; building.parapetM = undefined; building.layoutScale = undefined;
     building.shop = false; building.shopfront = false; building.signature = undefined; building.chain = undefined; building.retailFront = undefined;
     if (industrial === 'tank') { building.roof = undefined; building.flatRoof = undefined; building.measuredRoof = undefined; }
-    building.industrial = industrialMeshSpec(id, industrial, heightM - minHeightM, footprintAreaM2(feature.geometry), tone);
+    building.industrial = industrialMeshSpec(pandId, industrial, heightM - minHeightM, footprintAreaM2(feature.geometry), tone);
   }
   // Facade extras for every faced building.
   // Never on a landmark kit's walls: church hosts drew hoist beams and stray strips (user 2026-10-03).
@@ -669,6 +670,8 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
         ...(postwar.erkerCount ? { erkerCount: postwar.erkerCount, erkerPlan: postwar.erkerPlan } : {}), ...(postwar.stair ? { stair: postwar.stair, stairCount: postwar.stairCount ?? 1 } : {}), ...(postwar.faceBearing !== undefined ? { faceBearing: postwar.faceBearing } : {}) };
     }
   }
+  // A piece of a building (splitPands.ts): the tone, the cell variant and the extras are drawn once for the building.
+  if (pandId !== id && !design) building.seed = pandId;
   if (design) { building.seed = design.seed; building.designSlice = { fromM: design.fromM, toM: design.toM, moduleM: design.moduleM }; if (design.bays) building.designBays = design.bays; if (design.bayPitchM) building.designPitchM = design.bayPitchM; }
   if (Array.isArray(p.registerForce) && p.registerForce.length && building.extras) building.registerForce = p.registerForce as string[];
   // A spec-stated stoop (houseSpec/decorate.ts specStoop, K-stoep #360): the extras draw it typed, first, on the door
