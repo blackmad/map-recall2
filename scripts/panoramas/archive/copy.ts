@@ -28,7 +28,7 @@ let stopping = false;
 for (const s of ['SIGINT', 'SIGTERM'] as const) process.on(s, () => { console.log('stopping after the images in flight'); stopping = true; });
 
 const rate = num('rate', 3), parallel = num('parallel', 2), MAX_FAILURES = 20, MIN_FREE_BYTES = 50e9;
-let next = 0, failuresInARow = 0;
+let next = 0, failuresInARow = 0, limited = 0, serverErrors = 0;
 /** null: the server says the thing does not exist. */
 async function get(url: string): Promise<Buffer | null> {
   for (let attempt = 0; ; attempt++) {
@@ -38,6 +38,8 @@ async function get(url: string): Promise<Buffer | null> {
     try {
       const res = await fetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(90_000) });
       if (res.status === 404) { failuresInARow = 0; return null; }
+      if (res.status === 429) { limited++; console.log(`${new Date().toISOString()} rate limited (429), retry-after ${res.headers.get('retry-after') ?? 'not given'}`); }
+      else if (!res.ok) { serverErrors++; console.log(`${new Date().toISOString()} HTTP ${res.status}`); }
       if (!res.ok) { wait = Math.max(wait, Math.min(Number(res.headers.get('retry-after')) || 0, 600) * 1000); throw new Error(`HTTP ${res.status}`); }
       const b = Buffer.from(await res.arrayBuffer()), length = Number(res.headers.get('content-length'));
       if (length && !res.headers.get('content-encoding') && b.length !== length) throw new Error(`${b.length} of ${length} bytes`);
@@ -145,7 +147,7 @@ async function copy(db: DatabaseSync, dir: string) {
       w.add(batch); pending.set(y, []);
     }
   };
-  const line = () => { const s = (Date.now() - t0) / 1000; return `${web} downloaded (${(webBytes / 1e9).toFixed(2)} GB, ${(web / s).toFixed(2)}/s, ${(webBytes / 1e6 / s).toFixed(1)} MB/s), ${reused} from the cache, ${missing} not on the server, ${failed} failed`; };
+  const line = () => { const s = (Date.now() - t0) / 1000; return `${web} downloaded (${(webBytes / 1e9).toFixed(2)} GB, ${(web / s).toFixed(2)}/s, ${(webBytes / 1e6 / s).toFixed(1)} MB/s), ${reused} from the cache, ${missing} not on the server, ${failed} failed, ${limited} rate limited, ${serverErrors} other HTTP errors`; };
   while (!stopping) {
     const todo = db.prepare("SELECT w.path, w.size, p.year FROM want w JOIN pano p USING(path) WHERE w.status='todo' ORDER BY w.ord LIMIT 200").all() as { path: string; size: Size; year: number }[];
     if (!todo.length) break;
