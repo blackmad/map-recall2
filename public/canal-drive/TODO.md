@@ -619,6 +619,9 @@ All 191 open notes are triaged by screenshot (lane per note, what is visible, la
 - **Riding.** 48c3a4fe needs the BGT class of a 4 m strip (PDOK); 3364e549 waits on lane 0 (A10 over Heemstedestraat);
   Cmd-K street rows say only "street".
   Condomerie beside its photo (2026-12-22): the hanging yellow sign is missing and the window displays are plain blocks; The Stroopist next door is black, its front is pale yellow.
+- **Shop signs cut mid-name.** `signWord` (retailTemplates.ts) stops at 14 letters, so 177 signs (147 buildings, 30 more units) end on a joining
+  word: BOEKHANDEL VAN, KINGDOM OF, WINEKITCHEN AT. The full names are in `shops/index.json`. Build on PR 611, which changes the same function.
+  Nameless fronts: 311 of 856 stay blank on purpose (no photo, shut or unreadable); 2e84186e (Amstelstraat 31) and 2249e5e6 (Overtoom 439) are two.
 - **Custom models.** David's order is in `poi-work-queue.json` (`order`: 1 signature shopfronts, 2 Hirschgebouw, 3 neighbourhood
   landmarks, 4 institutional, 5 odd areas, 6 violin-case statue). Done 2026-12-17: Dijkman Muziek (new GLB), Condomerie
   front, Stubbe's Haring stall detail. Dr. Falafel done the same day (kiosk kit: clear glass, room, outline

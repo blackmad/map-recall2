@@ -92,4 +92,5 @@ export const NAMELESS_FIXES: readonly NoteFix[] = [
   { note: 'nameless-20261222', place: "Overtoom 215", pand: P('012237246'), why: "sign kindercentrum; panorama 2025-07-31", row: { template: 'famHoreca', word: "FANTASIELAND" }, refine: 'daycare' },
   { note: 'nameless-20261222', place: "Zeilstraat 35", pand: P('012237379'), why: "sign La Boite Specials, the third shopfront of the children's shop at nos. 29-33; panorama 2025-07-15", row: { template: 'kidsClothes', word: "LA BOITE" } },
   { note: 'nameless-20261222', place: "Vijzelstraat 73", pand: P('012253952'), why: "sign; panorama 2025-06-19", row: { template: 'hotel', word: "DREAM HOTEL" } },
+  { note: 'd4c6f05d', place: "Oudezijds Achterburgwal 120", pand: P('012171242'), why: "sign Hotel Heart of Amsterdam; the listing's name was cut at its city word", row: { template: 'hotel', word: "HEART OF AMSTERDAM" } },
 ];
