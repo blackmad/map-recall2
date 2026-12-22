@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Plants and benches along the Van Houweningenstraat",
+      "text": "The pots, shrubs, climbing plants, benches and scooters on the Van Houweningenstraat now stand where they stood on the 2024 street photos. It is the first street to get them.",
+      "where": [
+        4.87104,
+        52.37342
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-front-plants-before.jpg",
+          "alt": "Van Houweningenstraat before: bare pavement in front of the houses",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-front-plants-after.jpg",
+          "alt": "Van Houweningenstraat after: pots, shrubs, a climber and a scooter along the houses",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The real climbing frame in the Westerpark",
       "text": "The round climbing frame on its blue circle and the eighteen concrete stepping stones along the path stand where they really are, each at its own height.",
       "where": [
