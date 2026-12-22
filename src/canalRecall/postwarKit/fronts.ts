@@ -1,0 +1,203 @@
+/**
+ * What the street fronts of generated flats built 1945-1984 carry (lane post-war housing, 2026-12-22): balcony stacks with
+ * panel or bar fronts, pale floor bands and coloured panels under the windows. `?postwarFronts=0` restores the earlier dice.
+ *
+ * Shares from the 106 fronts read on city panoramas (scripts/postwar-fronts/readings.json; seeded sample):
+ *
+ *                      flats 1945-64 (43)   1965-74 (11)   1975-84 (21)   low rows (31)
+ *   balconies          27, 3 of them french      9, 2          14, 1           3, all french
+ *   panel fronts       6 of 24                   6 of 7        7 of 12
+ *   pale floor bands   4                         3             11              3
+ *   panels             7                         2             10              11
+ *
+ * The dice before gave half the post-war walls one narrow centred stack with thin bars, one wall in five full-width access
+ * decks, one in four bright flower boxes, and 40 % floor bands whatever the year. One draw per block (the seed of its
+ * windows, look/postwarWindows.ts), so a development shares one front. A balcony read off a photo (`readBalconies`), the
+ * 1965+ kit's read and every described front keep their own.
+ */
+import type { ExtraContext, ExtraSink, WallComponent } from '../facadeExtraCore.js';
+import { doorSpan, drawClearBand, shadeHex, storeyZ, windowSpans } from '../facadeOrnaments.js';
+import { hashSeed } from '../wallBays.js';
+
+type FlagGlobals = { __canalRecallPostwarFronts?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+export const POSTWAR_FRONTS_DEFAULT: boolean = true;
+/** `?postwarFronts=0|1`, else globalThis `__canalRecallPostwarFronts`, else env POSTWAR_FRONTS, else the default. */
+export function postwarFrontsOn(search?: string): boolean {
+  try {
+    const g = globalThis as FlagGlobals;
+    const q = search ?? g.location?.search;
+    if (q) { const v = new URLSearchParams(q).get('postwarFronts'); if (v !== null && v !== '') return v !== '0'; }
+    if (search === undefined && typeof g.__canalRecallPostwarFronts === 'boolean') return g.__canalRecallPostwarFronts;
+    const e = search === undefined ? g.process?.env?.POSTWAR_FRONTS : undefined;
+    return e === undefined || e === '' ? POSTWAR_FRONTS_DEFAULT : e !== '0';
+  } catch { return POSTWAR_FRONTS_DEFAULT; }
+}
+
+export type PostwarFront = {
+  /** The stacks: standing free on their slabs, or between side walls as a loggia reads; `deck` a balustrade the length of every storey. */
+  balcony?: 'slab' | 'framed' | 'deck'; front?: 'bars' | 'panel'; frontHex?: string;
+  bands?: true; panelHex?: string;
+};
+type Shares = { balcony: number; panelFront: number; bands: number; panels: number };
+/** Shares of the read fronts; french balconies (a rail on a window) are not a stack and are left out. */
+export const FRONT_SHARES: Readonly<Record<'flat-1945' | 'flat-1965' | 'flat-1975' | 'row', Shares>> = {
+  'flat-1945': { balcony: 24 / 43, panelFront: 6 / 24, bands: 4 / 43, panels: 7 / 43 },
+  'flat-1965': { balcony: 7 / 11, panelFront: 6 / 7, bands: 3 / 11, panels: 2 / 11 },
+  'flat-1975': { balcony: 13 / 21, panelFront: 7 / 12, bands: 11 / 21, panels: 10 / 21 },
+  row: { balcony: 0, panelFront: 0, bands: 3 / 31, panels: 11 / 31 },
+};
+const PANEL_FRONTS = ['#e4e2da', '#e4e2da', '#c9cdca', '#8d9ea6', '#6f8f86', '#5f7f9a'] as const;
+const BAR_FRONTS = ['#3a3f42', '#3a3f42', '#e9e7e0', '#4f6b5e'] as const;
+const PANELS = ['#e6e3da', '#e6e3da', '#c3c8c8', '#8ea3b0', '#7d98a0', '#b9ad8a'] as const;
+
+/** The longest straight wall of a footprint ([lng, lat] rings), metres. */
+export function longestWallM(polygons: readonly number[][][][]): number {
+  let most = 0;
+  for (const polygon of polygons) for (const ring of polygon) for (let i = 1; i < ring.length; i++) {
+    const [a, b] = [ring[i - 1], ring[i]], kx = 111320 * Math.cos(a[1] * Math.PI / 180);
+    most = Math.max(most, Math.hypot((b[0] - a[0]) * kx, (b[1] - a[1]) * 110540));
+  }
+  return most;
+}
+
+/** A block's front, or an empty one: nothing to add, and the dice stay off. `storeys` counts the ground storey;
+ *  `longSlab`: the pand has a street wall of DECK.lengthM. */
+export function postwarFrontFor(year: number, storeys: number, blockSeed: string, longSlab = false): PostwarFront {
+  const kind = storeys < 3 ? 'row' : year < 1965 ? 'flat-1945' : year < 1975 ? 'flat-1965' : 'flat-1975', p = FRONT_SHARES[kind];
+  const draw = (salt: string) => (hashSeed(`${salt}|${blockSeed}`) >>> 5) % 10000 / 10000;
+  const of = <T>(list: readonly T[], salt: string) => list[(hashSeed(`${salt}|${blockSeed}`) >>> 9) % list.length];
+  const out: PostwarFront = {};
+  if (draw('balcony') < p.balcony) {
+    out.front = draw('front') < p.panelFront ? 'panel' : 'bars';
+    // 21 loggias to 16 slab balconies were read.
+    out.balcony = draw('loggia') < 21 / 37 ? 'framed' : 'slab';
+    out.frontHex = of(out.front === 'panel' ? PANEL_FRONTS : BAR_FRONTS, 'front-hex');
+  }
+  // The stated length is the wall's (balconyStacks): a shorter wall of the same block takes stacks.
+  if (storeys >= DECK.storeys && kind !== 'row' && longSlab) { out.balcony = 'deck'; out.front = 'panel'; out.frontHex = of(PANEL_FRONTS, 'front-hex'); }
+  if (draw('bands') < p.bands) out.bands = true;
+  if (draw('panels') < p.panels) out.panelHex = of(PANELS, 'panel-hex');
+  return out;
+}
+
+/** A long slab of six storeys or more: both in the sample (1958 and 1972) carry a balustrade the length of every storey. */
+export const DECK = { storeys: 6, lengthM: 35, depth: 1.2 } as const;
+export const STACK = { halfW: 1.45, depth: 1.1, framedDepth: 0.75, slab: 0.16, rail: 1.0, bars: 9, maxStacks: 6, maxStoreys: 8, trisPerFloor: 68 } as const;
+const SLAB_HEX = '#cfccc3', FRAME_HEX = '#efece4', GLASS_HEX = '#5d6f7c';
+
+/**
+ * The window axes that carry a stack: either side of the stair door, as a portiek flat has them, and again every five axes;
+ * a wall of three or four axes has one, a narrower one none. Never the first or last axis of a wall that has others. A wall
+ * with more than `most` spreads its pairs further apart, so a long front is never dressed at one end only.
+ */
+export function stackAxes(count: number, doorAxis: number | null, most: number = STACK.maxStacks): number[] {
+  if (count < 3) return [];
+  const door = doorAxis ?? Math.floor(count / 2), inner = (i: number) => i > 0 && i < count - 1;
+  if (count < 5) return [[door + 1, door - 1, 1].find(inner) ?? 1];
+  for (let every = 5; ; every += 5) {
+    const out: number[] = [];
+    for (let i = 1; i < count - 1; i++) { const m = (((i - door) % every) + every) % every; if (m === 1 || m === every - 1) out.push(i); }
+    if (out.length <= Math.max(2, most)) return out;
+  }
+}
+
+function balconyStacks(c: ExtraContext, s: ExtraSink): void {
+  const front = c.postwarFront;
+  if (!front?.balcony || !front.frontHex || c.readBalconies || c.layout.storeys < 2) return;
+  const row = windowSpans(c, 0).sort((a, b) => a.x - b.x), door = doorSpan(c);
+  const doorAxis = door && row.length ? row.reduce((best, w, i) => Math.abs(w.x - door.x) < Math.abs(row[best].x - door.x) ? i : best, 0) : null;
+  const floors = Math.min(STACK.maxStoreys, c.layout.storeys);
+  if (front.balcony === 'deck' && c.f.len >= DECK.lengthM) {
+    for (let k = 0; k < c.layout.storeys; k++) {
+      const z = storeyZ(c, k);
+      if (z + STACK.rail > c.top - 0.2 || s.room() < 24) break;
+      s.box(c.f, 0.15, c.f.len - 0.15, 0, DECK.depth, z - STACK.slab, z, SLAB_HEX, true);
+      s.box(c.f, 0.15, c.f.len - 0.15, DECK.depth - 0.06, DECK.depth, z + 0.06, z + STACK.rail, front.frontHex, true, true);
+    }
+    return;
+  }
+  const most = Math.min(STACK.maxStacks, Math.floor(s.room() / (floors * STACK.trisPerFloor + 40)));
+  if (most < 1) return;
+  const framed = front.balcony === 'framed', depth = framed ? STACK.framedDepth : STACK.depth;
+  const back = shadeHex(c.wallHex, 0.62);
+  for (const axis of stackAxes(row.length, doorAxis, most)) {
+    const x = row[axis].x, gap = Math.min(x - row[axis - 1].x - row[axis - 1].hw, row[axis + 1].x - row[axis + 1].hw - x);
+    // The stack keeps clear of the windows either side of it.
+    const half = Math.min(STACK.halfW, gap - 0.08);
+    if (half < row[axis].hw + 0.1) continue;
+    const a0 = x - half, a1 = x + half;
+    if (a0 < 0.1 || a1 > c.f.len - 0.1) continue;
+    // Whole stacks only: a budget that runs out leaves the last ones off, never a stack without its upper floors.
+    if (s.room() < floors * STACK.trisPerFloor + 40) return;
+    let topZ = 0;
+    for (let k = 0; k < floors; k++) {
+      const w = windowSpans(c, k).find(q => Math.abs(q.x - x) < 0.001), deck = storeyZ(c, k) + 0.04, rail = deck + STACK.rail;
+      const ceiling = Math.min(deck + c.layout.storeyM - STACK.slab, c.top - 0.25);
+      if (!w || rail + 0.3 > ceiling) break;
+      s.begin();
+      s.box(c.f, a0, a1, 0, depth, deck - STACK.slab, deck, SLAB_HEX, true);
+      if (framed) {
+        // The shaded wall behind, round the window: a loggia's depth without cutting the wall.
+        s.strip(c.f, a0, w.x - w.hw, 0.012, deck, ceiling, back, 0.004);
+        s.strip(c.f, w.x + w.hw, a1, 0.012, deck, ceiling, back, 0.004);
+        if (ceiling > w.z1 + 0.02) s.strip(c.f, w.x - w.hw, w.x + w.hw, 0.012, w.z1, ceiling, back, 0.004);
+      }
+      // The access door: the window's glass carried down to the deck, in its white frame.
+      const l = w.x - w.hw, r = w.x + w.hw, sill = Math.min(w.z0 + 0.03, w.z1 - 0.04);
+      if (sill > deck + 0.1) {
+        s.strip(c.f, l, r, 0.014, deck + 0.02, sill, FRAME_HEX, 0.006);
+        s.strip(c.f, l + 0.08, w.x - 0.04, 0.022, deck + 0.1, sill - 0.05, GLASS_HEX, 0.006);
+        s.strip(c.f, w.x + 0.04, r - 0.08, 0.022, deck + 0.1, sill - 0.05, GLASS_HEX, 0.006);
+      }
+      const side = (at: number, sign: number) => ({ x0: c.f.x0 + c.f.ux * at, y0: c.f.y0 + c.f.uy * at, ux: c.f.nx, uy: c.f.ny, nx: c.f.ux * sign, ny: c.f.uy * sign, len: depth });
+      if (front.front === 'panel') s.box(c.f, a0, a1, depth - 0.05, depth, deck + 0.06, rail, front.frontHex, true, true);
+      else {
+        s.box(c.f, a0, a1, depth - 0.05, depth, rail - 0.06, rail, front.frontHex, true, true);
+        for (let i = 0; i <= STACK.bars; i++) { const b = a0 + 0.04 + (a1 - a0 - 0.08) * i / STACK.bars; s.slope(c.f, b - 0.018, b + 0.018, depth - 0.02, depth - 0.02, rail - 0.05, deck, front.frontHex); }
+      }
+      if (!framed) for (const [at, sign] of [[a0, -1], [a1, 1]] as const) {
+        const z0 = front.front === 'panel' ? deck + 0.06 : rail - 0.06;
+        s.strip(side(at, sign), 0, depth - 0.02, 0.01, z0, rail, front.frontHex, 0.01);
+      }
+      if (!s.commit()) break;
+      topZ = ceiling;
+    }
+    if (framed && topZ > 0) {
+      const z0 = storeyZ(c, 0) + 0.04 - STACK.slab, cap = topZ + STACK.slab;
+      s.begin();
+      for (const [f0, f1] of [[a0 - 0.1, a0], [a1, a1 + 0.1]]) s.box(c.f, f0, f1, 0, depth, z0, cap, SLAB_HEX, true, true);
+      s.box(c.f, a0, a1, 0, depth, topZ, cap, SLAB_HEX, true);
+      s.commit();
+    }
+  }
+}
+
+function floorBands(c: ExtraContext, s: ExtraSink): void {
+  if (!c.postwarFront?.bands) return;
+  for (let k = 0; k < Math.min(10, c.layout.storeys); k++) { const z = storeyZ(c, k); drawClearBand(c, s, k, z - 0.11, z + 0.07, 0.06, '#dedbd2'); }
+}
+
+/** A panel from each upper window's sill down to the head of the window below, or to just over the ground storey. */
+function windowPanels(c: ExtraContext, s: ExtraSink): void {
+  const hex = c.postwarFront?.panelHex;
+  if (!hex) return;
+  for (let k = 0; k < Math.min(8, c.layout.storeys); k++) {
+    const below = k > 0 ? windowSpans(c, k - 1) : [];
+    for (const w of windowSpans(c, k)) {
+      const under = below.find(q => Math.abs(q.x - w.x) < 0.001), z0 = under ? under.z1 + 0.08 : storeyZ(c, k) + 0.05, z1 = w.z0 - 0.06;
+      if (z1 - z0 < 0.3 || w.x - w.hw < 0.05 || w.x + w.hw > c.f.len - 0.05) continue;
+      s.strip(c.f, w.x - w.hw, w.x + w.hw, 0.008, z0, z1, hex, 0.004);
+    }
+  }
+}
+
+const STYLES = ['postwar', 'modern'] as const;
+/** Never dice: a block's drawn front (threeBuildingFeatures.ts) forces the ones it has. */
+export const POSTWAR_FRONT_COMPONENTS: readonly WallComponent[] = [
+  { id: 'postwar-balcony-stacks', styles: STYLES, p: 0, wide: true, street: true, group: 'balcony', build: (c, s) => balconyStacks(c, s) },
+  { id: 'postwar-floor-bands', styles: STYLES, p: 0, wide: true, build: (c, s) => floorBands(c, s) },
+  { id: 'postwar-window-panels', styles: STYLES, p: 0, wide: true, build: (c, s) => windowPanels(c, s) },
+];
+export const postwarFrontIds = (f: PostwarFront): string[] => [...(f.balcony ? ['postwar-balcony-stacks'] : []), ...(f.bands ? ['postwar-floor-bands'] : []), ...(f.panelHex ? ['postwar-window-panels'] : [])];
+/** The dice a post-war front replaces: other balconies, access decks, floor bands of any year, flower boxes. */
+export const POSTWAR_FRONT_REPLACES: ReadonlySet<string> = new Set(['balcony-slabs', 'glass-balconies', 'gallery-walkway', 'floor-slab-edges', 'flower-boxes']);

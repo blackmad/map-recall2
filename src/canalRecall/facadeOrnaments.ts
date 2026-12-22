@@ -947,7 +947,7 @@ function runBand(c: ExtraContext, s: ExtraSink, z0: number, z1: number, out: num
   if (!holes.length) s.strip(c.f, 0, c.f.len, out, z0, z1, hex);
   else rowBand(c, s, holes, z0, z1, out, hex);
 }
-function drawClearBand(c: ExtraContext, s: ExtraSink, k: number, z0: number, z1: number, out: number, hex: string, minH = 0.035): void {
+export function drawClearBand(c: ExtraContext, s: ExtraSink, k: number, z0: number, z1: number, out: number, hex: string, minH = 0.035): void {
   const openings = wallOpeningRects(c);
   const fit = fitBandToSpandrel(c, k, z0, z1, minH, openings);
   if (!fit) return;

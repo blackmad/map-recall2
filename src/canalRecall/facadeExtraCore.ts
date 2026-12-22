@@ -68,6 +68,9 @@ export type ExtraContext = {
   stoop?: StoopIntent;
   /** `?stoops=1` (canalStoops.ts): a panorama read says this house has no stoop; the dice stoops draw nothing. */
   noStoop?: true;
+  /** Generated flats of 1945-1984 (postwarKit/fronts.ts): the block's balcony stacks, floor bands and window panels, which
+   *  replace the dice's. Absent: as before. */
+  postwarFront?: import('./postwarKit/fronts.js').PostwarFront;
   /** Upper storeys a street photo shows balconies on (houseLine/readFronts.ts; [] = seen, none). Absent: the dice. */
   readBalconies?: readonly number[];
   /** `?stoops=1` (canalStoops.ts, round 3): the raised door over a stated stoop's landing (absolute z); the stoop wall's

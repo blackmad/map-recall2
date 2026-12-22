@@ -8,7 +8,7 @@ import { MUNTIN, canvasWindows } from './windowTable.ts';
 import { bayVariantOpenings } from '../facadeOpenings.ts';
 // Pass 4: the three flags are on by default. `off` is bayLook evaluated with all three set to 0 (the earlier draw).
 const g0 = globalThis as Record<string, unknown>;
-g0.__canalRecallC19Windows = false; g0.__canalRecallModernWindows = false; g0.__canalRecallBrickTone = 0;
+g0.__canalRecallC19Windows = false; g0.__canalRecallModernWindows = false; g0.__canalRecallBrickTone = 0; g0.__canalRecallPostwarWindows = false;
 const offUrl = '../bayLook.ts?off';
 const off = await import(offUrl) as typeof import('../bayLook.ts');
 

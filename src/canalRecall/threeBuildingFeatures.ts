@@ -67,6 +67,8 @@ import { ccwRing, gardenRoomDesign, gardenRoomGlassHex, gardenRoomLidHex, garden
 import { GARDEN_ROOM_TONES } from './look/palette.js';
 import { buurtProfileAt } from './buurtProfiles/data.js';
 import { SETBACK_CLADDING_HEX, SETBACK_INSET_M, SETBACK_STOREY_M, insetRing } from './contemporaryFamily.js';
+import { postwarStoreys } from './look/postwarWindows.js';
+import { DECK, longestWallM, postwarFrontFor, postwarFrontIds, postwarFrontsOn } from './postwarKit/fronts.js';
 import { profileWallBeatsMaterial, storeyScaleOf } from './buurtProfiles/profiles.js';
 import { levelWallHex } from './look/paletteLevel.js';
 import { fitWallHex } from './look/wallFit.js';
@@ -387,6 +389,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   if (wallRun && bay.wallRun) building.wallRun = wallRun.seed;
   // Lane retail-look round 3c (`?retailGround=1`): bay.groundHex here is the shop grammar's guess (no recipe is passed),
   // so a pale one goes dark; a measured paint (spec shopHex, row-front trace, a street recipe's groundWallHex) wins later.
+  if (bay.postwarGrid) building.postwarGrid = bay.postwarGrid;
   const storeyScale = storeyScaleOf(profile?.eras[bay.archetype], STYLE_DIMS[bay.layout].storey);
   if (storeyScale !== 1) building.storeyScale = storeyScale;
   // One design per run (`?runDesign=1`, look/runDesign.ts): an undescribed run member's storey and ground scale and crown
@@ -438,7 +441,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
     // Lane E (`?wallSurface=1`): the finish rule moved this front to brick, but the pand's own stated colour (drawn above)
     // is not a brick colour (a neutral grey or a paint): today's cells, as an own measured wall keeps today's draw.
     if (sourced && bay.layersKept && !postwarBrickColour(String(sourced))) {
-      building.layers = bay.layersKept;
+      building.layers = bay.layersKept; delete building.postwarGrid;
       if (bay.plainKept !== undefined && building.plainLayer === bay.plain) building.plainLayer = bay.plainKept;
     }
     // A wall the pale-warm guard held keeps its period colour, in a brick family (wallColour.ts heldBrickWall, H9g).
@@ -675,6 +678,15 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   if (Array.isArray(p.readBalconies) && building.extras && !specRecipe && !design && typeof p.rowFront !== 'string' && !postwar && !industrial) {
     building.readBalconies = p.readBalconies as number[];
     if (building.readBalconies.some(r => r > 0) && !building.registerForce?.includes('iron-balconies')) building.registerForce = [...(building.registerForce ?? []), 'iron-balconies'];
+  }
+  // Generated flats of 1945-1984 (postwarKit/fronts.ts): the block's balcony stacks, floor bands and window panels. A read
+  // balcony or a 1965+ kit read keeps its own.
+  if (building.postwarGrid && building.extras && !building.postwarKit && !p.gardenShed && postwarFrontsOn()) {
+    const front = postwarFrontFor(Number(p.constructionYear), postwarStoreys(heightM - minHeightM), building.postwarGrid.seed, longestWallM(polygons) >= DECK.lengthM);
+    if (building.readBalconies) { delete front.balcony; delete front.front; delete front.frontHex; }
+    building.postwarFront = front;
+    const ids = postwarFrontIds(front);
+    if (ids.length) building.registerForce = [...(building.registerForce ?? []), ...ids];
   }
   // A spec-stated stoop (houseSpec/decorate.ts specStoop, K-stoep #360): the extras draw it typed, first, on the door
   // wall nearest the street (threeBuildingMesh.ts stoopFor).
