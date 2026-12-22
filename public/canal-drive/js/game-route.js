@@ -1775,6 +1775,8 @@ class GameRouteRuntime {
       if (restored) { markLoadStep('world:restored'); return { key, lat: centre.lat, lng: centre.lng, ways, segments, ...restored, loaded, cached: true }; }
       const buildScheduling = { cancelled: () => cancelled() || !!restored, get budgetMs() { return scheduling.budgetMs; } };
       const building = (async () => {
+        const inWorker = await RoadNetwork.buildWorldInWorker(segments, cache, buildScheduling.cancelled);
+        if (inWorker) return inWorker;
         const routingGraph = await RoadNetwork.prepareRoutingGraph(segments, buildScheduling.cancelled, buildScheduling);
         const surfaceIndex = await RoadNetwork.prepareSurfaceIndex(segments, routingGraph, buildScheduling.cancelled, buildScheduling);
         return { routingGraph, surfaceIndex };
@@ -1784,7 +1786,7 @@ class GameRouteRuntime {
       if (cancelled()) throw new DOMException('City world build superseded', 'AbortError');
       if (restored && won === restored) { markLoadStep('world:restored'); return { key, lat: centre.lat, lng: centre.lng, ways, segments, ...restored, loaded, cached: true }; }
       markLoadStep('world:graph');
-      RoadNetwork.storeWorld(cache, segments, won.routingGraph, won.surfaceIndex);
+      RoadNetwork.storeWorld(cache, segments, won.routingGraph, won.surfaceIndex, won.record);
       return { key, lat: centre.lat, lng: centre.lng, ways, segments, routingGraph: won.routingGraph, surfaceIndex: won.surfaceIndex, loaded };
     })();
     // A failed build is not kept: the ride builds at submit as before.
