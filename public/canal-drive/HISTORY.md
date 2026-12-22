@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Tweede Hugo de Grootstraat 58-80: a curved block of 1933 (2026-12-22)
+
+- **The block with Kringloop West** (BAG 0363100012236745, 41 homes) drew as a flat brick block with small windows. `hugo-de-groot-68-builder.ts` draws
+  its slow curve in four sections that step down to the corner: brick bays, a chess-board frieze under a metre-deep white eave, stairs behind iron
+  grilles, the balcony over the west wing. About 17,000 triangles. Inferred: the courtyard side and the depth of the stairs.
+- **A curved front read flat.** Trees hide it in every summer panorama, so it was read from 7 January 2019, each nine metres of the BAG outline laid
+  flat on its own camera. The street falls 1.6 m; the storeys of neighbouring sections then agree with the roof steps in 3DBAG.
+- **Tenants** (`shopNoteFixes.ts` 9b7ffa89): Kringloop West in three windows, Koffie Bar Prut, Marktzicht on both sides of the corner. The round-the-corner
+  front lettered Kringloop West was the cafe's side window.
+
 ## Waterlooplein 131: the flats over Ekoplaza and Kruidvat (2026-12-22)
 
 - **The 1966 block between the Waterlooplein and the Jodenbreestraat** (BAG 0363100012171991, 32 x 43 m) drew as a flat brick block.

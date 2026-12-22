@@ -150,7 +150,7 @@ export const LOD2_MAX_TRIANGLES = 1500;
  */
 export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   // Waterlooplein 131 (2026-12-22): 40 KB at the default cap, over the lod2 average budget
-  'waterlooplein-131': 700,
+  'waterlooplein-131': 700, 'hugo-de-groot-68': 450,
   'sportstraat-gratama-west': 700, 'sportstraat-gratama-noord': 700, 'sportstraat-gratama-oost': 700,
   'theseusstraat-gratama-noord': 700, 'theseusstraat-gratama-zuid': 700,
   // Peters' Amstelveenseweg complex (2026-12-07): two of its three pieces have under 6 pands, ~28 KB each at 1,500

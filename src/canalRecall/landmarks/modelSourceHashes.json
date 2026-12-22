@@ -1,5 +1,5 @@
 {
-  "toolchain": "a6974c4bccf41a4fbcc5156b85ab59efe55716217bcc4325bb14e494aa6e7fc7",
+  "toolchain": "f79b7eba760e99857e800a99d6d6dfd7196ff3abc1986285167e706c9e493a9d",
   "models": {
     "abn-amro-hoofdkantoor": "7c4d295be5942aea3f67bb7e27173678ee012e79581cd7a1435885812e58482d",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -394,6 +394,7 @@
     "houten-huys": "880f1a41b584d0c38b54cabf76abda082afb794d1055b442c2fe4b5f9a2f62a5",
     "houthavenkade-26": "0bd13732fa8f63099b9ce287cf668919fd1be5cdc56335e08d80aa68f93a17da",
     "houtveemloods": "f72951c29f829336fc1cd5b67b9e423e8a756c9d2184c5e99d692ca617051d46",
+    "hugo-de-groot-68": "693cb09b962c4101fd5ca94f6655b9484c975dadfa3ddc9f53adb55a73ac2143",
     "hugo-de-vries-laboratorium": "961b3681ee67a3dfa4d11becc773428054575a1679f127e7eca447bd8b17c8bd",
     "huis-aan-drie-grachten": "d4f623542a0a91c02df49320f850a47f3c7b347788cab186da853348efc60c0c",
     "huis-bartolotti": "912aa4751995e542b3a1f723064c74e074a8a0a9505cc507fb2585a2d7c224d7",

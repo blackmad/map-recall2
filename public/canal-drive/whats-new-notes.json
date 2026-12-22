@@ -3,6 +3,45 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The curved block on the Tweede Hugo de Grootstraat",
+      "text": "The long 1933 building with Kringloop West bends along the street now, with its brick bays, chess-board bricks under a deep white eave, open stairs, and the coffee bar and café on the corner.",
+      "where": [
+        4.8708,
+        52.37524
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-hugodegroot-shops-before.jpg",
+          "alt": "A flat brick block with small windows over dark shopfronts behind a bus shelter",
+          "caption": "Kringloop West — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-hugodegroot-shops-after.jpg",
+          "alt": "A curved brick block with white windows, bays and open stairs between wooden shopfronts",
+          "caption": "Kringloop West — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-hugodegroot-corner-before.jpg",
+          "alt": "A plain corner block with white bands and a grey shopfront",
+          "caption": "The corner — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0.0,
+              0.42,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-hugodegroot-corner-after.jpg",
+          "alt": "The same corner with brick bays, a white eave and a café under a red awning",
+          "caption": "The corner — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The flats over Ekoplaza on the Waterlooplein",
       "text": "The big block between the Waterlooplein and the Jodenbreestraat has its white panels, six-sided windows and roof hoists now, with Screaming Beans, Ekoplaza and Kruidvat open below.",
       "where": [

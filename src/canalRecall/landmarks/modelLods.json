@@ -12294,5 +12294,18 @@
    "triangles": 699,
    "cap": 700
   }
+ },
+ "hugo-de-groot-68": {
+  "sourceHash": "9387af2bcc12a2da",
+  "buildVersion": 2,
+  "bytes": 96748,
+  "triangles": 5357,
+  "lod2": {
+   "sourceHash": "9387af2bcc12a2da",
+   "buildVersion": 6,
+   "bytes": 14068,
+   "triangles": 430,
+   "cap": 450
+  }
  }
 }

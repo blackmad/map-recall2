@@ -5651,6 +5651,21 @@
       "version": "71090fd5c33be748",
       "dateSource": "asset-update"
     },
+    "hugo-de-groot-68": {
+      "updatedAt": "2026-12-22T21:51:35.328Z",
+      "version": "9387af2bcc12a2da",
+      "dateSource": "asset-update"
+    },
+    "hugo-de-groot-68.lod1": {
+      "updatedAt": "2026-12-22T21:45:38.288Z",
+      "version": "65dd8e5ca14de188",
+      "dateSource": "asset-update"
+    },
+    "hugo-de-groot-68.lod2": {
+      "updatedAt": "2026-12-22T21:45:40.292Z",
+      "version": "98e65c1681479cf5",
+      "dateSource": "asset-update"
+    },
     "hugo-de-vries-laboratorium": {
       "updatedAt": "2026-12-21T08:08:52.726Z",
       "version": "9d27fe6d6d1ef28d",
@@ -13447,13 +13462,13 @@
       "dateSource": "asset-update"
     },
     "waterlooplein-131.lod1": {
-      "updatedAt": "2026-12-22T21:25:06.196Z",
-      "version": "f17e4bfce4170fbb",
+      "updatedAt": "2026-12-22T21:27:42.340Z",
+      "version": "b1f27487cf5809be",
       "dateSource": "asset-update"
     },
     "waterlooplein-131.lod2": {
-      "updatedAt": "2026-12-22T21:25:07.252Z",
-      "version": "3c808c3586159ae4",
+      "updatedAt": "2026-12-22T21:27:43.756Z",
+      "version": "00b8e895bb98d022",
       "dateSource": "asset-update"
     },
     "watertoren-amstelveenseweg": {

@@ -3580,6 +3580,22 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     slate: {slot: 'bitumen', measured: '#6b6760', why: 'flat gravel roofs (PDOK orthophoto)'},
     glass: {slot: 'glass', why: 'windows'},
   },
+  // Tweede Hugo de Grootstraat 58-80: crops w01-205, w02-113 of hugo-de-groot-68-inventory.json
+  'hugo-de-groot-68': {
+    brick: {slot: 'brick', measured: '#5f433b', why: 'the dark red-brown brick (w01-205 in shade #5a3a34, w02-113 sunlit #8a5f50)'},
+    stone: {slot: 'paint', measured: '#e9e7e0', why: 'palette name only: white window frames, bands and the edge of the eave'},
+    concrete: {slot: 'paint', measured: '#bdbab2', why: 'palette name only: the underside of the eave, sills, roller shutters'},
+    sandstone: {slot: 'paint', measured: '#a39c8c', why: 'palette name only: pale stone pillar heads, steps and shop plinths'},
+    copper: {slot: 'paint', measured: '#201d1c', why: 'palette name only: the dark behind the grilles and in the stairs'},
+    green: {slot: 'paint', measured: '#2f3a36', why: 'palette name only: the iron grilles and the balcony rail'},
+    red: {slot: 'paint', measured: '#5a1f1f', why: 'the dark red front doors'},
+    pink: {slot: 'paint', measured: '#5b2e22', why: 'palette name only: varnished wooden shop doors'},
+    blue: {slot: 'paint', measured: '#7d2a33', why: 'palette name only: the red awning of the cafe'},
+    ochre: {slot: 'paint', measured: '#a5835c', why: 'palette name only: the light bricks of the frieze, the yellow stair tiles'},
+    gold: {slot: 'paint', measured: '#4d3a39', why: 'palette name only: the darker purple brick of the foot'},
+    slate: {slot: 'bitumen', measured: '#6b6864', why: 'flat gravel roofs (PDOK orthophoto)'},
+    glass: {slot: 'glass', why: 'windows'},
+  },
   // Waterlooplein 129-165: crops w01-305, w02-34, w03-214 of waterlooplein-131-inventory.json
   'waterlooplein-131': {
     brick: {slot: 'brick', measured: '#77493d', why: 'the red-brown brick (w03-214 in shade #6e4a42, w02-34 sunlit #8a5143)'},
