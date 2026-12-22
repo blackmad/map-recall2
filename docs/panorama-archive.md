@@ -38,6 +38,15 @@ squarest view). A coordinate gets the newest year, then the nearest. `aimDeg` is
 - The JPEGs lie end to end in 1 GB pack files because the drive's 1 MB allocation blocks would double the size of loose
   files. `index.sqlite` says where each one is, with its SHA-256.
 
+## What is on it
+
+- Pilot (2026-12-22): De Clercqstraat and Kinkerstraat, `--bbox=4.8600,52.3650,4.8775,52.3725 --years=2025 --gap=8`, 1,847
+  captures at 4000 and 8000 px, 8.8 GB, 23 minutes at 2.5 images a second.
+- The index lists every capture from August 2024 on, so `plan` can size any area of those years at once.
+- `--gap=8` keeps about 45 % of the captures. On 398 fronts in the pilot area a view within 40 degrees of square existed for
+  344 with every 2025 capture, 341 with the gap, and 359 with 2024 and 2025 both at the gap. Views within 20 degrees
+  fell from 280 to 219 with the gap (229 with both years).
+
 ## What the city offers (checked 2026-12-22)
 
 - 8.1 million captures from 2016 to 2025, each as a 2000, 4000 and 8000 px equirectangular JPEG. Licence CC BY 4.0

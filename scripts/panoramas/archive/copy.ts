@@ -33,7 +33,7 @@ let next = 0, failuresInARow = 0;
 async function get(url: string): Promise<Buffer | null> {
   for (let attempt = 0; ; attempt++) {
     const at = Math.max(Date.now(), next); next = at + 1000 / rate;
-    await sleep(at - Date.now());
+    await sleep(Math.max(0, at - Date.now()));
     let wait = 2000 * 2 ** attempt;
     try {
       const res = await fetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(90_000) });
