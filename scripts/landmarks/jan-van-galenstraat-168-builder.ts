@@ -1,5 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {addPolys, band, face, flushFaces, ledgeStrip, opening, planFrame, resetFaces, slab, type Col, type Face, type FR, type OpenOpts, type P2} from './modern-front-kit';
+import {faceRetailBay} from './hand-block-kit';
 import source from './jan-van-galenstraat-168-footprints.json';
 
 /**
@@ -96,8 +97,8 @@ function tower(b: BuildingTools) {
   for (const y of T_Y) flatWindow(b, F, F.len - 0.88, 1.25, y);
   parapet(b, F, T_TOP);
   const g1 = G.len - 0.1, g0 = g1 - 1.9;
-  // the garage stands open on a dark workshop
-  opening(b, G, (g0 + g1) / 2, 0.04, g1 - g0, 2.41, {depth: 1.6, back: C.dark, edge: 0, reveal: C.lead});
+  // the garage stands open on the live shop
+  faceRetailBay(b, G, g0, g1, [0.04, 2.45], {front: 'gideon', paint: '#d3172b', signs: {}});
   ledgeStrip(b, G.f, g1 - 0.03, 0.04, 0.12, 2.41, 0.06, C.lead); ledgeStrip(b, G.f, g0 + 0.03, 0.04, 0.12, 2.41, 0.06, C.lead);
   for (const [p, q] of [[g0 - 0.22, g0], [g1, G.len]]) band(b, G, p, q, 0, 2.55, 0.08, C.white);
   // the flats' own front door, in the bend beside the pizza shop
@@ -150,15 +151,18 @@ function corner(b: BuildingTools) {
   for (const t of [0.98, 2.02]) slab(b, P.f, t, 0, 0.2, 2.28, 0.1, C.white);
   slab(b, P.f, 1.5, 2.28, 1.3, 0.2, 0.14, C.white);
   // Kapsalon Intermode's grey front on both sides of the corner: piers, a fascia, a white-framed window each side
-  const pui = (F: Face, t0: number, t1: number, w0: number, w1: number, cols: number) => {
+  const pui = (F: Face, t0: number, t1: number, w0: number, w1: number, cols: number, live: boolean) => {
     for (const [p, q] of [[t0, w0], [w1, t1]]) band(b, F, p, q, 0, 3.05, 0.1, C.painted);
-    band(b, F, w0, w1, 0, 0.62, 0.1, C.painted, [false, false]); band(b, F, w0, w1, 2.4, 3.05, 0.06, C.painted, [false, false]);
-    opening(b, F, (w0 + w1) / 2, 0.62, w1 - w0, 1.78, {depth: 0.16, edge: 0, reveal: C.painted});
-    for (const y of [0.62, 2.32]) ledgeStrip(b, F.f, (w0 + w1) / 2, y, w1 - w0, 0.08, 0.08, C.frame, 0.0);
-    for (let k = 0; k <= cols; k++) ledgeStrip(b, F.f, w0 + 0.04 + (w1 - w0 - 0.08) * k / cols, 0.62, 0.08, 1.78, 0.08, C.frame, 0.0);
+    if (!live) band(b, F, w0, w1, 0, 0.55, 0.1, C.painted, [false, false]);
+    band(b, F, w0, w1, 2.4, 3.05, 0.06, C.painted, [false, false]);
+    // the room opens to the street side only: two rooms would cut through each other behind the corner
+    if (live) { faceRetailBay(b, F, w0, w1, [0.04, 2.4], {front: 'intermode', paint: '#59616b', signs: {}, depth: 3}); return; }
+    opening(b, F, (w0 + w1) / 2, 0.55, w1 - w0, 1.85, {depth: 0.16, edge: 0, reveal: C.painted});
+    for (const y of [0.55, 2.32]) ledgeStrip(b, F.f, (w0 + w1) / 2, y, w1 - w0, 0.08, 0.08, C.frame, 0.0);
+    for (let k = 0; k <= cols; k++) ledgeStrip(b, F.f, w0 + 0.04 + (w1 - w0 - 0.08) * k / cols, 0.55, 0.08, 1.85, 0.08, C.frame, 0.0);
   };
-  pui(P, 2.2, P.len + 0.1, 2.62, P.len - 0.5, 1);
-  pui(Q, 0, 3.55, 0.5, 3.2, 2);
+  pui(P, 2.2, P.len + 0.1, 2.62, P.len - 0.5, 1, false);
+  pui(Q, 0, 3.55, 0.5, 3.2, 2, true);
   const board = (F: FR, t0: number, t1: number) => {
     band(b, F, t0 + 0.05, t1 - 0.05, 3.17, 3.81, 0.18, C.dark);
     for (const y of [3.11, 3.81]) ledgeStrip(b, F.f, (t0 + t1) / 2, y, t1 - t0, 0.06, 0.25, C.lead);
@@ -229,8 +233,7 @@ function lowShop(b: BuildingTools) {
   // Domino's (panorama 2025-09-26): a dark-framed window with white blinds in its top lights, white letters straight on
   // the brick, and the red and blue tile beside them
   const w = F.len - 0.12 - 2.2, mid = 2.2 + w / 2, HEAD = 3.3;
-  opening(b, F, mid, 0.15, w, HEAD - 0.15, {depth: 0.18, cols: 3, edge: 0.1, bar: 0.08, frame: C.dark, bars: [2.05]});
-  for (let k = 0; k < 3; k++) slab(b, F.f, 2.2 + w * (2 * k + 1) / 6, HEAD - 0.55, w / 3 - 0.16, 0.42, 0.03, C.white, -0.18);
+  faceRetailBay(b, F, 2.2, 2.2 + w, [0.15, HEAD], {front: 'pizza', paint: '#3b3f42', signs: {}});
   letters(b, F, "Domino's", mid + 0.25, 3.5, 0.42, C.white, 0.05, w - 1);
   const tile = (t: number, y: number, r: number, out: number) => {
     // a square on its corner, its upper right half red and its lower left half blue

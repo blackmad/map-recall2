@@ -66,8 +66,9 @@ David on the round-corner picture: "gideon is cutting into the building and not 
 - **Model:** the two and the low Domino's front with the round end are one Amsterdam School composition that a generic row cannot say: a drum whose
   windows follow the curve, white window boxes wrapped round a corner, a one-storey shop with the flats set back. Hence one hand-built model,
   `scripts/landmarks/jan-van-galenstraat-168-builder.ts`, `curvedWindow` being the new piece (one window over several facets, no jambs between them).
-- **Shopfronts are closed** (glass, no live rooms): a new row in `retail-bays/allow.json` needs David. The safeguard also reads "Amsterdam School" in
-  the model's name as a school and refuses it; whoever adds the row has to settle that with him.
+- **Live rooms** in all three, approved by David from the frames. The safeguard read "Amsterdam School" in the model's name as a school; David cleared
+  this one building, recorded as `nameCleared` on its `allow.json` row, and every other protected name is still refused. The hairdresser's room opens
+  to the street side only: two rooms behind one corner cut through each other.
 - **Sign letters as solid blocks:** letters of `sign()` are cut from a font texture. Where a sign's colour also carried a look slot, the city look
   replaced the material and dropped the texture, so every word was a plain bar. 28 other landmarks had it (Melkweg, Theater Bellevue, Escape, the Old
   Bell, Van Gogh Museum). `slotForMaterial` now leaves `signLabel` materials alone; no model had to be exported again.

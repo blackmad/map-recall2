@@ -5996,6 +5996,11 @@
       "version": "7d8bfeaa47e0986b",
       "dateSource": "asset-update"
     },
+    "jan-van-galenstraat-168": {
+      "updatedAt": "2026-12-22T11:09:41.996Z",
+      "version": "8da8ec42293f4659",
+      "dateSource": "asset-update"
+    },
     "jeruzalemkerk": {
       "updatedAt": "2026-10-20T10:14:46.815Z",
       "version": "e38452b4dd1f46f9",
@@ -6397,18 +6402,18 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-142-178": {
-      "updatedAt": "2026-12-22T09:11:26.359Z",
-      "version": "6da2aaa4ef405320",
+      "updatedAt": "2026-12-17T18:21:54.241Z",
+      "version": "235d36062e2ba7c7",
       "dateSource": "asset-update"
     },
     "kinkerstraat-142-178.lod1": {
-      "updatedAt": "2026-12-22T09:06:32.151Z",
-      "version": "6c53f25138691362",
+      "updatedAt": "2026-12-17T23:32:59.493Z",
+      "version": "af8061c5d09898f0",
       "dateSource": "asset-update"
     },
     "kinkerstraat-142-178.lod2": {
-      "updatedAt": "2026-12-22T09:06:33.879Z",
-      "version": "3d4e2a87424ef769",
+      "updatedAt": "2026-12-17T23:32:59.493Z",
+      "version": "6b8ff56abf08988c",
       "dateSource": "asset-update"
     },
     "kinkerstraat-173": {
@@ -6427,18 +6432,18 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-182-184": {
-      "updatedAt": "2026-12-22T09:11:26.451Z",
-      "version": "4babc7eab8a6dc36",
+      "updatedAt": "2026-12-17T18:21:54.921Z",
+      "version": "375af9abe5a45931",
       "dateSource": "asset-update"
     },
     "kinkerstraat-182-184.lod1": {
-      "updatedAt": "2026-12-22T09:06:32.279Z",
-      "version": "edc7600017600429",
+      "updatedAt": "2026-12-17T23:32:59.497Z",
+      "version": "911f5f63350a396b",
       "dateSource": "asset-update"
     },
     "kinkerstraat-182-184.lod2": {
-      "updatedAt": "2026-12-22T09:06:34.759Z",
-      "version": "8c5747eca33f7afd",
+      "updatedAt": "2026-12-17T23:32:59.497Z",
+      "version": "9978be12c538dd52",
       "dateSource": "asset-update"
     },
     "kinkerstraat-186-202": {
@@ -6662,8 +6667,8 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-49-63": {
-      "updatedAt": "2026-12-22T09:53:36.000Z",
-      "version": "9ff3a192d0852ede",
+      "updatedAt": "2026-12-17T18:21:53.801Z",
+      "version": "b81f94197dce0ff4",
       "dateSource": "asset-update"
     },
     "kinkerstraat-49-63.lod1": {
@@ -13747,18 +13752,18 @@
       "dateSource": "asset-update"
     },
     "wilhelmina-ruiterstandbeeld": {
-      "updatedAt": "2026-12-22T09:02:58.534Z",
-      "version": "ab425dfaeb12bfd8",
+      "updatedAt": "2026-10-17T12:49:20.245Z",
+      "version": "f25096f25e831407",
       "dateSource": "asset-update"
     },
     "wilhelmina-ruiterstandbeeld.lod1": {
-      "updatedAt": "2026-12-22T09:03:20.926Z",
-      "version": "b75ee8db7ef82a79",
+      "updatedAt": "2026-10-17T13:15:07.151Z",
+      "version": "82cfff487f9c0912",
       "dateSource": "asset-update"
     },
     "wilhelmina-ruiterstandbeeld.lod2": {
-      "updatedAt": "2026-12-22T09:03:22.186Z",
-      "version": "662d4fe0c0323943",
+      "updatedAt": "2026-11-07T14:08:58.200Z",
+      "version": "b4b4c9bbd2409442",
       "dateSource": "asset-update"
     },
     "wilhelminatoren": {
@@ -14214,11 +14219,6 @@
     "zwembad-bijlmer.lod2": {
       "updatedAt": "2026-12-13T22:09:29.724Z",
       "version": "016a9da222c69144",
-      "dateSource": "asset-update"
-    },
-    "jan-van-galenstraat-168": {
-      "updatedAt": "2026-12-22T10:48:24.504Z",
-      "version": "ac17ac13e4038599",
       "dateSource": "asset-update"
     }
   }
