@@ -10,6 +10,7 @@
  * which materials changed. `--write` copies a changed GLB over the install and updates the catalogue entry's
  * hash/sha256/bytes/materials/triangles. Rebuild covers afterwards (build-covers + check:covers).
  */
+import {largeRetailHooks} from './large-retail-shops.ts';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
@@ -43,7 +44,7 @@ for (const id of ids) {
   const entry = catalogue.models.find((m: any) => m.id === `ordinary-${intent.pandId}`);
   const file = path.join(MODELS, `recipe-large-${id}.glb`);
   if (!entry || entry.modelUrl !== `./models/ordinary-buildings/recipe-large-${id}.glb`) { console.log(`${id}: not installed`); continue; }
-  const meshHash = meshHashOf(compileLargeBuilding(intent, facts, {budget: 1e9}).group);
+  const meshHash = meshHashOf(compileLargeBuilding(intent, facts, {budget: 1e9, ...largeRetailHooks(intent)}).group);
   const expected = entry.meshHash ?? golden[id];
   if (meshHash !== expected) { console.log(`${id}: REFUSED, mesh changed (${expected} -> ${meshHash}); reinstall with install-large.ts`); refused++; continue; }
   const built = compileBuilding(intent, facts);

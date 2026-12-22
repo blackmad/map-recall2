@@ -24,6 +24,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {NodeIO} from '@gltf-transform/core';
 import {KHRMeshQuantization} from '@gltf-transform/extensions';
+import {largeRetailSidecar} from '../../src/canalRecall/buildingRecipe/largeRetailBays.ts';
 import {compileLargeHouse} from './large.ts';
 import {likenessGate, parseAllowInferred} from '../../src/canalRecall/buildingRecipe/likenessGate.ts';
 import {meshHashOf} from './mesh-hash.ts';
@@ -107,7 +108,9 @@ export async function largeCatalogueEntry(id: string, catalogue: {models: any[]}
     limitations: [...gate.limitations, ...(intent.notes ?? []).filter(n => /not modelled|below the component|not evidenced|not used|blank/i.test(n))],
     reviewState: gate.reviewState, sourceUrls: [`https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.${pand}`, 'https://api.data.amsterdam.nl/panorama/'], updatedAt: now,
   };
-  return {entry: mergeReplacedEntry(replaced, entry), replaced: replaced ? {id: replaced.id, modelUrl: replaced.modelUrl, triangles: replaced.triangles} : null, glbPath: path.join(ARTIFACTS, id, 'model.glb')};
+  // Open retail bays (`intent.retailBays`, largeRetailBays.ts): the voids as a sidecar for scripts/retail-bays/build.ts.
+  const retailBays = built.retailVoids?.length ? largeRetailSidecar(pand, built.retailVoids, (x, z) => ll(ax + x, ay - z)) : null;
+  return {entry: mergeReplacedEntry(replaced, entry), replaced: replaced ? {id: replaced.id, modelUrl: replaced.modelUrl, triangles: replaced.triangles} : null, glbPath: path.join(ARTIFACTS, id, 'model.glb'), retailBays};
 }
 
 if (process.argv[1]?.endsWith('install-large.ts')) {
@@ -123,7 +126,7 @@ if (process.argv[1]?.endsWith('install-large.ts')) {
   try {
     for (const id of ids) {
       const t0 = Date.now();
-      const {entry, replaced, glbPath} = await largeCatalogueEntry(id, catalogue, undefined, allow, reviewed);
+      const {entry, replaced, glbPath, retailBays} = await largeCatalogueEntry(id, catalogue, undefined, allow, reviewed);
       await fs.writeFile(path.join(ARTIFACTS, id, 'catalogue-entry.json'), JSON.stringify(entry, null, 2) + '\n');
       if (install) {
         await fs.mkdir(MODELS, {recursive: true});
@@ -131,6 +134,10 @@ if (process.argv[1]?.endsWith('install-large.ts')) {
         // replace in place (a re-install keeps the catalogue order, so its diff is the one entry), else append
         const at = catalogue.models.findIndex((m: any) => m.id === entry.id);
         if (at >= 0) catalogue.models[at] = entry; else catalogue.models.push(entry);
+        // The model's retail-bays sidecar follows its GLB: written with open bays, removed without (largeRetailBays.ts).
+        const sidecar = path.join('scripts/building-recipes/houses', id, 'retail-bays.json');
+        if (retailBays) { await fs.writeFile(sidecar, JSON.stringify(retailBays, null, 1) + '\n'); console.log(`${id}: retail bays: ${retailBays.bays.length} open bays -> ${sidecar}`); }
+        else await fs.rm(sidecar, {force: true});
       }
       if (queue) {
         const rows = queue.items.filter((i: any) => i.house === id);

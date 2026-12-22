@@ -59,8 +59,19 @@ export interface ComposeOptions {
   skipBands?: (p: Panel) => boolean;
   /** Components drawn on a panel after its facade system, with the panel's storey lines and the cells it laid out. */
   panelHook?: (c: Ctx, info: { system: string | null; levels: number[]; cells: Cell[] }) => void;
+  /**
+   * Open retail bays (recess mode, opt-in; lane large-bays-20261222): asked for every ground-storey window of a `glazed`
+   * row (shopfront and glazed grounds) that is not a door bay, with the mouth's two bottom corners on the wall. A depth
+   * turns the window into a lined void that deep (returns, soffit, floor and back in the wall slot, no frame or glass),
+   * for the live retail layer to fill; null keeps the window. Each void cut is listed in `ComposeResult.retailVoids`.
+   * Absent: byte-identical.
+   */
+  retailVoid?: (p: Panel, mouth: [V3, V3]) => { depthM: number } | null;
 }
-export interface ComposeResult { mesh: MeshBuilder; panels: Panel[]; stats: Record<string, number>; assignment: { panel: number; system: string | null; width: number; centre: [number, number] }[] }
+/** One open retail bay cut by `ComposeOptions.retailVoid`: the mouth's bottom corners on the wall (u0 end first), its
+ *  height, the void's depth and the panel's outward normal. */
+export interface ComposedRetailVoid { panel: number; a: V3; b: V3; heightM: number; depthM: number; n: V3 }
+export interface ComposeResult { mesh: MeshBuilder; panels: Panel[]; stats: Record<string, number>; assignment: { panel: number; system: string | null; width: number; centre: [number, number] }[]; retailVoids?: ComposedRetailVoid[] }
 
 const UP: V3 = [0, 1, 0], DOWN: V3 = [0, -1, 0];
 const rand = (a: number, b: number, c: number) => { let h = 2166136261 ^ (a * 73856093) ^ (b * 19349663) ^ (c * 83492791); h = Math.imul(h ^ (h >>> 15), 2246822519); h = Math.imul(h ^ (h >>> 13), 3266489917); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
@@ -158,6 +169,9 @@ class Ctx {
   glassBack = 0;
   /** `ComposeOptions.layered` (recess mode only) */
   layered = false;
+  /** `ComposeOptions.retailVoid`, and the voids it cut */
+  retailVoid: ComposeOptions['retailVoid'] = undefined;
+  retailVoids: ComposedRetailVoid[] | null = null;
   /** layered balconies laid out on this panel (drawn per storey run after the rows) */
   balconies: { b: BalconyParams; cell: Cell; a0: number; a1: number }[] = [];
   /** Depth of glazing bars (closed boxes from the glass) for a window without its own `barD`. */
@@ -610,6 +624,15 @@ function drawRow(c: Ctx, row: Row, cell: Cell, seed: number) {
           c.box(door.portal.slot, a - t, a, lo, hi + t, 0, out, pt0); c.box(door.portal.slot, b, b + t, lo, hi + t, 0, out, pt0); c.box(door.portal.slot, a, b, hi, hi + t, 0, out, pt0);
         }
       }
+      // Open retail bay (ComposeOptions.retailVoid): a ground window, not a door bay, becomes a lined void.
+      if (c.retailVoid && c.recess > 0 && cell.floor === 0 && !door && !w.arch) {
+        const ask = c.retailVoid(c.p, [c.onWallAt(a, lo), c.onWallAt(b, lo)]);
+        if (ask) {
+          const shell = drawOpening(c, a, b, lo, hi, { frame: w.frame, glass: w.glass, loggia: { depth: ask.depthM, open: { slot: c.wallSlot } } }, seed);
+          if (shell !== null && shell < 0) (c.retailVoids ??= []).push({ panel: c.p.index, a: c.onWallAt(a, lo), b: c.onWallAt(b, lo), heightM: hi - lo, depthM: ask.depthM, n: c.p.n });
+          return;
+        }
+      }
       const back = drawOpening(c, a, b, lo, hi, w, seed);
       if (door) {
         const dw = door.w ?? 1.1, dh = door.h ?? 2.3, uc = (a + b) / 2, part = c.part();
@@ -946,6 +969,7 @@ export function compose(set: SurfaceSet, spec: BlockSpec, opts: ComposeOptions =
   const recess = opts.recessM ?? 0;
   const { panels, stats: hostStats } = buildHost(set, mesh, roofSlot, wallSlot, { deferWalls: recess > 0, dissolve: recess > 0, mergeKey: opts.mergeKey, sealSlivers: opts.sealSlivers });
   const openingStats = { recessed: 0, proud: 0 }; let trimmed = 0;
+  const retailVoids: ComposedRetailVoid[] = [];
   const hostTris = mesh.triangles;
   const assignment: ComposeResult['assignment'] = [];
   const g = spec.levels.groundM, s = spec.levels.storeyM;
@@ -962,11 +986,13 @@ export function compose(set: SurfaceSet, spec: BlockSpec, opts: ComposeOptions =
     c.profile = c.layered ? wallProfileOf(p) : null;
     c.bent = !!c.profile && kinksIn(c.profile, p.uMin, p.uMax).length > 0;
     c.recess = recess; c.wallSlot = recess > 0 ? opts.wallSlotFor?.(p) ?? wallSlot : wallSlot;
+    c.retailVoid = opts.retailVoid;
     const cells: Cell[] = [];
     const finish = (levels: number[]) => {
       opts.panelHook?.(c, { system: sysName, levels, cells });
       if (recess > 0) emitWalls(mesh, p, c.holes, c.wallSlot, c.bent ? c.profile : null);
       openingStats.recessed += c.stats.recessed; openingStats.proud += c.stats.proud; trimmed += c.stats.trimmed;
+      if (c.retailVoids) retailVoids.push(...c.retailVoids);
     };
     if (!sysName) { finish([]); continue; }
     const sys: System | undefined = spec.systems[sysName]; if (!sys) throw new Error(`unknown system ${sysName}`);
@@ -1074,7 +1100,7 @@ export function compose(set: SurfaceSet, spec: BlockSpec, opts: ComposeOptions =
   }
   // signs
   if (opts.shaper) for (const sign of spec.signs ?? []) drawSign(mesh, panels, sign, opts.shaper);
-  return { mesh, panels, assignment, stats: { ...hostStats, panels: panels.length, hostTris, triangles: mesh.triangles, parts: mesh.partCount, ...(recess > 0 ? openingStats : {}), ...(trimmed ? { trimmed } : {}) } };
+  return { mesh, panels, assignment, stats: { ...hostStats, panels: panels.length, hostTris, triangles: mesh.triangles, parts: mesh.partCount, ...(recess > 0 ? openingStats : {}), ...(trimmed ? { trimmed } : {}) }, ...(retailVoids.length ? { retailVoids } : {}) };
 }
 
 /** A member wall whose vertices leave its own (Newell) plane by more than 5 mm: 3DBAG facets dissolved across a bend. */
