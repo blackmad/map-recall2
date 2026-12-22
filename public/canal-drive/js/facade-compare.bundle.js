@@ -19325,7 +19325,7 @@ ${HIGHLIGHT_GLSL}`
     if (typeof g3.__canalRecallSpecRooms === "boolean") return g3.__canalRecallSpecRooms;
     return !/[?&]specRooms=0\b/.test(g3.location?.search ?? "") && g3.process?.env?.SPEC_ROOMS !== "0";
   }
-  var SPEC_ROOMS_SKIP = /* @__PURE__ */ new Set(["balraj-67821", "bistrot-des-alpes-82275", "brut-de-mer-57580", "de-aardige-pers-58278", "la-cacerola-71888", "mama-makan-43487", "merza-45331", "omg-burger-79311", "ristorante-papa-carlo-82585", "sababa-58581", "salento-latino-78584", "sham-87688"]);
+  var SPEC_ROOMS_SKIP = /* @__PURE__ */ new Set(["balraj-67821", "bistrot-des-alpes-82275", "brut-de-mer-57580", "de-aardige-pers-58278", "full-moon-garden-74474", "la-cacerola-71888", "la-fucina-81789", "mama-makan-43487", "merza-45331", "omg-burger-79311", "ristorante-papa-carlo-82585", "sababa-58581", "salento-latino-78584", "sham-87688"]);
   function boxMinusHoles(x0, x1, z0, z1, holes) {
     const hs = holes.map(([a, b, c, d]) => [Math.max(x0, a), Math.min(x1, b), Math.max(z0, c), Math.min(z1, d)]).filter(([a, b, c, d]) => b > a && d > c).sort((p, q2) => p[0] - q2[0]);
     const out = [];
