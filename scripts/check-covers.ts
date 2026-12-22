@@ -46,7 +46,9 @@ for (const spec of allSpecs()) {
   const entry = covers.models[spec.id];
   const covered = new Set((entry?.p ?? []).map(fullPandId));
   for (const id of covered) if (!index.pands.has(id)) problems.push(`${spec.id}: covers lists ${id}, which is not in the tiles`);
-  for (const id of resolved.pands) if (!covered.has(id)) problems.push(`${spec.id}: suppresses ${id} but covers does not list it`);
+  // An OSM id can name a second house the model does not stand on; build-covers.ts leaves it out and the review file says so.
+  const beside = new Set(resolved.viaAlias.filter(id => review[reviewKey(spec.id, id)]?.decision === 'keep'));
+  for (const id of resolved.pands) if (!covered.has(id) && !beside.has(id)) problems.push(`${spec.id}: suppresses ${id} but covers does not list it`);
   for (const id of resolved.osmOnly) if (!entry?.o?.includes(id)) problems.push(`${spec.id}: suppresses OSM-only ${id} but covers does not keep it`);
   // A pand reviewed 'keep' for this model is a neighbour that stays drawn: listing it hides a real building (Felix Meritis's rear house,
   // un-suppressed 2026-10-23, was still hidden by a covers.json built the week before).

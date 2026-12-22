@@ -323,6 +323,9 @@ export interface BlockFaceIntent {
      * its own piece (pandRanges). Absent = every canopy on its own, byte-identical. `evidence`: what on the strip shows it.
      */
     canopy?: {pands: string[]; evidence: string}[];
+    /** Houses that stand on one level although the ground beside them climbs (ownGround/rowLevels.ts), where no canopy
+     * group says so already: `evidence` = the survey heights or what on the strip shows it. Not read by fit/compile. */
+    level?: {pands: string[]; evidence: string}[];
     /**
      * A one-house face: an auto-placed pand that stands on its own (autoPlace.ts `TypeMatchRule.lonePand`: a stair block
      * of a type that opts in, its neighbours held). `evidence` says why it is a face of one. Only valid with exactly one
@@ -427,7 +430,7 @@ export function validateBlockFace(input: unknown, order?: string[], load: TypeLo
   problems.push(...resolved.problems);
   const types = new Map(resolved.types.map(t => [t?.id, t]));
   for (const t of resolved.types) problems.push(...typeProblems(t));
-  problems.push(...placementProblems(types, face?.houses ?? []));
+  problems.push(...placementProblems(types, face?.houses ?? [], face?.street));
   for (const h of face?.houses ?? []) {
     if ([h.design, h.sameAs, h.type].filter(x => x !== undefined).length > 1) problems.push(`house ${h.pandId?.slice(-6)}: design, sameAs and type are alternatives`);
     if (h.type && types.has(h.type.type)) h.rhythm = {...types.get(h.type.type)!.rhythm, ...(h.rhythm ?? {})} as RhythmSpec;
@@ -510,6 +513,10 @@ export function validateBlockFace(input: unknown, order?: string[], load: TypeLo
     if (roof?.keepSurvey?.length && !roof.evidence) problems.push('continuity.roof.keepSurvey needs evidence (why those pands keep the 3DBAG roof)');
   }
   if (face?.continuity?.partyClip !== undefined && typeof face.continuity.partyClip !== 'boolean') problems.push('continuity.partyClip must be boolean');
+  (face?.continuity?.level ?? []).forEach((g, k) => {
+    if (!Array.isArray(g?.pands) || g.pands.length < 2 || g.pands.some(p => !pands.has(p))) problems.push(`continuity.level[${k}].pands: two or more pands of this face`);
+    if (!g?.evidence) problems.push(`continuity.level[${k}] needs evidence (what shows one level)`);
+  });
   const sl = face?.continuity?.streetLevelPands;
   if (sl !== undefined) {
     if (face.continuity.streetLevel !== 'shared') problems.push('continuity.streetLevelPands: only with streetLevel "shared"');

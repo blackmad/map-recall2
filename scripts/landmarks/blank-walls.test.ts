@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {test} from 'node:test';
+import * as T from 'three';
+import {isConfirmed, overDebt, type ConfirmedBlank} from './blank-walls';
+import {rowOpenings} from '../../src/canalRecall/landmarks/wallOpenings';
+import {addWallWindows, wallWindowsFile, type WallWindowsFile} from './wall-windows';
+import {allSpecs, ROOT} from '../lib/placedFootprints';
+
+const wall: ConfirmedBlank = {id: 'a', at: [4.89, 52.37], bearing: 90, width: 20, bottom: 0, height: 10, what: 'brick', photo: 'p', date: '2025-01-01'};
+const patch = (east: number, north: number, y: number, bearingDeg = 90) => ({id: 'a', at: [4.89 + east / (111_320 * Math.cos(52.37 * Math.PI / 180)), 52.37 + north / 110_574] as const, bearingDeg, centre: [0, y, 0] as [number, number, number]});
+
+test('a photo confirms the wall it shows, not the next one', () => {
+  assert.ok(isConfirmed(patch(0, 8, 5), [wall]));
+  assert.ok(!isConfirmed(patch(0, 15, 5), [wall]), 'past its end');
+  assert.ok(!isConfirmed(patch(9, 0, 5), [wall]), 'a wall behind it');
+  assert.ok(!isConfirmed(patch(0, 0, 15), [wall]), 'above it');
+  assert.ok(!isConfirmed(patch(0, 0, 5, 180), [wall]), 'round the corner');
+  assert.ok(!isConfirmed({...patch(0, 0, 5), id: 'b'}, [wall]));
+});
+
+test('the debt may fall; a new model has none', () => {
+  assert.ok(!overDebt(100, 100)); assert.ok(!overDebt(20, 100)); assert.ok(overDebt(160, 100));
+  assert.ok(overDebt(45, undefined)); assert.ok(!overDebt(0, undefined));
+});
+
+test('a row spreads its openings over its part of the wall and repeats per storey', () =>
+  assert.deepEqual(rowOpenings({sill: 1, h: 2, w: 1, n: 2, from: 0.5, to: 1, storeys: 2, storey: 3}, 20), [{u: 2.5, y: 1}, {u: 7.5, y: 1}, {u: 2.5, y: 4}, {u: 7.5, y: 4}]));
+
+test('every wall-windows and confirmed wall names a model that exists and the photo it was read from', () => {
+  const ids = new Set(allSpecs().map(s => s.id)), dir = `${ROOT}/scripts/landmarks`;
+  for (const f of fs.readdirSync(dir).filter(n => n.endsWith('-wall-windows.json'))) {
+    const id = f.slice(0, -'-wall-windows.json'.length), {walls} = JSON.parse(fs.readFileSync(wallWindowsFile(ROOT, id), 'utf8')) as WallWindowsFile;
+    assert.ok(ids.has(id), `${f}: no such model`);
+    for (const w of walls) { assert.ok(w.photo, `${f}: a wall without its photo`); assert.ok(w.rows.length, `${f}: a wall without rows`); }
+  }
+  for (const w of (JSON.parse(fs.readFileSync(`${dir}/blank-walls-confirmed.json`, 'utf8')) as {walls: ConfirmedBlank[]}).walls) { assert.ok(ids.has(w.id), `${w.id}: no such model`); assert.ok(w.photo && w.what, `${w.id}: photo and what it shows`); }
+});
+
+test('openings stand on the wall in front of the street, and a wall with a hole in it gets none there', () => {
+  const spec = allSpecs().find(s => s.id === 'kesbeke-shop')!, before = 3;
+  const parts = [{g: new T.BoxGeometry(0.01, 0.01, 0.01), c: 'brick'}, {g: new T.BoxGeometry(0.01, 0.01, 0.01), c: 'brick'}, {g: new T.BoxGeometry(0.01, 0.01, 0.01), c: 'brick'}];
+  const r = addWallWindows(ROOT, spec, parts);
+  assert.ok(r); assert.equal(r.placed, 0); assert.equal(parts.length, before); assert.ok(r.skipped['over an edge'] > 0);
+});
