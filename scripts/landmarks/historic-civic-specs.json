@@ -71,6 +71,22 @@
       "northOffsetDegrees": 111.19999999999999,
       "source": "Current BAG/OSM exact parent footprint at native surveyed scale 1; original simplified volumes reconciled with 3DBAG LoD2.2 roof sections, heritage description and primary exterior photographs."
     },
+    "materialOverrides": {
+      "brick": "#9d8874",
+      "stone": "#a89e8b",
+      "sandstone": "#c3c4bf",
+      "greyBrick": "#77726b",
+      "slate": "#565c62",
+      "white": "#f3ecd2",
+      "ochre": "#efe5c0",
+      "pink": "#f4f1e6",
+      "glass": "#6b889b",
+      "dark": "#2f3133",
+      "bronze": "#4a4e50",
+      "copper": "#5f7a6c",
+      "red": "#8a3f34",
+      "gold": "#dcae45"
+    },
     "attribution": {
       "title": "Schreierstoren / Weepers Tower",
       "author": "Map Recall",

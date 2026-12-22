@@ -1532,6 +1532,17 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'joods-verzetsmonument': {
     dark: {slot: 'stone', why: 'a stele of polished black stone (builder header, Gemeente Amsterdam panoramas), not painted joinery'},
   },
+  'schreierstoren': {
+    brick: {slot: 'brick', measured: '#9d8874', why: 'brown-grey medieval brick in the sun (recording_2025-06-17_08-04-10_03838, recording_2025-07-03_04-36-25_01443)'},
+    stone: {slot: 'stone', measured: '#a89e8b', why: 'weathered stone ledge, brackets, quoins and stoop (recording_2025-06-17_08-04-10_03743)'},
+    sandstone: {slot: 'paint', measured: '#c3c4bf', why: 'palette name only: pale lead ribs and cap of the spire, grey boards of the terraces'},
+    greyBrick: {slot: 'stone', measured: '#77726b', why: 'palette name only: grey rendered plinth of the town side and the worn carved tablet'},
+    ochre: {slot: 'paint', measured: '#efe5c0', why: 'cream-painted boards of the terrace house (TMX7316010203-001981_pano_0000_000482), not brick'},
+    red: {slot: 'paint', measured: '#8a3f34', why: 'red-painted rainwater pipe (b_20250108_1349_Track19_Sphere_00445)'},
+    pink: {slot: 'paint', measured: '#f4f1e6', why: 'palette name only: white-painted terrace railings, fascias and sign letters (recording_2025-06-17_08-04-10_03839)'},
+    copper: {slot: 'paint', measured: '#5f7a6c', why: 'green bronze memorial plaques on the tower'},
+    bronze: {slot: 'paint', measured: '#4a4e50', why: 'dark iron stoop rails and the lead gutter behind the parapet'},
+  },
   'handelsbank-singel-250': {
     sandstone: {slot: 'stone', measured: '#d6d1c4', why: 'pale grey-beige sandstone of the bank fronts in the sun (recording_2025-06-16_03-46-32_00724)'},
     stone: {slot: 'stone', measured: '#b0ada5', why: 'grey granite plinth, joints and relief grounds (b_20241211_1256_Track20 sphere 00114)'},
