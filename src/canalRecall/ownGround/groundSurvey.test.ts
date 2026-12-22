@@ -103,3 +103,14 @@ test('a ceiling only falls', () => {
   assert.match(judgeCounters([{ key: '0_0', counters: c({ needle: 4, gap: 31 }) }], known).fails.join(), /^0_0 needle: 4, ceiling 3$/);
   assert.match(judgeCounters([{ key: '1_0', counters: c({}) }], known).fails[0], /no ceiling/);
 });
+
+test('a bike strip that is plain on the street is right in asphalt, any other cycle path is not', () => {
+  const road = { version: 2, key: '0_0', surfaces: [{ k: 'asphalt', c: 'carriage', h: 0, r: [encodeLine(box(0, 0, 40, 10))] }, { k: 'cycle', c: 'cycle', h: 0, r: [encodeLine(box(0, 10, 40, 12))] }], kerbs: [], coverWays: [] };
+  const seen = (name: string) => surveyRaster({
+    key: '0_0', waterAround: [], roadsAround: [road], project: (p: V) => p, osmAround: [],
+    osm: { ways: [{ id: 1, tags: { highway: 'tertiary', name, 'cycleway:left': 'lane' }, g: [[0, 5], [40, 5]] }], areas: [] },
+  } as never, r);
+  const grey = drawn({ asphalt: quad(all, 0) });
+  assert.equal(judge(r, seen('Distelweg'), grey, flat).pairs['cycle>road'], undefined);
+  assert.ok(judge(r, seen('Kinkerstraat'), grey, flat).pairs['cycle>road']! > 0);
+});

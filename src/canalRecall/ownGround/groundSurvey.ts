@@ -15,7 +15,10 @@ import { RAIL_ON_DECK, STREET_OVER_TOP_M, SURFACE_RANK } from './groundAudit.js'
 import { decodeLine, SURFACE_LAYER } from './parks.js';
 import { OPEN_GROUND_LAYER } from './groundSurface.js';
 import { decodeRoadCell } from './roadCells.js';
-import { ASPHALT_SQUARE_MIN_M2, ringAreaM2, surfaceLayer } from './roadSurfaces.js';
+import { ASPHALT_SQUARE_MIN_M2, RoadIndex, ringAreaM2, surfaceLayer } from './roadSurfaces.js';
+import { darkLanes } from './darkLanes.js';
+import type { OsmWay } from './osmGround.js';
+import { prepareWays } from './streets.js';
 
 type Vec2 = [number, number];
 
@@ -81,7 +84,7 @@ export interface SurveyRaster {
   soft: Uint8Array;
 }
 /** What the survey says lies on top at every sample. A polygon is drawn whole by the cell of its interior point (roadCells.ts). */
-export function surveyRaster(input: Pick<CellInput, 'key' | 'waterAround' | 'parksAround' | 'courtyardsAround' | 'openGroundAround' | 'roadsAround'>, r: Raster): SurveyRaster {
+export function surveyRaster(input: Pick<CellInput, 'key' | 'waterAround' | 'parksAround' | 'courtyardsAround' | 'openGroundAround' | 'roadsAround'> & Partial<Pick<CellInput, 'osm' | 'osmAround' | 'project'>>, r: Raster): SurveyRaster {
   const cls = new Uint8Array(r.w * r.h), low = new Uint8Array(r.w * r.h), stack = new Uint8Array(r.w * r.h), other = new Uint8Array(r.w * r.h), raw = new Uint8Array(r.w * r.h), soft = new Uint8Array(r.w * r.h);
   const paint = (rings: readonly (readonly Vec2[])[], c: SurveyClass, key = input.key) => { const o = key === input.key ? 0 : 1; fillRings(r, rings, k => { cls[k] = C[c]; other[k] = o; raw[k] = 0; soft[k] = c === 'water' ? 0 : 1; }); };
   for (const g of input.waterAround) for (const rings of g.polygons) paint(rings, 'water');
@@ -92,6 +95,15 @@ export function surveyRaster(input: Pick<CellInput, 'key' | 'waterAround' | 'par
   for (const s of roads) {
     const own = C[s.k === 'grass' ? 'grass' : LAYER_CLASS[s.k]!], layer = s.c === 'square' && s.k === 'asphalt' && ringAreaM2(s.rings[0]) >= ASPHALT_SQUARE_MIN_M2 ? 'asphalt' : surfaceLayer(s.c, s.k), c = C[LAYER_CLASS[layer as GroundLayer]!];
     fillRings(r, s.rings, k => { cls[k] = c; other[k] = s.o || (s.h >= 1 && (s.c === 'square' || s.c === 'parking') ? 2 : 0); raw[k] = own === c ? 0 : own; soft[k] = 0; if (s.h >= 1) { if (low[k]) stack[k] = 1; } else low[k] = 1; });
+  }
+  // A bike strip the street photos show in the street's own surface is no red path (darkLanes.ts): there the street is right.
+  const ways = new Map<number, OsmWay>();
+  for (const o of [input.osm, ...(input.osmAround ?? [])]) for (const w of o?.ways ?? []) ways.set(w.id, w);
+  const lanes = input.project && ways.size ? darkLanes(prepareWays([...ways.values()], input.project)) : [];
+  if (lanes.length) {
+    const index = new RoadIndex(input.roadsAround ?? []), cycle = index.records.map((_, k) => index.mesh(k) === 'cycle');
+    index.greyLanes(lanes);
+    cycle.forEach((was, k) => { if (was && index.mesh(k) !== 'cycle') fillRings(r, index.ringsOf(k), i => { if (cls[i] === C.cycle) cls[i] = C.road; }); });
   }
   return { cls, stack, other, raw, soft };
 }
