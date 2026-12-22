@@ -30,6 +30,14 @@ Rules for every packet:
 - Turn every place you fix into a named regression (coordinates or way/pand id) in the matching check; never loosen a check.
 - Report in the PR: what changed, the frames, checks run with results, and what is still wrong.
 
+### Light and surfaces (Claude, lane lively-light-20261222)
+- What's New note for the Bright light, brick and clinker: held back. The ground verdict guard refuses it and David is asked whether it is a ground
+  note; its pictures are in the screenshots repository (`whats-new/2026-12-22-{bright-light,wall-brick,clinkers}-*`).
+- Next scans: the pavement, then a second wall brick.
+- Frame time of the Bright light and the scans has not been measured on a real GPU.
+- Walls of the records variant (`CITY_FACADE_RECORD`) do not take the scan. Under Bright the pale paving gets close to white.
+- Van Houweningenstraat's carriageway is clinker in the 2024 panorama and asphalt in the game.
+
 ### P0 ground (David's top priority; details in "Under rail bridges", "Lane 0" and "Footbridge decks" below)
 State as of 2026-12-20. Claude's ground lane has stopped for the week; nothing in this section is claimed any more. PRs #472, #473, #474,
 #476, #478, #487, #498 and #500 are on main, so branch from main.

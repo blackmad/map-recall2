@@ -9135,7 +9135,8 @@
     skyIntensity: 1.75,
     shadows: true,
     shadowMapSize: 2048,
-    shadowIntensity: 1 - SHADOW_FILL
+    shadowIntensity: 1 - SHADOW_FILL,
+    skyLean: 0
   };
   var SUNNY_LIGHT_RIG = { ...DEFAULT_LIGHT_RIG, ...SUNNY_LIGHT };
   function sunDirection(azimuthDeg, elevationDeg) {
@@ -18059,6 +18060,64 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
 }`
   );
 
+  // src/canalRecall/look/scannedSurfaces.ts
+  var SCAN_TONE_ONE = 128;
+  var SCAN_WARMTH_GAIN = 0.5;
+  var SCAN_GLSL = (
+    /* glsl */
+    `
+vec3 scanApply(vec3 c, vec4 s, float k) {
+  float tone = mix(1.0, s.r * ${(255 / SCAN_TONE_ONE).toFixed(5)}, k), warm = (s.a - 0.50196) * ${(2 * SCAN_WARMTH_GAIN).toFixed(2)} * k;
+  return c * pow(tone, 2.2) * vec3(1.0 + warm, 1.0, 1.0 - warm);
+}
+vec3 scanBend(vec3 n, vec3 viewPos, vec2 uv, vec4 s, float k) {
+  vec3 px = dFdx(viewPos), py = dFdy(viewPos); vec2 ux = dFdx(uv), uy = dFdy(uv);
+  vec3 a = cross(py, n), b = cross(n, px);
+  vec3 t = a * ux.x + b * uy.x, w = a * ux.y + b * uy.y;
+  float len = max(dot(t, t), dot(w, w));
+  if (len <= 0.0) return n;
+  // The derivative frame of three's own normal maps; its determinant keeps it right on a back face or a mirrored uv.
+  float inv = inversesqrt(len) * (dot(px, a) < 0.0 ? -1.0 : 1.0);
+  vec2 d = (s.gb - 0.50196) * 2.0 * k;
+  return normalize(n + (t * d.x + w * d.y) * inv);
+}`
+  );
+  var COURSE_M = 1 / 14;
+  var COURSE_PX = [2.5, 5];
+  var SCAN_WALL_DECLS = (
+    /* glsl */
+    `
+#ifdef CITY_SCAN
+uniform sampler2D brickScan;
+#ifdef CITY_SLOT
+uniform float scanSlotBase;
+#endif
+vec2 scanUv = vec2(0.0);
+vec4 scanS = vec4(0.50196);
+float scanK = 0.0;
+${SCAN_GLSL}
+// Metres a unit of uv covers, in steps of 0.1 m: the raw figure trembles with the derivatives, and a trembling scale
+// makes the courses crawl.
+vec2 scanMetres(vec2 uv) {
+  vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPosition); vec2 ux = dFdx(uv), uy = dFdy(uv);
+  vec3 n = cross(px, py), a = cross(py, n), b = cross(n, px);
+  float det = max(dot(px, a), 1e-20);
+  vec3 gu = (a * ux.x + b * uy.x) / det, gv = (a * ux.y + b * uy.y) / det;
+  return max(vec2(0.1), floor(vec2(1.0) / max(vec2(length(gu), length(gv)), vec2(1e-3)) * 10.0 + 0.5) / 10.0);
+}
+// Samples the scan and takes the painted coursing (twice life size) out of the wall under it; the drawn arches and
+// bands, darker or lighter than any brick, stay.
+void scanWall(inout vec3 c, float wall, float brick, float flatTone) {
+  vec2 m = vFacUv * scanMetres(vFacUv);
+  float near = smoothstep(${COURSE_PX[0].toFixed(1)}, ${COURSE_PX[1].toFixed(1)}, ${COURSE_M.toFixed(5)} / max(fwidth(m.y), 1e-5));
+  scanUv = m; scanK = near * wall * brick;
+  scanS = texture2D(brickScan, m);
+  float off = abs(dot(c, vec3(0.3333)) - flatTone);
+  c = mix(c, vec3(flatTone), scanK * (1.0 - smoothstep(0.12, 0.24, off)));
+}
+#endif`
+  );
+
   // src/canalRecall/look/facadeShader.ts
   var f1 = (v) => Number.isInteger(v) ? v.toFixed(1) : String(v);
   var hexV32 = (hex3) => `vec3(${[1, 3, 5].map((i) => (parseInt(hex3.slice(i, i + 2), 16) / 255).toFixed(5)).join(", ")})`;
@@ -19122,6 +19181,14 @@ cellTierSample(cityP, vFacDist, cityC, cityM);
 windowSdf(cityUv, vLayer, 1.0 - cellFar, wsGlassGain(vTint * (wallGain * ${glslFloat2(CITY_LIT_LEVEL * PHOTO_WALL_CELL_MEAN / 255)})), cityC, cityM);
 #endif
 cityC = roofTierColour(cityC, cityUv, vLayer, vFacDist);
+#endif
+#ifdef CITY_SCAN
+#ifdef CITY_SLOT
+float scanSlot = vLayer - scanSlotBase;
+scanWall(cityC, cityM.r * (1.0 - vGrid), abs(scanSlot - ${CELL_ORDINAL.brick.toFixed(1)}) < 0.5 || abs(scanSlot - ${CELL_ORDINAL.brick20.toFixed(1)}) < 0.5 ? 1.0 : 0.0, textureLod(cells, cityP, 12.0).r);
+#else
+scanWall(cityC, cityM.r, texelFetch(windowTable, ivec2(0, int(vLayer + 0.5)), 0).z, ${glslFloat2(PHOTO_WALL_CELL_MEAN / 255)});
+#endif
 #endif
 cityG = cityGrain(cityC);
 cityC *= mix(vec3(1.0), vTint, cityM.r) * mix(vec3(1.0), vAccent, cityM.g);
