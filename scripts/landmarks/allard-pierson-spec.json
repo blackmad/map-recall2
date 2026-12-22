@@ -26,8 +26,8 @@
   },
   "groundAltitudeMetres": 0,
   "materialOverrides": {
-    "brick": "#8f7e70",
-    "red": "#9e8f81",
+    "brick": "#877b71",
+    "red": "#968b81",
     "stone": "#aaa395",
     "ochre": "#e8e1cb",
     "frame": "#e9e4d4",

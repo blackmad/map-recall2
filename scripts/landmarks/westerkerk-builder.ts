@@ -258,7 +258,7 @@ export function buildWesterkerk(_w: number, _d: number, b: BuildingTools) {
   cube(NW + 0.6, NE - 0.6, RIDGE - 0.12, RIDGE + 0.1, zc - 0.16, zc + 0.16, 'stone');
   for (const [a, e] of TRANSEPTS) for (const [z0, z1] of [[ZN + 0.8, zc - 0.2], [zc + 0.2, ZS - 0.8]]) cube((a + e) / 2 - 0.16, (a + e) / 2 + 0.16, RIDGE - 0.12, RIDGE + 0.1, z0, z1, 'stone');
 
-  annexes(b); tower(b); sextonsHouse(b);
+  annexes(b); tower(b); sextonsHouse(b); vestryHouse(b);
 }
 
 /** The low vestry roofs along the north aisle, on their exact survey polygons (check-westerkerk-annex-geometry.ts), with doors and windows to the court. */
@@ -403,4 +403,34 @@ function sextonsHouse(b: BuildingTools) {
     const h = flat(t, 1.1, 7.95, 9.0), ring = rect(t - 0.8, t + 0.8, 7.5, 9.2);
     f.box(t - 0.8, t + 0.8, 7.5, 9.2, -2.6, -0.62, 'stone'); f.wall(ring, [h], 'stone', -0.48, 0.14); f.rim(ring, -0.62, -0.48, 'stone'); f.face(outline(h), [], -0.56, 'glass'); f.box(t - 0.95, t + 0.95, 9.2, 9.35, -2.7, -0.3, 'stone');
   }
+}
+
+/** The brick house north of the tower (BAG 0363100012174222): two tall sashes over four barred cellar lights, a hipped slate roof, and beside it
+ * the stone gate with a pediment and a relief in its arch (panoramas recording_2025-06-16_04-42-37_03169 and _03171). */
+function vestryHouse(b: BuildingTools) {
+  const x0 = -29.65, x1 = -22.7, zg = -19.05, z0 = -16.0, z1 = -7.76, H = 6.7, G = 4.1;
+  const west = new Front(b, [x0, z0], [x0, z1]), north = new Front(b, [x1, z0], [x0, z0]), east = new Front(b, [x1, z1], [x1, z0]);
+  const tall = [2.4, 6.75].map(t => flat(t, 1.45, 3.2, 6.05)), low = [1.4, 3.4, 5.3, 7.3].map(t => flat(t, 0.8, 0.7, 1.95));
+  west.wall(rect(0, west.len, 0, H), [...tall, ...low], 'brick', 0, 0.16);
+  for (const h of tall) { west.glaze(h, {frame: 'frame', lights: 4, transoms: [1, 2, 3, 4].map(k => h.y0 + (h.y1 - h.y0) * k / 5), bar: 0.06, depth: 0.16}); west.surround(h, 'frame', 0.12, 0.05); west.box(h.t - 0.9, h.t + 0.9, h.y0 - 0.14, h.y0, 0, 0.1, 'stone'); }
+  for (const h of low) { west.glaze(h, {frame: 'dark', lights: 4, bar: 0.05, depth: 0.16}); west.surround(h, 'frame', 0.13, 0.05); }
+  north.wall(rect(0, north.len, 0, H), [], 'brick'); east.wall(rect(0, east.len, 0, H), [], 'brick');
+  for (const f of [west, north, east]) f.run([[0, H - 0.42], [0.12, H - 0.42], [0.4, H - 0.12], [0.4, H], [0, H]], 0, f.len, 'frame');
+  const u = H + 0.03, g = 0.4, top = 8.9, a = x0 + 2.6, c = x1 - 2.6, n = z0 + 2.6;
+  roof(b, [[x0 - g, u, z0 - g], [x0 - g, u, z1], [a, top, z1], [a, top, n]], 'slate'); roof(b, [[x1 + g, u, z0 - g], [x1 + g, u, z1], [c, top, z1], [c, top, n]], 'slate');
+  roof(b, [[x0 - g, u, z0 - g], [x1 + g, u, z0 - g], [c, top, n], [a, top, n]], 'slate'); roof(b, [[a, top, n], [a, top, z1], [c, top, z1], [c, top, n]], 'slate');
+  b.add(upwardRoofPlane(new T.Shape([[x0 - g, z0 - g], [x1 + g, z0 - g], [x1 + g, z1], [x0 - g, z1]].map(p => new T.Vector2(...p as P2))), u - 0.02), 'slate');
+  const d = flat(4.6, 0.9, 7.35, 8.3), ring = rect(3.95, 5.25, 7.0, 8.5); // the roof window over the gate
+  north.box(3.95, 5.25, 7.0, 8.5, -2.4, -0.64, 'frame'); north.wall(ring, [d], 'frame', -0.5, 0.14); north.rim(ring, -0.64, -0.5, 'frame'); north.face(outline(d), [], -0.58, 'glass'); north.box(3.8, 5.4, 8.5, 8.62, -2.5, -0.35, 'frame');
+
+  // the gate: a low brick bay behind; door, arch with the relief, pilasters, entablature and pediment in front
+  const gate = new Front(b, [x0, zg], [x0, z0]), m = gate.len / 2, door = flat(m, 1.35, 0.12, 2.7), arch = round(m, 1.45, 2.85, 3.62);
+  gate.wall(rect(0, gate.len, 0, G), [door, arch], 'stone', 0, 0.2);
+  gate.face(outline(door), [], -0.2, 'green'); gate.box(m - 0.03, m + 0.03, 0.15, 2.65, -0.2, -0.14, 'dark');
+  gate.face(outline(arch), [], -0.2, 'greyBrick'); for (const [t, w, y] of [[-0.45, 0.16, 3.2], [-0.2, 0.18, 3.35], [0.08, 0.18, 3.38], [0.34, 0.18, 3.25]]) gate.box(m + t, m + t + w, 2.88, y, -0.2, -0.1, 'stone');
+  for (const s of [-1, 1]) { const t = m + s * 1.15; gate.box(t - 0.24, t + 0.24, 0.45, 3.75, 0, 0.16, 'stone'); gate.box(t - 0.32, t + 0.32, 0, 0.45, 0, 0.24, 'stone'); gate.box(t - 0.32, t + 0.32, 3.55, 3.75, 0, 0.24, 'stone'); }
+  gate.box(0.05, gate.len - 0.05, 3.75, 4.2, 0, 0.2, 'stone'); gate.box(-0.1, gate.len, 4.2, 4.38, -0.3, 0.42, 'stone'); gate.prism([[-0.1, 4.38], [gate.len, 4.38], [m, 5.05]], -0.3, 0.36, 'stone');
+  gate.box(m - 0.95, m + 0.95, 0, 0.12, 0, 0.35, 'stone');
+  const side = new Front(b, [x1, zg], [x0, zg]), back = new Front(b, [x1, z0], [x1, zg]); side.wall(rect(0, side.len, 0, G), [], 'brick'); back.wall(rect(0, back.len, 0, G), [], 'brick');
+  roof(b, [[x0, G, zg], [x0, G, z0], [x1, G, z0], [x1, G, zg]], 'slate');
 }

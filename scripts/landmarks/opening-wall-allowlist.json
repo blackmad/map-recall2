@@ -13,9 +13,6 @@
    "poke": 1,
    "outside": 2
   },
-  "allard-pierson": {
-   "outside": 1
-  },
   "american-hotel": {
    "poke": 3,
    "outside": 11
@@ -439,10 +436,6 @@
   "meerpadkerk": {
    "outside": 1
   },
-  "melkweg": {
-   "float": 2,
-   "outside": 1
-  },
   "mercatorplein-noordtoren": {
    "outside": 3
   },
@@ -574,10 +567,6 @@
    "poke": 3,
    "outside": 9
   },
-  "oude-lutherse-kerk": {
-   "float": 2,
-   "outside": 4
-  },
   "oudemanhuispoort": {
    "outside": 1
   },
@@ -658,11 +647,6 @@
   "scheltema": {
    "poke": 1,
    "outside": 2
-  },
-  "schreierstoren": {
-   "float": 12,
-   "poke": 2,
-   "outside": 7
   },
   "sea-palace": {
    "outside": 16

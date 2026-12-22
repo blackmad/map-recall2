@@ -179,9 +179,12 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'industrieele-groote-club': 700, 'hart-museum': 700, 'scheepvaarthuis': 800, 'portuguese-synagogue': 600, 'tweede-hugo-de-grootstraat-43': 600, 'hotel-de-l-europe': 700,
   // A long housing row the guard re-baked uncapped (74 KB); the block cap of 600 tears its long roofs, 1,500 keeps them
   'gulden-nigellestraat': 1500,
+  'bercylaan-801-855': 600,
   // Weak landmarks round 4 (2026-12-22)
   'hortus-greenhouses': 600, 'begijnhof': 600, 'weteringschans-corner-office': 600, 'kloveniersburgwal-29-39': 650, 'volewijkshof': 650, 'national-holocaust-museum': 500, 'moco-museum': 500,
   'beta-boulders': 400, 'harmoniehof-staal': 450, 'olvg-oost': 700, 'academie-van-bouwkunst': 500,
+  // Weak landmarks round 5 (2026-12-22): the lod2 average has no room left, so a rebuilt model may not weigh more than the one it replaces
+  'westerkerk': 1100, 'allard-pierson': 700, 'rapenburgerstraat-220': 700, 'melkweg': 600, 'handelsbank-singel-250': 600, 'oude-lutherse-kerk': 450, 'de-jaren': 450, 'schreierstoren': 400,
   'herengracht-155-165': 400,
   // Herengracht 169-177, Singel 162-182, Herengracht 141 and 147 (2026-12-12): ensemble 25's second pass, canal rows
   'herengracht-169-177': 400,
@@ -261,7 +264,7 @@ export const LOD2_CAP_ERROR_M = 3;
  * lanterns, and Centraal's storey bands (see LOD1_MAX_ERROR_BY_ID).
  */
 export const LOD2_MAX_ERROR_M_BY_ID: Readonly<Record<string, number>> = {
-  'centraal-station': 0.5, westerkerk: 0.5, rijksmuseum: 0.5,
+  'centraal-station': 0.5, westerkerk: 1.0, rijksmuseum: 0.5,
   // The open lantern is thin columns: at 0.75 m (the guard's bound) the shaft squares off and the lantern goes.
   'munttoren-amsterdam': 0.2,
   // Felix Meritis (2026-12-01): at 1.25 m the front keeps only the arched row and the door; 0.25 m keeps all three window
@@ -300,8 +303,10 @@ export const LOD2_GUARD_SKIP_IDS: ReadonlySet<string> = new Set(['molenwerf-2-10
   'oba-bijlmerplein', 'oba-reigersbos', 'spinoza20first', 'oba-buitenveldert',
   // weak landmarks round 4 (2026-12-22): cable masts over a folded roof, stoops and neck gables, the villa's chimneys and the Scheepvaarthuis turrets read as lost surface
   'hortus-greenhouses', 'kloveniersburgwal-29-39', 'moco-museum', 'scheepvaarthuis',
-  // a long housing row of one height it re-baked uncapped at 74 KB (2026-12-22)
-  'gulden-nigellestraat']);
+  // round 5 (2026-12-22): balcony stacks and roof storeys of a closed block, no slender stage
+  'rapenburgerstraat-220',
+  // a long housing row it re-baked uncapped at 74 KB, and a black tower whose dark window grid it kept for 65 KB (2026-12-22)
+  'gulden-nigellestraat', 'bercylaan-801-855']);
 
 /**
  * Housing blocks (a landmark over LOD2_BLOCK_MIN_PANDS BAG pands: Harmoniehof, De Bazel, Diamantbuurt…) are long

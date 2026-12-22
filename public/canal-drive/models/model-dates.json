@@ -157,18 +157,18 @@
       "dateSource": "asset-update"
     },
     "allard-pierson": {
-      "updatedAt": "2026-12-13T21:29:15.917Z",
-      "version": "61f392d3479c616f",
+      "updatedAt": "2026-12-22T22:09:21.861Z",
+      "version": "d3178a46c44779db",
       "dateSource": "asset-update"
     },
     "allard-pierson.lod1": {
-      "updatedAt": "2026-12-14T08:08:54.917Z",
-      "version": "1aec779a29ce1844",
+      "updatedAt": "2026-12-22T22:15:53.113Z",
+      "version": "f4e20606f8c508fb",
       "dateSource": "asset-update"
     },
     "allard-pierson.lod2": {
-      "updatedAt": "2026-12-02T04:44:23.024Z",
-      "version": "cc2a9a84359d388c",
+      "updatedAt": "2026-12-22T22:16:46.381Z",
+      "version": "c7c5a3d3799427f4",
       "dateSource": "asset-update"
     },
     "american-hotel": {
@@ -927,8 +927,8 @@
       "dateSource": "asset-update"
     },
     "bercylaan-801-855.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.135Z",
-      "version": "16141501847beb45",
+      "updatedAt": "2026-12-22T22:18:04.129Z",
+      "version": "054b53c7d084f366",
       "dateSource": "asset-update"
     },
     "bergstraat-5-11": {
@@ -2342,18 +2342,18 @@
       "dateSource": "asset-update"
     },
     "de-jaren": {
-      "updatedAt": "2026-11-15T12:49:37.286Z",
-      "version": "62e89606fb5a5146",
+      "updatedAt": "2026-12-22T22:09:53.569Z",
+      "version": "73e5656b1b18b6c1",
       "dateSource": "asset-update"
     },
     "de-jaren.lod1": {
-      "updatedAt": "2026-11-20T06:57:15.649Z",
-      "version": "c5d0112121b346af",
+      "updatedAt": "2026-12-22T22:15:53.385Z",
+      "version": "d01cd78c83d0b7a7",
       "dateSource": "asset-update"
     },
     "de-jaren.lod2": {
-      "updatedAt": "2026-11-20T06:57:15.649Z",
-      "version": "771f7b03e14d49bd",
+      "updatedAt": "2026-12-22T22:16:47.929Z",
+      "version": "41b13a58405bee03",
       "dateSource": "asset-update"
     },
     "de-kandelaar-vening-meineszlaan": {
@@ -4277,18 +4277,18 @@
       "dateSource": "asset-update"
     },
     "handelsbank-singel-250": {
-      "updatedAt": "2026-11-20T09:29:45.955Z",
-      "version": "035277b8c4379f91",
+      "updatedAt": "2026-12-22T22:09:53.757Z",
+      "version": "c7154733a417701c",
       "dateSource": "asset-update"
     },
     "handelsbank-singel-250.lod1": {
-      "updatedAt": "2026-12-13T08:51:16.400Z",
-      "version": "cb1afe30e5c5637d",
+      "updatedAt": "2026-12-22T22:15:53.505Z",
+      "version": "35c6cf650ce7a9e9",
       "dateSource": "asset-update"
     },
     "handelsbank-singel-250.lod2": {
-      "updatedAt": "2026-11-20T09:39:09.989Z",
-      "version": "4674bac4dbf5a4ec",
+      "updatedAt": "2026-12-22T22:16:49.437Z",
+      "version": "e2c1e153c4fa9fd8",
       "dateSource": "asset-update"
     },
     "hannekes-boom": {
@@ -8107,13 +8107,18 @@
       "dateSource": "asset-update"
     },
     "melkweg": {
-      "updatedAt": "2026-12-14T08:18:08.139Z",
-      "version": "94ef7d2cb1f0f4c5",
+      "updatedAt": "2026-12-22T22:09:19.609Z",
+      "version": "51f20a24fd54e9eb",
       "dateSource": "asset-update"
     },
     "melkweg.lod1": {
-      "updatedAt": "2026-12-14T08:41:12.744Z",
-      "version": "79ec5f3733f4920f",
+      "updatedAt": "2026-12-22T22:15:52.965Z",
+      "version": "eed98e80fd9e22b8",
+      "dateSource": "asset-update"
+    },
+    "melkweg.lod2": {
+      "updatedAt": "2026-12-22T22:16:43.521Z",
+      "version": "caddae2519b3032f",
       "dateSource": "asset-update"
     },
     "mercatorplein-noordtoren": {
@@ -9357,13 +9362,13 @@
       "dateSource": "asset-update"
     },
     "olvg-oost.lod1": {
-      "updatedAt": "2026-12-22T20:53:48.284Z",
-      "version": "de5ac4f3c48816b0",
+      "updatedAt": "2026-12-22T22:01:13.729Z",
+      "version": "afd1b09cb4954245",
       "dateSource": "asset-update"
     },
     "olvg-oost.lod2": {
-      "updatedAt": "2026-12-22T20:53:54.844Z",
-      "version": "5889a36729c2dc23",
+      "updatedAt": "2026-12-22T22:01:18.277Z",
+      "version": "8cb56f17693b0b16",
       "dateSource": "asset-update"
     },
     "olvg-west": {
@@ -9652,18 +9657,18 @@
       "dateSource": "asset-update"
     },
     "oude-lutherse-kerk": {
-      "updatedAt": "2026-12-02T02:03:19.137Z",
-      "version": "25dff0aff7617d30",
+      "updatedAt": "2026-12-22T22:09:53.489Z",
+      "version": "47a1757a402db1bf",
       "dateSource": "asset-update"
     },
     "oude-lutherse-kerk.lod1": {
-      "updatedAt": "2026-12-02T02:03:19.138Z",
-      "version": "f00b0d85d85be8e5",
+      "updatedAt": "2026-12-22T22:15:53.297Z",
+      "version": "ac57ca4b93c3d381",
       "dateSource": "asset-update"
     },
     "oude-lutherse-kerk.lod2": {
-      "updatedAt": "2026-12-02T02:03:19.138Z",
-      "version": "5c93a4e08cc22802",
+      "updatedAt": "2026-12-22T22:16:47.461Z",
+      "version": "38ed90981b6285ad",
       "dateSource": "asset-update"
     },
     "oude-turfmarkt-139": {
@@ -10552,18 +10557,18 @@
       "dateSource": "asset-update"
     },
     "rapenburgerstraat-220": {
-      "updatedAt": "2026-12-18T01:19:43.694Z",
-      "version": "69c9523d301afb34",
+      "updatedAt": "2026-12-22T22:20:26.917Z",
+      "version": "77aa25581e128563",
       "dateSource": "asset-update"
     },
     "rapenburgerstraat-220.lod1": {
-      "updatedAt": "2026-12-18T01:26:41.239Z",
-      "version": "f75ef31b4f0d539b",
+      "updatedAt": "2026-12-22T22:15:53.629Z",
+      "version": "4533822daeb0b3f7",
       "dateSource": "asset-update"
     },
     "rapenburgerstraat-220.lod2": {
-      "updatedAt": "2026-12-18T01:26:45.875Z",
-      "version": "f63855b9698eb867",
+      "updatedAt": "2026-12-22T22:17:19.741Z",
+      "version": "446e6d1ce1048bb4",
       "dateSource": "asset-update"
     },
     "rapenburgerstraat-4": {
@@ -11172,13 +11177,13 @@
       "dateSource": "asset-update"
     },
     "scheepvaarthuis.lod1": {
-      "updatedAt": "2026-12-22T19:39:31.604Z",
-      "version": "a8794bb50ba60a22",
+      "updatedAt": "2026-12-22T22:02:44.997Z",
+      "version": "98317531398ff9a5",
       "dateSource": "asset-update"
     },
     "scheepvaarthuis.lod2": {
-      "updatedAt": "2026-12-22T19:13:33.484Z",
-      "version": "6fa0d311b68d8722",
+      "updatedAt": "2026-12-22T22:02:46.901Z",
+      "version": "48421277fe400543",
       "dateSource": "asset-update"
     },
     "scheepvaartmuseum": {
@@ -11257,18 +11262,18 @@
       "dateSource": "asset-update"
     },
     "schreierstoren": {
-      "updatedAt": "2026-10-20T10:13:04.917Z",
-      "version": "bdfa675b2af9ea8a",
+      "updatedAt": "2026-12-22T22:09:21.925Z",
+      "version": "ee88109b6fa20225",
       "dateSource": "asset-update"
     },
     "schreierstoren.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.706Z",
-      "version": "134ce66926cb7107",
+      "updatedAt": "2026-12-22T22:15:53.201Z",
+      "version": "e800ab8cf97305fc",
       "dateSource": "asset-update"
     },
     "schreierstoren.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.182Z",
-      "version": "8d10c48caa05ea3f",
+      "updatedAt": "2026-12-22T22:16:46.661Z",
+      "version": "fe07703cb69133a9",
       "dateSource": "asset-update"
     },
     "schutterstoren": {
@@ -13702,18 +13707,18 @@
       "dateSource": "asset-update"
     },
     "westerkerk": {
-      "updatedAt": "2026-12-01T22:44:08.396Z",
-      "version": "d31693c109f93a16",
+      "updatedAt": "2026-12-22T22:09:53.361Z",
+      "version": "8c57ba8fc8ac5cd3",
       "dateSource": "asset-update"
     },
     "westerkerk.lod1": {
-      "updatedAt": "2026-12-13T08:51:17.549Z",
-      "version": "fb939d6ffaa6a0df",
+      "updatedAt": "2026-12-22T22:15:52.817Z",
+      "version": "2d585142b831fca2",
       "dateSource": "asset-update"
     },
     "westerkerk.lod2": {
-      "updatedAt": "2026-12-01T23:32:55.034Z",
-      "version": "7c3f4bb3d7629797",
+      "updatedAt": "2026-12-22T22:18:03.885Z",
+      "version": "cb83f94912d5b2cc",
       "dateSource": "asset-update"
     },
     "westermarkt-1-17": {

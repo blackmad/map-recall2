@@ -585,17 +585,17 @@
     }
   },
   "westerkerk": {
-    "sourceHash": "d31693c109f93a16",
+    "sourceHash": "8c57ba8fc8ac5cd3",
     "buildVersion": 3,
-    "bytes": 171156,
-    "triangles": 11923,
+    "bytes": 241008,
+    "triangles": 18005,
     "far": true,
     "lod2": {
-      "sourceHash": "d31693c109f93a16",
+      "sourceHash": "8c57ba8fc8ac5cd3",
       "buildVersion": 6,
-      "bytes": 27616,
-      "triangles": 1315,
-      "cap": 600
+      "bytes": 61288,
+      "triangles": 3831,
+      "cap": 1100
     }
   },
   "concertgebouw": {
@@ -755,10 +755,18 @@
     }
   },
   "melkweg": {
-    "sourceHash": "94ef7d2cb1f0f4c5",
-    "buildVersion": 2,
-    "bytes": 53484,
-    "triangles": 1668
+    "sourceHash": "51f20a24fd54e9eb",
+    "buildVersion": 3,
+    "bytes": 216732,
+    "triangles": 12796,
+    "far": true,
+    "lod2": {
+      "sourceHash": "51f20a24fd54e9eb",
+      "buildVersion": 6,
+      "bytes": 17344,
+      "triangles": 547,
+      "cap": 600
+    }
   },
   "silodam": {
     "sourceHash": "d2c86d728effc252",
@@ -1386,17 +1394,17 @@
     }
   },
   "allard-pierson": {
-    "sourceHash": "61f392d3479c616f",
-    "buildVersion": 2,
-    "bytes": 59696,
-    "triangles": 2582,
-    "lod1SourceHash": "61f392d3479c616f",
+    "sourceHash": "d3178a46c44779db",
+    "buildVersion": 3,
+    "bytes": 301140,
+    "triangles": 19750,
+    "far": true,
     "lod2": {
-      "sourceHash": "61f392d3479c616f",
+      "sourceHash": "d3178a46c44779db",
       "buildVersion": 6,
-      "bytes": 23716,
-      "triangles": 1490,
-      "lod1SourceHash": "61f392d3479c616f"
+      "bytes": 19648,
+      "triangles": 714,
+      "cap": 700
     }
   },
   "dominicuskerk": {
@@ -1851,15 +1859,16 @@
     }
   },
   "schreierstoren": {
-    "sourceHash": "bdfa675b2af9ea8a",
+    "sourceHash": "ee88109b6fa20225",
     "buildVersion": 2,
-    "bytes": 19652,
-    "triangles": 595,
+    "bytes": 49824,
+    "triangles": 1909,
     "lod2": {
-      "sourceHash": "bdfa675b2af9ea8a",
+      "sourceHash": "ee88109b6fa20225",
       "buildVersion": 6,
-      "bytes": 4868,
-      "triangles": 94
+      "bytes": 13184,
+      "triangles": 400,
+      "cap": 400
     }
   },
   "huize-lydia": {
@@ -1916,15 +1925,16 @@
     }
   },
   "oude-lutherse-kerk": {
-    "sourceHash": "25dff0aff7617d30",
+    "sourceHash": "47a1757a402db1bf",
     "buildVersion": 2,
-    "bytes": 45808,
-    "triangles": 2162,
+    "bytes": 78632,
+    "triangles": 4167,
     "lod2": {
-      "sourceHash": "25dff0aff7617d30",
+      "sourceHash": "47a1757a402db1bf",
       "buildVersion": 6,
-      "bytes": 7480,
-      "triangles": 260
+      "bytes": 13396,
+      "triangles": 449,
+      "cap": 450
     }
   },
   "kattenkabinet": {
@@ -4019,8 +4029,8 @@
     "lod2": {
       "sourceHash": "da47cd58262034b5",
       "buildVersion": 6,
-      "bytes": 65124,
-      "triangles": 6218
+      "bytes": 10304,
+      "triangles": 566
     }
   },
   "vriesseveem-9": {
@@ -6341,28 +6351,30 @@
     }
   },
   "de-jaren": {
-    "sourceHash": "62e89606fb5a5146",
+    "sourceHash": "73e5656b1b18b6c1",
     "buildVersion": 2,
-    "bytes": 40184,
-    "triangles": 1517,
+    "bytes": 77976,
+    "triangles": 3525,
     "lod2": {
-      "sourceHash": "62e89606fb5a5146",
+      "sourceHash": "73e5656b1b18b6c1",
       "buildVersion": 6,
-      "bytes": 6224,
-      "triangles": 128
+      "bytes": 11064,
+      "triangles": 261,
+      "cap": 450
     }
   },
   "handelsbank-singel-250": {
-    "sourceHash": "035277b8c4379f91",
+    "sourceHash": "c7154733a417701c",
     "buildVersion": 3,
-    "bytes": 139932,
-    "triangles": 8035,
+    "bytes": 178152,
+    "triangles": 10431,
     "far": true,
     "lod2": {
-      "sourceHash": "035277b8c4379f91",
+      "sourceHash": "c7154733a417701c",
       "buildVersion": 6,
-      "bytes": 15268,
-      "triangles": 442
+      "bytes": 16876,
+      "triangles": 597,
+      "cap": 600
     }
   },
   "holland-casino-amsterdam": {
@@ -6770,16 +6782,17 @@
     }
   },
   "rapenburgerstraat-220": {
-    "sourceHash": "69c9523d301afb34",
+    "sourceHash": "77aa25581e128563",
     "buildVersion": 3,
-    "bytes": 154788,
-    "triangles": 9954,
+    "bytes": 250084,
+    "triangles": 15344,
     "far": true,
     "lod2": {
-      "sourceHash": "69c9523d301afb34",
+      "sourceHash": "77aa25581e128563",
       "buildVersion": 6,
-      "bytes": 32988,
-      "triangles": 1499
+      "bytes": 15812,
+      "triangles": 427,
+      "cap": 700
     }
   },
   "rapenburgerstraat-4": {

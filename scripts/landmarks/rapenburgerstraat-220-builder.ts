@@ -229,7 +229,7 @@ export function buildRapenburgerstraat220(_w: number, _d: number, b: BuildingToo
     // town-house part: red doors and a dark boarded storey under the white wall
     const doors = [13.4, 17.6, 21.8].map(t => win(t - 0.5, t + 0.5, [0.1, 2.5])), lw = [15.4, 19.6, 23.1].map(t => win(t - 0.6, t + 0.6, [0.9, 2.5])), up = grid([13.9, 18, 22.1], 1.1, [[6.6, 8.4], [9.3, 11.1], [12.1, 13.6]]), slits = grid([16, 20.1], 0.9, [[7.6, 8.1], [10.3, 10.8], [12.8, 13.3]]);
     ne.wall(rect(A, C, 0, 14.7), [...doors, ...lw, ...up, ...slits], RENDER); doors.forEach(h => { ne.face([[h.t - 0.5, 0.1], [h.t + 0.5, 0.1], [h.t + 0.5, 2.5], [h.t - 0.5, 2.5]], [], -0.2, MAUVE); }); lw.forEach(h => sash(ne, h)); up.forEach(h => sash(ne, h)); slits.forEach(h => sash(ne, h, 1));
-    ne.box(A + 0.05, C, 2.75, 5.6, 0, 0.12, SHOP); for (const t of [13.9, 18, 22.1]) { ne.box(t - 0.8, t + 0.8, 3.9, 5.2, 0.12, 0.16, 'frame'); ne.box(t - 0.7, t + 0.7, 4.0, 5.1, 0.16, 0.21, 'glass'); }
+    const lit: Hole[] = [13.9, 18, 22.1].map(t => ({t, w: 1.5, y0: 3.95, y1: 5.15})), band = rect(A + 0.05, C, 2.75, 5.6); ne.wall(band, lit, SHOP, 0.18, 0.1); ne.rim(band, 0, 0.18, SHOP); for (const h of lit) ne.glaze(h, {frame: 'frame', depth: 0.1, lights: 1}, 0.18);
     // grey-brown brick up to the open corner
     const sm = grid([26.3, 29.5, 32.7, 35.9, 39.1, 42.3, 45.5, 48.4], 1.15, [[1.6, 2.8], ...NW_ROWS.map(([a, z]) => [a + 0.15, z] as Row)]); ne.wall(rect(C, K, 0, TOP), sm, GREYBROWN); sm.forEach(h => sash(ne, h, 1)); ne.wall(rect(K, NL, 0, GF), [win(K + 0.6, NL - 0.4, [0.3, 3.0])], SHOP); shop(ne, win(K + 0.6, NL - 0.4, [0.3, 3.0]), 3);
     coping(ne, C, K, TOP); coping(ne, A, C, 14.7);

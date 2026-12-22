@@ -3674,8 +3674,8 @@
     },
     "groundAltitudeMetres": 0,
     "materialOverrides": {
-      "brick": "#8f7e70",
-      "red": "#9e8f81",
+      "brick": "#877b71",
+      "red": "#968b81",
       "stone": "#aaa395",
       "ochre": "#e8e1cb",
       "frame": "#e9e4d4",
@@ -86319,9 +86319,9 @@
       "phi": 1.2
     },
     "materialOverrides": {
-      "brick": "#986c5d",
+      "brick": "#8c7164",
       "greyBrick": "#a0846f",
-      "red": "#8c5747",
+      "red": "#865e50",
       "stone": "#ab9a8c",
       "ochre": "#ece7da",
       "white": "#efece2",
@@ -102417,7 +102417,7 @@
     "bagYear": 1998,
     "materialOverrides": {
       "brick": "#8d6a5e",
-      "pink": "#b27f74",
+      "pink": "#d3b8a9",
       "concrete": "#bfc3c2",
       "stone": "#eeece4",
       "red": "#b78a74",
