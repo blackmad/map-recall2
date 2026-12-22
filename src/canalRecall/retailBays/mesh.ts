@@ -11,6 +11,9 @@ export const RETAIL_BAY_SUFFIX = ':bay';
 export const retailBayBase = (id: string): string | null => id.endsWith(RETAIL_BAY_SUFFIX) ? id.slice(0, -RETAIL_BAY_SUFFIX.length) : null;
 /** The live front stands this far behind the facade plane, inside the void (no z-fight with the model's piers). */
 export const BAY_INSET_M = 0.02;
+/** A room keeps this clear of the void's lining, which is 2 cm thick and stands up to 9 cm off its nominal depth and square
+ *  (measured in the Utrechtsestraat, Kalverstraat and Bilderdijkstraat models): nearer, the black lining covered the room's walls. */
+export const BAY_ROOM_CLEAR_M = 0.14;
 /** The vacant front's type: plain glazing, neutral fill, the bay's paint; never a template shop. */
 export const VACANT_BAY_TEMPLATE = 'clothes';
 

@@ -60,6 +60,12 @@ export function collectSlots<T>(run: () => T): { value: T; slots: RoomSlot[] } {
 export const collecting = (): boolean => sink !== null;
 export function recordSlot(s: RoomSlot): void { sink?.push(s); }
 
+/** An open bay of a hand-made building (retailBays/): its front draws once, in the walls chunk, and shows with the model. */
+export type BayScope = { /** The range its front draws into (`<pand>:bay`). */ id: string; /** What the building leaves for a room behind [r0, r1] of a front's frame: its ends along the wall and its depth (m). */ limits: (e: RoomSlot['e'], r0: number, r1: number) => { a0: number; a1: number; depthM: number } };
+let bay: BayScope | null = null;
+export function inBay<T>(scope: BayScope, run: () => T): T { const before = bay; bay = scope; try { return run(); } finally { bay = before; } }
+export const bayScope = (): BayScope | null => bay;
+
 /** One room of a shop: the bays of one front that share a wall line, floor and depth. */
 export type KitRoom = { id: string; key: string; trade: Kind; seed: string; /** The back-left corner's wall point is `at`; x runs along `ax`, y along `ay` (out to the street). */ at: [number, number]; ax: [number, number]; ay: [number, number]; z0: number; W: number; D: number; H: number; sill: number; bays: Array<[number, number]> };
 /** Bays of one shop closer than this along the wall look into one room (a door or a pier between them). */

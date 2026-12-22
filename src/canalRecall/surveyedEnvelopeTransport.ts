@@ -46,7 +46,8 @@ export function buildTransportedEnvelopeChunk(features:readonly Feature[],option
  }
  const build=()=>buildFeatureChunk(features,options.look,options.mode??'walls',options.streets,options.profiles,options.contextFeatures,options.hostOpenings,bindings,{...(options.shellRoofs?{shellRoofs:true}:{}),...(options.facadeRecord?{facadeRecord:true}:{}),...(options.specFor?{specFor:options.specFor}:{}),...(options.cellTile?{cellTile:options.cellTile}:{})});
  // `?roomKit=1`: the shop rooms the shared kit furnishes travel with the walls they stand behind (roomKit/slots.ts).
- const kit=roomKitOn()?collectSlots(build):null;
+ // The extras chunk lays out the same fronts without drawing them: its rooms would be the walls chunk's again.
+ const kit=roomKitOn()&&options.mode!=='extras'?collectSlots(build):null;
  const chunk:ReturnType<typeof build>=kit?(kit.slots.length?{...kit.value,kitRooms:roomsOfSlots(kit.slots)}:kit.value):build();
  const sourceIds=new Set(features.map(f=>String(f.properties.id??'')));
  const boundParentIds=options.mode==='extras'||options.mode==='rooms'||options.mode==='cellRooms'?[]:[...bindings.keys()].filter(id=>sourceIds.has(id)&&chunk.ranges.some(r=>r.id===id&&r.count>0));
