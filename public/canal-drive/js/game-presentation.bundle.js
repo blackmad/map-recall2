@@ -258,6 +258,9 @@
     "setup.view.headingHint": "Flat map, turns with you",
     "setup.view.chase": "Chase",
     "setup.view.chaseHint": "Low 3D, behind the vehicle",
+    "setup.view.closeHint": "Low 3D, close behind you",
+    "setup.view.saddle": "First person",
+    "setup.view.saddleHint": "3D, from the saddle",
     "setup.view.cockpit": "Cockpit",
     "setup.view.cockpitHint": "Low 3D, over the bumper",
     "setup.route": "Route",
@@ -465,6 +468,9 @@
     "hud.zoom": "Zoom {percent}%",
     "hud.streak": "{streak} streak \xB7 {mult}\xD7",
     "hud.streakCompact": "{streak}\xD7streak",
+    "hud.rideTo": "Ride to",
+    "hud.rideToDue": "Ride to a street you have met",
+    "hud.rideToDueLine": "You will be asked its name when you get there.",
     "hud.toDestination": "to {name}",
     "hud.lap": "LAP {current} / {total}",
     "hud.complete": "{percent}% COMPLETE",
@@ -614,7 +620,7 @@
     "help.nameTitle": "Name it",
     "help.nameBody": "Turn onto a new canal or street and the ride stops to ask its name. Pick it, type it, or choose No idea \u2014 either way the answer is shown, and the right one lights up on the map. Nothing on screen names it before you answer.",
     "help.rememberTitle": "Remember it",
-    "help.rememberBody": "Names you get right come back later, just before you would forget them (spaced review). Knowledge on the setup screen shows what is due. \u201C% new\u201D on the destination card is how much of the route you have not ridden before.",
+    "help.rememberBody": "Names you get right come back later, just before you would forget them (spaced review). Knowledge on the setup screen shows what is due.",
     // --- Mission briefing -----------------------------------------------------
     "mission.destination": "your destination",
     "mission.city": "the city",
@@ -885,10 +891,6 @@
     "postcard.saveError": "Could not save, try again",
     "postcard.save": "Save postcard",
     "feedback.reportProblem": "Report a problem",
-    "ride.hint.keys": "Arrow Keys / WASD - Drive    SPACE - Drift    TAB - Map    -/+ Zoom",
-    "ride.hint.touch": "Left side: Steer    Right side: Gas/Brake    Double-tap: Drift",
-    "ride.introStreets": "Navigate the real street network and name each street after you turn",
-    "ride.introCanals": "Navigate the real canal network and name each waterway after you turn",
     "ride.introTransit": "Ride real tram corridors and name the lines and stops",
     "ride.nextRoute": "Next route",
     "ride.nextStop": "Next stop",
@@ -976,19 +978,6 @@
     "poi.chip.market": "Market",
     "poi.chip.place": "Place",
     "poi.seriesPart": "Part {n} of {m} of {series}.",
-    "ride.rules.title": "HOW TO PLAY",
-    "ride.rules.bike1": "1. Use WASD or the arrow keys to steer the bike",
-    "ride.rules.bike2": "2. Stay on mapped streets; the road guard keeps you on the network",
-    "ride.rules.bike3": "3. After entering a differently named street, name it",
-    "ride.rules.boat1": "1. Use WASD or the arrow keys to steer the boat",
-    "ride.rules.boat2": "2. The boat slows dramatically when it leaves mapped water",
-    "ride.rules.boat3": "3. After entering a differently named waterway, name it",
-    "ride.rules.transit1": "1. Follow the mapped corridor toward the destination",
-    "ride.rules.transit2": "2. Stops and line names are the questions here",
-    "ride.rules.transit3": "3. After entering a differently named line, name it",
-    "ride.rules.labels": "4. Map labels are hidden: navigate from the shape of the city",
-    "ride.rules.map": "5. TAB toggles the overview map; -/+ changes zoom",
-    "ride.rules.prototype": "6. This is an early prototype \u2014 feedback is the point",
     "finish.destination": "your destination",
     "finish.newNames.one": "{count} new name",
     "finish.newNames.other": "{count} new names",
@@ -1062,54 +1051,50 @@
     "signWall.more": "+{count} more",
     "signWall.all": "Show all {count} neighbourhoods",
     "signWall.fewer": "Show fewer",
-    "delivery.ticket.header": "OLIEBOLLEN ROUND",
-    "delivery.ticket.kicker": "THE TICKET",
-    "delivery.ticket.story": "Four orders from the stand on {stand}. Pick the one to ride first. There is no clock: the bag only cools if you wander.",
-    "delivery.address.corner": "{street}, corner {cross}",
-    "delivery.address.buurt": "{street}, in {buurt}",
-    "delivery.next": "Next: {address}",
-    "delivery.end": "End round",
-    "delivery.again": "Another round",
-    "delivery.delivered.hot": "DELIVERED HOT",
-    "delivery.delivered.warm": "DELIVERED WARM",
-    "delivery.delivered.cold": "DELIVERED COLD",
-    "delivery.warmth.hot": "HOT",
-    "delivery.warmth.warm": "WARM",
-    "delivery.warmth.cold": "COLD",
-    "delivery.numbers.of": "{done} of {total} delivered",
-    "delivery.numbers.detour": "{ratio}\xD7 the shortest way",
-    "delivery.numbers.hot": "{count} hot",
-    "delivery.round.header": "ROUND DONE",
-    "delivery.round.place": "{hot} of {total} delivered hot",
-    "delivery.round.kicker": "THE ROUND",
-    "delivery.round.story": "From {stand}: {streets}.",
-    "delivery.story.kicker": "HOW YOU FOUND IT",
-    "delivery.story.clean": "Straight there from memory.",
-    "delivery.story.helped": "Help used: {steps}.",
-    "delivery.story.apprentice": "A street new to you: the needle showed the way, and now you have ridden it.",
-    "delivery.help.buurt": "Which buurt?",
+    "delivery.loading": "Filling the first bag\u2026",
+    "delivery.bagOf": "Bag {number} of {total}",
+    "delivery.corner": "corner {cross}",
+    "delivery.end": "Stop for today",
+    "delivery.again": "Four more bags",
+    "delivery.way.start.straight": "straight on along {name}",
+    "delivery.way.start.left": "left along {name}",
+    "delivery.way.start.right": "right along {name}",
+    "delivery.way.start.back": "turn round and go along {name}",
+    "delivery.way.turnRound": "turn round",
+    "delivery.way.off": "It is off {name}.",
+    "delivery.way.past": "It is where {name} ends.",
+    "delivery.way.corner": "It is at the corner on your ticket.",
+    "delivery.way.here.ahead": "It is straight ahead, in this same street.",
+    "delivery.way.here.back": "It is behind you, in this same street.",
     "delivery.help.ask": "Ask the way",
-    "delivery.help.show": "Show me",
-    "delivery.help.free": "free",
-    "delivery.help.step": "bag cools a step",
-    "delivery.help.cold": "arrives cold",
-    "delivery.help.inBuurt": "It is in {buurt}.",
-    "delivery.help.passerBy": "A passer-by: \u201C{words}\u201D",
-    "delivery.help.title": "HELP",
-    "delivery.deliverTo": "Deliver to",
-    "delivery.trend.warmer": "Getting warmer",
-    "delivery.trend.colder": "Getting colder",
-    "delivery.trend.steady": "No closer",
-    "delivery.help.spent": "No help left: the route is on the map.",
+    "delivery.help.area": "Show me roughly where",
+    "delivery.help.needle": "Point me there",
+    "delivery.said.area": "Somewhere in the lit part of the map.",
+    "delivery.said.needle": "Follow the needle.",
     "delivery.dir.left": "left onto {name}",
     "delivery.dir.right": "right onto {name}",
     "delivery.dir.straight": "straight on into {name}",
     "delivery.dir.then": ", then ",
+    "delivery.dir.left.unnamed": "left",
+    "delivery.dir.right.unnamed": "right",
+    "delivery.dir.straight.unnamed": "straight on",
     "delivery.dir.arrive": "you are there",
-    "delivery.noSigns": "Deliver a street you have met, without Show me, and its sign goes up here.",
+    "delivery.tip.hot": "Delivered, still hot",
+    "delivery.tip.warm": "Delivered, still warm",
+    "delivery.tip.cold": "Delivered",
+    "delivery.door.1": "\u201CYou found us! Here, keep the change.\u201D",
+    "delivery.door.2": "\u201COliebollen! The kids have been at the window all morning.\u201D",
+    "delivery.door.3": "\u201CI could smell them coming round the corner. Take one yourself.\u201D",
+    "delivery.door.4": "\u201CJust in time for coffee. Thank you!\u201D",
+    "delivery.door.sign": "On your sign wall",
+    "delivery.shift.header": "BASKET EMPTY",
+    "delivery.shift.place": "Every bag delivered",
+    "delivery.shift.kicker": "YOUR SHIFT",
+    "delivery.shift.story": "From the stand on {stand} to {streets}.",
+    "delivery.shift.numbers": "{doors} doors  \xB7  {km} km",
+    "delivery.noSigns": "Find a street without the needle and its sign goes up here.",
     "ride.secondChance": "You will meet it again before {place}.",
-    "ride.secondChance.end": "the end of the ride",
-    "delivery.bag": "BAG"
+    "ride.secondChance.end": "the end of the ride"
   };
 
   // src/i18n/messages/nl.ts
@@ -1139,6 +1124,9 @@
     "setup.view.headingHint": "Platte kaart, draait met je mee",
     "setup.view.chase": "Volgcam",
     "setup.view.chaseHint": "Laag 3D, achter het voertuig",
+    "setup.view.closeHint": "Laag 3D, vlak achter je",
+    "setup.view.saddle": "Eerste persoon",
+    "setup.view.saddleHint": "3D, vanuit het zadel",
     "setup.view.cockpit": "Cockpit",
     "setup.view.cockpitHint": "Laag 3D, over de motorkap",
     "setup.route": "Route",
@@ -1346,6 +1334,9 @@
     "hud.zoom": "Zoom {percent}%",
     "hud.streak": "{streak} op rij \xB7 {mult}\xD7",
     "hud.streakCompact": "{streak}\xD7op rij",
+    "hud.rideTo": "Rijd naar",
+    "hud.rideToDue": "Rijd naar een straat die je al kent",
+    "hud.rideToDueLine": "Je krijgt de naam als vraag zodra je er bent.",
     "hud.toDestination": "naar {name}",
     "hud.lap": "RONDE {current} / {total}",
     "hud.complete": "{percent}% VOLTOOID",
@@ -1495,7 +1486,7 @@
     "help.nameTitle": "Benoem het",
     "help.nameBody": "Sla je een nieuwe gracht of straat in, dan stopt de rit om de naam te vragen. Kies hem, typ hem, of kies Geen idee \u2014 hoe dan ook zie je het antwoord, en de juiste naam licht op de kaart op. Niets op het scherm verklapt de naam voor je antwoordt.",
     "help.rememberTitle": "Onthoud het",
-    "help.rememberBody": "Namen die je goed hebt, komen later terug, net voordat je ze zou vergeten (gespreide herhaling). Kennis op het startscherm laat zien wat er te doen is. \u201C% nieuw\u201D op de bestemmingskaart is hoeveel van de route je nog niet eerder reed.",
+    "help.rememberBody": "Namen die je goed hebt, komen later terug, net voordat je ze zou vergeten (gespreide herhaling). Kennis op het startscherm laat zien wat er te doen is.",
     // --- Opdrachtregel --------------------------------------------------------
     "mission.destination": "je bestemming",
     "mission.city": "de stad",
@@ -1766,10 +1757,6 @@
     "postcard.saveError": "Opslaan mislukte, probeer opnieuw",
     "postcard.save": "Postkaart opslaan",
     "feedback.reportProblem": "Meld een probleem",
-    "ride.hint.keys": "Pijltjes / WASD - Rijden    SPATIE - Driften    TAB - Kaart    -/+ Zoom",
-    "ride.hint.touch": "Links: Sturen    Rechts: Gas/Rem    Dubbeltik: Driften",
-    "ride.introStreets": "Rijd door het echte stratennetwerk en benoem elke straat na de bocht",
-    "ride.introCanals": "Rijd door het echte grachtennetwerk en benoem elke waterweg na de bocht",
     "ride.introTransit": "Rijd echte tramcorridors en benoem de lijnen en haltes",
     "ride.nextRoute": "Volgende route",
     "ride.nextStop": "Volgende stop",
@@ -1857,19 +1844,6 @@
     "poi.chip.market": "Markt",
     "poi.chip.place": "Plek",
     "poi.seriesPart": "Deel {n} van {m} van {series}.",
-    "ride.rules.title": "HOE SPEEL JE",
-    "ride.rules.bike1": "1. Stuur de fiets met WASD of de pijltjestoetsen",
-    "ride.rules.bike2": "2. Blijf op gemapte straten; de wegbeveiliging houdt je op het netwerk",
-    "ride.rules.bike3": "3. Sla je een anders genoemde straat in, benoem die dan",
-    "ride.rules.boat1": "1. Stuur de boot met WASD of de pijltjestoetsen",
-    "ride.rules.boat2": "2. De boot vertraagt sterk zodra hij gemapt water verlaat",
-    "ride.rules.boat3": "3. Vaar je een anders genoemde waterweg in, benoem die dan",
-    "ride.rules.transit1": "1. Volg de gemapte corridor richting de bestemming",
-    "ride.rules.transit2": "2. Haltes en lijnnamen zijn hier de vragen",
-    "ride.rules.transit3": "3. Stap je over op een anders genoemde lijn, benoem die dan",
-    "ride.rules.labels": "4. Kaartlabels zijn verborgen: navigeer op de vorm van de stad",
-    "ride.rules.map": "5. TAB wisselt de overzichtskaart; -/+ verandert de zoom",
-    "ride.rules.prototype": "6. Dit is een vroeg prototype \u2014 feedback is het doel",
     "finish.destination": "je bestemming",
     "finish.newNames.one": "{count} nieuwe naam",
     "finish.newNames.other": "{count} nieuwe namen",
@@ -1941,54 +1915,50 @@
     "signWall.more": "+{count} meer",
     "signWall.all": "Alle {count} buurten tonen",
     "signWall.fewer": "Minder tonen",
-    "delivery.ticket.header": "OLIEBOLLENRONDE",
-    "delivery.ticket.kicker": "DE BON",
-    "delivery.ticket.story": "Vier bestellingen vanaf de kraam op de {stand}. Kies welke je eerst brengt. Er loopt geen klok: de zak koelt alleen af als je omrijdt.",
-    "delivery.address.corner": "{street}, hoek {cross}",
-    "delivery.address.buurt": "{street}, in {buurt}",
-    "delivery.next": "Volgende: {address}",
-    "delivery.end": "Ronde stoppen",
-    "delivery.again": "Nog een ronde",
-    "delivery.delivered.hot": "HEET BEZORGD",
-    "delivery.delivered.warm": "LAUW BEZORGD",
-    "delivery.delivered.cold": "KOUD BEZORGD",
-    "delivery.warmth.hot": "HEET",
-    "delivery.warmth.warm": "LAUW",
-    "delivery.warmth.cold": "KOUD",
-    "delivery.numbers.of": "{done} van {total} bezorgd",
-    "delivery.numbers.detour": "{ratio}\xD7 de kortste weg",
-    "delivery.numbers.hot": "{count} heet",
-    "delivery.round.header": "RONDE KLAAR",
-    "delivery.round.place": "{hot} van {total} heet bezorgd",
-    "delivery.round.kicker": "DE RONDE",
-    "delivery.round.story": "Vanaf de {stand}: {streets}.",
-    "delivery.story.kicker": "HOE JE HET VOND",
-    "delivery.story.clean": "Uit je hoofd, recht erheen.",
-    "delivery.story.helped": "Hulp gebruikt: {steps}.",
-    "delivery.story.apprentice": "Een straat die nieuw voor je was: de naald wees de weg, en nu ben je er geweest.",
-    "delivery.help.buurt": "Welke buurt?",
+    "delivery.loading": "De eerste zak wordt gevuld\u2026",
+    "delivery.bagOf": "Zak {number} van {total}",
+    "delivery.corner": "hoek {cross}",
+    "delivery.end": "Stoppen voor vandaag",
+    "delivery.again": "Nog vier zakken",
+    "delivery.way.start.straight": "rechtdoor over {name}",
+    "delivery.way.start.left": "linksaf over {name}",
+    "delivery.way.start.right": "rechtsaf over {name}",
+    "delivery.way.start.back": "keer om en ga over {name}",
+    "delivery.way.turnRound": "keer om",
+    "delivery.way.off": "Het is een zijstraat van {name}.",
+    "delivery.way.past": "Het is waar {name} ophoudt.",
+    "delivery.way.corner": "Het is op de hoek die op je bon staat.",
+    "delivery.way.here.ahead": "Het is rechtdoor, in deze zelfde straat.",
+    "delivery.way.here.back": "Het is achter je, in deze zelfde straat.",
     "delivery.help.ask": "Vraag de weg",
-    "delivery.help.show": "Laat zien",
-    "delivery.help.free": "gratis",
-    "delivery.help.step": "zak koelt af",
-    "delivery.help.cold": "komt koud aan",
-    "delivery.help.inBuurt": "Het is in {buurt}.",
-    "delivery.help.passerBy": "Een voorbijganger: \u201E{words}\u201D",
-    "delivery.help.title": "HULP",
-    "delivery.deliverTo": "Bezorgen bij",
-    "delivery.trend.warmer": "Warmer",
-    "delivery.trend.colder": "Kouder",
-    "delivery.trend.steady": "Niet dichterbij",
-    "delivery.help.spent": "Geen hulp meer: de route staat op de kaart.",
+    "delivery.help.area": "Laat zien waar ongeveer",
+    "delivery.help.needle": "Wijs me de weg",
+    "delivery.said.area": "Ergens in het verlichte stuk van de kaart.",
+    "delivery.said.needle": "Volg de naald.",
     "delivery.dir.left": "linksaf de {name} in",
     "delivery.dir.right": "rechtsaf de {name} in",
     "delivery.dir.straight": "rechtdoor de {name} in",
     "delivery.dir.then": ", dan ",
+    "delivery.dir.left.unnamed": "linksaf",
+    "delivery.dir.right.unnamed": "rechtsaf",
+    "delivery.dir.straight.unnamed": "rechtdoor",
     "delivery.dir.arrive": "je bent er",
-    "delivery.noSigns": "Bezorg in een straat die je kent, zonder Laat zien, en het bordje komt hier.",
+    "delivery.tip.hot": "Bezorgd, nog heet",
+    "delivery.tip.warm": "Bezorgd, nog warm",
+    "delivery.tip.cold": "Bezorgd",
+    "delivery.door.1": "\u201CJe hebt ons gevonden! Hou het wisselgeld maar.\u201D",
+    "delivery.door.2": "\u201COliebollen! De kinderen staan al de hele ochtend voor het raam.\u201D",
+    "delivery.door.3": "\u201CIk rook ze de hoek al om komen. Neem er zelf ook een.\u201D",
+    "delivery.door.4": "\u201CPrecies op tijd voor de koffie. Dank je wel!\u201D",
+    "delivery.door.sign": "Aan je bordenmuur",
+    "delivery.shift.header": "MAND LEEG",
+    "delivery.shift.place": "Alle zakken bezorgd",
+    "delivery.shift.kicker": "JE RONDE",
+    "delivery.shift.story": "Van de kraam op de {stand} naar {streets}.",
+    "delivery.shift.numbers": "{doors} deuren  \xB7  {km} kilometer",
+    "delivery.noSigns": "Vind een straat zonder de naald en het bordje komt hier.",
     "ride.secondChance": "Je komt hem weer tegen voor {place}.",
-    "ride.secondChance.end": "het einde van de rit",
-    "delivery.bag": "ZAK"
+    "ride.secondChance.end": "het einde van de rit"
   };
 
   // src/i18n/language.ts
@@ -9373,64 +9343,50 @@
     if (mastery <= 0) return "new";
     return mastery >= KNOWN_MASTERY ? "known" : "half";
   }
-  function assistFor(order) {
-    return order.familiarity === "new" ? "apprentice" : "courier";
-  }
-  function addressLine(order, say2) {
-    return order.form === "buurt" && order.buurt ? say2.inBuurt(order.street, order.buurt) : say2.corner(order.street, order.cross);
-  }
   function metresBetween(a, b) {
     const dy = (a.lat - b.lat) * 111320;
     const dx = (a.lng - b.lng) * 111320 * Math.cos((a.lat + b.lat) / 2 * Math.PI / 180);
     return Math.hypot(dx, dy);
   }
+  var SHIFT_DOORS = 4;
   var WANT = ["due", "half", "half", "new"];
-  function dealTicket(corners, stand, knowledge, rand, options = {}) {
-    const count = options.count ?? 4;
-    const minM = options.minM ?? 250;
-    const maxM = options.maxM ?? 1100;
-    const spacingM = options.spacingM ?? 150;
-    const byKind = /* @__PURE__ */ new Map();
-    for (const corner of corners) {
-      const d = metresBetween(corner, stand);
-      if (d < minM || d > maxM) continue;
-      for (const [street, cross] of [[corner.a, corner.b], [corner.b, corner.a]]) {
-        const fam = familiarity(street, knowledge);
-        const crossFam = familiarity(cross, knowledge);
-        const unfindable = fam === "new" && crossFam === "new" ? 1 : 0;
-        const form = fam === "new" ? "buurt" : "corner";
-        const list2 = byKind.get(fam) ?? [];
-        list2.push({
-          id: `${street}|${cross}`,
-          street,
-          cross,
-          buurt: corner.buurt,
-          lat: corner.lat,
-          lng: corner.lng,
-          familiarity: fam,
-          form,
-          score: rand() + unfindable
-        });
-        byKind.set(fam, list2);
+  var LEG_M = [[220, 420], [250, 550], [300, 700], [300, 800]];
+  function streetWeights(corners) {
+    const out = /* @__PURE__ */ new Map();
+    for (const { a, b } of corners) for (const name of [a, b]) out.set(name, (out.get(name) ?? 0) + 1);
+    return out;
+  }
+  var BIG_STREET_CORNERS = 5;
+  function dealOrder({ corners, weights, at, index: index2, knowledge, used, passed, rand }) {
+    const [minM, maxM] = LEG_M[Math.min(index2, LEG_M.length - 1)];
+    for (const reach of [maxM, maxM * 2]) {
+      const best = /* @__PURE__ */ new Map();
+      for (const corner of corners) {
+        const d = metresBetween(corner, at);
+        if (d < minM || d > reach) continue;
+        for (const [street, cross] of [[corner.a, corner.b], [corner.b, corner.a]]) {
+          if (used.has(street) || used.has(cross) || passed?.has(`${street}|${cross}`)) continue;
+          const fam = familiarity(street, knowledge);
+          const findable = familiarity(cross, knowledge) !== "new" || (weights.get(cross) ?? 0) >= BIG_STREET_CORNERS;
+          const score = rand() + (findable ? 0 : 1);
+          if (score >= (best.get(fam)?.score ?? Infinity)) continue;
+          best.set(fam, { score, order: {
+            id: `${street}|${cross}`,
+            street,
+            cross,
+            buurt: corner.buurt,
+            lat: corner.lat,
+            lng: corner.lng,
+            familiarity: fam
+          } });
+        }
+      }
+      for (const kind of [WANT[index2 % WANT.length], "half", "known", "due", "new"]) {
+        const found = best.get(kind);
+        if (found) return found.order;
       }
     }
-    for (const list2 of byKind.values()) list2.sort((x, y) => x.score - y.score);
-    const picked = [];
-    const usedStreets = /* @__PURE__ */ new Set();
-    const fits = (c) => !usedStreets.has(c.street) && !usedStreets.has(c.cross) && picked.every((order) => metresBetween(order, c) >= spacingM);
-    const take = (kind) => {
-      const found = (byKind.get(kind) ?? []).find(fits);
-      if (!found) return false;
-      const { score: _score, ...order } = found;
-      picked.push(order);
-      usedStreets.add(order.street);
-      return true;
-    };
-    for (const kind of WANT.slice(0, count)) {
-      if (take(kind)) continue;
-      for (const fallback of ["half", "known", "due", "new"]) if (take(fallback)) break;
-    }
-    return picked.slice(0, count);
+    return null;
   }
   var HOT_RATIO = 1.3;
   var WARM_RATIO = 2;
@@ -9440,89 +9396,119 @@
     return Math.max(1, riddenM / shortestM);
   }
   function warmthOf(input2) {
-    if (input2.shownRoute) return "cold";
+    if (input2.help?.includes("needle")) return "cold";
     const ratio = detourRatio(input2.riddenM, input2.shortestM);
     let step = ratio <= HOT_RATIO ? 0 : ratio <= WARM_RATIO ? 1 : 2;
-    if (input2.askedWay) step += 1;
+    if (input2.help?.includes("area")) step += 1;
     return STEPS[Math.min(2, step)];
   }
-  function coolness(input2) {
-    if (input2.shownRoute) return 1;
-    const ratio = detourRatio(input2.riddenM, input2.shortestM);
-    const base = ratio <= HOT_RATIO ? (ratio - 1) / (HOT_RATIO - 1) / 3 : ratio <= WARM_RATIO ? 1 / 3 + (ratio - HOT_RATIO) / (WARM_RATIO - HOT_RATIO) / 3 : 2 / 3 + Math.min(1, (ratio - WARM_RATIO) / WARM_RATIO) / 3;
-    return Math.min(1, base + (input2.askedWay ? 1 / 3 : 0));
+  function gradeFor(warmth, help, fam) {
+    if (help.includes("needle")) return "exposure";
+    return warmth === "hot" && !help.length && fam !== "new" ? "clean" : "hard";
   }
-  function gradeFor(warmth, help, assist) {
-    if (help.shownRoute || assist === "apprentice") return "exposure";
-    if (warmth === "hot" && !help.askedWay) return "clean";
-    return warmth === "cold" ? "exposure" : "hard";
-  }
-  var HELP_STEPS = ["buurt", "ask", "show"];
+  var HELP_STEPS = ["ask", "area", "needle"];
   function nextHelp(used) {
     return HELP_STEPS.find((step) => !used.includes(step)) ?? null;
   }
-  var TURN_DEG = 32;
-  function directions(samples, stepM, { max = 3, minRunM = 25 } = {}) {
-    if (samples.length < 3) return [];
+  var TURN_DEG = 38;
+  var LINK_M = 25;
+  var DOWN_STREET_M = 40;
+  var LOOK_M = 20;
+  function pathFromRider(path, at, reach) {
+    let best = null, ridden = 0;
+    for (let i = 0; i + 1 < path.length && ridden < reach * 12; i++) {
+      const a = path[i], b = path[i + 1], dx = b.x - a.x, dy = b.y - a.y, len2 = dx * dx + dy * dy;
+      const t2 = len2 ? Math.max(0, Math.min(1, ((at.x - a.x) * dx + (at.y - a.y) * dy) / len2)) : 0;
+      const x = a.x + dx * t2, y = a.y + dy * t2, d = Math.hypot(at.x - x, at.y - y);
+      if (d < reach && (!best || d < best.d)) best = { i, x, y, d };
+      ridden += Math.sqrt(len2);
+    }
+    return best ? [{ x: best.x, y: best.y }, ...path.slice(best.i + 1)] : path.length ? [{ x: at.x, y: at.y }, ...path] : [];
+  }
+  function streetRuns(samples, stepM) {
     const runs = [];
     for (let i = 0; i < samples.length; i++) {
-      const name = samples[i].name;
       const last = runs[runs.length - 1];
-      if (last && (last.name === name || !name)) last.to = i;
-      else runs.push({ name, from: i, to: i });
+      if (last && last.name === samples[i].name) last.to = last.end = i;
+      else runs.push({ name: samples[i].name, from: i, to: i, end: i });
     }
     const kept = [];
-    for (const run of runs) {
+    runs.forEach((run, i) => {
       const prev = kept[kept.length - 1];
-      if (prev && (run.to - run.from) * stepM < minRunM && run !== runs[runs.length - 1]) {
+      const link = (run.to - run.from + 1) * stepM < LINK_M && (i < runs.length - 1 || !run.name);
+      if (prev && link) {
         prev.to = run.to;
-        continue;
+        return;
       }
       if (prev && prev.name === run.name) {
-        prev.to = run.to;
-        continue;
+        prev.to = prev.end = run.to;
+        return;
       }
       kept.push({ ...run });
-    }
+    });
+    return kept;
+  }
+  function turnBetween(before, after) {
+    let deg = (after - before) * 180 / Math.PI;
+    while (deg > 180) deg -= 360;
+    while (deg < -180) deg += 360;
+    return { deg, turn: Math.abs(deg) < TURN_DEG ? "straight" : deg > 0 ? "right" : "left" };
+  }
+  function routeWay(samples, stepM, facing, dest, signed = () => true) {
+    const runs = streetRuns(samples, stepM);
+    const look = Math.max(1, Math.round(LOOK_M / stepM));
     const heading = (from, to) => {
-      const a = samples[Math.max(0, Math.min(samples.length - 1, from))];
-      const b = samples[Math.max(0, Math.min(samples.length - 1, to))];
+      const a = samples[Math.max(0, from)], b = samples[Math.min(samples.length - 1, to)];
       return Math.atan2(b.y - a.y, b.x - a.x);
     };
-    const look = Math.max(1, Math.round(20 / stepM));
-    const out = [];
-    for (let k = 1; k < kept.length && out.length < max; k++) {
-      const at = kept[k].from;
-      const before = heading(at - look, at);
-      const after = heading(at, at + look);
-      let delta = (after - before) * 180 / Math.PI;
-      while (delta > 180) delta -= 360;
-      while (delta < -180) delta += 360;
-      const turn = Math.abs(delta) < TURN_DEG ? "straight" : delta > 0 ? "right" : "left";
-      out.push({ turn, name: kept[k].name, afterM: Math.round(at * stepM) });
+    const way = { start: "straight", first: "", steps: [], off: "", last: null, clear: true };
+    if (samples.length < 2) return way;
+    const skip = runs.length > 1 && (runs[0].to - runs[0].from + 1) * stepM < LINK_M ? 1 : 0;
+    const set = turnBetween(facing, heading(runs[skip].from, runs[skip].from + look));
+    way.start = Math.abs(set.deg) > 120 ? "back" : set.turn;
+    way.first = runs[skip].name;
+    let on = way.first;
+    for (let k = skip + 1; k < runs.length; k++) {
+      const prev = runs[k - 1], run = runs[k];
+      const { turn } = turnBetween(heading(prev.end - look, prev.end), heading(run.from, run.from + look));
+      if (run.name === dest && k === runs.length - 1 && (turn === "straight" || (run.to - run.from) * stepM < DOWN_STREET_M)) {
+        way.off = on;
+        way.last = turn;
+        return way;
+      }
+      if (turn !== "straight") {
+        way.steps.push({ turn, name: run.name });
+        if (!run.name || !signed(samples[run.from], run.name)) way.clear = false;
+      }
+      if (run.name) on = run.name;
     }
-    return out;
+    way.off = on === dest ? "" : on;
+    return way;
   }
-  function sayDirections(steps, say2) {
-    if (!steps.length) return say2.arrive;
-    const words2 = steps.slice(0, 2).map((step) => say2[step.turn](step.name));
-    return words2.join(say2.then) + (steps.length <= 2 ? say2.then + say2.arrive : "");
+  var MAX_TURNS = 3;
+  function wayTrouble(way) {
+    return Math.max(0, way.steps.length - MAX_TURNS) + (way.clear ? 0 : 2);
   }
-  function roundSummary(results2) {
-    let ridden = 0, shortest = 0;
-    const signs = [];
-    for (const result of results2) {
-      ridden += result.riddenM;
-      shortest += result.shortestM;
-      if (result.grade === "clean" || result.grade === "hard") signs.push(result.order.street);
-    }
+  var sentence = (parts, then) => {
+    const words2 = (parts.length > 1 ? [parts.slice(0, -1).join(", "), parts[parts.length - 1]] : [...parts]).join(then);
+    return words2 && `${words2[0].toUpperCase()}${words2.slice(1)}.`;
+  };
+  function sayWay(way, say) {
+    if (!way.off && !way.steps.length) return say.here(way.start);
+    const parts = [say.start(way.start, way.first), ...way.steps.map((step) => say.turn(step.turn, step.name))].filter(Boolean);
+    return [sentence(parts, say.then), way.off ? (way.last === "straight" ? say.past : say.off)(way.off) : say.corner].filter(Boolean).join(" ");
+  }
+  function sayFromHere(way, dest, say) {
+    const steps = [...way.steps, ...way.off && way.last ? [{ turn: way.last, name: dest }] : []];
+    const parts = [say.start(way.start, way.first), ...steps.slice(0, 2).map((step) => say.turn(step.turn, step.name))].filter(Boolean);
+    if (steps.length < 2) parts.push(say.arrive);
+    return sentence(parts, say.then);
+  }
+  function shiftSummary(results2) {
     return {
-      delivered: results2.length,
-      hot: results2.filter((r) => r.warmth === "hot").length,
-      warm: results2.filter((r) => r.warmth === "warm").length,
-      cold: results2.filter((r) => r.warmth === "cold").length,
-      signs,
-      detour: shortest > 0 ? Math.max(1, Math.round(ridden / shortest * 100) / 100) : 1
+      doors: results2.length,
+      signs: results2.filter((r) => r.grade !== "exposure").map((r) => r.order.street),
+      riddenM: results2.reduce((sum, r) => sum + r.riddenM, 0)
     };
   }
   function deliveryEnabled(search) {
@@ -9544,12 +9530,16 @@
     }
     return STANDS[Math.floor(rand() * STANDS.length) % STANDS.length];
   }
-  function nextTrend(prev, distM, riddenM, { stepM = 30, deadM = 6 } = {}) {
-    if (!prev) return { refM: distM, refRiddenM: riddenM, trend: "steady" };
-    if (riddenM - prev.refRiddenM < stepM) return prev;
-    const delta = distM - prev.refM;
-    const trend = delta < -deadM ? "warmer" : delta > deadM ? "colder" : "steady";
-    return { refM: distM, refRiddenM: riddenM, trend };
+  function signPosts(corners, here, reachM) {
+    const posts = /* @__PURE__ */ new Map();
+    for (const corner of corners) {
+      if (metresBetween(corner, here) > reachM) continue;
+      const key = `${corner.lat},${corner.lng}`;
+      const post = posts.get(key);
+      if (!post) posts.set(key, { lat: corner.lat, lng: corner.lng, names: [corner.a, corner.b] });
+      else for (const name of [corner.a, corner.b]) if (!post.names.includes(name)) post.names.push(name);
+    }
+    return [...posts.values()].sort((x, y) => metresBetween(x, here) - metresBetween(y, here));
   }
 
   // src/canalRecall/game/arrivalCard.ts
@@ -9650,7 +9640,7 @@
     const inset = Math.max(2, Math.round(height * 0.09));
     const maxFont = Math.round(height * 0.66);
     const minFont = Math.min(maxFont, opts.minFontSize ?? Math.round(height * 0.5));
-    let text = String(opts.text || "").toUpperCase();
+    let text = String(opts.text || "");
     const room = Math.max(10, opts.maxWidth - padX * 2);
     let size = maxFont;
     while (size > minFont && measure(text, enamelSignFont(size, family)) > room) size -= 1;
@@ -9737,239 +9727,570 @@
     ctx.restore();
   }
 
+  // src/canalRecall/game/wordRider.ts
+  var SEEN_M = 20;
+  var EYE_M = 20;
+  var START_M = 25;
+  var CROSSING_M = 30;
+  var SIDE_MIN = 30;
+  var SIDE_MAX = 165;
+  var LOST_FACTOR = 1.3;
+  var LOST_SLACK_M = 50;
+  function between(a, b) {
+    const deg = (b - a) * 180 / Math.PI % 360;
+    return deg > 180 ? deg - 360 : deg <= -180 ? deg + 360 : deg;
+  }
+  function onLine(at, a, b) {
+    const dx = b.x - a.x, dy = b.y - a.y, len2 = dx * dx + dy * dy;
+    const t2 = len2 ? Math.max(0, Math.min(1, ((at.x - a.x) * dx + (at.y - a.y) * dy) / len2)) : 0;
+    return { x: a.x + dx * t2, y: a.y + dy * t2 };
+  }
+  function rideWords(net, way, at, facing, door, shortestM, perM, signed) {
+    const node = (i) => ({ x: net.x[i], y: net.y[i] });
+    const metres = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) / perM;
+    const heading = (a, b) => Math.atan2(b.y - a.y, b.x - a.x);
+    const edgesOf = (i) => Array.from({ length: net.offsets[i + 1] - net.offsets[i] }, (_, k) => net.offsets[i] + k);
+    const nameOf = (edge2) => {
+      const link = net.edgeLink[edge2];
+      for (let i = net.linkSegOffsets[link]; i < net.linkSegOffsets[link + 1]; i++) {
+        const name = net.metadata[net.linkSegIndexes[i]]?.name;
+        if (name) return name;
+      }
+      return "";
+    };
+    const eye = (from2, edge2) => {
+      const name = nameOf(edge2);
+      let a = from2, b = net.targets[edge2], len = metres(node(a), node(b));
+      while (len < EYE_M) {
+        const h = heading(node(a), node(b));
+        let next = -1, least = 50;
+        for (const e of edgesOf(b)) {
+          if (net.targets[e] === a) continue;
+          const bend = Math.abs(between(h, heading(node(b), node(net.targets[e])))) + (nameOf(e) === name ? 0 : 20);
+          if (bend < least) {
+            least = bend;
+            next = net.targets[e];
+          }
+        }
+        if (next < 0) break;
+        len += metres(node(b), node(next));
+        a = b;
+        b = next;
+      }
+      return heading(node(from2), node(b));
+    };
+    const wanted = { straight: 0, left: -90, right: 90, back: 180 }[way.start];
+    let first = null;
+    for (let i = 0; i < net.nodeCount; i++) {
+      if (Math.abs(net.x[i] - at.x) > 200 * perM || Math.abs(net.y[i] - at.y) > 200 * perM) continue;
+      for (const edge2 of edgesOf(i)) {
+        const on = onLine(at, node(i), node(net.targets[edge2])), off = metres(at, on);
+        if (off > START_M || way.first && nameOf(edge2) !== way.first) continue;
+        const wrong = Math.abs((between(facing, eye(i, edge2)) - wanted + 540) % 360 - 180);
+        const cost = wrong + off * 2;
+        if (wrong < 75 && (!first || cost < first.cost)) first = { cost, from: i, edge: edge2, at: on };
+      }
+    }
+    if (!first) return { reached: false, riddenM: 0 };
+    const steps = [...way.steps], limit = shortestM * LOST_FACTOR + LOST_SLACK_M;
+    let { from, edge } = first, here = first.at, ridden = metres(at, here), sinceTurn = 0, facingNow = eye(from, edge);
+    let through = [];
+    while (ridden < limit) {
+      const to = net.targets[edge], corner = node(to), pass = onLine(door, here, corner);
+      if (metres(pass, door) < SEEN_M) return { reached: true, riddenM: ridden + metres(here, pass) };
+      const len = metres(here, corner), name = nameOf(edge);
+      ridden += len;
+      sinceTurn += len;
+      if (len > 2) facingNow += between(facingNow, heading(here, corner)) * Math.PI / 180 * Math.min(1, len / 10);
+      const came = from;
+      from = to;
+      here = corner;
+      if (through.length) {
+        edge = through[0];
+        through = through.slice(1);
+        if (!through.length) {
+          sinceTurn = 0;
+          facingNow = eye(from, edge);
+        }
+        continue;
+      }
+      const step = steps[0];
+      const turn = step && sinceTurn > 4 ? turnHere(step.turn === "left" ? -1 : 1, step.name, came) : null;
+      if (turn) {
+        steps.shift();
+        edge = turn[0];
+        through = turn.slice(1);
+        if (!through.length) {
+          sinceTurn = 0;
+          facingNow = eye(from, edge);
+        }
+        continue;
+      }
+      let next = -1, least = Infinity;
+      for (const e of edgesOf(from)) {
+        if (net.targets[e] === came) continue;
+        const other = nameOf(e), cost = Math.abs(between(facingNow, eye(from, e))) + (other === name ? 0 : other ? 25 : 45);
+        if (cost < least) {
+          least = cost;
+          next = e;
+        }
+      }
+      if (next < 0) break;
+      edge = next;
+    }
+    return { reached: false, riddenM: ridden };
+    function turnHere(side, name, came) {
+      const seen = /* @__PURE__ */ new Set([came, from]);
+      const queue = [{ at: from, len: 0, edges: [] }];
+      while (queue.length) {
+        queue.sort((a, b) => a.len - b.len);
+        const spot = queue.shift();
+        for (const e of edgesOf(spot.at)) {
+          const to = net.targets[e];
+          if (to === came) continue;
+          if (nameOf(e) === name) {
+            const bend = between(facingNow, eye(spot.at, e)) * side;
+            if (bend > SIDE_MIN && bend < SIDE_MAX && signed(node(spot.at), name)) return [...spot.edges, e];
+          }
+          const len = spot.len + metres(node(spot.at), node(to));
+          if (len < CROSSING_M && !seen.has(to)) {
+            seen.add(to);
+            queue.push({ at: to, len, edges: [...spot.edges, e] });
+          }
+        }
+      }
+      return null;
+    }
+  }
+
   // src/canalRecall/game/deliveryRuntime.ts
   var CUSTOMER_VISIBLE_M = 40;
   var CORNER_SIGN_M = 70;
   var MAX_CORNER_SIGNS = 3;
-  var say = {
-    corner: (street, cross) => t("delivery.address.corner", { street, cross }),
-    inBuurt: (street, buurt) => t("delivery.address.buurt", { street, buurt })
-  };
+  var ON_ROUTE_M = 15;
+  var TOP_SPEED = 15;
+  var SIGN_AT_TURN_M = 30;
+  var PLAN_TRIES = 40;
+  var ASTRAY = 10;
+  var waySay = () => ({
+    start: (how, name) => name ? t(`delivery.way.start.${how}`, { name }) : how === "back" ? t("delivery.way.turnRound") : "",
+    turn: (turn, name) => name ? t(`delivery.dir.${turn}`, { name }) : t(`delivery.dir.${turn}.unnamed`),
+    off: (name) => t("delivery.way.off", { name }),
+    past: (name) => t("delivery.way.past", { name }),
+    here: (how) => t(`delivery.way.here.${how === "back" ? "back" : "ahead"}`),
+    corner: t("delivery.way.corner"),
+    arrive: t("delivery.dir.arrive"),
+    then: t("delivery.dir.then")
+  });
+  var CUSTOMER_OUT_M = 110;
+  var STALL_AHEAD_M = [13, 17, 22, 28];
+  var CUSTOMER_AHEAD_M = [13, 15, 17, 11, 20, 23];
+  var IN_VIEW = 0.3;
+  var HAND_OVER_M = 12;
+  var DOOR_SECONDS = 5;
+  var AREA_RADIUS_M = 170;
+  var AREA_OFFSET_M = 90;
+  var SAMPLE_M = 8;
   var GameDeliveryRuntime = class {
-    /** `?delivery=1` is on and a round may start. */
+    /** `?delivery=1` is on and a shift may start. */
     _deliveryOn() {
       return deliveryEnabled(globalThis.location?.search ?? "");
-    }
-    /** A round is being played (ticket, riding, or a card). */
-    _deliveryActive() {
-      return !!this._delivery;
     }
     async _deliveryLoadCorners() {
       if (this._deliveryCorners) return this._deliveryCorners;
       const base = this._activeCity().extractPath || "/data/extracts/amsterdam";
-      this._deliveryLoading ??= fetch(`${base}/${DELIVERY_CORNERS_FILE}`).then((response) => response.ok ? response.json() : null).then((file) => decodeCorners(file)).catch(() => []);
+      this._deliveryLoading ??= fetch(`${base}/${DELIVERY_CORNERS_FILE}`).then((response) => response.ok ? response.json() : null).then((file) => decodeCorners(file)).catch(() => []).then((corners) => ({ corners, weights: streetWeights(corners) }));
       this._deliveryCorners = await this._deliveryLoading;
       return this._deliveryCorners;
     }
-    /** Deal a ticket at a stand and show it. `near` picks the stand closest to the last door. */
+    /** Start a shift at a stand: straight into the loading screen, then the street. */
     async _deliveryStart(near = null) {
-      const corners = await this._deliveryLoadCorners();
-      const seedParam = new URLSearchParams(globalThis.location?.search ?? "").get("deliverySeed");
-      const rand = seededRandom(seedParam ? Number(seedParam) || 1 : Date.now() & 2147483647);
+      this._overlay?.store.setSetupOpen(false);
+      this._overlay?.store.setArrival?.(null);
+      this._arrivalKey = null;
+      this.state = GameState.LOADING;
+      this.loadingMessage = t("delivery.loading");
+      await this._deliveryLoadCorners();
+      const seed = new URLSearchParams(globalThis.location?.search ?? "").get("deliverySeed");
+      const rand = seededRandom(seed ? Number(seed) || 1 : Date.now() & 2147483647);
       const stand = pickStand(near, rand);
-      const city = this.cityId || "amsterdam";
-      const knowledge = {
-        mastery: this.recall?.routeMastery?.(city) ?? {},
-        due: this.recall?.routeReviewDue?.(city) ?? {}
-      };
-      const ticket = dealTicket(corners, stand, knowledge, rand);
+      const order = this._deliveryDeal(stand, 0, [], rand);
+      if (!order) {
+        this._runFinishAction("route");
+        return;
+      }
       this._delivery = {
         stand,
-        ticket,
+        rand,
         results: [],
-        current: null,
-        phase: "ticket",
-        from: { id: stand.id, name: stand.name, lat: stand.lat, lng: stand.lng },
+        current: order,
+        phase: "loading",
         help: [],
-        said: "",
+        way: "",
+        answer: "",
         shortestM: 0,
         startPx: 0,
-        trail: [],
-        last: null
+        plan: null,
+        tries: 0,
+        passed: /* @__PURE__ */ new Set(),
+        waiting: false,
+        atDoor: false,
+        stall: null,
+        doorUntil: 0,
+        camera: null
       };
-      this._overlay?.store.setSetupOpen(false);
-      this._deliveryShowCard();
+      this._skipNextIntro = true;
+      this._launchPoiRoute(stand, deliveryPlace(order), { explicitDestination: true });
     }
-    /** Leave the round (End round, or a ride started some other way). */
+    _deliveryDeal(at, index2, results2, rand, passed) {
+      const set = this._deliveryCorners;
+      if (!set) return null;
+      const city = this.cityId || "amsterdam";
+      return dealOrder({
+        ...set,
+        at,
+        index: index2,
+        rand,
+        passed,
+        knowledge: { mastery: this.recall?.routeMastery?.(city) ?? {}, due: this.recall?.routeReviewDue?.(city) ?? {} },
+        used: new Set(results2.flatMap((r) => [r.order.street, r.order.cross]))
+      });
+    }
+    /** Leave the shift (End, or a ride started some other way). */
     _deliveryStop() {
+      if (this._delivery?.camera) this.vectorMap.setCamView?.(this._delivery.camera, false);
+      this.vectorMap.setDeliveryScene?.(null);
+      this.vectorMap.setDeliveryCargo?.(null);
+      this.track.hideStartTag = false;
+      if (this.player) this.player.speedLimit = null;
       this._delivery = null;
       this._deliveryHudKey = "";
-      this._overlay?.store.setDelivery?.(null);
     }
-    /** The orders not yet delivered. */
-    _deliveryLeft() {
-      const round = this._delivery;
-      if (!round) return [];
-      const done = new Set(round.results.map((r) => r.order.id));
-      return round.ticket.filter((order) => !done.has(order.id) && order.id !== round.current?.id);
-    }
-    /** Ride one order from the current spot. */
-    _deliveryRide(orderId) {
-      const round = this._delivery;
-      const order = round?.ticket.find((o) => o.id === orderId);
-      if (!round || !order) return;
-      round.current = order;
-      round.phase = "riding";
-      round.help = [];
-      round.said = "";
-      round.shortestM = 0;
-      round.trend = null;
-      round.startPx = 0;
-      round.last = null;
-      this._arrivalKey = null;
-      this._overlay?.store.setArrival?.(null);
-      this._skipNextIntro = true;
-      const to = { id: `delivery-${order.id}`, name: addressLine(order, say), lat: order.lat, lng: order.lng };
-      this._launchPoiRoute(round.from, to, { explicitDestination: true });
-      this._deliveryApplyAssist();
-    }
-    /** The order's assist level on the ride: the needle at Apprentice, the route line once shown. */
-    _deliveryApplyAssist() {
-      const round = this._delivery;
-      if (!round?.current || !this.routeOptions) return;
-      this.routeOptions = {
-        ...this.routeOptions,
-        arrow: assistFor(round.current) === "apprentice",
-        line: round.help.includes("show")
-      };
-    }
-    /** Every frame while a round is on: the leg's shortest way, help keys, the help strip. */
+    /** Every frame while a shift is on. */
     _deliveryTick() {
       const round = this._delivery;
       if (!round) return;
-      if (round.phase === "riding" && this.state === 4) {
-        const wantLine = round.help.includes("show");
-        const wantArrow = !!round.current && assistFor(round.current) === "apprentice";
-        if (this.routeOptions.line !== wantLine || this.routeOptions.arrow !== wantArrow) this._deliveryApplyAssist();
-        if (!round.shortestM && (this.routePath?.length ?? 0) >= 2) {
-          round.shortestM = pathLengthPx(this.routePath) / PIXELS_PER_METER;
-          round.startPx = this._playerDistancePx();
+      if (this.state === GameState.MENU) {
+        this._deliveryStop();
+        this._overlay?.store.setSetupOpen(true);
+        return;
+      }
+      if (this.state === GameState.RACING) {
+        if (round.phase === "loading") {
+          this.routePath = pathFromRider(this.routePath ?? [], this.player, ON_ROUTE_M * PIXELS_PER_METER);
+          this._deliveryFace(this.routePath);
+          if (this._deliveryTrouble(this.routePath, this.track.finishPoint ?? this.player, round.current.street)) this._deliveryNext();
+          this._deliveryOpen();
+          this._deliverySetOff();
         }
-        if (round.shortestM && this.track.finishPoint && this.player) {
-          const distM = this.track.getDistanceToFinish(this.player.x, this.player.y) / PIXELS_PER_METER;
-          round.trend = nextTrend(round.trend ?? null, distM, this._deliveryRiddenM());
+        if (round.phase === "door" && round.tries < PLAN_TRIES) this._deliveryPlan();
+        if (round.phase === "riding") this._deliveryCustomer();
+        if (round.phase === "riding" && this.input.wasPressed("KeyH")) this._deliveryHelp();
+        if (round.phase === "door" && this.raceTime >= round.doorUntil) this._deliveryNext();
+        const needle = this._deliveryNeedle();
+        if (this.routeOptions.line || this.routeOptions.arrow !== needle) this.routeOptions = { ...this.routeOptions, line: false, arrow: needle };
+      }
+    }
+    _deliveryNeedle() {
+      return this._delivery?.phase === "riding" && this._delivery.help.includes("needle");
+    }
+    /** Turn the bike to face the way it will go; game.js sets it again after the drawing pose is put back. */
+    _deliveryFace(path) {
+      const player = this.player, ahead = pointAlong(path, 15 * PIXELS_PER_METER);
+      if (player && ahead) player.angle = this._faceTo = Math.atan2(ahead.y - player.y, ahead.x - player.x);
+    }
+    /** The ride has just opened at the stand: through the rider's eyes, where the signs are read and the bags are seen. */
+    _deliveryOpen() {
+      const round = this._delivery;
+      this.track.hideStartTag = true;
+      if (!new URLSearchParams(globalThis.location?.search ?? "").has("cam")) {
+        round.camera = this.vectorMap.camViewNow?.() ?? null;
+        this.vectorMap.setCamView?.("fps", false);
+      }
+      const speed = Number(new URLSearchParams(globalThis.location?.search ?? "").get("deliverySpeed")) || TOP_SPEED;
+      this.player.speedLimit = speed * PIXELS_PER_METER;
+      this.vectorMap.setDeliveryCargo?.(SHIFT_DOORS);
+      round.stall = this._deliveryInView(this.player, this.player.angle, STALL_AHEAD_M, 3, [{ roadM: 1.6, wallM: 2.4 }, { roadM: 0, wallM: 1.2 }, { roadM: -1.5, wallM: 1 }]);
+    }
+    /**
+     * The first place something can stand in view of a rider at `eye` looking along `heading`: at one of these distances
+     * ahead, a little to the right or else the left, never further aside than a portrait phone shows. The first of
+     * `rooms` that fits anywhere wins, so a narrow street gets a tighter place and not none.
+     */
+    _deliveryInView(eye, heading, aheads, fromSideM, rooms) {
+      for (const room of rooms) for (const aheadM of aheads) for (const hand of [1, -1]) {
+        for (let sideM = fromSideM; sideM <= aheadM * IN_VIEW; sideM += 0.5) {
+          const place = this._deliveryStand({
+            x: eye.x + (Math.cos(heading) * aheadM - Math.sin(heading) * hand * sideM) * PIXELS_PER_METER,
+            y: eye.y + (Math.sin(heading) * aheadM + Math.cos(heading) * hand * sideM) * PIXELS_PER_METER
+          }, { ...room, toward: eye });
+          if (place) return place;
         }
-        if (this.input.wasPressed("KeyH")) this._deliveryHelp();
       }
-      this._deliverySyncHud();
+      return null;
     }
-    /** The help strip in the overlay, while an order is being ridden. */
-    _deliverySyncHud() {
+    /** The customer comes out once the rider is near: by then the buildings round the door are loaded. */
+    _deliveryCustomer() {
       const round = this._delivery;
-      const riding = !!round && round.phase === "riding" && this.state === 4;
-      let hud = null;
-      if (riding) {
-        const step = nextHelp(round.help);
-        hud = {
-          title: t("delivery.help.title"),
-          address: round.current ? { label: t("delivery.deliverTo"), line: addressLine(round.current, say) } : void 0,
-          trend: round.trend ? { state: round.trend.trend, label: t(`delivery.trend.${round.trend.trend}`) } : void 0,
-          next: step ? { id: step, label: t(`delivery.help.${step}`), cost: helpCost(step, round.help) } : null,
-          said: round.said || (step ? "" : t("delivery.help.spent")),
-          compact: this.viewport.mode === "compact"
-        };
-      }
-      const key = hud ? JSON.stringify(hud) : "";
-      if (key === this._deliveryHudKey) return;
-      this._deliveryHudKey = key;
-      this._overlay?.store.setDelivery?.(hud);
+      const finish = this.track.finishPoint;
+      if (round.waiting || !finish || !this.player || this.track.getDistanceToFinish(this.player.x, this.player.y) > CUSTOMER_OUT_M * PIXELS_PER_METER) return;
+      round.waiting = true;
+      const path = this.routePath ?? [];
+      const from = pointBefore(path, finish, HAND_OVER_M * PIXELS_PER_METER) ?? this.player;
+      const heading = Math.atan2(finish.y - from.y, finish.x - from.x);
+      const lane = { roadM: -3, wallM: 0.2 };
+      const spot = this._deliveryInView(from, heading, CUSTOMER_AHEAD_M, 1.2, [{ roadM: 0.4, wallM: 0.3 }, { roadM: -0.8, wallM: 0.2 }, lane]) ?? this._deliverySpot(finish, { ...lane, side: heading + Math.PI / 5, toward: from });
+      round.atDoor = !!spot;
+      this.vectorMap.setDeliveryScene?.({ stall: round.stall, customer: spot && { ...spot, look: round.results.length } });
     }
-    /** The next help step: which buurt (free the first time), ask the way (a warmth step), show me (cold). */
-    _deliveryHelp(want) {
+    /** Whether something can stand at `at`: `roadM` clear of every carriageway, `wallM` of every building, and dry. */
+    _deliveryStand(at, { roadM, wallM, toward }) {
+      const road = this.track.getNearestRoad(at.x, at.y);
+      if (!road || (road.dist - road.width) / PIXELS_PER_METER < roadM) return null;
+      if (this.vectorMap.isWater(at.x, at.y, this.osmLoader)) return null;
+      const ll = this._deliveryLatLng(at);
+      if (!ll || this.vectorMap.insideBuilding?.([ll.lng, ll.lat], wallM)) return null;
+      return { ...ll, yaw: Math.atan2(at.y - toward.y, toward.x - at.x) - Math.PI / 2 };
+    }
+    /**
+     * The nearest pavement to `near`, starting on the wanted `side` (a bearing) and fanning out, its
+     * front turned `toward` the rider. Null when there is none.
+     */
+    _deliverySpot(near, { roadM, wallM, side, toward }) {
+      for (let r = 2; r <= 14; r += 0.5) for (let k = 0; k < 16; k++) {
+        const a = side + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * Math.PI / 8;
+        const at = { x: near.x + Math.cos(a) * r * PIXELS_PER_METER, y: near.y + Math.sin(a) * r * PIXELS_PER_METER };
+        const place = this._deliveryStand(at, { roadM, wallM, toward });
+        if (place) return place;
+      }
+      return null;
+    }
+    /** A leg begins: its length, its odometer and the stallholder's directions, from the route as planned. */
+    _deliverySetOff() {
       const round = this._delivery;
-      if (!round?.current || round.phase !== "riding") return;
-      const step = nextHelp(round.help);
-      if (!step || want && want !== step) return;
-      round.help = [...round.help, step];
-      if (step === "buurt") {
-        round.said = t("delivery.help.inBuurt", { buurt: round.current.buurt || "?" });
-      } else if (step === "ask") {
-        round.said = t("delivery.help.passerBy", { words: this._deliveryDirections() });
-      } else {
-        round.said = "";
-        this._deliveryApplyAssist();
-      }
+      const path = this.routePath ?? [];
+      round.phase = "riding";
+      round.help = [];
+      round.answer = "";
+      round.shortestM = pathLengthPx(path) / PIXELS_PER_METER;
+      round.startPx = this._playerDistancePx();
+      round.plan = null;
+      round.tries = 0;
+      round.passed = /* @__PURE__ */ new Set([round.current.id]);
+      round.way = sayWay(this._deliveryWay(path, this.player.angle, round.current.street), waySay());
+      round.waiting = round.atDoor = false;
+      this.vectorMap.setDeliveryScene?.({ stall: round.stall, customer: null });
     }
-    /** "Ask the way": the next turns along the planned route from the rider, in words. */
-    _deliveryDirections() {
-      const path = this._liveRoutePath || this.routePath || [];
+    /**
+     * One more try at the next door: dealt from where the rider stands, routed, and kept when its way in words is the
+     * easiest so far. One try a frame, while the customer talks, so no frame carries them all.
+     */
+    _deliveryPlan() {
+      const round = this._delivery;
+      const player = this.player, world = this._loadedWorld, loader = this.osmLoader;
+      const here = player && this._deliveryLatLng(player);
+      if (!player || !world || !loader || !here || round.results.length >= SHIFT_DOORS) {
+        round.tries = PLAN_TRIES;
+        return;
+      }
+      round.tries += 1;
+      const order = this._deliveryDeal(here, round.results.length, round.results, round.rand, round.passed);
+      if (!order) {
+        round.tries = PLAN_TRIES;
+        return;
+      }
+      round.passed.add(order.id);
+      const finish = loader.latLngToGamePoint(order.lat, order.lng, world.lat, world.lng, world.segments, 60 * PIXELS_PER_METER);
+      const path = finish ? this._deliveryRoute(finish) : [];
+      if (!finish || path.length < 2) return;
+      if (round.phase === "loading") this._deliveryFace(path);
+      const trouble = this._deliveryTrouble(path, finish, order.street);
+      if (!round.plan || trouble < round.plan.trouble) round.plan = { order, finish, trouble };
+      if (!trouble) round.tries = PLAN_TRIES;
+    }
+    /** The next bag, from where the rider stands: new endpoints on the loaded network, nothing is reloaded. */
+    _deliveryNext() {
+      const round = this._delivery;
       const player = this.player;
-      if (!player || path.length < 2) return t("delivery.dir.arrive");
-      let nearest = 0, best = Infinity;
-      for (let i = 0; i < path.length; i++) {
-        const d = Math.hypot(path[i].x - player.x, path[i].y - player.y);
-        if (d < best) {
-          best = d;
-          nearest = i;
-        }
+      if (!round || !player) return;
+      while (round.tries < PLAN_TRIES) this._deliveryPlan();
+      const plan = round.plan;
+      const start = { x: player.x, y: player.y };
+      const path = plan ? this._deliveryRoute(plan.finish) : [];
+      if (!plan || path.length < 2) {
+        if (round.phase !== "loading") this._deliveryFinish();
+        return;
       }
-      const stepPx = 8 * PIXELS_PER_METER;
+      this.track.setEndpoints(start, plan.finish);
+      this.track.clearFrameCache();
+      this.routePath = path;
+      this._liveRoutePath = null;
+      this._liveRouteIndex = -1;
+      this.routeTo = deliveryPlace(plan.order);
+      round.current = plan.order;
+      if (round.phase === "loading") this._deliveryFace(path);
+      this._deliverySetOff();
+    }
+    /** The shift's card, on the ordinary finish state. */
+    _deliveryFinish() {
+      this._delivery.phase = "done";
+      this.state = GameState.FINISHED;
+      this.sound?.silence();
+    }
+    /**
+     * The rider is inside the finish ring (game.js `_updateRacing`): hand the
+     * bag over once, at the door. True always: a shift never ends on the ordinary arrival.
+     */
+    _deliveryDoor() {
+      const round = this._delivery;
+      if (round?.phase !== "riding") return !!round;
+      if (this.track.getDistanceToFinish(this.player.x, this.player.y) / PIXELS_PER_METER > HAND_OVER_M) return true;
+      const riddenM = this._deliveryRiddenM();
+      const warmth = warmthOf({ riddenM, shortestM: round.shortestM, help: round.help });
+      const result = {
+        order: round.current,
+        warmth,
+        grade: gradeFor(warmth, round.help, round.current.familiarity),
+        riddenM,
+        shortestM: round.shortestM,
+        help: round.help
+      };
+      round.results.push(result);
+      round.phase = "door";
+      round.doorUntil = this.raceTime + DOOR_SECONDS;
+      this.vectorMap.setDeliveryCargo?.(SHIFT_DOORS - round.results.length);
+      this._deliveryGrade(result);
+      return true;
+    }
+    /**
+     * The bag's ticket, as the riding screen's goal card (rideHud.ts): the address on its sign, one sentence, one quiet
+     * help button. At the door the same card says what the customer says, and that the sign is yours.
+     */
+    _deliveryGoal(needleDeg) {
+      const round = this._delivery;
+      if (!round || round.phase !== "riding" && round.phase !== "door") return null;
+      const last = round.phase === "door" ? round.results[round.results.length - 1] : null;
+      const number = last ? round.results.length : round.results.length + 1;
+      const earned = !!last && last.grade !== "exposure";
+      const step = nextHelp(round.help);
+      return {
+        kind: "delivery",
+        label: last ? t(`delivery.tip.${last.warmth}`) : t("delivery.bagOf", { number, total: SHIFT_DOORS }),
+        sign: {
+          name: round.current.street,
+          sub: earned ? `\u2713 ${t("delivery.door.sign")}` : t("delivery.corner", { cross: round.current.cross }),
+          reveal: earned || void 0
+        },
+        needleDeg: this._deliveryNeedle() ? needleDeg : null,
+        line: last ? t(`delivery.door.${(number - 1) % 4 + 1}`) : round.answer || round.way,
+        // Once the steps are spent H gives the way from here again, so nobody is ever stuck.
+        help: last ? null : { id: step ?? "again", label: t(`delivery.help.${step ?? "ask"}`) }
+      };
+    }
+    /** The next help step: the way from here in words, the area lit on the minimap, the needle; then the words again. */
+    _deliveryHelp() {
+      const round = this._delivery;
+      if (round?.phase !== "riding") return;
+      const step = nextHelp(round.help);
+      if (step) round.help = [...round.help, step];
+      round.answer = step === "area" ? t("delivery.said.area") : step === "needle" ? t("delivery.said.needle") : this._deliveryDirections();
+    }
+    /** The next turns from where the rider is now, in words. */
+    _deliveryDirections() {
+      const player = this.player, finish = this.track.finishPoint;
+      const path = player && finish ? this._deliveryRoute(finish) : [];
+      const street = this._delivery.current.street;
+      return player ? sayFromHere(this._deliveryWay(path, player.angle, street), street, waySay()) : "";
+    }
+    /** The route from the rider's own place to `finish`; empty when there is none. */
+    _deliveryRoute(finish) {
+      const { x, y } = this.player;
+      return pathFromRider(this.track.findRoute({ x, y }, finish), { x, y }, ON_ROUTE_M * PIXELS_PER_METER);
+    }
+    /** A route in turns and street names, for a rider facing `angle`. */
+    _deliveryWay(path, angle, dest) {
+      return routeWay(this._deliverySamples(path), SAMPLE_M, angle, dest, (at, name) => this._deliverySigned(at, name));
+    }
+    /** Whether a sign with this street stands at the corner `at`. */
+    _deliverySigned(at, name) {
+      const ll = this._deliveryLatLng(at);
+      return !!ll && !!this._deliveryCorners?.corners.some((corner) => (corner.a === name || corner.b === name) && metresBetween(corner, ll) < SIGN_AT_TURN_M);
+    }
+    /** How hard the ticket for this route would be, and whether a rider who follows only its words gets to the door. */
+    _deliveryTrouble(path, finish, street) {
+      const player = this.player, way = this._deliveryWay(path, player.angle, street);
+      const ride = rideWords(
+        this.track._routingGraph().storage,
+        way,
+        player,
+        player.angle,
+        finish,
+        pathLengthPx(path) / PIXELS_PER_METER,
+        PIXELS_PER_METER,
+        (at, name) => this._deliverySigned(at, name)
+      );
+      return wayTrouble(way) + (ride.reached ? 0 : ASTRAY);
+    }
+    /** A route as evenly spaced points with the street each is on. */
+    _deliverySamples(path) {
+      const stepPx = SAMPLE_M * PIXELS_PER_METER;
       const samples = [];
-      for (let i = nearest; i < path.length - 1; i++) {
+      let carry = 0;
+      for (let i = 0; i < path.length - 1; i++) {
         const a = path[i], b = path[i + 1];
         const len = Math.hypot(b.x - a.x, b.y - a.y);
-        for (let s = 0; s < len; s += stepPx) {
+        let s = carry;
+        for (; s < len; s += stepPx) {
           const x = a.x + (b.x - a.x) * (s / len), y = a.y + (b.y - a.y) * (s / len);
           const road = this.track.getNearestRoad(x, y, Math.atan2(b.y - a.y, b.x - a.x));
           samples.push({ x, y, name: road && this.track.segments?.[road.segIdx]?.name || "" });
         }
-        if (samples.length > 400) break;
+        carry = s - len;
       }
-      return sayDirections(directions(samples, 8), {
-        left: (name) => t("delivery.dir.left", { name }),
-        right: (name) => t("delivery.dir.right", { name }),
-        straight: (name) => t("delivery.dir.straight", { name }),
-        then: t("delivery.dir.then"),
-        arrive: t("delivery.dir.arrive")
-      });
+      return samples;
     }
     /** Metres ridden on this order so far. */
     _deliveryRiddenM() {
-      const round = this._delivery;
-      if (!round) return 0;
-      return Math.max(0, (this._playerDistancePx() - round.startPx) / PIXELS_PER_METER);
+      return Math.max(0, (this._playerDistancePx() - (this._delivery?.startPx ?? 0)) / PIXELS_PER_METER);
     }
-    /** The bag's warmth right now. */
-    _deliveryWarmth() {
-      const round = this._delivery;
-      const input2 = {
-        riddenM: this._deliveryRiddenM(),
-        shortestM: round?.shortestM || 0,
-        askedWay: !!round?.help.includes("ask"),
-        shownRoute: !!round?.help.includes("show")
-      };
-      return { warmth: warmthOf(input2), cool: coolness(input2) };
-    }
-    /** The destination readout's right-hand text: the bag, not the distance. */
-    _deliveryDistanceText() {
-      if (!this._delivery || this._delivery.phase !== "riding") return null;
-      return `${t("delivery.bag")} ${t(`delivery.warmth.${this._deliveryWarmth().warmth}`)}`;
-    }
-    /** The door is drawn only from 40 m: no beacon across the city. */
+    /** The customer marks the door. Where nobody could be placed the finish does, from 40 m or once the needle is on. */
     _deliveryHidesDoor() {
       const round = this._delivery;
-      if (!round || round.phase !== "riding" || !this.player || !this.track.finishPoint) return false;
-      return this.track.getDistanceToFinish(this.player.x, this.player.y) / PIXELS_PER_METER > CUSTOMER_VISIBLE_M;
+      if (!round || !this.player || !this.track.finishPoint) return false;
+      if (round.phase !== "riding" || round.atDoor) return true;
+      return !this._deliveryNeedle() && this.track.getDistanceToFinish(this.player.x, this.player.y) / PIXELS_PER_METER > CUSTOMER_VISIBLE_M;
+    }
+    /** The lit area for the minimap once that help step is used: a circle the door is somewhere in. */
+    _deliveryArea() {
+      const round = this._delivery;
+      if (round?.phase !== "riding" || !round.help.includes("area")) return null;
+      const { lat, lng, id } = round.current;
+      const bearing = [...id].reduce((sum, ch) => (sum * 31 + ch.charCodeAt(0)) % 360, 7) * Math.PI / 180;
+      return {
+        lat: lat + Math.cos(bearing) * AREA_OFFSET_M / 111320,
+        lng: lng + Math.sin(bearing) * AREA_OFFSET_M / (111320 * Math.cos(lat * Math.PI / 180)),
+        radiusM: AREA_RADIUS_M
+      };
     }
     /** On-screen enamel signs on the corners near the rider: the cross street, pinned to the junction. */
     _renderDeliveryCornerSigns() {
       const round = this._delivery;
-      const corners = this._deliveryCorners;
+      const corners = this._deliveryCorners?.corners;
       const loader = this.osmLoader;
       const player = this.player;
-      if (!round || round.phase !== "riding" || !corners?.length || !loader?.latLngToWorld || !player) return;
+      if (!round || round.phase === "loading" || !corners?.length || !loader?.latLngToWorld || !player) return;
       const here = this._deliveryLatLng(player);
       if (!here) return;
       const road = this.track.getNearestRoad(player.x, player.y, player.angle);
       const current2 = road && this.track.segments?.[road.segIdx]?.name || "";
-      const near = corners.map((corner) => ({ corner, d: metresBetween(corner, here) })).filter((entry) => entry.d <= CORNER_SIGN_M).sort((x, y) => x.d - y.d).slice(0, MAX_CORNER_SIGNS);
+      const near = signPosts(corners, here, CORNER_SIGN_M).slice(0, MAX_CORNER_SIGNS);
       const ctx = this.ctx;
       const height = this.viewport.mode === "compact" ? 18 : 22;
-      for (const { corner } of near) {
-        const world = loader.latLngToWorld(corner.lat, corner.lng);
+      for (const post of near) {
+        const world = loader.latLngToWorld(post.lat, post.lng);
         const at = this.camera.worldToScreen(world.x, world.y);
         if (!at || at.offView || at.x < -40 || at.y < -40 || at.x > CANVAS_W + 40 || at.y > CANVAS_H + 40) continue;
-        const names = corner.a === current2 ? [corner.b] : corner.b === current2 ? [corner.a] : [corner.a, corner.b];
+        const names = post.names.filter((name) => name !== current2);
         let top = at.y - height * names.length - 14;
         for (const name of names) {
           const layout = enamelSignLayout(
@@ -9993,199 +10314,107 @@
         }
       }
     }
-    _deliveryLatLng(p) {
-      const loader = this.osmLoader;
-      if (!loader || !Number.isFinite(loader._lastCenterLat) || !Number.isFinite(loader._lastCenterLng)) return null;
-      const ll = worldToLatLng(p, { centerLat: loader._lastCenterLat, centerLng: loader._lastCenterLng, offsetX: loader._lastOffsetX ?? 0, offsetY: loader._lastOffsetY ?? 0 });
-      return ll ? { lat: ll[0], lng: ll[1] } : null;
-    }
-    /** The ride's trail as [lat, lng] (the share trail, else the plan). */
-    _deliveryLegTrail() {
-      const trail = this._shareTrail && this._shareTrail.owner === this.player ? this._shareTrail.points : [];
-      const world = trail.length >= 2 ? [...trail] : [...this.routePath ?? []];
-      return world.map((p) => this._deliveryLatLng(p)).filter((p) => !!p).map((p) => [p.lat, p.lng]);
-    }
-    /** Arrival at a door: grade the order once, then the delivered or round card. */
-    _deliveryArrive() {
-      const round = this._delivery;
-      if (!round?.current || round.phase !== "riding") return;
-      const order = round.current;
-      const riddenM = this._deliveryRiddenM();
-      const help = { askedWay: round.help.includes("ask"), shownRoute: round.help.includes("show") };
-      const warmth = warmthOf({ riddenM, shortestM: round.shortestM, ...help });
-      const grade = gradeFor(warmth, help, assistFor(order));
-      const result = { order, warmth, grade, riddenM, shortestM: round.shortestM, help: [...round.help] };
-      round.results.push(result);
-      round.last = result;
-      round.trail.push(...this._deliveryLegTrail());
-      round.from = { id: `delivery-door-${order.id}`, name: addressLine(order, say), lat: order.lat, lng: order.lng };
-      round.current = null;
-      round.phase = this._deliveryLeft().length ? "delivered" : "done";
-      this._deliveryGrade(result);
-      this._deliverySyncHud();
-    }
     /** The order's street into the review store; the cross street that marked the door is seen. */
     _deliveryGrade(result) {
       const recall = this.recall;
       const at = this.player;
       if (!recall || !at) return;
-      const street = this._recallFeatureAt(result.order.street, at.x, at.y) ?? { name: result.order.street, type: "street", cityId: this.cityId || "amsterdam", center: [result.order.lat, result.order.lng] };
+      const { street: name, cross: crossName, lat, lng } = result.order;
+      const street = this._recallFeatureAt(name, at.x, at.y) ?? { name, type: "street", cityId: this.cityId || "amsterdam", center: [lat, lng] };
       if (result.grade === "clean") recall.record?.(street, true, 8e3);
       else if (result.grade === "hard") recall.record?.(street, true, 8e3, { helped: true });
       else recall.expose?.(street);
-      const cross = this._recallFeatureAt(result.order.cross, at.x, at.y);
+      const cross = this._recallFeatureAt(crossName, at.x, at.y);
       if (cross) recall.expose?.(cross);
     }
-    /** The finish screen in a round: the card for the order just delivered, or the round's. */
+    /** The finish screen in a shift: its card. */
     _renderDeliveryFinish() {
-      const round = this._delivery;
-      if (!round) return;
-      if (round.phase === "riding") this._deliveryArrive();
-      this._deliveryShowCard();
-    }
-    /** Push the card for the round's phase to the overlay. */
-    _deliveryShowCard() {
-      const round = this._delivery;
       const store = this._overlay?.store;
-      if (!round || !store?.setArrival) return;
+      if (!this._delivery || !store?.setArrival) return;
       const compact = this.viewport.mode === "compact";
-      const model = this._deliveryCardModel(compact);
-      const key = `delivery|${JSON.stringify(model)}|${compact ? "c" : ""}`;
+      const key = `delivery|${this._delivery.results.length}|${compact ? "c" : ""}`;
       if (key !== this._arrivalKey) {
         this._arrivalKey = key;
-        store.setArrival(model, compact);
+        store.setArrival(this._deliveryCardModel(compact), compact);
       }
       this._syncArrivalBounds?.();
     }
     _deliveryCardModel(compact) {
       const round = this._delivery;
-      const left = this._deliveryLeft().sort((x, y) => metresBetween(x, round.from) - metresBetween(y, round.from));
-      const orderActions = (prefix) => left.map((order, index2) => ({
-        id: `delivery:ride:${order.id}`,
-        key: compact ? "" : String(index2 + 1),
-        caption: prefix === "next" ? t("delivery.next", { address: addressLine(order, say) }) : addressLine(order, say),
-        primary: index2 === 0
-      }));
-      const endAction = { id: "delivery:end", key: compact ? "" : "E", caption: t("delivery.end"), primary: false };
-      const summary = roundSummary(round.results);
-      const total = round.ticket.length;
-      const emptyDetails = { ribbon: null, run: null, visit: null, knowledge: [], best: null, settings: "" };
-      if (round.phase === "ticket") {
-        return {
-          header: t("delivery.ticket.header"),
-          place: round.stand.name,
-          fromTo: "",
-          story: { kicker: t("delivery.ticket.kicker"), text: t("delivery.ticket.story", { stand: round.stand.name }), photoUrl: null },
-          signs: [],
-          moreSigns: 0,
-          ink: null,
-          numbers: "",
-          actions: [...orderActions("order"), endAction],
-          details: emptyDetails,
-          stamp: null,
-          variant: "delivery"
-        };
-      }
-      const numbers = [
-        t("delivery.numbers.of", { done: summary.delivered, total }),
-        t("delivery.numbers.hot", { count: summary.hot })
-      ];
-      if (round.phase === "done") {
-        const strip = signStrip(summary.signs, compact ? 4 : 6);
-        const streets2 = round.results.map((r) => r.order.street).join(", ");
-        return {
-          header: t("delivery.round.header"),
-          place: t("delivery.round.place", { hot: summary.hot, total }),
-          fromTo: "",
-          story: { kicker: t("delivery.round.kicker"), text: t("delivery.round.story", { stand: round.stand.name, streets: streets2 }), photoUrl: null },
-          signs: strip.signs,
-          moreSigns: strip.more,
-          ink: inkMap(round.trail.map(([lat, lng]) => ({ x: lng * Math.cos(lat * Math.PI / 180), y: -lat }))),
-          numbers: [...numbers, t("delivery.numbers.detour", { ratio: summary.detour.toFixed(1) })].join("  \xB7  "),
-          actions: [
-            { id: "delivery:again", key: compact ? "" : "Enter", caption: t("delivery.again"), primary: true },
-            { ...endAction }
-          ],
-          details: emptyDetails,
-          stamp: null,
-          variant: "delivery"
-        };
-      }
-      const last = round.last;
-      const helped = last.help.map((step) => t(`delivery.help.${step}`)).join(", ");
-      const story = assistFor(last.order) === "apprentice" ? t("delivery.story.apprentice") : helped ? t("delivery.story.helped", { steps: helped }) : t("delivery.story.clean");
-      const earned = last.grade === "clean" || last.grade === "hard" ? [last.order.street] : [];
-      const legTrail = round.trail.slice(-400);
+      const summary = shiftSummary(round.results);
+      const strip = signStrip(summary.signs, compact ? 4 : 6);
+      const trail = this._shareTrail && this._shareTrail.owner === this.player ? this._shareTrail.points : [];
       return {
-        header: t(`delivery.delivered.${last.warmth}`),
-        place: last.order.street,
-        fromTo: addressLine(last.order, say),
-        story: { kicker: t("delivery.story.kicker"), text: story, photoUrl: null },
-        signs: earned,
-        moreSigns: 0,
-        ink: inkMap(legTrail.map(([lat, lng]) => ({ x: lng * Math.cos(lat * Math.PI / 180), y: -lat }))),
-        numbers: [...numbers, t("delivery.numbers.detour", { ratio: (last.shortestM > 0 ? Math.max(1, last.riddenM / last.shortestM) : 1).toFixed(1) })].join("  \xB7  "),
-        actions: [...orderActions("next"), endAction],
-        details: emptyDetails,
+        header: t("delivery.shift.header"),
+        place: t("delivery.shift.place"),
+        fromTo: "",
+        story: { kicker: t("delivery.shift.kicker"), text: t("delivery.shift.story", { stand: round.stand.name, streets: round.results.map((r) => r.order.street).join(", ") }), photoUrl: null },
+        signs: strip.signs,
+        moreSigns: strip.more,
+        ink: inkMap(trail),
+        numbers: t("delivery.shift.numbers", { doors: summary.doors, km: (summary.riddenM / 1e3).toFixed(1) }),
+        actions: [
+          { id: "delivery:again", key: compact ? "" : "Enter", caption: t("delivery.again"), primary: true },
+          { id: "delivery:end", key: compact ? "" : "E", caption: t("delivery.end"), primary: false }
+        ],
+        details: { ribbon: null, run: null, visit: null, knowledge: [], best: null, settings: "" },
         stamp: null,
         variant: "delivery"
       };
     }
-    /** A card button or key in a round. Returns false for ids that are not the round's. */
+    /** A button on the shift's card. Returns false for ids that are not the shift's. */
     _deliveryAction(id) {
       const round = this._delivery;
       if (!round || !id.startsWith("delivery:")) return false;
       if (id === "delivery:end") {
         this._deliveryStop();
         this._runFinishAction("route");
-        return true;
-      }
-      if (id === "delivery:again") {
-        const near = round.from;
-        void this._deliveryStart({ lat: near.lat, lng: near.lng });
-        return true;
-      }
-      if (id.startsWith("delivery:ride:")) {
-        this._deliveryRide(id.slice("delivery:ride:".length));
-        return true;
-      }
-      if (id.startsWith("delivery:help:")) {
-        this._deliveryHelp(id.slice("delivery:help:".length));
-        return true;
-      }
-      return false;
-    }
-    /** Keys on a round's card: Enter is the copper button, 1–4 pick an order, E ends the round. */
-    _deliveryCardKeys() {
-      const round = this._delivery;
-      if (!round || round.phase === "riding") return false;
-      const left = this._deliveryLeft().sort((x, y) => metresBetween(x, round.from) - metresBetween(y, round.from));
-      if (this.input.wasPressed("Enter") || this.input.wasPressed("Space")) {
-        if (round.phase === "done") this._deliveryAction("delivery:again");
-        else if (left[0]) this._deliveryRide(left[0].id);
-        return true;
-      }
-      for (let i = 0; i < left.length; i++) {
-        if (this.input.wasPressed(`Digit${i + 1}`)) {
-          this._deliveryRide(left[i].id);
-          return true;
-        }
-      }
-      if (this.input.wasPressed("KeyE")) {
-        this._deliveryAction("delivery:end");
-        return true;
+      } else if (id === "delivery:again") {
+        void this._deliveryStart(round.current);
       }
       return true;
     }
+    /** Keys on the shift's card: Enter is the copper button, E ends the shift. */
+    _deliveryCardKeys() {
+      if (this._delivery?.phase !== "done") return false;
+      if (this.input.wasPressed("Enter") || this.input.wasPressed("Space")) this._deliveryAction("delivery:again");
+      else if (this.input.wasPressed("KeyE")) this._deliveryAction("delivery:end");
+      return true;
+    }
+    _deliveryLatLng(p) {
+      const loader = this.osmLoader;
+      if (!loader || !Number.isFinite(loader._lastCenterLat) || !Number.isFinite(loader._lastCenterLng)) return null;
+      const ll = worldToLatLng(p, { centerLat: loader._lastCenterLat, centerLng: loader._lastCenterLng, offsetX: loader._lastOffsetX ?? 0, offsetY: loader._lastOffsetY ?? 0 });
+      return ll ? { lat: ll[0], lng: ll[1] } : null;
+    }
   };
+  function deliveryPlace(order) {
+    return { id: `delivery-${order.id}`, name: order.street, lat: order.lat, lng: order.lng };
+  }
+  function pointBefore(path, end, gapPx) {
+    for (let i = path.length - 1; i > 0; i--) {
+      const near = path[i], far = path[i - 1];
+      const a = Math.hypot(near.x - end.x, near.y - end.y), b = Math.hypot(far.x - end.x, far.y - end.y);
+      if (a < gapPx && b >= gapPx) {
+        const t2 = (gapPx - a) / (b - a);
+        return { x: near.x + (far.x - near.x) * t2, y: near.y + (far.y - near.y) * t2 };
+      }
+    }
+    return null;
+  }
+  function pointAlong(path, px) {
+    let left = px;
+    for (let i = 1; i < path.length; i++) {
+      const a = path[i - 1], b = path[i], len = Math.hypot(b.x - a.x, b.y - a.y);
+      if (len >= left && len > 0) return { x: a.x + (b.x - a.x) * left / len, y: a.y + (b.y - a.y) * left / len };
+      left -= len;
+    }
+    return path.length > 1 ? path[path.length - 1] : null;
+  }
   function pathLengthPx(path) {
     let total = 0;
     for (let i = 1; i < path.length; i++) total += Math.hypot(path[i].x - path[i - 1].x, path[i].y - path[i - 1].y);
     return total;
-  }
-  function helpCost(step, used) {
-    if (step === "buurt") return used.length ? t("delivery.help.step") : t("delivery.help.free");
-    return step === "ask" ? t("delivery.help.step") : t("delivery.help.cold");
   }
   function installDelivery(target) {
     for (const name of Object.getOwnPropertyNames(GameDeliveryRuntime.prototype)) {
@@ -10923,6 +11152,25 @@
     return true;
   }
 
+  // src/canalRecall/game/cardSpoilers.ts
+  function cardWithheldNames(game2) {
+    const names = [
+      game2.quizPromptName || "",
+      game2.quizCandidateName || "",
+      silentPassName(game2._silentPass),
+      ...withheldNames(game2)
+    ].filter(Boolean);
+    return [...new Set(names)];
+  }
+  function silentPassName(state) {
+    const name = state?.name;
+    return typeof name === "string" ? name : "";
+  }
+  function textSpoils(text, names) {
+    if (!text) return false;
+    return names.some((name) => mapLabelSpoils(text, text, name));
+  }
+
   // src/canalRecall/hudCopy.ts
   function zoomBadgeText(zoom) {
     return t("hud.zoom", { percent: Math.round(zoom * 100) });
@@ -11332,9 +11580,9 @@
         break;
       }
     }
-    const sentence = (end > 0 ? trimmed.slice(0, end) : trimmed).trim();
-    if (sentence.length <= maxChars) return sentence;
-    const window2 = sentence.slice(0, maxChars);
+    const sentence2 = (end > 0 ? trimmed.slice(0, end) : trimmed).trim();
+    if (sentence2.length <= maxChars) return sentence2;
+    const window2 = sentence2.slice(0, maxChars);
     let boundary = -1;
     for (const match of window2.matchAll(/[.!?](?=\s|$)/g)) {
       if (isSentenceEnd(match.index)) boundary = match.index + 1;
@@ -12115,7 +12363,9 @@
     rimLine: "rgba(31,28,23,0.28)",
     rider: "#1f1c17",
     /** Free Ride's unopened places: the HUD copper (hudTheme daylight accent). */
-    place: "#b4682c"
+    place: "#b4682c",
+    /** Over everything outside a lit area. */
+    areaShade: "rgba(31,28,23,0.45)"
   };
   var CLASS_WIDTH = [3.4, 3, 2.5, 1.9, 1.1, 1.1];
   var CLASS_ORDER2 = [5, 4, 3, 2, 1, 0];
@@ -12459,6 +12709,21 @@
         ctx.lineWidth = 4;
         ctx.stroke();
       }
+      if (view.area) {
+        const o = radarOffset([view.area.at[0] - view.at[0], view.area.at[1] - view.at[1]], view.rotation, scale);
+        const ringPx = view.area.radiusM * scale;
+        ctx.beginPath();
+        ctx.arc(cx, cy, inner, 0, Math.PI * 2);
+        ctx.moveTo(cx + o[0] + ringPx, cy + o[1]);
+        ctx.arc(cx + o[0], cy + o[1], ringPx, 0, Math.PI * 2);
+        ctx.fillStyle = RADAR_COLORS.areaShade;
+        ctx.fill("evenodd");
+        ctx.beginPath();
+        ctx.arc(cx + o[0], cy + o[1], ringPx, 0, Math.PI * 2);
+        ctx.strokeStyle = RADAR_COLORS.place;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
       if (view.places?.length) {
         const ringR = diameter < 120 ? 3 : 3.5;
         for (const place of view.places) {
@@ -12697,6 +12962,46 @@
     }
   }
 
+  // src/canalRecall/game/rideHud.ts
+  var NEEDLE_STEP = 4;
+  function needleDegrees(screenAngle) {
+    if (screenAngle == null || !Number.isFinite(screenAngle)) return null;
+    const deg = Math.round((screenAngle * 180 / Math.PI + 90) / NEEDLE_STEP) * NEEDLE_STEP;
+    return (deg % 360 + 360) % 360;
+  }
+  function rideHudModel(input2) {
+    const notes = [];
+    if (input2.rule) notes.push({ id: "rule", text: input2.rule });
+    if (input2.feedback) notes.push({ id: "feedback", text: input2.feedback });
+    if (input2.score && input2.attempts > 0) notes.push({ id: "score", text: input2.score });
+    const here = input2.hidden ? { name: "", hidden: true, sub: input2.neighborhood || void 0 } : input2.street ? { name: input2.street, sub: input2.neighborhood || void 0, reveal: input2.reveal || void 0 } : input2.neighborhood ? { name: input2.neighborhood } : null;
+    return { compact: input2.compact, stacked: input2.stacked, here, notes, goal: input2.goal };
+  }
+  function rideHudOn() {
+    if (cachedOn === null) {
+      try {
+        cachedOn = new URLSearchParams(globalThis.location?.search ?? "").get("rideHud") !== "canvas";
+      } catch {
+        cachedOn = true;
+      }
+    }
+    return cachedOn;
+  }
+  var cachedOn = null;
+  function measureRideCards(canvas, canvasW, canvasH) {
+    const root = typeof document === "undefined" ? null : document.querySelector(".ride-hud");
+    const box = canvas?.getBoundingClientRect();
+    if (!root || !box?.width || !box.height) return null;
+    const sx = canvasW / box.width, sy = canvasH / box.height;
+    const rectOf = (selector) => {
+      const r = root.querySelector(selector)?.getBoundingClientRect();
+      return r?.width && r.height ? { x: (r.left - box.left) * sx, y: (r.top - box.top) * sy, width: r.width * sx, height: r.height * sy } : null;
+    };
+    const here = rectOf(".ride-here");
+    const goal = rectOf(".ride-goal");
+    return { here: here?.height ?? 0, goal: goal?.height ?? 0, rects: [here, goal].filter((r) => !!r) };
+  }
+
   // src/canalRecall/game/pauseCard.ts
   var PAUSE_DESKTOP = {
     padX: 32,
@@ -12894,6 +13199,7 @@
       return steepLineCapFromQuery("");
     }
   })() }).cap;
+  var RIDE_DOCK_M = 40;
   var INK2 = "#1f1c17";
   var MUTED2 = "#5f584d";
   var BODY2 = "#2e2a23";
@@ -13500,6 +13806,18 @@
       this._viewportKey = key;
       if (typeof this._resize === "function") this._resize();
     }
+    _placeNameCache;
+    /** A pier, dock or neighbourhood as the ride may say it now: named, unless the name gives a question away (the stop
+     *  "Buiksloterweg" while the Buiksloterweg is asked, 2026-12-22). `fallback` is the plain word for it. */
+    _placeNameNow(name, fallback) {
+      const names = cardWithheldNames(this);
+      if (!name || !names.length) return name;
+      const key = names.join("\0");
+      if (this._placeNameCache?.key !== key) this._placeNameCache = { key, spoils: /* @__PURE__ */ new Map() };
+      const known = this._placeNameCache.spoils;
+      if (!known.has(name)) known.set(name, textSpoils(name, names));
+      return known.get(name) ? fallback : name;
+    }
     /**
      * The aboard notice: departure pier and allowed destination(s). On a phone it
      * sits below the plaque and minimap; on desktop between the top cards.
@@ -13515,15 +13833,15 @@
       let destination;
       let alpha = 1;
       if (handoverNotice) {
-        title = handoverNotice.title;
+        title = this._placeNameNow(handoverNotice.title, "Docked");
         destination = handoverNotice.subtitle;
         alpha = handoverNotice.alpha;
       } else {
         const origin = player.ferryOrigin;
         const isCanalBoat = player.ferryVessel === "boat";
-        title = isCanalBoat ? `Canalboat from ${origin.name}` : `Ferry from ${origin.name}`;
+        title = isCanalBoat ? `Canalboat from ${this._placeNameNow(origin.name, "the dock")}` : `Ferry from ${this._placeNameNow(origin.name, "the pier")}`;
         const near = player.ferryNearest && player.ferryNearest.distance <= FERRY_DOCK_HINT_PX ? player.ferryNearest : null;
-        destination = near ? `${near.name} ${Math.max(1, Math.round(near.distance / PIXELS_PER_METER))} m: steer in to switch to bike` : isCanalBoat ? "Steer to any canal dock or ferry pier to return to your bike" : `Dock at ${player.ferryDestinations || "the connected terminal"} or any ferry pier`;
+        destination = near ? `${this._placeNameNow(near.name, "Pier")} ${Math.max(1, Math.round(near.distance / PIXELS_PER_METER))} m: steer in to switch to bike` : isCanalBoat ? "Steer to any canal dock or ferry pier to return to your bike" : `Dock at ${this._placeNameNow(player.ferryDestinations || "the connected terminal", "the other side")} or any ferry pier`;
       }
       ctx.save();
       ctx.globalAlpha = alpha;
@@ -13572,6 +13890,7 @@
         return;
       } else if (isCar(this.travelMode)) {
         beacons = bikeDockBeacons(player, piers, project, viewport);
+        if (rideHudOn() && !this.freeRide) beacons = this._delivery ? [] : beacons.filter((b) => b.distanceM <= RIDE_DOCK_M);
       } else {
         return;
       }
@@ -13588,7 +13907,7 @@
         const strong = b.primary || b.close;
         const isBoard = b.action === "board-boat";
         const icon = isBoard ? "\u26F5" : "\u{1F6B2}";
-        const label = `${icon} ${b.name} \xB7 ${formatDist(b.distanceM)}`;
+        const label = `${icon} ${this._placeNameNow(b.name, isBoard ? "Boat dock" : "Pier")} \xB7 ${formatDist(b.distanceM)}`;
         ctx.font = strong ? "700 13px sans-serif" : "600 12px sans-serif";
         const textW = ctx.measureText(label).width;
         const padX = 11;
@@ -13629,7 +13948,7 @@
       }
       if (edgeHint) {
         const arrow = edgeHint.side === "left" ? "\u25C0 " : " \u25B6";
-        const core = `\u{1F6B2} ${edgeHint.name} \xB7 ${formatDist(edgeHint.distanceM)}`;
+        const core = `\u{1F6B2} ${this._placeNameNow(edgeHint.name, "Pier")} \xB7 ${formatDist(edgeHint.distanceM)}`;
         const label = edgeHint.side === "left" ? `${arrow}${core}` : `${core}${arrow}`;
         ctx.font = "700 13px sans-serif";
         const pillW = Math.min(250, ctx.measureText(label).width + 22);
@@ -13690,8 +14009,9 @@
       if (this._revealDissolve) this._drawRevealDissolve(this.ctx);
     }
     _renderFrame() {
-      if (this.state !== GameState.FINISHED && this._arrivalKey && this._delivery?.phase !== "ticket") this._clearArrivalCard();
+      if (this.state !== GameState.FINISHED && this._arrivalKey) this._clearArrivalCard();
       if (this._delivery) this._deliveryTick();
+      if (this.state !== GameState.RACING && this.state !== GameState.PAUSED || this._intro) this._clearRideHud();
       this._syncViewportSize();
       const ctx = this.ctx;
       const backingScale = this.viewport?.backingScale || 1;
@@ -13949,13 +14269,30 @@
       ) : null;
       const destinationLabel = this._destinationLabel();
       const distanceToFinish = this._hudDistanceToFinishPx();
-      const deliveryText = this._delivery ? this._deliveryDistanceText() : null;
       const merged = this._hudRects().destinationInRecall;
       const called = this._junctionAsked();
-      this.hud.drawPlaque(ctx, {
-        routeName: called ? displayBridgeName(bridgeDisplayNamesOf(this.bridges), called) : visibleRouteName,
-        neighborhood: called ? "" : this.currentNeighborhood,
-        answerHidden: !called && routeAnswerHidden,
+      const signName = called ? displayBridgeName(bridgeDisplayNamesOf(this.bridges), called) : visibleRouteName;
+      const signHidden = !called && routeAnswerHidden;
+      const signRevealed = !!this._signReveal && !routeAnswerHidden && (this._signReveal.name === (called || roadName) || !called && this._signReveal.name === visibleRouteName);
+      const neighborhood = called ? "" : this.currentNeighborhood;
+      const teachTally = free ? null : this._teachTally?.() ?? null;
+      if (rideHudOn() || this._delivery) {
+        this._syncRideHud({
+          routeName: signName,
+          answerHidden: signHidden,
+          signRevealed,
+          neighborhood,
+          tally: teachTally,
+          feedback: free ? "" : feedback,
+          restrictionNote,
+          finishAngle,
+          destinationLabel,
+          distanceToFinish
+        });
+      } else this.hud.drawPlaque(ctx, {
+        routeName: signName,
+        neighborhood,
+        answerHidden: signHidden,
         correct: this.quizCorrect,
         attempts: this.quizAttempts,
         points: this.quizPoints,
@@ -13964,28 +14301,26 @@
         trip: this.hud.tripText(player.speed, this._playerDistancePx()),
         feedback: free ? "" : feedback,
         restrictionNote,
-        tally: free ? this._freeRideTally() : this._teachTally?.() ?? null,
+        tally: free ? this._freeRideTally() : teachTally,
         // The sign goes up once, for the street just named; the plaque shows it by its shown spelling.
-        signRevealMs: this._signReveal && !routeAnswerHidden && (this._signReveal.name === (called || roadName) || !called && this._signReveal.name === visibleRouteName) ? performance.now() - this._signReveal.at : null,
+        signRevealMs: signRevealed ? performance.now() - this._signReveal.at : null,
         destination: merged && !free ? {
           // "to your destination" says nothing; only a real name earns room.
           name: destinationLabel && destinationLabel !== "your destination" ? destinationLabel : "",
           distancePx: distanceToFinish,
-          distanceText: deliveryText,
           arrowAngle: finishAngle
         } : null
       });
-      if (!merged && !free) {
+      if (!merged && !free && !this._delivery && !rideHudOn()) {
         this.hud.drawDestination(
           ctx,
           destinationLabel,
           distanceToFinish,
-          deliveryText ? null : this._routeLearningPlan?.expectedNovelty ?? null,
-          finishAngle,
-          deliveryText
+          this._routeLearningPlan?.expectedNovelty ?? null,
+          finishAngle
         );
       }
-      this.hud.drawCompass(ctx, this.camera);
+      if (!rideHudOn() || !this.showMiniMap || !this._radarAvailable()) this.hud.drawCompass(ctx, this.camera);
       if (showMiniMap) this._renderMinimap();
       this.vectorMap.setQuizQuietMap(!canShowPoiLabels(true, teaching));
       if (free) {
@@ -14016,6 +14351,60 @@
       }
       if (this.state === GameState.PAUSED) this._renderPaused();
       if (this.state === GameState.FINISHED) this._renderFinish();
+    }
+    _rideCards;
+    _rideHudKey;
+    _rideMeasureAt;
+    /** What the riding screen says this frame, to the overlay (overlay/RideHud.tsx), and where its cards are, to the canvas. */
+    _syncRideHud(view) {
+      const store = this._overlay?.store;
+      if (!store?.setRide) return;
+      const compact = this.viewport.mode === "compact";
+      const free = !!this.freeRide;
+      const stop = isReviewStop(this.routeTo) && !this.routeTo.name;
+      const goal = free ? null : this._delivery ? this._deliveryGoal(needleDegrees(view.finishAngle)) : {
+        kind: "ride",
+        label: stop ? t("hud.rideToDue") : t("hud.rideTo"),
+        sign: stop ? { name: "", hidden: true } : { name: view.destinationLabel },
+        distance: this.hud._destinationDistance?.(view.distanceToFinish) ?? "",
+        needleDeg: needleDegrees(view.finishAngle),
+        line: stop ? t("hud.rideToDueLine") : void 0
+      };
+      const streak = this.gameyFeatures && this.quizStreak >= 2 ? `  \xB7  ${t("hud.streakCompact", { streak: this.quizStreak })}` : "";
+      const model = rideHudModel({
+        compact,
+        stacked: this._hudRects().destinationInRecall,
+        street: view.routeName,
+        hidden: view.answerHidden,
+        neighborhood: this._placeNameNow(view.neighborhood || "", ""),
+        reveal: view.signRevealed,
+        // On a ride that teaches, the streets met; it has nothing to say before the first one.
+        score: free || this._delivery ? null : view.tally !== null ? view.tally : window.CanalRecallUi.scoreTally({ correct: this.quizCorrect, attempts: this.quizAttempts, points: this.quizPoints, gamey: this.gameyFeatures }) + streak,
+        attempts: view.tally !== null ? 1 : this.quizAttempts,
+        rule: view.restrictionNote,
+        // The start's "Ride toward X" repeats the goal card beside it; a delivery says it all on its ticket.
+        // While the question card is up it says the result itself.
+        feedback: this._delivery || this._prompt?.style.display === "flex" ? "" : this.quizAttempts === 0 && view.destinationLabel && view.feedback.includes(view.destinationLabel) ? "" : view.feedback,
+        goal
+      });
+      const key = JSON.stringify(model);
+      if (key !== this._rideHudKey) {
+        this._rideHudKey = key;
+        store.setRide(model);
+        this._rideMeasureAt = 0;
+      }
+      const now = performance.now();
+      if (now >= (this._rideMeasureAt ?? 0)) {
+        this._rideMeasureAt = this._rideMeasureAt === 0 ? now + 60 : now + 500;
+        this._rideCards = measureRideCards(this.canvas, CANVAS_W, CANVAS_H);
+      }
+      for (const rect of this._rideCards?.rects ?? []) this.hud.noteCard?.(rect);
+    }
+    _clearRideHud() {
+      if (!this._rideHudKey) return;
+      this._rideHudKey = "";
+      this._rideCards = null;
+      this._overlay?.store.setRide?.(null);
     }
     /** Whether the touch hint strip is drawn over the d-pad. Parked at the
      *  start of a street-follow ride it stays up: it is the only thing saying a
@@ -14069,7 +14458,8 @@
         minimapVisible,
         minimapShape: this._radarAvailable() ? "radar" : "city",
         zoomVisible: this._zoomBadgeTimer > 0,
-        controlsVisible: !this.input.isMobile && this.raceTime < CONTROLS_HINT_DURATION
+        controlsVisible: !rideHudOn() && !this.input.isMobile && this.raceTime < CONTROLS_HINT_DURATION,
+        rideCards: this._rideCards ? { here: this._rideCards.here, goal: this._rideCards.goal } : void 0
       });
       this.hud.setLayout(this._hudLayoutCache);
     }
@@ -14160,7 +14550,13 @@
       const range = RADAR_RADIUS_M[layout.mode === "compact" ? "compact" : "desktop"];
       const maxSpeed = player.maxSpeed;
       const speedRatio = maxSpeed ? Math.abs(player.speed) / maxSpeed : 0;
-      const target = radarRadiusForSpeed(speedRatio, range);
+      const at = local(player.x, player.y);
+      const lit = this._delivery ? this._deliveryArea() : null;
+      const area = lit ? { at: radarLocal(lit.lng, lit.lat), radiusM: lit.radiusM } : null;
+      const target = Math.max(
+        radarRadiusForSpeed(speedRatio, range),
+        area ? Math.hypot(area.at[0] - at[0], area.at[1] - at[1]) + area.radiusM * 1.1 : 0
+      );
       const now = performance.now();
       const dt = Math.min(0.1, Math.max(0, (now - (this._radarAt ?? now)) / 1e3));
       this._radarAt = now;
@@ -14177,7 +14573,6 @@
         cached3 = this._radarRoute = { source, offsetX: loader._lastOffsetX, offsetY: loader._lastOffsetY, local: flat };
         this._radarRouteIndex = 0;
       }
-      const at = local(player.x, player.y);
       const route = this.routeOptions?.line !== false && source && cached3 ? cached3.local : null;
       if (route) this._radarRouteIndex = nearestRouteIndex(route, at, this._radarRouteIndex ?? 0);
       const finish = this.track.finishPoint;
@@ -14186,9 +14581,10 @@
         rotation: this.camera.rotation || 0,
         angle: player.angle,
         radiusM: this._radarRadiusM,
-        destination: finish && !this.freeRide ? local(finish.x, finish.y) : null,
+        destination: finish && !this.freeRide && (!this._delivery || this._deliveryNeedle()) ? local(finish.x, finish.y) : null,
         route,
         routeIndex: this._radarRouteIndex ?? 0,
+        area,
         places: this.freeRide ? this._freeRideRadarPlaces().map((p) => local(p.x, p.y)) : null
       }, range[0]);
     }
@@ -14198,7 +14594,7 @@
     /** Only while the player is settling in. It used to sit permanently on top
      *  of the recall panel. */
     _renderControlsHint() {
-      if (this.input.isMobile || this.raceTime >= CONTROLS_HINT_DURATION || this._intro) return;
+      if (rideHudOn() || this.input.isMobile || this.raceTime >= CONTROLS_HINT_DURATION || this._intro) return;
       const ctx = this.ctx;
       const rect = this._hudRects().controlsHint;
       const surface = window.CanalRecallUi.hudSurface;
@@ -14218,223 +14614,15 @@
       ctx.fillText(text, plate.x + plate.width / 2, plate.y + plate.height / 2 + (ascent - descent) / 2);
       ctx.restore();
     }
+    /** Seconds spent riding: a question stops the bike, so reading it does not count against the ride (2026-12-22). */
+    _rideSeconds() {
+      return Math.max(0, this.raceTime - (this._heldTime || 0));
+    }
     // ---- Menu ----
+    /** What is behind the start screen, the delivery ticket and the loader's first frame: plain paper. The overlay owns the words. */
     _renderMenu() {
-      const ctx = this.ctx;
-      const setup = document.getElementById("route-setup");
-      const setupOpen = !!setup && setup.style.display !== "none";
-      if (setupOpen) {
-        ctx.fillStyle = "#f4efe5";
-        ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
-        return;
-      }
-      const cx = CANVAS_W / 2;
-      ctx.fillStyle = "#071430";
-      ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
-      const t2 = Date.now() / 1e3;
-      ctx.strokeStyle = "rgba(33,150,243,0.06)";
-      ctx.lineWidth = 1;
-      for (let x = 0; x < CANVAS_W; x += 60) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, CANVAS_H);
-        ctx.stroke();
-      }
-      for (let y = 0; y < CANVAS_H; y += 60) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(CANVAS_W, y);
-        ctx.stroke();
-      }
-      const flash = Math.floor(t2 * 3) % 2;
-      for (let i = 0; i < 6; i++) {
-        const px = (i * 220 + t2 * 40) % (CANVAS_W + 200) - 100;
-        const py = 180 + Math.sin(i * 1.7 + t2 * 0.5) * 120;
-        ctx.beginPath();
-        ctx.arc(px, py + 200, 50, 0, Math.PI * 2);
-        ctx.fillStyle = (i + flash) % 2 === 0 ? "rgba(33,100,243,0.08)" : "rgba(244,67,54,0.06)";
-        ctx.fill();
-      }
-      const grad = ctx.createLinearGradient(0, 0, 0, CANVAS_H);
-      grad.addColorStop(0, "rgba(7,20,48,0.9)");
-      grad.addColorStop(0.4, "rgba(7,20,48,0.7)");
-      grad.addColorStop(0.7, "rgba(7,20,48,0.8)");
-      grad.addColorStop(1, "rgba(7,20,48,0.95)");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
-      ctx.save();
-      ctx.textAlign = "center";
-      ctx.font = 'bold 48px "Barlow Condensed", sans-serif';
-      ctx.fillStyle = "#ffffff";
-      ctx.fillText("AMSTERDAM CANAL RECALL", cx, 70);
-      ctx.restore();
-      ctx.textAlign = "center";
-      ctx.fillStyle = "rgba(255,255,255,0.72)";
-      ctx.font = "14px system-ui, sans-serif";
-      const tagline = isTransit(this.travelMode) ? "Ride real tram corridors and name the lines and stops" : isCar(this.travelMode) ? t("ride.introStreets") : t("ride.introCanals");
-      ctx.fillText(tagline, cx, 100);
-      ctx.fillStyle = "rgba(11,58,140,0.88)";
-      roundRect(ctx, cx - 320, 120, 640, 160, 10);
-      ctx.fill();
-      ctx.strokeStyle = "rgba(255,255,255,0.35)";
-      ctx.lineWidth = 1;
-      roundRect(ctx, cx - 320, 120, 640, 160, 10);
-      ctx.stroke();
-      ctx.textAlign = "left";
-      const rulesX = cx - 290;
-      ctx.fillStyle = "#c4a35a";
-      ctx.font = 'bold 13px "Barlow Condensed", sans-serif';
-      ctx.fillText(t("ride.rules.title"), rulesX, 145);
-      ctx.fillStyle = "rgba(255,255,255,0.88)";
-      ctx.font = "12px system-ui, sans-serif";
-      const rules = isTransit(this.travelMode) ? [
-        "1. Use WASD or the arrow keys to ride the tram corridor",
-        "2. Stay on the mapped line \u2014 the guard keeps you on the shape",
-        "3. Name the line while moving, and stops as you approach them",
-        "4. Line colour and labels stay hidden until you answer",
-        "5. TAB toggles the overview map; -/+ changes zoom",
-        "6. Transit: tram + metro; change lines at hubs"
-      ] : isCar(this.travelMode) ? [
-        t("ride.rules.bike1"),
-        t("ride.rules.bike2"),
-        t("ride.rules.bike3"),
-        t("ride.rules.labels"),
-        t("ride.rules.map"),
-        t("ride.rules.prototype")
-      ] : [
-        t("ride.rules.boat1"),
-        t("ride.rules.boat2"),
-        t("ride.rules.boat3"),
-        t("ride.rules.labels"),
-        t("ride.rules.map"),
-        t("ride.rules.prototype")
-      ];
-      rules.forEach((line, index2) => ctx.fillText(line, rulesX, 165 + index2 * 18));
-      ctx.fillStyle = "rgba(255,255,255,0.45)";
-      ctx.font = "11px system-ui, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText(this.input.isMobile ? t("ride.hint.touch") : t("ride.hint.keys"), cx, 298);
-      ctx.fillStyle = "rgba(255,255,255,0.9)";
-      ctx.font = 'bold 22px "Barlow Condensed", sans-serif';
-      ctx.fillText(this.input.isMobile ? "TAP TO START" : "PRESS ENTER TO START", cx, CANVAS_H / 2 + 55);
-      if (!this._menuQuote) {
-        this._menuQuote = BANDIT_QUOTES[Math.floor(Math.random() * BANDIT_QUOTES.length)];
-      }
-      ctx.fillStyle = "rgba(196,163,90,0.75)";
-      ctx.font = "italic 13px system-ui, sans-serif";
-      ctx.fillText(`"${this._menuQuote.text}"`, cx, CANVAS_H / 2 + 90);
-      ctx.fillStyle = "rgba(255,255,255,0.35)";
-      ctx.font = "11px system-ui, sans-serif";
-      ctx.fillText(`\u2014 ${this._menuQuote.character}`, cx, CANVAS_H / 2 + 107);
-      this._renderExplorationBadge(cx);
-      this._renderMenuChase(t2);
-      this._renderMenuFooter(cx);
-    }
-    /** For a returning player: what they have collected so far. This used to be
-     *  wrapped in a `try/catch` around an undefined `cx`, so it silently never
-     *  drew at all. */
-    _renderExplorationBadge(cx) {
-      const exploration = this._loadExploration();
-      if (exploration.totalRoutes <= 0) return;
-      const ctx = this.ctx;
-      const known = exploration.learnedWaterways.length + exploration.learnedStreets.length + exploration.learnedTransitLines.length + exploration.learnedTransitStops.length;
-      const parts = [];
-      if (known > 0) parts.push(`${known} names`);
-      if (exploration.visitedNeighborhoods.length > 0) parts.push(`${exploration.visitedNeighborhoods.length} hoods`);
-      if (exploration.seenLandmarks.length > 0) parts.push(`${exploration.seenLandmarks.length} landmarks`);
-      ctx.fillStyle = "rgba(11,58,140,.55)";
-      roundRect(ctx, cx - 200, CANVAS_H / 2 + 120, 400, 28, 6);
-      ctx.fill();
-      ctx.fillStyle = "rgba(255,255,255,0.85)";
-      ctx.font = `11px ${window.CanalRecallUi.hudSurface.fontMono}`;
-      ctx.textAlign = "center";
-      ctx.fillText(
-        `${this._cityDisplayName()}: ${parts.join(" \xB7 ")} \xB7 ${exploration.totalRoutes} routes`,
-        cx,
-        CANVAS_H / 2 + 138
-      );
-    }
-    _renderMenuChase(t2) {
-      const ctx = this.ctx;
-      const chaseY = CANVAS_H - 130;
-      ctx.fillStyle = "rgba(60,60,60,0.5)";
-      ctx.fillRect(0, chaseY - 15, CANVAS_W, 30);
-      ctx.strokeStyle = "rgba(255,255,255,0.15)";
-      ctx.lineWidth = 1;
-      ctx.setLineDash([20, 20]);
-      ctx.beginPath();
-      ctx.moveTo(0, chaseY);
-      ctx.lineTo(CANVAS_W, chaseY);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      const carX = t2 * 80 % (CANVAS_W + 300) - 100;
-      ctx.save();
-      ctx.translate(carX, chaseY);
-      ctx.fillStyle = "#FFD700";
-      roundRect(ctx, -15, -8, 30, 16, 3);
-      ctx.fill();
-      ctx.restore();
-      const copFlash = Math.floor(t2 * 8) % 2;
-      ctx.save();
-      ctx.translate(carX - 120, chaseY);
-      ctx.fillStyle = "#1A1A2E";
-      roundRect(ctx, -15, -8, 30, 16, 3);
-      ctx.fill();
-      ctx.fillStyle = copFlash === 0 ? "#2196F3" : "#F44336";
-      ctx.beginPath();
-      ctx.arc(0, 0, 4, 0, Math.PI * 2);
-      ctx.fill();
-      const radarPulse = 0.5 + 0.5 * Math.sin(t2 * 3);
-      ctx.beginPath();
-      ctx.arc(0, 0, 25 + radarPulse * 10, 0, Math.PI * 2);
-      ctx.strokeStyle = copFlash === 0 ? "rgba(33,150,243,0.3)" : "rgba(244,67,54,0.3)";
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-      ctx.restore();
-      ctx.save();
-      ctx.translate(carX - 260, chaseY);
-      ctx.fillStyle = "#1A1A2E";
-      roundRect(ctx, -15, -8, 30, 16, 3);
-      ctx.fill();
-      ctx.fillStyle = copFlash === 1 ? "#2196F3" : "#F44336";
-      ctx.beginPath();
-      ctx.arc(0, 0, 4, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-      ctx.fillStyle = "rgba(255,255,255,0.15)";
-      ctx.font = `11px ${window.CanalRecallUi.hudSurface.fontMono}`;
-      ctx.textAlign = "center";
-      ["RICHMOND", "CHICAGO", "NEW YORK", "LONDON", "PARIS"].forEach((name, index2) => ctx.fillText(name, 130 + index2 * 230, CANVAS_H - 50));
-    }
-    _renderMenuFooter(cx) {
-      const ctx = this.ctx;
-      ctx.fillStyle = "rgba(255,255,255,0.35)";
-      ctx.font = `11px ${window.CanalRecallUi.hudSurface.fontMono}`;
-      ctx.textAlign = "center";
-      const creditText = "Vibe coded by Alan and Claude \u2014 ";
-      const linkText = "alan.is";
-      const creditWidth = ctx.measureText(creditText).width;
-      const linkWidth = ctx.measureText(linkText).width;
-      const startX = cx - (creditWidth + linkWidth) / 2;
-      ctx.textAlign = "left";
-      ctx.fillText(creditText, startX, CANVAS_H - 15);
-      ctx.fillStyle = "rgba(100,180,255,0.6)";
-      ctx.fillText(linkText, startX + creditWidth, CANVAS_H - 15);
-      ctx.fillRect(startX + creditWidth, CANVAS_H - 13, linkWidth, 1);
-      this._alanLinkBounds = { x: startX + creditWidth, y: CANVAS_H - 26, w: linkWidth, h: 16 };
-      ctx.fillStyle = "rgba(255,255,255,0.25)";
-      ctx.font = `11px ${window.CanalRecallUi.hudSurface.fontMono}`;
-      ctx.textAlign = "right";
-      ctx.fillText(`v${GAME_VERSION}`, CANVAS_W - 10, 15);
-      const ghText = "GitHub";
-      ctx.font = `11px ${window.CanalRecallUi.hudSurface.fontMono}`;
-      const ghWidth = ctx.measureText(ghText).width;
-      const ghX = cx - ghWidth / 2;
-      ctx.fillStyle = "rgba(100,180,255,0.6)";
-      ctx.textAlign = "left";
-      ctx.fillText(ghText, ghX, CANVAS_H - 2);
-      ctx.fillRect(ghX, CANVAS_H, ghWidth, 1);
-      this._githubLinkBounds = { x: ghX, y: CANVAS_H - 13, w: ghWidth, h: 16 };
+      this.ctx.fillStyle = "#f4efe5";
+      this.ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
     }
     // ---- Pause ----
     _renderPaused() {
@@ -14452,7 +14640,7 @@
       const destination = free ? "" : this._destinationLabel();
       const subtitle = free ? [t("freeRide.badge"), this.currentNeighborhood].filter(Boolean).join("  \xB7  ") : destination ? t("hud.toDestination", { name: destination }) : "";
       const stats = pauseStatsText((key, vars) => t(key, vars), {
-        timeS: this.raceTime,
+        timeS: this._rideSeconds(),
         km: this._playerDistancePx() / PIXELS_PER_METER / 1e3,
         correct: this.quizCorrect,
         attempts: this.quizAttempts,
@@ -14577,7 +14765,7 @@
       const stats = [];
       if (!taught && this.quizAttempts > 0) stats.push({ label: profile.recallNoun.toLowerCase(), value: `${this.quizCorrect}/${this.quizAttempts}` });
       if (!taught && gamey && this.quizAttempts > 0) stats.push({ label: t("ride.stat.points").toLowerCase(), value: String(this._runArrivalPoints() ?? this.quizPoints) });
-      if (!taught) stats.push({ label: "", value: this.hud.formatTime(this.raceTime).slice(0, -2) });
+      if (!taught) stats.push({ label: "", value: this.hud.formatTime(this._rideSeconds()).slice(0, -2) });
       stats.push({ label: "", value: `${(this._playerDistancePx() / PIXELS_PER_METER / 1e3).toFixed(2)} km` });
       const trail = this._shareTrail?.points && this._shareTrail.points.length >= 2 ? this._shareTrail.points : this.routePath;
       const runText = this._runArrivalLine();
@@ -14625,7 +14813,7 @@
       let best = null;
       if (!taught && this._raceKey) {
         const stored = getBestTime(localStorage, this._raceKey);
-        if (stored && (this._bestJustSet || this.raceTime <= stored.time)) best = t("ride.personalBest.new");
+        if (stored && (this._bestJustSet || this._rideSeconds() <= stored.time)) best = t("ride.personalBest.new");
         else if (stored) best = t("ride.personalBest.old", { time: this.hud.formatTime(stored.time) });
       }
       const difficultyKey = `setup.difficulty.${this.routeDifficulty}`;
@@ -14685,7 +14873,7 @@
       let bestText = "";
       if (this._raceKey) {
         const stored = getBestTime(localStorage, this._raceKey);
-        if (stored && (this._bestJustSet || this.raceTime <= stored.time)) bestText = t("ride.personalBest.new");
+        if (stored && (this._bestJustSet || this._rideSeconds() <= stored.time)) bestText = t("ride.personalBest.new");
         else if (stored) bestText = t("ride.personalBest.old", { time: this.hud.formatTime(stored.time) });
       }
       let touchButtonH = 44;
@@ -14762,7 +14950,7 @@
           { label: recallNoun, value: `${this.quizCorrect}/${this.quizAttempts}` }
         ] : [];
         stats.push(
-          { label: t("ride.stat.time"), value: this.hud.formatTime(this.raceTime).slice(0, -2) },
+          { label: t("ride.stat.time"), value: this.hud.formatTime(this._rideSeconds()).slice(0, -2) },
           { label: t("ride.stat.distance"), value: `${(this._playerDistancePx() / PIXELS_PER_METER / 1e3).toFixed(2)} km` }
         );
         if (gamey && this.quizAttempts > 0) stats.splice(1, 0, { label: t("ride.stat.points"), value: String(this._runArrivalPoints() ?? this.quizPoints) });
@@ -14832,16 +15020,16 @@
           const storyLines = [];
           const passportFresh = this._finishPassportFresh || [];
           const stampCard = passportFresh.length > 0;
-          for (const sentence of [story.headline, story.detail, stampCard ? null : story.passport, story.streak, story.guestTease]) {
-            if (!sentence) continue;
+          for (const sentence2 of [story.headline, story.detail, stampCard ? null : story.passport, story.streak, story.guestTease]) {
+            if (!sentence2) continue;
             const room2 = lineBudget - storyLines.length;
-            if (!storyLines.length && wrapText(ctx, sentence, innerW, 2).length > room2 && sentence.includes(" \xB7 ")) {
-              storyLines.push(...wrapText(ctx, sentence.split(" \xB7 ")[0], innerW, room2));
+            if (!storyLines.length && wrapText(ctx, sentence2, innerW, 2).length > room2 && sentence2.includes(" \xB7 ")) {
+              storyLines.push(...wrapText(ctx, sentence2.split(" \xB7 ")[0], innerW, room2));
               if (storyLines.length >= lineBudget) break;
               continue;
             }
-            const wrapped = wrapText(ctx, sentence, innerW, Math.min(2, room2));
-            if (!storyLines.length || wrapText(ctx, sentence, innerW, 2).length <= room2) storyLines.push(...wrapped);
+            const wrapped = wrapText(ctx, sentence2, innerW, Math.min(2, room2));
+            if (!storyLines.length || wrapText(ctx, sentence2, innerW, 2).length <= room2) storyLines.push(...wrapped);
             if (storyLines.length >= lineBudget) break;
           }
           const knowledgeH = (knowledgeStacked ? 34 : 18) + (fresh.length ? 18 : 0) + storyLines.length * 16 + 10;
@@ -15228,7 +15416,7 @@
     _saveBestTime() {
       try {
         this._bestJustSet = recordBestTime(localStorage, this._raceKey, {
-          time: this.raceTime,
+          time: this._rideSeconds(),
           date: (/* @__PURE__ */ new Date()).toISOString(),
           distance: pixelsToMiles(this._playerDistancePx(), PIXELS_PER_METER)
         });

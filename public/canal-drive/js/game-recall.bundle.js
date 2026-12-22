@@ -6602,7 +6602,7 @@
     const inset = Math.max(2, Math.round(height * 0.09));
     const maxFont = Math.round(height * 0.66);
     const minFont = Math.min(maxFont, opts.minFontSize ?? Math.round(height * 0.5));
-    let text = String(opts.text || "").toUpperCase();
+    let text = String(opts.text || "");
     const room = Math.max(10, opts.maxWidth - padX * 2);
     let size = maxFont;
     while (size > minFont && measure(text, enamelSignFont(size, family)) > room) size -= 1;
