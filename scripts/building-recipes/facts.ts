@@ -128,6 +128,8 @@ export async function prepareFacts(id: string, options: {pand?: string; streets?
     : {threeDBag: url, fetchedAt: raw.fetchedAt ?? 'unknown', streets: 'public/data/extracts/amsterdam/streets-routing.json'};
   const facts = buildFacts(pandId, raw, await streets(), frontStreets, toRD, meta, {walls: large, terrainAt: sharedTerrain()});
   if (large) facts.neighboursRD = await neighboursRD(pandId, raw!);
+  const read = await json<BuildingFacts>(path.join(dir, 'facts.json'));
+  if (read?.photoWindows) facts.photoWindows = read.photoWindows; // read off photos, not off 3DBAG: a refetch keeps them
   await fs.writeFile(path.join(dir, 'facts.json'), JSON.stringify(facts, null, 1) + '\n');
   const photos: PanoramaReference[] = [];
   if (options.photo !== false) {

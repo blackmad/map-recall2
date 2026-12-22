@@ -7,6 +7,7 @@
  * The roof/footprint section deliberately has the same shape as the
  * canalhouse `*-survey.json` files so `surveyRecipe` consumes it unchanged.
  */
+import type {WindowWall} from '../landmarks/wallOpenings.ts';
 import {discoverCompleteFrontage} from '../../../scripts/canalhouse-recipes/complete-frontage.ts';
 import {pandGroundNap, type TerrainAt} from '../bag3dCityJson.ts';
 
@@ -39,6 +40,12 @@ export interface BuildingFacts {
   /** `threeDBag`: the item URL (API) or tile URL#pand (PDOK fallback); `dataset` names a non-API source, e.g. `pdok-3d-basisvoorziening-2025`. */
   source: {threeDBag: string; dataset?: string; fetchedAt: string; streets: string};
   attributes: Record<string, unknown> & {b3_h_maaiveld: number};
+  /**
+   * `kind: large`: windows, doors and shop fronts read off a street photo on walls no group describes (the citywide blank-wall pass,
+   * `npm run check:blank-walls`): each wall by its spot, bearing and width with the panorama id, its openings in rows (landmarks/wallOpenings.ts,
+   * drawn by blockFace/photoOpenings.ts). They are metres, so they stand here and not in the intent. facts.ts keeps them on a refetch.
+   */
+  photoWindows?: WindowWall[];
   bagFootprintRD: RD[][];
   surveyFootprintPolygonsRD: RD[][][];
   roofsRD: {surfaceId: string; vertices: number[][]; ringsRD: number[][][]; slopeDeg: number; areaM2: number}[];

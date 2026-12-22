@@ -53,7 +53,7 @@ test('fitLarge is deterministic and keeps coplanar surfaces of different wall gr
 
 /**
  * Per-house exceptions to the 12k budget, each its intent's own `budgetTriangles`. 2026-11-20 (large-buildings lane,
- * round 3): kattenburgerstraat-164930 is a whole gallery-flat block, groups 2-8, 27,378 triangles under its 28k budget.
+ * round 3): kattenburgerstraat-164930 is a whole gallery-flat block, groups 2-8, 27,378 triangles; the shop windows read from the 2025 photos (2026-12-22) make it 28,064 under its 28.5k budget.
  */
 const BUDGET_EXCEPTIONS = new Set(['kattenburgerstraat-164930']);
 

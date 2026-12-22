@@ -27,6 +27,7 @@
     "audit:large-tier": "node --import tsx scripts/large-tier/audit.ts",
     "audit:glb": "node --import tsx scripts/audit-glb-quality.ts",
     "compare:facades": "node --import tsx scripts/landmarks/facade-compare.ts",
+    "check:blank-walls-houses": "node --import tsx scripts/look/blank-walls-census.ts --gate",
     "check:blank-walls": "node --import tsx scripts/landmarks/blank-walls.ts",
     "test:blank-walls": "node --import tsx --test src/canalRecall/landmarks/blankElevation.test.ts src/canalRecall/blockFace/photoOpenings.test.ts scripts/landmarks/blank-walls.test.ts",
     "check:landmark-lods": "node --import tsx scripts/landmarks/check-landmark-lods.ts",

@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Windowless walls, third batch: workshops and large ordinary buildings (2026-12-22)
+
+- **Generated buildings, counted citywide** (`blank-walls-census.ts --all`, the PR 605 storey fix included): 15,486 plain street walls of 25 m2 or
+  more. 4,942 are tanks, silos and facets too narrow for a window; 8,512 are sheds and works; about 2,000 are low outbuildings, basements and
+  parapets over a tall ground storey. Homes, schools and churches are fine (kits draw their windows in a mesh the census did not see; it knows now).
+- **Cause:** the industrial kit drew every shed as plain metal with doors on two fronts and a ribbon window on one in three tall ones. Of 22 halls
+  legible on street photos, 17 of the 18 under 2,500 m2 have windows and none of the 4 larger ones do. `industrialMeshSpec` now gives a hall under
+  `SMALL_HALL_M2` windows on every street wall of 4 m or more: over the doors from 5.6 m of height, else beside them. 2,010 halls, 5,286 walls.
+  Distribution halls keep their plain cladding. A raised dock door in a low hall no longer sticks out above the wall. Needs a world recompile.
+- **Gate:** `npm run check:blank-walls-houses` counts the plain street walls per cause in two tiles (7,800 pands); it may only fall.
+- **Large ordinary buildings:** `facts.json` takes `photoWindows` (rows of openings read from a photo, metres, drawn by `blockFace/photoOpenings.ts`).
+  12 buildings have them, Funenpark 427 is installed from its newer recipe, and 7 holds left `held-installs.json`. `reexport-large.ts` accepts a mesh
+  change only when the house without its photo windows is still the reviewed one, and runs every large gate. 14 more walls are confirmed plain.
+
 ## Windowless walls, second batch: the corner sides of the shop-street blocks (2026-12-22)
 
 - **Cause 1, old models:** `returnGrid.ts` already paints windows on an unread street side, but most block-face GLBs were compiled before it did.

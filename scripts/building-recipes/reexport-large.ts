@@ -8,7 +8,8 @@
  * mesh changed: the compiled `meshHash` must equal the catalogue entry's (or, for an entry without one, the golden's), so only materials can differ from the
  * reviewed install. Reports per house whether the GLB bytes are identical to the installed file (nothing to do) or
  * which materials changed. `--write` copies a changed GLB over the install and updates the catalogue entry's
- * hash/sha256/bytes/materials/triangles. Rebuild covers afterwards (build-covers + check:covers).
+ * hash/sha256/bytes/materials/triangles. Photo-read openings (`facts.photoWindows`) are the one mesh change it takes: the house without them must
+ * still hash to the reviewed install, so nothing else moved; the golden and the entry then get the new hash. Rebuild covers afterwards (build-covers + check:covers).
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -20,6 +21,9 @@ import {validateLargeIntent} from '../../src/canalRecall/buildingRecipe/largeInt
 import {trustFactsGround, type BuildingFacts} from '../../src/canalRecall/buildingRecipe/facts.ts';
 import {sharedTerrain} from '../lib/terrainField.ts';
 import {meshHashOf} from './mesh-hash.ts';
+import {decodeTriangles} from './compile.ts';
+import {evaluateLargeGates} from '../../src/canalRecall/buildingRecipe/largeGates.ts';
+import {openingsWithinWallsGate} from '../../src/canalRecall/buildingRecipe/roofChecks.ts';
 
 const HOUSES = 'scripts/building-recipes/houses', CATALOGUE = 'public/canal-drive/ordinary-buildings-data/catalogue.json', MODELS = 'public/canal-drive/models/ordinary-buildings';
 const ids = (process.argv.find(a => a.startsWith('--house='))?.slice(8) ?? '').split(',').filter(Boolean);
@@ -35,7 +39,7 @@ function materialNames(bytes: Uint8Array): string[] {
 
 const catalogue = await readJson(CATALOGUE);
 /** Entries installed before `meshHash` was recorded: the golden (large-mesh-hashes.ts; stale-installs.ts checks it against the install). */
-const golden: Record<string, string> = await readJson('scripts/building-recipes/large-mesh-golden.json');
+const GOLDEN = 'scripts/building-recipes/large-mesh-golden.json', golden: Record<string, string> = await readJson(GOLDEN);
 let changed = 0, identical = 0, refused = 0;
 for (const id of ids) {
   const intent = validateLargeIntent(await readJson(path.join(HOUSES, id, 'intent.json')));
@@ -45,9 +49,19 @@ for (const id of ids) {
   if (!entry || entry.modelUrl !== `./models/ordinary-buildings/recipe-large-${id}.glb`) { console.log(`${id}: not installed`); continue; }
   const meshHash = meshHashOf(compileLargeBuilding(intent, facts, {budget: 1e9}).group);
   const expected = entry.meshHash ?? golden[id];
-  if (meshHash !== expected) { console.log(`${id}: REFUSED, mesh changed (${expected} -> ${meshHash}); reinstall with install-large.ts`); refused++; continue; }
+  const plain = facts.photoWindows ? meshHashOf(compileLargeBuilding(intent, {...facts, photoWindows: undefined}, {budget: 1e9}).group) : meshHash;
+  if (meshHash !== expected && plain !== expected) { console.log(`${id}: REFUSED, mesh changed (${expected} -> ${meshHash}); reinstall with install-large.ts`); refused++; continue; }
   const built = compileBuilding(intent, facts);
+  if (facts.photoWindows && meshHash !== expected) {
+    const {gate} = openingsWithinWallsGate(built.group, m => m.userData.materialSlot as string);
+    if (!gate.pass) { console.log(`${id}: REFUSED, ${gate.id} ${JSON.stringify(gate.value)}`); refused++; continue; }
+    console.log(`${id}: ${built.kind === 'large' ? `${built.photoOpenings?.placed} photo-read openings, ${built.photoOpenings?.triangles} triangles` : ''}`);
+  }
   const glb = await canalhouseGroupToGlb(intent.id, built.group, {metreUvs: true, slotFor: (m: any) => m.userData.materialSlot as string, maxBytes: 2_000_000});
+  if (built.kind === 'large' && built.photoOpenings) {
+    const failed = evaluateLargeGates(await decodeTriangles(glb.bytes), built).gates.filter(g => !g.pass);
+    if (failed.length) { console.log(`${id}: REFUSED, ${failed.map(g => `${g.id} ${JSON.stringify(g.value)}`).join('; ')}`); refused++; continue; }
+  }
   const installed = new Uint8Array(await fs.readFile(file));
   const sha256 = createHash('sha256').update(glb.bytes).digest('hex');
   if (sha256 === entry.sha256 && Buffer.compare(Buffer.from(installed), Buffer.from(glb.bytes)) === 0) { console.log(`${id}: identical`); identical++; continue; }
@@ -56,7 +70,8 @@ for (const id of ids) {
   changed++;
   if (!write) continue;
   await fs.writeFile(file, glb.bytes);
+  if (meshHash !== expected) { if (entry.meshHash) entry.meshHash = meshHash; if (golden[id]) golden[id] = meshHash; }
   Object.assign(entry, {hash: sha256, sha256, bytes: glb.bytes.length, materials: glb.materials, triangles: glb.triangles, updatedAt: new Date().toISOString()});
 }
-if (write && changed) await fs.writeFile(CATALOGUE, JSON.stringify(catalogue, null, 2) + '\n');
+if (write && changed) { await fs.writeFile(CATALOGUE, JSON.stringify(catalogue, null, 2) + '\n'); await fs.writeFile(GOLDEN, JSON.stringify(golden, null, 1) + '\n'); }
 console.log(`${changed} changed${write ? ' (written)' : ''}, ${identical} identical, ${refused} refused`);

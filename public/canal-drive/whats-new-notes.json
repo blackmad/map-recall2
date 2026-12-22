@@ -3,6 +3,100 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Workshops with windows",
+      "text": "Small workshops and business units were plain metal boxes with a few big doors. We compared them with street photos: nearly all of them have windows. Some 2,000 of them across the city now do too, on every side you can see from the street. The big warehouses in the port stay closed, as they really are.",
+      "where": [
+        4.808348,
+        52.391398
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-workshops-westpoort-before.jpg",
+          "alt": "Pale metal halls with doors but no windows",
+          "caption": "Workshops in Westpoort — Before",
+          "guard": {
+            "target": [
+              0,
+              0.15,
+              0.95,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-workshops-westpoort-after.jpg",
+          "alt": "The same halls with a row of windows above the doors",
+          "caption": "Workshops in Westpoort — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-workshops-zuidoost-before.jpg",
+          "alt": "A grey metal hall with loading doors and no windows",
+          "caption": "Business units in Zuidoost — Before",
+          "guard": {
+            "target": [
+              0.22,
+              0.2,
+              0.38,
+              0.13
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-workshops-zuidoost-after.jpg",
+          "alt": "The same hall with windows above its doors",
+          "caption": "Business units in Zuidoost — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Windows on more large buildings",
+      "text": "Thirteen large buildings had whole walls of bare brick. The Stadsloket on the Bos en Lommerplein, the Cygnus building on the Wibautstraat, the housing at Funenpark and ten more now have the windows, shop fronts and doors that the street photos show.",
+      "where": [
+        4.845805,
+        52.377787
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-bos-en-lommerplein-before.jpg",
+          "alt": "A brown brick wall seven storeys high without a window",
+          "caption": "Bos en Lommerplein — Before",
+          "guard": {
+            "target": [
+              0.36,
+              0,
+              0.28,
+              0.26
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-bos-en-lommerplein-after.jpg",
+          "alt": "The same wall with three columns of windows and a shop front",
+          "caption": "Bos en Lommerplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-wibautstraat-cygnus-before.jpg",
+          "alt": "A large building with bare brick walls",
+          "caption": "Wibautstraat — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0,
+              0.21,
+              0.47
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-wibautstraat-cygnus-after.jpg",
+          "alt": "The same building with rows of windows",
+          "caption": "Wibautstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Windows round the corner",
       "text": "On 34 shop-street blocks the side round the corner was bare brick: on the Mercatorplein, along the Bilderdijkstraat and on the Da Costakade, for example. Those sides have their windows, and the biggest ones also their shop fronts, as the street photos show them.",
       "where": [

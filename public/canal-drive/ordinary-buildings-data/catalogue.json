@@ -25406,10 +25406,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012142138",
       "name": "Politiebureau Zuid (De Pijp), President Kennedylaan 11, Amsterdam (1995)",
-      "hash": "21ee37a0db5b3dd13c634eb7e1542544b38ecfa98e4c6e4a0e1c5c8934277531",
-      "sha256": "21ee37a0db5b3dd13c634eb7e1542544b38ecfa98e4c6e4a0e1c5c8934277531",
-      "bytes": 107880,
-      "triangles": 1304,
+      "hash": "656bb5b5d738ba6762102c3bbe557ef5ec74f558047287ade3b702b8ca93591e",
+      "sha256": "a7015e3f7a5c59f267deb02fca1e9a82227a57d90f47c576768e1ee57d5337da",
+      "bytes": 53780,
+      "triangles": 1384,
       "materials": 12,
       "textures": 0,
       "scale": 1,
@@ -25526,7 +25526,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012142138",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-11-14T08:17:29.019Z",
+      "updatedAt": "2026-12-22T15:04:58.412Z",
       "aliases": [
         "w1267660411",
         "w1267660412",
@@ -25534,7 +25534,7 @@
         "w1267660414",
         "w1267660415"
       ],
-      "meshHash": "6f627861c9edbeb6"
+      "meshHash": "c7587c0701a446bd"
     },
     {
       "id": "ordinary-0363100012165618",
@@ -28338,10 +28338,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012164930",
       "name": "Kattenburgerstraat 206-266, Amsterdam (Kattenburg): 1976 brown concrete-and-brick gallery-access housing slab",
-      "hash": "c96a0aff1627b6631c164018dabba3a9560f75863e543a1bfc9466eceab3a704",
-      "sha256": "c96a0aff1627b6631c164018dabba3a9560f75863e543a1bfc9466eceab3a704",
-      "bytes": 1362616,
-      "triangles": 27378,
+      "hash": "741efb598a47a9dba0835a8155ed3dcb2ea7fa8326061ba73bd2fcf21ea8d8a1",
+      "sha256": "de8a57fc626e85c42a3e5cc23f0383789e9fcc8048f23fd800e62e56ce58067f",
+      "bytes": 562772,
+      "triangles": 28064,
       "materials": 9,
       "textures": 0,
       "scale": 1,
@@ -29326,8 +29326,8 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012164930",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-11-20T11:53:59.007Z",
-      "meshHash": "e5c07fe8b04b8d17"
+      "updatedAt": "2026-12-22T15:05:03.060Z",
+      "meshHash": "b225811ddff3d1fa"
     },
     {
       "id": "ordinary-0363100012165687",
@@ -32039,10 +32039,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012073586",
       "name": "OBA Olympisch Kwartier, Laan der Hesperiden 18, Amsterdam (2005; library in the ground floor of a brick housing block, one pand)",
-      "hash": "18777887b4088a5a6a392eccfa7f388127ded61e92f306a4c979c68fb880e797",
-      "sha256": "18777887b4088a5a6a392eccfa7f388127ded61e92f306a4c979c68fb880e797",
-      "bytes": 800952,
-      "triangles": 10511,
+      "hash": "273746cd8da2dd992d6ea048ba681183fdad5a50b7a03fd91a5d26870a7bb18d",
+      "sha256": "85d4ab10f0933ed44b7e825d1c077c6a6b2ccdde2ce75a334ce26801c67f1c39",
+      "bytes": 300260,
+      "triangles": 10979,
       "materials": 20,
       "textures": 0,
       "scale": 1,
@@ -32391,8 +32391,8 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012073586",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-11-14T08:16:57.123Z",
-      "meshHash": "5ce4001f9d22ae91"
+      "updatedAt": "2026-12-22T15:04:57.715Z",
+      "meshHash": "2ea962b5a6c0fa1e"
     },
     {
       "id": "ordinary-0363100012122086",
@@ -32998,10 +32998,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012104378",
       "name": "Stadsloket Noord, Buikslotermeerplein 2000, Amsterdam (1999 black-brick office tower with the three St Andrew's crosses)",
-      "hash": "50e9ab8965f8a7d3702f81e463cb76819fdd01279eee834a85a881c1f63c3e41",
-      "sha256": "50e9ab8965f8a7d3702f81e463cb76819fdd01279eee834a85a881c1f63c3e41",
-      "bytes": 260948,
-      "triangles": 3365,
+      "hash": "f51a36f5e009775c04e75c20fd7ac7accf8c20592892c6ef6feadb9e15c8c41b",
+      "sha256": "4f94a131b8f107879b35afec555fa9b7a2433a588c86222be3536c230e6f30e0",
+      "bytes": 124332,
+      "triangles": 3983,
       "materials": 13,
       "textures": 0,
       "scale": 1,
@@ -33201,8 +33201,8 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012104378",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-11-14T08:17:34.227Z",
-      "meshHash": "2ce66d96ae72cbe7"
+      "updatedAt": "2026-12-22T15:04:56.987Z",
+      "meshHash": "ce23e2e06bc3117b"
     },
     {
       "id": "ordinary-0363100012078772",
@@ -33358,10 +33358,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012076903",
       "name": "Stadsdeelkantoor Nieuw-West, Plein '40-'45 1, Amsterdam (1964 ten-storey slab with vertical fins on a glazed podium)",
-      "hash": "bc04e21f650736aea6703a432f7c403c7f566728db55325f842b5cdca61a213a",
-      "sha256": "8cb107def2f4f4f8a8fe311b8aa274ac48b675b1917ca2ab5505641e9896fea7",
-      "bytes": 253752,
-      "triangles": 10152,
+      "hash": "b31480b4aa889660b31606e7fd22062139da54ca5a562cf897c815e216325541",
+      "sha256": "6b36a332a919a1ab8a0e24aac210be516adde3445a71d585db942f64611ee200",
+      "bytes": 258800,
+      "triangles": 10320,
       "materials": 8,
       "textures": 0,
       "scale": 1,
@@ -33497,19 +33497,19 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012076903",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-10-25T11:08:58.578Z",
-      "meshHash": "3ec5ea18c5657bd4"
+      "updatedAt": "2026-12-22T15:05:10.630Z",
+      "meshHash": "c12bc8733931313c"
     },
     {
       "id": "ordinary-0363100012118358",
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012118358",
       "name": "Stadsloket West, Bos en Lommerplein 250, Amsterdam (2003; shops, housing and the stadsdeel office in one pand)",
-      "hash": "ca4d8c03bb0e755614240150393791a55a08e91f5dee10afe634499710dc4616",
-      "sha256": "6e89df84d48a3fcce1bbe51ffd21c9642c09d46e766e2f046a4a245be92b68e9",
-      "bytes": 181272,
-      "triangles": 6955,
-      "materials": 11,
+      "hash": "c24eae98707a4f3f256820bbe6e63b2936b28beecffa5130f40e494901dff3f3",
+      "sha256": "306fe4bcafc6395a9ebb2450f5fef14afaba70b16bf19c96ea54aea634b9d90e",
+      "bytes": 205672,
+      "triangles": 7693,
+      "materials": 14,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -33760,8 +33760,8 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012118358",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-10-25T11:08:58.853Z",
-      "meshHash": "e329907dc0d99838"
+      "updatedAt": "2026-12-22T15:31:22.944Z",
+      "meshHash": "e97abe27b52cd3b7"
     },
     {
       "id": "ordinary-0363100012243116",
@@ -36082,11 +36082,11 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012184743",
       "name": "Funenpark 427, Amsterdam (Funenpark / Oostelijke Handelskade side): 2002 curved apartment arcs of 273 homes with shops, brick west side, glazed and green-finned east side",
-      "hash": "deff95d30e6974cf21a6da19ecea067517a68e12611bf4f2fc4879d36de178d8",
-      "sha256": "a5df8f65b28ec0f89591a7b20d16fcde2c46063efebfd81721dac90ec546cc81",
-      "bytes": 259472,
-      "triangles": 10519,
-      "materials": 8,
+      "hash": "f6b2823d46ce6455fdf91b5369137bcb6ed5737e84a88e40dc5c461cedf5aa2c",
+      "sha256": "d0d372daea523f5a4c4829e5fe1a5c7f3737d2b10544ad4a19c5bbb4a80aee12",
+      "bytes": 485944,
+      "triangles": 21729,
+      "materials": 11,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -36096,7 +36096,7 @@
           -175.733
         ],
         "max": [
-          69.207,
+          69.299,
           28.502,
           123.907
         ]
@@ -36474,9 +36474,18 @@
           "storey-height/walls[6]:pass",
           "eaves-vs-3dbag/walls[7]:pass",
           "storey-height/walls[7]:pass",
+          "eaves-vs-3dbag/walls[8]:pass",
+          "storey-height/walls[8]:pass",
+          "eaves-vs-3dbag/walls[9]:pass",
+          "storey-height/walls[9]:pass",
+          "eaves-vs-3dbag/walls[10]:pass",
+          "storey-height/walls[10]:pass",
+          "eaves-vs-3dbag/walls[11]:pass",
+          "storey-height/walls[11]:pass",
           "no-floating-parts:pass",
           "open-edges:pass",
-          "parts-attached:pass"
+          "parts-attached:pass",
+          "openings-within-walls:pass"
         ],
         "wallGroups": [
           "ribbon-windows 4st 6b",
@@ -36486,29 +36495,27 @@
           "ribbon-windows 6st 3b",
           "brick-bay-grid 4st 4b",
           "brick-bay-grid 5st 4b",
-          "brick-bay-grid 6st 3b"
+          "brick-bay-grid 6st 3b",
+          "brick-bay-grid 5st 13b",
+          "brick-bay-grid 7st 22b",
+          "brick-bay-grid 8st 5b",
+          "curtain-wall 8st 19b"
         ]
       },
       "scope": "Large-tier recipe: 3DBAG LoD2.2 walls and roofs verbatim, a facade system and components per wall group read from municipal panoramas (CC BY 4.0); exact BAG host suppression.",
       "limitations": [
-        "walls[0] not confirmed by the photo (NO EVIDENCE (foliage 37 % > 25 %)); inferred: the photo cannot judge (foliage 37 % > 25 %), kept as fitted after review of the sheet",
-        "walls[1] not confirmed by the photo (NO EVIDENCE (foliage 37 % > 25 %)); inferred: the photo cannot judge (foliage 37 % > 25 %), kept as fitted after review of the sheet",
-        "walls[2] not confirmed by the photo (NO EVIDENCE (foliage 32 % > 25 %)); inferred: the photo cannot judge (foliage 32 % > 25 %), kept as fitted after review of the sheet",
-        "walls[3] not confirmed by the photo (NO EVIDENCE (usable upper cells 33 % < 40 %; foliage 61 % > 25 %)); inferred: the photo cannot judge (usable upper cells 33 % < 40 %, foliage 61 % > 25 %), kept as fitted after review of the sheet",
-        "walls[4] not confirmed by the photo (NO EVIDENCE (washed out 70 % > 30 %)); inferred: the photo cannot judge (washed out 70 % > 30 %), kept as fitted after review of the sheet",
-        "walls[5] not confirmed by the photo (FAIL (glazing storey band off by 0.34 mean 0.28 vs photo 0.00)); inferred: re-fitted from the measured crop and reviewed on the sheet, colour and rhythm read the same, the remaining miss (glazing storey band off by 0.34 mean 0.28 vs photo 0.00) is a measurement limit (frames read as trim, storey bands, mullion counts)",
-        "walls[6] not confirmed by the photo (NO EVIDENCE (foliage 26 % > 25 %)); inferred: the photo cannot judge (foliage 26 % > 25 %), kept as fitted after review of the sheet",
-        "walls[7] not confirmed by the photo (NO EVIDENCE (foliage 26 % > 25 %)); inferred: the photo cannot judge (foliage 26 % > 25 %), kept as fitted after review of the sheet",
+        "Facade systems are rule-fitted to the 3DBAG eaves and the counted storeys/bays, not rectified from the photographs.",
         "Modelled: eight wall groups split by the height steps of the 3DBAG walls (surface lists, not panels, because panel 7, 17 and 86 each hold two or three heights): the south front in three groups (4, 6 and 5 storeys) and the east arc in two (5 storeys as one curve, 6 storeys at the north end) as ribbon windows over a glazed ground floor with green frames; the west brick front in three groups (4, 5 and 6 storeys) as a brick bay grid. Roofs and unlisted walls are the 3DBAG LoD2.2 shell (the courtyard side, the arm ends and the north block are blank). Bays are wide (6-9 m ribbons) to stay under 12k triangles.",
-        "Simplified: the green timber shutters and the vertical green fins are the frame colour only, the loggia recesses are plain ribbon windows, the stepped upper storeys keep the 3DBAG roof lines. Not modelled: balconies, the entrance arches to the courtyards and the shop signs (no frontal photograph)."
+        "Simplified: the green timber shutters and the vertical green fins are the frame colour only, the loggia recesses are plain ribbon windows, the stepped upper storeys keep the 3DBAG roof lines. Not modelled: balconies, the entrance arches to the courtyards and the shop signs (no frontal photograph).",
+        "2026-11-20 (lane large-buildings-20261120 round 3, blank-side backlog row 1): four more fronts from straight crops paired by cropToPanel. walls[8] = the low west brick ranges (w09-286 2020-09-07, w14-281 2020-09-07; surfaces 32/91/133, 2, 87/395, 375, 411/423, 25), five storeys with the staggered windows: a double then a single per two bays, swapped storey by storey (bayWindows). walls[9] = the tall west range over the glazed ground and garage ramp (w05-272 right, surfaces 391, 515, 520; the basement-only surface 389 is left out), the same stagger on storeys 2-6. walls[10] = the punched-window block (w05-272 left, surface 196), small single windows. walls[11] = the east railway-side glass screen (w10-94 2022-12-28, w11-92L 2022-12-28, w15-92 2025-01-30; surfaces 60/128, 54/94/183, 46/48, 44/170, 124) as a curtain wall. Brick #5e5250 on every west brick group (walls[5..10]), averaged from brick patches of w03-291, w05-272 left and w09-286 (#5b5756..#655b5b); the old #3e3832 rendered near-black in game. White frames hand-sampled. Still on the shader grid: the unphotographed north face (panel 16, 60 m over the 3.7 m plinth), the courtyard east face (panel 32) and the set-back upper storeys. House palette brick #5e5250 with measured.otherWalls: the unphotographed walls (shader grid) take the same brick instead of the lifted orange. budgetTriangles 22000 (21,729): 1,049 m of street wall. Open after blind 5 (new 5/5 vs today): windows on one block north-west of the w14-281 pose render tilted (not from walls[8..11], and drawing the large unlisted brick faces as geometry did not remove it, so it was taken back out), and the east glass screen hangs over a road the game terrain sinks under it (today too: a terrain/base mismatch at the railway side, not this recipe)."
       ],
-      "reviewState": "large-recipe-likeness-inferred",
+      "reviewState": "large-recipe-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012184743",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-10-25T11:08:53.716Z",
-      "meshHash": "792643de991bbeb0"
+      "updatedAt": "2026-12-22T15:06:41.513Z",
+      "meshHash": "61a6b8404947acef"
     },
     {
       "id": "ordinary-0363100012186003",
@@ -36784,11 +36791,11 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012202381",
       "name": "Centrale Groothandelsmarkt 114, Amsterdam (Food Center, Jan van Galenstraat): 1935 single-storey wholesale market hall of 13 trading units under a deep sign canopy",
-      "hash": "463b56011d5a7d8052556cfdc91e54d6d338574856bba4646896f51fbc42ecbb",
-      "sha256": "9376785b2e8fd982db5072891da2714ba4e9e6d1b587781bdc95726c319840ff",
-      "bytes": 82800,
-      "triangles": 2943,
-      "materials": 9,
+      "hash": "af8179a339c58c7eb819bad90e88ff577365b03e808e60e3c2b2e9e14dfeb24c",
+      "sha256": "7ee2bc89349062d56d2e7d05ded571f07241252c757904e0e6c8d6b3cf4e059d",
+      "bytes": 86740,
+      "triangles": 2967,
+      "materials": 11,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -36919,8 +36926,8 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012202381",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-10-25T09:39:07.771Z",
-      "meshHash": "0539fdf77d6ec992"
+      "updatedAt": "2026-12-22T15:05:11.136Z",
+      "meshHash": "126f06180dde294e"
     },
     {
       "id": "ordinary-0363100012100112",
@@ -39159,10 +39166,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012109375",
       "name": "Cygnus Gymnasium block, Vrolikstraat 8, Amsterdam (1956 concrete frame office slab on pilotis, a grid of square cells)",
-      "hash": "dbac105eac6d2f193180360b6e985be4ae6fb80560595d7144821eba621f8f38",
-      "sha256": "00a5e14de22c574d16fe5c33633785e1e1f9aa4db8bc528e6599d2e5780eb594",
-      "bytes": 219968,
-      "triangles": 9099,
+      "hash": "e295569b2eecc4abded6c5640547b3ae3c2e89f61a7ad83cae29f15f89854fc8",
+      "sha256": "46f9d2305eb7160b8cdbc53ff3e41e4bc6fc4f361a3f5864111298d3cef3ea63",
+      "bytes": 284356,
+      "triangles": 11445,
       "materials": 7,
       "textures": 0,
       "scale": 1,
@@ -39406,8 +39413,8 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012109375",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-10-25T11:08:51.897Z",
-      "meshHash": "c1727ba15474bace"
+      "updatedAt": "2026-12-22T15:04:56.575Z",
+      "meshHash": "c9456c651356f73c"
     },
     {
       "id": "ordinary-0363100012137257",
@@ -40915,11 +40922,11 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012134024",
       "name": "Asterweg 17-19, Amsterdam-Noord (Buiksloterham): 2006 brick office-and-workshop block with a raised brick storey carried over an open steel-truss ground floor",
-      "hash": "2526c71ef37571a4b48848f62bd4ba99ed64db5b6eeabe67bce6ab0d24d3c0e9",
-      "sha256": "f598a9b897551e8a399fab86a0347d22e62d7de416215f2ea175ecdb2eb7332e",
-      "bytes": 43412,
-      "triangles": 1130,
-      "materials": 8,
+      "hash": "9c17eb312a840c12ca52daaa684536bbb830a8d411648ad4851ed112578c159c",
+      "sha256": "09c4b65ab45e4733d11051c50d7561a92212c1d70263d0aed38b86ee73f3f60d",
+      "bytes": 49116,
+      "triangles": 1216,
+      "materials": 10,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -41101,8 +41108,8 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012134024",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-10-25T11:35:41.888Z",
-      "meshHash": "8f74d38285bfa44c"
+      "updatedAt": "2026-12-22T15:05:10.838Z",
+      "meshHash": "1ca51f3d9158c373"
     },
     {
       "id": "ordinary-0363100012120309",
@@ -42552,10 +42559,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012251313",
       "name": "Hoogte Kadijk 400, Amsterdam-Centrum: 1903 brick industrial hall with giant arched windows and a small arched clerestory row, and a five-storey brick office wing with a stepped entrance",
-      "hash": "d4b358a445356d45864c91d01890fc4df25e6e4d5b911c6aeb6b3cd9ad7d171f",
-      "sha256": "5783d3c52bca736fa124ad8bb14c49cde895f8d4db9eced5c63c50d504bfa740",
-      "bytes": 152424,
-      "triangles": 4898,
+      "hash": "05efb8ccf9ece66770bf57a72016498c6582d9c1b7623872923fc9d443a232b0",
+      "sha256": "2377c5318dc5b1057b75568b4fbc9dbb7af9cd2fdf9dfa36a450a214a2120202",
+      "bytes": 182116,
+      "triangles": 5945,
       "materials": 12,
       "textures": 0,
       "scale": 1,
@@ -42772,8 +42779,8 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012251313",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-10-25T11:08:54.371Z",
-      "meshHash": "eba479ac55d3b377"
+      "updatedAt": "2026-12-22T15:04:58.325Z",
+      "meshHash": "9cfc0613972f1962"
     },
     {
       "id": "ordinary-0363100012134667",
@@ -45286,10 +45293,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012233657",
       "name": "WG-plein 600 (former Wilhelmina Gasthuis pavilion), Amsterdam-West: 1931 dark-brown brick hospital wing, five storeys of grouped white windows on the WG-plein side and a two-storey canal front with glazed bay windows on the Kostverlorenvaart",
-      "hash": "d7211dd8173429f1d3a7aead85088a654c04c744667e9705c2efe980d2367436",
-      "sha256": "d7211dd8173429f1d3a7aead85088a654c04c744667e9705c2efe980d2367436",
-      "bytes": 1292952,
-      "triangles": 17375,
+      "hash": "6ecfef32425a1262a3cd8ef29bb87cf4b6173e8616b51d5764045713b419e3ae",
+      "sha256": "cd2e69ec59625afa0d1d08435a324141b175df8881f8f33386167f9cacb7b32e",
+      "bytes": 438244,
+      "triangles": 17663,
       "materials": 10,
       "textures": 0,
       "scale": 1,
@@ -45671,8 +45678,8 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012233657",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-11-14T08:18:29.581Z",
-      "meshHash": "21416999aed78184"
+      "updatedAt": "2026-12-22T15:05:10.027Z",
+      "meshHash": "b1651637159ef09a"
     },
     {
       "id": "ordinary-0363100012236799",
@@ -82797,12 +82804,12 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012080943",
       "name": "Bos en Lommerplein 73-175 / Hoofdweg, Bos en Lommer: 2009 housing block in brown brick, a punched grid of white-framed windows under a crenellated parapet, taller brick towers with one window column, a pale stone shop plinth on Hoofdweg and a pilotis ground on the north (kit batch 2005+, lane kit-batch-2005-20261121)",
-      "hash": "fa8e254f7ab1c7a7a104b4f73c245e1838bea71cc465c99d9a51acf02b191906",
-      "sha256": "fa8e254f7ab1c7a7a104b4f73c245e1838bea71cc465c99d9a51acf02b191906",
-      "meshHash": "f9024ccb3c01bdb0",
-      "bytes": 1275184,
-      "triangles": 17108,
-      "materials": 10,
+      "hash": "acb76d7c1fe5926f48f15e73949920cfe57f955b2c2b43cfeaeb4e9165befe44",
+      "sha256": "158337548513f0f17ad65037621418bc94a8819285a2aac0f2bb58f38a9603cb",
+      "meshHash": "608f8e6626b978be",
+      "bytes": 427932,
+      "triangles": 17196,
+      "materials": 11,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -83023,7 +83030,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012080943",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-11-21T22:30:24.322Z"
+      "updatedAt": "2026-12-22T15:05:15.789Z"
     },
     {
       "id": "ordinary-0363100012145730",
