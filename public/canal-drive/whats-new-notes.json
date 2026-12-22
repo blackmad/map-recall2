@@ -3,6 +3,129 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Bridges climb gently",
+      "text": "Many canal bridges rose so steeply at their ends that the paving folded up like a carpet. The street now starts to climb before the bridge, as it does outside. Of the 1,122 measured bridges, 573 were too steep; 96 still are.",
+      "where": [
+        4.89889,
+        52.370962
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-bridge-hoogstraat-before.jpg",
+          "alt": "A bridge with rippled brick paving and bent parapets",
+          "caption": "Oude Hoogstraat — Before",
+          "guard": {
+            "target": [
+              0.12,
+              0.4,
+              0.6,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-bridge-hoogstraat-after.jpg",
+          "alt": "The same bridge with a smooth, nearly flat road",
+          "caption": "Oude Hoogstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-bridge-kaassluis-before.jpg",
+          "alt": "A pavement folded into a steep hump on a canal bridge",
+          "caption": "Kaassluis, Herengracht — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0.35,
+              0.35,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-bridge-kaassluis-after.jpg",
+          "alt": "The same pavement rising gently onto the bridge",
+          "caption": "Kaassluis, Herengracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Whole streets under high bridges",
+      "text": "Streets that run under a high bridge were partly cut away, so the paving there ended in loose pieces. The road, the pavement and their kerbs now run on underneath. About 6,500 m² of street is back, spread over the city.",
+      "where": [
+        4.89025,
+        52.38215
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-under-bridge-westerdok-before.jpg",
+          "alt": "A red cycle path under a bridge between jagged pieces of paving, without kerbs",
+          "caption": "Westerdokskade — Before",
+          "guard": {
+            "target": [
+              0,
+              0.45,
+              1,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-under-bridge-westerdok-after.jpg",
+          "alt": "The same cycle path between two clean kerbs",
+          "caption": "Westerdokskade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "No more sky in the meadows",
+      "text": "Long sky-blue strips ran through the grass where the ground was missing between two fields, and along the foot of some ditch walls. The grass now runs on, and the walls reach down into the water.",
+      "where": [
+        4.778573,
+        52.372087
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-meadow-strip-before.jpg",
+          "alt": "A pale blue empty strip through the grass beside a cycle path",
+          "caption": "Bosch van Drakesteinpad — Before",
+          "guard": {
+            "target": [
+              0.35,
+              0.42,
+              0.65,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-meadow-strip-after.jpg",
+          "alt": "The same cycle path with whole grass beside it",
+          "caption": "Bosch van Drakesteinpad — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-ditch-wall-before.jpg",
+          "alt": "A ditch with a pale strip between its wall and the water",
+          "caption": "Golfbaanpad — Before",
+          "guard": {
+            "target": [
+              0,
+              0.45,
+              0.4,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-ditch-wall-after.jpg",
+          "alt": "The same ditch with its wall standing in the water",
+          "caption": "Golfbaanpad — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "No more bare concrete across the A10",
       "text": "Where the A10 slip road runs onto its viaduct over the Amstelveenseweg, a pale slab of bare road deck lay across the asphalt. The asphalt now runs on over the viaduct from one side to the other, and the same fix goes for the other motorway viaducts.",
       "where": [

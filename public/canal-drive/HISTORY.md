@@ -5,8 +5,8 @@
 Two causes found from David's 13 older ride notes about broken road (four of the places were neither kerbs nor land shards), and from Westerdokskade
 52.38215, 4.89025 heading 222: "better but still lots of little breaks/overlaps in the road".
 
-- **Buckled paving at bridges (Oude Hoogstraat 52.37096, 4.89889; Vondelpark 52.37349, 4.85234; Tooropstraat 52.37006, 4.83734; Prinsengracht 52.36463,
-  4.89598):** the relief has no ramps beside the canals, so all of a measured bridge's climb fell inside the 2.5 m where the deck eases into the street:
+- **Buckled paving at bridges (Oude Hoogstraat 52.37096, 4.89889; Vondelpark 52.37349, 4.85234; Tooropstraat 52.37006, 4.83734; the Kaassluis on the Herengracht
+  52.36463, 4.89598):** the relief has no ramps beside the canals, so all of a measured bridge's climb fell inside the 2.5 m where the deck eases into the street:
   30 to 50 % steep, with the paving and kerbs folded over it. `surface.ts` `rampEnds` now starts the climb on the street before the bridge, at most 10 %
   steep and never above the measured height; it leaves a bridge alone where the step at its end is under 10 cm. Of 1,122 measured bridges, 573 climbed
   more than 16 % over 2 m, now 96. `check:bridge-ramps` lists those 96 and only lets the list shrink. `approachRamps: false` gives the old ground.
@@ -15,7 +15,9 @@ Two causes found from David's 13 older ride notes about broken road (four of the
   Sideways steps over the whole city (`deck-cliff-census.ts`): 36 torn bridges before, 26 after; three small new ones are in TODO.
 - **Streets cut away under high bridges (Westerdokskade 52.38207, 4.89024):** a road polygon under a bridge is cut when the bridge lies on the ground
   there. The bridge's rise was measured from the riding surface, which on a high bridge is the bridge itself, so the rise was nil and the street below went.
-  Fixed with the rule by place of PR 618 (`carryLand`); pinned here in check:ground-spots (`westerdokskade-berm`). STREETS_BACK
+  Fixed with the rule by place of PR 618 (`carryLand`); pinned here in check:ground-spots (`westerdokskade-berm`). With `surveyedUnder.ts` (a way
+  deck counts when the survey has a street polygon under its deck polygon) it covers the Ringweg-West over the Erasmusgracht too. Against PR 615, about
+  6,500 m2 of road and pavement is back in 21 cells with such bridges, cycle paths not counted.
 - `check:ground-spots` measures floating ground against the bare relief, which counted the two new ramps at Piet Kranenbergpad (BRU1696, BRU1697, 10 to
   50 cm high) as faults. It now measures against `GroundSurface.meant`, the relief plus the ramps and their slopes: 313 m2 there; limit from 400 to 340.
 - Three older pins show their fault only on the old, short ramps (BRU0407 capSmooth, Korte Prinsengracht kerbLevels, Ryckerbrug deckBisect); their
@@ -24,6 +26,15 @@ Two causes found from David's 13 older ride notes about broken road (four of the
   cells with most, 118 of 161 were the lane strip (`laneStrips.ts`): laid over the fietspad to carry it across side streets, held off the carriageway only,
   so where the path narrows or bends it lay on the grass. It now stops where the red fietspad stops, and a path drawn grey gets none. Of the 56 such
   scraps in grass, pavement or bare ground 7 are left. The other 62 lie on paths that turn grey with PR 601; 19 come from OSM area fills, not touched.
+- **Holes in the floor (9,428 counted by PR 601):** 1,586 of them, half the area, lie on a cell's border and are drawn by the neighbour (one checked; the
+  count is being corrected). Inside the cells one cause: the land grid leaves out a 5 m square when nine points of it lie on green, and a strip up to 2.7 m wide
+  between two meadows fell between those points (52.40018, 4.80992: 108 m2). `edgeSquares.ts` finds the squares a green's edge runs through and
+  those are asked every half metre. In nine cells 533 holes to 14, build time the same within the noise. The strips came out as paving, so
+  `greenStrips.ts` gives a bare strip with green within 3 m on one side and green or a road on the other the grass; wide bare places keep theirs.
+- **Sky under ditch walls (Golfbaanpad 52.28129, 4.95413):** water-levels.json gives polygons and shores their levels apart, and 117 of 12,484
+  shorelines (52 km) had another level than their own water; where higher, the wall ended above it. `shoreLevelsFromWater` takes the level from the water.
+- **Not published yet, for the cells after PR 601 (`build:overhangs`, `overhangs.ts`):** a road polygon is drawn whole by the cell of its middle, in full only within
+  350 m. 1,944 polygons reach over 50 m into another cell and leave sky there when their own is coarse (Uitdammerdijk 52.38309, 5.00880).
 
 ## Small broken road pieces, first round: kerbs in the grass, open steps, lines on clinkers (2026-12-22)
 

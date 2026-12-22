@@ -1,0 +1,18 @@
+{
+ "pair": "wn-meadow-strip",
+ "sheet": "three-panel sheet: street photo, then the two frames shuffled; reviewer (Opus, not the builder) saw only the pictures",
+ "n": 4,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the grass is continuous beside the path, as in the photo; the other has a long, pale-blue empty strip cut through the grass, like a hole showing the sky",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "20c52f69453ade70d7d18fdb03f0f10019420bca",
+   "after": "474b156af53802cec7f28c72964c63e4cd3bc1d1"
+  }
+ ],
+ "answer": "04 2: the grass is continuous beside the path, as in the photo; the other has a long, pale-blue empty strip cut through the grass, like a hole showing the sky"
+}
