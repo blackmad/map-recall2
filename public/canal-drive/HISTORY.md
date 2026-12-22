@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Film a ride frame by frame (2026-12-22)
+
+- **`npm run film -- <shot>`** (`scripts/film/`) records video of the game on a machine without a graphics card. The page's clock
+  (`requestAnimationFrame`, `performance.now`, `Date`, CSS animations) only moves when the next frame is asked for, so a frame that takes three
+  seconds to draw still shows 1/30 s of riding. The October teaser was a live capture and dropped frames. Shots are named in `shots.ts`; the
+  rider steers with the game's own physics and answers questions with real key presses. A 1440x900 frame costs 2.5 to 4 s after 2 to 5 min of loading.
+- Boat shots take their path from the game's own route (`ride`), not from typed coordinates: a hand-typed line put the boat on the quay.
+
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
 30 random streets beside their panoramas (seed 771). Ground and shop faults went to their lanes; these three were fixed.

@@ -334,6 +334,13 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - Sheds get no doors or office front from the register unless they are `works`.
 - Units with un-hipped ends in a hipped row (`hipFreeEnds`) have the gable-foot fix in the generator only; their published GLBs are not patched.
 
+## New homepage and teaser video: what is left (P2, 2026-12-22) — HISTORY "Film a ride frame by frame"
+
+- **Homepage:** a draft with street-level pictures waits for David (https://claude.ai/artifact/3hWTnC8tAkmytQ8sdec7Bv). When it goes live: retake the
+  pictures on the new look, remake `share-landing.jpg` and `share-ride.jpg`, and delete the aerial pictures README and the 90s pages no longer use.
+- **Teaser:** the storyboard waits for David (https://claude.ai/artifact/GQBJQRjyKcYqMYpF9JPmdw). Then: the remaining shots, an edit script with street
+  sounds and no music, a wide and an upright version, and four silent loops for the homepage.
+
 ## Low-poly landmark upgrade: what is left (2026-12-17, updated 2026-12-20)
 
 The 26 models are on main (HISTORY "Low-poly Antigravity landmarks upgraded"). Left:
