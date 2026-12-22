@@ -9,7 +9,8 @@ import { fromLocal, toLocal } from '../terraces/extract.js';
 import { CAR_MODEL_IDS, CAR_SHAPES, type CarModelId } from './carModels.js';
 
 export const PARKED_CARS_EXTRACT = 'parked-cars-v1';
-export const PARKED_CARS_DEFAULT = true;
+/** Off: David, 2026-12-22, "don't put cars in the city yet". `?parkedCars=1` shows them. */
+export const PARKED_CARS_DEFAULT = false;
 /** Tile edge, metres in the game's local frame. */
 export const CAR_TILE_M = 500;
 

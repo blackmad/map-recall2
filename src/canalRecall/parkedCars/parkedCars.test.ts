@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { FRONT_GREENS, PARKED_CARS, itemsRound } from '../engine/streetLifeLayer.js';
+import { FRONT_GREENS, PARKED_CARS, frontGreensOn, itemsRound, parkedCarsOn } from '../engine/streetLifeLayer.js';
 import { FRONT_GREENS_EXTRACT, castWall, decodeGreens, encodeGreens, type FrontGreen } from '../frontGreens/extract.js';
 import { GREEN_MODEL_IDS, GREEN_SHADE, greenModel } from '../frontGreens/models.js';
 import { GroundWait } from '../rendererShared/knownGround.js';
 import { CAR_MODEL_IDS, CAR_SHAPES, carModel } from './carModels.js';
-import { PARKED_CARS_EXTRACT, bodyFor, decodeTile, encodeTiles, paintFor, readBay, type BayLook, type ParkedCar } from './extract.js';
+import { PARKED_CARS_DEFAULT, PARKED_CARS_EXTRACT, bodyFor, decodeTile, encodeTiles, paintFor, readBay, type BayLook, type ParkedCar } from './extract.js';
 
 type Row = [number, BayLook['mid'], BayLook['bright'], number, BayLook['road'], BayLook['far']];
 const EXTRACTS = 'public/data/extracts/amsterdam';
@@ -17,6 +17,10 @@ test('the 50 bays of Van Houweningenstraat read as a person labelled them', () =
   assert.equal(list.length, 50);
   const wrong = list.flatMap(([full, mid, bright, sd, road, far], i) => (readBay({ mid, bright, sd, road, far }).car === !!full ? [] : [i]));
   assert.deepEqual(wrong, []);
+});
+
+test('no cars in the game until David asks for them (2026-12-22)', () => {
+  assert.equal(PARKED_CARS_DEFAULT, false); assert.equal(parkedCarsOn(), false); assert.equal(frontGreensOn(), true);
 });
 
 test('paint: a dark roof that mirrors the sky is not a blue car', () => {

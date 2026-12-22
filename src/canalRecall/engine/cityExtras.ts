@@ -64,7 +64,7 @@ export class CityExtras {
   flags: FlagLayer | null = null;
   /** The wind turbines, their rotors turning (turbineLayer.ts); `?windTurbines=0` never builds it. */
   turbines: TurbineLayer | null = null;
-  /** Cars in the real parking bays, plants and benches along the fronts (streetLifeLayer.ts); `?parkedCars=0`, `?frontGreens=0` never build them. */
+  /** Cars in the real parking bays, plants and benches along the fronts (streetLifeLayer.ts); the cars only with `?parkedCars=1`, the rest unless `?frontGreens=0`. */
   streetLife: StreetLifeLayer[] = [];
   private roofFeatures: any[] = [];
   /** KIT_HIDE_IDS as strings, built once per list (it was rebuilt on every tile flush). */

@@ -4,7 +4,7 @@
 // detail level. A few of many (fronts, `merged`): one mesh of them all. One vertex-colour material a set, whose magenta faces take the item's paint; within `near` the full shape, beyond it the light
 // one; a screen-door dither fades items out from `fade` to `radius`. A dark patch under each stands in for its shadow,
 // so the sun's shadow pass draws none of them.
-// `?parkedCars=0`, `?frontGreens=0`: that set is not fetched, registered or drawn.
+// Cars are off unless `?parkedCars=1` (PARKED_CARS_DEFAULT). `?frontGreens=0`: that set is not fetched, registered or drawn.
 import { RebuildCoalescer, extrasRebuildSync } from '../rendererShared/rebuildCoalescer';
 import { GroundWait, onKnownGround } from '../rendererShared/knownGround';
 import { InstanceCull } from '../rendererShared/instanceCull';

@@ -1,9 +1,10 @@
 # Canal Recall — what is built
 
-## Street life pilot: parked cars and what stands in front of the houses (2026-12-22)
+## Street life pilot: what stands in front of the houses; parked cars built, off (2026-12-22)
 
 David: "I'd love to figure out how to get the streets more realistic everywhere", with a photo of the Van Houweningenstraat. One 500 m block round that
-street (RD 119600,487150 to 120100,487650) is the pilot; the rest of the city waits for David's answer.
+street (RD 119600,487150 to 120100,487650) is the pilot.
+**The cars are off** (`?parkedCars=1` shows them): David, 13:49 UTC, "don't put cars in the city yet". Don't turn them on, here or anywhere, without a new yes.
 
 - **Parked cars, 717 in 930 bays.** The city publishes every parking bay as a polygon (Parkeervakken, 260,412). Whether a car stands in one, and its paint,
   is read from the PDOK aerial photo (8 cm, CC BY): paving is warm and even, a car is neither. All 50 bays of the street read as labelled by eye
@@ -12,8 +13,8 @@ street (RD 119600,487150 to 120100,487650) is the pilot; the rest of the city wa
   pavement (roads-v1 is older than the bays) and stay empty.
 - **Plants, benches, scooters: 54, each seen on the 2024 panoramas** (`scripts/street-life/front-greens/*.json`: bearing and model, set against the game's own
   walls). No city data lists these, so a street without readings gets none; nothing is filled in by rule.
-- `engine/streetLifeLayer.ts` draws both sets (`?parkedCars=0`, `?frontGreens=0`): cars instanced, the fronts one merged mesh, tiles streamed, a light twin past
-  32 m, a dithered fade, a dark patch instead of a cast shadow. At 52.37342, 4.87104: 11 of 245 draws and 106,000 of 2.51 M triangles on desktop, 11 of 290 and
+- `engine/streetLifeLayer.ts` draws both sets (`?parkedCars=1`, `?frontGreens=0`): cars instanced, the fronts one merged mesh, tiles streamed, a light twin past
+  32 m, a dithered fade, a dark patch instead of a cast shadow. With cars, at 52.37342, 4.87104: 11 of 245 draws and 106,000 of 2.51 M triangles on desktop, 11 of 290 and
   49,000 of 737,000 on a phone (fewer cars, 120 m). Frame time on a real graphics card is not measured.
 - **Phones drew no car at first:** the last relief lands after the last `refreshGroundBases`, so everything stayed left out. `GroundWait` (`rendererShared/knownGround.ts`)
   looks again until the ground is there. Terraces, markets and flag masts wait for the same call and were not checked for this. Data: `npm run street-life:cars -- --box …`, `npm run street-life:greens`; both stage, publishing is a copy.
