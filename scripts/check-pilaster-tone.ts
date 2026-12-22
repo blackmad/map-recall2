@@ -29,7 +29,8 @@ const PINNED: Record<string, [string, string]> = {
   '0363100012167795': ['8414/5383', 'Haarlemmerdijk 29, beside 31 (167794): David\'s white bars, 2026-11-14'],
   // Re-pinned 2026-12-12 (depth round 2) and 2026-12-22 (read balconies): this tile's earlier pins lost theirs, see DROPPED.
   '0363100012064564': ['8413/5384', 'a generic house with dice pilasters'],
-  '0363100012120060': ['8413/5384', 'the house over the takeaway at 4.861199, 52.363954'],
+  // Its own photo was read as bare (scripts/look/prewar-front-readings.json), so no read balcony or bay will take its place.
+  '0363100012162398': ['8413/5384', 'a red-brick house read without balcony or bay'],
 };
 /**
  * Pands whose dice corner-pilasters something better evidenced displaced. Since 2026-12-22 a house whose photo shows
@@ -41,6 +42,8 @@ const PINNED: Record<string, [string, string]> = {
  */
 const DROPPED: Record<string, [string, string]> = {
   '0363100012161535': ['8413/5384', 'Jan Pieter Heijestraat, the house over the ice-cream shop (4.864167, 52.362715), with read balconies'],
+  // Pinned as drawn until the last pre-war rows were read: its row has balconies, its own front shows in no photo.
+  '0363100012120060': ['8413/5384', 'the house over the takeaway at 4.861199, 52.363954, with the balconies read for its row'],
 };
 const MODEL = '0363100012167794'; // Haarlemmerdijk 31: the installed recipe model, not drawn by the generic extras
 
