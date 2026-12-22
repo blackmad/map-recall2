@@ -9,7 +9,10 @@ the old letters. Staged words were repaired without a rebuild (`scripts/retail-g
 `src/canalRecall/signPunctuation.ts`): a lone S after a word of two or more letters is a possessive (except stylised
 names, STYLISED_S: Balanz~S), and an '&' comes back where an FSQ place within 40 m has the name with it. 548 words:
 96 ampersands, the rest apostrophes. Note-fix words and the Ram's Roti pin follow. Same PR: Flash Casino (Reguliersbreestraat 11, both pands) drawn
-vacant, its listing (2024-04) older than the 2025-06 photo of a signless front (note fixes `flash-casino`). Baked world-v1 cells need the batch
+vacant, its listing (2024-04) older than the 2025-06 photo of a signless front (note fixes `flash-casino`).
+De Clercqstraat's other blocks (`clercq-rest`, 17 rows, read by the block thread, dated against FSQ): left unsettled
+48 (photo Pure Taste, FSQ Sugarbar 2025-12, drawn RUSTY GOLD), 74 (About Lifestyle vs Hans Struijk Fietsen 2026-07),
+78 (BAIXA, unsure), 108 (Cramer's vs FSQ camers 2025-07). Baked world-v1 cells need the batch
 compile.
 ## Stale shop names: the found tenants finally ship (2026-12-22)
 
