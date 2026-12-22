@@ -625,9 +625,8 @@ All 191 open notes are triaged by screenshot (lane per note, what is visible, la
   shutter that is always down in photos, crude cartouches); Stubbe's graffiti and serif ridge lettering not drawn, and its
   orientation is uncertain between the 2023 and 2024 panoramas. Group 3 (2026-12-17): Soundgarden and the Food Center gate done. Soundgarden has no street
   sign in any photo, so the model draws none (the gold SOUNDGARDEN fascia was the template's invention; ask David if he
-  wants lettering anyway); the gate's canopy depth and column grid are inferred. Left: Ten Katemarkt (round 1 stall kit
-  already merged, 3a87079f02; plan: add a typed `--markets` layer to the Node frame scene, render two Ten Katestraat
-  poses against the 2025-07-31 market-day panorama, then give the De Hallen end its entrance cue), Dominicuskerk NW/NE walls not re-read (Spuistraat side and transept
+  wants lettering anyway); the gate's canopy depth and column grid are inferred. Left: Ten Katestraat 73-99 around the De Hallen
+  entrance draws brown brick, the photo is charcoal (house colours, not the market kit), Dominicuskerk NW/NE walls not re-read (Spuistraat side and transept
   done 2026-12-17; brick banding, trefoil heads, clerestory openwork still beyond the kit), Mr. Blou done 2026-12-17 (words stay level on the arch; hand-painted face, mascot eye white and
   chalk menu text not drawn). The Hirschgebouw Apple/AH fit was checked in a game frame: it draws. Group 4: OLVG West entrance
   done 2026-12-17 (courtyard wings and towers inferred, no photo; open bike-parking floor drawn as a dark band); the

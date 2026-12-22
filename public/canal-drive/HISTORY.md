@@ -1,5 +1,28 @@
 # Canal Recall — what is built
 
+## Street markets on every ride, with real goods, and the De Hallen entrance (2026-12-22)
+
+David: "what happened to modeling tenkatemarkt and albert cuyp markt", then "keep the stalls up on every ride, whatever the time? yes".
+
+- **Always up.** `marketSchedule()` no longer reads the clock: all six markets stand on every ride. `?marketDay=now` brings the
+  Amsterdam clock back, `?marketDay=Sa` a day's hours, `?markets=0` still turns them off. Every stall keeps 1 m from the routed lines
+  (`clearance.ts`, tested per market), so the streets stay rideable with permanent stalls.
+- **A ride that started at a market could have no stalls at all.** Since the known-ground rule of the same day (below) the layer left out stalls whose
+  ground had not loaded. A first height can arrive without a new ground revision, and a market is built once, so it stayed empty for the whole ride
+  (phone, Albert Cuypstraat 52.35558, 4.89362: 0 of 248 stalls, heights known 4 s later). `knownGround.ts` `GroundWait` asks once a second whether
+  a left-out place has its height now.
+- **Goods.** The kit's plain blocks were all a rider saw, and the counter cloths faced the trader only, so riders looked through under every counter.
+  `markets/stallGoodsNear.ts` has a close-up model per kind (heaped fruit in tilted crates, buckets of flowers on the ground, stacked cheeses, fish on
+  ice, packed clothes rails, bolts, bags and hats) for stalls within 42 m, 26 m on a touch screen; the rest keep the blocks. Both meshes hold every
+  stall and a mask on `InstanceCull` picks the level. `stallSigns.ts`: boards naming the trade, never a firm, one texture for all.
+- **Canvas.** Most roofs are open-backed, hang a little and have a scalloped edge; the closed back sheets read as blank billboards from the pavement.
+- **Poffertjes stand** (`poffertjesStand.ts`) on the Cuyp's north row just east of the Eerste van der Helststraat, where the 2020-2022 panoramas have it.
+- **De Hallen on the Ten Katestraat** (`hallenEntrance.ts`, from the 2018-07-29 panorama): the dark mesh bay, the DE HALLEN AMSTERDAM / ENTREE board, the
+  yellow bicycle-parking sign, the lined passage. The stall runs either side of it end 6.6 m apart instead of 4 m. It stands with the market layer.
+- **Phone cost** (390x844, whole view, no HUD): Cuyp 198 to 209 draw calls, 569,000 to 641,000 triangles, the market's own share 10 to 21 draws. Ten Kate's share
+  14 to 23 draws, 13,000 to 55,000 triangles.
+- Not drawn: people (the city has none), and which trader stands where, which no register says.
+
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
 30 random streets beside their panoramas (seed 771). Ground and shop faults went to their lanes; these three were fixed.
