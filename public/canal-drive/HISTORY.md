@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Bakery Cafe Mensink's front is dark again (2026-12-22)
+
+- Kinkerstraat 63 / Bilderdijkstraat 169 (pand 133467, kinkerstraat-49-63 builder): the hand-built model gave the corner
+  a dusty-rose pui on both streets; the panoramas of 2025-06-30 show a black front with wooden windows, black awnings
+  and a BAKERY CAFE MENSINK fascia wrapping the corner. The pui bands are now a new kit colour `paintBlack` #232527
+  (the builder's `dark` counts as glazing in the openings gate, and slate read blue-grey), the GLB rebuilt and the three
+  bays repainted in retail-bays.json; world-v1 recompiled. The awnings, the fascia and the two-model overlap stay in TODO.
+
 ## Ditches under their banks, and buildings that stayed in the air (2026-12-22, second random ride)
 
 - **Water above the land (Bloemendalergouw 52.40807, 5.02485; Slochterweg 52.41893, 4.94697):** a two-tone strip beside the road, half blue and half pale. `water-levels.json` has levels from AGV's peilgebieden only; Noord and Waterland belong to another waterschap, and so do strips west and south of the city, so 7,100 polygons sat at the canal belt's -0.40 m NAP. 5,115 of 12,779 polygons stood above half their own bank, up to 3.6 m. The pale strip was the flat overview, seen under the raised sheet through the cut land.

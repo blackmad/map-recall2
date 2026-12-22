@@ -3,6 +3,44 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Bakery Cafe Mensink is black again",
+      "text": "The corner of Kinkerstraat and Bilderdijkstraat had a dusty-pink shop storey. Street photos from June 2025 show Bakery Cafe Mensink's black front wrapping both streets, so the corner is now painted black. The black awnings and the BAKERY CAFE MENSINK sign are still to come.",
+      "where": [
+        4.872469,
+        52.367199
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-mensink-black-before.jpg",
+          "alt": "A pink shop storey on the corner",
+          "caption": "Kinkerstraat / Bilderdijkstraat — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0.4,
+              0.45,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-mensink-black-after.jpg",
+          "alt": "The same corner with a black shop storey",
+          "caption": "Kinkerstraat / Bilderdijkstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-mensink-black-photo.jpg",
+          "alt": "Street photo of Bakery Cafe Mensink's black corner front",
+          "caption": "Street photo, June 2025 (Gemeente Amsterdam, CC BY 4.0)",
+          "guard": {
+            "kind": "single",
+            "reason": "reference street photo of the real shop, not a game frame"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Ditches lie in the fields again",
       "text": "In Noord and Waterland, and at the west and south edges of the city, about 5,000 ditches and ponds were drawn higher than their own banks, some above the road beside them. They now lie just below the grass. Ditches in the polders also have grass banks with a timber edge instead of brick canal walls.",
       "where": [
