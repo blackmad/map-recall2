@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## How much of the city is real: a count that may only rise (2026-12-22)
+
+David: "continue to try to march towards 100% coverage of the city buildings". `npm run check:building-coverage` counts the buildings drawn from evidence about
+that real building: a model, a repeated design surveyed on its estate, or a front whose storeys and window bays were read from a photo. Register text and kit
+parts on a plain box do not count. Per area the number may only rise (`scripts/coverage/evidence.known.json`, `--update` records gains).
+
+- **Start:** 18,672 of 133,952 buildings (13.9 %). `--rides` weighs them by what riders see on 600 planned routes: 22.1 %.
+- **Where to work:** 617 buildings hold a quarter of the missing view, 2,514 half, 14,023 nine tenths. `--rides` writes them, most seen first, to
+  `artifacts/coverage/ride-buildings.json`. The repeated designs (13,282) stand in outer districts and add 0.2 points, so a plain count misleads.
+- **What it does not say:** a covered building can still look poor. On 22 December about half of the covered view was models the picture triage called poor or silly.
+
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
 30 random streets beside their panoramas (seed 771). Ground and shop faults went to their lanes; these three were fixed.
