@@ -2117,8 +2117,8 @@
       "dateSource": "asset-update"
     },
     "de-bazel.lod1": {
-      "updatedAt": "2026-12-22T13:35:28.977Z",
-      "version": "42423a3c16bf7a0b",
+      "updatedAt": "2026-12-22T13:53:19.033Z",
+      "version": "342605b3fc5c9484",
       "dateSource": "asset-update"
     },
     "de-bazel.lod2": {
@@ -8607,13 +8607,13 @@
       "dateSource": "asset-update"
     },
     "national-holocaust-museum.lod1": {
-      "updatedAt": "2026-12-22T13:35:28.797Z",
-      "version": "98f249ba2d40c6bb",
+      "updatedAt": "2026-12-22T13:53:18.765Z",
+      "version": "7d8a295e9c71db05",
       "dateSource": "asset-update"
     },
     "national-holocaust-museum.lod2": {
-      "updatedAt": "2026-12-13T22:08:56.331Z",
-      "version": "1d1ef70eacf2a973",
+      "updatedAt": "2026-12-22T13:53:19.521Z",
+      "version": "9aa54439cfd464dd",
       "dateSource": "asset-update"
     },
     "national-monument-on-the-dam": {

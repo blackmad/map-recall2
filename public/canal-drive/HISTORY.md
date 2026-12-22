@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Windowless walls, second batch: the corner sides of the shop-street blocks (2026-12-22)
+
+- **Cause 1, old models:** `returnGrid.ts` already paints windows on an unread street side, but most block-face GLBs were compiled before it did.
+  34 faces are recompiled and installed (with their `kitRetail` variants and lod2); triangles, shops and pands are otherwise unchanged.
+- **Cause 2, walls the return rule cannot prove:** corner facets, set-back wings and rounded corners. `scripts/block-face/faces/<face>/wall-windows.json`
+  states their openings from a street photo and `blockFace/photoOpenings.ts` draws them (own budget of 3,000 triangles, 5 cm deep so nothing
+  z-fights). It shares its seating with the landmarks (`landmarks/wallOpenings.ts`).
+- **The count is fairer:** a block's own houses now hide its back walls from the street. The house the wall itself stands on does not count as a
+  screen, because its one height is that of its tallest part. 2,993 seen walls became 2,880.
+- **Not installed:** baerle-56-88, evertsen-43-57, evertsen-7-41, hooft-114-142, hooft-29-63, hooft-67-99, schuyt-8-16 and utrechtse-48-76 fail their
+  install gate on older faults (roof z-fight, dormers). TODO has them.
+
 ## Windowless walls: a citywide count, and 39 landmarks corrected (2026-12-22)
 
 David, at the Nieuwe Kerk: "is this windowless? should we have a more general double-check pass for overly windowless walls in GLBs?"

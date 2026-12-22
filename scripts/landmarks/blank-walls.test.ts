@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import {test} from 'node:test';
 import * as T from 'three';
 import {isConfirmed, overDebt, type ConfirmedBlank} from './blank-walls';
-import {addWallWindows, rowOpenings, wallWindowsFile, type WallWindowsFile} from './wall-windows';
+import {rowOpenings} from '../../src/canalRecall/landmarks/wallOpenings';
+import {addWallWindows, wallWindowsFile, type WallWindowsFile} from './wall-windows';
 import {allSpecs, ROOT} from '../lib/placedFootprints';
 
 const wall: ConfirmedBlank = {id: 'a', at: [4.89, 52.37], bearing: 90, width: 20, bottom: 0, height: 10, what: 'brick', photo: 'p', date: '2025-01-01'};

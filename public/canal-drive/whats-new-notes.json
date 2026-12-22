@@ -3,6 +3,53 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Windows round the corner",
+      "text": "On 34 shop-street blocks the side round the corner was bare brick: on the Mercatorplein, along the Bilderdijkstraat and on the Da Costakade, for example. Those sides have their windows, and the biggest ones also their shop fronts, as the street photos show them.",
+      "where": [
+        4.851671,
+        52.369389
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-mercatorplein-before.jpg",
+          "alt": "A corner block with a side of plain brown brick",
+          "caption": "Mercatorplein — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.03,
+              0.42,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-mercatorplein-after.jpg",
+          "alt": "The same side with rows of windows and three arched doors",
+          "caption": "Mercatorplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-bilderdijkstraat-corner-before.jpg",
+          "alt": "Red brick walls without windows behind young trees",
+          "caption": "Bilderdijkstraat — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0.01,
+              0.5,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-bilderdijkstraat-corner-after.jpg",
+          "alt": "The same walls with windows and shop fronts",
+          "caption": "Bilderdijkstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Windows back on blank walls",
       "text": "The Nieuwe Kerk has its arch windows, its café and its little houses again on the side of the Dam, and the red block beside it is gone. We then looked for large blank walls on every specially modelled building in the city and compared the worst with street photos: 38 more buildings, such as the warehouses on the Veemkade, De Bazel and the Tropenmuseum, now have the windows and doors they really have.",
       "where": [

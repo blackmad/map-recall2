@@ -794,9 +794,11 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
   colour by an untraced path: 0362100001060419, w266944042, w1430202039, w1464936589, 0363100012131438,
   0363100012185528); measured post-war walls sit on a darker exposure scale than the swatches, so they cannot become
   weights yet. Census: `scripts/look/wall-finish-census.ts` (in-game counts first; `scripts/look/modelCovered.ts`).
-- **Windowless walls** (`npm run check:blank-walls`, HISTORY 2026-12-22): about 2,950 plain walls on custom models are not yet compared with a
+- **Windowless walls** (`npm run check:blank-walls`, HISTORY 2026-12-22): about 2,800 plain walls on custom models are not yet compared with a
   photo. Next: large ordinary buildings held in `held-installs.json` with a plain wall (halls and car parks need their own wall type, not the
-  window grid), the corner sides of ~60 shop-street blocks without a `returns.upper` reading, and generated houses (`blank-walls-census.ts`).
+  window grid), and generated houses (`blank-walls-census.ts`). Eight shop-street blocks still need a recompile for their corner windows but fail
+  the install gate on older faults: baerle-56-88, evertsen-43-57, hooft-114-142, hooft-29-63, utrechtse-48-76 (roof z-fight), evertsen-7-41
+  (openings outside the wall), hooft-67-99 (roof under the crown), schuyt-8-16 (a dormer without room for its window).
 - **Walls that draw no windows** (`lane/blank-walls-20261212`, brief
   `docs/handoffs/lane-depth-blank-walls-20261212.md`). What David's notes of 2026-12-11 turned out to be, and where
   each stands (the notes carry the same text in the feedback queue):

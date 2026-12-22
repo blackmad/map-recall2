@@ -70,7 +70,7 @@ function streets() {
   return streetGrid;
 }
 
-interface Block {id: string; h: number; rings: [number, number][][]; box: [number, number, number, number]}
+interface Block {id: string; own: boolean; h: number; rings: [number, number][][]; box: [number, number, number, number]}
 const inRing = (x: number, y: number, r: [number, number][]) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
 const inside = (x: number, y: number, b: Block) => x >= b.box[0] && x <= b.box[2] && y >= b.box[1] && y <= b.box[3] && b.rings.some(r => inRing(x, y, r));
 
@@ -83,17 +83,20 @@ export function seen(spec: SignatureModelSpec, anchor: LngLat, patches: BlankPat
   // The neighbours of the whole model once, in metres; each patch then keeps those within reach.
   const span = (REACH_M + Math.max(...patches.map(p => Math.hypot(p.centre[0], p.centre[2]) + p.widthM))) / 60_000;
   const window = {w: anchor[0] - span, e: anchor[0] + span, s: anchor[1] - span, n: anchor[1] + span};
-  const around: Block[] = touching(buildingsIn(window), window).filter(b => !own.has(b.id)).map(b => {
+  const around: Block[] = touching(buildingsIn(window), window).map(b => {
     const rings = b.rings.map(q => q.map(v => xy(v as unknown as LngLat))), box: Block['box'] = [Infinity, Infinity, -Infinity, -Infinity];
     for (const q of rings) for (const [x, y] of q) { box[0] = Math.min(box[0], x); box[1] = Math.min(box[1], y); box[2] = Math.max(box[2], x); box[3] = Math.max(box[3], y); }
-    return {id: b.id, h: b.height ?? 8, rings, box};
+    return {id: b.id, own: own.has(b.id), h: b.height ?? 8, rings, box};
   });
   return patches.map(p => {
     const cx = ax + p.centre[0], cy = ay + p.centre[2], r = p.bearingDeg * Math.PI / 180, nx = Math.sin(r), ny = -Math.cos(r), tx = -ny, ty = nx;
     const at: LngLat = [anchor[0] + p.centre[0] / m, anchor[1] - p.centre[2] / KY];
     const blocks = around.filter(b => Math.hypot(Math.max(b.box[0] - cx, 0, cx - b.box[2]), Math.max(b.box[1] - cy, 0, cy - b.box[3])) < REACH_M);
     const along = [-0.35, 0, 0.35].map(k => [cx + tx * p.widthM * k, cy + ty * p.widthM * k] as const);
-    const party = along.filter(([x, y]) => blocks.some(b => inside(x + nx * 0.8, y + ny * 0.8, b))).length >= 2;
+    const party = along.filter(([x, y]) => blocks.some(b => !b.own && inside(x + nx * 0.8, y + ny * 0.8, b))).length >= 2;
+    // A block's own houses hide its back walls. The house the wall stands on does not: its outline reaches past a set-back wall, and its one
+    // height is that of its tallest part, so it would hide every wall above its own annex.
+    const blockers = blocks.filter(b => !b.own || !along.some(([x, y]) => inside(x + nx * 0.4, y + ny * 0.4, b) || inside(x - nx * 0.8, y - ny * 0.8, b)));
     let seenN = 0; const names = new Map<string, number>(), R = Math.ceil((REACH_M + 10) / 50), gx = Math.floor(cx / 50), gy = Math.floor(cy / 50);
     for (let i = gx - R; i <= gx + R; i++) for (let j = gy - R; j <= gy + R; j++) for (const q of streets().get(`${i},${j}`) ?? []) {
       const dx = q.x - cx, dy = q.y - cy, d = Math.hypot(dx, dy), front = dx * nx + dy * ny;
@@ -102,7 +105,7 @@ export function seen(spec: SignatureModelSpec, anchor: LngLat, patches: BlankPat
       let clear = 0;
       for (const [x, y] of along) {
         const l = Math.hypot(q.x - x, q.y - y), n = Math.ceil(l / 1.5); let ok = true;
-        for (let s = 1; s < n && ok; s++) { const f = s / n, z = EYE_M + (p.centre[1] - EYE_M) * f, sx = q.x + (x + nx * 0.4 - q.x) * f, sy = q.y + (y + ny * 0.4 - q.y) * f; ok = !blocks.some(b => b.h > z && inside(sx, sy, b)); }
+        for (let s = 1; s < n && ok; s++) { const f = s / n, z = EYE_M + (p.centre[1] - EYE_M) * f, sx = q.x + (x + nx * 0.4 - q.x) * f, sy = q.y + (y + ny * 0.4 - q.y) * f; ok = !blockers.some(b => b.h > z && inside(sx, sy, b)); }
         if (ok) clear++;
       }
       if (clear >= 2) { seenN++; names.set(q.name, (names.get(q.name) ?? 0) + 1); }
