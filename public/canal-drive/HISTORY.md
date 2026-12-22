@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## Livelier light, compressed textures and two scanned surfaces (2026-12-22, trials on De Clercqstraat)
+
+- **Why:** David on the De Clercqstraat comparison: "surprising how much we're missing the vibe, textures, colors". Look wanted: near Bike NYC's
+  richness, slightly simpler, brighter and more playful, never its darker mood.
+- **Light, `?light=soft|bright` (default `today` until David picks; `rendererShared/livelyLight.ts`, `contactAo.ts`):** the sky light leans toward the
+  sun, a tone curve warms and lifts, and a soft shade sits where walls, kerbs and ground meet. Constraint kept: a sunlit wall receives exactly what it
+  did. The shade is drawn between the main and the overlay pass, so labels and route keep their exact colours. It costs 17 MB at 2560 x 1600.
+- **Textures, `?texCompress=0` turns it off (`look/blockCompress.ts`, `atlasCompress.ts`):** the facade cells are painted in the browser, so no
+  offline tool can compress them. A worker encodes them (BC7 colour, BC4 mask, 5.5 s in the background) after the plain ones are up, then swaps. The
+  facade atlas went from 104.6 to 31.4 MB decoded at De Clercqstraat (167.3 to 31.4 by the four-byte estimate the budget uses). Phones have no BC7
+  and keep the plain arrays. `glCounters` now counts block-compressed formats at their own size.
+- **Surfaces, `?scans=1` (off; `look/scannedSurfaces.ts`):** one street clinker and one wall brick from Poly Haven (CC0), packed by
+  `scripts/look/build-scanned-surfaces.ts` into 673 KB together. A scan gives tone, relief and warmth per brick; the palette keeps the hue and
+  brightness. The painted coursing is drawn at twice life size (14 cm a course), so the scan replaces it up close and cross-fades back to it where a
+  course falls under 2.5 to 5 pixels.
+
 ## Off the ferry and up the road (2026-12-22)
 
 - **Fault (backlog, David 2026-12-18 "ferry-to-bike feels awkward"; measured by docking at all 12 stops with forward held):** at Buiksloterweg the bike

@@ -611,7 +611,7 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
   c = mix(c, win, k);
   mk.r *= 1.0 - k;
   mk.g *= 1.0 - k;
-}`;function K2e(e,n){let r=globalThis;if(e===void 0&&typeof r.__canalRecallChunkReturns=="boolean")return r.__canalRecallChunkReturns;let t=null;try{t=e?new URLSearchParams(e).get("chunkReturns"):null}catch{}let a=t??n??null;return a===null||a===""?!0:a!=="0"}var Xg;function fO(){let e=globalThis;return typeof e.__canalRecallChunkReturns=="boolean"?e.__canalRecallChunkReturns:Xg!==void 0?Xg:Xg=K2e(e.location?.search??null,e.process?.env?.CHUNK_RETURNS??null)}function Jg(e){let n=globalThis,r=(e===void 0?n.__canalRecallScans:void 0)??/[?&]scans=([^&]*)/.exec(e??n.location?.search??"")?.[1];return r===void 0?!1:!(r===!1||r==="0"||r==="false"||r==="off")}var q2e={klinker:{source:"herringbone_pavement",file:"materials/polyhaven/klinker.webp",metres:2,brickM:.2,px:1024},brick:{source:"red_brick_03",file:"materials/polyhaven/brick.webp",metres:1,brickM:.21,px:512}},pO=128,Y2e=.5;function X2e(e,n){let r=n*n,t=new Uint8Array(r*4);for(let a=0;a<4;a++)for(let o=0;o<n;o++)for(let i=0;i<n;i++)t[((n-1-o)*n+i)*4+a]=e[((a*n+o)*n+i)*4];return t}var hO=new Map;function J2e(e){let n=hO.get(e);return n||hO.set(e,n=(async()=>{let r=q2e[e],t=new Image;t.src=new URL(r.file,document.baseURI).href,await t.decode();let a=document.createElement("canvas");a.width=r.px,a.height=r.px*4;let o=a.getContext("2d",{willReadFrequently:!0});return o.drawImage(t,0,0),{data:X2e(o.getImageData(0,0,r.px,r.px*4).data,r.px),px:r.px}})()),n}function bO(e,n,r,t){let a=new e.DataTexture(new Uint8Array([pO,128,128,128]),1,1,e.RGBAFormat);return a.wrapS=a.wrapT=e.RepeatWrapping,a.magFilter=e.LinearFilter,a.minFilter=e.LinearMipmapLinearFilter,a.generateMipmaps=!0,a.anisotropy=r,a.needsUpdate=!0,J2e(n).then(({data:o,px:i})=>{a.dispose(),a.image={data:o,width:i,height:i},a.needsUpdate=!0,t()}).catch(()=>{}),a}var gO={klinker:1.3,brick:1.5},Z2e=`
+}`;function K2e(e,n){let r=globalThis;if(e===void 0&&typeof r.__canalRecallChunkReturns=="boolean")return r.__canalRecallChunkReturns;let t=null;try{t=e?new URLSearchParams(e).get("chunkReturns"):null}catch{}let a=t??n??null;return a===null||a===""?!0:a!=="0"}var Xg;function fO(){let e=globalThis;return typeof e.__canalRecallChunkReturns=="boolean"?e.__canalRecallChunkReturns:Xg!==void 0?Xg:Xg=K2e(e.location?.search??null,e.process?.env?.CHUNK_RETURNS??null)}function Jg(e){let n=globalThis,r=(e===void 0?n.__canalRecallScans:void 0)??/[?&]scans=([^&]*)/.exec(e??n.location?.search??"")?.[1];return r===void 0?!1:!(r===!1||r==="0"||r==="false"||r==="off")}var q2e={klinker:{source:"herringbone_pavement",file:"materials/polyhaven/klinker.webp",metres:2,brickM:.2,px:1024},brick:{source:"red_brick_03",file:"materials/polyhaven/brick.webp",metres:1,brickM:.21,px:512}},pO=128,Y2e=.5;function X2e(e,n){let r=n*n,t=new Uint8Array(r*4);for(let a=0;a<4;a++)for(let o=0;o<n;o++)for(let i=0;i<n;i++)t[((n-1-o)*n+i)*4+a]=e[((a*n+o)*n+i)*4];return t}var hO=new Map;function J2e(e){let n=hO.get(e);return n||hO.set(e,n=(async()=>{let r=q2e[e],t=new Image;t.src=new URL(r.file,document.baseURI).href,await t.decode();let a=document.createElement("canvas");a.width=r.px,a.height=r.px*4;let o=a.getContext("2d",{willReadFrequently:!0});return o.drawImage(t,0,0),{data:X2e(o.getImageData(0,0,r.px,r.px*4).data,r.px),px:r.px}})()),n}function bO(e,n,r,t){let a=new e.DataTexture(new Uint8Array([pO,128,128,128]),1,1,e.RGBAFormat);return a.wrapS=a.wrapT=e.RepeatWrapping,a.magFilter=e.LinearFilter,a.minFilter=e.LinearMipmapLinearFilter,a.generateMipmaps=!0,a.anisotropy=r,a.needsUpdate=!0,J2e(n).then(({data:o,px:i})=>{a.dispose(),a.image={data:o,width:i,height:i},a.needsUpdate=!0,t()}).catch(()=>{}),a}var gO={klinker:1.2,brick:1.1},Z2e=`
 vec3 scanApply(vec3 c, vec4 s, float k) {
   float tone = mix(1.0, s.r * ${(255/pO).toFixed(5)}, k), warm = (s.a - 0.50196) * ${(2*Y2e).toFixed(2)} * k;
   return c * pow(tone, 2.2) * vec3(1.0 + warm, 1.0, 1.0 - warm);
@@ -630,7 +630,7 @@ vec3 scanBend(vec3 n, vec3 viewPos, vec2 uv, vec4 s, float k) {
 #ifdef CITY_SCAN
 uniform sampler2D brickScan;
 #ifdef CITY_SLOT
-uniform float slotBase;
+uniform float scanSlotBase;
 #endif
 vec2 scanUv = vec2(0.0);
 vec4 scanS = vec4(0.50196);
@@ -1348,8 +1348,7 @@ flat varying float vCityUnder;
 #endif
 ${oB}
 ${T0}
-${jO}
-${yO}`,hB=fB(Kd),mB=e=>`
+${jO}`,hB=fB(Kd),mB=e=>`
 uniform highp float slotBase;
 float cityGlassK = 0.0;
 vec4 cityGlassOff = vec4(0.0, 0.0, 1.0, 1.0);
@@ -1398,7 +1397,7 @@ cityC = roofTierColour(cityC, cityUv, vLayer, vFacDist);
 #endif
 #ifdef CITY_SCAN
 #ifdef CITY_SLOT
-float scanSlot = vLayer - slotBase;
+float scanSlot = vLayer - scanSlotBase;
 scanWall(cityC, cityM.r * (1.0 - vGrid), abs(scanSlot - ${M1.brick.toFixed(1)}) < 0.5 || abs(scanSlot - ${M1.brick20.toFixed(1)}) < 0.5 ? 1.0 : 0.0, textureLod(cells, cityP, 12.0).r);
 #else
 scanWall(cityC, cityM.r, texelFetch(windowTable, ivec2(0, int(vLayer + 0.5)), 0).z, ${c2(wo/255)});
@@ -1481,7 +1480,7 @@ ${T0}`,hie=`
 vec3 cityC; vec2 cityM;
 float shopRoomEmissive = 0.0;
 cityC = facadeRecordColour(cityM);
-float cityG = cityGrain(cityC);`,mie=(e=null)=>({facadeRecords:{value:e},recBase:{value:0},facadeKnobs:{value:[1,1,1,0]},wallUnit:{value:PO}}),pie;function bie(e){return!Jg()||typeof Image>"u"?null:pie??=bO(e,"brick",16,()=>{})}function fy(e,n={}){return{cells:n.cells??{value:null},masks:n.masks??{value:null},slotBase:n.slotBase??{value:0},slotParams:n.slotParams??{value:N1e().map(r=>new e.Vector4(...r))},cityFade:n.cityFade??{value:1},wallGain:n.wallGain??{value:1},roofLayers:n.roofLayers??{value:q6},roofTier:n.roofTier??{value:g1()},cellTier:n.cellTier??{value:K6},enuFromWorld:n.enuFromWorld??{value:new e.Matrix3},citySwapUnder:n.citySwapUnder??{value:new Float32Array(sB)},cityUnder:n.cityUnder??{value:0},windowTable:n.windowTable??{value:null},windowSdfMix:n.windowSdfMix??{value:1},cellLodBias:n.cellLodBias??{value:0},cellAniso:n.cellAniso??{value:y1(16).cellAniso},cellAnisoRule:n.cellAnisoRule??{value:y1(16).cellAnisoRule},cellTaps:n.cellTaps??{value:W5().cellTaps},cellTapsSdf:n.cellTapsSdf??{value:W5().cellTapsSdf},shopRoomRange:n.shopRoomRange??{value:[-1,-1]},shopGoodsRanges:n.shopGoodsRanges??{value:[-1,-1,-1,-1]},letterCells:n.letterCells??{value:null},letterMasks:n.letterMasks??{value:null},brickScan:n.brickScan??{value:bie(e)},letterMap:n.letterMap??{value:[-1,0,0,0]},...uy(),...jd(),...n.windowSdfBand?{windowSdfBand:n.windowSdfBand}:{},...n.windowSdfShape?{windowSdfShape:n.windowSdfShape}:{}}}var gie={accent:[1,1,1,1],hidden:[0],color:[1,1,1],uv:[0,0],uv1:[0,0],swapSlot:[0]},oy="recipeLookShared";function af(e,n,r){let t=!!n.lit&&n.glassView===void 0&&dy(n)&&BO(),a=()=>t?{...n,glassView:ny()}:n,o={...ay(n),...Lv()},i=n.side??e.FrontSide,s,c;if(!n.lit)s=new e.ShaderMaterial({uniforms:n.grid?{...r,...uy(n.grid)}:r,defines:o,vertexShader:lie,fragmentShader:cie,side:i});else{s=new e.MeshLambertMaterial({side:i,flatShading:n.kind==="chunk"});let u=Fi(n),f=n.kind==="chunk"&&!u?lF():{},h=n.kind==="chunk"&&!u?FF():{};s.defines={...s.defines??{},...o,...f,...h};let l=u?{...KO(n),...mie()}:KO(n);u&&(c=l);let d=u?die:cB,m=u?uie:dB,g=u?hie:bB;s.onBeforeCompile=p=>{let x=a(),S=Oi(x),M=V5(x),y=rf(x),w=tB(x),k=(u?fie:M?w?iie:sie:hB)+(S?OO:"");for(let R of Object.keys(r))p.uniforms[R]=r[R];Object.assign(p.uniforms,l),p.vertexShader=p.vertexShader.replace("#include <common>",`#include <common>${d}`).replace("#include <begin_vertex>",`#include <begin_vertex>${m}`).replace("#include <project_vertex>",`#include <project_vertex>${uB}`),p.fragmentShader=p.fragmentShader.replace("#include <common>",`#include <common>${k}
+float cityG = cityGrain(cityC);`,mie=(e=null)=>({facadeRecords:{value:e},recBase:{value:0},facadeKnobs:{value:[1,1,1,0]},wallUnit:{value:PO}}),pie;function bie(e){return!Jg()||typeof Image>"u"?null:pie??=bO(e,"brick",16,()=>{})}function fy(e,n={}){return{cells:n.cells??{value:null},masks:n.masks??{value:null},slotBase:n.slotBase??{value:0},slotParams:n.slotParams??{value:N1e().map(r=>new e.Vector4(...r))},cityFade:n.cityFade??{value:1},wallGain:n.wallGain??{value:1},roofLayers:n.roofLayers??{value:q6},roofTier:n.roofTier??{value:g1()},cellTier:n.cellTier??{value:K6},enuFromWorld:n.enuFromWorld??{value:new e.Matrix3},citySwapUnder:n.citySwapUnder??{value:new Float32Array(sB)},cityUnder:n.cityUnder??{value:0},windowTable:n.windowTable??{value:null},windowSdfMix:n.windowSdfMix??{value:1},cellLodBias:n.cellLodBias??{value:0},cellAniso:n.cellAniso??{value:y1(16).cellAniso},cellAnisoRule:n.cellAnisoRule??{value:y1(16).cellAnisoRule},cellTaps:n.cellTaps??{value:W5().cellTaps},cellTapsSdf:n.cellTapsSdf??{value:W5().cellTapsSdf},shopRoomRange:n.shopRoomRange??{value:[-1,-1]},shopGoodsRanges:n.shopGoodsRanges??{value:[-1,-1,-1,-1]},letterCells:n.letterCells??{value:null},letterMasks:n.letterMasks??{value:null},brickScan:n.brickScan??{value:bie(e)},letterMap:n.letterMap??{value:[-1,0,0,0]},...uy(),...jd(),...n.windowSdfBand?{windowSdfBand:n.windowSdfBand}:{},...n.windowSdfShape?{windowSdfShape:n.windowSdfShape}:{}}}var gie={accent:[1,1,1,1],hidden:[0],color:[1,1,1],uv:[0,0],uv1:[0,0],swapSlot:[0]},oy="recipeLookShared";function af(e,n,r){let t=!!n.lit&&n.glassView===void 0&&dy(n)&&BO(),a=()=>t?{...n,glassView:ny()}:n,o={...ay(n),...Lv()},i=n.side??e.FrontSide,s,c;if(!n.lit)s=new e.ShaderMaterial({uniforms:n.grid?{...r,...uy(n.grid)}:r,defines:o,vertexShader:lie,fragmentShader:cie,side:i});else{s=new e.MeshLambertMaterial({side:i,flatShading:n.kind==="chunk"});let u=Fi(n),f=n.kind==="chunk"&&!u?lF():{},h=n.kind==="chunk"&&!u?FF():{};s.defines={...s.defines??{},...o,...f,...h};let l=u?{...KO(n),...mie()}:KO(n);u&&(c=l);let d=u?die:cB,m=u?uie:dB,g=u?hie:bB;s.onBeforeCompile=p=>{let x=a(),S=Oi(x),M=V5(x),y=rf(x),w=tB(x),k=(u?fie:M?w?iie:sie:hB)+(S?OO:"");for(let R of Object.keys(r))p.uniforms[R]=r[R];Object.assign(p.uniforms,l),"CITY_SCAN"in o&&(p.uniforms.scanSlotBase=r.slotBase),p.vertexShader=p.vertexShader.replace("#include <common>",`#include <common>${d}`).replace("#include <begin_vertex>",`#include <begin_vertex>${m}`).replace("#include <project_vertex>",`#include <project_vertex>${uB}`),p.fragmentShader=p.fragmentShader.replace("#include <common>",`#include <common>${k}
 float cityLuma;`).replace("#include <dithering_fragment>",`#include <dithering_fragment>
 #ifdef CELL_DEBUG_RHO
 gl_FragColor = vec4(cellDebugColour(vLayer), 1.0);
@@ -1496,7 +1495,8 @@ diffuseColor.rgb *= HL_PAINT(vHighlight) ? ${YO} * ${c2(nie)} * pow(cityG, 2.2) 
 diffuseColor.rgb *= 1.0 - cityGlassK;`:""}
 #ifdef CITY_SCAN
 diffuseColor.rgb = scanApply(diffuseColor.rgb, scanS, scanK);
-#endif`).replace("#include <normal_fragment_maps>",`#include <normal_fragment_maps>
+#endif`).replace("#include <lights_lambert_pars_fragment>",`#include <lights_lambert_pars_fragment>
+${yO}`).replace("#include <normal_fragment_maps>",`#include <normal_fragment_maps>
 #ifdef CITY_SCAN
 normal = scanBend(normal, -vViewPosition, scanUv, scanS, ${c2(gO.brick)} * scanK);
 #endif`).replace("#include <emissivemap_fragment>",`#include <emissivemap_fragment>

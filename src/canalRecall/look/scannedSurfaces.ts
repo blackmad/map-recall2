@@ -66,7 +66,7 @@ export function scanTexture(THREE: any, id: ScannedSurfaceId, anisotropy: number
 }
 
 /** How far a scan's normals tilt the lit surface: more than the scan's own, because the sun is the only strong light. */
-export const SCAN_RELIEF = { klinker: 1.3, brick: 1.5 } as const;
+export const SCAN_RELIEF = { klinker: 1.2, brick: 1.1 } as const;
 
 /** `scanApply`: tone and warmth on a linear colour; `scanBend`: the view normal tilted along the texture's own axes. */
 export const SCAN_GLSL = /* glsl */ `
@@ -97,7 +97,7 @@ export const SCAN_WALL_DECLS = /* glsl */ `
 #ifdef CITY_SCAN
 uniform sampler2D brickScan;
 #ifdef CITY_SLOT
-uniform float slotBase;
+uniform float scanSlotBase;
 #endif
 vec2 scanUv = vec2(0.0);
 vec4 scanS = vec4(0.50196);

@@ -762,8 +762,7 @@ flat varying float vCityUnder;
 #endif
 ${HIGHLIGHT_GRAIN_GLSL}
 ${HIGHLIGHT_GLSL}
-${SHOP_INTERIOR_FRAGMENT_DECLS}
-${SCAN_WALL_DECLS}`;
+${SHOP_INTERIOR_FRAGMENT_DECLS}`;
 const FRAGMENT_DECLS = fragmentDecls(WINDOW_SDF_GLSL);
 /**
  * Glass with a view (CITY_GLASS_VIEW): the glass share of the pixel (cityGlassK: the analytic windows' coverage on a
@@ -824,7 +823,7 @@ cityC = roofTierColour(cityC, cityUv, vLayer, vFacDist);
 #endif
 #ifdef CITY_SCAN
 #ifdef CITY_SLOT
-float scanSlot = vLayer - slotBase;
+float scanSlot = vLayer - scanSlotBase;
 scanWall(cityC, cityM.r * (1.0 - vGrid), abs(scanSlot - ${CELL_ORDINAL.brick.toFixed(1)}) < 0.5 || abs(scanSlot - ${CELL_ORDINAL.brick20.toFixed(1)}) < 0.5 ? 1.0 : 0.0, textureLod(cells, cityP, 12.0).r);
 #else
 scanWall(cityC, cityM.r, texelFetch(windowTable, ivec2(0, int(vLayer + 0.5)), 0).z, ${glslFloat(PHOTO_WALL_CELL_MEAN / 255)});
@@ -1056,6 +1055,7 @@ export function createCityLookMaterial(THREE: any, variant: CityVariant, uniform
       const fDecls = (records ? RECORD_FRAGMENT_DECLS : view ? (coherent ? GLASS_VIEW_COHERENT_FRAGMENT_DECLS : GLASS_VIEW_FRAGMENT_DECLS) : FRAGMENT_DECLS) + (reflect ? GLASS_REFLECT_GLSL : '');
       for (const key of Object.keys(uniforms) as (keyof CityLookUniforms)[]) shader.uniforms[key] = uniforms[key];
       Object.assign(shader.uniforms, own);
+      if ('CITY_SCAN' in defines) shader.uniforms.scanSlotBase = uniforms.slotBase;
       shader.vertexShader = shader.vertexShader
         .replace('#include <common>', `#include <common>${vDecls}`)
         .replace('#include <begin_vertex>', `#include <begin_vertex>${vBody}`)
@@ -1080,6 +1080,8 @@ diffuseColor.rgb *= 1.0 - cityGlassK;` : ''}
 #ifdef CITY_SCAN
 diffuseColor.rgb = scanApply(diffuseColor.rgb, scanS, scanK);
 #endif`)
+        // After three's own declarations: it reads vViewPosition.
+        .replace('#include <lights_lambert_pars_fragment>', `#include <lights_lambert_pars_fragment>\n${SCAN_WALL_DECLS}`)
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
 #ifdef CITY_SCAN
 normal = scanBend(normal, -vViewPosition, scanUv, scanS, ${glslFloat(SCAN_RELIEF.brick)} * scanK);

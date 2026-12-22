@@ -30,6 +30,12 @@ Rules for every packet:
 - Turn every place you fix into a named regression (coordinates or way/pand id) in the matching check; never loosen a check.
 - Report in the PR: what changed, the frames, checks run with results, and what is still wrong.
 
+### Light and surfaces (Claude, lane lively-light-20261222)
+- David picks the light (`?light=soft|bright`); then flip `lightLookFrom`'s default, add the What's New pair, and tell the wall-colour lane, whose brick
+  refit waits for it.
+- `?scans=1` (clinker, one brick): David sees De Clercqstraat first; then the default, the pavement, and a second brick. Its frame time has not been
+  measured on a real GPU, and records-variant walls (`CITY_FACADE_RECORD`) do not take the scan.
+
 ### P0 ground (David's top priority; details in "Under rail bridges", "Lane 0" and "Footbridge decks" below)
 State as of 2026-12-20. Claude's ground lane has stopped for the week; nothing in this section is claimed any more. PRs #472, #473, #474,
 #476, #478, #487, #498 and #500 are on main, so branch from main.

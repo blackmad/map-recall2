@@ -123,6 +123,8 @@ and the look-consistency lane (2026-10-13). Code owners: `src/canalRecall/look/p
 
 - Output sRGB, **no tone mapping** inside MapLibre's frame today (the spike's
   Neutral tone mapping changes every colour; adopt it only with a palette pass).
+  Trial (2026-12-22): `?light=soft|bright` (rendererShared/livelyLight.ts) adds a tone curve in the main pass only and a
+  contact shade; the palette refit waits for David's pick.
 - Fog **260–1300 m**, colour `#c4d0d8` (spike). Sky: Preetham, turbidity 6,
   rayleigh 1.4, used as IBL at 0.22 (spike). Not in the game frame yet.
 

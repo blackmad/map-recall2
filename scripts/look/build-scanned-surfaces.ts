@@ -17,8 +17,8 @@ import { SCANNED_SURFACES, SCAN_TONE_ONE, SCAN_WARMTH_GAIN, type ScannedSurfaceI
 
 /** Tone contrast kept, the darkest tone allowed (a joint) and how much of the scan's occlusion goes into the tone. */
 const PREP: Record<ScannedSurfaceId, { contrast: number; floor: number; ao: number }> = {
-  klinker: { contrast: 0.9, floor: 0.45, ao: 0.6 },
-  brick: { contrast: 0.8, floor: 0.6, ao: 0.4 },
+  klinker: { contrast: 0.75, floor: 0.66, ao: 0.3 },
+  brick: { contrast: 0.7, floor: 0.72, ao: 0.25 },
 };
 
 const from = process.argv[2];
