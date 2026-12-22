@@ -319,6 +319,16 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - **Kinkerstraat 392** has a live shop and no bay.
 - Models with a baked sign label lose their lod2 on rebuild (galerij, NZV 159-177 and 20 others).
 - **Wall exposure**: the pilot faces' and the migrated faces' chunkWallExposureData entries need the strip archive to regenerate.
+## Sign bays and overhangs: what is left (P1, 2026-12-22) — HISTORY "Sign bays, rigid canopies, and the Kinkerstraat arcades"
+
+- **Jan Evertsenstraat 7-41 (by Fort Negen) is modelled but held out**: it needs David's approval for live shops (a dated row in
+  `scripts/retail-bays/allow.json`). The intent is in `scripts/block-face/faces/evertsen-7-41/`; the GLB, `install.json` and shop
+  bays are in commit `8369e953d`. Then republish `retail-bays.json` and recompile the world.
+- **Jan Evertsenstraat 52-66**: canopy and signs are in the intent, not compiled or installed.
+- **Faces that gain their declared canopy at their next recompile**: kinker-142-178, kinker-206-242, kinker-244-332, schuyt-18-34.
+  Check each against its photo then.
+- Neighbouring canopies can meet in a step of a few centimetres where two pands' storey lines differ.
+
 ## Low-poly landmark upgrade: what is left (2026-12-17, updated 2026-12-20)
 
 The 26 models are on main (HISTORY "Low-poly Antigravity landmarks upgraded"). Left:
