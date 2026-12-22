@@ -22,7 +22,7 @@ import {
 } from './lib/placedFootprints';
 import { loadBagTiles, nearbyPands, resolveSuppressed } from './lib/bagTileIndex';
 import { loadCoversReview, reviewKey } from './lib/coversReview';
-import { COVERS_VERSION, coversPand, shortPandId, type CoversEntry, type CoversFile } from '../src/canalRecall/bagTiles';
+import { COVERS_VERSION, coversPand, modelTouchesPand, shortPandId, type CoversEntry, type CoversFile } from '../src/canalRecall/bagTiles';
 import { ringsFootprint, unionFootprint } from '../src/canalRecall/landmarks/osmUnderModels';
 import { splitPandsOf, type PandPartsEntry } from '../src/canalRecall/landmarks/pandParts';
 
@@ -36,6 +36,7 @@ const review = loadCoversReview();
 console.log(`bag tiles: ${index.pands.size} pands, ${index.osmOnly.size} OSM-only features, ${index.osmToPands.size} OSM ids aliased`);
 
 const models: Record<string, CoversEntry> = {};
+const aliasBeside: string[] = [];
 const stats = { kept: 0, models: 0, withFootprint: 0, noFootprint: [] as string[], pandsCovered: 0, suppressOnly: 0, geoOnly: 0, oOnly: 0 };
 for (const spec of allSpecs()) {
   stats.models++;
@@ -44,7 +45,10 @@ for (const spec of allSpecs()) {
   // A pand the model stands on only in part (pandParts) is never covered whole: the model hides its landmark-part feature.
   const split = new Set(splitPandsOf(spec as PandPartsEntry));
   const resolvedAll = resolveSuppressed(index, suppress);
-  const resolved = split.size ? {...resolvedAll, pands: resolvedAll.pands.filter(id => !split.has(id))} : resolvedAll;
+  // An OSM id can name two houses; the model hides only the ones it stands on (TOUCH_SHARE).
+  const beside = new Set(fp ? resolvedAll.viaAlias.filter(id => !modelTouchesPand(fp, index.pands.get(id)!.rings)) : []);
+  for (const id of beside) aliasBeside.push(`${spec.id} ${shortPandId(id)}`);
+  const resolved = {...resolvedAll, pands: resolvedAll.pands.filter(id => !split.has(id) && !beside.has(id))};
   // Footprint = model outline plus the polygons of what it already hides (as in the OSM-under audit).
   const own = resolved.pands.map(id => index.pands.get(id)!.rings);
   const parts = [...(fp ? [fp] : []), ...(own.length ? [ringsFootprint(own.flat())] : [])];
@@ -74,5 +78,6 @@ fs.mkdirSync(path.dirname(outFile), { recursive: true });
 fs.writeFileSync(outFile, `${JSON.stringify(file)}\n`);
 const bytes = fs.statSync(outFile).size;
 console.log(`covers: ${Object.keys(models).length}/${stats.models} models with entries (${stats.withFootprint} with a footprint), ${stats.pandsCovered} model-pand links (${stats.suppressOnly} from today's suppress ids, ${stats.geoOnly} from footprint only, ${stats.kept} reviewed neighbours left out), ${stats.oOnly} non-pand ids kept, ${buildingTypes.length} building-type pands`);
+console.log(`named by a shared OSM id but not under the model, left drawn: ${aliasBeside.length}${aliasBeside.length ? ` (${aliasBeside.join(', ')})` : ''}`);
 console.log(`no footprint and no resolvable suppress ids: ${stats.noFootprint.length}${stats.noFootprint.length ? ` (${stats.noFootprint.slice(0, 8).join(', ')})` : ''}`);
 console.log(`wrote ${outFile} (${(bytes / 1024).toFixed(0)} KB raw)`);

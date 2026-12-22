@@ -58,3 +58,19 @@ test('InstanceCull: the buffers hold every instance the view meets, in order, pl
   assert.deepEqual(Array.from(mesh.instanceMatrix.array), Array.from(full));
   assert.ok(CULL_MARGIN > 0);
 });
+
+test('InstanceCull mask: only flagged instances are drawn, two masks share a set without overlap, null brings all back', () => {
+  const n = 10, a = grid(n, 5), b = grid(n, 5), cullA = new InstanceCull(THREE, a), cullB = new InstanceCull(THREE, b);
+  const camera = new THREE.PerspectiveCamera(60, 1, 1, 800);
+  camera.position.set(22, 22, 200); camera.lookAt(22, 22, 0);
+  const near = Uint8Array.from({ length: n * n }, (_, i) => (i % 3 === 0 ? 1 : 0)), far = near.map(v => 1 - v);
+  cullA.setMask(near); cullB.setMask(far);
+  cullA.update(clipOf(camera)); cullB.update(clipOf(camera));
+  assert.equal(a.count, near.reduce((x, v) => x + v, 0));
+  assert.equal(a.count + b.count, n * n);
+  assert.equal(cullA.update(clipOf(camera)), false, 'an unchanged mask uploads nothing');
+  near.fill(0); cullA.setMask(near); cullA.update(clipOf(camera));
+  assert.equal(a.count, 0);
+  cullA.setMask(null); cullA.update(clipOf(camera));
+  assert.equal(a.count, n * n);
+});
