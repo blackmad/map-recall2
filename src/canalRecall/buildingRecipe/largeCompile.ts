@@ -15,6 +15,7 @@ import {drawArcadePiers} from '../blockBuilding/arcadePiers.ts';
 import {drawWindowBox} from '../blockBuilding/windowBox.ts';
 import {drawGallery} from '../blockBuilding/gallery.ts';
 import {drawBoxBalconies} from '../blockBuilding/boxBalcony.ts';
+import {drawBowBalconies} from '../blockBuilding/bowBalcony.ts';
 import {drawBalconyBands} from '../blockBuilding/balconyBands.ts';
 import {drawStackedBlocks} from '../blockBuilding/stackedBlocks.ts';
 import {applyCladdingSlots, drawCladdingLines} from '../blockBuilding/cladding.ts';
@@ -29,7 +30,7 @@ import {isPartyPanel} from './otherWalls.ts';
 import {WINDOW_GRID_WALL_SLOT, fitLarge, panelEaves, type LargeBuildingRecipe, type LargeFitReport, type LargeGroupFit, type LargeRoofFit} from './fitLarge.ts';
 import {applyCrownCantilever, type CrownReport} from './crownCantilever.ts';
 
-export interface LargeComponentCounts { facePanels?: number; claddingLines?: number; wallLights?: number; terraces?: number; signBoards?: number; falseFronts?: number; brickStoreys?: number; arcades?: number; glazedHalls?: number; glassColumns?: number; arcadePiers?: number; windowBoxes?: number; galleries?: number; boxBalconies?: number; balconyBands?: number; stackedBlocks?: number; stackedBalconies?: number; mansards?: number; curtainGrids?: number; spandrels?: number; floorBands?: number; meshScreens?: number; plinths?: number; screens?: number; portals?: number; nameBands?: number; stoneStoreys?: number; pilasters?: number; lanterns?: number; dressings?: number; crowns?: number; nameBoards: number; entrances: number; halls: number; canopies: number; garageDoors: number; letters: number; cornices: number; fascias: number; policeStripes: number; lamps: number; roofPlant: number }
+export interface LargeComponentCounts { bowBalconies?: number; facePanels?: number; claddingLines?: number; wallLights?: number; terraces?: number; signBoards?: number; falseFronts?: number; brickStoreys?: number; arcades?: number; glazedHalls?: number; glassColumns?: number; arcadePiers?: number; windowBoxes?: number; galleries?: number; boxBalconies?: number; balconyBands?: number; stackedBlocks?: number; stackedBalconies?: number; mansards?: number; curtainGrids?: number; spandrels?: number; floorBands?: number; meshScreens?: number; plinths?: number; screens?: number; portals?: number; nameBands?: number; stoneStoreys?: number; pilasters?: number; lanterns?: number; dressings?: number; crowns?: number; nameBoards: number; entrances: number; halls: number; canopies: number; garageDoors: number; letters: number; cornices: number; fascias: number; policeStripes: number; lamps: number; roofPlant: number }
 export interface CompiledLargeBuilding {
   kind: 'large'; group: T.Group; recipe: LargeBuildingRecipe; fit: LargeFitReport; anchorRD: [number, number]; facts: BuildingFacts;
   stats: Record<string, number>; components: LargeComponentCounts; blockGates: GateReport;
@@ -194,6 +195,7 @@ function decorate(c: PanelCtx, info: {levels: number[]; cells: Cell[]}, g: Large
   // Open galleries (verandas) in front of their bay span: decks, posts, arches and balustrades, under the cornice.
   if (g.gallery && g.mainPanel === p.index) for (const gf of g.gallery) { const k = drawGallery(c, levels, gf, g.bays, underCornice); if (k) counts.galleries = (counts.galleries ?? 0) + k; }
   // Closed box balconies on their listed (storey, bay) cells (Pepper); absent, nothing is drawn.
+  if (g.bowBalconies && g.mainPanel === p.index) { const k = drawBowBalconies(c, levels, g.bowBalconies); if (k) counts.bowBalconies = (counts.bowBalconies ?? 0) + k; }
   if (g.boxBalconies && g.mainPanel === p.index) { const k = drawBoxBalconies(c, levels, g.boxBalconies, g.bays, underCornice); if (k) counts.boxBalconies = (counts.boxBalconies ?? 0) + k; }
   // Balcony bands: one slab and parapet per listed storey across every panel of the group, in front of the rows; absent, nothing is drawn.
   if (g.balconyBands && p.uMax - p.uMin >= 2) { const k = drawBalconyBands(c, levels, g.balconyBands, underCornice, g.mainPanel === p.index ? g.bays : undefined); if (k) counts.balconyBands = (counts.balconyBands ?? 0) + k; }

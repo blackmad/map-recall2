@@ -1,0 +1,1819 @@
+{
+ "schemaVersion": 1,
+ "kind": "large",
+ "id": "eendrachtstraat-gym",
+ "pandId": "0363100012064613",
+ "address": "Eendrachtstraat 10-24, Rivierenbuurt: 1993 mirrored housing block in tan brick, two corner towers with round-arched ground doors, stacked loggias, a dark shop band with Happy Bodies (west half) and Vidvast (east half)",
+ "sources": [
+  {
+   "id": "pano-2017-04-13-w02-185l16",
+   "kind": "street-panorama",
+   "capturedAt": "2017-04-13",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-000259_pano_0000_000398/",
+   "image": "source-data://pand-reference-walls/0363100012064613/w02-185l16.jpg",
+   "sha256": "55a53bde2439f1b462f6fbc508a69c20ac50e54f348e68721074d7a953e0bdcc",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  },
+  {
+   "id": "pano-2017-04-13-w03-185l16",
+   "kind": "street-panorama",
+   "capturedAt": "2017-04-13",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-000259_pano_0000_000403/",
+   "image": "source-data://pand-reference-walls/0363100012064613/w03-185l16.jpg",
+   "sha256": "e6a49c6e19a2dcdcf0f77eb81a45ab01682eda085c18f8bfbc77f4b4a786ddd9",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  },
+  {
+   "id": "pano-2017-04-12-w04-95l16",
+   "kind": "street-panorama",
+   "capturedAt": "2017-04-12",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-000258_pano_0002_000499/",
+   "image": "source-data://pand-reference-walls/0363100012064613/w04-95l16.jpg",
+   "sha256": "87ea4c0686197c204dd421d53b563c67c5cb43e33c1526babb34b1c1ddfb08be",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  },
+  {
+   "id": "pano-2017-04-12-w05-275l16",
+   "kind": "street-panorama",
+   "capturedAt": "2017-04-12",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-000258_pano_0002_000515/",
+   "image": "source-data://pand-reference-walls/0363100012064613/w05-275l16.jpg",
+   "sha256": "b93602f185bee2f22f45f4e3f8599e3cfe63b4eeb77857727e6060d9854587f5",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  },
+  {
+   "id": "pano-2025-07-14-w02-185",
+   "kind": "street-panorama",
+   "capturedAt": "2025-07-14",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-07-14_12-49-24_02059/",
+   "image": "source-data://pand-reference-walls/0363100012064613/w02-185.jpg",
+   "sha256": "722829c8d1f61f4baa24ca0fb70930b16c5da816e3ceb57a03e0952bba9d9f31",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  },
+  {
+   "id": "pano-2025-07-14-w03-185",
+   "kind": "street-panorama",
+   "capturedAt": "2025-07-14",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-07-14_12-49-24_02049/",
+   "image": "source-data://pand-reference-walls/0363100012064613/w03-185.jpg",
+   "sha256": "2667d54d76a9e77b69cf6eb27b0c437feacc8e6edcc0b8573bb8559cfc15322d",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  },
+  {
+   "id": "pano-2025-07-15-w08-5",
+   "kind": "street-panorama",
+   "capturedAt": "2025-07-15",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-07-15_09-44-59_00512/",
+   "image": "source-data://pand-reference-walls/0363100012064613/w08-5.jpg",
+   "sha256": "3fadf8f070c25abaa6f09a61ba57e68e9d074ef2721b2aeca10be6f290911cff",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  },
+  {
+   "id": "pano-2025-07-15-w09-5",
+   "kind": "street-panorama",
+   "capturedAt": "2025-07-15",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-07-15_09-44-59_00253/",
+   "image": "source-data://pand-reference-walls/0363100012064613/w09-5.jpg",
+   "sha256": "23ef3e978b0f97979374d55379f287589b2943a027b0b7a8eb4a251e2bdffe11",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "walls": [
+  {
+   "wallSurfaces": [
+    40,
+    119
+   ],
+   "street": "Eendrachtstraat",
+   "system": "brick-bay-grid",
+   "storeys": 4,
+   "storeyFactors": [
+    3.55,
+    2.83,
+    2.83,
+    2.83
+   ],
+   "baysPerStorey": 12,
+   "windows": "three-light",
+   "windowShape": {
+    "w": 0.95,
+    "h": 0.67,
+    "sill": 0.23
+   },
+   "sills": true,
+   "palette": {
+    "brick": "#8f6e5a",
+    "frame": "#e4e6e3",
+    "stone": "#c9c8c0"
+   },
+   "deepBars": true,
+   "bayWindows": [
+    {
+     "storeys": [
+      1,
+      2,
+      3
+     ],
+     "pattern": [
+      {
+       "w": 1.02,
+       "at": 0.47
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 1.02,
+       "at": 0.36
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 1.02,
+       "at": -0.5
+      },
+      {
+       "w": 1.02,
+       "at": 0.37
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0
+      }
+     ]
+    }
+   ],
+   "loggias": {
+    "storeys": [
+     1,
+     2,
+     3
+    ],
+    "bays": [
+     4,
+     5,
+     10,
+     11
+    ],
+    "w": 0.95,
+    "h": 0.7,
+    "sill": 0.18,
+    "deep": 0.55,
+    "rail": "solid",
+    "lights": 3,
+    "colour": "#5a6670",
+    "lining": "#8f8474"
+   },
+   "ground": "system",
+   "ribbonStoreys": [
+    {
+     "storeys": [
+      0
+     ],
+     "bays": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "sill": 0.04,
+     "h": 0.82,
+     "lights": 3,
+     "rows": [
+      0.3
+     ],
+     "spandrel": {
+      "h": 0.14,
+      "colour": "#8d938f"
+     },
+     "head": {
+      "h": 0.18,
+      "colour": "#38424a"
+     },
+     "frame": "#3f4a51"
+    }
+   ],
+   "groundPiers": {
+    "every": 1,
+    "first": 0,
+    "w": 0.08,
+    "h": 0.86,
+    "colour": "#3f4a51"
+   },
+   "signs": [
+    {
+     "text": "VIDVAST",
+     "colour": "#f2f2ee",
+     "along": [
+      0.115,
+      0.2
+     ],
+     "up": [
+      0.212,
+      0.252
+     ]
+    },
+    {
+     "text": "VIDVAST",
+     "colour": "#f2f2ee",
+     "along": [
+      0.615,
+      0.7
+     ],
+     "up": [
+      0.212,
+      0.252
+     ]
+    }
+   ],
+   "bowBalconies": {
+    "at": -0.075,
+    "w": 0.178,
+    "storeys": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "deep": 0.62,
+    "back": 0.45,
+    "skirt": 0.24,
+    "roof": true,
+    "post": true,
+    "colour": "#b9b8b0",
+    "rail": "#6b7a84"
+   },
+   "hand": [
+    "system",
+    "storeys",
+    "storeyFactors",
+    "baysPerStorey",
+    "windows",
+    "windowShape",
+    "sills",
+    "deepBars",
+    "bayWindows",
+    "loggias",
+    "ground",
+    "ribbonStoreys",
+    "groundPiers",
+    "signs",
+    "bowBalconies"
+   ]
+  },
+  {
+   "wallSurfaces": [
+    2,
+    7
+   ],
+   "street": "Eendrachtstraat",
+   "system": "brick-bay-grid",
+   "storeys": 4,
+   "storeyFactors": [
+    3.55,
+    2.83,
+    2.83,
+    2.83
+   ],
+   "baysPerStorey": 11,
+   "windows": "three-light",
+   "windowShape": {
+    "w": 0.95,
+    "h": 0.67,
+    "sill": 0.23
+   },
+   "sills": true,
+   "palette": {
+    "brick": "#8f6e5a",
+    "frame": "#e4e6e3",
+    "stone": "#c9c8c0"
+   },
+   "deepBars": true,
+   "bayWindows": [
+    {
+     "storeys": [
+      1,
+      2,
+      3
+     ],
+     "pattern": [
+      {
+       "w": 0
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 1.03,
+       "at": -0.44
+      },
+      {
+       "w": 1.03,
+       "at": 0.43
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 1.03,
+       "at": -0.4
+      },
+      {
+       "w": 1.03,
+       "at": 0.45
+      },
+      {
+       "w": 0
+      }
+     ]
+    }
+   ],
+   "loggias": {
+    "storeys": [
+     1,
+     2,
+     3
+    ],
+    "bays": [
+     0,
+     5,
+     6
+    ],
+    "w": 0.95,
+    "h": 0.7,
+    "sill": 0.18,
+    "deep": 0.55,
+    "rail": "solid",
+    "lights": 3,
+    "colour": "#5a6670",
+    "lining": "#8f8474"
+   },
+   "ground": "system",
+   "ribbonStoreys": [
+    {
+     "storeys": [
+      0
+     ],
+     "bays": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "sill": 0.04,
+     "h": 0.82,
+     "lights": 3,
+     "rows": [
+      0.3
+     ],
+     "spandrel": {
+      "h": 0.14,
+      "colour": "#8d938f"
+     },
+     "head": {
+      "h": 0.18,
+      "colour": "#38424a"
+     },
+     "frame": "#3f4a51"
+    }
+   ],
+   "groundPiers": {
+    "every": 1,
+    "first": 0,
+    "w": 0.08,
+    "h": 0.86,
+    "colour": "#3f4a51"
+   },
+   "signs": [
+    {
+     "text": "HAPPY",
+     "colour": "#63b52c",
+     "along": [
+      0.4,
+      0.535
+     ],
+     "up": [
+      0.217,
+      0.262
+     ]
+    },
+    {
+     "text": "BODIES",
+     "colour": "#4b5358",
+     "along": [
+      0.54,
+      0.69
+     ],
+     "up": [
+      0.217,
+      0.262
+     ]
+    }
+   ],
+   "hand": [
+    "system",
+    "storeys",
+    "storeyFactors",
+    "baysPerStorey",
+    "windows",
+    "windowShape",
+    "sills",
+    "deepBars",
+    "bayWindows",
+    "loggias",
+    "ground",
+    "ribbonStoreys",
+    "groundPiers",
+    "signs"
+   ]
+  },
+  {
+   "wallSurfaces": [
+    19
+   ],
+   "street": "Eendrachtstraat",
+   "system": "brick-bay-grid",
+   "storeys": 6,
+   "storeyFactors": [
+    3.55,
+    2.83,
+    2.83,
+    2.83,
+    2.83,
+    2.83
+   ],
+   "baysPerStorey": 4,
+   "windows": "three-light",
+   "windowShape": {
+    "w": 0.95,
+    "h": 0.67,
+    "sill": 0.23
+   },
+   "sills": true,
+   "palette": {
+    "brick": "#8f6e5a",
+    "frame": "#e4e6e3",
+    "stone": "#c9c8c0"
+   },
+   "deepBars": true,
+   "bayWindows": [
+    {
+     "storeys": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "pattern": [
+      {
+       "w": 0.62,
+       "at": -0.17
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 1.44,
+       "at": -0.25
+      },
+      {
+       "w": 0
+      }
+     ]
+    }
+   ],
+   "ground": "blank",
+   "hallDoors": {
+    "bays": [
+     2
+    ],
+    "arch": "round",
+    "w": 1.98,
+    "at": -0.25,
+    "h": 0.93,
+    "lights": 4,
+    "rows": 2,
+    "frame": "#4a545b"
+   },
+   "hand": [
+    "system",
+    "storeys",
+    "storeyFactors",
+    "baysPerStorey",
+    "windows",
+    "windowShape",
+    "sills",
+    "deepBars",
+    "bayWindows",
+    "ground",
+    "hallDoors"
+   ]
+  },
+  {
+   "wallSurfaces": [
+    91
+   ],
+   "street": "Eendrachtstraat",
+   "system": "brick-bay-grid",
+   "storeys": 6,
+   "storeyFactors": [
+    3.55,
+    2.83,
+    2.83,
+    2.83,
+    2.83,
+    2.83
+   ],
+   "baysPerStorey": 4,
+   "windows": "three-light",
+   "windowShape": {
+    "w": 0.95,
+    "h": 0.67,
+    "sill": 0.23
+   },
+   "sills": true,
+   "palette": {
+    "brick": "#8f6e5a",
+    "frame": "#e4e6e3",
+    "stone": "#c9c8c0"
+   },
+   "deepBars": true,
+   "bayWindows": [
+    {
+     "storeys": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "pattern": [
+      {
+       "w": 0
+      },
+      {
+       "w": 1.63,
+       "at": 0.03
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0.65,
+       "at": 0.05
+      }
+     ]
+    }
+   ],
+   "ground": "blank",
+   "hallDoors": {
+    "bays": [
+     1
+    ],
+    "arch": "round",
+    "w": 2,
+    "at": 0,
+    "h": 0.93,
+    "lights": 4,
+    "rows": 2,
+    "frame": "#4a545b"
+   },
+   "hand": [
+    "system",
+    "storeys",
+    "storeyFactors",
+    "baysPerStorey",
+    "windows",
+    "windowShape",
+    "sills",
+    "deepBars",
+    "bayWindows",
+    "ground",
+    "hallDoors"
+   ]
+  },
+  {
+   "wallSurfaces": [
+    45
+   ],
+   "street": "Eendrachtstraat",
+   "system": "brick-bay-grid",
+   "storeys": 4,
+   "storeyFactors": [
+    3.55,
+    2.83,
+    2.83,
+    2.83
+   ],
+   "baysPerStorey": 1,
+   "windows": "three-light",
+   "windowShape": {
+    "w": 0.95,
+    "h": 0.67,
+    "sill": 0.23
+   },
+   "sills": true,
+   "palette": {
+    "brick": "#8f6e5a",
+    "frame": "#e4e6e3",
+    "stone": "#c9c8c0"
+   },
+   "deepBars": true,
+   "loggias": {
+    "storeys": [
+     1,
+     2,
+     3
+    ],
+    "bays": [
+     0
+    ],
+    "w": 0.95,
+    "h": 0.77,
+    "sill": 0.19,
+    "deep": 0.55,
+    "rail": "solid",
+    "lights": 3,
+    "colour": "#5a6670",
+    "lining": "#8f8474"
+   },
+   "ground": "system",
+   "ribbonStoreys": [
+    {
+     "storeys": [
+      0
+     ],
+     "bays": [
+      0
+     ],
+     "sill": 0.04,
+     "h": 0.82,
+     "lights": 3,
+     "rows": [
+      0.3
+     ],
+     "spandrel": {
+      "h": 0.14,
+      "colour": "#8d938f"
+     },
+     "head": {
+      "h": 0.18,
+      "colour": "#38424a"
+     },
+     "frame": "#3f4a51"
+    }
+   ],
+   "hand": [
+    "system",
+    "storeys",
+    "storeyFactors",
+    "baysPerStorey",
+    "windows",
+    "windowShape",
+    "sills",
+    "deepBars",
+    "loggias",
+    "ground",
+    "ribbonStoreys"
+   ]
+  },
+  {
+   "wallSurfaces": [
+    43
+   ],
+   "street": "Biesboschstraat",
+   "system": "brick-bay-grid",
+   "storeys": 6,
+   "storeyFactors": [
+    3.55,
+    2.83,
+    2.83,
+    2.83,
+    2.83,
+    2.83
+   ],
+   "baysPerStorey": 7,
+   "windows": "three-light",
+   "windowShape": {
+    "w": 0.95,
+    "h": 0.67,
+    "sill": 0.23
+   },
+   "sills": true,
+   "palette": {
+    "brick": "#8f6e5a",
+    "frame": "#e4e6e3",
+    "stone": "#c9c8c0"
+   },
+   "deepBars": true,
+   "bayWindows": [
+    {
+     "storeys": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "pattern": [
+      {
+       "w": 0
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 1.0,
+       "at": -0.05,
+       "h": 0.74,
+       "sill": 0.18
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0
+      }
+     ]
+    },
+    {
+     "storeys": [
+      0
+     ],
+     "pattern": [
+      {
+       "w": 0
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 1.5,
+       "at": -0.3,
+       "h": 0.66,
+       "sill": 0.03,
+       "door": true
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0.93,
+       "at": 0.08,
+       "h": 0.66,
+       "sill": 0.03,
+       "door": true
+      },
+      {
+       "w": 0.93,
+       "at": 0.1,
+       "h": 0.66,
+       "sill": 0.03,
+       "door": true
+      },
+      {
+       "w": 0
+      }
+     ]
+    }
+   ],
+   "loggias": {
+    "storeys": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "bays": [
+     5
+    ],
+    "w": 0.95,
+    "h": 0.8,
+    "sill": 0.15,
+    "deep": 0.55,
+    "rail": "solid",
+    "lights": 3,
+    "colour": "#5a6670",
+    "lining": "#8f8474"
+   },
+   "ground": "system",
+   "loggiaBands": [
+    {
+     "storeys": [
+      1,
+      1
+     ],
+     "bays": [
+      1,
+      2
+     ],
+     "sill": 0.16,
+     "head": 0.95,
+     "deep": 0.25,
+     "lights": 4,
+     "rail": "none",
+     "lining": "#a9a79f"
+    },
+    {
+     "storeys": [
+      2,
+      2
+     ],
+     "bays": [
+      1,
+      2
+     ],
+     "sill": 0.16,
+     "head": 0.95,
+     "deep": 0.25,
+     "lights": 4,
+     "rail": "none",
+     "lining": "#a9a79f"
+    },
+    {
+     "storeys": [
+      3,
+      3
+     ],
+     "bays": [
+      1,
+      2
+     ],
+     "sill": 0.16,
+     "head": 0.95,
+     "deep": 0.25,
+     "lights": 4,
+     "rail": "none",
+     "lining": "#a9a79f"
+    },
+    {
+     "storeys": [
+      4,
+      4
+     ],
+     "bays": [
+      1,
+      2
+     ],
+     "sill": 0.16,
+     "head": 0.95,
+     "deep": 0.25,
+     "lights": 4,
+     "rail": "none",
+     "lining": "#a9a79f"
+    },
+    {
+     "storeys": [
+      5,
+      5
+     ],
+     "bays": [
+      1,
+      2
+     ],
+     "sill": 0.16,
+     "head": 0.95,
+     "deep": 0.25,
+     "lights": 4,
+     "rail": "none",
+     "lining": "#a9a79f"
+    }
+   ],
+   "hand": [
+    "system",
+    "storeys",
+    "storeyFactors",
+    "baysPerStorey",
+    "windows",
+    "windowShape",
+    "sills",
+    "deepBars",
+    "bayWindows",
+    "loggias",
+    "ground",
+    "loggiaBands"
+   ]
+  },
+  {
+   "wallSurfaces": [
+    44
+   ],
+   "street": "Biesboschstraat",
+   "system": "brick-bay-grid",
+   "storeys": 4,
+   "storeyFactors": [
+    2.95,
+    2.83,
+    2.83,
+    2.83
+   ],
+   "baysPerStorey": 13,
+   "windows": "cross",
+   "windowShape": {
+    "w": 0.9,
+    "h": 0.66,
+    "sill": 0.16
+   },
+   "palette": {
+    "brick": "#8f6e5a",
+    "frame": "#e4e6e3",
+    "stone": "#c9c8c0"
+   },
+   "deepBars": true,
+   "bayWindows": [
+    {
+     "storeys": [
+      0
+     ],
+     "pattern": [
+      {
+       "w": 0.62,
+       "at": -0.1
+      },
+      {
+       "w": 0.9
+      },
+      {
+       "w": 0.9
+      },
+      {
+       "w": 0.93,
+       "at": 0.05
+      },
+      {
+       "w": 0.5,
+       "at": 0.23,
+       "h": 0.93,
+       "sill": 0.02
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0.5,
+       "at": -0.4,
+       "h": 0.75,
+       "sill": 0.02,
+       "door": true
+      },
+      {
+       "w": 1.0,
+       "at": 0.1
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0.9
+      },
+      {
+       "w": 0.9
+      },
+      {
+       "w": 0.6,
+       "at": -0.2
+      }
+     ]
+    },
+    {
+     "storeys": [
+      1,
+      2,
+      3
+     ],
+     "pattern": [
+      {
+       "w": 0.62,
+       "at": -0.1
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0.93,
+       "at": 0.05
+      },
+      {
+       "w": 0.5,
+       "at": 0.23,
+       "h": 0.93,
+       "sill": 0.02
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0.35,
+       "at": -0.4,
+       "h": 0.95,
+       "sill": 0.02
+      },
+      {
+       "w": 1.0,
+       "at": 0.1
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0.6,
+       "at": -0.2
+      }
+     ]
+    }
+   ],
+   "balconies": {
+    "storeys": [
+     1,
+     2,
+     3
+    ],
+    "bays": [
+     1,
+     2,
+     10,
+     11
+    ],
+    "rail": "glass",
+    "colour": "#56636c",
+    "edge": "#a9aaa4",
+    "pane": "clearGlass",
+    "deep": 0.42
+   },
+   "renderPanels": [
+    {
+     "storeys": [
+      3,
+      3
+     ],
+     "bays": [
+      7,
+      12
+     ],
+     "colour": "#dfe5e4"
+    }
+   ],
+   "hand": [
+    "system",
+    "storeys",
+    "storeyFactors",
+    "baysPerStorey",
+    "windows",
+    "windowShape",
+    "deepBars",
+    "bayWindows",
+    "balconies",
+    "renderPanels"
+   ]
+  },
+  {
+   "wallSurfaces": [
+    54,
+    55
+   ],
+   "street": "Uiterwaardenstraat",
+   "system": "brick-bay-grid",
+   "storeys": 6,
+   "storeyFactors": [
+    3.55,
+    2.83,
+    2.83,
+    2.83,
+    2.83,
+    2.83
+   ],
+   "baysPerStorey": 7,
+   "windows": "three-light",
+   "windowShape": {
+    "w": 0.95,
+    "h": 0.67,
+    "sill": 0.23
+   },
+   "sills": true,
+   "palette": {
+    "brick": "#8f6e5a",
+    "frame": "#e4e6e3",
+    "stone": "#c9c8c0"
+   },
+   "deepBars": true,
+   "bayWindows": [
+    {
+     "storeys": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "pattern": [
+      {
+       "w": 0
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 1.0,
+       "at": 0.05,
+       "h": 0.74,
+       "sill": 0.18
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0
+      }
+     ]
+    },
+    {
+     "storeys": [
+      0
+     ],
+     "pattern": [
+      {
+       "w": 0
+      },
+      {
+       "w": 0.93,
+       "at": -0.1,
+       "h": 0.66,
+       "sill": 0.03,
+       "door": true
+      },
+      {
+       "w": 0.93,
+       "at": -0.08,
+       "h": 0.66,
+       "sill": 0.03,
+       "door": true
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 1.5,
+       "at": 0.3,
+       "h": 0.66,
+       "sill": 0.03,
+       "door": true
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0
+      }
+     ]
+    }
+   ],
+   "loggias": {
+    "storeys": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "bays": [
+     1
+    ],
+    "w": 0.95,
+    "h": 0.8,
+    "sill": 0.15,
+    "deep": 0.55,
+    "rail": "solid",
+    "lights": 3,
+    "colour": "#5a6670",
+    "lining": "#8f8474"
+   },
+   "ground": "system",
+   "loggiaBands": [
+    {
+     "storeys": [
+      1,
+      1
+     ],
+     "bays": [
+      4,
+      5
+     ],
+     "sill": 0.16,
+     "head": 0.95,
+     "deep": 0.25,
+     "lights": 4,
+     "rail": "none",
+     "lining": "#a9a79f"
+    },
+    {
+     "storeys": [
+      2,
+      2
+     ],
+     "bays": [
+      4,
+      5
+     ],
+     "sill": 0.16,
+     "head": 0.95,
+     "deep": 0.25,
+     "lights": 4,
+     "rail": "none",
+     "lining": "#a9a79f"
+    },
+    {
+     "storeys": [
+      3,
+      3
+     ],
+     "bays": [
+      4,
+      5
+     ],
+     "sill": 0.16,
+     "head": 0.95,
+     "deep": 0.25,
+     "lights": 4,
+     "rail": "none",
+     "lining": "#a9a79f"
+    },
+    {
+     "storeys": [
+      4,
+      4
+     ],
+     "bays": [
+      4,
+      5
+     ],
+     "sill": 0.16,
+     "head": 0.95,
+     "deep": 0.25,
+     "lights": 4,
+     "rail": "none",
+     "lining": "#a9a79f"
+    },
+    {
+     "storeys": [
+      5,
+      5
+     ],
+     "bays": [
+      4,
+      5
+     ],
+     "sill": 0.16,
+     "head": 0.95,
+     "deep": 0.25,
+     "lights": 4,
+     "rail": "none",
+     "lining": "#a9a79f"
+    }
+   ],
+   "hand": [
+    "system",
+    "storeys",
+    "storeyFactors",
+    "baysPerStorey",
+    "windows",
+    "windowShape",
+    "sills",
+    "deepBars",
+    "bayWindows",
+    "loggias",
+    "ground",
+    "loggiaBands"
+   ]
+  },
+  {
+   "wallSurfaces": [
+    82
+   ],
+   "street": "Uiterwaardenstraat",
+   "system": "brick-bay-grid",
+   "storeys": 4,
+   "storeyFactors": [
+    2.95,
+    2.83,
+    2.83,
+    2.83
+   ],
+   "baysPerStorey": 13,
+   "windows": "cross",
+   "windowShape": {
+    "w": 0.9,
+    "h": 0.66,
+    "sill": 0.16
+   },
+   "palette": {
+    "brick": "#8f6e5a",
+    "frame": "#e4e6e3",
+    "stone": "#c9c8c0"
+   },
+   "deepBars": true,
+   "bayWindows": [
+    {
+     "storeys": [
+      0
+     ],
+     "pattern": [
+      {
+       "w": 0.6,
+       "at": 0.2
+      },
+      {
+       "w": 0.9
+      },
+      {
+       "w": 0.9
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 1.0,
+       "at": -0.1
+      },
+      {
+       "w": 0.5,
+       "at": 0.4,
+       "h": 0.75,
+       "sill": 0.02,
+       "door": true
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0.5,
+       "at": -0.23,
+       "h": 0.93,
+       "sill": 0.02
+      },
+      {
+       "w": 0.93,
+       "at": -0.05
+      },
+      {
+       "w": 0.9
+      },
+      {
+       "w": 0.9
+      },
+      {
+       "w": 0.62,
+       "at": 0.1
+      }
+     ]
+    },
+    {
+     "storeys": [
+      1,
+      2,
+      3
+     ],
+     "pattern": [
+      {
+       "w": 0.6,
+       "at": 0.2
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 1.0,
+       "at": -0.1
+      },
+      {
+       "w": 0.35,
+       "at": 0.4,
+       "h": 0.95,
+       "sill": 0.02
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0.5,
+       "at": -0.23,
+       "h": 0.93,
+       "sill": 0.02
+      },
+      {
+       "w": 0.93,
+       "at": -0.05
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0.62,
+       "at": 0.1
+      }
+     ]
+    }
+   ],
+   "balconies": {
+    "storeys": [
+     1,
+     2,
+     3
+    ],
+    "bays": [
+     1,
+     2,
+     10,
+     11
+    ],
+    "rail": "glass",
+    "colour": "#56636c",
+    "edge": "#a9aaa4",
+    "pane": "clearGlass",
+    "deep": 0.42
+   },
+   "renderPanels": [
+    {
+     "storeys": [
+      3,
+      3
+     ],
+     "bays": [
+      0,
+      5
+     ],
+     "colour": "#dfe5e4"
+    }
+   ],
+   "hand": [
+    "system",
+    "storeys",
+    "storeyFactors",
+    "baysPerStorey",
+    "windows",
+    "windowShape",
+    "deepBars",
+    "bayWindows",
+    "balconies",
+    "renderPanels"
+   ]
+  },
+  {
+   "wallSurfaces": [
+    26
+   ],
+   "system": "brick-bay-grid",
+   "storeys": 4,
+   "storeyFactors": [
+    2.95,
+    2.83,
+    2.83,
+    2.83
+   ],
+   "baysPerStorey": 4,
+   "windows": "cross",
+   "windowShape": {
+    "w": 0.9,
+    "h": 0.66,
+    "sill": 0.16
+   },
+   "palette": {
+    "brick": "#8f6e5a",
+    "frame": "#e4e6e3",
+    "stone": "#c9c8c0"
+   },
+   "deepBars": true,
+   "bayWindows": [
+    {
+     "storeys": [
+      0
+     ],
+     "pattern": [
+      {
+       "w": 0.75,
+       "at": -0.1,
+       "h": 0.62,
+       "sill": 0.2
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0.72,
+       "at": 0.38
+      },
+      {
+       "w": 0
+      }
+     ]
+    },
+    {
+     "storeys": [
+      1,
+      2
+     ],
+     "pattern": [
+      {
+       "w": 0.16,
+       "at": 0.3,
+       "h": 0.8,
+       "sill": 0.06
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0.72,
+       "at": 0.38
+      },
+      {
+       "w": 0
+      }
+     ]
+    },
+    {
+     "storeys": [
+      3
+     ],
+     "pattern": [
+      {
+       "w": 0
+      },
+      {
+       "w": 1.75,
+       "at": -0.45,
+       "h": 0.72,
+       "sill": 0.12
+      },
+      {
+       "w": 0.6,
+       "at": 0.38,
+       "h": 0.72,
+       "sill": 0.12
+      },
+      {
+       "w": 0
+      }
+     ]
+    }
+   ],
+   "stoneStoreys": [
+    3
+   ],
+   "hand": [
+    "system",
+    "storeys",
+    "storeyFactors",
+    "baysPerStorey",
+    "windows",
+    "windowShape",
+    "deepBars",
+    "bayWindows",
+    "stoneStoreys"
+   ]
+  },
+  {
+   "wallSurfaces": [
+    79
+   ],
+   "system": "brick-bay-grid",
+   "storeys": 4,
+   "storeyFactors": [
+    2.95,
+    2.83,
+    2.83,
+    2.83
+   ],
+   "baysPerStorey": 4,
+   "windows": "cross",
+   "windowShape": {
+    "w": 0.9,
+    "h": 0.66,
+    "sill": 0.16
+   },
+   "palette": {
+    "brick": "#8f6e5a",
+    "frame": "#e4e6e3",
+    "stone": "#c9c8c0"
+   },
+   "deepBars": true,
+   "bayWindows": [
+    {
+     "storeys": [
+      0
+     ],
+     "pattern": [
+      {
+       "w": 0
+      },
+      {
+       "w": 0.72,
+       "at": -0.3
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0.75,
+       "at": 0.1,
+       "h": 0.62,
+       "sill": 0.2
+      }
+     ]
+    },
+    {
+     "storeys": [
+      1,
+      2
+     ],
+     "pattern": [
+      {
+       "w": 0
+      },
+      {
+       "w": 0.72,
+       "at": -0.3
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0.16,
+       "at": -0.3,
+       "h": 0.8,
+       "sill": 0.06
+      }
+     ]
+    },
+    {
+     "storeys": [
+      3
+     ],
+     "pattern": [
+      {
+       "w": 0
+      },
+      {
+       "w": 0.6,
+       "at": -0.3,
+       "h": 0.72,
+       "sill": 0.12
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 1.75,
+       "at": -0.45,
+       "h": 0.72,
+       "sill": 0.12
+      }
+     ]
+    }
+   ],
+   "stoneStoreys": [
+    3
+   ],
+   "hand": [
+    "system",
+    "storeys",
+    "storeyFactors",
+    "baysPerStorey",
+    "windows",
+    "windowShape",
+    "deepBars",
+    "bayWindows",
+    "stoneStoreys"
+   ]
+  },
+  {
+   "wallSurfaces": [
+    100,
+    109,
+    96
+   ],
+   "system": "brick-bay-grid",
+   "storeys": 1,
+   "baysPerStorey": 8,
+   "windows": "three-light",
+   "windowShape": {
+    "w": 0.7,
+    "h": 0.62,
+    "sill": 0.12
+   },
+   "palette": {
+    "brick": "#e2e6e3",
+    "frame": "#dfe2df",
+    "stone": "#d5dad8"
+   },
+   "wallMaterial": "render",
+   "hand": [
+    "system",
+    "storeys",
+    "baysPerStorey",
+    "windows",
+    "windowShape",
+    "wallMaterial"
+   ]
+  }
+ ],
+ "otherWalls": "window-grid",
+ "palette": {
+  "brick": "#8f6e5a",
+  "frame": "#e4e6e3",
+  "stone": "#c9c8c0",
+  "door": "#4a545b"
+ },
+ "roof": {
+  "material": "bitumen"
+ },
+ "closedBands": true,
+ "shellRepair": true,
+ "shellClose": true,
+ "budgetTriangles": 30000,
+ "notes": [
+  "Hand-authored from the leaf-off 2017 crops (l16) for windows, balconies and brick colour, and the 2025 crops w02-185 and w03-185 for the tenants (ride note f80c544f: Happy Bodies takes about 28 m of a 95 m building, not the whole street). Bay positions measured on the crops."
+ ]
+}

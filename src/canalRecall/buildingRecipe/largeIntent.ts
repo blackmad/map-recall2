@@ -11,6 +11,7 @@ import {boxBalconyProblems} from '../blockBuilding/boxBalcony.ts';
 import {balconyBandsProblems} from '../blockBuilding/balconyBands.ts';
 import {stackedBlocksProblems} from '../blockBuilding/stackedBlocks.ts';
 import {signBoardsProblems} from '../blockBuilding/signBoards.ts';
+import {bowBalconyProblems} from '../blockBuilding/bowBalcony.ts';
 import {signsProblems, terracesProblems, wallLightsProblems} from '../blockBuilding/wallFeatures.ts';
 import {claddingProblems} from './claddingIntent.ts';
 import {wallFamilyProblems} from './wallFamily.ts';
@@ -27,7 +28,7 @@ import {residentialGroundProblems} from '../blockBuilding/residentialGround.ts';
 import {HOUSE_COMPONENT_KEYS, HOUSE_GROUNDS, hasHouseComponents, houseAsWall} from './houseComponents.ts';
 
 const COORDINATE_KEYS = /^(x|y|z|left|right|top|bottom|width|height|depth|offset|position|coordinates|ring|vertices|plane)(M)?$|M$/;
-const WALL_KEYS = ['wallSurfaces', 'street', 'mainSurface', 'system', 'storeys', 'alignWith', 'baysPerStorey', 'ground', 'windows', 'entrance', 'signage', 'garageDoors', 'garageBays', 'stringCourses', 'cornice', 'piers', 'balconies', 'blankStoreys', 'glazedStoreys', 'police', 'palette', 'arches', 'hoist', 'sills', 'frames', 'deepBars', 'nameBoards', 'crosses', 'curve', 'wallMaterial', 'tiltedBays', 'screen', 'stoneStoreys', 'brickStoreys', 'pilasters', 'lantern', 'gateways', 'hallDoors', 'windowShape', 'windowPattern', 'hand', 'hall', 'columns', 'wallSplit', 'arcade', 'glazing', 'courses', 'souterrain', 'spandrels', 'floorBands', 'groundFactor', 'shell', 'openBays', 'meshScreen', 'loggias', 'plinth', 'houses', 'dressings', 'windowGroup', 'storeyShapes', 'cladding', 'arcadePiers', 'windowBox', 'storeyFactors', 'gallery', 'mansard', 'signBoards', 'falseFront', 'sideLight', 'bayWindows', 'loggiaBands', 'groundPiers', 'boxBalconies', 'stackedBlocks', 'balconyBands', 'wallFamily', 'ribbonStoreys', 'signs', 'wallLights', 'terraces', 'residential', 'renderPanels', 'accentPanels', 'windowHeads', 'julietRails'];
+const WALL_KEYS = ['bowBalconies', 'wallSurfaces', 'street', 'mainSurface', 'system', 'storeys', 'alignWith', 'baysPerStorey', 'ground', 'windows', 'entrance', 'signage', 'garageDoors', 'garageBays', 'stringCourses', 'cornice', 'piers', 'balconies', 'blankStoreys', 'glazedStoreys', 'police', 'palette', 'arches', 'hoist', 'sills', 'frames', 'deepBars', 'nameBoards', 'crosses', 'curve', 'wallMaterial', 'tiltedBays', 'screen', 'stoneStoreys', 'brickStoreys', 'pilasters', 'lantern', 'gateways', 'hallDoors', 'windowShape', 'windowPattern', 'hand', 'hall', 'columns', 'wallSplit', 'arcade', 'glazing', 'courses', 'souterrain', 'spandrels', 'floorBands', 'groundFactor', 'shell', 'openBays', 'meshScreen', 'loggias', 'plinth', 'houses', 'dressings', 'windowGroup', 'storeyShapes', 'cladding', 'arcadePiers', 'windowBox', 'storeyFactors', 'gallery', 'mansard', 'signBoards', 'falseFront', 'sideLight', 'bayWindows', 'loggiaBands', 'groundPiers', 'boxBalconies', 'stackedBlocks', 'balconyBands', 'wallFamily', 'ribbonStoreys', 'signs', 'wallLights', 'terraces', 'residential', 'renderPanels', 'accentPanels', 'windowHeads', 'julietRails'];
 const HOUSE_KEYS = ['schemaVersion', 'kind', 'id', 'pandId', 'address', 'sources', 'walls', 'otherWalls', 'blankWalls', 'roofPlant', 'roof', 'palette', 'closedBands', 'layeredKit', 'shellRepair', 'shellClose', 'footprint', 'groundClamp', 'footprintParts', 'osmAliases', 'budgetTriangles', 'measured', 'draftedBy', 'crown', 'notes'];
 const SIGN_TEXT = /^[A-Za-z0-9&'. -]{1,60}$/;
 
@@ -207,6 +208,7 @@ export function validateLargeIntent(input: unknown): LargeBuildingIntent {
       if (w.system === 'curtain-wall' || w.system === 'glazed-hall') problems.push(`${at}.signBoards: on a wall with a face (not curtain-wall or glazed-hall)`);
     }
     bool(w.falseFront, `${at}.falseFront`);
+    if (w.bowBalconies !== undefined) problems.push(...bowBalconyProblems(w.bowBalconies, `${at}.bowBalconies`, typeof w.storeys === 'number' ? w.storeys : undefined));
     if (w.boxBalconies !== undefined) problems.push(...boxBalconyProblems(w.boxBalconies, `${at}.boxBalconies`, w.baysPerStorey, typeof w.storeys === 'number' ? w.storeys : undefined));
     if (w.balconyBands !== undefined) {
       problems.push(...balconyBandsProblems(w.balconyBands, `${at}.balconyBands`, typeof w.storeys === 'number' ? w.storeys : undefined, typeof w.baysPerStorey === 'number' ? w.baysPerStorey : undefined));
@@ -312,7 +314,10 @@ export function validateLargeIntent(input: unknown): LargeBuildingIntent {
     }
     if (w.hallDoors !== undefined) {
       const hd = w.hallDoors;
-      for (const k of Object.keys(hd)) if (!['bays', 'arch', 'lights', 'rows', 'h'].includes(k)) problems.push(`${at}.hallDoors.${k}: unknown field (bays, arch, lights, rows, h)`);
+      for (const k of Object.keys(hd)) if (!['bays', 'arch', 'lights', 'rows', 'h', 'w', 'at', 'frame'].includes(k)) problems.push(`${at}.hallDoors.${k}: unknown field (bays, arch, lights, rows, h, w, at, frame)`);
+      if (hd.w !== undefined && !(typeof hd.w === 'number' && hd.w >= 0.5 && hd.w <= 2)) problems.push(`${at}.hallDoors.w: 0.5..2 bays`);
+      if (hd.at !== undefined && !(typeof hd.at === 'number' && Math.abs(hd.at) <= 1 && hd.w !== undefined)) problems.push(`${at}.hallDoors.at: -1..1 bays, with w`);
+      if (hd.frame !== undefined && !(typeof hd.frame === 'string' && /^#[0-9a-f]{6}$/i.test(hd.frame))) problems.push(`${at}.hallDoors.frame: #rrggbb`);
       if (!Array.isArray(hd.bays) || !hd.bays.length) problems.push(`${at}.hallDoors.bays: list of bay indices`);
       else hd.bays.forEach(b => count(b, `${at}.hallDoors.bays`, 0, (w.baysPerStorey ?? 80) - 1));
       if (w.baysPerStorey === undefined) problems.push(`${at}.hallDoors.bays needs baysPerStorey`);
@@ -440,9 +445,11 @@ export function validateLargeIntent(input: unknown): LargeBuildingIntent {
       else list.forEach((e, k) => {
         const at2 = `${at}.bayWindows[${k}]`;
         for (const key of Object.keys(e ?? {})) if (!['storeys', 'pattern'].includes(key)) problems.push(`${at2}.${key}: unknown field (storeys, pattern)`);
+        // a stack of loggias or balconies in listed bays shares the storey when the pattern names every bay and leaves those bays empty (w 0)
+        const apart = (bays: number[] | undefined) => Array.isArray(bays) && Array.isArray(e?.pattern) && e.pattern.length === w.baysPerStorey && bays.every(b => e.pattern[b]?.w === 0);
         if (!Array.isArray(e?.storeys) || !e.storeys.length) problems.push(`${at2}.storeys: list of storeys (0 = ground)`);
         else e.storeys.forEach(q => { count(q, `${at2}.storeys`, 0, 39); if (seenSt.has(q)) problems.push(`${at2}.storeys: storey ${q} in two entries`); seenSt.add(q);
-          if (w.blankStoreys?.includes(q) || w.glazedStoreys?.includes(q) || w.loggias?.storeys?.includes(q) || w.plinth?.storeys?.includes(q) || (q === 0 && !w.plinth?.storeys && w.plinth) || w.windowGroup?.storeys?.includes(q) || w.storeyShapes?.some(x => x.storeys.includes(q)) || w.balconies?.storeys?.includes(q)) problems.push(`${at2}.storeys: storey ${q} is also blank, glazed, a loggia, plinth, balcony, grouped or shaped storey`);
+          if (w.blankStoreys?.includes(q) || w.glazedStoreys?.includes(q) || (w.loggias?.storeys?.includes(q) && !apart(w.loggias.bays)) || w.plinth?.storeys?.includes(q) || (q === 0 && !w.plinth?.storeys && w.plinth) || w.windowGroup?.storeys?.includes(q) || w.storeyShapes?.some(x => x.storeys.includes(q)) || (w.balconies?.storeys?.includes(q) && !apart(w.balconies.bays))) problems.push(`${at2}.storeys: storey ${q} is also blank, glazed, a loggia, plinth, balcony, grouped or shaped storey`);
           if (q === 0 && (w.hoist || w.gateways || w.hallDoors || w.souterrain || w.garageDoors || w.garageBays || (w.ground !== undefined && w.ground !== 'system'))) problems.push(`${at2}.storeys: the ground storey (0) only on a "system" ground without hoist, gateways, hallDoors, souterrain or garage doors`); });
         if (!Array.isArray(e?.pattern) || !e.pattern.length || e.pattern.length > 80) problems.push(`${at2}.pattern: 1..80 bays {w, at, h, sill, light}`);
         else e.pattern.forEach((b, j) => {
@@ -517,7 +524,8 @@ export function validateLargeIntent(input: unknown): LargeBuildingIntent {
     }
     if (w.groundPiers !== undefined) {
       const gp = w.groundPiers, at2 = `${at}.groundPiers`;
-      for (const key of Object.keys(gp ?? {})) if (!['every', 'first', 'w', 'colour', 'plinth'].includes(key)) problems.push(`${at2}.${key}: unknown field (every, first, w, colour, plinth)`);
+      if (gp?.h !== undefined && !(typeof gp.h === 'number' && gp.h >= 0.4 && gp.h <= 1)) problems.push(`${at2}.h: fraction of the ground storey 0.4..1`);
+      for (const key of Object.keys(gp ?? {})) if (!['every', 'first', 'w', 'h', 'colour', 'plinth'].includes(key)) problems.push(`${at2}.${key}: unknown field (every, first, w, colour, plinth)`);
       if (!(Number.isInteger(gp?.every) && gp.every >= 1 && gp.every <= 40)) problems.push(`${at2}.every: whole number of bays 1..40`);
       if (gp?.first !== undefined && !(Number.isInteger(gp.first) && gp.first >= 0 && gp.first <= 80)) problems.push(`${at2}.first: bay edge 0..80`);
       if (!(typeof gp?.w === 'number' && gp.w >= 0.03 && gp.w <= 0.6)) problems.push(`${at2}.w: fraction 0.03..0.6 of the bay`);

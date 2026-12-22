@@ -233,7 +233,9 @@ const glassBlock = (f: SystemFit): WinParams => ({ w: 0.62, h: 0.34, sill: 0.95,
  * white-framed panes, square-headed unless `arch` is given. Adjacent door bays read as one wide portal split by slim
  * piers of wall; the other ground bays keep the system's ground row (the side windows).
  */
-export interface HallDoors { bays: number[]; arch?: ArchKind; lights?: number; rows?: number; h?: number }
+export interface HallDoors { bays: number[]; arch?: ArchKind; lights?: number; rows?: number; h?: number;
+  /** width in bays (0.5..2, reaching over the wall of the next bay) and centre off the bay axis; absent: `HALL_DOOR.w` of the bay */ w?: number; at?: number;
+  /** the leaves' own frame slot (absent: the group's) */ frameSlot?: string }
 /** `archedSill`: arch.ts cuts an arched opening only clear of the wall's foot (a square one may trim its sill instead), so arched doors start 12 cm up. */
 export const HALL_DOOR = { w: 0.94, h: 0.78, sill: 0.02, archedSill: 0.12, lights: 2, rows: 4 };
 
@@ -414,10 +416,13 @@ export function largeSystem(name: LargeSystemName, f: SystemFit): System {
   // Glazed hall doors (De Hallen gables): white-framed glazed doors in the listed ground bays, the other bays keep the ground row.
   if (f.hallDoors && name !== 'blank') {
     const hd = f.hallDoors, every = Math.max(1, f.bays ?? 1, ...hd.bays.map(b => b + 1)), other = ground;
-    const door: Row = { kind: 'punched', win: { w: HALL_DOOR.w, h: hd.h ?? HALL_DOOR.h, sill: hd.arch ? HALL_DOOR.archedSill : HALL_DOOR.sill, mull: (hd.lights ?? HALL_DOOR.lights) - 1, rows: hd.rows ?? HALL_DOOR.rows, frameW: f.frames === false ? 0 : 0.07, frame: s.frame, glass: s.glass, sillSlot: null, ...(f.deepBars ? { barD: 0.035 } : {}), ...archFor(hd.arch, f) } };
+    const door: Row = { kind: 'punched', win: { w: HALL_DOOR.w, h: hd.h ?? HALL_DOOR.h, sill: hd.arch ? HALL_DOOR.archedSill : HALL_DOOR.sill, mull: (hd.lights ?? HALL_DOOR.lights) - 1, rows: hd.rows ?? HALL_DOOR.rows, frameW: f.frames === false ? 0 : 0.07, frame: hd.frameSlot ?? s.frame, glass: s.glass, sillSlot: null, ...(f.deepBars ? { barD: 0.035 } : {}), ...archFor(hd.arch, f) } };
+    // A door wider than its bay (the round arches of Eendrachtstraat 10-24): an explicit rectangle, as the per-bay windows.
+    const dh = f.lines[1] - f.lines[0], dw = (hd.w ?? 0) * f.pitchM, dc = f.pitchM * (0.5 + (hd.at ?? 0)), dv = door.win!.sill!;
+    const wide: Row | undefined = hd.w === undefined ? undefined : { kind: 'items', items: [[{ kind: 'win', u: [+(dc - dw / 2).toFixed(3), +(dc + dw / 2).toFixed(3)], v: [dv, +Math.min(dv + door.win!.h! * dh, dh - 0.1).toFixed(3)], win: door.win! }]] };
     // beside keepRow gateways the ground is already a per-bay cycle: index it by bay (cycles do not nest)
     const at = (k: number): Row => (f.gateways?.keepRow && other.cycle ? other.cycle[k % other.cycle.length] : other);
-    ground = { kind: 'wall', cycle: Array.from({ length: every }, (_, k) => (hd.bays.includes(k) ? door : at(k))) };
+    ground = { kind: 'wall', cycle: Array.from({ length: every }, (_, k) => (hd.bays.includes(k) ? wide ?? door : at(k))) };
   }
   // Tilted bay windows: a cycle per bay on the chosen storeys, the box frame replacing the sill.
   for (const tb of !f.tilted || name === 'blank' ? [] : Array.isArray(f.tilted) ? f.tilted : [f.tilted]) {
@@ -497,7 +502,9 @@ export function largeSystem(name: LargeSystemName, f: SystemFit): System {
   // Per-bay windows on chosen storeys: the storey's punched row becomes a cycle of `items` rows, one window per bay at its
   // own centre, width, height and sill (a wide window may reach into its neighbour's cell, as items are not clamped).
   for (const bw of name === 'blank' ? [] : f.bayWindows ?? []) for (const st of bw.storeys) {
-    const sh = st + 1 < f.lines.length ? f.lines[st + 1] - f.lines[st] : 0, under = st === 0 ? ground : rowOverrides[String(st)] ?? typical;
+    const sh = st + 1 < f.lines.length ? f.lines[st + 1] - f.lines[st] : 0, at = st === 0 ? ground : rowOverrides[String(st)] ?? typical;
+    // beside balconies in listed bays the storey is already a cycle: its balcony bays stay, the punched ones take the pattern
+    const beside = at.cycle?.some(r => r.kind === 'balcony') ? at.cycle : undefined, under = beside?.find(r => r.kind === 'punched') ?? at;
     if (sh <= 0 || under.kind !== 'punched' || !under.win || under.cycle) continue;
     const base = under.win, P = f.pitchM, { sash: baseSash, ...plain } = base;
     const hOf = (h: number | undefined) => (h !== undefined ? h * sh : base.h === undefined ? 0.6 * sh : base.h <= 1 ? base.h * sh : base.h);
@@ -510,7 +517,7 @@ export function largeSystem(name: LargeSystemName, f: SystemFit): System {
       const item: Item = { kind: 'win', u: [+(c - ww / 2).toFixed(3), +(c + ww / 2).toFixed(3)], v: [+lo.toFixed(3), +hi.toFixed(3)], win };
       return { kind: 'items', items: [[item]] };
     };
-    const cyc: Row = { kind: 'wall', cycle: bw.pattern.map(row) };
+    const cyc: Row = { kind: 'wall', cycle: !beside ? bw.pattern.map(row) : beside.map((r, k) => (r.kind === 'balcony' ? r : row(bw.pattern[k % bw.pattern.length]))) };
     if (st === 0) ground = cyc; else rowOverrides[String(st)] = cyc;
   }
   // Window trim (windowTrim.ts): hoods over and Juliet rails across the punched windows of the listed storeys (default

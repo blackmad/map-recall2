@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The long block on the Eendrachtstraat",
+      "text": "It was a dark brick house with one long gym in it. Now it is the real 1993 block, with corner towers, round arches, a stack of round balconies, and Happy Bodies and Vidvast each in their own half.",
+      "where": [
+        4.888165,
+        52.344617
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-eendrachtstraat-before.jpg",
+          "alt": "A plain dark red house with a row of gym windows",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-eendrachtstraat-after.jpg",
+          "alt": "A brick corner tower with wide white windows over a round arch",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Furniture back in shops with a bent front",
       "text": "Where a shop front bends a little, the room's back wall stood right behind the glass and hid everything in it. The room is there again.",
       "where": [

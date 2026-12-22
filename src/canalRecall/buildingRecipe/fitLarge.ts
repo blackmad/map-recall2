@@ -33,6 +33,7 @@ import type {SignBoardFit} from '../blockBuilding/signBoards.ts';
 import {TERRACE, type TerraceFit, type WallLightFit} from '../blockBuilding/wallFeatures.ts';
 import {fitGallery, type GalleryFit} from '../blockBuilding/gallery.ts';
 import {fitBoxBalconies, type BoxBalconyFit} from '../blockBuilding/boxBalcony.ts';
+import {fitBowBalconies, type BowBalconyFit} from '../blockBuilding/bowBalcony.ts';
 import {fitBalconyBands, type BalconyBandsFit} from '../blockBuilding/balconyBands.ts';
 import {fitStackedBlocks, type StackedBlocksFit} from '../blockBuilding/stackedBlocks.ts';
 import type {StoneDressings} from '../blockBuilding/dressings.ts';
@@ -141,6 +142,8 @@ export interface LargeGroupFit {
   gallery?: GalleryFit[];
   /** closed box balconies on scattered (storey, bay) cells of the main panel (intent `boxBalconies`, blockBuilding/boxBalcony.ts) */
   boxBalconies?: BoxBalconyFit;
+  /** a stack of round balconies on or beside the main panel (intent `bowBalconies`, blockBuilding/bowBalcony.ts) */
+  bowBalconies?: BowBalconyFit;
   /** continuous balcony slabs with parapets on listed storeys, over every panel of the group (intent `balconyBands`, blockBuilding/balconyBands.ts) */
   balconyBands?: BalconyBandsFit;
   /** stacked offset blocks and recessed balconies, storey by storey on the main panel (intent `stackedBlocks`, blockBuilding/stackedBlocks.ts) */
@@ -520,6 +523,8 @@ export function fitLarge(intent: LargeBuildingIntent, inputFacts: BuildingFacts)
       return {frame, spandrel, head};
     });
     const bandRail = (k: number) => { const c = w.loggiaBands?.[k]?.colour; if (!c) return slots.frame; const sl = `rail@lb${gi}k${k}`; palette[sl] = swatch(c); return sl; };
+    const hallFrame = w.hallDoors?.frame ? `frame@hd${gi}` : undefined;
+    if (hallFrame) palette[hallFrame] = swatch(w.hallDoors!.frame!);
     const boxFrame = w.windowBox?.frame ? `frame@wb${gi}` : undefined;
     if (boxFrame) palette[boxFrame] = swatch(w.windowBox!.frame!);
     const boxDeck = w.windowBox?.deck ? (w.windowBox.deck.colour ? `slab@wb${gi}` : slots.stone) : undefined;
@@ -594,7 +599,7 @@ export function fitLarge(intent: LargeBuildingIntent, inputFacts: BuildingFacts)
       ...(w.windowGroup ? {windowGroup: {count: w.windowGroup.count, gapM: r3((w.windowGroup.gap ?? 0.06) * pitchM), ...(w.windowGroup.storeys ? {storeys: [...w.windowGroup.storeys]} : {})}} : {}),
       ...(balconyRail ? {balconyRailSlot: balconyRail} : {}), ...(w.balconies?.deep !== undefined ? {balconyDeepM: r3(w.balconies.deep * (uppers[0] ?? st.heights[0]))} : {}), ...(w.balconies?.windows ? {balconyOnWindows: true} : {}), ...(w.balconies?.run ? {balconyRun: true} : {}), ...(w.balconies?.brick ? {balconyBrick: true} : {}),
       ...(balconyEdge ? {balconySlabSlot: balconyEdge} : {}), ...(balconyPane ? {balconyPaneSlot: balconyPane} : {}), ...(balconyPost ? {balconyPosts: {slot: balconyPost, w: r3((w.balconies!.posts!.w ?? 0.2 / pitchM) * pitchM)}} : {}),
-      ...(w.arches ? {arches: w.arches} : {}), ...(w.hoist ? {hoist: w.hoist, bays} : {}), ...(w.gateways ? {gateways: w.gateways, bays} : {}), ...(w.hallDoors ? {hallDoors: w.hallDoors, bays} : {}), ...(w.sills === false ? {sills: false} : {}), ...(w.frames === false ? {frames: false} : {}), ...(w.deepBars ? {deepBars: true} : {}), ...(w.tiltedBays ? {tilted: tiltFit(w.tiltedBays), bays} : {}), ...(w.screen ? {screen: true} : {}), ...(intent.layeredKit !== false ? {layered: true} : {}), ...(arcade ? {arcade} : {}),
+      ...(w.arches ? {arches: w.arches} : {}), ...(w.hoist ? {hoist: w.hoist, bays} : {}), ...(w.gateways ? {gateways: w.gateways, bays} : {}), ...(w.hallDoors ? {hallDoors: hallFrame ? {...w.hallDoors, frameSlot: hallFrame} : w.hallDoors, bays} : {}), ...(w.sills === false ? {sills: false} : {}), ...(w.frames === false ? {frames: false} : {}), ...(w.deepBars ? {deepBars: true} : {}), ...(w.tiltedBays ? {tilted: tiltFit(w.tiltedBays), bays} : {}), ...(w.screen ? {screen: true} : {}), ...(intent.layeredKit !== false ? {layered: true} : {}), ...(arcade ? {arcade} : {}),
       ...(w.glazing === 'panes' ? {paneSplit: true} : {}), ...(w.courses ? {courses: [...w.courses]} : {}), ...(w.souterrain ? {souterrain: w.souterrain} : {}), ...(w.openBays ? {openBays: w.openBays, bays} : {}),
       ...(w.plinth ? {plinth: {storeys: [...plinthStoreys], ...(w.plinth.bays ? {bays: [...w.plinth.bays]} : {}), lights: w.plinth.lights, sill: w.plinth.sill ?? PLINTH.sill, h: w.plinth.h ?? PLINTH.h, pier: w.plinth.pier ?? PLINTH.pier, transom: w.plinth.transom ?? PLINTH.transom}, bays} : {}),
       ...(w.windowHeads ? {windowHeads: fitWindowHeads(w.windowHeads, headSlot!)} : {}), ...(w.julietRails ? {julietRails: fitJulietRails(w.julietRails, julietSlot!)} : {}),
@@ -608,7 +613,7 @@ export function fitLarge(intent: LargeBuildingIntent, inputFacts: BuildingFacts)
           ...(b.open ? {open: {posts: b.open.posts ?? 0, postW: r3((b.open.postW ?? 0.1) * pitchM), ...(b.open.every ? {every: b.open.every} : {})}} : {}), ...(b.lip ? {lip: {h: r3(b.lip.h * h1), out: r3(b.lip.out * h1)}} : {}),
           ...(b.lining ? {lining: liningSlot(`${gi}b${k}`, b.lining)} : {})};
       })} : {}),
-      ...(w.groundPiers ? {groundPiers: {every: w.groundPiers.every, first: w.groundPiers.first ?? 0, w: r3(w.groundPiers.w * pitchM), out: 0.12, top: r3(st.heights[0]), slot: gpSlot!,
+      ...(w.groundPiers ? {groundPiers: {every: w.groundPiers.every, first: w.groundPiers.first ?? 0, w: r3(w.groundPiers.w * pitchM), out: 0.12, top: r3((w.groundPiers.h ?? 1) * st.heights[0]), slot: gpSlot!,
         ...(gpPlinth ? {plinth: {h: r3(w.groundPiers.plinth!.h * st.heights[0]), slot: gpPlinth}} : {})}} : {}),
       ...(w.ribbonStoreys ? {ribbonStoreys: w.ribbonStoreys.map((r, k) => ({storeys: r.storeys.filter(q => q < st.heights.length), ...(r.bays ? {bays: [...r.bays]} : {}), sill: r.sill, h: r.h, lights: r.lights,
         ...(r.rows ? {rows: [...r.rows]} : {}), ...(r.spandrel ? {spandrel: {h: r.spandrel.h, slot: ribbonSlots[k].spandrel!}} : {}), ...(r.head ? {head: {h: r.head.h, slot: ribbonSlots[k].head!}} : {}), frame: ribbonSlots[k].frame})), bays} : {}),
@@ -701,6 +706,7 @@ export function fitLarge(intent: LargeBuildingIntent, inputFacts: BuildingFacts)
       ...(w.falseFront ? {falseFront: {slot: cladSlot ?? slots.wall}} : {}),
       ...(w.ribbonStoreys ? {ribbonStoreys: w.ribbonStoreys.flatMap(r => r.storeys)} : {}),
       ...(w.renderPanels || w.accentPanels ? {facePanels: [...fitFacePanels(w.renderPanels ?? [], 'renderPanels', gi, palette), ...fitFacePanels(w.accentPanels ?? [], 'accentPanels', gi, palette)]} : {}),
+      ...(w.bowBalconies ? {bowBalconies: fitBowBalconies(w.bowBalconies, {slot: w.bowBalconies.colour ? (palette[`stone@bw${gi}`] = swatch(w.bowBalconies.colour), `stone@bw${gi}`) : slots.stone, railSlot: w.bowBalconies.rail ? (palette[`rail@bw${gi}`] = swatch(w.bowBalconies.rail), `rail@bw${gi}`) : slots.frame, wallSlot: slots.wall})} : {}),
       ...(w.boxBalconies ? {boxBalconies: fitBoxBalconies(w.boxBalconies, w.boxBalconies.colour ? (palette[`box@g${gi}`] = swatch(w.boxBalconies.colour), `box@g${gi}`) : slots.frame)} : {}),
       ...(w.balconyBands ? {balconyBands: fitBalconyBands(w.balconyBands, {slab: w.balconyBands.colour ? (palette[`slab@bb${gi}`] = swatch(w.balconyBands.colour), `slab@bb${gi}`) : slots.stone, rail: w.balconyBands.railColour ? (palette[`rail@bb${gi}`] = swatch(w.balconyBands.railColour), `rail@bb${gi}`) : slots.frame, glass: slots.glass})} : {}),
       ...(w.stackedBlocks ? {stackedBlocks: fitStackedBlocks(w.stackedBlocks, {wall: slots.wall, frame: slots.frame, glass: slots.glass, rail: (palette[`rail@sb${gi}`] = STACKED_BLOCK_RAIL, `rail@sb${gi}`)})} : {}),
