@@ -1354,7 +1354,7 @@ export class GamePresentationRuntime {
     }
 
     // The radar carries its own N. The rose is for the rides without it.
-    if (!rideHudOn() || !showMiniMap || !this._radarAvailable()) this.hud.drawCompass(ctx, this.camera);
+    if (!rideHudOn() || !this.showMiniMap || !this._radarAvailable()) this.hud.drawCompass(ctx, this.camera);
     if (showMiniMap) this._renderMinimap();
     this.vectorMap.setQuizQuietMap(!canShowPoiLabels(true, teaching));
     if (free) {
@@ -1423,7 +1423,8 @@ export class GamePresentationRuntime {
         : window.CanalRecallUi.scoreTally({ correct: this.quizCorrect, attempts: this.quizAttempts, points: this.quizPoints, gamey: this.gameyFeatures }) + streak,
       attempts: this.quizAttempts, rule: view.restrictionNote,
       // The start's "Ride toward X" repeats the goal card beside it; a delivery says it all on its ticket.
-      feedback: this._delivery || this.quizAttempts === 0 && view.destinationLabel && view.feedback.includes(view.destinationLabel) ? '' : view.feedback,
+      // While the question card is up it says the result itself.
+      feedback: this._delivery || this._prompt?.style.display === 'flex' ? '' : this.quizAttempts === 0 && view.destinationLabel && view.feedback.includes(view.destinationLabel) ? '' : view.feedback,
       goal,
     });
     const key = JSON.stringify(model);
