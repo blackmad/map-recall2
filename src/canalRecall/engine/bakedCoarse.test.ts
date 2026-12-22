@@ -7,6 +7,8 @@ import { BAKED_FADE_MS, BAKED_RELEASE_M, BakedCoarse, bakedBytesEnabled, bakedRe
 import { bakedCellArrays } from '../world/bakedCellArrays.js';
 import { NO_BID, shellOrigin, type ShellMesh } from '../world/shellMesh.js';
 import { cellBounds } from '../world/cellGrid.js';
+import { placeShell, type ShellCellData } from '../world/worldCells.js';
+import { boundingSphereOf } from '../geometryBounds.js';
 
 const centre = (() => { const [w, s, e, n] = cellBounds(0, 0); return [(w + e) / 2, (s + n) / 2] as const; })();
 const grid: string[] = [];
@@ -588,4 +590,20 @@ test('BakedCoarse.previewCovers answers what plan then covers, and plans nothing
     assert.deepEqual(ask.map(preview), ask.map(c => baked.covers(c)));
     await settle();
   }
+});
+
+test('the worker places an exact cell in the metres the install used to work out, and measures its sphere', () => {
+  const key = '3_-2', [ox, oy] = bakedCellOrigin(key), local = Float32Array.from({ length: 90 }, (_, i) => Math.fround(Math.sin(i * 7.1) * 500));
+  const here = Float32Array.from(local); for (let k = 0; k < here.length; k += 3) { here[k] += ox; here[k + 1] += oy; }
+  const shell = { key, positions: Float32Array.from(local), positionUnit: 1 } as unknown as ShellCellData;
+  placeShell(shell);
+  assert.equal(shell.placed, true);
+  assert.deepEqual(shell.positions, here);
+  assert.deepEqual(shell.sphere, boundingSphereOf(here));
+  // A far cell on the decimetre grid keeps its own frame: the mesh carries the origin and the unit.
+  const grid = Int16Array.from([0, 0, 0, 10, 20, 30, -5, 7, 9]), far = { key, positions: grid.slice(), positionUnit: 0.1 } as unknown as ShellCellData;
+  placeShell(far);
+  assert.equal(far.placed, undefined);
+  assert.deepEqual(far.positions, grid);
+  assert.deepEqual(far.sphere, boundingSphereOf(grid));
 });

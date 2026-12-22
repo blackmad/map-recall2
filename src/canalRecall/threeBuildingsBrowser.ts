@@ -1537,7 +1537,7 @@ export class ThreeBuildings {
         this.bakedEntries.set(entry.key, entry);
         entry.mesh.visible = this.visible;
         if (this.lit) { entry.mesh.receiveShadow = true; entry.mesh.customDepthMaterial = this.depthMaterial; }
-        this.applyHidden(entry, new Set(entry.ranges.keys()));
+        this.applyHidden(entry, null);
         const slots = entry.mesh.geometry.getAttribute('swapSlot');
         if (slots?.array) {
           let touched = false;
@@ -2097,7 +2097,7 @@ export class ThreeBuildings {
     this.boatNearTiles = nearBoatsOn() && houseboatPartsOn() ? houseboatsByTile(boats, NEAR_BOAT_ZOOM) : new Map();
     this.nearBoatKeys = new Set();
     this.boatIds = new Set(boats.map(b => b.id));
-    for (const entry of this.bakedEntries.values()) this.applyHidden(entry, new Set(entry.ranges.keys()));
+    for (const entry of this.bakedEntries.values()) this.applyHidden(entry, null);
     for (const key of [...this.chunks.keys(), ...this.inflight.keys()]) if (key.startsWith(BOAT_PREFIX)) {
       this.dropChunk(key);
       this.inflight.delete(key);
@@ -2636,11 +2636,12 @@ export class ThreeBuildings {
     this.map.triggerRepaint();
   }
 
-  private applyHidden(entry: { mesh: any; ranges: Map<string, { start: number; count: number }> }, ids: Set<string>): void {
+  private applyHidden(entry: { mesh: any; ranges: Map<string, { start: number; count: number }> }, ids: ReadonlySet<string> | null): void {
     if (!entry.mesh) return;
     const attribute = entry.mesh.geometry.getAttribute('hidden');
     let touched = false;
-    for (const id0 of ids) for (const id of paneBase(id0) !== null || modelFrontBase(id0) !== null ? [id0] : [id0, id0 + PANE_SUFFIX, id0 + CELL_PANE_SUFFIX, id0 + MODEL_FRONT_SUFFIX, id0 + RETAIL_BAY_SUFFIX, ...tilePanesOf(entry.ranges, id0)]) {
+    // null: every range by its own key, so the names derived from a building's id need no looking up.
+    for (const id0 of ids ?? entry.ranges.keys()) for (const id of !ids || paneBase(id0) !== null || modelFrontBase(id0) !== null ? [id0] : [id0, id0 + PANE_SUFFIX, id0 + CELL_PANE_SUFFIX, id0 + MODEL_FRONT_SUFFIX, id0 + RETAIL_BAY_SUFFIX, ...tilePanesOf(entry.ranges, id0)]) {
       const range = entry.ranges.get(id);
       if (!range) continue;
       // Lane shop-interiors (`?modelFronts=1`, modelFronts.ts): a bespoke model's shop board (`<id>:front`) draws only while
