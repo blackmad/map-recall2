@@ -550,6 +550,8 @@ export class BatchCull {
    * is the per-instance test's, exactly: a segment's sphere holds each of its instance spheres.
    */
   bySegment = true;
+  /** The view the kept set was last proved for with CULL_SLACK_M to spare: while the view stays within it, nothing is tested. */
+  readonly rest = new ViewRest();
   constructor(private readonly THREE: any, readonly batch: GroupBatch, private readonly make: (cap: number, fades: Float32Array | null) => any, private readonly castShadow: boolean, private shadowGeometry: any) {
     this.mesh = null;
     this.rebuildMeshes();
@@ -612,6 +614,7 @@ export class BatchCull {
     } else if (changed) b.takeDirty();
     frustum.setFromProjectionMatrix(clipFromLocal);
     const planes = frustum.planes, segs = this.bySegment ? b.segs : null, flags = this.keptFlags;
+    if (!changed && this.keptCount >= 0 && this.rest.holds(planes, now)) return false;
     let needed = 0, missing = false;
     if (segs) {
       let at = 0;
@@ -632,7 +635,10 @@ export class BatchCull {
     }
     this.stats.needed = needed;
     const bloated = this.keptCount > CULL_SHRINK * Math.max(needed, 16) && now - this.shrinkAt > 1000;
-    if (this.keptCount >= 0 && !missing && !bloated && !changed) return false;
+    if (this.keptCount >= 0 && !missing && !bloated && !changed) {
+      this.rest.set(planes, segs && this.keepsWithin(planes, segs, CULL_SLACK_M) ? segs : null, CULL_SLACK_M, now);
+      return false;
+    }
     this.seenVersion = b.version;
     this.shrinkAt = now;
     const m = this.mesh.instanceMatrix.array as Float32Array, c = this.mesh.instanceColor.array as Float32Array;
@@ -662,10 +668,64 @@ export class BatchCull {
         at = end;
       }
     } else for (let i = 0; i < n; i++) one(i);
+    this.rest.set(planes, segs, CULL_MARGIN, now);
     this.keptCount = k; this.mesh.count = k; this.stats.kept = k; this.stats.uploads++;
     upload(this.mesh.instanceMatrix, k * 16);
     upload(this.mesh.instanceColor, k * 3);
     if (fa) upload(fa, k);
+    return true;
+  }
+  /** Whether the kept set holds every instance the view grown by `slack` meets. */
+  private keepsWithin(planes: any[], segs: readonly BatchSeg[], slack: number): boolean {
+    const s = this.batch.spheres, flags = this.keptFlags;
+    let at = 0;
+    for (const sg of segs) {
+      const end = at + sg.count, side = segSide(planes, sg, slack);
+      if (side >= 0) for (let i = at; i < end; i++) if (!flags[i] && (side > 0 || meets(planes, s[4 * i], s[4 * i + 1], s[4 * i + 2], s[4 * i + 3] + slack))) return false;
+      at = end;
+    }
+    return true;
+  }
+}
+
+/** What a kept set must have to spare before the cull stops testing it, metres. Half the margin it is chosen with. */
+export const CULL_SLACK_M = CULL_MARGIN / 2;
+/** However still the view, the kept set is tested again after this long (it may have grown far bigger than needed). */
+export const CULL_REST_MS = 1000;
+
+/**
+ * A view a kept set was proved for with some metres to spare, and how far later views may move from it. Every frame of a
+ * ride tested thousands of instances only to find the set still good. A plane's distance to any point of the batch
+ * differs from the proved view's by at most `|n - n0| R + |(n - n0) C + d - d0|` over the ball (C, R) that holds the
+ * batch; while that is within the spare metres for all six planes, no instance can be missing.
+ */
+export class ViewRest {
+  private readonly planes = new Float64Array(24);
+  private cx = 0; private cy = 0; private cz = 0; private r = 0;
+  private slack = 0;
+  private until = -Infinity;
+  /** `segs` null: nothing is proved. */
+  set(planes: any[], segs: readonly BatchSeg[] | null, slack: number, now: number): void {
+    this.until = -Infinity;
+    if (!segs || !segs.length) return;
+    let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;
+    for (const g of segs) {
+      if (!(g.r >= 0)) return;
+      x0 = Math.min(x0, g.cx - g.r); y0 = Math.min(y0, g.cy - g.r); z0 = Math.min(z0, g.cz - g.r);
+      x1 = Math.max(x1, g.cx + g.r); y1 = Math.max(y1, g.cy + g.r); z1 = Math.max(z1, g.cz + g.r);
+    }
+    this.cx = (x0 + x1) / 2; this.cy = (y0 + y1) / 2; this.cz = (z0 + z1) / 2; this.r = Math.hypot(x1 - x0, y1 - y0, z1 - z0) / 2;
+    for (let p = 0; p < 6; p++) { const n = planes[p].normal; this.planes[4 * p] = n.x; this.planes[4 * p + 1] = n.y; this.planes[4 * p + 2] = n.z; this.planes[4 * p + 3] = planes[p].constant; }
+    this.slack = slack; this.until = now + CULL_REST_MS;
+  }
+  holds(planes: any[], now: number): boolean {
+    if (!(now < this.until)) return false;
+    const q = this.planes;
+    for (let p = 0; p < 6; p++) {
+      const n = planes[p].normal, dx = n.x - q[4 * p], dy = n.y - q[4 * p + 1], dz = n.z - q[4 * p + 2];
+      const gain = dx * this.cx + dy * this.cy + dz * this.cz + planes[p].constant - q[4 * p + 3] + Math.sqrt(dx * dx + dy * dy + dz * dz) * this.r;
+      if (!(gain <= this.slack - 1e-3)) return false;
+    }
     return true;
   }
 }

@@ -1155,7 +1155,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
       - The other `--real` settings: his ride-5 route, start from spawn, stops, his viewport and cruise speed.
       - Still different: no landing hand-off, and about 0.6x his frames ≥34 ms (his Mac was loaded).
     - **Hand-off cap: unsettled** (no hand-off from spawn). **Redetail swap:** about 1 ms a crossing at this load, and David at zoom about 19 doesn't cross z18, so his 229 and 153 ms hooks were probably not crossings.
-    - **Leading tree cost now:** the trees `beforeRender` hook, about 1.05 ms every frame, about 3.4 s a minute.
+    - **Leading tree cost now:** the trees `beforeRender` hook, about 1.05 ms every frame, about 3.4 s a minute. (2026-12-22: median down to about a sixth in the bench, HISTORY "the kept set rests"; not timed on a ride.)
       - It is the cells sync over a need-box out to the horizon plus per-batch culls over about 27 k instances.
       - Rare 135–277 ms spikes come from `cells-sync-evict` and `hook-cull:wood`.
       - Next lane: cap tree reach by distance from the eye, and make the scan incremental.
