@@ -2,14 +2,17 @@
 
 ## Arrivals cost the frame less: landmarks, street fronts, baked city cells (2026-12-22)
 
-Three things that arrive during a ride each held one frame. Same results, less work in the frame (4-core cloud, null GPU, one run each at the Dam):
+Four things that arrive during a ride each held one frame. Same results, less work in the frame (4-core cloud, null GPU, one run each at the Dam):
 
 - **A baked city cell** (`bakedCoarse.ts` installNow), longest 89 to 20 ms: the worker that decodes the cell now also moves it to its place and
   measures its bounding sphere (`worldCells.ts` placeShell), and an arriving cell's hidden flags are set from its own list instead of looking up
   six names a building. Positions, flags and spheres of all six cells at the Dam are byte-identical.
+  On the one-minute ride of `free-ride-hitches.mjs --real`, two runs each: `baked-install` longest 88 and 80 to 5 and 9 ms, in total 520 and 505 to 35 and 66 ms.
 - **A landmark model** (`_add`), longest 57 to about 8 ms: its fade-in programs link one a task instead of all in the arrival's frame
   (`DissolveWarmth.warmUp`; such a model still appears in one step, as before), and the building of the current destination is searched for only
   when the resident houses have changed.
+- **House outlines for the view from high up** (`overviewFootprints.ts`), 20 to 70 ms a delivery: sorted by tile only once the camera is high enough
+  to draw them, one streamed tile a frame.
 - **A modelled street front** (`_applyChunkPandBases`), 74 to 36 ms: vertex heights are worked out once per mesh; positions hash the same.
 
 ## Phones build the rider's street first, and once (2026-12-22)
