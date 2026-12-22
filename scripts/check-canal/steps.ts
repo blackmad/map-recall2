@@ -279,6 +279,9 @@ export function steps(parts: readonly Part[], options: StepOptions): Step[] {
     if (part === 'joins') {
       // Shards inside one process tree, merged before the pins and the ratchet are judged (check-rail-joins.ts).
       add('joins', 'check:rail-joins', railJoinJobs > 1 ? { name: `check:rail-joins [${railJoinJobs} shards]`, args: [`--jobs=${railJoinJobs}`], slots: railJoinJobs } : {});
+      // The panel cells of the ground survey (~2 min on 4 cores); every cell runs nightly (nightly-driving.yml). Here and
+      // not in part ground, which is near its time cap.
+      add('joins', 'check:ground-counters', { args: [`--jobs=${railJoinJobs}`], slots: railJoinJobs });
     }
   }
   return out;

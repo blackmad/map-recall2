@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## The ground against the city survey, and counters that only fall (2026-12-22)
+
+- **Why:** ground faults were found by David riding past them. `npm run ground:survey` lays every built ground cell and the survey (BGT) it was built from on one
+  0.5 m raster, seen from above with the water cut and draw ranks of the game (`ownGround/groundSurvey.ts`), and writes numbers, the worst places with
+  coordinates, and maps (survey | drawn | faults, plus PDOK's photo with `--aerial`). `--district=sneevlietweg` takes 1.5 min, the city 37 min on 4 cores.
+- **The city, 291 cells, 158 km2 surveyed (on PR 584):** 0.29 % is drawn as another surface (455,000 m2; road 0.70 %, cycle path 0.55 %, footway 0.45 %, water 0.27 %).
+  Bridge without its deck 131,700 m2, paving on slopes over 12 degrees 290,500 m2, layers cutting through each other 344,300 m2, 103 streets blocked under a deck.
+- **Counters:** `npm run check:ground-counters` holds a ceiling for each of the five per cell (`check-ground-counters.known.json`). Pull requests check 7 panel cells
+  (about 2 min, part joins); `nightly-driving.yml` checks all. `--update` lowers ceilings and never raises one. Tried on a known fault: with the measured decks off,
+  cell 2_-4 fails on three counts.
+- **What the photos taught (first run, 1.2 km2 "wrong"):** ground extracts overlap roads and water, and in the largest places the photo sides with what is drawn: listed
+  as "two extracts overlap", not counted. A track bed on surveyed gravel is right. Raised car parks are roofs. Each cell gets its own store: 5 of 291 cells
+  came out up to 33 m2 different with the cells their store had built before.
+- **The infrared photo is useless for "paved on grass"**: it is a summer one and street trees read as grass. The spring RGB photo separates them.
+- **Limit:** some steep paving is real (tiled abutment slopes, 52.33921,4.83099; rubble heaps in Westpoort, 52.40362,4.796823). The count is a ceiling, not a target of zero.
+
 ## Decks for bridges that lay on the street they cross (2026-12-22)
 
 - **Fault (David: "How do we still have missing viaducts"):** 741 bridge ways, 18.6 km, were drawn lying on the street under them; most are in no crossing record.
