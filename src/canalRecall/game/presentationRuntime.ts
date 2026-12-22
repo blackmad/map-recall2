@@ -439,24 +439,18 @@ export class GamePresentationRuntime {
     ctx.fill();
     ctx.stroke();
 
-    const tag = 'YOU';
-    ctx.font = `800 12px ${surface.fontPlaque}`;
-    const tagWidth = ctx.measureText(tag).width + 16;
-    const tagRect = { x: Math.round(here.x - tagWidth / 2), y: Math.round(here.y - 38), width: tagWidth, height: 20 };
-    this.hud.paperCard(ctx, tagRect, { solid: true, radius: 6 });
-    ctx.fillStyle = surface.ink;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(tag, here.x, tagRect.y + 11);
+    drawMapTag(ctx, { x: here.x, y: here.y - 32, text: tr('ride.you'), maxWidth: 120, within: CANVAS_W });
 
     // Skip affordance where the stick will be (it is not drawn yet), or in
     // the desktop controls-hint slot, which yields to it.
     const layout = this._hudRects();
     const hintY = layout.dpad ? layout.dpad.cy : CANVAS_H - 28;
-    const hint = layout.mode === 'compact' ? 'tap to start riding' : 'press any key to start';
-    ctx.font = `600 12px ${surface.fontUi}`;
+    const hint = tr(layout.mode === 'compact' ? 'ride.tapToStart' : 'ride.keyToStart');
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = `500 14px ${surface.fontUi}`;
     const hintWidth = ctx.measureText(hint).width + 24;
-    this.hud.paperCard(ctx, { x: Math.round(CANVAS_W / 2 - hintWidth / 2), y: hintY - 12, width: hintWidth, height: 24 }, { radius: 9 });
+    this.hud.paperCard(ctx, { x: Math.round(CANVAS_W / 2 - hintWidth / 2), y: hintY - 16, width: hintWidth, height: 32 }, { radius: 6 });
     ctx.fillStyle = surface.inkMuted;
     ctx.fillText(hint, CANVAS_W / 2, hintY + 1);
     ctx.restore();
@@ -1134,7 +1128,8 @@ export class GamePresentationRuntime {
     }
     this.track.placeStartTag = (centreX, defaultCentreY, pill) => startTagCentreY(centreX, defaultCentreY, pill, vehicleBox);
     // The tag marks where the ride begins; once under way it only floats (d18eca).
-    this.track.startTagGone = !(this._startTagLatch ||= new StartTagLatch()).visible(this.track.startPoint, player, this.quizAttempts > 0 || !!this.quizPromptName, PIXELS_PER_METER);
+    // The start flight says "You" at the same spot.
+    this.track.startTagGone = !!this._intro || !(this._startTagLatch ||= new StartTagLatch()).visible(this.track.startPoint, player, this.quizAttempts > 0 || !!this.quizPromptName, PIXELS_PER_METER);
 
 
     // Streets stay named on the map once you have been told the name, in the

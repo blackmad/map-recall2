@@ -3,6 +3,23 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The map at the start of a ride is back",
+      "text": "A ride opens with a look at the city from above, with you and your destination on it. On a computer that map was an empty blue screen for any ride longer than about a kilometre. It shows the streets and canals again.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-start-map-before.jpg",
+          "alt": "The start of a ride: two markers on an empty pale blue screen",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-start-map-after.jpg",
+          "alt": "The same start with the canals and streets of the city under the two markers",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Cards and buttons that match",
       "text": "The pause screen, help, settings, the arrival card and the cards about places you pass are now made from the same pieces: one style of card, one copper button for the next step, plain buttons for the rest, and a blue sign for every street or neighbourhood name. The pause screen has a proper Resume button, and the place cards have \"Read more\" instead of a row of labels.",
       "images": [

@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## The start map was inside its own haze (2026-12-22)
+
+The start flight looks straight down from up to 4 km. The draw limit (`engine/drawLimit.ts`) makes the haze opaque at 2.8 km of eye distance unless
+the view is "aerial", and that test asks for a horizon, which a flat view has not. So every desktop ride over about 1 km opened on plain blue (a
+phone, which draws no haze here, did not). `highView` now gives any eye that stands far from its subject the limit of the air, and the ramp always
+starts past the view's corners. Found by playing; tests did not see it because the flight is off under `navigator.webdriver`
+(`window.__canalRecallForceIntro = true` turns it on). The flight's own words are paper tags in the player's language.
+
 ## One set of pieces for every card and button (2026-12-22)
 
 David: the UI "still feels inconsistent overall". Photographs of every state of a ride showed three copper buttons (riveted, gradient, flat), four
