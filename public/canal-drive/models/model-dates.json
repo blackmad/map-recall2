@@ -13686,6 +13686,21 @@
       "version": "9f17e38d9bcd4c47",
       "dateSource": "asset-update"
     },
+    "weteringschans-165": {
+      "updatedAt": "2026-12-22T17:46:34.143Z",
+      "version": "19c7a089b8f88f39",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-165.lod1": {
+      "updatedAt": "2026-12-22T18:19:09.000Z",
+      "version": "108851eddca7f2a8",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-165.lod2": {
+      "updatedAt": "2026-12-22T18:19:09.000Z",
+      "version": "b244f33d16fc1774",
+      "dateSource": "asset-update"
+    },
     "weteringschans-corner-office": {
       "updatedAt": "2026-11-06T23:36:15.505Z",
       "version": "f610c7dd12f32de1",

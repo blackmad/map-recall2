@@ -3567,6 +3567,17 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     red: {slot: 'door', measured: '#6b3a2e', why: 'red-brown door of 38-40'},
     glass: {slot: 'glass', why: 'sash and shop glazing'},
   },
+  // Weteringschans 165: crops w01-6, w02-186, w03-186 of weteringschans-165-inventory.json
+  'weteringschans-165': {
+    stone: {slot: 'paint', measured: '#d6dee3', why: 'palette name only: the white enamelled steel panels (w02-186 and the 2025-07 views: cool off-white)'},
+    concrete: {slot: 'paint', measured: '#aab0b3', why: 'palette name only: panel joints, roof edge, louvres and phone masts'},
+    sandstone: {slot: 'paint', measured: '#34393c', why: 'palette name only: the dark steel of the ground floor'},
+    copper: {slot: 'paint', measured: '#4a5054', why: 'palette name only: the ground floor posts, frames and doors'},
+    gold: {slot: 'paint', measured: '#b7b3a6', why: 'palette name only: the bare concrete foot in the canal and the planter'},
+    green: {slot: 'paint', measured: '#5f8a44', why: 'the planting in front of the print shop'},
+    slate: {slot: 'bitumen', measured: '#6c6f70', why: 'flat roofs'},
+    glass: {slot: 'glass', why: 'windows'},
+  },
   // De Opgang (Boven 't Y): crops w01-34, w02-124 and w04 of de-opgang-inventory.json
   'de-opgang': {
     brick: {slot: 'brick', measured: '#7a4033', why: 'the red-brown brick of the flats and the car park base (w04 sunless #7a4438, w02-124 dusk #4a2820)'},

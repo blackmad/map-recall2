@@ -344051,6 +344051,158 @@
         "bytes": 32480,
         "triangles": 1500
       }
+    },
+    "weteringschans-165": {
+      "id": "weteringschans-165",
+      "name": "Weteringschans 165",
+      "modelUrl": "./models/weteringschans-165.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012168275"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.89168082,
+          52.35975602
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 52.6,
+        "widthMetres": 24
+      },
+      "surveyed": {
+        "anchor": [
+          4.89168082,
+          52.35975602
+        ],
+        "northOffsetDegrees": -0.393,
+        "source": "Vertex average of the BAG 0363100012168275 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the 3DBAG ground 1.12 m NAP (scripts/landmarks/weteringschans-165-footprints.json, written by sarphati-plaza-prepare.ts --id=weteringschans-165 --pand=0363100012168275). Roof heights from the 3DBAG LoD2.2 roof parts (CC BY 4.0). Fronts measured on Gemeente Amsterdam panoramas (CC BY 4.0), per wall in scripts/landmarks/weteringschans-165-inventory.json. North offset -0.393: RD grid north against true north here."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 19.6,
+      "bagYear": 1982,
+      "materialOverrides": {
+        "stone": "#d6dee3",
+        "frame": "#e9ecee",
+        "concrete": "#aab0b3",
+        "sandstone": "#34393c",
+        "copper": "#4a5054",
+        "gold": "#b7b3a6",
+        "green": "#5f8a44",
+        "slate": "#6c6f70",
+        "glass": "#3d4b57"
+      },
+      "attribution": {
+        "title": "Weteringschans 165 (1982)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012168275",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): white steel panels, bands of windows with rounded upper corners, the dark glazed ground floor and the canal side; read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). Names are the trademarks of their owners, drawn as the building carries them. No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.89213521,
+              52.35982228
+            ],
+            [
+              4.89138093,
+              52.3598687
+            ],
+            [
+              4.89137531,
+              52.35983369
+            ],
+            [
+              4.89137321,
+              52.35982064
+            ],
+            [
+              4.89136918,
+              52.3597955
+            ],
+            [
+              4.8913633,
+              52.35975898
+            ],
+            [
+              4.89135425,
+              52.35970264
+            ],
+            [
+              4.8914428,
+              52.3596977
+            ],
+            [
+              4.89202467,
+              52.35966138
+            ],
+            [
+              4.89210969,
+              52.35965615
+            ],
+            [
+              4.8921157,
+              52.35969527
+            ],
+            [
+              4.89212554,
+              52.35975933
+            ],
+            [
+              4.89213521,
+              52.35982228
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -22.283275604248047,
+          0,
+          -13.17374038696289
+        ],
+        "max": [
+          31.162960052490234,
+          19.5,
+          11.352466583251953
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.89168082,
+          52.35975602
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.60699999999997,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 53.44623565673828,
+        "heightMetres": 19.5,
+        "depthMetres": 24.526206970214844,
+        "depthCoverage": 1.0219252904256184
+      },
+      "triangles": 7310,
+      "bytes": 115604,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "19c7a089b8f88f39",
+        "buildVersion": 2,
+        "bytes": 46272,
+        "triangles": 2250
+      },
+      "lod2": {
+        "sourceHash": "19c7a089b8f88f39",
+        "buildVersion": 6,
+        "bytes": 18028,
+        "triangles": 734
+      }
     }
   }
 }

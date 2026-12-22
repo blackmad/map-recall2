@@ -12243,5 +12243,17 @@
    "bytes": 32480,
    "triangles": 1500
   }
+ },
+ "weteringschans-165": {
+  "sourceHash": "19c7a089b8f88f39",
+  "buildVersion": 2,
+  "bytes": 46272,
+  "triangles": 2250,
+  "lod2": {
+   "sourceHash": "19c7a089b8f88f39",
+   "buildVersion": 6,
+   "bytes": 18028,
+   "triangles": 734
+  }
  }
 }

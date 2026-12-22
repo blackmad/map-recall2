@@ -30,8 +30,8 @@ export function applyNoteFixes(ext: Ext, fixes: readonly NoteFix[]): string[] {
       const own = ext.units?.[p]?.find(u => u[0] === t && (u[5] ?? '') === f.row!.word);
       const at: [number, number] = f.row.at ?? (own ? [(own[1] + own[3]) / 2, (own[2] + own[4]) / 2] : [old![1], old![2]]);
       ext.buildings[p] = [t, at[0], at[1], f.row.word];
-      // A chain row ('@key') is named by its chain, never by `names` (no chain pand carries one).
-      if (f.row.word.startsWith('@')) delete ext.names?.[p]; else (ext.names ??= {})[p] = f.row.word;
+      // A chain row ('@key', or a chain template with no word) is named by its chain, never by `names` (no chain pand carries one).
+      if (!f.row.word || f.row.word.startsWith('@')) delete ext.names?.[p]; else (ext.names ??= {})[p] = f.row.word;
       if (!f.refine) delete ext.refine?.[p];
       delete ext.trade?.[p];
     }

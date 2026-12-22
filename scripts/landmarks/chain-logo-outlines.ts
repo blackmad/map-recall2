@@ -6,7 +6,7 @@
  * Reads the flat logo drawings the shopfronts already use (data/retail-ground/chain-logos, sources in chain-logo-sources*.json),
  * walks the edge of the wanted ink and simplifies it. Shapes are in logo widths: x 0..1 to the right, y up from the baseline
  * of the ink's box. `rings[0]` of a shape is its outline, the rest are its holes.
- * `WORDS` are plain sans names on the building itself, drawn from the installed Inter font.
+ * `WORDS` are plain sans names on the building itself, drawn from an installed font (Inter unless named).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -24,7 +24,7 @@ const LOGOS: Record<string, {file: string; ink: (r: number, g: number, b: number
   kfc: {file: 'kfc.png', ink: () => true},
 };
 
-const WORDS: Record<string, string> = {'de-opgang': 'De Opgang', passage: 'Passage'};
+const WORDS: Record<string, string | {text: string; font: string}> = {'de-opgang': 'De Opgang', passage: 'Passage', wework: {text: 'wework', font: 'DejaVu Serif'}};
 
 const area = (r: Pt[]) => r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2;
 export function inside(p: Pt, r: Pt[]): boolean {
@@ -64,8 +64,8 @@ export function traceRings(on: (x: number, y: number) => boolean, w: number, h: 
 }
 
 async function outline(key: string): Promise<LogoOutline> {
-  const word = WORDS[key], ink = word ? () => true : LOGOS[key].ink;
-  const {data, info} = await sharp(word ? Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${word.length * 80}" height="180"><text x="20" y="125" font-family="Inter" font-weight="600" font-size="110">${word}</text></svg>`) : path.join(DIR, LOGOS[key].file)).ensureAlpha().raw().toBuffer({resolveWithObject: true});
+  const entry = WORDS[key], word = typeof entry === 'string' ? entry : entry?.text, font = typeof entry === 'object' ? entry.font : 'Inter', weight = typeof entry === 'object' ? 700 : 600, ink = word ? () => true : LOGOS[key].ink;
+  const {data, info} = await sharp(word ? Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${word.length * 80}" height="180"><text x="20" y="125" font-family="${font}" font-weight="${weight}" font-size="110">${word}</text></svg>`) : path.join(DIR, LOGOS[key].file)).ensureAlpha().raw().toBuffer({resolveWithObject: true});
   const {width: w, height: h} = info;
   const on = (x: number, y: number) => { if (x < 0 || y < 0 || x >= w || y >= h) return false; const i = (y * w + x) * 4; return data[i + 3] > 127 && ink(data[i], data[i + 1], data[i + 2]); };
   const rings = traceRings(on, w, h).filter(r => Math.abs(area(r)) > 40).map(r => {

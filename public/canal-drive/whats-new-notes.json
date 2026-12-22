@@ -3,6 +3,45 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The white building on the Weteringcircuit",
+      "text": "The long white building with Albert Heijn and WeWork looks like itself now, with its rows of round-cornered windows, dark ground floor and the back that stands in the Lijnbaansgracht.",
+      "where": [
+        4.89168,
+        52.35976
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-weteringschans-street-before.jpg",
+          "alt": "A row of all-glass offices beyond a brick corner cafe",
+          "caption": "Weteringschans — Before",
+          "guard": {
+            "target": [
+              0.46,
+              0,
+              0.29,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-weteringschans-street-after.jpg",
+          "alt": "The same corner with a white panelled building, round-cornered windows and a dark ground floor",
+          "caption": "Weteringschans — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-weteringschans-canal-before.jpg",
+          "alt": "A plain glass office block over the canal",
+          "caption": "Lijnbaansgracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-weteringschans-canal-after.jpg",
+          "alt": "A white stepped building with rows of round-cornered windows over the canal",
+          "caption": "Lijnbaansgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The big shopping centre in Noord",
       "text": "At Buikslotermeerplein a plain grey block stood where Decathlon and MediaMarkt are. The real building is there now: the car park behind its woven brick screens, the entrance on the square with the big signs, and the flats over the shops on the street.",
       "where": [

@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Weteringschans 165: Albert Heijn and WeWork (2026-12-22)
+
+- **The white building on the Weteringcircuit** (BAG 0363100012168275, 1982, 51.7 x 18.6 m) drew as a generic glass office. `weteringschans-165-builder.ts`
+  draws it from panoramas of 2020 to 2025: white panels, twelve window bays with rounded corners on each bay's top row, the taller middle, the set-back
+  dark ground floor and the canal side with its curved glass bay. 7,310 triangles, 116 KB. Inferred: how far that bay stands out, and the closed east
+  end of the ground floor. Winter panoramas (bare trees) showed the top floor's back windows that the summer one hid.
+- **Tenants:** Albert Heijn and Printerette are live bays; WeWork is an office, so its letters belong to the building. "Nederlandse" was no shop.
+- `shopNoteFixesApply.ts` takes a chain template's row with an empty word, so a fix can move a supermarket's own point.
+
 ## Decathlon and MediaMarkt, Buikslotermeerplein (2026-12-22)
 
 - **De Opgang** (Buikslotermeerplein 226 and on, BAG 0363100012094404, 2009; 100 x 62 m) was a generated grey block. `de-opgang-builder.ts` draws it

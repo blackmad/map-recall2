@@ -60,6 +60,12 @@ export const NOTE_FIXES: readonly NoteFix[] = [
     row: { template: 'doner', word: 'UFUK' } },
   { note: 'evertsen-52-66', place: 'Jan Evertsenstraat 58 (Akdeniz Reizen)', pand: P('012134101'), why: 'panoramas 2024-12-06 and 2025-09-26: the board on the canopy reads Akdeniz Reizen; the pand had no row and drew the vacant front',
     row: { template: 'travelAgency', word: 'AKDENIZ REIZEN', at: [4.855841, 52.371146] } },
+  { note: 'big-stores-20261222b', place: 'Weteringschans 165', pand: P('012168275'), why: "Albert Heijn (165D) is on the chain's own store page (22 December 2026) and lettered on the panorama of 2025-09-29, right of the porch; the print shop Printerette holds the west end there. WeWork's entrance is an office door and Nederlandse was no shop",
+    row: { template: 'ah', word: '', at: [4.891568, 52.359689] },
+    layout: [
+      { template: 'ah', word: '', s: [4.891529, 52.359692, 4.891687, 52.359682] },
+      { template: 'famServices', word: 'PRINTERETTE', s: [4.891373, 52.359702, 4.891440, 52.359697] },
+    ] },
   { note: 'big-stores-20261222', place: "Buikslotermeerplein 226 (De Opgang, Boven 't Y)", pand: P('012094404'), why: "MediaMarkt (226) and Decathlon (226A) are on both chains' own store pages (22 December 2026); street front as lettered on the panoramas of 2024-09-10 and 2025-09-24 (KFC twice, Shabu to go, MediaMarkt three times, its glass running on between them, Decathlon), the square on that of 2022-05-12 (MediaMarkt left of the entrance, Amazing Oriental right). Toki Sushi stood where the car park's way in is",
     row: { template: 'telecom', word: '@mediamarkt' },
     layout: [
