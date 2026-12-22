@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Spaarndammerdijk 3: flats behind brick fins over an Albert Heijn (2026-12-22)
+
+- **The corner block of 2005** (BAG 0363100012095236) drew as one red brick block over dark shopfronts. `spaarndammerdijk-3-builder.ts` stands each of
+  the 26 fins at its measured place (they close up towards the bend), with real galleries behind them, the open top row, the white bands, the round
+  ribbed walls of the ground floor and the two older houses that share the pand. About 14,000 triangles. Inferred: the courtyard side, the doors in
+  the galleries, how far the round walls stand back.
+- **A fin front has no wall to cut windows in**: fins are closed boxes before a wall 2.4 m back, so the galleries read at an angle too.
+- **Tenant**: Albert Heijn (store 1338, own page on the chain's site) in three openings; the shop list had the pand without a name.
+
 ## Zeeburgerpad 94: a gym in a corrugated steel box (2026-12-22)
 
 - **The hall at the bridge** (BAG 0363100012145763, 1998) drew as a white block with 60 small windows. `zeeburgerpad-94-builder.ts` draws the silver

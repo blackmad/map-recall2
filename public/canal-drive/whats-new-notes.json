@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Brick fins over the Albert Heijn on the Spaarndammerdijk",
+      "text": "The corner of the Spaarndammerdijk and Spaarndammerstraat has its flats behind tall brick fins, with open galleries and the sky in the top row, over an Albert Heijn between round white walls. The two old brick houses beside it are back too.",
+      "where": [
+        4.87787,
+        52.39168
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-spaarndammerdijk3-corner-before.jpg",
+          "alt": "A red brick block with white bands and rows of small windows over dark shopfronts",
+          "caption": "Spaarndammerdijk 3 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-spaarndammerdijk3-corner-after.jpg",
+          "alt": "Flats behind upright brick fins over a white base with an Albert Heijn",
+          "caption": "Spaarndammerdijk 3 — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-spaarndammerdijk3-north-before.jpg",
+          "alt": "A brick block with a dark supermarket front along the Spaarndammerdijk",
+          "caption": "Past the bend — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-spaarndammerdijk3-north-after.jpg",
+          "alt": "Brick fins, a white band with green coffeeshop letters and the glass hall of the flats",
+          "caption": "Past the bend — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The steel gym on the Zeeburgerpad",
       "text": "The box of silver corrugated steel by the bridge has its long window strips, garage door and entrance hood, and you can look in at the Amafitness gym on the corner.",
       "where": [

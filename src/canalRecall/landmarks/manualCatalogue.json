@@ -301026,5 +301026,181 @@
         ]
       ]
     }
+  },
+  {
+    "id": "spaarndammerdijk-3",
+    "name": "Spaarndammerdijk 3",
+    "modelUrl": "./models/spaarndammerdijk-3.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012095236"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.87780348,
+        52.39164465
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 59,
+      "widthMetres": 32
+    },
+    "surveyed": {
+      "anchor": [
+        4.87780348,
+        52.39164465
+      ],
+      "northOffsetDegrees": -0.403,
+      "source": "Vertex average of the BAG 0363100012095236 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the pavement, 2.6 m NAP (scripts/landmarks/spaarndammerdijk-3-footprints.json, written by sarphati-plaza-prepare.ts). Roof height from 3DBAG LoD2.2 (CC BY 4.0). Front measured on Gemeente Amsterdam panoramas (CC BY 4.0), listed in scripts/landmarks/spaarndammerdijk-3-inventory.json. North offset -0.40: RD grid north against true north here."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 16.6,
+    "bagYear": 2005,
+    "materialOverrides": {
+      "brick": "#665150",
+      "gold": "#8c7466",
+      "stone": "#efede7",
+      "pink": "#c9c7c0",
+      "concrete": "#747d82",
+      "copper": "#2d2c2e",
+      "sandstone": "#cbbd9b",
+      "ochre": "#c2ab7e",
+      "red": "#8a4c3f",
+      "blue": "#1f9fdc",
+      "slate": "#55565a",
+      "frame": "#33373a",
+      "glass": "#56666f"
+    },
+    "attribution": {
+      "title": "Spaarndammerdijk 3 (2005)",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012095236",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): purple-brown brick fins before open galleries, white bands, round ribbed walls round a supermarket, two old brick houses; read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.87789482,
+            52.39162654
+          ],
+          [
+            4.87783391,
+            52.39173102
+          ],
+          [
+            4.87782785,
+            52.39174164
+          ],
+          [
+            4.87781782,
+            52.39175852
+          ],
+          [
+            4.8778217,
+            52.39178193
+          ],
+          [
+            4.87776813,
+            52.3918231
+          ],
+          [
+            4.87776779,
+            52.39182338
+          ],
+          [
+            4.87776743,
+            52.39182365
+          ],
+          [
+            4.87776707,
+            52.39182391
+          ],
+          [
+            4.87770293,
+            52.39187337
+          ],
+          [
+            4.87755686,
+            52.39179872
+          ],
+          [
+            4.87754812,
+            52.39179416
+          ],
+          [
+            4.87760959,
+            52.39168844
+          ],
+          [
+            4.87748718,
+            52.3916618
+          ],
+          [
+            4.87753154,
+            52.39134493
+          ],
+          [
+            4.87764538,
+            52.39138104
+          ],
+          [
+            4.87795647,
+            52.39147971
+          ],
+          [
+            4.87795505,
+            52.39148468
+          ],
+          [
+            4.87794499,
+            52.39148225
+          ],
+          [
+            4.87792879,
+            52.39150627
+          ],
+          [
+            4.87794827,
+            52.39150851
+          ],
+          [
+            4.87794366,
+            52.39152463
+          ],
+          [
+            4.8779291,
+            52.39157099
+          ],
+          [
+            4.87792901,
+            52.39157125
+          ],
+          [
+            4.87792666,
+            52.39157071
+          ],
+          [
+            4.87789617,
+            52.39162423
+          ],
+          [
+            4.87789579,
+            52.39162502
+          ],
+          [
+            4.87789535,
+            52.39162579
+          ],
+          [
+            4.87789482,
+            52.39162654
+          ]
+        ]
+      ]
+    }
   }
 ]

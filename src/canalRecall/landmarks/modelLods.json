@@ -12320,5 +12320,18 @@
    "triangles": 299,
    "cap": 300
   }
+ },
+ "spaarndammerdijk-3": {
+  "sourceHash": "8037a01d32db4afc",
+  "buildVersion": 2,
+  "bytes": 84548,
+  "triangles": 4441,
+  "lod2": {
+   "sourceHash": "8037a01d32db4afc",
+   "buildVersion": 6,
+   "bytes": 13808,
+   "triangles": 500,
+   "cap": 500
+  }
  }
 }

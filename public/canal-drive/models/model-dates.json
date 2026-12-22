@@ -11611,6 +11611,21 @@
       "version": "b8c2ee0408abfee3",
       "dateSource": "asset-update"
     },
+    "spaarndammerdijk-3": {
+      "updatedAt": "2026-12-22T22:40:47.356Z",
+      "version": "8037a01d32db4afc",
+      "dateSource": "asset-update"
+    },
+    "spaarndammerdijk-3.lod1": {
+      "updatedAt": "2026-12-22T22:33:21.776Z",
+      "version": "1b528b8a7fe1eddf",
+      "dateSource": "asset-update"
+    },
+    "spaarndammerdijk-3.lod2": {
+      "updatedAt": "2026-12-22T22:33:24.524Z",
+      "version": "f6c92d83327cab6a",
+      "dateSource": "asset-update"
+    },
     "spanjemonument": {
       "updatedAt": "2026-10-17T12:49:20.973Z",
       "version": "cfe7909241c5b93b",
@@ -13752,8 +13767,8 @@
       "dateSource": "asset-update"
     },
     "weteringschans-165.lod1": {
-      "updatedAt": "2026-12-22T19:34:07.832Z",
-      "version": "409a6c185d6270e4",
+      "updatedAt": "2026-12-22T22:20:59.688Z",
+      "version": "a080ca648be201b5",
       "dateSource": "asset-update"
     },
     "weteringschans-165.lod2": {

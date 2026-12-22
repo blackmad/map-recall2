@@ -1,0 +1,125 @@
+{
+ "id": "spaarndammerdijk-3",
+ "countedBy": "builder, 2026-12-22, from Gemeente Amsterdam panorama recording_2024-09-11_11-32-11_01548 (2024-09-11); not a blind count",
+ "facades": [
+  {
+   "name": "Spaarndammerstraat houses",
+   "bearing": 80,
+   "photo": "recording_2024-09-11_11-32-11_01548, laid flat on the BAG outline",
+   "heightM": [
+    3.6,
+    12.1
+   ],
+   "rows": [
+    6,
+    6,
+    6
+   ],
+   "columns": 6,
+   "mixedRows": [
+    {
+     "row": 0,
+     "rowSizes": "mixed",
+     "evidence": "recording_2024-09-11_11-32-11_01548: six windows, three to a house; the middle ones of the first two floors are French doors",
+     "openings": [
+      {
+       "kind": "sash",
+       "w": 1.02
+      },
+      {
+       "kind": "sash",
+       "w": 1.02
+      },
+      {
+       "kind": "sash",
+       "w": 1.02
+      },
+      {
+       "kind": "sash",
+       "w": 1.02
+      },
+      {
+       "kind": "sash",
+       "w": 1.02
+      },
+      {
+       "kind": "sash",
+       "w": 1.02
+      }
+     ]
+    },
+    {
+     "row": 1,
+     "rowSizes": "mixed",
+     "evidence": "recording_2024-09-11_11-32-11_01548: six windows, three to a house; the middle ones of the first two floors are French doors",
+     "openings": [
+      {
+       "kind": "sash",
+       "w": 1.02
+      },
+      {
+       "kind": "sash",
+       "w": 1.02
+      },
+      {
+       "kind": "sash",
+       "w": 1.02
+      },
+      {
+       "kind": "sash",
+       "w": 1.02
+      },
+      {
+       "kind": "sash",
+       "w": 1.02
+      },
+      {
+       "kind": "sash",
+       "w": 1.02
+      }
+     ]
+    },
+    {
+     "row": 2,
+     "rowSizes": "mixed",
+     "evidence": "recording_2024-09-11_11-32-11_01548: six windows, three to a house; the middle ones of the first two floors are French doors",
+     "openings": [
+      {
+       "kind": "sash",
+       "w": 1.02
+      },
+      {
+       "kind": "sash",
+       "w": 1.02
+      },
+      {
+       "kind": "sash",
+       "w": 1.02
+      },
+      {
+       "kind": "sash",
+       "w": 1.02
+      },
+      {
+       "kind": "sash",
+       "w": 1.02
+      },
+      {
+       "kind": "sash",
+       "w": 1.02
+      }
+     ]
+    }
+   ],
+   "symmetric": false,
+   "openings": [
+    "glass"
+   ],
+   "note": "The two old houses. The fin front has open galleries, no wall with windows to count; its fins were placed one by one.",
+   "alongM": [
+    2.9,
+    13.3
+   ]
+  }
+ ]
+}
