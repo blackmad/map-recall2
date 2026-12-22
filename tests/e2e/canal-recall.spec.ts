@@ -444,14 +444,14 @@ test('panning the map leaves the vehicle to drive across it', async ({ page }) =
   expect(Math.abs(result.panX)).toBeGreaterThan(40);
 });
 
-test('the first neighborhood entered also gets a postcard', async ({ page }, testInfo) => {
+// The one the ride starts in is on the street sign (2026-12-22); the photo is for riding into the next.
+test('riding into a neighborhood gets a postcard, starting in one does not', async ({ page }, testInfo) => {
   // Drive-by cards are off on the phone layout (user request 2026-09-28).
   test.skip(testInfo.project.name === 'iphone', 'no drive-by cards on the phone');
   await openCarRoute(page);
   const notice = await page.evaluate(() => {
     const game = window.canalRecallGame;
     game.raceTime = 12;
-    game._previousNeighborhood = '';
     game._neighborhoodNotice = null;
     game._neighborhoodNoticeTimer = 0;
     // Clear teaching-gate owners so the postcard is allowed to show.
@@ -460,13 +460,23 @@ test('the first neighborhood entered also gets a postcard', async ({ page }, tes
     game._utilityOpen = false;
     const prompt = document.getElementById('canal-prompt') || (game as unknown as { _prompt?: HTMLElement })._prompt;
     if (prompt) prompt.style.display = 'none';
+    // A landmark question or card opening meanwhile would hold the postcard back.
+    const other = game as unknown as { _tryLandmarkQuestion: () => boolean; _landmarkNotice: unknown };
+    other._tryLandmarkQuestion = () => false;
+    game._previousNeighborhood = '';
+    for (let i = 0; i < 9; i++) game._updateLandmarks(0.1);
+    const atStart = game._neighborhoodNotice;
+    other._landmarkNotice = null;
+    game._previousNeighborhood = 'somewhere else';
     for (let i = 0; i < 9; i++) game._updateLandmarks(0.1);
     return {
+      atStart,
       name: game._neighborhoodNotice && game._neighborhoodNotice.name,
       timer: game._neighborhoodNoticeTimer,
       kinds: [...new Set(game.neighborhoods.map(hood => hood.kind))].sort(),
     };
   });
+  expect(notice.atStart).toBeNull();
   expect(notice.name).toBeTruthy();
   expect(notice.timer).toBeGreaterThan(0);
   // Districts and quarters count as places too, which is what lifted postcard
