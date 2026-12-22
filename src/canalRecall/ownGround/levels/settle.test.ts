@@ -32,6 +32,13 @@ test('settleLayers: land clear of its cover, or more than a metre over it, is un
   for (const z of [0.02, 1.5]) { const land = quad(0, 0, 40, 40, z), layers = { land, paving: quad(10, 10, 30, 30, 0.06) }; assert.equal(settleLayers(layers, [0, 0, 40, 40]), 0); assert.equal(layers.land.positions.length, 12); }
 });
 
+test('settleLayers: with `hang`, a verge standing over the edge of its cover comes down at the border; without, it stays', () => {
+  // A path 0.8 m wide: hardly a point on it has its four samples covered.
+  const at = (hang: boolean) => { const layers: Record<string, MeshArrays> = { lawn: quad(0, 0, 20, 40, 0.4), paving: quad(10.2, 0, 11, 40, 0.1) }; settleLayers(layers, [0, 0, 40, 40], hang); const { positions: p, indices: ix } = layers.lawn; let over = 0; for (const q of ix) if (p[q * 3] > 10.2 && p[q * 3] < 11 && p[q * 3 + 1] > 5 && p[q * 3 + 1] < 35 && p[q * 3 + 2] > 0.1) over++; return over; };
+  assert.ok(at(false) > 0);
+  assert.equal(at(true), 0);
+});
+
 test('gradientNormals: the same normal from any triangle or cell; walls and decks keep their own', () => {
   const f = (x: number, y: number) => 0.1 * x + 0.02 * Math.sin(y), a = slopeField(f), b = slopeField(f);
   assert.deepEqual(a(12.3, 4.5), b(12.3, 4.5));

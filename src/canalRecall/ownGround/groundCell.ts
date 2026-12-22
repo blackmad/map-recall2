@@ -1243,7 +1243,7 @@ export function buildCell(input: CellInput): BuiltCell {
   if (bankFacing && lod === 0 && !tracing && !input.bakedSurface) { faceBanks(built, input.bankFacings ?? []); motorEdges(built, surface.ground, ways, (x, y, up) => { const k = roadIndex ? roadIndex.findAtLevel(x, y, up) : -1, c = k >= 0 ? roadIndex!.records[k].c : null; return c === 'berm' || c === 'island'; }); }
   // Open ground settled under the surfaces over it (levels/settle.ts), before the skirts so they close what it opens.
   // Not with tracing (the per-triangle sources follow the unsplit lists), nor on a baked surface (one partition already).
-  if (settleGround && lod === 0 && !tracing && !input.bakedSurface) settleLayers(built, rect);
+  if (settleGround && lod === 0 && !tracing && !input.bakedSurface) settleLayers(built, rect, !input.settle);
   // Green beds in the paving come up level with it (greenBeds.ts), before the skirts so they close what is left; near cells only (12 cm is not seen from afar).
   const bedsFrom = input.greenBeds !== false && lod === 0 && !touch && !input.bakedSurface ? raiseGreenBeds(built, rect).from : null;
   const restBy = new Map<GroundLayer, SeamEdge[]>();
