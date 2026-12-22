@@ -12230,5 +12230,18 @@
    "bytes": 31156,
    "triangles": 1494
   }
+ },
+ "de-opgang": {
+  "sourceHash": "e6fcee2b5fecd6b2",
+  "buildVersion": 3,
+  "bytes": 203640,
+  "triangles": 15151,
+  "far": true,
+  "lod2": {
+   "sourceHash": "e6fcee2b5fecd6b2",
+   "buildVersion": 6,
+   "bytes": 32312,
+   "triangles": 1500
+  }
  }
 }

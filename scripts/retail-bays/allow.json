@@ -1068,6 +1068,11 @@
       "kind": "shop-row",
       "why": "Retail slots (2D sweep n, 2026-12-18): the last baked Evertsen face; 26 shopfronts on 24 pands migrated to retailSlot. Pand 140699's rigid canopy and glass-block band stop at its neighbour 142's side return (awning.extent from 0.07): drawn to the BAG front they ran 0.25 m into No. 142's mass.",
       "approved": "2026-12-17"
+    },
+    "de-opgang": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "why": "De Opgang, Boven 't Y (2026-12-22): seven shops under the flats and the two store windows on the square are open bays, so MediaMarkt, Decathlon, KFC, Shabu to go and Amazing Oriental draw as live tenants and follow them; the car park's way in, the lobby and the goods door are the building's own."
     }
   }
 }

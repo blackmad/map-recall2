@@ -17,7 +17,7 @@ import { shopBoardOf } from './retailShopBoard.js';
 import { chainFrontParts } from './retailChainLook.js';
 import { shopVarietyOn } from './shopVariety.js';
 import { BRAND_STYLES } from './retailBrandStyles.js';
-import { RETAIL_CHAINS, chainOfWord, chainOwnFront } from './retailChains.js';
+import { RETAIL_CHAINS, chainOfWord, chainOwnFront, unitChainKey } from './retailChains.js';
 import { chainLogo } from './retailChainLogos.js';
 import {envelopeFootprintFingerprint} from './surveyedBuildingEnvelope.js';
 import { structurePriorOn, STRUCTURE_PRIOR_TABLE } from './houseSpec/structurePrior.js';
@@ -311,15 +311,26 @@ function poolPointOf(polygons: ReturnType<typeof asPolygons>, first: readonly nu
   if (!wallVarietyOn() || !ring?.length) return [first[0], first[1]];
   return [ring.reduce((s, q) => s + q[0], 0) / ring.length, ring.reduce((s, q) => s + q[1], 0) / ring.length];
 }
-/** Batch 2 (chainFrontOnce.ts chainUnits): a chain unit's logo cell, as the pand row's front takes its own. */
-function unitChainLogo(template: string, id: string): { logo?: { layer: number; rect: readonly [number, number, number, number]; aspect: number } } {
-  if (!(CHAIN_TEMPLATES as readonly string[]).includes(template)) return {};
-  const layer = retailLogoLayer();
-  if (layer === null) return {};
-  const parts = chainFrontParts(null, template, { pand: id }), cl = parts.logoKey ? chainLogo(parts.logoKey) : null;
-  const logo = cl ? { rect: cl.rect, aspect: cl.aspect, page: CHAIN_LOGO_BASE + cl.page } : parts.ownBoard ? null : logoFor(template as RetailTemplate);
-  return logo ? { logo: { layer: layer + logo.page, rect: logo.rect, aspect: logo.aspect } } : {};
+/**
+ * Batch 2 (chainFrontOnce.ts chainUnits): what a chain's unit draws, as the pand's own row draws its chain: the logo cell
+ * of a chain template (ah, hema, ...), and for a chain under its type's template ('@mediamarkt', or a unit lettered with
+ * the chain's exact name) its board and letter colours, its name and its logo. Before 2026-12-22 the second kind drew its
+ * name in the template's plain look beside the pand's own branded row.
+ */
+function unitChainLook(template: string, word: string | undefined, id: string): { word?: string; logo?: UnitLogo; chain?: UnitChain } {
+  const chainKey = unitChainKey(template, word), layer = retailLogoLayer(), row = chainKey ? RETAIL_CHAINS[chainKey] : undefined;
+  if (!row && !(CHAIN_TEMPLATES as readonly string[]).includes(template)) return {};
+  const parts = chainFrontParts(row ? chainKey : null, template, { pand: id }), cl = parts.logoKey ? chainLogo(parts.logoKey) : null;
+  const logo = cl ? { rect: cl.rect, aspect: cl.aspect, page: CHAIN_LOGO_BASE + cl.page } : parts.ownBoard || parts.boardFix ? null : logoFor(template as RetailTemplate);
+  const c = parts.retailChain;
+  return {
+    ...(row ? { word: row.word } : {}),
+    ...(c ? { chain: { fascia: parts.boardFix?.fascia ?? c.fascia, letters: parts.boardFix?.letters ?? c.letters, word: c.word, ...(c.goods ? { goods: c.goods } : {}) } } : {}),
+    ...(logo && layer !== null ? { logo: { layer: layer + logo.page, rect: logo.rect, aspect: logo.aspect } } : {}),
+  };
 }
+type UnitLogo = { layer: number; rect: readonly [number, number, number, number]; aspect: number };
+type UnitChain = NonNullable<NonNullable<NonNullable<MeshBuilding['retailFront']>['units']>[number]['chain']>;
 /**
  * The outline a pand draws with: a round corner filed as a zigzag as its arc (jaggedCurves.ts). Not where walls were read
  * or traced edge by edge (a street survey's `profiles` name their houses, and match them by wall), and never a corner
@@ -501,7 +512,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
       // shop is a chain (the template path keeps neither: a chain draws its brand, a dark read the dark default).
       ...(puiPaint && hostPuiOn() ? { measuredPaint: puiPaint } : {}),
       // Lane shop-host-fit (shopfronts.ts stamps them on a multi-unit pand; `?hostPui=1` on every pand): one unit per business.
-      ...(Array.isArray(p.shopUnits) && !isSpan(p.shopSpan) ? { units: (p.shopUnits as unknown[]).flatMap(u => Array.isArray(u) && typeof u[0] === 'string' && isSpan(u.slice(1, 5)) ? [{ template: u[0] as RetailTemplate, s: u.slice(1, 5) as [number, number, number, number], ...(typeof u[5] === 'string' && u[5] ? { word: u[5] } : {}), ...(u[6] === 1 ? { beside: true } : {}), ...((chainUnitsOn() || shopHostOn()) && !hostPuiOn() ? unitChainLogo(u[0] as string, id) : {}) }] : []) } : {}),
+      ...(Array.isArray(p.shopUnits) && !isSpan(p.shopSpan) ? { units: (p.shopUnits as unknown[]).flatMap(u => Array.isArray(u) && typeof u[0] === 'string' && isSpan(u.slice(1, 5)) ? [{ template: u[0] as RetailTemplate, s: u.slice(1, 5) as [number, number, number, number], ...(typeof u[5] === 'string' && u[5] ? { word: u[5] } : {}), ...(u[6] === 1 ? { beside: true } : {}), ...((chainUnitsOn() || shopHostOn()) && !hostPuiOn() ? unitChainLook(u[0] as string, typeof u[5] === 'string' ? u[5] : undefined, id) : {}) }] : []) } : {}),
       ...(isSpan(p.shopSpan) && !retailChain?.frame && typeof p.shopSpanFrame === 'string' && /^#[0-9a-f]{6}$/i.test(p.shopSpanFrame) ? { frameHex: p.shopSpanFrame } : {}) };
     // Lane 2d-h (paintedShops.ts, only with `?paintedShops` on: `shopPainted` is stamped then): a painted-only shop's own
     // colour, which the painted look drew on its band and its signature's awning, goes on the template's board (a

@@ -14,7 +14,7 @@ export const BAY_INSET_M = 0.02;
 /** The vacant front's type: plain glazing, neutral fill, the bay's paint; never a template shop. */
 export const VACANT_BAY_TEMPLATE = 'clothes';
 
-type Unit = { template: string; s: [number, number, number, number]; word?: string; logo?: unknown; beside?: boolean };
+type Unit = { template: string; s: [number, number, number, number]; word?: string; logo?: unknown; chain?: { word: string }; beside?: boolean };
 /** The part of a pand's live front the bay pieces use (threeBuildingMesh MeshBuilding['retailFront']). */
 export type BayFrontIn = { template: string; at: [number, number]; word?: string; units?: Unit[]; paint?: string; [k: string]: unknown };
 
@@ -74,7 +74,7 @@ export function bayFronts(bays: readonly RetailBay[], front: BayFrontIn | undefi
   // The pand's own row among its units: same template and word, or (lane bay-tenants) the unit with no word, which
   // template-units.ts writes only for the own row; its sign word may have come since from the extract's `names`
   // (GSM WEST on Kinkerstraat 227) and its template from `trade`, so it no longer matches.
-  const isOwn = (u: Unit) => !!front && ((u.template === front.template && (u.word ?? '') === (front.word ?? '')) || (bayTenantsOn() && !u.word));
+  const isOwn = (u: Unit) => !!front && ((u.template === front.template && (u.word ?? '') === (front.word ?? '')) || (!!u.chain && u.template === front.template && u.chain.word === (front.chain as { word?: string } | undefined)?.word) || (bayTenantsOn() && !u.word));
   const signBay = front && open.length > 1 ? open.reduce((best, b) => { const m = pointOnBay(b, bayLengthM(b) / 2), d = Math.hypot(m[0] - front.at[0], (m[1] - front.at[1]) * 1.6); return d < best.d ? { b, d } : best; }, { b: open[0], d: Infinity }).b : undefined;
   const tenants = bayTenantsOn() && !!front?.units?.length;
   const plan: Array<{ bay: RetailBay; k: number; pieces: Array<{ key: string; u?: Unit; s0: number; s1: number }> }> = [];
@@ -132,12 +132,12 @@ export function bayFronts(bays: readonly RetailBay[], front: BayFrontIn | undefi
       if (!front || p.key === 'vacant') f = { template: VACANT_BAY_TEMPLATE, at: mid(p.s0, p.s1), neutral: true, ...paint };
       else if (p.key === 'legacy' && p.u) {
         const u = p.u;
-        f = isOwn(u) ? { ...strip(front), at: mid(p.s0, p.s1) } : { template: u.template, at: mid(p.s0, p.s1), ...(u.word ? { word: u.word } : {}), ...(u.logo ? { logo: u.logo } : {}), ...(front.letters !== undefined ? { letters: front.letters } : {}), ...(front.shopRoom !== undefined ? { shopRoom: front.shopRoom } : {}), ...paint };
+        f = isOwn(u) ? { ...strip(front), at: mid(p.s0, p.s1) } : { template: u.template, at: mid(p.s0, p.s1), ...(u.word ? { word: u.word } : {}), ...(u.logo ? { logo: u.logo } : {}), ...(u.chain ? { chain: u.chain } : {}), ...(front.letters !== undefined ? { letters: front.letters } : {}), ...(front.shopRoom !== undefined ? { shopRoom: front.shopRoom } : {}), ...paint };
       } else {
         const sign = signOf.get(p.key), quiet = !bay.signs?.main?.each && !!(!tenants ? (signBay && signBay !== bay) : !(sign && sign.k === k && sign.j === j));
         const u = p.key === 'own' ? undefined : p.u!;
         const base: BayFrontIn = u
-          ? { template: u.template, at: mid(p.s0, p.s1), ...(u.word ? { word: u.word } : {}), ...(u.logo ? { logo: u.logo } : {}), ...(front.letters !== undefined ? { letters: front.letters } : {}), ...(front.shopRoom !== undefined ? { shopRoom: front.shopRoom } : {}), ...paint }
+          ? { template: u.template, at: mid(p.s0, p.s1), ...(u.word ? { word: u.word } : {}), ...(u.logo ? { logo: u.logo } : {}), ...(u.chain ? { chain: u.chain } : {}), ...(front.letters !== undefined ? { letters: front.letters } : {}), ...(front.shopRoom !== undefined ? { shopRoom: front.shopRoom } : {}), ...paint }
           : { ...strip(front), at: mid(p.s0, p.s1), ...(front.paint || front.chain ? {} : paint) };
         silent = quiet;
         f = quiet ? { ...base, ...quietFront(base, bayTenantsOn(), k) } : base;
