@@ -7,19 +7,21 @@ import argparse, json, os
 from PIL import Image
 
 ASK = {  # question: labels that answer it, sure score, weak score, lowest and highest point of the box's bottom edge (m)
-    'awning': (('awning',), .35, .25, 1.6, 6.5), 'bench': (('bench',), .4, .25, -1, .9),
+    'awning': (('awning', 'canopy'), .35, .28, 1.6, 6.5), 'bench': (('bench',), .4, .25, -1, .9),
     'terrace': (('table', 'chair'), .35, .25, -1, .9), 'plants': (('plant',), .35, .25, -1, 1.6), 'bikes': (('bicycle',), .4, .25, -1, .9)}
 HIDES = ('car', 'van', 'truck', 'bus', 'tram')
 def boxes(work, s, c):
     im = Image.open(f"{work}/cuts/{c['file']}"); w = s['wall']['s1'] - s['wall']['s0'] + 2 * s['marginM']; top = s['topM']; o = []
-    for b in json.load(open(f"{work}/objects/{c['file']}.json")):
+    found = json.load(open(f"{work}/objects/{c['file']}.json")); own = f"{work}/awnings/{c['file']}.json"
+    if os.path.exists(own): found = [b for b in found if 'awning' not in b['label']] + json.load(open(own))
+    for b in found:
         x0, y0, x1, y1 = b['box']; X = lambda v: v / im.width * w - s['marginM']; Z = lambda v: top - v / im.height * top
         o.append(dict(label=b['label'], score=b['score'], x0=X(x0), x1=X(x1), z0=Z(y1), z1=Z(y0)))
     return o
 def answer(s, per, L, q):
     labs, sure, weak, lo, hi = ASK[q]; hits, clear = [], 0
     for v, bs in enumerate(per):
-        mine = [b for b in bs if any(l in b['label'].split() for l in labs) and lo <= b['z0'] <= hi and min(b['x1'], L) - max(b['x0'], 0) > .5 * (b['x1'] - b['x0']) and b['x1'] - b['x0'] < L + 1.5]
+        mine = [b for b in bs if any(l in b['label'].split() for l in labs) and lo <= b['z0'] <= hi and min(b['x1'], L) - max(b['x0'], 0) > .5 * (b['x1'] - b['x0']) and b['x1'] - b['x0'] < L + 1.5 and (q != 'awning' or b['z1'] - b['z0'] < 2.4)]
         hits += [(v, b) for b in mine if b['score'] >= sure]
         hid = sum(max(0, min(b['x1'], L) - max(b['x0'], 0)) for b in bs if any(l in b['label'].split() for l in HIDES) and b['score'] >= .35 and (q != 'awning' or b['z1'] > 2.5))
         clear += not any(b['score'] >= weak for b in mine) and hid < .25 * L
