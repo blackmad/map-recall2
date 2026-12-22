@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Garden sheds match their houses",
+      "text": "Along many paths in the newer neighbourhoods the storage sheds stood in green, white, red and yellow brick, each a colour of its own. They now have the brick of the houses they belong to, like in the street. That changes about 5,400 sheds.",
+      "where": [
+        4.992658,
+        52.298388
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-street-sheds-before.jpg",
+          "alt": "A row of sheds in yellow, green, white and red brick beside the cycle path",
+          "caption": "Vreeswijkpad — Before",
+          "guard": {
+            "target": [
+              0.33,
+              0.28,
+              0.65,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-street-sheds-after.jpg",
+          "alt": "The same sheds in the red-brown brick of the row of houses",
+          "caption": "Vreeswijkpad — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Balconies have a railing you can see",
       "text": "Balcony railings were so thin that from the street only a dotted line was left of them. The bars are sturdier now, they run along the sides too, and they stay whole across a street. That is so at about 50,000 buildings.",
       "where": [

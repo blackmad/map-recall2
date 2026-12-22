@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Garden sheds take the brick of their houses (random ride 9, 2026-12-22)
+
+`ride:random -- --seed 631`, 11 pictures looked at.
+
+- **Sheds in green, white, red and yellow brick along the cycle path** (Vreeswijkpad 52.29839,4.99266). `gardenSheds.ts` keeps a small pand whole when a street runs within 6 m, because it could be a kiosk, and it then
+  drew as a building of its own in a colour of the identity palette. 5,662 low ones in the city have nothing read about them. The street photo shows them in the row's own brick, windowless. `isStreetShed` finds them and
+  `houseNear` (`look/annexes.ts`) gives each the wall, tone and wall run of the nearest house within 25 m; about 4 % find none and take the muted shed colours. A shop, a kit, an industrial building or a measured wall keeps what it has.
+
 ## Balcony railings that hold across a street (random ride 8, 2026-12-22)
 
 `ride:random -- --seed 523`, 12 pictures looked at.
