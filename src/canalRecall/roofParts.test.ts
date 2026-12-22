@@ -69,6 +69,13 @@ test('the mesher draws each piece to its own top, under the pand’s one id', ()
   assert.ok(high >= 12 && high < 16, `main ${high}`);
 });
 
+test('a piece is dressed as its pand, not as a member of a series, so a terrace keeps its shared bands', () => {
+  const f = feature(), b = { ...meshBuildingFor(f, 'photo')!, runHouse: 'run:t' };
+  const pieces = withRoofParts(b, f.properties);
+  assert.ok(pieces.length > 1);
+  assert.ok(pieces.every(p => p.partOf === b.id && p.seed === undefined && p.runHouse === 'run:t'));
+});
+
 test('a shop stays on the wing it stands at', () => {
   const f = feature(), b = meshBuildingFor(f, 'photo')!, shop = rdToLngLat(at[0] + 25, at[1] + 1);
   const pieces = withRoofParts({ ...b, shopfront: true, retailFront: { template: 'cafe' as never, at: shop } }, f.properties);
