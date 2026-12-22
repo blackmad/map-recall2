@@ -17,7 +17,7 @@
 - **Gate: `npm run check:ground-mix`** holds 18 places people rode past or reported at their values, and `-- --city` every cell (`ground-mix-known.json`; may only fall).
 - **Pin:** `junctionSunk` counts a road corner that two materials share once (Ringweg-Noord 7376770: asphalt now meets paving there).
 - **Blind reviews by agents that did not build it**, 20 places (15 drawn at random), rider and aerial: first 14 better, 4 worse, 2 equal; after the fixes 19 better,
-  1 equal. The published pictures: 3 of 3.
+  1 equal. The published pictures: 3 of 3. Named as the cost: the motorway's median is hard to see now.
 
 ## Decks for bridges that lay on the street they cross (2026-12-22)
 

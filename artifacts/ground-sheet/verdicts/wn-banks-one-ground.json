@@ -4,7 +4,7 @@
  "n": 3,
  "outcome": "win",
  "why": "after closer",
- "reason": "Blind review by a separate agent that did not build the change (shuffled A/B, no key, the published JPEGs themselves): the after better in 3 of 3. Two earlier blind reviews of 20 places (15 drawn at random, both views): first round 14 better, 4 worse, 2 equal; after fixes 19 better, 0 worse, 1 equal. Remaining faults named: the half-round banks at the A10 are bare, with a pale rim; the pale footway strip along the A10's bridge decks is gone and one pale rectangle is left; hard edges between kinds of grass.",
+ "reason": "Blind review by a separate agent that did not build the change (shuffled A/B, no key, the published JPEGs themselves): the after better in 3 of 3. Two earlier blind reviews of 20 places (15 drawn at random, both views): first round 14 better, 4 worse, 2 equal; after fixes 19 better, 0 worse, 1 equal. Remaining faults named: the half-round banks at the A10 are bare, with a pale rim; the motorway's median is nearly lost and a stub of it is left at a bridge end; bridge ends still show brownish seams; the pale footway strip along the A10's bridge decks is gone and one pale rectangle is left; hard edges between kinds of grass.",
  "valid": true,
  "after": 3,
  "before": 0,
@@ -12,18 +12,18 @@
  "pairs": [
   {
    "row": "a10",
-   "before": "6dbec4fa3888684de05846c3f6b7c3ecf20ebf5e",
-   "after": "53111de0986864953630f69f942d81c8bcbde1df"
+   "before": "b5964fd201ba86ae960ce7130f4b21910282e0d9",
+   "after": "2c2ab3a76935bd60d46f4a64c021e4da490c93c0"
   },
   {
-   "row": "spoorpad",
-   "before": "43b1c82c27b2962640c18204944c8eaaabba621c",
-   "after": "7ecffc09847efe5628a7ffe0c5230964bb0efa95"
+   "row": "ring",
+   "before": "3fed17addbd6d1f53b2d9f83f261415bae704519",
+   "after": "dde278f35265e94947b9db6c3990a74dd404fca9"
   },
   {
-   "row": "jachthavenweg",
-   "before": "d5014873240fba1f2b779d55240333f69f687e84",
-   "after": "38e380250cc92959ea8f673c70b60b39485d1f8a"
+   "row": "schinkel",
+   "before": "66b0268d05de4b53cd49cf2c1fee77b2bd9eacc4",
+   "after": "70bf48310f5a86baf780e09e92c6143d49d5c844"
   }
  ]
 }

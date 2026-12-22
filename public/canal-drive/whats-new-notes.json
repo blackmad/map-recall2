@@ -13,7 +13,15 @@
         {
           "src": "whats-new/2026-12-22-banks-a10-before.jpg",
           "alt": "From the air: pale half circles, pale strips along the motorway, and pale bridge edges that start and stop",
-          "caption": "The A10 at the Sneevlietweg — Before"
+          "caption": "The A10 at the Sneevlietweg — Before",
+          "guard": {
+            "target": [
+              0.27,
+              0.38,
+              0.46,
+              0.46
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-22-banks-a10-after.jpg",
@@ -21,24 +29,40 @@
           "caption": "The A10 at the Sneevlietweg — After"
         },
         {
-          "src": "whats-new/2026-12-22-banks-spoorpad-before.jpg",
-          "alt": "Pale paving shards stick out of the dark grass beside the cycle path, next to a grey-green bank",
-          "caption": "Spoorpad — Before"
+          "src": "whats-new/2026-12-22-banks-ring-before.jpg",
+          "alt": "A pale strip runs down the middle of the motorway and pale shapes lie across the road at each bridge",
+          "caption": "The A10 a little further north — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0.23,
+              0.48,
+              0.48
+            ]
+          }
         },
         {
-          "src": "whats-new/2026-12-22-banks-spoorpad-after.jpg",
-          "alt": "The grass beside the cycle path is whole and the bank is green",
-          "caption": "Spoorpad — After"
+          "src": "whats-new/2026-12-22-banks-ring-after.jpg",
+          "alt": "The motorway is one colour from edge to edge, over the bridges too",
+          "caption": "The A10 a little further north — After"
         },
         {
-          "src": "whats-new/2026-12-22-banks-jachthavenweg-before.jpg",
-          "alt": "A drab grey-green verge beside a cycle path, with a near-white bank under the bridge",
-          "caption": "Under the ring at the Schinkel — Before"
+          "src": "whats-new/2026-12-22-banks-schinkel-before.jpg",
+          "alt": "A jagged pale patch lies across the road where the bridge begins",
+          "caption": "The ring road at the Schinkel — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.52,
+              0.46,
+              0.46
+            ]
+          }
         },
         {
-          "src": "whats-new/2026-12-22-banks-jachthavenweg-after.jpg",
-          "alt": "A green verge beside the cycle path, with a dull stone bank under the bridge",
-          "caption": "Under the ring at the Schinkel — After"
+          "src": "whats-new/2026-12-22-banks-schinkel-after.jpg",
+          "alt": "The road runs onto the bridge without a patch",
+          "caption": "The ring road at the Schinkel — After"
         }
       ]
     },
