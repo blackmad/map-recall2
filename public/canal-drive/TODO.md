@@ -76,9 +76,8 @@ Free for Antigravity:
    - The four half-round banks at the Henk Sneevlietweg (52.345652,4.841392) are pale paving; the photo shows overgrown banks.
    - A dam in the water is not drawn (52.366366,4.995816).
    - Artificial-turf pitches are drawn as asphalt or pale paving: most of the 1.23 km2 drawn paved where the spring photo shows green (52.311755,4.964185; 52.318702,4.891356).
-   - Footpaths are all drawn as light tiles; the city's paving register has 3,589 of asphalt (770,000 m2), 1,620 of gravel (373,000 m2) and 188 of bare earth
-     (Slibveldenweg; biggest gravel ones 52.330867,4.90564 and 52.386933,4.965417). One paving at pavement level is a rule on purpose (`surfaceLayer`,
-     "why isn't the grey continuous?"), so start with paths that lie alone in the green.
+   - Park paths have their own material now (3,748 pieces). Left: about 1,450 pieces along streets where the register says asphalt or gravel; they stay grey on purpose
+     (`surfaceLayer`, "why isn't the grey continuous?"). Small tile circles where gravel paths meet have no register row (Vondelpark 52.3602,4.8717).
    **P1, buildings that stand too deep:** 103 models still have over 30 % of their walls more than 30 cm under the street, and one height does not fit them (Het Veem, note 707193ab):
    the model needs a sloping or stepped foot. `npm run check:model-bases` lists them.
    **P2, the bank under a wide deck that runs along it** (Haarlemmer Houttuinen over the Korte Prinsengracht, 52.38243,4.88990): no quay wall is drawn there, `bankUnderDeck` cannot tell it
