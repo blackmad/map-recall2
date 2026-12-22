@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Five more weak landmarks rebuilt (2026-12-22)
+
+- `de-bazel`, `sint-jacob-plantage`, `de-makroon`, `pentagon` (18 m high now, was 19.6) and `raadhuisstraat-38-50`, from 2019-2025 panoramas. They came
+  from the triage of every custom model beside a street photo, ordered by how weak a model looks and how many sampled rides pass it.
+- **Kit:** `masonry-front-kit.ts` gained `Bow` (a round bay with openings cut on the curve), `openShop` (an open retail bay in a `Front`) and
+  `strokeLetters` (capitals as flat strokes). A `BuildingTools.sign` label carries an explicit slot: it fails `audit:glb` material-slots and keeps the
+  model from getting a far form (`hasRecipeSlots`), so new models letter with `strokeLetters`.
+- **Raadhuisstraat 42 and 44 stay live shops.** The first redraw closed them with modelled windows and the live fronts drew over those.
+- **Lists:** `de-bazel` left the opening allow-list (85 to 0); it and `de-makroon` went from 1 to 0 sticker share. Far forms are capped at 480-800
+  triangles so the set's average stays inside its 14.1 KB budget.
+
 ## Four weak landmarks rebuilt (2026-12-22)
 
 - **How they were picked:** `scripts/landmarks/weak-models.ts` ranks the installed models by detail for their size and place; these four were among the

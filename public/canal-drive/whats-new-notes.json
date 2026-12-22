@@ -3,6 +3,75 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Five more buildings look like themselves",
+      "text": "De Bazel has its stripes of brick and granite, and the Sint Jacob its white balconies and open colonnade. Het Pentagon has blue balconies and a zigzag shop arcade, De Makroon its yellow awnings, and the houses at Raadhuisstraat 38-50 their round bays and arched windows.",
+      "where": [
+        4.89284,
+        52.36527
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-de-bazel-before.jpg",
+          "alt": "A long brown office block with plain walls",
+          "caption": "De Bazel, Vijzelstraat — Before",
+          "guard": {
+            "target": [
+              0.26,
+              0.0,
+              0.46,
+              0.46
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-de-bazel-after.jpg",
+          "alt": "The same building with striped brick and granite, stepped attics, fret panels and a stone sculpture on the corner",
+          "caption": "De Bazel, Vijzelstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-sint-jacob-plantage-before.jpg",
+          "alt": "A white brick block with a black gate",
+          "caption": "Sint Jacob, Plantage Middenlaan — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-sint-jacob-plantage-after.jpg",
+          "alt": "The same block in brown brick with stepped white balconies and an open colonnade to the old home behind it",
+          "caption": "Sint Jacob, Plantage Middenlaan — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-raadhuisstraat-38-50-before.jpg",
+          "alt": "Two flat shop houses with boxes for windows",
+          "caption": "Raadhuisstraat 42 and 44 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-raadhuisstraat-38-50-after.jpg",
+          "alt": "The same houses with round bays, small doors with arched lights, stone brackets and iron balconies over open shops",
+          "caption": "Raadhuisstraat 42 and 44 — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-de-makroon-before.jpg",
+          "alt": "A plain block with small windows",
+          "caption": "De Makroon, Nieuwe Passeerdersstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-de-makroon-after.jpg",
+          "alt": "The same block with tall French windows, yellow awnings, zinc bays and its name over the door",
+          "caption": "De Makroon, Nieuwe Passeerdersstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-pentagon-before.jpg",
+          "alt": "A beige block with wide blank piers and a few balconies",
+          "caption": "Het Pentagon, Sint Antoniesbreestraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-pentagon-after.jpg",
+          "alt": "The same block with a slim concrete frame, blue balconies on every floor, green panels and a zigzag arcade of shops",
+          "caption": "Het Pentagon, Sint Antoniesbreestraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Four plain buildings get their real faces",
       "text": "The Mozes en Aäronkerk now has its scrolled column tops, carved gable, saint and Latin inscription. Volewijkshof in Noord has its escalators, balconies and shops. The long block at Jodenbreestraat 11 has its glass bays, arcade and white blinds, and ARCAM its ribbed metal shell and its name on the glass.",
       "where": [
