@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Grey cycle paths are grey, and brick streets are brick",
+      "text": "Every cycle path in the game used to be red. Now 2,700 of them, about a quarter of all the red, have the plain grey asphalt they have in real life, mostly on the edges of the city. And 368 streets that were drawn as asphalt are back in brick, such as the Van Houweningenstraat. Both come from the city's own list of what each street is paved with, checked against aerial photos.",
+      "where": [
+        4.768576,
+        52.372248
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-paving-slibveldenweg-before.jpg",
+          "alt": "A bright red cycle path between two rows of trees",
+          "caption": "Slibveldenweg, Osdorp — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-paving-slibveldenweg-after.jpg",
+          "alt": "The same path in grey asphalt",
+          "caption": "Slibveldenweg, Osdorp — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-paving-houweningenstraat-before.jpg",
+          "alt": "A residential street with an asphalt roadway",
+          "caption": "Van Houweningenstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-paving-houweningenstraat-after.jpg",
+          "alt": "The same street with a brick roadway",
+          "caption": "Van Houweningenstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Missing viaducts all over the city are back",
       "text": "All over the city, roads that should cross over a street lay flat across it, and cycle paths climbed over motorways. More than 300 stretches of road bridge now stand at their real height, and you ride under them. The banks beside some of them are still rough. Bridges for bikes and walkers come next.",
       "where": [

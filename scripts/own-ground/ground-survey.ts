@@ -85,7 +85,7 @@ function smallPieces(store: GroundStore, key: string, input: CellInput, cell: Bu
   const q = judge(r, s, d, relief, nearLines(r, steps, STEPS_HALF_M)), own = input.roads ? decodeRoadCell(input.roads) : null;
   const around = [...new Map([input.roads, ...(input.roadsAround ?? [])].flatMap(c => (c ? [[c.key, c] as const] : []))).values()].flatMap(c => decodeRoadCell(c).surfaces);
   const elsewhere = new Uint8Array(r.w * r.h);
-  for (const o of input.osmAround) if (o && o.key !== key) for (const a of o.areas) for (const ring of a.rings) fillRings(r, [ring.map(p => toLocal(p[0], p[1]) as [number, number])], k => { elsewhere[k] = 1; });
+  for (const o of input.osmAround) for (const a of o.areas) for (const ring of a.rings) fillRings(r, [ring.map(p => toLocal(p[0], p[1]) as [number, number])], k => { elsewhere[k] = 1; });
   return groundPieces(cell, r, s, d, q.drawn, q.fault.mismatch, around, own?.kerbs ?? [], relief, builtRaster(r), elsewhere).filter(p => p.x >= r.x0 && p.y >= r.y0 && p.x < r.x0 + r.w * r.res && p.y < r.y0 + r.h * r.res);
 }
 
