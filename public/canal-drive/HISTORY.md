@@ -19,6 +19,9 @@
 - **Scanned street clinker, on (407 KB; `?scans=brick` leaves it out):** the first version was "a little heavy" (David). A clean new pavement was scanned, with
   wide dark joints and bricks all alike; Van Houweningenstraat in the 2024 city panorama has hardly a joint and no two bricks the same. The second
   version lifts the joints to 94 % of the brick, halves the relief and gives each of the 286 bricks its own tone and warmth; David turned that one on.
+- The old look (`look=legacy`) keeps its own light however it is asked for: `lightLookFrom` read only the address, so a page
+  that set `window.__canalRecallLook` got the old colours under the Bright light. The parity harness (`lookParity.ts`) now gives
+  its generated wall the brick fit the game gives it, as models already had: 3.8 % apart became 0.2 % (`test:look-e2e`).
 
 ## Upstairs windows above shops are back (2026-12-22)
 
