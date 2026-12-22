@@ -69,7 +69,7 @@ for (const tile of tiles) {
     const e = BAY_ENTRIES[b.layers.upper];
     if (!e || !archetypes.has(e.archetype)) { skipped++; continue; }
     const route: Route = p.designUnit ? 'design' : typeof p.rowFront === 'string' ? 'row' : p.specRecipe ? 'spec' : 'generic';
-    const key = `${e.archetype}:${e.style}`;
+    const key = `${e.archetype}:${e.style}${e.smallPanes ? ':small' : ''}`;
     const c = counts.get(key) ?? { generic: 0, spec: 0, row: 0, design: 0 };
     c[route]++; counts.set(key, c); total++;
     const d = decades.get(key) ?? new Map<number, number>(); const dec = Math.floor(year / 10) * 10; d.set(dec, (d.get(dec) ?? 0) + 1); decades.set(key, d);
@@ -77,7 +77,7 @@ for (const tile of tiles) {
 }
 if (hashOut) { fs.writeFileSync(hashOut, JSON.stringify(hashes)); console.log(`hashed ${Object.keys(hashes).length} pands -> ${hashOut}`); process.exit(0); }
 const out = [...counts.entries()].sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true })).map(([key, c]) => {
-  const [arch, st] = key.split(':'), v = bayPreset(arch as never, Number(st));
+  const [arch, st, small] = key.split(':'), v = { ...bayPreset(arch as never, Number(st)), ...(small ? { sash: 'six-over-six' as const } : {}) };
   return { style: key, ...c, share: +((c.generic + c.spec + c.row + c.design) / total).toFixed(3), ...presetGeometry(v), family: v.family ?? 'masonry', frameTone: v.frameTone ?? 'light', decades: Object.fromEntries([...decades.get(key)!].sort(([a], [b]) => a - b)) };
 });
 console.log(`pands counted (${[...archetypes].join(',')}): ${total} (skipped, other archetype or no mesh: ${skipped}); tiles: ${[...tiles].join(' ')}`);

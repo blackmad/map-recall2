@@ -11,6 +11,7 @@
  *   sky      the clear colour (look/sunny.ts SKY.zenith); fog: the depth fade and draw limit (fog.ts).
  * The sun's shadow map covers the box the game fits about the view centre (shadow.ts).
  */
+import { readBrickOf } from '../look/stockBrickRead.ts';
 import { modelBaseOf } from '../ownGround/modelBases.ts';
 import { chunkFrontsOn } from '../ownGround/chunkBases.ts';
 import { frontBase } from '../ownGround/placement.ts';
@@ -385,7 +386,7 @@ export async function renderNodeFrame(view: NodeView, opts: NodeFrameOptions): P
       }
       if (isChunk && fitScene) glb = { ...glb, materials: [...glb.materials, ...fitScene.materials], primitives: [...glb.primitives, ...fitScene.primitives.map(p => ({ ...p, material: p.material + glb.materials.length }))] };
       const chunk = isChunk ? await separateChunkPands(glb) : null;
-      const md = modelDraws(chunk ? chunk.scene : glb, M, envL, `model/${spec.id}`, { atlas, year: typeof (spec as any).bagYear === 'number' ? (spec as any).bagYear : null, exposure: (spec as any).wallExposure ?? null });
+      const md = modelDraws(chunk ? chunk.scene : glb, M, envL, `model/${spec.id}`, { atlas, year: typeof (spec as any).bagYear === 'number' ? (spec as any).bagYear : null, exposure: (spec as any).wallExposure ?? null, readBrick: readBrickOf(String(spec.id)) });
       if (!isChunk && fitScene) md.push(...modelDraws(fitScene, M, envL, `retail-fit/${spec.id}`));
       if (chunk) {
         const lifted = await liftChunkPands(md, chunk.owners, (x, y) => {
