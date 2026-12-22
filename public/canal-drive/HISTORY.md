@@ -13,7 +13,8 @@
 
 - **The pale line across bridges** (note 70271a7e, "can we please fix these broken textures city wide?", Lijnbaansgracht) was the quay's coping: the shore line runs on
   under the street at both ends of a bridge, and the coping was drawn on top of the paving there. `quayWallMesh` takes `crossed` (the road survey has street
-  on both sides of the shore): the wall ends just under the street, without a coping. 4,400 places, 32 km of line; in cell -2_0 587 m became 2.
+  on both sides of the shore): the wall ends just under the street, without a coping. The coping ran through a street at 4,400 places
+  (32 km); it shows where it lies a centimetre over the paving, as a thin pale line.
 - **Open wall beside and under bridges** (Prins Hendrikkade 52.37805,4.90490: sky under the pavement): the wall was left out under a bridge's reach, 1 to 3 m wider than what is
   drawn of it. `underDrawnDeck` leaves it out only under the drawn deck, and a segment is split at that edge: 110 places over 2 m, 650 m of wall. Under the deck itself the bank
   a beam bridge lands on gets its wall too, without a coping (`bankUnderDeck`: the shore lies across the bridge's axis). Arch bridges bring their own abutments, and a shore
@@ -24,6 +25,9 @@
 - **Buildings sunk in the street:** `stage-model-bases.ts` skipped 237 models without an outline of their own. It takes the building tiles' outline now, and 16 more models go up
   by 16 to 89 cm (the Bijenkorf, Huis Marseille, the Kattenkabinet, H'ART, the Hugo de Vries laboratory): 84 of 892 in all. 103 stay with over 30 % of their walls more than
   30 cm under the street because one height does not fit (Het Veem, note 707193ab: the street is 1 m higher on one side); those need a change to the model.
+- **Light under the walls:** a hand-built model ends in a flat plane and the pavement round it slopes: at 79 of the 84 models above, part of the walls ended 2 to 30 cm over it
+  (the Bijenkorf). `landmarks/modelFoot.ts` takes the foot 60 cm down when a model loads, floors excepted; 958 of 983 models have such a flat foot, the others bring their own
+  foundation. A model is still set down by its floor (`standingMinY`), not by the end of its foot.
 - **Holes along a cell's edge are not holes:** the 5 m land squares there are drawn by the neighbouring cell. The count leaves them out (cell -9_3: 646 to 3 m2). Found by
   "Fix the little broken road pieces".
 

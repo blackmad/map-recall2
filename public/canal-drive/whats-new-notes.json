@@ -3,6 +3,69 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "You ride straight over the low cycle bridge",
+      "text": "The cycle bridge below the Haarlemmer Houttuinen climbed up to the big bridge above it, like a wall across the cycle path. A low bridge now keeps its own height. The same happened at 14 other places in the city, and they are fixed too.",
+      "where": [
+        4.889934,
+        52.382503
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-houttuinen-bridge-before.jpg",
+          "alt": "A cycle path on a low bridge that turns into a steep wall",
+          "caption": "Haarlemmer Houttuinen — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-houttuinen-bridge-after.jpg",
+          "alt": "The same cycle path running flat to the other side",
+          "caption": "Haarlemmer Houttuinen — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "No more holes in the quay beside bridges",
+      "text": "Beside some bridges a piece of the quay wall was missing, and you saw the sky under the street. The wall now runs on to the bridge at 110 places. The stone edge of the quay no longer runs across the street at a bridge either: that was the thin pale line you sometimes rode over.",
+      "where": [
+        4.9049,
+        52.37805
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-quay-wall-before.jpg",
+          "alt": "A pale hole in the quay wall below the street",
+          "caption": "Prins Hendrikkade — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-quay-wall-after.jpg",
+          "alt": "The quay wall complete up to the bridge",
+          "caption": "Prins Hendrikkade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Buildings no longer stand too deep in the street",
+      "text": "Sixteen buildings, among them Huis Marseille, the Kattenkabinet and the Hugo de Vries laboratory, stood 15 to 90 centimetres too deep. They now stand at the height of the street, so you see their steps and cellar windows again. The walls of nearly all hand-made buildings also run on below the street, so no light shines through under them on a slope.",
+      "where": [
+        4.908201,
+        52.367322
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-sunk-buildings-before.jpg",
+          "alt": "A brick laboratory with its front steps and cellar windows below the street",
+          "caption": "Hugo de Vries laboratory, Plantage Middenlaan — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-sunk-buildings-after.jpg",
+          "alt": "The same building with its steps and cellar windows showing",
+          "caption": "Hugo de Vries laboratory, Plantage Middenlaan — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Park paths of gravel and asphalt",
       "text": "Every footpath in the city was drawn as light tiles, also in the parks. Now 3,748 paths through the green look as they do in the city's own register: 2,335 are asphalt and 1,413 are gravel.",
       "where": [

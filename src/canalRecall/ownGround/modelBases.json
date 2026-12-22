@@ -5,8 +5,8 @@
 "bloemenmarkt-stalls":{"lift":0.34,"gx":0,"gy":0},
 "byzantium":{"lift":0.26,"gx":0.0024,"gy":0.0153},
 "cafe-riche-rokin":{"lift":0.23,"gx":0,"gy":0},
-"de-bijenkorf":{"lift":0.17,"gx":0,"gy":0},
 "clercq-24-40":{"lift":0.16,"gx":0.0139,"gy":0.005},
+"de-bijenkorf":{"lift":0.17,"gx":0,"gy":0},
 "de-ceuvel":{"lift":0.99,"gx":0,"gy":0},
 "de-duif":{"lift":0.18,"gx":0,"gy":0},
 "de-nieuwe-liefde":{"lift":0.13,"gx":0,"gy":0},
@@ -80,7 +80,7 @@
 "walenkamp-tasmanstraat":{"lift":0.08,"gx":0.0049,"gy":0.0245},
 "weesperzijde-23":{"lift":0.22,"gx":0,"gy":0},
 "westermarkt-1-17":{"lift":0.07,"gx":0.0025,"gy":0.018},
-"willet-holthuysen":{"lift":0.17,"gx":0,"gy":0},
 "wilhelmina-ruiterstandbeeld":{"lift":0.44,"gx":0,"gy":0},
+"willet-holthuysen":{"lift":0.17,"gx":0,"gy":0},
 "wittenburgergracht-5-71":{"lift":0.23,"gx":-0.0149,"gy":-0.0201},
 "zevenlandenhuizen":{"lift":0.11,"gx":0.0121,"gy":-0.0219}}
